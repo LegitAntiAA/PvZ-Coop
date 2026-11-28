@@ -21,6 +21,7 @@
 #include "FusionNativeLastPlants269.h"
 #include "FusionMorePlants269Rules.h"
 #include "FusionRecipe.h"
+#include "FusionPuffSpread377Rules.h"
 #include "FusionWire.h"
 #include "../Board.h"
 #include "../CursorObject.h"
@@ -99,6 +100,7 @@ struct PlacementPlan
     Plant* parent = nullptr;
     uint16_t kind = kFusionNoPlant, firstParent = kFusionNoPlant;
     std::vector<Plant*> puffParents;
+    FusionPuffSpread377Plan puffSpread;
 };
 bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
 {
@@ -110,7 +112,8 @@ bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
     switch(seed)
     {
     case SEED_PEASHOOTER:heads=1;break;
-    case SEED_WALLNUT:case SEED_PUFFSHROOM:case SEED_SUNSHROOM:case SEED_HYPNOSHROOM:break;
+    case SEED_WALLNUT:case SEED_PUFFSHROOM:case SEED_SUNSHROOM:case SEED_HYPNOSHROOM:
+    case SEED_FUMESHROOM:case SEED_SCAREDYSHROOM:break;
     default:return false; // Other initializers need their own proven peak.
     }
     const auto plain=[](ReanimationType type)
@@ -234,6 +237,23 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
     if(incomingLayer==PlacementLayer::Flying&&cell.mFlyingPlant&&cell.mFlyingPlant!=moving)return false;
     constexpr PlacementLayer layers[] = {PlacementLayer::Body,PlacementLayer::Under,PlacementLayer::Pumpkin,PlacementLayer::Flying};
     for (auto layer : layers) if (!CurrentLayerActor(board,LayerActor(cell,layer),layer)) return false;
+    if(cell.mNormalPlant&&(incoming==7||incoming==9))
+        if(const auto* data=GetNativePlantData(cell.mNormalPlant);data&&data->kind==6)
+        {
+            if(!TerrainAllows(board,column,row,incoming,cell,cell.mNormalPlant))return false;
+            plan={cell.mNormalPlant,incoming,6};
+            Plant* old=nullptr;
+            while(board->mPlants.IterateNext(old))
+            {
+                if(old==moving||old->mDead||!old->mIsOnBoard||old->mPlantCol!=column||old->mRow!=row)continue;
+                const auto* d=GetNativePlantData(old);PlacementLayer layer;
+                if(!d||!LayerForKind(d->kind,layer)||!CurrentLayerActor(board,old,layer))return false;
+                if(layer!=PlacementLayer::Body)continue;
+                if(d->kind!=6||NativeBatchPlantUntargetable(old))return false;
+                plan.puffParents.push_back(old);
+            }
+            return TryPlanFusionPuffSpread377(6,incoming,plan.puffParents.size(),plan.puffSpread);
+        }
     if (incomingLayer==PlacementLayer::Body&&IsFusionSourcePuffKind(incoming)&&
         (moving||worldSpawn||IsNativeBasePlantKind(incoming)))
     {
@@ -573,6 +593,9 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     fresh.packetId = incoming.packetId;
     fresh.owner = incoming.owner;
     fresh.randomOrigin = incoming.randomOrigin;
+    // PuffTo* uses free SetPlant for the incoming base main, not the matrix
+    // marker's result6. Retain acquisition provenance without hybrid ancestry.
+    if(plan.puffSpread.count)fresh.firstParent=fresh.secondParent=kFusionNoPlant;
     if (requestingSlot == -1 && !parent && !IsNativeBasePlantKind(result))
     {
         fresh.packetId=0; fresh.owner=LawnNet::NET_SHARED_OWNER; fresh.randomOrigin=0;
@@ -585,7 +608,22 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
         LawnNet::NetTrace("Fusion native placement resource admission rejected kind=%u error=%s",result,visualError.c_str());
         return nullptr;
     }
-    if(!plan.puffParents.empty()&&plan.firstParent==6)
+    if(plan.puffSpread.count)
+    {
+        for(auto* old:plan.puffParents)
+            if(!CurrentLayerActor(board,old,PlacementLayer::Body)||GetNativePlantData(old)->kind!=6||
+                IsNativeGlovePlantReserved(board,old,requestingSlot))return nullptr;
+        size_t children=0;
+        for(size_t i=0;i<plan.puffSpread.count;++i)
+            if(board->IsValidGridCell(column+plan.puffSpread.children[i].column,row+plan.puffSpread.children[i].row))++children;
+        // Reserve without crediting retired recipients: native pools reclaim
+        // them later. Both bodies have no heads; SmallPuff's nocturnal ceiling
+        // also covers the main7/9. Occupied children may use fewer slots.
+        if(!PuffMixCapacity(board,result,1)||(children&&
+            (!EnsureNativePlantVisuals(board,6,&visualError)||!PuffMixCapacity(board,6,1+children))))
+        {LawnNet::NetTrace("Fusion native SpreadPuff deferred main=%u children=%zu reason=whole-initializer-peak",result,children);return nullptr;}
+    }
+    if(!plan.puffSpread.count&&!plan.puffParents.empty()&&plan.firstParent==6)
     {
         for(auto* old:plan.puffParents)
         {
@@ -643,6 +681,23 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
         return nullptr;
     }
     const uint32_t token = actual->instanceToken;
+    if(plan.puffSpread.count)
+    {
+        // Bind the canonical main before consuming either input. Plain6 has
+        // no removal callback; a failed main factory preserves every input.
+        for(auto* old:plan.puffParents)old->Die(0);
+        if(movingSource)movingSource->Die(2);
+        NativeBatchPlantPlaced(plant);
+        NativePlantData child;child.kind=6;
+        size_t born=0;
+        for(size_t i=0;i<plan.puffSpread.count;++i)
+            if(TrySpawnNativeFusionPlant(board,column+plan.puffSpread.children[i].column,
+                row+plan.puffSpread.children[i].row,child))++born;
+        RebuildNativeEquipmentGraph(board);
+        LawnNet::NetTrace("Fusion native SpreadPuff committed incoming=%u main=%u token=%u oldCount=%zu attempts=%zu born=%zu column=%d row=%d slot=%d",
+            incoming.kind,plant->mNetId,token,plan.puffParents.size(),plan.puffSpread.count,born,column,row,requestingSlot);
+        return plant; // PlantPacket charges/recharges this one incoming card.
+    }
     if (parent) parent->Die(2); // Source ByMix; child exists before effects.
     if (movingSource) movingSource->Die(2);
     NativeBatchPlantPlaced(plant);
