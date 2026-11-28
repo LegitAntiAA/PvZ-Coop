@@ -8,6 +8,8 @@
 #include "../Widget/GameModesDialog.h"
 #include "../Widget/AlmanacDialog.h"
 #include "../Widget/StoreScreen.h"
+#include "../Widget/UpdateDialog.h"
+#include "../../SexyAppFramework/ButtonWidget.h"
 #include "../Widget/GameButton.h"
 #include "../System/PlayerInfo.h"
 #include "../Fusion/FusionCatalog.h"
@@ -215,6 +217,136 @@ bool AllPortraitPages377(LawnApp* app,AlmanacDialog* book,bool plants)
     ++step;s.captured=false;s.observedAt=0;s.pageReadyTicket377=-1;
     return false;
 }
+bool UpdateUiPrivate377(LawnApp* app)
+{
+    namespace fs=std::filesystem;
+    try
+    {
+        std::wstring exe(32768,L'\0');const DWORD n=GetModuleFileNameW(nullptr,exe.data(),DWORD(exe.size()));
+        if(!n||n>=exe.size())return false;exe.resize(n);
+        const auto root=fs::weakly_canonical(fs::path(exe).parent_path());
+        const auto leaf=root.filename().wstring();
+        if(leaf.size()!=32||!std::all_of(leaf.begin(),leaf.end(),[](wchar_t c){return (c>=L'0'&&c<=L'9')||(c>=L'a'&&c<=L'f');})||
+            root.parent_path().filename()!=L"update-ui"||root.parent_path().parent_path().filename()!=L"stage377")return false;
+        const auto owned=[&](const std::string& value)
+        {
+            const auto relative=fs::weakly_canonical(fs::u8path(value)).lexically_relative(root);
+            return !relative.empty()&&!relative.is_absolute()&&*relative.begin()!=L"..";
+        };
+        const DWORD pak=GetFileAttributesW((root/L"main.pak").c_str());
+        return pak!=INVALID_FILE_ATTRIBUTES&&!(pak&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))&&
+            owned(app->mCoopSmokeManifest.mAppDataDir)&&owned(app->mCoopSmokeManifest.mResultPath);
+    }
+    catch(...){return false;}
+}
+Sexy::ButtonWidget* UpdateUiButton377(UpdateDialog* dialog,int id)
+{
+    for(auto* widget:dialog->mWidgets)
+        if(auto* button=dynamic_cast<Sexy::ButtonWidget*>(widget);button&&button->mId==id)return button;
+    return nullptr;
+}
+bool UpdateUi377(LawnApp* app)
+{
+    using LawnUpdate::Phase;
+    static bool checked=false,planLogged=false,downloadSeen=false,prepareSeen=false,progressFrame=false;
+    static int lastPhase=-1;static uint64_t expected=0,received=0;
+    if(app->mCoopSmokeResultWritten)return true;
+    if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);QueryPerformanceCounter(&s.previous);Next(app,0);}
+    if(!checked)
+    {
+        checked=true;
+        if(!Require(app,app->mCoopSmokeManifest.IsHost()&&app->mCoopSmokeManifest.mScenario==LawnNet::NETSMOKE_SCENARIO_ADVENTURE_1&&
+            UpdateUiPrivate377(app),"update-ui377 requires owned private update-ui runtime, isolated solo Adventure1 manifest and regular main.pak"))return true;
+    }
+    if(!Require(app,!app->mBoard&&!app->mSeedChooserScreen,"update-ui377 unexpectedly entered a Board/chooser"))return true;
+    if(GetTickCount()-s.since>300000){app->CoopSmokeFail("update-ui377 native language UI deadline");return true;}
+    if(!Require(app,LawnModText::Locale()=="ru"&&LawnModText::Error().empty(),"update-ui377 ready-only flow must retain validated Russian locale before install"))return true;
+    if(s.stage==0)
+    {
+        if(!Menu(app))return true;
+        if(!Capture(app,"update_menu_ru"))return true;
+        if(Button(app,static_cast<Sexy::Widget*>(app->mGameSelector->mLanguageButton)))Next(app,1);
+        return true;
+    }
+    auto* dialog=dynamic_cast<UpdateDialog*>(app->GetDialog(DIALOG_MOD_UPDATE));
+    if(!dialog){if(s.stage>1)app->CoopSmokeFail("update-ui377 language dialog disappeared");return true;}
+    if(!Centered(app,dialog))return true;
+    auto* english=UpdateUiButton377(dialog,104);auto* russian=UpdateUiButton377(dialog,103);
+    auto* primary=UpdateUiButton377(dialog,100);auto* cancel=UpdateUiButton377(dialog,101);
+    if(!Require(app,english&&russian&&primary&&cancel,"update-ui377 missing actual UpdateDialog native children"))return true;
+    auto* service=app->GetUpdateService();
+    if(!Require(app,service!=nullptr,"update-ui377 real app update service is absent"))return true;
+    const auto snapshot=service->GetSnapshot();
+    if(s.stage==1)
+    {
+        if(!Require(app,russian->mDisabled&&!english->mDisabled&&english->mVisible,
+            "update-ui377 English selection unavailable or Russian active choice differs"))return true;
+        if(!Capture(app,"update_choices_ru"))return true;
+        if(Button(app,static_cast<Sexy::Widget*>(english)))Next(app,2);
+        return true;
+    }
+    if(int(snapshot.phase)!=lastPhase)
+    {
+        lastPhase=int(snapshot.phase);
+        LawnNet::NetTrace("SMOKE_UPDATE_UI377_PHASE phase=%d locale=%s received=%llu total=%llu hasPlan=%d nativeDialog=1",
+            lastPhase,snapshot.locale.c_str(),snapshot.receivedBytes,snapshot.totalBytes,snapshot.hasPlan?1:0);
+    }
+    if(snapshot.phase==Phase::Failed||snapshot.phase==Phase::Cancelled)
+    {
+        LawnNet::NetTrace("SMOKE_UPDATE_UI377_ERROR phase=%d message=%s",int(snapshot.phase),snapshot.message.c_str());
+        app->CoopSmokeFail("update-ui377 genuine language worker failed/cancelled; inspect service message");return true;
+    }
+    if(!snapshot.hasPlan)return true;
+    if(!planLogged)
+    {
+        unsigned names=0;const auto& plan=snapshot.plan;
+        if(!Require(app,snapshot.kind==LawnUpdate::ArtifactKind::Language&&snapshot.locale=="en"&&plan.locale=="en"&&plan.downloads.size()==3,
+            "update-ui377 real English plan is not the three expected language artifacts"))return true;
+        for(const auto& file:plan.downloads)
+        {
+            if(file.name=="main.en.pak")names|=1;else if(file.name=="mod.en.json")names|=2;else if(file.name=="almanac.en.json")names|=4;
+            if(!Require(app,file.size>0&&file.sha256.size()==64&&
+                file.url.starts_with("https://raw.githubusercontent.com/LegitAntiAA/PvZ-Coop/")&&
+                file.url.find("/"+plan.build.commit+"/")!=std::string::npos,
+                "update-ui377 artifact lacks the actual immutable remote URL/hash/size"))return true;
+            expected+=file.size;
+            LawnNet::NetTrace("SMOKE_UPDATE_UI377_ARTIFACT name=%s bytes=%llu sha256=%s url=%s",file.name.c_str(),file.size,file.sha256.c_str(),file.url.c_str());
+        }
+        if(!Require(app,names==7,"update-ui377 language plan has duplicate/unexpected artifact names"))return true;
+        planLogged=true;
+    }
+    downloadSeen|=snapshot.phase==Phase::Downloading;prepareSeen|=snapshot.phase==Phase::Preparing;
+    if(!Require(app,snapshot.receivedBytes>=received&&snapshot.receivedBytes<=snapshot.totalBytes,
+        "update-ui377 actual language byte progress moved backwards/out of bounds"))return true;
+    received=snapshot.receivedBytes;
+    if(s.stage==2)
+    {
+        if((snapshot.phase==Phase::Downloading||snapshot.phase==Phase::Preparing)&&snapshot.receivedBytes>0&&primary->mDisabled&&!cancel->mDisabled)
+        {
+            if(Capture(app,"update_progress"))
+            {
+                const auto atFrame=service->GetSnapshot();
+                progressFrame=atFrame.phase==Phase::Downloading||atFrame.phase==Phase::Preparing;
+                LawnNet::NetTrace("SMOKE_UPDATE_UI377_PROGRESS_FRAME phaseAfterCapture=%d received=%llu total=%llu busyFrameConfirmed=%d",int(atFrame.phase),atFrame.receivedBytes,atFrame.totalBytes,progressFrame?1:0);
+                Next(app,3);
+            }
+        }
+        else if(snapshot.phase==Phase::Ready)
+        {
+            LawnNet::NetTrace("SMOKE_UPDATE_UI377_FAST_READY progressFrame=NotCaptured cachedOrFastWorker=Possible");Next(app,3);
+        }
+        return true;
+    }
+    if(snapshot.phase!=Phase::Ready)return true;
+    if(!Require(app,snapshot.receivedBytes==expected&&snapshot.totalBytes==expected,
+        "update-ui377 verified Ready byte totals differ from the real three-artifact plan"))return true;
+    if(primary->mDisabled||primary->mLabel!=LawnModText::Text("update.restart"))return true;
+    if(!Capture(app,"update_ready_en"))return true;
+    LawnNet::NetTrace("SMOKE_UPDATE_UI377_COMPLETE nativeSDL=1 language=en downloads=3 installTargets=%zu bytes=%llu verifiedReady=1 downloadingObserved=%d preparingObserved=%d progressFrame=%d localeStill=ru noBoard=1 install=NotExecuted restart=NotExecuted activatedEnglish=NotExecuted russianRestore=NotExecuted liveBinWrites=0 visualReview=Pending",
+        snapshot.plan.files.size(),expected,downloadSeen?1:0,prepareSeen?1:0,progressFrame?1:0);
+    app->CoopSmokeWriteResult(true,nullptr);return true;
+}
+
 const char* MenuPairRole377(LawnApp* app){return app->NetIsHost()?"host":"client";}
 bool MenuPairBarrier377(LawnApp* app)
 {
@@ -281,6 +413,8 @@ namespace LawnNet
 {
 bool NetSmokeUpdatePresentation377(LawnApp* app)
 {
+    const char* updateFlag=std::getenv("PVZ_COOP_SMOKE_UPDATE_UI377");
+    if(app&&updateFlag&&std::strcmp(updateFlag,"1")==0&&app->CoopSmokeActive())return UpdateUi377(app);
     const char* enabled=std::getenv("PVZ_COOP_SMOKE_PRESENTATION377");
     const char* pairFlag=std::getenv("PVZ_COOP_SMOKE_MENU_MODE377");
     const bool pair=pairFlag&&std::strcmp(pairFlag,"1")==0;
