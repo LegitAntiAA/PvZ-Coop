@@ -22,6 +22,7 @@
 #include "../System/TypingCheck.h"
 #include "../../Sexy.TodLib/TodFoley.h"
 #include "../../Sexy.TodLib/TodDebug.h"
+#include "../../Sexy.TodLib/TodCommon.h"
 #include "../../SexyAppFramework/Font.h"
 #include "../../SexyAppFramework/DDImage.h"
 #include "../../Sexy.TodLib/Reanimator.h"
@@ -111,6 +112,7 @@ GameSelector::GameSelector(LawnApp* theApp)
 
 	mApp = theApp;
 	mGithubImage = theApp->GetImage(_S("extension/github-mark"));
+	mClassicRightWide = theApp->GetSharedImage(_S("extension/images/menu/classic_right_wide"));
 	mGithubIconHitbox = new SelectorIconHitbox(this);
 	mCoopHelpIconHitbox = new SelectorIconHitbox(this);
 	mGithubIconHitbox->Resize(8, 8, 32, 32);
@@ -891,7 +893,53 @@ void GameSelector::Draw(Graphics* g)
 	g->DrawImageF(IMAGE_SELECTOR_MORE_SIGN, drawPosX, drawPosY);
 #endif
 
-	aSelectorReanim->DrawRenderGroup(g, RENDER_GROUP_NORMAL);
+	{
+		struct RestoreNativeRight
+		{
+			ReanimatorTrackInstance* track = nullptr;
+			bool force = false;
+			~RestoreNativeRight() { if (track) track->mForceDontRender = force; }
+		} restore;
+		// One wide backdrop avoids a seam inside the native background.
+		Image* aRightWide = mClassicRightWide;
+		if (mApp->mWidth > BOARD_WIDTH && aRightWide && aRightWide->GetWidth() >= 2 && aRightWide->GetHeight() > 0)
+		{
+			const int aRightIndex = aSelectorReanim->FindTrackIndex("SelectorScreen_BG_Right");
+			if (aRightIndex >= 0)
+			{
+				auto& aTrack = aSelectorReanim->mTrackInstances[aRightIndex];
+				ReanimatorTransform aPose;
+				aSelectorReanim->GetCurrentTransform(aRightIndex, &aPose);
+				Image* aNativeRight = aSelectorReanim->GetCurrentTrackImage("SelectorScreen_BG_Right");
+				if (aNativeRight && aTrack.mRenderGroup == RENDER_GROUP_NORMAL && !aTrack.mForceDontRender && FloatRoundToInt(aPose.mFrame) >= 0)
+				{
+					Color aColor = aTrack.mTrackColor;
+					if (!aTrack.mIgnoreColorOverride) aColor = ColorsMultiply(aColor, aSelectorReanim->mColorOverride);
+					if (g->GetColorizeImages()) aColor = ColorsMultiply(aColor, g->GetColor());
+					aColor.mAlpha = ClampInt(FloatRoundToInt(aPose.mAlpha * aColor.mAlpha), 0, 255);
+					if (aColor.mAlpha > 0)
+					{
+						const Rect aWideRect(0, 0, aRightWide->GetWidth(), aRightWide->GetHeight());
+						const float aNativeWidth = float(aNativeRight->GetCelWidth()), aNativeHeight = float(aNativeRight->GetCelHeight());
+						SexyTransform2D aMatrix;
+						aSelectorReanim->GetTrackMatrix(aRightIndex, aMatrix);
+						aMatrix.m02 += aMatrix.m00 * aNativeWidth * 0.5f;
+						aMatrix.m12 += aMatrix.m10 * aNativeWidth * 0.5f;
+						const float sx = 2.0f*aNativeWidth / aWideRect.mWidth, sy = aNativeHeight / aWideRect.mHeight;
+						aMatrix.m00 *= sx; aMatrix.m10 *= sx;
+						aMatrix.m01 *= sy; aMatrix.m11 *= sy;
+						Graphics aBackdrop(*g);
+						aBackdrop.SetColorizeImages(true); aBackdrop.SetColor(aColor);
+						aBackdrop.DrawImageMatrix(aRightWide, aMatrix, aWideRect);
+						restore.track = &aTrack; restore.force = aTrack.mForceDontRender;
+						aTrack.mForceDontRender = true;
+					}
+				}
+			}
+		}
+		aSelectorReanim->DrawRenderGroup(g, RENDER_GROUP_NORMAL);
+
+	}
 
 	Reanimation* aWoodSignReanim = mApp->ReanimationGet(mWoodSignID);
 	aWoodSignReanim->DrawRenderGroup(g, RENDER_GROUP_NORMAL);

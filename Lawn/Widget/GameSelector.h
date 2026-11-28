@@ -4,6 +4,7 @@
 #include "../../ConstEnums.h"
 #include "../../SexyAppFramework/Widget.h"
 #include "../../SexyAppFramework/ButtonListener.h"
+#include "../../SexyAppFramework/SharedImage.h"
 #include "AchievementsScreen.h"
 #include "ZombatarScreen.h"
 #include "MoreScreen.h"
@@ -63,6 +64,7 @@ private:
 
 public:
     LawnApp*                    mApp;                       //+0x8C
+    Sexy::SharedImageRef        mClassicRightWide;
     Sexy::DDImage*              mGithubImage;
     Sexy::Widget*               mGithubIconHitbox;
     Sexy::Widget*               mCoopHelpIconHitbox;
