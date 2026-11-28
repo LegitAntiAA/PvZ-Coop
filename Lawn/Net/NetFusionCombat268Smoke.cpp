@@ -12,6 +12,7 @@
 #include "../Fusion/FusionNative.h"
 #include "../Fusion/FusionNativeVisual.h"
 #include "../Fusion/FusionNativeWater268.h"
+#include "../Fusion/FusionWater268Rules.h"
 #include "../Fusion/FusionNativeChomper268.h"
 #include "../Fusion/FusionChomper268Rules.h"
 #include "../Fusion/FusionBasePlantRules.h"
@@ -61,7 +62,10 @@ struct State
     std::set<std::string> frames;std::map<std::string,int> draws;
     std::set<uint16_t> poolBaselineProof,poolRuntimeProof,typedNpcProof377;
 }s;
-const auto& Specs(){return groups[s.group];}
+bool DeathReferenceFixture377()
+{static const bool enabled=[](){const char* p=std::getenv("PVZ_COOP_SMOKE_FUSION_CAPTURE_DEATH377");return p&&p[0]=='1'&&!p[1];}();return enabled;}
+const auto& Specs()
+{static const std::vector<Spec> isolated{{0,0,3},{1027,1,3}};return DeathReferenceFixture377()?isolated:groups[s.group];}
 int Expected(){return (1<<int(Specs().size()))-1;}
 const char* Role(LawnApp* a){return a->NetIsHost()?"host":"client";}
 int Slot(LawnApp* a){return a->mNetManager->GetMySlot();}
@@ -136,7 +140,7 @@ Zombie* MakeZombie(LawnApp* a,int row,float colliderCenterX,int health=20000000,
 Zombie* MakeCaptureZombie377(LawnApp* a,int row,float shadowX)
 {
     auto* b=a->mBoard;NativeSourceZombieSpawnRequest request;
-    request.kind=b->mPlantRow[row]==PLANTROW_POOL?11:0;request.row=row;request.fromWave=0;
+    request.kind=DeathReferenceFixture377()?12:b->mPlantRow[row]==PLANTROW_POOL?11:0;request.row=row;request.fromWave=0;
     request.positioned=true;request.shadowX=shadowX;
     auto* z=SpawnNativeSourceZombie(b,request);const auto* d=GetNativeSourceZombieData(z);
     if(!Require(a,z&&d&&d->kind==request.kind&&d->instanceToken&&z->mNetId&&!z->mDead,
@@ -153,15 +157,24 @@ bool Setup(LawnApp* a)
     auto* b=a->mBoard;
     if(!Require(a,a->NetIsHost()&&!b->mPaused&&!b->mPlants.mSize&&!b->mZombies.mSize,"Combat268 setup requires initial unpaused empty world")||
        !Require(a,ConfigureNativeFusionBackground(b,s.group==4?BACKGROUND_1_DAY:BACKGROUND_3_POOL),"Combat268 source terrain refused"))return false;
-    for(const auto& p:Specs())if(!MakePlant(a,p.kind,p.col,p.row))return false;
-    if(s.group==0)
+    for(const auto& p:Specs())
+    {
+        if(DeathReferenceFixture377()&&!MakePlant(a,12,p.col,p.row))return false;
+        if(!MakePlant(a,p.kind,p.col,p.row))return false;
+    }
+    if(DeathReferenceFixture377())
+    {
+        if(!MakeCaptureZombie377(a,3,820))return false;
+        NetTrace("SMOKE_COMBAT268_DEATH_FIXTURE group=1 initialPlants=0,1027 mountedOn=12 targetKind=12 targetBody=270 targetArmor=370 stagedCaptor=1051 initialFactory=1 laterFactoryBirth=1 HPWrites=0 speedWrites=0 clockWrites=0 RNGWrites=0 fullGroup=NotExecuted");
+    }
+    else if(s.group==0)
     {for(int i=0;i<3;++i)if(!MakeCaptureZombie377(a,Specs()[i].row,ShadowX(b,i)+60))return false;}
     else if(s.group==1)
     {
         // Three independent real targets let SquashKelp execute all three natural captures.
-        for(int i=0;i<3;++i)if(!MakeCaptureZombie377(a,2,ShadowX(b,0)+60+i*2))return false;
+        for(int i=0;i<3;++i)if(!MakeCaptureZombie377(a,2,ShadowX(b,0)+60+i*3*b->GetCellPitchX()))return false;
         for(int i=1;i<3;++i)if(!MakeCaptureZombie377(a,3,ShadowX(b,i)+220))return false;
-        for(int row:{2,3,4})if(!MakeCaptureZombie377(a,row,float(b->GetCellCenterX(9,row))))return false;
+        for(int row:{2,3,4})if(!MakeCaptureZombie377(a,row,row==2?ShadowX(b,0)+60+9*b->GetCellPitchX():float(b->GetCellCenterX(9,row))))return false;
     }
     else if(s.group==2)
     {
@@ -193,9 +206,10 @@ bool Setup(LawnApp* a)
         if(!MakeZombie(a,4,float(b->GetCellCenterX(4,4))))return false;
     }
     s.setup=true;s.pauseRequested=Escape(a);
-    NetTrace("SMOKE_COMBAT268_SETUP group=%d kinds=%zu targets=%zu sourceFactory=1 acquisition=NotExecuted runtimeIncomingCap=NotExecuted sourceAI=NotClaimed postSetupActorWrites=0",s.group,Specs().size(),s.zombies.size());return true;
+    if(DeathReferenceFixture377())NetTrace("SMOKE_COMBAT268_SETUP group=1 initialSourcePlants=4 laterSourcePlants=1 targets=1 stagedFactories=1 acquisition=NotExecuted postBirthStateWrites=0 fullGroup=NotExecuted");
+    else NetTrace("SMOKE_COMBAT268_SETUP group=%d kinds=%zu targets=%zu sourceFactory=1 acquisition=NotExecuted runtimeIncomingCap=NotExecuted sourceAI=NotClaimed postSetupActorWrites=0",s.group,Specs().size(),s.zombies.size());return true;
 }
-int TargetCount(){return s.group==0?3:s.group==1?8:s.group==2?4:s.group==3?7:16;}
+int TargetCount(){return DeathReferenceFixture377()?1:s.group==0?3:s.group==1?8:s.group==2?4:s.group==3?7:16;}
 bool TargetManifest(LawnApp* a)
 {
     if(s.idsReady)return true;const auto prefix=Tag("IDS")+" ";
@@ -218,7 +232,7 @@ bool TargetManifest(LawnApp* a)
     if(s.group<2)for(auto id:s.zombies)
     {
         auto* z=ZombieById(a->mBoard,id);const auto* d=GetNativeSourceZombieData(z);
-        const auto wanted=z&&a->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL?11:0;
+        const auto wanted=DeathReferenceFixture377()?12:z&&a->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL?11:0;
         if(!Require(a,z&&d&&d->kind==wanted&&d->instanceToken,"Combat268 capture377 typed peer binding differs"))return false;
         if(s.typedNpcProof377.insert(id).second)
             NetTrace("SMOKE_COMBAT268_TYPED_BIND role=%s group=%d id=%u token=%u kind=%u row=%d",Role(a),s.group,id,d->instanceToken,d->kind,z->mRow);
@@ -234,7 +248,7 @@ bool PoolPresentation(LawnApp* a,bool baseline)
         auto* z=ZombieById(b,id);
         if(s.group<2&&z)
         {
-            const auto* d=GetNativeSourceZombieData(z);const auto wanted=b->mPlantRow[z->mRow]==PLANTROW_POOL?11:0;
+            const auto* d=GetNativeSourceZombieData(z);const auto wanted=DeathReferenceFixture377()?12:b->mPlantRow[z->mRow]==PLANTROW_POOL?11:0;
             if(!Require(a,d&&d->kind==wanted&&d->instanceToken,"Combat268 capture377 lost typed source NPC identity"))return false;
         }
         if(!z||z->mZombieType!=ZOMBIE_NORMAL||z->IsDeadOrDying()||z->IsFlying()||z->mIsEating||
@@ -263,8 +277,76 @@ bool Baseline(LawnApp* a)
     }
     if(!s.baselineSamples)s.baselineSamples=Samples(a);return PoolPresentation(a,true);
 }
+
+// Initial ordinary source actors pre-damage one genuine ConeDucky. Only the
+// later source factory birth is gated by observed health; no actor is edited.
+bool ObserveDeathReference377(LawnApp* a)
+{
+    auto* b=a->mBoard;
+    if(!Require(a,a->mGameScene!=SCENE_ZOMBIES_WON,"Death reference fixture reached terminal world"))return false;
+    if(s.baseline&&!PoolPresentation(a,false))return false;
+    if(s.zombies.size()!=1||s.initialZombieHealth.size()!=1)return false;
+    auto* z=ZombieById(b,s.zombies[0]);const auto* source=GetNativeSourceZombieData(z);
+    Plant* hand=nullptr;Plant* p=nullptr;
+    while(b->IteratePlants(p))if(const auto* data=GetNativePlantData(p);!p->mDead&&data&&data->kind==1051){hand=p;break;}
+    if(a->NetIsHost()&&!b->mPaused&&!s.actors[2].id&&!Require(a,At(b,1,3,1027)!=nullptr,"Death reference natural blocker retired before bleed window"))return false;
+    if(a->NetIsHost()&&!b->mPaused&&!s.actors[2].id&&z&&source&&source->beforeDying&&source->health>=14&&source->health<=20&&z->mHelmHealth==0)
+    {
+        float x=0,y=0;if(!Require(a,z->GetShadowCenter(x,y),"Death reference target ground missing"))return false;
+        int col=-1;float best=1e9f;
+        for(int candidate=2;candidate<b->GetColumnCount();++candidate)
+        {
+            bool occupied=false;Plant* existing=nullptr;
+            while(b->IteratePlants(existing))if(existing->mIsOnBoard&&existing->mPlantCol==candidate&&existing->mRow==3){occupied=true;break;}
+            const float distance=std::abs(float(b->GetCellCenterX(candidate,3))-x);
+            if(!occupied&&distance<best){best=distance;col=candidate;}
+        }
+        if(!Require(a,col>=2&&best<=kFusionBasePixelsX,"Death reference has no genuine free capture cell"))return false;
+        hand=MakePlant(a,1051,col,3);auto* data=GetNativePlantData(hand);int grab=0;
+        if(!Require(a,hand&&data&&TryGetFusionWater268GrabTicks(data->animationSpeed,grab),"Death reference staged source factory refused"))return false;
+        const int predicted=int(std::ceil((double(source->health)-1)/(double(z->mBodyMaxHealth)*.001)))+2;
+        if(!Require(a,predicted>grab+5&&predicted<grab+kFusionWater268SinkTicks-5,"Death reference natural bleed window does not fit grab/sink"))return false;
+        float hx=0,hy=0;const auto rect=z->GetZombieRect();
+        if(!Require(a,hand->GetShadowCenter(hx,hy)&&hx-kFusionBasePixelsX<=rect.mX+rect.mWidth&&hx+kFusionBasePixelsX>=rect.mX&&hy-GetNativeFusionPixelsY(b)<=rect.mY+rect.mHeight&&hy+GetNativeFusionPixelsY(b)>=rect.mY,"Death reference factory cell is outside actual source capture collider"))return false;
+        auto* blocker=At(b,1,3,1027);
+        NetTrace("SMOKE_COMBAT268_STAGED_FACTORY role=host group=1 kind=1051 plant=%u token=%u target=%u sourceHealth=%.9g beforeDying=1 targetArmor=%d predictedDeathTicks=%d grabTicks=%d sinkTicks=%d blockerHP=%d tick=%d stagedFactoryBirth=1 HPWrites=0 speedWrites=0 clockWrites=0 RNGWrites=0 fullGroup=NotExecuted",hand->mNetId,data->instanceToken,z->mNetId,source->health,z->mHelmHealth,predicted,grab,kFusionWater268SinkTicks,blocker?blocker->mPlantHealth:-1,b->mMainCounter);
+    }
+    if(hand)
+    {
+        const auto* data=GetNativePlantData(hand);
+        if(!s.actors[2].id){s.actors[2]={hand->mNetId,data->instanceToken};NetTrace("SMOKE_COMBAT268_BIRTH role=%s group=1 index=2 kind=1051 id=%u token=%u health=%d stagedFactoryBirth=1",Role(a),hand->mNetId,data->instanceToken,hand->mPlantHealth);}
+        s.phases[2]|=1<<data->batchMode;
+        if(data->waterTargetId&&(data->batchMode==1||data->batchMode==2))
+        {
+            auto* held=ZombieById(b,data->waterTargetId);const auto* typed=GetNativeSourceZombieData(held);
+            if(!Require(a,held&&NativeWater268ZombieCaptured(held)&&typed&&NativeSourceZombieDataValid(*typed,held->mBodyMaxHealth),"Death reference held source identity invalid"))return false;
+            if(!s.captureQuerySeen377[2])
+            {
+                const auto* body=a->ReanimationTryToGet(held->mBodyReanimID);
+                NetTrace("SMOKE_COMBAT268_CAPTURE_QUERY role=%s group=1 index=2 kind=1051 plant=%u target=%u mode=%u query=1 metadataValid=1 originSpeed=%.9g velX=%.9g animRate=%.9g",Role(a),hand->mNetId,held->mNetId,data->batchMode,typed->originSpeed,held->mVelX,body?body->mAnimRate:0.f);
+                s.captureQuerySeen377[2]=true;
+            }
+            s.targetCaptured[0]=true;
+        }
+    }
+    if(z){if(z->mBodyHealth<s.initialZombieHealth[0])s.targetDamaged[0]=true;}
+    else
+    {
+        if(!Require(a,s.targetCaptured[0],"Death reference target retired before the staged source capture"))return false;
+        if(!s.targetRetired[0])NetTrace("SMOKE_COMBAT268_NPC_RETIRED role=%s group=1 index=0 id=%u priorDamage=%d priorCapture=1",Role(a),s.zombies[0],s.targetDamaged[0]?1:0);
+        s.targetRetired[0]=true;
+    }
+    if(!hand&&s.actors[2].id&&!s.retired[2])
+    {
+        if(!Require(a,(s.phases[2]&(1<<1))&&(s.phases[2]&(1<<2)),"Death reference hand retired without actual grab/sink"))return false;
+        s.retired[2]=true;NetTrace("SMOKE_COMBAT268_RETIRE role=%s group=1 index=2 kind=1051 id=%u token=%u captures=1 stagedFactoryBirth=1",Role(a),s.actors[2].id,s.actors[2].token);
+    }
+    return true;
+}
+
 bool Observe(LawnApp* a)
 {
+    if(DeathReferenceFixture377())return ObserveDeathReference377(a);
     auto* b=a->mBoard;const int elapsed=s.start<0?0:b->mMainCounter-s.start;
     if(!Require(a,a->mGameScene!=SCENE_ZOMBIES_WON,"Combat268 controls reached terminal world"))return false;
     if(s.baseline&&!PoolPresentation(a,false))return false;
@@ -337,6 +419,7 @@ bool Observe(LawnApp* a)
         auto* z=ZombieById(b,s.zombies[i]);
         if(!z)
         {
+            if(!s.targetCaptured[i]&&!s.targetDamaged[i])NetTrace("SMOKE_COMBAT268_UNOBSERVED_RETIRE role=%s group=%d index=%zu id=%u elapsed=%d priorDamage=0 priorCapture=0",Role(a),s.group,i,s.zombies[i],elapsed);
             if(!Require(a,s.targetCaptured[i]||s.targetDamaged[i],"Combat268 target vanished without observed capture or actual damage"))return false;
             if(!s.targetRetired[i])NetTrace("SMOKE_COMBAT268_NPC_RETIRED role=%s group=%d index=%zu id=%u priorDamage=%d priorCapture=%d",Role(a),s.group,i,s.zombies[i],s.targetDamaged[i]?1:0,s.targetCaptured[i]?1:0);
             s.targetRetired[i]=true;continue;
@@ -425,6 +508,7 @@ bool NetSmokeUpdateFusionCombat268(LawnApp* a)
             if(!Require(a,selected[0]>='0'&&selected[0]<='4'&&!selected[1],"Combat268 group selector must be one digit0..4"))return true;
             s.selectedGroup=s.group=selected[0]-'0';
         }
+        if(!Require(a,!DeathReferenceFixture377()||s.group==1,"Isolated death reference fixture requires Combat group1"))return true;
         NetTrace("SMOKE_COMBAT268_SCOPE role=%s selectedGroup=%d groupsExpected=%d sourcePlantsExpected=%zu",Role(a),s.selectedGroup,s.selectedGroup<0?5:1,s.selectedGroup<0?std::size_t(18):Specs().size());
     }
     if(s.stage==0)
@@ -510,6 +594,7 @@ bool NetSmokeUpdateFusionCombat268(LawnApp* a)
     else if(s.stage==5)
     {
         if(b->mPaused)return true;if(!Observe(a))return true;if(a->mCoopSmokeResultWritten)return true;
+        if(DeathReferenceFixture377())return true; // External scoped proof, never full-group completion.
         const int minimum=s.group==3?12300:s.group==4?1500:300;
         if(b->mMainCounter-s.start<minimum||!Complete(a)||!Barrier(a,"EFFECTS"))return true;
         s.pauseRequested=false;Advance(a,6);

@@ -15,6 +15,7 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeDroppedCards269.h"
+#include "FusionNativeWater268.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionDayZombie273Rules.h"
 #include "NativeSpecialZombie269.h"
@@ -134,7 +135,11 @@ bool Points(const Ref& r)
 // the existing projection of freeze/butter speed, not newly advanced clocks.
 bool ClearDeathStatus(const Ref& r)
 {
- auto* z=r.Get();if(!z)return true;const bool frozen=z->mIceTrapCounter>0;
+ auto* z=r.Get();if(!z)return true;
+ // Release active capture ownership before retained native death
+ // presentation. The hand keeps its existing grab/sink timers.
+ NativeWater268ZombieRemoving(z);
+ const bool frozen=z->mIceTrapCounter>0;
  if(frozen){z->RemoveIceTrap();if(!(z=r.Get()))return true;}
  if(auto* cold=GetNativeZombieColdData(z))
  {if(frozen)cold->level=0;cold->frozenTicks=0;cold->chilledTicks=z->mChilledCounter;}
