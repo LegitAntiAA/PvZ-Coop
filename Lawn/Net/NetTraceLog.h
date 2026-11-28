@@ -12,8 +12,10 @@
 #include <cstdint>
 #include <cstring>
 #include <cstdio>
+#include <deque>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <regex>
 #include <string>
@@ -26,66 +28,210 @@ class Log
 {
 public:
     static constexpr uint64_t FileLimit=2ULL*1024*1024, RetentionLimit=24ULL*1024*1024;
-    Log():mFlusher([this]{std::unique_lock<std::mutex> lock(mMutex);while(!mStop){mWake.wait_for(lock,std::chrono::seconds(1));if(mFile){const auto now=GetTickCount64();for(auto& item:mFormats)if(now-item.second.at>=(item.second.important?1000ULL:10000ULL)){Summary(item.first,item.second);item.second.at=now;}if(mFile){const auto before=mFull?GetTickCount64():0;fflush(mFile);if(mFull)IoMarker("TRACE_IO_FLUSH",0,0,GetTickCount64()-before);}}}}){}
-    ~Log(){{std::lock_guard<std::mutex> lock(mMutex);mStop=true;}mWake.notify_all();mFlusher.join();Close();}
+    static constexpr size_t QueueByteLimit=8ULL*1024*1024, QueueRecordLimit=8192;
+    // Internal deterministic test seam. Production uses the null default; no
+    // environment switch or callback ever runs on a producer thread.
+    using WorkerIoHook=void(*)(void*);
+    explicit Log(WorkerIoHook hook=nullptr,void* context=nullptr):mWorkerHook(hook),mWorkerContext(context),mFlusher([this]{Run();}){}
+    ~Log()
+    {
+        try{Close();}catch(...){}
+        {std::lock_guard<std::mutex> lock(mMutex);mStop=true;}
+        mWake.notify_all();mFlusher.join();
+    }
     void Open(const std::filesystem::path& directory,const char* role,bool full,unsigned protocol)
     {
-        std::lock_guard<std::mutex> lock(mMutex);CloseLocked();mFull=full;mDiagnostics.store(full,std::memory_order_relaxed);mSequence=0;mFormats.clear();
-        std::error_code ec;std::filesystem::create_directories(directory,ec);if(ec)return;
-        mDirectory=std::filesystem::absolute(directory,ec).lexically_normal();if(ec||!SafeDirectory())return;
-        SYSTEMTIME t{};GetLocalTime(&t);char stem[128];
-        const char* safeRole=role&&std::string(role)=="host"?"host":role&&std::string(role)=="client"?"client":"unknown";
-        sprintf_s(stem,"coop_%s%04u%02u%02u_%02u%02u%02u_%s_%lu_",full?"full_":"",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,safeRole,GetCurrentProcessId());mStem=stem;
-        if(!NewPart())return;
-        char header[256];sprintf_s(header,"PvZ Co-op diagnostic trace role=%s protocol=%u pid=%lu policy=%s fileLimit=%llu retentionLimit=%llu\n",safeRole,protocol,GetCurrentProcessId(),full?"FULL_EXPLICIT_UNBOUNDED":"BUFFERED_AGGREGATED",FileLimit,RetentionLimit);
-        Raw(header);fflush(mFile);Prune();
+        std::lock_guard<std::mutex> control(mControlMutex);
+        auto completion=std::make_shared<Completion>();
+        Work work;work.kind=Kind::Open;work.directory=directory;work.full=full;work.protocol=protocol;work.completion=completion;
+        work.role=role&&std::string(role)=="host"?"host":role&&std::string(role)=="client"?"client":"unknown";
+        {
+            std::lock_guard<std::mutex> lock(mMutex);
+            if(mWorkerExited.load(std::memory_order_relaxed))return;
+            SummariesLocked();GapLocked();mFormats.clear();mFull=full;
+            ++mQueuedRecords;mQueue.push_back(std::move(work));mAccepting.store(true,std::memory_order_relaxed);
+            mDroppedRecords.store(0,std::memory_order_relaxed);mSinkFailed.store(false,std::memory_order_relaxed);
+        }
+        mWake.notify_one();Wait(completion);
     }
-    void Close(){std::lock_guard<std::mutex> lock(mMutex);CloseLocked();}
+    void Flush(){Barrier(Kind::Flush);}
+    void Close(){Barrier(Kind::Close);}
+    uint64_t DroppedRecords()const{return mDroppedRecords.load(std::memory_order_relaxed);}
+    bool SinkFailed()const{return mSinkFailed.load(std::memory_order_relaxed);}
     void Write(const char* format,va_list args)
     {
-        const bool diagnostic=mDiagnostics.load(std::memory_order_relaxed);
-        const auto before=diagnostic?GetTickCount64():0;
-        std::unique_lock<std::mutex> lock(mMutex);
-        // Declared after the lock: every return records after the original event,
-        // while the file is still protected, including the full-trace fast path.
-        ProducerObservation observation(*this,diagnostic&&mFull,diagnostic?GetTickCount64()-before:0);
-        if(!mFile||!format)return;
+        if(!format||!mAccepting.load(std::memory_order_relaxed))return;
+        const Stamp stamp=CaptureStamp();
         char message[16384];const int length=vsnprintf(message,sizeof(message),format,args);
         if(length<0)strcpy_s(message,"[trace formatting failed]");
         else if(size_t(length)>=sizeof(message))strcpy_s(message+sizeof(message)-32,32," [trace truncated at 16KiB]");
-        if(mFull){Emit(message);return;}
-        const bool important=Important(message);const ULONGLONG now=GetTickCount64();
-        std::string key(format, strnlen_s(format,2048));
-        auto found=mFormats.find(key);
-        if(found==mFormats.end())
         {
-            if(mFormats.size()>=256){auto oldest=mFormats.begin();Summary(oldest->first,oldest->second);mFormats.erase(oldest);}
-            found=mFormats.emplace(std::move(key),Entry{}).first;
+            std::lock_guard<std::mutex> lock(mMutex);
+            if(!mAccepting.load(std::memory_order_relaxed))return;
+            if(mFull)EnqueueLocked(stamp,message,false);
+            else
+            {
+                const bool important=Important(message);const ULONGLONG now=GetTickCount64();
+                std::string key(format,strnlen_s(format,2048));auto found=mFormats.find(key);
+                if(found==mFormats.end())
+                {
+                    if(mFormats.size()>=256){auto oldest=mFormats.begin();SummaryLocked(oldest->second);mFormats.erase(oldest);}
+                    found=mFormats.emplace(std::move(key),Entry{}).first;
+                }
+                auto& entry=found->second;++entry.total;entry.important|=important;
+                entry.latest.assign(message,(std::min)(size_t(2048),strlen(message)));entry.stamp=stamp;
+                if(entry.total<=3){EnqueueLocked(stamp,message,important);entry.at=now;}
+                else{++entry.suppressed;if(now-entry.at>=(entry.important?1000ULL:10000ULL)){SummaryLocked(entry);entry.at=now;}}
+            }
         }
-        auto& entry=found->second;++entry.total;entry.important|=important;
-        entry.latest.assign(message,(std::min)(size_t(2048),strlen(message)));
-        if(entry.total<=3){Emit(message);entry.at=now;if(important)fflush(mFile);return;}
-        ++entry.suppressed;
-        if(now-entry.at>=(entry.important?1000ULL:10000ULL)){Summary(found->first,entry);entry.at=now;}
+        mWake.notify_one();
     }
 private:
-    struct ProducerObservation
+    struct Stamp{SYSTEMTIME time{};DWORD tid=0;};
+    struct Completion{std::mutex mutex;std::condition_variable wake;bool done=false;};
+    enum class Kind{Record,Open,Flush,Close};
+    struct Work
     {
-        Log& log;bool enabled;ULONGLONG wait;
-        ProducerObservation(Log& owner,bool active,ULONGLONG waited):log(owner),enabled(active),wait(waited)
-        {log.mProducerIoMs=0;log.mMeasureProducerIo=enabled;}
-        ~ProducerObservation()
-        {
-            log.mMeasureProducerIo=false;
-            if(enabled)log.IoMarker("TRACE_IO_STALL",wait,log.mProducerIoMs,0);
-        }
+        Kind kind=Kind::Record;std::string line,role;std::filesystem::path directory;
+        bool full=false,flush=false;unsigned protocol=0;std::shared_ptr<Completion> completion;
     };
-    struct Entry{uint64_t total=0,suppressed=0;ULONGLONG at=0;bool important=false;std::string latest;};
-    std::mutex mMutex;std::condition_variable mWake;bool mStop=false,mFull=false;
-    std::atomic<bool> mDiagnostics{false};bool mMeasureProducerIo=false;ULONGLONG mProducerIoMs=0;
-    FILE* mFile=nullptr;uint64_t mBytes=0;unsigned mSequence=0;std::filesystem::path mDirectory,mCurrent;std::string mStem;
+    struct Entry{uint64_t total=0,suppressed=0;ULONGLONG at=0;bool important=false;std::string latest;Stamp stamp;};
+    std::mutex mMutex,mControlMutex;std::condition_variable mWake;bool mStop=false,mFull=false;
+    std::atomic<bool> mAccepting{false},mSinkFailed{false},mWorkerExited{false};std::atomic<uint64_t> mDroppedRecords{0};
+    std::deque<Work> mQueue;size_t mQueuedBytes=0,mQueuedRecords=0;
+    uint64_t mGapRecords=0,mGapBytes=0;Stamp mGapFirst,mGapLast;
     std::map<std::string,Entry> mFormats;
-    std::thread mFlusher;
+    // The worker owns every field below. No filesystem/stdio operation uses mMutex.
+    FILE* mFile=nullptr;bool mSinkFull=false;uint64_t mBytes=0;unsigned mSequence=0;
+    std::filesystem::path mDirectory,mCurrent;std::string mStem;
+    WorkerIoHook mWorkerHook=nullptr;void* mWorkerContext=nullptr;std::thread mFlusher;
+    static Stamp CaptureStamp(){Stamp stamp;GetLocalTime(&stamp.time);stamp.tid=GetCurrentThreadId();return stamp;}
+    static std::string Line(const Stamp& stamp,const char* message)
+    {
+        const auto& t=stamp.time;char prefix[96];sprintf_s(prefix,"[%04u-%02u-%02u %02u:%02u:%02u] [tid=%lu] ",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,stamp.tid);
+        std::string line;line.reserve(strlen(prefix)+strlen(message)+1);line.append(prefix);line.append(message);line.push_back('\n');return line;
+    }
+    static void Wait(const std::shared_ptr<Completion>& completion)
+    {std::unique_lock<std::mutex> lock(completion->mutex);completion->wake.wait(lock,[&]{return completion->done;});}
+    static void Complete(const std::shared_ptr<Completion>& completion)
+    {if(completion){{std::lock_guard<std::mutex> lock(completion->mutex);completion->done=true;}completion->wake.notify_all();}}
+    void Barrier(Kind kind)
+    {
+        std::lock_guard<std::mutex> control(mControlMutex);
+        auto completion=std::make_shared<Completion>();Work work;work.kind=kind;work.completion=completion;
+        {
+            std::lock_guard<std::mutex> lock(mMutex);
+            if(mWorkerExited.load(std::memory_order_relaxed))return;
+            SummariesLocked();GapLocked();++mQueuedRecords;mQueue.push_back(std::move(work));
+            if(kind==Kind::Close){mAccepting.store(false,std::memory_order_relaxed);mFormats.clear();}
+        }
+        mWake.notify_one();Wait(completion);
+    }
+    void GapLocked()
+    {
+        if(!mGapRecords)return;
+        char message[384];sprintf_s(message,"TRACE_QUEUE_OVERFLOW droppedRecords=%llu droppedBytes=%llu firstTid=%lu lastTid=%lu evidenceIncomplete=1 policy=DROP_NEW_EXPLICIT_GAP queueByteLimit=%zu queueRecordLimit=%zu",mGapRecords,mGapBytes,mGapFirst.tid,mGapLast.tid,QueueByteLimit,QueueRecordLimit);
+        Work work;work.line=Line(mGapFirst,message);mQueuedBytes+=work.line.size();++mQueuedRecords;
+        mQueue.push_back(std::move(work));mGapRecords=0;mGapBytes=0;
+    }
+    void EnqueueLocked(const Stamp& stamp,const char* message,bool flush)
+    {
+        auto line=Line(stamp,message);
+        // Reserve one bounded gap record (<=512 bytes) and one lifecycle control.
+        // Existing gaps count against both caps; a stream of service records
+        // therefore cannot bypass the record/byte limits.
+        const size_t extraRecords=mGapRecords?2:1,extraBytes=line.size()+(mGapRecords?512:0);
+        if(mQueuedRecords+extraRecords>QueueRecordLimit-2||mQueuedBytes>QueueByteLimit-512||extraBytes>QueueByteLimit-512-mQueuedBytes)
+        {
+            if(!mGapRecords)mGapFirst=stamp;mGapLast=stamp;++mGapRecords;mGapBytes+=line.size();
+            mDroppedRecords.fetch_add(1,std::memory_order_relaxed);return;
+        }
+        // A recovered queue records the gap before any later accepted message.
+        GapLocked();Work work;work.line=std::move(line);work.flush=flush;
+        mQueuedBytes+=work.line.size();++mQueuedRecords;mQueue.push_back(std::move(work));
+    }
+    void SummaryLocked(Entry& entry)
+    {
+        if(!entry.suppressed)return;char counts[160];sprintf_s(counts,"TRACE_REPEAT total=%llu suppressed=%llu important=%d latest=",entry.total,entry.suppressed,entry.important?1:0);
+        EnqueueLocked(entry.stamp,(std::string(counts)+entry.latest).c_str(),entry.important);entry.suppressed=0;
+    }
+    void SummariesLocked(){for(auto& item:mFormats)SummaryLocked(item.second);}
+    void Run() noexcept
+    {
+        try{Pump();}
+        catch(...)
+        {
+            mSinkFailed.store(true,std::memory_order_relaxed);
+            {
+                std::lock_guard<std::mutex> lock(mMutex);
+                mAccepting.store(false,std::memory_order_relaxed);
+            }
+            // Fatal-worker Close/Flush barriers cannot complete before close I/O.
+            // New controls may queue while this close runs; they wait below.
+            if(mFile){fclose(mFile);mFile=nullptr;}
+            std::deque<Work> pending;
+            {
+                std::lock_guard<std::mutex> lock(mMutex);
+                mWorkerExited.store(true,std::memory_order_relaxed);
+                mAccepting.store(false,std::memory_order_relaxed);mSinkFailed.store(true,std::memory_order_relaxed);
+                pending.swap(mQueue);mQueuedBytes=0;mQueuedRecords=0;
+            }
+            for(auto& work:pending)Complete(work.completion);
+        }
+    }
+    void Pump()
+    {
+        using Clock=std::chrono::steady_clock;auto deadline=Clock::now()+std::chrono::seconds(1);
+        for(;;)
+        {
+            std::deque<Work> batch;bool periodic=false;
+            {
+                std::unique_lock<std::mutex> lock(mMutex);
+                mWake.wait_until(lock,deadline,[&]{return mStop||!mQueue.empty()||mGapRecords;});
+                if(mStop&&mQueue.empty()&&!mGapRecords)break;
+                periodic=Clock::now()>=deadline;
+                if(periodic)
+                {
+                    const auto now=GetTickCount64();for(auto& item:mFormats)if(now-item.second.at>=(item.second.important?1000ULL:10000ULL)){SummaryLocked(item.second);item.second.at=now;}
+                }
+                GapLocked();batch.swap(mQueue);mQueuedBytes=0;mQueuedRecords=0;
+            }
+            // This hook deliberately blocks outside the producer lock in tests.
+            try{if(mWorkerHook)mWorkerHook(mWorkerContext);}catch(...){mSinkFailed.store(true,std::memory_order_relaxed);}
+            for(auto& work:batch)
+            {
+                try
+                {
+                    switch(work.kind)
+                    {
+                    case Kind::Record:SinkEmit(work.line);if(work.flush)SinkFlush();break;
+                    case Kind::Open:SinkOpen(work);break;
+                    case Kind::Flush:SinkFlush();break;
+                    case Kind::Close:SinkClose();break;
+                    }
+                }
+                catch(...){mSinkFailed.store(true,std::memory_order_relaxed);if(mFile){fclose(mFile);mFile=nullptr;}}
+                Complete(work.completion);
+            }
+            if(periodic)
+            {
+                try{SinkFlush();}catch(...){mSinkFailed.store(true,std::memory_order_relaxed);if(mFile){fclose(mFile);mFile=nullptr;}}
+                deadline=Clock::now()+std::chrono::seconds(1);
+            }
+        }
+        SinkClose(); // Stop also closes the worker-owned sink if a caller failed to enqueue Close.
+    }
+    void SinkOpen(const Work& work)
+    {
+        SinkClose();mSinkFull=work.full;mSequence=0;
+        std::error_code ec;std::filesystem::create_directories(work.directory,ec);if(ec){mSinkFailed.store(true,std::memory_order_relaxed);return;}
+        mDirectory=std::filesystem::absolute(work.directory,ec).lexically_normal();if(ec||!SafeDirectory()){mSinkFailed.store(true,std::memory_order_relaxed);return;}
+        SYSTEMTIME t{};GetLocalTime(&t);char stem[128];
+        sprintf_s(stem,"coop_%s%04u%02u%02u_%02u%02u%02u_%s_%lu_",mSinkFull?"full_":"",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,work.role.c_str(),GetCurrentProcessId());mStem=stem;
+        if(!NewPart()){mSinkFailed.store(true,std::memory_order_relaxed);return;}
+        char header[384];sprintf_s(header,"PvZ Co-op diagnostic trace role=%s protocol=%u pid=%lu policy=%s fileLimit=%llu retentionLimit=%llu queueByteLimit=%zu queueRecordLimit=%zu overflow=DROP_NEW_EXPLICIT_GAP\n",work.role.c_str(),work.protocol,GetCurrentProcessId(),mSinkFull?"FULL_EXPLICIT_UNBOUNDED":"BUFFERED_AGGREGATED",FileLimit,RetentionLimit,QueueByteLimit,QueueRecordLimit);
+        Raw(header);SinkFlush();Prune();
+    }
     static bool Important(std::string message)
     {
         for(char& c:message)c=char(tolower(static_cast<unsigned char>(c)));
@@ -118,7 +264,7 @@ private:
     }
     void Prune()
     {
-        if(mFull||!SafeDirectory())return;
+        if(mSinkFull||!SafeDirectory())return;
         struct Item{std::filesystem::path path;uint64_t size;std::filesystem::file_time_type time;};std::vector<Item> files;uint64_t total=mBytes;
         static const std::wregex owned(L"^coop_[0-9]{8}_[0-9]{6}_(host|client|unknown)_[0-9]+(_[0-9]{6})?\\.log$");
         std::error_code ec;
@@ -142,28 +288,29 @@ private:
             CloseHandle(file);
         }
     }
-    void Raw(const char* text){if(mFile){const size_t length=strlen(text);mBytes+=fwrite(text,1,length,mFile);}}
-    void IoMarker(const char* tag,ULONGLONG wait,ULONGLONG emit,ULONGLONG flush)
+    void Raw(const char* text)
     {
-        if(!mFile||!mFull||(wait<=50&&emit<=50&&flush<=50))return;
-        char message[192];sprintf_s(message,"%s waitMs=%llu emitIoMs=%llu workerFlushMs=%llu thresholdMs=50 diagnostic=1",tag,wait,emit,flush);
-        // Direct sink only: never calls NetTrace/Write or measures its own marker.
-        Emit(message);
+        if(!mFile)return;const size_t length=strlen(text),written=fwrite(text,1,length,mFile);mBytes+=written;
+        if(written!=length)mSinkFailed.store(true,std::memory_order_relaxed);
     }
-    void Emit(const char* message)
+    void SinkEmit(const std::string& line)
     {
-        if(!mFile)return;SYSTEMTIME t{};GetLocalTime(&t);char prefix[96];sprintf_s(prefix,"[%04u-%02u-%02u %02u:%02u:%02u] [tid=%lu] ",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,GetCurrentThreadId());
-        const uint64_t bytes=strlen(prefix)+strlen(message)+1;
-        if(!mFull&&mBytes+bytes>FileLimit){fclose(mFile);mFile=nullptr;if(!NewPart())return;Prune();}
-        const auto ioAt=mMeasureProducerIo?GetTickCount64():0;
-        Raw(prefix);Raw(message);Raw("\n");
-        if(mMeasureProducerIo)mProducerIoMs+=GetTickCount64()-ioAt;
+        if(!mFile)return;
+        if(!mSinkFull&&mBytes+line.size()>FileLimit){fclose(mFile);mFile=nullptr;if(!NewPart()){mSinkFailed.store(true,std::memory_order_relaxed);return;}Prune();}
+        Raw(line.c_str());
     }
-    void Summary(const std::string&,Entry& entry)
+    void SinkFlush()
     {
-        if(!entry.suppressed)return;char counts[160];sprintf_s(counts,"TRACE_REPEAT total=%llu suppressed=%llu important=%d latest=",entry.total,entry.suppressed,entry.important?1:0);
-        Emit((std::string(counts)+entry.latest).c_str());entry.suppressed=0;if(entry.important&&mFile)fflush(mFile);
+        if(!mFile)return;const auto before=mSinkFull?GetTickCount64():0;
+        if(fflush(mFile))mSinkFailed.store(true,std::memory_order_relaxed);
+        const auto elapsed=mSinkFull?GetTickCount64()-before:0;
+        if(elapsed>50)
+        {char message[192];sprintf_s(message,"TRACE_IO_FLUSH waitMs=0 emitIoMs=0 workerFlushMs=%llu thresholdMs=50 diagnostic=1",elapsed);SinkEmit(Line(CaptureStamp(),message));}
     }
-    void CloseLocked(){if(!mFile)return;for(auto& item:mFormats)Summary(item.first,item.second);Emit("--- trace closed ---");if(mFile)fclose(mFile);mFile=nullptr;mFormats.clear();}
+    void SinkClose()
+    {
+        if(!mFile)return;SinkEmit(Line(CaptureStamp(),"--- trace closed ---"));
+        if(mFile&&fclose(mFile))mSinkFailed.store(true,std::memory_order_relaxed);mFile=nullptr;
+    }
 };
 }

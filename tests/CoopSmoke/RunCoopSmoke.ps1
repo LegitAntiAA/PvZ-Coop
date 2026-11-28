@@ -419,7 +419,11 @@ function Get-CombinedLogText {
         }
     }
 
-    return $builder.ToString()
+    $text = $builder.ToString()
+    if ($text -match '(?m)^\[[^\r\n]+\] \[tid=\d+\] TRACE_QUEUE_OVERFLOW\b') {
+        throw ('Trace evidence incomplete: logger queue overflow in ' + $LogDirectory)
+    }
+    return $text
 }
 
 function Wait-ForLogPattern {
