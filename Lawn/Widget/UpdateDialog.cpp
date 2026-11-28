@@ -190,13 +190,12 @@ void UpdateDialog::Draw(Graphics* g)
     if(own&&(mSnapshot.totalBytes||mSnapshot.receivedBytes)&&
         (mSnapshot.phase==Phase::Downloading||mSnapshot.phase==Phase::Preparing||mSnapshot.phase==Phase::Ready))
     {
-        const Rect bar(61,mHeight-166,mWidth-122,25);
         const long double fraction=mSnapshot.phase==Phase::Ready?1.0L:mSnapshot.totalBytes?std::clamp(static_cast<long double>(mSnapshot.receivedBytes)/mSnapshot.totalBytes,0.0L,1.0L):0.0L;
-        if(IMAGE_LOADBAR_DIRT)g->DrawImage(IMAGE_LOADBAR_DIRT,bar,Rect(0,0,IMAGE_LOADBAR_DIRT->GetWidth(),IMAGE_LOADBAR_DIRT->GetHeight()));
-        else{g->SetColor(Color(55,39,23));g->FillRect(bar);}
-        g->PushState();g->ClipRect(bar.mX,bar.mY,static_cast<int>(bar.mWidth*fraction),bar.mHeight);
-        if(IMAGE_LOADBAR_GRASS)g->DrawImage(IMAGE_LOADBAR_GRASS,bar,Rect(0,0,IMAGE_LOADBAR_GRASS->GetWidth(),IMAGE_LOADBAR_GRASS->GetHeight()));
-        else{g->SetColor(Color(105,157,49));g->FillRect(bar);}g->PopState();
+        // Use the TitleScreen artwork at its native size and original offsets.
+        const int barX=(mWidth-IMAGE_LOADBAR_DIRT->GetWidth())/2,grassY=mHeight-190;
+        g->DrawImage(IMAGE_LOADBAR_DIRT,barX,grassY+18);
+        g->PushState();g->ClipRect(barX-2,grassY,static_cast<int>(IMAGE_LOADBAR_GRASS->GetWidth()*fraction),IMAGE_LOADBAR_GRASS->GetHeight());
+        g->DrawImage(IMAGE_LOADBAR_GRASS,barX-2,grassY);g->PopState();
         const auto bytes=[&](uint64_t count)
         {
             const char* unit="update.bytes";double value=static_cast<double>(count);
@@ -206,7 +205,7 @@ void UpdateDialog::Draw(Graphics* g)
             return StrFormat(_S("%.1f "),value)+Text(unit);
         };
         const SexyString progress=mSnapshot.totalBytes?bytes(mSnapshot.receivedBytes)+_S(" / ")+bytes(mSnapshot.totalBytes):Text("update.downloaded")+_S(": ")+bytes(mSnapshot.receivedBytes);
-        NetUi::Literal(g,FONT_BRIANNETOD12,progress,mWidth/2,mHeight-123,NetUi::Cream(),0);
+        NetUi::Literal(g,FONT_BRIANNETOD12,progress,mWidth/2,grassY+51,NetUi::Cream(),0);
     }
 }
 

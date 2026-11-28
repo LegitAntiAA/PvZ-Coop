@@ -30,6 +30,7 @@
 #include "../../SexyAppFramework/WidgetManager.h"
 #include "../../Sexy.TodLib/TodStringFile.h"
 #include "../../GameConstants.h"
+#include <algorithm>
 
 static float gFlowerCenter[3][2] = { { 765.0f, 483.0f }, { 663.0f, 455.0f }, { 701.0f, 439.0f } };  //0x665430
 
@@ -837,7 +838,26 @@ void GameSelector::Draw(Graphics* g)
 #endif
 	}
 
-	aSelectorReanim->DrawRenderGroup(g, 1);  // "SelectorScreen_BG"
+	{
+		// The authored opaque gradient is 800x600. Cover the viewport behind
+		// the native foreground, keeping buttons and their hitboxes unchanged.
+		struct RestoreBackdropMatrix
+		{
+			Reanimation* reanim;
+			SexyTransform2D matrix;
+			~RestoreBackdropMatrix() { reanim->mOverlayMatrix = matrix; }
+		} restore{aSelectorReanim, aSelectorReanim->mOverlayMatrix};
+		const float cover = (std::max)(float(mApp->mWidth) / BOARD_WIDTH, float(mApp->mHeight) / BOARD_HEIGHT);
+		if (cover > 1.0f)
+		{
+			auto& matrix = aSelectorReanim->mOverlayMatrix;
+			matrix.m00 *= cover; matrix.m01 *= cover;
+			matrix.m10 *= cover; matrix.m11 *= cover;
+			matrix.m02 += (1.0f-cover) * (restore.matrix.m00*BOARD_WIDTH*0.5f + restore.matrix.m01*BOARD_HEIGHT*0.5f);
+			matrix.m12 += (1.0f-cover) * (restore.matrix.m10*BOARD_WIDTH*0.5f + restore.matrix.m11*BOARD_HEIGHT*0.5f);
+		}
+		aSelectorReanim->DrawRenderGroup(g, 1);  // "SelectorScreen_BG"
+	}
 
 	for (int i = 0; i < 6; i++)
 	{

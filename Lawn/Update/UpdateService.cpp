@@ -369,7 +369,9 @@ struct UpdateService::Impl
             {const auto trusted=TrustedRussianBackup(options.installRoot,&cancelled);for(const auto& file:plan.files)if(Normal(file.path)=="main.pak"&&(file.sha256!=trusted.sha256||file.size!=trusted.size))return false;}
             for(const auto& file:plan.files)
             {const auto path=Child(root/L"stage",file.path);NoReparse(path,options.installRoot);if(!Matches(path,file.size,file.sha256,&cancelled))return false;}
-            SetPlan(plan);{std::lock_guard lock(mutex);readyRoot=root;}Change(Phase::Ready);return true;
+            uint64_t total=0;for(const auto& file:plan.downloads)total+=file.size;
+            SetPlan(plan);{std::lock_guard lock(mutex);readyRoot=root;snapshot.receivedBytes=snapshot.totalBytes=total;}
+            Change(Phase::Ready);return true;
         }
         catch(const Cancelled&){throw;}
         catch(...){return false;}
