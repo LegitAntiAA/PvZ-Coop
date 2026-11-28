@@ -475,7 +475,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 			packetIds.insert(id);
 			const auto& data = metadata->data;
 			const uint8_t nativeType = static_cast<uint8_t>(LawnFusion::GetNativeSeedForPlant(data.kind));
-			if (type != nativeType || owner != data.owner || origin != data.randomOrigin) return false;
+			if (type != nativeType || scan.mData[start + 3] != 255 || owner != data.owner || origin != data.randomOrigin) return false;
             if(data.kind==245&&frame.selection.phase==LawnFusion::FusionBankPhase::Playing&&
                LawnFusion::FusionAdventureBankPolicy308(frame.adventure)!=LawnFusion::FusionBankPolicy::SourceConveyor&&
                LawnFusion::HasFusionTravelAdvanced360(frame.travelBuff369,32))
@@ -1396,7 +1396,13 @@ bool NetDay273AllocationCapacity(Board* board,const NetBuffer& body,const LawnFu
                 ++reanims;const auto reanim=mower.mType==LAWNMOWER_POOL?REANIM_POOL_CLEANER:mower.mType==LAWNMOWER_ROOF?REANIM_ROOF_CLEANER:REANIM_LAWNMOWER;
                 if(!plainDefinition(reanim))return reject("mower-definition",section,type);
             }
-            else if(section==5&&type!=GRIDITEM_LADDER)return reject("only-source-native-ladder-grid",section,type);
+            else if(section==5)
+            {
+                const auto state=scan.ReadU8Or(),col=scan.ReadU8Or(),row=scan.ReadU8Or();
+                const auto counter=scan.ReadI32Or();
+                if(!board->IsValidGridCell(col,row)||!LawnFusion::IsNativeSourceCellItem313(uint8_t(type),state,counter))
+                    return reject("invalid-source-cell-item",section,type);
+            }
             scan.mReadPos=start+sizes[section];
         }
     }
@@ -3974,7 +3980,16 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 	{
 		NetSeedPacketWire aWire = {};
 		if (!NetDecodeMysterySeedSnapshot(b, aWire, aMysteryLimits, (uint8_t)NUM_SEED_TYPES,
-			NetIsValidSeedPacketType, NetIsValidSlotMachineSeed))
+			NetIsValidSeedPacketType, NetIsValidSlotMachineSeed, [&](const NetMysterySeedSnapshot& packet)
+			{
+				if (!aNativeFusion) return NetMysteryPlantValid(packet.mType, packet.mImitater, aMysteryLimits);
+				// Fusion carrier seeds are implementation aliases. Their actual card
+				// identity and origin were preflighted above against the source bank.
+				return packet.mImitater == 255 && std::any_of(aFusionFrame.packets.begin(), aFusionFrame.packets.end(),
+					[&](const auto& record) { return record.id == packet.mId && record.data.owner == packet.mOwner &&
+						record.data.randomOrigin == packet.mOriginLevel &&
+						uint8_t(LawnFusion::GetNativeSeedForPlant(record.data.kind)) == packet.mType; });
+			}))
 		{
 			NetTrace("snapshot seed rejected index=%d remaining=%zu", i, b.Remaining());
 			return;

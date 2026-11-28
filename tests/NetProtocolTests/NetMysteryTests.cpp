@@ -151,6 +151,37 @@ void RevealBarrier()
 	CHECK(!NetEncodeMysteryStart(state, output, limits) && output.mData.size() == 1);
 }
 
+void CarrierSnapshotPolicy()
+{
+	NetMysterySeedSnapshot carrier;
+	carrier.mId = 25; carrier.mType = 48; carrier.mOwner = 1; carrier.mOriginLevel = 7;
+	carrier.mActive = 1; carrier.mCooldown = 0;
+	const auto sourceValid = [](const NetMysterySeedSnapshot& packet) {
+		return packet.mId == 25 && packet.mType == 48 && packet.mImitater == 255 &&
+			packet.mOwner == 1 && packet.mOriginLevel == 7;
+	};
+	const auto packetValid = [](uint8_t value) { return value == 255 || value < 80; };
+	const auto slotValid = [](uint8_t value) { return value == 255 || value < 4; };
+	NetMysterySeedSnapshot decoded;
+	Buffer wire = SnapshotBytes(carrier);
+	CHECK(!DecodeSnapshot(wire, decoded) && wire.mReadPos == 0); // Classic Imitater still needs a target.
+	CHECK(NetDecodeMysterySeedSnapshot(wire, decoded, limits, 53, packetValid, slotValid, sourceValid));
+	CHECK(SnapshotBytes(decoded).mData == SnapshotBytes(carrier).mData);
+	for (int mutation = 0; mutation < 6; ++mutation)
+	{
+		auto bad = carrier;
+		if (mutation == 0) bad.mId = 26;
+		if (mutation == 1) bad.mType = 47;
+		if (mutation == 2) bad.mImitater = 0;
+		if (mutation == 3) bad.mOwner = 2;
+		if (mutation == 4) bad.mOriginLevel = 8;
+		if (mutation == 5) bad.mRefreshing = 1; // Shared structural checks still apply.
+		wire = SnapshotBytes(bad); decoded = carrier;
+		CHECK(!NetDecodeMysterySeedSnapshot(wire, decoded, limits, 53, packetValid, slotValid, sourceValid));
+		CHECK(wire.mReadPos == 0 && SnapshotBytes(decoded).mData == SnapshotBytes(carrier).mData);
+	}
+}
+
 void SnapshotAndSave()
 {
 	NetMysterySeedSnapshot state;
@@ -261,7 +292,7 @@ NetMysteryTestResult RunNetMysteryTests()
 {
 	checks = failures = 0;
 	std::printf("[ RUN      ] Mystery.CommitRevealSnapshotSaveMigration\n");
-	CommitCards(); RevealBarrier(); SnapshotAndSave();
+	CommitCards(); RevealBarrier(); CarrierSnapshotPolicy(); SnapshotAndSave();
 	std::printf(failures ? "[  FAILED  ] Mystery\n" : "[       OK ] Mystery\n");
 	return {checks, failures};
 }

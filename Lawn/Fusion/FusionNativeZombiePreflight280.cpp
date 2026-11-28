@@ -134,8 +134,8 @@ bool CanAllocateNativeSourceZombieBatch280(Board* board,std::span<const uint16_t
         FusionSourceDeathBudget319 peak;
         return IsNativeSourceWorld313(board)&&GetNativeSourceZombieBirthBudget319(board,actualKinds,peak,error)&&CanAllocateNativeSourceBudget319(board,peak,error);
     }
-    if(board->mApp->NetIsClient()||board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING||!board->mTDPath.empty()||board->mGridItems.mSize)
-    {if(error)*error="Source NPC batch requires the active host ordinary world without Tower/grid initializers.";return false;}
+    if(board->mApp->NetIsClient()||board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING||!IsNativeSourceWorld313(board))
+    {if(error)*error="Source NPC batch requires the active host ordinary source world with valid native cell items.";return false;}
     std::vector<uint16_t> unique;if(!BuildFusionSourceZombieClosure280(actualKinds,unique,error))return false;
     for(auto kind:unique)
     {

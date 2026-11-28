@@ -157,9 +157,10 @@ inline uint8_t NetSeedRefreshWireFlag(uint16_t refreshTime, bool refreshing)
 	return refreshTime > 0 && refreshing ? 1 : 0;
 }
 
-template <class Buffer, class PacketValidator, class SlotValidator>
+template <class Buffer, class PacketValidator, class SlotValidator, class RevealedValidator>
 inline bool NetDecodeMysterySeedSnapshot(Buffer& buffer, NetMysterySeedSnapshot& state,
-	const NetMysteryLimits& limits, uint8_t ordinarySeedCount, PacketValidator packetValid, SlotValidator slotValid)
+	const NetMysteryLimits&, uint8_t ordinarySeedCount, PacketValidator packetValid, SlotValidator slotValid,
+	RevealedValidator revealedValid)
 {
 	const size_t start = buffer.mReadPos;
 	NetMysterySeedSnapshot candidate;
@@ -190,11 +191,19 @@ inline bool NetDecodeMysterySeedSnapshot(Buffer& buffer, NetMysterySeedSnapshot&
 	else
 	{
 		valid = valid && candidate.mId != 0;
-		if (candidate.mOriginLevel) valid = valid && NetMysteryPlantValid(candidate.mType, candidate.mImitater, limits);
+		if (candidate.mOriginLevel) valid = valid && revealedValid(candidate);
 	}
 	if (!valid) { buffer.mReadPos = start; return false; }
 	state = candidate;
 	return true;
+}
+
+template <class Buffer, class PacketValidator, class SlotValidator>
+inline bool NetDecodeMysterySeedSnapshot(Buffer& buffer, NetMysterySeedSnapshot& state,
+	const NetMysteryLimits& limits, uint8_t ordinarySeedCount, PacketValidator packetValid, SlotValidator slotValid)
+{
+	return NetDecodeMysterySeedSnapshot(buffer, state, limits, ordinarySeedCount, packetValid, slotValid,
+		[&](const NetMysterySeedSnapshot& packet) { return NetMysteryPlantValid(packet.mType, packet.mImitater, limits); });
 }
 
 inline bool NetMigrateMysteryOrigin(uint32_t saveVersion, uint8_t& origin)

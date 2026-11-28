@@ -13,6 +13,11 @@
 
 namespace LawnFusion
 {
+bool IsNativeSourceCellItem313(uint8_t type, uint8_t state, int counter)
+{
+    return state == GRIDITEM_STATE_NORMAL &&
+        (type == GRIDITEM_LADDER || (type == GRIDITEM_CRATER && counter > 0 && counter <= 18000));
+}
 namespace
 {
 ReanimationHolder* Holder(Board* b)
@@ -41,7 +46,13 @@ bool IsNativeSourceWorld313(const Board* b)
     }
     GridItem* item=nullptr;
     while(const_cast<Board*>(b)->mGridItems.IterateNext(item))
-        if(!item->mDead&&item->mGridItemType!=GRIDITEM_LADDER)return false;
+    {
+        if(item->mDead)continue;
+        // Doom's native crater and the source ladder are ordinary cell items,
+        // not foreign scene initializers. Keep their real geometry/state gates.
+        if(item->mBoard!=b||item->mApp!=b->mApp||!b->IsValidGridCell(item->mGridX,item->mGridY)||
+           !IsNativeSourceCellItem313(uint8_t(item->mGridItemType),uint8_t(item->mGridItemState),item->mGridItemCounter))return false;
+    }
     return true;
 }
 bool RegisterNativeSourceGraphClock313(Reanimation* r,bool owned)

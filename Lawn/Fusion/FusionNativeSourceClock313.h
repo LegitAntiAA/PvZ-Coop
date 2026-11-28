@@ -8,6 +8,7 @@ struct NativeSourceGraph313State;
 // Actual ordinary Day/Night/Pool/Fog geometry. Admission of a particular
 // controller, row and resource closure remains the family's responsibility.
 bool IsNativeSourceWorld313(const Board*);
+bool IsNativeSourceCellItem313(uint8_t type, uint8_t state, int counter);
 NativeSourceGraph313State* EditNativeSourceGraph313(Zombie*,bool create=false);
 const NativeSourceGraph313State* GetNativeSourceGraph313(const Zombie*);
 bool IsNativeSourceZombieInitializing313(const Zombie*);

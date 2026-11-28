@@ -92,7 +92,7 @@ bool IsNativeSourceAdventureGrassWorld281(const Board* b)
         !c->epoch||c->epoch!=b->mApp->mNativeFusionEpoch||
         !source||(source->scene!=0&&source->scene!=1)||source->rows!=5||source->columns!=10||
         int(b->mBackground)!=source->scene||b->GetColumnCount()!=10||GetNativeFusionRowCount(b)!=5||
-        !b->mTDPath.empty()||b->mGridItems.mSize)return false;
+        !IsNativeSourceWorld313(b))return false;
     for(int row=0;row<5;++row)
     {
         if(b->mPlantRow[row]!=PLANTROW_NORMAL)return false;
