@@ -8,6 +8,7 @@
 #include "../Resources.h"
 #include "MessageWidget.h"
 #include "../SexyAppFramework/Font.h"
+#include "../SexyAppFramework/ResourceManager.h"
 #include "../Sexy.TodLib/FilterEffect.h"
 #include "../SexyAppFramework/SexyMatrix.h"
 #include "../LawnApp.h"
@@ -276,7 +277,7 @@ void SeedPacketDrawSeed(Graphics* g, float x, float y, SeedType theSeedType, See
 		if (theSeedType == SeedType::SEED_ZOMBIE_BUNGEE)
 		{
 			g->mClipRect.mY = y + theOffsetY + 10 + gSexyAppBase->mDDInterface->mWideScreenOffsetY;
-			y -= 180;
+			y -= 600.0f * g->mScaleY;
 		}
 		if (theSeedType == SeedType::SEED_ZOMBIE_POLEVAULTER)
 		{
@@ -321,11 +322,18 @@ static void DrawSeedPacketInternal(Graphics* g, float x, float y, SeedType theSe
 		theSeedType == SeedType::SEED_ZOMBIQUARIUM_TROPHY ? 8 : 2;
 	if (theFusionPacket) aPacketBackground = theFusionPacket->isExtra ? 1 : 2;
 
+	Image* aPvPZombiePacketBackground = nullptr;
+	if (aPacketBackground == 2 && gLawnApp->mBoard && gLawnApp->mBoard->IsPvPMode() &&
+		Challenge::IsZombieSeedType(aSeedType))
+	{
+		aPvPZombiePacketBackground = gLawnApp->mResourceManager->GetImage("IMAGE_SEEDPACKET_ZOMBIE_LARGER");
+	}
+
 	//if (g->mScaleX > 1 || g->mScaleY > 1)
 	{
 		if (aPacketBackground == 0)	TodDrawImageScaledF(g, Sexy::IMAGE_SEEDPACKETIMITATER_LARGER, x, y, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
 		else if (aPacketBackground == 1) TodDrawImageScaledF(g, Sexy::IMAGE_SEEDPACKETUPGRADE_LARGER, x, y, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
-		else if (aPacketBackground == 2) TodDrawImageScaledF(g, Sexy::IMAGE_SEEDPACKET_LARGER, x, y, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
+		else if (aPacketBackground == 2) TodDrawImageScaledF(g, aPvPZombiePacketBackground ? aPvPZombiePacketBackground : Sexy::IMAGE_SEEDPACKET_LARGER, x, y, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
 		else
 		{
 			TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, aPacketBackground, 0, g->mScaleX, g->mScaleY);
@@ -602,7 +610,10 @@ static void DrawSeedPacketInternal(Graphics* g, float x, float y, SeedType theSe
 		g->SetColor(Color(64, 64, 64, 255));
 		g->SetColorizeImages(true);
 		g->ClipRect(x, y, SEED_PACKET_WIDTH * g->mScaleX, aDarknessHeight * g->mScaleY);
-		TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, aPacketBackground, 0, g->mScaleX, g->mScaleY);
+		if (aPvPZombiePacketBackground)
+			TodDrawImageScaledF(g, aPvPZombiePacketBackground, x, y, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
+		else
+			TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, aPacketBackground, 0, g->mScaleX, g->mScaleY);
 		if (aDrawSeedInMiddle)
 		{
 			aDrawPortrait();
@@ -820,9 +831,10 @@ void SeedPacket::Draw(Graphics* g)
 
 			const SexyString aCostStr = StrFormat(_S("%d"), aCost);
 
-			Font* aTextFont = Sexy::FONT_PICO129;
-			int aTextOffsetX = 32 - aTextFont->StringWidth(aCostStr);
-			int aTextOffsetY = aTextFont->GetAscent() + 54;
+			Font* aTextFont = isPvPZombiePacket ? Sexy::FONT_BRIANNETOD12 : Sexy::FONT_PICO129;
+			int aTextWidth = aTextFont->StringWidth(aCostStr);
+			int aTextOffsetX = isPvPZombiePacket ? (34 - aTextWidth) / 2 : 32 - aTextWidth;
+			int aTextOffsetY = isPvPZombiePacket ? 67 : aTextFont->GetAscent() + 54;
 			if (g->mScaleX == 1.0f && g->mScaleY == 1.0f)
 			{
 				TodDrawString(g, aCostStr, mOffsetX + aTextOffsetX, aTextOffsetY, aTextFont, Color::Black, DS_ALIGN_LEFT);

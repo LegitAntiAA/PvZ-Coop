@@ -1412,9 +1412,9 @@ try {
         $clientPvpPassive = [regex]::Match($clientLog, $pvpPassivePattern)
         if (-not $hostPvpPassive.Success -or -not $clientPvpPassive.Success -or
             $hostPvpPassive.Groups[2].Value -ne $clientPvpPassive.Groups[2].Value -or
-            [int]$hostPvpPassive.Groups[3].Value -ne 50 -or
-            [int]$clientPvpPassive.Groups[3].Value -ne 50) {
-            throw "PvP passive brain award was missing, not exactly +50, or not synchronized."
+            [int]$hostPvpPassive.Groups[3].Value -ne 25 -or
+            [int]$clientPvpPassive.Groups[3].Value -ne 25) {
+            throw "PvP passive brain award was missing, not exactly +25, or not synchronized."
         }
     }
 

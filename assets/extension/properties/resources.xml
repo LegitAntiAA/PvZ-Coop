@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
 <ResourceManifest>
-    
+    <Resources id="LoadingImages">
+        <SetDefaults path="extension/images" idprefix="IMAGE_" />
+        <Image id="SEEDPACKET_ZOMBIE_LARGER" path="SeedPacketZombie_Larger" />
+    </Resources>
 </ResourceManifest>
-        
