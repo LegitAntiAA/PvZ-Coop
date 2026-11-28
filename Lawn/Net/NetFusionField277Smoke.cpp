@@ -38,8 +38,8 @@
 namespace
 {
 using namespace LawnFusion;using LawnNet::NetTrace;
-constexpr std::array<uint8_t,3> backgrounds={BACKGROUND_2_NIGHT,BACKGROUND_3_POOL,BACKGROUND_1_DAY};
-constexpr std::array<const char*,3> names={"night","pool","day"};
+constexpr std::array<uint8_t,5> backgrounds={BACKGROUND_2_NIGHT,BACKGROUND_3_POOL,BACKGROUND_4_FOG,BACKGROUND_5_ROOF,BACKGROUND_1_DAY};
+constexpr std::array<const char*,5> names={"night","pool","fog","roof","day"};
 struct Ref{uint16_t id=0;uint32_t token=0,localUID=0;ReanimationID body=REANIMATIONID_NULL;};
 struct Water
 {
@@ -55,6 +55,9 @@ struct State
     uint32_t waterUID=0,canonicalGrid=0;const TodParticleDefinition* waterDefinition=nullptr;const TodParticleDefinition* previousWaterDefinition=nullptr;
     std::array<Ref,4> plants{};std::set<std::string> frames;std::map<std::string,int> draws;
 }s;
+bool DayBiome(){return backgrounds[size_t(s.group)]==BACKGROUND_1_DAY;}
+uint16_t WaterResource(){return backgrounds[size_t(s.group)]==BACKGROUND_3_POOL?6000:backgrounds[size_t(s.group)]==BACKGROUND_4_FOG?6001:0;}
+bool WaterBiome(){return WaterResource()!=0;}
 bool nodePathsDone=false;
 bool Enabled(const char* name){const auto* v=std::getenv(name);return v&&std::strcmp(v,"1")==0;}
 int Slot(LawnApp* a){return a->mNetManager->GetMySlot();}
@@ -115,12 +118,18 @@ bool NodePaths(LawnApp* a)
         executable.resize(length);const auto source=std::filesystem::path(executable).parent_path()/L"fusion"/L"pilot"/L"background2"/L"animation.json";
         std::ifstream input(source);if(!check(bool(input),"Field277 actual full Night package missing"))return false;
         using Json=nlohmann::json;const auto original=Json::parse(input);
-        constexpr const char* duplicate="floor0/ice/road/ice";
-        unsigned copies=0;for(const auto& node:original.at("nodes"))if(node.at("path")==duplicate)++copies;
-        if(!check(copies==11&&original.at("nodes").size()==90&&original.at("sprites").size()==68,
-            "Field277 genuine full Night hierarchy was stripped or duplicate closure changed"))return false;
+        if(!check(original.at("sourcePrefab")=="Resources/background/prefab/Night.prefab"&&
+            original.at("nodes").size()==15&&original.at("sprites").size()==8,
+            "Field277 genuine 4.1 Night hierarchy differs"))return false;
+        // 4.1 Night removed the old repeated ice hierarchy. Preserve the
+        // ambiguity regression with an explicit private duplicate-path fixture.
+        constexpr const char* duplicate="fixture277/duplicate";
+        auto duplicateFixture=original;unsigned copies=0;
+        for(auto& node:duplicateFixture.at("nodes"))if(node.at("path")=="floor3"||node.at("path")=="floor4")
+        {node["path"]=duplicate;++copies;}
+        if(!check(copies==2,"Field277 duplicate-path fixture has no two independent floor nodes"))return false;
         FusionAnimation animation;
-        if(!check(animation.Load(a,source.string(),error),"Field277 actual native full Night Load failed"))return false;
+        if(!check(animation.LoadParsed(a,source.string(),duplicateFixture,error),"Field277 native 4.1 Night duplicate fixture Load failed"))return false;
         const auto* state=animation.GetDefaultStateName();
         if(!check(state&&*state,"Field277 actual Night default state missing"))return false;
         std::array<float,6> matrix{};bool active=false;
@@ -164,7 +173,7 @@ bool NodePaths(LawnApp* a)
             const auto destination=directory/relative;std::filesystem::create_directories(destination.parent_path());
             std::filesystem::copy_file(source.parent_path()/relative,destination,std::filesystem::copy_options::skip_existing);
         }
-        auto changed=original;auto clip=changed.at("clips").begin();
+        auto changed=duplicateFixture;auto clip=changed.at("clips").begin();
         if(!check(clip!=changed.at("clips").end()&&!clip.value().at("curves").empty(),"Field277 actual Night has no valid curve to clone"))return false;
         const auto clipName=clip.key();clip.value().at("curves").at(0)["path"]=duplicate;
         const auto ambiguous=directory/L"ambiguous-curve.json";
@@ -181,7 +190,7 @@ bool NodePaths(LawnApp* a)
         if(!check(missingState&&allowed.TryGetNodeTransform("bg/bg",matrix,missingState,0)&&matrix==backgroundMatrix&&
             allowed.TryGetNodeActivity("bg/bg",active,missingState,0)&&active,"Field277 missing-curve no-op damaged the genuine unique hierarchy"))return false;
         nodePathsDone=true;
-        NetTrace("SMOKE_FIELD277_NODEPATHS role=%s checks=%u fullNightNodes=90 fullNightSprites=68 duplicateIndexedNodes=11 actualNativeLoads=3 uniqueMatrixActivity=1 ambiguousQueriesUnchanged=1 ambiguousOptionsUnchanged=9 ambiguousCurveExactError=1 missingCurveNoop=1 privateCopies=2 runtimeAssetsWritten=0 fakeDrawCalls=0",Role(a),checks);
+        NetTrace("SMOKE_FIELD277_NODEPATHS role=%s checks=%u fullNightNodes=15 fullNightSprites=8 sourceVersion=4.1 syntheticDuplicateIndexedNodes=2 actualNativeLoads=3 uniqueMatrixActivity=1 ambiguousQueriesUnchanged=1 ambiguousOptionsUnchanged=9 ambiguousCurveExactError=1 missingCurveNoop=1 privateCopies=2 runtimeAssetsWritten=0 fakeDrawCalls=0",Role(a),checks);
         return true;
     }
     catch(const std::exception& e)
@@ -238,15 +247,17 @@ bool Setup(LawnApp* a)
 }
 bool Geometry(LawnApp* a)
 {
-    auto* b=a->mBoard;const int rows=s.group==1?6:5;
-    if(!Require(a,unsigned(b->mBackground)==backgrounds[size_t(s.group)]&&b->GetColumnCount()==10&&GetNativeFusionRowCount(b)==rows,
+    auto* b=a->mBoard;const int rows=GetNativeFusionRowCount(b);
+    if(!Require(a,unsigned(b->mBackground)==backgrounds[size_t(s.group)]&&b->GetColumnCount()==10&&rows==(WaterBiome()?6:5),
         "Field277 actual native biome/ten-column geometry differs"))return false;
     for(int row=0;row<rows;++row)for(int col=0;col<10;++col)
     {
-        const int x=b->GetCellCenterX(col,row),y=b->GridToPixelY(col,row)+40;const bool water=s.group==1&&(row==2||row==3);
+        const int x=b->GetCellCenterX(col,row),y=b->GridToPixelY(col,row)+40;const bool water=WaterBiome()&&(row==2||row==3);
+        // Native Fusion Roof is logically normal/grass; source art and slope
+        // do not introduce a separate grid-square enum or change cell input.
         if(!Require(a,b->IsValidGridCell(col,row)&&b->PixelToGridX(x,y)==col&&b->PixelToGridY(x,y)==row&&
             b->mPlantRow[row]==(water?PLANTROW_POOL:PLANTROW_NORMAL)&&
-            b->GetGridSquareTypeAt(col,row)==(water?GRIDSQUARE_POOL:GRIDSQUARE_GRASS),"Field277 cell roundtrip/row terrain failed, including last column/Pool row5"))return false;
+            b->GetGridSquareTypeAt(col,row)==(water?GRIDSQUARE_POOL:GRIDSQUARE_GRASS),"Field277 cell roundtrip/row terrain failed, including last column/PoolFog row5/Roof slope"))return false;
     }
     return true;
 }
@@ -312,20 +323,25 @@ bool WaterState(LawnApp* a,const NativeFieldView277& view,Water& out)
 {
     auto* holder=a->mEffectSystem?a->mEffectSystem->mParticleHolder:nullptr;if(!holder)return false;
     unsigned owners=0;TodParticleSystem* ps=nullptr;
-    if(s.group!=1)
+    if(!WaterBiome())
     {
-        if(!Require(a,!view.waterResource&&!view.waterSystemId,"Field277 non-Pool biome retained its source water owner"))return false;
+        if(!Require(a,!view.waterResource&&!view.waterSystemId,"Field277 dry biome retained its source water owner"))return false;
         while(holder->mParticleSystems.IterateNext(ps))if(!ps->mDead&&s.previousWaterDefinition&&ps->mParticleDef==s.previousWaterDefinition)++owners;
-        return Require(a,!owners,"Field277 previous Pool water leaked into a fresh biome/epoch");
+        return Require(a,!owners,"Field277 previous water leaked into a fresh dry biome/epoch");
     }
     if(!view.waterSystemId)return false;
     ps=holder->mParticleSystems.DataArrayTryToGet(view.waterSystemId);
-    if(!Require(a,view.waterResource==6000&&ps&&!ps->mDead&&!ps->mIsAttachment&&ps->mEffectType==PARTICLE_FUSION_EMBEDDED269&&
-        ps->mParticleHolder==holder&&ps->mParticleDef&&std::isfinite(view.waterX)&&std::isfinite(view.waterY),"Field277 source6000 is not an actual independent native Tod owner"))return false;
+    if(!Require(a,view.waterResource==WaterResource()&&ps&&!ps->mDead&&!ps->mIsAttachment&&ps->mEffectType==PARTICLE_FUSION_EMBEDDED269&&
+        ps->mParticleHolder==holder&&ps->mParticleDef&&std::isfinite(view.waterX)&&std::isfinite(view.waterY),"Field277 source6000/6001 is not an actual independent native Tod owner"))return false;
     if(!s.waterUID){s.waterUID=view.waterSystemId;s.waterDefinition=ps->mParticleDef;}
-    if(!Require(a,s.waterUID==view.waterSystemId&&s.waterDefinition==ps->mParticleDef,"Field277 Pool water owner restarted/replaced during pause/resume"))return false;
-    TodParticleSystem* other=nullptr;while(holder->mParticleSystems.IterateNext(other))if(!other->mDead&&other->mParticleDef==s.waterDefinition)++owners;
-    if(!Require(a,owners==1,"Field277 source6000 has duplicate native owners"))return false;
+    if(!Require(a,s.waterUID==view.waterSystemId&&s.waterDefinition==ps->mParticleDef,"Field277 water owner restarted/replaced during pause/resume"))return false;
+    unsigned previousOwners=0;TodParticleSystem* other=nullptr;
+    while(holder->mParticleSystems.IterateNext(other))if(!other->mDead)
+    {
+        if(other->mParticleDef==s.waterDefinition)++owners;
+        if(s.previousWaterDefinition&&s.previousWaterDefinition!=s.waterDefinition&&other->mParticleDef==s.previousWaterDefinition)++previousOwners;
+    }
+    if(!Require(a,owners==1&&!previousOwners,"Field277 source6000/6001 duplicated or previous water leaked across biomes"))return false;
     LawnNet::NetBuffer clock;clock.WriteU32(s.waterUID);
     for(auto* node=ps->mEmitterList.mHead;node;node=node->mNext)
     {
@@ -360,12 +376,12 @@ bool WaterState(LawnApp* a,const NativeFieldView277& view,Water& out)
 bool Observe(LawnApp* a,bool pref,bool bind,Water& water)
 {
     if(!Geometry(a)||!Actors(a,bind)||!Preference(a,pref))return false;
-    NativeFieldView277 view;if(!Field(a,pref,s.group!=2,view))return false;
+    NativeFieldView277 view;if(!Field(a,pref,!DayBiome(),view))return false;
     return WaterState(a,view,water);
 }
 void CaseDone(LawnApp* a)
 {
-    NetTrace("SMOKE_FIELD277_CASE role=%s biome=%s epoch=%u corners=4 fullUIDTokenBody=1 canonicalHP=1 nativeGridRoundtrips=%d source6000=%d waterOwner=%u localPauseFreeze=%d localResumeAdvance=%d acquisition=NotExecuted postFactoryActorWrites=0",Role(a),names[size_t(s.group)],s.epoch,(s.group==1?6:5)*10,s.group==1?1:0,s.waterUID,s.group!=2?1:0,s.group!=2?1:0);
+    NetTrace("SMOKE_FIELD277_CASE role=%s biome=%s epoch=%u corners=4 fullUIDTokenBody=1 canonicalHP=1 nativeGridRoundtrips=%d source6000=%d source6001=%d waterResource=%u waterOwner=%u localPauseFreeze=%d localResumeAdvance=%d acquisition=NotExecuted postFactoryActorWrites=0",Role(a),names[size_t(s.group)],s.epoch,GetNativeFusionRowCount(a->mBoard)*10,WaterResource()==6000?1:0,WaterResource()==6001?1:0,unsigned(WaterResource()),s.waterUID,!DayBiome()?1:0,!DayBiome()?1:0);
     Advance(a,20);
 }
 }
@@ -389,15 +405,15 @@ bool NetSmokeUpdateFusionField277(LawnApp* a)
         if(a->NetIsClient()){if(Send(a,"F277_BEGIN"))Advance(a,1);return true;}
         if(!Has(a,1,"F277_BEGIN"))return true;std::string error;
         if(!Require(a,a->StartFusionValidation(&error),error.empty()?"Field277 native validation start failed":error.c_str()))return true;
-        NetTrace("SMOKE_FIELD277_BEGIN role=host freshEpochs=3 hostDayPreference=0 clientDayPreference=1 configWritesByFixture=0");Advance(a,1);return true;
+        NetTrace("SMOKE_FIELD277_BEGIN role=host freshEpochs=5 hostDayPreference=0 clientDayPreference=1 configWritesByFixture=0");Advance(a,1);return true;
     }
     if(s.stage==20)
     {
         if(!Barrier(a,"NEXT"))return true;
-        if(s.group==2)
+        if(size_t(s.group)+1==backgrounds.size())
         {
-            if(!Require(a,s.totalFrames==11,"Field277 missing mandatory fresh native frames"))return true;
-            NetTrace("SMOKE_FIELD277_COMPLETE role=%s epochs=3 biomes=Night,Pool,Day freshFrames=11 geometry10columns=1 lastColumn9=1 PoolRow5=1 sameActorsAcrossLocalSkins=1 NightPoolSourceOnly=1 hiddenFIELDNoninteractive=1 PoolSource6000NativeOwner=1 actualParticleAlphaCoverage=1 localPauseFreezeResume=1 DayIndependentSDLChoices=2 nativeSaveLoadPrivateINI=1 postFactoryHPClockRNGWrites=0 fullPoolCampaign=NotExecuted FogRoof=NotExecuted processRestart=NotExecuted ClassicGameplay=NotExecuted",Role(a));
+            if(!Require(a,s.totalFrames==17,"Field277 missing mandatory fresh native frames"))return true;
+            NetTrace("SMOKE_FIELD277_COMPLETE role=%s epochs=5 biomes=Night,Pool,Fog,Roof,Day freshFrames=17 geometry10columns=1 lastColumn9=1 PoolFogRow5=1 RoofLogicalGrass=1 sameActorsAcrossLocalSkins=1 NightPoolFogRoofSourceOnly=1 hiddenFIELDNoninteractive=1 PoolSource6000NativeOwner=1 FogSource6001NativeOwner=1 actualParticleAlphaCoverage=1 localPauseFreezeResume=1 DayIndependentSDLChoices=2 nativeSaveLoadPrivateINI=1 postFactoryHPClockRNGWrites=0 fullPoolFogRoofCampaign=NotExecuted processRestart=NotExecuted ClassicGameplay=NotExecuted",Role(a));
             a->CoopSmokeWriteResult(true,nullptr);return true;
         }
         State next;next.group=s.group+1;next.previousEpoch=s.epoch;next.started=s.started;next.chat=s.chat;next.initialPref=s.initialPref;next.totalFrames=s.totalFrames;
@@ -428,11 +444,11 @@ bool NetSmokeUpdateFusionField277(LawnApp* a)
     {
         if(unsigned(b->mBackground)!=backgrounds[size_t(s.group)]||b->mPlants.mSize!=4)return true;
         Water water;if(!Observe(a,s.initialPref,true,water))return true;
-        if(s.group!=2&&!s.hiddenClicked){s.hiddenClicked=FieldClick(a,true);s.actionTick=GetTickCount();s.samples=Samples(a);return true;}
-        if(s.group!=2&&(GetTickCount()-s.actionTick<300||Samples(a)-s.samples<2))return true;
-        if(!Preference(a,s.initialPref)||!Capture(a,s.group==0?"source":s.group==1?"water":"initial")||!Proof(a,"INITIAL"))return true;
-        if(s.group==1)NetTrace("SMOKE_FIELD277_WATER role=%s system=%u emitters=%u particles=%u visible=%u effectiveAlpha=%.5f renderAABB=(%.3f,%.3f,%.3f,%.3f) nativeRenderParamsOnly=1 fakeDrawCalls=0",Role(a),s.waterUID,water.emitters,water.particles,water.visible,water.alpha,water.left,water.top,water.right,water.bottom);
-        Advance(a,s.group==2?8:5);
+        if(!DayBiome()&&!s.hiddenClicked){s.hiddenClicked=FieldClick(a,true);s.actionTick=GetTickCount();s.samples=Samples(a);return true;}
+        if(!DayBiome()&&(GetTickCount()-s.actionTick<300||Samples(a)-s.samples<2))return true;
+        if(!Preference(a,s.initialPref)||!Capture(a,DayBiome()?"initial":WaterBiome()?"water":"source")||!Proof(a,"INITIAL"))return true;
+        if(WaterBiome())NetTrace("SMOKE_FIELD277_WATER role=%s biome=%s resource=%u system=%u emitters=%u particles=%u visible=%u effectiveAlpha=%.5f renderAABB=(%.3f,%.3f,%.3f,%.3f) nativeRenderParamsOnly=1 fakeDrawCalls=0",Role(a),names[size_t(s.group)],unsigned(WaterResource()),s.waterUID,water.emitters,water.particles,water.visible,water.alpha,water.left,water.top,water.right,water.bottom);
+        Advance(a,DayBiome()?8:5);
     }
     else if(s.stage==5)
     {
@@ -443,9 +459,9 @@ bool NetSmokeUpdateFusionField277(LawnApp* a)
     else if(s.stage==6)
     {
         Water water;if(!b->mPaused||!Observe(a,s.initialPref,false,water))return true;
-        if(!Require(a,s.group!=1||water.clock==s.pausedClock,"Field277 native source water advanced while paused"))return true;
+        if(!Require(a,!WaterBiome()||water.clock==s.pausedClock,"Field277 native source water advanced while paused"))return true;
         if(GetTickCount()-s.pauseTick<1000||Samples(a)-s.samples<2)return true;
-        if((s.group==1&&!Capture(a,"paused"))||!Proof(a,"PAUSED"))return true;
+        if((WaterBiome()&&!Capture(a,"paused"))||!Proof(a,"PAUSED"))return true;
         NetTrace("SMOKE_FIELD277_PAUSED role=%s biome=%s localClock=%08x frozenMs=%u crossPeerClockEquality=NotClaimed",Role(a),names[size_t(s.group)],water.clock,GetTickCount()-s.pauseTick);
         if(a->NetIsHost()&&!s.resumeRequested)s.resumeRequested=Escape(a);Advance(a,7);
     }
@@ -453,10 +469,10 @@ bool NetSmokeUpdateFusionField277(LawnApp* a)
     {
         if(b->mPaused)return true;Water water;if(!Observe(a,s.initialPref,false,water))return true;
         if(!s.resumeSeen){s.resumeSeen=true;s.resumeSamples=Samples(a);}
-        if(s.group==1&&water.clock!=s.pausedClock)s.waterAdvanced=true;
-        if(Samples(a)-s.resumeSamples<2||(s.group==1&&!s.waterAdvanced))return true;
-        if((s.group==1&&!Capture(a,"resumed"))||!Proof(a,"RESUMED"))return true;
-        NetTrace("SMOKE_FIELD277_RESUMED role=%s biome=%s localClock=%08x nativeOwner=%u advanced=%d",Role(a),names[size_t(s.group)],water.clock,s.waterUID,s.group==1?s.waterAdvanced:1);CaseDone(a);
+        if(WaterBiome()&&water.clock!=s.pausedClock)s.waterAdvanced=true;
+        if(Samples(a)-s.resumeSamples<2||(WaterBiome()&&!s.waterAdvanced))return true;
+        if((WaterBiome()&&!Capture(a,"resumed"))||!Proof(a,"RESUMED"))return true;
+        NetTrace("SMOKE_FIELD277_RESUMED role=%s biome=%s localClock=%08x nativeOwner=%u advanced=%d",Role(a),names[size_t(s.group)],water.clock,s.waterUID,WaterBiome()?s.waterAdvanced:1);CaseDone(a);
     }
     else if(s.stage==8||s.stage==9)
     {

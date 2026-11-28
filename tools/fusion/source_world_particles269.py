@@ -372,6 +372,16 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
      record['shaderSource']='UnityBuiltinParticle10720';record['shaderAdapter']='original material MainTex/color retained; native alpha billboard replaces builtin shader opaque/depth pipeline'
     elif shader=='9b96bf551cb095c48a0cf08916b3d634':
      shaderpath=resolve(shader);read(shaderpath);record['shaderSource']=shaderpath.relative_to(assets).as_posix();record['shaderSha256']=hashlib.sha256(shaderpath.read_bytes()).hexdigest()
+    elif shader=='b4ffd20ff7792f447b3ba009dcb9a101':
+     # 4.1 field water references the byte-identical admitted Sprite-Lit shader.
+     expected={6000:'Resources/background/prefab/Pool.prefab',6001:'Resources/background/prefab/NightPool.prefab'}
+     shaderpath=resolve(shader);shadertext=read(shaderpath)
+     shaderhash=hashlib.sha256(shaderpath.read_bytes()).hexdigest()
+     materialhash=hashlib.sha256(mt.replace(shader,'9b96bf551cb095c48a0cf08916b3d634').encode()).hexdigest()
+     if scope_ids is None or prefab!=expected.get(source_id) or shaderhash!='39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc' or materialhash!='15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236':
+      raise ValueError('4.1 field Sprite-Lit exact source/material profile differs')
+     record['shaderSource']=shaderpath.relative_to(assets).as_posix();record['shaderSha256']=shaderhash
+     record['sourceShaderIdentityProof']={'oldGuid':'9b96bf551cb095c48a0cf08916b3d634','newGuid':shader,'sourceShaderBytesIdentical':True,'materialNormalizedShaderGuidSha256':materialhash,'sourceShaderTextIsDummy':'DummyShaderTextExporter' in shadertext,'policy':'existing native-alpha compatibility projection only; no compiled URP/shader parity claim'}
     elif shader=='bec799651b2ac204aa54e4b93aaa2d42':
      saved=block(mt,'m_SavedProperties');floats=block(saved,'m_Floats');colors=block(saved,'m_Colors');texture=block(block(saved,'m_TexEnvs'),'_MainTex')
      if float(e.required(floats,'_Brightness'))!=1 or float(e.required(floats,'_Transparent'))!=1 or colors.strip() not in ('','{}'):raise ValueError('Brightness native-alpha policy requires identity brightness/transparency/no material tint')

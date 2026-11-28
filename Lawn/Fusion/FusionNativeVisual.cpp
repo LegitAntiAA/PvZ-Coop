@@ -106,7 +106,7 @@ float FieldX(float sourceX) { return 76.0f+(sourceX+4.8f)*kFieldPixelsX; }
 float FieldY(float sourceY) { return 130.0f-(sourceY-2.3f)*kFieldPixelsY; }
 float FieldY277(const Board* board,float sourceY)
 {return 130.0f-(sourceY-2.3f)*float(GetNativeFusionPixelsY(board));}
-struct FieldSpec277 {BackgroundType background;uint16_t scene;const char* package;const char* plane;};
+struct FieldSpec277 {BackgroundType background;uint16_t scene;const char* package;const char* plane;const char* clip;};
 Sexy::Image* NativeFieldImage277(uint16_t scene)
 {
     switch(scene){case 1:return Sexy::IMAGE_BACKGROUND2;case 2:return Sexy::IMAGE_BACKGROUND3;
@@ -114,9 +114,9 @@ Sexy::Image* NativeFieldImage277(uint16_t scene)
 }
 const FieldSpec277* SourceFieldSpec277(const Board* board)
 {
-    static constexpr FieldSpec277 specs[]={{BACKGROUND_2_NIGHT,1,"background2","bg/bg"},
-        {BACKGROUND_3_POOL,2,"background3","bg/bg"},{BACKGROUND_4_FOG,3,"background4","bg/bg"},
-        {BACKGROUND_5_ROOF,4,"background5","bg/back/tree1"}};
+    static constexpr FieldSpec277 specs[]={{BACKGROUND_2_NIGHT,1,"background2","bg/bg","motion1"},
+        {BACKGROUND_3_POOL,2,"background3","bg/bg","motion1"},{BACKGROUND_4_FOG,3,"background4","bg/bg","motion1"},
+        {BACKGROUND_5_ROOF,4,"background5","bg/back/background","motion"}};
     if(board)for(const auto& spec:specs)if(board->mBackground==spec.background)return &spec;
     return nullptr;
 }
@@ -2681,14 +2681,14 @@ void NativeVisuals::ReconcileField(Board* board)
         visual->image=std::make_unique<Sexy::MemoryImage>(board->mApp);visual->image->Create(int(right-left),int(top-bottom));visual->image->Clear();
         Sexy::Graphics canvas(visual->image.get());canvas.SetLinearBlend(true);
         FusionAnimationDrawOptions options;options.spritePathPrefix="bg";
-        background.DrawPose(&canvas,-left,top,1,"motion1",0,nullptr,-1,1,&options);
+        background.DrawPose(&canvas,-left,top,1,spec->clip,0,nullptr,-1,1,&options);
         visual->matrix.LoadIdentity();visual->matrix.m00=kFieldPixelsX/100;visual->matrix.m11=float(GetNativeFusionPixelsY(board))/100;
         visual->matrix.m02=FieldX(rootX+(left+right)*.005f);visual->matrix.m12=FieldY277(board,rootY+(top+bottom)*.005f)+gap;
         if(spec->scene==2||spec->scene==3)
         {
             float x=0,y=0;bool active=false;const char* node="bg/bg/water/Particle System";
-            if(!background.TryGetNodeOffset(node,x,y,"motion1",0,nullptr,-1,1,&options)||
-                !background.TryGetNodeActivity(node,active,"motion1",0,nullptr,-1,1,&options)||!active)
+            if(!background.TryGetNodeOffset(node,x,y,spec->clip,0,nullptr,-1,1,&options)||
+                !background.TryGetNodeActivity(node,active,spec->clip,0,nullptr,-1,1,&options)||!active)
                 throw std::runtime_error("source biome water node is unavailable");
             visual->waterX=FieldX(rootX+x);visual->waterY=FieldY277(board,rootY+y)+gap;
         }

@@ -88,6 +88,6 @@ if(!$failure){try{
     if((Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash-ne $exeHash){throw 'Executable changed during fixture.'}
 }catch{$failure=$_.Exception.Message}}
 Ensure-Directory $run
-@{status=$(if($failure){'Failed'}else{'Passed'});error=$failure;task='W10 paired menu';executable_sha256=$exeHash;frames=$frames;board='Not started';switches='Host SDL Classic→Fusion→Classic; client authoritative lobby echo';visualReview='Pending Root inspection of both peers profile baseline/build text/source art/Classic restore';owned_cleanup=[bool]($clientStopped-and $hostStopped)}|ConvertTo-Json -Depth 6|Set-Content -LiteralPath (Join-Path $run 'summary.json') -Encoding UTF8
+@{status=$(if($failure){'Failed'}else{'Passed'});error=$failure;task='W10 paired menu';executable_sha256=$exeHash;frames=$frames;board='Not started';switches='Host SDL Classic->Fusion->Classic; client authoritative lobby echo';visualReview='Pending Root inspection of both peers profile baseline/build text/source art/Classic restore';owned_cleanup=[bool]($clientStopped-and $hostStopped)}|ConvertTo-Json -Depth 6|Set-Content -LiteralPath (Join-Path $run 'summary.json') -Encoding UTF8
 if($failure){throw ('MenuMode377 failed: '+$failure+'; '+$run)}
 Write-SmokeStatus ('MenuMode377 paired flow Passed; six native frames; visual review pending: '+$run)

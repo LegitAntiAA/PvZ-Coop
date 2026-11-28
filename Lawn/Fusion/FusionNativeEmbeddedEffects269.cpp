@@ -95,8 +95,8 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     if(plant==families.end()||plant->at("status")!="Passed")throw std::runtime_error("source embedded particle family remains blocked");
     if(field)
     {
-        const char* prefab=kind==1?"Resources/background/background2.prefab":kind==2?"Resources/background/background3.prefab":
-            kind==3?"Resources/background/background4.prefab":kind==4?"Resources/background/background5/BackgroundPrefab2.prefab":nullptr;
+        const char* prefab=kind==1?"Resources/background/prefab/Night.prefab":kind==2?"Resources/background/prefab/Pool.prefab":
+            kind==3?"Resources/background/prefab/NightPool.prefab":kind==4?"Resources/background/prefab/Roof.prefab":nullptr;
         const char* background=kind==1?"BACKGROUND_2_NIGHT":kind==2?"BACKGROUND_3_POOL":kind==3?"BACKGROUND_4_FOG":"BACKGROUND_5_ROOF";
         std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!prefab||manifest.at("ownerScope")!="nativeBoardField277"||plant->at("nativeBackground").get<std::string>()!=background||

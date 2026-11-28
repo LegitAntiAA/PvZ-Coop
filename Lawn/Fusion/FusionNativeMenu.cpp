@@ -76,8 +76,8 @@ bool NativeFusionMenu::Load(LawnApp* app,std::string& error)
         std::ifstream input(root/"menu.json");if(!input)throw std::runtime_error("source menu manifest missing");
         const auto manifest=nlohmann::json::parse(input);
         if(manifest.at("schema")!=1||manifest.at("sourceViewport")!=nlohmann::json::array({1920,1080}))throw std::runtime_error("unsupported source menu schema");
-        // An authored source variant is selected explicitly; runtime FHD/FHD2
-        // selection in the original game has not been established by primary code.
+        // The manifest supplies the authored layout for each viewport width;
+        // actions and localized button graphics remain native selector controls.
         auto next=std::make_unique<Impl>();next->app=app;
         const std::set<std::string> required{"adventure","minigame","puzzle","survival","store","almanac","zen","options","help","quit","profile"};
         for(bool narrow:{false,true})
