@@ -23,7 +23,8 @@
 #define SHOUT_THRESHOLD 0.2f 
 
 class Board;
-namespace LawnFusion { class FusionRuntime; struct FusionCommand; struct FusionStartDescriptor; }
+namespace LawnFusion { class FusionRuntime; class FusionPortraitCache; class NativeFusionMenu; struct FusionCommand; struct FusionStartDescriptor; }
+namespace LawnUpdate { class UpdateService; struct ArtifactPlan; }
 class GameSelector;
 class ChallengeDefinition;
 class SeedChooserScreen;
@@ -188,6 +189,14 @@ public:
 	LawnFusion::ContentMode mLocalContentModeBackup;
 	bool mHasRemoteContentMode;
 	std::unique_ptr<LawnFusion::FusionRuntime> mFusionRuntime;
+	std::unique_ptr<LawnFusion::FusionPortraitCache> mFusionAlmanacPortraits;
+	std::unique_ptr<LawnFusion::NativeFusionMenu> mFusionMenuVisuals;
+	std::unique_ptr<LawnUpdate::UpdateService> mUpdateService;
+	std::unique_ptr<LawnUpdate::ArtifactPlan> mEnglishLanguagePlan;
+	std::string mInstalledModLocale = "ru";
+	SexyString (*mUpdateTextResolver)(const char*) = nullptr;
+	bool mUpdateCheckStarted = false, mUpdatePromptShown = false, mUpdateServiceInitFailed = false, mModLocaleErrorShown = false;
+	uint32_t mUpdateNoticePoll = 0;
 	uint32_t mFusionNextEpoch = 1;
 	uint32_t mNativeFusionEpoch = 0;
 	uint32_t mFusionNextLocalCommand = 0;
@@ -250,6 +259,11 @@ public:
 	bool SetContentMode(LawnFusion::ContentMode theMode, std::string* theError = nullptr);
 	bool ApplyContentModeFromHost(LawnFusion::ContentMode theMode, std::string* theError = nullptr);
 	void ShowGameModes();
+	LawnUpdate::UpdateService* GetUpdateService();
+	void SetEnglishLanguagePlan(const LawnUpdate::ArtifactPlan&);
+	const std::string& GetModLocale() const { return mInstalledModLocale; }
+	void ShowUpdateDialog(bool chooseLanguage = false);
+	void UpdateUpdateNotice();
 	bool IsFusionValidationFixture() const;
 	bool StartFusionValidation(std::string* theError = nullptr);
 	bool NetOnFusionStart(LawnNet::NetBuffer& thePayload, std::string* theError = nullptr);

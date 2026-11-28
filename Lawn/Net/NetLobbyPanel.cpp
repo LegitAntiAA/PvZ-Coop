@@ -1,4 +1,5 @@
 #include "NetLobbyPanel.h"
+#include "../ModText.h"
 #include "NetManager.h"
 #include "NetOnline.h"
 #include "../../LawnApp.h"
@@ -14,6 +15,7 @@
 #include "../../SexyAppFramework/Dialog.h"
 #include "../Widget/NetUi.h"
 #include "../Widget/GameSelector.h"
+#include <charconv>
 
 using namespace LawnNet;
 
@@ -22,7 +24,31 @@ namespace
 SexyString OnlineFailureText(NetManager* theNet)
 {
 	NetOnline* anOnline = theNet ? theNet->GetOnline() : nullptr;
-	return anOnline ? StringToSexyString(anOnline->GetLastErrorMessage()) : SexyString();
+	return anOnline ? LawnModText::FromLiteral(StringToSexyString(anOnline->GetLastErrorMessage())) : SexyString();
+}
+
+SexyString ConnectionStatusText(NetManager* theNet)
+{
+    const std::string status = theNet->GetConnectStatus();
+    int port = 0, attempt = 0, total = 0;
+    const char* end = status.data()+status.size();
+    if (status.rfind("Hosting on port ", 0) == 0)
+    {
+        const auto parsed = std::from_chars(status.data()+16, end, port);
+        if (parsed.ec == std::errc() && parsed.ptr == end)
+            return StrFormat(LawnModText::Text("network.hosting_port").c_str(), port);
+    }
+    if (status.rfind("Attempt ", 0) == 0 && status.ends_with("..."))
+    {
+        const auto first = std::from_chars(status.data()+8, end-3, attempt);
+        if (first.ec == std::errc() && first.ptr < end-3 && *first.ptr == '/')
+        {
+            const auto second = std::from_chars(first.ptr+1, end-3, total);
+            if (second.ec == std::errc() && second.ptr == end-3)
+                return StrFormat(LawnModText::Text("network.connect_attempt").c_str(), attempt, total);
+        }
+    }
+    return LawnModText::FromLiteral(StringToSexyString(status));
 }
 }
 
@@ -135,7 +161,7 @@ void NetLobbyPanel::LayoutButtons()
 		return;
 	if (mCollapsed)
 	{
-		mButtons.push_back({BTN_TOGGLE, aPanel, _S("PLAY TOGETHER +"), false,
+		mButtons.push_back({BTN_TOGGLE, aPanel, LawnModText::Text("ui.play_together"), false,
 			mHoverButtonId == BTN_TOGGLE && aPanel.Contains(mLastMouseX, mLastMouseY)});
 		return;
 	}
@@ -143,23 +169,23 @@ void NetLobbyPanel::LayoutButtons()
 
 	if (!aNet->IsActive() || mTutorialPreview)
 	{
-		mButtons.push_back({BTN_ONLINE, Rect(aX, aPanel.mY + 94, 264, 42), _S("ONLINE PLAY"), false, false});
+		mButtons.push_back({BTN_ONLINE, Rect(aX, aPanel.mY + 94, 264, 42), LawnModText::Text("ui.online_play"), false, false});
 		mButtons.push_back({BTN_LAN, Rect(aX, aPanel.mY + 146, 264, 30),
-			mLanExpanded ? _S("LOCAL NETWORK  -") : _S("LOCAL NETWORK  +"), false, false});
+			mLanExpanded ? LawnModText::Text("ui.local_network") : LawnModText::Text("ui.local_network.2"), false, false});
 		if (mLanExpanded)
 		{
-			mButtons.push_back({BTN_HOST, Rect(aX, aPanel.mY + 224, 124, 34), _S("HOST LAN"), false, false});
-			mButtons.push_back({BTN_CONNECT, Rect(aX + 140, aPanel.mY + 224, 124, 34), _S("JOIN LAN"), false, false});
+			mButtons.push_back({BTN_HOST, Rect(aX, aPanel.mY + 224, 124, 34), LawnModText::Text("ui.host_lan"), false, false});
+			mButtons.push_back({BTN_CONNECT, Rect(aX + 140, aPanel.mY + 224, 124, 34), LawnModText::Text("ui.join_lan"), false, false});
 		}
 	}
 	else if (aNet->IsConnecting())
 	{
-		UiButton aCancel = { BTN_DISCONNECT, Rect(aX, aPanel.mY + 262, 264, 34), _S("CANCEL"), false, false };
+		UiButton aCancel = { BTN_DISCONNECT, Rect(aX, aPanel.mY + 262, 264, 34), LawnModText::Text("ui.cancel"), false, false };
 		mButtons.push_back(aCancel);
 	}
 	else
 	{
-		UiButton aLeave = { BTN_DISCONNECT, Rect(aX, aPanel.mY + 262, 264, 34), _S("LEAVE GAME"), false, false };
+		UiButton aLeave = { BTN_DISCONNECT, Rect(aX, aPanel.mY + 262, 264, 34), LawnModText::Text("ui.leave_game"), false, false };
 		mButtons.push_back(aLeave);
 		mButtons.push_back({BTN_DIFFICULTY_DOWN, Rect(aPanel.mX + 202, aPanel.mY + 205, 34, 30), _S("-"), !aNet->IsHosting() || aNet->GetDifficulty() <= 1, false});
 		mButtons.push_back({BTN_DIFFICULTY_UP, Rect(aPanel.mX + 248, aPanel.mY + 205, 34, 30), _S("+"), !aNet->IsHosting() || aNet->GetDifficulty() >= 10, false});
@@ -269,39 +295,39 @@ void NetLobbyPanel::Draw(Graphics* g)
     const Rect aPanel = GetPanelRect();
     const SexyString anOnlineError = OnlineFailureText(aNet);
     NetUi::Paper(g, mPaperImage, aPanel);
-    TodDrawString(g, _S("PLAY TOGETHER"), aPanel.mX + 150, aPanel.mY + 28,
+    TodDrawString(g, LawnModText::Text("ui.play_together.2"), aPanel.mX + 150, aPanel.mY + 28,
         FONT_BRIANNETOD16, NetUi::Ink(), DS_ALIGN_CENTER);
     if (!aNet->IsActive() || mTutorialPreview)
     {
-        TodDrawString(g, _S("NAME"), aPanel.mX + 18, aPanel.mY + 68,
+        TodDrawString(g, LawnModText::Text("ui.name"), aPanel.mX + 18, aPanel.mY + 68,
             FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
         if (mLanExpanded)
-            TodDrawString(g, _S("LAN IP"), aPanel.mX + 18, aPanel.mY + 203,
+            TodDrawString(g, LawnModText::Text("ui.lan_ip"), aPanel.mX + 18, aPanel.mY + 203,
                 FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
         else if (anOnlineError.empty())
         {
-            TodDrawString(g, _S("A lawn is better with friends."), aPanel.mX + 150, aPanel.mY + 211,
+            TodDrawString(g, LawnModText::Text("ui.a_lawn_is_better_with_friends"), aPanel.mX + 150, aPanel.mY + 211,
                 FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_CENTER);
-            TodDrawString(g, _S("Find a room and join the fun!"), aPanel.mX + 150, aPanel.mY + 237,
+            TodDrawString(g, LawnModText::Text("ui.find_a_room_and_join_the_fun"), aPanel.mX + 150, aPanel.mY + 237,
                 FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_CENTER);
         }
         if (anOnlineError.empty())
             NetUi::Literal(g, FONT_BRIANNETOD12,
-                NetUi::Fit(FONT_BRIANNETOD12, StringToSexyString(aNet->GetConnectStatus()), 264),
+                NetUi::Fit(FONT_BRIANNETOD12, ConnectionStatusText(aNet), 264),
                 aPanel.mX + 18, aPanel.mY + 288, Color(160, 48, 32));
     }
     else if (aNet->IsConnecting())
     {
-        TodDrawString(g, anOnlineError.empty() ? _S("JOINING YOUR FRIEND...") : _S("CONNECTION NOTICE"), aPanel.mX + 150, aPanel.mY + 126,
+        TodDrawString(g, anOnlineError.empty() ? LawnModText::Text("ui.joining_your_friend.2") : LawnModText::Text("ui.connection_notice"), aPanel.mX + 150, aPanel.mY + 126,
             FONT_BRIANNETOD16, NetUi::Ink(), DS_ALIGN_CENTER);
         if (anOnlineError.empty())
             NetUi::Literal(g, FONT_BRIANNETOD12,
-                NetUi::Fit(FONT_BRIANNETOD12, StringToSexyString(aNet->GetConnectStatus()), 264),
+                NetUi::Fit(FONT_BRIANNETOD12, ConnectionStatusText(aNet), 264),
                 aPanel.mX + 150, aPanel.mY + 157, NetUi::MutedInk(), 0);
     }
     else
     {
-        TodDrawString(g, aNet->IsHosting() ? StrFormat(_S("YOUR ROOM  %d / 4"), aNet->GetPlayerCount()) : _S("CONNECTED TO A FRIEND"),
+        TodDrawString(g, aNet->IsHosting() ? StrFormat(LawnModText::Text("ui.your_room_d_4").c_str(), aNet->GetPlayerCount()) : LawnModText::Text("ui.connected_to_a_friend"),
             aPanel.mX + 150, aPanel.mY + 50, FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_CENTER);
         for (int i = 0; i < NET_MAX_PLAYERS; ++i)
         {
@@ -311,7 +337,7 @@ void NetLobbyPanel::Draw(Graphics* g)
             g->FillRect(aPanel.mX + 18, aY + 31, 264, 1);
             if (!aPlayer.mActive)
             {
-                TodDrawString(g, _S("Open slot"), aPanel.mX + 38, aY + 20,
+                TodDrawString(g, LawnModText::Text("ui.open_slot"), aPanel.mX + 38, aY + 20,
                     FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_LEFT);
                 continue;
             }
@@ -321,15 +347,15 @@ void NetLobbyPanel::Draw(Graphics* g)
             NetUi::Literal(g, FONT_BRIANNETOD12,
                 NetUi::Fit(FONT_BRIANNETOD12, StringToSexyString(aPlayer.mNick), 158),
                 aPanel.mX + 38, aY + 15, NetUi::Ink());
-            const SexyString aRole = aPlayer.mSpectator ? _S("WATCHING") : i == 0 ? _S("HOST") : _S("PLAYER");
-            TodDrawString(g, aRole + (i == aNet->GetMySlot() ? _S(" / YOU") : _S("")),
+            const SexyString aRole = aPlayer.mSpectator ? LawnModText::Text("ui.watching") : i == 0 ? LawnModText::Text("ui.host.2") : LawnModText::Text("ui.player");
+            TodDrawString(g, aRole + (i == aNet->GetMySlot() ? LawnModText::Text("ui.you") : _S("")),
                 aPanel.mX + 38, aY + 29, FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_LEFT);
-            TodDrawString(g, StrFormat(_S("%ums"), aPlayer.mPing), aPanel.mX + 244, aY + 17,
+            TodDrawString(g, StrFormat(LawnModText::Text("ui.ums").c_str(), aPlayer.mPing), aPanel.mX + 244, aY + 17,
                 FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_RIGHT);
         }
-        TodDrawString(g, StrFormat(_S("DIFFICULTY  %d / 10"), aNet->GetDifficulty()),
+        TodDrawString(g, StrFormat(LawnModText::Text("ui.difficulty_d_10").c_str(), aNet->GetDifficulty()),
             aPanel.mX + 18, aPanel.mY + 225, FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
-        TodDrawString(g, aNet->IsHosting() ? _S("Choose a game to start.") : _S("The host chooses the game."),
+        TodDrawString(g, aNet->IsHosting() ? LawnModText::Text("ui.choose_a_game_to_start") : LawnModText::Text("ui.the_host_chooses_the_game"),
             aPanel.mX + 150, aPanel.mY + 252, FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_CENTER);
     }
     if (!anOnlineError.empty())
@@ -412,7 +438,7 @@ void NetLobbyPanel::ActivateButton(int theButtonId)
 			uint16_t aPort = 0;
 			if (!NetParseLanPort(SexyStringToStringFast(mPortEdit->mString), aPort))
 			{
-				mApp->DoDialog(DIALOG_INFO, true, _S("LAN"), _S("Enter a port from 1 to 65535."), _S("[OK_LABEL]"), Dialog::BUTTONS_FOOTER);
+				mApp->DoDialog(DIALOG_INFO, true, _S("LAN"), LawnModText::Text("ui.enter_a_port_from_1_to_65535"), _S("[OK_LABEL]"), Dialog::BUTTONS_FOOTER);
 				break;
 			}
 			ApplyNick();
@@ -431,7 +457,7 @@ void NetLobbyPanel::ActivateButton(int theButtonId)
 			const std::string anIP = SexyStringToStringFast(mIpEdit->mString);
 			if (!NetParseLanPort(SexyStringToStringFast(mPortEdit->mString), aPort) || !NetValidLanIp(anIP))
 			{
-				mApp->DoDialog(DIALOG_INFO, true, _S("LAN"), _S("Enter an IPv4 address and a port from 1 to 65535."), _S("[OK_LABEL]"), Dialog::BUTTONS_FOOTER);
+				mApp->DoDialog(DIALOG_INFO, true, _S("LAN"), LawnModText::Text("ui.enter_an_ipv4_address_and_a_port_from_1_to_65535"), _S("[OK_LABEL]"), Dialog::BUTTONS_FOOTER);
 				break;
 			}
 			ApplyNick();

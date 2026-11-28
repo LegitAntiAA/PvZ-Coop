@@ -2,6 +2,7 @@
 #define LAWN_FUSION_ANIMATION_H
 
 #include "FusionDeform269.h"
+#include "../../third_party/nlohmann/json.hpp"
 #include <memory>
 #include <array>
 #include <cstdint>
@@ -47,6 +48,14 @@ struct FusionAnimationBoxCollider303
     std::array<std::array<float,2>,4> corners{};
     std::array<float,4> aabb{}; // minX,minY,maxX,maxY.
     bool enabled=false,trigger=false,nodeActive=false;
+};
+// Results from one synchronous sample; no retained actor, pose or clock.
+// A null node path requests only the collider; boxFileId0 requests only a node.
+struct FusionAnimationPoseQuery377
+{
+    std::array<float,6> nodeTransform{};
+    bool nodeActive=false;
+    FusionAnimationBoxCollider303 collider;
 };
 struct FusionAnimationDrawOptions
 {
@@ -181,6 +190,11 @@ public:
     // resource/binding preflight. Empty preserves strict sprite-only admission.
     bool Load(LawnApp* app, const std::string& packageJsonPath, std::string& error,
         std::span<const int64_t> validatedParticleComponents = {});
+    // Synchronous equivalent using the caller's already-read immutable package.
+    // Full animation/texture/component validation still runs; no JSON reference is retained.
+    bool LoadParsed(LawnApp* app, const std::string& packageJsonPath,
+        const nlohmann::json& package, std::string& error,
+        std::span<const int64_t> validatedParticleComponents = {});
     bool IsLoaded() const;
     bool IsStatic() const;
     bool HasMasks() const;
@@ -214,6 +228,13 @@ public:
     // Exact serialized component identity, including static sibling boxes.
     // Unknown/ambiguous/invalid samples preserve the ENTIRE output unchanged.
     bool TryGetBoxCollider303(int64_t sourceFileId,FusionAnimationBoxCollider303& result,
+        const char* baseState,float baseElapsedSeconds,const char* actionState=nullptr,
+        float actionElapsedSeconds=-1,float animatorSpeed=1,
+        const FusionAnimationDrawOptions* options=nullptr) const;
+    using PoseQuery377 = FusionAnimationPoseQuery377;
+    // Samples exact inputs once. Missing/ambiguous/invalid requests leave all
+    // output unchanged. Does not dispatch events or cache across calls.
+    bool TryGetPoseQuery377(const char* nodePath,int64_t boxFileId,FusionAnimationPoseQuery377& result,
         const char* baseState,float baseElapsedSeconds,const char* actionState=nullptr,
         float actionElapsedSeconds=-1,float animatorSpeed=1,
         const FusionAnimationDrawOptions* options=nullptr) const;

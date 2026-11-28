@@ -1,6 +1,9 @@
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionCampaign342Rules.h"
+#include "FusionSourceZombieClosure280.h"
+#include "FusionPerf377.h"
 #include "FusionAnimation.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -40,6 +43,10 @@
 #include <utility>
 #include <vector>
 #include <Windows.h>
+#include <wincrypt.h>
+#include <bit>
+#include <cstdlib>
+#include <limits>
 
 namespace LawnFusion
 {
@@ -47,6 +54,25 @@ namespace
 {
 using Json = nlohmann::json;
 constexpr float kPixelsPerSourceUnit = 60.0f;
+
+class ColdStages377
+{
+public:
+    ColdStages377(uint16_t kind,const char* scope):kind(kind),scope(scope),enabled(Perf377::Enabled())
+    {if(enabled)started=last=std::chrono::steady_clock::now();}
+    ~ColdStages377(){Mark("tail");}
+    void Mark(const char* stage)
+    {
+        if(!enabled)return;
+        const auto now=std::chrono::steady_clock::now();
+        LawnNet::NetTrace("FUSION_PERF377_COLD kind=%u scope=%s stage=%s ms=%.3f totalMs=%.3f",kind,scope,stage,
+            std::chrono::duration<double,std::milli>(now-last).count(),std::chrono::duration<double,std::milli>(now-started).count());
+        last=now;
+    }
+private:
+    uint16_t kind;const char* scope;bool enabled;
+    std::chrono::steady_clock::time_point started{},last{};
+};
 
 
 const char* CohortPrefab316(uint16_t kind)
@@ -282,6 +308,17 @@ struct ZombieModel
     std::map<std::string,std::string,std::less<>> stateAliases;
 };
 
+// Private QA executes only for explicit capture/check flags.
+#include "FusionPerf377Geometry.inc"
+
+struct ZombiePreviewModel
+{
+    FusionAnimation animation;
+    FusionAnimationDrawOptions options;
+    std::array<float,4> bounds{};
+    std::string state;
+};
+
 const char* PresentationState(const ZombieModel& model,const char* source)
 {
     if(!source)return nullptr;
@@ -418,6 +455,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
 
 std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std::filesystem::path& path,const Json& package)
 {
+    ColdStages377 stages377(kind,"cohort");
     if(package.at("sourcePrefab")!=CohortPrefab316(kind))throw std::runtime_error("source313 prefab identity differs");
     auto model=std::make_unique<ZombieModel>();
     const auto& shadow=package.at("anchors").at("shadow");
@@ -515,8 +553,11 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     std::vector<int64_t> particles;
     for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particles.push_back(c.at("fileId").get<int64_t>());
     std::string error;
+    stages377.Mark("source-validation");
     if(!particles.empty()&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
-    if(!model->animation.Load(board->mApp,path.string(),error,particles))throw std::runtime_error(error);
+    stages377.Mark("embedded-preflight");
+    if(!model->animation.LoadParsed(board->mApp,path.string(),package,error,particles))throw std::runtime_error(error);
+    stages377.Mark("animation-load");
     const auto* graph=FindFusionSourceGraph313(kind);
     const auto& states=package.at("controller").at("states");
     const auto layerOf=[&](const Json& state)
@@ -579,10 +620,12 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
 
 std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::filesystem::path& path)
 {
+    ColdStages377 stages377(kind,"model");
     auto* app=board->mApp;
     std::ifstream input(path);
     if (!input) throw std::runtime_error("cannot open source Zombie package");
     const Json package = Json::parse(input);
+    stages377.Mark("package-read-json");
     if (package.at("schema").get<int>() != 1 || !package.at("ignoredBindings").empty() ||
         !package.at("omittedInactiveNodes").empty())
         throw std::runtime_error("incomplete source Zombie hierarchy/animation bindings");
@@ -755,13 +798,16 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     }
     std::string error;
     std::vector<int64_t> particleComponents;
+    stages377.Mark("source-validation");
     if(FindSpecialZombie269Profile(kind)||day||BatchPrefab282(kind)||jackbox)
     {
         for(const auto& component:package.at("nonRenderingComponents"))
             if(component.at("typeId")==198||component.at("typeId")==199)particleComponents.push_back(component.at("fileId").get<int64_t>());
         if(!particleComponents.empty()&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
     }
-    if (!model->animation.Load(app,path.string(),error,particleComponents)) throw std::runtime_error(error);
+    stages377.Mark("embedded-preflight");
+    if (!model->animation.LoadParsed(app,path.string(),package,error,particleComponents)) throw std::runtime_error(error);
+    stages377.Mark("animation-load");
     std::vector<const char*> required=money?std::vector<const char*>{"idle","walk"}:std::vector<const char*>{"idle","walk","walk2","attack","die"};
     if(kind==111||kind==109||kind==9)required={"idle","walk","attack","die"};
     if(FusionSubmarine343Kind(kind))required={"idle","walk"};
@@ -1979,13 +2025,110 @@ struct NativeZombieVisuals::Impl
 {
     LawnApp* app = nullptr;
     std::map<uint16_t,std::unique_ptr<ZombieModel>> models;
+    std::map<uint16_t,std::unique_ptr<ZombiePreviewModel>> previews;
+    int pinnedLevel = 0, pinnedDifficulty = 0;
+    uint32_t pinnedCycle = 0;
+    std::set<uint16_t> campaignPins, livePinRoots, livePins;
+    std::set<uint16_t> boxFailures377;
 };
 
 NativeZombieVisuals::NativeZombieVisuals() : mImpl(std::make_unique<Impl>()) {}
 NativeZombieVisuals::~NativeZombieVisuals() = default;
 
+bool GetNativeZombiePreviewInputs377(uint16_t kind,std::vector<std::string>& paths,std::string& error)
+{
+    try
+    {
+        const char* name=PackageName(kind);
+        if(!name)throw std::runtime_error("unsupported source Zombie preview inputs");
+        const auto packagePath=PackagePath(name);
+        std::ifstream input(packagePath);
+        if(!input)throw std::runtime_error("cannot open source Zombie preview inputs");
+        const Json package=Json::parse(input);
+        std::set<std::string> inputs;
+        const auto add=[&](const std::filesystem::path& source)
+        {
+            const auto file=std::filesystem::canonical(source);
+            if(!std::filesystem::is_regular_file(file))throw std::runtime_error("source Zombie preview input is not a regular file");
+            const auto utf8=file.generic_u8string();
+            inputs.emplace(utf8.begin(),utf8.end());
+        };
+        add(packagePath);
+        // LoadParsed opens every variant, including damaged/hidden replacements.
+        // Controller/skin/mask/source proofs are embedded JSON, not external files.
+        for(const auto& variant:package.at("spriteVariants"))
+            add(packagePath.parent_path()/variant.at("texture").get<std::string>());
+        std::vector<std::string> result(inputs.begin(),inputs.end());
+        paths.swap(result);error.clear();return true;
+    }
+    catch(const std::exception& exception){error=exception.what();return false;}
+}
+
+bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& error)
+{
+    try
+    {
+        const char* name=PackageName(kind);
+        if(!app||!name||(mImpl->app&&mImpl->app!=app))throw std::runtime_error("unsupported source Zombie preview");
+        if(mImpl->previews.contains(kind)){error.clear();return true;}
+        const auto path=PackagePath(name);std::ifstream input(path);
+        if(!input)throw std::runtime_error("cannot open source Zombie preview package");
+        const Json package=Json::parse(input);
+        if(package.at("schema")!=1||!package.at("ignoredBindings").empty()||!package.at("omittedInactiveNodes").empty())
+            throw std::runtime_error("incomplete source Zombie preview package");
+        const char* expected=CohortPrefab316(kind);
+        if(!expected)expected=DayPrefab273(kind);
+        if(!expected)expected=JackboxPrefab300(kind);
+        if(!expected)expected=BatchPrefab282(kind);
+        if(expected&&package.at("sourcePrefab")!=expected)throw std::runtime_error("source Zombie preview identity differs");
+        auto model=std::make_unique<ZombiePreviewModel>();
+        const auto& box=package.at("visualBounds");
+        model->bounds={box.at("minX").get<float>(),box.at("maxX").get<float>(),box.at("minY").get<float>(),box.at("maxY").get<float>()};
+        if(!std::all_of(model->bounds.begin(),model->bounds.end(),[](float value){return std::isfinite(value);})||
+           model->bounds[0]>=model->bounds[1]||model->bounds[2]>=model->bounds[3])throw std::runtime_error("invalid source Zombie preview bounds");
+        std::set<int64_t> componentIds;std::vector<int64_t> particles;
+        for(const auto& component:package.at("nonRenderingComponents"))
+            if(component.at("typeId")==198||component.at("typeId")==199)
+            {
+                const auto id=component.at("fileId").get<int64_t>();
+                const auto serialized=component.at("serializedComponent").get<std::string>();
+                const char* type=component.at("typeId")==198?"ParticleSystem:":"ParticleSystemRenderer:";
+                if(id<=0||!componentIds.insert(id).second||serialized.find(type)==std::string::npos)
+                    throw std::runtime_error("invalid source Zombie preview particle identity");
+                particles.push_back(id);
+            }
+        // These exact serialized IDs are ignored by this presentation-only
+        // sampler. Runtime Ensure retains its full native particle preflight.
+        if(!model->animation.LoadParsed(app,path.string(),package,error,particles))throw std::runtime_error(error);
+        model->options.hiddenNodePaths.push_back(package.at("anchors").at("shadow").at("path").get<std::string>());
+        for(const auto& state:package.at("controller").at("states"))
+            if(state.at("name")=="idle"){model->state="idle";break;}
+        if(model->state.empty())if(const auto* state=model->animation.GetDefaultStateName())model->state=state;
+        float x=0,y=0;
+        if(!model->animation.TryGetNodeOffset("",x,y,model->state.c_str(),0,nullptr,-1,1,&model->options))
+            throw std::runtime_error("source Zombie preview pose unavailable");
+        mImpl->previews.emplace(kind,std::move(model));mImpl->app=app;error.clear();return true;
+    }
+    catch(const std::exception& exception)
+    {if(app)app->CleanSharedImages();error=exception.what();return false;}
+}
+
+bool NativeZombieVisuals::DrawPreview(Sexy::Graphics* graphics,uint16_t kind,const Sexy::Rect& bounds,float seconds) const
+{
+    if(!graphics||bounds.mWidth<=0||bounds.mHeight<=0||!std::isfinite(seconds)||seconds<0)return false;
+    const auto found=mImpl->previews.find(kind);if(found==mImpl->previews.end())return false;
+    const auto& model=*found->second;
+    const float pixels=(std::min)(bounds.mWidth/(model.bounds[1]-model.bounds[0]),bounds.mHeight/(model.bounds[3]-model.bounds[2]));
+    const float x=bounds.mX+bounds.mWidth*.5f-(model.bounds[0]+model.bounds[1])*.5f*pixels;
+    const float y=bounds.mY+bounds.mHeight*.5f+(model.bounds[2]+model.bounds[3])*.5f*pixels;
+    graphics->PushState();graphics->ClipRect(bounds);
+    model.animation.DrawPose(graphics,x,y,pixels/100,model.state.c_str(),seconds,nullptr,-1,1,&model.options);
+    graphics->PopState();return true;
+}
+
 bool NativeZombieVisuals::Ensure(LawnApp* app,uint16_t kind,std::string& error)
 {
+    Perf377::Scope perf377Ensure(Perf377::Counter::ZombieEnsure);
     std::string location;
     try
     {
@@ -1993,11 +2136,13 @@ bool NativeZombieVisuals::Ensure(LawnApp* app,uint16_t kind,std::string& error)
         if (!app || !name || (mImpl->app && mImpl->app != app))
             throw std::runtime_error("unsupported source Zombie resource request");
         if (mImpl->models.contains(kind)) { error.clear(); return true; }
+        Perf377::Scope perf377Cold(Perf377::Counter::ZombieColdLoad);
         const auto path = PackagePath(name);
         location = path.string()+": ";
         // Allocate the map node and fully load/validate before publishing it.
         std::map<uint16_t,std::unique_ptr<ZombieModel>> pending;
         pending.emplace(kind,LoadModel(app->mBoard,kind,path));
+        PoseGolden377::Run(app,kind,*pending.at(kind),path);
         mImpl->models.merge(pending);
         mImpl->app = app;
         error.clear();
@@ -2014,18 +2159,45 @@ bool NativeZombieVisuals::Ensure(LawnApp* app,uint16_t kind,std::string& error)
 
 void NativeZombieVisuals::ReleaseUnused(Board* board)
 {
+    Perf377::Scope perf377(Perf377::Counter::ZombieRelease);
     const auto* context = GetNativeContext(board);
     if (!context || board->mApp != mImpl->app) return;
-    std::set<uint16_t> keep;
+    std::set<uint16_t> liveRoots;
     for (const auto& [uid,data] : context->sourceZombies)
         if (board->mZombies.DataArrayTryToGet(uid))
         {
-            // Allocated native death tails still need their source body resources.
-            keep.insert(data.kind);
+            // Allocated native death tails and their factory children still need resources.
+            liveRoots.insert(data.kind);
         }
+    if (context->adventure.enabled)
+    {
+        // Resource admission prepared all source row variants before scheduler RNG.
+        // Retain that exact current campaign demand until this Board is destroyed;
+        // dropping it before a wave also drops collider/root geometry, not only art.
+        const auto& run = context->adventure.run;
+        if (mImpl->pinnedLevel != run.level || mImpl->pinnedCycle != run.cycle ||
+            mImpl->pinnedDifficulty != context->adventure.coopDifficulty)
+        {
+            FusionCampaign342Plan plan;std::vector<uint16_t> closure;
+            if (!BuildFusionCampaign342Plan(run.level,run.cycle,plan,nullptr,context->adventure.coopDifficulty) ||
+                !BuildFusionSourceZombieClosure280(plan.possibleKinds,closure)) return;
+            mImpl->campaignPins = std::set<uint16_t>(closure.begin(),closure.end());
+            mImpl->pinnedLevel = run.level;mImpl->pinnedCycle = run.cycle;
+            mImpl->pinnedDifficulty = context->adventure.coopDifficulty;
+        }
+    }
+    else {mImpl->pinnedLevel = 0;mImpl->pinnedCycle = 0;mImpl->pinnedDifficulty = 0;mImpl->campaignPins.clear();}
+    if (liveRoots != mImpl->livePinRoots)
+    {
+        const std::vector<uint16_t> roots(liveRoots.begin(),liveRoots.end());std::vector<uint16_t> closure;
+        // Residency only: failed demand cannot authorize releasing admitted resources.
+        if (!BuildFusionSourceZombieClosure280(roots,closure)) return;
+        mImpl->livePins = std::set<uint16_t>(closure.begin(),closure.end());mImpl->livePinRoots = std::move(liveRoots);
+    }
     bool changed = false;
     for(auto it=mImpl->models.begin();it!=mImpl->models.end();)
-        if(!keep.contains(it->first)){it=mImpl->models.erase(it);changed=true;}else ++it;
+        if(!mImpl->campaignPins.contains(it->first)&&!mImpl->livePins.contains(it->first))
+        {Perf377::Add(Perf377::Counter::ZombieEviction);it=mImpl->models.erase(it);changed=true;}else ++it;
     if (changed) mImpl->app->CleanSharedImages();
 }
 
@@ -2110,9 +2282,11 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
     if(data->kind==111||data->kind==109)
     {
         if(data->firstArmorStage>2)return true;
-        // FirstArmor is the head111 or body109. Source lethal armor removal
+        // Both source prefabs bind FirstArmor to their actual ZombieHead node.
+        // Keep that node's local scale when swapping the damaged armor sprite.
+        // Source lethal armor removal
         // leaves its last sprite visible, independently of armor HP/type.
-        if(data->firstArmorStage)ReplaceSprite(options,data->kind==111?"Zombie_head":"Zombie_football_upperbody3",model.damagedCone[data->firstArmorStage-1]);
+        if(data->firstArmorStage)ReplaceSprite(options,model.headPaths.front(),model.damagedCone[data->firstArmorStage-1]);
     }
     if(data->kind==9)
     {
@@ -2153,8 +2327,13 @@ bool NativeZombieVisuals::Node(const Zombie* zombie,const char* path,float& x,fl
             LawnNet::NetTrace("Fusion source node pose refused kind=%u id=%u path=%s source=%d state=%s phase=%.9g shadow=%d pool=%d height=%d",data->kind,zombie->mNetId,path,source?1:0,state?state:"null",phase,shadow?1:0,zombie->mInPool?1:0,int(zombie->mZombieHeight));
             return false;
         }float nx=0,ny=0;bool enabled=false;
-        if(!model.animation.TryGetNodeOffset(path,nx,ny,pose.state,pose.seconds,nullptr,-1,1,&pose.options)||
-           (active&&!model.animation.TryGetNodeActivity(path,enabled,pose.state,pose.seconds,nullptr,-1,1,&pose.options)))return false;
+        if(active)
+        {
+            FusionAnimationPoseQuery377 query;
+            if(!model.animation.TryGetPoseQuery377(path,0,query,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
+            nx=query.nodeTransform[4];ny=query.nodeTransform[5];enabled=query.nodeActive;
+        }
+        else if(!model.animation.TryGetNodeOffset(path,nx,ny,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
         const float px=pose.rootX+nx*pose.pixels,py=pose.rootY-ny*pose.pixels;
         if(!std::isfinite(px)||!std::isfinite(py))return false;x=px;y=py;if(active)*active=enabled;return true;
     }
@@ -2167,22 +2346,69 @@ bool NativeZombieVisuals::Node(const Zombie* zombie,const char* path,float& x,fl
     options.rootFlipX=const_cast<Zombie*>(zombie)->IsWalkingBackwards();
     if(!JacksonPose292(zombie,model,options)||!JackboxPose300(zombie,model,options))return false;
     float nx=0,ny=0;
-    if(!model.animation.TryGetNodeOffset(path,nx,ny,state,phase*duration->second,nullptr,-1,1,&options))return false;
-    if(active&&!model.animation.TryGetNodeActivity(path,*active,state,phase*duration->second,nullptr,-1,1,&options))return false;
+    if(active)
+    {
+        FusionAnimationPoseQuery377 query;
+        if(!model.animation.TryGetPoseQuery377(path,0,query,state,phase*duration->second,nullptr,-1,1,&options))return false;
+        nx=query.nodeTransform[4];ny=query.nodeTransform[5];*active=query.nodeActive;
+    }
+    else if(!model.animation.TryGetNodeOffset(path,nx,ny,state,phase*duration->second,nullptr,-1,1,&options))return false;
     const float pixels=kPixelsPerSourceUnit*zombie->mScaleZombie;
     x=sx-(options.rootFlipX?-model.shadowX:model.shadowX)*pixels+nx*pixels;
     y=sy+model.shadowY*pixels-ny*pixels;
     return std::isfinite(x)&&std::isfinite(y);
 }
 
-bool NativeZombieVisuals::Box313(const Zombie* zombie,FusionAnimationBoxCollider303& result) const
+bool NativeZombieVisuals::Box313(const Zombie* zombie,FusionAnimationBoxCollider303& result,float* rootX,float* rootY) const
 {
-    const auto* data=GetNativeSourceZombieData(zombie);if(!data||!SharedKind316(data->kind)||zombie->mApp!=mImpl->app)return false;
-    const auto found=mImpl->models.find(data->kind);if(found==mImpl->models.end()||!found->second->rootBox313)return false;
-    const auto& model=*found->second;Pose316 pose;if(!SharedPose316(zombie,model,pose,true))return false;
+    const auto* data=GetNativeSourceZombieData(zombie);if(!data)return false;
+    const auto unavailable=[&](const char* reason)
+    {
+        if(Perf377::Enabled()&&mImpl->boxFailures377.insert(data->kind).second)
+            LawnNet::NetTrace("FUSION_PERF377_BOX_UNAVAILABLE kind=%u reason=%s id=%u phase=%d models=%zu",
+                data->kind,reason,zombie->mNetId,int(zombie->mZombiePhase),mImpl->models.size());
+        return false;
+    };
+    if(zombie->mApp!=mImpl->app)return unavailable("application-mismatch");
+    const auto found=mImpl->models.find(data->kind);
+    if(found==mImpl->models.end())return unavailable("missing-model");
+    if(!found->second->rootBox313)return unavailable("missing-root-collider");
+    const auto& model=*found->second;
+    if(bool(rootX)!=bool(rootY))return false;
+    const bool root=rootX!=nullptr;float x=0,y=0;
+    FusionAnimationPoseQuery377 query;
     FusionAnimationBoxCollider303 pending;
-    if(!model.animation.TryGetBoxCollider303(model.rootBox313,pending,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
-    pending.enabled=pending.enabled&&pose.collider;result=pending;return true;
+    if(SharedKind316(data->kind))
+    {
+        Pose316 pose;if(!SharedPose316(zombie,model,pose,true))return unavailable("shared-pose");
+        if(!model.animation.TryGetPoseQuery377(root?"":nullptr,model.rootBox313,query,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return unavailable("shared-collider-sample");
+        pending=query.collider;
+        if(root&&pending.enabled&&pending.nodeActive&&pose.collider){x=pose.rootX+query.nodeTransform[4]*pose.pixels;y=pose.rootY-query.nodeTransform[5]*pose.pixels;}
+        pending.enabled=pending.enabled&&pose.collider;
+    }
+    else
+    {
+        const char* state=nullptr;float phase=0;
+        if(!SourcePose273(zombie,state,phase)||!state)return unavailable("source-pose");
+        state=PresentationState(model,state);if(!state)return unavailable("state-alias");
+        const auto duration=model.durations.find(state);if(duration==model.durations.end())return unavailable("state-duration");
+        auto options=model.options;SpecialPose(zombie,model,options);
+        if(!DayPose273(zombie,model,options))return unavailable("day-pose");
+        options.rootFlipX=const_cast<Zombie*>(zombie)->IsWalkingBackwards();
+        if(!JacksonPose292(zombie,model,options))return unavailable("jackson-pose");
+        if(!JackboxPose300(zombie,model,options))return unavailable("jackbox-pose");
+        if(!model.animation.TryGetPoseQuery377(root?"":nullptr,model.rootBox313,query,state,phase*duration->second,nullptr,-1,1,&options))return unavailable("collider-sample");
+        pending=query.collider;
+        if(root&&pending.enabled&&pending.nodeActive)
+        {
+            float sx=0,sy=0;if(!const_cast<Zombie*>(zombie)->GetShadowCenter(sx,sy))return false;
+            const float pixels=kPixelsPerSourceUnit*zombie->mScaleZombie;
+            x=sx-(options.rootFlipX?-model.shadowX:model.shadowX)*pixels+query.nodeTransform[4]*pixels;
+            y=sy+model.shadowY*pixels-query.nodeTransform[5]*pixels;
+        }
+    }
+    if(root&&pending.enabled&&pending.nodeActive&&(!std::isfinite(zombie->mScaleZombie)||zombie->mScaleZombie<=0||!std::isfinite(x)||!std::isfinite(y)))return false;
+    result=pending;if(root){*rootX=x;*rootY=y;}return true;
 }
 bool NativeZombieVisuals::Matrix313(const Zombie* zombie,const char* path,std::array<float,6>& result) const
 {
@@ -2245,6 +2471,15 @@ bool EnsureNativeSourceZombieVisuals(Board* board,uint16_t kind,std::string* err
     { if (error) *error = exception.what(); return false; }
 }
 
+bool DrawNativeSourceZombiePreview(Board* board,Sexy::Graphics* graphics,uint16_t kind,const Sexy::Rect& bounds,float seconds)
+{
+    auto* context=GetNativeContext(board);if(!context||!board->mApp)return false;
+    if(!context->zombieVisuals)context->zombieVisuals=std::make_unique<NativeZombieVisuals>();
+    std::string error;
+    return context->zombieVisuals->EnsurePreview(board->mApp,kind,error)&&
+        context->zombieVisuals->DrawPreview(graphics,kind,bounds,seconds);
+}
+
 void ReleaseUnusedNativeSourceZombieVisuals(Board* board)
 {
     auto* context = GetNativeContext(board);
@@ -2277,6 +2512,11 @@ bool GetNativeSourceZombieBox313(const Zombie* zombie,FusionAnimationBoxCollider
 {
     const auto* context=GetNativeContext(zombie?zombie->mBoard:nullptr);
     return context&&context->zombieVisuals&&context->zombieVisuals->Box313(zombie,result);
+}
+bool GetNativeSourceZombieBody313(const Zombie* zombie,FusionAnimationBoxCollider303& result,float& rootX,float& rootY)
+{
+    const auto* context=GetNativeContext(zombie?zombie->mBoard:nullptr);
+    return context&&context->zombieVisuals&&context->zombieVisuals->Box313(zombie,result,&rootX,&rootY);
 }
 bool GetNativeSourceZombieMatrix313(const Zombie* zombie,const char* path,std::array<float,6>& result)
 {

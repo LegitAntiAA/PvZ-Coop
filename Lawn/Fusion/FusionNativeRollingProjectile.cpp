@@ -13,6 +13,7 @@
 #include "../Net/NetCommon.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/TodParticle.h"
+#include <algorithm>
 #include <cmath>
 #include <vector>
 
@@ -66,6 +67,25 @@ bool NativeRollingProjectileCanHit(const Projectile* projectile, Zombie* zombie)
             GetNativeFusionZombieHealth(zombie));
 }
 
+bool InitializeNativeChomperBlockMotion(Plant* plant,Projectile* projectile,float centerY)
+{
+    float x=0,ground=0;
+    if(!plant||!projectile||projectile->mBoard!=plant->mBoard||!IsNativeRollingProjectile(projectile)||
+       !std::isfinite(centerY)||!plant->GetShadowCenter(x,ground))return false;
+    const double py=GetNativeFusionPixelsY(plant->mBoard);
+    const float landedY=float(ground-.1*py);
+    projectile->mPosY=landedY-20;
+    projectile->mPosZ=(std::min)(0.0f,centerY-landedY);
+    projectile->mVelX=kFusionRollingPixelsPerTick;
+    projectile->mVelY=0;
+    projectile->mVelZ=projectile->mPosZ<0?float(9.8*.02*py*.01):0;
+    projectile->mAccZ=float(9.8*py*.01*.01);
+    projectile->mShadowY=float(ground+.1*py);
+    projectile->mRotation=projectile->mRotationSpeed=0;
+    projectile->mX=int(projectile->mPosX);projectile->mY=int(projectile->mPosY+projectile->mPosZ);
+    return true;
+}
+
 bool LaunchNativeChomperBlock(Plant* plant,uint16_t kind)
 {
     const auto* source=GetNativePlantData(plant);
@@ -79,8 +99,8 @@ bool LaunchNativeChomperBlock(Plant* plant,uint16_t kind)
     NativeProjectileData d;d.kind=kind;d.damage=80;d.specialType=1;
     p->mMotionType=MOTION_STRAIGHT;
     if(!AttachNativeTravelProjectile369(plant,p,d)){p->Die();return false;}
-    p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mVelX=float(-6*kFusionRollingPixelsX*.01);
-    p->mVelY=p->mVelZ=p->mAccZ=0;p->mShadowY=y;p->mRotation=p->mRotationSpeed=0;
+    p->mPosX=x-20;
+    if(!InitializeNativeChomperBlockMotion(plant,p,y)){p->Die();return false;}
     LawnNet::NetTrace("Fusion native PeaChomper fire plant=%u projectile=%u payload=%u damage=80 way=1 tick=%d",plant->mNetId,p->mNetId,kind,b->mMainCounter);
     return true;
 }
@@ -140,10 +160,8 @@ bool GetNativeRollingProjectileRect(const Projectile* projectile, Sexy::Rect& re
 bool UpdateNativeRollingProjectileMotion(Projectile* projectile)
 {
     if (!IsNativeRollingProjectile(projectile)) return false;
-    if(Host(projectile) && GetNativeProjectileData(projectile)->kind!=2)
-    {projectile->mPosX+=projectile->mVelX;return true;}
     if (Host(projectile) && !AdvanceFusionRollingMotion(
-        {projectile->mVelX, projectile->mAccZ, kFusionRollingRadiansPerTick},
+        {projectile->mVelX, projectile->mAccZ, GetNativeProjectileData(projectile)->kind==2?kFusionRollingRadiansPerTick:0.0f},
         projectile->mPosX, projectile->mPosZ, projectile->mVelZ, projectile->mRotation)) projectile->Die();
     return true;
 }

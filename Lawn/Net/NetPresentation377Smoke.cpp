@@ -1,0 +1,420 @@
+#include "NetPresentation377Smoke.h"
+#include "../ModText.h"
+#include "../Fusion/FusionNativeMenu.h"
+#include "../../LawnApp.h"
+#include "NetManager.h"
+#include "NetLobbyPanel.h"
+#include "../Widget/GameSelector.h"
+#include "../Widget/GameModesDialog.h"
+#include "../Widget/AlmanacDialog.h"
+#include "../Widget/StoreScreen.h"
+#include "../Widget/GameButton.h"
+#include "../System/PlayerInfo.h"
+#include "../Fusion/FusionCatalog.h"
+#include "../Fusion/FusionPortraitCache.h"
+#include <filesystem>
+#include "../../SexyAppFramework/WidgetManager.h"
+#include <cstdlib>
+#include <cstring>
+#include <algorithm>
+#include <typeinfo>
+
+namespace
+{
+struct State
+{
+    int stage=0,drawAtAction=0,drawAtObservation=0,storePage=-1;
+    int plantPageProbe377=0,zombiePageProbe377=0,pageReadyTicket377=-1;
+    uint32_t since=0,observedAt=0,hoverAt=0,lastInput=0;
+    bool prepared=false,captured=false,timed=false,zenLogged=false,lobbyCollapsedLogged=false;
+    Sexy::Rect hover;
+    LARGE_INTEGER frequency{},action{},previous{};
+    double maximumGapMs=0;
+} s;
+
+bool Require(LawnApp* app,bool value,const char* error)
+{if(!value)app->CoopSmokeFail(error);return value;}
+double Since(LARGE_INTEGER start)
+{LARGE_INTEGER now{};QueryPerformanceCounter(&now);return (now.QuadPart-start.QuadPart)*1000.0/s.frequency.QuadPart;}
+void Next(LawnApp* app,int stage)
+{
+    s.stage=stage;s.since=GetTickCount();s.captured=s.timed=false;s.hoverAt=s.observedAt=0;
+    s.drawAtAction=app->mDrawCount;QueryPerformanceCounter(&s.action);
+    LawnNet::NetTrace("SMOKE_PRESENTATION377_STAGE stage=%d",stage);
+}
+void Timing(LawnApp* app,const char* tag)
+{
+    if(s.timed||app->mDrawCount<=s.drawAtAction)return;
+    s.timed=true;LawnNet::NetTrace("SMOKE_PRESENTATION377_LATENCY tag=%s ms=%.3f qpc=1 actualDraw=1",tag,Since(s.action));
+}
+bool Capture(LawnApp* app,const char* tag)
+{
+    if(s.captured)return true;
+    if(!s.observedAt){s.observedAt=GetTickCount();s.drawAtObservation=app->mDrawCount;return false;}
+    if(GetTickCount()-s.observedAt<250||!app->CoopSmokeEnsureFreshFrameAfterDraw(s.drawAtObservation+2))return false;
+    if(!Require(app,app->CoopSmokeCaptureFrame((std::string("presentation377_")+tag).c_str()),"presentation377 actual renderer capture failed"))return false;
+    s.captured=true;LawnNet::NetTrace("SMOKE_PRESENTATION377_FRAME tag=%s width=%d height=%d actualRenderer=1 visualReviewPending=1",tag,app->mWidth,app->mHeight);return true;
+}
+bool Click(LawnApp* app,const Sexy::Rect& rect,Sexy::Widget* expected=nullptr,GameButton* manual=nullptr)
+{
+    const uint32_t now=GetTickCount();if(s.lastInput&&now-s.lastInput<150)return false;
+    if(!s.hoverAt||!(s.hover==rect))
+    {
+        s.hover=rect;s.hoverAt=now;SDL_Event motion{};motion.type=SDL_EVENT_MOUSE_MOTION;
+        motion.motion.windowID=SDL_GetWindowID(app->mSDLWindow);motion.motion.x=rect.mX+rect.mWidth*.5f;motion.motion.y=rect.mY+rect.mHeight*.5f;
+        Require(app,SDL_PushEvent(&motion),"presentation377 window motion failed");return false;
+    }
+    if(now-s.hoverAt<100)return false;
+    if(expected&&(!expected->mIsOver||app->mWidgetManager->mOverWidget!=expected))return false;
+    if(manual&&!manual->IsMouseOver())return false;
+    for(bool down:{true,false})
+    {
+        SDL_Event event{};event.type=down?SDL_EVENT_MOUSE_BUTTON_DOWN:SDL_EVENT_MOUSE_BUTTON_UP;
+        event.button.windowID=SDL_GetWindowID(app->mSDLWindow);event.button.button=SDL_BUTTON_LEFT;event.button.down=down;event.button.clicks=1;
+        event.button.x=rect.mX+rect.mWidth*.5f;event.button.y=rect.mY+rect.mHeight*.5f;
+        if(!Require(app,SDL_PushEvent(&event),"presentation377 window click failed"))return false;
+    }
+    s.lastInput=now;s.hoverAt=0;
+    LawnNet::NetTrace("SMOKE_PRESENTATION377_INPUT stage=%d x=%d y=%d nativeHover=%d manualHover=%d",s.stage,
+        rect.mX+rect.mWidth/2,rect.mY+rect.mHeight/2,expected?expected->mIsOver:0,manual?manual->IsMouseOver():0);
+    return true;
+}
+Sexy::Rect Absolute(Sexy::Widget* widget)
+{const auto p=widget->GetAbsPos();return Sexy::Rect(p.mX,p.mY,widget->mWidth,widget->mHeight);}
+Sexy::Rect Local(Sexy::Widget* parent,const Sexy::Rect& rect)
+{const auto p=parent->GetAbsPos();return Sexy::Rect(p.mX+rect.mX,p.mY+rect.mY,rect.mWidth,rect.mHeight);}
+const char* WidgetType(Sexy::Widget* widget)
+{return widget?typeid(*widget).name():"null";}
+void ZenEvidence(LawnApp* app,const char* tag)
+{
+    auto* selector=app->mGameSelector;auto* button=selector->mZenGardenButton;
+    auto* lobby=app->mNetLobbyPanel;const auto b=Absolute(button);
+    const auto panel=lobby?lobby->GetPanelRect():Sexy::Rect();
+    const auto dash=lobby?lobby->GetButtonRect(LawnNet::NetLobbyPanel::BTN_TOGGLE):Sexy::Rect();
+    LawnNet::NetTrace("SMOKE_PRESENTATION377_ZEN tag=%s type=%s rect=%d,%d,%d,%d visible=%d mouse=%d disabled=%d noDraw=%d over=%d translate=%d,%d artOffset=%d,%d polygon=%d manager=%d parent=%s selectorState=%d slide=%d lastMouse=%d,%d overType=%s lobbyCollapsed=%d lobbyVisible=%d lobbyMouse=%d lobbyOrigin=%d,%d lobbyRect=%d,%d,%d,%d dash=%d,%d,%d,%d",
+        tag,WidgetType(button),b.mX,b.mY,b.mWidth,b.mHeight,button->mVisible,button->mMouseVisible,button->mDisabled,button->mBtnNoDraw,button->mIsOver,
+        button->mTranslateX,button->mTranslateY,button->mButtonOffsetX,button->mButtonOffsetY,button->mUsePolygonShape,button->mWidgetManager==app->mWidgetManager,
+        WidgetType(dynamic_cast<Sexy::Widget*>(button->mParent)),selector->mSelectorState,selector->mSlideCounter,
+        app->mWidgetManager->mLastMouseX,app->mWidgetManager->mLastMouseY,WidgetType(app->mWidgetManager->mOverWidget),
+        lobby?lobby->IsCollapsed():-1,lobby?lobby->mVisible:0,lobby?lobby->mMouseVisible:0,lobby?lobby->mX:0,lobby?lobby->mY:0,
+        panel.mX,panel.mY,panel.mWidth,panel.mHeight,dash.mX,dash.mY,dash.mWidth,dash.mHeight);
+    for(int row=0;row<3;++row)for(int col=0;col<3;++col)
+    {
+        const int x=b.mX+b.mWidth*(1+col*2)/6,y=b.mY+b.mHeight*(1+row*2)/6;
+        auto* hit=app->mWidgetManager->GetWidgetAt(x,y,nullptr,nullptr);
+        LawnNet::NetTrace("SMOKE_PRESENTATION377_ZEN_HIT tag=%s x=%d y=%d type=%s isZen=%d isLobby=%d pointVisible=%d",tag,x,y,WidgetType(hit),hit==button,hit==lobby,button->IsPointVisible(x-b.mX,y-b.mY));
+    }
+}
+bool Button(LawnApp* app,Sexy::Widget* button,Sexy::Widget* parent=nullptr)
+{
+    if(!Require(app,button!=nullptr,"presentation377 required native button absent"))return false;
+    if(button->mDisabled||!button->mVisible||!button->mMouseVisible)return false;
+    const auto bounds=parent?Local(parent,Sexy::Rect(button->mX,button->mY,button->mWidth,button->mHeight)):Absolute(button);
+    // Keep a valid hover point stable while source animation tracks move.
+    if(s.hoverAt&&bounds.Contains(s.hover.mX,s.hover.mY)&&
+        app->mWidgetManager->GetWidgetAt(s.hover.mX,s.hover.mY,nullptr,nullptr)==button)
+        return Click(app,s.hover,button);
+    // Source selector buttons can overlap and use transparent/polygon hit
+    // geometry. Choose a point actually routed to this widget, not its center.
+    for(int row=0;row<5;++row)for(int column=0;column<5;++column)
+    {
+        const int x=bounds.mX+bounds.mWidth*(1+column*2)/10;
+        const int y=bounds.mY+bounds.mHeight*(1+row*2)/10;
+        if(x<0||y<0||x>=app->mWidth||y>=app->mHeight)continue;
+        if(app->mWidgetManager->GetWidgetAt(x,y,nullptr,nullptr)==button)
+            return Click(app,Sexy::Rect(x,y,1,1),button);
+    }
+    return false;
+}
+bool Button(LawnApp* app,NewLawnButton* button,Sexy::Widget* parent=nullptr)
+{
+    // Native selector/Store buttons are manually Render'ed while mBtnNoDraw
+    // remains true. Their actual input still belongs to WidgetManager.
+    return Button(app,static_cast<Sexy::Widget*>(button),parent);
+}
+bool Button(LawnApp* app,GameButton* button,Sexy::Widget* parent=nullptr)
+{
+    if(!Require(app,button!=nullptr,"presentation377 required manual native button absent"))return false;
+    if(button->mDisabled||button->mBtnNoDraw)return false;
+    return Click(app,Local(parent?parent:button->mParentWidget,Sexy::Rect(button->mX,button->mY,button->mWidth,button->mHeight)),nullptr,button);
+}
+AlmanacDialog* Book(LawnApp* app)
+{return dynamic_cast<AlmanacDialog*>(app->GetDialog(DIALOG_ALMANAC));}
+bool Menu(LawnApp* app)
+{
+    if(!app->mGameSelector||!app->mGameSelector->MainMenuIconsVisible()||app->mGameSelector->mLoading||app->GetDialogCount()!=0)return false;
+    return app->GetContentMode()!=LawnFusion::ContentMode::Fusion||
+        (app->mFusionMenuVisuals&&app->mFusionMenuVisuals->Active(app->mGameSelector));
+}
+bool Centered(LawnApp* app,Sexy::Widget* widget)
+{
+    const auto p=widget->GetAbsPos();return Require(app,p.mX==(app->mWidth-widget->mWidth)/2&&p.mY==(app->mHeight-widget->mHeight)/2,"presentation377 native dialog not centered");
+}
+bool HiddenSidePanels(LawnApp* app)
+{
+    auto* menu=app->mGameSelector;if(!menu)return false;
+#ifdef _HAS_ZOMBATAR
+    if(!Require(app,!menu->mZombatarWidget->mVisible,"presentation377 inactive Zombatar panel exposed"))return false;
+#endif
+#ifdef _HAS_LEVELSELECTOR
+    if(!Require(app,!menu->mLevelSelectorWidget->mVisible,"presentation377 inactive level panel exposed"))return false;
+#endif
+    return true;
+}
+bool EntryReady(AlmanacDialog* book,bool model=false)
+{
+    bool russian=false,portrait=false,sourceModel=false,translated=false;
+    if(!book->GetFusionRenderedEntryStatus(russian,portrait,sourceModel,&translated))return false;
+    const bool localeReady=LawnModText::Locale()=="en"?translated&&!russian:russian;
+    return localeReady&&portrait&&(!model||sourceModel);
+}
+bool PortraitPages377()
+{const char* value=std::getenv("PVZ_COOP_SMOKE_PORTRAIT_PAGES377");return value&&std::strcmp(value,"1")==0;}
+bool AllPortraitPages377(LawnApp* app,AlmanacDialog* book,bool plants)
+{
+    auto* cache=app->mFusionAlmanacPortraits.get();
+    if(!Require(app,cache&&cache->HasBakedPages377(),"all-page QA requires admitted baked pages; legacy fallback is not acceptance"))return false;
+    const auto group=plants?LawnFusion::FusionPortraitGroup::Plants:LawnFusion::FusionPortraitGroup::Zombies;
+    const size_t count=plants?LawnFusion::FusionPlantAlmanacCount():LawnFusion::FusionZombieAlmanacCount();
+    const size_t capacity=plants?40:25,pages=(count+capacity-1)/capacity;
+    if(!Require(app,pages==(plants?8U:4U),"all-page QA source cohort page count differs"))return false;
+    int& step=plants?s.plantPageProbe377:s.zombiePageProbe377;
+    const size_t visits=pages+1; // 0,1,2,3,0(revisit),4...N: exceeds the three-page LRU.
+    const bool restore=size_t(step)>=visits,revisit=step==4;
+    const size_t target=restore||revisit?0:step<4?size_t(step):size_t(step-1);
+    uint16_t selected=0;size_t page=0;bool actualPlants=false;
+    if(!book->GetFusionUiSelection(selected,page,actualPlants))return false;
+    if(!Require(app,actualPlants==plants,"all-page QA group changed unexpectedly"))return false;
+    if(page!=target)
+    {
+        if(Click(app,Local(book,Sexy::Rect(page<target?292:32,505,117,46))))
+        {
+            s.drawAtAction=app->mDrawCount;QueryPerformanceCounter(&s.action);
+            s.captured=false;s.observedAt=0;s.pageReadyTicket377=-1;
+        }
+        return false;
+    }
+    if(app->mDrawCount<s.drawAtAction+2)return false;
+    const size_t first=target*capacity,visible=(std::min)(capacity,count-first);size_t ready=0;
+    for(size_t i=first;i<first+visible;++i)
+    {
+        const auto* entry=plants?LawnFusion::FusionPlantAlmanacAt(i):LawnFusion::FusionZombieAlmanacAt(i);
+        if(!Require(app,entry!=nullptr,"all-page QA source entry absent"))return false;
+        if(cache->Has(group,entry->id)&&!cache->IsPending(group,entry->id))++ready;
+    }
+    if(ready!=visible)return false;
+    if(restore)return true; // Preserve the original plants/zombies page0 screenshot/detail flow.
+    const int ticket=step+(plants?0:32);
+    if(s.pageReadyTicket377!=ticket)
+    {
+        s.pageReadyTicket377=ticket;
+        LawnNet::NetTrace("SMOKE_PORTRAIT_PAGES377_READY group=%s page=%zu visit=%d visible=%zu ready=%zu baked=1 actualDraw=%d freshDraws=%d ms=%.3f navigation=SDL revisitAfterPage3=%d",plants?"plants":"zombies",page,step,visible,ready,app->mDrawCount,app->mDrawCount-s.drawAtAction,Since(s.action),revisit?1:0);
+    }
+    const std::string tag=std::string("portraits_")+(plants?"plants":"zombies")+"_page"+std::to_string(page)+(revisit?"_revisit":"");
+    if(!Capture(app,tag.c_str()))return false;
+    ++step;s.captured=false;s.observedAt=0;s.pageReadyTicket377=-1;
+    return false;
+}
+const char* MenuPairRole377(LawnApp* app){return app->NetIsHost()?"host":"client";}
+bool MenuPairBarrier377(LawnApp* app)
+{
+    static uint32_t lastChat=0;
+    const std::string tag="MENU377_"+std::to_string(s.stage);
+    const auto has=[&](int slot){for(const auto& line:app->mNetManager->mChatLines)if(line.mSlot==slot&&line.mText==tag)return true;return false;};
+    if(!has(app->mNetManager->GetMySlot())&&(!lastChat||GetTickCount()-lastChat>=500))
+    {lastChat=GetTickCount();app->mNetManager->SendChat(tag);}
+    return has(0)&&has(1);
+}
+bool MenuPair377(LawnApp* app)
+{
+    static int recordedStage=-1;
+    if(app->mCoopSmokeResultWritten)return true;
+    if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);QueryPerformanceCounter(&s.previous);Next(app,0);}
+    if(!Require(app,app->mCoopSmokeManifest.mScenario==LawnNet::NETSMOKE_SCENARIO_ADVENTURE_1,
+        "menu377 requires paired Adventure1 manifest; no board is started"))return true;
+    if(GetTickCount()-s.since>30000){app->CoopSmokeFail("menu377 authoritative mode/menu barrier timed out");return true;}
+    if(!Require(app,!app->mBoard&&!app->mSeedChooserScreen,"menu377 unexpectedly created a board/chooser"))return true;
+    if(!app->mNetManager||!app->mNetManager->IsActive()||app->mNetManager->GetPlayerCount()!=2||
+        (app->NetIsClient()&&!app->mNetManager->IsConnectedToHost()))return true;
+    app->mCoopSmokePeerReady=true;
+    // Once the local fresh frame is recorded, finish its barrier even if a
+    // faster host has already delivered the following authoritative mode.
+    if(recordedStage==s.stage)
+    {
+        if(!MenuPairBarrier377(app))return true;
+        if(s.stage==2)
+        {
+            LawnNet::NetTrace("SMOKE_MENU_MODE377_COMPLETE role=%s switches=2 noBoard=1 hostInputOnly=1 peerEcho=1 freshFrames=3 visualReviewPending=1",MenuPairRole377(app));
+            app->CoopSmokeWriteResult(true,nullptr);return true;
+        }
+        s.prepared=false;Next(app,s.stage+1);return true;
+    }
+    const auto target=s.stage==1?LawnFusion::ContentMode::Fusion:LawnFusion::ContentMode::Classic;
+    if(s.stage==0&&!Require(app,app->GetContentMode()==target,"menu377 must start Classic on both peers"))return true;
+    if(app->NetIsHost()&&app->GetContentMode()!=target)
+    {
+        auto* modes=dynamic_cast<GameModesDialog*>(app->GetDialog(DIALOG_GAME_MODES));
+        if(!modes)
+        {
+            if(Menu(app))Click(app,app->mGameSelector->GetGameModesButtonRect());
+        }
+        else if(!s.prepared&&Click(app,modes->GetModeButtonRect(target)))
+        {
+            s.prepared=true;
+            LawnNet::NetTrace("SMOKE_MENU_MODE377_SELECT role=host stage=%d mode=%s nativeSDL=1",s.stage,LawnFusion::ContentModeName(target));
+        }
+        return true;
+    }
+    if(app->GetContentMode()!=target||!Menu(app))return true;
+    const bool sourceActive=app->mFusionMenuVisuals&&app->mFusionMenuVisuals->Active(app->mGameSelector);
+    if(sourceActive!=(target==LawnFusion::ContentMode::Fusion))return true;
+    const char* tag=s.stage==0?"pair_classic_initial":s.stage==1?"pair_fusion":"pair_classic_return";
+    if(!Capture(app,tag))return true;
+    LawnNet::NetTrace("SMOKE_MENU_MODE377_STATE role=%s stage=%d mode=%s sourceActive=%d noBoard=1 noChooser=1 capturedDraw=%d nativeRenderer=1 authoritativeLobby=1",
+        MenuPairRole377(app),s.stage,LawnFusion::ContentModeName(target),sourceActive?1:0,app->mCoopSmokeFrameDrawCount);
+    recordedStage=s.stage;return true;
+}
+
+}
+
+namespace LawnNet
+{
+bool NetSmokeUpdatePresentation377(LawnApp* app)
+{
+    const char* enabled=std::getenv("PVZ_COOP_SMOKE_PRESENTATION377");
+    const char* pairFlag=std::getenv("PVZ_COOP_SMOKE_MENU_MODE377");
+    const bool pair=pairFlag&&std::strcmp(pairFlag,"1")==0;
+    if(!app||(!pair&&(!enabled||std::strcmp(enabled,"1")))||!app->CoopSmokeActive())return false;
+    if(pair)return MenuPair377(app);
+    if(app->mCoopSmokeResultWritten)return true;
+    if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);QueryPerformanceCounter(&s.previous);Next(app,0);}
+    s.maximumGapMs=(std::max)(s.maximumGapMs,Since(s.previous));QueryPerformanceCounter(&s.previous);
+    if(!Require(app,app->mCoopSmokeManifest.IsHost()&&app->IsFusionValidationFixture(),"presentation377 requires isolated solo FusionValidation host"))return true;
+    if(GetTickCount()-s.since>30000){app->CoopSmokeFail("presentation377 native UI stage deadline");return true;}
+    if(!Require(app,!app->mBoard&&!app->mSeedChooserScreen,"presentation377 left the native menu UI"))return true;
+    auto* selector=app->mGameSelector;auto* book=Book(app);
+    if(s.stage==0)
+    {
+        if(!Menu(app))return true;
+        if(!s.prepared){app->mPlayerInfo->mFinishedAdventure=1;selector->mUnlockSelectorCheat=true;selector->SyncProfile(false);s.prepared=true;}
+        if(!HiddenSidePanels(app)||!Capture(app,"menu"))return true;
+        if(Click(app,selector->GetGameModesButtonRect()))Next(app,1);
+    }
+    else if(s.stage==1)
+    {
+        auto* modes=dynamic_cast<GameModesDialog*>(app->GetDialog(DIALOG_GAME_MODES));if(!modes)return true;
+        if(!Centered(app,modes))return true;
+        for(auto mode:{LawnFusion::ContentMode::Classic,LawnFusion::ContentMode::Fusion})
+        {const auto r=modes->GetModeButtonRect(mode);if(!Require(app,r.mX>modes->mX+40&&r.mX+r.mWidth<modes->mX+modes->mWidth-40,"presentation377 mode button outside dialog interior"))return true;}
+        if(Capture(app,"modes")&&Click(app,modes->GetModeButtonRect(LawnFusion::ContentMode::Fusion)))Next(app,2);
+    }
+    else if(s.stage==2)
+    {
+        if(!Menu(app))return true;
+        if(!Require(app,app->GetContentMode()==LawnFusion::ContentMode::Fusion,"presentation377 real mode selection failed"))return true;
+        const char* exportDirectory=std::getenv("PVZ_COOP_SMOKE_PORTRAIT_EXPORT377");
+        if(exportDirectory&&*exportDirectory)
+        {
+            std::wstring executable(32768,L'\0');const DWORD length=GetModuleFileNameW(nullptr,executable.data(),DWORD(executable.size()));
+            if(!Require(app,length&&length<executable.size(),"portrait export cannot locate native assets"))return true;executable.resize(length);
+            const auto manifest=std::filesystem::path(executable).parent_path()/L"fusion"/L"almanac"/L"portraits"/L"manifest.json";
+            LawnFusion::FusionPortraitCache exporter;std::string error;
+            if(!exporter.Load(app,manifest.string(),error,false)){Require(app,false,error.c_str());return true;}
+            LawnNet::NetTrace("SMOKE_PORTRAIT_EXPORT377_BEGIN plants=%zu zombies=%zu nativeMenu=1 noBoard=1",LawnFusion::FusionPlantAlmanacCount(),LawnFusion::FusionZombieAlmanacCount());
+            if(!exporter.ExportBakedPages377(exportDirectory,error)){Require(app,false,error.c_str());return true;}
+            LawnNet::NetTrace("SMOKE_PORTRAIT_EXPORT377_COMPLETE plants=%zu zombies=%zu nativeBake=1 allAlphaVisible=1 noBoard=1",LawnFusion::FusionPlantAlmanacCount(),LawnFusion::FusionZombieAlmanacCount());
+            app->CoopSmokeWriteResult(true,nullptr);return true;
+        }
+        selector->mUnlockSelectorCheat=true;selector->SyncButtons();
+        if(!s.zenLogged){ZenEvidence(app,"before_lobby_collapse");s.zenLogged=true;}
+        auto* lobby=app->mNetLobbyPanel;
+        if(lobby&&lobby->mVisible&&!lobby->IsCollapsed())
+        {
+            const auto dash=Local(lobby,lobby->GetButtonRect(NetLobbyPanel::BTN_TOGGLE));
+            if(dash.mWidth>0&&dash.mHeight>0&&Click(app,dash,lobby))
+                NetTrace("SMOKE_PRESENTATION377_LOBBY_COLLAPSE action=nativeSDL_toggle requested=1");
+            return true;
+        }
+        if(!s.lobbyCollapsedLogged){ZenEvidence(app,"after_lobby_collapse");s.lobbyCollapsedLogged=true;}
+        if(Button(app,selector->mZenGardenButton))Next(app,3);
+    }
+    else if(s.stage==3)
+    {
+        auto* base=app->GetDialog(DIALOG_INFO);if(!base)return true;
+        auto* info=dynamic_cast<LawnDialog*>(base);
+        if(!Require(app,info!=nullptr,"presentation377 INFO dialog is not the native LawnDialog"))return true;
+        if(!Require(app,selector!=nullptr,"presentation377 Zen refusal deleted its menu"))return true;
+        if(Capture(app,"zen_refusal")&&Button(app,info->mLawnYesButton,info))Next(app,4);
+    }
+    else if(s.stage==4)
+    {
+        if(!Menu(app)||!HiddenSidePanels(app)||!Capture(app,"zen_returned"))return true;
+        if(Button(app,selector->mAlmanacButton))Next(app,5);
+    }
+    else if(s.stage==5||s.stage==8)
+    {
+        if(!book||book->mOpenPage!=ALMANAC_PAGE_INDEX)return true;
+        Timing(app,s.stage==5?"almanac_open_cold":"almanac_open_warm");
+        if(!Centered(app,book)||!HiddenSidePanels(app))return true;
+        if(Capture(app,s.stage==5?"book_index_cold":"book_index_warm")&&Button(app,s.stage==5?book->mPlantButton:book->mZombieButton,book))Next(app,s.stage==5?6:9);
+    }
+    else if(s.stage==6)
+    {
+        if(!book||book->mOpenPage!=ALMANAC_PAGE_PLANTS||!EntryReady(book))return true;
+        Timing(app,"plants_tab_portrait_ready");
+        if(PortraitPages377()&&!AllPortraitPages377(app,book,true))return true;
+        if(Capture(app,"plants")&&Button(app,book->mCloseButton,book))Next(app,7);
+    }
+    else if(s.stage==7)
+    {
+        if(Menu(app)&&Button(app,selector->mAlmanacButton))Next(app,8);
+    }
+    else if(s.stage==9)
+    {
+        if(!book||book->mOpenPage!=ALMANAC_PAGE_ZOMBIES||!EntryReady(book))return true;
+        Timing(app,"zombies_tab_portrait_ready");
+        if(PortraitPages377()&&!AllPortraitPages377(app,book,false))return true;
+        if(Capture(app,"zombies"))Next(app,10);
+    }
+    else if(s.stage==10)
+    {
+        if(!book)return true;size_t index=0;
+        while(index<LawnFusion::FusionZombieAlmanacCount()&&LawnFusion::FusionZombieAlmanacAt(index)->id!=206)++index;
+        if(!Require(app,index<LawnFusion::FusionZombieAlmanacCount(),"presentation377 MiniKirov absent from source catalog"))return true;
+        uint16_t selected=0;size_t page=0;bool plants=false;if(!book->GetFusionUiSelection(selected,page,plants))return true;
+        if(!Require(app,!plants,"presentation377 zombie tab lost"))return true;
+        if(page!=index/25){Click(app,Local(book,Sexy::Rect(page<index/25?292:32,505,117,46)));return true;}
+        if(selected!=206)
+        {const size_t cell=index%25;if(Click(app,Local(book,Sexy::Rect(22+int(cell%5)*85,86+int(cell/5)*80,76,76)))){QueryPerformanceCounter(&s.action);s.drawAtAction=app->mDrawCount;s.timed=false;}return true;}
+        if(!EntryReady(book,true))return true;Timing(app,"mini_kirov206_portrait_ready");
+        if(Capture(app,"mini_kirov206")&&Button(app,book->mCloseButton,book))Next(app,11);
+    }
+    else if(s.stage==11)
+    {if(Menu(app)&&Button(app,selector->mStoreButton))Next(app,12);}
+    else if(s.stage==12)
+    {
+        auto* store=dynamic_cast<StoreScreen*>(app->GetDialog(DIALOG_STORE));if(!store||!store->mDrawnOnce)return true;
+        if(!Centered(app,store)||!HiddenSidePanels(app)||!Capture(app,"store"))return true;
+        s.storePage=store->mPage;
+        if(store->mNextButton->mDisabled){NetTrace("SMOKE_PRESENTATION377_STORE_NEXT status=Skipped reason=native_disabled");if(Button(app,store->mBackButton,store))Next(app,14);}
+        else if(Button(app,store->mNextButton,store))Next(app,13);
+    }
+    else if(s.stage==13)
+    {
+        auto* store=dynamic_cast<StoreScreen*>(app->GetDialog(DIALOG_STORE));if(!store||store->mPage==s.storePage)return true;
+        if(Capture(app,"store_next")&&Button(app,store->mBackButton,store))Next(app,14);
+    }
+    else if(s.stage==14)
+    {
+        if(!Menu(app)||!HiddenSidePanels(app)||!Capture(app,"complete_menu"))return true;
+        if(PortraitPages377())
+        {
+            if(!Require(app,s.plantPageProbe377==9&&s.zombiePageProbe377==5,"all-page QA did not visit all12 pages and both LRU revisits"))return true;
+            NetTrace("SMOKE_PORTRAIT_PAGES377_COMPLETE plantPages=8 zombiePages=4 catalogIDs=369 page3To0Revisits=2 readyAfterActualDraw=1 nativeSDL=1 offlineAlphaAudit=Required");
+        }
+        NetTrace("SMOKE_PRESENTATION377_COMPLETE nativeSDL=1 noBoard=1 mini206Portrait=1 qpcMaxUpdateGapMs=%.3f visualReviewPending=1",s.maximumGapMs);
+        app->CoopSmokeWriteResult(true,nullptr);
+    }
+    return true;
+}
+}

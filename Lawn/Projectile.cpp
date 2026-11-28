@@ -391,6 +391,11 @@ Zombie* Projectile::FindCollisionTarget()
 	Zombie* aZombie = nullptr;
 	while (mBoard->IterateZombies(aZombie))
 	{
+		// Every hit below already requires this broad phase, including specials.
+		if (aZombie->mZombieType != ZombieType::ZOMBIE_BOSS && aZombie->mRow != mRow) continue;
+		// Exact overlap is required by every hit; reject distance before capture scans.
+		Rect aZombieRect = aZombie->GetZombieRect();
+		if (GetRectOverlap(aProjectileRect, aZombieRect) <= 0) continue;
 		if (LawnFusion::NativeWater268ZombieCaptured(aZombie)) continue;
 		bool isEffected = LawnFusion::IsNativeBatchProjectile(this) ? LawnFusion::NativeBatchProjectileCanHit(this,aZombie) :
 			LawnFusion::IsNativeTimedPeaProjectile(this) ? LawnFusion::NativeTimedPeaProjectileCanHit(this, aZombie) :
@@ -437,14 +442,10 @@ Zombie* Projectile::FindCollisionTarget()
 				continue;
 			}
 
-			Rect aZombieRect = aZombie->GetZombieRect();
-			if (GetRectOverlap(aProjectileRect, aZombieRect) > 0)
+			if (aBestZombie == nullptr || aZombie->mX < aMinX)
 			{
-				if (aBestZombie == nullptr || aZombie->mX < aMinX)
-				{
-					aBestZombie = aZombie;
-					aMinX = aZombie->mX;
-				}
+				aBestZombie = aZombie;
+				aMinX = aZombie->mX;
 			}
 		}
 	}

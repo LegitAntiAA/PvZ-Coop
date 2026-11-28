@@ -223,13 +223,13 @@ void LawnMower::Update()
 
         if (aZombie->mZombieType != ZombieType::ZOMBIE_BOSS && 
             aZombie->mRow - mRow == 0 && 
-            aZombie->mZombiePhase != ZombiePhase::PHASE_ZOMBIE_MOWERED && 
-            !aZombie->IsTangleKelpTarget() && 
-            aZombie->EffectedByDamage(127U))
+            aZombie->mZombiePhase != ZombiePhase::PHASE_ZOMBIE_MOWERED)
         {
             Rect aZombieRect = aZombie->GetZombieRect();
             int aOverlap = GetRectOverlap(aAttackRect, aZombieRect);
-            if (aOverlap > (aZombie->mZombieType == ZombieType::ZOMBIE_BALLOON ? 20 : 0))
+            // Exact geometry rejects distant bodies before the capture scans.
+            if (aOverlap > (aZombie->mZombieType == ZombieType::ZOMBIE_BALLOON ? 20 : 0) &&
+                !aZombie->IsTangleKelpTarget() && aZombie->EffectedByDamage(127U))
             {
                 // 蹦极僵尸或已死亡的僵尸不能主动触发小推车
                 if (mMowerState != LawnMowerState::MOWER_READY || (aZombie->mZombieType != ZombieType::ZOMBIE_BUNGEE && aZombie->mHasHead))

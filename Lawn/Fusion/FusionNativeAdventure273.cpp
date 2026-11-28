@@ -1,4 +1,5 @@
 #include "FusionAdventureLesson346Rules.h"
+#include "../ModText.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNative.h"
 #include "FusionNativeRoof350.h"
@@ -53,7 +54,7 @@ void Failed(Board* b,const char* reason)
     c->adventure.schedulerFailed=true;c->adventureScheduler.failed=true;
     LawnNet::NetTrace("Fusion source Adventure273 stopped level=%u wave=%u reason=%s",
         c->adventure.run.level,c->adventure.wave,reason);
-    b->DisplayAdvice(_S("Ошибка уровня Fusion. Начните уровень заново из меню."),
+    b->DisplayAdvice(LawnModText::Text("fusion.restart_error"),
         MESSAGE_STYLE_HINT_STAY,ADVICE_NONE);
 }
 void View(Board* b)
@@ -70,14 +71,14 @@ void Banners(Board* b,const FusionAdventureScheduler273Events& events)
     if(events.hugeWarning)
     {
         b->mApp->PlaySample(Sexy::SOUND_HUGE_WAVE);
-        b->DisplayAdvice(_S("Приближается огромная волна зомби!"),MESSAGE_STYLE_HUGE_WAVE,ADVICE_NONE);
+        b->DisplayAdvice(LawnModText::Text("fusion.huge_wave"),MESSAGE_STYLE_HUGE_WAVE,ADVICE_NONE);
         if(b->mAdvice)b->mAdvice->mDuration=400;
     }
     if(events.firstWave)b->mApp->PlaySample(Sexy::SOUND_AWOOGA);
     if(events.finalWave)
     {
         b->mApp->PlaySample(Sexy::SOUND_FINALWAVE);
-        b->DisplayAdvice(_S("Последняя волна!"),MESSAGE_STYLE_HUGE_WAVE,ADVICE_NONE);
+        b->DisplayAdvice(LawnModText::Text("fusion.final_wave"),MESSAGE_STYLE_HUGE_WAVE,ADVICE_NONE);
         if(b->mAdvice)b->mAdvice->mDuration=400;
     }
 }

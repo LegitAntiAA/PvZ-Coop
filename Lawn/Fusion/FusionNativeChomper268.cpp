@@ -11,6 +11,7 @@
 #include "FusionNativePoison.h"
 #include "FusionBasePlantRules.h"
 #include "FusionRollingProjectileRules.h"
+#include "FusionNativeRollingProjectile.h"
 #include "../Plant.h"
 #include "../Board.h"
 #include "../Zombie.h"
@@ -77,10 +78,11 @@ Projectile* Emit(Plant* p,uint16_t kind,uint8_t way,int damage,const char* path)
     q->mMotionType=way==16?MOTION_HOMING:MOTION_STRAIGHT;
     if(!AttachNativeTravelProjectile369(p,q,d)){q->Die();return nullptr;}
     q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mVelY=q->mVelZ=q->mAccZ=0;q->mShadowY=y;q->mRotation=q->mRotationSpeed=0;
-    q->mVelX=float((way==1?-6:6)*kFusionBasePixelsX*.01);
+    q->mVelX=float(6*kFusionBasePixelsX*.01);
+    if(way==1&&!InitializeNativeChomperBlockMotion(p,q,y)){q->Die();return nullptr;}
     if(kind==94)
     {q->mVelX=float(-2*kFusionBasePixelsX*.01);q->mVelY=-RandRangeFloat(.5f,1.f)*float(GetNativeFusionPixelsY(b)*.01);q->mTargetZombieID=ZOMBIEID_NULL;}
-    q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+    q->mX=int(q->mPosX);q->mY=int(q->mPosY+q->mPosZ);
     LawnNet::NetTrace("Fusion native Chomper268 emit plant=%u source=%u token=%u projectile=%u kind=%u way=%u damage=%d x=%.9g y=%.9g tick=%d",p->mNetId,GetNativePlantData(p)->kind,GetNativePlantData(p)->instanceToken,q->mNetId,kind,way,damage,x,y,b->mMainCounter);
     return q;
 }

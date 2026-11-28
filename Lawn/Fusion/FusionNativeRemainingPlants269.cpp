@@ -8,6 +8,7 @@
 #include "FusionNativeWater268.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeMoney.h"
@@ -150,8 +151,10 @@ bool DispatchNativeRemaining269Events(Plant* p)
      if(d->kind==245)Imitate(p);
      else if(d->kind==250)
      {uint16_t kind=0;const bool water=p->mBoard->mPlantRow[p->mRow]==PLANTROW_POOL;TryChooseFusionPresentZombie269(water,water?0:RandRangeInt(0,2),kind);
-      if(!FindFusionZombieProfile(kind)||!EnsureNativeSourceZombieVisuals(p->mBoard,kind)){LawnNet::NetTrace("Fusion Remaining269 BLOCKED PresentZombie requiredNPC=%u",kind);continue;}
-      float x=0,y=0;p->GetShadowCenter(x,y);NativeSourceZombieSpawnRequest request;request.kind=kind;request.row=p->mRow;request.positioned=true;request.shadowX=x;request.friendly=false;request.withEffect=false;
+      if(!FindFusionZombieProfile(kind)||!EnsureNativeSourceZombieVisuals(p->mBoard,kind)||!EnsureNativeSourceEffect269(p->mBoard,11)){LawnNet::NetTrace("Fusion Remaining269 BLOCKED PresentZombie requiredNPC=%u",kind);continue;}
+      float x=0,y=0;if(!p->GetShadowCenter(x,y))continue;NativeSourceZombieSpawnRequest request;request.kind=kind;request.row=p->mRow;request.positioned=true;request.shadowX=x;request.friendly=false;request.withEffect=false;
+      // PresentZombie uses the same source11 burst, with its source+.5Y anchor.
+      SpawnNativeSourceEffect269(p->mBoard,11,x,y-float(.5*GetNativeFusionPixelsY(p->mBoard)),p->mRenderOrder,true);
       p->Die();SpawnNativeSourceZombie(p->mBoard,request);}
      else if(d->kind==1175)Puff(p);}
     if(d->kind==1175&&d->batchMode==2&&p->mDoSpecialCountdown>0)

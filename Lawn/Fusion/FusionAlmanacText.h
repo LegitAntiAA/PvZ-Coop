@@ -15,8 +15,8 @@ struct FusionAlmanacTranslation
     std::string costUtf8;
 };
 
-// Only verified RU overrides are stored. Original source strings remain in
-// FusionCatalog and are used by the dialog when FindRussian returns nullptr.
+// Verified translations are presentation-only. English is admitted as a complete
+// catalog; FindRussian remains available to the existing Russian smoke seams.
 class FusionAlmanacTextProvider
 {
 public:
@@ -26,6 +26,10 @@ public:
     FusionAlmanacTextProvider& operator=(const FusionAlmanacTextProvider&) = delete;
 
     bool Load(const std::string& catalogDirectory, std::string& error);
+    bool LoadLocalized(const std::string& catalogDirectory, const std::string& locale,
+        const std::string& englishJsonFile, std::string& error);
+    const FusionAlmanacTranslation* Find(FusionPortraitGroup group, uint16_t id,
+        bool* english = nullptr) const;
     const FusionAlmanacTranslation* FindRussian(FusionPortraitGroup group, uint16_t id) const;
 
 private:

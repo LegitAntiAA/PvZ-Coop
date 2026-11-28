@@ -1,6 +1,7 @@
 
 #include "Coin.h"
 #include "Plant.h"
+#include <algorithm>
 #include "Fusion/FusionNativeBossRoom366.h"
 #include "Board.h"
 #include "Zombie.h"
@@ -5371,7 +5372,8 @@ void Plant::DrawHealthBar(Graphics* g)
         g->FillRect(12, HEALTH_Y, 50, 5);
 
         g->SetColor(Color(75, 255, 255));
-        float HPpercent = (mPlantHealth) / (float)(mPlantMaxHealth);
+        const float HPpercent = mPlantMaxHealth > 0 ?
+            (std::clamp)(mPlantHealth / float(mPlantMaxHealth), 0.0f, 1.0f) : 0.0f;
         g->FillRect(12, HEALTH_Y, (int)(50 * HPpercent), 5);
 
         g->SetColor(Color::Black);

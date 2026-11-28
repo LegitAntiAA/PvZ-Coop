@@ -1,4 +1,5 @@
 #include "GameModesDialog.h"
+#include "../ModText.h"
 #include "GameButton.h"
 #include "GameSelector.h"
 #include "NetUi.h"
@@ -29,13 +30,13 @@ public:
 }
 
 GameModesDialog::GameModesDialog(LawnApp* theApp) :
-    LawnDialog(theApp, DIALOG_GAME_MODES, true, _S("GAMEMODES"), _S(""),
-        _S("CLOSE"), Dialog::BUTTONS_FOOTER),
+    LawnDialog(theApp, DIALOG_GAME_MODES, true, LawnModText::Text("ui.gamemodes"), _S(""),
+        LawnModText::Text("ui.close"), Dialog::BUTTONS_FOOTER),
     mPaperImage(theApp->GetImage(_S("images/Almanac_PlantCard"))),
     mKeyboardChoice((int)theApp->GetContentMode())
 {
-    mModeButtons[0] = new ModeButton(100, this, _S("Classic"));
-    mModeButtons[1] = new ModeButton(101, this, _S("Fusion"));
+    mModeButtons[0] = new ModeButton(100, this, LawnModText::Text("ui.classic"));
+    mModeButtons[1] = new ModeButton(101, this, LawnModText::Text("ui.fusion"));
     const int edges = IMAGE_DIALOG_TOPLEFT->mWidth + IMAGE_DIALOG_TOPRIGHT->mWidth;
     const int tile = IMAGE_DIALOG_TOPMIDDLE->mWidth;
     const int width = edges + ((600 - edges + tile - 1) / tile) * tile;
@@ -44,7 +45,7 @@ GameModesDialog::GameModesDialog(LawnApp* theApp) :
     Resize(0, 0, width, caps + ((450 - caps + row - 1) / row) * row);
     LawnApp::CenterDialog(this, mWidth, mHeight);
     for (int i = 0; i < 2; ++i)
-        mModeButtons[i]->Resize(51, 136 + i * 110, 145, 44);
+        mModeButtons[i]->Resize(67, 136 + i * 110, 145, 44);
 }
 
 GameModesDialog::~GameModesDialog()
@@ -83,21 +84,21 @@ void GameModesDialog::Draw(Graphics* g)
 {
     LawnDialog::Draw(g);
     const SexyString descriptions[] = {
-        _S("The original adventure, mini-games and co-op modes."),
-        _S("Fusion plants, zombies, adventure and mini-games.")
+        LawnModText::Text("ui.the_original_adventure_mini_games_and_co_op_modes"),
+        LawnModText::Text("ui.fusion_plants_zombies_adventure_and_mini_games")
     };
     for (int i = 0; i < 2; ++i)
     {
-        const Rect card(39, 112 + i * 110, mWidth - 78, 96);
+        const Rect card(55, 112 + i * 110, mWidth - 120, 96);
         NetUi::Paper(g, mPaperImage, card);
         if ((int)mApp->GetContentMode() == i)
         {
             g->SetColor(Color(75, 114, 38));
             g->DrawRect(card.mX + 3, card.mY + 3, card.mWidth - 7, card.mHeight - 7);
-            NetUi::Literal(g, FONT_BRIANNETOD12, _S("SELECTED"),
+            NetUi::Literal(g, FONT_BRIANNETOD12, LawnModText::Text("ui.selected"),
                 card.mX + card.mWidth - 13, card.mY + 19, NetUi::Ink(), 1);
         }
-        TodDrawStringWrappedHelper(g, descriptions[i], Rect(211, card.mY + 30, mWidth - 265, 55),
+        TodDrawStringWrappedHelper(g, descriptions[i], Rect(227, card.mY + 30, card.mX + card.mWidth - 239, 55),
             FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT, true);
         if (mKeyboardChoice == i)
         {
@@ -107,8 +108,8 @@ void GameModesDialog::Draw(Graphics* g)
         }
     }
     const SexyString status = !mNotice.empty() ? mNotice : mApp->NetIsClient() ?
-        _S("The host chooses the gamemode for everyone.") :
-        _S("Choose a gamemode. Your Classic progress is kept separately.");
+        LawnModText::Text("ui.the_host_chooses_the_gamemode_for_everyone") :
+        LawnModText::Text("ui.choose_a_gamemode_your_classic_progress_is_kept_separately");
     TodDrawStringWrappedHelper(g, status, Rect(46, 339, mWidth - 92, 58),
         FONT_BRIANNETOD12, mNotice.empty() ? NetUi::Cream() : Color(255, 218, 139), DS_ALIGN_CENTER, true);
 }

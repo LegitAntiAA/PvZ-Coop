@@ -1,4 +1,5 @@
 #include "NetManager.h"
+#include "../ModText.h"
 #include "../../LawnApp.h"
 #include "../Board.h"
 #include "../Challenge.h"
@@ -400,7 +401,7 @@ void NetManager::DrawAnnotations(Sexy::Graphics* g)
 	if (IsHosting() && mApp->mBoard->mPaused)
 	{
 		g->SetColor(Color(35,30,20,235)); g->FillRect(ox+8,oy+150,218,140);
-		TodDrawString(g,_S("Players"),ox+18,oy+171,Sexy::FONT_BRIANNETOD12,Color(255,235,170),DS_ALIGN_LEFT);
+		TodDrawString(g,LawnModText::Text("coop.players"),ox+18,oy+171,Sexy::FONT_BRIANNETOD12,Color(255,235,170),DS_ALIGN_LEFT);
 		for (int slot=0;slot<NET_MAX_PLAYERS;++slot) if (mPlayers[slot].mActive)
 		{
 			const int y = oy+194+slot*24;

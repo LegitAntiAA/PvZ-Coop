@@ -586,6 +586,7 @@ static void DrawSeedPacketInternal(Graphics* g, float x, float y, SeedType theSe
 				Rect(FloatRoundToInt(x + 5 * g->mScaleX), FloatRoundToInt(y + 8 * g->mScaleY),
 					FloatRoundToInt(40 * g->mScaleX), FloatRoundToInt(43 * g->mScaleY)),
 				g->GetColorizeImages() ? g->GetColor().mRed : 255);
+			if (!aPortraitDrawn && thePortraitCache->IsPending(LawnFusion::FusionPortraitGroup::Plants, theFusionPacket->kind)) return;
 		}
 		if (!aPortraitDrawn && theFusionPacket)
 		{

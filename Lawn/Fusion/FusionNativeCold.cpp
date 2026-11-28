@@ -41,7 +41,7 @@ bool HostTarget(Zombie* zombie,bool allowControlled=false)
     if(IsNativeZombie313(zombie)){NativeZombie313Semantics v;return GetNativeZombie313Semantics(zombie,v)&&v.status!=1;}
     if(!NativeFusionGroundTerrainAllowed(static_cast<uint8_t>(zombie->mBoard->mBackground),zombie->mRow,zombie->mInPool))return false;
     const auto* source=GetNativeSourceZombieData(zombie);
-    const bool paper=source&&(source->kind==15||source->kind==104)&&
+    const bool paper=source&&SpecialZombie269PaperKind(source->kind)&&
         (zombie->mZombiePhase==PHASE_NEWSPAPER_READING||zombie->mZombiePhase==PHASE_NEWSPAPER_MADDENING||zombie->mZombiePhase==PHASE_NEWSPAPER_MAD);
     return (IsNativeFusionGroundZombie(zombie)&&!zombie->IsFlying()&&(!source||zombie->mZombiePhase==PHASE_ZOMBIE_NORMAL||paper))||
         zombie->mZombieType==ZOMBIE_BALLOON;

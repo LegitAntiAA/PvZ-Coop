@@ -795,6 +795,7 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGameplay.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeVisual.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionPortraitCache.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeMenu.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionAlmanacText.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeWire.cpp" />
     <ClCompile Include="..\Lawn\System\StartupVideo.cpp" />
@@ -836,6 +837,13 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Net\NetFusionSourceZombieSmoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusionAnimationProbe.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusionNativeMysterySmoke.cpp" />
+    <ClCompile Include="..\Lawn\Net\NetFusionMystery377Smoke.cpp" />
+    <ClCompile Include="..\Lawn\Net\NetFusionDoom377Smoke.cpp" />
+    <ClCompile Include="..\Lawn\Net\NetPresentation377Smoke.cpp" />
+    <ClCompile Include="..\Lawn\Net\NetCombat377Smoke.cpp" />
+    <ClCompile Include="..\Lawn\ModText.cpp" />
+    <ClCompile Include="..\Lawn\Update\UpdateService.cpp" />
+    <ClCompile Include="..\Lawn\Widget\UpdateDialog.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusionAlmanacSmoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusionAlmanacModeSmoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetControlsSmoke.cpp" />
@@ -1969,4 +1977,8 @@ EXIT /B 0</Command>
     <ClInclude Include="..\Lawn\Fusion\FusionTravelBuff360Rules.h" />
     <ClInclude Include="..\Lawn\Fusion\FusionTravelBuff369Rules.h" />
   </ItemGroup>
+  <Target Name="CopyUpdateRuntime377" AfterTargets="Build">
+    <MakeDir Directories="$(TargetDir)tools" />
+    <Copy SourceFiles="$(ProjectDir)..\tools\ApplyUpdate.ps1" DestinationFolder="$(TargetDir)tools" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

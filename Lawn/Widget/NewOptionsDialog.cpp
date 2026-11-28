@@ -1,4 +1,5 @@
 #include "../Board.h"
+#include "../ModText.h"
 #include "GameButton.h"
 #include "../Cutscene.h"
 #include "AlmanacDialog.h"
@@ -25,7 +26,7 @@ NewOptionsDialog::NewOptionsDialog(LawnApp* theApp, bool theFromGameSelector) :
     mAlmanacButton = MakeButton(NewOptionsDialog::NewOptionsDialog_Almanac, this, _S("[VIEW_ALMANAC_BUTTON]"));
     mRestartButton = MakeButton(NewOptionsDialog::NewOptionsDialog_Restart, this, _S("[RESTART_LEVEL]"));
     mBackToMainButton = MakeButton(NewOptionsDialog::NewOptionsDialog_MainMenu, this, _S("[MAIN_MENU_BUTTON]"));
-    mCoopAppearanceButton = MakeButton(NewOptionsDialog::NewOptionsDialog_CoopAppearance, this, _S("CO-OP"));
+    mCoopAppearanceButton = MakeButton(NewOptionsDialog::NewOptionsDialog_CoopAppearance, this, LawnModText::Text("ui.co_op"));
 
    /* mGameplayButton = MakeButton(NewOptionsDialog::NewOptionsDialog_VideoGraphics, this, _S("[GAMEPLAY_SETTINGS_BUTTON]"));
     mControllerButton = MakeButton(NewOptionsDialog::NewOptionsDialog_SoundSystem, this, _S("[CONTROLLER_BUTTON]"));
@@ -236,7 +237,7 @@ void NewOptionsDialog::Draw(Sexy::Graphics* g)
 
    /* if (mFromGameSelector)
     {
-        SexyString version = _S("Version: ") + StringToSexyString(mApp->mProductVersion);
+        SexyString version = LawnModText::Text("ui.version") + StringToSexyString(mApp->mProductVersion);
 #ifdef _DEBUG
         version = version + _S(" DEBUG");
 #endif

@@ -44,21 +44,21 @@ const std::vector<Spec> groups[]={
 struct Ref {uint16_t id=0;uint32_t token=0;};
 struct State
 {
-    int group=0,stage=0,waiting=0,entry=-1,start=-1,introChecks=0,mask=0,selectedGroup=-1,completedGroups=0,completedPlants=0;
-    uint32_t since=0,chat=0,wheel=0,epoch=0,previousEpoch=0,introFirst=0,introLast=0,samples=0,diagnostic=0,baselineSamples=0,hitDiagnostic=0;
+    int group=0,stage=0,waiting=0,chooserAttempts377=0,entry=-1,start=-1,introChecks=0,mask=0,selectedGroup=-1,completedGroups=0,completedPlants=0;
+    uint32_t since=0,chat=0,wheel=0,chooserSent377=0,epoch=0,previousEpoch=0,introFirst=0,introLast=0,samples=0,diagnostic=0,baselineSamples=0,hitDiagnostic=0;
     bool configured=false,setup=false,pauseRequested=false,resumeRequested=false,baseline=false,idsSent=false,idsParsed=false,idsReady=false,selectorRead=false;
     bool grap=false,cold=false,homing=false,bounce=false,leafTurn=false,leafHit=false,sky=false,star42Initial=false,star42Tracking=false;
     std::array<Ref,8> actors{};
     std::array<uint16_t,8> biteTargets{};
     std::array<int,8> phases{},previousHealth{},peakHealth{},previousShots{},grownShots{};
-    std::array<bool,8> retired{},overheal{},decay{},damaged{};
+    std::array<bool,8> retired{},overheal{},decay{},damaged{},captureQuerySeen377{};
     std::array<std::set<uint16_t>,8> captures{};
     std::vector<uint16_t> zombies;
     std::vector<int> initialZombieHealth,initialFlyingHealth;
     std::vector<bool> targetDamaged,targetCaptured,targetRetired;
     std::set<uint16_t> payloads;
     std::set<std::string> frames;std::map<std::string,int> draws;
-    std::set<uint16_t> poolBaselineProof,poolRuntimeProof;
+    std::set<uint16_t> poolBaselineProof,poolRuntimeProof,typedNpcProof377;
 }s;
 const auto& Specs(){return groups[s.group];}
 int Expected(){return (1<<int(Specs().size()))-1;}
@@ -84,6 +84,9 @@ bool Escape(LawnApp* a)
 {SDL_Event d{};d.type=SDL_EVENT_KEY_DOWN;d.key.windowID=SDL_GetWindowID(a->mSDLWindow);d.key.key=SDLK_ESCAPE;d.key.down=true;SDL_Event u=d;u.type=SDL_EVENT_KEY_UP;u.key.down=false;return Require(a,SDL_PushEvent(&d)&&SDL_PushEvent(&u),"Combat268 owned SDL Escape failed");}
 bool Choice(LawnApp* a,SeedChooserScreen* c,int index)
 {
+    // The native intro makes the chooser interactive before its slide finishes.
+    // Queued SDL coordinates must refer to its final stationary position.
+    if(c->mX!=a->mDDInterface->mWideScreenOffsetX||c->mY!=a->mDDInterface->mWideScreenOffsetY)return false;
     int x=0,y=0;c->GetSeedPositionInChooser(index,x,y);const float cy=float(y+35-int(c->mScrollbar->mScrollValue));
     if(cy<158||cy>493)
     {if(s.wheel&&GetTickCount()-s.wheel<250)return false;s.wheel=GetTickCount();SDL_Event m{};m.type=SDL_EVENT_MOUSE_MOTION;m.motion.windowID=SDL_GetWindowID(a->mSDLWindow);m.motion.x=float(c->mX+300);m.motion.y=float(c->mY+300);SDL_Event w{};w.type=SDL_EVENT_MOUSE_WHEEL;w.wheel.windowID=m.motion.windowID;w.wheel.y=cy<158?1.f:-1.f;Require(a,SDL_PushEvent(&m)&&SDL_PushEvent(&w),"Combat268 chooser wheel failed");return false;}
@@ -129,6 +132,19 @@ Zombie* MakeZombie(LawnApp* a,int row,float colliderCenterX,int health=20000000,
     NetTrace("SMOKE_COMBAT268_INITIAL_NPC group=%d index=%zu id=%u type=%d row=%d x=%.9g body=%d pool=%d altitude=%.9g height=%d walking=%d initialOnly=1 sourceAI=NotClaimed",s.group,s.zombies.size()-1,z->mNetId,int(kind),row,z->mPosX,health,z->mInPool?1:0,z->mAltitude,int(z->mZombieHeight),walking?1:0);
     return z;
 }
+Zombie* MakeCaptureZombie377(LawnApp* a,int row,float shadowX)
+{
+    auto* b=a->mBoard;NativeSourceZombieSpawnRequest request;
+    request.kind=b->mPlantRow[row]==PLANTROW_POOL?11:0;request.row=row;request.fromWave=0;
+    request.positioned=true;request.shadowX=shadowX;
+    auto* z=SpawnNativeSourceZombie(b,request);const auto* d=GetNativeSourceZombieData(z);
+    if(!Require(a,z&&d&&d->kind==request.kind&&d->instanceToken&&z->mNetId&&!z->mDead,
+        "Combat268 capture377 genuine typed source NPC factory refused"))return nullptr;
+    s.zombies.push_back(z->mNetId);
+    NetTrace("SMOKE_COMBAT268_TYPED_NPC role=host group=%d index=%zu id=%u token=%u kind=%u row=%d shadowX=%.9g body=%d sourceHP=%.9g pool=%d initialFactory=1 HPWrites=0 speedWrites=0 clockWrites=0 RNGWrites=0 acquisition=NotExecuted",
+        s.group,s.zombies.size()-1,z->mNetId,d->instanceToken,d->kind,row,shadowX,z->mBodyHealth,d->health,z->mInPool?1:0);
+    return z;
+}
 float ShadowX(Board* b,int index)
 {float x=0,y=0;At(b,Specs()[index].col,Specs()[index].row,Specs()[index].kind)->GetShadowCenter(x,y);return x;}
 bool Setup(LawnApp* a)
@@ -138,13 +154,13 @@ bool Setup(LawnApp* a)
        !Require(a,ConfigureNativeFusionBackground(b,s.group==4?BACKGROUND_1_DAY:BACKGROUND_3_POOL),"Combat268 source terrain refused"))return false;
     for(const auto& p:Specs())if(!MakePlant(a,p.kind,p.col,p.row))return false;
     if(s.group==0)
-    {for(int i=0;i<3;++i)if(!MakeZombie(a,Specs()[i].row,ShadowX(b,i)+60))return false;}
+    {for(int i=0;i<3;++i)if(!MakeCaptureZombie377(a,Specs()[i].row,ShadowX(b,i)+60))return false;}
     else if(s.group==1)
     {
         // Three independent real targets let SquashKelp execute all three natural captures.
-        for(int i=0;i<3;++i)if(!MakeZombie(a,2,ShadowX(b,0)+60+i*2))return false;
-        for(int i=1;i<3;++i)if(!MakeZombie(a,3,ShadowX(b,i)+220,20000000,true))return false;
-        for(int row:{2,3,4})if(!MakeZombie(a,row,float(b->GetCellCenterX(9,row))))return false;
+        for(int i=0;i<3;++i)if(!MakeCaptureZombie377(a,2,ShadowX(b,0)+60+i*2))return false;
+        for(int i=1;i<3;++i)if(!MakeCaptureZombie377(a,3,ShadowX(b,i)+220))return false;
+        for(int row:{2,3,4})if(!MakeCaptureZombie377(a,row,float(b->GetCellCenterX(9,row))))return false;
     }
     else if(s.group==2)
     {
@@ -198,6 +214,14 @@ bool TargetManifest(LawnApp* a)
     if(!Require(a,s.zombies.size()==std::size_t(TargetCount()),"Combat268 host/client target manifest count differs"))return false;
     s.initialZombieHealth.resize(s.zombies.size());s.initialFlyingHealth.resize(s.zombies.size());s.targetDamaged.resize(s.zombies.size());s.targetCaptured.resize(s.zombies.size());s.targetRetired.resize(s.zombies.size());
     for(size_t i=0;i<s.zombies.size();++i){auto* z=ZombieById(a->mBoard,s.zombies[i]);if(!z)return false;s.initialZombieHealth[i]=z->mBodyHealth;s.initialFlyingHealth[i]=z->mFlyingHealth;}
+    if(s.group<2)for(auto id:s.zombies)
+    {
+        auto* z=ZombieById(a->mBoard,id);const auto* d=GetNativeSourceZombieData(z);
+        const auto wanted=z&&a->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL?11:0;
+        if(!Require(a,z&&d&&d->kind==wanted&&d->instanceToken,"Combat268 capture377 typed peer binding differs"))return false;
+        if(s.typedNpcProof377.insert(id).second)
+            NetTrace("SMOKE_COMBAT268_TYPED_BIND role=%s group=%d id=%u token=%u kind=%u row=%d",Role(a),s.group,id,d->instanceToken,d->kind,z->mRow);
+    }
     s.idsReady=true;return true;
 }
 bool PoolPresentation(LawnApp* a,bool baseline)
@@ -207,6 +231,11 @@ bool PoolPresentation(LawnApp* a,bool baseline)
     for(const auto id:s.zombies)
     {
         auto* z=ZombieById(b,id);
+        if(s.group<2&&z)
+        {
+            const auto* d=GetNativeSourceZombieData(z);const auto wanted=b->mPlantRow[z->mRow]==PLANTROW_POOL?11:0;
+            if(!Require(a,d&&d->kind==wanted&&d->instanceToken,"Combat268 capture377 lost typed source NPC identity"))return false;
+        }
         if(!z||z->mZombieType!=ZOMBIE_NORMAL||z->IsDeadOrDying()||z->IsFlying()||z->mIsEating||
             NativeWater268ZombieCaptured(z)||z->IsTangleKelpTarget()||z->mZombieHeight!=HEIGHT_ZOMBIE_NORMAL)continue;
         const bool square=b->IsPoolSquare(b->PixelToGridX(z->mX+75,z->mY),z->mRow)&&
@@ -263,6 +292,21 @@ bool Observe(LawnApp* a)
             }
             if(p->mPlantHealth>s.previousHealth[i]&&s.biteTargets[i])
             {for(size_t j=0;j<s.zombies.size();++j)if(s.zombies[j]==s.biteTargets[i]){s.targetDamaged[j]=true;NetTrace("SMOKE_COMBAT268_BITE_OUTCOME role=%s plant=%u target=%u recovery=%d",Role(a),p->mNetId,s.zombies[j],p->mPlantHealth-s.previousHealth[i]);}s.biteTargets[i]=0;}
+        }
+        if(s.group<2&&d->waterTargetId&&(d->batchMode==1||d->batchMode==2))
+        {
+            auto* captured=ZombieById(b,d->waterTargetId);
+            if(!Require(a,captured&&NativeWater268ZombieCaptured(captured),"Combat268 capture377 live lookup disagrees with held source target"))return false;
+            const auto* source=GetNativeSourceZombieData(captured);
+            if(!Require(a,source&&NativeSourceZombieDataValid(*source,captured->mBodyMaxHealth),"Combat268 capture377 held typed NPC metadata invalid"))return false;
+            if(a->NetIsHost()&&!Require(a,captured->mVelX==0,"Combat268 capture377 held host NPC has nonzero velocity"))return false;
+            if(!s.captureQuerySeen377[i])
+            {
+                const auto* body=a->ReanimationTryToGet(captured->mBodyReanimID);
+                NetTrace("SMOKE_COMBAT268_CAPTURE_QUERY role=%s group=%d index=%d kind=%u plant=%u target=%u mode=%u query=1 metadataValid=1 originSpeed=%.9g velX=%.9g animRate=%.9g",
+                    Role(a),s.group,i,k,p->mNetId,captured->mNetId,d->batchMode,source->originSpeed,captured->mVelX,body?body->mAnimRate:0.f);
+            }
+            s.captureQuerySeen377[i]=true;
         }
         if(d->waterTargetId){s.captures[i].insert(d->waterTargetId);for(size_t j=0;j<s.zombies.size();++j)if(s.zombies[j]==d->waterTargetId&&d->batchMode!=3)s.targetCaptured[j]=true;}
         if(p->mPlantHealth<s.previousHealth[i])
@@ -334,6 +378,7 @@ bool Observe(LawnApp* a)
 bool Complete(LawnApp* a)
 {
     if(s.mask!=Expected()||Samples(a)-s.baselineSamples<8)return false;
+    if(s.group<2)for(int i=0;i<int(Specs().size());++i)if(!s.captureQuerySeen377[i])return false;
     if(s.group==1&&(!s.grap||!s.bounce||!s.payloads.contains(29)||!s.payloads.contains(32)))return false;
     if(s.group==2&&(!s.homing||!s.cold||!s.payloads.contains(20)||!s.payloads.contains(37)||!s.payloads.contains(34)||!s.payloads.contains(35)))return false;
     if(s.group==4&&(!s.leafTurn||!s.leafHit||!s.payloads.contains(89)||!s.payloads.contains(3)||!s.payloads.contains(6)||(!s.payloads.contains(4)&&!s.payloads.contains(5))))return false;
@@ -403,8 +448,31 @@ bool NetSmokeUpdateFusionCombat268(LawnApp* a)
     if(s.stage==1)
     {
         if(!chooser||!chooser->mNativeFusionChooser||!chooser->mMouseVisible||chooser->mSeedsInFlight||!b->mCutScene->mSeedChoosing)return true;
-        int own=0;for(const auto& packet:bank.packets)if(packet.owner==Slot(a))++own;if(own<s.waiting)return true;
-        if(own<5){const int wanted=5*Slot(a)+own;int dense=-1;for(std::size_t i=0;i<context->eligible.size();++i)if(context->eligible[i].kind==wanted&&!context->eligible[i].isExtra)dense=int(i);if(!Require(a,dense>=0,"Combat268 native chooser card missing"))return true;if(Choice(a,chooser,dense))s.waiting=own+1;return true;}
+        int own=0;for(const auto& packet:bank.packets)if(packet.owner==Slot(a))
+        {
+            if(!Require(a,packet.kind==5*Slot(a)+own&&!packet.isExtra,
+                "Combat268 authoritative chooser card differs from requested native SDL card"))return true;
+            ++own;
+        }
+        const bool pending=own<s.waiting;
+        if(pending&&GetTickCount()-s.chooserSent377<3000)return true;
+        if(!pending){s.chooserAttempts377=0;s.chooserSent377=0;}
+        if(own<5)
+        {
+            const int wanted=5*Slot(a)+own;int dense=-1;for(std::size_t i=0;i<context->eligible.size();++i)if(context->eligible[i].kind==wanted&&!context->eligible[i].isExtra)dense=int(i);
+            if(!Require(a,dense>=0,"Combat268 native chooser card missing"))return true;
+            if(s.chooserAttempts377>=3)
+            {
+                NetTrace("SMOKE_COMBAT268_CHOOSER_ECHO_TIMEOUT role=%s wanted=%d dense=%d own=%d waiting=%d revision=%u epoch=%u attempts=%d",Role(a),wanted,dense,own,s.waiting,bank.revision,bank.epoch,s.chooserAttempts377);
+                Require(a,false,"Combat268 chooser authoritative echo timeout after three attempts");return true;
+            }
+            if(Choice(a,chooser,dense))
+            {
+                s.waiting=own+1;s.chooserSent377=GetTickCount();++s.chooserAttempts377;
+                NetTrace("SMOKE_COMBAT268_CHOOSER_REQUEST role=%s wanted=%d dense=%d own=%d waiting=%d revision=%u epoch=%u attempt=%d",Role(a),wanted,dense,own,s.waiting,bank.revision,bank.epoch,s.chooserAttempts377);
+            }
+            return true;
+        }
         if(bank.packets.size()==10)Advance(a,2);
     }
     else if(s.stage==2)

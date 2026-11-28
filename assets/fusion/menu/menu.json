@@ -1,0 +1,896 @@
+{
+  "schema": 1,
+  "sourceViewport": [
+    1920,
+    1080
+  ],
+  "defaultVariant": "MainMenuFHD",
+  "variantSelection": "Authored FHD variant; active original runtime FHD/FHD2 selection is not established.",
+  "variants": {
+    "MainMenuFHD": {
+      "sourcePrefab": "Resources/ui/mainmenu/MainMenuFHD.prefab",
+      "sourceViewport": [
+        1920,
+        1080
+      ],
+      "background": "MainMenuFHD-background.png",
+      "buttons": [
+        {
+          "sourceNode": "Setname",
+          "rect": [
+            76.20010799999994,
+            232.19994600000004,
+            523.8000000000001,
+            127.8
+          ],
+          "image": "sprite-50da3e2993c04b84f9e981ff88ef1eb9.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "profile"
+        },
+        {
+          "sourceNode": "Advanture",
+          "rect": [
+            979.4157,
+            97.71479639999995,
+            630.7686,
+            229.37040000000002
+          ],
+          "image": "sprite-306ba159f894fc84fbbfb4518e69bd4f.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "adventure"
+        },
+        {
+          "sourceNode": "Games",
+          "rect": [
+            982.2905699999999,
+            279.1001754,
+            598.2744600000001,
+            254.21886
+          ],
+          "image": "sprite-8ba0699aadd9aa445ba90d6e77c421c7.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "minigame"
+        },
+        {
+          "sourceNode": "Riddle",
+          "rect": [
+            990.8939400000002,
+            441.75871259999997,
+            546.66612,
+            233.19324
+          ],
+          "image": "sprite-ae5be4ddcc4e1fd41b2ede22b9e6971b.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "puzzle"
+        },
+        {
+          "sourceNode": "Survival",
+          "rect": [
+            990.8939328000001,
+            577.6562754,
+            508.43772,
+            235.10466000000002
+          ],
+          "image": "sprite-95cd10d1fadaa844a984268b9e1d3eb5.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "survival"
+        },
+        {
+          "sourceNode": "Shop",
+          "rect": [
+            880.8000000000001,
+            846.8999964,
+            234.0,
+            160.20000000000002
+          ],
+          "image": "sprite-9eb8b9c47c1ec6d489d74bad67cbe6ba.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "store"
+        },
+        {
+          "sourceNode": "Almanac",
+          "rect": [
+            1106.7,
+            845.0999963999999,
+            178.20000000000002,
+            178.20000000000002
+          ],
+          "image": "sprite-c3d45fb6f016b4b45911a533fa3e78fc.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "almanac"
+        },
+        {
+          "sourceNode": "Garden",
+          "rect": [
+            680.1,
+            747.8999964,
+            343.8,
+            293.40000000000003
+          ],
+          "image": "sprite-4fd6dbcefad7a074ea82a89d06d9b786.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "zen"
+        },
+        {
+          "sourceNode": "Options",
+          "rect": [
+            1288.5,
+            902.6999964,
+            145.8,
+            55.800000000000004
+          ],
+          "image": "sprite-ace79e8d8071f7d4c89c23be12f67254.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "options"
+        },
+        {
+          "sourceNode": "Help",
+          "rect": [
+            1451.4,
+            953.9999964000001,
+            86.4,
+            39.6
+          ],
+          "image": "sprite-f04042245a0b05545844f97d8cce3c01.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "help"
+        },
+        {
+          "sourceNode": "Exit",
+          "rect": [
+            1587.3,
+            929.6999964,
+            84.60000000000001,
+            48.6
+          ],
+          "image": "sprite-459d352a71e673f4a805990c5e9ecf71.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "quit"
+        }
+      ],
+      "playerNameRect": [
+        155.04140399999994,
+        147.42000000000007,
+        360.0,
+        54.0
+      ],
+      "staticSourcePose": true
+    },
+    "MainMenuFHD-4x3": {
+      "sourcePrefab": "Resources/ui/mainmenu/MainMenuFHD.prefab",
+      "sourceViewport": [
+        1440,
+        1080
+      ],
+      "background": "MainMenuFHD-4x3-background.png",
+      "buttons": [
+        {
+          "sourceNode": "Setname",
+          "rect": [
+            52.200108,
+            232.19994600000004,
+            523.8000000000001,
+            127.8
+          ],
+          "image": "sprite-50da3e2993c04b84f9e981ff88ef1eb9.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "profile"
+        },
+        {
+          "sourceNode": "Advanture",
+          "rect": [
+            653.0156999999999,
+            97.71479639999995,
+            630.7686,
+            229.37040000000002
+          ],
+          "image": "sprite-306ba159f894fc84fbbfb4518e69bd4f.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "adventure"
+        },
+        {
+          "sourceNode": "Games",
+          "rect": [
+            655.8905699999999,
+            279.1001754,
+            598.2744600000001,
+            254.21886
+          ],
+          "image": "sprite-8ba0699aadd9aa445ba90d6e77c421c7.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "minigame"
+        },
+        {
+          "sourceNode": "Riddle",
+          "rect": [
+            664.4939400000001,
+            441.75871259999997,
+            546.66612,
+            233.19324
+          ],
+          "image": "sprite-ae5be4ddcc4e1fd41b2ede22b9e6971b.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "puzzle"
+        },
+        {
+          "sourceNode": "Survival",
+          "rect": [
+            664.4939328,
+            577.6562754,
+            508.43772,
+            235.10466000000002
+          ],
+          "image": "sprite-95cd10d1fadaa844a984268b9e1d3eb5.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "survival"
+        },
+        {
+          "sourceNode": "Shop",
+          "rect": [
+            554.4,
+            846.8999964,
+            234.0,
+            160.20000000000002
+          ],
+          "image": "sprite-9eb8b9c47c1ec6d489d74bad67cbe6ba.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "store"
+        },
+        {
+          "sourceNode": "Almanac",
+          "rect": [
+            780.3,
+            845.0999963999999,
+            178.20000000000002,
+            178.20000000000002
+          ],
+          "image": "sprite-c3d45fb6f016b4b45911a533fa3e78fc.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "almanac"
+        },
+        {
+          "sourceNode": "Garden",
+          "rect": [
+            353.69999999999993,
+            747.8999964,
+            343.8,
+            293.40000000000003
+          ],
+          "image": "sprite-4fd6dbcefad7a074ea82a89d06d9b786.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "zen"
+        },
+        {
+          "sourceNode": "Options",
+          "rect": [
+            962.1,
+            902.6999964,
+            145.8,
+            55.800000000000004
+          ],
+          "image": "sprite-ace79e8d8071f7d4c89c23be12f67254.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "options"
+        },
+        {
+          "sourceNode": "Help",
+          "rect": [
+            1125.0,
+            953.9999964000001,
+            86.4,
+            39.6
+          ],
+          "image": "sprite-f04042245a0b05545844f97d8cce3c01.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "help"
+        },
+        {
+          "sourceNode": "Exit",
+          "rect": [
+            1260.8999999999999,
+            929.6999964,
+            84.60000000000001,
+            48.6
+          ],
+          "image": "sprite-459d352a71e673f4a805990c5e9ecf71.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "quit"
+        }
+      ],
+      "playerNameRect": [
+        131.04140399999994,
+        147.42000000000007,
+        360.0,
+        54.0
+      ],
+      "staticSourcePose": true
+    },
+    "MainMenuFHD2": {
+      "sourcePrefab": "Resources/ui/mainmenu/MainMenuFHD2.prefab",
+      "sourceViewport": [
+        1920,
+        1080
+      ],
+      "background": "MainMenuFHD2-background.png",
+      "buttons": [
+        {
+          "sourceNode": "Setname",
+          "rect": [
+            76.20010799999994,
+            232.19994600000004,
+            523.8000000000001,
+            127.8
+          ],
+          "image": "sprite-50da3e2993c04b84f9e981ff88ef1eb9.png",
+          "color": [
+            1.0,
+            0.84313726,
+            0.5058824,
+            1.0
+          ],
+          "button": "profile"
+        },
+        {
+          "sourceNode": "Advanture",
+          "rect": [
+            979.4157,
+            75.73346639999997,
+            630.7686,
+            273.33306
+          ],
+          "image": "sprite-05ea88f3cbc1ff947b9aa21cc03ace93.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "adventure"
+        },
+        {
+          "sourceNode": "Games",
+          "rect": [
+            982.2905699999999,
+            279.1001754,
+            598.2744600000001,
+            254.21886
+          ],
+          "image": "sprite-82cac28825cc20041a5143fb068e4475.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "minigame"
+        },
+        {
+          "sourceNode": "Riddle",
+          "rect": [
+            990.8939400000002,
+            441.75871259999997,
+            546.66612,
+            233.19324
+          ],
+          "image": "sprite-5e589db952865cb4cafba4a1f3f11f0c.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "puzzle"
+        },
+        {
+          "sourceNode": "Survival",
+          "rect": [
+            990.8939328000001,
+            577.6562754,
+            508.43772,
+            235.10466000000002
+          ],
+          "image": "sprite-9d8dc815536f10549a376d26f0373a4d.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "survival"
+        },
+        {
+          "sourceNode": "Shop",
+          "rect": [
+            880.8000000000001,
+            846.8999964,
+            234.0,
+            160.20000000000002
+          ],
+          "image": "sprite-a3d7498ee752c704aa65b78c49a163cf.png",
+          "color": [
+            1.0,
+            0.8449394,
+            0.504717,
+            1.0
+          ],
+          "button": "store"
+        },
+        {
+          "sourceNode": "Almanac",
+          "rect": [
+            1106.7,
+            845.0999963999999,
+            178.20000000000002,
+            178.20000000000002
+          ],
+          "image": "sprite-c3d45fb6f016b4b45911a533fa3e78fc.png",
+          "color": [
+            1.0,
+            0.84313726,
+            0.5058824,
+            1.0
+          ],
+          "button": "almanac"
+        },
+        {
+          "sourceNode": "Garden",
+          "rect": [
+            680.1,
+            747.8999964,
+            343.8,
+            293.40000000000003
+          ],
+          "image": "sprite-4fd6dbcefad7a074ea82a89d06d9b786.png",
+          "color": [
+            1.0,
+            0.84313726,
+            0.5058824,
+            1.0
+          ],
+          "button": "zen"
+        },
+        {
+          "sourceNode": "Options",
+          "rect": [
+            1288.5,
+            902.6999964,
+            145.8,
+            55.800000000000004
+          ],
+          "image": "sprite-ace79e8d8071f7d4c89c23be12f67254.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "options"
+        },
+        {
+          "sourceNode": "Help",
+          "rect": [
+            1451.4,
+            953.9999964000001,
+            86.4,
+            39.6
+          ],
+          "image": "sprite-f04042245a0b05545844f97d8cce3c01.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "help"
+        },
+        {
+          "sourceNode": "Exit",
+          "rect": [
+            1587.3,
+            929.6999964,
+            84.60000000000001,
+            48.6
+          ],
+          "image": "sprite-459d352a71e673f4a805990c5e9ecf71.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "quit"
+        }
+      ],
+      "playerNameRect": [
+        155.04140399999994,
+        147.42000000000007,
+        360.0,
+        54.0
+      ],
+      "staticSourcePose": true
+    },
+    "MainMenuFHD2-4x3": {
+      "sourcePrefab": "Resources/ui/mainmenu/MainMenuFHD2.prefab",
+      "sourceViewport": [
+        1440,
+        1080
+      ],
+      "background": "MainMenuFHD2-4x3-background.png",
+      "buttons": [
+        {
+          "sourceNode": "Setname",
+          "rect": [
+            52.200108,
+            232.19994600000004,
+            523.8000000000001,
+            127.8
+          ],
+          "image": "sprite-50da3e2993c04b84f9e981ff88ef1eb9.png",
+          "color": [
+            1.0,
+            0.84313726,
+            0.5058824,
+            1.0
+          ],
+          "button": "profile"
+        },
+        {
+          "sourceNode": "Advanture",
+          "rect": [
+            653.0156999999999,
+            75.73346639999997,
+            630.7686,
+            273.33306
+          ],
+          "image": "sprite-05ea88f3cbc1ff947b9aa21cc03ace93.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "adventure"
+        },
+        {
+          "sourceNode": "Games",
+          "rect": [
+            655.8905699999999,
+            279.1001754,
+            598.2744600000001,
+            254.21886
+          ],
+          "image": "sprite-82cac28825cc20041a5143fb068e4475.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "minigame"
+        },
+        {
+          "sourceNode": "Riddle",
+          "rect": [
+            664.4939400000001,
+            441.75871259999997,
+            546.66612,
+            233.19324
+          ],
+          "image": "sprite-5e589db952865cb4cafba4a1f3f11f0c.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "puzzle"
+        },
+        {
+          "sourceNode": "Survival",
+          "rect": [
+            664.4939328,
+            577.6562754,
+            508.43772,
+            235.10466000000002
+          ],
+          "image": "sprite-9d8dc815536f10549a376d26f0373a4d.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "survival"
+        },
+        {
+          "sourceNode": "Shop",
+          "rect": [
+            554.4,
+            846.8999964,
+            234.0,
+            160.20000000000002
+          ],
+          "image": "sprite-a3d7498ee752c704aa65b78c49a163cf.png",
+          "color": [
+            1.0,
+            0.8449394,
+            0.504717,
+            1.0
+          ],
+          "button": "store"
+        },
+        {
+          "sourceNode": "Almanac",
+          "rect": [
+            780.3,
+            845.0999963999999,
+            178.20000000000002,
+            178.20000000000002
+          ],
+          "image": "sprite-c3d45fb6f016b4b45911a533fa3e78fc.png",
+          "color": [
+            1.0,
+            0.84313726,
+            0.5058824,
+            1.0
+          ],
+          "button": "almanac"
+        },
+        {
+          "sourceNode": "Garden",
+          "rect": [
+            353.69999999999993,
+            747.8999964,
+            343.8,
+            293.40000000000003
+          ],
+          "image": "sprite-4fd6dbcefad7a074ea82a89d06d9b786.png",
+          "color": [
+            1.0,
+            0.84313726,
+            0.5058824,
+            1.0
+          ],
+          "button": "zen"
+        },
+        {
+          "sourceNode": "Options",
+          "rect": [
+            962.1,
+            902.6999964,
+            145.8,
+            55.800000000000004
+          ],
+          "image": "sprite-ace79e8d8071f7d4c89c23be12f67254.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "options"
+        },
+        {
+          "sourceNode": "Help",
+          "rect": [
+            1125.0,
+            953.9999964000001,
+            86.4,
+            39.6
+          ],
+          "image": "sprite-f04042245a0b05545844f97d8cce3c01.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "help"
+        },
+        {
+          "sourceNode": "Exit",
+          "rect": [
+            1260.8999999999999,
+            929.6999964,
+            84.60000000000001,
+            48.6
+          ],
+          "image": "sprite-459d352a71e673f4a805990c5e9ecf71.png",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "button": "quit"
+        }
+      ],
+      "playerNameRect": [
+        131.04140399999994,
+        147.42000000000007,
+        360.0,
+        54.0
+      ],
+      "staticSourcePose": true
+    }
+  },
+  "sources": {
+    "Resources/ui/spirte/mainmenu/渐变填充 1.asset": "a5712e1d0566a70f723134aca5eb7ae0a38f5d44caca7cf09a56ebe651e01bc7",
+    "Resources/ui/spirte/mainmenu/MainMenu.png": "9851ab3819deb2cf2a4b0008b250756fa9ab25e3bdb75f846f05af20d75de6a6",
+    "Resources/ui/spirte/mainmenu/云.asset": "16a5129feb38deb3e482b03641ad7efb3611a119c8da65b5a09775a73756d68e",
+    "Resources/ui/spirte/mainmenu/路.asset": "b3aaf9175056fd4f82060456bb9867768008383648cb8b5410660bd7beba8388",
+    "Resources/ui/spirte/mainmenu/tree.asset": "2b2cdc8fcc402723c2eba973152e3fc3735130f166c5249a01ae2cdfe6501a3a",
+    "Resources/ui/spirte/mainmenu/tree.png": "33d4994791c000da79e1db1a0589e62164175718b772bfe6a25518e5d9f3c4ab",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_WoodSign1.asset": "ab852fa2bbf9274b416b9ef76585c0ace97cf58a40a9da7eea2cec454476136a",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_WoodSign1.png": "74cda2cad25fb7ee4281e2359564ee99b43cf064bca28b62e67307edc4d5f5e0",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_WoodSign2.asset": "0f43264fee90b6358e80c9850290df4409d5190150994c38f7a94bb85add765e",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_WoodSign2.png": "0d408dc311f448424886373119cb411bd35c74fbd749cc3d9c89ab59b67f0f35",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_WoodSign3.asset": "94f3269cef4c57266dcac00bbaf529769d8ff6fc9e480f83b5dbf7fe3ccfa8ac",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_WoodSign3.png": "248a3dc003ecb6108ce32b3b22eb2d1eb2a0a8dad29991390531f10916d77d4c",
+    "Resources/ui/spirte/mainmenu/碑.asset": "b40486e27738ad65e80fef09f49d269ce3fc9f3e37f9a0726799895c3985d4f7",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Adventure_button.asset": "a2a66ab8f6e4d3a41286eee364e2d85001f68c7a1808fec6ed15000d7c021711",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Adventure_button.png": "70b36e29a9e5dbea3ace13e77eed7e637a085fa7f755751cc94d924ea66b29d0",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Challenge_button.asset": "d32f1bf0f9b3f842a973c9df78e782c4e4f86645fcd33f6b8239275d7342c6bc",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Challenge_button.png": "dd6e236f7183176dffa185a60a42913bb5da08581ec5658fba46889dd1080eaf",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Challenges_button.asset": "b924867db852710fdcb64df8b39b0a0a24cd424a871ca6221bb5a501dc9d93a1",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Challenges_button.png": "725a504bc96ffac63aac9899e3f53a54f45b5ce3c9816652eb24cc5d8999ff98",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Vasebreaker_button.asset": "01f22f452df9847a133539fab0d0fc702cc6367c56e938c7f556541e6b01b066",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Vasebreaker_button.png": "1eb9b6759a2b694343c527d0bb5c1da65272ef0eb72208abcbe61908c8d57cce",
+    "Resources/ui/spirte/mainmenu/3.asset": "9685717a694dcfd8d1052efda9d04494b3fc20649cf7e146af097b5a159ec037",
+    "Resources/ui/spirte/mainmenu/travel.png": "1c9f4174206fdcb2d04ff3b6f8edd3a331643cb8e0fcc554f5a398f6368309cb",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Almanac.asset": "413e5538965fb55b4b53abbd7b033fb23d3ca8eb957f314710683d3a4b20cade",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Almanac.png": "9125e9085cb00a3332e2dd2990e03eba03bf7cdbbc82247e307f2f1146cffaf8",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_ZenGarden.asset": "87f4cc6a379e2b1b951e6d31cacd0449b6d4f3b7a6772f8ff24fa371777423cc",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_ZenGarden.png": "909b2bc887459636017ee977bc7fd1461c9e991e5ea5827512dce949c7a97a59",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Options1.asset": "56089b6155b76216b0966e94f19c18b732e701f8a5c1d0546489257cb6e35dbf",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Options1.png": "d92770ee319f6224ab107c6e420a6616cdc08db8a93146b53b0eec62c007be60",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Help1.asset": "ded8de1523164b231c05f7d9505ae2a827eacd6c606c87ab137811dee7d525a1",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Help1.png": "9de4f2bf112d65732429d4112a852d7e03c6d17e727590a7be1081fbd284cd41",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Quit1.asset": "d129171af20f1de9e5d5cc585e762c49bb0cf6b9ae5deacb7047feb4dae58124",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Quit1.png": "6476c769b22170d58eec52b772d88c9b1ff97750e47c7f27b6549a2f45467136",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Flower2.asset": "49b32e544d027611583167d86978c6a2f61495fa776202b859b473c3e72f5cc6",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Flower2.png": "f2d4f2db438785e24ebdcddfa8134b0693b6cae8eb5bc000009cba352db7d24b",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Flower1.asset": "0b83d68c00c7a89093dfbf17d878c251eafbc4955e2e764f27bb84d5584bad2b",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Flower1.png": "141eea5e34da72a94de2d35922111ba73649ccaa22fd4e229fc94f10517d35d6",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Flower3.asset": "78efe540c31a0960e0572ded14c3a73248f84198dfadb6480105238612aa5c6e",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Flower3.png": "887a2a4a549d30db08f17407da3ddba0431768555d85f474ddfcf605cb9b0276",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf2.asset": "bd2eff27e60a76746e1a9c3a2ed63dcdaf866470cf1c76d105818d9f1d1af500",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf2.png": "edd3745f64c28360b54b22838caf62ebeae3124773da7b96487f8b6d97b74790",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf3.asset": "4c1b7f81b82db8d954571cf3e1577d15f02d2cbc3bfec5a3a71ceebf8654b1fc",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf3.png": "7c2acd4912acf0a2590dc7617d958839a4e289e8833739db0b0dd8527643d664",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf1.asset": "a5669c84310d658e77c35b9a953a4115a9610a9789a73ba1b36ff43f7a36950f",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf1.png": "a559f6f65441ab68181ecacbbbc8d811f4323de966c3fe81534cf8488cf09e70",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaves.asset": "d95ac11c71ba440f191ab34c52c721433086e169e5034137d4360b0bbcb4a4fc",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaves.png": "729a742f99e295394c5d321de867099afacb4f734e0508053a5c4a35527d55cf",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf4.asset": "665e6ab8421760ada627611c2527232dbed498b668772b7308d106660c09bcde",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf4.png": "f59eb840f8c129bea09b255e8515025988277245e32d901cd132d20ee823f15e",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf5.asset": "17ab1cb82a3d3ada9dfd05343f920bcb3c6c2977479c1053251c603a08307dcf",
+    "Resources/ui/spirte/mainmenu/SelectorScreen_Leaf5.png": "a1842ff6186b5f344c98df9ff48ba1bf55278e032af1c86a02885c4c96dcd112",
+    "Resources/ui/spirte/5.asset": "6945d02817d3c0ef11d5832d901e7931bfd6baedf9e1645e5d50d060ffe19c3c",
+    "Resources/ui/spirte/标题合集.png": "ff809a5c7d17ef482e48c23bbc52c42a2a8901fb4e6ed7706da9344bd644fe75",
+    "Resources/ui/mainmenu/MainMenuFHD.prefab": "e29873aa636c2b2797baa78e6a2a7d067748fac3043703b7c3ec4d372a08d26c",
+    "Resources/ui/spirte/back.asset": "5023f9eb11c787475e07962fbe503bac4cd76fe332fff1d8b19d0e7afcbae96e",
+    "Resources/ui/spirte/MainMenutravel.png": "17d6ca762064e3d265708ecdc21ecd1aa437417c6dc5df67314d16e8c502d661",
+    "Resources/ui/spirte/路.asset": "21486f3220c3a2f280eb1a10eb4311c9e11ca2e1cd21b16afe3623f24f85f45f",
+    "Resources/ui/spirte/树.asset": "0e12462b04da202529bbc41e7a8c94a0c8095d215ea7e8ef59b2a937d5f095be",
+    "Resources/ui/spirte/he.asset": "feb666f9d93e5a74dc2438891c07f4fb494beef3e36919984e8a77b8f697c29b",
+    "Resources/ui/spirte/1_0.asset": "eb800f9f2a4351030cd4d05f01cf3352acdf864f8447b50d2f2bc0a41bedccec",
+    "Resources/ui/spirte/SZW.png": "be3b898eef810439e1089e2b2922500e63b8967cf8f2c0bbe3a041c50c683c4e",
+    "Resources/ui/spirte/2_1.asset": "e6d1b1ff27c79ba172a45d595cfb2edf2b94bec8dfc3f3bd7c251ec6a1f4df07",
+    "Resources/ui/spirte/3.asset": "9910307483f403acaf6b66b2476862a0182f5280af912aacb9dd5dc384a9643b",
+    "Resources/ui/spirte/4_1.asset": "b4561a972331bb1a04901a44dc3da7524d86650e86cccc78cea2f62bd40bfbd0",
+    "Resources/ui/spirte/mainmenu/1.asset": "be702dbe2f198e6c3ef9ad2dd9b0bf154489fe50111fa1bd9b24a0483209cd05",
+    "Resources/ui/spirte/mainmenu/钥匙经典.png": "1b8efad6893be50db3bf0434f7a2b5bb98a2a407445b8f1aeb14462745e83b66",
+    "Resources/ui/mainmenu/MainMenuFHD2.prefab": "c6f47a14cbb3c71ef14c98856ce84dcfa4247a7f0d444d8cfb5eeca7ea1c7710"
+  }
+}

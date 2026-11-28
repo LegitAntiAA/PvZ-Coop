@@ -2,6 +2,10 @@
 #include "FusionCatalog.h"
 #include "../../third_party/nlohmann/json.hpp"
 #include <algorithm>
+#include <array>
+#include <Windows.h>
+#include <bcrypt.h>
+#pragma comment(lib, "bcrypt.lib")
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -23,6 +27,51 @@ bool Sha256Text(const std::string& value)
         { return (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f'); });
 }
 
+std::string CatalogFileSha256(const std::filesystem::path& path)
+{
+    std::ifstream input(path, std::ios::binary);
+    if (!input) throw std::runtime_error("cannot open source almanac catalog");
+    BCRYPT_ALG_HANDLE algorithm = nullptr;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    std::vector<unsigned char> object;
+    try
+    {
+        DWORD size = 0, returned = 0;
+        if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0) < 0 ||
+            BCryptGetProperty(algorithm, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&size),
+                sizeof(size), &returned, 0) < 0)
+            throw std::runtime_error("SHA256 provider unavailable");
+        object.resize(size);
+        if (BCryptCreateHash(algorithm, &hash, object.data(), size, nullptr, 0, 0) < 0)
+            throw std::runtime_error("cannot create catalog SHA256 hash");
+        std::array<char, 65536> bytes;
+        while (input)
+        {
+            input.read(bytes.data(), bytes.size());
+            if (input.gcount() && BCryptHashData(hash, reinterpret_cast<PUCHAR>(bytes.data()),
+                static_cast<ULONG>(input.gcount()), 0) < 0)
+                throw std::runtime_error("cannot hash source almanac catalog");
+        }
+        if (!input.eof()) throw std::runtime_error("cannot read source almanac catalog");
+        std::array<unsigned char, 32> digest{};
+        if (BCryptFinishHash(hash, digest.data(), static_cast<ULONG>(digest.size()), 0) < 0)
+            throw std::runtime_error("cannot finish catalog SHA256 hash");
+        BCryptDestroyHash(hash); hash = nullptr;
+        BCryptCloseAlgorithmProvider(algorithm, 0); algorithm = nullptr;
+        constexpr char digits[] = "0123456789abcdef";
+        std::string result;
+        result.reserve(64);
+        for (const auto byte : digest) { result += digits[byte >> 4]; result += digits[byte & 15]; }
+        return result;
+    }
+    catch (...)
+    {
+        if (hash) BCryptDestroyHash(hash);
+        if (algorithm) BCryptCloseAlgorithmProvider(algorithm, 0);
+        throw;
+    }
+}
+
 bool SameText(const FusionAlmanacTranslation& a, const FusionAlmanacTranslation& b)
 {
     return a.nameUtf8 == b.nameUtf8 && a.infoUtf8 == b.infoUtf8 &&
@@ -32,7 +81,8 @@ bool SameText(const FusionAlmanacTranslation& a, const FusionAlmanacTranslation&
 
 struct FusionAlmanacTextProvider::Impl
 {
-    std::map<uint32_t, FusionAlmanacTranslation> entries;
+    std::map<uint32_t, FusionAlmanacTranslation> entries, englishEntries;
+    bool useEnglish = false;
 };
 
 FusionAlmanacTextProvider::FusionAlmanacTextProvider() = default;
@@ -93,6 +143,73 @@ bool FusionAlmanacTextProvider::Load(const std::string& directory, std::string& 
         return true;
     }
     catch (const std::exception& exception) { error = exception.what(); return false; }
+}
+
+bool FusionAlmanacTextProvider::LoadLocalized(const std::string& directory, const std::string& locale,
+    const std::string& englishJsonFile, std::string& error)
+{
+    if (mImpl) { mImpl->useEnglish = false; mImpl->englishEntries.clear(); }
+    if (!Load(directory, error)) return false;
+    if (locale == "ru") return true;
+    try
+    {
+        if (locale != "en") throw std::runtime_error("unsupported almanac locale");
+        std::ifstream input(std::filesystem::u8path(englishJsonFile));
+        if (!input) throw std::runtime_error("cannot open English almanac");
+        const auto book = nlohmann::json::parse(input);
+        if (book.at("schema") != 1 || book.at("language") != "en")
+            throw std::runtime_error("invalid English almanac schema/locale");
+        const auto catalogHash = book.at("sourceCatalogSha256").get<std::string>();
+        if (!Sha256Text(catalogHash) || catalogHash != CatalogFileSha256(std::filesystem::u8path(directory)/"almanac.json"))
+            throw std::runtime_error("English almanac source catalog mismatch");
+        const auto& groups = book.at("groups");
+        if (!groups.is_object() || groups.size() != 2)
+            throw std::runtime_error("English almanac needs both complete groups");
+        std::map<uint32_t, FusionAlmanacTranslation> translated;
+        for (const auto group : {FusionPortraitGroup::Plants, FusionPortraitGroup::Zombies})
+        {
+            const std::string groupName = group == FusionPortraitGroup::Plants ? "plants" : "zombies";
+            const auto expected = group == FusionPortraitGroup::Plants ? FusionPlantAlmanacCount() : FusionZombieAlmanacCount();
+            const auto& rows = groups.at(groupName);
+            if (!rows.is_array() || rows.size() != expected)
+                throw std::runtime_error("English almanac group coverage mismatch: "+groupName);
+            for (const auto& row : rows)
+            {
+                if (!row.at("id").is_number_integer()) throw std::runtime_error("invalid English almanac ID");
+                const auto id = row.at("id").get<int64_t>();
+                if (id < 0 || id >= 65535) throw std::runtime_error("English almanac ID is out of range");
+                const auto* source = group == FusionPortraitGroup::Plants ?
+                    FusionFindPlantAlmanac(static_cast<int>(id)) : FusionFindZombieAlmanac(static_cast<int>(id));
+                const auto hash = row.at("sourceFieldsSha256").get<std::string>();
+                if (!source || !Sha256Text(hash) || !source->sourceFieldsSha256 || hash != source->sourceFieldsSha256)
+                    throw std::runtime_error("English almanac source mismatch: "+groupName+"/"+std::to_string(id));
+                FusionAlmanacTranslation text{row.at("name").get<std::string>(), row.at("info").get<std::string>(),
+                    row.at("introduce").get<std::string>(), row.at("cost").get<std::string>()};
+                if (text.nameUtf8.empty() || text.infoUtf8.empty()) throw std::runtime_error("empty English almanac name/info");
+                if (text.loreUtf8.empty() != (!source->loreUtf8 || !*source->loreUtf8) ||
+                    text.costUtf8.empty() != (!source->costUtf8 || !*source->costUtf8))
+                    throw std::runtime_error("English almanac optional field coverage mismatch: "+groupName+"/"+std::to_string(id));
+                if (!translated.emplace(TextKey(group, static_cast<uint16_t>(id)), std::move(text)).second)
+                    throw std::runtime_error("duplicate English almanac ID: "+groupName+"/"+std::to_string(id));
+            }
+        }
+        mImpl->englishEntries = std::move(translated);
+        mImpl->useEnglish = true;
+        error.clear();
+        return true;
+    }
+    catch (const std::exception& exception) { error = exception.what(); return false; }
+}
+
+const FusionAlmanacTranslation* FusionAlmanacTextProvider::Find(FusionPortraitGroup group, uint16_t id, bool* english) const
+{
+    if (english) *english = false;
+    if (!mImpl || (group != FusionPortraitGroup::Plants && group != FusionPortraitGroup::Zombies)) return nullptr;
+    if (!mImpl->useEnglish) return FindRussian(group, id);
+    const auto found = mImpl->englishEntries.find(TextKey(group, id));
+    if (found == mImpl->englishEntries.end()) return nullptr;
+    if (english) *english = true;
+    return &found->second;
 }
 
 const FusionAlmanacTranslation* FusionAlmanacTextProvider::FindRussian(FusionPortraitGroup group, uint16_t id) const

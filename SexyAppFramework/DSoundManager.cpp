@@ -1,4 +1,6 @@
 #include "DSoundManager.h"
+#include "SexyAppBase.h"
+#include "../Lawn/Fusion/FusionPerf377.h"
 #include <io.h>
 #include <fcntl.h>
 #include "debug.h"
@@ -707,6 +709,7 @@ bool DSoundManager::LoadAUSound(unsigned int theSfxID, const SexyString& theFile
 
 bool DSoundManager::LoadSound(unsigned int theSfxID, const SexyString& theFilename)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::AudioLoad, LawnFusion::Perf377::Enabled() && Sexy::gSexyAppBase && GetCurrentThreadId()==Sexy::gSexyAppBase->mPrimaryThreadId);
 	if ((theSfxID < 0) || (theSfxID >= MAX_SOURCE_SOUNDS))
 		return false;
 
@@ -941,6 +944,7 @@ bool DSoundManager::WriteWAV(unsigned int theSfxID, const SexyString& theFilenam
 
 SoundInstance* DSoundManager::GetSoundInstance(unsigned int theSfxID)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::AudioInstance, LawnFusion::Perf377::Enabled() && Sexy::gSexyAppBase && GetCurrentThreadId()==Sexy::gSexyAppBase->mPrimaryThreadId);
 	if (theSfxID > MAX_SOURCE_SOUNDS)
 		return NULL;
 

@@ -1,4 +1,5 @@
 #include "FusionNativeTravelConsumers369.h"
+#include "../ModText.h"
 #include "FusionNative269RemainderCallbacks.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
@@ -105,7 +106,7 @@ void MarkNativeLastPlants269GoldSummoned(Board* b)
 void NotifyNativeLastPlants269GoldAlreadySummoned(Plant* p)
 {
     if(p&&Host(p->mBoard)&&!p->mNetGhost)
-        p->mBoard->DisplayAdvice(_S("Золотой гипногриб уже был использован."),MESSAGE_STYLE_HINT_FAST,ADVICE_NONE);
+        p->mBoard->DisplayAdvice(LawnModText::Text("fusion.hypno_spent"),MESSAGE_STYLE_HINT_FAST,ADVICE_NONE);
 }
 bool CanApplyNativeLastPlants269GoldPost(Board*,uint16_t)
 {

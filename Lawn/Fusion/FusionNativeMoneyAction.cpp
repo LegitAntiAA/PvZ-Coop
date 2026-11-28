@@ -1,4 +1,5 @@
 #include "FusionNativeTravelConsumers369.h"
+#include "../ModText.h"
 #include "FusionNativeMoneyAction.h"
 #include "FusionNative.h"
 #include "FusionWire.h"
@@ -62,11 +63,11 @@ void Explain(Board* b,Availability status,const FusionMoneyActionQuote& quote)
     SexyString text;
     switch(status)
     {
-    case Availability::Unsupported:text=_S("Монетка не усиливает это растение.");break;
-    case Availability::NotOwned:text=_S("Можно усилить только свои растения.");break;
-    case Availability::Cooldown:text=_S("Способность ещё не готова.");break;
-    case Availability::Funds:text=StrFormat(_S("Для усиления нужно денег: %d."),quote.fee);break;
-    case Availability::Capacity:text=_S("Недостаточно места для эффекта усиления.");break;
+    case Availability::Unsupported:text=LawnModText::Text("fusion.money_invalid");break;
+    case Availability::NotOwned:text=LawnModText::Text("fusion.money_owned");break;
+    case Availability::Cooldown:text=LawnModText::Text("fusion.money_cooldown");break;
+    case Availability::Funds:text=StrFormat((LawnModText::Text("fusion.money_funds")).c_str(),quote.fee);break;
+    case Availability::Capacity:text=LawnModText::Text("fusion.money_space");break;
     default:return;
     }
     b->DisplayAdvice(text,MESSAGE_STYLE_HINT_FAST,ADVICE_NONE);

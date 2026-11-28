@@ -1,4 +1,5 @@
 #include "FusionAdventureLesson346Rules.h"
+#include "../ModText.h"
 #include "../../LawnApp.h"
 #include "FusionNative.h"
 #include "FusionNativeAdventure273.h"
@@ -46,7 +47,7 @@ bool LawnApp::StartFusionSourceAdventure(int level,bool disableTutorial)
         !CanEnterFusionAdventureLevel273(profile,level))
     {
         if(!mGameSelector&&!mBoard)ShowGameSelector();
-        DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("Этот уровень кампании Fusion ещё не готов."),_S("[OK_LABEL]"),Sexy::Dialog::BUTTONS_FOOTER);
+        DoDialog(DIALOG_INFO,true,_S("Fusion"),LawnModText::Text("fusion.level_unavailable"),_S("[OK_LABEL]"),Sexy::Dialog::BUTTONS_FOOTER);
         return false;
     }
     FusionAdventureSession273 session;session.enabled=true;session.profile=profile;

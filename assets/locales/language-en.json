@@ -1,0 +1,62 @@
+{
+  "downloads": [
+    {
+      "size": 45525168,
+      "sha256": "80cb6a6e390ca08c080aeff07fc5ab879efe58859ae5f95ab6a837684db3f06f",
+      "cachePath": "languages/en/main.pak",
+      "name": "main.en.pak",
+      "url": "https://raw.githubusercontent.com/LegitAntiAA/PvZ-Coop/7fc8186ae722018c1823ec24e59680e125a71d79/remote/languages/en/main.pak"
+    },
+    {
+      "size": 22693,
+      "sha256": "066a10db0cf209ae18532c28bc5c55779666a392cbc42a223886461d96308596",
+      "cachePath": "languages/en/mod.en.json",
+      "name": "mod.en.json",
+      "url": "https://raw.githubusercontent.com/LegitAntiAA/PvZ-Coop/7fc8186ae722018c1823ec24e59680e125a71d79/remote/languages/en/mod.en.json"
+    },
+    {
+      "size": 320076,
+      "sha256": "e2d3f1f1b2211eacaa8e86ecd959f03ca581e5497ec2518a7255cb502958b723",
+      "cachePath": "languages/en/almanac.en.json",
+      "name": "almanac.en.json",
+      "url": "https://raw.githubusercontent.com/LegitAntiAA/PvZ-Coop/7fc8186ae722018c1823ec24e59680e125a71d79/remote/languages/en/almanac.en.json"
+    }
+  ],
+  "build": {
+    "commit": "7fc8186ae722018c1823ec24e59680e125a71d79",
+    "architecture": "Win32",
+    "buildId": "en-7fc8186ae722018c1823ec24e59680e125a71d79",
+    "buildUtcMs": 1795875927101
+  },
+  "kind": "language",
+  "locale": "en",
+  "minimumUpdaterSchema": 1,
+  "schema": 1,
+  "files": [
+    {
+      "size": 45525168,
+      "sha256": "80cb6a6e390ca08c080aeff07fc5ab879efe58859ae5f95ab6a837684db3f06f",
+      "path": "main.pak",
+      "source": "main.en.pak"
+    },
+    {
+      "size": 22693,
+      "sha256": "066a10db0cf209ae18532c28bc5c55779666a392cbc42a223886461d96308596",
+      "path": "languages/en/mod.en.json",
+      "source": "mod.en.json"
+    },
+    {
+      "size": 320076,
+      "sha256": "e2d3f1f1b2211eacaa8e86ecd959f03ca581e5497ec2518a7255cb502958b723",
+      "path": "languages/en/almanac.en.json",
+      "source": "almanac.en.json"
+    },
+    {
+      "path": "languages/en/main.pak",
+      "source": "main.en.pak",
+      "sha256": "80cb6a6e390ca08c080aeff07fc5ab879efe58859ae5f95ab6a837684db3f06f",
+      "size": 45525168
+    }
+  ],
+  "tag": "English"
+}

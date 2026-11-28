@@ -31,7 +31,8 @@ struct NativeFieldView277
     uint32_t waterSystemId=0;
     float waterX=0,waterY=0;
 };
-// Board-owned asset cache. It owns no entities, clocks, gameplay or camera.
+// Board-owned asset cache. It owns no entities, clocks or gameplay.
+// Camera queries supply metadata only; native Board/Widget owns movement.
 class NativeVisuals
 {
 public:
@@ -87,8 +88,11 @@ public:
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint = false) const;
     bool DrawField(Sexy::Graphics* graphics, Board* board, bool useClassicArt);
+    void UpdateChooserPreview(Board* board);
+    void DrawChooserPreview(Sexy::Graphics* graphics, Board* board) const;
     void ReconcileField(Board*);
     bool QueryField(const Board*,NativeFieldView277&) const;
+    bool FieldCameraRange377(Board*,int& minimum,int& maximum);
 
 private:
     struct Impl;
@@ -160,6 +164,12 @@ bool DrawNativeFusionPortrait(Sexy::Graphics* graphics, uint16_t kind,
 // genuine source art only; the proven Day10 native/source choice is retained.
 // This adds no camera or world.
 bool DrawNativeFusionField(Sexy::Graphics* graphics, Board* board, bool useClassicArt);
+// Per-peer source-art projection of the existing native Widget camera.
+int ProjectNativeFusionFieldCamera377(Board*,int canonicalX);
+// Main-thread presentation staging; one source model per Board update.
+void UpdateNativeFusionChooserPreview377(Board*);
+// Board-local coordinates, after backdrop and before actors/UI. No loads here.
+void DrawNativeFusionChooserPreview377(Sexy::Graphics*,Board*);
 void ReconcileNativeFusionField277(Board*);
 bool QueryNativeFusionField277(const Board*,NativeFieldView277&);
 }

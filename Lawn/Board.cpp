@@ -1,4 +1,6 @@
+#include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeTravelConsumers369.h"
+#include "ModText.h"
 #include "Fusion/FusionNativeTravelBuff369.h"
 #include "Fusion/FusionFog357Rules.h"
 #include <time.h>
@@ -41,6 +43,8 @@
 #include "Widget/SeedChooserScreen.h"
 #include "../Sexy.TodLib/Attachment.h"
 #include "../Sexy.TodLib/Reanimator.h"
+#include "../Sexy.TodLib/ReanimAtlas.h"
+#include <limits>
 #include "../SexyAppFramework/Dialog.h"
 #include "../SexyAppFramework/MTRand.h"
 #include "../Sexy.TodLib/TodParticle.h"
@@ -1702,7 +1706,7 @@ void Board::InitZombieWaves()
 			const ZombieDefinition& aDefinition = GetZombieDefinition(aZombieType);
 			// Expand the roster by the normal campaign introduction order.  Keep
 			// movement and terrain restrictions even when unlocks are bypassed.
-			if (aDefinition.mPickWeight <= 0 || aDefinition.mStartingLevel > aDifficulty * 5 ||
+			if (mZombieAllowed[aType] || aDefinition.mPickWeight <= 0 || aDefinition.mStartingLevel > aDifficulty * 5 ||
 				IsZombieTypeSpawnedOnly(aZombieType) || Zombie::IsZombotany(aZombieType) ||
 				aZombieType == ZOMBIE_YETI || aZombieType == ZOMBIE_BOSS ||
 				aZombieType == ZOMBIE_DUCKY_TUBE ||
@@ -1710,8 +1714,8 @@ void Board::InitZombieWaves()
 				(StageHasRoof() && !Zombie::ZombieTypeCanGoOnHighGround(aZombieType)) ||
 				(aZombieType == ZOMBIE_ZAMBONI && StageHasGraveStones()))
 				continue;
-			if (aZombieType == ZOMBIE_BALLOON && !mApp->SeedTypeAvailable(SEED_CACTUS) &&
-				!mApp->SeedTypeAvailable(SEED_BLOVER) && !mApp->SeedTypeAvailable(SEED_CATTAIL))
+			if (!HasValidZombieRow(aZombieType, Zombie::ZOMBIE_WAVE_DEBUG) ||
+				(aZombieType == ZOMBIE_BALLOON && !HasBalloonCounterForDifficulty()))
 				continue;
 			if (IsTowerDefense() && (aZombieType == ZOMBIE_ZAMBONI || aZombieType == ZOMBIE_BALLOON ||
 				aZombieType == ZOMBIE_BUNGEE || aZombieType == ZOMBIE_DIGGER || aZombieType == ZOMBIE_CATAPULT))
@@ -3686,6 +3690,37 @@ bool Board::IsZombieTypePoolOnly(ZombieType theZombieType)
 	return (theZombieType == ZombieType::ZOMBIE_SNORKEL || theZombieType == ZombieType::ZOMBIE_DOLPHIN_RIDER);
 }
 
+bool Board::HasValidZombieRow(ZombieType theZombieType,int theWave)
+{
+	for (int aRow = 0; aRow < MAX_GRID_SIZE_Y; ++aRow)
+		if (RowCanHaveZombieType(aRow, theZombieType, theWave)) return true;
+	return false;
+}
+
+bool Board::HasBalloonCounterForDifficulty()
+{
+	const bool aChooseSeeds = ChooseSeedsOnCurrentLevel();
+	const auto aCanUseSeed = [this,aChooseSeeds](SeedType theSeed)
+	{
+		if (!aChooseSeeds)
+		{
+			// InitZombieWaves precedes packet initialization. The fixed Adventure
+			// bank is the first N seed types, even with a larger unlocked catalog.
+			return mApp->IsAdventureMode() && !HasConveyorBeltSeedBank() &&
+				theSeed >= SEED_PEASHOOTER && int(theSeed) < max(GetNumSeedsInBank(), 1);
+		}
+		if (!mApp->SeedTypeAvailable(theSeed)) return false;
+		auto* aChooser = mApp->mSeedChooserScreen;
+		return !aChooser || aChooser->mBoard != this ||
+			(!aChooser->SeedNotAllowedToPick(theSeed) && !aChooser->SeedNotAllowedDuringTrial(theSeed));
+	};
+	if (aCanUseSeed(SEED_CACTUS) || aCanUseSeed(SEED_BLOVER)) return true;
+	if (!aCanUseSeed(SEED_CATTAIL) || !aCanUseSeed(SEED_LILYPAD) || GetNumSeedsInBank() < 2) return false;
+	for (int aRow = 0; aRow < MAX_GRID_SIZE_Y; ++aRow)
+		if (mPlantRow[aRow] == PLANTROW_POOL) return true;
+	return false;
+}
+
 //0x40DB20
 bool Board::RowCanHaveZombieType(int theRow, ZombieType theZombieType, int theWave)
 {
@@ -3803,7 +3838,19 @@ int Board::PickRowForNewZombie(ZombieType theZombieType, int theWave)
 			}
 		}
 	}
-	return TodPickFromSmoothArray(mRowPickingArray, MAX_GRID_SIZE_Y);
+	// Never normalize an empty set or let a zero-weight dirt lane win at RNG0.
+	TodSmoothArray<int> aChoices[MAX_GRID_SIZE_Y];
+	int aChoiceCount = 0;
+	for (int aRow = 0; aRow < MAX_GRID_SIZE_Y; ++aRow)
+		if (mRowPickingArray[aRow].mWeight > 0.0f)
+		{
+			aChoices[aChoiceCount] = mRowPickingArray[aRow];
+			aChoices[aChoiceCount++].mItem = aRow;
+		}
+	if (!aChoiceCount) return -1;
+	const int aPickedRow = TodPickFromSmoothArray(aChoices, aChoiceCount);
+	TodUpdateSmoothArrayPick(mRowPickingArray, MAX_GRID_SIZE_Y, aPickedRow);
+	return aPickedRow;
 }
 
 //0x40DD90
@@ -3822,6 +3869,7 @@ bool Board::CanAddBobSled()
 //0x40DDC0
 Zombie* Board::AddZombieInRow(ZombieType theZombieType, int theRow, int theFromWave, int theBungeeTargetCol)
 {
+	if (theRow < 0 || theRow >= MAX_GRID_SIZE_Y) return nullptr;
 	if (mZombies.mSize >= mZombies.mMaxSize - 1)
 	{
 		TodTrace("Too many zombies!!");
@@ -4710,7 +4758,7 @@ void Board::UpdateToolTip()
 		}
 		else if (aHitResult.mObjectType == GameObjectType::OBJECT_TYPE_MONEY_SIGN)
 		{
-			mToolTip->SetLabel(LawnFusion::IsNativeFusionBoard(this)?_S("Усиление растений за деньги"):_S("[MONEY_SIGN_TOOLTIP]"));
+			mToolTip->SetLabel(LawnFusion::IsNativeFusionBoard(this)?LawnModText::Text("fusion.money_tooltip"):_S("[MONEY_SIGN_TOOLTIP]"));
 		}
 		else if (aHitResult.mObjectType == GameObjectType::OBJECT_TYPE_WHEELBARROW)
 		{
@@ -6502,6 +6550,26 @@ int Board::TotalZombiesHealthInWave(int theWaveIndex)
 }
 
 //0x412EE0
+void Board::RustleBushForZombie(Zombie* theZombie)
+{
+	if (!theZombie || theZombie->mRow < 0 || theZombie->mRow >= MAX_GRID_SIZE_Y ||
+		mApp->mGameMode == GAMEMODE_CHALLENGE_INVISIGHOUL ||
+		theZombie->mZombieType == ZOMBIE_BUNGEE || theZombie->mZombieType == ZOMBIE_DIGGER ||
+		(StageHasFog() && mGridCelFog[8][theZombie->mRow] > 0)) return;
+	Reanimation* aBush = mApp->ReanimationTryToGet(mBushesID[theZombie->mRow]);
+	if (!aBush || aBush->mLoopCount <= 0) return;
+	aBush->StartBlend(20);
+	aBush->mLastFrameTime = 0.0f;
+	aBush->mAnimTime = 0.0f;
+	aBush->mLoopCount = 0;
+	if (mApp->NetIsHost() && mApp->mNetManager)
+	{
+		NetBuffer anEvent;
+		anEvent.WriteU8((uint8_t)theZombie->mRow);
+		mApp->mNetManager->SendBoardEvent(anEvent, BOARDEV_BUSH_RUSTLE);
+	}
+}
+
 void Board::SpawnZombieWave()
 {
 	mChallenge->SpawnZombieWave();
@@ -6553,6 +6621,7 @@ void Board::SpawnZombieWave()
 			{
 				// Convert the selected slot without changing wave size, lane RNG or ice-making Zambonis.
 				const int aRow = PickRowForNewZombie(aZombieType, mCurrentWave);
+				if (aRow < 0) continue;
 				aZombie = LawnFusion::TrySpawnNativeAdventureWaveVariant(this, aZombieType, aRow, mCurrentWave, aAllowFusionVehicle);
 				if (aAllowFusionVehicle)
 					if (const auto* aData = LawnFusion::GetNativeSourceZombieData(aZombie); aData && (aData->kind == 14 || aData->kind == 18))
@@ -6565,31 +6634,7 @@ void Board::SpawnZombieWave()
 				aZombie = AddZombie(aZombieType, mCurrentWave);
 			}
 
-			if (aZombie && mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_INVISIGHOUL)
-			{
-				bool isAllowedToAnimate = true;
-
-				if (StageHasFog() && mGridCelFog[8][aZombie->mRow] > 0) isAllowedToAnimate = false;
-
-				if (isAllowedToAnimate && 
-					aZombie->mZombieType != ZombieType::ZOMBIE_BUNGEE && aZombie->mZombieType != ZombieType::ZOMBIE_DIGGER)
-				{
-					Reanimation* aBushReanim = mApp->ReanimationTryToGet(mBushesID[aZombie->mRow]);
-					if (aBushReanim && aBushReanim->mLoopCount > 0)
-					{
-						aBushReanim->StartBlend(20);
-						aBushReanim->mLastFrameTime = 0.0f;
-						aBushReanim->mAnimTime = 0.0f;
-						aBushReanim->mLoopCount = 0;
-						if (mApp->NetIsHost() && mApp->mNetManager)
-						{
-							NetBuffer anEvent;
-							anEvent.WriteU8((uint8_t)aZombie->mRow);
-							mApp->mNetManager->SendBoardEvent(anEvent, BOARDEV_BUSH_RUSTLE);
-						}
-					}
-				}
-			}
+			RustleBushForZombie(aZombie);
 		}
 	}
 
@@ -6608,14 +6653,37 @@ void Board::SpawnZombieWave()
 //0x4130D0
 void Board::UpdateGameObjects()
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::GameObjects, LawnFusion::Perf377::Enabled() && LawnFusion::IsNativeFusionBoard(this));
+    // Seven whole-loop intervals only; no per-entity timing or gameplay state.
+    using Clock377=std::chrono::steady_clock;
+    struct LoopTotals377
+    {
+        Board* board=nullptr;uint32_t epoch=0;uint64_t calls=0;
+        Clock377::time_point started{};std::array<uint64_t,7> nanos{};
+    };
+    static LoopTotals377 loops377;
+    const auto* context377=LawnFusion::Perf377::Enabled()&&LawnFusion::IsNativeFusionBoard(this)?LawnFusion::GetNativeContext(this):nullptr;
+    const bool measure377=context377!=nullptr;
+    auto boundary377=measure377?Clock377::now():Clock377::time_point{};
+    if(measure377&&(loops377.board!=this||loops377.epoch!=context377->epoch))
+    {loops377={};loops377.board=this;loops377.epoch=context377->epoch;loops377.started=boundary377;}
+    const auto mark377=[&](size_t section)
+    {
+        if(!measure377)return;
+        const auto now377=Clock377::now();
+        loops377.nanos[section]+=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(now377-boundary377).count());
+        boundary377=now377;
+    };
     LawnFusion::UpdateNativePlantDisables363(this);
     LawnFusion::UpdateNativeTravelBuffCooldown369(this);
+    mark377(0);
 	Plant* aPlant = nullptr;
 	while (IteratePlants(aPlant))
 	{
 		aPlant->Update();
 	}
 
+    mark377(1);
 	Zombie* aZombie = nullptr;
 	while (IterateZombies(aZombie))
 	{
@@ -6640,24 +6708,28 @@ void Board::UpdateGameObjects()
 		}
 	}
 
+    mark377(2);
 	Projectile* aProjectile = nullptr;
 	while (IterateProjectiles(aProjectile))
 	{
 		aProjectile->Update();
 	}
 
+    mark377(3);
 	Coin* aCoin = nullptr;
 	while (IterateCoins(aCoin))
 	{
 		aCoin->Update();
 	}
 
+    mark377(4);
 	LawnMower* aLawnMower = nullptr;
 	while (IterateLawnMowers(aLawnMower))
 	{
 		aLawnMower->Update();
 	}
 
+    mark377(5);
 	/*mCursorPreview->Update();
 	mCursorObject->Update();*/
 
@@ -6665,6 +6737,22 @@ void Board::UpdateGameObjects()
 	{
 		mSeedBank->mSeedPackets[i].Update();
 	}
+    mark377(6);
+    if(measure377)
+    {
+        ++loops377.calls;
+        const auto window377=std::chrono::duration_cast<std::chrono::milliseconds>(boundary377-loops377.started).count();
+        if(window377>=1000)
+        {
+            const auto ms377=[&](size_t i){return loops377.nanos[i]/1000000.0;};
+            LawnNet::NetTrace("FUSION_GAMEOBJECTS377 role=%s epoch=%u tick=%d npcs=%u projectiles=%u windowMs=%llu calls=%llu "
+                "setupMs=%.3f plantsMs=%.3f zombiesPvpMs=%.3f projectilesMs=%.3f coinsMs=%.3f mowersMs=%.3f packetsMs=%.3f",
+                mApp->NetIsClient()?"client":"host",loops377.epoch,mMainCounter,mZombies.mSize,mProjectiles.mSize,
+                static_cast<unsigned long long>(window377),static_cast<unsigned long long>(loops377.calls),
+                ms377(0),ms377(1),ms377(2),ms377(3),ms377(4),ms377(5),ms377(6));
+            loops377.nanos={};loops377.calls=0;loops377.started=boundary377;
+        }
+    }
 }
 
 //0x413220
@@ -7856,11 +7944,23 @@ void Board::UpdateGame()
 	UpdateProgressMeter();
 }
 
+void Board::Move(int theNewX,int theNewY)
+{
+    mCanonicalCameraX377=theNewX;
+    Widget::Move(LawnFusion::ProjectNativeFusionFieldCamera377(this,theNewX),theNewY);
+}
+
 //0x415D40
 void Board::Update()
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::BoardUpdate, LawnFusion::Perf377::Enabled() && LawnFusion::IsNativeFusionBoard(this));
 	if (mApp->mFusionRuntime) { Widget::Update(); mApp->FusionTickNetwork(); MarkDirty(); return; }
-	if (LawnFusion::IsNativeFusionBoard(this)) {mApp->NativeFusionTickNetwork();LawnFusion::UpdateNativeBossRoom366(this);}
+	if (LawnFusion::IsNativeFusionBoard(this))
+    {
+        const int cameraX=LawnFusion::ProjectNativeFusionFieldCamera377(this,mCanonicalCameraX377);
+        if(cameraX!=mX)Widget::Move(cameraX,mY);
+        mApp->NativeFusionTickNetwork();LawnFusion::UpdateNativeBossRoom366(this);LawnFusion::UpdateNativeFusionChooserPreview377(this);
+    }
 	TodHesitationBracket aHesitation("Board::Update");
 
 	// ---- co-op: the host owns gameplay, while clients still run the normal
@@ -8369,6 +8469,7 @@ void Board::DrawBackdrop(Graphics* g)
 		g->PopState();
 	}
 	mChallenge->DrawBackdrop(g);
+	LawnFusion::DrawNativeFusionChooserPreview377(g, this);
 	if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO && StageHasGraveStones())
 	{
 		g->DrawImageF(Sexy::IMAGE_NIGHT_GRAVE_GRAPHIC, 1092, 30); // Y: 40
@@ -8528,6 +8629,66 @@ static inline void AddUIRenderItem(RenderItem* theRenderList, int& theCurRenderI
 }
 
 //0x416880
+// Source fields already contain their authored yard. Native bush instances
+// retain the real spawn/rustle clocks and network events; only their active
+// rustle is shown as a small cue rather than an opaque idle foreground hedge.
+static bool DrawSourceFieldBush377(Board* board,Graphics* graphics,Reanimation* bush)
+{
+    LawnFusion::NativeFieldView277 field;
+    if(!LawnFusion::QueryNativeFusionField277(board,field)||!field.sourceSelected||!field.artReady)return false;
+    int row=-1;
+    for(int i=0;i<MAX_GRID_SIZE_Y;++i)
+        if(board->mApp->ReanimationTryToGet(board->mBushesID[i])==bush){row=i;break;}
+    if(row<0)return false;
+    if(row>=LawnFusion::GetNativeFusionRowCount(board))return true;
+    if(board->mApp->mGameScene!=SCENE_PLAYING||bush->mLoopCount!=0||!std::isfinite(bush->mAnimTime)||bush->mAnimTime<0||bush->mAnimTime>=1)return true;
+    if(!bush->mDefinition||!bush->mTrackInstances)return true;
+    float left=(std::numeric_limits<float>::max)(),top=left,right=-left,bottom=-left;
+    bool visible=false;
+    for(int i=0;i<bush->mDefinition->mTracks.count;++i)
+    {
+        const auto& track=bush->mTrackInstances[i];ReanimatorTransform pose;bush->GetCurrentTransform(i,&pose);
+        if(track.mRenderGroup!=RENDER_GROUP_NORMAL||track.mForceDontRender||pose.mFrame<0||pose.mAlpha<=0)continue;
+        Image* image=pose.mImage;
+        if(bush->mDefinition->mReanimAtlas&&image)
+            if(const auto* atlas=bush->mDefinition->mReanimAtlas->GetEncodedReanimAtlas(image))image=atlas->mOriginalImage;
+        if(!image||reinterpret_cast<uintptr_t>(image)<0x1000)continue;
+        SexyTransform2D matrix;bush->GetTrackMatrix(i,matrix);
+        for(int corner=0;corner<4;++corner)
+        {
+            const SexyVector2 p=matrix*SexyVector2((corner&1?1.f:-1.f)*image->GetCelWidth()*.5f,
+                (corner&2?1.f:-1.f)*image->GetCelHeight()*.5f);
+            left=(std::min)(left,p.x);right=(std::max)(right,p.x);
+            top=(std::min)(top,p.y);bottom=(std::max)(bottom,p.y);visible=true;
+        }
+    }
+    if(!visible||!std::isfinite(left+right+top+bottom)||right<=left||bottom<=top)return true;
+    const int wide=board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetX:0;
+    const int yardLeft=LAWN_XMIN+board->GetColumnCount()*board->GetCellPitchX()+8;
+    const int yardRight=(std::min)(yardLeft+64,board->mApp->mWidth-wide-board->mX-2);
+    if(yardRight<=yardLeft)return true;
+    const int pitch=LawnFusion::GetNativeFusionRowCount(board)==6||board->StageHasRoof()?85:100;
+    const int centerY=board->GridToPixelY(board->GetColumnCount()-1,row)+pitch/2;
+    const Rect yard(yardLeft,centerY-32,yardRight-yardLeft,64);
+    const float scale=(std::min)(yard.mWidth/(right-left),yard.mHeight/(bottom-top));
+    struct Restore
+    {
+        Reanimation& bush;SexyTransform2D matrix;std::vector<bool> clip;
+        explicit Restore(Reanimation& value):bush(value),matrix(value.mOverlayMatrix)
+        {clip.reserve(bush.mDefinition->mTracks.count);for(int i=0;i<bush.mDefinition->mTracks.count;++i){clip.push_back(bush.mTrackInstances[i].mIgnoreClipRect);bush.mTrackInstances[i].mIgnoreClipRect=false;}}
+        ~Restore(){bush.mOverlayMatrix=matrix;for(size_t i=0;i<clip.size();++i)bush.mTrackInstances[i].mIgnoreClipRect=clip[i];}
+    } restore(*bush);
+    bush->mOverlayMatrix.m00*=scale;bush->mOverlayMatrix.m01*=scale;
+    bush->mOverlayMatrix.m10*=scale;bush->mOverlayMatrix.m11*=scale;
+    bush->mOverlayMatrix.m02=yard.mX+yard.mWidth*.5f+(restore.matrix.m02-(left+right)*.5f)*scale;
+    bush->mOverlayMatrix.m12=yard.mY+yard.mHeight+(restore.matrix.m12-bottom)*scale;
+    Graphics clipped(*graphics);clipped.ClipRect(yard);bush->Draw(&clipped);
+    if(board->mApp->CoopSmokeActive()&&bush->mLastFrameTime==0)
+        LawnNet::NetTrace("Fusion source bush rustle drawn row=%d nativeBounds=%.3f,%.3f,%.3f,%.3f yard=%d,%d,%d,%d scale=%.6f animTime=%.6f actualNativeEvent=1 idleHedge=0 clipScoped=1",
+            row,left,top,right,bottom,yard.mX,yard.mY,yard.mWidth,yard.mHeight,scale,bush->mAnimTime);
+    return true;
+}
+
 void Board::DrawGameObjects(Graphics* g)
 {
     LawnFusion::BeginNativeFusionWorldFrame(g,this);
@@ -8938,7 +9099,7 @@ void Board::DrawGameObjects(Graphics* g)
 		case RenderObjectType::RENDER_ITEM_REANIMATION:
 		{
 			Reanimation* aReanimation = aRenderItem.mReanimation;
-			aReanimation->Draw(g);
+			if(!DrawSourceFieldBush377(this,g,aReanimation))aReanimation->Draw(g);
 			break;
 		}
 
@@ -9476,6 +9637,17 @@ void Board::DrawZenButtons(Graphics* g)
 					g->FillRect(Rect(aButtonRect.mX, aButtonRect.mY, aButtonRect.mWidth,
 						aButtonRect.mHeight*context->gloveCooldownTicks/1000));
 				}
+				const int aViewer = mApp->mNetManager ? mApp->mNetManager->GetMySlot() : 0;
+				if (CanUsePlantTools(aViewer) && !mPaused && mTimeStopCounter <= 0 &&
+					!mApp->GetDialogCount() && !mApp->mSeedChooserScreen && !mApp->mNetChatTyping &&
+					(aTool != OBJECT_TYPE_GLOVE || !context || context->gloveCooldownTicks == 0))
+				{
+					const SexyString aKey = aTool == OBJECT_TYPE_GLOVE ? _S("V") : _S("Z");
+					TodDrawString(g, aKey, aButtonRect.mX+aButtonRect.mWidth-2, aButtonRect.mY+aButtonRect.mHeight-2,
+						Sexy::FONT_PICO129, Color(25, 20, 15), DS_ALIGN_RIGHT);
+					TodDrawString(g, aKey, aButtonRect.mX+aButtonRect.mWidth-3, aButtonRect.mY+aButtonRect.mHeight-3,
+						Sexy::FONT_PICO129, Color(255, 239, 183), DS_ALIGN_RIGHT);
+				}
 				g->PopState();
 				continue;
 			}
@@ -9612,6 +9784,16 @@ void Board::DrawShovel(Graphics* g)
 				}
 				TodDrawImageScaledF(g, Sexy::IMAGE_SHOVEL_HI_RES, aShovelRect.mX + 5, aShovelRect.mY + 5, 0.5f, 0.5f);
 				g->SetColorizeImages(false);
+			}
+			if (mApp->mGameScene == SCENE_PLAYING && !mPaused && mTimeStopCounter <= 0 &&
+				!mApp->GetDialogCount() && !mApp->mSeedChooserScreen && !mApp->mNetChatTyping)
+			{
+				const int aBadgeX = aShovelRect.mX + Sexy::IMAGE_SHOVELBANK->GetWidth() - 4;
+				const int aBadgeY = aShovelRect.mY + Sexy::IMAGE_SHOVELBANK->GetHeight() - 4;
+				TodDrawString(g, _S("R"), aBadgeX+1, aBadgeY+1,
+					Sexy::FONT_PICO129, Color(25, 20, 15), DS_ALIGN_RIGHT);
+				TodDrawString(g, _S("R"), aBadgeX, aBadgeY,
+					Sexy::FONT_PICO129, Color(255, 239, 183), DS_ALIGN_RIGHT);
 			}
 		}
 	}
@@ -10397,8 +10579,7 @@ void Board::DrawFog(Graphics* g)
 void Board::DrawCover(Graphics* g)
 {
 	LawnFusion::NativeFieldView277 field;
-	if((mBackground==BACKGROUND_2_NIGHT||mBackground==BACKGROUND_3_POOL)&&
-		LawnFusion::QueryNativeFusionField277(this,field)&&field.sourceSelected&&field.artReady)return;
+	if(LawnFusion::QueryNativeFusionField277(this,field)&&field.sourceSelected&&field.artReady)return;
 	g->PushState();
 	switch (mBackground)
 	{
@@ -10420,6 +10601,8 @@ void Board::DrawCover(Graphics* g)
 
 void Board::DrawForeGround(Graphics* g)
 {
+	LawnFusion::NativeFieldView277 field;
+	if(LawnFusion::QueryNativeFusionField277(this,field)&&field.sourceSelected&&field.artReady)return;
 	switch (mBackground)
 	{
 		case BackgroundType::BACKGROUND_5_ROOF:
@@ -10981,9 +11164,8 @@ void Board::DrawUITop(Graphics* g)
 //0x41ACF0
 void Board::Draw(Graphics* g)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::BoardDraw, LawnFusion::Perf377::Enabled() && LawnFusion::IsNativeFusionBoard(this));
 	if (mApp->mFusionRuntime) { mApp->mFusionRuntime->Draw(g); return; }
-	if (mApp->GetDialog(Dialogs::DIALOG_STORE) || mApp->GetDialog(Dialogs::DIALOG_ALMANAC))
-		return;
 	g->PushState();
 	g->ClearClipRect();
 	g->SetLinearBlend(true);
@@ -11025,7 +11207,7 @@ void Board::Draw(Graphics* g)
 		g->ClearClipRect();
 		g->SetColor(Color(0, 0, 0, 140));
 		g->FillRect(0, 0, mApp->mWidth, mApp->mHeight);
-		SexyString aPausedText = _S("PAUSED - waiting for host...");
+		SexyString aPausedText = LawnModText::Text("ui.paused_waiting_for_host");
 		TodDrawString(g, aPausedText, mApp->mWidth / 2, mApp->mHeight / 2, Sexy::FONT_BRIANNETOD12, Color(255, 255, 255, 230), DrawStringJustification::DS_ALIGN_CENTER);
 		g->PopState();
 	}

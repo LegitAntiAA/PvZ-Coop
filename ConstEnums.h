@@ -313,6 +313,7 @@ enum Dialogs
     DIALOG_COOP_ONLINE,
     DIALOG_COOP_HELP,
     DIALOG_GAME_MODES,
+    DIALOG_MOD_UPDATE,
     NUM_DIALOGS
 };
 enum DebugTextMode

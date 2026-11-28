@@ -58,6 +58,7 @@ private:
 #ifdef _HAS_UNLOCK
         GameSelector_Unlock,
 #endif
+        GameSelector_Language = 150
     };
 
 public:
@@ -66,6 +67,7 @@ public:
     Sexy::Widget*               mGithubIconHitbox;
     Sexy::Widget*               mCoopHelpIconHitbox;
     LawnStoneButton*            mGameModesButton;
+    LawnStoneButton*            mLanguageButton;
     NewLawnButton*              mAdventureButton;           //+0x90
     NewLawnButton*              mMinigameButton;            //+0x94
     NewLawnButton*              mPuzzleButton;              //+0x98
@@ -142,6 +144,7 @@ public:
     virtual void                Draw(Graphics* g);
     virtual void                DrawOverlay(Graphics* g);
     Rect                        GetGithubIconRect() const { return Rect(8, 8, 32, 32); }
+    Rect                        GetLanguageButtonRect() const { return Rect(8, 46, 32, 32); }
     Rect                        GetCoopHelpIconRect() const { return Rect(48, 8, 32, 32); }
     Rect                        GetGameModesButtonRect() const { return Rect(88, 8, 154, 34); }
     bool                        MainMenuIconsVisible() const

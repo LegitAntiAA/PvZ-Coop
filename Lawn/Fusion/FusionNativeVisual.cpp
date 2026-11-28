@@ -1,4 +1,5 @@
 #include "FusionNativeVisual.h"
+#include "FusionPerf377.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeCapturedSourcePlant314.h"
 #include "FusionNative.h"
@@ -46,8 +47,11 @@
 #include "FusionChomper268Rules.h"
 #include "FusionExtras268Rules.h"
 #include "FusionAnimation.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionCampaign342Rules.h"
 #include "FusionRecipe.h"
 #include "../Board.h"
+#include "../Cutscene.h"
 #include "../Plant.h"
 #include "../Projectile.h"
 #include "../Coin.h"
@@ -65,6 +69,7 @@
 #include <algorithm>
 #include <cmath>
 #include <chrono>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -116,6 +121,105 @@ const FieldSpec277* SourceFieldSpec277(const Board* board)
     return nullptr;
 }
 
+struct SourceFieldFrame377
+{
+    float left=0,right=0,top=0,bottom=0,planeHeight=0;
+};
+SourceFieldFrame377 ReadSourceFieldFrame377(const Json& package,const char* planePath)
+{
+    const auto& nodes=package.at("nodes");
+    struct Frame {float x=0,y=0,sx=1,sy=1;bool active=true;};
+    const auto frame=[&](int index)
+    {
+        std::vector<int> chain;
+        for(int n=index;n>=0;n=nodes.at(n).at("parent").get<int>())
+        {
+            if(chain.size()>=nodes.size())throw std::runtime_error("cyclic source field ancestry");
+            chain.push_back(n);
+        }
+        Frame result;
+        for(auto n=chain.rbegin();n!=chain.rend();++n)
+        {
+            const auto& node=nodes.at(*n);const auto& rotation=node.at("rotation");
+            if(std::abs(rotation.at("x").get<float>())+std::abs(rotation.at("y").get<float>())+
+                std::abs(rotation.at("z").get<float>())>1e-5f)
+                throw std::runtime_error("source field camera requires axis-aligned authored nodes");
+            result.x+=result.sx*node.at("position").at("x").get<float>();
+            result.y+=result.sy*node.at("position").at("y").get<float>();
+            result.sx*=node.at("scale").at("x").get<float>();
+            result.sy*=node.at("scale").at("y").get<float>();
+            result.active=result.active&&node.at("active").get<bool>();
+        }
+        if(!std::isfinite(result.x+result.y+result.sx+result.sy)||result.sx<=0||result.sy<=0)
+            throw std::runtime_error("invalid source field camera transform");
+        return result;
+    };
+    SourceFieldFrame377 result;
+    result.left=result.top=(std::numeric_limits<float>::max)();
+    result.right=result.bottom=-(std::numeric_limits<float>::max)();
+    bool found=false;
+    // These five admitted backgrounds have axis-aligned authored outer nodes.
+    // Their phase-zero flame/fish animations are interior; the full composed
+    // bg mesh envelope, including house/shadows, determines camera coverage.
+    for(const auto& sprite:package.at("sprites"))
+    {
+        const int index=sprite.at("node").get<int>();
+        const auto path=nodes.at(index).at("path").get<std::string>();
+        if((path!="bg"&&!path.starts_with("bg/"))||!sprite.at("enabled").get<bool>())continue;
+        const Frame world=frame(index);if(!world.active)continue;
+        if(path==planePath)
+        {
+            if(result.planeHeight!=0)throw std::runtime_error("ambiguous source field opaque plane");
+            const auto& variant=package.at("spriteVariants").at(sprite.at("guid").get<std::string>());
+            const float ppu=variant.at("pixelsPerUnit").get<float>();
+            if(!std::isfinite(ppu)||ppu<=0)throw std::runtime_error("invalid source field plane pixel density");
+            result.planeHeight=variant.at("logicalSize").at("height").get<float>()*world.sy/ppu;
+        }
+        const float fx=sprite.value("flipX",false)?-1.f:1.f,fy=sprite.value("flipY",false)?-1.f:1.f;
+        for(const auto& vertex:sprite.at("mesh").at("vertices"))
+        {
+            const float x=world.x+world.sx*fx*vertex.at("x").get<float>();
+            const float y=world.y+world.sy*fy*vertex.at("y").get<float>();
+            if(!std::isfinite(x+y))throw std::runtime_error("nonfinite source field vertex");
+            result.left=(std::min)(result.left,x);result.right=(std::max)(result.right,x);
+            result.top=(std::min)(result.top,y);result.bottom=(std::max)(result.bottom,y);found=true;
+        }
+    }
+    if(!found||result.left>=result.right||result.top>=result.bottom||!std::isfinite(result.planeHeight)||result.planeHeight<=0)
+        throw std::runtime_error("source field has no composed backdrop bounds");
+    // Horizontal field/grid projection is shared by all native Fusion biomes.
+    result.left=FieldX(result.left);result.right=FieldX(result.right);
+    return result;
+}
+
+float SourceFieldFit377(const Board* board,float planeHeight)
+{
+    const float height=planeHeight*float(GetNativeFusionPixelsY(board));
+    if(!std::isfinite(height)||height<=0)throw std::runtime_error("invalid source field opaque plane height");
+    return (std::max)(1.f,board->mApp->mHeight/height);
+}
+float SourceFieldFitX377(float x,float fit)
+{return kFieldLeft+(x-kFieldLeft)*fit;}
+void FitSourceFieldPoint377(const Board* board,float fit,float oldBottom,float& x,float& y)
+{
+    const int wideY=board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetY:0;
+    x=SourceFieldFitX377(x,fit);y=board->mApp->mHeight-wideY+(y-oldBottom)*fit;
+}
+void FitSourceFieldMatrix377(const Board* board,float fit,float oldBottom,Sexy::SexyMatrix3& matrix)
+{
+    matrix.m00*=fit;matrix.m01*=fit;matrix.m10*=fit;matrix.m11*=fit;
+    FitSourceFieldPoint377(board,fit,oldBottom,matrix.m02,matrix.m12);
+}
+
+bool SourceFieldSelected377(const Board* board)
+{
+    if(!board||!board->mApp||!IsNativeFusionBoard(board))return false;
+    if(SourceFieldSpec277(board))return true;
+    if(board->mBackground!=BACKGROUND_1_DAY)return false;
+    if(board->mApp->mNetManager&&board->mApp->mNetManager->mConfig.mFusionClassicField)return false;
+    return board->mApp->IsFusionSourceAdventure()||!board->mApp->IsFirstTimeAdventureMode()||board->mLevel>4;
+}
+
 std::filesystem::path PackageRoot()
 {
     std::wstring executable(32768, L'\0');
@@ -132,10 +236,12 @@ Json ReadPackage(const std::filesystem::path& path)
     return Json::parse(input);
 }
 
-void LoadAnimation(FusionAnimation& animation, LawnApp* app, const std::filesystem::path& path,std::span<const int64_t> particleProof={})
+void LoadAnimation(FusionAnimation& animation, LawnApp* app, const std::filesystem::path& path,std::span<const int64_t> particleProof={},const Json* parsed=nullptr)
 {
     std::string error;
-    if (!animation.Load(app, path.string(), error,particleProof)) throw std::runtime_error(path.string()+": "+error);
+    const bool loaded=parsed?animation.LoadParsed(app,path.string(),*parsed,error,particleProof):
+        animation.Load(app,path.string(),error,particleProof);
+    if (!loaded) throw std::runtime_error(path.string()+": "+error);
 }
 uint16_t EmbeddedProjectileModelKey(uint16_t kind)
 {return kind==22||kind==30?uint16_t(3000+kind):0;}
@@ -529,7 +635,7 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{2, "projectile-nut", "r", kFusionNutRollingMotion.rotationPerTick*100.0f},
             ProjectilePackage{10, "projectile-puffpea", "idle", 0.0f},
             ProjectilePackage{15, "projectile-snowpea", "idle", 0.0f},
-            ProjectilePackage{18, "projectile-icicle-smallVariant", "idle", 0.0f},
+            ProjectilePackage{18, "projectile-icicle-small", "idle", 0.0f},
             ProjectilePackage{53, "projectile-suncabbage", "idle", 0.0f},
             ProjectilePackage{54, "projectile-kernel", "idle", 0.0f},
             ProjectilePackage{55, "projectile-butter", "idle", 0.0f},
@@ -553,6 +659,21 @@ const ProjectilePackage* ProjectilePackageFor(uint16_t kind)
 bool NativePlantArtwork(uint16_t kind)
 {
     switch (kind) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 10: case 18: return true; default: return false; }
+}
+float SourceUnderlayerCarrierHeight377(Plant* plant)
+{
+    if (!plant || !IsNativeFusionBoard(plant->mBoard) ||
+        (plant->mSeedType != SEED_LILYPAD && plant->mSeedType != SEED_FLOWERPOT)) return 0.0f;
+    // Imported underlayers already contain their body -> Shadow placement.
+    // Remove the native artwork's rest-height padding, retaining native bobbing
+    // and the unchanged gameplay shadow/cell coordinates.
+    return PlantDrawHeightOffset(plant->mBoard,plant,plant->mSeedType,plant->mPlantCol,plant->mRow,true);
+}
+bool SourcePlantVisualGround377(Plant* plant,float& x,float& y)
+{
+    if (!plant->GetShadowCenter(x,y)) return false;
+    y -= SourceUnderlayerCarrierHeight377(plant);
+    return true;
 }
 struct NativePlantRestAnchor289 {uint16_t kind;float shadowX,shadowY;};
 // Source-loader-verified runtime prefabs, exact serialized ROOT -> Shadow
@@ -761,6 +882,13 @@ struct NativeVisuals::Impl
     };
     std::map<uint8_t,std::unique_ptr<FieldVisual277>> fieldBiomes;
     std::map<uint8_t,std::string> fieldFailures;
+    std::map<uint8_t,SourceFieldFrame377> fieldFrames377;
+    std::set<uint8_t> fieldFrameFailures377;
+    int chooserLevel377=0,chooserDifficulty377=0;
+    uint32_t chooserCycle377=0;
+    std::vector<uint16_t> chooserKinds377;
+    size_t chooserNext377=0;
+    std::unique_ptr<NativeZombieVisuals> chooserModels377;
 };
 
 NativeVisuals::NativeVisuals() = default;
@@ -769,6 +897,7 @@ NativeVisuals::~NativeVisuals() = default;
 std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant(
     LawnApp* app, const std::filesystem::path& root, const PlantPackage& package)
 {
+    Perf377::Scope perf377(Perf377::Counter::PlantColdLoad);
     auto visual = std::make_unique<PlantVisual>();
     const auto plantPath = root/package.name/"animation.json";
     const Json plant = ReadPackage(plantPath);
@@ -781,7 +910,7 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
         if(!app||!EnsureNativeEmbedded269Model(app->mBoard,package.kind,plantPath.string(),&error))
             throw std::runtime_error("source particle binding/resource preflight rejected: "+error);
     }
-    LoadAnimation(visual->animation, app, plantPath,particleProof);
+    LoadAnimation(visual->animation, app, plantPath,particleProof,&plant);
     for(const auto& animator:plant.value("sourceAnimators",Json::array()))
         if(!animator.value("primary",false)&&animator.value("enabled",false))visual->independentAnimators314.push_back(animator.at("path").get<std::string>());
     for(const auto& sprite:plant.at("sprites"))visual->capturedSpritePaths314.push_back(plant.at("nodes").at(sprite.at("node").get<int>()).at("path").get<std::string>());
@@ -1040,6 +1169,7 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
 std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::LoadProjectile(
     LawnApp* app, const std::filesystem::path& root, const ProjectilePackage& package)
 {
+    Perf377::Scope perf377(Perf377::Counter::ProjectileColdLoad);
     auto visual = std::make_unique<ProjectileVisual>();
     const auto path = root/package.name/"animation.json";
     const Json source = ReadPackage(path);
@@ -1047,7 +1177,7 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     if(const auto modelKey=EmbeddedProjectileModelKey(package.kind))
     {std::string error;if(!EnsureNativeEmbedded269ProjectileModel(app->mBoard,modelKey,path.string(),&error))throw std::runtime_error(error);
      for(const auto& c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particleProof.push_back(c.at("fileId").get<int64_t>());}
-    LoadAnimation(visual->animation, app, path,particleProof);
+    LoadAnimation(visual->animation, app, path,particleProof,&source);
     if (package.kind == 90)
         visual->options.spriteReplacements.push_back({"",source.at("extraSpriteGuids").at("Resources/bullet/bulletspirtes/IronPeaBullet.asset").get<std::string>(),1.0f,1.0f,1.0f,false});
     visual->state = package.state;
@@ -1107,6 +1237,7 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
 std::unique_ptr<Sexy::MemoryImage> NativeVisuals::Impl::BakePortrait(
     LawnApp* app, const std::filesystem::path& root, const PlantPackage& package)
 {
+    Perf377::Scope perf377(Perf377::Counter::PortraitBake);
     app->CleanSharedImages();
     const auto path = root/package.portrait/"animation.json";
     const Json portrait = ReadPackage(path);
@@ -1120,7 +1251,7 @@ std::unique_ptr<Sexy::MemoryImage> NativeVisuals::Impl::BakePortrait(
     image->Clear();
     {
         FusionAnimation animation;
-        LoadAnimation(animation,app,path);
+        LoadAnimation(animation,app,path,{},&portrait);
         Sexy::Graphics preview(image.get());
         preview.SetLinearBlend(true);
         const float fit = (std::min)((kPortraitSize-4)/(maxX-minX),(kPortraitSize-4)/(maxY-minY));
@@ -1135,6 +1266,7 @@ std::unique_ptr<Sexy::MemoryImage> NativeVisuals::Impl::BakePortrait(
 
 bool NativeVisuals::Load(LawnApp* app, std::string& error)
 {
+    Perf377::Scope perf377(Perf377::Counter::VisualLoad);
     std::string stage;
     try
     {
@@ -1158,6 +1290,7 @@ bool NativeVisuals::Load(LawnApp* app, std::string& error)
             if (!kinds.insert(package.kind).second) throw std::runtime_error("duplicate native Fusion projectile visual binding");
         mImpl = std::move(result);
         TraceVisualResidency(app,mImpl->plants.size(),mImpl->projectiles.size(),mImpl->portraits.size());
+        if(Perf377::Enabled())LawnNet::NetTrace("FUSION_PERF377_LOAD portraits=%zu ms=%.3f",mImpl->portraits.size(),perf377.MillisecondsSoFar());
         error.clear();
         return true;
     }
@@ -1373,7 +1506,7 @@ bool NativeVisuals::EnsureLaser269(std::string& error)
         std::vector<int64_t> proof;for(const auto& c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)proof.push_back(c.at("fileId").get<int64_t>());
         if(proof.size()!=2||std::find(proof.begin(),proof.end(),198884547391421755LL)==proof.end()||std::find(proof.begin(),proof.end(),199099118695303065LL)==proof.end())throw std::runtime_error("source Laser937 ball particle pair differs");
         if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,4937,path.string(),&error))return false;
-        auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,proof);
+        auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,proof,&source);
         if(!model->IsStatic())throw std::runtime_error("source Laser937 ball unexpectedly has Animator");
         float x=0,y=0;if(!model->TryGetNodeOffset("fightball_1",x,y,nullptr,0))throw std::runtime_error("source Laser937 ball particle node missing");
         mImpl->laserBall269=std::move(model);error.clear();return true;
@@ -1447,7 +1580,7 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
   }
-  auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,proof);
+  auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,proof,&source);
   if(!model->IsStatic())throw std::runtime_error("source world AUX unexpectedly has an Animator");
   float x=0,y=0;if(key==0&&!model->TryGetNodeOffset("Pos",x,y,nullptr,0))throw std::runtime_error("LourFly sourcePos node missing");
   mImpl->worldAux.emplace(key,std::move(model));error.clear();return true;
@@ -1559,6 +1692,7 @@ bool NativeWorldRemainder269Source91Touches(const Projectile* p,const Sexy::Rect
 
 bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const uint16_t> projectileKinds, std::string& error)
 {
+    Perf377::Scope perf377(Perf377::Counter::ModelEnsure);
     const auto started = std::chrono::steady_clock::now();
     std::string stage;
     try
@@ -1990,7 +2124,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     if(GetNativeWorldRemainder269SummonPose(plant,worldAdditive,worldAdditiveSeconds))
     {batchOptions=*options;batchOptions.extraStates.push_back({worldAdditive,worldAdditiveSeconds,1});options=&batchOptions;}
     if(data->kind==1175)
-    {float x=0,y=0,rootX=0,rootY=0;if(GetNativeSeaShroom269GrabAnchor(plant,x,y)&&plant->GetShadowCenter(rootX,rootY))
+    {float x=0,y=0,rootX=0,rootY=0;if(GetNativeSeaShroom269GrabAnchor(plant,x,y)&&SourcePlantVisualGround377(plant,rootX,rootY))
      {batchOptions=*options;rootX+=plant->mShakeOffsetX-visual.shadowX*kNativePixelsPerWorldUnit;rootY+=plant->mShakeOffsetY+visual.shadowY*kNativePixelsPerWorldUnit;
       batchOptions.nodeWorldPositions.push_back({"Grab",(x-rootX)/kNativePixelsPerWorldUnit,-(y-rootY)/kNativePixelsPerWorldUnit});options=&batchOptions;}}
     std::array<NativeHypno269Layer,3> hypnoLayers{};int hypnoCount=0;
@@ -2030,7 +2164,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             // Grab's parent is placed once. Only child0 descends thereafter.
             if(data->batchMode==2)y-=float((50-data->pendingProductionTicks)*.01*GetNativeFusionPixelsY(plant->mBoard));
             float rootX=0,rootY=0;
-            if(plant->GetShadowCenter(rootX,rootY))
+            if(SourcePlantVisualGround377(plant,rootX,rootY))
             {
                 rootX+=plant->mShakeOffsetX-visual.shadowX*kNativePixelsPerWorldUnit;
                 rootY+=plant->mShakeOffsetY+visual.shadowY*kNativePixelsPerWorldUnit;
@@ -2090,7 +2224,7 @@ bool NativeVisuals::GetPlantNodeTransform(const Plant* source,const char* path,s
     if(!mImpl->BuildPlantPose(plant,visual,pose))return false;
     std::array<float,6> sourceTransform;
     float gx=0,gy=0;
-    if(!plant->GetShadowCenter(gx,gy)||!visual.animation.TryGetNodeTransform(path,sourceTransform,
+    if(!SourcePlantVisualGround377(plant,gx,gy)||!visual.animation.TryGetNodeTransform(path,sourceTransform,
         pose.baseState,pose.baseSeconds,pose.actionState,pose.actionSeconds,data->animationSpeed,&pose.options))return false;
     const float k=kNativePixelsPerWorldUnit;
     out={sourceTransform[0]*k,-sourceTransform[1]*k,sourceTransform[2]*k,-sourceTransform[3]*k,
@@ -2171,7 +2305,7 @@ bool NativeVisuals::BeginWorldFrame(Sexy::Graphics* graphics,Board* board)
         const auto* data=GetNativePlantData(plant);if(!data)continue;
         const auto found=mImpl->plants.find(data->kind);if(found==mImpl->plants.end())continue;
         const auto& visual=*found->second;Impl::FramePlant entry;
-        if(!plant->GetShadowCenter(entry.rootX,entry.rootY)||!mImpl->BuildPlantPose(plant,visual,entry.pose))continue;
+        if(!SourcePlantVisualGround377(plant,entry.rootX,entry.rootY)||!mImpl->BuildPlantPose(plant,visual,entry.pose))continue;
         entry.rootX+=plant->mShakeOffsetX-visual.shadowX*kNativePixelsPerWorldUnit;
         entry.rootY+=plant->mShakeOffsetY+visual.shadowY*kNativePixelsPerWorldUnit;
         entry.pose.options.maskScope=scope;
@@ -2284,9 +2418,9 @@ bool NativeVisuals::DrawPlant(Sexy::Graphics* graphics, Plant* plant) const
     // these coordinates local; do not add Board/camera/entity translation again.
     float groundX = 0.0f, groundY = 0.0f;
     Sexy::Graphics sourceCrushedGraphics(*graphics);
-    if(data->crushFlags366&2){groundX=data->crushShadowX366;groundY=data->crushShadowY366;
+    if(data->crushFlags366&2){groundX=data->crushShadowX366;groundY=data->crushShadowY366-SourceUnderlayerCarrierHeight377(plant);
         sourceCrushedGraphics.SetScale(1.f,.3f,groundX-plant->mX,groundY-plant->mY);graphics=&sourceCrushedGraphics;}
-    else {if (!plant->GetShadowCenter(groundX, groundY)) return false;plant->DrawShadow(graphics);}
+    else {if (!SourcePlantVisualGround377(plant,groundX,groundY)) return false;plant->DrawShadow(graphics);}
     if (plant->IsOnBoard())
         if (auto* pumpkin = plant->mBoard->GetPumpkinAt(plant->mPlantCol,plant->mRow); pumpkin && PumpkinBackOwner(pumpkin) == plant)
         {
@@ -2329,7 +2463,7 @@ bool NativeVisuals::DrawPumpkinBack(Sexy::Graphics* graphics, Plant* pumpkin) co
     const auto& visual = *found->second;
     if (!std::isfinite(data->idleSeconds) || !std::isfinite(data->animationSpeed)) return true;
     float x = 0, y = 0;
-    if (!pumpkin->GetShadowCenter(x,y)) return false;
+    if (!SourcePlantVisualGround377(pumpkin,x,y)) return false;
     x += pumpkin->mShakeOffsetX-pumpkin->mX;
     y += pumpkin->mShakeOffsetY-pumpkin->mY;
     Impl::PlantPose pose;
@@ -2502,7 +2636,7 @@ void NativeVisuals::ReconcileField(Board* board)
         const auto path=PackageRoot()/spec->package/"animation.json";
         const Json package=ReadPackage(path);std::vector<int64_t> proof;std::string error;
         if(!EnsureNativeField277Resources(board,spec->scene,path.string(),proof,error))throw std::runtime_error(error);
-        FusionAnimation background;LoadAnimation(background,board->mApp,path,proof);
+        FusionAnimation background;LoadAnimation(background,board->mApp,path,proof,&package);
         const auto& nodes=package.at("nodes");const auto& root=nodes.at(package.at("root").get<int>()).at("position");
         const float rootX=root.at("x").get<float>(),rootY=root.at("y").get<float>();
         const auto& bounds=package.at("visualBounds");
@@ -2558,8 +2692,11 @@ void NativeVisuals::ReconcileField(Board* board)
                 throw std::runtime_error("source biome water node is unavailable");
             visual->waterX=FieldX(rootX+x);visual->waterY=FieldY277(board,rootY+y)+gap;
         }
+        const float fit=SourceFieldFit377(board,height);
+        FitSourceFieldMatrix377(board,fit,lawnBottom,visual->matrix);
+        if(spec->scene==2||spec->scene==3)FitSourceFieldPoint377(board,fit,lawnBottom,visual->waterX,visual->waterY);
         found=mImpl->fieldBiomes.emplace(key,std::move(visual)).first;
-        LawnNet::NetTrace("Fusion field277 art ready background=%d package=%s sprites=%zu cells=10x%d bottom=%.3f shiftY=%.3f phase=0 sourceOnly=1",int(board->mBackground),spec->package,sprites,rows,lawnBottom,gap);
+        LawnNet::NetTrace("Fusion field277 art ready background=%d package=%s sprites=%zu cells=10x%d nativeLawnBottom=%.3f baseShiftY=%.3f uniformFit=%.6f sourceViewportBottom=%d phase=0 sourceOnly=1",int(board->mBackground),spec->package,sprites,rows,lawnBottom,gap,fit,board->mApp->mHeight-(board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetY:0));
     }
     catch(const std::exception& e)
     {
@@ -2573,6 +2710,41 @@ void NativeVisuals::ReconcileField(Board* board)
         ReconcileNativeField277Particle(board,v.scene,v.scene==2||v.scene==3,v.waterX,v.waterY,Board::MakeRenderOrder(RENDER_LAYER_UI_BOTTOM,0,1));
     }
 }
+bool NativeVisuals::FieldCameraRange377(Board* board,int& minimum,int& maximum)
+{
+    if(!mImpl||!board||board->mApp!=mImpl->app||!SourceFieldSelected377(board))return false;
+    // Fail closed at the normal, unpanned lawn while source metadata is invalid.
+    // This query runs from the first native Board::Move, before any field draw.
+    minimum=maximum=0;
+    const uint8_t key=uint8_t(board->mBackground);
+    if(mImpl->fieldFrameFailures377.contains(key))return true;
+    try
+    {
+        auto found=mImpl->fieldFrames377.find(key);const bool first=found==mImpl->fieldFrames377.end();
+        if(found==mImpl->fieldFrames377.end())
+        {
+            const auto* spec=SourceFieldSpec277(board);
+            found=mImpl->fieldFrames377.emplace(key,ReadSourceFieldFrame377(
+                ReadPackage(PackageRoot()/(spec?spec->package:"background1")/"animation.json"),spec?spec->plane:"bg/bg")).first;
+        }
+        const auto& frame=found->second;const float fit=SourceFieldFit377(board,frame.planeHeight);
+        const float left=SourceFieldFitX377(frame.left,fit),right=SourceFieldFitX377(frame.right,fit);
+        const int wide=board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetX:0;
+        minimum=int(std::ceil(board->mApp->mWidth-wide-right));
+        maximum=int(std::floor(-wide-left));
+        if(minimum>0||maximum<0||minimum>maximum)
+            throw std::runtime_error("source backdrop cannot cover this native viewport without scaling");
+        if(first)LawnNet::NetTrace("Fusion source field camera ready background=%u boundsX=%.3f,%.3f viewport=%d wide=%d localRange=%d,%d canonicalRange=%d,%d uniformFit=%.6f sourceOnly=1",
+            unsigned(key),left,right,board->mApp->mWidth,wide,minimum,maximum,BOARD_WIDTH-BOARD_IMAGE_WIDTH_OFFSET,BOARD_OFFSET,fit);
+    }
+    catch(const std::exception& e)
+    {
+        minimum=maximum=0;mImpl->fieldFrameFailures377.insert(key);
+        LawnNet::NetTrace("Fusion source field camera refused background=%u error=%s unpanned=1",unsigned(key),e.what());
+    }
+    return true;
+}
+
 bool NativeVisuals::QueryField(const Board* board,NativeFieldView277& out) const
 {
     out={};if(!mImpl||!board||!board->mApp||board->mApp!=mImpl->app)return false;
@@ -2587,17 +2759,77 @@ bool NativeVisuals::QueryField(const Board* board,NativeFieldView277& out) const
     out.sourceSelected=!(board->mApp->mNetManager&&board->mApp->mNetManager->mConfig.mFusionClassicField);
     out.artReady=out.sourceSelected?bool(mImpl->fusionField):bool(mImpl->nativeField);return true;
 }
+void NativeVisuals::UpdateChooserPreview(Board* board)
+{
+    if(!mImpl||!board||board->mApp!=mImpl->app)return;
+    auto* app=board->mApp;
+    if(!app->IsFusionSourceAdventure()||app->mGameScene!=SCENE_LEVEL_INTRO||!app->mSeedChooserScreen)
+    {
+        mImpl->chooserModels377.reset();mImpl->chooserKinds377.clear();mImpl->chooserCycle377=0;
+        return;
+    }
+    if(app->GetDialogCount())return;
+    const auto& session=app->mSourceAdventure;
+    if(!session.run.level||!session.run.cycle)return;
+    if(mImpl->chooserLevel377!=session.run.level||mImpl->chooserCycle377!=session.run.cycle||
+        mImpl->chooserDifficulty377!=session.coopDifficulty)
+    {
+        mImpl->chooserLevel377=session.run.level;mImpl->chooserCycle377=session.run.cycle;
+        mImpl->chooserDifficulty377=session.coopDifficulty;mImpl->chooserNext377=0;
+        mImpl->chooserKinds377.clear();mImpl->chooserModels377=std::make_unique<NativeZombieVisuals>();
+        FusionCampaign342Plan plan;std::string error;
+        if(BuildFusionCampaign342Plan(session.run.level,session.run.cycle,plan,&error,session.coopDifficulty))
+            mImpl->chooserKinds377=std::move(plan.possibleKinds);
+        else LawnNet::NetTrace("Fusion chooser377 roster unavailable level=%u error=%s",session.run.level,error.c_str());
+    }
+    if(mImpl->chooserNext377<mImpl->chooserKinds377.size())
+    {
+        const uint16_t kind=mImpl->chooserKinds377[mImpl->chooserNext377++];std::string error;
+        if(!mImpl->chooserModels377->EnsurePreview(app,kind,error))
+            LawnNet::NetTrace("Fusion chooser377 model unavailable kind=%u error=%s",kind,error.c_str());
+    }
+}
+
+void NativeVisuals::DrawChooserPreview(Sexy::Graphics* graphics,Board* board) const
+{
+    if(!graphics||!mImpl||!board||board->mApp!=mImpl->app||!mImpl->chooserModels377||
+        board->mApp->mGameScene!=SCENE_LEVEL_INTRO||!board->mApp->mSeedChooserScreen||mImpl->chooserKinds377.empty())return;
+    const int count=static_cast<int>(mImpl->chooserKinds377.size());
+    const int columns=std::clamp((count+4)/5,1,5),rows=(count+columns-1)/columns;
+    const bool source=SourceFieldSelected377(board);
+    int yardLeft=0,yardWidth=240;
+    if(source)
+    {
+        const auto found=mImpl->fieldFrames377.find(uint8_t(board->mBackground));
+        if(found==mImpl->fieldFrames377.end())return;
+        const float fit=SourceFieldFit377(board,found->second.planeHeight);
+        yardLeft=int(std::ceil(SourceFieldFitX377(kFieldRight,fit)))+12;
+        yardWidth=int(std::floor(SourceFieldFitX377(found->second.right,fit)))-12-yardLeft;
+        if(yardWidth<=columns*8)return;
+    }
+    const int cellWidth=yardWidth/columns,cellHeight=450/rows;
+    const int width=source?(std::min)(110,cellWidth-8):(std::min)(110,cellWidth+12);
+    const int height=source?(std::min)(120,cellHeight-8):(std::min)(120,cellHeight+20);
+    if(width<=0||height<=0)return;
+    const bool roof=board->StageHasRoof();
+    const float seconds=board->mCutScene?board->mCutScene->mCutsceneTime*.01f:0;
+    for(int index=0;index<count;++index)
+    {
+        const int column=index%columns,row=index/columns;
+        const int x=source?yardLeft+column*cellWidth+(cellWidth-width)/2:
+            (roof?STREET_ZOMBIE_ROOF_START_X:STREET_ZOMBIE_START_X)+column*cellWidth;
+        const int y=source?STREET_ZOMBIE_START_Y+row*cellHeight+(cellHeight-height)/2:
+            STREET_ZOMBIE_START_Y+row*cellHeight+(column%2?30:0)-(roof?row*2-column*7+STREET_ZOMBIE_ROOF_OFFSET:0);
+        mImpl->chooserModels377->DrawPreview(graphics,mImpl->chooserKinds377[index],Sexy::Rect(x,y,width,height),seconds);
+    }
+}
+
 bool NativeVisuals::DrawField(Sexy::Graphics* graphics, Board* board, bool useClassicArt)
 {
     if(mImpl&&graphics&&board&&SourceFieldSpec277(board))
     {
         const auto found=mImpl->fieldBiomes.find(uint8_t(board->mBackground));
         if(found==mImpl->fieldBiomes.end()||!found->second->image)return false;
-        // As with Day, the unchanged native image fills only the viewport
-        // outside the genuine art extent; the admitted source plane covers
-        // every one of the ten lawn columns. No native strips are stretched.
-        auto* base=NativeFieldImage277(SourceFieldSpec277(board)->scene);
-        if(base)graphics->DrawImageF(base,-BOARD_OFFSET+WIDESCREEN_OFFSETX,WIDESCREEN_OFFSETY);
         graphics->DrawImageMatrix(found->second->image.get(),found->second->matrix);return true;
     }
     if (!mImpl || !graphics || !board || !board->mApp || board->mBackground != BACKGROUND_1_DAY || !Sexy::IMAGE_BACKGROUND1) return false;
@@ -2636,7 +2868,7 @@ bool NativeVisuals::DrawField(Sexy::Graphics* graphics, Board* board, bool useCl
             const auto path = PackageRoot()/"background1"/"animation.json";
             const Json package = ReadPackage(path);
             FusionAnimation background;
-            LoadAnimation(background, board->mApp, path);
+            LoadAnimation(background, board->mApp, path,{},&package);
             const auto& nodes = package.at("nodes");
             const auto& root = nodes.at(package.at("root").get<int>()).at("position");
             const float rootX = root.at("x").get<float>(), rootY = root.at("y").get<float>();
@@ -2692,15 +2924,16 @@ bool NativeVisuals::DrawField(Sexy::Graphics* graphics, Board* board, bool useCl
             mImpl->fusionFieldMatrix.m00 = kFieldPixelsX/100.0f;
             mImpl->fusionFieldMatrix.m11 = kFieldPixelsY/100.0f;
             mImpl->fusionFieldMatrix.m02 = FieldX(rootX+(left+right)*0.005f);
-            // Align the source grass bottom with the actual lawn. Shifting
-            // the backdrop also aligns its rows, without moving game cells.
+            // Keep the native grid basis, then frame the complete source
+            // composition to the viewport without moving input/game cells.
             mImpl->fusionFieldMatrix.m12 = FieldY(rootY+(top+bottom)*0.005f)+gap;
+            FitSourceFieldMatrix377(board,SourceFieldFit377(board,planeHeight),kFieldBottom,mImpl->fusionFieldMatrix);
             mImpl->fusionField = std::move(image);
-            LawnNet::NetTrace("Fusion native field art cached skin=fusion layers=%zu planeBottom=%.3f lawnBottom=580 backdropShiftY=%.3f cosmeticPhase=0",
-                package.at("sprites").size(), FieldY(planeBottom)+gap, gap);
+            LawnNet::NetTrace("Fusion native field art cached skin=fusion layers=%zu nativeLawnBottom=580 baseShiftY=%.3f uniformFit=%.6f sourceViewportBottom=%d cosmeticPhase=0",
+                package.at("sprites").size(),gap,SourceFieldFit377(board,planeHeight),board->mApp->mHeight-(board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetY:0));
         }
-        graphics->DrawImageF(mImpl->nativeField.get(), -BOARD_OFFSET+WIDESCREEN_OFFSETX, WIDESCREEN_OFFSETY);
-        if (!useClassicArt) graphics->DrawImageMatrix(mImpl->fusionField.get(), mImpl->fusionFieldMatrix);
+        if (useClassicArt) graphics->DrawImageF(mImpl->nativeField.get(), -BOARD_OFFSET+WIDESCREEN_OFFSETX, WIDESCREEN_OFFSETY);
+        else graphics->DrawImageMatrix(mImpl->fusionField.get(), mImpl->fusionFieldMatrix);
         mImpl->fieldError.clear();
         return true;
     }
@@ -2782,13 +3015,28 @@ bool DrawNativeFusionPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sex
     return context && context->visuals && context->visuals->DrawPortrait(graphics, kind, bounds, grayness, preserveTint);
 }
 
+int ProjectNativeFusionFieldCamera377(Board* board,int canonicalX)
+{
+    auto* context=GetNativeContext(board);int minimum=0,maximum=0;
+    if(!context||!context->visuals||!context->visuals->FieldCameraRange377(board,minimum,maximum))return canonicalX;
+    // Preserve native cutscene timing and canonical wire camera bytes. Only
+    // this peer's existing Widget::Move receives the source-safe projection.
+    const float projected=canonicalX>=0?canonicalX*float(maximum)/BOARD_OFFSET:
+        canonicalX*float(-minimum)/(BOARD_IMAGE_WIDTH_OFFSET-BOARD_WIDTH);
+    return std::clamp(int(std::lround(projected)),minimum,maximum);
+}
+
 bool DrawNativeFusionField(Sexy::Graphics* graphics, Board* board, bool useClassicArt)
 {
     // The native opening sod animation owns the one/three-row lawn.
-    if(board&&board->mBackground==BACKGROUND_1_DAY&&board->mApp->IsFirstTimeAdventureMode()&&board->mLevel<=4)return false;
+    if(board&&board->mBackground==BACKGROUND_1_DAY&&!board->mApp->IsFusionSourceAdventure()&&board->mApp->IsFirstTimeAdventureMode()&&board->mLevel<=4)return false;
     NativeContext* context = GetNativeContext(board);
     return context && context->visuals && context->visuals->DrawField(graphics, board, useClassicArt);
 }
+void UpdateNativeFusionChooserPreview377(Board* board)
+{auto* context=GetNativeContext(board);if(context&&context->visuals)context->visuals->UpdateChooserPreview(board);}
+void DrawNativeFusionChooserPreview377(Sexy::Graphics* graphics,Board* board)
+{const auto* context=GetNativeContext(board);if(context&&context->visuals)context->visuals->DrawChooserPreview(graphics,board);}
 void ReconcileNativeFusionField277(Board* board)
 {auto* context=GetNativeContext(board);if(context&&context->visuals)context->visuals->ReconcileField(board);}
 bool QueryNativeFusionField277(const Board* board,NativeFieldView277& out)
@@ -2806,7 +3054,7 @@ bool NativeVisuals::CapturePlant314(Plant* p,FrozenSourcePose314& out,uint16_t& 
  const auto& visual=*found->second;
  if(!visual.independentAnimators314.empty())
  {error="retained independent Animator requires actual clock/state binding: kind="+std::to_string(data->kind)+" path="+visual.independentAnimators314.front();return false;}
- Impl::PlantPose pose;float gx=0,gy=0;if(!mImpl->BuildPlantPose(p,visual,pose)||!p->GetShadowCenter(gx,gy))return false;
+ Impl::PlantPose pose;float gx=0,gy=0;if(!mImpl->BuildPlantPose(p,visual,pose)||!SourcePlantVisualGround377(p,gx,gy))return false;
  FrozenSourcePose314 next;next.baseState=pose.baseState?pose.baseState:"";next.actionState=pose.actionState?pose.actionState:"";
  next.baseSeconds=pose.baseSeconds;next.actionSeconds=pose.actionSeconds;next.speed=data->animationSpeed;
  next.options=OwnCapturedSourceOptions314(pose.options);

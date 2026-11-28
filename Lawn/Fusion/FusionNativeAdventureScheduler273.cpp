@@ -108,6 +108,7 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
         // Birth-only translation of the actual posed source ROOT. A shadow
         // anchor has a nonzero source offset and must not be mistaken for root.
         z->mPosX+=sourceRootX-rootX;z->mX=int(z->mPosX);
+        b->RustleBushForZombie(z);
         health.push_back({source->health,z->mHelmHealth,z->mShieldHealth,false});
     }
     if(!TrySumFusionAdventureBirthHealth273(health,output))return Reject(a,"Source scheduler actual birth health is invalid.");

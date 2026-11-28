@@ -5,6 +5,7 @@
 #include "SexyMatrix.h"
 #include <vector>
 #include "../LawnApp.h"
+#include "../Lawn/Fusion/FusionPerf377.h"
 
 using namespace Sexy;
 
@@ -228,6 +229,12 @@ void SDL3Image::BltMatrix(Image* theImage, float x, float y, const SexyMatrix3& 
 
 void SDL3Image::BltTrianglesTex(Image* theTexture, const TriVertex theVertices[][3], int theNumTriangles, const Rect& theClipRect, const Color& theColor, int theDrawMode, float tx, float ty, bool blend, bool pixelart)
 {
+    // All SDL3 triangle callers while opt-in perf is active; nested prepare/submit.
+    const bool profile377=LawnFusion::Perf377::Enabled()&&Sexy::gSexyAppBase&&
+        GetCurrentThreadId()==Sexy::gSexyAppBase->mPrimaryThreadId;
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::GeometryBackend,profile377);
+    if(profile377)LawnFusion::Perf377::Add(LawnFusion::Perf377::Counter::GeometryTriangles,
+        uint64_t(theNumTriangles>0?theNumTriangles:0));
     auto texture = GetTexture(theTexture);
 
     if (texture == nullptr)
@@ -236,6 +243,8 @@ void SDL3Image::BltTrianglesTex(Image* theTexture, const TriVertex theVertices[]
     SetLinearBlend(texture, blend, pixelart);
 
     std::vector<SDL_Vertex> vertices;
+    {
+    LawnFusion::Perf377::Scope prepare377(LawnFusion::Perf377::Counter::GeometryPrepare,profile377);
     vertices.resize(theNumTriangles * 3);
 
     for (int i = 0; i < theNumTriangles; i++)
@@ -263,12 +272,16 @@ void SDL3Image::BltTrianglesTex(Image* theTexture, const TriVertex theVertices[]
         }
     }
 
+    }
     SDL_Rect clipRect = { theClipRect.mX, theClipRect.mY, theClipRect.mWidth, theClipRect.mHeight };
 
+    {
+    LawnFusion::Perf377::Scope submit377(LawnFusion::Perf377::Counter::GeometrySubmit,profile377);
     SDL_SetTextureBlendMode(texture, GetBlendMode((SDL_BlendModes)theDrawMode));
     SDL_SetRenderClipRect(mRenderer, &clipRect);
     SDL_RenderGeometry(mRenderer, texture, vertices.data(), vertices.size(), nullptr, 0);
     SDL_SetRenderClipRect(mRenderer, nullptr);
+    }
 }
 
 void SDL3Image::BltMirror(Image* theImage, int theX, int theY, const Rect& theSrcRect, const Color& theColor, int theDrawMode, bool blend, bool pixelart)

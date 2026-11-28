@@ -1,3 +1,4 @@
+#include "FusionPerf377.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNative.h"
 #include "FusionNativeJackbox309Bridge.h"
@@ -31,6 +32,7 @@ uint32_t LiveClock(const Reanimation* r,ReanimationHolder* holder)
 }
 bool IsNativeSourceWorld313(const Board* b)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SourceWorld);
     const auto* c=GetNativeContext(b);
     if(!b||!b->mApp||b->mApp->mBoard!=b||!IsNativeFusionBoard(b)||!c||c->adventureTeardown||
        !c->epoch||c->epoch!=b->mApp->mNativeFusionEpoch||int(b->mBackground)<0||int(b->mBackground)>int(BACKGROUND_6_BOSS)||

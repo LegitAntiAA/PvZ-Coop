@@ -1,4 +1,5 @@
 #include "FusionNativeAdventureProgress273.h"
+#include "../ModText.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeAdventureLesson346.h"
 #include "FusionNative.h"
@@ -50,69 +51,69 @@ SexyString Text(FusionAdventureMessage273 message)
 {
     switch(message)
     {
-    case FusionAdventureMessage273::Welcome:return _S("Добро пожаловать в PvZ Fusion!");
-    case FusionAdventureMessage273::NewPlants:return _S("Здесь вас ждут новые растения и способы игры.");
-    case FusionAdventureMessage273::Resources:return _S("Начнём с получения ресурсов!");
-    case FusionAdventureMessage273::PlantSunflower:return _S("Посадите подсолнух.");
-    case FusionAdventureMessage273::FusePeaSunflower:return _S("Подсолнух даёт солнце. Посадите на него горохострел.");
-    case FusionAdventureMessage273::BuildGatling:return _S("Сажайте горох на горох, чтобы получить стрелка Гатлинга.");
-    case FusionAdventureMessage273::Ready:return _S("Теперь высаживайте растения и защищайтесь от зомби!");
-    case FusionAdventureMessage273::GloveUnlocked:return _S("Вы открыли перчатку — важный инструмент.");
-    case FusionAdventureMessage273::GloveMove:return _S("Перчатка перемещает растения и позволяет объединять их.");
-    case FusionAdventureMessage273::MoveTwinFlower:return _S("Переместите двойной подсолнух за орех.");
-    case FusionAdventureMessage273::GloveReady:return _S("Вы освоили перчатку. Готовьте оборону от зомби!");
-    case FusionAdventureMessage273::PresentIntro:return _S("Подарок может дать любое базовое растение.");
-    case FusionAdventureMessage273::UsePresent:return _S("Положите подарок на этого повторителя.");
-    case FusionAdventureMessage273::PresentReady:return _S("Вы освоили подарок. Продолжим!");
-    case FusionAdventureMessage273::CherryPaperWarning:return _S("Вишнёвый газетчик на дорожке 1! Поставьте вишнёвый орех.");
-    case FusionAdventureMessage273::PresentDefenseReady:return _S("Отлично! Высаживайте растения и защищайтесь от зомби!");
-    case FusionAdventureMessage273::EquipmentIntro:return _S("Можно ли надеть зомбиное снаряжение на растение?");
-    case FusionAdventureMessage273::BucketNutWarning:return _S("Убейте орехозомби с ведром на дорожке 1. Без вишни и пожирателя!");
-    case FusionAdventureMessage273::UseBucket:return _S("Подбери выпавшее ведро и надень на горохострел или орех");
-    case FusionAdventureMessage273::IronPlants:return _S("Железные растения — лучшие друзья ранней игры!");
-    case FusionAdventureMessage273::EquipmentReady:return _S("Высаживайте растения и защищайтесь от зомби!");
+    case FusionAdventureMessage273::Welcome:return LawnModText::Text("fusion.tutorial.Welcome");
+    case FusionAdventureMessage273::NewPlants:return LawnModText::Text("fusion.tutorial.NewPlants");
+    case FusionAdventureMessage273::Resources:return LawnModText::Text("fusion.tutorial.Resources");
+    case FusionAdventureMessage273::PlantSunflower:return LawnModText::Text("fusion.tutorial.PlantSunflower");
+    case FusionAdventureMessage273::FusePeaSunflower:return LawnModText::Text("fusion.tutorial.FusePeaSunflower");
+    case FusionAdventureMessage273::BuildGatling:return LawnModText::Text("fusion.tutorial.BuildGatling");
+    case FusionAdventureMessage273::Ready:return LawnModText::Text("fusion.tutorial.Ready");
+    case FusionAdventureMessage273::GloveUnlocked:return LawnModText::Text("fusion.tutorial.GloveUnlocked");
+    case FusionAdventureMessage273::GloveMove:return LawnModText::Text("fusion.tutorial.GloveMove");
+    case FusionAdventureMessage273::MoveTwinFlower:return LawnModText::Text("fusion.tutorial.MoveTwinFlower");
+    case FusionAdventureMessage273::GloveReady:return LawnModText::Text("fusion.tutorial.GloveReady");
+    case FusionAdventureMessage273::PresentIntro:return LawnModText::Text("fusion.tutorial.PresentIntro");
+    case FusionAdventureMessage273::UsePresent:return LawnModText::Text("fusion.tutorial.UsePresent");
+    case FusionAdventureMessage273::PresentReady:return LawnModText::Text("fusion.tutorial.PresentReady");
+    case FusionAdventureMessage273::CherryPaperWarning:return LawnModText::Text("fusion.tutorial.CherryPaperWarning");
+    case FusionAdventureMessage273::PresentDefenseReady:return LawnModText::Text("fusion.tutorial.PresentDefenseReady");
+    case FusionAdventureMessage273::EquipmentIntro:return LawnModText::Text("fusion.tutorial.EquipmentIntro");
+    case FusionAdventureMessage273::BucketNutWarning:return LawnModText::Text("fusion.tutorial.BucketNutWarning");
+    case FusionAdventureMessage273::UseBucket:return LawnModText::Text("fusion.tutorial.UseBucket");
+    case FusionAdventureMessage273::IronPlants:return LawnModText::Text("fusion.tutorial.IronPlants");
+    case FusionAdventureMessage273::EquipmentReady:return LawnModText::Text("fusion.tutorial.EquipmentReady");
     // Existing translated source literal IDs7422/6286/7630 (zero-based).
-    case FusionAdventureMessage273::PuffIntro:return _S("Малый Пыхтун очень важен ночью (туториал)");
-    case FusionAdventureMessage273::PuffStack:return _S("В одну клетку помещаются 3 Малых Пыхтуна");
-    case FusionAdventureMessage273::PuffMix:return _S("Фьюжн внутрь «поселения» пыхтунов даёт сразу тройной фьюжн");
-    case FusionAdventureMessage273::PuffReady:return _S("Высаживайте растения и защищайтесь от зомби!");
+    case FusionAdventureMessage273::PuffIntro:return LawnModText::Text("fusion.tutorial.PuffIntro");
+    case FusionAdventureMessage273::PuffStack:return LawnModText::Text("fusion.tutorial.PuffStack");
+    case FusionAdventureMessage273::PuffMix:return LawnModText::Text("fusion.tutorial.PuffMix");
+    case FusionAdventureMessage273::PuffReady:return LawnModText::Text("fusion.tutorial.PuffReady");
     // Source13/15 literals; preserve existing translations where present.
-    case FusionAdventureMessage273::FertilizeIntro:return _S("Вы открыли удобрение. Оно периодически появляется в левом верхнем углу поля.");
-    case FusionAdventureMessage273::FertilizeGrow:return _S("Удобрение мгновенно выращивает солнечный гриб.");
-    case FusionAdventureMessage273::FertilizeUpgrade:return _S("Хищник может сглотнуть немедленно");
-    case FusionAdventureMessage273::FertilizeLesson:return _S("Удобрение всегда переводит растение на следующую стадию");
-    case FusionAdventureMessage273::UseFertilizeNut:return _S("Попробуйте применить удобрение к этому ореху.");
-    case FusionAdventureMessage273::FertilizeNutReady:return _S("Удобрение работает как фиолетовая карта — улучшает растение");
-    case FusionAdventureMessage273::RepairNutChomper:return _S("Теперь примените удобрение к этому ореху-пожирателю.");
-    case FusionAdventureMessage273::FertilizeRepairReady:return _S("Удобрение полностью восстанавливает здоровье растения.");
-    case FusionAdventureMessage273::FertilizeReady:case FusionAdventureMessage273::IceReady:return _S("Высаживайте растения и защищайтесь от зомби!");
-    case FusionAdventureMessage273::IceIntro:return _S("Познакомимся с новой механикой ледяных растений — шкалой заморозки.");
-    case FusionAdventureMessage273::IceDefense:return _S("Ледяные атаки заполняют шкалу заморозки. Полная шкала замораживает зомби и обнуляется. Замороженный зомби получает вчетверо больше урона от ледяных снарядов.");
-    case FusionAdventureMessage273::IceLessonReady:return _S("Предел заморозки растёт с каждым замораживанием");
-    case FusionAdventureMessage273::KelpBullets:return _S("Водорослевые снаряды особенно сильны на водных дорожках.");
-    case FusionAdventureMessage273::KelpMillion:return _S("Посмотрим, как они справятся с подлодкой с миллионом здоровья.");
-    case FusionAdventureMessage273::KelpPercent:return _S("Попадания по водным зомби наносят дополнительный процентный урон. Более 30 попаданий уничтожают зомби!");
-    case FusionAdventureMessage273::WarmIntro:return _S("Познакомимся с новым состоянием зомби — перегревом.");
-    case FusionAdventureMessage273::WarmBonus:return _S("«Перегретый» зомби получает +50% урона");
-    case FusionAdventureMessage273::WarmChain:return _S("Смерть перегретого зомби: 100 урона соседям + передача перегрева");
-    case FusionAdventureMessage273::LightIntro:return _S("Здесь фонарь полезнее, чем в оригинальной игре.");
-    case FusionAdventureMessage273::LightSystem:return _S("Познакомимся с системой освещения фонаря.");
-    case FusionAdventureMessage273::LightOne:return _S("Фонарь добавляет один уровень света клеткам в области 3×3 вокруг себя.");
-    case FusionAdventureMessage273::LightFusion:return _S("Растения, объединённые с фонарём, становятся сильнее при освещении.");
-    case FusionAdventureMessage273::LightStack:return _S("Чем больше света, тем сильнее растения. Обычно максимальная сила достигается при трёх уровнях света.");
-    case FusionAdventureMessage273::LightReady:return _S("Свет усиливает световые растения. Высаживайте растения и защищайтесь от зомби!");
-    case FusionAdventureMessage273::MagnetIntro:return _S("Познакомимся с магнитной системой.");
-    case FusionAdventureMessage273::MagnetNear:return _S("Магнитные растения на соседних восьми клетках входят в одну систему и соединяются белой линией.");
-    case FusionAdventureMessage273::MagnetUnlimited:return _S("Число растений в магнитной системе не ограничено: достаточно соединения с одним её участником.");
-    case FusionAdventureMessage273::MagnetChain:return _S("Пока магнитная цепь не разорвана, все растения принадлежат одной системе.");
-    case FusionAdventureMessage273::MagnetSeparate:return _S("Несвязанные растения образуют отдельную магнитную систему.");
-    case FusionAdventureMessage273::MagnetConnect:return _S("Соедините две системы, посадив магнитные растения между ними.");
-    case FusionAdventureMessage273::MagnetReady:return _S("Некоторые растения усиливаются магнитной системой. Высаживайте растения и защищайтесь от зомби!");
-    case FusionAdventureMessage273::MoneyIntro:return _S("Познакомимся с денежной системой бархатцев.");
-    case FusionAdventureMessage273::MoneyEnable:return _S("Посадка бархатцев включает кошелёк в левом нижнем углу.");
-    case FusionAdventureMessage273::MoneyUpgrade:return _S("Деньгами можно улучшать серебряные растения. Выберите кофейное зерно внизу слева и примените к серебряному капустомёту.");
-    case FusionAdventureMessage273::MoneyAbility:return _S("Улучшение запускает особую атаку. Золотые растения могут повторять её за деньги. Каждая трата также даёт солнце!");
-    case FusionAdventureMessage273::MoneyLink:return _S("Особая атака растения в золотом горшке может запустить атаки других золотых горшков. Попробуйте золотой кукурузомёт.");
+    case FusionAdventureMessage273::FertilizeIntro:return LawnModText::Text("fusion.tutorial.FertilizeIntro");
+    case FusionAdventureMessage273::FertilizeGrow:return LawnModText::Text("fusion.tutorial.FertilizeGrow");
+    case FusionAdventureMessage273::FertilizeUpgrade:return LawnModText::Text("fusion.tutorial.FertilizeUpgrade");
+    case FusionAdventureMessage273::FertilizeLesson:return LawnModText::Text("fusion.tutorial.FertilizeLesson");
+    case FusionAdventureMessage273::UseFertilizeNut:return LawnModText::Text("fusion.tutorial.UseFertilizeNut");
+    case FusionAdventureMessage273::FertilizeNutReady:return LawnModText::Text("fusion.tutorial.FertilizeNutReady");
+    case FusionAdventureMessage273::RepairNutChomper:return LawnModText::Text("fusion.tutorial.RepairNutChomper");
+    case FusionAdventureMessage273::FertilizeRepairReady:return LawnModText::Text("fusion.tutorial.FertilizeRepairReady");
+    case FusionAdventureMessage273::FertilizeReady:case FusionAdventureMessage273::IceReady:return LawnModText::Text("fusion.tutorial.IceReady");
+    case FusionAdventureMessage273::IceIntro:return LawnModText::Text("fusion.tutorial.IceIntro");
+    case FusionAdventureMessage273::IceDefense:return LawnModText::Text("fusion.tutorial.IceDefense");
+    case FusionAdventureMessage273::IceLessonReady:return LawnModText::Text("fusion.tutorial.IceLessonReady");
+    case FusionAdventureMessage273::KelpBullets:return LawnModText::Text("fusion.tutorial.KelpBullets");
+    case FusionAdventureMessage273::KelpMillion:return LawnModText::Text("fusion.tutorial.KelpMillion");
+    case FusionAdventureMessage273::KelpPercent:return LawnModText::Text("fusion.tutorial.KelpPercent");
+    case FusionAdventureMessage273::WarmIntro:return LawnModText::Text("fusion.tutorial.WarmIntro");
+    case FusionAdventureMessage273::WarmBonus:return LawnModText::Text("fusion.tutorial.WarmBonus");
+    case FusionAdventureMessage273::WarmChain:return LawnModText::Text("fusion.tutorial.WarmChain");
+    case FusionAdventureMessage273::LightIntro:return LawnModText::Text("fusion.tutorial.LightIntro");
+    case FusionAdventureMessage273::LightSystem:return LawnModText::Text("fusion.tutorial.LightSystem");
+    case FusionAdventureMessage273::LightOne:return LawnModText::Text("fusion.tutorial.LightOne");
+    case FusionAdventureMessage273::LightFusion:return LawnModText::Text("fusion.tutorial.LightFusion");
+    case FusionAdventureMessage273::LightStack:return LawnModText::Text("fusion.tutorial.LightStack");
+    case FusionAdventureMessage273::LightReady:return LawnModText::Text("fusion.tutorial.LightReady");
+    case FusionAdventureMessage273::MagnetIntro:return LawnModText::Text("fusion.tutorial.MagnetIntro");
+    case FusionAdventureMessage273::MagnetNear:return LawnModText::Text("fusion.tutorial.MagnetNear");
+    case FusionAdventureMessage273::MagnetUnlimited:return LawnModText::Text("fusion.tutorial.MagnetUnlimited");
+    case FusionAdventureMessage273::MagnetChain:return LawnModText::Text("fusion.tutorial.MagnetChain");
+    case FusionAdventureMessage273::MagnetSeparate:return LawnModText::Text("fusion.tutorial.MagnetSeparate");
+    case FusionAdventureMessage273::MagnetConnect:return LawnModText::Text("fusion.tutorial.MagnetConnect");
+    case FusionAdventureMessage273::MagnetReady:return LawnModText::Text("fusion.tutorial.MagnetReady");
+    case FusionAdventureMessage273::MoneyIntro:return LawnModText::Text("fusion.tutorial.MoneyIntro");
+    case FusionAdventureMessage273::MoneyEnable:return LawnModText::Text("fusion.tutorial.MoneyEnable");
+    case FusionAdventureMessage273::MoneyUpgrade:return LawnModText::Text("fusion.tutorial.MoneyUpgrade");
+    case FusionAdventureMessage273::MoneyAbility:return LawnModText::Text("fusion.tutorial.MoneyAbility");
+    case FusionAdventureMessage273::MoneyLink:return LawnModText::Text("fusion.tutorial.MoneyLink");
     default:return _S("");
     }
 }

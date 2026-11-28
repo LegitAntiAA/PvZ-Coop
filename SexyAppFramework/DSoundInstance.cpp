@@ -1,5 +1,7 @@
 #include "DSoundInstance.h"
 #include "DSoundManager.h"
+#include "SexyAppBase.h"
+#include "../Lawn/Fusion/FusionPerf377.h"
 
 using namespace Sexy;
 
@@ -94,6 +96,7 @@ void DSoundInstance::SetBasePan(int theBasePan)
 
 bool DSoundInstance::Play(bool looping, bool autoRelease)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::AudioPlay, LawnFusion::Perf377::Enabled() && Sexy::gSexyAppBase && GetCurrentThreadId()==Sexy::gSexyAppBase->mPrimaryThreadId);
 	Stop();
 
 	mHasPlayed = true;	

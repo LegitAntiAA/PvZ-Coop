@@ -1,6 +1,8 @@
 #include "../../LawnApp.h"
+#include "../ModText.h"
 #include "FusionNative.h"
 #include "FusionNativeVisual.h"
+#include "FusionPerf377.h"
 #include "FusionWire.h"
 #include "FusionNativeGloveUI.h"
 #include "FusionNativeMoneyAction.h"
@@ -28,7 +30,7 @@ void UpdateNativeFieldButton(Board* board)
         context->fieldButton = std::make_unique<GameButton>(-1);
         context->fieldButton->mParentWidget = board;
         context->fieldButton->mDrawStoneButton = true;
-        context->fieldButton->SetLabel(_S("FIELD"));
+        context->fieldButton->SetLabel(LawnModText::Text("fusion.field"));
     }
     auto* button = context->fieldButton.get();
     auto* menu = board->mMenuButton;
@@ -77,11 +79,11 @@ bool HandleNativeFieldPointer(Board* board, bool down, int button, int x, int y)
     if (!LawnNet::NetSaveConfig(config))
     {
         config.mFusionClassicField = !config.mFusionClassicField;
-        field->SetLabel(_S("RETRY"));
+        field->SetLabel(LawnModText::Text("fusion.retry"));
         LawnNet::NetTrace("Fusion field preference save failed");
         return true;
     }
-    field->SetLabel(_S("FIELD"));
+    field->SetLabel(LawnModText::Text("fusion.field"));
     LawnNet::NetTrace("Fusion field preference saved skin=%s localOnly=1 columns=%d pitch=%d",
         config.mFusionClassicField ? "native" : "fusion", board->GetColumnCount(), board->GetCellPitchX());
     board->MarkDirty();
@@ -133,10 +135,93 @@ bool LawnApp::NativeFusionPointerDown(int button, int x, int y)
 void LawnApp::NativeFusionTickNetwork()
 {
     if (!LawnFusion::IsNativeFusionBoard(mBoard)) return;
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NativeNetworkTick);
     LawnFusion::UpdateNativeFieldButton(mBoard);
     LawnFusion::SyncNativeGloveCursors(mBoard);
     LawnFusion::SyncNativeTools268Cursors(mBoard);
     LawnFusion::UpdateNativeVisualPrewarm(mBoard);
+    if(LawnFusion::Perf377::Enabled())
+    {
+        static DWORD reportedAt377=0;
+        const DWORD now377=GetTickCount();
+        if(!reportedAt377||now377-reportedAt377>=1000)
+        {
+            const DWORD window377=reportedAt377?now377-reportedAt377:0;
+            reportedAt377=now377;
+            using LawnFusion::Perf377::Counter;
+            const auto stats377=LawnFusion::Perf377::Drain();
+            const auto calls377=[&](Counter c){return static_cast<unsigned long long>(stats377[size_t(c)].calls);};
+            const auto ms377=[&](Counter c){return stats377[size_t(c)].nanoseconds/1000000.0;};
+            const auto* context377=LawnFusion::GetNativeContext(mBoard);
+            LawnNet::NetTrace("FUSION_PERF377 role=%s epoch=%u tick=%d draws=%d npcs=%u projectiles=%u windowMs=%lu "
+                "load=%llu/%.3fms portrait=%llu/%.3fms ensure=%llu cold=%llu/%.3fms "
+                "release=%llu/%.3fms evicted=%llu sample=%llu/%.3fms world=%llu/%.3fms "
+                "node=%llu/%.3fms box=%llu/%.3fms activity=%llu/%.3fms draw=%llu/%.3fms bundle=%llu/%.3fms "
+                "modelEnsure=%llu/%.3fms plantCold=%llu/%.3fms projectileCold=%llu/%.3fms "
+                "boardUpdate=%llu/%.3fms "
+                "boardDraw=%llu/%.3fms "
+                "gameObjects=%llu/%.3fms "
+                "zombieUpdate=%llu/%.3fms "
+                "zombieDraw=%llu/%.3fms "
+                "sourceWorld=%llu/%.3fms "
+                "nativeNetTick=%llu/%.3fms "
+                "snapshot=%llu/%.3fms "
+                "snapshotCapture=%llu/%.3fms "
+                "snapshotValidate=%llu/%.3fms "
+                "netUpdate=%llu/%.3fms "
+                "netPump=%llu/%.3fms "
+                "clientMessage=%llu/%.3fms "
+                "snapshotRx=%llu/%.3fms "
+                "snapshotApply=%llu/%.3fms "
+                "snapshotDecode=%llu/%.3fms "
+                "netDrain=%llu/%.3fms "
+                "eventApply=%llu/%.3fms "
+                "audioFoley=%llu/%.3fms "
+                "audioLoad=%llu/%.3fms "
+                "audioInstance=%llu/%.3fms "
+                "audioPlay=%llu/%.3fms "
+                "geometryBackend=%llu/%.3fms geometryPrepare=%llu/%.3fms geometrySubmit=%llu/%.3fms "
+                "geometryTriangles=%llu meshScratchGrowths=%llu",
+                NetIsClient()?"client":"host",context377?context377->epoch:0,mBoard->mMainCounter,mDrawCount,
+                mBoard->mZombies.mSize,mBoard->mProjectiles.mSize,static_cast<unsigned long>(window377),
+                calls377(Counter::VisualLoad),ms377(Counter::VisualLoad),calls377(Counter::PortraitBake),ms377(Counter::PortraitBake),
+                calls377(Counter::ZombieEnsure),calls377(Counter::ZombieColdLoad),ms377(Counter::ZombieColdLoad),
+                calls377(Counter::ZombieRelease),ms377(Counter::ZombieRelease),calls377(Counter::ZombieEviction),
+                calls377(Counter::PoseSample),ms377(Counter::PoseSample),calls377(Counter::PoseWorld),ms377(Counter::PoseWorld),
+                calls377(Counter::NodeQuery),ms377(Counter::NodeQuery),calls377(Counter::BoxQuery),ms377(Counter::BoxQuery),
+                calls377(Counter::ActivityQuery),ms377(Counter::ActivityQuery),calls377(Counter::DrawQuery),ms377(Counter::DrawQuery),
+                calls377(Counter::BundleQuery),ms377(Counter::BundleQuery),
+                calls377(Counter::ModelEnsure),ms377(Counter::ModelEnsure),
+                calls377(Counter::PlantColdLoad),ms377(Counter::PlantColdLoad),
+                calls377(Counter::ProjectileColdLoad),ms377(Counter::ProjectileColdLoad),
+                calls377(Counter::BoardUpdate),ms377(Counter::BoardUpdate),
+                calls377(Counter::BoardDraw),ms377(Counter::BoardDraw),
+                calls377(Counter::GameObjects),ms377(Counter::GameObjects),
+                calls377(Counter::ZombieUpdate),ms377(Counter::ZombieUpdate),
+                calls377(Counter::ZombieDraw),ms377(Counter::ZombieDraw),
+                calls377(Counter::SourceWorld),ms377(Counter::SourceWorld),
+                calls377(Counter::NativeNetworkTick),ms377(Counter::NativeNetworkTick),
+                calls377(Counter::SnapshotAssembly),ms377(Counter::SnapshotAssembly),
+                calls377(Counter::SnapshotCapture),ms377(Counter::SnapshotCapture),
+                calls377(Counter::SnapshotValidate),ms377(Counter::SnapshotValidate),
+                calls377(Counter::NetManagerUpdate),ms377(Counter::NetManagerUpdate),
+                calls377(Counter::NetPump),ms377(Counter::NetPump),
+                calls377(Counter::ClientMessage),ms377(Counter::ClientMessage),
+                calls377(Counter::SnapshotRx),ms377(Counter::SnapshotRx),
+                calls377(Counter::SnapshotApply),ms377(Counter::SnapshotApply),
+                calls377(Counter::SnapshotDecode),ms377(Counter::SnapshotDecode),
+                calls377(Counter::NetDrain),ms377(Counter::NetDrain),
+                calls377(Counter::EventApply),ms377(Counter::EventApply),
+                calls377(Counter::AudioFoley),ms377(Counter::AudioFoley),
+                calls377(Counter::AudioLoad),ms377(Counter::AudioLoad),
+                calls377(Counter::AudioInstance),ms377(Counter::AudioInstance),
+                calls377(Counter::AudioPlay),ms377(Counter::AudioPlay),
+                calls377(Counter::GeometryBackend),ms377(Counter::GeometryBackend),
+                calls377(Counter::GeometryPrepare),ms377(Counter::GeometryPrepare),
+                calls377(Counter::GeometrySubmit),ms377(Counter::GeometrySubmit),
+                calls377(Counter::GeometryTriangles),calls377(Counter::MeshScratchGrowth));
+        }
+    }
     if (NetIsClient()) return;
     Board* identity = mBoard;
     if (mNetManager && mNetManager->IsHosting())
@@ -154,6 +239,14 @@ void LawnApp::NativeFusionTickNetwork()
             const bool accepted = mNetManager->CanApplyFusionCommand(slot) &&
                 command.inputEpoch == mNetManager->GetInputEpoch() &&
                 LawnFusion::HandleNativeFusionCommand(mBoard, slot, command);
+            if(!accepted&&command.action==LawnFusion::FusionCommandKind::Choose&&CoopSmokeActive())
+            {
+                const auto* current=LawnFusion::GetNativeContext(mBoard);
+                LawnNet::NetTrace("FUSION_CHOOSE_REJECT377 stage=dispatch slot=%u sequence=%u kind=%u extra=%d bankEpoch=%u expectedBankEpoch=%u inputEpoch=%u expectedInputEpoch=%u canApply=%d phase=%u",
+                    slot,command.sequence,unsigned(command.kind),command.isExtra?1:0,command.epoch,current?current->epoch:0,
+                    command.inputEpoch,mNetManager->GetInputEpoch(),mNetManager->CanApplyFusionCommand(slot)?1:0,
+                    current?unsigned(current->selection.State().phase):255U);
+            }
             if (command.action == LawnFusion::FusionCommandKind::Plant) mBoard->ClearCursor();
             mBoard->mCursorObject = previousCursor;
             mNetManager->SetActingPlayerSlot(previousSlot);

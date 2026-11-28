@@ -15,15 +15,15 @@
 #include "../../SexyAppFramework/WidgetManager.h"
 #include "../../Sexy.TodLib/Reanimator.h"
 #include "../../SexyAppFramework/Font.h"
-#include "../../SexyAppFramework/MemoryImage.h"
 #include "../../SexyAppFramework/SDL3Font.h"
 #include "../Fusion/FusionCatalog.h"
 #include "../Fusion/FusionPortraitCache.h"
 #include "../Fusion/FusionAlmanacText.h"
-#include "../Fusion/FusionAnimation.h"
+#include "../ModText.h"
 #include "../Net/NetCommon.h"
 #include <algorithm>
-#include <array>
+#include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <stdexcept>
 #include <string>
@@ -33,21 +33,6 @@ namespace
 {
 constexpr size_t kFusionPlantsPerPage = 40;
 constexpr size_t kFusionZombiesPerPage = 25;
-
-// These source water zombies have no Almanac card. Reuse their own existing
-// native model at idle time zero, without an actor or an animation clock.
-// Bounds are the model's source visualBounds, in source units.
-struct FusionAlmanacModelPortrait
-{
-	uint16_t id;
-	const char* package;
-	float minX, minY, maxX, maxY;
-};
-constexpr FusionAlmanacModelPortrait kFusionModelPortraits[] = {
-	{11, "zombie-batch-11/animation.json", -.463904938f, 1.233800001f, 1.096304938f, 3.196858671f},
-	{12, "zombie-batch-12/animation.json", -.463904938f, 1.233800001f, 1.096304938f, 3.527678888f},
-	{13, "zombie-batch-13/animation.json", -.463904938f, 1.233800001f, 1.096304938f, 3.397380063f},
-};
 
 std::filesystem::path FusionAlmanacRoot()
 {
@@ -102,13 +87,13 @@ struct AlmanacDialog::FusionState
 	uint16_t selectedPlant = 0, selectedZombie = 0;
 	size_t plantPage = 0, zombiePage = 0;
 	std::unique_ptr<GameButton> previous, next;
-	LawnFusion::FusionPortraitCache portraits;
+	LawnFusion::FusionPortraitCache* portraits = nullptr;
 	LawnFusion::FusionAlmanacTextProvider translations;
-	std::array<std::unique_ptr<Sexy::MemoryImage>, std::size(kFusionModelPortraits)> modelPortraits;
-	std::array<bool, 3> failedModelPortraits{};
 	std::unique_ptr<Sexy::SDL3Font> bodyFont, nameFont;
-	SexyString name, body;
+	bool sourceFontAttempted = false;
+	SexyString name, body, languageNotice;
 	bool hasRussianText = false;
+	bool hasTranslatedText = false;
 	bool hasRenderedEntry = false, renderedPortrait = false, renderedModelPortrait = false;
 	int nameFontHeight = 0, nameHeight = 0, nameBoxHeight = 0;
 };
@@ -118,6 +103,19 @@ bool gZombieDefeated[NUM_ZOMBIE_TYPES] = { false };
 //0x401010
 AlmanacDialog::AlmanacDialog(LawnApp* theApp) : LawnDialog(theApp, DIALOG_ALMANAC, true, _S("Almanac"), _S(""), _S(""), BUTTONS_NONE)
 {
+	const char* profileFlag377=std::getenv("PVZ_COOP_SMOKE_PRESENTATION377");
+	const bool profile377=profileFlag377&&std::strcmp(profileFlag377,"1")==0;
+	LARGE_INTEGER frequency377{},started377{},phase377{};
+	if(profile377){QueryPerformanceFrequency(&frequency377);QueryPerformanceCounter(&started377);phase377=started377;}
+	const auto profilePhase377=[&](const char* phase)
+	{
+		if(!profile377||frequency377.QuadPart<=0)return;
+		LARGE_INTEGER now{};QueryPerformanceCounter(&now);
+		LawnNet::NetTrace("FUSION_ALMANAC377_CONSTRUCT phase=%s ms=%.3f totalMs=%.3f qpc=1 scope=constructorBody afterBase=1",
+			phase,1000.0*double(now.QuadPart-phase377.QuadPart)/frequency377.QuadPart,
+			1000.0*double(now.QuadPart-started377.QuadPart)/frequency377.QuadPart);
+		QueryPerformanceCounter(&phase377); // Exclude this diagnostic write from the next phase.
+	};
 	mApp = (LawnApp*)gSexyAppBase;
 	mOpenPage = ALMANAC_PAGE_INDEX;
 	mSelectedSeed = SEED_PEASHOOTER;
@@ -127,8 +125,9 @@ AlmanacDialog::AlmanacDialog(LawnApp* theApp) : LawnDialog(theApp, DIALOG_ALMANA
 	mDrawStandardBack = false;
 	mScrollAmount = 0;
 	TodLoadResources("DelayLoad_Almanac");
+	profilePhase377("DelayLoadAlmanac");
 	for (int i = 0; i < LENGTH(mZombiePerfTest); i++) mZombiePerfTest[i] = nullptr;
-	LawnDialog::Resize(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
+	LawnApp::CenterDialog(this, BOARD_WIDTH, BOARD_HEIGHT);
 
 	mCloseButton = new GameButton(AlmanacDialog::ALMANAC_BUTTON_CLOSE);
 	mCloseButton->SetLabel(_S("[CLOSE_BUTTON]"));
@@ -182,6 +181,9 @@ AlmanacDialog::AlmanacDialog(LawnApp* theApp) : LawnDialog(theApp, DIALOG_ALMANA
 	if (mApp->GetContentMode() == LawnFusion::ContentMode::Fusion)
 	{
 		mFusion = std::make_unique<FusionState>();
+		if (!mApp->mFusionAlmanacPortraits)
+			mApp->mFusionAlmanacPortraits = std::make_unique<LawnFusion::FusionPortraitCache>();
+		mFusion->portraits = mApp->mFusionAlmanacPortraits.get();
 		mFusion->previous = std::make_unique<GameButton>(4);
 		mFusion->next = std::make_unique<GameButton>(5);
 		for (auto* button : {mFusion->previous.get(), mFusion->next.get()})
@@ -193,21 +195,24 @@ AlmanacDialog::AlmanacDialog(LawnApp* theApp) : LawnDialog(theApp, DIALOG_ALMANA
 		mFusion->next->Resize(292, 505, 117, 46);
 		mFusion->previous->SetLabel(_S("<"));
 		mFusion->next->SetLabel(_S(">"));
+		profilePhase377("nativeSetup");
 		try
 		{
 			const auto root = FusionAlmanacRoot();
 			std::string error;
-			if (!mFusion->portraits.Load(mApp, (root/"portraits"/"manifest.json").string(), error))
+			if (!mFusion->portraits->Load(mApp, (root/"portraits"/"manifest.json").string(), error))
 				LawnNet::NetTrace("Fusion almanac portraits unavailable: %s", error.c_str());
-			if (!mFusion->translations.Load((root.parent_path()/"catalog").string(), error))
-				LawnNet::NetTrace("Fusion almanac RU batches rejected: %s", error.c_str());
-			const auto font = (root/"fonts"/"source_cjk.ttf").string();
-			mFusion->bodyFont = std::make_unique<Sexy::SDL3Font>(mApp, font, 14);
-			mFusion->nameFont = std::make_unique<Sexy::SDL3Font>(mApp, font, 16);
-			mFusion->bodyFont->SetActive(true);
-			mFusion->nameFont->SetActive(true);
-			if (!mFusion->bodyFont->mFont || !mFusion->nameFont->mFont)
-				throw std::runtime_error("cannot load Fusion almanac source font");
+			mFusion->portraits->SetDeferredLoading(true);
+			mFusion->portraits->ClearPending();
+			profilePhase377("portraitManifest");
+			if (!mFusion->translations.LoadLocalized((root.parent_path()/"catalog").string(),
+				LawnModText::Locale(), LawnModText::EnglishAlmanacPath().string(), error))
+			{
+				LawnNet::NetTrace("Fusion almanac translations rejected: %s", error.c_str());
+				if (LawnModText::Locale() == "en")
+					mFusion->languageNotice = LawnModText::Text("almanac.language_fallback");
+			}
+			profilePhase377("translations");
 		}
 		catch (const std::exception& exception)
 		{
@@ -218,8 +223,10 @@ AlmanacDialog::AlmanacDialog(LawnApp* theApp) : LawnDialog(theApp, DIALOG_ALMANA
 	}
 
 	SetPage(ALMANAC_PAGE_INDEX);
+	profilePhase377("SetPageIndex");
 	if (!mApp->mBoard || !mApp->mBoard->mPaused)
 		mApp->mMusic->MakeSureMusicIsPlaying(MUSIC_TUNE_CHOOSE_YOUR_SEEDS);
+	profilePhase377("music");
 }
 
 //0x401880 & 0x4018A0
@@ -350,6 +357,7 @@ void AlmanacDialog::SetPage(AlmanacPage thePage)
 
 	if (mOpenPage == AlmanacPage::ALMANAC_PAGE_INDEX)
 	{
+		if (mFusion) mFusion->portraits->ClearPending();
 		mPlant = new Plant();
 		mPlant->mBoard = nullptr;
 		mPlant->mIsOnBoard = false;
@@ -417,6 +425,7 @@ void AlmanacDialog::Update()
 	mZombieButton->Update();
 	if (mFusion)
 	{
+		mFusion->portraits->ProcessPending();
 		UpdateFusionPageButtons();
 		mFusion->previous->Update();
 		mFusion->next->Update();
@@ -442,7 +451,9 @@ void AlmanacDialog::Update()
 		int aMouseX = mApp->mWidgetManager->mLastMouseX;
 		int aMouseY = mApp->mWidgetManager->mLastMouseY;
 		const Point origin = GetAbsPos();
-		const bool fusionHit = mFusion && (FusionHitTest(aMouseX-origin.mX, aMouseY-origin.mY) >= 0 ||
+		aMouseX -= origin.mX;
+		aMouseY -= origin.mY;
+		const bool fusionHit = mFusion && (FusionHitTest(aMouseX, aMouseY) >= 0 ||
 			mFusion->previous->IsMouseOver() || mFusion->next->IsMouseOver());
 		if (fusionHit || SeedHitTest(aMouseX, aMouseY) != SeedType::SEED_NONE || ZombieHitTest(aMouseX, aMouseY) != ZombieType::ZOMBIE_INVALID ||
 			mCloseButton->IsMouseOver() || mIndexButton->IsMouseOver() || mPlantButton->IsMouseOver() || mZombieButton->IsMouseOver() || mScrollbar->isThumbOver())
@@ -507,7 +518,8 @@ void AlmanacDialog::DrawPlants(Graphics* g)
 	g->DrawImage(Sexy::IMAGE_ALMANAC_PLANTBACK, 0, 0);
 	TodDrawString(g, _S("[SUBURBAN_ALMANAC_PLANTS]"), BOARD_WIDTH / 2, 48, Sexy::FONT_HOUSEOFTERROR20, Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
 
-	SeedType aSeedMouseOn = SeedHitTest(mApp->mWidgetManager->mLastMouseX, mApp->mWidgetManager->mLastMouseY);
+	const Point origin = GetAbsPos();
+	SeedType aSeedMouseOn = SeedHitTest(mApp->mWidgetManager->mLastMouseX-origin.mX, mApp->mWidgetManager->mLastMouseY-origin.mY);
 	for (SeedType aSeedType = SeedType::SEED_PEASHOOTER; aSeedType < NUM_ALMANAC_SEEDS; aSeedType = (SeedType)(aSeedType + 1))
 	{
 		int aPosX, aPosY;
@@ -590,7 +602,8 @@ void AlmanacDialog::DrawZombies(Graphics* g)
 	g->DrawImage(Sexy::IMAGE_ALMANAC_ZOMBIEBACK, 0, 0);
 	TodDrawString(g, _S("[SUBURBAN_ALMANAC_ZOMBIES]"), BOARD_WIDTH / 2, 54, Sexy::FONT_DWARVENTODCRAFT24, Color(0, 196, 0), DS_ALIGN_CENTER);
 
-	ZombieType aZombieMouseOn = ZombieHitTest(mApp->mWidgetManager->mLastMouseX, mApp->mWidgetManager->mLastMouseY);
+	const Point origin = GetAbsPos();
+	ZombieType aZombieMouseOn = ZombieHitTest(mApp->mWidgetManager->mLastMouseX-origin.mX, mApp->mWidgetManager->mLastMouseY-origin.mY);
 	for (int i = 0; i < NUM_ALMANAC_ZOMBIES; i++)
 	{
 		ZombieType aZombieType = GetZombieType(i);
@@ -1116,12 +1129,13 @@ bool AlmanacDialog::GetFusionNameLayout(int& fontHeight, int& requiredHeight, in
 	return true;
 }
 
-bool AlmanacDialog::GetFusionRenderedEntryStatus(bool& russian, bool& portrait, bool& modelPortrait) const
+bool AlmanacDialog::GetFusionRenderedEntryStatus(bool& russian, bool& portrait, bool& modelPortrait, bool* translated) const
 {
 	if (!mFusion || !mFusion->hasRenderedEntry || mOpenPage == ALMANAC_PAGE_INDEX) return false;
 	russian = mFusion->hasRussianText;
 	portrait = mFusion->renderedPortrait;
 	modelPortrait = mFusion->renderedModelPortrait;
+	if (translated) *translated = mFusion->hasTranslatedText;
 	return true;
 }
 
@@ -1142,13 +1156,37 @@ void AlmanacDialog::SetupFusionEntry()
 	mFusion->body.clear();
 	mFusion->nameFontHeight = mFusion->nameHeight = mFusion->nameBoxHeight = 0;
 	if (!source) return;
-	const auto* russian = mFusion->translations.FindRussian(group, id);
-	mFusion->hasRussianText = russian != nullptr;
-	mFusion->name = StringToSexyString(russian ? russian->nameUtf8 : source->nameUtf8);
-	std::string body = FusionAlmanacRichText(russian ? russian->infoUtf8 : source->infoUtf8);
-	const std::string lore = russian ? russian->loreUtf8 : source->loreUtf8;
+	bool english = false;
+	const auto* translated = mFusion->translations.Find(group, id, &english);
+	mFusion->hasTranslatedText = translated != nullptr;
+	mFusion->hasRussianText = translated && !english;
+	mFusion->portraits->ClearPending();
+	mFusion->portraits->Request(group, id, true);
+	if (!translated && !mFusion->sourceFontAttempted)
+	{
+		mFusion->sourceFontAttempted = true;
+		try
+		{
+			const auto font = (FusionAlmanacRoot()/"fonts"/"source_cjk.ttf").string();
+			mFusion->bodyFont = std::make_unique<Sexy::SDL3Font>(mApp, font, 14);
+			mFusion->nameFont = std::make_unique<Sexy::SDL3Font>(mApp, font, 16);
+			mFusion->bodyFont->SetActive(true);
+			mFusion->nameFont->SetActive(true);
+			if (!mFusion->bodyFont->mFont || !mFusion->nameFont->mFont)
+				throw std::runtime_error("cannot load Fusion almanac source font");
+		}
+		catch (const std::exception& exception)
+		{
+			LawnNet::NetTrace("Fusion almanac source font unavailable: %s", exception.what());
+			mFusion->bodyFont.reset();
+			mFusion->nameFont.reset();
+		}
+	}
+	mFusion->name = StringToSexyString(translated ? translated->nameUtf8 : source->nameUtf8);
+	std::string body = FusionAlmanacRichText(translated ? translated->infoUtf8 : source->infoUtf8);
+	const std::string lore = translated ? translated->loreUtf8 : source->loreUtf8;
 	if (!lore.empty()) body += "\n\n"+FusionAlmanacRichText(lore);
-	const std::string cost = russian ? russian->costUtf8 : source->costUtf8;
+	const std::string cost = translated ? translated->costUtf8 : source->costUtf8;
 	if (!cost.empty()) body += "\n\n"+FusionAlmanacRichText(cost);
 	mFusion->body = StringToSexyString(body);
 	if (plants && cost.empty())
@@ -1209,56 +1247,10 @@ void AlmanacDialog::ChangeFusionPage(int direction)
 
 bool AlmanacDialog::DrawFusionPortrait(Graphics* g, bool plants, uint16_t id, const Rect& bounds, bool* modelPortrait)
 {
-	if (modelPortrait) *modelPortrait = false;
 	const auto group = plants ? LawnFusion::FusionPortraitGroup::Plants : LawnFusion::FusionPortraitGroup::Zombies;
-	if (mFusion->portraits.Draw(g, group, id, bounds)) return true;
-	if (plants) return false;
-	for (size_t index = 0; index < std::size(kFusionModelPortraits); ++index)
-	{
-		const auto& portrait = kFusionModelPortraits[index];
-		if (portrait.id != id || mFusion->failedModelPortraits[index]) continue;
-		constexpr int size = 160;
-		auto& image = mFusion->modelPortraits[index];
-		if (!image)
-		{
-			std::string error;
-			LawnFusion::FusionAnimation model;
-			const auto path = FusionAlmanacRoot().parent_path()/"pilot"/portrait.package;
-			if (!model.Load(mApp, path.string(), error) || model.GetStateDurationSeconds("idle", 1.0f) <= 0)
-			{
-				LawnNet::NetTrace("Fusion almanac existing model portrait unavailable kind=%u: %s", id, error.c_str());
-				mFusion->failedModelPortraits[index] = true;
-				return false;
-			}
-			auto candidate = std::make_unique<Sexy::MemoryImage>(mApp);
-			candidate->Create(size, size);
-			candidate->Clear();
-			Sexy::Graphics preview(candidate.get());
-			preview.SetLinearBlend(true);
-			const float fit = (std::min)((size-4)/(portrait.maxX-portrait.minX),
-				(size-4)/(portrait.maxY-portrait.minY));
-			const float x = size*.5f-fit*(portrait.minX+portrait.maxX)*.5f;
-			const float y = size*.5f+fit*(portrait.minY+portrait.maxY)*.5f;
-			model.DrawPose(&preview, x, y, fit/100.0f, "idle", 0.0f);
-			const auto* pixels = candidate->GetBits();
-			if (std::none_of(pixels, pixels+size*size, [](auto pixel){ return (pixel>>24)!=0; }))
-			{
-				LawnNet::NetTrace("Fusion almanac existing model portrait is blank kind=%u", id);
-				mFusion->failedModelPortraits[index] = true;
-				return false;
-			}
-			image = std::move(candidate);
-		}
-		const int side = (std::min)(bounds.mWidth, bounds.mHeight);
-		const Rect fitted(bounds.mX+(bounds.mWidth-side)/2, bounds.mY+(bounds.mHeight-side)/2, side, side);
-		g->PushState();
-		g->ClipRect(bounds);
-		g->DrawImage(image.get(), fitted, Rect(0, 0, size, size));
-		g->PopState();
-		if (modelPortrait) *modelPortrait = true;
-		return true;
-	}
-	return false;
+	const bool drawn = mFusion->portraits->Draw(g, group, id, bounds);
+	if (modelPortrait) *modelPortrait = drawn && mFusion->portraits->IsModelPortrait(group, id);
+	return drawn;
 }
 
 void AlmanacDialog::DrawFusionPage(Graphics* g, bool plants)
@@ -1271,6 +1263,9 @@ void AlmanacDialog::DrawFusionPage(Graphics* g, bool plants)
 	TodDrawString(g, plants ? _S("[SUBURBAN_ALMANAC_PLANTS]") : _S("[SUBURBAN_ALMANAC_ZOMBIES]"),
 		BOARD_WIDTH/2, plants ? 48 : 54, plants ? Sexy::FONT_HOUSEOFTERROR20 : Sexy::FONT_DWARVENTODCRAFT24,
 		plants ? Color(213, 159, 43) : Color(0, 196, 0), DS_ALIGN_CENTER);
+	if (!mFusion->languageNotice.empty())
+		TodDrawStringWrapped(g, mFusion->languageNotice, Rect(22, 56, 410, 28),
+			Sexy::FONT_BRIANNETOD12, Color(120, 40, 40), DS_ALIGN_CENTER);
 	const Point origin = GetAbsPos();
 	const int hover = FusionHitTest(mApp->mWidgetManager->mLastMouseX-origin.mX,
 		mApp->mWidgetManager->mLastMouseY-origin.mY);
@@ -1284,7 +1279,7 @@ void AlmanacDialog::DrawFusionPage(Graphics* g, bool plants)
 		{
 			const auto* stats = LawnFusion::FusionFindPlant(entry->id);
 			DrawNativeFusionSeedPacket(g, card.mX, card.mY, entry->id, false,
-				stats && stats->hasStats ? stats->sunCost : 0, 0, 255, stats && stats->hasStats, &mFusion->portraits);
+				stats && stats->hasStats ? stats->sunCost : 0, 0, 255, stats && stats->hasStats, mFusion->portraits);
 			if (entry->id == selected || static_cast<int>(index) == hover)
 				g->DrawImage(Sexy::IMAGE_SEEDPACKETFLASH, card.mX, card.mY);
 		}
@@ -1317,7 +1312,9 @@ void AlmanacDialog::DrawFusionPage(Graphics* g, bool plants)
 	{
 		g->PushState();
 		g->ClipRect(preview);
-		TodDrawString(g, StringToSexyString("\320\235\320\265\321\202 \320\277\320\276\321\200\321\202\321\200\320\265\321\202\320\260"),
+		const auto group = plants ? LawnFusion::FusionPortraitGroup::Plants : LawnFusion::FusionPortraitGroup::Zombies;
+		TodDrawString(g, mFusion->portraits->IsPending(group, selected) ? _S("...") :
+			LawnModText::Text("almanac.no_portrait"),
 			preview.mX+preview.mWidth/2, preview.mY+preview.mHeight/2, Sexy::FONT_BRIANNETOD12, Color(90, 90, 90), DS_ALIGN_CENTER);
 		g->PopState();
 	}
@@ -1325,15 +1322,15 @@ void AlmanacDialog::DrawFusionPage(Graphics* g, bool plants)
 		221, 533, Sexy::FONT_BRIANNETOD12, Color(40, 50, 90), DS_ALIGN_CENTER);
 	Sexy::Font* bodyFont = mFusion->bodyFont.get();
 	Sexy::Font* nameFont = mFusion->nameFont.get();
-	if (mFusion->hasRussianText)
+	if (mFusion->hasTranslatedText)
 	{
 		bodyFont = Sexy::FONT_BRIANNETOD12;
 		nameFont = plants ? Sexy::FONT_DWARVENTODCRAFT18YELLOW : Sexy::FONT_DWARVENTODCRAFT18GREENINSET;
 	}
-	if (!bodyFont || !nameFont || (!mFusion->hasRussianText &&
+	if (!bodyFont || !nameFont || (!mFusion->hasTranslatedText &&
 		(!mFusion->bodyFont->mFont || !mFusion->nameFont->mFont)))
 	{
-		TodDrawStringWrapped(g, _S("Fusion text font unavailable"), Rect(484, 382, 258, 100),
+		TodDrawStringWrapped(g, LawnModText::Text("almanac.font_unavailable"), Rect(484, 382, 258, 100),
 			Sexy::FONT_BRIANNETOD12, Color(120, 40, 40), DS_ALIGN_CENTER);
 		mScrollbar->SetDisabled(true);
 		return;

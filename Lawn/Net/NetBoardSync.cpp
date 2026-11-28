@@ -1,4 +1,6 @@
+#include "../Fusion/FusionPerf377.h"
 #include "../Fusion/FusionQuickJackson367Rules.h"
+#include "../ModText.h"
 #include "../Fusion/FusionNativeConveyor308.h"
 #include "../Fusion/FusionConveyor348Rules.h"
 #include "../Board.h"
@@ -248,6 +250,7 @@ void NetPruneNativeFusionBridgeMetadata(Board* board,LawnFusion::NativeContext& 
 }
 bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& frame)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotCapture);
 	auto* context = LawnFusion::GetNativeContext(board);
 	if (!context || !board->mSeedBank) return false;
     NetPruneNativeFusionBridgeMetadata(board,*context);
@@ -2489,6 +2492,7 @@ void Board::NetHostTick()
 
 void Board::NetEncodeSnapshot(NetBuffer& b)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotAssembly, LawnFusion::Perf377::Enabled() && LawnFusion::IsNativeFusionBoard(this));
 	// ---- board core ----
 	uint8_t aFlags = 0;
 	if (mPaused) aFlags |= SNAPFLAG_PAUSED;
@@ -2521,7 +2525,7 @@ void Board::NetEncodeSnapshot(NetBuffer& b)
 	b.WriteU8((uint8_t)min(255, mShakeCounter));
 	// Board widget coordinates are canonical 800x600 camera coordinates.  The
 	// local widescreen viewport offset is deliberately not folded into them.
-	b.WriteI16((int16_t)max(-2048, min(2048, mX)));
+	b.WriteI16((int16_t)max(-2048, min(2048, GetCanonicalCameraX377())));
 	b.WriteI16((int16_t)max(-1024, min(1024, mY)));
 	b.WriteI16((int16_t)max(-4096, min(4096, mTreeX)));
 	b.WriteI16((int16_t)max(-4096, min(4096, mPoleX)));
@@ -3061,6 +3065,7 @@ LawnMower* Board::NetGetGhostMower(unsigned short theId)
 
 void Board::NetDrainMessages()
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NetDrain);
 	NetManager* aNet = mApp->mNetManager;
 	if (!aNet)
 		return;
@@ -3082,6 +3087,7 @@ void Board::NetDrainMessages()
 
 void Board::NetApplyEvent(NetBuffer& b)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::EventApply);
 	uint8_t aEvent = b.ReadU8Or();
 	switch (aEvent)
 	{
@@ -3681,6 +3687,7 @@ void Board::NetApplyPlantPresentation(Plant* thePlant, PlantState thePreviousSta
 
 void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotApply);
 	if (theApplied) *theApplied = false;
 	const size_t aSmokeSnapshotBytes = b.Size();
 	const uint32_t aSmokeSnapshotHash = NetFnv1a32(b.Data(), b.Size());
@@ -5585,7 +5592,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 	// Commit camera presentation only after every fixed and variable section has
 	// validated.  A malformed tail must not move the client viewport.
 	const bool aFirstGameplayCameraSample = !mNetGameplayCameraTargets.mValid;
-	const bool aCameraDiscontinuity = abs(aGameplayBoardX - mX) >= 160 ||
+	const bool aCameraDiscontinuity = abs(aGameplayBoardX - GetCanonicalCameraX377()) >= 160 ||
 		abs(aGameplayBoardY - mY) >= 120;
 	mNetGameplayCameraTargets.mBoardX = aGameplayBoardX;
 	mNetGameplayCameraTargets.mBoardY = aGameplayBoardY;
@@ -5762,7 +5769,7 @@ void Board::NetUpdateIntroPresentation(bool theSnap)
 		return;
 
 	const int aBoardX = theSnap ? mNetIntroTargets.mBoardX :
-		NetApproachPresentationInt(mX, mNetIntroTargets.mBoardX);
+		NetApproachPresentationInt(GetCanonicalCameraX377(), mNetIntroTargets.mBoardX);
 	const int aBoardY = theSnap ? mNetIntroTargets.mBoardY :
 		NetApproachPresentationInt(mY, mNetIntroTargets.mBoardY);
 	Move(aBoardX, aBoardY);
@@ -5819,12 +5826,12 @@ void Board::NetUpdateIntroPresentation(bool theSnap)
 // visibly shifted when the intro transition was skipped).
 void Board::NetEncodeCameraBootstrap(NetBuffer& b)
 {
-	b.WriteI16((int16_t)max(-2048, min(2048, mX)));
+	b.WriteI16((int16_t)max(-2048, min(2048, GetCanonicalCameraX377())));
 	b.WriteI16((int16_t)max(-1024, min(1024, mY)));
 	b.WriteI16((int16_t)max(-4096, min(4096, mTreeX)));
 	b.WriteI16((int16_t)max(-4096, min(4096, mPoleX)));
-	NetTrace("camera bootstrap encoded board=(%d,%d) tree=%d pole=%d",
-		mX, mY, mTreeX, mPoleX);
+	NetTrace("camera bootstrap encoded board=(%d,%d) localX=%d tree=%d pole=%d",
+		GetCanonicalCameraX377(), mY, mX, mTreeX, mPoleX);
 }
 
 bool Board::NetApplyCameraBootstrap(NetBuffer& b)
@@ -5991,7 +5998,7 @@ void Board::NetEncodeIntroState(NetBuffer& b)
 
 	b.WriteU32(mApp->mNetBoardSeed);
 	b.WriteI32(mCutScene->mCutsceneTime);
-	b.WriteI16((int16_t)mX);
+	b.WriteI16((int16_t)GetCanonicalCameraX377());
 	b.WriteI16((int16_t)mY);
 	b.WriteI16((int16_t)mTreeX);
 	b.WriteI16((int16_t)mPoleX);
@@ -6214,7 +6221,7 @@ void Board::NetClientTick()
 		(mApp->mGameScene == GameScenes::SCENE_PLAYING ||
 		 mApp->mGameScene == GameScenes::SCENE_ZOMBIES_WON))
 	{
-		Move(NetApproachPresentationInt(mX, mNetGameplayCameraTargets.mBoardX),
+		Move(NetApproachPresentationInt(GetCanonicalCameraX377(), mNetGameplayCameraTargets.mBoardX),
 			NetApproachPresentationInt(mY, mNetGameplayCameraTargets.mBoardY));
 		mTreeX = NetApproachPresentationInt(mTreeX, mNetGameplayCameraTargets.mTreeX);
 		mPoleX = NetApproachPresentationInt(mPoleX, mNetGameplayCameraTargets.mPoleX);
@@ -6368,7 +6375,7 @@ void Board::NetDrawRemoteCursors(Graphics* g)
 		// nick + ping label in small font
 		if (aPlayer.mNick[0])
 		{
-			SexyString aLabel = StringToSexyString(aPlayer.mNick) + _S(" ") + StrFormat(_S("%ums"), aPlayer.mPing);
+			SexyString aLabel = StringToSexyString(aPlayer.mNick) + _S(" ") + StrFormat((LawnModText::Text("ui.ums")).c_str(), aPlayer.mPing);
 			int aLabelX = aCursorX + 14;
 			int aLabelY = aCursorY + 10;
 			g->SetColor(Color(0, 0, 0, 180));
@@ -6645,7 +6652,7 @@ void Board::NetDrawPvPScore(Graphics* g)
 	g->PushState();
 	g->SetColor(Color(45, 32, 20, 220));
 	g->FillRect(230, BOARD_HEIGHT - 26, 340, 26);
-	SexyString aScoreStr = StrFormat(_S("BRAINS %d/5    KILLS %d/100"), mNetPvPBrainScore, mNetPvPKillScore);
+	SexyString aScoreStr = StrFormat((LawnModText::Text("pvp.progress")).c_str(), mNetPvPBrainScore, mNetPvPKillScore);
 	TodDrawString(g, aScoreStr, BOARD_WIDTH / 2, BOARD_HEIGHT - 8, Sexy::FONT_BRIANNETOD12,
 		Color(255, 240, 200), DrawStringJustification::DS_ALIGN_CENTER);
 	g->PopState();

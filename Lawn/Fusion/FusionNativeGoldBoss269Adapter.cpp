@@ -1,4 +1,5 @@
 #include "FusionNativeProjectileBuff369.h"
+#include "../ModText.h"
 #include "FusionNativeGoldBoss269Adapter.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -195,7 +196,7 @@ bool CreateNativeGoldBoss269Award(Zombie* z,const FusionGoldBoss269Award& a)
  if(a.card!=0xffff&&!CreateNativeDroppedCard269(b,a.card,0,x,y))return false;
  if(a.points&&!CreditNativeGoldPaper269SourcePoints(b,float(a.points)))return false;
  // Native compatible cue; sourceSound66 resource parity is not asserted.
- z->mApp->PlayFoley(FOLEY_COIN);if(a.points)b->DisplayAdvice(_S("+1250 очков за золотого зомби"),MESSAGE_STYLE_HINT_FAST,ADVICE_NONE);
+ z->mApp->PlayFoley(FOLEY_COIN);if(a.points)b->DisplayAdvice(LawnModText::Text("fusion.gold_score"),MESSAGE_STYLE_HINT_FAST,ADVICE_NONE);
  LawnNet::NetTrace("Fusion GoldPaper270 sourceAward id=%u level=%d sunType=%d sunCount=%d item=%d itemCount=%d card=%u points=%d",z->mNetId,a.points?2:1,a.sourceCoinType,a.sourceCoinCount,a.sourceItemType,a.sourceItemCount,a.card,a.points);return true;
 }
 bool CreateNativeGoldBoss269DeathVisual(Zombie* z)

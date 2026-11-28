@@ -129,7 +129,9 @@ bool Capture(Plant* p)
         if(d->kind==1050){TryGetFusionWater268SearchTicks(d->animationSpeed,p->mShootingCounter);d->shootSeconds=0;p->mStateCountdown=0;}
         else TryGetFusionWater268GrabTicks(d->animationSpeed,p->mStateCountdown);
         d->productionTicks=p->mStateCountdown;d->pendingProductionTicks=0;
-        if(d->kind!=1050){if(auto* source=GetNativeSourceZombieData(z))source->originSpeed=0;z->StopEating();z->mVelX=0;z->ApplyAnimRate(0);}
+        // The native captured-target hold owns effective speed/Animator zero;
+        // retain the validated source base speed for snapshot adoption.
+        if(d->kind!=1050){z->StopEating();z->mVelX=0;z->ApplyAnimRate(0);}
         LawnNet::NetTrace("Fusion native Water268 capture plant=%u token=%u target=%u generation=%u grabTicks=%d tick=%d",
             p->mNetId,d->instanceToken,z->mNetId,unsigned(p->mTargetZombieID),p->mStateCountdown,p->mBoard->mMainCounter);
         return true;
@@ -280,7 +282,7 @@ bool DispatchNativeWater268Events(Plant* p)
     {
         if(!Host(p))return true;
         if(pd->batchMode==3&&FusionWater268SearchEventDue(p->mShootingCounter,pd->animationSpeed,false))
-            if(auto* z=CapturedTarget(p)){if(auto* source=GetNativeSourceZombieData(z))source->originSpeed=0;z->StopEating();z->mVelX=0;z->ApplyAnimRate(0);pd->batchMode=1;TryGetFusionWater268GrabTicks(pd->animationSpeed,p->mStateCountdown);++p->mStateCountdown;}
+            if(auto* z=CapturedTarget(p)){z->StopEating();z->mVelX=0;z->ApplyAnimRate(0);pd->batchMode=1;TryGetFusionWater268GrabTicks(pd->animationSpeed,p->mStateCountdown);++p->mStateCountdown;}
         if(FusionWater268SearchEventDue(p->mShootingCounter,pd->animationSpeed,true))Crash(p);
         return true;
     }
@@ -332,10 +334,15 @@ void NativeWater268ZombieRemoving(Zombie* z)
 }
 bool NativeWater268ZombieCaptured(const Zombie* z)
 {
-    if(!z||!GetNativeContext(z->mBoard)||z->mDead)return false;
-    Plant* p=nullptr;
-    while(z->mBoard->IteratePlants(p))
-    {const auto* d=GetNativePlantData(p);if(d&&KelpImplemented(d->kind)&&!p->mDead&&p->mIsOnBoard&&(d->batchMode==1||d->batchMode==2)&&CapturedTarget(p)==z)return true;}
+    const auto* context=z?GetNativeContext(z->mBoard):nullptr;
+    if(!context||z->mDead)return false;
+    for(const auto& [uid,data]:context->plants)
+    {
+        if(!KelpImplemented(data.kind)||(data.batchMode!=1&&data.batchMode!=2))continue;
+        // Registry keys are local full DataArray generations, including on clients.
+        auto* p=z->mBoard->mPlants.DataArrayTryToGet(uid);
+        if(p&&!p->mDead&&p->mIsOnBoard&&GetNativePlantData(p)==&data&&CapturedTarget(p)==z)return true;
+    }
     return false;
 }
 void NativeWater268PlantRemoving(Plant* p,int reason)

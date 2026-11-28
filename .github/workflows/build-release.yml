@@ -52,45 +52,33 @@ jobs:
           foreach ($dir in $inc + $libs) {
             if (!(Test-Path $dir)) { throw "Missing dependency directory: $dir" }
           }
-          msbuild SexyAppFramework/SexyAppBase.vcxproj /m /p:Configuration=ReleaseGOTY /p:Platform=Win32 /p:PlatformToolset=v143 /verbosity:minimal
+          $solutionDir = $root.Replace('\', '/') + '/'
+          msbuild SexyAppFramework/SexyAppBase.vcxproj /m /p:Configuration=ReleaseGOTY /p:Platform=Win32 /p:PlatformToolset=v143 "/p:SolutionDir=$solutionDir" /verbosity:minimal
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Run network tests (Win32)
         if: true
         shell: pwsh
         run: |
-          msbuild tests/NetProtocolTests/NetProtocolTests.vcxproj /m /p:Configuration=ReleaseGOTY /p:Platform=Win32 /p:PlatformToolset=v143 /verbosity:minimal
+          $solutionDir = (Get-Location).Path.Replace('\', '/') + '/'
+          msbuild tests/NetProtocolTests/NetProtocolTests.vcxproj /m /p:Configuration=ReleaseGOTY /p:Platform=Win32 /p:PlatformToolset=v143 "/p:SolutionDir=$solutionDir" /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "build/ReleaseGOTY_Win32/tests/NetProtocolTests.exe"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Package distributable (exclude original game files)
         shell: pwsh
+        env:
+          MOD_PACKAGE_TAG: ${{ github.ref_name }}
         run: |
-          $source = "SexyAppFramework/build/ReleaseGOTY_Win32/bin"
-          $exe = Join-Path $source "PlantsVsZombies.exe"
-          if (!(Test-Path $exe)) { throw "Build output missing: $exe" }
-          $stage = Join-Path $env:RUNNER_TEMP "PvZ-Coop-Win32"
-          New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          Copy-Item $exe $stage
-          Get-ChildItem $source -Filter '*.dll' -File | Copy-Item -Destination $stage
-          Copy-Item 'third_party/online-licenses' (Join-Path $stage 'licenses') -Recurse
-          Copy-Item 'docs/ONLINE_SETUP_RU.md' $stage
-          if (Test-Path 'coop.ini') { Copy-Item 'coop.ini' $stage }
-          @'
-          PvZ Co-op
-          ==========
-          This archive does not include the original Plants vs. Zombies game assets.
-          You must own the original game and supply its main.pak and properties
-          directory from your legally obtained copy, next to PlantsVsZombies.exe.
-          See the repository README for instructions.
-          '@ | Set-Content (Join-Path $stage 'INSTALL.txt')
-          $zip = "PvZ-Coop-Win32.zip"
-          Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
+          ./tools/PackageMod.ps1 -RepoRoot (Get-Location).Path -OutputDirectory (Join-Path $env:RUNNER_TEMP 'PvZ-Coop-Package') -Tag $env:MOD_PACKAGE_TAG
 
       - uses: actions/upload-artifact@v4
         with:
           name: PvZ-Coop-Win32
-          path: PvZ-Coop-Win32.zip
+          path: |
+            ${{ runner.temp }}/PvZ-Coop-Package/PvZ-Coop-Win32.zip
+            ${{ runner.temp }}/PvZ-Coop-Package/update-manifest-Win32.json
           if-no-files-found: error
 
   release:
@@ -111,7 +99,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" PvZ-Coop-Win32.zip --verify-tag --generate-notes --title "PvZ Co-op $TAG"
+          gh release create "$TAG" PvZ-Coop-Win32.zip update-manifest-Win32.json --verify-tag --generate-notes --title "PvZ Co-op $TAG"
           # GITHUB_TOKEN-created release events do not trigger other workflows.
           # workflow_dispatch is exempt and runs the Pages update on main.
           gh api -X POST "repos/$GH_REPO/actions/workflows/site-releases.yml/dispatches" -f ref=main

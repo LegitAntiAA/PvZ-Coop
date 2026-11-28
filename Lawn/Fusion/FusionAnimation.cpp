@@ -1,4 +1,6 @@
 #include "FusionAnimation.h"
+#include "FusionPerf377.h"
+#include "../Net/NetCommon.h"
 #include "FusionDeform269.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/TodCommon.h"
@@ -535,6 +537,7 @@ struct FusionAnimation::Impl
     bool SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose) const;
     void World(const std::vector<Pose>& pose,std::vector<Matrix>& world,std::vector<bool>& active) const
     {
+        Perf377::Scope perf377(Perf377::Counter::PoseWorld);
         world.resize(pose.size());active.assign(pose.size(),true);std::vector<bool> done(pose.size(),false);
         std::function<void(int)> calculate=[&](int index)
         {
@@ -687,6 +690,16 @@ bool FusionAnimation::Load(LawnApp* app, const std::string& path, std::string& e
         std::ifstream file(path);
         if (!file) throw std::runtime_error("cannot open animation package: "+path);
         const Json data = Json::parse(file);
+        return LoadParsed(app,path,data,error,validatedParticleComponents);
+    }
+    catch (const std::exception& exception) { error = exception.what(); return false; }
+}
+
+bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nlohmann::json& data,
+    std::string& error,std::span<const int64_t> validatedParticleComponents)
+{
+    try
+    {
         if (data.at("schema") != 1) throw std::runtime_error("unsupported animation schema");
         std::set<int64_t> sourceParticles,validatedParticles;
         for(const auto& component:data.value("nonRenderingComponents",Json::array()))
@@ -699,6 +712,7 @@ bool FusionAnimation::Load(LawnApp* app, const std::string& path, std::string& e
         // Exact prefab+component IDs restore that bounded baseline, not new VFX parity.
         const auto legacyPrefab=data.value("sourcePrefab",std::string());
         const bool legacySnowPeaTrail=(legacyPrefab=="Resources/bullet/prefabs/ProjectileSnowPea.prefab"||
+            legacyPrefab=="Resources/bullet/prefabs/ProjectileIcicleSmall.prefab"|| // cold109.md:24,44: sprite+Shadow; trail remains deferred.
             legacyPrefab=="Resources/bullet/prefabs/ExtremeSnowPea.prefab")&&
             validatedParticles.empty()&&sourceParticles==std::set<int64_t>{198243736805655561LL,199061268324235159LL};
         const bool legacyPuffTrail=(legacyPrefab=="Resources/bullet/prefabs/PuffRandomColor.prefab"||legacyPrefab=="Resources/bullet/prefabs/PuffSnow.prefab")&&
@@ -1188,6 +1202,7 @@ void FusionAnimation::Draw(Sexy::Graphics* graphics, float x, float y, float sca
 
 bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose) const
 {
+    Perf377::Scope perf377(Perf377::Counter::PoseSample);
     if(!std::isfinite(baseElapsed)||!std::isfinite(actionElapsed)||!std::isfinite(speed)||speed<=0)return false;
     const bool restOnly=options&&options->restPoseOnly;
     const State* base = restOnly?nullptr:FindState(baseName);
@@ -1294,40 +1309,42 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
     pose[root].position = {0.0f, 0.0f, 0.0f};
     if (options)
     {
-        for (size_t i = 0; i < pose.size(); ++i)
+        const auto target = [&](const char* path) -> Pose*
         {
-            if (std::any_of(options->hiddenNodePaths.begin(),options->hiddenNodePaths.end(),[&](const auto& path){return FindNode(path.c_str())==int(i);}))
-                pose[i].active = false;
-            for (const auto& activity : options->nodeActivityOverrides)
-                if (FindNode(activity.nodePath.c_str()) == int(i)) pose[i].active = activity.active;
-            for (const auto& renderer : options->spriteEnabledOverrides)
-                if (FindNode(renderer.nodePath.c_str()) == int(i))
-                { pose[i].enabled=renderer.enabled;pose[i].enabledChanged=true; }
-            for(const auto& color:options->spriteColorOverrides)
-                if(FindNode(color.nodePath.c_str())==int(i))
-                {pose[i].colorRGB={color.rgba[0],color.rgba[1],color.rgba[2]};pose[i].colorRGBChanged={true,true,true};pose[i].alpha=color.rgba[3];pose[i].alphaChanged=true;}
-            for (const auto& rotation : options->nodeRotations)
-                if (FindNode(rotation.nodePath.c_str()) == int(i) && std::isfinite(rotation.radiansZ))
+            const int index = FindNode(path);
+            return index >= 0 && size_t(index) < pose.size() ? &pose[index] : nullptr;
+        };
+        for (const auto& path : options->hiddenNodePaths)
+            if (auto* node = target(path.c_str())) node->active = false;
+        for (const auto& activity : options->nodeActivityOverrides)
+            if (auto* node = target(activity.nodePath.c_str())) node->active = activity.active;
+        for (const auto& renderer : options->spriteEnabledOverrides)
+            if (auto* node = target(renderer.nodePath.c_str()))
+            { node->enabled=renderer.enabled;node->enabledChanged=true; }
+        for (const auto& color : options->spriteColorOverrides)
+            if (auto* node = target(color.nodePath.c_str()))
+            {node->colorRGB={color.rgba[0],color.rgba[1],color.rgba[2]};node->colorRGBChanged={true,true,true};node->alpha=color.rgba[3];node->alphaChanged=true;}
+        for (const auto& rotation : options->nodeRotations)
+            if (auto* node = target(rotation.nodePath.c_str()); node && std::isfinite(rotation.radiansZ))
+            {
+                const float half = rotation.radiansZ * .5f;
+                const Quaternion value{0, 0, std::sin(half), std::cos(half)};
+                node->rotation = rotation.replace ? value : Multiply(node->rotation, value);
+            }
+        for (const auto& rotation : options->nodeLocalRotations)
+            if (auto* node = target(rotation.nodePath.c_str())) node->rotation=rotation.quaternion;
+        for (const auto& replacement : options->spriteReplacements)
+            if (auto* node = target(replacement.nodePath.c_str()))
+            {
+                const auto variant = variants.find(replacement.spriteGuid);
+                if (variant != variants.end())
                 {
-                    const float half = rotation.radiansZ * .5f;
-                    const Quaternion value{0, 0, std::sin(half), std::cos(half)};
-                    pose[i].rotation = rotation.replace ? value : Multiply(pose[i].rotation, value);
+                    node->spriteChanged = true;
+                    node->sprite = &variant->second;
+                    if (replacement.overrideScale)
+                        node->scale = {replacement.scaleX, replacement.scaleY, replacement.scaleZ};
                 }
-            for(const auto& rotation:options->nodeLocalRotations)
-                if(FindNode(rotation.nodePath.c_str())==int(i))pose[i].rotation=rotation.quaternion;
-            for (const auto& replacement : options->spriteReplacements)
-                if (FindNode(replacement.nodePath.c_str()) == int(i))
-                {
-                    const auto variant = variants.find(replacement.spriteGuid);
-                    if (variant != variants.end())
-                    {
-                        pose[i].spriteChanged = true;
-                        pose[i].sprite = &variant->second;
-                        if (replacement.overrideScale)
-                            pose[i].scale = {replacement.scaleX, replacement.scaleY, replacement.scaleZ};
-                    }
-                }
-        }
+            }
     }
     if (options && options->rootFlipX) pose[root].scale[0] = -pose[root].scale[0];
     if (options)
@@ -1354,56 +1371,92 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
     return true;
 }
 
+bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionAnimationPoseQuery377& result,
+    const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,
+    float speed,const FusionAnimationDrawOptions* options) const
+{
+    Perf377::Scope perf377(Perf377::Counter::BundleQuery);
+    if(!mImpl||(!path&&!fileId))return false;
+    const int node=path?mImpl->FindNode(path):-1;
+    if(path&&node<0)return false;
+    auto found=mImpl->boxes.end();
+    if(fileId)
+    {
+        found=std::find_if(mImpl->boxes.begin(),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;});
+        if(found==mImpl->boxes.end()||std::find_if(std::next(found),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;})!=mImpl->boxes.end())return false;
+    }
+    std::vector<Pose> pose;
+    if(!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose))return false;
+    FusionAnimationPoseQuery377 pendingResult;
+    if(path)
+    {
+        // Preserve the legacy ancestor multiplication order exactly; using
+        // World()[node] would reassociate floating-point products.
+        int index=node;
+        Matrix transform=Transform(pose[index].position,pose[index].rotation,pose[index].scale);
+        bool active=pose[index].active;
+        while((index=mImpl->nodes[index].parent)>=0)
+        {
+            transform=Multiply(Transform(pose[index].position,pose[index].rotation,pose[index].scale),transform);
+            active=active&&pose[index].active;
+        }
+        pendingResult.nodeTransform={transform.m[0][0],transform.m[1][0],transform.m[0][1],transform.m[1][1],transform.position[0],transform.position[1]};
+        if(!std::all_of(pendingResult.nodeTransform.begin(),pendingResult.nodeTransform.end(),[](float v){return std::isfinite(v);}))return false;
+        pendingResult.nodeActive=active;
+    }
+    if(fileId)
+    {
+        if(found->node<0||found->node>=int(pose.size()))return false;
+        FusionAnimationBoxCollider303 pending;pending.localOffset=found->offset;pending.localSize=found->size;
+        const auto& local=pose[found->node];
+        if(local.boxOffsetYChanged)pending.localOffset[1]=local.boxOffsetY;
+        if(local.boxSizeYChanged)pending.localSize[1]=local.boxSizeY;
+        if(!std::isfinite(pending.localOffset[0])||!std::isfinite(pending.localOffset[1])||
+            !std::isfinite(pending.localSize[0])||!std::isfinite(pending.localSize[1])||pending.localSize[0]<=0||pending.localSize[1]<=0)return false;
+        std::vector<Matrix> world;std::vector<bool> active;mImpl->World(pose,world,active);
+        const auto& transform=world[found->node];
+        const std::array<std::array<float,2>,4> signs={{{-1,-1},{1,-1},{1,1},{-1,1}}};
+        for(size_t i=0;i<4;++i)
+        {
+            const float x=pending.localOffset[0]+signs[i][0]*pending.localSize[0]*.5f;
+            const float y=pending.localOffset[1]+signs[i][1]*pending.localSize[1]*.5f;
+            // Compose actual 3D ancestor matrices FIRST. Local collider Z is0;
+            // transformed Z has already influenced parent XY through World().
+            const float px=transform.m[0][0]*x+transform.m[0][1]*y+transform.position[0];
+            const float py=transform.m[1][0]*x+transform.m[1][1]*y+transform.position[1];
+            if(!std::isfinite(px)||!std::isfinite(py))return false;
+            pending.corners[i]={px,py};
+            if(i==0)pending.aabb={px,py,px,py};
+            else{pending.aabb[0]=(std::min)(pending.aabb[0],px);pending.aabb[1]=(std::min)(pending.aabb[1],py);
+                 pending.aabb[2]=(std::max)(pending.aabb[2],px);pending.aabb[3]=(std::max)(pending.aabb[3],py);}
+        }
+        pending.enabled=found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
+        pendingResult.collider=pending;
+    }
+    result=pendingResult;return true;
+}
+
 bool FusionAnimation::TryGetBoxCollider303(int64_t fileId,FusionAnimationBoxCollider303& result,
     const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,
     float speed,const FusionAnimationDrawOptions* options) const
 {
-    if(!mImpl||!fileId)return false;
-    const auto found=std::find_if(mImpl->boxes.begin(),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;});
-    if(found==mImpl->boxes.end()||std::find_if(std::next(found),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;})!=mImpl->boxes.end())return false;
-    std::vector<Pose> pose;if(!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose))return false;
-    if(found->node<0||found->node>=int(pose.size()))return false;
-    FusionAnimationBoxCollider303 pending;pending.localOffset=found->offset;pending.localSize=found->size;
-    const auto& local=pose[found->node];
-    if(local.boxOffsetYChanged)pending.localOffset[1]=local.boxOffsetY;
-    if(local.boxSizeYChanged)pending.localSize[1]=local.boxSizeY;
-    if(!std::isfinite(pending.localOffset[0])||!std::isfinite(pending.localOffset[1])||
-        !std::isfinite(pending.localSize[0])||!std::isfinite(pending.localSize[1])||pending.localSize[0]<=0||pending.localSize[1]<=0)return false;
-    std::vector<Matrix> world;std::vector<bool> active;mImpl->World(pose,world,active);
-    const auto& transform=world[found->node];
-    const std::array<std::array<float,2>,4> signs={{{-1,-1},{1,-1},{1,1},{-1,1}}};
-    for(size_t i=0;i<4;++i)
-    {
-        const float x=pending.localOffset[0]+signs[i][0]*pending.localSize[0]*.5f;
-        const float y=pending.localOffset[1]+signs[i][1]*pending.localSize[1]*.5f;
-        // Compose actual 3D ancestor matrices FIRST. Local collider Z is0;
-        // transformed Z has already influenced parent XY through World().
-        const float px=transform.m[0][0]*x+transform.m[0][1]*y+transform.position[0];
-        const float py=transform.m[1][0]*x+transform.m[1][1]*y+transform.position[1];
-        if(!std::isfinite(px)||!std::isfinite(py))return false;
-        pending.corners[i]={px,py};
-        if(i==0)pending.aabb={px,py,px,py};
-        else{pending.aabb[0]=(std::min)(pending.aabb[0],px);pending.aabb[1]=(std::min)(pending.aabb[1],py);
-             pending.aabb[2]=(std::max)(pending.aabb[2],px);pending.aabb[3]=(std::max)(pending.aabb[3],py);}
-    }
-    pending.enabled=found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
-    result=pending;return true;
+    Perf377::Scope perf377(Perf377::Counter::BoxQuery);
+
+    FusionAnimationPoseQuery377 pending;
+    if(!TryGetPoseQuery377(nullptr,fileId,pending,baseName,baseElapsed,actionName,actionElapsed,speed,options))return false;
+    result=pending.collider;return true;
 }
 
 bool FusionAnimation::TryGetNodeTransform(const char* path,std::array<float,6>& result,
     const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,
     float speed,const FusionAnimationDrawOptions* options) const
 {
-    if(!mImpl||!path)return false;
-    int index=mImpl->FindNode(path);
-    if(index<0)return false;
-    std::vector<Pose> pose;
-    if(!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose))return false;
-    Matrix world=Transform(pose[index].position,pose[index].rotation,pose[index].scale);
-    while((index=mImpl->nodes[index].parent)>=0)
-        world=Multiply(Transform(pose[index].position,pose[index].rotation,pose[index].scale),world);
-    result={world.m[0][0],world.m[1][0],world.m[0][1],world.m[1][1],world.position[0],world.position[1]};
-    return std::all_of(result.begin(),result.end(),[](float v){return std::isfinite(v);});
+    Perf377::Scope perf377(Perf377::Counter::NodeQuery);
+
+    if(!path)return false;
+    FusionAnimationPoseQuery377 pending;
+    if(!TryGetPoseQuery377(path,0,pending,baseName,baseElapsed,actionName,actionElapsed,speed,options))return false;
+    result=pending.nodeTransform;return true;
 }
 
 bool FusionAnimation::TryGetNodeOffset(const char* path,float& x,float& y,
@@ -1419,6 +1472,7 @@ bool FusionAnimation::TryGetNodeActivity(const char* path,bool& active,
     const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,
     float speed,const FusionAnimationDrawOptions* options) const
 {
+    Perf377::Scope perf377(Perf377::Counter::ActivityQuery);
     if(!mImpl||!path)return false;
     int index=mImpl->FindNode(path);
     if(index<0)return false;std::vector<Pose> pose;
@@ -1479,6 +1533,7 @@ bool FusionAnimation::CollectMasks(Sexy::Graphics* graphics,float x,float y,floa
 
 void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float scale, const char* baseName, float baseElapsed, const char* actionName, float actionElapsed, float speed, const FusionAnimationDrawOptions* options) const
 {
+    Perf377::Scope perf377(Perf377::Counter::DrawQuery);
     if(options&&options->restPoseOnly)return; // Never a rendering or client-prediction fallback.
     if (!mImpl || !graphics || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(scale) || !std::isfinite(baseElapsed) || !std::isfinite(actionElapsed) || !std::isfinite(speed) || speed <= 0) return;
     if(options&&options->brightnessGain>1&&graphics->mDrawMode!=Sexy::Graphics::DRAWMODE_NORMAL)return;
@@ -1534,6 +1589,41 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
             return x.layer!=y.layer?x.layer<y.layer:x.order<y.order;
         });
     }
+    static const bool meshReference377=[](){const char* v=std::getenv("PVZ_COOP_SMOKE_FUSION_MESH_REFERENCE377");return v&&v[0]=='1'&&!v[1];}();
+    static const bool meshVerify377=[](){const char* v=std::getenv("PVZ_COOP_SMOKE_FUSION_MESH_VERIFY377");return v&&v[0]=='1'&&!v[1];}();
+    // One synchronous draw owns all scratch. No retained actor/model pose cache.
+    auto* meshTarget377=meshReference377?nullptr:dynamic_cast<Sexy::SDL3Image*>(graphics->mDestImage);
+    std::vector<std::array<Sexy::TriVertex,3>> meshRun377,meshTriangles377;
+    std::vector<FusionDeform269Vertex> meshProjected377;
+    Sexy::Image* meshImage377=nullptr;Sexy::Color meshColor377;
+    constexpr size_t maxMeshRun377=1024;
+    if(meshTarget377)meshRun377.reserve((std::min)(maxMeshRun377,mImpl->sprites.size()*size_t(2)));
+    uint64_t expected377=1469598103934665603ULL,submitted377=expected377,triangles377=0,submits377=0;
+    const auto trace377=[&](uint64_t& hash,Sexy::Image* image,const Sexy::Color& color,
+        const Sexy::Graphics& g,std::span<const std::array<Sexy::TriVertex,3>> triangles)
+    {
+        if(!meshVerify377)return;
+        const auto bytes=[&](const auto& value){const auto* p=reinterpret_cast<const unsigned char*>(&value);for(size_t i=0;i<sizeof(value);++i){hash^=p[i];hash*=1099511628211ULL;}};
+        for(const auto& triangle:triangles)
+        {
+            // Compare semantic state per primitive; call boundaries may change.
+            const auto identity=reinterpret_cast<uintptr_t>(image);bytes(identity);
+            bytes(color.mRed);bytes(color.mGreen);bytes(color.mBlue);bytes(color.mAlpha);
+            bytes(g.mClipRect.mX);bytes(g.mClipRect.mY);bytes(g.mClipRect.mWidth);bytes(g.mClipRect.mHeight);
+            bytes(g.mDrawMode);bytes(g.mLinearBlend);bytes(g.mPixelArtBlend);
+            for(const auto& vertex:triangle){bytes(vertex.x);bytes(vertex.y);bytes(vertex.u);bytes(vertex.v);bytes(vertex.color);}
+        }
+    };
+    const auto barrier377=[&](){if(meshVerify377){expected377^=0x9e3779b97f4a7c15ULL;submitted377^=0x9e3779b97f4a7c15ULL;}};
+    const auto flushMeshRun377=[&]()
+    {
+        if(meshRun377.empty())return;
+        trace377(submitted377,meshImage377,meshColor377,*graphics,meshRun377);++submits377;
+        meshTarget377->BltTrianglesTex(meshImage377,
+            reinterpret_cast<const Sexy::TriVertex (*)[3]>(meshRun377.data()),int(meshRun377.size()),
+            graphics->mClipRect,meshColor377,graphics->mDrawMode,0,0,graphics->mLinearBlend,graphics->mPixelArtBlend);
+        meshRun377.clear();
+    };
     for (size_t spriteIndex = 0; spriteIndex < mImpl->sprites.size(); ++spriteIndex)
     {
         const Sprite& sprite = animatedOrder ? *sortedSprites[spriteIndex] : mImpl->sprites[spriteIndex];
@@ -1613,8 +1703,13 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
                 // Exact Unity Validate fallback retains original sprite geometry;
                 // unsupported/malformed streams were rejected at resource load.
             }
-            std::vector<std::array<Sexy::TriVertex, 3>> triangles(variant->indices.size()/3);
-            std::vector<FusionDeform269Vertex> projected(variant->vertices.size());
+            std::vector<std::array<Sexy::TriVertex,3>> referenceTriangles377;
+            std::vector<FusionDeform269Vertex> referenceProjected377;
+            auto& triangles=meshReference377?referenceTriangles377:meshTriangles377;
+            auto& projected=meshReference377?referenceProjected377:meshProjected377;
+            if(Perf377::Enabled())Perf377::Add(Perf377::Counter::MeshScratchGrowth,
+                uint64_t(variant->indices.size()/3>triangles.capacity())+uint64_t(variant->vertices.size()>projected.capacity()));
+            triangles.resize(variant->indices.size()/3);projected.resize(variant->vertices.size());
             for (size_t i = 0; i < variant->vertices.size(); ++i)
             {
                 const auto& vertex = variant->vertices[i];
@@ -1629,12 +1724,26 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
             }
             if(sprite.maskInteraction)
             {
+                flushMeshRun377();barrier377();
                 if(!mImpl->maskScratch)mImpl->maskScratch=std::make_unique<Sexy::MemoryImage>();
                 drawPasses([&](Sexy::Graphics& g,const Sexy::Color& c){FusionMask269DrawTriangles(g,*image,projected,variant->indices,c,sprite.maskInteraction,spriteSort(sprite),masks,*mImpl->maskScratch);});
                 continue;
             }
             for(size_t j=0;j<variant->indices.size();++j)
             {const auto& v=projected[variant->indices[j]];triangles[j/3][j%3]=Sexy::TriVertex(float(v.x),float(v.y),float(v.u),float(v.v));}
+            if(meshTarget377&&(!options||options->brightnessGain==1)&&triangles.size()<=maxMeshRun377)
+            {
+                trace377(expected377,image,color,spriteGraphics,triangles);triangles377+=triangles.size();
+                const bool sameColor=meshColor377.mRed==color.mRed&&meshColor377.mGreen==color.mGreen&&
+                    meshColor377.mBlue==color.mBlue&&meshColor377.mAlpha==color.mAlpha;
+                if(!meshRun377.empty()&&(meshImage377!=image||!sameColor||meshRun377.size()+triangles.size()>maxMeshRun377))flushMeshRun377();
+                if(meshRun377.empty()){meshImage377=image;meshColor377=color;}
+                if(Perf377::Enabled()&&meshRun377.size()+triangles.size()>meshRun377.capacity())
+                    Perf377::Add(Perf377::Counter::MeshScratchGrowth);
+                meshRun377.insert(meshRun377.end(),triangles.begin(),triangles.end());
+                continue;
+            }
+            flushMeshRun377();barrier377();
             const auto raw = reinterpret_cast<const Sexy::TriVertex (*)[3]>(triangles.data());
             drawPasses([&](Sexy::Graphics& g,const Sexy::Color& c){
                 if(auto target=dynamic_cast<Sexy::SDL3Image*>(g.mDestImage))
@@ -1664,7 +1773,16 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
             matrix.m02=x+a[0]*wx+a[2]*wy+graphics->mTransX;
             matrix.m12=y+a[1]*wx+a[3]*wy+graphics->mTransY;
         }
+        flushMeshRun377();barrier377();
         drawPasses([&](Sexy::Graphics& g,const Sexy::Color& c){TodBltMatrix(&g,image,matrix,g.mClipRect,c,g.mDrawMode,variant->rect);});
+    }
+    flushMeshRun377();
+    if(meshVerify377&&triangles377)
+    {
+        static uint64_t checked377=0,failed377=0;++checked377;if(expected377!=submitted377)++failed377;
+        if(expected377!=submitted377||checked377==1||checked377%1000==0)
+            LawnNet::NetTrace("FUSION_MESH377_STREAM checked=%llu failed=%llu triangles=%llu submits=%llu expected=%llu submitted=%llu reference=%d",
+                checked377,failed377,triangles377,submits377,expected377,submitted377,meshReference377?1:0);
     }
 }
 }

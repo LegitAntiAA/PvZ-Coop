@@ -1,4 +1,5 @@
 #include "FusionNativeRandomTravel369.h"
+#include "../ModText.h"
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeTravelUltimate370.h"
@@ -137,8 +138,8 @@ void ShowNativeTravelAward369(Board* b,FusionTravelBuff360Award a,float seconds)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||!b->mAdvice||!std::isfinite(seconds)||seconds<=0)return;
  const auto text=a.type==FusionTravelBuff360Type::Advanced?
-  Sexy::StrFormat(_S("Fusion: улучшение %u"),unsigned(a.index+1)):
-  Sexy::StrFormat(_S("Fusion: ультимативное улучшение %u"),unsigned(a.index+1));
+  Sexy::StrFormat((LawnModText::Text("fusion.upgrade_number")).c_str(),unsigned(a.index+1)):
+  Sexy::StrFormat((LawnModText::Text("fusion.ultimate_upgrade_number")).c_str(),unsigned(a.index+1));
  b->DisplayAdvice(text,MESSAGE_STYLE_HINT_TALL_LONG,ADVICE_NONE);
  b->mAdvice->mDuration=int(seconds*100);b->mAdvice->mDisplayTime=b->mAdvice->mDuration;
  LawnNet::NetTrace("Fusion Travel369 award type=%u index=%u duration=%d",unsigned(a.type),a.index,b->mAdvice->mDuration);

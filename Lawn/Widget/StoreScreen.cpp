@@ -68,7 +68,7 @@ StoreScreen::StoreScreen(LawnApp* theApp) : Dialog(nullptr, nullptr, DIALOG_STOR
     mWaitForDialog = false;
     mCoins.DataArrayInitialize(1024U, "coins");
     TodLoadResources("DelayLoad_Store");
-    Resize(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
+    LawnApp::CenterDialog(this, BOARD_WIDTH, BOARD_HEIGHT);
     mPottedPlantSpecs.InitializePottedPlant(SEED_MARIGOLD);
     mPottedPlantSpecs.mDrawVariation = (DrawVariation)RandRangeInt(VARIATION_MARIGOLD_WHITE, VARIATION_MARIGOLD_LIGHT_GREEN);
     mCrazyDaveLastTalkIndex = -1;
@@ -471,18 +471,18 @@ void StoreScreen::Draw(Graphics* g)
     g->DrawImage(Sexy::IMAGE_STORE_SIGN, 285, aStoreSignPosY);
 
     Graphics gBackButton(*g);
-    gBackButton.mTransX = mBackButton->mX + mApp->mDDInterface->mWideScreenOffsetX;
-    gBackButton.mTransY = mBackButton->mY + mApp->mDDInterface->mWideScreenOffsetY;
+    gBackButton.mTransX += mBackButton->mX;
+    gBackButton.mTransY += mBackButton->mY;
     mBackButton->Render(&gBackButton);
 
     Graphics gPrevButton(*g);
-    gPrevButton.mTransX = mPrevButton->mX + mApp->mDDInterface->mWideScreenOffsetX;
-    gPrevButton.mTransY = mPrevButton->mY + mApp->mDDInterface->mWideScreenOffsetY;
+    gPrevButton.mTransX += mPrevButton->mX;
+    gPrevButton.mTransY += mPrevButton->mY;
     mPrevButton->Render(&gPrevButton);
 
     Graphics gNextButton(*g);
-    gNextButton.mTransX = mNextButton->mX + mApp->mDDInterface->mWideScreenOffsetX;
-    gNextButton.mTransY = mNextButton->mY + mApp->mDDInterface->mWideScreenOffsetY;
+    gNextButton.mTransX += mNextButton->mX;
+    gNextButton.mTransY += mNextButton->mY;
     mNextButton->Render(&gNextButton);
 
     if (!mHatchTimer && mHatchOpen)

@@ -94,7 +94,7 @@ public:
 	bool ShowFusionZombie(uint16_t sourceId);
 	bool GetFusionUiSelection(uint16_t& sourceId, size_t& page, bool& plants) const;
 	bool GetFusionNameLayout(int& fontHeight, int& requiredHeight, int& boxHeight) const;
-	bool GetFusionRenderedEntryStatus(bool& russian, bool& portrait, bool& modelPortrait) const;
+	bool GetFusionRenderedEntryStatus(bool& russian, bool& portrait, bool& modelPortrait, bool* translated = nullptr) const;
 
 	virtual void				MouseWheel(int theDelta);
 	virtual void				AddedToManager(WidgetManager* theWidgetManager);

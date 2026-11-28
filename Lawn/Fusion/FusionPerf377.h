@@ -17,7 +17,8 @@ enum class Counter : size_t
     BoardUpdate, BoardDraw, GameObjects, ZombieUpdate, ZombieDraw, SourceWorld,
     NativeNetworkTick, SnapshotAssembly, SnapshotCapture, SnapshotValidate,
     NetManagerUpdate, NetPump, ClientMessage, SnapshotRx, SnapshotApply, SnapshotDecode,
-    NetDrain, EventApply, AudioFoley, AudioLoad, AudioInstance, AudioPlay, Count
+    NetDrain, EventApply, AudioFoley, AudioLoad, AudioInstance, AudioPlay,
+    GeometryBackend, GeometryPrepare, GeometrySubmit, GeometryTriangles, MeshScratchGrowth, Count
 };
 struct Metric {uint64_t calls=0,nanoseconds=0;};
 using Snapshot=std::array<Metric,size_t(Counter::Count)>;

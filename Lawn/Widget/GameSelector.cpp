@@ -1,10 +1,13 @@
 ﻿#include "../Board.h"
+#include "../ModText.h"
+#include "../Fusion/FusionNativeMenu.h"
 #include "GameButton.h"
 #include "StoreScreen.h"
 #include "../ZenGarden.h"
 #include "GameSelector.h"
 #include "../../LawnApp.h"
 #include "../Net/NetManager.h"
+#include "../Net/NetBuildVersion.h"
 #include "AlmanacDialog.h"
 #include "../../Resources.h"
 #include "../System/Music.h"
@@ -44,13 +47,31 @@ public:
 	{ mSelector->MouseDown(mX + x, mY + y, theClickCount); }
 };
 
+class SelectorLanguageButton : public LawnStoneButton
+{
+    GameSelector* mSelector;
+public:
+    SelectorLanguageButton(GameSelector* selector,int id):LawnStoneButton(nullptr,id,selector),mSelector(selector){mHasAlpha=true;}
+    void Update() override
+    {
+        LawnStoneButton::Update();mVisible=mSelector->MainMenuIconsVisible();mMouseVisible=mVisible;
+        SetLabel(mSelector->mApp->GetModLocale()=="en"?_S("EN"):_S("RU"));
+    }
+    void Draw(Graphics* g) override
+    {
+        NetUi::StoneButton(g,Rect(0,0,mWidth,mHeight),_S(""),mIsDown&&mIsOver,mIsOver,false);
+        NetUi::Literal(g,FONT_PICO129,mLabel,mWidth/2+(mIsDown&&mIsOver?1:0),
+            (mHeight+FONT_PICO129->GetAscent())/2-2+(mIsDown&&mIsOver?1:0),NetUi::Cream(),0);
+    }
+};
+
 class SelectorModesButton : public LawnStoneButton
 {
 	GameSelector* mSelector;
 public:
 	SelectorModesButton(GameSelector* theSelector, int theId) :
 		LawnStoneButton(nullptr, theId, theSelector), mSelector(theSelector)
-	{ SetLabel(_S("Gamemodes")); mHasAlpha = true; }
+	{ SetLabel(LawnModText::Text("ui.gamemodes.2")); mHasAlpha = true; }
 	void Update() override
 	{
 		LawnStoneButton::Update();
@@ -58,7 +79,12 @@ public:
 		mMouseVisible = mVisible;
 	}
 	void Draw(Graphics* g) override
-	{ NetUi::StoneButton(g, Rect(0, 0, mWidth, mHeight), mLabel, mIsDown && mIsOver, mIsOver, false); }
+	{
+		NetUi::StoneButton(g, Rect(0, 0, mWidth, mHeight), _S(""), mIsDown && mIsOver, mIsOver, false);
+		NetUi::Literal(g, FONT_BRIANNETOD12, mLabel, mWidth / 2 + (mIsDown && mIsOver ? 1 : 0),
+			(mHeight + FONT_BRIANNETOD12->GetAscent()) / 2 - 5 + (mIsDown && mIsOver ? 1 : 0),
+			mIsOver ? Color(190, 245, 105) : NetUi::Cream(), 0);
+	}
 };
 }
 
@@ -90,6 +116,8 @@ GameSelector::GameSelector(LawnApp* theApp)
 	mCoopHelpIconHitbox->Resize(48, 8, 32, 32);
 	mGameModesButton = new SelectorModesButton(this, GameSelector_GameModes);
 	mGameModesButton->Resize(88, 8, 154, 34);
+	mLanguageButton = new SelectorLanguageButton(this, GameSelector_Language);
+	mLanguageButton->Resize(8, 46, 32, 32);
 	mLevel = 1;
 	mLoading = false;
 	mHasTrophy = false;
@@ -487,18 +515,22 @@ GameSelector::GameSelector(LawnApp* theApp)
 	mDestY = 0;
 #ifdef _HAS_ZOMBATAR
 	mZombatarWidget = new ZombatarWidget(this->mApp);
+	mZombatarWidget->SetVisible(false);
 	mZombatarWidget->Move(800 + mApp->mDDInterface->mWideScreenOffsetX + 0.5f, mApp->mDDInterface->mWideScreenOffsetY + 2.5f);
 #endif
 #ifdef _HAS_ACHIEVEMENTS
 	mAchievementsWidget = new AchievementsWidget(this->mApp);
+	mAchievementsWidget->SetVisible(false);
 	mAchievementsWidget->Move(mApp->mDDInterface->mWideScreenOffsetX + 0.5f, 600 + mApp->mDDInterface->mWideScreenOffsetY + 0.5f);
 #endif
 #ifdef _HAS_MORESCREEN
 	mMoreWidget = new MoreWidget(this->mApp);
+	mMoreWidget->SetVisible(false);
 	mMoreWidget->Move(-800 + mApp->mDDInterface->mWideScreenOffsetX + 0.5f, mApp->mDDInterface->mWideScreenOffsetY + 0.5f);
 #endif
 #ifdef _HAS_LEVELSELECTOR
 	mLevelSelectorWidget = new QuickplayWidget(this->mApp);
+	mLevelSelectorWidget->SetVisible(false);
 	mLevelSelectorWidget->Move(800 + mApp->mDDInterface->mWideScreenOffsetX + 0.5f, mApp->mDDInterface->mWideScreenOffsetY + 0.5f);
 #endif
 	TodHesitationTrace("gameselectorinit");
@@ -507,9 +539,11 @@ GameSelector::GameSelector(LawnApp* theApp)
 //0x449D00¡¢0x449D20
 GameSelector::~GameSelector()
 {
+	if(mApp->mFusionMenuVisuals)mApp->mFusionMenuVisuals->Detach(this);
 	delete mGithubIconHitbox;
 	delete mCoopHelpIconHitbox;
 	delete mGameModesButton;
+	delete mLanguageButton;
 	delete mGithubImage;
 	if (mAdventureButton)
 		delete mAdventureButton;
@@ -767,9 +801,7 @@ void GameSelector::SyncProfile(bool theShowLoading)
 //0x44A650
 void GameSelector::Draw(Graphics* g)
 {
-	if (mApp->GetDialog(Dialogs::DIALOG_STORE) || mApp->GetDialog(Dialogs::DIALOG_ALMANAC))
-		return;
-
+	if(mApp->mFusionMenuVisuals&&mApp->mFusionMenuVisuals->Draw(g,this))return;
 	g->PushState();
 	g->ClearClipRect();
 	g->SetLinearBlend(true);
@@ -970,6 +1002,8 @@ void GameSelector::Draw(Graphics* g)
 //0x44AB50
 void GameSelector::DrawOverlay(Graphics* g)
 {
+	if(!mApp->mFusionMenuVisuals||!mApp->mFusionMenuVisuals->Active(this))
+	{
 	g->PushState();
 	g->SetLinearBlend(true);
 	g->ClearClipRect();
@@ -1231,6 +1265,7 @@ void GameSelector::DrawOverlay(Graphics* g)
 	} 
 
 	g->PopState();
+	}
 	if (mGithubImage && MainMenuIconsVisible())
 	{
 		const Rect anIconRect = GetGithubIconRect();
@@ -1248,6 +1283,16 @@ void GameSelector::DrawOverlay(Graphics* g)
 		g->SetColor(Color(250, 246, 225)); g->FillRect(r);
 		g->SetColor(Color(78, 66, 48)); g->DrawRect(r.mX, r.mY, r.mWidth - 1, r.mHeight - 1);
 		NetUi::Literal(g, FONT_BRIANNETOD16, _S("?"), r.mX + r.mWidth / 2, r.mY + 23, NetUi::Ink(), 0);
+	}
+	if (MainMenuIconsVisible())
+	{
+		Graphics buildGraphics(*g);
+		buildGraphics.ClearClipRect();
+		const SexyString build=StringToSexyString(NET_MOD_BUILD_STRING);
+		auto* font=FONT_BRIANNETOD12;
+		const int right=mApp->mWidth-8, baseline=8+font->GetAscent();
+		NetUi::Literal(&buildGraphics,font,build,right+1,baseline+1,Color(30,27,20),1);
+		NetUi::Literal(&buildGraphics,font,build,right,baseline,Color(250,246,225),1);
 	}
 }
 
@@ -1369,6 +1414,21 @@ void GameSelector::Update()
 		//mZenGardenButton->MarkDirty();
 
 		mSlideCounter--;
+	}
+	if (mSlideCounter == 0 && mDestX == 0 && mDestY == 0)
+	{
+#ifdef _HAS_ZOMBATAR
+		mZombatarWidget->SetVisible(false);
+#endif
+#ifdef _HAS_ACHIEVEMENTS
+		mAchievementsWidget->SetVisible(false);
+#endif
+#ifdef _HAS_MORESCREEN
+		mMoreWidget->SetVisible(false);
+#endif
+#ifdef _HAS_LEVELSELECTOR
+		mLevelSelectorWidget->SetVisible(false);
+#endif
 	}
 #ifdef _HAS_ACHIEVEMENTS
 	mAchievementsWidget->MarkDirty();
@@ -1709,6 +1769,18 @@ void GameSelector::Update()
 	}
 #endif
 	
+    // Main-thread cache and source layout; the original NewLawnButton objects
+    // continue to route native input to their existing listeners.
+    if(mApp->GetContentMode()==LawnFusion::ContentMode::Fusion&&!mLoading&&
+       mApp->mLoadingThreadCompleted&&mSelectorState==SELECTOR_IDLE&&!mApp->mFusionMenuVisuals)
+    {
+        mApp->mFusionMenuVisuals=std::make_unique<LawnFusion::NativeFusionMenu>();
+        std::string error;
+        if(!mApp->mFusionMenuVisuals->Load(mApp,error))
+            LawnNet::NetTrace("Fusion source menu unavailable: %s",error.c_str());
+    }
+    if(mApp->mFusionMenuVisuals&&mApp->mFusionMenuVisuals->Sync(this))SyncButtons();
+
 }
 
 //0x44BB20
@@ -1762,6 +1834,7 @@ void GameSelector::AddedToManager(WidgetManager* theWidgetManager)
 	theWidgetManager->AddWidget(mGithubIconHitbox);
 	theWidgetManager->AddWidget(mCoopHelpIconHitbox);
 	theWidgetManager->AddWidget(mGameModesButton);
+	theWidgetManager->AddWidget(mLanguageButton);
 }
 
 //0x44BCA0
@@ -1771,6 +1844,7 @@ void GameSelector::RemovedFromManager(WidgetManager* theWidgetManager)
 	theWidgetManager->RemoveWidget(mGithubIconHitbox);
 	theWidgetManager->RemoveWidget(mCoopHelpIconHitbox);
 	theWidgetManager->RemoveWidget(mGameModesButton);
+	theWidgetManager->RemoveWidget(mLanguageButton);
 
 	theWidgetManager->RemoveWidget(mAdventureButton);
 	theWidgetManager->RemoveWidget(mMinigameButton);
@@ -2178,6 +2252,11 @@ bool GameSelector::ShouldDoZenTuturialBeforeAdventure()
 //0x44C8C0
 void GameSelector::ButtonDepress(int theId)
 {
+	if (theId == GameSelector_Language)
+	{
+		mApp->ShowUpdateDialog(true);
+		return;
+	}
 	if (theId == GameSelector_GameModes)
 	{
 		mApp->ShowGameModes();
@@ -2200,7 +2279,7 @@ void GameSelector::ButtonDepress(int theId)
 		case GameSelector::GameSelector_Store:
 		case GameSelector::GameSelector_ZenGarden:
 		case GameSelector::GameSelector_ChangeUser:
-			mApp->LawnMessageBox(Dialogs::DIALOG_MESSAGE, _S("Co-op"), _S("Only the host can start games."), _S("[DIALOG_BUTTON_OK]"), _S(""), Dialog::BUTTONS_FOOTER);
+			mApp->LawnMessageBox(Dialogs::DIALOG_MESSAGE, LawnModText::Text("ui.co_op.2").c_str(), LawnModText::Text("ui.only_the_host_can_start_games").c_str(), _S("[DIALOG_BUTTON_OK]"), _S(""), Dialog::BUTTONS_FOOTER);
 			return;
 		default:
 			break;
@@ -2272,6 +2351,11 @@ void GameSelector::ButtonDepress(int theId)
 		mApp->mMusic->MakeSureMusicIsPlaying(MusicTune::MUSIC_TUNE_TITLE_CRAZY_DAVE_MAIN_THEME);
 		break;
 	case GameSelector::GameSelector_ZenGarden:
+		if (mApp->GetContentMode() == LawnFusion::ContentMode::Fusion)
+		{
+			mApp->PreNewGame(GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN, false);
+			break;
+		}
 		mApp->KillGameSelector();
 		mApp->PreNewGame(GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN, false);
 		if (ShouldDoZenTuturialBeforeAdventure())
@@ -2447,6 +2531,7 @@ void GameSelector::SlideTo(int theX, int theY) {
 #ifdef _HAS_ACHIEVEMENTS
 // GOTY @Patoke: 0x450200
 void GameSelector::ShowAchievementsScreen() {
+	mAchievementsWidget->SetVisible(true);
 	SlideTo(0, -600);
 
 	mWidgetManager->SetFocus(mAchievementsWidget);
@@ -2459,6 +2544,7 @@ void GameSelector::ShowAchievementsScreen() {
 #endif
 #ifdef _HAS_ZOMBATAR
 void GameSelector::ShowZombatarScreen() {
+	mZombatarWidget->SetVisible(true);
 	SlideTo(-800, 0);
 	mWidgetManager->SetFocus(mZombatarWidget);
 #if defined(_HAS_LEVELSELECTOR) && defined(_HAS_ZOMBATAR)
@@ -2477,6 +2563,7 @@ void GameSelector::ShowZombatarScreen() {
 #endif
 #ifdef _HAS_MORESCREEN
 void GameSelector::ShowMoreScreen() {
+	mMoreWidget->SetVisible(true);
 	SlideTo(800, 0);
 
 	mWidgetManager->SetFocus(mMoreWidget);
@@ -2486,6 +2573,7 @@ void GameSelector::ShowMoreScreen() {
 #endif
 #ifdef _HAS_LEVELSELECTOR
 void GameSelector::ShowQuickplayScreen() {
+	mLevelSelectorWidget->SetVisible(true);
 	SlideTo(-800, 0);
 
 	mWidgetManager->SetFocus(mLevelSelectorWidget);

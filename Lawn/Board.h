@@ -167,6 +167,7 @@ public:
 	float                           mNetVisualNightBlend = 0.0f;
 	uint8_t                         mNetWeatherLastStormKind = 0;
 	uint16_t                        mNetWeatherLastStormCounter = 0;
+	int mCanonicalCameraX377 = 0; // Local UI only, before the mPaused raw save range.
 	std::unique_ptr<LawnFusion::NativeContext> mFusionNative; // outside the native raw save range
 	std::vector<uint16_t>			mNetMysteryRevealIds;
 	bool							mDrawOnlyCamera;
@@ -302,6 +303,8 @@ public:
 public:
 	Board(LawnApp* theApp);
 	virtual ~Board();
+	void Move(int theNewX,int theNewY) override;
+	int GetCanonicalCameraX377() const { return mCanonicalCameraX377; }
 
 	void							DisposeBoard();
 	int								CountSunBeingCollected();
@@ -327,6 +330,7 @@ public:
 	int								PickRowForNewZombie(ZombieType theZombieType, int theWave);
 	/*inline*/ Zombie*				AddZombie(ZombieType theZombieType, int theFromWave);
 	void							SpawnZombieWave();
+	void                            RustleBushForZombie(Zombie* theZombie);
 	void							RemoveAllZombies();
 	void							RemoveCutsceneZombies();
 	void							SpawnZombiesFromGraves();
@@ -401,6 +405,8 @@ public:
 	void							UpdateSunSpawning();
 	/*inline*/ void					ClearAdvice(AdviceType theHelpIndex);
 	bool							RowCanHaveZombieType(int theRow, ZombieType theZombieType, int theWave);
+	bool                            HasValidZombieRow(ZombieType theZombieType, int theWave);
+	bool                            HasBalloonCounterForDifficulty();
 	/*inline*/ int					NumberZombiesInWave(int theWaveIndex);
 	int								TotalZombiesHealthInWave(int theWaveIndex);
 	void							DrawDebugText(Graphics* g);

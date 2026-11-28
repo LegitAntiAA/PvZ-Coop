@@ -96,6 +96,7 @@ int RunFusionSourceDamage315Tests(int& checks);
 int RunFusionSourceAnimated317Tests(int& checks);
 int RunFusionWaterBridge321Tests(int& checks);
 int RunFusionPuffSpread377Tests(int& checks);
+int RunUpdatePolicy377Tests(int* totalChecks);
 int RunNetTraceLog377Tests(int& checks);
 int RunNativeCompressedSnapshotTests(int& checks);
 int RunFusionZombieBatch313WireTests(int& checks);
@@ -1256,6 +1257,7 @@ int main(int argc, char** argv)
 	gChecks += aFusionCampaign272Result.mChecks;
 	gFailures += aFusionCampaign272Result.mFailures;
     gFailures+=RunFusionPuffSpread377Tests(gChecks);
+    gFailures+=RunUpdatePolicy377Tests(&gChecks);
     gFailures+=RunNetTraceLog377Tests(gChecks);
     gFailures+=RunNativeCompressedSnapshotTests(gChecks);
     gFailures+=RunFusionNextZombie343Tests(gChecks);

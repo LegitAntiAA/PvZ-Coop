@@ -1,4 +1,5 @@
 #include "FusionRuntime.h"
+#include "../ModText.h"
 #include "../../LawnApp.h"
 #include "../Board.h"
 #include "../Net/NetManager.h"
@@ -402,7 +403,7 @@ void FusionRuntime::DrawCard(Sexy::Graphics* g, const Sexy::Rect& rect, FusionPl
         mPresentation.DrawPlantPortrait(g, kind, Sexy::Rect(rect.mX + static_cast<int>(5 * sx), rect.mY + static_cast<int>(12 * sy),
             static_cast<int>(40 * sx), static_cast<int>(41 * sy)));
         NetUi::Literal(g, Sexy::FONT_PICO129, Number(price), rect.mX + static_cast<int>(32 * sx), rect.mY + rect.mHeight - 5, Sexy::Color::Black, 1);
-        if (extra) NetUi::Literal(g, Sexy::FONT_PICO129, _S("EXTRA"), rect.mX + rect.mWidth / 2, rect.mY + 11, Sexy::Color::Black, 0);
+        if (extra) NetUi::Literal(g, Sexy::FONT_PICO129, LawnModText::Text("ui.extra"), rect.mX + rect.mWidth / 2, rect.mY + 11, Sexy::Color::Black, 0);
     }
     if (disabled || cooldown > 0.0f)
     {
@@ -461,7 +462,7 @@ void FusionRuntime::DrawChooser(Sexy::Graphics* g)
     int owned = 0;
     for (const auto& packet : mBank.State().packets) owned += packet.owner == slot;
     const int quota = slot >= 0 && slot < static_cast<int>(kFusionBankPlayers) ? mBank.State().quotas[slot] : 0;
-    NetUi::Literal(g, Sexy::FONT_BRIANNETOD12, LocalCanAct() ? _S("YOUR CARDS: ") + Number(owned) + _S(" / ") + Number(quota) : _S("SPECTATING"),
+    NetUi::Literal(g, Sexy::FONT_BRIANNETOD12, LocalCanAct() ? LawnModText::Text("ui.your_cards") + Number(owned) + _S(" / ") + Number(quota) : LawnModText::Text("ui.spectating"),
         panel.mX + 229, panel.mY + 55, NetUi::Cream(), 0);
     for (size_t i = 0; i < mDescriptor.eligible.size(); ++i)
     {
@@ -476,9 +477,9 @@ void FusionRuntime::DrawChooser(Sexy::Graphics* g)
     }
     const bool mystery = slot >= 0 && slot < static_cast<int>(kFusionBankPlayers) && (mBank.State().mysteryMask & (1U << slot));
     const auto random = MysteryButtonRect(); const auto ready = ReadyButtonRect();
-    DrawNativeButton(g, mMysteryButton, 1, random, mystery ? _S("MANUAL") : _S("MYSTERY ?"), !LocalCanAct() || quota == 0);
+    DrawNativeButton(g, mMysteryButton, 1, random, mystery ? LawnModText::Text("ui.manual") : LawnModText::Text("ui.mystery"), !LocalCanAct() || quota == 0);
     const bool isReady = slot >= 0 && slot < static_cast<int>(kFusionBankPlayers) && (mBank.State().readyMask & (1U << slot));
-    DrawNativeButton(g, mReadyButton, 2, ready, isReady ? _S("NOT READY") : _S("READY"), !LocalCanAct() || owned != quota);
+    DrawNativeButton(g, mReadyButton, 2, ready, isReady ? LawnModText::Text("ui.not_ready") : LawnModText::Text("ui.ready"), !LocalCanAct() || owned != quota);
     int countReady = 0, countPlayers = 0;
     for (int i = 0; i < static_cast<int>(kFusionBankPlayers); ++i)
     { countReady += (mBank.State().readyMask >> i) & 1; countPlayers += (mBank.State().activeMask >> i) & 1; }
@@ -544,11 +545,11 @@ void FusionRuntime::Draw(Sexy::Graphics* g)
     DrawNativeButton(g, mMenuButton, 3, menu, _S("[MENU_BUTTON]"), false);
     if (Phase() == FusionBankPhase::Choosing) DrawChooser(g);
     else if (Phase() == FusionBankPhase::Intro)
-        NetUi::Literal(g, Sexy::FONT_DWARVENTODCRAFT24, _S("READY... SET..."), mApp->mWidth / 2, mApp->mHeight / 2, NetUi::Cream(), 0);
+        NetUi::Literal(g, Sexy::FONT_DWARVENTODCRAFT24, LawnModText::Text("ui.ready_set"), mApp->mWidth / 2, mApp->mHeight / 2, NetUi::Cream(), 0);
     if (mPaused)
     {
         g->SetColor(Sexy::Color(0, 0, 0, 120)); g->FillRect(0, 0, mApp->mWidth, mApp->mHeight);
-        NetUi::Literal(g, Sexy::FONT_DWARVENTODCRAFT24, _S("PAUSED"), mApp->mWidth / 2, mApp->mHeight / 2, NetUi::Cream(), 0);
+        NetUi::Literal(g, Sexy::FONT_DWARVENTODCRAFT24, LawnModText::Text("ui.paused"), mApp->mWidth / 2, mApp->mHeight / 2, NetUi::Cream(), 0);
     }
     if (!mNotice.empty()) NetUi::Literal(g, Sexy::FONT_BRIANNETOD12, Sexy::StringToSexyString(mNotice), mApp->mWidth / 2, mApp->mHeight - 15, NetUi::Cream(), 0);
     if (mShovelSelected && Phase() == FusionBankPhase::Playing && !mPaused && !mApp->GetDialogCount() && !mApp->mNetChatTyping && mMouseX >= 0 && mMouseY >= 0)

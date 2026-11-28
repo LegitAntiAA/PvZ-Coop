@@ -1,4 +1,5 @@
 #include "TodFoley.h"
+#include "../Lawn/Fusion/FusionPerf377.h"
 #include "TodDebug.h"
 #include "TodCommon.h"
 #include "../SexyAppFramework/SoundManager.h"
@@ -233,6 +234,7 @@ FoleyInstance* SoundSystemGetFreeInstanceIndex(TodFoley* theSoundSystem, FoleyTy
 //0x515020
 void TodFoley::PlayFoleyPitch(FoleyType theFoleyType, float thePitch)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::AudioFoley, LawnFusion::Perf377::Enabled() && Sexy::gSexyAppBase && GetCurrentThreadId()==Sexy::gSexyAppBase->mPrimaryThreadId);
 	FoleyParams* aFoleyParams = LookupFoley(theFoleyType);
 	SoundSystemReleaseFinishedInstances(this);  // 释放已播放完成的音效实例
 	if (SoundSystemHasFoleyPlayedTooRecently(this, theFoleyType) && !TestBit(aFoleyParams->mFoleyFlags, FoleyFlags::FOLEYFLAGS_LOOP))

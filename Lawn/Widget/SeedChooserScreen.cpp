@@ -1,4 +1,5 @@
 #include "../Board.h"
+#include "../ModText.h"
 #include "../Zombie.h"
 #include "GameButton.h"
 #include "StoreScreen.h"
@@ -677,11 +678,11 @@ void SeedChooserScreen::CoopDrawPvpWaiting(Graphics* g)
 	aScreenG.mTransY -= mY;
 	const int aCenter = mApp->mWidth / 2;
 	NetUi::Paper(&aScreenG, mCoopWaitingPaper, Rect(aCenter - 230, 215, 460, 172));
-	TodDrawString(&aScreenG, _S("WAITING FOR PLANTS"), aCenter, 257,
+	TodDrawString(&aScreenG, LawnModText::Text("ui.waiting_for_plants"), aCenter, 257,
 		FONT_DWARVENTODCRAFT15, NetUi::Ink(), DS_ALIGN_CENTER);
-	TodDrawString(&aScreenG, _S("The plant team is choosing its seeds."), aCenter, 300,
+	TodDrawString(&aScreenG, LawnModText::Text("ui.the_plant_team_is_choosing_its_seeds"), aCenter, 300,
 		FONT_BRIANNETOD16, NetUi::Ink(), DS_ALIGN_CENTER);
-	TodDrawString(&aScreenG, _S("Press ready when you are prepared."), aCenter, 342,
+	TodDrawString(&aScreenG, LawnModText::Text("ui.press_ready_when_you_are_prepared"), aCenter, 342,
 		FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_CENTER);
 	if (mCoopChooserActive)
 	{
@@ -1618,7 +1619,7 @@ void SeedChooserScreen::CoopRefreshStartButton()
     const bool aCanReady = CoopCanReady();
     EnableStartButton(aCanReady);
     const bool aReady = aNet->IsMyReady();
-    mStartButton->SetLabel(StrFormat(_S("%d/%d ready"),
+    mStartButton->SetLabel(StrFormat((LawnModText::Text("ui.d_d_ready")).c_str(),
         aNet->GetReadyCount(), aNet->GetReadyEligibleCount()));
     mStartButton->SetFont(FONT_BRIANNETOD12);
     const Color aColor = aReady ? Color(115, 255, 110) : Color(255, 110, 95);
@@ -1627,7 +1628,7 @@ void SeedChooserScreen::CoopRefreshStartButton()
     const int aSlot = aNet->GetMySlot();
     mRandomButton->mBtnNoDraw = CoopIsPvpZombieWaiting();
     mRandomButton->Resize(332 + mApp->mDDInterface->mWideScreenOffsetX, 545 + mApp->mDDInterface->mWideScreenOffsetY, 100, 42);
-    mRandomButton->SetLabel(mCoopMysteryRequestPending ? _S("WAIT...") : aNet->IsChooserMystery(aSlot) ? _S("MANUAL") : _S("MYSTERY ?"));
+    mRandomButton->SetLabel(mCoopMysteryRequestPending ? LawnModText::Text("ui.wait") : aNet->IsChooserMystery(aSlot) ? LawnModText::Text("ui.manual") : LawnModText::Text("ui.mystery"));
     if (mNativeFusionChooser)
     {
         const auto* context = LawnFusion::GetNativeContext(mBoard);
@@ -1772,12 +1773,12 @@ void SeedChooserScreen::ShowToolTip()
 			mRandomButton->mWidth, mRandomButton->mHeight).Contains(mLastMouseX, mLastMouseY)) ||
 			CoopMysteryHitTest(mLastMouseX, mLastMouseY, aMysterySlot)))
 	{
-		mToolTip->SetTitle(_S("Mystery seeds"));
+		mToolTip->SetTitle(LawnModText::Text("ui.mystery_seeds"));
 		const int aSlot = mApp->mNetManager->GetMySlot();
 		const bool aTooFew = !mApp->mNetManager->IsChooserMystery(aSlot) &&
 			mApp->mNetManager->mChooserPickQuota[aSlot] - (aSlot == 0 ? CoopCountGlobalFixedPicks() : 0) > mBoard->GetMysteryPoolCapacity();
-		mToolTip->SetLabel(aTooFew ? _S("Not enough unlocked plants. Choose your seeds manually.") :
-            _S("Revealed when play begins. Random cards cost 7-55% less, depending on difficulty. Press MANUAL to clear them and choose your own."));
+		mToolTip->SetLabel(aTooFew ? LawnModText::Text("ui.not_enough_unlocked_plants_choose_your_seeds_manually") :
+            LawnModText::Text("ui.revealed_when_play_begins_random_cards_cost_7_55_less_depending_on_diffi"));
 		mToolTip->SetWarningText(_S(""));
 		const int aPadding = 8;
 		const bool aOverButton = Rect(mRandomButton->mX, mRandomButton->mY,

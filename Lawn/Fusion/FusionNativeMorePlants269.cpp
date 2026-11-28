@@ -5,6 +5,7 @@
 #include "FusionNativeProducer.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNativeDroppedCards269.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativePlacement.h"
@@ -47,7 +48,8 @@ std::vector<Plant*> PresentRecipients(Plant* p)
  {bool flying=false,pumpkin=false,pot=false,lily=false;if(GetNativeRemaining269PlantTags(q,flying,pumpkin,pot,lily)&&!flying&&!pumpkin&&!pot&&!lily)found.push_back(q);}return found;}
 bool PresentReady(Plant* p,const std::vector<Plant*>& recipients)
 {
- if(NativeMore269PresentSuperRandom(p)||!CanCreateNativeRemaining269DroppedCard(p->mBoard,256))return false;
+ if(NativeMore269PresentSuperRandom(p)||!CanCreateNativeRemaining269DroppedCard(p->mBoard,256)||
+    !EnsureNativeSourceEffect269(p->mBoard,11))return false;
  bool ready=true;
  for(auto k:FusionPresent269AllCandidates())
  {if(!CanSpawnNativeMore269Plant(p->mBoard,k))ready=false;
@@ -70,6 +72,9 @@ bool Present(Plant* p)
    if(FindFusionRecipe(GetNativePlantData(target)->kind,chosen))break;
    pool.erase(pool.begin()+draw);}}
  auto* b=p->mBoard;const int col=p->mPlantCol,row=p->mRow;float x=0,y=0;if(!p->GetShadowCenter(x,y))return false;
+ // Present.AnimEvent creates the genuine source11 at Shadow+(0,.3,0)
+ // before Die; the existing reliable particle event outlives the gift actor.
+ SpawnNativeSourceEffect269(b,11,x,y-float(.3*GetNativeFusionPixelsY(b)),p->mRenderOrder,true);
  p->Die(); // SOURCE AnimEvent dies before all factory attempts.
  NativePlantData fresh;fresh.kind=chosen;fresh.owner=LawnNet::NET_SHARED_OWNER;
  if(chosen==6){TrySpawnNativeFusionPlant(b,col,row,fresh);TrySpawnNativeFusionPlant(b,col,row,fresh);}

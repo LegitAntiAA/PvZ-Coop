@@ -1,4 +1,5 @@
 #include "NetOnlineDialog.h"
+#include "../ModText.h"
 #include "GameButton.h"
 #include "../../LawnApp.h"
 #include "../../Resources.h"
@@ -22,19 +23,19 @@ SexyString OnlineFailure(NetManager* theNet, const SexyString& theFallback)
 {
     NetOnline* anOnline = theNet->GetOnline();
     const std::string aDetail = anOnline ? anOnline->GetLastErrorMessage() : std::string();
-    return aDetail.empty() ? theFallback : StringToSexyString(aDetail);
+    return aDetail.empty() ? theFallback : LawnModText::FromLiteral(StringToSexyString(aDetail));
 }
 
 SexyString RoomError(const std::string& theCode)
 {
-    if (theCode == "wrong-password") return _S("That password is incorrect. Please try again.");
-    if (theCode == "room-full") return _S("This room is full. Choose another room or refresh.");
-    if (theCode == "room-not-found") return _S("This room has closed. Refresh to find another.");
-    if (theCode == "version-mismatch") return _S("This room uses a different mod version.");
-    if (theCode == "rate-limit" || theCode == "password-retry-later") return _S("Please wait a moment before trying again.");
-    if (theCode == "directory-full") return _S("Online rooms are busy. Please try again shortly.");
-    if (theCode == "direct-connection-failed") return _S("Could not reach this room. Try again or another network.");
-    return _S("The room could not be opened. Please try again.");
+    if (theCode == "wrong-password") return LawnModText::Text("ui.that_password_is_incorrect_please_try_again");
+    if (theCode == "room-full") return LawnModText::Text("ui.this_room_is_full_choose_another_room_or_refresh");
+    if (theCode == "room-not-found") return LawnModText::Text("ui.this_room_has_closed_refresh_to_find_another");
+    if (theCode == "version-mismatch") return LawnModText::Text("ui.this_room_uses_a_different_mod_version");
+    if (theCode == "rate-limit" || theCode == "password-retry-later") return LawnModText::Text("ui.please_wait_a_moment_before_trying_again");
+    if (theCode == "directory-full") return LawnModText::Text("ui.online_rooms_are_busy_please_try_again_shortly");
+    if (theCode == "direct-connection-failed") return LawnModText::Text("ui.could_not_reach_this_room_try_again_or_another_network");
+    return LawnModText::Text("ui.the_room_could_not_be_opened_please_try_again");
 }
 }
 
@@ -61,11 +62,11 @@ public:
                 13, aRect.mY + 18, NetUi::Ink());
             TodDrawString(g, StrFormat(_S("%d / %d"), aRoom.mPlayers, aRoom.mMaxPlayers),
                 mWidth - 13, aRect.mY + 18, FONT_BRIANNETOD16, NetUi::Ink(), DS_ALIGN_RIGHT);
-            const SexyString aHost = _S("Host: ") + StringToSexyString(aRoom.mHost);
+            const SexyString aHost = LawnModText::Text("ui.host") + StringToSexyString(aRoom.mHost);
             TodDrawString(g, FitOnlineText(aHost, mWidth - 175), 13, aRect.mY + 34,
                 FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_LEFT);
-            const SexyString aState = aRoom.mPlayers >= aRoom.mMaxPlayers ? _S("FULL") :
-                aRoom.mPlaying ? _S("PLAYING") : aRoom.mHasPassword ? _S("PASSWORD") : _S("OPEN LOBBY");
+            const SexyString aState = aRoom.mPlayers >= aRoom.mMaxPlayers ? LawnModText::Text("ui.full") :
+                aRoom.mPlaying ? LawnModText::Text("ui.playing") : aRoom.mHasPassword ? LawnModText::Text("ui.password") : LawnModText::Text("ui.open_lobby");
             TodDrawString(g, aState, mWidth - 13, aRect.mY + 34,
                 FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_RIGHT);
         }
@@ -89,8 +90,8 @@ public:
 }
 
 NetOnlineDialog::NetOnlineDialog(LawnApp* theApp, bool theTutorialPreview) :
-    LawnDialog(theApp, Dialogs::DIALOG_COOP_ONLINE, true, _S("ONLINE ROOMS"),
-        _S(""), _S("CLOSE"), Dialog::BUTTONS_FOOTER),
+    LawnDialog(theApp, Dialogs::DIALOG_COOP_ONLINE, true, LawnModText::Text("ui.online_rooms"),
+        _S(""), LawnModText::Text("ui.close"), Dialog::BUTTONS_FOOTER),
     mPage(0), mRowsPerPage(6), mMaxPlayers(4), mLastActionTick(0), mAttemptedRoom(false), mPendingAction(0)
 {
     mPassword = new EditWidget(202, this);
@@ -110,7 +111,7 @@ NetOnlineDialog::NetOnlineDialog(LawnApp* theApp, bool theTutorialPreview) :
     mCreatePassword->mMaxChars = 64;
     mCreatePassword->mPasswordChar = '*';
     mRoomName->mMaxChars = 32;
-    mRoomName->SetText(StringToSexyString(theApp->mNetManager->mConfig.mNick) + _S("'s room"));
+    mRoomName->SetText(StringToSexyString(theApp->mNetManager->mConfig.mNick) + LawnModText::Text("ui.s_room"));
 
     mRoomList = new RoomList(this);
     static int aListColors[][3] = {
@@ -121,12 +122,12 @@ NetOnlineDialog::NetOnlineDialog(LawnApp* theApp, bool theTutorialPreview) :
     mRoomList->mItemHeight = 44;
     mRoomList->mDrawSelectWhenHilited = true;
 
-    mConnect = new OnlineButton(REFRESH, this, _S("REFRESH"));
-    mJoin = new OnlineButton(JOIN, this, _S("JOIN ROOM"));
-    mCreate = new OnlineButton(CREATE, this, _S("CREATE"));
-    mCapacity = new OnlineButton(CAPACITY, this, _S("4 PLAYERS"));
-    mPrevious = new OnlineButton(PREV, this, _S("PREV"));
-    mNext = new OnlineButton(NEXT, this, _S("NEXT"));
+    mConnect = new OnlineButton(REFRESH, this, LawnModText::Text("ui.refresh"));
+    mJoin = new OnlineButton(JOIN, this, LawnModText::Text("ui.join_room"));
+    mCreate = new OnlineButton(CREATE, this, LawnModText::Text("ui.create"));
+    mCapacity = new OnlineButton(CAPACITY, this, LawnModText::Text("ui.4_players"));
+    mPrevious = new OnlineButton(PREV, this, LawnModText::Text("ui.prev"));
+    mNext = new OnlineButton(NEXT, this, LawnModText::Text("ui.next"));
 
     const int aFrameEdges = IMAGE_DIALOG_TOPLEFT->mWidth + IMAGE_DIALOG_TOPRIGHT->mWidth;
     const int aFrameTile = IMAGE_DIALOG_TOPMIDDLE->mWidth;
@@ -195,8 +196,8 @@ void NetOnlineDialog::RebuildRoomList()
         const NetOnlineRoom& aRoom = mRooms[i];
         SexyString aName = FitOnlineText(StringToSexyString(aRoom.mName), 330);
         SexyString aLine = aName + StrFormat(_S("   %d/%d   "), aRoom.mPlayers, aRoom.mMaxPlayers) +
-            (aRoom.mHasPassword ? _S("PASSWORD") : _S("OPEN")) +
-            (aRoom.mPlaying ? _S("   WATCH") : _S("   LOBBY"));
+            (aRoom.mHasPassword ? LawnModText::Text("ui.password") : LawnModText::Text("ui.open")) +
+            (aRoom.mPlaying ? LawnModText::Text("ui.watch") : LawnModText::Text("ui.lobby"));
         const int anIndex = mRoomList->AddLine(aLine, false);
         if (aRoom.mId == mSelectedRoom)
             aSelection = anIndex;
@@ -239,7 +240,7 @@ void NetOnlineDialog::Update()
     const std::string aDetail = anOnline ? anOnline->GetLastErrorMessage() : std::string();
     if (!aDetail.empty() && (aDetail != mOnlineErrorStamp || mPendingAction))
     {
-        mError = StringToSexyString(aDetail);
+        mError = LawnModText::FromLiteral(StringToSexyString(aDetail));
         mPendingAction = 0;
     }
     mOnlineErrorStamp = aDetail;
@@ -250,7 +251,7 @@ void NetOnlineDialog::Update()
     }
     if (mPendingAction && (!anOnline || (!anOnline->IsConnected() && !anOnline->IsConnecting())))
     {
-        mError = _S("The connection was interrupted. Please try Refresh.");
+        mError = LawnModText::Text("ui.the_connection_was_interrupted_please_try_refresh");
         mPendingAction = 0;
     }
     int aRows = 6;
@@ -275,17 +276,17 @@ void NetOnlineDialog::Update()
     }
     SyncRooms();
     const bool aCanAct = anOnline && anOnline->IsConnected() && !aNet->IsActive() && !mPendingAction;
-    mConnect->SetLabel(anOnline && anOnline->IsConnecting() ? _S("SEARCHING...") : _S("REFRESH"));
+    mConnect->SetLabel(anOnline && anOnline->IsConnecting() ? LawnModText::Text("ui.searching") : LawnModText::Text("ui.refresh"));
     mConnect->SetDisabled(aNet->IsActive() || (anOnline && anOnline->IsConnecting()));
     mCreate->SetDisabled(!aCanAct);
     mCapacity->SetDisabled(!aCanAct);
-    mCreate->SetLabel(mPendingAction == CREATE ? _S("CREATING...") : _S("CREATE"));
+    mCreate->SetLabel(mPendingAction == CREATE ? LawnModText::Text("ui.creating") : LawnModText::Text("ui.create"));
     const int aSelectedIndex = mPage * mRowsPerPage + mRoomList->mSelectIdx;
     const NetOnlineRoom* aSelected = aSelectedIndex >= 0 && aSelectedIndex < (int)mRooms.size() ? &mRooms[aSelectedIndex] : nullptr;
     mJoin->SetDisabled(!aCanAct || !aSelected || aSelected->mPlayers >= aSelected->mMaxPlayers);
-    mJoin->SetLabel(mPendingAction == JOIN ? _S("JOINING...") :
-        aSelected && aSelected->mPlaying ? _S("WATCH GAME") : _S("JOIN ROOM"));
-    mCapacity->SetLabel(StrFormat(_S("%d PLAYERS"), mMaxPlayers));
+    mJoin->SetLabel(mPendingAction == JOIN ? LawnModText::Text("ui.joining") :
+        aSelected && aSelected->mPlaying ? LawnModText::Text("ui.watch_game") : LawnModText::Text("ui.join_room"));
+    mCapacity->SetLabel(StrFormat(LawnModText::Text("ui.d_players").c_str(), mMaxPlayers));
     MarkDirty();
 }
 
@@ -294,20 +295,20 @@ void NetOnlineDialog::Draw(Graphics* g)
     LawnDialog::Draw(g);
     const Color aText(240, 228, 190);
     NetUi::Paper(g, mPaperImage, Rect(494, 172, 245, 264));
-    TodDrawString(g, StrFormat(_S("ROOMS  %d"), (int)mRooms.size()), 40, 161,
+    TodDrawString(g, StrFormat(LawnModText::Text("ui.rooms_d").c_str(), (int)mRooms.size()), 40, 161,
         FONT_BRIANNETOD16, aText, DS_ALIGN_LEFT);
-    TodDrawString(g, _S("CREATE A ROOM"), 616, 161, FONT_BRIANNETOD16, aText, DS_ALIGN_CENTER);
-    TodDrawString(g, _S("ROOM NAME"), 512, 202, FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
-    TodDrawString(g, _S("PASSWORD (OPTIONAL)"), 512, 269, FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
-    TodDrawString(g, _S("PASSWORD"), 40, 468, FONT_BRIANNETOD12, aText, DS_ALIGN_LEFT);
+    TodDrawString(g, LawnModText::Text("ui.create_a_room"), 616, 161, FONT_BRIANNETOD16, aText, DS_ALIGN_CENTER);
+    TodDrawString(g, LawnModText::Text("ui.room_name"), 512, 202, FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
+    TodDrawString(g, LawnModText::Text("ui.password_optional"), 512, 269, FONT_BRIANNETOD12, NetUi::Ink(), DS_ALIGN_LEFT);
+    TodDrawString(g, LawnModText::Text("ui.password"), 40, 468, FONT_BRIANNETOD12, aText, DS_ALIGN_LEFT);
     NetOnline* anOnline = mApp->mNetManager->GetOnline();
-    const SexyString aStatus = mApp->mNetManager->IsActive() ? _S("Leave your current game to join another room.") :
-        mPendingAction == CREATE ? _S("Opening your new room...") :
-        mPendingAction == JOIN ? _S("Joining your friend...") :
-        anOnline && anOnline->IsConnecting() ? _S("Looking for online rooms...") :
-        anOnline && anOnline->IsConnected() ? _S("Choose a room, or invite friends to a new one.") :
-        _S("Online play is unavailable. Refresh to try again.");
-    TodDrawString(g, FitOnlineText(mError.empty() ? aStatus : _S("Connection needs attention. See the message below."), 550), 40, 139,
+    const SexyString aStatus = mApp->mNetManager->IsActive() ? LawnModText::Text("ui.leave_your_current_game_to_join_another_room") :
+        mPendingAction == CREATE ? LawnModText::Text("ui.opening_your_new_room") :
+        mPendingAction == JOIN ? LawnModText::Text("ui.joining_your_friend") :
+        anOnline && anOnline->IsConnecting() ? LawnModText::Text("ui.looking_for_online_rooms") :
+        anOnline && anOnline->IsConnected() ? LawnModText::Text("ui.choose_a_room_or_invite_friends_to_a_new_one") :
+        LawnModText::Text("ui.online_play_is_unavailable_refresh_to_try_again");
+    TodDrawString(g, FitOnlineText(mError.empty() ? aStatus : LawnModText::Text("ui.connection_needs_attention_see_the_message_below"), 550), 40, 139,
         FONT_BRIANNETOD12, mError.empty() ? aText : Color(255, 150, 130), DS_ALIGN_LEFT);
     if (!mError.empty())
     {
@@ -322,9 +323,9 @@ void NetOnlineDialog::Draw(Graphics* g)
         const Rect aListRect(mRoomList->mX, mRoomList->mY, mRoomList->mWidth, mRoomList->mHeight);
         NetUi::Paper(g, mPaperImage, aListRect);
         const int aCaptionY = aListRect.mY + aListRect.mHeight / 2 - 19;
-        TodDrawString(g, anOnline && anOnline->IsConnecting() ? _S("FINDING YOUR NEIGHBORS...") : _S("NO ROOMS YET"),
+        TodDrawString(g, anOnline && anOnline->IsConnecting() ? LawnModText::Text("ui.finding_your_neighbors") : LawnModText::Text("ui.no_rooms_yet"),
             aListRect.mX + aListRect.mWidth / 2, aCaptionY, FONT_BRIANNETOD16, NetUi::Ink(), DS_ALIGN_CENTER);
-        TodDrawString(g, _S("Create the first room and invite a friend!"),
+        TodDrawString(g, LawnModText::Text("ui.create_the_first_room_and_invite_a_friend"),
             aListRect.mX + aListRect.mWidth / 2, aCaptionY + 31, FONT_BRIANNETOD12, NetUi::MutedInk(), DS_ALIGN_CENTER);
     }
 }
@@ -369,19 +370,19 @@ void NetOnlineDialog::ButtonDepress(int theId)
         if (anOnline && anOnline->IsConnected())
             anOnline->RefreshRooms();
         else if (!aNet->ConnectOnlineDirectory())
-            mError = OnlineFailure(aNet, _S("Online play is unavailable. Please try again."));
+            mError = OnlineFailure(aNet, LawnModText::Text("ui.online_play_is_unavailable_please_try_again"));
         return;
     }
     if (!anOnline || !anOnline->IsConnected())
     {
-        mError = OnlineFailure(aNet, _S("Online play is unavailable. Please try Refresh."));
+        mError = OnlineFailure(aNet, LawnModText::Text("ui.online_play_is_unavailable_please_try_refresh"));
         return;
     }
     if (mPendingAction || aNet->IsActive()) return;
     const std::string aPassword = SexyStringToStringFast(theId == CREATE ? mCreatePassword->mString : mPassword->mString);
     if (aPassword.size() > 64)
     {
-        mError = _S("That password is too long. Please shorten it.");
+        mError = LawnModText::Text("ui.that_password_is_too_long_please_shorten_it");
         return;
     }
     if (theId == CREATE)
@@ -389,20 +390,20 @@ void NetOnlineDialog::ButtonDepress(int theId)
         std::string aName;
         if (!NetNormalizeUtf8(SexyStringToStringFast(mRoomName->mString), 64, 32, true, aName) || aName.empty())
         {
-            mError = _S("Enter a room name (up to 32 characters).");
+            mError = LawnModText::Text("ui.enter_a_room_name_up_to_32_characters");
             return;
         }
         mAttemptedRoom = aNet->CreateOnlineRoom(aName, aPassword, mMaxPlayers);
         if (mAttemptedRoom) mPendingAction = CREATE;
         if (!mAttemptedRoom)
-            mError = OnlineFailure(aNet, _S("Could not create the room. Please try again."));
+            mError = OnlineFailure(aNet, LawnModText::Text("ui.could_not_create_the_room_please_try_again"));
     }
     else if (theId == JOIN && !mSelectedRoom.empty())
     {
         mAttemptedRoom = aNet->JoinOnlineRoom(mSelectedRoom, aPassword);
         if (mAttemptedRoom) mPendingAction = JOIN;
         if (!mAttemptedRoom)
-            mError = OnlineFailure(aNet, _S("Could not join the room. Check password, capacity and status."));
+            mError = OnlineFailure(aNet, LawnModText::Text("ui.could_not_join_the_room_check_password_capacity_and_status"));
     }
 }
 

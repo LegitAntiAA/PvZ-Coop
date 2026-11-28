@@ -849,8 +849,24 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
     case FusionCommandKind::Ready: changed = context->selection.SetReady(command.epoch, slot, command.enabled); break;
     default: return false;
     }
-    if (!changed) return false;
+    if (!changed)
+    {
+        if(command.action==FusionCommandKind::Choose&&board->mApp->CoopSmokeActive())
+        {
+            const auto& state=context->selection.State();
+            const auto owned=std::count_if(state.packets.begin(),state.packets.end(),[&](const auto& p){return p.owner==slot;});
+            const bool eligible=std::any_of(context->eligible.begin(),context->eligible.end(),[&](const auto& p){return p.kind==command.kind&&p.isExtra==command.isExtra;});
+            const bool duplicate=std::any_of(state.packets.begin(),state.packets.end(),[&](const auto& p){return !p.mysteryPending&&p.kind==command.kind&&p.isExtra==command.isExtra;});
+            LawnNet::NetTrace("FUSION_CHOOSE_REJECT377 stage=policy slot=%d kind=%u extra=%d epoch=%u bankEpoch=%u phase=%u active=%u mystery=%u owned=%zu quota=%u total=%zu target=%u next=%u eligible=%d duplicate=%d",
+                slot,unsigned(command.kind),command.isExtra?1:0,command.epoch,state.epoch,unsigned(state.phase),unsigned(state.activeMask),unsigned(state.mysteryMask),
+                size_t(owned),unsigned(state.quotas[slot]),state.packets.size(),unsigned(state.targetCount),state.nextPacketId,eligible?1:0,duplicate?1:0);
+        }
+        return false;
+    }
     if (SyncPackets(board, *context)) return true;
+    if(command.action==FusionCommandKind::Choose&&board->mApp->CoopSmokeActive())
+        LawnNet::NetTrace("FUSION_CHOOSE_REJECT377 stage=sync slot=%d kind=%u extra=%d packets=%zu; authoritative selection will rollback",
+            slot,unsigned(command.kind),command.isExtra?1:0,context->selection.State().packets.size());
     context->selection = std::move(previous);
     return false;
 }

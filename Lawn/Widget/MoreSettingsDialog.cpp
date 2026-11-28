@@ -1,4 +1,5 @@
 #include "MoreSettingsDialog.h"
+#include "../ModText.h"
 #include "../../LawnApp.h"
 #include "../../ConstEnums.h"
 #include "../../SexyAppFramework/Slider.h"
@@ -28,7 +29,7 @@ double SliderFromAlpha(int theAlpha)
 }
 
 MoreSettingsDialog::MoreSettingsDialog(LawnApp* theApp) :
-	LawnDialog(theApp, Dialogs::DIALOG_MORESETTINGS, true, _S("CO-OP APPEARANCE"), _S(""), _S("CLOSE"), Dialog::BUTTONS_FOOTER)
+	LawnDialog(theApp, Dialogs::DIALOG_MORESETTINGS, true, LawnModText::Text("ui.co_op_appearance"), _S(""), LawnModText::Text("ui.close"), Dialog::BUTTONS_FOOTER)
 {
 	mApp = theApp;
 	mSavePending = false;
@@ -98,9 +99,9 @@ void MoreSettingsDialog::Draw(Graphics* g)
 	NetConfig aDefaults;
 	const NetConfig& aConfig = mApp->mNetManager ? mApp->mNetManager->mConfig : aDefaults;
 
-	TodDrawString(g, _S("HELD PLANT TINT"), 255, 138, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_RIGHT);
-	TodDrawString(g, _S("HOTBAR TINT"), 255, 188, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_RIGHT);
-	TodDrawString(g, _S("DARK OUTLINE"), 255, 238, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_RIGHT);
+	TodDrawString(g, LawnModText::Text("ui.held_plant_tint"), 255, 138, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_RIGHT);
+	TodDrawString(g, LawnModText::Text("ui.hotbar_tint"), 255, 188, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_RIGHT);
+	TodDrawString(g, LawnModText::Text("ui.dark_outline"), 255, 238, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_RIGHT);
 	TodDrawString(g, StrFormat(_S("%d%%"), aConfig.mHeldPlantTintAlpha * 100 / 255), 445, 138,
 		FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_LEFT);
 	TodDrawString(g, StrFormat(_S("%d%%"), aConfig.mHotbarTintAlpha * 100 / 255), 445, 188,
@@ -108,7 +109,7 @@ void MoreSettingsDialog::Draw(Graphics* g)
 	TodDrawString(g, StrFormat(_S("%d%%"), aConfig.mHeldPlantOutlineAlpha * 100 / 255), 445, 238,
 		FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_LEFT);
 
-	TodDrawString(g, _S("LIVE PREVIEW"), 300, 276, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_CENTER);
+	TodDrawString(g, LawnModText::Text("ui.live_preview"), 300, 276, FONT_DWARVENTODCRAFT18, aTextColor, DS_ALIGN_CENTER);
 	NetUi::Paper(g, mPaperImage, Rect(130, 288, 340, 96));
 	DrawSeedPacket(g, 155.0f, 292.0f, SeedType::SEED_SUNFLOWER, SeedType::SEED_NONE,
 		0.0f, 255, false, false);
@@ -132,8 +133,8 @@ void MoreSettingsDialog::Draw(Graphics* g)
 	mPreviewReanim->mColorOverride = Color(aPreviewColor.r, aPreviewColor.g,
 		aPreviewColor.b, aConfig.mHeldPlantTintAlpha);
 	mPreviewReanim->Draw(g);
-	TodDrawString(g, mSaveFailed ? _S("Could not save. Please try again.") :
-		mSavePending ? _S("Saving your changes...") : _S("Your changes are saved automatically."),
+	TodDrawString(g, mSaveFailed ? LawnModText::Text("ui.could_not_save_please_try_again") :
+		mSavePending ? LawnModText::Text("ui.saving_your_changes") : LawnModText::Text("ui.your_changes_are_saved_automatically"),
 		300, 419, FONT_BRIANNETOD12, mSaveFailed ? Color(255, 160, 140) : aTextColor, DS_ALIGN_CENTER);
 }
 

@@ -3,6 +3,7 @@
 #include "NetManager.h"
 #include "NetCommon.h"
 #include "../Board.h"
+#include "../ModText.h"
 #include "../Plant.h"
 #include "../CursorObject.h"
 #include "../SeedPacket.h"
@@ -189,14 +190,23 @@ bool Choose(LawnApp* a)
 {
     const auto* c=GetNativeContext(a->mBoard);auto* chooser=a->mSeedChooserScreen;
     if(!chooser||!chooser->mNativeFusionChooser||!chooser->mMouseVisible||chooser->mSeedsInFlight||!a->mBoard->mCutScene->mSeedChoosing)return false;
+    if(chooser->mX!=a->mDDInterface->mWideScreenOffsetX||chooser->mY!=a->mDDInterface->mWideScreenOffsetY)return false;
     const auto& bank=c->selection.State();const int slot=Slot(a);std::vector<int> normal;
     for(size_t i=0;i<c->eligible.size();++i)if(!c->eligible[i].isExtra)normal.push_back(int(i));
     if(!Require(a,bank.activeMask==3&&bank.targetCount==10&&bank.quotas[0]+bank.quotas[1]==10&&
         normal.size()>=bank.targetCount,"Field277 validation chooser has insufficient real ordinary cards/quotas"))return false;
-    int own=0;for(const auto& packet:bank.packets)own+=packet.owner==slot;if(own<s.waiting)return false;
+    const int offset=slot?bank.quotas[0]:0;
+    int own=0;for(const auto& packet:bank.packets)if(packet.owner==slot)
+    {
+        if(!Require(a,size_t(offset+own)<normal.size()&&!packet.isExtra&&
+            packet.kind==c->eligible[size_t(normal[size_t(offset+own)])].kind,
+            "Field277 authoritative chooser card differs from requested native SDL card"))return false;
+        ++own;
+    }
+    if(own<s.waiting)return false;
     if(own<bank.quotas[slot])
     {
-        const int offset=slot?bank.quotas[0]:0;int x=0,y=0;chooser->GetSeedPositionInChooser(normal[size_t(offset+own)],x,y);
+        int x=0,y=0;chooser->GetSeedPositionInChooser(normal[size_t(offset+own)],x,y);
         const float cy=float(y+35-int(chooser->mScrollbar->mScrollValue));
         if(cy<158||cy>493)
         {
@@ -269,7 +279,7 @@ bool Field(LawnApp* a,bool expectedPref,bool hidden,NativeFieldView277& view)
     if(!Require(a,field&&menu&&field->mParentWidget==a->mBoard&&field->mDrawStoneButton&&field->mX==menu->mX&&
         field->mY==menu->mY+menu->mHeight-4&&field->mWidth==menu->mWidth&&field->mHeight==menu->mHeight,"Field277 FIELD is not the real native stone button below Menu"))return false;
     if(!Require(a,hidden?(field->mBtnNoDraw&&field->mDisabled&&!c->fieldButtonPressed&&!c->fieldButtonReleasePending):
-        (a->mBoard->mPaused||(!field->mBtnNoDraw&&!field->mDisabled&&field->mLabel==_S("FIELD"))),"Field277 FIELD visibility/interaction policy differs"))return false;
+        (a->mBoard->mPaused||(!field->mBtnNoDraw&&!field->mDisabled&&field->mLabel==LawnModText::Text("fusion.field"))),"Field277 FIELD visibility/interaction policy differs"))return false;
     return Require(a,view.background==backgrounds[size_t(s.group)]&&view.sourceSelected==(hidden||!expectedPref),
         "Field277 actual selected source/native field ignored the per-viewer/biome policy");
 }

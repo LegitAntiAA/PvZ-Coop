@@ -1,4 +1,5 @@
 #include "NetConnection.h"
+#include "../Fusion/FusionPerf377.h"
 #include "NetOnline.h"
 #include <mstcpip.h>
 
@@ -292,6 +293,7 @@ bool NetConnection::SendAll(const uint8_t* theData, size_t theSize)
 
 int NetConnection::PumpMessages()
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NetPump);
 	if (mChannel)
 	{
 		std::vector<uint8_t> frame;

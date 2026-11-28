@@ -4,7 +4,9 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 #include <array>
+#include "../../SexyAppFramework/Rect.h"
 
 class Board;
 class LawnApp;
@@ -14,6 +16,11 @@ namespace Sexy { class Graphics; }
 namespace LawnFusion
 {
 struct FusionAnimationBoxCollider303;
+// Native files opened by EnsurePreview/LoadParsed: package and every variant PNG.
+// Canonical absolute UTF-8 paths, sorted/deduplicated; failure preserves paths.
+// Reads metadata only; does not load models/textures or validate preview admission.
+bool GetNativeZombiePreviewInputs377(uint16_t kind,std::vector<std::string>& paths,std::string& error);
+
 // Board-owned source body resources only. No actors, simulation or phase clock.
 class NativeZombieVisuals
 {
@@ -23,13 +30,16 @@ public:
     NativeZombieVisuals(const NativeZombieVisuals&) = delete;
     NativeZombieVisuals& operator=(const NativeZombieVisuals&) = delete;
     bool Ensure(LawnApp* app, uint16_t kind, std::string& error);
+    // Presentation-only cache: no Board, gameplay admission, actors or particles.
+    bool EnsurePreview(LawnApp* app, uint16_t kind, std::string& error);
+    bool DrawPreview(Sexy::Graphics*, uint16_t kind, const Sexy::Rect& bounds, float seconds=0) const;
     void ReleaseUnused(Board* board);
     // Called for the body inside Zombie::Draw, in BeginDraw entity coordinates.
     // Native shadow/ice/butter/attachments/health UI remain in their own passes.
     bool Draw(Sexy::Graphics* graphics, Zombie* zombie) const;
     bool Node(const Zombie*,const char* path,float& x,float& y,bool* active=nullptr,bool actualBodyPose=false) const;
     bool CanQueryRoot(uint16_t kind) const;
-    bool Box313(const Zombie*,FusionAnimationBoxCollider303&) const;
+    bool Box313(const Zombie*,FusionAnimationBoxCollider303&,float* rootX=nullptr,float* rootY=nullptr) const;
     bool Matrix313(const Zombie*,const char*,std::array<float,6>&) const;
 
 private:
@@ -45,6 +55,7 @@ bool EnsureNativeSourceZombieVisuals(Board* board, uint16_t kind, std::string* e
 void ReleaseUnusedNativeSourceZombieVisuals(Board* board);
 // False retains native rendering for untyped or unsupported terminal poses.
 bool DrawNativeSourceZombie(Sexy::Graphics* graphics, Zombie* zombie);
+bool DrawNativeSourceZombiePreview(Board*,Sexy::Graphics*,uint16_t kind,const Sexy::Rect& bounds,float seconds=0);
 bool GetNativeSourceZombie269NodePoint(const Zombie*,const char*,float&,float&);
 bool GetNativeSourceZombie269NodeActivity(const Zombie*,const char*,bool&);
 // Synchronous source loss callback: sample the actual native body track, including
@@ -54,6 +65,8 @@ bool CanQueryNativeSourceZombieRoot273(Board*,uint16_t kind);
 // SAME sampled runtime options as Draw/Node. Box corners remain source units
 // relative to the placed root. Kirov26 genuinely has no BoxCollider2D.
 bool GetNativeSourceZombieBox313(const Zombie*,FusionAnimationBoxCollider303&);
+// Collider and placed root from the same exact pose/options sample.
+bool GetNativeSourceZombieBody313(const Zombie*,FusionAnimationBoxCollider303&,float& rootX,float& rootY);
 // Complete source node transform composed once into Board pixels, [a,b,c,d,x,y].
 // Local UID and opaque host token remain outside presentation calculations.
 bool GetNativeSourceZombieMatrix313(const Zombie*,const char* nodePath,std::array<float,6>&);

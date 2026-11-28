@@ -1,9 +1,24 @@
 #include "Lawn/Net/NetFusionCampaign356Smoke.h"
+#include "Lawn/Net/NetFusionMystery377Smoke.h"
+#include "Lawn/Net/NetFusionDoom377Smoke.h"
+#include "Lawn/Net/NetPresentation377Smoke.h"
+#include "Lawn/Net/NetCombat377Smoke.h"
 #include <time.h>
 #include "LawnApp.h"
+#include "Lawn/Update/UpdateService.h"
+#include "Lawn/Widget/UpdateDialog.h"
+#include "Lawn/ModText.h"
+#include "Lawn/Net/NetBuildVersion.h"
+#include "third_party/nlohmann/json.hpp"
+#include <charconv>
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
 #include "Lawn/Board.h"
 #include "Lawn/Fusion/FusionRuntime.h"
 #include "Lawn/Fusion/FusionNative.h"
+#include "Lawn/Fusion/FusionPortraitCache.h"
+#include "Lawn/Fusion/FusionNativeMenu.h"
 #include "Lawn/Fusion/FusionNativeAdventure273.h"
 #include "Lawn/Fusion/FusionNativeEffects269.h"
 #include "Lawn/Net/NetFusion269Smoke.h"
@@ -169,12 +184,12 @@ class CoopTeamDialog : public LawnDialog
     LawnStoneButton* mReady;
 public:
     explicit CoopTeamDialog(LawnApp* theApp) :
-        LawnDialog(theApp, Dialogs::DIALOG_COOP_TEAMS, true, _S("PvP: choose team"),
-            _S(""), _S("BACK"), Dialog::BUTTONS_FOOTER)
+        LawnDialog(theApp, Dialogs::DIALOG_COOP_TEAMS, true, LawnModText::Text("ui.pvp_choose_team"),
+            _S(""), LawnModText::Text("ui.back"), Dialog::BUTTONS_FOOTER)
     {
-        mPlants = MakeButton(101, this, _S("PLANTS"));
-        mZombies = MakeButton(102, this, _S("ZOMBIES"));
-        mReady = MakeButton(103, this, _S("READY"));
+        mPlants = MakeButton(101, this, LawnModText::Text("ui.plants"));
+        mZombies = MakeButton(102, this, LawnModText::Text("ui.zombies"));
+        mReady = MakeButton(103, this, LawnModText::Text("ui.ready"));
         mPlants->Resize(70, 120, 210, 42);
         mZombies->Resize(320, 120, 210, 42);
         mReady->Resize(195, 345, 210, 42);
@@ -208,9 +223,9 @@ public:
         LawnNet::NetManager* aNet = mApp->mNetManager;
         if (!aNet)
             return;
-        mPlants->SetLabel(aNet->GetMyTeam() == LawnNet::NETTEAM_PLANTS ? _S("[ PLANTS ]") : _S("PLANTS"));
-        mZombies->SetLabel(aNet->GetMyTeam() == LawnNet::NETTEAM_ZOMBIES ? _S("[ ZOMBIES ]") : _S("ZOMBIES"));
-        mReady->SetLabel(StrFormat(aNet->IsMyReady() ? _S("READY %d/%d") : _S("NOT READY %d/%d"),
+        mPlants->SetLabel(aNet->GetMyTeam() == LawnNet::NETTEAM_PLANTS ? (_S("[ ")+LawnModText::Text("ui.plants")+_S(" ]")) : LawnModText::Text("ui.plants"));
+        mZombies->SetLabel(aNet->GetMyTeam() == LawnNet::NETTEAM_ZOMBIES ? (_S("[ ")+LawnModText::Text("ui.zombies")+_S(" ]")) : LawnModText::Text("ui.zombies"));
+        mReady->SetLabel(StrFormat((aNet->IsMyReady() ? LawnModText::Text("ui.ready_d_d") : LawnModText::Text("ui.not_ready_d_d")).c_str(),
             aNet->GetReadyCount(), aNet->GetReadyEligibleCount()));
         mReady->SetDisabled(aNet->IsSpectator() || aNet->GetMyTeam() == LawnNet::NETTEAM_NONE);
         MarkDirty();
@@ -225,14 +240,14 @@ public:
             const LawnNet::NetPlayerInfo& aPlayer = aNet->GetPlayer(i);
             if (!aPlayer.mActive || aPlayer.mSpectator)
                 continue;
-            const SexyString aTeam = aPlayer.mTeam == LawnNet::NETTEAM_PLANTS ? _S("PLANTS") :
-                aPlayer.mTeam == LawnNet::NETTEAM_ZOMBIES ? _S("ZOMBIES") : _S("CHOOSE TEAM");
+            const SexyString aTeam = aPlayer.mTeam == LawnNet::NETTEAM_PLANTS ? LawnModText::Text("ui.plants") :
+                aPlayer.mTeam == LawnNet::NETTEAM_ZOMBIES ? LawnModText::Text("ui.zombies") : LawnModText::Text("ui.choose_team");
             TodDrawString(g, StringToSexyString(aPlayer.mNick) + _S(" - ") + aTeam +
-                (aPlayer.mReady ? _S("  READY") : _S("")), 80, y,
+                (aPlayer.mReady ? LawnModText::Text("ui.ready.2") : _S("")), 80, y,
                 FONT_BRIANNETOD12, aPlayer.mReady ? Color(50, 125, 45) : Color(150, 50, 45), DS_ALIGN_LEFT);
             y += 28;
         }
-        TodDrawString(g, _S("Each team needs a player. Everyone must be ready."),
+        TodDrawString(g, LawnModText::Text("ui.each_team_needs_a_player_everyone_must_be_ready"),
             300, 325, FONT_BRIANNETOD12, Color(80, 75, 95), DS_ALIGN_CENTER);
     }
     void ButtonDepress(int theId) override
@@ -422,7 +437,11 @@ bool LawnApp::CoopSmokeCaptureFrame(const char* theBasename)
 	const std::string name(theBasename);
 	if (name.empty() || name.size() > 96 || name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != std::string::npos) return false;
 	const std::string path = std::string(dir) + "\\" + name + ".bmp";
-	return SDL_SaveBMP(mCoopSmokeFrame.get(),path.c_str());
+	const uint32_t started = GetTickCount();
+	const bool saved = SDL_SaveBMP(mCoopSmokeFrame.get(),path.c_str());
+	const uint32_t elapsed = GetTickCount() - started;
+	if (elapsed >= 50U) LawnNet::NetTrace("SMOKE_RENDER_STALL operation=SaveBMP ms=%u", elapsed);
+	return saved;
 }
 
 bool LawnApp::CoopSmokeFailMysteryRngOnce()
@@ -459,6 +478,8 @@ void LawnApp::Redraw(Rect* theClipRect)
 	// Read this SDL renderer's actual backbuffer before Present invalidates it.
 	// The widget image is only a drawing facade, not a rendered texture.
 	const char* aCaptureDir = CoopSmokeActive() ? getenv("PVZ_COOP_SMOKE_CAPTURE_DIR") : nullptr;
+	const char* aRequestsOnlyValue = aCaptureDir ? getenv("PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY") : nullptr;
+	const bool aRequestsOnly = aRequestsOnlyValue && strcmp(aRequestsOnlyValue, "1") == 0;
 	static uint32_t aLastCaptureTick = 0;
 	static uint32_t aLastFrameTick = 0;
 	static int aLastFrameScene = -1;
@@ -466,9 +487,12 @@ void LawnApp::Redraw(Rect* theClipRect)
 	const bool aRequestedFrame = mCoopSmokeFrameRequestedDrawCount >= 0 &&
 		mDrawCount >= mCoopSmokeFrameRequestedDrawCount;
 	if (aCaptureDir && mLoadingThreadCompleted &&
-		(aRequestedFrame || aLastFrameScene != (int)mGameScene || GetTickCount() - aLastFrameTick >= 100U))
+		(aRequestedFrame || (!aRequestsOnly && (aLastFrameScene != (int)mGameScene || GetTickCount() - aLastFrameTick >= 100U))))
 	{
+		const uint32_t started = GetTickCount();
 		SDL_Surface* aFrame = SDL_RenderReadPixels(mSDLRenderer, nullptr);
+		const uint32_t elapsed = GetTickCount() - started;
+		if (elapsed >= 50U) LawnNet::NetTrace("SMOKE_RENDER_STALL operation=ReadPixels ms=%u", elapsed);
 		if (aFrame)
 		{
 			mCoopSmokeFrame.reset(aFrame,SDL_DestroySurface);
@@ -481,13 +505,17 @@ void LawnApp::Redraw(Rect* theClipRect)
 			aLastFrameTick = GetTickCount(); aLastFrameScene = (int)mGameScene;
 		}
 	}
-	if (aCaptureDir && mCoopSmokeFrame &&
+	if (aCaptureDir && !aRequestsOnly && mCoopSmokeFrame &&
 		(aLastCaptureScene != (int)mGameScene || GetTickCount() - aLastCaptureTick >= 2000U))
 	{
 		aLastCaptureTick = GetTickCount(); aLastCaptureScene = (int)mGameScene;
 		CoopSmokeCaptureFrame(("scene_" + std::to_string(aLastCaptureScene)).c_str());
 	}
+	const uint32_t aPresentStart = aCaptureDir ? GetTickCount() : 0;
 	SDL_RenderPresent(mSDLRenderer);
+	if (aCaptureDir && GetTickCount() - aPresentStart >= 50U)
+		LawnNet::NetTrace("SMOKE_RENDER_STALL operation=Present ms=%u", GetTickCount() - aPresentStart);
+	if (CoopSmokeActive()) LawnNet::NetSmokeAfterPresentCombat377(this);
 }
 
 static int mouseMoveCount = 0;
@@ -1024,6 +1052,9 @@ LawnApp::LawnApp()
 //0x44EDD0、0x44EDF0
 LawnApp::~LawnApp()
 {
+	if (mUpdateService) mUpdateService->Shutdown();
+	mFusionAlmanacPortraits.reset();
+	mFusionMenuVisuals.reset();
 	const bool aHadBoard = mBoard != nullptr;
 	const bool aHadNetProfileOverride = mNetBlockProfileSave || mNetLocalProfileBackup != nullptr;
 
@@ -1168,6 +1199,9 @@ void LawnApp::Shutdown()
 		{
 			KillDialog(i);
 		}
+		if (mUpdateService) mUpdateService->Shutdown();
+		mFusionAlmanacPortraits.reset();
+		mFusionMenuVisuals.reset();
 
 		if (mBoard)
 		{
@@ -1399,20 +1433,23 @@ bool LawnApp::WriteCurrentUserConfig()
 //0x44F560
 void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame)
 {
+	if (GetContentMode()==LawnFusion::ContentMode::Fusion && theGameMode!=GAMEMODE_ADVENTURE)
+	{
+		if (!mGameSelector && !mBoard) ShowGameSelector();
+		DoDialog(DIALOG_INFO,true,_S("Fusion"),LawnModText::Text("fusion.mode_unavailable"),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
+		return;
+	}
 	if (GetContentMode()==LawnFusion::ContentMode::Fusion && !mStartingSourceAdventure && !CanStartFusionClassicCampaign())
 	{
-		if(theGameMode==GAMEMODE_ADVENTURE)StartFusionSourceAdventure();
-		else DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("Этот режим Fusion ещё не готов."),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
+		StartFusionSourceAdventure();
 		return;
 	}
 	if (GetContentMode()==LawnFusion::ContentMode::Fusion && !mSourceAdventure.enabled && !CanStartFusionClassicCampaign())
 	{
 		if (!mGameSelector && !mBoard) ShowGameSelector();
-		DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("Кампания Fusion пока недоступна."),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
+		DoDialog(DIALOG_INFO,true,_S("Fusion"),LawnModText::Text("fusion.campaign_unavailable"),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
 		return;
 	}
-	if(GetContentMode()==LawnFusion::ContentMode::Fusion&&theGameMode!=GAMEMODE_ADVENTURE)
-	{DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("В Fusion пока доступно приключение."),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);return;}
 	if(GetContentMode()==LawnFusion::ContentMode::Fusion&&theGameMode==GAMEMODE_ADVENTURE)
 	{PreNewGame(theGameMode,false,GetFusionAdventureLevel());return;}
 	if (NetIsClient())
@@ -1467,20 +1504,23 @@ void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame)
 
 void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame, int theLevel)
 {
+	if (GetContentMode()==LawnFusion::ContentMode::Fusion && theGameMode!=GAMEMODE_ADVENTURE)
+	{
+		if (!mGameSelector && !mBoard) ShowGameSelector();
+		DoDialog(DIALOG_INFO,true,_S("Fusion"),LawnModText::Text("fusion.mode_unavailable"),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
+		return;
+	}
 	if (GetContentMode()==LawnFusion::ContentMode::Fusion && !mStartingSourceAdventure && !CanStartFusionClassicCampaign())
 	{
-		if(theGameMode==GAMEMODE_ADVENTURE)StartFusionSourceAdventure(theLevel);
-		else DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("Этот режим Fusion ещё не готов."),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
+		StartFusionSourceAdventure(theLevel);
 		return;
 	}
 	if (GetContentMode()==LawnFusion::ContentMode::Fusion && !mSourceAdventure.enabled && !CanStartFusionClassicCampaign())
 	{
 		if (!mGameSelector && !mBoard) ShowGameSelector();
-		DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("Кампания Fusion пока недоступна."),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
+		DoDialog(DIALOG_INFO,true,_S("Fusion"),LawnModText::Text("fusion.campaign_unavailable"),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);
 		return;
 	}
-	if(GetContentMode()==LawnFusion::ContentMode::Fusion&&theGameMode!=GAMEMODE_ADVENTURE)
-	{DoDialog(DIALOG_INFO,true,_S("Fusion"),_S("В Fusion пока доступно приключение."),_S("[OK_LABEL]"),Dialog::BUTTONS_FOOTER);return;}
 	if (NetIsClient())
 	{
 		LawnNet::NetTrace("client PreNewGame(level) rejected mode=%d level=%d saved=%d",
@@ -2044,6 +2084,118 @@ void LawnApp::DoNewOptions(bool theFromGameSelector)
 	CenterDialog(aDialog, IMAGE_OPTIONS_MENUBACK->mWidth, aDialog->GetPreferredHeight(IMAGE_OPTIONS_MENUBACK->mWidth));
 	AddDialog(Dialogs::DIALOG_NEWOPTIONS, aDialog);
 	mWidgetManager->SetFocus(aDialog);
+}
+
+namespace
+{
+LawnUpdate::Options LocalUpdateOptions377()
+{
+    std::wstring executable(32768, L'\0');
+    const DWORD length = GetModuleFileNameW(nullptr, executable.data(), static_cast<DWORD>(executable.size()));
+    if (!length || length >= executable.size()) throw std::runtime_error("cannot locate update install directory");
+    executable.resize(length);
+    LawnUpdate::Options options;
+    options.installRoot = std::filesystem::path(executable).parent_path();
+    options.current.buildId = NET_MOD_BUILD_STRING;
+#ifdef _WIN64
+    options.current.architecture = "x64";
+#else
+    options.current.architecture = "Win32";
+#endif
+    const auto stamp = options.current.buildId.rfind('-');
+    const auto commit = stamp == std::string::npos ? stamp : options.current.buildId.rfind('-', stamp-1);
+    if (stamp == std::string::npos || commit == std::string::npos) throw std::runtime_error("invalid embedded update identity");
+    options.current.commit = options.current.buildId.substr(commit+1, stamp-commit-1);
+    const char* first = options.current.buildId.data()+stamp+1;
+    const char* last = options.current.buildId.data()+options.current.buildId.size();
+    const auto parsed = std::from_chars(first,last,options.current.buildUtcMs);
+    if (parsed.ec != std::errc() || parsed.ptr != last || !options.current.buildUtcMs)
+        throw std::runtime_error("invalid embedded update timestamp");
+    return options;
+}
+}
+
+LawnUpdate::UpdateService* LawnApp::GetUpdateService()
+{
+    if (mUpdateService) return mUpdateService.get();
+    if (mUpdateServiceInitFailed) return nullptr;
+    try
+    {
+        auto options = LocalUpdateOptions377();
+        std::ifstream installed(options.installRoot/"languages"/"active.json");
+        if (installed)
+        {
+            const auto active = nlohmann::json::parse(installed,nullptr,false);
+            if (active.is_object() && active.contains("locale") && active.at("locale").is_string())
+            {
+                const auto locale = active.value("locale",std::string("ru"));
+                if (locale == "en" || locale == "ru") mInstalledModLocale = locale;
+            }
+        }
+        const auto languagePath = options.installRoot/"locales"/"language-en.json";
+        if (std::filesystem::is_regular_file(languagePath) && std::filesystem::file_size(languagePath) <= 65536)
+        {
+            std::ifstream input(languagePath);
+            std::string document((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
+            LawnUpdate::ArtifactPlan language;
+            std::string error;
+            if (LawnUpdate::ParseArtifactManifest(document, language, error) &&
+                language.kind == LawnUpdate::ArtifactKind::Language && language.locale == "en")
+            {
+                // The same resource files serve both native executable architectures.
+                language.build.architecture = options.current.architecture;
+                if (LawnUpdate::ValidateArtifactPlan(language, options, error)) SetEnglishLanguagePlan(language);
+            }
+            if (!error.empty()) LawnNet::NetTrace("English language descriptor rejected: %s", error.c_str());
+        }
+        mUpdateService = std::make_unique<LawnUpdate::UpdateService>(std::move(options));
+        return mUpdateService.get();
+    }
+    catch (const std::exception& error)
+    {
+        mUpdateServiceInitFailed=true;
+        LawnNet::NetTrace("Local update service unavailable: %s",error.what());
+        return nullptr;
+    }
+}
+
+void LawnApp::SetEnglishLanguagePlan(const LawnUpdate::ArtifactPlan& plan)
+{mEnglishLanguagePlan=std::make_unique<LawnUpdate::ArtifactPlan>(plan);}
+
+void LawnApp::ShowUpdateDialog(bool chooseLanguage)
+{
+    if (mBoard || mGameScene != SCENE_MENU || !mGameSelector || !mGameSelector->MainMenuIconsVisible() || GetDialogCount()) return;
+    UpdateDialogOptions options;
+    options.service=GetUpdateService();options.activeLocale=mInstalledModLocale;options.text=mUpdateTextResolver;
+    options.view=chooseLanguage?UpdateDialogOptions::View::Language:UpdateDialogOptions::View::Game;
+    if (mEnglishLanguagePlan) options.englishLanguage=*mEnglishLanguagePlan;
+    auto* dialog=new UpdateDialog(this,DIALOG_MOD_UPDATE,std::move(options));
+    AddDialog(dialog);mWidgetManager->SetFocus(dialog);
+}
+
+void LawnApp::UpdateUpdateNotice()
+{
+    if (mShutdown || mBoard || mGameScene != SCENE_MENU || !mGameSelector ||
+        !mGameSelector->MainMenuIconsVisible() || GetDialogCount()) return;
+    if (!mModLocaleErrorShown && !LawnModText::Error().empty())
+    {
+        mModLocaleErrorShown = true;
+        DoDialog(DIALOG_INFO, true, LawnModText::Text("language.title"),
+            StringToSexyString(LawnModText::Error()), _S("OK"), Dialog::BUTTONS_FOOTER);
+        return;
+    }
+    if (CoopSmokeActive()) return;
+    if (GetTickCount()-mUpdateNoticePoll<250) return;
+    mUpdateNoticePoll=GetTickCount();
+    auto* service=GetUpdateService();if (!service) return;
+    if (!mUpdateCheckStarted) {mUpdateCheckStarted=service->StartCheck();return;}
+    const auto state=service->GetSnapshot();
+    if (!mUpdatePromptShown && (state.phase==LawnUpdate::Phase::Available ||
+        state.phase==LawnUpdate::Phase::ManualDownload || state.phase==LawnUpdate::Phase::Ready))
+    {
+        mUpdatePromptShown=true;
+        ShowUpdateDialog(state.kind==LawnUpdate::ArtifactKind::Language);
+    }
 }
 
 //0x450180
@@ -2700,6 +2852,18 @@ SDL_Cursor* CreateCursorFromRaw(const unsigned char* src, int w, int h, int hotX
 //0x451880
 void LawnApp::Init()
 {
+    // Local text must be ready before the first mod widget is constructed.
+    std::wstring textExecutable(32768, L'\0');
+    const DWORD textLength = GetModuleFileNameW(nullptr, textExecutable.data(), static_cast<DWORD>(textExecutable.size()));
+    if (textLength && textLength < textExecutable.size())
+    {
+        textExecutable.resize(textLength);
+        std::string textError;
+        if (!LawnModText::Initialize(std::filesystem::path(textExecutable).parent_path(), textError))
+            LawnNet::NetTrace("Local UI dictionary rejected: %s", textError.c_str());
+        mInstalledModLocale = LawnModText::Locale();
+    }
+    mUpdateTextResolver = &LawnModText::Text;
 	DoParseCmdLine();
 	if (mCoopSmokeArgSeen && !mCoopSmokeManifestValid)
 	{
@@ -2718,6 +2882,27 @@ void LawnApp::Init()
 			CoopSmokeWriteResult(false,
 				"isolated coop.ini is unreadable, disabled, or its nickname does not match the manifest");
 			DoExit(2);
+		}
+	}
+	if (!CoopSmokeActive())
+	{
+		try
+		{
+			std::string recoveryError;
+			const auto recovery = LawnUpdate::RecoverPendingInstall(LocalUpdateOptions377(), recoveryError);
+			if (recovery == LawnUpdate::RecoveryResult::Launched) DoExit(0);
+			if (recovery == LawnUpdate::RecoveryResult::Failed)
+			{
+				LawnNet::NetTrace("Update recovery failed: %s", recoveryError.c_str());
+				const auto message = SexyStringToWString(LawnModText::Text("update.recovery_failed"));
+				MessageBoxW(nullptr, message.c_str(), L"PvZ-Coop", MB_OK | MB_ICONERROR);
+				DoExit(2);
+			}
+		}
+		catch (const std::exception& error)
+		{
+			mUpdateServiceInitFailed = true;
+			LawnNet::NetTrace("Update bootstrap unavailable: %s", error.what());
 		}
 	}
 	if (!mTodCheatKeys)
@@ -3304,6 +3489,7 @@ void LawnApp::UpdatePlayTimeStats()
 //0x452650
 void LawnApp::UpdateFrames()
 {
+	UpdateUpdateNotice();
 	ProcessFusionSourceAdventureTransition();
     LawnNet::NetUpdateSourceJackbox309Audio(mBoard);
 	if (auto* context = LawnFusion::GetNativeContext(mBoard);
@@ -5899,17 +6085,22 @@ void LawnApp::CoopSmokeStartLifecycle()
 		CoopSmokeFail("failed to start smoke network lifecycle");
 		return;
 	}
-	static const char aExpectedMusicLabel[] =
+	static const char aExpectedRussianMusicLabel[] =
 		"\xD0\x9C\xD1\x83\xD0\xB7\xD1\x8B\xD0\xBA\xD0\xB0"; // Музыка
+	// Exact native English main.pak properties/LawnStrings.txt value.
+	const char* aExpectedMusicLabel = LawnModText::Locale() == "en" ? "Music" : aExpectedRussianMusicLabel;
 	const std::string aMusicLabel = SexyStringToString(
 		TodStringTranslate(_S("[OPTIONS_MUSIC_LABEL]")));
-	if (aMusicLabel != aExpectedMusicLabel)
+	std::string aValidatedMusicLabel;
+	if (aMusicLabel.empty() || aMusicLabel == "[OPTIONS_MUSIC_LABEL]" ||
+		!LawnNet::NetNormalizeUtf8(aMusicLabel, 256, 128, true, aValidatedMusicLabel, false) ||
+		aValidatedMusicLabel != aMusicLabel || aMusicLabel != aExpectedMusicLabel)
 	{
 		CoopSmokeFail("localized OPTIONS_MUSIC_LABEL failed the UTF-8 integration check");
 		return;
 	}
-	LawnNet::NetTrace("SMOKE_LOCALIZATION_OK key=OPTIONS_MUSIC_LABEL utf8Bytes=%zu",
-		aMusicLabel.size());
+	LawnNet::NetTrace("SMOKE_LOCALIZATION_OK key=OPTIONS_MUSIC_LABEL utf8Bytes=%zu locale=%s",
+		aMusicLabel.size(), LawnModText::Locale().c_str());
 
 	const LawnNet::NetSmokeScenarioDefinition* aScenario =
 		LawnNet::NetGetSmokeScenario(mCoopSmokeManifest.mScenario);
@@ -6011,6 +6202,10 @@ void LawnApp::CoopSmokeUpdate()
 	if (!mCoopSmokeLifecycleStarted || !mNetManager)
 		return;
     if (LawnNet::NetSmokeUpdateFusionZombie313(this))return;
+	if (LawnNet::NetSmokeUpdateFusionDoom377(this)) return;
+	if (LawnNet::NetSmokeUpdateCombat377(this)) return;
+	if (LawnNet::NetSmokeUpdateFusionMystery377(this)) return;
+	if (LawnNet::NetSmokeUpdatePresentation377(this)) return;
 	if (LawnNet::NetSmokeUpdateHelp(this))
 		return;
 	if (LawnNet::NetSmokeUpdateGameModes(this))
@@ -6452,7 +6647,9 @@ void LawnApp::NetOnStartGame(LawnNet::NetBuffer& thePayload)
 		const char* aNativeFixture = getenv("PVZ_COOP_SMOKE_FUSION_NATIVE");
 		const char* aRosterFixture = getenv("PVZ_COOP_SMOKE_FUSION_ROSTER");
 		const bool aFusionCampaign=getenv("PVZ_COOP_SMOKE_FUSION_CAMPAIGN270")!=nullptr;
-		const bool aFusionSource=getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273")!=nullptr&&aStart.mSourceAdventure.enabled;
+		const bool aMystery377=getenv("PVZ_COOP_SMOKE_MYSTERY377")&&strcmp(getenv("PVZ_COOP_SMOKE_MYSTERY377"),"1")==0;
+		const bool aDoom377=getenv("PVZ_COOP_SMOKE_FUSION_DOOM377")&&strcmp(getenv("PVZ_COOP_SMOKE_FUSION_DOOM377"),"1")==0;
+		const bool aFusionSource=(getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273")!=nullptr||aMystery377||aDoom377)&&aStart.mSourceAdventure.enabled;
 		const char* aFusionWavesFixture=getenv("PVZ_COOP_SMOKE_FUSION_WAVES271");
 		const char* aFusionVehiclesFixture=getenv("PVZ_COOP_SMOKE_FUSION_WAVES272");
 		const bool aNativeRoster = aStart.mContentMode == LawnFusion::ContentMode::Fusion &&
@@ -6472,7 +6669,7 @@ void LawnApp::NetOnStartGame(LawnNet::NetBuffer& thePayload)
 			 (aMode==GAMEMODE_ADVENTURE&&LawnNet::NetSmokeFusionZombie313Level325(this)>0&&
                 aLevel==LawnNet::NetSmokeFusionZombie313Level325(this)) ||
 			 LawnNet::NetSmokeZenGardenAllowsStart(this, aMode, aLevel)) && aBoardSeed == mCoopSmokeManifest.mSeed &&
-			(aPlayerCount == 2 || (aPlayerCount == 3 && aNativeRoster) || (aPlayerCount == 3 &&
+			(aPlayerCount == 2 || (aPlayerCount == 3 && (aNativeRoster||(aMystery377&&aFusionSource))) || (aPlayerCount == 3 &&
 				getenv("PVZ_COOP_SMOKE_SPECTATOR") && strcmp(getenv("PVZ_COOP_SMOKE_SPECTATOR"), "1") == 0 &&
 				((getenv("PVZ_COOP_SMOKE_SPECTATOR_ROLE") && strcmp(getenv("PVZ_COOP_SMOKE_SPECTATOR_ROLE"), "spectator") == 0) ||
 				 (getenv("PVZ_COOP_SMOKE_SPECTATOR_PROMOTE") && strcmp(getenv("PVZ_COOP_SMOKE_SPECTATOR_PROMOTE"), "1") == 0))));
@@ -6545,8 +6742,8 @@ void LawnApp::NetOnHostLost()
 	NetRestoreLocalProfile();
 	ShowGameSelector();
 
-	DoDialog(Dialogs::DIALOG_INFO, true, _S("Co-op"),
-		aDisconnectReason.empty() ? _S("Connection to the host was lost.") : StringToSexyString(aDisconnectReason),
+	DoDialog(Dialogs::DIALOG_INFO, true, LawnModText::Text("ui.co_op.2"),
+		aDisconnectReason.empty() ? LawnModText::Text("ui.connection_to_the_host_was_lost") : StringToSexyString(aDisconnectReason),
 		_S("[DIALOG_BUTTON_OK]"),
 		Dialog::BUTTONS_FOOTER);
 }
@@ -7198,7 +7395,7 @@ void LawnApp::NetDrawChatOverlay()
 	{
 		g.SetColor(Color(0, 0, 0, 210));
 		g.FillRect(8, 565, 520, 26);
-		SexyString aDraft = _S("Chat: ") + mNetChatDraft;
+		SexyString aDraft = LawnModText::Text("ui.chat") + mNetChatDraft;
 		while (aDraft.size() > 6 && Sexy::FONT_BRIANNETOD12->StringWidth(aDraft) > 492)
 		{
 			if (sizeof(SexyChar) == 1)

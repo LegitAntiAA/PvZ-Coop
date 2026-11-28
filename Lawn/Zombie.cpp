@@ -1,3 +1,4 @@
+#include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeDriver363.h"
 #include "Fusion/FusionQuickJackson367Rules.h"
 #include "Fusion/FusionNativeLadder355.h"
@@ -130,8 +131,14 @@ bool Source313Update(Zombie* z)
 }
 bool Source313BodyRect(Zombie* z,Sexy::Rect& out)
 {
- if(!IsNativeZombie313(z))return false;NativeZombie313Semantics v;FusionAnimationBoxCollider303 box;float x=0,y=0;
- if(!GetNativeZombie313Semantics(z,v)||!v.colliderEnabled||!GetNativeSourceZombieBox313(z,box)||!box.enabled||!box.nodeActive||!GetNativeSourceZombie269NodePoint(z,"",x,y)){out={0,0,0,0};return true;}
+ if(!GetNativeSourceZombieData(z))return false;NativeZombie313Semantics v;FusionAnimationBoxCollider303 box;float x=0,y=0;
+ if(IsNativeZombie313(z))
+ {if(!GetNativeZombie313Semantics(z,v))return false;if(!v.colliderEnabled){out={0,0,0,0};return true;}}
+ if(GetNativeFusionZombieStatus(z)==1){out={0,0,0,0};return true;}
+ // Missing source geometry is unavailable, not an intentionally disabled body.
+ // Preserve the existing native carrier rectangle until a complete source pose exists.
+ if(!GetNativeSourceZombieBody313(z,box,x,y))return false;
+ if(!box.enabled||!box.nodeActive){out={0,0,0,0};return true;}
  const float scale=60*z->mScaleZombie;const float l=x+scale*box.aabb[0],t=y-scale*box.aabb[3],r=x+scale*box.aabb[2],b=y-scale*box.aabb[1];
  const int left=int(std::floor(l)),top=int(std::floor(t));out={left,top,int(std::ceil(r))-left,int(std::ceil(b))-top};return true;
 }
@@ -5335,6 +5342,7 @@ void Zombie::UpdateBurn()
 //0x52AE60
 void Zombie::Update()
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::ZombieUpdate, LawnFusion::Perf377::Enabled() && LawnFusion::GetNativeSourceZombieData(this));
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()))return; // Ghosts adopt actual host state/clocks only.
     TOD_ASSERT(!mDead);
 
@@ -7762,6 +7770,7 @@ void Zombie::DrawButter(Graphics* g, const ZombieDrawPosition& theDrawPos)
 //0x52E2E0
 void Zombie::Draw(Graphics* g)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::ZombieDraw, LawnFusion::Perf377::Enabled() && LawnFusion::GetNativeSourceZombieData(this));
     if (mZombieHeight == ZombieHeight::HEIGHT_GETTING_BUNGEE_DROPPED)
         return;
 
@@ -10758,7 +10767,7 @@ Rect Zombie::GetZombieRect()
 //0x532140
 Rect Zombie::GetZombieAttackRect()
 {
-    Rect source313;if(LawnFusion::Source313BodyRect(this,source313))return source313; // No stock NORMAL attack box for typed families.
+    Rect source313;if(LawnFusion::Source313BodyRect(this,source313))return source313; // Source contacts use the real collider, not a carrier attack box.
     Rect aAttackRect = mZombieAttackRect;
     if (mZombiePhase == ZombiePhase::PHASE_POLEVAULTER_IN_VAULT || mZombiePhase == ZombiePhase::PHASE_DOLPHIN_IN_JUMP)
     {

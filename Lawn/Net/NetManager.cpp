@@ -1,4 +1,5 @@
 #include "NetManager.h"
+#include "../Fusion/FusionPerf377.h"
 #include "NetBuildVersion.h"
 #include "../../LawnApp.h"
 #include "../Board.h"
@@ -579,6 +580,7 @@ int NetManager::GetPlayerCount() const
 
 void NetManager::Update()
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NetManagerUpdate);
 	UpdateOnline();
 	if (mMode == MODE_NONE)
 		return;
@@ -1574,6 +1576,7 @@ void NetManager::SetSnapshotHz(int theHz)
 // -------------------------------------------------------------------------
 void NetManager::HandleMessageClient(uint8_t theMsgType, NetBuffer& thePayload)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::ClientMessage);
 	if (mApp && mApp->mFusionRuntime &&
 		(theMsgType == NETMSG_SNAPSHOT || theMsgType == NETMSG_BOARD_EVENT || theMsgType == NETMSG_INTRO_STATE ||
 		 theMsgType == NETMSG_DAVE_STATE || theMsgType == NETMSG_START_PLAYING || theMsgType == NETMSG_START_GAME ||
@@ -1939,6 +1942,7 @@ void NetManager::OnStartGame(NetBuffer& thePayload)
 
 void NetManager::OnSnapshot(NetBuffer& thePayload)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotRx);
 	if (mApp && mApp->CoopSmokeActive())
 		mApp->CoopSmokeOnSnapshotRx(NetFnv1a32(thePayload.Data(), thePayload.Size()),
 			thePayload.Size());

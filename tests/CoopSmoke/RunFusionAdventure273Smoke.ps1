@@ -23,6 +23,9 @@ $sourceClientWidth273=$ClientWindowWidth
 $sourceScenario273=if($Jackson291){'SourceJackson291'}elseif($Lesson1315){'SourceLesson1315_288'}elseif($Night10){'SourceNight10_282'}elseif($Puff280){'SourcePuff280'}elseif($Lesson78){'SourceLesson78_278'}elseif($Lesson4Victory){'SourceLesson4Victory278'}elseif($FieldBiomes){'NativeField277'}elseif($Adventure56){'SourceAdventure56_277'}elseif($DayLimbs){'SourceDayLimbs276'}elseif($Lesson4){'SourceLesson4_275'}elseif($PoleActors){'SourcePole275'}elseif($GrassFamilies284){'SourceGrassFamilies284'}elseif($DayCombat){'SourceDay275-Combat'}elseif($DayActors){'SourceDay274-NPC'}elseif($Victory){'SourceAdventure273-Victory'}elseif($SolarShots){'SourceAdventure273-Solar'}else{'SourceAdventure273-Opening'}
 $ErrorActionPreference='Stop'
 $repoPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$sourceProtocolMatch273=[regex]::Match((Get-Content -LiteralPath (Join-Path $repoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+if(!$sourceProtocolMatch273.Success){throw 'Cannot read current protocol from NetCommon.h.'}
+$sourceProtocol273=[int]$sourceProtocolMatch273.Groups[1].Value
 if(!$GameExe){$GameExe=Join-Path $repoPath 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $repoPath 'work\fusion\stage273\opening'}
 . (Join-Path $PSScriptRoot 'RunCoopSmoke.ps1') -FunctionsOnly -Background -GameExe $GameExe -ArtifactsRoot $ArtifactsRoot -TimeoutSeconds $TimeoutSeconds -HostWindowWidth 1066 -ClientWindowWidth $sourceClientWidth273
@@ -89,7 +92,14 @@ try{
     $clientProcess=Start-SmokeProcess -Executable $GameExe -WorkingDirectory $gameDir -ManifestPath (Join-Path $clientDir 'smoke.ini') -Role client -RunId $runId -EnableUnicodeChat $false
     Save-PidLedger -Path (Join-Path $runDir 'pids.json') -Executable $GameExe -HostProcess $hostProcess -ClientProcess $clientProcess
     $results=@(Wait-ForResults -HostResultPath (Join-Path $hostDir 'result.json') -ClientResultPath (Join-Path $clientDir 'result.json') -HostProcess $hostProcess -ClientProcess $clientProcess -HostLogDirectory $hostLogs -ClientLogDirectory $clientLogs -TimeoutSeconds $TimeoutSeconds)
-    if($results.Count -ne 2 -or @($results | Where-Object {$_.status -ne 'pass' -or $_.protocol -ne 68}).Count){throw 'Both source peers must pass using protocol68.'}
+    if($results.Count -ne 2 -or @($results | Where-Object {$_.status -ne 'pass' -or $_.protocol -ne $sourceProtocol273}).Count){throw ('Both source peers must pass using current protocol'+$sourceProtocol273+'.')}
+    if($FieldBiomes){
+        foreach($role in @('host','client')){
+            $logs=if($role -eq 'host'){$hostLogs}else{$clientLogs}
+            $process=if($role -eq 'host'){$hostProcess}else{$clientProcess}
+            Wait-ForLogPattern -LogDirectory $logs -Pattern ('SMOKE_FIELD277_COMPLETE role='+$role+'\b') -Process $process -Role $role -TimeoutSeconds 10
+        }
+    }
 }catch{$failure=$_.Exception.Message}
 finally{
     foreach($name in $environment.Keys){[Environment]::SetEnvironmentVariable($name,$environment[$name],'Process')}
