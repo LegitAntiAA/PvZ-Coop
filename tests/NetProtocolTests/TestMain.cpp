@@ -389,6 +389,7 @@ void TestConfigDefaults()
 {
 	LawnNet::NetConfig aConfig;
 	CHECK(std::strcmp(aConfig.mNick, "Player") == 0);
+	CHECK(aConfig.mLanIp[0] == 0 && aConfig.mLanPort == LawnNet::NET_DEFAULT_PORT);
 	CHECK(!aConfig.mUnlockAllMinigames);
 	CHECK(aConfig.mEnableCoop);
 	CHECK(!aConfig.mSkipIntro);
@@ -401,6 +402,8 @@ void TestConfigDefaults()
         CHECK(aConfig.mHeldPlantOutlineAlpha == 180);
 
 	std::strcpy(aConfig.mNick, "Changed");
+	std::strcpy(aConfig.mLanIp, "192.168.10.7");
+	aConfig.mLanPort = 43210;
 	aConfig.mUnlockAllMinigames = true;
 	aConfig.mEnableCoop = false;
 	aConfig.mSkipIntro = true;
@@ -413,6 +416,7 @@ void TestConfigDefaults()
         aConfig.mHeldPlantOutlineAlpha = 3;
 	aConfig.Reset();
 	CHECK(std::strcmp(aConfig.mNick, "Player") == 0);
+	CHECK(aConfig.mLanIp[0] == 0 && aConfig.mLanPort == LawnNet::NET_DEFAULT_PORT);
 	CHECK(!aConfig.mUnlockAllMinigames);
 	CHECK(aConfig.mEnableCoop);
 	CHECK(!aConfig.mSkipIntro);
@@ -423,6 +427,24 @@ void TestConfigDefaults()
         CHECK(aConfig.mHeldPlantTintAlpha == 150);
         CHECK(aConfig.mHotbarTintAlpha == 110);
         CHECK(aConfig.mHeldPlantOutlineAlpha == 180);
+}
+
+void TestLanEndpointValidation()
+{
+	for (const char* anIp : {"127.0.0.1", "192.168.1.250", "26.4.37.9", "0.0.0.0", "255.255.255.255"})
+		CHECK(LawnNet::NetValidLanIp(anIp));
+	for (const char* anIp : {"", "localhost", "::1", "127.1", "127.0.0.1.2", "256.0.0.1", "-1.0.0.1",
+		"127..0.1", "127.0.0.", ".127.0.1", "01.2.3.4", "127.0.0.1 ", "127.0.0.1\n", "1.2.3.4=5"})
+		CHECK(!LawnNet::NetValidLanIp(anIp));
+	uint16_t aPort = 12345;
+	CHECK(LawnNet::NetParseLanPort("1", aPort) && aPort == 1);
+	CHECK(LawnNet::NetParseLanPort("65535", aPort) && aPort == 65535);
+	CHECK(LawnNet::NetParseLanPort("27713", aPort) && aPort == LawnNet::NET_DEFAULT_PORT);
+	for (const char* aText : {"", "0", "65536", "99999", "100000", "-1", "+1", "27713x", "1.5", " 80", "80 "})
+	{
+		aPort = 12345;
+		CHECK(!LawnNet::NetParseLanPort(aText, aPort) && aPort == 12345);
+	}
 }
 
 class ScopedTemporaryWorkingDirectory
@@ -890,6 +912,8 @@ void TestConfigRoundTripInIsolatedDirectory()
 	LawnNet::NetConfig aSaved;
 	LawnNet::NetSetRuntimePaths("coop.ini", nullptr);
 	std::strcpy(aSaved.mNick, "UnitTester");
+	std::strcpy(aSaved.mLanIp, "192.168.42.7");
+	aSaved.mLanPort = 34567;
 	aSaved.mUnlockAllMinigames = true;
 	aSaved.mEnableCoop = false;
 	aSaved.mSkipIntro = true;
@@ -907,6 +931,7 @@ void TestConfigRoundTripInIsolatedDirectory()
 	LawnNet::NetConfig aLoaded;
 	CHECK(LawnNet::NetLoadConfig(aLoaded));
 	CHECK(std::strcmp(aLoaded.mNick, "UnitTester") == 0);
+	CHECK(std::strcmp(aLoaded.mLanIp, "192.168.42.7") == 0 && aLoaded.mLanPort == 34567);
 	CHECK(aLoaded.mUnlockAllMinigames);
 	CHECK(!aLoaded.mEnableCoop);
 	CHECK(aLoaded.mSkipIntro);
@@ -926,6 +951,7 @@ void TestConfigRoundTripInIsolatedDirectory()
 		CHECK(LawnNet::NetLoadConfig(aReloaded));
 		CHECK(aReloaded.mUnlockAllMinigames && aReloaded.mHeldPlantTintAlpha == 201);
 		CHECK(aReloaded.mFusionClassicField);
+		CHECK(std::strcmp(aReloaded.mLanIp, "192.168.42.7") == 0 && aReloaded.mLanPort == 34567);
 		aReloaded.mHotbarTintAlpha = 77;
 		CHECK(LawnNet::NetSaveConfig(aReloaded));
 		CHECK(!std::filesystem::exists("coop.ini"));
@@ -934,10 +960,21 @@ void TestConfigRoundTripInIsolatedDirectory()
 	CHECK(aLoaded.mHotbarTintAlpha == 77);
 	CHECK(aLoaded.mFusionClassicField);
 	CHECK(aLoaded.mSkipIntro);
+	CHECK(std::strcmp(aLoaded.mLanIp, "192.168.42.7") == 0 && aLoaded.mLanPort == 34567);
 	CHECK(WriteSmokeTestFile("coop.ini", "skipIntro=0\n"));
 	CHECK(LawnNet::NetLoadConfig(aLoaded) && !aLoaded.mSkipIntro);
 	CHECK(WriteSmokeTestFile("coop.ini", "skipIntro=1\n"));
 	CHECK(LawnNet::NetLoadConfig(aLoaded) && aLoaded.mSkipIntro);
+	for (const char* aPort : {"0", "65536", "-1", "27713junk", "99999999999999999999"})
+	{
+		CHECK(WriteSmokeTestFile("coop.ini", std::string("lan_ip=127.0.0.1\nlan_port=") + aPort + "\n"));
+		CHECK(LawnNet::NetLoadConfig(aLoaded) && aLoaded.mLanPort == LawnNet::NET_DEFAULT_PORT &&
+			std::strcmp(aLoaded.mLanIp, "127.0.0.1") == 0);
+	}
+	CHECK(WriteSmokeTestFile("coop.ini", "lan_ip=not-an-ip\nlan_port=65535\n"));
+	CHECK(LawnNet::NetLoadConfig(aLoaded) && aLoaded.mLanIp[0] == 0 && aLoaded.mLanPort == 65535);
+	CHECK(WriteSmokeTestFile("coop.ini", "nickname=LegacyConfig\n"));
+	CHECK(LawnNet::NetLoadConfig(aLoaded) && aLoaded.mLanIp[0] == 0 && aLoaded.mLanPort == LawnNet::NET_DEFAULT_PORT);
 }
 
 } // namespace
@@ -1016,6 +1053,7 @@ int main(int argc, char** argv)
 	RunTest("Chooser.FixedCardsFairQuotas", TestFairFixedSeedQuotas);
 	RunTest("Spectator.AuthorityAndStrokeLifetime", TestSpectatorAuthorityAndStrokeLifetime);
 	RunTest("Config.Defaults", TestConfigDefaults);
+	RunTest("Config.LanEndpointValidation", TestLanEndpointValidation);
 	RunTest("Config.ExecutablePathAcrossCwdChanges", TestConfigDefaultPathIgnoresLaunchDirectory);
 	RunTest("Config.IsolatedRoundTrip", TestConfigRoundTripInIsolatedDirectory);
 	RunTest("Smoke.ManifestAndHashValidation", TestSmokeManifestAndHashValidation);

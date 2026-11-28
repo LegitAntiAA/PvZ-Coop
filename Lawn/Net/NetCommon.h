@@ -677,10 +677,12 @@ uint32_t NetFnv1a32(const void* theData, size_t theSize);
 bool NetNormalizeUtf8(const std::string& theInput, size_t theMaxBytes, size_t theMaxCodePoints,
 	bool theAllowSpaces, std::string& theOutput, bool theTrim = true);
 
-// Config file (coop.ini): nickname + unlock flags
+// Config file (coop.ini): local preferences, including the last accepted LAN endpoint.
 struct NetConfig
 {
 	char mNick[NET_MAX_NICK + 1];
+	char mLanIp[16];			// IPv4 literal; empty until a LAN join is accepted
+	uint16_t mLanPort;			// shared by the existing HOST/JOIN port field
 	bool mUnlockAllMinigames;
 	bool mEnableCoop;			// master switch
 	bool mSkipIntro;			// skip the startup video, not level cutscenes
@@ -700,6 +702,8 @@ struct NetConfig
 	void Reset()
 	{
 		strcpy_s(mNick, "Player");
+		mLanIp[0] = 0;
+		mLanPort = NET_DEFAULT_PORT;
 		mUnlockAllMinigames = false;
 		mEnableCoop = true;
 		mSkipIntro = false;
@@ -719,6 +723,8 @@ struct NetConfig
 
 bool NetLoadConfig(NetConfig& theConfig);		// reads coop.ini next to the executable
 bool NetSaveConfig(const NetConfig& theConfig);
+bool NetValidLanIp(const std::string& theIp);
+bool NetParseLanPort(const std::string& theText, uint16_t& thePort);
 bool NetComputeSeedQuotas(int theBankCount, int theFixedHostCount,
 	const bool theEligible[NET_MAX_PLAYERS], int theQuotas[NET_MAX_PLAYERS]);
 int NetStrokeAlpha(uint32_t theAgeSinceEnd, int thePointIndex, int thePointCount);

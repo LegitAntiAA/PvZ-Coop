@@ -11,6 +11,7 @@
 #include "../../Resources.h"
 #include "../../GameConstants.h"
 #include "../../SexyAppFramework/DDImage.h"
+#include "../../SexyAppFramework/Dialog.h"
 #include "../Widget/NetUi.h"
 #include "../Widget/GameSelector.h"
 
@@ -57,8 +58,8 @@ NetLobbyPanel::NetLobbyPanel(LawnApp* theApp) :
 	mIpEdit->SetFont(Sexy::FONT_BRIANNETOD12);
 	mIpEdit->SetColors(gPanelEditColors, EditWidget::NUM_COLORS);
 	mIpEdit->mBlinkDelay = 14;
-	mIpEdit->mMaxChars = 45;
-	mIpEdit->SetText(_S(""));
+	mIpEdit->mMaxChars = 15;
+	mIpEdit->SetText(StringToSexyString(theApp->mNetManager->mConfig.mLanIp));
 	AddWidget(mIpEdit);
 
 	mPortEdit = new EditWidget(102, this);
@@ -66,7 +67,7 @@ NetLobbyPanel::NetLobbyPanel(LawnApp* theApp) :
 	mPortEdit->SetColors(gPanelEditColors, EditWidget::NUM_COLORS);
 	mPortEdit->mBlinkDelay = 14;
 	mPortEdit->mMaxChars = 5;
-	mPortEdit->SetText(_S("27713"));
+	mPortEdit->SetText(StringToSexyString(std::to_string(theApp->mNetManager->mConfig.mLanPort)));
 	AddWidget(mPortEdit);
 
 	Resize(0, 0, mApp->mWidth, mApp->mHeight);
@@ -408,13 +409,17 @@ void NetLobbyPanel::ActivateButton(int theButtonId)
 	{
 		case BTN_HOST:
 		{
+			uint16_t aPort = 0;
+			if (!NetParseLanPort(SexyStringToStringFast(mPortEdit->mString), aPort))
+			{
+				mApp->DoDialog(DIALOG_INFO, true, _S("LAN"), _S("Enter a port from 1 to 65535."), _S("[OK_LABEL]"), Dialog::BUTTONS_FOOTER);
+				break;
+			}
 			ApplyNick();
 			mApp->NetRestoreLocalProfile();
-			uint16_t aPort = (uint16_t)atoi(SexyStringToStringFast(mPortEdit->mString).c_str());
-			if (aPort == 0)
-				aPort = NET_DEFAULT_PORT;
 			if (aNet->StartHost(aPort))
 			{
+				aNet->mConfig.mLanPort = aPort;
 				NetSaveConfig(aNet->mConfig);
 				mApp->NetBroadcastProfile();
 			}
@@ -422,13 +427,21 @@ void NetLobbyPanel::ActivateButton(int theButtonId)
 		}
 		case BTN_CONNECT:
 		{
+			uint16_t aPort = 0;
+			const std::string anIP = SexyStringToStringFast(mIpEdit->mString);
+			if (!NetParseLanPort(SexyStringToStringFast(mPortEdit->mString), aPort) || !NetValidLanIp(anIP))
+			{
+				mApp->DoDialog(DIALOG_INFO, true, _S("LAN"), _S("Enter an IPv4 address and a port from 1 to 65535."), _S("[OK_LABEL]"), Dialog::BUTTONS_FOOTER);
+				break;
+			}
 			ApplyNick();
 			mApp->NetRestoreLocalProfile();
-			uint16_t aPort = (uint16_t)atoi(SexyStringToStringFast(mPortEdit->mString).c_str());
-			if (aPort == 0)
-				aPort = NET_DEFAULT_PORT;
-			std::string anIP = SexyStringToStringFast(mIpEdit->mString);
-			aNet->StartClient(anIP.c_str(), aPort);
+			if (aNet->StartClient(anIP.c_str(), aPort))
+			{
+				strcpy_s(aNet->mConfig.mLanIp, anIP.c_str());
+				aNet->mConfig.mLanPort = aPort;
+				NetSaveConfig(aNet->mConfig);
+			}
 			break;
 		}
 		case BTN_DISCONNECT:

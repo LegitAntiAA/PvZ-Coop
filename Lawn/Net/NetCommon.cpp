@@ -1294,6 +1294,44 @@ bool NetLoadSmokeManifest(const char* theAbsolutePath, NetSmokeManifest& theMani
 	return true;
 }
 
+bool NetValidLanIp(const std::string& theIp)
+{
+	// Match the existing IPv4-literal transport without DNS or a WSA dependency.
+	if (theIp.empty() || theIp.size() > 15) return false;
+	size_t aStart = 0;
+	for (int anOctet = 0; anOctet < 4; ++anOctet)
+	{
+		const size_t anEnd = theIp.find('.', aStart);
+		if ((anOctet < 3 && anEnd == std::string::npos) ||
+			(anOctet == 3 && anEnd != std::string::npos)) return false;
+		const size_t aCount = (anEnd == std::string::npos ? theIp.size() : anEnd) - aStart;
+		if (!aCount || aCount > 3 || (aCount > 1 && theIp[aStart] == '0')) return false;
+		unsigned aValue = 0;
+		for (size_t i = aStart; i < aStart + aCount; ++i)
+		{
+			if (theIp[i] < '0' || theIp[i] > '9') return false;
+			aValue = aValue * 10 + unsigned(theIp[i] - '0');
+		}
+		if (aValue > 255) return false;
+		aStart += aCount + 1;
+	}
+	return true;
+}
+
+bool NetParseLanPort(const std::string& theText, uint16_t& thePort)
+{
+	if (theText.empty() || theText.size() > 5) return false;
+	unsigned aPort = 0;
+	for (char aDigit : theText)
+	{
+		if (aDigit < '0' || aDigit > '9') return false;
+		aPort = aPort * 10 + unsigned(aDigit - '0');
+	}
+	if (!aPort || aPort > UINT16_MAX) return false;
+	thePort = uint16_t(aPort);
+	return true;
+}
+
 bool NetLoadConfig(NetConfig& theConfig)
 {
 	theConfig.Reset();
@@ -1319,6 +1357,10 @@ bool NetLoadConfig(NetConfig& theConfig)
 			if (NetNormalizeUtf8(aValue, NET_MAX_NICK_BYTES, NET_MAX_NICK_CHARS, true, aNick))
 				strcpy_s(theConfig.mNick, aNick.c_str());
 		}
+		else if (aKey == "lan_ip" && NetValidLanIp(aValue))
+			strcpy_s(theConfig.mLanIp, aValue.c_str());
+		else if (aKey == "lan_port")
+			NetParseLanPort(aValue, theConfig.mLanPort);
 		else if (aKey == "unlock_all_minigames")
 			theConfig.mUnlockAllMinigames = (aValue == "1" || aValue == "true" || aValue == "yes");
 		else if (aKey == "enable_coop")
@@ -1379,6 +1421,8 @@ bool NetSaveConfig(const NetConfig& theConfig)
 	fprintf(aFile, "# unlock_all_minigames - 1 = all minigames/modes unlocked without adventure progress\n");
 	fprintf(aFile, "# base_snapshot_rate - initial sync rate (15..30), adapts automatically\n\n");
 	fprintf(aFile, "nickname=%s\n", theConfig.mNick);
+	fprintf(aFile, "lan_ip=%s\n", NetValidLanIp(theConfig.mLanIp) ? theConfig.mLanIp : "");
+	fprintf(aFile, "lan_port=%u\n", unsigned(theConfig.mLanPort ? theConfig.mLanPort : NET_DEFAULT_PORT));
 	fprintf(aFile, "unlock_all_minigames=%d\n", theConfig.mUnlockAllMinigames ? 1 : 0);
 	fprintf(aFile, "enable_coop=%d\n", theConfig.mEnableCoop ? 1 : 0);
 	fprintf(aFile, "# skipIntro - 1 = skip the startup video (level intros are unchanged)\n");
