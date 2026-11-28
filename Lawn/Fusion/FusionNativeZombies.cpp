@@ -631,7 +631,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         if(profile->waterOnly&&!zombie->mInPool&&!UseNativeSourceDirect362(board)&&!request.friendly){zombie->DieNoLoot();return nullptr;}
     }
     if(request.friendly&&(!typed313||!request.withEffect))
-    {if(request.withEffect)zombie->StartMindControlled();else{zombie->mMindControlled=true;zombie->mLastPortalX=-1;}}
+    {if(request.withEffect)zombie->StartMindControlled();else{zombie->SetMindControlled(true);zombie->mLastPortalX=-1;}}
     if(typed313&&request.positioned)
     {
         float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(zombie,"Shadow",x,y)){LawnNet::NetTrace("Fusion source factory initialization rejected kind=%u stage=position-shadow",kind);return nullptr;}

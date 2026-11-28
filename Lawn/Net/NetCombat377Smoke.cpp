@@ -1,4 +1,5 @@
 #include "NetCombat377Smoke.h"
+#include "NetSeedChooserSmoke.h"
 #include "../../LawnApp.h"
 #include "NetManager.h"
 #include "NetCommon.h"
@@ -445,8 +446,13 @@ bool CrowdStep(LawnApp* a)
 bool Choose(LawnApp* a)
 {
     auto* b=a->mBoard;auto* ui=a->mSeedChooserScreen;const auto* context=GetNativeContext(b);
-    if(!ui||!ui->mNativeFusionChooser||!ui->mMouseVisible||ui->mSeedsInFlight||!b->mCutScene->mSeedChoosing)return false;
-    const auto& bank=context->selection.State();int own=0;for(const auto& p:bank.packets)if(p.owner==Slot(a))++own;if(own<s.waiting)return false;
+    if(!LawnNet::NativeSeedChooserAtRest(a)||!b->mCutScene->mSeedChoosing)return false;
+    const auto& bank=context->selection.State();int own=0;for(const auto& p:bank.packets)if(p.owner==Slot(a))
+    {
+        if(!Require(a,!p.isExtra&&p.kind==5*Slot(a)+own,"Combat377 authoritative chooser card differs from requested SDL card"))return false;
+        ++own;
+    }
+    if(own<s.waiting)return false;
     if(own<5)
     {
         int dense=-1;for(size_t i=0;i<context->eligible.size();++i)if(context->eligible[i].kind==5*Slot(a)+own&&!context->eligible[i].isExtra)dense=int(i);

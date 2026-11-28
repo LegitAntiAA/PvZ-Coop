@@ -302,6 +302,7 @@ public:
     void                            ShowDoorArms(bool theShow);
     /*inline*/ void                 ReanimShowTrack(const char* theTrackName, int theRenderGroup);
     /*inline*/ void                 PlayZombieAppearSound();
+    void                            SetMindControlled(bool theMindControlled);
     void                            StartMindControlled();
     bool                            IsFlying();
     void                            DropHead(unsigned int theDamageFlags);

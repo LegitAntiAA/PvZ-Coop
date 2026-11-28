@@ -168,7 +168,7 @@ bool Setup(LawnApp* app)
         // ordinary acquisition targets wait offscreen for both peers' IDs.
         z->mPosX=i==3?float(kTargetX[i]):1800.0f+100*float(i);z->mX=int(z->mPosX);z->mPosY=z->GetPosYBasedOnRow(kTargetRows[i]);z->mY=int(z->mPosY);
         z->mBodyHealth=z->mBodyMaxHealth=kHealth;z->mHelmType=HELMTYPE_NONE;z->mShieldType=SHIELDTYPE_NONE;
-        z->mHelmHealth=z->mHelmMaxHealth=z->mShieldHealth=z->mShieldMaxHealth=0;z->mMindControlled=i==3;z->mVelX=0;
+        z->mHelmHealth=z->mHelmMaxHealth=z->mShieldHealth=z->mShieldMaxHealth=0;z->SetMindControlled(i==3);z->mVelX=0;
         z->SetAnimRate(rate);z->ApplyAnimRate(0);s.targets[i]=z->mNetId;
         if(!Require(app,body->mAnimRate==0&&z->mOriginalAnimRate==rate&&(i!=5||z->IsFlying()),"Nut real walking/flying control did not initialize coherently"))return false;
         LawnNet::NetTrace("SMOKE_FUSION_NUT_SETUP index=%zu id=%u row=%d type=%d HP=5000 mind=%d flying=%d originalRate=%.6f staged=1 fixtureControl=1 boundedNativeTarget=%d nativeBalloonControl=%d",

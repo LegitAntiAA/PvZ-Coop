@@ -161,7 +161,7 @@ Zombie* Spawn(LawnApp* a,int row,int helm,int shield,bool mc,float x)
  if(!Require(a,z&&z->mNetId&&body&&std::isfinite(rate)&&rate>0,"Cold native target setup failed"))return nullptr;
  if(helm){z->mHelmType=HELMTYPE_BUCKET;z->AttachHelmet();}if(shield){z->mShieldType=SHIELDTYPE_DOOR;z->AttachShield();}
  z->mBodyHealth=z->mBodyMaxHealth=5000;z->mHelmHealth=z->mHelmMaxHealth=helm;z->mShieldHealth=z->mShieldMaxHealth=shield;
- z->mMindControlled=mc;z->mPosY=z->GetPosYBasedOnRow(row);z->mY=int(z->mPosY);z->mVelX=0;z->SetAnimRate(rate);z->ApplyAnimRate(0);SetX(z,x);
+ z->SetMindControlled(mc);z->mPosY=z->GetPosYBasedOnRow(row);z->mY=int(z->mPosY);z->mVelX=0;z->SetAnimRate(rate);z->ApplyAnimRate(0);SetX(z,x);
  s.stationaryTargets.insert(z->mNetId);return z;
 }
 std::string Ids(const char* tag,int kind,const std::array<uint16_t,7>& ids)

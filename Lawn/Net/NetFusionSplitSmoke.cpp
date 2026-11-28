@@ -151,7 +151,7 @@ bool SetupTargets(LawnApp* a)
   if(!Require(a,z&&z->mNetId&&body&&std::isfinite(rate)&&rate>0,"Split native target setup failed"))return false;
   if(i==1||i==2){z->mHelmType=HELMTYPE_BUCKET;z->AttachHelmet();}if(i<=2){z->mShieldType=SHIELDTYPE_DOOR;z->AttachShield();}
   z->mBodyHealth=z->mBodyMaxHealth=5000;z->mHelmHealth=z->mHelmMaxHealth=i==1||i==2?1000:0;z->mShieldHealth=z->mShieldMaxHealth=i<=2?1000:0;
-  z->mMindControlled=i==3;z->mPosY=z->GetPosYBasedOnRow(z->mRow);z->mY=int(z->mPosY);z->mVelX=0;z->SetAnimRate(rate);z->ApplyAnimRate(0);SetX(z,i==3?650.0f:1100.0f+100*i);q.targets[i]=z->mNetId;
+  z->SetMindControlled(i==3);z->mPosY=z->GetPosYBasedOnRow(z->mRow);z->mY=int(z->mPosY);z->mVelX=0;z->SetAnimRate(rate);z->ApplyAnimRate(0);SetX(z,i==3?650.0f:1100.0f+100*i);q.targets[i]=z->mNetId;
   LawnNet::NetTrace("SMOKE_FUSION_SPLIT_TARGET kind=%d index=%d id=%u row=%d body=5000 helm=%d shield=%d MC=%d initialHPOnly=1 boundedNativeNormal=1 frozenGround=1",q.kind,i,z->mNetId,z->mRow,z->mHelmHealth,z->mShieldHealth,i==3?1:0);
  }
  q.setup=true;return true;

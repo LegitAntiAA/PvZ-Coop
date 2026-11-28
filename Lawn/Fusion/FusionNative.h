@@ -1,4 +1,5 @@
 #include "FusionNativeQing208.h"
+#include "FusionFriendlyHint377Rules.h"
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNativeBossRoom366.h"
 #ifndef LAWN_FUSION_NATIVE_H
@@ -236,6 +237,11 @@ struct NativeContext
 {
     NativeContext();
     ~NativeContext();
+    FusionFriendlyHint377 friendlyHint377; // Derived local proof, never FNS/save.
+    struct FriendlyProbe377
+    {
+        uint64_t queries=0,scans=0,visited=0,skips=0,parityChecks=0,mismatches=0,at=0;
+    } friendlyProbe377;
     uint32_t epoch = 0;
     uint32_t seed = 1;
     int level = 1;
@@ -358,6 +364,11 @@ void PruneNativeMetadata(Board* board);
 bool IsNativeFusionBoard(const Board* board);
 NativeContext* GetNativeContext(Board* board);
 const NativeContext* GetNativeContext(const Board* board);
+// True always preserves the original candidate scan; Classic/friendly callers
+// take that path. False is only a native hostile empty-friendly proof.
+bool NativeZombieMayHaveOpposite377(const Zombie* zombie);
+void NativeZombieFriendlyAssigned377(Zombie* zombie) noexcept;
+void InvalidateNativeZombieFriendlyHint377(Board* board) noexcept;
 NativePlantData* GetNativePlantData(Plant* plant);
 const NativePlantData* GetNativePlantData(const Plant* plant);
 NativeProjectileData* GetNativeProjectileData(Projectile* projectile);

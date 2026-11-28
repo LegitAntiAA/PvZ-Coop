@@ -1,3 +1,5 @@
+#include "FusionPerf377.h"
+#include <cstdlib>
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
@@ -110,6 +112,62 @@ const NativeContext* GetNativeContext(const Board* board)
 {
     return IsNativeFusionBoard(board) ? board->mFusionNative.get() : nullptr;
 }
+
+bool NativeZombieMayHaveOpposite377(const Zombie* zombie)
+{
+    if(!zombie||zombie->mMindControlled)return true;
+    auto* board=zombie->mBoard;auto* context=GetNativeContext(board);
+    if(!context)return true; // Exact Classic fallthrough.
+    static const bool parity=[]{const char* v=std::getenv("PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377");return v&&v[0]=='1'&&!v[1];}();
+    const bool diagnostic=parity||Perf377::Enabled();auto& stats=context->friendlyProbe377;
+    if(diagnostic)++stats.queries;
+    const auto scan=[&]
+    {
+        Zombie* actor=nullptr;
+        // Dead/offboard actors remain allocated: they only cause extra scans.
+        while(board->mZombies.IterateNext(actor))
+        {if(diagnostic)++stats.visited;if(actor->mMindControlled)return true;}
+        return false;
+    };
+    auto& hint=context->friendlyHint377;
+    if(hint.NeedsScan(board->mMainCounter,board->mZombies.mBlock))
+    {if(diagnostic)++stats.scans;hint.Scanned(board->mMainCounter,board->mZombies.mBlock,scan());}
+    bool may=hint.MayHaveFriendly();
+    if(!may&&parity)
+    {
+        ++stats.parityChecks;
+        if(scan())
+        {
+            ++stats.mismatches;hint.FriendlyAssigned();may=true;
+            LawnNet::NetTrace("FUSION_FRIENDLY_HINT377_MISMATCH epoch=%u tick=%d rawFriendly=1",context->epoch,board->mMainCounter);
+            if(board->mApp->CoopSmokeActive())board->mApp->CoopSmokeFail("native friendly hint negative proof mismatch");
+        }
+    }
+    if(diagnostic)
+    {
+        if(!may)++stats.skips;
+        // Time reads/logs are amortized; never emit per actor or per update.
+        if((stats.queries&1023)==0)
+        {
+            const auto now=GetTickCount64();
+            if(!stats.at)stats.at=now;
+            else if(now-stats.at>=1000)
+            {
+                LawnNet::NetTrace("FUSION_FRIENDLY_HINT377 epoch=%u tick=%d queries=%llu scans=%llu visited=%llu skips=%llu parityChecks=%llu mismatches=%llu hostileOnly=1 allocatedIncludesDead=1 parity=%d",
+                    context->epoch,board->mMainCounter,stats.queries,stats.scans,stats.visited,stats.skips,stats.parityChecks,stats.mismatches,parity?1:0);
+                stats={};stats.at=now;
+            }
+        }
+    }
+    return may;
+}
+void NativeZombieFriendlyAssigned377(Zombie* zombie) noexcept
+{
+    if(zombie&&zombie->mMindControlled)
+        if(auto* context=GetNativeContext(zombie->mBoard))context->friendlyHint377.FriendlyAssigned();
+}
+void InvalidateNativeZombieFriendlyHint377(Board* board) noexcept
+{if(auto* context=GetNativeContext(board))context->friendlyHint377.Invalidate();}
 
 NativePlantData* GetNativePlantData(Plant* plant)
 {

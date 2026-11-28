@@ -205,6 +205,7 @@
     <ClCompile Include="FusionPuffSpread377Tests.cpp" />
     <ClCompile Include="UpdatePolicy377Tests.cpp" />
     <ClCompile Include="NetTraceLog377Tests.cpp" />
+    <ClCompile Include="FusionFriendlyHint377Tests.cpp" />
     <ClCompile Include="NativeCompressedSnapshotTests.cpp" />
     <ClCompile Include="..\..\Lawn\Update\UpdateService.cpp" />
     <ClCompile Include="FusionCampaign272Tests.cpp" />

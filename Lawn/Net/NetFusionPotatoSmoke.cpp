@@ -197,7 +197,7 @@ bool SetupTargets(LawnApp* app)
     {
         const auto& target=kTargets[i]; auto* zombie=Spawn(app,target.row,target.x-200);
         if (!zombie) return false;
-        zombie->mMindControlled=target.mind;
+        zombie->SetMindControlled(target.mind);
         if (target.first) { zombie->mHelmType=HELMTYPE_BUCKET; zombie->AttachHelmet(); }
         if (target.second) { zombie->mShieldType=SHIELDTYPE_DOOR; zombie->AttachShield(); }
         zombie->mBodyHealth=zombie->mBodyMaxHealth=target.body;

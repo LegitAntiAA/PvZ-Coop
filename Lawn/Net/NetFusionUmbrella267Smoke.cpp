@@ -217,7 +217,7 @@ Zombie* MakeZombie(LawnApp* a,int index,int col,int row,bool controlled=false,Zo
     auto* b=a->mBoard;auto* z=b->AddZombieInRow(type,row,0);
     if(!Require(a,z&&z->mNetId&&a->ReanimationTryToGet(z->mBodyReanimID),"Umbrella267 initial native control failed"))return nullptr;
     z->mBodyHealth=z->mBodyMaxHealth=32000;z->mHelmHealth=z->mHelmMaxHealth=0;
-    z->mPosX=float(b->GetCellCenterX(col,row)-60);z->mX=int(z->mPosX);z->mPosY=z->GetPosYBasedOnRow(row);z->mY=int(z->mPosY);z->mVelX=0;z->mMindControlled=controlled;
+    z->mPosX=float(b->GetCellCenterX(col,row)-60);z->mX=int(z->mPosX);z->mPosY=z->GetPosYBasedOnRow(row);z->mY=int(z->mPosY);z->mVelX=0;z->SetMindControlled(controlled);
     if(index>=0){s.zombies[index]=z->mNetId;s.initialZombieHP[index]=z->mBodyHealth;s.initialX[index]=z->mPosX;}
     NetTrace("SMOKE_UMBRELLA267_INITIAL_NPC group=%d index=%d id=%u nativeType=%d sourceAI=NotClaimed row=%d x=%.9g mc=%d initialOnly=1",Group(),index,z->mNetId,type,row,z->mPosX,controlled?1:0);
     return z;

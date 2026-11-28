@@ -161,7 +161,7 @@ bool Setup(LawnApp* app)
         const float initialOriginalRate=zombie->mOriginalAnimRate;
         zombie->mPosX=static_cast<float>(target.x); zombie->mX=target.x;
         zombie->mPosY=zombie->GetPosYBasedOnRow(target.row); zombie->mY=static_cast<int>(zombie->mPosY);
-        zombie->mVelX=0; zombie->mMindControlled=target.mindControlled;
+        zombie->mVelX=0; zombie->SetMindControlled(target.mindControlled);
         if (target.first) { zombie->mHelmType=HELMTYPE_BUCKET; zombie->AttachHelmet(); }
         if (target.second) { zombie->mShieldType=SHIELDTYPE_DOOR; zombie->AttachShield(); }
         zombie->mBodyHealth=zombie->mBodyMaxHealth=target.body;

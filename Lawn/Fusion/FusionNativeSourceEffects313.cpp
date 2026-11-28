@@ -58,7 +58,7 @@ bool ApplyNativeSourceMindControl313(Zombie* z,int level)
     LawnNet::NetPlaySourceSound284(app,62,.5f);LawnNet::NetPlaySourceSound284(app,63,.5f);
     if(!EmitNativeSourceAnimated317(z,4,oldX,oldY-float(1.5*GetNativeFusionPixelsY(b)),400040))return false;
     if(auto* action=GetOrCreateNativeZombieActionData(z))action->jalaedOnDeath=false;
-    z->mMindControlled=true;z->mLastPortalX=-1;
+    z->SetMindControlled(true);z->mLastPortalX=-1;
     if(auto it=context->extendedZombies313.find(uid);it!=context->extendedZombies313.end())it->second.rootFlip=true;
     if(auto it=context->waterZombies313.find(uid);it!=context->waterZombies313.end())
         if(!NativeWaterZombie313ActorSetFacing(z,true))return false;

@@ -10,6 +10,7 @@ param(
     [ValidateSet('capture','check')][string]$GeometryMode='check',
     [switch]$MeshReference,
     [switch]$MeshVerify,
+    [switch]$FriendlyParity,
     [ValidateRange(90,600)][int]$TimeoutSeconds=300,
     [uint32]$Seed=424242
 )
@@ -21,6 +22,7 @@ if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $RepoPath 'work/fusion/stage377/com
 $combatCase=$Case;$combatSeed=$Seed;$combatArtifacts=$ArtifactsRoot;$combatCrowdCount=$CrowdCount
 $combatGeometryRoot=$GeometryRoot;$combatGeometryMode=$GeometryMode
 $combatMeshReference=$MeshReference;$combatMeshVerify=$MeshVerify
+$combatFriendlyParity=[bool]$FriendlyParity
 $protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
 if(!$protocolMatch.Success){throw 'Cannot read current protocol from NetCommon.h.'}
 $expectedProtocol=[int]$protocolMatch.Groups[1].Value
@@ -29,6 +31,7 @@ $expectedProtocol=[int]$protocolMatch.Groups[1].Value
 $Case=$combatCase;$Seed=$combatSeed;$ArtifactsRoot=$combatArtifacts;$CrowdCount=$combatCrowdCount
 $GeometryRoot=$combatGeometryRoot;$GeometryMode=$combatGeometryMode
 $MeshReference=$combatMeshReference;$MeshVerify=$combatMeshVerify
+$FriendlyParity=$combatFriendlyParity
 if($MeshReference -and $MeshVerify){throw 'Use mesh stream verification on the batched path; measure reference mode separately.'}
 $GameExe=Get-NormalizedPath $GameExe;$gameDir=Split-Path -Parent $GameExe
 $exeHash=(Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash
@@ -41,6 +44,7 @@ foreach($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_COMBAT377','PV
     if(!$environment.ContainsKey($name)){$environment[$name]=$null}
 }
 foreach($name in @('PVZ_COOP_SMOKE_FUSION_MESH_REFERENCE377','PVZ_COOP_SMOKE_FUSION_MESH_VERIFY377','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY')){if(!$environment.ContainsKey($name)){$environment[$name]=$null}}
+if(!$environment.ContainsKey('PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377')){$environment['PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377']=$null}
 try{
     if(@(Get-CimInstance Win32_Process -Filter "Name='PlantsVsZombies.exe'").Count){throw 'An existing game is running; this runner will not touch it.'}
     $port=Get-FreeLoopbackPort
@@ -48,6 +52,7 @@ try{
     if($GeometryRoot){$env:PVZ_COOP_SMOKE_POSE377_MODE=$GeometryMode;$env:PVZ_COOP_SMOKE_POSE377_DIRECTORY=[IO.Path]::GetFullPath($GeometryRoot)}
     if($MeshReference){$env:PVZ_COOP_SMOKE_FUSION_MESH_REFERENCE377='1'}
     if($MeshVerify){$env:PVZ_COOP_SMOKE_FUSION_MESH_VERIFY377='1'}
+    if($FriendlyParity){$env:PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377='1'}
     $env:PVZ_COOP_SMOKE_COMBAT377='1';$env:PVZ_COOP_SMOKE_COMBAT377_CASE=$Case;$env:PVZ_COOP_SMOKE_HIDE_CONTROL_CHAT='1'
     if($Case -eq 'Crowd'){$env:PVZ_COOP_SMOKE_COMBAT377_CROWD_COUNT=[string]$CrowdCount;$env:PVZ_COOP_SMOKE_FUSION_PERF377='1';$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'}
     if($Case -ne 'Classic'){$env:PVZ_COOP_SMOKE_FUSION_NATIVE='1'}
@@ -87,6 +92,16 @@ if(!$failure){try{
     foreach($role in @('host','client')){
         $text=if($role -eq 'host'){$hostText}else{$clientText};$root=if($role -eq 'host'){$hostDir}else{$clientDir};$width=if($role -eq 'host'){1066}else{800}
         if($text -match 'SMOKE_FAIL|SMOKE_STOPPED|seq-gap|native Fusion snapshot (encode|preflight) rejected|secondWorld=1'){throw ('Native failure on '+$role)}
+        if($MeshVerify -and $Case -ne 'Classic'){
+            $meshProofs=@([regex]::Matches($text,'FUSION_MESH377_STREAM checked=(\d+) failed=(\d+) triangles=(\d+) submits=(\d+) expected=(\d+) submitted=(\d+) reference=0'))
+            if(!$meshProofs.Count){throw ('No actual mesh verification on '+$role)}
+            foreach($proof in $meshProofs){if($proof.Groups[2].Value -ne '0' -or $proof.Groups[5].Value -ne $proof.Groups[6].Value){throw ('Mesh stream mismatch on '+$role)}}
+        }
+        if($FriendlyParity -and $role -eq 'host' -and $Case -ne 'Classic'){
+            $hintProofs=@([regex]::Matches($text,'FUSION_FRIENDLY_HINT377 [^\r\n]*parityChecks=([1-9]\d*) mismatches=(\d+) [^\r\n]*parity=1'))
+            if(!$hintProofs.Count){throw 'No actual hostile target parity checks'}
+            foreach($proof in $hintProofs){if($proof.Groups[2].Value -ne '0'){throw 'Hostile target parity mismatch'}}
+        }
         $complete=[regex]::Match($text,('SMOKE_COMBAT377_COMPLETE role='+$role+' case='+$Case+' [^\r\n]+'))
         if(!$complete.Success -or $complete.Value -notmatch 'postSetupActorWrites=0 RNGWrites=0 clockWrites=0 fullVictory=NotExecuted visualReview=Pending'){throw 'Missing honest bounded completion evidence.'}
         $suffixes=@('complete')

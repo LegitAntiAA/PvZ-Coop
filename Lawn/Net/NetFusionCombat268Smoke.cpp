@@ -1,6 +1,7 @@
 #include "../../LawnApp.h"
 #include "NetManager.h"
 #include "NetCommon.h"
+#include "NetSeedChooserSmoke.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -86,7 +87,7 @@ bool Choice(LawnApp* a,SeedChooserScreen* c,int index)
 {
     // The native intro makes the chooser interactive before its slide finishes.
     // Queued SDL coordinates must refer to its final stationary position.
-    if(c->mX!=a->mDDInterface->mWideScreenOffsetX||c->mY!=a->mDDInterface->mWideScreenOffsetY)return false;
+    if(!LawnNet::NativeSeedChooserAtRest(a))return false;
     int x=0,y=0;c->GetSeedPositionInChooser(index,x,y);const float cy=float(y+35-int(c->mScrollbar->mScrollValue));
     if(cy<158||cy>493)
     {if(s.wheel&&GetTickCount()-s.wheel<250)return false;s.wheel=GetTickCount();SDL_Event m{};m.type=SDL_EVENT_MOUSE_MOTION;m.motion.windowID=SDL_GetWindowID(a->mSDLWindow);m.motion.x=float(c->mX+300);m.motion.y=float(c->mY+300);SDL_Event w{};w.type=SDL_EVENT_MOUSE_WHEEL;w.wheel.windowID=m.motion.windowID;w.wheel.y=cy<158?1.f:-1.f;Require(a,SDL_PushEvent(&m)&&SDL_PushEvent(&w),"Combat268 chooser wheel failed");return false;}

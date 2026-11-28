@@ -101,6 +101,7 @@ int RunNetTraceLog377Tests(int& checks);
 int RunNativeCompressedSnapshotTests(int& checks);
 int RunFusionZombieBatch313WireTests(int& checks);
 int RunFusionSourceGraph313Tests(int& checks);
+int RunFusionFriendlyHint377Tests(int& checks);
 #include "FusionSimulationTests.h"
 #include "FusionWireTests.h"
 #include "FusionRoomWireTests.h"
@@ -1295,6 +1296,7 @@ int main(int argc, char** argv)
     int aWater321Checks=0;gFailures+=RunFusionWaterBridge321Tests(aWater321Checks);gChecks+=aWater321Checks;
     int aBatch313WireChecks=0;gFailures+=RunFusionZombieBatch313WireTests(aBatch313WireChecks);gChecks+=aBatch313WireChecks;
     int aGraph313Checks=0;gFailures+=RunFusionSourceGraph313Tests(aGraph313Checks);gChecks+=aGraph313Checks;
+    int aFriendly377Checks=0;gFailures+=RunFusionFriendlyHint377Tests(aFriendly377Checks);gChecks+=aFriendly377Checks;
 	gChecks += aFusionModeResult.mChecks;
 	gFailures += aFusionModeResult.mFailures;
 	const auto aFusionSimulationResult = RunFusionSimulationTests();

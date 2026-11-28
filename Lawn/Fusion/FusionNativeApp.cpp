@@ -220,6 +220,20 @@ void LawnApp::NativeFusionTickNetwork()
                 calls377(Counter::GeometryPrepare),ms377(Counter::GeometryPrepare),
                 calls377(Counter::GeometrySubmit),ms377(Counter::GeometrySubmit),
                 calls377(Counter::GeometryTriangles),calls377(Counter::MeshScratchGrowth));
+            if(calls377(Counter::ZombieSampleUpdate))
+                LawnNet::NetTrace("FUSION_ZOMBIE_SAMPLED377 role=%s epoch=%u tick=%d denominator=32 cohort=sourceHostNonGhost_netIdMod32eq0 scaleApplied=0 nestedInclusive=1 "
+                    "update=%llu/%.3fms playing=%llu/%.3fms actions=%llu/%.3fms prey=%llu/%.3fms zombieTarget=%llu/%.3fms plantTarget=%llu/%.3fms animate=%llu/%.3fms reanim=%llu/%.3fms bodyReanim=%llu/%.3fms reanimColor=%llu/%.3fms",
+                    NetIsClient()?"client":"host",context377?context377->epoch:0,mBoard->mMainCounter,
+                    calls377(Counter::ZombieSampleUpdate),ms377(Counter::ZombieSampleUpdate),
+                    calls377(Counter::ZombieSamplePlaying),ms377(Counter::ZombieSamplePlaying),
+                    calls377(Counter::ZombieSampleActions),ms377(Counter::ZombieSampleActions),
+                    calls377(Counter::ZombieSamplePrey),ms377(Counter::ZombieSamplePrey),
+                    calls377(Counter::ZombieSampleZombieTarget),ms377(Counter::ZombieSampleZombieTarget),
+                    calls377(Counter::ZombieSamplePlantTarget),ms377(Counter::ZombieSamplePlantTarget),
+                    calls377(Counter::ZombieSampleAnimate),ms377(Counter::ZombieSampleAnimate),
+                    calls377(Counter::ZombieSampleReanim),ms377(Counter::ZombieSampleReanim),
+                    calls377(Counter::ZombieSampleBodyReanim),ms377(Counter::ZombieSampleBodyReanim),
+                    calls377(Counter::ZombieSampleReanimColor),ms377(Counter::ZombieSampleReanimColor));
         }
     }
     if (NetIsClient()) return;

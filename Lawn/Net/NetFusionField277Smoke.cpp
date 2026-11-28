@@ -1,4 +1,5 @@
 #include "NetFusionField277Smoke.h"
+#include "NetSeedChooserSmoke.h"
 #include "../../LawnApp.h"
 #include "NetManager.h"
 #include "NetCommon.h"
@@ -189,8 +190,7 @@ bool NodePaths(LawnApp* a)
 bool Choose(LawnApp* a)
 {
     const auto* c=GetNativeContext(a->mBoard);auto* chooser=a->mSeedChooserScreen;
-    if(!chooser||!chooser->mNativeFusionChooser||!chooser->mMouseVisible||chooser->mSeedsInFlight||!a->mBoard->mCutScene->mSeedChoosing)return false;
-    if(chooser->mX!=a->mDDInterface->mWideScreenOffsetX||chooser->mY!=a->mDDInterface->mWideScreenOffsetY)return false;
+    if(!LawnNet::NativeSeedChooserAtRest(a)||!a->mBoard->mCutScene->mSeedChoosing)return false;
     const auto& bank=c->selection.State();const int slot=Slot(a);std::vector<int> normal;
     for(size_t i=0;i<c->eligible.size();++i)if(!c->eligible[i].isExtra)normal.push_back(int(i));
     if(!Require(a,bank.activeMask==3&&bank.targetCount==10&&bank.quotas[0]+bank.quotas[1]==10&&

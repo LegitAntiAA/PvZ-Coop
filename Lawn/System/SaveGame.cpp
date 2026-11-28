@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNative.h"
 #include "Music.h"
 #include "SaveGame.h"
 #include "../Board.h"
@@ -379,6 +380,7 @@ template <typename T> inline static void SyncDataArray(SaveGameContext& theConte
 //0x4819D0
 void SyncBoard(SaveGameContext& theContext, Board* theBoard)
 {
+	if(theContext.mReading)LawnFusion::InvalidateNativeZombieFriendlyHint377(theBoard);
 	theContext.SyncBytes(&theBoard->mPaused, sizeof(Board) - offsetof(Board, mPaused));
 
 	SyncDataArray(theContext, theBoard->mZombies);													//0x482190
@@ -444,6 +446,7 @@ void SyncBoard(SaveGameContext& theContext, Board* theBoard)
 //0x481CE0
 void FixBoardAfterLoad(Board* theBoard)
 {
+	LawnFusion::InvalidateNativeZombieFriendlyHint377(theBoard);
 	{
 		Plant* aPlant = nullptr;
 		while (theBoard->mPlants.IterateNext(aPlant))

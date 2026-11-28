@@ -4754,7 +4754,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		NetApplyZombieArmorPresentation(aZombie, aPreviousHelmet, aPreviousShield, aHelmetChanged, aShieldChanged);
 		aZombie->mHasObject = (aWire.mFlags & 32) != 0;
 		aZombie->mVariant = (aWire.mFlags & 64) != 0;
-		aZombie->mMindControlled = (aWire.mFlags & 128) != 0;
+		aZombie->SetMindControlled((aWire.mFlags & 128) != 0);
 		aZombie->mChilledCounter = aWire.mChilled;
 		aZombie->mButteredCounter = aWire.mButtered;
 		aZombie->mIceTrapCounter = aWire.mIceTrap;

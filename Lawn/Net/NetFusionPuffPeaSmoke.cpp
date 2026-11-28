@@ -179,7 +179,7 @@ bool Setup(LawnApp* a)
     {
         auto* z=a->mBoard->AddZombieInRow(ZOMBIE_NORMAL,i==3?kRow+1:kRow,0);auto* body=z?a->ReanimationTryToGet(z->mBodyReanimID):nullptr;const float rate=body?body->mAnimRate:0;
         if(!Require(a,z&&z->mNetId&&body&&std::isfinite(rate)&&rate>0,"PuffPea real control initialization failed"))return false;
-        z->mBodyHealth=z->mBodyMaxHealth=5000;z->mMindControlled=i==2;z->mVelX=0;z->SetAnimRate(rate);z->ApplyAnimRate(0);s.targets[i]=z->mNetId;
+        z->mBodyHealth=z->mBodyMaxHealth=5000;z->SetMindControlled(i==2);z->mVelX=0;z->SetAnimRate(rate);z->ApplyAnimRate(0);s.targets[i]=z->mNetId;
         LawnNet::NetTrace("SMOKE_FUSION_PUFF_PEA_TARGET index=%d id=%u HP=5000 MC=%d adjacent=%d boundedNativeTarget=1 initialHPOnly=1",i,z->mNetId,i==2?1:0,i==3?1:0);
     }
     Park(a->mBoard);s.setup=true;return true;

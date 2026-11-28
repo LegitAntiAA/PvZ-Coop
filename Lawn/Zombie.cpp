@@ -65,6 +65,15 @@
 #include "Widget/ZombatarScreen.h"
 #endif
 
+namespace
+{
+bool SampleZombiePerf377(const Zombie* zombie)
+{
+    return LawnFusion::Perf377::Enabled()&&zombie&&zombie->mNetId&&(zombie->mNetId&31)==0&&
+        !zombie->mNetGhost&&zombie->mApp&&!zombie->mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(zombie);
+}
+}
+
 namespace LawnFusion
 {
 bool IsNativeZombie313(const Zombie* z)
@@ -3509,7 +3518,7 @@ ZombieID Zombie::SummonBackupDancer(int theRow, int thePosX)
     aZombie->mRelatedZombieID = mBoard->ZombieGetID(this);
 
     aZombie->SetAnimRate(0.0f);
-    aZombie->mMindControlled = mMindControlled;
+    aZombie->SetMindControlled(mMindControlled);
 
     int aParticleX = (int)aZombie->mPosX + 60;
     int aParticleY = (int)aZombie->mPosY + 110;
@@ -5342,6 +5351,7 @@ void Zombie::UpdateBurn()
 //0x52AE60
 void Zombie::Update()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSampleUpdate,SampleZombiePerf377(this));
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::ZombieUpdate, LawnFusion::Perf377::Enabled() && LawnFusion::GetNativeSourceZombieData(this));
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()))return; // Ghosts adopt actual host state/clocks only.
     TOD_ASSERT(!mDead);
@@ -5488,6 +5498,7 @@ void Zombie::UpdateClimbingLadder()
 //0x52B110
 void Zombie::UpdateActions()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSampleActions,SampleZombiePerf377(this));
     if(LawnFusion::IsNativeZombie313(this))return;
     if(LawnFusion::UpdateNativeSpecialZombie269(this))return;
     if (mZombieHeight == ZombieHeight::HEIGHT_UP_LADDER)
@@ -5714,6 +5725,7 @@ void Zombie::CheckForBoardEdge()
 //0x52B340
 void Zombie::UpdatePlaying()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSamplePlaying,SampleZombiePerf377(this));
     LawnFusion::UpdateNativeSpecialZombie269VehiclePendingDeath(this,LawnFusion::EmitNativeSpecialZombie269VehicleFx);
     if(mDead)return;
     LawnFusion::TickNativeWater268ZombieState(this);
@@ -6233,6 +6245,7 @@ void Zombie::AnimateChewEffect()
 //0x52BCA0
 void Zombie::Animate()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSampleAnimate,SampleZombiePerf377(this));
     mPrevFrame = mFrame;
     if (mZombiePhase == ZombiePhase::PHASE_JACK_IN_THE_BOX_POPPING || 
         mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MADDENING || 
@@ -6595,6 +6608,7 @@ void Zombie::DrawZombieWithParts(Graphics* g, const ZombieDrawPosition& theDrawP
 //0x52C310
 void Zombie::UpdateReanim()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSampleReanim,SampleZombiePerf377(this));
     Reanimation* aBodyReanim = mApp->ReanimationTryToGet(mBodyReanimID);
     if (aBodyReanim == nullptr || aBodyReanim->mDead)
         return;
@@ -6712,8 +6726,14 @@ void Zombie::UpdateReanim()
         aBodyReanim->mOverlayMatrix = aOverlayMatrix;
     }
 
-    aBodyReanim->Update();
-    aBodyReanim->PropogateColorToAttachments();
+    {
+        LawnFusion::Perf377::Scope bodySample377(LawnFusion::Perf377::Counter::ZombieSampleBodyReanim,SampleZombiePerf377(this));
+        aBodyReanim->Update();
+    }
+    {
+        LawnFusion::Perf377::Scope colorSample377(LawnFusion::Perf377::Counter::ZombieSampleReanimColor,SampleZombiePerf377(this));
+        aBodyReanim->PropogateColorToAttachments();
+    }
 }
 
 //0x52C6D0
@@ -8038,6 +8058,7 @@ bool Zombie::CanTargetPlant(Plant* thePlant, ZombieAttackType theAttackType)
 //0x52E780
 Plant* Zombie::FindPlantTarget(ZombieAttackType theAttackType)
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSamplePlantTarget,SampleZombiePerf377(this));
     if (mMindControlled)
         return nullptr;
 
@@ -8062,8 +8083,11 @@ Plant* Zombie::FindPlantTarget(ZombieAttackType theAttackType)
 //0x52E840
 Zombie* Zombie::FindZombieTarget()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSampleZombieTarget,SampleZombiePerf377(this));
     if (mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING)
         return nullptr;
+
+    if(!LawnFusion::NativeZombieMayHaveOpposite377(this))return nullptr;
 
     Rect aAttackRect = GetZombieAttackRect();
 
@@ -8581,6 +8605,7 @@ void Zombie::StopEating()
 //0x52F4C0
 void Zombie::CheckIfPreyCaught()
 {
+    LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSamplePrey,SampleZombiePerf377(this));
     if(LawnFusion::IsNativeZombie313(this))return; // Contact/target acquisition belongs to the typed family.
     if (LawnFusion::UpdateNativeSourceZombieAttack(this)) return;
     if (const auto* garlic = LawnFusion::GetNativeZombieGarlicData(this))
@@ -8771,6 +8796,12 @@ void Zombie::CheckForHighGround()
     }
 }
 
+void Zombie::SetMindControlled(bool theMindControlled)
+{
+    mMindControlled=theMindControlled;
+    LawnFusion::NativeZombieFriendlyAssigned377(this);
+}
+
 //0x52FA60
 void Zombie::StartMindControlled()
 {
@@ -8785,7 +8816,7 @@ void Zombie::StartMindControlled()
     if (LawnFusion::NativeSummon269RejectStatus(this)) return;
     if(!mMindControlled)LawnFusion::RetireNativeSourceAdventureEnemy273(this);
     mApp->PlaySample(SOUND_MINDCONTROLLED);
-    mMindControlled = true;
+    SetMindControlled(true);
     mLastPortalX = -1;
 
     if (mZombieType == ZombieType::ZOMBIE_DANCER)

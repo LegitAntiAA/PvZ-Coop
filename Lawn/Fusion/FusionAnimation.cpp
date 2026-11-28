@@ -320,6 +320,28 @@ struct Pose
     bool sortingOrderChanged = false;
 };
 
+// Retain storage, never sampled actor/model state. Each render thread owns
+// its buffers; nested DrawPose calls use an independent local fallback.
+struct DrawScratch377
+{
+    bool busy=false;
+    std::vector<Pose> pose;
+    std::vector<Matrix> world;
+    std::vector<bool> active,done;
+    std::vector<std::array<Sexy::TriVertex,3>> meshRun,triangles;
+    std::vector<FusionDeform269Vertex> projected;
+};
+struct DrawScratchUse377
+{
+    DrawScratch377& value;
+    explicit DrawScratchUse377(DrawScratch377& scratch):value(scratch){value.busy=true;}
+    ~DrawScratchUse377()
+    {
+        value.pose.clear();value.world.clear();value.active.clear();value.done.clear();
+        value.meshRun.clear();value.triangles.clear();value.projected.clear();value.busy=false;
+    }
+};
+
 struct Node { std::string path; int parent = -1; Pose rest; };
 struct BoxCollider303
 {
@@ -535,10 +557,12 @@ struct FusionAnimation::Impl
     std::map<int,Skin> skins;
     mutable std::unique_ptr<Sexy::MemoryImage> maskScratch;
     bool SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose) const;
-    void World(const std::vector<Pose>& pose,std::vector<Matrix>& world,std::vector<bool>& active) const
+    void World(const std::vector<Pose>& pose,std::vector<Matrix>& world,std::vector<bool>& active,std::vector<bool>* reusableDone=nullptr) const
     {
         Perf377::Scope perf377(Perf377::Counter::PoseWorld);
-        world.resize(pose.size());active.assign(pose.size(),true);std::vector<bool> done(pose.size(),false);
+        world.resize(pose.size());active.assign(pose.size(),true);
+        std::vector<bool> localDone;auto& done=reusableDone?*reusableDone:localDone;
+        done.assign(pose.size(),false);
         std::function<void(int)> calculate=[&](int index)
         {
             if(done[index])return;
@@ -1539,9 +1563,12 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
     if(options&&options->brightnessGain>1&&graphics->mDrawMode!=Sexy::Graphics::DRAWMODE_NORMAL)return;
     if(options&&options->useBoardBasis)
         for(float value:options->boardBasis)if(!std::isfinite(value))return;
-    std::vector<Pose> pose;
+    thread_local DrawScratch377 reusable;
+    DrawScratch377 nested;auto& scratch=reusable.busy?nested:reusable;
+    DrawScratchUse377 storage(scratch);
+    auto& pose=scratch.pose;
     if (!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose)) return;
-    std::vector<Matrix> world;std::vector<bool> active;mImpl->World(pose,world,active);
+    auto& world=scratch.world;auto& active=scratch.active;mImpl->World(pose,world,active,&scratch.done);
     std::vector<FusionAnimationMask> localMasks;std::vector<FusionMask269View> localViews;
     std::span<const FusionMask269View> masks;
     if(options&&options->useWorldMaskScope)
@@ -1591,10 +1618,10 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
     }
     static const bool meshReference377=[](){const char* v=std::getenv("PVZ_COOP_SMOKE_FUSION_MESH_REFERENCE377");return v&&v[0]=='1'&&!v[1];}();
     static const bool meshVerify377=[](){const char* v=std::getenv("PVZ_COOP_SMOKE_FUSION_MESH_VERIFY377");return v&&v[0]=='1'&&!v[1];}();
-    // One synchronous draw owns all scratch. No retained actor/model pose cache.
+    // One synchronous draw owns all live values. Only capacity survives return.
     auto* meshTarget377=meshReference377?nullptr:dynamic_cast<Sexy::SDL3Image*>(graphics->mDestImage);
-    std::vector<std::array<Sexy::TriVertex,3>> meshRun377,meshTriangles377;
-    std::vector<FusionDeform269Vertex> meshProjected377;
+    auto& meshRun377=scratch.meshRun;auto& meshTriangles377=scratch.triangles;
+    auto& meshProjected377=scratch.projected;
     Sexy::Image* meshImage377=nullptr;Sexy::Color meshColor377;
     constexpr size_t maxMeshRun377=1024;
     if(meshTarget377)meshRun377.reserve((std::min)(maxMeshRun377,mImpl->sprites.size()*size_t(2)));

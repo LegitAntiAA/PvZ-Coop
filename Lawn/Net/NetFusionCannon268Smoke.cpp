@@ -139,7 +139,7 @@ bool Setup(LawnApp* a)
     for(const auto& spec:Specs())if(!MakePlant(a,spec.kind,spec.col,spec.row)||!MakeZombie(a,true,8,spec.row))return false;
     if(s.group==1){if(!MakeZombie(a,true,9,0))return false;}
     if(s.group==2){if(!MakePlant(a,914,3,4)||!MakePlant(a,914,5,4)||!MakeZombie(a,true,9,4))return false;}
-    auto* mc=MakeZombie(a,false,9,s.group==0?3:s.group==1?4:1);if(!mc)return false;mc->mMindControlled=true;
+    auto* mc=MakeZombie(a,false,9,s.group==0?3:s.group==1?4:1);if(!mc)return false;mc->SetMindControlled(true);
     s.setup=true;s.pauseRequested=Escape(a);
     NetTrace("SMOKE_CANNON268_SETUP group=%d mainKinds=%zu money=%d initialEconomyControl=%d sourceFactory=1 sourceAI=NotClaimed actorWritesAfterSetup=0",s.group,Specs().size(),GetNativeContext(b)->money,s.group==2?1:0);return true;
 }
