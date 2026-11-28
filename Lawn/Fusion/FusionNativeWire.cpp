@@ -1,3 +1,5 @@
+#include "FusionPerf377.h"
+#include "../../include/zlib/zlib.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionExtendedZombie347Rules.h"
@@ -459,6 +461,7 @@ bool ValidNativeAncestry(const NativePlantData& data)
 
 bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::vector<FusionBankEligibleCard>& eligible)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotValidate);
     const auto bankPolicy=FusionAdventureBankPolicy308(frame.adventure);
     const auto bankCapacity=bankPolicy==FusionBankPolicy::SourceConveyor?kFusionSourceConveyor305Capacity:kNativeFusionBankCapacity;
     if (!NativeFusionBackgroundValid(frame.background) || !frame.epoch || frame.epoch != frame.selection.epoch || frame.gloveCooldownTicks < 0 || frame.gloveCooldownTicks > 1000 ||
@@ -983,7 +986,7 @@ template<class IO> void TravelFields369(IO& io,FusionTravelBuff360Ledger& ledger
 }
 bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<FusionBankEligibleCard>& eligible, LawnNet::NetBuffer& nativeBody)
 {
-    if (nativeBody.mReadPos || nativeBody.Size() > kMaximumBytes || !ValidateNativeSnapshotFrame(frame, eligible)) return false;
+    if (nativeBody.mReadPos || nativeBody.Size() > kNativeFusionSnapshotMaximumDecodedBytes || !ValidateNativeSnapshotFrame(frame, eligible)) return false;
     auto copy = frame;
     LawnNet::NetBuffer metadata;
     Writer writer{metadata}; writer.U32(copy.epoch); writer.U8(copy.background); writer.Bool(copy.selectionCommitted);
@@ -1011,27 +1014,59 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer,copy.bossZombies361);FieldsBossRoom366(writer,copy.bossRoom366);
     TravelFields369(writer,copy.travelBuff369,copy.travelBuffCooldown369);
     if(!writer.valid)return false;
-    constexpr size_t headerBytes = 14;
-    if (metadata.Size() > 65535 || headerBytes + metadata.Size() > kMaximumBytes - nativeBody.Size()) return false;
+    if (metadata.Size() > kNativeFusionSnapshotMaximumDecodedBytes - nativeBody.Size()) return false;
+    LawnNet::NetBuffer raw;
+    raw.WriteBytes(metadata.Data(),metadata.Size());raw.WriteBytes(nativeBody.Data(),nativeBody.Size());
+    uint8_t flags=0;
+    std::vector<uint8_t> compressed;
+    const std::vector<uint8_t>* payload=&raw.mData;
+    if (raw.Size() > kMaximumBytes-kNativeFusionSnapshotHeaderBytes)
+    {
+        compressed.resize(kMaximumBytes-kNativeFusionSnapshotHeaderBytes);
+        uLongf bytes=static_cast<uLongf>(compressed.size());
+        if (compress2(compressed.data(),&bytes,raw.Data(),static_cast<uLong>(raw.Size()),Z_BEST_SPEED)!=Z_OK) return false;
+        compressed.resize(bytes);payload=&compressed;flags=1;
+    }
     LawnNet::NetBuffer encoded;
-    encoded.WriteU32(kMagic); encoded.WriteU16(kVersion); encoded.WriteU16((uint16_t)metadata.Size());
-    encoded.WriteU16((uint16_t)nativeBody.Size()); encoded.WriteU32(LawnNet::NetFnv1a32(nativeBody.Data(), nativeBody.Size()));
-    encoded.WriteBytes(metadata.Data(), metadata.Size()); encoded.WriteBytes(nativeBody.Data(), nativeBody.Size());
+    encoded.WriteU32(kMagic);encoded.WriteU16(kVersion);encoded.WriteU8(flags);encoded.WriteU8(0);
+    encoded.WriteU32(static_cast<uint32_t>(metadata.Size()));encoded.WriteU32(static_cast<uint32_t>(nativeBody.Size()));
+    encoded.WriteU32(static_cast<uint32_t>(payload->size()));encoded.WriteU32(LawnNet::NetFnv1a32(raw.Data(),raw.Size()));
+    encoded.WriteBytes(payload->data(),payload->size());
     nativeBody = std::move(encoded);
     return true;
 }
 
 bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBankEligibleCard>& eligible, uint32_t expectedEpoch, NativeSnapshotFrame& frame, LawnNet::NetBuffer& nativeBody)
 {
+    LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotDecode);
     auto candidate = wire;
-    uint32_t magic = 0, hash = 0; uint16_t version = 0, metadataBytes = 0, bodyBytes = 0;
-    if (candidate.Remaining() > kMaximumBytes || !candidate.ReadU32(&magic) || magic != kMagic ||
-        !candidate.ReadU16(&version) || version != kVersion || !candidate.ReadU16(&metadataBytes) ||
-        !candidate.ReadU16(&bodyBytes) || !candidate.ReadU32(&hash) ||
-        candidate.Remaining() != (size_t)metadataBytes + bodyBytes) return false;
+    uint32_t magic=0,hash=0,metadataBytes=0,bodyBytes=0,payloadBytes=0;
+    uint16_t version=0;uint8_t flags=0,reserved=0;
+    if (candidate.Remaining()>kMaximumBytes || !candidate.ReadU32(&magic) || magic!=kMagic ||
+        !candidate.ReadU16(&version) || version!=kVersion || !candidate.ReadU8(&flags) || flags>1 ||
+        !candidate.ReadU8(&reserved) || reserved || !candidate.ReadU32(&metadataBytes) ||
+        !candidate.ReadU32(&bodyBytes) || !candidate.ReadU32(&payloadBytes) || !candidate.ReadU32(&hash) ||
+        candidate.Remaining()!=payloadBytes || metadataBytes>kNativeFusionSnapshotMaximumDecodedBytes ||
+        bodyBytes>kNativeFusionSnapshotMaximumDecodedBytes-metadataBytes) return false;
+    const size_t rawBytes=size_t(metadataBytes)+bodyBytes;
+    if (!rawBytes || !payloadBytes || (!flags && payloadBytes!=rawBytes)) return false;
+    std::vector<uint8_t> raw(rawBytes);
+    if (flags)
+    {
+        z_stream stream{};
+        stream.next_in=const_cast<Bytef*>(candidate.Data()+candidate.mReadPos);stream.avail_in=payloadBytes;
+        stream.next_out=raw.data();stream.avail_out=static_cast<uInt>(raw.size());
+        if (inflateInit(&stream)!=Z_OK) return false;
+        const int status=inflate(&stream,Z_FINISH);
+        const bool complete=status==Z_STREAM_END && stream.total_in==payloadBytes && stream.total_out==rawBytes;
+        inflateEnd(&stream);
+        if (!complete) return false;
+        candidate.mReadPos+=payloadBytes;
+    }
+    else if (payloadBytes!=rawBytes || !candidate.ReadBytes(raw.data(),raw.size())) return false;
+    if (LawnNet::NetFnv1a32(raw.data(),raw.size())!=hash) return false;
     LawnNet::NetBuffer metadata;
-    metadata.mData.resize(metadataBytes);
-    if (!candidate.ReadBytes(metadata.mData.data(), metadataBytes)) return false;
+    metadata.mData.assign(raw.begin(),raw.begin()+metadataBytes);
     NativeSnapshotFrame decoded;
     Reader reader{metadata}; reader.U32(decoded.epoch); reader.U8(decoded.background); reader.Bool(decoded.selectionCommitted);
     Fields(reader, decoded.selection); Vector(reader, decoded.selection.packets, kFusionBankCapacity);
@@ -1059,8 +1094,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     TravelFields369(reader,decoded.travelBuff369,decoded.travelBuffCooldown369);
     if (!reader.valid || metadata.Remaining() || decoded.epoch != expectedEpoch || !ValidateNativeSnapshotFrame(decoded, eligible)) return false;
     LawnNet::NetBuffer body;
-    body.mData.resize(bodyBytes);
-    if (!candidate.ReadBytes(body.mData.data(), bodyBytes) || LawnNet::NetFnv1a32(body.Data(), body.Size()) != hash) return false;
+    body.mData.assign(raw.begin()+metadataBytes,raw.end());
     frame = std::move(decoded); nativeBody = std::move(body); wire.mReadPos = candidate.mReadPos;
     return true;
 }

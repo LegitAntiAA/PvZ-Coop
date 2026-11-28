@@ -7,6 +7,16 @@
 #include <cstring>
 namespace
 {
+uint32_t SnapshotMeta32(const LawnNet::NetBuffer& b)
+{return uint32_t(b.mData[8])|(uint32_t(b.mData[9])<<8)|(uint32_t(b.mData[10])<<16)|(uint32_t(b.mData[11])<<24);}
+void RepairEnvelope32(LawnNet::NetBuffer& b)
+{
+    if(b.Size()<LawnFusion::kNativeFusionSnapshotHeaderBytes)return;
+    const uint32_t length=uint32_t(b.Size()-LawnFusion::kNativeFusionSnapshotHeaderBytes);
+    const uint32_t hash=LawnNet::NetFnv1a32(b.Data()+LawnFusion::kNativeFusionSnapshotHeaderBytes,length);
+    for(unsigned byte=0;byte<4;++byte){b.mData[16+byte]=uint8_t(length>>(8*byte));b.mData[20+byte]=uint8_t(hash>>(8*byte));}
+}
+
 using namespace LawnFusion;using LawnNet::NetBuffer;
 constexpr uint32_t epoch=313;
 const std::vector<FusionBankEligibleCard> eligible={{0,false,100,7.5f}};
@@ -138,6 +148,7 @@ int RunFusionZombieBatch313WireTests(int& checks)
         // opaque body and private destination sentinel must remain unchanged.
         const auto rejectWire=[&](NetBuffer malformed)
         {
+            RepairEnvelope32(malformed);
             NetBuffer prefixed;prefixed.WriteU8(0x77);prefixed.WriteBytes(malformed.Data(),malformed.Size());prefixed.mReadPos=1;
             const auto original=prefixed.mData;auto previous=f;previous.sourcePoints=123;previous.bossRoom366.lastTick=4242;
             previous.bossRoom366.hammerCooldownTicks=4321;bool saved=false;const auto before=Encode(previous,saved);C313(saved);
@@ -156,7 +167,7 @@ int RunFusionZombieBatch313WireTests(int& checks)
         bad=f;bad.sourceGraphs313[0].data.layerCount=2;rejectFrame(bad);
         bad=f;bad.bossZombies361[0].data.summonTime=std::numeric_limits<float>::quiet_NaN();rejectFrame(bad);
         bad=f;bad.bossRoom366.trophyStartX=std::numeric_limits<float>::quiet_NaN();rejectFrame(bad);
-        const size_t end=14+bytes.mData[6]+(size_t(bytes.mData[7])<<8);
+        const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(bytes);
         constexpr size_t bossRecordBytes=49,roomBytes=33,emptyTravelBytes=1,graphRecordBytes=80;
         const size_t boss=end-emptyTravelBytes-roomBytes-bossRecordBytes,roomAt=boss+bossRecordBytes;
         const size_t graphAt=boss-2-16-5*2-graphRecordBytes;
@@ -173,7 +184,7 @@ int RunFusionZombieBatch313WireTests(int& checks)
         // Remove the Boss record without truncating metadata or corrupting the
         // unchanged native-body checksum: only the missing semantic view fails.
         forged=bytes;forged.mData[boss-2]=0;forged.mData.erase(forged.mData.begin()+boss,forged.mData.begin()+boss+bossRecordBytes);
-        const size_t smaller=end-14-bossRecordBytes;forged.mData[6]=uint8_t(smaller);forged.mData[7]=uint8_t(smaller>>8);rejectWire(forged);
+        const size_t smaller=end-kNativeFusionSnapshotHeaderBytes-bossRecordBytes;for(unsigned byte=0;byte<4;++byte)forged.mData[8+byte]=uint8_t(smaller>>(8*byte));rejectWire(forged);
         auto privateTick=f;privateTick.bossRoom366.lastTick=-100;bool same=false;C313(Encode(privateTick,same).mData==bytes.mData&&same);
         // Post-death room retains the host's opaque trophy generation. No Boss
         // actor or proxy client UID is required to preserve that canonical view.

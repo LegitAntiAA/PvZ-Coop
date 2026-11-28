@@ -46,6 +46,8 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalDependencies>$(ProjectDir)..\..\lib\zlibWin32\zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -202,6 +204,7 @@
     <ClCompile Include="FusionConveyor348Tests.cpp" />
     <ClCompile Include="FusionPuffSpread377Tests.cpp" />
     <ClCompile Include="NetTraceLog377Tests.cpp" />
+    <ClCompile Include="NativeCompressedSnapshotTests.cpp" />
     <ClCompile Include="FusionCampaign272Tests.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureScheduler273.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureProgress273.cpp" />

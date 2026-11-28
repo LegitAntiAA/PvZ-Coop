@@ -26,6 +26,18 @@
 
 namespace
 {
+using LawnFusion::kNativeFusionSnapshotHeaderBytes;
+using LawnFusion::kNativeFusionSnapshotMaximumDecodedBytes;
+uint32_t SnapshotMeta32(const LawnNet::NetBuffer& b)
+{return uint32_t(b.mData[8])|(uint32_t(b.mData[9])<<8)|(uint32_t(b.mData[10])<<16)|(uint32_t(b.mData[11])<<24);}
+void RepairEnvelope32(LawnNet::NetBuffer& b)
+{
+    if(b.Size()<LawnFusion::kNativeFusionSnapshotHeaderBytes)return;
+    const uint32_t length=uint32_t(b.Size()-LawnFusion::kNativeFusionSnapshotHeaderBytes);
+    const uint32_t hash=LawnNet::NetFnv1a32(b.Data()+LawnFusion::kNativeFusionSnapshotHeaderBytes,length);
+    for(unsigned byte=0;byte<4;++byte){b.mData[16+byte]=uint8_t(length>>(8*byte));b.mData[20+byte]=uint8_t(hash>>(8*byte));}
+}
+
 FusionNativeWireTestResult result;
 // These offset fixtures have empty Star/Doom/Companion/World/Card/Rolling/Fert
 // vectors. FNS23 adds a16-byte Board singleton and two U16 counts to FNS22.
@@ -79,11 +91,12 @@ void RejectAtomically(LawnNet::NetBuffer forged,std::source_location caller=std:
 {
     // Semantic rejection must still hold with a modified opaque native body
     // and its correct checksum, and at a nonzero input cursor.
-    const size_t metadata = forged.mData[6] | (static_cast<size_t>(forged.mData[7]) << 8);
-    const size_t payload = 14 + metadata;
+    const size_t metadata = SnapshotMeta32(forged);
+    const size_t payload = kNativeFusionSnapshotHeaderBytes+ metadata;
     forged.mData[payload] ^= 0x40;
-    const auto hash = LawnNet::NetFnv1a32(forged.Data()+payload,forged.Size()-payload);
-    for (int byte=0;byte<4;++byte) forged.mData[10+byte]=static_cast<uint8_t>(hash>>(byte*8));
+    const auto hash = LawnNet::NetFnv1a32(forged.Data()+kNativeFusionSnapshotHeaderBytes,forged.Size()-kNativeFusionSnapshotHeaderBytes);
+    for (int byte=0;byte<4;++byte) forged.mData[20+byte]=static_cast<uint8_t>(hash>>(byte*8));
+    RepairEnvelope32(forged);
     LawnNet::NetBuffer prefixed; prefixed.WriteU8(0x77); prefixed.WriteBytes(forged.Data(),forged.Size()); prefixed.mReadPos=1;
     const auto input=prefixed.mData;
     auto previous=Example(); previous.epoch=777; previous.money=321;
@@ -221,7 +234,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         bytes[39]=0x70;bytes[40]=0x17; // disabled room's source Hammer CD6000.
         return bytes;
     }();
-    const size_t defaultMetadataEnd=14+body.mData[6]+(size_t(body.mData[7])<<8);
+    const size_t defaultMetadataEnd=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(body);
     CHECK(empty313TailBytes==empty313Golden.size()&&std::equal(empty313Golden.begin(),empty313Golden.end(),body.mData.begin()+defaultMetadataEnd-empty313TailBytes));
     NativeSnapshotFrame decoded;
     NetBuffer native;
@@ -230,7 +243,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(wire.Remaining() == 0 && native.mData == original);
     CHECK(decoded.plants.size() == 1 && decoded.plants[0].data.kind == 1000);
     CHECK(decoded.plants[0].data.producerRewardFlags == 0 && decoded.plants[0].data.deathEventFlags == 0 &&
-        body.mData[4] == kNativeFusionSnapshotVersion && body.mData[5] == 0 && body.mData[18]==BACKGROUND_1_DAY && body.mData[19]==1);
+        body.mData[4] == kNativeFusionSnapshotVersion && body.mData[5] == 0 && body.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]==BACKGROUND_1_DAY && body.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5]==1);
     CHECK(decoded.packets[0].id != decoded.packets[0].data.selectionId);
     CHECK(decoded.plants[0].data.firstParent == 0 && decoded.plants[0].data.secondParent == 1);
     CHECK(decoded.coins.size() == 1 && decoded.coins[0].data.value == 5 && !decoded.coins[0].data.money);
@@ -247,7 +260,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         auto terrain=source;terrain.background=background;
         NetBuffer encoded;encoded.mData=original;
         CHECK(EncodeNativeSnapshot(terrain,eligible,encoded));
-        CHECK(encoded.mData[18]==background && encoded.mData[19]==1);
+        CHECK(encoded.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]==background && encoded.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5]==1);
         NativeSnapshotFrame restored;NetBuffer terrainBody;
         CHECK(DecodeNativeSnapshot(encoded,eligible,19,restored,terrainBody));
         CHECK(restored.background==background && NativeFusionRowsForBackground(restored.background)==((background==BACKGROUND_3_POOL||background==BACKGROUND_4_FOG)?6:5));
@@ -255,13 +268,13 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     }
     for (uint8_t background : {uint8_t(6),uint8_t(7),uint8_t(255)})
     {
-        auto forged=body;forged.mData[18]=background;RejectAtomically(forged);
+        auto forged=body;forged.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]=background;RejectAtomically(forged);
         auto invalidTerrain=source;invalidTerrain.background=background;
         NetBuffer preserved;preserved.mData=original;
         CHECK(!EncodeNativeSnapshot(invalidTerrain,eligible,preserved) && preserved.mData==original);
     }
     for (uint8_t invalidBoolean : {uint8_t(2),uint8_t(255)})
-    {auto forged=body;forged.mData[19]=invalidBoolean;RejectAtomically(forged);}
+    {auto forged=body;forged.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5]=invalidBoolean;RejectAtomically(forged);}
 
     // FNS13 appends source Garlic state after all FNS12 fields. The body
     // remains the only position/HP authority; no client clock is introduced.
@@ -306,8 +319,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             restored.garlicZombies[0].data.originRow==5 && restored.garlicZombies[0].data.targetRow==4 &&
             restored.garlicZombies[0].data.startY==475 && restored.garlicZombies[0].data.targetY==390);
         CHECK(EncodeNativeSnapshot(restored,eligible,poolBody) && poolBody.mData==encoded.mData);
-        auto day=encoded;day.mData[18]=BACKGROUND_1_DAY;RejectAtomically(day);
-        const size_t end=14+(encoded.mData[6] | (static_cast<size_t>(encoded.mData[7])<<8));
+        auto day=encoded;day.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]=BACKGROUND_1_DAY;RejectAtomically(day);
+        const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded));
         const size_t rowRecord=end-empty269FamilyCountBytes-8-22; // Empty source/equipment/269 counts follow this sole Garlic record.
         for (int variant=0;variant<4;++variant)
         {
@@ -319,13 +332,13 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             RejectAtomically(forged);
         }
     }
-    const size_t garlicMetadata=garlicWire.mData[6] | (static_cast<size_t>(garlicWire.mData[7])<<8);
-    const size_t baseMetadata=body.mData[6] | (static_cast<size_t>(body.mData[7])<<8);
+    const size_t garlicMetadata=SnapshotMeta32(garlicWire);
+    const size_t baseMetadata=SnapshotMeta32(body);
     constexpr size_t garlicRecordBytes=22; // id2 + phase/bool2 + fourU16 + rows2 + twoF32.
-    const size_t garlicCount=14+garlicMetadata-empty269FamilyCountBytes-10-garlicFrame.garlicZombies.size()*garlicRecordBytes;
+    const size_t garlicCount=kNativeFusionSnapshotHeaderBytes+garlicMetadata-empty269FamilyCountBytes-10-garlicFrame.garlicZombies.size()*garlicRecordBytes;
     const size_t firstGarlic=garlicCount+2;
-    CHECK(garlicMetadata==baseMetadata+5*garlicRecordBytes && garlicCount==14+baseMetadata-empty269FamilyCountBytes-10);
-    CHECK(std::equal(body.mData.begin()+14,body.mData.begin()+garlicCount,garlicWire.mData.begin()+14));
+    CHECK(garlicMetadata==baseMetadata+5*garlicRecordBytes && garlicCount==kNativeFusionSnapshotHeaderBytes+baseMetadata-empty269FamilyCountBytes-10);
+    CHECK(std::equal(body.mData.begin()+kNativeFusionSnapshotHeaderBytes,body.mData.begin()+garlicCount,garlicWire.mData.begin()+kNativeFusionSnapshotHeaderBytes));
     CHECK(garlicWire.mData[garlicCount]==5 && garlicWire.mData[garlicCount+1]==0 &&
         garlicWire.mData[firstGarlic]==51 && garlicWire.mData[firstGarlic+2]==1 && garlicWire.mData[firstGarlic+3]==1 &&
         garlicWire.mData[firstGarlic+4]==100 && garlicWire.mData[firstGarlic+10]==100 && garlicWire.mData[firstGarlic+11]==0 &&
@@ -337,7 +350,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         NetBuffer encoded;encoded.mData=original;CHECK(EncodeNativeSnapshot(timed,eligible,encoded));
         NativeSnapshotFrame restored;NetBuffer opaque;CHECK(DecodeNativeSnapshot(encoded,eligible,19,restored,opaque));
         CHECK(restored.garlicZombies.size()==1&&restored.garlicZombies[0].data.moveDurationTicks==duration&&restored.garlicZombies[0].data.moveElapsedTicks==0);
-        const size_t end=14+encoded.mData[6]+(size_t(encoded.mData[7])<<8),record=end-empty269FamilyCountBytes-8-garlicRecordBytes;
+        const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(encoded),record=end-empty269FamilyCountBytes-8-garlicRecordBytes;
         CHECK(encoded.mData[record+10]==uint8_t(duration)&&encoded.mData[record+11]==uint8_t(duration>>8)&&encoded.mData[record+12]==1&&encoded.mData[record+13]==2);
     }
     for (int variant=0;variant<23;++variant)
@@ -608,7 +621,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
 
     // Producer field order is unchanged: flags follow the twoI32 deadlines. Altered
     // metadata must reject even with a changed opaque body and valid checksum.
-    constexpr size_t headerBytes = 14, bankStateBytes = 22, selectedPacketBytes = 21, nativePacketBytes = 17;
+    constexpr size_t headerBytes = kNativeFusionSnapshotHeaderBytes, bankStateBytes = 22, selectedPacketBytes = 21, nativePacketBytes = 17;
     const size_t firstPlant = headerBytes + 6 + bankStateBytes + 2 + source.selection.packets.size()*selectedPacketBytes +
         2 + source.packets.size()*nativePacketBytes + 2;
     constexpr size_t plantBytes = 66, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21;
@@ -840,15 +853,15 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             const uint32_t value = field == 2 ? 2702 : 51;
             for (int byte = 0; byte < 4; ++byte) forgedProducer.mData[offset+byte] = static_cast<uint8_t>(value >> (byte*8));
         }
-        const size_t metadataBytes = forgedProducer.mData[6] | (static_cast<size_t>(forgedProducer.mData[7]) << 8);
+        const size_t metadataBytes = SnapshotMeta32(forgedProducer);
         const size_t opaqueBody = headerBytes + metadataBytes;
         forgedProducer.mData[opaqueBody] ^= 0x80;
-        const auto changedHash = LawnNet::NetFnv1a32(forgedProducer.Data()+opaqueBody, forgedProducer.Size()-opaqueBody);
-        for (int byte = 0; byte < 4; ++byte) forgedProducer.mData[10+byte] = static_cast<uint8_t>(changedHash >> (byte*8));
+        const auto changedHash = LawnNet::NetFnv1a32(forgedProducer.Data()+kNativeFusionSnapshotHeaderBytes,forgedProducer.Size()-kNativeFusionSnapshotHeaderBytes);
+        for (int byte = 0; byte < 4; ++byte) forgedProducer.mData[20+byte] = static_cast<uint8_t>(changedHash >> (byte*8));
         CHECK(!DecodeNativeSnapshot(forgedProducer, eligible, 19, preservedFrame, preservedBody));
         CHECK(forgedProducer.mReadPos == 0 && preservedFrame.epoch == 777 && preservedBody.Size() == 1 && preservedBody.mData[0] == 0x99);
     }
-    for (uint16_t version : {uint16_t(2), uint16_t(3), uint16_t(4), uint16_t(5), uint16_t(6), uint16_t(7), uint16_t(8), uint16_t(9), uint16_t(10), uint16_t(11), uint16_t(12), uint16_t(13), uint16_t(14), uint16_t(15), uint16_t(16), uint16_t(17), uint16_t(18), uint16_t(19), uint16_t(20), uint16_t(21), uint16_t(22),uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(kNativeFusionSnapshotVersion+1)})
+    for (uint16_t version : {uint16_t(2), uint16_t(3), uint16_t(4), uint16_t(5), uint16_t(6), uint16_t(7), uint16_t(8), uint16_t(9), uint16_t(10), uint16_t(11), uint16_t(12), uint16_t(13), uint16_t(14), uint16_t(15), uint16_t(16), uint16_t(17), uint16_t(18), uint16_t(19), uint16_t(20), uint16_t(21), uint16_t(22),uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(30),uint16_t(31),uint16_t(kNativeFusionSnapshotVersion+1)})
     {
         NetBuffer wrongVersion = producerWire; wrongVersion.mReadPos = 0;
         wrongVersion.mData[4] = static_cast<uint8_t>(version); wrongVersion.mData[5] = 0;
@@ -915,11 +928,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
 
         NetBuffer forgedDeath = deathWire;
         forgedDeath.mData[firstPlant + bad.plant*plantBytes + deathFlagsAfterRecordId] = bad.flags;
-        const size_t metadataBytes = forgedDeath.mData[6] | (static_cast<size_t>(forgedDeath.mData[7]) << 8);
+        const size_t metadataBytes = SnapshotMeta32(forgedDeath);
         const size_t opaqueBody = headerBytes + metadataBytes;
         forgedDeath.mData[opaqueBody] ^= 0x80;
-        const auto changedHash = LawnNet::NetFnv1a32(forgedDeath.Data()+opaqueBody, forgedDeath.Size()-opaqueBody);
-        for (int byte = 0; byte < 4; ++byte) forgedDeath.mData[10+byte] = static_cast<uint8_t>(changedHash >> (byte*8));
+        const auto changedHash = LawnNet::NetFnv1a32(forgedDeath.Data()+kNativeFusionSnapshotHeaderBytes,forgedDeath.Size()-kNativeFusionSnapshotHeaderBytes);
+        for (int byte = 0; byte < 4; ++byte) forgedDeath.mData[20+byte] = static_cast<uint8_t>(changedHash >> (byte*8));
         NetBuffer prefixed; prefixed.WriteU8(0xee); prefixed.WriteBytes(forgedDeath.Data(),forgedDeath.Size());
         prefixed.mReadPos = 1;
         auto output = deaths;
@@ -1048,7 +1061,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     const size_t coinCount=firstAction+moneyFrame.zombieActions.size()*actionRecordBytes;
     const size_t firstCoin=coinCount+2;
     const size_t moneyOffset=firstCoin+moneyFrame.coins.size()*7+moneyFrame.gloveHolds.size()*6+4;
-    const size_t moneyMetadata=moneyWire.mData[6] | (static_cast<size_t>(moneyWire.mData[7])<<8);
+    const size_t moneyMetadata=SnapshotMeta32(moneyWire);
     CHECK(moneyOffset+16+disabledAdventureSessionBytes+empty269FamilyCountBytes==headerBytes+moneyMetadata && moneyWire.mData[actionCount]==2 && moneyWire.mData[coinCount]==6);
     CHECK(moneyWire.mData[moneyOffset+6]==0); // Canonical disabled source Adventure Session marker.
     CHECK(moneyWire.mData[firstAction+7]==1 && moneyWire.mData[firstAction+actionRecordBytes+7]==0 &&
@@ -1450,11 +1463,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         if (variant == 1) forged.mData[firstButter+6] = 2; // Invalid serialized Bool.
         if (variant == 2) for (int byte = 0; byte < 4; ++byte) forged.mData[firstButter+2+byte] = 0; //0,true.
         if (variant == 3) { forged.mData[firstButter] = 0; forged.mData[firstButter+1] = 0; }
-        const size_t bytes = forged.mData[6] | (static_cast<size_t>(forged.mData[7]) << 8);
+        const size_t bytes = SnapshotMeta32(forged);
         const size_t payload = headerBytes + bytes;
         forged.mData[payload] ^= 0x40;
-        const auto hash = LawnNet::NetFnv1a32(forged.Data()+payload,forged.Size()-payload);
-        for (int byte = 0; byte < 4; ++byte) forged.mData[10+byte] = static_cast<uint8_t>(hash >> (byte*8));
+        const auto hash = LawnNet::NetFnv1a32(forged.Data()+kNativeFusionSnapshotHeaderBytes,forged.Size()-kNativeFusionSnapshotHeaderBytes);
+        for (int byte = 0; byte < 4; ++byte) forged.mData[20+byte] = static_cast<uint8_t>(hash >> (byte*8));
         NetBuffer prefixed; prefixed.WriteU8(0x77); prefixed.WriteBytes(forged.Data(),forged.Size()); prefixed.mReadPos = 1;
         NativeSnapshotFrame preserved; preserved.epoch = 777;
         NetBuffer preservedNative; preservedNative.WriteU8(0x99);
@@ -1476,11 +1489,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         if (variant == 4) forged.mData[firstCold+coldRecordBytes] = 51; // Duplicate ID.
         if (variant == 5) { forged.mData[coldCount] = 1; forged.mData[coldCount+1] = 4; } //1025.
         if (variant == 6) { forged.mData[firstCold] = 0; forged.mData[firstCold+1] = 0; }
-        const size_t metadataBytes = forged.mData[6] | (static_cast<size_t>(forged.mData[7]) << 8);
+        const size_t metadataBytes = SnapshotMeta32(forged);
         const size_t payload = headerBytes + metadataBytes;
         forged.mData[payload+10] ^= 0x80;
-        const auto hash = LawnNet::NetFnv1a32(forged.Data()+payload, forged.Size()-payload);
-        for (int byte = 0; byte < 4; ++byte) forged.mData[10+byte] = static_cast<uint8_t>(hash >> (byte*8));
+        const auto hash = LawnNet::NetFnv1a32(forged.Data()+kNativeFusionSnapshotHeaderBytes,forged.Size()-kNativeFusionSnapshotHeaderBytes);
+        for (int byte = 0; byte < 4; ++byte) forged.mData[20+byte] = static_cast<uint8_t>(hash >> (byte*8));
         CHECK(!DecodeNativeSnapshot(forged, eligible, 19, preservedFrame, preservedBody));
         CHECK(forged.mReadPos == 0 && preservedFrame.epoch == 777 && preservedFrame.coldZombies.empty() &&
             preservedBody.Size() == 1 && preservedBody.mData[0] == 0x99);
@@ -1576,11 +1589,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         }
         if (variant == 4) bad.mData[projectileMetadata+4] = 60;
         if (variant == 5) bad.mData[projectileMetadata+8] = 5;
-        const size_t metadataBytes = bad.mData[6] | (static_cast<size_t>(bad.mData[7]) << 8);
+        const size_t metadataBytes = SnapshotMeta32(bad);
         const size_t payload = headerBytes + metadataBytes;
         bad.mData[payload] ^= 0x80;
-        const auto hash = LawnNet::NetFnv1a32(bad.Data()+payload, bad.Size()-payload);
-        for (int byte = 0; byte < 4; ++byte) bad.mData[10+byte] = static_cast<uint8_t>(hash >> (byte*8));
+        const auto hash = LawnNet::NetFnv1a32(bad.Data()+kNativeFusionSnapshotHeaderBytes,bad.Size()-kNativeFusionSnapshotHeaderBytes);
+        for (int byte = 0; byte < 4; ++byte) bad.mData[20+byte] = static_cast<uint8_t>(hash >> (byte*8));
         CHECK(!DecodeNativeSnapshot(bad, eligible, 19, preservedFrame, preservedBody));
         CHECK(bad.mReadPos == 0 && preservedFrame.epoch == 777 && preservedBody.Size() == 1 && preservedBody.mData[0] == 0x99);
     }
@@ -1702,11 +1715,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             write32(projectileMetadata+4, 60); // OrdinaryCherry still cannot carry a Torch stamp.
         }
         if (variant == 9) forged.mData[projectileMetadata+2] = 25; // Visualslot25 is not this sourcekind.
-        const size_t metadataBytes = forged.mData[6] | (static_cast<size_t>(forged.mData[7]) << 8);
+        const size_t metadataBytes = SnapshotMeta32(forged);
         const size_t payload = headerBytes + metadataBytes;
         forged.mData[payload+4] ^= 0x80;
-        const auto hash = LawnNet::NetFnv1a32(forged.Data()+payload, forged.Size()-payload);
-        for (int byte = 0; byte < 4; ++byte) forged.mData[10+byte] = static_cast<uint8_t>(hash >> (byte*8));
+        const auto hash = LawnNet::NetFnv1a32(forged.Data()+kNativeFusionSnapshotHeaderBytes,forged.Size()-kNativeFusionSnapshotHeaderBytes);
+        for (int byte = 0; byte < 4; ++byte) forged.mData[20+byte] = static_cast<uint8_t>(hash >> (byte*8));
         CHECK(!DecodeNativeSnapshot(forged, eligible, 19, preservedFrame, preservedBody));
         CHECK(forged.mReadPos == 0 && preservedFrame.epoch == 777 && preservedBody.Size() == 1 && preservedBody.mData[0] == 0x99);
     }
@@ -1741,7 +1754,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     uncommittedPlaying.selectionCommitted = false;
     CHECK(!ValidateNativeSnapshotFrame(uncommittedPlaying, eligible));
     NetBuffer falseCommitWire = body;
-    falseCommitWire.mData[19] = 0;
+    falseCommitWire.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5] = 0;
     NativeSnapshotFrame previousCommit; previousCommit.epoch = 777;
     NetBuffer previousCommitBody; previousCommitBody.WriteU8(0x99);
     CHECK(!DecodeNativeSnapshot(falseCommitWire, eligible, 19, previousCommit, previousCommitBody));
@@ -1772,7 +1785,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(!DecodeNativeSnapshot(truncated, eligible, 19, previous, previousBody));
         CHECK(truncated.mReadPos == 0 && previous.epoch == 777 && previousBody.Size() == 1 && previousBody.mData[0] == 0x99);
     }
-    for (size_t offset : {size_t(0), size_t(4), size_t(6), size_t(8), size_t(10), body.Size() - 1})
+    for (size_t offset : {size_t(0), size_t(4), size_t(6), size_t(7), size_t(8), size_t(12), size_t(16), size_t(20), body.Size() - 1})
     {
         NetBuffer bad = body; bad.mData[offset] ^= 0x40;
         NativeSnapshotFrame previous; previous.epoch = 777;
@@ -1785,7 +1798,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(wrongEpoch.mReadPos == 0);
     NetBuffer trailing = body; trailing.WriteU8(0);
     CHECK(!DecodeNativeSnapshot(trailing, eligible, 19, decoded, native));
-    NetBuffer badBoolean = body; badBoolean.mData[19] = 2;
+    NetBuffer badBoolean = body; badBoolean.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5] = 2;RepairEnvelope32(badBoolean);
     CHECK(!DecodeNativeSnapshot(badBoolean, eligible, 19, decoded, native));
 
     auto invalid = source;
@@ -1807,9 +1820,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(!EncodeNativeSnapshot(invalid, eligible, untouched));
     invalid = source; invalid.projectiles[0].data.damage = 20;
     CHECK(!EncodeNativeSnapshot(invalid, eligible, untouched));
-    NetBuffer oversized; oversized.mData.resize(LawnNet::NET_MAX_FRAME - 8, 0x44);
+    NetBuffer oversized; oversized.mData.resize(kNativeFusionSnapshotMaximumDecodedBytes+1, 0x44);
     CHECK(!EncodeNativeSnapshot(source, eligible, oversized));
-    CHECK(oversized.Size() == LawnNet::NET_MAX_FRAME - 8 && oversized.mData[0] == 0x44);
+    CHECK(oversized.Size() == kNativeFusionSnapshotMaximumDecodedBytes+1 && oversized.mData[0] == 0x44);
 
     // Public mystery placeholders retain only origin/ownership through Intro.
     FusionSeedBank pendingBank;
@@ -1933,7 +1946,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             NativeSnapshotFrame restored;NetBuffer opaque;CHECK(DecodeNativeSnapshot(encoded,eligible,19,restored,opaque));
             CHECK(restored.equipmentCoins.size()==1&&restored.equipmentPlants.size()==1&&restored.equipmentCoins[0].data.type==FusionEquipmentType::Bucket&&
                 restored.equipmentCoins[0].data.factoryType==FusionEquipmentType::Door&&restored.equipmentCoins[0].data.attachmentBasis==item.attachmentBasis&&opaque.mData==original);
-            const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8));
+            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded));
             constexpr size_t equipmentBytes=67,equipmentPlantBytes=18; // FNS20 weapon Bool precedes basis.
             const size_t firstEquipment=end-empty269FamilyCountBytes-2-2-equipmentPlantBytes-equipmentBytes,
                 firstEquipmentPlant=end-empty269FamilyCountBytes-2-equipmentPlantBytes;
@@ -1991,7 +2004,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             NativeSnapshotFrame restored;NetBuffer opaque;CHECK(DecodeNativeSnapshot(encoded,eligible,19,restored,opaque));
             CHECK(restored.zombieIdentities.size()==1&&restored.zombieIdentities[0].id==555&&restored.zombieIdentities[0].data==0x10003&&opaque.mData==original);
-            const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8)),first=end-empty269FamilyCountBytes-6;
+            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),first=end-empty269FamilyCountBytes-6;
             for(int invalid=0;invalid<2;++invalid){auto forged=encoded;if(invalid==0)forged.mData[first]=forged.mData[first+1]=0;else for(int byte=0;byte<4;++byte)forged.mData[first+2+byte]=0;RejectAtomically(forged);}
         }
         for(int invalid=0;invalid<3;++invalid)
@@ -2124,7 +2137,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             NativeSnapshotFrame decoded;NetBuffer opaque;CHECK(DecodeNativeSnapshot(encoded,eligible,19,decoded,opaque));
             CHECK(decoded.droppedCards269.size()==1&&decoded.droppedCards269[0].id==501&&decoded.droppedCards269[0].data.instanceToken==card.instanceToken&&decoded.droppedCards269[0].data.heldSlot==1&&decoded.droppedCards269[0].data.landed&&!decoded.droppedCards269[0].data.flashing&&opaque.mData==original);
-            const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8)),firstCard=end-emptyNight291CountBytes-24-4-16;
+            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),firstCard=end-emptyNight291CountBytes-24-4-16;
             CHECK(encoded.mData[firstCard]==(501&255)&&encoded.mData[firstCard+12]==1&&encoded.mData[firstCard+13]==1&&encoded.mData[firstCard+14]==0);
             for(size_t flag:{firstCard+13,firstCard+14})for(uint8_t invalid:{uint8_t(2),uint8_t(255)})
             {auto forged=encoded;forged.mData[flag]=invalid;RejectAtomically(forged);}
@@ -2175,7 +2188,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             if(invalid==4)bad.plants.clear();
             CHECK(!ValidateNativeSnapshotFrame(bad,eligible));
         }
-        const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8)),firstRolling=end-emptyNight291CountBytes-24-2-34;
+        const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),firstRolling=end-emptyNight291CountBytes-24-2-34;
         auto forged=encoded;forged.mData[firstRolling+6]^=1;RejectAtomically(forged); // Mismatched opaque actor token.
     }
     // FNS22 Fert extends a real Coin. Its nullable target is an opaque current
@@ -2190,7 +2203,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             NativeSnapshotFrame copy;NetBuffer opaque;CHECK(DecodeNativeSnapshot(encoded,eligible,19,copy,opaque));
             CHECK(copy.fertilizeCoins269.size()==1&&copy.fertilizeCoins269[0].id==541&&copy.fertilizeCoins269[0].data.instanceToken==item.instanceToken&&copy.fertilizeCoins269[0].data.targetId==item.targetId&&copy.fertilizeCoins269[0].data.targetToken==item.targetToken&&copy.fertilizeCoins269[0].data.phase==NativeFertilize269Phase::Using&&copy.fertilizeCoins269[0].data.phaseStartAge==10&&copy.fertilizeCoins269[0].data.anchorX==125&&opaque.mData==original);
-            const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8)),firstFert=end-emptyNight291CountBytes-24-26;
+            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),firstFert=end-emptyNight291CountBytes-24-26;
             CHECK(encoded.mData[firstFert]==(541&255)&&encoded.mData[firstFert+12]==3&&encoded.mData[firstFert+13]==255);
             auto bad=encoded;bad.mData[firstFert+12]=4;RejectAtomically(bad); // Unknown phase cannot masquerade as a Bool.
         }
@@ -2226,7 +2239,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(DecodeNativeSnapshot(encoded,eligible,19,restored,opaque));
         CHECK(restored.wheatPlants269.size()==1&&restored.wheatPlants269[0].id==frame.plants[0].id&&
             restored.wheatPlants269[0].data.isFromWheat&&restored.wheatPlants269[0].data.wheatTime==time&&opaque.mData==original);
-        const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8)),count=end-emptyNight291CountBytes-11,record=end-emptyNight291CountBytes-9;
+        const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),count=end-emptyNight291CountBytes-11,record=end-emptyNight291CountBytes-9;
         CHECK(encoded.mData[count]==1&&encoded.mData[count+1]==0&&encoded.mData[record+2]==1);
         for(uint8_t badBool:{uint8_t(0),uint8_t(2),uint8_t(255)})
         {auto bad=encoded;bad.mData[record+2]=badBool;RejectAtomically(bad);}
@@ -2251,8 +2264,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         }
         // A duplicate wire entry still has a valid framing/body checksum.
         auto duplicate=encoded;duplicate.mData.insert(duplicate.mData.begin()+end-emptyNight291CountBytes-2,encoded.mData.begin()+record,encoded.mData.begin()+record+7);
-        duplicate.mData[count]=2;const size_t metadata=end-14+7;duplicate.mData[6]=uint8_t(metadata);duplicate.mData[7]=uint8_t(metadata>>8);RejectAtomically(duplicate);
-        for(uint16_t badVersion:{uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(kNativeFusionSnapshotVersion+1)})
+        duplicate.mData[count]=2;const size_t metadata=end-kNativeFusionSnapshotHeaderBytes+7;for(unsigned byte=0;byte<4;++byte)duplicate.mData[8+byte]=uint8_t(metadata>>(8*byte));RejectAtomically(duplicate);
+        for(uint16_t badVersion:{uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(30),uint16_t(31),uint16_t(kNativeFusionSnapshotVersion+1)})
         {auto bad=encoded;bad.mData[4]=uint8_t(badVersion);bad.mData[5]=0;RejectAtomically(bad);}
         auto cleared=source;NetBuffer clearWire;clearWire.mData=original;
         CHECK(EncodeNativeSnapshot(cleared,eligible,clearWire)&&DecodeNativeSnapshot(clearWire,eligible,19,restored,opaque)&&restored.wheatPlants269.empty());
@@ -2290,7 +2303,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             CHECK(ValidateNativeSnapshotFrame(frame,eligible));
             NetBuffer encoded;encoded.mData=original;
             const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
-            const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8));
+            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded));
             constexpr size_t dayRecordBytes=2+8+LawnNet::NET_ZOMBIE_ANIM_WIRE_BYTES;
             const size_t record=end-emptyNight291CountBytes-dayRecordBytes,count=record-2;
             CHECK(dayRecordBytes==21&&encoded.mData[count]==1&&encoded.mData[count+1]==0&&
@@ -2371,7 +2384,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);
         if(ok)
         {
-            const size_t end=14+(encoded.mData[6]|(size_t(encoded.mData[7])<<8)),record=end-emptyNight291CountBytes-21,count=record-2;
+            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),record=end-emptyNight291CountBytes-21,count=record-2;
             for(int fault=0;fault<12;++fault)
             {
                 auto forged=encoded;
@@ -2391,16 +2404,16 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             }
             auto duplicate=encoded;
             duplicate.mData.insert(duplicate.mData.begin()+end-emptyNight291CountBytes,encoded.mData.begin()+record,encoded.mData.begin()+end-emptyNight291CountBytes);
-            duplicate.mData[count]=2;const size_t larger=end-14+21;
-            duplicate.mData[6]=uint8_t(larger);duplicate.mData[7]=uint8_t(larger>>8);RejectAtomically(duplicate);
+            duplicate.mData[count]=2;const size_t larger=end-kNativeFusionSnapshotHeaderBytes+21;
+            for(unsigned byte=0;byte<4;++byte)duplicate.mData[8+byte]=uint8_t(larger>>(8*byte));RejectAtomically(duplicate);
             auto missing=encoded;missing.mData.erase(missing.mData.begin()+record,missing.mData.begin()+end-emptyNight291CountBytes);missing.mData[count]=0;
-            const size_t smaller=end-14-21;missing.mData[6]=uint8_t(smaller);missing.mData[7]=uint8_t(smaller>>8);RejectAtomically(missing);
+            const size_t smaller=end-kNativeFusionSnapshotHeaderBytes-21;for(unsigned byte=0;byte<4;++byte)missing.mData[8+byte]=uint8_t(smaller>>(8*byte));RejectAtomically(missing);
             // Truncate every head suffix while preserving the original native body.
             for(size_t retained=0;retained<11;++retained)
             {
                 auto truncated=encoded;const size_t cut=record+10+retained;
                 truncated.mData.erase(truncated.mData.begin()+cut,truncated.mData.begin()+end-emptyNight291CountBytes);
-                const size_t size=cut-14+emptyNight291CountBytes;truncated.mData[6]=uint8_t(size);truncated.mData[7]=uint8_t(size>>8);RejectAtomically(truncated);
+                const size_t size=cut-kNativeFusionSnapshotHeaderBytes+emptyNight291CountBytes;for(unsigned byte=0;byte<4;++byte)truncated.mData[8+byte]=uint8_t(size>>(8*byte));RejectAtomically(truncated);
             }
         }
     }
@@ -2511,8 +2524,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         FusionNightZombie281View good;good.phase=Phase::Point;good.outgoing=Phase::Moonwalk;
         good.moonWalkFinished=true;good.outgoingSourceSeconds=1;good.transitionTotal=.25f;good.transitionElapsed=.125f;
         const auto encoded=roundtripNight(good);
-        const size_t metadata=size_t(encoded.mData[6])+(size_t(encoded.mData[7])<<8);
-        const size_t first=14+metadata-17-emptyJackbox306CountBytes; // id U16, two phases/flags U8,3F32.
+        const size_t metadata=SnapshotMeta32(encoded);
+        const size_t first=kNativeFusionSnapshotHeaderBytes+metadata-17-emptyJackbox306CountBytes; // id U16, two phases/flags U8,3F32.
         for(unsigned fault=0;fault<14;++fault)
         {
             auto bad=nightFrame(good);auto& view=bad.nightZombies281[0].data;
@@ -2610,8 +2623,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             if(fault==15)view.countdown=std::numeric_limits<float>::infinity();
             rejectJackbox(bad);
         }
-        const size_t metadata=size_t(encoded.mData[6])+(size_t(encoded.mData[7])<<8);
-        const size_t first=14+metadata-empty313TailBytes-25; // id2, phase/outgoing/flags3, five F32.
+        const size_t metadata=SnapshotMeta32(encoded);
+        const size_t first=kNativeFusionSnapshotHeaderBytes+metadata-empty313TailBytes-25; // id2, phase/outgoing/flags3, five F32.
         for(size_t at:{first+2,first+3,first+4})
         {auto bad=encoded;bad.mData[at]=255;RejectAtomically(bad);}
         for(size_t at:{first+5,first+9,first+13,first+17,first+21})
