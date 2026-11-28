@@ -1,4 +1,5 @@
 #include "NetCommon.h"
+#include "NetTraceLog.h"
 #include "../Fusion/FusionCampaign272Rules.h"
 #include "../../ConstEnums.h"
 
@@ -290,8 +291,7 @@ bool NetComputeSeedQuotas(int theBankCount, int theFixedHostCount,
 
 namespace
 {
-std::mutex gNetTraceMutex;
-FILE* gNetTraceFile = nullptr;
+LawnNet::TraceDetail::Log gNetTrace;
 std::filesystem::path gNetConfigPath;
 std::string gNetLogDirectory("coop_logs");
 
@@ -309,66 +309,24 @@ const std::filesystem::path& NetConfigFilePath()
 	return gNetConfigPath;
 }
 
-void NetTraceTimestamp(char* theBuffer, size_t theSize)
-{
-	time_t aNow = time(nullptr);
-	tm aLocal = {};
-	localtime_s(&aLocal, &aNow);
-	strftime(theBuffer, theSize, "%Y-%m-%d %H:%M:%S", &aLocal);
-}
 }
 
 void NetTraceOpen(const char* theRole)
 {
-	std::lock_guard<std::mutex> aLock(gNetTraceMutex);
-	if (gNetTraceFile)
-	{
-		fprintf(gNetTraceFile, "--- trace replaced by new session ---\n");
-		fclose(gNetTraceFile);
-		gNetTraceFile = nullptr;
-	}
-	_mkdir(gNetLogDirectory.c_str());
-	time_t aNow = time(nullptr);
-	tm aLocal = {};
-	localtime_s(&aLocal, &aNow);
-	char aPath[512];
-	sprintf_s(aPath, "%s\\coop_%04d%02d%02d_%02d%02d%02d_%s_%d.log", gNetLogDirectory.c_str(),
-		aLocal.tm_year + 1900, aLocal.tm_mon + 1, aLocal.tm_mday,
-		aLocal.tm_hour, aLocal.tm_min, aLocal.tm_sec,
-		theRole ? theRole : "unknown", _getpid());
-	gNetTraceFile = fopen(aPath, "wb");
-	if (!gNetTraceFile)
-		return;
-	setvbuf(gNetTraceFile, nullptr, _IOLBF, 4096);
-	fprintf(gNetTraceFile, "PvZ Co-op diagnostic trace\nrole=%s protocol=%u pid=%d\n",
-		theRole ? theRole : "unknown", NET_PROTOCOL_VERSION, _getpid());
+    const char* verbose=std::getenv("PVZ_COOP_LOG_VERBOSE");
+    const char* run=std::getenv("PVZ_COOP_SMOKE_RUN_ID");
+    const char* perf=std::getenv("PVZ_COOP_SMOKE_FUSION_PERF377");
+    const bool full=(verbose&&std::strcmp(verbose,"1")==0)||(run&&*run)||
+        (perf&&std::strcmp(perf,"1")==0)||wcsstr(GetCommandLineW(),L"-coop-smoke-manifest=")||
+        GetPrivateProfileIntW(L"logging",L"verbose",0,NetConfigFilePath().c_str())==1;
+    gNetTrace.Open(std::filesystem::u8path(gNetLogDirectory),theRole,full,NET_PROTOCOL_VERSION);
 }
 
-void NetTraceClose()
-{
-	std::lock_guard<std::mutex> aLock(gNetTraceMutex);
-	if (!gNetTraceFile)
-		return;
-	fprintf(gNetTraceFile, "--- trace closed ---\n");
-	fclose(gNetTraceFile);
-	gNetTraceFile = nullptr;
-}
+void NetTraceClose(){gNetTrace.Close();}
 
 void NetTrace(const char* theFormat, ...)
 {
-	std::lock_guard<std::mutex> aLock(gNetTraceMutex);
-	if (!gNetTraceFile)
-		return;
-	char aTime[32];
-	NetTraceTimestamp(aTime, sizeof(aTime));
-	size_t aThread = std::hash<std::thread::id>{}(std::this_thread::get_id());
-	fprintf(gNetTraceFile, "[%s] [tid=%zu] ", aTime, aThread);
-	va_list anArgs;
-	va_start(anArgs, theFormat);
-	vfprintf(gNetTraceFile, theFormat, anArgs);
-	va_end(anArgs);
-	fputc('\n', gNetTraceFile);
-	fflush(gNetTraceFile);
+    va_list args;va_start(args,theFormat);gNetTrace.Write(theFormat,args);va_end(args);
 }
 
 const char* NetMessageName(uint8_t theMsgType)

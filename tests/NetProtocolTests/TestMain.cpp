@@ -96,6 +96,7 @@ int RunFusionSourceDamage315Tests(int& checks);
 int RunFusionSourceAnimated317Tests(int& checks);
 int RunFusionWaterBridge321Tests(int& checks);
 int RunFusionPuffSpread377Tests(int& checks);
+int RunNetTraceLog377Tests(int& checks);
 int RunFusionZombieBatch313WireTests(int& checks);
 int RunFusionSourceGraph313Tests(int& checks);
 #include "FusionSimulationTests.h"
@@ -1254,6 +1255,7 @@ int main(int argc, char** argv)
 	gChecks += aFusionCampaign272Result.mChecks;
 	gFailures += aFusionCampaign272Result.mFailures;
     gFailures+=RunFusionPuffSpread377Tests(gChecks);
+    gFailures+=RunNetTraceLog377Tests(gChecks);
     gFailures+=RunFusionNextZombie343Tests(gChecks);
     gFailures+=RunFusionSnowGun363Tests(gChecks);
     gFailures+=RunFusionSnowZombie363Tests(gChecks);

@@ -201,6 +201,7 @@
     <ClCompile Include="FusionConveyor305Tests.cpp" />
     <ClCompile Include="FusionConveyor348Tests.cpp" />
     <ClCompile Include="FusionPuffSpread377Tests.cpp" />
+    <ClCompile Include="NetTraceLog377Tests.cpp" />
     <ClCompile Include="FusionCampaign272Tests.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureScheduler273.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureProgress273.cpp" />
