@@ -16,49 +16,49 @@ namespace
 using LawnUpdate::Phase;
 using View = UpdateDialogOptions::View;
 
-// Stable keys are shared with the downloadable ModText dictionary. Russian
-// fallbacks keep startup/offline errors readable before a language pack exists.
-struct Label { const char* key; const char* russian; };
+// Bootstrap labels keep the language dialog readable before its pack is installed.
+// Keys and translations match the downloadable ModText dictionary.
+struct Label { const char* key; const char* russian; const char* english; };
 constexpr Label kLabels[] = {
-    {"update.title", "Обновление игры"}, {"language.title", "Язык игры"},
-    {"update.check", "Проверить"}, {"update.download", "Скачать"},
-    {"update.install", "Обновить"}, {"update.restart", "Перезапустить"},
-    {"update.retry", "Повторить"}, {"update.cancel", "Отменить"},
-    {"update.close", "Закрыть"}, {"update.later", "Позже"},
-    {"update.release", "Открыть GitHub"}, {"language.selected", "выбран"},
-    {"update.idle", "Проверка обновлений"}, {"update.checking", "Проверяем обновления…"},
-    {"update.current", "Установлена актуальная версия"}, {"update.available", "Вышла новая версия"},
-    {"update.manual", "Доступна новая версия"}, {"update.downloading", "Загружаем файлы…"},
-    {"update.preparing", "Проверяем загруженные файлы…"}, {"update.ready", "Обновление готово"},
-    {"language.ready", "Языковой пакет готов"}, {"update.applying", "Перезапускаем игру…"},
-    {"update.cancelled", "Загрузка отменена"}, {"update.failed", "Не удалось завершить действие"},
-    {"language.choose", "Выберите язык"}, {"language.other_job", "Дождитесь текущей загрузки"},
-    {"language.unavailable", "Английский пакет пока недоступен"},
-    {"update.idle_body", "Проверьте, появилась ли новая версия игры."},
-    {"update.checking_body", "Игра остаётся доступна после закрытия этого окна."},
-    {"update.current_body", "Новых обновлений для этой сборки не найдено."},
-    {"update.available_body", "Скачайте обновление. Установить его можно сразу или при следующем запуске игры."},
-    {"update.manual_body", "Эта версия доступна на странице релиза. Откройте GitHub, чтобы скачать её."},
-    {"update.downloading_body", "Можно закрыть окно: загрузка продолжится. Кнопка «Отменить» остановит её."},
-    {"update.preparing_body", "После проверки появится кнопка установки."},
-    {"update.ready_body", "Файлы проверены. Кнопка «Обновить» установит их и перезапустит игру."},
-    {"language.ready_body", "Пакет проверен. Перезапустите игру, чтобы применить выбранный язык."},
-    {"update.applying_body", "Подождите, пока игра завершит работу и запустится снова."},
-    {"update.cancelled_body", "Можно повторить загрузку или закрыть окно."},
-    {"update.failed_body", "Проверьте подключение и повторите попытку."},
-    {"language.choose_body", "Язык изменится после перезапуска. Загруженные файлы сохраняются для повторного переключения."},
-    {"language.other_job_body", "Сейчас выполняется другое обновление. Вы сможете сменить язык после его завершения."},
-    {"language.unavailable_body", "Файлы английского языка ещё не доступны для загрузки. Русская версия продолжает работать."},
-    {"update.service_unavailable", "Проверка обновлений сейчас недоступна."},
-    {"update.action_failed", "Действие не началось. Попробуйте ещё раз."},
-    {"update.menu_required", "Для установки вернитесь в главное меню."},
-    {"update.downloaded", "Загружено"}, {"update.version", "Версия"},
-    {"update.bytes", "Б"}, {"update.kib", "КБ"}, {"update.mib", "МБ"}, {"update.gib", "ГБ"}
+    {"update.title", "Обновление игры", "Game update"}, {"language.title", "Язык игры", "Game language"},
+    {"update.check", "Проверить", "Check"}, {"update.download", "Скачать", "Download"},
+    {"update.install", "Обновить", "Update"}, {"update.restart", "Перезапустить", "Restart"},
+    {"update.retry", "Повторить", "Retry"}, {"update.cancel", "Отменить", "Cancel"},
+    {"update.close", "Закрыть", "Close"}, {"update.later", "Позже", "Later"},
+    {"update.release", "Открыть GitHub", "Open GitHub"}, {"language.selected", "выбран", "selected"},
+    {"update.idle", "Проверка обновлений", "Check for updates"}, {"update.checking", "Проверяем обновления…", "Checking for updates…"},
+    {"update.current", "Установлена актуальная версия", "Your game is up to date"}, {"update.available", "Вышла новая версия", "A new version is available"},
+    {"update.manual", "Доступна новая версия", "A new version is available"}, {"update.downloading", "Загружаем файлы…", "Downloading files…"},
+    {"update.preparing", "Проверяем загруженные файлы…", "Verifying downloaded files…"}, {"update.ready", "Обновление готово", "Update ready"},
+    {"language.ready", "Языковой пакет готов", "Language pack ready"}, {"update.applying", "Перезапускаем игру…", "Restarting the game…"},
+    {"update.cancelled", "Загрузка отменена", "Download cancelled"}, {"update.failed", "Не удалось завершить действие", "Could not complete the action"},
+    {"language.choose", "Выберите язык", "Choose a language"}, {"language.other_job", "Дождитесь текущей загрузки", "Please wait for the current download"},
+    {"language.unavailable", "Английский пакет пока недоступен", "The English pack is not available yet"},
+    {"update.idle_body", "Проверьте, появилась ли новая версия игры.", "Check whether a new game version is available."},
+    {"update.checking_body", "Игра остаётся доступна после закрытия этого окна.", "You can close this window and continue using the game."},
+    {"update.current_body", "Новых обновлений для этой сборки не найдено.", "No newer update was found for this build."},
+    {"update.available_body", "Скачайте обновление. Установить его можно сразу или при следующем запуске игры.", "Download the update. You can install it now or the next time you start the game."},
+    {"update.manual_body", "Эта версия доступна на странице релиза. Откройте GitHub, чтобы скачать её.", "This version is available on its release page. Open GitHub to download it."},
+    {"update.downloading_body", "Можно закрыть окно: загрузка продолжится. Кнопка «Отменить» остановит её.", "You can close this window: the download will continue. Cancel stops it."},
+    {"update.preparing_body", "После проверки появится кнопка установки.", "The install button will appear after verification."},
+    {"update.ready_body", "Файлы проверены. Кнопка «Обновить» установит их и перезапустит игру.", "The files are verified. Update will install them and restart the game."},
+    {"language.ready_body", "Пакет проверен. Перезапустите игру, чтобы применить выбранный язык.", "The language pack is verified. Restart the game to apply it."},
+    {"update.applying_body", "Подождите, пока игра завершит работу и запустится снова.", "Please wait while the game closes and starts again."},
+    {"update.cancelled_body", "Можно повторить загрузку или закрыть окно.", "You can retry the download or close this window."},
+    {"update.failed_body", "Проверьте подключение и повторите попытку.", "Check your connection and try again."},
+    {"language.choose_body", "Язык изменится после перезапуска. Загруженные файлы сохраняются для повторного переключения.", "The language changes after a restart. Downloaded files are kept for future switches."},
+    {"language.other_job_body", "Сейчас выполняется другое обновление. Вы сможете сменить язык после его завершения.", "Another update is in progress. You can change the language after it finishes."},
+    {"language.unavailable_body", "Файлы английского языка ещё не доступны для загрузки. Русская версия продолжает работать.", "The English files are not available for download yet. The Russian version remains playable."},
+    {"update.service_unavailable", "Проверка обновлений сейчас недоступна.", "Update checking is currently unavailable."},
+    {"update.action_failed", "Действие не началось. Попробуйте ещё раз.", "The action did not start. Please try again."},
+    {"update.menu_required", "Для установки вернитесь в главное меню.", "Return to the main menu before installing."},
+    {"update.downloaded", "Загружено", "Downloaded"}, {"update.version", "Версия", "Version"},
+    {"update.bytes", "Б", "B"}, {"update.kib", "КБ", "KB"}, {"update.mib", "МБ", "MB"}, {"update.gib", "ГБ", "GB"}
 };
 
-SexyString Fallback(const char* key)
+SexyString Fallback(const char* key,bool english=false)
 {
-    for(const auto& label:kLabels)if(std::strcmp(key,label.key)==0)return StringToSexyString(label.russian);
+    for(const auto& label:kLabels)if(std::strcmp(key,label.key)==0)return StringToSexyString(english?label.english:label.russian);
     return StringToSexyString(key);
 }
 
@@ -110,6 +110,7 @@ UpdateDialog::~UpdateDialog()=default;
 
 SexyString UpdateDialog::Text(const char* key) const
 {
+    if(mOptions.view==View::Language)return Fallback(key,DisplayLocale()=="en");
     if(mOptions.text){const auto value=mOptions.text(key);if(!value.empty()&&value!=StringToSexyString(key))return value;}
     const auto localized=LawnModText::Text(key);if(localized!=StringToSexyString(key))return localized;
     return Fallback(key);
@@ -133,6 +134,7 @@ void UpdateDialog::Poll()
 void UpdateDialog::SyncButtons()
 {
     const bool language=mOptions.view==View::Language,available=mOptions.service&&!mExiting;
+    mDialogHeader=Text(language?"language.title":"update.title");
     mRussian->SetVisible(language);mEnglish->SetVisible(language);
     mRussian->SetLabel(_S("Русский")+(mOptions.activeLocale=="ru"?_S(" (")+Text("language.selected")+_S(")"):_S("")));
     mEnglish->SetLabel(_S("English")+(mOptions.activeLocale=="en"?_S(" (")+Text("language.selected")+_S(")"):_S("")));

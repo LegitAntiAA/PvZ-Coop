@@ -40,6 +40,7 @@ class UpdateDialog : public LawnDialog
 public:
     UpdateDialog(LawnApp* app, int dialogId, UpdateDialogOptions options);
     ~UpdateDialog() override;
+    const std::string& DisplayLocale() const { return mRequestedLocale.empty()?mOptions.activeLocale:mRequestedLocale; }
     void AddedToManager(Sexy::WidgetManager*) override;
     void RemovedFromManager(Sexy::WidgetManager*) override;
     void Update() override;

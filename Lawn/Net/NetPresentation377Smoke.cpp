@@ -462,7 +462,9 @@ bool UpdateCycleResume377(LawnApp* app)
     if(snapshot.phase!=Phase::Ready)return true;
     bool identity=false;for(const auto& file:snapshot.plan.files)if(file.path=="main.pak")identity=file.sha256==c.initial.at("russianSha256").get<std::string>()&&file.size==c.initial.at("russianSize").get<uint64_t>();
     if(snapshot.kind!=LawnUpdate::ArtifactKind::Language||snapshot.locale!="ru"||snapshot.totalBytes||!identity)throw std::runtime_error("cycle actual Ready RU plan does not restore the original offline backup");
-    if(primary->mDisabled||primary->mLabel!=LawnModText::Text("update.restart"))return true;
+    if(!Require(app,dialog->DisplayLocale()=="ru"&&dialog->mDialogHeader==StringToSexyString("Язык игры")&&
+        UpdateUiButton377(dialog,101)->mLabel==StringToSexyString("Отменить"),"cycle Russian request must immediately localize its dialog while the game remains English"))return true;
+    if(primary->mDisabled||primary->mLabel!=StringToSexyString("Перезапустить"))return true;
     if(!Capture(app,UpdateCycleTag377("russian_ready").c_str()))return true;
     c.ReadyHelper();UpdateCyclePrimary377(app,primary,"30-ru-install-intent.json",{{"phase","Russian install intent; not restoration"},{"russianSha256",c.initial.at("russianSha256")},{"localeStill","en"}});return true;
 }
@@ -524,6 +526,8 @@ bool UpdateUi377(LawnApp* app)
         app->CoopSmokeFail("update-ui377 genuine language worker failed/cancelled; inspect service message");return true;
     }
     if(!snapshot.hasPlan)return true;
+    if(!Require(app,dialog->DisplayLocale()=="en"&&dialog->mDialogHeader==StringToSexyString("Game language")&&
+        cancel->mLabel==StringToSexyString("Cancel"),"update-ui377 English request must localize the dialog before changing the Russian game locale"))return true;
     if(!planLogged)
     {
         unsigned names=0;const auto& plan=snapshot.plan;
@@ -568,7 +572,7 @@ bool UpdateUi377(LawnApp* app)
     const bool restoredReady=UpdateCycleEnabled377()&&cycle377.resumedReady&&snapshot.receivedBytes==0&&snapshot.totalBytes==0;
     if(!Require(app,restoredReady||(snapshot.receivedBytes==expected&&snapshot.totalBytes==expected),
         "update-ui377 verified Ready byte totals differ from the real three-artifact plan"))return true;
-    if(primary->mDisabled||primary->mLabel!=LawnModText::Text("update.restart"))return true;
+    if(primary->mDisabled||primary->mLabel!=StringToSexyString("Restart"))return true;
     if(!UpdateUiCapture377(app,"update_ready_en"))return true;
     if(UpdateCycleEnabled377()){UpdateCycleEnglishReady377(app,snapshot,primary);return true;}
     LawnNet::NetTrace("SMOKE_UPDATE_UI377_COMPLETE nativeSDL=1 language=en downloads=3 installTargets=%zu bytes=%llu verifiedReady=1 downloadingObserved=%d preparingObserved=%d progressFrame=%d localeStill=ru noBoard=1 install=NotExecuted restart=NotExecuted activatedEnglish=NotExecuted russianRestore=NotExecuted liveBinWrites=0 visualReview=Pending",
