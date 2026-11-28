@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <initializer_list>
 #include <limits>
+#include <utility>
 
 namespace
 {
@@ -56,25 +57,60 @@ FusionZombieTestResult RunFusionZombieTests()
         CHECK(TryCountFusionZombieAttackEvents(kind,{(std::numeric_limits<uint32_t>::max)(),0},{(std::numeric_limits<uint32_t>::max)(),end},events) && events==2);
 
         FusionZombieHealthStep step{77,88,true};
-        CHECK(TryStepFusionZombieHealth(kind,270,270,true,.01f,step) && std::bit_cast<uint32_t>(step.health)==0x4386dd71U && step.integerHealthProjection==269 && !step.deathAtUpdateStart);
+        CHECK(TryStepFusionZombieHealth(kind,270,270,true,0,1,step) && step.health==270 && !step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,step.health,270,true,1,2,step) && step.health==269 && step.integerHealthProjection==269 && !step.deathDue);
         float remaining=77;int mirror=88;
-        CHECK(TryApplyFusionZombieBodyDamage(kind,step.health,50,remaining,mirror) && std::bit_cast<uint32_t>(remaining)==0x435bbae2U && mirror==219);
-        CHECK(TryStepFusionZombieHealth(kind,remaining,270,true,.01f,step) && std::bit_cast<uint32_t>(step.health)==0x435b75c3U && step.integerHealthProjection==219 && !step.deathAtUpdateStart);
-        CHECK(TryStepFusionZombieHealth(kind,1.1f,270,true,.01f,step) && std::bit_cast<uint32_t>(step.health)==0x3f547ae2U && step.integerHealthProjection==0 && !step.deathAtUpdateStart);
-        CHECK(TryStepFusionZombieHealth(kind,step.health,270,true,.01f,step) && std::bit_cast<uint32_t>(step.health)==0x3f0f5c2aU && step.integerHealthProjection==0 && step.deathAtUpdateStart);
-        CHECK(TryStepFusionZombieHealth(kind,1,270,false,.01f,step) && step.health==1 && step.integerHealthProjection==1 && !step.deathAtUpdateStart);
-        CHECK(TryStepFusionZombieHealth(kind,std::nextafter(1.f,0.f),270,false,.01f,step) && step.integerHealthProjection==0 && step.deathAtUpdateStart);
-        CHECK(TryStepFusionZombieHealth(kind,-.1f,270,false,0,step) && step.health==-.1f && step.integerHealthProjection==0 && step.deathAtUpdateStart);
-        CHECK(TryStepFusionZombieHealth(kind,270,270,true,0,step) && step.health==270 && step.integerHealthProjection==270 && !step.deathAtUpdateStart);
-        // This tiny HP exposes source dt*.1*max rounding; max*.1*dt differs by one ULP.
-        CHECK(TryStepFusionZombieHealth(kind,.27f,270,true,.01f,step) && step.health==0 && step.integerHealthProjection==0 && step.deathAtUpdateStart);
+        CHECK(TryApplyFusionZombieBodyDamage(kind,step.health,50,remaining,mirror) && remaining==219 && mirror==219);
+        CHECK(TryStepFusionZombieHealth(kind,remaining,270,true,2,4,step) && step.health==218 && !step.deathDue);
+        // Source270 threshold is integer division, including nonmultiple500.
+        struct DrainGolden {int maximum,after;};
+        for(const auto golden:{DrainGolden{1,0},DrainGolden{269,268},DrainGolden{270,269},
+            DrainGolden{500,499},DrainGolden{539,538},DrainGolden{540,538},DrainGolden{300000,298889}})
+            CHECK(TryStepFusionZombieHealth(kind,float(golden.maximum),golden.maximum,true,0,2,step) &&
+                step.health==golden.after && step.integerHealthProjection==golden.after && step.deathDue==(golden.after<1));
+        // Global board phase is retained across actor birth and zero-tick pauses.
+        CHECK(TryStepFusionZombieHealth(kind,500,500,true,37,37,step) && step.health==500 && !step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,500,500,true,37,38,step) && step.health==499 && !step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,step.health,500,true,38,39,step) && step.health==499 && !step.deathDue);
+        for(const auto golden:{DrainGolden{500,450},DrainGolden{300000,244450}})
+        {
+            const int maximum=golden.maximum;
+            FusionZombieHealthStep whole;
+            CHECK(TryStepFusionZombieHealth(kind,float(maximum),maximum,true,0,100,whole) &&
+                whole.health==golden.after && !whole.deathDue);
+            float partitioned=float(maximum);
+            for(int tick=1;tick<=100;++tick)
+            {
+                CHECK(TryStepFusionZombieHealth(kind,partitioned,maximum,true,tick-1,tick,step) && !step.deathDue);
+                partitioned=step.health;
+            }
+            CHECK(step==whole);
+            CHECK(TryStepFusionZombieHealth(kind,float(maximum),maximum,false,0,100,step) &&
+                step.health==maximum && step.integerHealthProjection==maximum && !step.deathDue);
+        }
+        // Death follows this callback's decay, with no extra100Hz update delay.
+        CHECK(TryStepFusionZombieHealth(kind,1,270,true,0,1,step) && step.health==1 && !step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,step.health,270,true,1,2,step) && step.health==0 && step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,1,300000,true,0,2,step) && step.health==-1110 && step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,1.1f,270,true,0,2,step) && step.health>0 && step.health<1 && step.integerHealthProjection==0 && step.deathDue);
+        FusionZombieHealthStep terminal;
+        CHECK(TryStepFusionZombieHealth(kind,2,270,true,0,20,terminal) && terminal.health==0 && terminal.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,2,270,true,0,2,step) && step.health==1 && !step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,step.health,270,true,2,4,step) && step==terminal);
+        CHECK(TryStepFusionZombieHealth(kind,0,270,true,0,2,step) && step.health==-1 && step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,1,270,false,0,2,step) && step.health==1 && !step.deathDue);
+        // Ordinary Update0x180713FA0 checks HP<1 even without a FixedUpdate.
+        CHECK(TryStepFusionZombieHealth(kind,0,270,false,0,1,step) && step.health==0 && step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,std::nextafter(1.f,0.f),270,false,0,0,step) && step.integerHealthProjection==0 && step.deathDue);
+        CHECK(TryStepFusionZombieHealth(kind,-.1f,270,false,0,0,step) && step.health==-.1f && step.deathDue);
         const FusionZombieHealthStep preserved{77,88,true};
         for(float health:{nan,inf,-inf,2147483648.f})
-        {step=preserved;CHECK(!TryStepFusionZombieHealth(kind,health,270,true,.01f,step) && step==preserved);remaining=77;mirror=88;CHECK(!TryApplyFusionZombieBodyDamage(kind,health,1,remaining,mirror) && remaining==77 && mirror==88);}
-        for(float delta:{-.01f,nan,inf,(std::numeric_limits<float>::max)()})
-        {step=preserved;CHECK(!TryStepFusionZombieHealth(kind,270,270,true,delta,step) && step==preserved);}
-        step=preserved;CHECK(!TryStepFusionZombieHealth(kind,270,0,true,.01f,step) && step==preserved);
-        CHECK(!TryStepFusionZombieHealth(kind,270,-270,true,.01f,step) && step==preserved);
+        {step=preserved;CHECK(!TryStepFusionZombieHealth(kind,health,270,true,0,2,step) && step==preserved);remaining=77;mirror=88;CHECK(!TryApplyFusionZombieBodyDamage(kind,health,1,remaining,mirror) && remaining==77 && mirror==88);}
+        for(const auto span:{std::pair<int64_t,int64_t>{-1,0},std::pair<int64_t,int64_t>{0,-1},std::pair<int64_t,int64_t>{2,1}})
+        {step=preserved;CHECK(!TryStepFusionZombieHealth(kind,270,270,true,span.first,span.second,step) && step==preserved);}
+        step=preserved;CHECK(!TryStepFusionZombieHealth(kind,270,0,true,0,2,step) && step==preserved);
+        CHECK(!TryStepFusionZombieHealth(kind,270,-270,true,0,2,step) && step==preserved);
+        CHECK(!TryStepFusionZombieHealth(kind,-2147483648.f,270,true,0,2,step) && step==preserved);
         remaining=77;mirror=88;CHECK(!TryApplyFusionZombieBodyDamage(kind,270,-1,remaining,mirror) && remaining==77 && mirror==88);
         CHECK(!TryApplyFusionZombieBodyDamage(kind,-2147483648.f,256,remaining,mirror) && remaining==77 && mirror==88);
         CHECK(TryApplyFusionZombieBodyDamage(kind,-2147483648.f,1,remaining,mirror) && remaining==-2147483648.f && mirror==(std::numeric_limits<int>::min)());
@@ -111,7 +147,7 @@ FusionZombieTestResult RunFusionZombieTests()
         CHECK(TryShrinkFusionZombieHealth(kind,269.75f,270,shrink) && shrink.health==134.875f && shrink.maximumHealth==135 && shrink.livenessHealth==135);
         CHECK(TryShrinkFusionZombieHealth(kind,135.5f,135,shrink) && shrink.health==67.75f && shrink.maximumHealth==67 && shrink.livenessHealth==68);
         CHECK(TryShrinkFusionZombieHealth(kind,1,1,shrink) && shrink.health==.5f && shrink.maximumHealth==0 && shrink.livenessHealth==1);
-        CHECK(TryStepFusionZombieHealth(kind,shrink.health,shrink.maximumHealth,false,0,step) && step.deathAtUpdateStart);
+        CHECK(TryStepFusionZombieHealth(kind,shrink.health,shrink.maximumHealth,false,0,0,step) && step.deathDue);
         CHECK(TryShrinkFusionZombieHealth(kind,-.1f,270,shrink) && shrink.health==-.1f && shrink.maximumHealth==270 && shrink.livenessHealth==1);
         CHECK(FusionZombieHealthFitsMaximum(std::nextafter(136.f,0.f),135));
         CHECK(!FusionZombieHealthFitsMaximum(136,135) && !FusionZombieHealthFitsMaximum(0,-1));
@@ -130,7 +166,7 @@ FusionZombieTestResult RunFusionZombieTests()
         CHECK(!FindFusionZombieProfile(kind));FusionZombieSpawn spawn=sentinel;CHECK(!TryPrepareFusionZombieSpawn(kind,2,1.f,spawn) && spawn==sentinel);
         float factor=77;CHECK(!TryGetFusionZombieStatusSpeedFactor(kind,true,false,false,false,factor) && factor==77);
         uint32_t events=77;CHECK(!TryCountFusionZombieAttackEvents(kind,{0,0},{0,1.35f},events) && events==77);
-        FusionZombieHealthStep step{77,88,true};const auto saved=step;CHECK(!TryStepFusionZombieHealth(kind,270,270,true,.01f,step) && step==saved);
+        FusionZombieHealthStep step{77,88,true};const auto saved=step;CHECK(!TryStepFusionZombieHealth(kind,270,270,true,0,2,step) && step==saved);
         float remaining=77;int mirror=88;CHECK(!TryApplyFusionZombieBodyDamage(kind,270,50,remaining,mirror) && remaining==77 && mirror==88);
         float arm=77,head=88;CHECK(!TryGetFusionZombieLimbThresholds(kind,270,arm,head) && arm==77 && head==88);
         FusionZombieShrinkHealth shrink{77,88,99};const auto savedShrink=shrink;

@@ -668,7 +668,14 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie)
     if (!IsNativeSourceZombie(zombie) || !HostPlaying(zombie) || zombie->IsDeadOrDying()) return false;
     if(UpdateNativeDayZombie273PendingHeadLoss(zombie))return true;
     auto* data=GetNativeSourceZombieData(zombie);
-    if (static_cast<int>(data->health)<1)
+    // UpdateGameObjects runs before Board::UpdateGame increments mMainCounter.
+    // This persistent global phase survives actor births and gameplay pauses.
+    const int64_t nativeTick=zombie->mBoard->mMainCounter;
+    FusionZombieHealthStep step;
+    if (!TryStepFusionZombieHealth(data->kind,data->health,zombie->mBodyMaxHealth,data->beforeDying,
+        nativeTick,nativeTick+1,step)) return false;
+    data->health=step.health;
+    if (step.deathDue)
     {
         if(IsNativeSpecialZombie269Vehicle(zombie))
         {DieNativeSpecialZombie269Vehicle(zombie,EmitNativeSpecialZombie269VehicleFx);return true;}
@@ -688,9 +695,6 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie)
             id,kind,health,tick);
         return true;
     }
-    FusionZombieHealthStep step;
-    if (!TryStepFusionZombieHealth(data->kind,data->health,zombie->mBodyMaxHealth,data->beforeDying,.01f,step)) return false;
-    data->health=step.health;
     if(IsFusionSummon269Money(data->kind))
         TryStepFusionMoney269Health(data->kind,data->health,zombie->mBodyMaxHealth,float(zombie->mZombieAge)*.01f,.01f,data->health);
     zombie->mBodyHealth=NativeSourceZombieLivenessHealth(data->health);

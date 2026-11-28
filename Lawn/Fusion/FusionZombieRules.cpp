@@ -99,23 +99,29 @@ bool TryCountFusionZombieAttackEvents(uint16_t kind, FusionZombieClipPosition pr
 }
 
 bool TryStepFusionZombieHealth(uint16_t kind, float health, int maximumHealth, bool headless,
-    float deltaSeconds, FusionZombieHealthStep& output)
+    int64_t previousNativeTick, int64_t currentNativeTick, FusionZombieHealthStep& output)
 {
     int before=0;
-    if (!FindFusionZombieProfile(kind) || maximumHealth<0 || !std::isfinite(deltaSeconds) || deltaSeconds<0 ||
-        !ProjectSourceHealth(health,before) || (maximumHealth==0 && before>=1)) return false;
+    if (!FindFusionZombieProfile(kind) || maximumHealth<0 || previousNativeTick<0 ||
+        currentNativeTick<previousNativeTick || !ProjectSourceHealth(health,before) ||
+        (maximumHealth==0 && before>=1)) return false;
     float after=health;
-    if (headless)
+    const uint64_t callbacks=uint64_t(currentNativeTick/2-previousNativeTick/2);
+    if (headless && callbacks)
     {
-        // Zombie.Update0x18038BED0: dt*.1f, then *float(maxHP), then HP-loss.
-        // Explicit F32 stores prevent reassociation into the different max*.1*dt.
-        const volatile float fraction=deltaSeconds*.1f;
-        const volatile float loss=fraction*static_cast<float>(maximumHealth);
-        after=health-loss;
+        // Zombie.FixedUpdate0x18070AC30: integer drain precedes HP<1/Die.
+        // A batched span ends at that callback, never draining a retired actor.
+        const int loss=maximumHealth<270?1:maximumHealth/270;
+        const uint64_t untilDeath=health<1?1:uint64_t((double(health)-1)/loss)+1;
+        const uint64_t applied=callbacks<untilDeath?callbacks:untilDeath;
+        const double remaining=double(health)-double(applied)*loss;
+        if (remaining<(std::numeric_limits<int>::min)() ||
+            remaining>(std::numeric_limits<int>::max)()) return false;
+        after=static_cast<float>(remaining);
     }
     int mirror=0;
     if (!ProjectSourceHealth(after,mirror)) return false;
-    output={after,mirror,before<1};
+    output={after,mirror,after<1};
     return true;
 }
 

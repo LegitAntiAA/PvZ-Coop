@@ -50,14 +50,18 @@ struct FusionZombieHealthStep
 {
     float health = 0;
     int integerHealthProjection = 0;
-    bool deathAtUpdateStart = false;
+    bool deathDue = false;
     bool operator==(const FusionZombieHealthStep&) const = default;
 };
-// Source Update checks (int)HP<1 BEFORE its optional headless subtraction.
-// integerHealthProjection is source (int)HP, not a native-liveness policy.
-// A native bridge must preserve source death timing even when this becomes0.
+// Zombie.FixedUpdate4.1 removes max(1,maxHP/270) per50Hz callback, then
+// invokes Die in that SAME callback when HP<1. The authoritative native100Hz
+// board-tick span is (previousNativeTick,currentNativeTick]; even completed
+// ticks are source callbacks. No actor-local accumulator or clock is retained.
+// Stop at the first death callback. Ordinary Zombie.Update0x180713FA0 also
+// checks HP<1 every active update, including spans with no fixed callback.
+// The caller owns the real death/lifecycle; deathDue includes either check.
 bool TryStepFusionZombieHealth(uint16_t kind, float health, int maximumHealth, bool headless,
-    float deltaSeconds, FusionZombieHealthStep& output);
+    int64_t previousNativeTick, int64_t currentNativeTick, FusionZombieHealthStep& output);
 // Source BodyTakeDamage subtracts integer damage from the retained float HP.
 // This is body arithmetic only, not armor, limb callbacks or a death transition.
 bool TryApplyFusionZombieBodyDamage(uint16_t kind, float health, int damage, float& remainingHealth, int& integerHealthProjection);

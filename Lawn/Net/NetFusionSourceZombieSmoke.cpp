@@ -1,5 +1,6 @@
 #include "../../LawnApp.h"
 #include "NetManager.h"
+#include "NetSeedChooserSmoke.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -32,10 +33,11 @@ using LawnNet::NetTrace;
 struct Ref { uint16_t id=0; uint32_t token=0; };
 struct Tracked
 {
-    Ref ref{}; uint32_t uid=0; float birthX=0,lastHealth=270,pauseHealth=0,pausePhase=0,pauseX=0;
+    Ref ref{}; uint32_t uid=0; float birthX=0,birthOrigin=0,lastHealth=270,pauseHealth=0,pausePhase=0,pauseX=0;
     int lastHelm=0,pauseHelm=0,lastNut=4000,bites=0;
     bool born=false,moved=false,locked=false,bodyHit=false,helmHit=false,hatGone=false;
-    bool headless=false,fractional=false,deferred=false,dying=false,retired=false;
+    bool headless=false,integerHeadless=false,dying=false,retired=false;
+    bool previousHeadless=false,fixedDeath=false;int healthTick=-1,fixedPulses=0,fixedHolds=0;float observedHealth=270;
 };
 struct State
 {
@@ -67,6 +69,7 @@ bool BoardClick(LawnApp* a,float x,float y){return Click(a,x+a->mBoard->mX+a->mD
 bool Escape(LawnApp* a){SDL_Event d{};d.type=SDL_EVENT_KEY_DOWN;d.key.windowID=SDL_GetWindowID(a->mSDLWindow);d.key.key=SDLK_ESCAPE;d.key.down=true;SDL_Event u=d;u.type=SDL_EVENT_KEY_UP;u.key.down=false;return Require(a,SDL_PushEvent(&d)&&SDL_PushEvent(&u),"Source Zombie owned SDL Escape failed");}
 bool Choice(LawnApp* a,SeedChooserScreen* c,int index)
 {
+    if(!LawnNet::NativeSeedChooserAtRest(a))return false;
     int x=0,y=0;c->GetSeedPositionInChooser(index,x,y);const float cy=float(y+35-int(c->mScrollbar->mScrollValue));
     if(cy<158||cy>493){if(s.wheel&&GetTickCount()-s.wheel<250)return false;s.wheel=GetTickCount();SDL_Event m{};m.type=SDL_EVENT_MOUSE_MOTION;m.motion.windowID=SDL_GetWindowID(a->mSDLWindow);m.motion.x=float(c->mX+300);m.motion.y=float(c->mY+300);SDL_Event w{};w.type=SDL_EVENT_MOUSE_WHEEL;w.wheel.windowID=m.motion.windowID;w.wheel.y=cy<158?1.f:-1.f;Require(a,SDL_PushEvent(&m)&&SDL_PushEvent(&w),"Source Zombie chooser wheel failed");return false;}
     return std::abs(c->mScrollAmount)<=.05f&&Click(a,float(c->mX+x+25),float(c->mY)+cy);
@@ -109,16 +112,30 @@ bool Discover(LawnApp* a)
         if(t.born){if(!Require(a,t.ref.id==z->mNetId&&t.ref.token==d->instanceToken,"Source Zombie duplicate kind/birth identity changed"))return false;continue;}
         const char* state=nullptr;float phase=0;auto* body=a->ReanimationTryToGet(z->mBodyReanimID);
         if(!Require(a,b->mPaused&&d->instanceToken&&d->health==270&&z->mBodyHealth==270&&z->mBodyMaxHealth==270&&z->mHelmHealth==(i?370:0)&&z->mHelmMaxHealth==(i?370:0)&&z->mZombieType==(i?ZOMBIE_TRAFFIC_CONE:ZOMBIE_NORMAL)&&d->originSpeed>=.9f&&d->originSpeed<=1.8f&&d->targetEntity==NativeZombieTargetEntity::None&&GetNativeSourceZombiePresentation(z,state,phase)&&std::string(state)==(d->originSpeed>1.35f?"walk2":"walk")&&body&&body->mAnimRate>0,"Source Zombie initial profile/rolled walk/pose differs"))return false;
-        t.born=true;t.ref={z->mNetId,d->instanceToken};t.uid=b->mZombies.DataArrayGetID(z);t.birthX=SourceX(a,z);t.lastHelm=z->mHelmHealth;
+        t.born=true;t.ref={z->mNetId,d->instanceToken};t.uid=b->mZombies.DataArrayGetID(z);t.birthX=SourceX(a,z);t.birthOrigin=d->originSpeed;t.lastHelm=z->mHelmHealth;
         NetTrace("SMOKE_SZ260_BIRTH role=%s epoch=%u kind=%u id=%u token=%u localGeneration=%u speed=%.9g body=270 max=270 helm=%d helmMax=%d x=%.9g row=%d state=%s phase=%.9g ghost=%d",Role(a),s.epoch,d->kind,z->mNetId,d->instanceToken,t.uid,d->originSpeed,z->mHelmHealth,z->mHelmMaxHealth,t.birthX,z->mRow,state,phase,z->mNetGhost?1:0);
     }
     return count==2&&s.zombies[0].born&&s.zombies[1].born;
 }
-bool ProveSnapshot(LawnApp* a)
+bool ProvePausedState(LawnApp* a)
 {
-    auto* b=a->mBoard;LawnNet::NetBuffer wire,body;b->NetEncodeSnapshot(wire);NativeSnapshotFrame frame;
-    if(!Require(a,wire.mData.size()>6&&wire.mData[4]==kNativeFusionSnapshotVersion&&DecodeNativeSnapshot(wire,GetNativeContext(b)->eligible,s.epoch,frame,body)&&frame.sourceZombies.size()==2,"Source Zombie real FNS capture/decode failed"))return false;
-    for(const auto& t:s.zombies){auto* z=b->mZombies.DataArrayTryToGet(t.uid);const auto* d=GetNativeSourceZombieData(z);bool found=false;for(const auto& record:frame.sourceZombies)if(record.id==t.ref.id){found=d&&record.data.instanceToken==d->instanceToken&&record.data.kind==d->kind&&record.data.health==d->health&&record.data.originSpeed==d->originSpeed&&record.data.targetEntity==d->targetEntity&&record.data.targetId==d->targetId&&record.data.targetGeneration==d->targetGeneration;}if(!Require(a,found,"Source Zombie exact FNS source float/token projection differs"))return false;}
+    auto* b=a->mBoard;
+    if(a->NetIsClient())
+    {
+        // Ghost allocation generations are local; only the host can recapture
+        // authoritative identities. The runner pairs the applied wire below.
+        for(size_t i=0;i<s.zombies.size();++i)
+        {
+            const auto& t=s.zombies[i];auto* z=b->mZombies.DataArrayTryToGet(t.uid);const auto* d=GetNativeSourceZombieData(z);
+            if(!Require(a,z&&z->mNetGhost&&d&&z->mNetId==t.ref.id&&d->instanceToken==t.ref.token&&d->kind==(i?2:0)&&d->health==t.pauseHealth&&d->originSpeed==t.birthOrigin&&d->targetEntity==NativeZombieTargetEntity::None&&!d->targetId&&!d->targetGeneration,"Source Zombie paused applied ghost canonical fields differ"))return false;
+        }
+        return true;
+    }
+    LawnNet::NetBuffer wire,body;b->NetEncodeSnapshot(wire);NativeSnapshotFrame frame;
+    if(!Require(a,wire.mData.size()>6&&wire.mData[4]==kNativeFusionSnapshotVersion,"Source Zombie host FNS capture/encode failed"))return false;
+    if(!Require(a,DecodeNativeSnapshot(wire,GetNativeContext(b)->eligible,s.epoch,frame,body)&&frame.sourceZombies.size()==2,"Source Zombie host FNS decode/record count failed"))return false;
+    for(const auto& t:s.zombies){auto* z=b->mZombies.DataArrayTryToGet(t.uid);const auto* d=GetNativeSourceZombieData(z);bool found=false;for(const auto& record:frame.sourceZombies)if(record.id==t.ref.id){found=d&&record.data.instanceToken==d->instanceToken&&record.data.kind==d->kind&&record.data.health==d->health&&record.data.originSpeed==d->originSpeed&&record.data.targetEntity==d->targetEntity&&record.data.targetId==d->targetId&&record.data.targetGeneration==d->targetGeneration;}if(!Require(a,found,"Source Zombie exact host FNS source float/token projection differs"))return false;}
+    if(!s.pauseLogged)NetTrace("SMOKE_SZ260_PAUSE_FNS role=host epoch=%u bytes=%zu hash=%08x captureDecode=1",s.epoch,wire.Size(),LawnNet::NetFnv1a32(wire.Data(),wire.Size()));
     return true;
 }
 bool PauseProof(LawnApp* a)
@@ -126,8 +143,42 @@ bool PauseProof(LawnApp* a)
     auto* b=a->mBoard;if(!b->mPaused||Samples(a)-s.pauseSamples<2)return false;if(!Discover(a))return false;
     if(!s.pauseAt){s.pauseAt=GetTickCount();s.pauseSamples=Samples(a);for(auto& t:s.zombies){auto* z=b->mZombies.DataArrayTryToGet(t.uid);t.pauseHealth=GetNativeSourceZombieData(z)->health;t.pauseHelm=z->mHelmHealth;t.pauseX=SourceX(a,z);t.pausePhase=a->ReanimationTryToGet(z->mBodyReanimID)->mAnimTime;}return false;}
     for(const auto& t:s.zombies){auto* z=b->mZombies.DataArrayTryToGet(t.uid);const auto* d=GetNativeSourceZombieData(z);auto* body=z?a->ReanimationTryToGet(z->mBodyReanimID):nullptr;if(!Require(a,z&&d&&body&&d->health==t.pauseHealth&&z->mHelmHealth==t.pauseHelm&&SourceX(a,z)==t.pauseX&&body->mAnimTime==t.pausePhase,"Source Zombie source HP/armor/phase/authoritative position advanced while paused"))return false;}
-    if(GetTickCount()-s.pauseAt<400||Samples(a)-s.pauseSamples<2)return false;if(!ProveSnapshot(a))return false;
-    if(!s.pauseLogged){s.pauseLogged=true;NetTrace("SMOKE_SZ260_PAUSE role=%s epoch=%u stableMs=%u snapshots=%u health=270,270 helm=0,370 exactFNS=1",Role(a),s.epoch,GetTickCount()-s.pauseAt,Samples(a)-s.pauseSamples);}return true;
+    if(GetTickCount()-s.pauseAt<400||Samples(a)-s.pauseSamples<2)return false;if(!ProvePausedState(a))return false;
+    if(!s.pauseLogged){s.pauseLogged=true;NetTrace("SMOKE_SZ260_PAUSE role=%s epoch=%u stableMs=%u snapshots=%u health=270,270 helm=0,370 proof=%s",Role(a),s.epoch,GetTickCount()-s.pauseAt,Samples(a)-s.pauseSamples,a->NetIsHost()?"hostCaptureDecode":"clientAppliedGhost");}return true;
+}
+bool ObserveHealth(LawnApp* a,Tracked& t,Zombie* z,const NativeSourceZombieData& d)
+{
+    const int tick=a->mBoard->mMainCounter;const bool dying=z->IsDeadOrDying();
+    // Only the canonical terminal clamp of negative source HP to zero may rise.
+    const bool terminalClamp=dying&&t.observedHealth<0&&d.health==0;
+    if(!Require(a,std::isfinite(d.health)&&d.health==std::trunc(d.health)&&
+        (d.health<=t.observedHealth||terminalClamp),"Source4.1 HP must remain integer and nonincreasing"))return false;
+    const bool headless=!z->mHasHead&&d.beforeDying;
+    if(a->NetIsHost()&&!t.dying&&t.previousHeadless&&headless&&t.healthTick>=0&&tick>t.healthTick)
+    {
+        const int callbacks=tick/2-t.healthTick/2;
+        const float drop=t.observedHealth-d.health;
+        const float peaDamage=drop-callbacks;
+        if(!dying)
+        {
+            if(!Require(a,peaDamage>=0&&peaDamage==std::trunc(peaDamage)&&int(peaDamage)%20==0,
+                "Source4.1 headless tick span differs from50Hz integer drain plus natural PEA20"))return false;
+            if(!Require(a,!(callbacks>0&&d.health<1&&t.observedHealth>=1&&peaDamage==0),
+                "Source4.1 fixed drain reached terminal HP without same-callback death"))return false;
+            if(peaDamage==0&&d.health>=1&&((callbacks>0&&!t.fixedPulses)||(callbacks==0&&!t.fixedHolds)))
+            {
+                if(callbacks>0)++t.fixedPulses;else ++t.fixedHolds;
+                NetTrace("SMOKE_SZ260_FIXED_SPAN role=host epoch=%u kind=%u id=%u token=%u event=%s fromTick=%d toTick=%d fromHP=%.9g toHP=%.9g callbacks=%d peaDamage=0",s.epoch,d.kind,z->mNetId,d.instanceToken,callbacks?"pulse":"hold",t.healthTick,tick,t.observedHealth,d.health,callbacks);
+            }
+        }
+        else if(t.observedHealth>=1&&d.health==0&&drop==callbacks&&callbacks>0&&tick%2==0)
+        {
+            t.fixedDeath=true;
+            NetTrace("SMOKE_SZ260_FIXED_DEATH role=host epoch=%u kind=%u id=%u token=%u fromTick=%d toTick=%d fromHP=%.9g toHP=0 callbacks=%d sourceDeathTick=%d sameCallback=1",s.epoch,d.kind,z->mNetId,d.instanceToken,t.healthTick,tick,t.observedHealth,callbacks,tick-1);
+        }
+    }
+    t.observedHealth=d.health;t.healthTick=tick;t.previousHeadless=headless;
+    return true;
 }
 bool Observe(LawnApp* a)
 {
@@ -144,6 +195,7 @@ bool Observe(LawnApp* a)
         const char* state=nullptr;float phase=0;if(!Require(a,GetNativeSourceZombiePresentation(z,state,phase)&&state&&std::isfinite(phase)&&phase>=0&&phase<=1,"Source Zombie source pose/native phase unavailable"))return false;
         if(!t.moved&&SourceX(a,z)<t.birthX-2){t.moved=true;NetTrace("SMOKE_SZ260_MOVED role=%s kind=%u id=%u from=%.9g to=%.9g state=%s phase=%.9g",Role(a),d->kind,z->mNetId,t.birthX,SourceX(a,z),state,phase);}
         if(d->targetEntity==NativeZombieTargetEntity::Plant&&!t.locked){if(!Require(a,d->targetId==nut->mNetId&&d->targetGeneration==s.plants[i?3:1].token,"Source Zombie locked unexpected target/generation"))return false;t.locked=true;NetTrace("SMOKE_SZ260_LOCK role=%s kind=%u id=%u target=%u targetToken=%u state=%s",Role(a),d->kind,z->mNetId,d->targetId,d->targetGeneration,state);}
+        if(!ObserveHealth(a,t,z,*d))return false;
         if(z->IsDeadOrDying())
         {auto* body=a->ReanimationTryToGet(z->mBodyReanimID);if(!Require(a,z->mZombiePhase==PHASE_ZOMBIE_DYING&&std::string(state)=="die"&&body&&body->mAnimRate>0,"Source Zombie native death animation stalled/changed"))return false;if(!t.dying){t.dying=true;NetTrace("SMOKE_SZ260_DYING role=%s kind=%u id=%u token=%u health=%.9g body=%d rate=%.9g",Role(a),d->kind,z->mNetId,d->instanceToken,d->health,z->mBodyHealth,body->mAnimRate);}Capture(a,"dying"+std::to_string(i));continue;}
         if(!Require(a,z->mBodyHealth==NativeSourceZombieLivenessHealth(d->health),"Source Zombie source float/native liveness projection differs"))return false;
@@ -154,8 +206,7 @@ bool Observe(LawnApp* a)
         if(d->health<270&&!t.bodyHit){t.bodyHit=true;NetTrace("SMOKE_SZ260_BODY role=%s kind=%u id=%u health=%.9g body=%d helm=%d",Role(a),d->kind,z->mNetId,d->health,z->mBodyHealth,z->mHelmHealth);}
         if(!z->mHasHead)
         {
-            t.headless=true;if(std::fabs(d->health-std::round(d->health))>.001f&&!t.fractional){t.fractional=true;NetTrace("SMOKE_SZ260_FLOAT_BLEED role=%s kind=%u id=%u health=%.9g body=%d max=%d head=0",Role(a),d->kind,z->mNetId,d->health,z->mBodyHealth,z->mBodyMaxHealth);}
-            if(a->NetIsHost()&&d->health>0&&d->health<1){t.deferred=true;NetTrace("SMOKE_SZ260_DEFERRED role=host kind=%u id=%u health=%.9g body=%d sourcePreupdateDeathNext=1",d->kind,z->mNetId,d->health,z->mBodyHealth);}
+            t.headless=true;if(d->health>=1&&!t.integerHeadless){t.integerHeadless=true;NetTrace("SMOKE_SZ260_HEADLESS_INTEGER role=%s kind=%u id=%u token=%u health=%.9g body=%d max=%d head=0 tick=%d sourceFixedHz=50",Role(a),d->kind,z->mNetId,d->instanceToken,d->health,z->mBodyHealth,z->mBodyMaxHealth,b->mMainCounter);}
             if(z->mJustGotShotCounter<=0)Capture(a,"headless"+std::to_string(i));
         }
         if(a->NetIsHost()&&z->mHasHead){const float damage=t.lastHealth-d->health+float(t.lastHelm-z->mHelmHealth);if(damage>0&&!Require(a,std::fabs(damage/20.0f-std::round(damage/20.0f))<.001f,"Source Zombie natural PEA body/armor damage is not20"))return false;}
@@ -224,9 +275,9 @@ bool NetSmokeUpdateFusionSourceZombie(LawnApp* a)
     }
     else if(s.stage==9)
     {
-        if(!Observe(a))return true;bool complete=ctx->sourceZombies.empty()&&s.frames.contains("fusion_source_zombie_armor");for(int i=0;i<2;++i){const auto& t=s.zombies[i];complete&=t.moved&&t.locked&&t.bites>0&&t.bodyHit&&t.headless&&t.fractional&&t.dying&&t.retired&&(!i||(t.helmHit&&t.hatGone))&&(!a->NetIsHost()||t.deferred)&&s.frames.contains("fusion_source_zombie_contact"+std::to_string(i))&&s.frames.contains("fusion_source_zombie_headless"+std::to_string(i))&&s.frames.contains("fusion_source_zombie_dying"+std::to_string(i));}
-        if(complete&&!s.projectiles.empty()&&Capture(a,"complete")&&Barrier(a,"COMPLETE")){for(int i=0;i<2;++i){const auto& t=s.zombies[i];NetTrace("SMOKE_SZ260_OUTCOME role=%s epoch=%u kind=%d id=%u token=%u bites=%d moved=1 locked=1 bodyHit=1 headless=1 floatBleed=1 dying=1 retired=1 hatGone=%d deferredHost=%d",Role(a),s.epoch,i?2:0,t.ref.id,t.ref.token,t.bites,t.hatGone?1:0,t.deferred?1:0);}NetTrace("SMOKE_SZ260_COMPLETE role=%s epoch=%u sourceKinds=0,2 purchases=5 cost=550 sun=50 money=3000 profileUnchanged=1 sourcePreset=2 pause=1 resumedBoth=1 postSetupActorWrites=0 initialXWrites=2 MC=NotExecuted shrink=NotExecuted secondWorld=0",Role(a),s.epoch);Advance(a,10);a->CoopSmokeWriteResult(true,nullptr);}
-        else if(!s.diag&&GetTickCount()-s.since>10000){s.diag=true;for(int i=0;i<2;++i){const auto& t=s.zombies[i];NetTrace("SMOKE_SZ260_WAIT role=%s kind=%d moved=%d locked=%d bites=%d armor=%d body=%d headless=%d fraction=%d dying=%d retired=%d deferred=%d",Role(a),i?2:0,t.moved,t.locked,t.bites,t.helmHit,t.bodyHit,t.headless,t.fractional,t.dying,t.retired,t.deferred);}}
+        if(!Observe(a))return true;bool complete=ctx->sourceZombies.empty()&&s.frames.contains("fusion_source_zombie_armor");for(int i=0;i<2;++i){const auto& t=s.zombies[i];complete&=t.moved&&t.locked&&t.bites>0&&t.bodyHit&&t.headless&&t.integerHeadless&&t.dying&&t.retired&&(!i||(t.helmHit&&t.hatGone))&&s.frames.contains("fusion_source_zombie_contact"+std::to_string(i))&&s.frames.contains("fusion_source_zombie_headless"+std::to_string(i))&&s.frames.contains("fusion_source_zombie_dying"+std::to_string(i));}
+        if(complete&&!s.projectiles.empty()&&Capture(a,"complete")&&Barrier(a,"COMPLETE")){for(int i=0;i<2;++i){const auto& t=s.zombies[i];NetTrace("SMOKE_SZ260_OUTCOME role=%s epoch=%u kind=%d id=%u token=%u bites=%d moved=1 locked=1 bodyHit=1 headless=1 integerHP=1 dying=1 retired=1 hatGone=%d fixedPulses=%d fixedHolds=%d fixedDeathHost=%d",Role(a),s.epoch,i?2:0,t.ref.id,t.ref.token,t.bites,t.hatGone?1:0,t.fixedPulses,t.fixedHolds,t.fixedDeath?1:0);}NetTrace("SMOKE_SZ260_COMPLETE role=%s epoch=%u sourceKinds=0,2 purchases=5 cost=550 sun=50 money=3000 profileUnchanged=1 sourcePreset=2 pause=1 resumedBoth=1 postSetupActorWrites=0 initialXWrites=2 MC=NotExecuted shrink=NotExecuted secondWorld=0 headlessSource=4.1 fixedClockHz=50 externalFixedProofRequired=1",Role(a),s.epoch);Advance(a,10);a->CoopSmokeWriteResult(true,nullptr);}
+        else if(!s.diag&&GetTickCount()-s.since>10000){s.diag=true;for(int i=0;i<2;++i){const auto& t=s.zombies[i];NetTrace("SMOKE_SZ260_WAIT role=%s kind=%d moved=%d locked=%d bites=%d armor=%d body=%d headless=%d integerHP=%d dying=%d retired=%d fixedDeath=%d",Role(a),i?2:0,t.moved,t.locked,t.bites,t.helmHit,t.bodyHit,t.headless,t.integerHeadless,t.dying,t.retired,t.fixedDeath);}}
     }
     return true;
 }

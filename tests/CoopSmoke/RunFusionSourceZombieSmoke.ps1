@@ -15,6 +15,10 @@ $ErrorActionPreference='Stop';$npcInitialWalk2=[bool]$InitialWalk2;$npcLegacyOri
     -TimeoutSeconds $TimeoutSeconds -Port $Port -Seed $Seed -HostWindowWidth $npcHostWidth -ClientWindowWidth $npcClientWidth
 if($HostWindowWidth -ne $npcHostWidth -or $ClientWindowWidth -ne $npcClientWidth){throw 'Shared helper changed requested widths.'}
 $npcRepo=Get-NormalizedPath (Join-Path $PSScriptRoot '..\..')
+$npcProtocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $npcRepo 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+$npcSchemaMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $npcRepo 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)')
+if(-not $npcProtocolMatch.Success -or -not $npcSchemaMatch.Success){throw 'Cannot read current protocol/native snapshot schema.'}
+$npcExpectedProtocol=[int]$npcProtocolMatch.Groups[1].Value;$npcExpectedSchema=[int]$npcSchemaMatch.Groups[1].Value
 if([string]::IsNullOrWhiteSpace($GameExe)){$GameExe=Join-Path $npcRepo 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 $GameExe=Get-NormalizedPath $GameExe;$npcGame=Split-Path -Parent $GameExe
 if([string]::IsNullOrWhiteSpace($ArtifactsRoot)){$ArtifactsRoot=Join-Path $npcRepo 'work\fusion-source-zombie'}
@@ -30,9 +34,30 @@ if($npcReadOnly){
 }
 $npcHost=Join-Path $npcRoot 'host';$npcClient=Join-Path $npcRoot 'client';$npcHostLog=Join-Path $npcHost 'logs';$npcClientLog=Join-Path $npcClient 'logs'
 $npcHostProcess=$null;$npcClientProcess=$null;$npcHostStopped=$false;$npcClientStopped=$false;$npcPassed=$false;$npcFullTail=$false;$npcError='';$npcExeSha='';$npcFrames=@();$npcCommon=@();$npcPost=@();$npcStarted=[DateTime]::UtcNow;$npcEnvironment=@{}
+$npcProofMissing=$false;$npcRateStatus='NotExecuted';$npcFixedDeathStatus='NotExecuted';$npcRateProofs=@();$npcFixedProofs=@();$npcPauseWireProof=$null
 foreach($entry in Get-ChildItem Env:|Where-Object {$_.Name -like 'PVZ_COOP_SMOKE_FUSION_*'}){$npcEnvironment[$entry.Name]=$entry.Value}
 foreach($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_FUSION_SOURCE_ZOMBIE','PVZ_COOP_SMOKE_FUSION_SOURCE_ZOMBIE_WALK2','PVZ_COOP_SMOKE_MYSTERY_FAULT','PVZ_COOP_SMOKE_GAME_MODES','PVZ_COOP_SMOKE_STARTUP_VIDEO','PVZ_COOP_SMOKE_HIDE_CONTROL_CHAT')){if(-not $npcEnvironment.ContainsKey($name)){$npcEnvironment[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}}
 function Assert-SourceNpc([bool]$Condition,[string]$Message){if(-not $Condition){throw $Message}}
+function Get-SourceNpcPauseWireProof([string]$HostText,[string]$ClientText,[string]$Epoch){
+    $proofs=@([regex]::Matches($HostText,('SZ260_PAUSE_FNS role=host epoch='+$Epoch+' bytes=(?<bytes>\d+) hash=(?<hash>[0-9a-f]{8}) captureDecode=1')))
+    Assert-SourceNpc ($proofs.Count -eq 1) 'Exactly one real paused host capture/decode wire proof is required.'
+    $proof=$proofs[0];$bytes=[int]$proof.Groups['bytes'].Value;$hash=$proof.Groups['hash'].Value
+    $windows=@()
+    foreach($pair in @(@('host',$HostText),@('client',$ClientText))){
+        $role=[string]$pair[0];$text=[string]$pair[1];$begin=$text.IndexOf('SMOKE_SZ260_BIRTH role='+$role+' epoch='+$Epoch+' ');$end=$text.IndexOf('SMOKE_SZ260_RESUMED role='+$role+' epoch='+$Epoch+' ')
+        Assert-SourceNpc ($begin -ge 0 -and $end -gt $begin) 'Paused wire evidence lacks real birth/resume boundaries.'
+        $windows+=,$text.Substring($begin,$end-$begin)
+    }
+    Assert-SourceNpc ($windows[0].Contains($proof.Value)) 'Host capture/decode proof must precede resume.'
+    $counts=@()
+    foreach($pair in @(@('TX',$windows[0]),@('RX',$windows[1]),@('APPLIED',$windows[1]))){
+        $matches=@([regex]::Matches([string]$pair[1],('(?im)\bSMOKE_SNAPSHOT_'+$pair[0]+' index=(\d+) bytes='+$bytes+' hash='+$hash+'\b')))
+        $indices=@($matches|ForEach-Object {$_.Groups[1].Value}|Select-Object -Unique)
+        Assert-SourceNpc ($indices.Count -ge 2) ('Paused host capture bytes/hash lacks two actual '+$pair[0]+' snapshots before resume.')
+        $counts+=,$indices.Count
+    }
+    return [ordered]@{bytes=$bytes;hash=$hash;host_tx=$counts[0];client_rx=$counts[1];client_applied=$counts[2];host_capture_decode=$true;client_live_ghost=$true;client_local_reencode=$false}
+}
 function Assert-SourceNpcFrames([string]$Directory,[string]$Role,[int]$Width){
     Add-Type -AssemblyName System.Drawing
     foreach($name in @('chooser','planted','birth','contact0','contact1','armor','headless0','headless1','dying0','dying1','complete')){
@@ -46,7 +71,7 @@ try{
     foreach($path in @($GameExe,(Join-Path $npcGame 'main.pak'),(Join-Path $npcGame 'SDL3.dll'))){Assert-SourceNpc (Test-Path -LiteralPath $path -PathType Leaf) ('Runtime missing: '+$path)}
     $npcExeSha=(Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash
     if($npcReadOnly){
-        Assert-SourceNpc ($npcPrior.fixture -eq 'FusionNativeSourceZombie0And2' -and [int]$npcPrior.protocol -eq 49 -and [int]$npcPrior.native_schema -eq 14 -and [bool]$npcPrior.owned_cleanup -and (Split-Path -Leaf $npcRoot) -eq ('run_'+$npcRunId)) 'Saved fixture/protocol/run identity or owned cleanup proof differs.'
+        Assert-SourceNpc ($npcPrior.fixture -eq 'FusionNativeSourceZombie0And2F41Headless' -and [int]$npcPrior.protocol -eq $npcExpectedProtocol -and [int]$npcPrior.native_schema -eq $npcExpectedSchema -and [bool]$npcPrior.owned_cleanup -and (Split-Path -Leaf $npcRoot) -eq ('run_'+$npcRunId)) 'Saved fixture/protocol/run identity or owned cleanup proof differs.'
         Assert-SourceNpc ($npcExeSha -eq [string]$npcPrior.executable_sha256) 'Saved-run executable SHA256 differs from the actual executable.'
         $npcLedgerPath=Join-Path $npcRoot 'pids.json';$npcLedger=Get-Content -LiteralPath $npcLedgerPath -Raw|ConvertFrom-Json
         Assert-SourceNpc ($npcLedger.Count -eq 2 -and @($npcLedger|Select-Object -ExpandProperty role -Unique).Count -eq 2 -and @($npcLedger|Select-Object -ExpandProperty pid -Unique).Count -eq 2) 'Saved owned PID ledger must identify exactly two peers.'
@@ -85,9 +110,9 @@ try{
     Assert-SourceNpc ($npcClientStopped -and $npcHostStopped) 'Owned process cleanup failed.'
     }
     Assert-SourceNpc ($results.Count -eq 2 -and $results[0].role -eq 'host' -and $results[1].role -eq 'client') 'Paired native results missing.'
-    foreach($result in $results){$samples=if($result.role -eq 'host'){[int]$result.snapshotsSent}else{[int]$result.snapshotsApplied};Assert-SourceNpc ($result.status -eq 'pass' -and [int]$result.protocol -eq 49 -and $result.mode -eq 'fusion_validation' -and $result.scenario -eq 'fusion_validation' -and [int]$result.level -eq 1 -and [uint32]$result.seed -eq $Seed -and -not [bool]$result.skipIntro -and $samples -ge 8) 'Strict protocol49/full intro result failed.'}
+    foreach($result in $results){$samples=if($result.role -eq 'host'){[int]$result.snapshotsSent}else{[int]$result.snapshotsApplied};Assert-SourceNpc ($result.status -eq 'pass' -and [int]$result.protocol -eq $npcExpectedProtocol -and $result.mode -eq 'fusion_validation' -and $result.scenario -eq 'fusion_validation' -and [int]$result.level -eq 1 -and [uint32]$result.seed -eq $Seed -and -not [bool]$result.skipIntro -and $samples -ge 8) 'Strict current protocol/full intro result failed.'}
     $hostText=Get-CombinedLogText $npcHostLog;$clientText=Get-CombinedLogText $npcClientLog
-    Assert-SourceNpc ($hostText -match 'HELLO slot=1 protocol=49 expected=49' -and $clientText -match 'WELCOME assignedSlot=1[^\r\n]*contentMode=Fusion') 'Real protocol49/Fusion handshake missing.'
+    Assert-SourceNpc ($hostText -match ('HELLO slot=1 protocol='+$npcExpectedProtocol+' expected='+$npcExpectedProtocol+'\b') -and $clientText -match 'WELCOME assignedSlot=1[^\r\n]*contentMode=Fusion') 'Real current protocol/Fusion handshake missing.'
     Assert-SourceNpc ([regex]::Matches($hostText,'SZ260_SETUP initialSUN=600 sourceMoney=3000 oneSUNwrite=1 ambientOnly=1 initialActorHPWrites=0').Count -eq 1) 'Disclosed one-time SUN600 setup missing.'
     Assert-SourceNpc ([regex]::Matches($hostText,'SZ260_POSITION kind=[02] id=\d+ initialX=[0-9.eE+\-]+ nativeRowY=[0-9.eE+\-]+ contactGap=8 onlyInitialXWrite=1').Count -eq 2) 'Two initial-position-only source factory setups missing.'
     $originWrites=@([regex]::Matches($hostText,'SZ260_INITIAL_ORIGIN role=host epoch=(?<epoch>\d+) kind=(?<kind>[02]) id=(?<id>\d+) token=(?<token>\d+) generated=(?<generated>[0-9.eE+\-]+) used=1.5 age=0 initialOnly=1 factoryDrawConsumed=1'))
@@ -97,7 +122,7 @@ try{
     $paidPeers=@();$bornPeers=@();$outcomePeers=@();$poolPeers=@();$float='[0-9.eE+\-]+'
     foreach($pair in @(@('host',$hostText),@('client',$clientText))){
         $role=[string]$pair[0];$text=[string]$pair[1]
-        Assert-SourceNpc ($text -notmatch 'Access Violation|\bSMOKE_FAIL\b|\bSMOKE_STOPPED\b|seq-gap|invalid snapshot|host state rejected|encode rejected|preflight (?:failed|rejected)|resource rejected|FUSION_LOCAL_RESOURCE|secondWorld=1|fatal:|protocol violation|queue overflow|assertion failed|unhandled exception') ('Full native lifecycle failure after cleanup: '+$role)
+        Assert-SourceNpc ($text -notmatch 'Access Violation|\bSMOKE_FAIL\b|\bSMOKE_STOPPED\b|seq-gap|invalid snapshot|host state rejected|encode rejected|preflight (?:failed|rejected)|resource rejected|FUSION_LOCAL_RESOURCE|secondWorld=1|fatal:|protocol violation|queue overflow|TRACE_LOG_OVERFLOW|evidenceIncomplete=1|snapshot encode reject|assertion failed|unhandled exception') ('Full native lifecycle failure after cleanup: '+$role)
         $pool=[regex]::Match($text,('SZ260_POOL role='+$role+' eligible=(\d+) target=10 quotas=5,5 ownFirst=1'));Assert-SourceNpc ($pool.Success -and [int]$pool.Groups[1].Value -ge 10) 'Actual source pool/own-first chooser missing.';$poolPeers+=,[int]$pool.Groups[1].Value
         $paid=@([regex]::Matches($text,('SZ260_PURCHASE role='+$role+' epoch=(\d+) step=(\d+) kind=(\d+) extra=(\d+) owner=(\d+) id=(\d+) token=(\d+) packet=(\d+) column=(\d+) row=(\d+) cost=(\d+) sun=(\d+) hp=(\d+) cooldown=(\d+) nativeSDL=1')))
         Assert-SourceNpc ($paid.Count -eq 5) 'Five real paid native plants missing.'
@@ -107,8 +132,9 @@ try{
         $epoch=$paid[0].Groups[1].Value
         $births=@([regex]::Matches($text,('SZ260_BIRTH role='+$role+' epoch='+$epoch+' kind=(?<kind>[02]) id=(?<id>\d+) token=(?<token>\d+) localGeneration=(?<local>\d+) speed=(?<speed>'+$float+') body=270 max=270 helm=(?<helm>\d+) helmMax=(?<helmMax>\d+) x=(?<x>'+$float+') row=(?<row>[13]) state=(?<state>walk2?) phase=(?<phase>'+$float+') ghost=(?<ghost>[01])')))
         Assert-SourceNpc ($births.Count -eq 2) 'Two actual typed0/2 births with source270/cone370 missing.'
-        $pause=[regex]::Match($text,('SZ260_PAUSE role='+$role+' epoch='+$epoch+' stableMs=(\d+) snapshots=(\d+) health=270,270 helm=0,370 exactFNS=1'))
-        Assert-SourceNpc ($pause.Success -and [int]$pause.Groups[1].Value -ge 400 -and [int]$pause.Groups[2].Value -ge 2) 'Actual source pose/HP/armor/position pause or exact FNS14 projection missing.'
+        $pauseProof=if($role -eq 'host'){'hostCaptureDecode'}else{'clientAppliedGhost'}
+        $pause=[regex]::Match($text,('SZ260_PAUSE role='+$role+' epoch='+$epoch+' stableMs=(\d+) snapshots=(\d+) health=270,270 helm=0,370 proof='+$pauseProof))
+        Assert-SourceNpc ($pause.Success -and [int]$pause.Groups[1].Value -ge 400 -and [int]$pause.Groups[2].Value -ge 2) 'Actual source pose/HP/armor/position pause or role-correct FNS proof missing.'
         $resumed=$text.IndexOf('SMOKE_SZ260_RESUMED role='+$role+' epoch='+$epoch+' actualPhaseProgress=1');$acks=$text.IndexOf('SMOKE_SZ260_RESUME_ACKS role='+$role+' epoch='+$epoch+' host=1 client=1')
         Assert-SourceNpc ($resumed -gt $text.IndexOf($pause.Value) -and $acks -gt $resumed) 'Both peers must observe actual phase progress and acknowledge resume.'
         $outcomes=@()
@@ -121,16 +147,35 @@ try{
             $lock=[regex]::Match($text,('SZ260_LOCK role='+$role+' kind='+$kind+' id='+$id+' target='+$nut.Groups[6].Value+' targetToken='+$nut.Groups[7].Value+' state=attack'))
             Assert-SourceNpc ($lock.Success -and $text -match ('SZ260_MOVED role='+$role+' kind='+$kind+' id='+$id+' from='+$float+' to='+$float+' state=\w+ phase='+$float)) 'Actual locomotion/contact/generation lock missing.'
             Assert-SourceNpc ($text -match ('SZ260_BODY role='+$role+' kind='+$kind+' id='+$id+' health='+$float+' body=\d+ helm=\d+')) 'Natural source body damage missing.'
-            $bleed=[regex]::Match($text,('SZ260_FLOAT_BLEED role='+$role+' kind='+$kind+' id='+$id+' health=('+$float+') body=(\d+) max=270 head=0'))
-            Assert-SourceNpc $bleed.Success 'Natural headless F32 bleed missing.';$hp=[single]::Parse($bleed.Groups[1].Value,[Globalization.CultureInfo]::InvariantCulture);$mirror=if($hp -le 1){1}else{[int][Math]::Ceiling([double]$hp)}
-            Assert-SourceNpc ([Math]::Abs([double]$hp-[Math]::Round([double]$hp)) -gt .001 -and [int]$bleed.Groups[2].Value -eq $mirror) 'F32 bleed was lost or integer liveness projection differs.'
+            $integer=[regex]::Match($text,('SZ260_HEADLESS_INTEGER role='+$role+' kind='+$kind+' id='+$id+' token='+$token+' health=(?<hp>'+$float+') body=(?<body>\d+) max=270 head=0 tick=\d+ sourceFixedHz=50'))
+            Assert-SourceNpc $integer.Success 'Natural source4.1 integer headless observation missing.'
+            $hp=[double]::Parse($integer.Groups['hp'].Value,[Globalization.CultureInfo]::InvariantCulture)
+            Assert-SourceNpc ($hp -ge 1 -and $hp -eq [Math]::Truncate($hp) -and [int]$integer.Groups['body'].Value -eq $hp) 'Source4.1 integer HP/liveness projection differs.'
             $death=[regex]::Match($text,('SZ260_DYING role='+$role+' kind='+$kind+' id='+$id+' token='+$token+' health=('+ $float +') body=\d+ rate=('+ $float +')'))
             Assert-SourceNpc ($death.Success -and [double]::Parse($death.Groups[2].Value,[Globalization.CultureInfo]::InvariantCulture) -gt 0 -and $text -match ('SZ260_RETIRED role='+$role+' epoch='+$epoch+' kind='+$kind+' id='+$id+' token='+$token+' localGeneration='+$born.Groups['local'].Value)) 'Natural positive-rate death tail/full-generation retirement missing.'
-            $outcome=[regex]::Match($text,('SZ260_OUTCOME role='+$role+' epoch='+$epoch+' kind='+$kind+' id='+$id+' token='+$token+' bites=(\d+) moved=1 locked=1 bodyHit=1 headless=1 floatBleed=1 dying=1 retired=1 hatGone=([01]) deferredHost=([01])'))
-            Assert-SourceNpc ($outcome.Success -and [int]$outcome.Groups[1].Value -ge 1 -and [int]$outcome.Groups[2].Value -eq $(if($kind -eq 2){1}else{0}) -and [int]$outcome.Groups[3].Value -eq $(if($role -eq 'host'){1}else{0})) 'Bounded natural per-kind outcome missing.'
+            $outcome=[regex]::Match($text,('SZ260_OUTCOME role='+$role+' epoch='+$epoch+' kind='+$kind+' id='+$id+' token='+$token+' bites=(\d+) moved=1 locked=1 bodyHit=1 headless=1 integerHP=1 dying=1 retired=1 hatGone=([01]) fixedPulses=(\d+) fixedHolds=(\d+) fixedDeathHost=([01])'))
+            Assert-SourceNpc ($outcome.Success -and [int]$outcome.Groups[1].Value -ge 1 -and [int]$outcome.Groups[2].Value -eq $(if($kind -eq 2){1}else{0}) -and ($role -eq 'host' -or ([int]$outcome.Groups[3].Value -eq 0 -and [int]$outcome.Groups[4].Value -eq 0 -and [int]$outcome.Groups[5].Value -eq 0))) 'Bounded natural per-kind outcome missing.'
             if($role -eq 'host'){
-                $deferred=[regex]::Match($text,('SZ260_DEFERRED role=host kind='+$kind+' id='+$id+' health=('+$float+') body=1 sourcePreupdateDeathNext=1'))
-                Assert-SourceNpc ($deferred.Success -and [double]::Parse($deferred.Groups[1].Value,[Globalization.CultureInfo]::InvariantCulture) -gt 0 -and [double]::Parse($deferred.Groups[1].Value,[Globalization.CultureInfo]::InvariantCulture) -lt 1) 'Source pre-update deferred death boundary missing.'
+                foreach($event in @('pulse','hold')){
+                    $span=[regex]::Match($text,('SZ260_FIXED_SPAN role=host epoch='+$epoch+' kind='+$kind+' id='+$id+' token='+$token+' event='+$event+' fromTick=(?<begin>\d+) toTick=(?<end>\d+) fromHP=(?<before>'+$float+') toHP=(?<after>'+$float+') callbacks=(?<callbacks>\d+) peaDamage=0'))
+                    $counter=if($event -eq 'pulse'){3}else{4}
+                    Assert-SourceNpc ([int]$outcome.Groups[$counter].Value -eq $(if($span.Success){1}else{0})) 'Fixed-span outcome/log evidence differs.'
+                    if($span.Success){
+                        $begin=[int]$span.Groups['begin'].Value;$end=[int]$span.Groups['end'].Value
+                        $before=[double]::Parse($span.Groups['before'].Value,[Globalization.CultureInfo]::InvariantCulture);$after=[double]::Parse($span.Groups['after'].Value,[Globalization.CultureInfo]::InvariantCulture)
+                        $callbacks=[int]([Math]::Floor($end/2.0)-[Math]::Floor($begin/2.0))
+                        Assert-SourceNpc ($end -gt $begin -and $after -ge 1 -and $before -eq [Math]::Truncate($before) -and $after -eq [Math]::Truncate($after) -and [int]$span.Groups['callbacks'].Value -eq $callbacks -and $before-$after -eq $callbacks -and $(if($event -eq 'pulse'){$callbacks -gt 0}else{$callbacks -eq 0})) 'Actual host span fails integer50Hz drain/no-PEA proof.'
+                        $npcRateProofs+=,[ordered]@{kind=$kind;id=$id;token=$token;event=$event;from_tick=$begin;to_tick=$end;from_hp=$before;to_hp=$after;fixed_callbacks=$callbacks;pea_damage=0}
+                    }
+                }
+                $fixed=[regex]::Match($text,('SZ260_FIXED_DEATH role=host epoch='+$epoch+' kind='+$kind+' id='+$id+' token='+$token+' fromTick=(?<begin>\d+) toTick=(?<end>\d+) fromHP=(?<before>'+$float+') toHP=0 callbacks=(?<callbacks>\d+) sourceDeathTick=(?<death>\d+) sameCallback=1'))
+                Assert-SourceNpc ([int]$outcome.Groups[5].Value -eq $(if($fixed.Success){1}else{0})) 'Fixed-death outcome/log evidence differs.'
+                if($fixed.Success){
+                    $begin=[int]$fixed.Groups['begin'].Value;$end=[int]$fixed.Groups['end'].Value;$deathTick=[int]$fixed.Groups['death'].Value
+                    $before=[double]::Parse($fixed.Groups['before'].Value,[Globalization.CultureInfo]::InvariantCulture);$callbacks=[int]([Math]::Floor($end/2.0)-[Math]::Floor($begin/2.0))
+                    Assert-SourceNpc ($end -gt $begin -and $end%2 -eq 0 -and $callbacks -gt 0 -and [int]$fixed.Groups['callbacks'].Value -eq $callbacks -and $before -eq $callbacks -and $deathTick -eq $end-1 -and $text -match ('Fusion source Zombie death id='+$id+' kind='+$kind+' health=0 tick='+$deathTick+'\b') -and $clientText -match ('SZ260_DYING role=client kind='+$kind+' id='+$id+' token='+$token+' health=0 body=\d+ rate='+$float)) 'Natural same-fixed-callback death lacks exact source/client terminal evidence.'
+                    $npcFixedProofs+=,[ordered]@{kind=$kind;id=$id;token=$token;from_tick=$begin;to_tick=$end;from_hp=$before;to_hp=0;fixed_callbacks=$callbacks;source_death_tick=$deathTick}
+                }
                 $factory=[regex]::Match($text,('Fusion source Zombie spawn id='+$id+' token='+$token+' kind='+$kind+' preset=2 speed=(?<generated>'+$float+') body=270 max=270 helm='+$helm+' walk2=[01] tick=\d+'))
                 Assert-SourceNpc $factory.Success 'Actual source factory RNG sample missing.'
                 if($npcInitialWalk2){
@@ -144,9 +189,10 @@ try{
             if($kind -eq 2){Assert-SourceNpc ($text -match ('SZ260_ARMOR role='+$role+' kind=2 id='+$id+' helm=\d+ body=\d+ sourceHP='+$float) -and $text -match ('SZ260_HAT_GONE role='+$role+' kind=2 id='+$id+' token='+$token+' alias=\d+ body=\d+ sourceHP='+$float)) 'Cone armor damage/removal did not preserve sourcekind/token.'}
             $outcomes+=,$outcome
         }
-        Assert-SourceNpc ($text -match ('SZ260_COMPLETE role='+$role+' epoch='+$epoch+' sourceKinds=0,2 purchases=5 cost=550 sun=50 money=3000 profileUnchanged=1 sourcePreset=2 pause=1 resumedBoth=1 postSetupActorWrites=0 initialXWrites=2 MC=NotExecuted shrink=NotExecuted secondWorld=0')) 'Strict source0/2 completion missing.'
+        Assert-SourceNpc ($text -match ('SZ260_COMPLETE role='+$role+' epoch='+$epoch+' sourceKinds=0,2 purchases=5 cost=550 sun=50 money=3000 profileUnchanged=1 sourcePreset=2 pause=1 resumedBoth=1 postSetupActorWrites=0 initialXWrites=2 MC=NotExecuted shrink=NotExecuted secondWorld=0 headlessSource=4\.1 fixedClockHz=50 externalFixedProofRequired=1')) 'Strict source0/2 completion missing.'
         $paidPeers+=,@($paid);$bornPeers+=,@($births);$outcomePeers+=,@($outcomes)
     }
+    $npcPauseWireProof=Get-SourceNpcPauseWireProof $hostText $clientText $paidPeers[0][0].Groups[1].Value
     Assert-SourceNpc ($poolPeers[0] -eq $poolPeers[1]) 'Peer eligible pool differs.'
     for($i=0;$i -lt 5;++$i){foreach($group in 1..14){Assert-SourceNpc ($paidPeers[0][$i].Groups[$group].Value -eq $paidPeers[1][$i].Groups[$group].Value) 'Actual paid identity/owner/price/HP differs between peers.'}}
     foreach($kind in @(0,2)){
@@ -164,24 +210,37 @@ try{
     $hostStart=$hostText.IndexOf('SMOKE_SZ260_BIRTH role=host');$clientStart=$clientText.IndexOf('SMOKE_SZ260_BIRTH role=client');Assert-SourceNpc ($hostStart -ge 0 -and $clientStart -ge 0) 'Actual source birth boundary missing.'
     $postTx=@(Get-SnapshotHashes -Text $hostText.Substring($hostStart) -Marker SMOKE_SNAPSHOT_TX);$postAp=@(Get-SnapshotHashes -Text $clientText.Substring($clientStart) -Marker SMOKE_SNAPSHOT_APPLIED)
     $npcPost=@($postAp|Where-Object {$postTx -contains $_}|Select-Object -Unique);Assert-SourceNpc ($npcPost.Count -ge 8) 'Source NPC lifecycle lacks common applied snapshots.'
-    $npcFrames=@((Assert-SourceNpcFrames $npcHost host $npcHostWidth),(Assert-SourceNpcFrames $npcClient client $npcClientWidth));Assert-SourceNpc ((Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash -eq $npcExeSha) 'Executable changed during owned run.';$npcFullTail=$true;$npcPassed=$true
-}catch{$npcError=$_.Exception.Message;if($_.ScriptStackTrace){$npcError+=' | '+$_.ScriptStackTrace};Write-SmokeStatus ('FAIL SourceZombie: '+$npcError)}
+    $npcFrames=@((Assert-SourceNpcFrames $npcHost host $npcHostWidth),(Assert-SourceNpcFrames $npcClient client $npcClientWidth));Assert-SourceNpc ((Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash -eq $npcExeSha) 'Executable changed during owned run.';$npcFullTail=$true
+    foreach($proof in $npcFixedProofs){
+        $hAt=$hostText.IndexOf(('SMOKE_SZ260_FIXED_DEATH role=host epoch='+$paidPeers[0][0].Groups[1].Value+' kind='+$proof.kind+' id='+$proof.id+' token='+$proof.token+' '))
+        $cAt=$clientText.IndexOf(('SMOKE_SZ260_DYING role=client kind='+$proof.kind+' id='+$proof.id+' token='+$proof.token+' '))
+        Assert-SourceNpc ($hAt -ge 0 -and $cAt -ge 0) 'Fixed-death peer observation boundaries missing.'
+        $tailTx=@(Get-SnapshotHashes -Text $hostText.Substring($hAt) -Marker SMOKE_SNAPSHOT_TX);$tailApplied=@(Get-SnapshotHashes -Text $clientText.Substring($cAt) -Marker SMOKE_SNAPSHOT_APPLIED)
+        $sharedTail=@($tailApplied|Where-Object {$tailTx -contains $_}|Select-Object -Unique)
+        Assert-SourceNpc ($sharedTail.Count -ge 1) 'Fixed-death terminal data lacks a later common TX/APPLIED snapshot.'
+        $proof['common_terminal_snapshot_hashes']=$sharedTail
+    }
+    if($npcRateProofs.Count -eq 4){$npcRateStatus='Passed'}
+    if($npcFixedProofs.Count -ge 1){$npcFixedDeathStatus='Passed'}
+    if($npcRateStatus -ne 'Passed' -or $npcFixedDeathStatus -ne 'Passed'){throw 'NotExecuted: natural lifecycle completed, but the required host50Hz pulse/hold or same-fixed-callback death boundary was not observed; no actor state was forced.'}
+    $npcPassed=$true
+}catch{$npcError=$_.Exception.Message;$npcProofMissing=$npcError.StartsWith('NotExecuted:');if($_.ScriptStackTrace){$npcError+=' | '+$_.ScriptStackTrace};Write-SmokeStatus ($(if($npcProofMissing){'NOT EXECUTED SourceZombie: '}else{'FAIL SourceZombie: '})+$npcError)}
 finally{
     if(-not $npcReadOnly){
     foreach($name in $npcEnvironment.Keys){[Environment]::SetEnvironmentVariable($name,$npcEnvironment[$name],'Process')}
     if(-not $npcClientStopped){$npcClientStopped=Stop-OwnedProcess -Process $npcClientProcess -Role client};if(-not $npcHostStopped){$npcHostStopped=Stop-OwnedProcess -Process $npcHostProcess -Role host}
-    if(-not $npcClientStopped -or -not $npcHostStopped){$npcPassed=$false;$npcError+=' Owned cleanup failed.'};Ensure-Directory $npcRoot
-    $summary=[ordered]@{status=$(if($npcPassed){'pass'}else{'fail'});error=$npcError;fixture='FusionNativeSourceZombie0And2';run_id=$npcRunId;started_utc=$npcStarted.ToString('o');finished_utc=[DateTime]::UtcNow.ToString('o');executable=$GameExe;executable_sha256=$npcExeSha;protocol=49;native_schema=14;requested_host_width=$npcHostWidth;requested_client_width=$npcClientWidth;common_snapshot_hashes=$npcCommon;postbirth_hashes=$npcPost;frames=$npcFrames;owned_cleanup=[bool]($npcClientStopped -and $npcHostStopped);full_tail_validated_after_cleanup=$npcFullTail;artifacts_root=$npcRoot;paid_transactions=5;initial_sun=600;paid_sun=50;source_money=3000;initial_sun_writes=1;initial_actor_x_writes=2;initial_origin_writes=$(if($npcInitialWalk2){2}else{0});controlled_initial_walk2=$npcInitialWalk2;natural_origin_rng_coverage=(-not $npcInitialWalk2);postsetup_actor_writes=0;
-        limits='Source0/2 default preset2 on native Day5 only. Real paid native PEAs/Wallnuts, explicit typed factory, natural root-curve adapter movement, source animation target/bite callbacks, normal PEA20 armor/body damage, source float headless bleed/deferred death, native positive-rate terminal/retirement, exact FNS14 source identity and native quarter-pixel position projection, actual pause/resume ACKs. Root must inspect source body/cone-crack/headless/death frames. ControlledInitialWalk2 explicitly replaces both origins with1.5 before the first Update, preserving/logging the original factory RNG draws; it is not natural origin RNG coverage. MC/shrink/status/difficulty4/5/source loot table/remaining92 source NPCs Not executed; no claim about unresolved Unity builtin root-motion normalization. Full native lifecycle trace is checked only after both owned processes exit.'}
+    if(-not $npcClientStopped -or -not $npcHostStopped){$npcPassed=$false;$npcProofMissing=$false;$npcError+=' Owned cleanup failed.'};Ensure-Directory $npcRoot
+    $summary=[ordered]@{status=$(if($npcPassed){'pass'}elseif($npcProofMissing){'not_executed'}else{'fail'});error=$npcError;fixture='FusionNativeSourceZombie0And2F41Headless';run_id=$npcRunId;started_utc=$npcStarted.ToString('o');finished_utc=[DateTime]::UtcNow.ToString('o');executable=$GameExe;executable_sha256=$npcExeSha;protocol=$npcExpectedProtocol;native_schema=$npcExpectedSchema;requested_host_width=$npcHostWidth;requested_client_width=$npcClientWidth;common_snapshot_hashes=$npcCommon;postbirth_hashes=$npcPost;frames=$npcFrames;owned_cleanup=[bool]($npcClientStopped -and $npcHostStopped);full_tail_validated_after_cleanup=$npcFullTail;artifacts_root=$npcRoot;paid_transactions=5;initial_sun=600;paid_sun=50;source_money=3000;initial_sun_writes=1;initial_actor_x_writes=2;initial_origin_writes=$(if($npcInitialWalk2){2}else{0});controlled_initial_walk2=$npcInitialWalk2;natural_origin_rng_coverage=(-not $npcInitialWalk2);postsetup_actor_writes=0;headless_fixed_rate=$npcRateStatus;headless_same_callback_death=$npcFixedDeathStatus;paused_wire_proof=$npcPauseWireProof;headless_rate_proofs=$npcRateProofs;headless_fixed_death_proofs=$npcFixedProofs;
+        limits='Source0/2 default preset2 on native Day5 only. Real paid native PEAs/Wallnuts, explicit typed factory, natural root-curve adapter movement, source animation target/bite callbacks, normal PEA20 armor/body damage, source4.1 integer headless HP with50Hz host pulse/hold proof and at least one natural same-fixed-callback death; other terminal causes are not claimed as fixed death, native positive-rate terminal/retirement, host capture/decode paired with actual paused TX/RX/APPLIED bytes/hash and client live ghost source identity (no client local re-encode), native quarter-pixel position projection, actual pause/resume ACKs. Root must inspect source body/cone-crack/headless/death frames. ControlledInitialWalk2 explicitly replaces both origins with1.5 before the first Update, preserving/logging the original factory RNG draws; it is not natural origin RNG coverage. MC/shrink/status/difficulty4/5/source loot table/remaining source NPCs Not executed; no claim about unresolved Unity builtin root-motion normalization. Full native lifecycle trace is checked only after both owned processes exit.'}
     Write-Utf8NoBom -Path (Join-Path $npcRoot 'summary.json') -Text (($summary|ConvertTo-Json -Depth 9)+[Environment]::NewLine)
     }else{
-        if((Get-FileHash -LiteralPath $npcPriorPath -Algorithm SHA256).Hash -ne $npcPriorHash){$npcPassed=$false;$npcError+=' Original summary changed during read-only validation.'}
+        if((Get-FileHash -LiteralPath $npcPriorPath -Algorithm SHA256).Hash -ne $npcPriorHash){$npcPassed=$false;$npcProofMissing=$false;$npcError+=' Original summary changed during read-only validation.'}
     }
 }
 if($npcReadOnly){
     $proofFiles=@($npcPriorPath,(Join-Path $npcRoot 'pids.json'),(Join-Path $npcHost 'result.json'),(Join-Path $npcClient 'result.json'))
     $proofFiles+=@(Get-ChildItem -LiteralPath $npcHostLog,$npcClientLog -File|ForEach-Object {$_.FullName})
     $proof=@($proofFiles|ForEach-Object {[ordered]@{path=$_;sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash}})
-    [ordered]@{status=$(if($npcPassed){'pass'}else{'fail'});error=$npcError;validation='ReadOnlyExistingFullChecker';run_id=$npcRunId;executable=$GameExe;executable_sha256=$npcExeSha;original_summary_sha256=$npcPriorHash;original_summary_preserved=((Get-FileHash -LiteralPath $npcPriorPath -Algorithm SHA256).Hash -eq $npcPriorHash);owned_cleanup_verified=[bool]($npcHostStopped -and $npcClientStopped);full_tail_validated_after_cleanup=$npcFullTail;protocol=49;native_schema=14;controlled_initial_walk2=$npcInitialWalk2;initial_origin_writes=$(if($npcInitialWalk2){2}else{0});natural_origin_rng_coverage=(-not $npcInitialWalk2);common_snapshot_count=$npcCommon.Count;postbirth_snapshot_count=$npcPost.Count;frames=$npcFrames;proof_files=$proof;new_game_processes=0}|ConvertTo-Json -Depth 8|Write-Output
+    [ordered]@{status=$(if($npcPassed){'pass'}elseif($npcProofMissing){'not_executed'}else{'fail'});error=$npcError;validation='ReadOnlyExistingFullChecker';run_id=$npcRunId;executable=$GameExe;executable_sha256=$npcExeSha;original_summary_sha256=$npcPriorHash;original_summary_preserved=((Get-FileHash -LiteralPath $npcPriorPath -Algorithm SHA256).Hash -eq $npcPriorHash);owned_cleanup_verified=[bool]($npcHostStopped -and $npcClientStopped);full_tail_validated_after_cleanup=$npcFullTail;protocol=$npcExpectedProtocol;native_schema=$npcExpectedSchema;controlled_initial_walk2=$npcInitialWalk2;initial_origin_writes=$(if($npcInitialWalk2){2}else{0});natural_origin_rng_coverage=(-not $npcInitialWalk2);headless_fixed_rate=$npcRateStatus;headless_same_callback_death=$npcFixedDeathStatus;paused_wire_proof=$npcPauseWireProof;headless_rate_proofs=$npcRateProofs;headless_fixed_death_proofs=$npcFixedProofs;common_snapshot_count=$npcCommon.Count;postbirth_snapshot_count=$npcPost.Count;frames=$npcFrames;proof_files=$proof;new_game_processes=0}|ConvertTo-Json -Depth 8|Write-Output
 }
-if($npcPassed){exit 0}else{exit 1}
+if($npcPassed){exit 0}elseif($npcProofMissing){exit 2}else{exit 1}
