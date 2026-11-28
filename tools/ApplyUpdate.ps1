@@ -153,18 +153,55 @@ function Rollback {
     $script:journal.status = 'RolledBack'
     SaveJournal
 }
+# Return a pinned handle only for the still-live original game. Get-Process
+# can return a wrapper while the OS process is exiting; never chain StartTime.
+function GetOriginalGameProcess {
+    $gameProcessId = [int]$data.waitPid
+    if ($gameProcessId -le 0) { return $null }
+    try { $process = Get-Process -Id $gameProcessId -ErrorAction Stop }
+    catch {
+        if ($_.CategoryInfo.Category -eq [Management.Automation.ErrorCategory]::ObjectNotFound) { return $null }
+        throw ('Cannot look up original game PID ' + $gameProcessId + ': ' + $_.Exception.Message)
+    }
+    if ($null -eq $process) { return $null }
+    try {
+        # Pin the process object before reading identity, so a recycled PID
+        # cannot redirect the later WaitForExit to an unrelated process.
+        $handle = $process.Handle
+        if ($null -eq $handle -or $handle -eq [IntPtr]::Zero) { throw 'Process handle is unavailable.' }
+        if ($process.HasExited) { $process.Dispose(); return $null }
+        $started = $process.StartTime
+        if ($null -eq $started) { throw 'Process start time is unavailable.' }
+        $start100ns = [int64]$started.ToUniversalTime().ToFileTimeUtc()
+        if ($start100ns -ne [int64]$data.waitStart100ns -or $process.HasExited) {
+            $process.Dispose(); return $null
+        }
+        return $process
+    }
+    catch {
+        $reason = $_.Exception.Message
+        $gone = $false
+        try { $gone = $process.HasExited }
+        catch { $reason += '; exit state unavailable: ' + $_.Exception.Message }
+        $process.Dispose()
+        if ($gone) { return $null }
+        throw ('Cannot verify original game identity for PID ' + $gameProcessId + ': ' + $reason)
+    }
+}
 function WaitForGame {
-    if ([int]$data.waitPid -le 0) { return }
-    $process = Get-Process -Id ([int]$data.waitPid) -ErrorAction SilentlyContinue
-    if ($process -and [int64]$process.StartTime.ToUniversalTime().ToFileTimeUtc() -eq [int64]$data.waitStart100ns) {
+    $process = GetOriginalGameProcess
+    if ($null -eq $process) { return }
+    try {
         if (!$process.WaitForExit(120000)) { throw 'The game did not exit; update cancelled.' }
     }
+    finally { $process.Dispose() }
 }
 function RestartGame {
     if (!$data.restart) { return }
-    if ([int]$data.waitPid -gt 0) {
-        $previous = Get-Process -Id ([int]$data.waitPid) -ErrorAction SilentlyContinue
-        if ($previous -and [int64]$previous.StartTime.ToUniversalTime().ToFileTimeUtc() -eq [int64]$data.waitStart100ns) { return }
+    $previous = GetOriginalGameProcess
+    if ($null -ne $previous) {
+        try { if (!$previous.HasExited) { return } }
+        finally { $previous.Dispose() }
     }
     $exe = Child $installRoot 'PlantsVsZombies.exe'
     if ([IO.File]::Exists($exe)) { Start-Process -FilePath $exe -WorkingDirectory $installRoot | Out-Null }

@@ -1187,7 +1187,12 @@ void LawnApp::Shutdown()
 		return;
 	}
 	if (CoopSmokeActive() && !mCoopSmokeResultWritten)
-		CoopSmokeWriteResult(false, "process closed before smoke completion");
+	{
+		if (LawnNet::NetSmokePresentation377RestartPending(this))
+			LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_EXPECTED_RESTART finalResult=Pending actualServiceApplying=1");
+		else
+			CoopSmokeWriteResult(false, "process closed before smoke completion");
+	}
 
 	const bool aHadBoard = mBoard != nullptr;
 	const bool aHadNetProfileOverride = mNetBlockProfileSave || mNetLocalProfileBackup != nullptr;

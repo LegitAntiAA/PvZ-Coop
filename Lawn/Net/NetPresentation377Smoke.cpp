@@ -15,6 +15,12 @@
 #include "../Fusion/FusionCatalog.h"
 #include "../Fusion/FusionPortraitCache.h"
 #include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <cctype>
+#include <stdexcept>
+#include <wincrypt.h>
+#include "../../third_party/nlohmann/json.hpp"
 #include "../../SexyAppFramework/WidgetManager.h"
 #include <cstdlib>
 #include <cstring>
@@ -245,6 +251,222 @@ Sexy::ButtonWidget* UpdateUiButton377(UpdateDialog* dialog,int id)
         if(auto* button=dynamic_cast<Sexy::ButtonWidget*>(widget);button&&button->mId==id)return button;
     return nullptr;
 }
+bool UpdateCycleEnabled377()
+{const char* flag=std::getenv("PVZ_COOP_SMOKE_UPDATE_CYCLE377");return flag&&std::strcmp(flag,"1")==0;}
+uint64_t UpdateCycleStart377()
+{
+    static const uint64_t value=[](){FILETIME created{},exit{},kernel{},user{};
+        if(!GetProcessTimes(GetCurrentProcess(),&created,&exit,&kernel,&user))return uint64_t(0);
+        return (uint64_t(created.dwHighDateTime)<<32)|created.dwLowDateTime;}();return value;
+}
+std::string UpdateCycleTag377(const char* tag)
+{return "cy_"+std::to_string(GetCurrentProcessId())+"_"+std::to_string(UpdateCycleStart377())+"_"+tag;}
+bool UpdateUiCapture377(LawnApp* app,const char* tag)
+{return UpdateCycleEnabled377()?Capture(app,UpdateCycleTag377(tag).c_str()):Capture(app,tag);}
+
+struct UpdateCycleState377
+{
+    using Json=nlohmann::json;
+    bool initialized=false,verified=false,restoreCheck=false,resumedReady=false;int mode=0;uint32_t requestedAt=0,restoreAt=0;
+    std::filesystem::path root,dir;Json initial,readyRecord;
+    // mode0 downloads through the original Ready-only flow; mode1 awaits EN,
+    // mode2 awaits RU; mode3 is the original process waiting for its own exit.
+    std::filesystem::path Checked(const std::filesystem::path& value) const
+    {
+        const auto absolute=std::filesystem::absolute(value).lexically_normal();
+        const auto relative=absolute.lexically_relative(root);
+        if(relative.empty()||relative.is_absolute()||*relative.begin()==L"..")throw std::runtime_error("cycle path is outside its owned runtime");
+        auto cursor=root;
+        for(const auto& component:relative)
+        {
+            cursor/=component;const DWORD attributes=GetFileAttributesW(cursor.c_str());
+            if(attributes!=INVALID_FILE_ATTRIBUTES&&(attributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("cycle target is linked");
+        }
+        return absolute;
+    }
+    Json Read(const std::filesystem::path& path) const
+    {
+        const auto file=Checked(path);
+        if(!std::filesystem::is_regular_file(file)||std::filesystem::file_size(file)>65536)throw std::runtime_error("cycle evidence is missing/oversized");
+        std::ifstream input(file);return Json::parse(input);
+    }
+    void Record(const char* name,Json record) const
+    {
+        record["schema"]=1;record["pid"]=GetCurrentProcessId();record["processStart100ns"]=UpdateCycleStart377();
+        const auto bytes=record.dump(2);const auto file=Checked(dir/name);
+        HANDLE handle=CreateFileW(file.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL|FILE_FLAG_WRITE_THROUGH,nullptr);
+        if(handle==INVALID_HANDLE_VALUE)throw std::runtime_error("cycle evidence already exists or cannot be created");
+        DWORD written=0;const bool okay=WriteFile(handle,bytes.data(),DWORD(bytes.size()),&written,nullptr)&&written==bytes.size()&&FlushFileBuffers(handle);
+        CloseHandle(handle);if(!okay)throw std::runtime_error("cycle evidence did not become durable");
+    }
+    std::string Hash(const std::filesystem::path& path) const
+    {
+        const auto file=Checked(path);HCRYPTPROV provider=0;HCRYPTHASH hash=0;
+        struct Release {HCRYPTPROV& p;HCRYPTHASH& h;~Release(){if(h)CryptDestroyHash(h);if(p)CryptReleaseContext(p,0);}} release{provider,hash};
+        if(!CryptAcquireContextW(&provider,nullptr,nullptr,PROV_RSA_AES,CRYPT_VERIFYCONTEXT)||!CryptCreateHash(provider,CALG_SHA_256,0,0,&hash))throw std::runtime_error("cycle SHA256 unavailable");
+        std::ifstream input(file,std::ios::binary);if(!input)throw std::runtime_error("cycle file cannot be hashed");
+        char block[65536];while(input){input.read(block,sizeof(block));const auto n=input.gcount();if(n&&!CryptHashData(hash,reinterpret_cast<BYTE*>(block),DWORD(n),0))throw std::runtime_error("cycle SHA256 read failed");}
+        if(!input.eof())throw std::runtime_error("cycle file read was incomplete");
+        BYTE digest[32];DWORD size=sizeof(digest);if(!CryptGetHashParam(hash,HP_HASHVAL,digest,&size,0)||size!=32)throw std::runtime_error("cycle SHA256 result missing");
+        const char* hex="0123456789abcdef";std::string result;for(BYTE b:digest){result.push_back(hex[b>>4]);result.push_back(hex[b&15]);}return result;
+    }
+    void Match(const std::filesystem::path& path,uint64_t size,const std::string& sha) const
+    {const auto file=Checked(path);if(!std::filesystem::is_regular_file(file)||std::filesystem::file_size(file)!=size||Hash(file)!=sha)throw std::runtime_error("cycle installed file size/SHA256 differs");}
+    void DifferentProcess(const Json& intent) const
+    {if(intent.value("pid",DWORD(0))==GetCurrentProcessId()&&intent.value("processStart100ns",uint64_t(0))==UpdateCycleStart377())throw std::runtime_error("cycle restart did not create a new process");}
+    void Helper(const std::filesystem::path& path) const
+    {
+        const auto file=Checked(path);if(!std::filesystem::is_regular_file(file)||std::filesystem::file_size(file)>1048576)throw std::runtime_error("private cycle helper is missing/oversized");
+        std::ifstream input(file);const std::string code((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
+        if(code.find("PVZ_UI_MANIFEST377")==std::string::npos||code.find("-coop-smoke-manifest=")==std::string::npos)throw std::runtime_error("private helper lacks the original-manifest restart shim");
+    }
+    void ReadyHelper() const
+    {
+        const auto state=Read(root/".updates/state.json");const auto id=state.at("readyJob").get<std::string>();
+        if(id.size()!=32||!std::all_of(id.begin(),id.end(),[](char x){return (x>='0'&&x<='9')||(x>='a'&&x<='f');}))throw std::runtime_error("cycle Ready job identity differs");
+        Helper(root/".updates/jobs"/id/"ApplyUpdate.ps1");
+    }
+    void Initialize(LawnApp* app)
+    {
+        if(!UpdateUiPrivate377(app)||!app->mCoopSmokeManifest.IsHost()||app->mCoopSmokeManifest.mScenario!=LawnNet::NETSMOKE_SCENARIO_ADVENTURE_1||app->mCoopSmokeManifest.mCloseOnResult||!UpdateCycleStart377())throw std::runtime_error("cycle requires the isolated solo Adventure1 runtime and close_on_result=0");
+        std::wstring exe(32768,L'\0');const DWORD n=GetModuleFileNameW(nullptr,exe.data(),DWORD(exe.size()));if(!n||n>=exe.size())throw std::runtime_error("cycle executable path unavailable");exe.resize(n);
+        root=std::filesystem::weakly_canonical(std::filesystem::path(exe).parent_path());
+        const auto* manifest=std::getenv("PVZ_UI_MANIFEST377");
+        if(!manifest||std::filesystem::weakly_canonical(std::filesystem::u8path(manifest))!=std::filesystem::weakly_canonical(std::filesystem::u8path(app->mCoopSmokeManifest.mManifestPath)))throw std::runtime_error("private helper restart manifest differs");
+        Checked(app->mCoopSmokeManifest.mManifestPath);Checked(app->mCoopSmokeManifest.mAppDataDir);
+        Helper(root/"tools/ApplyUpdate.ps1");
+        if(std::filesystem::exists(Checked(app->mCoopSmokeManifest.mResultPath)))throw std::runtime_error("cycle needs a fresh result path; completed results are never replaced");
+        dir=Checked(std::filesystem::u8path(app->mCoopSmokeManifest.mAppDataDir)/"update-cycle377");std::filesystem::create_directory(dir);Checked(dir);
+        if(std::filesystem::exists(dir/"40-ru-restored.json"))throw std::runtime_error("cycle was already completed; preserve this evidence and use a fresh manifest");
+        if(std::filesystem::exists(dir/"10-en-install-intent.json"))
+        {
+            initial=Read(dir/"10-en-install-intent.json");
+            if(initial.value("manifestSha256",std::string())!=Hash(app->mCoopSmokeManifest.mManifestPath)||initial.value("exeSha256",std::string())!=Hash(root/"PlantsVsZombies.exe"))throw std::runtime_error("cycle manifest/executable changed between phases");
+            if(std::filesystem::exists(dir/"30-ru-install-intent.json"))
+            {
+                if(Read(dir/"20-en-activated.json").value("locale",std::string())!="en")throw std::runtime_error("cycle RU intent has no durable English activation evidence");
+                DifferentProcess(Read(dir/"30-ru-install-intent.json"));mode=2;
+            }
+            else {DifferentProcess(initial);mode=1;}
+        }
+        else if(std::filesystem::exists(Checked(root/".updates/state.json")))
+        {
+            // Normal startup performs StartCheck; smoke suppresses that notice.
+            // Exercise the same real worker Restore path, never edit Ready state.
+            auto* service=app->GetUpdateService();
+            if(!service||!service->StartCheck())throw std::runtime_error("cycle could not request genuine persisted Ready recovery");
+            restoreCheck=true;restoreAt=GetTickCount();
+            LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_RESTORE_REQUEST actualStartCheck=1 smokeAutomaticNoticeSuppressed=1 manualStateWrites=0 cachedJobExpected=1");
+        }
+        initialized=true;
+    }
+} cycle377;
+
+bool UpdateCyclePrimary377(LawnApp* app,Sexy::ButtonWidget* primary,const char* marker,UpdateCycleState377::Json record)
+{
+    const auto rect=Absolute(primary);const auto now=GetTickCount();
+    if(primary->mDisabled||!primary->mVisible||!primary->mMouseVisible)return false;
+    if(!s.hoverAt||!(s.hover==rect)){Click(app,rect,primary);return false;}
+    if(now-s.hoverAt<100||(s.lastInput&&now-s.lastInput<150)||!primary->mIsOver||app->mWidgetManager->mOverWidget!=primary)return false;
+    // This durable record is an INSTALL INTENT, never a completion claim.
+    // It is committed before queuing actual SDL down/up to the real button.
+    cycle377.Record(marker,std::move(record));
+    if(!Click(app,rect,primary))throw std::runtime_error("cycle primary SDL input was not queued");
+    cycle377.mode=3;cycle377.requestedAt=now;
+    LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_INSTALL_INTENT marker=%s pid=%u nativeSDL=1 partialOnly=1",marker,GetCurrentProcessId());return true;
+}
+bool UpdateCycleEnglishReady377(LawnApp* app,const LawnUpdate::Snapshot& snapshot,Sexy::ButtonWidget* primary)
+{
+    auto& c=cycle377;
+    if(c.readyRecord.is_null())
+    {
+    c.ReadyHelper();UpdateCycleState377::Json record;
+    record["phase"]="English install intent; not activation";record["manifestSha256"]=c.Hash(app->mCoopSmokeManifest.mManifestPath);
+    record["exeSha256"]=c.Hash(c.root/"PlantsVsZombies.exe");record["russianSha256"]=c.Hash(c.root/"main.pak");
+    record["russianSize"]=std::filesystem::file_size(c.root/"main.pak");
+    auto preparation=c.Read(c.root/"preparation.json");auto original=preparation.at("originalRussianSha256").get<std::string>();
+    std::transform(original.begin(),original.end(),original.begin(),[](unsigned char x){return char(std::tolower(x));});
+    if(original!=record.at("russianSha256").get<std::string>())throw std::runtime_error("cycle main.pak differs from the prepared original Russian identity");
+    if(snapshot.plan.files.size()!=4)throw std::runtime_error("cycle English plan must contain the real four install targets");
+    record["englishFiles"]=UpdateCycleState377::Json::array();
+    for(const auto& file:snapshot.plan.files)record["englishFiles"].push_back({{"path",file.path},{"size",file.size},{"sha256",file.sha256}});
+    record["downloadCache"]="Verified staged/cache reuse allowed; actual network bytes not independently observed";
+    record["resumedReady"]=c.resumedReady;c.readyRecord=std::move(record);
+    }
+    return UpdateCyclePrimary377(app,primary,"10-en-install-intent.json",c.readyRecord);
+}
+bool UpdateCycleResume377(LawnApp* app)
+{
+    using LawnUpdate::Phase;auto& c=cycle377;
+    if(app->mCoopSmokeResultWritten)return true;
+    if(!c.initialized)c.Initialize(app);
+    if(c.restoreCheck)
+    {
+        if(GetTickCount()-c.restoreAt>300000)throw std::runtime_error("cycle persisted Ready verification deadline");
+        const auto snapshot=app->GetUpdateService()->GetSnapshot();
+        if(snapshot.phase==Phase::Checking)return true;
+        if(snapshot.phase!=Phase::Ready||snapshot.kind!=LawnUpdate::ArtifactKind::Language||snapshot.locale!="en"||!snapshot.hasPlan)throw std::runtime_error("cycle existing private Ready job was not recovered as verified English");
+        c.restoreCheck=false;c.resumedReady=true;
+        LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_RESTORED_READY actualWorkerVerified=1 englishSelection=AlreadyReady networkTransfer=NotClaimed bytesCounter=%llu totalCounter=%llu",snapshot.receivedBytes,snapshot.totalBytes);
+    }
+    if(!c.mode)return false;
+    if(c.mode==3){if(GetTickCount()-c.requestedAt>30000)throw std::runtime_error("cycle install intent did not exit the original process");return true;}
+    if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);QueryPerformanceCounter(&s.previous);Next(app,0);}
+    if(GetTickCount()-s.since>300000)throw std::runtime_error("cycle native UI phase deadline");
+    if(app->mBoard||app->mSeedChooserScreen)throw std::runtime_error("cycle unexpectedly entered gameplay");
+    const std::string locale=c.mode==1?"en":"ru";
+    auto* service=app->GetUpdateService();if(!service)throw std::runtime_error("cycle real native update service is unavailable after restart");
+    if(!c.verified)
+    {
+        if(LawnModText::Locale()!=locale||!LawnModText::Error().empty()||app->GetModLocale()!=locale)throw std::runtime_error("cycle restarted locale/dictionary validation differs");
+        const auto ru=c.initial.at("russianSha256").get<std::string>();const auto size=c.initial.at("russianSize").get<uint64_t>();
+        c.Match(c.root/"languages/ru/main.pak",size,ru);
+        const auto backup=c.Read(c.root/"languages/ru/backup.json"),active=c.Read(c.root/"languages/active.json");
+        if(backup.value("schema",0)!=1||backup.value("size",uint64_t(0))!=size||backup.value("sha256",std::string())!=ru||active.value("schema",0)!=1||active.value("locale",std::string())!=locale||active.value("backupSha256",std::string())!=ru)throw std::runtime_error("cycle trusted RU backup/active metadata differs");
+        if(c.mode==1)
+        {
+            for(const auto& file:c.initial.at("englishFiles"))
+            {
+                const auto path=file.at("path").get<std::string>();
+                if(!LawnUpdate::SafeRelativePath(path)||(path!="main.pak"&&!path.starts_with("languages/en/")))throw std::runtime_error("cycle recorded an unexpected English target");
+                const auto sha=file.at("sha256").get<std::string>();c.Match(c.root/path,file.at("size").get<uint64_t>(),sha);
+                if(path=="main.pak"&&active.value("pakSha256",std::string())!=sha)throw std::runtime_error("cycle English active main.pak identity differs");
+            }
+        }
+        else {c.Match(c.root/"main.pak",size,ru);if(active.value("pakSha256",std::string())!=ru)throw std::runtime_error("cycle restored active RU main.pak identity differs");}
+        c.verified=true;LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_RELOAD locale=%s pid=%u hashVerified=1 trustedRUBackup=1 dictionaryValidated=1",locale.c_str(),GetCurrentProcessId());
+    }
+    if(s.stage==0)
+    {
+        if(!Menu(app)||!Capture(app,UpdateCycleTag377(c.mode==1?"english_menu":"russian_restored_menu").c_str()))return true;
+        if(c.mode==2)
+        {
+            c.Record("40-ru-restored.json",{{"phase","Complete after actual RU restart"},{"mainPakSha256",c.initial.at("russianSha256")},{"locale","ru"},{"englishActivated",true},{"russianRestored",true}});
+            LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_COMPLETE nativeSDL=1 helperRestarts=2 englishActivated=1 russianRestored=1 contentHashesVerified=1 trustedRUBackup=1 noBoard=1 resourceWritesByFixture=0 visualReview=Pending");
+            app->CoopSmokeWriteResult(true,nullptr);return true;
+        }
+        if(!std::filesystem::exists(c.dir/"20-en-activated.json"))c.Record("20-en-activated.json",{{"phase","English activation verified after actual restart"},{"locale","en"},{"mainAndEnglishFilesHashVerified",true}});
+        if(Button(app,static_cast<Sexy::Widget*>(app->mGameSelector->mLanguageButton)))Next(app,1);return true;
+    }
+    auto* dialog=dynamic_cast<UpdateDialog*>(app->GetDialog(DIALOG_MOD_UPDATE));if(!dialog)return true;
+    auto* russian=UpdateUiButton377(dialog,103);auto* english=UpdateUiButton377(dialog,104);auto* primary=UpdateUiButton377(dialog,100);
+    if(!russian||!english||!primary||!Centered(app,dialog))return true;
+    if(s.stage==1)
+    {
+        if(russian->mDisabled||!english->mDisabled)throw std::runtime_error("cycle actual English language choices differ");
+        if(!Capture(app,UpdateCycleTag377("english_choices").c_str()))return true;
+        if(Button(app,static_cast<Sexy::Widget*>(russian)))Next(app,2);return true;
+    }
+    const auto snapshot=service->GetSnapshot();
+    if(snapshot.phase==Phase::Failed||snapshot.phase==Phase::Cancelled)throw std::runtime_error("cycle genuine Russian restore worker failed/cancelled");
+    if(snapshot.phase!=Phase::Ready)return true;
+    bool identity=false;for(const auto& file:snapshot.plan.files)if(file.path=="main.pak")identity=file.sha256==c.initial.at("russianSha256").get<std::string>()&&file.size==c.initial.at("russianSize").get<uint64_t>();
+    if(snapshot.kind!=LawnUpdate::ArtifactKind::Language||snapshot.locale!="ru"||snapshot.totalBytes||!identity)throw std::runtime_error("cycle actual Ready RU plan does not restore the original offline backup");
+    if(primary->mDisabled||primary->mLabel!=LawnModText::Text("update.restart"))return true;
+    if(!Capture(app,UpdateCycleTag377("russian_ready").c_str()))return true;
+    c.ReadyHelper();UpdateCyclePrimary377(app,primary,"30-ru-install-intent.json",{{"phase","Russian install intent; not restoration"},{"russianSha256",c.initial.at("russianSha256")},{"localeStill","en"}});return true;
+}
+
 bool UpdateUi377(LawnApp* app)
 {
     using LawnUpdate::Phase;
@@ -264,7 +486,7 @@ bool UpdateUi377(LawnApp* app)
     if(s.stage==0)
     {
         if(!Menu(app))return true;
-        if(!Capture(app,"update_menu_ru"))return true;
+        if(!UpdateUiCapture377(app,"update_menu_ru"))return true;
         if(Button(app,static_cast<Sexy::Widget*>(app->mGameSelector->mLanguageButton)))Next(app,1);
         return true;
     }
@@ -279,9 +501,14 @@ bool UpdateUi377(LawnApp* app)
     const auto snapshot=service->GetSnapshot();
     if(s.stage==1)
     {
+        if(UpdateCycleEnabled377()&&cycle377.resumedReady)
+        {
+            if(!Require(app,russian->mDisabled&&english->mDisabled,"cycle recovered Ready must disable both active RU and already-ready EN choices"))return true;
+            if(UpdateUiCapture377(app,"update_choices_ru"))Next(app,2);return true;
+        }
         if(!Require(app,russian->mDisabled&&!english->mDisabled&&english->mVisible,
             "update-ui377 English selection unavailable or Russian active choice differs"))return true;
-        if(!Capture(app,"update_choices_ru"))return true;
+        if(!UpdateUiCapture377(app,"update_choices_ru"))return true;
         if(Button(app,static_cast<Sexy::Widget*>(english)))Next(app,2);
         return true;
     }
@@ -323,7 +550,7 @@ bool UpdateUi377(LawnApp* app)
     {
         if((snapshot.phase==Phase::Downloading||snapshot.phase==Phase::Preparing)&&snapshot.receivedBytes>0&&primary->mDisabled&&!cancel->mDisabled)
         {
-            if(Capture(app,"update_progress"))
+            if(UpdateUiCapture377(app,"update_progress"))
             {
                 const auto atFrame=service->GetSnapshot();
                 progressFrame=atFrame.phase==Phase::Downloading||atFrame.phase==Phase::Preparing;
@@ -338,10 +565,12 @@ bool UpdateUi377(LawnApp* app)
         return true;
     }
     if(snapshot.phase!=Phase::Ready)return true;
-    if(!Require(app,snapshot.receivedBytes==expected&&snapshot.totalBytes==expected,
+    const bool restoredReady=UpdateCycleEnabled377()&&cycle377.resumedReady&&snapshot.receivedBytes==0&&snapshot.totalBytes==0;
+    if(!Require(app,restoredReady||(snapshot.receivedBytes==expected&&snapshot.totalBytes==expected),
         "update-ui377 verified Ready byte totals differ from the real three-artifact plan"))return true;
     if(primary->mDisabled||primary->mLabel!=LawnModText::Text("update.restart"))return true;
-    if(!Capture(app,"update_ready_en"))return true;
+    if(!UpdateUiCapture377(app,"update_ready_en"))return true;
+    if(UpdateCycleEnabled377()){UpdateCycleEnglishReady377(app,snapshot,primary);return true;}
     LawnNet::NetTrace("SMOKE_UPDATE_UI377_COMPLETE nativeSDL=1 language=en downloads=3 installTargets=%zu bytes=%llu verifiedReady=1 downloadingObserved=%d preparingObserved=%d progressFrame=%d localeStill=ru noBoard=1 install=NotExecuted restart=NotExecuted activatedEnglish=NotExecuted russianRestore=NotExecuted liveBinWrites=0 visualReview=Pending",
         snapshot.plan.files.size(),expected,downloadSeen?1:0,prepareSeen?1:0,progressFrame?1:0);
     app->CoopSmokeWriteResult(true,nullptr);return true;
@@ -411,8 +640,19 @@ bool MenuPair377(LawnApp* app)
 
 namespace LawnNet
 {
+bool NetSmokePresentation377RestartPending(LawnApp* app)
+{
+    return app&&app->CoopSmokeActive()&&UpdateCycleEnabled377()&&cycle377.initialized&&
+        cycle377.mode==3&&UpdateUiPrivate377(app)&&app->GetUpdateService()&&
+        app->GetUpdateService()->GetSnapshot().phase==LawnUpdate::Phase::Applying;
+}
 bool NetSmokeUpdatePresentation377(LawnApp* app)
 {
+    if(app&&UpdateCycleEnabled377()&&app->CoopSmokeActive())
+    {
+        try {if(UpdateCycleResume377(app))return true;return UpdateUi377(app);}
+        catch(const std::exception& error){LawnNet::NetTrace("SMOKE_UPDATE_CYCLE377_ERROR message=%s",error.what());app->CoopSmokeFail(error.what());return true;}
+    }
     const char* updateFlag=std::getenv("PVZ_COOP_SMOKE_UPDATE_UI377");
     if(app&&updateFlag&&std::strcmp(updateFlag,"1")==0&&app->CoopSmokeActive())return UpdateUi377(app);
     const char* enabled=std::getenv("PVZ_COOP_SMOKE_PRESENTATION377");
