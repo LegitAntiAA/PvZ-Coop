@@ -1,0 +1,282 @@
+"""Export a separate, inactive Fusion 4.1 source catalog from pinned primary inputs.
+
+Python standard library only. --check recomputes and compares without writing.
+Catalog membership never means a native ability, chooser unlock, or port is implemented.
+"""
+import argparse
+import collections
+import hashlib
+import json
+import math
+from pathlib import Path, PurePosixPath
+import re
+
+REF=Path(__file__).resolve().parent/'reference'
+REPO=Path(__file__).resolve().parents[2]
+
+def require(condition,message):
+    if not condition:raise ValueError(message)
+
+def read_json(path):return json.loads(path.read_text(encoding='utf-8-sig'))
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+
+def relative_path(value):
+    require(isinstance(value,str) and value and '\\' not in value and ':' not in value,'Nonportable source path')
+    p=PurePosixPath(value)
+    require(not p.is_absolute() and all(x not in ('','.','..') for x in value.split('/')),'Escaping source path: '+value)
+    return p
+
+class Inputs:
+    def __init__(self,root):self.root=root.resolve();self.dirs={};self.hashes={}
+    def path(self,relative,directory=False):
+        current=self.root
+        for part in relative_path(relative).parts:
+            if current not in self.dirs:
+                values=collections.defaultdict(list)
+                for child in current.iterdir():values[child.name.casefold()].append(child)
+                self.dirs[current]=values
+            matches=self.dirs[current].get(part.casefold(),[])
+            require(len(matches)==1,'Missing or case-ambiguous source path: '+relative)
+            current=matches[0]
+            require(not current.is_symlink(),'Source symlink is not an exact export: '+relative)
+        require(current.is_dir() if directory else current.is_file(),'Wrong source input kind: '+relative)
+        require(current.resolve().is_relative_to(self.root),'Source input escapes root: '+relative)
+        return current
+    def proof(self,relative,expected=None):
+        path=self.path(relative);actual=digest(path)
+        require(expected is None or actual==expected,'Source SHA mismatch: '+relative)
+        actual_relative=path.relative_to(self.root).as_posix()
+        self.hashes[actual_relative]={'sha256':actual,'bytes':path.stat().st_size}
+        return path
+
+def dump_types(text):
+    """Keep namespace identity; do not merge global and NewTravel.PlantType."""
+    result={}
+    for m in re.finditer(r'^// Namespace: ([^\n]*)\n(.*?)(?=^// Namespace: |\Z)',text,re.M|re.S):
+        namespace=m[1].strip();body=m[2]
+        decl=re.search(r'^(?:(?:public|private|protected|internal|abstract|sealed|static|readonly|ref|unsafe)\s+)+(class|struct|enum|interface) (.+?) // TypeDefIndex: (\d+)\s*$',body,re.M)
+        if not decl:continue
+        name,_,bases=decl[2].partition(' : ');key=(namespace+'.' if namespace else '')+name
+        if key in result:
+            require(key not in ('PlantType','ZombieType','BulletType','Plant','Zombie','Entity'),'Duplicate primary gameplay type: '+key)
+            key+='#'+decl[3]
+        result[key]={'namespace':namespace,'name':name,'kind':decl[1],'bases':bases,
+                     'values':[{'name':n,'id':int(v)} for n,v in re.findall(r'^\s*public const \w+ (\w+) = (-?\d+);',body,re.M)] if decl[1]=='enum' else []}
+    return result
+
+def index(rows,field,label):
+    result={}
+    for row in rows:
+        key=row[field];require(key not in result,'Duplicate '+label+': '+str(key));result[key]=row
+    return result
+
+def validate_asset_set(inputs,folder,expected):
+    directory=inputs.path(folder,directory=True)
+    actual={p.relative_to(inputs.root).as_posix().casefold() for p in directory.rglob('*.asset')}
+    require(actual=={path.casefold() for path in expected},'Unpinned or missing data asset in '+folder)
+
+def scalar(text,name):
+    match=re.search(r'^\s+'+re.escape(name)+r':\s*(.*?)\s*$',text,re.M)
+    require(match is not None,'Missing serialized field '+name)
+    return match[1]
+
+def source_class(text):
+    ns=re.search(r'\bnamespace\s+([\w.]+)',text)
+    classes=re.findall(r'\bclass\s+([\w]+)\s*(?::|\{|\n)',text)
+    require(bool(classes),'Source MonoScript has no class declaration')
+    return ((ns[1]+'.') if ns else '')+classes[0]
+
+def derives(types,key,parent):
+    seen=set()
+    while key in types and key not in seen:
+        if key==parent:return True
+        seen.add(key);entry=types[key];base=entry['bases'].split(',')[0].strip()
+        local=(entry['namespace']+'.'+base) if entry['namespace'] else base
+        key=local if local in types else base
+    return False
+
+def root_class(inputs,relative,types,scripts,parent):
+    path=inputs.proof(relative);text=path.read_text(encoding='utf-8-sig')
+    documents=re.findall(r'^--- !u!(\d+) &(-?\d+)\s*\n(.*?)(?=^--- !u!|\Z)',text,re.M|re.S)
+    docs={int(fid):(int(kind),body) for kind,fid,body in documents}
+    require(len(docs)==len(documents),'Duplicate prefab fileID: '+relative)
+    roots=[]
+    for kind,body in docs.values():
+        if kind in (4,224) and re.search(r'^  m_Father: \{fileID: 0\}',body,re.M):roots.append(int(scalar(body,'m_GameObject').split(':')[1].split('}')[0]))
+    require(len(roots)==1 and roots[0] in docs,'Ambiguous prefab root: '+relative)
+    components={int(x) for x in re.findall(r'component: \{fileID: (-?\d+)\}',docs[roots[0]][1])}
+    matches=[]
+    for fid in components:
+        if fid not in docs or docs[fid][0]!=114:continue
+        body=docs[fid][1];guid=re.search(r'm_Script: \{fileID: -?\d+, guid: ([0-9a-f]{32}),',body)
+        if not guid or guid[1] not in scripts:continue
+        require(re.search(r'^  m_GameObject: \{fileID: '+str(roots[0])+r'\}',body,re.M) is not None,'Root component belongs to a different GameObject')
+        proof=scripts[guid[1]]
+        meta=inputs.proof(proof['metaPath'],proof['metaSha256']);cs=inputs.proof(proof['path'],proof['sha256'])
+        require(re.search(r'^guid: '+guid[1]+r'$',meta.read_text(encoding='utf-8-sig'),re.M) is not None,'Script GUID mismatch')
+        cls=source_class(cs.read_text(encoding='utf-8-sig'))
+        if not derives(types,cls,parent):continue
+        serialized=re.search(r'^  the'+parent+r'Type: (-?\d+)\s*$',body,re.M)
+        matches.append({'className':cls,'scriptGuid':guid[1],'script':proof['path'],'scriptMeta':proof['metaPath'],
+                        'rootGameObjectFileId':roots[0],'componentFileId':fid,
+                        'serializedKind':int(serialized[1]) if serialized else None,
+                        'mappingStatus':'sourceLoaderAndRootScriptGuidVerified_behaviorUnverified'})
+    require(len(matches)==1,'Expected one '+parent+' root MonoScript: '+relative+' ('+str(len(matches))+')')
+    return matches[0]
+
+def data_script(inputs,text,scripts,expected):
+    guid=re.search(r'm_Script: \{fileID: -?\d+, guid: ([0-9a-f]{32}),',text)
+    require(guid is not None and guid[1] in scripts,'Unknown data-asset MonoScript GUID')
+    record=scripts[guid[1]]
+    inputs.proof(record['metaPath'],record['metaSha256'])
+    cs=inputs.proof(record['path'],record['sha256'])
+    require(source_class(cs.read_text(encoding='utf-8-sig'))==expected,'Wrong data-asset MonoScript class')
+
+def field_hash(row):
+    fields={k:row.get(k,'') for k in ['name','info','introduce','cost']}
+    return hashlib.sha256(json.dumps(fields,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
+
+def almanac(inputs,relative,group,ids,expected):
+    rows=read_json(inputs.proof(relative))[group];require(len(rows)==expected,'Unexpected '+group+' almanac count')
+    key='seedType' if group=='plants' else 'theZombieType';result=index(rows,key,group+' almanac ID')
+    for ident,row in result.items():
+        require(type(ident) is int and ident>=0 and ident in ids,'Unknown almanac ID')
+        require(all(isinstance(row.get(k,''),str) for k in ['name','info','introduce','cost']),'Malformed almanac text')
+    return result
+
+def number(text,integral=False):
+    value=float(text);require(math.isfinite(value),'Nonfinite serialized number')
+    require(not integral or value.is_integer(),'Nonintegral serialized integer')
+    require(-2147483648<=value<=2147483647 if integral else abs(value)<=3.402823466e38,'Serialized number exceeds source field range')
+    return int(value) if integral else value
+
+def cpp_string(value):
+    return '"'+''.join(chr(b) if 32<=b<127 and chr(b) not in '\\"' and not 48<=b<=57 else '\\'+chr(b) if chr(b) in '\\"' else '\\%03o'%b for b in value.encode('utf-8'))+'"'
+def cpp_float(value):
+    value=format(value,'.9g');return value+('f' if '.' in value or 'e' in value else '.0f')
+
+def generate(source,assets,primary):
+    ref_paths=[REF/name for name in ['source-foundation-4.1.json','recipes-4.1.json','zombie-source-4.1.json']]
+    ref,recipe_ref,zombie_ref=[read_json(path) for path in ref_paths]
+    expected=ref['expected'];source=source.resolve();inputs=Inputs(assets)
+    for other in [recipe_ref,zombie_ref]:require(other['sourceBinarySha256']==ref['sourceBinarySha256'],'Mixed source cohorts')
+    require(digest(source/'GameAssembly.dll')==ref['sourceBinarySha256'],'Source GameAssembly SHA mismatch')
+    dump=source/'il2cppdumper/dump.cs';require(digest(dump)==ref['sourceDumpSha256'],'Source dump SHA mismatch')
+    primary_inputs=Inputs(primary)
+    for record in ref['primaryEvidence']+recipe_ref['primaryEvidence']+zombie_ref.get('primaryEvidence',[]):primary_inputs.proof(record['path'],record['sha256'])
+    types=dump_types(dump.read_text(encoding='utf-8-sig'))
+    enums={name:types[name]['values'] for name in ['PlantType','ZombieType','BulletType']}
+    enum_ids={name:index(rows,'id',name+' ID') for name,rows in enums.items()}
+    enum_names={name:index(rows,'name',name+' name') for name,rows in enums.items()}
+    require(len(enum_ids['PlantType'])==expected['plantEnum'] and len(enum_ids['ZombieType'])==expected['zombieEnum'],'Unexpected source enum profile')
+    for relative,sha in ref['assetSha256'].items():inputs.proof(relative,sha)
+    ptext=almanac(inputs,'Resources/LawnStrings.json','plants',enum_ids['PlantType'],expected['plantAlmanac'])
+    ztext=almanac(inputs,'Resources/ZombieStrings.json','zombies',enum_ids['ZombieType'],expected['zombieAlmanac'])
+    stats={};disabled=set()
+    fields=[('attackInterval','attackIntervalSeconds',False),('produceInterval','productionIntervalSeconds',False),('attackDamage','damage',True),('maxHealth','maxHealth',True),('cd','rechargeSeconds',False),('cost','sunCost',True)]
+    stat_paths=[r for r in ref['assetSha256'] if r.lower().startswith('resources/data/plants/') and r.endswith('.asset')]
+    validate_asset_set(inputs,'Resources/data/plants',stat_paths)
+    for relative in stat_paths:
+        path=inputs.proof(relative,ref['assetSha256'][relative]);text=path.read_text(encoding='utf-8-sig');name=scalar(text,'thePlantType')
+        data_script(inputs,text,ref['scriptGuids'],'PlantDataAsset')
+        require(name in enum_names['PlantType'],'Unknown PlantDataAsset type: '+name);ident=enum_names['PlantType'][name]['id']
+        require(ident not in stats,'Duplicate PlantDataAsset ID');has=scalar(text,'hasStats');require(has in ('0','1'),'Invalid hasStats')
+        values={target:number(scalar(text,field),integral) for field,target,integral in fields}
+        # Cost is signed source data: some special cards refund sun.
+        if has=='1':require(values['maxHealth']>0 and all(v>=0 for k,v in values.items() if k!='sunCost'),'Invalid enabled plant base stats')
+        else:disabled.add(ident)
+        stats[ident]={'hasStats':has=='1','values':values,'sourceAsset':path.relative_to(inputs.root).as_posix(),
+                      'layer':scalar(text,'layer'),'categories':re.findall(r'^  - (.+)$',text,re.M)}
+    require(set(stats)==set(enum_ids['PlantType']) and len(stats)==expected['plantStatsAssets'],'Incomplete PlantDataAsset coverage')
+    require(sum(r['hasStats'] for r in stats.values())==expected['plantEnabledStats'],'Unexpected enabled plant stats profile')
+    bindings=index(ref['plantBindings'],'id','plant loader ID')
+    require(set(bindings)==set(ptext) and len(bindings)==expected['plantBindings'],'Plant loader/almanac totality mismatch')
+    plants=[]
+    for ident,enum in sorted(enum_ids['PlantType'].items()):
+        binding=bindings.get(ident);data=stats[ident];asset=None
+        if binding:
+            for mode in ['runtime','preview']:inputs.proof(binding[mode]['prefab'],binding[mode]['sha256'])
+            asset={'loader':binding,'rootClass':root_class(inputs,binding['runtime']['prefab'],types,ref['scriptGuids'],'Plant')}
+        plants.append({'id':ident,'enumName':enum['name'],'stats':data,'almanac':ptext.get(ident),'assets':asset,
+                       'runtimeImplemented':False,'chooserEligibility':'Unverified','sourceFieldsSha256':field_hash(ptext[ident]) if ident in ptext else None})
+
+    zstats=index(zombie_ref['dataAssets'],'id','zombie data ID');zb=index(zombie_ref['loaderBindings'],'id','zombie loader ID')
+    validate_asset_set(inputs,'Resources/data/zombies',[r['path'] for r in zstats.values()])
+    require(set(zstats)==set(enum_ids['ZombieType']) and len(zstats)==expected['zombieStatsAssets'],'Incomplete ZombieDataAsset coverage')
+    zombies=[]
+    for ident,enum in sorted(enum_ids['ZombieType'].items()):
+        proof=zstats[ident];path=inputs.proof(proof['path'],proof['sha256']);text=path.read_text(encoding='utf-8-sig')
+        data_script(inputs,text,ref['scriptGuids'],'ZombieDataAsset')
+        require(scalar(text,'theZombieType')==enum['name'] and proof['enumName']==enum['name'],'ZombieDataAsset identity mismatch')
+        require((scalar(text,'hasStats')=='1')==proof['hasStats'],'ZombieDataAsset enabled mismatch')
+        values={key:number(scalar(text,key),key not in ('armor','cd')) for key in proof['values']}
+        require(values==proof['values'],'ZombieDataAsset value mismatch')
+        water=scalar(text,'waterForm');require(water in enum_names['ZombieType'],'Unknown zombie water form')
+        require(water==proof['waterForm'],'ZombieDataAsset water form mismatch')
+        asset=None
+        if ident>=0:
+            candidates=zb[ident]['exportedCandidates'];require(len(candidates)==1 and zb[ident]['exportedMatch'],'Unresolved zombie source binding')
+            candidate=candidates[0];inputs.proof(candidate['path'],candidate['sha256'])
+            root=root_class(inputs,candidate['path'],types,ref['scriptGuids'],'Zombie')
+            require(root['className']==candidate['class'],'Zombie root class differs from primary audit')
+            asset={'loader':zb[ident],'rootClass':root}
+        zombies.append({'id':ident,'enumName':enum['name'],'stats':{'hasStats':proof['hasStats'],'values':values,'sourceAsset':path.relative_to(inputs.root).as_posix(),'categories':proof['categories'],'waterForm':water},
+                        'almanac':ztext.get(ident),'assets':asset,'runtimeImplemented':False,'sourceFieldsSha256':field_hash(ztext[ident]) if ident in ztext else None})
+    require(sum(r['stats']['hasStats'] for r in zombies)==expected['zombieEnabledStats'],'Unexpected enabled zombie profile')
+    require(sum(r['assets'] is not None for r in zombies)==expected['zombieBindings'],'Unexpected zombie loader count')
+
+    table={};parents={};duplicates=[];basic=set(recipe_ref['basicPlantIds'])
+    for sequence,row in enumerate(recipe_ref['orderedWrites']):
+        require(row['sequence']==sequence,'Recipe write order gap')
+        require(all(row[k] in enum_ids['PlantType'] for k in ['existing','used','result']),'Unknown recipe plant ID')
+        key=(row['existing'],row['used'])
+        if key in table:duplicates.append({'existing':key[0],'used':key[1],'oldResult':table[key]['result'],'newResult':row['result']})
+        table[key]=row
+        if row['result'] not in basic and row['result'] not in parents:parents[row['result']]=[row['existing'],row['used']]
+    require(len(table)==expected['recipes'] and len(parents)==recipe_ref['expectedCounts']['parentNodeEntries'],'Unexpected recipe replay profile')
+    require(all(row[k] in bindings for row in table.values() for k in ['existing','used','result']),'Recipe source binding missing')
+    recipes=[{'existing':a,'used':b,'result':row['result'],'sourceWriteSequence':row['sequence']} for (a,b),row in sorted(table.items())]
+    evolution=read_json(inputs.proof('Resources/PlantEvolutionData.json'))
+    provenance={'sourceVersion':'4.1','sourceFiles':{'GameAssembly.dll':ref['sourceBinarySha256'],'il2cppdumper/dump.cs':ref['sourceDumpSha256']},
+                'referenceFiles':{path.relative_to(REPO).as_posix():digest(path) for path in ref_paths},
+                'primaryEvidence':primary_inputs.hashes,'sourceAssets':dict(sorted(inputs.hashes.items()))}
+    manifest={'schema':1,'sourceVersion':'4.1','activeRuntime':False,'runtimeImplemented':False,
+              'counts':{'plantEnum':len(plants),'plantNonnegative':sum(r['id']>=0 for r in plants),'plantStatsEnabled':sum(r['stats']['hasStats'] for r in plants),'plantAlmanac':len(ptext),'plantSourceBindings':len(bindings),
+                        'zombieEnum':len(zombies),'zombieNonnegative':sum(r['id']>=0 for r in zombies),'zombieStatsEnabled':sum(r['stats']['hasStats'] for r in zombies),'zombieAlmanac':len(ztext),'zombieSourceBindings':sum(r['assets'] is not None for r in zombies),
+                        'recipeDirectionalEntries':len(recipes),'recipeOrderedWrites':len(recipe_ref['orderedWrites']),'recipeParents':len(parents)},
+              'limitations':['Catalog/source prefab identity is not implemented native gameplay.','Serialized base stats do not include actor overrides/difficulty/buffs.','Chooser/unlock/terrain/campaign admission is unverified.','Random recipes are runtime remaps; only baseline recipe table is exported.','Generated C++ arrays are inactive source41 cohorts, not included by runtime.']}
+    native=['// Inactive Fusion4.1 source cohort; generated by export_source41.py.\n','static const FusionPlantDefinition kFusionSource41Plants[] = {\n']
+    for row in plants:
+        if row['id']<0:continue
+        st=row['stats'];v=st['values'];name=(row['almanac'] or {}).get('name',row['enumName'])
+        values=[str(row['id']),cpp_string(row['enumName']),cpp_string(name),cpp_float(v['attackIntervalSeconds']),cpp_float(v['productionIntervalSeconds']),str(v['damage']),str(v['maxHealth']),cpp_float(v['rechargeSeconds']),str(v['sunCost']),str(st['hasStats']).lower(),str(row['almanac'] is not None).lower()]
+        native.append('    {'+', '.join(values)+'},\n')
+    native.append('};\nstatic const FusionZombieStats kFusionSource41ZombieBaseStats[] = {\n')
+    for row in zombies:
+        if row['id']<0:continue
+        v=row['stats']['values'];native.append('    {'+', '.join(str(v) for v in [row['id'],v['theAttackDamage'],v['theMaxHealth'],v['theFirstArmorMaxHealth'],v['theSecondArmorMaxHealth']])+'},\n')
+    native.append('};\nstatic const FusionRecipe kFusionSource41Recipes[] = {\n')
+    native.extend('    {%d, %d, %d},\n'%(r['existing'],r['used'],r['result']) for r in recipes);native.append('};\n')
+    output={name:encoded(value) for name,value in [('plants.json',plants),('zombies.json',zombies),('enums.json',enums),('recipes.json',{'directional':True,'entries':recipes,'parents':[{'result':key,'parents':value} for key,value in sorted(parents.items())],'initializationOrder':recipe_ref['initializationOrder'],'repeatedWrites':duplicates}),('evolution.json',evolution),('manifest.json',manifest),('provenance.json',provenance)]}
+    output['FusionSource41Data.inc']=''.join(native).encode('ascii')
+    return output,manifest
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source',type=Path,required=True,help='Directory containing GameAssembly.dll and il2cppdumper/dump.cs')
+    parser.add_argument('--assets',type=Path,required=True,help='AssetRipper ExportedProject/Assets directory')
+    parser.add_argument('--primary-root',type=Path,required=True,help='Portable root containing the referenced ghidra/ and plants/recipes41/ proof files')
+    parser.add_argument('--output',type=Path,required=True,help='Separate inactive output directory; existing runtime assets are forbidden')
+    parser.add_argument('--check',action='store_true',help='Compare generated bytes; write nothing')
+    args=parser.parse_args();output=args.output.resolve()
+    for forbidden in [REPO/'assets/fusion',args.assets.resolve(),args.source.resolve()]:require(not output.is_relative_to(forbidden.resolve()),'Output would overwrite source/runtime assets')
+    files,manifest=generate(args.source,args.assets,args.primary_root)
+    if args.check:
+        for name,data in files.items():require((output/name).is_file() and (output/name).read_bytes()==data,'Generated output differs: '+name)
+    else:
+        output.mkdir(parents=True,exist_ok=True)
+        for name,data in files.items():(output/name).write_bytes(data)
+    print(json.dumps({'status':'Passed','operation':'check' if args.check else 'export','counts':manifest['counts']},sort_keys=True))
+
+if __name__=='__main__':main()
