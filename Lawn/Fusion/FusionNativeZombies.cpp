@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionDriver363Rules.h"
 #include "FusionNativeSourceDirect362.h"
 #include "FusionQuickJackson367Rules.h"
@@ -347,6 +348,39 @@ bool CanAllocateNativeSourceDayBatch274(Board* board,std::span<const uint16_t> k
     return true;
 }
 
+bool QueryNativeSource41ArmorFacts(const Zombie* zombie,FusionSource41ArmorFacts& out)
+{
+    const auto* data=GetNativeSourceZombieData(zombie);FusionSource41ArmorFacts birth;
+    if(!data||!TryGetFusionSource41ArmorBirth(data->kind,birth))return false;
+    const FusionSource41ArmorFacts current{data->sourceFirstArmorType41,data->sourceSecondArmorType41,
+        data->sourceFirstArmorPresent41,data->sourceSecondArmorPresent41};
+    if(!FusionSource41ArmorFactsValid(current))return false;out=current;return true;
+}
+bool NativeSource41ZombieHasFirstArmor(const Zombie* zombie)
+{FusionSource41ArmorFacts f;return QueryNativeSource41ArmorFacts(zombie,f)&&f.firstPresent;}
+int NativeSource41ZombieFirstArmorType(const Zombie* zombie)
+{FusionSource41ArmorFacts f;return QueryNativeSource41ArmorFacts(zombie,f)?f.firstType:-1;}
+int NativeSource41ZombieSecondArmorType(const Zombie* zombie)
+{FusionSource41ArmorFacts f;return QueryNativeSource41ArmorFacts(zombie,f)?f.secondType:-1;}
+// Host genuine factory: after source kind terrain/remap is FINAL, before callbacks
+// and first publication, copy the exact defaults. Hydration copies E2 wire fields.
+bool InitializeNativeSource41ArmorFacts(Zombie* zombie)
+{
+    if(!zombie||!zombie->mApp||zombie->mNetGhost||zombie->mApp->NetIsClient())return false;
+    auto* data=GetNativeSourceZombieData(zombie);FusionSource41ArmorFacts f;
+    if(!data||!TryGetFusionSource41ArmorBirth(data->kind,f))return false;
+    data->sourceFirstArmorType41=f.firstType;data->sourceSecondArmorType41=f.secondType;
+    data->sourceFirstArmorPresent41=f.firstPresent;data->sourceSecondArmorPresent41=f.secondPresent;return true;
+}
+bool CommitNativeSource41ArmorEvent(Zombie* zombie,FusionSource41ArmorEvent event)
+{
+    if(!zombie||!zombie->mApp||zombie->mNetGhost||zombie->mApp->NetIsClient())return false;
+    auto* data=GetNativeSourceZombieData(zombie);FusionSource41ArmorFacts before,next;
+    if(!data||!QueryNativeSource41ArmorFacts(zombie,before)||!TryApplyFusionSource41ArmorEvent(data->kind,before,event,next))return false;
+    data->sourceFirstArmorType41=next.firstType;data->sourceSecondArmorType41=next.secondType;
+    data->sourceFirstArmorPresent41=next.firstPresent;data->sourceSecondArmorPresent41=next.secondPresent;return true;
+}
+
 bool IsNativeSourceZombie(const Zombie* zombie)
 {
     const auto* data=GetNativeSourceZombieData(zombie);
@@ -369,7 +403,7 @@ bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
         // Approved Snow source prefabs contain no such target. The Root gate
         // must also close startup hierarchy mutation before enabling this no-op.
         zombie->mHelmHealth=next.health;data->firstArmorStage=next.appearance;
-        if(next.fall)zombie->mHelmType=HELMTYPE_NONE;
+        if(next.fall){zombie->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);}
         overkill=next.excess;return true;
     }
     if(data->kind==9)
@@ -381,7 +415,7 @@ bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
         uint8_t stage=data->firstArmorStage;int sprite=-1;
         if(after)TryGetFusionNightZombie281ArmorStage(9,after,zombie->mHelmMaxHealth,stage,stage,sprite);
         data->firstArmorStage=stage;zombie->mHelmHealth=after;
-        if(!after)zombie->mHelmType=HELMTYPE_NONE;
+        if(!after){zombie->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);}
         overkill=excess;return true; // Source FirstArmorFall, never stock DropHelm.
     }
     if(data->kind!=111&&data->kind!=109)return false;
@@ -616,6 +650,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     if(typed313&&profile->secondArmor)zombie->mShieldType=kind==33?SHIELDTYPE_LADDER:SHIELDTYPE_DOOR;
     NativeSourceZombieData data;
     data.kind=kind; data.instanceToken=board->mZombies.DataArrayGetID(zombie);
+    data.collisionLayer41=request.friendly?MiasmaSourceLayer41::Plant:MiasmaSourceLayer41::Zombie;
     data.originSpeed=spawn.originSpeed;
     data.sourceParentId=request.parentId;data.sourceParentToken=request.parentToken;data.dieWithParent=request.dieWithParent;
     // Preserve AddZombieInRow's existing co-op/endless health scaling. The native
@@ -623,6 +658,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     data.health=static_cast<float>(zombie->mBodyHealth);
     if (!AttachNativeSourceZombieData(board,zombie,data))
     { zombie->DieNoLoot(); return nullptr; }
+    if(!InitializeNativeSource41ArmorFacts(zombie)){zombie->DieNoLoot();return nullptr;}
     NativeSourceZombieInitialization313 sourceInitialization(zombie);
     if(board->StageHasRoof())
     {

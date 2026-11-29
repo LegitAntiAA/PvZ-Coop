@@ -1,12 +1,20 @@
 #include "FusionNative.h"
 #include "FusionDefenderRules.h"
+#include "FusionLobberRules.h"
 #include "FusionBatchActionRules.h"
 
 namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
-    if(FusionUsesSource41Plant(kind) && (kind==1319 || kind==1322 || kind==1412))return SEED_PEASHOOTER;
+    if(kind==1328&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
+    if(FusionUsesSource41Plant(kind)&&FusionSource41LobberPlant(kind))
+    {
+        const auto* profile=FindFusionSource41LobberProfile(kind);
+        return profile->nativeType==PROJECTILE_KERNEL?SEED_KERNELPULT:
+            profile->nativeType==PROJECTILE_MELON?SEED_MELONPULT:SEED_CABBAGEPULT;
+    }
+    if(FusionUsesSource41Plant(kind) && (kind==1319 || kind==1322 || kind==1412 || kind==1385 || kind==1386 || kind==1387 || kind==1388))return SEED_PEASHOOTER;
 
     switch(kind)
     {

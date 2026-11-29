@@ -51,6 +51,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="MiasmaPoison41Tests.cpp" />
+    <ClCompile Include="Poison41Input97Tests.cpp" />
+    <ClCompile Include="NativeShared33Tests.cpp" />
+    <ClCompile Include="NativeShared33ArmorTests.cpp" />
+    <ClCompile Include="MiasmaLayerCollision41Tests.cpp" />
+    <ClCompile Include="Source41ArmorFacts97Tests.cpp" />
+    <ClCompile Include="FusionGarlic177RuntimeTests.cpp" />
+    <ClCompile Include="Source41LobberPolicyTests.cpp" />
     <ClCompile Include="LocalizedTextTests.cpp" />
      <ClCompile Include="NetChallengeRuntimeTests.cpp" />
      <ClCompile Include="NetEndlessWireTests.cpp" />

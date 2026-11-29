@@ -7,8 +7,8 @@
     "path": "tools/fusion/reference/source-foundation-4.1.json",
     "sha256": "44104d7b2204152ef5276810efc061d632a513f92592bc659be44da6ccf51b1f"
   },
-  "expectedKinds": 26,
-  "expectedProfiles": 27,
+  "expectedKinds": 31,
+  "expectedProfiles": 32,
   "profiles": [
     {
       "kind": 0,
@@ -568,6 +568,117 @@
       "projectileKind": 227,
       "sourceEmission": "Shooter.Shoot1/Shoot2 position without offset",
       "sourceGate": "Dormant until reviewed catalog activation"
+    },
+    {
+      "kind": 1328,
+      "enumName": "GarlicThreePeater",
+      "scriptClass": "GarlicThreePeater",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/GarlicThreePeater.cs",
+      "stats": "Resources/data/plants/GarlicThreePeater.asset",
+      "controller": "Resources/plants/threepeater/ThreePeater.controller",
+      "clip": "Resources/plants/threepeater/shoot2.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "headPos2/Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.1,
+      "projectileKind": 177,
+      "sourceEmission": "ThreePeater.Shoot1/Upper/Lower/ExtraBullet",
+      "sourceGate": "Dormant: Root must admit actor+177 effect/mover+global-ID dependencies;1386 tap1387 and1387 tap1388 input/economy remain held"
+    },
+    {
+      "kind": 1385,
+      "enumName": "GarlicPea",
+      "scriptClass": "GarlicPea",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/GarlicPea.cs",
+      "stats": "Resources/data/plants/GarlicPea.asset",
+      "controller": "Resources/plants/peashooter/PeaShooter.controller",
+      "clip": "Resources/plants/peashooter/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 177,
+      "sourceEmission": "PeaShooter.Shoot1/Shooter.Shoot2",
+      "sourceGate": "Dormant: Root must admit actor+177 effect/mover+global-ID dependencies;1386 tap1387 and1387 tap1388 input/economy remain held"
+    },
+    {
+      "kind": 1386,
+      "enumName": "GarlicRepeater",
+      "scriptClass": "GarlicPea",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/GarlicPea.cs",
+      "stats": "Resources/data/plants/GarlicRepeater.asset",
+      "controller": "Resources/plants/doublepea/DoubleShooter.controller",
+      "clip": "Resources/plants/doublepea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 177,
+      "sourceEmission": "PeaShooter.Shoot1/Shooter.Shoot2",
+      "sourceGate": "Dormant: Root must admit actor+177 effect/mover+global-ID dependencies;1386 tap1387 and1387 tap1388 input/economy remain held"
+    },
+    {
+      "kind": 1387,
+      "enumName": "GarlicSplit",
+      "scriptClass": "GarlicSplit",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/GarlicSplit.cs",
+      "stats": "Resources/data/plants/GarlicSplit.asset",
+      "controller": "Resources/plants/peashooter/splitpea/SplitPea.controller",
+      "clip": "Resources/plants/peashooter/splitpea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot",
+        "AnimShoot2"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 177,
+      "sourceEmission": "SplitPea.Shoot1/Shoot2 and frontPeaShooter.Shoot1",
+      "sourceGate": "Dormant: Root must admit actor+177 effect/mover+global-ID dependencies;1386 tap1387 and1387 tap1388 input/economy remain held"
+    },
+    {
+      "kind": 1388,
+      "enumName": "GarlicGatling",
+      "scriptClass": "GarlicPea",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/GarlicPea.cs",
+      "stats": "Resources/data/plants/GarlicGatling.asset",
+      "controller": "Resources/plants/gatlingpea/GatlingPea.controller",
+      "clip": "Resources/plants/gatlingpea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "GatlingPea_head/Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 177,
+      "sourceEmission": "PeaShooter.Shoot1/Shooter.Shoot2",
+      "sourceGate": "Dormant: Root must admit actor+177 effect/mover+global-ID dependencies;1386 tap1387 and1387 tap1388 input/economy remain held"
     }
   ],
   "sourceFiles": [
@@ -578,6 +689,22 @@
     {
       "path": "Resources/Plants/GatlingPea/GatlingPeaprefab.prefab",
       "sha256": "b24f105ae1d001612dc767af168fbd4b248a44d4c13089f145f73bc63dbd3f4b"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/GarlicPea/GarlicGatlingprefab.prefab",
+      "sha256": "f256bd1a11d4b86a8694e822110685597ff33b4b67fd3950cf0281ee9007d83c"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/GarlicPea/GarlicPeaprefab.prefab",
+      "sha256": "369f6912d6fe6084b1b6a6cb1e79f8a5e77655a8df2b6c88f476f63d3ce83076"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/GarlicPea/GarlicRepeaterprefab.prefab",
+      "sha256": "d07155168e1107eecea5fd14093312a0cc5967cf619f814ba0948ee0f29c329b"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/GarlicPea/GarlicSplitprefab.prefab",
+      "sha256": "b91c6ec763c608c32c070d9304c29cfca2f9805e9e5f2de83fd62abe50031329"
     },
     {
       "path": "Resources/Plants/PeaShooter/JalaPeashooter/Gatling/GatlingPeaprefab.prefab",
@@ -614,6 +741,10 @@
     {
       "path": "Resources/Plants/ThreePeater/DarkThreePeaterprefab.prefab",
       "sha256": "a40cc522510aed8e190bc089b25913ef2a3e2e0549d60dac12159a379835ab26"
+    },
+    {
+      "path": "Resources/Plants/ThreePeater/GarlicThreePeater/GarlicThreePeaterprefab.prefab",
+      "sha256": "1d36c1c8d2bfd9d87f823d0a24d3db25397ce89560422597012d471cf3acdef3"
     },
     {
       "path": "Resources/Plants/ThreePeater/ThreePeaterprefab.prefab",
@@ -690,6 +821,26 @@
     {
       "path": "Resources/data/plants/FumeShroom.asset",
       "sha256": "f8bb8952221691c50b54fba04af00df2a7954c3d047fcba30a8f423b0dee9550"
+    },
+    {
+      "path": "Resources/data/plants/GarlicGatling.asset",
+      "sha256": "7ad2899f669068b81b3559c1f9a8e2cb543461a7733588b9a2a790d06361925e"
+    },
+    {
+      "path": "Resources/data/plants/GarlicPea.asset",
+      "sha256": "f055e7c16311fc9a794cc81cc65454d0cd198cbe280afd2c9014eb4664c7daad"
+    },
+    {
+      "path": "Resources/data/plants/GarlicRepeater.asset",
+      "sha256": "bf4606cef2bfae4b3c71f07c746868a4d674ad6291a82ba373b88f110dd15810"
+    },
+    {
+      "path": "Resources/data/plants/GarlicSplit.asset",
+      "sha256": "c6419623e20926f063468ee2f25f4d48bd29a7fa338c06715d719545af862247"
+    },
+    {
+      "path": "Resources/data/plants/GarlicThreePeater.asset",
+      "sha256": "258878272f19e28b5c23bce7ef6ec9a936e03085d997883d56486c45bf8b17a4"
     },
     {
       "path": "Resources/data/plants/GatlingPea.asset",
@@ -996,6 +1147,22 @@
       "sha256": "1893272a2743bad8eaf42269a044f0023aef2f4317485fe8047bc6e3dc3b8580"
     },
     {
+      "path": "Resources/plants/doublepea/DoubleShooter.controller",
+      "sha256": "01dd0c574e5d4dfae4ee1bfd8592f6d227dea9ee715fde2e7e6549aa6c8372bb"
+    },
+    {
+      "path": "Resources/plants/doublepea/DoubleShooter.controller.meta",
+      "sha256": "4b7a60014e2466b1693fa85c6761bf10c51b212866546fdd5db6f3d4a4ace689"
+    },
+    {
+      "path": "Resources/plants/doublepea/shoot.anim",
+      "sha256": "490273861951d21e66b8f30df3d557919e3f6fe51282ed92c2af5d093050b4de"
+    },
+    {
+      "path": "Resources/plants/doublepea/shoot.anim.meta",
+      "sha256": "3c54135c2dc2bb332cf94ebd0a3fd1b65d2f7e2e7620249ddaef8209e4aa6d09"
+    },
+    {
       "path": "Resources/plants/fumeshroom/FumeShroom.controller",
       "sha256": "ecc4af3c5cb94feb559d3e149d7ece5040f5c6066514b9b3008478bb88459cdb"
     },
@@ -1042,6 +1209,22 @@
     {
       "path": "Resources/plants/peashooter/shoot.anim.meta",
       "sha256": "5178bc81c51e430d637330782adf6c021a3ddc7084ada6fdddd76b44da94dac8"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/SplitPea.controller",
+      "sha256": "5aa9fe88cb35ca8aa193e2881c87efea9c60e8495933f9c5c200e59060b1b96a"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/SplitPea.controller.meta",
+      "sha256": "650dec21854efca3cbbfb4a3aa0c10469511d4e303368b801c5a43fedf0a8d88"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/shoot.anim",
+      "sha256": "7cc1f537056111fc973d86b237eb53204b2ee5d5b4fc0d3b7152ce3c02fd86f9"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/shoot.anim.meta",
+      "sha256": "19ee302f5a1ea0b02e3e62c9f81fa2f0aa1133326662ad1722a33606fadf52e4"
     },
     {
       "path": "Resources/plants/peashooter/starpea/StarPea.controller",
@@ -1146,6 +1329,30 @@
     {
       "path": "Scripts/Assembly-CSharp/FumeShroom.cs.meta",
       "sha256": "e768c407d068d12b28c5d3f168d082b861547c50ca969adf549daba8da50c83c"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicPea.cs",
+      "sha256": "255474599fb5312e235d802f03726b51f0dcac9ea1b350702a9070d2b35f91a3"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicPea.cs.meta",
+      "sha256": "1ab671722fe7858ceab24a8fc2a2f68927eb3fbb3b64d5d1e3ce687c297759ad"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicSplit.cs",
+      "sha256": "16d695839af3233db90c3458038d76dbf96dc9a5a3e427733beca3f5132a2036"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicSplit.cs.meta",
+      "sha256": "461b92c3519e05d712d07ea813e41f76d6d62de536691438b4da598f125b86ce"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicThreePeater.cs",
+      "sha256": "d09404903734262ea1f6c0562a9086c386c7b198c89736069d8b60cec9abe84d"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicThreePeater.cs.meta",
+      "sha256": "7222064c72ac53dcbfe60410461db7e534e4615e842eeb546b783a0f8eb7e54f"
     },
     {
       "path": "Scripts/Assembly-CSharp/GatlingPea.cs",

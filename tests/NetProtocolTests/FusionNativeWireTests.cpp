@@ -43,7 +43,7 @@ FusionNativeWireTestResult result;
 // vectors. FNS23 adds a16-byte Board singleton and two U16 counts to FNS22.
 // FNS30 suffix: six empty313 vectors, four source/board scalars, then
 // empty Boss vector,33 canonical room bytes and absent Travel ledger Bool.
-constexpr size_t empty313TailBytes=6*2+4*4+2+33+1;
+constexpr size_t empty313TailBytes=6*2+4*4+2+33+1+2;
 constexpr size_t empty269FamilyCountBytes=10*2+20+2+2+2+2+empty313TailBytes;
 constexpr size_t emptyNight291CountBytes=4+empty313TailBytes; // Jackson/Jackbox counts +313 suffix after Day.
 constexpr size_t emptyJackbox306CountBytes=2+empty313TailBytes;
@@ -238,7 +238,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(body.Size() > original.size());
     constexpr auto empty313Golden=[]
     {
-        std::array<uint8_t,64> bytes{};
+        std::array<uint8_t,66> bytes{};
         bytes[14]=250;bytes[15]=67; // sourcePoints500.f after six U16 counts.
         bytes[39]=0x70;bytes[40]=0x17; // disabled room's source Hammer CD6000.
         return bytes;
@@ -349,7 +349,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(EncodeNativeSnapshot(restored,eligible,poolBody) && poolBody.mData==encoded.mData);
         auto day=encoded;day.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]=BACKGROUND_1_DAY;RejectAtomically(day);
         const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded));
-        const size_t rowRecord=end-empty269FamilyCountBytes-8-22; // Empty source/equipment/269 counts follow this sole Garlic record.
+        const size_t rowRecord=end-empty269FamilyCountBytes-8-23; // Empty source/equipment/269 counts follow this sole Garlic record.
         for (int variant=0;variant<4;++variant)
         {
             auto forged=encoded;
@@ -362,7 +362,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     }
     const size_t garlicMetadata=SnapshotMeta32(garlicWire);
     const size_t baseMetadata=SnapshotMeta32(body);
-    constexpr size_t garlicRecordBytes=22; // id2 + phase/bool2 + fourU16 + rows2 + twoF32.
+    constexpr size_t garlicRecordBytes=23; // id2 + phase/bool2 + fourU16 + rows2 + twoF32.
     const size_t garlicCount=kNativeFusionSnapshotHeaderBytes+garlicMetadata-empty269FamilyCountBytes-10-garlicFrame.garlicZombies.size()*garlicRecordBytes;
     const size_t firstGarlic=garlicCount+2;
     CHECK(garlicMetadata==baseMetadata+5*garlicRecordBytes && garlicCount==kNativeFusionSnapshotHeaderBytes+baseMetadata-empty269FamilyCountBytes-10);
@@ -652,7 +652,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     constexpr size_t headerBytes = kNativeFusionSnapshotHeaderBytes, bankStateBytes = 22, selectedPacketBytes = 21, nativePacketBytes = 17;
     const size_t firstPlant = headerBytes + 6 + bankStateBytes + 2 + source.selection.packets.size()*selectedPacketBytes +
         2 + source.packets.size()*nativePacketBytes + 2;
-    constexpr size_t plantBytes = 66, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21;
+    constexpr size_t plantBytes = 68, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21;
     // These live recipes preserve the Puff kind but replace its generation.
     // Refusing the resulting ancestry drops every snapshot until the plant dies.
     for (const uint16_t incoming : {7, 9})
@@ -1109,7 +1109,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     const size_t moneyButterCount=coldCount+2+moneyFrame.coldZombies.size()*coldRecordBytes;
     const size_t actionCount=moneyButterCount+2+moneyFrame.butterZombies.size()*7;
     const size_t firstAction=actionCount+2;
-    constexpr size_t actionRecordBytes=29; // ID2 + mask1 + scaleF32 + Doom/Jalaed Bool + three poisonI32 + independent Grap2I32.
+    constexpr size_t actionRecordBytes=45; // ID2 + mask1 + scaleF32 + Doom/Jalaed Bool + three poisonI32 + independent Grap2I32.
     const size_t coinCount=firstAction+moneyFrame.zombieActions.size()*actionRecordBytes;
     const size_t firstCoin=coinCount+2;
     const size_t moneyOffset=firstCoin+moneyFrame.coins.size()*7+moneyFrame.gloveHolds.size()*6+4;
@@ -2715,5 +2715,63 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         // Fixed prefix ends63bytes after this sole metadata record ID; first TTL follows its U16 count.
         const size_t ttl=firstPlant+63+2;bad.mData[ttl]=0;bad.mData[ttl+1]=0;RejectAtomically(bad);
     }
+    // Source41 activation cooldown is the actual host Plant counter. The
+    // client consumes one explicit canonical mirror; it never runs that clock.
+    {
+        const int firstCheck=result.mChecks;
+        const auto makeCooldown=[](uint16_t kind,uint16_t ticks)
+        {
+            auto frame=Example();frame.plants.clear();
+            NativePlantData data;data.kind=kind;data.owner=1;data.instanceToken=0x12340021;
+            data.sourceAbilityCooldown41=ticks;frame.plants.push_back({21,data});return frame;
+        };
+        for(uint16_t kind:{uint16_t(1319),uint16_t(1322),uint16_t(1385),uint16_t(1386),uint16_t(1387),uint16_t(1388)})for(int ticks:{0,1,1499,1500})
+        {
+            auto frame=makeCooldown(kind,uint16_t(ticks));auto& data=frame.plants[0].data;
+            CHECK(NativePlantHasSourceAbilityCooldown41(kind)&&NativePlantAbilityCooldown41Valid(data));
+            NativePlantData captured;captured.kind=3;
+            CHECK(TryCaptureNativePlantAbilityCooldown41(data,data.instanceToken,ticks,captured));
+            CHECK(captured.kind==kind&&captured.instanceToken==data.instanceToken&&captured.sourceAbilityCooldown41==ticks);
+            CHECK(ValidateNativeSnapshotFrame(frame,eligible));
+            NetBuffer wire;wire.WriteU32(0x12345678);CHECK(EncodeNativeSnapshot(frame,eligible,wire));
+            NativeSnapshotFrame restored;NetBuffer body;CHECK(DecodeNativeSnapshot(wire,eligible,19,restored,body));
+            uint32_t originalBody=0;CHECK(restored.plants.size()==1&&restored.plants[0].data.sourceAbilityCooldown41==ticks&&body.Size()==4&&body.ReadU32(&originalBody)&&originalBody==0x12345678);
+            CHECK(restored.plants[0].data.kind==kind&&restored.plants[0].data.instanceToken==data.instanceToken);
+            NetBuffer canonical;canonical.WriteU32(0x12345678);CHECK(EncodeNativeSnapshot(restored,eligible,canonical)&&canonical.mData==wire.mData);
+            for(int badClock:{-1,1501,65536})
+            {NativePlantData unchanged;unchanged.kind=3;CHECK(!TryCaptureNativePlantAbilityCooldown41(data,data.instanceToken,badClock,unchanged)&&unchanged.kind==3);}
+            for(uint32_t badGeneration:{uint32_t(0),uint32_t(data.instanceToken+1)})
+            {NativePlantData unchanged;unchanged.kind=3;CHECK(!TryCaptureNativePlantAbilityCooldown41(data,badGeneration,ticks,unchanged)&&unchanged.kind==3);}
+        }
+        for(uint16_t kind:{uint16_t(0),uint16_t(1043),uint16_t(1328),uint16_t(1047)})
+        {
+            auto frame=makeCooldown(kind,0);auto& data=frame.plants[0].data;NativePlantData captured;
+            CHECK(!NativePlantHasSourceAbilityCooldown41(kind)&&NativePlantAbilityCooldown41Valid(data));
+            CHECK(TryCaptureNativePlantAbilityCooldown41(data,data.instanceToken,12000,captured)&&captured.sourceAbilityCooldown41==0);
+            data.sourceAbilityCooldown41=1;CHECK(!NativePlantAbilityCooldown41Valid(data));
+            NativePlantData unchanged;unchanged.kind=3;
+            CHECK(!TryCaptureNativePlantAbilityCooldown41(data,data.instanceToken,0,unchanged)&&unchanged.kind==3);
+            NetBuffer untouched;untouched.WriteU32(0x12345678);const auto original=untouched.mData;
+            CHECK(!EncodeNativeSnapshot(frame,eligible,untouched)&&untouched.mData==original);
+        }
+        for(uint16_t kind:{uint16_t(1319),uint16_t(1322),uint16_t(1385),uint16_t(1386),uint16_t(1387),uint16_t(1388)})
+        {
+            auto bad=makeCooldown(kind,1501);CHECK(!ValidateNativeSnapshotFrame(bad,eligible));
+            NetBuffer untouched;untouched.WriteU32(0x12345678);const auto original=untouched.mData;
+            CHECK(!EncodeNativeSnapshot(bad,eligible,untouched)&&untouched.mData==original);
+            auto first=makeCooldown(kind,1),second=makeCooldown(kind,2);NetBuffer one,two;
+            one.WriteU32(0x12345678);two.WriteU32(0x12345678);
+            CHECK(EncodeNativeSnapshot(first,eligible,one)&&EncodeNativeSnapshot(second,eligible,two));
+            CHECK(one.mData[6]==0&&one.Size()==two.Size());
+            size_t changed=one.Size(),differences=0;
+            for(size_t i=kNativeFusionSnapshotHeaderBytes;i<one.Size();++i)if(one.mData[i]!=two.mData[i]){changed=i;++differences;}
+            CHECK(differences==1&&changed<one.Size());
+            if(differences==1){one.mData[changed]=0xdd;one.mData[changed+1]=5;RejectAtomically(one);}
+            auto alien=two;alien.mData[firstPlant+2]=uint8_t(1328);alien.mData[firstPlant+3]=uint8_t(1328>>8);
+            RejectAtomically(alien); // A source41 actor without this ability cannot carry a positive mirror.
+        }
+        std::printf("COOLDOWN41 focusedChecks=%d snapshotMirrorOnly=1 nativeRuntime=NotExecuted\n",result.mChecks-firstCheck);
+    }
+
     return result;
 }

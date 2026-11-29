@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeBossBungee366.h"
 #include "FusionLateZombie363Rules.h"
 #include "FusionNativeHeavyZombie313B.h"
@@ -250,7 +251,7 @@ bool NativeHeavyZombie313BContact(Zombie* z,NativeHeavyZombie313BState& s,Plant*
  if(s.status==0)h.contact(z,true);return true;
 }
 bool NativeHeavyZombie313BLoseLadder(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie313BHooks& h)
-{if(Kind(z)!=33)return false;if(!Authority(z))return true;s.status=0;s.ladderVisible=false;z->mShieldType=SHIELDTYPE_NONE;Trigger(z,s,h,Param::LoseLadder);return true;}
+{if(Kind(z)!=33)return false;if(!Authority(z))return true;s.status=0;s.ladderVisible=false;z->mShieldType=SHIELDTYPE_NONE;Trigger(z,s,h,Param::LoseLadder);CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::LadderSecondRemoved);return true;}
 bool NativeHeavyZombie313BLoseJumper(Zombie* z,NativeHeavyZombie313BState& s,int reason,const NativeHeavyZombie313BHooks& h)
 {
  const auto k=Kind(z);if(k!=32&&!FusionSuperPogo363Kind(k))return false;if(!Authority(z))return true;

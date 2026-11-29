@@ -64,6 +64,7 @@ int EventDeadline(const FusionShooterTimingProfile& profile, float speed, double
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
+    if(const auto* profile=FindFusionSource41LobberTiming(kind,state))return profile;
     for (const auto& profile : profiles41)
         if (profile.kind == kind && std::strcmp(profile.visualState,state) == 0) return &profile;
     return nullptr;

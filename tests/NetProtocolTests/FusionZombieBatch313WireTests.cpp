@@ -168,7 +168,7 @@ int RunFusionZombieBatch313WireTests(int& checks)
         bad=f;bad.bossZombies361[0].data.summonTime=std::numeric_limits<float>::quiet_NaN();rejectFrame(bad);
         bad=f;bad.bossRoom366.trophyStartX=std::numeric_limits<float>::quiet_NaN();rejectFrame(bad);
         const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(bytes);
-        constexpr size_t bossRecordBytes=49,roomBytes=33,emptyTravelBytes=1,graphRecordBytes=80;
+        constexpr size_t bossRecordBytes=49,roomBytes=33,emptyTravelBytes=3,graphRecordBytes=80;
         const size_t boss=end-emptyTravelBytes-roomBytes-bossRecordBytes,roomAt=boss+bossRecordBytes;
         const size_t graphAt=boss-2-16-5*2-graphRecordBytes;
         C313(bytes.mData[boss]==41&&bytes.mData[boss+2]==kind&&bytes.mData[graphAt]==41&&bytes.mData[graphAt+2]==3);

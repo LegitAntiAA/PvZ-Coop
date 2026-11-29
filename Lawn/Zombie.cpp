@@ -158,7 +158,7 @@ bool Source313FirstArmor(Zombie* z,int damage,int& overflow)
  {
   overflow=0;if(!Source313Host(z)||damage<0)return true;auto* s=EditNativeExtendedZombie313(z);if(!s)return true;
   const int hp=z->mHelmHealth;z->mHelmHealth=(std::max)(0,hp-damage);overflow=(std::max)(0,damage-hp);
-  if(!z->mHelmHealth)z->mHelmType=HELMTYPE_NONE;
+  if(!z->mHelmHealth){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
   else s->firstArmorStage=FusionExtended347ArmorStage(d->kind,z->mHelmHealth,z->mHelmMaxHealth,s->firstArmorStage);
   return true; // Genuine inherited FirstArmorFall30F780 is empty.
  }
@@ -166,7 +166,7 @@ bool Source313FirstArmor(Zombie* z,int damage,int& overflow)
  overflow=0;if(!Source313Host(z)||damage<0)return true;auto* s=EditNativeExtendedZombie313(z);if(!s)return true;
  const int hp=z->mHelmHealth;if(hp>0&&damage>=hp&&!PlayNativeSourceZombieArmor284(z,true))return true;
  z->mHelmHealth=(std::max)(0,hp-damage);overflow=(std::max)(0,damage-hp);
- if(!z->mHelmHealth)z->mHelmType=HELMTYPE_NONE;
+ if(!z->mHelmHealth){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
  else {if(z->mHelmHealth<int(int64_t(z->mHelmMaxHealth)*2/3)&&s->firstArmorStage<1)s->firstArmorStage=1;if(z->mHelmHealth<z->mHelmMaxHealth/3&&s->firstArmorStage<2)s->firstArmorStage=2;}
  return true;
 }
@@ -4266,6 +4266,8 @@ void Zombie::DropHead(unsigned int theDamageFlags)
         // weapon flags (including physical CherryPea18U) do not cancel this
         // real source BodyTakeDamage callback.
         LawnFusion::PlayNativeSourceZombieLimb276(this,true);
+        if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
+            LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::BodyHeadLossCompleted);
         if(!mNetGhost)mApp->PlayFoley(FoleyType::FOLEY_LIMBS_POP);
         return;
     }
@@ -8828,6 +8830,7 @@ void Zombie::StartMindControlled()
     if(!mMindControlled)LawnFusion::RetireNativeSourceAdventureEnemy273(this);
     mApp->PlaySample(SOUND_MINDCONTROLLED);
     SetMindControlled(true);
+    if(auto* source=LawnFusion::GetNativeSourceZombieData(this))source->collisionLayer41=LawnFusion::MiasmaSourceLayer41::Plant;
     mLastPortalX = -1;
 
     if (mZombieType == ZombieType::ZOMBIE_DANCER)
@@ -8910,7 +8913,9 @@ void Zombie::EatPlant(Plant* thePlant)
     }
 
     LawnFusion::NativeExtended347BiteCapture source220Bite;
-    const auto source220Prepared=LawnFusion::PrepareNativeExtended347Bite(this,thePlant,source220Bite);
+    const bool source41GarlicCandidate=LawnFusion::IsNativeSource41GarlicPlant(thePlant);
+    const auto source220Prepared=source41GarlicCandidate?LawnFusion::NativeExtended347BitePreparation::NotHandled:
+        LawnFusion::PrepareNativeExtended347Bite(this,thePlant,source220Bite);
     if(source220Prepared==LawnFusion::NativeExtended347BitePreparation::Refused)return;
     StartEating();
 
@@ -8977,13 +8982,20 @@ void Zombie::EatPlant(Plant* thePlant)
     int aBiteDamage = LawnFusion::GetNativeSourceZombieBiteDamage(this,DAMAGE_PER_EAT);
     if(source220Prepared==LawnFusion::NativeExtended347BitePreparation::Ready)
     {LawnFusion::ApplyNativeExtended347CapturedBite(source220Bite,aBiteDamage);return;}
-    if (LawnFusion::IsNativeGarlicPlant(thePlant))
+    const auto source41Garlic=LawnFusion::BeginNativeSource41GarlicBite(this,thePlant,aBiteDamage);
+    const bool source41GarlicHandled=source41Garlic!=LawnFusion::NativeGarlicBiteResult::NotGarlic;
+    if(source41GarlicHandled)
+    {
+        if(source41Garlic!=LawnFusion::NativeGarlicBiteResult::Started)return;
+        UpdateAnimSpeed();
+    }
+    else if (LawnFusion::IsNativeGarlicPlant(thePlant))
     {
         auto* garlic = LawnFusion::GetOrCreateNativeZombieGarlicData(this);
         if (!garlic || LawnFusion::BeginNativeGarlicBite(this,thePlant,*garlic,aBiteDamage) != LawnFusion::NativeGarlicBiteResult::Started) return;
         UpdateAnimSpeed();
     }
-    LawnFusion::NativeDefenderBeforeBite(this,thePlant,aBiteDamage);
+    if(!source41GarlicHandled)LawnFusion::NativeDefenderBeforeBite(this,thePlant,aBiteDamage);
     if (!LawnFusion::AdjustNativeSourcePlantDamage(thePlant,aBiteDamage,0))
         thePlant->mPlantHealth -= aBiteDamage;
     thePlant->mRecentlyEatenCountdown = 50;
@@ -9819,6 +9831,8 @@ int Zombie::TakeShieldDamage(int theDamage, unsigned int theDamageFlags)
     if (mShieldHealth == 0)
     {
         DropShield(theDamageFlags);
+        if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
+            LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::SecondRemoved);
         return aDamageRemaining;
     }
 
@@ -10142,6 +10156,8 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
     if (mHelmHealth == 0)
     {
         DropHelm(theDamageFlags);
+        if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
+            LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::FirstRemoved);
         return aDamageRemaining;
     }
 

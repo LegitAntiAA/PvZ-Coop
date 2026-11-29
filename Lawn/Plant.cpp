@@ -31,6 +31,7 @@
 #include "Net/NetCommon.h"
 #include "Fusion/FusionPotatoRules.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativeGarlic.h"
 #include "Fusion/FusionNativePlantDisable363.h"
 #include "Fusion/FusionNativeVisual.h"
 #include "Fusion/FusionNativeLaserConnections269.h"
@@ -5601,7 +5602,8 @@ void Plant::MouseDown(int x, int y, int theClickCount)
 {
     if (theClickCount < 0 || mBurnedCounter != -1)
         return;
-    if (const auto* data=LawnFusion::GetNativePlantData(this); data && data->kind==1043)
+    if (const auto* data=LawnFusion::GetNativePlantData(this); data &&
+        LawnFusion::IsNativePlantActivationTarget(this))
     {
         if (mApp->NetIsHost() && mApp->mNetManager && mApp->mNetManager->GetRawActingPlayerSlot()>0) return;
         LawnFusion::FusionCommand command;

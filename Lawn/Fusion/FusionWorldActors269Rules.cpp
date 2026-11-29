@@ -60,4 +60,28 @@ bool NativeWorld269BeamStateValid(const NativeWorld269BeamState& s)
     return s.instanceToken&&s.ownerId&&s.ownerToken&&s.sortingRow>=0&&s.sortingRow<6&&s.ageTicks>=0&&s.ageTicks<=50&&std::isfinite(s.startX)&&std::isfinite(s.startY)&&std::isfinite(s.endX)&&std::isfinite(s.endY)&&std::abs(s.startX)<=4096&&std::abs(s.startY)<=4096&&std::abs(s.endX)<=4096&&std::abs(s.endY)<=4096&&std::isfinite(s.width)&&s.width>=.2f&&s.width<=.450001f;
 }
 
+
+bool NativeWorld269Miasma41StateValid(const NativeWorld269Miasma41State& s)
+{return s.instanceToken&&s.ageTicks>=0&&std::isfinite(s.pulseRemaining)&&s.pulseRemaining>=0&&s.pulseRemaining<=1&&std::isfinite(s.lifeSeconds)&&s.lifeSeconds>=0&&s.lifeSeconds<=6;}
+int FusionMiasma41PlantWeight(uint16_t k)
+{switch(k){case 1385:return 1;case 1386:return 2;case 1387:case 1328:return 3;case 1388:return 4;default:return 0;}}
+bool FusionMiasma41StatusAllowed(int status)
+{
+    if(uint32_t(status)-3u<11u){switch(status){case 4:case 5:case 6:case 8:case 11:return true;default:return false;}}
+    if(uint32_t(status)-16u<9u){switch(status){case 17:case 18:case 19:case 22:return true;default:return false;}}
+    return status!=44;
+}
+bool TryBeginFusionMiasma41Step(const NativeWorld269Miasma41State& before,float delta,bool playing,NativeWorld269Miasma41State& out,bool& pulse)
+{
+    if(!NativeWorld269Miasma41StateValid(before)||!std::isfinite(delta)||delta<0)return false;
+    auto s=before;bool due=false;if(playing){s.pulseRemaining-=delta;if(s.pulseRemaining<=0){s.pulseRemaining=1;due=true;}}
+    out=s;pulse=due;return true;
+}
+bool TryFinishFusionMiasma41Step(const NativeWorld269Miasma41State& before,float delta,bool playing,bool blocked,NativeWorld269Miasma41State& out,bool& retire)
+{
+    if(!NativeWorld269Miasma41StateValid(before)||!std::isfinite(delta)||delta<0)return false;
+    auto s=before;bool die=false;if(playing&&!blocked){s.lifeSeconds+=delta;if(!std::isfinite(s.lifeSeconds))return false;die=s.lifeSeconds>6;}
+    out=s;retire=die;return true;
+}
+
 }

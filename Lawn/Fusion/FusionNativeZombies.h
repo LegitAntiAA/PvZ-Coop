@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
 
 #include "FusionZombieRules.h"
+#include "FusionSource41ArmorFacts.h"
 #include "../Net/NetCommon.h"
 #include <cmath>
 #include <cstdint>
@@ -19,6 +20,12 @@ enum class NativeZombieTargetEntity : uint8_t { None=0, Plant=1, Zombie=2 };
 
 // Persistent source identity/float truth, keyed by the real local DataArray UID.
 // Received tokens remain opaque host identities; clients do not resolve targets.
+bool QueryNativeSource41ArmorFacts(const Zombie*,FusionSource41ArmorFacts&);
+bool NativeSource41ZombieHasFirstArmor(const Zombie*);
+int NativeSource41ZombieFirstArmorType(const Zombie*);
+int NativeSource41ZombieSecondArmorType(const Zombie*);
+bool InitializeNativeSource41ArmorFacts(Zombie*);
+bool CommitNativeSource41ArmorEvent(Zombie*,FusionSource41ArmorEvent);
 struct NativeSourceZombieData
 {
     uint16_t kind=0xffff;
@@ -39,6 +46,9 @@ struct NativeSourceZombieData
     bool vehicleStopped=false; // Actual source18 beforeDying/collider-off presentation.
     bool beforeDying=false; // Source base BodyTakeDamage latch, independent of deferred limb presentation.
     int32_t sourceStatusLevel=0; // Source Zombie.statusLevel(E0), distinct from current status(2C).
+    MiasmaSourceLayer41 collisionLayer41=MiasmaSourceLayer41::Zombie; // Actual source root layer, never inferred from MC.
+    uint8_t sourceFirstArmorType41=0,sourceSecondArmorType41=0; // Mutable source enums, independent of HP/native armor.
+    bool sourceFirstArmorPresent41=false,sourceSecondArmorPresent41=false; // Actual source GameObject reference presence.
 };
 
 // Host-only consumed positions of the existing body Reanimation. No timer,
@@ -52,6 +62,8 @@ struct NativeSourceZombieCursor
 
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
+    if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
+    if(data.sourceFirstArmorType41>10||data.sourceSecondArmorType41>6)return false;
     const auto& head=data.paperHead;
     if(data.paperShootTicks>75||data.paperShootEvent>2||
         !std::isfinite(head.mAnimTime)||head.mAnimTime<0||head.mAnimTime>1||

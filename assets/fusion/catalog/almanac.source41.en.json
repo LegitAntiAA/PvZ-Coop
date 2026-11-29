@@ -275,6 +275,46 @@
       "introduce": "<align=left><color=black>\"I'm a valuable item,\" says Silver-nut, \"Handle me with care.\" After quitting his job at the bowling alley, he thought about starting the \"Nonferrous Metal Protection Association,\" but nothing came of it, as he'd spent all his money keeping his silver paint in perfect condition.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Marigold</color>\n",
       "sourceFieldsSha256": "2df03bc095db59d01999bc42c44bd392994316949d643bea04aa8dab4e13290c"
+    },
+    {
+      "id": 1328,
+      "name": "Stench-spreader",
+      "info": "Stench-spreader shoots peas in 3 lanes that can create gas clouds if they hit a poisoned zombie!\n\n<color=black>Damage: </color><color=#8B0000>30×3/1.5s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Projectiles add 1 Poison value to zombies on hit.\n<color=black>•</color> If the zombie hit is already in a Poisoned state, creates a Toxic Cloud at the zombie's feet that lasts for 6s, applying 1 Poison value and dealing damage equal to 20× the total projectiles fired in one volley by all Poison-system straight-shooting plants in this lane per second to all zombies caught within. There can be up to 1 active Toxic Cloud per lane.</color>",
+      "introduce": "<align=left><color=black>\"Ugh, your taste stinks! I hate you two!\" cries the third head. Zombies think he's crying from his fellows' smell, but actually, it's just because of their terrible taste in music. \"We don't even have noses,\" the first head explains.\n\n-Written by silver fool</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Garlic</color>\n",
+      "sourceFieldsSha256": "d3ede969e3420e1bfa75b866e5f937101a3d7bd3f6cd15f5972e957393b2ee70"
+    },
+    {
+      "id": 1385,
+      "name": "Poison Pea",
+      "info": "Poison Pea shoots peas that can create poison clouds if that hit a poison zombie!\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Projectiles add 1 Poison value to zombies on hit.\n<color=black>•</color> If the zombie hit is already in a Poisoned state, creates a Toxic Cloud at the zombie's feet that lasts for 6s, applying 1 Poison value and dealing damage equal to 20× the total projectiles fired in one volley by all Poison-system straight-shooting plants in this lane per second to all zombies caught within. There can be up to 1 active Toxic Cloud per lane.</color>",
+      "introduce": "<align=left><color=black>Despite the name, Poison Pea is a chef with a strong signature style. He insists every customer try its specialty, fried peas with garlic powder. The smell alone brings zombies flooding with memories: childhood, family, home… and plenty of tears.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Garlic</color>\n",
+      "sourceFieldsSha256": "d24bf4367ac3e072a0687fa2d78e915bed42956914c7a71ad506b04d64ec1862"
+    },
+    {
+      "id": 1386,
+      "name": "Poison Repeater",
+      "info": "Poison Repeater fires two poison peas at once.\n\n<color=black>Damage: </color><color=#8B0000>30×2/1.5s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Projectiles add 1 Poison value to zombies on hit.\n<color=black>•</color> If the zombie hit is already in a Poisoned state, creates a Toxic Cloud at the zombie's feet.</color>\n<color=black>Special: </color><color=#8B0000> Tap to auto-fuse with a free Peashooter 15s after planting.",
+      "introduce": "<align=left><color=black>\"Fight! Fight! Attack! Attack!\" Poison Repeater lives with passion and poison. Nothing distracts it, not zombies, not vampires, not even pushy salesmen.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Poison Pea</color>\n",
+      "sourceFieldsSha256": "de345bc29339951e4e6c7c30055699de1595feee145a9d2f841ecac4074c9966"
+    },
+    {
+      "id": 1387,
+      "name": "Split Poison",
+      "info": "Split Poison fires poison peas both forwards and backwards.\n\n<color=black>Damage: </color><color=#8B0000>30×3/1.5s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Projectiles add 1 Poison value to zombies on hit.\n<color=black>•</color> If the zombie hit is already in a Poisoned state, creates a Toxic Cloud at the zombie's feet.</color>\n<color=black>Special: </color><color=#8B0000> Tap to auto-fuse with a free Peashooter 15s after planting.",
+      "introduce": "<align=left><color=black>Bouncing shots are a must-have skill for modern Split Peas, but Split Poison did not bother to learn it. Nor does he had to. He can simply fire garlic peas into the house behind it, and sooner or later someone will throw them right back.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Poison Repeater</color>\n",
+      "sourceFieldsSha256": "d8e8b561bc895f2afa9e8109c32213be150859e99b5cceb823e8089c54b00df6"
+    },
+    {
+      "id": 1388,
+      "name": "Gatling Poison",
+      "info": "Gatling Poison fires four poison peas at once.\n\n<color=black>Damage: </color><color=#8B0000>30×4/1.5s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Projectiles add 1 Poison value to zombies on hit.\n<color=black>•</color> If the zombie hit is already in a Poisoned state, creates a Toxic Cloud at the zombie's feet.</color>",
+      "introduce": "<align=left><color=black>At the neighborhood potluck, renowned linguist Gatling Poison proudly served a \"traditional recipe\" of 'pois' and 'poisson'. It tasted excellent, except everybody got food poisoning afterwards. To this day he still insists the 'poison' was part of the 'Gift'.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Split Poison</color>\n",
+      "sourceFieldsSha256": "61c628dc48162787ba9e2c9c539211a0647ec7594278368c924f74dca478a938"
     }
   ]
 }

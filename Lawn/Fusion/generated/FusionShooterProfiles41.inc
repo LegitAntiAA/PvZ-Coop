@@ -9,6 +9,8 @@ constexpr double source41Events6[] = {static_cast<double>(0.38333333f), static_c
 constexpr double source41Events7[] = {static_cast<double>(0.75f), static_cast<double>(1.0833334f)};
 constexpr double source41Events8[] = {static_cast<double>(0.75f)};
 constexpr double source41Events9[] = {static_cast<double>(0.41666666f), static_cast<double>(0.55f), static_cast<double>(0.68333334f), static_cast<double>(0.8333333f)};
+constexpr double source41Events10[] = {static_cast<double>(0.53333336f), static_cast<double>(1.0666667f)};
+constexpr double source41Events11[] = {static_cast<double>(0.6666667f), static_cast<double>(1.0f)};
 constexpr FusionShooterTimingProfile profiles41[] = {
     {0, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 0, "shoot", "Shoot", 0.1f},
     {6, 1.5f, source41Events1, 1.0, static_cast<double>(0.5f), true, 9, "shoot", "Shoot", 0.1f},
@@ -37,4 +39,9 @@ constexpr FusionShooterTimingProfile profiles41[] = {
     {1319, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 175, "shoot", "Shoot", 0.0f},
     {1322, 1.5f, source41Events5, 1.0, static_cast<double>(1.0f), true, 175, "shoot", "GatlingPea_head/Shoot", 0.0f},
     {1412, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 227, "shoot", "Shoot", 0.0f},
+    {1328, 1.5f, source41Events4, 1.100000023841858, static_cast<double>(1.0f), true, 177, "shoot", "headPos2/Shoot", 0.1f},
+    {1385, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 177, "shoot", "Shoot", 0.0f},
+    {1386, 1.5f, source41Events10, 2.0, static_cast<double>(1.3333334f), true, 177, "shoot", "Shoot", 0.0f},
+    {1387, 1.5f, source41Events11, 2.0, static_cast<double>(1.3333334f), true, 177, "shoot", "Shoot", 0.0f},
+    {1388, 1.5f, source41Events5, 1.0, static_cast<double>(1.0f), true, 177, "shoot", "GatlingPea_head/Shoot", 0.0f},
 };

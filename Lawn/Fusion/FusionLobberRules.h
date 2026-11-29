@@ -17,6 +17,20 @@ struct FusionLobberProfile
     double muzzleX, muzzleY;
     bool alternate = false;
 };
+// Explicit source4.1 policy; legacy lookup remains unchanged. Catalog owns activation.
+bool FusionSource41LobberPlant(uint16_t kind);
+bool FusionSource41LobberProjectile(uint16_t kind);
+const FusionLobberProfile* FindFusionSource41LobberProfile(uint16_t kind,bool alternate=false);
+const FusionLobberProfile* FindFusionSource41LobberProjectileProfile(uint16_t kind);
+const FusionShooterTimingProfile* FindFusionSource41LobberTiming(uint16_t kind,const char* state="shoot");
+bool FusionSource41LobberMetadataValid(uint16_t kind,int damage,int sunOnHit,ProjectileType type);
+bool TryGetFusionSource41LobberDamage(uint16_t kind,int base,bool targetSmall,bool firstArmor,int firstArmorHealth,int& damage);
+bool TryGetFusionSource41LobberSplashDamage(int base,int colliderCount,bool enhanced,int& damage);
+bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pixelsY);
+float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode=false);
+int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot);
+bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot);
+bool TryApplyFusionSource41LobberBounce(uint16_t kind,int priorHits,int firstArmorType,float& vx,float& vy);
 const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind);
 const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind, bool alternate);
 const FusionLobberProfile* FindFusionLobberProjectileProfile(uint16_t kind);

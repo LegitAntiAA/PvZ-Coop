@@ -4,6 +4,8 @@
 #include "FusionNativeSummon269.h"
 #include "FusionNativeDefender.h"
 #include "FusionDefenderRules.h"
+#include "FusionRecipe.h"
+#include "FusionNativePlacement.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -27,6 +29,17 @@ bool CurrentBoard(Board* board)
         if (board->mPlantRow[row] != PLANTROW_NORMAL && board->mPlantRow[row] != PLANTROW_POOL) return false;
     return true;
 }
+bool Source41CurrentZombie(Zombie* zombie)
+{
+    if(!zombie||!CurrentBoard(zombie->mBoard)||zombie->mApp!=zombie->mBoard->mApp||
+        zombie->mDead||zombie->mBodyHealth<=0||zombie->IsDeadOrDying()||
+        zombie->mRow<0||zombie->mRow>=Rows(zombie->mBoard)||
+        !std::isfinite(zombie->mPosX)||!std::isfinite(zombie->mPosY))return false;
+    const auto* source=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
+    return source&&TryGetFusionGarlicNpcPolicy41(source->kind,policy)&&policy.eat66==FusionGarlicVirtual41::Base&&!policy.driver13;
+}
+bool Source41HostZombie(Zombie* zombie)
+{return Source41CurrentZombie(zombie)&&!zombie->mNetGhost&&!zombie->mApp->NetIsClient()&&zombie->mApp->mGameScene==SCENE_PLAYING;}
 bool MachineRow(const Zombie* z,const GarlicActionState* state=nullptr)
 {const auto* d=GetNativeSourceZombieData(z);if(!state)state=GetNativeZombieGarlicData(z);return d&&state&&FusionSourceMachineRowMoving323(d->kind,*state);}
 bool CurrentZombie(Zombie* zombie,const GarlicActionState* movement=nullptr)
@@ -72,6 +85,42 @@ bool StartRow(Zombie* zombie,GarlicActionState& state,bool playSound)
         return true;
 }
 
+bool Source41RowStart(Zombie* zombie,GarlicActionState& state)
+{
+    const auto* data=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
+    if(!data||!TryGetFusionGarlicNpcPolicy41(data->kind,policy))return false;
+    const int from=zombie->mRow,status=GetNativeFusionZombieStatus(zombie);
+    // DeLayGarliced clears eatGarlic before the separate virtual67 call.
+    const bool garliced=FusionSource41GarlicedAllowed(policy,status,false,false);
+    int target=from;bool change=false;
+    if(garliced)
+    {
+        zombie->StopEating();
+        (void)RandRangeInt(102,103);zombie->mApp->PlayFoley(FOLEY_YUCK);
+        const auto compatible=[&](int row){return row>=0&&row<Rows(zombie->mBoard)&&
+            (zombie->mBoard->mPlantRow[row]==PLANTROW_POOL)==(zombie->mBoard->mPlantRow[from]==PLANTROW_POOL);};
+        GarlicRowPlan plan;if(!TryPlanFusionGarlicRow(from,Rows(zombie->mBoard),compatible(from-1),compatible(from+1),state.certainRow,plan))return false;
+        target=plan.randomZeroRow==plan.randomOneRow?plan.randomZeroRow:(RandRangeInt(0,1)==0?plan.randomZeroRow:plan.randomOneRow);
+        change=FusionSource41GarlicChangeRowAllowed(policy,status);
+    }
+    if(!TryCompleteFusionSource41GarlicWait(state,Rows(zombie->mBoard),garliced,change,from,target,
+        zombie->mPosY,zombie->GetPosYBasedOnRow(target)))return false;
+    if(garliced&&change&&target!=from){zombie->SetRow(target);SortingRow(zombie,target);}
+    LawnNet::NetTrace("Fusion source41 Garlic virtual67 zombie=%u kind=%u allowed=%d change=%d from=%d target=%d tick=%d",
+        zombie->mNetId,data->kind,garliced?1:0,change?1:0,from,target,zombie->mBoard->mMainCounter);
+    return true;
+}
+bool Source41Update(Zombie* zombie,GarlicActionState& state)
+{
+    if(!Source41HostZombie(zombie))return false;GarlicActionStep step;
+    if(FusionGarlicLogicalRow(state,zombie->mRow)!=zombie->mRow)return false;
+    if(!TryAdvanceFusionSource41GarlicAction(state,Rows(zombie->mBoard),zombie->mBoard->mPaused,
+        zombie->mPosY,zombie->GetPosYBasedOnRow(zombie->mRow),step))return false;
+    if(step.positionChanged){zombie->mPosY=step.positionY;zombie->mY=static_cast<int>(step.positionY);}
+    if(step.rowStartDue&&!Source41RowStart(zombie,state))return false;
+    return RestoreNativeGarlicPresentation(zombie,state);
+}
+
 }
 bool IsNativeGarlicPlant(const Plant* plant)
 {
@@ -80,13 +129,56 @@ bool IsNativeGarlicPlant(const Plant* plant)
     return data && IsFusionGarlicKind(data->kind) && GetNativeSeedForPlant(data->kind) != SEED_NONE &&
         plant->mSeedType == GetNativeSeedForPlant(data->kind);
 }
+bool IsNativeSource41GarlicKind(uint16_t kind)
+{
+    GarlicBitePlan plan;
+    return GetNativeSeedForPlant(kind)!=SEED_NONE&&
+        TryGetFusionSource41GarlicBitePlan(kind,0,false,plan,FusionUsesSource41Plant(kind));
+}
+bool IsNativeSource41GarlicPlant(const Plant* plant)
+{
+    const auto* data=plant?GetNativePlantData(plant):nullptr;
+    return data&&CurrentBoard(plant->mBoard)&&GetNativeSeedForPlant(data->kind)!=SEED_NONE&&
+        plant->mSeedType==GetNativeSeedForPlant(data->kind)&&
+        IsNativeSource41GarlicKind(data->kind);
+}
+bool IsNativeSource41GarlicTapPlant(const Plant* plant)
+{
+    const auto* data=plant?GetNativePlantData(plant):nullptr;
+    return data&&(data->kind==1386||data->kind==1387)&&IsNativeSource41GarlicPlant(plant);
+}
+bool TryActivateNativeSource41Garlic(Plant* plant,int slot)
+{
+    if(!IsNativeSource41GarlicTapPlant(plant)||plant->mDead||plant->mNetGhost||
+       plant->mApp->NetIsClient()||plant->mBoard->mPaused||plant->mApp->mGameScene!=SCENE_PLAYING||
+       !plant->mIsOnBoard||plant->mPlantHealth<=0||plant->mStateCountdown!=0)return false;
+    const auto* data=GetNativePlantData(plant);
+    if(slot<0||slot>=int(kFusionBankPlayers)||(data->owner!=slot&&data->owner!=LawnNet::NET_SHARED_OWNER))return false;
+    const auto* recipe=FindFusionRecipe(data->kind,0);
+    const uint16_t result=data->kind==1386?1387:1388;
+    if(!recipe||recipe->result!=result||GetNativeSeedForPlant(result)==SEED_NONE)return false;
+    NativePlantData incoming;incoming.kind=0;incoming.packetId=data->packetId;
+    incoming.owner=data->owner;incoming.randomOrigin=data->randomOrigin;
+    const uint16_t oldId=plant->mNetId;const uint32_t oldToken=data->instanceToken;
+    auto* board=plant->mBoard;
+    // The source mouse operation supplies virtual Pea0 to the same CheckMix
+    // transaction. It consumes no SeedPacket and has no sun/coin debit.
+    auto* child=TryPlaceNativeFusionPlant(board,plant->mPlantCol,plant->mRow,incoming,oldId,
+        data->owner==LawnNet::NET_SHARED_OWNER?-1:slot,oldToken);
+    if(!child)return false;
+    const auto* bound=GetNativePlantData(child);
+    LawnNet::NetTrace("Fusion Garlic41 tap old=%u token=%u child=%u token=%u kind=%u cooldown=%d sun=%d coins=%d slot=%d",
+        oldId,oldToken,child->mNetId,bound?bound->instanceToken:0,result,child->mStateCountdown,board->mSunMoney,GetNativeContext(board)->money,slot);
+    return true;
+}
 bool CanBeginNativeGarlicBite(Zombie* zombie, Plant* victim, const GarlicActionState& state)
 {
     return IsNativeGarlicPlant(victim) && HostZombie(zombie) && !NativeSummon269RejectStatus(zombie) && zombie->mBoard == victim->mBoard &&
         !zombie->mBoard->mPaused && !zombie->IsImmobilizied() && !victim->mDead && !victim->mNetGhost &&
         victim->mIsOnBoard && victim->mPlantHealth > 0 && victim->mPlantCol >= 0 &&
         victim->mPlantCol < victim->mBoard->GetColumnCount() && victim->mRow == zombie->mRow &&
-        ValidateFusionGarlicAction(state,Rows(zombie->mBoard)) && state.phase == GarlicActionPhase::Idle;
+        ValidateFusionGarlicAction(state,Rows(zombie->mBoard)) &&
+        (state.phase==GarlicActionPhase::Idle || (state.policy==FusionGarlicPolicy::Source41&&!state.waitTicks));
 }
 NativeGarlicBiteResult BeginNativeGarlicBite(Zombie* zombie, Plant* victim, GarlicActionState& state, int& damage)
 {
@@ -99,8 +191,34 @@ NativeGarlicBiteResult BeginNativeGarlicBite(Zombie* zombie, Plant* victim, Garl
         zombie->mNetId,victim->mNetId,data->kind,damage,state.certainRow?1:0,state.waitTicks,zombie->mBoard->mMainCounter);
     return NativeGarlicBiteResult::Started;
 }
+NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie* zombie,Plant* victim,int& damage,bool reduced)
+{
+    if(!IsNativeSource41GarlicPlant(victim))return NativeGarlicBiteResult::NotGarlic;
+    const auto* plantData=GetNativePlantData(victim);
+    if(!Source41HostZombie(zombie)||zombie->mBoard!=victim->mBoard||zombie->mBoard->mPaused||
+        victim->mDead||victim->mNetGhost||!victim->mIsOnBoard||victim->mPlantHealth<=0||victim->mRow!=zombie->mRow||
+        victim->mPlantCol<0||victim->mPlantCol>=victim->mBoard->GetColumnCount())return NativeGarlicBiteResult::HandledBlocked;
+    const auto* source=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
+    const auto* existing=GetNativeZombieGarlicData(zombie);
+    const bool changing=existing&&existing->policy==FusionGarlicPolicy::Reference231&&existing->phase==GarlicActionPhase::Moving;
+    if(!TryGetFusionGarlicNpcPolicy41(source->kind,policy)||!FusionSource41EatGarlicAllowed(policy,
+        GetNativeFusionZombieStatus(zombie),source->beforeDying,changing,existing&&existing->waitTicks))return NativeGarlicBiteResult::HandledBlocked;
+    auto* state=GetOrCreateNativeZombieGarlicData(zombie,FusionGarlicPolicy::Source41);
+    if(!state||!TryBeginFusionSource41GarlicAction(plantData->kind,GetNativeDefenderPotKind(victim),reduced,
+        Rows(zombie->mBoard),*state,damage,true))return NativeGarlicBiteResult::HandledBlocked;
+    (void)RandRangeInt(8,9);
+    LawnNet::NetTrace("Fusion source41 Garlic virtual66 zombie=%u kind=%u plant=%u sourceKind=%u damage=%d wait=%u tick=%d",
+        zombie->mNetId,source->kind,victim->mNetId,plantData->kind,damage,state->waitTicks,zombie->mBoard->mMainCounter);
+    return NativeGarlicBiteResult::Started;
+}
 bool RestoreNativeGarlicPresentation(Zombie* zombie, const GarlicActionState& state)
 {
+    if(state.policy==FusionGarlicPolicy::Source41)
+    {
+        if(!Source41CurrentZombie(zombie)||!ValidateFusionGarlicAction(state,Rows(zombie->mBoard))||
+            FusionGarlicLogicalRow(state,zombie->mRow)!=zombie->mRow||!zombie->mApp->ReanimationTryToGet(zombie->mBodyReanimID))return false;
+        zombie->ShowYuckyFace(state.faceTicks!=0);SortingRow(zombie,zombie->mRow);return true;
+    }
     if (!FusionGarlicActionActive(state))
     {
         if (!zombie || !zombie->mBoard || !ValidateFusionGarlicAction(state,Rows(zombie->mBoard)) || !zombie->mApp ||
@@ -135,6 +253,7 @@ bool BeginNativeGarliced(Zombie* zombie,bool certainRow)
 }
 bool UpdateNativeGarlicAction(Zombie* zombie, GarlicActionState& state, float speed)
 {
+    if(state.policy==FusionGarlicPolicy::Source41)return Source41Update(zombie,state);
     if (!HostZombie(zombie) || !std::isfinite(speed) || speed < 0 || !zombie->mApp->ReanimationTryToGet(zombie->mBodyReanimID)) return false;
     if (FusionGarlicLogicalRow(state,zombie->mRow) != zombie->mRow) return false;
     GarlicActionStep step;

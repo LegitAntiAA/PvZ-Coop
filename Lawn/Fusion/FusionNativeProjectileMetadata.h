@@ -37,6 +37,7 @@ inline bool NativeNew268ProjectileExtrasClear(const NativeProjectileData& d)
 {return !d.sunOnHit&&!d.fireState&&!d.lastTorchId&&!d.lastTorchToken&&!d.melonEnhanced&&!d.effectVariant;}
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& data)
 {
+    if(const auto* p=FindFusionSource41LobberProjectileProfile(data.kind))return p->nativeType;
     if(data.kind==91)return PROJECTILE_SPIKE;
     if(data.kind==30)return PROJECTILE_PEA;
     if(FusionStar269ProjectileClass(data.kind))return PROJECTILE_STAR;
@@ -58,6 +59,7 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& d
 
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(FusionSource41LobberProjectile(data.kind))return MOTION_LOBBED;
     if(data.sourceUnmodifiedDamage369){NativeProjectileData raw;if(!NormalizeNativeTravelProjectile369(data,raw))return MOTION_STRAIGHT;return NativeProjectileMetadataMotion(raw);}
     if((data.kind==0||data.kind==1||data.kind==11)&&data.specialType==9)return MOTION_BACKWARDS;
     if(data.kind==3&&data.specialType==9)return MOTION_BACKWARDS;
@@ -93,7 +95,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if (data.kind == 92) return MOTION_PUFF;
     if (data.kind == 28 && data.specialType == 1) return MOTION_LOBBED;
     if (data.kind == 12 && (data.specialType == kFusionThreeUpper || data.specialType == kFusionThreeLower)) return MOTION_THREEPEATER;
-    if ((data.kind == 0 || data.kind == 15 || data.kind == 97 || data.kind==105 || data.kind==108 || data.kind==109) &&
+    if ((data.kind == 0 || data.kind == 15 || data.kind == 97 || data.kind==105 || data.kind==108 || data.kind==109 || data.kind==177) &&
         (data.specialType == kFusionThreeUpper || data.specialType == kFusionThreeLower))
         return MOTION_THREEPEATER;
     if (FindFusionLobberProjectileProfile(data.kind)) return MOTION_LOBBED;
@@ -105,12 +107,18 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(const auto* source=FindFusionSource41LobberProjectileProfile(data.kind))
+        return FusionUsesSource41Plant(source->kind)&&FusionFindBullet(data.kind)&&
+            FusionSource41LobberMetadataValid(data.kind,data.damage,data.sunOnHit,type)&&motion==MOTION_LOBBED&&
+            !data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.isZombieBullet&&!data.hitLatched&&
+            !data.umbrellaed&&!data.goldAttracted&&(data.kind==157?data.effectVariant<=1:!data.effectVariant)&&
+            ((data.kind==172||data.kind==173)||!data.melonEnhanced);
     if(NativeMore269MetadataValid(data,type,motion))return true;
     if(FusionSource41SharedProjectile(data.kind))
         return FusionStraightProjectileMetadataValid(data.kind,type,data.damage,0) && !data.sunOnHit &&
-            !data.specialType && !data.fireState && !data.lastTorchId && !data.lastTorchToken &&
+            FusionSource41SharedProjectilePhaseValid(data.kind,data.specialType,motion) && !data.fireState && !data.lastTorchId && !data.lastTorchToken &&
             !data.melonEnhanced && !data.effectVariant && !data.isZombieBullet && !data.hitLatched &&
-            !data.umbrellaed && !data.goldAttracted && motion==MOTION_STRAIGHT;
+            !data.umbrellaed && !data.goldAttracted;
 
     if(data.kind==14)return FusionHypno269ProjectileMetadataValid(data.kind,data.damage,data.specialType)&&
         !data.sunOnHit&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&!data.effectVariant&&
@@ -266,7 +274,7 @@ inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
     if(data.isZombieBullet||data.hitLatched)return false;
     if(data.umbrellaed)
     {
-        if(!FindFusionLobberProjectileProfile(data.kind)||motion!=MOTION_LOBBED||data.damage<0)return false;
+        if((!FindFusionLobberProjectileProfile(data.kind)&&!FindFusionSource41LobberProjectileProfile(data.kind))||motion!=MOTION_LOBBED||data.damage<0)return false;
         // Source int damage truncates after the one-shot float multiplier1.75.
         // Reconstruct its only possible integer input, then validate the full
         // original family contract. Unrelated kinds cannot claim this flag.

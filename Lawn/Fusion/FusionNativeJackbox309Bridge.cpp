@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeDryGround353.h"
 #include "FusionNativeJackbox309Bridge.h"
@@ -395,7 +396,7 @@ bool ApplyNativeJackbox309Armor(Zombie* z,int damage,int& remaining)
     if(!TryGetFusionJackbox300ArmorStage(30,after,z->mHelmMaxHealth,d->firstArmorStage,stage,sprite))return true;
     if(after==0&&!NativeJackbox309FirstArmorFall(z))return true;
     z->mHelmHealth=after;d->firstArmorStage=stage;
-    if(after==0)z->mHelmType=HELMTYPE_NONE;
+    if(after==0){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
     remaining=damage>=hp?damage-hp:0;return true;
 }
 bool FilterNativeJackbox309Damage(const Zombie* z,int incoming,int& filtered)

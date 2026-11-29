@@ -6,6 +6,9 @@
 
 namespace LawnFusion
 {
+enum class MiasmaSourceLayer41:uint8_t {Zombie=0,Plant=1};
+inline bool MiasmaSourceLayerValid41(MiasmaSourceLayer41 value)
+{return value==MiasmaSourceLayer41::Zombie||value==MiasmaSourceLayer41::Plant;}
 constexpr int kFusionZombieSourcePreset = 2;
 constexpr float kFusionZombieMinimumOriginSpeed = .9f;
 constexpr float kFusionZombieMaximumOriginSpeed = 1.8f;

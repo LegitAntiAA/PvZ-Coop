@@ -3,6 +3,8 @@
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeGarlic.h"
+#include "FusionNativeCherryShooter.h"
 #include "FusionNativeExtras268.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeLastPlants269.h"
@@ -91,6 +93,12 @@ bool Source41ReplacementProjectile(const Projectile* p)
         (FusionUsesSource41Plant(1052) || FusionUsesSource41Plant(902)) &&
         NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType);
 }
+bool Source41GarlicProjectile(const Projectile* p)
+{
+    const auto* data=GetNativeProjectileData(p);
+    return data&&data->kind==177&&FusionSource41SharedProjectile(data->kind)&&
+        NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType);
+}
 bool Source41ThreeProjectile(const Projectile* p)
 {
     const auto* data=GetNativeProjectileData(p);
@@ -99,7 +107,7 @@ bool Source41ThreeProjectile(const Projectile* p)
     // These phase tuples have only these current native producers. Require the
     // complete producer closure, rather than change an unreviewed producer
     // which happens to share its payload. No caster field or wire is invented.
-    if (Source41ReplacementProjectile(p)) return true;
+    if (Source41ReplacementProjectile(p)||Source41GarlicProjectile(p)) return true;
     if ((data->kind==0 || data->kind==15 || data->kind==97) &&
         (data->specialType==kFusionThreeUpper || data->specialType==kFusionThreeLower))
         return FusionUsesSource41Plant(14) && FusionUsesSource41Plant(1058) &&
@@ -503,7 +511,7 @@ bool UpdateNativeBatchAction(Plant* plant)
     if (family==FusionBatchActionFamily::Doom || family==FusionBatchActionFamily::Jalapeno || family==FusionBatchActionFamily::Hypno) return true;
     auto* data=GetNativePlantData(plant);
     if (family==FusionBatchActionFamily::Threepeater && plant->mState==STATE_READY && !plant->mStateCountdown)
-    { Emit(plant,0,plant->mRow); plant->mState=STATE_NOTREADY; }
+    { Emit(plant,FusionUsesSource41Plant(data->kind)?Timing(plant)->projectileKind:0,plant->mRow); plant->mState=STATE_NOTREADY; }
     if (family==FusionBatchActionFamily::Scaredy)
     {
         const bool nearby=NearScaredy(plant);
@@ -590,9 +598,10 @@ bool DispatchNativeBatchShot(Plant* plant)
         else if (profile->family==FusionBatchActionFamily::AdaptiveFume && plant->mState==STATE_KERNELPULT_BUTTER) HitFume(plant);
         else if (profile->family==FusionBatchActionFamily::Threepeater)
         {
-            Emit(plant,0,plant->mRow);
-            if (plant->mRow<GetNativeFusionRowCount(plant->mBoard)-1) Emit(plant,0,plant->mRow+1,kFusionThreeLower);
-            if (plant->mRow>0) Emit(plant,0,plant->mRow-1,kFusionThreeUpper);
+            const uint16_t payload=FusionUsesSource41Plant(data->kind)?timing->projectileKind:0;
+            Emit(plant,payload,plant->mRow);
+            if (plant->mRow<GetNativeFusionRowCount(plant->mBoard)-1) Emit(plant,payload,plant->mRow+1,kFusionThreeLower);
+            if (plant->mRow>0) Emit(plant,payload,plant->mRow-1,kFusionThreeUpper);
             if (plant->mRow==0 || plant->mRow==GetNativeFusionRowCount(plant->mBoard)-1)
             { plant->mState=STATE_READY; plant->mStateCountdown=21; } // This frame's common-- leaves20; Invoke is wall-time, independent of Speed.
         }
@@ -625,6 +634,12 @@ bool ApplyNativeBatchSpecial(Plant* plant)
     ApplyNativeBatchDoomAt(board,x,y,col,row,profile->damage,true,profile->kind==1040);
     return true;
 }
+bool IsNativePlantActivationTarget(const Plant* plant)
+{
+    const auto* data=GetNativePlantData(plant);
+    return data&&(data->kind==1043||IsNativeSource41GarlicTapPlant(plant));
+}
+
 bool TryActivateNativeDoomFume(Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
@@ -845,7 +860,7 @@ bool GetNativeBatchProjectileCenter(const Projectile* p,float& x,float& y)
     return std::isfinite(x) && std::isfinite(y);
 }
 bool IsNativeSource41Projectile(const Projectile* p)
-{ return Source41SunProjectile(p) || Source41ReplacementProjectile(p) || Source41ThreeProjectile(p); }
+{ return Source41SunProjectile(p) || Source41ReplacementProjectile(p) || Source41ThreeProjectile(p) || Source41GarlicProjectile(p); }
 bool MoveNativeSource41Projectile(Projectile* p)
 {
     if (!IsNativeSource41Projectile(p)) return false;
@@ -947,6 +962,7 @@ bool NativeBatchProjectileExpired(const Projectile* p)
     const double y=2.3-(p->mPosY+p->mPosZ+20-(b->GridToPixelY(0,0)+50))/pixelsY;
     const double bottom=2.3-(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)-b->GridToPixelY(0,0))/pixelsY-.6;
     const auto* data=GetNativeProjectileData(p);
+    if(Source41GarlicProjectile(p))return NativeTimedPeaProjectileExpired(p);
     if (Source41ReplacementProjectile(p) && (data->specialType==1 || data->specialType==2))
         return FusionStraightProjectileExpired(*FindFusionStraightProjectileProfile(1),x,y,p->mProjectileAge,
             -10,1.35*(b->GetColumnCount()-1)-4.8+1.85,bottom,6.5,data->specialType);

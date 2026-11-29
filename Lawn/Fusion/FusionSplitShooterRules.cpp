@@ -1,4 +1,5 @@
 #include "FusionSplitShooterRules.h"
+#include "FusionCatalog.h"
 #include "FusionStraightProjectileRules.h"
 #include <cmath>
 
@@ -6,6 +7,11 @@ namespace LawnFusion
 {
 namespace
 {
+constexpr FusionSplitEmissionSpec source41GarlicSplit[] = {
+    {1387,0,177,0,0,1,"PeaShooter_Head/Shoot2"},
+    {1387,0,177,0,0,0,"Shoot"},
+    {1387,1,177,0,0,1,"PeaShooter_Head/Shoot2"}
+};
 constexpr FusionSplitEmissionSpec splitPea[] = {
     {1090,0,0,-.9703125f,.600305796f,1},
     {1090,0,0,.514f,.6003f,0},
@@ -32,6 +38,7 @@ std::span<const FusionSplitEmissionSpec> GetFusionSplitEmissionSpecs(uint16_t ki
 {
     switch (kind)
     {
+    case 1387: return FusionUsesSource41Plant(kind) ? std::span<const FusionSplitEmissionSpec>(source41GarlicSplit) : std::span<const FusionSplitEmissionSpec>();
     case 1090: return splitPea;
     case 1108: return cherrySplit;
     case 1153: return splitPuff;

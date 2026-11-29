@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 #include <array>
+#include "FusionMiasmaRootShapes41.h"
 #include "../../SexyAppFramework/Rect.h"
 
 class Board;
@@ -39,7 +40,9 @@ public:
     bool Draw(Sexy::Graphics* graphics, Zombie* zombie) const;
     bool Node(const Zombie*,const char* path,float& x,float& y,bool* active=nullptr,bool actualBodyPose=false) const;
     bool CanQueryRoot(uint16_t kind) const;
+    bool SupportsSmall41(uint16_t kind) const;
     bool Box313(const Zombie*,FusionAnimationBoxCollider303&,float* rootX=nullptr,float* rootY=nullptr) const;
+    bool MiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>&,uint8_t&,bool&) const;
     bool Matrix313(const Zombie*,const char*,std::array<float,6>&) const;
 
 private:
@@ -62,6 +65,8 @@ bool GetNativeSourceZombie269NodeActivity(const Zombie*,const char*,bool&);
 // a lethal hit before PlayDeathAnim changes it. Never select a pose from HP.
 bool GetNativeSourceZombieLimbBirthPoint276(const Zombie*,const char*,float&,float&);
 bool CanQueryNativeSourceZombieRoot273(Board*,uint16_t kind);
+// No actor/fact mutation: current model must support the whole visible operation.
+bool CanProjectNativeSourceSmall41(Board*,uint16_t kind);
 // SAME sampled runtime options as Draw/Node. Box corners remain source units
 // relative to the placed root. Kirov26 genuinely has no BoxCollider2D.
 bool GetNativeSourceZombieBox313(const Zombie*,FusionAnimationBoxCollider303&);
@@ -69,6 +74,7 @@ bool GetNativeSourceZombieBox313(const Zombie*,FusionAnimationBoxCollider303&);
 bool GetNativeSourceZombieBody313(const Zombie*,FusionAnimationBoxCollider303&,float& rootX,float& rootY);
 // Complete source node transform composed once into Board pixels, [a,b,c,d,x,y].
 // Local UID and opaque host token remain outside presentation calculations.
+bool QueryNativeMiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>& boardPoints,uint8_t& count,bool& active);
 bool GetNativeSourceZombieMatrix313(const Zombie*,const char* nodePath,std::array<float,6>&);
 }
 

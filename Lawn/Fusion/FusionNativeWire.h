@@ -9,14 +9,52 @@
 #include "FusionBoss361Wire.h"
 #include "FusionNativeCapturedSourcePlant314.h"
 #include <cmath>
+#include <limits>
 
 namespace LawnNet { class NetBuffer; }
 
 namespace LawnFusion
 {
-constexpr uint16_t kNativeFusionSnapshotVersion=32;
+constexpr uint16_t kNativeFusionSnapshotVersion=33;
 constexpr size_t kNativeFusionSnapshotHeaderBytes=24;
 constexpr size_t kNativeFusionSnapshotMaximumDecodedBytes=2*1024*1024;
+
+// Capture the real host native clock only after its full-generation identity
+// is established. Other families retain their own native clocks and zero mirror.
+inline bool TryCaptureNativePlantAbilityCooldown41(const NativePlantData& before,
+    uint32_t generation,int actualCountdown,NativePlantData& out)
+{
+    if(!generation||before.instanceToken!=generation||!NativePlantAbilityCooldown41Valid(before))return false;
+    auto captured=before;
+    if(NativePlantHasSourceAbilityCooldown41(before.kind))
+    {if(actualCountdown<0||actualCountdown>1500)return false;captured.sourceAbilityCooldown41=uint16_t(actualCountdown);}
+    out=captured;return true;
+}
+
+// Host-only mirror capture: raw projectile age/velocity are NOT in35B wire.
+inline bool TryCaptureNativeMiasma41(const NativeWorld269Miasma41State& before,uint32_t generation,
+    int age,float vx,float vy,float vz,float az,NativeWorld269Miasma41State& out)
+{
+    auto s=before;s.ageTicks=age;
+    if(!generation||s.instanceToken!=generation||!NativeWorld269Miasma41StateValid(s)||
+       vx!=0||vy!=0||vz!=0||az!=0)return false;
+    out=s;return true;
+}
+// Only actually transmitted raw fields; caller supplies native render order.
+inline bool NativeMiasma41RawValid(int rows,int row,int type,int motion,float x,float y,float z,
+    float shadow,float rotation,float rotationSpeed,uint8_t flags,int order,int expectedOrder)
+{
+    return (rows==5||rows==6)&&row>=0&&row<rows&&type==PROJECTILE_PEA&&motion==MOTION_STAR&&
+        std::isfinite(x)&&std::isfinite(y)&&std::isfinite(z)&&std::isfinite(shadow)&&
+        x>=-1024&&x<=2048&&y>=-1024&&y<=2048&&std::abs(shadow)<=4096&&z==0&&
+        rotation==0&&rotationSpeed==0&&!(flags&~1)&&order==expectedOrder&&std::abs(shadow-(y+20))<=.001f;
+}
+inline bool TryRegisterNativeMiasma41Row(int row,int rows,uint8_t& mask)
+{
+    if((rows!=5&&rows!=6)||row<0||row>=rows||(mask&(1u<<row)))return false;
+    mask|=uint8_t(1u<<row);return true;
+}
+
 struct NativeWheat269Snapshot {bool isFromWheat=false;float wheatTime=0;};
 struct NativeRollingActor269Snapshot:NativeRollingActor269State {int health=4000;}; // Actual native HP mirror, including source negative HP.
 // Pure admission of actual native raw fields; no timer or actor is duplicated.
@@ -108,6 +146,7 @@ struct NativeSnapshotFrame
     std::vector<NativeSnapshotRecord<NativeWorldRemainder269ShotState>> worldRemainder269Shots;
     // Source flag/time on the same real plant; host-only lastTick is never serialized.
     std::vector<NativeSnapshotRecord<NativeWheat269Snapshot>> wheatPlants269;
+    std::vector<NativeSnapshotRecord<NativeWorld269Miasma41State>> worldMiasmas41;
 };
 
 bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame,

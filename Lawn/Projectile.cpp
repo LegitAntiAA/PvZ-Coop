@@ -478,7 +478,7 @@ bool HandleNativeWorldSource91Collision(Projectile* p)
 void Projectile::CheckForCollision()
 {
     if(LawnFusion::IsNativeWorldRemainder269Aux(this)||LawnFusion::IsNativeLastPlants269KelpProjectile(this)||HandleNativeWorldSource91Collision(this))return;
-    if(LawnFusion::IsNativeCompanion269(this)||LawnFusion::IsNativeWorld269Beam(this))return;
+    if(LawnFusion::IsNativeCompanion269(this)||LawnFusion::IsNativeWorld269Beam(this)||LawnFusion::IsNativeWorld269Miasma41(this))return;
     if(LawnFusion::HandleNativeRemainingLeaves269Collision(this))return;
     if(LawnFusion::HandleNativeCompanion269ShotCollision(this))return;
     if (LawnFusion::HandleNativeStar269ProjectileCollision(this) ||
@@ -1175,7 +1175,7 @@ void Projectile::UpdateMotion()
 {
     if(LawnFusion::UpdateNativeDayZombie273HostileProjectile(this,LawnFusion::GetNativeDayZombie273Hooks()))return;
     if(LawnFusion::UpdateNativeSourceSuperCherryProjectile(this,LawnFusion::QueueNativeSuperCherryStart))return;
-    if(LawnFusion::UpdateNativeWorldRemainder269Aux(this)||LawnFusion::MoveNativeLastPlants269KelpProjectile(this))return;
+    if(LawnFusion::UpdateNativeWorld269Miasma41(this)||LawnFusion::UpdateNativeWorldRemainder269Aux(this)||LawnFusion::MoveNativeLastPlants269KelpProjectile(this))return;
     if(LawnFusion::MoveNativeWorldRemainder269Source91(this)){if(!mDead)HandleNativeWorldSource91Collision(this);return;}
     if(LawnFusion::MoveNativeRemainingLeaves269Projectile(this)){if(!mDead)LawnFusion::HandleNativeRemainingLeaves269Collision(this);return;}
     if(LawnFusion::MoveNativeGoldMagnet269Projectile(this)){if(!mDead)CheckForCollision();return;}
@@ -1585,6 +1585,12 @@ void Projectile::DoImpact(Zombie* theZombie)
 void Projectile::Update()
 {
     if(LawnFusion::UpdateNativeSourceObstacle313(this))return;
+    if(LawnFusion::IsNativeWorld269Miasma41(this))
+    {
+        if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==GameScenes::SCENE_PLAYING)++mProjectileAge;
+        LawnFusion::UpdateNativeWorld269Miasma41(this);
+        return;
+    }
 	mProjectileAge++;
 	if (mApp->mGameScene != GameScenes::SCENE_PLAYING && !mBoard->mCutScene->ShouldRunUpsellBoard())
 		return;
@@ -1647,6 +1653,7 @@ void Projectile::Update()
 //0x46E540
 void Projectile::Draw(Graphics* g)
 {
+    if(LawnFusion::IsNativeWorld269Miasma41(this))return;
 	Graphics gProj(*g);
     if(LawnFusion::DrawNativeSourceObstacle313(&gProj,this))return;
 	if(LawnFusion::DrawNativeCompanion269(&gProj,this))return;
@@ -1817,6 +1824,7 @@ void Projectile::Draw(Graphics* g)
 //0x46E8C0
 void Projectile::DrawShadow(Graphics* g)
 {
+    if(LawnFusion::IsNativeWorld269Miasma41(this))return;
     if(LawnFusion::GetNativeSourceObstacle313(this))return;
 	if(LawnFusion::IsNativeCompanion269(this)||LawnFusion::IsNativeWorld269Beam(this))return;
 	if (LawnFusion::IsNativeCannon268Projectile(this)) return; // Source way14 owns its phase-visible shadow.

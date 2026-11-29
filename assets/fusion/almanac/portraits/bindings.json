@@ -4693,6 +4693,66 @@
       "unsupportedReason": null
     },
     {
+      "group": "plants",
+      "id": 1328,
+      "prefab": "Resources/Plants/ThreePeater/GarlicThreePeater/GarlicThreePeaterpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/ThreePeater/GarlicThreePeater/GarlicThreePeaterpreview.prefab",
+        "sha256": "f614f4928eea0336431f2f189367dcdb49c1f3c9606950d41de2ad9f9a8c5714"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1385,
+      "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicPeapreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicPeapreview.prefab",
+        "sha256": "2de4fa9cb020d9a7803170dcebecc19e3b8993bcf2c27fb2d9a788bc5c451ff0"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1386,
+      "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicRepeaterpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicRepeaterpreview.prefab",
+        "sha256": "7a36fb01f87278fd6ca28b99ddb0842f870ca1baa2be7d2b6ff9d534766bdb52"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1387,
+      "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicSplitpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicSplitpreview.prefab",
+        "sha256": "a3f02799517ecdb46c5e2e136e3868d17755b7a34494ed045f98e97e64ebcb2e"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1388,
+      "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicGatlingpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PeaShooter/GarlicPea/GarlicGatlingpreview.prefab",
+        "sha256": "97626aef83de1aac834e87c4972f94d1eca77ab4bc89a23d9b408f897ad7ec01"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
       "group": "zombies",
       "id": 0,
       "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",

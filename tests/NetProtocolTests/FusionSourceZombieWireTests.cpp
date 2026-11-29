@@ -30,13 +30,13 @@ void Check(bool condition,int line)
 }
 #define CHECK(condition) Check(!!(condition),__LINE__)
 constexpr uint32_t kEpoch = 19;
-constexpr size_t kHeaderBytes = kNativeFusionSnapshotHeaderBytes, kSourceRecordBytes = 55;
+constexpr size_t kHeaderBytes = kNativeFusionSnapshotHeaderBytes, kSourceRecordBytes = 60;
 // FNS30 empty tail AFTER sourceZombies, independently counted from the wire
 // contract:26 family-vector U16 counts (including Boss361), remainder Board
 // Bool+3I32+pending U16, GoldHypno Bool, source/extended ledger4x32 bits,
 // BossRoom9Bool+2U16+3x32+2F32, and the absent Travel369 Bool.
-constexpr size_t kEmptyEquipmentTailBytes = 26*2+(1+3*4+2)+1+4*4+(9+2*2+3*4+2*4)+1;
-static_assert(kEmptyEquipmentTailBytes==118);
+constexpr size_t kEmptyEquipmentTailBytes = 26*2+(1+3*4+2)+1+4*4+(9+2*2+3*4+2*4)+1+2;
+static_assert(kEmptyEquipmentTailBytes==120);
 constexpr size_t kDisabledAdventureSessionBytes=1; // FNS26, between temporaryLightLevel and Garlic count.
 const std::vector<FusionBankEligibleCard> eligible = {{0,false,100,7.5f},{1,false,50,7.5f}};
 
@@ -214,12 +214,12 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     // All byte truncations, including the appended record's final target token.
     for (size_t length=0;length<wire.Size();++length)
     { auto truncated=wire; truncated.mData.resize(length); RejectWireAtomically(truncated); }
-    for (uint16_t version : {uint16_t(13),uint16_t(14),uint16_t(15),uint16_t(16),uint16_t(17),uint16_t(18),uint16_t(19),uint16_t(20),uint16_t(21),uint16_t(22),uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(30),uint16_t(31),uint16_t(kNativeFusionSnapshotVersion+1)})
+    for (uint16_t version : {uint16_t(13),uint16_t(14),uint16_t(15),uint16_t(16),uint16_t(17),uint16_t(18),uint16_t(19),uint16_t(20),uint16_t(21),uint16_t(22),uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(30),uint16_t(31),uint16_t(32),uint16_t(kNativeFusionSnapshotVersion+1)})
     { auto wrongVersion=wire; PutU16(wrongVersion,4,version); RejectWireAtomically(wrongVersion); }
     // FNS18 action record id2+mask1+scale4+Doom/JalaedBool2+poisonI32*3+waterGrapI32*2 precedes the unchanged
     // coin/glove/money/light/Garlic/source tail. Noncanonical Bool must reject
     // without exposing an otherwise valid sourceZombie/body update.
-    constexpr size_t actionRecordBytes=29;
+    constexpr size_t actionRecordBytes=45;
     const size_t firstAction=sourceCount-2-kDisabledAdventureSessionBytes-2-4-(kFusionBankPlayers*6+4)-2-frame.zombieActions.size()*actionRecordBytes;
     const size_t secondAction=firstAction+actionRecordBytes;
     CHECK(wire.mData[sourceCount-2-kDisabledAdventureSessionBytes]==0&&U16(wire,sourceCount-2)==0);

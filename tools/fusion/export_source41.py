@@ -18,10 +18,10 @@ REPO=Path(__file__).resolve().parents[2]
 # This list controls a native migration batch, never the full source catalog.
 FIRST_FAMILY_PLANTS=(0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,
                      1025,1026,1032,1034,1035,1037,1038,1042,1046,1052,1053,
-                     1055,1058,1182,1263,1284,1319,1322,1412)
-FIRST_FAMILY_BULLETS=(105,108,109,175,227)
+                     1055,1058,1182,1263,1284,1319,1322,1328,1385,1386,1387,1388,1412)
+FIRST_FAMILY_BULLETS=(105,108,109,175,227,177)
 # New source IDs append after every frozen native catalog/dense index.
-FIRST_FAMILY_APPENDED_PLANTS=(1319,1322,1412,1263,1284)
+FIRST_FAMILY_APPENDED_PLANTS=(1319,1322,1412,1263,1284,1328,1385,1386,1387,1388)
 FIRST_FAMILY_ZOMBIES=(55,84,85)
 
 def require(condition,message):
@@ -288,11 +288,11 @@ def first_family(files):
                 str(v['damage']),str(v['maxHealth']),cpp_float(v['rechargeSeconds']),str(v['sunCost']),'true','true']
         native.append('    {'+', '.join(values)+'},\n')
     native.append('};\nstatic constexpr FusionEntityName kFusionSource41FirstBullets[] = {\n')
-    for ident in FIRST_FAMILY_BULLETS:
+    for ident in sorted(FIRST_FAMILY_BULLETS):
         require(ident in bullets,'Missing first-family bullet '+str(ident))
         name=cpp_string(bullets[ident]['name'])
         native.append('    {'+str(ident)+', '+name+', '+name+'},\n')
-    native.append('};\nstatic constexpr FusionAlmanacEntry kFusionSource41FirstAlmanac[] = {\n')
+    native.append('};\nstatic constexpr uint16_t kFusionSource41AppendedBulletIds[] = {'+','.join(map(str,FIRST_FAMILY_BULLETS))+'};\nstatic constexpr FusionAlmanacEntry kFusionSource41FirstAlmanac[] = {\n')
     for ident in FIRST_FAMILY_PLANTS:
         row=plants[ident];text=row['almanac']
         require(row['sourceFieldsSha256'] is not None,'Missing first-family almanac hash')

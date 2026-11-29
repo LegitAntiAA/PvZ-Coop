@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionSourceZombieDeps269.h"
 #include "FusionNative.h"
 #include "../Zombie.h"
@@ -38,7 +39,7 @@ bool TryApplyNativeSourceZombie111Armor(Zombie* z,int damage,int& overkill)
     overkill=0;if(!z->mApp||z->mNetGhost||z->mApp->NetIsClient()||z->mDead||!CanApplyNativeFusionGameplay(z->mBoard))return true;
     int after=0;if(!TryStepFusionSourceZombie111Armor(z->mHelmHealth,damage,after,overkill))return true;
     z->mHelmHealth=after;
-    if(!after)z->mHelmType=HELMTYPE_NONE;
+    if(!after){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
     // Inherited WallNutZ.FirstArmorTakeDamage356B70 directly clears its armor
     // reference; it NEVER calls FirstArmorFall, native DropHelm or particles.
     return true;

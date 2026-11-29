@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeHeavy313BInternal.h"
 #include "FusionGoldConversion313B.h"
 #include "FusionNative.h"
@@ -224,6 +225,8 @@ bool GoldDamage(Zombie* z,int resolved,int type,bool dryRun,std::string* error)
  if(p.damage.secondLost)
  {if(p.hasConversion){if(!CommitNativeGoldConversion313B(z,ConversionHooks(),p.conversion,s->failed,error))return false;}
   else if(!BeginFall(z))return false;}
+ if(p.damage.firstLost)CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);
+ if(p.damage.secondLost)CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::SecondRemoved);
  if(z->mDead)return true;
  z->mHelmHealth=p.damage.after.first;z->mShieldHealth=p.damage.after.second;s->gold.status=uint8_t(p.damage.after.status);
  if(!p.damage.firstLost&&z->mHelmHealth>0)s->gold.firstStage=uint8_t(FusionGoldBoss269ArmorStage(z->mHelmHealth,z->mHelmMaxHealth,s->gold.firstStage));
@@ -244,6 +247,7 @@ bool GoldArmorDamage(Zombie* z,bool first,int damage,int& overflow)
  {if(first){if(!FirstFall(z)){overflow=0;return true;}}
   else if(Kind(z)==223){if(!CommitNativeGoldConversion313B(z,ConversionHooks(),plan,s->failed,&error)){overflow=0;return true;}}
   else if(!BeginFall(z)){overflow=0;return true;}}
+ if(!after)CommitNativeSource41ArmorEvent(z,first?FusionSource41ArmorEvent::FirstRemoved:FusionSource41ArmorEvent::SecondRemoved);
  overflow=(std::max)(0,damage-hp);hp=after;
  if(after){auto& stage=first?s->gold.firstStage:s->gold.secondStage;stage=uint8_t(first?FusionGoldBoss269ArmorStage(hp,maximum,stage):FusionGoldPaper269ArmorStage(Kind(z),hp,maximum,stage));}
  return true;

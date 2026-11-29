@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeLadder355.h"
 #include "FusionNativeDayZombie273.h"
 #include "FusionNativeDayZombie273Bridge.h"
@@ -278,11 +279,11 @@ bool ApplyNativeDayZombie273Armor(Zombie* z,int damage,int& overkill,const Nativ
         z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;
         float rootX=x,rootY=y;GetNativeSourceZombie269NodePoint(z,"",rootX,rootY);
         SpawnNativeSourceEffect269(z->mBoard,11,rootX,rootY-float(GetNativeFusionPixelsY(z->mBoard)),z->mRenderOrder,true);
-        hooks.finishDollFall(z,child);overkill=0;return true; // Never forward parent's remainder into the fresh child.
+        hooks.finishDollFall(z,child);CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);overkill=0;return true; // Never forward parent's remainder into the fresh child.
     }
     uint8_t stage=s->armorStage;int sprite=-1;
     if(after)TryGetFusionDayZombie273ArmorStage(kind,after,z->mHelmMaxHealth,stage,stage,sprite);
-    s->armorStage=stage;z->mHelmHealth=after;if(!after)z->mHelmType=HELMTYPE_NONE;
+    s->armorStage=stage;z->mHelmHealth=after;if(!after){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
     overkill=excess;return true;
 }
 Coin* DropNativeDayZombie273Bucket(Zombie* z)

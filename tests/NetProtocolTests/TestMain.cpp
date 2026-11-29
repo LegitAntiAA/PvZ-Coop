@@ -11,6 +11,14 @@ int RunFusionNextZombie343Tests(int&);
 #include "FusionConveyor305Tests.h"
 #include "FusionConveyor348Tests.h"
 #include "../../Lawn/Net/NetCommon.h"
+#include "MiasmaPoison41Tests.h"
+#include "Poison41Input97Tests.h"
+#include "NativeShared33Tests.h"
+#include "NativeShared33ArmorTests.h"
+#include "MiasmaLayerCollision41Tests.h"
+#include "Source41ArmorFacts97Tests.h"
+#include "FusionGarlic177RuntimeTests.h"
+#include "Source41LobberPolicyTests.h"
 #include "LocalizedTextTests.h"
 #include "NetChallengeRuntimeTests.h"
 #include "NetEndlessWireTests.h"
@@ -1339,6 +1347,14 @@ int main(int argc, char** argv)
 	gChecks += aFusionTutorialResult.checks;
 	gFailures += aFusionTutorialResult.failures;
 
+    {const auto aMiasma41=RunMiasmaPoison41Tests();gChecks+=aMiasma41.mChecks;gFailures+=aMiasma41.mFailures;}
+    {const auto aPoison41=RunPoison41Input97Tests();gChecks+=aPoison41.mChecks;gFailures+=aPoison41.mFailures;}
+    gFailures+=RunNativeShared33Tests(gChecks);
+    gFailures+=RunNativeShared33ArmorTests(gChecks);
+    gFailures+=RunMiasmaLayerCollision41Tests(gChecks);
+    gFailures+=RunSource41ArmorFacts97Tests(gChecks);
+    gFailures+=RunSource41LobberPolicyTests(gChecks);
+    gFailures+=RunFusionGarlic177RuntimeTests(gChecks);
 	std::printf("\nchecks=%d failures=%d skipped=%d\n", gChecks, gFailures, gSkipped);
 	return gFailures == 0 ? 0 : 1;
 }

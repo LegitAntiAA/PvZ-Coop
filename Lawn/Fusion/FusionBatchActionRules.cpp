@@ -77,6 +77,8 @@ bool RectValid(double x, double y, double w, double h)
 }
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 {
+    static constexpr FusionBatchActionProfile garlicThree{1328,FusionBatchActionFamily::Threepeater,30,false};
+    if(kind==garlicThree.kind && FusionUsesSource41Plant(kind))return &garlicThree;
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;
 }
@@ -106,7 +108,7 @@ const FusionCaltropStrikeProfile* FindFusionCaltropStrikeProfile(uint16_t kind)
 }
 const FusionShooterTimingProfile* FindFusionBatchTimingProfile(uint16_t kind, bool closeRange)
 {
-    if (kind==9 || kind==14 || kind==1024 || kind==1025 || kind==1038 || kind==1042 || kind==1046 || kind==1058)
+    if (kind==9 || kind==14 || kind==1024 || kind==1025 || kind==1038 || kind==1042 || kind==1046 || kind==1058 || kind==1328)
         if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind,kind==1025&&closeRange?"shoot1":"shoot")) return profile;
     for (const auto& profile : timing)
         if (profile.kind == kind && (kind!=1025 || (profile.projectileKind==0xffff)==closeRange)) return &profile;

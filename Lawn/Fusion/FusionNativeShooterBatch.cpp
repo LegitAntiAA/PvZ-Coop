@@ -1,6 +1,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativeWorldActors269.h"
 #include "FusionNativeStar269.h"
 #include "FusionNativeAction266.h"
 #include "FusionNativeEffects269.h"
@@ -661,6 +662,7 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
     if(FusionSource41SharedProjectile(GetNativeProjectileData(p)->kind))
     {
         if(z&&!NativeShooterBatchProjectileCanHit(p,z))return true;
+        if(GetNativeProjectileData(p)->kind==177)return ApplyNativeGarlic177Impact(p,z);
         Source41Impact(p,z);Retire(p);return true;
     }
     if(!z)

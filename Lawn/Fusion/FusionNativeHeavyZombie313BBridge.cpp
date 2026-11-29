@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNativeZombiePreflight280.h"
 #include "FusionLateZombie363Rules.h"
@@ -340,12 +341,12 @@ bool ApplyNativeHeavyArmorDamage313B(Zombie* z,bool first,int damage,int& overfl
  const auto k=Kind(z);if(!NativeHeavyZombie313BKind(k))return false;if(!Playing(z)||damage<0){overflow=0;return true;}
  if(k==203||k==223)return GoldArmorDamage(z,first,damage,overflow);
  auto* s=EditNativeHeavyZombie313B(z);if(!s){overflow=0;return true;}int& hp=first?z->mHelmHealth:z->mShieldHealth;
- if(k==216&&first){const int before=hp;overflow=(std::max)(0,damage-before);hp=(std::max)(0,before-damage);if(!hp){z->mHelmMaxHealth=0;z->mHelmType=HELMTYPE_NONE;}else s->armorStage=FusionDrownCatapult343ArmorStage(hp,z->mHelmMaxHealth,s->armorStage);return true;}
+ if(k==216&&first){const int before=hp;overflow=(std::max)(0,damage-before);hp=(std::max)(0,before-damage);if(!hp){z->mHelmMaxHealth=0;z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}else s->armorStage=FusionDrownCatapult343ArmorStage(hp,z->mHelmMaxHealth,s->armorStage);return true;}
  if(first&&!FusionSuperPogo363Kind(k)&&k!=223||!first&&k!=33&&k!=203&&k!=223)return false;
  const int maximum=first?z->mHelmMaxHealth:z->mShieldMaxHealth;overflow=(std::max)(0,damage-hp);
  if(damage>=hp&&hp>0&&!FusionSuperPogo363Kind(k)&&!PlayNativeSourceZombieArmor284(z,first)){overflow=0;return true;}
  hp=(std::max)(0,hp-damage);
- if(!hp){if(first){z->mHelmType=HELMTYPE_NONE;} //356B70 only clears armor reference/type; NO LoseJumper/ArmorFall/Destroy.
+ if(!hp){if(first){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);} //356B70 only clears armor reference/type; NO LoseJumper/ArmorFall/Destroy.
   else if(k==33)NativeHeavyZombie313BLoseLadder(z,*s,GetNativeHeavyZombie313BHooks());}
  else if(FusionSuperPogo363Kind(k)){uint8_t stage=s->armorStage;if(FusionSuperPogo363Armor(hp,maximum,s->armorStage,stage))s->armorStage=stage;}
  else s->armorStage=uint8_t(FusionGoldBoss269ArmorStage(hp,maximum,s->armorStage));return true;

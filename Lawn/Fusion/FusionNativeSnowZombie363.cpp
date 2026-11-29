@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeSnowZombie363.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeNextZombie343State.h"
@@ -49,7 +50,7 @@ bool ApplyNativeSnow363FirstArmor(Zombie* z,int damage,int& remaining)
  if(damage>=hp)
  {
   if(!PlayNativeSourceZombieArmor284(z,true)){remaining=0;Fail(z,"Prepared source48 LoseCone refused");return true;}
-  remaining=damage-hp;z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;
+  remaining=damage-hp;z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);
  }
  else
  {uint8_t stage=0;if(!TryGetFusionSnow363ArmorStage(hp-damage,z->mHelmMaxHealth,stage)){remaining=0;Fail(z,"Source48 armor boundary invalid");return true;}

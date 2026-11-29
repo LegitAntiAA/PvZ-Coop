@@ -20,5 +20,18 @@ int FusionLaser269Healing(int maximumHealth);
 bool TryAdjustFusionLaser269Energy(int before,int maximum,int cost,int& after,bool& depleted);
 float FusionPrism269Alpha(int actualNativeAge);
 bool FusionPrism269Expired(int actualNativeAge);
+
+// Normal Miasma is a real AUX actor, not a Bullet enum or cosmetic lifetime.
+struct NativeWorld269Miasma41State {
+    uint32_t instanceToken=0;int ageTicks=0;
+    float pulseRemaining=1,lifeSeconds=0; // Start copies maxTimer1, NOT prefab0.
+};
+bool NativeWorld269Miasma41StateValid(const NativeWorld269Miasma41State&);
+int FusionMiasma41PlantWeight(uint16_t kind);
+bool FusionMiasma41StatusAllowed(int status);
+bool TryBeginFusionMiasma41Step(const NativeWorld269Miasma41State&,float delta,bool playing,NativeWorld269Miasma41State&,bool& pulse);
+// Call only after the collision pass;244's whole-Update return skips this part.
+bool TryFinishFusionMiasma41Step(const NativeWorld269Miasma41State&,float delta,bool playing,bool blocked244,NativeWorld269Miasma41State&,bool& retire);
+
 }
 #endif

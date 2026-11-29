@@ -1,7 +1,10 @@
 #include "FusionNativePoison.h"
+#include <algorithm>
+#include <cmath>
 #include "FusionNative.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeSummon269.h"
+#include "FusionNativeTravelConsumers369.h"
 #include "../Board.h"
 #include "../Zombie.h"
 #include "../Net/NetCommon.h"
@@ -9,8 +12,10 @@
 
 namespace LawnFusion
 {
+bool UpdateNativePoison41(Zombie*);
 namespace
 {
+bool HostPoison41(const Zombie*);
 bool HostActor(const Zombie* z)
 {
     bool source313=false;if(NativeZombie313StatusTarget(z,FusionExtendedEffect313::Poison,source313))return source313;
@@ -27,6 +32,7 @@ int GetNativePoisonLevel(const Zombie* z)
 {const auto* data=GetNativeZombieActionData(z);return data?data->poisonLevel:0;}
 bool AddNativePoisonLevel(Zombie* z)
 {
+    if(const auto* d=GetNativeZombieActionData(z);d&&d->poisonSource41)return AddNativePoisonLevel41(z);
     if(!HostActor(z)||z->mDead||NativeSummon269RejectStatus(z))return false;
     auto* data=GetOrCreateNativeZombieActionData(z);if(!data)return false;
     const auto before=Read(*data);FusionPoisonState after;
@@ -38,6 +44,7 @@ bool AddNativePoisonLevel(Zombie* z)
 }
 bool SetNativePoison(Zombie* z,int ticks)
 {
+    if(const auto* d=GetNativeZombieActionData(z);d&&d->poisonSource41)return SetNativePoison41(z,float(ticks)/100.f);
     if(!HostActor(z)||z->mDead||NativeSummon269RejectStatus(z))return false;
     auto* data=GetOrCreateNativeZombieActionData(z);if(!data)return false;
     FusionPoisonState after;if(!TrySetFusionPoison(Read(*data),ticks,after))return false;
@@ -47,11 +54,13 @@ bool SetNativePoison(Zombie* z,int ticks)
 }
 void WarmNativePoison(Zombie* z)
 {
+    if(const auto* d=GetNativeZombieActionData(z);d&&d->poisonSource41){WarmNativePoison41(z);return;}
     if(!HostActor(z))return;auto* data=GetNativeZombieActionData(z);if(!data)return;
     FusionPoisonState after;if(TryWarmFusionPoison(Read(*data),after))Commit(*data,after);
 }
 void UpdateNativePoison(Zombie* z)
 {
+    if(UpdateNativePoison41(z))return;
     if(!HostActor(z)||z->mDead||z->IsDeadOrDying()||z->mBodyHealth<=0||z->mBoard->mPaused||
         z->mApp->mGameScene!=SCENE_PLAYING)return;
     auto* data=GetNativeZombieActionData(z);if(!data)return;
@@ -67,4 +76,66 @@ void UpdateNativePoison(Zombie* z)
         z->TakeDamage(damage,1U); // Source Shieldless4: bypass shield, preserve helmet/body.
     }
 }
+
+namespace {
+bool HostPoison41(const Zombie* z)
+{return z&&z->mApp&&z->mBoard&&z->mApp->mBoard==z->mBoard&&!z->mNetGhost&&!z->mApp->NetIsClient()&&!z->mDead&&GetNativeSourceZombieData(z)&&IsNativeFusionBoard(z->mBoard);}
+bool ReadPoison41(const NativeZombieActionData& d,FusionPoison41State& out)
+{if(d.poisonSource41){out={d.poisonLevel,d.poisonRemaining41,d.poisonPulseRemaining41};return FusionPoison41StateValid(out);}return TryPromoteFusionPoison41(Read(d),out);}
+void CommitPoison41(NativeZombieActionData& d,const FusionPoison41State& s)
+{
+    d.poisonSource41=true;d.poisonLevel=s.level;d.poisonRemaining41=s.remaining;d.poisonPulseRemaining41=s.pulse;
+    TryGetFusionPoison41Mirrors(s,d.poisonTicks,d.poisonDamageTicks); // Validated before every commit.
+}
+}
+bool NativePoison41WorldSupported(const Board* board)
+{
+    const auto* context=GetNativeContext(board);
+    return board&&board->mApp&&board->mApp->mBoard==board&&IsNativeFusionBoard(board)&&
+        context&&(context->validation||context->adventure.enabled)&&!HasNativeTravelUltimate369(board,13);
+}
+bool QueryNativePoison41Inputs(const Zombie* z,FusionPoison41Inputs& out)
+{
+    if(!z||!NativePoison41WorldSupported(z->mBoard))return false;
+    const auto* source=GetNativeSourceZombieData(z);const auto* c=GetNativeContext(z->mBoard);
+    if(!source||!c)return false;
+    FusionPoison41Environment env;env.sourceLevelType=0;env.travelDebuffsKnown=true;
+    env.ultimate13Active=HasNativeTravelUltimate369(z->mBoard,13);
+    if(const auto* a=GetNativeZombieActionData(z))
+    {env.ultiEmbered=a->sourceUltiEmbered41;env.embered=a->sourceEmberActive41;}
+    return TryResolveFusionPoison41Inputs(source->kind,env,out);
+}
+bool AddNativePoisonLevel41(Zombie* z)
+{
+    if(!HostPoison41(z))return false;FusionPoison41Inputs v;if(!QueryNativePoison41Inputs(z,v))return false;
+    if(!v.addAllowed)return true;auto* d=GetOrCreateNativeZombieActionData(z);if(!d)return false;
+    FusionPoison41State before,after;bool effect=false;if(!ReadPoison41(*d,before)||!TryAddFusionPoison41(before,v,after,effect))return false;
+    CommitPoison41(*d,after);if(FusionPoison41RunsOnStart(before,effect))d->jalaedOnDeath=false;
+    LawnNet::NetTrace("Fusion Poison41 add id=%u level=%d remaining=%.9g pulse=%.9g effect=%d",z->mNetId,after.level,after.remaining,after.pulse,effect?1:0);return true;
+}
+bool SetNativePoison41(Zombie* z,float seconds)
+{
+    if(!HostPoison41(z))return false;FusionPoison41Inputs v;if(!QueryNativePoison41Inputs(z,v))return false;
+    if(!v.setAllowed)return true;auto* d=GetOrCreateNativeZombieActionData(z);if(!d)return false;
+    FusionPoison41State before,after;bool effect=false;if(!ReadPoison41(*d,before)||!TrySetFusionPoison41(before,seconds,v,after,effect))return false;
+    CommitPoison41(*d,after);if(FusionPoison41RunsOnStart(before,effect))d->jalaedOnDeath=false;return true;
+}
+void WarmNativePoison41(Zombie* z)
+{
+    if(!HostPoison41(z))return;auto* d=GetNativeZombieActionData(z);if(!d)return;
+    FusionPoison41State before,after;bool removed=false;
+    if(!ReadPoison41(*d,before)||!TryWarmFusionPoison41(before,after,removed)||!removed)return;
+    CommitPoison41(*d,after); // Untimed0..5 stacks are not Poison-effect membership.
+}
+bool UpdateNativePoison41(Zombie* z)
+{
+    auto* d=GetNativeZombieActionData(z);if(!d||!d->poisonSource41)return false;
+    if(!HostPoison41(z)||z->mBoard->mPaused||z->mApp->mGameScene!=SCENE_PLAYING)return true;
+    FusionPoison41Inputs v;FusionPoison41State before,after;int damage=0;bool pulse=false;
+    if(!QueryNativePoison41Inputs(z,v)||!ReadPoison41(*d,before)||!TryStepFusionPoison41(before,.01f,v,after,damage,pulse))return true;
+    CommitPoison41(*d,after); // Callback can retire the owner; never keep d afterwards.
+    if(pulse){LawnNet::NetTrace("Fusion Poison41 pulse id=%u damage=%d remaining=%.9g",z->mNetId,damage,after.remaining);z->TakeDamage(damage,1U);}
+    return true;
+}
+
 }

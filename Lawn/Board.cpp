@@ -26,6 +26,8 @@
 #include "Fusion/FusionNativeTools268.h"
 #include "Fusion/FusionNativeMoneyAction.h"
 #include "Fusion/FusionNativePlacement.h"
+#include "Fusion/FusionNativeGarlic.h"
+#include "Fusion/FusionNativePoison.h"
 #include "Fusion/FusionNativeFireActionBatch.h"
 #include "System/Music.h"
 #include "System/SaveGame.h"
@@ -3077,6 +3079,8 @@ Plant* Board::NewPlant(int theGridX, int theGridY, SeedType theSeedType, SeedTyp
 	if (LawnFusion::IsNativeFusionBoard(this) && !IsValidGridCell(theGridX, theGridY)) return nullptr;
 	if (LawnFusion::IsNativeFusionBoard(this) && theFusionData && theFusionData->kind != LawnFusion::kFusionNoPlant)
 	{
+        if(!mApp->NetIsClient()&&LawnFusion::IsNativeSource41GarlicKind(theFusionData->kind)&&
+           !LawnFusion::NativePoison41WorldSupported(this))return nullptr;
         if(!mApp->NetIsClient()&&theFusionData->kind==1056&&(!LawnFusion::EnsureNativeLastPlants269TorchConversions(this)||
             !LawnFusion::EnsureNativeLastPlants269BirthEffect(this)))return nullptr;
 		std::string visualError;

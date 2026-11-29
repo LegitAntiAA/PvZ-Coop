@@ -7,6 +7,16 @@ namespace LawnFusion
 {
 enum class NativeGarlicBiteResult { NotGarlic, HandledBlocked, Started };
 bool IsNativeGarlicPlant(const Plant* plant);
+bool IsNativeSource41GarlicKind(uint16_t kind);
+bool IsNativeSource41GarlicPlant(const Plant* plant);
+bool IsNativeSource41GarlicTapPlant(const Plant* plant);
+bool TryActivateNativeSource41Garlic(Plant* plant,int slot);
+// New source entry consumes only the reviewed Garlic5 EatEffect branch.
+// Empty/suppressed/blocked virtual66 still consumes the ordinary bite.
+NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie*,Plant*,int& plantDamage,
+    bool reducedByModifier=false);
+// Implemented in Root-owned Native.cpp with policy-aware typed97 admission.
+GarlicActionState* GetOrCreateNativeZombieGarlicData(Zombie*,FusionGarlicPolicy);
 bool CanBeginNativeGarlicBite(Zombie* zombie, Plant* victim, const GarlicActionState& state);
 // Root applies plantDamage through the existing EatPlant health/death path.
 // Both HandledBlocked and Started consume the ordinary4-damage bite.

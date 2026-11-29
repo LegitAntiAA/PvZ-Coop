@@ -4,15 +4,21 @@
 #include "FusionSourceSpriteScript366.h"
 #include "FusionNativeEmbeddedEffects269.h"
 #include <tuple>
+#include <cstdlib>
+#include <cstring>
 #include "FusionNative.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionNativeZombies.h"
+#include "FusionSource41ArmorFacts.h"
 #include "FusionNativeDayZombie273.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionBasePlantRules.h"
 #include "../Board.h"
 #include "../Plant.h"
+#include "../Projectile.h"
 #include "../Zombie.h"
 #include "../Net/NetCommon.h"
+#include "../../SexyAppFramework/Common.h"
 #include "../Net/NetPresentation.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/EffectSystem.h"
@@ -27,6 +33,7 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <set>
 #include <stdexcept>
 #include <vector>
 
@@ -86,6 +93,29 @@ struct NativeSourceEffects269::Impl
     std::unique_ptr<FusionAnimation> overlay75;
     std::array<float,4> overlayColor75{};
     std::string overlayNode75;
+    struct MiasmaLease41 {uint32_t system=0;};
+    std::map<std::pair<uint32_t,uint32_t>,MiasmaLease41> miasmaLeases41;
+    Board* miasmaBoard41=nullptr;uint32_t miasmaEpoch41=0;
+    std::set<std::pair<float,float>> miasmaAdmissions41;
+    TodParticleSystem* MiasmaSystem41(uint32_t uid) const
+    {
+        if(!uid||!app||!app->mEffectSystem||app->mEffectSystem->mParticleHolder!=holder||!holder)return nullptr;
+        auto* system=holder->mParticleSystems.DataArrayTryToGet(uid);
+        return system&&!system->mDead&&system->mParticleHolder==holder?system:nullptr;
+    }
+    void KillMiasma41(MiasmaLease41& lease)
+    {
+        if(auto* system=MiasmaSystem41(lease.system))
+        {
+            system->ParticleSystemDie();
+            const auto* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_GARLIC41");
+            if(flag&&!std::strcmp(flag,"1"))
+                LawnNet::NetTrace("SMOKE_GARLIC41_PS7200_RETIRED role=%s system=%u dead=%d",
+                    app->NetIsClient()?"client":"host",lease.system,system->mDead?1:0);
+        }
+        lease.system=0;
+    }
+
 };
 NativeSourceEffects269::NativeSourceEffects269(LawnApp* app):mImpl(std::make_unique<Impl>())
 {mImpl->app=app;mImpl->holder=app&&app->mEffectSystem?app->mEffectSystem->mParticleHolder:nullptr;}
@@ -166,9 +196,18 @@ void DrawNativeSourceEffectOverlay366(TodParticleSystem* system,Sexy::Graphics* 
 bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& error)
 {
     if(kind==75&&!EnsureSpriteOverlay75(board,error))return false;
+    if(kind==57)
+    {
+        const auto key=std::make_tuple(kind,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board)));
+        if(mImpl->worldDefinitions.contains(key)){error.clear();return true;}
+        const auto path=ResourceRoot()/"source41"/"57"/"effect.json";
+        try{if(Sha256(path)!="1b05a5f7d0127f79940fe448c8df4dbef55a4cb4d40c7cfdce5b867fe354b91e")throw std::runtime_error("source57 exact package hash differs");}
+        catch(const std::exception& exception){error=exception.what();return false;}
+        return WorldDefinition(board,57,path.string(),error)!=nullptr;
+    }
     if(kind==23)
         return WorldDefinition(board,5066,(ResourceRoot()/"zombies270"/"5066"/"effect.json").string(),error)!=nullptr;
-    if(kind==19||kind==21||kind==30||kind==44||kind==116)
+    if(kind==19||kind==21||kind==30||kind==44||kind==57||kind==116)
         return WorldDefinition(board,kind,(ResourceRoot()/"source41"/std::to_string(kind)/"effect.json").string(),error)!=nullptr;
     if(kind==19||kind==21||kind==30||kind==75||kind==76||kind==77||kind==24||kind==97||kind==0||kind==10||kind==11||kind==16||kind==18||kind==32||kind==34||kind==35||kind==36||kind==41||kind==42||kind==49||kind==51||kind==54||kind==62||kind==63||kind==64||kind==99||kind==100||(kind>=2000&&kind<2100))
     {const auto path=kind<2000?ResourceRoot()/ ("source-"+std::to_string(kind))/"effect.json":ResourceRoot()/"embedded269"/std::to_string(kind)/"effect.json";
@@ -246,8 +285,9 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
 {
     if(!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096)return nullptr;
     const bool field=(kind==6000||kind==6001)&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
+    if(kind==7200&&(!board||!mImpl->miasmaAdmissions41.contains({float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))})))return nullptr;
     if((kind==6000||kind==6001)&&!field)return nullptr; // Only the exact field manifest can admit this family.
-    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||field)
+    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||kind==7200||field)
     {
         // Binding preflight loaded this exact hashed resource already. AUX
         // resource paths belong to their manifest, not the plant-only folder.
@@ -260,7 +300,12 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
     {const auto& resource=mImpl->worldDefinitions.at({kind==23?uint16_t(5066):kind,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))});
      const int mapped=NativeSourceEffectParticle269(kind);
      const auto effect=mapped<0?PARTICLE_FUSION_EMBEDDED269:ParticleEffect(mapped);
-     return mImpl->holder->AllocParticleSystemFromDef(x,y,order,resource->Data(emission),effect);}
+     auto* system=mImpl->holder->AllocParticleSystemFromDef(x,y,order,resource->Data(emission),effect);
+     const auto* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_GARLIC41");
+     if(kind==57&&system&&flag&&!std::strcmp(flag,"1"))
+         LawnNet::NetTrace("SMOKE_GARLIC41_PS57 role=%s system=%u x=%.9g y=%.9g order=%d realAllocation=1",
+             board->mApp->NetIsClient()?"client":"host",unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
+     return system;}
     auto& definition=mImpl->definitions.at({float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))});
     return mImpl->holder->AllocParticleSystemFromDef(x,y,order,&definition->native,ParticleEffect::PARTICLE_FUSION_SOURCE52);
 }
@@ -274,6 +319,102 @@ NativeWorldParticle269Definition* NativeSourceEffects269::WorldDefinition(Board*
     if(!definition->Load(mImpl->app,kind,path,px,py,error))return nullptr;
     auto* result=definition.get();mImpl->worldDefinitions.emplace(key,std::move(definition));return result;
 }
+bool NativeSourceEffects269::EnsureMiasma41(Board* board,std::string& error)
+{
+    try
+    {
+        if(!board||!board->mApp||board->mApp!=mImpl->app||board->mApp->mBoard!=board||!IsNativeFusionBoard(board)||
+           !mImpl->holder||!mImpl->app->mEffectSystem||mImpl->app->mEffectSystem->mParticleHolder!=mImpl->holder)
+            throw std::runtime_error("Miasma41 live Board/holder unavailable");
+        const auto key=std::make_tuple(uint16_t(7200),float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board)));
+        if(mImpl->miasmaAdmissions41.contains({std::get<1>(key),std::get<2>(key)})){error.clear();return true;}
+        const auto folder=ResourceRoot()/"source41miasmas";
+        std::ifstream input(folder/"manifest.json");if(!input)throw std::runtime_error("Miasma41 manifest missing");
+        const Json manifest=Json::parse(input);const auto& rows=manifest.at("bindings");
+        if(manifest.at("schema")!=1||manifest.at("sourceVersion")!="4.1"||manifest.at("ownerDomain")!="worldMiasmas41"||rows.size()!=1)
+            throw std::runtime_error("Miasma41 owner domain differs");
+        const auto& row=rows.front();
+        if(row.at("resourceKind")!=7200||row.at("sourcePrefab")!="Resources/Particle/Prefabs/Miasma.prefab"||
+           row.at("sourcePrefabSha256")!="3d0e3e2ebc87da9ffc14d3627f82b7d8a77074675951e7139e95ca5a568c072c"||
+           row.at("sourceParticleFileId")!=198243736805655561LL||row.at("sourceRendererFileId")!=199061268324235159LL||
+           row.at("sourceNode")!="Fume_fire"||row.at("effect")!="7200/effect.json"||row.at("completeSourceTrs")!="7200/source-trs.json"||
+           row.at("effectSha256")!="0ee32fd27383eca976b50b8c45300961ac12619be5770b114abec2303e130c56"||
+           row.at("completeSourceTrsSha256")!="bc07d2d0cb050c57817b594f97ce6b4449b9fe8249cc38fc41aae974128bbae8"||
+           Sha256(folder/"7200"/"effect.json")!=row.at("effectSha256").get<std::string>()||
+           Sha256(folder/"7200"/"source-trs.json")!=row.at("completeSourceTrsSha256").get<std::string>())
+            throw std::runtime_error("Miasma41 exact source/PS/TRS identity differs");
+        if(!WorldDefinition(board,7200,(folder/"7200"/"effect.json").string(),error))return false;
+        mImpl->miasmaAdmissions41.insert({std::get<1>(key),std::get<2>(key)});return true;
+    }
+    catch(const std::exception& exception){error=exception.what();return false;}
+}
+void NativeSourceEffects269::ReconcileMiasma41(Board* board)
+{
+    const auto* context=GetNativeContext(board);std::string error;
+    if(!context||!EnsureMiasma41(board,error))return;
+    if(mImpl->miasmaBoard41!=board||mImpl->miasmaEpoch41!=context->epoch)
+    {
+        for(auto& entry:mImpl->miasmaLeases41)mImpl->KillMiasma41(entry.second);
+        mImpl->miasmaLeases41.clear();mImpl->miasmaBoard41=board;mImpl->miasmaEpoch41=context->epoch;
+    }
+    std::set<std::pair<uint32_t,uint32_t>> observed;
+    for(const auto& [uid,state]:context->worldMiasmas41)
+    {
+        auto* owner=board->mProjectiles.DataArrayTryToGet(uid);
+        if(!owner||owner->mDead||owner->mBoard!=board||!owner->mNetId||!state.instanceToken||owner->mRow<0||owner->mRow>=GetNativeFusionRowCount(board))continue;
+        const float x=owner->mPosX+20,y=owner->mPosY+owner->mPosZ+20;
+        if(!std::isfinite(x)||!std::isfinite(y))continue;
+        const auto key=std::make_pair(uid,state.instanceToken);observed.insert(key);auto& lease=mImpl->miasmaLeases41[key];
+        if(auto* system=mImpl->MiasmaSystem41(lease.system)){system->SystemMove(x,y);continue;}
+        lease.system=0;
+        if(board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING)continue;
+        const int order=Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,owner->mRow,0);
+        if(auto* system=Create(board,7200,x,y,order))
+        {
+            lease.system=uint32_t(mImpl->holder->mParticleSystems.DataArrayGetID(system));
+            LawnNet::NetTrace("Fusion Miasma41 presentation birth role=%s id=%u localUID=%u token=%u resource=7200 system=%u ownerAge=%d phaseSeek=unsupported",
+                board->mApp->NetIsClient()?"client":"host",owner->mNetId,uid,state.instanceToken,lease.system,owner->mProjectileAge);
+        }
+    }
+    for(auto it=mImpl->miasmaLeases41.begin();it!=mImpl->miasmaLeases41.end();)
+        if(!observed.contains(it->first)){mImpl->KillMiasma41(it->second);it=mImpl->miasmaLeases41.erase(it);}else ++it;
+}
+void NativeSourceEffects269::RetireMiasma41(Projectile* owner)
+{
+    if(!owner||!owner->mBoard||owner->mBoard!=mImpl->miasmaBoard41)return;
+    const auto uid=owner->mBoard->mProjectiles.DataArrayGetID(owner);
+    for(auto it=mImpl->miasmaLeases41.begin();it!=mImpl->miasmaLeases41.end();)
+        if(it->first.first==uid){mImpl->KillMiasma41(it->second);it=mImpl->miasmaLeases41.erase(it);}else ++it;
+}
+bool EnsureNativeMiasma41Presentation(Board* board)
+{
+    auto* cache=GetNativeSourceEffects269(board,true);std::string error;
+    const bool okay=cache&&cache->EnsureMiasma41(board,error)&&EnsureNativeSourceEffect269(board,57,&error);
+    if(!okay)LawnNet::NetTrace("Fusion Miasma41 presentation rejected error=%s",error.c_str());return okay;
+}
+void ReconcileNativeMiasma41Presentation(Board* board)
+{if(auto* cache=GetNativeSourceEffects269(board,true))cache->ReconcileMiasma41(board);}
+void RetireNativeMiasma41Presentation(Projectile* owner)
+{if(owner)if(auto* cache=GetNativeSourceEffects269(owner->mBoard,false))cache->RetireMiasma41(owner);}
+void PlayNativeGarlic177HitSound(Projectile* projectile,Zombie* target)
+{
+    if(!projectile||projectile->mDead||!projectile->mBoard||!projectile->mApp||projectile->mApp->NetIsClient()||!IsNativeFusionBoard(projectile->mBoard))return;
+    const auto* sourceProjectile=GetNativeProjectileData(projectile);
+    if(!sourceProjectile||sourceProjectile->kind!=177)return;
+    FusionSource41ImpactSoundPlan plan;
+    if(target)
+    {
+        const auto* source=GetNativeSourceZombieData(target);
+        FusionSource41ArmorFacts facts;
+        if(!source||!QueryNativeSource41ArmorFacts(target,facts)||!TryPlanGarlic177ImpactSound41(source->kind,facts,plan))
+        {LawnNet::NetTrace("Fusion Garlic177 source armor sound facts unavailable target=%u",target->mNetId);return;}
+    }
+    else {plan.groups=1;plan.first[0]=0;plan.count[0]=3;}
+    for(uint8_t i=0;i<plan.groups;++i)
+        LawnNet::NetPlaySourceSound284(projectile->mApp,uint16_t(plan.first[i]+Sexy::Rand(plan.count[i])),.5f,1.f);
+}
+
+
 bool NativeSourceEffects269::EnsureEmbedded(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
@@ -281,7 +422,11 @@ bool NativeSourceEffects269::EnsureEmbedded(Board* board,uint16_t kind,const std
     return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/(source41?"source41":"embedded269")/"manifest.json").string(),error);
 }
 void NativeSourceEffects269::UpdateEmbedded(Board* board)
-{if(mImpl->embedded)mImpl->embedded->Update(board);}
+{
+    if(mImpl->embedded)mImpl->embedded->Update(board);
+    const auto* context=GetNativeContext(board);
+    if((context&&!context->worldMiasmas41.empty())||!mImpl->miasmaLeases41.empty())ReconcileMiasma41(board);
+}
 bool NativeSourceEffects269::PlayZombieLimbEvent(Board* board,const LawnNet::NetFusionLimbEvent276& event,bool& newEvent)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
@@ -426,6 +571,7 @@ int NativeSourceEffectParticle269(uint16_t kind)
     case 21:return PARTICLE_FUSION_SOURCE21;
     case 30:return PARTICLE_FUSION_SOURCE30;
     case 44:return PARTICLE_FUSION_SOURCE44;
+    case 57:return PARTICLE_FUSION_SOURCE57;
     case 116:return PARTICLE_FUSION_SOURCE116;
     case 23:return PARTICLE_FUSION_SOURCE23;
     case 75:return PARTICLE_FUSION_SOURCE75;
@@ -453,7 +599,7 @@ int NativeSourceEffectParticle269(uint16_t kind)
 }
 bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 {
-    for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,44,116,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
+    for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,44,57,116,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
         if(NativeSourceEffectParticle269(candidate)==effect){kind=candidate;return true;}
     return false;
 }

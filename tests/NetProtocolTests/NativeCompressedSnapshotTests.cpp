@@ -40,7 +40,7 @@ NetBuffer Repack(const NetBuffer& header,const std::vector<uint8_t>& raw){
 }
 }
 int RunNativeCompressedSnapshotTests(int& total){
- checks=failed=0;CHECK(kNativeFusionSnapshotVersion==32&&kNativeFusionSnapshotHeaderBytes==24);
+ checks=failed=0;CHECK(kNativeFusionSnapshotVersion==33&&kNativeFusionSnapshotHeaderBytes==24);
  NetBuffer compressed;
  for(size_t count:{size_t(1),size_t(500),size_t(1024)}){
   auto f=Frame(count);CHECK(ValidateNativeSnapshotFrame(f,eligible));auto b=Body(count*100);const auto original=b.mData;

@@ -421,6 +421,11 @@ PlantPackage{1322, "plant-source41-1322", "portrait-source41-1322"},
 PlantPackage{1412, "plant-source41-1412", "portrait-source41-1412"},
 PlantPackage{1263, "plant-source41-1263", "portrait-source41-1263"},
 PlantPackage{1284, "plant-source41-1284", "portrait-source41-1284"},
+PlantPackage{1328, "plant-source41-1328", "portrait-source41-1328"},
+PlantPackage{1385, "plant-source41-1385", "portrait-source41-1385"},
+PlantPackage{1386, "plant-source41-1386", "portrait-source41-1386"},
+PlantPackage{1387, "plant-source41-1387", "portrait-source41-1387"},
+PlantPackage{1388, "plant-source41-1388", "portrait-source41-1388"},
 PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryShooter, "cherryshooter", "portrait-cherryshooter"},
             PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
@@ -571,6 +576,7 @@ ProjectilePackage{105,"projectile-source41-105","FirePeaIdle",0.0f},
 ProjectilePackage{108,"projectile-source41-108","idle",0.0f},
 ProjectilePackage{109,"projectile-source41-109","Solar",0.0f},
 ProjectilePackage{175,"projectile-source41-175","idle",0.0f},
+ProjectilePackage{177,"projectile-source41-177","idle",0.0f},
 ProjectilePackage{227,"projectile-source41-227","idle",0.0f},
 ProjectilePackage{8,"projectile-leaf269-8","Solar",0.0f},
 ProjectilePackage{51,"projectile-leaf269-51","idle",0.0f},
@@ -1238,7 +1244,15 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
            std::abs(box.at("size").at("y").get<double>()-.30916628)>1e-8)
             throw std::runtime_error("source91 expanded collider differs");
     }
-    if(package.kind==8||package.kind==105||package.kind==108||package.kind==109)
+    if(package.kind==177)
+    {
+        const auto& n=source.at("nodes").at(source.at("root").get<int>());const auto& boxes=source.at("colliders");
+        if(source.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_pea_garlic.prefab"||!visual->animation.IsStatic()||boxes.size()!=1||
+           n.at("scale").at("x")!=1||n.at("scale").at("y")!=1||n.at("rotation").at("x")!=0||n.at("rotation").at("y")!=0||n.at("rotation").at("z")!=0||n.at("rotation").at("w")!=1||
+           boxes[0].at("size").at("x")!=.4||boxes[0].at("size").at("y")!=.4||boxes[0].at("offset").at("x")!=0||boxes[0].at("offset").at("y")!=0)
+            throw std::runtime_error("source177 exact static root collider/TRS differs");
+    }
+    if(package.kind==8||package.kind==105||package.kind==108||package.kind==109||package.kind==177)
     {
         const auto& boxes=source.at("colliders");
         if(boxes.size()!=1||boxes[0].at("type")!="box"||boxes[0].at("node")!=source.at("root")||
@@ -1769,6 +1783,8 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
             stage="source4.1 impact effect: ";
             if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,kind==1412?44:116,&error))throw std::runtime_error(error);
         }
+        if(needs.projectiles.contains(177))
+        {stage="source177 impact/Miasma: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard))throw std::runtime_error(error.empty()?"source177 Miasma resource unavailable":error);}
         const bool changed = !pending.plants.empty() || !pending.projectiles.empty() || !pending.portraits.empty();
         // All objects and map nodes are allocated and validated before these
         // integer-key merges. No partial dependency bundle is published on error.
@@ -2532,7 +2548,7 @@ float NativeVisuals::SourceProjectileAnimationDuration41(uint16_t kind) const
 bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) const
 {
     const auto* data=GetNativeProjectileData(p);
-    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=105&&data->kind!=108&&data->kind!=109))return false;
+    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=105&&data->kind!=108&&data->kind!=109&&data->kind!=177))return false;
     if(data->kind==8&&!IsNativeSource41Projectile(p))return false;
     const auto found=mImpl->projectiles.find(data->kind);
     if(found==mImpl->projectiles.end())return false;

@@ -6,6 +6,7 @@
 #include "FusionWire.h"
 #include "FusionNativeGloveUI.h"
 #include "FusionNativeMoneyAction.h"
+#include "FusionNativeBatchActions.h"
 #include "FusionNativeTools268.h"
 #include "FusionNativeAdventure273.h"
 #include "../Board.h"
@@ -120,8 +121,7 @@ bool LawnApp::NativeFusionPointerDown(int button, int x, int y)
         if (actionHit.mObjectType == OBJECT_TYPE_PLANT)
         {
             auto* plant=static_cast<Plant*>(actionHit.mObject);
-            const auto* data=LawnFusion::GetNativePlantData(plant);
-            if (data && data->kind == 1043) { plant->MouseDown(x,y,button); return true; }
+            if (LawnFusion::IsNativePlantActivationTarget(plant)) { plant->MouseDown(x,y,button); return true; }
         }
     }
     if (button <= 0 || mBoard->mCursorObject->mCursorType != CURSOR_TYPE_PLANT_FROM_BANK) return false;

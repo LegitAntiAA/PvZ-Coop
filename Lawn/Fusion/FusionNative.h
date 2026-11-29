@@ -9,6 +9,7 @@
 #include "FusionRoof350Rules.h"
 #include "FusionRollingProjectileRules.h"
 #include "FusionGarlicRules.h"
+#include "FusionPoisonRules.h"
 #include "FusionNativeZombies.h"
 #include "FusionUmbrellaRules.h"
 #include "FusionNativeEquipment.h"
@@ -95,6 +96,13 @@ inline float NativeGarlicRowY(int row,int rows=5) { return static_cast<float>(LA
 inline bool NativeGarlicActionStateValid(const GarlicActionState& state,int rows=5)
 {
     if ((rows!=5&&rows!=6)||!ValidateFusionGarlicAction(state,rows)) return false;
+    if(state.policy==FusionGarlicPolicy::Source41)
+    {
+        if(state.startY< -8192||state.startY>8192||state.targetY< -8192||state.targetY>8192)return false;
+        if(state.targetRow<0)return true;
+        const auto water=[=](int row){return rows==6&&(row==2||row==3);};
+        return water(state.originRow)==water(state.targetRow);
+    }
     if (state.phase != GarlicActionPhase::Moving) return true;
     GarlicRowPlan plan;
     const auto water=[=](int row){return rows==6&&(row==2||row==3);};
@@ -148,7 +156,15 @@ struct NativePlantData
     uint32_t waterTargetToken = 0;
     std::vector<uint16_t> disable363; // Source timed TryBeDisable/Active refcount stack, tail preserves aggregate order.
     bool ultimateMelonPot370 = false; //914 source UniqueEffect latches WithMelonPot after ExtraShoot.
+    uint16_t sourceAbilityCooldown41=0; // Snapshot mirror of actual native activation cooldown, never a second clock.
 };
+inline bool NativePlantHasSourceAbilityCooldown41(uint16_t kind)
+{
+    if(!FusionUsesSource41Plant(kind))return false;
+    switch(kind){case 1319:case 1322:case 1385:case 1386:case 1387:case 1388:return true;default:return false;}
+}
+inline bool NativePlantAbilityCooldown41Valid(const NativePlantData& data)
+{return NativePlantHasSourceAbilityCooldown41(data.kind)?data.sourceAbilityCooldown41<=1500:data.sourceAbilityCooldown41==0;}
 
 struct NativeProjectileData
 {
@@ -207,7 +223,20 @@ struct NativeZombieActionData
     int poisonDamageTicks = 100;
     int waterGrapTicks = 0;
     int waterGrapCount = 0;
+    bool poisonSource41=false;
+    float poisonRemaining41=0,poisonPulseRemaining41=0;
+    bool sourceUltiEmbered41=false,sourceEmberActive41=false,sourceIsSmall41=false;
+    float sourceSmallFactor41=1.f;
 };
+inline bool NativeZombieAction41FieldsValid(const NativeZombieActionData& d)
+{
+    if(!std::isfinite(d.sourceSmallFactor41)||(d.sourceIsSmall41?(d.sourceSmallFactor41<=0||d.sourceSmallFactor41>1):d.sourceSmallFactor41!=1))return false;
+    if(!d.poisonSource41)return d.poisonRemaining41==0&&d.poisonPulseRemaining41==0&&
+        FusionPoisonStateValid({d.poisonLevel,d.poisonTicks,d.poisonDamageTicks});
+    int ticks=0,pulse=0;return TryGetFusionPoison41Mirrors(
+        {d.poisonLevel,d.poisonRemaining41,d.poisonPulseRemaining41},ticks,pulse)&&
+        ticks==d.poisonTicks&&pulse==d.poisonDamageTicks;
+}
 
 struct NativeCoinData
 {
@@ -290,6 +319,7 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeCompanions269PlantState> companionPlants269;
     std::unordered_map<uint32_t, NativeWorld269PlantState> worldPlants269;
     std::unordered_map<uint32_t, NativeWorld269BeamState> worldBeams269;
+    std::unordered_map<uint32_t,NativeWorld269Miasma41State> worldMiasmas41;
     NativeWorldRemainder269BoardState worldRemainder269Board;
     bool goldHypnoSummoned=false;
     std::unordered_map<uint32_t, NativeWorldRemainder269AuxState> worldRemainder269Aux;

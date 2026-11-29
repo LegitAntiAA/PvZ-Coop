@@ -30,6 +30,8 @@ constexpr FusionStraightProjectileProfile profiles[] = {
         -.0044807494*1.7*pixelsX, -.007438913*1.7*pixelsY, true, 0},
     // Exact source root BoxCollider2D .4x.4, identity TRS. Field-Y projection
     // is applied by the native query on6-row terrain, as for the other source boxes.
+    {177, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {175, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
     {227, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
@@ -42,8 +44,15 @@ constexpr FusionStraightProjectileProfile profiles[] = {
 
 bool FusionSource41SharedProjectile(uint16_t kind)
 {
+    if(kind==177)return FusionUsesSource41Plant(1385)||FusionUsesSource41Plant(1386)||FusionUsesSource41Plant(1387)||FusionUsesSource41Plant(1388)||FusionUsesSource41Plant(1328);
     return kind==175 ? FusionUsesSource41Plant(1319)||FusionUsesSource41Plant(1322) :
         kind==227 && FusionUsesSource41Plant(1412);
+}
+bool FusionSource41SharedProjectilePhaseValid(uint16_t kind,uint8_t phase,ProjectileMotion motion)
+{
+    if(kind==177)return ((phase==0||phase==2)&&motion==MOTION_STRAIGHT)||
+        (phase==1&&motion==MOTION_BACKWARDS)||((phase==3||phase==4)&&motion==MOTION_THREEPEATER);
+    return (kind==175||kind==227)&&phase==0&&motion==MOTION_STRAIGHT;
 }
 bool TryGetFusionSource41StarBurst(int tick,int age,unsigned& burst)
 {
@@ -61,7 +70,7 @@ bool TryGetFusionSource41StarBurstAngle(unsigned ray,float& radians)
 }
 const FusionStraightProjectileProfile* FindFusionStraightProjectileProfile(uint16_t kind)
 {
-    if ((kind==175 || kind==227) && !FusionSource41SharedProjectile(kind)) return nullptr;
+    if ((kind==175 || kind==177 || kind==227) && !FusionSource41SharedProjectile(kind)) return nullptr;
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;
 }
@@ -96,6 +105,7 @@ bool FusionStraightProjectileCanHit(int sourceStatus, bool sameRow, bool mindCon
 bool FusionStraightProjectileExpired(const FusionStraightProjectileProfile& profile,
     double x, double y, int ageTicks, double minX, double maxX, double minY, double maxY, uint8_t specialType)
 {
+    if(profile.kind==177&&(specialType==3||specialType==4))specialType=0; // right2 shares ordinary MoveDie boundaries.
     if (!std::isfinite(x+y+minX+maxX+minY+maxY) || minX >= maxX || minY >= maxY || ageTicks < 0 ||
         specialType > 2 || (specialType && !profile.supportsSplitPhases)) return true;
     // Source Bullet.maxX=Board.maxX+1. Ordinary MoveDie permits one more unit;

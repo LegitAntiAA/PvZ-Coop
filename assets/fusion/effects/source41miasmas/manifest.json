@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "ownerDomain": "worldMiasmas41",
+  "ownerName": "normalMiasma",
+  "bindings": [
+    {
+      "resourceKind": 7200,
+      "sourcePrefab": "Resources/Particle/Prefabs/Miasma.prefab",
+      "sourcePrefabSha256": "3d0e3e2ebc87da9ffc14d3627f82b7d8a77074675951e7139e95ca5a568c072c",
+      "sourceParticleFileId": 198243736805655561,
+      "sourceRendererFileId": 199061268324235159,
+      "sourceNode": "Fume_fire",
+      "effect": "7200/effect.json",
+      "effectSha256": "0ee32fd27383eca976b50b8c45300961ac12619be5770b114abec2303e130c56",
+      "completeSourceTrs": "7200/source-trs.json",
+      "completeSourceTrsSha256": "bc07d2d0cb050c57817b594f97ce6b4449b9fe8249cc38fc41aae974128bbae8",
+      "sourceSortingGroup": {
+        "fileId": 210884547391421755,
+        "sortingLayerId": 456764893,
+        "sortingLayerIndex": 99,
+        "sortingOrder": 0,
+        "sortAtRoot": false
+      },
+      "sourceRendererSorting": {
+        "sortingLayerId": 0,
+        "sortingLayerIndex": 0,
+        "sortingOrder": 0
+      },
+      "birthPolicy": "one owner-bound loop at genuine AUX birth; follows AUX center; destroy immediately with owner",
+      "lifetimePolicy": "source AUX timer/life and GameState pause; PS duration1 is the loop period, not a one-second actor lifetime",
+      "normalLifetimeSeconds": 6,
+      "noIndependentCombatOrLifetimeClock": true
+    }
+  ],
+  "limits": [
+    "Full compiled URP Sprite-Lit pipeline is not decoded/equivalent; existing source-pinned native-alpha compatibility projection only.",
+    "Source World moveWithTransform0, X-90 child, complete rectangle basis/modules/raw source retained; native 10ms/random/stopAction behavior is not Unity runtime verified.",
+    "No fake Plant/Zombie ID or FusionAnimation package for this particle-only AUX actor. Native HP/UI/classification not modified.",
+    "Native loader/runtime and actual lifecycle/appearance acceptance remain Not executed."
+  ]
+}

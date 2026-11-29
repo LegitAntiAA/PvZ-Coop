@@ -17,6 +17,7 @@ const FusionRecipe kRecipes[] =
     {0, 10, 1034}, // Peashooter + IceShroom -> SnowPeaShooter
     {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
+    {0, 29, 1385}, // Reviewed Fusion4.1 acquisition
     {0, 1001, 1008}, // Peashooter + Cherryshooter -> DoubleCherry
     {0, 1008, 1108}, // Peashooter + DoubleCherry -> CherrySplit
     {0, 1012, 1013}, // Peashooter + NutChomper -> SuperChomper
@@ -26,6 +27,9 @@ const FusionRecipe kRecipes[] =
     {0, 1105, 1107}, // Peashooter + DoubleSnow -> SnowSplit
     {0, 1107, 1106}, // Peashooter + SnowSplit -> SnowGatling
     {0, 1108, 1017}, // Peashooter + CherrySplit -> CherryGatling
+    {0, 1385, 1386}, // Reviewed Fusion4.1 acquisition
+    {0, 1386, 1387}, // Reviewed Fusion4.1 acquisition
+    {0, 1387, 1388}, // Reviewed Fusion4.1 acquisition
     {1, 0, 1000}, // SunFlower + Peashooter -> PeaSunFlower
     {1, 1, 1033}, // SunFlower + SunFlower -> TwinFlower
     {1, 2, 1002}, // SunFlower + CherryBomb -> SunBomb
@@ -148,6 +152,7 @@ const FusionRecipe kRecipes[] =
     {14, 16, 1058}, // ThreePeater + Jalapeno -> DarkThreePeater
     {14, 17, 1064}, // ThreePeater + Caltrop -> ThreeSpike
     {14, 18, 1055}, // ThreePeater + TorchWood -> ThreeTorch
+    {14, 29, 1328}, // Reviewed Fusion4.1 acquisition
     {15, 13, 1050}, // Tanglekelp + Squash -> Squashkelp
     {15, 14, 1051}, // Tanglekelp + ThreePeater -> Threekelp
     {15, 16, 1049}, // Tanglekelp + Jalapeno -> Jalakelp
@@ -249,13 +254,18 @@ const FusionRecipe kRecipes[] =
     {28, 32, 1121}, // Cornpult + Melonpult -> CornMelon
     {28, 1120, 1120}, // Cornpult + CobCannon -> CobCannon
     {28, 1124, 1126}, // Cornpult + CabbageMelon -> SuperMelon
+    {29, 0, 1385}, // Reviewed Fusion4.1 acquisition
     {29, 7, 1172}, // Garlic + FumeShroom -> GarlicFume
+    {29, 14, 1328}, // Reviewed Fusion4.1 acquisition
     {29, 22, 1181}, // Garlic + Blower -> GarlicBlover
     {29, 26, 1118}, // Garlic + Cabbagepult -> GarlicCabbage
     {29, 28, 1117}, // Garlic + Cornpult -> GarlicCorn
     {29, 30, 1127}, // Garlic + Umbrellaleaf -> GarlicUmbrella
     {29, 31, 1145}, // Garlic + Marigold -> SilverGarlic
     {29, 32, 1119}, // Garlic + Melonpult -> GarlicMelon
+    {29, 1030, 1386}, // Reviewed Fusion4.1 acquisition
+    {29, 1032, 1388}, // Reviewed Fusion4.1 acquisition
+    {29, 1090, 1387}, // Reviewed Fusion4.1 acquisition
     {29, 1144, 1148}, // Garlic + GoldUmbrella -> SuperUmbrella
     {30, 20, 1185}, // Umbrellaleaf + Plantern -> LanternUmbrella
     {30, 21, 1186}, // Umbrellaleaf + Cactus -> CactusUmbrella
@@ -338,15 +348,19 @@ const FusionRecipe kRecipes[] =
     {1030, 0, 1090}, // DoubleShooer + Peashooter -> SplitPea
     {1030, 2, 1008}, // DoubleShooer + CherryBomb -> DoubleCherry
     {1030, 10, 1105}, // DoubleShooer + IceShroom -> DoubleSnow
+    {1030, 29, 1386}, // Reviewed Fusion4.1 acquisition
     {1030, 1001, 1108}, // DoubleShooer + Cherryshooter -> CherrySplit
     {1030, 1008, 1017}, // DoubleShooer + DoubleCherry -> CherryGatling
     {1030, 1030, 1032}, // DoubleShooer + DoubleShooer -> GatlingPea
     {1030, 1034, 1107}, // DoubleShooer + SnowPeaShooter -> SnowSplit
     {1030, 1105, 1106}, // DoubleShooer + DoubleSnow -> SnowGatling
+    {1030, 1385, 1387}, // Reviewed Fusion4.1 acquisition
+    {1030, 1386, 1388}, // Reviewed Fusion4.1 acquisition
     {1032, 2, 1017}, // GatlingPea + CherryBomb -> CherryGatling
     {1032, 10, 1106}, // GatlingPea + IceShroom -> SnowGatling
     {1032, 11, 907}, // GatlingPea + DoomShroom -> DoomGatling
     {1032, 16, 1322}, // Reviewed Fusion4.1 acquisition
+    {1032, 29, 1388}, // Reviewed Fusion4.1 acquisition
     {1034, 0, 1105}, // SnowPeaShooter + Peashooter -> DoubleSnow
     {1034, 1030, 1107}, // SnowPeaShooter + DoubleShooer -> SnowSplit
     {1034, 1090, 1106}, // SnowPeaShooter + SplitPea -> SnowGatling
@@ -388,8 +402,10 @@ const FusionRecipe kRecipes[] =
     {1090, 0, 1032}, // SplitPea + Peashooter -> GatlingPea
     {1090, 2, 1108}, // SplitPea + CherryBomb -> CherrySplit
     {1090, 10, 1107}, // SplitPea + IceShroom -> SnowSplit
+    {1090, 29, 1387}, // Reviewed Fusion4.1 acquisition
     {1090, 1001, 1017}, // SplitPea + Cherryshooter -> CherryGatling
     {1090, 1034, 1106}, // SplitPea + SnowPeaShooter -> SnowGatling
+    {1090, 1385, 1388}, // Reviewed Fusion4.1 acquisition
     {1091, 21, 1110}, // BlowerPumpkin + Cactus -> SuperPumpkin
     {1092, 25, 935}, // MagnetPumpkin + Magnetshroom -> IFVPumpkin
     {1093, 20, 1104}, // MagnetStar + Plantern -> SuperStar
@@ -428,6 +444,12 @@ const FusionRecipe kRecipes[] =
     {1180, 1060, 1074}, // IceCaltrop + SpikeRock -> IceSpikeRock
     {1185, 1079, 937}, // LanternUmbrella + LanternCactus -> LaserUmbrella
     {1189, 1027, 1039}, // IceNut + TallNut -> TallIceNut
+    {1385, 0, 1386}, // Reviewed Fusion4.1 acquisition
+    {1385, 1030, 1387}, // Reviewed Fusion4.1 acquisition
+    {1385, 1090, 1388}, // Reviewed Fusion4.1 acquisition
+    {1386, 0, 1387}, // Reviewed Fusion4.1 acquisition
+    {1386, 1030, 1388}, // Reviewed Fusion4.1 acquisition
+    {1387, 0, 1388}, // Reviewed Fusion4.1 acquisition
 };
 }
 

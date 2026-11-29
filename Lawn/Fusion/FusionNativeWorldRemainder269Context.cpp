@@ -29,7 +29,7 @@ NativeWorldRemainder269AuxState* EditNativeWorldRemainder269AuxState(Projectile*
 {
     auto* c=GetNativeContext(p?p->mBoard:nullptr);if(!c||GetNativeProjectileData(p))return nullptr;
     const auto generation=p->mBoard->mProjectiles.DataArrayGetID(p);
-    if(c->companions269.contains(generation)||c->worldBeams269.contains(generation)||c->worldRemainder269Shots.contains(generation))return nullptr;
+    if(c->companions269.contains(generation)||c->worldBeams269.contains(generation)||c->worldMiasmas41.contains(generation)||c->worldRemainder269Shots.contains(generation))return nullptr;
     return Find(c->worldRemainder269Aux,generation,MayCreate(p,create));
 }
 const NativeWorldRemainder269AuxState* GetNativeWorldRemainder269AuxState(const Projectile* p)
@@ -38,7 +38,7 @@ NativeWorldRemainder269ShotState* EditNativeWorldRemainder269ShotState(Projectil
 {
     auto* c=GetNativeContext(p?p->mBoard:nullptr);const auto* d=GetNativeProjectileData(p);
     if(!c||!d||d->kind!=91)return nullptr;const auto generation=p->mBoard->mProjectiles.DataArrayGetID(p);
-    if(c->worldRemainder269Aux.contains(generation))return nullptr;
+    if(c->worldRemainder269Aux.contains(generation)||c->worldMiasmas41.contains(generation))return nullptr;
     return Find(c->worldRemainder269Shots,generation,MayCreate(p,create));
 }
 const NativeWorldRemainder269ShotState* GetNativeWorldRemainder269ShotState(const Projectile* p)

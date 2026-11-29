@@ -16,6 +16,7 @@ struct FusionSplitEmissionSpec
     uint16_t projectileKind;
     float muzzleX, muzzleY;
     uint8_t specialType;
+    const char* sourceMuzzleNodePath = nullptr; // Optional exact source Transform, never network state.
     bool operator==(const FusionSplitEmissionSpec&) const = default;
 };
 

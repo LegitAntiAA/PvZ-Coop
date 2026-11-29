@@ -367,6 +367,7 @@ bool AttachNativePlant(Board* board, Plant* plant, const NativePlantData& data)
     auto* context = GetNativeContext(board);
     if (!context || !plant || plant->mBoard != board ||
         GetNativeSeedForPlant(data.kind) == SEED_NONE || !FusionNativeAnimationSpeedValid(data.kind, data.animationSpeed) ||
+        !NativePlantAbilityCooldown41Valid(data) ||
         (data.kind == 1012 || FindFusionStrongChomperProfile(data.kind) || FusionDefenderHasDamageStages(data.kind) || data.kind == 29 ? data.damageStage > 2 : data.damageStage != 0)) return false;
     const uint32_t id = LiveId(board->mPlants, plant);
     if (!id) return false;
@@ -426,7 +427,7 @@ bool AttachNativeZombieActionData(Board* board, Zombie* zombie, const NativeZomb
     auto* context = GetNativeContext(board);
     if (!context || !zombie || zombie->mBoard != board || zombie->mDead || data.colorMask > 127 ||
         !std::isfinite(data.scale) || data.scale <= 0 || data.scale > 8 ||
-        !FusionPoisonStateValid({data.poisonLevel,data.poisonTicks,data.poisonDamageTicks})) return false;
+        !NativeZombieAction41FieldsValid(data)) return false;
     const uint32_t id = LiveId(board->mZombies,zombie);
     if (!id) return false;
     context->zombieActions[id] = data;
@@ -435,8 +436,17 @@ bool AttachNativeZombieActionData(Board* board, Zombie* zombie, const NativeZomb
 
 namespace
 {
-bool GarlicZombieSupported(Board* board, Zombie* zombie)
+bool GarlicZombieSupported(Board* board, Zombie* zombie,const GarlicActionState* garlic=nullptr)
 {
+    if(garlic&&garlic->policy==FusionGarlicPolicy::Source41)
+    {
+        const auto* source=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
+        return GetNativeContext(board)&&zombie&&source&&zombie->mBoard==board&&zombie->mApp==board->mApp&&board->mApp->mBoard==board&&
+            NativeFusionBackgroundValid(static_cast<uint8_t>(board->mBackground))&&!zombie->mDead&&!zombie->IsDeadOrDying()&&zombie->mBodyHealth>0&&
+            zombie->mRow>=0&&zombie->mRow<GetNativeFusionRowCount(board)&&std::isfinite(zombie->mPosX)&&std::isfinite(zombie->mPosY)&&
+            TryGetFusionGarlicNpcPolicy41(source->kind,policy)&&policy.eat66==FusionGarlicVirtual41::Base&&!policy.driver13&&
+            (board->mPlantRow[zombie->mRow]==PLANTROW_NORMAL||board->mPlantRow[zombie->mRow]==PLANTROW_POOL);
+    }
     if (!GetNativeContext(board) || !zombie || zombie->mBoard != board || zombie->mApp != board->mApp ||
         board->mApp->mBoard != board || !NativeFusionBackgroundValid(static_cast<uint8_t>(board->mBackground)) ||
         zombie->mDead || zombie->IsDeadOrDying() || zombie->mBodyHealth <= 0 || !zombie->mHasHead ||
@@ -464,9 +474,20 @@ GarlicActionState* GetOrCreateNativeZombieGarlicData(Zombie* zombie)
     const uint32_t id = LiveId(zombie->mBoard->mZombies,zombie);
     return id ? &context->garlicZombies.try_emplace(id).first->second : nullptr;
 }
+GarlicActionState* GetOrCreateNativeZombieGarlicData(Zombie* zombie,FusionGarlicPolicy policy)
+{
+    if(policy==FusionGarlicPolicy::Reference231)return GetOrCreateNativeZombieGarlicData(zombie);
+    if(policy!=FusionGarlicPolicy::Source41)return nullptr;
+    GarlicActionState probe;probe.policy=policy;
+    if(!zombie||!GarlicZombieSupported(zombie->mBoard,zombie,&probe)||zombie->mNetGhost||zombie->mApp->NetIsClient())return nullptr;
+    auto* context=GetNativeContext(zombie->mBoard);const uint32_t id=LiveId(zombie->mBoard->mZombies,zombie);
+    // Admission only: never change an existing record's policy before the
+    // transactional bite planner has accepted all inputs.
+    return id?&context->garlicZombies.try_emplace(id).first->second:nullptr;
+}
 bool AttachNativeZombieGarlicData(Board* board, Zombie* zombie, const GarlicActionState& data)
 {
-    if (!GarlicZombieSupported(board,zombie) || !NativeGarlicActionStateValid(data,GetNativeFusionRowCount(board)) ||
+    if (!GarlicZombieSupported(board,zombie,&data) || !NativeGarlicActionStateValid(data,GetNativeFusionRowCount(board)) ||
         FusionGarlicLogicalRow(data,zombie->mRow) != zombie->mRow) return false;
     const uint32_t id = LiveId(board->mZombies,zombie);
     if (!id) return false;
@@ -480,7 +501,7 @@ void PruneNativeZombieGarlicData(Board* board)
     for (auto it = context->garlicZombies.begin(); it != context->garlicZombies.end(); )
     {
         auto* zombie = board->mZombies.DataArrayTryToGet(it->first);
-        if (!GarlicZombieSupported(board,zombie) || !NativeGarlicActionStateValid(it->second,GetNativeFusionRowCount(board)) ||
+        if (!GarlicZombieSupported(board,zombie,&it->second) || !NativeGarlicActionStateValid(it->second,GetNativeFusionRowCount(board)) ||
             FusionGarlicLogicalRow(it->second,zombie->mRow) != zombie->mRow)
         {
             const bool resume = zombie && FusionGarlicStopsWalking(it->second) && !zombie->mNetGhost &&

@@ -3,6 +3,7 @@
 
 #include "FusionPoisonRules.h"
 class Zombie;
+class Board;
 namespace LawnFusion
 {
 int GetNativePoisonLevel(const Zombie* zombie);
@@ -12,5 +13,14 @@ void WarmNativePoison(Zombie* zombie);
 // Called once from the canonical host Zombie update. Frozen/buttered actors
 // still advance this source status; ghosts adopt metadata without ticking it.
 void UpdateNativePoison(Zombie* zombie);
+
+// Root binds exact source traits/virtual eligibility; false keeps capability
+// closed. Never infer ultiEmbered/Ember from sprite tint. Unhandled mode5000 is closed.
+bool QueryNativePoison41Inputs(const Zombie*,FusionPoison41Inputs&);
+bool NativePoison41WorldSupported(const Board*);
+bool AddNativePoisonLevel41(Zombie*);
+bool SetNativePoison41(Zombie*,float sourceSeconds=10);
+void WarmNativePoison41(Zombie*); // Exact RemoveBuff4: only an existing timed effect is removed.
+
 }
 #endif

@@ -12,6 +12,12 @@ namespace LawnFusion
 Projectile* EmitNativeLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,bool enhanced,uint8_t variant=0);
 struct FusionShooterTimingProfile;
+// Root-owned typed source facts/accepted operation; no scale/ID inference.
+// FNS33 persists current isSmall from real shrink and restores it on clients.
+bool NativeSource41ZombieIsSmall(const Zombie* zombie);
+bool NativeSource41ZombieHasFirstArmor(const Zombie* zombie);
+int NativeSource41ZombieFirstArmorType(const Zombie* zombie);
+bool ApplyNativeSource41ZombieBeSmall(Zombie* zombie,float scale);
 bool IsNativeLobber(const Plant* plant);
 bool TryActivateNativeGoldCabbage(Plant* plant);
 void FireNativeGoldCabbageVolley(Plant* plant);

@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeRandom360.h"
 #include "FusionNative.h"
 #include "FusionNativeSourceClock313.h"
@@ -149,7 +150,7 @@ bool ApplyNativeRandom360FirstArmorDamage(Zombie* z,int damage,int& overflow,con
  if(!IsNativeRandom360(z)||damage<0)return false;if(z->mNetGhost||z->mApp->NetIsClient()){overflow=0;return true;}
  if(!Playing(z))return false;auto* d=GetNativeSourceZombieData(z);FusionRandom360ArmorDamage plan;
  if(!d||!PlanFusionRandom360ArmorDamage(d->kind,z->mHelmHealth,z->mHelmMaxHealth,d->firstArmorStage,damage,z->IsDeadOrDying(),plan))return false;
- if(plan.fall){if(!Fall(z,h,error))return false;if(z->mDead){overflow=0;return true;}}
+ if(plan.fall){if(!Fall(z,h,error))return false;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);if(z->mDead){overflow=0;return true;}}
  z->mHelmHealth=plan.armor;d->firstArmorStage=plan.stage;overflow=0;
  if(!plan.armor){z->mHelmType=HELMTYPE_NONE;z->mHasObject=false;}return true;
 }

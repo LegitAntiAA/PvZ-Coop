@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeGroundShooter343.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeNextZombie343State.h"
@@ -79,7 +80,7 @@ bool ApplyNativeGround343FirstArmor(Zombie* z,int damage,int& remaining)
  if(!Host(z)||(Kind(z)!=114&&Kind(z)!=118)||damage<0)return false;auto* s=EditNativeExtendedZombie313(z);if(!s)return false;
  const int hp=z->mHelmHealth;if(hp<=0){remaining=damage;return true;}
  if(damage>=hp&&Kind(z)==114&&!PlayNativeSourceZombieArmor284(z,true)){Fail(z,"Prepared source114 LoseBucket refused");remaining=0;return true;}
- if(damage>=hp){remaining=damage-hp;z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;if(Kind(z)==118)z->mHelmMaxHealth=0;}
+ if(damage>=hp){remaining=damage-hp;z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;if(Kind(z)==118)z->mHelmMaxHealth=0;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
  else{z->mHelmHealth=hp-damage;s->firstArmorStage=FusionGround343ArmorStage(Kind(z),z->mHelmHealth,z->mHelmMaxHealth,s->firstArmorStage);remaining=0;}
  return true;
 }
@@ -89,7 +90,7 @@ bool ApplyNativeGround343SecondArmor(Zombie* z,int damage,int& remaining)
  const int hp=z->mShieldHealth;if(hp<=0){remaining=damage;return true;}
  if(damage>=hp){if(!PlayNativeSourceZombieArmor284(z,false)){Fail(z,"Prepared source114 LoseDoor refused");remaining=0;return true;}
   z->mShieldHealth=0;z->mShieldType=SHIELDTYPE_NONE;z->mHasObject=false;remaining=damage-hp;
-  graph->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::LosePaper);}
+  graph->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::LosePaper);CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::SecondRemoved);}
  else{z->mShieldHealth=hp-damage;s->secondArmorStage343=FusionGround343ArmorStage(114,z->mShieldHealth,z->mShieldMaxHealth,s->secondArmorStage343);remaining=0;}
  return true;
 }

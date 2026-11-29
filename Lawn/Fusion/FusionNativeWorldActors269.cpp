@@ -1,5 +1,11 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeWorldActors269.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeEffects269.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeLaserConnections269.h"
 #include "FusionNative.h"
 #include "FusionNativeVisual.h"
@@ -13,6 +19,7 @@
 #include "../Projectile.h"
 #include "../Zombie.h"
 #include "../Net/NetCommon.h"
+#include "../Net/NetFusionGarlic41Smoke.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/TodCommon.h"
 #include "../../SexyAppFramework/Graphics.h"
@@ -221,4 +228,92 @@ bool DrawNativeWorld269Beam(Sexy::Graphics* g,Projectile* p)
     const double half=s->width*.5,nx=-(dy/py)/len*half*kFusionBasePixelsX,ny=(dx/kFusionBasePixelsX)/len*half*py;
     g->PushState();for(int i=0;i<16;++i){const double t0=i/16.,t1=(i+1)/16.;Sexy::Point pts[4]={{int(s->startX+dx*t0+nx),int(s->startY+dy*t0+ny)},{int(s->startX+dx*t1+nx),int(s->startY+dy*t1+ny)},{int(s->startX+dx*t1-nx),int(s->startY+dy*t1-ny)},{int(s->startX+dx*t0-nx),int(s->startY+dy*t0-ny)}};const double t=(t0+t1)*.5;g->SetColor(Sexy::Color(255,int(255*(.9701796+(.96862745-.9701796)*t)),int(255*(.6650944+(.6666667-.6650944)*t)),int(alpha*255)));g->PolyFillAA(pts,4,true);}g->PopState();return true;
 }
+
+const NativeWorld269Miasma41State* GetNativeWorld269Miasma41(const Projectile* p)
+{
+    const auto* c=GetNativeContext(p?p->mBoard:nullptr);if(!c)return nullptr;
+    const auto at=c->worldMiasmas41.find(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)));
+    return at==c->worldMiasmas41.end()?nullptr:&at->second;
+}
+bool IsNativeWorld269Miasma41(const Projectile* p){return p&&IsNativeFusionBoard(p->mBoard)&&GetNativeWorld269Miasma41(p);}
+NativeMiasma41BirthResult SpawnNativeNormalMiasma41(Board* b,int row,float x,float y)
+{
+    if(!b||!CanApplyNativeFusionGameplay(b)||b->mApp->NetIsClient()||row<0||row>=GetNativeFusionRowCount(b)||!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096)return NativeMiasma41BirthResult::Rejected;
+    auto* c=GetNativeContext(b);if(!c)return NativeMiasma41BirthResult::Rejected;
+    for(const auto& [uid,s]:c->worldMiasmas41){auto* p=b->mProjectiles.DataArrayTryToGet(uid);if(p&&!p->mDead&&p->mRow==row)return NativeMiasma41BirthResult::ExistingRow;}
+    if(!EnsureNativeMiasma41Presentation(b))return NativeMiasma41BirthResult::Rejected;
+    auto* p=CreateNativeAuxiliary269Carrier(b,row,x,y);if(!p)return NativeMiasma41BirthResult::Rejected;
+    const auto uid=b->mProjectiles.DataArrayGetID(p);NativeWorld269Miasma41State state;state.instanceToken=uid;
+    if(!NativeWorld269Miasma41StateValid(state)){p->Die();return NativeMiasma41BirthResult::Rejected;}
+    c->worldMiasmas41.emplace(uid,state);ReconcileNativeMiasma41Presentation(b);
+    LawnNet::NetTrace("Fusion Miasma41 birth id=%u token=%u row=%d x=%.9g y=%.9g pulse=1 life=0",p->mNetId,uid,row,x,y);return NativeMiasma41BirthResult::Born;
+}
+bool UpdateNativeWorld269Miasma41(Projectile* p)
+{
+    if(!IsNativeWorld269Miasma41(p))return false;if(!Playing(p)||p->mDead)return true;
+    auto* b=p->mBoard;auto* c=GetNativeContext(b);const auto uid=b->mProjectiles.DataArrayGetID(p);
+    auto& state=c->worldMiasmas41.at(uid);state.ageTicks=p->mProjectileAge;
+    NativeWorld269Miasma41State next;bool due=false;if(!TryBeginFusionMiasma41Step(state,.01f,true,next,due))return true;state=next;
+    if(due)
+    {
+        int weight=0;Plant* plant=nullptr;while(b->IteratePlants(plant))if(!plant->mDead&&plant->mIsOnBoard&&plant->mRow==p->mRow)if(const auto* d=GetNativePlantData(plant))weight+=FusionMiasma41PlantWeight(d->kind);
+        std::vector<uint32_t> victims;Zombie* z=nullptr;const double x=p->mPosX+20,y=p->mPosY+20;
+        while(b->IterateZombies(z))
+        {
+            if(z->mDead||z->mRow!=p->mRow||!FusionMiasma41StatusAllowed(GetNativeFusionZombieStatus(z)))continue;
+            const auto* source=GetNativeSourceZombieData(z);
+            if(!source||source->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
+            std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false;
+            if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active)continue;
+            for(unsigned i=0;i<count;++i)
+            {points[i].x=(points[i].x-x)/kFusionBasePixelsX;points[i].y=(points[i].y-y)/GetNativeFusionPixelsY(b);}
+            bool hit=false;
+            if(TryMiasmaCirclePolygon41(0,0,1,{points.data(),count},hit)&&hit)victims.push_back(b->mZombies.DataArrayGetID(z));
+        }
+        for(auto target:victims)if((z=b->mZombies.DataArrayTryToGet(target))&&!z->mDead)
+        {
+            const auto* d=GetNativeSourceZombieData(z);if(d&&d->kind==244)return true; // Whole source Update returns, not just target skip.
+            if(!AddNativePoisonLevel41(z)){LawnNet::NetTrace("Fusion Miasma41 poison capability rejected target=%u",z->mNetId);continue;}
+            if(weight>0)z->TakeDamage(weight*20,1U); // Source null damage-maker, Shieldless4.
+        }
+        LawnNet::NetTrace("Fusion Miasma41 pulse id=%u row=%d weight=%d targets=%zu",p->mNetId,p->mRow,weight,victims.size());
+    }
+    bool retire=false;if(!TryFinishFusionMiasma41Step(state,.01f,true,false,next,retire))return true;
+    if(retire){RetireNativeMiasma41Presentation(p);c->worldMiasmas41.erase(uid);p->Die();return true;}
+    state=next;return true; // Normal randomVector is source zero; no fake drift/RNG.
+}
+bool ApplyNativeGarlic177Impact(Projectile* p,Zombie* target)
+{
+    const auto* data=GetNativeProjectileData(p);if(!data||data->kind!=177)return false;
+    if(!Playing(p)||p->mDead)return true;auto* b=p->mBoard;auto* app=p->mApp;
+    const uint32_t projectileUID=b->mProjectiles.DataArrayGetID(p);const uint16_t projectileId=p->mNetId;
+    const int row=target?target->mRow:p->mRow;const int damage=data->damage;
+    const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
+    PlayNativeGarlic177HitSound(p,target);
+    struct Retire
+    {
+        LawnApp* app;Board* board;uint32_t uid;uint16_t id;
+        ~Retire()
+        {
+            if(app->mBoard!=board)return;
+            if(auto* current=board->mProjectiles.DataArrayTryToGet(uid);current&&!current->mDead&&current->mNetId==id)current->Die();
+        }
+    } retire{app,b,projectileUID,projectileId};
+    SpawnNativeSourceEffect269(b,57,x,y,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true); // Cosmetic capacity drops never retry damage.
+    if(target)
+    {
+        const auto uid=b->mZombies.DataArrayGetID(target);target->TakeDamage(damage,0U);
+        if(app->mBoard!=b)return true;
+        target=b->mZombies.DataArrayTryToGet(uid);if(!target||target->mDead)return true;
+        if(!AddNativePoisonLevel41(target))return true;
+        const auto* poison=GetNativeZombieActionData(target);
+        if(poison&&(poison->poisonSource41?poison->poisonRemaining41>0:poison->poisonTicks>0))
+        {float sx=0,sy=0;if(target->GetShadowCenter(sx,sy)&&SpawnNativeNormalMiasma41(b,target->mRow,sx,sy)==NativeMiasma41BirthResult::Rejected)return true;}
+    }
+    if(app->mBoard==b)
+        if(auto* current=b->mProjectiles.DataArrayTryToGet(projectileUID);current&&!current->mDead&&current->mNetId==projectileId)
+            LawnNet::NetSmokeObserveGarlic41Impact(current,target);
+    return true;
+}
+
 }

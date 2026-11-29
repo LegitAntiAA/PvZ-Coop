@@ -210,7 +210,37 @@ def source41_identity_factory_pose(config_path, assets, prefab, source_id):
  return q,{'sourceVersion':'4.1','method':'CreateParticle.SetParticle'if source_id==44 else'ParticleManager.SetParticle','factoryAddress':'0x18044ea20'if source_id==44 else'0x1804ca480','sourceKind':source_id,'effectiveQuaternion':q,'scalePolicy':'authored prefab preserved; pooled116 resets captured prefab scale and caller multiplier0','parent':'Board.transform','sourceBinarySha256':config['sourceBinarySha256'],'profileSha256':hashlib.sha256(config_path.read_bytes()).hexdigest(),'primaryBodies':checked,'runtimeBoundary':'source116 pool reuse/reset/drop threshold retained as provenance, native particle pooling/birth order/Unity shader equivalence NOT verified; native10ms projection and original serialized modules retained'}
 
 
+def source41_garlic57_factory_pose(config_path,assets,prefab,source_id):
+ path=pathlib.Path(config_path);raw=path.read_bytes();config=json.loads(raw)
+ if source_id!=57 or prefab!='Resources/particle/prefabs/Splat_white.prefab' or config.get('schema')!=1 or config.get('profile')!='source41-garlic57-pooled-identity' or config.get('sourceVersion')!='4.1':raise ValueError('unsupported source41 Garlic57 factory owner')
+ if config.get('sourceBinarySha256')!='5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671':raise ValueError('source41 Garlic57 source version differs')
+ if config['sourcePrefab']!=prefab or config['sourcePrefabSha256']!='d465d3dac37998648c733c99e220809d20872361d7e1f579c344d819130d8398' or hashlib.sha256((assets/prefab).read_bytes()).hexdigest()!=config['sourcePrefabSha256']:raise ValueError('source41 Garlic57 prefab identity differs')
+ def pinned(name):
+  row=config['inputs'][name];p=pathlib.Path(row['path']);p=p if p.is_absolute()else path.parent/p;b=p.read_bytes()
+  if hashlib.sha256(b).hexdigest()!=row['sha256']:raise ValueError('source41 Garlic57 evidence hash differs')
+  return b.decode('utf-8-sig')if name=='enumScript'else json.loads(b)
+ if not re.search(r'^\s*Splat_white\s*=\s*57,?\s*$',pinned('enumScript'),re.M):raise ValueError('source41 Garlic57 enum differs')
+ metadata=pinned('methodMap');codes={};expected={0x1804ca480,0x1804c9ff0,0x180753380,0x180c68650,0x1804239b0,0x180423890}
+ if len(config['methods'])!=6 or {int(m['address'],16)for m in config['methods']}!=expected:raise ValueError('source41 Garlic57 factory closure differs')
+ for row in config['methods']:
+  va=int(row['address'],16);b=next((b for a,b in pinned(row['primary'])['functions'].items()if int(a,16)==va),None)
+  if not b or int(b['entry_point'],16)!=va or hashlib.sha256(b['decompiled_code'].encode()).hexdigest()!=row['codeSha256'] or not any(m['Address']+0x180000000==va and m['Name']==row['method']for m in metadata['ScriptMethod']):raise ValueError('source41 Garlic57 primary body differs')
+  codes[va]=b['decompiled_code']
+ if not any(m['Address']+0x180000000==0x18351d278 and m['Value']=='Particle/Prefabs/'for m in metadata['ScriptString']):raise ValueError('source41 Garlic57 loader prefix differs')
+ if not any(m['Address']+0x180000000==0x183500fb8 and m['Name']=='Method$Core.Lawnf.GetDict<ParticleType, GameObject>()'for m in metadata['ScriptMetadataMethod']):raise ValueError('source41 Garlic57 generic loader differs')
+ if not any(m['Address']+0x180000000==0x1834d3740 and m['Name']=='UnityEngine.Quaternion_TypeInfo'for m in metadata['ScriptMetadata']):raise ValueError('source41 Garlic57 quaternion metadata differs')
+ if not all(s in codes[0x180753380]for s in ('FUN_180c68650(DAT_18351d278,1,DAT_183500fb8)','(param_1 + 0x50) = uVar6')) or not all(s in codes[0x1804c9ff0]for s in ('+ 0x100)','(lVar4 + 0x50)','FUN_180c9b470')):raise ValueError('source41 Garlic57 dictionary route differs')
+ if not all(s in codes[0x180c68650]for s in ('FUN_181b99180','FUN_181b98af0','FUN_1819aeaa0','FUN_180cc7ec0','FUN_181474000')):raise ValueError('source41 Garlic57 enum/name/resource dictionary body differs')
+ manager=codes[0x1804ca480]
+ if not all(s in manager for s in ('DAT_1834d3740','FUN_1827e5ee0(lVar7,&local_58,&local_48,0)','FUN_1827e7220(lVar7,&local_58,0)','if (param_6 == 0.0)','100 < iVar5')):raise ValueError('source41 Garlic57 pooled reset differs')
+ for va,receiver in ((0x1804239b0,'lVar3'),(0x180423890,'lVar1')):
+  if not re.search(r'FUN_1804ca480\('+receiver+r',0x39,',codes[va])or any(s in codes[va]for s in ('FUN_1827e7420','FUN_1827c2ff0')):raise ValueError('source41 Garlic57 hit caller differs')
+ q={'x':0.,'y':0.,'z':0.,'w':1.}
+ return q,{'sourceVersion':'4.1','sourceKind':57,'method':'ParticleManager.SetParticle','factoryAddress':'0x1804ca480','effectiveQuaternion':q,'scalePolicy':'captured prefab scale restored; caller scale0 preserves','sourceBinarySha256':config['sourceBinarySha256'],'profileSha256':hashlib.sha256(raw).hexdigest(),'primaryBodies':[{k:v for k,v in r.items()if k!='primary'}for r in config['methods']],'runtimeBoundary':'pooled source identity/scale binding proven; native10ms quantization, pooling/birth order and compiled shader parity not verified'}
+
+
 def source41_factory_pose(config_path, assets, prefab, source_id):
+ if json.loads(pathlib.Path(config_path).read_text(encoding='utf-8')).get('profile')=='source41-garlic57-pooled-identity':return source41_garlic57_factory_pose(config_path,assets,prefab,source_id)
  if json.loads(pathlib.Path(config_path).read_text(encoding='utf-8')).get('profile')=='source41-next3-identity-factories':return source41_identity_factory_pose(config_path,assets,prefab,source_id)
  config_path=pathlib.Path(config_path);config=json.loads(config_path.read_text(encoding='utf-8'))
  def pinned(row):
@@ -274,6 +304,8 @@ def source41_material_profile(profile_path,assets,prefab,source_id,scope_ids,mat
  elif 7100<=source_id<=7105:
   snow={7100: ('Resources/zombies/_prefab/SnowConeZombie.prefab', [198393105877652414]), 7101: ('Resources/zombies/_prefab/SnowConeZombie.prefab', [198574190619683098]), 7102: ('Resources/zombies/_prefab/SnowNormalZombie.prefab', [198689364072382846]), 7103: ('Resources/zombies/_prefab/SnowNormalZombie.prefab', [198094320201520353]), 7104: ('Resources/zombies/_prefab/SnowBucketZombie.prefab', [198499726237547504]), 7105: ('Resources/zombies/_prefab/SnowBucketZombie.prefab', [198121005239445321])}
   if (prefab,scope_ids)!=snow[source_id]:raise ValueError('source41 Snow exact prefab/PS owner differs')
+ elif source_id==7200:
+  if (prefab,scope_ids)!=('Resources/Particle/Prefabs/Miasma.prefab',[198243736805655561]) or row['sourcePrefabSha256']!='3d0e3e2ebc87da9ffc14d3627f82b7d8a77074675951e7139e95ca5a568c072c' or row.get('ownerDomain')!='worldMiasmas41':raise ValueError('source41 normal Miasma PS owner differs')
  elif not 7000<=source_id<=7010 or scope_ids is None:raise ValueError('source41 embedded material outside reserved cohort')
  saved=block(mt,'m_SavedProperties');floats=block(saved,'m_Floats');texture=block(block(saved,'m_TexEnvs'),'_MainTex')
  if e.vector(texture,'m_Scale')!={'x':1.,'y':1.} or e.vector(texture,'m_Offset')!={'x':0.,'y':0.}:raise ValueError('source41 material UV is not identity')

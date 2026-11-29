@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 7200,
+      "sourcePrefab": "Resources/Particle/Prefabs/Miasma.prefab",
+      "sourcePrefabSha256": "3d0e3e2ebc87da9ffc14d3627f82b7d8a77074675951e7139e95ca5a568c072c",
+      "sourceComponentIds": [
+        198243736805655561
+      ],
+      "sourceRendererFileId": 199061268324235159,
+      "serializedParticleSha256": "1085dc798ecbd537d9e0d561c6f0170d50a471138afbc3a5cd0c2e4449dd1779",
+      "serializedRendererSha256": "5acb900237f6c3e7c0486b1f69ff0fdd31217981f2da4c9975e5d7dba2012359",
+      "ownerDomain": "worldMiasmas41",
+      "ownerName": "normalMiasma",
+      "ownerNode": "Fume_fire",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    }
+  ]
+}

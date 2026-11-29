@@ -22,6 +22,7 @@ bool DispatchNativeBatchShot(Plant* plant);
 bool ApplyNativeBatchSpecial(Plant* plant);
 // Existing native counters own the source60s manual cooldown; no auto-fire.
 bool TryActivateNativeDoomFume(Plant* plant);
+bool IsNativePlantActivationTarget(const Plant* plant);
 // First canonical removal, after mDead=true, with255 as silent rollback.
 void NativeBatchPlantRemoving(Plant* plant,int sourceReason);
 // First canonical native death entry; consumes the source tag before any blast.

@@ -3,6 +3,8 @@
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeCapturedSourcePlant314.h"
+#include "FusionNativeGarlic.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativePlacement.h"
@@ -282,6 +284,7 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         if (!data) return RecipeChoice::Rejected;
         const auto* recipe = FindFusionRecipe(data->kind,incoming);
         if (!recipe) return RecipeChoice::NoRecipe;
+        if(IsNativeSource41GarlicKind(recipe->result)&&!NativePoison41WorldSupported(board))return RecipeChoice::Rejected;
         PlacementLayer destination;
         if (!LayerForKind(recipe->result,destination) || (moving && NativeBatchPlantUntargetable(parent))) return RecipeChoice::Rejected;
         Plant* occupant = LayerActor(cell,destination);
@@ -832,7 +835,8 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
             if (plant->mDead || plant->mNetGhost || !plant->mIsOnBoard ||
                 (data->owner != slot && data->owner != LawnNet::NET_SHARED_OWNER) ||
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
-            return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):TryActivateNativeDoomFume(plant);
+            return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                IsNativeSource41GarlicTapPlant(plant)?TryActivateNativeSource41Garlic(plant,slot):TryActivateNativeDoomFume(plant);
         }
         return false;
     }
@@ -981,6 +985,7 @@ void PruneNativeMetadata(Board* board)
     Prune(board->mProjectiles, context->companions269);
     Prune(board->mPlants, context->companionPlants269);
     Prune(board->mPlants, context->worldPlants269);Prune(board->mProjectiles, context->worldBeams269);
+    Prune(board->mProjectiles, context->worldMiasmas41);
     Prune(board->mCoins,context->droppedCards269);Prune(board->mCoins,context->fertilizeCoins269);Prune(board->mPlants,context->rollingPlants269);Prune(board->mPlants,context->wheatPlants269);RefreshNativeDroppedCard269Cursors(board);
     Prune(board->mZombies, context->coldZombies);
     Prune(board->mZombies, context->butterZombies);

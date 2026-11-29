@@ -88,6 +88,7 @@ namespace
 {
 bool NetCaptureReanimState(LawnApp*,ReanimationID,NetZombieAnimState&);
 bool NetGetZombieTypeFrameCapacity(uint8_t,uint32_t&);
+bool NetProjectileFrameIsSafe(uint8_t,uint8_t);
 void NetApplyReanimState(LawnApp*,ReanimationID,const NetZombieAnimState&);
 bool NetPaperHeadFitsNativeFrames(const NetZombieAnimState& state)
 {
@@ -241,6 +242,7 @@ void NetPruneNativeFusionBridgeMetadata(Board* board,LawnFusion::NativeContext& 
     prune(context.star269Plants,board->mPlants);prune(context.star269Projectiles,board->mProjectiles);prune(context.doom269Plants,board->mPlants);
     prune(context.companions269,board->mProjectiles);prune(context.companionPlants269,board->mPlants);
     prune(context.worldPlants269,board->mPlants);prune(context.worldBeams269,board->mProjectiles);
+    prune(context.worldMiasmas41,board->mProjectiles);
     prune(context.worldRemainder269Aux,board->mProjectiles);prune(context.worldRemainder269Shots,board->mProjectiles);
     prune(context.sourceGraphs313,board->mZombies);prune(context.waterZombies313,board->mZombies);
     prune(context.heavyZombies313B,board->mZombies);prune(context.extendedZombies313,board->mZombies);prune(context.bossZombies361,board->mZombies);
@@ -288,8 +290,10 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
                 NetTrace("Fusion native presentation state unavailable kind=%u error=%s",data->kind,visualStateError.c_str());
                 return false;
             }
-			auto captured = *data;
-			if (captured.kind != 1000 && LawnFusion::IsNativeProducerKind(captured.kind))
+            LawnFusion::NativePlantData captured;
+            if(!LawnFusion::TryCaptureNativePlantAbilityCooldown41(*data,
+                board->mPlants.DataArrayGetID(plant),plant->mStateCountdown,captured))return false;
+            if (captured.kind != 1000 && LawnFusion::IsNativeProducerKind(captured.kind))
 				captured.productionTicks = plant->mLaunchCounter;
 			frame.plants.push_back({plant->mNetId, captured});
             if(const auto* equipment=LawnFusion::GetNativeEquipmentPlantState(plant))frame.equipmentPlants.push_back({plant->mNetId,*equipment});
@@ -321,6 +325,10 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             }
             if(const auto* companion=LawnFusion::GetNativeCompanion269State(projectile))
             {auto captured=*companion;captured.ageTicks=projectile->mProjectileAge;frame.companions269.push_back({projectile->mNetId,captured});}
+            if(const auto* cloud=LawnFusion::GetNativeWorld269Miasma41(projectile))
+            {LawnFusion::NativeWorld269Miasma41State captured;
+             if(!LawnFusion::TryCaptureNativeMiasma41(*cloud,board->mProjectiles.DataArrayGetID(projectile),projectile->mProjectileAge,projectile->mVelX,projectile->mVelY,projectile->mVelZ,projectile->mAccZ,captured))return false;
+             frame.worldMiasmas41.push_back({projectile->mNetId,captured});}
             if(const auto* beam=LawnFusion::GetNativeWorld269BeamState(projectile))
             {auto captured=*beam;captured.ageTicks=projectile->mProjectileAge;frame.worldBeams269.push_back({projectile->mNetId,captured});}
             if(const auto* aux=LawnFusion::GetNativeWorldRemainder269AuxState(projectile))
@@ -488,6 +496,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 		scan.mReadPos = start + NET_SEED_PACKET_WIRE_BYTES;
 	}
 	if (packetIds.size() != frame.packets.size()) return false;
+	uint8_t miasmaRows41=0;
 	const size_t sizes[] = {NET_PLANT_WIRE_BYTES, NET_ZOMBIE_WIRE_BYTES, NET_PROJECTILE_WIRE_BYTES, NET_COIN_WIRE_BYTES, NET_MOWER_WIRE_BYTES, 37};
 	for (int section = 0; section < 6; ++section)
 	{
@@ -616,6 +625,12 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 					const int row = scan.mData[start+3];
 					const bool sourceCarrier = source != frame.sourceZombies.end() && type == LawnFusion::GetNativeSourceZombieCarrier(source->data.kind);
                     const bool sourceMachine=sourceCarrier&&LawnFusion::FusionSourceMachineRowMoving323(source->data.kind,state);
+                    if(state.policy==LawnFusion::FusionGarlicPolicy::Source41)
+                    {LawnFusion::FusionGarlicNpcPolicy41 policy;
+                     if(!sourceCarrier||!LawnFusion::TryGetFusionGarlicNpcPolicy41(source->data.kind,policy)||policy.eat66!=LawnFusion::FusionGarlicVirtual41::Base||policy.driver13||
+                        LawnFusion::FusionGarlicLogicalRow(state,row)!=row||renderOrder!=Board::MakeRenderOrder(RENDER_LAYER_ZOMBIE,row,4))return false;}
+                    else
+                    {
                     if ((type != ZOMBIE_NORMAL && !sourceCarrier) || phase != PHASE_ZOMBIE_NORMAL || height != HEIGHT_ZOMBIE_NORMAL ||
                         !LawnFusion::NativeGarlicRawFlagsValid(frame.background,row,sourceMachine?uint8_t(flags&~128):flags) || LawnFusion::FusionGarlicLogicalRow(state,row) != row)
                     {
@@ -628,12 +643,19 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 						if (y4 != static_cast<int16_t>(y*4) || (!sourceMachine&&(flags & 1)) ||
 							renderOrder != Board::MakeRenderOrder(RENDER_LAYER_ZOMBIE,LawnFusion::FusionGarlicSortingRow(state,row),4)) return false;
 					}
+                    }
 				}
 			}
 			else if (section == 2)
 			{
 				if (scan.mData[start + 3] >= LawnFusion::NativeFusionRowsForBackground(frame.background)) return false;
 				projectileIds.insert(id);
+                const auto cloud=std::find_if(frame.worldMiasmas41.begin(),frame.worldMiasmas41.end(),[=](const auto& c){return c.id==id;});
+                if(cloud!=frame.worldMiasmas41.end())
+                {NetBuffer r=scan;r.mReadPos=start+4;const float x=r.ReadF32Or(),y=r.ReadF32Or(),z=r.ReadF32Or(),shadow=r.ReadF32Or();const int order=r.ReadI32Or();const float rotation=r.ReadF32Or();const auto motion=r.ReadU8Or(),frameIndex=r.ReadU8Or(),flags=r.ReadU8Or();const float spin=r.ReadF32Or();
+                 const int rows=LawnFusion::NativeFusionRowsForBackground(frame.background),row=scan.mData[start+3];
+                 if(!LawnFusion::NativeMiasma41RawValid(rows,row,type,motion,x,y,z,shadow,rotation,spin,flags,order,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1))||
+                    !NetProjectileFrameIsSafe(type,frameIndex)||!LawnFusion::TryRegisterNativeMiasma41Row(row,rows,miasmaRows41))return false;}
                 const auto companion=std::find_if(frame.companions269.begin(),frame.companions269.end(),[=](const auto& c){return c.id==id;});
                 if(companion!=frame.companions269.end()&&(type!=PROJECTILE_PEA||scan.mData[start+28]!=MOTION_STAR))return false;
                 const auto beam=std::find_if(frame.worldBeams269.begin(),frame.worldBeams269.end(),[=](const auto& c){return c.id==id;});
@@ -645,7 +667,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
                 {
                     if(!NetSourceObstacle313RawValid(scan,start,obstacle->data))return false;
                     if(std::any_of(frame.projectiles.begin(),frame.projectiles.end(),[=](const auto& r){return r.id==id;})||
-                        companion!=frame.companions269.end()||beam!=frame.worldBeams269.end()||aux!=frame.worldRemainder269Aux.end()||
+                        cloud!=frame.worldMiasmas41.end()||companion!=frame.companions269.end()||beam!=frame.worldBeams269.end()||aux!=frame.worldRemainder269Aux.end()||
                         std::any_of(frame.worldRemainder269Shots.begin(),frame.worldRemainder269Shots.end(),[=](const auto& r){return r.id==id;}))return false;
                 }
                 NetBuffer rawSpin=scan;rawSpin.mReadPos=start+31;const float rotationSpeed=rawSpin.ReadF32Or();
@@ -737,6 +759,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
     for(const auto& record:frame.companionPlants269)if(!plantIds.contains(record.id))return false;
     for(const auto& record:frame.worldPlants269)if(!plantIds.contains(record.id))return false;
     for(const auto& record:frame.worldBeams269)if(!projectileIds.contains(record.id))return false;
+    for(const auto& record:frame.worldMiasmas41)if(!projectileIds.contains(record.id))return false;
     for(const auto& record:frame.worldRemainder269Aux)if(!projectileIds.contains(record.id))return false;
     for(const auto& record:frame.worldRemainder269Shots)if(!projectileIds.contains(record.id))return false;
     for(const auto& record:frame.droppedCards269)if(!coinIds.contains(record.id))return false;
@@ -750,6 +773,7 @@ bool NetPreflight313Resources(Board* board,const NetBuffer& body,const LawnFusio
     LawnFusion::FusionSourceDeathBudget319& out)
 {
     using namespace LawnFusion;
+    if(!frame.worldMiasmas41.empty()&&!EnsureNativeMiasma41Presentation(board))return false;
     if(!NetHas313(frame)){out={};return true;}
     if(!board||!board->mApp||board->mApp->mBoard!=board||!board->mTDPath.empty()||board->GetColumnCount()!=10||frame.background>BACKGROUND_6_BOSS)return false;
     std::vector<Native313Snapshot> mirrors;std::vector<Native313GhostRequest> requests;
@@ -818,6 +842,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     for(const auto& record:frame.companionPlants269)if(!board->NetGetGhostPlant(record.id))return false;
     for(const auto& record:frame.worldPlants269)if(!board->NetGetGhostPlant(record.id))return false;
     for(const auto& record:frame.worldBeams269)if(!board->NetGetGhostProjectile(record.id))return false;
+    for(const auto& record:frame.worldMiasmas41)if(!board->NetGetGhostProjectile(record.id))return false;
     for(const auto& record:frame.worldRemainder269Aux)if(!board->NetGetGhostProjectile(record.id))return false;
     for(const auto& record:frame.worldRemainder269Shots)if(!board->NetGetGhostProjectile(record.id))return false;
     for(const auto& record:frame.droppedCards269)if(!board->NetGetGhostCoin(record.id))return false;
@@ -868,7 +893,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {auto* z=board->NetGetGhostZombie(record.id);context->zombieInstanceTokens[board->mZombies.DataArrayGetID(z)]=record.data;}
     context->star269Plants.clear();context->star269Projectiles.clear();context->doom269Plants.clear();
     context->companions269.clear();context->companionPlants269.clear();
-    context->worldPlants269.clear();context->worldBeams269.clear();
+    context->worldPlants269.clear();context->worldBeams269.clear();context->worldMiasmas41.clear();
     context->worldRemainder269Aux.clear();context->worldRemainder269Shots.clear();
     context->worldRemainder269Board=frame.worldRemainder269Board;context->goldHypnoSummoned=frame.goldHypnoSummoned;
 
@@ -889,6 +914,9 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldBeams269[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;}
     for(const auto& record:frame.worldRemainder269Aux)
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldRemainder269Aux[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;}
+    for(const auto& record:frame.worldMiasmas41)
+    {auto* p=board->NetGetGhostProjectile(record.id);context->worldMiasmas41[board->mProjectiles.DataArrayGetID(p)]=record.data;
+     p->mProjectileAge=record.data.ageTicks;p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}
     for(const auto& record:frame.worldRemainder269Shots)
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldRemainder269Shots[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;}
     for(const auto& record:frame.droppedCards269)
@@ -908,7 +936,9 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	for (const auto& record : frame.plants)
 	{
 		Plant* plant = board->NetGetGhostPlant(record.id);
-		LawnFusion::AttachNativePlant(board, plant, record.data);
+        if(!LawnFusion::AttachNativePlant(board, plant, record.data))return false;
+        if(LawnFusion::NativePlantHasSourceAbilityCooldown41(record.data.kind))
+            plant->mStateCountdown=record.data.sourceAbilityCooldown41;
         if(record.data.kind==909||record.data.kind==1104)plant->mDoSpecialCountdown=record.data.pendingProductionTicks;
 		if (record.data.kind != 1000 && LawnFusion::IsNativeProducerKind(record.data.kind))
 			plant->mLaunchCounter = record.data.productionTicks;
@@ -1060,6 +1090,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	// source Advice only after the full accepted native view was committed.
 	if(context->adventure.enabled)
 		LawnFusion::PresentNativeFusionAdventureTutorial273(board,context->adventure.run);
+    LawnFusion::ReconcileNativeMiasma41Presentation(board);
 	return true;
 }
 
@@ -2104,6 +2135,10 @@ int SourceSound284(uint16_t kind)
     case 7:return Sexy::SOUND_LIMBS_POP;
     case 8:return Sexy::SOUND_CHOMP;
     case 9:return Sexy::SOUND_CHOMP2;
+    case 12:return Sexy::SOUND_PLASTICHIT;
+    case 13:return Sexy::SOUND_PLASTICHIT2;
+    case 14:return Sexy::SOUND_SHIELDHIT;
+    case 15:return Sexy::SOUND_SHIELDHIT2;
     case 40:return Sexy::SOUND_CHERRYBOMB; // Source LoadSound[40]: Sound/Bomb/cherrybomb.
     case 42:return Sexy::SOUND_JALAPENO; // Source LoadSound[42]: Sound/Bomb/jalapeno.
     case 43:return Sexy::SOUND_EXPLOSION;
@@ -2978,7 +3013,7 @@ void Board::NetEncodeSnapshot(NetBuffer& b)
                 probe.zombieActions.clear();probe.coins.clear();probe.garlicZombies.clear();probe.sourceZombies.clear();
                 probe.equipmentCoins.clear();probe.equipmentPlants.clear();probe.zombieIdentities.clear();probe.gloveHolds={};
                 probe.star269Plants.clear();probe.star269Projectiles.clear();probe.doom269Plants.clear();
-                probe.companions269.clear();probe.companionPlants269.clear();
+                probe.companions269.clear();probe.companionPlants269.clear();probe.worldMiasmas41.clear();
                 for(const auto& record:frame.plants)
                 {
                     probe.plants={record};probe.zombieIdentities.clear();
@@ -3744,6 +3779,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
         for(const auto& record:aFusionFrame.worldRemainder269Aux)
             if(!LawnFusion::EnsureNativeWorldRemainder269Assets(this,record.data.family,record.data.type))
             {zombieVisualsReady=false;visualError="Source world auxiliary resource unavailable";break;}
+        if(!aFusionFrame.worldMiasmas41.empty()&&!LawnFusion::EnsureNativeMiasma41Presentation(this)){zombieVisualsReady=false;visualError="Source Miasma resource unavailable";}
 		if (!zombieVisualsReady || !LawnFusion::EnsureNativeVisuals(this,plantVisuals,projectileVisuals,&visualError))
 		{
 			NetTrace("native Fusion snapshot resources unavailable epoch=%u error=%s",context->epoch,visualError.c_str());
@@ -4890,6 +4926,10 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		Projectile* aProjectile = NetGetGhostProjectile(aWire.mId);
         const auto worldAux=aNativeFusion?std::find_if(aFusionFrame.worldRemainder269Aux.begin(),aFusionFrame.worldRemainder269Aux.end(),[&](const auto& r){return r.id==aWire.mId;}):aFusionFrame.worldRemainder269Aux.end();
         const bool typedWorldAux=worldAux!=aFusionFrame.worldRemainder269Aux.end();
+        const auto cloud=aNativeFusion?std::find_if(aFusionFrame.worldMiasmas41.begin(),aFusionFrame.worldMiasmas41.end(),[&](const auto& r){return r.id==aWire.mId;}):aFusionFrame.worldMiasmas41.end();
+        const bool typedMiasma41=cloud!=aFusionFrame.worldMiasmas41.end();
+        const auto* previousMiasma=aProjectile?LawnFusion::GetNativeWorld269Miasma41(aProjectile):nullptr;
+        const bool miasmaChanged=aProjectile&&(bool(previousMiasma)!=typedMiasma41||(previousMiasma&&typedMiasma41&&previousMiasma->instanceToken!=cloud->data.instanceToken));
         const auto* previousWorldAux=aProjectile?LawnFusion::GetNativeWorldRemainder269AuxState(aProjectile):nullptr;
         const auto obstacle=aNativeFusion?std::find_if(aFusionFrame.sourceObstacles313.begin(),aFusionFrame.sourceObstacles313.end(),[&](const auto& r){return r.id==aWire.mId;}):aFusionFrame.sourceObstacles313.end();
         const auto* oldObstacle=aProjectile?LawnFusion::GetNativeSourceObstacle313(aProjectile):nullptr;
@@ -4897,7 +4937,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
             (oldObstacle&&obstacle!=aFusionFrame.sourceObstacles313.end()&&oldObstacle->instanceToken!=obstacle->data.instanceToken));
         const bool worldAuxChanged=aProjectile&&(bool(previousWorldAux)!=typedWorldAux||
             (previousWorldAux&&typedWorldAux&&previousWorldAux->instanceToken!=worldAux->data.instanceToken));
-		if (aProjectile && (worldAuxChanged||obstacleChanged||aProjectile->mProjectileType != (ProjectileType)aWire.mType))
+		if (aProjectile && (miasmaChanged||worldAuxChanged||obstacleChanged||aProjectile->mProjectileType != (ProjectileType)aWire.mType))
 		{
 			// Torchwood conversion changes PEA into FIREBALL without changing the
 			// network identity.  Recreate the presentation object so FIREBALL gets
@@ -4934,7 +4974,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
         const bool cannonPhaseChanged=cannon&&aProjectile->mRotation!=aWire.mRotation;
         if(aNativeFusion)aProjectile->mRotationSpeed=aWire.mRotationSpeed;
         if(cannon)aProjectile->mRotation=aWire.mRotation;
-		if (aCreated || aPortalJump||cannonPhaseChanged||typedWorldAux||obstacle!=aFusionFrame.sourceObstacles313.end())
+		if (aCreated || aPortalJump||cannonPhaseChanged||typedMiasma41||typedWorldAux||obstacle!=aFusionFrame.sourceObstacles313.end())
 		{
 			aProjectile->mPosX = aWire.mPosX;
 			aProjectile->mPosY = aWire.mPosY;

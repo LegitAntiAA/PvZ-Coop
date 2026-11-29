@@ -3,6 +3,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeCherryShooter.h"
+#include "FusionNativeProjectileMetadata.h"
 #include "FusionCherryShooterRules.h"
 #include "FusionStraightProjectileRules.h"
 #include "FusionSplitShooterRules.h"
@@ -18,6 +19,8 @@
 #include "../Net/NetCommon.h"
 #include "../../LawnApp.h"
 #include <cmath>
+#include <algorithm>
+#include <iterator>
 
 namespace LawnFusion
 {
@@ -60,6 +63,8 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 bool IsNativeTimedPeaProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&FusionSource41SharedProjectile(data->kind))
+        return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     return data && FindFusionStraightProjectileProfile(data->kind) &&
         (IsNativeMore269Projectile(projectile)||FusionFireProjectileMetadataValid(data->kind,NativeProjectileValidationDamage369(*data),data->sunOnHit,data->fireState,
             data->lastTorchId,data->lastTorchToken,projectile->mProjectileType,data->kind == 0 && data->effectVariant == 1)) &&
@@ -97,9 +102,8 @@ void InitializeNativeCherryShooter(Plant* plant)
     if (!definition || !definition->hasStats || definition->maxHealth <= 0) return;
     plant->mPlantHealth = plant->mPlantMaxHealth = definition->maxHealth;
     if (!InitializeNativeShooterTiming(plant, *FindFusionShooterTimingProfile(data->kind), false)) return;
-    // Shared4.1 Awake sets the one-shot AttributeCountdown15. AttributeEvent
-    // is the inherited empty callback for these two non-upgrade Jala leaves.
-    if(FusionUsesSource41Plant(data->kind) && (data->kind==1319 || data->kind==1322))plant->mStateCountdown=1500;
+    // Shared4.1 Awake initializes the native15s AttributeCountdown.
+    if(NativePlantHasSourceAbilityCooldown41(data->kind))plant->mStateCountdown=1500;
     LawnNet::NetTrace("Fusion native CherryShooter init id=%u health=%d launch=%d animationSpeed=%.9g",
         plant->mNetId, plant->mPlantMaxHealth, plant->mLaunchCounter, data->animationSpeed);
 }
@@ -195,7 +199,8 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     float centerY = groundY-muzzleY*60.0f;
     if (source41)
     {
-        if (!GetNativeSourcePlantNodePoint(source,profile->muzzleNodePath,centerX,centerY)) { projectile->Die(); return; }
+        const char* node=emission&&emission->sourceMuzzleNodePath ? emission->sourceMuzzleNodePath : profile->muzzleNodePath;
+        if (!GetNativeSourcePlantNodePoint(source,node,centerX,centerY)) { projectile->Die(); return; }
         centerX+=profile->muzzleOffsetX*float(kFusionBasePixelsX);
     }
     projectile->mPosX = centerX-kFusionCherryProjectileCenterOffset;

@@ -5,7 +5,7 @@
 #include <memory>
 #include <string>
 #include <vector>
-class Board;class LawnApp;class Zombie;class TodParticleSystem;class TodParticleDefinition;
+class Projectile;class Board;class LawnApp;class Zombie;class TodParticleSystem;class TodParticleDefinition;
 namespace Sexy {class Graphics;}
 namespace LawnNet { struct NetFusionLimbEvent276; }
 namespace LawnFusion
@@ -22,6 +22,9 @@ public:
     bool Ensure(Board*,uint16_t sourceKind,std::string& error);
     TodParticleSystem* Create(Board*,uint16_t sourceKind,float x,float y,int order,bool emission=true);
     NativeWorldParticle269Definition* WorldDefinition(Board*,uint16_t,const std::string& path,std::string& error);
+    bool EnsureMiasma41(Board*,std::string& error);
+    void ReconcileMiasma41(Board*);
+    void RetireMiasma41(Projectile*);
     bool EnsureEmbedded(Board*,uint16_t,const std::string& modelPath,std::string& error);
     bool EnsureEmbeddedProjectile(Board*,uint16_t,const std::string& modelPath,std::string& error);
     bool EnsureEmbeddedZombie(Board*,uint16_t,const std::string& modelPath,std::string& error);

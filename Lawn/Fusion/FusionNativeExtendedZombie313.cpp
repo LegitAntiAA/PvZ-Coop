@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeFinish363.h"
 #include "FusionNativeDriver363.h"
 #include "FusionNativeLateZombie363.h"
@@ -221,6 +222,7 @@ bool FallNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const
     if(!Preflight(r,NativeExtendedZombie313Operation::Fall))return false;
     s.fallen=true;s.sourceStatus=int8_t(plan.sourceStatus);h.sound(z,77,.5f);if(plan.die2){h.retire(z,2);return true;}
     h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Fall);z->mHelmHealth=plan.health;z->mHelmMaxHealth=plan.maximum;if(!plan.health)z->mHelmType=HELMTYPE_NONE;
+    if(r.kind==29)CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::IronBalloonReplaced);else CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);
     return true; // Source Fall clears/reassigns armor reference, no invented detached armor FX.
 }
 bool ApplyNativeExtendedZombie313ArmorDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,int& remaining,const NativeExtendedZombie313Hooks& h)
@@ -231,6 +233,7 @@ bool ApplyNativeExtendedZombie313ArmorDamage(Zombie* z,NativeExtendedZombie313St
     if(!Input(r,input)||!TryPlanFusionFlightArmor313(r.kind,s.sourceStatus,s.fallen,input.inWater,z->mHelmHealth,z->mHelmMaxHealth,damage,plan))return false;
     if(plan.fallTriggered){if(!FallNativeExtendedZombie313(z,s,h))return false;remaining=0;return true;}
     z->mHelmHealth=plan.health;if(!plan.health)z->mHelmType=HELMTYPE_NONE;remaining=plan.overflow;
+    if(plan.clearArmor)CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);
     if(r.kind==29&&s.sourceStatus!=10&&!plan.clearArmor)
     {if(float(plan.health)<float(plan.maximum)*2/3&&s.firstArmorStage<1)s.firstArmorStage=1;if(float(plan.health)<float(plan.maximum)/3&&s.firstArmorStage<2)s.firstArmorStage=2;}
     return true; // Source method clears first-armor reference; direct DropArmor is a separate callback.

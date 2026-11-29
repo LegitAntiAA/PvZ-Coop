@@ -27,6 +27,9 @@ struct FusionStraightProjectileRect
 const FusionStraightProjectileProfile* FindFusionStraightProjectileProfile(uint16_t kind);
 // Source4.1 reviewed ordinary emitter payloads. Catalog activation remains Root-owned.
 bool FusionSource41SharedProjectile(uint16_t kind);
+// Intrinsic source phase policy; native/catalog admission remains separately gated.
+// Native0=right,1=left,2=returned right,3/4=right2 with an actual adjacent target row.
+bool FusionSource41SharedProjectilePhaseValid(uint16_t kind,uint8_t phase,ProjectileMotion motion);
 // Global50Hz source callbacks projected onto the native100Hz actor age.
 // False never changes output; no phase clock or per-actor cache is introduced.
 bool TryGetFusionSource41StarBurst(int boardTick, int projectileAge, unsigned& burst);

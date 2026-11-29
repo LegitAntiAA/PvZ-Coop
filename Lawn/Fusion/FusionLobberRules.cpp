@@ -10,6 +10,33 @@ namespace LawnFusion
 {
 namespace
 {
+constexpr FusionLobberProfile source41Profiles[] = {
+    {1209,117,PROJECTILE_KERNEL,60,0,0,false},
+    {1209,118,PROJECTILE_BUTTER,80,0,0,true},
+    {1211,121,PROJECTILE_KERNEL,80,0,0,false},
+    {1211,122,PROJECTILE_BUTTER,100,0,0,true},
+    {1280,156,PROJECTILE_MELON,80,0,0,false},
+    {1281,157,PROJECTILE_CABBAGE,40,0,0,false},
+    {1314,172,PROJECTILE_MELON,120,0,0,false},
+    {1315,173,PROJECTILE_MELON,200,0,0,false},
+    {1489,258,PROJECTILE_CABBAGE,80,0,0,false},
+    {1490,259,PROJECTILE_CABBAGE,160,0,0,false},
+};
+constexpr double source41LobberPuffEvent[]={static_cast<double>(.6166667f)};
+constexpr double source41LobberCornEvent[]={static_cast<double>(.33333334f)};
+constexpr double source41LobberCabbageEvent[]={static_cast<double>(.31666666f)};
+constexpr FusionShooterTimingProfile source41Timing[]={
+    {1209,3,source41LobberCornEvent,1,1,true,117,"shoot","Shoot"},
+    {1209,3,source41LobberCornEvent,1,1,true,118,"shoot2","Shoot"},
+    {1211,3,source41LobberCornEvent,1,1,true,121,"shoot","Shoot"},
+    {1211,3,source41LobberCornEvent,1,1,true,122,"shoot2","Shoot"},
+    {1280,3,source41LobberPuffEvent,1,1,true,156,"shoot","Sprites/top/H/zidan1"},
+    {1281,3,source41LobberPuffEvent,1,1,true,157,"shoot","Sprites/top/H/zidan1"},
+    {1314,3,source41LobberCornEvent,1,1,true,172,"shoot","Shoot"},
+    {1315,3,source41LobberCornEvent,1,1,true,173,"shoot","Shoot"},
+    {1489,3,source41LobberCabbageEvent,1,1,true,258,"shoot","Shoot"},
+    {1490,3,source41LobberCabbageEvent,1,1,true,259,"shoot","Shoot"},
+};
 constexpr FusionLobberProfile profiles[] = {
     {26,52,PROJECTILE_CABBAGE,40,-.1617,1.2408},
     {32,59,PROJECTILE_MELON,80,.2013,1.6071},
@@ -43,6 +70,18 @@ constexpr FusionShooterTimingProfile extendedTiming[]={
     {1149,3,cornEvent,1,1,true,86},
     {1126,5,superEvent,1,static_cast<double>(1.1666666f),true,71},
     {1135,3,cabbageEvent,1,1,true,75}, {1135,3,cabbageEvent,1,1,true,75,"supershoot"}};
+constexpr FusionLobberProjectileTraits source41Traits[]={
+    {117,1,FusionLobberBounce::None,false,false,false,false,true,1.2586598,0.51232433,-0.012087107,-0.022978932},
+    {118,1,FusionLobberBounce::None,false,false,true,false,true,2.0175073,1.3134866,-0.012087107,-0.07117817},
+    {121,1,FusionLobberBounce::None,false,false,false,false,true,1.2586598,0.51232433,-0.012087107,-0.022978932},
+    {122,1,FusionLobberBounce::None,false,false,true,false,true,2.0175073,1.3134866,-0.012087107,-0.07117817},
+    {156,1,FusionLobberBounce::None,false,false,false,false,false,1.0,1.0,0.0,0.0},
+    {157,3,FusionLobberBounce::None,false,false,false,false,true,1.0,1.0,0.0,0.0},
+    {172,1,FusionLobberBounce::None,true,false,false,false,true,2.2239718,1.7006075,-0.003484249,-0.07547948},
+    {173,1,FusionLobberBounce::None,true,false,false,false,true,2.2239718,1.7006075,-0.003484249,-0.07547948},
+    {258,1,FusionLobberBounce::None,false,false,false,false,true,2.0175073,1.3134866,-0.012087107,-0.07117817},
+    {259,1,FusionLobberBounce::None,false,false,false,false,true,2.0175073,1.3134866,-0.012087107,-0.07117817},
+};
 constexpr FusionLobberProjectileTraits traits[] = {
     {52,1,FusionLobberBounce::None,false,false,false,false,false,2.0175073,1.3134866,-.012087107,-.07117817},
     {59,1,FusionLobberBounce::None,true,false,false,false,false,2.2239718,1.7006075,-.003484249,-.07547948},
@@ -70,6 +109,53 @@ bool Point(const FusionLobberPoint& p) { return std::isfinite(p.x) && std::isfin
 bool Rect(const FusionLobberRect& r)
 { return Point({r.x,r.y}) && std::isfinite(r.width) && std::isfinite(r.height) && r.width >= 0 && r.height >= 0 && Point({r.x+r.width,r.y+r.height}); }
 }
+bool FusionSource41LobberPlant(uint16_t kind)
+{for(const auto& p:source41Profiles)if(p.kind==kind)return true;return false;}
+bool FusionSource41LobberProjectile(uint16_t kind)
+{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return true;return false;}
+const FusionLobberProfile* FindFusionSource41LobberProfile(uint16_t kind,bool alternate)
+{for(const auto& p:source41Profiles)if(p.kind==kind&&p.alternate==alternate)return &p;return nullptr;}
+const FusionLobberProfile* FindFusionSource41LobberProjectileProfile(uint16_t kind)
+{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
+const FusionShooterTimingProfile* FindFusionSource41LobberTiming(uint16_t kind,const char* state)
+{if(state)for(const auto& p:source41Timing)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return nullptr;}
+bool FusionSource41LobberMetadataValid(uint16_t kind,int damage,int sunOnHit,ProjectileType type)
+{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return damage==p.damage&&sunOnHit==0&&type==p.nativeType;return false;}
+bool TryGetFusionSource41LobberDamage(uint16_t kind,int base,bool targetSmall,bool firstArmor,int firstArmorHealth,int& damage)
+{
+    if(!FusionSource41LobberProjectile(kind)||base<0||firstArmorHealth<0)return false;
+    int64_t value=base;
+    if((kind==156&&targetSmall)||((kind==172||kind==173)&&firstArmor))value*=2;
+    if(kind==122)value+=firstArmorHealth;
+    if(value>(std::numeric_limits<int>::max)())return false;
+    damage=static_cast<int>(value);return true;
+}
+bool TryApplyFusionSource41LobberBounce(uint16_t kind,int priorHits,int firstArmorType,float& vx,float& vy)
+{
+    if((kind!=157&&kind!=259)||priorHits<0||!std::isfinite(vx)||!std::isfinite(vy))return false;
+    if(vy<=0)return true; // Source worldY<0: native screenY>0.
+    if(kind==259&&firstArmorType!=2&&firstArmorType!=3&&firstArmorType!=8&&firstArmorType!=10)return true;
+    const float nextX=vx*(kind==157?.4f:.5f);
+    const float nextY=vy*(kind==157&&priorHits>=3?-1.f:-.5f);
+    if(!std::isfinite(nextX)||!std::isfinite(nextY))return false;
+    vx=nextX;vy=nextY;return true;
+}
+bool TryGetFusionSource41LobberSplashDamage(int base,int colliderCount,bool enhanced,int& damage)
+{
+    if(base<0||colliderCount<=0)return false;
+    const float value=enhanced?float(base)*.67f:
+        (std::min)(float(base)*.33f,(std::max)(1.f,float((int64_t(base)*8)/colliderCount)));
+    if(!std::isfinite(value)||double(value)>(std::numeric_limits<int>::max)())return false;
+    damage=static_cast<int>(value);return true;
+}
+bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pixelsY)
+{return std::isfinite(height)&&std::isfinite(downwardVelocity)&&std::isfinite(pixelsY)&&pixelsY>0&&height>float(-.5*pixelsY)&&downwardVelocity>0;}
+float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode)
+{return !shootingMode&&pot==1112&&(kind==1281||kind==1489||kind==1490)?2.f:original;}
+int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)
+{return kind==1209||kind==1211?(pot==1114?2:4):0;}
+bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot)
+{return pot==1125&&(kind==1314||kind==1315);}
 const FusionShooterTimingProfile* FindFusionExtendedLobberTimingProfile(uint16_t kind,const char* state)
 {if(kind==934)return FindFusionSolar269Timing(state);if(state)for(const auto& row:extendedTiming)if(row.kind==kind&&!std::strcmp(state,row.visualState))return &row;return nullptr;}
 const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind)
@@ -79,7 +165,7 @@ const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind, bool alternate
 const FusionLobberProfile* FindFusionLobberProjectileProfile(uint16_t kind)
 { if(const auto* row=FindFusionCannon268ProjectileProfile(kind))return row;for (const auto& row : profiles) if (row.projectileKind == kind) return &row; return nullptr; }
 const FusionLobberProjectileTraits* FindFusionLobberProjectileTraits(uint16_t kind)
-{ if(const auto* row=FindFusionCannon268ProjectileTraits(kind))return row;for (const auto& row : traits) if (row.kind == kind) return &row; return nullptr; }
+{ for(const auto& row:source41Traits)if(row.kind==kind)return &row;if(const auto* row=FindFusionCannon268ProjectileTraits(kind))return row;for (const auto& row : traits) if (row.kind == kind) return &row; return nullptr; }
 int FusionLobberCornDenominator(uint16_t kind)
 { return FindFusionLobberProfile(kind,true) ? 4 : 0; }
 bool TryChooseFusionLobberAlternate(uint16_t kind, int draw, bool& alternate)
