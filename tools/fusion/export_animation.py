@@ -392,7 +392,7 @@ def validate_animated_flips(nodes, skins, clips, states=(), layers=()):
 
 def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, allow_unused_sprite_bones=False, extra_sprites=(),
            guid_lookup=None, sprite_renderer_file_id=None, source_features=(), particle_binding_proof=None,
-           portrait_game_object_file_id=None, source_hierarchy_proof=None):
+           portrait_game_object_file_id=None, source_hierarchy_proof=None, guid_lookup_complete=False):
     features=set(source_features)
     if features-{"spriteMaskV1","spriteSkinV1"}:raise ValueError("unsupported source renderer feature")
     masks_enabled="spriteMaskV1" in features
@@ -414,6 +414,8 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
 
     def resolve_guid(guid):
         if guid not in guids:
+            if guid_lookup_complete:
+                raise ValueError("GUID absent from supplied complete source index: " + guid)
             if shutil.which("rg"):
                 found = subprocess.run(["rg", "-l", "--glob", "*.meta", "^guid: " + guid + "$", str(assets)], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", check=False)
                 matches = [pathlib.Path(path).with_suffix("") for path in found.stdout.splitlines()]
