@@ -5,6 +5,8 @@ class Board;class Coin;
 namespace LawnFusion
 {
 struct FusionCommand;
+// Connected, active nonspectator requester. Plant provenance is independent of interaction rights.
+bool NativePlantInteractionSlotActive(Board* board,int slot);
 Coin* GetNativeEquipmentClaimedBy(Board* board,int slot);
 Coin* GetNativeFertilize269ClaimedBy(Board* board,int slot);
 void NativeFertilize269CoinRemoving(Coin* coin);

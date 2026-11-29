@@ -867,7 +867,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
             const auto* data=GetNativePlantData(plant);
             if (plant->mNetId != command.sourceId || !data || data->instanceToken != command.sourceToken) continue;
             if (plant->mDead || plant->mNetGhost || !plant->mIsOnBoard ||
-                (data->owner != slot && data->owner != LawnNet::NET_SHARED_OWNER) ||
+                !NativePlantInteractionSlotActive(board,slot) ||
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
                 IsNativeSource41GarlicTapPlant(plant)?TryActivateNativeSource41Garlic(plant,slot):TryActivateNativeDoomFume(plant);

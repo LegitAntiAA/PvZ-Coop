@@ -36,7 +36,7 @@ void CorruptByte(const NativeSnapshotFrame& a,const NativeSnapshotFrame& probe,u
 }
 }
 int RunNativeShared33ArmorTests(int& total){
- checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==77);
+ checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==78);
  const auto original=Frame();const auto& defaults=original.sourceZombies[0].data;
  C(defaults.sourceFirstArmorType41==0&&defaults.sourceSecondArmorType41==0&&!defaults.sourceFirstArmorPresent41&&!defaults.sourceSecondArmorPresent41);
  // Every mutable enum/presence combination is legal independently of native HP or initial kind facts.

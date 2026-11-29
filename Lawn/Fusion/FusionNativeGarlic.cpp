@@ -8,6 +8,7 @@
 #include "FusionNativePoison.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativePlacement.h"
+#include "FusionNativeTools268.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -155,7 +156,7 @@ bool TryActivateNativeSource41Garlic(Plant* plant,int slot)
        plant->mApp->NetIsClient()||plant->mBoard->mPaused||plant->mApp->mGameScene!=SCENE_PLAYING||
        !plant->mIsOnBoard||plant->mPlantHealth<=0||plant->mStateCountdown!=0)return false;
     const auto* data=GetNativePlantData(plant);
-    if(slot<0||slot>=int(kFusionBankPlayers)||(data->owner!=slot&&data->owner!=LawnNet::NET_SHARED_OWNER))return false;
+    if(!NativePlantInteractionSlotActive(plant->mBoard,slot))return false;
     const auto* recipe=FindFusionRecipe(data->kind,0);
     const uint16_t result=data->kind==1386?1387:1388;
     if(!recipe||recipe->result!=result||GetNativeSeedForPlant(result)==SEED_NONE)return false;
@@ -166,7 +167,7 @@ bool TryActivateNativeSource41Garlic(Plant* plant,int slot)
     // The source mouse operation supplies virtual Pea0 to the same CheckMix
     // transaction. It consumes no SeedPacket and has no sun/coin debit.
     auto* child=TryPlaceNativeFusionPlant(board,plant->mPlantCol,plant->mRow,incoming,oldId,
-        data->owner==LawnNet::NET_SHARED_OWNER?-1:slot,oldToken);
+        -1,oldToken); // Authored virtual input: no SeedPacket is spent, creator provenance stays intact.
     if(!child)return false;
     const auto* bound=GetNativePlantData(child);
     LawnNet::NetTrace("Fusion Garlic41 tap old=%u token=%u child=%u token=%u kind=%u cooldown=%d sun=%d coins=%d slot=%d",

@@ -58,12 +58,12 @@ bool AllowedPlant(Board* b,Plant* p,int slot)
 {
     const auto* d=GetNativePlantData(p);
     return p&&d&&!p->mDead&&!p->mNetGhost&&p->mIsOnBoard&&p->mPlantHealth>0&&
-        (d->owner==slot||d->owner==LawnNet::NET_SHARED_OWNER)&&!IsNativeGlovePlantReserved(b,p,-1);
+        NativePlantInteractionSlotActive(b,slot)&&!IsNativeGlovePlantReserved(b,p,-1);
 }
 bool LocalPlant(Board* b,Plant* p,int slot)
 {
     const auto* d=GetNativePlantData(p);return p&&d&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0&&
-        (d->owner==slot||d->owner==LawnNet::NET_SHARED_OWNER)&&!IsNativeGlovePlantReserved(b,p,-1);
+        NativePlantInteractionSlotActive(b,slot)&&!IsNativeGlovePlantReserved(b,p,-1);
 }
 void SubmitCancel(Board* b,Coin* coin)
 {
@@ -86,6 +86,8 @@ void ClearFertilizeCursor(Coin* coin)
 }
 }
 
+bool NativePlantInteractionSlotActive(Board* b,int slot)
+{return Current(b)&&Active(b,slot);}
 Coin* GetNativeEquipmentClaimedBy(Board* b,int slot)
 {
     if(!Current(b)||slot<0||slot>=int(kFusionBankPlayers))return nullptr;Coin* coin=nullptr;

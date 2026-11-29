@@ -12,6 +12,7 @@
 #include "FusionNativeAction266.h"
 #include "FusionNativeUmbrellaBatch.h"
 #include "FusionNativeGlove.h"
+#include "FusionNativeTools268.h"
 #include "FusionNativeVisual.h"
 #include "../Board.h"
 #include "../Plant.h"
@@ -41,7 +42,7 @@ Availability Preview(const Plant* p,int slot,FusionMoneyActionQuote& quote)
         c->selection.State().phase!=FusionBankPhase::Playing||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)
         return Availability::Unavailable;
     if(!p->mBoard->CanUsePlantTools(slot))return Availability::Unavailable;
-    if((d->owner!=slot&&d->owner!=LawnNet::NET_SHARED_OWNER)||IsNativeGlovePlantReserved(p->mBoard,p,-1))
+    if(!NativePlantInteractionSlotActive(p->mBoard,slot)||IsNativeGlovePlantReserved(p->mBoard,p,-1))
         return Availability::NotOwned;
     int goldCount=0;Plant* other=nullptr;
     if(d->kind==1136||d->kind==1187)
