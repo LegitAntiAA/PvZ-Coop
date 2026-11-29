@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "callbacks": [
+    {
+      "kind": 175,
+      "managedSignature": "protected override void HitZombie(Zombie zombie) { }",
+      "sourceVA": "0x180423ce0",
+      "sourceHash": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+      "guards": [],
+      "orderedOps": [
+        {
+          "op": "Status",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "status": "Jalaed",
+          "target": {
+            "kind": "arg",
+            "type": "ref",
+            "name": "zombie"
+          },
+          "backend": "ApplyNativeAction266Jalaed"
+        },
+        {
+          "op": "Damage",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "target": {
+            "kind": "arg",
+            "type": "ref",
+            "name": "zombie"
+          },
+          "amount": {
+            "kind": "field",
+            "type": "i32",
+            "name": "_damage",
+            "declaringType": "Bullet",
+            "offset": 228,
+            "width": 4,
+            "receiver": {
+              "kind": "arg",
+              "type": "ref",
+              "name": "this"
+            }
+          },
+          "reportType": {
+            "kind": "field",
+            "type": "i32",
+            "name": "fromType",
+            "declaringType": "Bullet",
+            "offset": 160,
+            "width": 4,
+            "receiver": {
+              "kind": "arg",
+              "type": "ref",
+              "name": "this"
+            }
+          },
+          "sourceDamageType": {
+            "kind": "const",
+            "type": "i32",
+            "value": 4
+          },
+          "guard": {
+            "kind": "binary",
+            "type": "bool",
+            "op": "==",
+            "left": {
+              "kind": "field",
+              "type": "i32",
+              "name": "_moveWay",
+              "declaringType": "Bullet",
+              "offset": 200,
+              "width": 4,
+              "receiver": {
+                "kind": "arg",
+                "type": "ref",
+                "name": "this"
+              }
+            },
+            "right": {
+              "kind": "const",
+              "type": "i32",
+              "value": 7
+            }
+          },
+          "backend": "Zombie::TakeDamage"
+        },
+        {
+          "op": "Damage",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "target": {
+            "kind": "arg",
+            "type": "ref",
+            "name": "zombie"
+          },
+          "amount": {
+            "kind": "field",
+            "type": "i32",
+            "name": "_damage",
+            "declaringType": "Bullet",
+            "offset": 228,
+            "width": 4,
+            "receiver": {
+              "kind": "arg",
+              "type": "ref",
+              "name": "this"
+            }
+          },
+          "reportType": {
+            "kind": "field",
+            "type": "i32",
+            "name": "fromType",
+            "declaringType": "Bullet",
+            "offset": 160,
+            "width": 4,
+            "receiver": {
+              "kind": "arg",
+              "type": "ref",
+              "name": "this"
+            }
+          },
+          "sourceDamageType": {
+            "kind": "const",
+            "type": "i32",
+            "value": 0
+          },
+          "guard": {
+            "kind": "binary",
+            "type": "bool",
+            "op": "!=",
+            "left": {
+              "kind": "field",
+              "type": "i32",
+              "name": "_moveWay",
+              "declaringType": "Bullet",
+              "offset": 200,
+              "width": 4,
+              "receiver": {
+                "kind": "arg",
+                "type": "ref",
+                "name": "this"
+              }
+            },
+            "right": {
+              "kind": "const",
+              "type": "i32",
+              "value": 7
+            }
+          },
+          "backend": "Zombie::TakeDamage"
+        },
+        {
+          "op": "Produce",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "produce": "SourceEffect",
+          "kind": {
+            "kind": "const",
+            "type": "i32",
+            "value": 116
+          },
+          "backend": "SpawnNativeSourceEffect269"
+        },
+        {
+          "op": "Status",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "status": "ImpactSound",
+          "target": {
+            "kind": "arg",
+            "type": "ref",
+            "name": "zombie"
+          },
+          "backend": "Projectile::PlayImpactSound"
+        },
+        {
+          "op": "Status",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "status": "RetireProjectile",
+          "backend": "Projectile::Die"
+        },
+        {
+          "op": "Return",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180423ce0",
+            "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+            "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+            "methodLine": 3,
+            "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+            "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+          },
+          "value": {
+            "kind": "const",
+            "type": "bool",
+            "value": true
+          }
+        }
+      ],
+      "typedState": [],
+      "deps": [
+        "ApplyNativeAction266Jalaed",
+        "Projectile::Die",
+        "Projectile::PlayImpactSound",
+        "SpawnNativeSourceEffect269",
+        "Zombie::TakeDamage"
+      ],
+      "sourceProof": {
+        "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+        "sourceVA": "0x180423ce0",
+        "isilFile": "Assembly-CSharp/Bullet_pea_jala.txt",
+        "isilFileSha256": "e4fe910d50a93a0ac86e5520ec52ff203590f95c73834efd8cfd755a1ffd78c2",
+        "methodLine": 3,
+        "isilSha256": "cf8bb5aaad822255726c260c393bf0fed5f409d9937557d3cc83c63b60111a5d",
+        "PEPrefixSha256": "8fc1e5ec8ac43d2642d9f84c8ffcf5b9e2fa8b403e58dc67b4c9cd01dcca2c1b"
+      },
+      "template": "reviewed-source-hit-order",
+      "callback": "HitZombie",
+      "activation": false
+    },
+    {
+      "kind": 54,
+      "managedSignature": "protected override void HitZombie(Zombie zombie) { }",
+      "sourceVA": "0x180b12200",
+      "sourceHash": "79192f13f364825f1357d7964f62bbde1c7fa6476d56227ebad5a3121beb6f9b",
+      "guards": [],
+      "orderedOps": [
+        {
+          "op": "Status",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180b12200",
+            "isilFile": "Assembly-CSharp/Bullet_kernal.txt",
+            "isilFileSha256": "a5c8117cc537f39b43ed82e10d05f6f29f1bb9f5ec14c2b911d7c53ee21319be",
+            "methodLine": 3,
+            "isilSha256": "79192f13f364825f1357d7964f62bbde1c7fa6476d56227ebad5a3121beb6f9b",
+            "PEPrefixSha256": "aee849576233af0fbfbd6c205f36b6a3b4042e1af8ed500b43c1fea90f8f6a14"
+          },
+          "status": "SourceSoundRange",
+          "minimum": {
+            "kind": "const",
+            "type": "i32",
+            "value": 98
+          },
+          "exclusiveMaximum": {
+            "kind": "const",
+            "type": "i32",
+            "value": 100
+          },
+          "volume": {
+            "kind": "const",
+            "type": "f32",
+            "value": 0.5
+          },
+          "pitch": {
+            "kind": "const",
+            "type": "f32",
+            "value": 1.0
+          },
+          "backend": "LawnNet::NetPlaySourceSound284"
+        },
+        {
+          "op": "Damage",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180b12200",
+            "isilFile": "Assembly-CSharp/Bullet_kernal.txt",
+            "isilFileSha256": "a5c8117cc537f39b43ed82e10d05f6f29f1bb9f5ec14c2b911d7c53ee21319be",
+            "methodLine": 3,
+            "isilSha256": "79192f13f364825f1357d7964f62bbde1c7fa6476d56227ebad5a3121beb6f9b",
+            "PEPrefixSha256": "aee849576233af0fbfbd6c205f36b6a3b4042e1af8ed500b43c1fea90f8f6a14"
+          },
+          "target": {
+            "kind": "arg",
+            "type": "ref",
+            "name": "zombie"
+          },
+          "amount": {
+            "kind": "field",
+            "type": "i32",
+            "name": "_damage",
+            "declaringType": "Bullet",
+            "offset": 228,
+            "width": 4,
+            "receiver": {
+              "kind": "arg",
+              "type": "ref",
+              "name": "this"
+            }
+          },
+          "reportType": {
+            "kind": "field",
+            "type": "i32",
+            "name": "fromType",
+            "declaringType": "Bullet",
+            "offset": 160,
+            "width": 4,
+            "receiver": {
+              "kind": "arg",
+              "type": "ref",
+              "name": "this"
+            }
+          },
+          "sourceDamageType": {
+            "kind": "const",
+            "type": "i32",
+            "value": 4
+          },
+          "backend": "Zombie::TakeDamage"
+        },
+        {
+          "op": "Status",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180b12200",
+            "isilFile": "Assembly-CSharp/Bullet_kernal.txt",
+            "isilFileSha256": "a5c8117cc537f39b43ed82e10d05f6f29f1bb9f5ec14c2b911d7c53ee21319be",
+            "methodLine": 3,
+            "isilSha256": "79192f13f364825f1357d7964f62bbde1c7fa6476d56227ebad5a3121beb6f9b",
+            "PEPrefixSha256": "aee849576233af0fbfbd6c205f36b6a3b4042e1af8ed500b43c1fea90f8f6a14"
+          },
+          "status": "RetireProjectile",
+          "backend": "Projectile::Die"
+        },
+        {
+          "op": "Return",
+          "sourceProof": {
+            "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+            "sourceVA": "0x180b12200",
+            "isilFile": "Assembly-CSharp/Bullet_kernal.txt",
+            "isilFileSha256": "a5c8117cc537f39b43ed82e10d05f6f29f1bb9f5ec14c2b911d7c53ee21319be",
+            "methodLine": 3,
+            "isilSha256": "79192f13f364825f1357d7964f62bbde1c7fa6476d56227ebad5a3121beb6f9b",
+            "PEPrefixSha256": "aee849576233af0fbfbd6c205f36b6a3b4042e1af8ed500b43c1fea90f8f6a14"
+          },
+          "value": {
+            "kind": "const",
+            "type": "bool",
+            "value": true
+          }
+        }
+      ],
+      "typedState": [],
+      "deps": [
+        "LawnNet::NetPlaySourceSound284",
+        "Projectile::Die",
+        "Zombie::TakeDamage"
+      ],
+      "sourceProof": {
+        "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+        "sourceVA": "0x180b12200",
+        "isilFile": "Assembly-CSharp/Bullet_kernal.txt",
+        "isilFileSha256": "a5c8117cc537f39b43ed82e10d05f6f29f1bb9f5ec14c2b911d7c53ee21319be",
+        "methodLine": 3,
+        "isilSha256": "79192f13f364825f1357d7964f62bbde1c7fa6476d56227ebad5a3121beb6f9b",
+        "PEPrefixSha256": "aee849576233af0fbfbd6c205f36b6a3b4042e1af8ed500b43c1fea90f8f6a14"
+      },
+      "template": "reviewed-source-hit-order",
+      "callback": "HitZombie",
+      "activation": false
+    }
+  ],
+  "purpose": "Pinned source callback regression input; no native actor admission"
+}
