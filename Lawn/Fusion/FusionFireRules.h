@@ -47,6 +47,7 @@ bool TryGetFusionFireSplashDamage(uint16_t projectileKind, int damage, int targe
 bool FusionFireAllowsSputter(int sourceStatus, bool blockedSecondArmor);
 struct FusionFireRect { double x,y,width,height; };
 bool FusionFireAreaTouchesRect(double centerX, double centerY, const FusionFireRect& rect);
-bool TryWarmFusionColdState(const FusionColdState& before, FusionColdState& after);
+bool TryWarmFusionColdState(const FusionColdState& before,FusionColdState& after,
+    FusionColdSimulation simulation=FusionColdSimulation::Reference231);
 }
 #endif

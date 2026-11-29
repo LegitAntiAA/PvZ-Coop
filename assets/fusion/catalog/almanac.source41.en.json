@@ -259,6 +259,22 @@
       "introduce": "<align=left><color=black>Starshooter is very proud of itself and believes it shines like a star in the sky. Although others tell it that it does not actually emit light capable of piercing fog or darkness, this does not affect its good mood, and it even helps decorate a city hall ceiling with a starry sky design.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Peashooter +Starfruit</color>\n",
       "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
+    },
+    {
+      "id": 1263,
+      "name": "Butter-nut",
+      "info": "Butter-nut butters zombies every time they try to bit him, now that's what you call a \"head-butter awakening.\"\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>When bitten, immobilizes the attacking Zombie with Butter for 2s.</color>",
+      "introduce": "<align=left><color=black>\"They're terrifying, just like in disaster movies.\" Butter-nut trembles as he hides his face behind butter. But the chance to observe zombies up close fills him with curiosity, and in the end, he can't help but peek out from behind the butter, studying these creatures frozen in the last frame of their lives.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "e784e25fd4e2474c743901f96b74707942288df080ce59cdcafec3dce8de52a6"
+    },
+    {
+      "id": 1284,
+      "name": "Silver-nut",
+      "info": "Silver Wall-nut is made of silver, and comes with higher Toughness.\n\n<color=black>Toughness: </color><color=#8B0000>6000</color>",
+      "introduce": "<align=left><color=black>\"I'm a valuable item,\" says Silver-nut, \"Handle me with care.\" After quitting his job at the bowling alley, he thought about starting the \"Nonferrous Metal Protection Association,\" but nothing came of it, as he'd spent all his money keeping his silver paint in perfect condition.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Marigold</color>\n",
+      "sourceFieldsSha256": "2df03bc095db59d01999bc42c44bd392994316949d643bea04aa8dab4e13290c"
     }
   ]
 }

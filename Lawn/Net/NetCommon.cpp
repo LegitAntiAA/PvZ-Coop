@@ -716,6 +716,7 @@ bool NetFusionZombiePart284Supported(uint16_t kind,NetFusionZombiePart284 part)
 	if(part==Part::SecondArmor)return kind==5||kind==114;
 	if(part==Part::Glasses)return kind==5;
 	if(part!=Part::Arm&&part!=Part::Head)return false;
+	if(kind==55||kind==84||kind==85)return true; // Exact source41 loss resources7100..7105; no armor PS.
     if(kind==37||kind==38||kind==39||kind==213)return part==Part::Head;
     if(kind==105||kind==110||kind==215||kind==114||kind==118||kind==119||kind==25||kind==29||kind==202||kind==204||kind==220)return part==Part::Arm;
 	if(kind==207||kind==208||kind==115||kind==116||kind==117||kind==209||kind==49||kind==47||kind==48||kind==3||kind==5||kind==6||kind==7||kind==9||kind==10||kind==24||kind==30||kind==217)return true;

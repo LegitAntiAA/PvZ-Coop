@@ -184,13 +184,24 @@ bool NativeZombie313MindControlAllowed(uint16_t kind,int status,int level)
    action!=FusionExtendedEffectAction313::Suppress&&
    (action!=FusionExtendedEffectAction313::CustomMindControl||level>=1);
 }
-bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks)
+bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceControlLevel)
 {
+ const auto policy=GetNativeColdPolicy(z);
+ if(policy.simulation==FusionColdSimulation::Source41&&!FusionColdVirtualCallAllowed(policy,freeze,sourceControlLevel))return true;
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z)||sourceTicks<0)return true;
  NativeZombie313Semantics v;FusionExtendedEffectAction313 action;int ticks=0;
  if(!GetNativeZombie313Semantics(z,v)||!Source313Effect(v,freeze?FusionExtendedEffect313::Freeze:FusionExtendedEffect313::Cold,sourceTicks,action,ticks))return true;
  if(action==FusionExtendedEffectAction313::Suppress)return true;
  if(freeze&&NativeHeavyZombie313BKind(v.kind)&&ApplyNativeHeavyFreeze313B(z,sourceTicks))return true;
+ if(policy.simulation==FusionColdSimulation::Source41)
+ {
+  FusionColdState before{0,100,z->mChilledCounter,z->mIceTrapCounter},after;
+  const bool valid=!freeze||action==FusionExtendedEffectAction313::ColdInstead?
+   TrySetFusionColdSlow(before,after,policy,freeze?0:sourceControlLevel,ticks):
+   TrySetFusionColdFreeze(before,ticks,after,policy,sourceControlLevel);
+  if(valid)z->SetColdCounters(after.chilledTicks,after.frozenTicks);
+  return true;
+ }
  if(!freeze||action==FusionExtendedEffectAction313::ColdInstead)z->SetColdCounters(ticks,z->mIceTrapCounter);
  else if(!z->mIceTrapCounter){if(ticks>(std::numeric_limits<int>::max)()-1000)return true;z->SetColdCounters(ticks+1000,ticks);}
  else if(ticks>z->mIceTrapCounter)z->SetColdCounters(z->mChilledCounter,ticks);

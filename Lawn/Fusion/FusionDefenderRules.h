@@ -9,7 +9,7 @@ namespace LawnFusion
 enum class FusionDefenderFamily { WallNut, TallNut, Pot, Pumpkin };
 enum class FusionDefenderLayer { Body, Under, Pumpkin, Flying };
 enum class FusionDefenderElement { Freeze, Fire };
-enum class FusionDefenderBite { None, ReflectHalf, Cold, Fire, ReflectFull };
+enum class FusionDefenderBite { None, ReflectHalf, Cold, Fire, ReflectFull, Butter };
 enum FusionDefenderPending : uint32_t
 {
     kDefenderPendingNone = 0,
@@ -35,6 +35,7 @@ struct FusionDefenderBiteEffect
     int chilledTicks = 0;
     int coldLevels = 0;
     bool warm = false;
+    int butteredTicks = 0;
 };
 struct FusionDefenderBucketEffect
 {
@@ -49,6 +50,9 @@ bool FusionDefenderHasDamageStages(uint16_t kind);
 // Source WallNut.ReplaceSprite uses strict thirds; exact boundaries retain prior.
 bool TryGetFusionDefenderDamageStage(int health, int maximum, uint8_t previous, uint8_t& stage);
 bool TryGetFusionDefenderBiteEffect(uint16_t kind, int actualBiteDamage, FusionDefenderBiteEffect& effect);
+// Source4.1 Butter refreshes preserve the longer existing duration.
+// Failure is transactional; legacy bite policies do not opt in.
+bool TryGetFusionDefenderButterTicks(uint16_t kind, int remainingTicks, int& appliedTicks);
 bool FusionDefenderBlocksPotDamage(uint16_t kind, bool carrying, int sourceDamageType);
 int FusionDefenderElementRecovery(uint16_t kind, FusionDefenderElement element);
 bool TryGetFusionDefenderBucketEffect(uint16_t kind, int sourceBucketType, FusionDefenderBucketEffect& effect);

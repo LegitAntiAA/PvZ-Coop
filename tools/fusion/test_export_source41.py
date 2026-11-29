@@ -16,10 +16,19 @@ class Source41Tests(unittest.TestCase):
             'sourceFieldsSha256':'a'*64,'assets':{'verified':True},'enumName':'Plant'}
         plants=[dict(row,id=k) for k in e.FIRST_FAMILY_PLANTS]
         bullets=[{'id':k,'name':'Bullet'+str(k)} for k in e.FIRST_FAMILY_BULLETS]
-        files={'plants.json':json.dumps(plants).encode(),'enums.json':json.dumps({'BulletType':bullets}).encode()}
+        zombies=[dict(row,id=k,stats={'hasStats':True,'values':dict(theAttackDamage=50,
+            theMaxHealth=270,theFirstArmorMaxHealth=0,theSecondArmorMaxHealth=0)}) for k in e.FIRST_FAMILY_ZOMBIES]
+        files={'plants.json':json.dumps(plants).encode(),'enums.json':json.dumps({'BulletType':bullets}).encode(),
+               'zombies.json':json.dumps(zombies).encode()}
         native=e.first_family(files)['FusionSource41CohortData.inc']
         self.assertNotIn(b'{934,',native)
         self.assertNotIn(b'{1047,',native)
+        self.assertIn(b'kFusionSource41FirstZombieStats',native)
+        files['zombies.json']=json.dumps(zombies[1:]).encode()
+        with self.assertRaisesRegex(ValueError,'Missing first-family zombie'):e.first_family(files)
+        zombies[0]['stats']['hasStats']=False;files['zombies.json']=json.dumps(zombies).encode()
+        with self.assertRaisesRegex(ValueError,'Incomplete first-family zombie'):e.first_family(files)
+        zombies[0]['stats']['hasStats']=True;files['zombies.json']=json.dumps(zombies).encode()
         plants[0]['assets']=None
         files['plants.json']=json.dumps(plants).encode()
         with self.assertRaisesRegex(ValueError,'Incomplete first-family'):e.first_family(files)

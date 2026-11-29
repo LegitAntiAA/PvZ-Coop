@@ -4,6 +4,7 @@
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeFire.h"
+#include "FusionNativeButter.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -43,10 +44,12 @@ bool Recover(Plant* plant, int amount)
 }
 bool Biter(Zombie* zombie, Plant* victim)
 {
+    const auto* profile=Profile(victim);
+    const bool sourceButter=profile&&profile->bite==FusionDefenderBite::Butter;
     return Host(victim) && zombie && zombie->mBoard == victim->mBoard && !zombie->mNetGhost &&
         !zombie->mDead && !zombie->IsDeadOrDying() && zombie->mBodyHealth > 0 &&
         IsNativeFusionGroundZombie(zombie) &&
-        (!GetNativeSourceZombieData(zombie) || (zombie->mZombiePhase == PHASE_ZOMBIE_NORMAL && !zombie->mInPool && !zombie->mOnHighGround)) &&
+        (!GetNativeSourceZombieData(zombie) || sourceButter || (zombie->mZombiePhase == PHASE_ZOMBIE_NORMAL && !zombie->mInPool && !zombie->mOnHighGround)) &&
         !zombie->mMindControlled && !zombie->IsFlying() &&
         zombie->mRow == victim->mRow;
 }
@@ -106,6 +109,12 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
     if (!profile || !Biter(biter,victim) || !TryGetFusionDefenderBiteEffect(profile->kind,biteDamage,effect)) return;
     if (effect.shieldlessDamage) biter->TakeDamage(effect.shieldlessDamage,1U);
     if (effect.warm) NativeWarmAfterDamage(biter);
+    if(effect.butteredTicks)
+    {
+        int ticks=0;
+        if(TryGetFusionDefenderButterTicks(profile->kind,biter->mButteredCounter,ticks))
+            ApplyNativeFusionButter(biter,ticks,true);
+    }
     if (effect.chilledTicks)
     {
         auto* cold = GetOrCreateNativeZombieColdData(biter);
@@ -113,13 +122,14 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
         {
             // EatEffect first overwrites SetCold10, then adds10 levels. The
             // existing cold primitive alone owns threshold/freeze behavior.
-            if(!NativeZombie313ApplyCold(biter,false,effect.chilledTicks))biter->SetColdCounters(effect.chilledTicks,biter->mIceTrapCounter);
+            if(GetNativeColdPolicy(biter).simulation==FusionColdSimulation::Source41)ApplyNativeColdSlow(biter);
+            else if(!NativeZombie313ApplyCold(biter,false,effect.chilledTicks))biter->SetColdCounters(effect.chilledTicks,biter->mIceTrapCounter);
             cold->chilledTicks = biter->mChilledCounter;
             cold->frozenTicks = biter->mIceTrapCounter;
             AddNativeColdLevel(biter,effect.coldLevels);
         }
     }
-    if (effect.shieldlessDamage || effect.chilledTicks || effect.warm)
+    if (effect.shieldlessDamage || effect.chilledTicks || effect.warm || effect.butteredTicks)
         LawnNet::NetTrace("Fusion native Defender bite plant=%u kind=%u target=%u bite=%d reflect=%d slow=%d levels=%d warm=%d tick=%d",
             victim->mNetId,profile->kind,biter->mNetId,biteDamage,effect.shieldlessDamage,effect.chilledTicks,
             effect.coldLevels,effect.warm?1:0,victim->mBoard->mMainCounter);

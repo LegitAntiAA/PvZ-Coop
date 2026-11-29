@@ -56,6 +56,8 @@ const FusionRecipe kRecipes[] =
     {3, 8, 1147}, // WallNut + HypnoShroom -> HypnoNut
     {3, 10, 1189}, // WallNut + IceShroom -> IceNut
     {3, 17, 1048}, // WallNut + Caltrop -> CaltropNut
+    {3, 28, 1263}, // Reviewed Fusion4.1 defender acquisition
+    {3, 31, 1284}, // Reviewed Fusion4.1 defender acquisition
     {3, 1006, 905}, // WallNut + SunNut -> SuperSunNut
     {3, 1011, 1013}, // WallNut + PeaChomper -> SuperChomper
     {3, 1027, 1027}, // WallNut + TallNut -> TallNut
@@ -239,6 +241,7 @@ const FusionRecipe kRecipes[] =
     {27, 30, 1133}, // Pot + Umbrellaleaf -> UmbrellaPot
     {27, 31, 1136}, // Pot + Marigold -> SilverPot
     {27, 32, 1125}, // Pot + Melonpult -> MelonPot
+    {28, 3, 1263}, // Reviewed Fusion4.1 defender acquisition
     {28, 26, 1113}, // Cornpult + Cabbagepult -> CornCabbage
     {28, 29, 1117}, // Cornpult + Garlic -> GarlicCorn
     {28, 30, 1115}, // Cornpult + Umbrellaleaf -> CornUmbrella
@@ -263,6 +266,7 @@ const FusionRecipe kRecipes[] =
     {30, 32, 1131}, // Umbrellaleaf + Melonpult -> MelonUmbrella
     {30, 1146, 1148}, // Umbrellaleaf + GoldGarlic -> SuperUmbrella
     {31, 1, 1187}, // Marigold + SunFlower -> SilverSunflower
+    {31, 3, 1284}, // Reviewed Fusion4.1 defender acquisition
     {31, 25, 1150}, // Marigold + Magnetshroom -> GoldMagnet
     {31, 26, 1134}, // Marigold + Cabbagepult -> SilverCabbage
     {31, 28, 1138}, // Marigold + Cornpult -> SilverCorn

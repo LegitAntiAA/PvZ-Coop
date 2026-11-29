@@ -61,12 +61,15 @@ size_t FusionReferencePlantAlmanacCount231();
 const FusionAlmanacEntry* FusionPlantAlmanacAt(size_t index);
 size_t FusionPlantAlmanacCount();
 const FusionAlmanacEntry* FusionFindZombieAlmanac(int id);
+const FusionAlmanacEntry* FusionFindReferenceZombieAlmanac231(int id);
+size_t FusionReferenceZombieAlmanacCount231();
 const FusionAlmanacEntry* FusionZombieAlmanacAt(size_t index);
 size_t FusionZombieAlmanacCount();
 
 const FusionPlantDefinition* FusionFindPlant(int id);
 // Only the explicitly migrated 4.1 cohort uses its new behavior and data.
 bool FusionUsesSource41Plant(int id);
+bool FusionUsesSource41Zombie(int id);
 // Frozen 2.3.1 reference simulation only; native gameplay uses FusionFindPlant.
 const FusionPlantDefinition* FusionFindReferencePlant231(int id);
 const FusionPlantDefinition* FusionPlantAt(size_t index);

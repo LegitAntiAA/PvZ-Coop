@@ -7,6 +7,9 @@
 
 namespace LawnFusion
 {
+// Convert Unity text styles into the native Almanac color vocabulary.
+std::string FusionAlmanacRichText(const std::string& source);
+
 struct FusionAlmanacTranslation
 {
     std::string nameUtf8;

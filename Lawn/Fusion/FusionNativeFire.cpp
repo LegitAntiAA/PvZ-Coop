@@ -3,6 +3,7 @@
 #include <limits>
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeFire.h"
+#include "FusionNativeCold.h"
 #include "FusionNativePoison.h"
 #include "FusionFireRules.h"
 #include "FusionNative.h"
@@ -235,7 +236,7 @@ void NativeWarmAfterDamage(Zombie* target)
     if (data)
     {
         FusionColdState warmed;
-        if (!TryWarmFusionColdState({data->level,data->threshold,target->mChilledCounter,target->mIceTrapCounter},warmed)) return;
+        if (!TryWarmFusionColdState({data->level,data->threshold,target->mChilledCounter,target->mIceTrapCounter},warmed,GetNativeColdPolicy(target).simulation)) return;
         data->level=warmed.level; // Persistent threshold is deliberately unchanged.
         data->chilledTicks=data->frozenTicks=0;
     }

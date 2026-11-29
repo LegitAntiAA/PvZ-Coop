@@ -736,8 +736,15 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
                 for curve in clip["curves"]:
                     curve["sourceBindingPath"]=curve["path"]
                     curve["path"]="/".join(filter(None,(root_path,curve["path"])))
-                clip_name=scope+clip["name"];clip["name"]=clip_name
-                if clip_name in clips and clip_sources[clip_name]!=clip_path:raise ValueError("ambiguous source clip name")
+                clip_name=scope+clip["name"]
+                if clip_name in clips and clip_sources[clip_name]!=clip_path:
+                    # Distinct source motions may share their serialized name.
+                    # Only the internal clip key is qualified; state names and
+                    # every source curve/event remain unchanged.
+                    clip["sourceClipName"]=clip["name"];clip["sourceClipGuid"]=motion_guid[1]
+                    clip_name+="@"+motion_guid[1]
+                clip["name"]=clip_name
+                if clip_name in clips and clip_sources[clip_name]!=clip_path:raise ValueError("ambiguous source clip GUID key")
                 clips[clip_name]=clip;clip_sources[clip_name]=clip_path;clip_roots[clip_name]=root_path
             state={"id":remap[ident],"name":scope+required(text,"m_Name"),"clip":clip_name,
                 "speed":float(required(text,"m_Speed")),"speedParameterActive":bool(int(required(text,"m_SpeedParameterActive"))),

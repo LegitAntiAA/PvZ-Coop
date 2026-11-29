@@ -27,6 +27,16 @@
 
 namespace LawnFusion
 {
+// Root-owned catalog admission. Remains false until each complete4.1 target
+// family (including its model/activity proof) is explicitly activated.
+bool FusionUsesSource41Zombie(int id);
+FusionColdPolicy GetNativeColdPolicy(const Zombie* target)
+{
+    const auto* data=GetNativeSourceZombieData(target);
+    if(!data||!FusionUsesSource41Zombie(data->kind))return {};
+    const bool positive=data->kind==55||data->kind==84||data->kind==85;
+    return {FusionColdSimulation::Source41,positive,positive};
+}
 namespace
 {
 bool HostObject(const GameObject* object)
@@ -50,7 +60,7 @@ FusionColdState ReadState(Zombie* zombie, const NativeZombieColdData& data)
 {
     return {data.level,data.threshold,zombie->mChilledCounter,zombie->mIceTrapCounter};
 }
-void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& requested,int sourceOperation=0,int sourceTicks=0)
+void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& requested,int sourceOperation=0,int sourceTicks=0,int sourceControlLevel=0)
 {
     auto state=requested;
     if(const auto* source=GetNativeSourceZombieData(zombie))
@@ -66,14 +76,22 @@ void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& r
     {
         // A committed post-damage callback may still own the retiring DataArray
         // generation. Retain its counters without recreating removed effects.
-        zombie->mChilledCounter = state.chilledTicks;
-        zombie->mIceTrapCounter = state.frozenTicks;
+        const bool deadFreeze=GetNativeColdPolicy(zombie).simulation==FusionColdSimulation::Source41&&
+            GetNativeFusionZombieStatus(zombie)==1&&
+            (sourceOperation==2||(sourceOperation==0&&state.frozenTicks>zombie->mIceTrapCounter));
+        if(!deadFreeze)
+        {
+            zombie->mChilledCounter = state.chilledTicks;
+            zombie->mIceTrapCounter = state.frozenTicks;
+        }
+        // Source4.1 SetFreeze returns at status1 before its nested SetCold.
+        // Accumulation above still commits; preserve the retiring real counters.
     }
     else if(IsNativeZombie313(zombie))
     {
-        if(sourceOperation==1)NativeZombie313ApplyCold(zombie,false,sourceTicks);
-        else if(sourceOperation==2)NativeZombie313ApplyCold(zombie,true,sourceTicks);
-        else if(state.frozenTicks>zombie->mIceTrapCounter)NativeZombie313ApplyCold(zombie,true,state.frozenTicks);
+        if(sourceOperation==1)NativeZombie313ApplyCold(zombie,false,sourceTicks,sourceControlLevel);
+        else if(sourceOperation==2)NativeZombie313ApplyCold(zombie,true,sourceTicks,sourceControlLevel);
+        else if(state.frozenTicks>zombie->mIceTrapCounter)NativeZombie313ApplyCold(zombie,true,state.frozenTicks,sourceControlLevel);
         else zombie->SetColdCounters(state.chilledTicks,state.frozenTicks);
     }
     else zombie->SetColdCounters(state.chilledTicks,state.frozenTicks);
@@ -174,7 +192,8 @@ bool IsNativeColdProjectile(const Projectile* projectile)
     const auto* data = GetNativeProjectileData(projectile);
     return data && FindFusionColdProjectileProfile(data->kind) && (IsNativeSnowBall363(projectile)||IsNativeTimedPeaProjectile(projectile));
 }
-bool PrepareNativeColdHit(Projectile* projectile, Zombie* target, int& damage, FusionColdDamageContext& context)
+bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,FusionColdDamageContext& context,
+    int sourceForce,int sourceControlLevel)
 {
     if (!IsNativeColdProjectile(projectile) || !HostObject(projectile) || projectile->mDead ||
         !HostTarget(target,IsNativeSnowBall363(projectile)) || target->mBoard != projectile->mBoard ||
@@ -188,22 +207,33 @@ bool PrepareNativeColdHit(Projectile* projectile, Zombie* target, int& damage, F
         const auto* profile=FindFusionColdProjectileProfile(payload->kind);
         if(!profile||damage<=0||damage>(std::numeric_limits<int>::max)()/profile->baseDamageMultiplier)return false;
         damage*=profile->baseDamageMultiplier;context.projectileKind=payload->kind;
-        context.delivery=FusionColdDamageDelivery::ProjectileProfile;return true;
+        context.delivery=FusionColdDamageDelivery::ProjectileProfile;context.sourceControlLevel=sourceControlLevel;return true;
     }
     auto* data = GetOrCreateNativeZombieColdData(target);
     FusionColdState next;
     int resolved = 0;
-    if (!data || !TryPrepareFusionColdHit(payload->kind,ReadState(target,*data),damage,next,resolved)) return false;
-    if((payload->kind==18||payload->kind==24)&&next.frozenTicks>0&&HasNativeTravelAdvanced369(projectile->mBoard,18))
+    if (!data || !TryPrepareFusionColdHit(payload->kind,ReadState(target,*data),damage,next,resolved,GetNativeColdPolicy(target),sourceForce)) return false;
+    const bool travelFreezeBoost=(payload->kind==18||payload->kind==24)&&HasNativeTravelAdvanced369(projectile->mBoard,18);
+    if(travelFreezeBoost&&next.frozenTicks>0)
     {
         const auto* profile=FindFusionColdProjectileProfile(payload->kind);
         const int64_t boosted=int64_t(damage)*profile->baseDamageMultiplier*10;
         if(boosted>(std::numeric_limits<int>::max)())return false;
         resolved=int(boosted);
     }
-    Commit(target,*data,next);
+    Commit(target,*data,next,0,0,sourceForce);
+    // Effect/status dispatch can suppress a requested Freeze. Use the real
+    // committed counter, not the speculative pre-virtual state, for damage.
+    if(GetNativeColdPolicy(target).simulation==FusionColdSimulation::Source41&&
+        !(travelFreezeBoost&&target->mIceTrapCounter>0))
+    {
+        int actual=0;
+        if(!TryGetFusionColdHitDamage(payload->kind,damage,target->mIceTrapCounter>0,actual))return false;
+        resolved=actual;
+    }
     damage = resolved;
     context.projectileKind = payload->kind;
+    context.sourceControlLevel=sourceControlLevel;
     context.delivery=FusionColdDamageDelivery::ProjectileProfile;
     if (payload->specialType==1 && !FindFusionColdProjectileProfile(payload->kind)->coldThroughShield)
         context.delivery=FusionColdDamageDelivery::IceShieldless; // Source way9 SnowPea/ExtremeSnowPea.
@@ -220,25 +250,27 @@ void NativeColdDamageAfterShield(Zombie* target, const FusionColdDamageContext& 
     if(context.projectileKind==101)
     {
         if(!HostTarget(target,true)||NativeSummon269RejectCold(target))return;auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
-        if(data&&TrySetFusionColdSlow(ReadState(target,*data),next))Commit(target,*data,next,1,kFusionColdSlowTicks);
-    }else ApplyNativeColdSlow(target);
+        if(data&&TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),context.sourceControlLevel))
+            Commit(target,*data,next,1,kFusionColdSlowTicks,context.sourceControlLevel);
+    }else ApplyNativeColdSlow(target,context.sourceControlLevel);
 }
-void ApplyNativeColdSlow(Zombie* target)
+void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
 {
     if (!HostTarget(target) || NativeSummon269RejectCold(target)) return;
     auto* data = GetOrCreateNativeZombieColdData(target);
     FusionColdState next;
-    if (data && TrySetFusionColdSlow(ReadState(target,*data),next)) Commit(target,*data,next,1,kFusionColdSlowTicks);
+    if (data && TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel))
+        Commit(target,*data,next,1,kFusionColdSlowTicks,sourceControlLevel);
 }
-bool ApplyNativeColdFreeze(Zombie* target, int ticks)
+bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {
     if (!HostTarget(target) || NativeSummon269RejectCold(target)) return false;
     if(const auto* source=GetNativeSourceZombieData(target);source&&
        SpecialZombie269RejectEffect(source->kind,GetNativeFusionZombieStatus(target),SpecialZombie269StatusEffect::Freeze))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);
     FusionColdState next;
-    if (!data || !TrySetFusionColdFreeze(ReadState(target,*data),ticks,next)) return false;
-    Commit(target,*data,next,2,ticks);
+    if (!data || !TrySetFusionColdFreeze(ReadState(target,*data),ticks,next,GetNativeColdPolicy(target),sourceControlLevel)) return false;
+    Commit(target,*data,next,2,ticks,sourceControlLevel);
     return true;
 }
 bool UpdateNativeColdContact(Plant* plant)
@@ -269,7 +301,7 @@ bool UpdateNativeColdContact(Plant* plant)
     }
     return true;
 }
-bool AddNativeColdLevel(Zombie* target, int amount)
+bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce)
 {
     if (NativeSummon269RejectCold(target)) return false;
     // Continuation of an admitted collision, also after lethal damage. The
@@ -278,8 +310,8 @@ bool AddNativeColdLevel(Zombie* target, int amount)
         (!IsNativeFusionGroundZombie(target)&&target->mZombieType!=ZOMBIE_BALLOON) || target->mMindControlled) return false;
     auto* data = GetOrCreateNativeZombieColdData(target,true);
     FusionColdState next;
-    if (!data || !TryAddFusionColdLevels(ReadState(target,*data),amount,next)) return false;
-    Commit(target,*data,next);
+    if (!data || !TryAddFusionColdLevels(ReadState(target,*data),amount,next,GetNativeColdPolicy(target),sourceForce)) return false;
+    Commit(target,*data,next,0,0,sourceForce);
     LawnNet::NetTrace("Fusion native cold add target=%u amount=%d level=%d threshold=%d slow=%d freeze=%d tick=%d retiring=%d hp=%d",
         target->mNetId,amount,data->level,data->threshold,target->mChilledCounter,target->mIceTrapCounter,target->mBoard->mMainCounter,
         target->mDead || target->IsDeadOrDying() || target->mBodyHealth <= 0 ? 1 : 0,target->mBodyHealth);
@@ -290,7 +322,7 @@ void NativeColdFreezeExpired(Zombie* target)
     if (!HostObject(target)) return;
     auto* data = GetNativeZombieColdData(target);
     FusionColdState next;
-    if (!data || !TryEndFusionColdFreeze(ReadState(target,*data),next)) return;
+    if (!data || !TryEndFusionColdFreeze(ReadState(target,*data),next,GetNativeColdPolicy(target).simulation)) return;
     data->level = next.level;
     data->chilledTicks = target->mChilledCounter;
     data->frozenTicks = 0;

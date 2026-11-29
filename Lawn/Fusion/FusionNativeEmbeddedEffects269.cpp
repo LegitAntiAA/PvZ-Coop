@@ -21,6 +21,8 @@
 #include <wincrypt.h>
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <limits>
@@ -31,6 +33,7 @@
 #include <vector>
 namespace LawnFusion
 {
+bool FusionUsesSource41Zombie(int id); // Source4.1 complete-family admission.
 const char* NativeSourceZombiePartNode284(uint8_t part)
 {
     const char* paths[]={"LoseArm","LoseHead","LoseCone","LosePaper","LoseHead/LoseGlasses"};
@@ -93,6 +96,16 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     const auto& families=manifest.at(field?"fields":zombie?"zombies":projectile?"projectiles":"plants");const char* key=field?"sourceSceneType":projectile?"modelKey":"kind";
     const auto plant=std::find_if(families.begin(),families.end(),[=](const Json& p){return p.at(key)==kind;});
     if(plant==families.end()||plant->at("status")!="Passed")throw std::runtime_error("source embedded particle family remains blocked");
+    const bool snow=zombie&&(kind==55||kind==84||kind==85);
+    if(snow)
+    {
+        const char* prefab=kind==55?"Resources/zombies/_prefab/SnowConeZombie.prefab":kind==84?"Resources/zombies/_prefab/SnowNormalZombie.prefab":"Resources/zombies/_prefab/SnowBucketZombie.prefab";
+        std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+        if(!FusionUsesSource41Zombie(kind)||manifest.at("ownerScope")!="nativeSource41Snow"||manifest.at("sourceVersion")!="4.1"||plant->at("count")!=2||
+            !file||Digest(bytes)!=plant->at("sourceModelSha256").get<std::string>()||
+            model.at("sourcePrefab").get<std::string>()!=prefab||plant->at("sourcePrefab").get<std::string>()!=prefab)
+            throw std::runtime_error("source41 Snow particle/model scope differs");
+    }
     if(field)
     {
         const char* prefab=kind==1?"Resources/background/prefab/Night.prefab":kind==2?"Resources/background/prefab/Pool.prefab":
@@ -131,6 +144,12 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
         }
         Binding binding;binding.component=ps;binding.renderer=renderer;const int id=entry.at("resourceKind").get<int>();if(id<1||id>65535)throw std::runtime_error("invalid native particle resource key");binding.resource=uint16_t(id);
         if(field&&!((kind==2&&id==6000)||(kind==3&&id==6001)))throw std::runtime_error("unregistered native field particle resource");
+        if(snow)
+        {
+            const auto node=entry.at("nodePath").get<std::string>();const int base=kind==55?7100:kind==84?7102:7104;
+            if((node!="LoseHead"&&node!="LoseArm")||id!=base+(node=="LoseArm"?1:0)||entry.at("sourceModelSha256")!=plant->at("sourceModelSha256"))
+                throw std::runtime_error("source41 Snow exact loss resource differs");
+        }
         binding.path=entry.at("nodePath").get<std::string>();binding.emission=entry.at("defaultEmissionEnabled").get<bool>();
         if(std::none_of(model.at("nodes").begin(),model.at("nodes").end(),[&](const Json& n){return n.at("path")==binding.path;}))throw std::runtime_error("missing actual source particle node");
         const auto resource=std::find_if(manifest.at("resources").begin(),manifest.at("resources").end(),[&](const Json& r){return r.at("resourceKind")==id;});
@@ -405,6 +424,10 @@ void NativeEmbeddedEffects269::Update(Board* board)
                 if(auto* system=CreateNativeEmbeddedParticle269System(board,binding.resource,binding.definition,x,y,plant->mRenderOrder+binding.sortingOrder+1,emission))lease.system=uint32_t(mImpl->app->ParticleGetID(system));
                 else continue; // Actual failed allocation may retry; no fake accepted birth.
                 lease.active=true;
+                if(const auto* proof=std::getenv("PVZ_COOP_SMOKE_FUSION_BITE41");proof&&!std::strcmp(proof,"1"))
+                    LawnNet::NetTrace("SMOKE_BITE41_PS role=%s kind=%u id=%u token=%u stage=%u resource=%u system=%u node=%s component=%lld generation=%u",
+                        board->mApp->NetIsClient()?"client":"host",data->kind,plant->mNetId,data->instanceToken,
+                        data->damageStage,binding.resource,lease.system,binding.path.c_str(),static_cast<long long>(binding.component),generation);
             }
             if(auto* system=mImpl->System(lease.system)){binding.definition->SetEmission(system,emission);system->SystemMove(x,y);}
             // Natural one-shot completion keeps active=true. Only a real source

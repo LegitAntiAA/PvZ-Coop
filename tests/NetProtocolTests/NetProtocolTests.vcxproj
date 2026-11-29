@@ -62,6 +62,8 @@
     <ClCompile Include="..\..\Lawn\Fusion\FusionAlmanacText.cpp" />
     <ClCompile Include="FusionSource41CohortTests.cpp" />
     <ClCompile Include="FusionSource41Next3Tests.cpp" />
+    <ClCompile Include="FusionCold41Tests.cpp" />
+    <ClCompile Include="FusionSnowZombie41Tests.cpp" />
     <ClCompile Include="FusionCherryTests.cpp" />
     <ClCompile Include="FusionPotatoTests.cpp" />
     <ClCompile Include="FusionCherryShooterTests.cpp" />

@@ -80,15 +80,18 @@ bool SameText(const FusionAlmanacTranslation& a, const FusionAlmanacTranslation&
 }
 
 void ApplySource41Overlay(const std::filesystem::path& root,const char* locale,
-    std::map<uint32_t,FusionAlmanacTranslation>& entries)
+    std::map<uint32_t,FusionAlmanacTranslation>& entries,FusionPortraitGroup group=FusionPortraitGroup::Plants)
 {
-    std::ifstream input(root/(std::string("almanac.source41.")+locale+".json"));
+    const bool plants=group==FusionPortraitGroup::Plants;
+    const char* groupName=plants?"plants":"zombies";
+    std::ifstream input(root/(std::string("almanac.source41.")+(plants?"":"zombies.")+locale+".json"));
     if(!input)throw std::runtime_error("missing source4.1 almanac overlay");
     const auto book=nlohmann::json::parse(input);
-    if(book.at("schema")!=1||book.at("sourceVersion")!="4.1"||book.at("language")!=locale||book.at("group")!="plants")
+    if(book.at("schema")!=1||book.at("sourceVersion")!="4.1"||book.at("language")!=locale||book.at("group")!=groupName)
         throw std::runtime_error("invalid source4.1 almanac overlay schema");
     size_t expected=0;
-    for(size_t i=0;i<FusionPlantCount();++i)if(FusionUsesSource41Plant(FusionPlantAt(i)->id))++expected;
+    for(size_t i=0;i<(plants?FusionPlantCount():FusionZombieCount());++i)
+        if(plants?FusionUsesSource41Plant(FusionPlantAt(i)->id):FusionUsesSource41Zombie(FusionZombieAt(i)->id))++expected;
     const auto& rows=book.at("entries");
     if(!rows.is_array()||rows.size()!=expected)throw std::runtime_error("source4.1 almanac overlay coverage mismatch");
     std::set<int> seen;
@@ -96,9 +99,9 @@ void ApplySource41Overlay(const std::filesystem::path& root,const char* locale,
     {
         if(!row.at("id").is_number_integer())throw std::runtime_error("invalid source4.1 almanac ID");
         const auto id=row.at("id").get<int64_t>();
-        if(id<0||id>=65535||!FusionUsesSource41Plant(static_cast<int>(id))||!seen.insert(static_cast<int>(id)).second)
+        if(id<0||id>=65535||!(plants?FusionUsesSource41Plant(static_cast<int>(id)):FusionUsesSource41Zombie(static_cast<int>(id)))||!seen.insert(static_cast<int>(id)).second)
             throw std::runtime_error("foreign or duplicate source4.1 almanac ID");
-        const auto* source=FusionFindPlantAlmanac(static_cast<int>(id));
+        const auto* source=plants?FusionFindPlantAlmanac(static_cast<int>(id)):FusionFindZombieAlmanac(static_cast<int>(id));
         if(!source||row.at("sourceFieldsSha256").get<std::string>()!=source->sourceFieldsSha256)
             throw std::runtime_error("source4.1 almanac overlay source mismatch");
         FusionAlmanacTranslation text{row.at("name").get<std::string>(),row.at("info").get<std::string>(),
@@ -106,9 +109,53 @@ void ApplySource41Overlay(const std::filesystem::path& root,const char* locale,
         if(text.nameUtf8.empty()||text.infoUtf8.empty()||text.loreUtf8.empty()!=(!source->loreUtf8||!*source->loreUtf8)||
             text.costUtf8.empty()!=(!source->costUtf8||!*source->costUtf8))
             throw std::runtime_error("source4.1 almanac overlay field coverage mismatch");
-        entries[TextKey(FusionPortraitGroup::Plants,static_cast<uint16_t>(id))]=std::move(text);
+        entries[TextKey(group,static_cast<uint16_t>(id))]=std::move(text);
     }
 }
+}
+
+std::string FusionAlmanacRichText(const std::string& source)
+{
+    std::string result;
+    std::vector<std::string> colors;
+    for(size_t i=0;i<source.size();)
+    {
+        if(source[i]=='<')
+        {
+            const auto end=source.find('>',i+1);
+            if(end!=std::string::npos)
+            {
+                std::string tag=source.substr(i+1,end-i-1);
+                std::transform(tag.begin(),tag.end(),tag.begin(),[](unsigned char c)
+                    {return char(c>='A'&&c<='Z'?c-'A'+'a':c);});
+                if(tag.rfind("color=",0)==0)
+                {
+                    const auto color=tag.substr(6);
+                    const bool hex=(color.size()==4||color.size()==7||color.size()==9)&&color[0]=='#'&&
+                        std::all_of(color.begin()+1,color.end(),[](char c)
+                            {return (c>='0'&&c<='9')||(c>='a'&&c<='f');});
+                    const bool named=color=="black"||color=="red"||color=="white"||color=="blue"||color=="green"||color=="yellow";
+                    if(hex||named)
+                    {
+                        colors.emplace_back(color=="black"||color=="#3d1400"||color=="#4a2900"?"{KEYWORD}":"{STAT}");
+                        result+=colors.back();i=end+1;continue;
+                    }
+                }
+                else if(tag=="/color")
+                {
+                    if(!colors.empty())colors.pop_back();
+                    result+=colors.empty()?"{NORMAL}":colors.back();i=end+1;continue;
+                }
+                else if(tag=="align=left"||tag=="align=center"||tag=="align=right"||tag=="/align")
+                {i=end+1;continue;}
+            }
+        }
+        if(source.compare(i,2,"\\n")==0){result+='\n';i+=2;}
+        else if(source.compare(i,2,"\\r")==0)i+=2;
+        else result+=source[i++];
+    }
+    result+="{NORMAL}";
+    return result;
 }
 
 struct FusionAlmanacTextProvider::Impl
@@ -154,7 +201,7 @@ bool FusionAlmanacTextProvider::Load(const std::string& directory, std::string& 
                 const int64_t id = row.at("id").get<int64_t>();
                 if (id < 0 || id >= 65535) throw std::runtime_error("almanac translation ID is out of range");
                 const auto* source = group == FusionPortraitGroup::Plants ?
-                    FusionFindReferencePlantAlmanac231(static_cast<int>(id)) : FusionFindZombieAlmanac(static_cast<int>(id));
+                    FusionFindReferencePlantAlmanac231(static_cast<int>(id)) : FusionFindReferenceZombieAlmanac231(static_cast<int>(id));
                 const auto hash = row.at("sourceFieldsSha256").get<std::string>();
                 if (!source || !Sha256Text(hash) || !source->sourceFieldsSha256 || hash != source->sourceFieldsSha256)
                     throw std::runtime_error("almanac translation source mismatch: "+groupName+"/"+std::to_string(id));
@@ -171,6 +218,7 @@ bool FusionAlmanacTextProvider::Load(const std::string& directory, std::string& 
             }
         }
         ApplySource41Overlay(root,"ru",result->entries);
+        ApplySource41Overlay(root,"ru",result->entries,FusionPortraitGroup::Zombies);
         mImpl = std::move(result);
         error.clear();
         return true;
@@ -202,7 +250,7 @@ bool FusionAlmanacTextProvider::LoadLocalized(const std::string& directory, cons
         for (const auto group : {FusionPortraitGroup::Plants, FusionPortraitGroup::Zombies})
         {
             const std::string groupName = group == FusionPortraitGroup::Plants ? "plants" : "zombies";
-            const auto expected = group == FusionPortraitGroup::Plants ? FusionReferencePlantAlmanacCount231() : FusionZombieAlmanacCount();
+            const auto expected = group == FusionPortraitGroup::Plants ? FusionReferencePlantAlmanacCount231() : FusionReferenceZombieAlmanacCount231();
             const auto& rows = groups.at(groupName);
             if (!rows.is_array() || rows.size() != expected)
                 throw std::runtime_error("English almanac group coverage mismatch: "+groupName);
@@ -212,7 +260,7 @@ bool FusionAlmanacTextProvider::LoadLocalized(const std::string& directory, cons
                 const auto id = row.at("id").get<int64_t>();
                 if (id < 0 || id >= 65535) throw std::runtime_error("English almanac ID is out of range");
                 const auto* source = group == FusionPortraitGroup::Plants ?
-                    FusionFindReferencePlantAlmanac231(static_cast<int>(id)) : FusionFindZombieAlmanac(static_cast<int>(id));
+                    FusionFindReferencePlantAlmanac231(static_cast<int>(id)) : FusionFindReferenceZombieAlmanac231(static_cast<int>(id));
                 const auto hash = row.at("sourceFieldsSha256").get<std::string>();
                 if (!source || !Sha256Text(hash) || !source->sourceFieldsSha256 || hash != source->sourceFieldsSha256)
                     throw std::runtime_error("English almanac source mismatch: "+groupName+"/"+std::to_string(id));
@@ -227,6 +275,7 @@ bool FusionAlmanacTextProvider::LoadLocalized(const std::string& directory, cons
             }
         }
         ApplySource41Overlay(std::filesystem::u8path(directory),"en",translated);
+        ApplySource41Overlay(std::filesystem::u8path(directory),"en",translated,FusionPortraitGroup::Zombies);
         mImpl->englishEntries = std::move(translated);
         mImpl->useEnglish = true;
         error.clear();

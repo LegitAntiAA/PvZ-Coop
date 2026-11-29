@@ -43,38 +43,6 @@ std::filesystem::path FusionAlmanacRoot()
 	return std::filesystem::path(executable).parent_path()/L"fusion"/L"almanac";
 }
 
-// Convert only the source's known color tags. Each field has its own stack,
-// so incomplete/nested source tags cannot leak color into the next field.
-std::string FusionAlmanacRichText(const std::string& source)
-{
-	std::string result;
-	std::vector<std::string> colors;
-	for (size_t i = 0; i < source.size();)
-	{
-		const char* style = nullptr;
-		size_t length = 0;
-		if (source.compare(i, 15, "<color=#3D1400>") == 0) { style = "{KEYWORD}"; length = 15; }
-		else if (source.compare(i, 11, "<color=red>") == 0) { style = "{STAT}"; length = 11; }
-		if (style)
-		{
-			colors.emplace_back(style);
-			result += style;
-			i += length;
-		}
-		else if (source.compare(i, 8, "</color>") == 0)
-		{
-			if (!colors.empty()) colors.pop_back();
-			result += colors.empty() ? "{NORMAL}" : colors.back();
-			i += 8;
-		}
-		else if (source.compare(i, 2, "\\n") == 0) { result += '\n'; i += 2; }
-		else if (source.compare(i, 2, "\\r") == 0) { i += 2; }
-		else result += source[i++];
-	}
-	result += "{NORMAL}";
-	return result;
-}
-
 Rect FusionAlmanacCardRect(bool plants, size_t cell)
 {
 	if (plants) return Rect(26+static_cast<int>(cell%8)*52, 92+static_cast<int>(cell/8)*78, 50, 70);
@@ -1183,11 +1151,11 @@ void AlmanacDialog::SetupFusionEntry()
 		}
 	}
 	mFusion->name = StringToSexyString(translated ? translated->nameUtf8 : source->nameUtf8);
-	std::string body = FusionAlmanacRichText(translated ? translated->infoUtf8 : source->infoUtf8);
+	std::string body = LawnFusion::FusionAlmanacRichText(translated ? translated->infoUtf8 : source->infoUtf8);
 	const std::string lore = translated ? translated->loreUtf8 : source->loreUtf8;
-	if (!lore.empty()) body += "\n\n"+FusionAlmanacRichText(lore);
+	if (!lore.empty()) body += "\n\n"+LawnFusion::FusionAlmanacRichText(lore);
 	const std::string cost = translated ? translated->costUtf8 : source->costUtf8;
-	if (!cost.empty()) body += "\n\n"+FusionAlmanacRichText(cost);
+	if (!cost.empty()) body += "\n\n"+LawnFusion::FusionAlmanacRichText(cost);
 	mFusion->body = StringToSexyString(body);
 	if (plants && cost.empty())
 	{

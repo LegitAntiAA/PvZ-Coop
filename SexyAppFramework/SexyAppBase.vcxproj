@@ -645,6 +645,7 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Net\NetFusionCombat268Smoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusion269Smoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusion270Smoke.cpp" />
+    <ClInclude Include="..\Lawn\Net\NetFusionSnow41Smoke.h" />
     <ClInclude Include="..\Lawn\Net\NetFusion270Smoke.h" />
     <ClCompile Include="..\Lawn\Net\NetFusionEmperor270Smoke.cpp" />
     <ClInclude Include="..\Lawn\Net\NetFusionEmperor270Smoke.h" />
@@ -841,6 +842,7 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Net\NetFusionDoom377Smoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetPresentation377Smoke.cpp" />
     <ClCompile Include="..\Lawn\Net\NetCombat377Smoke.cpp" />
+    <ClCompile Include="..\Lawn\Net\NetFusionSnow41Smoke.cpp" />
     <ClCompile Include="..\Lawn\ModText.cpp" />
     <ClCompile Include="..\Lawn\Update\UpdateService.cpp" />
     <ClCompile Include="..\Lawn\Widget\UpdateDialog.cpp" />

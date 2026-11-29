@@ -45,7 +45,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
         {1098,4000,275,3000,FusionDefenderLayer::Pumpkin}, {1099,4000,275,3000,FusionDefenderLayer::Pumpkin},
         {935,8000,325,5000,FusionDefenderLayer::Pumpkin}
     };
-    CHECK(FusionDefenderProfileCount() == 35);
+    CHECK(FusionDefenderProfileCount() == 35+(FusionUsesSource41Plant(1263)?1:0)+(FusionUsesSource41Plant(1284)?1:0));
     for (const auto row : source)
     {
         const auto* profile = FindFusionDefenderProfile(row.kind);
@@ -61,7 +61,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
             if (FusionDefenderProfileAt(i)->kind == row.kind) ++count;
         CHECK(count == 1);
     }
-    CHECK(!FusionDefenderProfileAt(35) && !FusionDefenderProfileAt((std::numeric_limits<std::size_t>::max)()));
+    CHECK(!FusionDefenderProfileAt(FusionDefenderProfileCount()) && !FusionDefenderProfileAt((std::numeric_limits<std::size_t>::max)()));
     for (const uint16_t kind : {uint16_t(0),uint16_t(3),uint16_t(255),uint16_t(1026),uint16_t(1188),uint16_t(0xffff)})
         CHECK(!FindFusionDefenderProfile(kind));
     CHECK(std::strcmp(FindFusionDefenderProfile(1027)->damageNodes[0],"tnf1") == 0);
@@ -164,6 +164,24 @@ FusionDefenderTestResult RunFusionDefenderTests()
         FindFusionDefenderProfile(1088)->pendingDependencies == kDefenderPendingNone);
     CHECK(FindFusionDefenderProfile(1089)->pendingDependencies & kDefenderPendingStar);
     CHECK(FindFusionDefenderProfile(1164)->pendingDependencies & kDefenderPendingZombieCherry);
+    // Reviewed source4.1 profiles are dormant until the catalog admits them.
+    CHECK(bool(FindFusionDefenderProfile(1263))==FusionUsesSource41Plant(1263));
+    CHECK(bool(FindFusionDefenderProfile(1284))==FusionUsesSource41Plant(1284));
+    for(int remaining:{-1,0,1,199,200,201,400,600})
+    {
+        int refreshed=73;const bool ok=TryGetFusionDefenderButterTicks(1263,remaining,refreshed);
+        CHECK(ok==(FusionUsesSource41Plant(1263)&&remaining>=0));
+        CHECK(ok?refreshed==(remaining<200?200:remaining):refreshed==73);
+    }
+    if(FusionUsesSource41Plant(1263))
+    {
+        FusionDefenderBiteEffect effect;
+        CHECK(TryGetFusionDefenderBiteEffect(1263,4,effect)&&effect.butteredTicks==200&&
+            !effect.shieldlessDamage&&!effect.warm&&!effect.chilledTicks&&!effect.coldLevels);
+        CHECK(FindFusionDefenderProfile(1263)->maxHealth==4000&&FindFusionDefenderProfile(1263)->sunCost==150);
+    }
+    if(FusionUsesSource41Plant(1284))
+        CHECK(FindFusionDefenderProfile(1284)->maxHealth==6000&&FindFusionDefenderProfile(1284)->sunCost==75);
     std::printf("[ %s ] Fusion.SourceDefenderLayersThirdsBitesAndSupports checks=%d failures=%d\n",
         result.mFailures ? "FAILED" : "OK",result.mChecks,result.mFailures);
     return result;

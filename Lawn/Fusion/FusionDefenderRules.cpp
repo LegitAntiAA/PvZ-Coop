@@ -1,5 +1,7 @@
 #include "FusionDefenderRules.h"
 #include "FusionExtras268Rules.h"
+#include "FusionCatalog.h"
+#include <algorithm>
 #include <cmath>
 
 namespace LawnFusion
@@ -42,12 +44,36 @@ constexpr FusionDefenderProfile profiles[] = {
     {1089,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,250,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingStar},
     {1164,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,275,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingZombieCherry}
 };
+// Only this reviewed source4.1 cohort uses these profiles; legacy IDs retain
+// their existing table, public iteration indices and damage behavior.
+constexpr FusionDefenderProfile source41Profiles[] = {
+    {1263,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::Butter,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1284,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,6000,75,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone}
+};
+
 }
 const FusionDefenderProfile* FindFusionDefenderProfile(uint16_t kind)
-{ for (const auto& row : profiles) if (row.kind == kind) return &row; return FindFusionExtras268DefenderProfile(kind); }
+{
+    for(const auto& row:profiles)if(row.kind==kind)return &row;
+    if(const auto* extra=FindFusionExtras268DefenderProfile(kind))return extra;
+    if(FusionUsesSource41Plant(kind))for(const auto& row:source41Profiles)if(row.kind==kind)return &row;
+    return nullptr;
+}
 const FusionDefenderProfile* FusionDefenderProfileAt(std::size_t index)
-{ const auto count=sizeof(profiles)/sizeof(profiles[0]);return index<count?&profiles[index]:index==count?FindFusionExtras268DefenderProfile(1129):nullptr; }
-std::size_t FusionDefenderProfileCount() { return sizeof(profiles)/sizeof(profiles[0])+1; }
+{
+    constexpr auto count=sizeof(profiles)/sizeof(profiles[0]);
+    if(index<count)return &profiles[index];
+    if(index==count)return FindFusionExtras268DefenderProfile(1129);
+    index-=count+1;
+    for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind)){if(!index)return &row;--index;}
+    return nullptr;
+}
+std::size_t FusionDefenderProfileCount()
+{
+    auto count=sizeof(profiles)/sizeof(profiles[0])+1;
+    for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind))++count;
+    return count;
+}
 bool FusionDefenderHasDamageStages(uint16_t kind)
 { const auto* profile = FindFusionDefenderProfile(kind); return profile && profile->damageNodes[0]; }
 bool TryGetFusionDefenderDamageStage(int health, int maximum, uint8_t previous, uint8_t& stage)
@@ -70,8 +96,15 @@ bool TryGetFusionDefenderBiteEffect(uint16_t kind, int bite, FusionDefenderBiteE
     else if (row->bite == FusionDefenderBite::ReflectFull) next.shieldlessDamage = bite;
     else if (row->bite == FusionDefenderBite::Cold) { next.chilledTicks = 1000; next.coldLevels = 10; }
     else if (row->bite == FusionDefenderBite::Fire) { next.shieldlessDamage = 20; next.warm = true; }
+    if(row->bite==FusionDefenderBite::Butter)next.butteredTicks=200;
     effect = next;
     return true;
+}
+bool TryGetFusionDefenderButterTicks(uint16_t kind,int remainingTicks,int& appliedTicks)
+{
+    const auto* row=FindFusionDefenderProfile(kind);
+    if(!row||row->bite!=FusionDefenderBite::Butter||remainingTicks<0)return false;
+    appliedTicks=(std::max)(remainingTicks,200);return true;
 }
 bool FusionDefenderBlocksPotDamage(uint16_t kind, bool carrying, int type)
 {

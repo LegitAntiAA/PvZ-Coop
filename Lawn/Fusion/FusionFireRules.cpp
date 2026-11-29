@@ -309,9 +309,9 @@ bool FusionFireAreaTouchesRect(double x, double y, const FusionFireRect& rect)
     const double dx = (x-nearestX)/(72.0/1.35), dy = (y-nearestY)/(100.0/1.67);
     return dx*dx+dy*dy <= 1.0;
 }
-bool TryWarmFusionColdState(const FusionColdState& before, FusionColdState& after)
+bool TryWarmFusionColdState(const FusionColdState& before,FusionColdState& after,FusionColdSimulation simulation)
 {
-    if (!FusionColdStateValid(before.level,before.threshold,before.chilledTicks,before.frozenTicks)) return false;
+    if (!FusionColdStateValid(before.level,before.threshold,before.chilledTicks,before.frozenTicks,simulation)) return false;
     after = {0,before.threshold,0,0};
     return true;
 }

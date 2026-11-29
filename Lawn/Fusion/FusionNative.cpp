@@ -353,7 +353,9 @@ bool AttachNativeZombieColdData(Board* board, Zombie* zombie, const NativeZombie
 {
     auto* context = GetNativeContext(board);
     if (!context || !zombie || zombie->mBoard != board || zombie->mDead ||
-        !FusionColdStateValid(data.level, data.threshold, data.chilledTicks, data.frozenTicks)) return false;
+        !FusionColdStateValid(data.level,data.threshold,data.chilledTicks,data.frozenTicks,
+            GetNativeSourceZombieData(zombie)&&FusionUsesSource41Zombie(GetNativeSourceZombieData(zombie)->kind)?
+                FusionColdSimulation::Source41:FusionColdSimulation::Reference231)) return false;
     const uint32_t id = LiveId(board->mZombies, zombie);
     if (!id) return false;
     context->coldZombies[id] = data;

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "ownerScope": "nativeSource41Snow",
+  "sourceVersion": "4.1",
+  "zombies": [
+    {
+      "kind": 55,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/zombies/_prefab/SnowConeZombie.prefab",
+      "sourceModelSha256": "900d0b954ca8380e4d8907d7a33da90af604d2f1555755ac625cf335c7621c09",
+      "modelPackage": "zombie-source41-55"
+    },
+    {
+      "kind": 84,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/zombies/_prefab/SnowNormalZombie.prefab",
+      "sourceModelSha256": "08d830774423ae7c9d4c9e399d5f1a2eb77e7705b2d6d0053b351a787785742a",
+      "modelPackage": "zombie-source41-84"
+    },
+    {
+      "kind": 85,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/zombies/_prefab/SnowBucketZombie.prefab",
+      "sourceModelSha256": "3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3",
+      "modelPackage": "zombie-source41-85"
+    }
+  ],
+  "bindings": [
+    {
+      "status": "Passed",
+      "sourcePrefab": "Resources/zombies/_prefab/SnowConeZombie.prefab",
+      "sourcePrefabSha256": "a2ac88afe6086e5b9f7da8925893cbbb06c9634fe2378c8fc8b3351c3dc533ae",
+      "sourceModelSha256": "900d0b954ca8380e4d8907d7a33da90af604d2f1555755ac625cf335c7621c09",
+      "sourceParticleFileId": 198393105877652414,
+      "sourceRendererFileId": 199799762105739359,
+      "serializedParticleSha256": "e7550ee5dd1d81f989086953c43e5a7a48d7d840369777f9dd21bb58f18fdc0d",
+      "serializedRendererSha256": "23e5ee283d991020db8d98e8bb906e1082ffc21e2255669896d62920ae16cd9a",
+      "nodePath": "LoseHead",
+      "resourceKind": 7100,
+      "effectSha256": "290a97f6f6139fa3432e288d29f1ff3b61ae7a241705c90ec397af43037b1ed1",
+      "defaultEmissionEnabled": true,
+      "sourceZombieKind": 55
+    },
+    {
+      "status": "Passed",
+      "sourcePrefab": "Resources/zombies/_prefab/SnowConeZombie.prefab",
+      "sourcePrefabSha256": "a2ac88afe6086e5b9f7da8925893cbbb06c9634fe2378c8fc8b3351c3dc533ae",
+      "sourceModelSha256": "900d0b954ca8380e4d8907d7a33da90af604d2f1555755ac625cf335c7621c09",
+      "sourceParticleFileId": 198574190619683098,
+      "sourceRendererFileId": 199552309709192268,
+      "serializedParticleSha256": "e75330258f29b6881e0f1a5b6a7ce8e40ea7c31391b379ea84dbf6303c8a9032",
+      "serializedRendererSha256": "a3feaf8b08add817a61a8565bdec02574daed5e3df007239595d8b30288899e4",
+      "nodePath": "LoseArm",
+      "resourceKind": 7101,
+      "effectSha256": "d78e4e49eaace2ec479bfdd3643a108d0ce08bb473711d241d76badf5435e701",
+      "defaultEmissionEnabled": true,
+      "sourceZombieKind": 55
+    },
+    {
+      "status": "Passed",
+      "sourcePrefab": "Resources/zombies/_prefab/SnowNormalZombie.prefab",
+      "sourcePrefabSha256": "3ad875b5d72bb24cf32fb48921af2e86bd1e8a0ed4ba2cfc543e92f2a1889927",
+      "sourceModelSha256": "08d830774423ae7c9d4c9e399d5f1a2eb77e7705b2d6d0053b351a787785742a",
+      "sourceParticleFileId": 198689364072382846,
+      "sourceRendererFileId": 199043919389829319,
+      "serializedParticleSha256": "870351f8677daa37dd0ab4021744ca476fc659cf46d403eb18322528c8a5f266",
+      "serializedRendererSha256": "e11e28c82c9b44ff4f7d73fe097a5c7353cbce2db5ffa02fe6c2eaa11078ae59",
+      "nodePath": "LoseHead",
+      "resourceKind": 7102,
+      "effectSha256": "62af2d481375f8e35c578fdce12702af17eb591143b566d97048f3e403730473",
+      "defaultEmissionEnabled": true,
+      "sourceZombieKind": 84
+    },
+    {
+      "status": "Passed",
+      "sourcePrefab": "Resources/zombies/_prefab/SnowNormalZombie.prefab",
+      "sourcePrefabSha256": "3ad875b5d72bb24cf32fb48921af2e86bd1e8a0ed4ba2cfc543e92f2a1889927",
+      "sourceModelSha256": "08d830774423ae7c9d4c9e399d5f1a2eb77e7705b2d6d0053b351a787785742a",
+      "sourceParticleFileId": 198094320201520353,
+      "sourceRendererFileId": 199026196548002408,
+      "serializedParticleSha256": "3dd71a27d414e46f60922c497ef4cb19dc2915c0d8211b1a703f3adc8989071d",
+      "serializedRendererSha256": "454332a9945326b8fad9fe6c4402c9ee89355e01dd6cbea6438556b8fd2404cf",
+      "nodePath": "LoseArm",
+      "resourceKind": 7103,
+      "effectSha256": "4f8c7facd98df2f5720fb26dd5a1294097a490e8a2a93a0b445eecf5524ec19a",
+      "defaultEmissionEnabled": true,
+      "sourceZombieKind": 84
+    },
+    {
+      "status": "Passed",
+      "sourcePrefab": "Resources/zombies/_prefab/SnowBucketZombie.prefab",
+      "sourcePrefabSha256": "083b88d914862d2badc39915a57314826a2c4202545aa9edabff8268a9aa64b3",
+      "sourceModelSha256": "3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3",
+      "sourceParticleFileId": 198499726237547504,
+      "sourceRendererFileId": 199658330495870062,
+      "serializedParticleSha256": "176ae44cf71afb11a678b3d2933f606270f284911ebbf708b5e63919d373d1d8",
+      "serializedRendererSha256": "88603b313a65f7ea2bda2bf55b295e6c9711e721e6943198611457227cc65d43",
+      "nodePath": "LoseHead",
+      "resourceKind": 7104,
+      "effectSha256": "a19a1899776f68184d1615d67abb98113dd08d09ef0c787e9f20434e5841be7b",
+      "defaultEmissionEnabled": true,
+      "sourceZombieKind": 85
+    },
+    {
+      "status": "Passed",
+      "sourcePrefab": "Resources/zombies/_prefab/SnowBucketZombie.prefab",
+      "sourcePrefabSha256": "083b88d914862d2badc39915a57314826a2c4202545aa9edabff8268a9aa64b3",
+      "sourceModelSha256": "3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3",
+      "sourceParticleFileId": 198121005239445321,
+      "sourceRendererFileId": 199806657225351454,
+      "serializedParticleSha256": "086235c3c570402492189d0aaae4d0df1272c86e7d3e29b5171229a65c9044a5",
+      "serializedRendererSha256": "9930ab39c4b75cbbfc847b627913485a58b5fc852b2df9247dc9575a6c463683",
+      "nodePath": "LoseArm",
+      "resourceKind": 7105,
+      "effectSha256": "60b9c59007cf6783590570ce4f32d6aaa60c93fb372c95fdf393b51235386184",
+      "defaultEmissionEnabled": true,
+      "sourceZombieKind": 85
+    }
+  ],
+  "resources": [
+    {
+      "resourceKind": 7100,
+      "status": "Passed",
+      "package": "7100/effect.json",
+      "effectSha256": "290a97f6f6139fa3432e288d29f1ff3b61ae7a241705c90ec397af43037b1ed1"
+    },
+    {
+      "resourceKind": 7101,
+      "status": "Passed",
+      "package": "7101/effect.json",
+      "effectSha256": "d78e4e49eaace2ec479bfdd3643a108d0ce08bb473711d241d76badf5435e701"
+    },
+    {
+      "resourceKind": 7102,
+      "status": "Passed",
+      "package": "7102/effect.json",
+      "effectSha256": "62af2d481375f8e35c578fdce12702af17eb591143b566d97048f3e403730473"
+    },
+    {
+      "resourceKind": 7103,
+      "status": "Passed",
+      "package": "7103/effect.json",
+      "effectSha256": "4f8c7facd98df2f5720fb26dd5a1294097a490e8a2a93a0b445eecf5524ec19a"
+    },
+    {
+      "resourceKind": 7104,
+      "status": "Passed",
+      "package": "7104/effect.json",
+      "effectSha256": "a19a1899776f68184d1615d67abb98113dd08d09ef0c787e9f20434e5841be7b"
+    },
+    {
+      "resourceKind": 7105,
+      "status": "Passed",
+      "package": "7105/effect.json",
+      "effectSha256": "60b9c59007cf6783590570ce4f32d6aaa60c93fb372c95fdf393b51235386184"
+    }
+  ]
+}

@@ -266,6 +266,14 @@ def source41_material_profile(profile_path,assets,prefab,source_id,scope_ids,mat
  if row['sourcePrefabSha256']!=hashlib.sha256((assets/prefab).read_bytes()).hexdigest() or row['shaderGuid']!=shader or row['shaderSha256']!=shaderhash or row['materialSource']!=mat.relative_to(assets).as_posix() or row['materialSha256']!=materialhash or row['normalizedMaterialSha256']!=hashlib.sha256(mt.replace(shader,row['oldShaderGuid']).encode()).hexdigest():raise ValueError('source41 material/shader hash differs')
  if source_id in (19,21,30):
   if scope_ids is not None or factory_pose is None:raise ValueError('source41 Fume material requires proven direct Y90 factory')
+ elif source_id in (7011,7012,7013,7014):
+  # Exact source4.1 WallNut damage-stage PS closures; preserve all other owners.
+  bite_scopes={7011: ('Resources/Plants/WallNut/CornNut/CornNutprefab.prefab', 'a491bbc436cd80897f841858d68bb328b80d4722bd71a185274737fc943b5c6b', 198313026266067498), 7012: ('Resources/Plants/WallNut/CornNut/CornNutprefab.prefab', 'a491bbc436cd80897f841858d68bb328b80d4722bd71a185274737fc943b5c6b', 198946936116752871), 7013: ('Resources/Plants/WallNut/MoneyNut/SilverNutprefab.prefab', '15dcf4cf0abe4b80887df4922761074ad70cb3b7483b066a22255265b65b950a', 198336590748365959), 7014: ('Resources/Plants/WallNut/MoneyNut/SilverNutprefab.prefab', '15dcf4cf0abe4b80887df4922761074ad70cb3b7483b066a22255265b65b950a', 198313026266067498)}
+  expected_prefab,expected_sha,expected_ps=bite_scopes[source_id]
+  if prefab!=expected_prefab or row['sourcePrefabSha256']!=expected_sha or scope_ids!=[expected_ps]:raise ValueError('source41 Bite2 embedded owner binding differs')
+ elif 7100<=source_id<=7105:
+  snow={7100: ('Resources/zombies/_prefab/SnowConeZombie.prefab', [198393105877652414]), 7101: ('Resources/zombies/_prefab/SnowConeZombie.prefab', [198574190619683098]), 7102: ('Resources/zombies/_prefab/SnowNormalZombie.prefab', [198689364072382846]), 7103: ('Resources/zombies/_prefab/SnowNormalZombie.prefab', [198094320201520353]), 7104: ('Resources/zombies/_prefab/SnowBucketZombie.prefab', [198499726237547504]), 7105: ('Resources/zombies/_prefab/SnowBucketZombie.prefab', [198121005239445321])}
+  if (prefab,scope_ids)!=snow[source_id]:raise ValueError('source41 Snow exact prefab/PS owner differs')
  elif not 7000<=source_id<=7010 or scope_ids is None:raise ValueError('source41 embedded material outside reserved cohort')
  saved=block(mt,'m_SavedProperties');floats=block(saved,'m_Floats');texture=block(block(saved,'m_TexEnvs'),'_MainTex')
  if e.vector(texture,'m_Scale')!={'x':1.,'y':1.} or e.vector(texture,'m_Offset')!={'x':0.,'y':0.}:raise ValueError('source41 material UV is not identity')

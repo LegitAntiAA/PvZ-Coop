@@ -152,6 +152,112 @@ def reviewed_startup_leaf_closure(audit,source,metadata,by_va):
     return result
 
 
+def snow_startup_closure(audit, source, assets, read, dump, metadata, by_va):
+    """Finite source Snow startup; owned health UI and typed data capabilities."""
+    if not audit.get('source41Snow3Startup'):
+        return {}, set(), None
+    binding = audit['runtimeClassBinding']
+    names = {55: 'SnowNormalZombie', 84: 'SnowNormalZombie', 85: 'SnowBucketZombie'}
+    if binding != {'kind': binding['kind'], 'className': names.get(binding['kind'])}:
+        raise ValueError('unreviewed Snow startup root')
+    contract = json.loads(source('snowContract'))
+    hashes = {r['method']: hashlib.sha256(b['decompiled_code'].encode()).hexdigest() for r, b in by_va.values()}
+    if contract.get('schema') != 1 or contract.get('profile') != 'source41-Snow3-fixed-health-ui-and-data-only-classification' or hashes != contract['methodCodeHashes']:
+        raise ValueError('Snow exact startup body closure differs')
+    bodies = {r['method']: b for r, b in by_va.values()}
+    def code(va):
+        if va not in by_va:
+            raise ValueError('Snow capability body missing')
+        return by_va[va][1]['decompiled_code']
+    def marker(va, text, group):
+        if not any(r['Address'] + 0x180000000 == va and r.get('Name', r.get('Value')) == text for r in metadata[group]):
+            raise ValueError('Snow capability metadata identity differs')
+    marker(0x1834d12c8, 'health', 'ScriptString')
+    marker(0x183506b20, 'UnityEngine.GameObject_TypeInfo', 'ScriptMetadata')
+    marker(0x1834cd8f0, 'Method$UnityEngine.GameObject.AddComponent<TextMeshPro>()', 'ScriptMetadataMethod')
+    marker(0x1834d46e8, 'Method$UnityEngine.GameObject.GetComponent<TextMeshPro>()', 'ScriptMetadataMethod')
+    if not all(s in code(0x18070bf10) for s in ('FUN_1827d3cd0(lVar3,param_2,0)', 'FUN_1827d4060(lVar3,0)', 'FUN_1827cfdd0(param_1,0)', 'FUN_1827e7270(lVar4,uVar5,0)', 'FUN_180c32c10(lVar3,DAT_1834cd8f0)')) or not all(s in code(0x18070ca80) for s in ('FUN_18070bf10(param_1,DAT_1834d12c8,100,0)', 'FUN_180c33610(lVar1,DAT_1834d46e8)', '*(undefined8 *)(param_1 + 0x198) = uVar2')):
+        raise ValueError('Snow health child/root/receiver ownership differs')
+    layout = source('typeLayout').decode('utf-8-sig')
+    table = re.search(r'struct TMPro_TextMeshPro_VTable\s*\{(.*?)\};', layout, re.S)
+    if not table:
+        raise ValueError('Snow owned health receiver vtable missing')
+    slots = []
+    for slot, name, va in [(23, 'set_color', 0x1826713b0), (65, 'get_text', 0x182670ce0), (66, 'set_text', 0x182672620)]:
+        if not re.search(r'VirtualInvokeData _' + str(slot) + '_' + name + ';', table[1]) or not any(r['Address'] + 0x180000000 == va and r['Name'] == 'TMPro.TMP_Text$$' + name for r in metadata['ScriptMethod']) or not re.search(r'VA: 0x' + format(va, 'X') + r' Slot: ' + str(slot) + r'\n\s*[^\n]*\b' + name + r'\(', dump):
+            raise ValueError('Snow owned TMP slot/target differs')
+        slots.append({'slot': slot, 'method': name, 'address': hex(va)})
+    for name, relative in [('dataScript', 'ZombieDataAsset.cs'), ('travelScript', 'TravelMgr.cs')]:
+        if source(name) != (assets / 'Scripts/Assembly-CSharp' / relative).read_bytes():
+            raise ValueError('Snow data/holder script is not actual source')
+    data = source('dataScript').decode('utf-8-sig')
+    travel = source('travelScript').decode('utf-8-sig')
+    if not re.search(r'class ZombieDataAsset : ScriptableObject', data) or re.search(r'\b(?:GameObject|Transform|Action|Func|Awake|OnEnable)\b', data) or re.search(r'\bvoid\s+(?:Awake|OnEnable|Start)\s*\(', travel):
+        raise ValueError('Snow classification/holder has actor callbacks')
+    data_assets=json.loads(source('dataAssets'))
+    actual={p.relative_to(assets).as_posix().casefold()for p in (assets/'Resources/Data/Zombies').glob('*.asset')}
+    if len(data_assets)!=240 or actual!={r['path'].casefold()for r in data_assets}:
+        raise ValueError('Snow classification source asset set differs')
+    for row in data_assets:
+        path=assets/row['path'];raw=path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=row['sha256']or row['scriptGUID']!='3b67e3221c6d3ff7dae98f2cfeb236c5'or 'guid: '+row['scriptGUID']not in raw.decode('utf-8-sig'):
+            raise ValueError('Snow classification concrete source element differs')
+    # Global TravelMgr lazy construction is separate from the actor subtree.
+    marker(0x1834d00f0, 'Method$Unity.VisualScripting.ComponentHolderProtocol.AddComponent<TravelMgr>()', 'ScriptMetadataMethod')
+    marker(0x1834cfec8, 'Method$Unity.VisualScripting.ComponentHolderProtocol.AddComponent<SortingGroup>()', 'ScriptMetadataMethod')
+    if not all(s in code(0x180777020) for s in ('FUN_180bc6860(**(undefined8 **)(DAT_183506760 + 0xb8),DAT_1834d00f0)', '(DAT_1834febe8 + 0xb8) + 0x20')):
+        raise ValueError('Snow global data holder receiver differs')
+    for va, permitted in [(0x180776e90, {0x1803662d0, 0x180310b60, 0x180724010, 0x181687cc0, 0x180365650, 0x1827cf1c0}),
+                          (0x180724010, {0x1803662d0, 0x180310b60, 0x181687cc0, 0x181446510, 0x180365650, 0x1803ed8e0})]:
+        if any(int(c['address'], 16) not in permitted for c in by_va[va][1]['callees']):
+            raise ValueError('Snow data holder constructor gained capability')
+    refs = json.loads(source('classificationMetadata'))
+    for row in refs:
+        if row['record'] not in metadata[row['group']]:
+            raise ValueError('Snow classification typed metadata differs')
+    for va, text, group in [(0x1834d28f8, 'Method$UnityEngine.Resources.LoadAll<ZombieDataAsset>()', 'ScriptMetadataMethod'),
+                            (0x1834f4c60, 'System.Collections.Generic.IEnumerable<ZombieDataAsset>_TypeInfo', 'ScriptMetadata'),
+                            (0x1834fa360, 'System.Collections.Generic.IEnumerator<ZombieDataAsset>_TypeInfo', 'ScriptMetadata'),
+                            (0x1834f3be0, 'System.Collections.Generic.IEnumerable<string>_TypeInfo', 'ScriptMetadata'),
+                            (0x1834f9160, 'System.Collections.Generic.IEnumerator<string>_TypeInfo', 'ScriptMetadata'),
+                            (0x183513568, 'Method$System.Linq.Enumerable.OrderBy<ZombieDataAsset, int>()', 'ScriptMetadataMethod'),
+                            (0x1835286e0, 'Method$System.Linq.Enumerable.Where<ZombieDataAsset>()', 'ScriptMetadataMethod')]:
+        marker(va, text, group)
+    for pointer, target in [(0x1835046c8, 0x1807277f0), (0x183504788, 0x180727810), (0x183504848, 0x1807277f0)]:
+        if not any(r['Address'] + 0x180000000 == pointer and r['MethodAddress'] + 0x180000000 == target for r in metadata['ScriptMetadataMethod']):
+            raise ValueError('Snow classification predicate target differs')
+        if target not in by_va:
+            raise ValueError('Snow classification predicate body missing')
+    for va in (0x1807277f0, 0x180727810, 0x1807278c0, 0x180712920):
+        if re.search(r'Instantiate|SetParent|AddComponent|code \*', code(va)):
+            raise ValueError('Snow predicate gained hierarchy capability')
+    leaves = {}
+    # Finite VA identities reviewed with this exact source body set. The
+    # caller/alias join below still rejects any additional or rebound call.
+    allowed = {0x1803656d0,0x1803662d0,0x1803664f0,0x180366520,0x180366530,0x180bc7aa0,0x1819b1a00,0x181b9e4a0,0x182796700,0x1827cfdd0,0x1827d4c50,0x1827d4d80,0x1827d8100,0x1827e51c0,0x18031b4a0,0x180365650,0x180310b60,0x1803662f0,0x180002f10,0x1803ed8e0,0x180c33ed0,0x18154ea60,0x1817c03d0,0x1819b7100,0x1827b5460,0x1827d8090,0x180df51f0,0x180df57b0,0x180df5ca0,0x181687cc0,0x181838fd0,0x1827cfd90,0x1827e5260,0x1827e6570,0x18147d7e0,0x1827aadf0,0x1827b51d0,0x1827b5340,0x180954bd0,0x181446510,0x1827cf1c0,0x1827d82a0,0x1827e0400,0x180bc8140,0x180be3640,0x180bea720,0x181481a70,0x1816ecf80,0x1817296a0,0x182796640,0x180365690,0x181455010,0x181547790,0x1817188f0,0x1819aeaa0,0x181b85ab0,0x181b99fb0,0x181b9c560,0x18031b3c0,0x180c33610,0x1827d3ab0,0x1819b09d0,0x1827d3440,0x1819aec40,0x1827cf580,0x1827e6be0,0x18282ae70,0x181474000,0x1819b1720,0x1819b1cb0,0x1827d3f00,0x18031bcc0,0x180365670,0x180365f00,0x18147d680,0x181492820,0x18182bb50,0x181729ba0,0x18172a670,0x180bc6860,0x180c32c10,0x182630b80,0x1826711c0,0x1826719c0,0x182671af0,0x1827b6930,0x1827d3cd0,0x1827d4060,0x1827dd010,0x1827e7270,0x1827e7380,0x182803af0,0x182803b40,0x182803bd0,0x1816f2260,0x181715e20,0x1817cc9c0,0x1814817e0,0x180002fe0,0x1800034e0,0x1802f6340,0x18072e1f0,0x18072e260,0x180bee9b0,0x180bfc720,0x180c689b0,0x180cc7e30,0x180ce7990,0x181473fd0,0x1814740c0,0x1816ed890,0x181713e70,0x1819ae170,0x181b5ded0,0x181b99dd0}
+    for leaf in contract['leaves']:
+        va = int(leaf['address'], 16)
+        aliases = [r['Name'] for r in metadata['ScriptMethod'] if r['Address'] + 0x180000000 == va]
+        if va not in allowed or aliases != leaf['sharedMethodAliases']:
+            raise ValueError('Snow unreviewed leaf capability')
+        for caller in leaf['callers']:
+            if caller not in bodies or not any(int(c['address'], 16) == va and c['name'] == leaf['rawName'] for c in bodies[caller]['callees']):
+                raise ValueError('Snow leaf caller differs')
+            if va in (0x1800034e0, 0x1802f6340) and caller != 'TypeConfiguration$$EnsureZombiesLoaded':
+                raise ValueError('Snow data interface escaped typed classification')
+            if va == 0x180bc6860 and caller not in ('Zombie$$GetHealth', 'TravelMgr$$get_Instance'):
+                raise ValueError('Snow component holder escaped owned receiver')
+            if va in (0x180c32c10, 0x1827d3cd0, 0x1827e7270) and caller != 'Zombie$$GetHealth':
+                raise ValueError('Snow health factory escaped owned subtree')
+            leaves[(caller, va)] = leaf
+    return leaves, {'Zombie$$GetHealth', 'Zombie$$UpdateHealthText', 'TypeConfiguration$$EnsureZombiesLoaded'}, {
+        'profile': contract['profile'], 'healthSubtree': 'health directly under actor root; only typed TMP/SortingGroup/RectTransform receivers',
+        'healthSlots': slots, 'classification': 'source ZombieDataAsset/string enumerations and enum dictionaries; exact typed selectors only',
+        'scope': 'covered constructors/Awake/Start and owned health initialization may create health UI and global TravelMgr data holder; cannot create Zombie_body/FlagHand or LoseCone; no arbitrary data/delegate/foreign actor dispatch admitted',
+        'limits': 'not a port of source health UI; native UI is reused; external game-event/Travel lifecycle callbacks beyond this covered startup are not admitted'}
+
+
+
 def hierarchy_audit_v2(path, assets, prefab, read, audit):
     """Fail closed on a source-identified, transitively closed startup graph.
 
@@ -175,10 +281,17 @@ def hierarchy_audit_v2(path, assets, prefab, read, audit):
         raise ValueError('source hierarchy audit prefab differs')
     scripts = audit['scriptChain']
     binding = audit['runtimeClassBinding']
+    def runtime_binding(row):
+        loader=row.get('assets',{}).get('loader',{})
+        if audit.get('source41Snow3Startup'):
+            candidates=loader.get('exportedCandidates',[])
+            if row['id'] not in (55,84,85) or len(candidates)!=1:return {}
+            return {'prefab':candidates[0]['path'],'sha256':candidates[0]['sha256']}
+        return loader.get('runtime',{})
     matches = [r for r in json.loads(source('catalog')) if r['id'] == binding['kind'] and
                r.get('assets', {}).get('rootClass', {}).get('className') == binding['className'] and
-               r.get('assets', {}).get('loader', {}).get('runtime', {}).get('prefab') == audit['sourcePrefab'] and
-               r['assets']['loader']['runtime']['sha256'] == audit['sourcePrefabSha256']]
+               runtime_binding(r).get('prefab') == audit['sourcePrefab'] and
+               runtime_binding(r).get('sha256') == audit['sourcePrefabSha256']]
     if len(matches) != 1 or not scripts or Path(scripts[0]['path']).stem != binding['className']:
         raise ValueError('source hierarchy leaf differs from runtime prefab binding')
     root = matches[0]['assets']['rootClass']
@@ -262,6 +375,8 @@ def hierarchy_audit_v2(path, assets, prefab, read, audit):
     if not leaf_table: raise ValueError('source leaf vtable absent')
     scoped_leaves, scoped_indirect, public_ui = pea0_external_ui_closure(audit, source, assets, read, dump, metadata, by_va)
     scoped_leaves.update(reviewed_startup_leaf_closure(audit,source,metadata,by_va))
+    snow_leaves,snow_indirect,snow_public=snow_startup_closure(audit,source,assets,read,dump,metadata,by_va)
+    scoped_leaves.update(snow_leaves);scoped_indirect.update(snow_indirect)
     virtual_pattern = re.compile(r'\(\*\*\(code \*\*\)\(\*param_1 \+ (0x[0-9a-f]+|[0-9]+)\)\)\(param_1,\*\(undefined8 \*\)\(\*param_1 \+ (0x[0-9a-f]+|[0-9]+)\)\);')
     resolved_sites = []
     unclosed = []
@@ -299,6 +414,7 @@ def hierarchy_audit_v2(path, assets, prefab, read, audit):
               'methods': [{'method': r['method'], 'address': r['address'], 'codeSha256': r['codeSha256']} for r in methods],
               'selfVirtualSites': resolved_sites}
     if public_ui is not None: public['ordinaryPea0Ui'] = public_ui
+    if snow_public is not None: public['source41SnowStartup'] = snow_public
     return {'manifestSha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'audit': public}
 
 

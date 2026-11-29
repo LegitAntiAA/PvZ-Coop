@@ -21,7 +21,7 @@ using Json = nlohmann::json;
 namespace fs = std::filesystem;
 FusionAlmanac41TestResult result;
 constexpr int ids[] = {0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,
-    1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182,1319,1322,1412};
+    1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182,1319,1322,1412,1263,1284};
 void Check(bool ok,const char* expression,int line)
 {
     ++result.mChecks;
@@ -83,7 +83,8 @@ struct Fixture
             {
                 const auto name=file.path().filename().string();
                 if(file.is_regular_file()&&(name=="almanac.json"||name=="almanac.source41.en.json"||
-                    name=="almanac.source41.ru.json"||(name.rfind("almanac.ru.",0)==0&&file.path().extension()==".json")))
+                    name=="almanac.source41.ru.json"||name=="almanac.source41.zombies.en.json"||name=="almanac.source41.zombies.ru.json"||
+                    (name.rfind("almanac.ru.",0)==0&&file.path().extension()==".json")))
                     fs::copy_file(file.path(),root/file.path().filename());
             }
         }
@@ -116,7 +117,8 @@ Json CompleteLegacyEnglish(const fs::path& catalog)
         if(!legacy)throw std::runtime_error("missing reference231 almanac entry");
         book["groups"]["plants"].push_back(Row(*legacy));
     }
-    for(size_t i=0;i<FusionZombieAlmanacCount();++i)book["groups"]["zombies"].push_back(Row(*FusionZombieAlmanacAt(i)));
+    for(size_t i=0;i<FusionReferenceZombieAlmanacCount231();++i)
+        book["groups"]["zombies"].push_back(Row(*FusionFindReferenceZombieAlmanac231(FusionZombieAlmanacAt(i)->id)));
     return book;
 }
 template<typename Function>void Test(const char* name,Function function)
@@ -136,7 +138,29 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
         const auto catalog=CatalogDirectory(catalogDirectory);
         const auto ruOverlay=Read(catalog/"almanac.source41.ru.json");
         const auto enOverlay=Read(catalog/"almanac.source41.en.json");
+        const auto ruZombies=Read(catalog/"almanac.source41.zombies.ru.json");
+        const auto enZombies=Read(catalog/"almanac.source41.zombies.en.json");
         CHECK(ruOverlay.at("entries").size()==std::size(ids));CHECK(enOverlay.at("entries").size()==std::size(ids));
+        Test("NativeRichTextStylesAndFieldIsolation",[&]
+        {
+            CHECK(FusionAlmanacRichText("<color=#3D1400>A<color=red>B</color>C</color>")==
+                "{KEYWORD}A{STAT}B{KEYWORD}C{NORMAL}{NORMAL}");
+            CHECK(FusionAlmanacRichText("<align=left><color=black>HP:</color><color=#4B0082>270</color></align>")==
+                "{KEYWORD}HP:{NORMAL}{STAT}270{NORMAL}{NORMAL}");
+            CHECK(FusionAlmanacRichText("<color=#8B0000>one\\n<color=#0077b6>two\\r")==
+                "{STAT}one\n{STAT}two{NORMAL}");
+            CHECK(FusionAlmanacRichText("next field")=="next field{NORMAL}");
+            CHECK(FusionAlmanacRichText("x < 3 and <unknown> remains")=="x < 3 and <unknown> remains{NORMAL}");
+            for(const auto* overlay:{&ruOverlay,&enOverlay,&ruZombies,&enZombies})
+                for(const auto& row:overlay->at("entries"))
+                    for(const char* key:{"info","introduce","cost"})
+                    {
+                        const auto rendered=FusionAlmanacRichText(row.at(key).get<std::string>());
+                        CHECK(rendered.find("<color=")==std::string::npos);
+                        CHECK(rendered.find("</color>")==std::string::npos);
+                        CHECK(rendered.find("<align=")==std::string::npos);
+                    }
+        });
         Test("ActualBundledRussianCohort",[&]
         {
             Fixture f(catalog);FusionAlmanacTextProvider provider;std::string error;
@@ -144,6 +168,8 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             for(const auto& row:ruOverlay.at("entries"))CHECK(Matches(provider.FindRussian(FusionPortraitGroup::Plants,row.at("id").get<uint16_t>()),row));
             CHECK(provider.FindRussian(FusionPortraitGroup::Plants,1)!=nullptr);
             CHECK(provider.FindRussian(FusionPortraitGroup::Zombies,0)!=nullptr);
+            CHECK(ruZombies.at("entries").size()==3);
+            for(const auto& row:ruZombies.at("entries"))CHECK(Matches(provider.FindRussian(FusionPortraitGroup::Zombies,row.at("id").get<uint16_t>()),row));
         });
         Test("CompleteLegacyEnglishThenExactCurrentCohort",[&]
         {
@@ -160,6 +186,12 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             bool english=false;const auto* untouched=provider.Find(FusionPortraitGroup::Plants,1,&english);
             CHECK(english&&untouched&&untouched->nameUtf8=="Legacy name 1");
             const auto* zombie=provider.Find(FusionPortraitGroup::Zombies,0,&english);CHECK(english&&zombie&&zombie->infoUtf8=="Legacy info 0");
+            CHECK(enZombies.at("entries").size()==3);
+            for(const auto& row:enZombies.at("entries"))
+            {
+                const auto* text=provider.Find(FusionPortraitGroup::Zombies,row.at("id").get<uint16_t>(),&english);
+                CHECK(english);CHECK(Matches(text,row));
+            }
         });
         Test("OverlayForeignDuplicateAndMissingReject",[&]
         {
@@ -186,6 +218,20 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
                 Write(f.Overlay("ru"),bad);FusionAlmanacTextProvider provider;std::string error;
                 CHECK(!provider.Load(f.root.string(),error));const char* expected=variant==0?"source mismatch":variant==1?"schema":"invalid source4.1 almanac ID";
                 CHECK(error.find(expected)!=std::string::npos);
+            }
+        });
+        Test("ZombieOverlaySourceAndCoverageReject",[&]
+        {
+            Fixture f(catalog);
+            for(int variant=0;variant<3;++variant)
+            {
+                auto bad=ruZombies;
+                if(variant==0)bad["entries"][0]["id"]=0;
+                if(variant==1)bad["entries"][0]["sourceFieldsSha256"]=std::string(64,'0');
+                if(variant==2)bad["entries"].erase(bad["entries"].begin());
+                Write(f.root/"almanac.source41.zombies.ru.json",bad);
+                FusionAlmanacTextProvider provider;std::string error;
+                CHECK(!provider.Load(f.root.string(),error));CHECK(!error.empty());
             }
         });
         Test("OverlayNameInfoAndOptionalCoverageReject",[&]

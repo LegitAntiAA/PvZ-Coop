@@ -19,7 +19,7 @@ bool NativeZombie313StatusTarget(const Zombie*,FusionExtendedEffect313,bool& eli
 bool NativeZombie313MindControlAllowed(uint16_t kind,int sourceStatus,int sourceControlLevel);
 // Exact virtual SetCold/SetFreeze operation over the existing native counters.
 // True consumes A/B/C, including a source override's deliberate no-op.
-bool NativeZombie313ApplyCold(Zombie*,bool freeze,int sourceTicks);
+bool NativeZombie313ApplyCold(Zombie*,bool freeze,int sourceTicks,int sourceControlLevel=0);
 inline bool FusionSourceMachineRowMoving323(uint16_t kind,const GarlicActionState& state)
 {return (kind==40||kind==210||kind==219)&&state.phase==GarlicActionPhase::Moving;}
 bool NativeZombie313Caltrop(Zombie*);

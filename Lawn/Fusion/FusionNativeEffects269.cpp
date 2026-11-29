@@ -247,7 +247,7 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
     if(!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096)return nullptr;
     const bool field=(kind==6000||kind==6001)&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
     if((kind==6000||kind==6001)&&!field)return nullptr; // Only the exact field manifest can admit this family.
-    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7010)||field)
+    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||field)
     {
         // Binding preflight loaded this exact hashed resource already. AUX
         // resource paths belong to their manifest, not the plant-only folder.
@@ -367,7 +367,8 @@ bool NativeSourceEffects269::EnsureEmbeddedProjectile(Board* board,uint16_t kind
 bool NativeSourceEffects269::EnsureEmbeddedZombie(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
-    return mImpl->embedded->EnsureZombie(board,kind,model,(ResourceRoot()/"zombies270"/"manifest.json").string(),error);
+    const bool snow=kind==55||kind==84||kind==85;
+    return mImpl->embedded->EnsureZombie(board,kind,model,(ResourceRoot()/(snow?"source41Snow":"zombies270")/"manifest.json").string(),error);
 }
 bool NativeSourceEffects269::EnsureField277(Board* board,uint16_t scene,const std::string& model,std::vector<int64_t>& proof,std::string& error)
 {

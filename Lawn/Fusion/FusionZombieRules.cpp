@@ -12,10 +12,12 @@
 
 namespace LawnFusion
 {
+bool FusionUsesSource41Zombie(int id); // Root catalog contract, false until complete admission.
 namespace
 {
 constexpr FusionZombieProfile profiles[] = {
     {0,270,0,0,50},{2,270,370,0,50},{4,270,1100,0,50},
+    {55,270,370,0,50},{84,270,0,0,50},{85,270,1100,0,50},
     {44,60000,0,0,50,false,false,true},{46,60000,0,0,50,false,false,true},
     {8,270,0,1100,50,true},{11,270,0,0,50,true,true},{12,270,370,0,50,true,true},
     {13,270,1100,0,50,true,true},{41,200,0,0,50,true,false,true},{42,300,0,0,50,true,false,true},
@@ -32,6 +34,43 @@ bool ProjectSourceHealth(float health, int& output)
 bool ClipPositionValid(FusionZombieClipPosition position,float duration)
 { return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=duration; }
 }
+bool IsFusionSnowZombie41Kind(uint16_t kind)
+{ return kind==55||kind==84||kind==85; }
+bool FusionSnowZombie41AppearanceValid(uint16_t kind,uint8_t appearance)
+{ return kind==55?appearance<=2:kind==84?appearance==0:kind==85&&appearance<=5; }
+bool TryEncodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t stage,bool outerHidden,uint8_t& appearance)
+{
+    if(stage>2||!IsFusionSnowZombie41Kind(kind)||(kind!=85&&outerHidden)||(kind==84&&stage))return false;
+    appearance=uint8_t(stage+(outerHidden?3:0));return true;
+}
+bool TryDecodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t appearance,uint8_t& stage,bool& outerHidden)
+{
+    if(!FusionSnowZombie41AppearanceValid(kind,appearance))return false;
+    stage=uint8_t(appearance%3);outerHidden=appearance>=3;return true;
+}
+bool TryStepFusionSnowZombie41Armor(uint16_t kind,int health,int maximum,int damage,
+    uint8_t appearance,FusionSnowArmorStep41& output)
+{
+    uint8_t stage=0;bool outer=false;
+    if((kind!=55&&kind!=85)||health<=0||maximum<=0||damage<0||
+        !TryDecodeFusionSnowZombie41Appearance(kind,appearance,stage,outer))return false;
+    FusionSnowArmorStep41 next;next.appearance=appearance;
+    if(damage>=health)
+    {
+        // Zombie.FirstArmorTakeDamage destroys/ref-clears and invokes Fall;
+        // the nonlethal Broken callback is not synthesized on this branch.
+        next.excess=damage-health;next.fall=true;
+    }
+    else
+    {
+        next.health=health-damage;next.broken=true;
+        const float h=float(next.health),m=float(maximum);
+        stage=h>(m+m)/3.f?0:h>m/3.f?1:2;
+        if(kind==85&&next.health<=maximum/3)outer=true;
+        if(!TryEncodeFusionSnowZombie41Appearance(kind,stage,outer,next.appearance))return false;
+    }
+    output=next;return true;
+}
 const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
 {
     for (const auto& profile:profiles) if (profile.kind==kind) return &profile;
@@ -44,6 +83,7 @@ const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
 }
 int GetNativeSourceZombieCarrier(uint16_t kind)
 {
+    if(IsFusionSnowZombie41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     switch(kind){case 44:case 46:return ZOMBIE_BOSS;case 0:case 10:case 105:case 110:case 215:case 207:case 208:case 11:case 41:case 42:return ZOMBIE_NORMAL;case 2:case 12:return ZOMBIE_TRAFFIC_CONE;
     case 4:case 13:case 111:return ZOMBIE_PAIL;case 9:case 109:return ZOMBIE_FOOTBALL;case 8:return ZOMBIE_DOOR;
     case 5:case 15:case 104:return ZOMBIE_NEWSPAPER;case 14:case 18:case 200:case 211:return ZOMBIE_ZAMBONI;

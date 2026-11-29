@@ -5,9 +5,14 @@ $ErrorActionPreference='Stop'
 $fusion=[IO.Path]::GetFullPath((Resolve-Path -LiteralPath $FusionRoot).Path).TrimEnd('\')
 $baked=[IO.Path]::GetFullPath((Resolve-Path -LiteralPath $BakedDirectory).Path).TrimEnd('\')
 $manifest=Get-Content -LiteralPath (Join-Path $baked 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
-if($manifest.schema-ne 1-or $manifest.bakeRevision-ne 1-or $manifest.portraitSize-ne 160-or !$manifest.complete-or $manifest.ready-ne 369-or $manifest.unavailable-ne 0){throw 'Native portrait export is incomplete'}
+if($manifest.schema-ne 1-or $manifest.bakeRevision-ne 1-or $manifest.portraitSize-ne 160-or !$manifest.complete-or $manifest.unavailable-ne 0){throw 'Native portrait export is incomplete'}
 $sourcePath=Join-Path $fusion 'almanac/portraits/manifest.json'
 $source=Get-Content -LiteralPath $sourcePath -Raw -Encoding UTF8|ConvertFrom-Json
+$plantCount=@($source.groups.plants.PSObject.Properties).Count
+$zombieCount=@($source.groups.zombies.PSObject.Properties).Count
+$total=$plantCount+$zombieCount
+$pageCount=[int][Math]::Ceiling($plantCount/40.0)+[int][Math]::Ceiling($zombieCount/25.0)
+if($manifest.ready-ne $total-or $manifest.counts.plants-ne $plantCount-or $manifest.counts.zombies-ne $zombieCount){throw 'Native portrait counts differ from complete primary catalog'}
 if((Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant()-ne $manifest.sourceManifestSha256){throw 'Source portrait manifest hash changed'}
 function ContainedFile([string]$Root,[string]$Relative){
     if([IO.Path]::IsPathRooted($Relative)){throw 'Absolute baked/source manifest path rejected'}
@@ -49,6 +54,16 @@ try{
         $expected=@($source.groups.$group.PSObject.Properties.Name|Sort-Object)
         $actual=@($manifest.groups.$group.PSObject.Properties.Name|Sort-Object)
         if(($expected-join ',')-ne ($actual-join ',')){throw ('Native portrait ID coverage differs '+$group)}
+        $order=if($source.catalogOrder){@($source.catalogOrder.$group)}else{@($source.groups.$group.PSObject.Properties.Name|ForEach-Object{[int]$_}|Sort-Object)}
+        if($order.Count-ne $expected.Count-or @($order|Select-Object -Unique).Count-ne $order.Count-or ((@($order|ForEach-Object{[string]$_}|Sort-Object)-join ',')-ne ($expected-join ','))){throw 'Primary portrait dense order differs from ID coverage'}
+        $capacity=if($group-eq 'plants'){40}else{25};$columns=if($group-eq 'plants'){8}else{5};$groupBit=if($group-eq 'plants'){0}else{65536}
+        for($index=0;$index-lt $order.Count;$index++){
+            $entry=$manifest.groups.$group.PSObject.Properties[[string]$order[$index]].Value
+            $page=([int][Math]::Floor($index/$capacity)) -bor $groupBit
+            $x=($index%$capacity%$columns)*160;$y=([int][Math]::Floor(($index%$capacity)/$columns))*160
+            if(!$entry-or $entry.page-ne $page-or $entry.x-ne $x-or $entry.y-ne $y-or !$images.ContainsKey($page)){throw 'Baked portrait dense cell differs from complete catalog order'}
+            if($images[$page].Width-ne $columns*160-or $images[$page].Height-ne ($capacity/$columns)*160){throw 'Baked portrait page geometry differs'}
+        }
         foreach($item in $manifest.groups.$group.PSObject.Properties){
             $entry=$item.Value
             if($entry.status-ne 'ready'-or $entry.visiblePixels-le 0-or !$images.ContainsKey([int]$entry.page)){throw ('Portrait not ready '+$group+'/'+$item.Name)}
@@ -61,6 +76,6 @@ try{
             $checked++
         }
     }
-    if($checked-ne 369-or $images.Count-ne 12){throw 'Expected281plant+88zombie portraits across12nativepages'}
-    Write-Output ('Native portrait asset audit Passed: '+$checked+' nonempty crops;12PNG hashes;sourceInputs='+@($manifest.sourceInputs.PSObject.Properties).Count)
+    if($checked-ne $total-or $images.Count-ne $pageCount){throw 'Expected complete catalog portraits across exact native pages'}
+    Write-Output ('Native portrait asset audit Passed: '+$checked+' nonempty crops;'+$pageCount+' PNG hashes;sourceInputs='+@($manifest.sourceInputs.PSObject.Properties).Count)
 }finally{foreach($image in $images.Values){$image.Dispose()}}

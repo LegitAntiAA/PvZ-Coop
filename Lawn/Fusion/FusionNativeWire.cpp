@@ -800,7 +800,11 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for (const auto& record : frame.coldZombies)
     {
         const auto& v = record.data;
-        if (!FusionColdStateValid(v.level, v.threshold, v.chilledTicks, v.frozenTicks)) return false;
+        auto simulation=FusionColdSimulation::Reference231;
+        if(v.threshold>400)for(const auto& source:frame.sourceZombies)
+            if(source.id==record.id&&FusionUsesSource41Zombie(source.data.kind))
+            {simulation=FusionColdSimulation::Source41;break;}
+        if(!FusionColdStateValid(v.level,v.threshold,v.chilledTicks,v.frozenTicks,simulation))return false;
     }
     for (const auto& record : frame.butterZombies)
         if (!FusionButterStateValid(record.data.ticks,record.data.visible)) return false;

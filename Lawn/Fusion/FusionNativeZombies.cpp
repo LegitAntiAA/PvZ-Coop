@@ -45,6 +45,7 @@
 
 namespace LawnFusion
 {
+bool FusionUsesSource41Zombie(int id); // Root-owned admission; never inferred from profile existence.
 namespace
 {
 // Deliberate native projection, not a claim about Unity's unresolved builtin
@@ -106,7 +107,7 @@ bool WalkCurve2(const NativeSourceZombieData& data)
 float WalkDuration(uint16_t kind){return kind==9||kind==109?2.f:kFusionZombieWalkClipSeconds;}
 float AttackDuration(uint16_t kind){return FusionDayZombie273Pole(kind)?2.25f:kind==9||kind==109?2.9166667f:kFusionZombieAttackClipSeconds;}
 uint16_t MotionKind(const NativeSourceZombieData& data)
-{return data.kind==4||data.kind==111||FusionRandomZombie360Kind(data.kind)?0:FusionDayZombie273Doll(data.kind)?2:data.kind;}
+{return data.kind==4||data.kind==111||IsFusionSnowZombie41Kind(data.kind)||FusionRandomZombie360Kind(data.kind)?0:FusionDayZombie273Doll(data.kind)?2:data.kind;}
 bool EatingBlocked(Zombie* zombie)
 {
     const auto* garlic=GetNativeZombieGarlicData(zombie);
@@ -357,6 +358,20 @@ bool IsNativeSourceZombie(const Zombie* zombie)
 bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
 {
     auto* data=GetNativeSourceZombieData(zombie);if(!data)return false;
+    if(IsFusionSnowZombie41Kind(data->kind))
+    {
+        if(!FusionUsesSource41Zombie(data->kind))return false;
+        overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying())return true;
+        FusionSnowArmorStep41 next;
+        if(!TryStepFusionSnowZombie41Armor(data->kind,zombie->mHelmHealth,zombie->mHelmMaxHealth,
+            damage,data->firstArmorStage,next))return true;
+        // Inherited Cone.FirstArmorFall scans for name=="LoseCone".
+        // Approved Snow source prefabs contain no such target. The Root gate
+        // must also close startup hierarchy mutation before enabling this no-op.
+        zombie->mHelmHealth=next.health;data->firstArmorStage=next.appearance;
+        if(next.fall)zombie->mHelmType=HELMTYPE_NONE;
+        overkill=next.excess;return true;
+    }
     if(data->kind==9)
     {
         overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying())return true;
@@ -446,6 +461,10 @@ Zombie* TrySpawnNativeAdventureWaveVariant(Board* board, int nativeType, int row
 Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnRequest& request)
 {
     const auto kind=request.kind;const int row=request.row,fromWave=request.fromWave,preset=request.sourcePreset;
+    // Snow data declares waterForm=Nothing. Preserve the bounded dry/roof
+    // carrier route; source/model/PS/part capability activation is Root-owned.
+    if(IsFusionSnowZombie41Kind(kind)&&(!FusionUsesSource41Zombie(kind)||!CurrentBoard(board)||
+        row<0||row>=GetNativeFusionRowCount(board)||board->mPlantRow[row]==PLANTROW_POOL))return nullptr;
     const bool waterFamily=FusionWaterZombie313Kind(kind),heavyFamily=NativeHeavyZombie313BKind(kind);
     const bool extendedFamily=FindFusionExtendedZombie313Profile(kind)!=nullptr;
     const bool bossFamily=FusionBoss361Kind(kind);
@@ -590,7 +609,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     // Normal carriers have no native helmet by default; source armor still
     // needs the existing TakeHelmDamage path before body subtraction.
     if(kind==106)zombie->mHelmType=HELMTYPE_BUCKET;
-    if(kind==103||kind==107)zombie->mHelmType=HELMTYPE_WALLNUT;
+    if(kind==103||kind==107||(IsFusionSnowZombie41Kind(kind)&&profile->firstArmor))zombie->mHelmType=HELMTYPE_WALLNUT;
     if(FusionRandomZombie360Kind(kind))zombie->mHelmType=HELMTYPE_TRAFFIC_CONE;
     if(kind==30)zombie->mHelmType=HELMTYPE_TRAFFIC_CONE; // Covered armor damage path; all artwork/callbacks remain source.
     if(typed313&&profile->firstArmor)zombie->mHelmType=HELMTYPE_BUCKET;

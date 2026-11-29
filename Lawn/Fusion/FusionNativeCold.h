@@ -13,6 +13,7 @@ struct FusionColdDamageContext
 {
     uint16_t projectileKind = 0;
     FusionColdDamageDelivery delivery = FusionColdDamageDelivery::ProjectileProfile;
+    int sourceControlLevel=0; // Ephemeral post-damage virtual SetCold argument.
 };
 bool IsNativeIceShroom(const Plant* plant);
 bool UpdateNativeColdContact(Plant* plant);
@@ -22,13 +23,15 @@ bool ApplyNativeIceShroom(Plant* plant);
 // x/y are the caller's canonical Board-space effect position.
 bool ApplyNativeColdBoardFreeze(Board* board, float x, float y);
 bool IsNativeColdProjectile(const Projectile* projectile);
-bool PrepareNativeColdHit(Projectile* projectile, Zombie* target, int& damage, FusionColdDamageContext& context);
+bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,FusionColdDamageContext& context,
+    int sourceForce=0,int sourceControlLevel=0);
 void NativeColdDamageAfterShield(Zombie* target, const FusionColdDamageContext& context, bool shieldPassed);
 // Shared source cold-slow effect after the caller admits a susceptible hit.
-void ApplyNativeColdSlow(Zombie* target);
+FusionColdPolicy GetNativeColdPolicy(const Zombie* target);
+void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel=0);
 // Local source SetFreeze only. No global Board freeze/defender pulse or damage.
-bool ApplyNativeColdFreeze(Zombie* target, int ticks);
-bool AddNativeColdLevel(Zombie* target, int amount);
+bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel=0);
+bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce=0);
 void NativeColdFreezeExpired(Zombie* target);
 bool HandleNativeColdPiercingCollision(Projectile* projectile);
 bool ApplyNativeColdPiercingImpact(Projectile* projectile, Zombie* target);

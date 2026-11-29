@@ -18,10 +18,11 @@ REPO=Path(__file__).resolve().parents[2]
 # This list controls a native migration batch, never the full source catalog.
 FIRST_FAMILY_PLANTS=(0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,
                      1025,1026,1032,1034,1035,1037,1038,1042,1046,1052,1053,
-                     1055,1058,1182,1319,1322,1412)
+                     1055,1058,1182,1263,1284,1319,1322,1412)
 FIRST_FAMILY_BULLETS=(105,108,109,175,227)
 # New source IDs append after every frozen native catalog/dense index.
-FIRST_FAMILY_APPENDED_PLANTS=(1319,1322,1412)
+FIRST_FAMILY_APPENDED_PLANTS=(1319,1322,1412,1263,1284)
+FIRST_FAMILY_ZOMBIES=(55,84,85)
 
 def require(condition,message):
     if not condition:raise ValueError(message)
@@ -298,11 +299,31 @@ def first_family(files):
         native.append('    {'+str(ident)+', '+', '.join(cpp_string(x) for x in
             (text['name'],text['info'],text['introduce'],text['cost'],row['sourceFieldsSha256']))+'},\n')
     native.append('};\n')
+    zombies=index(json.loads(files['zombies.json']),'id','zombie')
+    native.append('static constexpr uint16_t kFusionSource41AppendedZombieIds[] = {'+','.join(map(str,FIRST_FAMILY_ZOMBIES))+'};\n')
+    native.append('static constexpr FusionEntityName kFusionSource41FirstZombies[] = {\n')
+    for ident in FIRST_FAMILY_ZOMBIES:
+        require(ident in zombies,'Missing first-family zombie '+str(ident))
+        row=zombies[ident]
+        require(row['stats']['hasStats'] and row['almanac'] is not None and row['assets'] is not None,
+                'Incomplete first-family zombie '+str(ident))
+        native.append('    {'+str(ident)+', '+cpp_string(row['enumName'])+', '+cpp_string(row['almanac']['name'])+'},\n')
+    native.append('};\nstatic constexpr FusionZombieStats kFusionSource41FirstZombieStats[] = {\n')
+    for ident in FIRST_FAMILY_ZOMBIES:
+        v=zombies[ident]['stats']['values']
+        native.append('    {'+', '.join(map(str,(ident,v['theAttackDamage'],v['theMaxHealth'],v['theFirstArmorMaxHealth'],v['theSecondArmorMaxHealth'])))+'},\n')
+    native.append('};\nstatic constexpr FusionAlmanacEntry kFusionSource41FirstZombieAlmanac[] = {\n')
+    for ident in FIRST_FAMILY_ZOMBIES:
+        row=zombies[ident];text=row['almanac']
+        require(row['sourceFieldsSha256'] is not None,'Missing first-family zombie almanac hash')
+        native.append('    {'+str(ident)+', '+', '.join(cpp_string(x) for x in
+            (text['name'],text['info'],text['introduce'],text.get('cost',''),row['sourceFieldsSha256']))+'},\n')
+    native.append('};\n')
     content=''.join(native).encode('ascii')
     return {'FusionSource41CohortData.inc':content,
             'first-family.json':encoded({'sourceVersion':'4.1','plants':FIRST_FAMILY_PLANTS,
-                'bullets':FIRST_FAMILY_BULLETS,'cppSha256':hashlib.sha256(content).hexdigest(),
-                'sourceOutputSha256':{k:hashlib.sha256(files[k]).hexdigest() for k in ('plants.json','enums.json')},
+                'bullets':FIRST_FAMILY_BULLETS,'zombies':FIRST_FAMILY_ZOMBIES,'cppSha256':hashlib.sha256(content).hexdigest(),
+                'sourceOutputSha256':{k:hashlib.sha256(files[k]).hexdigest() for k in ('plants.json','zombies.json','enums.json')},
                 'limitations':['Native behavior, assets and network validation are separate acceptance requirements.']})}
 
 

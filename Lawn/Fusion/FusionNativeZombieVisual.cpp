@@ -50,6 +50,7 @@
 
 namespace LawnFusion
 {
+bool FusionUsesSource41Zombie(int id); // Source4.1 complete-family admission.
 namespace
 {
 using Json = nlohmann::json;
@@ -199,8 +200,13 @@ const char* CohortPackage316(uint16_t kind)
     }
 }
 
+bool SnowKind41(uint16_t kind){return kind==55||kind==84||kind==85;}
+const char* SnowPrefab41(uint16_t kind)
+{return kind==55?"Resources/zombies/_prefab/SnowConeZombie.prefab":kind==84?"Resources/zombies/_prefab/SnowNormalZombie.prefab":kind==85?"Resources/zombies/_prefab/SnowBucketZombie.prefab":nullptr;}
+
 const char* PackageName(uint16_t kind)
 {
+    if(SnowKind41(kind))return !FusionUsesSource41Zombie(kind)?nullptr:kind==55?"zombie-source41-55":kind==84?"zombie-source41-84":"zombie-source41-85";
     if(const auto* name=CohortPackage316(kind))return name;
     if(kind==105)return "zombie360-105";
     if(kind==110)return "zombie360-110";
@@ -311,6 +317,19 @@ struct ZombieModel
 // Private QA executes only for explicit capture/check flags.
 #include "FusionPerf377Geometry.inc"
 
+void ValidateSnowPackage41(uint16_t kind,const std::filesystem::path& path,const Json& package)
+{
+    if(!SnowKind41(kind))return;
+    const char* expected=kind==55?"900d0b954ca8380e4d8907d7a33da90af604d2f1555755ac625cf335c7621c09":kind==84?"08d830774423ae7c9d4c9e399d5f1a2eb77e7705b2d6d0053b351a787785742a":"3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3";
+    std::ifstream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+    const auto& audit=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
+    if(!FusionUsesSource41Zombie(kind)||!file||PoseGolden377::Sha256(bytes)!=expected||package.at("sourcePrefab")!=SnowPrefab41(kind)||
+        audit.at("schema")!=2||audit.at("sourceKind")!=kind||audit.at("sourcePrefab")!=package.at("sourcePrefab")||
+        audit.at("source41SnowStartup").at("profile")!="source41-Snow3-fixed-health-ui-and-data-only-classification"||
+        package.at("sourceUnboundBindings").size()!=1||package.at("sourceUnboundBindings").at(0).at("path")!="Zombie_body/FlagHand")
+        throw std::runtime_error("source41 Snow complete model/startup identity differs");
+}
+
 struct ZombiePreviewModel
 {
     FusionAnimation animation;
@@ -376,6 +395,8 @@ void Fields351(uint16_t kind,ZombieModel& model)
 {
     switch(kind)
     {
+    case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
+    case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
         model.fields351["ballPosition"]={"Zombie_boss_jaw"};
         model.fields351["spawnPosition"]={"Zombie_boss_outerarm_finger1_2"};
@@ -629,9 +650,11 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     if (package.at("schema").get<int>() != 1 || !package.at("ignoredBindings").empty() ||
         !package.at("omittedInactiveNodes").empty())
         throw std::runtime_error("incomplete source Zombie hierarchy/animation bindings");
+    ValidateSnowPackage41(kind,path,package);
+    const bool snow=SnowKind41(kind);
     if(CohortPrefab316(kind))return LoadCohort316(board,kind,path,package);
     const bool day=DayPrefab273(kind)!=nullptr,jackbox=FusionJackbox300Kind(kind);
-    const char* expectedPrefab=kind==200?"Resources/zombies/_prefab/SuperSubmarineZombie.prefab":kind==211?"Resources/zombies/_prefab/LandSubmarineZombie.prefab":day?DayPrefab273(kind):jackbox?JackboxPrefab300(kind):BatchPrefab282(kind);
+    const char* expectedPrefab=snow?SnowPrefab41(kind):kind==200?"Resources/zombies/_prefab/SuperSubmarineZombie.prefab":kind==211?"Resources/zombies/_prefab/LandSubmarineZombie.prefab":day?DayPrefab273(kind):jackbox?JackboxPrefab300(kind):BatchPrefab282(kind);
     if(expectedPrefab&&package.at("sourcePrefab").get<std::string>()!=expectedPrefab)
         throw std::runtime_error("source Zombie prefab identity differs");
     if(kind==111||kind==109)
@@ -707,6 +730,29 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
         if(kind==8&&(nodePath=="Zombie_outerarm_screendoor"||nodePath=="Zombie_innerarm_screendoor_hand"||nodePath=="Zombie_innerarm_screendoor"))model->shieldHandPaths.push_back(nodePath);
         if(day&&nodePath==(FusionDayZombie273Doll(kind)?"Zombie_head/Cone":"Zombie_head"))model->dayArmorPath=nodePath;
     }
+    if(snow)
+    {
+        for(const auto& node:package.at("nodes"))
+        {
+            const auto name=node.at("path").get<std::string>();
+            if(!model->nodePaths316.insert(name).second)throw std::runtime_error("ambiguous source41 Snow node");
+            const int parent=node.at("parent").get<int>();
+            if(parent>=0)model->children316[package.at("nodes").at(parent).at("path").get<std::string>()].push_back(name);
+        }
+        // CompareTag recursion stops at a matched parent, including the
+        // upper arm whose damaged child carries the same tag.
+        const auto roots=[](std::vector<std::string>& paths)
+        {const auto all=paths;paths.erase(std::remove_if(paths.begin(),paths.end(),[&](const std::string& child)
+            {return std::any_of(all.begin(),all.end(),[&](const std::string& p){return child!=p&&child.starts_with(p+"/");});}),paths.end());};
+        roots(model->headPaths);roots(model->handPaths);roots(model->upperArmPaths);Fields351(kind,*model);
+        if(model->headPaths!=std::vector<std::string>{"Zombie_hair","Zombie_jaw","Zombie_head"}||
+            model->handPaths!=std::vector<std::string>{"Zombie_outerarm_lower","Zombie_outerarm_hand"}||
+            model->upperArmPaths!=std::vector<std::string>{"Zombie_outerarm_upper"}||
+            model->children316.at("Zombie_outerarm_upper").front()!="Zombie_outerarm_upper/Zombie_outerarm_upper_1")
+            throw std::runtime_error("source41 Snow recursive part ownership differs");
+        if(kind!=84&&model->children316.at("Zombie_head/Ice")!=std::vector<std::string>{"Zombie_head/Ice/Ice2","Zombie_head/Ice/Ice3"})
+            throw std::runtime_error("source41 Snow armor child order differs");
+    }
     const bool money=kind==41||kind==42,vehicle=FusionSubmarine343Kind(kind)||kind==18,helmet=kind==2||kind==4||kind==9||kind==12||kind==13||FusionRandomZombie360Kind(kind);
     if (shadowPath.empty() || !foundShadow || (!money&&!vehicle&&(model->headPaths.empty() ||
         (!jackbox&&model->handPaths.empty()) || (kind!=109&&kind!=9&&model->upperArmPaths.empty()))) || (helmet && model->conePath.empty())||
@@ -733,7 +779,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     // The real native shadow remains in Board's separate shadow render pass.
     model->options.hiddenNodePaths.push_back(shadowPath);
     // Football.ChangeArmSpirte is a no-op and has no ZombieArmUpper tag.
-    if(!money&&kind!=9&&kind!=200&&kind!=211&&kind!=207)model->damagedArm = ExtraSprite(package,jackbox?
+    if(!snow&&!money&&kind!=9&&kind!=200&&kind!=211&&kind!=207)model->damagedArm = ExtraSprite(package,jackbox?
         "Resources/zombies/jackbox/Zombie_jackbox_outerarm_lower2.asset":FusionDayZombie273Pole(kind)?
         "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset":
         kind==5?"Resources/zombies/paperzombie/paper_bone.asset":
@@ -799,7 +845,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     std::string error;
     std::vector<int64_t> particleComponents;
     stages377.Mark("source-validation");
-    if(FindSpecialZombie269Profile(kind)||day||BatchPrefab282(kind)||jackbox)
+    if(snow||FindSpecialZombie269Profile(kind)||day||BatchPrefab282(kind)||jackbox)
     {
         for(const auto& component:package.at("nonRenderingComponents"))
             if(component.at("typeId")==198||component.at("typeId")==199)particleComponents.push_back(component.at("fileId").get<int64_t>());
@@ -816,7 +862,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     if(kind==104)required.push_back("shoot");
     if(kind==11||kind==12||kind==13)required.insert(required.end(),{"swim","attackinwater","drowning"});
     if(kind==8)required.insert(required.end(),{"walk_","walk1_","attack_"});
-    if(kind==0||kind==2||kind==4)required.push_back("attack2");
+    if(kind==0||kind==2||kind==4||snow)required.push_back("attack2");
     if(day)
     {
         required=FusionDayZombie273Pole(kind)?std::vector<const char*>{"idle","walk","jump","walk2","attack","die"}:
@@ -1109,7 +1155,7 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
         const auto* controller=JackboxState300(zombie);
         return controller&&GetNativeJackbox300Presentation(zombie,*controller,state,phase);
     }
-    if(!IsNativeDayZombie273(zombie)&&!SpecialZombie269PaperKind(data->kind)&&data->kind!=9)return false;
+    if(!IsNativeDayZombie273(zombie)&&!SpecialZombie269PaperKind(data->kind)&&data->kind!=9&&!SnowKind41(data->kind))return false;
     auto* body=zombie->mApp->ReanimationTryToGet(zombie->mBodyReanimID);
     if(!body||!body->mDefinition||body->mFrameStart<0||body->mFrameCount<=0||
         !std::isfinite(body->mAnimTime)||body->mAnimTime<0||body->mAnimTime>1)return false;
@@ -1124,6 +1170,8 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
             data->kind,zombie->mNetId,data->instanceToken,source,track,first,count,body->mAnimTime,zombie->mBodyHealth);
         state=source;phase=body->mAnimTime;return true;
     };
+    if(SnowKind41(data->kind))return match("anim_walk","walk")||match("anim_walk2","walk2")||
+        match("anim_eat","attack")||match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
     if(FusionDayZombie273Pole(data->kind))
         return match("anim_run","walk")||match("anim_jump","jump")||match("anim_walk","walk2")||
             match("anim_eat","attack")||match("anim_death","die")||match("anim_idle","idle");
@@ -1139,9 +1187,12 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
         match("anim_death","die")||match("anim_idle","idle");
 }
 
+bool SnowPose41(const Zombie*,const ZombieModel&,FusionAnimationDrawOptions&);
+
 bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDrawOptions& options)
 {
     const auto* data=GetNativeSourceZombieData(zombie);
+    if(data&&SnowKind41(data->kind))return SnowPose41(zombie,model,options);
     if(data&&FusionRandomZombie360Kind(data->kind))
     {
         if(data->firstArmorStage>2)return false;
@@ -1553,6 +1604,31 @@ bool FieldChildren351(const ZombieModel& m,FusionAnimationDrawOptions& o,const c
     }
     return true;
 }
+bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDrawOptions& options)
+{
+    const auto* data=GetNativeSourceZombieData(zombie);if(!data||!SnowKind41(data->kind)||!FusionUsesSource41Zombie(data->kind))return false;
+    uint8_t stage=0;bool outerHidden=false;
+    if(!TryDecodeFusionSnowZombie41Appearance(data->kind,data->firstArmorStage,stage,outerHidden))return false;
+    if(data->kind==84&&(zombie->mHelmType!=HELMTYPE_NONE||zombie->mHelmHealth>0))return false;
+    options.nodeActivityOverrides.push_back({"LoseHead",!zombie->mHasHead});options.nodeActivityOverrides.push_back({"LoseArm",!zombie->mHasArm});
+    if(!zombie->mHasHead)options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
+    if(!zombie->mHasArm)
+    {
+        options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
+        for(const auto& parent:model.upperArmPaths)
+        {const auto child=model.children316.find(parent);if(child==model.children316.end()||child->second.empty())return false;
+         options.spriteEnabledOverrides.push_back({parent,false});options.nodeActivityOverrides.push_back({child->second.front(),true});}
+    }
+    if(data->kind!=84)
+    {
+        if(zombie->mHelmType!=HELMTYPE_NONE&&zombie->mHelmType!=HELMTYPE_WALLNUT)return false;
+        if(zombie->mHelmHealth<=0||zombie->mHelmType==HELMTYPE_NONE)options.hiddenNodePaths.push_back(model.conePath);
+        else if(!FieldChildren351(model,options,"theFirstArmor",stage))return false;
+    }
+    if(data->kind==85)options.nodeActivityOverrides.push_back({"Zombie_head/Ice_upper",!outerHidden});
+    return true;
+}
+
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
@@ -2076,7 +2152,8 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
         const Json package=Json::parse(input);
         if(package.at("schema")!=1||!package.at("ignoredBindings").empty()||!package.at("omittedInactiveNodes").empty())
             throw std::runtime_error("incomplete source Zombie preview package");
-        const char* expected=CohortPrefab316(kind);
+        ValidateSnowPackage41(kind,path,package);
+        const char* expected=SnowKind41(kind)?SnowPrefab41(kind):CohortPrefab316(kind);
         if(!expected)expected=DayPrefab273(kind);
         if(!expected)expected=JackboxPrefab300(kind);
         if(!expected)expected=BatchPrefab282(kind);
@@ -2205,7 +2282,7 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
 {
     const auto* data = GetNativeSourceZombieData(zombie);
     const bool cohort=data&&SharedKind316(data->kind);
-    const bool canonical=data&&(cohort||FusionJacksonFamily367Kind(data->kind)||FusionJackbox300Kind(data->kind));
+    const bool canonical=data&&(cohort||SnowKind41(data->kind)||FusionJacksonFamily367Kind(data->kind)||FusionJackbox300Kind(data->kind));
     // The native mower locator overlays the real body; it has no own artwork.
     if(canonical&&zombie->mZombiePhase==PHASE_ZOMBIE_MOWERED)return false;
     if (!graphics || !data || zombie->mApp != mImpl->app ||
@@ -2240,7 +2317,7 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
     const char* state = nullptr;
     float phase = 0, groundX = 0, groundY = 0;
     if (!SourcePose273(zombie,state,phase) || !state)
-        return DayPrefab273(data->kind)!=nullptr||BatchPrefab282(data->kind)!=nullptr||FusionJackbox300Kind(data->kind);
+        return SnowKind41(data->kind)||DayPrefab273(data->kind)!=nullptr||BatchPrefab282(data->kind)!=nullptr||FusionJackbox300Kind(data->kind);
     if(!zombie->GetShadowCenter(groundX,groundY))return canonical;
     if(data->kind==8&&zombie->mShieldHealth<=0&&!zombie->IsDeadOrDying())
         state=zombie->mIsEating?"attack_":data->originSpeed>kFusionZombieWalk2Threshold?"walk1_":"walk_";
@@ -2251,9 +2328,9 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
     FusionAnimationDrawOptions options = model.options;
     SpecialPose(zombie,model,options);
     if(!DayPose273(zombie,model,options))return true; // Unadmitted Day state never renders a native carrier alias.
-    if (!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasHead)
+    if (!SnowKind41(data->kind)&&!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasHead)
         options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
-    if (!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasArm)
+    if (!SnowKind41(data->kind)&&!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasArm)
     {
         options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
         for (const auto& path : model.upperArmPaths) ReplaceSprite(options,path,model.damagedArm);
@@ -2490,7 +2567,7 @@ bool DrawNativeSourceZombie(Sexy::Graphics* graphics,Zombie* zombie)
 {
     auto* context = GetNativeContext(zombie ? zombie->mBoard : nullptr);
     const auto* data=GetNativeSourceZombieData(zombie);
-    if(data&&(SharedKind316(data->kind)||FusionJacksonFamily367Kind(data->kind))&&(!context||!context->zombieVisuals))return true;
+    if(data&&(SharedKind316(data->kind)||SnowKind41(data->kind)||FusionJacksonFamily367Kind(data->kind))&&(!context||!context->zombieVisuals))return true;
     return context && context->zombieVisuals && context->zombieVisuals->Draw(graphics,zombie);
 }
 bool GetNativeSourceZombie269NodePoint(const Zombie* zombie,const char* path,float& x,float& y)

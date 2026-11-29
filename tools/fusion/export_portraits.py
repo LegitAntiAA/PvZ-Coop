@@ -210,7 +210,7 @@ def export(source, bindings_path, output, scratch):
     return manifest
 
 
-def validate(output, assets):
+def validate(output, assets, assets41=None):
     manifest = read_json(output / "manifest.json")
     bindings = load_bindings(output / "bindings.json")
     expected_files = {"manifest.json", "bindings.json"}
@@ -239,7 +239,11 @@ def validate(output, assets):
             if binding["spriteRendererFileId"] is not None:
                 if package.get("uiPortraitExtraction", {}).get("spriteRendererFileId") != binding["spriteRendererFileId"] or package["sprites"][0]["guid"] != binding["sourceBinding"]["spriteGuid"]:
                     raise ValueError("zombie portrait selected the wrong original renderer/sprite")
-            check_package(package, package_path.parent, assets, source_hashes)
+            source41 = binding.get("sourceVersion") == "4.1"
+            if source41 != (record.get("sourceVersion") == "4.1") or source41 and assets41 is None:
+                raise ValueError("portrait source version/assets differ")
+            cache = source_hashes.setdefault("4.1" if source41 else "reference231", {})
+            check_package(package, package_path.parent, assets41 if source41 else assets, cache)
             for item in package["spriteVariants"].values():
                 resolved = (package_path.parent / item["texture"]).resolve()
                 if output.resolve() not in resolved.parents:
@@ -256,17 +260,131 @@ def validate(output, assets):
         raise ValueError("portrait manifest dropped source bindings")
 
 
+def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
+    """Prepare an overlay of exact static previews for the admitted native cohort."""
+    repo, assets41, output = map(lambda p: pathlib.Path(p).resolve(), (repo, assets41, output))
+    pilot = pathlib.Path(pilot_root).resolve() if pilot_root else repo / "assets/fusion/pilot"
+    baseline = repo / "assets/fusion/almanac/portraits"
+    if output == baseline or baseline in output.parents or assets41 == output or assets41 in output.parents:
+        raise ValueError("merged portraits require an independent output directory")
+    if output.exists() and any(output.iterdir()):
+        raise ValueError("merged portrait overlay must be fresh")
+    cohort_path = repo / "assets/fusion/catalog/FusionSource41CohortData.inc"
+    cohort = cohort_path.read_text(encoding="utf-8-sig")
+    def block(text, name):
+        return text.split(name + "[] = {", 1)[1].split("\n};", 1)[0]
+    plants = [int(v) for v in re.findall(r"^\s*\{(\d+),", block(cohort, "kFusionSource41FirstPlants"), re.M)]
+    zombies = [int(v) for v in re.findall(r"^\s*\{(\d+),", block(cohort, "kFusionSource41FirstZombies"), re.M)]
+    visual_path = repo / "Lawn/Fusion/FusionNativeVisual.cpp"
+    visual = visual_path.read_text(encoding="utf-8-sig")
+    constants = {name: int(value) for name, value in re.findall(r"\b(k\w+)\s*=\s*(\d+)\b", visual)}
+    mapping = {}
+    for key, runtime, preview in re.findall(r'PlantPackage\{\s*(\w+),\s*"([^"]+)",\s*"([^"]+)"\}', visual):
+        kind = int(key) if key.isdecimal() else constants[key]
+        if kind in mapping:
+            raise ValueError("duplicate native PlantPackage identity")
+        mapping[kind] = runtime, preview
+    catalog = {row["id"]: row for row in read_json(pathlib.Path(catalog41))}
+    manifest, bindings = read_json(baseline / "manifest.json"), load_bindings(baseline / "bindings.json")
+    bound = {(row["group"], row["id"]): row for row in bindings["entries"]}
+    reference = (repo / "assets/fusion/catalog/FusionCatalogData.inc").read_text(encoding="utf-8-sig")
+    orders = {}
+    for group, table, append in (("plants", "kFusionPlantAlmanac", "kFusionSource41AppendedPlantIds"),
+                                  ("zombies", "kFusionZombieAlmanac", "kFusionSource41AppendedZombieIds")):
+        legacy = [int(v) for v in re.findall(r"^\s*\{(\d+),", block(reference, table), re.M)]
+        extra = [int(v) for v in re.search(append + r"\[\]\s*=\s*\{([^}]+)\}", cohort)[1].split(",")]
+        orders[group] = legacy + extra
+        baseline_ids = set(manifest["groups"][group])
+        if len(set(orders[group])) != len(orders[group]) or not set(map(str, legacy)).issubset(baseline_ids) or not baseline_ids.issubset(set(map(str, orders[group]))):
+            raise ValueError("legacy portrait dense prefix or source IDs differ")
+    source_hashes, copies, models = {}, [], []
+    output.mkdir(parents=True, exist_ok=True)
+    def copied(source, relative):
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+        if digest(source) != digest(destination):
+            raise ValueError("portrait copy bytes changed")
+        copies.append({"source": str(source), "destination": "assets/fusion/almanac/portraits/" + relative,
+                       "sha256": digest(destination), "bytes": destination.stat().st_size})
+    for kind in plants:
+        if kind not in mapping or kind not in catalog:
+            raise ValueError("admitted plant has no actual native/source preview binding: " + str(kind))
+        package_path = pilot / mapping[kind][1] / "animation.json"
+        package = read_json(package_path)
+        loader = catalog[kind]["assets"]["loader"]["preview"]
+        if package["sourcePrefab"] != loader["prefab"] or digest(assets41 / loader["prefab"]) != loader["sha256"]:
+            raise ValueError("admitted preview source loader identity differs")
+        if package["ignoredBindings"] or package["omittedInactiveNodes"]:
+            raise ValueError("admitted preview has omitted nodes or curves")
+        check_package(package, package_path.parent, assets41, source_hashes)
+        relative = "plants/" + str(kind) + "/animation.json"
+        copied(package_path, relative)
+        textures = {item["texture"] for item in package["spriteVariants"].values()} | {item["texture"] for item in package["sprites"]}
+        for texture in sorted(textures):
+            if not portable(texture) or ".." in pathlib.PurePosixPath(texture).parts:
+                raise ValueError("admitted preview texture must be local")
+            target = "plants/" + str(kind) + "/" + texture
+            copied(package_path.parent / texture, target)
+            manifest["textures"][target] = {"sha256": digest(output / target), "bytes": (output / target).stat().st_size}
+        manifest["groups"]["plants"][str(kind)] = {"id": kind, "status": "ready", "publicAccepted": True,
+            "package": relative, "packageSha256": digest(package_path), "reason": None,
+            "visualBounds": package["visualBounds"], "sourcePrefab": loader["prefab"], "sourceSpriteRendererFileId": None,
+            "sourceVersion": "4.1"}
+        bound["plants", kind] = {"group": "plants", "id": kind, "prefab": loader["prefab"],
+            "spriteRendererFileId": None, "unsupportedReason": None, "sourceVersion": "4.1", "sourceBinding": loader}
+        models.append({"kind": kind, "package": mapping[kind][1], "sha256": digest(package_path)})
+    for kind in zombies:
+        package_path = repo / "assets/fusion/pilot" / ("zombie-source41-" + str(kind)) / "animation.json"
+        package = read_json(package_path)
+        audit = package["sourceUnboundHierarchyProof"]["startupHierarchyAudit"]["audit"]
+        if audit["schema"] != 2 or audit["sourceKind"] != kind or package["ignoredBindings"] or package["omittedInactiveNodes"]:
+            raise ValueError("Snow model fallback lacks its exact admitted source audit")
+        proof = {"sourcePrefab": package["sourcePrefab"], "model": "pilot/zombie-source41-" + str(kind) + "/animation.json", "modelSha256": digest(package_path)}
+        manifest["groups"]["zombies"][str(kind)] = {"id": kind, "status": "unsupported", "publicAccepted": False,
+            "package": None, "packageSha256": None, "reason": "admitted_source41_model_preview", "sourceVersion": "4.1", "sourceModelFallback": proof}
+        bound["zombies", kind] = {"group": "zombies", "id": kind, "prefab": None, "spriteRendererFileId": None,
+            "unsupportedReason": "admitted_source41_model_preview", "sourceVersion": "4.1", "sourceBinding": proof}
+    for group in orders:
+        if set(map(str, orders[group])) != set(manifest["groups"][group]):
+            raise ValueError("merged portrait catalog coverage differs")
+    bindings["entries"] = [bound[group, kind] for group in ("plants", "zombies") for kind in orders[group]]
+    manifest["catalogOrder"] = orders
+    manifest["source41Projection"] = {"cohortSha256": digest(cohort_path), "nativePackageTableSha256": digest(visual_path),
+        "sourceCatalogSha256": digest(pathlib.Path(catalog41)), "plants": models, "zombies": zombies}
+    manifest["counts"] = {group: {"total": len(rows), "ready": sum(r["publicAccepted"] for r in rows.values()),
+        "unsupported": sum(not r["publicAccepted"] for r in rows.values())} for group, rows in manifest["groups"].items()}
+    manifest["textureCount"] = len(manifest["textures"])
+    manifest["textureBytes"] = sum(row["bytes"] for row in manifest["textures"].values())
+    write_json(output / "bindings.json", bindings)
+    write_json(output / "manifest.json", manifest)
+    return {"manifest": manifest, "copies": copies, "verifiedSourceFiles": len(source_hashes)}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", required=True, type=pathlib.Path)
+    parser.add_argument("--source", type=pathlib.Path)
+    parser.add_argument("--merge-admitted41", action="store_true")
+    parser.add_argument("--repo", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[2])
+    parser.add_argument("--assets41", type=pathlib.Path)
+    parser.add_argument("--catalog41", type=pathlib.Path)
+    parser.add_argument("--pilot-root", type=pathlib.Path)
     parser.add_argument("--bindings", type=pathlib.Path, default=pathlib.Path("work/fusion/art-inventory04.manifest.json"))
     parser.add_argument("--output", type=pathlib.Path, default=pathlib.Path("assets/fusion/almanac/portraits"))
     parser.add_argument("--scratch", type=pathlib.Path, default=pathlib.Path("work/fusion/portrait-export05.stage"))
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
+    if args.merge_admitted41:
+        if not args.assets41 or not args.catalog41:
+            parser.error("--merge-admitted41 requires --assets41 and --catalog41")
+        result = merge_admitted41(args.repo, args.assets41, args.catalog41, args.output, args.pilot_root)
+        print(json.dumps({"status": "Prepared; native rebake pending", "counts": result["manifest"]["counts"], "verifiedSourceFiles": result["verifiedSourceFiles"]}))
+        sys.exit(0)
+    if args.source is None:
+        parser.error("--source is required for legacy source export/validation")
     source, output = args.source.resolve(), args.output.resolve()
     if args.validate_only:
-        validate(output, source / "assetripper/extracted/AssetRipper_export_20261112_215914/ExportedProject/Assets")
+        validate(output, source / "assetripper/extracted/AssetRipper_export_20261112_215914/ExportedProject/Assets", args.assets41)
         print("portrait validation Passed")
     else:
         result = export(source, args.bindings.resolve(), output, args.scratch.resolve())

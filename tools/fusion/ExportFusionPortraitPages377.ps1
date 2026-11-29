@@ -25,6 +25,11 @@ $presentationResult=Join-Path $presentationHost 'result.json'
 if([string]::IsNullOrWhiteSpace($OutputDirectory)){$OutputDirectory=Join-Path $presentationRun 'baked'}
 $OutputDirectory=Get-NormalizedPath $OutputDirectory
 if((Test-Path -LiteralPath $OutputDirectory)-and @(Get-ChildItem -LiteralPath $OutputDirectory -Force).Count){throw 'Native portrait export requires fresh empty output directory'}
+$presentationPrimaryPath=Join-Path (Split-Path -Parent $GameExe) 'fusion/almanac/portraits/manifest.json'
+$presentationPrimary=Get-Content -LiteralPath $presentationPrimaryPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$presentationPlantCount=@($presentationPrimary.groups.plants.PSObject.Properties).Count
+$presentationZombieCount=@($presentationPrimary.groups.zombies.PSObject.Properties).Count
+$presentationCompletion='SMOKE_PORTRAIT_EXPORT377_COMPLETE plants='+$presentationPlantCount+' zombies='+$presentationZombieCount+' nativeBake=1 allAlphaVisible=1 noBoard=1'
 $presentationProcess=$null
 $presentationPassed=$false
 $presentationError=''
@@ -67,10 +72,10 @@ try{
         throw ('Presentation377 failed: '+($presentationResultData|ConvertTo-Json -Compress))
     }
     # Result JSON can become visible before the buffered diagnostic sink flushes.
-    Wait-ForLogPattern -LogDirectory $presentationLogs -Pattern 'SMOKE_PORTRAIT_EXPORT377_COMPLETE plants=281 zombies=88 nativeBake=1 allAlphaVisible=1 noBoard=1' `
+    Wait-ForLogPattern -LogDirectory $presentationLogs -Pattern $presentationCompletion `
         -Process $presentationProcess -Role host -TimeoutSeconds 15
     $presentationText=Get-CombinedLogText $presentationLogs
-    if($presentationText -notmatch 'SMOKE_PORTRAIT_EXPORT377_COMPLETE plants=281 zombies=88 nativeBake=1 allAlphaVisible=1 noBoard=1'){
+    if($presentationText -notmatch $presentationCompletion){
         throw 'Presentation377 completion evidence missing'
     }
     & (Join-Path $PSScriptRoot 'TestFusionPortraitPages377.ps1') -FusionRoot (Join-Path (Split-Path -Parent $GameExe) 'fusion') -BakedDirectory $OutputDirectory
@@ -91,9 +96,9 @@ try{
     Ensure-Directory $presentationRun
     $presentationSummary=@{status=$(if($presentationPassed){'Passed'}else{'Failed'});task='TASK377-B31-NATIVE-EXPORT';baked_directory=$OutputDirectory;width=$presentationWidth;error=$presentationError;
         executable_sha256=$presentationExeHash;process_cleaned=[bool]$presentationStopped;frames=$presentationFrames;latencies=$presentationLatency;
-        visual_review='All12visibleAlmanacpages NotExecuted; native export and source closure only';
+        visual_review='All visible Almanac pages NotExecuted; native export and source closure only';
         performance_acceptance='Normal runtime first/cold/warm/page timings NotExecuted'}
     Write-Utf8NoBom -Path (Join-Path $presentationRun 'summary.json') -Text (($presentationSummary|ConvertTo-Json -Depth 6)+[Environment]::NewLine)
 }
 if(-not $presentationPassed){throw ('Presentation377 Failed: '+$presentationError+'; artifacts: '+$presentationRun)}
-Write-SmokeStatus ('Native portrait369 export/source-closure Passed; all-page UI acceptance pending: '+$presentationRun)
+Write-SmokeStatus ('Native portrait export/source-closure Passed; all-page UI acceptance pending: '+$presentationRun)

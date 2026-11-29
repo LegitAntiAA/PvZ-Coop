@@ -1031,6 +1031,30 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(!EncodeNativeSnapshot(invalidCold, eligible, previous));
         CHECK(previous.mReadPos == 0 && previous.mData == original);
     }
+    // Thresholds above the231 domain require the same record's admitted41
+    // source identity. A different actor, legacy kind or absent owner cannot
+    // widen the cold domain for this record.
+    for(uint16_t kind:{uint16_t(55),uint16_t(84),uint16_t(85)})
+    {
+        auto snow=source;NativeSourceZombieData zombie;zombie.kind=kind;zombie.instanceToken=0x41001;
+        snow.sourceZombies={{51,zombie}};snow.zombieIdentities={{51,zombie.instanceToken}};
+        snow.coldZombies={{51,{0,1000,0,0}}};
+        CHECK(ValidateNativeSnapshotFrame(snow,eligible));
+        NetBuffer encoded;encoded.mData=original;CHECK(EncodeNativeSnapshot(snow,eligible,encoded));
+        NativeSnapshotFrame restored;NetBuffer body;
+        const bool decoded=DecodeNativeSnapshot(encoded,eligible,19,restored,body);CHECK(decoded);
+        if(decoded)CHECK(restored.coldZombies.size()==1&&restored.coldZombies[0].data.threshold==1000&&body.mData==original);
+        for(int fault=0;fault<4;++fault)
+        {
+            auto bad=snow;
+            if(fault==0)bad.sourceZombies.clear();
+            if(fault==1)bad.sourceZombies[0].data.kind=0;
+            if(fault==2)bad.coldZombies[0].id=52;
+            if(fault==3)bad.coldZombies[0].data.threshold=1100;
+            NetBuffer untouched;untouched.mData=original;
+            CHECK(!EncodeNativeSnapshot(bad,eligible,untouched));CHECK(untouched.mData==original&&untouched.mReadPos==0);
+        }
+    }
     auto maximumCold = source;
     for (uint16_t id = 1000; id < 2024; ++id) maximumCold.coldZombies.push_back({id, {}});
     CHECK(ValidateNativeSnapshotFrame(maximumCold, eligible));

@@ -1,6 +1,7 @@
 #include "FusionColdRules.h"
 #include "FusionBasePlantRules.h"
 #include <limits>
+#include <algorithm>
 
 namespace LawnFusion
 {
@@ -8,9 +9,9 @@ namespace
 {
 constexpr FusionColdProjectileProfile profiles[] = {{15,10,1,false},{18,5,3,true},{21,10,1,false},{24,5,3,true},{97,20,1,false,2},{101,10,1,false}};
 constexpr FusionColdContactProfile contactProfiles[]={{1036,-.0028865205,.227090355,.48337584,.557946645,400}};
-bool Valid(const FusionColdState& state)
+bool Valid(const FusionColdState& state,FusionColdSimulation simulation=FusionColdSimulation::Reference231)
 {
-    return FusionColdStateValid(state.level,state.threshold,state.chilledTicks,state.frozenTicks);
+    return FusionColdStateValid(state.level,state.threshold,state.chilledTicks,state.frozenTicks,simulation);
 }
 }
 const FusionColdProjectileProfile* FindFusionColdProjectileProfile(uint16_t kind)
@@ -37,58 +38,90 @@ bool FusionColdBurstCanDamage(int status,bool controlled,int rowDelta,int maximu
     default: return true;
     }
 }
-bool FusionColdStateValid(int level, int threshold, int chilled, int frozen)
+bool FusionColdVirtualCallAllowed(const FusionColdPolicy& policy,bool freeze,int sourceControlLevel)
 {
-    // Frozen targets keep accumulating level, including beyond their threshold.
-    return level >= 0 && (threshold == 100 || threshold == 200 || threshold == 300 || threshold == 400) &&
-        chilled >= 0 && chilled <= kFusionColdMaximumSlowTicks && frozen >= 0 && frozen <= kFusionColdMaximumFreezeTicks;
+    if(policy.simulation==FusionColdSimulation::Reference231)return true;
+    if(policy.simulation!=FusionColdSimulation::Source41)return false;
+    return !(freeze?policy.freezeRequiresPositiveLevel:policy.coldRequiresPositiveLevel)||sourceControlLevel>0;
 }
-bool TrySetFusionColdFreeze(const FusionColdState& before, int ticks, FusionColdState& after)
+bool FusionColdStateValid(int level,int threshold,int chilled,int frozen,FusionColdSimulation simulation)
 {
-    if (!Valid(before) || ticks <= 0 || ticks > kFusionColdMaximumFreezeTicks) return false;
-    auto next = before;
-    if (before.frozenTicks == 0)
+    const int cap=simulation==FusionColdSimulation::Source41?1000:400;
+    if(simulation!=FusionColdSimulation::Reference231&&simulation!=FusionColdSimulation::Source41)return false;
+    // Source4.1 AddfreezeLevel advances100 at a time, including rejected virtual
+    // Freeze calls; a frozen actor continues accumulating level without reset.
+    return level>=0&&threshold>=100&&threshold<=cap&&threshold%100==0&&
+        chilled>=0&&chilled<=kFusionColdMaximumSlowTicks&&frozen>=0&&frozen<=kFusionColdMaximumFreezeTicks;
+}
+bool TrySetFusionColdSlow(const FusionColdState& before,FusionColdState& after,
+    const FusionColdPolicy& policy,int sourceControlLevel,int ticks)
+{
+    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumSlowTicks)return false;
+    auto next=before;
+    if(FusionColdVirtualCallAllowed(policy,false,sourceControlLevel))
+        next.chilledTicks=policy.simulation==FusionColdSimulation::Source41?(std::max)(before.chilledTicks,ticks):ticks;
+    after=next;
+    return true;
+}
+bool TrySetFusionColdFreeze(const FusionColdState& before,int ticks,FusionColdState& after,
+    const FusionColdPolicy& policy,int sourceControlLevel)
+{
+    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumFreezeTicks)return false;
+    auto next=before;
+    if(FusionColdVirtualCallAllowed(policy,true,sourceControlLevel))
     {
-        next.frozenTicks = ticks;
-        next.chilledTicks = kFusionColdSlowTicks+ticks;
+        if(policy.simulation==FusionColdSimulation::Source41)
+        {
+            next.frozenTicks=(std::max)(before.frozenTicks,ticks);
+            // Zombie.SetFreeze calls virtual SetCold(time+10,level0,true).
+            // That independent callback can reject even an admitted Freeze.
+            if(!TrySetFusionColdSlow(next,next,policy,0,kFusionColdSlowTicks+ticks))return false;
+        }
+        else if(before.frozenTicks==0)
+        {
+            next.frozenTicks=ticks;
+            next.chilledTicks=kFusionColdSlowTicks+ticks;
+        }
+        else if(ticks>next.frozenTicks)next.frozenTicks=ticks;
     }
-    else if (ticks > next.frozenTicks) next.frozenTicks = ticks;
-    after = next;
+    after=next;
     return true;
 }
-bool TrySetFusionColdSlow(const FusionColdState& before, FusionColdState& after)
+bool TryAddFusionColdLevels(const FusionColdState& before,int amount,FusionColdState& after,
+    const FusionColdPolicy& policy,int sourceForce)
 {
-    if (!Valid(before)) return false;
-    auto next = before;
-    next.chilledTicks = kFusionColdSlowTicks; // Source overwrite, including14→10.
-    after = next;
-    return true;
-}
-bool TryAddFusionColdLevels(const FusionColdState& before, int amount, FusionColdState& after)
-{
-    if (!Valid(before) || amount <= 0 || before.level > (std::numeric_limits<int>::max)()-amount) return false;
-    auto next = before;
-    next.level += amount;
-    if (next.frozenTicks == 0 && next.level >= next.threshold)
+    if(!Valid(before,policy.simulation)||amount<=0||before.level>(std::numeric_limits<int>::max)()-amount)return false;
+    auto next=before;
+    next.level+=amount;
+    if(next.frozenTicks==0&&next.level>=next.threshold)
     {
-        next.level = 0;
-        if (next.threshold < 400) next.threshold += 100;
-        if (!TrySetFusionColdFreeze(next,kFusionColdFreezeTicks,next)) return false;
+        next.level=0;
+        const int cap=policy.simulation==FusionColdSimulation::Source41?1000:400;
+        if(next.threshold<cap)next.threshold+=100;
+        if(!TrySetFusionColdFreeze(next,kFusionColdFreezeTicks,next,policy,sourceForce))return false;
     }
-    after = next;
+    after=next;
     return true;
 }
-bool TryPrepareFusionColdHit(uint16_t kind, const FusionColdState& before,
-    int baseDamage, FusionColdState& after, int& damage)
+bool TryGetFusionColdHitDamage(uint16_t kind,int baseDamage,bool actuallyFrozen,int& damage)
 {
-    const auto* profile = FindFusionColdProjectileProfile(kind);
+    const auto* profile=FindFusionColdProjectileProfile(kind);
+    if(!profile||baseDamage<=0)return false;
+    const int multiplier=profile->baseDamageMultiplier*(actuallyFrozen?4:1);
+    if(baseDamage>(std::numeric_limits<int>::max)()/multiplier)return false;
+    damage=baseDamage*multiplier;
+    return true;
+}
+bool TryPrepareFusionColdHit(uint16_t kind,const FusionColdState& before,
+    int baseDamage,FusionColdState& after,int& damage,const FusionColdPolicy& policy,int sourceForce)
+{
+    const auto* profile=FindFusionColdProjectileProfile(kind);
     FusionColdState next;
-    if (!profile || baseDamage <= 0 || !TryAddFusionColdLevels(before,profile->levelPerHit,next)) return false;
-    const int multiplier=profile->baseDamageMultiplier*(next.frozenTicks>0 ? 4 : 1);
-    if (baseDamage > (std::numeric_limits<int>::max)()/multiplier) return false;
-    const int resolved = baseDamage*multiplier;
-    after = next;
-    damage = resolved;
+    int resolved=0;
+    if(!profile||!TryAddFusionColdLevels(before,profile->levelPerHit,next,policy,sourceForce)||
+        !TryGetFusionColdHitDamage(kind,baseDamage,next.frozenTicks>0,resolved))return false;
+    after=next;
+    damage=resolved;
     return true;
 }
 bool FusionColdDeliveryAppliesAfterShield(FusionColdDamageDelivery delivery, bool shieldPassed)
@@ -109,9 +142,9 @@ bool FusionColdAppliesAfterShield(uint16_t kind, bool shieldPassed)
     const auto* profile = FindFusionColdProjectileProfile(kind);
     return profile && (profile->coldThroughShield || shieldPassed);
 }
-bool TryEndFusionColdFreeze(const FusionColdState& before, FusionColdState& after)
+bool TryEndFusionColdFreeze(const FusionColdState& before, FusionColdState& after,FusionColdSimulation simulation)
 {
-    if (!Valid(before)) return false;
+    if (!Valid(before,simulation)) return false;
     after = before;
     after.frozenTicks = 0;
     after.level = 0;

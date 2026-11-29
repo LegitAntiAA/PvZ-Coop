@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "language": "en",
+  "group": "zombies",
+  "entries": [
+    {
+      "id": 55,
+      "name": "Frost Legion Blockhead",
+      "info": "A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>500 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
+      "introduce": "<align=left><color=black>\"In the freezing Snowy Plains, keeping warm is essential. In fact, ice makes a great insulator,\" Blockhead Zombie proudly tells the others—but no one takes his advice. He doesn't seem to notice that ice is also a great soundproofing material.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "3919abdbcb940ba97f0f1515593b56ecdc763726ebda848d877114205f51bf14"
+    },
+    {
+      "id": 84,
+      "name": "Frost Legionnaire Zombie",
+      "info": "A basic zombie that inhabits the tundra.\n\n<color=black>Toughness: </color><color=#4B0082>270</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze.</color>",
+      "introduce": "<align=left><color=black>Frost Legionnaire Zombie believes he's different from those outside the frozen wastes. The frostbite scar on his chest is, to him, proof of his status as an adventurer. Still, he never dares take off his coat to show it: he's afraid of getting a second one.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a27a1378b61b6aa6b2ed8c8280a4efdfc37f7fbf8bde63b4410897730108b951"
+    },
+    {
+      "id": 85,
+      "name": "Frost Legion Packed Ice",
+      "info": "A tundra zombie that uses layered ice as armor.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze.</color>",
+      "introduce": "<align=left><color=black>Don't worry, even if all the inner ice melts, he's not going to get water in his brain — he has got none of that left!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "249fc15542028d0355e8d64611498ae2379e3af8bc8c65812c00bb0f27434e52"
+    }
+  ]
+}

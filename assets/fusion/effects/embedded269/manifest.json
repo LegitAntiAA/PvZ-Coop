@@ -663,6 +663,66 @@
       "defaultNodeActive": false,
       "defaultEmissionEnabled": true,
       "status": "Passed"
+    },
+    {
+      "plantKind": 1263,
+      "resourceKind": 7011,
+      "sourcePrefab": "Resources/Plants/WallNut/CornNut/CornNutprefab.prefab",
+      "sourcePrefabSha256": "a491bbc436cd80897f841858d68bb328b80d4722bd71a185274737fc943b5c6b",
+      "sourceModelSha256": "20f759115948e6b182dc99e30aa2d9738a600ca56cdb639022cad77a41224c19",
+      "sourceParticleFileId": 198313026266067498,
+      "sourceRendererFileId": 199621510681728303,
+      "nodePath": "Wallnut_cracked1/NutDust",
+      "serializedParticleSha256": "effad93b7d9c3ba025903aff081b92db44e787798ec92e3badeae0a8e70d07c4",
+      "serializedRendererSha256": "ec1ecfeb82fcb1cc8a955ee9c6cb82fda85879620753b1b25ed7eecdfe1c37aa",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "status": "Passed"
+    },
+    {
+      "plantKind": 1263,
+      "resourceKind": 7012,
+      "sourcePrefab": "Resources/Plants/WallNut/CornNut/CornNutprefab.prefab",
+      "sourcePrefabSha256": "a491bbc436cd80897f841858d68bb328b80d4722bd71a185274737fc943b5c6b",
+      "sourceModelSha256": "20f759115948e6b182dc99e30aa2d9738a600ca56cdb639022cad77a41224c19",
+      "sourceParticleFileId": 198946936116752871,
+      "sourceRendererFileId": 199711914853252429,
+      "nodePath": "Wallnut_cracked2/NutDust_1",
+      "serializedParticleSha256": "5656327d48078aa9483f83a7e64048e11ae87220e625e9b7edc103278dfebd70",
+      "serializedRendererSha256": "ee432ca74ff289a917e37f017f99089c01fc0ed68b096f9f0e7f5f1638b43a7c",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "status": "Passed"
+    },
+    {
+      "plantKind": 1284,
+      "resourceKind": 7013,
+      "sourcePrefab": "Resources/Plants/WallNut/MoneyNut/SilverNutprefab.prefab",
+      "sourcePrefabSha256": "15dcf4cf0abe4b80887df4922761074ad70cb3b7483b066a22255265b65b950a",
+      "sourceModelSha256": "111451ae1ebd1715103934ab74f316535a65edb41ab69ef88a095686012e6eeb",
+      "sourceParticleFileId": 198336590748365959,
+      "sourceRendererFileId": 199256069497284392,
+      "nodePath": "Wallnut_cracked1/NutDust",
+      "serializedParticleSha256": "b62ac5c2c51c01ac56c2e0ed9f035d85fdc25587c0ff6697d7c6717e1d1b33c7",
+      "serializedRendererSha256": "87ca7c9d520285f42239208d06a69f9816a0703a244cc39cd8d1a3ee03965ef7",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "status": "Passed"
+    },
+    {
+      "plantKind": 1284,
+      "resourceKind": 7014,
+      "sourcePrefab": "Resources/Plants/WallNut/MoneyNut/SilverNutprefab.prefab",
+      "sourcePrefabSha256": "15dcf4cf0abe4b80887df4922761074ad70cb3b7483b066a22255265b65b950a",
+      "sourceModelSha256": "111451ae1ebd1715103934ab74f316535a65edb41ab69ef88a095686012e6eeb",
+      "sourceParticleFileId": 198313026266067498,
+      "sourceRendererFileId": 199621510681728303,
+      "nodePath": "Wallnut_cracked2/NutDust_1",
+      "serializedParticleSha256": "ca4b69d28d43f816b02e4098fd67e7ed0cf6320fd6221582e15419462319894e",
+      "serializedRendererSha256": "4b2938195e02255339ffcd62a864b6c208bb815fb4766baf8ceb0a216a986d69",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "status": "Passed"
     }
   ],
   "resources": [
@@ -1423,6 +1483,70 @@
         "textures/sheet-a28c3f8341e087a8.png": "a28c3f8341e087a8e4e9f3dcfe889814b8d6755fb482bd5dc3acb02b1d754a2d"
       },
       "emitters": 1
+    },
+    {
+      "resourceKind": 7011,
+      "representativeKind": 1263,
+      "status": "Passed",
+      "effectSha256": "121a09e84f2f84d07c6f7c76e244a8fb7fd409ce5faade9540f2be97f771749e",
+      "package": "source41/7011/effect.json",
+      "files": {
+        "effect.json": "121a09e84f2f84d07c6f7c76e244a8fb7fd409ce5faade9540f2be97f771749e",
+        "textures/380793b629163e14fb30568153d07791.png": "9051982ac968833bf5f9327920e05eaec839b5e917c4d5289e7d9dd74263248c",
+        "textures/64bda126799619a42bf3947d16a54539.png": "dcfa18869922a5dd55cbbc589a5759f15de547b9a26d449cbcf4b333604cff49",
+        "textures/ca4f5ceb5b18ad8489f968a7d6e1ebea.png": "b9ebc0f87a7c3bb6a4b0c0d0ba05070ee385cbff76ceaca3d8b2b982e47f78f4",
+        "textures/e0d7bd68292dab2408c56c2d30827a69.png": "6734ceace604f5aac21634cd6118b2b36ea19758d02bcc493a29c6bd53175079",
+        "textures/fd8f744fcc884374286be8b2fbf167f9.png": "142487835f8535ce212b5e2e497a3219a7740094a01937a04c5e6f080e7780c1",
+        "textures/sheet-a28c3f8341e087a8.png": "a28c3f8341e087a8e4e9f3dcfe889814b8d6755fb482bd5dc3acb02b1d754a2d"
+      }
+    },
+    {
+      "resourceKind": 7012,
+      "representativeKind": 1263,
+      "status": "Passed",
+      "effectSha256": "a68f134e62d4971a2b9865357efaec546bb9e866f843f831d248d9a0a3c77daf",
+      "package": "source41/7012/effect.json",
+      "files": {
+        "effect.json": "a68f134e62d4971a2b9865357efaec546bb9e866f843f831d248d9a0a3c77daf",
+        "textures/380793b629163e14fb30568153d07791.png": "9051982ac968833bf5f9327920e05eaec839b5e917c4d5289e7d9dd74263248c",
+        "textures/64bda126799619a42bf3947d16a54539.png": "dcfa18869922a5dd55cbbc589a5759f15de547b9a26d449cbcf4b333604cff49",
+        "textures/ca4f5ceb5b18ad8489f968a7d6e1ebea.png": "b9ebc0f87a7c3bb6a4b0c0d0ba05070ee385cbff76ceaca3d8b2b982e47f78f4",
+        "textures/e0d7bd68292dab2408c56c2d30827a69.png": "6734ceace604f5aac21634cd6118b2b36ea19758d02bcc493a29c6bd53175079",
+        "textures/fd8f744fcc884374286be8b2fbf167f9.png": "142487835f8535ce212b5e2e497a3219a7740094a01937a04c5e6f080e7780c1",
+        "textures/sheet-a28c3f8341e087a8.png": "a28c3f8341e087a8e4e9f3dcfe889814b8d6755fb482bd5dc3acb02b1d754a2d"
+      }
+    },
+    {
+      "resourceKind": 7013,
+      "representativeKind": 1284,
+      "status": "Passed",
+      "effectSha256": "e236a3b5d35c87f7635fca42e875c967af19257978176ca3f1f99cb378a6f520",
+      "package": "source41/7013/effect.json",
+      "files": {
+        "effect.json": "e236a3b5d35c87f7635fca42e875c967af19257978176ca3f1f99cb378a6f520",
+        "textures/380793b629163e14fb30568153d07791.png": "9051982ac968833bf5f9327920e05eaec839b5e917c4d5289e7d9dd74263248c",
+        "textures/64bda126799619a42bf3947d16a54539.png": "dcfa18869922a5dd55cbbc589a5759f15de547b9a26d449cbcf4b333604cff49",
+        "textures/ca4f5ceb5b18ad8489f968a7d6e1ebea.png": "b9ebc0f87a7c3bb6a4b0c0d0ba05070ee385cbff76ceaca3d8b2b982e47f78f4",
+        "textures/e0d7bd68292dab2408c56c2d30827a69.png": "6734ceace604f5aac21634cd6118b2b36ea19758d02bcc493a29c6bd53175079",
+        "textures/fd8f744fcc884374286be8b2fbf167f9.png": "142487835f8535ce212b5e2e497a3219a7740094a01937a04c5e6f080e7780c1",
+        "textures/sheet-a28c3f8341e087a8.png": "a28c3f8341e087a8e4e9f3dcfe889814b8d6755fb482bd5dc3acb02b1d754a2d"
+      }
+    },
+    {
+      "resourceKind": 7014,
+      "representativeKind": 1284,
+      "status": "Passed",
+      "effectSha256": "ac8f1327fd40229b94e15bd6fcf00c0fb44d1c654f0cb1eee5d5a54c412d2f82",
+      "package": "source41/7014/effect.json",
+      "files": {
+        "effect.json": "ac8f1327fd40229b94e15bd6fcf00c0fb44d1c654f0cb1eee5d5a54c412d2f82",
+        "textures/380793b629163e14fb30568153d07791.png": "9051982ac968833bf5f9327920e05eaec839b5e917c4d5289e7d9dd74263248c",
+        "textures/64bda126799619a42bf3947d16a54539.png": "dcfa18869922a5dd55cbbc589a5759f15de547b9a26d449cbcf4b333604cff49",
+        "textures/ca4f5ceb5b18ad8489f968a7d6e1ebea.png": "b9ebc0f87a7c3bb6a4b0c0d0ba05070ee385cbff76ceaca3d8b2b982e47f78f4",
+        "textures/e0d7bd68292dab2408c56c2d30827a69.png": "6734ceace604f5aac21634cd6118b2b36ea19758d02bcc493a29c6bd53175079",
+        "textures/fd8f744fcc884374286be8b2fbf167f9.png": "142487835f8535ce212b5e2e497a3219a7740094a01937a04c5e6f080e7780c1",
+        "textures/sheet-a28c3f8341e087a8.png": "a28c3f8341e087a8e4e9f3dcfe889814b8d6755fb482bd5dc3acb02b1d754a2d"
+      }
     }
   ],
   "nativeLoader": "Not executed",
@@ -1595,6 +1719,24 @@
       "status": "Passed",
       "count": 2,
       "scope": "Source-exact complete particle binding; native-compatible Tod projection"
+    },
+    {
+      "kind": 1263,
+      "status": "Passed",
+      "count": 2,
+      "sourceVersion": "4.1",
+      "sourcePrefab": "Resources/Plants/WallNut/CornNut/CornNutprefab.prefab",
+      "sourceModelSha256": "20f759115948e6b182dc99e30aa2d9738a600ca56cdb639022cad77a41224c19",
+      "modelPackage": "plant-source41-1263"
+    },
+    {
+      "kind": 1284,
+      "status": "Passed",
+      "count": 2,
+      "sourceVersion": "4.1",
+      "sourcePrefab": "Resources/Plants/WallNut/MoneyNut/SilverNutprefab.prefab",
+      "sourceModelSha256": "111451ae1ebd1715103934ab74f316535a65edb41ab69ef88a095686012e6eeb",
+      "modelPackage": "plant-source41-1284"
     }
   ],
   "nativeRuntime": "Not executed"

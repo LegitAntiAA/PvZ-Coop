@@ -27,6 +27,20 @@ struct FusionZombieSpawn
     bool walk2 = false;
     bool operator==(const FusionZombieSpawn&) const = default;
 };
+// Source4.1 SnowNormalZombie family. Profiles are facts; carrier/admission is
+// separately gated by the Root-owned complete4.1 cohort decision.
+bool IsFusionSnowZombie41Kind(uint16_t kind);
+bool FusionSnowZombie41AppearanceValid(uint16_t kind,uint8_t appearance);
+bool TryEncodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t stage,bool outerHidden,uint8_t& appearance);
+bool TryDecodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t appearance,uint8_t& stage,bool& outerHidden);
+struct FusionSnowArmorStep41
+{
+    int health=0,excess=0;
+    uint8_t appearance=0;
+    bool broken=false,fall=false;
+};
+bool TryStepFusionSnowZombie41Armor(uint16_t kind,int health,int maximum,int damage,
+    uint8_t appearance,FusionSnowArmorStep41& output);
 const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind);
 // Actual implemented native carrier registry, shared by pure readiness and the
 // real typed factory. A staged profile without a carrier is not admission.
