@@ -23,8 +23,8 @@ $combatCase=$Case;$combatSeed=$Seed;$combatArtifacts=$ArtifactsRoot;$combatCrowd
 $combatGeometryRoot=$GeometryRoot;$combatGeometryMode=$GeometryMode
 $combatMeshReference=$MeshReference;$combatMeshVerify=$MeshVerify
 $combatFriendlyParity=[bool]$FriendlyParity
-$protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
-if(!$protocolMatch.Success){throw 'Cannot read current protocol from NetCommon.h.'}
+$protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+if(!$protocolMatch.Success){throw 'Cannot read current protocol from NetCommon.cpp.'}
 $expectedProtocol=[int]$protocolMatch.Groups[1].Value
 . (Join-Path $RepoPath 'tests/CoopSmoke/RunCoopSmoke.ps1') -FunctionsOnly -Background -GameExe $GameExe `
     -ArtifactsRoot $ArtifactsRoot -TimeoutSeconds $TimeoutSeconds -Seed $Seed -HostWindowWidth 1066 -ClientWindowWidth 800

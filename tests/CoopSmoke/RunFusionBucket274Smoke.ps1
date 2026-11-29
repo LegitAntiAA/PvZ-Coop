@@ -44,7 +44,7 @@ function Assert-OwnershipP0Peer([string]$Text,[string]$Role){
 if($FunctionsOnly){return}
 $ErrorActionPreference='Stop'
 $repoPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $repoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)');if(!$protocolMatch.Success){throw 'Cannot read current protocol.'};$currentProtocol=[int]$protocolMatch.Groups[1].Value
+$protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $repoPath 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)');if(!$protocolMatch.Success){throw 'Cannot read current protocol.'};$currentProtocol=[int]$protocolMatch.Groups[1].Value
 if(!$GameExe){$GameExe=Join-Path $repoPath 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $repoPath $(if($OwnershipP0){'work\fusion\v41\ownership-p0'}else{'work\fusion\stage274\bucket'})}
 . (Join-Path $PSScriptRoot 'RunCoopSmoke.ps1') -FunctionsOnly -Background -GameExe $GameExe -ArtifactsRoot $ArtifactsRoot -TimeoutSeconds $TimeoutSeconds -HostWindowWidth 1066 -ClientWindowWidth 800

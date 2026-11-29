@@ -6,7 +6,7 @@ $levels=@(@(19,20,21,22,23,24,25,26,27,28,37) | Where-Object {$_ -ge $StartAtLev
 $completedFixture=([uint64]1 -shl ($StartAtLevel-1))-1
 $repoPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if(!$GameExe){$GameExe=Join-Path $repoPath 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
-if(!$ExpectedProtocol){$header=Get-Content -LiteralPath (Join-Path $repoPath 'Lawn\Net\NetCommon.h') -Raw;$version=[regex]::Match($header,'NET_PROTOCOL_VERSION\s*=\s*(\d+)');if(!$version.Success){throw 'Cannot read expected protocol.'};$ExpectedProtocol=[int]$version.Groups[1].Value}
+if(!$ExpectedProtocol){$header=Get-Content -LiteralPath (Join-Path $repoPath 'Lawn\Net\NetCommon.cpp') -Raw;$version=[regex]::Match($header,'NET_PROTOCOL_VERSION\s*=\s*(\d+)');if(!$version.Success){throw 'Cannot read expected protocol.'};$ExpectedProtocol=[int]$version.Groups[1].Value}
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $repoPath 'work\fusion\stage356\campaign'}
 . (Join-Path $PSScriptRoot 'RunCoopSmoke.ps1') -FunctionsOnly -Background -GameExe $GameExe -ArtifactsRoot $ArtifactsRoot -TimeoutSeconds $TimeoutSeconds -HostWindowWidth 1066 -ClientWindowWidth 800
 $GameExe=Get-NormalizedPath $GameExe

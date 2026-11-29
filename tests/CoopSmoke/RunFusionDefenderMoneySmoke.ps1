@@ -17,7 +17,7 @@ $dmHostWidth=$HostWindowWidth;$dmClientWidth=$ClientWindowWidth
 if($HostWindowWidth -ne $dmHostWidth -or $ClientWindowWidth -ne $dmClientWidth){throw 'Shared helper changed requested widths.'}
 $dmRepo=Get-NormalizedPath (Join-Path $PSScriptRoot '..\..')
 $dmProtocol=48;$dmFNS=13
-if($Bite41){$dmProtocol=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $dmRepo 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)').Groups[1].Value);$dmFNS=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $dmRepo 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)').Groups[1].Value)}
+if($Bite41){$dmProtocol=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $dmRepo 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)').Groups[1].Value);$dmFNS=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $dmRepo 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)').Groups[1].Value)}
 
 if([string]::IsNullOrWhiteSpace($GameExe)){$GameExe=Join-Path $dmRepo 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 $GameExe=Get-NormalizedPath $GameExe;$dmGame=Split-Path -Parent $GameExe

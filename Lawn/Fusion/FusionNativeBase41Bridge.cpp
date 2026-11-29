@@ -3,8 +3,7 @@
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativePlantDamage.h"
-#include <algorithm>
-#include <iterator>
+#include "FusionBaseFixed41.generated.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -142,9 +141,8 @@ bool NativePlant41ConstructionPermit::ApplySourceBaseCore41(NativePlant41CtorCor
 }
 bool ApplyNativeSource41BaseFixedBlood41(Plant* plant)
 {
-    constexpr uint16_t reviewed86[]={0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1065,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1158,1159,1160,1172,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
     const auto* scopeData=GetNativePlantData(plant);
-    if(!scopeData||!std::binary_search(std::begin(reviewed86),std::end(reviewed86),scopeData->kind))return false;
+    if(!scopeData||!SourceFixed41BloodEligible(scopeData->kind,FusionUsesSource41Plant(scopeData->kind)))return false;
     NativePlant41Key key;
     if(!TryBindNativePlant41(plant,key)||!Host(key)||plant->mNetGhost||plant->mDead||
        plant->mPlantHealth<=0||plant->mBoard->mPaused||plant->mApp->mGameScene!=SCENE_PLAYING||

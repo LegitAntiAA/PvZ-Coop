@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "sourceBinarySHA256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "dumpSHA256": "cc745a678dc4e553b1c37599a9754ab43762c95f162b799106a92d55a927dac3",
+  "catalogSHA256": "21415eb80e09139cac22d11380ab86448ea1ad15d5a13dca1850c92461178ea9",
+  "certificateScope": "Mandatory once-only Plant.FixedUpdate base phase; not whole FixedUpdate or actor admission. Source blood branch/world readiness remain native bridge responsibility.",
+  "methods": [
+    {
+      "type": "Plant",
+      "va": "0x1804cd110",
+      "slot": 19,
+      "baseCall": null,
+      "relativeISIL": "Plant.txt",
+      "fileSHA256": "f7275517253d04cc9e39e9726b11539c9fef4b8d914c713660b06ff55bed4678",
+      "methodSHA256": "1933d64fbdd317b4200f91e80d11b87113a1f2edf2c7b5f95d4e5cd88fc383a1"
+    },
+    {
+      "type": "Shooter",
+      "va": "0x1805ccdf0",
+      "slot": 19,
+      "baseCall": "Plant",
+      "relativeISIL": "Shooter.txt",
+      "fileSHA256": "533a5dbcc98b0c38003a098f3aa5c382f8fce8e6247a5d977611d98dcbaaa493",
+      "methodSHA256": "ac22f387b87f0608aa1b6e75c895849eebd32037162aba9e9380d9b1e9d18ec0"
+    },
+    {
+      "type": "WallNut",
+      "va": "0x18051e0b0",
+      "slot": 19,
+      "baseCall": "Plant",
+      "relativeISIL": "WallNut.txt",
+      "fileSHA256": "663e13ea1700b8e968fdd12ae16df082a8e22ba63a7f4ca0224bce7259eb0a40",
+      "methodSHA256": "8694a3984c13fe981ba5c554d9fbd14457243923f940cba9aa0a1761e9ff32e4"
+    },
+    {
+      "type": "Pot",
+      "va": "0x180568f60",
+      "slot": 19,
+      "baseCall": "Plant",
+      "relativeISIL": "Pot.txt",
+      "fileSHA256": "cbf24e9bd5d2fe3f098693a2944e672946bf0aa5fa6746e219d071ba822ab1e9",
+      "methodSHA256": "ff35249f39aa5f9cf03f15bf834b57ff485c17d82aebd83470a3ca18a0ad0145"
+    },
+    {
+      "type": "ScaredyShroom",
+      "va": "0x1806181a0",
+      "slot": 19,
+      "baseCall": "Shooter",
+      "relativeISIL": "ScaredyShroom.txt",
+      "fileSHA256": "2966ab341f5b3141b7d8996a1c69f781d31ab4ec0e2f82e49448c25681c5c7d1",
+      "methodSHA256": "0735e861cb51ef73de31c5ddc5fed4ae3a33f055b1e93f3d6c914895e539afb0"
+    }
+  ]
+}

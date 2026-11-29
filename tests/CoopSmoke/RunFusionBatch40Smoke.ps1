@@ -25,7 +25,7 @@ $GameExe=Get-NormalizedPath $GameExe; $gameDirectory=Split-Path -Parent $GameExe
 $exeHash=(Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash
 $expectedProtocol=50;$expectedFns=15
 if($Source41 -or $Source41Next3){
-    $protocol=[regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+    $protocol=[regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
     $fns=[regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)')
     if(!$protocol.Success -or !$fns.Success){throw 'Cannot read current protocol/FNS source identity.'}
     $expectedProtocol=[int]$protocol.Groups[1].Value;$expectedFns=[int]$fns.Groups[1].Value

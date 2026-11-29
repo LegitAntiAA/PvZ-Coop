@@ -17,7 +17,7 @@ if($Ids.Length-gt 47-or @($wanted|Where-Object{$_-ge 65535}).Count-or @($wanted|
 $selectedWidth=$WindowWidth;$selectedArtifacts=$ArtifactsRoot
 . (Join-Path $RepoPath 'tests/CoopSmoke/RunCoopSmoke.ps1') -FunctionsOnly -Background -GameExe $GameExe -TimeoutSeconds $TimeoutSeconds -HostWindowWidth $selectedWidth -ClientWindowWidth $selectedWidth
 $ArtifactsRoot=$selectedArtifacts
-$GameExe=Get-NormalizedPath $GameExe;$protocol=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)').Groups[1].Value)
+$GameExe=Get-NormalizedPath $GameExe;$protocol=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)').Groups[1].Value)
 $fns=[int]([regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)').Groups[1].Value)
 $hash=(Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash;$guard=Get-Content -LiteralPath $BuildGuardPath -Raw|ConvertFrom-Json
 if($guard.observedBuildExitCode-ne 0-or $guard.sha256-ne $hash-or $guard.protocol-ne $protocol-or $guard.fns-ne $fns){throw 'Fresh Root build/executable/protocol/FNS guard mismatch.'}

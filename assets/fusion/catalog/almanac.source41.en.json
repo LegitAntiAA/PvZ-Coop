@@ -45,6 +45,14 @@
       "sourceFieldsSha256": "c48675761498ca8e43acc47ec4a4e8f77a6afe1590fef30367cfdc6bb0c3bfe0"
     },
     {
+      "id": 8,
+      "name": "Hypno-shroom",
+      "info": "When eaten, Hypno-shrooms will make a zombie turn around and fight for you.\n\n<color=black>Special: </color><color=#8B0000>Makes a single zombie fight for you.</color>",
+      "introduce": "<align=left><color=black>\"Zombies are our friends,\" asserts Hypno-shroom. \"They're badly misunderstood creatures who play a valuable role in our ecology. We can and should do more to bring them round to our way of thinking.\"</color>",
+      "cost": "Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "7e66e0762f8ff3e3193f59e019d3a54ed47451f509ffff28062555633466f816"
+    },
+    {
       "id": 9,
       "name": "Scaredy-shroom",
       "info": "Scaredy-shrooms are long-ranged shooters that hide when enemies get near them.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gets scared and stops attacking when there are zombies in the 3×3 surrounding area.\n<color=black>•</color> Puff-shroom spreader.</color>",
@@ -163,6 +171,14 @@
       "introduce": "<align=left><color=black>\"I carry my ancestors' spirit - I won't fall here!\" Buckshooter declared. When told his helmet looked like Buckethead Zombie's, he retorted, \"Then let's invoke their will and ride again!\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Bucket > Peashooter</color>\n",
       "sourceFieldsSha256": "792f83f5e6d28f894a77b0c87be439264a0164c0856e7cdc7c74b6c1cb39cf00"
+    },
+    {
+      "id": 1021,
+      "name": "Nut-shroom",
+      "info": "Nut-shroom can be your stalwart defender despite its size.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>Nut or mushroom? Why worry about labels? Nut-shroom isn't about to tell you it's actually a matsutake in disguise anyway.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "9d3a8231788e80c5ac8fb6dfd1d6438fabfeb1b462570dea35731d6ac8ad289b"
     },
     {
       "id": 1023,

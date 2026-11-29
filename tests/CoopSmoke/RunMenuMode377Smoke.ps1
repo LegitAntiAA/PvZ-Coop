@@ -8,7 +8,7 @@ if(!$RepoPath){
     $RepoPath=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot $relative)).Path
 }
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $RepoPath 'work/fusion/stage377/menu-pair'}
-$protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+$protocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
 if(!$protocolMatch.Success){throw 'Current protocol definition missing.'}
 $menuProtocol=[int]$protocolMatch.Groups[1].Value
 $menuArtifacts=$ArtifactsRoot

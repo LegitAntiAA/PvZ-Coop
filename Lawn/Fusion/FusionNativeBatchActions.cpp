@@ -454,7 +454,7 @@ void InitializeNativeBatchAction(Plant* plant)
     }
     else data->animationSpeed=RandRangeFloat(.9f,1.1f);
     if (profile->family==FusionBatchActionFamily::Hypno || profile->family==FusionBatchActionFamily::Doom ||
-        profile->family==FusionBatchActionFamily::Contact)
+        profile->family==FusionBatchActionFamily::Contact || profile->family==FusionBatchActionFamily::Passive)
     { plant->SetSleeping(false); plant->mWakeUpCounter=0; }
     if (profile->family==FusionBatchActionFamily::Doom || profile->family==FusionBatchActionFamily::Jalapeno)
     {
@@ -511,7 +511,7 @@ bool UpdateNativeBatchAction(Plant* plant)
     if (family==FusionBatchActionFamily::ManualFume)
     { if (plant->mLaunchCounter>0) --plant->mLaunchCounter; return true; }
     if (family==FusionBatchActionFamily::Squash) { Squash(plant); return true; }
-    if (family==FusionBatchActionFamily::Doom || family==FusionBatchActionFamily::Jalapeno || family==FusionBatchActionFamily::Hypno) return true;
+    if (family==FusionBatchActionFamily::Doom || family==FusionBatchActionFamily::Jalapeno || family==FusionBatchActionFamily::Hypno || family==FusionBatchActionFamily::Passive) return true;
     auto* data=GetNativePlantData(plant);
     if (family==FusionBatchActionFamily::Threepeater && plant->mState==STATE_READY && !plant->mStateCountdown)
     { Emit(plant,FusionUsesSource41Plant(data->kind)?Timing(plant)->projectileKind:0,plant->mRow); plant->mState=STATE_NOTREADY; }

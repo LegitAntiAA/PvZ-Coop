@@ -1,6 +1,7 @@
 #include "FusionCatalogTests.h"
 #include "../../Lawn/Fusion/FusionCatalog.h"
 #include "../../Lawn/Fusion/FusionRecipe.h"
+#include "../../Lawn/Fusion/FusionBaseFixed41.generated.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -43,7 +44,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
         CHECK(entry && FusionFindPlant(entry->id) && FusionFindPlant(entry->id)->hasAlmanac);
         if (entry && !*entry->costUtf8) ++emptyPlantCost;
     }
-    CHECK(emptyPlantCost == 185);
+    CHECK(emptyPlantCost == 184);
     // Exact sparse membership of the original LawnStrings plant table.
     for (int id = 0; id <= 1193; ++id)
     {
@@ -167,7 +168,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     const int source41Ids[]={0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
     size_t source41Count=0;
     for(size_t i=0;i<FusionPlantCount();++i)source41Count+=FusionUsesSource41Plant(FusionPlantAt(i)->id)?1:0;
-    CHECK(source41Count==88);
+    CHECK(source41Count==90);
     for(int id:source41Ids)CHECK(FusionUsesSource41Plant(id));
     for(int id:{1065,1158,1159,1160,1172})CHECK(FusionUsesSource41Plant(id));
     for(int id:{-1,22,934,1030,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
@@ -184,6 +185,17 @@ FusionCatalogTestResult RunFusionCatalogTests()
     CHECK(FusionFindBullet(108)&&std::strcmp(FusionFindBullet(108)->enumName,"Bullet_redIronPea")==0);
     CHECK(FusionFindBullet(109)&&std::strcmp(FusionFindBullet(109)->enumName,"Bullet_normalSun")==0);
     CHECK(!FusionFindBullet(104)&&!FusionFindBullet(106)&&!FusionFindBullet(110));
+    CHECK(FusionUsesSource41Plant(8)&&FusionUsesSource41Plant(1021));
+    for(uint16_t id:{8,28,1021,1376})
+    {
+        CHECK(SourceFixed41BloodEligible(id,FusionUsesSource41Plant(id)));
+        CHECK(!SourceFixed41BloodEligible(id,false));
+    }
+    CHECK(SourceFixed41CertificateFor(33)==SourceFixed41Certificate::Held);
+    CHECK(!SourceFixed41BloodEligible(65535,true));
+    CHECK(FindFusionRecipe(6,3)&&FindFusionRecipe(6,3)->result==1021);
+    CHECK(!FindFusionRecipe(3,6)||FindFusionRecipe(3,6)->result!=1021);
+
     CHECK(FusionUsesSource41Plant(28)&&FusionUsesSource41Plant(1376));
     CHECK(FusionPlantAt(311)->id==1376&&FusionPlantAlmanacAt(306)->id==1376);
     CHECK(FusionBulletAt(105)->id==177&&FusionBulletAt(117)->id==201&&FusionBulletAt(118)->id==202);

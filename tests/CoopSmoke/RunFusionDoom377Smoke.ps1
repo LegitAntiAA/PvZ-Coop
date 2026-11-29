@@ -20,7 +20,7 @@ if(!$RepoPath){
 $RepoPath=[IO.Path]::GetFullPath($RepoPath)
 if(!$GameExe){$GameExe=Join-Path $RepoPath 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 if(!$ExpectedProtocol){
-    $header=Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn\Net\NetCommon.h') -Raw
+    $header=Get-Content -LiteralPath (Join-Path $RepoPath 'Lawn\Net\NetCommon.cpp') -Raw
     $version=[regex]::Match($header,'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
     if(!$version.Success){throw 'Cannot read expected protocol.'}
     $ExpectedProtocol=[int]$version.Groups[1].Value

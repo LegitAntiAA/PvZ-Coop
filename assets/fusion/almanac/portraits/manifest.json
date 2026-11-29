@@ -813,17 +813,18 @@
       "1021": {
         "id": 1021,
         "package": "plants/1021/animation.json",
-        "packageSha256": "9fed6246fb0fa9a9eece56bd19ffb8235e996db1f961b58f6a0b8acae8a5e4db",
+        "packageSha256": "d31420bf5d682a5657ca8a43e9cd6e9cf1bc0489abdeb7c6182ff9c28c2959f9",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/_mixer/puffnut/PuffNutPreview.prefab",
+        "sourcePrefab": "Resources/Plants/_Mixer/PuffNut/PuffNutpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.2580000042915344,
-          "maxY": 0.26774999499320984,
-          "minX": -0.2580000042915344,
-          "minY": -0.26774999499320984
+          "maxX": 0.26100000143051144,
+          "maxY": 0.27149999141693115,
+          "minX": -0.26100000143051144,
+          "minY": -0.26999999284744264
         }
       },
       "1022": {
@@ -4764,17 +4765,18 @@
       "8": {
         "id": 8,
         "package": "plants/8/animation.json",
-        "packageSha256": "79f068c3ee1ed541cd63db29b2e920ed6e07065154815e1577817da7e99126c0",
+        "packageSha256": "59304b310bb12f3a5e86e23fd500dc12236d91431155c1747e868e3be53b3d69",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/hypnoshroom/HypnoShroomPreview.prefab",
+        "sourcePrefab": "Resources/Plants/HypnoShroom/HypnoShroompreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
           "maxX": 0.4320000171661377,
-          "maxY": 0.5955000042915344,
+          "maxY": 0.6,
           "minX": -0.4320000171661377,
-          "minY": -0.5895000100135803
+          "minY": -0.5880000114440918
         }
       },
       "9": {
@@ -6753,8 +6755,8 @@
   },
   "schema": 1,
   "source41Projection": {
-    "cohortSha256": "802037fde9ac3c2a53e3fd8e7c636121598a8ad5b69f664e5989b1ac8a940c3c",
-    "nativePackageTableSha256": "10f50a9402b272c1d21ee9336ef627fdb4dcd0737f214b1590dbfda0baa94535",
+    "cohortSha256": "80dd5295d487e33d33a0195d2da95caca9610def7c463d28d614c169dc5eecd0",
+    "nativePackageTableSha256": "2c4e901011ef6819e091c6aeeba6fa3c3898a77c35ba73cee18a7eab7e5a3bc7",
     "plants": [
       {
         "kind": 0,
@@ -6780,6 +6782,11 @@
         "kind": 7,
         "package": "portrait-source41-7",
         "sha256": "ffb1c58683c04b900e94e35aa05a5eeb64d6e5617d7f028391694295db89a052"
+      },
+      {
+        "kind": 8,
+        "package": "portrait-source41-8",
+        "sha256": "59304b310bb12f3a5e86e23fd500dc12236d91431155c1747e868e3be53b3d69"
       },
       {
         "kind": 9,
@@ -6855,6 +6862,11 @@
         "kind": 1020,
         "package": "portrait-batch-1020",
         "sha256": "6ac51286a0642e9bef6f38a94da4a693692fc19e4ec6582e7826ff5bae6643c5"
+      },
+      {
+        "kind": 1021,
+        "package": "portrait-source41-1021",
+        "sha256": "d31420bf5d682a5657ca8a43e9cd6e9cf1bc0489abdeb7c6182ff9c28c2959f9"
       },
       {
         "kind": 1023,
@@ -7211,8 +7223,8 @@
   },
   "sourceBinarySha256": "b19cfc30b2061514689a93191a979e76335dd02f5c12e550e1bb62de9578b94f",
   "staticOnly": true,
-  "textureBytes": 115661904,
-  "textureCount": 442,
+  "textureBytes": 115844120,
+  "textureCount": 444,
   "textures": {
     "plants/0/textures/8ace702f8a4d.png": {
       "bytes": 60320,
@@ -7241,6 +7253,10 @@
     "plants/1020/textures/c589906615dc.png": {
       "bytes": 144813,
       "sha256": "c589906615dce42eb5918b24c0b3acb1792946a148b2a9441bb337687b48b6f3"
+    },
+    "plants/1021/textures/66f4515be093.png": {
+      "bytes": 93006,
+      "sha256": "66f4515be0931c8f96b0af2ce709cb163d456d55de698cf3dc6ab0ebd3330d82"
     },
     "plants/1023/textures/c8deb23803d1.png": {
       "bytes": 158511,
@@ -7557,6 +7573,10 @@
     "plants/7/textures/63c3a6d5ec88.png": {
       "bytes": 169678,
       "sha256": "63c3a6d5ec889b81329d453bb33f33ec575c871bb6fc219f22b258a5f99fed34"
+    },
+    "plants/8/textures/54838cef62a3.png": {
+      "bytes": 89210,
+      "sha256": "54838cef62a3f3ef33bd397427240204dbee5b0e729b35bc1e9bf34e01ea38f3"
     },
     "plants/9/textures/216c9f63e0de.png": {
       "bytes": 40868,

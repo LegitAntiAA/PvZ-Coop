@@ -16,7 +16,7 @@ $ErrorActionPreference='Stop';$npcBaseKind=$BaseKind;if($npcBaseKind -eq 1 -and 
     -TimeoutSeconds $TimeoutSeconds -Port $Port -Seed $Seed -HostWindowWidth $npcHostWidth -ClientWindowWidth $npcClientWidth
 if($HostWindowWidth -ne $npcHostWidth -or $ClientWindowWidth -ne $npcClientWidth){throw 'Shared helper changed requested widths.'}
 $npcRepo=Get-NormalizedPath (Join-Path $PSScriptRoot '..\..')
-$npcProtocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $npcRepo 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+$npcProtocolMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $npcRepo 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
 $npcSchemaMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $npcRepo 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)')
 if(-not $npcProtocolMatch.Success -or -not $npcSchemaMatch.Success){throw 'Cannot read current protocol/native snapshot schema.'}
 $npcExpectedProtocol=[int]$npcProtocolMatch.Groups[1].Value;$npcExpectedSchema=[int]$npcSchemaMatch.Groups[1].Value

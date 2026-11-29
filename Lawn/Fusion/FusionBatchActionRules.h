@@ -7,7 +7,7 @@
 
 namespace LawnFusion
 {
-enum class FusionBatchActionFamily { Hypno, Doom, Jalapeno, Squash, Caltrop, Scaredy, AdaptiveFume, Threepeater, Contact, ManualFume, ForwardFume, Gloom };
+enum class FusionBatchActionFamily { Hypno, Doom, Jalapeno, Squash, Caltrop, Scaredy, AdaptiveFume, Threepeater, Contact, ManualFume, ForwardFume, Gloom, Passive };
 struct FusionBatchActionProfile
 {
     uint16_t kind;
@@ -18,6 +18,8 @@ struct FusionBatchActionProfile
     double muzzleYFromShadow = 0;
 };
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind);
+// Source descriptor only; the native lookup applies the catalog cohort gate.
+const FusionBatchActionProfile* FindFusionSource41PassiveBatchProfile(uint16_t kind);
 bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shotCount,uint16_t rageTicks,uint16_t bagCount,uint8_t mode,bool source41=false);
 struct FusionScaredyFearTiming { int lowering=0, event=0, raising=0; };
 bool TryGetFusionScaredyFearTiming(uint16_t kind,float animationSpeed,FusionScaredyFearTiming& result);

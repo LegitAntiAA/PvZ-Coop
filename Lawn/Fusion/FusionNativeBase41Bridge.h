@@ -62,7 +62,9 @@ public:
     bool AppliesToSourceKind41(uint16_t) const;
 };
 // Source Plant.FixedUpdate mechanical subphase only; Root invokes once from
-// the existing native100Hz Plant update. Current generated scope iscohort71.
+// the existing native100Hz Plant update. Existing source admission intersects
+// generated, body-pinned FixedUpdate base-phase certificates; unknown overrides
+// remain held. This does not implement the rest of a subclass FixedUpdate.
 // Returns true only when the damage callback retired/replaced the actor.
 bool ApplyNativeSource41BaseFixedBlood41(Plant*);
 }

@@ -114,17 +114,12 @@
     {
       "group": "plants",
       "id": 8,
-      "prefab": "Resources/plants/hypnoshroom/HypnoShroomPreview.prefab",
+      "prefab": "Resources/Plants/HypnoShroom/HypnoShroompreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 96,
-        "id": 8,
-        "loadVA": "0x18039b942",
-        "missingAsset": false,
-        "prefab": "Resources/plants/hypnoshroom/HypnoShroomPreview.prefab",
-        "resourcePath": "Plants/HypnoShroom/HypnoShroomPreview",
-        "storeVA": "0x18039b95e",
-        "stringReferenceVA": "0x18039b93b"
+        "prefab": "Resources/Plants/HypnoShroom/HypnoShroompreview.prefab",
+        "sha256": "1ce5b984e30fc1e6003204c3b6d13dd49ca229986ae652905fb492bd0741bec5"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -1756,17 +1751,12 @@
     {
       "group": "plants",
       "id": 1021,
-      "prefab": "Resources/plants/_mixer/puffnut/PuffNutPreview.prefab",
+      "prefab": "Resources/Plants/_Mixer/PuffNut/PuffNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8200,
-        "id": 1021,
-        "loadVA": "0x18039d91f",
-        "missingAsset": false,
-        "prefab": "Resources/plants/_mixer/puffnut/PuffNutPreview.prefab",
-        "resourcePath": "Plants/_Mixer/PuffNut/PuffNutPreview",
-        "storeVA": "0x18039d941",
-        "stringReferenceVA": "0x18039d918"
+        "prefab": "Resources/Plants/_Mixer/PuffNut/PuffNutpreview.prefab",
+        "sha256": "e5f218936d57774cc461bb47edc326678801c656757dac83a1621d9b8d3d630a"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },

@@ -8940,7 +8940,10 @@ void Zombie::EatPlant(Plant* thePlant)
     if (mZombiePhase == ZombiePhase::PHASE_SQUASH_PRE_LAUNCH)
         return;
 
-    if ((thePlant->mSeedType == SeedType::SEED_JALAPENO && !LawnFusion::IsNativeFireAction(thePlant)) ||
+    // Source-owned bite reactions run below. Native seed types are rendering/
+    // behavior adapters and must not suppress those callbacks via Classic rules.
+    const bool sourcePlantEat41=LawnFusion::NativeSourceEatEffect41OwnsReaction(this,thePlant);
+    if (!sourcePlantEat41 && ((thePlant->mSeedType == SeedType::SEED_JALAPENO && !LawnFusion::IsNativeFireAction(thePlant)) ||
         thePlant->mSeedType == SeedType::SEED_CHERRYBOMB || 
         thePlant->mSeedType == SeedType::SEED_DOOMSHROOM ||
         thePlant->mSeedType == SeedType::SEED_ICESHROOM || 
@@ -8953,24 +8956,24 @@ void Zombie::EatPlant(Plant* thePlant)
         || thePlant->mSeedType == SeedType::SEED_CHERRYHOVERBOMB ||
         thePlant->mSeedType == SeedType::SEED_TIMESTOPPER
 #endif
-        )
+        ))
     {
         if (!thePlant->mIsAsleep)
         {
             return;
         }
     }
-    if (thePlant->mSeedType == SeedType::SEED_POTATOMINE && thePlant->mState != PlantState::STATE_NOTREADY)
+    if (!sourcePlantEat41 && thePlant->mSeedType == SeedType::SEED_POTATOMINE && thePlant->mState != PlantState::STATE_NOTREADY)
     {
         return;
     }
 
     bool triggered = false;
-    if (thePlant->mSeedType == SeedType::SEED_BLOVER)
+    if (!sourcePlantEat41 && thePlant->mSeedType == SeedType::SEED_BLOVER)
     {
         triggered = true;
     }
-    if (thePlant->mSeedType == SeedType::SEED_ICESHROOM  && !thePlant->mIsAsleep)
+    if (!sourcePlantEat41 && thePlant->mSeedType == SeedType::SEED_ICESHROOM  && !thePlant->mIsAsleep)
     {
         triggered = true;
     }

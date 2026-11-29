@@ -1,6 +1,6 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param([string]$GameExe='', [string]$ArtifactsRoot='', [int]$TimeoutSeconds=240,[switch]$Victory,[switch]$DayResources,[switch]$SolarShots,[switch]$DayActors,[switch]$DayCombat,[switch]$GrassFamilies284,[switch]$Jackson291,[switch]$PoleActors,[switch]$Lesson4,[switch]$Lesson4Victory,[switch]$Lesson78,[switch]$Lesson1315,[switch]$Puff280,[switch]$Night10,[switch]$DayLimbs,[switch]$Adventure56,[switch]$FieldBiomes,[switch]$Eat41,[switch]$FunctionsOnly,[ValidateSet(800,1066)][int]$ClientWindowWidth=800)
+param([string]$GameExe='', [string]$ArtifactsRoot='', [int]$TimeoutSeconds=240,[switch]$Victory,[switch]$DayResources,[switch]$SolarShots,[switch]$DayActors,[switch]$DayCombat,[switch]$GrassFamilies284,[switch]$Jackson291,[switch]$PoleActors,[switch]$Lesson4,[switch]$Lesson4Victory,[switch]$Lesson78,[switch]$Lesson1315,[switch]$Puff280,[switch]$Night10,[switch]$DayLimbs,[switch]$Adventure56,[switch]$FieldBiomes,[switch]$Eat41,[ValidateSet(1024,8,1021)][int]$Eat41Plant=1024,[switch]$FunctionsOnly,[ValidateSet(800,1066)][int]$ClientWindowWidth=800)
 function Assert-Eat41Peer([string]$Text,[string]$Role){
  if($Text-match 'SMOKE_FAIL|TRACE_EVIDENCE_INCOMPLETE|TRACE_QUEUE_OVERFLOW|Fusion native Batch hypnotize kind=1024|snapshot[^\r\n]*reject'){throw 'Eat41 rejected/incomplete evidence.'}
  $setup=[regex]::Match($Text,('SMOKE_EAT41_SETUP role='+$Role+' mode=0 level=1 validation=0 plant=([1-9]\d*) token=([1-9]\d*) biter=([1-9]\d*) biterToken=([1-9]\d*) hp=([1-9]\d*) freeFactory=1 progressionUnearned=1 statWrites=0 clockWrites=0 RNGWrites=0'))
@@ -16,7 +16,39 @@ function Assert-Eat41Peer([string]$Text,[string]$Role){
  return (($setup.Groups[1..4].Value-join ':')+';'+$pause.Groups[1].Value)
 }
 
+
+function Assert-Passive3Peer([string]$Text,[string]$Role,[int]$Kind){
+ if($Kind-notin @(8,1021)){throw 'Unsupported explicit Passive3 kind.'}
+ if($Text-match 'SMOKE_FAIL|TRACE_EVIDENCE_INCOMPLETE|TRACE_QUEUE_OVERFLOW|snapshot[^\r\n]*reject'){throw 'Passive3 rejected/incomplete evidence.'}
+ $setup=[regex]::Match($Text,('SMOKE_PASSIVE3_SETUP role='+$Role+' kind='+$Kind+' mode=0 level=1 validation=0 plant=([1-9]\d*) token=([1-9]\d*) biter=([1-9]\d*) biterToken=([1-9]\d*) hp=([1-9]\d*) freeFactory=1 progressionUnearned=1 paidAcquisition=0 statWrites=0 clockWrites=0 RNGWrites=0 biterHP=([1-9]\d*)'))
+ if(!$setup.Success){throw 'Passive3 actual mode0 free setup missing.'}
+ $expectedHP=if($Kind-eq 1021){2000}else{300};if([int]$setup.Groups[5].Value-ne $expectedHP){throw 'Passive3 normal source HP differs.'}
+ $identity='plant='+$setup.Groups[1].Value+' token='+$setup.Groups[2].Value+' biter='+$setup.Groups[3].Value+' biterToken='+$setup.Groups[4].Value
+ $draw=[regex]::Match($Text,('SMOKE_PASSIVE3_DRAW role='+$Role+' kind='+$Kind+' plant='+$setup.Groups[1].Value+' token='+$setup.Groups[2].Value+' alpha=(\d+) actualNativeDraw=1'))
+ if(!$draw.Success-or [int]$draw.Groups[1].Value-lt 16){throw 'Passive3 actual same-generation source draw missing/blank.'}
+ $pause=[regex]::Match($Text,('SMOKE_PASSIVE3_PAUSE role='+$Role+' kind='+$Kind+' state=([^\s]+) tick=\d+ frozen=1 canonicalShared=1'));if(!$pause.Success){throw 'Passive3 actual precontact pause missing.'}
+ $combat=[regex]::Match($Text,('SMOKE_PASSIVE3_COMBAT role='+$Role+' kind='+$Kind+' '+$identity+' initialHP=(\d+) hp=(\d+) loss=(\d+) deltas=(\d+) MC=(0|1) plantRetired=(0|1) biterHP=([1-9]\d*) sameGeneration=1 state=([^\s]+)'))
+ if(!$combat.Success-or [int]$combat.Groups[1].Value-ne $expectedHP-or $combat.Groups[7].Value-ne $setup.Groups[6].Value){throw 'Passive3 actual same-generation combat missing.'}
+ $pauseExpected=($setup.Groups[1..2].Value-join ':')+':'+$expectedHP+':'+($setup.Groups[3..4].Value-join ':')+':'+$setup.Groups[6].Value+':0'
+ $combatExpected=($setup.Groups[1..2].Value-join ':')+':'+$combat.Groups[2].Value+':'+($setup.Groups[3..4].Value-join ':')+':'+$setup.Groups[6].Value+':'+$combat.Groups[5].Value
+ if($pause.Groups[1].Value-ne $pauseExpected-or $combat.Groups[8].Value-ne $combatExpected){throw 'Passive3 pause/combat canonical fields differ from owned generations.'}
+ if($Kind-eq 8){
+  if([int]$combat.Groups[2].Value-ne 0-or $combat.Groups[5].Value-ne '1'-or $combat.Groups[6].Value-ne '1'){throw 'Passive3 Hypno must retire plant and retain live friendly biter.'}
+  if($Role-eq 'host'-and $Text-notmatch ('SMOKE_EAT41_APPLY role=host '+$identity+' reaction=MindControlDie result=ActorsRetired control=0 plantDieReason=0 MC=1 mode=0 validation=0')){throw 'Actual ordered MC/PlantDie reason0 marker missing.'}
+ }else{
+  $debits=@([regex]::Matches($Text,('SMOKE_PASSIVE3_DEBIT role='+$Role+' kind='+$Kind+' '+$identity+' before=(\d+) after=(\d+) sameGeneration=1 MC=0 alive=1')))
+  if(@($debits|Where-Object {[int]$_.Groups[1].Value-gt [int]$_.Groups[2].Value-and [int]$_.Groups[2].Value-gt 0}).Count-lt 2){throw 'Passive3 two natural positive health debits missing.'}
+  $last=$expectedHP;$sum=0;foreach($debit in $debits){$before=[int]$debit.Groups[1].Value;$after=[int]$debit.Groups[2].Value;if($before-ne $last-or $after-ge $before-or $after-le 0){throw 'Passive3 health debits are not a continuous positive chain.'};$sum+=$before-$after;$last=$after}
+  if($last-ne [int]$combat.Groups[2].Value-or $sum-ne [int]$combat.Groups[3].Value){throw 'Passive3 debit sum differs from actual combat.'}
+  if([int]$combat.Groups[2].Value-le 0-or [int]$combat.Groups[3].Value-ne ($expectedHP-[int]$combat.Groups[2].Value)-or [int]$combat.Groups[4].Value-lt 2-or $combat.Groups[5].Value-ne '0'-or $combat.Groups[6].Value-ne '0'){throw 'Passive3 NoEffect health/generation/MC differs.'}
+  if($Role-eq 'host'){$apply=@([regex]::Matches($Text,('SMOKE_EAT41_APPLY role=host '+$identity+' reaction=NoEffect result=ContinueBite damage=([1-9]\d*) mode=0 validation=0')));if($apply.Count-lt 2-or [int]$combat.Groups[3].Value-lt 2*[int]$apply[0].Groups[1].Value){throw 'Passive3 actual NoEffect damage markers missing.'}}
+ }
+ if($Text-notmatch ('SMOKE_PASSIVE3_COMPLETE role='+$Role+' kind='+$Kind+' mode=0 level=1 actualAdventureBoot=1 freeFactory=1 paidAcquisition=0 naturalBite=1 pauseResume=1 statWrites=0 clockWrites=0 RNGWrites=0')){throw 'Passive3 completion missing.'}
+ return (($setup.Groups[1..4].Value-join ':')+';'+$pause.Groups[1].Value+';'+$combat.Groups[8].Value)
+}
+
 if($FunctionsOnly){return}
+if($Eat41Plant-ne 1024-and !$Eat41){throw "Eat41Plant requires the separate Eat41 scenario."}
 if($Eat41 -and ($Jackson291 -or $Lesson1315 -or $Night10 -or $Puff280 -or $Lesson78 -or $Lesson4Victory -or $Lesson4 -or $FieldBiomes -or $Adventure56 -or $DayLimbs -or $PoleActors -or $DayCombat -or $DayActors -or $GrassFamilies284 -or $Victory -or $SolarShots -or $DayResources)){throw "Eat41 is a separate actual mode0 Adventure case."}
 
 if($Jackson291){if($GrassFamilies284 -or $DayCombat -or $DayActors -or $Night10){throw 'Jackson291 is a separate source Night cohort.'};$DayActors=$true;if($TimeoutSeconds -lt 540){$TimeoutSeconds=540}}
@@ -38,11 +70,11 @@ if($PoleActors -and ($DayActors -or $Victory -or $SolarShots -or $DayResources))
 if($DayActors -and ($Victory -or $SolarShots -or $DayResources)){throw 'DayActors is a separate native NPC scenario.'}
 if(($Victory -or $DayCombat) -and $TimeoutSeconds -lt 660){$TimeoutSeconds=660}
 $sourceClientWidth273=$ClientWindowWidth
-$sourceScenario273=if($Eat41){'SourceEat41-1024'}elseif($Jackson291){'SourceJackson291'}elseif($Lesson1315){'SourceLesson1315_288'}elseif($Night10){'SourceNight10_282'}elseif($Puff280){'SourcePuff280'}elseif($Lesson78){'SourceLesson78_278'}elseif($Lesson4Victory){'SourceLesson4Victory278'}elseif($FieldBiomes){'NativeField277'}elseif($Adventure56){'SourceAdventure56_277'}elseif($DayLimbs){'SourceDayLimbs276'}elseif($Lesson4){'SourceLesson4_275'}elseif($PoleActors){'SourcePole275'}elseif($GrassFamilies284){'SourceGrassFamilies284'}elseif($DayCombat){'SourceDay275-Combat'}elseif($DayActors){'SourceDay274-NPC'}elseif($Victory){'SourceAdventure273-Victory'}elseif($SolarShots){'SourceAdventure273-Solar'}else{'SourceAdventure273-Opening'}
+$sourceScenario273=if($Eat41){'SourceEat41-'+$Eat41Plant}elseif($Jackson291){'SourceJackson291'}elseif($Lesson1315){'SourceLesson1315_288'}elseif($Night10){'SourceNight10_282'}elseif($Puff280){'SourcePuff280'}elseif($Lesson78){'SourceLesson78_278'}elseif($Lesson4Victory){'SourceLesson4Victory278'}elseif($FieldBiomes){'NativeField277'}elseif($Adventure56){'SourceAdventure56_277'}elseif($DayLimbs){'SourceDayLimbs276'}elseif($Lesson4){'SourceLesson4_275'}elseif($PoleActors){'SourcePole275'}elseif($GrassFamilies284){'SourceGrassFamilies284'}elseif($DayCombat){'SourceDay275-Combat'}elseif($DayActors){'SourceDay274-NPC'}elseif($Victory){'SourceAdventure273-Victory'}elseif($SolarShots){'SourceAdventure273-Solar'}else{'SourceAdventure273-Opening'}
 $ErrorActionPreference='Stop'
 $repoPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$sourceProtocolMatch273=[regex]::Match((Get-Content -LiteralPath (Join-Path $repoPath 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
-if(!$sourceProtocolMatch273.Success){throw 'Cannot read current protocol from NetCommon.h.'}
+$sourceProtocolMatch273=[regex]::Match((Get-Content -LiteralPath (Join-Path $repoPath 'Lawn/Net/NetCommon.cpp') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+if(!$sourceProtocolMatch273.Success){throw 'Cannot read current protocol from NetCommon.cpp.'}
 $sourceProtocol273=[int]$sourceProtocolMatch273.Groups[1].Value
 if(!$GameExe){$GameExe=Join-Path $repoPath 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $repoPath 'work\fusion\stage273\opening'}
@@ -60,6 +92,7 @@ foreach($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_FUSION_SOURCE2
     $environment[$name]=[Environment]::GetEnvironmentVariable($name,'Process')
 }
 $environment['PVZ_COOP_SMOKE_FUSION_EAT41']=[Environment]::GetEnvironmentVariable('PVZ_COOP_SMOKE_FUSION_EAT41','Process')
+$environment['PVZ_COOP_SMOKE_FUSION_EAT41_PLANT']=[Environment]::GetEnvironmentVariable('PVZ_COOP_SMOKE_FUSION_EAT41_PLANT','Process')
 $environment['PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY']=[Environment]::GetEnvironmentVariable('PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY','Process')
 $environment['PVZ_COOP_SMOKE_FUSION_PUFF280']=[Environment]::GetEnvironmentVariable('PVZ_COOP_SMOKE_FUSION_PUFF280','Process')
 $environment['PVZ_COOP_SMOKE_FUSION_PUFF280_NIGHT281']=[Environment]::GetEnvironmentVariable('PVZ_COOP_SMOKE_FUSION_PUFF280_NIGHT281','Process')
@@ -86,7 +119,7 @@ try{
         Write-SmokeManifest -Path (Join-Path $root 'smoke.ini') -Role $role -Nickname ('Source273'+$role) -AppDataDirectory $appDir -ConfigPath (Join-Path $root 'coop.ini') -LogDirectory $logDir -ResultPath (Join-Path $root 'result.json') -SelectedPort $port -SelectedMode fusion_validation -SelectedLevel 1 -SelectedSeed 424242 -SelectedTimeoutMs ($TimeoutSeconds*1000) -RequiredSnapshots 8 -SelectedSkipIntro 0
     }
     foreach($name in $environment.Keys){[Environment]::SetEnvironmentVariable($name,$null,'Process')}
-    if($Eat41){$env:PVZ_COOP_SMOKE_FUSION_EAT41='1';$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'}
+    if($Eat41){$env:PVZ_COOP_SMOKE_FUSION_EAT41='1';$env:PVZ_COOP_SMOKE_FUSION_EAT41_PLANT=[string]$Eat41Plant;$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'}
     $env:PVZ_COOP_SMOKE_FUSION_NATIVE='1';$env:PVZ_COOP_SMOKE_HIDE_CONTROL_CHAT='1'
     if(!$FieldBiomes){$env:PVZ_COOP_SMOKE_FUSION_SOURCE273='1'}
     if($DayActors){$env:PVZ_COOP_SMOKE_FUSION_DAY274='1'}
@@ -118,7 +151,7 @@ try{
         foreach($role in @('host','client')){
             $logs=if($role -eq 'host'){$hostLogs}else{$clientLogs}
             $process=if($role -eq 'host'){$hostProcess}else{$clientProcess}
-            Wait-ForLogPattern -LogDirectory $logs -Pattern ($(if($Eat41){'SMOKE_EAT41_COMPLETE role='}else{'SMOKE_FIELD277_COMPLETE role='})+$role+'\b') -Process $process -Role $role -TimeoutSeconds 10
+            Wait-ForLogPattern -LogDirectory $logs -Pattern ($(if($Eat41){$(if($Eat41Plant-eq 1024){'SMOKE_EAT41_COMPLETE role='}else{'SMOKE_PASSIVE3_COMPLETE role='})}else{'SMOKE_FIELD277_COMPLETE role='})+$role+'\b') -Process $process -Role $role -TimeoutSeconds 10
         }
     }
 }catch{$failure=$_.Exception.Message}
@@ -134,10 +167,10 @@ if(!$failure){
         foreach($role in @('host','client')){
             $log=if($role -eq 'host'){$hostText}else{$clientText};$root=if($role -eq 'host'){$hostDir}else{$clientDir}
             if($log -match 'SMOKE_FAIL|native Fusion snapshot (encode|preflight) rejected|Day274 snapshot allocation rejected|seq-gap|Adventure273 stopped'){throw ('Source rejection or failed input on '+$role)}
-            $proof=if($Eat41){'SMOKE_EAT41_COMPLETE role='+$role+'\b'}elseif($Jackson291){'SMOKE_JACKSON291_COMPLETE role='+$role+'\b'}elseif($Lesson1315){'SMOKE_LESSON1315_288_COMPLETE role='+$role+'\b'}elseif($Lesson78){'SMOKE_LESSON78_278_COMPLETE role='+$role+'\b'}elseif($Lesson4Victory){'SMOKE_LESSON4_VICTORY278_COMPLETE role='+$role+'\b'}elseif($FieldBiomes){'SMOKE_FIELD277_COMPLETE role='+$role+'\b'}elseif($Adventure56){'SMOKE_ADVENTURE56_277_COMPLETE role='+$role+'\b'}elseif($DayLimbs){'SMOKE_LIMBS276_COMPLETE role='+$role+'\b'}elseif($Lesson4){'SMOKE_LESSON4_275_COMPLETE role='+$role+'\b'}elseif($PoleActors){'SMOKE_POLE275_COMPLETE role='+$role+'\b'}elseif($GrassFamilies284){'SMOKE_GRASS284_COMPLETE role='+$role+'\b'}elseif($DayCombat){'SMOKE_DAY275_COMPLETE role='+$role+'\b'}elseif($DayActors){'SMOKE_DAY274_COMPLETE role='+$role+'\b'}elseif($Victory){'SMOKE_SOURCE273_VICTORY_COMPLETE role='+$role}elseif($SolarShots){'SMOKE_SOURCE273_SOLAR_COMPLETE role='+$role+'\b[^\r\n]*kind=8 damage=100 sunOnHit=5 naturallyFired=1'}else{'SMOKE_SOURCE273_COMPLETE role='+$role+'\b[^\r\n]*sourceLevel=1 wave=1/10[^\r\n]*sourceFullCampaign=0'}
+            $proof=if($Eat41){$(if($Eat41Plant-eq 1024){'SMOKE_EAT41_COMPLETE role='}else{'SMOKE_PASSIVE3_COMPLETE role='})+$role+'\b'}elseif($Jackson291){'SMOKE_JACKSON291_COMPLETE role='+$role+'\b'}elseif($Lesson1315){'SMOKE_LESSON1315_288_COMPLETE role='+$role+'\b'}elseif($Lesson78){'SMOKE_LESSON78_278_COMPLETE role='+$role+'\b'}elseif($Lesson4Victory){'SMOKE_LESSON4_VICTORY278_COMPLETE role='+$role+'\b'}elseif($FieldBiomes){'SMOKE_FIELD277_COMPLETE role='+$role+'\b'}elseif($Adventure56){'SMOKE_ADVENTURE56_277_COMPLETE role='+$role+'\b'}elseif($DayLimbs){'SMOKE_LIMBS276_COMPLETE role='+$role+'\b'}elseif($Lesson4){'SMOKE_LESSON4_275_COMPLETE role='+$role+'\b'}elseif($PoleActors){'SMOKE_POLE275_COMPLETE role='+$role+'\b'}elseif($GrassFamilies284){'SMOKE_GRASS284_COMPLETE role='+$role+'\b'}elseif($DayCombat){'SMOKE_DAY275_COMPLETE role='+$role+'\b'}elseif($DayActors){'SMOKE_DAY274_COMPLETE role='+$role+'\b'}elseif($Victory){'SMOKE_SOURCE273_VICTORY_COMPLETE role='+$role}elseif($SolarShots){'SMOKE_SOURCE273_SOLAR_COMPLETE role='+$role+'\b[^\r\n]*kind=8 damage=100 sunOnHit=5 naturallyFired=1'}else{'SMOKE_SOURCE273_COMPLETE role='+$role+'\b[^\r\n]*sourceLevel=1 wave=1/10[^\r\n]*sourceFullCampaign=0'}
             if($Night10){$proof='SMOKE_PUFF280_NIGHT_COMPLETE role='+$role+'\b'}elseif($Puff280){$proof='SMOKE_PUFF280_COMPLETE role='+$role+'\b'}
             if($log -notmatch $proof){throw ('Missing source scenario proof: '+$role)}
-            if($Eat41){[void](Assert-Eat41Peer $log $role)}
+            if($Eat41){if($Eat41Plant-eq 1024){[void](Assert-Eat41Peer $log $role)}else{[void](Assert-Passive3Peer $log $role $Eat41Plant)}}
             if($Night10){
                 foreach($part in @('STACK','MIXED')){
                     if([regex]::Matches($log,('SMOKE_PUFF280_NIGHT_'+$part+' role='+$role+'\b')).Count -ne 1){throw ('Missing or duplicate Night '+$part+' proof on '+$role)}
@@ -241,7 +274,7 @@ if(!$failure){
                 if($log -match 'Fusion Day limb276 (dropped|producer rejected) [^\r\n]*kind=10\b'){throw ('Jackson part effect refusal on '+$role)}
             }
             if($DayResources -and $log -notmatch ('SMOKE_SOURCE273_DAY_RESOURCES_COMPLETE role='+$role+' bodies=8 factoryFX=4 actorAdmission=0')){throw ('Missing native Day resource proof: '+$role)}
-            $frameNames=if($Eat41){@('chooser','eat41_setup','eat41_bitten','eat41_pause','eat41_resumed','eat41_complete')}elseif($Jackson291){@('chooser','cohort','blend','summon','dance','contact','death','paused')}elseif($Lesson1315){@('13_chooser','13_nut','13_tallnut','13_damaged','13_recover_fx','13_complete','15_chooser','15_prepared','15_combat','15_hp','15_cleared','15_complete')}elseif($Lesson78){@('7_chooser','7_prepared','7_gift_held','7_gift_used','7_enemy','7_defense','7_complete','8_chooser','8_prepared','8_cards','8_dying','8_bucket_held','8_iron','8_complete')}elseif($Lesson4Victory){@('chooser','opening','prepared','defenses','held','moved','complete','battle','finalwave','trophy','trophy_clicked','next5_chooser')}elseif($FieldBiomes){@('night_chooser','night_source','pool_chooser','pool_water','pool_paused','pool_resumed','fog_chooser','fog_water','fog_paused','fog_resumed','roof_chooser','roof_source','day_chooser','day_initial','day_client_fusion','day_host_native','day_complete')}elseif($Adventure56){@('level5_chooser','level5_initial','level5_purchases','level5_sun','level5_clienttool','level5_firstwaves','level5_paused','level6_chooser','level6_initial','level6_purchases','level6_sun','level6_clienttool','level6_firstwaves','level6_paused')}elseif($DayLimbs){@('case0_chooser','case0_cohort','case0_resource5033','case0_resource5035','case0_resource5037','case0_paused','case1_chooser','case1_cohort','case1_resource5063','case1_resource5064','case1_resource5065','case1_paused','case2_chooser','case2_cohort','case2_resource5059','case2_resource5011','case2_resource5010','case2_paused','case3_chooser','case3_cohort','case3_resource5059','case3_lethal','case3_paused')}elseif($Lesson4){@('chooser','opening','prepared','held','moved','complete')}elseif($PoleActors){@('chooser','cohort','jump','star','landed','paused')}elseif($GrassFamilies284){@('chooser','cohort','jump','backups','armor','paused')}elseif($DayCombat){@('combat0_chooser','combat0_start','combat0_chain21','combat0_chain22','combat0_chain23','combat0_chain2','combat1_chooser','combat1_start','combat1_bucket','combat2_chooser','combat2_start','combat2_armor107','combat2_hit11','combat2_bucket')}elseif($DayActors){@('chooser','cohort','moved','shots','paused')}elseif($Victory){@('chooser','initial','missions','defenses','gatling','battle','trophy','trophy_clicked','next2_chooser')}elseif($SolarShots){@('chooser','initial','missions','gatling','solar')}else{@('chooser','initial','missions','gatling','firstwave','paused')}
+            $frameNames=if($Eat41){if($Eat41Plant-eq 1024){@('chooser','eat41_setup','eat41_bitten','eat41_pause','eat41_resumed','eat41_complete')}else{@('chooser','passive41_setup','passive41_pause','passive41_resumed','passive41_combat','passive41_complete')}}elseif($Jackson291){@('chooser','cohort','blend','summon','dance','contact','death','paused')}elseif($Lesson1315){@('13_chooser','13_nut','13_tallnut','13_damaged','13_recover_fx','13_complete','15_chooser','15_prepared','15_combat','15_hp','15_cleared','15_complete')}elseif($Lesson78){@('7_chooser','7_prepared','7_gift_held','7_gift_used','7_enemy','7_defense','7_complete','8_chooser','8_prepared','8_cards','8_dying','8_bucket_held','8_iron','8_complete')}elseif($Lesson4Victory){@('chooser','opening','prepared','defenses','held','moved','complete','battle','finalwave','trophy','trophy_clicked','next5_chooser')}elseif($FieldBiomes){@('night_chooser','night_source','pool_chooser','pool_water','pool_paused','pool_resumed','fog_chooser','fog_water','fog_paused','fog_resumed','roof_chooser','roof_source','day_chooser','day_initial','day_client_fusion','day_host_native','day_complete')}elseif($Adventure56){@('level5_chooser','level5_initial','level5_purchases','level5_sun','level5_clienttool','level5_firstwaves','level5_paused','level6_chooser','level6_initial','level6_purchases','level6_sun','level6_clienttool','level6_firstwaves','level6_paused')}elseif($DayLimbs){@('case0_chooser','case0_cohort','case0_resource5033','case0_resource5035','case0_resource5037','case0_paused','case1_chooser','case1_cohort','case1_resource5063','case1_resource5064','case1_resource5065','case1_paused','case2_chooser','case2_cohort','case2_resource5059','case2_resource5011','case2_resource5010','case2_paused','case3_chooser','case3_cohort','case3_resource5059','case3_lethal','case3_paused')}elseif($Lesson4){@('chooser','opening','prepared','held','moved','complete')}elseif($PoleActors){@('chooser','cohort','jump','star','landed','paused')}elseif($GrassFamilies284){@('chooser','cohort','jump','backups','armor','paused')}elseif($DayCombat){@('combat0_chooser','combat0_start','combat0_chain21','combat0_chain22','combat0_chain23','combat0_chain2','combat1_chooser','combat1_start','combat1_bucket','combat2_chooser','combat2_start','combat2_armor107','combat2_hit11','combat2_bucket')}elseif($DayActors){@('chooser','cohort','moved','shots','paused')}elseif($Victory){@('chooser','initial','missions','defenses','gatling','battle','trophy','trophy_clicked','next2_chooser')}elseif($SolarShots){@('chooser','initial','missions','gatling','solar')}else{@('chooser','initial','missions','gatling','firstwave','paused')}
             if($Night10){$frameNames=@('chooser','stack','mixed','paused')}elseif($Puff280){$frameNames=@('chooser','day_actor','puffs','paused')}
             foreach($suffix in $frameNames){
                 $prefix=if($Jackson291){'fusion_jackson291_'}elseif($Lesson1315){'fusion_lesson1315_288_'}elseif($Lesson78){'fusion_lesson78_278_'}elseif($FieldBiomes){'fusion_field277_'}elseif($Adventure56){'fusion_adventure56_277_'}elseif($DayLimbs){'fusion_limbs276_'}elseif($Lesson4){'fusion_lesson4_275_'}elseif($PoleActors){'fusion_pole275_'}elseif($GrassFamilies284){'fusion_grass284_'}elseif($DayActors){'fusion_day274_'}else{'fusion_source273_'}
@@ -251,7 +284,7 @@ if(!$failure){
                 $frames+=$frame
             }
         }
-        if($Eat41){if((Assert-Eat41Peer $hostText host)-ne (Assert-Eat41Peer $clientText client)){throw 'Eat41 peer generation/pause state differs.'}}
+        if($Eat41){if($Eat41Plant-eq 1024){if((Assert-Eat41Peer $hostText host)-ne (Assert-Eat41Peer $clientText client)){throw 'Eat41 peer generation/pause state differs.'}}elseif((Assert-Passive3Peer $hostText host $Eat41Plant)-ne (Assert-Passive3Peer $clientText client $Eat41Plant)){throw 'Passive3 peer generation/pause/combat state differs.'}}
         if($GrassFamilies284){
             foreach($phase in @('INITIAL','PASSIVE','BACKUPS','RAGE','FOOT_SETUP','ARMOR','RETIRED','COMPLETE')){
                 $pattern='SMOKE_GRASS284_PROOF role=\w+ phase='+$phase+' hash=([0-9a-f]{8})\b'

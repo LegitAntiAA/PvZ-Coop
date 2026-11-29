@@ -5,7 +5,7 @@
     "plants": 307,
     "zombies": 92
   },
-  "declaredStaticTextures": 442,
+  "declaredStaticTextures": 444,
   "groups": {
     "plants": {
       "0": {
@@ -229,7 +229,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 15374,
+        "visiblePixels": 15044,
         "x": 800,
         "y": 480
       },
@@ -2407,7 +2407,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 12814,
+        "visiblePixels": 12757,
         "x": 0,
         "y": 160
       },
@@ -3608,7 +3608,7 @@
       "file": "plants_0.png",
       "height": 800,
       "key": 0,
-      "sha256": "1e1b7a4b16de3b4148e48700ecbb4d11d7c6ec07ddceeaf5a749962e8fc2a341",
+      "sha256": "67c9622acadab9e0e3ad9b4c5061235245b86b498f8aeb5423f8ca065263347d",
       "width": 1280
     },
     {
@@ -3622,7 +3622,7 @@
       "file": "plants_2.png",
       "height": 800,
       "key": 2,
-      "sha256": "9c966ce5d86e27d36e7d17e3e7de5358386272356d5ceb57d24599f1ecd5be4d",
+      "sha256": "5fa29d2d2d0bcb1a897e4dc34bca02f1e5adb20821d52e8062b6879bbdf5c9e6",
       "width": 1280
     },
     {
@@ -3694,8 +3694,8 @@
   "schema": 1,
   "sourceInputs": {
     "almanac/portraits/manifest.json": {
-      "bytes": 335792,
-      "sha256": "9836ab9f13ef8b28f110c3b9c332461b8bf609a0ec7a3f037f36dbaeaa962960"
+      "bytes": 336490,
+      "sha256": "6fcde054c8241dfd71568f283742d3e49f688bf236b0c3151c7c88d7126a2cc2"
     },
     "almanac/portraits/plants/0/animation.json": {
       "bytes": 31389,
@@ -3822,8 +3822,12 @@
       "sha256": "c589906615dce42eb5918b24c0b3acb1792946a148b2a9441bb337687b48b6f3"
     },
     "almanac/portraits/plants/1021/animation.json": {
-      "bytes": 32489,
-      "sha256": "9fed6246fb0fa9a9eece56bd19ffb8235e996db1f961b58f6a0b8acae8a5e4db"
+      "bytes": 34413,
+      "sha256": "d31420bf5d682a5657ca8a43e9cd6e9cf1bc0489abdeb7c6182ff9c28c2959f9"
+    },
+    "almanac/portraits/plants/1021/textures/66f4515be093.png": {
+      "bytes": 93006,
+      "sha256": "66f4515be0931c8f96b0af2ce709cb163d456d55de698cf3dc6ab0ebd3330d82"
     },
     "almanac/portraits/plants/1022/animation.json": {
       "bytes": 35038,
@@ -5106,8 +5110,12 @@
       "sha256": "63c3a6d5ec889b81329d453bb33f33ec575c871bb6fc219f22b258a5f99fed34"
     },
     "almanac/portraits/plants/8/animation.json": {
-      "bytes": 32542,
-      "sha256": "79f068c3ee1ed541cd63db29b2e920ed6e07065154815e1577817da7e99126c0"
+      "bytes": 32281,
+      "sha256": "59304b310bb12f3a5e86e23fd500dc12236d91431155c1747e868e3be53b3d69"
+    },
+    "almanac/portraits/plants/8/textures/54838cef62a3.png": {
+      "bytes": 89210,
+      "sha256": "54838cef62a3f3ef33bd397427240204dbee5b0e729b35bc1e9bf34e01ea38f3"
     },
     "almanac/portraits/plants/9/animation.json": {
       "bytes": 31094,
@@ -5889,10 +5897,6 @@
       "bytes": 270709,
       "sha256": "896ea5ee7e4e9b4e1b2eb503a4d4c69bcd846a883768ab771de11a03356675d6"
     },
-    "almanac/portraits/textures/8a11eb59cb5a1aa26345dee30413d58fc5264ef50e73077bfd536b6f701a5eb5.png": {
-      "bytes": 117172,
-      "sha256": "8a11eb59cb5a1aa26345dee30413d58fc5264ef50e73077bfd536b6f701a5eb5"
-    },
     "almanac/portraits/textures/8afadb72f07beab80280137e1d1a3117c3d2767d389922f55ec5ef6baf741d34.png": {
       "bytes": 142199,
       "sha256": "8afadb72f07beab80280137e1d1a3117c3d2767d389922f55ec5ef6baf741d34"
@@ -6272,10 +6276,6 @@
     "almanac/portraits/textures/e60ec4b8b2b8e0ed3057dde455b5a4acdc84b404c8c0d3d457d4b03cbdec1acd.png": {
       "bytes": 178657,
       "sha256": "e60ec4b8b2b8e0ed3057dde455b5a4acdc84b404c8c0d3d457d4b03cbdec1acd"
-    },
-    "almanac/portraits/textures/e65fc2741144fd7194788547c0747dfc51c30bd58d4d974482704ac33d8bf15c.png": {
-      "bytes": 147536,
-      "sha256": "e65fc2741144fd7194788547c0747dfc51c30bd58d4d974482704ac33d8bf15c"
     },
     "almanac/portraits/textures/e6cd51b28e1f4d352d6b686c66c8f843534b356e4dfd9ccda12c851fc7bc7576.png": {
       "bytes": 100793,
@@ -7314,7 +7314,7 @@
       "sha256": "c958b22b496fc7f3b1d5ef0c4912814aa7428be90138fa41df18c9ab2e6836a8"
     }
   },
-  "sourceManifestSha256": "9836ab9f13ef8b28f110c3b9c332461b8bf609a0ec7a3f037f36dbaeaa962960",
+  "sourceManifestSha256": "6fcde054c8241dfd71568f283742d3e49f688bf236b0c3151c7c88d7126a2cc2",
   "unavailable": 0,
   "verifiedStaticTextures": 377
 }

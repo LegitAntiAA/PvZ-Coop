@@ -17,6 +17,8 @@
 #include <thread>
 #include <windows.h>
 
+const uint32_t LawnNet::NET_PROTOCOL_VERSION = 79; // Source41 passive callbacks; FNS34 layout unchanged.
+
 bool LawnNet::NetNormalizeUtf8(const std::string& theInput, size_t theMaxBytes,
 	size_t theMaxCodePoints, bool theAllowSpaces, std::string& theOutput, bool theTrim)
 {

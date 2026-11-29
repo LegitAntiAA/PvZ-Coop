@@ -84,6 +84,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
         switch (action->family)
         {
         case FusionBatchActionFamily::Hypno: return SEED_HYPNOSHROOM;
+        case FusionBatchActionFamily::Passive: return SEED_WALLNUT; // Neutral native body; source art/HP/tags own the actor.
         case FusionBatchActionFamily::Doom: return SEED_DOOMSHROOM;
         case FusionBatchActionFamily::Jalapeno: return SEED_JALAPENO;
         case FusionBatchActionFamily::Squash: return SEED_SQUASH;
