@@ -157,6 +157,22 @@
       "sourceFieldsSha256": "6fc57676436eb4fc8585e731f6ddb0d26683598c3802ad97fb78af22297c9d45"
     },
     {
+      "id": 1001,
+      "name": "Cherryshooter",
+      "info": "Cherryshooter fires cherries that deal twice as much damage!\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>",
+      "introduce": "<align=left><color=black>\"You think I have red-hot anger issues? Me? Bah! You're red and hot! Your whole family is red!\" Cherryshooter despised being teased about the color of his head. But the jokes didn't last long. It was just a happy incident. After eating special cherries, Peashooter found himself turning red and hot, and surprisingly, he could shoot cherries.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "1c5638020e223b2da4a96d2912564967d9f08d400cb8be1b0f1669b51b23cbb0"
+    },
+    {
+      "id": 1008,
+      "name": "Cherrypeater",
+      "info": "Cherrypeater can fire two cherries at a time.\n\n<color=black>Damage: </color><color=#8B0000>40×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Tap to auto-fuse with a free Peashooter 15s after planting.</color>",
+      "introduce": "<align=left><color=black>Cherrypeater lives by the motto \"good things come in pairs.\" Whether it's fighting zombies or handing out presents, he does it all in twos. \"But come on,\" Repeater teased, \"those cherries of yours aren't even close to ripe.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Repeater + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "2ec82d04f6fb1c57f3f9ae1ac8c00d571ee4e2acb9c296a7a7b74e247226797b"
+    },
+    {
       "id": 1017,
       "name": "Gatling Cherry",
       "info": "Gatling Cherry fires 4 double damage cherries at once!\n\n<color=black>Damage: </color><color=#8B0000>40×4/1.5s</color>",
@@ -251,6 +267,14 @@
       "introduce": "<align=left><color=black>Plants hold conflicting feelings about Buck-nut. As an exemplary soldier, he executes orders with unwavering precision, yet his cold demeanor leaves much to be desired. The rust at the corners of his mouth hints at a storied past. In the quiet moments, however, Buck-nut wrestles with an unspoken worry: \"How do I prevent rust in a humid garden?\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Bucket > Wall-nut</color>\n",
       "sourceFieldsSha256": "2136f0b36365ac28591bac8dd25bc850cf00fd0e4e16c56fcb37faafb482d50b"
+    },
+    {
+      "id": 1030,
+      "name": "Repeater",
+      "info": "Repeater fires two peas at a time.\n\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s</color>",
+      "introduce": "<align=left><color=black>Unlike his bright and cheerful brother, Repeater leads a carefree life—until it's time to fight. He secretly mastered the art of double shooting but kept it hidden from Peashooter. \"I just want him to live happily, without ever needing to learn these battle skills.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Peashooter</color>\n",
+      "sourceFieldsSha256": "da6e8327faffb5a2f000971218e23e339ed55260cd8151a18d50138853a4ee51"
     },
     {
       "id": 1032,
@@ -379,6 +403,30 @@
       "introduce": "<align=left><color=black>People often wonder how many languages Starry Pumpkin must know to communicate effortlessly with all the plants. Starry Pumpkin smiles and says, \"Actually, I only speak Starfruit's language, since he's the only one I work closely with.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Starfruit > Pumpkin</color>\n",
       "sourceFieldsSha256": "b96aca0ff857d377f009d604d7b8f3ff429a45b00a587fcc5ffaea7f1cacd8ad"
+    },
+    {
+      "id": 1090,
+      "name": "Split Pea",
+      "info": "Split Peas shoot peas forward and backwards.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special:</color><color=#8B0000> Peas shot backwards will rebound upon reaching the edge of the screen.</color>",
+      "introduce": "<align=left><color=black>The Split Pea brothers always argued over the best direction to fire—forward or backward. But now they've found a clever solution: just let the peas rebound. Problem solved!</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Repeater + Peashooter</color>\n",
+      "sourceFieldsSha256": "705931d6cbe943220387f8ae3f009ffb5c7f25203ff36974dab0a519e511dd87"
+    },
+    {
+      "id": 1106,
+      "name": "Gatling Snow",
+      "info": "Gatling Snow shoots four snow peas at a time.\n\n<color=black>Damage: </color><color=#8B0000>20×4/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each attack adds 10 Cryo points.</color>",
+      "introduce": "<align=left><color=black>\"His hands are cold, his face is cold, his heart is cold, and even his blood is cold… Is he frozen?\" someone wondered aloud. Gatling Snow shivered, reassuring the concerned plants, \"I'm not frozen! The barrel of my machine gun is still burning hot!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "01455e7a002a95f52b2d268c6a41bb8083c1e9e860c87456ff652db099b02659"
+    },
+    {
+      "id": 1108,
+      "name": "Split Cherry",
+      "info": "Split Cherry shoots cherries forward and backwards.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Tap to auto-fuse with a free Peashooter 15s after planting.</color>",
+      "introduce": "<align=left><color=black>Cherryshooter crawled out of the trench, bewildered. \"Who threw that bomb?\" he demanded. \"Sorry, brother,\" Split Cherry replied sheepishly, \"I saw you pointing your gun at us and thought you were a zombie.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Split Pea + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "e59af156d593c593e518aedafe15db6d96049dbb797cdf85ff3be579f8f862e0"
     },
     {
       "id": 1111,
@@ -683,6 +731,22 @@
       "introduce": "<align=left><color=black>This Peashooter loves roasted peas so much that even on the battlefield, he snacks between shots. \"Ahh! My peas!\" - looks like he accidentally spat out his snack again.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Jalapeno</color>\n",
       "sourceFieldsSha256": "2bcf89aa70a371296f2d6bd6b0de0ff8f049fa1985332efd6824695f3c884af6"
+    },
+    {
+      "id": 1320,
+      "name": "Blaze Repeater",
+      "info": "Blaze Repeater fires Blaze Peas in pairs.\n\n<color=black>Damage: </color><color=#8B0000>30×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks inflict Enflamed debuff.\n<color=black>•</color> Tap to auto-fuse with a free Peashooter 15s after planting.</color>",
+      "introduce": "<align=left><color=black>\"Double firepower, double thrill, double fun! Compared to Blaze Pea, I like eating hotpot twice in a row!\" He doesn't realize that Infernowood now has double the workload.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Repeater + Jalapeno</color>\n",
+      "sourceFieldsSha256": "b2bdb04e7d853150db6618a3d9a2b163d773fbcb8a1aedfd57c092575bb8e4df"
+    },
+    {
+      "id": 1321,
+      "name": "Split Blaze",
+      "info": "Split Blaze fires Blaze Peas both forwards and backwards.\n\n<color=black>Damage: </color><color=#8B0000>30×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks inflict Enflamed debuff.\n<color=black>•</color> Tap to auto-fuse with a free Peashooter 15s after planting.</color>",
+      "introduce": "<align=left><color=black>\"Damn it! Where's our support? Machine gunner on the left, move right!\" Hot-tempered and easily enraged, this shooter often yells at teammates, though luckily, he hasn't started firing at them yet.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Split Pea + Jalapeno</color>\n",
+      "sourceFieldsSha256": "bc08d67d4ec1bdf5041c48e74f77b972aab6634944b9b95566eedbd2b1512962"
     },
     {
       "id": 1322,

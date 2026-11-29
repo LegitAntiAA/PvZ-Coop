@@ -42,6 +42,7 @@
 #include "../../Sexy.TodLib/TodFoley.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <vector>
 
 namespace LawnFusion
@@ -94,10 +95,10 @@ bool Source41ReplacementProjectile(const Projectile* p)
         (FusionUsesSource41Plant(1052) || FusionUsesSource41Plant(902)) &&
         NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType);
 }
-bool Source41GarlicProjectile(const Projectile* p)
+bool Source41SharedSplitProjectile(const Projectile* p)
 {
     const auto* data=GetNativeProjectileData(p);
-    return data&&data->kind==177&&FusionSource41SharedProjectile(data->kind)&&
+    return data&&FusionSource41SharedProjectile(data->kind)&&(data->kind==177||(data->kind==175&&data->sourceRevision41))&&
         NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType);
 }
 bool Source41ThreeProjectile(const Projectile* p)
@@ -108,7 +109,7 @@ bool Source41ThreeProjectile(const Projectile* p)
     // These phase tuples have only these current native producers. Require the
     // complete producer closure, rather than change an unreviewed producer
     // which happens to share its payload. No caster field or wire is invented.
-    if (Source41ReplacementProjectile(p)||Source41GarlicProjectile(p)) return true;
+    if (Source41ReplacementProjectile(p)||Source41SharedSplitProjectile(p)) return true;
     if ((data->kind==0 || data->kind==15 || data->kind==97) &&
         (data->specialType==kFusionThreeUpper || data->specialType==kFusionThreeLower))
         return FusionUsesSource41Plant(14) && FusionUsesSource41Plant(1058) &&
@@ -640,7 +641,7 @@ bool ApplyNativeBatchSpecial(Plant* plant)
 bool IsNativePlantActivationTarget(const Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
-    return data&&(data->kind==1043||IsNativeSource41GarlicTapPlant(plant));
+    return data&&(data->kind==1043||IsNativeSource41FreePeaTapPlant(plant));
 }
 
 bool TryActivateNativeDoomFume(Plant* plant)
@@ -866,7 +867,7 @@ bool GetNativeBatchProjectileCenter(const Projectile* p,float& x,float& y)
     return std::isfinite(x) && std::isfinite(y);
 }
 bool IsNativeSource41Projectile(const Projectile* p)
-{ return Source41SunProjectile(p) || Source41ReplacementProjectile(p) || Source41ThreeProjectile(p) || Source41GarlicProjectile(p); }
+{ return Source41SunProjectile(p) || Source41ReplacementProjectile(p) || Source41ThreeProjectile(p) || Source41SharedSplitProjectile(p); }
 bool MoveNativeSource41Projectile(Projectile* p)
 {
     if (!IsNativeSource41Projectile(p)) return false;
@@ -888,6 +889,10 @@ bool MoveNativeSource41Projectile(Projectile* p)
             {
                 if(data->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(p,0)){p->Die();return true;}
                 data->specialType=next; p->mMotionType=MOTION_STRAIGHT;
+                const auto* trace=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE110");
+                if(data->kind==175&&trace&&trace[0]=='1'&&!trace[1])
+                    LawnNet::NetTrace("SMOKE_SOURCE110_SPLIT_RETURN projectile=%u kind=%u report=%d phase=2 way=%u sourceX=%.9g minX=-10 oldVelocityX=%.9g tick=%d actualTurn=1",
+                        p->mNetId,data->kind,data->sourceFromType41,data->sourceMovingWay41,x,p->mVelX,board->mMainCounter);
                 // New source payload identity retains its conversion stamp.
                 p->SyncFireballPresentationDirection();
             }
@@ -969,7 +974,7 @@ bool NativeBatchProjectileExpired(const Projectile* p)
     const double y=2.3-(p->mPosY+p->mPosZ+20-(b->GridToPixelY(0,0)+50))/pixelsY;
     const double bottom=2.3-(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)-b->GridToPixelY(0,0))/pixelsY-.6;
     const auto* data=GetNativeProjectileData(p);
-    if(Source41GarlicProjectile(p))return NativeTimedPeaProjectileExpired(p);
+    if(Source41SharedSplitProjectile(p))return NativeTimedPeaProjectileExpired(p);
     if (Source41ReplacementProjectile(p) && (data->specialType==1 || data->specialType==2))
         return FusionStraightProjectileExpired(*FindFusionStraightProjectileProfile(1),x,y,p->mProjectileAge,
             -10,1.35*(b->GetColumnCount()-1)-4.8+1.85,bottom,6.5,data->specialType);

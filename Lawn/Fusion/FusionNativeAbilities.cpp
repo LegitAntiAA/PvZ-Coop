@@ -232,6 +232,7 @@ void UpdateNativePlant(Plant* plant)
     if (!HasNativeContext(plant) || plant->mDead || plant->mNetGhost) return;
     NativePlantData* data = GetNativePlantData(plant);
     if (!data) return;
+    if(!UpdateNativeSourceFreePeaTap41Clock(plant,.01f))return;
     if(IsNativeSourceFurnace41Plant(plant))
     {
         // This ordinary profile has no attributeSpeed writer; its source

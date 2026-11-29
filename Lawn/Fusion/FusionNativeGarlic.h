@@ -1,6 +1,7 @@
 #ifndef LAWN_FUSION_NATIVE_GARLIC_H
 #define LAWN_FUSION_NATIVE_GARLIC_H
 #include "FusionGarlicRules.h"
+class Board;
 class Plant;
 class Zombie;
 namespace LawnFusion
@@ -11,6 +12,13 @@ bool IsNativeSource41GarlicKind(uint16_t kind);
 bool IsNativeSource41GarlicPlant(const Plant* plant);
 bool IsNativeSource41GarlicTapPlant(const Plant* plant);
 bool TryActivateNativeSource41Garlic(Plant* plant,int slot);
+bool IsNativeSource41FreePeaTapPlant(const Plant*);
+bool NativeSourceFreePeaTap41WorldSupported(const Board*);
+bool InitializeNativeSourceFreePeaTap41Clock(Plant*);
+// False means an owned source phase was refused, not a legacy fallthrough.
+bool UpdateNativeSourceFreePeaTap41Clock(Plant*,float scaledDelta);
+bool QueryNativeSourceFreePeaTap41Remaining(const Plant*,float& seconds);
+bool TryActivateNativeSource41FreePea(Plant*,int slot);
 // New source entry consumes only the reviewed Garlic5 EatEffect branch.
 // Empty/suppressed/blocked virtual66 still consumes the ordinary bite.
 NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie*,Plant*,int& plantDamage,

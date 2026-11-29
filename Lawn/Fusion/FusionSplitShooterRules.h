@@ -17,9 +17,14 @@ struct FusionSplitEmissionSpec
     float muzzleX, muzzleY;
     uint8_t specialType;
     const char* sourceMuzzleNodePath = nullptr; // Optional exact source Transform, never network state.
+    // Fresh source SetBullet defaults fromType=-1; only an actual explicit
+    // source store reports the emitting Plant. This descriptor is not FNS.
+    bool sourceReportsPlant = true;
+    bool sourcePlaySound = true;
     bool operator==(const FusionSplitEmissionSpec&) const = default;
 };
 
+std::span<const FusionSplitEmissionSpec> GetFusionSource41SplitEmissionSpecs(uint16_t plantKind);
 std::span<const FusionSplitEmissionSpec> GetFusionSplitEmissionSpecs(uint16_t plantKind);
 bool FusionSplitEmissionValid(uint16_t plantKind, const FusionSplitEmissionSpec& emission);
 bool FusionSplitProjectilePhaseValid(uint16_t projectileKind, uint8_t specialType, ProjectileMotion motion);

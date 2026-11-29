@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "enumScriptSha256": "1cce88ca9ae349559f87a5f845782128f68a6439e2a9d364a41a32018b8de000",
+  "methodMapSha256": "d280657ef0673d4ef43d6004104ce3393f1a772f9dd32878ebbf9598a36fa337",
+  "profile": "source41-npc-death-identity-factories",
+  "records": [
+    {
+      "kind": 11,
+      "enumName": "RandomCloud",
+      "sourcePrefab": "Resources/particle/prefabs/RandomCloud.prefab",
+      "sourcePrefabGuid": "fc7da834a20d074458dd2d421a0c1cb8",
+      "sourcePrefabSha256": "d68778f8ebafc29d1ada14a6c55da31103158334d350adbfa8e7b3718fe65f94",
+      "callers": [
+        {
+          "address": "0x1806a9960",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 54,
+      "enumName": "MachineExplodeBrown",
+      "sourcePrefab": "Resources/particle/prefabs/MachineExplodeBrown.prefab",
+      "sourcePrefabGuid": "4bf365bc5056d044daab797f041e1ea9",
+      "sourcePrefabSha256": "e3fe08cd3016f7e42ca719065f45b14accca674a6e10c35aeef366d6ae040316",
+      "callers": [
+        {
+          "address": "0x1806983d0",
+          "route": "direct-instantiate"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "address": "0x1804ca480",
+      "method": "ParticleManager$$SetParticle",
+      "codeSha256": "dd0602a689d3ccea760c8c932834dd0b928329df080ed39beb56c2e4c2f86534"
+    },
+    {
+      "address": "0x1804c9ff0",
+      "method": "ParticleManager$$CreateParticle",
+      "codeSha256": "06f873b56f485df9c5d38ab92cb65782b9aa51e3397a96aac0b1b88517c772e6"
+    },
+    {
+      "address": "0x180753380",
+      "method": "ResourcesManager$$.ctor",
+      "codeSha256": "fbab7b75de656614eb1017c9c7c877ec89373d9fde5fb7580479bc51ddfb8898"
+    },
+    {
+      "address": "0x180c68650",
+      "method": "Core.Lawnf$$GetDict<Int32Enum, object>",
+      "codeSha256": "41cd7837837454eae99c716e52718533505ca38b6c0f05700ea25ac0e092c755"
+    },
+    {
+      "address": "0x18044ea20",
+      "method": "CreateParticle$$SetParticle",
+      "codeSha256": "9339e215ea94086f0b94722d7f7e89fd92338d62b01653a94fe60a1ab57349b4"
+    },
+    {
+      "address": "0x18071b1c0",
+      "method": "GameAPP$$LoadParticle",
+      "codeSha256": "a6df0e77fb8cd506be5774e45ae3bae104bba661b30a6494e6c8ccdd36b0130e"
+    },
+    {
+      "address": "0x1806a9960",
+      "method": "MoneyZombie$$DieEvent",
+      "codeSha256": "6905212ee98eb27171459c117913da54c9a35adb2dc26a18652bc87338ac2a2c"
+    },
+    {
+      "address": "0x1806983d0",
+      "method": "IronGargantuar$$DieEvent",
+      "codeSha256": "dcb15271ba6157c7b2760c5950711f521de6d1558a67fd836f63c33eb7549164"
+    }
+  ]
+}

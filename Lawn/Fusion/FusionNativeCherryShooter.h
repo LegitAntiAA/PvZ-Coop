@@ -11,6 +11,10 @@ class Zombie;
 namespace LawnFusion
 {
 struct FusionSplitEmissionSpec;
+// Exact standard6 emission sounds replace stock carrier Foley; capability
+// still intersects the source catalog. Unknown/default actors stay unchanged.
+bool NativeStandardShooter41UsesSourceSound(const Plant* plant);
+bool PlayNativeStandardShooter41ShotSound(Plant* plant);
 bool IsNativeCherryShooter(const Plant* plant);
 bool IsNativeCherryProjectile(const Projectile* projectile);
 bool IsNativeTimedPeaShooter(const Plant* plant);

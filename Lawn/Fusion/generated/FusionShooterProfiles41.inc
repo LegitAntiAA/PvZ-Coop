@@ -53,4 +53,12 @@ constexpr FusionShooterTimingProfile profiles41[] = {
     {1172, 1.5f, source41Events2, 1.0, static_cast<double>(1.0f), true, 65535, "shoot", "Shoot", 0.0f},
     {1431, 1.5f, source41Events3, 1.0, static_cast<double>(0.5f), true, 9, "shoot", "SeaShroom_body/SeaShroom_mouth", 0.1f},
     {36, 1.5f, source41Events13, 1.0, static_cast<double>(0.6666667f), true, 127, "shoot", "body/zi_dan", 0.1f},
+    {1001, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 1, "shoot", "Shoot", 0.0f},
+    {1008, 1.5f, source41Events10, 2.0, static_cast<double>(1.3333334f), true, 1, "shoot", "Shoot", 0.0f},
+    {1030, 1.5f, source41Events10, 2.0, static_cast<double>(1.3333334f), true, 0, "shoot", "Shoot", 0.0f},
+    {1090, 1.5f, source41Events11, 2.0, static_cast<double>(1.3333334f), true, 0, "shoot", "Shoot", 0.0f},
+    {1106, 1.5f, source41Events5, 1.0, static_cast<double>(1.0f), true, 15, "shoot", "GatlingPea_head/Shoot", 0.0f},
+    {1108, 1.5f, source41Events11, 2.0, static_cast<double>(1.3333334f), true, 1, "shoot", "Shoot", 0.0f},
+    {1320, 1.5f, source41Events10, 2.0, static_cast<double>(1.3333334f), true, 175, "shoot", "Shoot", 0.0f},
+    {1321, 1.5f, source41Events11, 2.0, static_cast<double>(1.3333334f), true, 175, "shoot", "Shoot", 0.0f},
 };

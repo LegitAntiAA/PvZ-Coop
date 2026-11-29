@@ -1,4 +1,5 @@
 #include "FusionCatalog.h"
+#include "FusionAttributeClock41Rules.h"
 #include "FusionShooterTiming.h"
 #include "FusionBatchActionRules.h"
 #include "FusionRecipientShooterRules.h"
@@ -61,6 +62,14 @@ int EventDeadline(const FusionShooterTimingProfile& profile, float speed, double
 }
 }
 
+bool FusionStandardShooter41Kind(uint16_t kind)
+{return SourceFreePeaTap41Kind(kind)||kind==1001||kind==1030||kind==1090||kind==1106||kind==1431;}
+bool TryGetFusionStandardShooter41Sound(uint16_t kind,unsigned draw,uint16_t& sound)
+{
+    if(!FusionStandardShooter41Kind(kind)||draw>1)return false;
+    sound=kind==1106?68:kind==1431?57:static_cast<uint16_t>(3+draw);
+    return true;
+}
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind)
 {
     if(const auto* profile=FindFusionSource41ShooterTimingProfile(kind,"shoot"))return profile;

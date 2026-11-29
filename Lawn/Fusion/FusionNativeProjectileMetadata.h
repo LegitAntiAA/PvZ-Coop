@@ -158,7 +158,9 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     if(NativeMore269MetadataValid(data,type,motion))return true;
     if(FusionSource41SharedProjectile(data.kind))
         return FusionStraightProjectileMetadataValid(data.kind,type,data.damage,0) && !data.sunOnHit &&
-            FusionSource41SharedProjectilePhaseValid(data.kind,data.specialType,motion) && !data.fireState && !data.lastTorchId && !data.lastTorchToken &&
+            FusionSource41SharedProjectilePhaseValid(data.kind,data.specialType,motion) &&
+            (data.kind!=175||(!data.specialType?(!data.sourceRevision41||data.sourceMovingWay41==0):
+                (data.sourceRevision41&&data.sourceMovingWay41==(data.specialType==1?7:0)))) && !data.fireState && !data.lastTorchId && !data.lastTorchToken &&
             !data.melonEnhanced && !data.effectVariant && !data.isZombieBullet && !data.hitLatched &&
             !data.umbrellaed && !data.goldAttracted;
 

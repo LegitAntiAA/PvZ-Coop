@@ -10,6 +10,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeCherryShooter.h"
+#include "FusionNativeGarlic.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionCherryShooterRules.h"
 #include "FusionStraightProjectileRules.h"
@@ -44,6 +45,22 @@ double SourceProjectileX(const Projectile* projectile, float centerX)
 }
 }
 
+bool NativeStandardShooter41UsesSourceSound(const Plant* plant)
+{
+    const auto* data=GetNativePlantData(plant);
+    return data&&FusionUsesSource41Plant(data->kind)&&FusionStandardShooter41Kind(data->kind);
+}
+bool PlayNativeStandardShooter41ShotSound(Plant* plant)
+{
+    if(!NativeStandardShooter41UsesSourceSound(plant)||plant->mDead||plant->mNetGhost||
+       !plant->mApp||plant->mApp->NetIsClient())return false;
+    const auto kind=GetNativePlantData(plant)->kind;
+    uint16_t low=0,high=0;
+    if(!TryGetFusionStandardShooter41Sound(kind,0,low)||!TryGetFusionStandardShooter41Sound(kind,1,high)||
+       !LawnNet::NetSourceSound284Ready(plant->mApp,low)||!LawnNet::NetSourceSound284Ready(plant->mApp,high))return false;
+    const auto sound=low==high?low:static_cast<uint16_t>(low+Sexy::Rand(2));
+    return LawnNet::NetPlaySourceSound284(plant->mApp,sound,.5f,1.f);
+}
 bool IsNativeCherryShooter(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
@@ -114,6 +131,7 @@ void InitializeNativeCherryShooter(Plant* plant)
     if (!InitializeNativeShooterTiming(plant, *FindFusionShooterTimingProfile(data->kind), false)) return;
     // Shared4.1 Awake initializes the native15s AttributeCountdown.
     if(NativePlantHasSourceAbilityCooldown41(data->kind))plant->mStateCountdown=1500;
+    if(!InitializeNativeSourceFreePeaTap41Clock(plant)){plant->Die(255);return;}
     LawnNet::NetTrace("Fusion native CherryShooter init id=%u health=%d launch=%d animationSpeed=%.9g",
         plant->mNetId, plant->mPlantMaxHealth, plant->mLaunchCounter, data->animationSpeed);
 }
@@ -189,7 +207,7 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     data.damage = damage;
     data.sunOnHit = 0;
     data.specialType = emission ? emission->specialType : 0;
-    if(source41&&!PrepareNativeProjectileSource41(data,plantKind,data.specialType==1?7:0)){projectile->Die();return;}
+    if(source41&&!PrepareNativeProjectileSource41(data,emission&&!emission->sourceReportsPlant?-1:int(plantKind),data.specialType==1?7:0)){projectile->Die();return;}
     float groundX = 0.0f, groundY = 0.0f;
     projectile->mMotionType = data.specialType == 1 ? MOTION_BACKWARDS : MOTION_STRAIGHT;
     if (!GetNativeCherryShooterGroundAnchor(source, groundX, groundY) ||
@@ -223,6 +241,8 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     projectile->mShadowY = groundY;
     projectile->mVelX = data.specialType == 1 ? -payload->pixelsPerTick : payload->pixelsPerTick;
     projectile->mVelY = projectile->mVelZ = projectile->mAccZ = 0.0f;
+    if((!emission||emission->sourcePlaySound)&&NativeStandardShooter41UsesSourceSound(source)&&!PlayNativeStandardShooter41ShotSound(source))
+    {projectile->Die();return;}
     if(plantKind==36)
     {
         projectile->mNumPierced=0; // Actual source hitCount, host-only, never a visual/FNS fact.

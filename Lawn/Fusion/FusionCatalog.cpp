@@ -19,6 +19,19 @@ static_assert(SortedUniqueIds(kFusionSource41FirstBullets));
 static_assert(SortedUniqueIds(kFusionSource41FirstZombies));
 static_assert(SortedUniqueIds(kFusionSource41FirstZombieStats));
 static_assert(SortedUniqueIds(kFusionSource41FirstZombieAlmanac));
+constexpr bool SourceZombieBookOnlyIdsValid()
+{
+    for(size_t i=0;i<sizeof(kFusionSource41BookOnlyZombieIds)/sizeof(kFusionSource41BookOnlyZombieIds[0]);++i)
+    {
+        const auto id=kFusionSource41BookOnlyZombieIds[i];bool book=false;
+        for(const auto& r:kFusionSource41FirstZombieAlmanac)book|=r.id==id;
+        if(!book)return false;
+        for(const auto r:kFusionSource41AppendedZombieIds)if(r==id)return false;
+        for(size_t j=0;j<i;++j)if(kFusionSource41BookOnlyZombieIds[j]==id)return false;
+    }
+    return true;
+}
+static_assert(SourceZombieBookOnlyIdsValid());
 
 template <typename T, size_t N>
 const T* FindById(const T (&entries)[N], int id)
@@ -64,9 +77,11 @@ const FusionAlmanacEntry* FusionZombieAlmanacAt(size_t index)
 {
     const auto legacyCount=FusionReferenceZombieAlmanacCount231();
     if(index<legacyCount)return FusionFindZombieAlmanac(kFusionZombieAlmanac[index].id);
-    return index<FusionZombieAlmanacCount()?FusionFindZombieAlmanac(kFusionSource41AppendedZombieIds[index-legacyCount]):nullptr;
+    const auto appendedCount=sizeof(kFusionSource41AppendedZombieIds)/sizeof(kFusionSource41AppendedZombieIds[0]);
+    if(index<legacyCount+appendedCount)return FusionFindZombieAlmanac(kFusionSource41AppendedZombieIds[index-legacyCount]);
+    return index<FusionZombieAlmanacCount()?FusionFindZombieAlmanac(kFusionSource41BookOnlyZombieIds[index-legacyCount-appendedCount]):nullptr;
 }
-size_t FusionZombieAlmanacCount() { return FusionReferenceZombieAlmanacCount231()+sizeof(kFusionSource41AppendedZombieIds)/sizeof(kFusionSource41AppendedZombieIds[0]); }
+size_t FusionZombieAlmanacCount() { return FusionReferenceZombieAlmanacCount231()+sizeof(kFusionSource41AppendedZombieIds)/sizeof(kFusionSource41AppendedZombieIds[0])+sizeof(kFusionSource41BookOnlyZombieIds)/sizeof(kFusionSource41BookOnlyZombieIds[0]); }
 
 bool FusionUsesSource41Plant(int id) { return FindById(kFusionSource41FirstPlants,id)!=nullptr; }
 bool FusionUsesSource41Zombie(int id) { return FindById(kFusionSource41FirstZombies,id)!=nullptr; }

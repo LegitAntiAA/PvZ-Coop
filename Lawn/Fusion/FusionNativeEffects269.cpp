@@ -202,6 +202,8 @@ bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& erro
 {
     if(const auto* source=FindNativeGlobalParticleSource41(kind))
         return WorldDefinition(board,source->resourceKind,(ResourceRoot()/source->effect).string(),error)!=nullptr;
+    if(const auto* source=FindNativeGlobalParticleResource41(kind);source&&!source->admitBySource)
+        return WorldDefinition(board,source->resourceKind,(ResourceRoot()/source->effect).string(),error)!=nullptr;
     if(const auto* scoped=FindNativeLobberEffectResource41(kind);scoped&&!scoped->reuseExisting)
         return EnsureLobberEffect41(board,scoped->sourceKind,error);
     if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind);scoped&&!scoped->reuseExisting)
@@ -325,6 +327,12 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
              LawnNet::NetTrace("SMOKE_PUFF41_FX role=%s source=%u resource=%u wire=%u system=%u x=%.9g y=%.9g order=%d realAllocation=1",
                  board->mApp->NetIsClient()?"client":"host",source->sourceKind,source->resourceKind,source->wireEffect,
                  unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
+     if(system&&emission)
+         if(const char* proof=std::getenv("PVZ_COOP_SMOKE_FUSION_NPC4");proof&&!std::strcmp(proof,"1"))
+             if(const auto* npc=FindNativeGlobalParticleResource41(kind);npc&&(npc->sourceKind==11||npc->sourceKind==54))
+                 LawnNet::NetTrace("SMOKE_NPC4_FX role=%s source=%u resource=%u wire=%u system=%u x=%.9g y=%.9g order=%d realAllocation=1",
+                     board->mApp->NetIsClient()?"client":"host",npc->sourceKind,npc->resourceKind,npc->wireEffect,
+                     unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
      const auto* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_GARLIC41");
      const auto* lobberFlag=std::getenv("PVZ_COOP_SMOKE_FUSION_LOBBER41");
      if(system&&emission&&lobberFlag&&!std::strcmp(lobberFlag,"1"))
@@ -754,6 +762,7 @@ bool EnsureNativeSourceEffect269(Board* board,uint16_t kind,std::string* error)
 int NativeSourceEffectParticle269(uint16_t kind)
 {
     if(const auto* source=FindNativeGlobalParticleSource41(kind))return source->wireEffect;
+    if(const auto* source=FindNativeGlobalParticleResource41(kind);source&&!source->admitBySource)return source->wireEffect;
     if(const auto* scoped=FindNativeLobberEffectResource41(kind);scoped&&!scoped->reuseExisting)return scoped->particleEffect;
     if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind);scoped&&!scoped->reuseExisting)return scoped->particleEffect;
     switch(kind)
@@ -795,12 +804,23 @@ int NativeSourceEffectParticle269(uint16_t kind)
 }
 bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 {
-    if(const auto* source=FindNativeGlobalParticleWire41(effect)){kind=source->sourceKind;return true;}
+    if(const auto* source=FindNativeGlobalParticleWire41(effect)){kind=source->admitBySource?source->sourceKind:source->resourceKind;return true;}
     if(TryGetNativeLobberEffectReceiver41(effect,kind))return true;
     if(TryGetNativeOrdinary7EffectReceiver41(effect,kind))return true;
     for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,44,57,116,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
         if(NativeSourceEffectParticle269(candidate)==effect){kind=candidate;return true;}
     return false;
+}
+bool EnsureNativeNpc41Effect(Board* board,uint16_t sourceKind,std::string* error)
+{
+    const uint16_t resource=sourceKind==11?9011:sourceKind==54?9014:0;
+    if(!resource){if(error)*error="NPC41 effect outside exact death11/54 scope";return false;}
+    return EnsureNativeSourceEffect269(board,resource,error);
+}
+TodParticleSystem* SpawnNativeNpc41Effect(Board* board,uint16_t sourceKind,float x,float y,int order,bool broadcast)
+{
+    if(!EnsureNativeNpc41Effect(board,sourceKind))return nullptr;
+    return SpawnNativeSourceEffect269(board,sourceKind==11?9011:9014,x,y,order,broadcast);
 }
 TodParticleSystem* SpawnNativeSourceEffect269(Board* board,uint16_t kind,float x,float y,int order,bool broadcast)
 {

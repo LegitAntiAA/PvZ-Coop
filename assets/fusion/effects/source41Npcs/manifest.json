@@ -42,6 +42,38 @@
       "sourcePrefab": "Resources/zombies/_prefab/FootballZombie.prefab",
       "sourceModelSha256": "b5434c895647ba1d9f4f595a07898fa5f9292ffd8866a3a47045af1e80204329",
       "modelPackage": "zombie-source41-9"
+    },
+    {
+      "kind": 38,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/zombies/_prefab/IronGargantuar.prefab",
+      "sourceModelSha256": "965cfbc518bbba6700d5c8b9fdde8bfc6d8cbfee111a7ffbd5cde9415efd3148",
+      "modelPackage": "zombie-source41-38"
+    },
+    {
+      "kind": 39,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/zombies/_prefab/IronRedGargantuar.prefab",
+      "sourceModelSha256": "d6f41f0df2b3a74ebf18008c2abf2eedf5ba10bbe213f4d1c02edc160755c5d3",
+      "modelPackage": "zombie-source41-39"
+    },
+    {
+      "kind": 41,
+      "status": "Passed",
+      "count": 0,
+      "sourcePrefab": "Resources/zombies/_prefab/SilverZombie.prefab",
+      "sourceModelSha256": "8ec40eaf95a6d38bdfc1f5ecf3ff6954de6ea05041fe176a4c77e8677fbfb6ae",
+      "modelPackage": "zombie-source41-41"
+    },
+    {
+      "kind": 42,
+      "status": "Passed",
+      "count": 0,
+      "sourcePrefab": "Resources/zombies/_prefab/GoldZombie.prefab",
+      "sourceModelSha256": "a6dcee7bab03beb312c7d43473a7ee48d62bf8739be2fc1003a478450ac21148",
+      "modelPackage": "zombie-source41-42"
     }
   ],
   "bindings": [
@@ -254,6 +286,36 @@
       "resourceKind": 8113,
       "effectSha256": "3559a5d5fa4c362fb9f400d54ded1fb23e09473eaf10d36460fb8ef245c2d6c5",
       "defaultEmissionEnabled": true
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 38,
+      "sourcePrefab": "Resources/zombies/_prefab/IronGargantuar.prefab",
+      "sourcePrefabSha256": "cf81f1ba80d98e6ff3431ff38a7bd737249a28b16c48fb01add5ec078a762b94",
+      "sourceModelSha256": "965cfbc518bbba6700d5c8b9fdde8bfc6d8cbfee111a7ffbd5cde9415efd3148",
+      "sourceParticleFileId": 198533803739292891,
+      "sourceRendererFileId": 199601984538237284,
+      "serializedParticleSha256": "cd77405a6a9f9dc787683a43a83aba484731fe62822737faea6ac074f853c95c",
+      "serializedRendererSha256": "b8476af21d902a00fa9594622a6757411425ed04003701dc44b277add4aca13d",
+      "nodePath": "LoseHead",
+      "resourceKind": 8120,
+      "effectSha256": "1b5bdc5a652ecfc29585460f821d2c9904c68570bfc04e057765797b8f4df2e2",
+      "defaultEmissionEnabled": true
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 39,
+      "sourcePrefab": "Resources/zombies/_prefab/IronRedGargantuar.prefab",
+      "sourcePrefabSha256": "2c2d8bc4ed04a6034a696a6e112d43b0cfb1b011d6477d5b4b585c11b919d757",
+      "sourceModelSha256": "d6f41f0df2b3a74ebf18008c2abf2eedf5ba10bbe213f4d1c02edc160755c5d3",
+      "sourceParticleFileId": 198533803739292891,
+      "sourceRendererFileId": 199601984538237284,
+      "serializedParticleSha256": "4a2dd24004f3dc04c48b756b4763c4ff9dd6ca3f56ce567941986fbc69c2f6db",
+      "serializedRendererSha256": "b8476af21d902a00fa9594622a6757411425ed04003701dc44b277add4aca13d",
+      "nodePath": "LoseHead",
+      "resourceKind": 8121,
+      "effectSha256": "ef4cb65555fd628a3fef55e46b2950b3d54126573a21d6a5ab3a1230607caaf3",
+      "defaultEmissionEnabled": true
     }
   ],
   "resources": [
@@ -340,6 +402,18 @@
       "status": "Passed",
       "package": "8113/effect.json",
       "effectSha256": "3559a5d5fa4c362fb9f400d54ded1fb23e09473eaf10d36460fb8ef245c2d6c5"
+    },
+    {
+      "resourceKind": 8120,
+      "status": "Passed",
+      "package": "8120/effect.json",
+      "effectSha256": "1b5bdc5a652ecfc29585460f821d2c9904c68570bfc04e057765797b8f4df2e2"
+    },
+    {
+      "resourceKind": 8121,
+      "status": "Passed",
+      "package": "8121/effect.json",
+      "effectSha256": "ef4cb65555fd628a3fef55e46b2950b3d54126573a21d6a5ab3a1230607caaf3"
     }
   ]
 }

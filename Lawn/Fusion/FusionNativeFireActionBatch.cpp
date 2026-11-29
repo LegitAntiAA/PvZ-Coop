@@ -105,14 +105,14 @@ bool SpawnRight(Plant* p,uint16_t kind,int first)
 }
 
 // Immutable compiled-source capability, not a cached world/tick predicate.
-// Current admitted8 NPC closures have no projectile emitter; reviewed plant
+// Current admitted NPC closures have no projectile emitter; reviewed plant
 // births initialize shootByZombie=false and conversions only preserve it.
 // A future NPC shooter must bind canonical C4 before this default can apply.
 bool Source41ThreeFalseShootByZombieProfile()
 {
     static const bool supported=[]
     {
-        constexpr uint16_t noEmitter[]={0,1,2,4,9,55,84,85};
+        constexpr uint16_t noEmitter[]={0,1,2,4,9,38,39,41,42,55,84,85};
         for(size_t i=0;i<FusionZombieCount();++i)
         {
             const auto* z=FusionZombieAt(i);

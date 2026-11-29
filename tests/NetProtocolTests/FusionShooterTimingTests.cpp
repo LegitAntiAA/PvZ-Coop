@@ -28,8 +28,8 @@ FusionShooterTimingTestResult RunFusionShooterTimingTests()
     CHECK(!FindFusionSource41ShooterTimingProfile(1065,"shoot"));
     CHECK(!FindFusionSource41ShooterTimingProfile(1065,"unknown"));
     struct Vector { uint16_t kind; float speed; int counter; float duration; };
-    // Source4.1 kinds6/7 use serialized float event times. Unmigrated1001/1004
-    // retain their accepted legacy policies. Boundary vectors pin the exact
+    // Source4.1 kinds6/7/1001 use serialized float event times.1001 retains
+    // these numerical goldens;1004 is still legacy. Boundary vectors pin the exact
     // one-tick differences independently of the generic timing calculation.
     const Vector vectors[] = {
         {6,.9f,44,.5555555820465088f},{6,1,40,.5f},{6,1.1f,36,.45454543828964233f},

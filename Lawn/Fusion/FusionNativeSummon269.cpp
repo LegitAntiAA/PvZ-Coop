@@ -3,6 +3,7 @@
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeMoney.h"
+#include "FusionNativeEffects269.h"
 #include "FusionBasePlantRules.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -87,8 +88,26 @@ void NativeSummon269MoneyDied(Zombie* zombie)
 {
     const auto* d=GetNativeSourceZombieData(zombie);int item=0,count=0;
     if(!zombie||!Host(zombie->mBoard)||!d||zombie->mDroppedLoot||!TryGetFusionMoney269Reward(d->kind,item,count))return;
-    zombie->mDroppedLoot=true;
+    const bool source41=FusionUsesSource41Zombie(d->kind);
+    if(!source41)zombie->mDroppedLoot=true; // Preserve the legacy latch ordering.
     float x=0,y=0;if(!zombie->GetShadowCenter(x,y))return;
+    if(source41)
+    {
+        auto* board=zombie->mBoard;auto* app=zombie->mApp;
+        const auto uid=board->mZombies.DataArrayGetID(zombie);
+        const auto id=zombie->mNetId;const auto token=d->instanceToken;
+        const auto serial=GetNativeContextLifetimeSerial41(board);const auto kind=d->kind;
+        if(!uid||board->mZombies.DataArrayTryToGet(uid)!=zombie)return;
+        // Money.DieEvent6A9960 creates RandomCloud at shadowY+1 before SetCoin.
+        if(!SpawnNativeNpc41Effect(board,11,x,y-float(GetNativeFusionPixelsY(board)),
+            Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_PARTICLE,zombie->mRow,0),true))return;
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return;
+        zombie=board->mZombies.DataArrayTryToGet(uid);
+        if(!zombie||zombie->mDead||zombie->mNetId!=id||zombie->mDroppedLoot)return;
+        d=GetNativeSourceZombieData(zombie);
+        if(!d||d->kind!=kind||d->instanceToken!=token)return;
+        zombie->mDroppedLoot=true;
+    }
     if(zombie->mBoard->mCoins.mMaxSize-zombie->mBoard->mCoins.mSize<count)return;
     for(int i=0;i<count;++i)EmitNativeMoneyItem(zombie->mBoard,x,y-float(GetNativeFusionPixelsY(zombie->mBoard)),uint16_t(item));
 }

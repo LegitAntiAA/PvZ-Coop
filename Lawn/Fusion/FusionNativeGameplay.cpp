@@ -1,4 +1,5 @@
 #include "FusionNative.h"
+#include "FusionBasePlantRules.h"
 #include "FusionNativeBossRoom366.h"
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeConveyor308.h"
@@ -145,7 +146,7 @@ bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
         room(effects->mAttachmentHolder->mAttachments,count*heads);
 }
 bool WaterKind(uint16_t kind)
-{ return kind==12||kind==19||kind==1077||kind==1078||kind==1086||kind==1101||IsFusionWater268WaterPlant(kind); }
+{ return (FusionUsesSource41Plant(kind)&&FusionSource41SmallPuffWaterPlant(kind))||kind==12||kind==19||kind==1077||kind==1078||kind==1086||kind==1101||IsFusionWater268WaterPlant(kind); }
 bool TerrainAllows(Board* board,int column,int row,uint16_t kind,const PlantsOnLawn& cell,const Plant* replaced=nullptr)
 {
     const auto tile=board->GetGridSquareTypeAt(column,row);
@@ -893,7 +894,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 !NativePlantInteractionSlotActive(board,slot) ||
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
-                IsNativeSource41GarlicTapPlant(plant)?TryActivateNativeSource41Garlic(plant,slot):TryActivateNativeDoomFume(plant);
+                IsNativeSource41FreePeaTapPlant(plant)?TryActivateNativeSource41FreePea(plant,slot):TryActivateNativeDoomFume(plant);
         }
         return false;
     }

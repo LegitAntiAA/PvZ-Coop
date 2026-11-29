@@ -540,6 +540,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         (request.dieWithParent&&!request.parentId)||(IsFusionSummon269Money(kind)&&request.friendly)||
         (profile->waterOnly&&board->mPlantRow[row]!=PLANTROW_POOL&&!UseNativeSourceDirect362(board)&&!request.friendly)||
         ((kind==8||IsFusionSummon269Money(kind))&&board->mPlantRow[row]==PLANTROW_POOL)) return nullptr;
+    if(FusionUsesSource41Zombie(kind)&&IsFusionSummon269Money(kind)&&!EnsureNativeNpc41Effect(board,11))return nullptr;
     if(request.parentId)
     {
         auto* parent=board->mPlants.DataArrayTryToGet(request.parentToken);const auto* identity=GetNativePlantData(parent);

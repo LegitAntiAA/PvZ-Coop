@@ -2,6 +2,7 @@
 #include "../../Lawn/Fusion/FusionSourceZombieRawFacts41.h"
 #include "../../Lawn/Fusion/FusionMiasmaCollision41.h"
 #include "../../Lawn/Fusion/FusionPoisonRules.h"
+#include "../../Lawn/Fusion/FusionSourceGlobalParticles41.h"
 #include "NpcFacts239Goldens.inc"
 #include <cstdio>
 #include <limits>
@@ -10,7 +11,22 @@ using namespace LawnFusion;
 namespace {int checks=0,failures=0;void Check(bool value,const char* text){++checks;if(!value){++failures;std::printf("FAIL %s\n",text);}}}
 int RunFusionSourceNpcFacts239Tests(int& total)
 {
-    checks=failures=0;Check(std::size(kSource41ArmorBirths239)==239&&std::size(kSourceZombieRawDefaults239)==239&&std::size(kMiasmaRootShapes41)==239,"actual exact239 facts/geometry domains");
+    checks=failures=0;
+    // Scoped NPC deaths must round-trip through their own wire/resource IDs
+    // while preserving the legacy lookups for source particle11 and54.
+    for(const auto source:{11,54})
+    {
+        const auto resource=uint16_t(source==11?9011:9014);
+        const auto wire=source==11?0x600b:0x6036;
+        const auto* scoped=FindNativeGlobalParticleResource41(resource);
+        Check(!FindNativeGlobalParticleSource41(uint16_t(source)),"legacy death source lookup preserved");
+        Check(scoped&&scoped->sourceKind==source&&!scoped->admitBySource&&scoped->wireEffect==wire,
+            "explicit NPC death scope has its own resource and reliable wire ID");
+        Check(FindNativeGlobalParticleWire41(wire)==scoped,"scoped NPC death resource/wire inverse");
+    }
+    Check(!FindNativeGlobalParticleResource41(65535)&&!FindNativeGlobalParticleWire41(0x60ff),
+        "unbound resource and wire do not alias NPC deaths");
+    Check(std::size(kSource41ArmorBirths239)==239&&std::size(kSourceZombieRawDefaults239)==239&&std::size(kMiasmaRootShapes41)==239,"actual exact239 facts/geometry domains");
     uint16_t prior=0;bool first=true;int newPolicies=0,heldPolicies=0;
     for(const auto& raw:kSourceZombieRawDefaults239)
     {

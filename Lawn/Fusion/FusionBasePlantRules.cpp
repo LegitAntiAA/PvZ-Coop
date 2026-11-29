@@ -1,5 +1,6 @@
 #include "FusionBasePlantRules.h"
 #include "FusionCatalog.h"
+#include "FusionPlantTags41.h"
 #include "FusionChomperRules.h"
 #include "FusionShooterTiming.h"
 #include <bit>
@@ -136,6 +137,12 @@ bool TryMakeFusionPuffRect(double x, double y, FusionBaseRect& result)
 bool FusionPuffLifetimeExpired(int ageTicks) { return ageTicks < 0 || ageTicks > 75; }
 bool FusionSource41SmallPuffPlant(uint16_t kind)
 {return kind==6||kind==19||kind==1431;}
+bool FusionSource41SmallPuffWaterPlant(uint16_t kind)
+{
+    uint32_t tags=0;
+    return FusionSource41SmallPuffPlant(kind)&&Source41Generated::TryGetPlantTags41(kind,tags)&&
+        (tags&Source41Generated::Tag41_waterPlant)!=0;
+}
 bool TryGetFusionFumeHitPolicy41(uint16_t kind,FusionFumeHitPolicy41& out,bool source41)
 {
     if(!source41)return false;

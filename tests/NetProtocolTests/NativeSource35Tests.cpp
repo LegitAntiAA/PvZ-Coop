@@ -69,7 +69,7 @@ void CorruptSingleByte(const NativeSnapshotFrame& f,const NativeSnapshotFrame& p
 }
 int RunNativeSource35Tests(int& total)
 {
-    checks=failures=0;C(kNativeFusionSnapshotVersion==35&&LawnNet::NET_PROTOCOL_VERSION==81);
+    checks=failures=0;C(kNativeFusionSnapshotVersion==35&&LawnNet::NET_PROTOCOL_VERSION==82);
     Roundtrip(Frame(0));auto mutablePlant=Frame(1425);
     auto& s=mutablePlant.plants[0].data.sourceAttack41;
     SourceAttackEmission41 emission;

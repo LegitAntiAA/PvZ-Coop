@@ -6,6 +6,7 @@
 #include "../../Lawn/Net/NetCommon.h"
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <limits>
 
 namespace
@@ -68,7 +69,14 @@ FusionSplitShooterTestResult RunFusionSplitShooterTests()
         CHECK(GetNativeSeedForPlant(row.plant)==SEED_PEASHOOTER && profile->projectileKind==row.payload);
         CHECK(specs[0].eventIndex==0 && specs[1].eventIndex==0 && specs[2].eventIndex==1);
         CHECK(specs[0].specialType==1 && specs[1].specialType==0 && specs[2].specialType==1);
-        CHECK(specs[0].muzzleX==row.rearX && specs[0].muzzleY==row.rearY &&
+        if(FusionUsesSource41Plant(row.plant)&&(row.plant==1090||row.plant==1108))
+        {
+            CHECK(specs[0].muzzleX==0&&specs[0].muzzleY==0&&specs[1].muzzleX==0&&specs[1].muzzleY==0);
+            CHECK(specs[0].sourceMuzzleNodePath&&specs[1].sourceMuzzleNodePath);
+            CHECK(std::strcmp(specs[0].sourceMuzzleNodePath,"PeaShooter_Head/Shoot2")==0);
+            CHECK(std::strcmp(specs[1].sourceMuzzleNodePath,"Shoot")==0);
+        }
+        else CHECK(specs[0].muzzleX==row.rearX && specs[0].muzzleY==row.rearY &&
             specs[1].muzzleX==row.frontX && specs[1].muzzleY==row.frontY);
         for (const auto& spec:specs) CHECK(spec.projectileKind==row.payload && FusionSplitEmissionValid(row.plant,spec));
         auto forged=specs[0]; forged.muzzleX+=1;
@@ -169,6 +177,7 @@ FusionSplitShooterTestResult RunFusionSplitShooterTests()
     {
         auto frame=Example();
         frame.plants[0].data.kind=row[0]; frame.plants[0].data.firstParent=row[1]; frame.plants[0].data.secondParent=row[2];
+        if(row[0]==1108)CHECK(TryInitSourceFreePeaTap41Clock({},frame.plants[0].data.sourceAttribute41));
         CHECK(ValidateNativeSnapshotFrame(frame,eligible));
         frame.plants[0].data.firstParent=65534;
         CHECK(!ValidateNativeSnapshotFrame(frame,eligible));

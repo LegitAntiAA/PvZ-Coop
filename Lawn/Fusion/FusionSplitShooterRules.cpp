@@ -12,6 +12,21 @@ constexpr FusionSplitEmissionSpec source41GarlicSplit[] = {
     {1387,0,177,0,0,0,"Shoot"},
     {1387,1,177,0,0,1,"PeaShooter_Head/Shoot2"}
 };
+constexpr FusionSplitEmissionSpec source41SplitPea[] = {
+    {1090,0,0,0,0,1,"PeaShooter_Head/Shoot2",false},
+    {1090,0,0,0,0,0,"Shoot",true},
+    {1090,1,0,0,0,1,"PeaShooter_Head/Shoot2",false}
+};
+constexpr FusionSplitEmissionSpec source41CherrySplit[] = {
+    {1108,0,1,0,0,1,"PeaShooter_Head/Shoot2",true,true},
+    {1108,0,1,0,0,0,"Shoot",true,false},
+    {1108,1,1,0,0,1,"PeaShooter_Head/Shoot2",true,true}
+};
+constexpr FusionSplitEmissionSpec source41JalaSplit[] = {
+    {1321,0,175,0,0,1,"PeaShooter_Head/Shoot2",true,true},
+    {1321,0,175,0,0,0,"Shoot",false,false},
+    {1321,1,175,0,0,1,"PeaShooter_Head/Shoot2",true,true}
+};
 constexpr FusionSplitEmissionSpec splitPea[] = {
     {1090,0,0,-.9703125f,.600305796f,1},
     {1090,0,0,.514f,.6003f,0},
@@ -34,8 +49,18 @@ constexpr FusionSplitEmissionSpec snowSplit[] = {
 };
 }
 
+std::span<const FusionSplitEmissionSpec> GetFusionSource41SplitEmissionSpecs(uint16_t kind)
+{
+    if(kind==1090)return source41SplitPea;
+    if(kind==1108)return source41CherrySplit;
+    if(kind==1321)return source41JalaSplit;
+    if(kind==1387)return source41GarlicSplit;
+    return {};
+}
 std::span<const FusionSplitEmissionSpec> GetFusionSplitEmissionSpecs(uint16_t kind)
 {
+    if(FusionUsesSource41Plant(kind))
+        if(const auto source=GetFusionSource41SplitEmissionSpecs(kind);!source.empty())return source;
     switch (kind)
     {
     case 1387: return FusionUsesSource41Plant(kind) ? std::span<const FusionSplitEmissionSpec>(source41GarlicSplit) : std::span<const FusionSplitEmissionSpec>();

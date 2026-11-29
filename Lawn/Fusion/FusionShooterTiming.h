@@ -29,6 +29,10 @@ struct FusionShooterTimingProfile
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind);
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state);
 
+// Finite source-callback capability, independent of catalog admission.
+bool FusionStandardShooter41Kind(uint16_t kind);
+bool TryGetFusionStandardShooter41Sound(uint16_t kind,unsigned draw,uint16_t& sound);
+
 // Native aliases and abilities determine which source profiles are playable.
 const FusionShooterTimingProfile* FindFusionShooterTimingProfile(uint16_t kind);
 // Exact source Animator state; no default/alias fallback for an unknown state.

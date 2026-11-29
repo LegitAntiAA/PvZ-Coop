@@ -454,26 +454,26 @@ PlantPackage{1315, "plant-source41-1315", "portrait-source41-1315"},
 PlantPackage{1489, "plant-source41-1489", "portrait-source41-1489"},
 PlantPackage{1490, "plant-source41-1490", "portrait-source41-1490"},
 PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
-            PlantPackage{kCherryShooter, "cherryshooter", "portrait-cherryshooter"},
+            PlantPackage{kCherryShooter,"plant-source41-1001","portrait-source41-1001"},
             PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
             PlantPackage{kSunNut, "sunnut", "portrait-sunnut"},
             PlantPackage{kTwinFlower, "twinflower", "portrait-twinflower"},
             PlantPackage{1187,"plant-source41-1187","portrait-source41-1187"},
             PlantPackage{1180, "icecaltrop", "portrait-icecaltrop"},
-            PlantPackage{kDoubleCherry, "doublecherry", "portrait-doublecherry"},
-            PlantPackage{kDoubleShooter, "doubleshooter", "portrait-doubleshooter"},
+            PlantPackage{kDoubleCherry,"plant-source41-1008","portrait-source41-1008"},
+            PlantPackage{kDoubleShooter,"plant-source41-1030","portrait-source41-1030"},
             PlantPackage{kGatlingPea, "gatlingpea", "portrait-gatlingpea"},
             PlantPackage{kCherryGatling, "cherrygatling", "portrait-cherrygatling"},
             PlantPackage{kPeaPuff, "peapuff", "portrait-peapuff"},
             PlantPackage{kDoublePuff, "doublepuff", "portrait-doublepuff"},
             PlantPackage{kGatlingPuff,"plant-source41-1065","portrait-source41-1065"},
-            PlantPackage{kSplitPea, "splitpea", "portrait-splitpea"},
-            PlantPackage{kCherrySplit, "cherrysplit", "portrait-cherrysplit"},
+            PlantPackage{kSplitPea,"plant-source41-1090","portrait-source41-1090"},
+            PlantPackage{kCherrySplit,"plant-source41-1108","portrait-source41-1108"},
             PlantPackage{kSplitPuff, "splitpuff", "portrait-splitpuff"},
             PlantPackage{kPuffNut, "plant-source41-1021", "portrait-source41-1021"},
             PlantPackage{kSnowPea, "snowpeashooter", "portrait-snowpeashooter"},
             PlantPackage{kDoubleSnow, "doublesnow", "portrait-doublesnow"},
-            PlantPackage{kSnowGatling, "snowgatling", "portrait-snowgatling"},
+            PlantPackage{kSnowGatling,"plant-source41-1106","portrait-source41-1106"},
             PlantPackage{kIcePuff, "icepuff", "portrait-icepuff"},
             PlantPackage{kSnowGatlingPuff, "snowgatlingpuff", "portrait-snowgatlingpuff"},
             PlantPackage{kCherryNut, "cherrynut", "portrait-cherrynut"},
@@ -487,6 +487,8 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{1116,"plant-source41-1116","portrait-source41-1116"},
             PlantPackage{28,"plant-source41-28","portrait-source41-28"},
             PlantPackage{36,"plant-source41-36","portrait-source41-36"},
+PlantPackage{1320,"plant-source41-1320","portrait-source41-1320"},
+PlantPackage{1321,"plant-source41-1321","portrait-source41-1321"},
 PlantPackage{1425,"plant-source41-1425","portrait-source41-1425"},
 PlantPackage{35,"plant-source41-35","portrait-source41-35"},
 PlantPackage{1223,"plant-source41-1223","portrait-source41-1223"},
@@ -1903,8 +1905,18 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
                 if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))
                     throw std::runtime_error("source4.1 Fume sound unavailable sourceSound="+std::to_string(sound));
         }
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&FusionStandardShooter41Kind(kind))
+        {
+            for(unsigned draw=0;draw<2;++draw)
+            {
+                uint16_t sound=0;
+                if(!TryGetFusionStandardShooter41Sound(kind,draw,sound)||
+                   !LawnNet::NetSourceSound284Ready(mImpl->app,sound))
+                    throw std::runtime_error("source4.1 shooter sound unavailable kind="+std::to_string(kind));
+            }
+        }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&
-            (kind==1319||kind==1322||kind==1412))
+            (kind==1319||kind==1320||kind==1321||kind==1322||kind==1412))
         {
             stage="source4.1 impact effect: ";
             if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,kind==1412?44:116,&error))throw std::runtime_error(error);

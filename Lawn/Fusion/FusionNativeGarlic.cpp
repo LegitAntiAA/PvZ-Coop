@@ -1,4 +1,6 @@
 #include "FusionNativeGarlic.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativePlantDisable363.h"
 #include "FusionNative.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeSummon269.h"
@@ -150,27 +152,107 @@ bool IsNativeSource41GarlicTapPlant(const Plant* plant)
     const auto* data=plant?GetNativePlantData(plant):nullptr;
     return data&&(data->kind==1386||data->kind==1387)&&IsNativeSource41GarlicPlant(plant);
 }
-bool TryActivateNativeSource41Garlic(Plant* plant,int slot)
+bool NativeSourceFreePeaTap41WorldSupported(const Board* board)
 {
-    if(!IsNativeSource41GarlicTapPlant(plant)||plant->mDead||plant->mNetGhost||
+    if(!NativeSourcePlantDamage41WorldSupported(board))return false;
+    const auto* c=GetNativeContext(board);
+    return c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&
+        c->adventure.enabled&&!c->adventureTeardown&&FindFusionCampaign41(c->sourceCampaign41Key);
+}
+bool IsNativeSource41FreePeaTapPlant(const Plant* p)
+{
+    if(IsNativeSource41GarlicTapPlant(p))return true;
+    const auto* d=GetNativePlantData(p);
+    return d&&SourceFreePeaTap41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)&&
+        CurrentBoard(p->mBoard)&&p->mSeedType==GetNativeSeedForPlant(d->kind);
+}
+bool InitializeNativeSourceFreePeaTap41Clock(Plant* p)
+{
+    const auto* d=GetNativePlantData(p);
+    if(!d||!SourceFreePeaTap41Kind(d->kind)||!FusionUsesSource41Plant(d->kind))return true;
+    NativePlant41Key key;
+    if(!TryBindNativePlant41(p,key)||p->mDead||p->mNetGhost||key.app->NetIsClient()||
+        !NativeSourceFreePeaTap41WorldSupported(key.board))return false;
+    auto* clock=EditNativeAttributeClock41(p);SourceAttributeClock41 initialized;
+    if(!clock||!TryInitSourceFreePeaTap41Clock(*clock,initialized))return false;
+    *clock=initialized;return true;
+}
+namespace {
+bool EmptyFreePeaAttribute41(const NativePlant41Key& key)
+{
+    // Effective slot41 for all4 is exact source3ED8E0 bytes C2 00 00 (RET0).
+    // No assumed callback/field write, and no pointer is retained by the caller.
+    return ResolveNativeAttributePlant41(key)!=nullptr;
+}
+}
+bool UpdateNativeSourceFreePeaTap41Clock(Plant* p,float delta)
+{
+    const auto* d=GetNativePlantData(p);
+    if(!d||!SourceFreePeaTap41Kind(d->kind)||!FusionUsesSource41Plant(d->kind))return true;
+    if(p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused||NativePlantDisabled363(p)||
+       p->mIsAsleep||p->mSquished||p->mOnBungeeState!=NOT_ON_BUNGEE)return true;
+    if(!NativeSourceFreePeaTap41WorldSupported(p->mBoard))return false;
+    const auto result=AdvanceNativeAttributeClock41(p,delta,EmptyFreePeaAttribute41);
+    return result==NativeAttributeStep41Result::Advanced||result==NativeAttributeStep41Result::PausedOrGhost;
+}
+bool QueryNativeSourceFreePeaTap41Remaining(const Plant* p,float& seconds)
+{
+    if(!IsNativeSource41FreePeaTapPlant(p))return false;
+    const auto* d=GetNativePlantData(p);
+    if(SourceFreePeaTap41Kind(d->kind))
+    {if(!SourceFreePeaTap41ClockValid(d->sourceAttribute41))return false;seconds=d->sourceAttribute41.remaining;}
+    else {if(p->mStateCountdown<0||p->mStateCountdown>1500)return false;seconds=p->mStateCountdown*.01f;}
+    return true;
+}
+bool TryActivateNativeSource41Garlic(Plant* p,int slot)
+{return IsNativeSource41GarlicTapPlant(p)&&TryActivateNativeSource41FreePea(p,slot);}
+bool TryActivateNativeSource41FreePea(Plant* plant,int slot)
+{
+    if(!IsNativeSource41FreePeaTapPlant(plant)||plant->mDead||plant->mNetGhost||
        plant->mApp->NetIsClient()||plant->mBoard->mPaused||plant->mApp->mGameScene!=SCENE_PLAYING||
-       !plant->mIsOnBoard||plant->mPlantHealth<=0||plant->mStateCountdown!=0)return false;
+       !plant->mIsOnBoard||plant->mPlantHealth<=0)return false;
     const auto* data=GetNativePlantData(plant);
+    const bool floatClock=SourceFreePeaTap41Kind(data->kind);
+    if(floatClock)
+    {
+        if(!NativeSourceFreePeaTap41WorldSupported(plant->mBoard)||!SourceFreePeaTap41Ready(data->sourceAttribute41))return false;
+    }
+    else if(plant->mStateCountdown!=0)return false;
     if(!NativePlantInteractionSlotActive(plant->mBoard,slot))return false;
     const auto* recipe=FindFusionRecipe(data->kind,0);
-    const uint16_t result=data->kind==1386?1387:1388;
+    uint16_t result=0;
+    if(floatClock){if(!TryGetSourceFreePeaTap41Result(data->kind,result))return false;}
+    else result=data->kind==1386?1387:1388;
+    if(!FusionUsesSource41Plant(result))return false;
     if(!recipe||recipe->result!=result||GetNativeSeedForPlant(result)==SEED_NONE)return false;
     NativePlantData incoming;incoming.kind=0;incoming.packetId=data->packetId;
     incoming.owner=data->owner;incoming.randomOrigin=data->randomOrigin;
     const uint16_t oldId=plant->mNetId;const uint32_t oldToken=data->instanceToken;
-    auto* board=plant->mBoard;
+    NativePlant41Key generation;
+    if(floatClock&&!TryBindNativePlant41(plant,generation))return false;
+    auto* app=plant->mApp;auto* board=plant->mBoard;
+    const auto serial=GetNativeContextLifetimeSerial41(board);
+    const auto epoch=GetNativeContext(board)->epoch;
     // The source mouse operation supplies virtual Pea0 to the same CheckMix
     // transaction. It consumes no SeedPacket and has no sun/coin debit.
     auto* child=TryPlaceNativeFusionPlant(board,plant->mPlantCol,plant->mRow,incoming,oldId,
         -1,oldToken); // Authored virtual input: no SeedPacket is spent, creator provenance stays intact.
-    if(!child)return false;
+    // Parent may have been retired by the shared transaction. Validate the
+    // captured Board lifetime before inspecting its returned child or logging.
+    if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||
+       !GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return false;
+    NativePlant41Key childGeneration;
+    if(!child||child->mDead||(floatClock&&(!TryBindNativePlant41(child,childGeneration)||childGeneration.kind!=result)))return false;
     const auto* bound=GetNativePlantData(child);
-    LawnNet::NetTrace("Fusion Garlic41 tap old=%u token=%u child=%u token=%u kind=%u cooldown=%d sun=%d coins=%d slot=%d",
+    if(floatClock)
+    {
+        float remaining=-1.f;
+        if(!QueryNativeSourceFreePeaTap41Remaining(child,remaining))
+        {const auto* target=GetNativePlantData(child);if(!target||SourceFreePeaTap41Kind(target->kind))return false;}
+        LawnNet::NetTrace("Fusion FreePea41 tap old=%u token=%u child=%u token=%u kind=%u attributeRemaining=%.9g nativeCooldown=%d sun=%d coins=%d slot=%d",
+            oldId,oldToken,child->mNetId,bound?bound->instanceToken:0,result,remaining,child->mStateCountdown,board->mSunMoney,GetNativeContext(board)->money,slot);
+    }
+    else LawnNet::NetTrace("Fusion Garlic41 tap old=%u token=%u child=%u token=%u kind=%u cooldown=%d sun=%d coins=%d slot=%d",
         oldId,oldToken,child->mNetId,bound?bound->instanceToken:0,result,child->mStateCountdown,board->mSunMoney,GetNativeContext(board)->money,slot);
     return true;
 }

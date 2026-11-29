@@ -4,6 +4,7 @@ int RunFusionAttributeFurnace41Tests(int&);
 int RunFusionSourceFly41Tests(int&);
 int RunFusionFurnaceGlove41Tests(int&);
 int RunNativeSource35Tests(int&);
+int RunFusionSource110Tests(int&);
 int RunGeneratedKernel41Tests(int&);
 int RunMassNpc41CoreTests(int&);
 #include "FusionNpc41ControlTests.h"
@@ -1145,6 +1146,7 @@ int main(int argc, char** argv)
 	gFailures+=RunFusionSourceFly41Tests(gChecks);
 	gFailures+=RunFusionFurnaceGlove41Tests(gChecks);
 	gFailures+=RunNativeSource35Tests(gChecks);
+	gFailures+=RunFusionSource110Tests(gChecks);
 	gFailures+=RunGeneratedKernel41Tests(gChecks);
 	gFailures+=RunMassNpc41CoreTests(gChecks);
 	const auto aNpc41ControlResult=RunFusionNpc41ControlTests();

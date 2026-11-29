@@ -365,11 +365,11 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {35,"b581cb50314716e31c2e6918869b21b98581cf337dea50cbbf0840aa705ed750",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0555555555555556f},
     {36,"022cd4cdc31728d6ec91278bf0bcfec6b47a50a5f8eaa0eefc4debfd4b4c3f55",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0555555555555556f},
     {37,"bdd1219277c4a035b8dcc9f7dd6cf35851e41a7f6a04d815cdc20702c94ad728",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0555555555555556f},
-    {38,"2b9694dbe982bef083017ef375841ef2b7a0c0b129dfd84051a5122e550215d6",{2.288f,-2.076f,0.0f,0.0f,0.0f,0.0f,1.0f,0.6f,0.6f,0.6f},1.0f},
-    {39,"88df5f27a22277fa81ead25e60991e905199809a359f0f08cc8c43153d8ba59d",{2.288f,-2.076f,0.0f,0.0f,0.0f,0.0f,1.0f,0.6f,0.6f,0.6f},1.0f},
+    {38,"965cfbc518bbba6700d5c8b9fdde8bfc6d8cbfee111a7ffbd5cde9415efd3148",{2.288f,-2.076f,0.0f,0.0f,0.0f,0.0f,1.0f,0.6f,0.6f,0.6f},1.0f},
+    {39,"d6f41f0df2b3a74ebf18008c2abf2eedf5ba10bbe213f4d1c02edc160755c5d3",{2.288f,-2.076f,0.0f,0.0f,0.0f,0.0f,1.0f,0.6f,0.6f,0.6f},1.0f},
     {40,"a9c3bee204636a6cac554a794c820275ffe451c21ac88b21e3bc95d0cda8ed51",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
-    {41,"a8e05fb12c23688e31fd5d604e30d8e9000c007c6565c623443c48c9b44b2205",{-0.1f,-1.669f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
-    {42,"89949b829c6727216c26794c48982e1d5a4116b33b442a763f45eea6382c0041",{-0.1f,-1.669f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {41,"8ec40eaf95a6d38bdfc1f5ecf3ff6954de6ea05041fe176a4c77e8677fbfb6ae",{-0.1f,-1.669f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {42,"a6dcee7bab03beb312c7d43473a7ee48d62bf8739be2fc1003a478450ac21148",{-0.1f,-1.669f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {43,"8ec1d5752254e51b8b40cd896c25590aeeb33380c54691277308fa5ea82513ca",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {44,"8e8a968eeb084b40d88f4be25cdb3ba898ec2f65dcc0f2aee4921575503e0532",{-3.76f,-6.46f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3413376f,0.3413376f,0.3413376f},1.0f},
     {45,"a43211435d15302af2ea05414c051c7b89a956ae9a867897ae17b34ce1252334",{0.413f,-1.854f,0.0f,0.0f,0.0f,0.0f,1.0f,0.68f,0.68f,1.7435899f},1.0f},
@@ -663,7 +663,8 @@ void SmallMetadata41(const Json& package,ZombieModel& model)
 std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std::filesystem::path& path,const Json& package)
 {
     ColdStages377 stages377(kind,"cohort");
-    if(package.at("sourcePrefab")!=CohortPrefab316(kind))throw std::runtime_error("source313 prefab identity differs");
+    const auto* expectedPrefab=Npc41(kind)?FindNativeNpc41Model(kind)->prefab:CohortPrefab316(kind);
+    if(package.at("sourcePrefab")!=expectedPrefab)throw std::runtime_error("source313 prefab identity differs");
     auto model=std::make_unique<ZombieModel>();
     const auto& shadow=package.at("anchors").at("shadow");
     if(!shadow.at("relativeToRuntimeRoot").get<bool>())throw std::runtime_error("source313 Shadow is not root relative");
@@ -2388,7 +2389,8 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
             throw std::runtime_error("incomplete source Zombie preview package");
         ValidateSnowPackage41(kind,path,package);
         ValidateNpcPackage41(kind,path,package);
-        const char* expected=SnowKind41(kind)?SnowPrefab41(kind):CohortPrefab316(kind);
+        const char* expected=Npc41(kind)?FindNativeNpc41Model(kind)->prefab:
+            SnowKind41(kind)?SnowPrefab41(kind):CohortPrefab316(kind);
         if(!expected)expected=DayPrefab273(kind);
         if(!expected)expected=JackboxPrefab300(kind);
         if(!expected)expected=BatchPrefab282(kind);

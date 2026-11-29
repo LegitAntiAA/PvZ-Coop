@@ -1,4 +1,6 @@
 #include "FusionNative.h"
+#include "FusionBasePlantRules.h"
+#include "FusionAttributeClock41Rules.h"
 #include "FusionDefenderRules.h"
 #include "FusionLobberRules.h"
 #include "FusionBatchActionRules.h"
@@ -7,6 +9,9 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&FusionSource41SmallPuffPlant(kind))
+        return FusionSource41SmallPuffWaterPlant(kind)?SEED_SEASHROOM:SEED_PUFFSHROOM;
+    if(FusionUsesSource41Plant(kind)&&SourceFreePeaTap41Kind(kind))return SEED_PEASHOOTER;
     if(kind==1425&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&FindSourceFurnace41Profile(kind))return SEED_INSTANT_COFFEE;
     if(kind==36&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;

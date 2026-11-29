@@ -15,6 +15,7 @@ struct FusionFumeProfile
 const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind);
 // Exact shared SmallPuff class cohort; caller owns source41 admission.
 bool FusionSource41SmallPuffPlant(uint16_t kind);
+bool FusionSource41SmallPuffWaterPlant(uint16_t kind);
 // Existing6/7 keep their original registered rows/precision. New audited Fume
 // rows are shared with the global timing lookup by Root's family delegation.
 const FusionShooterTimingProfile* FindFusionBaseTimingProfile(uint16_t kind);

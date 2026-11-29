@@ -57,6 +57,7 @@
     <ClCompile Include="FusionSourceFly41Tests.cpp" />
     <ClCompile Include="FusionFurnaceGlove41Tests.cpp" />
     <ClCompile Include="NativeSource35Tests.cpp" />
+    <ClCompile Include="FusionSource110Tests.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionPlantAttack41Rules.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionPlantAttack41Timeline.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionShooterParent41Rules.cpp" />

@@ -318,7 +318,13 @@ def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
                                   ("zombies", "kFusionZombieAlmanac", "kFusionSource41AppendedZombieIds")):
         legacy = [int(v) for v in re.findall(r"^\s*\{(\d+),", block(reference, table), re.M)]
         extra = [int(v) for v in re.search(append + r"\[\]\s*=\s*\{([^}]+)\}", cohort)[1].split(",")]
-        orders[group] = legacy + extra
+        book_only_match = re.search(r'kFusionSource41BookOnlyZombieIds\[\]\s*=\s*\{([^}]*)\}', cohort) if group == 'zombies' else None
+        book_only = [int(v) for v in book_only_match[1].split(',') if v.strip()] if book_only_match else []
+        if group == 'zombies':
+            native_ids = {int(v) for v in re.findall(r'^\s*\{(\d+),', block(reference, 'kFusionZombies'), re.M)} | set(extra)
+            if not set(book_only).issubset(native_ids):
+                raise ValueError('book-only zombie lacks an existing native catalog entry')
+        orders[group] = legacy + extra + book_only
         baseline_ids = set(manifest["groups"][group])
         if len(set(orders[group])) != len(orders[group]) or not set(map(str, legacy)).issubset(baseline_ids) or not baseline_ids.issubset(set(map(str, orders[group]))):
             raise ValueError("legacy portrait dense prefix or source IDs differ")

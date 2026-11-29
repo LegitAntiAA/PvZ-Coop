@@ -37,7 +37,7 @@ void CorruptByte(const NativeSnapshotFrame& before,const NativeSnapshotFrame& pr
 }
 }
 int RunNativeShared33Tests(int& total){
- checks=failures=0;C(kNativeFusionSnapshotVersion==35&&LawnNet::NET_PROTOCOL_VERSION==81);
+ checks=failures=0;C(kNativeFusionSnapshotVersion==35&&LawnNet::NET_PROTOCOL_VERSION==82);
  auto legacy=Frame();C(ValidateNativeSnapshotFrame(legacy,eligible));
  auto f=legacy;NativeZombieActionData a;a.poisonSource41=true;a.poisonLevel=9;a.poisonRemaining41=5.125f;a.poisonPulseRemaining41=.375f;
  C(TryGetFusionPoison41Mirrors({a.poisonLevel,a.poisonRemaining41,a.poisonPulseRemaining41},a.poisonTicks,a.poisonDamageTicks));

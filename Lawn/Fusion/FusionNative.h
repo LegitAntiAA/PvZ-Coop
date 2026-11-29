@@ -194,6 +194,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceFreePeaTap41Kind(d.kind))
+        return SourceFreePeaTap41ClockValid(d.sourceAttribute41)&&d.sourceAttributeCount41==0&&neutral;
     const auto* profile=FindSourceFurnace41Profile(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!profile)
         return !d.sourceAttribute41.ready&&d.sourceAttributeCount41==0&&neutral;

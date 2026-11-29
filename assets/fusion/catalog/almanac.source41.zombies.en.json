@@ -45,6 +45,38 @@
       "sourceFieldsSha256": "82387f0d3e524953e196febd9dd0d4c535b3f902f36ce4dde865d9d97e134e81"
     },
     {
+      "id": 38,
+      "name": "Mecha Gargantuar",
+      "info": "Another invention by Dr. Gargantuar, full-metal and will stomp on your defenses without hesitation.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Immune to most status effects.\n<color=black>•</color> Crushes plants, deals 500 Damage to anti-crush plants and 150 Damage to Spike Rocks. Deals 1000 Damage to hypnotized zombies every second.\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom</color>",
+      "introduce": "<align=left><color=black>A zombie from the popular Plant Girls vs Zombies.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "417b78c193edca65a2fef685dd795699333aecb59a7655d1abbe626467a90e59"
+    },
+    {
+      "id": 39,
+      "name": "Giga Mecha Gargantuar",
+      "info": "A latest creation by Dr. Gargantuar, this machinery of doom slowly approaches with steady steps.\n\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all Traits from regular Mecha Gargantuars.</color>",
+      "introduce": "<align=left><color=black>A zombie from the popular Plant Girls vs Zombies.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "092fabe5878951c7b2cfc14e1a8f3452e61dc7ef90a3205486db91baf3ae09fd"
+    },
+    {
+      "id": 41,
+      "name": "Silver Zombie Statue",
+      "info": "A zombie turned into a silver statue.\n\n<color=black>Toughness: </color><color=#4B0082>200</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immobile. Cannot have damage to itself redirected. Cannot be knocked back by Umbrella ultimates.\n<color=black>•</color> Starts to rapidly lose HP 15s after appearance.\n<color=black>•</color> Drops 1 Diamond (1k Coins) upon death.</color>",
+      "introduce": "<align=left><color=black>A zombie wrapped in pure silver, sold in the garden souvenir shop for just two silver coins. \"Obviously, the zombie inside lowers the value of the pure silver coating,\" comments Dr. Edgar Zomboss.",
+      "cost": "",
+      "sourceFieldsSha256": "0f8015728a41e182165b3264337ec77c17a9388f60e06d1c250af45a9d5c1598"
+    },
+    {
+      "id": 42,
+      "name": "Golden Zombie Statue",
+      "info": "A golden zombie statue, a symbol of wealth!\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immobile. Cannot have damage to itself redirected. Cannot be knocked back by Umbrella ultimates.\n<color=black>•</color> Starts to rapidly lose HP 15s after appearance.\n<color=black>•</color> Drops 3 Diamonds (3k Coins) upon death.</color>",
+      "introduce": "<align=left><color=black>A zombie wrapped in gold. Compared to being sold as a souvenir, it is more popular in the Golden Egg Smash event. \"Smash it open with peas. Common rewards are coins and diamonds, while the hidden grand prize is a zombie,\" explains Dr. Edgar Zomboss. So far, no one has obtained the hidden grand prize.",
+      "cost": "",
+      "sourceFieldsSha256": "525b8e76f1a056290fa53867e8117b47b12310cf322d0ffdd4dfd4b8354b428b"
+    },
+    {
       "id": 55,
       "name": "Frost Legion Blockhead",
       "info": "A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>500 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",

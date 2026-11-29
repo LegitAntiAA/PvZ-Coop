@@ -16,13 +16,15 @@ REPO=Path(__file__).resolve().parents[2]
 
 # Reviewed together: shooters and the torches which transform their projectiles.
 # This list controls a native migration batch, never the full source catalog.
-FIRST_FAMILY_PLANTS=(0, 1, 3, 6, 7, 8, 9, 14, 18, 19, 24, 26, 27, 28, 32, 35, 36, 902, 1000, 1017, 1018, 1019, 1020, 1021, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 1032, 1034, 1035, 1037, 1038, 1042, 1046, 1048, 1052, 1053, 1055, 1058, 1065, 1073, 1088, 1089, 1111, 1112, 1114, 1116, 1117, 1118, 1119, 1121, 1125, 1130, 1133, 1149, 1158, 1159, 1160, 1172, 1182, 1187, 1189, 1200, 1209, 1211, 1223, 1224, 1225, 1226, 1235, 1263, 1265, 1278, 1280, 1283, 1284, 1289, 1311, 1314, 1315, 1319, 1322, 1323, 1328, 1334, 1376, 1385, 1386, 1387, 1388, 1412, 1425, 1480, 1481, 1482, 1483, 1489, 1490)
+FIRST_FAMILY_PLANTS=(0, 1, 3, 6, 7, 8, 9, 14, 18, 19, 24, 26, 27, 28, 32, 35, 36, 902, 1000, 1001, 1008, 1017, 1018, 1019, 1020, 1021, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1032, 1034, 1035, 1037, 1038, 1042, 1046, 1048, 1052, 1053, 1055, 1058, 1065, 1073, 1088, 1089, 1090, 1106, 1108, 1111, 1112, 1114, 1116, 1117, 1118, 1119, 1121, 1125, 1130, 1133, 1149, 1158, 1159, 1160, 1172, 1182, 1187, 1189, 1200, 1209, 1211, 1223, 1224, 1225, 1226, 1235, 1263, 1265, 1278, 1280, 1283, 1284, 1289, 1311, 1314, 1315, 1319, 1320, 1321, 1322, 1323, 1328, 1334, 1376, 1385, 1386, 1387, 1388, 1412, 1425, 1480, 1481, 1482, 1483, 1489, 1490)
 FIRST_FAMILY_BULLETS=(105, 108, 109, 175, 227, 177, 117, 118, 121, 122, 156, 172, 173, 258, 259, 112, 119, 55, 201, 202, 127)
 # New source IDs append after every frozen native catalog/dense index.
 FIRST_FAMILY_APPENDED_BULLETS=(105, 108, 109, 175, 227, 177, 117, 118, 121, 122, 156, 172, 173, 258, 259, 112, 119, 201, 202, 127)
-FIRST_FAMILY_APPENDED_PLANTS=(1319, 1322, 1412, 1263, 1284, 1328, 1385, 1386, 1387, 1388, 1209, 1211, 1280, 1314, 1315, 1489, 1490, 1200, 1235, 1278, 1283, 1289, 1311, 1323, 1334, 1376, 36, 1425, 35, 1223, 1224, 1225, 1226, 1265, 1480, 1481, 1482, 1483)
-FIRST_FAMILY_ZOMBIES=(55,84,85,0,2,4,9,1)
+FIRST_FAMILY_APPENDED_PLANTS=(1319, 1322, 1412, 1263, 1284, 1328, 1385, 1386, 1387, 1388, 1209, 1211, 1280, 1314, 1315, 1489, 1490, 1200, 1235, 1278, 1283, 1289, 1311, 1323, 1334, 1376, 36, 1425, 35, 1223, 1224, 1225, 1226, 1265, 1480, 1481, 1482, 1483, 1320, 1321)
+FIRST_FAMILY_ZOMBIES=(55, 84, 85, 0, 2, 4, 9, 1, 38, 39, 41, 42)
 FIRST_FAMILY_APPENDED_ZOMBIES=(55,84,85,1)
+# Existing native IDs absent from the frozen almanac append only to book order.
+FIRST_FAMILY_BOOK_ONLY_ZOMBIES=(41,42)
 
 def require(condition,message):
     if not condition:raise ValueError(message)
@@ -273,6 +275,12 @@ def generate(source,assets,primary):
     return output,manifest
 
 def first_family(files):
+    require(len(set(FIRST_FAMILY_ZOMBIES))==len(FIRST_FAMILY_ZOMBIES),'Duplicate first-family zombie ID')
+    require(len(set(FIRST_FAMILY_APPENDED_ZOMBIES))==len(FIRST_FAMILY_APPENDED_ZOMBIES),'Duplicate appended zombie ID')
+    require(set(FIRST_FAMILY_APPENDED_ZOMBIES)<=set(FIRST_FAMILY_ZOMBIES),'Appended zombie lacks source lookup')
+    require(len(set(FIRST_FAMILY_BOOK_ONLY_ZOMBIES))==len(FIRST_FAMILY_BOOK_ONLY_ZOMBIES),'Duplicate book-only zombie ID')
+    require(set(FIRST_FAMILY_BOOK_ONLY_ZOMBIES)<=set(FIRST_FAMILY_ZOMBIES),'Book-only zombie lacks source lookup')
+    require(not set(FIRST_FAMILY_BOOK_ONLY_ZOMBIES)&set(FIRST_FAMILY_APPENDED_ZOMBIES),'Book-only zombie duplicates native append')
     require(len(set(FIRST_FAMILY_PLANTS))==len(FIRST_FAMILY_PLANTS),'Duplicate first-family plant ID')
     require(len(set(FIRST_FAMILY_APPENDED_PLANTS))==len(FIRST_FAMILY_APPENDED_PLANTS),'Duplicate appended plant ID')
     require(set(FIRST_FAMILY_APPENDED_PLANTS)<=set(FIRST_FAMILY_PLANTS),'Appended plant lacks source lookup')
@@ -307,6 +315,7 @@ def first_family(files):
     native.append('};\n')
     zombies=index(json.loads(files['zombies.json']),'id','zombie')
     native.append('static constexpr uint16_t kFusionSource41AppendedZombieIds[] = {'+','.join(map(str,FIRST_FAMILY_APPENDED_ZOMBIES))+'};\n')
+    native.append('static constexpr uint16_t kFusionSource41BookOnlyZombieIds[] = {'+','.join(map(str,FIRST_FAMILY_BOOK_ONLY_ZOMBIES))+'};\n')
     native.append('static constexpr FusionEntityName kFusionSource41FirstZombies[] = {\n')
     for ident in sorted(FIRST_FAMILY_ZOMBIES):
         require(ident in zombies,'Missing first-family zombie '+str(ident))

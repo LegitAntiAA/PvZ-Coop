@@ -1,6 +1,9 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionGeneratedProjectile41Callbacks.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeZombies.h"
 #include "FusionNativeWorldActors269.h"
 #include "FusionNativeStar269.h"
 #include "FusionNativeAction266.h"
@@ -364,6 +367,67 @@ void ProbeJalaNext3(Projectile* p,Zombie* target,const char* phase)
     if(!ProbeNext3())return;const auto* c=GetNativeContext(p->mBoard);const auto* action=GetNativeZombieActionData(target);
     LawnNet::NetTrace("SMOKE_NEXT3_JALA epoch=%u projectile=%u target=%u phase=%s hp=%d jala=%d",c?c->epoch:0,p->mNetId,target->mNetId,phase,target->mBodyHealth,action&&action->jalaedOnDeath?1:0);
 }
+struct Source175Ops41
+{
+    LawnApp* app;Board* board;uint64_t serial;uint32_t epoch,uid,zuid,ztoken;uint16_t id,zid;
+    int damage,report,row,order;uint8_t way,phase;float x,y;bool hadTarget,ready=false,jalaBeforeDamage=false;
+    Source175Ops41(Projectile* p,Zombie* z):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),
+        epoch(GetNativeContext(board)->epoch),uid(board->mProjectiles.DataArrayGetID(p)),zuid(z?board->mZombies.DataArrayGetID(z):0),
+        ztoken(z&&GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->instanceToken:0),id(p->mNetId),zid(z?z->mNetId:0),
+        damage(GetNativeProjectileData(p)->damage),report(GetNativeProjectileData(p)->sourceFromType41),row(p->mRow),
+        order(Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,p->mRow,1)),way(GetNativeProjectileData(p)->sourceMovingWay41),
+        phase(GetNativeProjectileData(p)->specialType),x(p->mPosX+20),y(p->mPosY+p->mPosZ+20),hadTarget(z!=nullptr){}
+    bool Same()const {const auto* c=app&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial?GetNativeContext(board):nullptr;return c&&c->epoch==epoch;}
+    Projectile* P()const {if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);const auto* d=p?GetNativeProjectileData(p):nullptr;return p&&p->mNetId==id&&!p->mDead&&d&&d->kind==175&&d->sourceRevision41?p:nullptr;}
+    Zombie* Z(bool retiring=false)const {if(!Same()||!zuid||!ztoken)return nullptr;auto* z=board->mZombies.DataArrayTryToGet(zuid);const auto* d=z?GetNativeSourceZombieData(z):nullptr;return z&&z->mNetId==zid&&d&&d->instanceToken==ztoken&&(retiring||!z->mDead)?z:nullptr;}
+    bool Source41Origin()const {return Same();}
+    bool LiveFullUid()const {auto* p=P();return p&&!app->NetIsClient()&&!p->mNetGhost&&!board->mPaused&&CanApplyNativeFusionGameplay(board);}
+    bool BindingsReady()const {return ready&&LiveFullUid();}
+    int CapturedDamage()const{return damage;}int CapturedReportType()const{return report;}uint8_t SourceMovingWay()const{return way;}
+    bool Preflight()
+    {
+        if(!LiveFullUid()||!NativeSourceDamage41WorldSupported(board)||!std::isfinite(x)||!std::isfinite(y)||!EnsureNativeSourceEffect269(board,116))return false;
+        for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(app,sound))return false;
+        if(hadTarget){auto* z=Z();const auto* d=GetNativeSourceZombieData(z);FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan plan;
+            if(!d||!CanApplyNativeSource41Jala(z)||!CanApplyNativeSourceProjectileDamage41(P(),z,way==7?4:0,damage,report,false)||
+                !QueryNativeSource41ArmorFacts(z,facts)||!TryPlanGarlic177ImpactSound41(d->kind,facts,plan))return false;}
+        ready=true;return true;
+    }
+    void Jalaed(){if(LiveFullUid())if(auto* z=Z()){
+        ProbeJalaNext3(P(),z,"beforeJala");ApplyNativeAction266Jalaed(z,true);
+        if((z=Z())){const auto* action=GetNativeZombieActionData(z);jalaBeforeDamage=action&&action->jalaedOnDeath;if(auto* p=P())ProbeJalaNext3(p,z,"preDamage");}}}
+    void Damage(int raw,int type,int from,bool fix)
+    {
+        if(!LiveFullUid())return;auto* z=Z();if(!z)return;
+        const float before=GetNativeSourceZombieData(z)->health;const int shield=z->mShieldHealth;
+        const bool applied=ApplyNativeSourceProjectileDamage41(P(),z,type,raw,from,fix);
+        if(!Same())return;z=Z(true);const auto* d=z?GetNativeSourceZombieData(z):nullptr;
+        const auto* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE110");
+        if(flag&&flag[0]=='1'&&!flag[1])LawnNet::NetTrace("SMOKE_SOURCE110_175 projectile=%u target=%u targetToken=%u phase=%u way=%u report=%d raw=%d type=%d applied=%d jalaBeforeDamage=%d beforeBody=%.9g afterBody=%.9g beforeShield=%d afterShield=%d targetRetained=%d",
+            id,zid,ztoken,phase,way,from,raw,type,applied?1:0,jalaBeforeDamage?1:0,before,d?d->health:(std::numeric_limits<float>::quiet_NaN)(),shield,z?z->mShieldHealth:-1,d?1:0);
+        if(P()&&z)ProbeJalaNext3(P(),z,"postDamage");
+    }
+    void SourceEffect(int source){if(Same()&&ready&&!app->NetIsClient())SpawnNativeSourceEffect269(board,uint16_t(source),x,y,order,true);}
+    void SourceImpactSound()
+    {
+        if(!Same()||!ready)return;FusionSource41ImpactSoundPlan plan;
+        if(hadTarget){auto* z=Z(true);const auto* d=z?GetNativeSourceZombieData(z):nullptr;FusionSource41ArmorFacts facts;
+            if(!d||!QueryNativeSource41ArmorFacts(z,facts)||!TryPlanGarlic177ImpactSound41(d->kind,facts,plan))return;}
+        else {plan.groups=1;plan.first[0]=0;plan.count[0]=3;}
+        for(uint8_t i=0;i<plan.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(plan.first[i]+Sexy::Rand(plan.count[i])),.5f,1.f);
+    }
+    void RetireFullUid(){if(auto* p=P())p->Die();}
+};
+bool Source175Impact41(Projectile* p,Zombie* z)
+{
+    const auto* d=GetNativeProjectileData(p);if(!d||d->kind!=175||!d->sourceRevision41)return false;
+    if(d->hitLatched||!Host(p)||p->mDead||!GetNativeContext(p->mBoard))return true;
+    Source175Ops41 ops(p,z);if(!ops.Preflight())return true;
+    GetNativeProjectileData(p)->hitLatched=true;
+    if(z)(void)LawnFusionGenerated41::Projectile175Hit(ops);else(void)LawnFusionGenerated41::Projectile175Land(ops);
+    return true;
+}
+
 void Source41Impact(Projectile* p,Zombie* target)
 {
     const auto data=*GetNativeProjectileData(p);
@@ -671,6 +735,7 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
     {
         if(z&&!NativeShooterBatchProjectileCanHit(p,z))return true;
         if(GetNativeProjectileData(p)->kind==177)return ApplyNativeGarlic177Impact(p,z);
+        if(Source175Impact41(p,z))return true;
         Source41Impact(p,z);Retire(p);return true;
     }
     if(!z)

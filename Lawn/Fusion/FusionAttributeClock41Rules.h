@@ -10,6 +10,13 @@ struct SourceAttributeClock41 {
     uint32_t revision=0;
 };
 struct SourceAttributeDispatch41 {bool due=false;uint32_t revision=0;};
+// Shared source Awake564BC0 and Mouse759750 free-Pea operation. This is a
+// capability table; runtime/codec still require the admitted source cohort.
+bool SourceFreePeaTap41Kind(uint16_t kind);
+bool TryGetSourceFreePeaTap41Result(uint16_t kind,uint16_t& result);
+bool TryInitSourceFreePeaTap41Clock(const SourceAttributeClock41&,SourceAttributeClock41&);
+bool SourceFreePeaTap41ClockValid(const SourceAttributeClock41&);
+bool SourceFreePeaTap41Ready(const SourceAttributeClock41&);
 bool SourceAttributeClock41Valid(const SourceAttributeClock41&);
 // Source SetAttributeCountdown4D2D20 and property setter4D7C90 are distinct.
 bool TrySetSourceAttributeClock41(const SourceAttributeClock41&,float remaining,float maximum,SourceAttributeClock41&);

@@ -1431,17 +1431,12 @@
     {
       "group": "plants",
       "id": 1001,
-      "prefab": "Resources/plants/_mixer/cherryshooter/CherryShooterPreview.prefab",
+      "prefab": "Resources/Plants/_Mixer/CherryShooter/Cherryshooterpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8040,
-        "id": 1001,
-        "loadVA": "0x18039d2cb",
-        "missingAsset": false,
-        "prefab": "Resources/plants/_mixer/cherryshooter/CherryShooterPreview.prefab",
-        "resourcePath": "Plants/_Mixer/CherryShooter/CherryshooterPreview",
-        "storeVA": "0x18039d2ed",
-        "stringReferenceVA": "0x18039d2c4"
+        "prefab": "Resources/Plants/_Mixer/CherryShooter/Cherryshooterpreview.prefab",
+        "sha256": "82f7292b38047d97d5cc900e1ef970cf5c202e2c8b4c6128ad4018eb664968ad"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -1550,17 +1545,12 @@
     {
       "group": "plants",
       "id": 1008,
-      "prefab": "Resources/plants/_mixer/doublecherry/DoubleCherryPreview.prefab",
+      "prefab": "Resources/Plants/_Mixer/DoubleCherry/DoubleCherrypreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8096,
-        "id": 1008,
-        "loadVA": "0x18039d502",
-        "missingAsset": false,
-        "prefab": "Resources/plants/_mixer/doublecherry/DoubleCherryPreview.prefab",
-        "resourcePath": "Plants/_Mixer/DoubleCherry/DoubleCherryPreview",
-        "storeVA": "0x18039d524",
-        "stringReferenceVA": "0x18039d4fb"
+        "prefab": "Resources/Plants/_Mixer/DoubleCherry/DoubleCherrypreview.prefab",
+        "sha256": "6771dda688863947bdb3c2f67b4b42bb28673ff11ee029e35f4522a73f88c4e9"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -1864,17 +1854,12 @@
     {
       "group": "plants",
       "id": 1030,
-      "prefab": "Resources/plants/doublepea/DoubleShooterPreview.prefab",
+      "prefab": "Resources/Plants/DoublePea/DoubleShooterpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8272,
-        "id": 1030,
-        "loadVA": "0x18039dbf8",
-        "missingAsset": false,
-        "prefab": "Resources/plants/doublepea/DoubleShooterPreview.prefab",
-        "resourcePath": "Plants/DoublePea/DoubleShooterPreview",
-        "storeVA": "0x18039dc1a",
-        "stringReferenceVA": "0x18039dbf1"
+        "prefab": "Resources/Plants/DoublePea/DoubleShooterpreview.prefab",
+        "sha256": "267856e10b3fe5ecd933442115aa82d5b66ecd0e8c4586bd9265b7dcb440eeba"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -2804,17 +2789,12 @@
     {
       "group": "plants",
       "id": 1090,
-      "prefab": "Resources/plants/peashooter/splitpea/SplitPeaPreview.prefab",
+      "prefab": "Resources/Plants/PeaShooter/SplitPea/SplitPeapreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8752,
-        "id": 1090,
-        "loadVA": "0x18039eef4",
-        "missingAsset": false,
-        "prefab": "Resources/plants/peashooter/splitpea/SplitPeaPreview.prefab",
-        "resourcePath": "Plants/PeaShooter/SplitPea/SplitPeaPreview",
-        "storeVA": "0x18039ef16",
-        "stringReferenceVA": "0x18039eeed"
+        "prefab": "Resources/Plants/PeaShooter/SplitPea/SplitPeapreview.prefab",
+        "sha256": "11d17c7ef26adf78aa953129efd1b5747fdb37fbb6b12fbe4cd88f476589ea6c"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3076,17 +3056,12 @@
     {
       "group": "plants",
       "id": 1106,
-      "prefab": "Resources/plants/showpeashooter/snowgatling/SnowGatlingPreview.prefab",
+      "prefab": "Resources/Plants/ShowPeaShooter/SnowGatling/SnowGatlingpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8880,
-        "id": 1106,
-        "loadVA": "0x18039f404",
-        "missingAsset": false,
-        "prefab": "Resources/plants/showpeashooter/snowgatling/SnowGatlingPreview.prefab",
-        "resourcePath": "Plants/ShowPeaShooter/SnowGatling/SnowGatlingPreview",
-        "storeVA": "0x18039f426",
-        "stringReferenceVA": "0x18039f3fd"
+        "prefab": "Resources/Plants/ShowPeaShooter/SnowGatling/SnowGatlingpreview.prefab",
+        "sha256": "f539e026adf7590f61c69d65377f91c04bed0db74377d26ad98ca81f7689675d"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3110,17 +3085,12 @@
     {
       "group": "plants",
       "id": 1108,
-      "prefab": "Resources/plants/peashooter/splitpea/cherrysplit/CherrySplitPreview.prefab",
+      "prefab": "Resources/Plants/PeaShooter/SplitPea/CherrySplit/CherrySplitpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8896,
-        "id": 1108,
-        "loadVA": "0x18039f4a6",
-        "missingAsset": false,
-        "prefab": "Resources/plants/peashooter/splitpea/cherrysplit/CherrySplitPreview.prefab",
-        "resourcePath": "Plants/PeaShooter/SplitPea/CherrySplit/CherrySplitPreview",
-        "storeVA": "0x18039f4c8",
-        "stringReferenceVA": "0x18039f49f"
+        "prefab": "Resources/Plants/PeaShooter/SplitPea/CherrySplit/CherrySplitpreview.prefab",
+        "sha256": "7162fea8bc939555e603b9a4a41296d996660bafa8eaa809868c8a55e6310634"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4914,6 +4884,30 @@
       "unsupportedReason": null
     },
     {
+      "group": "plants",
+      "id": 1320,
+      "prefab": "Resources/Plants/PeaShooter/JalaPeashooter/Double/DoubleShooterpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PeaShooter/JalaPeashooter/Double/DoubleShooterpreview.prefab",
+        "sha256": "cac3d771d6eff964af76d8c00d3d7e2ebbf6174bfada17bc2676bd96d45c035b"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1321,
+      "prefab": "Resources/Plants/PeaShooter/JalaPeashooter/Split/SplitPeapreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PeaShooter/JalaPeashooter/Split/SplitPeapreview.prefab",
+        "sha256": "0c7f82149088386be8c241f95e1518e9afb206118b822082b518976e4af5b66d"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
       "group": "zombies",
       "id": 0,
       "prefab": null,
@@ -5694,46 +5688,28 @@
     {
       "group": "zombies",
       "id": 38,
-      "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",
+      "prefab": null,
       "sourceBinding": {
-        "cardComponentId": 114655519695436227,
-        "cardGameObjectId": 1041320612064254,
-        "runtime": {
-          "arrayByteOffset": 336,
-          "id": 38,
-          "loadVA": "0x1803a6dc1",
-          "missingAsset": false,
-          "prefab": "Resources/zombies/_prefab/IronGargantuar.prefab",
-          "resourcePath": "Zombies/_Prefab/IronGargantuar",
-          "storeVA": "0x1803a6de0",
-          "stringReferenceVA": "0x1803a6d9d"
-        },
-        "spriteGuid": "962e9784550475441ab90f86ee54e824"
+        "model": "pilot/zombie-source41-38/animation.json",
+        "modelSha256": "965cfbc518bbba6700d5c8b9fdde8bfc6d8cbfee111a7ffbd5cde9415efd3148",
+        "sourcePrefab": "Resources/zombies/_prefab/IronGargantuar.prefab"
       },
-      "spriteRendererFileId": 212041381915823758,
-      "unsupportedReason": null
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
     },
     {
       "group": "zombies",
       "id": 39,
-      "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",
+      "prefab": null,
       "sourceBinding": {
-        "cardComponentId": 114637041422508129,
-        "cardGameObjectId": 1989434536655964,
-        "runtime": {
-          "arrayByteOffset": 344,
-          "id": 39,
-          "loadVA": "0x1803a6e1d",
-          "missingAsset": false,
-          "prefab": "Resources/zombies/_prefab/RedIronGargantuar.prefab",
-          "resourcePath": "Zombies/_Prefab/RedIronGargantuar",
-          "storeVA": "0x1803a6e3c",
-          "stringReferenceVA": "0x1803a6df9"
-        },
-        "spriteGuid": "53d786609f3e0014ca5ed83f776a6563"
+        "model": "pilot/zombie-source41-39/animation.json",
+        "modelSha256": "d6f41f0df2b3a74ebf18008c2abf2eedf5ba10bbe213f4d1c02edc160755c5d3",
+        "sourcePrefab": "Resources/zombies/_prefab/IronRedGargantuar.prefab"
       },
-      "spriteRendererFileId": 212276243592623383,
-      "unsupportedReason": null
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
     },
     {
       "group": "zombies",
@@ -6860,6 +6836,32 @@
         "model": "pilot/zombie-source41-1/animation.json",
         "modelSha256": "14d876f40dd0ca7f22c9edb1fbc02eb27b01fee1e5d9bf90863465664bda6898",
         "sourcePrefab": "Resources/zombies/_prefab/FlagZombie.prefab"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
+    },
+    {
+      "group": "zombies",
+      "id": 41,
+      "prefab": null,
+      "sourceBinding": {
+        "model": "pilot/zombie-source41-41/animation.json",
+        "modelSha256": "8ec40eaf95a6d38bdfc1f5ecf3ff6954de6ea05041fe176a4c77e8677fbfb6ae",
+        "sourcePrefab": "Resources/zombies/_prefab/SilverZombie.prefab"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
+    },
+    {
+      "group": "zombies",
+      "id": 42,
+      "prefab": null,
+      "sourceBinding": {
+        "model": "pilot/zombie-source41-42/animation.json",
+        "modelSha256": "a6dcee7bab03beb312c7d43473a7ee48d62bf8739be2fc1003a478450ac21148",
+        "sourcePrefab": "Resources/zombies/_prefab/GoldZombie.prefab"
       },
       "sourceVersion": "4.1",
       "spriteRendererFileId": null,

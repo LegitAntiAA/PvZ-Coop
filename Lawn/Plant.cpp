@@ -6271,15 +6271,18 @@ void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon
         aProjectileType = ProjectileType::PROJECTILE_BUTTER;
     }
 
-    if (!LawnFusion::IsNativeSpruce41Plant(this))
-        mApp->PlayFoley(FoleyType::FOLEY_THROW);
-    if (mSeedType == SeedType::SEED_SNOWPEA || mSeedType == SeedType::SEED_WINTERMELON)
+    if (!LawnFusion::NativeStandardShooter41UsesSourceSound(this))
     {
-        mApp->PlayFoley(FoleyType::FOLEY_SNOW_PEA_SPARKLES);
-    }
-    else if (mSeedType == SeedType::SEED_PUFFSHROOM || mSeedType == SeedType::SEED_SCAREDYSHROOM || mSeedType == SeedType::SEED_SEASHROOM)
-    {
-        mApp->PlayFoley(FoleyType::FOLEY_PUFF);
+        if (!LawnFusion::IsNativeSpruce41Plant(this))
+            mApp->PlayFoley(FoleyType::FOLEY_THROW);
+        if (mSeedType == SeedType::SEED_SNOWPEA || mSeedType == SeedType::SEED_WINTERMELON)
+        {
+            mApp->PlayFoley(FoleyType::FOLEY_SNOW_PEA_SPARKLES);
+        }
+        else if (mSeedType == SeedType::SEED_PUFFSHROOM || mSeedType == SeedType::SEED_SCAREDYSHROOM || mSeedType == SeedType::SEED_SEASHROOM)
+        {
+            mApp->PlayFoley(FoleyType::FOLEY_PUFF);
+        }
     }
 
     int aOriginX, aOriginY;

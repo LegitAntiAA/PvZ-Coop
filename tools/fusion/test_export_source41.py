@@ -21,6 +21,18 @@ class Source41Tests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError,reason):e.first_family({})
                 finally:setattr(e,field,original)
 
+    def test_zombie_book_only_append_rejects_invalid_members(self):
+        cases=(('FIRST_FAMILY_BOOK_ONLY_ZOMBIES',(41,41),'Duplicate book-only zombie'),
+               ('FIRST_FAMILY_BOOK_ONLY_ZOMBIES',(65534,),'Book-only zombie lacks source lookup'),
+               ('FIRST_FAMILY_BOOK_ONLY_ZOMBIES',(55,),'Book-only zombie duplicates native append'))
+        for field,value,reason in cases:
+            with self.subTest(field=field,value=value):
+                before=getattr(e,field)
+                try:
+                    setattr(e,field,value)
+                    with self.assertRaisesRegex(ValueError,reason):e.first_family({})
+                finally:setattr(e,field,before)
+
     def test_native_cohort_requires_verified_complete_source_rows(self):
         row={'stats':{'hasStats':True,'values':dict(attackIntervalSeconds=1.5,
             productionIntervalSeconds=0.0,damage=20,maxHealth=300,rechargeSeconds=7.5,sunCost=100)},

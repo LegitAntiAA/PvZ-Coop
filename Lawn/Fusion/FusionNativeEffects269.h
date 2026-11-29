@@ -103,6 +103,9 @@ int NativeSourceEffectParticle269(uint16_t sourceKind);
 bool NativeSourceEffectKind269(int particleEffect,uint16_t& sourceKind);
 TodParticleSystem* SpawnNativeSourceEffect269(Board*,uint16_t sourceKind,float x,float y,int order,bool broadcast);
 bool EnsureNativeSourceEffect269(Board*,uint16_t sourceKind,std::string* error=nullptr);
+// Source4.1 NPC scope; death11/54 use distinct caches/wire, legacy11/54 unchanged.
+bool EnsureNativeNpc41Effect(Board*,uint16_t sourceKind,std::string* error=nullptr);
+TodParticleSystem* SpawnNativeNpc41Effect(Board*,uint16_t sourceKind,float x,float y,int order,bool broadcast);
 // The scope is fixed by these APIs; unknown source kinds/plants/projectiles
 // fail closed and cannot alias a legacy source-effect cache entry.
 bool EnsureNativeLobberEffect41(Board*,uint16_t sourceKind,std::string* error=nullptr);

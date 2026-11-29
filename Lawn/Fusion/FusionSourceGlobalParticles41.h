@@ -7,9 +7,12 @@ struct NativeGlobalParticle41Binding {
     uint16_t sourceKind,resourceKind,wireEffect;
     const char* effect;
     const char* effectSha256;
+    bool admitBySource=true; // false preserves an existing legacy source-kind route.
 };
 inline constexpr NativeGlobalParticle41Binding kNativeGlobalParticles41[]={
+    {11,9011,0x600b,"source41/11/effect.json","33e0202fabac1ac47f802dac54ec494346d799be3331b4777e02c65a256b09de",false},
     {17,8917,0x6011,"source41/17/effect.json","d0b7cd347229836459e3748f7e3fe85a499df9d60dce8aa2d1cfb91bccbea7c7"},
+    {54,9014,0x6036,"source41/54/effect.json","4bd12fba93e19fc333c75ca8a3bfdf24490c2379c1b0568e91e90c459b16b222",false},
     // CreateParticle static-array identity; not ResourcesManager enum-name lookup.
     {91,8991,0x605b,"source41/91/effect.json","4bd078c79a9ed7870dd5196f9f822ba4650f340a0bcf21f994a6e262e3f10748"},
     {92,8992,0x605c,"source41/92/effect.json","a3a53c1fd280138ea304a476835697352db903f9fa314e35326cbb18f840448f"},
@@ -17,7 +20,7 @@ inline constexpr NativeGlobalParticle41Binding kNativeGlobalParticles41[]={
     {94,8994,0x605e,"source41/94/effect.json","98d3322d8b1578ff014f8d668f97b969d633aa6e6a7578d97d1e0366e8105e3a"},
 };
 inline constexpr const NativeGlobalParticle41Binding* FindNativeGlobalParticleSource41(uint16_t source)
-{for(const auto& p:kNativeGlobalParticles41)if(p.sourceKind==source)return &p;return nullptr;}
+{for(const auto& p:kNativeGlobalParticles41)if(p.admitBySource&&p.sourceKind==source)return &p;return nullptr;}
 inline constexpr const NativeGlobalParticle41Binding* FindNativeGlobalParticleResource41(uint16_t resource)
 {for(const auto& p:kNativeGlobalParticles41)if(p.resourceKind==resource)return &p;return nullptr;}
 inline constexpr const NativeGlobalParticle41Binding* FindNativeGlobalParticleWire41(int effect)

@@ -105,7 +105,8 @@ FusionDoubleShooterTestResult RunFusionDoubleShooterTests()
     {
         auto hybrid=frame;
         hybrid.plants[0].data.kind=1008;hybrid.plants[0].data.firstParent=parents[0];hybrid.plants[0].data.secondParent=parents[1];
-        hybrid.projectiles[0].data.kind=1;hybrid.projectiles[0].data.damage=60;
+        CHECK(TryInitSourceFreePeaTap41Clock({},hybrid.plants[0].data.sourceAttribute41));
+        hybrid.projectiles[0].data.kind=1;hybrid.projectiles[0].data.damage=40;
         CHECK(ValidateNativeSnapshotFrame(hybrid,eligible));
     }
     auto invalid=frame;invalid.plants[0].data.firstParent=kFusionNoPlant;invalid.plants[0].data.secondParent=kFusionNoPlant;

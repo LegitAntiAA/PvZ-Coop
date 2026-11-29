@@ -211,7 +211,7 @@ bool TapResult(LawnApp* a)
 // Private opt-in UI proof; never enters the gameplay fixture below.
 bool BookOnly(LawnApp* a)
 {
-    struct BookState {uint32_t start=0;size_t index=0;int draw=-1;bool prepared=false;std::vector<uint16_t> ids;FusionAlmanacTextProvider text;} ;
+    struct BookState {uint32_t start=0;size_t index=0;int draw=-1;bool prepared=false,plants=true;std::vector<uint16_t> ids;FusionAlmanacTextProvider text;} ;
     static BookState bookState;auto& q=bookState;
     if(a->mCoopSmokeResultWritten)return true;
     if(!q.start)q.start=GetTickCount();
@@ -224,8 +224,11 @@ bool BookOnly(LawnApp* a)
     {std::string error;if(!a->SetContentMode(ContentMode::Fusion,&error))a->CoopSmokeFail(error.c_str());return true;}
     if(!q.prepared)
     {
+        const auto* group=std::getenv("PVZ_COOP_SMOKE_GARLIC41_BOOK_GROUP");
+        if(!Require(a,!group||!std::strcmp(group,"plants")||!std::strcmp(group,"zombies"),"Book group must be plants or zombies"))return true;
+        q.plants=!group||!std::strcmp(group,"plants");
         const auto* raw=std::getenv("PVZ_COOP_SMOKE_GARLIC41_BOOK_IDS");
-        if(!raw)q.ids={1328,1385,1386,1387,1388};
+        if(!raw){if(q.plants)q.ids={1328,1385,1386,1387,1388};else q.ids={38,39,41,42};}
         else
         {
             if(!Require(a,*raw&&std::strlen(raw)<=47,"Book target list empty/too long"))return true;
@@ -238,12 +241,13 @@ bool BookOnly(LawnApp* a)
                 if(!Require(a,*raw!=0,"Book ID list has trailing comma"))return true;
             }
         }
-        for(auto id:q.ids)if(!Require(a,FusionUsesSource41Plant(id)&&FusionFindPlantAlmanac(id),"Book target outside admitted source41 plant cohort"))return true;
+        for(auto id:q.ids)if(!Require(a,(q.plants?(FusionUsesSource41Plant(id)&&FusionFindPlantAlmanac(id)):(FusionUsesSource41Zombie(id)&&FusionFindZombieAlmanac(id))),"Book target outside admitted source41 group cohort"))return true;
         std::wstring executable(32768,L'\0');const auto length=GetModuleFileNameW(nullptr,executable.data(),DWORD(executable.size()));
         if(!Require(a,length&&length<executable.size(),"Book-only runtime root unavailable"))return true;executable.resize(length);
         std::string error;
         if(!q.text.LoadLocalized((std::filesystem::path(executable).parent_path()/"fusion"/"catalog").string(),LawnModText::Locale(),LawnModText::EnglishAlmanacPath().string(),error))
         {a->CoopSmokeFail(error.c_str());return true;}
+        LawnNet::NetTrace("SMOKE_SOURCE41_BOOK_GROUP group=%s capacity=%u admittedOnly=1",q.plants?"plants":"zombies",q.plants?40U:25U);
         q.prepared=true;
     }
     if(q.index==q.ids.size())
@@ -252,21 +256,23 @@ bool BookOnly(LawnApp* a)
         a->CoopSmokeWriteResult(true,nullptr);return true;
     }
     const auto id=q.ids[q.index];auto* book=dynamic_cast<AlmanacDialog*>(a->GetDialog(DIALOG_ALMANAC));
-    if(!book){if(!a->mGameSelector->MainMenuIconsVisible())return true;book=a->DoAlmanacDialog();if(!Require(a,book&&book->ShowFusionPlant(id),"Book-only public source selection failed"))return true;q.draw=a->mDrawCount;return true;}
+    if(!book){if(!a->mGameSelector->MainMenuIconsVisible())return true;book=a->DoAlmanacDialog();if(!Require(a,book&&(q.plants?book->ShowFusionPlant(id):book->ShowFusionZombie(id)),"Book-only public source selection failed"))return true;q.draw=a->mDrawCount;return true;}
     uint16_t selected=65535;size_t page=0;bool plants=false,russian=false,portrait=false,model=false,translated=false;
-    if(!Require(a,book->GetFusionUiSelection(selected,page,plants)&&plants&&selected==id&&!book->mPlant&&!book->mZombie,"Book-only selected wrong entry or gameplay actor"))return true;
+    if(!Require(a,book->GetFusionUiSelection(selected,page,plants)&&plants==q.plants&&selected==id&&!book->mPlant&&!book->mZombie,"Book-only selected wrong entry or gameplay actor"))return true;
     if(!a->CoopSmokeEnsureFreshFrameAfterDraw(q.draw+2))return true;
     if(!book->GetFusionRenderedEntryStatus(russian,portrait,model,&translated)||!portrait)return true;
     const bool english=LawnModText::Locale()=="en";
-    if(!Require(a,translated&&russian!=english&&!model,"Book-only locale/real baked selected portrait differs"))return true;
+    if(!Require(a,translated&&russian!=english&&(!q.plants||!model),"Book-only locale/real baked selected portrait differs"))return true;
     auto* cache=a->mFusionAlmanacPortraits.get();
     if(!Require(a,cache&&cache->HasBakedPages377(),"Book-only did not load native baked pages"))return true;
+    const auto group=q.plants?FusionPortraitGroup::Plants:FusionPortraitGroup::Zombies;
+    const size_t capacity=q.plants?40:25,count=q.plants?FusionPlantAlmanacCount():FusionZombieAlmanacCount();
     size_t visible=0,ready=0;
-    for(size_t i=page*40;i<(std::min)((page+1)*40,FusionPlantAlmanacCount());++i)
-    {const auto* entry=FusionPlantAlmanacAt(i);++visible;if(entry&&cache->Has(FusionPortraitGroup::Plants,entry->id)&&!cache->IsPending(FusionPortraitGroup::Plants,entry->id))++ready;}
+    for(size_t i=page*capacity;i<(std::min)((page+1)*capacity,count);++i)
+    {const auto* entry=q.plants?FusionPlantAlmanacAt(i):FusionZombieAlmanacAt(i);++visible;if(entry&&cache->Has(group,entry->id)&&!cache->IsPending(group,entry->id))++ready;}
     if(visible!=ready)return true;
     int font=0,required=0,height=0;if(!book->GetFusionNameLayout(font,required,height))return true;
-    bool expectedEnglish=false;const auto* expected=q.text.Find(FusionPortraitGroup::Plants,id,&expectedEnglish);
+    bool expectedEnglish=false;const auto* expected=q.text.Find(group,id,&expectedEnglish);
     if(!Require(a,visible&&expected&&!expected->nameUtf8.empty()&&expectedEnglish==english&&required<=height,"Book-only name/provider/page layout mismatch"))return true;
     if(!Capture(a,"book_"+std::to_string(id)))return true;
     LawnNet::NetTrace("SMOKE_GARLIC41_BOOK_ENTRY kind=%u page=%zu actualSelection=1 baked=1 portrait=1 visible=%zu ready=%zu noBoard=1 requestedDraw=%d capturedDraw=%d locale=%s translated=1 nameFits=1 expectedName=\"%s\"",id,page,visible,ready,q.draw+2,a->mCoopSmokeFrameDrawCount,LawnModText::Locale().c_str(),expected->nameUtf8.c_str());

@@ -3094,6 +3094,9 @@ Plant* Board::NewPlant(int theGridX, int theGridY, SeedType theSeedType, SeedTyp
             if(theFusionData->kind==1425&&LawnFusion::FusionUsesSource41Plant(1425)&&
                !LawnFusion::CanCreateNativeSource1425Plant41(this))return nullptr;
             if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&
+               LawnFusion::SourceFreePeaTap41Kind(theFusionData->kind)&&
+               !LawnFusion::NativeSourceFreePeaTap41WorldSupported(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&
                LawnFusion::FindSourceFurnace41Profile(theFusionData->kind)&&
                !LawnFusion::NativeFurnace41EmptyFrozenSetSupported(this))return nullptr;
         }

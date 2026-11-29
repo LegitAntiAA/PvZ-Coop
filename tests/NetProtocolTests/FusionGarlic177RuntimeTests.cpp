@@ -41,8 +41,8 @@ int RunFusionGarlic177RuntimeTests(int& total){
  }
  for(uint8_t bad:{uint8_t(5),uint8_t(6),uint8_t(255)})C(!FusionSource41SharedProjectilePhaseValid(177,bad,MOTION_STRAIGHT));
  for(uint16_t kind:{uint16_t(175),uint16_t(227)})for(uint8_t phase=0;phase<5;++phase){
-  C(FusionSource41SharedProjectilePhaseValid(kind,phase,MOTION_STRAIGHT)==(phase==0));
-  C(!FusionSource41SharedProjectilePhaseValid(kind,phase,MOTION_BACKWARDS));
+  C(FusionSource41SharedProjectilePhaseValid(kind,phase,MOTION_STRAIGHT)==(phase==0||(kind==175&&phase==2)));
+  C(FusionSource41SharedProjectilePhaseValid(kind,phase,MOTION_BACKWARDS)==(kind==175&&phase==1));
   C(!FusionSource41SharedProjectilePhaseValid(kind,phase,MOTION_THREEPEATER));
   NativeProjectileData d;d.kind=kind;d.damage=kind==175?30:20;d.specialType=phase;
   C(NativeProjectileMetadataValid(d,PROJECTILE_PEA,MOTION_STRAIGHT)==(phase==0&&FusionSource41SharedProjectile(kind)));

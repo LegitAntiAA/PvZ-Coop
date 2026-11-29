@@ -138,7 +138,7 @@ bool Resources(Board* b,uint16_t kind,std::string* e)
     for(auto k:models)if(!EnsureNativeSourceZombieVisuals(b,k,e)||!CanQueryNativeSourceZombieRoot273(b,k))return false;
     std::vector<uint16_t> effects;std::vector<uint16_t> sounds;
     if(kind==35||kind==36){sounds={8,9,110,111,112,74};}
-    if(kind==38||kind==39){effects={54};sounds={8,9,43,62,63};if(!EnsureNativeSourceAnimatedEffect313(b,20,e))return false;}
+    if(kind==38||kind==39){if(FusionUsesSource41Zombie(kind)){if(!EnsureNativeNpc41Effect(b,54,e))return false;}else effects={54};sounds={8,9,43,62,63};if(!EnsureNativeSourceAnimatedEffect313(b,20,e))return false;}
     if(kind==43||kind==212){effects={11,41,42,54,63,64};sounds={8,9,43,74,112};}
     if(kind==40){effects={54,63,64};sounds={8,9,43,53,54,55,72,73,77};if(!CanCreateNativeEquipmentVisual(b,FusionEquipmentType::Machine))return Reject("Source40 possible Machine equipment resource unavailable before type RNG.",e);SpecialZombie269CrashPlan plan;if(!TryPlanSpecialZombie269Crash(40,0,false,false,0,plan))return Reject("Shared source CrashEntity40 policy not integrated yet.",e);}
     if(kind==213)effects={11};
@@ -232,7 +232,19 @@ bool PlantDamage(Plant* p,int n,int t){if(!Live(p)||n<0)return false;ApplyNative
 bool Crush(Zombie* z,Plant* p,bool sourceCrash,int sound)
 {if(!Host(z)||!Live(p))return false;(void)sourceCrash;LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(sound),.5f);p->mSquished=true;p->Die(0);return true;}
 bool Effect(Zombie* z,uint16_t k,float sx,float sy)
-{float gx=0,gy=0,x=0,y=0;if(!Host(z)||!FxReady(z->mBoard,k,nullptr)||!NativeSourceGroundAnchor313(z,gx,gy)||!NativeSourcePointToBoard313(z->mBoard,z->mRow,gy,sx,sy,x,y))return false;const int order=Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,z->mRow,0);if(auto* journal=Journal(z))journal->particles.push_back({k,x,y,order});else SpawnNativeSourceEffect269(z->mBoard,k,x,y,order,true);return true;}
+{
+    if(!Host(z))return false;
+    const bool npc41=k==54&&(Kind(z)==38||Kind(z)==39)&&FusionUsesSource41Zombie(Kind(z));
+    float gx=0,gy=0,x=0,y=0;
+    if(!(npc41?EnsureNativeNpc41Effect(z->mBoard,k):FxReady(z->mBoard,k,nullptr))||
+       !NativeSourceGroundAnchor313(z,gx,gy)||!NativeSourcePointToBoard313(z->mBoard,z->mRow,gy,sx,sy,x,y))return false;
+    const int order=Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,z->mRow,0);
+    const uint16_t resource=npc41?9014:k; // Journal commits the exact scoped definition.
+    if(auto* journal=Journal(z))journal->particles.push_back({resource,x,y,order});
+    else if(npc41)return SpawnNativeNpc41Effect(z->mBoard,k,x,y,order,true)!=nullptr;
+    else SpawnNativeSourceEffect269(z->mBoard,k,x,y,order,true);
+    return true;
+}
 void Sound(Zombie* z,uint16_t k,float volume){if(!Host(z))return;if(auto* journal=Journal(z))journal->sounds.push_back({k,volume});else LawnNet::NetPlaySourceSound284(z->mApp,k,volume);}
 void Shake(Board* b,float seconds){if(b&&seconds>0)b->ShakeBoard(seconds>.1f?9:3,seconds>.1f?9:3);}
 void Flash(Plant* p){if(p&&!p->mDead)p->mEatenFlashCountdown=25;}

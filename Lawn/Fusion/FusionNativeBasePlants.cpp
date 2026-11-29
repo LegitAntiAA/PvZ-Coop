@@ -1,4 +1,5 @@
 #include "FusionBasePlantRules.h"
+#include "FusionNativeCherryShooter.h"
 #include "FusionNativeEffects269.h"
 #include "FusionSourcePuff41Rules.h"
 #include "FusionGeneratedProjectile41Callbacks.h"
@@ -726,6 +727,7 @@ void CreateNativePuffProjectile(Plant* plant, Projectile* projectile)
             projectile->mX=int(projectile->mPosX);projectile->mY=int(projectile->mPosY);
         }
     }
+    if(NativeStandardShooter41UsesSourceSound(plant)&&!PlayNativeStandardShooter41ShotSound(plant))projectile->Die();
 }
 bool GetNativePuffProjectileRect(const Projectile* projectile, Sexy::Rect& rect)
 {

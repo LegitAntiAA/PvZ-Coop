@@ -7,8 +7,8 @@
     "path": "tools/fusion/reference/source-foundation-4.1.json",
     "sha256": "44104d7b2204152ef5276810efc061d632a513f92592bc659be44da6ccf51b1f"
   },
-  "expectedKinds": 38,
-  "expectedProfiles": 39,
+  "expectedKinds": 46,
+  "expectedProfiles": 47,
   "profiles": [
     {
       "kind": 0,
@@ -824,9 +824,177 @@
       },
       "muzzleOffsetX": 0.1,
       "projectileKind": 127
+    },
+    {
+      "kind": 1001,
+      "enumName": "Cherryshooter",
+      "scriptClass": "CherryShooter",
+      "serializedKind": 1001,
+      "script": "Scripts/Assembly-CSharp/CherryShooter.cs",
+      "stats": "Resources/data/plants/Cherryshooter.asset",
+      "controller": "Resources/plants/_mixer/cherryshooter/CherryShooter.controller",
+      "clip": "Resources/plants/_mixer/cherryshooter/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 1
+    },
+    {
+      "kind": 1008,
+      "enumName": "DoubleCherry",
+      "scriptClass": "DoubleCherry",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/DoubleCherry.cs",
+      "stats": "Resources/data/plants/DoubleCherry.asset",
+      "controller": "Resources/plants/_mixer/doublecherry/DoubleCherry.controller",
+      "clip": "Resources/plants/_mixer/doublecherry/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 1
+    },
+    {
+      "kind": 1030,
+      "enumName": "DoubleShooter",
+      "scriptClass": "DoubleShooter",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/DoubleShooter.cs",
+      "stats": "Resources/data/plants/DoubleShooter.asset",
+      "controller": "Resources/plants/doublepea/DoubleShooter.controller",
+      "clip": "Resources/plants/doublepea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 0
+    },
+    {
+      "kind": 1090,
+      "enumName": "SplitPea",
+      "scriptClass": "SplitPea",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/SplitPea.cs",
+      "stats": "Resources/data/plants/SplitPea.asset",
+      "controller": "Resources/plants/peashooter/splitpea/SplitPea.controller",
+      "clip": "Resources/plants/peashooter/splitpea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot",
+        "AnimShoot2"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 0
+    },
+    {
+      "kind": 1106,
+      "enumName": "SnowGatling",
+      "scriptClass": "SnowPeaShooter",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/SnowPeaShooter.cs",
+      "stats": "Resources/data/plants/SnowGatling.asset",
+      "controller": "Resources/plants/gatlingpea/GatlingPea.controller",
+      "clip": "Resources/plants/gatlingpea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "GatlingPea_head/Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 15
+    },
+    {
+      "kind": 1108,
+      "enumName": "CherrySplit",
+      "scriptClass": "CherrySplit",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/CherrySplit.cs",
+      "stats": "Resources/data/plants/CherrySplit.asset",
+      "controller": "Resources/plants/peashooter/splitpea/cherrysplit/CherrySplit.controller",
+      "clip": "Resources/plants/peashooter/splitpea/cherrysplit/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot",
+        "AnimShoot2"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "transform-find",
+        "path": "Shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 1
+    },
+    {
+      "kind": 1320,
+      "enumName": "JalaDoubleshooter",
+      "scriptClass": "JalaPeashooter",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/JalaPeashooter.cs",
+      "stats": "Resources/data/plants/JalaDoubleshooter.asset",
+      "controller": "Resources/plants/doublepea/DoubleShooter.controller",
+      "clip": "Resources/plants/doublepea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 175
+    },
+    {
+      "kind": 1321,
+      "enumName": "JalaSplit",
+      "scriptClass": "JalaSplit",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/JalaSplit.cs",
+      "stats": "Resources/data/plants/JalaSplit.asset",
+      "controller": "Resources/plants/peashooter/splitpea/SplitPea.controller",
+      "clip": "Resources/plants/peashooter/splitpea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot",
+        "AnimShoot2"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 175
     }
   ],
   "sourceFiles": [
+    {
+      "path": "Resources/Plants/DoublePea/DoubleShooterprefab.prefab",
+      "sha256": "31a0613e7abdfcd07d34bbeb470698d7f64bba9e31d3368ef8b0982768c96795"
+    },
     {
       "path": "Resources/Plants/FumeShroom/BucketFume/BucketFumeprefab.prefab",
       "sha256": "12f381627d39bd87c22ffefcd90771a766f0100a0c37fa74fafaa73075d07e57"
@@ -868,6 +1036,10 @@
       "sha256": "b91c6ec763c608c32c070d9304c29cfca2f9805e9e5f2de83fd62abe50031329"
     },
     {
+      "path": "Resources/Plants/PeaShooter/JalaPeashooter/Double/DoubleShooterprefab.prefab",
+      "sha256": "b04d648a9045abe214dd0eec98e9f98ce510110bd53f5aa1716a1fd416200f2b"
+    },
+    {
       "path": "Resources/Plants/PeaShooter/JalaPeashooter/Gatling/GatlingPeaprefab.prefab",
       "sha256": "f519533816ae287077309fce61e8b62096c5005909c93b5396bb231a579e72fd"
     },
@@ -876,8 +1048,20 @@
       "sha256": "b6f78d3a4d71b4775dda751b34001cbceeda4f8626cbe8b6b6a4009c34194452"
     },
     {
+      "path": "Resources/Plants/PeaShooter/JalaPeashooter/Split/SplitPeaprefab.prefab",
+      "sha256": "2f667ddcbfbd55ecb582fca79e969370983ed57bc05e6dc17a1e58a69cff0c4f"
+    },
+    {
       "path": "Resources/Plants/PeaShooter/Peashooterprefab.prefab",
       "sha256": "a3babba47aabbc4d89b22f9a581ee422f81f412f890a6e95c9b428501996a77e"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/SplitPea/CherrySplit/CherrySplitprefab.prefab",
+      "sha256": "e48bc76ea3334209dd61759794ae8f90a33a612b68a19ecb52040cad395b7660"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/SplitPea/SplitPeaprefab.prefab",
+      "sha256": "20839eba33d7a0e6f563ba32b44f198cb1089ed72896636cb60788972dc091cf"
     },
     {
       "path": "Resources/Plants/PeaShooter/StarPea/StarPeaprefab.prefab",
@@ -894,6 +1078,10 @@
     {
       "path": "Resources/Plants/SeaShroom/TorchSeaShroom/FireSeaShroomprefab.prefab",
       "sha256": "fc6ec7e73190486ff8a3329c35f05144190cc4e4342dd97749d082e43d449ace"
+    },
+    {
+      "path": "Resources/Plants/ShowPeaShooter/SnowGatling/SnowGatlingprefab.prefab",
+      "sha256": "61244e495495bb380c4672d903f5d6e745b0dcb6ebb93f0e8104a50cf85ae176"
     },
     {
       "path": "Resources/Plants/ShowPeaShooter/SnowPeaShooterprefab.prefab",
@@ -922,6 +1110,14 @@
     {
       "path": "Resources/Plants/_Mixer/CherryGatlingPea/CherryGatlingprefab.prefab",
       "sha256": "b34d50898b1d2016e1847fcec8a344560fff76fc2184526353995cd6ca35712e"
+    },
+    {
+      "path": "Resources/Plants/_Mixer/CherryShooter/Cherryshooterprefab.prefab",
+      "sha256": "08a56bb162b2dbb11df412dc112904663ab9cb543d793c73660ba1c789915ba6"
+    },
+    {
+      "path": "Resources/Plants/_Mixer/DoubleCherry/DoubleCherryprefab.prefab",
+      "sha256": "d0f772d9d88ebc2223d5fe482da8406ac3690cc22b21b9ad3ee3f6a942ed6ad0"
     },
     {
       "path": "Resources/Plants/_Mixer/DoublePuff/DoublePuffprefab.prefab",
@@ -984,12 +1180,28 @@
       "sha256": "a3e402b6c83e6f291b1ac94f08dfed9b7f8aada67580bdf9c98607c49ae10c17"
     },
     {
+      "path": "Resources/data/plants/CherrySplit.asset",
+      "sha256": "4e9c2917544a50f42828416a7f5e6459b4fc287207e58e4eee47faa8c9136d0d"
+    },
+    {
+      "path": "Resources/data/plants/Cherryshooter.asset",
+      "sha256": "b0401d69e778ddd4f33709eb02455a723dd7041033c695bb2a821f0d36f7f9b7"
+    },
+    {
       "path": "Resources/data/plants/DarkThreePeater.asset",
       "sha256": "dd310447bdb5e4196b22dfc8fc234ff89172da1085b06afc043903131e94c344"
     },
     {
+      "path": "Resources/data/plants/DoubleCherry.asset",
+      "sha256": "73664e15323fae3dc4ca317f35d4a1408b330e87a717202cd16694b3ddf234d9"
+    },
+    {
       "path": "Resources/data/plants/DoublePuff.asset",
       "sha256": "d17aa58c40ff2425e013841e70d22317d727ed8b7fb2bcb02205d3c90444d9b1"
+    },
+    {
+      "path": "Resources/data/plants/DoubleShooter.asset",
+      "sha256": "811832164aaf0c46e788f95f212e78f7b78b41d7f3e9b04edb4a0f771756c7e4"
     },
     {
       "path": "Resources/data/plants/FireSeaShroom.asset",
@@ -1060,12 +1272,20 @@
       "sha256": "bbb33d93c6fba5e4b26b6c633b4f7c04b7315e51fa25f9f6b3bea9af982e8eea"
     },
     {
+      "path": "Resources/data/plants/JalaDoubleshooter.asset",
+      "sha256": "fdd94ca35c0ab95a68453e69dc6498e4efbd9ba871537f7d214c18e730f6e2a0"
+    },
+    {
       "path": "Resources/data/plants/JalaGatling.asset",
       "sha256": "78237528bb698b93bcbc901693382184aabe0d0b69b96be97da9109d3a4a7fde"
     },
     {
       "path": "Resources/data/plants/JalaPeashooter.asset",
       "sha256": "dbe350008e65e9e99336027e44e9b81a1754ed416389effe942dabafa6541f2c"
+    },
+    {
+      "path": "Resources/data/plants/JalaSplit.asset",
+      "sha256": "aca3be80d14f2c6ef995acf669125cfa4e7b0f54ad6016ae036425ac8bc2f17f"
     },
     {
       "path": "Resources/data/plants/MagnetFume.asset",
@@ -1108,8 +1328,16 @@
       "sha256": "e5e14b5f6f02cce06dfb0da1900cb2486c203a45597aac2f64df4342a055ff17"
     },
     {
+      "path": "Resources/data/plants/SnowGatling.asset",
+      "sha256": "d225905cbad5d16e1e37a066cf797b588e13bd7806bdbbc6be5c560a7950561b"
+    },
+    {
       "path": "Resources/data/plants/SnowPeaShooter.asset",
       "sha256": "f3e1e108d6ce1cb5022baebdc39d04ca0fee5890702527e813710bf6fe80a2ed"
+    },
+    {
+      "path": "Resources/data/plants/SplitPea.asset",
+      "sha256": "91875b8fb1ccde33eec269308d316e820f7f80a89c44d650987f55d12fce00d5"
     },
     {
       "path": "Resources/data/plants/SpruceShooter.asset",
@@ -1146,6 +1374,38 @@
     {
       "path": "Resources/plants/_mixer/cherrygatlingpea/shoot.anim.meta",
       "sha256": "8b7f9132b979fefc96fcada449e9cfa2d52ceeff9be66ecf0fc04640c45c2650"
+    },
+    {
+      "path": "Resources/plants/_mixer/cherryshooter/CherryShooter.controller",
+      "sha256": "cea788e116f4132901d4be10b7c36bf3365d330eb338feb05b9758df5a740c2a"
+    },
+    {
+      "path": "Resources/plants/_mixer/cherryshooter/CherryShooter.controller.meta",
+      "sha256": "a6a50296c236029afe687607b06d4251f4c1adc4648607f43a99040c3347f8cc"
+    },
+    {
+      "path": "Resources/plants/_mixer/cherryshooter/shoot.anim",
+      "sha256": "9a03cd4dcdee159c599dbaf225748960d7a18013a56e58cf14bbee1ec5daf27c"
+    },
+    {
+      "path": "Resources/plants/_mixer/cherryshooter/shoot.anim.meta",
+      "sha256": "0daa0262a6b4f8cb786430835eadd3333ab57bae402c81a3fff81ce936c01c10"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublecherry/DoubleCherry.controller",
+      "sha256": "357c02da665233aac297a521dde3c617427bddb676c1b0699574de2f0f8ecad6"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublecherry/DoubleCherry.controller.meta",
+      "sha256": "031a8d7b0b865c8723d8fbc0eac238f402150da6f301865e876e9e46cc8f7ce5"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublecherry/shoot.anim",
+      "sha256": "490273861951d21e66b8f30df3d557919e3f6fe51282ed92c2af5d093050b4de"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublecherry/shoot.anim.meta",
+      "sha256": "f2891291c672d1eada346d1798c4a93b37dbb7d979e5f072dbb74be042fb1ec8"
     },
     {
       "path": "Resources/plants/_mixer/doublepuff/DoublePuff.controller",
@@ -1436,6 +1696,22 @@
       "sha256": "650dec21854efca3cbbfb4a3aa0c10469511d4e303368b801c5a43fedf0a8d88"
     },
     {
+      "path": "Resources/plants/peashooter/splitpea/cherrysplit/CherrySplit.controller",
+      "sha256": "4a8b0562acd62b3e32427a404714366e96b5b797acde01d9a41dc1cce9b890d5"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/cherrysplit/CherrySplit.controller.meta",
+      "sha256": "1afb1587574cfb3e6939007122e0388d86c1abf001b6b82f9155ee9923d6b430"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/cherrysplit/shoot.anim",
+      "sha256": "7cc1f537056111fc973d86b237eb53204b2ee5d5b4fc0d3b7152ce3c02fd86f9"
+    },
+    {
+      "path": "Resources/plants/peashooter/splitpea/cherrysplit/shoot.anim.meta",
+      "sha256": "6ce16edddb16957acbe526f76dd76c8ea94597ad90b60c48bf1aed3e0e890fa6"
+    },
+    {
       "path": "Resources/plants/peashooter/splitpea/shoot.anim",
       "sha256": "7cc1f537056111fc973d86b237eb53204b2ee5d5b4fc0d3b7152ce3c02fd86f9"
     },
@@ -1564,6 +1840,38 @@
       "sha256": "567dc00b1478bdd3f01921c18196e4dc14b7ea15536e4330e9e563edda2e846b"
     },
     {
+      "path": "Scripts/Assembly-CSharp/CherryShooter.cs",
+      "sha256": "faa51b14b2b7edea4a8e6f61716ec5db0007fb57eaf1b05ddb9a76cba9977f8a"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/CherryShooter.cs.meta",
+      "sha256": "4728c5f847db1c1f22139787a591287d352bf22042db48d16cb082e83ef39706"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/CherrySplit.cs",
+      "sha256": "c28bb665cd1d97a2978fc7ac98b2bb2aacac5f28634ce367351c321d0476b76f"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/CherrySplit.cs.meta",
+      "sha256": "5c3ce65972590d4958dd8a2590f771bf2bbf4bc3f26e8404427c3779658c993d"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/DoubleCherry.cs",
+      "sha256": "5362f26ed2068951f5f4a1bdbc2c802295c69fa2942414e059dad8a097141b58"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/DoubleCherry.cs.meta",
+      "sha256": "993a8f0a234060296ce2708eb30c0fe36569005925a3f3553cf101289e8db834"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/DoubleShooter.cs",
+      "sha256": "04c674ae52a880ca38803a5531177e11f3353365119782dbceceb6ac9e123238"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/DoubleShooter.cs.meta",
+      "sha256": "0a02c40a1cfc2b42bc90c12fbcd1c0b7d93432d82b91f0d82d92b0e56f490d35"
+    },
+    {
       "path": "Scripts/Assembly-CSharp/FumeShroom.cs",
       "sha256": "53a68844b9eee63c0845845767eada078fb167d19d3e21abb1c4ae80f3940599"
     },
@@ -1676,6 +1984,14 @@
       "sha256": "8b78c4573849b1633fca483e455fdf1638fe93f2cd887b1d7995c4d1f7a4117f"
     },
     {
+      "path": "Scripts/Assembly-CSharp/JalaSplit.cs",
+      "sha256": "2c00df2734c8813091bbf36f146fb8091129c40f8adbc06846fa2eb9d5e9463e"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/JalaSplit.cs.meta",
+      "sha256": "f2e3a5ced4be35c2c09149eecc4f090ca9b6865819ab707c7026617ad15f4b4a"
+    },
+    {
       "path": "Scripts/Assembly-CSharp/MagnetFume.cs",
       "sha256": "f34147a9880dbbc9f55ece8d75cc4acb22da508697d8b20200c9ad58a10ed222"
     },
@@ -1754,6 +2070,14 @@
     {
       "path": "Scripts/Assembly-CSharp/SnowPeaShooter.cs.meta",
       "sha256": "0cf27c21b36e8e4fc95304808bcdb16c56aad04bd8f10f88c4fbbc37142a62bd"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/SplitPea.cs",
+      "sha256": "117c2134c895df8f989cbf2d6f6fa95c5fde4771b9419881a168e7b04ff1864c"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/SplitPea.cs.meta",
+      "sha256": "392863861dda4f4293ed66119b74e181faf507d0010ced13e300d440ff236f47"
     },
     {
       "path": "Scripts/Assembly-CSharp/SpruceShooter.cs",

@@ -10,7 +10,7 @@ SourceAttributeClock41* EditNativeAttributeClock41(Plant* p)
     NativePlant41Key key;
     if(!TryBindNativePlant41(p,key))return nullptr;
     auto* d=GetNativePlantData(p);
-    return d&&FindSourceFurnace41Profile(d->kind)?&d->sourceAttribute41:nullptr;
+    return d&&(FindSourceFurnace41Profile(d->kind)||SourceFreePeaTap41Kind(d->kind))?&d->sourceAttribute41:nullptr;
 }
 Plant* ResolveNativeAttributePlant41(const NativePlant41Key& key) {
     NativePlant41Facts facts;

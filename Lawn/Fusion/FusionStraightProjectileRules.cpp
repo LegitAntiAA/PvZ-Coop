@@ -33,7 +33,7 @@ constexpr FusionStraightProjectileProfile profiles[] = {
     {177, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {175, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
-        .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
+        .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {227, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
     // Spruce127: source InitData normalSpeed6 then Shoot1 doubles it.
@@ -48,14 +48,16 @@ constexpr FusionStraightProjectileProfile profiles[] = {
 bool FusionSource41SharedProjectile(uint16_t kind)
 {
     if(kind==177)return FusionUsesSource41Plant(1385)||FusionUsesSource41Plant(1386)||FusionUsesSource41Plant(1387)||FusionUsesSource41Plant(1388)||FusionUsesSource41Plant(1328);
-    return kind==175 ? FusionUsesSource41Plant(1319)||FusionUsesSource41Plant(1322) :
+    return kind==175 ? FusionUsesSource41Plant(1319)||FusionUsesSource41Plant(1320)||FusionUsesSource41Plant(1321)||FusionUsesSource41Plant(1322) :
         kind==227 && FusionUsesSource41Plant(1412);
 }
 bool FusionSource41SharedProjectilePhaseValid(uint16_t kind,uint8_t phase,ProjectileMotion motion)
 {
     if(kind==177)return ((phase==0||phase==2)&&motion==MOTION_STRAIGHT)||
         (phase==1&&motion==MOTION_BACKWARDS)||((phase==3||phase==4)&&motion==MOTION_THREEPEATER);
-    return (kind==175||kind==227)&&phase==0&&motion==MOTION_STRAIGHT;
+    if(kind==175)return ((phase==0||phase==2)&&motion==MOTION_STRAIGHT)||
+        (phase==1&&motion==MOTION_BACKWARDS);
+    return kind==227&&phase==0&&motion==MOTION_STRAIGHT;
 }
 bool TryGetFusionSource41StarBurst(int tick,int age,unsigned& burst)
 {

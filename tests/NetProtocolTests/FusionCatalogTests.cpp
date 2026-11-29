@@ -24,11 +24,12 @@ FusionCatalogTestResult RunFusionCatalogTests()
     using namespace LawnFusion;
     result = {};
     std::printf("[ RUN      ] Fusion.SourceCatalogAndDirectionalRecipes\n");
-    CHECK(FusionPlantCount() == 324);
+    CHECK(FusionPlantCount() == 326);
     CHECK(FusionZombieCount() == 98);
     CHECK(FusionBulletCount() == 120);
-    CHECK(FusionPlantAlmanacCount() == 319);
-    CHECK(FusionZombieAlmanacCount() == 92);
+    CHECK(FusionPlantAlmanacCount() == 321);
+    CHECK(FusionZombieAlmanacCount() == 94);
+    CHECK(FusionZombieAlmanacAt(92)->id==41&&FusionZombieAlmanacAt(93)->id==42);
     CHECK(FusionReferenceZombieAlmanacCount231() == 88);
     std::set<uint16_t> plantAlmanacIds;
     size_t emptyPlantCost = 0;
@@ -44,7 +45,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
         CHECK(entry && FusionFindPlant(entry->id) && FusionFindPlant(entry->id)->hasAlmanac);
         if (entry && !*entry->costUtf8) ++emptyPlantCost;
     }
-    CHECK(emptyPlantCost == 184);
+    CHECK(emptyPlantCost == 178); // Six refreshed source books now include their cost text.
     // Exact sparse membership of the original table plus the source35/36 appends.
     for (int id = 0; id <= 1193; ++id)
     {
@@ -57,13 +58,15 @@ FusionCatalogTestResult RunFusionCatalogTests()
         0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
         30,31,32,33,34,35,36,37,38,39,40,43,45,47,48,49,100,101,102,103,104,105,106,107,
         108,109,110,111,112,113,114,115,116,117,118,200,201,202,203,204,205,206,207,208,
-        209,210,212,213,214,215,216,217,218,219,220,221,222,223,224,55,84,85,1};
+        209,210,212,213,214,215,216,217,218,219,220,221,222,223,224,55,84,85,1,41,42};
     CHECK(sizeof(zombieAlmanacIds) / sizeof(zombieAlmanacIds[0]) == FusionZombieAlmanacCount());
     size_t emptyZombieLore = 0;
+    std::set<uint16_t> visibleZombieIds;
     for (size_t i = 0; i < FusionZombieAlmanacCount(); ++i)
     {
         const auto* entry = FusionZombieAlmanacAt(i);
         CHECK(entry && entry->id == zombieAlmanacIds[i]);
+        CHECK(entry && visibleZombieIds.insert(entry->id).second);
         CHECK(entry && FusionFindZombieAlmanac(entry->id) == entry);
         CHECK(entry && entry->nameUtf8 && *entry->nameUtf8 && entry->infoUtf8 && *entry->infoUtf8);
         CHECK(entry && entry->loreUtf8 && entry->costUtf8 && !*entry->costUtf8);
@@ -72,13 +75,15 @@ FusionCatalogTestResult RunFusionCatalogTests()
         if (entry && !*entry->loreUtf8) ++emptyZombieLore;
     }
     CHECK(emptyZombieLore == 1);
+    for(size_t i=0;i<FusionZombieCount();++i)
+        if(FusionUsesSource41Zombie(FusionZombieAt(i)->id))CHECK(visibleZombieIds.count(FusionZombieAt(i)->id)==1);
     for (int id : {-1, 65535, 65536})
     {
         CHECK(!FusionFindPlantAlmanac(id));
         CHECK(!FusionFindZombieAlmanac(id));
     }
     CHECK(FusionFindZombieAlmanac(1));
-    CHECK(!FusionFindZombieAlmanac(41));
+    CHECK(FusionFindZombieAlmanac(41)&&FusionFindZombieAlmanac(42));
     CHECK(!FusionFindZombieAlmanac(211));
     CHECK(!FusionPlantAlmanacAt(FusionPlantAlmanacCount()));
     CHECK(!FusionZombieAlmanacAt(FusionZombieAlmanacCount()));
@@ -137,7 +142,17 @@ FusionCatalogTestResult RunFusionCatalogTests()
             stats->firstArmorMaxHealth==(id==55?370:id==85?1100:0));
         CHECK(!FusionFindReferenceZombieAlmanac231(id));
     }
-    for(int id:{0,2,4,9})CHECK(FusionUsesSource41Zombie(id));
+    for(int id:{0,1,2,4,9,38,39,41,42,55,84,85})CHECK(FusionUsesSource41Zombie(id));
+    size_t sourceZombieCount=0;
+    for(size_t i=0;i<FusionZombieCount();++i)sourceZombieCount+=FusionUsesSource41Zombie(FusionZombieAt(i)->id)?1:0;
+    CHECK(sourceZombieCount==12);
+    for(const auto& row:{FusionZombieStats{38,500,3000,0,0},FusionZombieStats{39,500,6000,0,0},
+        FusionZombieStats{41,0,200,0,0},FusionZombieStats{42,0,300,0,0}})
+    {
+        const auto* source=FusionFindZombieStats(row.id);
+        CHECK(source&&source->damage==row.damage&&source->maxHealth==row.maxHealth&&
+            source->firstArmorMaxHealth==0&&source->secondArmorMaxHealth==0);
+    }
     CHECK(!FusionUsesSource41Zombie(130));
     for (size_t i = 0; i < FusionBulletCount(); ++i)
     {
@@ -168,10 +183,10 @@ FusionCatalogTestResult RunFusionCatalogTests()
     const int source41Ids[]={0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
     size_t source41Count=0;
     for(size_t i=0;i<FusionPlantCount();++i)source41Count+=FusionUsesSource41Plant(FusionPlantAt(i)->id)?1:0;
-    CHECK(source41Count==102);
+    CHECK(source41Count==110);
     for(int id:source41Ids)CHECK(FusionUsesSource41Plant(id));
     for(int id:{1065,1158,1159,1160,1172})CHECK(FusionUsesSource41Plant(id));
-    for(int id:{-1,22,934,1030,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
+    for(int id:{-1,22,934,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
     CHECK(std::strcmp(FusionFindPlant(934)->enumName,"SolarCabbage")==0);
     for(int id:{1352,1444,1454})CHECK(!FusionUsesSource41Plant(id));
     const uint16_t massAppended[]={1200,1235,1278,1283,1289,1311,1323,1334};
@@ -218,7 +233,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     for (int unknownStats : {257, 258, 800})
         CHECK(FusionFindPlant(unknownStats) && !FusionFindPlant(unknownStats)->hasStats);
 
-    CHECK(GetFusionRecipeCount() == 462);
+    CHECK(GetFusionRecipeCount() == 478);
     const auto* recipes = GetFusionRecipes();
     for (size_t i = 0; i < GetFusionRecipeCount(); ++i)
     {
@@ -241,7 +256,16 @@ FusionCatalogTestResult RunFusionCatalogTests()
     for(const auto& r:{FusionRecipe{0,16,1319},FusionRecipe{16,0,1319},FusionRecipe{1032,16,1322},
         FusionRecipe{16,1032,1322},FusionRecipe{0,23,1412},FusionRecipe{23,0,1412}})
         CHECK(FindFusionRecipe(r.existing,r.used)&&FindFusionRecipe(r.existing,r.used)->result==r.result);
-    CHECK(!FindFusionRecipe(0,1321)&&!FindFusionRecipe(1320,1030)&&!FindFusionRecipe(1319,1090));
+    // Both directional parents are admitted now; these source1322 recipes
+    // were intentionally deferred when1320/1321 were outside the catalog.
+    for(const auto& r:{FusionRecipe{0,1321,1322},FusionRecipe{1030,1320,1322},
+        FusionRecipe{1090,1319,1322},FusionRecipe{1319,1090,1322},FusionRecipe{1320,1030,1322}})
+        CHECK(FindFusionRecipe(r.existing,r.used)&&FindFusionRecipe(r.existing,r.used)->result==r.result);
+    CHECK(FusionPlantAt(324)->id==1320&&FusionPlantAt(325)->id==1321);
+    CHECK(FusionPlantAlmanacAt(319)->id==1320&&FusionPlantAlmanacAt(320)->id==1321);
+    for(uint16_t kind:{uint16_t(1001),uint16_t(1008),uint16_t(1030),uint16_t(1090),uint16_t(1106),uint16_t(1108),uint16_t(1320),uint16_t(1321)})
+        CHECK(FusionUsesSource41Plant(kind));
+    CHECK(!FusionUsesSource41Plant(1431));
     CHECK(FusionFindPlant(1319)->damage==30&&FusionFindPlant(1319)->sunCost==225);
     CHECK(FusionFindPlant(1322)->damage==30&&FusionFindPlant(1322)->sunCost==525);
     CHECK(FusionFindPlant(1412)->damage==20&&FusionFindPlant(1412)->sunCost==225);
@@ -251,7 +275,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
         CHECK(FindFusionRecipe(r.existing,r.used)&&FindFusionRecipe(r.existing,r.used)->result==r.result);
     CHECK(FusionUsesSource41Plant(1278)&&FusionUsesSource41Plant(1323));
     CHECK(FusionFindBullet(175)&&FusionFindBullet(227));
-    CHECK(!FusionFindBullet(153)&&!FusionFindPlant(1320));
+    CHECK(!FusionFindBullet(153)&&FusionFindPlant(1320)&&FusionFindPlant(1321));
     const auto* basic = FindFusionRecipe(0, 1);
     CHECK(basic && basic->result == 1000);
     const auto* asymmetric = FindFusionRecipe(6, 0);

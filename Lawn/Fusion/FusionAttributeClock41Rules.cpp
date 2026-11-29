@@ -10,6 +10,27 @@ float Assign(const SourceAttributeClock41& state,float value) {
         (std::max)(state.maximum,minimum):value;
 }
 }
+bool SourceFreePeaTap41Kind(uint16_t kind)
+{return kind==1008||kind==1108||kind==1320||kind==1321;}
+bool TryGetSourceFreePeaTap41Result(uint16_t kind,uint16_t& result)
+{
+    switch(kind){case 1008:result=1108;break;case 1108:result=1017;break;
+        case 1320:result=1321;break;case 1321:result=1322;break;default:return false;}
+    return true;
+}
+bool TryInitSourceFreePeaTap41Clock(const SourceAttributeClock41& before,SourceAttributeClock41& out)
+{
+    if(before.ready||!SourceAttributeClock41Valid(before))return false;
+    auto initialized=before;initialized.ready=true;
+    return TryAssignSourceAttributeCountdown41(initialized,15.f,out);
+}
+bool SourceFreePeaTap41Ready(const SourceAttributeClock41& state)
+{return state.ready&&SourceFreePeaTap41ClockValid(state)&&state.remaining==0.f;}
+bool SourceFreePeaTap41ClockValid(const SourceAttributeClock41& s)
+{
+    return s.ready&&SourceAttributeClock41Valid(s)&&s.remaining>=0.f&&s.remaining<=15.f&&
+        s.maximum==-1.f&&s.last>=0.f&&s.last<=15.f&&!s.completionPending&&!s.revision;
+}
 bool SourceAttributeClock41Valid(const SourceAttributeClock41& s) {
     if(!std::isfinite(s.remaining)||!std::isfinite(s.maximum)||!std::isfinite(s.last))return false;
     return s.ready||(s.remaining==0.f&&s.maximum==-1.f&&s.last==0.f&&!s.completionPending&&!s.revision);
