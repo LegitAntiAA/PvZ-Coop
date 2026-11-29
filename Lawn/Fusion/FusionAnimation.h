@@ -70,6 +70,7 @@ struct FusionAnimationDrawOptions
     std::array<int,4> colorMultiplierRGBA{255,255,255,255};
     float brightnessGain = 1.0f; // Source material gain, per sprite before the next sprite.
     std::optional<float> nativeMaskClipBottom; // Explicit Miner28 native ground-plane adaptation; interaction2 only.
+    float shootSpeed = 1.0f; // Source ShootSpeed, independent of Speed/attackSpeed.
     float attackSpeed = 1.0f; // Verified source Animator parameter, distinct from Speed.
     // Optional source-parent attachment projection, in Board pixels per
     // source unit. Translation stays in the ordinary DrawPose x/y arguments.

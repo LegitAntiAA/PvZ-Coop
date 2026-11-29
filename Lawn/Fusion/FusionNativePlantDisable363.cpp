@@ -5,6 +5,8 @@
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeDefender.h"
 #include "FusionShooterTiming.h"
+#include "FusionNativeShooterTiming.h"
+#include "../Net/NetCommon.h"
 #include "FusionCatalog.h"
 #include "../Plant.h"
 #include "../Board.h"
@@ -19,6 +21,11 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 {return {uint32_t(p->mBodyReanimID),uint32_t(p->mHeadReanimID),uint32_t(p->mHeadReanimID2),uint32_t(p->mHeadReanimID3),uint32_t(p->mBlinkReanimID),uint32_t(p->mLightReanimID),uint32_t(p->mSleepingReanimID),uint32_t(p->mSpecialReanimID)};}
 void RestoreIntervals(Plant* p)
 {
+ if(IsNativeSource1425Plant41(p))
+ {
+  if(!RestoreNativeSource1425AttackClock41(p))LawnNet::NetTrace("Fusion source1425 re-enable clock binding failed id=%u",p->mNetId);
+  return;
+ }
  auto* d=GetNativePlantData(p);const auto* def=d?FusionFindPlant(d->kind):nullptr;if(!d||!def)return;
  // Preserve active animation/digest/special state. Reset only the existing
  // standard launch counter bound by its native initializer (no RNG call).

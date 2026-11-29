@@ -91,4 +91,17 @@ bool ProjectFusionWorldParticle269Rectangle(const std::array<float,9>& b,const s
     }
     output=result;return true;
 }
+
+bool SampleFusionWorldParticle269Circle(const FusionWorldParticle269Circle& c,float angle,float radialUniform,float speedPerTick,
+    std::array<float,2>& position,std::array<float,2>& velocity)
+{
+    if(!std::isfinite(c.radius)||c.radius<=0||!std::isfinite(angle)||!std::isfinite(radialUniform)||radialUniform<0||radialUniform>1||!std::isfinite(speedPerTick))return false;
+    for(float x:c.xy)if(!std::isfinite(x))return false;
+    if(std::abs(c.xy[0]*c.xy[3]-c.xy[1]*c.xy[2])<1e-8f)return false;
+    const float x=std::sin(angle),y=-std::cos(angle),radius=c.radius*std::sqrt(radialUniform);
+    const std::array<float,2> direction={c.xy[0]*x+c.xy[1]*y,c.xy[2]*x+c.xy[3]*y};
+    const std::array<float,2> p={direction[0]*radius,direction[1]*radius},v={direction[0]*speedPerTick,direction[1]*speedPerTick};
+    for(float f:{p[0],p[1],v[0],v[1]})if(!std::isfinite(f))return false;
+    position=p;velocity=v;return true;
+}
 }

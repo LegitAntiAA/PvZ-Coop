@@ -1,5 +1,5 @@
 #include "FusionCherryShooterRules.h"
-#include "FusionDefenderRules.h"
+#include "FusionCatalog.h"
 #include "FusionCatalog.h"
 #include "FusionShooterTiming.h"
 #include "FusionAction267Rules.h"
@@ -48,7 +48,9 @@ bool TryGetFusionCherryShotCounter(float animationSpeed, int& counter)
 
 bool FusionNativeAnimationSpeedValid(uint16_t kind, float speed)
 {
-    if(FusionUsesSource41Plant(kind)&&FindFusionDefenderProfile(kind))return InRange(speed,.9f,1.1f);
+    // Source CreatePlant.SetPlantAttributes captures thePlantSpeed+15C for
+    // every source actor, including families with their own phase controller.
+    if(FusionUsesSource41Plant(kind))return InRange(speed,.9f,1.1f);
     return FindFusionChomperProfile(kind) || FindFusionBatchActionProfile(kind) ||
         FindFusionEquipmentProfile(kind) || IsFusionWater268Kind(kind) || FindFusionCannon268Profile(kind) ||
         FindFusionStrongChomperProfile(kind) || IsFusionShulk268Kind(kind) || IsFusionExtras268Kind(kind) ||

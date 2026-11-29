@@ -3,13 +3,46 @@
 
 #include <cstdint>
 #include "FusionCatalog.h"
+#include "FusionFurnace41Rules.h"
 
 class Board;
 class Plant;
 namespace LawnFusion
 {
 struct NativePlantData;
-inline bool IsFusionSourceFlyingKind(uint16_t kind){return kind==241||kind==912||kind==1082;}
+// Source4.1 PlantDataLoader.GetLayer725F00 -> immutable DataAsset.layer.
+// These33 raw bindings do not admit actors, callbacks, cards or glove lifetimes.
+inline bool FusionSourceFlyLayer41Kind(uint16_t kind)
+{
+    switch(kind)
+    {
+    case 35: case 211: case 235: case 241: case 912: case 939: case 962: case 1082:
+    case 1204: case 1216: case 1223: case 1224: case 1225: case 1226: case 1234: case 1244:
+    case 1255: case 1265: case 1273: case 1359: case 1360: case 1361: case 1374: case 1426:
+    case 1471: case 1480: case 1481: case 1482: case 1483: case 1486: case 1492: case 5000:
+    case 5004:
+        return true;
+    default:return false;
+    }
+}
+inline bool FusionSourceFlyLayer41Active(uint16_t kind,bool source41)
+{return source41&&FusionSourceFlyLayer41Kind(kind);}
+inline bool IsFusionSource41FlyingKind(uint16_t kind)
+{return FusionSourceFlyLayer41Active(kind,FusionUsesSource41Plant(kind));}
+inline bool IsFusionSourceFlyingKind(uint16_t kind)
+{return kind==241||kind==912||kind==1082||IsFusionSource41FlyingKind(kind);}
+// Source Glove holds the live original in its old cell; it does not disable
+// or destroy it. The finite10 actual Furnace profiles keep both real clocks.
+// SuperFurnace1234/Ultimate5004 have no profile and remain unadmitted here.
+inline bool FusionSourceFlyGlove41Kind(uint16_t kind,bool source41)
+{return FusionSourceFlyLayer41Active(kind,source41)&&FindSourceFurnace41Profile(kind)!=nullptr;}
+// Source EmptyLayerRule checks Fly only. Other occupied layers coexist.
+inline bool FusionSourceFlyDirect41Allowed(bool sourceFly,bool moving,bool worldSpawn,
+    bool normalCard,bool flyOccupied)
+{return sourceFly&&!flyOccupied&&(moving||worldSpawn||normalCard);}
+// Read-only classification; no client UID is interpreted as a host slot.
+bool NativeSourceFlyCellInteraction41Allowed(const Plant* flying);
+
 // CreatePlant.CheckBox444B10/PresentCheck44AB50 creates this transient actor
 // alongside actual recipients; it does not occupy a persistent native layer.
 inline bool IsFusionSourcePresentOverlayKind(uint16_t kind){return kind==256;}

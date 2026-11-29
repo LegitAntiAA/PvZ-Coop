@@ -17,7 +17,7 @@
 #include <thread>
 #include <windows.h>
 
-const uint32_t LawnNet::NET_PROTOCOL_VERSION = 80; // Source41 Spruce projectiles; FNS34 layout unchanged.
+const uint32_t LawnNet::NET_PROTOCOL_VERSION = 81; // FNS35 source attack and attribute state.
 
 bool LawnNet::NetNormalizeUtf8(const std::string& theInput, size_t theMaxBytes,
 	size_t theMaxCodePoints, bool theAllowSpaces, std::string& theOutput, bool theTrim)

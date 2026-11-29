@@ -1,0 +1,200 @@
+#include "FusionPlantAttack41Rules.h"
+#include "FusionPlantAttack41Timeline.h"
+#include "FusionShooterParent41Rules.h"
+#include <algorithm>
+#include <cmath>
+#include <limits>
+namespace LawnFusion
+{
+namespace
+{
+bool Mutable(const SourcePlantAttack41State& s)
+{return s.policy==SourcePlantAttack41Policy::GatlingDoom930||s.policy==SourcePlantAttack41Policy::PeaScaredy1425;}
+bool Finite(float x){return std::isfinite(x);}
+int SourceTruncate(float v)
+{
+    // Actual4CF1D0 cvttss2si, including its INT_MIN result on overflow.
+    if(!Finite(v)||v<float((std::numeric_limits<int>::min)())||double(v)>=2147483648.)return (std::numeric_limits<int>::min)();
+    return int(v);
+}
+int Damage(const SourcePlantAttack41State& s)
+{
+    if(!s.damageCount)return s.baseDamage;
+    float sum=1.f;
+    for(unsigned i=0;i<s.damageCount;++i)sum=sum+s.damageEntries[i].value;
+    return (std::max)(1,SourceTruncate(float(s.baseDamage)*sum));
+}
+bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add)
+{
+    if(!Finite(value)||(key!=48&&key!=54))return false;
+    if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
+    unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
+    if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
+    s.damageEntries[i].value=add?s.damageEntries[i].value+value:value;
+    if(!Finite(s.damageEntries[i].value))return false;
+    s.damage=Damage(s);return true;
+}
+bool SpeedSelfAdd(SourcePlantAttack41State& s)
+{
+    const float previous=s.selfSpeedPresent?s.selfSpeed:0;
+    s.selfSpeedPresent=true;s.selfSpeed=previous+.05f;s.speedAdder=s.speedAdder+.05f;
+    if(s.selfSpeed>1.5f){const float excess=s.selfSpeed-1.5f;s.selfSpeed=1.5f;s.speedAdder=s.speedAdder-excess;}
+    // Source AddSpeed(key,value,max) does NOT change attributeSpeed.
+    return Finite(s.speedAdder);
+}
+bool Finalize(SourcePlantAttack41State& next,SourcePlantAttack41State& out)
+{if(!SourcePlantAttack41StateValid(next))return false;out=std::move(next);return true;}
+}
+bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
+{
+    if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PeaScaredy1425)||s.baseDamage<0||s.damage<0||
+       !Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
+       s.damageCount>2||s.jalaRemaining.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
+       !SourceShooterParent41StateValid(s.parent)||(!Mutable(s)&&!SourceShooterParent41Fresh(s.parent)))return false;
+    if(s.policy==SourcePlantAttack41Policy::Unbound)
+        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.attributeSpeed==0&&s.countdown==0&&
+            !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&s.damageEntries[0].key==0&&s.damageEntries[0].value==0&&
+            s.damageEntries[1].key==0&&s.damageEntries[1].value==0&&s.jalaRemaining.empty();
+    if(Mutable(s)){if(s.interval<=0||!s.baseDamage)return false;}
+    else if(s.interval!=0||s.speedAdder!=0||s.attributeSpeed!=0||s.countdown!=0||s.selfSpeedPresent||s.selfSpeed!=0||s.shootSpeedWritten||s.shootSpeed!=0)return false;
+    if(s.shootSpeedWritten?s.shootSpeed<1:s.shootSpeed!=0)return false;
+    if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.selfSpeedPresent||s.selfSpeed!=0||s.speedAdder!=0||s.attributeSpeed!=(Mutable(s)?1.f:0.f)))return false;
+    if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
+    if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
+    bool seen48=false,seen54=false;
+    for(unsigned i=0;i<2;++i)
+    {
+        const auto& e=s.damageEntries[i];if(!Finite(e.value))return false;
+        if(i>=s.damageCount){if(e.key||e.value!=0)return false;continue;}
+        if(e.key==48){if(seen48||e.value!=float(s.jalaRemaining.size())*.5f)return false;seen48=true;}
+        else if(e.key==54){if(seen54||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;seen54=true;}
+        else return false;
+    }
+    if(!seen48&&!s.jalaRemaining.empty())return false;
+    if(!s.baseDamage&&(s.damageCount||!s.jalaRemaining.empty()))return false;
+    for(float remaining:s.jalaRemaining)if(!Finite(remaining)||remaining<=0||remaining>6)return false;
+    return s.damage==Damage(s);
+}
+bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy policy,int damage,float interval,float countdown,SourcePlantAttack41State& out)
+{
+    if(policy==SourcePlantAttack41Policy::Unbound)return false;
+    SourcePlantAttack41State s;s.policy=policy;s.baseDamage=s.damage=damage;
+    if(Mutable(s)){s.attributeSpeed=1.f;s.interval=interval;s.countdown=countdown;if(!TryInitializeSourceShooterParent41(s.parent))return false;}
+    else if(interval!=0||countdown!=0)return false;
+    return Finalize(s,out);
+}
+bool TrySource1425Shot41(SourcePlantAttack41State& s,SourceAttackEmission41& out)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;
+    auto next=s;if(!SpeedSelfAdd(next)||!ModifyDamage(next,54,next.speedAdder,false))return false;
+    SourceAttackEmission41 shot;shot.projectile=0;shot.damage=next.damage;
+    shot.animatorSpeed=(std::max)(1.f,(.55f/next.interval)*(1.f+next.speedAdder));
+    next.shootSpeedWritten=true;next.shootSpeed=shot.animatorSpeed;
+    if(!Finite(shot.animatorSpeed)||!Finalize(next,s))return false;out=shot;return true;
+}
+bool TrySource1425Scared41(SourcePlantAttack41State& s)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;
+    auto next=s;const float delta=0.f-(next.selfSpeedPresent?next.selfSpeed:0.f);
+    next.selfSpeedPresent=true;next.selfSpeed=0;next.speedAdder=next.speedAdder+delta;next.attributeSpeed=next.attributeSpeed+delta;
+    return Finalize(next,s); // Source damage54 intentionally persists.
+}
+bool TrySourceMutableAttackReenabled41(SourcePlantAttack41State& s)
+{
+    if(!SourcePlantAttack41StateValid(s)||!Mutable(s))return false;
+    auto next=s;next.countdown=next.interval;return Finalize(next,s);
+}
+bool TrySource930Shot41(SourcePlantAttack41State& s,uint32_t& counter,SourceAttackEmission41& out)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy!=SourcePlantAttack41Policy::GatlingDoom930||counter>15)return false;
+    auto next=s;next.interval=next.interval>.2f?next.interval-.1f:.2f;
+    uint32_t count=counter+1;SourceAttackEmission41 shot;
+    shot.animatorSpeed=(std::max)(1.f,(.5f/next.interval)*(1.f+next.speedAdder));
+    next.shootSpeedWritten=true;next.shootSpeed=shot.animatorSpeed;
+    shot.projectile=count<16?23:126;
+    const int64_t damage=int64_t(next.damage)*(count<16?1:6);
+    if(damage>(std::numeric_limits<int>::max)()||!Finite(shot.animatorSpeed))return false;
+    shot.damage=int(damage);
+    if(count==16){count=0;shot.bulletStatus=SourceAttackBulletStatus41::DoomBig;shot.countdownOverwritten=true;next.countdown=next.interval*3.f;}
+    if(!Finalize(next,s))return false;counter=count;out=shot;return true;
+}
+bool TryAddSourceJalaCornLease41(SourcePlantAttack41State& s,float seconds)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||(seconds!=3&&seconds!=6))return false;
+    if(!s.baseDamage)return true;
+    if(s.jalaRemaining.size()==65535)return false; // Encoding capacity refusal, never a dropped contribution.
+    auto next=s;next.jalaRemaining.push_back(seconds);
+    if(!ModifyDamage(next,48,.5f,true))return false;return Finalize(next,s);
+}
+bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float workSpeed,bool advance)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!Finite(delta)||delta<0||
+       !Finite(workSpeed)||workSpeed<0||(advance&&!Mutable(s)))return false;
+    if(delta==0)return true;auto next=s;
+    if(advance)next.countdown=next.countdown-delta*(workSpeed*(1.f+next.speedAdder));
+    size_t kept=0;
+    for(float remaining:next.jalaRemaining)
+    {
+        const float after=remaining-delta;
+        if(after<=0){if(!ModifyDamage(next,48,-.5f,true))return false;}
+        else next.jalaRemaining[kept++]=after;
+    }
+    next.jalaRemaining.resize(kept);
+    return Finalize(next,s);
+}
+
+bool Source1425CapturedDamage41(uint16_t kind,int damage,uint8_t fire,int report,bool stamped)
+{
+    if(report!=1425&&report!=-1)return false;
+    if(report==-1&&!stamped)return false;
+    if(kind==0)
+    {
+        if(fire==0)return report==1425?(damage>=20&&damage<=655400):damage==20;
+        if(!stamped)return false;
+        if(fire==1)return damage>=40&&damage<=655420;
+        if(fire==2)return report==1425?(damage>=50&&damage<=655450):
+            damage==50||(damage>=70&&damage<=655450);
+        if(fire==3)return report==1425?(damage>=50&&damage<=655490):
+            damage==50||damage==60||(damage>=70&&damage<=655490);
+        return false;
+    }
+    if(fire||!stamped)return false;
+    if(kind==15)return report==1425?(damage>=20&&damage<=655400):damage==20;
+    if(kind==97)return report==1425?(damage>=40&&damage<=1310800&&!(damage&1)):damage==40;
+    return false;
+}
+bool Source1425SearchTarget41(int status,bool controlled)
+{
+    if(status<0||controlled)return false;
+    // Actual SearchUniqueZombie4D2790 switch12..24, then ordinary1425 tail.
+    switch(status){case 1:case 3:case 7:case 9:case 10:case 12:case 16:
+    case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}
+}
+bool Source1425NearTarget41(int status,bool controlled)
+{return status>=0&&!controlled&&!(status>=22&&status<=24)&&status!=44;}
+bool TrySource1425NearBox41(double axisX,double axisY,const SourceAttackPoint41* polygon,unsigned count,bool& touches)
+{
+    if(!Finite(float(axisX))||!Finite(float(axisY))||!polygon||count<3||count>8)return false;
+    // Physics2D.OverlapBoxAll(axis+(0,.5),Vector2(2.5,2.5),0,mask).
+    const double cx=axisX,cy=axisY+.5,left=cx-1.25,right=cx+1.25,bottom=cy-1.25,top=cy+1.25;
+    bool hit=false,inside=false;
+    for(unsigned i=0,j=count-1;i<count;j=i++)
+    {
+        const auto a=polygon[j],b=polygon[i];
+        if(!std::isfinite(a.x)||!std::isfinite(a.y)||!std::isfinite(b.x)||!std::isfinite(b.y))return false;
+        if(b.x>=left&&b.x<=right&&b.y>=bottom&&b.y<=top)hit=true;
+        // Closed segment/rectangle slabs; catches rotated/concave edges exactly.
+        double enter=0,exit=1;const double origin[2]={a.x,a.y},delta[2]={b.x-a.x,b.y-a.y};
+        const double lo[2]={left,bottom},hi[2]={right,top};bool edge=true;
+        for(unsigned k=0;k<2;++k)
+        {
+            if(delta[k]==0){if(origin[k]<lo[k]||origin[k]>hi[k])edge=false;}
+            else {double x=(lo[k]-origin[k])/delta[k],y=(hi[k]-origin[k])/delta[k];if(x>y)std::swap(x,y);
+                enter=(std::max)(enter,x);exit=(std::min)(exit,y);if(enter>exit)edge=false;}
+        }
+        hit=hit||edge;
+        if((a.y>cy)!=(b.y>cy))if(cx<(b.x-a.x)*(cy-a.y)/(b.y-a.y)+a.x)inside=!inside;
+    }
+    touches=hit||inside;return true;
+}
+}

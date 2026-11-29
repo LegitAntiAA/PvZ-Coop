@@ -1,3 +1,4 @@
+#include "FusionPlantAttack41Rules.h"
 #include "FusionNativeProjectileBuff369.h"
 #ifndef LAWN_FUSION_NATIVE_PROJECTILE_METADATA_H
 #define LAWN_FUSION_NATIVE_PROJECTILE_METADATA_H
@@ -111,11 +112,23 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     return data.specialType == 1 ? MOTION_BACKWARDS : MOTION_STRAIGHT;
 }
 
+// Current captured fields already serialize damage; never query the parent ledger.
+inline bool NativeSource1425ProjectileMetadata41(const NativeProjectileData& d,ProjectileType type,ProjectileMotion motion)
+{
+    if(!FusionUsesSource41Plant(1425)||!d.sourceRevision41||!NativeProjectileSource41FieldsValid(d)||
+       !Source1425CapturedDamage41(d.kind,d.damage,d.fireState,d.sourceFromType41,d.lastTorchId&&d.lastTorchToken)||
+       ((d.lastTorchId==0)!=(d.lastTorchToken==0))||d.sunOnHit||d.melonEnhanced||d.effectVariant||d.isZombieBullet||
+       d.hitLatched||d.umbrellaed||d.goldAttracted||d.sourceUnmodifiedDamage369||d.sourceSteelAttack370||d.sourceSteelFactor370||d.sourceSteelHits370)return false;
+    if(type!=NativeProjectileMetadataType(d)||(!d.lastTorchId&&d.damage<21))return false;
+    if(d.specialType==0)return motion==MOTION_STRAIGHT&&d.sourceMovingWay41==0;
+    return d.sourceFromType41==-1&&(d.specialType==3||d.specialType==4)&&motion==MOTION_THREEPEATER&&d.sourceMovingWay41==2;
+}
 // Shared admission contract for native allocation, pure metadata and body preflight.
 // The frame has no physics copy; its canonical motion is refined by the raw body.
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(NativeSource1425ProjectileMetadata41(data,type,motion))return true;
     if(data.kind==127)
         return data.sourceRevision41&&FusionUsesSource41Plant(36)&&data.sourceFromType41==36&&data.sourceMovingWay41==0&&
             data.damage==20&&type==PROJECTILE_PEA&&motion==MOTION_STRAIGHT&&

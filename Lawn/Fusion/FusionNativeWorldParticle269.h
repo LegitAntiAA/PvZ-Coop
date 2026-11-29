@@ -3,9 +3,11 @@
 #include <memory>
 #include <cstdint>
 #include <string>
-class LawnApp;class TodParticleDefinition;class TodParticleSystem;
+class LawnApp;class TodParticleDefinition;class TodEmitterDefinition;class TodParticleSystem;
 namespace LawnFusion
 {
+// Finite immutable registry; an unregistered definition consumes no new RNG.
+bool ProjectNativeSourceCircleBirth269(const TodEmitterDefinition*,float angle,float radialUniform,float speedPerTick,float& x,float& y,float& vx,float& vy);
 // Resource only. The existing Tod holder owns actual systems/particles/clocks.
 // Root's NativeSourceEffects269 cache retains this beside its source52 data.
 class NativeWorldParticle269Definition

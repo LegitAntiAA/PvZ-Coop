@@ -1,0 +1,52 @@
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNative.h"
+#include "FusionNativePlantDamage.h"
+#include "../Plant.h"
+#include "../Board.h"
+#include "../../LawnApp.h"
+namespace LawnFusion {
+SourceAttributeClock41* EditNativeAttributeClock41(Plant* p)
+{
+    NativePlant41Key key;
+    if(!TryBindNativePlant41(p,key))return nullptr;
+    auto* d=GetNativePlantData(p);
+    return d&&FindSourceFurnace41Profile(d->kind)?&d->sourceAttribute41:nullptr;
+}
+Plant* ResolveNativeAttributePlant41(const NativePlant41Key& key) {
+    NativePlant41Facts facts;
+    if(!TryReadNativePlant41(key,facts))return nullptr;
+    auto* p=key.board->mPlants.DataArrayTryToGet(key.fullUid);
+    if(!p||p->mDead)return nullptr;
+    // No callbacks between the full existing generation/lifetime check and
+    // this pointer read. This function never accepts a wire/local UID alias.
+    return p;
+}
+NativeAttributeStep41Result AdvanceNativeAttributeClock41(Plant* p,float elapsed,NativeAttributeCallback41 callback) {
+    NativePlant41Key key;
+    if(!p||!callback||!TryBindNativePlant41(p,key))return NativeAttributeStep41Result::NotReady;
+    const auto* current=EditNativeAttributeClock41(p);
+    if(!current||!current->ready)return NativeAttributeStep41Result::NotReady;
+    if(key.app->NetIsClient()||p->mNetGhost||key.board->mPaused||key.app->mGameScene!=SCENE_PLAYING)
+        return NativeAttributeStep41Result::PausedOrGhost;
+    if(!NativeSourcePlantDamage41WorldSupported(key.board))return NativeAttributeStep41Result::Refused;
+    const SourceAttributeClock41 before=*current;
+    SourceAttributeClock41 prefix;SourceAttributeDispatch41 event;
+    if(!TryBeginSourceAttributeStep41(before,elapsed,prefix,event))return NativeAttributeStep41Result::Refused;
+    p=ResolveNativeAttributePlant41(key);if(!p)return NativeAttributeStep41Result::CallbackRetired;
+    auto* commit=EditNativeAttributeClock41(p);if(!commit||!commit->ready)return NativeAttributeStep41Result::Refused;
+    *commit=prefix;
+    if(!event.due)return NativeAttributeStep41Result::Advanced;
+    // The callback may Die/replace the Plant, destroy/replace Board, or mutate
+    // this clock through either of its two different source setter APIs.
+    if(!callback(key))return NativeAttributeStep41Result::Refused;
+    p=ResolveNativeAttributePlant41(key);if(!p)return NativeAttributeStep41Result::CallbackRetired;
+    const auto* fresh=EditNativeAttributeClock41(p);if(!fresh||!fresh->ready)return NativeAttributeStep41Result::Refused;
+    const SourceAttributeClock41 afterCallback=*fresh;
+    SourceAttributeClock41 finished;
+    if(!TryFinishSourceAttributeStep41(afterCallback,event,finished))return NativeAttributeStep41Result::Refused;
+    // Never reuse the pre-callback state pointer or replace the callback's
+    // state with 'before'. Finish preserves its exact revision/maximum.
+    auto* destination=EditNativeAttributeClock41(p);if(!destination||!destination->ready)return NativeAttributeStep41Result::Refused;
+    *destination=finished;return NativeAttributeStep41Result::Advanced;
+}
+}

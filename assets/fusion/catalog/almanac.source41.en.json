@@ -125,6 +125,14 @@
       "sourceFieldsSha256": "4311c2974839a73bd684605ae9c4406a345f4e537105c4cec1bc2fc11a590c75"
     },
     {
+      "id": 35,
+      "name": "Firnace",
+      "info": "Firnace is a floating firwood heater that helps nearby plants resist the cold and produces Sun.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant. Reduces Freeze time on protected plants by 75%.\n<color=black>•</color> Deals 500 damage every 3s to ice blocks within its protection range and drops 25 Sun.\n<color=black>•</color> Absorbs the base Snow plant below it to temporarily evolve into a Hi-temp Firnace, expanding its protection range to 3×3 for (1 × Plant Cost) seconds before reverting. Otherwise lasts 180s. Hi-temp Firnaces continuously produce Sun, returning a total of 5× the Sun Cost of the absorbed plant.</color>",
+      "introduce": "<align=left><color=black>Firnace won the sixth annual “Plant Helper” award of the Snowy Plains. Fellow plants agreed the honor was well deserved—after all, he’s so busy keeping others warm, he hasn’t even had time to clear the snow off his own head.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "bbc8ad205134e5cd3c8411413c3938c7be024cb1aa5fe491ab0bdba15ae35a0c"
+    },
+    {
       "id": 36,
       "name": "Spruce Sharpshooter",
       "info": "Spruce Sharpshooter fires piercing spruce needles.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles pierce once (including ice blocks) and ignore handheld armor (Type 2).</color>",
@@ -549,6 +557,38 @@
       "sourceFieldsSha256": "719b0d0928e74b62c4684a363f82ca24247caf642f664d62f7f8f3794f997b05"
     },
     {
+      "id": 1223,
+      "name": "Spruce Firnace",
+      "info": "Spruce Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 125s.</color>",
+      "introduce": "<align=left><color=black>Spruce Firnace always carries dry spruce leaves. He claims they're excellent \"green\" fuel—flammable and easy to collect. Right now, he's sun-drying a batch.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Spruce Sharpshooter</color>\n",
+      "sourceFieldsSha256": "1d9c6a2106e22be3dab30ef82db5de10afe398bdec5c4773568f246e798060e0"
+    },
+    {
+      "id": 1224,
+      "name": "Saw Firnace",
+      "info": "Saw Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 100s.</color>",
+      "introduce": "<align=left><color=black>\"Using potassium as fuel not only provides ample heat, but also gives off beautiful flame colors,\" Saw Firnace enthusiastically explains. \"And this fan, modified from a circular saw, helps blow hot air right to you.\" As a top employee of the snowfield sauna, he's always committed to providing the best service.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Saw-me-not</color>\n",
+      "sourceFieldsSha256": "f609908dd22e1c111f37b98673acf71f03a7717fec27e6b42e38dfad538a8bca"
+    },
+    {
+      "id": 1225,
+      "name": "Lotus Firnace",
+      "info": "Lotus Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 50s.</color>",
+      "introduce": "<align=left><color=black>\"I was born extraordinary,\" claims Lotus Firnace. He thinks he glows from phosphorus fire — but actually, it’s just fireflies hiding from the cold inside him.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Snow Lotus</color>\n",
+      "sourceFieldsSha256": "03f86d42795edb04a69aac42c4dfe2ffac7fd0a72486de42b5dfb6d00f0dd42d"
+    },
+    {
+      "id": 1226,
+      "name": "Aloe Firnace",
+      "info": "Aloe Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 75s.</color>",
+      "introduce": "<align=left><color=black>Aloe Firnace has upgraded its air system to better regulate temperature in small areas. The only problem: the water dripping from the condenser tends to freeze quickly in the snowfield.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Aloe Aqua</color>\n",
+      "sourceFieldsSha256": "102933f75b83ee406f957b38b4550234cdfe0eb5b4d7677e2b5f7407da79dd25"
+    },
+    {
       "id": 1235,
       "name": "Flame Wall-nut",
       "info": "Flame Wall-nut scorches zombies that try taking a bite.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Deals 20 damage to biters and inflicts Enflamed debuff. Flame Wall-nuts can be upgraded to Flame Tall-nuts using a Fertilizer.</color>",
@@ -563,6 +603,14 @@
       "introduce": "<align=left><color=black>\"They're terrifying, just like in disaster movies.\" Butter-nut trembles as he hides his face behind butter. But the chance to observe zombies up close fills him with curiosity, and in the end, he can't help but peek out from behind the butter, studying these creatures frozen in the last frame of their lives.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Kernel-pult</color>\n",
       "sourceFieldsSha256": "e784e25fd4e2474c743901f96b74707942288df080ce59cdcafec3dce8de52a6"
+    },
+    {
+      "id": 1265,
+      "name": "Bamboo Firnace",
+      "info": "Bamboo Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 50s.</color>",
+      "introduce": "<align=left><color=black>As the tallest bodyguard from the Bamblock Security Company, Bamboo Firnace stays hidden yet alert. Across all his zombie encounters, he's never got injured—not even once. That's a pretty dazzling record.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Bamblock</color>\n",
+      "sourceFieldsSha256": "f504cf5670644a548ff24e742a713de29c713275b36af393f9e5db4a4872fb22"
     },
     {
       "id": 1278,
@@ -715,6 +763,46 @@
       "introduce": "<align=left><color=black>Starshooter is very proud of itself and believes it shines like a star in the sky. Although others tell it that it does not actually emit light capable of piercing fog or darkness, this does not affect its good mood, and it even helps decorate a city hall ceiling with a starry sky design.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Peashooter +Starfruit</color>\n",
       "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
+    },
+    {
+      "id": 1425,
+      "name": "Speedy-shroom",
+      "info": "Speedy-shroom rapidly increases its attack speed and damage while firing, but loses everything when frightened.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Gains 5% attack speed and +1 damage after every attack, up to +150% attack speed and +30 damage. This bonus is reset when frightened.</color>",
+      "introduce": "<align=left><color=black>Speedy-shroom learned a remarkable rapid-fire pea tossing trick from the circus. No one knows just how many peas he can throw at that speed. He'd love to show it off to the zombies, but not when they get too close — that would reveal how the trick works.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Scaredy-shroom</color>\n",
+      "sourceFieldsSha256": "5f78d0708b2b0f49aeaee107243a9bce33f2f89219607d583103a2b7a3b2bd4e"
+    },
+    {
+      "id": 1480,
+      "name": "Lichen Firnace",
+      "info": "Lichen Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 100s.</color>",
+      "introduce": "<align=left><color=black>When the weather gets bitterly cold, even a heat source has to worry about losing heat. That's why Lichen Firnace wraps herself tightly in fuzzy blankets, even though she's already burned through quite a few of them, including Dave's favourite knitted rug.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Hoarfrost Lichen</color>\n",
+      "sourceFieldsSha256": "d3ef1875b8a5a85de27746f3126585647fb7af98a2740d31bd66f3fe88db75bc"
+    },
+    {
+      "id": 1481,
+      "name": "Tundraweed Firnace",
+      "info": "Tundraweed Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 25s.</color>",
+      "introduce": "<align=left><color=black>Tundraweed Firnace is often teased for being called \"Tundraweed\" despite floating motionless in the sky. Whenever someone asks, he gives a response that's equal parts scientific and philosophical: \"I may look like I'm not moving, but from another frame of reference, I'm following Earth's rotation and orbit. So technically, I really am rolling.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Tundraweed</color>\n",
+      "sourceFieldsSha256": "9f389efb0a2352b3fa6d539600b3c45d1cca5f7246bc26b708607a92ee82a256"
+    },
+    {
+      "id": 1482,
+      "name": "Sword Firnace",
+      "info": "Sword Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 150s.</color>",
+      "introduce": "<align=left><color=black>Sword Firnace slices hot air into streams of warm air and sends them evenly in every direction. He thinks this makes things more comfortable, but perhaps some of his sword energy got mixed into the breeze, because those warm currents are a little too good at cutting things.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Sword-shroom</color>\n",
+      "sourceFieldsSha256": "5e92724355f7f81cca588e469f2e34830f17835e35b96b4b1d345b0ad66b8704"
+    },
+    {
+      "id": 1483,
+      "name": "Shield Firnace",
+      "info": "Shield Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 150s.</color>",
+      "introduce": "<align=left><color=black>\"What am I protecting at this height you ask? If warming the plants isn't enough, I protect the tenacious fighting spirit of my allies. If that doesn't convince you either, I also protect them from having snow fall on their heads.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Shield-shroom</color>\n",
+      "sourceFieldsSha256": "9c17babead2059c378d8a88c3b008db3a75637625d770754e80beb086106abe1"
     },
     {
       "id": 1489,

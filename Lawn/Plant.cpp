@@ -43,6 +43,7 @@
 #include "Fusion/FusionNativeFire.h"
 #include "Fusion/FusionNativeDeath.h"
 #include "Fusion/FusionNativeShooterTiming.h"
+#include "Fusion/FusionNativeFurnace41.h"
 #include "Fusion/FusionNativeLobber.h"
 #include "Fusion/FusionNativeBatchActions.h"
 #include "Fusion/FusionNativeRecipientShooters.h"
@@ -3201,6 +3202,12 @@ void Plant::UpdateAbilities()
 {
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
+
+    if(LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
+    {
+        LawnFusion::UpdateNativePlant(this);
+        return;
+    }
 
     if (mState == PlantState::STATE_DOINGSPECIAL || mSquished)
     {

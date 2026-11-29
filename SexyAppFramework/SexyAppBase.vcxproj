@@ -668,6 +668,13 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionNativeSeaLantern267.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeHostileProjectile.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativePlantDamage.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionPlantAttack41Rules.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionPlantAttack41Timeline.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionShooterParent41Rules.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionAttributeClock41Rules.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionFurnace41Rules.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeAttributeClock41.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeFurnace41.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGeometry.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeUmbrella.cpp" />
     <ClCompile Include="..\Lawn\Net\NetFusionShooter267Smoke.cpp" />

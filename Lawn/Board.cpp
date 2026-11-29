@@ -1,5 +1,7 @@
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeDefender.h"
+#include "Fusion/FusionNativeShooterTiming.h"
+#include "Fusion/FusionNativeFurnace41.h"
 #include "Fusion/FusionNativeTravelConsumers369.h"
 #include "ModText.h"
 #include "Fusion/FusionNativeTravelBuff369.h"
@@ -3086,6 +3088,15 @@ Plant* Board::NewPlant(int theGridX, int theGridY, SeedType theSeedType, SeedTyp
         if(!mApp->NetIsClient()&&theFusionData->kind==1056&&(!LawnFusion::EnsureNativeLastPlants269TorchConversions(this)||
             !LawnFusion::EnsureNativeLastPlants269BirthEffect(this)))return nullptr;
 		std::string visualError;
+
+        if(!mApp->NetIsClient())
+        {
+            if(theFusionData->kind==1425&&LawnFusion::FusionUsesSource41Plant(1425)&&
+               !LawnFusion::CanCreateNativeSource1425Plant41(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&
+               LawnFusion::FindSourceFurnace41Profile(theFusionData->kind)&&
+               !LawnFusion::NativeFurnace41EmptyFrozenSetSupported(this))return nullptr;
+        }
 		if (!LawnFusion::EnsureNativePlantVisuals(this,theFusionData->kind,&visualError))
 		{
 			NetTrace("Fusion native factory resource admission rejected kind=%u error=%s",theFusionData->kind,visualError.c_str());
@@ -6681,6 +6692,7 @@ void Board::UpdateGameObjects()
         boundary377=now377;
     };
     LawnFusion::UpdateNativePlantDisables363(this);
+    LawnFusion::UpdateNativeFurnaceAwards41(this,.01f);
     LawnFusion::UpdateNativeTravelBuffCooldown369(this);
     mark377(0);
 	Plant* aPlant = nullptr;

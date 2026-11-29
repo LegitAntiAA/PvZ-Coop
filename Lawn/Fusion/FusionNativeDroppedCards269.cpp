@@ -75,7 +75,7 @@ bool GetNativeRemaining269PlantTags(const Plant* p,bool& flying,bool& pumpkin,bo
 {
     const auto* d=GetNativePlantData(p);if(!p||!d||!Current(p->mBoard))return false;
     // TypeMgr source tables, not native carrier SeedType categories.
-    const auto kind=d->kind;flying=kind==241||kind==912||kind==1082;lily=kind==12;pumpkin=pot=false;
+    const auto kind=d->kind;flying=IsFusionSourceFlyingKind(kind);lily=kind==12;pumpkin=pot=false;
     for(uint16_t k:{24,911,922,935,1087,1088,1089,1091,1092,1097,1098,1099,1110,1164,1169,1190})if(kind==k)pumpkin=true;
     for(uint16_t k:{27,936,1112,1114,1125,1130,1133,1136,1137,1184})if(kind==k)pot=true;
     return true;

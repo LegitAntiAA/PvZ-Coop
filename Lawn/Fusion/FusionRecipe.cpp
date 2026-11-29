@@ -14,6 +14,7 @@ const FusionRecipe kRecipes[] =
     {0, 3, 1004}, // Peashooter + WallNut -> PeaNut
     {0, 4, 1007}, // Peashooter + PotatoMine -> PeaMine
     {0, 5, 1011}, // Peashooter + Chomper -> PeaChomper
+    {0, 9, 1425}, // Reviewed Fusion4.1 acquisition
     {0, 10, 1034}, // Peashooter + IceShroom -> SnowPeaShooter
     {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
@@ -116,6 +117,7 @@ const FusionRecipe kRecipes[] =
     {8, 22, 1176}, // HypnoShroom + Blower -> HypnoBlover
     {8, 25, 1157}, // HypnoShroom + Magnetshroom -> HypnoMagnet
     {8, 1025, 1026}, // HypnoShroom + ScaredFume -> SuperHypno
+    {9, 0, 1425}, // Reviewed Fusion4.1 acquisition
     {9, 4, 1171}, // ScaredyShroom + PotatoMine -> ScaredyPotato
     {9, 7, 1025}, // ScaredyShroom + FumeShroom -> ScaredFume
     {9, 8, 1024}, // ScaredyShroom + HypnoShroom -> ScaredyHypno

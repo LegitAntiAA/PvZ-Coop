@@ -1,0 +1,27 @@
+#pragma once
+#include "FusionPlantAttack41Rules.h"
+namespace LawnFusion
+{
+// Finite append for the existing FNS Fields(IO,NativePlantData) codec.
+template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlantAttack41State& s)
+{
+    uint8_t policy=uint8_t(s.policy);io.U8(policy);if constexpr(Reading)s.policy=SourcePlantAttack41Policy(policy);
+    io.I32(s.baseDamage);io.I32(s.damage);
+    io.F32(s.interval);io.F32(s.speedAdder);io.F32(s.attributeSpeed);io.F32(s.countdown);
+    io.Bool(s.shootSpeedWritten);io.F32(s.shootSpeed);
+    io.Bool(s.selfSpeedPresent);io.F32(s.selfSpeed);io.U8(s.damageCount);
+    for(auto& e:s.damageEntries){io.U8(e.key);io.F32(e.value);}
+    if(s.jalaRemaining.size()>65535){io.valid=false;return;}
+    uint16_t count=uint16_t(s.jalaRemaining.size());io.U16(count);if(!io.valid)return;
+    if constexpr(Reading){if(size_t(count)>io.b.Remaining()/4){io.valid=false;return;}s.jalaRemaining.resize(count);}
+    for(auto& remaining:s.jalaRemaining)io.F32(remaining);
+    auto& t=s.timeline;io.Bool(t.ready);
+    uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
+    io.U8(phase);io.U32(t.loops);io.F32(t.seconds);
+    io.Bool(t.shootQueued);io.Bool(t.nearZombie);io.Bool(t.shotConsumed);
+    io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);
+    if constexpr(Reading){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}
+    io.F32(s.parent.dreamTime);io.I32(s.parent.onShootTimes);io.F32(s.parent.fastShootTimer);io.Bool(s.parent.fastShoot);
+    if(!SourcePlantAttack41StateValid(s))io.valid=false;
+}
+}

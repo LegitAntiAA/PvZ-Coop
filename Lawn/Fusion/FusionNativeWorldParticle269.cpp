@@ -1,5 +1,7 @@
 #include "FusionNativeWorldParticle269.h"
 #include "FusionSourceField41.h"
+#include "FusionSourceActorParticles41.h"
+#include <map>
 #include "FusionNativeSourceTrails360.h"
 #include "FusionWorldParticle269Rules.h"
 #include "FusionParticleCollision269Rules.h"
@@ -22,6 +24,21 @@ namespace LawnFusion
 namespace
 {
 using Json=nlohmann::json;
+
+std::map<const TodEmitterDefinition*,FusionWorldParticle269Circle>& CircleRegistry269()
+{static std::map<const TodEmitterDefinition*,FusionWorldParticle269Circle> registry;return registry;}
+FusionWorldParticle269Circle Circle269(const Json& source,float px,float py)
+{
+    const auto& d=source.at("shape").at("projectedCircle");
+    if(d.at("policy")!="sourceCircleDiskXY269"||d.at("scalingMode")!=1||d.at("radialDistribution")!="sqrtUniformArea"||d.at("velocityDirection")!="sameRadialAngle"||
+       !d.at("staticAncestorRotations").get<bool>()||!d.at("staticParticleScale").get<bool>())throw std::runtime_error("unsupported source circle projection contract");
+    const auto& chain=d.at("ancestorTrs");if(!chain.is_array()||chain.empty()||chain.size()>64)throw std::runtime_error("invalid source circle ancestor proof");
+    for(const auto& t:chain){const auto& q=t.at("rotation");if(q.at("x")!=0||q.at("y")!=0||q.at("z")!=0||q.at("w")!=1)throw std::runtime_error("nonidentity source circle ancestor");}
+    const auto& scale=chain.back().at("scale");if(scale.at("x")!=1||scale.at("y")!=1||scale.at("z")!=1)throw std::runtime_error("source circle own scale differs");
+    const float radius=source.at("shape").at("radius").get<float>();
+    FusionWorldParticle269Circle result{{px,0,0,-py},radius};std::array<float,2> p,v;
+    if(!SampleFusionWorldParticle269Circle(result,0,0,0,p,v))throw std::runtime_error("invalid source circle frame");return result;
+}
 struct Collision
 {
     bool enabled=false;
@@ -117,6 +134,12 @@ FusionWorldParticle269Rectangle Rectangle(const Json& source,float px,float py)
     return projection;
 }
 }
+bool ProjectNativeSourceCircleBirth269(const TodEmitterDefinition* definition,float angle,float radialUniform,float speedPerTick,float& x,float& y,float& vx,float& vy)
+{
+    if(CircleRegistry269().empty())return false;const auto found=CircleRegistry269().find(definition);if(found==CircleRegistry269().end())return false;
+    std::array<float,2> p,v;if(!SampleFusionWorldParticle269Circle(found->second,angle,radialUniform,speedPerTick,p,v))return false;
+    x=p[0];y=p[1];vx=v[0];vy=v[1];return true;
+}
 struct NativeWorldParticle269Definition::Impl
 {
     TodParticleDefinition native{};
@@ -129,6 +152,8 @@ struct NativeWorldParticle269Definition::Impl
     std::vector<std::vector<ParticleField>> fields;
     std::vector<Sexy::SharedImageRef> images;
     std::vector<Collision> collisions;
+    std::vector<FusionWorldParticle269Circle> circles;
+    ~Impl(){for(auto& e:emitters)CircleRegistry269().erase(&e);for(auto& e:mutedEmitters)CircleRegistry269().erase(&e);}
     std::vector<int> prewarmTicks41;
     std::vector<std::unique_ptr<NativeSourceTrails360>> trails;
     void Track(FloatParameterTrack& target,std::span<const FusionWorldParticle269Sample> values)
@@ -204,7 +229,7 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
         if(data.at("schema")!=2||data.at("sourceKind")!=kind||!data.at("ignoredBindings").empty()||!data.at("deferredComponents").empty()||data.at("emitters").empty()||data.at("emitters").size()>64)
             throw std::runtime_error("unsupported world particle package");
         auto definition=std::make_unique<Impl>();const auto folder=std::filesystem::path(path).parent_path();const size_t count=data.at("emitters").size();
-        definition->emitters.resize(count);definition->names.resize(count);definition->fields.resize(count);definition->collisions.resize(count);definition->trails.resize(count);
+        definition->emitters.resize(count);definition->names.resize(count);definition->fields.resize(count);definition->collisions.resize(count);definition->trails.resize(count);definition->circles.resize(count);
         definition->native.mEmitterDefs=definition->emitters.data();definition->native.mEmitterDefCount=int(count);
         const float pixels=std::sqrt(px*py);std::size_t i=0;
         definition->prewarmTicks41.resize(count);
@@ -268,7 +293,16 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
             if(type==10)
             {
                 const auto& rotation=source.at("sourceRotation");
-                if(Number(shape.at("arc"),0,360)!=360||Number(shape.at("radiusThickness"),0,1)!=1||Number(source.at("speed"),0,100)!=0||
+                const bool moving=shape.contains("projectedCircle");
+                if(moving)
+                {
+                    const auto* profile=NativeActorParticleModelProfile41(kind);
+                    if(!profile||!profile->movingCircle||data.at("bindingScope")!="embeddedParticleComponents"||data.at("sourceComponentIds")!=Json::array({profile->component})||
+                       Hash(path)!=profile->effectSha||shape.at("projectedCircle").at("sourceModelSha256")!=profile->modelSha)
+                        throw std::runtime_error("source moving circle exact profile/hash differs");
+                    definition->circles[i]=Circle269(source,px,py);
+                }
+                if(Number(shape.at("arc"),0,360)!=360||Number(shape.at("radiusThickness"),0,1)!=1||(!moving&&Number(source.at("speed"),0,100)!=0)||
                    Number(rotation.at("x"),-1,1)!=0||Number(rotation.at("y"),-1,1)!=0||Number(rotation.at("z"),-1,1)!=0||Number(rotation.at("w"),-1,1)!=1)
                     throw std::runtime_error("unsupported moving/partial/rotated source circle");
             }
@@ -312,7 +346,7 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
                 definition->Track(out.mEmitterBoxX,{{0,-std::abs(ex)*radius,std::abs(ex)*radius}});definition->Track(out.mEmitterBoxY,{{0,-std::abs(ey)*radius,std::abs(ey)*radius}});
                 float angle=float(std::atan2(nx,ny)*180/3.141592653589793);if(std::abs(angle)<1e-6f)angle=360;definition->Constant(out.mLaunchAngle,angle);
             }
-            const float speedHigh=Number(source.at("speed"),trail||field41?-100:0,100),speedScale=type==18?rectangle.launchSpeedScale:edgeSpeedScale;const auto speedRange=source.value("speedRange",Json::array({speedHigh,speedHigh}));definition->Track(out.mLaunchSpeed,{{0,Number(speedRange[0],trail||field41?-100:0,speedHigh)*speedScale,speedHigh*speedScale}});
+            const float speedHigh=Number(source.at("speed"),trail||field41?-100:0,100),speedScale=type==10&&shape.contains("projectedCircle")?1.0f:type==18?rectangle.launchSpeedScale:edgeSpeedScale;const auto speedRange=source.value("speedRange",Json::array({speedHigh,speedHigh}));definition->Track(out.mLaunchSpeed,{{0,Number(speedRange[0],trail||field41?-100:0,speedHigh)*speedScale,speedHigh*speedScale}});
             for(auto* track:{&out.mSystemRed,&out.mSystemGreen,&out.mSystemBlue,&out.mSystemAlpha,&out.mSystemBrightness,&out.mParticleBrightness})definition->Constant(*track,1);
             const auto& color=source.at("color");const auto& gradient=source.at("colorCurve");
             const auto interpolation=source.value("colorInterpolation",std::string("linear"));
@@ -418,6 +452,11 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
         definition->muted=definition->native;definition->mutedEmitters=definition->emitters;
         for(auto& emitter:definition->mutedEmitters){emitter.mSpawnRate={&definition->zeroEmission,1};emitter.mSpawnMinActive={&definition->zeroEmission,1};}
         definition->muted.mEmitterDefs=definition->mutedEmitters.data();
+        for(std::size_t n=0;n<count;++n)if(definition->circles[n].radius>0)
+        {
+            if(!CircleRegistry269().emplace(&definition->emitters[n],definition->circles[n]).second||!CircleRegistry269().emplace(&definition->mutedEmitters[n],definition->circles[n]).second)
+                throw std::runtime_error("source circle definition registration failed");
+        }
         for(std::size_t n=0;n<count;++n)if(definition->trails[n]&&!definition->trails[n]->Register(&definition->emitters[n],&definition->mutedEmitters[n]))throw std::runtime_error("source trail registration failed");
         mImpl=std::move(definition);error.clear();return true;
     }

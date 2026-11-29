@@ -21,6 +21,11 @@
 #include "../Fusion/FusionRecipe.h"
 #include "../Fusion/FusionNativeEatEffect41.h"
 #include "../Fusion/FusionNativeVisual.h"
+#include "../Fusion/FusionNativePlacement.h"
+#include "../Fusion/FusionNativeShooterTiming.h"
+#include "../Fusion/FusionPlantAttack41Wire.h"
+#include "../Fusion/FusionNativeFurnace41.h"
+#include "../Fusion/FusionNativeGloveUI.h"
 #include "../../SexyAppFramework/MemoryImage.h"
 #include "../../SexyAppFramework/Graphics.h"
 #include "../../SexyAppFramework/ScrollbarWidget.h"
@@ -663,6 +668,142 @@ bool Update(LawnApp*a){if(a->mCoopSmokeResultWritten)return true;if(!Require(a,C
  return true;}
 }
 
+namespace Mutable1425 {
+struct State {
+ int stage=0,playing=-1,pauseTick=0,grownDamage=0;uint32_t started=0,sample=0,pauseAt=0,diagnostic=0;
+ bool born=false,nearBorn=false,pauseSent=false,resumeSent=false,resumeObserved=false,cleaned=false,logged=false;
+ Ref plant,farEnemy,nearEnemy;std::set<uint16_t> shots;int maxDamage=0;std::string frozen,local;
+} m;
+bool Enabled(){const auto*f=std::getenv("PVZ_COOP_SMOKE_FUSION_MUTABLE1425");return f&&!std::strcmp(f,"1");}
+Zombie* Enemy(Board*b,Ref r){Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&z->mNetId==r.id)if(const auto*d=GetNativeSourceZombieData(z);d&&d->instanceToken==r.token)return z;return nullptr;}
+bool Owned(const NativeProjectileData*d){return d&&d->sourceRevision41&&d->sourceFromType41==1425;}
+struct Writer {
+ LawnNet::NetBuffer b;bool valid=true;
+ void U8(uint8_t&v){b.WriteU8(v);}void U16(uint16_t&v){b.WriteU16(v);}void U32(uint32_t&v){b.WriteU32(v);}
+ void I32(int&v){b.WriteI32(v);}void F32(float&v){b.WriteF32(v);}void Bool(bool&v){b.WriteU8(v?1:0);}
+};
+std::string Hash(const LawnNet::NetBuffer&b){char out[16];sprintf_s(out,"%08x",LawnNet::NetFnv1a32(b.Data(),b.Size()));return out;}
+float Damage54(const SourcePlantAttack41State&v){for(unsigned i=0;i<v.damageCount;++i)if(v.damageEntries[i].key==54)return v.damageEntries[i].value;return 0;}
+std::string Frozen(LawnApp*a){auto*p=PlantByRef(a->mBoard,m.plant);const auto*d=GetNativePlantData(p);if(!p||!d)return {};Writer w;auto copy=d->sourceAttack41;FieldsSourcePlantAttack41<false>(w,copy);w.b.WriteU16(p->mNetId);w.b.WriteU32(d->instanceToken);w.b.WriteI32(p->mPlantHealth);w.b.WriteU8(d->owner);w.b.WriteU16(d->firstParent);w.b.WriteU16(d->secondParent);return w.valid?Hash(w.b):std::string{};}
+std::string Local(LawnApp*a){auto*p=PlantByRef(a->mBoard,m.plant);SourceAttackTimelinePose41 q;if(!p||!QueryNativeSourceAttackTimeline41(p,q))return {};LawnNet::NetBuffer b;b.WriteI32(a->mBoard->mMainCounter);b.WriteF32(q.seconds);b.WriteF32(q.outgoingSeconds);b.WriteF32(q.incomingWeight);return Hash(b);}
+bool Draw(LawnApp*a,const char*phase){auto*p=PlantByRef(a->mBoard,m.plant);if(!p)return false;Sexy::MemoryImage image(a);image.Create(320,320);image.Clear();Sexy::Graphics g(&image);g.mTransX=g.mTransY=160;if(!Require(a,DrawNativeFusionPlant(&g,p),"Mutable1425 actual source Draw refused"))return false;int alpha=0;if(const auto*bits=image.GetBits())for(int i=0;i<320*320;++i)alpha+=bool(bits[i]&0xff000000);if(!Require(a,alpha>8,"Mutable1425 actual source Draw blank"))return false;NetTrace("SMOKE_MUTABLE1425_DRAW role=%s plant=%u token=%u phase=%s alpha=%d actualNativeDraw=1",Role(a),m.plant.id,m.plant.token,phase,alpha);return true;}
+bool Setup(LawnApp*a){auto*b=a->mBoard;
+ if(a->NetIsHost()&&!m.born){
+  if(!Require(a,FindFusionRecipe(0,9)&&FindFusionRecipe(0,9)->result==1425&&FindFusionRecipe(9,0)&&FindFusionRecipe(9,0)->result==1425,"Mutable1425 real two-direction recipe missing"))return false;
+  NativePlantData seed;seed.kind=0;seed.owner=LawnNet::NET_SHARED_OWNER;auto*parent=TrySpawnNativeFusionPlant(b,2,2,seed);if(!Require(a,parent,"Mutable1425 disclosed free0 prerequisite failed"))return false;
+  const Ref old{parent->mNetId,GetNativePlantData(parent)->instanceToken};seed.kind=9;auto*child=TrySpawnNativeFusionPlant(b,2,2,seed);
+  if(!Require(a,child&&!PlantByRef(b,old)&&GetNativePlantData(child)&&GetNativePlantData(child)->kind==1425,"Mutable1425 actual world recipe did not replace0 with1425"))return false;
+  NativeSourceZombieSpawnRequest q;q.kind=0;q.row=2;q.fromWave=0;q.positioned=true;q.shadowX=float(b->GetCellCenterX(9,2));auto*z=SpawnNativeSourceZombie(b,q);if(!Require(a,z,"Mutable1425 genuine farEnemy NPC factory failed"))return false;m.born=true;
+ }
+ auto*p=At(b,2,2,1425);if(!p)return false;const auto*d=GetNativePlantData(p);
+ if(!Require(a,d&&d->owner==LawnNet::NET_SHARED_OWNER&&d->firstParent==0&&d->secondParent==9&&!d->packetId&&d->sourceAttack41.policy==SourcePlantAttack41Policy::PeaScaredy1425&&NativePlantSourceAttack41Valid(*d)&&p->mPlantHealth==FusionFindPlant(1425)->maxHealth,"Mutable1425 genuine recipe provenance/stats/typed ledger differs"))return false;
+ Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&z->mRow==2)if(const auto*t=GetNativeSourceZombieData(z);t&&t->kind==0)break;if(!z)return false;
+ m.plant={p->mNetId,d->instanceToken};m.farEnemy={z->mNetId,GetNativeSourceZombieData(z)->instanceToken};
+ NetTrace("SMOKE_MUTABLE1425_SETUP role=%s plant=%u token=%u far=%u farToken=%u owner=255 parents=0,9 mode=0 level=1 validation=0 actualRecipe=0+9 freeWorld=1 paidAcquisition=0 statWrites=0 clockWrites=0 RNGWrites=0",Role(a),m.plant.id,m.plant.token,m.farEnemy.id,m.farEnemy.token);return true;
+}
+bool Observe(LawnApp*a){auto*b=a->mBoard;auto*p=PlantByRef(b,m.plant);const auto*d=GetNativePlantData(p);
+ if(!Require(a,p&&d&&p->mPlantHealth>0&&NativePlantSourceAttack41Valid(*d),"Mutable1425 owned plant died/replaced or invalid typed state"))return false;
+ Projectile*q=nullptr;while(b->IterateProjectiles(q))if(!q->mDead&&Owned(GetNativeProjectileData(q))){const auto*t=GetNativeProjectileData(q);if(!Require(a,t->kind==0&&t->sourceMovingWay41==0&&t->damage>20&&q->mNetGhost==a->NetIsClient(),"Mutable1425 natural projectile captured state differs"))return false;
+  if(m.shots.insert(q->mNetId).second){m.maxDamage=(std::max)(m.maxDamage,t->damage);NetTrace("SMOKE_MUTABLE1425_SHOT role=%s plant=%u token=%u projectile=%u damage=%d self4=%.9g damage54=%.9g ghost=%d natural=1 capturedAtBirth=1",Role(a),m.plant.id,m.plant.token,q->mNetId,t->damage,d->sourceAttack41.selfSpeed,Damage54(d->sourceAttack41),int(q->mNetGhost));}}
+ return true;
+}
+bool Fear(LawnApp*a){auto*p=PlantByRef(a->mBoard,m.plant);const auto*d=GetNativePlantData(p);return p&&d&&d->sourceAttack41.timeline.nearZombie&&d->sourceAttack41.selfSpeedPresent&&d->sourceAttack41.selfSpeed==0&&d->sourceAttack41.speedAdder==0&&Damage54(d->sourceAttack41)>0&&d->sourceAttack41.damage>=m.grownDamage&&d->sourceAttack41.attributeSpeed<1;}
+bool Gone(Board*b){if(PlantByRef(b,m.plant)||Enemy(b,m.farEnemy)||Enemy(b,m.nearEnemy))return false;Projectile*p=nullptr;while(b->IterateProjectiles(p))if(!p->mDead&&Owned(GetNativeProjectileData(p)))return false;return true;}
+void Next(int stage){m.stage=stage;m.pauseAt=0;m.frozen.clear();m.local.clear();m.logged=false;m.pauseSent=false;m.resumeSent=false;m.resumeObserved=false;}
+bool PauseProof(LawnApp*a,const char*phase){auto*b=a->mBoard;if(!b->mPaused)return false;if(!m.pauseAt){m.pauseAt=GetTickCount();m.sample=Samples(a);return false;}if(m.frozen.empty()){if(Samples(a)-m.sample<5)return false;m.frozen=Frozen(a);m.local=Local(a);m.pauseTick=b->mMainCounter;m.sample=Samples(a);m.pauseAt=GetTickCount();return false;}if(Samples(a)-m.sample<5||GetTickCount()-m.pauseAt<500)return false;
+ if(!Require(a,!m.frozen.empty()&&!m.local.empty()&&Frozen(a)==m.frozen&&Local(a)==m.local&&b->mMainCounter==m.pauseTick,"Mutable1425 paused canonical/local cursor changed"))return false;
+ auto*p=PlantByRef(b,m.plant);const auto&v=GetNativePlantData(p)->sourceAttack41;
+ if(!m.logged){if(!Draw(a,phase))return false;NetTrace("SMOKE_MUTABLE1425_STATE role=%s phase=%s plant=%u token=%u damage=%d self4=%.9g adder=%.9g attributeSpeed=%.9g damage54=%.9g shootSpeed=%.9g hash=%s localClock=%s canonicalShared=1 paused=1",Role(a),phase,m.plant.id,m.plant.token,v.damage,v.selfSpeed,v.speedAdder,v.attributeSpeed,Damage54(v),v.shootSpeed,m.frozen.c_str(),m.local.c_str());m.logged=true;}
+ return Capture(a,phase)&&Barrier(a,"M1425_"+std::string(phase)+"_"+m.frozen);
+}
+bool Update(LawnApp*a){if(a->mCoopSmokeResultWritten)return true;if(!m.started)m.started=GetTickCount();if(GetTickCount()-m.started>150000){NetTrace("SMOKE_MUTABLE1425_MISSING role=%s stage=%d shots=%u maxDamage=%d plant=%u token=%u",Role(a),m.stage,unsigned(m.shots.size()),m.maxDamage,m.plant.id,m.plant.token);a->CoopSmokeFail("Mutable1425 bounded natural growth/fear/pause deadline");return true;}
+ if(!a->mNetManager||!a->mNetManager->IsActive())return true;a->mCoopSmokePeerReady=true;
+ if(m.stage==0){if(a->mNetManager->GetPlayerCount()!=2)return true;if(a->NetIsClient()){Send(a,"S273_MUTABLE1425_BEGIN");m.stage=1;}else if(Has(a,1,"S273_MUTABLE1425_BEGIN")){if(!Require(a,a->StartFusionSourceAdventure(1,false),"Mutable1425 real Adventure boot failed"))return true;m.stage=1;}return true;}
+ auto*b=a->mBoard;const auto*c=GetNativeContext(b);if(!b||!c||!World(a))return true;if(!Require(a,!c->validation&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->sourceCampaign41Key.level==1,"Mutable1425 actual authored world missing"))return true;
+ if(m.stage==1){if(Choose(a))m.stage=2;}
+ else if(m.stage==2){if(c->selection.State().phase!=FusionBankPhase::Choosing){m.stage=3;return true;}if(Three1055::Ready(a))m.stage=3;}
+ else if(m.stage==3){if(c->selection.State().phase!=FusionBankPhase::Playing||a->mSeedChooserScreen||a->mGameScene!=SCENE_PLAYING)return true;if(m.playing<0){m.playing=a->mAppCounter;return true;}if(a->mAppCounter==m.playing)return true;if(!m.plant.id&&!Setup(a))return true;if(!Draw(a,"mutable1425_setup")||!Capture(a,"mutable1425_setup")||!Barrier(a,"M1425_SETUP"))return true;m.stage=4;}
+ else if(m.stage==4){if(!Observe(a))return true;auto*p=PlantByRef(b,m.plant);const auto&v=GetNativePlantData(p)->sourceAttack41;if(a->NetIsHost()&&m.shots.size()>=3&&m.maxDamage>=23&&v.selfSpeed>=.149f&&Damage54(v)>0&&!m.pauseSent)m.pauseSent=Escape(a);if(b->mPaused)Next(5);}
+ else if(m.stage==5){if(!Observe(a))return true;const auto&v=GetNativePlantData(PlantByRef(b,m.plant))->sourceAttack41;if(!Require(a,(a->NetIsClient()||m.shots.size()>=3)&&!m.shots.empty()&&v.selfSpeed>0&&Damage54(v)>0,"Mutable1425 natural projectile/ledger growth proof missing"))return true;m.grownDamage=v.damage;if(PauseProof(a,"mutable1425_growing"))Next(6);}
+ else if(m.stage==6){if(a->NetIsHost()&&!m.resumeSent){m.resumeSent=Escape(a);return true;}
+  if(!m.resumeObserved){if(b->mPaused||a->GetDialogCount())return true;m.resumeObserved=true;NetTrace("SMOKE_MUTABLE1425_RESUME_OBSERVED role=%s samples=%u actualUnpaused=1",Role(a),Samples(a));}
+  // Once observed, a later host re-pause must not strand this peer before its chat echo.
+  if(!Barrier(a,"M1425_RESUMED"))return true;Next(7);}
+ else if(m.stage==7){if(!Observe(a))return true;if(a->NetIsHost()&&!m.nearBorn){NativeSourceZombieSpawnRequest q;q.kind=0;q.row=2;q.fromWave=0;q.positioned=true;q.shadowX=float(b->GetCellCenterX(3,2));auto*z=SpawnNativeSourceZombie(b,q);if(!Require(a,z,"Mutable1425 genuine nearEnemy NPC factory refused"))return true;m.nearEnemy={z->mNetId,GetNativeSourceZombieData(z)->instanceToken};m.nearBorn=true;NetTrace("SMOKE_MUTABLE1425_NEAR role=host npc=%u token=%u positionedFactory=1 velocityWrites=0",m.nearEnemy.id,m.nearEnemy.token);}
+  if(a->NetIsClient()&&!m.nearEnemy.id){Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&z->mRow==2&&z->mNetId!=m.farEnemy.id)if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==0){m.nearEnemy={z->mNetId,d->instanceToken};break;}}
+  if(a->NetIsHost()&&Fear(a)&&!m.pauseSent)m.pauseSent=Escape(a);if(b->mPaused)Next(8);}
+ else if(m.stage==8){if(!Require(a,Fear(a),"Mutable1425 real nearEnemy/fear did not clearSelf4 and retainSelf54"))return true;if(PauseProof(a,"mutable1425_fear"))Next(9);}
+ else if(m.stage==9){if(a->NetIsHost()&&!m.cleaned){if(auto*p=PlantByRef(b,m.plant))p->Die(255);if(auto*z=Enemy(b,m.farEnemy))z->DieNoLoot();if(auto*z=Enemy(b,m.nearEnemy))z->DieNoLoot();Projectile*q=nullptr;while(b->IterateProjectiles(q))if(!q->mDead&&Owned(GetNativeProjectileData(q)))q->Die();m.cleaned=true;}if(!Gone(b)||!Capture(a,"mutable1425_retired")||!Barrier(a,"M1425_RETIRED"))return true;m.sample=Samples(a);Next(10);}
+ else if(m.stage==10){if(a->NetIsHost()&&!m.resumeSent){m.resumeSent=Escape(a);return true;}if(b->mPaused||a->GetDialogCount()||Samples(a)-m.sample<8)return true;if(!Require(a,Gone(b),"Mutable1425 retired owned generations reappeared"))return true;if(!Capture(a,"mutable1425_complete")||!Barrier(a,"M1425_COMPLETE"))return true;NetTrace("SMOKE_MUTABLE1425_COMPLETE role=%s plant=%u token=%u naturalShots=%u maxCapturedDamage=%d actualRecipe=0+9 freeWorld=1 paidAcquisition=0 fearSelf4Reset=1 damage54Retained=1 actualDrawBoth=1 pauseResume=1 cleanupSnapshots=8 statWrites=0 clockWrites=0 RNGWrites=0",Role(a),m.plant.id,m.plant.token,unsigned(m.shots.size()),m.maxDamage);a->CoopSmokeWriteResult(true,nullptr);}
+ return true;
+}
+}
+
+namespace Furnace41 {
+constexpr std::array<uint16_t,10> kinds{35,1223,1224,1225,1226,1265,1480,1481,1482,1483};
+struct State {
+ int stage=0,playing=-1,pauseTick=0,setupTick=0,birthTick=0,holdFuel=0,holdCoins=0;
+ uint32_t started=0,sample=0,pauseAt=0;
+ bool matrixBorn=false,matrixLogged=false,spawned=false,logged=false,pauseSent=false,resumeSent=false,cleaned=false;
+ bool toolClicked=false,pickClicked=false,dropClicked=false,killed=false,rawLogged=false;
+ std::array<Ref,10> models{};Ref base,ingredient,child,raw;
+ std::set<uint16_t> coins;std::string frozen,local;
+} f;
+bool Enabled(){const auto*v=std::getenv("PVZ_COOP_SMOKE_FUSION_FURNACE41");return v&&!std::strcmp(v,"1");}
+void Next(int stage){f.stage=stage;f.pauseAt=0;f.frozen.clear();f.local.clear();f.logged=false;f.pauseSent=false;f.resumeSent=false;}
+Plant* Current(Board*b){return PlantByRef(b,f.child);}
+void Record(LawnNet::NetBuffer&out,const Plant*p){const auto*d=GetNativePlantData(p);if(!p||!d)return;const auto&c=d->sourceAttribute41;const auto&v=d->sourceFurnace41;out.WriteU16(p->mNetId);out.WriteU32(d->instanceToken);out.WriteU16(d->kind);out.WriteU8(d->owner);out.WriteU16(d->firstParent);out.WriteU16(d->secondParent);out.WriteI32(p->mPlantHealth);out.WriteU8(c.ready);out.WriteF32(c.remaining);out.WriteF32(c.maximum);out.WriteF32(c.last);out.WriteU8(c.completionPending);out.WriteU32(c.revision);out.WriteI32(d->sourceAttributeCount41);out.WriteI32(v.consumedIngredient);out.WriteU8(v.awardActive);out.WriteF32(v.awardElapsed);out.WriteU32(v.awardInitialNativeTick);}
+std::string Frozen(LawnApp*a){LawnNet::NetBuffer out;auto*b=a->mBoard;if(f.stage==4){for(auto r:f.models){auto*p=PlantByRef(b,r);if(!p)return {};Record(out,p);}}else{auto*p=PlantByRef(b,f.base);auto*q=PlantByRef(b,f.ingredient);if(!p||!q)return {};Record(out,p);Record(out,q);}return Mutable1425::Hash(out);}
+bool Draw(LawnApp*a,Plant*p){const auto*d=GetNativePlantData(p);if(!p||!d)return false;Sexy::MemoryImage image(a);image.Create(320,320);image.Clear();Sexy::Graphics g(&image);g.mTransX=g.mTransY=160;if(!Require(a,DrawNativeFusionPlant(&g,p),"Furnace41 actual source model Draw refused"))return false;int alpha=0;if(const auto*bits=image.GetBits())for(int i=0;i<320*320;++i)alpha+=bool(bits[i]&0xff000000);if(!Require(a,alpha>8,"Furnace41 actual source model Draw blank"))return false;NetTrace("SMOKE_FURNACE41_DRAW role=%s kind=%u id=%u token=%u alpha=%d actualNativeDraw=1",Role(a),d->kind,p->mNetId,d->instanceToken,alpha);return true;}
+bool Matrix(LawnApp*a){auto*b=a->mBoard;if(a->NetIsHost()&&!f.matrixBorn){for(size_t i=0;i<kinds.size();++i){if(!Require(a,EnsureNativePlantVisuals(b,kinds[i]),"Furnace41 one of10 exact models missing"))return false;NativePlantData d;d.kind=kinds[i];d.owner=LawnNet::NET_SHARED_OWNER;auto*p=b->AddPlant(int(i%5),int(i/5),GetNativeSeedForPlant(d.kind),SEED_NONE,&d);if(!Require(a,p&&GetNativePlantData(p),"Furnace41 disclosed raw model factory failed"))return false;}f.matrixBorn=true;}
+ for(size_t i=0;i<kinds.size();++i){auto*p=At(b,int(i%5),int(i/5),kinds[i]);const auto*d=GetNativePlantData(p);if(!p||!d)return false;if(!Require(a,p->mPlantHealth==FusionFindPlant(d->kind)->maxHealth&&d->sourceAttribute41.ready&&NativePlantSourceAttribute41Valid(*d)&&d->owner==LawnNet::NET_SHARED_OWNER&&!d->packetId&&d->firstParent==kFusionNoPlant&&d->secondParent==kFusionNoPlant&&!d->sourceFurnace41.awardActive&&d->sourceFurnace41.consumedIngredient==-1&&(d->kind==35?d->sourceAttributeCount41==0:d->sourceAttributeCount41==60),"Furnace41 matrix raw-factory defaults differ"))return false;f.models[i]={p->mNetId,d->instanceToken};}f.raw=f.models[2];return true;}
+bool Paused(LawnApp*a,const char*label){auto*b=a->mBoard;if(!b->mPaused)return false;if(!f.pauseAt){f.pauseAt=GetTickCount();f.sample=Samples(a);return false;}if(f.frozen.empty()){if(Samples(a)-f.sample<5)return false;f.frozen=Frozen(a);f.pauseTick=b->mMainCounter;f.sample=Samples(a);f.pauseAt=GetTickCount();return false;}if(Samples(a)-f.sample<5||GetTickCount()-f.pauseAt<500)return false;if(!Require(a,!f.frozen.empty()&&Frozen(a)==f.frozen&&b->mMainCounter==f.pauseTick,"Furnace41 actual paused canonical clocks changed"))return false;if(!f.logged){NetTrace("SMOKE_FURNACE41_PAUSE role=%s phase=%s hash=%s localTick=%d canonicalShared=1 frozen=1",Role(a),label,f.frozen.c_str(),b->mMainCounter);f.logged=true;}return Capture(a,label)&&Barrier(a,"FURNACE41_"+std::string(label)+"_"+f.frozen);}
+bool Setup(LawnApp*a){auto*b=a->mBoard;if(a->NetIsHost()&&!f.spawned){NativePlantData d;d.kind=35;d.owner=LawnNet::NET_SHARED_OWNER;auto*p=TrySpawnNativeFusionPlant(b,2,2,d);d.kind=36;auto*q=TrySpawnNativeFusionPlant(b,2,2,d);if(!Require(a,p&&q&&p!=q&&GetNativePlantData(p)->kind==35&&GetNativePlantData(q)->kind==36,"Furnace41 real samecell35+36 world factories failed"))return false;f.setupTick=b->mMainCounter;f.spawned=true;}
+ auto*p=At(b,2,2,35);auto*q=At(b,2,2,36);if(!p||!q)return false;const auto*d=GetNativePlantData(p);const auto*t=GetNativePlantData(q);if(!Require(a,d&&t&&d->sourceAttribute41.ready&&d->sourceAttributeCount41==0&&!d->sourceFurnace41.awardActive,"Furnace41 actual base initial attribute differs"))return false;f.base={p->mNetId,d->instanceToken};f.ingredient={q->mNetId,t->instanceToken};return true;}
+bool Raw(LawnApp*a){auto*p=PlantByRef(a->mBoard,f.raw);const auto*d=GetNativePlantData(p);if(!Require(a,p&&d&&d->kind==1224&&d->sourceAttributeCount41>0&&d->sourceAttributeCount41<=60&&!d->sourceFurnace41.awardActive&&d->sourceFurnace41.consumedIngredient==-1,"Furnace41 raw advanced defaults/lifetime differs"))return false;if(d->sourceAttributeCount41==59&&!f.rawLogged){NetTrace("SMOKE_FURNACE41_RAW role=%s id=%u token=%u fuel=59 initial=60 consumed=-1 awardActive=0 naturalAttribute=1 fullRevert=NotExecuted",Role(a),f.raw.id,f.raw.token);f.rawLogged=true;}return true;}
+void Coins(LawnApp*a){auto*b=a->mBoard;
+ Coin*c=nullptr;while(b->IterateCoins(c))if(!c->mDead&&c->mNetId&&GetNativeCoinValue(c,-1)==5&&!IsNativeMoneyCoin(c))if(f.coins.insert(c->mNetId).second)NetTrace("SMOKE_FURNACE41_SUN role=%s child=%u token=%u coin=%u value=5 sourceItem=13 isolatedProducer=1 canonicalCoin=1 localTick=%d",Role(a),f.child.id,f.child.token,c->mNetId,b->mMainCounter);
+ }
+bool Observe(LawnApp*a){auto*b=a->mBoard;if(!Raw(a))return false;
+ if(!f.child.id){auto*p=At(b,2,2,1223);if(p){const auto*d=GetNativePlantData(p);if(!Require(a,d&&d->owner==LawnNet::NET_SHARED_OWNER&&!d->packetId&&d->firstParent==kFusionNoPlant&&d->secondParent==kFusionNoPlant&&d->sourceAttributeCount41==42&&d->sourceFurnace41.awardActive&&d->sourceFurnace41.consumedIngredient==36&&!PlantByRef(b,f.base)&&!PlantByRef(b,f.ingredient),"Furnace41 actual autonomous replacement/provenance/fuel differs"))return false;f.child={p->mNetId,d->instanceToken};f.birthTick=b->mMainCounter;if(a->NetIsHost()&&!Require(a,f.birthTick-f.setupTick>=298&&f.birthTick-f.setupTick<=303,"Furnace41 automatic mixing not actual3source seconds"))return false;NetTrace("SMOKE_FURNACE41_MIX role=%s base=%u baseToken=%u ingredient=%u ingredientToken=%u child=%u token=%u owner=255 parents=none fuel=42 consumed=36 awardActive=1 nativeElapsed=%d birthNativeTick=%d actualAutoAttribute=1 freeWorld=1 paidAcquisition=0",Role(a),f.base.id,f.base.token,f.ingredient.id,f.ingredient.token,f.child.id,f.child.token,f.birthTick-f.setupTick,f.birthTick);if(!Draw(a,p))return false;}}
+ if(f.child.id&&!Require(a,Current(b)&&GetNativePlantData(Current(b))->sourceFurnace41.awardActive,"Furnace41 owned active award generation vanished"))return false;
+ Coins(a);
+ return true;}
+bool Hold(LawnApp*a){auto*b=a->mBoard;auto*p=Current(b);const auto*c=GetNativeContext(b);if(!p||!c)return false;if(c->gloveCooldownTicks&&!c->gloveHolds[1].plantId)return false;
+ if(Slot(a)==1&&!f.toolClicked){auto r=b->GetShovelButtonRect();b->GetZenButtonRect(OBJECT_TYPE_GLOVE,r);f.toolClicked=BoardClick(a,float(r.mX+r.mWidth/2),float(r.mY+r.mHeight/2));return false;}
+ if(Slot(a)==1&&!f.pickClicked){
+  if(b->mCursorObject->mCursorType!=CURSOR_TYPE_GLOVE)return false;
+  const int points[][2]={{p->mX+p->mWidth/2,p->mY},{p->mX+p->mWidth/2,p->mY+p->mHeight/2},{b->GetCellCenterX(p->mPlantCol,p->mRow),b->GridToPixelY(p->mPlantCol,p->mRow)+50}};
+  for(const auto& point:points)if(b->ToolHitTest(point[0],point[1])==p){
+   NetTrace("SMOKE_FURNACE41_PICK role=client child=%u token=%u x=%d y=%d exactHit=1 SDL=1",f.child.id,f.child.token,point[0],point[1]);
+   f.pickClicked=BoardClick(a,float(point[0]),float(point[1]));return false;
+  }
+  Require(a,false,"Furnace41 read-only tool hit-test did not resolve the exact live generation");return false;
+ }
+ return c->gloveHolds[1].plantId==f.child.id&&c->gloveHolds[1].instanceToken==f.child.token&&GetNativeGloveHeldPlant(b,1)==p&&(Slot(a)!=1||b->mCursorObject->mCursorType==CURSOR_TYPE_PLANT_FROM_GLOVE);}
+bool Gone(Board*b){for(auto ref:f.models)if(PlantByRef(b,ref))return false;if(PlantByRef(b,f.base)||PlantByRef(b,f.ingredient)||Current(b))return false;const auto*c=GetNativeContext(b);if(c->gloveHolds[1].plantId||c->gloveHolds[1].instanceToken)return false;Coin*q=nullptr;while(b->IterateCoins(q))if(!q->mDead&&f.coins.contains(q->mNetId))return false;return true;}
+bool Update(LawnApp*a){if(a->mCoopSmokeResultWritten)return true;if(!f.started)f.started=GetTickCount();if(GetTickCount()-f.started>180000){NetTrace("SMOKE_FURNACE41_MISSING role=%s stage=%d child=%u token=%u coins=%u raw59=%d",Role(a),f.stage,f.child.id,f.child.token,unsigned(f.coins.size()),int(f.rawLogged));a->CoopSmokeFail("Furnace41 bounded actual matrix/mix/award/glove deadline");return true;}if(!a->mNetManager||!a->mNetManager->IsActive())return true;a->mCoopSmokePeerReady=true;
+ if(f.stage==0){if(a->mNetManager->GetPlayerCount()!=2)return true;if(a->NetIsClient()){Send(a,"S273_FURNACE41_BEGIN");f.stage=1;}else if(Has(a,1,"S273_FURNACE41_BEGIN")){if(!Require(a,a->StartFusionSourceAdventure(1,false),"Furnace41 authored Adventure boot failed"))return true;f.stage=1;}return true;}
+ auto*b=a->mBoard;const auto*c=GetNativeContext(b);if(!b||!c||!World(a))return true;if(!Require(a,!c->validation&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->sourceCampaign41Key.level==1,"Furnace41 actual ordinary authored world missing"))return true;
+ if(f.stage==1){if(Choose(a))f.stage=2;}
+ else if(f.stage==2){if(c->selection.State().phase!=FusionBankPhase::Choosing){f.stage=3;return true;}if(Three1055::Ready(a))f.stage=3;}
+ else if(f.stage==3){if(c->selection.State().phase!=FusionBankPhase::Playing||a->mSeedChooserScreen||a->mGameScene!=SCENE_PLAYING)return true;if(f.playing<0){f.playing=a->mAppCounter;return true;}if(a->mAppCounter==f.playing)return true;if(!Matrix(a))return true;if(a->NetIsHost()&&!f.pauseSent)f.pauseSent=Escape(a);if(b->mPaused)Next(4);}
+ else if(f.stage==4){if(!b->mPaused)return true;if(!f.matrixLogged){for(auto ref:f.models)if(!Draw(a,PlantByRef(b,ref)))return true;f.matrixLogged=true;}if(Paused(a,"furnace41_matrix"))Next(5);}
+ else if(f.stage==5){if(a->NetIsHost()&&!f.cleaned){for(auto ref:f.models)if(ref.id!=f.raw.id)if(auto*p=PlantByRef(b,ref))p->Die(255);f.cleaned=true;}for(auto ref:f.models)if(ref.id!=f.raw.id&&PlantByRef(b,ref))return true;if(!Barrier(a,"FURNACE41_MATRIX_RETIRED"))return true;if(a->NetIsHost()&&!f.resumeSent){f.resumeSent=Escape(a);return true;}if(!b->mPaused&&!a->GetDialogCount()){f.cleaned=false;Next(6);}}
+ else if(f.stage==6){if(!Setup(a))return true;if(a->NetIsHost()&&!f.pauseSent)f.pauseSent=Escape(a);if(b->mPaused)Next(7);}
+ else if(f.stage==7){if(Paused(a,"furnace41_setup")){NetTrace("SMOKE_FURNACE41_SETUP role=%s base=%u baseToken=%u ingredient=%u ingredientToken=%u raw=%u rawToken=%u sameCell=2,2 factoryWorld=1 ownerWrites=0 HPWrites=0 clockWrites=0 RNGWrites=0",Role(a),f.base.id,f.base.token,f.ingredient.id,f.ingredient.token,f.raw.id,f.raw.token);Next(8);}}
+ else if(f.stage==8){if(a->NetIsHost()&&!f.resumeSent){f.resumeSent=Escape(a);return true;}if(b->mPaused||a->GetDialogCount())return true;if(!Observe(a))return true;if(f.child.id&&f.coins.size()>=2&&f.rawLogged&&Capture(a,"furnace41_mixed")&&Barrier(a,"FURNACE41_MIXED"))Next(9);}
+ else if(f.stage==9){if(!Observe(a)||!Hold(a))return true;const auto*d=GetNativePlantData(Current(b));f.holdFuel=d->sourceAttributeCount41;f.holdCoins=int(f.coins.size());NetTrace("SMOKE_FURNACE41_HELD role=%s child=%u token=%u fuel=%d coinCount=%u sameGeneration=1 SDL=1",Role(a),f.child.id,f.child.token,f.holdFuel,unsigned(f.coins.size()));Next(10);}
+ else if(f.stage==10){if(!Observe(a)||!Hold(a))return true;const auto*d=GetNativePlantData(Current(b));if(d->sourceAttributeCount41>=f.holdFuel||int(f.coins.size())<f.holdCoins+2)return true;if(!Capture(a,"furnace41_held")||!Barrier(a,"FURNACE41_HELD_CONTINUES"))return true;NetTrace("SMOKE_FURNACE41_HELD_ADVANCE role=%s child=%u token=%u fuelBefore=%d fuelAfter=%d newCoins=%d actualClockContinues=1",Role(a),f.child.id,f.child.token,f.holdFuel,d->sourceAttributeCount41,int(f.coins.size())-f.holdCoins);Next(11);}
+ else if(f.stage==11){if(!Observe(a))return true;auto*p=Current(b);if(Slot(a)==1&&!f.dropClicked){f.dropClicked=BoardClick(a,float(b->GetCellCenterX(4,2)),float(b->GridToPixelY(4,2)+50));return true;}if(!p||p->mPlantCol!=4||p->mRow!=2||c->gloveHolds[1].plantId)return true;const auto*d=GetNativePlantData(p);if(!Require(a,d&&d->instanceToken==f.child.token&&d->owner==LawnNet::NET_SHARED_OWNER&&!d->packetId&&d->firstParent==kFusionNoPlant&&d->secondParent==kFusionNoPlant&&d->sourceFurnace41.awardActive&&d->sourceFurnace41.consumedIngredient==36,"Furnace41 real glove drop reset generation/provenance/award"))return true;if(!Capture(a,"furnace41_moved")||!Barrier(a,"FURNACE41_MOVED"))return true;NetTrace("SMOKE_FURNACE41_MOVE role=%s child=%u token=%u col=4 row=2 sameGeneration=1 owner=255 parents=none awardActive=1 SDL=1",Role(a),f.child.id,f.child.token);f.toolClicked=f.pickClicked=false;Next(12);}
+ else if(f.stage==12){if(!Observe(a)||!Hold(a)||!Barrier(a,"FURNACE41_SECOND_HOLD"))return true;Next(13);}
+ else if(f.stage==13){Coins(a);if(a->NetIsHost()&&!f.killed){auto*p=Current(b);if(!Require(a,p&&GetNativeGloveHeldPlant(b,1)==p,"Furnace41 death probe lost real held generation"))return true;p->Die(255);f.killed=true;}if(Current(b)||c->gloveHolds[1].plantId||c->gloveHolds[1].instanceToken||GetNativeGloveHeldPlant(b,1))return true;if(!Capture(a,"furnace41_held_retired")||!Barrier(a,"FURNACE41_HELD_RETIRED"))return true;NetTrace("SMOKE_FURNACE41_HELD_RETIRED role=%s child=%u token=%u explicitFixtureDie255=1 staleHold=0 staleGeneration=0",Role(a),f.child.id,f.child.token);Next(14);}
+ else if(f.stage==14){Coins(a);if(a->NetIsHost()&&!f.cleaned){if(auto*p=PlantByRef(b,f.raw))p->Die(255);Coin*q=nullptr;while(b->IterateCoins(q))if(!q->mDead&&f.coins.contains(q->mNetId))q->Die();f.cleaned=true;}if(!Gone(b)||!Barrier(a,"FURNACE41_CLEANED"))return true;f.sample=Samples(a);Next(15);}
+ else if(f.stage==15){if(Samples(a)-f.sample<8)return true;if(!Require(a,Gone(b),"Furnace41 retired generation/hold/coin reappeared after snapshots"))return true;if(!Capture(a,"furnace41_complete")||!Barrier(a,"FURNACE41_COMPLETE"))return true;NetTrace("SMOKE_FURNACE41_COMPLETE role=%s child=%u token=%u models=10 actualMix=35+36 auto1223=1 fuel42=1 immediateSun13=1 timedSun13=1 realGloveHoldDrop=1 heldClockContinues=1 heldDestruction=fixtureDie255 raw60to59=1 fullFuelRevert=NotExecuted staleFNS=0 postCleanupSnapshots=8 paidAcquisition=0 HPWrites=0 clockWrites=0 RNGWrites=0",Role(a),f.child.id,f.child.token);a->CoopSmokeWriteResult(true,nullptr);}
+ return true;
+}
+}
+
 }
 namespace LawnNet
 {
@@ -671,6 +812,8 @@ bool NetSmokeUpdateFusionAdventure273(LawnApp* a)
     const char* enabled=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273"),*native=std::getenv("PVZ_COOP_SMOKE_FUSION_NATIVE");
     if(!a||!enabled||std::strcmp(enabled,"1")||!native||std::strcmp(native,"1")||!a->CoopSmokeActive()||
         a->mCoopSmokeManifest.mScenario!=NETSMOKE_SCENARIO_FUSION_VALIDATION)return false;
+    if(Furnace41::Enabled())return Furnace41::Update(a);
+    if(Mutable1425::Enabled())return Mutable1425::Update(a);
     if(Spruce36::Enabled())return Spruce36::Update(a);
     if(Three1055::Enabled())return Three1055::Update(a);
     if(Eat41::Enabled())return Eat41::Update(a);

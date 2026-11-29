@@ -6,6 +6,7 @@
 #include "FusionDrown343Rules.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeWire.h"
+#include "FusionPlantAttack41Wire.h"
 #include "FusionPlantDisable363Rules.h"
 #include "FusionMorePlants269Rules.h"
 #include "FusionRollingActors269Rules.h"
@@ -157,6 +158,14 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     for(auto& timer:damage.timers)io.F32(timer);
     io.U8(damage.jigsawMask);io.Bool(damage.hasEffect101);io.F32(damage.effect101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41);
+    if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
+    auto& attribute=v.sourceAttribute41;
+    io.Bool(attribute.ready);io.F32(attribute.remaining);io.F32(attribute.maximum);io.F32(attribute.last);
+    io.Bool(attribute.completionPending);io.U32(attribute.revision);io.I32(v.sourceAttributeCount41);
+    auto& furnace=v.sourceFurnace41;
+    io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);
+    if(!NativePlantSourceAttribute41Valid(v))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeProjectileData& v)
 {
@@ -620,7 +629,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const bool validOwner = v.owner < kFusionBankPlayers || (v.owner == LawnNet::NET_SHARED_OWNER && v.packetId == 0);
         if (!v.instanceToken || !instanceTokens.insert(v.instanceToken).second ||
             !SupportedPlant(v.kind) || !validOwner || !NativePlantAbilityCooldown41Valid(v) ||
-            !NativePlantSourceTags41Valid(v)||!NativePlantSourceDamage41Valid(v)||v.randomOrigin > 10 ||
+            !NativePlantSourceTags41Valid(v)||!NativePlantSourceDamage41Valid(v)||
+            !NativeSnapshotPlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v)||v.randomOrigin > 10 ||
             (bankPolicy==FusionBankPolicy::SourceConveyor&&v.randomOrigin) || (!v.packetId && v.randomOrigin) ||
             (v.productionTicks < 0 && !(v.kind==924 && v.productionTicks==-100)) || v.productionTicks > 1000000 || v.pendingProductionTicks < 0 || v.pendingProductionTicks > 1000000 ||
             !std::isfinite(v.idleSeconds) || v.idleSeconds < 0 || v.idleSeconds > 10000000 ||

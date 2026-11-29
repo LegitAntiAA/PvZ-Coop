@@ -602,7 +602,7 @@ void PlayNativeGarlic177HitSound(Projectile* projectile,Zombie* target)
 bool NativeSourceEffects269::EnsureEmbedded(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
-    if(NativeActorParticleModelHash41(kind))return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/"source41Actors"/"manifest.json").string(),error);
+    if(const auto* profile=NativeActorParticleModelProfile41(kind))return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/profile->manifestFolder/"manifest.json").string(),error);
     const bool source41=FusionUsesSource41Plant(kind)&&(kind==902||kind==1052||kind==1053);
     return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/(source41?"source41":"embedded269")/"manifest.json").string(),error);
 }

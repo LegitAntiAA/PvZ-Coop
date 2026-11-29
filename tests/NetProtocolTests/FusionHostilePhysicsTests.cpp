@@ -114,6 +114,8 @@ FusionHostilePhysicsTestResult RunFusionHostilePhysicsTests()
     for(uint16_t kind:{uint16_t(12),uint16_t(17),uint16_t(921),uint16_t(1095),uint16_t(241),uint16_t(65535)})
         CHECK(PlanFusionSuperCherryPlantHit(kind,false,false).effect==FusionSuperCherryPlantEffect::Ignore);
     CHECK(PlanFusionSuperCherryPlantHit(0,true,false).effect==FusionSuperCherryPlantEffect::Ignore);
+    for(uint16_t kind:{uint16_t(35),uint16_t(1223),uint16_t(1224),uint16_t(1225),uint16_t(1226),uint16_t(1265),uint16_t(1480),uint16_t(1481),uint16_t(1482),uint16_t(1483)})
+        CHECK(PlanFusionSuperCherryPlantHit(kind,false,false).effect==FusionSuperCherryPlantEffect::Ignore);
     plan=PlanFusionSuperCherryPlantHit(911,true,true); // Graph half branch precedes cover immunity.
     CHECK(plan.effect==FusionSuperCherryPlantEffect::Damage&&plan.amount==500);
 #undef CHECK

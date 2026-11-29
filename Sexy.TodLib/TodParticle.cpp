@@ -1,4 +1,5 @@
 #include "../Lawn/Fusion/FusionNativeSourceTrails360.h"
+#include "../Lawn/Fusion/FusionNativeWorldParticle269.h"
 #include "../Lawn/Fusion/FusionNativeEffects269.h"
 #include "TodDebug.h"
 #include "Definition.h"
@@ -378,6 +379,7 @@ TodParticle* TodParticleEmitter::SpawnParticle(int theIndex, int theSpawnCount)
 		aLaunchAngle = DEG_TO_RAD(FloatTrackEvaluate(mEmitterDef->mLaunchAngle, mSystemTimeValue, aLaunchAngleInterp));
 
 	float aPosX, aPosY;
+	float aSourceCircleVelocityX=0,aSourceCircleVelocityY=0;bool aSourceCircle=false;
 	switch (mEmitterDef->mEmitterType)
 	{
 	case EmitterType::EMITTER_CIRCLE:
@@ -389,6 +391,7 @@ TodParticle* TodParticleEmitter::SpawnParticle(int theIndex, int theSpawnCount)
 		// ★ 以竖直向下的方向为 0 角度
 		aPosX = sin(aLaunchAngle) * aRadius;
 		aPosY = cos(aLaunchAngle) * aRadius;
+        aSourceCircle=LawnFusion::ProjectNativeSourceCircleBirth269(mEmitterDef,aLaunchAngle,aEmitterRadiusInterp,aLaunchSpeed,aPosX,aPosY,aSourceCircleVelocityX,aSourceCircleVelocityY);
 		break;
 	}
 	case EmitterType::EMITTER_BOX:
@@ -443,8 +446,11 @@ TodParticle* TodParticleEmitter::SpawnParticle(int theIndex, int theSpawnCount)
 	float aSkewY = FloatTrackEvaluate(mEmitterDef->mEmitterSkewY, mSystemTimeValue, aEmitterSkewYInterp);
 	aParticle->mPosition.x = mSystemCenter.x + aPosX + aPosY * aSkewX;  // 横向（左右）倾斜的幅度受纵坐标影响
 	aParticle->mPosition.y = mSystemCenter.y + aPosY + aPosX * aSkewY;  // 纵向（上下）倾斜的幅度受横坐标影响
+	if(aSourceCircle){aParticle->mVelocity.x=aSourceCircleVelocityX;aParticle->mVelocity.y=aSourceCircleVelocityY;}
+	else {
 	aParticle->mVelocity.x = sin(aLaunchAngle) * aLaunchSpeed;
 	aParticle->mVelocity.y = cos(aLaunchAngle) * aLaunchSpeed;
+	}
 	aParticle->mPosition.x += FloatTrackEvaluate(mEmitterDef->mEmitterOffsetX, mSystemTimeValue, aEmitterOffsetXInterp);  // 横坐标加上横向偏移值
 	aParticle->mPosition.y += FloatTrackEvaluate(mEmitterDef->mEmitterOffsetY, mSystemTimeValue, aEmitterOffsetYInterp);  // 纵坐标加上纵向偏移值
 	

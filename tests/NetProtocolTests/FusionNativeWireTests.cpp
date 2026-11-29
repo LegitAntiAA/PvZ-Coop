@@ -676,7 +676,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     constexpr size_t headerBytes = kNativeFusionSnapshotHeaderBytes, bankStateBytes = 22, selectedPacketBytes = 21, nativePacketBytes = 17;
     const size_t firstPlant = headerBytes + 6 + bankStateBytes + 2 + source.selection.packets.size()*selectedPacketBytes +
         2 + source.packets.size()*nativePacketBytes + 2;
-    constexpr size_t plantBytes = 121, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21;
+    constexpr size_t plantBytes = 121+92+35, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21; // FNS35, empty lease vector.
     // These live recipes preserve the Puff kind but replace its generation.
     // Refusing the resulting ancestry drops every snapshot until the plant dies.
     for (const uint16_t incoming : {7, 9})

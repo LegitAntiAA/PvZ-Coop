@@ -161,8 +161,11 @@ bool TerrainAllows(Board* board,int column,int row,uint16_t kind,const PlantsOnL
     // parent is excluded; the incoming land card is not the final terrain type.
     Plant* other=nullptr;
     while(board->mPlants.IterateNext(other))
-        if(other!=replaced&&!other->mDead&&other->mIsOnBoard&&other->mPlantCol==column&&other->mRow==row&&
-            !Plant::IsFlying(other->mSeedType))return false;
+        if(other!=replaced&&!other->mDead&&other->mIsOnBoard&&other->mPlantCol==column&&other->mRow==row)
+        {
+            const auto* data=GetNativePlantData(other);
+            if(!(data&&IsFusionSource41FlyingKind(data->kind))&&!Plant::IsFlying(other->mSeedType))return false;
+        }
     return true;
 }
 bool CurrentMovingActor(Board* board, const Plant* moving)
@@ -173,13 +176,14 @@ bool CurrentMovingActor(Board* board, const Plant* moving)
         !board->IsValidGridCell(moving->mPlantCol,moving->mRow) ||
         (board->GetGridSquareTypeAt(moving->mPlantCol,moving->mRow) != GRIDSQUARE_GRASS &&
             board->GetGridSquareTypeAt(moving->mPlantCol,moving->mRow) != GRIDSQUARE_POOL) ||
-        board->GetLadderAt(moving->mPlantCol,moving->mRow) ||
-        board->GetGraveStoneAt(moving->mPlantCol,moving->mRow) || board->GetCraterAt(moving->mPlantCol,moving->mRow) ||
-        board->GetScaryPotAt(moving->mPlantCol,moving->mRow) || board->IsIceAt(moving->mPlantCol,moving->mRow) ||
+        (!IsFusionSource41FlyingKind(data->kind)&&
+            (board->GetLadderAt(moving->mPlantCol,moving->mRow) ||
+             board->GetGraveStoneAt(moving->mPlantCol,moving->mRow) || board->GetCraterAt(moving->mPlantCol,moving->mRow) ||
+             board->GetScaryPotAt(moving->mPlantCol,moving->mRow))) || board->IsIceAt(moving->mPlantCol,moving->mRow) ||
         NativeBatchPlantUntargetable(moving) || !CurrentLayerActor(board,moving,layer)) return false;
     PlantsOnLawn source;
     board->GetPlantsOnLawn(moving->mPlantCol,moving->mRow,&source);
-    return !source.mFlyingPlant &&
+    return NativeSourceFlyCellInteraction41Allowed(source.mFlyingPlant) &&
         (IsFusionSourcePresentOverlayKind(data->kind)||LayerActor(source,layer)==moving);
 }
 bool PresentAllowsCell(Board* board,int column,int row,const Plant* moving)
@@ -215,9 +219,10 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         !board->IsValidGridCell(column,row) ||
         (board->mPlantRow[row]!=PLANTROW_NORMAL&&board->mPlantRow[row]!=PLANTROW_POOL) ||
         (board->GetGridSquareTypeAt(column,row) != GRIDSQUARE_GRASS && board->GetGridSquareTypeAt(column,row) != GRIDSQUARE_POOL) ||
-        board->GetGraveStoneAt(column,row) || board->GetCraterAt(column,row) ||
-        board->GetScaryPotAt(column,row) || board->IsIceAt(column,row) || !LayerForKind(incoming,incomingLayer) ||
-        (moving && (board->GetLadderAt(column,row) || !CurrentMovingActor(board,moving) || GetNativePlantData(moving)->kind != incoming ||
+        (!IsFusionSource41FlyingKind(incoming)&&
+            (board->GetGraveStoneAt(column,row) || board->GetCraterAt(column,row) || board->GetScaryPotAt(column,row))) ||
+        board->IsIceAt(column,row) || !LayerForKind(incoming,incomingLayer) ||
+        (moving && ((!IsFusionSource41FlyingKind(incoming)&&board->GetLadderAt(column,row)) || !CurrentMovingActor(board,moving) || GetNativePlantData(moving)->kind != incoming ||
             (moving->mPlantCol == column && moving->mRow == row)))) return false;
     if(incoming==900&&!CanPlaceNativeEmperor269(board,row))return false;
     if(incoming==244||incoming==245)
@@ -257,6 +262,12 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
     if(incomingLayer==PlacementLayer::Flying&&cell.mFlyingPlant&&cell.mFlyingPlant!=moving)return false;
     constexpr PlacementLayer layers[] = {PlacementLayer::Body,PlacementLayer::Under,PlacementLayer::Pumpkin,PlacementLayer::Flying};
     for (auto layer : layers) if (!CurrentLayerActor(board,LayerActor(cell,layer),layer)) return false;
+    if(FusionSourceFlyDirect41Allowed(IsFusionSource41FlyingKind(incoming),moving!=nullptr,
+        worldSpawn,IsNativeBasePlantKind(incoming),cell.mFlyingPlant!=nullptr))
+    {
+        if(!TerrainAllows(board,column,row,incoming,cell,moving))return false;
+        plan={nullptr,incoming,kFusionNoPlant};return true;
+    }
     if(!moving&&incoming==19&&cell.mPumpkinPlant)
         if(const auto* recipient=GetNativePlantData(cell.mPumpkinPlant);
            recipient&&recipient->kind==1334&&FusionUsesSource41Plant(recipient->kind))
@@ -354,7 +365,11 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
     if ((!moving && !worldSpawn && !IsNativeBasePlantKind(incoming)) || LayerActor(cell,incomingLayer)) return false;
     if(!TerrainAllows(board,column,row,incoming,cell,moving))return false;
     const SeedType seed = GetNativeSeedForPlant(incoming);
-    const auto reason = incomingLayer==PlacementLayer::Flying||cell.mFlyingPlant||board->GetGridSquareTypeAt(column,row)==GRIDSQUARE_POOL?PLANTING_OK:board->CanPlantAt(column,row,seed);
+    const auto* flyingData=GetNativePlantData(cell.mFlyingPlant);
+    const bool legacyFlying=cell.mFlyingPlant&&(!flyingData||!IsFusionSource41FlyingKind(flyingData->kind));
+    // A new source Fly actor is independent of a normal incoming body's Roof
+    // requirement; its presence must not waive the body's real FlowerPot.
+    const auto reason = incomingLayer==PlacementLayer::Flying||legacyFlying||board->GetGridSquareTypeAt(column,row)==GRIDSQUARE_POOL?PLANTING_OK:board->CanPlantAt(column,row,seed);
     if (reason != PLANTING_OK && !(moving && reason == PLANTING_NEEDS_UPGRADE && Plant::IsUpgrade(seed))) return false;
     plan = {nullptr,incoming,kFusionNoPlant}; return true;
 }
@@ -508,6 +523,14 @@ template <typename T, typename Value> void Prune(DataArray<T>& array, std::unord
         else ++item;
     }
 }
+}
+
+bool NativeSourceFlyCellInteraction41Allowed(const Plant* flying)
+{
+    if(!flying)return true;
+    const auto* data=GetNativePlantData(flying);
+    return data&&IsNativeFusionBoard(flying->mBoard)&&IsFusionSource41FlyingKind(data->kind)&&
+        CurrentLayerActor(flying->mBoard,flying,PlacementLayer::Flying);
 }
 
 bool ResolveNativeFusionPlacementTarget(Board* board, int column, int row, uint16_t incoming, Plant*& target, bool worldSpawn)

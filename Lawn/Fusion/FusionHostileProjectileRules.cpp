@@ -1,6 +1,7 @@
 #include "FusionHostileProjectileRules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionCatalog.h"
+#include "FusionNativePlacement.h"
 #include "FusionShooterBatchRules.h"
 #include "SpecialZombie269Rules.h"
 #include <cmath>
@@ -58,7 +59,7 @@ FusionSuperCherryPlantPlan PlanFusionSuperCherryPlantHit(uint16_t kind,bool cove
 {
     // BombCherry.PlantTakeDamage43FDB0; actual normalD2, EveBalanced absent.
     if(!FusionFindPlant(kind))return {};
-    if(kind==12||kind==921||kind==1095||kind==241||kind==912||kind==1082||
+    if(kind==12||kind==921||kind==1095||IsFusionSourceFlyingKind(kind)||
         kind==17||kind==906||kind==1060||(kind>=1061&&kind<=1064)||kind==1074||
         kind==1075||kind==1155||kind==1180||kind==1196)return {};
     if(kind==903||kind==922||kind==1003||kind==1164||kind==1169)

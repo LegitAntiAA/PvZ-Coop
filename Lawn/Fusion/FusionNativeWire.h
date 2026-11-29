@@ -15,9 +15,18 @@ namespace LawnNet { class NetBuffer; }
 
 namespace LawnFusion
 {
-constexpr uint16_t kNativeFusionSnapshotVersion=34;
+constexpr uint16_t kNativeFusionSnapshotVersion=35;
 constexpr size_t kNativeFusionSnapshotHeaderBytes=24;
 constexpr size_t kNativeFusionSnapshotMaximumDecodedBytes=2*1024*1024;
+
+inline bool NativeSnapshotPlantSourceAttack41Valid(const NativePlantData& data)
+{
+    // The real initializer may temporarily own an unready timeline. A wire
+    // record must already support client adoption before the raw body changes.
+    return NativePlantSourceAttack41Valid(data)&&
+        (data.sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||
+            (data.sourceAttack41.timeline.ready&&data.sourceDamage41.ready&&data.sourceTagsReady41));
+}
 
 // Capture the real host native clock only after its full-generation identity
 // is established. Other families retain their own native clocks and zero mirror.

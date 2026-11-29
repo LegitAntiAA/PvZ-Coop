@@ -56,12 +56,12 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
     counter = 77;
     CHECK(!TryGetFusionCherryInitialTicks(0.19f,counter) && counter == 77);
     CHECK(!TryGetFusionCherryCycleTicks(1.06f,counter) && counter == 77);
-    for (uint16_t oldKind : {1,2,4})
+    for (uint16_t oldKind : {2,4})
     {
         CHECK(FusionNativeAnimationSpeedValid(oldKind,1.0f));
         CHECK(!FusionNativeAnimationSpeedValid(oldKind,1.01f));
     }
-    for (uint16_t source41Kind : {0,3,1000})
+    for (uint16_t source41Kind : {0,1,3,35,1000,1425})
     {
         CHECK(FusionNativeAnimationSpeedValid(source41Kind,.9f));
         CHECK(FusionNativeAnimationSpeedValid(source41Kind,1.01f));

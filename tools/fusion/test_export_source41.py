@@ -9,6 +9,18 @@ TOOL=Path(__file__).resolve().with_name('export_source41.py')
 spec=importlib.util.spec_from_file_location('source41',TOOL);e=importlib.util.module_from_spec(spec);spec.loader.exec_module(e)
 
 class Source41Tests(unittest.TestCase):
+    def test_dense_plant_cohort_rejects_duplicates_and_unknown_members(self):
+        cases=(('FIRST_FAMILY_PLANTS',e.FIRST_FAMILY_PLANTS+(e.FIRST_FAMILY_PLANTS[0],),'Duplicate first-family plant'),
+               ('FIRST_FAMILY_APPENDED_PLANTS',e.FIRST_FAMILY_APPENDED_PLANTS+(e.FIRST_FAMILY_APPENDED_PLANTS[0],),'Duplicate appended plant'),
+               ('FIRST_FAMILY_APPENDED_PLANTS',e.FIRST_FAMILY_APPENDED_PLANTS+(60000,),'Appended plant lacks source lookup'))
+        for field,value,reason in cases:
+            with self.subTest(field=field,reason=reason):
+                original=getattr(e,field)
+                try:
+                    setattr(e,field,value)
+                    with self.assertRaisesRegex(ValueError,reason):e.first_family({})
+                finally:setattr(e,field,original)
+
     def test_native_cohort_requires_verified_complete_source_rows(self):
         row={'stats':{'hasStats':True,'values':dict(attackIntervalSeconds=1.5,
             productionIntervalSeconds=0.0,damage=20,maxHealth=300,rechargeSeconds=7.5,sunCost=100)},

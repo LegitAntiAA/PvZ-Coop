@@ -1,3 +1,17 @@
+#include "FusionNativeVisual.h"
+#include "FusionNativeProjectileMetadata.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeTravelBuff369.h"
+#include "FusionNativeBase41Bridge.h"
+#include "../Zombie.h"
+#include "../Projectile.h"
+#include "../Net/NetPresentation.h"
+#include "../Net/NetCommon.h"
+#include "FusionNativePlantDamage.h"
+#include <cmath>
+#include <map>
+#include "../Board.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNative.h"
@@ -36,6 +50,275 @@ NativePlantData* HostData(Plant* plant, const FusionShooterTimingProfile& profil
     auto* data = GetNativePlantData(plant);
     return data && data->kind == profile.kind ? data : nullptr;
 }
+}
+
+namespace
+{
+bool Attack41Current(const Plant* p,bool writing)
+{
+    if(!p||!p->mApp||p->mApp->mBoard!=p->mBoard||!p->mBoard||p->mDead||!p->mIsOnBoard||
+       !NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
+    if(writing&&(p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused))return false;
+    const auto* d=GetNativePlantData(p);
+    if(!d||!FusionUsesSource41Plant(d->kind)||!d->sourceDamage41.ready||!d->sourceTagsReady41||
+       !NativePlantSourceTags41Valid(*d)||!NativePlantSourceDamage41Valid(*d))return false;
+    const auto uid=p->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(p));
+    return uid&&p->mBoard->mPlants.DataArrayTryToGet(uid)==p&&GetNativeContextLifetimeSerial41(p->mBoard)!=0;
+}
+struct Attack41Key
+{
+    LawnApp* app;Board* board;uint64_t serial;uint32_t uid,token;uint16_t kind;
+    explicit Attack41Key(Plant* p):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),
+        uid(board->mPlants.DataArrayGetID(p)),token(GetNativePlantData(p)->instanceToken),kind(GetNativePlantData(p)->kind){}
+    NativePlantData* Resolve()const
+    {
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return nullptr;
+        auto* p=board->mPlants.DataArrayTryToGet(uid);if(!p||!Attack41Current(p,true))return nullptr;
+        auto* d=GetNativePlantData(p);return d&&d->kind==kind&&d->instanceToken==token?d:nullptr;
+    }
+};
+}
+bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,float actualInitialCountdown)
+{
+    if(!Attack41Current(p,true))return false;auto* d=GetNativePlantData(p);
+    if(d->sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound||
+       (policy==SourcePlantAttack41Policy::GatlingDoom930?d->kind!=930:
+        policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
+        policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;
+    const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
+    SourcePlantAttack41State next;
+    const bool mutableTiming=policy!=SourcePlantAttack41Policy::DamageOnly;
+    if(!TryInitializeSourcePlantAttack41(policy,def->damage,mutableTiming?def->attackIntervalSeconds:0,actualInitialCountdown,next))return false;
+    Attack41Key key(p);auto* current=key.Resolve();if(!current)return false;
+    auto candidate=*current;candidate.sourceAttack41=next;if(!NativePlantSourceAttack41Valid(candidate))return false;
+    current->sourceAttack41=std::move(next);return true;
+}
+bool QueryNativeSourceAttack41(const Plant* p,SourceAttack41View& out)
+{
+    if(!Attack41Current(p,false))return false;const auto* d=GetNativePlantData(p);
+    if(!NativePlantSourceAttack41Valid(*d)||d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound)return false;
+    const auto& s=d->sourceAttack41;
+    out={s.damage,s.interval,s.speedAdder,s.attributeSpeed,s.countdown,s.shootSpeedWritten,s.shootSpeed};return true;
+}
+bool PrepareNativeSource930Shot41(Plant* p,SourceAttackEmission41& out)
+{
+    if(!Attack41Current(p,true)||GetNativePlantData(p)->kind!=930)return false;
+    auto* d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto state=d->sourceAttack41;auto count=d->batchShotCount;SourceAttackEmission41 shot;
+    if(!TrySource930Shot41(state,count,shot))return false;
+    auto* current=key.Resolve();if(!current)return false;
+    current->sourceAttack41=std::move(state);current->batchShotCount=count;out=shot;return true;
+}
+bool PrepareNativeSource1425Shot41(Plant* p,SourceAttackEmission41& out)
+{
+    if(!Attack41Current(p,true)||GetNativePlantData(p)->kind!=1425)return false;
+    auto* d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto state=d->sourceAttack41;SourceAttackEmission41 shot;
+    if(!TrySource1425Shot41(state,shot))return false;auto* current=key.Resolve();if(!current)return false;
+    current->sourceAttack41=std::move(state);out=shot;return true;
+}
+bool ApplyNativeSource1425Scared41(Plant* p)
+{
+    if(!Attack41Current(p,true)||GetNativePlantData(p)->kind!=1425)return false;
+    auto* d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto state=d->sourceAttack41;
+    if(!TrySource1425Scared41(state))return false;auto* current=key.Resolve();if(!current)return false;
+    current->sourceAttack41=std::move(state);return true;
+}
+bool AddNativeSourceJalaCornLease41(Plant* p,float sourceSeconds)
+{
+    if(!Attack41Current(p,true))return false;
+    auto* d=GetNativePlantData(p);uint32_t tags=0;
+    if(!NativePlantSourceAttack41Valid(*d)||!TryGetNativeSourcePlantTags41(p,tags)||(tags&(1u<<18))==0)return false;
+    Attack41Key key(p);auto state=d->sourceAttack41;
+    if(!TryAddSourceJalaCornLease41(state,sourceSeconds))return false;auto* current=key.Resolve();if(!current)return false;
+    current->sourceAttack41=std::move(state);return true;
+}
+bool StepNativeSourceAttack41(Plant* p,float sourceDelta,float resolvedWorkSpeed,bool advanceCountdown)
+{
+    if(!Attack41Current(p,true))return false;
+    auto* d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto state=d->sourceAttack41;
+    if(!TryStepSourcePlantAttack41(state,sourceDelta,resolvedWorkSpeed,advanceCountdown))return false;
+    auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(state);return true;
+}
+
+
+namespace
+{
+bool Timeline41Bindings(Plant* p,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!Attack41Current(p,true)||!ops.bindingsReady||!ops.shootable||!ops.queryTalent43||!ops.queryTravel2004||!ops.onPlantShootEvent5||!ops.emitShoot1)return false;
+    const auto* d=GetNativePlantData(p);
+    if(!NativePlantSourceAttack41Valid(*d)||!std::isfinite(d->animationSpeed)||d->animationSpeed<=0||
+       (d->kind!=930&&d->kind!=1425)||(d->kind==930&&!ops.scared930))return false;
+    Attack41Key key(p);
+    // A callback labelled preflight is still re-resolved before any access.
+    return ops.bindingsReady(p)&&key.Resolve()!=nullptr;
+}
+}
+
+bool ParentAnimShoot41(Plant* p,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!Attack41Current(p,true))return false;Attack41Key key(p);auto* d=key.Resolve();if(!d)return false;
+    auto next=d->sourceAttack41.parent;bool talent=false,travel=false;
+    // Exact930/1425 lineage is non-Thrower. Query source globals only where the
+    // actual body does, preserving CheckTalent's short circuit before Travel.
+    if(SourceShooterParent41NeedsTalentQuery(next,false))
+    {
+        if(!ops.queryTalent43(p,talent))return false;d=key.Resolve();if(!d)return true;
+        if(!talent){if(!ops.queryTravel2004(p,travel))return false;d=key.Resolve();if(!d)return true;}
+    }
+    SourceShooterParent41Plan plan;
+    if(!TrySourceShooterParent41(next,false,talent,travel,true,plan))return false;
+    d=key.Resolve();if(!d)return true;d->sourceAttack41.parent=next;
+    if(plan.event5)ops.onPlantShootEvent5(p);
+    (void)key.Resolve();return true;
+}
+bool EmitMutableShoot1_41(Plant* p,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!Attack41Current(p,true))return false;Attack41Key key(p);auto* d=key.Resolve();if(!d)return false;
+    SourceAttackEmission41 emission;
+    if(!(d->kind==930?PrepareNativeSource930Shot41(p,emission):PrepareNativeSource1425Shot41(p,emission)))return false;
+    d=key.Resolve();if(!d)return true;ops.emitShoot1(p,emission);(void)key.Resolve();return true;
+}
+
+bool InitializeNativeSourceAttackTimeline41(Plant* p,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!Timeline41Bindings(p,ops))return false;Attack41Key key(p);
+    auto next=GetNativePlantData(p)->sourceAttack41;
+    if(!TryInitializeSourceAttackTimeline41(next))return false;
+    auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+}
+namespace
+{
+struct ClientAttackEntry41
+{
+    uint32_t token=0;uint16_t kind=0,netId=0;
+    SourcePlantAttack41State state;bool waiting=false;
+};
+struct ClientAttackPresentation41
+{
+    Board* board=nullptr;LawnApp* app=nullptr;uint64_t lifetime=0;uint32_t epoch=0;
+    std::map<uint32_t,ClientAttackEntry41> plants;
+};
+ClientAttackPresentation41* ClientPresentation41(const Board* b)
+{
+    static ClientAttackPresentation41 cache;
+    if(!b||!b->mApp||b->mApp->mBoard!=b||!b->mApp->NetIsClient())return nullptr;
+    const auto* c=GetNativeContext(b);if(!c||!c->lifetimeSerial)return nullptr;
+    if(cache.board!=b||cache.app!=b->mApp||cache.lifetime!=c->lifetimeSerial||cache.epoch!=c->epoch)
+    {cache={};cache.board=const_cast<Board*>(b);cache.app=b->mApp;cache.lifetime=c->lifetimeSerial;cache.epoch=c->epoch;}
+    return &cache;
+}
+bool CurrentClientEntry41(const Plant* p,const ClientAttackEntry41& e)
+{
+    if(!p)return false;const auto* d=GetNativePlantData(p);
+    return !p->mDead&&p->mIsOnBoard&&p->mNetGhost&&d&&d->kind==e.kind&&d->instanceToken==e.token&&
+        p->mNetId==e.netId&&d->sourceAttack41.timeline.ready&&NativePlantSourceAttack41Valid(*d);
+}
+}
+bool AdoptNativeSourceAttackPresentation41(Plant* p)
+{
+    if(!p||!p->mBoard)return false;auto* cache=ClientPresentation41(p->mBoard);if(!cache)return false;
+    const auto uid=p->mBoard->mPlants.DataArrayGetID(p);const auto* d=GetNativePlantData(p);
+    if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p||!d)return false;
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound)
+    {cache->plants.erase(uid);return true;}
+    if(!Attack41Current(p,false)||!p->mNetGhost||!d->sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(*d))return false;
+    cache->plants[uid]={d->instanceToken,d->kind,p->mNetId,d->sourceAttack41,false};return true;
+}
+void TickNativeSourceAttackPresentation41(Board* board)
+{
+    auto* cache=ClientPresentation41(board);if(!cache)return;
+    for(auto it=cache->plants.begin();it!=cache->plants.end();)
+    {
+        auto* p=board->mPlants.DataArrayTryToGet(it->first);
+        if(!CurrentClientEntry41(p,it->second)||!Attack41Current(p,false))
+        {it=cache->plants.erase(it);continue;}
+        if(!board->mPaused&&!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished&&
+           p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE)
+        {
+            const auto* d=GetNativePlantData(p);
+            if(!TryProjectSourceAttackTimeline41(it->second.state,d->animationSpeed,.01f,it->second.waiting))
+            {it=cache->plants.erase(it);continue;}
+        }
+        ++it;
+    }
+}
+bool QueryNativeSourceAttackTimeline41(const Plant* p,SourceAttackTimelinePose41& out)
+{
+    if(!Attack41Current(p,false))return false;const auto* d=GetNativePlantData(p);
+    if(!NativePlantSourceAttack41Valid(*d))return false;
+    if(auto* cache=ClientPresentation41(p->mBoard))
+    {
+        const auto uid=p->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(p));
+        const auto it=cache->plants.find(uid);
+        if(it!=cache->plants.end()&&CurrentClientEntry41(p,it->second))
+            return TryGetSourceAttackTimelinePose41(it->second.state,d->animationSpeed,out);
+    }
+    return TryGetSourceAttackTimelinePose41(d->sourceAttack41,d->animationSpeed,out);
+}
+bool UpdateNativeSourceAttackClock41(Plant* p,float delta,float workSpeed,bool advance,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!std::isfinite(delta)||delta<0||delta>1||!Timeline41Bindings(p,ops)||!GetNativePlantData(p)->sourceAttack41.timeline.ready)return false;
+    Attack41Key key(p);if(!StepNativeSourceAttack41(p,delta,workSpeed,advance))return false;
+    auto* d=key.Resolve();if(!d)return true;
+    if(delta==0||!advance||d->sourceAttack41.countdown>=0)return true;
+    // Source resets even when Shootable will be false, and does not change phase here.
+    d->sourceAttack41.countdown=d->sourceAttack41.interval*RandRangeFloat(.95f,1.05f);
+    if(!NativePlantSourceAttack41Valid(*d))return false;
+    const bool shoot=ops.shootable(p);d=key.Resolve();if(!d)return true;
+    return TrySetSourceAttackTimelineInputs41(d->sourceAttack41,shoot,d->sourceAttack41.timeline.nearZombie);
+}
+bool SetNativeSourceAttackNear41(Plant* p,bool nearZombie,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!Timeline41Bindings(p,ops)||!GetNativePlantData(p)->sourceAttack41.timeline.ready)return false;
+    Attack41Key key(p);auto* d=key.Resolve();if(!d)return false;
+    if(!TrySetSourceAttackTimelineInputs41(d->sourceAttack41,false,nearZombie))return false;
+    if(!nearZombie)return true;
+    if(d->kind==1425)return ApplyNativeSource1425Scared41(p);
+    ops.scared930(p); // Real source operation; never a fabricated no-op.
+    (void)key.Resolve();return true;
+}
+bool AdvanceNativeSourceAttackTimeline41(Plant* p,float delta,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!std::isfinite(delta)||delta<0||delta>1||!Timeline41Bindings(p,ops)||!GetNativePlantData(p)->sourceAttack41.timeline.ready)return false;
+    if(delta==0)return true;Attack41Key key(p);float remaining=delta;
+    // Ordinary states make <=16 boundaries per <=1s; explicit guard also bounds
+    // malformed/extreme input. It reports failure, never drops/approves time.
+    for(unsigned boundaries=0;remaining>0&&boundaries<256;++boundaries)
+    {
+        auto* d=key.Resolve();if(!d)return true;auto next=d->sourceAttack41;
+        float advanced=0;bool animShoot=false;
+        if(!TryStepSourceAttackTimeline41(next,d->animationSpeed,remaining,advanced,animShoot)||advanced<0||advanced>remaining)return false;
+        d=key.Resolve();if(!d)return true;d->sourceAttack41=std::move(next);
+        remaining=remaining-advanced; // Commit exact event phase before source-node query.
+        if(animShoot)
+        {
+            if(!ParentAnimShoot41(p,ops))return false;d=key.Resolve();if(!d)return true;
+            if(!EmitMutableShoot1_41(p,ops))return false;if(!key.Resolve())return true;
+        }
+        if(advanced==0&&!animShoot)return false;
+    }
+    return remaining==0;
+}
+
+
+bool AdvanceNativeSourceShooterFixed41(Plant* p,float dt,bool active,const SourceAttackTimelineCallbacks41& ops)
+{
+    if(!Timeline41Bindings(p,ops)||!GetNativePlantData(p)->sourceAttack41.timeline.ready)return false;
+    Attack41Key key(p);auto* d=key.Resolve();if(!d)return false;auto next=d->sourceAttack41.parent;bool directShot=false;
+    if(!TryBeginSourceShooterFixed41(next,dt,active,directShot))return false;
+    d=key.Resolve();if(!d)return true;d->sourceAttack41.parent=next;
+    if(directShot)
+    {
+        if(!ParentAnimShoot41(p,ops))return false;d=key.Resolve();if(!d)return true;
+        if(!EmitMutableShoot1_41(p,ops))return false;d=key.Resolve();if(!d)return true;
+    }
+    // Event5/Shoot1 may change dreamTime or retire/replace the actor.
+    next=d->sourceAttack41.parent;if(!TryFinishSourceShooterFixed41(next,dt,active))return false;
+    d=key.Resolve();if(!d)return true;d->sourceAttack41.parent=next;return true;
 }
 
 bool InitializeNativeShooterTiming(Plant* plant, const FusionShooterTimingProfile& profile, bool wake)
@@ -145,6 +428,173 @@ bool DispatchNativeShooterEvents(Plant* plant)
         else for (const auto& emission : emissions)
             if (emission.eventIndex == event) plant->Fire(nullptr, plant->mRow, WEAPON_PRIMARY, &emission);
     }
+    return true;
+}
+namespace {
+bool Source1425Ordinary41(const Plant* p)
+{
+    if(!p||!p->mBoard||!p->mApp||p->mApp->mBoard!=p->mBoard||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
+    const auto* c=GetNativeContext(p->mBoard);
+    return c&&c->lifetimeSerial&&c->adventure.enabled&&!c->adventureTeardown&&c->sourceCampaign41Enabled&&
+        c->sourceCampaign41Key.mode==0&&FindFusionCampaign41(c->sourceCampaign41Key)!=nullptr;
+}
+bool Source1425Event5BoardBindings41(Board* board)
+{
+    // These actual source listeners cannot be replaced by an empty event sink.
+    // The ordinary native facade has no managed plugin/rogue subscriptions.
+    // Until their native Event5 adapters exist, a live recipient refuses this route.
+    Plant* q=nullptr;while(board->IteratePlants(q))
+    {
+        const auto* d=GetNativePlantData(q);if(q->mDead||!d)continue;
+        switch(d->kind){case 908:case 986:case 987:case 1404:case 1405:case 1442:case 1473:case 1493:return false;default:break;}
+        // Existing legacy Kelp/Yellower receiver identities need their own
+        // captured-damage+way closure, never an arbitrary20 fallback.
+        switch(d->kind){case 1056:case 1059:case 1178:case 1150:return false;default:break;}
+    }
+    return true;
+}
+bool Source1425Bindings41(Plant* p)
+{
+    bool dream=false;float x=0,y=0;
+    return IsNativeSource1425Plant41(p)&&Source1425Ordinary41(p)&&Source1425Event5BoardBindings41(p->mBoard)&&
+        TryQueryNativeSourceScaredyDream41(p->mBoard,dream)&&
+        GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&GetNativeSourcePlantNodePoint(p,"Shoot",x,y);
+}
+bool Source1425Shootable41(Plant* p)
+{bool answer=false;return QueryNativeSource1425Shootable41(p,answer)&&answer;}
+bool Source1425Talent43_41(Plant* p,bool& value)
+{
+    if(!Source1425Ordinary41(p))return false;
+    // MainMenu.EnterClassicAdvanture->EnterGame raw LevelType0; source
+    // AdvantureData.CheckTalent returns false before HasSet access unless raw10.
+    value=false;return true;
+}
+bool Source1425Travel2004_41(Plant* p,bool& value)
+{
+    if(!Source1425Ordinary41(p))return false;const auto* t=GetNativeTravelBuff369(p->mBoard);
+    if(!t||t->advanced||t->ultimate)return false;value=false;return true;
+}
+void Source1425Event5_41(Plant* p)
+{
+    // Conditional empty recipient set, rechecked at exact actual event dispatch.
+    // It is not a global no-op for future source or legacy listeners.
+    if(!Source1425Event5BoardBindings41(p->mBoard))LawnNet::NetTrace("Source1425 Event5 bindings changed id=%u",p->mNetId);
+}
+void EmitSource1425Shot41(Plant* p,const SourceAttackEmission41& emission)
+{
+    if(!Attack41Current(p,true)||!Source1425Bindings41(p)||emission.projectile!=0||
+       emission.bulletStatus!=SourceAttackBulletStatus41::Default||!Source1425CapturedDamage41(0,emission.damage,0,1425,false))return;
+    Attack41Key key(p);float x=0,y=0,groundX=0,groundY=0;
+    if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y)||!GetNativeSourcePlantNodePoint(p,"Shadow",groundX,groundY)||!key.Resolve())return;
+    NativeProjectileData data;data.kind=0;data.damage=emission.damage;
+    if(!PrepareNativeProjectileSource41(data,1425,0)||!NativeProjectileMetadataValid(data,PROJECTILE_PEA,MOTION_STRAIGHT))return;
+    auto* board=p->mBoard;auto* shot=board->AddProjectile(int(x-20),int(y-20),p->mRenderOrder+1,p->mRow,PROJECTILE_PEA);
+    if(!shot)return;
+    shot->mPosX=x-20;shot->mPosY=y-20;shot->mPosZ=0;shot->mX=int(shot->mPosX);shot->mY=int(shot->mPosY);shot->mShadowY=groundY;
+    shot->mVelX=3.2f;shot->mVelY=shot->mVelZ=shot->mAccZ=0;shot->mMotionType=MOTION_STRAIGHT;
+    if(!shot->mNetId)shot->mNetId=board->NetAllocId();
+    // Fully initialize the physical body BEFORE strict metadata attachment.
+    if(!shot->mNetId||!AttachNativeProjectile(board,shot,data)){shot->Die();return;}
+    if(!key.Resolve())return;
+    LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);
+}
+SourceAttackTimelineCallbacks41 Source1425Callbacks41()
+{return {Source1425Bindings41,Source1425Shootable41,Source1425Talent43_41,Source1425Travel2004_41,Source1425Event5_41,EmitSource1425Shot41,nullptr};}
+}
+bool TryQueryNativeSourceScaredyDream41(const Board* board,bool& out)
+{
+    if(!board||!board->mApp||board->mApp->mBoard!=board||!NativeSourcePlantDamage41WorldSupported(board))return false;
+    const auto* c=GetNativeContext(board);if(!c||!c->lifetimeSerial||!c->adventure.enabled||c->adventureTeardown||
+        !c->sourceCampaign41Enabled||c->sourceCampaign41Key.mode!=0||c->sourceCampaign41Key.level<1)return false;
+    const auto* level=FindFusionCampaign41(c->sourceCampaign41Key);
+    if(!level||level->registeredLevelData||level->scene>4)return false;
+    // Exact ordinary scenes0..4 path, pinned in primary/world-proof.json and
+    // scenes-increment/grid*.raw.json: fresh Board ctor-zero tag; no scene
+    // handler keys0..4, and SceneSettings/common BoxGrid tail never writes +250;
+    // the full mode0 SetUniqueLevel branch exits before legacy mode1 +250 writer.
+    // Registered/custom/serialized/Star/IZ/Eve/plugin worlds are unbound.
+    out=false;return true;
+}
+bool IsNativeSource1425Plant41(const Plant* p)
+{const auto* d=GetNativePlantData(p);return d&&d->kind==1425&&FusionUsesSource41Plant(1425);}
+bool QueryNativeSource1425Near41(Plant* p,bool& answer)
+{
+    if(!Attack41Current(p,false)||!IsNativeSource1425Plant41(p)||!Source1425Ordinary41(p))return false;
+    float axisX=0,axisY=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",axisX,axisY))return false;
+    // Actual GetPumpkinType1200 bypass, not recipe ancestry or seed alias.
+    if(auto* pumpkin=p->mBoard->GetPumpkinAt(p->mPlantCol,p->mRow))
+        if(const auto* d=GetNativePlantData(pumpkin);d&&d->kind==1200){answer=false;return true;}
+    Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))
+    {
+        const auto* d=GetNativeSourceZombieData(z);if(z->mDead||!d||!Source1425NearTarget41(GetNativeFusionZombieStatus(z),z->mMindControlled)||
+            d->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
+        std::array<MiasmaPoint41,8> projected{};uint8_t count=0;bool active=false;
+        if(!QueryNativeMiasmaRootCollider41(z,projected,count,active))return false;
+        if(!active)continue;std::array<SourceAttackPoint41,8> source{};
+        for(unsigned n=0;n<count;++n)source[n]={(projected[n].x-axisX)/kFusionBasePixelsX,-(projected[n].y-axisY)/GetNativeFusionPixelsY(p->mBoard)};
+        bool touches=false;if(!TrySource1425NearBox41(0,0,source.data(),count,touches))return false;
+        if(touches){answer=true;return true;}
+    }
+    answer=false;return true;
+}
+bool QueryNativeSource1425Shootable41(Plant* p,bool& answer)
+{
+    if(!Attack41Current(p,false)||!IsNativeSource1425Plant41(p)||!Source1425Ordinary41(p))return false;
+    bool dream=false;if(!TryQueryNativeSourceScaredyDream41(p->mBoard,dream))return false;
+    if(dream){answer=true;return true;}
+    float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;
+    const double vision=p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)+1.85*kFusionBasePixelsX;
+    Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))
+    {
+        const auto* d=GetNativeSourceZombieData(z);if(z->mDead||!d)continue;
+        const int status=GetNativeFusionZombieStatus(z);
+        // Source SearchBoss is independent of row, allegiance and beforeDying.
+        if((d->kind==44||d->kind==46)&&status!=21){answer=true;return true;}
+        float zx=0,zy=0;if(z->mRow==p->mRow&&Source1425SearchTarget41(status,z->mMindControlled)&&
+            z->GetShadowCenter(zx,zy)&&zx>x&&zx<vision){answer=true;return true;}
+    }
+    answer=NativeGoldMagnet269CanTrigger(p);return true;
+}
+bool CanCreateNativeSource1425Plant41(Board* board)
+{
+    bool dream=false;
+    return FusionUsesSource41Plant(1425)&&TryQueryNativeSourceScaredyDream41(board,dream)&&Source1425Event5BoardBindings41(board);
+}
+bool InitializeNativeSource1425Plant41(Plant* p)
+{
+    if(!IsNativeSource1425Plant41(p)||!Attack41Current(p,true)||!Source1425Bindings41(p)||
+       !EnsureNativeProjectileVisuals(p->mBoard,0))return false;
+    const auto* def=FusionFindPlant(1425);if(!def||def->damage!=20||def->attackIntervalSeconds!=1.5f)return false;
+    Attack41Key key(p);const float idleSpeed=RandRangeFloat(.9f,1.1f);
+    const float firstCountdown=def->attackIntervalSeconds*RandRangeFloat(.2f,.8f);
+    auto* d=key.Resolve();if(!d)return false;d->animationSpeed=idleSpeed;d->batchShotCount=0;
+    if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::PeaScaredy1425,firstCountdown))return false;
+    if(!InitializeNativeSourceAttackTimeline41(p,Source1425Callbacks41()))return false;
+    // These native carrier counters do not drive this source-owned timeline.
+    p->mState=STATE_READY;p->mShootingCounter=0;p->mLaunchCounter=0;return true;
+}
+bool RestoreNativeSource1425AttackClock41(Plant* p)
+{
+    if(!IsNativeSource1425Plant41(p)||!Attack41Current(p,true))return false;
+    Attack41Key key(p);auto* d=key.Resolve();if(!d)return false;auto next=d->sourceAttack41;
+    if(!TrySourceMutableAttackReenabled41(next))return false;
+    d=key.Resolve();if(!d)return false;d->sourceAttack41=std::move(next);return true;
+}
+bool UpdateNativeSource1425Plant41(Plant* p)
+{
+    if(!IsNativeSource1425Plant41(p))return false;
+    if(!p->mApp||p->mApp->NetIsClient()||p->mNetGhost||p->mDead||p->mBoard->mPaused)return true;
+    const auto ops=Source1425Callbacks41();if(!Timeline41Bindings(p,ops))return true;
+    Attack41Key key(p);const bool active=!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished&&
+        p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;
+    // Same canonical native100Hz step; source FixedTimestep.02 everysecond step.
+    if((p->mBoard->mMainCounter&1)==0)
+    {
+        if(!AdvanceNativeSourceShooterFixed41(p,.02f,active,ops)||!key.Resolve())return true;
+        bool nearZombie=false;if(!QueryNativeSource1425Near41(p,nearZombie)||!SetNativeSourceAttackNear41(p,nearZombie,ops)||!key.Resolve())return true;
+    }
+    if(!UpdateNativeSourceAttackClock41(p,.01f,1.f,active,ops)||!key.Resolve())return true;
+    if(active)AdvanceNativeSourceAttackTimeline41(p,.01f,ops);
     return true;
 }
 }

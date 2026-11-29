@@ -69,6 +69,7 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 bool IsNativeTimedPeaProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&NativeSource1425ProjectileMetadata41(*data,projectile->mProjectileType,projectile->mMotionType))return true;
     if(data&&data->sourceRevision41&&data->kind==127)
         return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(data&&FusionSource41SharedProjectile(data->kind))

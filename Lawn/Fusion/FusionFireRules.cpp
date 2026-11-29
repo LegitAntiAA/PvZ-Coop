@@ -1,3 +1,4 @@
+#include "FusionPlantAttack41Rules.h"
 #include "FusionCatalog.h"
 #include "FusionFireRules.h"
 #include "FusionStraightProjectileRules.h"
@@ -66,13 +67,14 @@ bool FusionFireProjectileMetadataValid(uint16_t kind, int damage, int sun, uint8
 bool Source41TorchPlan(uint16_t torch, uint16_t kind, int damage, int sun,
     uint8_t fire, uint8_t special, bool sameRow, bool hostile, ProjectileMotion motion,
     uint16_t lastId, uint32_t lastToken, uint16_t id, uint32_t token,
-    FusionTorchConversion& output, bool smallProjectile)
+    FusionTorchConversion& output, bool smallProjectile,int source1425Report)
 {
     if (!FusionUsesSource41Plant(torch) || !id || !token || !StampValid(lastId,lastToken) ||
         (lastId==id && lastToken==token) || hostile || smallProjectile || sun<0 ||
         !(FusionFireProjectileMetadataValid(kind,damage,sun,fire,lastId,lastToken,
             fire&&kind!=8?PROJECTILE_FIREBALL:PROJECTILE_PEA) ||
-          (kind==11 && damage==80 && !sun && !fire))) return false;
+          (kind==11 && damage==80 && !sun && !fire) ||
+          (source1425Report!=-2 && !sun && Source1425CapturedDamage41(kind,damage,fire,source1425Report,lastId&&lastToken)))) return false;
     const bool three=motion==MOTION_THREEPEATER && (special==kFusionThreeUpper || special==kFusionThreeLower);
     const bool rage=motion==MOTION_STAR && special==15 && (kind==0 || kind==15 || kind==97);
     const bool speedTier=kind==0 && motion==MOTION_STRAIGHT && special>=16 && special<=18;
@@ -129,18 +131,20 @@ bool Source41TorchPlan(uint16_t torch, uint16_t kind, int damage, int sun,
     plan.sourceDamageAddition=addition;
     plan.damage=damage*plan.sourceDamageMultiplier+addition;
     const auto type=plan.fireState?PROJECTILE_FIREBALL:PROJECTILE_PEA;
-    if (!FusionFireProjectileMetadataValid(plan.kind,plan.damage,plan.sunOnHit,plan.fireState,id,token,type)) return false;
+    const int report=plan.action==FusionTorchConversionAction::ThreeYellow?-1:source1425Report;
+    if (!FusionFireProjectileMetadataValid(plan.kind,plan.damage,plan.sunOnHit,plan.fireState,id,token,type)&&
+        !(source1425Report!=-2&&!plan.sunOnHit&&Source1425CapturedDamage41(plan.kind,plan.damage,plan.fireState,report,true))) return false;
     output=plan; return true;
 }
 
 bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int damage,
     int sun, uint8_t fire, uint8_t special, bool sameRow, bool hostile,
     ProjectileMotion motion, uint16_t lastId, uint32_t lastToken,
-    uint16_t id, uint32_t token, FusionTorchConversion& output,bool smallProjectile,bool source41Torch)
+    uint16_t id, uint32_t token, FusionTorchConversion& output,bool smallProjectile,bool source41Torch,int source1425Report)
 {
     if (source41Torch && !smallProjectile)
         return Source41TorchPlan(torchKind,kind,damage,sun,fire,special,sameRow,hostile,motion,
-            lastId,lastToken,id,token,output,smallProjectile);
+            lastId,lastToken,id,token,output,smallProjectile,source1425Report);
     const bool three = motion == MOTION_THREEPEATER &&
         (special == kFusionThreeUpper || special == kFusionThreeLower);
     const bool speedTier=kind==0&&motion==MOTION_STRAIGHT&&special>=16&&special<=18;

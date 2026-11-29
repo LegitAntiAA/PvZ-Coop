@@ -1,9 +1,11 @@
+#include "FusionNativeShooterTiming.h"
 #include "FusionNativeVisual.h"
 #include "FusionSourceField41.h"
 #include "FusionPerf377.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeCapturedSourcePlant314.h"
 #include "FusionNative.h"
+#include "FusionNativePlacement.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeCherryShooter.h"
@@ -485,6 +487,17 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{1116,"plant-source41-1116","portrait-source41-1116"},
             PlantPackage{28,"plant-source41-28","portrait-source41-28"},
             PlantPackage{36,"plant-source41-36","portrait-source41-36"},
+PlantPackage{1425,"plant-source41-1425","portrait-source41-1425"},
+PlantPackage{35,"plant-source41-35","portrait-source41-35"},
+PlantPackage{1223,"plant-source41-1223","portrait-source41-1223"},
+PlantPackage{1224,"plant-source41-1224","portrait-source41-1224"},
+PlantPackage{1225,"plant-source41-1225","portrait-source41-1225"},
+PlantPackage{1226,"plant-source41-1226","portrait-source41-1226"},
+PlantPackage{1265,"plant-source41-1265","portrait-source41-1265"},
+PlantPackage{1480,"plant-source41-1480","portrait-source41-1480"},
+PlantPackage{1481,"plant-source41-1481","portrait-source41-1481"},
+PlantPackage{1482,"plant-source41-1482","portrait-source41-1482"},
+PlantPackage{1483,"plant-source41-1483","portrait-source41-1483"},
             PlantPackage{1111,"plant-source41-1111","portrait-source41-1111"},
             PlantPackage{1113, "corncabbage", "portrait-corncabbage"},
             PlantPackage{1121,"plant-source41-1121","portrait-source41-1121"},
@@ -950,6 +963,7 @@ struct NativeVisuals::Impl
     {
         const auto* data=GetNativePlantData(plant);const auto* context=plant?GetNativeContext(plant->mBoard):nullptr;
         if(!data||!context)return false;
+        if(FusionSourceFlyGlove41Kind(data->kind,FusionUsesSource41Plant(data->kind)))return false;
         for(const auto& hold:context->gloveHolds)if(hold.plantId==plant->mNetId&&hold.instanceToken==data->instanceToken)return true;
         return false;
     }
@@ -2411,6 +2425,15 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     else grabAnchors.erase(generation);
     out={baseState,actionState,baseSeconds,actionSeconds,*options};
+    if(data->sourceAttack41.timeline.ready)
+    {
+        SourceAttackTimelinePose41 phase;
+        if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;
+        out.options.shootSpeed=1; // Cursor already integrated actual last-written ShootSpeed.
+        out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
     if(NativePlantDisabled363(plant))for(int i=0;i<3;++i)out.options.colorMultiplierRGBA[i]=out.options.colorMultiplierRGBA[i]*128/255;
     return true;
 }

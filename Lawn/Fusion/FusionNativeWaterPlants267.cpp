@@ -16,7 +16,6 @@ bool Current(const Plant* p)
 bool Host(const Plant* p)
 {return Current(p)&&!p->mDead&&!p->mNetGhost&&!p->mApp->NetIsClient()&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING;}
 bool Alive(Plant* p){return p&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0;}
-bool Flying(uint16_t kind){return kind==241||kind==912||kind==1082;}
 bool Support(uint16_t kind)
 {const auto* profile=FindFusionDefenderProfile(kind);return kind==12||(profile&&profile->layer==FusionDefenderLayer::Under);}
 }
@@ -39,7 +38,7 @@ bool UpdateNativeWater267(Plant* p)
         const auto* od=GetNativePlantData(other);if(other==p||!Alive(other)||!od||other->mRow!=p->mRow)continue;
         // Source checks the left cell for a double-box plant covering this cell.
         if(p->mPlantCol>0&&other->mPlantCol==p->mPlantCol-1&&FusionLily267DoubleBoxKind(od->kind)){cover=true;continue;}
-        if(other->mPlantCol!=p->mPlantCol||Flying(od->kind)||Support(od->kind))continue;
+        if(other->mPlantCol!=p->mPlantCol||IsFusionSourceFlyingKind(od->kind)||Support(od->kind))continue;
         cover=true;if(d->batchBagCount!=od->kind&&FusionLily267CanMimic(od->kind))SetNativeLilyType267(p,od->kind);
     }
     d->batchMode=cover?1:0;

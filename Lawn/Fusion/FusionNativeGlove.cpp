@@ -65,7 +65,7 @@ bool Live(const Plant* plant)
         plant->mSeedType == GetNativeSeedForPlant(data->kind);
 }
 
-bool SupportedTerrainCell(Board* board, int column, int row)
+bool SupportedTerrainCell(Board* board, int column, int row, bool sourceFly=false)
 {
     if (!board->IsValidGridCell(column,row)) return false;
     const auto tile=board->GetGridSquareTypeAt(column,row);
@@ -73,22 +73,27 @@ bool SupportedTerrainCell(Board* board, int column, int row)
         (board->mPlantRow[row]==PLANTROW_POOL&&tile==GRIDSQUARE_POOL);
     // The shared placement planner applies the moving/result kind's water
     // and Lily requirements; reservation itself also supports native Pool.
-    return terrain && !board->StageHasRoof() &&
-        !board->GetLadderAt(column, row) && !board->GetGraveStoneAt(column, row) &&
-        !board->GetCraterAt(column, row) && !board->GetScaryPotAt(column, row) &&
+    return terrain && (!board->StageHasRoof()||sourceFly) &&
+        (sourceFly||(!board->GetLadderAt(column, row) && !board->GetGraveStoneAt(column, row) &&
+        !board->GetCraterAt(column, row) && !board->GetScaryPotAt(column, row))) &&
         !board->IsIceAt(column, row);
 }
 
 bool SupportedPlantCell(Board* board, Plant* plant)
 {
-    if (!Live(plant) || !SupportedTerrainCell(board, plant->mPlantCol, plant->mRow)) return false;
+    const auto* native=GetNativePlantData(plant);
+    if(!native)return false;
+    const bool sourceFly=IsFusionSource41FlyingKind(native->kind);
+    if(sourceFly&&!FusionSourceFlyGlove41Kind(native->kind,true))return false;
+    if (!Live(plant) || !SupportedTerrainCell(board, plant->mPlantCol, plant->mRow,sourceFly)) return false;
     PlantsOnLawn cell;
     board->GetPlantsOnLawn(plant->mPlantCol, plant->mRow, &cell);
     const auto* data=GetNativePlantData(plant);
     const bool overlay=data&&IsFusionSourcePresentOverlayKind(data->kind);
     // The command already resolved this actor's full generation. A transient
     // Present is intentionally absent from the persistent occupancy summary.
-    return !cell.mFlyingPlant && (overlay || cell.mNormalPlant == plant || cell.mUnderPlant == plant || cell.mPumpkinPlant == plant);
+    return NativeSourceFlyCellInteraction41Allowed(cell.mFlyingPlant) &&
+        (overlay || (sourceFly&&cell.mFlyingPlant==plant) || cell.mNormalPlant == plant || cell.mUnderPlant == plant || cell.mPumpkinPlant == plant);
 }
 
 void HoldCursor(Board* board, int slot, Plant* plant)
@@ -174,6 +179,10 @@ bool HandleNativeGloveCommand(Board* board, int slot, const FusionCommand& comma
     if (!SupportedPlantCell(board, moving) || !Cursor(board, slot)) return false;
     if (command.action == FusionCommandKind::GlovePickup)
     {
+        // Source Mouse.TryToPickPlant rejects Plant.Ladder before taking the
+        // live reference, even when its placement layer is Fly.
+        if(IsFusionSource41FlyingKind(GetNativePlantData(moving)->kind)&&
+            board->GetLadderAt(moving->mPlantCol,moving->mRow))return false;
         if(GetNativeEquipmentClaimedBy(board,slot)||GetNativeFertilize269ClaimedBy(board,slot)||GetNativeDroppedCard269Held(board,slot))return false;
         std::array<FusionGloveIdentity, kFusionBankPlayers> holds{};
         for (size_t i = 0; i < holds.size(); ++i) holds[i] = Identity(context->gloveHolds[i]);
@@ -185,7 +194,7 @@ bool HandleNativeGloveCommand(Board* board, int slot, const FusionCommand& comma
         return true;
     }
     if (command.action != FusionCommandKind::GlovePlace || !FusionGloveIdentityMatches(source, held) ||
-        !SupportedTerrainCell(board, command.column, command.row) ||
+        !SupportedTerrainCell(board, command.column, command.row,IsFusionSource41FlyingKind(GetNativePlantData(moving)->kind)) ||
         (moving->mPlantCol == command.column && moving->mRow == command.row) ||
         command.targetId > (std::numeric_limits<uint16_t>::max)()) return false;
 

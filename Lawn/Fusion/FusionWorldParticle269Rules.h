@@ -32,5 +32,12 @@ bool ComposeFusionWorldParticle269LocalBasis(std::span<const FusionWorldParticle
 // or two nonzero samples collapsing onto one axis, cannot be a native BOX.
 bool ProjectFusionWorldParticle269Rectangle(const std::array<float,9>& basis,
     const std::array<float,2>& halfSize,float pixelsX,float pixelsY,FusionWorldParticle269Rectangle&);
+
+// Source full-disk birth: one native particle angle for position and velocity.
+// Immutable projection data; the existing Tod holder retains every clock.
+struct FusionWorldParticle269Circle
+{std::array<float,4> xy={0,0,0,0};float radius=0;};
+bool SampleFusionWorldParticle269Circle(const FusionWorldParticle269Circle&,float angle,float radialUniform,float speedPerTick,
+    std::array<float,2>& position,std::array<float,2>& velocity);
 }
 #endif

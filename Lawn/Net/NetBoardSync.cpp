@@ -1,4 +1,5 @@
 #include "../Fusion/FusionPerf377.h"
+#include "../Fusion/FusionNativeShooterTiming.h"
 #include "../Fusion/FusionQuickJackson367Rules.h"
 #include "../ModText.h"
 #include "../Fusion/FusionNativeConveyor308.h"
@@ -939,6 +940,8 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	{
 		Plant* plant = board->NetGetGhostPlant(record.id);
         if(!LawnFusion::AttachNativePlant(board, plant, record.data))return false;
+        if(record.data.sourceAttack41.policy!=LawnFusion::SourcePlantAttack41Policy::Unbound&&
+           !LawnFusion::AdoptNativeSourceAttackPresentation41(plant))return false;
         if(LawnFusion::NativePlantHasSourceAbilityCooldown41(record.data.kind))
             plant->mStateCountdown=record.data.sourceAbilityCooldown41;
         if(record.data.kind==909||record.data.kind==1104)plant->mDoSpecialCountdown=record.data.pendingProductionTicks;
@@ -6280,6 +6283,7 @@ void Board::NetClientTick()
 {
 	// Drain and apply incoming messages first (events then snapshots in order)
 	NetDrainMessages();
+    LawnFusion::TickNativeSourceAttackPresentation41(this);
 	if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
 		NetUpdateIntroPresentation(false);
 	else if (mNetGameplayCameraTargets.mValid &&

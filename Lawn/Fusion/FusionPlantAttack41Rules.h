@@ -1,0 +1,59 @@
+#pragma once
+#include <array>
+#include <cstdint>
+#include <vector>
+namespace LawnFusion
+{
+enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425 };
+struct SourceAttackContribution41 {uint8_t key=0;float value=0;};
+enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow};
+struct SourceAttackTimeline41
+{
+    bool ready=false;
+    SourceAttackPhase41 phase=SourceAttackPhase41::Idle;
+    uint32_t loops=0;float seconds=0; // Integrated CLIP seconds, never wall age * latest parameter.
+    bool shootQueued=false,nearZombie=false,shotConsumed=false;
+    bool blending=false;SourceAttackPhase41 outgoing=SourceAttackPhase41::Idle;
+    uint32_t outgoingLoops=0;float outgoingSeconds=0,fadeElapsed=0,fadeDuration=0;
+};
+struct SourceShooterParent41State
+{
+    float dreamTime=0;int32_t onShootTimes=0;float fastShootTimer=0;bool fastShoot=false;
+};
+struct SourcePlantAttack41State
+{
+    SourcePlantAttack41Policy policy=SourcePlantAttack41Policy::Unbound;
+    int baseDamage=0,damage=0;
+    float interval=0,speedAdder=0,attributeSpeed=0,countdown=0;
+    bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
+    bool selfSpeedPresent=false;float selfSpeed=0;
+    uint8_t damageCount=0;
+    std::array<SourceAttackContribution41,2> damageEntries{}; // Actual insertion order: keys54/48 only.
+    SourceAttackTimeline41 timeline;
+    SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
+    std::vector<float> jalaRemaining; // Each entry is one independent +.5 contribution.
+};
+enum class SourceAttackBulletStatus41:int32_t {Default=0,DoomBig=6}; // Actual BulletStatus, NOT MoveWay or seconds.
+struct SourceAttackEmission41
+{
+    uint16_t projectile=0;int damage=0;float animatorSpeed=1;SourceAttackBulletStatus41 bulletStatus=SourceAttackBulletStatus41::Default;
+    bool countdownOverwritten=false;
+};
+bool SourcePlantAttack41StateValid(const SourcePlantAttack41State&);
+bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy,int baseDamage,float interval,float countdown,SourcePlantAttack41State&);
+bool TrySource1425Shot41(SourcePlantAttack41State&,SourceAttackEmission41&);
+bool TrySource1425Scared41(SourcePlantAttack41State&);
+bool TrySourceMutableAttackReenabled41(SourcePlantAttack41State&); // ActualTryBeActive154->1E8, noRNG.
+bool TrySource930Shot41(SourcePlantAttack41State&,uint32_t& doomTimes,SourceAttackEmission41&); // Ordinary world: no Travel2/3.
+bool TryAddSourceJalaCornLease41(SourcePlantAttack41State&,float sourceSeconds); // Exactly3 or6; value+.5, key48.
+bool TryStepSourcePlantAttack41(SourcePlantAttack41State&,float sourceDelta,float workSpeed,bool advanceAttackCountdown);
+
+// Source1425's immutable captured damage domain. The complete reachable f32
+// ledger is20..655400; transforms preserve exact finite source arithmetic.
+// report=-1 is the actual NEW ThreeTorch child default, not recovered ancestry.
+bool Source1425CapturedDamage41(uint16_t kind,int damage,uint8_t fire,int report,bool stamped);
+bool Source1425SearchTarget41(int status,bool controlled);
+bool Source1425NearTarget41(int status,bool controlled);
+struct SourceAttackPoint41 {double x=0,y=0;};
+bool TrySource1425NearBox41(double axisX,double axisY,const SourceAttackPoint41* polygon,unsigned count,bool& touches);
+}

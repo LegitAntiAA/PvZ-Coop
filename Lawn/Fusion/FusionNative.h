@@ -8,6 +8,9 @@
 #include "FusionSeedBank.h"
 #include "FusionSourceProjectileCore41Rules.h"
 #include "FusionPlantDamage41Rules.h"
+#include "FusionPlantAttack41Rules.h"
+#include "FusionAttributeClock41Rules.h"
+#include "FusionFurnace41Rules.h"
 #include "FusionRoof350Rules.h"
 #include "FusionRollingProjectileRules.h"
 #include "FusionGarlicRules.h"
@@ -163,6 +166,10 @@ struct NativePlantData
     bool sourceTagsReady41=false;
     uint32_t sourceTags41=0; // Source PlantTag's nineteen mutable booleans, captured with this generation.
     SourcePlantDamage41State sourceDamage41;
+    SourcePlantAttack41State sourceAttack41;
+    SourceAttributeClock41 sourceAttribute41;
+    int32_t sourceAttributeCount41=0;
+    SourceFurnace41State sourceFurnace41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 {
@@ -171,6 +178,28 @@ inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
     return SourcePlantDamage41StateValid(data.sourceDamage41)&&(!data.sourceDamage41.ready||FusionUsesSource41Plant(data.kind));
+}
+inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
+{
+    const auto& s=d.sourceAttack41;
+    if(!SourcePlantAttack41StateValid(s))return false;
+    if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
+    const auto* def=FusionFindPlant(d.kind);
+    if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
+    // Only the real1425 route is admitted here. Source930 remains held.
+    return s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&d.kind==1425&&d.batchShotCount==0;
+}
+inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
+{
+    if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
+    const auto& f=d.sourceFurnace41;
+    const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    const auto* profile=FindSourceFurnace41Profile(d.kind);
+    if(!FusionUsesSource41Plant(d.kind)||!profile)
+        return !d.sourceAttribute41.ready&&d.sourceAttributeCount41==0&&neutral;
+    if(!d.sourceAttribute41.ready||!SourceFurnace41StateValid(d.kind,f))return false;
+    return d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=60&&
+        (profile->advanced||d.sourceAttributeCount41==0);
 }
 bool TryGetNativeSourcePlantTags41(const Plant*,uint32_t&);
 bool SetNativeSourcePlantTags41(Plant*,uint32_t);

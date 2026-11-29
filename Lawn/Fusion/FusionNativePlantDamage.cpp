@@ -1,5 +1,6 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNative.h"
+#include "FusionNativePlacement.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeWorldActors269.h"
@@ -116,7 +117,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
         if(other->mPlantCol==p->mPlantCol)
         {
             const auto* layer=FindFusionDefenderProfile(d->kind);
-            if(d->kind!=12&&d->kind!=241&&d->kind!=912&&d->kind!=1082&&
+            if(d->kind!=12&&!IsFusionSourceFlyingKind(d->kind)&&
                 (!layer||layer->layer!=FusionDefenderLayer::Under))return false;
         }
         if(other->mPlantCol==p->mPlantCol-1&&FusionLily267DoubleBoxKind(d->kind))return false;

@@ -4782,6 +4782,138 @@
       "unsupportedReason": null
     },
     {
+      "group": "plants",
+      "id": 1425,
+      "prefab": "Resources/Plants/ScaredyShroom/PeaScaredy/PeaScaredypreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/ScaredyShroom/PeaScaredy/PeaScaredypreview.prefab",
+        "sha256": "26d619c77b57b82eb7a69222c5191a22fe946f3b6f1d3923e43d1f96abf8e4af"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 35,
+      "prefab": "Resources/Plants/PineFurnace/PineFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/PineFurnacepreview.prefab",
+        "sha256": "25cf012be2c6451c3a09b467faff69347dbddfd62a9a865a5702ba6e2d46ab28"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1223,
+      "prefab": "Resources/Plants/PineFurnace/SpruceFurnace/SpruceFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/SpruceFurnace/SpruceFurnacepreview.prefab",
+        "sha256": "78d7f00785ab2d1d1bd2ba5754b64fad5c3d008b229188e9315ce076dc0e71c8"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1224,
+      "prefab": "Resources/Plants/PineFurnace/ShulkFurnace/ShulkFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/ShulkFurnace/ShulkFurnacepreview.prefab",
+        "sha256": "0a9fbcc3aaf84b3f4aa60b7261acfa411f64a97fd5639ff728b3fb50963f000c"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1225,
+      "prefab": "Resources/Plants/PineFurnace/IceFurnace/IceFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/IceFurnace/IceFurnacepreview.prefab",
+        "sha256": "87a570b603799ebc663841a28d068151089e4054f8838717938079b8976cd12d"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1226,
+      "prefab": "Resources/Plants/PineFurnace/WaterFurnace/WaterFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/WaterFurnace/WaterFurnacepreview.prefab",
+        "sha256": "68150a2437c27a182c4dee0cc649f931f3699ab3615a40d67cbace91abb58c3b"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1265,
+      "prefab": "Resources/Plants/PineFurnace/BambooFurnace/BambooFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/BambooFurnace/BambooFurnacepreview.prefab",
+        "sha256": "8cbbbf4c644550979c97a6de45ae899810080573b371f9ec4708c875dd51c706"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1480,
+      "prefab": "Resources/Plants/PineFurnace/ThronsFurnace/ThronsFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/ThronsFurnace/ThronsFurnacepreview.prefab",
+        "sha256": "78bc8dcf26709fdcfa8536cd50a7e2ad703502e9e83e21c81555168f43c7541c"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1481,
+      "prefab": "Resources/Plants/PineFurnace/TumbleFurnace/TumbleFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/TumbleFurnace/TumbleFurnacepreview.prefab",
+        "sha256": "78ab63354745325e8e63b62c58d58a31e4bb33884709e53c7a02efb3102e0c76"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1482,
+      "prefab": "Resources/Plants/PineFurnace/TumbleFurnace/SwordFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/TumbleFurnace/SwordFurnacepreview.prefab",
+        "sha256": "f7b65fafa49ebe2757b232ee1182005bc248386a5e479905e93af5a9d82c7232"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1483,
+      "prefab": "Resources/Plants/PineFurnace/TumbleFurnace/ShieldFurnacepreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/PineFurnace/TumbleFurnace/ShieldFurnacepreview.prefab",
+        "sha256": "b88cca00b07a8788135af228cc327d7d002bef1ba1f191c870f8e3ec6f7aeb64"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
       "group": "zombies",
       "id": 0,
       "prefab": null,

@@ -30,7 +30,7 @@ void Corrupt(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8
  C(!DecodeNativeSnapshot(input,eligible,19,retained,body));C(input.mData==before&&input.mReadPos==1&&retained.money==123&&retained.sourceZombies.size()==1&&body.Size()==1&&body.mReadPos==1&&body.mData[0]==0x42);
 }
 }
-int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==80);
+int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==35&&LawnNet::NET_PROTOCOL_VERSION==81);
  NativePlantData pot;pot.kind=27;pot.instanceToken=0x330001;pot.sourceAbilityCooldown41=50;
  NativePlantData captured;
  C(NativePlantHasSourcePotCooldown41(27)&&NativePlantAbilityCooldown41Valid(pot));

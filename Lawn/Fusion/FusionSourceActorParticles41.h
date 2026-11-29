@@ -3,7 +3,7 @@
 namespace LawnFusion
 {
 struct NativeActorParticle41Profile
-{uint16_t resource,kind;int64_t component,renderer;const char* node;const char* modelSha;const char* effectSha;};
+{uint16_t resource,kind;int64_t component,renderer;const char* node;const char* modelSha;const char* effectSha;const char* ownerScope="nativeSource41OrdinaryDefenders";const char* manifestFolder="source41Actors";uint8_t stopAction=2;bool movingCircle=false;};
 inline constexpr NativeActorParticle41Profile kNativeActorParticles41[]={
 {7600,3,198336590748365959LL,199256069497284392LL,"Wallnut_cracked1/NutDust","eb892857c36debbf970d882fd71c47506d04f79bc48c96fc600bf1a6328c9b18","7fad896bbf1f4aba1613023e9ea154257d465e78acc369d3b3f55edd08ffb18d"},
 {7601,3,198313026266067498LL,199621510681728303LL,"Wallnut_cracked2/NutDust","eb892857c36debbf970d882fd71c47506d04f79bc48c96fc600bf1a6328c9b18","feba762d6dae0ae11ce2593809e442eef4da5466e331d40ca75565eb842b57dc"},
@@ -41,9 +41,21 @@ inline constexpr NativeActorParticle41Profile kNativeActorParticles41[]={
 {7633,1444,198632457200066912LL,199634108722742392LL,"pumpkin_damage2/NutDust","368c2c474d5fd31628976df1cb288e8f5a3dd6861b6ab5202a5fbf473906ca99","19fbbba71b44475c8560612230a7144c672909e942e3ead8315c919b713cb0af"},
 {7634,1048,198161607090078389LL,199002669891404536LL,"Wallnut_cracked1/NutDust","289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491","48ebdc0aa112e846f234c559f504f2fee5c1d459ddb41f859f5fa32b658ffd5d"},
 {7635,1048,198302127217294661LL,199969106005120503LL,"Wallnut_cracked2/NutDust","289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491","d08062ba2a877e7fb34e22dfcf40ba0c0e2cea57c9213d633832f6396276d372"},
+{7636,35,198977153420339851LL,199336590748365959LL,"Fire","ff1f2f4460a46f5cddf4e6ee4529007a7a0d6a717a3b0337a96dab351b61a0de","0b35704c7ff5a1475664d3f801cd53945c2568702f80c17859f52c869f6baf1e","nativeSource41Furnaces","source41Furnaces",0,true},
+{7637,1223,198632457200066912LL,199634108722742392LL,"Fire","d87f85407e74eeadd3cc524f5ce4bf439950c9685158fe210e96dfc91bccf5ac","7076cad4c699408df8bc658749300bf28de7a0c07e43d9ba95833a0b9aa3bf68","nativeSource41Furnaces","source41Furnaces",0,true},
+{7638,1224,198632457200066912LL,199634108722742392LL,"Fire","1e96dccc33ebbf7adc53d0d971b07a6f6e6d106c4993c8ecdfccd0a190a51436","39c10c41f57a385a73bccb359f68207b642b668bc1c03d4f71307e9ed7b94bf2","nativeSource41Furnaces","source41Furnaces",0,true},
+{7639,1225,198472185465350827LL,199518489005915545LL,"Fire","43be6d2de771c0ca310803ae643b139f4127df5b68f3a0b4a08b0292dea64184","d564dad9d5492fd3ca6c7826a19bb058c63dbaea7b639d48c0c895da3e968da3","nativeSource41Furnaces","source41Furnaces",0,true},
+{7640,1226,198320256170494724LL,199017697238300914LL,"Fire","ef94e0cf44804c0db27b02b8f8b5b26851baff95e36cb2e3eea47ef5800e980d","629cfa38dd52309932f73f7304a8dc1389e3803c7007193085800fbdc9596396","nativeSource41Furnaces","source41Furnaces",0,true},
+{7641,1265,198977153420339851LL,199336590748365959LL,"Fire","8b89eefe599352a3d4dc37a7dcc4d5b12bd21eb843cd92a2075511d0eaf8c693","b74c7b54e03bca14d1679678e0a1bd05404001561554fe77f55ae71e1594bf66","nativeSource41Furnaces","source41Furnaces",0,true},
+{7642,1480,198256069497284392LL,199161607090078389LL,"Fire","da10e24bcd34bae823bc8be8154acf632645ed5cb6b7344da3fa82da01d11d73","5ad2d71ed82753fa6a8b79cae9cd6db136b08f0811df44714db338b72909edcb","nativeSource41Furnaces","source41Furnaces",0,true},
+{7643,1481,198336590748365959LL,199256069497284392LL,"Fire","4d872f629f380dd91963ab3654936fb62631197a3b71950ab2f328369a5d4c13","594435c13a8935e2a1b6b7ec1b8c8735d4481415fd0cf2018b26e15183e8e3ca","nativeSource41Furnaces","source41Furnaces",0,true},
+{7644,1482,198336590748365959LL,199256069497284392LL,"Fire","ab7bc2c760be7296d078ef4b32a9c98bb20b510e732bd4c6f2f5eeb22fee6414","30c7d7c29e98cf6dfad18b53c61a8f4b1f364c1b3767eb3e48f55d797e805150","nativeSource41Furnaces","source41Furnaces",0,true},
+{7645,1483,198336590748365959LL,199256069497284392LL,"Fire","522c607da87c09a4d4c7e8e1210da5a67c5f9d0f65abd588842239a9d1eccc1e","89524bd5fc31fa3869881bae4a6830fa75b00e7896f99b972900e765b9316d07","nativeSource41Furnaces","source41Furnaces",0,true},
 };
 inline const NativeActorParticle41Profile* FindNativeActorParticle41(uint16_t resource)
 {for(const auto& row:kNativeActorParticles41)if(row.resource==resource)return &row;return nullptr;}
+inline const NativeActorParticle41Profile* NativeActorParticleModelProfile41(uint16_t kind)
+{for(const auto& row:kNativeActorParticles41)if(row.kind==kind)return &row;return nullptr;}
 inline const char* NativeActorParticleModelHash41(uint16_t kind)
 {for(const auto& row:kNativeActorParticles41)if(row.kind==kind)return row.modelSha;return nullptr;}
 }

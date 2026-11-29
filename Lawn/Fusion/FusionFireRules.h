@@ -35,7 +35,7 @@ bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int dama
     int sunOnHit, uint8_t fireState, uint8_t specialType, bool sameRow,
     bool zombieBullet, ProjectileMotion motion, uint16_t lastTorchId,
     uint32_t lastTorchToken, uint16_t torchId, uint32_t torchToken,
-    FusionTorchConversion& output,bool smallProjectile = false,bool source41Torch = false);
+    FusionTorchConversion& output,bool smallProjectile = false,bool source41Torch = false,int source1425Report = -2);
 bool FusionFireProjectileMetadataValid(uint16_t kind, int damage, int sunOnHit, uint8_t fireState,
     uint16_t lastTorchId, uint32_t lastTorchToken, ProjectileType nativeType,bool smallProjectile = false);
 FusionTorchwoodAction ResolveFusionTorchwoodAction(uint16_t kind, uint8_t fireState, bool sameRow,

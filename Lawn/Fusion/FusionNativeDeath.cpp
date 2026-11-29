@@ -1,4 +1,5 @@
 #include "FusionNativeDeath.h"
+#include "FusionNativeFurnace41.h"
 #include "FusionNative.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeLastPlants269.h"
@@ -163,6 +164,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
 {
     // Identity cleanup is unconditional; source damage/release effects retain
     // the same explicit removal-reason policy as the existing death families.
+    NativeFurnace41Removing(plant);
     if(const auto* data=GetNativePlantData(plant);data&&data->kind==900)
         NativeLastPlants269Removing(plant,sourceReason);
     NativeSummon269PlantRemoving(plant);

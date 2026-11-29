@@ -59,7 +59,7 @@ bool GetIncoming(Projectile* projectile, NativeProjectileData& data, bool& legac
     if (const auto* existing = GetNativeProjectileData(projectile))
     {
         data = *existing;
-        return FusionFireProjectileMetadataValid(data.kind,NativeProjectileValidationDamage369(data),data.sunOnHit,data.fireState,
+        return NativeSource1425ProjectileMetadata41(data,projectile->mProjectileType,projectile->mMotionType)||FusionFireProjectileMetadataValid(data.kind,NativeProjectileValidationDamage369(data),data.sunOnHit,data.fireState,
             data.lastTorchId,data.lastTorchToken,projectile->mProjectileType,data.kind==0&&data.effectVariant==1);
     }
     // Current native-Fusion factory invariant: the only untyped friendly PEA
@@ -153,7 +153,7 @@ bool IsNativeHotProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
     return data && data->fireState > 0 && data->kind != 8 &&
-        (IsNativeMore269Projectile(projectile)||FusionFireProjectileMetadataValid(data->kind,NativeProjectileValidationDamage369(*data),data->sunOnHit,
+        (NativeSource1425ProjectileMetadata41(*data,projectile->mProjectileType,projectile->mMotionType)||IsNativeMore269Projectile(projectile)||FusionFireProjectileMetadataValid(data->kind,NativeProjectileValidationDamage369(*data),data->sunOnHit,
         data->fireState,data->lastTorchId,data->lastTorchToken,projectile->mProjectileType,data->kind==0&&data->effectVariant==1));
 }
 bool TryConvertNativeTorchProjectile(Plant* torch,Projectile* projectile,uint16_t sourceTorchKind,bool& counted)
@@ -169,7 +169,8 @@ bool TryConvertNativeTorchProjectile(Plant* torch,Projectile* projectile,uint16_
         candidate.fireState,candidate.specialType,projectile->mRow==torch->mRow,
         sourceTorchKind==1056&&candidate.isZombieBullet,projectile->mMotionType,
         candidate.lastTorchId,candidate.lastTorchToken,torch->mNetId,plant->instanceToken,plan,
-        candidate.kind==0&&candidate.effectVariant==1,FusionUsesSource41Plant(sourceTorchKind)))return false;
+        candidate.kind==0&&candidate.effectVariant==1,FusionUsesSource41Plant(sourceTorchKind),
+        NativeSource1425ProjectileMetadata41(candidate,projectile->mProjectileType,projectile->mMotionType)?candidate.sourceFromType41:-2))return false;
     if(plan.action==FusionTorchConversionAction::ThreeYellow)
     {
         if(!EmitNativeFireThree(torch,plan.source41?&candidate:nullptr))return false;
@@ -196,7 +197,7 @@ bool TryConvertNativeTorchProjectile(Plant* torch,Projectile* projectile,uint16_
     if(candidate.kind==0)candidate.effectVariant=plan.smallProjectile?1:0;
     if(plan.stamp){candidate.lastTorchId=torch->mNetId;candidate.lastTorchToken=plant->instanceToken;}
     const auto type=plan.action==FusionTorchConversionAction::Sun?PROJECTILE_PEA:PROJECTILE_FIREBALL;
-    if (!FusionFireProjectileMetadataValid(candidate.kind,NativeProjectileValidationDamage369(candidate),candidate.sunOnHit,candidate.fireState,
+    if (!NativeSource1425ProjectileMetadata41(candidate,type,projectile->mMotionType)&&!FusionFireProjectileMetadataValid(candidate.kind,NativeProjectileValidationDamage369(candidate),candidate.sunOnHit,candidate.fireState,
         candidate.lastTorchId,candidate.lastTorchToken,type,candidate.kind==0&&candidate.effectVariant==1)) return false;
     if(!NativeProjectileMetadataValid(candidate,type,projectile->mMotionType))return false;
     // Column is only a legacy cosmetic guard, not the source identity.

@@ -7,6 +7,8 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(kind==1425&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&FindSourceFurnace41Profile(kind))return SEED_INSTANT_COFFEE;
     if(kind==36&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;
     if(kind==1328&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
     if(FusionUsesSource41Plant(kind)&&FusionSource41LobberPlant(kind))
@@ -227,6 +229,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
+    if(kind==35&&FusionUsesSource41Plant(kind))return true;
     return (kind==36&&FusionUsesSource41Plant(kind))||kind==250||kind==243||kind==248||kind==256||kind==241||kind==244||kind==245||kind<=15||kind==25 || kind == 33 || kind == 16 || kind == 17 || kind == 18 || kind == 19 || kind == 30 ||
         kind == 20 || kind == 21 || kind == 22 || kind == 23 || kind == 24 || kind == 26 || kind == 27 || kind == 28 || kind == 29 || kind == 31 || kind == 32;
 }

@@ -3,6 +3,8 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativeFurnace41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativePlantDamage.h"
@@ -83,6 +85,20 @@ void NativePlantInitialized(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(IsNativeSource1425Plant41(plant)||IsNativeSourceFurnace41Plant(plant))
+    {
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient())
+        {
+            const bool initialized=IsNativeSource1425Plant41(plant)?
+                InitializeNativeSource1425Plant41(plant):InitializeNativeFurnace41(plant);
+            if(!initialized)
+            {
+                LawnNet::NetTrace("Fusion source41 initialization rejected kind=%u id=%u",data->kind,plant->mNetId);
+                plant->Die(255);
+            }
+        }
+        return;
+    }
     if(data->kind==255){InitializeNativeRollingActor269(plant,255);return;}
     if(IsNativeLastPlants269(plant))
     {
@@ -211,10 +227,25 @@ void UpdateNativePlant(Plant* plant)
 {
     if(ApplyNativeSource41BaseFixedBlood41(plant))return;
     UpdateNativePlantDamage41Timers(plant);
+    if(UpdateNativeSource1425Plant41(plant))return;
     if(NativePlantDisabled363(plant))return; // Main Animator/phase only; health hooks run separately.
     if (!HasNativeContext(plant) || plant->mDead || plant->mNetGhost) return;
     NativePlantData* data = GetNativePlantData(plant);
     if (!data) return;
+    if(IsNativeSourceFurnace41Plant(plant))
+    {
+        // This ordinary profile has no attributeSpeed writer; its source
+        // initial1 is independent of the captured visual animation speed.
+        const NativeFurnace41Frame frame{.01f,1.f,!plant->mIsAsleep&&!plant->mSquished&&
+            plant->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE};
+        NativePlant41Key key;
+        if(!TryBindNativePlant41(plant,key))return;
+        const auto result=UpdateNativeFurnace41(plant,frame);
+        if(result==NativeFurnace41Result::Advanced&&frame.animatorRunning)
+            if(auto* current=ResolveNativeAttributePlant41(key))
+                if(auto* fresh=GetNativePlantData(current))fresh->idleSeconds+=.01f;
+        return;
+    }
     if(UpdateNativeSource41Defender(plant))return;
     if(IsNativeRollingActor269(plant))return;
     if(IsNativeLastPlants269(plant)){UpdateNativeLastPlants269Phase(plant);return;}

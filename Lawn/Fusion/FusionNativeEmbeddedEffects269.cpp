@@ -104,7 +104,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     {
         std::ifstream input(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
         if(!input||Digest(bytes)!=NativeActorParticleModelHash41(kind)||plant->at("sourceModelSha256")!=NativeActorParticleModelHash41(kind)||
-            manifest.at("ownerScope")!="nativeSource41OrdinaryDefenders"||manifest.at("sourceVersion")!="4.1")throw std::runtime_error("source41 ordinary actor exact model/scope differs");
+            manifest.at("ownerScope")!=NativeActorParticleModelProfile41(kind)->ownerScope||manifest.at("sourceVersion")!="4.1")throw std::runtime_error("source41 ordinary actor exact model/scope differs");
     }
     const bool snow=zombie&&(kind==55||kind==84||kind==85);
     const auto* npc=zombie?FindNativeNpc41Model(kind):nullptr;
@@ -192,7 +192,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
             const auto* profile=FindNativeActorParticle41(uint16_t(id));const Json effect=Json::parse(bytes);
             if(!profile||profile->kind!=kind||profile->component!=ps||profile->renderer!=renderer||binding.path!=profile->node||
                 resource->at("effectSha256")!=profile->effectSha||effect.at("sourceKind")!=kind||effect.at("sourceComponentIds")!=Json::array({ps})||
-                effect.at("sourcePrefab")!=model.at("sourcePrefab")||effect.at("emitters").size()!=1||effect.at("emitters").at(0).at("sourceStopAction")!=2)
+                effect.at("sourcePrefab")!=model.at("sourcePrefab")||effect.at("emitters").size()!=1||effect.at("emitters").at(0).at("sourceStopAction")!=profile->stopAction)
                 throw std::runtime_error("source41 ordinary actor PS/cache/source identity differs");
         }
         if(field)
@@ -505,14 +505,14 @@ void NativeEmbeddedEffects269::Update(Board* board)
     while(board->IteratePlants(plant))
     {
         const auto* data=GetNativePlantData(plant);if(!data||plant->mDead||!plant->IsOnBoard())continue;
-        bool held=false;for(const auto& hold:context->gloveHolds)if(hold.plantId==plant->mNetId&&hold.instanceToken==data->instanceToken)held=true;if(held)continue;
+        bool held=false;for(const auto& hold:context->gloveHolds)if(hold.plantId==plant->mNetId&&hold.instanceToken==data->instanceToken)held=true;if(held){const auto* profile=NativeActorParticleModelProfile41(data->kind);if(!FusionUsesSource41Plant(data->kind)||!profile||!profile->movingCircle)continue;}
         const auto found=mImpl->bindings.find(data->kind);if(found==mImpl->bindings.end())continue;const uint32_t generation=board->mPlants.DataArrayGetID(plant);
         for(const auto& binding:found->second)
         {
             const auto key=std::make_pair(generation,binding.component);observed.insert(key);auto& lease=mImpl->leases[key];bool active=false;float x=0,y=0;
             if(!binding.definition){mImpl->Kill(lease);lease.active=false;continue;}
             const auto retiredKey=std::make_tuple(generation,data->kind,data->instanceToken,binding.component);
-            if(FindNativeActorParticle41(binding.resource))
+            if(const auto* profile=FindNativeActorParticle41(binding.resource);profile&&profile->stopAction==2)
             {
                 const auto* previous=mImpl->System(lease.system);
                 if(lease.active&&lease.system&&(!previous||previous->mDead))mImpl->retiredActor41.insert(retiredKey);

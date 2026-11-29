@@ -53,6 +53,15 @@
   <ItemGroup>
     <ClCompile Include="MiasmaPoison41Tests.cpp" />
     <ClCompile Include="FusionPlantDamage41Tests.cpp" />
+    <ClCompile Include="FusionAttributeFurnace41Tests.cpp" />
+    <ClCompile Include="FusionSourceFly41Tests.cpp" />
+    <ClCompile Include="FusionFurnaceGlove41Tests.cpp" />
+    <ClCompile Include="NativeSource35Tests.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionPlantAttack41Rules.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionPlantAttack41Timeline.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionShooterParent41Rules.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionAttributeClock41Rules.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionFurnace41Rules.cpp" />
     <ClCompile Include="GeneratedKernel41Tests.cpp" />
     <ClCompile Include="FusionGeneratedLobber41Tests.cpp" />
     <ClCompile Include="FusionSourceNpcFacts239Tests.cpp" />
