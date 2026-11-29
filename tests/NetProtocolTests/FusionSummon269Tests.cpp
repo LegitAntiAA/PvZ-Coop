@@ -95,7 +95,7 @@ FusionSummon269TestResult RunFusionSummon269Tests()
         const auto* timing=FindFusionHypno269TimingProfile(kind);
         CHECK(timing&&FusionShooterTimingProfileValid(*timing)&&timing->stateSpeed==2&&timing->speedParameterActive);
         CHECK(timing&&timing->eventClipSeconds.size()==1&&timing->eventClipSeconds[0]==double(.75f));
-        CHECK(timing&&timing->attackIntervalSeconds==(kind==924?2:3));
+        CHECK(timing&&timing->attackIntervalSeconds==(kind==924?2:1.5f));
         CHECK(FusionHypno269PlantStateValid(kind,0,0,kind==924?-100:0,0,-1,1,0));
         CHECK(!FusionHypno269PlantStateValid(kind,1,0,0,0,-1,1,0));
     }

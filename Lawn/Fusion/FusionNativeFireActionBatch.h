@@ -8,6 +8,7 @@ class Projectile;
 class Zombie;
 namespace LawnFusion
 {
+struct NativeProjectileData;
 bool IsNativeFireAction(const Plant* plant);
 void InitializeNativeFireAction(Plant* plant);
 // Host only, after common stateCountdown decrement; false lets the shared
@@ -28,7 +29,7 @@ void UpdateNativeFireLight(Board* board);
 bool AddNativeFireLight(Board* board,int ticks = 3000);
 // Shared Caltrop dispatcher invokes this before its ordinary HitArea fallback.
 bool ApplyNativeFireCaltropStrike(Plant* plant);
-bool EmitNativeFireThree(Plant* plant);
+bool EmitNativeFireThree(Plant* plant, const NativeProjectileData* inherited = nullptr);
 void NativeFireConversionCommitted(Plant* plant);
 bool IsNativeFireActionProjectile(const Projectile* projectile);
 bool GetNativeFireActionProjectileCenter(const Projectile* projectile,float& x,float& y);

@@ -23,15 +23,15 @@ FusionShooterTimingTestResult RunFusionShooterTimingTests()
     result = {};
     std::printf("[ RUN      ] Fusion.SharedShooterTimingProfiles\n");
     struct Vector { uint16_t kind; float speed; int counter; float duration; };
-    // Goldens from the existing source-bound controllers and pre-extraction
-    // counters. The last two expose a one-tick regression if double events
-    // are silently narrowed to float while extracting the table.
+    // Source4.1 kinds6/7 use serialized float event times. Unmigrated1001/1004
+    // retain their accepted legacy policies. Boundary vectors pin the exact
+    // one-tick differences independently of the generic timing calculation.
     const Vector vectors[] = {
         {6,.9f,44,.5555555820465088f},{6,1,40,.5f},{6,1.1f,36,.45454543828964233f},
         {7,.9f,40,1.1111111640930176f},{7,1,36,1},{7,1.1f,33,.9090908765792847f},
         {1001,.9f,39,.5555555820465088f},{1001,1,35,.5f},{1001,1.1f,32,.45454543828964233f},
         {1004,.9f,76,1},{1004,1,76,1},{1004,1.1f,76,1},
-        {7,.9722222089767456f,38,0},{6,1.0360360145568848f,39,0},
+        {7,.9722222089767456f,37,0},{6,1.0360360145568848f,38,0},
     };
     for (const auto& v : vectors)
     {
@@ -72,8 +72,12 @@ FusionShooterTimingTestResult RunFusionShooterTimingTests()
     CHECK(GetNativeSeedForPlant(1004)==SEED_PEASHOOTER); // Native rolling/pierce ability supplies this alias.
     int counter = 77;
     CHECK(!TryGetFusionBaseShotCounter(1004,1,counter) && counter==77);
-    for (uint16_t kind : {uint16_t(0),uint16_t(1),uint16_t(5),uint16_t(1000),uint16_t(1002),uint16_t(65535)})
+    for (uint16_t kind : {uint16_t(1),uint16_t(5),uint16_t(1002),uint16_t(65535)})
         CHECK(!FindFusionShooterTimingProfile(kind));
+    const auto* sourcePea=FindFusionShooterTimingProfile(0);
+    const auto* sourcePeaSun=FindFusionShooterTimingProfile(1000);
+    CHECK(sourcePea && sourcePea->attackIntervalSeconds==1.5f && sourcePea->projectileKind==0 && sourcePea->stateSpeed==2);
+    CHECK(sourcePeaSun && sourcePeaSun->attackIntervalSeconds==1.5f && sourcePeaSun->projectileKind==8 && sourcePeaSun->stateSpeed==2);
     const float nan = (std::numeric_limits<float>::quiet_NaN)();
     const float infinity = (std::numeric_limits<float>::infinity)();
     const auto& p = *FindFusionShooterTimingProfile(1001);

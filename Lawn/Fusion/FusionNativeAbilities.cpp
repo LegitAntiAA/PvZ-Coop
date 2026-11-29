@@ -1,3 +1,6 @@
+#include "FusionProducerRules.h"
+#include <cstdlib>
+#include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
 #include "FusionNativePlantDisable363.h"
@@ -153,6 +156,8 @@ void NativePlantInitialized(Plant* plant)
     if (IsNativeTimedPeaShooter(plant))
     {
         InitializeNativeCherryShooter(plant);
+        if (data->kind==1000 && FusionUsesSource41Plant(1000) && !plant->mNetGhost && !plant->mApp->NetIsClient())
+        { data->batchShotCount=0; InitializeNativeProducer(plant); }
         return;
     }
     if (data->kind == 2)
@@ -297,7 +302,7 @@ void NativeProjectileCreated(Plant* source, Projectile* projectile, const Fusion
     if (!HasNativeContext(source) || !projectile || source->mNetGhost || projectile->mNetGhost ||
         projectile->mBoard != source->mBoard) return;
     const NativePlantData* plant = GetNativePlantData(source);
-    if(plant&&plant->kind==0&&projectile->mProjectileType==PROJECTILE_PEA&&
+    if(plant&&plant->kind==0&&!FusionUsesSource41Plant(0)&&projectile->mProjectileType==PROJECTILE_PEA&&
         projectile->mMotionType==MOTION_STRAIGHT&&!GetNativeProjectileData(projectile))
     {
         // Bind the existing native body at its factory boundary so all Fusion
@@ -310,6 +315,25 @@ void NativeProjectileCreated(Plant* source, Projectile* projectile, const Fusion
     if (plant && (plant->kind == 6 || plant->kind == 19))
     {
         CreateNativePuffProjectile(source, projectile);
+        return;
+    }
+    if (plant && plant->kind==1000 && FusionUsesSource41Plant(1000))
+    {
+        auto* mutablePlant=GetNativePlantData(source);
+        NativeProjectileData data; data.kind=8; data.damage=FusionFindPlant(1000)->damage;
+        float x=0,y=0;
+        if (!GetNativeSourcePlantNodePoint(source,FindFusionSource41ShooterTimingProfile(1000)->muzzleNodePath,x,y)) { projectile->Die(); return; }
+        if (!TryAdvanceFusionPeaSunSource41Shot(mutablePlant->batchShotCount,mutablePlant->batchShotCount,data.sunOnHit))
+        { projectile->Die(); return; }
+        x+=float(.1*kFusionBasePixelsX);
+        projectile->mPosX=x-20; projectile->mPosY=y-20; projectile->mPosZ=0;
+        projectile->mX=int(projectile->mPosX); projectile->mY=int(projectile->mPosY);
+        projectile->mVelX=float(6*kFusionBasePixelsX*.01);
+        projectile->mVelY=projectile->mVelZ=projectile->mAccZ=0; projectile->mShadowY=y;
+        const bool attached=AttachNativeTravelProjectile369(source,projectile,data);
+        if(const char* smoke=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE41_29");smoke&&smoke[0]=='1'&&!smoke[1])
+            LawnNet::NetTrace("SMOKE_SOURCE41_PEA_SUN_BIRTH id=%u payload=%u damage=%d sun=%d type=%d motion=%d attached=%d x=%.9g y=%.9g dead=%d",projectile->mNetId,data.kind,data.damage,data.sunOnHit,int(projectile->mProjectileType),int(projectile->mMotionType),attached,projectile->mPosX,projectile->mPosY,projectile->mDead);
+        if (!attached) projectile->Die();
         return;
     }
     if (plant && IsNativeTimedPeaShooter(source))

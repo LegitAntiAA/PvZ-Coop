@@ -23,6 +23,10 @@ struct FusionTorchConversion
     bool stamp = true;
     bool smallProjectile = false;
     int emittedCount = 1;
+    bool source41 = false;
+    int sourceDamageMultiplier = 1;
+    int sourceDamageAddition = 0;
+    bool sourceSound = true;
     bool operator==(const FusionTorchConversion&) const = default;
 };
 // One verified source contact. The caller commits the returned plan only after
@@ -31,7 +35,7 @@ bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int dama
     int sunOnHit, uint8_t fireState, uint8_t specialType, bool sameRow,
     bool zombieBullet, ProjectileMotion motion, uint16_t lastTorchId,
     uint32_t lastTorchToken, uint16_t torchId, uint32_t torchToken,
-    FusionTorchConversion& output,bool smallProjectile = false);
+    FusionTorchConversion& output,bool smallProjectile = false,bool source41Torch = false);
 bool FusionFireProjectileMetadataValid(uint16_t kind, int damage, int sunOnHit, uint8_t fireState,
     uint16_t lastTorchId, uint32_t lastTorchToken, ProjectileType nativeType,bool smallProjectile = false);
 FusionTorchwoodAction ResolveFusionTorchwoodAction(uint16_t kind, uint8_t fireState, bool sameRow,

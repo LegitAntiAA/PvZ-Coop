@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "language": "en",
+  "group": "plants",
+  "entries": [
+    {
+      "id": 0,
+      "name": "Peashooter",
+      "info": "Peashooters are your first line of defense. They shoot peas at attacking zombies.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>",
+      "introduce": "<align=left><color=black>How can a single plant grow and shoot so many peas so quickly? Peashooter says, \"Hard work, commitment, and a healthy, well-balanced breakfast of sunlight and high-fiber carbon dioxide make it all possible.\"</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "a5ff27409d9f0fa363115f8b27b51f209fe692300758cd79e2c33e5f7de7e4b1"
+    },
+    {
+      "id": 6,
+      "name": "Puff-shroom",
+      "info": "Puff-shrooms are cheap, but can only fire a short distance.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000>2.5 tiles ahead</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can stack up to three times in a single tile.\n<color=black>•</color> Puff-shroom fusions can only be created by planting the other ingredient on Puff-shroom(s), and this will also attempt to fuse with other plants on the same tile (Pots, Pumpkins).\n<color=black>•</color> Short plant (evades straight-firing projectiles).</color>\n<color=black>Spreading: </color><color=#8B0000>Plant Fume-shroom or Scaredy-shroom on 1/2/3 Puff-shrooms to spread it to empty tiles ahead/in a fan shape, spawning 1/3/6 Puff-shrooms.</color>",
+      "introduce": "<align=left><color=black>\"I only recently became aware of the existence of zombies,\" says Puff-shroom. \"Like many fungi, I'd just assumed they were fairy tales or movie monsters. This whole experience has been a huge eye-opener for me.\"</color>",
+      "cost": "Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "1d5294b3783bb422be6a8c4580aa67848cd3107cbf6d91f295ceb6ef860a8053"
+    },
+    {
+      "id": 7,
+      "name": "Fume-shroom",
+      "info": "Fume-shrooms shoot fumes that can pass through screen doors.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s (Piercing)</color>\n<color=black>Range: </color><color=#8B0000>4 tiles ahead</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has infinite pierce, ignores handheld armor (Type 2).\n<color=black>•</color> Puff-shroom spreader.</color>",
+      "introduce": "<align=left><color=black>\"I was in a dead-end job producing yeast spores for a bakery,\" says Fume-shroom. \"Then Puff-shroom, bless 'im, told me about this great opportunity blasting zombies. Now I really feel like I'm making a difference.\"</color>",
+      "cost": "Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "c48675761498ca8e43acc47ec4a4e8f77a6afe1590fef30367cfdc6bb0c3bfe0"
+    },
+    {
+      "id": 9,
+      "name": "Scaredy-shroom",
+      "info": "Scaredy-shrooms are long-ranged shooters that hide when enemies get near them.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gets scared and stops attacking when there are zombies in the 3×3 surrounding area.\n<color=black>•</color> Puff-shroom spreader.</color>",
+      "introduce": "<align=left><color=black>\"Who's there?\" whispers Scaredy-shroom, voice barely audible. \"Go away. I don't want to see anybody. Unless it's the man from the circus.\"</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "58973ee28e14256c7954690aebd64120d26a0fad17a54ffda850de27eefe9dd1"
+    },
+    {
+      "id": 14,
+      "name": "Threepeater",
+      "info": "Threepeaters shoot peas in three lanes.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Threepeater and subsequent fusions redirect projectiles that would be lost off-map on topmost/bottommost lanes to their own lane.</color>",
+      "introduce": "<align=left><color=black>Threepeater likes reading, backgammon, and long periods of immobility in the park. Threepeater enjoys going to shows, particularly modern jazz. \"I'm just looking for that special someone,\" he says. Threepeater's favorite number is 5.</color>",
+      "cost": "Cost: <color=#8B0000>275</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "ed0453b422482173fb0d275dbc1a741076476260a7c4149f1dbe645662715b15"
+    },
+    {
+      "id": 18,
+      "name": "Torchwood",
+      "info": "Torchwoods turn peas that pass through them into fireballs that deal twice as much damage.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Ignites peas that pass through it, damage +20.\n<color=black>•</color> Turns snow peas back into regular peas. \n<color=black>•</color> Dispels fog in a 1-tile radius.\n<color=black>•</color> Ignited projectiles deal splash damage with falloff in a 0.74-tile radius equal to (projectile damage / number of zombies), capped at 1/3 the original projectile's damage. Splash does not trigger when hitting Vehicles, Mechas or zombies with Type 2 armor.</color>",
+      "introduce": "<align=left><color=black>Everybody likes and respects Torchwood. They like him for his integrity, for his steadfast friendship, for his ability to greatly maximize pea damage. But Torchwood has a secret: He can't read.</color>",
+      "cost": "Cost: <color=#8B0000>175</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "ff462eeb8b8bbc2b639a7d36c52c2ae218afac92cb48e661be8f6190aef6f021"
+    },
+    {
+      "id": 19,
+      "name": "Sea-shroom",
+      "info": "Sea-shrooms are aquatic plants that shoot short ranged spores.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000> 2.5 tiles ahead</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Returns 50 sun after fusions, except Minnow-shroom (with Puff-shroom).</color>",
+      "introduce": "<align=left><color=black>Sea-shroom has never seen the sea. It's in his name, he's heard loads about it, but he's just never found the time. One day, though, it'll go down.</color>",
+      "cost": "Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "120aab34e57956824f3a114b6ef19b9c6f2cc442f1775e4ff6eeee7182f9ff17"
+    },
+    {
+      "id": 902,
+      "name": "Infernal Squashwood",
+      "info": "Infernal Squashwood spawns a Spicy Squash after igniting a number of projectiles!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Infernowood's traits, and burns zombies in a 3×3 area for 300 damage every 3s.\n<color=black>•</color> Projectiles that pass through it gain the followng effects:\n ·  Explosive Cherry : Becomes bouncing spicy squash that explodes after every bounce.\n ·  Phoenix Pea: Damage ×2\n ·  Obsidian Shell: Damage ×2\n ·  Explosive Potato: Ignited, damage ×4, but no longer explodes\n ·  Doom Shell: Becomes bouncing doom squash that deals explosive damage in a tiny area each bounce. Ultimate Doom Shell's bouncing releases Doom explosions. Irradiated Doom Shells still cause Irradiated.\n<color=black>•</color> For every 61 projectiles ignited, spawns a Spicy Squash in front.\n ·  Explosive Cherries and Doom Shells count as 3 projectiles.\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. Projectiles required to spawn a Spicy plant are halved\n2. Ignites the lane immediately when spawning a Spicy plant is not possible</color>\n\n<color=black>Gatling Cherrybomber Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Cherrybomber and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Gatling Cherrybomber now fires equal amounts of projectiles across three lanes when attacking, with the upper and lower projectiles following sine and cosine trajectories. Jalapeno blasts from Infernal Squashwoods now also triggers Cherry Bomb effect on certain Cherry Bomb fusions. Explosive Cherry projectile count for Infernal Squashwood to spawn Spicy plants ×2, and gain [(number of Gatling Cherrybombers) * 0.2] bonus damage</color>",
+      "introduce": "<align=left><color=black>Infernal Squashwood has a high opinion of himself, but other plants regard him with disdain, particularly those in the pea family. \"He's too picky! He possesses such strong power, yet it only benefits cherries,\" they say. This infuriates Infernal Squashwood. \"I'm just allergic to peas…\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Infernowood + Spicy Squash</color>\n",
+      "sourceFieldsSha256": "9aa1e85d6fcb2b4ba870d1ab3c3d1293aaebfe806491e93ebcdb71909d81e90c"
+    },
+    {
+      "id": 1000,
+      "name": "Solar-shooter",
+      "info": "Solar-shooter can fire Sun shots that occasionally produce Sun.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every third shot drops 5 Sun when hitting targets.",
+      "introduce": "<align=left><color=black>\"Actually, the Sunflower behind me is my sister,\" Solar-shooter explained to everyone. \"We've been inseparable since birth. She loves producing Sun, and I destroy zombies on her behalf.\" But everyone knows the truth: the cheerful Pea brother is a total siscon. After all, every zombie that gets near his sister mysteriously ends up vaporized by sunlight.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Sunflower</color>\n",
+      "sourceFieldsSha256": "6fc57676436eb4fc8585e731f6ddb0d26683598c3802ad97fb78af22297c9d45"
+    },
+    {
+      "id": 1017,
+      "name": "Gatling Cherry",
+      "info": "Gatling Cherry fires 4 double damage cherries at once!\n\n<color=black>Damage: </color><color=#8B0000>40×4/1.5s</color>",
+      "introduce": "<align=left><color=black>Gatling Cherry's barrel was always red hot. He assured everyone that it was preheated to ensure faster firing. Everyone bought the story—until they caught him eating special cherries without even removing the barrel.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "a0b1bc91190f608bd004234893793807d3a6ce3e211895dc9ab3366c80d8de45"
+    },
+    {
+      "id": 1018,
+      "name": "Pea-shroom",
+      "info": "Pea-shroom shoots further than Puff-shroom.\n\n<color=black>Damage: </color><color=#8B0000>20/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>\"Don't let my size fool you; even a small body can contain a lot of energy,\" Pea-shroom cautions those who underestimate him. \"We all began as tiny mushrooms, making progress a little at a time. With dedication to a sunny breakfast, you can become just like me.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "62e0696eda3bfaf51e56d50b608cdcd82b28e595b9db96219788176813f7806b"
+    },
+    {
+      "id": 1019,
+      "name": "Repeat-shroom",
+      "info": "Repeat-shroom can fire two small peas from afar.\n\n<color=black>Damage: </color><color=#8B0000>20×2/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>\"Who am I? The double-shot holds the answer!\" exclaims the little Repeat-shroom, proudly flaunting the twin leaves atop its head. With double the firing rate and double the cheer, these spirited beings thrive in groups, eagerly pouring their firepower onto the battlefield, showcasing that size doesn't define their strength.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Repeater > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "fa54ccaf18677e81f35d25585a3acbf2f5fbfd5df1a59875df79e18c45f175e1"
+    },
+    {
+      "id": 1020,
+      "name": "Buckshooter",
+      "info": "Buckshooter can knock back zombies and instantly destroy handheld armor.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>80/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Metal plant. Recovers 500 Toughness when fed metal object.\n<color=black>•</color> Takes half the damage from explosive cherries.\n<color=black>•</color> Projectiles knock back zombies and instantly break Type 2 armor (before damage reduction).</color>",
+      "introduce": "<align=left><color=black>\"I carry my ancestors' spirit - I won't fall here!\" Buckshooter declared. When told his helmet looked like Buckethead Zombie's, he retorted, \"Then let's invoke their will and ride again!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Peashooter</color>\n",
+      "sourceFieldsSha256": "792f83f5e6d28f894a77b0c87be439264a0164c0856e7cdc7c74b6c1cb39cf00"
+    },
+    {
+      "id": 1023,
+      "name": "Perfume-shroom",
+      "info": "Perfume-shroom sprays fumes that can hypnotize zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s (Piercing) </color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Chance to hypnotize zombies with less than 50% Toughness. The lower the zombie's HP, the higher the chance, up to 25%.\n<color=black>•</color> Hypnotization chance increases by 5% for each spore color from Trippy-shroom that hits the zombie.\n<color=black>•</color> When bitten, hypnotizes the attacker, then reverts to a Fume-shroom.</color>",
+      "introduce": "<align=left><color=black>The colorful Perfume-shroom makes a grand debut! With a blast of perfume, it can turn zombies around in an instant. Some claim it's a secret technique passed down by the mushroom family, while others believe it's a cutting-edge military weapon. Perfume-shroom just smiles and says, \"It's all thanks to Hypno-shroom helping me rinse my mouth everyday.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "593948eb38e9e288758f63369f42a3ebbafd2709da5157124e3d2be9e797f27a"
+    },
+    {
+      "id": 1024,
+      "name": "Trippy-shroom",
+      "info": "Trippy-shroom can fire spores in 7 colors, hitting a zombie with all 7 will hypnotize it!\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Randomly fires 1 of 7 types of spores. When a zombie is hit by all 7 types of spores, it will be hypnotized.\n<color=black>•</color> Each time a zombie is hit by a type of spore, its chance of being hypnotized by Perfume-shroom will increase by 5%.\n<color=black>•</color> When bitten, hypnotizes the attacker, then reverts to a Scaredy-shroom.</color>",
+      "introduce": "<align=left><color=black>Scaredy-shroom has always been afraid of zombies. In order to reduce her fear, Hypno-shroom tells her a bedtime story every day: \"Actually, there are good people among zombies.\" Over time, Scaredy-shroom was finally brainwashed. Now she can use spores to brainwash zombies. Of course, she is still very afraid.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom + Scaredy-shroom</color>\n",
+      "sourceFieldsSha256": "5e48ed56f072bde652d09ccf8adfb3b538ceb2055380394239a502571f394722"
+    },
+    {
+      "id": 1025,
+      "name": "Gutsy-shroom",
+      "info": "Gutsy-shroom can switch between a double spore shot or a quick short range fume based on its situation!\n\n<color=black>Damage: </color><color=#8B0000>30×2/1.5s (Long range); 30/1.5s (Short range, piercing)</color>\n<color=black>Special: </color><color=#8B0000>Shoots 2 spores at once. When zombies get within 4 tiles in range, sprays piercing fumes instead.</color>",
+      "introduce": "<align=left><color=black>\"Courage fills me, no fear remains~ Whether it's spring, fall, winter, or summer~\" Gutsy-shroom no longer shrinks in the face of zombies. \"I used to tremble, but Senior Fume-shroom told me, 'If a zombie gets near, spray your spores. Hiding won't solve anything.'\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Scaredy-shroom</color>\n",
+      "sourceFieldsSha256": "f2664a8392884656634ebdae7b98f26e03540f5cd57aaea89f4c08b2063ecde1"
+    },
+    {
+      "id": 1026,
+      "name": "Charm-shroom",
+      "info": "Charm-shroom can fire explosive Charm spores.\n\n<color=black>Damage: </color><color=#8B0000>80/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Deals 40 no-falloff splash damage in a 1-tile radius.\n<color=black>•</color>  Has a chance to hypnotize zombies with < 60% Toughness (ignoring Type 2 armor).\n<color=black>•</color> When bitten, hypnotizes the attacker, then reverts to a Gutsy-shroom.</color>",
+      "introduce": "<align=left><color=black>Charm-shroom speaks with a soft smile, \"Each spore carries my love, and when they bloom, it's like a spring breeze caressing the air.\" She even twisted her head into a heart to express her feelings. Her eyes shine with sincerity, hoping that maybe, just maybe, the zombies will understand her love.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Scaredy-shroom + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "02752a268e75d34a1582e6809bec6ca280ea7003f5bf1b6f3333dd3ab5d110d1"
+    },
+    {
+      "id": 1032,
+      "name": "Gatling Pea",
+      "info": "Gatling Pea shoots four peas at a time.\n\n<color=black>Damage: </color><color=#8B0000>20×4/1.5s</color>",
+      "introduce": "<align=left><color=black>Gatling Pea, the big brother of the Pea family, stands tall with his gun barrel, the very foundation of everyone's safety. His back is like a monument on the battlefield, admired by all. Yet, he smiles modestly, knowing that his daily life is actually managed by his younger brother, Peashooter. \"I can't live without him,\" he admits quietly.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Split Pea + Peashooter</color>\n",
+      "sourceFieldsSha256": "96a295fcde832c1ddc76eb1e1656c364a096a3a72127fe21e0c00e1b94d9faee"
+    },
+    {
+      "id": 1034,
+      "name": "Snow Pea",
+      "info": "Snow Peas shoot snow peas that damage and slow the enemy.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each snow pea inflicts chill and adds 10 Cryo points. Deals ×4 damage to frozen zombies.</color>",
+      "introduce": "<align=left><color=black>The cold-blooded Snow Pea rarely displays his emotions to other plants. Some say his heart is even colder than the snow peas he fires. Snow Pea doesn't want to come off that way, but every time he opens his mouth, the bullets he launches plunge the atmosphere around him to freezing temperatures.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "94e1ce782531c5ddb904f2a012fcb779f1fc3eac6eed207655397b562396812d"
+    },
+    {
+      "id": 1035,
+      "name": "Icicle-shroom",
+      "info": "Icicle-shroom fires icicles that slow down and pierce enemies.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Inflicts chill and adds 5 Cryo points for every icicle hit. Pierce 2 times. Deals ×4 damage to frozen and chill-immune zombies.</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>The Icicle-shrooms didn't set out to master refrigeration technology. During a hiking trip, they forgot their quilts and spent an entire night frozen atop a mountain, frost forming on their heads. Later, Snow Pea, captivated by their frosty appearance, gifted them some icicles to complement their new look.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snow Pea > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "c19b567d58caf2998b4207d5ba096489705a12684139398259549866134f6408"
+    },
+    {
+      "id": 1037,
+      "name": "Frost-shroom",
+      "info": "Frost-shroom's fumes can pass through and freeze zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s (Piercing) </color>\n<color=#0077b6>Cryo System: </color><color=#8B0000> Attacks inflict chill and add 5 Cryo points. Frost-shrooms can be upgraded to Frost Gloom-shrooms using a Fertilizer.</color>",
+      "introduce": "<align=left><color=black>Frost-shroom stands out among the Fume-shrooms. His study abroad in the freezing Alaskan wilderness made him even cooler—literally. Though he only studied hair design for a few years, he's pretty proud of it.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "c86259cae8dcbb9fe5bcff9237a65b9e2462660f3f29de7511e455de5f2b2921"
+    },
+    {
+      "id": 1038,
+      "name": "Shivery-shroom",
+      "info": "Shivery-shroom fires freezing spores, and freezes zombies when they get near!\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Freeze nearby zombies when they get near.</color>",
+      "introduce": "<align=left><color=black>Shivery-shroom believes he stands apart from other scaredy-shrooms. Unlike them, he never shrinks in fear and joins in all activities without hesitation. However, that's only because when he gets scared, the air around him plummets in temperature, leaving everyone too afraid to startle him.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "a6dbf982f891ee779c2f168c24808d8b02fd6ce3e408439728d9e8dd5883ad22"
+    },
+    {
+      "id": 1042,
+      "name": "Frenzy-shroom",
+      "info": "Frenzy-shroom's attack speed increases as it attacks, but it will self destruct if zombies get too close!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s (0.25s Minimum)</color>\n<color=black>Special: </color><color=#8B0000>Each attack will shorten the attack interval by 0.1s, to a minimum of 0.25s. Hides and resets when zombies get near. Will explode when zombies get near while peak attack speed is reached.</color>",
+      "introduce": "<align=left><color=black>While some plants instinctively bury their heads when nervous, Frenzy-shroom thrives on excitement. His adrenaline spikes, causing his spores to fire at an increasing rate. It's wise to avoid provoking him again, or he might explode from all that pent-up energy.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "35de8afbae394baa4c5418e2abe63f1c73fccd4728d2a62243404a2e11ba5c41"
+    },
+    {
+      "id": 1046,
+      "name": "Glacier-shroom",
+      "info": "Glacier-shroom can fire chilly doomspikes that pierce and deal damage in an area.\n\n<color=black>Damage: </color><color=#8B0000>20×4/3s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Add 5 Cryo points to zombies each hit. Deals ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Pierces 2 times. Splashes for 10 damage without falloff within a range of 1 tile.</color>",
+      "introduce": "<align=left><color=black>Frost has wrapped around his body, stripping away the innocence of his youth. His eyes, colder and deadlier than any gun's barrel, now only show disdain for his enemies. He's become the reaper, the end of the line. Anyone caught in his frosty sights would do well to leave one less meal prepared at home.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Ice-shroom + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "a3f11287e9fdc68ec4e5a6e4f9b9fc205dd94639ee473b0a4043ae124b75181d"
+    },
+    {
+      "id": 1052,
+      "name": "Infernowood",
+      "info": "Infernowood can provide an even stronger damage boost to projectiles!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Explodes like a Jalapeno upon death.\n<color=black>•</color> Ignites projectiles for the following effects:\n-Peas, Potatoes and Low-tier Ignited Peas: +40 damage\n-Hypno Peas: +30 damage\n-Blaze Peas: +30 damage, turn into phoenix peas\n-Snow Peas: Turn into regular peas\n-Cherries, Iron Peas, Football Peas, Suns: ×4 damage, Sun shots now drop 15 Suns instead of 5.\n<color=black>•</color> Deals 40 damage-over-time to nearby zombies every 1.5s.</color>",
+      "introduce": "<align=left><color=black>\"It's sweltering out here!\" Infernowood fumed. Convinced that the intense weather was to blame for its skin, it noted how the flames on its head had also turned a vibrant red. Maybe it was the perfect time to kick off a summer adventure called the \"Sledding Tour.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Torchwood + Jalapeno + Jalapeno</color>\n",
+      "sourceFieldsSha256": "cee8f3ed0ce592ebce7e598cbcd740ae713ad98692445bfa7a9f7f48e17d6ac3"
+    },
+    {
+      "id": 1053,
+      "name": "Scorchwood",
+      "info": "Projectiles ignited by the Scorchwood has greatly increased power.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Explodes like a Jalapeno upon death.\n<color=black>•</color> Ignites projectiles for the following effects:\n-Peas, Potatoes and Low-tier Ignited Peas: +30 damage\n-Snow Peas: Turn into regular peas.</color>",
+      "introduce": "<align=left><color=black>High temperatures and spiciness always go hand in hand. Scorchwood may not grasp this concept, but his years of working at the barbecue stall have certainly infused him with a distinctive heat.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Torchwood</color>\n",
+      "sourceFieldsSha256": "28522286a32d2fe2535071d97fb4ba7b9843470206a75f0ebfd8982139546a52"
+    },
+    {
+      "id": 1055,
+      "name": "Torchthree",
+      "info": "Torchthree turns incoming projectiles into flaming peas and splits them accross multiple lanes!\n\n<color=black>Special: </color><color=#8B0000>\nIgnites peas:\n<color=black>•</color> 1st ignition is exactly like Torchwood;\n<color=black>•</color> 2nd ignition splits into two peas on the rows above and below;\n<color=black>•</color> 3rd ignition splits into three peas across all three rows;\n<color=black>•</color> The cycle repeats.</color>",
+      "introduce": "<align=left><color=black>\"Why is Torchthree so rich?\" the plants frequently pondered. \"Oh, it's no big deal,\" he shrugged. Torchthree then produced three peas from his hair and added, \"I used to work as a magician in a circus.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Torchwood</color>\n",
+      "sourceFieldsSha256": "58db6f0e6415771792597f8ce8bd3e19c3fbfa555871b0f947b6e2a1ebb3a3a1"
+    },
+    {
+      "id": 1058,
+      "name": "Scorched Threepeater",
+      "info": "Scorched Threepeater is the byproduct of burning multiple lanes, could use some fertilizer.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Produces a line of flames that deal 1800 (Cremator) damage in three lanes when planted or fused. Can be turned back to a regular Threepeater with a Fertilizer.</color>",
+      "introduce": "<align=left><color=black>\"Why does Jalapeno always get all the credit?\" Scorched Threepeater exclaimed, smoke escaping from his mouth. \"If they only realized that fusing with Jalapeno burns your peas.\" He turned to Torchwood with a serious look. \"Trust me, you wouldn't want to munch on charred peas!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Jalapeno</color>\n",
+      "sourceFieldsSha256": "fb44895f017bbaaf6f3985f101e2a3c1ef078aefe7f4ab8f29df7b3f8b3102ef"
+    },
+    {
+      "id": 1182,
+      "name": "Frostburn-wood",
+      "info": "Frostburn-wood can turn normal peas into snow peas or polar ice peas, and water orbs into ice blocks.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Turns the normal peas that pass through into snow peas, and the snow peas that pass through into polar ice peas for ×2 damage and ×2 Cryo points.\n<color=black>•</color> Turns the water orbs from Spruce Sprayshooters into ice blocks.\n<color=black>•</color> Turns ignited peas into regular peas with 20 damage.</color>",
+      "introduce": "<align=left><color=black>\"One input, one output. That's the rule.\" Frostburn-wood prided himself on his structured logic. \"That's why I counteract Torchwood's flames with pure, unyielding frost.\" But put them together? Things got... messy. Fire and ice, heat and cold—sometimes they balanced, sometimes they clashed, and sometimes, well... physics just gave up.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Torchwood + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "458d047c6f78a675edee8f292e515b2ab40a0504f5cb3e7dd2a1d87ed322a4ac"
+    }
+  ]
+}

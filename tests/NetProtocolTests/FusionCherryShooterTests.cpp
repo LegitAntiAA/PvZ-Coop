@@ -56,10 +56,18 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
     counter = 77;
     CHECK(!TryGetFusionCherryInitialTicks(0.19f,counter) && counter == 77);
     CHECK(!TryGetFusionCherryCycleTicks(1.06f,counter) && counter == 77);
-    for (uint16_t oldKind : {0,1,2,3,4,1000})
+    for (uint16_t oldKind : {1,2,3,4})
     {
         CHECK(FusionNativeAnimationSpeedValid(oldKind,1.0f));
         CHECK(!FusionNativeAnimationSpeedValid(oldKind,1.01f));
+    }
+    for (uint16_t source41Kind : {0,1000})
+    {
+        CHECK(FusionNativeAnimationSpeedValid(source41Kind,.9f));
+        CHECK(FusionNativeAnimationSpeedValid(source41Kind,1.01f));
+        CHECK(FusionNativeAnimationSpeedValid(source41Kind,1.1f));
+        CHECK(!FusionNativeAnimationSpeedValid(source41Kind,.89f));
+        CHECK(!FusionNativeAnimationSpeedValid(source41Kind,1.11f));
     }
     CHECK(GetNativeSeedForPlant(1001) == SEED_PEASHOOTER && GetNativeSeedForPlant(1002) == SEED_CHERRYBOMB);
     CHECK(GetNativeSeedForPlant(3) == SEED_WALLNUT && GetNativeSeedForPlant(65534) == SEED_NONE);

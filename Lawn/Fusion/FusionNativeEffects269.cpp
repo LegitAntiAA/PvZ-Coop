@@ -168,7 +168,9 @@ bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& erro
     if(kind==75&&!EnsureSpriteOverlay75(board,error))return false;
     if(kind==23)
         return WorldDefinition(board,5066,(ResourceRoot()/"zombies270"/"5066"/"effect.json").string(),error)!=nullptr;
-    if(kind==75||kind==76||kind==77||kind==24||kind==97||kind==0||kind==10||kind==11||kind==16||kind==18||kind==32||kind==34||kind==35||kind==36||kind==41||kind==42||kind==49||kind==51||kind==54||kind==62||kind==63||kind==64||kind==99||kind==100||(kind>=2000&&kind<2100))
+    if(kind==19||kind==21||kind==30)
+        return WorldDefinition(board,kind,(ResourceRoot()/"source41"/std::to_string(kind)/"effect.json").string(),error)!=nullptr;
+    if(kind==19||kind==21||kind==30||kind==75||kind==76||kind==77||kind==24||kind==97||kind==0||kind==10||kind==11||kind==16||kind==18||kind==32||kind==34||kind==35||kind==36||kind==41||kind==42||kind==49||kind==51||kind==54||kind==62||kind==63||kind==64||kind==99||kind==100||(kind>=2000&&kind<2100))
     {const auto path=kind<2000?ResourceRoot()/ ("source-"+std::to_string(kind))/"effect.json":ResourceRoot()/"embedded269"/std::to_string(kind)/"effect.json";
      return WorldDefinition(board,kind,path.string(),error)!=nullptr;}
 
@@ -245,7 +247,7 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
     if(!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096)return nullptr;
     const bool field=(kind==6000||kind==6001)&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
     if((kind==6000||kind==6001)&&!field)return nullptr; // Only the exact field manifest can admit this family.
-    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||field)
+    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7010)||field)
     {
         // Binding preflight loaded this exact hashed resource already. AUX
         // resource paths belong to their manifest, not the plant-only folder.
@@ -275,7 +277,8 @@ NativeWorldParticle269Definition* NativeSourceEffects269::WorldDefinition(Board*
 bool NativeSourceEffects269::EnsureEmbedded(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
-    return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/"embedded269"/"manifest.json").string(),error);
+    const bool source41=FusionUsesSource41Plant(kind)&&(kind==902||kind==1052||kind==1053);
+    return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/(source41?"source41":"embedded269")/"manifest.json").string(),error);
 }
 void NativeSourceEffects269::UpdateEmbedded(Board* board)
 {if(mImpl->embedded)mImpl->embedded->Update(board);}
@@ -358,7 +361,8 @@ bool EmitNativeSourceZombiePart313(Zombie* zombie,uint8_t sourcePart)
 bool NativeSourceEffects269::EnsureEmbeddedProjectile(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
-    return mImpl->embedded->EnsureProjectile(board,kind,model,(ResourceRoot()/"embedded269"/"projectiles.json").string(),error);
+    const bool source41=kind==3009||kind==3013||kind==3015||kind==3021||kind==3022||kind==3024||kind==3097;
+    return mImpl->embedded->EnsureProjectile(board,kind,model,(ResourceRoot()/(source41?"source41":"embedded269")/(source41?"manifest.json":"projectiles.json")).string(),error);
 }
 bool NativeSourceEffects269::EnsureEmbeddedZombie(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
@@ -417,6 +421,9 @@ int NativeSourceEffectParticle269(uint16_t kind)
     case 11:return PARTICLE_FUSION_SOURCE11;
     case 16:return PARTICLE_FUSION_SOURCE16;
     case 18:return PARTICLE_FUSION_SOURCE18;
+    case 19:return PARTICLE_FUSION_SOURCE19;
+    case 21:return PARTICLE_FUSION_SOURCE21;
+    case 30:return PARTICLE_FUSION_SOURCE30;
     case 23:return PARTICLE_FUSION_SOURCE23;
     case 75:return PARTICLE_FUSION_SOURCE75;
     case 76:return PARTICLE_FUSION_SOURCE76;
@@ -443,7 +450,7 @@ int NativeSourceEffectParticle269(uint16_t kind)
 }
 bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 {
-    for(uint16_t candidate:{0,10,11,16,18,23,24,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
+    for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
         if(NativeSourceEffectParticle269(candidate)==effect){kind=candidate;return true;}
     return false;
 }

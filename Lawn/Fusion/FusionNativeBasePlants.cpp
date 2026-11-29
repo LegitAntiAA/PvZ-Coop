@@ -1,3 +1,5 @@
+#include "FusionNativeEffects269.h"
+#include "FusionNativeVisual.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionBasePlantRules.h"
@@ -399,12 +401,28 @@ bool UpdateNativeChomper(Plant* plant)
     return true;
 }
 
+bool EmitNativeSource41FumeEffect(Plant* plant)
+{
+    const auto* data=GetNativePlantData(plant);
+    if (!data || !FusionUsesSource41Plant(data->kind) ||
+        (data->kind!=7 && data->kind!=1023 && data->kind!=1037 && data->kind!=1025)) return false;
+    if (!HostPlant(plant) || !plant->IsInPlay() || plant->mBoard->mPaused ||
+        plant->mApp->mGameScene!=SCENE_PLAYING) return true;
+    const auto* profile=FindFusionSource41ShooterTimingProfile(data->kind,data->kind==1025?"shoot1":"shoot");
+    float x=0,y=0;
+    if (profile && GetNativeSourcePlantNodePoint(plant,profile->muzzleNodePath,x,y))
+        SpawnNativeSourceEffect269(plant->mBoard,data->kind==1023?21:data->kind==1037?30:19,
+            x,y,plant->mRenderOrder+1,true);
+    return true;
+}
+
 bool ApplyNativeFumeAreaDamage(Plant* plant, int damage, unsigned int flags)
 {
     const auto* data=GetNativePlantData(plant);
     const auto* profile=data ? FindFusionFumeProfile(data->kind) : nullptr;
     if (!profile) return false;
     if (!HostPlant(plant)) return true;
+    if (FusionUsesSource41Plant(data->kind)) damage=FusionFindPlant(data->kind)->damage;
     if(data->kind==1159){damage=40;flags=2U;}
     if(data->kind==1160)damage=80;
     float px = 0, py = 0;
@@ -467,7 +485,15 @@ void CreateNativePuffProjectile(Plant* plant, Projectile* projectile)
     projectile->mMotionType = MOTION_PUFF;
     projectile->mVelX = kFusionPuffPixelsPerTick;
     projectile->mVelY = projectile->mVelZ = projectile->mAccZ = 0;
-    if(source->kind==19)
+    if (FusionUsesSource41Plant(source->kind))
+    {
+        float x=0,y=0;
+        if (!GetNativeSourcePlantNodePoint(plant,FindFusionSource41ShooterTimingProfile(source->kind)->muzzleNodePath,x,y)) { projectile->Die(); return; }
+        projectile->mPosX=x+float(.1*kFusionBasePixelsX)-20; projectile->mPosY=y-20;
+        projectile->mPosZ=0; projectile->mShadowY=y;
+        projectile->mX=int(projectile->mPosX); projectile->mY=int(projectile->mPosY);
+    }
+    else if(source->kind==19)
     {
         // Actual SeaShroom prefab is SmallPuff with its own muzzle/controller.
         float x=0,y=0;

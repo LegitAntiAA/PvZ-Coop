@@ -40,7 +40,7 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
         {
             int counter = 0;
             CHECK(TryGetFusionBaseShotCounter(kind, speed, counter));
-            const double event = (kind == 6 ? .38333333 : .35) / speed;
+            const double event = static_cast<double>(kind == 6 ? .38333333f : .35f) / speed;
             CHECK((counter - 1) * .01 >= event && (counter - 2) * .01 < event);
             CHECK(FusionBaseShootDuration(kind, speed) > event);
             CHECK(FusionNativeAnimationSpeedValid(kind, speed));
@@ -54,8 +54,10 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
         CHECK(!TryGetFusionChomperTiming(speed, timing));
         CHECK(!FusionNativeAnimationSpeedValid(5, speed));
     }
-    for (uint16_t kind : {uint16_t(0), uint16_t(1), uint16_t(2), uint16_t(3), uint16_t(4), uint16_t(1000)})
+    for (uint16_t kind : {uint16_t(1), uint16_t(2), uint16_t(3), uint16_t(4)})
         CHECK(FusionNativeAnimationSpeedValid(kind, 1) && !FusionNativeAnimationSpeedValid(kind, 1.01f));
+    for (uint16_t kind : {uint16_t(0), uint16_t(1000)})
+        CHECK(FusionNativeAnimationSpeedValid(kind, 1) && FusionNativeAnimationSpeedValid(kind, 1.01f));
     CHECK(!FusionBaseCanAcquire(6, 0, true, false, false, 0));
     CHECK(FusionBaseCanAcquire(6, 0, true, false, false, .001));
     CHECK(FusionBaseCanAcquire(6, 0, true, false, false, 240 - .001));
@@ -96,7 +98,7 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
     CHECK(!FusionBaseCanAcquire(1023,0,true,false,false,fumeEnd));
     const auto* sourceFume=FindFusionBaseTimingProfile(1037);
     CHECK(sourceFume && sourceFume->eventClipSeconds[0]==static_cast<double>(.35f));
-    CHECK(FindFusionBaseTimingProfile(7)->eventClipSeconds[0]==.35); // Original7 decimal double remains exact.
+    CHECK(FindFusionBaseTimingProfile(7)->eventClipSeconds[0]==static_cast<double>(.35f)); // Source4.1 serialized single precision.
     float threshold=77;
     CHECK(TryGetFusionHypnoFumeThreshold(300,300,0,0,0,threshold) && threshold==1);
     CHECK(TryGetFusionHypnoFumeThreshold(75,300,0,0,0,threshold) && threshold==.75f);

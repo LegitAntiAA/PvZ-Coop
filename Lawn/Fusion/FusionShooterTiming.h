@@ -19,7 +19,12 @@ struct FusionShooterTimingProfile
     bool speedParameterActive;
     uint16_t projectileKind; //0xffff denotes an area payload, not a projectile.
     const char* visualState = "shoot";
+    const char* muzzleNodePath = nullptr; // Source serialized Plant.shoot Transform.
+    float muzzleOffsetX = 0; // Audited callback offset in source world units.
 };
+
+// Reviewed source4.1 profiles are selected only by the catalog cohort gate.
+const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state = "shoot");
 
 // Native aliases and abilities determine which source profiles are playable.
 const FusionShooterTimingProfile* FindFusionShooterTimingProfile(uint16_t kind);

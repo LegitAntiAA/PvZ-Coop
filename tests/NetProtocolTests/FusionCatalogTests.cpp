@@ -24,7 +24,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     std::printf("[ RUN      ] Fusion.SourceCatalogAndDirectionalRecipes\n");
     CHECK(FusionPlantCount() == 286);
     CHECK(FusionZombieCount() == 94);
-    CHECK(FusionBulletCount() == 100);
+    CHECK(FusionBulletCount() == 103);
     CHECK(FusionPlantAlmanacCount() == 281);
     CHECK(FusionZombieAlmanacCount() == 88);
     size_t emptyPlantCost = 0;
@@ -39,7 +39,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
         CHECK(entry && FusionFindPlant(entry->id) && FusionFindPlant(entry->id)->hasAlmanac);
         if (entry && !*entry->costUtf8) ++emptyPlantCost;
     }
-    CHECK(emptyPlantCost == 228);
+    CHECK(emptyPlantCost == 206);
     // Exact sparse membership of the original LawnStrings plant table.
     for (int id = 0; id <= 1193; ++id)
     {
@@ -79,7 +79,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     CHECK(!FusionZombieAlmanacAt(FusionZombieAlmanacCount()));
     CHECK(!FusionPlantAlmanacAt(static_cast<size_t>(-1)));
     CHECK(!FusionZombieAlmanacAt(static_cast<size_t>(-1)));
-    const auto* sourcePeaSun = FusionFindPlantAlmanac(1000);
+    const auto* sourcePeaSun = FusionFindReferencePlantAlmanac231(1000);
     CHECK(sourcePeaSun && std::strcmp(sourcePeaSun->nameUtf8, "\350\261\214\350\261\206\345\220\221\346\227\245\350\221\265") == 0);
     CHECK(sourcePeaSun && std::strstr(sourcePeaSun->infoUtf8, "<color=red>100/5"));
     CHECK(sourcePeaSun && std::strstr(sourcePeaSun->infoUtf8, "\n<color=#3D1400>"));
@@ -89,7 +89,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     const auto* onion = FusionFindPlantAlmanac(34);
     CHECK(shulk && std::strcmp(shulk->nameUtf8, "\351\222\242\345\217\266\350\215\211") == 0);
     CHECK(onion && std::strcmp(onion->nameUtf8, "\351\227\252\347\224\265\346\264\213\350\221\261") == 0);
-    const auto* sourcePea = FusionFindPlantAlmanac(0);
+    const auto* sourcePea = FusionFindReferencePlantAlmanac231(0);
     CHECK(sourcePea && std::strcmp(sourcePea->costUtf8,
         "\350\212\261\350\264\271\357\274\232<color=red>100</color>\012\345\206\267\345\215\264\346\227\266\351\227\264\357\274\232<color=red>7.5\347\247\222</color>") == 0);
     const auto* sourceZombie = FusionFindZombieAlmanac(0);
@@ -137,8 +137,31 @@ FusionCatalogTestResult RunFusionCatalogTests()
     CHECK(pea && pea->hasStats && pea->sunCost == 100 && pea->maxHealth == 300 && pea->damage == 20);
     CHECK(pea && pea->attackIntervalSeconds == 1.5f && pea->rechargeSeconds == 7.5f);
     const auto* peaSun = FusionFindPlant(1000);
-    CHECK(peaSun && peaSun->id == 1000 && peaSun->hasStats && peaSun->sunCost == 150 && peaSun->damage == 100);
-    CHECK(peaSun && peaSun->attackIntervalSeconds == 5.0f && peaSun->productionIntervalSeconds == 25.0f);
+    CHECK(peaSun && peaSun->id == 1000 && peaSun->hasStats && peaSun->sunCost == 150 && peaSun->damage == 30);
+    CHECK(peaSun && peaSun->attackIntervalSeconds == 1.5f && peaSun->productionIntervalSeconds == 25.0f);
+    CHECK(FusionFindReferencePlant231(1000)->damage==100&&FusionFindReferencePlant231(1000)->attackIntervalSeconds==5.0f);
+    CHECK(FusionFindReferencePlant231(934)==FusionFindPlant(934));
+    CHECK(std::strcmp(FusionFindPlantAlmanac(0)->nameUtf8,"Peashooter")==0);
+    CHECK(std::strcmp(FusionFindPlantAlmanac(0)->sourceFieldsSha256,"a5ff27409d9f0fa363115f8b27b51f209fe692300758cd79e2c33e5f7de7e4b1")==0);
+    CHECK(std::strcmp(FusionFindPlantAlmanac(1000)->nameUtf8,"Solar-shooter")==0);
+    CHECK(FusionFindPlantAlmanac(1000)!=FusionFindReferencePlantAlmanac231(1000));
+    const int source41Ids[]={0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,
+        1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182};
+    size_t source41Count=0;
+    for(size_t i=0;i<FusionPlantCount();++i)source41Count+=FusionUsesSource41Plant(FusionPlantAt(i)->id)?1:0;
+    CHECK(source41Count==29);
+    for(int id:source41Ids)CHECK(FusionUsesSource41Plant(id));
+    for(int id:{-1,1,22,934,1030,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
+    CHECK(std::strcmp(FusionFindPlant(934)->enumName,"SolarCabbage")==0);
+    CHECK(FusionFindPlant(1017)->damage==40);
+    CHECK(FusionFindPlant(1018)->attackIntervalSeconds==2.25f);
+    CHECK(FusionFindPlant(1025)->damage==30);
+    CHECK(FusionFindPlant(1026)->attackIntervalSeconds==1.5f);
+    CHECK(FusionFindPlant(1058)->damage==40);
+    CHECK(FusionFindBullet(105)&&std::strcmp(FusionFindBullet(105)->enumName,"Bullet_fireCherry")==0);
+    CHECK(FusionFindBullet(108)&&std::strcmp(FusionFindBullet(108)->enumName,"Bullet_redIronPea")==0);
+    CHECK(FusionFindBullet(109)&&std::strcmp(FusionFindBullet(109)->enumName,"Bullet_normalSun")==0);
+    CHECK(!FusionFindBullet(104)&&!FusionFindBullet(106)&&!FusionFindBullet(110));
     CHECK(FusionFindPlant(1192) && FusionFindPlant(1192)->id == 1192);
     for (int unknownStats : {257, 258, 800})
         CHECK(FusionFindPlant(unknownStats) && !FusionFindPlant(unknownStats)->hasStats);

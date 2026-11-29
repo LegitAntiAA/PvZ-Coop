@@ -91,6 +91,16 @@ void UpdateNativeShooterPhase(Plant* plant, const FusionShooterTimingProfile& pr
 bool DispatchNativeShooterEvents(Plant* plant)
 {
     if(NativePlantDisabled363(plant))return true;
+    if (auto* source=GetNativePlantData(plant); source && FusionUsesSource41Plant(source->kind))
+    {
+        const auto* profile=FindFusionSource41ShooterTimingProfile(source->kind,
+            source->kind==1025&&plant->mState==STATE_KERNELPULT_BUTTER?"shoot1":"shoot");
+        int initial=0;
+        if (profile && source->shootSeconds>=0 &&
+            TryGetFusionShooterShotCounter(*profile,source->animationSpeed,initial) &&
+            plant->mShootingCounter>0 && plant->mShootingCounter<=initial)
+            source->shootSeconds=float(initial-plant->mShootingCounter)*.01f;
+    }
     // Event callbacks sample animated source nodes before the one ordinary
     // phase update at the native tick tail. Mirror the real counter here;
     // do not advance idleSeconds or introduce another animation clock.

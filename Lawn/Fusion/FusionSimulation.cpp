@@ -181,7 +181,7 @@ FusionPlantingResult FusionSimulation::TryPlant(const FusionPlantRequest& reques
     if (request.cost > mState.sun) { result.status = FusionPlantingStatus::InsufficientSun; return result; }
     if (!CanAllocate(mState) || (!existing && mState.plants.size() >= kFusionMaxPlants))
     { result.status = FusionPlantingStatus::Capacity; return result; }
-    const FusionPlantDefinition* definition = FusionFindPlant(type);
+    const FusionPlantDefinition* definition = FusionFindReferencePlant231(type);
     if (!definition || !definition->hasStats) { result.status = FusionPlantingStatus::UnsupportedResult; return result; }
     FusionPlantState created;
     created.id = mState.nextId;
@@ -275,7 +275,7 @@ bool FusionSimulation::Step(float delta)
     const auto fail = [&]() { mState = std::move(before); return false; };
     for (FusionPlantState& plant : mState.plants)
     {
-        const FusionPlantDefinition& definition = *FusionFindPlant(plant.type);
+        const FusionPlantDefinition& definition = *FusionFindReferencePlant231(plant.type);
         const PlantPilot& pilot = *Pilot(plant.type);
         plant.animationTime = std::fmod(plant.animationTime + delta * plant.animationSpeed * pilot.idleSpeed, 2.0f);
         if (definition.attackIntervalSeconds > 0.0f)
@@ -467,7 +467,7 @@ bool FusionSimulation::ValidateSnapshot(const FusionSimulationState& state)
     const auto validId = [&](uint32_t id) { return id && id < state.nextId && ids.insert(id).second; };
     for (const FusionPlantState& plant : state.plants)
     {
-        const FusionPlantDefinition* definition = FusionFindPlant(plant.type);
+        const FusionPlantDefinition* definition = FusionFindReferencePlant231(plant.type);
         if (!Pilot(plant.type) || !definition || !definition->hasStats || !validId(plant.id) || plant.column >= state.columns || plant.row >= state.rows ||
             !cells.insert(plant.column * 256U + plant.row).second || plant.health < 1 || plant.health > definition->maxHealth ||
             !ValidOwner(plant.owner) || plant.randomOrigin > 10 || !InRange(plant.animationSpeed, 0.9f, 1.1f) ||

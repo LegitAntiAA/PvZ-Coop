@@ -1,3 +1,4 @@
+#include "../../Sexy.TodLib/TodFoley.h"
 #include "FusionNativeTravelConsumers369.h"
 #include <limits>
 #include "FusionNativeProjectileBuff369.h"
@@ -69,9 +70,45 @@ bool GetIncoming(Projectile* projectile, NativeProjectileData& data, bool& legac
     legacyPea = true;
     return true;
 }
+bool SourceFirePeas41(Plant* torch, Projectile* original, const NativeProjectileData& incoming,
+    const FusionTorchConversion& plan)
+{
+    auto* board=torch->mBoard;
+    NativeProjectileData data=incoming;
+    const int64_t actual=int64_t(incoming.damage)*plan.sourceDamageMultiplier+plan.sourceDamageAddition;
+    if (actual<=0 || actual>(std::numeric_limits<int>::max)()) return false;
+    data.kind=plan.kind; data.damage=int(actual); data.sunOnHit=plan.sunOnHit; data.fireState=plan.fireState;
+    data.sourceUnmodifiedDamage369=data.damage==plan.damage?0:plan.damage;
+    data.effectVariant=0;
+    data.lastTorchId=torch->mNetId; data.lastTorchToken=GetNativePlantData(torch)->instanceToken;
+    const auto type=NativeProjectileMetadataType(data);
+    if (!NativeProjectileMetadataValid(data,type,original->mMotionType) ||
+        board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,data.kind)) return false;
+    auto* fresh=board->AddProjectile(int(original->mPosX),int(original->mPosY),original->mRenderOrder,original->mRow,type);
+    if (!fresh) return false;
+    if (!fresh->mNetId) fresh->mNetId=board->NetAllocId();
+    if (!fresh->mNetId) { fresh->Die(); return false; }
+    fresh->mPosX=original->mPosX; fresh->mPosY=original->mPosY; fresh->mPosZ=original->mPosZ;
+    fresh->mX=original->mX; fresh->mY=original->mY; fresh->mShadowY=original->mShadowY;
+    fresh->mVelX=original->mVelX; fresh->mVelY=original->mVelY; fresh->mVelZ=original->mVelZ; fresh->mAccZ=original->mAccZ;
+    fresh->mMotionType=original->mMotionType; fresh->mOnHighGround=original->mOnHighGround;
+    fresh->mRotation=original->mRotation; fresh->mRotationSpeed=original->mRotationSpeed;
+    fresh->mProjectileAge=original->mProjectileAge;
+    fresh->mDamageRangeFlags=original->mDamageRangeFlags;
+    fresh->mOverrideColor=original->mOverrideColor; fresh->mFilterEffect=original->mFilterEffect;
+    if (!AttachNativeProjectile(board,fresh,data)) { fresh->Die(); return false; }
+    if (!InitializeNativeSource41ProjectileAnimation(fresh,data.kind)) { fresh->Die(); return false; }
+    if (plan.sourceSound) torch->mApp->PlayFoley(FOLEY_FIREPEA);
+    // Primary BoardAction.FirePeas invokes the old payload's conversion hook,
+    // then retires it only after the complete replacement has been created.
+    original->Die();
+    return true;
+}
+
 bool ReplaceProjectile(Plant* torch, Projectile* original, const NativeProjectileData& incoming,
     const FusionTorchConversion& plan)
 {
+    if (plan.source41) return SourceFirePeas41(torch,original,incoming,plan);
     Board* board = torch->mBoard;
     NativeProjectileData melted;
     melted.kind=plan.kind;melted.damage=plan.damage;melted.specialType=incoming.specialType;
@@ -127,10 +164,10 @@ bool TryConvertNativeTorchProjectile(Plant* torch,Projectile* projectile,uint16_
         candidate.fireState,candidate.specialType,projectile->mRow==torch->mRow,
         sourceTorchKind==1056&&candidate.isZombieBullet,projectile->mMotionType,
         candidate.lastTorchId,candidate.lastTorchToken,torch->mNetId,plant->instanceToken,plan,
-        candidate.kind==0&&candidate.effectVariant==1))return false;
+        candidate.kind==0&&candidate.effectVariant==1,FusionUsesSource41Plant(sourceTorchKind)))return false;
     if(plan.action==FusionTorchConversionAction::ThreeYellow)
     {
-        if(!EmitNativeFireThree(torch))return false;
+        if(!EmitNativeFireThree(torch,plan.source41?&candidate:nullptr))return false;
         projectile->Die();counted=true;return true;
     }
     if(plan.replace)

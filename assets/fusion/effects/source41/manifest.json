@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "ownerScope": "nativeFirstFamily41",
+  "sourceVersion": "4.1",
+  "plants": [
+    {
+      "kind": 902,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/Plants/TorchWood/UltimateTorch/UltimateTorchprefab.prefab",
+      "sourceModelSha256": "23b4d7444cc9d18e99a9b1ac4438494d718df7762b7ae79b8dc958a632786402",
+      "modelPackage": "batch-902"
+    },
+    {
+      "kind": 1052,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "sourceModelSha256": "1efa5c0be3047a78c6da6d283f115d2ce27802d4d9e06cbb54449ade1d168141",
+      "modelPackage": "batch-1052"
+    },
+    {
+      "kind": 1053,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/Plants/TorchWood/JalaTorch/JalaTorchprefab.prefab",
+      "sourceModelSha256": "080dde6d5e4630c227a306dc8a3a25350734a80961829c88d3ad9e266591b44f",
+      "modelPackage": "batch-1053"
+    }
+  ],
+  "projectiles": [
+    {
+      "modelKey": 3009,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puff.prefab",
+      "sourceModelSha256": "b58a50dde363f5755573bec466c2502fb1047a617052d008625f42037ff19b07",
+      "modelPackage": "projectile-source41-9"
+    },
+    {
+      "modelKey": 3013,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puffRandomColor.prefab",
+      "sourceModelSha256": "5fbd450e845e25eb508060467d08d29966e895fec4830c3bafaf3439703fbdc0",
+      "modelPackage": "projectile-colorfulpuff"
+    },
+    {
+      "modelKey": 3015,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPea.prefab",
+      "sourceModelSha256": "ac03fc884fdb0ca21939fa3eedb62ebb5882dca5db9275309fe851e96174987e",
+      "modelPackage": "projectile-snowpea"
+    },
+    {
+      "modelKey": 3021,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPuff.prefab",
+      "sourceModelSha256": "a728b86b169d8d88af52e2f13b1e6f9fb42964e804e3ce27dc39eb70c182b78b",
+      "modelPackage": "projectile-batch-21"
+    },
+    {
+      "modelKey": 3022,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_blackPuff.prefab",
+      "sourceModelSha256": "b69d109a63acaa70b686a5dfea6f5e11219e6957098fe7287f3151530d503ced",
+      "modelPackage": "projectile-batch-22"
+    },
+    {
+      "modelKey": 3024,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_iceDoom.prefab",
+      "sourceModelSha256": "eaee3be76b2146be9446b74c2d19e1b8f34bc164319c8a547b5ed6b31a33ae58",
+      "modelPackage": "projectile-batch-24"
+    },
+    {
+      "modelKey": 3097,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_extremeSnowPea.prefab",
+      "sourceModelSha256": "1bba4cf82d83c4057f03d478c9bf2fa1b7d8a542c0c3bfd8fda6e7dd7997a7a4",
+      "modelPackage": "projectile-batch-97"
+    }
+  ],
+  "bindings": [
+    {
+      "plantKind": 902,
+      "status": "Passed",
+      "sourcePrefab": "Resources/Plants/TorchWood/UltimateTorch/UltimateTorchprefab.prefab",
+      "sourcePrefabSha256": "0e6b2e6e11b9a02e024fefba3d7a275f3398a7ff9a6a9ff32813fa520f510b9c",
+      "sourceModelSha256": "23b4d7444cc9d18e99a9b1ac4438494d718df7762b7ae79b8dc958a632786402",
+      "sourceParticleFileId": 198705390221481576,
+      "sourceRendererFileId": 199977153420339851,
+      "serializedParticleSha256": "f6125d997aa5a467ffd6100d0fe20307e1e61b3259cdfae1bcfac347f5952995",
+      "serializedRendererSha256": "5acb900237f6c3e7c0486b1f69ff0fdd31217981f2da4c9975e5d7dba2012359",
+      "nodePath": "particle_fire",
+      "resourceKind": 7000,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "plantKind": 1052,
+      "status": "Passed",
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "sourcePrefabSha256": "b4768501424dbc6a433c987c578f6eef2aaa40ecb2c0a33245f6671b594b556f",
+      "sourceModelSha256": "1efa5c0be3047a78c6da6d283f115d2ce27802d4d9e06cbb54449ade1d168141",
+      "sourceParticleFileId": 198302127217294661,
+      "sourceRendererFileId": 199969106005120503,
+      "serializedParticleSha256": "216865c20d41e89a02e0fd029aa0aa2e4082a5a20acf9f00d1625765cdcbaa9b",
+      "serializedRendererSha256": "c3a93d822aa283b568b2c4a77f95d086eb7104af2e529462468d85c6a1c04c3e",
+      "nodePath": "Torchwood_body/FireParticle2",
+      "resourceKind": 7001,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "plantKind": 1052,
+      "status": "Passed",
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "sourcePrefabSha256": "b4768501424dbc6a433c987c578f6eef2aaa40ecb2c0a33245f6671b594b556f",
+      "sourceModelSha256": "1efa5c0be3047a78c6da6d283f115d2ce27802d4d9e06cbb54449ade1d168141",
+      "sourceParticleFileId": 198621510681728303,
+      "sourceRendererFileId": 199632457200066912,
+      "serializedParticleSha256": "bba942089b30f9fdeaceca76f40a2abe306d471f4acf23dc40d7b14428d596a7",
+      "serializedRendererSha256": "d9f9d94d9b7b14c87954a8faf551fe8a757d0f984c725a277beede71c9c33ab8",
+      "nodePath": "Torchwood_body/FireParticle1",
+      "resourceKind": 7002,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "plantKind": 1053,
+      "status": "Passed",
+      "sourcePrefab": "Resources/Plants/TorchWood/JalaTorch/JalaTorchprefab.prefab",
+      "sourcePrefabSha256": "87f7c1bcd6246fe1b4fb59f16d6289a43f574cc5c1cdc7078b5ae8966940b143",
+      "sourceModelSha256": "080dde6d5e4630c227a306dc8a3a25350734a80961829c88d3ad9e266591b44f",
+      "sourceParticleFileId": 198161607090078389,
+      "sourceRendererFileId": 199002669891404536,
+      "serializedParticleSha256": "b31fc6d365111f53448cf4468c54fa380b73899a5e285e5fbdf1b460b449c683",
+      "serializedRendererSha256": "19fee7321a1ede1ff8dc75042bd8ef81e4876f5370cc1e659d5419de1cef67dd",
+      "nodePath": "Torchwood_body/FireParticle",
+      "resourceKind": 7003,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3009,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puff.prefab",
+      "sourcePrefabSha256": "0aadc9edc5078f81eccb64e1550a62faea1a37e1800f4ea8a37abf5aaff057b8",
+      "sourceModelSha256": "b58a50dde363f5755573bec466c2502fb1047a617052d008625f42037ff19b07",
+      "sourceParticleFileId": 198243736805655561,
+      "sourceRendererFileId": 199061268324235159,
+      "serializedParticleSha256": "a7370be500f8d5d7e20026da2bf2913f472f0d411f87d9e4cb7cadc276c8f33b",
+      "serializedRendererSha256": "5acb900237f6c3e7c0486b1f69ff0fdd31217981f2da4c9975e5d7dba2012359",
+      "nodePath": "Particle System",
+      "resourceKind": 7004,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3013,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puffRandomColor.prefab",
+      "sourcePrefabSha256": "1b9f890f29c1bf0faed508eef52ba133d549043a9e78a14f8f9667f250f450d9",
+      "sourceModelSha256": "5fbd450e845e25eb508060467d08d29966e895fec4830c3bafaf3439703fbdc0",
+      "sourceParticleFileId": 198243736805655561,
+      "sourceRendererFileId": 199061268324235159,
+      "serializedParticleSha256": "a7370be500f8d5d7e20026da2bf2913f472f0d411f87d9e4cb7cadc276c8f33b",
+      "serializedRendererSha256": "5acb900237f6c3e7c0486b1f69ff0fdd31217981f2da4c9975e5d7dba2012359",
+      "nodePath": "Particle System",
+      "resourceKind": 7005,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3015,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPea.prefab",
+      "sourcePrefabSha256": "96eb0637a6e285d0db2ec64330216e8e9153d3538e5cd636b4382fb222f432a5",
+      "sourceModelSha256": "ac03fc884fdb0ca21939fa3eedb62ebb5882dca5db9275309fe851e96174987e",
+      "sourceParticleFileId": 198709867586078768,
+      "sourceRendererFileId": 199044625135789424,
+      "serializedParticleSha256": "0120947112a9017152f9d9f5bc08416327195af5533eb780158b05b005a417dd",
+      "serializedRendererSha256": "f845a3b37fc229f0e71d57db5dc160a3560939ab3eb042be1ec834e0dd0331de",
+      "nodePath": "Bullet_snowPea/Particle System",
+      "resourceKind": 7006,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3021,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPuff.prefab",
+      "sourcePrefabSha256": "b52b6b5ab13234fa7de59178207c3514f0fdb6d881b66a77030e1ba8c998eec9",
+      "sourceModelSha256": "a728b86b169d8d88af52e2f13b1e6f9fb42964e804e3ce27dc39eb70c182b78b",
+      "sourceParticleFileId": 198243736805655561,
+      "sourceRendererFileId": 199061268324235159,
+      "serializedParticleSha256": "54b1326cd5bcfcc398d4540485d3fd3716493322b12514029210f62c7e0a881f",
+      "serializedRendererSha256": "5acb900237f6c3e7c0486b1f69ff0fdd31217981f2da4c9975e5d7dba2012359",
+      "nodePath": "Particle System",
+      "resourceKind": 7007,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3022,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_blackPuff.prefab",
+      "sourcePrefabSha256": "cdc82beb6a5b0b312b0675fd74e4a15e947deced16b94dd26f2b20e22af793d9",
+      "sourceModelSha256": "b69d109a63acaa70b686a5dfea6f5e11219e6957098fe7287f3151530d503ced",
+      "sourceParticleFileId": 198243736805655561,
+      "sourceRendererFileId": 199061268324235159,
+      "serializedParticleSha256": "8a2fb1bb07ae33ef67fe9770dcb40a900dabbfd04822a5491709b6882b3f14e3",
+      "serializedRendererSha256": "5acb900237f6c3e7c0486b1f69ff0fdd31217981f2da4c9975e5d7dba2012359",
+      "nodePath": "Particle System",
+      "resourceKind": 7008,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3024,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_iceDoom.prefab",
+      "sourcePrefabSha256": "b32a8ffcc4e69b91cd6075c854f20e84163fbdbb068dd52b245add520c5325c7",
+      "sourceModelSha256": "eaee3be76b2146be9446b74c2d19e1b8f34bc164319c8a547b5ed6b31a33ae58",
+      "sourceParticleFileId": 198061268324235159,
+      "sourceRendererFileId": 199587765826080250,
+      "serializedParticleSha256": "8b2aeb26585d00fd59e51a6f6ccca5945389671ee92fabe6c878721230c86ed9",
+      "serializedRendererSha256": "f32713a108d4307b124240baccfa67f742355f107a908bb30f50b7bbbbe5791e",
+      "nodePath": "Particle System",
+      "resourceKind": 7009,
+      "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3097,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_extremeSnowPea.prefab",
+      "sourcePrefabSha256": "d502fcc0cb18a1beff126dbd47bbf864a846066f4b1d1586baec64abc7e181b4",
+      "sourceModelSha256": "1bba4cf82d83c4057f03d478c9bf2fa1b7d8a542c0c3bfd8fda6e7dd7997a7a4",
+      "sourceParticleFileId": 198061268324235159,
+      "sourceRendererFileId": 199587765826080250,
+      "serializedParticleSha256": "8b2aeb26585d00fd59e51a6f6ccca5945389671ee92fabe6c878721230c86ed9",
+      "serializedRendererSha256": "f32713a108d4307b124240baccfa67f742355f107a908bb30f50b7bbbbe5791e",
+      "nodePath": "Particle System",
+      "resourceKind": 7010,
+      "defaultEmissionEnabled": true
+    }
+  ],
+  "resources": [
+    {
+      "resourceKind": 7000,
+      "status": "Passed",
+      "package": "7000/effect.json",
+      "effectSha256": "1deee2341d5753378eef7ef91c84392d1642d1df0bcd86528ed45f63fb94bfb5",
+      "sourcePrefab": "Resources/Plants/TorchWood/UltimateTorch/UltimateTorchprefab.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7001,
+      "status": "Passed",
+      "package": "7001/effect.json",
+      "effectSha256": "4fbac91d70bedbfb52e3d6fed55b6c622e8f1e5e3c537cc35c0a45ff5865ca15",
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7002,
+      "status": "Passed",
+      "package": "7002/effect.json",
+      "effectSha256": "169b273bc82abff70712c3dc844089e8737d0af21e2f5b83c5bede1dc76704c8",
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7003,
+      "status": "Passed",
+      "package": "7003/effect.json",
+      "effectSha256": "526c10d5762e9bd06b5fccbe6921d24763b823741680b88cea3b523224ba6fed",
+      "sourcePrefab": "Resources/Plants/TorchWood/JalaTorch/JalaTorchprefab.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7004,
+      "status": "Passed",
+      "package": "7004/effect.json",
+      "effectSha256": "16da104b86554c071b58a54a874b76cab8cbc3c733c532f9ae88d3c3277c1a3c",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puff.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7005,
+      "status": "Passed",
+      "package": "7005/effect.json",
+      "effectSha256": "091e658dc912e9d0cfe9981dde595db68718e3f7de94e43e4ac71aae4056cf99",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puffRandomColor.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7006,
+      "status": "Passed",
+      "package": "7006/effect.json",
+      "effectSha256": "5c315cf8e53a0ba11df72367bc4ec03d1e5358cd0bb3a6c8e00a4d441e84463f",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPea.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7007,
+      "status": "Passed",
+      "package": "7007/effect.json",
+      "effectSha256": "2f1d69b692a72b7b131c70169a1732b01d59c3c39a33af1b11387b59bc4ced65",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPuff.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7008,
+      "status": "Passed",
+      "package": "7008/effect.json",
+      "effectSha256": "874623d340c290b1228aba2ec4c7d06000ddafd2f6726284f585eaa88706134c",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_blackPuff.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7009,
+      "status": "Passed",
+      "package": "7009/effect.json",
+      "effectSha256": "a9454fff7da6f0a1f38d1ccae7139d6f95e54c59c520866897a7b5f98f6a579d",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_iceDoom.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 7010,
+      "status": "Passed",
+      "package": "7010/effect.json",
+      "effectSha256": "0ffa8c4098f7999fc440fab0b7e7da384b536257394c9ac209497ceb7b9ba881",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_extremeSnowPea.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 19,
+      "status": "Passed",
+      "package": "19/effect.json",
+      "effectSha256": "d172b1c0a71e14a2a18bdee1650235d6766b58651848bb1f16dcbc7d35a4b397",
+      "sourcePrefab": "Resources/particle/prefabs/Fume.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 21,
+      "status": "Passed",
+      "package": "21/effect.json",
+      "effectSha256": "9f330a2a5bbb5dd80c27e77303cfbbc76a466b21952bca066407ca0365152828",
+      "sourcePrefab": "Resources/particle/prefabs/FumeColorful.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 30,
+      "status": "Passed",
+      "package": "30/effect.json",
+      "effectSha256": "7837212e799d3edb705ee0383bf104748a548a2a62bbaa911c68ae59ba169828",
+      "sourcePrefab": "Resources/particle/prefabs/FumeIce.prefab",
+      "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    }
+  ],
+  "validation": {
+    "nativeLoad": "Not executed",
+    "runtime": "Not executed",
+    "shaderBoundary": "native-alpha projection;7001/7002compiled stencil NOT decoded/equivalent; ordinary19 continuous birth order NOT Unity-runtime verified"
+  }
+}

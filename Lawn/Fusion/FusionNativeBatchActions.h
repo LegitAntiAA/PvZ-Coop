@@ -41,6 +41,8 @@ bool GetNativeBatchProjectileCenter(const Projectile* projectile, float& x, floa
 // Called from Projectile.UpdateNormalMotion's movement branch. Only changes
 // existing velocity/position once; normal shared collision remains its caller.
 bool MoveNativeBatchProjectile(Projectile* projectile);
+bool IsNativeSource41Projectile(const Projectile* projectile);
+bool MoveNativeSource41Projectile(Projectile* projectile);
 bool ApplyNativeBatchProjectileImpact(Projectile* projectile, Zombie* zombie);
 bool GetNativeBatchProjectileRect(const Projectile* projectile, Sexy::Rect& rect);
 bool NativeBatchProjectileCanHit(const Projectile* projectile, Zombie* zombie);

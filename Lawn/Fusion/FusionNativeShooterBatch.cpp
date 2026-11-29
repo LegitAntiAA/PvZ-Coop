@@ -37,6 +37,7 @@
 #include "../../Sexy.TodLib/TodCommon.h"
 #include "../../Sexy.TodLib/TodFoley.h"
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <algorithm>
 #include <vector>
@@ -156,6 +157,11 @@ Projectile* Emit(Plant* plant,uint16_t payload,int damage,uint8_t way,float mx,f
     const auto sourceKind=GetNativePlantData(plant)->kind;
     const bool extended=sourceKind==1079||sourceKind==1081||sourceKind==1005||sourceKind==901||sourceKind==907||sourceKind==933;
     x+=mx*(extended?float(kFusionBasePixelsX):60.f);y-=my*(extended?float(kFusionBasePixelsY):60.f);
+    if (FusionUsesSource41Plant(sourceKind))
+    {
+        if (!GetNativeSourcePlantNodePoint(plant,FindFusionSource41ShooterTimingProfile(sourceKind)->muzzleNodePath,x,y)) return nullptr;
+        x+=float(.1*kFusionBasePixelsX); damage=FusionFindPlant(sourceKind)->damage;
+    }
     NativeProjectileData data;data.kind=payload;data.damage=damage;data.specialType=way;data.effectVariant=variant;
     const auto type=NativeProjectileMetadataType(data);
     const auto motion=NativeProjectileMetadataMotion(data);
@@ -519,7 +525,7 @@ bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
     if(IsNativeShooter267Projectile(p))return true;
     const auto* d=GetNativeProjectileData(p);if(!d)return false;
-    const bool family=(d->kind==39&&NativeProjectileValidationDamage369(*d)==40)||d->kind==3||d->kind==23||d->kind==38||d->kind==40||d->kind==100||d->kind==11||d->kind==90||d->kind==46||d->kind==92||d->kind==95||d->kind==102||
+    const bool family=(d->kind==39&&NativeProjectileValidationDamage369(*d)==40)||d->kind==3||d->kind==23||d->kind==38||d->kind==40||d->kind==100||d->kind==11||d->kind==90||d->kind==108||d->kind==46||d->kind==92||d->kind==95||d->kind==102||
         ((d->kind==0||d->kind==15||d->kind==97)&&d->specialType>=15);
     // Admission is shared with allocation and FNS, including IceTorch stamps
     // on unheated cold payloads and heated Rage projectiles retaining way15.
@@ -531,6 +537,7 @@ bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
     if(IsNativeShooter267Projectile(p))return GetNativeShooter267ProjectileRect(p,rect);
     if(!IsNativeShooterBatchProjectile(p))return false;const auto* d=GetNativeProjectileData(p);
+    if(d->kind==108)return GetNativeSource41ProjectileRect(p,rect);
     FusionRecipientRect r;
     if(d->kind==46||d->kind==40||d->kind==39)
     {
@@ -565,6 +572,7 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
 {
     if(IsNativeShooter267Projectile(p))return MoveNativeShooter267Projectile(p);
     if(!IsNativeShooterBatchProjectile(p))return false;if(!Host(p)||p->mDead)return true;
+    if(MoveNativeSource41Projectile(p))return true;
     if(NativeShooterBatchProjectileExpired(p)){Retire(p);return true;}
     if(GetNativeProjectileData(p)->kind==40)TrackLanternStar(p);
     p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY+=p->mVelY;return true;
@@ -634,11 +642,16 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
         return true;
     }
     int damage=data.damage;
-    if(data.kind==11||data.kind==90||data.kind==46)
+    if(data.kind==11||data.kind==90||data.kind==108||data.kind==46)
     {
+        static const bool smoke41=[](){const char* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE41_29");return flag&&flag[0]=='1'&&!flag[1];}();
+        const bool traceImpact=data.kind==108&&smoke41;
+        const int64_t before=traceImpact?int64_t(z->mBodyHealth)+z->mHelmHealth+z->mShieldHealth:0;
         // Both IronPea IDs11/90 and IronStar46 add source secondArmorHealth.
         if(!TryGetFusionIronDamage(damage,z->mShieldHealth,damage)){Retire(p);return true;}
         z->TakeDamage(damage,0U);
+        if(traceImpact)LawnNet::NetTrace("SMOKE_SOURCE41_IMPACT payload=108 id=%u target=%u nominal=%d applied=%lld nativeContact=1",
+            p->mNetId,z->mNetId,damage,static_cast<long long>(before-int64_t(z->mBodyHealth)-z->mHelmHealth-z->mShieldHealth));
         if(data.kind!=46&&!z->mDead)
         {
             float zx=0,zy=0;

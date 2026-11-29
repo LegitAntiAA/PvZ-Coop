@@ -499,6 +499,7 @@ void Projectile::CheckForCollision()
 	Zombie* aTargetZombie = mMotionType == ProjectileMotion::MOTION_HOMING ?  mBoard->ZombieTryToGet(mTargetZombieID) : nullptr;
 
 	if (!LawnFusion::IsNativeTimedPeaProjectile(this) && !LawnFusion::IsNativePuffProjectile(this) &&
+        !LawnFusion::IsNativeSource41Projectile(this) &&
 		(mPosX > WIDE_BOARD_WIDTH && mProjectileType != ProjectileType::PROJECTILE_ZOMBIE_PEA || mPosX + mWidth < 0) && !aTargetZombie)
 	{
 		Die();
@@ -1016,7 +1017,11 @@ void Projectile::UpdateNormalMotion()
 		if (!mDead) CheckForCollision();
 		return; // Grass rolling has its own land clamp, not Pea high-ground impact.
 	}
-	if (LawnFusion::MoveNativeBatchProjectile(this))
+	if (LawnFusion::MoveNativeSource41Projectile(this))
+	{
+		if (mDead) return;
+	}
+	else if (LawnFusion::MoveNativeBatchProjectile(this))
 	{
 		if (mDead) return;
 	}
@@ -1161,7 +1166,8 @@ void Projectile::UpdateNormalMotion()
 	CheckForCollision();
 	// Source controllers own their launch planes and retirement. A Three shot
 	// can start between native rows without hitting an imaginary ground step.
-	if (!LawnFusion::IsNativeTimedPeaProjectile(this) && !LawnFusion::IsNativeBatchProjectile(this)) CheckForHighGround();
+	if (!LawnFusion::IsNativeTimedPeaProjectile(this) && !LawnFusion::IsNativeBatchProjectile(this) &&
+        !LawnFusion::IsNativeSource41Projectile(this)) CheckForHighGround();
 }
 
 //0x46DC70
@@ -1349,6 +1355,14 @@ void Projectile::DoImpact(Zombie* theZombie)
 		lightRect = lightRect.Intersection(screenRect);
 		mBoard->mLightSourceV.push_back(std::make_pair(50, lightRect));
 	}*/
+
+	// Source4.1 PeaSun awards its third-shot LittleSun before damage.
+	// Legacy/Travel-scaled tuples retain the ordinary impact callback below.
+	if (const auto* source=LawnFusion::GetNativeProjectileData(this);
+		theZombie && LawnFusion::FusionUsesSource41Plant(1000) && source &&
+		!source->sourceUnmodifiedDamage369 && source->kind==8 && source->damage==30 &&
+		source->sunOnHit==5 && !source->fireState && !source->specialType)
+		LawnFusion::NativeProjectileHit(this,true);
 
 	if (IsSplashDamage(theZombie))
 	{
@@ -1943,6 +1957,8 @@ void Projectile::Die()
 //0x46EBC0
 Rect Projectile::GetProjectileRect()
 {
+    Sexy::Rect source41Rect;
+    if(LawnFusion::GetNativeSource41ProjectileRect(this,source41Rect))return source41Rect;
 	Rect aNativeCherryRect;
     if(LawnFusion::GetNativeSourceObstacle313Rect(this,aNativeCherryRect))return aNativeCherryRect;
     if(LawnFusion::GetNativeWorldRemainder269Source91Rect(this,aNativeCherryRect)||LawnFusion::GetNativeLastPlants269KelpProjectileRect(this,aNativeCherryRect))return aNativeCherryRect;

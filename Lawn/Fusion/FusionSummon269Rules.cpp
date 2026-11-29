@@ -165,13 +165,18 @@ const FusionShooterTimingProfile hypnoTiming[]={
 }
 const FusionShooterTimingProfile* FindFusionHypno269TimingProfile(uint16_t kind,int status)
 {
-    if(kind==1026)return status==0?&hypnoTiming[0]:nullptr;
+    if(kind==1026)
+    {
+        if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind)) return status==0?profile:nullptr;
+        return status==0?&hypnoTiming[0]:nullptr;
+    }
     if(kind!=924)return nullptr;
     return status==0?&hypnoTiming[1]:status==4?&hypnoTiming[2]:status==5?&hypnoTiming[3]:nullptr;
 }
 const FusionShooterTimingProfile* FindFusionHypno269TimingProfile(uint16_t kind,const char* state)
 {
     if(!state)return nullptr;
+    if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind,state)) return profile;
     for(const auto& profile:hypnoTiming)if(profile.kind==kind&&std::strcmp(profile.visualState,state)==0)return &profile;
     return nullptr;
 }

@@ -9,7 +9,7 @@ namespace LawnFusion
 using FusionPlantId = uint16_t;
 constexpr FusionPlantId kFusionNoPlant = 0xffff;
 
-// Original Fusion 2.3.1 identifiers, never Classic SeedType ordinals.
+// Source Fusion identifiers, never Classic SeedType ordinals.
 // Catalog membership describes source data, not an implemented ability or unlock.
 struct FusionPlantDefinition
 {
@@ -56,6 +56,7 @@ struct FusionAlmanacEntry
 };
 
 const FusionAlmanacEntry* FusionFindPlantAlmanac(int id);
+const FusionAlmanacEntry* FusionFindReferencePlantAlmanac231(int id);
 const FusionAlmanacEntry* FusionPlantAlmanacAt(size_t index);
 size_t FusionPlantAlmanacCount();
 const FusionAlmanacEntry* FusionFindZombieAlmanac(int id);
@@ -63,6 +64,10 @@ const FusionAlmanacEntry* FusionZombieAlmanacAt(size_t index);
 size_t FusionZombieAlmanacCount();
 
 const FusionPlantDefinition* FusionFindPlant(int id);
+// Only the explicitly migrated 4.1 cohort uses its new behavior and data.
+bool FusionUsesSource41Plant(int id);
+// Frozen 2.3.1 reference simulation only; native gameplay uses FusionFindPlant.
+const FusionPlantDefinition* FusionFindReferencePlant231(int id);
 const FusionPlantDefinition* FusionPlantAt(size_t index);
 size_t FusionPlantCount();
 const FusionEntityName* FusionFindZombie(int id);

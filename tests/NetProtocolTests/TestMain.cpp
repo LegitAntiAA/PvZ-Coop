@@ -21,6 +21,8 @@ int RunFusionNextZombie343Tests(int&);
 #include "NetMysteryTests.h"
 #include "NetEndlessWeatherTests.h"
 #include "FusionCatalogTests.h"
+#include "FusionAlmanac41Tests.h"
+#include "FusionSource41CohortTests.h"
 #include "FusionCherryTests.h"
 #include "FusionPotatoTests.h"
 #include "FusionCherryShooterTests.h"
@@ -1036,6 +1038,7 @@ void TestSpectatorAuthorityAndStrokeLifetime()
 
 int main(int argc, char** argv)
 {
+	std::setvbuf(stdout,nullptr,_IONBF,0);
 	if (argc == 2 && std::strcmp(argv[1], "--config-path-probe") == 0)
 	{
 		LawnNet::NetConfig aConfig;
@@ -1104,6 +1107,12 @@ int main(int argc, char** argv)
 	const auto aFusionCatalogResult = RunFusionCatalogTests();
 	gChecks += aFusionCatalogResult.mChecks;
 	gFailures += aFusionCatalogResult.mFailures;
+	const auto aFusionAlmanac41Result=RunFusionAlmanac41Tests();
+	gChecks+=aFusionAlmanac41Result.mChecks;
+	gFailures+=aFusionAlmanac41Result.mFailures;
+	const auto aFusionSource41Result = RunFusionSource41CohortTests();
+	gChecks += aFusionSource41Result.mChecks;
+	gFailures += aFusionSource41Result.mFailures;
 	const auto aFusionCherryResult = RunFusionCherryTests();
 	gChecks += aFusionCherryResult.mChecks;
 	gFailures += aFusionCherryResult.mFailures;

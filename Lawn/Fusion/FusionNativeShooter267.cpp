@@ -254,7 +254,7 @@ void Torch(Plant* p)
                 auto hot=data;hot.damage*=2;if(hot.sourceUnmodifiedDamage369)hot.sourceUnmodifiedDamage369*=2;hot.fireState=1;hot.lastTorchId=p->mNetId;hot.lastTorchToken=pd->instanceToken;
                 if(AttachNativeProjectile(p->mBoard,q,hot))LawnNet::NetTrace("Fusion native Shooter267 heat87 plant=%u projectile=%u damage=%d",p->mNetId,q->mNetId,hot.damage);
             }
-            else if(data.kind==11&&!data.effectVariant)
+            else if(data.kind==11&&!data.effectVariant&&!FusionUsesSource41Plant(902))
             {
                 auto hot=data;hot.damage=320;hot.sourceUnmodifiedDamage369=0;hot.effectVariant=1;hot.lastTorchId=p->mNetId;hot.lastTorchToken=pd->instanceToken;
                 AttachNativeProjectile(p->mBoard,q,hot);

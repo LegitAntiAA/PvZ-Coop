@@ -18,7 +18,7 @@ struct FusionBatchActionProfile
     double muzzleYFromShadow = 0;
 };
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind);
-bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shotCount,uint16_t rageTicks,uint16_t bagCount,uint8_t mode);
+bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shotCount,uint16_t rageTicks,uint16_t bagCount,uint8_t mode,bool source41=false);
 struct FusionScaredyFearTiming { int lowering=0, event=0, raising=0; };
 bool TryGetFusionScaredyFearTiming(uint16_t kind,float animationSpeed,FusionScaredyFearTiming& result);
 struct FusionCaltropStrikeProfile
@@ -47,6 +47,8 @@ constexpr uint8_t kFusionThreeLower = 4;
 bool FusionBatchProjectileMetadataValid(uint16_t kind, int damage, int sunOnHit,
     uint8_t specialType, uint8_t effectVariant, int nativeMotion);
 bool TryGetFusionThreeVerticalStep(uint8_t specialType, int ageTicks, float& pixels);
+// Same projection on target/current Y cancels; output is one native100Hz step.
+bool TryGetFusionSource41ThreeStep(float targetY, float currentY, float normalSpeed, float& step);
 bool FusionBatchShooterCanAcquire(uint16_t kind, int sourceStatus, int rowDelta,
     bool mindControlled, bool beforeDying, double deltaX, double visionDeltaX);
 struct FusionBatchArea { double x = 0, y = 0, width = 0, height = 0; };

@@ -104,11 +104,18 @@ bool SpawnRight(Plant* p,uint16_t kind,int first)
     return false;
 }
 Projectile* Emit(Plant* p,uint16_t kind,int damage,int row,uint8_t special,
-    float x,float y,uint8_t fire=0)
+    float x,float y,uint8_t fire=0,const NativeProjectileData* inherited=nullptr)
 {
     auto* b=p->mBoard;
     NativeProjectileData data;data.kind=kind;data.damage=damage;data.specialType=special;data.fireState=fire;
-    if(fire){data.lastTorchId=p->mNetId;data.lastTorchToken=GetNativePlantData(p)->instanceToken;data.effectVariant=kind==0?1:0;}
+    if(fire){data.lastTorchId=p->mNetId;data.lastTorchToken=GetNativePlantData(p)->instanceToken;data.effectVariant=kind==0&&!inherited?1:0;}
+    if (inherited)
+    {
+        const int base=NativeProjectileValidationDamage369(*inherited)+20;
+        data.damage=inherited->damage+20;
+        data.sourceUnmodifiedDamage369=data.damage==base?0:base;
+        data.isZombieBullet=inherited->isZombieBullet;
+    }
     const auto type=fire?PROJECTILE_FIREBALL:PROJECTILE_PEA;
     const auto motion=special==3||special==4?MOTION_THREEPEATER:MOTION_STRAIGHT;
     if(!NativeProjectileMetadataValid(data,type,motion))return nullptr;
@@ -245,7 +252,33 @@ int GetNativeFireLightLevel(const Plant* p)
     }
     return level;
 }
-bool EmitNativeFireThree(Plant* p){return EmitThree(p,0,30,true);}
+bool EmitNativeFireThree(Plant* p,const NativeProjectileData* inherited)
+{
+    if (!FusionUsesSource41Plant(1055) || !inherited) return EmitThree(p,0,30,true);
+    auto* data=GetNativePlantData(p);
+    if (!data || !Playing(p) || p->mDead || data->batchShotCount>2) return false;
+    const int count=data->batchShotCount+1;
+    if (p->mBoard->mProjectiles.mSize+count>p->mBoard->mProjectiles.mMaxSize ||
+        !EnsureNativeProjectileVisuals(p->mBoard,0)) return false;
+    float x=0,y=0; if (!GetNativeSourcePlantNodePoint(p,"",x,y)) return false;
+    const int rows=GetNativeFusionRowCount(p->mBoard);
+    std::vector<Projectile*> staged;
+    auto emit=[&](int row,uint8_t phase,float shift)
+    {
+        auto* shot=Emit(p,0,NativeProjectileValidationDamage369(*inherited)+20,row,phase,x+shift,y,1,inherited);
+        if (shot) staged.push_back(shot);
+        return shot!=nullptr;
+    };
+    bool complete=true;
+    if (data->batchShotCount!=1) complete=emit(p->mRow,0,0);
+    if (data->batchShotCount!=0)
+    {
+        complete=emit(p->mRow?p->mRow-1:p->mRow,p->mRow?kFusionThreeUpper:0,p->mRow?0:float(.5*PX))&&complete;
+        complete=emit(p->mRow+1<rows?p->mRow+1:p->mRow,p->mRow+1<rows?kFusionThreeLower:0,p->mRow+1<rows?0:float(.5*PX))&&complete;
+    }
+    if (!complete) { for (auto* shot:staged) shot->Die(); return false; }
+    data->batchShotCount=(data->batchShotCount+1)%3; return true;
+}
 void NativeFireConversionCommitted(Plant* p)
 {
     NativeCherryTorch269ConversionCommitted(p);

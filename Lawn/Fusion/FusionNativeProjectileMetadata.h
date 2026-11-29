@@ -93,7 +93,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if (data.kind == 92) return MOTION_PUFF;
     if (data.kind == 28 && data.specialType == 1) return MOTION_LOBBED;
     if (data.kind == 12 && (data.specialType == kFusionThreeUpper || data.specialType == kFusionThreeLower)) return MOTION_THREEPEATER;
-    if ((data.kind == 0 || data.kind == 15 || data.kind == 97) &&
+    if ((data.kind == 0 || data.kind == 15 || data.kind == 97 || data.kind==105 || data.kind==108 || data.kind==109) &&
         (data.specialType == kFusionThreeUpper || data.specialType == kFusionThreeLower))
         return MOTION_THREEPEATER;
     if (FindFusionLobberProjectileProfile(data.kind)) return MOTION_LOBBED;
@@ -178,6 +178,10 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     if ((data.kind == 2 || data.kind == 8) && motion != MOTION_STRAIGHT) return false;
     if (!FusionFireProjectileMetadataValid(data.kind,data.damage,data.sunOnHit,data.fireState,
         data.lastTorchId,data.lastTorchToken,type,data.kind == 0 && data.effectVariant == 1)) return false;
+    if(data.kind==105||data.kind==108||data.kind==109)
+        return ((data.specialType==0||data.specialType==2)&&motion==MOTION_STRAIGHT)||
+            (data.specialType==1&&motion==MOTION_BACKWARDS)||
+            ((data.specialType==kFusionThreeUpper||data.specialType==kFusionThreeLower)&&motion==MOTION_THREEPEATER);
     if (FindFusionStraightProjectileProfile(data.kind))
         return FusionSplitProjectilePhaseValid(data.kind,data.specialType,motion);
     return !data.specialType && (!FindFusionLobberProjectileProfile(data.kind) || motion == MOTION_LOBBED);

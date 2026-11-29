@@ -111,7 +111,12 @@ void RejectAtomically(LawnNet::NetBuffer forged,std::source_location caller=std:
     previous.garlicZombies.push_back({701,{LawnFusion::GarlicActionPhase::Waiting,true,44,0,32,-1,-1,0,0}});
     LawnNet::NetBuffer native; native.WriteU8(0x99);
     const bool accepted=LawnFusion::DecodeNativeSnapshot(prefixed,eligible,19,previous,native);
-    if(accepted)std::printf("    Unexpected accepted malformed vector caller=%u\n",caller.line());
+    if(accepted)
+    {
+        std::printf("    Unexpected accepted malformed vector caller=%u\n",caller.line());
+        for(const auto& p:previous.projectiles)std::printf("    Projectile kind=%u damage=%d fire=%u special=%u variant=%u\n",
+            p.data.kind,p.data.damage,p.data.fireState,p.data.specialType,p.data.effectVariant);
+    }
     CHECK(!accepted);
     CHECK(prefixed.mReadPos==1 && prefixed.mData==input && previous.epoch==777 && previous.money==321 &&
         previous.coins.size()==1 && previous.coins[0].data.value==5 && !previous.coins[0].data.money &&
@@ -222,10 +227,14 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(!nativeBank.Open(32,1,largePool,3,0) && nativeBank.State().epoch==31);
     CHECK(!nativeBank.Open(32,1,largePool,3,kFusionBankCapacity+1) && nativeBank.State().epoch==31);
     const auto source = Example();
-    CHECK(ValidateNativeSnapshotFrame(source, eligible));
+    const bool sourceValid=ValidateNativeSnapshotFrame(source,eligible);
+    CHECK(sourceValid);
+    if(!sourceValid)return result;
     NetBuffer body; body.WriteU32(0x12345678); body.WriteU8(0x42);
     const auto original = body.mData;
-    CHECK(EncodeNativeSnapshot(source, eligible, body));
+    const bool sourceEncoded=EncodeNativeSnapshot(source,eligible,body);
+    CHECK(sourceEncoded);
+    if(!sourceEncoded)return result;
     CHECK(body.Size() > original.size());
     constexpr auto empty313Golden=[]
     {
@@ -239,13 +248,32 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     NativeSnapshotFrame decoded;
     NetBuffer native;
     NetBuffer wire = body;
-    CHECK(DecodeNativeSnapshot(wire, eligible, 19, decoded, native));
+    const bool sourceDecoded=DecodeNativeSnapshot(wire,eligible,19,decoded,native);
+    CHECK(sourceDecoded);
+    if(!sourceDecoded)return result;
     CHECK(wire.Remaining() == 0 && native.mData == original);
     CHECK(decoded.plants.size() == 1 && decoded.plants[0].data.kind == 1000);
     CHECK(decoded.plants[0].data.producerRewardFlags == 0 && decoded.plants[0].data.deathEventFlags == 0 &&
         body.mData[4] == kNativeFusionSnapshotVersion && body.mData[5] == 0 && body.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]==BACKGROUND_1_DAY && body.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5]==1);
     CHECK(decoded.packets[0].id != decoded.packets[0].data.selectionId);
     CHECK(decoded.plants[0].data.firstParent == 0 && decoded.plants[0].data.secondParent == 1);
+    for(uint32_t sequence=0;sequence<=3;++sequence)
+    {
+        auto firing=source;firing.plants[0].data.batchShotCount=sequence;
+        firing.projectiles[0].data.damage=30;
+        firing.projectiles[0].data.sunOnHit=sequence==0?5:0;
+        NetBuffer encoded;
+        const bool encodedValid=EncodeNativeSnapshot(firing,eligible,encoded);
+        CHECK(encodedValid==(sequence<=2));
+        if(encodedValid)
+        {
+            NativeSnapshotFrame restored;NetBuffer nativeBody;
+            const bool restoredValid=DecodeNativeSnapshot(encoded,eligible,source.epoch,restored,nativeBody);
+            CHECK(restoredValid);
+            CHECK(restoredValid&&restored.plants.size()==1&&restored.plants[0].data.batchShotCount==sequence&&
+                restored.plants[0].data.productionTicks==2500&&restored.projectiles[0].data.damage==30);
+        }
+    }
     CHECK(decoded.coins.size() == 1 && decoded.coins[0].data.value == 5 && !decoded.coins[0].data.money);
     CHECK(decoded.money == kFusionMoneyInitial);
     CHECK(!decoded.projectiles[0].data.fireState && !decoded.projectiles[0].data.lastTorchId && !decoded.projectiles[0].data.lastTorchToken &&
@@ -704,7 +732,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             NetBuffer forged=encoded;
             const size_t offset=firstPlant+(field==0?48:field==1?52:field==2?54:56);
             uint32_t value=1;
-            if(field==0)value=actor.kind==1042?15:actor.kind==1109||actor.kind==1167?6:actor.kind==1161?0x80000000u:1;
+            if(field==0)value=actor.kind==1042?15:actor.kind==1109||actor.kind==1167?6:actor.kind==1161?0x80000000u:actor.kind==1000||actor.kind==1055?3:1;
             if(field==1&&(actor.kind==1165||actor.kind==1168))value=501;
             if(field==2&&actor.kind==1191)value=21;
             if(field==3)value=actor.kind==1161?7:actor.kind==1165||actor.kind==1168||actor.kind==1191||actor.kind==1171?2:1;
@@ -1667,7 +1695,18 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             CHECK(DecodeNativeSnapshot(encoded,eligible,19,copy,restored) && copy.projectiles[0].data.effectVariant==1 &&
                 copy.projectiles[0].data.damage==tier.second && copy.projectiles[0].data.specialType==phase && restored.mData==original);
             auto forged=encoded;forged.mData[projectileMetadata+21]=2;RejectAtomically(forged);
-            forged=encoded;forged.mData[projectileMetadata+21]=0;RejectAtomically(forged);
+            forged=encoded;forged.mData[projectileMetadata+21]=0;
+            if(tier.first==3&&tier.second==70)
+            {
+                // 4.1 also has a full-size 70-damage red pea; clearing the
+                // small-pellet marker yields that independently legal tuple.
+                RepairEnvelope32(forged);
+                forged.mReadPos=0;
+                NativeSnapshotFrame fullSize;NetBuffer fullSizeBody;
+                CHECK(DecodeNativeSnapshot(forged,eligible,19,fullSize,fullSizeBody)&&
+                    fullSize.projectiles[0].data.damage==70&&fullSize.projectiles[0].data.effectVariant==0);
+            }
+            else RejectAtomically(forged);
         }
     auto melted = source;
     auto& meltedData = melted.projectiles[0].data;
@@ -1764,6 +1803,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     // owner is legal; an unowned purchased packet or mystery origin is not.
     auto freePlant = source;
     freePlant.plants[0].data.kind = 0;
+    freePlant.plants[0].data.productionTicks=0;
     freePlant.plants[0].data.firstParent = freePlant.plants[0].data.secondParent = kFusionNoPlant;
     freePlant.plants[0].data.packetId = 0;
     freePlant.plants[0].data.owner = LawnNet::NET_SHARED_OWNER;

@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionFireRules.h"
 #include "FusionStraightProjectileRules.h"
 #include "FusionLobberRules.h"
@@ -15,6 +16,13 @@ bool StampValid(uint16_t id, uint32_t token) { return (!id && !token) || (id && 
 bool FusionFireProjectileMetadataValid(uint16_t kind, int damage, int sun, uint8_t fire,
     uint16_t id, uint32_t token, ProjectileType nativeType,bool smallProjectile)
 {
+    const bool source41Torch=FusionUsesSource41Plant(1052)||FusionUsesSource41Plant(902);
+    if (source41Torch && id && token && StampValid(id,token) && !smallProjectile)
+    {
+        if (kind==105) return (damage==160||damage==240)&&!sun&&fire==1&&nativeType==PROJECTILE_FIREBALL;
+        if (kind==108) return damage==320&&!sun&&!fire&&nativeType==PROJECTILE_PEA;
+        if (kind==109) return (damage==120||damage==400)&&(sun==0||sun==15)&&!fire&&nativeType==PROJECTILE_PEA;
+    }
     if (!StampValid(id,token) || fire > 3 ||
         (id && kind != 0 && kind != 1 && kind != 10 && kind != 15 && kind != 97)) return false;
     // An already hot returning Pea can have an empty stamp after its bounce.
@@ -36,21 +44,103 @@ bool FusionFireProjectileMetadataValid(uint16_t kind, int damage, int sun, uint8
             if(fire==2)return damage==55;
             return damage==70||damage==95;
         }
-        if (fire == 1) return damage == 40;
-        if (fire == 2) return damage == 60 || damage == 80;
-        return damage == 80 || damage == 100 || damage == 120 || damage == 140;
+        const bool source41=FusionUsesSource41Plant(18)||FusionUsesSource41Plant(1052)||
+            FusionUsesSource41Plant(1053)||FusionUsesSource41Plant(1055)||FusionUsesSource41Plant(902);
+        if (fire == 1) return damage == 40 || (source41&&damage==60);
+        if (fire == 2) return damage == 60 || damage == 80 || (source41&&(damage==50||damage==70||damage==90));
+        return damage == 80 || damage == 100 || damage == 120 || damage == 140 ||
+            (source41&&(damage==50||damage==60||damage==70||damage==90||damage==110||damage==130));
     }
-    return FusionLobberProjectileMetadataValid(kind,damage,sun,nativeType) ||
+    return ((FusionUsesSource41Plant(1052)||FusionUsesSource41Plant(902)) && kind==11 &&
+            damage==80&&!sun&&nativeType==PROJECTILE_PEA) ||
+        FusionLobberProjectileMetadataValid(kind,damage,sun,nativeType) ||
         FusionStraightProjectileMetadataValid(kind,nativeType,damage,sun) ||
         (kind == 2 && damage == 20 && sun == 0 && nativeType == PROJECTILE_PEA) ||
-        (kind == 8 && damage == 100 && (sun == 0 || sun == 5) && nativeType == PROJECTILE_PEA) ||
+        (kind == 8 && (damage == 100 || (damage==30 && FusionUsesSource41Plant(1000))) &&
+            (sun == 0 || sun == 5) && nativeType == PROJECTILE_PEA) ||
         (kind == 9 && damage == 20 && sun == 0 && nativeType == PROJECTILE_PUFF);
 }
+// Source4.1 BoardAction.FirePeas adds its argument to incoming damage and
+// creates the selected payload. Canonical Pea+fireState retains the native
+// representation of source Bullet25/26/27; new105/108/109 keep source IDs.
+bool Source41TorchPlan(uint16_t torch, uint16_t kind, int damage, int sun,
+    uint8_t fire, uint8_t special, bool sameRow, bool hostile, ProjectileMotion motion,
+    uint16_t lastId, uint32_t lastToken, uint16_t id, uint32_t token,
+    FusionTorchConversion& output, bool smallProjectile)
+{
+    if (!FusionUsesSource41Plant(torch) || !id || !token || !StampValid(lastId,lastToken) ||
+        (lastId==id && lastToken==token) || hostile || smallProjectile || sun<0 ||
+        !(FusionFireProjectileMetadataValid(kind,damage,sun,fire,lastId,lastToken,
+            fire&&kind!=8?PROJECTILE_FIREBALL:PROJECTILE_PEA) ||
+          (kind==11 && damage==80 && !sun && !fire))) return false;
+    const bool three=motion==MOTION_THREEPEATER && (special==kFusionThreeUpper || special==kFusionThreeLower);
+    const bool rage=motion==MOTION_STAR && special==15 && (kind==0 || kind==15 || kind==97);
+    const bool speedTier=kind==0 && motion==MOTION_STRAIGHT && special>=16 && special<=18;
+    if (special && !(special==1&&motion==MOTION_BACKWARDS) && !(special==2&&motion==MOTION_STRAIGHT) &&
+        !three && !rage && !speedTier) return false;
+    const bool straight=motion==MOTION_STRAIGHT || motion==MOTION_BACKWARDS || three || rage;
+    if (!straight || (!sameRow && !rage)) return false;
+    FusionTorchConversion plan;
+    plan.source41=true; plan.replace=true; plan.kind=kind; plan.damage=damage;
+    plan.sunOnHit=sun; plan.fireState=fire;
+    // This source identity is unchanged by the native fire-state encoding.
+    const int source=kind==0 && fire?24+fire:kind==1&&fire?105:kind==8&&fire?109:kind;
+    int addition=0;
+    if (torch==18)
+    {
+        if (source==0) { plan.kind=0; plan.fireState=1; addition=20; }
+        else if (source==15) { plan.kind=0; plan.fireState=0; }
+        else return false;
+    }
+    else if (torch==1053)
+    {
+        if (source==0 || source==25) { plan.kind=0; plan.fireState=2; addition=30; }
+        else if (source==15) { plan.kind=0; plan.fireState=0; }
+        else return false;
+    }
+    else if (torch==1052 || torch==902)
+    {
+        if (source==0 || source==25 || source==26)
+        {
+            plan.kind=0; plan.fireState=3;
+            addition=torch==1052?40:source==26?40:30;
+        }
+        else if (source==1) { plan.kind=105; plan.fireState=1; plan.sourceDamageMultiplier=4; }
+        else if (source==11) { plan.kind=108; plan.fireState=0; plan.sourceDamageMultiplier=4; }
+        else if (source==8) { plan.kind=109; plan.fireState=0; plan.sunOnHit=sun?15:0; plan.sourceDamageMultiplier=4; }
+        else if (source==15) { plan.kind=0; plan.fireState=0; }
+        else return false;
+    }
+    else if (torch==1182)
+    {
+        plan.sourceSound=false;
+        if (source==0) { plan.kind=15; plan.fireState=0; }
+        else if (source==15) { plan.kind=97; plan.fireState=0; plan.sourceDamageMultiplier=2; }
+        else if (source>=25 && source<=27) { plan.kind=0; plan.fireState=0; plan.sourceDamageMultiplier=0; addition=20; }
+        else return false;
+    }
+    else if (torch==1055)
+    {
+        if (source!=0 || special || !sameRow) return false;
+        plan.action=FusionTorchConversionAction::ThreeYellow;
+        plan.kind=0; plan.fireState=1; addition=20;
+    }
+    else return false;
+    plan.sourceDamageAddition=addition;
+    plan.damage=damage*plan.sourceDamageMultiplier+addition;
+    const auto type=plan.fireState?PROJECTILE_FIREBALL:PROJECTILE_PEA;
+    if (!FusionFireProjectileMetadataValid(plan.kind,plan.damage,plan.sunOnHit,plan.fireState,id,token,type)) return false;
+    output=plan; return true;
+}
+
 bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int damage,
     int sun, uint8_t fire, uint8_t special, bool sameRow, bool hostile,
     ProjectileMotion motion, uint16_t lastId, uint32_t lastToken,
-    uint16_t id, uint32_t token, FusionTorchConversion& output,bool smallProjectile)
+    uint16_t id, uint32_t token, FusionTorchConversion& output,bool smallProjectile,bool source41Torch)
 {
+    if (source41Torch && !smallProjectile)
+        return Source41TorchPlan(torchKind,kind,damage,sun,fire,special,sameRow,hostile,motion,
+            lastId,lastToken,id,token,output,smallProjectile);
     const bool three = motion == MOTION_THREEPEATER &&
         (special == kFusionThreeUpper || special == kFusionThreeLower);
     const bool speedTier=kind==0&&motion==MOTION_STRAIGHT&&special>=16&&special<=18;
@@ -62,7 +152,7 @@ bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int dama
     const bool ordinary = kind == 0 && sun == 0 &&
         (smallProjectile?((fire==1&&damage==30)||(fire==2&&damage==55)||
             (fire==3&&(damage==70||damage==95))):
-        ((!fire && damage == 20) || (fire == 1 && damage == 40) ||
+        ((!fire && (damage == 20 || (damage==40&&FusionUsesSource41Plant(1058)))) || (fire == 1 && damage == 40) ||
          (fire == 2 && (damage == 60 || damage == 80)) ||
          (fire == 3 && (damage == 80 || damage == 100 || damage == 120 || damage == 140))));
     if(smallProjectile&&!ordinary)return false;
@@ -87,7 +177,7 @@ bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int dama
             // KelpTorch invokes the original YellowFirePea/FirePuffPea/
             // FireSnowPea callbacks; its source kind and stamp remain1056.
             if(ordinary&&!fire)
-            {plan.action=FusionTorchConversionAction::Yellow;plan.damage=40;plan.fireState=1;}
+            {plan.action=FusionTorchConversionAction::Yellow;plan.damage=damage+20;plan.fireState=1;}
             else if(kind==10&&damage==20&&!sun&&!fire)
             {plan.action=FusionTorchConversionAction::Puff;plan.damage=40;plan.fireState=1;}
             else if(kind==15&&damage==20&&!sun&&!fire)
@@ -150,7 +240,7 @@ bool TryResolveFusionTorchConversion(uint16_t torchKind, uint16_t kind, int dama
             if (ordinary && !fire)
             {
                 plan.action = FusionTorchConversionAction::Yellow;
-                plan.damage = 40; plan.fireState = 1;
+                plan.damage = damage+20; plan.fireState = 1;
             }
             else if (kind == 15 && damage == 20 && !sun && !fire)
             {
@@ -193,7 +283,7 @@ bool TryGetFusionFireSplashDamage(int damage, int count, int& result)
 }
 bool TryGetFusionFireSplashDamage(uint16_t kind, int damage, int count, int& result)
 {
-    if (kind == 1)
+    if (kind == 1 || (kind==105 && (FusionUsesSource41Plant(1052)||FusionUsesSource41Plant(902))))
     {
         if (damage < 0 || count <= 0) return false;
         result = damage; // FireOtherZombie explicitly exempts Cherry from division/cap.

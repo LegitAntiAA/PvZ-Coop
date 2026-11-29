@@ -244,7 +244,7 @@ void LoadAnimation(FusionAnimation& animation, LawnApp* app, const std::filesyst
     if (!loaded) throw std::runtime_error(path.string()+": "+error);
 }
 uint16_t EmbeddedProjectileModelKey(uint16_t kind)
-{return kind==22||kind==30?uint16_t(3000+kind):0;}
+{return kind==9||kind==13||kind==15||kind==21||kind==22||kind==24||kind==30||kind==97?uint16_t(3000+kind):0;}
 int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
 {if(family==NativeWorldRemainder269Family::LourFly)return type==0?0:-1;
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
@@ -278,6 +278,10 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 }
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; };
 const PlantPackage plantPackages[] = {
+PlantPackage{0,"plant-source41-0","portrait-source41-0"},
+PlantPackage{6,"plant-source41-6","portrait-source41-6"},
+PlantPackage{7,"plant-source41-7","portrait-source41-7"},
+PlantPackage{18,"plant-source41-18","portrait-source41-18"},
 PlantPackage{34,"batch269-34","portrait269-34"},
 PlantPackage{241,"batch269-241","portrait269-241"},
 PlantPackage{243,"batch269-243","portrait269-243"},
@@ -556,6 +560,11 @@ PlantPackage{1078,"batch-1078","portrait-batch-1078"},
 };
 struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; };
 const ProjectilePackage projectilePackages[] = {
+ProjectilePackage{0,"projectile-source41-0","idle",0.0f},
+ProjectilePackage{9,"projectile-source41-9","idle",0.0f},
+ProjectilePackage{105,"projectile-source41-105","FirePeaIdle",0.0f},
+ProjectilePackage{108,"projectile-source41-108","idle",0.0f},
+ProjectilePackage{109,"projectile-source41-109","Solar",0.0f},
 ProjectilePackage{8,"projectile-leaf269-8","Solar",0.0f},
 ProjectilePackage{51,"projectile-leaf269-51","idle",0.0f},
 ProjectilePackage{14,"projectile-batch-14","idle",0.0f},
@@ -658,6 +667,7 @@ const ProjectilePackage* ProjectilePackageFor(uint16_t kind)
 { for (const auto& package : projectilePackages) if (package.kind == kind) return &package; return nullptr; }
 bool NativePlantArtwork(uint16_t kind)
 {
+    if(FusionUsesSource41Plant(kind))return false;
     switch (kind) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 10: case 18: return true; default: return false; }
 }
 float SourceUnderlayerCarrierHeight377(Plant* plant)
@@ -711,6 +721,8 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1024) pending.push_back(9);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if(FusionUsesSource41Plant(kind)&&(kind==1052||kind==902))
+            for(uint16_t shot:{105,108,109})AddProjectileNeed(needs,shot);
         if (kind == 929 || kind == 1192 || kind == 1171) AddProjectileNeed(needs,92);
         if (kind == 1183) { AddProjectileNeed(needs,15); AddProjectileNeed(needs,97); }
         if (kind == 1064 || kind == 1173 || kind == 1179) AddProjectileNeed(needs,28);
@@ -817,6 +829,7 @@ struct NativeVisuals::Impl
         std::string variantNodePath;
         std::vector<std::string> variantSprites;
         std::string heatedSprite;
+        int64_t sourceBox41=0;
     };
     LawnApp* app = nullptr;
     std::filesystem::path root;
@@ -1216,6 +1229,18 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
            std::abs(box.at("size").at("x").get<double>()-.80531013)>1e-8||
            std::abs(box.at("size").at("y").get<double>()-.30916628)>1e-8)
             throw std::runtime_error("source91 expanded collider differs");
+    }
+    if(package.kind==8||package.kind==105||package.kind==108||package.kind==109)
+    {
+        const auto& boxes=source.at("colliders");
+        if(boxes.size()!=1||boxes[0].at("type")!="box"||boxes[0].at("node")!=source.at("root")||
+            !boxes[0].at("enabled").get<bool>()||!boxes[0].at("trigger").get<bool>())
+            throw std::runtime_error("source4.1 projectile requires its exact active root BoxCollider2D");
+        visual->sourceBox41=boxes[0].at("fileId").get<int64_t>();
+        FusionAnimationBoxCollider303 box;
+        if(!visual->animation.TryGetBoxCollider303(visual->sourceBox41,box,visual->state,0,nullptr,-1,1,&visual->options)||
+            !box.enabled||!box.trigger||!box.nodeActive)
+            throw std::runtime_error("source4.1 projectile BoxCollider2D cannot be sampled");
     }
     if (package.kind == 13)
     {
@@ -1723,6 +1748,13 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
                 }
         if(needs.plants.contains(937))
         {stage="Laser937 external ball: ";if(!EnsureLaser269(error))throw std::runtime_error(error);}
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&
+            (kind==7||kind==1023||kind==1025||kind==1037))
+        {
+            stage="source4.1 Fume effect: ";
+            const uint16_t effect=kind==1023?21:kind==1037?30:19;
+            if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,effect,&error))throw std::runtime_error(error);
+        }
         const bool changed = !pending.plants.empty() || !pending.projectiles.empty() || !pending.portraits.empty();
         // All objects and map nodes are allocated and validated before these
         // integer-key merges. No partial dependency bundle is published on error.
@@ -2477,6 +2509,38 @@ bool NativeVisuals::DrawPumpkinBack(Sexy::Graphics* graphics, Plant* pumpkin) co
     return true;
 }
 
+float NativeVisuals::SourceProjectileAnimationDuration41(uint16_t kind) const
+{
+    if(!mImpl||(kind!=105&&kind!=109))return 0;
+    const auto found=mImpl->projectiles.find(kind);
+    return found==mImpl->projectiles.end()?0:found->second->animation.GetStateDurationSeconds(found->second->state);
+}
+bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) const
+{
+    const auto* data=GetNativeProjectileData(p);
+    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=105&&data->kind!=108&&data->kind!=109))return false;
+    if(data->kind==8&&!IsNativeSource41Projectile(p))return false;
+    const auto found=mImpl->projectiles.find(data->kind);
+    if(found==mImpl->projectiles.end())return false;
+    const auto& visual=*found->second;
+    const float elapsed=data->kind==8?p->mProjectileAge*.01f:
+        p->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846);
+    FusionAnimationBoxCollider303 box;
+    if(!visual.animation.TryGetBoxCollider303(visual.sourceBox41,box,visual.state,elapsed,nullptr,-1,1,&visual.options)||
+        !box.enabled||!box.nodeActive)return false;
+    // This source box already composes prefab TRS. The native phase rotation
+    // belongs to Animator timing and must never rotate the physics root.
+    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));
+    const float cx=p->mPosX+20,cy=p->mPosY+p->mPosZ+20;
+    const int left=int(std::floor(cx+box.aabb[0]*px)),top=int(std::floor(cy-box.aabb[3]*py));
+    out=Sexy::Rect(left,top,int(std::ceil(cx+box.aabb[2]*px))-left,int(std::ceil(cy-box.aabb[1]*py))-top);
+    return out.mWidth>0&&out.mHeight>0;
+}
+bool GetNativeSource41ProjectileRect(const Projectile* p,Sexy::Rect& out)
+{
+    const auto* context=GetNativeContext(p?p->mBoard:nullptr);
+    return context&&context->visuals&&context->visuals->SourceProjectileRect41(p,out);
+}
 bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* projectile) const
 {
     if (!mImpl || !graphics || !projectile) return false;
@@ -2519,8 +2583,16 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
             visual.state,projectile->mProjectileAge*.01f,nullptr,-1.0f,1.0f,&options);
         return true;
     }
-    const float elapsed = data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
+    const bool source41Clock=data->kind==105||data->kind==109;
+    const float elapsed = source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
+        data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
     auto options = visual.options;
+    if(data->kind==105)
+    {
+        options.extraStates.push_back({"Center::FirePeaIdle",elapsed,1});
+        const float angle=std::atan2(-(projectile->mVelY+projectile->mVelZ)/float(GetNativeFusionPixelsY(projectile->mBoard)),projectile->mVelX/float(kFusionBasePixelsX));
+        options.nodeRotations.push_back({"Center",angle,true});
+    }
     if(data->kind==91)
     {centerY+=projectile->mPosZ;options.useBoardBasis=true;options.boardBasis={kFieldPixelsX,0,0,-float(GetNativeFusionPixelsY(projectile->mBoard))};
      options.nodeRotations.push_back({"",projectile->mRotation,true});}
@@ -2976,6 +3048,19 @@ bool EnsureNativePlantVisuals(Board* board, uint16_t kind, std::string* error)
 { return EnsureNativeVisuals(board,std::span<const uint16_t>(&kind,1),{},error); }
 bool EnsureNativeProjectileVisuals(Board* board, uint16_t kind, std::string* error)
 { return EnsureNativeVisuals(board,{},std::span<const uint16_t>(&kind,1),error); }
+bool InitializeNativeSource41ProjectileAnimation(Projectile* projectile,uint16_t kind)
+{
+    if(kind!=105&&kind!=109)return true;
+    const auto* context=GetNativeContext(projectile?projectile->mBoard:nullptr);
+    const float duration=context&&context->visuals?context->visuals->SourceProjectileAnimationDuration41(kind):0;
+    if(!std::isfinite(duration)||duration<.01f||duration>20.f)return false;
+    // This payload has no native angular motion. The existing serialized
+    // rotation pair carries its new Animator's phase independently of the
+    // incoming projectile's copied lifetime; ghost angle interpolation applies.
+    projectile->mRotation=0;
+    projectile->mRotationSpeed=float(2*3.14159265358979323846)*.01f/duration;
+    return true;
+}
 bool EnsureNativePortraitVisuals(Board* board, uint16_t kind, std::string* error)
 {
     auto* context = GetNativeContext(board);

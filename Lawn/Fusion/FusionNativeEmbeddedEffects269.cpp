@@ -112,7 +112,8 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     }
     if(actual.empty()&&!field)throw std::runtime_error("model has no source particle components");
     std::set<std::pair<int,int64_t>> covered;std::vector<Binding> result;size_t bindingCount=0;
-    for(const auto& entry:manifest.at("bindings"))if(entry.at(field?"sourceSceneType":zombie?"sourceZombieKind":projectile?"modelKey":"plantKind")==kind)
+    const char* ownerKey=field?"sourceSceneType":zombie?"sourceZombieKind":projectile?"modelKey":"plantKind";
+    for(const auto& entry:manifest.at("bindings"))if(entry.contains(ownerKey)&&entry.at(ownerKey)==kind)
     {
         if(entry.at("status")!="Passed"||entry.at("sourcePrefab")!=model.at("sourcePrefab"))throw std::runtime_error("embedded source binding differs");
         const int64_t ps=entry.at("sourceParticleFileId").get<int64_t>(),renderer=entry.at("sourceRendererFileId").get<int64_t>();

@@ -2,38 +2,50 @@
 [CmdletBinding()]
 param(
     [ValidateSet('Cold','Shooter','Fire')][string]$Family = 'Shooter',
+    [switch]$Source41,
     [string]$GameExe = '', [string]$ArtifactsRoot = '',
     [ValidateRange(120,1200)][int]$TimeoutSeconds = 480,
     [uint32]$Seed = 424242
 )
 $ErrorActionPreference = 'Stop'
+$source41Requested=[bool]$Source41
+if($Source41 -and $Family -ne 'Shooter'){throw 'Source41 is supported only by the existing Shooter fixture.'}
 . (Join-Path $PSScriptRoot 'RunCoopSmoke.ps1') -FunctionsOnly -Background `
     -GameExe $GameExe -ArtifactsRoot $ArtifactsRoot -TimeoutSeconds $TimeoutSeconds -Seed $Seed `
     -HostWindowWidth 1066 -ClientWindowWidth 800
+$Source41=$source41Requested
 $familyName=$Family.ToLowerInvariant(); $marker=$Family.ToUpperInvariant()+'40'
 $repo=Get-NormalizedPath (Join-Path $PSScriptRoot '..\..')
 if ([string]::IsNullOrWhiteSpace($GameExe)) {$GameExe=Join-Path $repo 'build\ReleaseGOTY_Win32\bin\PlantsVsZombies.exe'}
 $GameExe=Get-NormalizedPath $GameExe; $gameDirectory=Split-Path -Parent $GameExe
-$guardPath=Join-Path $repo 'work\fusion\batch40-264\verified-build.json'
-if (-not (Test-Path -LiteralPath $guardPath)) {throw 'Build guard missing: compile the integrated batch before running it.'}
-$guard=Get-Content -LiteralPath $guardPath -Raw | ConvertFrom-Json
 $exeHash=(Get-FileHash -LiteralPath $GameExe -Algorithm SHA256).Hash
-if ($guard.sha256 -ne $exeHash -or $guard.protocol -ne 50 -or $guard.fns -ne 15) {throw 'Batch40 executable differs from the new protocol50/FNS15 build guard.'}
-if ([string]::IsNullOrWhiteSpace($ArtifactsRoot)) {$ArtifactsRoot=Join-Path $repo ('work\fusion\batch40-264\'+$familyName)}
+$expectedProtocol=50;$expectedFns=15
+if($Source41){
+    $protocol=[regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'Lawn/Net/NetCommon.h') -Raw),'NET_PROTOCOL_VERSION\s*=\s*(\d+)')
+    $fns=[regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)')
+    if(!$protocol.Success -or !$fns.Success){throw 'Cannot read current protocol/FNS source identity.'}
+    $expectedProtocol=[int]$protocol.Groups[1].Value;$expectedFns=[int]$fns.Groups[1].Value
+}else{
+    $guardPath=Join-Path $repo 'work\fusion\batch40-264\verified-build.json'
+    if (-not (Test-Path -LiteralPath $guardPath)) {throw 'Build guard missing: compile the integrated batch before running it.'}
+    $guard=Get-Content -LiteralPath $guardPath -Raw | ConvertFrom-Json
+    if ($guard.sha256 -ne $exeHash -or $guard.protocol -ne 50 -or $guard.fns -ne 15) {throw 'Batch40 executable differs from the new protocol50/FNS15 build guard.'}
+}
+if ([string]::IsNullOrWhiteSpace($ArtifactsRoot)) {$ArtifactsRoot=if($Source41){Join-Path $repo 'work/fusion/source41-shooters29'}else{Join-Path $repo ('work\fusion\batch40-264\'+$familyName)}}
 $runId=[Guid]::NewGuid().ToString('N');$runRoot=Join-Path (Get-NormalizedPath $ArtifactsRoot) ('run_'+$runId)
 $hostRoot=Join-Path $runRoot 'host';$clientRoot=Join-Path $runRoot 'client'
 $hostLog=Join-Path $hostRoot 'logs';$clientLog=Join-Path $clientRoot 'logs'
-$hostProcess=$null;$clientProcess=$null;$passed=$false;$errorText='';$common=@();$frames=@();$cases=@();$started=[DateTime]::UtcNow
+$hostProcess=$null;$clientProcess=$null;$passed=$false;$errorText='';$common=@();$frames=@();$cases=@();$coverage=@();$started=[DateTime]::UtcNow
 $environment=@{}
 foreach ($item in Get-ChildItem Env: | Where-Object {$_.Name -like 'PVZ_COOP_SMOKE_FUSION*'}) {$environment[$item.Name]=$item.Value}
 $enabled='PVZ_COOP_SMOKE_FUSION_'+$marker
-foreach ($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE',$enabled)) {if (-not $environment.ContainsKey($name)) {$environment[$name]=$null}}
+foreach ($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE',$enabled,'PVZ_COOP_SMOKE_FUSION_SOURCE41_29','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY')) {if (-not $environment.ContainsKey($name)) {$environment[$name]=$null}}
 function Assert-Batch40Frames([string]$directory,[string]$role,[int]$width,[int]$groups) {
     Add-Type -AssemblyName System.Drawing
     for ($group=0;$group -lt $groups;$group++) {
         $phases=@('chooser','before','flight','complete')
         if($Family -eq 'Cold' -and $group -eq 2){$phases+=@('potato_light2','potato_light1')}
-        if($Family -eq 'Shooter' -and $group -eq 1){$phases+=@('tier301')}
+        if(!$Source41 -and $Family -eq 'Shooter' -and $group -eq 1){$phases+=@('tier301')}
         foreach ($phase in $phases) {
         $name='fusion_'+$familyName+'40_'+$group+'_'+$phase+'.bmp';$path=Join-Path $directory $name
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {throw ('Missing actual owned SDL frame: '+$path)}
@@ -56,6 +68,7 @@ try {
     foreach ($name in $environment.Keys) {[Environment]::SetEnvironmentVariable($name,$null,'Process')}
     [Environment]::SetEnvironmentVariable('PVZ_COOP_SMOKE_FUSION_NATIVE','1','Process')
     [Environment]::SetEnvironmentVariable($enabled,'1','Process')
+    if($Source41){$env:PVZ_COOP_SMOKE_FUSION_SOURCE41_29='1';$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'}
     foreach ($role in @('host','client')) {
         $root=if ($role -eq 'host') {$hostRoot} else {$clientRoot};$width=if ($role -eq 'host') {1066} else {800}
         $nick=$Family+$role
@@ -75,19 +88,60 @@ try {
         -HostProcess $hostProcess -ClientProcess $clientProcess -HostLogDirectory $hostLog -ClientLogDirectory $clientLog -TimeoutSeconds $TimeoutSeconds)
     if ($results.Count -ne 2) {throw 'Expected two actual peer results.'}
     foreach ($result in $results) {
-        if ($result.status -ne 'pass' -or $result.protocol -ne 50 -or $result.mode -ne 'fusion_validation' -or $result.scenario -ne 'fusion_validation' -or $result.skipIntro) {throw 'Peer result failed or does not match batch50 manifest.'}
+        if ($result.status -ne 'pass' -or $result.protocol -ne $expectedProtocol -or $result.mode -ne 'fusion_validation' -or $result.scenario -ne 'fusion_validation' -or $result.skipIntro) {throw 'Peer result failed or does not match requested native manifest.'}
     }
-    $hostText=Get-CombinedLogText $hostLog;$clientText=Get-CombinedLogText $clientLog
-    $groups=if ($Family -eq 'Fire') {1} else {3}
+    # Peer result files can precede the asynchronous trace writer's final flush.
+    $completion=if($Source41){'SMOKE_SOURCE41_COMPLETE role='}else{'SMOKE_'+$marker+'_COMPLETE role='}
+    $traceDeadline=[DateTime]::UtcNow.AddSeconds(3)
+    do {
+        $hostText=Get-CombinedLogText $hostLog;$clientText=Get-CombinedLogText $clientLog
+        if($hostText -match ($completion+'host\b') -and $clientText -match ($completion+'client\b')){break}
+        Start-Sleep -Milliseconds 50
+    }while([DateTime]::UtcNow -lt $traceDeadline)
+    $groups=if($Source41){6}elseif ($Family -eq 'Fire') {1} else {3}
     foreach ($role in @('host','client')) {
         $logText=if ($role -eq 'host') {$hostText} else {$clientText}
-        if ($logText -match 'SMOKE_FAIL|SMOKE_STOPPED|seq-gap|invalid snapshot|snapshot encode rejected|fatal|secondWorld=1') {throw ('Native pair failure in '+$role)}
-        if ($logText -notmatch ('SMOKE_'+$marker+'_COMPLETE role='+$role+'\b')) {throw ('Missing family completion proof for '+$role)}
+        if ($logText -match 'SMOKE_FAIL|SMOKE_STOPPED|seq-gap|invalid snapshot|snapshot encode rejected|fatal|secondWorld=1|TRACE_OVERFLOW|evidenceIncomplete=1') {throw ('Native pair failure in '+$role)}
+        if ($logText -notmatch ($(if($Source41){'SMOKE_SOURCE41_COMPLETE role='}else{'SMOKE_'+$marker+'_COMPLETE role='})+$role+'\b')) {throw ('Missing family completion proof for '+$role)}
         for ($group=0;$group -lt $groups;$group++) {
-            $case=[regex]::Match($logText,('SMOKE_'+$marker+'_CASE role='+$role+' group='+$group+'\b[^\r\n]*'))
+            $case=[regex]::Match($logText,($(if($Source41){'SMOKE_SOURCE41_CASE role='}else{'SMOKE_'+$marker+'_CASE role='})+$role+' group='+$group+'\b[^\r\n]*'))
             if (-not $case.Success) {throw ('Missing actual grouped outcome '+$role+'/'+$group)}
             $cases+=[ordered]@{role=$role;group=$group;proof=$case.Value}
         }
+    }
+    if($Source41){
+        if($hostText -notmatch 'SMOKE_SOURCE41_IMPACT payload=108[^\r\n]*nominal=320 applied=[1-9][0-9]* nativeContact=1'){
+            throw 'Missing actual source108 contact with positive HP damage.'
+        }
+        $expectedKinds=@(0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182)
+        $expectedGroups=@(@(0,6,7,9,14),@(1000,1017,1018,1019,1020,1023),@(1024,1025,1026,1032,1034,1035),@(19,1037,1038,1042,1046,1058),@(0,18,0,1053,1017,1052,1000,1052,1020,1052),@(0,1055,1034,1182,1017,1020,902,1000,902))
+        $bindingByRole=@{}
+        foreach($role in @('host','client')){
+            $text=if($role -eq 'host'){$hostText}else{$clientText}
+            $seen=New-Object 'System.Collections.Generic.HashSet[int]';$bindings=@{}
+            foreach($m in [regex]::Matches($text,('SMOKE_SOURCE41_KIND role='+$role+' group=(\d+) epoch=(\d+) kind=(\d+) id=(\d+) token=(\d+)[^\r\n]*outcome=pass\b[^\r\n]*'))){
+                $g=[int]$m.Groups[1].Value;$kind=[int]$m.Groups[3].Value
+                if($expectedKinds -notcontains $kind){throw 'Unexpected cohort kind in native coverage.'}
+                [void]$seen.Add($kind)
+                # More than one902 actor in group5 is intentional; retain each identity.
+                $key=$g.ToString()+'/'+$m.Groups[4].Value
+                $bindings[$key]=$m.Groups[2].Value+'/'+$kind+'/'+$m.Groups[5].Value
+                $coverage+=[ordered]@{role=$role;group=$g;epoch=[uint32]$m.Groups[2].Value;kind=$kind;id=[int]$m.Groups[4].Value;token=[uint32]$m.Groups[5].Value;proof=$m.Value}
+            }
+            if($seen.Count -ne 29 -or @($expectedKinds|Where-Object {!$seen.Contains($_)}).Count){throw ('Incomplete actual29 native per-kind coverage: '+$role+' count='+$seen.Count)}
+            for($g=0;$g -lt 6;$g++){
+                $actualKinds=@($coverage|Where-Object {$_.role -eq $role -and $_.group -eq $g}|ForEach-Object {$_.kind}|Sort-Object)
+                $wantedKinds=@($expectedGroups[$g]|Sort-Object)
+                if(($actualKinds -join ',') -ne ($wantedKinds -join ',')){throw ('Incomplete exact native actor group '+$role+'/'+$g)}
+                if($text -notmatch ('SMOKE_SOURCE41_CASE role='+$role+' group='+$g+'\b[^\r\n]*pauseFreeze=1 commonActorDigest=1')){throw ('Missing actual frozen shared epoch '+$role+'/'+$g)}
+            }
+            foreach($kind in @(105,108,109)){
+                if($text -notmatch ('SMOKE_SOURCE41_PROJECTILE_DRAW role='+$role+'\b[^\r\n]*payload='+$kind+'\b[^\r\n]*actualNativeDraw=1')){throw ('Missing actual native converted projectile draw '+$role+'/'+$kind)}
+            }
+            $bindingByRole[$role]=$bindings
+        }
+        if($bindingByRole.host.Count -ne $bindingByRole.client.Count){throw 'Native cohort peer identity counts differ.'}
+        foreach($key in $bindingByRole.host.Keys){if(!$bindingByRole.client.ContainsKey($key) -or $bindingByRole.host[$key] -ne $bindingByRole.client[$key]){throw ('Native cohort epoch/kind/ID/generation differs between peers: '+$key)}}
     }
     $tx=@(Get-SnapshotHashes -Text $hostText -Marker SMOKE_SNAPSHOT_TX);$rx=@(Get-SnapshotHashes -Text $clientText -Marker SMOKE_SNAPSHOT_APPLIED)
     $common=@($rx|Where-Object {$tx -contains $_}|Select-Object -Unique)
@@ -101,10 +155,10 @@ try {
     $clientStopped=Stop-OwnedProcess -Process $clientProcess -Role client;$hostStopped=Stop-OwnedProcess -Process $hostProcess -Role host
     if (-not $clientStopped -or -not $hostStopped) {$passed=$false;$errorText+=' Owned process cleanup failed.'}
     Ensure-Directory $runRoot
-    $summary=[ordered]@{status=$(if ($passed) {'pass'} else {'fail'});error=$errorText;family=$Family;fixture='Batch40-264';run_id=$runId;
-        started_utc=$started.ToString('o');finished_utc=[DateTime]::UtcNow.ToString('o');executable=$GameExe;sha256=$exeHash;protocol=50;fns=15;
-        native_grid='10x5';source_campaign_complete=$false;factory_setup=$true;source_acquisition_tested=$false;
-        common_snapshot_hashes=$common;cases=$cases;frames=$frames;owned_cleanup=[bool]($clientStopped -and $hostStopped);artifacts_root=$runRoot}
+    $summary=[ordered]@{status=$(if ($passed) {'pass'} else {'fail'});error=$errorText;family=$Family;fixture=$(if($Source41){'Source41-first29-mechanisms'}else{'Batch40-264'});run_id=$runId;
+        started_utc=$started.ToString('o');finished_utc=[DateTime]::UtcNow.ToString('o');executable=$GameExe;sha256=$exeHash;protocol=$expectedProtocol;fns=$expectedFns;
+        native_grid=$(if($Source41){'10x5 Night/Day and10x6 Fog'}else{'10x5'});source_campaign_complete=$false;factory_setup=$true;source_acquisition_tested=$false;
+        source41_requested=[bool]$Source41;source_full_parity='Not executed';coverage=$coverage;common_snapshot_hashes=$common;cases=$cases;frames=$frames;owned_cleanup=[bool]($clientStopped -and $hostStopped);artifacts_root=$runRoot}
     Write-Utf8NoBom -Path (Join-Path $runRoot 'summary.json') -Text (($summary|ConvertTo-Json -Depth 8)+[Environment]::NewLine)
 }
 if ($passed) {exit 0} else {exit 1}

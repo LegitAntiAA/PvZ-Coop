@@ -93,7 +93,9 @@ FusionBatchActionTestResult RunFusionBatchActionTests()
     CHECK(!TryGetFusionBatchEntryRows(1058,5,5,rows,count) && rows==oldRows && count==1);
     for (int color=0;color<7;++color) CHECK(FusionBatchProjectileMetadataValid(13,20,0,0,static_cast<uint8_t>(color),0));
     CHECK(!FusionBatchProjectileMetadataValid(13,20,0,0,7,0));
-    CHECK(!FusionBatchProjectileMetadataValid(13,40,0,0,0,0));
+    for (int color=0;color<7;++color) CHECK(FusionBatchProjectileMetadataValid(13,40,0,0,static_cast<uint8_t>(color),0));
+    CHECK(!FusionBatchProjectileMetadataValid(13,39,0,0,0,0));
+    CHECK(!FusionBatchProjectileMetadataValid(13,41,0,0,0,0));
     CHECK(!FusionBatchProjectileMetadataValid(13,20,5,0,0,0));
     CHECK(!FusionBatchProjectileMetadataValid(13,20,0,1,0,0));
     CHECK(!FusionBatchProjectileMetadataValid(13,20,0,0,0,3));
@@ -175,9 +177,11 @@ FusionBatchActionTestResult RunFusionBatchActionTests()
     CHECK(!TryGetFusionScaredyDoomInterval(15,interval) && interval==77);
     CHECK(!TryAdvanceFusionScaredyDoom(15,true,shots,blast) && shots==88 && blast);
     const auto* doomScared=FindFusionBatchTimingProfile(1042);
-    CHECK(doomScared && !doomScared->speedParameterActive && doomScared->projectileKind==22);
+    CHECK(doomScared && doomScared->speedParameterActive && doomScared->stateSpeed==3 && doomScared->projectileKind==22);
     int slowCounter=0,fastCounter=0;
-    CHECK(TryGetFusionShooterShotCounter(*doomScared,.9f,slowCounter) && TryGetFusionShooterShotCounter(*doomScared,1.1f,fastCounter) && slowCounter==32 && fastCounter==32);
+    CHECK(TryGetFusionShooterShotCounter(*doomScared,.9f,slowCounter) && TryGetFusionShooterShotCounter(*doomScared,1.1f,fastCounter) && slowCounter==13 && fastCounter==11);
+    int invalidCounter=77;
+    CHECK(!TryGetFusionShooterShotCounter(*doomScared,1.11f,invalidCounter) && invalidCounter==77);
     const auto* manual=FindFusionBatchTimingProfile(1043);
     CHECK(manual && manual->attackIntervalSeconds==60 && manual->clipDurationSeconds==static_cast<double>(1.55f));
     const auto* forward=FindFusionBatchTimingProfile(1046);

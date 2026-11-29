@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionBatchActionRules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionAction266Rules.h"
@@ -79,8 +80,10 @@ const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;
 }
-bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode)
-{ return (kind==1042 ? shots<=14 : shots==0) && rage==0 && bag==0 && (kind==1171 ? mode<=1 : mode==0); }
+bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode,bool source41)
+{
+    if (source41 && (kind==1000 || kind==1055)) return shots<=2&&!rage&&!bag&&!mode;
+    return (kind==1042 ? shots<=14 : shots==0) && rage==0 && bag==0 && (kind==1171 ? mode<=1 : mode==0); }
 bool TryGetFusionScaredyFearTiming(uint16_t kind,float speed,FusionScaredyFearTiming& result)
 {
     if (kind!=1038 || !std::isfinite(speed) || speed<.9f || speed>1.1f) return false;
@@ -103,6 +106,8 @@ const FusionCaltropStrikeProfile* FindFusionCaltropStrikeProfile(uint16_t kind)
 }
 const FusionShooterTimingProfile* FindFusionBatchTimingProfile(uint16_t kind, bool closeRange)
 {
+    if (kind==9 || kind==14 || kind==1024 || kind==1025 || kind==1038 || kind==1042 || kind==1046 || kind==1058)
+        if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind,kind==1025&&closeRange?"shoot1":"shoot")) return profile;
     for (const auto& profile : timing)
         if (profile.kind == kind && (kind!=1025 || (profile.projectileKind==0xffff)==closeRange)) return &profile;
     return FindFusionAction266TimingProfile(kind);
@@ -160,11 +165,22 @@ bool TryGetFusionBatchEntryRows(uint16_t kind,int row,int rows,std::array<int,3>
 }
 bool FusionBatchProjectileMetadataValid(uint16_t kind, int damage, int sun, uint8_t phase, uint8_t color, int motion)
 {
-    if (damage != 20 || sun != 0) return false;
+    const bool source41 = (kind==0 && damage==40 && FusionUsesSource41Plant(1058)) ||
+        (kind==13 && damage==40 && FusionUsesSource41Plant(1024)) ||
+        (kind==9 && damage==30 && FusionUsesSource41Plant(1025));
+    if ((damage != 20 && !source41) || sun != 0) return false;
     if (kind == 9) return phase == 0 && color == 0 && motion == 0; // Source long-range way0; not Puff way3.
     if (kind == 13) return phase == 0 && color <= 6 && motion == 0; // Native STRAIGHT.
     return kind == 0 && color == 0 && (phase == kFusionThreeUpper || phase == kFusionThreeLower) && motion == 2;
 }
+bool TryGetFusionSource41ThreeStep(float targetY,float currentY,float normalSpeed,float& step)
+{
+    if (!std::isfinite(targetY)||!std::isfinite(currentY)||!std::isfinite(normalSpeed)||normalSpeed<=0) return false;
+    const float value=((targetY-currentY)*normalSpeed)*.01f;
+    if (!std::isfinite(value)) return false;
+    step=value; return true;
+}
+
 bool TryGetFusionThreeVerticalStep(uint8_t phase, int age, float& pixels)
 {
     if ((phase != kFusionThreeUpper && phase != kFusionThreeLower) || age < 0) return false;

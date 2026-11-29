@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionStraightProjectileRules.h"
 #include "FusionCherryShooterRules.h"
 #include <cmath>
@@ -42,7 +43,12 @@ const FusionStraightProjectileProfile* FindFusionStraightProjectileProfile(uint1
 bool FusionStraightProjectileMetadataValid(uint16_t kind, ProjectileType nativeType, int damage, int sunOnHit)
 {
     const auto* profile = FindFusionStraightProjectileProfile(kind);
-    return profile && profile->nativeType == nativeType && profile->damage == damage && sunOnHit == 0;
+    const bool source41 = (kind==0 && damage==40 && FusionUsesSource41Plant(1058)) ||
+        (kind==1 && damage==40 && FusionUsesSource41Plant(1017)) ||
+        (kind==21 && damage==40 && FusionUsesSource41Plant(1038)) ||
+        (kind==15 && damage==40 && FusionUsesSource41Plant(1182)) ||
+        (kind==97 && (damage==40||damage==80) && FusionUsesSource41Plant(1182));
+    return profile && profile->nativeType == nativeType && (profile->damage == damage || source41) && sunOnHit == 0;
 }
 
 bool TryMakeFusionStraightProjectileRect(const FusionStraightProjectileProfile& profile,

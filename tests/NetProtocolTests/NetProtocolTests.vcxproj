@@ -58,6 +58,9 @@
 	<ClCompile Include="NetZombieAnimTests.cpp" />
     <ClCompile Include="TestMain.cpp" />
     <ClCompile Include="FusionCatalogTests.cpp" />
+    <ClCompile Include="FusionAlmanac41Tests.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionAlmanacText.cpp" />
+    <ClCompile Include="FusionSource41CohortTests.cpp" />
     <ClCompile Include="FusionCherryTests.cpp" />
     <ClCompile Include="FusionPotatoTests.cpp" />
     <ClCompile Include="FusionCherryShooterTests.cpp" />

@@ -24,6 +24,9 @@ Zombie* FindNativeBaseShooterTarget(Plant* plant, int row);
 bool UpdateNativeChomper(Plant* plant);
 bool FireNativePeaChomper(Plant* plant);
 bool ApplyNativeFumeAreaDamage(Plant* plant, int damage, unsigned int flags);
+// Actual source4.1 Shoot callback only; true suppresses stock fallback even
+// when the cosmetic pool is full. Preflight owns resource admission.
+bool EmitNativeSource41FumeEffect(Plant* plant);
 
 // Board coordinates of the existing native shadows; no camera/projection or
 // second actor positions. Geometry is the native-art adaptation of source units.

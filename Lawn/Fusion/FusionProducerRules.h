@@ -5,6 +5,8 @@
 
 namespace LawnFusion
 {
+// PeaSunFlower4.1 Shoot1 increments before assigning its third-shot status.
+bool TryAdvanceFusionPeaSunSource41Shot(uint32_t previous, uint32_t& next, int& sunOnHit);
 enum class FusionProducerGate { AnimatorSpeed, OutsideIZ, GameRunning };
 enum class FusionProducerMode { Sun, Marigold, MoneyPot };
 struct FusionProducerProfile

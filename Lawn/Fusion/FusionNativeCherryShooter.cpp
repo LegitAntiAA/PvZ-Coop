@@ -1,3 +1,6 @@
+#include "FusionNativeRemainingPlants269.h"
+#include "FusionNativeVisual.h"
+#include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionCherryShooterRules.h"
@@ -41,7 +44,7 @@ bool IsNativeCherryShooter(const Plant* plant)
 bool IsNativeCherryProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
-    return data && data->kind == 1 && NativeProjectileValidationDamage369(*data) == kFusionCherryShooterDamage &&
+    return data && data->kind == 1 && FusionStraightProjectileMetadataValid(1,PROJECTILE_PEA,NativeProjectileValidationDamage369(*data),0) &&
         data->sunOnHit == 0 && projectile->mProjectileType == PROJECTILE_PEA;
 }
 
@@ -49,7 +52,8 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
     const auto* profile = data ? FindFusionShooterTimingProfile(data->kind) : nullptr;
-    return profile && (profile->projectileKind == 2 || FindFusionStraightProjectileProfile(profile->projectileKind)) &&
+    return profile && (profile->projectileKind == 2 || FindFusionStraightProjectileProfile(profile->projectileKind) ||
+        (data->kind==1000 && FusionUsesSource41Plant(1000))) &&
         GetNativeSeedForPlant(data->kind) == SEED_PEASHOOTER;
 }
 
@@ -152,15 +156,19 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     const bool split = !GetFusionSplitEmissionSpecs(plantKind).empty();
     if ((split && (!emission || !FusionSplitEmissionValid(plantKind,*emission))) || (!split && emission))
     { projectile->Die(); return; }
-    const uint16_t payloadKind = emission ? emission->projectileKind : profile->projectileKind;
+    const uint16_t payloadKind = emission ? emission->projectileKind :
+        plantKind==1034 && FusionUsesSource41Plant(plantKind) ? NativeRemaining269SnowGatlingPayload(source) : profile->projectileKind;
     const auto* payload = FindFusionStraightProjectileProfile(payloadKind);
     if (!payload) return;
     const auto* definition = FusionFindPlant(GetNativePlantData(source)->kind);
-    if (!definition || !definition->hasStats || definition->damage != payload->damage)
+    const bool source41=FusionUsesSource41Plant(plantKind);
+    const int damage=definition&&source41?definition->damage:payload->damage;
+    if (!definition || !definition->hasStats || (!source41 && definition->damage!=payload->damage) ||
+        !FusionStraightProjectileMetadataValid(payloadKind,payload->nativeType,damage,0))
     { projectile->Die(); return; }
     NativeProjectileData data;
     data.kind = payloadKind;
-    data.damage = payload->damage;
+    data.damage = damage;
     data.sunOnHit = 0;
     data.specialType = emission ? emission->specialType : 0;
     float groundX = 0.0f, groundY = 0.0f;
@@ -180,8 +188,13 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     { projectile->Die(); return; }
     else if (data.kind == 10 && !TryGetFusionPuffPeaMuzzle(plantKind, muzzleX, muzzleY))
     { projectile->Die(); return; }
-    const float centerX = groundX+muzzleX*60.0f;
-    const float centerY = groundY-muzzleY*60.0f;
+    float centerX = groundX+muzzleX*60.0f;
+    float centerY = groundY-muzzleY*60.0f;
+    if (source41)
+    {
+        if (!GetNativeSourcePlantNodePoint(source,profile->muzzleNodePath,centerX,centerY)) { projectile->Die(); return; }
+        centerX+=profile->muzzleOffsetX*float(kFusionBasePixelsX);
+    }
     projectile->mPosX = centerX-kFusionCherryProjectileCenterOffset;
     projectile->mPosY = centerY-kFusionCherryProjectileCenterOffset;
     projectile->mPosZ = 0.0f;

@@ -46,6 +46,8 @@ public:
     bool Ensure(std::span<const uint16_t> plantKinds, std::span<const uint16_t> projectileKinds, std::string& error);
     bool EnsurePlant(uint16_t kind, std::string& error);
     bool EnsureProjectile(uint16_t kind, std::string& error);
+    float SourceProjectileAnimationDuration41(uint16_t kind) const;
+    bool SourceProjectileRect41(const Projectile*,Sexy::Rect&) const;
     bool EnsurePortrait(uint16_t kind, std::string& error);
     bool EnsureEquipment(uint8_t factoryType,std::string& error);
     bool DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const;
@@ -108,6 +110,8 @@ bool EnsureNativePlantVisuals(Board* board, uint16_t kind, std::string* error = 
 // Bounded source resources reject states whose particle system is not yet native-supported.
 bool NativePlantVisualStateSupported(const Plant*,std::string* error=nullptr);
 bool EnsureNativeProjectileVisuals(Board* board, uint16_t kind, std::string* error = nullptr);
+bool InitializeNativeSource41ProjectileAnimation(Projectile*,uint16_t kind);
+bool GetNativeSource41ProjectileRect(const Projectile*,Sexy::Rect&);
 bool GetNativeSnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&);
 bool EnsureNativePortraitVisuals(Board* board, uint16_t kind, std::string* error = nullptr);
 // Main resource thread, once per rendered frame, outside Draw/snapshot mutation.

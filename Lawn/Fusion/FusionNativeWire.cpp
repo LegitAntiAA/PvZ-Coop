@@ -688,7 +688,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             !FusionAction266PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
             IsFusionShooter267Kind(v.kind) || IsFusionShooterBatchKind(v.kind) || v.kind==1011 || v.kind==1135 ?
             !FusionShooterBatchStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
-            !FusionBatchPlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode)) return false;
+            !FusionBatchPlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,FusionUsesSource41Plant(v.kind))) return false;
         if (const auto* producer = FindFusionProducerProfile(v.kind))
         {
             const int maximumDeadline = FusionProducerMaximumTicks(producer->kind);
@@ -710,7 +710,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const auto* chomper=FindFusionChomperProfile(v.kind);
         if (const auto* profile = chomper?nullptr:FindFusionShooterTimingProfile(v.kind))
         {
-            if (v.productionTicks || v.pendingProductionTicks ||
+            if ((!FindFusionProducerProfile(v.kind)&&(v.productionTicks||v.pendingProductionTicks)) ||
                 (v.shootSeconds != -1.0f && (v.shootSeconds < 0 || v.shootSeconds >= FusionShooterMaximumDuration(v.kind,v.animationSpeed)))) return false;
         }
         else if (chomper)

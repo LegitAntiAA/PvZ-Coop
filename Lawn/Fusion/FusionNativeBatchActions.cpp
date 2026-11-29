@@ -1,3 +1,4 @@
+#include "FusionNativeVisual.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -20,6 +21,7 @@
 #include "NativeSpecialZombie269.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionStraightProjectileRules.h"
+#include "FusionSplitShooterRules.h"
 #include "FusionNativeDefender.h"
 #include "FusionBasePlantRules.h"
 #include "FusionCherryShooterRules.h"
@@ -74,6 +76,37 @@ void Play(Plant* plant,const char* state,int ticks,bool loop=false)
     plant->PlayBodyReanim(state,loop?REANIM_LOOP:REANIM_PLAY_ONCE_AND_HOLD,0,
         (std::max)(count,1)*100.0f/(std::max)(ticks,1));
 }
+bool Source41SunProjectile(const Projectile* p)
+{
+    const auto* data=GetNativeProjectileData(p);
+    return data && data->kind==8 && NativeProjectileValidationDamage369(*data)==30 &&
+        !data->specialType && !data->effectVariant && !data->isZombieBullet && !data->fireState &&
+        FusionUsesSource41Plant(1000) && NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType);
+}
+bool Source41ReplacementProjectile(const Projectile* p)
+{
+    const auto* data=GetNativeProjectileData(p);
+    return data && !data->isZombieBullet && !data->effectVariant &&
+        (data->kind==105 || data->kind==108 || data->kind==109) &&
+        (FusionUsesSource41Plant(1052) || FusionUsesSource41Plant(902)) &&
+        NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType);
+}
+bool Source41ThreeProjectile(const Projectile* p)
+{
+    const auto* data=GetNativeProjectileData(p);
+    if (!data || data->isZombieBullet || data->effectVariant || p->mMotionType!=MOTION_THREEPEATER ||
+        !NativeProjectileMetadataValid(*data,p->mProjectileType,p->mMotionType)) return false;
+    // These phase tuples have only these current native producers. Require the
+    // complete producer closure, rather than change an unreviewed producer
+    // which happens to share its payload. No caster field or wire is invented.
+    if (Source41ReplacementProjectile(p)) return true;
+    if ((data->kind==0 || data->kind==15 || data->kind==97) &&
+        (data->specialType==kFusionThreeUpper || data->specialType==kFusionThreeLower))
+        return FusionUsesSource41Plant(14) && FusionUsesSource41Plant(1058) &&
+            FusionUsesSource41Plant(1055) && (data->kind==0 || FusionUsesSource41Plant(1182));
+    return false;
+}
+
 const FusionBatchActionProfile* Profile(const Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
@@ -186,19 +219,28 @@ bool Emit(Plant* plant,uint16_t kind,int row,uint8_t phase=0)
     // callback's explicitX+.1. Animated mouth blending remains native art.
     x+=static_cast<float>(profile->muzzleXFromShadow*kFusionBasePixelsX);
     y-=static_cast<float>(profile->muzzleYFromShadow*GetNativeFusionPixelsY(board));
+    const auto sourceKind=GetNativePlantData(plant)->kind;
+    if (FusionUsesSource41Plant(sourceKind))
+    {
+        if (!GetNativeSourcePlantNodePoint(plant,FindFusionSource41ShooterTimingProfile(sourceKind)->muzzleNodePath,x,y)) return false;
+        x+=float(.1*kFusionBasePixelsX);
+    }
     const auto* straight=FindFusionStraightProjectileProfile(kind);
     const ProjectileType carrier=straight ? straight->nativeType : kind==0 ? PROJECTILE_PEA : PROJECTILE_PUFF;
     auto* p=board->AddProjectile(static_cast<int>(x-20),static_cast<int>(y-20),plant->mRenderOrder-1,row,carrier);
     if (!p) return false;
+    if (FusionUsesSource41Plant(sourceKind))
+    { p->mPosX=x-20; p->mPosY=y-20; p->mX=int(p->mPosX); p->mY=int(p->mPosY); }
     p->mMotionType=phase?MOTION_THREEPEATER:MOTION_STRAIGHT;
     p->mDamageRangeFlags=plant->GetDamageRangeFlags(WEAPON_PRIMARY);
     p->mVelX=kFusionPuffPixelsPerTick; p->mVelY=p->mVelZ=p->mAccZ=0;
     p->mShadowY=static_cast<float>(board->GridToPixelY(plant->mPlantCol,row)+50);
-    NativeProjectileData data; data.kind=kind; data.damage=20; data.specialType=phase;
+    NativeProjectileData data; data.kind=kind;
+    data.damage=FusionUsesSource41Plant(sourceKind)?FusionFindPlant(sourceKind)->damage:20; data.specialType=phase;
     if (kind==13) data.effectVariant=static_cast<uint8_t>(RandRangeInt(0,6));
     if (!AttachNativeTravelProjectile369(plant,p,data)) { p->Die(); return false; }
-    LawnNet::NetTrace("Fusion native Batch projectile plant=%u kind=%u id=%u payload=%u row=%d phase=%u variant=%u damage=20",
-        plant->mNetId,GetNativePlantData(plant)->kind,p->mNetId,kind,row,phase,data.effectVariant);
+    LawnNet::NetTrace("Fusion native Batch projectile plant=%u kind=%u id=%u payload=%u row=%d phase=%u variant=%u damage=%d",
+        plant->mNetId,GetNativePlantData(plant)->kind,p->mNetId,kind,row,phase,data.effectVariant,data.damage);
     return true;
 }
 void HitArea(Plant* plant,bool squash)
@@ -266,6 +308,9 @@ void HitArea(Plant* plant,bool squash)
 }
 void HitFume(Plant* plant,bool unbounded=false,int damage=20)
 {
+    const auto sourceKind=GetNativePlantData(plant)->kind;
+    if (FusionUsesSource41Plant(sourceKind)) damage=FusionFindPlant(sourceKind)->damage;
+    const bool sourceEffect=EmitNativeSource41FumeEffect(plant);
     float px=0,py=0; if (!Ground(plant,px,py)) return;
     std::vector<ZombieID> targets; Zombie* zombie=nullptr;
     while (plant->mBoard->IterateZombies(zombie))
@@ -277,7 +322,7 @@ void HitFume(Plant* plant,bool unbounded=false,int damage=20)
     }
     for (auto it=targets.rbegin();it!=targets.rend();++it)
         if ((zombie=plant->mBoard->ZombieTryToGet(*it)) && Normal(zombie)) zombie->TakeDamage(damage,2U);
-    Particle(plant->mBoard,px,py-static_cast<float>(kFusionBasePixelsY*.5),PARTICLE_FUMECLOUD);
+    if (!sourceEffect) Particle(plant->mBoard,px,py-static_cast<float>(kFusionBasePixelsY*.5),PARTICLE_FUMECLOUD);
     plant->mApp->PlayFoley(FOLEY_FUME);
 }
 void SmallBlast(Plant* plant,bool potato)
@@ -799,6 +844,48 @@ bool GetNativeBatchProjectileCenter(const Projectile* p,float& x,float& y)
     x=p->mPosX+20; y=p->mPosY+p->mPosZ+20;
     return std::isfinite(x) && std::isfinite(y);
 }
+bool IsNativeSource41Projectile(const Projectile* p)
+{ return Source41SunProjectile(p) || Source41ReplacementProjectile(p) || Source41ThreeProjectile(p); }
+bool MoveNativeSource41Projectile(Projectile* p)
+{
+    if (!IsNativeSource41Projectile(p)) return false;
+    if (!Host(p) || p->mDead) return true;
+    if (NativeBatchProjectileExpired(p)) { p->Die(); return true; }
+    auto* board=p->mBoard;
+    if (!Source41ThreeProjectile(p))
+    {
+        auto* data=GetNativeProjectileData(p);
+        // Replacement preserves the native incoming trajectory. Split phases
+        // retain the existing turn order: old velocity integrates this tick.
+        if (data->specialType==1 || data->specialType==2)
+        {
+            p->mVelX=p->mMotionType==MOTION_BACKWARDS?-std::abs(p->mVelX):std::abs(p->mVelX);
+            const double x=(p->mPosX+20-board->GetCellCenterX(0,0))/kFusionBasePixelsX-4.8;
+            uint8_t next=data->specialType;
+            if (!TryAdvanceFusionSplitProjectilePhase(x,-10.0,data->specialType,next)) { p->Die(); return true; }
+            if (next!=data->specialType)
+            {
+                data->specialType=next; p->mMotionType=MOTION_STRAIGHT;
+                // New source payload identity retains its conversion stamp.
+                p->SyncFireballPresentationDirection();
+            }
+        }
+        p->mPosX+=p->mVelX; p->mPosY+=p->mVelY; p->mShadowY+=p->mVelY;
+        return true;
+    }
+    const float centerY=p->mPosY+p->mPosZ+20;
+    const float pixelsY=float(GetNativeFusionPixelsY(board));
+    const float landY=board->StageHasRoof()?GetNativeFusionRoofRowY350(board,p->mPosX+20,p->mRow):float(board->GridToPixelY(0,p->mRow));
+    float step=0;
+    if (!TryGetFusionSource41ThreeStep(landY+50-pixelsY,centerY,6,step)) { p->Die(); return true; }
+    // MoveWay_right2.ShadowUpdate uses the old body position-.7, before this
+    // FixedUpdate velocity is integrated. The native shadow keeps its actor.
+    p->mShadowY=centerY+.7f*pixelsY;
+    p->mVelX=float(6*kFusionBasePixelsX*.01); p->mVelY=step;
+    p->mPosX+=p->mVelX; p->mPosY+=step;
+    return true;
+}
+
 bool MoveNativeBatchProjectile(Projectile* p)
 {
     if (!IsNativeBatchProjectile(p)) return false;
@@ -853,12 +940,16 @@ bool NativeBatchProjectileCanHit(const Projectile* p,Zombie* z)
 { return IsNativeBatchProjectile(p) && Normal(z) && !NativeWater268ZombieCaptured(z) && z->mBoard==p->mBoard && z->mRow==p->mRow; }
 bool NativeBatchProjectileExpired(const Projectile* p)
 {
-    if (!IsNativeBatchProjectile(p) || !Host(p)) return false;
+    if ((!IsNativeBatchProjectile(p) && !IsNativeSource41Projectile(p)) || !Host(p)) return false;
     auto* b=p->mBoard;
     const double x=(p->mPosX+20-b->GetCellCenterX(0,0))/kFusionBasePixelsX-4.8;
     const double pixelsY=GetNativeFusionPixelsY(b);
     const double y=2.3-(p->mPosY+p->mPosZ+20-(b->GridToPixelY(0,0)+50))/pixelsY;
     const double bottom=2.3-(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)-b->GridToPixelY(0,0))/pixelsY-.6;
+    const auto* data=GetNativeProjectileData(p);
+    if (Source41ReplacementProjectile(p) && (data->specialType==1 || data->specialType==2))
+        return FusionStraightProjectileExpired(*FindFusionStraightProjectileProfile(1),x,y,p->mProjectileAge,
+            -10,1.35*(b->GetColumnCount()-1)-4.8+1.85,bottom,6.5,data->specialType);
     return FusionCherryProjectileExpired(x,y,p->mProjectileAge,-10,1.35*(b->GetColumnCount()-1)-4.8+1.85,bottom,6.5);
 }
 }

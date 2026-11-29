@@ -6177,7 +6177,7 @@ void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon
     if (LawnFusion::FireNativeLobberProjectile(this)) return;
     if (mSeedType == SeedType::SEED_FUMESHROOM)
     {
-        if (LawnFusion::IsNativeBaseMushroom(this))
+        if (LawnFusion::IsNativeBaseMushroom(this)&&!LawnFusion::EmitNativeSource41FumeEffect(this))
         {
             int aRenderPosition = Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_PARTICLE, mRow, 0);
             AddAttachedParticle(mX + 85, mY + 31, aRenderPosition, ParticleEffect::PARTICLE_FUMECLOUD);

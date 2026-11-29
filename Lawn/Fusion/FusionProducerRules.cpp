@@ -6,6 +6,13 @@
 
 namespace LawnFusion
 {
+bool TryAdvanceFusionPeaSunSource41Shot(uint32_t previous, uint32_t& next, int& sunOnHit)
+{
+    if (previous>2) return false;
+    const uint32_t value=(previous+1)%3;
+    next=value; sunOnHit=value==0?5:0; return true;
+}
+
 namespace
 {
 constexpr FusionProducerProfile profiles[] = {

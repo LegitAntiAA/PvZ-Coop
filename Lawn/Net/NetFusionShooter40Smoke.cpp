@@ -1,5 +1,7 @@
 #include "../../LawnApp.h"
 #include "NetManager.h"
+#include "NetSeedChooserSmoke.h"
+#include "NetCommon.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -14,6 +16,13 @@
 #include "../Fusion/FusionNativeShooterBatch.h"
 #include "../Fusion/FusionNativeBasePlants.h"
 #include "../Fusion/FusionRecipe.h"
+#include "../Fusion/FusionShooterTiming.h"
+#include "../Fusion/FusionNativeZombies.h"
+#include "../Fusion/FusionNativeEffects269.h"
+#include "../../SexyAppFramework/MemoryImage.h"
+#include "../../SexyAppFramework/Graphics.h"
+#include "../../Sexy.TodLib/EffectSystem.h"
+#include "../../Sexy.TodLib/TodParticle.h"
 #include "../../Sexy.TodLib/Reanimator.h"
 #include "../../SexyAppFramework/ScrollbarWidget.h"
 #include <algorithm>
@@ -35,13 +44,42 @@ using LawnNet::NetTrace;
 constexpr uint16_t kinds[3][6]={{1020,1152,1107,1096,1183,0},{1161,1165,1168,1109,1167,929},{1191,1192,0,0,0,0}};
 constexpr int counts[]={5,6,2};
 constexpr int targetHP=20000000;
+bool Source41()
+{const auto* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE41_29");return flag&&!std::strcmp(flag,"1");}
+struct Spec41 {uint16_t kind;int col,row;};
+const std::vector<Spec41> groups41[]={
+    {{0,2,0},{6,2,1},{7,2,2},{9,2,3},{14,2,4}},
+    {{1000,2,0},{1017,1,3},{1018,2,1},{1019,2,2},{1020,3,3},{1023,2,4}},
+    {{1024,1,0},{1025,2,0},{1026,2,1},{1032,2,2},{1034,2,3},{1035,2,4}},
+    {{19,2,2},{1037,2,3},{1038,2,0},{1042,2,1},{1046,2,4},{1058,2,5}},
+    {{0,2,0},{18,4,0},{0,2,1},{1053,4,1},{1017,2,2},{1052,4,2},
+     {1000,2,3},{1052,4,3},{1020,2,4},{1052,4,4}},
+    {{0,2,2},{1055,4,2},{1034,2,0},{1182,4,0},{1017,1,3},{1020,2,3},
+     {902,4,3},{1000,2,4},{902,4,4}}
+};
+struct Observation41
+{
+    bool drawn=false,payload=false,area=false,damage=false,phase=false;
+    float previousPhase=-1;
+    int starts=0,lastStart=-1,periodMatches=0,events=0;
+    uint8_t modMask=0,laneMask=0;
+    std::set<uint16_t> converted;
+};
 struct Ref { uint16_t id=0;uint32_t token=0; };
 struct State
 {
     int group=0,stage=0,waiting=0,playingFrame=-1,baselineTick=0,introChecks=0;
     uint32_t epoch=0,previousEpoch=0,since=0,chat=0,wheel=0,diagnostic=0,pauseSample=0,introFirst=0,introLast=0;
     bool configured=false,setup=false,pauseRequested=false,resumed=false,finalPause=false,finalLogged=false;
-    std::array<Ref,6> actors{};
+    std::array<Ref,12> actors{};
+    std::array<Observation41,12> source41{};
+    std::array<int,6> births41{},initialHP41{};
+    std::array<Ref,6> target41{};
+    std::array<bool,6> hurt41{};
+    bool sunPayload41=false,sunCoin41=false,threeMotion41=false;
+    std::set<uint16_t> projectileDrawn41;
+    std::map<uint16_t,float> projectileY41;
+    uint32_t pauseAt41=0;int pauseTick41=0;std::string pauseState41,pauseShared41;
     std::array<bool,6> phaseSeen{},rageSeen{};
     std::array<uint32_t,6> sequence{};
     std::array<int,6> callbacks{};
@@ -52,9 +90,10 @@ struct State
     bool tier101=false,tier301=false,skill=false,skillBullet=false,chomp=false,pit=false,sun=false;
     std::string ids;
 } s;
-int Count(){return counts[s.group];}
-int Column(int i){return s.group==1&&i==5?0:s.group==2&&i==1?3:2;}
-int Row(int i){return s.group==2?(i?4:0):(std::min)(i,4);}
+int Count(){return Source41()?int(groups41[s.group].size()):counts[s.group];}
+uint16_t Kind(int i){return Source41()?groups41[s.group][i].kind:kinds[s.group][i];}
+int Column(int i){return Source41()?groups41[s.group][i].col:s.group==1&&i==5?0:s.group==2&&i==1?3:2;}
+int Row(int i){return Source41()?groups41[s.group][i].row:s.group==2?(i?4:0):(std::min)(i,4);}
 const char* Role(LawnApp* a){return a->NetIsHost()?"host":"client";}
 int Slot(LawnApp* a){return a->mNetManager->GetMySlot();}
 uint32_t Samples(LawnApp* a){return a->NetIsHost()?a->mCoopSmokeSnapshotsSent:a->mCoopSmokeSnapshotsApplied;}
@@ -91,7 +130,7 @@ bool Capture(LawnApp* a,const char* suffix)
     const auto name="fusion_shooter40_"+std::to_string(s.group)+"_"+suffix;
     if(s.frames.contains(name))return true;
     if(!s.draws.contains(name)){s.draws[name]=a->mDrawCount;return false;}
-    if(a->mDrawCount-s.draws[name]<2)return false;
+    if(Source41()? !a->CoopSmokeEnsureFreshFrameAfterDraw(s.draws[name]+2):a->mDrawCount-s.draws[name]<2)return false;
     if(!Require(a,a->CoopSmokeCaptureFrame(name.c_str()),"Shooter40 actual native renderer capture failed"))return false;
     s.frames.insert(name);NetTrace("SMOKE_SHOOTER40_RENDER role=%s group=%d epoch=%u frame=%s freshDraws=%d",Role(a),s.group,s.epoch,name.c_str(),a->mDrawCount-s.draws[name]);return true;
 }
@@ -100,7 +139,7 @@ Plant* Actor(Board* b,int index)
     Plant* p=nullptr;while(b->mPlants.IterateNext(p))
     {
         const auto* d=GetNativePlantData(p);
-        if(!p->mDead&&p->mIsOnBoard&&d&&d->kind==kinds[s.group][index]&&p->mPlantCol==Column(index)&&p->mRow==Row(index))return p;
+        if(!p->mDead&&p->mIsOnBoard&&d&&d->kind==Kind(index)&&p->mPlantCol==Column(index)&&p->mRow==Row(index))return p;
     }
     return nullptr;
 }
@@ -117,8 +156,237 @@ bool SpawnTarget(LawnApp* a,int row,float center,int health)
     NetTrace("SMOKE_SHOOTER40_TARGET_SETUP group=%d epoch=%u index=%zu id=%u row=%d hp=%d x=%.6g y=%.6g initialOnly=1 nativeNormalControl=1",s.group,s.epoch,s.targets.size()-1,z->mNetId,row,health,z->mPosX,z->mPosY);
     return true;
 }
+
+bool Torch41(uint16_t kind)
+{return kind==18||kind==1052||kind==1053||kind==1055||kind==1182||kind==902;}
+bool PlantBirth41(LawnApp* a,uint16_t kind,int col,int row,uint8_t owner)
+{
+    NativePlantData input;input.kind=kind;input.owner=owner;
+    auto* p=a->mBoard->AddPlant(col,row,GetNativeSeedForPlant(kind),SEED_NONE,&input);
+    const auto* d=GetNativePlantData(p);const auto* def=FusionFindPlant(kind);
+    if(!Require(a,p&&d&&def&&p->mNetId&&d->instanceToken&&p->mPlantHealth==def->maxHealth&&p->mPlantMaxHealth==def->maxHealth,
+        "Source41 genuine typed plant factory/stat binding failed"))return false;
+    NetTrace("SMOKE_SOURCE41_BIRTH_PLANT group=%d epoch=%u kind=%u id=%u token=%u owner=%u col=%d row=%d hp=%d fixtureFree=1 paidAcquisition=NotExecuted postBirthWrites=0",s.group,s.epoch,kind,p->mNetId,d->instanceToken,d->owner,col,row,p->mPlantHealth);
+    return true;
+}
+bool SpawnTarget41(LawnApp* a,int row)
+{
+    auto* b=a->mBoard;
+    if(!Require(a,s.births41[row]<48,"Source41 bounded natural target replacement exhausted"))return false;
+    NativeSourceZombieSpawnRequest request;request.kind=s.group==3&&(row==2||row==3)?11:0;
+    request.row=row;request.fromWave=0;request.positioned=true;
+    int right=2;for(int i=0;i<Count();++i)if(Row(i)==row)right=(std::max)(right,Column(i));
+    request.shadowX=s.group>=4?float(b->GetCellCenterX(7,row)):float(b->GetCellCenterX(right,row)+180);
+    auto* z=SpawnNativeSourceZombie(b,request);const auto* d=GetNativeSourceZombieData(z);
+    if(!Require(a,z&&d&&z->mNetId&&d->instanceToken,"Source41 genuine typed target factory failed"))return false;
+    s.target41[row]={z->mNetId,d->instanceToken};s.initialHP41[row]=z->mBodyHealth+z->mHelmHealth+z->mShieldHealth;++s.births41[row];
+    NetTrace("SMOKE_SOURCE41_BIRTH_TARGET group=%d epoch=%u kind=%u id=%u token=%u row=%d hp=%d armor=%d shadowX=%.9g ordinal=%d HPWrites=0 speedWrites=0 clockWrites=0 RNGWrites=0",s.group,s.epoch,d->kind,z->mNetId,d->instanceToken,row,z->mBodyHealth,z->mHelmHealth+z->mShieldHealth,request.shadowX,s.births41[row]);return true;
+}
+bool Draw41(LawnApp* a,Plant* p,int index)
+{
+    auto& o=s.source41[index];if(o.drawn)return true;
+    std::string error;if(!Require(a,NativePlantVisualStateSupported(p,&error),error.c_str()))return false;
+    Sexy::MemoryImage image(a);image.Create(256,256);image.Clear();Sexy::Graphics graphics(&image);
+    graphics.mTransX=72;graphics.mTransY=96;
+    if(!Require(a,DrawNativeFusionPlant(&graphics,p),"Source41 actual native model Draw refused"))return false;
+    auto* pixels=image.GetBits();if(!Require(a,pixels!=nullptr,"Source41 native draw pixels unavailable"))return false;
+    int alpha=0;std::set<uint32_t> colors;
+    for(int i=0;i<256*256;++i)if(pixels[i]&0xff000000){++alpha;colors.insert(pixels[i]);}
+    if(!Require(a,alpha>=32&&colors.size()>=8,"Source41 actual native model Draw blank"))return false;
+    o.drawn=true;NetTrace("SMOKE_SOURCE41_DRAW role=%s group=%d epoch=%u kind=%u id=%u token=%u alphaPixels=%d colors=%zu actualNativeDraw=1 boardFrameReview=Pending",Role(a),s.group,s.epoch,Kind(index),p->mNetId,s.actors[index].token,alpha,colors.size());return true;
+}
+std::string State41(LawnApp* a,bool shared=false)
+{
+    LawnNet::NetBuffer out;auto* b=a->mBoard;
+    if(!shared)out.WriteI32(b->mMainCounter);
+    for(int i=0;i<Count();++i){auto* p=Actor(b,i);const auto* d=GetNativePlantData(p);if(!p||!d)return {};
+        out.WriteU16(p->mNetId);out.WriteU32(d->instanceToken);out.WriteU16(d->kind);out.WriteU8(d->owner);
+        out.WriteI32(p->mPlantHealth);
+        if(!shared){out.WriteI32(p->mLaunchCounter);out.WriteI32(p->mShootingCounter);}
+        out.WriteF32(d->idleSeconds);out.WriteF32(d->shootSeconds);out.WriteF32(d->animationSpeed);
+        out.WriteU32(d->batchShotCount);out.WriteI32(d->productionTicks);}
+    std::vector<Projectile*> shots;Projectile* q=nullptr;while(b->IterateProjectiles(q))if(!q->mDead&&GetNativeProjectileData(q))shots.push_back(q);
+    std::sort(shots.begin(),shots.end(),[](const Projectile* x,const Projectile* y){return x->mNetId<y->mNetId;});
+    for(auto* shot:shots){const auto* d=GetNativeProjectileData(shot);out.WriteU16(shot->mNetId);out.WriteU16(d->kind);out.WriteI32(d->damage);
+        if(!shared)out.WriteI32(shot->mProjectileAge);
+        out.WriteU16(d->lastTorchId);out.WriteU32(d->lastTorchToken);}
+    char hash[32];sprintf_s(hash,"STATE41_%08x",LawnNet::NetFnv1a32(out.Data(),out.Size()));return hash;
+}
+bool PauseProof41(LawnApp* a)
+{
+    if(!s.pauseAt41){s.pauseAt41=GetTickCount();s.pauseTick41=a->mBoard->mMainCounter;s.pauseState41=State41(a);s.pauseShared41.clear();return false;}
+    if(GetTickCount()-s.pauseAt41<350)return false;
+    if(!Require(a,a->mBoard->mPaused&&a->mBoard->mMainCounter==s.pauseTick41&&!s.pauseState41.empty()&&State41(a)==s.pauseState41,
+        "Source41 pause changed authoritative actor counters"))return false;
+    // Board, raw attack and ordinary projectile-age counters are local. Check that each
+    // peer freezes them locally; compare only actual replicated actor fields.
+    const auto hash=State41(a,true);
+    if(s.pauseShared41.empty())
+    {
+        s.pauseShared41=hash;
+        NetTrace("SMOKE_SOURCE41_PAUSE_WITNESS role=%s group=%d epoch=%u localTick=%d sharedHash=%s frozenLocalCounters=1",Role(a),s.group,s.epoch,s.pauseTick41,hash.c_str());
+    }
+    Send(a,Tag(hash.c_str()));
+    return Has(a,0,Tag(hash.c_str()))&&Has(a,1,Tag(hash.c_str()));
+}
+bool Setup41(LawnApp* a)
+{
+    auto* b=a->mBoard;
+    if(a->NetIsHost()&&!s.setup)
+    {
+        if(!Require(a,!b->mPaused&&!b->mPlants.mSize&&!b->mZombies.mSize,"Source41 fixture requires genuine fresh empty world"))return false;
+        const uint8_t background=s.group==3?BACKGROUND_4_FOG:s.group>=4?BACKGROUND_1_DAY:BACKGROUND_2_NIGHT;
+        if(!Require(a,ConfigureNativeFusionBackground(b,background),"Source41 terrain admission failed"))return false;
+        std::vector<uint16_t> models;for(const auto& v:groups41[s.group])
+        {if(!Require(a,FusionUsesSource41Plant(v.kind),"Source41 requested actor outside active cohort"))return false;models.push_back(v.kind);}
+        models.push_back(1027);if(s.group==3)models.push_back(12);
+        constexpr uint16_t bullets[]={0,1,8,9,10,11,13,14,15,18,21,22,24,25,26,27,97,105,108,109};
+        std::string error;
+        if(!EnsureNativeVisuals(b,models,bullets,&error)){Require(a,false,error.c_str());return false;}
+        for(uint16_t effect:{19,21,30})if(!EnsureNativeSourceEffect269(b,effect,&error)){Require(a,false,error.c_str());return false;}
+        NetTrace("SMOKE_SOURCE41_PREFLIGHT group=%d models=%zu bullets=20 effects=19,21,30 closureReady=1 factoryOnly=1 economy=NotExecuted campaign=NotExecuted",s.group,models.size());
+        if(s.group==3&&!PlantBirth41(a,12,2,3,LawnNet::NET_SHARED_OWNER))return false;
+        for(int i=0;i<Count();++i)if(!PlantBirth41(a,Kind(i),Column(i),Row(i),uint8_t(i%2)))return false;
+        for(int row=0;row<GetNativeFusionRowCount(b);++row)
+        {
+            int right=2;for(int i=0;i<Count();++i)if(Row(i)==row)right=(std::max)(right,Column(i));
+            const int defenseCol=right+2;
+            if(s.group==3&&(row==2||row==3)&&!PlantBirth41(a,12,defenseCol,row,LawnNet::NET_SHARED_OWNER))return false;
+            if(!PlantBirth41(a,1027,defenseCol,row,LawnNet::NET_SHARED_OWNER)||!SpawnTarget41(a,row))return false;
+        }
+        s.setup=true;s.pauseRequested=Key(a);
+    }
+    if(!b->mPaused)return false;
+    for(int i=0;i<Count();++i)
+    {
+        auto* p=Actor(b,i);const auto* d=GetNativePlantData(p);if(!p||!d||!p->mNetId||!d->instanceToken)return false;
+        if(!s.actors[i].id){s.actors[i]={p->mNetId,d->instanceToken};
+            NetTrace("SMOKE_SOURCE41_BIND role=%s group=%d epoch=%u kind=%u id=%u token=%u owner=%u col=%d row=%d hp=%d ghost=%d",Role(a),s.group,s.epoch,d->kind,p->mNetId,d->instanceToken,d->owner,p->mPlantCol,p->mRow,p->mPlantHealth,p->mNetGhost);}
+        if(!Draw41(a,p,i))return false;
+    }
+    s.setup=true;return true;
+}
+bool Observe41(LawnApp* a)
+{
+    auto* b=a->mBoard;
+    Zombie* damaged=nullptr;while(b->IterateZombies(damaged))if(const auto* typed=GetNativeSourceZombieData(damaged);typed&&damaged->mRow>=0&&damaged->mRow<6)
+        if(damaged->mBodyHealth<damaged->mBodyMaxHealth||damaged->mHelmHealth<damaged->mHelmMaxHealth||damaged->mShieldHealth<damaged->mShieldMaxHealth||damaged->IsDeadOrDying())s.hurt41[damaged->mRow]=true;
+    for(int row=0;row<GetNativeFusionRowCount(b);++row)
+    {
+        if(a->NetIsHost())
+        {
+            auto* z=Target(b,s.target41[row].id);const auto* d=GetNativeSourceZombieData(z);
+            const bool same=z&&d&&d->instanceToken==s.target41[row].token;
+            if(same&&z->mBodyHealth+z->mHelmHealth+z->mShieldHealth<s.initialHP41[row])s.hurt41[row]=true;
+            if(!same||z->IsDeadOrDying()||z->mMindControlled){s.hurt41[row]=true;if(!b->mPaused&&!SpawnTarget41(a,row))return false;}
+        }
+    }
+    for(int i=0;i<Count();++i)
+    {
+        auto* p=Actor(b,i);const auto* d=GetNativePlantData(p);auto& o=s.source41[i];
+        if(!Require(a,p&&d&&p->mNetId==s.actors[i].id&&d->instanceToken==s.actors[i].token&&!p->mDead&&!p->mIsAsleep,"Source41 live actor identity/awake state lost"))return false;
+        o.modMask|=uint8_t(1U<<(d->batchShotCount%3));
+        if(!Torch41(d->kind))
+        {
+            const auto* profile=FindFusionSource41ShooterTimingProfile(d->kind,d->kind==1025&&p->mState==STATE_KERNELPULT_BUTTER?"shoot1":"shoot");
+            if(!Require(a,profile!=nullptr,"Source41 actual profile missing"))return false;
+            if(d->shootSeconds>=0)
+            {
+                if(o.previousPhase<0||d->shootSeconds+.005f<o.previousPhase)
+                {
+                    const int delta=o.lastStart<0?0:b->mMainCounter-o.lastStart;
+                    const double ticks=profile->attackIntervalSeconds*100.;
+                    if(delta>=ticks*.95-15&&delta<=ticks*1.05+15)++o.periodMatches;
+                    o.lastStart=b->mMainCounter;++o.starts;o.phase=true;
+                    NetTrace("SMOKE_SOURCE41_CYCLE role=%s group=%d epoch=%u kind=%u id=%u tick=%d delta=%d sourceInterval=%.9g sequence=%u observedStarts=%d timingWindowMatches=%d",Role(a),s.group,s.epoch,d->kind,p->mNetId,b->mMainCounter,delta,profile->attackIntervalSeconds,d->batchShotCount,o.starts,o.periodMatches);
+                }
+                const double scale=profile->stateSpeed*(profile->speedParameterActive?d->animationSpeed:1.);
+                for(double event:profile->eventClipSeconds)if(o.previousPhase<event/scale&&d->shootSeconds>=event/scale)++o.events;
+            }
+            o.previousPhase=d->shootSeconds;
+        }
+    }
+    Projectile* q=nullptr;bool flight=false;
+    while(b->IterateProjectiles(q))if(!q->mDead)if(const auto* d=GetNativeProjectileData(q))
+    {
+        flight=true;
+        const auto [previousY,newPosition]=s.projectileY41.emplace(q->mNetId,q->mPosY);
+        const bool movedY=!newPosition&&std::abs(previousY->second-q->mPosY)>.001f;
+        previousY->second=q->mPosY;
+        if(s.projectiles.insert(q->mNetId).second)NetTrace("SMOKE_SOURCE41_PROJECTILE role=%s group=%d epoch=%u id=%u payload=%u way=%u damage=%d sun=%d fire=%u torch=%u torchToken=%u row=%d age=%d x=%.9g y=%.9g vx=%.9g vy=%.9g rotation=%.9g rotationSpeed=%.9g naturalEmission=1",Role(a),s.group,s.epoch,q->mNetId,d->kind,d->specialType,d->damage,d->sunOnHit,d->fireState,d->lastTorchId,d->lastTorchToken,q->mRow,q->mProjectileAge,q->mPosX,q->mPosY,q->mVelX,q->mVelY,q->mRotation,q->mRotationSpeed);
+        if(d->kind==8&&d->damage==30&&d->sunOnHit==5)s.sunPayload41=true;
+        if((d->kind==105||d->kind==108||d->kind==109)&&!s.projectileDrawn41.contains(d->kind))
+        {
+            Sexy::MemoryImage image(a);image.Create(256,256);image.Clear();Sexy::Graphics graphics(&image);graphics.mTransX=96;graphics.mTransY=96;
+            if(!Require(a,DrawNativeFusionProjectile(&graphics,q),"Source41 actual converted projectile Draw refused"))return false;
+            auto* pixels=image.GetBits();int count=0;if(pixels)for(int n=0;n<256*256;++n)if(pixels[n]&0xff000000)++count;
+            if(!Require(a,pixels&&count>=8,"Source41 actual converted projectile Draw blank"))return false;
+            if((d->kind==105||d->kind==109)&&!Require(a,q->mRotationSpeed>0,"Source41 converted fresh animator networked phase missing"))return false;
+            s.projectileDrawn41.insert(d->kind);NetTrace("SMOKE_SOURCE41_PROJECTILE_DRAW role=%s group=%d epoch=%u id=%u payload=%u alphaPixels=%d rotation=%.9g rotationSpeed=%.9g actualNativeDraw=1",Role(a),s.group,s.epoch,q->mNetId,d->kind,count,q->mRotation,q->mRotationSpeed);
+        }
+        for(int i=0;i<Count();++i)
+        {
+            auto& o=s.source41[i];const auto* profile=FindFusionSource41ShooterTimingProfile(Kind(i));
+            if(profile&&d->kind==profile->projectileKind&&(q->mRow==Row(i)||(Kind(i)==14||Kind(i)==1058)&&std::abs(q->mRow-Row(i))<=1))o.payload=true;
+            if(d->lastTorchId==s.actors[i].id&&d->lastTorchToken==s.actors[i].token)
+            {
+                const auto torch=Kind(i);bool exact=true;
+                if(torch==18)exact=d->kind==0&&d->damage==40&&d->fireState==1;
+                else if(torch==1053)exact=d->kind==0&&d->damage==50&&d->fireState==2;
+                else if(torch==1055)exact=d->kind==0&&d->damage==40&&d->fireState==1;
+                else if(torch==1182)exact=d->kind==97&&d->damage==40&&!d->fireState;
+                else if(d->kind==105)exact=d->damage==160&&d->fireState==1;
+                else if(d->kind==108)exact=d->damage==320&&!d->fireState;
+                else if(d->kind==109)exact=d->damage==120&&!d->fireState&&(d->sunOnHit==0||d->sunOnHit==15);
+                if(!Require(a,exact,"Source41 actual Torch finite transformed tuple differs"))return false;
+                o.converted.insert(d->kind);o.payload=true;o.laneMask|=uint8_t(1U<<std::clamp(q->mRow-Row(i)+1,0,2));
+                if(Kind(i)==1055&&q->mMotionType==MOTION_THREEPEATER&&movedY)s.threeMotion41=true;}
+            if((Kind(i)==14||Kind(i)==1058)&&d->kind==0&&q->mMotionType==MOTION_THREEPEATER)
+                o.laneMask|=uint8_t(1U<<std::clamp(q->mRow-Row(i)+1,0,2));
+        }
+    }
+    auto* holder=a->mEffectSystem?a->mEffectSystem->mParticleHolder:nullptr;TodParticleSystem* ps=nullptr;
+    if(holder)while(holder->mParticleSystems.IterateNext(ps))if(!ps->mDead)
+    {uint16_t source=0;if(NativeSourceEffectKind269(ps->mEffectType,source))for(int i=0;i<Count();++i)
+        if((Kind(i)==7&&source==19)||(Kind(i)==1023&&source==21)||(Kind(i)==1037&&source==30)||(Kind(i)==1025&&source==19))s.source41[i].area=true;}
+    Coin* coin=nullptr;while(b->IterateCoins(coin))if(!coin->mDead&&coin->mType==COIN_SMALLSUN){if(!s.sunCoin41)NetTrace("SMOKE_SOURCE41_SUN_COIN role=%s group=%d epoch=%u id=%u coinType=COIN_SMALLSUN sunPayload5=%d naturalAward=1 source25sProduction=NotExecuted",Role(a),s.group,s.epoch,coin->mNetId,s.sunPayload41);s.sunCoin41=true;}
+    if(flight)Capture(a,"flight");return true;
+}
+bool Complete41(LawnApp* a,bool log,bool diagnostic=false)
+{
+    bool done=a->mBoard->mMainCounter-s.baselineTick>=900;
+    for(int i=0;i<Count();++i)
+    {
+        const auto& o=s.source41[i];const auto kind=Kind(i);bool row=o.drawn;
+        if(Torch41(kind))
+        {
+            row=row&&o.payload;
+            if(kind==1052||kind==902)
+            {const auto expected=Row(i)==2?105:Row(i)==3?(s.group==4?109:105):s.group==4?108:109;
+                row=row&&o.converted.contains(uint16_t(expected));
+                if(kind==902&&Row(i)==3)row=row&&o.converted.contains(108);}
+            if(kind==1182)row=row&&o.converted.contains(97);
+            if(kind==1055)row=row&&o.modMask==7&&o.laneMask==7&&s.threeMotion41;
+        }
+        else
+        {
+            const auto* profile=FindFusionSource41ShooterTimingProfile(kind);
+            row=row&&o.phase&&o.starts>=2&&o.events>=1&&(kind==1025?(o.area||o.payload):profile->projectileKind==65535?o.area:o.payload);
+            if(kind==1000)row=row&&o.modMask==7&&(s.group!=1||(s.sunPayload41&&s.sunCoin41));
+            if(kind==14||kind==1058)row=row&&o.laneMask!=0;
+            if(kind==1018||kind==1019||kind==1023)row=row&&o.periodMatches>=1;
+        }
+        done=done&&row;
+        if(log)NetTrace("%s role=%s group=%d epoch=%u kind=%u id=%u token=%u drawn=%d phase=%d starts=%d phaseEventCrossings=%d timingWindowMatches=%d payload=%d areaEffect=%d modMask=%u laneMask=%u outcome=%s sourceFullParity=NotExecuted",diagnostic?"SMOKE_SOURCE41_PROGRESS":"SMOKE_SOURCE41_KIND",Role(a),s.group,s.epoch,kind,s.actors[i].id,s.actors[i].token,o.drawn,o.phase,o.starts,o.events,o.periodMatches,o.payload,o.area,o.modMask,o.laneMask,row?"pass":"pending");
+    }
+    for(int row=0;row<GetNativeFusionRowCount(a->mBoard);++row){done=done&&s.hurt41[row];if(log)NetTrace("SMOKE_SOURCE41_TARGET_OUTCOME role=%s group=%d epoch=%u row=%d naturalDamageOrRetirement=%d",Role(a),s.group,s.epoch,row,s.hurt41[row]);}
+    if(s.group>=4)for(uint16_t kind:{105,108,109})done=done&&s.projectileDrawn41.contains(kind);
+    return done;
+}
+
 bool Setup(LawnApp* a)
 {
+    if(Source41())return Setup41(a);
     auto* b=a->mBoard;
     if(a->NetIsHost()&&!s.setup)
     {
@@ -180,6 +448,7 @@ bool Setup(LawnApp* a)
 }
 bool Observe(LawnApp* a)
 {
+    if(Source41())return Observe41(a);
     auto* b=a->mBoard;
     for(int i=0;i<Count();++i)
     {
@@ -220,6 +489,7 @@ bool Observe(LawnApp* a)
 }
 bool Complete(LawnApp* a,bool log)
 {
+    if(Source41())return Complete41(a,log);
     bool done=true;for(int i=0;i<Count();++i)done=done&&s.phaseSeen[i];
     if(s.group==0)
     {
@@ -261,7 +531,7 @@ bool NetSmokeUpdateFusionShooter40(LawnApp* a)
     if(s.stage==10)
     {
         if(!Barrier(a,"DONE"))return true;
-        if(s.group==2){NetTrace("SMOKE_SHOOTER40_COMPLETE role=%s activities=3 sourcePlants=13 factoryOnly=1 nativeCombat=1 postSetupActorWrites=0 paidAcquisition=NotExecuted sourceNPCParity=NotExecuted",Role(a));a->CoopSmokeWriteResult(true,nullptr);return true;}
+        if(s.group==(Source41()?5:2)){if(Source41())NetTrace("SMOKE_SOURCE41_COMPLETE role=%s groups=6 uniqueKinds=29 fixtureFreeActors=1 actualTypedTargets=1 RNGWrites=0 HPWrites=0 speedWrites=0 clockWrites=0 economy=NotExecuted campaign=NotExecuted sourceFullParity=NotExecuted",Role(a));else NetTrace("SMOKE_SHOOTER40_COMPLETE role=%s activities=3 sourcePlants=13 factoryOnly=1 nativeCombat=1 postSetupActorWrites=0 paidAcquisition=NotExecuted sourceNPCParity=NotExecuted",Role(a));a->CoopSmokeWriteResult(true,nullptr);return true;}
         State next;next.group=s.group+1;next.previousEpoch=s.epoch;next.chat=s.chat;s=std::move(next);Advance(a,1);
         if(a->NetIsHost()){std::string error;if(!a->StartFusionValidation(&error))a->CoopSmokeFail(error.c_str());}return true;
     }
@@ -271,10 +541,11 @@ bool NetSmokeUpdateFusionShooter40(LawnApp* a)
     if(!Require(a,ctx->epoch==s.epoch&&ctx->validation&&!a->mFusionRuntime&&b->GetColumnCount()==10,"Shooter40 actual native validation epoch differs"))return true;
     const auto& bank=ctx->selection.State();auto* chooser=a->mSeedChooserScreen;
     if(!s.diagnostic||GetTickCount()-s.diagnostic>=10000)
-    {s.diagnostic=GetTickCount();NetTrace("SMOKE_SHOOTER40_GATE role=%s group=%d stage=%d epoch=%u tick=%d samples=%u paused=%d projectiles=%zu tier301=%d rage=%d,%d callbacks=%d,%d skill=%d chomp=%d pit=%d",Role(a),s.group,s.stage,s.epoch,b->mMainCounter,Samples(a),b->mPaused?1:0,s.projectiles.size(),s.tier301?1:0,s.rageSeen[1]?1:0,s.rageSeen[2]?1:0,s.callbacks[3],s.callbacks[4],s.skill?1:0,s.chomp?1:0,s.pit?1:0);}
+    {s.diagnostic=GetTickCount();NetTrace("SMOKE_SHOOTER40_GATE role=%s group=%d stage=%d epoch=%u tick=%d samples=%u paused=%d projectiles=%zu tier301=%d rage=%d,%d callbacks=%d,%d skill=%d chomp=%d pit=%d",Role(a),s.group,s.stage,s.epoch,b->mMainCounter,Samples(a),b->mPaused?1:0,s.projectiles.size(),s.tier301?1:0,s.rageSeen[1]?1:0,s.rageSeen[2]?1:0,s.callbacks[3],s.callbacks[4],s.skill?1:0,s.chomp?1:0,s.pit?1:0);
+        if(Source41()&&s.stage>=6&&s.stage<=8)Complete41(a,true,true);}
     if(s.stage==1)
     {
-        if(!chooser||!chooser->mNativeFusionChooser||!chooser->mMouseVisible||chooser->mSeedsInFlight||!b->mCutScene->mSeedChoosing)return true;
+        if(!chooser||!chooser->mNativeFusionChooser||!chooser->mMouseVisible||chooser->mSeedsInFlight||!b->mCutScene->mSeedChoosing||(Source41()&&!LawnNet::NativeSeedChooserAtRest(a)))return true;
         if(!Require(a,bank.activeMask==3&&bank.targetCount==10&&bank.quotas[0]==5&&bank.quotas[1]==5,"Shooter40 shared native chooser quota differs"))return true;
         int own=0;for(const auto& p:bank.packets)own+=p.owner==Slot(a);if(own<s.waiting)return true;
         if(own<5)
@@ -308,7 +579,8 @@ bool NetSmokeUpdateFusionShooter40(LawnApp* a)
     else if(s.stage==4)
     {
         if(!Setup(a))return true;if(!s.pauseSample){s.pauseSample=Samples(a);return true;}
-        if(Samples(a)-s.pauseSample<2||!Capture(a,"before")||!Barrier(a,"BEFORE"))return true;
+        if(Samples(a)-s.pauseSample<2||(Source41()&&!PauseProof41(a))||!Capture(a,"before")||!Barrier(a,"BEFORE"))return true;
+        s.pauseAt41=0;
         s.baselineTick=b->mMainCounter;Advance(a,5);
     }
     else if(s.stage==5)
@@ -329,10 +601,11 @@ bool NetSmokeUpdateFusionShooter40(LawnApp* a)
     }
     else if(s.stage==8)
     {
-        if(!s.pauseSample){s.pauseSample=Samples(a);return true;}if(Samples(a)-s.pauseSample<2)return true;
+        if(!s.pauseSample){s.pauseSample=Samples(a);return true;}if(Samples(a)-s.pauseSample<2||(Source41()&&!PauseProof41(a)))return true;
         if(!Complete(a,false))return true;
         if(!s.finalLogged){if(!Complete(a,true))return true;s.finalLogged=true;}
         if(!Capture(a,"complete")||!Barrier(a,"FINAL"))return true;
+        if(Source41())NetTrace("SMOKE_SOURCE41_CASE role=%s group=%d epoch=%u actors=%d elapsedTicks=%d snapshots=%u pauseFreeze=1 commonActorDigest=1 factoryOnly=1 HPWrites=0 speedWrites=0 clockWrites=0 RNGWrites=0",Role(a),s.group,s.epoch,Count(),b->mMainCounter-s.baselineTick,Samples(a));
         NetTrace("SMOKE_SHOOTER40_CASE role=%s group=%d epoch=%u plants=%d nativeCombat=1 snapshots=%u elapsedTicks=%d tier101=%d tier301=%d naturalRage=%d,%d sniperCallbacks=%d,%d skill=%d skillBullet=%d swallow=%d crater=%d sun5=%d postSetupActorWrites=0 factoryOnly=1",Role(a),s.group,s.epoch,Count(),Samples(a),b->mMainCounter-s.baselineTick,s.tier101?1:0,s.tier301?1:0,s.rageSeen[1]?1:0,s.rageSeen[2]?1:0,s.callbacks[3],s.callbacks[4],s.skill?1:0,s.skillBullet?1:0,s.chomp?1:0,s.pit?1:0,s.sun?1:0);Advance(a,10);
     }
     return true;

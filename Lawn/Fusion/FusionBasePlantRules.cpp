@@ -38,6 +38,8 @@ const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind)
 }
 const FusionShooterTimingProfile* FindFusionBaseTimingProfile(uint16_t kind)
 {
+    if (kind==6 || kind==7 || kind==19 || kind==1023 || kind==1037)
+        if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind)) return profile;
     if(kind==19)return &seaPuffTiming;
     if (kind==1159)return &bucketTiming;
     if (kind==1160)return &helmetTiming;
