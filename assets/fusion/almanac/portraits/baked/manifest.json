@@ -2,10 +2,10 @@
   "bakeRevision": 1,
   "complete": true,
   "counts": {
-    "plants": 291,
+    "plants": 298,
     "zombies": 91
   },
-  "declaredStaticTextures": 393,
+  "declaredStaticTextures": 400,
   "groups": {
     "plants": {
       "0": {
@@ -1790,6 +1790,24 @@
         "x": 640,
         "y": 160
       },
+      "1209": {
+        "id": 1209,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 6774,
+        "x": 480,
+        "y": 160
+      },
+      "1211": {
+        "id": 1211,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 6764,
+        "x": 640,
+        "y": 160
+      },
       "1263": {
         "id": 1263,
         "modelPortrait": false,
@@ -1798,6 +1816,15 @@
         "visiblePixels": 14339,
         "x": 640,
         "y": 0
+      },
+      "1280": {
+        "id": 1280,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 11565,
+        "x": 800,
+        "y": 160
       },
       "1284": {
         "id": 1284,
@@ -1815,6 +1842,24 @@
         "status": "ready",
         "visiblePixels": 14346,
         "x": 800,
+        "y": 160
+      },
+      "1314": {
+        "id": 1314,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 11316,
+        "x": 960,
+        "y": 160
+      },
+      "1315": {
+        "id": 1315,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 11329,
+        "x": 1120,
         "y": 160
       },
       "1319": {
@@ -1897,6 +1942,24 @@
         "visiblePixels": 13379,
         "x": 480,
         "y": 0
+      },
+      "1489": {
+        "id": 1489,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 9561,
+        "x": 0,
+        "y": 320
+      },
+      "1490": {
+        "id": 1490,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 9584,
+        "x": 160,
+        "y": 320
       },
       "15": {
         "id": 15,
@@ -3504,7 +3567,7 @@
       "file": "plants_7.png",
       "height": 800,
       "key": 7,
-      "sha256": "4b1ed16b60456e1f75f72bbc39140d880c0cc0f68b950979f57777a16e7ae9a5",
+      "sha256": "6c7e334f99781af3d18ec8755114e688a58cc64ba6a83eb9331359e5d11717a7",
       "width": 1280
     },
     {
@@ -3537,12 +3600,12 @@
     }
   ],
   "portraitSize": 160,
-  "ready": 382,
+  "ready": 389,
   "schema": 1,
   "sourceInputs": {
     "almanac/portraits/manifest.json": {
-      "bytes": 308149,
-      "sha256": "8172fcd96771746b003cf08f9d5adf5735c35f27f6735698cd50376b9f140909"
+      "bytes": 314910,
+      "sha256": "0405d6727ebb7227bd56e6e5fea2e03dd87a1932e96fa49f31fec1b468158b4f"
     },
     "almanac/portraits/plants/0/animation.json": {
       "bytes": 31389,
@@ -4424,6 +4487,22 @@
       "bytes": 16182,
       "sha256": "7290097217bb878a66854f75c1008013c5982ee6fde1b4693e3783e908bab05c"
     },
+    "almanac/portraits/plants/1209/animation.json": {
+      "bytes": 60478,
+      "sha256": "0637e178c9f7d7e70cc3b18419b744a7e1e8e1736377a224467f3fd4193fed10"
+    },
+    "almanac/portraits/plants/1209/textures/a3c8eb0cb388.png": {
+      "bytes": 164004,
+      "sha256": "a3c8eb0cb388d7a8dff85b4f9bdd98bf944a941e9470fdf69328333c192cd4a3"
+    },
+    "almanac/portraits/plants/1211/animation.json": {
+      "bytes": 60807,
+      "sha256": "ec636c151a8e3a3d81b896b433949acd7bd6f12941a15f58cd6053a81860c094"
+    },
+    "almanac/portraits/plants/1211/textures/fe2c73f85a36.png": {
+      "bytes": 159784,
+      "sha256": "fe2c73f85a36814603ea8762fbca9583bd903889676ff52befc714349a9052b7"
+    },
     "almanac/portraits/plants/1263/animation.json": {
       "bytes": 46300,
       "sha256": "4888084e0f9e18b8331c41fd7f8eec24cc82b3defd26a99104e9482389c2d6b9"
@@ -4431,6 +4510,14 @@
     "almanac/portraits/plants/1263/textures/c15e90678377.png": {
       "bytes": 169378,
       "sha256": "c15e906783775e95da0e7b761117cb2d0a024125f33b5c394e8d9d076d530b70"
+    },
+    "almanac/portraits/plants/1280/animation.json": {
+      "bytes": 19347,
+      "sha256": "ecfdbb12f63ac21db6f091a84b537c1c2b6803b36e4239cd582f5277a714d8a8"
+    },
+    "almanac/portraits/plants/1280/textures/cb8b872ef2f2.png": {
+      "bytes": 40958,
+      "sha256": "cb8b872ef2f28871ffcb386269dfd255ade8e4df78c2e7727e3bbae71bbf5ba5"
     },
     "almanac/portraits/plants/1284/animation.json": {
       "bytes": 15016,
@@ -4443,6 +4530,22 @@
     "almanac/portraits/plants/13/animation.json": {
       "bytes": 39536,
       "sha256": "c2712d2ab33dfd8494344af2955d7fe550bacb5ead50f409d61687f1c9127dea"
+    },
+    "almanac/portraits/plants/1314/animation.json": {
+      "bytes": 43850,
+      "sha256": "00112571f23cd2160a656dfc79596dee0e817f2f25f7e870020b264ca2b6a82a"
+    },
+    "almanac/portraits/plants/1314/textures/716247232571.png": {
+      "bytes": 156411,
+      "sha256": "716247232571c2d1e76e3e799c754f68a6f18b7f4a0c340f31465b0daf6298ae"
+    },
+    "almanac/portraits/plants/1315/animation.json": {
+      "bytes": 43512,
+      "sha256": "614e4a725dcdb22e89002aff42f4c88a73864d5e81d166739399bd28779b613b"
+    },
+    "almanac/portraits/plants/1315/textures/e81fea59409c.png": {
+      "bytes": 147449,
+      "sha256": "e81fea59409c03ae9f2f0a3d00719227b4b27a1d90b71cf707d510ea7a07cae5"
     },
     "almanac/portraits/plants/1319/animation.json": {
       "bytes": 51198,
@@ -4515,6 +4618,22 @@
     "almanac/portraits/plants/1412/textures/0caceec3f984.png": {
       "bytes": 179178,
       "sha256": "0caceec3f9841482a16e1094399ff5a806b11d01b61ff8ba243c304f66a853fc"
+    },
+    "almanac/portraits/plants/1489/animation.json": {
+      "bytes": 44627,
+      "sha256": "4d4a7b79ac710a677fb46a179ced4bd343f92fdf7ac8ec8de178950728e60b2a"
+    },
+    "almanac/portraits/plants/1489/textures/acecee033447.png": {
+      "bytes": 123321,
+      "sha256": "acecee033447cf6a8b8a67962010c8e6f1bc507e8bbb3e9b1a5b19c91d150f1f"
+    },
+    "almanac/portraits/plants/1490/animation.json": {
+      "bytes": 43922,
+      "sha256": "010198bf09d14425d53496effc5e69218c6ebba3331548d48f423aaae7723710"
+    },
+    "almanac/portraits/plants/1490/textures/c4929bfa27c7.png": {
+      "bytes": 118694,
+      "sha256": "c4929bfa27c756539b5f0f8c3039f72d08c823a275649d735c794f846d48eb4f"
     },
     "almanac/portraits/plants/15/animation.json": {
       "bytes": 58306,
@@ -6945,7 +7064,7 @@
       "sha256": "c958b22b496fc7f3b1d5ef0c4912814aa7428be90138fa41df18c9ab2e6836a8"
     }
   },
-  "sourceManifestSha256": "8172fcd96771746b003cf08f9d5adf5735c35f27f6735698cd50376b9f140909",
+  "sourceManifestSha256": "0405d6727ebb7227bd56e6e5fea2e03dd87a1932e96fa49f31fec1b468158b4f",
   "unavailable": 0,
-  "verifiedStaticTextures": 364
+  "verifiedStaticTextures": 371
 }

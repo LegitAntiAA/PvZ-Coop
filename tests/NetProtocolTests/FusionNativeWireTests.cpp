@@ -7,6 +7,7 @@
 #include "../../Lawn/Fusion/FusionDeathRules.h"
 #include "../../Lawn/Fusion/FusionChomperRules.h"
 #include "../../Lawn/Fusion/FusionLobberRules.h"
+#include "../../Lawn/Fusion/FusionShooterTiming.h"
 #include "../../Lawn/Fusion/FusionMoneyRules.h"
 #include "../../Lawn/Fusion/FusionPoisonRules.h"
 #include "../../Lawn/Fusion/FusionEconomyRules.h"
@@ -570,6 +571,29 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             CHECK(!EncodeNativeSnapshot(invalid,eligible,untouched));
             CHECK(untouched.mData == native.mData && untouched.mReadPos == native.mReadPos);
         }
+    }
+
+    // Every source41 lobber state must survive the common frame validator.
+    // The separate timing table previously made its maximum duration zero.
+    for (const auto& binding : {LobberBinding{1209,25,28},LobberBinding{1211,kFusionNoPlant,kFusionNoPlant},
+        LobberBinding{1280,6,32},LobberBinding{1314,25,32},LobberBinding{1315,kFusionNoPlant,kFusionNoPlant},
+        LobberBinding{1489,25,26},LobberBinding{1490,kFusionNoPlant,kFusionNoPlant}})
+    for (float speed : {.9f,.938878179f,1.f,1.1f})
+    {
+        auto lobbers=source;
+        auto& actor=lobbers.plants[0].data;
+        actor.kind=binding.kind; actor.firstParent=binding.firstParent; actor.secondParent=binding.secondParent;
+        actor.productionTicks=actor.pendingProductionTicks=0;
+        if (binding.firstParent==kFusionNoPlant) { actor.owner=LawnNet::NET_SHARED_OWNER; actor.packetId=0; }
+        actor.animationSpeed=speed; actor.shootSeconds=.15f;
+        CHECK(ValidateNativeSnapshotFrame(lobbers,eligible));
+        NetBuffer encoded=native;
+        CHECK(EncodeNativeSnapshot(lobbers,eligible,encoded));
+        NativeSnapshotFrame copy; NetBuffer restored;
+        CHECK(DecodeNativeSnapshot(encoded,eligible,19,copy,restored));
+        CHECK(!copy.plants.empty()&&copy.plants[0].data.kind==binding.kind&&copy.plants[0].data.shootSeconds==.15f);
+        actor.shootSeconds=FusionShooterMaximumDuration(binding.kind,speed);
+        CHECK(!ValidateNativeSnapshotFrame(lobbers,eligible));
     }
 
     // Source producers share the native frame; pure producers carry a copy of

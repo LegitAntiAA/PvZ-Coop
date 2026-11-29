@@ -245,24 +245,35 @@ bool ConsumeNativeEquipment(Coin* c)
 {if(!CanMutate(c))return false;RetireNativeEquipment(c,false);return true;}
 bool IsNativeEquipmentCoin(const Coin* c){return GetNativeEquipmentData(c)!=nullptr;}
 
-Plant* TryReplaceNativeEquipmentReceiver(Plant* old,uint16_t kind)
+Plant* TryReplaceNativeEquipmentReceiver(Plant* old,uint16_t kind,bool sourceBucket41)
 {
     if(!old||!Host(old->mBoard)||old->mNetGhost||old->mDead||!old->mIsOnBoard||old->mPlantHealth<=0||
         !CanApplyNativeFusionGameplay(old->mBoard))return nullptr;
     auto* b=old->mBoard;const auto* prior=GetNativePlantData(old);
-    const bool allowed=prior&&((prior->kind==0&&kind==1020)||(prior->kind==3&&(kind==1029||kind==1129))||(prior->kind==1027&&kind==1028)||
-        (prior->kind==1092&&(kind==1097||kind==1098||kind==1099)));
+    const bool sourceOperation=sourceBucket41&&prior&&FusionUsesSource41Plant(prior->kind);
+    FusionBucketReceiverEffect sourcePlan,referencePlan;
+    const bool sourceReplacement=sourceOperation&&FusionUsesSource41Plant(kind)&&
+        !TryGetFusionBucketReceiverEffect(prior->kind,0,old->mPlantHealth,old->mPlantMaxHealth,referencePlan)&&
+        TryGetFusionBucketReceiverEffect(prior->kind,0,old->mPlantHealth,old->mPlantMaxHealth,sourcePlan,true)&&sourcePlan.replacementKind==kind;
+    const bool allowed=sourceReplacement||(prior&&((prior->kind==0&&kind==1020)||(prior->kind==3&&(kind==1029||kind==1129))||(prior->kind==1027&&kind==1028)||
+        (prior->kind==1092&&(kind==1097||kind==1098||kind==1099))));
     if(!allowed||b->mPlants.DataArrayTryToGet(prior->instanceToken)!=old||
         b->mPlants.mSize>=b->mPlants.mMaxSize||!EnsureNativePlantVisuals(b,kind))return nullptr;
     // Source SetPlant(Default) creates a new actor, not a recipe child. Publish
     // its complete fresh state before retiring the previous layer occupant.
+    const auto oldToken=prior->instanceToken;
     NativePlantData fresh;fresh.kind=kind;fresh.owner=LawnNet::NET_SHARED_OWNER;
     auto* child=b->AddPlant(old->mPlantCol,old->mRow,GetNativeSeedForPlant(kind),SEED_NONE,&fresh);
     const auto* bound=GetNativePlantData(child);
     if(!child||child->mDead||!bound||!child->mNetId||!bound->instanceToken||bound->kind!=kind||
-        b->mPlants.DataArrayTryToGet(bound->instanceToken)!=child)
+        b->mPlants.DataArrayTryToGet(bound->instanceToken)!=child||
+        bound->firstParent!=kFusionNoPlant||bound->secondParent!=kFusionNoPlant)
     {if(child)child->Die(255);return nullptr;}
-    old->Die(0);RebuildNativeEquipmentGraph(b);return child;
+    const auto childToken=bound->instanceToken;
+    if(b->mPlants.DataArrayTryToGet(oldToken)!=old)
+    {child->Die(255);return nullptr;}
+    old->Die(sourceOperation?2:0);RebuildNativeEquipmentGraph(b);
+    return b->mPlants.DataArrayTryToGet(childToken)==child&&!child->mDead?child:nullptr;
 }
 
 bool TryNativeEquipmentGraphSink(Plant* plant,FusionEquipmentType type,Coin* item)

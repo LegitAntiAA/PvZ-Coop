@@ -2,6 +2,7 @@
 #include "../../Lawn/Fusion/FusionEquipmentRules.h"
 #include <cstdio>
 #include <limits>
+#include <utility>
 
 int RunFusionBucketReceivers274Tests(int& checks)
 {
@@ -55,6 +56,31 @@ int RunFusionBucketReceivers274Tests(int& checks)
     CHECK(effect.replacementKind==1028&&!effect.recoverHealth&&!effect.sunValue);
     CHECK(!TryGetFusionBucketReceiverEffect(1027,0,8000,8000,effect));
     CHECK(effect.replacementKind==1028&&!effect.recoverHealth&&!effect.sunValue);
+    // Source41 item upgrades are genuine Bucket operations, not seed recipes.
+    for(const auto pair:{std::pair<uint16_t,uint16_t>{1209,1211},{1314,1315},{1489,1490}})
+    {
+        FusionBucketReceiverEffect next{77,88,99};
+        CHECK(!TryGetFusionBucketReceiverEffect(pair.first,0,150,300,next));
+        CHECK(next.replacementKind==77&&next.recoverHealth==88&&next.sunValue==99);
+        CHECK(TryGetFusionBucketReceiverEffect(pair.first,0,150,300,next,true));
+        CHECK(next.replacementKind==pair.second&&next.recoverHealth==0&&next.sunValue==0);
+        CHECK(!TryGetFusionBucketReceiverEffect(pair.first,1,150,300,next,true));
+    }
+    // The middle source-tagged plant must connect both established magnets.
+    for(const uint16_t kind:{uint16_t(1209),uint16_t(1211),uint16_t(1314),uint16_t(1315),uint16_t(1489),uint16_t(1490)})
+    {
+        FusionMagnetGraphNode bridge[]={{1092,0,0},{kind,1,0},{1092,2,0}};
+        std::vector<uint32_t> sizes;
+        CHECK(TryGetFusionMagnetComponentSizes(bridge,3,sizes));
+        CHECK((sizes==std::vector<uint32_t>{3,3,3}));
+        bridge[1].live=false;
+        CHECK(TryGetFusionMagnetComponentSizes(bridge,3,sizes));
+        CHECK((sizes==std::vector<uint32_t>{1,0,1}));
+    }
+    FusionMagnetGraphNode puff[]={{1092,0,0},{1280,1,0},{1092,2,0}};
+    std::vector<uint32_t> disconnected;
+    CHECK(TryGetFusionMagnetComponentSizes(puff,3,disconnected));
+    CHECK((disconnected==std::vector<uint32_t>{1,0,1}));
 #undef CHECK
     return failures;
 }

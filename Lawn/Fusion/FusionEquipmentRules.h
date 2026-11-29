@@ -40,7 +40,7 @@ bool TryGetFusionMagnetPumpkinDamage(int baseDamage,int magnetCount,float source
 // Source Plant.UseItem46A080: Bucket0 maps Pea0->1020 and WallNut3->1029.
 // A replacement is a fresh SetPlant(Default), not a fusion or health recovery.
 // Rejection leaves out unchanged; existing receiver item types remain distinct.
-bool TryGetFusionBucketReceiverEffect(uint16_t kind,int type,int health,int maximum,FusionBucketReceiverEffect& out);
+bool TryGetFusionBucketReceiverEffect(uint16_t kind,int type,int health,int maximum,FusionBucketReceiverEffect& out,bool source41=false);
 bool TryGetFusionBucketDeathRecovery(int type,int superMachineCount,int machineCount,uint16_t& receiverKind,int& amount);
 bool TryGetFusionBucketLifetime(float seconds,bool disappear,bool tutor,bool cursorHeld,bool alreadyFlashing,bool& startFlash,bool& expire);
 // RNG belongs to the caller; supplied draw is Random.Range(0,10).

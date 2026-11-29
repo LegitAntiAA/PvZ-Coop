@@ -114,6 +114,9 @@ bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
     switch(seed)
     {
     case SEED_PEASHOOTER:heads=1;break;
+    case SEED_MELONPULT:
+        if(kind!=1280||!FusionUsesSource41Plant(kind))return false;
+        break; // Native Melon initializer: one body, no head/attachment or sleep.
     case SEED_WALLNUT:case SEED_PUFFSHROOM:case SEED_SUNSHROOM:case SEED_HYPNOSHROOM:
     case SEED_FUMESHROOM:case SEED_SCAREDYSHROOM:break;
     default:return false; // Other initializers need their own proven peak.
@@ -221,6 +224,19 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
      plan={nullptr,incoming,kFusionNoPlant};return true;}
     PlantsOnLawn cell;
     board->GetPlantsOnLawn(column,row,&cell);
+    if (const auto* current=GetNativePlantData(cell.mNormalPlant);
+        current&&IsFusionSourcePuffKind(current->kind))
+    {
+        // Several Puff bodies may share a cell. Native array slots differ on
+        // peers; choose the same network identity for the paid recipe request.
+        Plant* other=nullptr;
+        while (board->IteratePlants(other))
+            if (other!=moving&&!other->mDead&&other->mIsOnBoard&&other->mNetId&&
+                other->mPlantCol==column&&other->mRow==row)
+                if (const auto* data=GetNativePlantData(other);data&&IsFusionSourcePuffKind(data->kind)&&
+                    other->mNetId<cell.mNormalPlant->mNetId)
+                    cell.mNormalPlant=other;
+    }
     if(IsFusionSourcePresentOverlayKind(incoming))
     {
         if(!PresentAllowsCell(board,column,row,moving))return false;

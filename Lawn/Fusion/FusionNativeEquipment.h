@@ -70,7 +70,8 @@ bool ConsumeNativeEquipment(Coin* coin);
 void RetireNativeEquipment(Coin* coin,bool sourceDieCallback);
 // Source SetPlant(Default): prepare/bind the fresh actor before retiring old.
 // Root owns co-op provenance; a Bucket upgrade is not a fusion recipe.
-Plant* TryReplaceNativeEquipmentReceiver(Plant* old,uint16_t kind);
+// Only an actual source41 Bucket.UseItem operation selects ByMix death.
+Plant* TryReplaceNativeEquipmentReceiver(Plant* old,uint16_t kind,bool sourceBucket41=false);
 bool TryGetNativeEquipmentHoldAnchor(const Plant* plant,float& x,float& y);
 bool TryNativeEquipmentGraphSink(Plant* plant,FusionEquipmentType type,Coin* item);
 // Root integration hooks: typed equipment must never reach ScoreCoin,

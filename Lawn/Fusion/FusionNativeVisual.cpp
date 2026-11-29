@@ -426,6 +426,13 @@ PlantPackage{1385, "plant-source41-1385", "portrait-source41-1385"},
 PlantPackage{1386, "plant-source41-1386", "portrait-source41-1386"},
 PlantPackage{1387, "plant-source41-1387", "portrait-source41-1387"},
 PlantPackage{1388, "plant-source41-1388", "portrait-source41-1388"},
+PlantPackage{1209, "plant-source41-1209", "portrait-source41-1209"},
+PlantPackage{1211, "plant-source41-1211", "portrait-source41-1211"},
+PlantPackage{1280, "plant-source41-1280", "portrait-source41-1280"},
+PlantPackage{1314, "plant-source41-1314", "portrait-source41-1314"},
+PlantPackage{1315, "plant-source41-1315", "portrait-source41-1315"},
+PlantPackage{1489, "plant-source41-1489", "portrait-source41-1489"},
+PlantPackage{1490, "plant-source41-1490", "portrait-source41-1490"},
 PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryShooter, "cherryshooter", "portrait-cherryshooter"},
             PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
@@ -577,6 +584,15 @@ ProjectilePackage{108,"projectile-source41-108","idle",0.0f},
 ProjectilePackage{109,"projectile-source41-109","Solar",0.0f},
 ProjectilePackage{175,"projectile-source41-175","idle",0.0f},
 ProjectilePackage{177,"projectile-source41-177","idle",0.0f},
+ProjectilePackage{117,"projectile-source41-117","idle",0.0f},
+ProjectilePackage{118,"projectile-source41-118","idle",0.0f},
+ProjectilePackage{121,"projectile-source41-121","idle",0.0f},
+ProjectilePackage{122,"projectile-source41-122","idle",0.0f},
+ProjectilePackage{156,"projectile-source41-156","idle",0.0f},
+ProjectilePackage{172,"projectile-source41-172","idle",0.0f},
+ProjectilePackage{173,"projectile-source41-173","idle",0.0f},
+ProjectilePackage{258,"projectile-source41-258","idle",0.0f},
+ProjectilePackage{259,"projectile-source41-259","idle",0.0f},
 ProjectilePackage{227,"projectile-source41-227","idle",0.0f},
 ProjectilePackage{8,"projectile-leaf269-8","Solar",0.0f},
 ProjectilePackage{51,"projectile-leaf269-51","idle",0.0f},
@@ -777,7 +793,9 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
             if (profile->projectileKind != 0xffff) AddProjectileNeed(needs,profile->projectileKind);
         for (bool alternate : {false,true})
         {
-            if (const auto* profile = FindFusionLobberProfile(kind,alternate)) AddProjectileNeed(needs,profile->projectileKind);
+            const auto* lobber=FusionUsesSource41Plant(kind)?FindFusionSource41LobberProfile(kind,alternate):nullptr;
+            if(!lobber)lobber=FindFusionLobberProfile(kind,alternate);
+            if(lobber)AddProjectileNeed(needs,lobber->projectileKind);
             if (const auto* profile = FindFusionBatchTimingProfile(kind,alternate))
                 if (profile->projectileKind != 0xffff) AddProjectileNeed(needs,profile->projectileKind);
         }
@@ -1785,6 +1803,24 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         if(needs.projectiles.contains(177))
         {stage="source177 impact/Miasma: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard))throw std::runtime_error(error.empty()?"source177 Miasma resource unavailable":error);}
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
+        {
+            uint16_t source=0;
+            if(TryGetNativeOrdinary7PlantEffect41(kind,source))
+            {
+                stage="source4.1 Ordinary7 plant effect: ";
+                if(!EnsureNativeOrdinary7PlantEffects41(mImpl->app->mBoard,kind,&error))throw std::runtime_error(error);
+            }
+        }
+        for(auto kind:needs.projectiles)
+        {
+            uint16_t source=0;bool emitted=false;
+            if(TryGetNativeOrdinary7ProjectileEffect41(kind,source,emitted))
+            {
+                stage="source4.1 Ordinary7 projectile effect: ";
+                if(!EnsureNativeOrdinary7ProjectileEffects41(mImpl->app->mBoard,kind,&error))throw std::runtime_error(error);
+            }
+        }
         const bool changed = !pending.plants.empty() || !pending.projectiles.empty() || !pending.portraits.empty();
         // All objects and map nodes are allocated and validated before these
         // integer-key merges. No partial dependency bundle is published on error.

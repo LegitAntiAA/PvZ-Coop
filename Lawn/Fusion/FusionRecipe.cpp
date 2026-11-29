@@ -89,6 +89,7 @@ const FusionRecipe kRecipes[] =
     {6, 10, 1036}, // SmallPuff + IceShroom -> SmallIceShroom
     {6, 11, 1044}, // SmallPuff + DoomShroom -> PuffDoom
     {6, 23, 1183}, // SmallPuff + StarFruit -> StarPuff
+    {6, 32, 1280}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {6, 1020, 1152}, // SmallPuff + IronPea -> IronPuff
     {6, 1030, 1019}, // SmallPuff + DoubleShooer -> DoublePuff
     {6, 1032, 1065}, // SmallPuff + GatlingPea -> GatlingPuff
@@ -230,9 +231,13 @@ const FusionRecipe kRecipes[] =
     {25, 21, 1103}, // Magnetshroom + Cactus -> MagnetCactus
     {25, 22, 1102}, // Magnetshroom + Blower -> MagnetBlover
     {25, 23, 1093}, // Magnetshroom + StarFruit -> MagnetStar
+    {25, 26, 1489}, // Reviewed Fusion4.1 ordinary lobber acquisition
+    {25, 28, 1209}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {25, 31, 1150}, // Magnetshroom + Marigold -> GoldMagnet
+    {25, 32, 1314}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {25, 1081, 1104}, // Magnetshroom + LanternStar -> SuperStar
     {26, 1, 1111}, // Cabbagepult + SunFlower -> SunCabbage
+    {26, 25, 1489}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {26, 28, 1113}, // Cabbagepult + Cornpult -> CornCabbage
     {26, 29, 1118}, // Cabbagepult + Garlic -> GarlicCabbage
     {26, 30, 1128}, // Cabbagepult + Umbrellaleaf -> CabbageUmbrella
@@ -247,6 +252,7 @@ const FusionRecipe kRecipes[] =
     {27, 31, 1136}, // Pot + Marigold -> SilverPot
     {27, 32, 1125}, // Pot + Melonpult -> MelonPot
     {28, 3, 1263}, // Reviewed Fusion4.1 defender acquisition
+    {28, 25, 1209}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {28, 26, 1113}, // Cornpult + Cabbagepult -> CornCabbage
     {28, 29, 1117}, // Cornpult + Garlic -> GarlicCorn
     {28, 30, 1115}, // Cornpult + Umbrellaleaf -> CornUmbrella
@@ -286,6 +292,7 @@ const FusionRecipe kRecipes[] =
     {31, 32, 1141}, // Marigold + Melonpult -> SilverMelon
     {32, 10, 1116}, // Melonpult + IceShroom -> WinterMelon
     {32, 16, 1149}, // Melonpult + Jalapeno -> FireMelon
+    {32, 25, 1314}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {32, 26, 1124}, // Melonpult + Cabbagepult -> CabbageMelon
     {32, 28, 1121}, // Melonpult + Cornpult -> CornMelon
     {32, 29, 1119}, // Melonpult + Garlic -> GarlicMelon

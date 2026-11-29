@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <cstring>
 #include "FusionNative.h"
+#include "../Net/NetFusionOrdinary7Smoke.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeZombies.h"
 #include "FusionSource41ArmorFacts.h"
@@ -93,6 +94,7 @@ struct NativeSourceEffects269::Impl
     std::unique_ptr<FusionAnimation> overlay75;
     std::array<float,4> overlayColor75{};
     std::string overlayNode75;
+    std::set<std::tuple<uint16_t,float,float>> ordinary7Admissions41;
     struct MiasmaLease41 {uint32_t system=0;};
     std::map<std::pair<uint32_t,uint32_t>,MiasmaLease41> miasmaLeases41;
     Board* miasmaBoard41=nullptr;uint32_t miasmaEpoch41=0;
@@ -195,6 +197,8 @@ void DrawNativeSourceEffectOverlay366(TodParticleSystem* system,Sexy::Graphics* 
 
 bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& error)
 {
+    if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind);scoped&&!scoped->reuseExisting)
+        return EnsureOrdinary7Effect41(board,scoped->sourceKind,error);
     if(kind==75&&!EnsureSpriteOverlay75(board,error))return false;
     if(kind==57)
     {
@@ -293,7 +297,12 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
         // resource paths belong to their manifest, not the plant-only folder.
         if(!board||board->mApp!=mImpl->app||!IsNativeFusionBoard(board)||!mImpl->holder)return nullptr;
         const auto found=mImpl->worldDefinitions.find({kind,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))});
-        return found==mImpl->worldDefinitions.end()?nullptr:mImpl->holder->AllocParticleSystemFromDef(x,y,order,found->second->Data(emission),PARTICLE_FUSION_EMBEDDED269);
+        if(found==mImpl->worldDefinitions.end())return nullptr;
+        auto* system=mImpl->holder->AllocParticleSystemFromDef(x,y,order,found->second->Data(emission),PARTICLE_FUSION_EMBEDDED269);
+        if(system&&emission&&LawnNet::NetSmokeOrdinary7Enabled(board->mApp))
+            if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind))
+                LawnNet::NetSmokeObserveOrdinary7Effect(board,scoped->sourceKind,uint32_t(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
+        return system;
     }
     std::string error;if(!Ensure(board,kind,error)){LawnNet::NetTrace("Fusion source effect rejected kind=%u error=%s",kind,error.c_str());return nullptr;}
     if(kind!=52)
@@ -305,6 +314,9 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
      if(kind==57&&system&&flag&&!std::strcmp(flag,"1"))
          LawnNet::NetTrace("SMOKE_GARLIC41_PS57 role=%s system=%u x=%.9g y=%.9g order=%d realAllocation=1",
              board->mApp->NetIsClient()?"client":"host",unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
+     if(system&&emission&&LawnNet::NetSmokeOrdinary7Enabled(board->mApp))
+         if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind))
+             LawnNet::NetSmokeObserveOrdinary7Effect(board,scoped->sourceKind,uint32_t(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
      return system;}
     auto& definition=mImpl->definitions.at({float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))});
     return mImpl->holder->AllocParticleSystemFromDef(x,y,order,&definition->native,ParticleEffect::PARTICLE_FUSION_SOURCE52);
@@ -319,6 +331,65 @@ NativeWorldParticle269Definition* NativeSourceEffects269::WorldDefinition(Board*
     if(!definition->Load(mImpl->app,kind,path,px,py,error))return nullptr;
     auto* result=definition.get();mImpl->worldDefinitions.emplace(key,std::move(definition));return result;
 }
+bool NativeSourceEffects269::EnsureOrdinary7Effect41(Board* board,uint16_t sourceKind,std::string& error)
+{
+    try
+    {
+        const auto* binding=FindNativeOrdinary7Effect41(sourceKind);
+        if(!binding||!board||board->mApp!=mImpl->app||board->mApp->mBoard!=board||!IsNativeFusionBoard(board)||
+           !mImpl->holder||!mImpl->app->mEffectSystem||mImpl->app->mEffectSystem->mParticleHolder!=mImpl->holder)
+            throw std::runtime_error("Ordinary7 effect owner/scope/holder unavailable");
+        const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(board));
+        const auto admission=std::make_tuple(sourceKind,px,py);
+        if(mImpl->ordinary7Admissions41.contains(admission)){error.clear();return true;}
+        const auto folder=ResourceRoot()/"source41"/"ordinary7";
+        if(Sha256(folder/"manifest.json")!="8b206b361d50698c6b9c483ecee3de8760f853cc7afa1f93381218f3469f70bc")throw std::runtime_error("Ordinary7 exact effect manifest differs");
+        // 44's complete source emitters/geometry/factory pose equal the already
+        // admitted source41 resource. Every other scope has its own cache key.
+        const auto path=binding->reuseExisting?ResourceRoot()/binding->effect:folder/binding->effect;
+        if(Sha256(path)!=binding->effectSha256)throw std::runtime_error("Ordinary7 exact effect package differs");
+        if(binding->reuseExisting)
+        {if(!Ensure(board,binding->sourceKind,error))return false;}
+        else
+        {
+            auto definition=std::make_unique<NativeWorldParticle269Definition>();
+            // resourceKind (e.g.7318) is NEVER supplied as a fake source kind.
+            if(!definition->Load(mImpl->app,binding->sourceKind,path.string(),px,py,error))return false;
+            const auto key=std::make_tuple(binding->resourceKind,px,py);
+            if(!mImpl->worldDefinitions.emplace(key,std::move(definition)).second)
+                throw std::runtime_error("Ordinary7 resource cache identity already occupied");
+        }
+        mImpl->ordinary7Admissions41.insert(admission);error.clear();return true;
+    }
+    catch(const std::exception& exception){error=exception.what();return false;}
+}
+bool EnsureNativeOrdinary7Effect41(Board* board,uint16_t sourceKind,std::string* error)
+{
+    auto* assets=GetNativeSourceEffects269(board,true);std::string message;
+    const bool okay=assets&&assets->EnsureOrdinary7Effect41(board,sourceKind,message);
+    if(!assets)message="Ordinary7 source cache unavailable";if(error)*error=message;return okay;
+}
+bool EnsureNativeOrdinary7PlantEffects41(Board* board,uint16_t kind,std::string* error)
+{
+    uint16_t source=0;if(!TryGetNativeOrdinary7PlantEffect41(kind,source))
+    {if(error)*error="Plant outside Ordinary7 effect scope";return false;}
+    return EnsureNativeOrdinary7Effect41(board,source,error);
+}
+bool EnsureNativeOrdinary7ProjectileEffects41(Board* board,uint16_t kind,std::string* error)
+{
+    uint16_t source=0;bool emitted=false;if(!TryGetNativeOrdinary7ProjectileEffect41(kind,source,emitted))
+    {if(error)*error="Projectile outside Ordinary7 effect scope";return false;}
+    if(!emitted){if(error)error->clear();return true;}
+    return EnsureNativeOrdinary7Effect41(board,source,error);
+}
+TodParticleSystem* SpawnNativeOrdinary7Effect41(Board* board,uint16_t sourceKind,float x,float y,int order,bool broadcast)
+{
+    const auto* binding=FindNativeOrdinary7Effect41(sourceKind);std::string error;
+    if(!binding||!EnsureNativeOrdinary7Effect41(board,sourceKind,&error))
+    {LawnNet::NetTrace("Ordinary7 source effect rejected sourceKind=%u error=%s",sourceKind,error.c_str());return nullptr;}
+    return SpawnNativeSourceEffect269(board,binding->resourceKind,x,y,order,broadcast);
+}
+
 bool NativeSourceEffects269::EnsureMiasma41(Board* board,std::string& error)
 {
     try
@@ -560,6 +631,7 @@ bool EnsureNativeSourceEffect269(Board* board,uint16_t kind,std::string* error)
 }
 int NativeSourceEffectParticle269(uint16_t kind)
 {
+    if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind);scoped&&!scoped->reuseExisting)return scoped->particleEffect;
     switch(kind)
     {
     case 0:return PARTICLE_FUSION_SOURCE0;
@@ -599,6 +671,7 @@ int NativeSourceEffectParticle269(uint16_t kind)
 }
 bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 {
+    if(TryGetNativeOrdinary7EffectReceiver41(effect,kind))return true;
     for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,44,57,116,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
         if(NativeSourceEffectParticle269(candidate)==effect){kind=candidate;return true;}
     return false;

@@ -1,4 +1,5 @@
 #include "FusionEquipmentRules.h"
+#include "FusionCatalog.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -52,7 +53,11 @@ bool TryGetFusionMagnetCaptureProfile(uint16_t kind,int light,bool grown,int pre
     out=candidate;return true;
 }
 bool FusionEquipmentMagnetMember(uint16_t kind)
-{return std::find(std::begin(members),std::end(members),kind)!=std::end(members);}
+{
+    // Source GetPlantTag category20; only the reviewed current cohort is active.
+    switch(kind){case 1209:case 1211:case 1314:case 1315:case 1489:case 1490:return FusionUsesSource41Plant(kind);default:break;}
+    return std::find(std::begin(members),std::end(members),kind)!=std::end(members);
+}
 bool FusionEquipmentGraphAdjacent(int ax,int ay,int bx,int by)
 {return std::abs(int64_t(ax)-bx)<2&&std::abs(int64_t(ay)-by)<2;}
 bool TryGetFusionMagnetComponentSizes(const FusionMagnetGraphNode* nodes,std::size_t count,std::vector<uint32_t>& out)
@@ -114,10 +119,17 @@ bool TryGetFusionMagnetPumpkinDamage(int base,int count,float speed,bool water,i
     if(water&&value>(std::numeric_limits<int>::max)()/2)return false;
     damage=water?value*2:value;return true;
 }
-bool TryGetFusionBucketReceiverEffect(uint16_t kind,int type,int hp,int maximum,FusionBucketReceiverEffect& out)
+bool TryGetFusionBucketReceiverEffect(uint16_t kind,int type,int hp,int maximum,FusionBucketReceiverEffect& out,bool source41)
 {
     if(!FusionEquipmentTypeValid(type)||hp<=0||maximum<=0||hp>maximum)return false;
     FusionBucketReceiverEffect e;
+    if(source41)
+    {
+        // Bucket.Recipes: real equipment type0, no selectable PlantType224.
+        constexpr std::pair<uint16_t,uint16_t> sourceReceivers[]={{1209,1211},{1314,1315},{1489,1490}};
+        for(const auto& entry:sourceReceivers)if(kind==entry.first)
+        {if(type!=0)return false;e.replacementKind=entry.second;out=e;return true;}
+    }
     // Plant.UseItem46A080: a genuine Bucket replaces these base actors
     // through source SetPlant(Default), without recipe ancestry or HP transfer.
     if(kind==0||kind==3){if(type!=0)return false;e.replacementKind=kind==0?1020:1029;}

@@ -1,6 +1,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeLobber.h"
 #include "FusionNative.h"
+#include "../Net/NetFusionOrdinary7Smoke.h"
 #include "FusionNativeMorePlants269Backend.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeCold.h"
@@ -537,7 +538,7 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
 }
 namespace {
 void Source41LobberEffect(Projectile* p,uint16_t kind,float x,float y)
-{SpawnNativeSourceEffect269(p->mBoard,kind,x,y,p->mRenderOrder+1,true);}
+{SpawnNativeOrdinary7Effect41(p->mBoard,kind,x,y,p->mRenderOrder+1,true);}
 // Queries/BeSmall are supplied by the owning typed-NPC/FNS33 implementation.
 // No scale comparison or native-carrier armor-enum reinterpretation is allowed.
 bool Source41LobberImpact(Projectile* p,Zombie* primary)
@@ -568,8 +569,14 @@ bool Source41LobberImpact(Projectile* p,Zombie* primary)
         if(!TryGetFusionSource41LobberDamage(kind,data->damage,targetSmall,NativeSource41ZombieHasFirstArmor(primary),primary->mHelmHealth,damage))
         {Retire(p);return true;}
         if(kind==259)TryApplyFusionSource41LobberBounce(kind,0,NativeSource41ZombieFirstArmorType(primary),p->mVelX,p->mVelZ);
+        const bool smokeOrdinary7=LawnNet::NetSmokeOrdinary7Enabled(p->mApp);
+        uint16_t proofTarget=0;uint32_t proofToken=0;float proofBefore=0;
+        if(smokeOrdinary7)if(const auto* source=GetNativeSourceZombieData(primary))
+        {proofTarget=primary->mNetId;proofToken=source->instanceToken;proofBefore=source->health+float(primary->mHelmHealth)+float(primary->mShieldHealth);}
         primary->TakeDamage(damage,splash?2U:1U); // source1 NormalAll / source4 Shieldless.
         primary=p->mBoard->mZombies.DataArrayTryToGet(targetUID);
+        if(smokeOrdinary7&&proofToken&&primary)if(const auto* source=GetNativeSourceZombieData(primary))
+            LawnNet::NetSmokeObserveOrdinary7Damage(p,proofTarget,proofToken,damage,splash?2U:1U,proofBefore,source->health+float(primary->mHelmHealth)+float(primary->mShieldHealth));
         if(primary&&(kind==118||kind==122))ApplyNativeFusionButter(primary,400,true);
         }
         if(kind==156||kind==157) p->PlayImpactSound(primary);

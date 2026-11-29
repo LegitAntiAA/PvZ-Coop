@@ -779,7 +779,12 @@ function Stop-OwnedProcess {
         if ($Background) { [void][CoopSmokeNativeWindow]::CloseOwnedWindow($Process.Id) }
         else { [void]$Process.CloseMainWindow() }
         if (-not $Process.WaitForExit(5000)) {
-            if (-not (Test-OwnedProcessIdentity $Process)) { return $false }
+            if (-not (Test-OwnedProcessIdentity $Process)) {
+                # The process can also exit after the grace timeout and before
+                # the second identity lookup. Check the original launch again.
+                try { $Process.Refresh(); if ($Process.HasExited) { return $true } } catch { }
+                return $false
+            }
             Write-SmokeStatus ("Force-closing owned {0} PID {1}." -f $Role, $Process.Id)
             $Process.Kill()
             [void]$Process.WaitForExit(5000)

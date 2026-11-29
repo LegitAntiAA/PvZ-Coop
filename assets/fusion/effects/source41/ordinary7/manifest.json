@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "ownerDomain": "ordinary7LobberEffects41",
+  "bindings": [
+    {
+      "sourceParticleType": 0,
+      "cacheResourceKind": 7300,
+      "particleEnum": "PARTICLE_FUSION_SOURCE41_ORDINARY0",
+      "effect": "0/effect.json",
+      "effectSha256": "295bca3ae123bf60f06f82d9f046c9f63341c60c377c423f09185872c59de034",
+      "sourcePrefab": "Resources/Particle/Prefabs/PeaSplat.prefab",
+      "sourcePrefabSha256": "99114dc7c23782d448fa9821116b41a0d46ca7a0d8c95b0337ba1b5df035041d",
+      "reuseExisting": false,
+      "dormantOnly": true
+    },
+    {
+      "sourceParticleType": 18,
+      "cacheResourceKind": 7318,
+      "particleEnum": "PARTICLE_FUSION_SOURCE41_ORDINARY18",
+      "effect": "18/effect.json",
+      "effectSha256": "eb20ec8d2a3b40dff6cf816b5f4a460eaf4455d2d5a031e59ae45ca42307ab10",
+      "sourcePrefab": "Resources/Particle/Prefabs/IronPeaSplat.prefab",
+      "sourcePrefabSha256": "4c9474620ea07bc56be4bdecf043fe4605a57b9c6da9aa8130caab6128e8294e",
+      "reuseExisting": false,
+      "dormantOnly": false
+    },
+    {
+      "sourceParticleType": 44,
+      "cacheResourceKind": 44,
+      "particleEnum": "PARTICLE_FUSION_SOURCE44",
+      "effect": "source41/44/effect.json",
+      "effectSha256": "d2ecd8bdf7761d7d472d186fad93b97fdb0f9b88c9264419178d325193d5c232",
+      "sourcePrefab": "Resources/Particle/Prefabs/StarSplat.prefab",
+      "sourcePrefabSha256": "b472c27263afe2bacc7346424e0b60f91b60bb4c1f1a198d731c7b5334b09970",
+      "reuseExisting": true,
+      "dormantOnly": false
+    },
+    {
+      "sourceParticleType": 46,
+      "cacheResourceKind": 7346,
+      "particleEnum": "PARTICLE_FUSION_SOURCE41_ORDINARY46",
+      "effect": "46/effect.json",
+      "effectSha256": "a91b82fc78a9466fd094ad1379669ee3a1e166019ee4ea40d7ebd62b25ad63d7",
+      "sourcePrefab": "Resources/Particle/Prefabs/MagnetStarSplat.prefab",
+      "sourcePrefabSha256": "d55b8991a464ebccb5255f35fad9c675df72f509f24f0b4a8774c98c5c8334bb",
+      "reuseExisting": false,
+      "dormantOnly": false
+    },
+    {
+      "sourceParticleType": 111,
+      "cacheResourceKind": 7411,
+      "particleEnum": "PARTICLE_FUSION_SOURCE41_ORDINARY111",
+      "effect": "111/effect.json",
+      "effectSha256": "3c269e4c5e8438c650950fff676b9ff2c720fdd59e048abbf74210d81001bf4d",
+      "sourcePrefab": "Resources/Particle/Prefabs/SmallMelonSplat.prefab",
+      "sourcePrefabSha256": "60755a933213747ea07d919b63e8b2de12772e6829527f39ce01117186a5e397",
+      "reuseExisting": false,
+      "dormantOnly": false
+    },
+    {
+      "sourceParticleType": 123,
+      "cacheResourceKind": 7423,
+      "particleEnum": "PARTICLE_FUSION_SOURCE41_ORDINARY123",
+      "effect": "123/effect.json",
+      "effectSha256": "86e31423fbf9dcd25536568ce657c1dfcfbbd0c0d493d15c729da6a1e0b12af7",
+      "sourcePrefab": "Resources/Particle/Prefabs/MelonSplat_magnet.prefab",
+      "sourcePrefabSha256": "d86598f155d4bf4b26edb4b3643dd19fa05c52d0f000bd77df2ea6a36c73cad2",
+      "reuseExisting": false,
+      "dormantOnly": false,
+      "grayCompiledShaderDecoded": false,
+      "textureRecolored": false,
+      "nativeAppearance": "Pending actual native-frame acceptance"
+    },
+    {
+      "sourceParticleType": 124,
+      "cacheResourceKind": 7424,
+      "particleEnum": "PARTICLE_FUSION_SOURCE41_ORDINARY124",
+      "effect": "124/effect.json",
+      "effectSha256": "89e698bf1a2d058473d9a0b1083495b9ae863e9f3f299dfead13817e39c1c783",
+      "sourcePrefab": "Resources/Particle/Prefabs/MelonSplat_iron.prefab",
+      "sourcePrefabSha256": "7bde0df22c13f10f06a97459f90e18ceea2eb3802c42993c5a39a3e2b50c223f",
+      "reuseExisting": false,
+      "dormantOnly": false
+    }
+  ],
+  "limits": [
+    "Source effect0 is dormant; the seven active plant types do not emit it.",
+    "Exact123 native-alpha projection preserves colored source sprite crops; compiled Gray/grayscale/URP behavior is not decoded or equivalent."
+  ]
+}

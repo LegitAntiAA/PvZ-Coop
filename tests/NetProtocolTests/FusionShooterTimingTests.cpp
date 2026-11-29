@@ -78,6 +78,16 @@ FusionShooterTimingTestResult RunFusionShooterTimingTests()
     const auto* sourcePeaSun=FindFusionShooterTimingProfile(1000);
     CHECK(sourcePea && sourcePea->attackIntervalSeconds==1.5f && sourcePea->projectileKind==0 && sourcePea->stateSpeed==2);
     CHECK(sourcePeaSun && sourcePeaSun->attackIntervalSeconds==1.5f && sourcePeaSun->projectileKind==8 && sourcePeaSun->stateSpeed==2);
+    for (uint16_t kind : {uint16_t(1209),uint16_t(1211),uint16_t(1280),
+        uint16_t(1314),uint16_t(1315),uint16_t(1489),uint16_t(1490)})
+    for (float speed : {.9f,.938878179f,1.0f,1.1f})
+    {
+        const float maximum=FusionShooterMaximumDuration(kind,speed);
+        CHECK(maximum>0);
+        for (const char* state : {"shoot","shoot2"})
+            if (const auto* profile=FindFusionShooterTimingProfile(kind,state))
+                CHECK(maximum>=FusionShooterDuration(*profile,speed));
+    }
     const float nan = (std::numeric_limits<float>::quiet_NaN)();
     const float infinity = (std::numeric_limits<float>::infinity)();
     const auto& p = *FindFusionShooterTimingProfile(1001);

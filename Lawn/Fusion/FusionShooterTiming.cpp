@@ -200,6 +200,9 @@ float FusionShooterMaximumDuration(uint16_t kind, float speed)
         float maximum=0;
         for (const auto& profile:profiles41)
             if (profile.kind==kind) maximum=(std::max)(maximum,FusionShooterDuration(profile,speed));
+        for (const char* state:{"shoot","shoot2"})
+            if (const auto* profile=FindFusionSource41LobberTiming(kind,state))
+                maximum=(std::max)(maximum,FusionShooterDuration(*profile,speed));
         return maximum;
     }
     float maximum = 0;

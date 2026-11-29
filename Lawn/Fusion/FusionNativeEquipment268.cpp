@@ -311,19 +311,21 @@ void NativeEquipmentCoinRemoving268(Coin* coin)
 bool CanUseNativeEquipmentOnPlant(const Plant* p,FusionEquipmentType type)
 {FusionBucketReceiverEffect effect;const auto* d=GetNativePlantData(p);return Live(p)&&d&&
     (d->kind==1157||d->kind==1166?CanUseNativeSummonPlants269Item(p,type):d->kind==924?(FusionEquipmentTypeValid(int(type))&&CanUseNativeHypno269Item(p)):
-     TryGetFusionBucketReceiverEffect(d->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect));}
+     TryGetFusionBucketReceiverEffect(d->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect,FusionUsesSource41Plant(d->kind)));}
 bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
 {
     if(!Host(p)||!CanUseNativeEquipmentOnPlant(p,type))return false;
-    if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;}
+    uint32_t itemToken=0;
+    if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;
+        itemToken=data->instanceToken;if(!itemToken||p->mBoard->mCoins.DataArrayTryToGet(itemToken)!=item)return false;}
     if(GetNativePlantData(p)->kind==924)return TryUseNativeHypno269Item(p,item);
     if(GetNativePlantData(p)->kind==1157||GetNativePlantData(p)->kind==1166)return TryUseNativeSummonPlants269Item(p,type,item);
-    FusionBucketReceiverEffect effect;TryGetFusionBucketReceiverEffect(GetNativePlantData(p)->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect);
+    FusionBucketReceiverEffect effect;TryGetFusionBucketReceiverEffect(GetNativePlantData(p)->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect,FusionUsesSource41Plant(GetNativePlantData(p)->kind));
     const uint16_t old=p->mNetId;auto* b=p->mBoard;
-    if(effect.replacementKind!=65535){if(!TryReplaceNativeEquipmentReceiver(p,effect.replacementKind))return false;}
+    if(effect.replacementKind!=65535){if(!TryReplaceNativeEquipmentReceiver(p,effect.replacementKind,FusionUsesSource41Plant(GetNativePlantData(p)->kind)))return false;}
     else if(effect.sunValue){if(!EmitNativeSourceSun(p,0))return false;}
     else {p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+effect.recoverHealth));p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);}
-    if(item&&!ConsumeNativeEquipment(item))return false;
+    if(item&&(b->mCoins.DataArrayTryToGet(itemToken)!=item||!ConsumeNativeEquipment(item)))return false;
     LawnNet::NetTrace("Fusion equipment receiver plant=%u type=%u replacement=%u recover=%d sun=%d tick=%d",old,unsigned(type),effect.replacementKind,effect.recoverHealth,effect.sunValue,b->mMainCounter);return true;
 }
 bool GetNativeEquipmentPlantVisualPose(const Plant* p,const char*& state,float& elapsed)

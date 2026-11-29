@@ -315,6 +315,62 @@
       "introduce": "<align=left><color=black>At the neighborhood potluck, renowned linguist Gatling Poison proudly served a \"traditional recipe\" of 'pois' and 'poisson'. It tasted excellent, except everybody got food poisoning afterwards. To this day he still insists the 'poison' was part of the 'Gift'.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Split Poison</color>\n",
       "sourceFieldsSha256": "61c628dc48162787ba9e2c9c539211a0647ec7594278368c924f74dca478a938"
+    },
+    {
+      "id": 1209,
+      "name": "Kernel Morph",
+      "info": "Kernel Morph can fuse with metal objects and changes into the corresponding form based on the type of object.\n\n<color=black>Damage: </color><color=#8B0000>60/3s</color>\n<color=black>Special: </color><color=#8B0000>Has a 25% chance to throw a magnetic butter with 80 damage, and stuns the target for 4s. Can fuse with Bucket and Chrono Core.</color>",
+      "introduce": "<align=left><color=black>\"The elderly also need to learn to keep up with the times,\" the Kernel Morph said, \"This new force of magnetism has truly opened my eyes.\" Of course, there is a small problem; it always makes the neighbors think he's a scrap collector.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "d6f070bd3ce97e848077c0d17b35b57b1f5c8699f326a4379b7d0bd4a492014b"
+    },
+    {
+      "id": 1211,
+      "name": "Bolt-pult",
+      "info": "Bolt-pult throws Iron kernels or Iron butter that is miraculously effective against Type 1 armor.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Has a 25% chance to throw an Iron butter with 100 damage, which stuns the target for 4 seconds and removes their Type 1 armor instantly.</color>",
+      "introduce": "<align=left><color=black>Bolt-pult has been considering buying some anti-rust paint lately, as his butter always ends up with a bit of a rusty taste, which seriously hinders his ability to make butter cakes for his brothers. \"Butter with a rusty taste might only be good for fighting zombies.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Kernel Morph</color>\n",
+      "sourceFieldsSha256": "719b0d0928e74b62c4684a363f82ca24247caf642f664d62f7f8f3794f997b05"
+    },
+    {
+      "id": 1280,
+      "name": "Slice-pult",
+      "info": "Slice-pult trades its splash damage for a smaller size, and its projectiles are twice as effective against shrunken zombies!\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Melon slices no longer do splash damage but deal double the damage to shrunken zombies.</color>",
+      "introduce": "<align=left><color=black>Slice-pults love to share, even with zombies. They chop their melons into small slices and toss them over. Strangely, zombies are terrible at catching them…</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "0762c48d57380890433bb4457cbf7ece3998c388cd1b3b54df273ed45abd466d"
+    },
+    {
+      "id": 1314,
+      "name": "Melon Morph",
+      "info": "Melon Morph can merge with metallic objects to gain new properties!\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000> Deals 2× damage to zombies with Type 1 Armor. Can fuse with Bucket and Chrono Core.</color>",
+      "introduce": "<align=left><color=black>Melon Morph used to work at the Electromagnetics Research Institute and once proposed a conjectured model of magnetic poles, suggesting that magnetic poles are distributed like watermelon seeds embedded in a watermelon. However, his theory was ignored, because he was only the institute's watermelon supplier.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "e90230f17786ff1d2f86571380feb948019949215a548c81bb17b86a56cc4943"
+    },
+    {
+      "id": 1315,
+      "name": "Metal-pult",
+      "info": "Metal-pult lobs melons that deal a very large amount of damage.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>200/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Deals 2× damage to zombies with Type 1 Armor.</color>",
+      "introduce": "<align=left><color=black>Covering his body in iron saved the Metal-pult from ending up at the fruit stall, but he still faces many troubles, like spending heavily on rust-proofing and constantly answering other curious plants: \"Are your leaves also made of iron? Can iron leaves be used as fruit knives?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Melon Morph</color>\n",
+      "sourceFieldsSha256": "bc7351620e11519f63cf82ed5ba7e49e06c3c42e0fa2b6fabea785b34bd9868c"
+    },
+    {
+      "id": 1489,
+      "name": "Magnetic Cabbage-pult",
+      "info": "A Cabbage-pult capable of fusing metallic equipment.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Fusible Equipment: </color><color=#8B0000>Buckets, Chrono Cores</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Cabbage-pult + Magnet-shroom</color>",
+      "introduce": "<align=left><color=black>\"Pesky magnetism—it keeps making metal shavings fly onto my head,\" Magnetic Cabbage-pult complained. His hairstyle was far harder to manage than his brothers'. As a result, whenever attending events, he was always the last one to show up.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "c1766f35a0b233d3631fe99789164f4f18de584bd77d4b7eabf73b0a5abf7109"
+    },
+    {
+      "id": 1490,
+      "name": "Bucket Cabbage-pult",
+      "info": "Lobbed cabbages ricochet continuously among the clatter of zombie helmets.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>160/3s</color>\n<color=black>Special: </color><color=#8B0000>Each time a projectile hits metallic armor, it ricochets 1 time.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Magnetic Cabbage-pult (Base) + Bucket</color>",
+      "introduce": "<align=left><color=black>Bucket Cabbage-pult is obsessed with the glockenspiel; even on the battlefield, he still appreciates this art. For this, he wrapped his keys into cabbages, performing magnificent melodies with metallic clatter. The zombies lucky enough to enjoy it declared that the tune struck right through their skulls.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b4202f68495642e266a1989f34afa560631fb96d727c36e87736e5b752cb8860"
     }
   ]
 }

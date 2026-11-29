@@ -5,6 +5,7 @@
 #include "Lawn/Net/NetCombat377Smoke.h"
 #include "Lawn/Net/NetFusionSnow41Smoke.h"
 #include "Lawn/Net/NetFusionGarlic41Smoke.h"
+#include "Lawn/Net/NetFusionOrdinary7Smoke.h"
 #include <time.h>
 #include "LawnApp.h"
 #include "Lawn/Update/UpdateService.h"
@@ -6210,6 +6211,7 @@ void LawnApp::CoopSmokeUpdate()
 		return;
     if (LawnNet::NetSmokeUpdateFusionZombie313(this))return;
 	if (LawnNet::NetSmokeUpdateFusionDoom377(this)) return;
+	if (LawnNet::NetSmokeUpdateFusionOrdinary7(this)) return;
 	if (LawnNet::NetSmokeUpdateFusionGarlic41(this)) return;
 	if (LawnNet::NetSmokeUpdateFusionSnow41(this)) return;
 	if (LawnNet::NetSmokeUpdateCombat377(this)) return;

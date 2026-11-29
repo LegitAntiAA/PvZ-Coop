@@ -17,6 +17,7 @@ bool FusionSuperCherryProjectileMetadataValid(uint16_t kind,int damage,uint8_t w
 }
 bool FusionSuperCherryPlantShort(uint16_t kind)
 {
+    if(kind==1280&&FusionUsesSource41Plant(kind))return true; // Actual MelonPuff isShort=1.
     // Source isShort, not FlyingPlants. Audited LoadPlant slots and all281
     // serialized prefabs are retained in paper-hostile3-primary.json.
     switch(kind)
