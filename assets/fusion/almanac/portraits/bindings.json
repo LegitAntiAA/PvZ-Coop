@@ -4770,6 +4770,18 @@
       "unsupportedReason": null
     },
     {
+      "group": "plants",
+      "id": 36,
+      "prefab": "Resources/Plants/SpruceShooter/SpruceShooterpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/SpruceShooter/SpruceShooterpreview.prefab",
+        "sha256": "6d52e463890eee86cd122b4be61925a808ab3ad0edf0e1c8746180533d201d4b"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
       "group": "zombies",
       "id": 0,
       "prefab": null,

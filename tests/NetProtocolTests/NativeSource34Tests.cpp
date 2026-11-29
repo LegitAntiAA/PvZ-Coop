@@ -30,13 +30,27 @@ void Corrupt(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8
  C(!DecodeNativeSnapshot(input,eligible,19,retained,body));C(input.mData==before&&input.mReadPos==1&&retained.money==123&&retained.sourceZombies.size()==1&&body.Size()==1&&body.mReadPos==1&&body.mData[0]==0x42);
 }
 }
-int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==79);
+int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==80);
  NativePlantData pot;pot.kind=27;pot.instanceToken=0x330001;pot.sourceAbilityCooldown41=50;
  NativePlantData captured;
  C(NativePlantHasSourcePotCooldown41(27)&&NativePlantAbilityCooldown41Valid(pot));
  C(TryCaptureNativePlantAbilityCooldown41(pot,pot.instanceToken,49,captured)&&captured.sourceAbilityCooldown41==49);
  C(!TryCaptureNativePlantAbilityCooldown41(pot,pot.instanceToken,51,captured)&&captured.sourceAbilityCooldown41==49);
  const auto legacy=Frame();C(ValidateNativeSnapshotFrame(legacy,eligible));auto f=legacy;
+ {
+  auto spruce=legacy;auto& shot=spruce.projectiles[0].data;
+  shot.kind=127;shot.damage=20;shot.sourceRevision41=true;shot.sourceFromType41=36;
+  C(ValidateNativeSnapshotFrame(spruce,eligible));
+  auto wire=Encode(spruce),input=wire;NativeSnapshotFrame got;NetBuffer body;
+  const bool decoded=DecodeNativeSnapshot(input,eligible,19,got,body);C(decoded&&input.Remaining()==0);
+  if(decoded&&got.projectiles.size()==1){const auto& q=got.projectiles[0].data;
+   C(q.kind==127&&q.damage==20&&q.sourceRevision41&&q.sourceFromType41==36&&q.sourceMovingWay41==0);
+   C(EncodeNativeSnapshot(got,eligible,body)&&body.mData==wire.mData);}
+  for(int i=0;i<5;++i){auto invalid=spruce;auto& q=invalid.projectiles[0].data;
+   if(i==0){q.sourceRevision41=false;q.sourceFromType41=-1;}
+   if(i==1)q.damage=21;if(i==2)q.sourceFromType41=0;if(i==3)q.sourceMovingWay41=2;if(i==4)q.effectVariant=1;
+   Bad(invalid);}
+ }
  auto& p=f.projectiles[0].data;p.sourceRevision41=true;p.sourceFromType41=0;p.sourceMovingWay41=0;p.sourceNativeAge41=150;p.sourceExistAnchorAge41=100;p.sourceExistBaseSeconds41=.25f;
  auto& z=f.sourceZombies[0].data;z.sourceTakeDamageMultiplier41=1.5f;z.sourceFragileValue41=2;z.sourceArmor41=123;z.sourceFragile41=true;
  auto& a=f.plants[0].data;a.sourceTagsReady41=true;a.sourceTags41=0x7ffff;a.sourceDamage41.ready=true;a.sourceDamage41.defence=.75f;a.sourceDamage41.shield=32;a.sourceDamage41.undead=true;

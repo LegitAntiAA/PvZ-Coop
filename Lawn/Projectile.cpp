@@ -493,6 +493,7 @@ void Projectile::CheckForCollision()
 		return;
 	}
 	if (LawnFusion::HandleNativeColdPiercingCollision(this)) return;
+	if (LawnFusion::HandleNativeSpruce41Collision(this)) return;
 	if (mMotionType == ProjectileMotion::MOTION_PUFF && !LawnFusion::IsNativePuffProjectile(this) && mProjectileAge >= 75)
 	{
 		Die();
@@ -1290,6 +1291,7 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 void Projectile::DoImpact(Zombie* theZombie)
 {
     if (theZombie && LawnFusion::NativeWater268ZombieCaptured(theZombie)) return;
+    if (LawnFusion::ApplyNativeSpruce41Impact(this,theZombie)) return;
     if (LawnFusion::ApplyNativeSourcePuff41Impact(this,theZombie)) return;
     if (LawnFusion::ApplyNativeGeneratedKernel41Impact(this,theZombie)) return;
     if (LawnFusion::ApplyNativeGeneratedLobber41Impact(this,theZombie)) return;

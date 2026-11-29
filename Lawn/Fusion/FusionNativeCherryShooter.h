@@ -3,6 +3,7 @@
 
 #include "../../SexyAppFramework/Rect.h"
 
+class Board;
 class Plant;
 class Projectile;
 class Zombie;
@@ -37,6 +38,14 @@ bool GetNativeCherryProjectileCenter(const Projectile* projectile, float& x, flo
 bool GetNativeCherryProjectileRect(const Projectile* projectile, Sexy::Rect& rect);
 bool NativeCherryProjectileCanHit(const Projectile* projectile, Zombie* zombie);
 bool NativeCherryProjectileExpired(const Projectile* projectile);
+// Source36/127 ordinary source-mode0 projection. The native accepted piercing
+// counter is authoritative-host-only; neither it nor ignored contacts is FNS.
+bool IsNativeSpruce41Plant(const Plant*);
+bool NativeSpruce41WorldSupported(const Board*);
+bool IsNativeSpruce41Projectile(const Projectile*);
+bool ApplyNativeSpruce41Impact(Projectile*,Zombie*);
+bool HandleNativeSpruce41Collision(Projectile*);
+
 }
 
 #endif

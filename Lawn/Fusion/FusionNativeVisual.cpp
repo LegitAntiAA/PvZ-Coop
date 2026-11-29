@@ -484,6 +484,7 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{32,"plant-source41-32","portrait-source41-32"},
             PlantPackage{1116,"plant-source41-1116","portrait-source41-1116"},
             PlantPackage{28,"plant-source41-28","portrait-source41-28"},
+            PlantPackage{36,"plant-source41-36","portrait-source41-36"},
             PlantPackage{1111,"plant-source41-1111","portrait-source41-1111"},
             PlantPackage{1113, "corncabbage", "portrait-corncabbage"},
             PlantPackage{1121,"plant-source41-1121","portrait-source41-1121"},
@@ -607,6 +608,7 @@ struct ProjectilePackage { uint16_t kind; const char* name; const char* state; f
 const ProjectilePackage projectilePackages[] = {
 ProjectilePackage{220,"projectile-source41-220","idle",0.0f},
 ProjectilePackage{202,"projectile-source41-202","idle",0.0f},
+ProjectilePackage{127,"projectile-source41-127","idle",0.0f},
 ProjectilePackage{201,"projectile-source41-201","idle",0.0f},
 ProjectilePackage{0,"projectile-source41-0","idle",0.0f},
 ProjectilePackage{9,"projectile-source41-9","idle",0.0f},
@@ -1261,6 +1263,22 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     {std::string error;if(!EnsureNativeEmbedded269ProjectileModel(app->mBoard,modelKey,path.string(),&error))throw std::runtime_error(error);
      for(const auto& c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particleProof.push_back(c.at("fileId").get<int64_t>());}
     LoadAnimation(visual->animation, app, path,particleProof,&source);
+    if(package.kind==127)
+    {
+        const auto& n=source.at("nodes").at(source.at("root").get<int>());
+        const auto& boxes=source.at("colliders");
+        if(source.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_spruce.prefab"||
+           !visual->animation.IsStatic()||boxes.size()!=1||
+           n.at("scale").at("x")!=1||n.at("scale").at("y")!=1||n.at("scale").at("z")!=1||
+           n.at("rotation").at("x")!=0||n.at("rotation").at("y")!=0||n.at("rotation").at("z")!=0||n.at("rotation").at("w")!=1||
+           boxes[0].at("fileId")!=61703437598541787LL||boxes[0].at("type")!="box"||boxes[0].at("node")!=source.at("root")||
+           !boxes[0].at("enabled").get<bool>()||!boxes[0].at("trigger").get<bool>()||
+           std::abs(boxes[0].at("size").at("x").get<double>()-.96707606)>1e-8||
+           std::abs(boxes[0].at("size").at("y").get<double>()-.10142982)>1e-8||
+           std::abs(boxes[0].at("offset").at("x").get<double>()-.0059798956)>1e-9||
+           std::abs(boxes[0].at("offset").at("y").get<double>()-.011886999)>1e-9)
+            throw std::runtime_error("source127 exact static root/collider differs");
+    }
     if (package.kind == 90)
         visual->options.spriteReplacements.push_back({"",source.at("extraSpriteGuids").at("Resources/bullet/bulletspirtes/IronPeaBullet.asset").get<std::string>(),1.0f,1.0f,1.0f,false});
     visual->state = package.state;
@@ -2743,6 +2761,8 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     const float elapsed = source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
         data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
     auto options = visual.options;
+    if(data->kind==127)
+    {options.useBoardBasis=true;options.boardBasis={kFieldPixelsX,0,0,-float(GetNativeFusionPixelsY(projectile->mBoard))};}
     if(data->kind==105)
     {
         options.extraStates.push_back({"Center::FirePeaIdle",elapsed,1});

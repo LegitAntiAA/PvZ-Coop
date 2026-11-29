@@ -1,4 +1,11 @@
 #include "FusionNativeRemainingPlants269.h"
+#include "FusionSpruce41Rules.h"
+#include "FusionAdventureResult41Rules.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeZombies.h"
+#include "FusionSource41ArmorFacts.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativeVisual.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -19,6 +26,7 @@
 #include "../Net/NetCommon.h"
 #include "../../LawnApp.h"
 #include <cmath>
+#include <cstdlib>
 
 namespace LawnFusion
 {
@@ -61,6 +69,8 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 bool IsNativeTimedPeaProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&data->sourceRevision41&&data->kind==127)
+        return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(data&&FusionSource41SharedProjectile(data->kind))
         return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     return data && FindFusionStraightProjectileProfile(data->kind) &&
@@ -96,6 +106,7 @@ void InitializeNativeCherryShooter(Plant* plant)
 {
     if (!HostPlant(plant)) return;
     auto* data = GetNativePlantData(plant);
+    if(data->kind==36&&!NativeSpruce41WorldSupported(plant->mBoard))return;
     const auto* definition = FusionFindPlant(data->kind);
     if (!definition || !definition->hasStats || definition->maxHealth <= 0) return;
     plant->mPlantHealth = plant->mPlantMaxHealth = definition->maxHealth;
@@ -167,6 +178,7 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     if (!payload) return;
     const auto* definition = FusionFindPlant(GetNativePlantData(source)->kind);
     const bool source41=FusionUsesSource41Plant(plantKind);
+    if(plantKind==36&&!NativeSpruce41WorldSupported(source->mBoard)){projectile->Die();return;}
     const int damage=definition&&source41?definition->damage:payload->damage;
     if (!definition || !definition->hasStats || (!source41 && definition->damage!=payload->damage) ||
         !FusionStraightProjectileMetadataValid(payloadKind,payload->nativeType,damage,0))
@@ -210,6 +222,11 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     projectile->mShadowY = groundY;
     projectile->mVelX = data.specialType == 1 ? -payload->pixelsPerTick : payload->pixelsPerTick;
     projectile->mVelY = projectile->mVelZ = projectile->mAccZ = 0.0f;
+    if(plantKind==36)
+    {
+        projectile->mNumPierced=0; // Actual source hitCount, host-only, never a visual/FNS fact.
+        LawnNet::NetPlaySourceSound284(source->mApp,uint16_t(3+Sexy::Rand(2)),.5f,1.f);
+    }
     LawnNet::NetTrace("Fusion native CherryShooter projectile plant=%u id=%u kind=%u damage=%d sun=0 center=%.3f,%.3f vx=%.3f shootCounter=%d special=%u event=%d",
         source->mNetId, projectile->mNetId, data.kind, data.damage, centerX, centerY, projectile->mVelX, source->mShootingCounter,
         data.specialType, emission ? static_cast<int>(emission->eventIndex) : -1);
@@ -288,7 +305,7 @@ bool GetNativeTimedPeaProjectileRect(const Projectile* projectile, Sexy::Rect& r
         rect = Sexy::Rect(0,0,0,0);
         return true;
     }
-    if(FusionSource41SharedProjectile(data->kind))
+    if(FusionSource41SharedProjectile(data->kind)||data->kind==127)
     {
         const double ratio=GetNativeFusionPixelsY(projectile->mBoard)/kFusionBasePixelsY;
         bounds.y=y+(bounds.y-y)*ratio;bounds.height*=ratio;
@@ -327,7 +344,7 @@ bool NativeTimedPeaProjectileExpired(const Projectile* projectile)
     if (!GetNativeTimedPeaProjectileCenter(projectile, x, y)) return true;
     Board* board = projectile->mBoard;
     const double sourceX = SourceProjectileX(projectile,x);
-    const bool shared41=FusionSource41SharedProjectile(GetNativeProjectileData(projectile)->kind);
+    const bool shared41=FusionSource41SharedProjectile(GetNativeProjectileData(projectile)->kind)||GetNativeProjectileData(projectile)->kind==127;
     const double sourcePixelsY=shared41?GetNativeFusionPixelsY(projectile->mBoard):100.0/1.67;
     const double sourceY = 2.3-(y-(projectile->mBoard->GridToPixelY(0,0)+50))/sourcePixelsY;
     // Source Board.Awake/SetBoundaries0x180312620/0x18031C5A0; NativeFusion
@@ -337,4 +354,110 @@ bool NativeTimedPeaProjectileExpired(const Projectile* projectile)
     return FusionStraightProjectileExpired(*FindFusionStraightProjectileProfile(GetNativeProjectileData(projectile)->kind),
         sourceX, sourceY, projectile->mProjectileAge, -10.0, maxX, minY, 6.5, GetNativeProjectileData(projectile)->specialType);
 }
+
+bool IsNativeSpruce41Plant(const Plant* plant)
+{const auto* d=GetNativePlantData(plant);return d&&d->kind==36&&FusionUsesSource41Plant(36);}
+
+bool NativeSpruce41WorldSupported(const Board* board)
+{
+    if(!NativeSourceDamage41WorldSupported(board))return false;
+    const auto* c=GetNativeContext(board);bool reward=true;
+    // Native immutable mode identity is the exact source LevelType projection.
+    return c&&!c->adventureTeardown&&c->adventure.enabled&&c->sourceCampaign41Enabled&&
+        c->sourceCampaign41Key.mode==0&&FindFusionCampaign41(c->sourceCampaign41Key)&&
+        TryFusionAdventureResult41Default(c->sourceCampaign41Key.mode,reward)&&!reward;
+}
+
+bool IsNativeSpruce41Projectile(const Projectile* p)
+{
+    const auto* d=GetNativeProjectileData(p);
+    return p&&d&&d->sourceRevision41&&d->kind==127&&
+        NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+}
+
+namespace {
+struct SpruceContact41
+{
+    LawnApp* app;Board* board;uint64_t serial;uint32_t epoch,uid,zuid;uint16_t id,zid;int damage,report;
+    SpruceContact41(Projectile* p,Zombie* z):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),
+        epoch(GetNativeContext(board)->epoch),uid(board->mProjectiles.DataArrayGetID(p)),zuid(z?board->mZombies.DataArrayGetID(z):0),
+        id(p->mNetId),zid(z?z->mNetId:0),damage(GetNativeProjectileData(p)->damage),report(GetNativeProjectileData(p)->sourceFromType41){}
+    bool Same()const {const auto* c=app&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial?GetNativeContext(board):nullptr;return c&&c->epoch==epoch;}
+    Projectile* P()const {if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&p->mNetId==id&&!p->mDead&&IsNativeSpruce41Projectile(p)?p:nullptr;}
+    Zombie* Z(bool retired=false)const {if(!Same()||!zuid)return nullptr;auto* z=board->mZombies.DataArrayTryToGet(zuid);return z&&z->mNetId==zid&&(retired||!z->mDead)?z:nullptr;}
+    bool Ready()const {auto* p=P();return p&&!p->mNetGhost&&!app->NetIsClient()&&!board->mPaused&&CanApplyNativeFusionGameplay(board)&&NativeSpruce41WorldSupported(board);}
+    bool SoundPlan(FusionSource41ImpactSoundPlan& plan)const
+    {
+        if(!zuid){plan.groups=1;plan.first[0]=0;plan.count[0]=3;return true;}
+        auto* z=Z(true);const auto* d=GetNativeSourceZombieData(z);FusionSource41ArmorFacts facts;
+        return d&&QueryNativeSource41ArmorFacts(z,facts)&&TryPlanGarlic177ImpactSound41(d->kind,facts,plan);
+    }
+    void Sound()const
+    {
+        FusionSource41ImpactSoundPlan plan;if(!Ready()||!SoundPlan(plan))return;
+        for(uint8_t i=0;i<plan.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(plan.first[i]+Sexy::Rand(plan.count[i])),.5f,1.f);
+    }
+};
+}
+
+bool ApplyNativeSpruce41Impact(Projectile* p,Zombie* z)
+{
+    if(!IsNativeSpruce41Projectile(p))return false;
+    if(!p->mApp||!p->mBoard||!GetNativeContext(p->mBoard))return true;
+    SpruceContact41 call(p,z);if(!call.Ready())return true;
+    if(!z){call.Sound();if(auto* live=call.P())live->Die();return true;}
+    if(z->mBoard!=p->mBoard||z->mDead)return true;
+    const auto* zd=GetNativeSourceZombieData(z);
+    if(!zd||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||
+        !Spruce41Target(GetNativeFusionZombieStatus(z),z->mRow-p->mRow,z->mMindControlled,GetNativeFusionZombieHealth(z)>0))return true;
+    int next=0;bool retire=false;FusionSource41ImpactSoundPlan sound;
+    if(!TrySpruce41AcceptedHit(p->mNumPierced,next,retire)||!call.SoundPlan(sound)||
+        !CanApplyNativeSourceProjectileDamage41(p,z,4,call.damage,call.report,false))return true;
+    const char* smoke=std::getenv("PVZ_COOP_SMOKE_FUSION_SPRUCE36");
+    const bool trace=smoke&&smoke[0]=='1'&&!smoke[1];
+    const float before=trace?GetNativeFusionZombieHealth(z):0;
+    const uint32_t token=trace?zd->instanceToken:0;
+    if(!ApplyNativeSourceProjectileDamage41(p,z,4,call.damage,call.report,false))return true;
+    auto* afterTarget=trace?call.Z(true):nullptr;
+    const auto* afterData=trace?GetNativeSourceZombieData(afterTarget):nullptr;
+    const bool sameTarget=trace&&afterData&&token&&afterData->instanceToken==token;
+    const float after=sameTarget?GetNativeFusionZombieHealth(afterTarget):0;
+    // Source HitZombie damage precedes shared PlaySound, then CheckZombie returns
+    // true and OnTriggerEnter increments hitCount. Re-resolve after each callback.
+    call.Sound();if(auto* live=call.P()){
+        live->mNumPierced=next;
+        if(sameTarget)LawnNet::NetTrace("SMOKE_SPRUCE36_IMPACT role=host projectile=%u projectileUID=%u target=%u token=%u type=4 raw=%d report=%d accepted=%d before=%.9g after=%.9g sameGeneration=1 actualDamageCall=1",call.id,call.uid,call.zid,token,call.damage,call.report,next,before,after);
+        if(retire){live->Die();if(trace&&call.Same())LawnNet::NetTrace("SMOKE_SPRUCE36_RETIRE role=host projectile=%u projectileUID=%u accepted=%d cap=2 actualDie=1 gone=%d",call.id,call.uid,next,call.P()?0:1);}
+    }
+    return true;
+}
+
+bool HandleNativeSpruce41Collision(Projectile* p)
+{
+    if(!IsNativeSpruce41Projectile(p))return false;
+    if(p->mDead||!p->mApp||p->mApp->NetIsClient()||p->mNetGhost||!p->mBoard||p->mBoard->mPaused||
+        !CanApplyNativeFusionGameplay(p->mBoard)||!NativeSpruce41WorldSupported(p->mBoard))return true;
+    GeneratedKernel41Rect box;
+    if(!TrySpruce41Box(p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionBasePixelsX,GetNativeFusionPixelsY(p->mBoard),box))return true;
+    auto* board=p->mBoard;auto* app=p->mApp;const uint64_t serial=GetNativeContextLifetimeSerial41(board);
+    const uint32_t uid=board->mProjectiles.DataArrayGetID(p);if(!serial||!uid)return true;
+    Zombie* z=nullptr;
+    while(board->IterateZombies(z))
+    {
+        const auto* zd=GetNativeSourceZombieData(z);
+        if(!zd||z->mDead||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
+        std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
+        if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active||
+            !GeneratedKernel41Touches(box,std::span<const MiasmaPoint41>(points.data(),count)))continue;
+        const uint32_t zid=board->mZombies.DataArrayGetID(z);if(!zid)continue;
+        // Source IgnoreCollision occurs BEFORE CanHit/health checks. Keep the
+        // ignored full-generation set separate from accepted mNumPierced count.
+        if(!RememberFusionRollingHit(GetNativeContext(board)->rollingHits,uid,zid))continue;
+        (void)ApplyNativeSpruce41Impact(p,z);
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return true;
+        p=board->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;
+    }
+    return true;
+}
+
 }

@@ -36,6 +36,9 @@ constexpr FusionStraightProjectileProfile profiles[] = {
         .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
     {227, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
+    // Spruce127: source InitData normalSpeed6 then Shoot1 doubles it.
+    {127, PROJECTILE_PEA, 20, float(12*.01*pixelsX), 2000, true,
+        .96707606*pixelsX,.10142982*pixelsY,.0059798956*pixelsX,.011886999*pixelsY,false,1},
     {18, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
         3.5532758*.10968053*pixelsX, 1.4299067*.10968053*pixelsY,
         -.036273837*.10968053*pixelsX, .07308346*.10968053*pixelsY, false, 2}
@@ -70,6 +73,7 @@ bool TryGetFusionSource41StarBurstAngle(unsigned ray,float& radians)
 }
 const FusionStraightProjectileProfile* FindFusionStraightProjectileProfile(uint16_t kind)
 {
+    if(kind==127&&!FusionUsesSource41Plant(36))return nullptr;
     if ((kind==175 || kind==177 || kind==227) && !FusionSource41SharedProjectile(kind)) return nullptr;
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;

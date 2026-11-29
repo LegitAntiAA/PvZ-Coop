@@ -125,6 +125,14 @@
       "sourceFieldsSha256": "4311c2974839a73bd684605ae9c4406a345f4e537105c4cec1bc2fc11a590c75"
     },
     {
+      "id": 36,
+      "name": "Spruce Sharpshooter",
+      "info": "Spruce Sharpshooter fires piercing spruce needles.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles pierce once (including ice blocks) and ignore handheld armor (Type 2).</color>",
+      "introduce": "<align=left><color=black>Spruce Sharpshooter just moved to the snowy plains. His pursed lips make him look fierce and hard to approach. But Firnace isn't scared—he knows that expression is just from his new friend pulling up his collar because the snowfield is just that cold.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "75de9f0c463f878d3a4c3aea1b101610783225acc6c25ca2c64dec119bcbd210"
+    },
+    {
       "id": 902,
       "name": "Infernal Squashwood",
       "info": "Infernal Squashwood spawns a Spicy Squash after igniting a number of projectiles!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Infernowood's traits, and burns zombies in a 3×3 area for 300 damage every 3s.\n<color=black>•</color> Projectiles that pass through it gain the followng effects:\n ·  Explosive Cherry : Becomes bouncing spicy squash that explodes after every bounce.\n ·  Phoenix Pea: Damage ×2\n ·  Obsidian Shell: Damage ×2\n ·  Explosive Potato: Ignited, damage ×4, but no longer explodes\n ·  Doom Shell: Becomes bouncing doom squash that deals explosive damage in a tiny area each bounce. Ultimate Doom Shell's bouncing releases Doom explosions. Irradiated Doom Shells still cause Irradiated.\n<color=black>•</color> For every 61 projectiles ignited, spawns a Spicy Squash in front.\n ·  Explosive Cherries and Doom Shells count as 3 projectiles.\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. Projectiles required to spawn a Spicy plant are halved\n2. Ignites the lane immediately when spawning a Spicy plant is not possible</color>\n\n<color=black>Gatling Cherrybomber Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Cherrybomber and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Gatling Cherrybomber now fires equal amounts of projectiles across three lanes when attacking, with the upper and lower projectiles following sine and cosine trajectories. Jalapeno blasts from Infernal Squashwoods now also triggers Cherry Bomb effect on certain Cherry Bomb fusions. Explosive Cherry projectile count for Infernal Squashwood to spawn Spicy plants ×2, and gain [(number of Gatling Cherrybombers) * 0.2] bonus damage</color>",

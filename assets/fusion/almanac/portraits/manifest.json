@@ -308,7 +308,8 @@
       1311,
       1323,
       1334,
-      1376
+      1376,
+      36
     ],
     "zombies": [
       0,
@@ -407,8 +408,8 @@
   },
   "counts": {
     "plants": {
-      "ready": 307,
-      "total": 307,
+      "ready": 308,
+      "total": 308,
       "unsupported": 0
     },
     "zombies": {
@@ -4696,6 +4697,23 @@
           "minY": -0.37518754005432126
         }
       },
+      "36": {
+        "id": 36,
+        "package": "plants/36/animation.json",
+        "packageSha256": "420281dd22c217cc048f7ec23a1b791178d7c0a5e8277860a4947c2467cfa10b",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/SpruceShooter/SpruceShooterpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.8640000343322753,
+          "maxY": 0.8640000343322753,
+          "minX": -0.8640000343322753,
+          "minY": -0.8640000343322753
+        }
+      },
       "4": {
         "id": 4,
         "package": "plants/4/animation.json",
@@ -6755,8 +6773,8 @@
   },
   "schema": 1,
   "source41Projection": {
-    "cohortSha256": "80dd5295d487e33d33a0195d2da95caca9610def7c463d28d614c169dc5eecd0",
-    "nativePackageTableSha256": "2c4e901011ef6819e091c6aeeba6fa3c3898a77c35ba73cee18a7eab7e5a3bc7",
+    "cohortSha256": "cab496796625ff589e1bc4a37cd075a30cb866b59e42f110f3103be5772b49cd",
+    "nativePackageTableSha256": "a7a2eb9d3695ffbd20b865b432f22f45195c15f9599139b522157b9074d1a158",
     "plants": [
       {
         "kind": 0,
@@ -6832,6 +6850,11 @@
         "kind": 32,
         "package": "portrait-source41-32",
         "sha256": "023f273bff4567eb223f9dd90a782e9f3289a2e3ba71fa8a6a7fc8db34f305e5"
+      },
+      {
+        "kind": 36,
+        "package": "portrait-source41-36",
+        "sha256": "420281dd22c217cc048f7ec23a1b791178d7c0a5e8277860a4947c2467cfa10b"
       },
       {
         "kind": 902,
@@ -7223,8 +7246,8 @@
   },
   "sourceBinarySha256": "b19cfc30b2061514689a93191a979e76335dd02f5c12e550e1bb62de9578b94f",
   "staticOnly": true,
-  "textureBytes": 115844120,
-  "textureCount": 444,
+  "textureBytes": 116021400,
+  "textureCount": 445,
   "textures": {
     "plants/0/textures/8ace702f8a4d.png": {
       "bytes": 60320,
@@ -7565,6 +7588,10 @@
     "plants/32/textures/5343cf27545b.png": {
       "bytes": 141778,
       "sha256": "5343cf27545b21f6ae6aa6ed157228cc96093ea40edc3409582f94f593bb07b5"
+    },
+    "plants/36/textures/fa175e1da660.png": {
+      "bytes": 177280,
+      "sha256": "fa175e1da6609ad5c130eab643847f373dc41ea0fd5afbc32c20eb234e36f550"
     },
     "plants/6/textures/969ed3497ccf.png": {
       "bytes": 97928,

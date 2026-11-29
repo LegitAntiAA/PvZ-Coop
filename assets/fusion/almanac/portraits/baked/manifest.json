@@ -2,10 +2,10 @@
   "bakeRevision": 1,
   "complete": true,
   "counts": {
-    "plants": 307,
+    "plants": 308,
     "zombies": 92
   },
-  "declaredStaticTextures": 444,
+  "declaredStaticTextures": 445,
   "groups": {
     "plants": {
       "0": {
@@ -2366,6 +2366,15 @@
         "x": 320,
         "y": 640
       },
+      "36": {
+        "id": 36,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 10598,
+        "x": 480,
+        "y": 480
+      },
       "4": {
         "id": 4,
         "modelPortrait": false,
@@ -3657,7 +3666,7 @@
       "file": "plants_7.png",
       "height": 800,
       "key": 7,
-      "sha256": "650fc54df3f85e11443ca3c73e7ab3e06b229b4002a9488474a6a52e721d9fb6",
+      "sha256": "3060981f2217a6581fef1ee9bcf6fad4fcb41f22e2bf2294f66845a23b47e9e2",
       "width": 1280
     },
     {
@@ -3690,12 +3699,12 @@
     }
   ],
   "portraitSize": 160,
-  "ready": 399,
+  "ready": 400,
   "schema": 1,
   "sourceInputs": {
     "almanac/portraits/manifest.json": {
-      "bytes": 336490,
-      "sha256": "6fcde054c8241dfd71568f283742d3e49f688bf236b0c3151c7c88d7126a2cc2"
+      "bytes": 337438,
+      "sha256": "afce7c3345260a1145e898030f3adb7e03a6d816deaf7ab73bc42e466692e4c3"
     },
     "almanac/portraits/plants/0/animation.json": {
       "bytes": 31389,
@@ -5084,6 +5093,14 @@
     "almanac/portraits/plants/34/animation.json": {
       "bytes": 163473,
       "sha256": "bdde2c278c54abc489eaf83d89d230ef7afe11c9eab5fb5790efef47d2b58046"
+    },
+    "almanac/portraits/plants/36/animation.json": {
+      "bytes": 69474,
+      "sha256": "420281dd22c217cc048f7ec23a1b791178d7c0a5e8277860a4947c2467cfa10b"
+    },
+    "almanac/portraits/plants/36/textures/fa175e1da660.png": {
+      "bytes": 177280,
+      "sha256": "fa175e1da6609ad5c130eab643847f373dc41ea0fd5afbc32c20eb234e36f550"
     },
     "almanac/portraits/plants/4/animation.json": {
       "bytes": 56111,
@@ -7314,7 +7331,7 @@
       "sha256": "c958b22b496fc7f3b1d5ef0c4912814aa7428be90138fa41df18c9ab2e6836a8"
     }
   },
-  "sourceManifestSha256": "6fcde054c8241dfd71568f283742d3e49f688bf236b0c3151c7c88d7126a2cc2",
+  "sourceManifestSha256": "afce7c3345260a1145e898030f3adb7e03a6d816deaf7ab73bc42e466692e4c3",
   "unavailable": 0,
-  "verifiedStaticTextures": 377
+  "verifiedStaticTextures": 378
 }

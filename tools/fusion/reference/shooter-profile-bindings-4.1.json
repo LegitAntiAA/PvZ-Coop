@@ -7,8 +7,8 @@
     "path": "tools/fusion/reference/source-foundation-4.1.json",
     "sha256": "44104d7b2204152ef5276810efc061d632a513f92592bc659be44da6ccf51b1f"
   },
-  "expectedKinds": 37,
-  "expectedProfiles": 38,
+  "expectedKinds": 38,
+  "expectedProfiles": 39,
   "profiles": [
     {
       "kind": 0,
@@ -804,6 +804,26 @@
       },
       "muzzleOffsetX": 0.1,
       "projectileKind": 9
+    },
+    {
+      "kind": 36,
+      "enumName": "SpruceShooter",
+      "scriptClass": "SpruceShooter",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/SpruceShooter.cs",
+      "stats": "Resources/data/plants/SpruceShooter.asset",
+      "controller": "Resources/plants/spruceshooter/SpruceShooter.controller",
+      "clip": "Resources/plants/spruceshooter/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "body/zi_dan",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.1,
+      "projectileKind": 127
     }
   ],
   "sourceFiles": [
@@ -882,6 +902,10 @@
     {
       "path": "Resources/Plants/SmallPuff/SmallPuffprefab.prefab",
       "sha256": "73d104a9f3c8a426539bd4f2e35b425ea85a367f339d50d8587ce1e3f6b02d65"
+    },
+    {
+      "path": "Resources/Plants/SpruceShooter/SpruceShooterprefab.prefab",
+      "sha256": "f7f5ba80fc9a1e067f13ab27752d55d50c16d97bbde29c9c2c85f02c9a097c48"
     },
     {
       "path": "Resources/Plants/ThreePeater/DarkThreePeaterprefab.prefab",
@@ -1086,6 +1110,10 @@
     {
       "path": "Resources/data/plants/SnowPeaShooter.asset",
       "sha256": "f3e1e108d6ce1cb5022baebdc39d04ca0fee5890702527e813710bf6fe80a2ed"
+    },
+    {
+      "path": "Resources/data/plants/SpruceShooter.asset",
+      "sha256": "7873ce46d1e6da47898ecffad65606443e5cb5a3c3aa15af0f651ebf2ead9a43"
     },
     {
       "path": "Resources/data/plants/StarPea.asset",
@@ -1488,6 +1516,22 @@
       "sha256": "7770e60736a4e28ae3900a5af66a1618dff0091b75711822896844a8258ed783"
     },
     {
+      "path": "Resources/plants/spruceshooter/SpruceShooter.controller",
+      "sha256": "007ae4019b95e5734c950ae093e77d221354567205a8f89587abd0b0c89490d5"
+    },
+    {
+      "path": "Resources/plants/spruceshooter/SpruceShooter.controller.meta",
+      "sha256": "dda1d3b315c6028ea3da024ab9260cf1a8c56e81fb5641e7a3edb7d1c730f800"
+    },
+    {
+      "path": "Resources/plants/spruceshooter/shoot.anim",
+      "sha256": "b7aa509b3360f2409aec96d03825e09316dd8cfad4ec39f338db0e363d263587"
+    },
+    {
+      "path": "Resources/plants/spruceshooter/shoot.anim.meta",
+      "sha256": "fe9800a9abce2480a39a26325f2d979b70ceda8561de2c9faa3196be97726e0b"
+    },
+    {
       "path": "Resources/plants/threepeater/ThreePeater.controller",
       "sha256": "4c74263617c21b3d92a7200906f02ad25ca7072de5ebbfcc25160f6a90514836"
     },
@@ -1710,6 +1754,14 @@
     {
       "path": "Scripts/Assembly-CSharp/SnowPeaShooter.cs.meta",
       "sha256": "0cf27c21b36e8e4fc95304808bcdb16c56aad04bd8f10f88c4fbbc37142a62bd"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/SpruceShooter.cs",
+      "sha256": "c765005dbe40200c934bf3afa7d8b4b7896a47d83567b0eae91f29e68e7d5bc3"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/SpruceShooter.cs.meta",
+      "sha256": "5e2fd20cd01d347becd6b2332f06fcca7a2968a125523ad31e1056ce074f95b2"
     },
     {
       "path": "Scripts/Assembly-CSharp/StarPea.cs",

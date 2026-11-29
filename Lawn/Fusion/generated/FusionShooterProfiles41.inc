@@ -12,6 +12,7 @@ constexpr double source41Events9[] = {static_cast<double>(0.41666666f), static_c
 constexpr double source41Events10[] = {static_cast<double>(0.53333336f), static_cast<double>(1.0666667f)};
 constexpr double source41Events11[] = {static_cast<double>(0.6666667f), static_cast<double>(1.0f)};
 constexpr double source41Events12[] = {static_cast<double>(0.5f), static_cast<double>(0.7f), static_cast<double>(0.9f), static_cast<double>(1.1f)};
+constexpr double source41Events13[] = {static_cast<double>(0.41666666f)};
 constexpr FusionShooterTimingProfile profiles41[] = {
     {0, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 0, "shoot", "Shoot", 0.1f},
     {6, 1.5f, source41Events1, 1.0, static_cast<double>(0.5f), true, 9, "shoot", "Shoot", 0.1f},
@@ -51,4 +52,5 @@ constexpr FusionShooterTimingProfile profiles41[] = {
     {1160, 1.5f, source41Events2, 1.0, static_cast<double>(1.0f), true, 65535, "shoot", "Shoot", 0.0f},
     {1172, 1.5f, source41Events2, 1.0, static_cast<double>(1.0f), true, 65535, "shoot", "Shoot", 0.0f},
     {1431, 1.5f, source41Events3, 1.0, static_cast<double>(0.5f), true, 9, "shoot", "SeaShroom_body/SeaShroom_mouth", 0.1f},
+    {36, 1.5f, source41Events13, 1.0, static_cast<double>(0.6666667f), true, 127, "shoot", "body/zi_dan", 0.1f},
 };

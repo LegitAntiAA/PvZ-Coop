@@ -6264,7 +6264,8 @@ void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon
         aProjectileType = ProjectileType::PROJECTILE_BUTTER;
     }
 
-    mApp->PlayFoley(FoleyType::FOLEY_THROW);
+    if (!LawnFusion::IsNativeSpruce41Plant(this))
+        mApp->PlayFoley(FoleyType::FOLEY_THROW);
     if (mSeedType == SeedType::SEED_SNOWPEA || mSeedType == SeedType::SEED_WINTERMELON)
     {
         mApp->PlayFoley(FoleyType::FOLEY_SNOW_PEA_SPARKLES);

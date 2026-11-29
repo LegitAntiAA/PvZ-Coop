@@ -103,6 +103,36 @@ bool SpawnRight(Plant* p,uint16_t kind,int first)
         if(TrySpawnNativeFusionPlant(p->mBoard,c,p->mRow,provenance))return true;
     return false;
 }
+
+// Immutable compiled-source capability, not a cached world/tick predicate.
+// Current admitted8 NPC closures have no projectile emitter; reviewed plant
+// births initialize shootByZombie=false and conversions only preserve it.
+// A future NPC shooter must bind canonical C4 before this default can apply.
+bool Source41ThreeFalseShootByZombieProfile()
+{
+    static const bool supported=[]
+    {
+        constexpr uint16_t noEmitter[]={0,1,2,4,9,55,84,85};
+        for(size_t i=0;i<FusionZombieCount();++i)
+        {
+            const auto* z=FusionZombieAt(i);
+            if(z&&FusionUsesSource41Zombie(z->id)&&
+               std::find(std::begin(noEmitter),std::end(noEmitter),z->id)==std::end(noEmitter))return false;
+        }
+        return true;
+    }();
+    return supported;
+}
+bool PrepareSource41ThreeChild(const NativeProjectileData& input,uint8_t phase,NativeProjectileData& child)
+{
+    if(!input.sourceRevision41)return true; // Reference231 path is byte-for-byte untouched.
+    if(!Source41ThreeFalseShootByZombieProfile()||input.isZombieBullet||
+       !NativeProjectileSource41FieldsValid(input)||(phase!=0&&phase!=3&&phase!=4))return false;
+    // Actual CreateInheritedBullet creates a fresh SetBullet, copies Damage+20
+    // and C4 ONLY. Report is InitData -1, clocks0; side calls explicitly useway2.
+    return PrepareNativeProjectileSource41(child,-1,phase==3||phase==4?2:0);
+}
+
 Projectile* Emit(Plant* p,uint16_t kind,int damage,int row,uint8_t special,
     float x,float y,uint8_t fire=0,const NativeProjectileData* inherited=nullptr)
 {
@@ -115,6 +145,7 @@ Projectile* Emit(Plant* p,uint16_t kind,int damage,int row,uint8_t special,
         data.damage=inherited->damage+20;
         data.sourceUnmodifiedDamage369=data.damage==base?0:base;
         data.isZombieBullet=inherited->isZombieBullet;
+        if(!PrepareSource41ThreeChild(*inherited,special,data))return nullptr;
     }
     const auto type=fire?PROJECTILE_FIREBALL:PROJECTILE_PEA;
     const auto motion=special==3||special==4?MOTION_THREEPEATER:MOTION_STRAIGHT;
