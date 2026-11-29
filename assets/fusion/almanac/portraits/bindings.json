@@ -419,17 +419,12 @@
     {
       "group": "plants",
       "id": 28,
-      "prefab": "Resources/plants/cornpult/CornpultPreview.prefab",
+      "prefab": "Resources/Plants/Cornpult/Cornpultpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 256,
-        "id": 28,
-        "loadVA": "0x18039bf42",
-        "missingAsset": false,
-        "prefab": "Resources/plants/cornpult/CornpultPreview.prefab",
-        "resourcePath": "Plants/Cornpult/CornpultPreview",
-        "storeVA": "0x18039bf61",
-        "stringReferenceVA": "0x18039bf3b"
+        "prefab": "Resources/Plants/Cornpult/Cornpultpreview.prefab",
+        "sha256": "d427c2c3f407e9e8fe03332910cb727b12a9059b5757506606a11f8493e3c3fb"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4767,6 +4762,18 @@
       "sourceBinding": {
         "prefab": "Resources/Plants/Pumpkin/SeaPumpkin/SeaPumpkinpreview.prefab",
         "sha256": "4dff2f0eebae7019ae4c41c49db566f494ae0194c7cbf2ab8ecf5b27360439bf"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1376,
+      "prefab": "Resources/Plants/Cornpult/IceCorn/IceCornpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/Cornpult/IceCorn/IceCornpreview.prefab",
+        "sha256": "a7362a32803229a7cc1aeda183249838faf12fd53c624e9224442e037cb08369"
       },
       "sourceVersion": "4.1",
       "spriteRendererFileId": null,

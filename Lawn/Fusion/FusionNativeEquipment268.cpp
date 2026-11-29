@@ -322,7 +322,7 @@ bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
     if(GetNativePlantData(p)->kind==1157||GetNativePlantData(p)->kind==1166)return TryUseNativeSummonPlants269Item(p,type,item);
     FusionBucketReceiverEffect effect;TryGetFusionBucketReceiverEffect(GetNativePlantData(p)->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect,FusionUsesSource41Plant(GetNativePlantData(p)->kind));
     const uint16_t old=p->mNetId;auto* b=p->mBoard;
-    if(effect.replacementKind!=65535){if(!TryReplaceNativeEquipmentReceiver(p,effect.replacementKind,FusionUsesSource41Plant(GetNativePlantData(p)->kind)))return false;}
+    if(effect.replacementKind!=65535){if(!TryReplaceNativeEquipmentReceiver(p,effect.replacementKind,FusionUsesSource41Plant(GetNativePlantData(p)->kind)?type:FusionEquipmentType::None))return false;}
     else if(effect.sunValue){if(!EmitNativeSourceSun(p,0))return false;}
     else {p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+effect.recoverHealth));p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);}
     if(item&&(b->mCoins.DataArrayTryToGet(itemToken)!=item||!ConsumeNativeEquipment(item)))return false;

@@ -2,10 +2,10 @@
   "bakeRevision": 1,
   "complete": true,
   "counts": {
-    "plants": 306,
+    "plants": 307,
     "zombies": 92
   },
-  "declaredStaticTextures": 440,
+  "declaredStaticTextures": 442,
   "groups": {
     "plants": {
       "0": {
@@ -1961,6 +1961,15 @@
         "x": 160,
         "y": 480
       },
+      "1376": {
+        "id": 1376,
+        "modelPortrait": false,
+        "page": 7,
+        "status": "ready",
+        "visiblePixels": 7516,
+        "x": 320,
+        "y": 480
+      },
       "1385": {
         "id": 1385,
         "modelPortrait": false,
@@ -2290,7 +2299,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 7385,
+        "visiblePixels": 7261,
         "x": 640,
         "y": 480
       },
@@ -3599,7 +3608,7 @@
       "file": "plants_0.png",
       "height": 800,
       "key": 0,
-      "sha256": "6c3b565dbbe9298ec4787fef173503c726a920a0a407f3148f1ce95a15c26219",
+      "sha256": "1e1b7a4b16de3b4148e48700ecbb4d11d7c6ec07ddceeaf5a749962e8fc2a341",
       "width": 1280
     },
     {
@@ -3648,7 +3657,7 @@
       "file": "plants_7.png",
       "height": 800,
       "key": 7,
-      "sha256": "da614cdde825e81de2f9b936db098b5c175d9f4b791119d5a31a9a7fefd62aeb",
+      "sha256": "650fc54df3f85e11443ca3c73e7ab3e06b229b4002a9488474a6a52e721d9fb6",
       "width": 1280
     },
     {
@@ -3681,12 +3690,12 @@
     }
   ],
   "portraitSize": 160,
-  "ready": 398,
+  "ready": 399,
   "schema": 1,
   "sourceInputs": {
     "almanac/portraits/manifest.json": {
-      "bytes": 334476,
-      "sha256": "6addf1f750ca53cd79d629275d849311e92611d6b55c63f24c3ff4bc722ff806"
+      "bytes": 335792,
+      "sha256": "9836ab9f13ef8b28f110c3b9c332461b8bf609a0ec7a3f037f36dbaeaa962960"
     },
     "almanac/portraits/plants/0/animation.json": {
       "bytes": 31389,
@@ -4824,6 +4833,14 @@
       "bytes": 194474,
       "sha256": "ef061cb964f09796e08013f4554a71c16c30bb5c5510445daf737f93a341d4bc"
     },
+    "almanac/portraits/plants/1376/animation.json": {
+      "bytes": 60032,
+      "sha256": "f01936a811499a87c1decb7ef01698f24414b8727b901db86de876e1b6ea5e91"
+    },
+    "almanac/portraits/plants/1376/textures/11d6b8257ba7.png": {
+      "bytes": 162068,
+      "sha256": "11d6b8257ba76e520afaff37ae977ffb6173f34b4c84db8569eb5ed2ee3d7af0"
+    },
     "almanac/portraits/plants/1385/animation.json": {
       "bytes": 51281,
       "sha256": "3cf924025518dc212bdb11c3978fb3cc7001a9396d971e261749c8c13b6315d4"
@@ -5021,8 +5038,12 @@
       "sha256": "c5bcd1e0ce6e15cc13ac192697646be6caf40d9ae6a5e13c3edc2d616b63b426"
     },
     "almanac/portraits/plants/28/animation.json": {
-      "bytes": 56591,
-      "sha256": "2f19aadb84fa329237b7be2a596b1cd52f233fc95cee45cff46c0a72edc628de"
+      "bytes": 56762,
+      "sha256": "4fe463033955e171b10e7bbf62cc2b8420203fc011fceffbf43448e0212cc16a"
+    },
+    "almanac/portraits/plants/28/textures/491944f082ed.png": {
+      "bytes": 147122,
+      "sha256": "491944f082ed375e2e441d7f62678f3486fa72cce54b9b2e01ac1596ba1510f5"
     },
     "almanac/portraits/plants/29/animation.json": {
       "bytes": 29456,
@@ -6139,10 +6160,6 @@
     "almanac/portraits/textures/c3ec122c6469e7342c732bc07106aba681f69793987a8e17875f2e5ab48ed9fd.png": {
       "bytes": 200801,
       "sha256": "c3ec122c6469e7342c732bc07106aba681f69793987a8e17875f2e5ab48ed9fd"
-    },
-    "almanac/portraits/textures/c52cadf0e476a2780cf16467f34fe844aadf82583158bcf87e7c8ffebf6f5f46.png": {
-      "bytes": 208071,
-      "sha256": "c52cadf0e476a2780cf16467f34fe844aadf82583158bcf87e7c8ffebf6f5f46"
     },
     "almanac/portraits/textures/c59ab115071ab2b3353ec2f36ad4c99cea9ee74509f74a8e7a4f8122a5fd3c20.png": {
       "bytes": 200281,
@@ -7297,7 +7314,7 @@
       "sha256": "c958b22b496fc7f3b1d5ef0c4912814aa7428be90138fa41df18c9ab2e6836a8"
     }
   },
-  "sourceManifestSha256": "6addf1f750ca53cd79d629275d849311e92611d6b55c63f24c3ff4bc722ff806",
+  "sourceManifestSha256": "9836ab9f13ef8b28f110c3b9c332461b8bf609a0ec7a3f037f36dbaeaa962960",
   "unavailable": 0,
-  "verifiedStaticTextures": 376
+  "verifiedStaticTextures": 377
 }

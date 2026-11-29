@@ -174,10 +174,11 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
         !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||launch.accelerationY<=0||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
+    if(kernel41&&!EnsureNativeGeneratedKernel41Effects(board,kind))return nullptr;
     if(generated41&&!PrepareNativeGeneratedLobber41(board,kind))return nullptr;
     const auto* profile=ordinary41?FindFusionSource41LobberProjectileProfile(kind):FindFusionLobberProjectileProfile(kind);
     if((!profile&&!kernel41) || board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,kind))return nullptr;
-    auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?PROJECTILE_KERNEL:profile->nativeType);
+    auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?(FindGeneratedKernel41(kind)->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL):profile->nativeType);
     if(!p)return nullptr;
     NativeProjectileData d;d.kind=kind;d.damage=damage;d.melonEnhanced=enhanced;d.effectVariant=variant;
     p->mMotionType=MOTION_LOBBED;
@@ -397,8 +398,9 @@ bool FireNativeLobberProjectile(Plant* plant)
     const auto* profile = PlantProfile(data->kind,CornDenominator(data->kind) && plant->mState == STATE_KERNELPULT_BUTTER);
     const uint16_t payload=solar?FusionSolar269Projectile(NativeSolar269TravelUltimate22(plant)):profile?profile->projectileKind:0xffff;
     const auto* traits = profile ? FindFusionLobberProjectileTraits(payload) : nullptr;
+    const bool kernel41=source41&&FindGeneratedKernel41(payload);
     int pierceLimit = 0;
-    if (!traits || (!source41&&!TryGetFusionLobberPierceLimit(payload,plant->mBoard->mSunMoney,pierceLimit))) return true;
+    if ((!traits&&!kernel41) || (!source41&&!TryGetFusionLobberPierceLimit(payload,plant->mBoard->mSunMoney,pierceLimit))) return true;
     float sx = 0, sy = 0;
     if (!plant->GetShadowCenter(sx,sy)) return true;
     const double pixelsY=GetNativeFusionPixelsY(plant->mBoard);
@@ -452,7 +454,7 @@ bool FireNativeLobberProjectile(Plant* plant)
         if(!current||current->kind!=plantKind||current->instanceToken!=plantToken)return true;
         data=current;context=GetNativeContext(board);
         auto* born=GetNativeProjectileData(projectile);if(!born)return true;
-        born->melonEnhanced=!profile->alternate&&traits->splash&&FusionSource41LobberMelonEnhanced(plantKind,GetNativeDefenderPotKind(plant));
+        born->melonEnhanced=!profile->alternate&&traits&&traits->splash&&FusionSource41LobberMelonEnhanced(plantKind,GetNativeDefenderPotKind(plant));
         bullet=*born;
         if(aim.targetPlant)context->lobberPlantTargets[board->mProjectiles.DataArrayGetID(projectile)]=aim.targetGeneration;
     }

@@ -150,7 +150,7 @@ template<class Native> bool RunGeneratedLobber41Hit(uint16_t kind,Native& n)
  case 64:n.Effect(58);n.Damage(1,n.PoisonDamage(20));n.PoisonAdd();n.Splash(2);n.Sound(104,2);n.Retire();break;
  case 66:n.Effect(60);n.Damage(4,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
  case 67:n.Effect(61);n.Damage(4,n.Base());n.Butter(4.f,true);n.Splash(1);n.Sound(104,2);n.Retire();break;
- case 86:n.Effect(74);n.Damage(4,n.Base());n.Warm();n.Splash(3);n.Sound(104,2);n.Retire();break;
+ case 86:n.Effect(74);n.Damage(4,n.Base());n.Jala();n.Splash(3);n.Sound(104,2);n.Retire();break;
  default:return false;
  }
  return true;

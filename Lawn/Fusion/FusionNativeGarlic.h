@@ -14,7 +14,7 @@ bool TryActivateNativeSource41Garlic(Plant* plant,int slot);
 // New source entry consumes only the reviewed Garlic5 EatEffect branch.
 // Empty/suppressed/blocked virtual66 still consumes the ordinary bite.
 NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie*,Plant*,int& plantDamage,
-    bool reducedByModifier=false);
+    bool reducedByModifier=false,bool poisonAlreadyApplied=false);
 // Implemented in Root-owned Native.cpp with policy-aware typed97 admission.
 GarlicActionState* GetOrCreateNativeZombieGarlicData(Zombie*,FusionGarlicPolicy);
 bool CanBeginNativeGarlicBite(Zombie* zombie, Plant* victim, const GarlicActionState& state);

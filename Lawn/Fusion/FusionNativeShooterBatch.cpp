@@ -421,7 +421,14 @@ void Retire(Projectile* p)
 }
 
 bool IsNativeShooterBatch(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&IsFusionShooterBatchKind(d->kind)&&d->kind!=1192;}
+{
+    const auto* d=GetNativePlantData(p);
+    // Match the inner267 release at the outer owner as well: otherwise its
+    // legacy timing fallback intercepts Base init/update/phase/dispatch.
+    if(d&&FusionUsesSource41Plant(d->kind))
+    {FusionFumeHitPolicy41 policy;if(TryGetFusionFumeHitPolicy41(d->kind,policy,true))return false;}
+    return d&&IsFusionShooterBatchKind(d->kind)&&d->kind!=1192;
+}
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* p){return Timing(p);}
 void InitializeNativeShooterBatch(Plant* p)
 {

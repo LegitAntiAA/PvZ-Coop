@@ -226,11 +226,11 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     const uint64_t lifetime=GetNativeContextLifetimeSerial41(board);const uint32_t epoch=GetNativeContext(board)->epoch;
     const auto live=[&]() -> Zombie* {if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=lifetime)return nullptr;
         const auto* c=GetNativeContext(board);return c&&c->epoch==epoch?board->mZombies.DataArrayTryToGet(uid):nullptr;};
-    if(SourceTypedDamage315ColdBeforeArmor(sourceType)&&raw!=0)
+    if(SourceTypedDamage315ColdBeforeArmor(sourceType)&&(raw!=0||sourceType==5))
     {ApplyNativeColdSlow(z);z=live();if(!z||z->mDead)return true;}
     // Source702FB0: source4 bypasses second armor ONLY; source1/3/6/10/12 damage second armor
     // independently; source0 consumes it before the same first-armor path.
-    if(sourceType!=4&&remaining>0&&z->mShieldType!=SHIELDTYPE_NONE)
+    if(SourceTypedDamage315SecondDamages(sourceType)&&remaining>0&&z->mShieldType!=SHIELDTYPE_NONE)
     {
         const int after=z->TakeShieldDamage(remaining,sourceType==0?0U:2U);
         if(SourceTypedDamage315SecondConsumes(sourceType))remaining=after;

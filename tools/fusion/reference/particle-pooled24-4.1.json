@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "enumScriptSha256": "1cce88ca9ae349559f87a5f845782128f68a6439e2a9d364a41a32018b8de000",
+  "methodMapSha256": "d280657ef0673d4ef43d6004104ce3393f1a772f9dd32878ebbf9598a36fa337",
+  "profile": "source41-pooled24-identity-factories",
+  "records": [
+    {
+      "kind": 24,
+      "enumName": "SnowPeaSplat",
+      "sourcePrefab": "Resources/particle/prefabs/SnowPeaSplat.prefab",
+      "sourcePrefabGuid": "28eceffe72d5df24892db626bbc5e441",
+      "sourcePrefabSha256": "87533661522d8d5d916c6c4a79fca0fbdff1254868930c96999111e6c7ddca25",
+      "callers": [
+        {
+          "address": "0x180aff010",
+          "route": "pooled"
+        },
+        {
+          "address": "0x180afef00",
+          "route": "pooled"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "address": "0x1804ca480",
+      "method": "ParticleManager$$SetParticle",
+      "codeSha256": "dd0602a689d3ccea760c8c932834dd0b928329df080ed39beb56c2e4c2f86534"
+    },
+    {
+      "address": "0x1804c9ff0",
+      "method": "ParticleManager$$CreateParticle",
+      "codeSha256": "06f873b56f485df9c5d38ab92cb65782b9aa51e3397a96aac0b1b88517c772e6"
+    },
+    {
+      "address": "0x180753380",
+      "method": "ResourcesManager$$.ctor",
+      "codeSha256": "fbab7b75de656614eb1017c9c7c877ec89373d9fde5fb7580479bc51ddfb8898"
+    },
+    {
+      "address": "0x180c68650",
+      "method": "Core.Lawnf$$GetDict<Int32Enum, object>",
+      "codeSha256": "41cd7837837454eae99c716e52718533505ca38b6c0f05700ea25ac0e092c755"
+    },
+    {
+      "address": "0x18044ea20",
+      "method": "CreateParticle$$SetParticle",
+      "codeSha256": "9339e215ea94086f0b94722d7f7e89fd92338d62b01653a94fe60a1ab57349b4"
+    },
+    {
+      "address": "0x18071b1c0",
+      "method": "GameAPP$$LoadParticle",
+      "codeSha256": "a6df0e77fb8cd506be5774e45ae3bae104bba661b30a6494e6c8ccdd36b0130e"
+    },
+    {
+      "address": "0x180aff010",
+      "method": "Bullet_butter_ice$$HitZombie",
+      "codeSha256": "33c7fb36a1eb7ecd547d76ecd940499e9362cdd578ffec90a416f6de5465fc28"
+    },
+    {
+      "address": "0x180afef00",
+      "method": "Bullet_butter_ice$$HitLand",
+      "codeSha256": "61837507f9688981865bb243b2cb4feeae67c787b498ff6d9fe595ff14ff1037"
+    }
+  ]
+}

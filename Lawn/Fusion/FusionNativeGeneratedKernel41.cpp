@@ -7,30 +7,65 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeProjectileMetadata.h"
+#include "FusionNativeCold.h"
+#include "FusionNativeButter.h"
+#include "FusionNativeAction266.h"
+#include "FusionNativeEffects269.h"
+#include <limits>
 #include "../Board.h"
 #include "../Projectile.h"
 #include "../Zombie.h"
 #include "../Net/NetPresentation.h"
+#include "../Net/NetFusionOrdinary7Smoke.h"
 #include "../../LawnApp.h"
 namespace LawnFusion {
+bool EnsureNativeGeneratedKernel41Effects(Board* b,uint16_t kind)
+{return kind==55?EnsureNativeSourceEffect269(b,44):kind==202?EnsureNativeSourceEffect269(b,24):FindGeneratedKernel41(kind)!=nullptr;}
 bool IsNativeGeneratedKernel41(const Projectile* p)
 {const auto* d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&FindGeneratedKernel41(d->kind)&&
  NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 namespace {
 struct KernelFacade41 {
- LawnApp* app=nullptr;Board* board=nullptr;uint64_t serial=0;uint32_t epoch=0,uid=0,zuid=0;uint16_t id=0,zid=0;int damage=0,report=-1;bool target=false;
+ LawnApp* app=nullptr;Board* board=nullptr;uint64_t serial=0;uint32_t epoch=0,uid=0,zuid=0;uint16_t id=0,zid=0;int damage=0,report=-1;uint16_t kind=0;float effectX=0,effectY=0;int effectOrder=0;bool target=false;
  KernelFacade41(Projectile* p,Zombie* z):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),
  epoch(GetNativeContext(board)->epoch),uid(board->mProjectiles.DataArrayGetID(p)),zuid(z?board->mZombies.DataArrayGetID(z):0),id(p->mNetId),zid(z?z->mNetId:0),
- damage(GetNativeProjectileData(p)->damage),report(GetNativeProjectileData(p)->sourceFromType41),target(z!=nullptr){}
+ damage(GetNativeProjectileData(p)->damage),report(GetNativeProjectileData(p)->sourceFromType41),kind(GetNativeProjectileData(p)->kind),target(z!=nullptr)
+ {effectX=p->mPosX+20;effectY=p->mPosY+p->mPosZ+20;effectOrder=Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,z?z->mRow:p->mRow,0);}
  bool SameBoard()const{return app&&board&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;}
  Projectile* P()const{if(!SameBoard())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&p->mNetId==id&&!p->mDead?p:nullptr;}
- Zombie* Z()const{if(!SameBoard()||!zuid)return nullptr;auto* z=board->mZombies.DataArrayTryToGet(zuid);return z&&z->mNetId==zid&&!z->mDead?z:nullptr;}
+ Zombie* Z(bool retiring=false)const{if(!SameBoard()||!zuid)return nullptr;auto* z=board->mZombies.DataArrayTryToGet(zuid);return z&&z->mNetId==zid&&(retiring||!z->mDead)?z:nullptr;}
  bool Source41Origin()const{return SameBoard();}
  bool LiveFullUid()const{auto* p=P();return p&&!app->NetIsClient()&&!p->mNetGhost&&!board->mPaused&&CanApplyNativeFusionGameplay(board);}
- bool BindingsReady()const{auto* p=P();return p&&NativeSourceDamage41WorldSupported(board)&&(!target||(Z()&&CanApplyNativeSourceProjectileDamage41(p,Z(),4,damage,report,false)));}
+ bool BindingsReady()const{
+  auto* p=P();auto* z=Z();
+  if(!p||!NativeSourceDamage41WorldSupported(board)||!EnsureNativeGeneratedKernel41Effects(board,kind))return false;
+  if(!target)return true;
+  if(!z)return false;
+  const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
+  const auto known=[&](FusionControlOperation41 op){return FusionZombieControlPolicy41(d->kind,op)!=FusionControlVirtual41::Held;};
+  if(kind==55&&!known(FusionControlOperation41::Buttered))return false;
+  if(kind==201||kind==202){if(!known(FusionControlOperation41::SetCold)||!known(FusionControlOperation41::SetFreeze)||FrozenDamage()<0)return false;}
+  if(kind==220&&!CanApplyNativeSource41Jala(z))return false;
+  return CanApplyNativeSourceProjectileDamage41(p,z,(kind==201||kind==202)?5:4,(kind==201||kind==202)?FrozenDamage():damage,report,false);
+ }
+ int FrozenDamage()const{auto* z=Z();const int64_t raw=int64_t(damage)*(z&&z->mIceTrapCounter>0?4:1);return raw>=0&&raw<=(std::numeric_limits<int>::max)()?int(raw):-1;}
+ void SourceFixedSound(int sound){if(LiveFullUid())LawnNet::NetPlaySourceSound284(app,uint16_t(sound),.5f,1.f);}
+ void SourceEffect(int source){if(SameBoard()&&!app->NetIsClient())(void)SpawnNativeSourceEffect269(board,uint16_t(source),effectX,effectY,effectOrder,true);}
+ void Butter(int ticks,bool visible){if(LiveFullUid())if(auto* z=Z())(void)ApplyNativeFusionButter(z,ticks,visible);}
+ void FreezeLevel(int level){if(LiveFullUid())if(auto* z=Z())(void)AddNativeColdLevel(z,level,0);}
+ void SetFreeze(int ticks,int level){if(LiveFullUid())if(auto* z=Z())(void)ApplyNativeColdFreeze(z,ticks,level);}
+ void Jalaed(){if(LiveFullUid())if(auto* z=Z())ApplyNativeAction266Jalaed(z,true);}
  int CapturedDamage()const{return damage;}int CapturedReportType()const{return report;}
  void SourceSoundRange(int first,int last){if(LiveFullUid())LawnNet::NetPlaySourceSound284(app,uint16_t(first+Sexy::Rand(last-first)),.5f,1.f);}
- void Damage(int raw,int type,int from,bool fix){if(LiveFullUid())if(auto* z=Z())(void)ApplyNativeSourceProjectileDamage41(P(),z,type,raw,from,fix);}
+ void Damage(int raw,int type,int from,bool fix){if(!LiveFullUid())return;auto*z=Z();if(!z)return;
+  const bool smoke=LawnNet::NetSmokeOrdinary7Enabled(app);uint32_t token=0;float before=0;const bool prefrozen=z->mIceTrapCounter>0;
+  if(smoke)if(const auto*s=GetNativeSourceZombieData(z)){token=s->instanceToken;before=s->health+float(z->mHelmHealth)+float(z->mShieldHealth);}
+  const bool applied=ApplyNativeSourceProjectileDamage41(P(),z,type,raw,from,fix);z=Z(true);
+  if(applied&&smoke&&token&&P()&&z)if(const auto*s=GetNativeSourceZombieData(z);s&&s->instanceToken==token){
+   LawnNet::NetSmokeObserveOrdinary7Damage(P(),zid,token,raw,type==4?1U:2U,before,s->health+float(z->mHelmHealth)+float(z->mShieldHealth));
+   if((kind==201||kind==202)&&prefrozen&&int64_t(raw)==int64_t(damage)*4)LawnNet::NetTrace("SMOKE_KERNEL_G3_FROZEN kind=%u projectile=%u target=%u token=%u base=%d raw=%d prefrozen=1 multiplier=4 actualCall=1",kind,id,zid,token,damage,raw);
+  }
+ }
  void RetireFullUid(){if(auto* p=P())p->Die();}
 };
 }
@@ -45,7 +80,7 @@ bool ApplyNativeGeneratedKernel41Impact(Projectile* p,Zombie* z)
  // Refusal is consumed, never retried through the old2.3 Kernel callback.
  if(!n.BindingsReady())return true;
  GetNativeProjectileData(p)->hitLatched=true;
- if(z)(void)LawnFusionGenerated41::Projectile54Hit(n);else(void)LawnFusionGenerated41::Projectile54Land(n);
+ if(z)(void)LawnFusionGenerated41::DispatchGeneratedKernel41Hit(data->kind,n);else(void)LawnFusionGenerated41::DispatchGeneratedKernel41Land(data->kind,n);
  return true;
 }
 bool NativeGeneratedKernel41Contact(Projectile* p)

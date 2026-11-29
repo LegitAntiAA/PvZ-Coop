@@ -131,6 +131,7 @@ const FusionRecipe kRecipes[] =
     {10, 16, 1173}, // IceShroom + Jalapeno -> ObsidianJalapeno
     {10, 17, 1180}, // IceShroom + Caltrop -> IceCaltrop
     {10, 18, 1182}, // IceShroom + TorchWood -> IceTorch
+    {10, 28, 1376}, // Reviewed source4.1 normal-card acquisition
     {10, 32, 1116}, // IceShroom + Melonpult -> WinterMelon
     {10, 1030, 1105}, // IceShroom + DoubleShooer -> DoubleSnow
     {10, 1032, 1106}, // IceShroom + GatlingPea -> SnowGatling
@@ -259,6 +260,7 @@ const FusionRecipe kRecipes[] =
     {27, 31, 1136}, // Pot + Marigold -> SilverPot
     {27, 32, 1125}, // Pot + Melonpult -> MelonPot
     {28, 3, 1263}, // Reviewed Fusion4.1 defender acquisition
+    {28, 10, 1376}, // Reviewed source4.1 normal-card acquisition
     {28, 25, 1209}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {28, 26, 1113}, // Cornpult + Cabbagepult -> CornCabbage
     {28, 29, 1117}, // Cornpult + Garlic -> GarlicCorn

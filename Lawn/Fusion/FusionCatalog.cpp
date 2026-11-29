@@ -108,8 +108,8 @@ const FusionEntityName* FusionFindBullet(int id)
 const FusionEntityName* FusionBulletAt(size_t index)
 {
     constexpr size_t legacyCount=sizeof(kFusionBullets)/sizeof(kFusionBullets[0]);
-    static_assert(kFusionSource41FirstBullets[0].id>102,"New bullet IDs must follow the legacy catalog");
-    if(index<legacyCount)return &kFusionBullets[index];
+    static_assert(kFusionSource41AppendedBulletIds[0]>102,"New bullet IDs must follow the legacy catalog");
+    if(index<legacyCount)return FusionFindBullet(kFusionBullets[index].id);
     return index<FusionBulletCount()?FusionFindBullet(kFusionSource41AppendedBulletIds[index-legacyCount]):nullptr;
 }
 size_t FusionBulletCount() { return sizeof(kFusionBullets)/sizeof(kFusionBullets[0])+sizeof(kFusionSource41AppendedBulletIds)/sizeof(kFusionSource41AppendedBulletIds[0]); }

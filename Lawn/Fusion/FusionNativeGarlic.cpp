@@ -193,13 +193,13 @@ NativeGarlicBiteResult BeginNativeGarlicBite(Zombie* zombie, Plant* victim, Garl
         zombie->mNetId,victim->mNetId,data->kind,damage,state.certainRow?1:0,state.waitTicks,zombie->mBoard->mMainCounter);
     return NativeGarlicBiteResult::Started;
 }
-NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie* zombie,Plant* victim,int& damage,bool reduced)
+NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie* zombie,Plant* victim,int& damage,bool reduced,bool poisonAlreadyApplied)
 {
     if(!IsNativeSource41GarlicPlant(victim))return NativeGarlicBiteResult::NotGarlic;
     const auto* plantData=GetNativePlantData(victim);
     // EatEffect708350: Poison10 precedes virtual66, even when that virtual
     // is a source empty override. Never substitute AddPoisonLevel.
-    if(plantData->kind==1278||plantData->kind==1323)
+    if(!poisonAlreadyApplied&&(plantData->kind==1278||plantData->kind==1323))
     {
         if(!zombie||!zombie->mApp||zombie->mApp->mBoard!=victim->mBoard||zombie->mBoard!=victim->mBoard||
            zombie->mNetGhost||zombie->mApp->NetIsClient()||zombie->mDead||victim->mDead||victim->mNetGhost||

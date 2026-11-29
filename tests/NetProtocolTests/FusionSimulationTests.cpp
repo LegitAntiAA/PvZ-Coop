@@ -63,7 +63,7 @@ FusionSimulationTestResult RunFusionSimulationTests()
         LawnCoinMotion::CollectionScale(15.0f, 0.5f) == 0.375f &&
         LawnCoinMotion::CollectionScale(100.0f, 2.0f) == 2.0f,
         "native distance envelope preserves normal small and large sun base scales");
-    Check(GetFusionRecipeCount() == 458, "reviewed recipe table includes source4.1 additions");
+    Check(GetFusionRecipeCount() == 460, "reviewed recipe table includes source4.1 additions");
     const FusionRecipe* recipe = FindFusionRecipe(0, 1);
     Check(recipe && recipe->result == 1000, "native Peashooter plusSunFlower gives1000");
     Check(FindFusionRecipe(6, 0) && FindFusionRecipe(6, 0)->result == 1018 && !FindFusionRecipe(0, 6),

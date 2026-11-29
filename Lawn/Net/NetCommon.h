@@ -29,7 +29,7 @@ namespace LawnNet
 // (the host broadcasts the same sounds via events).
 extern bool gNetSuppressSounds;
 
-static const uint32_t NET_PROTOCOL_VERSION = 76; // Source4.1 NPC armor/appearance domains; FNS34 layout unchanged.
+static const uint32_t NET_PROTOCOL_VERSION = 77; // Source4.1 expanded plant/projectile domains; FNS34 layout unchanged.
 static const uint16_t NET_DEFAULT_PORT = 27713;			// PvZ co-op port
 static const int NET_MAX_PLAYERS = 4;					// 1 host + 3 clients
 static const int NET_MAX_NICK_CHARS = 16;

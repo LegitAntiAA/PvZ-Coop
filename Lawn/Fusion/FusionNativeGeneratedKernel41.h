@@ -3,6 +3,7 @@
 class Projectile;class Zombie;class Board;
 namespace LawnFusion {
 struct FusionLobberLaunch;
+bool EnsureNativeGeneratedKernel41Effects(Board*,uint16_t kind);
 bool IsNativeGeneratedKernel41(const Projectile*);
 // Called after the existing Lobber position/gravity integration, not a mover.
 bool NativeGeneratedKernel41Contact(Projectile*);

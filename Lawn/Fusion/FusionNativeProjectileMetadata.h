@@ -42,7 +42,7 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& d
 {
     if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))
     {const auto* p=FindFusionLobberProjectileProfile(data.kind);return p?p->nativeType:PROJECTILE_PEA;}
-    if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))return PROJECTILE_KERNEL;
+    if(data.sourceRevision41)if(const auto* p=FindGeneratedKernel41(data.kind))return p->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL;
     if(const auto* p=FindFusionSource41LobberProjectileProfile(data.kind))return p->nativeType;
     if(data.kind==91)return PROJECTILE_SPIKE;
     if(data.kind==30)return PROJECTILE_PEA;
@@ -128,7 +128,7 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
             !data.umbrellaed&&!data.goldAttracted;
     }
     if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))
-        return data.sourceMovingWay41==8&&data.damage>=0&&type==PROJECTILE_KERNEL&&motion==MOTION_LOBBED&&
+        return data.sourceMovingWay41==8&&data.damage>=0&&type==(FindGeneratedKernel41(data.kind)->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL)&&motion==MOTION_LOBBED&&
             !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&
             !data.effectVariant&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(const auto* source=FindFusionSource41LobberProjectileProfile(data.kind))

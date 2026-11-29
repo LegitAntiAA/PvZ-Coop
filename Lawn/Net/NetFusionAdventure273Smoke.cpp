@@ -19,6 +19,7 @@
 #include "../Fusion/FusionNativeZombieVisual.h"
 #include "../Fusion/FusionNativeEffects269.h"
 #include "../Fusion/FusionRecipe.h"
+#include "../Fusion/FusionNativeEatEffect41.h"
 #include "../../SexyAppFramework/ScrollbarWidget.h"
 #include "../../SexyAppFramework/DDInterface.h"
 #include <algorithm>
@@ -432,6 +433,36 @@ bool Farm(LawnApp*);
 bool ObserveVictory(LawnApp*);
 bool VictoryTick(LawnApp*);
 bool NextChooser(LawnApp*);
+namespace Eat41 {
+struct State{int stage=0,hp=0,initialHP=0,loss=0,bites=0,pauseTick=0;uint32_t started=0,pauseAt=0,sample=0;bool born=false,pauseSent=false,resumeSent=false,cleaned=false;Ref plant,zombie;std::string frozen;} e;
+bool Enabled(){const auto*f=std::getenv("PVZ_COOP_SMOKE_FUSION_EAT41");return f&&!std::strcmp(f,"1");}
+Zombie* Biter(Board*b){Zombie*z=nullptr;while(b->IterateZombies(z))if(z->mNetId==e.zombie.id)if(const auto*d=GetNativeSourceZombieData(z);d&&d->instanceToken==e.zombie.token&&!z->mDead)return z;return nullptr;}
+std::string Frozen(LawnApp*a){auto*p=PlantByRef(a->mBoard,e.plant);auto*z=Biter(a->mBoard);if(!p||!z)return {};return std::to_string(p->mNetId)+":"+std::to_string(e.plant.token)+":"+std::to_string(p->mPlantHealth)+":"+std::to_string(z->mNetId)+":"+std::to_string(e.zombie.token)+":"+std::to_string(z->mBodyHealth)+":"+std::to_string(z->mMindControlled?1:0);}
+bool Observe(LawnApp*a){auto*b=a->mBoard;auto*p=PlantByRef(b,e.plant);auto*z=Biter(b);const auto*pd=GetNativePlantData(p);const auto*zd=GetNativeSourceZombieData(z);if(!Require(a,p&&z&&pd&&zd&&pd->kind==1024&&zd->kind==0&&!p->mDead&&p->mPlantHealth>0&&!z->IsDeadOrDying()&&!z->mMindControlled,"Eat41 NoEffect owned generation died/replaced/mindcontrolled"))return false;
+ if(!Require(a,zd->health==float(FusionFindZombieStats(0)->maxHealth)&&z->mBodyHealth==FusionFindZombieStats(0)->maxHealth,"Eat41 NoEffect biter HP changed"))return false;
+ Plant*other=nullptr;while(b->IteratePlants(other))if(const auto*d=GetNativePlantData(other);d&&d->kind==9&&!other->mDead&&other->mPlantCol==2&&other->mRow==2)if(!Require(a,false,"Eat41 unexpected replacement plant9 born"))return false;
+ if(p->mPlantHealth<e.hp){++e.bites;e.loss+=e.hp-p->mPlantHealth;NetTrace("SMOKE_EAT41_DEBIT role=%s plant=%u token=%u biter=%u biterToken=%u before=%d after=%d sameGeneration=1 MC=0 alive=1",Role(a),p->mNetId,pd->instanceToken,z->mNetId,zd->instanceToken,e.hp,p->mPlantHealth);}e.hp=p->mPlantHealth;return true;}
+bool Update(LawnApp*a){if(a->mCoopSmokeResultWritten)return true;if(!e.started)e.started=GetTickCount();if(GetTickCount()-e.started>150000){a->CoopSmokeFail("Eat41 actual campaign bite/pause deadline");return true;}if(!a->mNetManager||!a->mNetManager->IsActive())return true;a->mCoopSmokePeerReady=true;
+ if(e.stage==0){if(a->mNetManager->GetPlayerCount()!=2)return true;if(a->NetIsClient()){Send(a,"S273_EAT41_BEGIN");e.stage=1;}else if(Has(a,1,"S273_EAT41_BEGIN")){if(!Require(a,a->StartFusionSourceAdventure(1,false),"Eat41 actual StartFusionSourceAdventure failed"))return true;e.stage=1;}return true;}
+ auto*b=a->mBoard;const auto*c=GetNativeContext(b);if(!b||!c){if(a->NetIsClient())Send(a,"S273_EAT41_BEGIN");return true;}if(!s.epoch)s.epoch=c->epoch;
+ if(!Require(a,!c->validation&&c->adventure.enabled&&!c->adventureTeardown&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->sourceCampaign41Key.level==1&&FindFusionCampaign41(c->sourceCampaign41Key)&&c->sourceDamageProfile41==LawnFusionGenerated41::SourceDamage41WorldProfile::OrdinaryAdventureDefault&&c->epoch==s.epoch&&!a->mFusionRuntime,"Eat41 real authored mode0 descriptor/profile missing"))return true;
+ const auto&bank=c->selection.State();
+ if(e.stage==1){if(Choose(a))e.stage=2;}
+ else if(e.stage==2){if(bank.phase!=FusionBankPhase::Choosing){e.stage=3;return true;}auto*chooser=a->mSeedChooserScreen;auto*button=chooser?chooser->mStartButton:nullptr;if(!button||button->mDisabled||button->mBtnNoDraw||chooser->mSeedsInFlight)return true;const float x=button->mX+button->mWidth*.5f,y=button->mY+button->mHeight*.5f;if(!button->IsMouseOver()){SDL_Event m{};m.type=SDL_EVENT_MOUSE_MOTION;m.motion.windowID=SDL_GetWindowID(a->mSDLWindow);m.motion.x=x;m.motion.y=y;Require(a,SDL_PushEvent(&m),"Eat41 Ready hover failed");}else if(Click(a,x,y))e.stage=3;}
+ else if(e.stage==3){if(bank.phase!=FusionBankPhase::Playing||a->mSeedChooserScreen||a->mGameScene!=SCENE_PLAYING)return true;
+ if(a->NetIsHost()&&!e.born){NativePlantData d;d.kind=1024;d.owner=LawnNet::NET_SHARED_OWNER;auto*p=b->AddPlant(2,2,GetNativeSeedForPlant(1024),SEED_NONE,&d);if(!Require(a,p&&GetNativePlantData(p)&&p->mPlantHealth==FusionFindPlant(1024)->maxHealth,"Eat41 free1024 factory failed"))return true;NativeSourceZombieSpawnRequest q;q.kind=0;q.row=2;q.fromWave=0;q.positioned=true;q.shadowX=float(b->GetCellCenterX(2,2)+55);auto*z=SpawnNativeSourceZombie(b,q);if(!Require(a,z&&GetNativeSourceZombieData(z),"Eat41 real source0 factory failed"))return true;e.born=true;}
+ if(!e.plant.id){auto*p=At(b,2,2,1024);Zombie*z=nullptr;while(b->IterateZombies(z))if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==0&&z->mRow==2&&!z->mDead)break;if(!p||!z)return true;const auto*pd=GetNativePlantData(p);const auto*zd=GetNativeSourceZombieData(z);e.plant={p->mNetId,pd->instanceToken};e.zombie={z->mNetId,zd->instanceToken};e.initialHP=e.hp=p->mPlantHealth;
+ if(!Require(a,e.hp==p->mPlantMaxHealth&&e.hp==FusionFindPlant(1024)->maxHealth&&z->mBodyHealth==FusionFindZombieStats(0)->maxHealth&&(!a->NetIsHost()||NativeSourceEatEffect41OwnsReaction(z,p)),"Eat41 initial source stats/bound reaction missing"))return true;
+ NetTrace("SMOKE_EAT41_SETUP role=%s mode=0 level=1 validation=0 plant=%u token=%u biter=%u biterToken=%u hp=%d freeFactory=1 progressionUnearned=1 statWrites=0 clockWrites=0 RNGWrites=0",Role(a),p->mNetId,pd->instanceToken,z->mNetId,zd->instanceToken,e.hp);}if(!Observe(a))return true;if(Capture(a,"eat41_setup")&&Barrier(a,"EAT41_SETUP"))e.stage=4;}
+ else if(e.stage==4){if(!Observe(a))return true;auto*z=Biter(b);if(e.loss<3*GetNativeSourceZombieBiteDamage(z,DAMAGE_PER_EAT)||e.bites<2)return true;if(!Capture(a,"eat41_bitten")||!Barrier(a,"EAT41_BITTEN"))return true;if(a->NetIsHost()&&!e.pauseSent)e.pauseSent=Escape(a);if(b->mPaused)e.stage=5;}
+ else if(e.stage==5){if(!b->mPaused)return true;if(!e.pauseAt){e.pauseAt=GetTickCount();e.sample=Samples(a);return true;}if(e.frozen.empty()){if(Samples(a)-e.sample<5)return true;e.frozen=Frozen(a);e.pauseTick=b->mMainCounter;e.sample=Samples(a);e.pauseAt=GetTickCount();return true;}if(Samples(a)-e.sample<5||GetTickCount()-e.pauseAt<500)return true;if(!Require(a,!e.frozen.empty()&&Frozen(a)==e.frozen&&b->mMainCounter==e.pauseTick,"Eat41 paused clocks/owned fields changed"))return true;if(!Capture(a,"eat41_pause")||!Barrier(a,"EAT41_PAUSE_"+e.frozen))return true;NetTrace("SMOKE_EAT41_PAUSE role=%s state=%s tick=%d frozen=1 canonicalShared=1",Role(a),e.frozen.c_str(),e.pauseTick);e.stage=6;}
+ else if(e.stage==6){if(a->NetIsHost()&&!e.resumeSent){e.resumeSent=Escape(a);return true;}if(b->mPaused||a->GetDialogCount())return true;if(!Observe(a)||!Capture(a,"eat41_resumed")||!Barrier(a,"EAT41_RESUMED"))return true;e.sample=Samples(a);e.stage=7;}
+ else if(e.stage==7){if(!Observe(a))return true;NetTrace("SMOKE_EAT41_COMBAT role=%s plant=%u token=%u biter=%u biterToken=%u initialHP=%d hp=%d loss=%d deltas=%d NoEffect=1 MC=0 sameGeneration=1",Role(a),e.plant.id,e.plant.token,e.zombie.id,e.zombie.token,e.initialHP,e.hp,e.loss,e.bites);e.stage=8;}
+ else if(e.stage==8){if(a->NetIsHost()&&!e.cleaned){if(auto*p=PlantByRef(b,e.plant))p->Die(255);if(auto*z=Biter(b))z->DieNoLoot();e.cleaned=true;}if(PlantByRef(b,e.plant)||Biter(b))return true;e.sample=Samples(a);e.stage=9;}
+ else if(e.stage==9){if(Samples(a)-e.sample<8||!Capture(a,"eat41_complete")||!Barrier(a,"EAT41_COMPLETE"))return true;NetTrace("SMOKE_EAT41_COMPLETE role=%s mode=0 level=1 actualAdventureBoot=1 freeProbe=1024 naturalBite=1 pauseResume=1 statWrites=0 clockWrites=0 RNGWrites=0",Role(a));a->CoopSmokeWriteResult(true,nullptr);}
+ return true;}
+}
+
 }
 namespace LawnNet
 {
@@ -440,6 +471,7 @@ bool NetSmokeUpdateFusionAdventure273(LawnApp* a)
     const char* enabled=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273"),*native=std::getenv("PVZ_COOP_SMOKE_FUSION_NATIVE");
     if(!a||!enabled||std::strcmp(enabled,"1")||!native||std::strcmp(native,"1")||!a->CoopSmokeActive()||
         a->mCoopSmokeManifest.mScenario!=NETSMOKE_SCENARIO_FUSION_VALIDATION)return false;
+    if(Eat41::Enabled())return Eat41::Update(a);
     if(a->mCoopSmokeResultWritten)return true;
     if(!s.started)s.started=GetTickCount();
     const uint32_t totalDeadline=Victory()?600000:180000;

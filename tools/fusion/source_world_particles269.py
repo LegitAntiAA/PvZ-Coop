@@ -350,6 +350,7 @@ def source41_sealed_factory_pose(config_path, assets, prefab, source_id, referen
 
 
 def source41_factory_pose(config_path, assets, prefab, source_id):
+ if json.loads(pathlib.Path(config_path).read_text(encoding="utf-8")).get("profile")=="source41-pooled24-identity-factories":return source41_sealed_factory_pose(config_path,assets,prefab,source_id,"particle-pooled24-4.1.json","d80348eeea470e3258f38b583841113003e612ad2e3065acaa45acf7a143ed23")
  if json.loads(pathlib.Path(config_path).read_text(encoding="utf-8")).get("profile")=="source41-fume91-94-direct-array-y90":return source41_sealed_factory_pose(config_path,assets,prefab,source_id,"particle-fume91-94-4.1.json","3abebda49d54ce9f146bb33b31156660557731e9e2abbd5eedea73bafac5cdbd",terminal_y90=True)
  if json.loads(pathlib.Path(config_path).read_text(encoding="utf-8")).get("profile")=="source41-puff17-identity-factories":return source41_sealed_factory_pose(config_path,assets,prefab,source_id,"particle-puff17-4.1.json","dfb27d6ee1ef24715742c0beecc3210379c632f2ed4fc098a09d6addf6a39a77")
  if json.loads(pathlib.Path(config_path).read_text(encoding='utf-8')).get('profile')=='source41-lobber11-identity-factories':return source41_lobber11_factory_pose(config_path,assets,prefab,source_id)

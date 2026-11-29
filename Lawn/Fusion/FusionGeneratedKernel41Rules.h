@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <span>
 namespace LawnFusion {
-struct GeneratedKernel41Profile {uint16_t kind;float scale,width,height,offsetX,offsetY,rootX,rootY;const char* prefab;};
+struct GeneratedKernel41Profile {uint16_t kind;float scale,width,height,offsetX,offsetY,rootX,rootY;const char* prefab;bool butterCarrier=false;};
 inline constexpr GeneratedKernel41Profile generatedKernel41Profiles[]={
     {54,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_kernal.prefab"},
     {76,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_silverKernal.prefab"},
@@ -12,6 +12,10 @@ inline constexpr GeneratedKernel41Profile generatedKernel41Profiles[]={
     {117,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_kernal_magnet.prefab"},
     {119,0.4f,1.0787985f,1.1213596f,-0.012087107f,-0.022978932f,2.193f,1.699f,"Resources/bullet/prefabs/Bullet_kernal_portal.prefab"},
     {121,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_kernal_iron.prefab"},
+    {55,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_butter.prefab",true},
+    {201,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_kernal_ice.prefab",false},
+    {202,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_butter_ice.prefab",true},
+    {220,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_kernal_jala.prefab",false},
 };
 inline const GeneratedKernel41Profile* FindGeneratedKernel41(uint16_t kind)
 {for(const auto& p:generatedKernel41Profiles)if(p.kind==kind)return &p;return nullptr;}

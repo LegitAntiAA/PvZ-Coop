@@ -23,7 +23,7 @@ struct Ops {
  void Sound(int first,int count){Add("Q"+std::to_string(first)+":"+std::to_string(count),true);}
  void Retire(){Add("R");owner=false;}void Bounce(){Add("B");}void Sun(){Add("S",true);}
  void Splash(int n){Add("A"+std::to_string(n));}void Cold(int n){Add("C"+std::to_string(n));}
- void PoisonAdd(){Add("P");}void PoisonSet(){Add("T");}void Warm(){Add("W");}
+ void PoisonAdd(){Add("P");}void PoisonSet(){Add("T");}void Jala(){Add("J");}
  void Butter(float n,bool sprite){Add("U"+std::to_string(int(n))+":"+(sprite?"1":"0"));}
  void ExtendForPoison(){Add("X");}
 };
@@ -38,7 +38,7 @@ FusionGeneratedLobber41TestResult RunFusionGeneratedLobber41Tests()
  Order(61,"Q98:2 D4:140 P R");Order(62,"Q100:1 E57 D4:140 U4:0 T R");
  Order(63,"X Q0:3 E57 D4:140 P B");Order(64,"E58 D1:140 P A2 Q104:2 R");
  Order(66,"E60 D4:100 A0 Q104:2 R");Order(67,"E61 D4:100 U4:1 A1 Q104:2 R");
- Order(86,"E74 D4:100 W A3 Q104:2 R");
+ Order(86,"E74 D4:100 J A3 Q104:2 R");
  Order(52,"E0 Q0:3 R",true);Order(53,"E84 S Q0:3 R",true);Order(61,"Q98:2 R",true);
  Order(62,"Q100:1 E57 R",true);Order(63,"Q0:3 E57 R",true);
  Order(59,"E55 A0 Q104:2 R",true);Order(60,"E56 A4 Q104:2 R",true);
@@ -87,7 +87,9 @@ FusionGeneratedLobber41TestResult RunFusionGeneratedLobber41Tests()
  C(!SourceTypedDamage315FirstConsumes(6)&&!SourceTypedDamage315SecondConsumes(6),"type6 ignores both armor remainders");
  for(int t:{1,3})C(SourceTypedDamage315FirstConsumes(t)&&!SourceTypedDamage315SecondConsumes(t),"NormalAll/IceAll consume first armor only after independent second");
  C(SourceTypedDamage315FirstConsumes(0)&&SourceTypedDamage315SecondConsumes(0),"legacy normal armor consumption preserved");
- for(int t:{-1,2,5,255})C(!SourceTypedDamage315Supported(t),"unknown damage primitives remain held");
+ C(SourceTypedDamage315Supported(5)&&SourceTypedDamage315ColdBeforeArmor(5),"source5 cold-before first/body only");
+ C(!SourceTypedDamage315SecondDamages(5)&&SourceTypedDamage315FirstConsumes(5),"source5 bypasses second armor and consumes first");
+ for(int t:{-1,2,255})C(!SourceTypedDamage315Supported(t),"unknown damage primitives remain held");
  Ops retired;retired.retireOnDamage=true;C(RunGeneratedLobber41Hit(52,retired)&&retired.log==std::vector<std::string>({"D4:100","E0","M"}),"immutable cosmetic tail may outlive retired owner");
  Ops reset;reset.resetOnDamage=true;C(RunGeneratedLobber41Hit(52,reset)&&reset.log==std::vector<std::string>({"D4:100"}),"new Board lifetime never receives old operation tail");
  std::printf("LOB11 pure %d Passed / %d Failed; native NotExecuted\n",checks-failures,failures);return {checks,failures};

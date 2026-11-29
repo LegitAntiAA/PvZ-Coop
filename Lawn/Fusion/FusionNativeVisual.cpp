@@ -295,6 +295,7 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 }
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; };
 const PlantPackage plantPackages[] = {
+PlantPackage{1376,"plant-source41-1376","portrait-source41-1376"},
 PlantPackage{0,"plant-source41-0","portrait-source41-0"},
 PlantPackage{6,"plant-source41-6","portrait-source41-6"},
 PlantPackage{7,"plant-source41-7","portrait-source41-7"},
@@ -482,7 +483,7 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{26,"plant-source41-26","portrait-source41-26"},
             PlantPackage{32,"plant-source41-32","portrait-source41-32"},
             PlantPackage{1116,"plant-source41-1116","portrait-source41-1116"},
-            PlantPackage{28, "cornpult", "portrait-cornpult"},
+            PlantPackage{28,"plant-source41-28","portrait-source41-28"},
             PlantPackage{1111,"plant-source41-1111","portrait-source41-1111"},
             PlantPackage{1113, "corncabbage", "portrait-corncabbage"},
             PlantPackage{1121,"plant-source41-1121","portrait-source41-1121"},
@@ -604,6 +605,9 @@ PlantPackage{1334,"plant-source41-1334","portrait-source41-1334"},
 };
 struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; };
 const ProjectilePackage projectilePackages[] = {
+ProjectilePackage{220,"projectile-source41-220","idle",0.0f},
+ProjectilePackage{202,"projectile-source41-202","idle",0.0f},
+ProjectilePackage{201,"projectile-source41-201","idle",0.0f},
 ProjectilePackage{0,"projectile-source41-0","idle",0.0f},
 ProjectilePackage{9,"projectile-source41-9","idle",0.0f},
 ProjectilePackage{105,"projectile-source41-105","FirePeaIdle",0.0f},
@@ -703,7 +707,7 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{18, "projectile-icicle-small", "idle", 0.0f},
             ProjectilePackage{53,"projectile-source41-53","idle",0.0f},
             ProjectilePackage{54, "projectile-source41-54", "idle", 0.0f},
-            ProjectilePackage{55, "projectile-butter", "idle", 0.0f},
+            ProjectilePackage{55,"projectile-source41-55","idle",0.0f},
             ProjectilePackage{56, "projectile-bigkernel", "idle", 0.0f},
             ProjectilePackage{57, "projectile-bigbutter", "idle", 0.0f},
             ProjectilePackage{66,"projectile-source41-66","idle",0.0f},

@@ -11,6 +11,10 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionLobberProfile source41Profiles[] = {
+    {28,54,PROJECTILE_KERNEL,20,0,0,false},
+    {28,55,PROJECTILE_BUTTER,40,0,0,true},
+    {1376,201,PROJECTILE_KERNEL,20,0,0,false},
+    {1376,202,PROJECTILE_BUTTER,40,0,0,true},
     {1209,117,PROJECTILE_KERNEL,60,0,0,false},
     {1209,118,PROJECTILE_BUTTER,80,0,0,true},
     {1211,121,PROJECTILE_KERNEL,80,0,0,false},
@@ -48,6 +52,10 @@ constexpr double source41ReuseEvent1121[]={static_cast<double>(0.33333334f)};
 constexpr double source41ReuseEvent1121_alt[]={static_cast<double>(0.33333334f)};
 constexpr double source41ReuseEvent1149[]={static_cast<double>(0.33333334f)};
 constexpr FusionShooterTimingProfile source41Timing[]={
+    {28,3,source41LobberCornEvent,1,1,true,54,"shoot","Shoot"},
+    {28,3,source41LobberCornEvent,1,1,true,55,"shoot2","Shoot"},
+    {1376,3,source41LobberCornEvent,1,1,true,201,"shoot","Shoot"},
+    {1376,3,source41LobberCornEvent,1,1,true,202,"shoot2","Shoot"},
     {1209,3,source41LobberCornEvent,1,1,true,117,"shoot","Shoot"},
     {1209,3,source41LobberCornEvent,1,1,true,118,"shoot2","Shoot"},
     {1211,3,source41LobberCornEvent,1,1,true,121,"shoot","Shoot"},
@@ -186,7 +194,7 @@ bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pi
 float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode)
 {return !shootingMode&&pot==1112&&(kind==26||kind==1111||kind==1118||kind==1281||kind==1489||kind==1490)?2.f:original;}
 int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)
-{return kind==1117||kind==1121||kind==1209||kind==1211?(pot==1114?2:4):0;}
+{return kind==28||kind==1376||kind==1117||kind==1121||kind==1209||kind==1211?(pot==1114?2:4):0;}
 bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot)
 {return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1149||kind==1314||kind==1315);}
 const FusionShooterTimingProfile* FindFusionExtendedLobberTimingProfile(uint16_t kind,const char* state)

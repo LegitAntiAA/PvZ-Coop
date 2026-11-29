@@ -1,5 +1,6 @@
 #include "../../Lawn/Fusion/FusionNativeProjectileMetadata.h"
 #include "../../Lawn/Fusion/FusionCherryShooterRules.h"
+#include "../../Lawn/Fusion/FusionEatEffect41Rules.h"
 #include <cstdio>
 #include <cmath>
 #include <limits>
@@ -9,6 +10,14 @@ namespace {int checks,failures;
 }
 int RunFusionGarlic177RuntimeTests(int& total){
  checks=failures=0;
+ SourceEatReaction41 biteReaction;
+ C(TryFindSourceEatReaction41(1024,false,biteReaction)&&biteReaction==SourceEatReaction41::NoEffect);
+ C(TryFindSourceEatReaction41(1048,false,biteReaction)&&biteReaction==SourceEatReaction41::Reflect50);
+ C(TryFindSourceEatReaction41(1235,false,biteReaction)&&biteReaction==SourceEatReaction41::Fire20);
+ C(TryFindSourceEatReaction41(1278,false,biteReaction)&&biteReaction==SourceEatReaction41::PoisonGarlic);
+ C(!TryFindSourceEatReaction41(1026,false,biteReaction));
+ C(!TryFindSourceEatReaction41(1045,false,biteReaction));
+ C(!TryFindSourceEatReaction41(65535,false,biteReaction));
  const bool active=FusionUsesSource41Plant(1385)||FusionUsesSource41Plant(1386)||FusionUsesSource41Plant(1387)||FusionUsesSource41Plant(1388)||FusionUsesSource41Plant(1328);
  C(FusionSource41SharedProjectile(177)==active);C(bool(FindFusionStraightProjectileProfile(177))==active);
  for(uint8_t phase=0;phase<5;++phase){

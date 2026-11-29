@@ -245,16 +245,16 @@ bool ConsumeNativeEquipment(Coin* c)
 {if(!CanMutate(c))return false;RetireNativeEquipment(c,false);return true;}
 bool IsNativeEquipmentCoin(const Coin* c){return GetNativeEquipmentData(c)!=nullptr;}
 
-Plant* TryReplaceNativeEquipmentReceiver(Plant* old,uint16_t kind,bool sourceBucket41)
+Plant* TryReplaceNativeEquipmentReceiver(Plant* old,uint16_t kind,FusionEquipmentType sourceItem41)
 {
     if(!old||!Host(old->mBoard)||old->mNetGhost||old->mDead||!old->mIsOnBoard||old->mPlantHealth<=0||
         !CanApplyNativeFusionGameplay(old->mBoard))return nullptr;
     auto* b=old->mBoard;const auto* prior=GetNativePlantData(old);
-    const bool sourceOperation=sourceBucket41&&prior&&FusionUsesSource41Plant(prior->kind);
+    const bool sourceOperation=FusionEquipmentTypeValid(int(sourceItem41))&&prior&&FusionUsesSource41Plant(prior->kind);
     FusionBucketReceiverEffect sourcePlan,referencePlan;
     const bool sourceReplacement=sourceOperation&&FusionUsesSource41Plant(kind)&&
-        !TryGetFusionBucketReceiverEffect(prior->kind,0,old->mPlantHealth,old->mPlantMaxHealth,referencePlan)&&
-        TryGetFusionBucketReceiverEffect(prior->kind,0,old->mPlantHealth,old->mPlantMaxHealth,sourcePlan,true)&&sourcePlan.replacementKind==kind;
+        !TryGetFusionBucketReceiverEffect(prior->kind,int(sourceItem41),old->mPlantHealth,old->mPlantMaxHealth,referencePlan)&&
+        TryGetFusionBucketReceiverEffect(prior->kind,int(sourceItem41),old->mPlantHealth,old->mPlantMaxHealth,sourcePlan,true)&&sourcePlan.replacementKind==kind;
     const bool allowed=sourceReplacement||(prior&&((prior->kind==0&&kind==1020)||(prior->kind==3&&(kind==1029||kind==1129))||(prior->kind==1027&&kind==1028)||
         (prior->kind==1092&&(kind==1097||kind==1098||kind==1099))));
     if(!allowed||b->mPlants.DataArrayTryToGet(prior->instanceToken)!=old||

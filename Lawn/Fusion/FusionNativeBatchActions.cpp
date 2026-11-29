@@ -3,6 +3,7 @@
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeEatEffect41.h"
 #include "FusionNativeGarlic.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeExtras268.h"
@@ -738,6 +739,9 @@ void NativeBatchZombieDying(Zombie* zombie)
 }
 bool HandleNativeBatchPlantEaten(Zombie* zombie,Plant* plant)
 {
+    // Source NPCs call this helper directly, before EatPlant/chew sound.
+    // An owned source reaction must execute once through EatPlant instead.
+    if(NativeSourceEatEffect41OwnsReaction(zombie,plant))return false;
     if(HandleNativeLastPlants269Eaten(zombie,plant))return true;
     if(HandleNativeSummonPlants269Eaten(zombie,plant))return true;
     const auto* data=GetNativePlantData(plant);

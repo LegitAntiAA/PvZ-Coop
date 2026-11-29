@@ -23,10 +23,10 @@ FusionCatalogTestResult RunFusionCatalogTests()
     using namespace LawnFusion;
     result = {};
     std::printf("[ RUN      ] Fusion.SourceCatalogAndDirectionalRecipes\n");
-    CHECK(FusionPlantCount() == 311);
+    CHECK(FusionPlantCount() == 312);
     CHECK(FusionZombieCount() == 98);
-    CHECK(FusionBulletCount() == 117);
-    CHECK(FusionPlantAlmanacCount() == 306);
+    CHECK(FusionBulletCount() == 119);
+    CHECK(FusionPlantAlmanacCount() == 307);
     CHECK(FusionZombieAlmanacCount() == 92);
     CHECK(FusionReferenceZombieAlmanacCount231() == 88);
     std::set<uint16_t> plantAlmanacIds;
@@ -167,7 +167,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     const int source41Ids[]={0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
     size_t source41Count=0;
     for(size_t i=0;i<FusionPlantCount();++i)source41Count+=FusionUsesSource41Plant(FusionPlantAt(i)->id)?1:0;
-    CHECK(source41Count==86);
+    CHECK(source41Count==88);
     for(int id:source41Ids)CHECK(FusionUsesSource41Plant(id));
     for(int id:{1065,1158,1159,1160,1172})CHECK(FusionUsesSource41Plant(id));
     for(int id:{-1,22,934,1030,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
@@ -184,11 +184,18 @@ FusionCatalogTestResult RunFusionCatalogTests()
     CHECK(FusionFindBullet(108)&&std::strcmp(FusionFindBullet(108)->enumName,"Bullet_redIronPea")==0);
     CHECK(FusionFindBullet(109)&&std::strcmp(FusionFindBullet(109)->enumName,"Bullet_normalSun")==0);
     CHECK(!FusionFindBullet(104)&&!FusionFindBullet(106)&&!FusionFindBullet(110));
+    CHECK(FusionUsesSource41Plant(28)&&FusionUsesSource41Plant(1376));
+    CHECK(FusionPlantAt(311)->id==1376&&FusionPlantAlmanacAt(306)->id==1376);
+    CHECK(FusionBulletAt(105)->id==177&&FusionBulletAt(117)->id==201&&FusionBulletAt(118)->id==202);
+    CHECK(FusionFindBullet(55)&&FusionFindBullet(201)&&FusionFindBullet(202));
+    CHECK(FusionFindPlant(1376)->maxHealth==300&&FusionFindPlant(1376)->damage==20&&FusionFindPlant(1376)->sunCost==175);
+    CHECK(FindFusionRecipe(10,28)&&FindFusionRecipe(10,28)->result==1376);
+    CHECK(FindFusionRecipe(28,10)&&FindFusionRecipe(28,10)->result==1376);
     CHECK(FusionFindPlant(1192) && FusionFindPlant(1192)->id == 1192);
     for (int unknownStats : {257, 258, 800})
         CHECK(FusionFindPlant(unknownStats) && !FusionFindPlant(unknownStats)->hasStats);
 
-    CHECK(GetFusionRecipeCount() == 458);
+    CHECK(GetFusionRecipeCount() == 460);
     const auto* recipes = GetFusionRecipes();
     for (size_t i = 0; i < GetFusionRecipeCount(); ++i)
     {

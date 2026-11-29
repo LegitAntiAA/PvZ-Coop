@@ -1376,6 +1376,8 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
         return match("anim_walk","walk")||match("anim_walk2","walk2")||match("anim_eat","attack")||
             match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
     if(Npc41(data->kind)&&data->kind==1)return match("anim_walk2","walk")||match("anim_walk","walk")||match("anim_eat","attack")||match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
+    if(Npc41(data->kind))return match("anim_walk","walk")||match("anim_walk2","walk2")||
+        match("anim_eat","attack")||match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
     return match("anim_walk2","walk")||match("anim_eat","attack")||
         match("anim_death","die")||match("anim_idle","idle");
 }

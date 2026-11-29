@@ -101,6 +101,14 @@
       "sourceFieldsSha256": "01a0b07bb03404f003bc7cf03154d03c6aa1395bfdcc04f591512f00e362d0c3"
     },
     {
+      "id": 28,
+      "name": "Kernel-pult",
+      "info": "Kernel-pult throws corn kernels to attack zombies and can also throw butter to immobilize them.\n\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>Has a 1/4 chance to throw butter, dealing 40 damage and immobilizing zombies for 4 seconds.<color=#8B0000></color>",
+      "introduce": "<align=left><color=black>Plants are curious where Kernel-pult's butter comes from. Kernel-pult doesn't know either, but that doesn't stop him from making popcorn with it in his spare time to earn a little extra cash.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "d10bc3d4c638a56fbd6b5dbb6b4f89160511a83408f538f30d9fa8791b4738a1"
+    },
+    {
       "id": 32,
       "name": "Melon-pult",
       "info": "Melon-pult launches melons at zombies to deal high damage.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>Melons deal splash damage in a 1-tile radius with falloff, calculated as projectile damage ×8 /(number of zombies hit), capped at 1/3 of the projectile's base damage.</color>",
@@ -635,6 +643,14 @@
       "introduce": "<align=left><color=black>Once a star performer at the World Marine Life Festival and the pride of the Sea-shroom colony, Sea-shell can no longer float on water. Everything changed after that dreadful Halloween party. He wore a pumpkin head for the perfect performance, only to find he could never take it off again.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Sea-shroom > Pumpkin</color>\n",
       "sourceFieldsSha256": "5f0b2f2e89fdb065d62cb4364fe51a89de7ead76a7c844e6156a5c19fb71fff3"
+    },
+    {
+      "id": 1376,
+      "name": "Cobsicle",
+      "info": "Cobsicle lobs frozen kernels which chill zombies, it also has a chance to throw a frozen butter instead, freezing the zombie.\n\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Has a 25% chance to throw a frozen butter stick that freezes zombies for 4 seconds.</color>",
+      "introduce": "<align=left><color=black>To freeze the perfect butter, Cobsicle made a special trip to Siberia. Now, its butter is as smooth as marble; heavy, hard, beautiful, and makes a satisfying thud when smashed on a zombie's head.'</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "5590eab4a2a105e569fe4532a1049ef3a371ac5aab86845c3257a9597ccc69cc"
     },
     {
       "id": 1385,

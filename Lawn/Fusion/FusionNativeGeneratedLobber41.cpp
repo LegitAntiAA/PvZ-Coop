@@ -13,6 +13,7 @@
 #include "FusionNativePoison.h"
 #include "FusionNativeFireActionBatch.h"
 #include "FusionNativeFire.h"
+#include "FusionNativeAction266.h"
 #include "FusionRollingProjectileRules.h"
 #include "FusionMiasmaCollision41.h"
 #include "../Board.h"
@@ -97,6 +98,7 @@ struct LobberOps41 {
    if(kind>=61&&kind<=64){raw=PoisonDamage(20);if(raw<0)return false;}
    if(kind==60){if(z->mIceTrapCounter>0&&base>(std::numeric_limits<int>::max)()/4)return false;raw=FrozenDamage();}
    if(!CheckTarget(z,profile->damageType,raw))return false;
+   if(kind==86&&!CanApplyNativeSource41Jala(z))return false;
    if(kind==52||kind==53){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
     const auto* source=GetNativeSourceZombieData(z);if(!source||!QueryNativeSource41ArmorFacts(z,facts))return false;
     facts.secondType=0;if(!TryPlanGarlic177ImpactSound41(source->kind,facts,sound))return false;}
@@ -112,6 +114,7 @@ struct LobberOps41 {
     if(kind==64){raw=GeneratedLobber41PoisonDamage(base,GetNativePoisonLevel(z),5);if(raw<0)return false;}
     if(kind==60){if(base>(std::numeric_limits<int>::max)()/4)return false;raw=base*4;}
     if(!CheckTarget(z,kind==60?3:1,raw))return false;
+    if(profile->splashMode==3&&!CanApplyNativeSource41Jala(z))return false;
    }
   }
   ready=true;return true;
@@ -155,7 +158,7 @@ struct LobberOps41 {
  void PoisonAdd(){if(Playing())if(auto* z=Z(true))(void)AddNativePoisonLevel41(z);}
  void PoisonSet(){if(Playing())if(auto* z=Z(true))(void)SetNativePoison41(z,10.f);}
  void Butter(float seconds,bool sprite){if(Playing())if(auto* z=Z(true))ApplyNativeFusionButter(z,int(seconds*100),sprite);}
- void Warm(){if(Playing())if(auto* z=Z(true))NativeWarmAfterDamage(z);}
+ void Jala(){if(Playing())if(auto* z=Z(true))ApplyNativeAction266Jalaed(z,true);}
  void Bounce(){if(auto* p=P())TryGeneratedLobber41NativeBounce(prior,p->mVelX,p->mVelZ);}
  void ExtendForPoison()
  {if(P()&&GetNativePoisonLevel(Z(true))>0){auto& limit=GetNativeContext(board)->lobberPierceLimits[uid];if(limit<(std::numeric_limits<int>::max)())++limit;}}
@@ -175,7 +178,7 @@ struct LobberOps41 {
    z=Z(ref,true);if(!z)continue;
    if(mode==1)ApplyNativeFusionButter(z,int(butter*100),true);
    else if(mode==2)(void)AddNativePoisonLevel41(z);
-   else if(mode==3)NativeWarmAfterDamage(z);
+   else if(mode==3&&Playing())ApplyNativeAction266Jalaed(z,true);
   }
  }
  void Retire(){if(auto* p=P())p->Die();}

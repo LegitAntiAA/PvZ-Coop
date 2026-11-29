@@ -55,6 +55,7 @@
 #include "Fusion/FusionNativeFireActionBatch.h"
 #include "Fusion/FusionNativeShooterBatch.h"
 #include "Fusion/FusionNativeGarlic.h"
+#include "Fusion/FusionNativeEatEffect41.h"
 #include "Fusion/FusionNativeCold.h"
 #include "Fusion/FusionNativeButter.h"
 #include "Fusion/FusionNativePoison.h"
@@ -6079,8 +6080,9 @@ void Zombie::AnimateChewSound()
     Plant* aPlant = FindPlantTarget(ZombieAttackType::ATTACKTYPE_CHEW);
     if (aPlant)
     {
-        if (LawnFusion::HandleNativeBatchPlantEaten(this,aPlant)) return;
-        if (aPlant->mSeedType == SeedType::SEED_HYPNOSHROOM && !aPlant->mIsAsleep)
+        const bool sourceEat41=LawnFusion::NativeSourceEatEffect41OwnsReaction(this,aPlant);
+        if (!sourceEat41 && LawnFusion::HandleNativeBatchPlantEaten(this,aPlant)) return;
+        if (!sourceEat41 && aPlant->mSeedType == SeedType::SEED_HYPNOSHROOM && !aPlant->mIsAsleep)
         {
             mApp->PlayFoley(FoleyType::FOLEY_FLOOP);
             aPlant->Die();
@@ -6093,7 +6095,7 @@ void Zombie::AnimateChewSound()
             mAnimTicksPerFrame = 18;
             UpdateAnimSpeed();
         }
-        else if (aPlant->mSeedType == SeedType::SEED_GARLIC && !LawnFusion::IsNativeGarlicPlant(aPlant))
+        else if (!sourceEat41 && aPlant->mSeedType == SeedType::SEED_GARLIC && !LawnFusion::IsNativeGarlicPlant(aPlant))
         {
             if (!mYuckyFace)
             {
@@ -8994,20 +8996,24 @@ void Zombie::EatPlant(Plant* thePlant)
     int aBiteDamage = LawnFusion::GetNativeSourceZombieBiteDamage(this,DAMAGE_PER_EAT);
     if(source220Prepared==LawnFusion::NativeExtended347BitePreparation::Ready)
     {LawnFusion::ApplyNativeExtended347CapturedBite(source220Bite,aBiteDamage);return;}
-    const auto source41Garlic=LawnFusion::BeginNativeSource41GarlicBite(this,thePlant,aBiteDamage);
+    const auto sourceEat41=LawnFusion::ApplyNativeSourceEatEffect41(this,thePlant,aBiteDamage);
+    if(sourceEat41==LawnFusion::NativeSourceEatResult41::SkipBite||sourceEat41==LawnFusion::NativeSourceEatResult41::ActorsRetired)return;
+    const bool sourceEat41Handled=sourceEat41!=LawnFusion::NativeSourceEatResult41::Unbound;
+    const auto source41Garlic=sourceEat41Handled?LawnFusion::NativeGarlicBiteResult::NotGarlic:
+        LawnFusion::BeginNativeSource41GarlicBite(this,thePlant,aBiteDamage);
     const bool source41GarlicHandled=source41Garlic!=LawnFusion::NativeGarlicBiteResult::NotGarlic;
     if(source41GarlicHandled)
     {
         if(source41Garlic!=LawnFusion::NativeGarlicBiteResult::Started)return;
         UpdateAnimSpeed();
     }
-    else if (LawnFusion::IsNativeGarlicPlant(thePlant))
+    else if (!sourceEat41Handled && LawnFusion::IsNativeGarlicPlant(thePlant))
     {
         auto* garlic = LawnFusion::GetOrCreateNativeZombieGarlicData(this);
         if (!garlic || LawnFusion::BeginNativeGarlicBite(this,thePlant,*garlic,aBiteDamage) != LawnFusion::NativeGarlicBiteResult::Started) return;
         UpdateAnimSpeed();
     }
-    if(!source41GarlicHandled)LawnFusion::NativeDefenderBeforeBite(this,thePlant,aBiteDamage);
+    if(!sourceEat41Handled&&!source41GarlicHandled)LawnFusion::NativeDefenderBeforeBite(this,thePlant,aBiteDamage);
     if (!LawnFusion::AdjustNativeSourcePlantDamage(thePlant,aBiteDamage,0))
         thePlant->mPlantHealth -= aBiteDamage;
     thePlant->mRecentlyEatenCountdown = 50;

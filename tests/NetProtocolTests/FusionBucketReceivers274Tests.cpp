@@ -57,7 +57,7 @@ int RunFusionBucketReceivers274Tests(int& checks)
     CHECK(!TryGetFusionBucketReceiverEffect(1027,0,8000,8000,effect));
     CHECK(effect.replacementKind==1028&&!effect.recoverHealth&&!effect.sunValue);
     // Source41 item upgrades are genuine Bucket operations, not seed recipes.
-    for(const auto pair:{std::pair<uint16_t,uint16_t>{1209,1211},{1314,1315},{1489,1490}})
+    for(const auto pair:{std::pair<uint16_t,uint16_t>{1209,1211},{1314,1315},{1489,1490},{1158,1159}})
     {
         FusionBucketReceiverEffect next{77,88,99};
         CHECK(!TryGetFusionBucketReceiverEffect(pair.first,0,150,300,next));
@@ -66,6 +66,19 @@ int RunFusionBucketReceivers274Tests(int& checks)
         CHECK(next.replacementKind==pair.second&&next.recoverHealth==0&&next.sunValue==0);
         CHECK(!TryGetFusionBucketReceiverEffect(pair.first,1,150,300,next,true));
     }
+    // Helmet225 is a distinct real item: the second Fume upgrade must not
+    // be revalidated as Bucket224 after its first UseItem check succeeds.
+    for(int type=-1;type<=256;++type)
+    {
+        FusionBucketReceiverEffect next{77,88,99};
+        const bool accepted=TryGetFusionBucketReceiverEffect(1159,type,150,300,next,true);
+        CHECK(accepted==(type==int(FusionEquipmentType::Helmet)));
+        CHECK(accepted?(next.replacementKind==1160&&!next.recoverHealth&&!next.sunValue):
+            (next.replacementKind==77&&next.recoverHealth==88&&next.sunValue==99));
+    }
+    FusionBucketReceiverEffect helmet{77,88,99};
+    CHECK(!TryGetFusionBucketReceiverEffect(1159,int(FusionEquipmentType::Helmet),150,300,helmet));
+    CHECK(helmet.replacementKind==77&&helmet.recoverHealth==88&&helmet.sunValue==99);
     // The middle source-tagged plant must connect both established magnets.
     for(const uint16_t kind:{uint16_t(1209),uint16_t(1211),uint16_t(1314),uint16_t(1315),uint16_t(1489),uint16_t(1490)})
     {
