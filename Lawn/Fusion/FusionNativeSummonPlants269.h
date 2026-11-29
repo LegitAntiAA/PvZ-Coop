@@ -36,6 +36,9 @@ bool MoveNativeGoldMagnet269Projectile(Projectile*);
 void ApplyNativeSummonPlants269CherryArea(Board*,float x,float y,int row);
 // Board.CreateCherryExplode: friendly BombCherry, variant0 Charred/radius2;
 // variant2 Explode300/radius1.5. Source particle slots2/14 use native FX here.
-bool ApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant);
+// sourceFromType=-1 retains the legacy branch. Source callbacks pass their
+// actual parent kind and captured raw damage; preflight is query-only.
+bool CanApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType,int capturedDamage=-1);
+bool ApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType=-1,int capturedDamage=-1);
 }
 #endif

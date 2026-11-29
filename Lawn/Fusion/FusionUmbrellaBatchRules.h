@@ -3,6 +3,9 @@
 #include <cstdint>
 namespace LawnFusion
 {
+struct SourceAttributeClock41;
+bool SourceUmbrella41MainKind(uint16_t);
+bool SourceUmbrella41ClockValid(const SourceAttributeClock41&);
 bool IsFusionUmbrellaBatchKind(uint16_t);
 bool FusionUmbrellaBatchPlantStateValid(uint16_t,uint32_t shots,uint16_t rage,uint16_t energy,uint8_t mode);
 float FusionUmbrellaBatchMaximumDuration(uint16_t,float speed);

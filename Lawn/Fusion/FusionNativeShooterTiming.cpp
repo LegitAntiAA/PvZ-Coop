@@ -223,7 +223,7 @@ bool AdoptNativeSourceAttackPresentation41(Plant* p)
     if(!p||!p->mBoard)return false;auto* cache=ClientPresentation41(p->mBoard);if(!cache)return false;
     const auto uid=p->mBoard->mPlants.DataArrayGetID(p);const auto* d=GetNativePlantData(p);
     if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p||!d)return false;
-    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound)
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly)
     {cache->plants.erase(uid);return true;}
     if(!Attack41Current(p,false)||!p->mNetGhost||!d->sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(*d))return false;
     cache->plants[uid]={d->instanceToken,d->kind,p->mNetId,d->sourceAttack41,false};return true;
@@ -515,6 +515,7 @@ bool TryQueryNativeSourceScaredyDream41(const Board* board,bool& out)
     // Registered/custom/serialized/Star/IZ/Eve/plugin worlds are unbound.
     out=false;return true;
 }
+bool NativeSourcePlantShootEvent5Bindings41(Board* b){return b&&Source1425Event5BoardBindings41(b);}
 bool IsNativeSource1425Plant41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&d->kind==1425&&FusionUsesSource41Plant(1425);}
 bool QueryNativeSource1425Near41(Plant* p,bool& answer)

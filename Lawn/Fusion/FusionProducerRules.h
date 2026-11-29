@@ -34,7 +34,8 @@ bool FusionProducerGateOpen(const FusionProducerProfile& profile, bool playing, 
 // Positive strict-underflow deadlines and already-scheduled Invoke callbacks
 // advance independently. Assign new pending50 only after the old pending step.
 bool AdvanceFusionProducerCounter(int& ticks);
-bool AdvanceFusionProducerPending(int& ticks);
+int FusionProducerMaximumPendingTicks(uint16_t kind,bool source41=false);
+bool AdvanceFusionProducerPending(int& ticks,int maximumTicks=kFusionProducerDelayTicks);
 bool FusionProducerCanFitCallback(int occupied, int capacity, int coinCount);
 // Source CoinSun.Start, without the separate Travel reward modifier.
 bool TryGetFusionSourceSunValue(uint16_t sourceItem, int& value);

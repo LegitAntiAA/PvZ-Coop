@@ -1,4 +1,5 @@
 #include "FusionShooterBatchTests.h"
+#include "../../Lawn/Fusion/FusionSourceSniper41Rules.h"
 #include "../../Lawn/Fusion/FusionShooterBatchRules.h"
 #include "../../Lawn/Fusion/FusionSplitShooterRules.h"
 #include <cmath>
@@ -189,6 +190,19 @@ FusionShooterBatchTestResult RunFusionShooterBatchTests()
     CHECK(TryGetFusionDoomCactusAngle(10000.125f,angle)&&std::abs(angle-.5565558671951294f)<1e-7f);
     angle=-1;CHECK(!TryGetFusionDoomCactusAngle(-1,angle)&&angle==-1);
     CHECK(!TryGetFusionDoomCactusAngle((std::numeric_limits<float>::infinity)(),angle)&&angle==-1);
+
+    int32_t sourceShot=0;int sourceRaw=0,sourceType=0;
+    for(int n=1;n<=12;++n){CHECK(TrySourceSniper41Shot(sourceShot,500,sourceShot,sourceRaw,sourceType));CHECK(sourceShot==n&&sourceRaw==(n%6?500:1000000)&&sourceType==(n%6?4:14));}
+    CHECK(TrySourceSniper41Shot(2147483647,500,sourceShot,sourceRaw,sourceType)&&sourceShot==(-2147483647-1));
+    CHECK(!TrySourceSniper41Shot(1,-1,sourceShot,sourceRaw,sourceType));
+    CHECK(!SourceSniper41Boss(38)&&!SourceSniper41Boss(39)&&SourceSniper41Boss(43)&&SourceSniper41Boss(339));
+    SourceSniper41State sourceState;CHECK(SourceSniper41StateValid(sourceState));sourceState.crosshair=true;CHECK(!SourceSniper41StateValid(sourceState));
+    sourceState={};sourceState.ready=true;sourceState.countdown=3.15f;CHECK(SourceSniper41StateValid(sourceState));sourceState.countdown=-.01f;CHECK(!SourceSniper41StateValid(sourceState));
+    for(uint16_t k:{1109,1424})CHECK(FindSourceSniper41Timing(k)&&FusionShooterTimingProfileValid(*FindSourceSniper41Timing(k)));
+    for(uint16_t k:{986,1167,1329,1429,1448})CHECK(!SourceSniper41Kind(k));
+
+    CHECK(!SourceSniper41RequestsExtraShot(false,false));CHECK(!SourceSniper41RequestsExtraShot(true,false));
+    CHECK(!SourceSniper41RequestsExtraShot(false,true));CHECK(SourceSniper41RequestsExtraShot(true,true));
 #undef CHECK
     return result;
 }

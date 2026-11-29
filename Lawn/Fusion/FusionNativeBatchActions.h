@@ -31,6 +31,12 @@ void NativeBatchZombieDying(Zombie* zombie);
 void ApplyNativeBatchFireRow(Board* board,int row,int damage=1800,bool fix=false);
 void ApplyNativeBatchDoomAt(Board* board,float nativeShadowX,float nativeShadowY,int col,int row,
     int damage=1800,bool setPit=true,bool iceDoom=false);
+// Source41 synchronous ordinary-world continuation; callers preflight before
+// retiring their source actor. Explicit reportType is never inferred from UID.
+bool CanApplyNativeSourceJala41(Board*,int row,int raw,int reportType);
+bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType);
+bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType);
+bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType);
 bool HandleNativeBatchPlantEaten(Zombie* zombie, Plant* plant);
 bool NativeBatchPlantUntargetable(const Plant* plant);
 bool NativeBatchPlantInvincible(const Plant* plant);

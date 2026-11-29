@@ -1,3 +1,4 @@
+#include "FusionNativeReactive41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeVisual.h"
 #include "FusionSourceField41.h"
@@ -25,6 +26,7 @@
 #include "FusionNativeShooter267.h"
 #include "FusionNativeAction267.h"
 #include "FusionNativeUmbrellaBatch.h"
+#include "FusionSourceUmbrella41.generated.h"
 #include "FusionNativeSeaLantern267.h"
 #include "FusionChomperRules.h"
 #include "FusionNativeRollingProjectile.h"
@@ -297,6 +299,21 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 }
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; };
 const PlantPackage plantPackages[] = {
+PlantPackage{1206,"plant-source41-1206","portrait-source41-1206"},
+PlantPackage{1011,"plant-source41-1011","portrait-source41-1011"},
+PlantPackage{1016,"plant-source41-1016","portrait-source41-1016"},
+PlantPackage{5,"plant-source41-5","portrait-source41-5"},
+PlantPackage{1012,"plant-source41-1012","portrait-source41-1012"},
+PlantPackage{1014,"plant-source41-1014","portrait-source41-1014"},
+PlantPackage{1054,"plant-source41-1054","portrait-source41-1054"},
+PlantPackage{1228,"plant-source41-1228","portrait-source41-1228"},
+PlantPackage{1344,"plant-source41-1344","portrait-source41-1344"},
+PlantPackage{1229,"plant-source41-1229","portrait-source41-1229"},
+PlantPackage{1354,"plant-source41-1354","portrait-source41-1354"},
+PlantPackage{1392,"plant-source41-1392","portrait-source41-1392"},
+PlantPackage{13,"plant-source41-13","portrait-source41-13"},
+PlantPackage{1057,"plant-source41-1057","portrait-source41-1057"},
+PlantPackage{1253,"plant-source41-1253","portrait-source41-1253"},
 PlantPackage{1376,"plant-source41-1376","portrait-source41-1376"},
 PlantPackage{0,"plant-source41-0","portrait-source41-0"},
 PlantPackage{6,"plant-source41-6","portrait-source41-6"},
@@ -337,9 +354,9 @@ PlantPackage{1166,"batch269-1166","portrait269-1166"},
 PlantPackage{1169,"batch269-1169","portrait269-1169"},
 PlantPackage{1178,"batch269-1178","portrait269-1178"},
 PlantPackage{1104,"batch-1104","portrait-batch-1104"},
-PlantPackage{916,"batch-916","portrait-batch-916"},
-PlantPackage{923,"batch-923","portrait-batch-923"},
-PlantPackage{1148,"batch-1148","portrait-batch-1148"},
+PlantPackage{916,"plant-source41-916","portrait-source41-916"},
+PlantPackage{923,"plant-source41-923","portrait-source41-923"},
+PlantPackage{1148,"plant-source41-1148","portrait-source41-1148"},
 
 PlantPackage{1026,"batch-1026","portrait-batch-1026"},
 PlantPackage{924,"batch-924","portrait-batch-924"},
@@ -351,9 +368,9 @@ PlantPackage{1174,"batch-1174","portrait-batch-1174"},
 PlantPackage{1175,"batch269-1175","portrait269-1175"},
 PlantPackage{1082,"batch-1082","portrait-batch-1082"},
 PlantPackage{1084,"batch-1084","portrait-batch-1084"},
-PlantPackage{1093,"batch-1093","portrait-batch-1093"},
-PlantPackage{1094,"batch-1094","portrait-batch-1094"},
-PlantPackage{1095,"batch-1095","portrait-batch-1095"},
+PlantPackage{1093,"plant-source41-1093","portrait-source41-1093"},
+PlantPackage{1094,"plant-source41-1094","portrait-source41-1094"},
+PlantPackage{1095,"plant-source41-1095","portrait-source41-1095"},
 PlantPackage{920,"batch-920","portrait-batch-920"},
 PlantPackage{910,"batch-910","portrait-batch-910"},
 PlantPackage{930,"batch-930","portrait-batch-930"},
@@ -392,12 +409,12 @@ PlantPackage{915,"batch-915","portrait-batch-915"},
 PlantPackage{1013,"batch-1013","portrait-batch-1013"},
 PlantPackage{903,"batch-903","portrait-batch-903"},
 PlantPackage{921,"batch-921","portrait-batch-921"},
-PlantPackage{33,"batch-33","portrait-batch-33"},
-PlantPackage{1177,"batch-1177","portrait-batch-1177"},
+PlantPackage{33,"plant-source41-33","portrait-source41-33"},
+PlantPackage{1177,"plant-source41-1177","portrait-source41-1177"},
 PlantPackage{1129,"batch-1129","portrait-batch-1129"},
 
 PlantPackage{20, "batch-20", "portrait-batch-20"},
-PlantPackage{22, "batch-22", "portrait-batch-22"},
+PlantPackage{22,"plant-source41-22","portrait-source41-22"},
 PlantPackage{929, "batch-929", "portrait-batch-929"},
 PlantPackage{1020, "batch-1020", "portrait-batch-1020"},
 PlantPackage{1023, "batch-1023", "portrait-batch-1023"},
@@ -412,18 +429,18 @@ PlantPackage{1045, "batch-1045", "portrait-batch-1045"},
 PlantPackage{1046, "batch-1046", "portrait-batch-1046"},
 PlantPackage{1052, "batch-1052", "portrait-batch-1052"},
 PlantPackage{1053, "batch-1053", "portrait-batch-1053"},
-PlantPackage{1054, "batch-1054", "portrait-batch-1054"},
 PlantPackage{1055, "batch-1055", "portrait-batch-1055"},
 PlantPackage{1059, "batch-1059", "portrait-batch-1059"},
 PlantPackage{1061, "batch-1061", "portrait-batch-1061"},
-PlantPackage{1062, "batch-1062", "portrait-batch-1062"},
-PlantPackage{1063, "batch-1063", "portrait-batch-1063"},
+PlantPackage{1062,"plant-source41-1062","portrait-source41-1062"},
+PlantPackage{1063,"plant-source41-1063","portrait-source41-1063"},
 PlantPackage{1064, "batch-1064", "portrait-batch-1064"},
-PlantPackage{1080, "batch-1080", "portrait-batch-1080"},
+PlantPackage{1080,"plant-source41-1080","portrait-source41-1080"},
 PlantPackage{1091, "batch-1091", "portrait-batch-1091"},
-PlantPackage{1096, "batch-1096", "portrait-batch-1096"},
+PlantPackage{1096,"plant-source41-1096","portrait-source41-1096"},
 PlantPackage{1107, "batch-1107", "portrait-batch-1107"},
-PlantPackage{1109, "batch-1109", "portrait-batch-1109"},
+PlantPackage{1109,"plant-source41-1109","portrait-source41-1109"},
+PlantPackage{1424,"plant-source41-1424","portrait-source41-1424"},
 PlantPackage{1152, "batch-1152", "portrait-batch-1152"},
 PlantPackage{1161, "batch-1161", "portrait-batch-1161"},
 PlantPackage{1165, "batch-1165", "portrait-batch-1165"},
@@ -433,7 +450,7 @@ PlantPackage{1171, "batch-1171", "portrait-batch-1171"},
 PlantPackage{1173, "batch-1173", "portrait-batch-1173"},
 PlantPackage{1179, "batch-1179", "portrait-batch-1179"},
 PlantPackage{1182, "batch-1182", "portrait-batch-1182"},
-PlantPackage{1183, "batch-1183", "portrait-batch-1183"},
+PlantPackage{1183,"plant-source41-1183","portrait-source41-1183"},
 PlantPackage{1191, "batch-1191", "portrait-batch-1191"},
 PlantPackage{1192, "batch-1192", "portrait-batch-1192"},
 PlantPackage{1319, "plant-source41-1319", "portrait-source41-1319"},
@@ -456,10 +473,10 @@ PlantPackage{1490, "plant-source41-1490", "portrait-source41-1490"},
 PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryShooter,"plant-source41-1001","portrait-source41-1001"},
             PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
-            PlantPackage{kSunNut, "sunnut", "portrait-sunnut"},
-            PlantPackage{kTwinFlower, "twinflower", "portrait-twinflower"},
+            PlantPackage{kSunNut,"sunnut","portrait-source41-1006"},
+            PlantPackage{kTwinFlower,"plant-source41-1033","portrait-source41-1033"},
             PlantPackage{1187,"plant-source41-1187","portrait-source41-1187"},
-            PlantPackage{1180, "icecaltrop", "portrait-icecaltrop"},
+            PlantPackage{1180,"plant-source41-1180","portrait-source41-1180"},
             PlantPackage{kDoubleCherry,"plant-source41-1008","portrait-source41-1008"},
             PlantPackage{kDoubleShooter,"plant-source41-1030","portrait-source41-1030"},
             PlantPackage{kGatlingPea, "gatlingpea", "portrait-gatlingpea"},
@@ -479,9 +496,6 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryNut, "cherrynut", "portrait-cherrynut"},
             PlantPackage{kPotatoNut, "potatonut", "portrait-potatonut"},
             PlantPackage{kCherryMine, "batch-1162", "portrait-batch-1162"},
-            PlantPackage{1012, "nutchomper", "portrait-nutchomper"},
-            PlantPackage{1014, "sunchomper", "portrait-sunchomper"},
-            PlantPackage{1016, "cherrychomper", "portrait-cherrychomper"},
             PlantPackage{26,"plant-source41-26","portrait-source41-26"},
             PlantPackage{32,"plant-source41-32","portrait-source41-32"},
             PlantPackage{1116,"plant-source41-1116","portrait-source41-1116"},
@@ -504,8 +518,8 @@ PlantPackage{1483,"plant-source41-1483","portrait-source41-1483"},
             PlantPackage{1113, "corncabbage", "portrait-corncabbage"},
             PlantPackage{1121,"plant-source41-1121","portrait-source41-1121"},
             PlantPackage{1124, "cabbagemelon", "portrait-cabbagemelon"},
-            PlantPackage{31,"batch-31","portrait-batch-31"},
-            PlantPackage{1140,"batch-1140","portrait-batch-1140"},
+            PlantPackage{31,"plant-source41-31","portrait-source41-31"},
+            PlantPackage{1140,"plant-source41-1140","portrait-source41-1140"},
             PlantPackage{1134,"batch-1134","portrait-batch-1134"},
             PlantPackage{1138,"batch-1138","portrait-batch-1138"},
             PlantPackage{1141,"batch-1141","portrait-batch-1141"},
@@ -514,7 +528,7 @@ PlantPackage{1483,"plant-source41-1483","portrait-source41-1483"},
             PlantPackage{1189,"plant-source41-1189","portrait-source41-1189"},
             PlantPackage{1027,"plant-source41-1027","portrait-source41-1027"},
             PlantPackage{1028,"plant-source41-1028","portrait-source41-1028"},
-            PlantPackage{1039,"batch-1039","portrait-batch-1039"},
+            PlantPackage{1039,"batch-1039","portrait-source41-1039"},
             PlantPackage{1073,"plant-source41-1073","portrait-source41-1073"},
             PlantPackage{27,"plant-source41-27","portrait-source41-27"},
             PlantPackage{1112,"plant-source41-1112","portrait-source41-1112"},
@@ -528,19 +542,17 @@ PlantPackage{1483,"plant-source41-1483","portrait-source41-1483"},
             PlantPackage{1164,"batch-1164","portrait-batch-1164"},
             PlantPackage{8,"plant-source41-8","portrait-source41-8"},
             PlantPackage{1022,"batch-1022","portrait-batch-1022"},
-            PlantPackage{11,"batch-11","portrait-batch-11"},
-            PlantPackage{16,"batch-16","portrait-batch-16"},
-            PlantPackage{13,"batch-13","portrait-batch-13"},
-            PlantPackage{1057,"batch-1057","portrait-batch-1057"},
-            PlantPackage{17,"batch-17","portrait-batch-17"},
-            PlantPackage{1155,"batch-1155","portrait-batch-1155"},
+            PlantPackage{11,"plant-source41-11","portrait-source41-11"},
+            PlantPackage{16,"plant-source41-16","portrait-source41-16"},
+            PlantPackage{17,"plant-source41-17","portrait-source41-17"},
+            PlantPackage{1155,"plant-source41-1155","portrait-source41-1155"},
             PlantPackage{14,"batch-14","portrait-batch-14"},
             PlantPackage{1058,"batch-1058","portrait-batch-1058"},
             PlantPackage{9,"batch-9","portrait-batch-9"},
             PlantPackage{1024,"batch-1024","portrait-batch-1024"},
             PlantPackage{1025,"batch-1025","portrait-batch-1025"},
             PlantPackage{21,"cactus","portrait-cactus"},
-            PlantPackage{23,"starfruit","portrait-starfruit"},
+            PlantPackage{23,"plant-source41-23","portrait-source41-23"},
 PlantPackage{1117,"plant-source41-1117","portrait-source41-1117"},
 PlantPackage{1118,"plant-source41-1118","portrait-source41-1118"},
 PlantPackage{1119,"plant-source41-1119","portrait-source41-1119"},
@@ -550,31 +562,30 @@ PlantPackage{1079,"batch-1079","portrait-batch-1079"},
 PlantPackage{1081,"batch-1081","portrait-batch-1081"},
 PlantPackage{1159,"plant-source41-1159","portrait-source41-1159"},
 PlantPackage{1160,"plant-source41-1160","portrait-source41-1160"},
-PlantPackage{1011,"batch-1011","portrait-batch-1011"},
 PlantPackage{1135,"batch-1135","portrait-batch-1135"},
 PlantPackage{1005,"batch-1005","portrait-batch-1005"},
 PlantPackage{901,"batch-901","portrait-batch-901"},
 PlantPackage{907,"batch-907","portrait-batch-907"},
 PlantPackage{933,"batch-933","portrait-batch-933"},
 PlantPackage{1002,"batch-1002","portrait-batch-1002"},
-PlantPackage{1009,"batch-1009","portrait-batch-1009"},
+PlantPackage{1009,"plant-source41-1009","portrait-source41-1009"},
 PlantPackage{1015,"batch-1015","portrait-batch-1015"},
-PlantPackage{1060,"batch-1060","portrait-batch-1060"},
+PlantPackage{1060,"plant-source41-1060","portrait-source41-1060"},
 PlantPackage{1070,"batch-1070","portrait-batch-1070"},
 PlantPackage{1071,"batch-1071","portrait-batch-1071"},
 PlantPackage{1072,"batch-1072","portrait-batch-1072"},
-PlantPackage{1074,"batch-1074","portrait-batch-1074"},
-PlantPackage{1075,"batch-1075","portrait-batch-1075"},
-PlantPackage{1087,"batch-1087","portrait-batch-1087"},
+PlantPackage{1074,"plant-source41-1074","portrait-source41-1074"},
+PlantPackage{1075,"plant-source41-1075","portrait-source41-1075"},
+PlantPackage{1087,"batch-1087","portrait-source41-1087"},
 PlantPackage{1145,"batch-1145","portrait-batch-1145"},
 PlantPackage{1146,"batch-1146","portrait-batch-1146"},
 PlantPackage{1163,"batch-1163","portrait-batch-1163"},
 PlantPackage{1170,"batch-1170","portrait-batch-1170"},
 PlantPackage{1190,"batch-1190","portrait-batch-1190"},
-PlantPackage{1031,"batch-1031","portrait-batch-1031"},
-PlantPackage{1184,"batch-1184","portrait-batch-1184"},
-PlantPackage{1136,"batch-1136","portrait-batch-1136"},
-PlantPackage{1137,"batch-1137","portrait-batch-1137"},
+PlantPackage{1031,"plant-source41-1031","portrait-source41-1031"},
+PlantPackage{1184,"plant-source41-1184","portrait-source41-1184"},
+PlantPackage{1136,"plant-source41-1136","portrait-source41-1136"},
+PlantPackage{1137,"plant-source41-1137","portrait-source41-1137"},
 PlantPackage{1188,"batch-1188","portrait-batch-1188"},
 PlantPackage{1172,"plant-source41-1172","portrait-source41-1172"},
 PlantPackage{1158,"plant-source41-1158","portrait-source41-1158"},
@@ -593,19 +604,19 @@ PlantPackage{925,"batch-925","portrait-batch-925"},
 PlantPackage{1181,"batch-1181","portrait-batch-1181"},
 PlantPackage{1176,"batch-1176","portrait-batch-1176"},
 PlantPackage{936,"batch-936","portrait-batch-936"},
-PlantPackage{1077,"batch-1077","portrait-batch-1077"},
-PlantPackage{30,"batch-30","portrait-batch-30"},
-PlantPackage{1115,"batch-1115","portrait-batch-1115"},
-PlantPackage{1127,"batch-1127","portrait-batch-1127"},
-PlantPackage{1128,"batch-1128","portrait-batch-1128"},
-PlantPackage{1131,"batch-1131","portrait-batch-1131"},
-PlantPackage{1143,"batch-1143","portrait-batch-1143"},
-PlantPackage{1144,"batch-1144","portrait-batch-1144"},
+PlantPackage{1077,"plant-source41-1077","portrait-source41-1077"},
+PlantPackage{30,"plant-source41-30","portrait-source41-30"},
+PlantPackage{1115,"plant-source41-1115","portrait-source41-1115"},
+PlantPackage{1127,"plant-source41-1127","portrait-source41-1127"},
+PlantPackage{1128,"plant-source41-1128","portrait-source41-1128"},
+PlantPackage{1131,"plant-source41-1131","portrait-source41-1131"},
+PlantPackage{1143,"plant-source41-1143","portrait-source41-1143"},
+PlantPackage{1144,"plant-source41-1144","portrait-source41-1144"},
 PlantPackage{12,"batch-12","portrait-batch-12"},
-PlantPackage{1185,"batch-1185","portrait-batch-1185"},
-PlantPackage{1186,"batch-1186","portrait-batch-1186"},
+PlantPackage{1185,"plant-source41-1185","portrait-source41-1185"},
+PlantPackage{1186,"plant-source41-1186","portrait-source41-1186"},
 PlantPackage{19,"batch-19","portrait-batch-19"},
-PlantPackage{1086,"batch-1086","portrait-batch-1086"},
+PlantPackage{1086,"plant-source41-1086","portrait-source41-1086"},
 PlantPackage{1078,"batch-1078","portrait-batch-1078"},
             PlantPackage{29,"garlic","portrait-garlic"},
 PlantPackage{1,"plant-source41-1","portrait-source41-1"},
@@ -617,6 +628,12 @@ PlantPackage{1283,"plant-source41-1283","portrait-source41-1283"},
 PlantPackage{1289,"plant-source41-1289","portrait-source41-1289"},
 PlantPackage{1311,"plant-source41-1311","portrait-source41-1311"},
 PlantPackage{1323,"plant-source41-1323","portrait-source41-1323"},
+PlantPackage{4,"plant-source41-4","portrait-source41-4"},
+PlantPackage{10,"plant-source41-10","portrait-source41-10"},
+PlantPackage{1231,"plant-source41-1231","portrait-source41-1231"},
+PlantPackage{1367,"plant-source41-1367","portrait-source41-1367"},
+PlantPackage{1419,"plant-source41-1419","portrait-source41-1419"},
+PlantPackage{1438,"plant-source41-1438","portrait-source41-1438"},
 PlantPackage{1334,"plant-source41-1334","portrait-source41-1334"},
 };
 struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; };
@@ -646,9 +663,9 @@ ProjectilePackage{8,"projectile-leaf269-8","Solar",0.0f},
 ProjectilePackage{51,"projectile-leaf269-51","idle",0.0f},
 ProjectilePackage{14,"projectile-batch-14","idle",0.0f},
 
-ProjectilePackage{43,"projectile-batch-43","idle",0.0f},
-ProjectilePackage{44,"projectile-batch-44","idle",0.0f},
-ProjectilePackage{45,"projectile-batch-45","idle",0.0f},
+ProjectilePackage{43,"projectile-source41-43","idle",0.0f},
+ProjectilePackage{44,"projectile-source41-44","idle",0.0f},
+ProjectilePackage{45,"projectile-source41-45","idle",0.0f},
 ProjectilePackage{48,"projectile-batch-48","idle",0.0f},
 
 ProjectilePackage{42,"projectile-batch-42","idle",0.0f},
@@ -672,7 +689,7 @@ ProjectilePackage{83,"projectile-batch-83","idle",0.0f},
 ProjectilePackage{84,"projectile-batch-84","idle",0.0f},
 ProjectilePackage{85,"projectile-batch-85","idle",0.0f},
 ProjectilePackage{89,"projectile-batch-89","idle",0.0f},
-ProjectilePackage{94,"projectile-batch-94","idle",0.0f},
+ProjectilePackage{94,"projectile-source41-94","idle",0.0f},
 ProjectilePackage{91,"projectile-world269-91","idle",0.0f},
 ProjectilePackage{49,"projectile-batch-49","idle",0.0f},
 ProjectilePackage{30,"projectile-batch-30","FirePeaIdle",0.0f},
@@ -707,7 +724,7 @@ ProjectilePackage{26,"hot-2","FirePeaIdle",0.0f},
 ProjectilePackage{27,"hot-3","FirePeaIdle",0.0f},
 ProjectilePackage{11, "projectile-batch-11", "idle", 0.0f},
 ProjectilePackage{90, "projectile-batch-90", "idle", 0.0f},
-ProjectilePackage{46, "projectile-batch-46", "idle", 0.0f},
+ProjectilePackage{46,"projectile-source41-46","idle",0.0f},
 ProjectilePackage{92, "projectile-batch-92", "idle", 0.0f},
 ProjectilePackage{95, "projectile-batch-95", "idle", 0.0f},
 ProjectilePackage{102, "projectile-batch-102", "idle", 0.0f},
@@ -804,6 +821,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1024) pending.push_back(9);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if(FusionUsesSource41Plant(kind))if(const auto* star=FindSourceStar41(kind))AddProjectileNeed(needs,star->projectile);
         if (FusionUsesSource41Plant(kind)&&kind==1412) AddProjectileNeed(needs,39);
         if(FusionUsesSource41Plant(kind)&&(kind==1052||kind==902))
             for(uint16_t shot:{105,108,109})AddProjectileNeed(needs,shot);
@@ -1921,6 +1939,15 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
             stage="source4.1 impact effect: ";
             if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,kind==1412?44:116,&error))throw std::runtime_error(error);
         }
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))if(const auto* star=FindSourceStar41(kind))
+        {
+            const uint16_t effect=star->projectile==46?18:star->projectile==45?46:star->projectile==44?9045:star->projectile==43?9041:44;
+            stage="source4.1 Star effect/audio: ";
+            if(!(effect==18||effect==46?EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,effect,&error):EnsureNativeSourceEffect269(mImpl->app->mBoard,effect,&error)))throw std::runtime_error(error);
+            for(uint16_t sound:{0,1,2,3,4,12,13,14,15,43})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source4.1 Star sound unavailable");
+        }
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))if(!LawnNet::NetSourceSound284Ready(mImpl->app,87))throw std::runtime_error("Source41 Blover sound87 unavailable");
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
         if(needs.projectiles.contains(177))
         {stage="source177 impact/Miasma: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard))throw std::runtime_error(error.empty()?"source177 Miasma resource unavailable":error);}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
@@ -2193,7 +2220,8 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     if(GetNativeEconomyVisualPose(plant,baseState,baseSeconds))
     {actionState=nullptr;actionSeconds=-1.0f;}
     const char* batchState = nullptr; float batchSeconds = 0.0f;
-    if (GetNativeSeaLantern267VisualPose(plant,batchState,batchSeconds) ||
+    if (GetNativeReactive41VisualPose(plant,batchState,batchSeconds) ||
+        GetNativeSeaLantern267VisualPose(plant,batchState,batchSeconds) ||
         GetNativeUmbrellaBatchVisualPose(plant,batchState,batchSeconds) ||
         GetNativeAction267VisualPose(plant,batchState,batchSeconds) ||
         GetNativeAction266VisualPose(plant,batchState,batchSeconds) ||
@@ -2325,6 +2353,8 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             batchOptions.extraStates.push_back({state,std::string(state)=="head1"?loopSeconds(state):seconds,1});
         options=&batchOptions;
     }
+    if(data->kind==1206&&FusionUsesSource41Plant(1206))
+    {batchOptions=*options;for(auto node:kSourceUmbrella41NutNodes)batchOptions.nodeActivityOverrides.push_back({node.path,node.stage==data->damageStage});options=&batchOptions;}
     if(data->kind==243)
     {batchOptions=*options;for(const char* node:{"hamburger_0011_1/R1","hamburger_0011_1/R2","hamburger_0011_1/R3"}){bool active=false;if(GetNativeHamburger269NodeActive(plant,node,active))batchOptions.nodeActivityOverrides.push_back({node,active});}options=&batchOptions;}
     if(data->kind==1175)
@@ -2446,6 +2476,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
+    if(FusionUsesSource41Plant(data->kind)&&SourceSniper41Kind(data->kind)){
+        const auto&s=data->sourceSniper41;out.options.nodeActivityOverrides.push_back({"Accurate_Heart",s.ready&&s.crosshair});
+        float x=0,y=0;if(s.ready&&s.crosshair&&SourcePlantVisualGround377(plant,x,y)){
+            out.options.nodeWorldPositions.push_back({"Accurate_Heart",(s.crosshairX-x+visual.shadowX*kNativePixelsPerWorldUnit)/kNativePixelsPerWorldUnit,-(s.crosshairY-y-visual.shadowY*kNativePixelsPerWorldUnit)/kNativePixelsPerWorldUnit});
+            out.options.nodeRotations.push_back({"Accurate_Heart",s.angleDegrees*float(3.14159265358979323846/180),false});
+            out.options.sortingGroupOverrides.push_back({"Accurate_Heart",0,s.crosshairOrder});
+        }}
     if(NativePlantDisabled363(plant))for(int i=0;i<3;++i)out.options.colorMultiplierRGBA[i]=out.options.colorMultiplierRGBA[i]*128/255;
     return true;
 }

@@ -1,5 +1,6 @@
 #include "NativeSource34Tests.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
+#include "../../Lawn/Fusion/FusionNativeProjectileMetadata.h"
 #include "../../Lawn/Net/NetCommon.h"
 #include <cstdio>
 #include <limits>
@@ -30,13 +31,31 @@ void Corrupt(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8
  C(!DecodeNativeSnapshot(input,eligible,19,retained,body));C(input.mData==before&&input.mReadPos==1&&retained.money==123&&retained.sourceZombies.size()==1&&body.Size()==1&&body.mReadPos==1&&body.mData[0]==0x42);
 }
 }
-int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==35&&LawnNet::NET_PROTOCOL_VERSION==82);
+int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==36&&LawnNet::NET_PROTOCOL_VERSION==83);
  NativePlantData pot;pot.kind=27;pot.instanceToken=0x330001;pot.sourceAbilityCooldown41=50;
  NativePlantData captured;
  C(NativePlantHasSourcePotCooldown41(27)&&NativePlantAbilityCooldown41Valid(pot));
  C(TryCaptureNativePlantAbilityCooldown41(pot,pot.instanceToken,49,captured)&&captured.sourceAbilityCooldown41==49);
  C(!TryCaptureNativePlantAbilityCooldown41(pot,pot.instanceToken,51,captured)&&captured.sourceAbilityCooldown41==49);
  const auto legacy=Frame();C(ValidateNativeSnapshotFrame(legacy,eligible));auto f=legacy;
+ // Actual Bullet+C4 is distinct from team/fromEnemy and survives capture/wire.
+ {
+  const auto original=Frame();C(!original.projectiles[0].data.sourceShootByZombie41);
+  auto source=original;auto& q=source.projectiles[0].data;
+  q.sourceRevision41=true;q.sourceFromType41=0;q.sourceShootByZombie41=true;
+  C(!q.isZombieBullet&&NativeProjectileMetadataValid(q,PROJECTILE_PEA,MOTION_STRAIGHT));
+  C(ValidateNativeSnapshotFrame(source,eligible));auto wire=Encode(source),input=wire;
+  NativeSnapshotFrame decoded;NetBuffer body;C(DecodeNativeSnapshot(input,eligible,19,decoded,body));
+  C(decoded.projectiles.size()==1&&decoded.projectiles[0].data.sourceShootByZombie41&&!decoded.projectiles[0].data.isZombieBullet);
+  C(EncodeNativeSnapshot(decoded,eligible,body)&&body.mData==wire.mData);
+  auto without=source;without.projectiles[0].data.sourceShootByZombie41=false;
+  Corrupt(without,source,2); // Real Bool decoder rejects malformed canonical byte transactionally.
+  auto stale=original;stale.projectiles[0].data.sourceShootByZombie41=true;Bad(stale);
+  auto enemy=original;auto& c=enemy.projectiles[0].data;c.kind=58;c.damage=60;c.specialType=13;c.isZombieBullet=true;
+  c.sourceRevision41=true;c.sourceMovingWay41=8;C(!c.sourceShootByZombie41);
+  C(NativeProjectileMetadataValid(c,PROJECTILE_BASKETBALL,MOTION_LOBBED)&&ValidateNativeSnapshotFrame(enemy,eligible));
+ }
+
  {
   auto spruce=legacy;auto& shot=spruce.projectiles[0].data;
   shot.kind=127;shot.damage=20;shot.sourceRevision41=true;shot.sourceFromType41=36;

@@ -30,6 +30,12 @@ bool FusionSuperCherryPlantSingleTarget(uint16_t kind);
 bool FusionSuperCherryPlantCollides(uint16_t kind,int projectileRow,int plantRow,bool colliderEnabled);
 bool FusionSuperCherryCollateralCell(int columnDelta,int rowDelta);
 FusionSuperCherryPlantPlan PlanFusionSuperCherryPlantHit(uint16_t kind,bool cherryCover,bool cherryMagnetGraph);
+// Source44A810 ordinary physicalCherry=false. false is an explicit unbound
+// RecoverAll receiver, never a request to execute the Reference231 policy.
+bool TryPlanFusionSource41SuperCherryPlantHit(uint16_t kind,bool caltrop,bool flying,
+    bool cherryCover,bool cherryMagnetGraph,FusionSuperCherryPlantPlan&);
+constexpr bool FusionSource41SuperCherrySingleTarget(uint16_t kind,bool pumpkin,bool nut,bool bigNut)
+{return pumpkin||nut||bigNut||kind==222||kind==1179;}
 bool TryPlanFusionSuperCherryRebound(uint16_t defenderKind,bool animationRunning,bool umbrellaPot,int& reflectedDamage);
 
 // CherryCatapult352390: five58 then twenty3. CreateBullet441CC0 binds3 to

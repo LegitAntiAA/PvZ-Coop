@@ -102,7 +102,7 @@ bool UpdateNativeProducer(Plant* plant)
     if (!data || !Gameplay(plant) || plant->mBoard->mPaused || plant->mSquished || plant->mPlantHealth <= 0) return true;
     const auto& profile = *FindFusionProducerProfile(data->kind);
     // Invoke has already been scheduled: process it before the animator gate.
-    if (AdvanceFusionProducerPending(data->pendingProductionTicks))
+    if (AdvanceFusionProducerPending(data->pendingProductionTicks,FusionProducerMaximumPendingTicks(data->kind,FusionUsesSource41Plant(data->kind))))
     {
         const bool emitted = profile.mode == FusionProducerMode::Marigold ? EmitNativeMoneyCoins(plant,profile.periodicCoinCount) :
             data->kind==1136||data->kind==1137 ? EmitNativeMoneyItem(plant->mBoard,float(plant->mX+20),float(plant->mY+20),38) :
@@ -130,11 +130,12 @@ bool UpdateNativeProducer(Plant* plant)
             TryGetFusionProducerCycleTicks(profile,RandRangeInt(-2,2),cycle);
         if (!valid) return true;
         counter = cycle;
-        data->pendingProductionTicks = kFusionProducerDelayTicks;
-        if (plant->mEatenFlashCountdown < kFusionProducerDelayTicks)
-            plant->mEatenFlashCountdown = kFusionProducerDelayTicks;
-        LawnNet::NetTrace("Fusion native Producer trigger id=%u token=%u kind=%u count=%d cycle=%d pending=50 tick=%d nextDeadline=%d",
-            plant->mNetId,data->instanceToken,data->kind,profile.periodicCoinCount,cycle,plant->mBoard->mMainCounter,cycle);
+        const int delay=FusionProducerMaximumPendingTicks(data->kind,FusionUsesSource41Plant(data->kind));
+        data->pendingProductionTicks=delay;
+        if (plant->mEatenFlashCountdown < delay)
+            plant->mEatenFlashCountdown=delay;
+        LawnNet::NetTrace("Fusion native Producer trigger id=%u token=%u kind=%u count=%d cycle=%d pending=%d tick=%d nextDeadline=%d",
+            plant->mNetId,data->instanceToken,data->kind,profile.periodicCoinCount,cycle,delay,plant->mBoard->mMainCounter,cycle);
     }
     if (data->kind != 1000) data->productionTicks = counter;
     return true;

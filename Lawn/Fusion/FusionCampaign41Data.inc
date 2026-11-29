@@ -1,4 +1,9 @@
 // Generated from exact retained 4.1 source; no runtime admission implied.
+constexpr FusionCampaign41SetupOp mode0Conveyor3[] = {{Field::isConvey,Operation::Assign,1.0f},{Field::disableSelectCard,Operation::Assign,1.0f},{Field::CardBank,Operation::Assign,0.0f},{Field::ConveyorInterval,Operation::Assign,3.0f}};
+constexpr FusionCampaign41SetupOp mode0Conveyor4[] = {{Field::isConvey,Operation::Assign,1.0f},{Field::disableSelectCard,Operation::Assign,1.0f},{Field::CardBank,Operation::Assign,0.0f},{Field::ConveyorInterval,Operation::Assign,4.0f}};
+constexpr uint16_t m0l27Conveyor[] = {12,12,13,14,14,18,16,17,15,3};
+constexpr uint16_t m0l36Conveyor[] = {12,19,23,23,21,20,20,22,24,10,25};
+constexpr uint16_t m0l45Conveyor[] = {27,28,32,26,30,27,28,32,26,30,27,32,10,16};
 constexpr FusionCampaign41SetupOp ops180831C00[] = {{Field::Sun,Operation::Assign,1500.0f}};
 constexpr FusionCampaign41SetupOp ops1808333B0[] = {{Field::isLoonGame,Operation::Assign,1.0f},{Field::CardBank,Operation::Assign,0.0f},{Field::disableSelectCard,Operation::Assign,1.0f},{Field::isConvey,Operation::Assign,1.0f},{Field::FirstWave,Operation::Assign,3.0f},{Field::SeedCount,Operation::Assign,2.0f}};
 constexpr FusionCampaign41SetupOp ops180833A10[] = {{Field::CardBank,Operation::Assign,0.0f},{Field::disableSelectCard,Operation::Assign,1.0f},{Field::isConvey,Operation::Assign,1.0f},{Field::FirstWave,Operation::Assign,3.0f}};
@@ -247,7 +252,7 @@ const FusionCampaign41Descriptor descriptors[] = {
 {{0,24},2,6,10,30,0,m0l24Roster,{},{},false},
 {{0,25},2,6,10,40,0,m0l25Roster,{},{},false},
 {{0,26},2,6,10,40,0,m0l26Roster,{},{},false},
-{{0,27},2,6,10,40,0,m0l27Roster,{},{},false},
+{{0,27},2,6,10,40,0,m0l27Roster,m0l27Conveyor,mode0Conveyor3,false},
 {{0,28},3,6,10,10,0,m0l28Roster,{},{},false},
 {{0,29},3,6,10,10,0,m0l29Roster,{},{},false},
 {{0,30},3,6,10,20,0,m0l30Roster,{},{},false},
@@ -256,7 +261,7 @@ const FusionCampaign41Descriptor descriptors[] = {
 {{0,33},3,6,10,30,0,m0l33Roster,{},{},false},
 {{0,34},3,6,10,40,0,m0l34Roster,{},{},false},
 {{0,35},3,6,10,40,0,m0l35Roster,{},{},false},
-{{0,36},3,6,10,40,0,m0l36Roster,{},{},false},
+{{0,36},3,6,10,40,0,m0l36Roster,m0l36Conveyor,mode0Conveyor4,false},
 {{0,37},4,5,10,10,0,m0l37Roster,{},{},false},
 {{0,38},4,5,10,10,0,m0l38Roster,{},{},false},
 {{0,39},4,5,10,20,0,m0l39Roster,{},{},false},
@@ -265,7 +270,7 @@ const FusionCampaign41Descriptor descriptors[] = {
 {{0,42},4,5,10,30,0,m0l42Roster,{},{},false},
 {{0,43},4,5,10,40,0,m0l43Roster,{},{},false},
 {{0,44},4,5,10,40,0,m0l44Roster,{},{},false},
-{{0,45},4,5,10,40,0,m0l45Roster,{},{},false},
+{{0,45},4,5,10,40,0,m0l45Roster,m0l45Conveyor,mode0Conveyor3,false},
 {{8,10},40,5,10,10,0,m8l10Roster,{},{},true},
 {{8,11},40,5,10,10,0,m8l11Roster,{},{},true},
 {{8,12},40,5,10,10,0,m8l12Roster,{},{},true},

@@ -1,7 +1,11 @@
+#include "Fusion/FusionNativeSourceDamage315.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeDefender.h"
 #include "Fusion/FusionNativeShooterTiming.h"
 #include "Fusion/FusionNativeFurnace41.h"
+#include "Fusion/FusionNativeChomper268.h"
+#include "Fusion/FusionNativeShooterBatch.h"
+#include "Fusion/FusionNativeStar269.h"
 #include "Fusion/FusionNativeTravelConsumers369.h"
 #include "ModText.h"
 #include "Fusion/FusionNativeTravelBuff369.h"
@@ -3091,6 +3095,13 @@ Plant* Board::NewPlant(int theGridX, int theGridY, SeedType theSeedType, SeedTyp
 
         if(!mApp->NetIsClient())
         {
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&LawnFusion::SourceReactive41MainKind(theFusionData->kind)&&!LawnFusion::NativeSourceDamage41WorldSupported(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&LawnFusion::SourceUmbrella41MainKind(theFusionData->kind)&&!LawnFusion::NativeSourceDamage41WorldSupported(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&LawnFusion::FusionShulkCore41Kind(theFusionData->kind)&&
+               !LawnFusion::NativeShulk41WorldSupported(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&LawnFusion::SourceSniper41Kind(theFusionData->kind)&&!LawnFusion::NativeSourceSniper41WorldSupported(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&LawnFusion::FindSourceStar41(theFusionData->kind)&&!LawnFusion::NativeSourceStar41WorldSupported(this))return nullptr;
+            if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&LawnFusion::SourceBlover41Kind(theFusionData->kind)&&!LawnFusion::NativeSourceBlover41WorldSupported(this))return nullptr;
             if(theFusionData->kind==1425&&LawnFusion::FusionUsesSource41Plant(1425)&&
                !LawnFusion::CanCreateNativeSource1425Plant41(this))return nullptr;
             if(LawnFusion::FusionUsesSource41Plant(theFusionData->kind)&&

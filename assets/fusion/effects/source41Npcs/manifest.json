@@ -74,6 +74,62 @@
       "sourcePrefab": "Resources/zombies/_prefab/GoldZombie.prefab",
       "sourceModelSha256": "a6dcee7bab03beb312c7d43473a7ee48d62bf8739be2fc1003a478450ac21148",
       "modelPackage": "zombie-source41-42"
+    },
+    {
+      "kind": 21,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/zombies/_prefab/DollDiamond.prefab",
+      "sourceModelSha256": "7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c",
+      "modelPackage": "zombie-source41-21"
+    },
+    {
+      "kind": 22,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/zombies/_prefab/DollGold.prefab",
+      "sourceModelSha256": "55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35",
+      "modelPackage": "zombie-source41-22"
+    },
+    {
+      "kind": 23,
+      "status": "Passed",
+      "count": 2,
+      "sourcePrefab": "Resources/zombies/_prefab/DollSilver.prefab",
+      "sourceModelSha256": "3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e",
+      "modelPackage": "zombie-source41-23"
+    },
+    {
+      "kind": 48,
+      "status": "Passed",
+      "count": 3,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourceModelSha256": "78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87",
+      "modelPackage": "zombie-source41-48"
+    },
+    {
+      "kind": 103,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/zombies/_prefab/WallNutZombie.prefab",
+      "sourceModelSha256": "e642bb4ec8d34948182c31edd267329254e2bc518cddd181820b53f9f8353156",
+      "modelPackage": "zombie-source41-103"
+    },
+    {
+      "kind": 106,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/zombies/_prefab/BucketNutZombie.prefab",
+      "sourceModelSha256": "08e5d5b85c18fefbe390063bdca0daf06639e0f706b583627e6d0a768e4f36d7",
+      "modelPackage": "zombie-source41-106"
+    },
+    {
+      "kind": 107,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/zombies/_prefab/CherryNutZombie.prefab",
+      "sourceModelSha256": "fc12b1bd9f8ca3b456da6bdd387a85c3462825e6a7eb59de835bc7a68ca72bd9",
+      "modelPackage": "zombie-source41-107"
     }
   ],
   "bindings": [
@@ -316,6 +372,714 @@
       "resourceKind": 8121,
       "effectSha256": "ef4cb65555fd628a3fef55e46b2950b3d54126573a21d6a5ab3a1230607caaf3",
       "defaultEmissionEnabled": true
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 21,
+      "sourcePrefab": "Resources/zombies/_prefab/DollDiamond.prefab",
+      "sourcePrefabSha256": "67d24ffb3949061d48ecaa6563c291d82044824599c508e39639f698b4835691",
+      "sourceModelSha256": "7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c",
+      "sourceParticleFileId": 198571718729274231,
+      "sourceRendererFileId": 199581786255902400,
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "nodePath": "LoseArm",
+      "resourceKind": 8114,
+      "defaultEmissionEnabled": true,
+      "effectSha256": "cd5c2fb46e1a4b1f9f29a06ca72b855fa4c4b38a0f05f79c2b99e35196f9a2ac"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 21,
+      "sourcePrefab": "Resources/zombies/_prefab/DollDiamond.prefab",
+      "sourcePrefabSha256": "67d24ffb3949061d48ecaa6563c291d82044824599c508e39639f698b4835691",
+      "sourceModelSha256": "7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c",
+      "sourceParticleFileId": 198045458335737618,
+      "sourceRendererFileId": 199722951815217645,
+      "serializedParticleSha256": "bf3dccc4ee4643f69ea942428fcd0b3457959f2495093b3a3480d7ecec33e130",
+      "serializedRendererSha256": "c7a32215138dd4068a262af8a1e38866d0c7299752d2745a9dcd008e0844e10e",
+      "nodePath": "LoseCone",
+      "resourceKind": 8115,
+      "defaultEmissionEnabled": true,
+      "nativeLifecycle": "ownerDestroyedBeforeRender",
+      "lifecycleProof": {
+        "schema": 2,
+        "policy": "ownerDestroyedBeforeRender",
+        "sourceZombieClass": "DollZombie",
+        "sourceZombieKind": 21,
+        "sourcePrefab": "Resources/zombies/_prefab/DollDiamond.prefab",
+        "sourcePrefabSha256": "67d24ffb3949061d48ecaa6563c291d82044824599c508e39639f698b4835691",
+        "sourceParticleFileId": 198045458335737618,
+        "serializedParticleSha256": "bf3dccc4ee4643f69ea942428fcd0b3457959f2495093b3a3480d7ecec33e130",
+        "sourceRendererFileId": 199722951815217645,
+        "serializedRendererSha256": "c7a32215138dd4068a262af8a1e38866d0c7299752d2745a9dcd008e0844e10e",
+        "nodePath": "LoseCone",
+        "modelNodeIndex": 20,
+        "sourceNodeGameObjectId": 1161607090078389,
+        "sourceNodeTransformId": 4477046003934300,
+        "sourceGameObjectSha256": "837e985f739d6e59f464f5f8dae6fd2cea0d6e45e88e4a3fe530154bc4bc4613",
+        "sourceTransformSha256": "91d965018e45783c31057b484d69db775e068ea99f3700f6028a473594689b1d",
+        "nodeDefaultInactive": true,
+        "nodeDeclaredComponentTypes": [
+          4,
+          198,
+          199
+        ],
+        "nodeComponentFileIds": [
+          4477046003934300,
+          198045458335737618,
+          199722951815217645
+        ],
+        "rootChain": [
+          {
+            "modelNodeIndex": 20,
+            "path": "LoseCone",
+            "parentIndex": 0,
+            "active": false,
+            "sourceTransformId": 4477046003934300,
+            "sourceTransformSha256": "91d965018e45783c31057b484d69db775e068ea99f3700f6028a473594689b1d"
+          },
+          {
+            "modelNodeIndex": 0,
+            "path": "",
+            "parentIndex": -1,
+            "active": true,
+            "sourceTransformId": 4002669891404536,
+            "sourceTransformSha256": "ec1447d8a49e5f2916d15bdd39acdb8ea44731e9584567ca1ad0a81ed69cc8d8"
+          }
+        ],
+        "activationAnimationBindings": [],
+        "animationSourceHashes": [
+          {
+            "path": "Resources/zombies/zombie/anim/attack.anim",
+            "sha256": "693a6b4937bcd4c7c2272b1d3115d826daca877ab5437e6f4c36e6fb84b2cb3e"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/die.anim",
+            "sha256": "7d5fa4dfaac835a956e69d5809a4a65a9294388bf4005b044ef901def0f0445e"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/idle.anim",
+            "sha256": "8c6963e36ae163cf26e5d0e105924060270213a953b579250ebb9d981135f809"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/NormalZombie.controller",
+            "sha256": "361519b218692c26f82c032e08386c698b61cf0a51527df7d35e12b37fbe05a4"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/walk.anim",
+            "sha256": "8ba53789a9181f973d43181ac9f22e1a67a833e135666682ff3419c873690c92"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/walk2.anim",
+            "sha256": "caa0970ccd8983c8d837f0738cbdc02046f9afc3aa7fe7a7e973de1fc2fc2003"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/attack_lose.anim",
+            "sha256": "0f38230499b3145fee1ba0bd6bb4567d65abc309059ca156e42379c631f0cb6a"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/idle.anim",
+            "sha256": "ffb27ad968556876fea5ebb90bb7cfa249509e4ff5c4cb741bb5b7152547931b"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/walk.anim",
+            "sha256": "6a7276ac7ad3782b944b14b42ef7611d723b23e9adc5e68e974a5ea97c3fa99f"
+          }
+        ],
+        "sourceClassChain": [
+          {
+            "className": "DollZombie",
+            "script": "Scripts/Assembly-CSharp/DollZombie.cs",
+            "scriptSha256": "218d7ea261d456fa3a91cae37ba8f875bf147845be0b6e29f3b0e79e2d07bfda"
+          },
+          {
+            "className": "ConeZombie",
+            "script": "Scripts/Assembly-CSharp/ConeZombie.cs",
+            "scriptSha256": "d39ae30fb03b7a80a1f0b60823c81179edb007a94d362a42e28fe0cdfe31481d"
+          },
+          {
+            "className": "ArmorZombie",
+            "script": "Scripts/Assembly-CSharp/ArmorZombie.cs",
+            "scriptSha256": "859fd92d0b07e99a9c892bb582598453eff6e4f53e1c120ac11e4a3e22c3883a"
+          },
+          {
+            "className": "Zombie",
+            "script": "Scripts/Assembly-CSharp/Zombie.cs",
+            "scriptSha256": "28a70412598e235ed014a3a3a4a94832f99ce13d31c8482f7d072cb05b5ac37c"
+          },
+          {
+            "className": "Entity",
+            "script": "Scripts/Assembly-CSharp/Entity.cs",
+            "scriptSha256": "558263b5e3af03614e876c80013e26f9398847eac19958ed82774199e1be540b"
+          }
+        ],
+        "sourceMethodBindings": {
+          "DollZombie.FirstArmorFall": {
+            "address": "0x18067ff40",
+            "sourceClassFile": "DollZombie.txt",
+            "sourceClassFileSha256": "7e7054c27d4b73335abdcb3223020235d60b1f6d0317e0e3fad8daf453a8bcbc",
+            "methodTextSha256": "1e067cc5634045ea77c37eb156eec2e8eb0e8b188a242e61ea048ef71d9d468a"
+          },
+          "DollZombie.SummonZombie": {
+            "address": "0x1806802a0",
+            "sourceClassFile": "DollZombie.txt",
+            "sourceClassFileSha256": "7e7054c27d4b73335abdcb3223020235d60b1f6d0317e0e3fad8daf453a8bcbc",
+            "methodTextSha256": "a18414463aad03c510c45b2adb2184d7ab83bf5e6f7b19b8ad30700800f1dba1"
+          },
+          "ConeZombie.FirstArmorFall": {
+            "address": "0x18067e820",
+            "sourceClassFile": "ConeZombie.txt",
+            "sourceClassFileSha256": "908dfa05db6e386b9693055ab1f8ec188ebe115863ed4f9577461fa74d52a2c5",
+            "methodTextSha256": "ea82e9bcee94d876b8d2ab642b6615416b9fca45c47008e8f260d3423f64a4a4"
+          },
+          "Zombie.Die": {
+            "address": "0x180705d90",
+            "sourceClassFile": "Zombie.txt",
+            "sourceClassFileSha256": "dd164a97e415b0897fc21ed87a2d5b2252e9fe1d10409f30f43cd40b4d4abf13",
+            "methodTextSha256": "1d012a133a7c2662ff3c9fa887fa2dbebdae6284a1dc898f29bfa8b2cb713cab"
+          }
+        },
+        "sourceCallChain": [
+          "Doll.FirstArmorFall67FF40",
+          "Doll.Summon6802A0 (separate world NPC)",
+          "Cone.FirstArmorFall67E820",
+          "Zombie.Die705D90(reason2)",
+          "Object.Destroy(rootGameObject)"
+        ],
+        "noYieldInActivationToDestroy": true,
+        "noReparentBeforeOwnerDestruction": true,
+        "noNodeMonoBehaviour": true,
+        "noEnabledSubEmitters": true,
+        "sourceEngineVersion": "2022.3.62f1c1",
+        "sourceEngineSemantics": "GameObject Destroy includes transform children before rendering",
+        "sourceEngineSemanticsUrl": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Object.Destroy.html",
+        "sourceMetadataRetained": true,
+        "nativePersistentEmitterRequired": false,
+        "imageFallbackChosen": false,
+        "sourceVersion": "4.1",
+        "sourceEngineVersionInputSha256": "cfe4582373a2be8f114c563505fc884683865a93bae47ec182bc3f7dc473088e",
+        "effectiveSelfSlots": [
+          {
+            "slot": 34,
+            "class": "Zombie",
+            "method": "Die",
+            "address": "0x180705d90"
+          },
+          {
+            "slot": 35,
+            "class": "Zombie",
+            "method": "DieEvent",
+            "address": "0x1803ed8e0",
+            "body": "RET"
+          }
+        ],
+        "sourceOnDestroy": "No Entity/Zombie/Doll OnDestroy declared in current source inventory",
+        "scope": "ordinary authored source mode0 only; no unsupported world event/Travel lifecycle; direct reason2 branch and inherited empty DieEvent; no engine-runtime visual equivalence claim"
+      },
+      "canonicalProofSha256": "0b55e41e4481a924a8c855d24d6a8fec35a4000584e6286e0c1814e4bc4f0999"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 22,
+      "sourcePrefab": "Resources/zombies/_prefab/DollGold.prefab",
+      "sourcePrefabSha256": "6c3e641f888613bfb3fc6709a0e68c3adcc967f5d19ee151c2880c0f6e56bbe9",
+      "sourceModelSha256": "55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35",
+      "sourceParticleFileId": 198571718729274231,
+      "sourceRendererFileId": 199581786255902400,
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "nodePath": "LoseArm",
+      "resourceKind": 8116,
+      "defaultEmissionEnabled": true,
+      "effectSha256": "0c8c0a51f0de49608cc0756bffa0559c79e4f900b8fb79bc1c3266a082aed824"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 22,
+      "sourcePrefab": "Resources/zombies/_prefab/DollGold.prefab",
+      "sourcePrefabSha256": "6c3e641f888613bfb3fc6709a0e68c3adcc967f5d19ee151c2880c0f6e56bbe9",
+      "sourceModelSha256": "55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35",
+      "sourceParticleFileId": 198045458335737618,
+      "sourceRendererFileId": 199722951815217645,
+      "serializedParticleSha256": "bf3dccc4ee4643f69ea942428fcd0b3457959f2495093b3a3480d7ecec33e130",
+      "serializedRendererSha256": "c7a32215138dd4068a262af8a1e38866d0c7299752d2745a9dcd008e0844e10e",
+      "nodePath": "LoseCone",
+      "resourceKind": 8117,
+      "defaultEmissionEnabled": true,
+      "nativeLifecycle": "ownerDestroyedBeforeRender",
+      "lifecycleProof": {
+        "schema": 2,
+        "policy": "ownerDestroyedBeforeRender",
+        "sourceZombieClass": "DollZombie",
+        "sourceZombieKind": 22,
+        "sourcePrefab": "Resources/zombies/_prefab/DollGold.prefab",
+        "sourcePrefabSha256": "6c3e641f888613bfb3fc6709a0e68c3adcc967f5d19ee151c2880c0f6e56bbe9",
+        "sourceParticleFileId": 198045458335737618,
+        "serializedParticleSha256": "bf3dccc4ee4643f69ea942428fcd0b3457959f2495093b3a3480d7ecec33e130",
+        "sourceRendererFileId": 199722951815217645,
+        "serializedRendererSha256": "c7a32215138dd4068a262af8a1e38866d0c7299752d2745a9dcd008e0844e10e",
+        "nodePath": "LoseCone",
+        "modelNodeIndex": 20,
+        "sourceNodeGameObjectId": 1161607090078389,
+        "sourceNodeTransformId": 4477046003934300,
+        "sourceGameObjectSha256": "837e985f739d6e59f464f5f8dae6fd2cea0d6e45e88e4a3fe530154bc4bc4613",
+        "sourceTransformSha256": "91d965018e45783c31057b484d69db775e068ea99f3700f6028a473594689b1d",
+        "nodeDefaultInactive": true,
+        "nodeDeclaredComponentTypes": [
+          4,
+          198,
+          199
+        ],
+        "nodeComponentFileIds": [
+          4477046003934300,
+          198045458335737618,
+          199722951815217645
+        ],
+        "rootChain": [
+          {
+            "modelNodeIndex": 20,
+            "path": "LoseCone",
+            "parentIndex": 0,
+            "active": false,
+            "sourceTransformId": 4477046003934300,
+            "sourceTransformSha256": "91d965018e45783c31057b484d69db775e068ea99f3700f6028a473594689b1d"
+          },
+          {
+            "modelNodeIndex": 0,
+            "path": "",
+            "parentIndex": -1,
+            "active": true,
+            "sourceTransformId": 4002669891404536,
+            "sourceTransformSha256": "ec1447d8a49e5f2916d15bdd39acdb8ea44731e9584567ca1ad0a81ed69cc8d8"
+          }
+        ],
+        "activationAnimationBindings": [],
+        "animationSourceHashes": [
+          {
+            "path": "Resources/zombies/zombie/anim/attack.anim",
+            "sha256": "693a6b4937bcd4c7c2272b1d3115d826daca877ab5437e6f4c36e6fb84b2cb3e"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/die.anim",
+            "sha256": "7d5fa4dfaac835a956e69d5809a4a65a9294388bf4005b044ef901def0f0445e"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/idle.anim",
+            "sha256": "8c6963e36ae163cf26e5d0e105924060270213a953b579250ebb9d981135f809"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/NormalZombie.controller",
+            "sha256": "361519b218692c26f82c032e08386c698b61cf0a51527df7d35e12b37fbe05a4"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/walk.anim",
+            "sha256": "8ba53789a9181f973d43181ac9f22e1a67a833e135666682ff3419c873690c92"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/walk2.anim",
+            "sha256": "caa0970ccd8983c8d837f0738cbdc02046f9afc3aa7fe7a7e973de1fc2fc2003"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/attack_lose.anim",
+            "sha256": "0f38230499b3145fee1ba0bd6bb4567d65abc309059ca156e42379c631f0cb6a"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/idle.anim",
+            "sha256": "ffb27ad968556876fea5ebb90bb7cfa249509e4ff5c4cb741bb5b7152547931b"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/walk.anim",
+            "sha256": "6a7276ac7ad3782b944b14b42ef7611d723b23e9adc5e68e974a5ea97c3fa99f"
+          }
+        ],
+        "sourceClassChain": [
+          {
+            "className": "DollZombie",
+            "script": "Scripts/Assembly-CSharp/DollZombie.cs",
+            "scriptSha256": "218d7ea261d456fa3a91cae37ba8f875bf147845be0b6e29f3b0e79e2d07bfda"
+          },
+          {
+            "className": "ConeZombie",
+            "script": "Scripts/Assembly-CSharp/ConeZombie.cs",
+            "scriptSha256": "d39ae30fb03b7a80a1f0b60823c81179edb007a94d362a42e28fe0cdfe31481d"
+          },
+          {
+            "className": "ArmorZombie",
+            "script": "Scripts/Assembly-CSharp/ArmorZombie.cs",
+            "scriptSha256": "859fd92d0b07e99a9c892bb582598453eff6e4f53e1c120ac11e4a3e22c3883a"
+          },
+          {
+            "className": "Zombie",
+            "script": "Scripts/Assembly-CSharp/Zombie.cs",
+            "scriptSha256": "28a70412598e235ed014a3a3a4a94832f99ce13d31c8482f7d072cb05b5ac37c"
+          },
+          {
+            "className": "Entity",
+            "script": "Scripts/Assembly-CSharp/Entity.cs",
+            "scriptSha256": "558263b5e3af03614e876c80013e26f9398847eac19958ed82774199e1be540b"
+          }
+        ],
+        "sourceMethodBindings": {
+          "DollZombie.FirstArmorFall": {
+            "address": "0x18067ff40",
+            "sourceClassFile": "DollZombie.txt",
+            "sourceClassFileSha256": "7e7054c27d4b73335abdcb3223020235d60b1f6d0317e0e3fad8daf453a8bcbc",
+            "methodTextSha256": "1e067cc5634045ea77c37eb156eec2e8eb0e8b188a242e61ea048ef71d9d468a"
+          },
+          "DollZombie.SummonZombie": {
+            "address": "0x1806802a0",
+            "sourceClassFile": "DollZombie.txt",
+            "sourceClassFileSha256": "7e7054c27d4b73335abdcb3223020235d60b1f6d0317e0e3fad8daf453a8bcbc",
+            "methodTextSha256": "a18414463aad03c510c45b2adb2184d7ab83bf5e6f7b19b8ad30700800f1dba1"
+          },
+          "ConeZombie.FirstArmorFall": {
+            "address": "0x18067e820",
+            "sourceClassFile": "ConeZombie.txt",
+            "sourceClassFileSha256": "908dfa05db6e386b9693055ab1f8ec188ebe115863ed4f9577461fa74d52a2c5",
+            "methodTextSha256": "ea82e9bcee94d876b8d2ab642b6615416b9fca45c47008e8f260d3423f64a4a4"
+          },
+          "Zombie.Die": {
+            "address": "0x180705d90",
+            "sourceClassFile": "Zombie.txt",
+            "sourceClassFileSha256": "dd164a97e415b0897fc21ed87a2d5b2252e9fe1d10409f30f43cd40b4d4abf13",
+            "methodTextSha256": "1d012a133a7c2662ff3c9fa887fa2dbebdae6284a1dc898f29bfa8b2cb713cab"
+          }
+        },
+        "sourceCallChain": [
+          "Doll.FirstArmorFall67FF40",
+          "Doll.Summon6802A0 (separate world NPC)",
+          "Cone.FirstArmorFall67E820",
+          "Zombie.Die705D90(reason2)",
+          "Object.Destroy(rootGameObject)"
+        ],
+        "noYieldInActivationToDestroy": true,
+        "noReparentBeforeOwnerDestruction": true,
+        "noNodeMonoBehaviour": true,
+        "noEnabledSubEmitters": true,
+        "sourceEngineVersion": "2022.3.62f1c1",
+        "sourceEngineSemantics": "GameObject Destroy includes transform children before rendering",
+        "sourceEngineSemanticsUrl": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Object.Destroy.html",
+        "sourceMetadataRetained": true,
+        "nativePersistentEmitterRequired": false,
+        "imageFallbackChosen": false,
+        "sourceVersion": "4.1",
+        "sourceEngineVersionInputSha256": "cfe4582373a2be8f114c563505fc884683865a93bae47ec182bc3f7dc473088e",
+        "effectiveSelfSlots": [
+          {
+            "slot": 34,
+            "class": "Zombie",
+            "method": "Die",
+            "address": "0x180705d90"
+          },
+          {
+            "slot": 35,
+            "class": "Zombie",
+            "method": "DieEvent",
+            "address": "0x1803ed8e0",
+            "body": "RET"
+          }
+        ],
+        "sourceOnDestroy": "No Entity/Zombie/Doll OnDestroy declared in current source inventory",
+        "scope": "ordinary authored source mode0 only; no unsupported world event/Travel lifecycle; direct reason2 branch and inherited empty DieEvent; no engine-runtime visual equivalence claim"
+      },
+      "canonicalProofSha256": "7d98f7de80ce17b6cea547acce40af0882b5f3feb5308f52249c7afad034f44b"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 23,
+      "sourcePrefab": "Resources/zombies/_prefab/DollSilver.prefab",
+      "sourcePrefabSha256": "32c5f533e16d10a4504f7433facdf6d7a9e95625d13e065909eb8e2c56812ed5",
+      "sourceModelSha256": "3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e",
+      "sourceParticleFileId": 198571718729274231,
+      "sourceRendererFileId": 199581786255902400,
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "nodePath": "LoseArm",
+      "resourceKind": 8118,
+      "defaultEmissionEnabled": true,
+      "effectSha256": "cee7d06d4d6dd39d543f50b95b73295d042ac78f674486a87c83805447cd2ea4"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 23,
+      "sourcePrefab": "Resources/zombies/_prefab/DollSilver.prefab",
+      "sourcePrefabSha256": "32c5f533e16d10a4504f7433facdf6d7a9e95625d13e065909eb8e2c56812ed5",
+      "sourceModelSha256": "3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e",
+      "sourceParticleFileId": 198045458335737618,
+      "sourceRendererFileId": 199722951815217645,
+      "serializedParticleSha256": "bf3dccc4ee4643f69ea942428fcd0b3457959f2495093b3a3480d7ecec33e130",
+      "serializedRendererSha256": "c7a32215138dd4068a262af8a1e38866d0c7299752d2745a9dcd008e0844e10e",
+      "nodePath": "LoseCone",
+      "resourceKind": 8119,
+      "defaultEmissionEnabled": true,
+      "nativeLifecycle": "ownerDestroyedBeforeRender",
+      "lifecycleProof": {
+        "schema": 2,
+        "policy": "ownerDestroyedBeforeRender",
+        "sourceZombieClass": "DollZombie",
+        "sourceZombieKind": 23,
+        "sourcePrefab": "Resources/zombies/_prefab/DollSilver.prefab",
+        "sourcePrefabSha256": "32c5f533e16d10a4504f7433facdf6d7a9e95625d13e065909eb8e2c56812ed5",
+        "sourceParticleFileId": 198045458335737618,
+        "serializedParticleSha256": "bf3dccc4ee4643f69ea942428fcd0b3457959f2495093b3a3480d7ecec33e130",
+        "sourceRendererFileId": 199722951815217645,
+        "serializedRendererSha256": "c7a32215138dd4068a262af8a1e38866d0c7299752d2745a9dcd008e0844e10e",
+        "nodePath": "LoseCone",
+        "modelNodeIndex": 20,
+        "sourceNodeGameObjectId": 1161607090078389,
+        "sourceNodeTransformId": 4477046003934300,
+        "sourceGameObjectSha256": "837e985f739d6e59f464f5f8dae6fd2cea0d6e45e88e4a3fe530154bc4bc4613",
+        "sourceTransformSha256": "91d965018e45783c31057b484d69db775e068ea99f3700f6028a473594689b1d",
+        "nodeDefaultInactive": true,
+        "nodeDeclaredComponentTypes": [
+          4,
+          198,
+          199
+        ],
+        "nodeComponentFileIds": [
+          4477046003934300,
+          198045458335737618,
+          199722951815217645
+        ],
+        "rootChain": [
+          {
+            "modelNodeIndex": 20,
+            "path": "LoseCone",
+            "parentIndex": 0,
+            "active": false,
+            "sourceTransformId": 4477046003934300,
+            "sourceTransformSha256": "91d965018e45783c31057b484d69db775e068ea99f3700f6028a473594689b1d"
+          },
+          {
+            "modelNodeIndex": 0,
+            "path": "",
+            "parentIndex": -1,
+            "active": true,
+            "sourceTransformId": 4002669891404536,
+            "sourceTransformSha256": "ec1447d8a49e5f2916d15bdd39acdb8ea44731e9584567ca1ad0a81ed69cc8d8"
+          }
+        ],
+        "activationAnimationBindings": [],
+        "animationSourceHashes": [
+          {
+            "path": "Resources/zombies/zombie/anim/attack.anim",
+            "sha256": "693a6b4937bcd4c7c2272b1d3115d826daca877ab5437e6f4c36e6fb84b2cb3e"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/die.anim",
+            "sha256": "7d5fa4dfaac835a956e69d5809a4a65a9294388bf4005b044ef901def0f0445e"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/idle.anim",
+            "sha256": "8c6963e36ae163cf26e5d0e105924060270213a953b579250ebb9d981135f809"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/NormalZombie.controller",
+            "sha256": "361519b218692c26f82c032e08386c698b61cf0a51527df7d35e12b37fbe05a4"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/walk.anim",
+            "sha256": "8ba53789a9181f973d43181ac9f22e1a67a833e135666682ff3419c873690c92"
+          },
+          {
+            "path": "Resources/zombies/zombie/anim/walk2.anim",
+            "sha256": "caa0970ccd8983c8d837f0738cbdc02046f9afc3aa7fe7a7e973de1fc2fc2003"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/attack_lose.anim",
+            "sha256": "0f38230499b3145fee1ba0bd6bb4567d65abc309059ca156e42379c631f0cb6a"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/idle.anim",
+            "sha256": "ffb27ad968556876fea5ebb90bb7cfa249509e4ff5c4cb741bb5b7152547931b"
+          },
+          {
+            "path": "Resources/zombies/zombie/flagzombie/walk.anim",
+            "sha256": "6a7276ac7ad3782b944b14b42ef7611d723b23e9adc5e68e974a5ea97c3fa99f"
+          }
+        ],
+        "sourceClassChain": [
+          {
+            "className": "DollZombie",
+            "script": "Scripts/Assembly-CSharp/DollZombie.cs",
+            "scriptSha256": "218d7ea261d456fa3a91cae37ba8f875bf147845be0b6e29f3b0e79e2d07bfda"
+          },
+          {
+            "className": "ConeZombie",
+            "script": "Scripts/Assembly-CSharp/ConeZombie.cs",
+            "scriptSha256": "d39ae30fb03b7a80a1f0b60823c81179edb007a94d362a42e28fe0cdfe31481d"
+          },
+          {
+            "className": "ArmorZombie",
+            "script": "Scripts/Assembly-CSharp/ArmorZombie.cs",
+            "scriptSha256": "859fd92d0b07e99a9c892bb582598453eff6e4f53e1c120ac11e4a3e22c3883a"
+          },
+          {
+            "className": "Zombie",
+            "script": "Scripts/Assembly-CSharp/Zombie.cs",
+            "scriptSha256": "28a70412598e235ed014a3a3a4a94832f99ce13d31c8482f7d072cb05b5ac37c"
+          },
+          {
+            "className": "Entity",
+            "script": "Scripts/Assembly-CSharp/Entity.cs",
+            "scriptSha256": "558263b5e3af03614e876c80013e26f9398847eac19958ed82774199e1be540b"
+          }
+        ],
+        "sourceMethodBindings": {
+          "DollZombie.FirstArmorFall": {
+            "address": "0x18067ff40",
+            "sourceClassFile": "DollZombie.txt",
+            "sourceClassFileSha256": "7e7054c27d4b73335abdcb3223020235d60b1f6d0317e0e3fad8daf453a8bcbc",
+            "methodTextSha256": "1e067cc5634045ea77c37eb156eec2e8eb0e8b188a242e61ea048ef71d9d468a"
+          },
+          "DollZombie.SummonZombie": {
+            "address": "0x1806802a0",
+            "sourceClassFile": "DollZombie.txt",
+            "sourceClassFileSha256": "7e7054c27d4b73335abdcb3223020235d60b1f6d0317e0e3fad8daf453a8bcbc",
+            "methodTextSha256": "a18414463aad03c510c45b2adb2184d7ab83bf5e6f7b19b8ad30700800f1dba1"
+          },
+          "ConeZombie.FirstArmorFall": {
+            "address": "0x18067e820",
+            "sourceClassFile": "ConeZombie.txt",
+            "sourceClassFileSha256": "908dfa05db6e386b9693055ab1f8ec188ebe115863ed4f9577461fa74d52a2c5",
+            "methodTextSha256": "ea82e9bcee94d876b8d2ab642b6615416b9fca45c47008e8f260d3423f64a4a4"
+          },
+          "Zombie.Die": {
+            "address": "0x180705d90",
+            "sourceClassFile": "Zombie.txt",
+            "sourceClassFileSha256": "dd164a97e415b0897fc21ed87a2d5b2252e9fe1d10409f30f43cd40b4d4abf13",
+            "methodTextSha256": "1d012a133a7c2662ff3c9fa887fa2dbebdae6284a1dc898f29bfa8b2cb713cab"
+          }
+        },
+        "sourceCallChain": [
+          "Doll.FirstArmorFall67FF40",
+          "Doll.Summon6802A0 (separate world NPC)",
+          "Cone.FirstArmorFall67E820",
+          "Zombie.Die705D90(reason2)",
+          "Object.Destroy(rootGameObject)"
+        ],
+        "noYieldInActivationToDestroy": true,
+        "noReparentBeforeOwnerDestruction": true,
+        "noNodeMonoBehaviour": true,
+        "noEnabledSubEmitters": true,
+        "sourceEngineVersion": "2022.3.62f1c1",
+        "sourceEngineSemantics": "GameObject Destroy includes transform children before rendering",
+        "sourceEngineSemanticsUrl": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Object.Destroy.html",
+        "sourceMetadataRetained": true,
+        "nativePersistentEmitterRequired": false,
+        "imageFallbackChosen": false,
+        "sourceVersion": "4.1",
+        "sourceEngineVersionInputSha256": "cfe4582373a2be8f114c563505fc884683865a93bae47ec182bc3f7dc473088e",
+        "effectiveSelfSlots": [
+          {
+            "slot": 34,
+            "class": "Zombie",
+            "method": "Die",
+            "address": "0x180705d90"
+          },
+          {
+            "slot": 35,
+            "class": "Zombie",
+            "method": "DieEvent",
+            "address": "0x1803ed8e0",
+            "body": "RET"
+          }
+        ],
+        "sourceOnDestroy": "No Entity/Zombie/Doll OnDestroy declared in current source inventory",
+        "scope": "ordinary authored source mode0 only; no unsupported world event/Travel lifecycle; direct reason2 branch and inherited empty DieEvent; no engine-runtime visual equivalence claim"
+      },
+      "canonicalProofSha256": "bb1fb96e0227c350bf5901e200cada568a7e16520a2be19a79106baf898d529b"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 48,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourcePrefabSha256": "d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a",
+      "sourceModelSha256": "78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87",
+      "sourceParticleFileId": 198215879266689626,
+      "sourceRendererFileId": 199689364072382846,
+      "serializedParticleSha256": "90c2f39475326a3d646ebc93f1f0154bdcb68f8f77c24b415d8f995df0ad2301",
+      "serializedRendererSha256": "d2c3a5fa7b01919debc88df45e3911c956843c17a414935fbc82cb4b8028e099",
+      "nodePath": "LoseHead",
+      "resourceKind": 8122,
+      "defaultEmissionEnabled": true,
+      "effectSha256": "1ea455a2381bb6e755567696cb37f253c22f30f86c2d8ce25ad6b2a0aa4c7401"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 48,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourcePrefabSha256": "d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a",
+      "sourceModelSha256": "78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87",
+      "sourceParticleFileId": 198743393880019028,
+      "sourceRendererFileId": 199094320201520353,
+      "serializedParticleSha256": "a28642356035c16d0d90ec0c1c1f2f3f1e7f44322cd48cf934caef3241d416a7",
+      "serializedRendererSha256": "86b94dd0b4eb11a989f4baa80ba41858428534203bb6bb4d92828a7a31e21301",
+      "nodePath": "LoseArm",
+      "resourceKind": 8123,
+      "defaultEmissionEnabled": true,
+      "effectSha256": "780bc507d4a83230017c7820ec5cb80fb2ea2cc3f733b0fb0dfbb8fee1209a1c"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 48,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourcePrefabSha256": "d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a",
+      "sourceModelSha256": "78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87",
+      "sourceParticleFileId": 198572839542275309,
+      "sourceRendererFileId": 199279359913592680,
+      "serializedParticleSha256": "4df13718757a10bbc54a885c16a7fb4775a259831bd6e37550026eb7ade778a0",
+      "serializedRendererSha256": "12d460525431b2a4f62b62bcf9c5f00a13d811d3ebe973ff77cb4b1591130bb9",
+      "nodePath": "LoseCone",
+      "resourceKind": 8124,
+      "defaultEmissionEnabled": true,
+      "effectSha256": "5cef54f449b56c4b3c0e1be5a1bd1afe35ec669a6e4d4a8bee0f4064276ec3a8"
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 103,
+      "sourcePrefab": "Resources/zombies/_prefab/WallNutZombie.prefab",
+      "sourcePrefabSha256": "153c5bdb96f4ef2722b0c7711af772611c67b3c536cab054609a72b7df02bf07",
+      "sourceModelSha256": "e642bb4ec8d34948182c31edd267329254e2bc518cddd181820b53f9f8353156",
+      "sourceParticleFileId": 198000955326284023,
+      "sourceRendererFileId": 199397768327470545,
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "nodePath": "LoseArm",
+      "resourceKind": 8147,
+      "effectSha256": "9c6ee597ef51342f869e497f211ea98f10f66977b8aa62167d8d4932290ed11e",
+      "defaultEmissionEnabled": true
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 106,
+      "sourcePrefab": "Resources/zombies/_prefab/BucketNutZombie.prefab",
+      "sourcePrefabSha256": "a2a212973b9a6b6c498ec81ecf1061e60b66d310ce578fca643fed6a0e6e38ff",
+      "sourceModelSha256": "08e5d5b85c18fefbe390063bdca0daf06639e0f706b583627e6d0a768e4f36d7",
+      "sourceParticleFileId": 198632746491512912,
+      "sourceRendererFileId": 199719342369648492,
+      "serializedParticleSha256": "088386a8459160f351155c6f80e4c31fe774e3e8aed67cf828915533648c2936",
+      "serializedRendererSha256": "346b8e25c55d251c304471aecd3bb53c492aefd09d39009a0db9cf47a6917657",
+      "nodePath": "LoseArm",
+      "resourceKind": 8148,
+      "effectSha256": "429d24c66dc4fb637cf285871a647485482ecb93abd3da93b6ca85c409734054",
+      "defaultEmissionEnabled": true
+    },
+    {
+      "status": "Passed",
+      "sourceZombieKind": 107,
+      "sourcePrefab": "Resources/zombies/_prefab/CherryNutZombie.prefab",
+      "sourcePrefabSha256": "af63daed5f790e1dc006fb605dd33a7d4992657eb5d3495faff4791cd8d0c2bc",
+      "sourceModelSha256": "fc12b1bd9f8ca3b456da6bdd387a85c3462825e6a7eb59de835bc7a68ca72bd9",
+      "sourceParticleFileId": 198689364072382846,
+      "sourceRendererFileId": 199043919389829319,
+      "serializedParticleSha256": "f4c479584677a83650ed77fd86b65eddabc56e597b42a0c98f8c9859bba736e6",
+      "serializedRendererSha256": "86b94dd0b4eb11a989f4baa80ba41858428534203bb6bb4d92828a7a31e21301",
+      "nodePath": "LoseArm",
+      "resourceKind": 8149,
+      "effectSha256": "373ac3df7ad0ba6c84e49f7d379f55a073313dc3e9e03435555fdda4264707ce",
+      "defaultEmissionEnabled": true
     }
   ],
   "resources": [
@@ -414,6 +1178,60 @@
       "status": "Passed",
       "package": "8121/effect.json",
       "effectSha256": "ef4cb65555fd628a3fef55e46b2950b3d54126573a21d6a5ab3a1230607caaf3"
+    },
+    {
+      "resourceKind": 8114,
+      "status": "Passed",
+      "package": "8114/effect.json",
+      "effectSha256": "cd5c2fb46e1a4b1f9f29a06ca72b855fa4c4b38a0f05f79c2b99e35196f9a2ac"
+    },
+    {
+      "resourceKind": 8116,
+      "status": "Passed",
+      "package": "8116/effect.json",
+      "effectSha256": "0c8c0a51f0de49608cc0756bffa0559c79e4f900b8fb79bc1c3266a082aed824"
+    },
+    {
+      "resourceKind": 8118,
+      "status": "Passed",
+      "package": "8118/effect.json",
+      "effectSha256": "cee7d06d4d6dd39d543f50b95b73295d042ac78f674486a87c83805447cd2ea4"
+    },
+    {
+      "resourceKind": 8122,
+      "status": "Passed",
+      "package": "8122/effect.json",
+      "effectSha256": "1ea455a2381bb6e755567696cb37f253c22f30f86c2d8ce25ad6b2a0aa4c7401"
+    },
+    {
+      "resourceKind": 8123,
+      "status": "Passed",
+      "package": "8123/effect.json",
+      "effectSha256": "780bc507d4a83230017c7820ec5cb80fb2ea2cc3f733b0fb0dfbb8fee1209a1c"
+    },
+    {
+      "resourceKind": 8124,
+      "status": "Passed",
+      "package": "8124/effect.json",
+      "effectSha256": "5cef54f449b56c4b3c0e1be5a1bd1afe35ec669a6e4d4a8bee0f4064276ec3a8"
+    },
+    {
+      "resourceKind": 8147,
+      "status": "Passed",
+      "package": "8147/effect.json",
+      "effectSha256": "9c6ee597ef51342f869e497f211ea98f10f66977b8aa62167d8d4932290ed11e"
+    },
+    {
+      "resourceKind": 8148,
+      "status": "Passed",
+      "package": "8148/effect.json",
+      "effectSha256": "429d24c66dc4fb637cf285871a647485482ecb93abd3da93b6ca85c409734054"
+    },
+    {
+      "resourceKind": 8149,
+      "status": "Passed",
+      "package": "8149/effect.json",
+      "effectSha256": "373ac3df7ad0ba6c84e49f7d379f55a073313dc3e9e03435555fdda4264707ce"
     }
   ]
 }

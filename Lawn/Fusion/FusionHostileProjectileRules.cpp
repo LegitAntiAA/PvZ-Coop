@@ -73,6 +73,30 @@ FusionSuperCherryPlantPlan PlanFusionSuperCherryPlantHit(uint16_t kind,bool cove
     default:return {FusionSuperCherryPlantEffect::Damage,1000};
     }
 }
+bool TryPlanFusionSource41SuperCherryPlantHit(uint16_t kind,bool caltrop,bool flying,
+    bool cover,bool graph,FusionSuperCherryPlantPlan& out)
+{
+    if(!FusionFindPlant(kind))return false;
+    FusionSuperCherryPlantPlan result;
+    // TypeMgr checks precede effect101 recovery; source callers retain this
+    // distinction even when another explicit Ignore case has that recovery.
+    if(caltrop||flying||kind==12||kind==301||kind==366||kind==921||kind==1095){out=result;return true;}
+    if(kind==903||kind==922||kind==1003||kind==1164||kind==1169)
+        result={FusionSuperCherryPlantEffect::Heal,200}; // ChargeByCherry5229F0 is virtual Recover(200,15,true,false).
+    else if(kind==1243||kind==5005)return false; // CherryPot/DragonPot RecoverAll(false), not body-only heal.
+    else if(cover)result={};
+    else
+    {
+        int amount=kind==911&&graph?500:1000;
+        switch(kind)
+        {
+        case 935:case 940:case 942:case 985:case 991:case 1020:case 1028:case 1029:
+        case 1096:case 1097:case 1152:case 1159:case 1160:case 1211:case 1253:case 1306:case 1315:amount=500;break;
+        }
+        result={FusionSuperCherryPlantEffect::Damage,amount};
+    }
+    out=result;return true;
+}
 bool TryPlanFusionSuperCherryRebound(uint16_t kind,bool running,bool pot,int& damage)
 {
     if(!running||(kind!=931&&kind!=1131))return false;

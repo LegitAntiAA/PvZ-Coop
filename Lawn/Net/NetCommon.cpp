@@ -17,7 +17,7 @@
 #include <thread>
 #include <windows.h>
 
-const uint32_t LawnNet::NET_PROTOCOL_VERSION = 82; // Source4.1 shared tap/shooter and NPC catalog cohort.
+const uint32_t LawnNet::NET_PROTOCOL_VERSION = 84; // Source4.1 shared family state and expanded actor cohort.
 
 bool LawnNet::NetNormalizeUtf8(const std::string& theInput, size_t theMaxBytes,
 	size_t theMaxCodePoints, bool theAllowSpaces, std::string& theOutput, bool theTrim)

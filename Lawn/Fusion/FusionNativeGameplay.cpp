@@ -1,4 +1,11 @@
+#include "FusionNativeSourceDamage315.h"
+#include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
+#include "FusionNativeChomper268.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeStar269.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionSourceBlow41Rules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNativeBossRoom366.h"
 #include "FusionNativeTravelBuff369.h"
@@ -146,7 +153,7 @@ bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
         room(effects->mAttachmentHolder->mAttachments,count*heads);
 }
 bool WaterKind(uint16_t kind)
-{ return (FusionUsesSource41Plant(kind)&&FusionSource41SmallPuffWaterPlant(kind))||kind==12||kind==19||kind==1077||kind==1078||kind==1086||kind==1101||IsFusionWater268WaterPlant(kind); }
+{ return (FusionUsesSource41Plant(kind)&&(FusionSource41SmallPuffWaterPlant(kind)||SourceSquash41WaterKind(kind)))||kind==12||kind==19||kind==1077||kind==1078||kind==1086||kind==1101||IsFusionWater268WaterPlant(kind); }
 bool TerrainAllows(Board* board,int column,int row,uint16_t kind,const PlantsOnLawn& cell,const Plant* replaced=nullptr)
 {
     const auto tile=board->GetGridSquareTypeAt(column,row);
@@ -654,6 +661,12 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     // All ordinary rejection checks precede allocation/RNG and parent removal.
     // The real factory initializes a fresh ability state/token before commit.
     std::string visualError;
+    if(FusionUsesSource41Plant(result)&&SourceReactive41MainKind(result)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&SourceUmbrella41MainKind(result)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&FusionShulkCore41Kind(result)&&!NativeShulk41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&SourceSniper41Kind(result)&&!NativeSourceSniper41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&FindSourceStar41(result)&&!NativeSourceStar41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&SourceBlover41Kind(result)&&!NativeSourceBlover41WorldSupported(board))return nullptr;
     if (!EnsureNativePlantVisuals(board,result,&visualError))
     {
         LawnNet::NetTrace("Fusion native placement resource admission rejected kind=%u error=%s",result,visualError.c_str());

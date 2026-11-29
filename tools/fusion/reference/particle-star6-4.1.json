@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "profile": "source41-star6-identity-factories",
+  "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "enumScriptSha256": "1cce88ca9ae349559f87a5f845782128f68a6439e2a9d364a41a32018b8de000",
+  "methodMapSha256": "d280657ef0673d4ef43d6004104ce3393f1a772f9dd32878ebbf9598a36fa337",
+  "records": [
+    {
+      "kind": 41,
+      "enumName": "BombKirov",
+      "sourcePrefab": "Resources/particle/prefabs/BombKirov.prefab",
+      "sourcePrefabGuid": "34bec135c05974e429081ec5ddc41e8f",
+      "sourcePrefabSha256": "2267c0ff086829a1f71ce05320e9c2aa11040f5081a7977c8961f6a1648d2557",
+      "callers": [
+        {
+          "address": "0x180b118e0",
+          "route": "direct"
+        },
+        {
+          "address": "0x180b11760",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 45,
+      "enumName": "PickaxeStarSplat",
+      "sourcePrefab": "Resources/particle/prefabs/PickaxeStarSplat.prefab",
+      "sourcePrefabGuid": "5be56a4e17ac2ee4187bb3cf6dfc804c",
+      "sourcePrefabSha256": "358d11d21ac4db187953a164ac8e715c63698364ce1fcc8a5804a86ed47a0339",
+      "callers": [
+        {
+          "address": "0x180424d70",
+          "route": "direct"
+        },
+        {
+          "address": "0x180424c50",
+          "route": "direct"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "address": "0x1804ca480",
+      "method": "ParticleManager$$SetParticle",
+      "codeSha256": "dd0602a689d3ccea760c8c932834dd0b928329df080ed39beb56c2e4c2f86534"
+    },
+    {
+      "address": "0x1804c9ff0",
+      "method": "ParticleManager$$CreateParticle",
+      "codeSha256": "06f873b56f485df9c5d38ab92cb65782b9aa51e3397a96aac0b1b88517c772e6"
+    },
+    {
+      "address": "0x180753380",
+      "method": "ResourcesManager$$.ctor",
+      "codeSha256": "fbab7b75de656614eb1017c9c7c877ec89373d9fde5fb7580479bc51ddfb8898"
+    },
+    {
+      "address": "0x180c68650",
+      "method": "Core.Lawnf$$GetDict<Int32Enum, object>",
+      "codeSha256": "41cd7837837454eae99c716e52718533505ca38b6c0f05700ea25ac0e092c755"
+    },
+    {
+      "address": "0x18044ea20",
+      "method": "CreateParticle$$SetParticle",
+      "codeSha256": "9339e215ea94086f0b94722d7f7e89fd92338d62b01653a94fe60a1ab57349b4"
+    },
+    {
+      "address": "0x18071b1c0",
+      "method": "GameAPP$$LoadParticle",
+      "codeSha256": "a6df0e77fb8cd506be5774e45ae3bae104bba661b30a6494e6c8ccdd36b0130e"
+    },
+    {
+      "address": "0x180424d70",
+      "method": "Bullet_pickaxeStar$$HitZombie",
+      "codeSha256": "ebc80cbc4018775c804b8f946a8fc387f089d85bf2b8acb37402ff2b2f75752a"
+    },
+    {
+      "address": "0x180424c50",
+      "method": "Bullet_pickaxeStar$$HitLand",
+      "codeSha256": "0be5bf5575c51bdc05cd83dbbb46feb7abf8a216ab6690d3e23419e3d8531cd0"
+    },
+    {
+      "address": "0x180b118e0",
+      "method": "Bullet_jackboxStar$$HitZombie",
+      "codeSha256": "10dd0b2b93346c7e371a6aa4442010bf8903741e69a3b0598eb92e191bf862a3"
+    },
+    {
+      "address": "0x180b11760",
+      "method": "Bullet_jackboxStar$$HitLand",
+      "codeSha256": "6eb0bc384a90d8ece947e2e2cdae2d428a945e9a3104498243bf5c755a1d3daf"
+    }
+  ]
+}

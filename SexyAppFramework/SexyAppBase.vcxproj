@@ -674,6 +674,7 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionAttributeClock41Rules.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionFurnace41Rules.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeAttributeClock41.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeReactive41.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeFurnace41.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGeometry.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeUmbrella.cpp" />

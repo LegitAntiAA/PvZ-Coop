@@ -2,6 +2,8 @@
 #include "FusionNativeLadder355.h"
 #include "FusionNativeDayZombie273.h"
 #include "FusionNativeDayZombie273Bridge.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceLifecycle313.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
 #include "FusionNativeZombieVisual.h"
@@ -267,14 +269,43 @@ bool ApplyNativeDayZombie273Armor(Zombie* z,int damage,int& overkill,const Nativ
     if(!s||s->dollFalling||!TryStepFusionDayZombie273Armor(kind,z->mHelmHealth,damage,after,excess))return true;
     if(FusionDayZombie273Doll(kind)&&z->mHelmHealth>0&&!after)
     {
+        const bool source41=FusionUsesSource41Zombie(kind);
+        if(source41&&!NativeSourceDamage41WorldSupported(z->mBoard))return true;
         uint16_t childKind=0;float x=0,y=0;
         if(!hooks.prepareDollFall||!hooks.finishDollFall||!hooks.prepareDollFall(z)||
             !TryGetFusionDayZombie273DollChild(kind,childKind)||
             !FusionDayZombie273DollCanFall(z->mBoard->mZombies.mSize,z->mBoard->mZombies.mMaxSize)||
-            !GetNativeSourceZombie269NodePoint(z,"Shadow",x,y)||!EnsureNativeSourceEffect269(z->mBoard,11))return true;
+            !GetNativeSourceZombie269NodePoint(z,"Shadow",x,y)||
+            !(source41?EnsureNativeNpc41Effect(z->mBoard,11):EnsureNativeSourceEffect269(z->mBoard,11)))return true;
         NativeSourceZombieSpawnRequest request;request.kind=childKind;request.row=z->mRow;request.fromWave=z->mFromWave;
         request.positioned=true;request.shadowX=x;request.friendly=z->mMindControlled;
+        // Capture before the real child factory; source callbacks may retire an owner.
+        auto* app=z->mApp;auto* board=z->mBoard;const auto uid=board->mZombies.DataArrayGetID(z);
+        const auto epoch=GetNativeContext(board)->epoch;const auto serial=GetNativeContextLifetimeSerial41(board);
+        const auto token=GetNativeSourceZombieData(z)->instanceToken;
+        const auto current=[&]() -> Zombie* {if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return nullptr;
+            const auto* c=GetNativeContext(board);if(!c||c->epoch!=epoch)return nullptr;auto* p=board->mZombies.DataArrayTryToGet(uid);
+            const auto* d=GetNativeSourceZombieData(p);return p&&!p->mDead&&d&&d->kind==kind&&d->instanceToken==token?p:nullptr;};
         s->dollFalling=true;auto* child=SpawnNativeSourceZombie(z->mBoard,request);
+        if(source41)
+        {
+            z=current();if(!z)return true;
+            if(!child){if(auto* state=EditNativeDayZombie273(z))state->dollFalling=false;return true;}
+            const auto childUid=board->mZombies.DataArrayGetID(child);const auto* childData=GetNativeSourceZombieData(child);
+            if(!childData||childData->kind!=childKind||child->mDead)return true;
+            const auto childToken=childData->instanceToken;
+            z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;
+            CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);
+            // SummonZombie6802A0 uses Entity.axis (Shadow), not the visual root.
+            float axisX=x,axisY=y;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",axisX,axisY))return true;
+            SpawnNativeNpc41Effect(board,11,axisX,axisY-float(GetNativeFusionPixelsY(board)),z->mRenderOrder,true);
+            z=current();if(!z)return true;
+            child=board->mZombies.DataArrayTryToGet(childUid);childData=GetNativeSourceZombieData(child);
+            if(!child||child->mDead||!childData||childData->instanceToken!=childToken||childData->kind!=childKind)return true;
+            // Source67FF40: SummonZombie -> Cone.FirstArmorFall -> virtual Die(2).
+            // The finite ownerDestroyedBeforeRender proof accounts for Cone's PS.
+            hooks.finishDollFall(z,child);overkill=0;return true;
+        }
         if(!child){s->dollFalling=false;return true;}
         z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;
         float rootX=x,rootY=y;GetNativeSourceZombie269NodePoint(z,"",rootX,rootY);

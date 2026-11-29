@@ -880,6 +880,78 @@ bool Update(LawnApp*a){if(a->mCoopSmokeResultWritten)return true;if(n.stage!=13&
 }
 }
 
+namespace Shulk112 {
+struct State {
+ int stage=0,index=0,playing=-1,shield=-1,shieldTick=-1,shieldSteps=0,pauseTick=0;uint32_t started=0,sample=0,pauseAt=0,shotUID=0,diagnosticAt=0;
+ bool born=false,enemyBorn=false,shot12=false,shot5=false,hit=false,pauseSent=false,resumeSent=false,cleaned=false,logged=false;
+ Ref plant,enemy;uint16_t shot=0;float initial=0,last=0;std::string frozen;
+} h;
+bool Enabled(){const auto*v=std::getenv("PVZ_COOP_SMOKE_FUSION_SHULK112");return v&&!std::strcmp(v,"1");}
+uint16_t Kind(){return h.index?1177:33;}
+uint16_t EnemyKind(){return h.index?1:41;}
+std::string Label(const char* suffix){return "shulk112_"+std::to_string(h.index)+"_"+suffix;}
+Zombie* Enemy(Board*b){Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&z->mNetId==h.enemy.id)if(const auto*d=GetNativeSourceZombieData(z);d&&d->instanceToken==h.enemy.token)return z;return nullptr;}
+bool Owned(const NativeProjectileData*d){return d&&d->sourceRevision41&&d->kind==94&&d->sourceFromType41==1177;}
+bool Draw(LawnApp*a,Plant*p,Projectile*q,const char* phase){Sexy::MemoryImage im(a);im.Create(320,320);im.Clear();Sexy::Graphics g(&im);g.mTransX=g.mTransY=160;
+ if(!Require(a,q?DrawNativeFusionProjectile(&g,q):DrawNativeFusionPlant(&g,p),"Shulk112 actual source Draw refused"))return false;int alpha=0;if(const auto*b=im.GetBits())for(int i=0;i<320*320;++i)alpha+=bool(b[i]&0xff000000);
+ if(!Require(a,alpha>8,"Shulk112 actual source Draw blank"))return false;NetTrace("SMOKE_SHULK112_DRAW role=%s index=%d kind=%u plant=%u token=%u projectile=%u phase=%s alpha=%d actualNativeDraw=1",Role(a),h.index,Kind(),h.plant.id,h.plant.token,q?q->mNetId:0,phase,alpha);return true;}
+bool Setup(LawnApp*a){auto*b=a->mBoard;
+ if(a->NetIsHost()&&!h.born){NativePlantData d;d.kind=Kind();d.owner=LawnNet::NET_SHARED_OWNER;auto*p=b->AddPlant(2,2,GetNativeSeedForPlant(d.kind),SEED_NONE,&d);if(!Require(a,p&&GetNativePlantData(p),"Shulk112 disclosed ordinary free AddPlant refused"))return false;h.born=true;}
+ auto*p=At(b,2,2,Kind());const auto*d=GetNativePlantData(p);if(!p||!d)return false;
+ if(!Require(a,FusionUsesSource41Plant(Kind())&&d->owner==LawnNet::NET_SHARED_OWNER&&!d->packetId&&d->firstParent==kFusionNoPlant&&d->secondParent==kFusionNoPlant&&p->mPlantHealth==300&&p->mPlantMaxHealth==300&&d->sourceDamage41.ready&&NativePlantSourceAttribute41Valid(*d)&&d->sourceAttribute41.maximum==-1.f,"Shulk112 real factory provenance/HP/attribute differs"))return false;
+ h.plant={p->mNetId,d->instanceToken};h.shield=d->sourceDamage41.shield;
+ NetTrace("SMOKE_SHULK112_SETUP role=%s index=%d kind=%u plant=%u token=%u hp=%d shield=%d remaining=%.9g maximum=-1 mode=0 level=1 validation=0 freeFactory=1 paidAcquisition=0 HPWrites=0 clockWrites=0 RNGWrites=0",Role(a),h.index,Kind(),h.plant.id,h.plant.token,p->mPlantHealth,h.shield,d->sourceAttribute41.remaining);
+ return Draw(a,p,nullptr,"plant");}
+bool Shield(LawnApp*a){auto*p=PlantByRef(a->mBoard,h.plant);const auto*d=GetNativePlantData(p);if(!Require(a,p&&d&&p->mPlantHealth==300&&NativePlantSourceAttribute41Valid(*d),"Shulk112 shield probe lost unchanged live generation/clock"))return false;
+ const int shield=d->sourceDamage41.shield;if(h.shield<0){h.shield=shield;return true;}if(shield==h.shield)return true;
+ if(!Require(a,shield-h.shield==5,"Shulk112 source .5s shield increment differs from5"))return false;const int elapsed=h.shieldTick<0?-1:a->mBoard->mMainCounter-h.shieldTick;
+ if(a->NetIsHost()&&h.shieldTick>=0&&!Require(a,elapsed>=50&&elapsed<=51,"Shulk112 natural source .5s callback cadence differs"))return false;
+ NetTrace("SMOKE_SHULK112_SHIELD role=%s index=%d plant=%u token=%u before=%d after=%d remaining=%.9g elapsedNative=%d naturalAttribute=1",Role(a),h.index,h.plant.id,h.plant.token,h.shield,shield,d->sourceAttribute41.remaining,elapsed);
+ h.shield=shield;h.shieldTick=a->mBoard->mMainCounter;++h.shieldSteps;return true;}
+bool Victim(LawnApp*a){auto*b=a->mBoard;
+ if(a->NetIsHost()&&!h.enemyBorn){NativeSourceZombieSpawnRequest q;q.kind=EnemyKind();q.row=2;q.fromWave=0;q.positioned=true;q.shadowX=h.index?float(b->GetCellCenterX(8,2)):float(b->GetCellCenterX(2,2)+.6*kFusionBasePixelsX);auto*z=SpawnNativeSourceZombie(b,q);const auto*d=GetNativeSourceZombieData(z);
+  if(!Require(a,z&&d&&d->health==FusionFindZombieStats(q.kind)->maxHealth,"Shulk112 genuine positioned full-HP source victim refused"))return false;h.enemyBorn=true;}
+ Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&z->mRow==2)if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==EnemyKind()){h.enemy={z->mNetId,d->instanceToken};break;}
+ z=Enemy(b);if(!z)return false;const auto*d=GetNativeSourceZombieData(z);h.initial=h.last=float(FusionFindZombieStats(EnemyKind())->maxHealth);
+ if(!Require(a,d&&d->kind==EnemyKind()&&z->mBodyMaxHealth==h.initial&&!z->mHelmMaxHealth&&!z->mShieldMaxHealth&&!z->mMindControlled,"Shulk112 actual source victim stats/generation differ"))return false;
+ NetTrace("SMOKE_SHULK112_VICTIM role=%s index=%d kind=%u id=%u token=%u initial=%.9g observed=%.9g genuineFactory=1 positionedFactory=1 HPWrites=0",Role(a),h.index,EnemyKind(),h.enemy.id,h.enemy.token,h.initial,d->health);return true;}
+bool Observe(LawnApp*a){auto*b=a->mBoard;auto*p=PlantByRef(b,h.plant);auto*z=Enemy(b);const auto*pd=GetNativePlantData(p);const auto*zd=GetNativeSourceZombieData(z);
+ if(!Require(a,p&&pd&&pd->kind==Kind()&&z&&zd&&zd->kind==EnemyKind(),"Shulk112 combat lost same-generation real actors"))return false;
+ if(h.index){Projectile*q=nullptr;while(b->IterateProjectiles(q))if(!q->mDead&&Owned(GetNativeProjectileData(q))){const auto*d=GetNativeProjectileData(q);
+  if(!Require(a,d->damage==16&&(d->sourceMovingWay41==12||d->sourceMovingWay41==5)&&q->mNetGhost==a->NetIsClient(),"Shulk112 actual source94 damage/report/way/ghost differs"))return false;
+  if(!h.shot&&d->sourceMovingWay41==12){h.shot=q->mNetId;h.shotUID=b->mProjectiles.DataArrayGetID(q);h.shot12=true;if(!Draw(a,nullptr,q,"way12"))return false;NetTrace("SMOKE_SHULK112_LEAF role=%s projectile=%u localUID=%u source=94 from=1177 damage=16 way=12 ghost=%d naturalTimedShot=1",Role(a),h.shot,h.shotUID,q->mNetGhost?1:0);}
+  if(q->mNetId==h.shot&&d->sourceMovingWay41==5&&!h.shot5){if(!Require(a,b->mProjectiles.DataArrayGetID(q)==h.shotUID&&d->specialType==2&&q->mMotionType==MOTION_STAR,"Shulk112 source12-to5 changed local generation/motion"))return false;h.shot5=true;if(!Draw(a,nullptr,q,"way5"))return false;NetTrace("SMOKE_SHULK112_LEAF role=%s projectile=%u localUID=%u source=94 from=1177 damage=16 way=5 ghost=%d sameGeneration=1",Role(a),h.shot,h.shotUID,q->mNetGhost?1:0);}
+ }}
+ if(zd->health<h.last){const float loss=h.last-zd->health;if(!Require(a,loss>0&&std::fmod(loss,h.index?16.f:8.f)==0.f,"Shulk112 isolated natural victim debit differs from source damage"))return false;
+  NetTrace("SMOKE_SHULK112_DEBIT role=%s index=%d target=%u token=%u before=%.9g after=%.9g natural=1 isolatedEmitter=%u sameGeneration=1",Role(a),h.index,h.enemy.id,h.enemy.token,h.last,zd->health,Kind());h.last=zd->health;}
+ if(h.index&&h.shot12&&h.shot5&&!h.hit&&h.initial-h.last>=16){bool pair=false;if(a->NetIsHost()){const auto&hits=GetNativeContext(b)->rollingHits;const auto it=hits.find(h.shotUID);pair=it!=hits.end()&&it->second.contains(uint32_t(b->mZombies.DataArrayGetID(z)));if(!Require(a,pair,"Shulk112 leaf way5 lacks actual full-UID source hit pair"))return false;}
+  h.hit=true;NetTrace("SMOKE_SHULK112_HIT role=%s projectile=%u localUID=%u target=%u token=%u before=%.9g after=%.9g source94=1 from1177=1 damage16=1 way12to5=1 hostFullUIDPair=%d",Role(a),h.shot,h.shotUID,h.enemy.id,h.enemy.token,h.initial,h.last,pair?1:0);}
+ return true;}
+bool Done(){return h.index?h.hit:h.initial-h.last>=16;}
+std::string Frozen(LawnApp*a){auto*p=PlantByRef(a->mBoard,h.plant);auto*z=Enemy(a->mBoard);const auto*d=GetNativePlantData(p);const auto*t=GetNativeSourceZombieData(z);if(!p||!d||!z||!t)return {};LawnNet::NetBuffer out;
+ out.WriteU16(p->mNetId);out.WriteU32(d->instanceToken);out.WriteU16(d->kind);out.WriteI32(p->mPlantHealth);out.WriteI32(d->sourceDamage41.shield);out.WriteF32(d->sourceAttribute41.remaining);out.WriteF32(d->sourceAttribute41.last);out.WriteU16(z->mNetId);out.WriteU32(t->instanceToken);out.WriteF32(t->health);out.WriteU16(h.shot);
+ if(h.shot){auto*q=Three1055::Shot(a->mBoard,h.shot);const auto*v=GetNativeProjectileData(q);if(!q||!v)return {};out.WriteU8(v->sourceMovingWay41);out.WriteI32(q->mProjectileAge);}return Mutable1425::Hash(out);}
+bool Gone(Board*b){if(PlantByRef(b,h.plant)||Enemy(b))return false;Projectile*p=nullptr;while(b->IterateProjectiles(p))if(!p->mDead&&Owned(GetNativeProjectileData(p)))return false;return true;}
+bool Update(LawnApp*a){if(a->mCoopSmokeResultWritten)return true;if(!h.started)h.started=GetTickCount();if(GetTickCount()-h.started>120000){NetTrace("SMOKE_SHULK112_MISSING role=%s index=%d stage=%d shieldSteps=%d loss=%.9g leaf12=%d leaf5=%d hit=%d",Role(a),h.index,h.stage,h.shieldSteps,h.initial-h.last,h.shot12,h.shot5,h.hit);a->CoopSmokeFail("Shulk112 bounded natural shield/melee/leaf proof missing");return true;}
+ if(!a->mNetManager||!a->mNetManager->IsActive())return true;a->mCoopSmokePeerReady=true;
+ if(h.stage==0){if(a->mNetManager->GetPlayerCount()!=2)return true;if(a->NetIsClient()){Send(a,"S273_SHULK112_BEGIN");h.stage=1;}else if(Has(a,1,"S273_SHULK112_BEGIN")){if(!Require(a,a->StartFusionSourceAdventure(1,false),"Shulk112 actual source Adventure boot failed"))return true;h.stage=1;}return true;}
+ auto*b=a->mBoard;const auto*c=GetNativeContext(b);if(!b||!c)return true;if(GetTickCount()-h.diagnosticAt>2000){h.diagnosticAt=GetTickCount();auto*q=a->mSeedChooserScreen;NetTrace("SMOKE_SHULK112_WAIT role=%s stage=%d scene=%d chooser=%d mouse=%d flight=%d cutsceneChoosing=%d phase=%d adventure=%d",Role(a),h.stage,int(a->mGameScene),q!=nullptr,q?q->mMouseVisible:0,q?q->mSeedsInFlight:-1,b->mCutScene?b->mCutScene->mSeedChoosing:0,int(c->selection.State().phase),c->adventure.enabled);}if(!World(a))return true;if(!Require(a,c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->sourceCampaign41Key.level==1&&!c->validation&&c->sourceDamageProfile41==LawnFusionGenerated41::SourceDamage41WorldProfile::OrdinaryAdventureDefault,"Shulk112 authored source0/level1 profile differs"))return true;
+ if(h.stage==1){if(Choose(a))h.stage=2;}
+ else if(h.stage==2){if(c->selection.State().phase!=FusionBankPhase::Choosing||Three1055::Ready(a))h.stage=3;}
+ else if(h.stage==3){if(c->selection.State().phase!=FusionBankPhase::Playing||a->mSeedChooserScreen||a->mGameScene!=SCENE_PLAYING)return true;if(h.playing<0){h.playing=a->mAppCounter;return true;}if(a->mAppCounter==h.playing)return true;if(!h.plant.id&&!Setup(a))return true;if(Capture(a,Label("setup").c_str())&&Barrier(a,"SH112_SETUP_"+std::to_string(h.index))){h.shield=-1;h.stage=4;}}
+ else if(h.stage==4){if(!Shield(a))return true;if(h.shieldSteps>=2&&Barrier(a,"SH112_SHIELD_"+std::to_string(h.index)))h.stage=5;}
+ else if(h.stage==5){if(!h.enemy.id&&!Victim(a))return true;if(!Observe(a))return true;if(a->NetIsHost()&&Done()&&!h.pauseSent)h.pauseSent=Escape(a);if(b->mPaused)h.stage=6;}
+ else if(h.stage==6){if(!b->mPaused||!Observe(a))return true;if(!h.pauseAt){h.pauseAt=GetTickCount();h.sample=Samples(a);return true;}if(h.frozen.empty()){if(Samples(a)-h.sample<5)return true;if(!Require(a,Done(),"Shulk112 peer missed natural debit/source leaf transition"))return true;h.frozen=Frozen(a);h.pauseTick=b->mMainCounter;h.pauseAt=GetTickCount();h.sample=Samples(a);return true;}
+  if(Samples(a)-h.sample<5||GetTickCount()-h.pauseAt<500)return true;if(!Require(a,!h.frozen.empty()&&Frozen(a)==h.frozen&&b->mMainCounter==h.pauseTick,"Shulk112 paused canonical generation/HP/shield/clocks changed"))return true;
+  if(!h.logged){NetTrace("SMOKE_SHULK112_PAUSE role=%s index=%d hash=%s canonicalShared=1 localFreeze=1 snapshots=10",Role(a),h.index,h.frozen.c_str());h.logged=true;}if(Capture(a,Label("combat").c_str())&&Capture(a,Label("paused").c_str())&&Barrier(a,"SH112_PAUSE_"+h.frozen))h.stage=7;
+ }else if(h.stage==7){if(a->NetIsHost()&&!h.cleaned){if(auto*p=PlantByRef(b,h.plant))p->Die(255);if(auto*z=Enemy(b))z->DieNoLoot();Projectile*q=nullptr;while(b->IterateProjectiles(q))if(!q->mDead&&Owned(GetNativeProjectileData(q)))q->Die();h.cleaned=true;}if(!Gone(b))return true;if(Capture(a,Label("retired").c_str())&&Barrier(a,"SH112_RETIRED_"+std::to_string(h.index))){h.sample=Samples(a);h.stage=8;}
+ }else if(h.stage==8){if(a->NetIsHost()&&!h.resumeSent){h.resumeSent=Escape(a);return true;}if(b->mPaused||a->GetDialogCount()||Samples(a)-h.sample<8)return true;if(!Require(a,Gone(b),"Shulk112 owned generations reappeared after cleanup/resume"))return true;
+  if(!Barrier(a,"SH112_CASE_"+std::to_string(h.index)))return true;NetTrace("SMOKE_SHULK112_CASE_COMPLETE role=%s index=%d kind=%u plant=%u token=%u target=%u targetToken=%u shieldSteps=%d naturalMelee=%d sourceLeaf=%d pauseResume=1 postCleanupSnapshots=8 paidAcquisition=0 HPWrites=0 clockWrites=0 RNGWrites=0",Role(a),h.index,Kind(),h.plant.id,h.plant.token,h.enemy.id,h.enemy.token,h.shieldSteps,!h.index,h.index);
+  if(!h.index){const auto started=h.started;h=State{};h.started=started;h.index=1;h.stage=3;return true;}h.stage=9;
+ }else if(h.stage==9){if(!Capture(a,"shulk112_complete")||!Barrier(a,"SH112_COMPLETE"))return true;NetTrace("SMOKE_SHULK112_COMPLETE role=%s plants=2 shieldHalfSecond5=1 naturalMelee8=1 actualLeaf94=1 damage16=1 from1177=1 way12to5=1 actualDrawBoth=1 actualAdventureBoot=1 freeFactory=1 paidAcquisition=0 pauseResume=1 postCleanupSnapshots=8 HPWrites=0 clockWrites=0 RNGWrites=0",Role(a));a->CoopSmokeWriteResult(true,nullptr);}
+ return true;}
+}
+
 namespace Npc4 {
 constexpr std::array<uint16_t,2> Money{41,42},Iron{38,39};
 struct State {
@@ -950,6 +1022,7 @@ bool NetSmokeUpdateFusionAdventure273(LawnApp* a)
     const char* enabled=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273"),*native=std::getenv("PVZ_COOP_SMOKE_FUSION_NATIVE");
     if(!a||!enabled||std::strcmp(enabled,"1")||!native||std::strcmp(native,"1")||!a->CoopSmokeActive()||
         a->mCoopSmokeManifest.mScenario!=NETSMOKE_SCENARIO_FUSION_VALIDATION)return false;
+    if(Shulk112::Enabled())return Shulk112::Update(a);
     if(Npc4::Enabled())return Npc4::Update(a);
     if(Source110::Enabled())return Source110::Update(a);
     if(Furnace41::Enabled())return Furnace41::Update(a);

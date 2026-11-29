@@ -31,8 +31,10 @@ namespace
 {
 bool Current(const Plant* p)
 {
-    return p && p->mBoard && p->mApp && p->mApp->mBoard==p->mBoard && IsNativeFusionBoard(p->mBoard) &&
-        p->mBoard->mBackground==BACKGROUND_1_DAY && p->mIsOnBoard && GetNativePlantData(p);
+    if(!p||!p->mBoard||!p->mApp||p->mApp->mBoard!=p->mBoard||!IsNativeFusionBoard(p->mBoard)||
+       !p->mIsOnBoard||!GetNativePlantData(p))return false;
+    return p->mBoard->mBackground==BACKGROUND_1_DAY||
+        (FusionUsesSource41Plant(GetNativePlantData(p)->kind)&&NativeSourcePlantDamage41WorldSupported(p->mBoard));
 }
 bool Host(const Plant* p)
 { return Current(p) && !p->mNetGhost && !p->mApp->NetIsClient() && !p->mBoard->mPaused && p->mApp->mGameScene==SCENE_PLAYING; }
@@ -174,7 +176,9 @@ bool GetNativeAction266VisualPose(const Plant* p,const char*& state,float& elaps
 }
 int GetNativeAction266LightContribution(const Plant* receiver)
 {
-    if(!Current(receiver))return 0;int level=0;Plant* p=nullptr;
+    if(!receiver||!receiver->mBoard||!receiver->mApp||receiver->mApp->mBoard!=receiver->mBoard||
+       !IsNativeFusionBoard(receiver->mBoard)||!NativeFusionBackgroundValid(uint8_t(receiver->mBoard->mBackground)))return 0;
+    int level=0;Plant* p=nullptr;
     while(receiver->mBoard->IteratePlants(p))
     {
         const auto* d=GetNativePlantData(p);

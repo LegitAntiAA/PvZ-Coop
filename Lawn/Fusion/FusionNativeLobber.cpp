@@ -172,7 +172,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     const bool ordinary41=source41&&FusionSource41LobberProjectile(kind);
     if(source41&&((!kernel41&&!generated41&&!ordinary41)||enhanced||variant||damage<0||!NativeSourceDamage41WorldSupported(board)||
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
-        !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||launch.accelerationY<=0||
+        !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||(launch.accelerationY<0||(launch.accelerationY==0&&!(kind==59&&fromType==-1)))||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
     if(kernel41&&!EnsureNativeGeneratedKernel41Effects(board,kind))return nullptr;
     if(generated41&&!PrepareNativeGeneratedLobber41(board,kind))return nullptr;
@@ -568,8 +568,6 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
     float sourceSeconds=0;
     if (((kernel41||generated41)&&(!SampleNativeProjectileSourceExist41(projectile,sourceSeconds)||sourceSeconds>20.f||
         FusionLobberExpired(sourceX,0,-10,maximum)))||(!kernel41&&!generated41&&FusionLobberExpired(sourceX,projectile->mProjectileAge,-10,maximum))) { Retire(projectile); return true; }
-    if(kernel41)return NativeGeneratedKernel41Contact(projectile);
-    if(generated41)return NativeGeneratedLobber41Contact(projectile);
     Sexy::Rect rect; GetNativeLobberProjectileRect(projectile,rect);
     auto* context=GetNativeContext(projectile->mBoard);
     const auto generation=projectile->mBoard->mProjectiles.DataArrayGetID(projectile);
@@ -592,6 +590,8 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
             }
         }
     }
+    if(kernel41)return NativeGeneratedKernel41Contact(projectile);
+    if(generated41)return NativeGeneratedLobber41Contact(projectile);
     if (traits->fixedPierceLimit != 1||FusionSource41LobberProjectile(GetNativeProjectileData(projectile)->kind))
     {
         if (!CapturedLimit(projectile,*traits)) { Retire(projectile); return true; }

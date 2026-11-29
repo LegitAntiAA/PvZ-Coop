@@ -1,4 +1,5 @@
 #include "FusionFireActionBatchTests.h"
+#include "../../Lawn/Fusion/FusionSourceBlow41Rules.h"
 #include "../../Lawn/Fusion/FusionFireActionBatchRules.h"
 #include "../../Lawn/Fusion/FusionFireRules.h"
 #include "../../Lawn/Fusion/FusionCherryShooterRules.h"
@@ -138,6 +139,16 @@ FusionFireActionBatchTestResult RunFusionFireActionBatchTests()
     CHECK(TryStepFusionSquashProjectile(1,1,0,1,z,v,bounce)&&z==2&&v==-1&&bounce);
     CHECK(TryStepFusionSquashProjectile(0,2,1,1,z,v,bounce)&&z==2&&v==-3&&bounce);
     CHECK(!TryStepFusionSquashProjectile(0,2,-1,1,z,v,bounce)&&z==2&&v==-3&&bounce);
+
+    SourceBlow41State sourceBlow{0,10,1};float blowX=123;bool removed=true;
+    CHECK(TryStepSourceBlow41Ground(sourceBlow,0,.5f,blowX,removed)&&blowX==.4f&&!removed&&sourceBlow.elapsed==.5f);
+    CHECK(TryStepSourceBlow41Ground(sourceBlow,10,.5f,blowX,removed)&&blowX==10&&removed&&sourceBlow.elapsed==1);
+    sourceBlow.force=1.2f;CHECK(!TryStepSourceBlow41Ground(sourceBlow,0,.01f,blowX,removed));
+    sourceBlow.force=1;CHECK(!TryStepSourceBlow41Ground(sourceBlow,0,-1,blowX,removed));
+    CHECK(!TryStepSourceBlow41Ground(sourceBlow,(std::numeric_limits<float>::infinity)(),.01f,blowX,removed));
+    for(uint16_t kind:{0,1,2,4,9,21,22,23,38,39,41,42,48,55,84,85,103,106,107})CHECK(SourceBlow41GroundKind(kind));
+    for(uint16_t kind:{25,26,29,53,119,205,206,221,236,245,250,327})CHECK(!SourceBlow41GroundKind(kind));
+
 #undef CHECK
     std::printf("Fusion.FireActionBatch checks=%d failures=%d\n",result.mChecks,result.mFailures);
     return result;

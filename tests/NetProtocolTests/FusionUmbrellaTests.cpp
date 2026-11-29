@@ -1,6 +1,9 @@
 #include "FusionUmbrellaTests.h"
 #include "../../Lawn/Fusion/FusionUmbrellaRules.h"
 #include <cmath>
+#include <array>
+#include "../../Lawn/Fusion/FusionSourceUmbrella41.generated.h"
+#include "../../Lawn/Fusion/FusionAttributeClock41Rules.h"
 #include <cstdio>
 #include <initializer_list>
 #include <limits>
@@ -94,5 +97,34 @@ FusionUmbrellaTestResult RunFusionUmbrellaTests()
     CHECK(ApplyFusionUmbrellaPoseEvent(pose,65537,FusionUmbrellaPoseEvent::AllBlockOver) && !pose.blocking);
     CHECK(state.harmless); // Ending the plant pose never clears any projectile hit latch.
     std::printf("[ %s ] Fusion.SourceUmbrella checks=%d failures=%d\n",result.mFailures?" FAILED ":"      OK",result.mChecks,result.mFailures);
+    int damage=99;
+    CHECK(SourceUmbrella41Damage(1131,200,damage)&&damage==280);
+    CHECK(!SourceUmbrella41Damage(975,0,damage)&&damage==280);
+    CHECK(!SourceUmbrella41Damage(1131,2147483647,damage)&&damage==280);
+    CHECK(SourceUmbrella41SelfDamage(1115,4)==150&&SourceUmbrella41SelfDamage(1115,5)==250);
+    CHECK(SourceUmbrella41SelfDamage(1131,5)==150&&SourceUmbrella41SelfDamage(1131,6)==250);
+    CHECK(FusionUmbrellaSelfDamage267(5)==150); // Reference231 unchanged.
+    CHECK(SourceUmbrella41ButterTicks(false)==200&&SourceUmbrella41ButterTicks(true)==400);
+    CHECK(SourceUmbrella41Reinforcement(916,80,damage)&&damage==160);
+    CHECK(SourceUmbrella41Reinforcement(1128,80,damage)&&damage==140);
+    CHECK(!SourceUmbrella41Reinforcement(923,80,damage)&&damage==140);
+    CHECK(SourceUmbrella41NutStage(2666,4000,2)==2);
+    CHECK(SourceUmbrella41NutStage(1333,4000,1)==1);
+    CHECK(SourceUmbrella41NutStage(1332,4000,0)==2);
+    CHECK(SourceUmbrella41NutStage(4000,4000,2)==0);
+    SourceAttributeClock41 c;CHECK(!SourceUmbrella41ClockValid(c));c.ready=true;
+    CHECK(SourceUmbrella41ClockValid(c));SourceAttributeClock41 next;
+    CHECK(TryAssignSourceAttributeCountdown41(c,1.f,next));c=next;
+    int dueCount=0,firstDue=0;
+    for(int step=1;step<=125;++step){SourceAttributeDispatch41 due;CHECK(TryBeginSourceAttributeStep41(c,.01f,next,due));c=next;
+      if(due.due){++dueCount;if(!firstDue)firstDue=step;CHECK(TryFinishSourceAttributeStep41(c,due,next));c=next;}
+      CHECK(SourceUmbrella41ClockValid(c));}
+    CHECK(dueCount==1&&firstDue==101&&c.remaining==0.f); // Actual f32 recurrence, not a100-tick second timer.
+    auto bad=c;bad.remaining=1.0001f;CHECK(!SourceUmbrella41ClockValid(bad));bad=c;bad.maximum=1;CHECK(!SourceUmbrella41ClockValid(bad));
+    bad=c;bad.revision=1;CHECK(!SourceUmbrella41ClockValid(bad));bad=c;bad.completionPending=true;CHECK(!SourceUmbrella41ClockValid(bad));
+    std::array<MiasmaPoint41,4> left{{{0,0},{2,0},{2,2},{0,2}}},right{{{2,1},{3,1},{3,2},{2,2}}};
+    CHECK(SourceUmbrella41PolygonsTouch(left,right));for(auto& v:right)v.x+=.01f;CHECK(!SourceUmbrella41PolygonsTouch(left,right));
+    right[0].x=std::numeric_limits<float>::quiet_NaN();CHECK(!SourceUmbrella41PolygonsTouch(left,right));
+    std::printf("[ %s ] Fusion.Umbrella41 main-family checks=%d failures=%d native=NotExecuted\n",result.mFailures?" FAILED ":"      OK",result.mChecks,result.mFailures);
     return result;
 }

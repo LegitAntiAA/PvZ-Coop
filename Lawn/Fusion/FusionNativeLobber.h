@@ -11,6 +11,7 @@ namespace LawnFusion
 // Shared real Projectile factory for source child volleys and subcontrollers.
 Projectile* EmitNativeLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,bool enhanced,uint8_t variant=0);
+Projectile* EmitNativeSource41LobberChild(Board*,int row,float baseline,const FusionLobberLaunch&,uint16_t kind,int damage,int fromType);
 struct FusionShooterTimingProfile;
 // Root-owned typed source facts/accepted operation; no scale/ID inference.
 // FNS33 persists current isSmall from real shrink and restores it on clients.

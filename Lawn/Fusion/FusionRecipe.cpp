@@ -48,6 +48,7 @@ const FusionRecipe kRecipes[] =
     {2, 3, 1003}, // CherryBomb + WallNut -> CherryNut
     {2, 4, 1162}, // CherryBomb + PotatoMine -> CherryMine
     {2, 5, 1016}, // CherryBomb + Chomper -> CherryChomper
+    {2, 13, 1344}, // Reviewed Fusion4.1 CherrySquash acquisition
     {2, 16, 1179}, // CherryBomb + Jalapeno -> CherryJalapeno
     {2, 18, 1178}, // CherryBomb + TorchWood -> CherryTorch
     {2, 25, 1166}, // CherryBomb + Magnetshroom -> CherryMagnet
@@ -67,6 +68,7 @@ const FusionRecipe kRecipes[] =
     {3, 17, 1048}, // WallNut + Caltrop -> CaltropNut
     {3, 28, 1263}, // Reviewed Fusion4.1 defender acquisition
     {3, 29, 1278}, // Reviewed source4.1 shared passive-family acquisition
+    {3, 30, 1206}, // Source4.1 Umbrella family
     {3, 31, 1284}, // Reviewed Fusion4.1 defender acquisition
     {3, 1006, 905}, // WallNut + SunNut -> SuperSunNut
     {3, 1011, 1013}, // WallNut + PeaChomper -> SuperChomper
@@ -117,6 +119,7 @@ const FusionRecipe kRecipes[] =
     {8, 9, 1024}, // HypnoShroom + ScaredyShroom -> ScaredyHypno
     {8, 10, 1041}, // HypnoShroom + IceShroom -> IceHypno
     {8, 11, 1045}, // HypnoShroom + DoomShroom -> HypnoDoom
+    {8, 13, 1229}, // Reviewed Fusion4.1 Squash acquisition
     {8, 22, 1176}, // HypnoShroom + Blower -> HypnoBlover
     {8, 25, 1157}, // HypnoShroom + Magnetshroom -> HypnoMagnet
     {8, 1025, 1026}, // HypnoShroom + ScaredFume -> SuperHypno
@@ -133,6 +136,7 @@ const FusionRecipe kRecipes[] =
     {10, 8, 1041}, // IceShroom + HypnoShroom -> IceHypno
     {10, 9, 1038}, // IceShroom + ScaredyShroom -> IceScaredyShroom
     {10, 11, 1040}, // IceShroom + DoomShroom -> IceDoom
+    {10, 13, 1228}, // Reviewed Fusion4.1 elementalSquash acquisition
     {10, 16, 1173}, // IceShroom + Jalapeno -> ObsidianJalapeno
     {10, 17, 1180}, // IceShroom + Caltrop -> IceCaltrop
     {10, 18, 1182}, // IceShroom + TorchWood -> IceTorch
@@ -153,6 +157,9 @@ const FusionRecipe kRecipes[] =
     {11, 1037, 1046}, // DoomShroom + IceFumeShroom -> SuperFume
     {11, 1045, 928}, // DoomShroom + HypnoDoom -> SuperHypnoDoom
     {12, 1067, 1067}, // LilyPad + CattailPlant -> CattailPlant
+    {13, 2, 1344}, // Reviewed Fusion4.1 CherrySquash acquisition
+    {13, 8, 1229}, // Reviewed Fusion4.1 Squash acquisition
+    {13, 10, 1228}, // Reviewed Fusion4.1 elementalSquash acquisition
     {13, 14, 1047}, // Squash + ThreePeater -> ThreeSquash
     {13, 16, 1054}, // Squash + Jalapeno -> JalaSquash
     {13, 17, 1063}, // Squash + Caltrop -> SquashSpike
@@ -198,6 +205,7 @@ const FusionRecipe kRecipes[] =
     {18, 16, 1053}, // TorchWood + Jalapeno -> JalaTorch
     {18, 17, 1061}, // TorchWood + Caltrop -> TorchSpike
     {19, 1, 1077}, // SeaShroom + SunFlower -> SeaSunShroom
+    {19, 13, 1392}, // Reviewed Fusion4.1 Squash acquisition
     {19, 20, 1078}, // SeaShroom + Plantern -> SeaLantern
     {19, 21, 1076}, // SeaShroom + Cactus -> SeaCactus
     {19, 22, 1086}, // SeaShroom + Blower -> SeaBlover
@@ -290,6 +298,7 @@ const FusionRecipe kRecipes[] =
     {29, 1032, 1388}, // Reviewed Fusion4.1 acquisition
     {29, 1090, 1387}, // Reviewed Fusion4.1 acquisition
     {29, 1144, 1148}, // Garlic + GoldUmbrella -> SuperUmbrella
+    {30, 3, 1206}, // Source4.1 Umbrella family
     {30, 20, 1185}, // Umbrellaleaf + Plantern -> LanternUmbrella
     {30, 21, 1186}, // Umbrellaleaf + Cactus -> CactusUmbrella
     {30, 26, 1128}, // Umbrellaleaf + Cabbagepult -> CabbageUmbrella
@@ -486,6 +495,14 @@ const FusionRecipe kRecipes[] =
     {1386, 0, 1387}, // Reviewed Fusion4.1 acquisition
     {1386, 1030, 1388}, // Reviewed Fusion4.1 acquisition
     {1387, 0, 1388}, // Reviewed Fusion4.1 acquisition
+    {1, 17, 1419}, // Fusion4.1 source acquisition
+    {4, 8, 1231}, // Fusion4.1 source acquisition
+    {7, 17, 1438}, // Fusion4.1 source acquisition
+    {8, 4, 1231}, // Fusion4.1 source acquisition
+    {10, 31, 1367}, // Fusion4.1 source acquisition
+    {17, 1, 1419}, // Fusion4.1 source acquisition
+    {17, 7, 1438}, // Fusion4.1 source acquisition
+    {31, 10, 1367}, // Fusion4.1 source acquisition
 };
 }
 

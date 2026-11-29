@@ -5,6 +5,7 @@
 #include "../Plant.h"
 #include "../Board.h"
 #include "../Net/NetCommon.h"
+#include "../Net/NetPresentation.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/TodCommon.h"
 namespace LawnFusion
@@ -53,6 +54,8 @@ bool UpdateNativeEconomyPlant(Plant* p)
     if(d->kind==1031&&d->batchMode==0&&p->mStateCountdown==0)
     {
         d->batchMode=1;d->shootSeconds=0;p->mState=STATE_SUNSHROOM_BIG;
+        if(FusionUsesSource41Plant(1031)&&LawnNet::NetSourceSound284Ready(p->mApp,56))
+            LawnNet::NetPlaySourceSound284(p->mApp,56,.5f,1.f);
         LawnNet::NetTrace("Fusion native Economy grew plant=%u kind=1031 tick=%d",p->mNetId,p->mBoard->mMainCounter);
     }
     if(d->kind!=1188){UpdateNativeProducer(p);return true;}

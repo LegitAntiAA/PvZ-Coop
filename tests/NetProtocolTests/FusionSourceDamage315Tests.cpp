@@ -48,6 +48,15 @@ int RunFusionSourceDamage315Tests(int& checks)
     CHECK315(NetDecodeSourceCharred315(gargBytes,decoded)&&decoded.variant==2&&!decoded.eventSerial);
     v.shadowX=std::numeric_limits<float>::infinity();NetBuffer unchanged;unchanged.WriteU8(99);
     CHECK315(!NetEncodeSourceCharred315(v,unchanged)&&unchanged.Size()==1&&unchanged.mData[0]==99);
+
+    // Exact4.1 ApplyDamage702FB0 case14 joins1/10: independent second-armor
+    // callback, then consuming first-armor overflow, then ordinary body virtual.
+    CHECK315(SourceTypedDamage315Supported(14));
+    CHECK315(SourceTypedDamage315SecondDamages(14));CHECK315(!SourceTypedDamage315SecondConsumes(14));
+    CHECK315(SourceTypedDamage315FirstConsumes(14));CHECK315(!SourceTypedDamage315ColdBeforeArmor(14));
+    for(int type:{1,10,14}){CHECK315(SourceTypedDamage315SecondDamages(type));CHECK315(!SourceTypedDamage315SecondConsumes(type));CHECK315(SourceTypedDamage315FirstConsumes(type));}
+    CHECK315(!SourceTypedDamage315Supported(13)&&!SourceTypedDamage315Supported(15));
+
 #undef CHECK315
     return failed;
 }

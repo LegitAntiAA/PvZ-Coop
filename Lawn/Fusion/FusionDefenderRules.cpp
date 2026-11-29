@@ -2,6 +2,7 @@
 #include "FusionExtras268Rules.h"
 #include "FusionCatalog.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 namespace LawnFusion
@@ -81,8 +82,21 @@ constexpr FusionDefenderProfile source41Profiles[] = {
 }
 const FusionDefenderProfile* FindFusionDefenderProfile(uint16_t kind)
 {
+    // Keep the native policy and source-root child names; refresh numeric
+    // fields from the same authoritative source catalog used by seed packets.
+    static const auto sourceProfiles=[] {
+        auto result=std::to_array(profiles);
+        for(auto& row:result)if(FusionUsesSource41Plant(row.kind))
+            if(const auto* definition=FusionFindPlant(row.kind);definition&&definition->hasStats)
+            {
+                row.maxHealth=definition->maxHealth;row.sunCost=definition->sunCost;
+                row.rechargeTicks=static_cast<int>(std::ceil(double(definition->rechargeSeconds)*100.0));
+            }
+        return result;
+    }();
     if(FusionUsesSource41Plant(kind))for(const auto& row:source41Profiles)if(row.kind==kind)return &row;
-    for(const auto& row:profiles)if(row.kind==kind)return &row;
+    for(size_t i=0;i<std::size(profiles);++i)if(profiles[i].kind==kind)
+        return FusionUsesSource41Plant(kind)?&sourceProfiles[i]:&profiles[i];
     if(const auto* extra=FindFusionExtras268DefenderProfile(kind))return extra;
     return nullptr;
 }

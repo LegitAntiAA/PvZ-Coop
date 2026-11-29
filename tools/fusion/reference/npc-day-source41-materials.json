@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 21,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8114,
+      "sourcePrefab": "Resources/zombies/_prefab/DollDiamond.prefab",
+      "sourcePrefabSha256": "67d24ffb3949061d48ecaa6563c291d82044824599c508e39639f698b4835691",
+      "sourceComponentIds": [
+        198571718729274231
+      ],
+      "sourceRendererFileId": 199581786255902400,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 22,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8116,
+      "sourcePrefab": "Resources/zombies/_prefab/DollGold.prefab",
+      "sourcePrefabSha256": "6c3e641f888613bfb3fc6709a0e68c3adcc967f5d19ee151c2880c0f6e56bbe9",
+      "sourceComponentIds": [
+        198571718729274231
+      ],
+      "sourceRendererFileId": 199581786255902400,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 23,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8118,
+      "sourcePrefab": "Resources/zombies/_prefab/DollSilver.prefab",
+      "sourcePrefabSha256": "32c5f533e16d10a4504f7433facdf6d7a9e95625d13e065909eb8e2c56812ed5",
+      "sourceComponentIds": [
+        198571718729274231
+      ],
+      "sourceRendererFileId": 199581786255902400,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 48,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8122,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourcePrefabSha256": "d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a",
+      "sourceComponentIds": [
+        198215879266689626
+      ],
+      "sourceRendererFileId": 199689364072382846,
+      "nodePath": "LoseHead",
+      "serializedParticleSha256": "90c2f39475326a3d646ebc93f1f0154bdcb68f8f77c24b415d8f995df0ad2301",
+      "serializedRendererSha256": "d2c3a5fa7b01919debc88df45e3911c956843c17a414935fbc82cb4b8028e099",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 48,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8123,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourcePrefabSha256": "d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a",
+      "sourceComponentIds": [
+        198743393880019028
+      ],
+      "sourceRendererFileId": 199094320201520353,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "a28642356035c16d0d90ec0c1c1f2f3f1e7f44322cd48cf934caef3241d416a7",
+      "serializedRendererSha256": "86b94dd0b4eb11a989f4baa80ba41858428534203bb6bb4d92828a7a31e21301",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 48,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8124,
+      "sourcePrefab": "Resources/zombies/_prefab/NewYearZombie.prefab",
+      "sourcePrefabSha256": "d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a",
+      "sourceComponentIds": [
+        198572839542275309
+      ],
+      "sourceRendererFileId": 199279359913592680,
+      "nodePath": "LoseCone",
+      "serializedParticleSha256": "4df13718757a10bbc54a885c16a7fb4775a259831bd6e37550026eb7ade778a0",
+      "serializedRendererSha256": "12d460525431b2a4f62b62bcf9c5f00a13d811d3ebe973ff77cb4b1591130bb9",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    }
+  ]
+}

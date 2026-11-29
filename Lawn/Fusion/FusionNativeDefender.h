@@ -13,6 +13,8 @@ bool IsNativeDefender(const Plant* plant);
 // Exact source base family: metadata extends the existing real native actor.
 bool IsNativeSource41Defender(const Plant*);
 bool CanApplyNativeSource41Defender(Board*,uint16_t,std::string* error=nullptr);
+// Common health/cooldown projection never owns a derived ability phase.
+void MaintainNativeSource41Defender(Plant*);
 bool UpdateNativeSource41Defender(Plant*);
 bool NativeSource41PotBlocksCrush(const Plant*);
 void NativeSource41DefenderTryDisabled(Plant*);

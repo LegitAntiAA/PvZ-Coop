@@ -126,13 +126,16 @@ bool TryGetFusionBucketReceiverEffect(uint16_t kind,int type,int hp,int maximum,
     if(source41)
     {
         // Bucket.Recipes: real equipment type0, no selectable PlantType224.
-        constexpr std::pair<uint16_t,uint16_t> sourceReceivers[]={{1209,1211},{1314,1315},{1489,1490},{1158,1159}};
+        constexpr std::pair<uint16_t,uint16_t> sourceReceivers[]={{13,1253},{1209,1211},{1314,1315},{1489,1490},{1158,1159}};
         for(const auto& entry:sourceReceivers)if(kind==entry.first)
         {if(type!=0)return false;e.replacementKind=entry.second;out=e;return true;}
     }
     // Same source UseItem dictionary, item225 Helmet (native equipment1).
     if(source41&&kind==1159)
     {if(type!=1)return false;e.replacementKind=1160;out=e;return true;}
+    // IronSquash.UseItem consumes real native equipment through the shared
+    // recovery operation; metal receivers are not automatically graph nodes.
+    if(source41&&kind==1253){e.recoverHealth=500;out=e;return true;}
     // Plant.UseItem46A080: a genuine Bucket replaces these base actors
     // through source SetPlant(Default), without recipe ancestry or HP transfer.
     if(kind==0||kind==3){if(type!=0)return false;e.replacementKind=kind==0?1020:1029;}

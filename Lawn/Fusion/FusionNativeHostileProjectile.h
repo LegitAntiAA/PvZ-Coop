@@ -27,6 +27,8 @@ bool IsNativeSourceSuperCherryProjectile(const Projectile*);
 bool UpdateNativeSourceSuperCherryProjectile(Projectile*,NativeSuperCherryContact);
 // Existing carrier remains alive until its next native Update; no world clock.
 bool QueueNativeSuperCherryStart(Projectile*,Plant* selectedTarget,bool plantContact);
+// Source41 contact executes immediately; the Reference231 queue remains below.
+bool PrepareNativeSourceSuperCherry41(Board*);
 bool UpdateNativeSuperCherryStart(Projectile*);
 bool IsNativeSourcePlanarProjectile(const Projectile* projectile);
 bool UpdateNativeSourcePlanarProjectile(Projectile* projectile);

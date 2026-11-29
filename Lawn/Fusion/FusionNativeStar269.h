@@ -1,6 +1,7 @@
 #ifndef LAWN_FUSION_NATIVE_STAR_269_H
 #define LAWN_FUSION_NATIVE_STAR_269_H
 #include "FusionStar269Rules.h"
+#include "FusionSourceStar41Rules.h"
 #include "FusionShooterTiming.h"
 #include "../../SexyAppFramework/Rect.h"
 #include <array>
@@ -21,6 +22,7 @@ struct NativeStar269ProjectileState
     uint16_t ownerId=0,ownerSlot=0;
     uint32_t ownerToken=0;
     bool accelerated=false,colliderEnabled=true,movingToCircle=true;
+    bool backwardShot41=false; // Source Bullet_star.backwardShot(0x168), retained through Blover release.
     float elapsed=0,angularSpeed=-3,angle=0,trackSpeed=5;
     float targetX=0,targetY=0; // Source targetPosition, not another actor transform.
     uint16_t targetZombieId=0;
@@ -62,6 +64,7 @@ inline bool NativeStar269ProjectileStateValid(uint16_t kind,uint8_t way,const Na
     if(s.ownerId)return way==10&&s.accelerated&&!s.colliderEnabled&&s.ownerSlot<240;
     return !s.ownerSlot&&way!=10;
 }
+bool NativeSourceStar41WorldSupported(const Board*);
 bool IsNativeStar269Plant(const Plant*);
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant*);
 bool InitializeNativeStar269Plant(Plant*);

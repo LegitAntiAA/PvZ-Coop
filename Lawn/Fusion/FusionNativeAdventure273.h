@@ -7,6 +7,7 @@ namespace LawnFusion
 {
 // One bounded readiness policy for host entry, remote entry and live scheduler.
 // Public exposure and profile unlocks remain separate requirements.
+bool NativeSourceAdventureLevelReady41(int level,uint32_t cycle,std::string* error=nullptr);
 inline bool NativeSourceAdventureLevelReady273(int level,uint32_t cycle)
 {return NativeSourceAdventureLevelReady280(level,cycle);}
 struct FusionCommand;

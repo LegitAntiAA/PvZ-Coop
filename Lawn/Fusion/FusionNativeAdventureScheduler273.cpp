@@ -8,6 +8,7 @@
 #include "FusionCampaign342Rules.h"
 #include "FusionCampaign41WavePlanner.h"
 #include "FusionCampaign41Adapter.h"
+#include "FusionConveyor305Rules.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeZombieVisual.h"
@@ -36,6 +37,46 @@ bool Reject(Adapter& a,const char* message)
 {if(a.error)*a.error=message;return false;}
 bool Current(Board* b)
 {return IsNativeSourceAdventureWorld342(b);}
+bool Input41(const FusionCampaign342Plan& plan,int cycle,int difficulty,int coop,FusionCampaign41WaveInput& output,std::string* error)
+{
+    const auto* source=plan.source;const auto* d=source?FindFusionCampaign41({0,source->level}):nullptr;
+    const auto fail=[&](const char* why){if(error)*error=why;return false;};
+    if(!source||!d||d->registeredLevelData||d->scene!=source->scene||d->rows!=source->rows||
+       d->columns!=source->columns||d->firstCycleWaves!=source->firstCycleWaves)
+        return fail("Source4.1 mode0 descriptor differs from its native scene/session projection.");
+    FusionCampaign41Settings before;before.sun=source->initialSun;before.money=source->initialMoney;
+    FusionCampaign41WaveInput next;next.key=d->key;next.cycle=cycle;next.sourceDifficulty=difficulty;next.coopDifficulty=coop;
+    if(!ApplyFusionCampaign41Setup(*d,before,next.settings))return fail("Source4.1 mode0 typed setup rejected.");
+    if(FusionCampaign41HasTag(next.settings,FusionCampaign41Field::isConvey)!=source->conveyor||next.settings.cardBank==source->conveyor)
+        return fail("Source4.1 mode0 native bank/controller policy differs.");
+    if(source->conveyor)
+    {
+        const auto* belt=FindFusionConveyor305Profile(source->level);
+        if(!belt||belt->intervalSeconds!=next.settings.conveyorInterval||belt->orderedPool.size()!=d->conveyor.size()||
+           !std::equal(belt->orderedPool.begin(),belt->orderedPool.end(),d->conveyor.begin()))
+            return fail("Source4.1 mode0 conveyor differs from its existing native feed.");
+    }
+    output=next;return true;
+}
+bool Dependencies41(const FusionCampaign342Plan& plan,const FusionCampaign41WaveInput& input,std::vector<uint16_t>& output,std::string* error,bool strictSource41=false)
+{
+    std::vector<uint16_t> nominal,roots,closure;std::string why;
+    if(CollectFusionCampaign41WaveDependencies(input,nominal,why)!=FusionCampaign41WaveResult::Okay)
+    {if(error)*error=why;return false;}
+    for(auto kind:nominal)
+    {
+        std::vector<uint16_t> variants;if(!FusionCampaign342SpawnKinds(plan,kind,variants))return false;
+        for(auto variant:variants)if(std::find(roots.begin(),roots.end(),variant)==roots.end())roots.push_back(variant);
+    }
+    if(!BuildFusionSourceZombieClosure280(roots,closure,error))return false;
+    // Strict4.1 parity is separate from existing working native playability.
+    // Both paths require exact source nominal/remapped kinds in the canonical
+    // native factory closure; neither substitutes unknown NPCs. Later reviewed
+    // source cohort additions update strict parity without a second NPC list.
+    for(auto kind:closure)if(strictSource41&&!FusionUsesSource41Zombie(kind))
+    {if(error)*error="Source4.1 campaign NPC dependencyKind="+std::to_string(kind)+" is not admitted";return false;}
+    output=std::move(closure);return true;
+}
 bool Ready(void* user,uint16_t kind)
 {
     auto& a=*static_cast<Adapter*>(user);
@@ -120,6 +161,14 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
     return true;
 }
 }
+bool NativeSourceAdventureLevelReady41(int level,uint32_t cycle,std::string* error)
+{
+    if(error)error->clear();
+    if(!NativeSourceAdventureLevelReady280(level,cycle,error))return false;
+    FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t> dependencies;
+    return BuildFusionCampaign342Plan(level,cycle,plan,error)&&Input41(plan,int(cycle),2,1,input,error)&&
+        Dependencies41(plan,input,dependencies,error,true);
+}
 Result InitializeNativeAdventureScheduler273(Board* board,FusionAdventureScheduler273State& state,
     int level,int cycle,int difficulty,const FusionAdventureScheduler273Random& random,std::string* error,int coopDifficulty)
 {
@@ -134,21 +183,10 @@ Result InitializeNativeAdventureScheduler273(Board* board,FusionAdventureSchedul
     if(!context||!context->sourceCampaign41Enabled||context->sourceCampaign41Key!=FusionCampaign41Key{0,uint16_t(level)}||
        !NativeSourceDamage41WorldSupported(board))
     {Reject(adapter,"Source4.1 campaign requires its canonical ordinary host world.");return Result::NotReady;}
-    const auto* descriptor=FindFusionCampaign41(context->sourceCampaign41Key);
-    if(!descriptor||descriptor->registeredLevelData||!descriptor->setup.empty()||descriptor->scene!=config->scene||
-       descriptor->rows!=config->rows||descriptor->columns!=config->columns||descriptor->firstCycleWaves!=config->firstCycleWaves)
-    {Reject(adapter,"Source4.1 mode0 descriptor differs from its native scene/session projection.");return Result::NotReady;}
-    auto roots=adapter.plan.possibleKinds; // Full row variants before any host RNG.
-    // InitZombie877650 inserts the actual Flag1 on every huge wave.
-    if(descriptor->firstCycleWaves>=10&&descriptor->scene!=40&&
-       std::find(roots.begin(),roots.end(),uint16_t(1))==roots.end())roots.push_back(1);
-    if(!BuildFusionSourceZombieClosure280(roots,adapter.prepared,error)||
-        !EnsureNativeSourceZombieClosure280(board,adapter.prepared,error))return Result::NotReady;
     FusionCampaign41WaveInput input;
-    input.key=descriptor->key;input.cycle=cycle;input.sourceDifficulty=difficulty;input.coopDifficulty=coopDifficulty;
-    // The canonical mode0 boot binds the default world profile. Source isSingle
-    // is a BoardTag and must never be inferred from the number of co-op peers.
-    input.settings.sun=config->initialSun;input.settings.money=config->initialMoney;
+    if(!Input41(adapter.plan,cycle,difficulty,coopDifficulty,input,error)||
+       !Dependencies41(adapter.plan,input,adapter.prepared,error)||
+       !EnsureNativeSourceZombieClosure280(board,adapter.prepared,error))return Result::NotReady;
     FusionCampaign41WavePlan plan;std::string why;
     const auto planned=BuildFusionCampaign41Waves(input,random,&adapter,Ready,plan,why);
     if(planned!=FusionCampaign41WaveResult::Okay)

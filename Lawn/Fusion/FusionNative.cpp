@@ -458,7 +458,7 @@ bool PrepareNativeProjectileSource41(NativeProjectileData& data,int from,uint8_t
 }
 bool CaptureNativeProjectileSource41(const Projectile* p,NativeProjectileData& out)
 {
-    const auto* d=GetNativeProjectileData(p);if(!p||!d||!p->mBoard)return false;
+    const auto* d=GetNativeProjectileData(p);if(!p||!d||!p->mBoard||!NativeProjectileSource41FieldsValid(*d))return false;
     const uint32_t uid=LiveId(p->mBoard->mProjectiles,p);
     LawnFusionGenerated41::SourceProjectileCore41View next;
     if(!LawnFusionGenerated41::TryCaptureSourceProjectileCore41(

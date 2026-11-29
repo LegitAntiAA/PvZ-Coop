@@ -23,6 +23,10 @@ struct FusionCampaign41WavePlan
     std::vector<std::vector<uint16_t>> waves;
 };
 enum class FusionCampaign41WaveResult {Okay,Invalid,NotReady,UnsupportedContext,RandomFailed};
+// Same exact transformed/forced pool as the planner, before any host RNG.
+// Transactional dependency output, independent of current actor admission.
+FusionCampaign41WaveResult CollectFusionCampaign41WaveDependencies(const FusionCampaign41WaveInput&,
+    std::vector<uint16_t>&,std::string& error);
 // InitZombie877650/869FD0/879490. No actors, clocks, profile edits or hidden
 // client RNG. Every possible factory dependency is checked before host RNG.
 FusionCampaign41WaveResult BuildFusionCampaign41Waves(const FusionCampaign41WaveInput&,

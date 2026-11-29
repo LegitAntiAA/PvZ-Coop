@@ -1,17 +1,27 @@
+#include "FusionSourceReactive41Rules.h"
+#include "FusionSourceCaltrop41Rules.h"
 #include "FusionNative.h"
 #include "FusionBasePlantRules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionDefenderRules.h"
 #include "FusionLobberRules.h"
 #include "FusionBatchActionRules.h"
+#include "FusionSourceUmbrella41.generated.h"
+#include "FusionSourceSquash41Rules.h"
 
 namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&SourceMine41Kind(kind))return SEED_POTATOMINE;
+    if(FusionUsesSource41Plant(kind)&&SourceIceInstant41Kind(kind))return SEED_ICESHROOM;
+    if(FusionUsesSource41Plant(kind)&&FindSourceCaltrop41Profile(kind))return SourceCaltrop41Rock(kind)?SEED_SPIKEROCK:SEED_SPIKEWEED;
+    if(FusionUsesSource41Plant(kind)&&SourceUmbrella41MainKind(kind))return SEED_UMBRELLA;
+    if(FusionUsesSource41Plant(kind)&&FindSourceSquash41Profile(kind))return kind==1392?SEED_SEASHROOM:SEED_SQUASH;
     if(FusionUsesSource41Plant(kind)&&FusionSource41SmallPuffPlant(kind))
         return FusionSource41SmallPuffWaterPlant(kind)?SEED_SEASHROOM:SEED_PUFFSHROOM;
     if(FusionUsesSource41Plant(kind)&&SourceFreePeaTap41Kind(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind))return SEED_PEASHOOTER;
     if(kind==1425&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&FindSourceFurnace41Profile(kind))return SEED_INSTANT_COFFEE;
     if(kind==36&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;

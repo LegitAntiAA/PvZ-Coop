@@ -58,7 +58,7 @@ thread_local std::vector<Ref> active;
 struct Scope{explicit Scope(const Ref& r){active.push_back(r);}~Scope(){active.pop_back();}};
 bool Active(const Ref& r)
 {for(const auto& a:active)if(a.board==r.board&&a.uid==r.uid&&a.epoch==r.epoch&&a.token==r.token)return true;return false;}
-int Reason(uint16_t kind,int reason){return kind==45?(reason==1?1:2):reason;}
+int Reason(uint16_t kind,int reason){return kind==45||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
 bool Definition(ReanimationType type,std::string* error)
 {
  ReanimatorEnsureDefinitionLoaded(type,false);

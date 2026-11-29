@@ -86,6 +86,29 @@ FusionStar269TestResult RunFusionStar269Tests()
     for(int kind:{26,205,206}){CHECK(TryAdvanceFusionUltimateStar269Status(kind,8,level,destroy)&&level==9&&!destroy);CHECK(TryAdvanceFusionUltimateStar269Status(kind,9,level,destroy)&&level==10&&destroy);}
     CHECK(TryAdvanceFusionUltimateStar269Status(25,9,level,destroy)&&level==9&&!destroy);
     CHECK(!FusionStar269HomingOutsideX(-10,-10,10)&&!FusionStar269HomingOutsideX(10,-10,10)&&FusionStar269HomingOutsideX(10.01f,-10,10));
+
+    for(uint16_t kind:{23,1093,1094,1095,1096,1183}){CHECK(FindSourceStar41(kind));CHECK(FindSourceStar41Timing(kind)&&FusionShooterTimingProfileValid(*FindSourceStar41Timing(kind)));}
+    for(uint16_t kind:{249,300,311,909,976,1081,1083,1085,1104,1457,1461})CHECK(!FindSourceStar41(kind));
+    CHECK(SourceStar41HitType(39,5,false)==0&&SourceStar41HitType(39,6,false)==4&&SourceStar41HitType(39,5,true)==4);
+    CHECK(SourceStar41HitType(45,6,true)==0&&SourceStar41HitType(44,6,true)==0&&SourceStar41HitType(46,6,true)==0);
+    int sourceDamage=123;
+    CHECK(TrySourceStar41Damage(39,20,0,0,500,sourceDamage)&&sourceDamage==20);
+    CHECK(TrySourceStar41Damage(45,40,2,0,0,sourceDamage)&&sourceDamage==80);
+    CHECK(TrySourceStar41Damage(45,40,1,0,0,sourceDamage)&&sourceDamage==40);
+    CHECK(TrySourceStar41Damage(45,40,0,1,500,sourceDamage)&&sourceDamage==80);
+    CHECK(TrySourceStar41Damage(46,80,0,1,500,sourceDamage)&&sourceDamage==580);
+    CHECK(!TrySourceStar41Damage(46,2147483647,0,0,1,sourceDamage)&&sourceDamage==580);
+    CHECK(!TrySourceStar41Damage(40,20,0,0,0,sourceDamage)&&sourceDamage==580);
+    CHECK(SourceStar41CanHit(0,false,1,5)&&!SourceStar41CanHit(0,false,1,6));
+    CHECK(!SourceStar41CanHit(10,false,0,5)&&!SourceStar41CanHit(0,true,0,5));
+    std::array<MiasmaPoint41,4> sourcePolygon={MiasmaPoint41{-1,-1},{1,-1},{1,1},{-1,1}};bool sourceTouch=false;
+    CHECK(SourceStar41Touches(0,0,0,1,1,sourcePolygon,sourceTouch)&&sourceTouch);
+    CHECK(SourceStar41Touches(2,2,0,1,1,sourcePolygon,sourceTouch)&&!sourceTouch);
+    CHECK(SourceStar41RayTouches(-2,0,1,0,sourcePolygon)&&!SourceStar41RayTouches(-2,0,-1,0,sourcePolygon));
+    CHECK(SourceStar41RayTouches(0,0,-1,0,sourcePolygon)&&!SourceStar41RayTouches(-2,2,1,0,sourcePolygon));
+
+    CHECK(TrySourceStar41Damage(45,40,0,6,500,sourceDamage)&&sourceDamage==80);
+    CHECK(TrySourceStar41Damage(45,40,0,2,500,sourceDamage)&&sourceDamage==40);
 #undef CHECK
     std::printf("FusionStar269 checks=%d failures=%d\n",r.mChecks,r.mFailures);return r;
 }

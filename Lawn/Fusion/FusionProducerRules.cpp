@@ -60,7 +60,8 @@ bool FusionProducerProfileValid(const FusionProducerProfile& profile)
 bool FusionProducerUsesSource41Cycle(const FusionProducerProfile& profile)
 {
     return profile.mode == FusionProducerMode::Sun &&
-        (profile.kind == 1 || profile.kind == 1187) && FusionUsesSource41Plant(profile.kind);
+        (profile.kind == 1 || profile.kind == 1187 || profile.kind == 1006 ||
+         profile.kind == 1033 || profile.kind == 1031 || profile.kind == 1154) && FusionUsesSource41Plant(profile.kind);
 }
 
 bool TryGetFusionProducerInitialTicks(float sourceSeconds, int& ticks)
@@ -115,9 +116,13 @@ bool AdvanceFusionProducerCounter(int& ticks)
     return ticks == 0;
 }
 
-bool AdvanceFusionProducerPending(int& ticks)
+int FusionProducerMaximumPendingTicks(uint16_t kind,bool source41)
 {
-    if (ticks <= 0 || ticks > kFusionProducerDelayTicks) return false;
+    return FindFusionProducerProfile(kind)?(source41&&kind==1009?100:kFusionProducerDelayTicks):0;
+}
+bool AdvanceFusionProducerPending(int& ticks,int maximumTicks)
+{
+    if ((maximumTicks!=50&&maximumTicks!=100)||ticks<=0||ticks>maximumTicks)return false;
     return --ticks == 0;
 }
 

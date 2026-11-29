@@ -1,3 +1,5 @@
+#include "FusionNativeBase41Bridge.h"
+#include "FusionMiasmaCollision41.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeFireActionBatch.h"
@@ -5,6 +7,9 @@
 #include "FusionNativeShooter267.h"
 #include "FusionShooter267Rules.h"
 #include "FusionNative.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeMorePlants269Backend.h"
@@ -55,7 +60,8 @@ bool Playing(const GameObject* o)
 const FusionFireActionProfile* Profile(const Plant* p)
 {
     const auto* d=GetNativePlantData(p);
-    const auto* profile=d?FindFusionFireActionProfile(d->kind):nullptr;
+    static const FusionFireActionProfile sea{1086,FusionFireActionFamily::Blover,300,true};
+    const auto* profile=d?(d->kind==1086&&FusionUsesSource41Plant(1086)?&sea:FindFusionFireActionProfile(d->kind)):nullptr;
     return Current(p)&&profile&&profile->enabled&&GetNativeSeedForPlant(d->kind)==p->mSeedType?profile:nullptr;
 }
 bool Target(Zombie* z)
@@ -104,32 +110,14 @@ bool SpawnRight(Plant* p,uint16_t kind,int first)
     return false;
 }
 
-// Immutable compiled-source capability, not a cached world/tick predicate.
-// Current admitted NPC closures have no projectile emitter; reviewed plant
-// births initialize shootByZombie=false and conversions only preserve it.
-// A future NPC shooter must bind canonical C4 before this default can apply.
-bool Source41ThreeFalseShootByZombieProfile()
-{
-    static const bool supported=[]
-    {
-        constexpr uint16_t noEmitter[]={0,1,2,4,9,38,39,41,42,55,84,85};
-        for(size_t i=0;i<FusionZombieCount();++i)
-        {
-            const auto* z=FusionZombieAt(i);
-            if(z&&FusionUsesSource41Zombie(z->id)&&
-               std::find(std::begin(noEmitter),std::end(noEmitter),z->id)==std::end(noEmitter))return false;
-        }
-        return true;
-    }();
-    return supported;
-}
 bool PrepareSource41ThreeChild(const NativeProjectileData& input,uint8_t phase,NativeProjectileData& child)
 {
     if(!input.sourceRevision41)return true; // Reference231 path is byte-for-byte untouched.
-    if(!Source41ThreeFalseShootByZombieProfile()||input.isZombieBullet||
+    if(input.isZombieBullet||
        !NativeProjectileSource41FieldsValid(input)||(phase!=0&&phase!=3&&phase!=4))return false;
     // Actual CreateInheritedBullet creates a fresh SetBullet, copies Damage+20
     // and C4 ONLY. Report is InitData -1, clocks0; side calls explicitly useway2.
+    child.sourceShootByZombie41=input.sourceShootByZombie41;
     return PrepareNativeProjectileSource41(child,-1,phase==3||phase==4?2:0);
 }
 
@@ -147,6 +135,8 @@ Projectile* Emit(Plant* p,uint16_t kind,int damage,int row,uint8_t special,
         data.isZombieBullet=inherited->isZombieBullet;
         if(!PrepareSource41ThreeChild(*inherited,special,data))return nullptr;
     }
+    if(!inherited&&FusionUsesSource41Plant(1063)&&GetNativePlantData(p)->kind==1063&&kind==28)
+        if(!PrepareNativeProjectileSource41(data,1063,0))return nullptr;
     const auto type=fire?PROJECTILE_FIREBALL:PROJECTILE_PEA;
     const auto motion=special==3||special==4?MOTION_THREEPEATER:MOTION_STRAIGHT;
     if(!NativeProjectileMetadataValid(data,type,motion))return nullptr;
@@ -217,6 +207,33 @@ void Burst(Board* b,float x,float y,int row,int damage,double radius,bool explos
     {if(explosive)ApplyNativeFusionPotatoDamage(z,damage);else z->TakeDamage(damage,2U);}
     Particle(b,x,y,PARTICLE_POTATO_MINE);
 }
+// CherryJalapeno.OnTriggerStay4DEB10 adds an actual Normal hit ONLY for
+// NewYear48 after its ordinary explosion and KnockBack. Receiver version owns
+// this seam; unported1179 otherwise retains its existing native231 controller.
+enum class Runner48Contact41 {Other,Handled,OwnerGone};
+Runner48Contact41 Source48RunnerContact41(Plant* p,Zombie* target,float x,float y)
+{
+    const auto* zd=GetNativeSourceZombieData(target);
+    if(!zd||zd->kind!=48||!FusionUsesSource41Zombie(48))return Runner48Contact41::Other;
+    auto* b=p->mBoard;auto* app=p->mApp;const auto* pd=GetNativePlantData(p);
+    const auto* definition=FusionFindPlant(1179);const auto* context=GetNativeContext(b);
+    if(!pd||pd->kind!=1179||!definition||!context||!Playing(p)||!Target(target)||definition->damage!=300)return Runner48Contact41::Handled;
+    const int extra=definition->damage*15; // Existing1179 current attack300 matches exact source DataAsset.
+    if(!CanApplyNativeSourceTypedDamage41(target,0,extra,1179,false))return Runner48Contact41::Handled;
+    const uint64_t serial=GetNativeContextLifetimeSerial41(b);const uint32_t epoch=context->epoch;
+    const uint32_t uid=b->mPlants.DataArrayGetID(p),token=pd->instanceToken,zuid=b->mZombies.DataArrayGetID(target),ztoken=zd->instanceToken;
+    const uint16_t id=p->mNetId,zid=target->mNetId;const int row=p->mRow;
+    if(!serial||!uid||!token||!zuid||!ztoken)return Runner48Contact41::Handled;
+    const auto same=[&](){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return false;const auto* c=GetNativeContext(b);return c&&c->epoch==epoch;};
+    const auto plant=[&]()->Plant*{if(!same())return nullptr;auto* current=b->mPlants.DataArrayTryToGet(uid);const auto* d=GetNativePlantData(current);return current&&!current->mDead&&current->mNetId==id&&d&&d->instanceToken==token?current:nullptr;};
+    const auto zombie=[&]()->Zombie*{if(!same())return nullptr;auto* current=b->mZombies.DataArrayTryToGet(zuid);const auto* d=GetNativeSourceZombieData(current);return current&&!current->mDead&&current->mNetId==zid&&d&&d->kind==48&&d->instanceToken==ztoken?current:nullptr;};
+    Burst(b,x,y,row,300,1.5);if(!plant())return Runner48Contact41::OwnerGone;
+    HealNativeCherryNutFromCircle(b,x,y,row,100,1.5);if(!plant())return Runner48Contact41::OwnerGone;
+    target=zombie();if(!target)return Runner48Contact41::Handled;KnockBack(target,.8);if(!plant())return Runner48Contact41::OwnerGone;
+    target=zombie();if(!target)return Runner48Contact41::Handled;
+    if(CanApplyNativeSourceTypedDamage41(target,0,extra,1179,false))ApplyNativeSourceTypedDamage41(target,0,extra,1179,false);
+    return plant()?Runner48Contact41::Handled:Runner48Contact41::OwnerGone;
+}
 bool AuxTarget(Plant* p)
 {
     float x=0,y=0;Ground(p,x,y);const double max=p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)+1.85*PX;
@@ -230,11 +247,63 @@ bool AuxTarget(Plant* p)
 }
 }
 
+bool IsNativeSourceBlover41Plant(const Plant* p)
+{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceBlover41Kind(d->kind);}
+bool NativeSourceBlover41WorldSupported(const Board* b)
+{
+    const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&NativeFusionBackgroundValid(static_cast<uint8_t>(b->mBackground))&&c&&c->sourceCampaign41Enabled&&
+        c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;
+}
+bool AttachNativeSourceBlow41(Zombie* z)
+{
+    auto*d=GetNativeSourceZombieData(z);if(!d||z->mDead||!FusionUsesSource41Zombie(d->kind)||!SourceBlow41GroundKind(d->kind)||
+        !NativeSourceBlover41WorldSupported(z->mBoard)||d->sourceBlows41.size()>=65535)return false;
+    const float vision=1.35f*float(z->mBoard->GetColumnCount()-1)-4.8f+4.f;
+    // Source AdvantureData.GetResult(40,1) returns false before list access
+    // unless raw LevelType10. Ordinary source campaign is raw0, so force=1.
+    d->sourceBlows41.push_back({0,vision,1});return true;
+}
+void UpdateNativeSourceBlows41(Zombie* z)
+{
+    auto*d=GetNativeSourceZombieData(z);if(!d||d->sourceBlows41.empty()||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||
+        z->mBoard->mPaused||z->mApp->mGameScene!=SCENE_PLAYING||!NativeSourceBlover41WorldSupported(z->mBoard))return;
+    float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return;
+    const double origin=z->mBoard->GetCellCenterX(0,z->mRow);float sourceX=float((x-origin)/PX-4.8);
+    // Each source component executes independently, in actual insertion order.
+    // Removal destroys this component; it does not kill or retarget the NPC.
+    for(size_t i=0;i<d->sourceBlows41.size();){float after=0;bool remove=false;
+        if(!TryStepSourceBlow41Ground(d->sourceBlows41[i],sourceX,.01f,after,remove))return;
+        if(remove){d->sourceBlows41.erase(d->sourceBlows41.begin()+i);continue;}
+        z->mPosX+=float(double(after-sourceX)*PX);sourceX=after;++i;
+    }
+    z->mX=int(z->mPosX);
+}
+bool ApplyNativeSourceBlover41Special(Plant* p)
+{
+    if(!IsNativeSourceBlover41Plant(p))return false;if(!Playing(p)||p->mDead||!NativeSourceBlover41WorldSupported(p->mBoard))return true;
+    if(p->mState==STATE_DOINGSPECIAL)return true;const auto*d=GetNativePlantData(p);const uint16_t kind=d->kind;
+    if(!LawnNet::NetSourceSound284Ready(p->mApp,87))return true;
+    std::vector<uint32_t> targets;Zombie*z=nullptr;
+    while(p->mBoard->IterateZombies(z))if(!z->mDead&&!z->mMindControlled&&(GetNativeFusionZombieStatus(z)==10||(kind==1086&&z->mRow==p->mRow))){
+        const auto*zd=GetNativeSourceZombieData(z);if(!zd||!FusionUsesSource41Zombie(zd->kind)||!SourceBlow41GroundKind(zd->kind)||zd->sourceBlows41.size()>=65535)return true;
+        targets.push_back(p->mBoard->mZombies.DataArrayGetID(z));
+    }
+    if(kind==1080){const auto*c=GetNativeContext(p->mBoard);if(!c||c->temporaryLightDeadlines.size()>=65535||p->mBoard->mMainCounter>(std::numeric_limits<int>::max)()-3000)return true;}
+    LawnNet::NetPlaySourceSound284(p->mApp,87,.5f,1.f);
+    for(auto uid:targets)if((z=p->mBoard->mZombies.DataArrayTryToGet(uid))&&!z->mDead)(void)AttachNativeSourceBlow41(z);
+    // Source FogMgr.Blown leases30s. Native fog owns rendering and snapshots.
+    if(p->mBoard->mBackground==BACKGROUND_4_FOG)p->mBoard->mFogBlownCountDown=3000;
+    p->mState=STATE_DOINGSPECIAL;p->mStateCountdown=200;p->mDisappearCountdown=201;
+    if(kind==1080)(void)AddNativeFireLight(p->mBoard,3000);
+    LawnNet::NetTrace("Fusion sourceBlover41 event plant=%u kind=%u components=%zu delay=2 tick=%d",p->mNetId,kind,targets.size(),p->mBoard->mMainCounter);return true;
+}
+
 bool IsNativeFireAction(const Plant* p){return Profile(p)!=nullptr;}
 void InitializeNativeFireAction(Plant* p)
 {
     if(IsNativeShooter267(p)){InitializeNativeShooter267(p);return;}
     const auto* profile=Profile(p);if(!profile||!Host(p))return;
+    if(IsNativeSourceBlover41Plant(p)&&!NativeSourceBlover41WorldSupported(p->mBoard))return;
     auto* d=GetNativePlantData(p);p->mPlantMaxHealth=p->mPlantHealth=profile->maximumHealth;
     p->mIsAsleep=false;p->mWakeUpCounter=0;p->mDoSpecialCountdown=0;p->mDisappearCountdown=0;
     p->mTargetX=p->mTargetY=0;
@@ -243,7 +312,7 @@ void InitializeNativeFireAction(Plant* p)
     d->animationSpeed=RandRangeFloat(.9f,1.1f);
     p->mLaunchCounter=0;p->mStateCountdown=0;p->mState=STATE_NOTREADY;d->shootSeconds=-1;
     if(profile->family==FusionFireActionFamily::Blover)
-    {p->mDoSpecialCountdown=Ticks(static_cast<double>(.48333332f),d->animationSpeed);d->shootSeconds=0;}
+    {p->mDoSpecialCountdown=Ticks(static_cast<double>(.48333332f),d->kind==1086?1:d->animationSpeed);d->shootSeconds=0;}
     else if(profile->family==FusionFireActionFamily::FireGround)
         p->mLaunchCounter=Ticks(static_cast<double>(RandRangeFloat(.2f,.8f)),1);
     else if(profile->family==FusionFireActionFamily::Obsidian)p->mLaunchCounter=100;
@@ -419,6 +488,9 @@ bool UpdateNativeFireAction(Plant* p)
                 for(auto id:ids)if((z=p->mBoard->ZombieTryToGet(id))&&Target(z))
                 {
                     float zx=0,zy=0;GetNativeBaseZombieGroundAnchor(z,zx,zy);
+                    const auto source48=Source48RunnerContact41(p,z,zx,zy);
+                    if(source48==Runner48Contact41::OwnerGone)return true;
+                    if(source48==Runner48Contact41::Handled)continue;
                     Burst(p->mBoard,zx,zy,p->mRow,300,1.5);
                     HealNativeCherryNutFromCircle(p->mBoard,zx,zy,p->mRow,100,1.5);
                     KnockBack(z,.8);
@@ -430,6 +502,7 @@ bool UpdateNativeFireAction(Plant* p)
 }
 bool ApplyNativeFireActionSpecial(Plant* p)
 {
+    if(ApplyNativeSourceBlover41Special(p))return true;
     const auto* profile=Profile(p);if(!profile)return false;
     if(!Playing(p)||p->mDead)return true;
     const auto* d=GetNativePlantData(p);
@@ -466,9 +539,10 @@ void UpdateNativeFireActionPhase(Plant* p)
     if(profile->family!=FusionFireActionFamily::Caltrop)d->idleSeconds+=.01f;
     if(profile->family==FusionFireActionFamily::Blover)
     {
-        const int event=Ticks(static_cast<double>(.48333332f),d->animationSpeed);
+        const float speed=d->kind==1086?1:d->animationSpeed;
+        const int event=Ticks(static_cast<double>(.48333332f),speed);
         d->shootSeconds=p->mState==STATE_DOINGSPECIAL?
-            .48333332f/d->animationSpeed+(200-p->mStateCountdown)*.01f:
+            .48333332f/speed+(200-p->mStateCountdown)*.01f:
             (event-p->mDoSpecialCountdown)*.01f;
     }
     else if(d->kind==1064&&p->mState==STATE_READY)
@@ -522,7 +596,7 @@ bool GetNativeFireActionVisualPose(const Plant* p,const char*& state,float& elap
     if(profile->family==FusionFireActionFamily::Caltrop&&d->kind!=1064)return false;
     if(profile->family==FusionFireActionFamily::Blover)
     {
-        const float duration=(d->kind==1080?.7f:.68333334f)/d->animationSpeed;
+        const float duration=d->kind==1086?.8333333f:(d->kind==1080?.7f:.68333334f)/d->animationSpeed;
         if(d->shootSeconds<duration){state="blow";elapsed=(std::max)(d->shootSeconds,0.0f);}
         else{state="blowloop";elapsed=d->shootSeconds-duration;}
     }
@@ -552,6 +626,50 @@ bool ApplyNativeFireCaltropStrike(Plant* p)
     if(d->kind==1063&&!ids.empty())EmitSquash(p);
     LawnNet::NetTrace("Fusion native FireAction caltrop plant=%u kind=%u hits=%zu damage=20 tick=%d",p->mNetId,d->kind,ids.size(),p->mBoard->mMainCounter);
     return true;
+}
+bool CanEmitNativeSourceCaltropSquash41(Plant* p,float x,float y)
+{
+ const auto* d=GetNativePlantData(p);
+ return p&&d&&d->kind==1063&&FusionUsesSource41Plant(1063)&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mNetGhost&&!p->mApp->NetIsClient()&&
+  std::isfinite(x)&&std::isfinite(y)&&p->mBoard->mProjectiles.mSize<p->mBoard->mProjectiles.mMaxSize&&EnsureNativeProjectileVisuals(p->mBoard,28);
+}
+bool EmitNativeSourceCaltropSquash41(Plant* p,float x,float y)
+{
+ if(!CanEmitNativeSourceCaltropSquash41(p,x,y))return false;
+ const int raw=FusionFindPlant(1063)->damage*2;const double py=GetNativeFusionPixelsY(p->mBoard);
+ y-=float(.5*py);
+ // Reuse the existing native bouncing Squash physics. Source birth keeps its
+ // actual kind28/way0/from1063 and fresh common C4 attachment, including the
+ // still-allocated dead parent generation of a synchronous Die0 continuation.
+ const float vx=RandRangeFloat(1.8f,2.f),vy=RandRangeFloat(4.8f,5.2f)*.8f;
+ auto* shot=Emit(p,28,raw,p->mRow,0,x,y);if(!shot)return false;
+ shot->mVelX=float(vx*PX*.01);shot->mVelZ=float(-vy*py*.01);shot->mAccZ=float(9.8*py*.0001);shot->mShadowY=float(y+SquashShadowY*py);return true;
+}
+void ApplyNativeSourceCaltropKnockBack41(Zombie* z,float distance){if(z&&!z->mDead)KnockBack(z,distance);}
+namespace {
+bool SourceCaltropSquash28(const Projectile* p)
+{const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==28&&d->sourceFromType41==1063;}
+bool SourceCaltropSquashLand41(Projectile* p)
+{
+ const auto shot=*GetNativeProjectileData(p);auto* app=p->mApp;auto* board=p->mBoard;
+ const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
+ const auto same=[&]{return app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;};
+ float x=0,y=0;if(!GetNativeFireActionProjectileCenter(p,x,y))return false;
+ std::vector<uint32_t> victims;Zombie* z=nullptr;
+ while(board->IterateZombies(z))
+ {
+  const auto* d=GetNativeSourceZombieData(z);const int status=GetNativeFusionZombieStatus(z);
+  if(!d||z->mDead||z->mMindControlled||z->mRow!=p->mRow||status==10||status==12)continue;
+  std::array<MiasmaPoint41,8> points;uint8_t n=0;bool enabled=false,hit=false;
+  if(!QueryNativeMiasmaRootCollider41(z,points,n,enabled))return false;if(!enabled)continue;
+  for(unsigned i=0;i<n;++i){points[i].x=float((points[i].x-x)/PX);points[i].y=float((points[i].y-y)/GetNativeFusionPixelsY(board));}
+  if(!TryMiasmaCirclePolygon41(0,0,.5,{points.data(),n},hit))return false;if(!hit)continue;
+  if(!CanApplyNativeSourceTypedDamage41(z,1,shot.damage,shot.sourceFromType41,false))return false;
+  victims.push_back(board->mZombies.DataArrayGetID(z));
+ }
+ for(auto uid:victims){if(!same())return true;z=board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead)ApplyNativeSourceTypedDamage41(z,1,shot.damage,shot.sourceFromType41,false);}
+ if(same()&&!victims.empty())LawnNet::NetPlaySourceSound284(app,uint16_t(RandRangeInt(0,2)),.5f,1.f);return true;
+}
 }
 bool IsNativeFireActionProjectile(const Projectile* p)
 {
@@ -623,6 +741,7 @@ bool MoveNativeFireActionProjectile(Projectile* p)
                 Burst(p->mBoard,p->mPosX+20,p->mPosY+20,p->mRow,1800,2,true);
                 HealNativeCherryNutFromCircle(p->mBoard,p->mPosX+20,p->mPosY+20,p->mRow,100,2);
             }
+            else if(SourceCaltropSquash28(p)){(void)SourceCaltropSquashLand41(p);return true;}
             else Burst(p->mBoard,p->mPosX+20,p->mPosY+20,p->mRow,d->damage,.5,false,true);
             LawnNet::NetTrace("Fusion native Squash267 landing id=%u payload=%u damage=%d row=%d tick=%d",p->mNetId,d->kind,d->damage,p->mRow,p->mBoard->mMainCounter);
         }
@@ -657,6 +776,18 @@ bool ApplyNativeFireActionProjectileImpact(Projectile* p,Zombie* z)
 {
     if(!IsNativeFireActionProjectile(p))return false;
     if(!Playing(p)||p->mDead||!Target(z)||z->mBoard!=p->mBoard||z->mRow!=p->mRow)return true;
+    if(SourceCaltropSquash28(p))
+    {
+        auto* d=GetNativeProjectileData(p);if(d->specialType==1||d->specialType==255)return true;
+        if(!CanApplyNativeSourceProjectileDamage41(p,z,0,d->damage,d->sourceFromType41,false))return true;
+        auto* app=p->mApp;auto* board=p->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;const auto uid=board->mProjectiles.DataArrayGetID(p);
+        const auto shot=*d;p->PlayImpactSound(z);
+        ApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false);
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
+        p=board->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;
+        if(!ChangeNativeProjectileSourceMovingWay41(p,15))return true;
+        d=GetNativeProjectileData(p);d->specialType=1;p->mMotionType=MOTION_LOBBED;p->mVelX=float(2.5*PX*.01);p->mVelZ*= -.75f;return true;
+    }
     auto* d=GetNativeProjectileData(p);p->PlayImpactSound(z);
     if(d->kind==12)z->TakeDamage(5,1U);
     else if(d->specialType!=1&&d->specialType!=255)

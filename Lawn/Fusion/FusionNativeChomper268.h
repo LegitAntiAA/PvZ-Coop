@@ -2,10 +2,11 @@
 #define LAWN_FUSION_NATIVE_CHOMPER268_H
 #include <cstdint>
 #include "../../SexyAppFramework/Rect.h"
-class Plant;class Projectile;class Zombie;
+class Plant;class Projectile;class Zombie;class Board;
 namespace LawnFusion
 {
 bool IsNativeChomper268Kind(uint16_t kind);
+bool NativeShulk41WorldSupported(const Board*);
 bool InitializeNativeChomper268Plant(Plant* plant);
 bool UpdateNativeChomper268Plant(Plant* plant);
 bool UpdateNativeChomper268Phase(Plant* plant);

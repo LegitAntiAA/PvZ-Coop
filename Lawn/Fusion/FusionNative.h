@@ -1,3 +1,5 @@
+#include "FusionSourceReactive41Rules.h"
+#include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
 #include "FusionFriendlyHint377Rules.h"
 #include "FusionNativeBoss361Bridge.h"
@@ -9,7 +11,9 @@
 #include "FusionSourceProjectileCore41Rules.h"
 #include "FusionPlantDamage41Rules.h"
 #include "FusionPlantAttack41Rules.h"
+#include "FusionSourceSniper41Rules.h"
 #include "FusionAttributeClock41Rules.h"
+#include "FusionShulk268Rules.h"
 #include "FusionFurnace41Rules.h"
 #include "FusionRoof350Rules.h"
 #include "FusionRollingProjectileRules.h"
@@ -17,6 +21,7 @@
 #include "FusionPoisonRules.h"
 #include "FusionNativeZombies.h"
 #include "FusionUmbrellaRules.h"
+#include "FusionUmbrellaBatchRules.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeEquipment268.h"
 #include "FusionNativeStar269.h"
@@ -170,6 +175,7 @@ struct NativePlantData
     SourceAttributeClock41 sourceAttribute41;
     int32_t sourceAttributeCount41=0;
     SourceFurnace41State sourceFurnace41;
+    SourceSniper41State sourceSniper41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 {
@@ -181,12 +187,15 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourceSniper41StateValid(d.sourceSniper41)||(d.sourceSniper41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceSniper41Kind(d.kind))))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePlantAttack41StateValid(s))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
-    // Only the real1425 route is admitted here. Source930 remains held.
+    if(SourceSniper41Kind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&d.batchShotCount==0;
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&SourceReactive41MainKind(d.kind))return true;
+    // Only the real1425 timeline route is admitted here. Source930 remains held.
     return s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&d.kind==1425&&d.batchShotCount==0;
 }
 inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
@@ -194,8 +203,19 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceReactive41ClockKind(d.kind))
+        return SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&SourceUmbrella41MainKind(d.kind))
+        return SourceUmbrella41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceFreePeaTap41Kind(d.kind))
         return SourceFreePeaTap41ClockValid(d.sourceAttribute41)&&d.sourceAttributeCount41==0&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&SourceChomper41SimpleKind(d.kind))
+        return SourceChomper41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&FusionShulkCore41Kind(d.kind)){
+        const auto& c=d.sourceAttribute41;
+        return c.ready&&c.remaining>=0.f&&c.remaining<=.5f&&c.last>=0.f&&c.last<=.5f&&c.maximum==-1.f&&
+            !c.completionPending&&!c.revision&&!d.sourceAttributeCount41&&neutral;
+    }
     const auto* profile=FindSourceFurnace41Profile(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!profile)
         return !d.sourceAttribute41.ready&&d.sourceAttributeCount41==0&&neutral;
@@ -239,6 +259,7 @@ struct NativeProjectileData
     int sourceSteelAttack370 = 0;
     float sourceSteelFactor370 = 0;
     uint8_t sourceSteelHits370 = 0;
+    bool sourceShootByZombie41=false; // Actual Bullet.shootByZombie+C4; independent of fromEnemy/team.
     bool sourceRevision41=false;
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
@@ -249,7 +270,7 @@ struct NativeProjectileData
 
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
-    return LawnFusionGenerated41::SourceProjectileCore41Domain(
+    return (!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
         {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,
         [](int id){return id==-1||FusionFindPlant(id)!=nullptr;},[](unsigned id){return FusionFindBullet(id)!=nullptr;});
 }

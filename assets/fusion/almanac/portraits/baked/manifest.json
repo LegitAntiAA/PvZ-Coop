@@ -2,10 +2,10 @@
   "bakeRevision": 1,
   "complete": true,
   "counts": {
-    "plants": 321,
+    "plants": 333,
     "zombies": 94
   },
-  "declaredStaticTextures": 464,
+  "declaredStaticTextures": 532,
   "groups": {
     "plants": {
       "0": {
@@ -94,7 +94,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 15416,
+        "visiblePixels": 15727,
         "x": 960,
         "y": 160
       },
@@ -121,7 +121,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 11649,
+        "visiblePixels": 11609,
         "x": 160,
         "y": 320
       },
@@ -139,7 +139,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 10261,
+        "visiblePixels": 10218,
         "x": 480,
         "y": 320
       },
@@ -148,7 +148,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 15501,
+        "visiblePixels": 15255,
         "x": 640,
         "y": 320
       },
@@ -166,7 +166,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 13130,
+        "visiblePixels": 12886,
         "x": 960,
         "y": 320
       },
@@ -184,7 +184,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 12980,
+        "visiblePixels": 12758,
         "x": 0,
         "y": 480
       },
@@ -319,7 +319,7 @@
         "modelPortrait": false,
         "page": 2,
         "status": "ready",
-        "visiblePixels": 15151,
+        "visiblePixels": 15175,
         "x": 1120,
         "y": 640
       },
@@ -337,7 +337,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 13501,
+        "visiblePixels": 13357,
         "x": 160,
         "y": 0
       },
@@ -526,7 +526,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 14302,
+        "visiblePixels": 14203,
         "x": 960,
         "y": 320
       },
@@ -553,7 +553,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 14346,
+        "visiblePixels": 14203,
         "x": 160,
         "y": 480
       },
@@ -580,7 +580,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 7768,
+        "visiblePixels": 7599,
         "x": 640,
         "y": 480
       },
@@ -598,7 +598,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 6547,
+        "visiblePixels": 6408,
         "x": 960,
         "y": 480
       },
@@ -607,7 +607,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 6703,
+        "visiblePixels": 6558,
         "x": 1120,
         "y": 480
       },
@@ -706,7 +706,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 8486,
+        "visiblePixels": 8276,
         "x": 320,
         "y": 0
       },
@@ -715,7 +715,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 7780,
+        "visiblePixels": 7612,
         "x": 480,
         "y": 0
       },
@@ -733,7 +733,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 12370,
+        "visiblePixels": 12123,
         "x": 800,
         "y": 0
       },
@@ -760,7 +760,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 11590,
+        "visiblePixels": 11383,
         "x": 0,
         "y": 160
       },
@@ -814,7 +814,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 10859,
+        "visiblePixels": 10854,
         "x": 960,
         "y": 160
       },
@@ -823,7 +823,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 12029,
+        "visiblePixels": 12061,
         "x": 1120,
         "y": 160
       },
@@ -877,7 +877,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 11307,
+        "visiblePixels": 11298,
         "x": 800,
         "y": 320
       },
@@ -886,7 +886,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 14033,
+        "visiblePixels": 13904,
         "x": 960,
         "y": 320
       },
@@ -895,7 +895,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 12580,
+        "visiblePixels": 12480,
         "x": 1120,
         "y": 320
       },
@@ -904,7 +904,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 10823,
+        "visiblePixels": 10688,
         "x": 0,
         "y": 480
       },
@@ -940,7 +940,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 15166,
+        "visiblePixels": 14977,
         "x": 480,
         "y": 160
       },
@@ -1030,7 +1030,7 @@
         "modelPortrait": false,
         "page": 4,
         "status": "ready",
-        "visiblePixels": 7189,
+        "visiblePixels": 7179,
         "x": 800,
         "y": 640
       },
@@ -1084,7 +1084,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 13833,
+        "visiblePixels": 13663,
         "x": 480,
         "y": 0
       },
@@ -1192,7 +1192,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 13272,
+        "visiblePixels": 13110,
         "x": 1120,
         "y": 160
       },
@@ -1201,7 +1201,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 12466,
+        "visiblePixels": 12418,
         "x": 0,
         "y": 320
       },
@@ -1228,7 +1228,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 11417,
+        "visiblePixels": 11274,
         "x": 480,
         "y": 320
       },
@@ -1273,7 +1273,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 17543,
+        "visiblePixels": 17295,
         "x": 0,
         "y": 480
       },
@@ -1282,7 +1282,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 17555,
+        "visiblePixels": 17350,
         "x": 160,
         "y": 480
       },
@@ -1309,7 +1309,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 13195,
+        "visiblePixels": 13220,
         "x": 640,
         "y": 480
       },
@@ -1336,7 +1336,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 13136,
+        "visiblePixels": 13087,
         "x": 1120,
         "y": 480
       },
@@ -1345,7 +1345,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 13136,
+        "visiblePixels": 13087,
         "x": 0,
         "y": 640
       },
@@ -1381,7 +1381,7 @@
         "modelPortrait": false,
         "page": 5,
         "status": "ready",
-        "visiblePixels": 15382,
+        "visiblePixels": 15200,
         "x": 640,
         "y": 640
       },
@@ -1444,7 +1444,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 6377,
+        "visiblePixels": 6408,
         "x": 480,
         "y": 0
       },
@@ -1642,7 +1642,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 11929,
+        "visiblePixels": 11930,
         "x": 160,
         "y": 480
       },
@@ -1669,7 +1669,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 6547,
+        "visiblePixels": 6404,
         "x": 640,
         "y": 480
       },
@@ -1696,7 +1696,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 11843,
+        "visiblePixels": 11731,
         "x": 1120,
         "y": 480
       },
@@ -1705,7 +1705,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 12740,
+        "visiblePixels": 12837,
         "x": 0,
         "y": 640
       },
@@ -1714,7 +1714,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 13741,
+        "visiblePixels": 13691,
         "x": 160,
         "y": 640
       },
@@ -1723,7 +1723,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 13477,
+        "visiblePixels": 13378,
         "x": 320,
         "y": 640
       },
@@ -1799,6 +1799,15 @@
         "x": 320,
         "y": 320
       },
+      "1206": {
+        "id": 1206,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 16097,
+        "x": 160,
+        "y": 0
+      },
       "1209": {
         "id": 1209,
         "modelPortrait": false,
@@ -1853,6 +1862,33 @@
         "x": 160,
         "y": 640
       },
+      "1228": {
+        "id": 1228,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 12023,
+        "x": 320,
+        "y": 0
+      },
+      "1229": {
+        "id": 1229,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 14203,
+        "x": 480,
+        "y": 0
+      },
+      "1231": {
+        "id": 1231,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 9748,
+        "x": 640,
+        "y": 0
+      },
       "1235": {
         "id": 1235,
         "modelPortrait": false,
@@ -1861,6 +1897,15 @@
         "visiblePixels": 13907,
         "x": 480,
         "y": 320
+      },
+      "1253": {
+        "id": 1253,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 14167,
+        "x": 800,
+        "y": 0
       },
       "1263": {
         "id": 1263,
@@ -1930,7 +1975,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 14346,
+        "visiblePixels": 14203,
         "x": 800,
         "y": 160
       },
@@ -2024,6 +2069,33 @@
         "x": 160,
         "y": 480
       },
+      "1344": {
+        "id": 1344,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 13363,
+        "x": 960,
+        "y": 0
+      },
+      "1354": {
+        "id": 1354,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 12261,
+        "x": 1120,
+        "y": 0
+      },
+      "1367": {
+        "id": 1367,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 15841,
+        "x": 0,
+        "y": 160
+      },
       "1376": {
         "id": 1376,
         "modelPortrait": false,
@@ -2069,6 +2141,15 @@
         "x": 320,
         "y": 160
       },
+      "1392": {
+        "id": 1392,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 11867,
+        "x": 160,
+        "y": 160
+      },
       "14": {
         "id": 14,
         "modelPortrait": false,
@@ -2087,6 +2168,24 @@
         "x": 480,
         "y": 0
       },
+      "1419": {
+        "id": 1419,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 9079,
+        "x": 320,
+        "y": 160
+      },
+      "1424": {
+        "id": 1424,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 7179,
+        "x": 480,
+        "y": 160
+      },
       "1425": {
         "id": 1425,
         "modelPortrait": false,
@@ -2095,6 +2194,15 @@
         "visiblePixels": 9934,
         "x": 640,
         "y": 480
+      },
+      "1438": {
+        "id": 1438,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 10479,
+        "x": 640,
+        "y": 160
       },
       "1480": {
         "id": 1480,
@@ -2164,7 +2272,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 7824,
+        "visiblePixels": 7803,
         "x": 0,
         "y": 320
       },
@@ -2173,7 +2281,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 6377,
+        "visiblePixels": 6412,
         "x": 160,
         "y": 320
       },
@@ -2236,7 +2344,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 10864,
+        "visiblePixels": 10775,
         "x": 1120,
         "y": 320
       },
@@ -2434,7 +2542,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 13186,
+        "visiblePixels": 13079,
         "x": 960,
         "y": 480
       },
@@ -2461,7 +2569,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 13604,
+        "visiblePixels": 13582,
         "x": 160,
         "y": 640
       },
@@ -2506,7 +2614,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 12600,
+        "visiblePixels": 12462,
         "x": 800,
         "y": 0
       },
@@ -2695,7 +2803,7 @@
         "modelPortrait": false,
         "page": 1,
         "status": "ready",
-        "visiblePixels": 15082,
+        "visiblePixels": 14900,
         "x": 160,
         "y": 480
       },
@@ -2758,7 +2866,7 @@
         "modelPortrait": false,
         "page": 1,
         "status": "ready",
-        "visiblePixels": 15226,
+        "visiblePixels": 15053,
         "x": 0,
         "y": 640
       },
@@ -2955,10 +3063,10 @@
       },
       "103": {
         "id": 103,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 6167,
+        "visiblePixels": 7052,
         "x": 480,
         "y": 640
       },
@@ -2985,7 +3093,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 7312,
+        "visiblePixels": 6912,
         "x": 160,
         "y": 0
       },
@@ -2994,7 +3102,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 7335,
+        "visiblePixels": 6584,
         "x": 320,
         "y": 0
       },
@@ -3288,10 +3396,10 @@
       },
       "21": {
         "id": 21,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7121,
+        "visiblePixels": 7464,
         "x": 0,
         "y": 640
       },
@@ -3378,10 +3486,10 @@
       },
       "22": {
         "id": 22,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 6572,
+        "visiblePixels": 7443,
         "x": 160,
         "y": 640
       },
@@ -3432,10 +3540,10 @@
       },
       "23": {
         "id": 23,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7016,
+        "visiblePixels": 7465,
         "x": 320,
         "y": 640
       },
@@ -3657,10 +3765,10 @@
       },
       "48": {
         "id": 48,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 9624,
+        "visiblePixels": 8713,
         "x": 480,
         "y": 480
       },
@@ -3752,49 +3860,49 @@
       "file": "plants_0.png",
       "height": 800,
       "key": 0,
-      "sha256": "67c9622acadab9e0e3ad9b4c5061235245b86b498f8aeb5423f8ca065263347d",
+      "sha256": "b4b88bc37577d0c883daaa9e157af9e79c313c2cc4c6d85400cb9f6fa5381d41",
       "width": 1280
     },
     {
       "file": "plants_1.png",
       "height": 800,
       "key": 1,
-      "sha256": "53f7a9dc23f4baa7788ef9972b6489605b67e1cda19187ca6f6ed02cf0cb7602",
+      "sha256": "158efcf146497bdc0423a79566fa728e2eb21e73f12781ef1e01d949618bccdd",
       "width": 1280
     },
     {
       "file": "plants_2.png",
       "height": 800,
       "key": 2,
-      "sha256": "92714425a069f59ccd4da23c9d4ff700f73826a5bc3c8271fdc1ea0131a82366",
+      "sha256": "b969618edccfd4bd6f4ca079bb9afe0ccb35f48580d10ec1087eec1d97a7261f",
       "width": 1280
     },
     {
       "file": "plants_3.png",
       "height": 800,
       "key": 3,
-      "sha256": "163c479bd931fcf76f26308735b721e1d2a5ab0ee92451d18003ce30fe832e26",
+      "sha256": "932645cf2046e40be29287125ab8794c1f9580ad9f05f68dee1af63daf79151f",
       "width": 1280
     },
     {
       "file": "plants_4.png",
       "height": 800,
       "key": 4,
-      "sha256": "6509ccca825a850f3915d33b47905b32a32b92f27f70640265c1a514abd93cfa",
+      "sha256": "a9e2d2137924a878a912f88f151042b22740fefc0cd63da911f31d250b4b90be",
       "width": 1280
     },
     {
       "file": "plants_5.png",
       "height": 800,
       "key": 5,
-      "sha256": "18495655ff45a36c088dc71d343af6307eeb0833e2a8384aec64045195cdd62e",
+      "sha256": "54f755bbec7de65f1fdd2fac2e50790d11e09af896d1dc6735f3c32ebbc5275e",
       "width": 1280
     },
     {
       "file": "plants_6.png",
       "height": 800,
       "key": 6,
-      "sha256": "fe08423ef0343b761e5a908d17b16e634a8ca88112fa97cdd05bc6e6682df19c",
+      "sha256": "3e716d302cbabd6e81161aff9951ce2d5b138e41bc8e4ac773e105b9979f4b01",
       "width": 1280
     },
     {
@@ -3808,28 +3916,28 @@
       "file": "plants_8.png",
       "height": 800,
       "key": 8,
-      "sha256": "39bd5194ac8f3cc66169424f458a5e1a1405646113128fe00b2998f7ec247f08",
+      "sha256": "693f64d8d76d0cfa69b9a5f84d207cf9a51754689d45353dae7a1cd82aaacbfe",
       "width": 1280
     },
     {
       "file": "zombies_0.png",
       "height": 800,
       "key": 65536,
-      "sha256": "bd05d3311512d1382c07b175787fc7bb1da625053c69d5edb5bcaf3bdb9b1d3c",
+      "sha256": "116c862622aeb927c330b5be75c7b150aa99e1335ef1b2cc773ecd944d6a3ba6",
       "width": 800
     },
     {
       "file": "zombies_1.png",
       "height": 800,
       "key": 65537,
-      "sha256": "909af8ace71e9f4b05933a5a858a7c9ea0e8866a4a80bdf53eb4639a7581140c",
+      "sha256": "a640ff40976349964e7a82599106a0c7d62af5a2651c0027550f6c4343399f32",
       "width": 800
     },
     {
       "file": "zombies_2.png",
       "height": 800,
       "key": 65538,
-      "sha256": "e830d09dbef94563ad2d19cb9471d61a4a40ac755745d2a6813cd0b207a91e7a",
+      "sha256": "bc2bdcaabf0a722b4ebd2e497c6aee6c0929f0fc22b21bc7d06203446c9bfce7",
       "width": 800
     },
     {
@@ -3841,12 +3949,12 @@
     }
   ],
   "portraitSize": 160,
-  "ready": 415,
+  "ready": 427,
   "schema": 1,
   "sourceInputs": {
     "almanac/portraits/manifest.json": {
-      "bytes": 353207,
-      "sha256": "a44beb7dfcc5f67ce9d0732d632e733f37b1da24dd422a41b02380e076076295"
+      "bytes": 385270,
+      "sha256": "e2a4c50b8c0211e9d0f4d2fda060c41b225fa5a6e94bfafa060533e8fbc73605"
     },
     "almanac/portraits/plants/0/animation.json": {
       "bytes": 31389,
@@ -3865,8 +3973,12 @@
       "sha256": "9adb422615817d9e673fc6c0be96670971b57dd8ea10941878355b51e5f17471"
     },
     "almanac/portraits/plants/10/animation.json": {
-      "bytes": 43736,
-      "sha256": "fdd6e450de70eb7d06b241fd2c0a7e447d61697d9ee52673da677df2ecbc2a7a"
+      "bytes": 43758,
+      "sha256": "080f1b9835a02b5b94db995f92f9bea104e956c7209ba36f7ab276f6b25ae50c"
+    },
+    "almanac/portraits/plants/10/textures/1655790cfc56.png": {
+      "bytes": 210965,
+      "sha256": "1655790cfc56cf755c279a20c8956c9842a31a0ec0d9059ba59669b37c91946c"
     },
     "almanac/portraits/plants/1000/animation.json": {
       "bytes": 76499,
@@ -3901,8 +4013,12 @@
       "sha256": "e393961e9cb7e3e7b70fa1abe801c2e8e5fdbb269c8751b07cc8e84d1779de83"
     },
     "almanac/portraits/plants/1006/animation.json": {
-      "bytes": 56443,
-      "sha256": "c7b80ec688cf384ccf929baad78d1b22b9af5ab7f9fa2643d510c59b95ff26ae"
+      "bytes": 57387,
+      "sha256": "ce694992eadd015150aa8bffa8aa92a817b0e72ece92d7ab3207c05b1ae574e4"
+    },
+    "almanac/portraits/plants/1006/textures/81814993b67d.png": {
+      "bytes": 185907,
+      "sha256": "81814993b67df99814a9da17147bdf539596be49529b00cc8d1fca0ad71ab021"
     },
     "almanac/portraits/plants/1007/animation.json": {
       "bytes": 55249,
@@ -3917,36 +4033,56 @@
       "sha256": "d13dadf0c74d98c8a9ab2b0ea92c5552c667bd7f8b501f264d263a062fb385ba"
     },
     "almanac/portraits/plants/1009/animation.json": {
-      "bytes": 46539,
-      "sha256": "8254a341719bd3ab7235cdea0a41b42f44f84b71d218265b88ac384e1e452ea6"
+      "bytes": 47585,
+      "sha256": "ae79c4053a69dc677ce18eca51bf380106e3237dadd69326085ddef9eee1aff7"
+    },
+    "almanac/portraits/plants/1009/textures/69795e1c9ace.png": {
+      "bytes": 172749,
+      "sha256": "69795e1c9acea9e0f543ff48b159277da01ec4f49e9a5cee80d8c9dd010f5be1"
     },
     "almanac/portraits/plants/1010/animation.json": {
       "bytes": 47101,
       "sha256": "1cf5454692de298b464ace92b6e02e577d4178f5c23def0602748e9baeebe96e"
     },
     "almanac/portraits/plants/1011/animation.json": {
-      "bytes": 67636,
-      "sha256": "27f030aa92b57a5fe6af662ed6619e50e4a82b243d8b89fff033be23854a41bf"
+      "bytes": 67336,
+      "sha256": "ec3cd30bde92a1d9a8f4248b260145b4523131c7766fa7933dd054615ce1bf47"
+    },
+    "almanac/portraits/plants/1011/textures/825463766b26.png": {
+      "bytes": 240341,
+      "sha256": "825463766b26806a4c5b9a1130b5f3a96be59df30982d575839d76a8d6acce95"
     },
     "almanac/portraits/plants/1012/animation.json": {
-      "bytes": 86430,
-      "sha256": "146193ed4c323176a5eba858b16f8982a4d7fca48f82f5964122edd8cc400f2d"
+      "bytes": 89140,
+      "sha256": "5c7a5a5eb47b1790d52179325de2c6920e762508135712499ab045c7b744a377"
+    },
+    "almanac/portraits/plants/1012/textures/f696b6814103.png": {
+      "bytes": 191078,
+      "sha256": "f696b6814103190d6741881d0ddaf83ead316cc7911fa8e3ddbc4ac79182eca5"
     },
     "almanac/portraits/plants/1013/animation.json": {
       "bytes": 79135,
       "sha256": "ffc2476c2cc1a8d7c5bd6c402b87a7ff6cbfd7ebb8b198a97a1a10222a797afb"
     },
     "almanac/portraits/plants/1014/animation.json": {
-      "bytes": 38741,
-      "sha256": "5d52a8e6c98efa4b061dec0ae5cec2490b43e9802fef16a4496724ad7fd4b929"
+      "bytes": 40621,
+      "sha256": "5b012c137e31a5404d297a4d134ab6a84104a4f9c8e579ba0bb3c74d6f994475"
+    },
+    "almanac/portraits/plants/1014/textures/6ecc90ac93e2.png": {
+      "bytes": 145035,
+      "sha256": "6ecc90ac93e224e85b4154f45eb0fb11bc3cf8c44c42e6501b04a1e0486a8d31"
     },
     "almanac/portraits/plants/1015/animation.json": {
       "bytes": 66633,
       "sha256": "1fcb671674e00e6efc5e6721e75a95e0eeba76dbdda0ff4f6e8f285a0495e896"
     },
     "almanac/portraits/plants/1016/animation.json": {
-      "bytes": 42759,
-      "sha256": "d668583e0a7eeb73150714c1bd209f043a5ef6068c8f38787cfab69a41ef9a9c"
+      "bytes": 41831,
+      "sha256": "5c81cd26483c4f96b5e478d7324fd29af3450f0850c7b0e04dcfa2d872e2f60c"
+    },
+    "almanac/portraits/plants/1016/textures/01e39545ab17.png": {
+      "bytes": 141464,
+      "sha256": "01e39545ab177e1e12e28ad0eb90f2efceb6db2c4110d1b3bac59367a18492e4"
     },
     "almanac/portraits/plants/1017/animation.json": {
       "bytes": 66983,
@@ -4057,8 +4193,12 @@
       "sha256": "bacaa4a7e9831af12c542567488cb03c8a68bea09fb6bcd4f969ac7b7d044a0e"
     },
     "almanac/portraits/plants/1031/animation.json": {
-      "bytes": 18038,
-      "sha256": "a637d5df477f65d2339bafc874708829777475b012f5d328bad7ab7f9505bc7e"
+      "bytes": 16813,
+      "sha256": "c0c94469d5ec324b9cd2f2893a9c8cd49e29e99687f56db18ae17e0d40b1be58"
+    },
+    "almanac/portraits/plants/1031/textures/79448f4b07d5.png": {
+      "bytes": 10147,
+      "sha256": "79448f4b07d58f38d9c54dd311316c0d299d35cfbf7dbe82f67e32dc969f557d"
     },
     "almanac/portraits/plants/1032/animation.json": {
       "bytes": 67224,
@@ -4069,8 +4209,12 @@
       "sha256": "727414a1ece2cde042e91b04524ce142ab1baa84125064e23c90d777e68fae7c"
     },
     "almanac/portraits/plants/1033/animation.json": {
-      "bytes": 85666,
-      "sha256": "3e1d7ce0e5a039e19cd68a3b191698c1015e7a374d9c8f1d39f3beba64cb7336"
+      "bytes": 84916,
+      "sha256": "e501ee26532c243b6548dd4d5a2b539539abfdf4d54caebfad88877cc331d954"
+    },
+    "almanac/portraits/plants/1033/textures/bd1b6dd3dfc1.png": {
+      "bytes": 273436,
+      "sha256": "bd1b6dd3dfc10edebf43bf281694d12453d41205c458763ec4ae355234b57294"
     },
     "almanac/portraits/plants/1034/animation.json": {
       "bytes": 62534,
@@ -4109,8 +4253,12 @@
       "sha256": "e8276428bca215ad9d9aeb59979c0ea3f35e8258e9e08041f07d991e9c94eaf8"
     },
     "almanac/portraits/plants/1039/animation.json": {
-      "bytes": 79895,
-      "sha256": "7391870d557c48134c3928d63371fb0ebde6f63cdda46659d07dc04521994bb9"
+      "bytes": 79917,
+      "sha256": "aee687cbebe25ede02b88f0c0ad87e1fae78ecb3a4ec8e1cc753ec6d93996863"
+    },
+    "almanac/portraits/plants/1039/textures/fc6d5beda279.png": {
+      "bytes": 399812,
+      "sha256": "fc6d5beda27962bc662eda2a2cf8c81787ead4a8a0ce21df5acf1a494cc03b79"
     },
     "almanac/portraits/plants/1040/animation.json": {
       "bytes": 72267,
@@ -4189,8 +4337,12 @@
       "sha256": "66b5de4820282ceccaafcdcb33e6fb4569727ab4e9550450d9ea9cfc9bb22adf"
     },
     "almanac/portraits/plants/1054/animation.json": {
-      "bytes": 39104,
-      "sha256": "3e7eaebd89b556705ddebe56e25f15e7f559a7523f2d717f10cf589bfd3ea576"
+      "bytes": 40264,
+      "sha256": "e04504e1e41a5e2f35e36ae19299138eecfedca3fcc3060603a9bdfdcde42001"
+    },
+    "almanac/portraits/plants/1054/textures/0b7b1eb10aed.png": {
+      "bytes": 114448,
+      "sha256": "0b7b1eb10aed38977f68cdc57e67ba84956c0a972c4a5d356a173d695d024b8f"
     },
     "almanac/portraits/plants/1055/animation.json": {
       "bytes": 56294,
@@ -4205,8 +4357,12 @@
       "sha256": "f0228a890473ce41b99f0227a9209c680a08cb146c56fb47f0748cfb11735ce8"
     },
     "almanac/portraits/plants/1057/animation.json": {
-      "bytes": 39576,
-      "sha256": "f76a9bc0916016586bc29598a8ee6e99557ca803f14a71645d8a0e901fefc6fa"
+      "bytes": 40442,
+      "sha256": "47bf109ddfe669e354ec3719e634c9167b441963840103bb4fc814e995181a79"
+    },
+    "almanac/portraits/plants/1057/textures/5187c9810109.png": {
+      "bytes": 125110,
+      "sha256": "5187c9810109e599cbe5c09442cebc14ec5c3325c3cf0fab1a67eba3a5f91ccb"
     },
     "almanac/portraits/plants/1058/animation.json": {
       "bytes": 62524,
@@ -4221,20 +4377,32 @@
       "sha256": "23e0df936d1a6355d51bb854ab6a2cd35e8dd2a62db7b0b859083b8cea2a3708"
     },
     "almanac/portraits/plants/1060/animation.json": {
-      "bytes": 29407,
-      "sha256": "55f7aa5bf6b841d19a135a47b7674660d64247d65244eb9cc7981ab74bc5044d"
+      "bytes": 30785,
+      "sha256": "9e21007947c62d0679a9043755c238b4f9be4af0555a0b1e277bb9ffdae22b5a"
+    },
+    "almanac/portraits/plants/1060/textures/3004ed210f1f.png": {
+      "bytes": 96348,
+      "sha256": "3004ed210f1f5a040a2d63f81f84ee35acc16f5e5204759011b957aec845afca"
     },
     "almanac/portraits/plants/1061/animation.json": {
       "bytes": 40213,
       "sha256": "f206da64e5b0907f7106c4e237cae0118b3036fc3fca004c8f81576645bec10e"
     },
     "almanac/portraits/plants/1062/animation.json": {
-      "bytes": 23627,
-      "sha256": "1f1177ef38790e921362effec6e36346f0e299e8bbf7e531186f3b337b09a69b"
+      "bytes": 27191,
+      "sha256": "2d6046384e31a612b212a8347d62cc1cd039ae6657dd73e59e518817b7b92845"
+    },
+    "almanac/portraits/plants/1062/textures/b4b76ad69709.png": {
+      "bytes": 82302,
+      "sha256": "b4b76ad6970921657f032f51f265a51904a785bf75794826ff231fcb23044e81"
     },
     "almanac/portraits/plants/1063/animation.json": {
-      "bytes": 26319,
-      "sha256": "921fa0dfcf7482f2c4d5ba5b5d922d93856149d23a974619fa0858c15da5f422"
+      "bytes": 28217,
+      "sha256": "1113d329b3855d283e110d3954502156ee9765bc67d98083955dc5331e867d73"
+    },
+    "almanac/portraits/plants/1063/textures/852791785586.png": {
+      "bytes": 88287,
+      "sha256": "852791785586a4bf2ebcba51692d40995fb3a728c48aa272ff1100961a943808"
     },
     "almanac/portraits/plants/1064/animation.json": {
       "bytes": 43684,
@@ -4285,20 +4453,32 @@
       "sha256": "61e9ec45be14379100b9586e738f7b1587c6194566d7537f593ea9b37aa38a5c"
     },
     "almanac/portraits/plants/1074/animation.json": {
-      "bytes": 41618,
-      "sha256": "932743c83e984b6f073414edc5c9db8d9f04b4149ce299db181686edfd105166"
+      "bytes": 39068,
+      "sha256": "c5bc35482eab6b58108d2b453da33ac60410e3d499a0b2e92d093bcb61d2a5c6"
+    },
+    "almanac/portraits/plants/1074/textures/63cad54836b8.png": {
+      "bytes": 117896,
+      "sha256": "63cad54836b88b41aeac39c69e21670bd5f9868dd2a1088d522d958738909a0a"
     },
     "almanac/portraits/plants/1075/animation.json": {
-      "bytes": 29151,
-      "sha256": "975685beb7636bd7004478fa2861d32c407ec941358d87dace30379ba1e6317d"
+      "bytes": 29531,
+      "sha256": "e36113e8a5b44f69bc36c4c8fe2dff8b03eea2e6a180fc41e1b1e64bb37572b1"
+    },
+    "almanac/portraits/plants/1075/textures/a6238a4ebc1e.png": {
+      "bytes": 104758,
+      "sha256": "a6238a4ebc1e49ebe9bd153afe8410d31463cc0254cbd5afc8771cd18816411c"
     },
     "almanac/portraits/plants/1076/animation.json": {
       "bytes": 42851,
       "sha256": "80f0d3a7014fda1636606b1d25e1abbac34f979124cf8eade59321f8b9e245b9"
     },
     "almanac/portraits/plants/1077/animation.json": {
-      "bytes": 30546,
-      "sha256": "cdf2b29785fdd8ea3e126dc241b24d27fe9999c495ffb579f78231031b584221"
+      "bytes": 29356,
+      "sha256": "39ad84f68c0981c6ca7678392815072577846fe17428c22b5f2807ff77e369ab"
+    },
+    "almanac/portraits/plants/1077/textures/c7d3fe0e4acc.png": {
+      "bytes": 62330,
+      "sha256": "c7d3fe0e4acc581313ac1f0ebf164b703c5e1d56d33b85292f593f51974d49ac"
     },
     "almanac/portraits/plants/1078/animation.json": {
       "bytes": 29288,
@@ -4309,8 +4489,12 @@
       "sha256": "e8657af500f51b094696fd52ef7fcff8c4bb250f28f83cb4a4a3ef0382623b0b"
     },
     "almanac/portraits/plants/1080/animation.json": {
-      "bytes": 42189,
-      "sha256": "0e24cf3e5dc3054ca8a3242e622c6b31841d3c97800f78c7441eff4e6afca67d"
+      "bytes": 45691,
+      "sha256": "68748840302b601e6ae157bd88c58ad32ccc076c63e02e2fff5ebaaaa42f1922"
+    },
+    "almanac/portraits/plants/1080/textures/946bba962218.png": {
+      "bytes": 147904,
+      "sha256": "946bba962218fb8aecb8d8ac36d074e5f8cb4f156fae2dc02c2facdc2af5bde2"
     },
     "almanac/portraits/plants/1081/animation.json": {
       "bytes": 46057,
@@ -4333,12 +4517,20 @@
       "sha256": "8ab33198795e1d30d41adcbbd3171fa8fed3a234bb3a5ccd42d6b2eb952071ae"
     },
     "almanac/portraits/plants/1086/animation.json": {
-      "bytes": 33445,
-      "sha256": "75a09c6ebafb296eae23fd4a51010284e6c0b876915365393dc0c3bbc383c737"
+      "bytes": 33245,
+      "sha256": "9eb4fd35b5c76702689a4a7e83d8dc6188f45f86d7de8fbd1bb4f67fcd80dbb2"
+    },
+    "almanac/portraits/plants/1086/textures/f7bf7e6ed936.png": {
+      "bytes": 102262,
+      "sha256": "f7bf7e6ed936d5d264dbddfaf6786e711da0468807e8a9a20c8048399be52781"
     },
     "almanac/portraits/plants/1087/animation.json": {
-      "bytes": 50723,
-      "sha256": "4177bee3b5a5aec75a24a5b380ab517a2113e964f4e0cff2d064cdde1e3906d2"
+      "bytes": 52445,
+      "sha256": "b3d0a8d36a44931271c0406d1339680b476ac055e319b217a407388be78160ac"
+    },
+    "almanac/portraits/plants/1087/textures/893ba6efe272.png": {
+      "bytes": 174494,
+      "sha256": "893ba6efe2720c5c43bec869dbfaf56d5657e9a67358c34b48a7394c8d0cd032"
     },
     "almanac/portraits/plants/1088/animation.json": {
       "bytes": 63464,
@@ -4373,20 +4565,36 @@
       "sha256": "35830659120532c47d792ea99317d872e26996180d48b1ada9b55e095f41dcab"
     },
     "almanac/portraits/plants/1093/animation.json": {
-      "bytes": 37692,
-      "sha256": "6e2edf64400ae6f4cf3811fcb1d3a9a2266800ece638c633a1ebc4ca84b6e2f1"
+      "bytes": 36204,
+      "sha256": "97999599ae01db35b8b3f8054f4f7ceeb3ccdba2e98c349b30cc11f36b96c596"
+    },
+    "almanac/portraits/plants/1093/textures/ce6faa1efc86.png": {
+      "bytes": 153964,
+      "sha256": "ce6faa1efc86b921977634328fd275a6ea37dce9bc52db7ab18f64990131dc32"
     },
     "almanac/portraits/plants/1094/animation.json": {
-      "bytes": 58225,
-      "sha256": "819ed31cdd6b63969a34bc9fe542e2c2f12be1bd3d65b5c9f8176cb3243ab1d6"
+      "bytes": 58865,
+      "sha256": "fea4faaca45cec5766ab71d053e87b1a59b21d069879967cbb885c038f6cf278"
+    },
+    "almanac/portraits/plants/1094/textures/20ba5354fc40.png": {
+      "bytes": 158175,
+      "sha256": "20ba5354fc40285edd13f6e64d21437575f513048b31d0a1285df9f3e6bc9689"
     },
     "almanac/portraits/plants/1095/animation.json": {
-      "bytes": 69632,
-      "sha256": "011418c05267309d46ddc22deac79e9a768112798097feb83645bc8592025729"
+      "bytes": 69898,
+      "sha256": "8dd60a7475c43d2e76c0dfe208142d7169e8ce96e99eb60f530dbb3e81300742"
+    },
+    "almanac/portraits/plants/1095/textures/4557d5c39ad3.png": {
+      "bytes": 239227,
+      "sha256": "4557d5c39ad3978fbf9ec5c1123cd43a4d54ca67976af5ad96c43bbb90d03cdd"
     },
     "almanac/portraits/plants/1096/animation.json": {
-      "bytes": 35390,
-      "sha256": "c335363a6e6b79b194fdfaa86bcee038e2bf302e60857079dfc0264836a4199f"
+      "bytes": 35340,
+      "sha256": "05952c565ea3c48ed4566c94f6e77edada18d4d8f071ab03ffed4b1d2045f582"
+    },
+    "almanac/portraits/plants/1096/textures/4d9cba231903.png": {
+      "bytes": 127168,
+      "sha256": "4d9cba2319032cf486365c94e120dba3fa875f75544568b5f2ce684a7eca86cb"
     },
     "almanac/portraits/plants/1097/animation.json": {
       "bytes": 44936,
@@ -4401,8 +4609,12 @@
       "sha256": "cd64409040f2be2b985decb6ab521dda0515e9fc6e7eca51023cd7cb17d45133"
     },
     "almanac/portraits/plants/11/animation.json": {
-      "bytes": 40138,
-      "sha256": "1085e9bd8920d2341c276abc0c72235ba2e6705a57e1cbb5e693072636fb0c2b"
+      "bytes": 40206,
+      "sha256": "1152b6379d45dc38c112caa42c5f7dcb34b4f2ce72bad5fb88dfbb405abe4d83"
+    },
+    "almanac/portraits/plants/11/textures/3f585874fe8c.png": {
+      "bytes": 89325,
+      "sha256": "3f585874fe8cd2c5fb16c59bf33e51dc30a3d13b1dcea6b3af0e6c758c58495d"
     },
     "almanac/portraits/plants/1100/animation.json": {
       "bytes": 51363,
@@ -4449,8 +4661,12 @@
       "sha256": "72afcf41df83c6f957c2bed67c553185f4f9947d9c84f0b39d5075febab97048"
     },
     "almanac/portraits/plants/1109/animation.json": {
-      "bytes": 97226,
-      "sha256": "857395c568e2b49aa0a0934d84ea170666c7b5f3a0a54a0f784fa40d7935e8e3"
+      "bytes": 98044,
+      "sha256": "b4a585a34a6b2af25a4d533c4435a2b6317fa17487c3f6b0e9a5d4f896348b35"
+    },
+    "almanac/portraits/plants/1109/textures/746f7b895fbc.png": {
+      "bytes": 246813,
+      "sha256": "746f7b895fbcc06660d69f4b4dad96ca094085e754409b295dc02236b2bcef88"
     },
     "almanac/portraits/plants/1110/animation.json": {
       "bytes": 78523,
@@ -4485,8 +4701,12 @@
       "sha256": "a115c1cf3951d8e5da58f4482e393771f035394234729b38675d2cdf42291617"
     },
     "almanac/portraits/plants/1115/animation.json": {
-      "bytes": 54214,
-      "sha256": "7b959816e80a5e595c8be51afbfd1566ef27ccd3ef4ecdfd82927deae2f40281"
+      "bytes": 54810,
+      "sha256": "5f1da6da203959cab60a223f230e6abacbb4d8ab8f9551627faedc6015483e0d"
+    },
+    "almanac/portraits/plants/1115/textures/5658a37784d4.png": {
+      "bytes": 234538,
+      "sha256": "5658a37784d45e72a7429d1ef0939fe216eac3afb6fbc68d957932fdf8a889c8"
     },
     "almanac/portraits/plants/1116/animation.json": {
       "bytes": 44849,
@@ -4557,12 +4777,20 @@
       "sha256": "eda9a30a17b53f89bba18333f56ad383705b9423001d74671a7789776f37ad32"
     },
     "almanac/portraits/plants/1127/animation.json": {
-      "bytes": 56876,
-      "sha256": "86193c85a554115edd15988736af03dc8aaef5bbf963cc7300d471aac4467958"
+      "bytes": 58928,
+      "sha256": "52050ef79a8a9b0e109b35d37ea0e8dc1c407f6445cbf7305246013e7a8b2935"
+    },
+    "almanac/portraits/plants/1127/textures/9a6b2b610131.png": {
+      "bytes": 198944,
+      "sha256": "9a6b2b610131dc07ccab3ff6fe058d4e8c958939bddd859fe565ca132b304aa9"
     },
     "almanac/portraits/plants/1128/animation.json": {
-      "bytes": 54363,
-      "sha256": "839e82dd27ee578039c8d117c16b49fb7629330b8877635fb5ff2cd21ad94540"
+      "bytes": 54327,
+      "sha256": "20a5b25f84bc52fc5936d086a6e80702bf920c255ab9e95a99f027162758def4"
+    },
+    "almanac/portraits/plants/1128/textures/acd95a4bbe96.png": {
+      "bytes": 217041,
+      "sha256": "acd95a4bbe962e7d026255e82d69aa061c330357d93ce0de439ecca5f3e9d7b8"
     },
     "almanac/portraits/plants/1129/animation.json": {
       "bytes": 17228,
@@ -4577,8 +4805,12 @@
       "sha256": "5df5b5214f5cf23336bffc7fa8ca2eae000f6da788ba8d3bab67b949657edf3f"
     },
     "almanac/portraits/plants/1131/animation.json": {
-      "bytes": 51321,
-      "sha256": "f320d74ee5b34714a5be1d25c5e22634a10cc40daba00a6d2f3d3363b0236f33"
+      "bytes": 50579,
+      "sha256": "26eed0c7ff68157f47ed4973d88a4ed5a62787d3f8f39778bf894eb0eea188a0"
+    },
+    "almanac/portraits/plants/1131/textures/9421583d7c98.png": {
+      "bytes": 179931,
+      "sha256": "9421583d7c982b15b01addf6ea2d4181562509b0cd2c1a193b15123d51ca9cf1"
     },
     "almanac/portraits/plants/1132/animation.json": {
       "bytes": 139993,
@@ -4601,12 +4833,20 @@
       "sha256": "fa86a785c1654518ec2b8b1da102d38768f315aec9e58dda637453817869b7de"
     },
     "almanac/portraits/plants/1136/animation.json": {
-      "bytes": 33331,
-      "sha256": "ea775365b033d7162f8a321c08b66fc35ee48f1b2c14084f2654759a25c7d5d9"
+      "bytes": 33333,
+      "sha256": "14fb91880af11e422f42b5ae69beb4741ef7457af41c0fdcb250f5320d3e124d"
+    },
+    "almanac/portraits/plants/1136/textures/fd87a11d882c.png": {
+      "bytes": 120438,
+      "sha256": "fd87a11d882cc46090dfde86d521b3ffa3ceea465318077b2913acb570ad0e1c"
     },
     "almanac/portraits/plants/1137/animation.json": {
-      "bytes": 33329,
-      "sha256": "325f3b6285898dd33a50c2654d0e00bb8f7e85bae36715a81d280c7047cd7a28"
+      "bytes": 33335,
+      "sha256": "3530ead46ba51747c5e717ed904d2daaaf012e7c757cca60b3151a87e58d0610"
+    },
+    "almanac/portraits/plants/1137/textures/0fa80e000bcf.png": {
+      "bytes": 118213,
+      "sha256": "0fa80e000bcfc605bdb14ac61822660c9902c93cbde53fb7a15706e0cf4127b1"
     },
     "almanac/portraits/plants/1138/animation.json": {
       "bytes": 60512,
@@ -4617,8 +4857,12 @@
       "sha256": "27091c5160c302ae2fb29b6303866c16681288fc2bbd1a902b8df2638f756d51"
     },
     "almanac/portraits/plants/1140/animation.json": {
-      "bytes": 68942,
-      "sha256": "24596343778665dfee9c376bb649850c9dc55d33800748160014275001d0d333"
+      "bytes": 68612,
+      "sha256": "aee8b456cab8db9cffd89e7c1f270f7f5757bbd1f309813478923f95c3c4318e"
+    },
+    "almanac/portraits/plants/1140/textures/45b2f738f36a.png": {
+      "bytes": 192945,
+      "sha256": "45b2f738f36aeff9366fc5cd683c7af038237df826f2c28722807fb84feee309"
     },
     "almanac/portraits/plants/1141/animation.json": {
       "bytes": 44423,
@@ -4629,12 +4873,20 @@
       "sha256": "7362a7bba4bbcd728f93da35529e3c9784f095ed82983be162bbb39cbbcbdcc6"
     },
     "almanac/portraits/plants/1143/animation.json": {
-      "bytes": 55246,
-      "sha256": "01d1c205240e5bbb36ce4d0fbec8c2a7d5124c9a2dc2b6d206d3f75c5b21c69d"
+      "bytes": 54790,
+      "sha256": "b94863a9865d1a588588143dfa31b2adca345345afa8760fa3b2bc3a8bc54b72"
+    },
+    "almanac/portraits/plants/1143/textures/0994d31ccfae.png": {
+      "bytes": 193361,
+      "sha256": "0994d31ccfae3624928b7562380cb6536a89daded4ef74f68b2a4dc4ae1dbead"
     },
     "almanac/portraits/plants/1144/animation.json": {
-      "bytes": 55224,
-      "sha256": "ba2f58593a9333d9a3fd8910bda5cb5622bf1b5301eac9404a1866b32e3684ee"
+      "bytes": 54768,
+      "sha256": "e17d0c6ddf88c3b10b82a663028b06965b44bc95dcdcacc603df98611341531f"
+    },
+    "almanac/portraits/plants/1144/textures/729170468e0f.png": {
+      "bytes": 189791,
+      "sha256": "729170468e0fbb571c9ac21f6f5d540c8ede902ebd8309d28e783894d97027ad"
     },
     "almanac/portraits/plants/1145/animation.json": {
       "bytes": 23892,
@@ -4649,8 +4901,12 @@
       "sha256": "902b32eb377780efe113891879dcf9a0ae885c1552db797150869b8b5d7ea136"
     },
     "almanac/portraits/plants/1148/animation.json": {
-      "bytes": 55589,
-      "sha256": "341a0d3564e2749538478fa7048299c1ef9da49b9adbf6b16cc5a07936cba4da"
+      "bytes": 56641,
+      "sha256": "c93062d8865cfa558c142e292f85ec117e6cfcb19ac039b071540ef36b0f3357"
+    },
+    "almanac/portraits/plants/1148/textures/3f9790ba4e62.png": {
+      "bytes": 236483,
+      "sha256": "3f9790ba4e625e986f129af218cf87b1d8db63286cfad582ae4cce7527dfa16f"
     },
     "almanac/portraits/plants/1149/animation.json": {
       "bytes": 52532,
@@ -4681,8 +4937,12 @@
       "sha256": "428b0474df9162bc048c86c6d5841944a5398492b696541a63d8c2d0a2c66c53"
     },
     "almanac/portraits/plants/1155/animation.json": {
-      "bytes": 26375,
-      "sha256": "70583023fcebf3ce23c9e8fec7f86189945383a6eb196cfe1d2b664c1dbba822"
+      "bytes": 27260,
+      "sha256": "a8e963b0e801a0cf7ffe9281cb73451ac14a6819a36f30a756bf91eccfcd0790"
+    },
+    "almanac/portraits/plants/1155/textures/1af88296f707.png": {
+      "bytes": 56198,
+      "sha256": "1af88296f7073eb0059bd1cc15a8567bbc942ac79ff90c6706403d8fc2cb81dc"
     },
     "almanac/portraits/plants/1156/animation.json": {
       "bytes": 133827,
@@ -4785,8 +5045,12 @@
       "sha256": "fffaf6b0d454566cad1919d4e11c6c01aaddf9a4b1fd7d7d667fa227bea3752b"
     },
     "almanac/portraits/plants/1177/animation.json": {
-      "bytes": 93063,
-      "sha256": "9bd7ae3f80df85227327b629ba6327494761586f474fc22596b1c8e93e7ff1d7"
+      "bytes": 92309,
+      "sha256": "79486568b172a345b50c2b9c7331db2650a7176b49ee9dd256b8a90137093c60"
+    },
+    "almanac/portraits/plants/1177/textures/43ccb50335d9.png": {
+      "bytes": 299799,
+      "sha256": "43ccb50335d9244f8fbe6d057df3b9a71327325f77572db1e8fa23d4c39261b2"
     },
     "almanac/portraits/plants/1178/animation.json": {
       "bytes": 50394,
@@ -4797,8 +5061,12 @@
       "sha256": "d6a5c518fad691d989328071d31e59b2cae9224d90a87f92df6840e6b59542c9"
     },
     "almanac/portraits/plants/1180/animation.json": {
-      "bytes": 23646,
-      "sha256": "98c8d22a16329104e3c09874eceadaddb7e14b7bcf94d4a53eee3fff626e3df3"
+      "bytes": 27210,
+      "sha256": "c2267f4d1507eec08408c6707c05a8c9dcba5edb310dad7c297fbf677668b221"
+    },
+    "almanac/portraits/plants/1180/textures/725310812c9d.png": {
+      "bytes": 77576,
+      "sha256": "725310812c9d76ed779a288088ca7386a35568ecdcb02b4144d89597c971fddb"
     },
     "almanac/portraits/plants/1181/animation.json": {
       "bytes": 42094,
@@ -4813,20 +5081,36 @@
       "sha256": "53980abc45bf85e435f3425f44a444fca249942d4a9946701b6f1f048be1294a"
     },
     "almanac/portraits/plants/1183/animation.json": {
-      "bytes": 31648,
-      "sha256": "6d1dc2b295bdcfc85022c6c933adb581cfb82ea24f7c21f16d1ebdac7e3f6d68"
+      "bytes": 31450,
+      "sha256": "b6fb4ceb58ddb62075de5d406f5d0b89e76487e8d392ff9238c6563e42467425"
+    },
+    "almanac/portraits/plants/1183/textures/7f8266d84478.png": {
+      "bytes": 99818,
+      "sha256": "7f8266d844781206f58b5a1535f2105fd26ecb686d05fe1db277ef951aa5c347"
     },
     "almanac/portraits/plants/1184/animation.json": {
-      "bytes": 50124,
-      "sha256": "31219f03687324dcefc35a30a44cdc37eca4f604f504b63a7dc5a751f25136e0"
+      "bytes": 48910,
+      "sha256": "a060ae57a34c1475726eb19f76ed38a61e28ac0f8a4cb04772f1963cd2cf29b6"
+    },
+    "almanac/portraits/plants/1184/textures/9e4c1be2232f.png": {
+      "bytes": 150655,
+      "sha256": "9e4c1be2232f6b199c174f8961ab01a11cdd9e2420d36ab2bcb1ab5e22712075"
     },
     "almanac/portraits/plants/1185/animation.json": {
-      "bytes": 58213,
-      "sha256": "5da7c829b93d706b3631f51cdc24f42c7b7948012c4b55c54c40b3981380db0e"
+      "bytes": 58101,
+      "sha256": "6c6f125067db4832adcf3f4131115fff4efc66a98a98a0d959762a58007d632f"
+    },
+    "almanac/portraits/plants/1185/textures/46a18bb62f43.png": {
+      "bytes": 178096,
+      "sha256": "46a18bb62f43c64109dfda819ac6f8ff696d59352d7de4e600f1b16d8f0114b0"
     },
     "almanac/portraits/plants/1186/animation.json": {
-      "bytes": 56508,
-      "sha256": "3e234bec5cd28ea83a9c5ceeb9231605fcb8f7b2cf0a75e09d0561333e2a8a94"
+      "bytes": 56500,
+      "sha256": "e05c6384aafd0f35caa993d09f453a09f0abea9abce50f9db6944fd12c3f8dd0"
+    },
+    "almanac/portraits/plants/1186/textures/def43ae8987f.png": {
+      "bytes": 168006,
+      "sha256": "def43ae8987f1ebc766f07c5e74f451b65e170b3d258e9e8b354cbf1280321e2"
     },
     "almanac/portraits/plants/1187/animation.json": {
       "bytes": 34455,
@@ -4871,6 +5155,14 @@
     "almanac/portraits/plants/1200/textures/1f403c4ef3d2.png": {
       "bytes": 156326,
       "sha256": "1f403c4ef3d2cbc5553ee26c6b8820e42198cc7377e414fd7b5d9c7c2f01435b"
+    },
+    "almanac/portraits/plants/1206/animation.json": {
+      "bytes": 22178,
+      "sha256": "cf9ae3a9495d644c40fbbb1b2c54b047360fec96fa10ca1d0e5d6fa85114cb39"
+    },
+    "almanac/portraits/plants/1206/textures/b73a7474c417.png": {
+      "bytes": 49745,
+      "sha256": "b73a7474c4172d37763dc37d3e1d51d26a7c20bb2b6af91aefbfc8e13b789628"
     },
     "almanac/portraits/plants/1209/animation.json": {
       "bytes": 60478,
@@ -4920,6 +5212,30 @@
       "bytes": 328650,
       "sha256": "b8c081b32dc9e6637213a26da4033f0f6c8056a2915a4e62307674abe52d23fb"
     },
+    "almanac/portraits/plants/1228/animation.json": {
+      "bytes": 42881,
+      "sha256": "5b84d37a455674c6b48ced431da76eddb5d40b3d14e5db2ce4abc81608392cf0"
+    },
+    "almanac/portraits/plants/1228/textures/fadc56c926af.png": {
+      "bytes": 148771,
+      "sha256": "fadc56c926af6637ccf0125efc97be6ff9031af288dae486c6bd0c256e6fbbbb"
+    },
+    "almanac/portraits/plants/1229/animation.json": {
+      "bytes": 40553,
+      "sha256": "7f53d0ed9dbb26abebd9c7864fc735632b6039b293383a09f9dc0fb3d85dd48b"
+    },
+    "almanac/portraits/plants/1229/textures/fd536d763aa4.png": {
+      "bytes": 145549,
+      "sha256": "fd536d763aa4e919b35e673ebdf5f390b7fc269275504f2e9e6a8c14a1fc021f"
+    },
+    "almanac/portraits/plants/1231/animation.json": {
+      "bytes": 52257,
+      "sha256": "5561400cbd85287242f3be6610a24f57e8cc07512e9110d2797893d3f27be14d"
+    },
+    "almanac/portraits/plants/1231/textures/0263da1ab76a.png": {
+      "bytes": 158890,
+      "sha256": "0263da1ab76adf1dc9d044a5a98947e512a9ff1385d4e4bee476ff7bc43a9c13"
+    },
     "almanac/portraits/plants/1235/animation.json": {
       "bytes": 49246,
       "sha256": "30283161f83e737c0c51b65b70cf8e05363c815e9c41b78949011f65e6730a4d"
@@ -4927,6 +5243,14 @@
     "almanac/portraits/plants/1235/textures/49d3f6ef721a.png": {
       "bytes": 141282,
       "sha256": "49d3f6ef721a489c9172ef3ae3f035bc2a478c2cc3d9e5b03f9a3b70e2929212"
+    },
+    "almanac/portraits/plants/1253/animation.json": {
+      "bytes": 40524,
+      "sha256": "4db86c6fa9c92a0c8d98c4f9575bd9b2e808f484beef0ecc59b25a17bfdc76af"
+    },
+    "almanac/portraits/plants/1253/textures/0880c5f95029.png": {
+      "bytes": 141570,
+      "sha256": "0880c5f950294f292c388ad37e1b27535cd7b2d3a22082447445b862fff483b2"
     },
     "almanac/portraits/plants/1263/animation.json": {
       "bytes": 46300,
@@ -4985,8 +5309,12 @@
       "sha256": "f9993b05a519e75a9d385923b31154c5fe3bc312a4ad9febeeed2723fb60a9b7"
     },
     "almanac/portraits/plants/13/animation.json": {
-      "bytes": 39536,
-      "sha256": "c2712d2ab33dfd8494344af2955d7fe550bacb5ead50f409d61687f1c9127dea"
+      "bytes": 40402,
+      "sha256": "b0008629b813117b431f196ff277e19dd1f1bd498154953106f17aaf760943ed"
+    },
+    "almanac/portraits/plants/13/textures/7438d3929fb2.png": {
+      "bytes": 130209,
+      "sha256": "7438d3929fb295748c0b47a93e449491c8d0ce2e60b69649601dda050ad6f7d4"
     },
     "almanac/portraits/plants/1311/animation.json": {
       "bytes": 44504,
@@ -5068,6 +5396,30 @@
       "bytes": 194474,
       "sha256": "ef061cb964f09796e08013f4554a71c16c30bb5c5510445daf737f93a341d4bc"
     },
+    "almanac/portraits/plants/1344/animation.json": {
+      "bytes": 46970,
+      "sha256": "421ef122df2d8ad083d79174a00b93be6cb41531dab2ff89a43fb0c4fa778608"
+    },
+    "almanac/portraits/plants/1344/textures/022905b2024d.png": {
+      "bytes": 151667,
+      "sha256": "022905b2024d807acc709a5aa0957a6c2028cc8af0d7f5a6759cfb1b0f708e8e"
+    },
+    "almanac/portraits/plants/1354/animation.json": {
+      "bytes": 44832,
+      "sha256": "ff2b74ec6abed0166381d5f2350a8fea080b02884a171f830a849296f4ee8f53"
+    },
+    "almanac/portraits/plants/1354/textures/d3032997493c.png": {
+      "bytes": 149941,
+      "sha256": "d3032997493c34c4635ddd9c3c9ea810f1ec941743d9871250603f933e17988d"
+    },
+    "almanac/portraits/plants/1367/animation.json": {
+      "bytes": 43568,
+      "sha256": "2bc7f125081d4474d6315fcbd83f53994c3e2c4259c70a2a6a97cf63a7480575"
+    },
+    "almanac/portraits/plants/1367/textures/858e143e6398.png": {
+      "bytes": 155784,
+      "sha256": "858e143e63982b68306b14488024c11413d8857ecd9e43681a5e7efeba74fa26"
+    },
     "almanac/portraits/plants/1376/animation.json": {
       "bytes": 60032,
       "sha256": "f01936a811499a87c1decb7ef01698f24414b8727b901db86de876e1b6ea5e91"
@@ -5108,6 +5460,14 @@
       "bytes": 248194,
       "sha256": "ffae78d1f9ab59e0ff30763da71427de8b45dc28111b5ddd1fa448e02b2cf397"
     },
+    "almanac/portraits/plants/1392/animation.json": {
+      "bytes": 47167,
+      "sha256": "8db6ea436e9761143aba69f70ed6ee5e281f9a260cb5c78704d2e0d749b5e07c"
+    },
+    "almanac/portraits/plants/1392/textures/236512f5b956.png": {
+      "bytes": 165047,
+      "sha256": "236512f5b956f247f1d6a1223a455ff49bb6bcf155863bc70ad1f9610a6361f1"
+    },
     "almanac/portraits/plants/14/animation.json": {
       "bytes": 73796,
       "sha256": "eead393febb527fd8893c4dcc257296efff06d6a30465ceb1e880bc88c320bef"
@@ -5124,6 +5484,22 @@
       "bytes": 179178,
       "sha256": "0caceec3f9841482a16e1094399ff5a806b11d01b61ff8ba243c304f66a853fc"
     },
+    "almanac/portraits/plants/1419/animation.json": {
+      "bytes": 32346,
+      "sha256": "935af35f256175f6daad3282c3aeefe3fb7fce9825bea956342174408019a0e0"
+    },
+    "almanac/portraits/plants/1419/textures/1bb9070f5016.png": {
+      "bytes": 97519,
+      "sha256": "1bb9070f50165c3505ec5fc7e644835fe998b8b49442aa623cfb891b4b717562"
+    },
+    "almanac/portraits/plants/1424/animation.json": {
+      "bytes": 101391,
+      "sha256": "d00015581882316cc71a15fe7498de686ba2fa4f211e1b61dd442ddacf0f7a7f"
+    },
+    "almanac/portraits/plants/1424/textures/fee3b24171be.png": {
+      "bytes": 318526,
+      "sha256": "fee3b24171be5beb2f12087ed10c3d1c52a0e2945430453fd525897f8fa0632a"
+    },
     "almanac/portraits/plants/1425/animation.json": {
       "bytes": 32579,
       "sha256": "e65ec6ead099a519d4cc4cf46818ae545514b67bf37dcd9a892732b521996fb8"
@@ -5131,6 +5507,14 @@
     "almanac/portraits/plants/1425/textures/895b599466a6.png": {
       "bytes": 84773,
       "sha256": "895b599466a68817acae6b61753e25acbc0aca7d197a7636bfbac722891e9898"
+    },
+    "almanac/portraits/plants/1438/animation.json": {
+      "bytes": 33571,
+      "sha256": "31545ff27f1275f5537240b3b4fc1f75dc75abb376866c9f54ebe65bdb19b3e2"
+    },
+    "almanac/portraits/plants/1438/textures/79ba9023c1d9.png": {
+      "bytes": 87442,
+      "sha256": "79ba9023c1d9458325699b52a9bc946a93a061256df3c8858ab6f2d7b6cdf85a"
     },
     "almanac/portraits/plants/1480/animation.json": {
       "bytes": 82095,
@@ -5185,12 +5569,20 @@
       "sha256": "4215bc21c424f372bd9aa525b240b7a06e92e23ac9c1139cf5dd824c330fbbd5"
     },
     "almanac/portraits/plants/16/animation.json": {
-      "bytes": 31601,
-      "sha256": "7257dbd4d1ac36d9f2ec8d2021108d8f804e726069d0eda19af50598cf901e2a"
+      "bytes": 31523,
+      "sha256": "4a32d3d1184124bfd6c3373a310a431092b33ad3fa62cda4cf6c9b02efec0926"
+    },
+    "almanac/portraits/plants/16/textures/9a43cf3bf3bf.png": {
+      "bytes": 70932,
+      "sha256": "9a43cf3bf3bf947ee5a98101d6836d7e4c61acea6a2df41e8b01721ba743fa2b"
     },
     "almanac/portraits/plants/17/animation.json": {
-      "bytes": 26235,
-      "sha256": "71ece500750528f242fb7be35fc6a94b57465db825e34d09ee490c3a2c35abed"
+      "bytes": 26677,
+      "sha256": "52b868d63135d894346d148ceafab02bf52d24d4572a219040663a5ce02d659a"
+    },
+    "almanac/portraits/plants/17/textures/1a2bd20e6b3a.png": {
+      "bytes": 74275,
+      "sha256": "1a2bd20e6b3a9b1aa610b3ab0bee92441200bc3fe86ac88d1184510ffa3fa475"
     },
     "almanac/portraits/plants/18/animation.json": {
       "bytes": 62594,
@@ -5221,12 +5613,20 @@
       "sha256": "99ccd17c965ab4d10a2459f7fa2235c779f8ecc7aecf3cbe68058a570009e68d"
     },
     "almanac/portraits/plants/22/animation.json": {
-      "bytes": 42000,
-      "sha256": "70d7d76a9b632da99515b6d26bd17336bc905ee3a37f9504d1fe8e737fa925f7"
+      "bytes": 42022,
+      "sha256": "5f17245cc0100175fc5160ee51bcc91cfa4c3688dd1ed6a55b327263ea3f5ed8"
+    },
+    "almanac/portraits/plants/22/textures/aefdaf3da059.png": {
+      "bytes": 165781,
+      "sha256": "aefdaf3da0595dbeef457b7bc2b5f387df4214720ceb7381eb9145d9e34c6854"
     },
     "almanac/portraits/plants/23/animation.json": {
-      "bytes": 34737,
-      "sha256": "1009e203f934cc8a3b4eab17c562cec4fb565eb995608d68ade474a993247836"
+      "bytes": 35697,
+      "sha256": "b1ae0182a530d349c1a7b39858268340aa01ad4a3fd4835aa623e13de66d2fbb"
+    },
+    "almanac/portraits/plants/23/textures/fa5b753091af.png": {
+      "bytes": 103491,
+      "sha256": "fa5b753091aff179acfadbd43ecb0ad2473d4fe68e5f91c9f1c69ac36c37e037"
     },
     "almanac/portraits/plants/24/animation.json": {
       "bytes": 44896,
@@ -5333,12 +5733,20 @@
       "sha256": "8035625851b308a6a022e8055e8c3495d549cd4ca3ef3165dc828ec3ff049593"
     },
     "almanac/portraits/plants/30/animation.json": {
-      "bytes": 54702,
-      "sha256": "484b09d0cf5028ac61845a776613e487171d8e70432fe6e22c47a950fce8eb84"
+      "bytes": 54632,
+      "sha256": "d93beb256003353e6daec16199d159c07bc030a585ec2cee0fec34ca72def245"
+    },
+    "almanac/portraits/plants/30/textures/997cb5bbd49c.png": {
+      "bytes": 156966,
+      "sha256": "997cb5bbd49cf3487c19ecfe02550701cf48af73a75314cfd02b7d04c1dd3095"
     },
     "almanac/portraits/plants/31/animation.json": {
-      "bytes": 29928,
-      "sha256": "a8ca5d8fe8059001bf339015e2c7729e73ec5f5a31512b9e82523bfc7b74f861"
+      "bytes": 29946,
+      "sha256": "935cb981f3622e2022767ec655e0e3d9124776124b3f85dac6ef335e7702a555"
+    },
+    "almanac/portraits/plants/31/textures/00d6979cb0f8.png": {
+      "bytes": 70306,
+      "sha256": "00d6979cb0f86d7dba5a9cccc9447cbf1150960bb3aa46d903c36d6d3a563135"
     },
     "almanac/portraits/plants/32/animation.json": {
       "bytes": 44822,
@@ -5349,8 +5757,12 @@
       "sha256": "5343cf27545b21f6ae6aa6ed157228cc96093ea40edc3409582f94f593bb07b5"
     },
     "almanac/portraits/plants/33/animation.json": {
-      "bytes": 31795,
-      "sha256": "27afec0b41bd211523a49e3f82fde3cb4b1cb7bebf654f6503204f539ea6673d"
+      "bytes": 30269,
+      "sha256": "ed368f3f2691253830a06e2b95e1b3aeac1f35c75b086cf17ca805b91d1478fb"
+    },
+    "almanac/portraits/plants/33/textures/5bfb9b4073aa.png": {
+      "bytes": 99176,
+      "sha256": "5bfb9b4073aa26e3aefe61f178dc185778a074dfc6439346a9413a2421c5a5da"
     },
     "almanac/portraits/plants/34/animation.json": {
       "bytes": 163473,
@@ -5373,12 +5785,20 @@
       "sha256": "fa175e1da6609ad5c130eab643847f373dc41ea0fd5afbc32c20eb234e36f550"
     },
     "almanac/portraits/plants/4/animation.json": {
-      "bytes": 56111,
-      "sha256": "76ba43ff510ab16d9b1fe6af7249ae36a6828ce7b2d8269b14f1b38e528d6a73"
+      "bytes": 56133,
+      "sha256": "0d95a4d376ea73a89c99ee2bce80465ec38018b8e123639c6c8d09b0e1101b47"
+    },
+    "almanac/portraits/plants/4/textures/4152cfca6284.png": {
+      "bytes": 74306,
+      "sha256": "4152cfca62847cab4952a763ff80d512c2b7d894b579fd690c6858a496f05338"
     },
     "almanac/portraits/plants/5/animation.json": {
-      "bytes": 40426,
-      "sha256": "0b01de297669080f8cd26ee7fbf6b79cfc80a84364b6b499c358fa3c1bc8359a"
+      "bytes": 40944,
+      "sha256": "e54647ec169b9eaa03a6c8c9e9606e1aab613d915ee76c7b675c75c5c22b2bf8"
+    },
+    "almanac/portraits/plants/5/textures/2ad37f70194b.png": {
+      "bytes": 150208,
+      "sha256": "2ad37f70194b22736044eaa0e3fc9799d1dc85ec88918acfbfdcc8fcfc2431c4"
     },
     "almanac/portraits/plants/6/animation.json": {
       "bytes": 33029,
@@ -5481,8 +5901,12 @@
       "sha256": "93cf8af1a051e4c5307d47867e35104a8aef9a5674ff8dcaabf936b52ba1dd23"
     },
     "almanac/portraits/plants/916/animation.json": {
-      "bytes": 62229,
-      "sha256": "7ae27d6d2703e733f5272899405f70e80208af4b18b7b947053a0ee1ea5e431a"
+      "bytes": 64485,
+      "sha256": "ba60f4f79ad7f3d1fe62d538ec7b286aa31c489051aeb4909431a593d747549a"
+    },
+    "almanac/portraits/plants/916/textures/0d5aedc88bbb.png": {
+      "bytes": 244843,
+      "sha256": "0d5aedc88bbbe52666f2fade580f334e34aa914f15c850f7636c4d6075db8472"
     },
     "almanac/portraits/plants/917/animation.json": {
       "bytes": 63237,
@@ -5509,8 +5933,12 @@
       "sha256": "eace71646590d939effc931237db36c77daf3d3e2e29dc3432e478dbd7625541"
     },
     "almanac/portraits/plants/923/animation.json": {
-      "bytes": 70498,
-      "sha256": "22d37c4a36e5ba336be10bfce83c00324083c25efe934488a0bebbe3f1ace970"
+      "bytes": 72642,
+      "sha256": "a83fdcd4b430b06b17621e5752f3ba99471e826656e80fe53cd41b661847cec0"
+    },
+    "almanac/portraits/plants/923/textures/341fc4bc3209.png": {
+      "bytes": 249427,
+      "sha256": "341fc4bc32092c00d6b22fd7f4adcfa7817946d9191e83dabd652dfecb5117fe"
     },
     "almanac/portraits/plants/924/animation.json": {
       "bytes": 54475,
@@ -5576,10 +6004,6 @@
       "bytes": 25578,
       "sha256": "00bf925a40e4eeb326c1d819039b50f52aec3da5c4a36d224a02d590990a614c"
     },
-    "almanac/portraits/textures/00d6979cb0f86d7dba5a9cccc9447cbf1150960bb3aa46d903c36d6d3a563135.png": {
-      "bytes": 70306,
-      "sha256": "00d6979cb0f86d7dba5a9cccc9447cbf1150960bb3aa46d903c36d6d3a563135"
-    },
     "almanac/portraits/textures/011249cde3fc68675db61294fe6e3b07f9d051af854bc6c7351e74554c201df0.png": {
       "bytes": 177144,
       "sha256": "011249cde3fc68675db61294fe6e3b07f9d051af854bc6c7351e74554c201df0"
@@ -5596,10 +6020,6 @@
       "bytes": 398551,
       "sha256": "03a993b2e1a7ab46c5d3e9e843f670c85c433466c7fe0b8c909f4b90b24991ce"
     },
-    "almanac/portraits/textures/05c1c1eb47506f790fd537abd5d52f1c2f67cc49a1e2386cea801649cf57b49f.png": {
-      "bytes": 477988,
-      "sha256": "05c1c1eb47506f790fd537abd5d52f1c2f67cc49a1e2386cea801649cf57b49f"
-    },
     "almanac/portraits/textures/06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded.png": {
       "bytes": 280381,
       "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
@@ -5607,14 +6027,6 @@
     "almanac/portraits/textures/0724afd6ba752864bf68a4e373437ed0b26a138c98119d6bb208440ca56d89f6.png": {
       "bytes": 207262,
       "sha256": "0724afd6ba752864bf68a4e373437ed0b26a138c98119d6bb208440ca56d89f6"
-    },
-    "almanac/portraits/textures/0747fa509e3be225a4a5bd4ca2a73f2b0c02230c803337348dae5c7180feb188.png": {
-      "bytes": 265393,
-      "sha256": "0747fa509e3be225a4a5bd4ca2a73f2b0c02230c803337348dae5c7180feb188"
-    },
-    "almanac/portraits/textures/075c1221524ba34c0ff05c763f0063e2001acf350c1a8f5af6c2676250a467ed.png": {
-      "bytes": 170510,
-      "sha256": "075c1221524ba34c0ff05c763f0063e2001acf350c1a8f5af6c2676250a467ed"
     },
     "almanac/portraits/textures/0884ab91329d6c6217a61aeb38dd2dc2b171db9e8b58a01529aaae46381faa78.png": {
       "bytes": 752361,
@@ -5640,10 +6052,6 @@
       "bytes": 280777,
       "sha256": "1288483d9025f8895f0b51031c253939a2b6c044f8dbfec826970754917a66a8"
     },
-    "almanac/portraits/textures/1425135518f3a150fcdb4362b9d257829375b4a8b44ae43b6021033cfe559c8d.png": {
-      "bytes": 81972,
-      "sha256": "1425135518f3a150fcdb4362b9d257829375b4a8b44ae43b6021033cfe559c8d"
-    },
     "almanac/portraits/textures/1453d4f1668e26400d6cfdcb226ef9d177723b95cab03fe782e297f69b22e035.png": {
       "bytes": 301843,
       "sha256": "1453d4f1668e26400d6cfdcb226ef9d177723b95cab03fe782e297f69b22e035"
@@ -5660,14 +6068,6 @@
       "bytes": 246153,
       "sha256": "151c073741849768bc844cd58b8d3b421d0f7de5bd271728ec7e683993d136bd"
     },
-    "almanac/portraits/textures/155c74fb8d6edf0284834e86899615b964a52d6b186caba2281e634e94d61746.png": {
-      "bytes": 214880,
-      "sha256": "155c74fb8d6edf0284834e86899615b964a52d6b186caba2281e634e94d61746"
-    },
-    "almanac/portraits/textures/1655790cfc56cf755c279a20c8956c9842a31a0ec0d9059ba59669b37c91946c.png": {
-      "bytes": 210965,
-      "sha256": "1655790cfc56cf755c279a20c8956c9842a31a0ec0d9059ba59669b37c91946c"
-    },
     "almanac/portraits/textures/179c2796cf554a3dac06d05d8a95549a39d29d3a5aa567e74ad3781d97d81bee.png": {
       "bytes": 95469,
       "sha256": "179c2796cf554a3dac06d05d8a95549a39d29d3a5aa567e74ad3781d97d81bee"
@@ -5679,14 +6079,6 @@
     "almanac/portraits/textures/192931e831d1af0b616502e54fa83440d0446fca4b5c315ff9f4b969a50f1f04.png": {
       "bytes": 164876,
       "sha256": "192931e831d1af0b616502e54fa83440d0446fca4b5c315ff9f4b969a50f1f04"
-    },
-    "almanac/portraits/textures/1a4a26cc80bf1ffce3ad25faf01f13254e4e0b7329e22799d957631999bd1ba8.png": {
-      "bytes": 274770,
-      "sha256": "1a4a26cc80bf1ffce3ad25faf01f13254e4e0b7329e22799d957631999bd1ba8"
-    },
-    "almanac/portraits/textures/1aa82ff33c74e134a96e4b422462f2d9bb159f2b633353deacde140b23a8d803.png": {
-      "bytes": 109218,
-      "sha256": "1aa82ff33c74e134a96e4b422462f2d9bb159f2b633353deacde140b23a8d803"
     },
     "almanac/portraits/textures/1c711270a39c45139ce1816c0e7f2b2e0731c115b5170bedad6658b9bd9fa32e.png": {
       "bytes": 59116,
@@ -5728,10 +6120,6 @@
       "bytes": 269561,
       "sha256": "2778d93f18c7e61d935bc933a79564aee6c6fe6ef5b207444c685d191e31efa7"
     },
-    "almanac/portraits/textures/29270473fef3a7c77d058c18cbdce9c7fa5f0433ec34138980802b8ebd82cee4.png": {
-      "bytes": 66380,
-      "sha256": "29270473fef3a7c77d058c18cbdce9c7fa5f0433ec34138980802b8ebd82cee4"
-    },
     "almanac/portraits/textures/295f5881ba22b53ce9a53ea0e5f15d66e735211760e6553c223904e2b1f8b393.png": {
       "bytes": 206288,
       "sha256": "295f5881ba22b53ce9a53ea0e5f15d66e735211760e6553c223904e2b1f8b393"
@@ -5760,17 +6148,9 @@
       "bytes": 214421,
       "sha256": "2e315faced4afa89dae60b513622cd33f0919c797f581836c01a86af1eb9a9ba"
     },
-    "almanac/portraits/textures/2fc4a64ecde9d07ae58528084e287a67b937415c4c032bc9a11d9056385bc3d1.png": {
-      "bytes": 142265,
-      "sha256": "2fc4a64ecde9d07ae58528084e287a67b937415c4c032bc9a11d9056385bc3d1"
-    },
     "almanac/portraits/textures/3075bcdad1a0aa7e57055362a81a6b345bb8d2842c432a44a80b6a5c77db5302.png": {
       "bytes": 135478,
       "sha256": "3075bcdad1a0aa7e57055362a81a6b345bb8d2842c432a44a80b6a5c77db5302"
-    },
-    "almanac/portraits/textures/31527e38c68fcb50962746f3a5f427a348c856faab01da2681b0297aa992b608.png": {
-      "bytes": 145433,
-      "sha256": "31527e38c68fcb50962746f3a5f427a348c856faab01da2681b0297aa992b608"
     },
     "almanac/portraits/textures/322967ea82ce0bc0c40e531db172c652b7a7b874d168f4bfda8b287cb65cdf6d.png": {
       "bytes": 419186,
@@ -5787,14 +6167,6 @@
     "almanac/portraits/textures/34c838cb6ea58b3e4a5634906ba2b0375437900326a2d2e33240d7ad60dbc550.png": {
       "bytes": 230075,
       "sha256": "34c838cb6ea58b3e4a5634906ba2b0375437900326a2d2e33240d7ad60dbc550"
-    },
-    "almanac/portraits/textures/3738b8e93f5ee4c1d9bf0102073b90eef2e0c6e8b4a2ce0c24bf6e3b21ae3790.png": {
-      "bytes": 324131,
-      "sha256": "3738b8e93f5ee4c1d9bf0102073b90eef2e0c6e8b4a2ce0c24bf6e3b21ae3790"
-    },
-    "almanac/portraits/textures/374455d7d912e0c9046055703c4785e52e00244e402f806fb74c50fb7b261cf5.png": {
-      "bytes": 250661,
-      "sha256": "374455d7d912e0c9046055703c4785e52e00244e402f806fb74c50fb7b261cf5"
     },
     "almanac/portraits/textures/377f0c5528a0b9d38236d2d7a2c1b612cf331b3798f5cbe6657ee65e073489c1.png": {
       "bytes": 217974,
@@ -5816,10 +6188,6 @@
       "bytes": 265930,
       "sha256": "3bc0dcbae21af77d89d68a19ae250653f48591e92de02adab4113dc514670a8e"
     },
-    "almanac/portraits/textures/3d164fa8f1187ecc3bdae1624b991d6e662c17eb4277057d087ef10e5a7ff48a.png": {
-      "bytes": 223560,
-      "sha256": "3d164fa8f1187ecc3bdae1624b991d6e662c17eb4277057d087ef10e5a7ff48a"
-    },
     "almanac/portraits/textures/3d2cbe0325b6d2d14eb36acccfeb06ea65ba1ccf7e064ca0f143d24846de7887.png": {
       "bytes": 188067,
       "sha256": "3d2cbe0325b6d2d14eb36acccfeb06ea65ba1ccf7e064ca0f143d24846de7887"
@@ -5835,10 +6203,6 @@
     "almanac/portraits/textures/3f12b09b79e88899b4920e5c455f31ea8cc28144532e430fd734f8da8ed93cda.png": {
       "bytes": 290454,
       "sha256": "3f12b09b79e88899b4920e5c455f31ea8cc28144532e430fd734f8da8ed93cda"
-    },
-    "almanac/portraits/textures/4152cfca62847cab4952a763ff80d512c2b7d894b579fd690c6858a496f05338.png": {
-      "bytes": 74306,
-      "sha256": "4152cfca62847cab4952a763ff80d512c2b7d894b579fd690c6858a496f05338"
     },
     "almanac/portraits/textures/4205bf129571ee97219dfbb4b7ecc811fedf9ea644c83ea26f7fbda39804657e.png": {
       "bytes": 1690815,
@@ -5908,10 +6272,6 @@
       "bytes": 304396,
       "sha256": "559224149c085227553c986799b5bf0aa2029ddad5d6275f189b6a56a2f78978"
     },
-    "almanac/portraits/textures/57fd64042bd9b05261347b55ed5e7b585a6a777c115c7404d18bf033c9053057.png": {
-      "bytes": 401367,
-      "sha256": "57fd64042bd9b05261347b55ed5e7b585a6a777c115c7404d18bf033c9053057"
-    },
     "almanac/portraits/textures/5865fea9b164fc16d9358534b26a4910595d28f52afb0eb2cf3a2285113416ae.png": {
       "bytes": 247367,
       "sha256": "5865fea9b164fc16d9358534b26a4910595d28f52afb0eb2cf3a2285113416ae"
@@ -5948,10 +6308,6 @@
       "bytes": 1183434,
       "sha256": "62ccaf1a807d3c95e2589b056312f95dd50c0e786928388d7f23ed2efd939255"
     },
-    "almanac/portraits/textures/6337072894cf56794559e30ca6b8364c57d5891fa43b0573921579021774c613.png": {
-      "bytes": 269821,
-      "sha256": "6337072894cf56794559e30ca6b8364c57d5891fa43b0573921579021774c613"
-    },
     "almanac/portraits/textures/6341daea63e630ff27db1fb1dd8b6f4e6f330e641be90470bb9a7636e77ec709.png": {
       "bytes": 237046,
       "sha256": "6341daea63e630ff27db1fb1dd8b6f4e6f330e641be90470bb9a7636e77ec709"
@@ -5964,10 +6320,6 @@
       "bytes": 369845,
       "sha256": "65b5cff42d34d51385859ad6deac138b98d209cffc65ce19b4b11268aeb89207"
     },
-    "almanac/portraits/textures/66071278b740b987e5b3bed293ce14c31caf605f6aab4ff2824993cc5a1d9da5.png": {
-      "bytes": 395402,
-      "sha256": "66071278b740b987e5b3bed293ce14c31caf605f6aab4ff2824993cc5a1d9da5"
-    },
     "almanac/portraits/textures/66641856a9e294c65f360d58c881c8d949eda2204018e9c8f76a0a5f88d76bba.png": {
       "bytes": 193620,
       "sha256": "66641856a9e294c65f360d58c881c8d949eda2204018e9c8f76a0a5f88d76bba"
@@ -5975,10 +6327,6 @@
     "almanac/portraits/textures/668d906eaccd303b50ae876f83184bffb663a83ff40bd7b098cd3b9727b1e1e9.png": {
       "bytes": 196141,
       "sha256": "668d906eaccd303b50ae876f83184bffb663a83ff40bd7b098cd3b9727b1e1e9"
-    },
-    "almanac/portraits/textures/673634e4b999e04479f2fd2e31113d0f65f96a5d122e00fb53f7f8566ba7c17d.png": {
-      "bytes": 120982,
-      "sha256": "673634e4b999e04479f2fd2e31113d0f65f96a5d122e00fb53f7f8566ba7c17d"
     },
     "almanac/portraits/textures/675420d1c6aebd45da18957271117c9a54b6e71b25acbac63d10c650dbd71cfd.png": {
       "bytes": 434401,
@@ -6000,10 +6348,6 @@
       "bytes": 91829,
       "sha256": "6ad216a11527505060761d972c38f2ae79a4e8e8c5131a9064ac69d8e377f16c"
     },
-    "almanac/portraits/textures/6b53ff290647527685daaaa68c6681366178e8fabade49adbd4abfe0fc591254.png": {
-      "bytes": 110426,
-      "sha256": "6b53ff290647527685daaaa68c6681366178e8fabade49adbd4abfe0fc591254"
-    },
     "almanac/portraits/textures/6bc6153dab87f8dfff201bce26a46c35fcae33241d5c6774521e004152d834f6.png": {
       "bytes": 219951,
       "sha256": "6bc6153dab87f8dfff201bce26a46c35fcae33241d5c6774521e004152d834f6"
@@ -6023,10 +6367,6 @@
     "almanac/portraits/textures/6ef1fda5c4a5d4c044b8953f7486fad58cbead7b5a794b8e983708a3531a80dc.png": {
       "bytes": 342918,
       "sha256": "6ef1fda5c4a5d4c044b8953f7486fad58cbead7b5a794b8e983708a3531a80dc"
-    },
-    "almanac/portraits/textures/6f188bd6d947d706eac3446bf237ffae35f5fbb7ac94da94c2d39593fd87f341.png": {
-      "bytes": 207849,
-      "sha256": "6f188bd6d947d706eac3446bf237ffae35f5fbb7ac94da94c2d39593fd87f341"
     },
     "almanac/portraits/textures/6f37d88fb80c7e4aeba3b85da11c6f2b75b0ee18140b77bf2705c35684f61e3c.png": {
       "bytes": 354325,
@@ -6056,25 +6396,13 @@
       "bytes": 256517,
       "sha256": "71b394a24fca6dce5beca9b0bbc78ce564f759b5ebe8a743deb8c07cbb1411a0"
     },
-    "almanac/portraits/textures/734f6e1a66e13c4b6d1aa39c94a1791ab1d8b70c30e7c2b19ec7032b4cc18c41.png": {
-      "bytes": 170454,
-      "sha256": "734f6e1a66e13c4b6d1aa39c94a1791ab1d8b70c30e7c2b19ec7032b4cc18c41"
-    },
     "almanac/portraits/textures/73c3d437e2dbe31f7f88aa8add9e6732b14834a86773720ca12795194eb94114.png": {
       "bytes": 251886,
       "sha256": "73c3d437e2dbe31f7f88aa8add9e6732b14834a86773720ca12795194eb94114"
     },
-    "almanac/portraits/textures/740001d7d52ecf0bc63b98fc2f804171eb3f52e7132296b8087af819b1ff4b74.png": {
-      "bytes": 362879,
-      "sha256": "740001d7d52ecf0bc63b98fc2f804171eb3f52e7132296b8087af819b1ff4b74"
-    },
     "almanac/portraits/textures/7509d752133024f544892a979b8f3ea082bb22b6969d64eb6ae2af64b7f3077b.png": {
       "bytes": 417446,
       "sha256": "7509d752133024f544892a979b8f3ea082bb22b6969d64eb6ae2af64b7f3077b"
-    },
-    "almanac/portraits/textures/750e91261034fbcd522d05e6dd2ba7e74fa1e3c88988263824dc0a370e4af8be.png": {
-      "bytes": 247305,
-      "sha256": "750e91261034fbcd522d05e6dd2ba7e74fa1e3c88988263824dc0a370e4af8be"
     },
     "almanac/portraits/textures/753dbc146c471e4e1754b6cf2834be77ac291977990dd998c425d57cbe9b1d60.png": {
       "bytes": 286045,
@@ -6108,10 +6436,6 @@
       "bytes": 393847,
       "sha256": "7d3537d159b05efac44e1dfb812ce23b77a05101606ce8d205bef8abae55e734"
     },
-    "almanac/portraits/textures/7e026e8e907fae05ce172b706b56010e24c2c8a74ac179d1ef1d8b52e803a34f.png": {
-      "bytes": 349859,
-      "sha256": "7e026e8e907fae05ce172b706b56010e24c2c8a74ac179d1ef1d8b52e803a34f"
-    },
     "almanac/portraits/textures/7e5d755a8dbb6a88862f96a7c72c8d3338b3c4b8dd9b8e1a739202cac043be7a.png": {
       "bytes": 57229,
       "sha256": "7e5d755a8dbb6a88862f96a7c72c8d3338b3c4b8dd9b8e1a739202cac043be7a"
@@ -6124,10 +6448,6 @@
       "bytes": 318393,
       "sha256": "8203ea076956b347facc024d5a4c46c6c576671d77941816dd35a603fec13252"
     },
-    "almanac/portraits/textures/8277b598ef3a113cff1abd845fce2d0e03fb153182922afb6594d56f26e793ab.png": {
-      "bytes": 102995,
-      "sha256": "8277b598ef3a113cff1abd845fce2d0e03fb153182922afb6594d56f26e793ab"
-    },
     "almanac/portraits/textures/83967c2982c7ae0b9a4b73fd670f9b77aa6406aec3ee5cc995d35d24aabae131.png": {
       "bytes": 196535,
       "sha256": "83967c2982c7ae0b9a4b73fd670f9b77aa6406aec3ee5cc995d35d24aabae131"
@@ -6136,17 +6456,9 @@
       "bytes": 308196,
       "sha256": "841eb45bfdc0c4226086323578a6d9926ea33d63246a43dc313386023f62a907"
     },
-    "almanac/portraits/textures/84448fff46d0c8d8e81ce35c14d90981a7f0f93ba8a8d3e3b2c73e6d7cab4af5.png": {
-      "bytes": 236721,
-      "sha256": "84448fff46d0c8d8e81ce35c14d90981a7f0f93ba8a8d3e3b2c73e6d7cab4af5"
-    },
     "almanac/portraits/textures/84bf19ef91ff10d6df408f68ba3a7f381d0221ef4fbd540183361d58dc7fb8ad.png": {
       "bytes": 228769,
       "sha256": "84bf19ef91ff10d6df408f68ba3a7f381d0221ef4fbd540183361d58dc7fb8ad"
-    },
-    "almanac/portraits/textures/861cb0b1b68a6b4e4381d22295fc5fb525e5c3e1ead69efd4cefc82be01b1ae5.png": {
-      "bytes": 187991,
-      "sha256": "861cb0b1b68a6b4e4381d22295fc5fb525e5c3e1ead69efd4cefc82be01b1ae5"
     },
     "almanac/portraits/textures/86989a0eedbf880119df121fe5f0e159d2c9f622c9460c7428dae78a773b8d00.png": {
       "bytes": 573353,
@@ -6168,10 +6480,6 @@
       "bytes": 270709,
       "sha256": "896ea5ee7e4e9b4e1b2eb503a4d4c69bcd846a883768ab771de11a03356675d6"
     },
-    "almanac/portraits/textures/8afadb72f07beab80280137e1d1a3117c3d2767d389922f55ec5ef6baf741d34.png": {
-      "bytes": 142199,
-      "sha256": "8afadb72f07beab80280137e1d1a3117c3d2767d389922f55ec5ef6baf741d34"
-    },
     "almanac/portraits/textures/8b07942fb8c6aa61740f03f0b5bbb5abd3760c278c6c7ffcaf9cb987d14ba4e3.png": {
       "bytes": 120096,
       "sha256": "8b07942fb8c6aa61740f03f0b5bbb5abd3760c278c6c7ffcaf9cb987d14ba4e3"
@@ -6184,21 +6492,9 @@
       "bytes": 228977,
       "sha256": "8d181e594b87242482cde35e3a8533a20effc2ef886cd6ab23c9f6194dccd5fb"
     },
-    "almanac/portraits/textures/8e3dd476ec6e0da185efb408f8953093938b69582ca43238e1aec4440e0f8951.png": {
-      "bytes": 293908,
-      "sha256": "8e3dd476ec6e0da185efb408f8953093938b69582ca43238e1aec4440e0f8951"
-    },
-    "almanac/portraits/textures/8e55ab91486cc5803e8a6f7894f26a051fe84c8d8459380989a7113854ec9d65.png": {
-      "bytes": 163368,
-      "sha256": "8e55ab91486cc5803e8a6f7894f26a051fe84c8d8459380989a7113854ec9d65"
-    },
     "almanac/portraits/textures/8f67d65597d1f912426f183192717337941c098ea346433fb08d1454e5d922e0.png": {
       "bytes": 36285,
       "sha256": "8f67d65597d1f912426f183192717337941c098ea346433fb08d1454e5d922e0"
-    },
-    "almanac/portraits/textures/8ff876c08a24e147229cb817e66cb26d717e46e12df5ad1acb57fa0327f5d1c4.png": {
-      "bytes": 145560,
-      "sha256": "8ff876c08a24e147229cb817e66cb26d717e46e12df5ad1acb57fa0327f5d1c4"
     },
     "almanac/portraits/textures/912d17d07a51442b4d2b9bc6502c6a9ba2d240703b58cd3a452f93f23ff89264.png": {
       "bytes": 215267,
@@ -6215,10 +6511,6 @@
     "almanac/portraits/textures/92050890b53026436e8bab2bdfff615f6beb28585dbe53152c2a5a0068a0a41f.png": {
       "bytes": 115593,
       "sha256": "92050890b53026436e8bab2bdfff615f6beb28585dbe53152c2a5a0068a0a41f"
-    },
-    "almanac/portraits/textures/9382cb37d426845f9c93c80b62340e7cd73be075a20e7ed8c72cd2630c160ee4.png": {
-      "bytes": 361860,
-      "sha256": "9382cb37d426845f9c93c80b62340e7cd73be075a20e7ed8c72cd2630c160ee4"
     },
     "almanac/portraits/textures/94cb2298ec9896c4f8efaf6c6dfcec2da31abac69dc5ea28a6449907b28daeaa.png": {
       "bytes": 21329,
@@ -6240,14 +6532,6 @@
       "bytes": 446807,
       "sha256": "9781881137724325e2d550846d85a94fb47517b1ab52ab246bc4e6d530359089"
     },
-    "almanac/portraits/textures/97b7e2e00ec3c4c733feb72976b22c9f62618bfa7d551aba0511f120862221ac.png": {
-      "bytes": 385875,
-      "sha256": "97b7e2e00ec3c4c733feb72976b22c9f62618bfa7d551aba0511f120862221ac"
-    },
-    "almanac/portraits/textures/97e1cd708bfa44a2d0cf5e57a64ae7a49621ce561c4bc08f53f2eee0f264c44e.png": {
-      "bytes": 144116,
-      "sha256": "97e1cd708bfa44a2d0cf5e57a64ae7a49621ce561c4bc08f53f2eee0f264c44e"
-    },
     "almanac/portraits/textures/9925df4c9547a70cd75d1323e44e3aee1a48fc20838018c60c3a2238d857afb6.png": {
       "bytes": 152405,
       "sha256": "9925df4c9547a70cd75d1323e44e3aee1a48fc20838018c60c3a2238d857afb6"
@@ -6263,10 +6547,6 @@
     "almanac/portraits/textures/9c9d16852c17cc4b0a921edc1ebeb083d49eafea59f4ee8c0ea4956e24ef36c1.png": {
       "bytes": 197252,
       "sha256": "9c9d16852c17cc4b0a921edc1ebeb083d49eafea59f4ee8c0ea4956e24ef36c1"
-    },
-    "almanac/portraits/textures/9db7103f558fc92b023671a6bd07c410dc11edba1d608f4d8b3d9549e91f8691.png": {
-      "bytes": 72408,
-      "sha256": "9db7103f558fc92b023671a6bd07c410dc11edba1d608f4d8b3d9549e91f8691"
     },
     "almanac/portraits/textures/9e90e4a6c7a41a8057713df5f51fa0ff216dd50e9a0f87744f22b9a8785f5ac6.png": {
       "bytes": 166856,
@@ -6292,10 +6572,6 @@
       "bytes": 454127,
       "sha256": "a2f743818c706a39418ba029a2ef4f57f9cc998982cb1e2aaab73cc51786c15c"
     },
-    "almanac/portraits/textures/a3bcef37b00dcd62cb85bccadfc0a3cc368a88f01c9e7dae9f363e2a8d1d9074.png": {
-      "bytes": 144054,
-      "sha256": "a3bcef37b00dcd62cb85bccadfc0a3cc368a88f01c9e7dae9f363e2a8d1d9074"
-    },
     "almanac/portraits/textures/a3c75f39ab565d5e9f9caea33e7924d7432b733a7d2b41d4ce9a9f3240f09468.png": {
       "bytes": 13032,
       "sha256": "a3c75f39ab565d5e9f9caea33e7924d7432b733a7d2b41d4ce9a9f3240f09468"
@@ -6316,10 +6592,6 @@
       "bytes": 229036,
       "sha256": "a7dddc0ad26565e241194f240cb917dd2a2d05eccd803776f016d3fadb75ef37"
     },
-    "almanac/portraits/textures/a8c4d927b253b488d5a9b85c39dcac70e0cb8157966298a80a6b89d1a5f0fa7a.png": {
-      "bytes": 218673,
-      "sha256": "a8c4d927b253b488d5a9b85c39dcac70e0cb8157966298a80a6b89d1a5f0fa7a"
-    },
     "almanac/portraits/textures/a9967d0bda670dc32cf7a39393907b00cde45f7e803fb2124484d1bcb8d7fb40.png": {
       "bytes": 1069882,
       "sha256": "a9967d0bda670dc32cf7a39393907b00cde45f7e803fb2124484d1bcb8d7fb40"
@@ -6332,17 +6604,9 @@
       "bytes": 58040,
       "sha256": "adafbc3049ce81028f4cea6369b27ef858888f34fa7d80bc0adce7bada52928d"
     },
-    "almanac/portraits/textures/adc4ad8b86a363298baee0394fd71f65449814065265f33b501b99a2d44e68dc.png": {
-      "bytes": 80801,
-      "sha256": "adc4ad8b86a363298baee0394fd71f65449814065265f33b501b99a2d44e68dc"
-    },
     "almanac/portraits/textures/ae55d33ea622adc3161578657b446e321f805fd914cd69fcabbed9377a14b463.png": {
       "bytes": 1154676,
       "sha256": "ae55d33ea622adc3161578657b446e321f805fd914cd69fcabbed9377a14b463"
-    },
-    "almanac/portraits/textures/aefdaf3da0595dbeef457b7bc2b5f387df4214720ceb7381eb9145d9e34c6854.png": {
-      "bytes": 165781,
-      "sha256": "aefdaf3da0595dbeef457b7bc2b5f387df4214720ceb7381eb9145d9e34c6854"
     },
     "almanac/portraits/textures/af6f4ea66a9a7844fd02f8d6a89386fb5cc6c5f0d674a537c16f41e4f4325eca.png": {
       "bytes": 30506,
@@ -6388,17 +6652,9 @@
       "bytes": 7511,
       "sha256": "b96dcdb668211bd4c2ff792fc56e605910a84b06b8d801ac6301b09164cb2ff5"
     },
-    "almanac/portraits/textures/b9fe1fd103ce0017d3d9a543b29caee766dec6406e73da9c87f790be44e84a16.png": {
-      "bytes": 98063,
-      "sha256": "b9fe1fd103ce0017d3d9a543b29caee766dec6406e73da9c87f790be44e84a16"
-    },
     "almanac/portraits/textures/ba17fda610b781ac22ca67a7de95b4624c0f34739ee98853dd3507ffbbcbbe04.png": {
       "bytes": 333305,
       "sha256": "ba17fda610b781ac22ca67a7de95b4624c0f34739ee98853dd3507ffbbcbbe04"
-    },
-    "almanac/portraits/textures/bad3b2d5313b59d49001e20615f88b8d35e8979cd799a773fe0370c10d318c60.png": {
-      "bytes": 124118,
-      "sha256": "bad3b2d5313b59d49001e20615f88b8d35e8979cd799a773fe0370c10d318c60"
     },
     "almanac/portraits/textures/bd0489ee433e14a47fda247a4787b972c795997f67bb95da6211088ca7c3c634.png": {
       "bytes": 367512,
@@ -6420,10 +6676,6 @@
       "bytes": 187417,
       "sha256": "c06682197e900a1829f88772a0fa202ce057e3dad9dbfd42f8c21aa6d92bcecf"
     },
-    "almanac/portraits/textures/c314dd58ed39582b4c143fed4b398a8b036f381362a8bb0975c9641b4a54a102.png": {
-      "bytes": 209718,
-      "sha256": "c314dd58ed39582b4c143fed4b398a8b036f381362a8bb0975c9641b4a54a102"
-    },
     "almanac/portraits/textures/c3ec122c6469e7342c732bc07106aba681f69793987a8e17875f2e5ab48ed9fd.png": {
       "bytes": 200801,
       "sha256": "c3ec122c6469e7342c732bc07106aba681f69793987a8e17875f2e5ab48ed9fd"
@@ -6439,10 +6691,6 @@
     "almanac/portraits/textures/c7cc5ba3ba9412cfddcd9d498a1c2d612431affbcacf8b1f87e0e6c7d1587ab1.png": {
       "bytes": 238722,
       "sha256": "c7cc5ba3ba9412cfddcd9d498a1c2d612431affbcacf8b1f87e0e6c7d1587ab1"
-    },
-    "almanac/portraits/textures/c919e031542bdd9e859a11b231407c58ce988592e6668bb782d9cb70a5e76ea3.png": {
-      "bytes": 295907,
-      "sha256": "c919e031542bdd9e859a11b231407c58ce988592e6668bb782d9cb70a5e76ea3"
     },
     "almanac/portraits/textures/c96a8992806ab0ca32d79d123e86b75f37a0910303b1056e3a3ef5f0da14040c.png": {
       "bytes": 229600,
@@ -6488,21 +6736,9 @@
       "bytes": 395078,
       "sha256": "d8c7082cfe24648a00bb27a14cb8fd093894157951a07ea94f707d9b048e49ad"
     },
-    "almanac/portraits/textures/d92fdff9f8a70d3f235f80d7c938339aa2783054325b5497a3225f0b077e549e.png": {
-      "bytes": 174321,
-      "sha256": "d92fdff9f8a70d3f235f80d7c938339aa2783054325b5497a3225f0b077e549e"
-    },
     "almanac/portraits/textures/da0b683222e7fccf845a59c3d0eae80d6d8697836cce3ba5e662927c98aaa950.png": {
       "bytes": 97514,
       "sha256": "da0b683222e7fccf845a59c3d0eae80d6d8697836cce3ba5e662927c98aaa950"
-    },
-    "almanac/portraits/textures/dbcc9c8395ea8c17a91aea530f7724f3d4b11aa8dc87c8d613748b93e3ef2298.png": {
-      "bytes": 85634,
-      "sha256": "dbcc9c8395ea8c17a91aea530f7724f3d4b11aa8dc87c8d613748b93e3ef2298"
-    },
-    "almanac/portraits/textures/dcdc5cbda4cde75445594ae32c0b3842d93fb63f70396044ce57ada0724e48e1.png": {
-      "bytes": 14897,
-      "sha256": "dcdc5cbda4cde75445594ae32c0b3842d93fb63f70396044ce57ada0724e48e1"
     },
     "almanac/portraits/textures/de516996455b4fc7e426dfa8fddf9f066a90c52599b53dc37d1e378b7e6aee6d.png": {
       "bytes": 137296,
@@ -6511,10 +6747,6 @@
     "almanac/portraits/textures/e0093cd52892d124dcb47aa3ce64fb903f8bd972b26fdfe833b99c09ecc93ae2.png": {
       "bytes": 159567,
       "sha256": "e0093cd52892d124dcb47aa3ce64fb903f8bd972b26fdfe833b99c09ecc93ae2"
-    },
-    "almanac/portraits/textures/e0828edf3c2d6fdc042b0dac57331621c648d4b5c76a9e9704148e94a21a23b9.png": {
-      "bytes": 183142,
-      "sha256": "e0828edf3c2d6fdc042b0dac57331621c648d4b5c76a9e9704148e94a21a23b9"
     },
     "almanac/portraits/textures/e11090a9c24c0e19954c264add4d057bb02e0219bc25a0d8f5043fab97f4ee24.png": {
       "bytes": 340657,
@@ -6531,14 +6763,6 @@
     "almanac/portraits/textures/e291bf78d248f229177f3d1b2b162677c65e44c5652a7714aa0f2a4366af778d.png": {
       "bytes": 208997,
       "sha256": "e291bf78d248f229177f3d1b2b162677c65e44c5652a7714aa0f2a4366af778d"
-    },
-    "almanac/portraits/textures/e2a93b2a3dea094f264de0d2300bd6850869c39969d4c4bc5eb93e42f5ef1f7b.png": {
-      "bytes": 307606,
-      "sha256": "e2a93b2a3dea094f264de0d2300bd6850869c39969d4c4bc5eb93e42f5ef1f7b"
-    },
-    "almanac/portraits/textures/e60ec4b8b2b8e0ed3057dde455b5a4acdc84b404c8c0d3d457d4b03cbdec1acd.png": {
-      "bytes": 178657,
-      "sha256": "e60ec4b8b2b8e0ed3057dde455b5a4acdc84b404c8c0d3d457d4b03cbdec1acd"
     },
     "almanac/portraits/textures/e6cd51b28e1f4d352d6b686c66c8f843534b356e4dfd9ccda12c851fc7bc7576.png": {
       "bytes": 100793,
@@ -6564,10 +6788,6 @@
       "bytes": 1324166,
       "sha256": "e9c35fed2556ad3ba91c11c26fc5cd81d8c0faf216d86051887c3ab30cce9a76"
     },
-    "almanac/portraits/textures/eb2984ee8df3cfd020d282f6a62cb042bf5e9349e8de7675cdc1390e02e17137.png": {
-      "bytes": 350181,
-      "sha256": "eb2984ee8df3cfd020d282f6a62cb042bf5e9349e8de7675cdc1390e02e17137"
-    },
     "almanac/portraits/textures/eb70fef7ab811e3b3b0eb9b372a09c5951c17b498a5fbb859d6ec920581c59bb.png": {
       "bytes": 66971,
       "sha256": "eb70fef7ab811e3b3b0eb9b372a09c5951c17b498a5fbb859d6ec920581c59bb"
@@ -6587,14 +6807,6 @@
     "almanac/portraits/textures/eea29d6edbfa5995f05e90840d37172c20795b43f47afcb6bd795db02f552112.png": {
       "bytes": 65869,
       "sha256": "eea29d6edbfa5995f05e90840d37172c20795b43f47afcb6bd795db02f552112"
-    },
-    "almanac/portraits/textures/eec196777ff95c375c5c545397faf158b453f44814e9f42f19926174b430ac1f.png": {
-      "bytes": 264299,
-      "sha256": "eec196777ff95c375c5c545397faf158b453f44814e9f42f19926174b430ac1f"
-    },
-    "almanac/portraits/textures/eedb9fdb09cbf37b1775ec1999af0cb1c8f5b64c632656d3745d5d0edc571048.png": {
-      "bytes": 243991,
-      "sha256": "eedb9fdb09cbf37b1775ec1999af0cb1c8f5b64c632656d3745d5d0edc571048"
     },
     "almanac/portraits/textures/f12d48031813d7c8afab1180c0d7552026f05d7524857d2c1492d0db2f882381.png": {
       "bytes": 231083,
@@ -6616,10 +6828,6 @@
       "bytes": 52275,
       "sha256": "f35eaea87793c68f515156d7aa947beced1aa0d55b05a2695abe14fa018de04f"
     },
-    "almanac/portraits/textures/f503d3d9ca9908e9510a6a3faa32767f633899b69d13da5184b10bb021500e4b.png": {
-      "bytes": 220710,
-      "sha256": "f503d3d9ca9908e9510a6a3faa32767f633899b69d13da5184b10bb021500e4b"
-    },
     "almanac/portraits/textures/f5112b6d887ce361d302a242dd3a27a8b0ff4faa4ddc5fa5e4dfce847d2c36a1.png": {
       "bytes": 873541,
       "sha256": "f5112b6d887ce361d302a242dd3a27a8b0ff4faa4ddc5fa5e4dfce847d2c36a1"
@@ -6640,10 +6848,6 @@
       "bytes": 225538,
       "sha256": "f69e94254b3e4e5171dbd1cb02ec7f848adacd22df8bfeb54d39e6f906c364fa"
     },
-    "almanac/portraits/textures/f835b8b7236892bc738fe67b680efec30155db96c4bd78cb83a8b28205389829.png": {
-      "bytes": 217272,
-      "sha256": "f835b8b7236892bc738fe67b680efec30155db96c4bd78cb83a8b28205389829"
-    },
     "almanac/portraits/textures/faed576a32b084af7d7246ab9e90c1d67447162aa3ee4c08cc68d63fcc7c43b2.png": {
       "bytes": 251689,
       "sha256": "faed576a32b084af7d7246ab9e90c1d67447162aa3ee4c08cc68d63fcc7c43b2"
@@ -6651,18 +6855,6 @@
     "almanac/portraits/textures/fb6f3c35d96883849d034c4dca47582d155e29d89fe218fdcea2956ad2cff1fa.png": {
       "bytes": 221831,
       "sha256": "fb6f3c35d96883849d034c4dca47582d155e29d89fe218fdcea2956ad2cff1fa"
-    },
-    "almanac/portraits/textures/fbef7a8727ddbeb2692e2f8f2851be7e32942c9da7dc6d6f952660f0cc5c31e9.png": {
-      "bytes": 81649,
-      "sha256": "fbef7a8727ddbeb2692e2f8f2851be7e32942c9da7dc6d6f952660f0cc5c31e9"
-    },
-    "almanac/portraits/textures/fc6d5beda27962bc662eda2a2cf8c81787ead4a8a0ce21df5acf1a494cc03b79.png": {
-      "bytes": 399812,
-      "sha256": "fc6d5beda27962bc662eda2a2cf8c81787ead4a8a0ce21df5acf1a494cc03b79"
-    },
-    "almanac/portraits/textures/fde517022b957e6e5ab438978b32e2996050f9af137bd6c0bdd521e58bef49a8.png": {
-      "bytes": 383060,
-      "sha256": "fde517022b957e6e5ab438978b32e2996050f9af137bd6c0bdd521e58bef49a8"
     },
     "almanac/portraits/textures/fe26494debe9594fb4e9f2891288b8d9e6dfaa855dc9e58f073ef712e304a1f4.png": {
       "bytes": 277938,
@@ -6683,10 +6875,6 @@
     "almanac/portraits/zombies/102/animation.json": {
       "bytes": 360320,
       "sha256": "85b0511d153d7f0bd348fe57ee89f27cb2b01bb61fb169567b06af2fe9b257cd"
-    },
-    "almanac/portraits/zombies/103/animation.json": {
-      "bytes": 270982,
-      "sha256": "b8d65ed2c8747edf6325b1c6d1b24ce6b305a3d617ab0414742828bb8a3fc84a"
     },
     "almanac/portraits/zombies/104/animation.json": {
       "bytes": 65470,
@@ -6776,10 +6964,6 @@
       "bytes": 83538,
       "sha256": "ceed240561bf7e22c7f8aad69eada4453fdd91d506da19ef0e625aba179a6ce9"
     },
-    "almanac/portraits/zombies/21/animation.json": {
-      "bytes": 265074,
-      "sha256": "97afb0e64370780a5c91cf2f041bce585fc84a458b35c5baabcd98aa5b67fd5e"
-    },
     "almanac/portraits/zombies/210/animation.json": {
       "bytes": 19687,
       "sha256": "66c34d24abacd5d371103a2a6d5f92eb124f13875eb990b41485cceea3075b1c"
@@ -6816,10 +7000,6 @@
       "bytes": 20771,
       "sha256": "8f1862ad053d9b5cece4ee4a7346bcf4e306e05f17b9ee7e76a9d7c946f8fbc1"
     },
-    "almanac/portraits/zombies/22/animation.json": {
-      "bytes": 264726,
-      "sha256": "c79145cb96764090dbd272c586e5ed0c4bff192e394bb478c1f0b2b79bf14e35"
-    },
     "almanac/portraits/zombies/220/animation.json": {
       "bytes": 235049,
       "sha256": "b251415a1d7fa489fa05d0e2ff0e63ec23e142376c991ba21f278943e83866af"
@@ -6843,10 +7023,6 @@
     "almanac/portraits/zombies/224/animation.json": {
       "bytes": 158088,
       "sha256": "5d9b60eea5ab56dd4f7c7085bdb13c80a9ed4590dcbe5d31bc663d059636c137"
-    },
-    "almanac/portraits/zombies/23/animation.json": {
-      "bytes": 258836,
-      "sha256": "545038ac703e20847a2e4b2eb3385b565798622fc642aa9653c998de37f22863"
     },
     "almanac/portraits/zombies/24/animation.json": {
       "bytes": 24200,
@@ -6927,10 +7103,6 @@
     "almanac/portraits/zombies/47/animation.json": {
       "bytes": 31121,
       "sha256": "b89f3c813260136fc75f66273819492254584f5a60217efc96ee3dfbe49ee789"
-    },
-    "almanac/portraits/zombies/48/animation.json": {
-      "bytes": 27888,
-      "sha256": "78a2321dafe66f9596308a5d02b96e9a49dada0ba6cf69a5cc58f4f9492f0baf"
     },
     "almanac/portraits/zombies/49/animation.json": {
       "bytes": 41128,
@@ -7056,6 +7228,98 @@
       "bytes": 1770,
       "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
     },
+    "pilot/zombie-source41-103/animation.json": {
+      "bytes": 1320781,
+      "sha256": "e642bb4ec8d34948182c31edd267329254e2bc518cddd181820b53f9f8353156"
+    },
+    "pilot/zombie-source41-103/textures/012194bb0e77.png": {
+      "bytes": 3232581,
+      "sha256": "012194bb0e772ef3b99be1a02c323dd0a8fb2d925824de87b5247c3f15f8cfc6"
+    },
+    "pilot/zombie-source41-103/textures/2c4794f62207.png": {
+      "bytes": 2960775,
+      "sha256": "2c4794f622073d5415a0bbb24eccdff5e3746f5ab8c621b4a1e2f7861cae9aab"
+    },
+    "pilot/zombie-source41-103/textures/2eea37c9574a.png": {
+      "bytes": 14387,
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    "pilot/zombie-source41-103/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-103/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-103/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-106/animation.json": {
+      "bytes": 1243462,
+      "sha256": "08e5d5b85c18fefbe390063bdca0daf06639e0f706b583627e6d0a768e4f36d7"
+    },
+    "pilot/zombie-source41-106/textures/1ec8b7c78cb9.png": {
+      "bytes": 132209,
+      "sha256": "1ec8b7c78cb94753a55cb085144408051b36e66c97d864649d68edfeb070068e"
+    },
+    "pilot/zombie-source41-106/textures/2eea37c9574a.png": {
+      "bytes": 14387,
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    "pilot/zombie-source41-106/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-106/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-106/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-106/textures/a184cf4505ce.png": {
+      "bytes": 147000,
+      "sha256": "a184cf4505ce2fb4b5b454e264c3395ec9a653e0713ecfdc6de7dc1e7bcae49a"
+    },
+    "pilot/zombie-source41-106/textures/caeb1513cb35.png": {
+      "bytes": 155671,
+      "sha256": "caeb1513cb35fc139b37b83371ac91d6faca0d45b304a7d8e2bc27ca3926603c"
+    },
+    "pilot/zombie-source41-107/animation.json": {
+      "bytes": 1279289,
+      "sha256": "fc12b1bd9f8ca3b456da6bdd387a85c3462825e6a7eb59de835bc7a68ca72bd9"
+    },
+    "pilot/zombie-source41-107/textures/2eea37c9574a.png": {
+      "bytes": 14387,
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    "pilot/zombie-source41-107/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-107/textures/4b6849d1b701.png": {
+      "bytes": 281427,
+      "sha256": "4b6849d1b701cd5aa9b34a3af0c7972bcbaf6d49a382a3ac5e45ad8d6730a934"
+    },
+    "pilot/zombie-source41-107/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-107/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-107/textures/7b2535bf4553.png": {
+      "bytes": 131705,
+      "sha256": "7b2535bf4553f53f12af0960f5ddd5b5c0a13f239d9b66b38a67eb538e601b0a"
+    },
+    "pilot/zombie-source41-107/textures/d863f7da4244.png": {
+      "bytes": 130246,
+      "sha256": "d863f7da42445de911fcde497a512f056d8acb7f02c1aab69c648f09c09bcb3b"
+    },
     "pilot/zombie-source41-2/animation.json": {
       "bytes": 2425859,
       "sha256": "3e2ddf7d54232c0d828255d6d2fd5640712b46bbe983f646d1c97a7a05078c16"
@@ -7087,6 +7351,102 @@
     "pilot/zombie-source41-2/textures/ab40fa38d022.png": {
       "bytes": 4531,
       "sha256": "ab40fa38d022b60d99879b998460fef3f96ddc7f7d96a8cdf2f71e93a119152d"
+    },
+    "pilot/zombie-source41-21/animation.json": {
+      "bytes": 4373055,
+      "sha256": "7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c"
+    },
+    "pilot/zombie-source41-21/textures/1425135518f3.png": {
+      "bytes": 81972,
+      "sha256": "1425135518f3a150fcdb4362b9d257829375b4a8b44ae43b6021033cfe559c8d"
+    },
+    "pilot/zombie-source41-21/textures/2eea37c9574a.png": {
+      "bytes": 14387,
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    "pilot/zombie-source41-21/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-21/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-21/textures/5d07f73bc478.png": {
+      "bytes": 76166,
+      "sha256": "5d07f73bc47820a712ae7f739dcb18c31e0cdf15b241933bdd66c09f2a944101"
+    },
+    "pilot/zombie-source41-21/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-21/textures/ed4f213e4f3c.png": {
+      "bytes": 75025,
+      "sha256": "ed4f213e4f3c2a9712dc671251a62e4333bad1b54909aeb48c189548919798da"
+    },
+    "pilot/zombie-source41-22/animation.json": {
+      "bytes": 4373605,
+      "sha256": "55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35"
+    },
+    "pilot/zombie-source41-22/textures/2eea37c9574a.png": {
+      "bytes": 14387,
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    "pilot/zombie-source41-22/textures/379ecca6a7be.png": {
+      "bytes": 79991,
+      "sha256": "379ecca6a7beebc3ad0c66a595ef0951cc670bf5ce89975d25e5058248aad34f"
+    },
+    "pilot/zombie-source41-22/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-22/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-22/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-22/textures/802ba0e96d64.png": {
+      "bytes": 83782,
+      "sha256": "802ba0e96d64464c97f91425e5b1e94a2cc47de98e015150e240a80445c81403"
+    },
+    "pilot/zombie-source41-22/textures/fbef7a8727dd.png": {
+      "bytes": 81649,
+      "sha256": "fbef7a8727ddbeb2692e2f8f2851be7e32942c9da7dc6d6f952660f0cc5c31e9"
+    },
+    "pilot/zombie-source41-23/animation.json": {
+      "bytes": 4367911,
+      "sha256": "3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e"
+    },
+    "pilot/zombie-source41-23/textures/2eea37c9574a.png": {
+      "bytes": 14387,
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    "pilot/zombie-source41-23/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-23/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-23/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-23/textures/adc4ad8b86a3.png": {
+      "bytes": 80801,
+      "sha256": "adc4ad8b86a363298baee0394fd71f65449814065265f33b501b99a2d44e68dc"
+    },
+    "pilot/zombie-source41-23/textures/b6c711a05a67.png": {
+      "bytes": 84670,
+      "sha256": "b6c711a05a6704035351cf7451f619424600c7820294e6208c5133b7a33f0566"
+    },
+    "pilot/zombie-source41-23/textures/efe97b946268.png": {
+      "bytes": 79876,
+      "sha256": "efe97b94626809cb86289da7ec874120e11418df8bbd0a85a1f184da1f33bc6f"
     },
     "pilot/zombie-source41-38/animation.json": {
       "bytes": 1410527,
@@ -7159,6 +7519,22 @@
     "pilot/zombie-source41-42/textures/f615c6d570f3.png": {
       "bytes": 740878,
       "sha256": "f615c6d570f37457899ba6fcf7d26eeaf292fa7b6120d5ec276455b6b1cb506a"
+    },
+    "pilot/zombie-source41-48/animation.json": {
+      "bytes": 1216764,
+      "sha256": "78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87"
+    },
+    "pilot/zombie-source41-48/textures/072f58be56ae.png": {
+      "bytes": 551755,
+      "sha256": "072f58be56aeac5ff0b918eab5950e50fa0f85cf8d364a720ce36307244e7815"
+    },
+    "pilot/zombie-source41-48/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-48/textures/b49ef4ae23f7.png": {
+      "bytes": 7312,
+      "sha256": "b49ef4ae23f7a033108b42ee0dd0cc344939d98cc1462f26e860d9302b278e30"
     },
     "pilot/zombie-source41-55/animation.json": {
       "bytes": 2424679,
@@ -7239,70 +7615,6 @@
     "pilot/zombie/textures/5a3fd899dc0a.png": {
       "bytes": 2148,
       "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
-    },
-    "pilot/zombie273-106/animation.json": {
-      "bytes": 1230089,
-      "sha256": "374d2a892be741fee20f86129db706574eb204de535a582e3413a477db3994d6"
-    },
-    "pilot/zombie273-106/textures/001d5df5e365.png": {
-      "bytes": 143071,
-      "sha256": "001d5df5e365cf46a8dd6d8444fb3c6d075326c3dad25d5883bd546388a890ca"
-    },
-    "pilot/zombie273-106/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
-    },
-    "pilot/zombie273-106/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
-    },
-    "pilot/zombie273-106/textures/5a3fd899dc0a.png": {
-      "bytes": 2148,
-      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
-    },
-    "pilot/zombie273-106/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie273-106/textures/def255cc5635.png": {
-      "bytes": 212916,
-      "sha256": "def255cc5635615a552957e8466fc19dc0114ea422c4bfd63cfa3f30f1548132"
-    },
-    "pilot/zombie273-106/textures/e11ba8394521.png": {
-      "bytes": 224142,
-      "sha256": "e11ba8394521af41c5a29f67eb06954833b98e7e6cefe445c6974c4377fbd498"
-    },
-    "pilot/zombie273-107/animation.json": {
-      "bytes": 1266870,
-      "sha256": "6c5e3f4184860109ddc930b238945c4ed55838aae253c15261ec6aa26914c6e1"
-    },
-    "pilot/zombie273-107/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
-    },
-    "pilot/zombie273-107/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
-    },
-    "pilot/zombie273-107/textures/3d0884aae312.png": {
-      "bytes": 315901,
-      "sha256": "3d0884aae312fd9fb3c7b36b208e3a7cd94c046d6cdc778efc46d9f6dc9321dc"
-    },
-    "pilot/zombie273-107/textures/5a3fd899dc0a.png": {
-      "bytes": 2148,
-      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
-    },
-    "pilot/zombie273-107/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie273-107/textures/7b2535bf4553.png": {
-      "bytes": 131705,
-      "sha256": "7b2535bf4553f53f12af0960f5ddd5b5c0a13f239d9b66b38a67eb538e601b0a"
-    },
-    "pilot/zombie273-107/textures/d863f7da4244.png": {
-      "bytes": 130246,
-      "sha256": "d863f7da42445de911fcde497a512f056d8acb7f02c1aab69c648f09c09bcb3b"
     },
     "pilot/zombie273-108/animation.json": {
       "bytes": 1275374,
@@ -7601,7 +7913,7 @@
       "sha256": "c958b22b496fc7f3b1d5ef0c4912814aa7428be90138fa41df18c9ab2e6836a8"
     }
   },
-  "sourceManifestSha256": "a44beb7dfcc5f67ce9d0732d632e733f37b1da24dd422a41b02380e076076295",
+  "sourceManifestSha256": "e2a4c50b8c0211e9d0f4d2fda060c41b225fa5a6e94bfafa060533e8fbc73605",
   "unavailable": 0,
-  "verifiedStaticTextures": 389
+  "verifiedStaticTextures": 398
 }

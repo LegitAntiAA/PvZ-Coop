@@ -7,7 +7,8 @@ import re
 
 CERTIFICATES = {0x1804cd110: ('Plant', None), 0x1805ccdf0: ('Shooter', 'Plant'),
                 0x18051e0b0: ('WallNut', 'Plant'), 0x180568f60: ('Pot', 'Plant'),
-                0x1806181a0: ('ScaredyShroom', 'Shooter')}
+                0x1806181a0: ('ScaredyShroom', 'Shooter'), 0x180574c40: ('Shulkflower', 'Shooter'),
+                0x180516a30: ('CactusUmbrella', 'Plant'),0x18052c8f0: ('EmeraldUmbrella', 'Plant')}
 
 def require(value, message):
     if not value: raise ValueError(message)
@@ -114,7 +115,7 @@ def generate(catalog, dump, isil, reference):
         report.append({'kind':kind, 'sourceClass':root.get('className'), 'fixedVA':hex(fixed) if fixed is not None else None, 'certificate':certificate})
     bindings.sort()
     lines = ['// Generated from pinned source4.1 root bindings and FixedUpdate bodies. Not actor admission.', '#pragma once', '#include <cstdint>', '#include <cstddef>', 'namespace LawnFusion {',
-             'enum class SourceFixed41Certificate : uint8_t { Held, Plant, Shooter, WallNut, Pot, ScaredyShroom };',
+             'enum class SourceFixed41Certificate : uint8_t { Held, Plant, Shooter, WallNut, Pot, ScaredyShroom, Shulkflower, CactusUmbrella, EmeraldUmbrella };',
              'struct SourceFixed41Binding { uint16_t kind; SourceFixed41Certificate certificate; };',
              'inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {']
     lines += ['    {' + str(kind) + ',SourceFixed41Certificate::' + cert + '},' for kind, cert in bindings]

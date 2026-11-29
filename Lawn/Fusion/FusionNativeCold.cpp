@@ -278,6 +278,13 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
     if (data && TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel))
         Commit(target,*data,next,1,kFusionColdSlowTicks,sourceControlLevel);
 }
+bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel)
+{
+    if(ticks<0||ticks>kFusionColdMaximumSlowTicks||!HostTarget(target)||LegacyColdRejected(target))return false;
+    auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
+    if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return false;
+    Commit(target,*data,next,1,ticks,sourceControlLevel);return true;
+}
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {
     if (!HostTarget(target) || LegacyColdRejected(target)) return false;

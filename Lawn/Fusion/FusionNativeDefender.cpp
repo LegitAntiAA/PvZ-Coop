@@ -112,14 +112,19 @@ bool NativeSource41PotBlocksCrush(const Plant* p)
 void NativeSource41DefenderTryDisabled(Plant* p)
 {const auto* profile=Profile(p);if(Host(p)&&IsNativeSource41Defender(p)&&profile&&profile->family==FusionDefenderFamily::Pot)
  {p->mStateCountdown=0;GetNativePlantData(p)->sourceAbilityCooldown41=0;}}
+void MaintainNativeSource41Defender(Plant* p)
+{
+ if(!IsNativeSource41Defender(p)||!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return;
+ NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ if(profile->family==FusionDefenderFamily::Pot)d->sourceAbilityCooldown41=uint16_t((std::max)(0,(std::min)(50,p->mStateCountdown)));
+}
 bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
- NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
  const bool held=profile->family==FusionDefenderFamily::Pot?SourcePotCarry(p):SourceNutBeingEaten(p);
  if(!held)d->idleSeconds+=.01f;
- if(profile->family==FusionDefenderFamily::Pot)d->sourceAbilityCooldown41=uint16_t((std::max)(0,(std::min)(50,p->mStateCountdown)));
  return true;
 }
 
@@ -194,7 +199,7 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
     const auto* sourceBiter=GetNativeSourceZombieData(biter);const int biterKind=sourceBiter?sourceBiter->kind:-1;
     if (effect.shieldlessDamage)
     {
-        if(source41)ApplyNativeSourceTypedDamage313(biter,4,effect.shieldlessDamage,false);
+        if(source41)ApplyNativeSourceTypedDamage313(biter,4,effect.shieldlessDamage,false,kind);
         else biter->TakeDamage(effect.shieldlessDamage,1U);
         if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||
            board->mZombies.DataArrayTryToGet(uid)!=biter||board->mPlants.DataArrayTryToGet(victimUid)!=victim)return;

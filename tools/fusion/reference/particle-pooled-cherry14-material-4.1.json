@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 14,
+      "ownerDomain": "nativeSource41NpcCherry",
+      "cacheResourceKind": 9015,
+      "sourcePrefab": "Resources/particle/prefabs/BombCloudSmall.prefab",
+      "sourcePrefabSha256": "91f31a986a2861d0a2793595c618e838649b4aa5df6bc2bc430751502e87218a",
+      "sourceComponentIds": null,
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    }
+  ]
+}

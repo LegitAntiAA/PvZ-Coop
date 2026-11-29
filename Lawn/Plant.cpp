@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeReactive41.h"
 
 #include "Coin.h"
 #include "Plant.h"
@@ -3203,7 +3204,7 @@ void Plant::UpdateAbilities()
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
 
-    if(LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
+    if(LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
     {
         LawnFusion::UpdateNativePlant(this);
         return;
@@ -5806,6 +5807,7 @@ void Plant::DoSpecial()
     if (LawnFusion::ApplyNativeAction267Special(this) || LawnFusion::ApplyNativeUmbrellaBatchSpecial(this) ||
         LawnFusion::ApplyNativeAction266Special(this)) return;
     if (LawnFusion::ApplyNativeFireActionSpecial(this)) return;
+    if(LawnFusion::ApplyNativeReactiveBlast41(this))return;
     if (LawnFusion::ApplyNativeBatchSpecial(this)) return;
     if (LawnFusion::IsNativeIceShroom(this))
     {

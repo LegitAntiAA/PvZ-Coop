@@ -35,12 +35,13 @@ bool Budget(const FusionCampaign41WaveInput& in,int wave,int& result)
     return true;
 }
 }
-Result BuildFusionCampaign41Waves(const FusionCampaign41WaveInput& in,const FusionAdventureScheduler273Random& rng,
-    void* user,bool (*ready)(void*,uint16_t),FusionCampaign41WavePlan& output,std::string& error)
+namespace {
+struct Prepared41 {const FusionCampaign41Descriptor* descriptor=nullptr;int maximum=0;std::vector<uint16_t> roster,dependencies;};
+Result PreparePool41(const FusionCampaign41WaveInput& in,Prepared41& out,std::string& error)
 {
     const auto fail=[&](Result result,const std::string& why){error=why;return result;};
     const auto* descriptor=FindFusionCampaign41(in.key);int maximum=0;
-    if(!descriptor||!ready||!rng.integer||in.sourceDifficulty<0||in.sourceDifficulty>5||
+    if(!descriptor||in.sourceDifficulty<0||in.sourceDifficulty>5||
        !std::isfinite(in.settings.zombieCount)||in.settings.zombieCount<=0||
        !TryGetFusionCampaign41Waves(in.key,in.cycle,in.coopDifficulty,maximum))return fail(Result::Invalid,"invalid source campaign wave input");
     if(descriptor->registeredLevelData||in.levelDataOverrides)return fail(Result::UnsupportedContext,"registered LevelData spawn windows/overrides require their exact adapter");
@@ -48,7 +49,7 @@ Result BuildFusionCampaign41Waves(const FusionCampaign41WaveInput& in,const Fusi
         return fail(Result::UnsupportedContext,"source FruitNinja2/player-shooting/rogue kind mutation helper not bound");
     // SetAllowZombieTypes86DD40 inserts the strategy's List into a HashSet.
     // Repeated authored entries do not duplicate its final-wave tail.
-    std::vector<uint16_t> roster;
+    auto& roster=out.roster;
     for(auto kind:descriptor->roster)if(!Contains(roster,kind))roster.push_back(kind);
     if(in.key.mode==0&&in.coopDifficulty>1)
     {
@@ -59,7 +60,7 @@ Result BuildFusionCampaign41Waves(const FusionCampaign41WaveInput& in,const Fusi
         if(!BuildFusionCoopAdventureRoster272(in.key.level,in.coopDifficulty,projected))return fail(Result::Invalid,"native co-op roster projection unavailable");
         for(auto k:projected)if(!Contains(roster,k))roster.push_back(k);
     }
-    std::vector<uint16_t> dependencies(roster);
+    auto& dependencies=out.dependencies;dependencies=roster;
     const auto addDependency=[&](uint16_t k){if(!Contains(dependencies,k))dependencies.push_back(k);};
     if(maximum>=10&&descriptor->scene!=40)addDependency(1);
     for(const auto kind:roster)
@@ -70,6 +71,22 @@ Result BuildFusionCampaign41Waves(const FusionCampaign41WaveInput& in,const Fusi
         if(kind==215&&!in.isEndless)addDependency(110);
     }
     if(in.superRandom)addDependency(105);else if(in.key.mode==0)addDependency(0);
+    out.descriptor=descriptor;out.maximum=maximum;return Result::Okay;
+}
+}
+Result CollectFusionCampaign41WaveDependencies(const FusionCampaign41WaveInput& in,std::vector<uint16_t>& output,std::string& error)
+{
+    Prepared41 prepared;const auto result=PreparePool41(in,prepared,error);
+    if(result==Result::Okay){output=std::move(prepared.dependencies);error.clear();}return result;
+}
+Result BuildFusionCampaign41Waves(const FusionCampaign41WaveInput& in,const FusionAdventureScheduler273Random& rng,
+    void* user,bool (*ready)(void*,uint16_t),FusionCampaign41WavePlan& output,std::string& error)
+{
+    const auto fail=[&](Result result,const std::string& why){error=why;return result;};
+    if(!ready||!rng.integer)return fail(Result::Invalid,"invalid source campaign wave callbacks");
+    Prepared41 prepared;const auto result=PreparePool41(in,prepared,error);if(result!=Result::Okay)return result;
+    const auto* descriptor=prepared.descriptor;const int maximum=prepared.maximum;
+    const auto& roster=prepared.roster;const auto& dependencies=prepared.dependencies;
     for(auto kind:dependencies)if(!ready(user,kind))return fail(Result::NotReady,"source wave factory "+std::to_string(kind)+" unavailable");
     std::vector<Weight> pool;int total=0;
     // GetDict(Enum.GetValues) inserts resources in source unsigned enum order.

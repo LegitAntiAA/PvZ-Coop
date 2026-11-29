@@ -1,5 +1,6 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeAction267.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionNative.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeDeath.h"
@@ -63,7 +64,7 @@ bool Producer(Plant* p)
         if(kind==936)
         {
             if(FusionProducerCanFitCallback(p->mBoard->mCoins.mSize,p->mBoard->mCoins.mMaxSize,3))
-                emitted=EmitNativeMoneyItem(p->mBoard,float(p->mX+20),float(p->mY+20),34)&&EmitNativeSunBatch(p,2,true);
+                emitted=EmitNativeMoneyItem(p->mBoard,float(p->mX+20),float(p->mY+20),FusionUsesSource41Plant(kind)?35:34)&&EmitNativeSunBatch(p,2,true);
         }
         else {uint16_t item=0;if(TryGetFusionSeaSun267Item(d->batchMode,item))emitted=EmitNativeSourceSun(p,item);}
         if(!emitted){d->pendingProductionTicks=1;return true;}
@@ -73,6 +74,7 @@ bool Producer(Plant* p)
     if(due)
     {
         if(kind==936)TryGetFusionSolar267Cycle(p->mBoard->mSunMoney,RandRangeFloat(.9f,1.1f),p->mLaunchCounter);
+        else if(FusionUsesSource41Plant(kind))p->mLaunchCounter=static_cast<int>(std::ceil(double(15.f*RandRangeFloat(.95f,1.05f))*100))+1;
         else p->mLaunchCounter=(15+RandRangeInt(-2,2))*100+1;
         d->pendingProductionTicks=50;
     }
@@ -98,6 +100,7 @@ bool RockHit(Plant* p,bool apply=true)
 }
 bool InitializeNativeAction267(Plant* p)
 {
+    if(IsNativeSourceBlover41Plant(p)){InitializeNativeFireAction(p);return true;}
     if(!Host(p))return false;auto* d=GetNativePlantData(p);if(!IsFusionAction267Kind(d->kind))return false;
     d->animationSpeed=RandRangeFloat(.9f,1.1f);d->shootSeconds=-1;d->batchMode=0;d->batchShotCount=0;
     p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=p->mDisappearCountdown=p->mShootingCounter=0;p->mTargetX=0;
@@ -114,6 +117,7 @@ bool InitializeNativeAction267(Plant* p)
 }
 bool UpdateNativeAction267(Plant* p)
 {
+    if(IsNativeSourceBlover41Plant(p)){return UpdateNativeFireAction(p);}
     if(!Current(p))return false;auto* d=GetNativePlantData(p);const auto kind=d->kind;if(!IsFusionAction267Kind(kind))return false;
     if(!Host(p))return true;
     if(IsFusionObsidian267Kind(kind)&&p->mTargetX>0&&!--p->mTargetX){p->mTargetX=1500;Recover(p,kind==906?500:1500);}
@@ -141,6 +145,7 @@ bool UpdateNativeAction267(Plant* p)
 }
 bool UpdateNativeAction267Phase(Plant* p)
 {
+    if(IsNativeSourceBlover41Plant(p)){UpdateNativeFireActionPhase(p);return true;}
     if(!Host(p))return false;auto* d=GetNativePlantData(p);if(!IsFusionAction267Kind(d->kind))return false;
     if(d->kind==906){UpdateNativeShooterPhase(p,*FindFusionAction267TimingProfile(906));return true;}
     d->idleSeconds+=.01f;
@@ -156,6 +161,7 @@ bool DispatchNativeAction267Events(Plant* p)
 }
 bool ApplyNativeAction267Special(Plant* p)
 {
+    if(IsNativeSourceBlover41Plant(p)){return ApplyNativeFireActionSpecial(p);}
     if(!Host(p))return false;auto* d=GetNativePlantData(p);if(d->kind!=1181&&d->kind!=1176&&d->kind!=1086)return false;
     if(d->batchMode)return true;d->batchMode=1;d->shootSeconds=-1;p->mState=STATE_DOINGSPECIAL;
     p->mStateCountdown=d->kind==1176?500:200;p->mDisappearCountdown=p->mStateCountdown+1;
@@ -171,6 +177,7 @@ bool ApplyNativeAction267Special(Plant* p)
 }
 bool GetNativeAction267VisualPose(const Plant* p,const char*& state,float& elapsed)
 {
+    if(IsNativeSourceBlover41Plant(p))return GetNativeFireActionVisualPose(p,state,elapsed);
     if(!Current(p))return false;const auto* d=GetNativePlantData(p);if(!IsFusionAction267Kind(d->kind))return false;
     if(d->kind==906){state=d->shootSeconds>=0?"attack":"idle";elapsed=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;return true;}
     if(d->kind==1077){state=p->mStateCountdown>0?(d->batchMode==1?"grow1":"grow2"):d->batchMode==0?"idle":d->batchMode==1?"idle1":"idle2";elapsed=p->mStateCountdown>0?d->shootSeconds:d->idleSeconds;return true;}

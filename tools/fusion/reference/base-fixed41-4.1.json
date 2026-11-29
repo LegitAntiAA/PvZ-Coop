@@ -50,6 +50,33 @@
       "relativeISIL": "ScaredyShroom.txt",
       "fileSHA256": "2966ab341f5b3141b7d8996a1c69f781d31ab4ec0e2f82e49448c25681c5c7d1",
       "methodSHA256": "0735e861cb51ef73de31c5ddc5fed4ae3a33f055b1e93f3d6c914895e539afb0"
+    },
+    {
+      "type": "Shulkflower",
+      "va": "0x180574c40",
+      "slot": 19,
+      "baseCall": "Shooter",
+      "relativeISIL": "Shulkflower.txt",
+      "fileSHA256": "b0590971c6a8bc9b82bbc816aedf0471fc9b83b31dfbe8a5570195fcb9e55a42",
+      "methodSHA256": "549fad0936656a22d97deb3500f78c54e11f7a43fd1b0c59ffb699dc353a9e81"
+    },
+    {
+      "type": "CactusUmbrella",
+      "va": "0x180516a30",
+      "slot": 19,
+      "baseCall": "Plant",
+      "relativeISIL": "CactusUmbrella.txt",
+      "fileSHA256": "386dfff47ec40a65ae367788e4f1b14f4b91b8c77ecfa0097d69be7df4c0adbf",
+      "methodSHA256": "34bf045da97af96f7b3aec476189ce8d6f81af0c9446f577b744fb56f7480e3b"
+    },
+    {
+      "type": "EmeraldUmbrella",
+      "va": "0x18052c8f0",
+      "slot": 19,
+      "baseCall": "Plant",
+      "relativeISIL": "EmeraldUmbrella.txt",
+      "fileSHA256": "5978683a6f51b26771abb5566926aec776714014e15238c7265312a5db03281d",
+      "methodSHA256": "a70f0b29bebefa772c913f1cc863221698c87d482c8bd17ca52ae0420bd8d3e3"
     }
   ]
 }

@@ -136,6 +136,10 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.productionTicks); io.I32(v.pendingProductionTicks);
     io.U8(v.producerRewardFlags); io.U8(v.deathEventFlags);io.U8(v.crushFlags366);io.F32(v.crushShadowX366);io.F32(v.crushShadowY366);
     io.U8(v.damageStage);
+    auto& sniper=v.sourceSniper41;
+    io.Bool(sniper.ready);io.Bool(sniper.crosshair);io.F32(sniper.countdown);io.F32(sniper.angleDegrees);io.F32(sniper.crosshairX);io.F32(sniper.crosshairY);io.I32(sniper.shots);io.I32(sniper.crosshairOrder);
+    io.F32(sniper.parent.dreamTime);io.I32(sniper.parent.onShootTimes);io.F32(sniper.parent.fastShootTimer);io.Bool(sniper.parent.fastShoot);
+    if(!SourceSniper41StateValid(sniper))io.valid=false;
     io.F32(v.idleSeconds); io.F32(v.shootSeconds); io.F32(v.animationSpeed);
     io.U32(v.instanceToken);
     io.U32(v.batchShotCount); io.U16(v.batchRageTicks); io.U16(v.batchBagCount); io.U8(v.batchMode);
@@ -176,6 +180,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.Bool(v.goldAttracted);
     io.I32(v.sourceUnmodifiedDamage369);
     io.I32(v.sourceSteelAttack370);io.F32(v.sourceSteelFactor370);io.U8(v.sourceSteelHits370);
+    io.Bool(v.sourceShootByZombie41); // FNS proposal: one canonical byte; Root bumps identity jointly.
     io.Bool(v.sourceRevision41);io.I32(v.sourceFromType41);io.U8(v.sourceMovingWay41);
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
     if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
@@ -220,6 +225,11 @@ template <typename IO> void Fields(IO& io,FusionJackbox300View& v)
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
     io.U16(v.kind); io.U32(v.instanceToken); io.F32(v.originSpeed); io.F32(v.health);
+    if(v.sourceBlows41.size()>65535){io.valid=false;return;}
+    uint16_t blows=uint16_t(v.sourceBlows41.size());io.U16(blows);if(!io.valid)return;
+    if constexpr(std::is_same_v<IO,Reader>){if(size_t(blows)>io.b.Remaining()/12){io.valid=false;return;}v.sourceBlows41.resize(blows);}
+    for(auto& blow:v.sourceBlows41){io.F32(blow.elapsed);io.F32(blow.vision);io.F32(blow.force);if(!SourceBlow41StateValid(blow))io.valid=false;}
+
     uint8_t entity = static_cast<uint8_t>(v.targetEntity); io.U8(entity);
     v.targetEntity = static_cast<NativeZombieTargetEntity>(entity);
     io.U16(v.targetId); io.U32(v.targetGeneration);
@@ -263,7 +273,7 @@ void Fields(Reader& io,NativeStar269PlantState& v)
 template <typename IO> void Fields(IO& io,NativeStar269ProjectileState& v)
 {
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U16(v.ownerSlot);io.U32(v.ownerToken);
-    io.Bool(v.accelerated);io.Bool(v.colliderEnabled);io.Bool(v.movingToCircle);
+    io.Bool(v.accelerated);io.Bool(v.colliderEnabled);io.Bool(v.movingToCircle);io.Bool(v.backwardShot41);
     io.F32(v.elapsed);io.F32(v.angularSpeed);io.F32(v.angle);io.F32(v.trackSpeed);
     io.F32(v.targetX);io.F32(v.targetY);io.U16(v.targetZombieId);io.U32(v.targetZombieToken);
 }
@@ -420,7 +430,7 @@ bool Equipment268PlantValid(const NativePlantData& v)
     }
     if(mode||v.shootSeconds!=-1)return false;
     if(v.kind!=1154)return !v.productionTicks&&!v.pendingProductionTicks;
-    return FindFusionProducerProfile(v.kind)&&v.productionTicks<=FusionProducerMaximumTicks(v.kind)&&v.pendingProductionTicks<=kFusionProducerDelayTicks;
+    return FindFusionProducerProfile(v.kind)&&v.productionTicks<=FusionProducerMaximumTicks(v.kind)&&v.pendingProductionTicks<=FusionProducerMaximumPendingTicks(v.kind,FusionUsesSource41Plant(v.kind));
 }
 bool Water268PlantValid(const NativePlantData& v)
 {
@@ -639,6 +649,10 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if (v.kind == 1006 ? (v.producerRewardFlags & ~kFusionSunNutRewardMask) != 0 : v.producerRewardFlags != 0) return false;
         if (!FusionDeathFlagsValid(v.kind, v.deathEventFlags)) return false;
         if (v.kind == 1012 || v.kind==1129 || v.kind==1147 || v.kind==1164 || FindFusionStrongChomperProfile(v.kind) || FusionDefenderHasDamageStages(v.kind) || IsFusionAction266Rock(v.kind) || v.kind == 29 ? v.damageStage > 2 : v.damageStage != 0) return false;
+        if(FusionUsesSource41Plant(v.kind)&&SourceBlover41Kind(v.kind))
+        {const float speed=v.kind==1086?1:v.animationSpeed;if(v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchBagCount||v.batchShotCount||v.batchRageTicks||v.shootSeconds<0||v.shootSeconds>2.f+.48333332f/speed+.02f)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceSniper41Kind(v.kind))
+        {if(!v.sourceSniper41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchBagCount||v.batchShotCount||v.batchRageTicks||(v.shootSeconds>=0&&v.shootSeconds>FusionShooterDuration(*FindSourceSniper41Timing(v.kind),v.animationSpeed)+.02f))return false;continue;}
         const bool waterCapture=v.kind==1175||v.kind==15||v.kind==1049||v.kind==1156||v.kind==1050||v.kind==1051||v.kind==1056||v.kind==1066;
         if(!waterCapture&&(v.waterTargetId||v.waterTargetToken))return false;
         if(IsFusionLastPlants269Kind(v.kind))
@@ -727,7 +741,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         {
             const int maximumDeadline = FusionProducerMaximumTicks(producer->kind);
             if (maximumDeadline <= 0 ||
-                v.productionTicks > maximumDeadline || v.pendingProductionTicks > kFusionProducerDelayTicks) return false;
+                v.productionTicks > maximumDeadline || v.pendingProductionTicks > FusionProducerMaximumPendingTicks(v.kind,FusionUsesSource41Plant(v.kind))) return false;
         }
         const float fireDuration=FusionFireActionMaximumDuration(v.kind,v.animationSpeed);
         if (fireDuration>0 && v.shootSeconds>=fireDuration) return false;
@@ -750,8 +764,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         else if (chomper)
         {
             if (v.productionTicks || v.pendingProductionTicks ||
-                (v.kind == 5 ? v.shootSeconds != -1.0f :
-                    (v.shootSeconds != -1.0f && (v.shootSeconds < 0 || v.shootSeconds > chomper->digestTicks * .01f)))) return false;
+                (v.kind == 5&&!FusionUsesSource41Plant(5) ? v.shootSeconds != -1.0f :
+                    (v.shootSeconds != -1.0f && (v.shootSeconds < 0 || v.shootSeconds > (FusionUsesSource41Plant(v.kind)&&SourceChomper41SimpleKind(v.kind)?FindSourceChomper41Profile(v.kind):chomper)->digestTicks * .01f)))) return false;
         }
     }
     std::set<uint32_t> zombieTokens;

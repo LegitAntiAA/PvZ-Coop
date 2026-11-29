@@ -3,12 +3,15 @@
 
 #include "FusionShooterBatchRules.h"
 #include "../../SexyAppFramework/Rect.h"
+class Board;
 class Plant;
 class Projectile;
 class Zombie;
 
 namespace LawnFusion
 {
+bool NativeSourceSniper41WorldSupported(const Board*);
+bool InitializeNativeSourceSniper41Plant(Plant*);
 bool IsNativeShooterBatch(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* plant);
 void InitializeNativeShooterBatch(Plant* plant);

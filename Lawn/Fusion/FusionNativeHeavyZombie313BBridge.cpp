@@ -112,10 +112,13 @@ void FallSound(Zombie* z){if(Playing(z))z->mApp->PlayFoley(FOLEY_ZOMBIE_FALLING)
 void SourceDie(Zombie* z,int reason)
 {std::string error;if(!CanRetireNativeSourceZombie313(z,reason,&error)||!RetireNativeSourceZombie313(z,reason))Failed(z->mBoard,error.c_str());}
 bool Effect(Zombie* z,uint16_t kind,float offset)
-{float x=0,y=0;if(!Node(z,"Shadow",x,y)||!EnsureNativeSourceEffect269(z->mBoard,kind))return false;SpawnNativeSourceEffect269(z->mBoard,kind,x,y-offset*float(GetNativeFusionPixelsY(z->mBoard)),z->mRenderOrder+1,true);return true;}
+{float x=0,y=0;const bool npc41=kind==54&&(Kind(z)==31||Kind(z)==112)&&FusionUsesSource41Zombie(Kind(z));
+ if(!Node(z,"Shadow",x,y)||!(npc41?EnsureNativeNpc41Effect(z->mBoard,kind):EnsureNativeSourceEffect269(z->mBoard,kind)))return false;
+ if(npc41)SpawnNativeNpc41Effect(z->mBoard,kind,x,y-offset*float(GetNativeFusionPixelsY(z->mBoard)),z->mRenderOrder+1,true);
+ else SpawnNativeSourceEffect269(z->mBoard,kind,x,y-offset*float(GetNativeFusionPixelsY(z->mBoard)),z->mRenderOrder+1,true);return true;}
 bool ShotReady(Zombie* z,Plant* p,std::string* error)
 {const uint16_t shot=Kind(z)==112&&GetNativeHeavyZombie313B(z)&&GetNativeHeavyZombie313B(z)->ammo<=20?3:58;
- return Host(z)&&p&&!p->mDead&&EnsureNativeProjectileVisuals(z->mBoard,shot)&&Pool(z->mBoard,0,0,0,1,0);}
+ return Host(z)&&p&&!p->mDead&&(!(shot==3&&FusionUsesSource41Zombie(Kind(z)))||PrepareNativeSourceSuperCherry41(z->mBoard))&&EnsureNativeProjectileVisuals(z->mBoard,shot)&&Pool(z->mBoard,0,0,0,1,0);}
 bool CaptureMatrix(Zombie* z,CapturedMatrix314& matrix)
 {return GetNativeSourceZombieMatrix313(z,"",matrix)&&CapturedMatrix314Valid(matrix);}
 bool PrepareCapture(Zombie* z,std::span<const uint32_t> candidates,std::string* error)
@@ -256,10 +259,11 @@ namespace {bool Resources(Board* b,uint16_t kind,std::string* error)
  if(kind==45){for(uint16_t id:{50,62,122,123,124})if(!sound(id))return false;}
  if(kind==203||kind==223){for(uint16_t id:{3,4,44,66})if(!sound(id))return false;if(kind==203){if(!sound(45)||!sound(46))return false;}else for(uint16_t id:{0,1,2,43,72,73,77})if(!sound(id))return false;}
  if(kind==209){const uint16_t roots[]={30};if(!EnsureNativeSourceZombieClosure280(b,roots,error)||!EnsureNativeSourceEffect269(b,42,error))return false;}
- if(FusionCatapult343Kind(kind)&&!EnsureNativeSourceEffect269(b,54,error))return false;
+ if(FusionCatapult343Kind(kind)&&!((kind==31||kind==112)&&FusionUsesSource41Zombie(kind)?EnsureNativeNpc41Effect(b,54,error):EnsureNativeSourceEffect269(b,54,error)))return false;
  if(FusionCatapult343Kind(kind)&&kind!=216&&!EnsureNativeProjectileVisuals(b,58))return false;
  if(kind==216&&!EnsureNativeDrownWeapon313Visuals(b,error,1))return false;
  if(kind==112&&!EnsureNativeProjectileVisuals(b,3))return false;
+ if(kind==112&&FusionUsesSource41Zombie(kind)&&!PrepareNativeSourceSuperCherry41(b))return false;
  if((kind==32||FusionSuperPogo363Kind(kind))&&!EnsureNativeSourceEffect269(b,23,error))return false;
  if((kind==203||kind==223)&&!GoldResources(b,kind,error))return false;
  if(kind==45)
@@ -358,7 +362,7 @@ bool CanApplyNativeHeavyCharred313B(Zombie* z,int raw,bool fix,std::string* erro
 bool ApplyNativeHeavyCharred313B(Zombie* z,int raw,bool fix)
 {int resolved=0;return UsesNativeHeavyCharred313B(z)&&Playing(z)&&ResolveNativeSourceBaseDamage315(z,raw,fix,resolved)&&GoldDamage(z,resolved,10,false,nullptr);}
 bool CanRetireNativeHeavyZombie313B(Zombie* z,int reason,std::string* error)
-{if(!Host(z))return false;const auto k=Kind(z);if(k==209)return CanRetireNativeLate363(z,reason,error);if(k==203||k==223)return GoldCanRetire(z,error);if(FusionCatapult343Kind(k))return EnsureNativeSourceEffect269(z->mBoard,54,error);return true;}
+{if(!Host(z))return false;const auto k=Kind(z);if(k==209)return CanRetireNativeLate363(z,reason,error);if(k==203||k==223)return GoldCanRetire(z,error);if(FusionCatapult343Kind(k))return (k==31||k==112)&&FusionUsesSource41Zombie(k)?EnsureNativeNpc41Effect(z->mBoard,54,error):EnsureNativeSourceEffect269(z->mBoard,54,error);return true;}
 bool BeforeRetireNativeHeavyZombie313B(Zombie* z,int reason)
 {if(!CanRetireNativeHeavyZombie313B(z,reason))return false;const auto k=Kind(z);if(k==209&&!BeforeRetireNativeLate363(z,reason))return false;if((k==203||k==223)&&!GoldBeforeRetire(z))return false;if(FusionCatapult343Kind(k)&&!Effect(z,54,.6f))return false;return true;}
 bool RetireNativeHeavyZombie313B(Zombie* z,int reason)

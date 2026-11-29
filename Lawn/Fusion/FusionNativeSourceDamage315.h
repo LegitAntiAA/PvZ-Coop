@@ -20,6 +20,6 @@ bool CanApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,i
 bool ApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int raw,int fromType,bool fix);
 // Genuine source Charred, with independent source shield damage and type12
 // fallback. No native18U/burn substitution and no native integer-HP threshold.
-bool CanApplyNativeSourceCharred315(Zombie*,int,std::string* error=nullptr);
-bool ApplyNativeSourceCharred315(Zombie*,int);
+bool CanApplyNativeSourceCharred315(Zombie*,int,std::string* error=nullptr,int sourceReportType=-1);
+bool ApplyNativeSourceCharred315(Zombie*,int,int sourceReportType=-1);
 }

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 103,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8147,
+      "sourcePrefab": "Resources/zombies/_prefab/WallNutZombie.prefab",
+      "sourcePrefabSha256": "153c5bdb96f4ef2722b0c7711af772611c67b3c536cab054609a72b7df02bf07",
+      "sourceComponentIds": [
+        198000955326284023
+      ],
+      "sourceRendererFileId": 199397768327470545,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "ae9b8350f4445d2d260bd97e4fbddd86fdd7204c0eb12efc24b26266e85ed039",
+      "serializedRendererSha256": "23fcacb48330396cb70654ab687086a4104c64ac84518d0d01288864bf3855dc",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 106,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8148,
+      "sourcePrefab": "Resources/zombies/_prefab/BucketNutZombie.prefab",
+      "sourcePrefabSha256": "a2a212973b9a6b6c498ec81ecf1061e60b66d310ce578fca643fed6a0e6e38ff",
+      "sourceComponentIds": [
+        198632746491512912
+      ],
+      "sourceRendererFileId": 199719342369648492,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "088386a8459160f351155c6f80e4c31fe774e3e8aed67cf828915533648c2936",
+      "serializedRendererSha256": "346b8e25c55d251c304471aecd3bb53c492aefd09d39009a0db9cf47a6917657",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    },
+    {
+      "sourceKind": 107,
+      "ownerDomain": "nativeSource41Zombies",
+      "cacheResourceKind": 8149,
+      "sourcePrefab": "Resources/zombies/_prefab/CherryNutZombie.prefab",
+      "sourcePrefabSha256": "af63daed5f790e1dc006fb605dd33a7d4992657eb5d3495faff4791cd8d0c2bc",
+      "sourceComponentIds": [
+        198689364072382846
+      ],
+      "sourceRendererFileId": 199043919389829319,
+      "nodePath": "LoseArm",
+      "serializedParticleSha256": "f4c479584677a83650ed77fd86b65eddabc56e597b42a0c98f8c9859bba736e6",
+      "serializedRendererSha256": "86b94dd0b4eb11a989f4baa80ba41858428534203bb6bb4d92828a7a31e21301",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "sourcePlayOnAwake": 1,
+      "sourceLoop": 0,
+      "sourceStopAction": 2
+    }
+  ]
+}

@@ -29,6 +29,22 @@
       "sourceFieldsSha256": "b77b3581e6598c047e6d29afa87a55abc36fa538458249c4ce6c9a9a11c12e70"
     },
     {
+      "id": 4,
+      "name": "Potato Mine",
+      "info": "Potato Mines pack a powerful punch, but they need a while to arm themselves. You should plant them ahead of zombies. They will explode on contact.\n\n<color=black>Arming Time: </color><color=#8B0000>15~17s</color>\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Range: </color><color=#8B0000>Single tile (A circle with a radius of 0.68 tiles)</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles). </color>",
+      "introduce": "<align=left><color=black>Some folks say Potato Mine is lazy, that he leaves everything to the last minute. Potato Mine says nothing. He's too busy thinking about his investment strategy.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "48f28a5fcbf00af5f126fca0c1befce10138f75dbe8cde570a314b3032671182"
+    },
+    {
+      "id": 5,
+      "name": "Chomper",
+      "info": "Chompers can devour a zombie whole, but they are vulnerable while chewing.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)\n<color=black>Digestion Time: </color><color=#8B0000>30s</color>\n<color=black>Special: </color><color=#8B0000>Deals 40 damage each bite to zombies that are immune to being devoured.</color>",
+      "introduce": "<align=left><color=black>Chomper almost got a gig doing stunts for \"The Little Shop of Horrors\" but it fell through when his agent demanded too much on the front end. Chomper's not resentful, though. He says it's just part of the business.</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "2dcc16809631e50ac53c4cd1e1405ea9ce7d73b5b4e09390c58731b3d4dfc371"
+    },
+    {
       "id": 6,
       "name": "Puff-shroom",
       "info": "Puff-shrooms are cheap, but can only fire a short distance.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000>2.5 tiles ahead</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can stack up to three times in a single tile.\n<color=black>•</color> Puff-shroom fusions can only be created by planting the other ingredient on Puff-shroom(s), and this will also attempt to fuse with other plants on the same tile (Pots, Pumpkins).\n<color=black>•</color> Short plant (evades straight-firing projectiles).</color>\n<color=black>Spreading: </color><color=#8B0000>Plant Fume-shroom or Scaredy-shroom on 1/2/3 Puff-shrooms to spread it to empty tiles ahead/in a fan shape, spawning 1/3/6 Puff-shrooms.</color>",
@@ -61,12 +77,52 @@
       "sourceFieldsSha256": "58973ee28e14256c7954690aebd64120d26a0fad17a54ffda850de27eefe9dd1"
     },
     {
+      "id": 10,
+      "name": "Ice-shroom",
+      "info": "Ice-shrooms temporarily immobilize all zombies on the screen.\n\n<color=black>Damage: </color><color=#8B0000>20</color>\n<color=black>Special: </color><color=#8B0000>Freezes all zombies in place for 4 seconds, inflicts Chill for 10 seconds and deals 20 damage to all non-flying zombies.</color>",
+      "introduce": "<align=left><color=black>Ice-shroom frowns, not because he's unhappy or because he disapproves, but because of a childhood injury that left his facial nerves paralyzed.</color>",
+      "cost": "Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "0973b0024b46b1cbefef4384e3476e5c95bab1dafd23d7643c3d66716e8cdefa"
+    },
+    {
+      "id": 11,
+      "name": "Doom-shroom",
+      "info": "Doom-shrooms destroy everything in a large area and leave a crater that can't be planted on.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Range: </color><color=#8B0000>5×5 (A circle with a radius of 3.75 tiles)</color>\n<color=black>Special: </color><color=#8B0000>After explosion, leaves a crater that lasts for 180 seconds. Does not leave crater when planted on water.</color>",
+      "introduce": "<align=left><color=black>\"You're lucky I'm on your side,\" says Doom-shroom. \"I could destroy everything you hold dear. It wouldn't be hard.\"</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "792b34bc58f8ba6fce33cf548d940dfd84cdab1fa38450cd0d9a2c30b44eda48"
+    },
+    {
+      "id": 13,
+      "name": "Squash",
+      "info": "Squashes will smash the first zombie that gets close to it.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Does damage in a small area with a radius of 0.37 tiles. Squashed zombies do not trigger their on-death effects.</color>",
+      "introduce": "<align=left><color=black>\"I'm ready!\" yells Squash. \"Let's do it! Put me in! There's nobody better! I'm your guy! C'mon! Whaddya waiting for? I need this!\"</color>",
+      "cost": "Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "5a6e2148851255aaf07cf2b02b17f756e2c344ed0053ac4ca8a7a83e8d20a9ae"
+    },
+    {
       "id": 14,
       "name": "Threepeater",
       "info": "Threepeaters shoot peas in three lanes.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Threepeater and subsequent fusions redirect projectiles that would be lost off-map on topmost/bottommost lanes to their own lane.</color>",
       "introduce": "<align=left><color=black>Threepeater likes reading, backgammon, and long periods of immobility in the park. Threepeater enjoys going to shows, particularly modern jazz. \"I'm just looking for that special someone,\" he says. Threepeater's favorite number is 5.</color>",
       "cost": "Cost: <color=#8B0000>275</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "ed0453b422482173fb0d275dbc1a741076476260a7c4149f1dbe645662715b15"
+    },
+    {
+      "id": 16,
+      "name": "Jalapeno",
+      "info": "Jalapenos destroy an entire row of zombies.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Range: </color><color=#8B0000> Single lane</color>\n<color=black>Special: </color><color=#8B0000>Instantly eliminates Zombonis and their ice trails.</color>",
+      "introduce": "<align=left><color=black>\"NNNNNGGGGG....\" Jalapeno says. He's not going to explode, not this time. But soon. Oh, so soon. It's close. He knows it; he can feel it; his whole life's been leading up to this moment.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "633720dd7cbe36ccf7ad6ae6ef077f61a9b7f12499556cf728ca9c4a5c8a14ec"
+    },
+    {
+      "id": 17,
+      "name": "Spikeweed",
+      "info": "Spikeweeds pop tires and hurt any zombies that step on them.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Does not block regular zombies.\n<color=black>•</color> Pops tires. Instantly kills Zombonis. If Bobsled Zomboni or Michael Zomboni has more than 50% max HP, damage is capped at 50% of their max HP. If Evolved Zombonis have more than 1/3 toughness, damage is capped at 1/3 of their max HP.</color>",
+      "introduce": "<align=left><color=black>Hockey is Spikeweed's obsession. He's got box seat season tickets. He keeps close track of his favorite players. And he consistently cleans up in the office hockey pool. Just one problem: he's terrified of pucks.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "6a3cae5392ecc09d706dfaa5733fd551637e13153708944ad2221d19ffa0d633"
     },
     {
       "id": 18,
@@ -83,6 +139,22 @@
       "introduce": "<align=left><color=black>Sea-shroom has never seen the sea. It's in his name, he's heard loads about it, but he's just never found the time. One day, though, it'll go down.</color>",
       "cost": "Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "120aab34e57956824f3a114b6ef19b9c6f2cc442f1775e4ff6eeee7182f9ff17"
+    },
+    {
+      "id": 22,
+      "name": "Blover",
+      "info": "Blovers blow away all balloon zombies and fog, except Bucket-copter Zombies and Zomppelins.\n\n<color=black>Special: </color><color=#8B0000>Clears fog for 30s. Blows away Balloon Zombies and Boomer Sharkmarine missiles. Pushes back Zomppelins slightly.</color>",
+      "introduce": "<align=left><color=black>When Blover was five he got a shiny new birthday cake. Blover made his wish, huffed and puffed, but was able to extinguish only 60% of the candles. Instead of giving up, though, he's used that early defeat as a catalyst to push himself harder ever since.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>15s</color>\n",
+      "sourceFieldsSha256": "00466f4a41cedcb48e9bf09f1489ab4d0b0114b10008bc7c5e22573dc024548e"
+    },
+    {
+      "id": 23,
+      "name": "Starfruit",
+      "info": "Starfruits shoot stars in 5 directions.\n\n<color=black>Damage: </color><color=#8B0000>20×5/1.5s</color>",
+      "introduce": "<align=left><color=black>\"Aw, man,\" says Starfruit. \"I went to the dentist the other day, and he said that I have four cavities. I've got—count it—ONE tooth! Four cavities in one tooth? How does this happen?\"</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "514205bd72b58c0fe2966af3455f959b15acb5bab8cedccaa8295d41e5d03a9c"
     },
     {
       "id": 24,
@@ -117,12 +189,36 @@
       "sourceFieldsSha256": "d10bc3d4c638a56fbd6b5dbb6b4f89160511a83408f538f30d9fa8791b4738a1"
     },
     {
+      "id": 30,
+      "name": "Umbrella Leaf",
+      "info": "Umbrella Leaf deflects incoming basketballs and bungee zombies.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Protects plants from catapult projectiles and Bungees within a 3×3 area.\n<color=black>•</color> Protects plants from explosive basketballs but each protection costs 100 Toughness.\n<color=black>•</color> Stops Mecha-nut Zombies in their tracks.</color>",
+      "introduce": "<align=left><color=black>Once a renowned passer, Umbrella Leaf was a superstar in the 114th Plant-Zombie NBA. But as he aged, he discovered he was going bald.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "e31cead28ffbf87432631544fc87952b3be66ddd27c6521354e35a6a5d01da84"
+    },
+    {
+      "id": 31,
+      "name": "Marigold",
+      "info": "Marigolds produce Silver Coins, Gold Coins, and Diamonds.\n\n<color=black>Production Interval: </color><color=#8B0000>25s</color>\n<color=black>Coin Amount:\n</color><color=#8B0000><color=black>•</color> 75% Chance = 100 Coins\n<color=black>•</color> 20% Chance = 300 Coins\n<color=black>•</color> 5% Chance = 1000 Coins</color>",
+      "introduce": "<align=left><color=black>Marigold is extraordinarily wealthy, so it spends freely—though technically, it doesn't even have hands or feet.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "415d685aa91515b9e0b606886df854e117aef9916d30a0e8a9dc3e8b13b7cfb6"
+    },
+    {
       "id": 32,
       "name": "Melon-pult",
       "info": "Melon-pult launches melons at zombies to deal high damage.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>Melons deal splash damage in a 1-tile radius with falloff, calculated as projectile damage ×8 /(number of zombies hit), capped at 1/3 of the projectile's base damage.</color>",
       "introduce": "<align=left><color=black>During breaks, Melon-pult loves to split its melon arm into two, nibbling away to cool off. \"Want a taste?\" it asks the zombies cheerfully, while the plants around, sweltering in the heat, can only drool enviously.</color>",
       "cost": "Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "4311c2974839a73bd684605ae9c4406a345f4e537105c4cec1bc2fc11a590c75"
+    },
+    {
+      "id": 33,
+      "name": "Saw-me-not",
+      "info": "Saw-me-not damages zombies in close range with spinning sawblades!\n\n<color=black>Damage: </color><color=#8B0000>8/0.02s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gains 5 points of Shield every 0.5s, up to 1×max HP points.\n<color=black>•</color> Spins blades when zombies get close, dealing piercing damage that scales down with more targets, to a minimum of 1.</color>\n<color=black>Shield Mechanic: </color><color=#8B0000>Shields provide a 20% damage reduction to protected plants.</color>",
+      "introduce": "<align=left><color=black>For plants, spinning petals without damaging their stems is a skillful art. Some botanists speculate that Saw-me-not might be distantly related to Blover because of this ability. \"It's indeed a tricky skill,\" Saw-me-not said with a faux-profound air, \"The real challenge lies in obtaining lightweight circular saws and painting them with petal patterns.\"</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "b946a4a4934d7e9c19982e132f364c9f05a3c46d0d0f2435b1c7c348ff49f76b"
     },
     {
       "id": 35,
@@ -149,6 +245,22 @@
       "sourceFieldsSha256": "9aa1e85d6fcb2b4ba870d1ab3c3d1293aaebfe806491e93ebcdb71909d81e90c"
     },
     {
+      "id": 916,
+      "name": "Midas Umbrella",
+      "info": "Midas Umbrella can turn zombies into statues and buff catapulted projectiles!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has the traits of both its ingredients.\n<color=black>•</color> Receives 75% less damage from Tridents.\n<color=black>•</color> Bouncing projectiles now increases their damage by 100%.\n<color=black>•</color> Also allows projectiles to hit zombies in the two adjacent lanes.\n<color=black>•</color> Inherits Alchemist Ultimate ability, but can instantly kill zombies below 50% max HP.</color>\n<color=black>Odyssey Modifiers:<color=#8B0000>\n1. Bounced projectiles additional Damage 100% → 300%\n2. Activates ultimate automatically free of charge if zombies are near, 7.5s cooldown | Aegis Umbrella Subspecies Unlocked</color>",
+      "introduce": "<align=left><color=black>From its appearance, you can tell that Midas Umbrella has a knack for business. \"That's right, my hat of emerald was a trade item I exchanged with someone from a place full of blocks...\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Alchemist Umbrella + Umbrella Kale</color>\n",
+      "sourceFieldsSha256": "47fe72c5566f0328deb040cda8f25a3f5f2f81b2b8507c6627713619d2b88b0f"
+    },
+    {
+      "id": 923,
+      "name": "Aegis Umbrella",
+      "info": "Aegis Umbrella reflects projectiles from zombies using its extra tough rind!.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Midas Umbrella's Modifier</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Midas Umbrella.\n<color=black>•</color> Loses the ability to buff lobbed projectiles and attract tridents. Instead, gains a 90% Damage Reduction and the ability to reflect projectiles (except tridents) from zombies.\n<color=black>•</color> Loses 200/200/50 HP when reflecting zombie explosive cherries/irritated doom shells/snow balls respectively.</color></color>\n<color=black>Odyssey Modifiers:<color=#8B0000>\n2. Activates ultimate automatically free of charge if zombies are near, 7.5s cooldown | Aegis Umbrella Subspecies Unlocked</color>",
+      "introduce": "<align=left><color=black>Many question the relationship between Midas Umbrella and Aegis Umbrella. \"We're brothers!\" Aegis confidently declares, thumping its canopy. \"My dear elder brother is just going through a rough patch emotionally.\"</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Cabbage-pult <-> Melon-pult</color>\n",
+      "sourceFieldsSha256": "53f4da413d25708ff686876968db296bf345cdf76295ab2302fa9d2b29ea11ca"
+    },
+    {
       "id": 1000,
       "name": "Solar-shooter",
       "info": "Solar-shooter can fire Sun shots that occasionally produce Sun.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every third shot drops 5 Sun when hitting targets.",
@@ -165,12 +277,60 @@
       "sourceFieldsSha256": "1c5638020e223b2da4a96d2912564967d9f08d400cb8be1b0f1669b51b23cbb0"
     },
     {
+      "id": 1006,
+      "name": "Solar-nut",
+      "info": "Solar-nut produces Sun while protecting your plants, and produces a little burst when cracking.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage Phases: </color><color=#8B0000>1333/2666</color>\n<color=black>Sun Output: </color><color=#8B0000>25/15s</color>\n<color=black>Special: </color><color=#8B0000>Produces 25 Sun on damage phase transitions. Drops 50 Sun on death.</color>",
+      "introduce": "<align=left><color=black>Solar-nut always sees himself as an angel, blissfully unaware that the other plants often talk behind his back. \"You know, if he adds a few black lines, he'd look exactly like a bee!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Wall-nut</color>\n",
+      "sourceFieldsSha256": "94204ff49afdf573cf7fc064a7fa11daea6a147787855178dfb084bbf8932a75"
+    },
+    {
       "id": 1008,
       "name": "Cherrypeater",
       "info": "Cherrypeater can fire two cherries at a time.\n\n<color=black>Damage: </color><color=#8B0000>40×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Tap to auto-fuse with a free Peashooter 15s after planting.</color>",
       "introduce": "<align=left><color=black>Cherrypeater lives by the motto \"good things come in pairs.\" Whether it's fighting zombies or handing out presents, he does it all in twos. \"But come on,\" Repeater teased, \"those cherries of yours aren't even close to ripe.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Repeater + Cherry Bomb</color>\n",
       "sourceFieldsSha256": "2ec82d04f6fb1c57f3f9ae1ac8c00d571ee4e2acb9c296a7a7b74e247226797b"
+    },
+    {
+      "id": 1009,
+      "name": "Solar Mine",
+      "info": "Solar Mine produces Sun at a fast rate until it explodes into a final burst.\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Sun Output: </color><color=#8B0000>25/15s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Fusion returns 25 Sun.\n<color=black>•</color> Drops 50 Sun on explosion.</color>",
+      "introduce": "<align=left><color=black>\"Stop at red lights, slow down at yellow lights, and obey traffic rules!\" Solar Mine frequently warns zombies. But to the zombies, all they see is the disgusting green hue before them. He clutches his green leaves and pouts, wishing for more sunshine. \"After all, sunshine is what fuels us all!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Potato Mine</color>\n",
+      "sourceFieldsSha256": "46db3bf5164d11b01359f840cdff7c559c3c05d75af7702049467a8d69317e81"
+    },
+    {
+      "id": 1011,
+      "name": "Chomp-shooter",
+      "info": "Chomp-shooter can fire zombie parts down the lane after devouring.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour); 80/3s (Zombie part)</color>\n<color=black>Digestion Time: </color><color=#8B0000>30s</color>\n<color=black>Special: </color><color=#8B0000>Spits out rolling zombie parts while chewing that deal 80 damage each and have infinite pierce.</color>",
+      "introduce": "<align=left><color=black>Chomper has always envied Chomp-shooter's ability to spit out zombie remains, and he's tried to learn the trick more than once. Little did he know, though, that the secret wasn't a special skill—it was just that Chomp-shooter's mouth was slightly deformed, causing bits of zombie to leak out while chewing.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Chomper</color>\n",
+      "sourceFieldsSha256": "deab209a334f460e18a9e8c183dea30f4e32bcc400937ac085752f79d4fe2515"
+    },
+    {
+      "id": 1012,
+      "name": "Chomp-nut",
+      "info": "Chomp-nut can restore its Toughness after eating zombies.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Restores 1000 Toughness after digestion.</color>",
+      "introduce": "<align=left><color=black>As a young plant, Chomp-nut was notoriously picky about food, never swallowing zombies in one bite, which frustrated its parents. After much persuasion, Chomp-nut finally learned to consume zombies whole, just like its predecessors. \"I'm not picky! I just want to imitate how zombies eat. I should try something new, right? It's definitely not because I don't have a neck!\" Chomp-nut said while chewing on a zombie.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Chomper</color>\n",
+      "sourceFieldsSha256": "b297814f639208957161da344502dcd145265f7a98cd4f5e44cfee6340272a94"
+    },
+    {
+      "id": 1014,
+      "name": "Solar Chomper",
+      "info": "Solar Chomper can produce Sun after swallowing zombies.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Produces 100 Sun after swallowing a zombie.</color>",
+      "introduce": "<align=left><color=black>Everyone was curious about how Solar Chomper transformed the zombies it devoured into sunlight, but it always hesitated to share its secret. One day, Sunflower discovered that her Plant Food content had significantly diminished, revealing the truth: it wasn't actually turning zombies into sunlight.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Chomper</color>\n",
+      "sourceFieldsSha256": "69883d6ed4537e32c1891c57bac559950162dba3d3a8419d78e585da7cab81b8"
+    },
+    {
+      "id": 1016,
+      "name": "Cherry Chomper",
+      "info": "Cherry Chomper produces a cherry explosion upon eating a zombie.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour) + 1800 (Cremator)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Creates a 3×3 Cherry explosion in the tile directly ahead on successful biting.</color>",
+      "introduce": "<align=left><color=black>Ever since her drink with Cherry Bomb, Chomper has been constantly \"buzzing.\" She turned into an absolute menace every meal. The sound of chewing transformed into explosive pops as plates and bowls flew everywhere, leaving everyone unwilling to dine with her. After a show of hands, Cherry Chomper ended up eating in the yard… at least she no longer has to buy new tableware.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Chomper</color>\n",
+      "sourceFieldsSha256": "e15b6cf58a03d6406eee273481a6861d742ff3973bc2aca8ed2b1cc52def4084"
     },
     {
       "id": 1017,
@@ -277,12 +437,28 @@
       "sourceFieldsSha256": "da6e8327faffb5a2f000971218e23e339ed55260cd8151a18d50138853a4ee51"
     },
     {
+      "id": 1031,
+      "name": "Sun-shroom",
+      "info": "Sun-shrooms give small sun at first and normal sun later.\n\n<color=black>Sun Output: </color><color=#8B0000>15→25/25s\n<color=black>Growth Time: </color><color=#8B0000>120s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>Sun-shroom hates sun. He hates it so much that when it builds up in his system, he spits it out as fast as he can. He just won't abide it. To him, sun is crass.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "397f78d2b96f2877d2b1f7361b0a3caa5468804816440951b835c4f530668472"
+    },
+    {
       "id": 1032,
       "name": "Gatling Pea",
       "info": "Gatling Pea shoots four peas at a time.\n\n<color=black>Damage: </color><color=#8B0000>20×4/1.5s</color>",
       "introduce": "<align=left><color=black>Gatling Pea, the big brother of the Pea family, stands tall with his gun barrel, the very foundation of everyone's safety. His back is like a monument on the battlefield, admired by all. Yet, he smiles modestly, knowing that his daily life is actually managed by his younger brother, Peashooter. \"I can't live without him,\" he admits quietly.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Split Pea + Peashooter</color>\n",
       "sourceFieldsSha256": "96a295fcde832c1ddc76eb1e1656c364a096a3a72127fe21e0c00e1b94d9faee"
+    },
+    {
+      "id": 1033,
+      "name": "Twin Sunflower",
+      "info": "Twin Sunflowers give twice as much sun as a normal sunflower.\n\n<color=black>Sun Output: </color><color=#8B0000>25×2/20s</color>",
+      "introduce": "<align=left><color=black>The Twin Sunflower are known as sisters, always working behind the scenes rather than on the battlefield's front lines. Their role is to support everyone from the rear, but make no mistake—you must protect them. If they're harmed, many plants will quietly shed tears.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Sunflower</color>\n",
+      "sourceFieldsSha256": "d74a61c27fa9d1ed825bcf01d2ff1096535293c781d2a40fa16fed1fd3eac4ee"
     },
     {
       "id": 1034,
@@ -315,6 +491,14 @@
       "introduce": "<align=left><color=black>Shivery-shroom believes he stands apart from other scaredy-shrooms. Unlike them, he never shrinks in fear and joins in all activities without hesitation. However, that's only because when he gets scared, the air around him plummets in temperature, leaving everyone too afraid to startle him.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom + Ice-shroom</color>\n",
       "sourceFieldsSha256": "a6dbf982f891ee779c2f168c24808d8b02fd6ce3e408439728d9e8dd5883ad22"
+    },
+    {
+      "id": 1039,
+      "name": "Frost Tall-nut",
+      "info": "Frost Tall-nuts are tall walls that slow down zombies that bite them.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Zombies that bite it are chilled and accumulate 10 Cryo points.</color>\n<color=black>Special: </color><color=#8B0000>Tall plant. When affected by Ice-shrooms, heals 1000 Toughness.</color>",
+      "introduce": "<align=left><color=black>Frost Tall-nut raised his icy spikes high, ready to confront the zombies. Others remarked on how \"cold\" and \"silent\" he seemed. Yet, his expression remained unchanged, resolute in his defense against the undead. The truth was his face had simply frozen in place.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Tall-nut</color>\n",
+      "sourceFieldsSha256": "cbcff9f62160de1bc3f15ab6958fe1094ddbd0f0ed4bcd1db3553a6e144fdc6d"
     },
     {
       "id": 1042,
@@ -357,6 +541,14 @@
       "sourceFieldsSha256": "28522286a32d2fe2535071d97fb4ba7b9843470206a75f0ebfd8982139546a52"
     },
     {
+      "id": 1054,
+      "name": "Spicy Squash",
+      "info": "Spicy Squash can burn a whole row of zombies upon crushing a zombie.\n\n<color=black>Damage: </color><color=#8B0000> 1800 (Single tile, Squash) + 1800 (Lane, Cremator)</color>\n<color=black>Detection Range: </color><color=#8B0000>2 tiles to the left; 3 tiles to the right</color>\n<color=black>Special: </color><color=#8B0000>Releases Jalapeno effect when crushing zombies.</color>",
+      "introduce": "<align=left><color=black>\"I'm not as impatient as my brother,\" Spicy Squash stated calmly. \"He rushes through everything, but I've learned that true success comes from patience and careful observation. Sometimes, it's best to wait and let the fire simmer.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Jalapeno</color>\n",
+      "sourceFieldsSha256": "387ac7266fc32e94c3eda71a0b5cf45586b1922f99e6bcb060ad8846c4b7def1"
+    },
+    {
       "id": 1055,
       "name": "Torchthree",
       "info": "Torchthree turns incoming projectiles into flaming peas and splits them accross multiple lanes!\n\n<color=black>Special: </color><color=#8B0000>\nIgnites peas:\n<color=black>•</color> 1st ignition is exactly like Torchwood;\n<color=black>•</color> 2nd ignition splits into two peas on the rows above and below;\n<color=black>•</color> 3rd ignition splits into three peas across all three rows;\n<color=black>•</color> The cycle repeats.</color>",
@@ -365,12 +557,44 @@
       "sourceFieldsSha256": "58db6f0e6415771792597f8ce8bd3e19c3fbfa555871b0f947b6e2a1ebb3a3a1"
     },
     {
+      "id": 1057,
+      "name": "Roasted Squash",
+      "info": "Roasted Squash is a Squash summoned by Squashwood, works the same as the original.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Cannot be used for fusions.\n<color=black>•</color> Can be converted to a regular Squash using an Ice Pot.</color>",
+      "introduce": "<align=left><color=black>Roasted Squashes jump out from the Squash Torchwood one by one, \"It's getting hot in there; our entire body is melting!\" they declared.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "087b9ac8090a64674e2db1fcd775e236efd12ec233e81cc70ad4b0f915d0d500"
+    },
+    {
       "id": 1058,
       "name": "Scorched Threepeater",
       "info": "Scorched Threepeater is the byproduct of burning multiple lanes, could use some fertilizer.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Produces a line of flames that deal 1800 (Cremator) damage in three lanes when planted or fused. Can be turned back to a regular Threepeater with a Fertilizer.</color>",
       "introduce": "<align=left><color=black>\"Why does Jalapeno always get all the credit?\" Scorched Threepeater exclaimed, smoke escaping from his mouth. \"If they only realized that fusing with Jalapeno burns your peas.\" He turned to Torchwood with a serious look. \"Trust me, you wouldn't want to munch on charred peas!\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Jalapeno</color>\n",
       "sourceFieldsSha256": "fb44895f017bbaaf6f3985f101e2a3c1ef078aefe7f4ab8f29df7b3f8b3102ef"
+    },
+    {
+      "id": 1060,
+      "name": "Spikerock",
+      "info": "Spikerocks pop multiple tires and hurt any zombies that step on them.\n\n<color=black>Damage: </color><color=#8B0000>20×2/1s</color>\n<color=black>Toughness: </color><color=#8B0000>450</color>\n<color=black>Special: </color><color=#8B0000>Can only be placed on existing Spikeweeds. Can puncture tires, but deducts 50 Toughness. Loses 50 Toughness when slammed on by Gargantuars and loses 150 when stomped on by Mecha Gargs.</color>",
+      "introduce": "<align=left><color=black>Spikerock just got back from a trip to Europe. He had a great time, met some wonderful people, really broadened his horizons. He never knew they made museums so big, or put so many paintings in them. That was a big surprise for him.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "f6b9bb0c4b2c68c2957380dba1f60d75c5b0bacd07c2373d8e835b8b89ce90ff"
+    },
+    {
+      "id": 1062,
+      "name": "Scorchweed",
+      "info": "Scorchweed pops tires and enflames zombies that step on them.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Attacks inflict Enflamed Debuff. Scorchweeds can be upgraded to Hearthrocks using a Fertilizer.</color>\n<color=#720026>Enflamed Debuff: </color><color=#8B0000> Damage taken increases by 50%; zombies with this debuff explode on death, spreading it further.</color>",
+      "introduce": "<align=left><color=black>\"Studies reveal that spiciness is actually a type of pain,\" Scorchweed announced, rattling the red thorns on his head. \"I intend to let the unbelieving zombies experience this reality for themselves.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Spikeweed</color>\n",
+      "sourceFieldsSha256": "a1ef56aa0accf25aceafa52b4599539c8b52dd6e0175addd9df018548d7de656"
+    },
+    {
+      "id": 1063,
+      "name": "Squashweed",
+      "info": "Squashweed knocks zombies back every time it attacks!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Each attack will knock back zombies and fire 1 bouncing mini-squash.</color>",
+      "introduce": "<align=left><color=black>\"Huh? Yeah.\" This catchphrase belongs to Squashweed, who rarely speaks and often leaves others feeling uncertain. After dinner, the topic of thorns always becomes a favorite among the plants. It's said that on an ordinary afternoon, as Squash prepared to crush a nearby zombie, he overlooked the thorns lurking beneath its feet.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Spikeweed</color>\n",
+      "sourceFieldsSha256": "8b4cf0e61839a089bb0bc29e3072be470a78948a56a45b9adaa21260dbb6e7b2"
     },
     {
       "id": 1065,
@@ -387,6 +611,54 @@
       "introduce": "<align=left><color=black>Flame Tall-nut is a huge fan of the Olympics and passionately insists that Torchwood be chosen as the Olympic torch. Cautious warning to the uninformed though: do not try to eat him. You may find yourself burning up from the spicy heat.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Tall-nut</color>\n",
       "sourceFieldsSha256": "d27d63723308d69bfe775b46008755a9c88ebd432bca5efad4bfd6f92f071581"
+    },
+    {
+      "id": 1074,
+      "name": "Icerock",
+      "info": "Icerock can withstand multiple tires and chills zombies that step on it!\n\n<color=black>Toughness: </color><color=#8B0000>450</color>\n<color=black>Damage: </color><color=#8B0000>40×2/1s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill and add 5 Cryo points.</color>\n<color=black>Special: </color><color=#8B0000>Inherits traits from Spikerock.</color>",
+      "introduce": "<align=left><color=black>After his return from Alaska, Icerock couldn't contain his excitement. Eager to freeze the zombies solid, he relished the thought of \"ice\" bursting beneath their feet. He made it a point that everyone use the term \"ice.\" His skin still carried the chill from his Arctic adventure, and his eyes shimmered with the brilliance of unmelting snow.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Spikerock</color>\n",
+      "sourceFieldsSha256": "ffa24afbabe22c5c49ef50fef7e5eec52fcb70e70ccc5ee780c1e934c0974328"
+    },
+    {
+      "id": 1075,
+      "name": "Hearthrock",
+      "info": "Hearthrock can enflame and damage zombies that step on it and can withstand multiple crushes!\n\n<color=black>Toughness: </color><color=#8B0000>450</color>\n<color=black>Damage: </color><color=#8B0000>40×2/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits traits from Spikerock. Applies the Enflamed Debuff when attacking zombies.</color>",
+      "introduce": "<align=left><color=black>Not long ago, Hearthrock traveled to Mexico and was swept away by the vibrant enthusiasm of the locals, quickly falling in love with tacos. Now, he's pouring all his energy into a taco museum alongside Icerock, though Icerock doesn't seem to share his enthusiasm.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Spikerock</color>\n",
+      "sourceFieldsSha256": "e6bbf20d39eebd5b6f4d6943256be14fc947b41b6fba13a76ddbb37be1980c2c"
+    },
+    {
+      "id": 1077,
+      "name": "Sunset-shroom",
+      "info": "Sunset-shroom produces increasing amounts of Sun as it grows.\n\n<color=black>Sun Output: </color><color=#8B0000>15 → 25 → 50/15s</color>\n<color=black>Growth Time: </color><color=#8B0000>20 Seconds → 40s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>\"Sadly, I am a mushroom, not a flower, so I can't be called a sea flower or anything similar,\" Sunset-shroom admitted. \"At times, this brings me down, but don't let it bother you. I may not be a sunflower, yet I can still use different physical and chemical reactions in the water to bring you sunshine!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "30a0124a62e97dee1055e2ff82fb0fa431261f00850d850cad12ba0af485c9cf"
+    },
+    {
+      "id": 1080,
+      "name": "Glowver",
+      "info": "Glowver dispels fog and increases the Lumos level of Lumos plants present.\n\n<color=#99582a>Lumos System: </color><color=#8B0000>Gives 1 Lumos Level for Lumos plants in the entire field for 30 seconds.</color>",
+      "introduce": "<align=left><color=black>\"The silver candle illuminates the cold autumn canvas, while the light silk fan dances gracefully with the fireflies.\" This is Glowver's beloved poem. His fascination with fireflies began in childhood, and he often enjoys the cool breeze by the water at night, admiring how their fluorescence rises gently from the wind, twinkling before softly falling back into the dark grass. Only zombies would overlook such exquisite beauty.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Plantern + Blover</color>\n",
+      "sourceFieldsSha256": "3969285737f5c5f46aafd1e967267f9802deae5ae550924072f0ba3e69e3fbad"
+    },
+    {
+      "id": 1086,
+      "name": "Tide-shroom",
+      "info": "Tide-shroom dispels fog and blows back zombies in the water.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Dispels fog and pushes the zombies in his lane to the rightmost column.\n<color=black>•</color> Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>Tide-shroom has aspirations as grand as a dragon's. Mastering the ancient art of \"Feng Shui\" from the East, he is well aware of both lucky and unlucky positions. Understanding that wind and water complement each other, he hopes to keep misfortune at bay, whether soaring in the sky or gliding through the water.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "ec5fd044cbff1e243ef496143c6f3d1567259f09e84773e4cbd334a041582128"
+    },
+    {
+      "id": 1087,
+      "name": "Jack O' Plantern",
+      "info": "Jack O' Plantern dispels fog and gives lumos levels in an area while defending the plant inside!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=#99582a>Lumos System: </color><color=#8B0000>Provides 1 Lumos Level in a 3×3 area. Restores 150 Toughness per Lumos Level every 15s.</color>",
+      "introduce": "<align=left><color=black>Jack O' Plantern insists that he frequently encounters ghosts, but do they truly exist? Who can say for certain? Perhaps he was simply dragged into another round of Halloween festivities by someone eager for a good scare.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Plantern > Pumpkin</color>\n",
+      "sourceFieldsSha256": "e3b6fc2fbfdbce5ad61926d9814267488549571d84503a0a344b615db41a1a80"
     },
     {
       "id": 1088,
@@ -413,6 +685,38 @@
       "sourceFieldsSha256": "705931d6cbe943220387f8ae3f009ffb5c7f25203ff36974dab0a519e511dd87"
     },
     {
+      "id": 1093,
+      "name": "Starmorph",
+      "info": "Starmorph can fuse with some iron materials from zombies to acquire their properties.\n\n<color=black>Damage: </color><color=#8B0000>40×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Deals double damage to iron zombies. Can fuse with Bucket, Pickaxe and Jack-in-the-Box.</color>",
+      "introduce": "<align=left><color=black>Starmorph harbors a lifelong dream: to suck the stars from the sky. He spends every night staring at the starry heavens, imagining the day when his dream becomes reality.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Starfruit + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "1265373e88cbd8da09b5e8f99370ccbdc2831f9b78e2b99bcf1a894502f61548"
+    },
+    {
+      "id": 1094,
+      "name": "Jokestar",
+      "info": "Jokestar shoots out stars that explode in an area on contact.\n\n<color=black>Damage: </color><color=#8B0000>40×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Stars explode on contact, dealing splash damage in 1 tile with no falloff. You can use metal objects on it to heal it by 500.</color>",
+      "introduce": "<align=left><color=black>Jokestar often bore the burden of being seen as a circus clown, which left him feeling discontented. \"I may appear comical, but I am, in fact, a superhero,\" he declared. \"I commandeered the zombie's Jack-in-the-Box and put on the hero suit inside!\" Perhaps the Magnet-shroom who aided him in the heist never mentioned where the box came from.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jack-in-the-Box > Starmorph</color>\n",
+      "sourceFieldsSha256": "7e44f06093c8089cafde0c7f023b8a152227186fb9378984644f72ea0f2aa65a"
+    },
+    {
+      "id": 1095,
+      "name": "Starpick",
+      "info": "Starpick hides underground, therefore zombies will not attack it.\n\n<color=black>Damage: </color><color=#8B0000>40×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Cannot be attacked and does not block zombies. You can use metal objects on it to heal it by 500.</color>",
+      "introduce": "<align=left><color=black>\"It's remarkably pickaxe-like,\" Starpick commented, a hint of amusement in his tone. \"I can feel part of myself nestled in the ground, and it's quite pleasant—unless you're bothered by insects like centipedes.\" With a cheeky smile, he challenged, \"Why not take off my hat? You'll find I'm even more pickaxe-like than you!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pickaxe > Starmorph</color>\n",
+      "sourceFieldsSha256": "78c261aeadadfd04ddc5a9679425611e5bb533d24cfa1df02079dae041344777"
+    },
+    {
+      "id": 1096,
+      "name": "Iron Star",
+      "info": "Iron Star fires stars lined with a metallic coating to deal extra damage!\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>80×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Breaks Type 2 armor instantly (before damage reduction). You can use metal objects on it to heal it by 500.</color>",
+      "introduce": "<align=left><color=black>People often use the headshots of Iron Star and Starmorph to hype up their relationship, which greatly troubles both of them. In fact, Iron Star just wants to be himself - a star with a heart of stone that is hard to rust.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Starmorph</color>\n",
+      "sourceFieldsSha256": "8c3fce238fdfdd695a70d824a72e6b0d7a58054c1ed61fd331a3645193710836"
+    },
+    {
       "id": 1106,
       "name": "Gatling Snow",
       "info": "Gatling Snow shoots four snow peas at a time.\n\n<color=black>Damage: </color><color=#8B0000>20×4/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each attack adds 10 Cryo points.</color>",
@@ -427,6 +731,14 @@
       "introduce": "<align=left><color=black>Cherryshooter crawled out of the trench, bewildered. \"Who threw that bomb?\" he demanded. \"Sorry, brother,\" Split Cherry replied sheepishly, \"I saw you pointing your gun at us and thought you were a zombie.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Split Pea + Cherry Bomb</color>\n",
       "sourceFieldsSha256": "e59af156d593c593e518aedafe15db6d96049dbb797cdf85ff3be579f8f862e0"
+    },
+    {
+      "id": 1109,
+      "name": "Snipea",
+      "info": "Snipea Snipes zombies all over the map to deal massive damage.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>500/3s</color>\n<color=black>Special: </color><color=#8B0000>Headshot once every 6 attacks, insta-killing zombies. You can glove a Gatling Pea onto a Snipea to create another Snipea seed packet.</color>",
+      "introduce": "<align=left><color=black>Admired for her sharp vision and robust strength, Snipea is cherished by her Pea comrades. However, during their formation marches, her gun barrel often finds its way into the backs of their heads, making for some tense moments along the way.</color>",
+      "cost": "Cost: <color=#8B0000>600</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "188361438875eda1f789cc76071654003bbab928f240fe1d5220305d017fb0ed"
     },
     {
       "id": 1111,
@@ -451,6 +763,14 @@
       "introduce": "<align=left><color=black>Butter Pot believes he's more than just delicious. In his view, buttered corn provides more nutrients than soil, especially for fungi. Butter Pot's favorite plant is the Kernel-pult, his favorite food is butter, his favorite container is a cup, and his favorite song is \"Buttercup.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult > Flower Pot</color>\n",
       "sourceFieldsSha256": "9ff328f44041461dc87095a7a3d9c025cdcdfbf0fe4930c89848d53699f2cb9e"
+    },
+    {
+      "id": 1115,
+      "name": "Umbrella Husk",
+      "info": "Umbrella Husk knocks back zombies that try to approach and immobilizes them with butter.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>Knocks back nearby zombies, dealing 40 damage and immobilizes them with Butter for 2s at the cost of its Toughness. \n<color=black>•</color> 1 Zombie: -100 Toughness\n<color=black>•</color> 2~4 Zombies: -150 Toughness\n<color=black>•</color> 5 or more Zombies: -250 Toughness</color>",
+      "introduce": "<align=left><color=black>\"Protecting the plants around me is my duty.\" As a professional cosplayer, \"Umbrella Husk\" is so skilled that no one realizes he's actually a corn cob with a butter wig, who loves to stand on his head.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "c2851b1ab892b8063db6313714ef5ddf639a78105854f20d6252f91484ffdea1"
     },
     {
       "id": 1116,
@@ -501,12 +821,36 @@
       "sourceFieldsSha256": "0e8b34410b4acb84f42eb0346381b5cf300659f6b7d6a6ec4ec65c967b13748f"
     },
     {
+      "id": 1127,
+      "name": "Umbrella Clove",
+      "info": "Umbrella Clove knocks back zombies and forces them to switch lanes.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>Knocks back nearby zombies, dealing 40 damage, at the cost of Toughness, forcing them to change lanes. For specific self damage amounts, see Umbrella Husk.</color>",
+      "introduce": "<align=left><color=black>\"Come, give Umbrella Clove a hug. You focus on opening the door; let Umbrella Clove handle the rest! The RV doesn't matter; it's the brains inside that count!\" Umbrella Clove says. \"And one more thing—fight zombies with zombies! And pour some tea for Umbrella Clove while you're at it! Zombies, zombies, go away!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Garlic + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "d20c598502c7c052c075d8b500d57e4722d135d4359d31c9d2daee80d3d47521"
+    },
+    {
+      "id": 1128,
+      "name": "Umbrella Kale",
+      "info": "Umbrella Kale can bounce catapult-type projectiles to increase their damage. \n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Prioritized by catapults for targeting. Increases projectile damage by 75%.\n<color=black>•</color> If there are no zombies, it can store projectiles for a while.\n<color=black>•</color> Knocks back zombies at the cost of Toughness. For specific self damage amounts, see Umbrella Husk.</color>",
+      "introduce": "<align=left><color=black>When asked about her secret to success, Umbrella Kale replied, \"Actually, I just really enjoy letting balls rest on my head.\" She paused, \"But the other plants all praise me as a top-notch protector.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cabbage-pult + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "8cb71954a3de9298f605689abee85a6decf90a923a78523d155f8a17100cadbc"
+    },
+    {
       "id": 1130,
       "name": "Garlic Pot",
       "info": "Garlic Pot reduces the biting damage taken by garlic-type plants on top, and has a garlic effect itself.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Forces zombies to move towards the middle row.\n<color=black>•</color> Reduces the biting damage taken by garlic-type plants on top to 10.</color>",
       "introduce": "<align=left><color=black>Garlic Pot has long wanted to help the plants in its pot get a thorough sterilization, especially those on the front lines in direct contact with zombies. However, it seems only garlic-type plants are willing to grow in its pot. \"Some plants would rather face zombies than catch my garlic smell,\" Garlic Pot sighed. \"Now I can only use garlic to disinfect garlic, and they just say it's a perfect match.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Garlic > Flower Pot</color>\n",
       "sourceFieldsSha256": "fc88fee04105dc4eebcb6d97e7f5d9b9a1ff6634f5440e76e3ccff96f9201f0d"
+    },
+    {
+      "id": 1131,
+      "name": "Umbrella Rind",
+      "info": "Umbrella Rind can deflect most projectiles back at the zombies!\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can reflect zombie projectiles except tridents (return as melons if they are lobbed projectiles); loses 200/200/50 HP when reflecting zombie explosive cherries/irritated doom shells/snow balls respectively.\n<color=black>•</color> Each reflection of projectiles stores energy equal to the projectile's damage, releasing it all on zombies for extra damage when the next knockback occurs.\n<color=black>•</color> Knocks back and deals 80 damage to zombies at the cost of Toughness. For specific self damage amounts, see Umbrella Husk. </color>",
+      "introduce": "<align=left><color=black>\"Give me a melon; I'll repay you with kindness.\" Umbrella Rind has always admired this saying from ancient poetry. Plants don't need to bribe him for help—whatever they give, he returns. Well, except basketballs. He's a total basketball fan.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Umbrella Leaf + Melon-pult</color>\n",
+      "sourceFieldsSha256": "11f81b9037e9e29ed07d3a78da3b6aca251f81680c39d6f8d9139b96efbb9ced"
     },
     {
       "id": 1133,
@@ -517,12 +861,68 @@
       "sourceFieldsSha256": "2137e5faa26b499bfa1088fe2d58273c12b92839f8688026d9fc3e8f937f443c"
     },
     {
+      "id": 1136,
+      "name": "Silver Pot",
+      "info": "Silver Pot generates extra silver for you while barely taking up any space!\n\n<color=black>Coin Output: </color><color=#8B0000>25/25s</color>",
+      "introduce": "<align=left><color=black>\"People are always saying 'gold this, silver that,' as if we have a hierarchy,\" Silver Pot said. \"Marigold is silver, yet it's still called a Mari<i>gold</i>.\" His words might have been more convincing if his gaze weren't fixed on the coffee bean by the roof's edge.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Marigold > Flower Pot</color>\n",
+      "sourceFieldsSha256": "87d3487b5eaf9d8baaf7a3d7321f0bcc7ecab0f5bf9bd9e74cd6f0bc874751e1"
+    },
+    {
+      "id": 1137,
+      "name": "Golden Pot",
+      "info": "Golden Pot can activate the ultimate abilities of any golden plants on any Golden Pots, all at once!\n\n<color=black>Coin Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>When you trigger an ultimate of a Golden Plant above it, all Golden Plants on other Golden Pots with an equal or less ultimate cost trigger their ultimates too. </color>",
+      "introduce": "<align=left><color=black>\"Many wealthy folks treat money like dirt, but I'm different,\" Golden Pot explains. \"That's how I became rich in the first place.\"</color>",
+      "cost": "Upgrade Cost: <color=#8B0000>2000 Coins; each existing Golden Pot will double the cost</color>\n",
+      "sourceFieldsSha256": "2d353d4868655ab4ecaf58a95a3f480ce404980bacbc56625b47ae0c1b05a21a"
+    },
+    {
+      "id": 1140,
+      "name": "Twin Marigold",
+      "info": "Twin Marigold produces double the amount of money!\n\n<color=black>Coin Output: </color><color=#8B0000>Generates Coins twice every 20 seconds, otherwise identical to Marigold.</color>",
+      "introduce": "<align=left><color=black>\"It's time to make gold coins!\" one of the Twin Marigold sister declares. But the other sister insists, \"Now's the perfect time for a silver coin!\" Since they can never agree, they each produce their own share independently, which might actually be for the best. \"Double opinions, double efficiency—isn't that right?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Marigold + Marigold</color>\n",
+      "sourceFieldsSha256": "e6a06f025d30886bc22390d48c20b5f265522ea07f82a1c3bfdcf1d094c4bd05"
+    },
+    {
+      "id": 1143,
+      "name": "Silver Umbrella",
+      "info": "Silver Umbrella generates extra money for you when it deflects basketballs.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>Drops 25 Coins each time it activates and knocks back approaching zombies, dealing 40 damage, at the cost of Toughness. For specific self damage amounts, see Umbrella Husk.</color>",
+      "introduce": "<align=left><color=black>Silver Umbrella is always anxious about someone stealing his money when he's away, so he carries his fortune with him everywhere—even into battle against zombies. He thinks this keeps his wealth safe, but it only adds new risks. \"That's my money; you can't take it!\" he complains, though no one ever listens.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Umbrella Leaf + Marigold</color>\n",
+      "sourceFieldsSha256": "3c2232da1c6c43b6db7d91be17249d2d3f0b1effefcceba2f0d7d46f7508da74"
+    },
+    {
+      "id": 1144,
+      "name": "Golden Umbrella",
+      "info": "Golden Umbrella deflects basketballs, generating extra Coins, and its ultimate move can knock airborne imps and repel all nearby zombies.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>Drops 50 Coins every time it deflects a basketball; knocks back approaching zombies, dealing 40 damage, at the cost of Toughness. For specific self damage amounts, see Umbrella Husk.</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 2000 Coins, Cooldown: 7.5s; knocks back all nearby zombies, drops 25 Coins/zombie, restores 1000 Toughness, yeets airborne imps, and drops 3 diamonds.</color>",
+      "introduce": "<align=left><color=black>Golden Umbrella doesn't like this place—after a mishap in the water, it was shipped here alongside Silver Umbrella. The memory still frustrates him. \"It's unfair! Why am I the freebie here?\"</color>",
+      "cost": "Upgrade Cost: <color=#8B0000>1000 Coins</color>\n",
+      "sourceFieldsSha256": "9ca5e3b9a0c0e15cce3c607e6c7b6313577dde9ea5248526efe154e552cfee8a"
+    },
+    {
+      "id": 1148,
+      "name": "Alchemist Umbrella",
+      "info": "High-risk, high-reward!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has the traits of both Umbrella Clove and Golden Umbrella.\n<color=black>•</color> Prioritized by Trident Zombies.</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 3000 Coins, Cooldown: 7.5s; inherits traits from Golden Umbrella; knocks back all nearby zombies, turning those with less than 25% Toughness into silver statues worth 1000 Coins, or gold statues worth 3000 Coins if below 10% Toughness. Zombies without statues drop Coins directly.</color>",
+      "introduce": "<align=left><color=black>Alchemist Umbrella is a tycoon among plants, providing jobs for zombies and plants alike. \"I maximize their value,\" it declares with a gilded flourish to its spectacles.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Golden Garlic + Umbrella Leaf / Golden Umbrella + Garlic</color>\n",
+      "sourceFieldsSha256": "ea40a7f8a2d859ffd9395cc95a63a14f62302fb4731b8afd9a206b6085582559"
+    },
+    {
       "id": 1149,
       "name": "Summer Melon",
       "info": "Summer Melon lobs blazingly hot melons!\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000>Inflicts the Enflamed debuff.</color>",
       "introduce": "<align=left><color=black>The plants always feel that red-rinded watermelons carry the festive vibe of New Year, crackling and popping with excitement. But Summer Melon explains, 'I didn't put firecrackers in the melon! It's just that sealed food explodes when heated—and you can't rush eating a hot watermelon!'</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Jalapeno</color>\n",
       "sourceFieldsSha256": "123cb784d3ca97f916252bbcca2db12bcbd1967a3e573a8b3fa48fd45ffde6e3"
+    },
+    {
+      "id": 1155,
+      "name": "Roasted Spikeweed",
+      "info": "A hot Spikeweed? What's the difference between him and the cooler Spikeweed?\n\n<color=black>Toughness: </color><color=#8B0000>300</color>\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>Cannot be used in fusions.</color>",
+      "introduce": "<align=left><color=black>After the test of fire, he's still the same old Spikeweed, just wiser, shinier, and ready to give the zombies a warmer welcome!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "667fab6fa805a885147bf3fdb5e154c8fd3b885c0315b7cba70c363b26203799"
     },
     {
       "id": 1158,
@@ -557,12 +957,60 @@
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Garlic</color>\n"
     },
     {
+      "id": 1177,
+      "name": "Twin Saw-me-not",
+      "info": "Twin Saw-me-not attacks nearby zombies with one of its heads and uses the other to shoot homing projectiles!\n\n<color=black>Damage: </color><color=#8B0000>8/0.02 Seconds (Melee); 16/1.5 Seconds (Ranged)</color>\n<color=black>Special:</color><color=#8B0000>\n<color=black>•</color> The front head attacks like a regular Saw-me-not, while the back head targets all zombies on the screen (prioritizing flying zombies).\n<color=black>•</color> Gains 5 points of Shield every 0.5s, up to 300 max.</color>",
+      "introduce": "<align=left><color=black>Twin Saw-me-not's two heads are constantly arguing — one swears spinning is the best approach, while the other insists launching saw blades is superior. Somehow, their teamwork still cuts through the competition.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Saw-me-not + Saw-me-not</color>\n",
+      "sourceFieldsSha256": "06836f85f3f63ec90b6bfe9b9397609e915f59ccdd261e9253be9348106c1c43"
+    },
+    {
+      "id": 1180,
+      "name": "Iceweed",
+      "info": "Iceweed can slow down zombies that walk on it.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Iceweeds can be upgraded to Icerocks using a Fertilizer.</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each hit inflicts Chill and adds 10 Cryo points.</color>",
+      "introduce": "<align=left><color=black>Breaking news from the first Plants vs. Zombies Hockey Tournament! Iceweed skated to victory, leaving the Bobsled Zombies scrambling. But now, they're calling foul! \"I did nothing wrong,\" Iceweed insists, adjusting their icy spikes. \"And these springs? Just a little pre-game safety gear.\"",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "3c84f312e74be6051acdc4963ea5f9180206bef26ac8ef74cb061b0ec107e982"
+    },
+    {
       "id": 1182,
       "name": "Frostburn-wood",
       "info": "Frostburn-wood can turn normal peas into snow peas or polar ice peas, and water orbs into ice blocks.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Turns the normal peas that pass through into snow peas, and the snow peas that pass through into polar ice peas for ×2 damage and ×2 Cryo points.\n<color=black>•</color> Turns the water orbs from Spruce Sprayshooters into ice blocks.\n<color=black>•</color> Turns ignited peas into regular peas with 20 damage.</color>",
       "introduce": "<align=left><color=black>\"One input, one output. That's the rule.\" Frostburn-wood prided himself on his structured logic. \"That's why I counteract Torchwood's flames with pure, unyielding frost.\" But put them together? Things got... messy. Fire and ice, heat and cold—sometimes they balanced, sometimes they clashed, and sometimes, well... physics just gave up.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchwood + Ice-shroom</color>\n",
       "sourceFieldsSha256": "458d047c6f78a675edee8f292e515b2ab40a0504f5cb3e7dd2a1d87ed322a4ac"
+    },
+    {
+      "id": 1183,
+      "name": "Twinkle-shroom",
+      "info": "Twinkle-shroom is a small mushroom that shoots mini-stars.\n\n<color=black>Damage: </color><color=#8B0000>20×5/2.25 Seconds (Equivalent to the DPS of 10 Peashooters) </color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>Twinkle-shroom would be all over Dave's house, on the floor, on the table, on the dinner plate - Dave always forgot about the Doc's reminder - who cares, Daisy loved the gummy vitamins anyway!</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Starfruit > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "a7dfbc4bf63aca852d67e7d931d879d8add41a81cdb92088acd0ab9327452443"
+    },
+    {
+      "id": 1184,
+      "name": "Solar Pot",
+      "info": "Solar Pot generates a little extra Sun for you while taking up barely any space!\n\n<color=black>Sun Output: </color><color=#8B0000>15/25s</color>",
+      "introduce": "<align=left><color=black>\"What do you guys think 'flower pot' means, huh?\" Solar Pot snapped. \"Is it a pot for growing flowers? Or is it a pot that is a flower? Either way, let's get one thing straight—I am a flowerpot. End of discussion.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower > Flower Pot</color>\n",
+      "sourceFieldsSha256": "09b348424ff4e411faf11f9bd70c7c7eca55c76a65f2c1b587dfb1d614dc5e42"
+    },
+    {
+      "id": 1185,
+      "name": "Lumos Umbrella",
+      "info": "Lumos Umbrella can dispel fog and block bullets.\n\n<color=black>Energy Limit: </color><color=#8B0000>2000</color>\n<color=black>Shield & Light Range: </color><color=#8B0000>3×3</color>\n<color=black>Special: <color=#99582a>Lumos System</color></color><color=#8B0000>\n<color=black>•</color> Provides 1 Lumos Level and dispels fog like a Plantern.\n<color=black>•</color> Consumes Energy to block projectiles. Each block consumes Energy based on the damage of the projectile (excluding basketballs). Tridents cannot be blocked.\n<color=black>•</color> Restores (25 x Lumos Level) Energy every second, pausing to rest for 5 seconds when it is completely exhausted.\n<color=black>•</color> Reduces Energy first to absorb damage, where 5 Energy = 1 Toughness.</color>",
+      "introduce": "<align=left><color=black>Beyond the fog, she watches, a prophet untouched by mortal blindness. When God willed light into existence, she stepped forth. \"By decree of the Almighty, I have come to the land of Seth. The fire looms, but with this sacred light, I shall protect the lost from its grasp.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Plantern + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "441c9c0ee95a57c20806a88e8d2ff32debde2bdd21f318523a04bd9091da3860"
+    },
+    {
+      "id": 1186,
+      "name": "Umbrella Thorn",
+      "info": "Umbrella Thorn can knock down flying zombies and repel airships. \n\n<color=black>Special: </color><color=#8B0000>Can only knock back flying zombies. Pops balloons. When repelling airships, the knockback strength is reduced by 75%. See Umbrella Husk for knockback mechanic details.</color>",
+      "introduce": "<align=left><color=black>Umbrella Thorn just dropped his latest song, \"Prickly Cactus.\" With a hopeful glint in his eyes, he mused, \"Maybe one day, people will like me as much as they love roses. I know it won't happen overnight, but I'll keep trying my best.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cactus + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "19a84d4a647fbdec3bd892b8dd525deb43e759ced794b9b5dc66ecc36731f0a7"
     },
     {
       "id": 1187,
@@ -587,6 +1035,14 @@
       "introduce": "<align=left><color=black>\"Trust me, it's very safe inside.\" Scareless Pumpkin gently reassures Scaredy-shroom, as the built-in phonograph and fairy tale books help them no longer worry about the zombie horde.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom > Pumpkin</color>\n",
       "sourceFieldsSha256": "ab3e05db12463dd5abfdfacf73f5f4186f07273b1991a0f1125eb9bdb689bf32"
+    },
+    {
+      "id": 1206,
+      "name": "Umbrella Shell",
+      "info": "Umbrella Shell can knock back zombies for a long time with its high endurance!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Has the characteristics of Umbrella Leaf and Wall-nut. Can repel approaching zombies, dealing 40 damage every time at the cost of its own health, for specific self damage amounts, see Umbrella Husk.</color>",
+      "introduce": "<align=left><color=black>Umbrella Shell is the trendiest hairstylist in the garden, known for its ability to create cool hairstyles on hard nut shells. Although the lifespan of this hairstyle is short, it doesn't stop people from loving it—and the opening of the sixth nut hair salon chain.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "f27b61cd372bd1fb9e7efad7437577a157bd6a59169afb58b6f427202399de30"
     },
     {
       "id": 1209,
@@ -637,12 +1093,44 @@
       "sourceFieldsSha256": "102933f75b83ee406f957b38b4550234cdfe0eb5b4d7677e2b5f7407da79dd25"
     },
     {
+      "id": 1228,
+      "name": "Icy Squash",
+      "info": "Icy Squash can freeze zombies near the crush site!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash) + 600 (3×3)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing deals additional 600 damage to zombies in a 3×3 area and freezes them for 4s.</color>",
+      "introduce": "<align=left><color=black>To tame its hot temper, Icy Squash locked itself in the freezer for three days and nights. Now it keeps the mood ice-cold — so cold that the other plants don't dare say a word to 'set it off.' As for zombies… let's just say, no one's allowed to 'break the ice' with it.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "fabba8d8c91bf7a1557cff7a3b5e558c078c7eda48fa254fb74fdbf6887133ab"
+    },
+    {
+      "id": 1229,
+      "name": "Hypno Squash",
+      "info": "Hypno Squash hypnotizes any zombies caught it its wake.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Hypnotizes the zombies he crushes, deals 1800 damage instead if the zombie cannot be hypnotized.</color>",
+      "introduce": "<align=left><color=black>\"I've finally realized zombies really are our friends,\"said Hypno Squash, who quickly joined the Zombuddies Club. The only problem: his extremely radical way of showing friendship turned all the other members into conservative ones.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "153da17806c134ac489011766b0b586269576ab90ce5d43992c37a69203bd7e9"
+    },
+    {
+      "id": 1231,
+      "name": "Hypno Mine",
+      "info": "Hypno Mine hypnotizes all zombies caught in the explosion radius.\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Hypnotizes the zombies exploded, deals 1800 damage instead if the zombie cannot be hypnotized.</color>",
+      "introduce": "<align=left><color=black>Hypno Mine isn't one for rushing. It believes every zombie deserves a second chance — preferably before it explodes. Contradictory? Maybe. But it's perfectly in line with its five personal principles, which it refuses to share.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "e5dced219b53ef14f3f4bee0901394f6c489c7cb5399960d3cb488c81ddead31"
+    },
+    {
       "id": 1235,
       "name": "Flame Wall-nut",
       "info": "Flame Wall-nut scorches zombies that try taking a bite.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Deals 20 damage to biters and inflicts Enflamed debuff. Flame Wall-nuts can be upgraded to Flame Tall-nuts using a Fertilizer.</color>",
       "introduce": "<align=left><color=black>\"Always wear a smile\"—that’s rule number one for Flame Wall-nut, the ever-patient restaurant server. Even when half-melted Frost Wall-nut is slipping all over the floor yelling about the lack of a 'Wet Floor' sign, he just keeps smiling. And sizzling.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Jalapeno</color>\n",
       "sourceFieldsSha256": "2f306fa94e13a6fece925fd7608fe94e1056f6c774128368960e2ec39a3a538f"
+    },
+    {
+      "id": 1253,
+      "name": "Iron Squash",
+      "info": "Iron Squash deals extra crushing damage!\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>3240 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Can be fed corresponding metal objects to restore 500 Toughness. Receives half the damage from explosive cherries.</color>",
+      "introduce": "<align=left><color=black>Iron Squash armored up in cold steel, harder, heavier and packs more harm. Just don't mention the \"rivets\" on his face. He insists they're structural... not acne.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Squash</color>\n",
+      "sourceFieldsSha256": "ec9673736075dd6dace0079edd632a1cac7a5754e020062e22479de85f96b9ae"
     },
     {
       "id": 1263,
@@ -781,6 +1269,30 @@
       "sourceFieldsSha256": "5f0b2f2e89fdb065d62cb4364fe51a89de7ead76a7c844e6156a5c19fb71fff3"
     },
     {
+      "id": 1344,
+      "name": "Cherry Squash",
+      "info": "Cherry Squash unleashes a Cherry Bomb explosion upon squashing a zombie.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash) + 1800 (3×3, Cremator)</color>\n<color=black>Detection Range: </color><color=#8B0000>2 tiles to the left; 3 tiles to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing, triggers a Cherry Bomb explosion.</color>",
+      "introduce": "<align=left><color=black>Even among Squashes, Cherry Squash is famously short-tempered and quick to explode. \"Try carrying something that heavy on your back,\" he grumbles. Other Squashes are less concerned about the temper, and more curious how he could jump so high and so far with the thing on his back.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "af7b77b9c32507843b2f0437912b7491d6b9ef67b6dc2cf728595eb38f54c77a"
+    },
+    {
+      "id": 1354,
+      "name": "Potato Mash",
+      "info": "Potato Mash is similar to Squash, but much easier to trigger.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>1.5 tiles to the left; 2.5 tiles to the right</color>",
+      "introduce": "<align=left><color=black>Don't let his small size fool you - his ambitions are anything but small. \"I won't live under the Masher's protection forever. I'm jumping out to find my own life.\" With that, he leaps forward and crushes the zombie in his way. Maybe one day, he too will find a pit of his own, just like the Masher did.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "cd60df4436931d2b9dd4c974d1d65ee0b3c87cb285e4c1b3b5a22ec853077d05"
+    },
+    {
+      "id": 1367,
+      "name": "Silver Ice-shroom",
+      "info": "Silver Ice-shroom freezes for a little longer.\n\n<color=black>Special: </color><color=#8B0000>Freezes for 1 second longer than a normal Ice-shroom.</color>",
+      "introduce": "<align=left><color=black>Ruthless. Cold-blooded. Those are the labels people stick on Silver Ice-shroom, even other Ice-shrooms think he's too icy. Silver Ice-shroom doesn't care. His success comes from being cold-hearted; anyone who isn't ruthless enough simply can't survive in the cold-chain logistics business.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Marigold</color>\n",
+      "sourceFieldsSha256": "7e81551ea05943fd4391ff658a96a0a7704a90e181a35af6498715949946365e"
+    },
+    {
       "id": 1376,
       "name": "Cobsicle",
       "info": "Cobsicle lobs frozen kernels which chill zombies, it also has a chance to throw a frozen butter instead, freezing the zombie.\n\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Has a 25% chance to throw a frozen butter stick that freezes zombies for 4 seconds.</color>",
@@ -821,6 +1333,14 @@
       "sourceFieldsSha256": "61c628dc48162787ba9e2c9c539211a0647ec7594278368c924f74dca478a938"
     },
     {
+      "id": 1392,
+      "name": "Splash",
+      "info": "Splash crushes zombies in the water.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>",
+      "introduce": "<align=left><color=black>Splash works as a lifeguard at a seaside resort. Everyone is amazed that such a heavy body can still glide effortlessly across the water. When asked about it, he always replies, \"That's not something easy to do.\" In truth, he floats thanks to a buoyant balloon hat, whose manufacturer Hopcap went bankrupt ten years ago.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "b137a14b9d27dfdaa23df0cc386382b33d738fac0a0ba6e8e101f2fefee49445"
+    },
+    {
       "id": 1412,
       "name": "Starshooter",
       "info": "Starshooter fires star peas that split into multiple stars before impact.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles split into 5 star projectiles in all directions every 0.5s (first at 0.2s), up to 5 times.</color>",
@@ -829,12 +1349,36 @@
       "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
     },
     {
+      "id": 1419,
+      "name": "Solarweed",
+      "info": "Solarweed generates sun when it pokes a zombie.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>Drops 5 sun on each attack.</color>",
+      "introduce": "<align=left><color=black>Solarweed clings tightly to the ground, a reflection of her love for Mother Earth. The buzzing vibrations underground are the finest rhythm of Earth's jazz, though the stomping of zombies passing over is her most hated noise.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Spikeweed</color>\n",
+      "sourceFieldsSha256": "bada9774104f2413340c7c408a287d9c4384ef572cf5242b5d1274b859497c23"
+    },
+    {
+      "id": 1424,
+      "name": "Snapper Snipea",
+      "info": "Snapper Snipea devours any zombie it 'snipes'.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>500/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Targets anywhere ahead across lanes, including airborne zombies.\n<color=black>•</color> Performs a Chomper devour effect before damage calculation. Every 6th attack is a headshot, allowing the devour effect to affect any non-mini-boss zombie and deal 1M damage.",
+      "introduce": "<align=left><color=black>A good scope helps a sniper shoot more accurately. By the same logic, it can help a Chomper bite farther away. If your neighboring Chomper chews too loudly, perhaps try fitting him with a silencer.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snipea + Chomper</color>\n",
+      "sourceFieldsSha256": "74731ff2dde32937797331325eea19131e185393c8874ff17d47b93f0a36d66c"
+    },
+    {
       "id": 1425,
       "name": "Speedy-shroom",
       "info": "Speedy-shroom rapidly increases its attack speed and damage while firing, but loses everything when frightened.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Gains 5% attack speed and +1 damage after every attack, up to +150% attack speed and +30 damage. This bonus is reset when frightened.</color>",
       "introduce": "<align=left><color=black>Speedy-shroom learned a remarkable rapid-fire pea tossing trick from the circus. No one knows just how many peas he can throw at that speed. He'd love to show it off to the zombies, but not when they get too close — that would reveal how the trick works.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Scaredy-shroom</color>\n",
       "sourceFieldsSha256": "5f78d0708b2b0f49aeaee107243a9bce33f2f89219607d583103a2b7a3b2bd4e"
+    },
+    {
+      "id": 1438,
+      "name": "Caltrop-shroom",
+      "info": "Caltrop-shroom sprays spiky fumes that pop tires.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Cannot block zombies. Can pop vehicle tires on contact then disappears.\n<color=black>•</color> Attacks deal 30% max HP damage to vehicles (excluding mini-boss vehicles).</color>",
+      "introduce": "<align=left><color=black>What we know about Caltrop-shroom is that he was once a police officer who resigned due to injury. Beyond that, we know nothing about his previous work. A recent discovery may help uncover his past: a plant spotted him frantically searching for a race game where players control Spikeweed.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Spikeweed</color>\n",
+      "sourceFieldsSha256": "846e3e31e6fed53c4e0247a386ce285d6993cdc51f9305530bb878e668875f5c"
     },
     {
       "id": 1480,

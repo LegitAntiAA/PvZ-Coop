@@ -1,6 +1,12 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeUmbrellaBatch.h"
+#include "FusionSourceUmbrella41.generated.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionMiasmaCollision41.h"
 #include "FusionNativeUmbrella.h"
 #include "FusionNative.h"
 #include "FusionNativeZombie313Dispatch.h"
@@ -49,6 +55,10 @@ uint32_t Generation(Projectile* p){return p->mBoard->mProjectiles.DataArrayGetID
 bool Pot(Plant* p){return GetNativeDefenderPotKind(p)==1133;}
 bool Target(Zombie* z)
 {return z&&!z->mDead&&!z->IsDeadOrDying()&&!z->mMindControlled&&z->mBodyHealth>0&&!NativeWater268ZombieCaptured(z);}
+bool SourceUmbrella41(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceUmbrella41MainKind(d->kind);}
+bool SourceUmbrellaTarget41(Plant* p,Zombie* z,bool sameRow=true)
+{const auto* d=GetNativeSourceZombieData(z);return z&&!z->mDead&&d&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&
+ (!sameRow||z->mRow==p->mRow)&&FusionFumeOrdinaryTarget41(GetNativeFusionZombieStatus(z),true,z->mMindControlled,0,1)&&!FusionSourceZombieIsDriver313(d->kind);}
 bool Converting(uint16_t kind){return kind==916||kind==923||kind==1148;}
 void Knock(Zombie* z,double distance)
 {
@@ -60,6 +70,13 @@ void Knock(Zombie* z,double distance)
 }
 bool Circle(Plant* p,Zombie* z,double radius)
 {
+    if(SourceUmbrella41(p)) {
+        float x=0,y=0;std::array<MiasmaPoint41,8> polygon{};uint8_t count=0;bool active=false;
+        if(!GetNativeSourcePlantNodePoint(p,"",x,y)||!QueryNativeMiasmaRootCollider41(z,polygon,count,active)||!active)return false;
+        const double py=GetNativeFusionPixelsY(p->mBoard);
+        for(unsigned i=0;i<count;++i){polygon[i].x=float((polygon[i].x-x)/kFusionBasePixelsX);polygon[i].y=float((polygon[i].y-(y-.5*py))/py);}
+        bool hit=false;return TryMiasmaCirclePolygon41(0,0,radius,{polygon.data(),count},hit)&&hit;
+    }
     float x=0,y=0;if(!p->GetShadowCenter(x,y))return false;const auto r=z->GetZombieRect();
     const double py=GetNativeFusionPixelsY(p->mBoard),cx=x,cy=y-.5*py;
     const double dx=((std::max)(double(r.mX),(std::min)(cx,double(r.mX+r.mWidth)))-cx)/kFusionBasePixelsX;
@@ -68,8 +85,43 @@ bool Circle(Plant* p,Zombie* z,double radius)
 }
 void Pose(Plant* p,uint8_t mode)
 {auto* d=GetNativePlantData(p);d->batchMode=mode;d->shootSeconds=0;}
+bool EmptySourceUmbrellaAttribute41(const NativePlant41Key& key) {return ResolveNativeAttributePlant41(key)!=nullptr;}
+bool SourceUmbrellaReady41(Plant* p) {const auto* c=EditNativeAttributeClock41(p);return c&&c->ready&&c->remaining<=0.f;}
+void ResetSourceUmbrellaClock41(Plant* p) {auto* c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;if(c&&TryAssignSourceAttributeCountdown41(*c,1.f,next))*c=next;}
+// Callback-safe shared4.1 BlockEffect. Every operation reacquires both actors.
+bool BlockSourceUmbrella41(Plant* plant,bool skill) {
+    NativePlant41Key key;if(!TryBindNativePlant41(plant,key)||!NativeSourceDamage41WorldSupported(plant->mBoard))return true;
+    const auto kind=key.kind;const bool pot=Pot(plant);auto* data=GetNativePlantData(plant);
+    const int stored=kind==1131?int(data->batchShotCount):0;int damage=40;
+    if(!skill&&!SourceUmbrella41Damage(kind,stored,damage))return true;
+    struct TargetRef {uint32_t uid;uint16_t id;};std::vector<TargetRef> targets;Zombie* z=nullptr;
+    while(key.board->IterateZombies(z)) {
+        if(!SourceUmbrellaTarget41(plant,z,!skill)||!Circle(plant,z,skill?3:2))continue;
+        if(damage&&!CanApplyNativeSourceTypedDamage41(z,4,damage,kind,false))return true;
+        targets.push_back({key.board->mZombies.DataArrayGetID(z),z->mNetId});
+    }
+    // Source Melon clears its stored sum after all callbacks, not before them.
+    for(auto target:targets) {
+        plant=ResolveNativeAttributePlant41(key);if(!plant)return true;
+        auto get=[&](){auto* v=key.board->mZombies.DataArrayTryToGet(target.uid);return v&&v->mNetId==target.id&&!v->mDead?v:nullptr;};
+        z=get();if(!z)continue;
+        if(damage)ApplyNativeSourceTypedDamage41(z,4,damage,kind,false);
+        plant=ResolveNativeAttributePlant41(key);if(!plant)return true;z=get();if(!z)continue;
+        if(!skill&&kind==1115)ApplyNativeFusionButter(z,SourceUmbrella41ButterTicks(pot));
+        else if(!skill&&(kind==1127||Converting(kind)))BeginNativeGarliced(z,false);
+        plant=ResolveNativeAttributePlant41(key);if(!plant)return true;z=get();if(!z)continue;
+        Knock(z,skill||kind==1127||Converting(kind)?(pot?4:2):(pot?3:2));
+        plant=ResolveNativeAttributePlant41(key);if(!plant)return true;
+        if(skill){z=get();if(z)EmitNativeMoneyItem(key.board,z->mPosX+20,z->mPosY+20,38);}
+    }
+    plant=ResolveNativeAttributePlant41(key);if(!plant)return true;
+    if(kind==1131)GetNativePlantData(plant)->batchShotCount=0;
+    if(!skill&&!targets.empty())ApplyNativeSourcePlantDamage(plant,SourceUmbrella41SelfDamage(kind,int(targets.size())),0);
+    return true;
+}
 void BlockZombies(Plant* p,bool skill)
 {
+    if(SourceUmbrella41(p)){BlockSourceUmbrella41(p,skill);return;}
     auto* d=GetNativePlantData(p);const bool pot=Pot(p);int count=0;Zombie* z=nullptr;
     const int stored=d->kind==1131?int(d->batchShotCount):0;
     // Consume before synchronous damage; captured source damage is identical for every recipient.
@@ -98,12 +150,23 @@ void BlockZombies(Plant* p,bool skill)
 }
 bool Touching(Plant* p,Zombie* z)
 {
+    if(SourceUmbrella41(p)) {
+        if(!SourceUmbrellaTarget41(p,z))return false;const auto* source=GetNativeSourceZombieData(z);if(source->beforeDying)return false;
+        std::array<MiasmaPoint41,8> polygon{};uint8_t count=0;bool active=false;std::array<float,6> matrix{};
+        if(!QueryNativeMiasmaRootCollider41(z,polygon,count,active)||!active||!GetNativeSourcePlantNodeTransform(p,"",matrix))return false;
+        for(auto box:kSourceUmbrella41RootBoxes)if(box.kind==GetNativePlantData(p)->kind) {
+            std::array<MiasmaPoint41,4> points{{{box.x-box.width*.5f,box.y-box.height*.5f},{box.x+box.width*.5f,box.y-box.height*.5f},{box.x+box.width*.5f,box.y+box.height*.5f},{box.x-box.width*.5f,box.y+box.height*.5f}}};
+            for(auto& v:points){const auto x=v.x,y=v.y;v.x=matrix[0]*x+matrix[2]*y+matrix[4];v.y=matrix[1]*x+matrix[3]*y+matrix[5];}
+            if(SourceUmbrella41PolygonsTouch(points,{polygon.data(),count}))return true;
+        }return false;
+    }
     if(!Target(z)||z->mRow!=p->mRow||z->IsFlying()||!IsNativeFusionGroundZombie(z))return false;
     const auto a=p->GetPlantRect(),b=z->GetZombieRect();
     return a.mX<=b.mX+b.mWidth&&a.mX+a.mWidth>=b.mX&&a.mY<=b.mY+b.mHeight&&a.mY+a.mHeight>=b.mY;
 }
 void ConversionSkill(Plant* p)
 {
+    NativePlant41Key owner;const bool source41=SourceUmbrella41(p);if(source41&&!TryBindNativePlant41(p,owner))return;
     std::vector<ZombieID> targets;Zombie* z=nullptr;
     while(p->mBoard->IterateZombies(z))
     {
@@ -115,16 +178,22 @@ void ConversionSkill(Plant* p)
     int affected=0;
     for(auto id:targets)
     {
+        if(source41){p=ResolveNativeAttributePlant41(owner);if(!p)return;}
         z=p->mBoard->ZombieTryToGet(id);if(!Target(z))continue;
+        const auto token=z->mNetId;
+        if(source41&&!CanApplyNativeSourceTypedDamage41(z,4,40,owner.kind,false))continue;
         const int sourceKind=GetNativeFusionZombieKind(z);
         const bool big=sourceKind>=0?IsFusionSummon269BigKind(uint16_t(sourceKind)):
             z->mZombieType==ZOMBIE_GARGANTUAR||z->mZombieType==ZOMBIE_REDEYE_GARGANTUAR;
         // Source AnimSuperShoot: knock first, then40 Shieldless, then virtual
         // ConvertZombie(.1,.25). Conversion reads those post-hit HP channels.
-        Knock(z,Pot(p)?(big?2:4):(big?1:2));z->TakeDamage(40,1U);
+        Knock(z,Pot(p)?(big?2:4):(big?1:2));
+        if(source41)ApplyNativeSourceTypedDamage41(z,4,40,owner.kind,false);else z->TakeDamage(40,1U);
+        if(source41){p=ResolveNativeAttributePlant41(owner);if(!p)return;z=p->mBoard->ZombieTryToGet(id);if(!z||z->mNetId!=token){++affected;continue;}}
         if(!z->mDead&&!z->IsDeadOrDying())TryConvertNativeUmbrella269(p,z,.1f,.25f);
         ++affected;
     }
+    if(source41){p=ResolveNativeAttributePlant41(owner);if(!p)return;}
     float x=0,y=0;if(p->GetShadowCenter(x,y))for(int i=0;i<affected;++i)EmitNativeMoneyItem(p->mBoard,x,y,38);
     LawnNet::NetTrace("Fusion Umbrella269 skill plant=%u kind=%u targets=%d tick=%d",p->mNetId,GetNativePlantData(p)->kind,affected,p->mBoard->mMainCounter);
 }
@@ -134,14 +203,19 @@ bool IsNativeUmbrellaBatch(const Plant* p)
 bool InitializeNativeUmbrellaBatch(Plant* p)
 {
     if(!Host(p)||!IsNativeUmbrellaBatch(p))return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(d->kind);
-    if(!definition||!definition->hasStats)return false;p->mPlantHealth=p->mPlantMaxHealth=definition->maxHealth;
+    if(!definition||!definition->hasStats)return false;
+    if(SourceUmbrella41(p)&&!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
+    p->mPlantHealth=p->mPlantMaxHealth=definition->maxHealth;
     d->animationSpeed=RandRangeFloat(.9f,1.1f);d->shootSeconds=-1;d->batchMode=0;d->batchShotCount=0;d->batchRageTicks=0;d->batchBagCount=d->kind==1185?2000:0;
+    if(SourceUmbrella41(p)){d->sourceAttribute41={};d->sourceAttribute41.ready=true;}
     p->mTargetX=0;p->mTargetY=100;p->mLaunchCounter=0;p->mShootingCounter=0;p->mDoSpecialCountdown=0;
     return true;
 }
 bool UpdateNativeUmbrellaBatch(Plant* p)
 {
     if(!IsNativeUmbrellaBatch(p))return false;if(!Host(p)||!Live(p))return true;auto* d=GetNativePlantData(p);float speed=0;
+    if(SourceUmbrella41(p)&&d->kind==1206)d->damageStage=SourceUmbrella41NutStage(p->mPlantHealth,p->mPlantMaxHealth,d->damageStage);
+    if(SourceUmbrella41(p)){const auto result=AdvanceNativeAttributeClock41(p,.01f,EmptySourceUmbrellaAttribute41);if(result!=NativeAttributeStep41Result::Advanced)return true;}
     if(p->mTargetX>0)--p->mTargetX;d->batchRageTicks=FusionUmbrellaBatchMoneySkillFee(d->kind)>0?uint16_t(p->mTargetX):0;
     if(d->kind==1185&&p->mTargetY>0&&!--p->mTargetY)
     {p->mTargetY=100;const int level=GetNativeFireLightLevel(p);if(level>0)d->batchBagCount=uint16_t((std::min)(2000,int(d->batchBagCount)+level*25));}
@@ -160,19 +234,19 @@ bool UpdateNativeUmbrellaBatch(Plant* p)
             {TryActivateNativeUmbrellaBatchSkill(p);break;}
         }
     }
-    if(p->mLaunchCounter>0)--p->mLaunchCounter;
-    if(d->kind!=1186&&p->mLaunchCounter<=0)
+    if(!SourceUmbrella41(p)&&p->mLaunchCounter>0)--p->mLaunchCounter;
+    if(d->kind!=1186&&(SourceUmbrella41(p)?SourceUmbrellaReady41(p):p->mLaunchCounter<=0))
     {
         Zombie* z=nullptr;bool touched=false;
         while(p->mBoard->IterateZombies(z))if(Touching(p,z)){touched=true;break;}
-        if(touched){p->mLaunchCounter=100;if(!FusionUmbrellaBatchMoneySkillFee(d->kind)||(d->batchMode&4)==0)Pose(p,d->kind==1128||d->kind==1131?4:3);BlockZombies(p,false);}
+        if(touched){if(SourceUmbrella41(p))ResetSourceUmbrellaClock41(p);else p->mLaunchCounter=100;if(!FusionUmbrellaBatchMoneySkillFee(d->kind)||(d->batchMode&4)==0)Pose(p,d->kind==1128||d->kind==1131?4:3);BlockZombies(p,false);}
     }
-    if(d->kind==1186&&!p->mTargetX)
+    if(d->kind==1186&&(SourceUmbrella41(p)?SourceUmbrellaReady41(p):!p->mTargetX))
     {
         Zombie* z=nullptr;int count=0;
         while(p->mBoard->IterateZombies(z))if(Target(z)&&z->mRow==p->mRow&&z->IsFlying()&&Circle(p,z,1))
         {++count;if(z->mZombieType==ZOMBIE_BALLOON)z->LandFlyer(0U);else Knock(z,Pot(p)?3:2);}
-        if(count){p->mTargetX=100;Pose(p,3);ApplyNativeSourcePlantDamage(p,FusionUmbrellaSelfDamage267(count),0);}
+        if(count){if(SourceUmbrella41(p))ResetSourceUmbrellaClock41(p);else p->mTargetX=100;Pose(p,3);ApplyNativeSourcePlantDamage(p,SourceUmbrella41(p)?SourceUmbrella41SelfDamage(d->kind,count):FusionUmbrellaSelfDamage267(count),0);}
     }
     return true;
 }
@@ -181,15 +255,16 @@ bool UpdateNativeUmbrellaBatchPhase(Plant* p)
     if(!IsNativeUmbrellaBatch(p))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
     if(d->shootSeconds<0)return true;d->shootSeconds+=.01f;
     const bool alternate=(d->batchMode&4)!=0;
+    const bool blockBullet41=SourceUmbrella41(p)&&d->kind==916&&d->batchMode==7;
     const double stateSpeed=alternate?(d->kind==1128?1.1:FusionUmbrellaBatchMoneySkillFee(d->kind)>0?1:1.2):1.2;
-    const double length=alternate?(d->kind==1128?double(.8333333f):d->kind==1131?double(.41666666f):1):1;
-    const double allOver=alternate&&!FusionUmbrellaBatchMoneySkillFee(d->kind)?length:.75;
+    const double length=blockBullet41?double(.8333333f):alternate?(d->kind==1128?double(.8333333f):d->kind==1131?double(.41666666f):1):1;
+    const double allOver=blockBullet41?double(.5833333f):alternate&&!FusionUmbrellaBatchMoneySkillFee(d->kind)?length:.75;
     const double clip=double(d->shootSeconds)*stateSpeed*d->animationSpeed;
     if(clip>=allOver)
     {
-        d->batchMode&=uint8_t(~3U);
+        if(!SourceUmbrella41(p))d->batchMode&=uint8_t(~3U);
         auto& pose=GetNativeContext(p->mBoard)->umbrellaPoses[Generation(p)];
-        if(pose.plantGeneration){ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::BlockOver);ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::AllBlockOver);}
+        if(pose.plantGeneration){if(!SourceUmbrella41(p)||(!blockBullet41&&(!alternate||FusionUmbrellaBatchMoneySkillFee(d->kind)>0)))ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::BlockOver);ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::AllBlockOver);}
     }
     if(clip>=length){d->shootSeconds=-1;d->batchMode=0;}
     return true;
@@ -197,7 +272,7 @@ bool UpdateNativeUmbrellaBatchPhase(Plant* p)
 bool ApplyNativeUmbrellaBatchSpecial(Plant* p)
 {if(!Host(p)||!IsNativeUmbrellaBatch(p)||!FusionUmbrellaBatchMoneySkillFee(GetNativePlantData(p)->kind)||(GetNativePlantData(p)->batchMode&4)==0)return false;if(Converting(GetNativePlantData(p)->kind))ConversionSkill(p);else BlockZombies(p,true);return true;}
 bool GetNativeUmbrellaBatchVisualPose(const Plant* p,const char*& state,float& elapsed)
-{if(!IsNativeUmbrellaBatch(p))return false;const auto* d=GetNativePlantData(p);state=d->shootSeconds<0?"idle":d->batchMode&4?(FusionUmbrellaBatchMoneySkillFee(d->kind)>0?"super":"block2"):"block";elapsed=d->shootSeconds<0?d->idleSeconds:d->shootSeconds;return true;}
+{if(!IsNativeUmbrellaBatch(p))return false;const auto* d=GetNativePlantData(p);state=d->shootSeconds<0?"idle":SourceUmbrella41(p)&&d->kind==916&&d->batchMode==7?"blockbullet":d->batchMode&4?(FusionUmbrellaBatchMoneySkillFee(d->kind)>0?"super":"block2"):"block";elapsed=d->shootSeconds<0?d->idleSeconds:d->shootSeconds;return true;}
 bool CanActivateNativeUmbrellaBatchSkill(const Plant* p)
 {return IsNativeUmbrellaBatch(p)&&Live(p)&&FusionUmbrellaBatchMoneySkillFee(GetNativePlantData(p)->kind)>0&&
     (p->mNetGhost||p->mApp->NetIsClient()?GetNativePlantData(p)->batchRageTicks==0:!p->mTargetX);}
@@ -224,7 +299,14 @@ bool TryInterceptNativeUmbrella(Projectile* projectile,Plant* attacked)
     if(kind==1131||kind==923)
     {
         auto* pd=GetNativePlantData(umbrella);if(kind==1131)pd->batchShotCount=uint32_t((std::min)(uint64_t(1000000),uint64_t(pd->batchShotCount)+uint32_t(d->damage)));
+        if(SourceUmbrella41(umbrella)) {
+            FusionLobberLaunch launch;launch.spawn={projectile->mPosX+20,projectile->mPosY+projectile->mPosZ+20};
+            launch.velocityX=-projectile->mVelX;launch.velocityY=-(projectile->mMotionType==MOTION_LOBBED?projectile->mVelZ:projectile->mVelY);
+            launch.accelerationY=projectile->mAccZ;
+            if(!EmitNativeSource41LobberChild(projectile->mBoard,projectile->mRow,projectile->mPosY+20,launch,59,Pot(umbrella)?160:80,-1))return true;
+        } else {
         SpawnNativeSourcePlanarProjectile(projectile->mBoard,59,projectile->mRow,Pot(umbrella)?160:80,projectile->mPosX+20,projectile->mPosY+20,-projectile->mVelX,-projectile->mVelY,projectile->mAccZ,false);
+        }
         projectile->Die();
         if(kind==923){EmitNativeMoneyItem(umbrella->mBoard,umbrella->mX+20,umbrella->mY+20,38);EmitNativeMoneyItem(umbrella->mBoard,umbrella->mX+20,umbrella->mY+20,38);}
     }
@@ -290,6 +372,7 @@ bool TryEnhanceNativeUmbrellaProjectile(Projectile* p,Plant* actualTarget)
     if(!Host(p)||!IsNativeUmbrellaBatch(actualTarget)||!Live(actualTarget)||
         (GetNativePlantData(actualTarget)->kind!=1128&&GetNativePlantData(actualTarget)->kind!=916)||actualTarget->mBoard!=p->mBoard||actualTarget->mRow!=p->mRow)return false;
     const bool emerald=GetNativePlantData(actualTarget)->kind==916;
+    auto reinforce=[&](int before,bool travel,int& after){return SourceUmbrella41(actualTarget)?SourceUmbrella41Reinforcement(GetNativePlantData(actualTarget)->kind,before,after):TryGetFusionUmbrella267Reinforcement(before,travel,after);};
     const bool relay=emerald&&HasNativeTravelAdvanced369(actualTarget->mBoard,24);
     auto* d=GetNativeProjectileData(p);if(!d||d->isZombieBullet||(!relay&&d->umbrellaed)||!IsNativeLobberProjectile(p))return false;
     const auto uid=p->mBoard->mProjectiles.DataArrayGetID(p);
@@ -313,19 +396,20 @@ bool TryEnhanceNativeUmbrellaProjectile(Projectile* p,Plant* actualTarget)
             {const auto* value=GetNativePlantData(v);if(v!=actualTarget&&Live(v)&&value&&value->kind==916&&v->mRow==actualTarget->mRow&&v->mPlantCol==col){next=v;break;}}
         }
     }
+    auto blockPose=[&](){if(!SourceUmbrella41(actualTarget))return;auto& state=GetNativeContext(actualTarget->mBoard)->umbrellaPoses[Generation(actualTarget)];if(!state.blocking){state.plantGeneration=Generation(actualTarget);state.blocking=true;Pose(actualTarget,emerald?7:4);}};
     if(next)
     {
         float px=0,py=0,tx=0,ty=0,vx=0,vy=0,g=0;int damage=0,base=0;
         if(!GetNativeLobberProjectileCenter(p,px,py)||!next->GetShadowCenter(tx,ty)||
            !TryMakeFusionUmbrella267Retarget(px,py,tx,ty-float(.75*GetNativeFusionPixelsY(p->mBoard)),GetNativeFusionPixelsY(p->mBoard),vx,vy,g)||
-           !TryGetFusionUmbrella267Reinforcement(d->damage,true,damage)||
-           (d->sourceUnmodifiedDamage369&&!TryGetFusionUmbrella267Reinforcement(d->sourceUnmodifiedDamage369,true,base))||
+           !reinforce(d->damage,true,damage)||
+           (d->sourceUnmodifiedDamage369&&!reinforce(d->sourceUnmodifiedDamage369,true,base))||
            !SetNativeLobberRetarget(p,next->mRow,vx,vy,g))return false;
         d->damage=damage;d->sourceUnmodifiedDamage369=base;d->umbrellaed=true;
         GetNativeContext(p->mBoard)->lobberPlantTargets[uid]=p->mBoard->mPlants.DataArrayGetID(next);
         if(d->kind==53)p->mBoard->AddCoin(int(px-20),int(py-20),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,5);
         if(payCoin)EmitNativeMoneyItem(p->mBoard,px,py,34);
-        return true;
+        blockPose();return true;
     }
     Zombie* z=nullptr;Zombie* candidate=nullptr;double best=(std::numeric_limits<double>::max)();float ux=0,uy=0;if(!actualTarget->GetShadowCenter(ux,uy))return false;
     const double vision=p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)+1.85*kFusionBasePixelsX;
@@ -339,13 +423,13 @@ bool TryEnhanceNativeUmbrellaProjectile(Projectile* p,Plant* actualTarget)
     if(!z)return SetNativeLobberRetarget(p,p->mRow,0,float(-10*GetNativeFusionPixelsY(p->mBoard)*.01),float(14.715*GetNativeFusionPixelsY(p->mBoard)*.0001));
     float px=0,py=0;if(!GetNativeLobberProjectileCenter(p,px,py))return false;const auto r=z->GetZombieRect();
     float vx=0,vy=0,g=0;
-    if(!TryMakeFusionUmbrella267Retarget(px,py,r.mX+r.mWidth*.5,double(r.mY),GetNativeFusionPixelsY(p->mBoard),vx,vy,g))return false;int reinforced=0;if(!TryGetFusionUmbrella267Reinforcement(d->damage,relay,reinforced))return false;
+    if(!TryMakeFusionUmbrella267Retarget(px,py,r.mX+r.mWidth*.5,double(r.mY),GetNativeFusionPixelsY(p->mBoard),vx,vy,g))return false;int reinforced=0;if(!reinforce(d->damage,relay,reinforced))return false;
     int base369=0;
-    if(d->sourceUnmodifiedDamage369&&!TryGetFusionUmbrella267Reinforcement(d->sourceUnmodifiedDamage369,relay,base369))return false;
+    if(d->sourceUnmodifiedDamage369&&!reinforce(d->sourceUnmodifiedDamage369,relay,base369))return false;
     if(!SetNativeLobberRetarget(p,z->mRow,vx,vy,g))return false;d->damage=reinforced;d->sourceUnmodifiedDamage369=base369;d->umbrellaed=true;
     if(d->kind==53)p->mBoard->AddCoin(int(px-20),int(py-20),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,5);
     if(payCoin)EmitNativeMoneyItem(p->mBoard,px,py,34);
-    LawnNet::NetTrace("Fusion native Umbrella267 reinforce plant=%u projectile=%u damage=%d tick=%d",actualTarget->mNetId,p->mNetId,reinforced,p->mBoard->mMainCounter);return true;
+    blockPose();LawnNet::NetTrace("Fusion native Umbrella267 reinforce plant=%u projectile=%u damage=%d tick=%d",actualTarget->mNetId,p->mNetId,reinforced,p->mBoard->mMainCounter);return true;
 }
 int GetNativeUmbrella267LightContribution(const Plant* p)
 {

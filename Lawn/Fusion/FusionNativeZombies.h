@@ -2,6 +2,8 @@
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
 
 #include "FusionZombieRules.h"
+#include "FusionSourceBlow41Rules.h"
+#include <vector>
 #include "FusionCatalog.h"
 #include "FusionSourceDamage41Rules.h"
 #include "FusionSource41ArmorFacts.h"
@@ -30,6 +32,7 @@ bool InitializeNativeSource41ArmorFacts(Zombie*);
 bool CommitNativeSource41ArmorEvent(Zombie*,FusionSource41ArmorEvent);
 struct NativeSourceZombieData
 {
+    std::vector<SourceBlow41State> sourceBlows41;
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
     float originSpeed=1.0f;
@@ -70,6 +73,8 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
         (!FusionUsesSource41Zombie(data.kind)&&(data.sourceTakeDamageMultiplier41!=1||data.sourceFragileValue41!=1||data.sourceArmor41!=0||data.sourceFragile41)))return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
     if(data.sourceFirstArmorType41>10||data.sourceSecondArmorType41>6)return false;
+    if(data.sourceBlows41.size()>65535||(!data.sourceBlows41.empty()&&(!FusionUsesSource41Zombie(data.kind)||!SourceBlow41GroundKind(data.kind))))return false;
+    for(const auto& blow:data.sourceBlows41)if(!SourceBlow41StateValid(blow))return false;
     const auto& head=data.paperHead;
     if(data.paperShootTicks>75||data.paperShootEvent>2||
         !std::isfinite(head.mAnimTime)||head.mAnimTime<0||head.mAnimTime>1||

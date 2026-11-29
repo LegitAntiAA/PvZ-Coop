@@ -45,7 +45,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
         CHECK(entry && FusionFindPlant(entry->id) && FusionFindPlant(entry->id)->hasAlmanac);
         if (entry && !*entry->costUtf8) ++emptyPlantCost;
     }
-    CHECK(emptyPlantCost == 178); // Six refreshed source books now include their cost text.
+    CHECK(emptyPlantCost == 177); // Source33 adds cost text;1177 already had a populated reference cost.
     // Exact sparse membership of the original table plus the source35/36 appends.
     for (int id = 0; id <= 1193; ++id)
     {
@@ -97,7 +97,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     CHECK(sourcePeaSun && !*sourcePeaSun->costUtf8);
     const auto* shulk = FusionFindPlantAlmanac(33);
     const auto* onion = FusionFindPlantAlmanac(34);
-    CHECK(shulk && std::strcmp(shulk->nameUtf8, "\351\222\242\345\217\266\350\215\211") == 0);
+    CHECK(shulk && std::strcmp(shulk->nameUtf8, "Saw-me-not") == 0);
     CHECK(onion && std::strcmp(onion->nameUtf8, "\351\227\252\347\224\265\346\264\213\350\221\261") == 0);
     const auto* sourcePea = FusionFindReferencePlantAlmanac231(0);
     CHECK(sourcePea && std::strcmp(sourcePea->costUtf8,
@@ -105,7 +105,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     const auto* sourceZombie = FusionFindReferenceZombieAlmanac231(0);
     CHECK(sourceZombie && std::strstr(sourceZombie->infoUtf8, "<color=red>270</color>"));
     CHECK(sourcePea && std::strcmp(sourcePea->sourceFieldsSha256, "1097a357eebe5c59277f1096848071e1c862bf77928cc66272f057ac431e43bb") == 0);
-    CHECK(shulk && std::strcmp(shulk->sourceFieldsSha256, "7cca83d62e326ce7cf0b01c88e98b8516420b877c67f957ce1ee667e565efeab") == 0);
+    CHECK(shulk && std::strcmp(shulk->sourceFieldsSha256, "b946a4a4934d7e9c19982e132f364c9f05a3c46d0d0f2435b1c7c348ff49f76b") == 0);
     CHECK(onion && std::strcmp(onion->sourceFieldsSha256, "c8c3fec880c1d6672080eb31ba20763cf44cde4c729990386ad6cdee58286a21") == 0);
     CHECK(sourcePeaSun && std::strcmp(sourcePeaSun->sourceFieldsSha256, "0197b9214100a309c547bc10289be049e43f81c68d40301c72628661a1f067fd") == 0);
     CHECK(sourceZombie && std::strcmp(sourceZombie->sourceFieldsSha256, "baba5f9d2c1947022174a796e46ebd29771148fc271bd675df7afa7e3fcffa8d") == 0);
@@ -145,7 +145,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     for(int id:{0,1,2,4,9,38,39,41,42,55,84,85})CHECK(FusionUsesSource41Zombie(id));
     size_t sourceZombieCount=0;
     for(size_t i=0;i<FusionZombieCount();++i)sourceZombieCount+=FusionUsesSource41Zombie(FusionZombieAt(i)->id)?1:0;
-    CHECK(sourceZombieCount==12);
+    CHECK(sourceZombieCount==19);
     for(const auto& row:{FusionZombieStats{38,500,3000,0,0},FusionZombieStats{39,500,6000,0,0},
         FusionZombieStats{41,0,200,0,0},FusionZombieStats{42,0,300,0,0}})
     {
@@ -183,7 +183,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     const int source41Ids[]={0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
     size_t source41Count=0;
     for(size_t i=0;i<FusionPlantCount();++i)source41Count+=FusionUsesSource41Plant(FusionPlantAt(i)->id)?1:0;
-    CHECK(source41Count==110);
+    CHECK(source41Count==112);
     for(int id:source41Ids)CHECK(FusionUsesSource41Plant(id));
     for(int id:{1065,1158,1159,1160,1172})CHECK(FusionUsesSource41Plant(id));
     for(int id:{-1,22,934,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
@@ -217,7 +217,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
         CHECK(SourceFixed41BloodEligible(id,FusionUsesSource41Plant(id)));
         CHECK(!SourceFixed41BloodEligible(id,false));
     }
-    CHECK(SourceFixed41CertificateFor(33)==SourceFixed41Certificate::Held);
+    CHECK(SourceFixed41CertificateFor(33)==SourceFixed41Certificate::Shulkflower);
     CHECK(!SourceFixed41BloodEligible(65535,true));
     CHECK(FindFusionRecipe(6,3)&&FindFusionRecipe(6,3)->result==1021);
     CHECK(!FindFusionRecipe(3,6)||FindFusionRecipe(3,6)->result!=1021);

@@ -1,3 +1,4 @@
+#include "FusionNativeReactive41.h"
 #include "FusionProducerRules.h"
 #include <cstdlib>
 #include "FusionBasePlantRules.h"
@@ -85,11 +86,15 @@ void NativePlantInitialized(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
-    if(IsNativeSource1425Plant41(plant)||IsNativeSourceFurnace41Plant(plant))
+    if(InitializeNativeReactive41(plant))return;
+    const bool sourceShulk41=FusionUsesSource41Plant(data->kind)&&FusionShulkCore41Kind(data->kind);
+    const bool sourceStar41=FusionUsesSource41Plant(data->kind)&&FindSourceStar41(data->kind);
+    const bool sourceSniper41=FusionUsesSource41Plant(data->kind)&&SourceSniper41Kind(data->kind);
+    if(IsNativeSource1425Plant41(plant)||IsNativeSourceFurnace41Plant(plant)||sourceShulk41||sourceStar41||sourceSniper41)
     {
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient())
         {
-            const bool initialized=IsNativeSource1425Plant41(plant)?
+            const bool initialized=sourceSniper41?InitializeNativeSourceSniper41Plant(plant):sourceStar41?InitializeNativeStar269Plant(plant):sourceShulk41?InitializeNativeChomper268Plant(plant):IsNativeSource1425Plant41(plant)?
                 InitializeNativeSource1425Plant41(plant):InitializeNativeFurnace41(plant);
             if(!initialized)
             {
@@ -228,10 +233,12 @@ void UpdateNativePlant(Plant* plant)
     if(ApplyNativeSource41BaseFixedBlood41(plant))return;
     UpdateNativePlantDamage41Timers(plant);
     if(UpdateNativeSource1425Plant41(plant))return;
+    if(const auto* d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceMine41ProducerKind(d->kind))UpdateNativeProducer(plant);
     if(NativePlantDisabled363(plant))return; // Main Animator/phase only; health hooks run separately.
     if (!HasNativeContext(plant) || plant->mDead || plant->mNetGhost) return;
     NativePlantData* data = GetNativePlantData(plant);
     if (!data) return;
+    if(UpdateNativeReactive41(plant))return;
     if(!UpdateNativeSourceFreePeaTap41Clock(plant,.01f))return;
     if(IsNativeSourceFurnace41Plant(plant))
     {
@@ -247,7 +254,7 @@ void UpdateNativePlant(Plant* plant)
                 if(auto* fresh=GetNativePlantData(current))fresh->idleSeconds+=.01f;
         return;
     }
-    if(UpdateNativeSource41Defender(plant))return;
+    MaintainNativeSource41Defender(plant);
     if(IsNativeRollingActor269(plant))return;
     if(IsNativeLastPlants269(plant)){UpdateNativeLastPlants269Phase(plant);return;}
     if(IsNativeWorldRemainder269Plant(plant)){UpdateNativeWorldRemainder269PlantPhase(plant);return;}
@@ -301,6 +308,9 @@ void UpdateNativePlant(Plant* plant)
         UpdateNativeCannon268Money(plant);
         return;
     }
+    // A passive layer shares its real native actor with derived controllers.
+    // Equipment/Umbrella/Economy retain their own phase and timer above.
+    if(UpdateNativeSource41Defender(plant))return;
     if (IsNativeProducer(plant) && plant->mApp->NetIsClient()) return;
     if (IsNativeChomper(plant) || IsNativeBaseMushroom(plant))
     {

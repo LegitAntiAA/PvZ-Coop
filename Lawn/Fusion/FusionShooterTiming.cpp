@@ -17,6 +17,8 @@
 #include "FusionWorldRemainder269Rules.h"
 #include "FusionWorldActors269Rules.h"
 #include "FusionStar269Rules.h"
+#include "FusionSourceSniper41Rules.h"
+#include "FusionSourceStar41Rules.h"
 #include "FusionDoom269Rules.h"
 #include "FusionSummonPlants269Rules.h"
 #include "FusionCompanions269Rules.h"
@@ -86,6 +88,8 @@ const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
+    if(const auto* profile=FindSourceStar41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
+    if(const auto*profile=FindSourceSniper41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
     if(const auto* profile=FindFusionSource41LobberTiming(kind,state))return profile;
     for (const auto& profile : profiles41)
         if (profile.kind == kind && std::strcmp(profile.visualState,state) == 0) return &profile;
@@ -220,6 +224,7 @@ float FusionShooterMaximumDuration(uint16_t kind, float speed)
     if (FusionUsesSource41Plant(kind))
     {
         float maximum=0;
+        if(const auto* profile=FindSourceStar41Timing(kind))maximum=FusionShooterDuration(*profile,speed);
         for (const auto& profile:profiles41)
             if (profile.kind==kind) maximum=(std::max)(maximum,FusionShooterDuration(profile,speed));
         for (const char* state:{"shoot","shoot2"})

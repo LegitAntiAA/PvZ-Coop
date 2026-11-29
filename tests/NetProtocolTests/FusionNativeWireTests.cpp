@@ -1093,7 +1093,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     NetBuffer rejectedCount; rejectedCount.mData = original;
     CHECK(!EncodeNativeSnapshot(maximumCold, eligible, rejectedCount) && rejectedCount.mData == original);
 
-    constexpr size_t projectileMetadataBytes = 57, coldRecordBytes = 18; // FNS30 appends base damage and Steel birth provenance.
+    constexpr size_t projectileMetadataBytes = 58, coldRecordBytes = 18; // FNS36 adds the independent source shootByZombie byte.
     const size_t coldCount = firstPlant + source.plants.size()*plantBytes + 2 + source.projectiles.size()*projectileMetadataBytes;
     const size_t firstCold = coldCount + 2;
     // FNS12 appends source projectile traits, action masks, typed cash and the
@@ -1989,6 +1989,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         if(kind==1013){actor.batchBagCount=6;actor.productionTicks=4000;}
         if(FindFusionStrongChomperProfile(kind))actor.pendingProductionTicks=101;
         if(IsFusionShulk268Kind(kind))actor.productionTicks=51;
+        if(FusionUsesSource41Plant(kind)&&FusionShulkCore41Kind(kind)){actor.productionTicks=0;actor.sourceAttribute41.ready=true;actor.sourceAttribute41.remaining=.5f;actor.sourceDamage41.ready=true;}
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
         NativeSnapshotFrame restored;NetBuffer opaque;CHECK(DecodeNativeSnapshot(encoded,eligible,19,restored,opaque));
         CHECK(restored.plants.size()==1&&restored.plants[0].data.kind==kind&&opaque.mData==original);

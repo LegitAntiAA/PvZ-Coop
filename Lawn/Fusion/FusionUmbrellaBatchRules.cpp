@@ -1,11 +1,14 @@
 #include "FusionUmbrellaBatchRules.h"
+#include "FusionAttributeClock41Rules.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
 namespace LawnFusion
 {
+bool SourceUmbrella41MainKind(uint16_t k) {constexpr uint16_t ids[]={30,916,923,1115,1127,1128,1131,1143,1144,1148,1185,1186,1206};for(auto id:ids)if(id==k)return true;return false;}
+bool SourceUmbrella41ClockValid(const SourceAttributeClock41& c) {return c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0.f&&c.remaining<=1.f&&c.last>=0.f&&c.last<=1.f&&c.maximum==-1.f&&!c.completionPending&&!c.revision;}
 bool IsFusionUmbrellaBatchKind(uint16_t k)
-{constexpr uint16_t kinds[]={30,916,923,1148,1115,1127,1128,1131,1143,1144,1185,1186};for(auto id:kinds)if(k==id)return true;return false;}
+{constexpr uint16_t kinds[]={30,916,923,1148,1115,1127,1128,1131,1143,1144,1185,1186,1206};for(auto id:kinds)if(k==id)return true;return false;}
 bool FusionUmbrellaBatchPlantStateValid(uint16_t k,uint32_t shots,uint16_t rage,uint16_t energy,uint8_t mode)
 {return IsFusionUmbrellaBatchKind(k)&&(k==1131?shots<=1000000:shots==0)&&(FusionUmbrellaBatchMoneySkillFee(k)>0?rage<=750:rage==0)&&(k==1185?energy<=2000:energy==0)&&mode<=7;}
 float FusionUmbrellaBatchMaximumDuration(uint16_t k,float speed)

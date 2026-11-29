@@ -813,14 +813,14 @@ bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 }
 bool EnsureNativeNpc41Effect(Board* board,uint16_t sourceKind,std::string* error)
 {
-    const uint16_t resource=sourceKind==11?9011:sourceKind==54?9014:0;
-    if(!resource){if(error)*error="NPC41 effect outside exact death11/54 scope";return false;}
+    const uint16_t resource=sourceKind==11?9011:sourceKind==14?9015:sourceKind==54?9014:0;
+    if(!resource){if(error)*error="NPC41 effect outside exact death11/54 or pooledCherry14 scope";return false;}
     return EnsureNativeSourceEffect269(board,resource,error);
 }
 TodParticleSystem* SpawnNativeNpc41Effect(Board* board,uint16_t sourceKind,float x,float y,int order,bool broadcast)
 {
     if(!EnsureNativeNpc41Effect(board,sourceKind))return nullptr;
-    return SpawnNativeSourceEffect269(board,sourceKind==11?9011:9014,x,y,order,broadcast);
+    return SpawnNativeSourceEffect269(board,sourceKind==11?9011:sourceKind==14?9015:9014,x,y,order,broadcast);
 }
 TodParticleSystem* SpawnNativeSourceEffect269(Board* board,uint16_t kind,float x,float y,int order,bool broadcast)
 {

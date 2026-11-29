@@ -82,6 +82,12 @@ void ValidateOwnerDestroyedParticle273(uint16_t kind,const Json& entry,const std
         kind==105?"9674a5743d9c3eb75667ce1732f53e1dfad037d5024c43af7d9a3e4f02ac09a5":
         kind==110?"234a5f24d0e3cfe8d3ae473a3fe988837cf6ea28cf3b14f2b12a4a4c8cda3284":
         kind==215?"8ca996acc46de5b018d73929b2cecb4b9c395058e18ebbff6d803a00620086cd":nullptr;
+    if(FusionUsesSource41Zombie(kind)&&(kind==21||kind==22||kind==23))
+    {
+        if(kind==21){proofHash="0b55e41e4481a924a8c855d24d6a8fec35a4000584e6286e0c1814e4bc4f0999";modelHash="7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c";}
+        else if(kind==22){proofHash="7d98f7de80ce17b6cea547acce40af0882b5f3feb5308f52249c7afad034f44b";modelHash="55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35";}
+        else if(kind==23){proofHash="bb1fb96e0227c350bf5901e200cada568a7e16520a2be19a79106baf898d529b";modelHash="3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e";}
+    }
     const auto& proof=entry.at("lifecycleProof");
     if(!proofHash||entry.at("nativeLifecycle")!="ownerDestroyedBeforeRender"||
         entry.at("canonicalProofSha256")!=proofHash||Digest(proof.dump())!=proofHash||

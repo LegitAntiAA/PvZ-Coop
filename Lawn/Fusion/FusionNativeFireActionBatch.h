@@ -1,6 +1,7 @@
 #ifndef LAWN_FUSION_NATIVE_FIRE_ACTION_BATCH_H
 #define LAWN_FUSION_NATIVE_FIRE_ACTION_BATCH_H
 #include "FusionFireActionBatchRules.h"
+#include "FusionSourceBlow41Rules.h"
 #include "../../SexyAppFramework/Rect.h"
 class Board;
 class Plant;
@@ -9,6 +10,9 @@ class Zombie;
 namespace LawnFusion
 {
 struct NativeProjectileData;
+bool IsNativeSourceBlover41Plant(const Plant*);
+bool NativeSourceBlover41WorldSupported(const Board*);
+void UpdateNativeSourceBlows41(Zombie*);
 bool IsNativeFireAction(const Plant* plant);
 void InitializeNativeFireAction(Plant* plant);
 // Host only, after common stateCountdown decrement; false lets the shared
@@ -29,6 +33,9 @@ void UpdateNativeFireLight(Board* board);
 bool AddNativeFireLight(Board* board,int ticks = 3000);
 // Shared Caltrop dispatcher invokes this before its ordinary HitArea fallback.
 bool ApplyNativeFireCaltropStrike(Plant* plant);
+bool CanEmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY);
+bool EmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY);
+void ApplyNativeSourceCaltropKnockBack41(Zombie*,float sourceDistance);
 bool EmitNativeFireThree(Plant* plant, const NativeProjectileData* inherited = nullptr);
 void NativeFireConversionCommitted(Plant* plant);
 bool IsNativeFireActionProjectile(const Projectile* projectile);

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import zlib
+import struct
 
 
 def pea0_external_ui_closure(audit, source, assets, read, dump, metadata, by_va):
@@ -154,14 +155,45 @@ def reviewed_startup_leaf_closure(audit,source,metadata,by_va):
 
 def snow_startup_closure(audit, source, assets, read, dump, metadata, by_va):
     """Finite source Snow startup; owned health UI and typed data capabilities."""
-    if not audit.get('source41Snow3Startup'):
+    if not audit.get('source41Snow3Startup') and not audit.get('source41Doll3Startup') and not audit.get('source41Nut3Startup'):
         return {}, set(), None
     binding = audit['runtimeClassBinding']
     names = {55: 'SnowNormalZombie', 84: 'SnowNormalZombie', 85: 'SnowBucketZombie'}
+    if audit.get("source41Doll3Startup"):
+        exact={21: ('Resources/zombies/_prefab/DollDiamond.prefab', '67d24ffb3949061d48ecaa6563c291d82044824599c508e39639f698b4835691'), 22: ('Resources/zombies/_prefab/DollGold.prefab', '6c3e641f888613bfb3fc6709a0e68c3adcc967f5d19ee151c2880c0f6e56bbe9'), 23: ('Resources/zombies/_prefab/DollSilver.prefab', '32c5f533e16d10a4504f7433facdf6d7a9e95625d13e065909eb8e2c56812ed5')}
+        if binding!={"kind":binding["kind"],"className":"DollZombie"} or exact.get(binding["kind"])!=(audit["sourcePrefab"],audit["sourcePrefabSha256"]) or hashlib.sha256(source("snowContract")).hexdigest()!="1376ef1997d14c47d84e548dbd8099bb3e2492df6387918bf904d5d320930b68":
+            raise ValueError("unreviewed Doll3 root/shared startup contract")
+        names={k:"DollZombie" for k in exact}
+    if audit.get('source41Nut3Startup'):
+        exact={103: ('WallNutZombie', 'Resources/zombies/_prefab/WallNutZombie.prefab', '153c5bdb96f4ef2722b0c7711af772611c67b3c536cab054609a72b7df02bf07'), 106: ('BucketNutZ', 'Resources/zombies/_prefab/BucketNutZombie.prefab', 'a2a212973b9a6b6c498ec81ecf1061e60b66d310ce578fca643fed6a0e6e38ff'), 107: ('CherryNutZ', 'Resources/zombies/_prefab/CherryNutZombie.prefab', 'af63daed5f790e1dc006fb605dd33a7d4992657eb5d3495faff4791cd8d0c2bc')}
+        if exact.get(binding['kind'])!=(binding['className'],audit['sourcePrefab'],audit['sourcePrefabSha256']):
+            raise ValueError('unreviewed source41 Nut3 root')
+        names={k:v[0] for k,v in exact.items()}
     if binding != {'kind': binding['kind'], 'className': names.get(binding['kind'])}:
         raise ValueError('unreviewed Snow startup root')
     contract = json.loads(source('snowContract'))
-    hashes = {r['method']: hashlib.sha256(b['decompiled_code'].encode()).hexdigest() for r, b in by_va.values()}
+    nut_leaves=set()
+    if audit.get('source41Nut3Startup'):
+        row,body=by_va.get(0x180701660,(None,None))
+        if row is None or row['method']!='WallNutZombie$$Awake' or hashlib.sha256(body['decompiled_code'].encode()).hexdigest()!='0c971f4c7090327368e679064156d63e608601e97e71bac733b483ef054a8853' or {int(c['address'],16) for c in body['callees']}!={0x1803662d0,0x180366530,0x180703d60,0x180c33610,0x1827d82a0,0x18031b4a0,0x180365650}:
+            raise ValueError('source41 Nut3 renderer-only Awake differs')
+        if not any(m['Address']+0x180000000==0x1834d3f00 and m['Name']=='Method$UnityEngine.GameObject.GetComponent<SpriteRenderer>()' for m in metadata['ScriptMetadataMethod']):
+            raise ValueError('source41 Nut3 existing SpriteRenderer getter identity differs')
+        raw=source('sourceBinary');ctor=json.loads(source('nutCtor'))
+        if hashlib.sha256(raw).hexdigest()!='5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671' or ctor.get('profile')!='source41-nut3-existing-renderer-reference-and-finite-constructor-tail' or ctor.get('bytes')!='33d2e9899c0200' or ctor.get('targetVA')!='0x1806a2d00':
+            raise ValueError('source41 Nut3 constructor certificate differs')
+        pe=struct.unpack_from('<I',raw,60)[0];n=struct.unpack_from('<H',raw,pe+6)[0];size=struct.unpack_from('<H',raw,pe+20)[0];code=None
+        for i in range(n):
+            off=pe+24+size+i*40;vs,va,sz,ptr=struct.unpack_from('<IIII',raw,off+8)
+            if va<=0x679070<va+max(vs,sz):code=raw[ptr+0x679070-va:ptr+0x679070-va+7];break
+        if code!=bytes.fromhex('33d2e9899c0200') or 0x180679070+7+struct.unpack_from('<i',code,3)[0]!=0x1806a2d00:
+            raise ValueError('source41 Nut3 actual constructor tail bytes/target differ')
+        for name,va in [('BucketNutZ$$.ctor',0x180679070),('CherryNutZ$$.ctor',0x180679070),('WallNutZombie$$.ctor',0x1806a2d00)]:
+            if not any(m['Address']+0x180000000==va and m['Name']==name for m in metadata['ScriptMethod']):
+                raise ValueError('source41 Nut3 constructor RVA identity differs')
+        nut_leaves={(row['method'],int(c['address'],16)):{'scope':'exact existing SpriteRenderer getter/store and runtime leaves'} for c in body['callees'] if int(c['address'],16)!=0x180703d60}
+    hashes = {r['method']: hashlib.sha256(b['decompiled_code'].encode()).hexdigest() for r, b in by_va.values() if not(audit.get('source41Nut3Startup') and r['method']=='WallNutZombie$$Awake')}
+
     if contract.get('schema') != 1 or contract.get('profile') != 'source41-Snow3-fixed-health-ui-and-data-only-classification' or hashes != contract['methodCodeHashes']:
         raise ValueError('Snow exact startup body closure differs')
     bodies = {r['method']: b for r, b in by_va.values()}
@@ -250,11 +282,14 @@ def snow_startup_closure(audit, source, assets, read, dump, metadata, by_va):
             if va in (0x180c32c10, 0x1827d3cd0, 0x1827e7270) and caller != 'Zombie$$GetHealth':
                 raise ValueError('Snow health factory escaped owned subtree')
             leaves[(caller, va)] = leaf
-    return leaves, {'Zombie$$GetHealth', 'Zombie$$UpdateHealthText', 'TypeConfiguration$$EnsureZombiesLoaded'}, {
+    leaves.update(nut_leaves)
+    public = {
         'profile': contract['profile'], 'healthSubtree': 'health directly under actor root; only typed TMP/SortingGroup/RectTransform receivers',
         'healthSlots': slots, 'classification': 'source ZombieDataAsset/string enumerations and enum dictionaries; exact typed selectors only',
-        'scope': 'covered constructors/Awake/Start and owned health initialization may create health UI and global TravelMgr data holder; cannot create Zombie_body/FlagHand or LoseCone; no arbitrary data/delegate/foreign actor dispatch admitted',
+        'scope': ('same pinned Zombie/Entity startup with fixed health UI and typed classification; cannot materialize absent body or nested-Animator targets outside that owned health subtree; no arbitrary data/delegate/foreign actor dispatch admitted' if audit.get('source41Doll3Startup') else 'covered constructors/Awake/Start and owned health initialization may create health UI and global TravelMgr data holder; cannot create Zombie_body/FlagHand or LoseCone; no arbitrary data/delegate/foreign actor dispatch admitted'),
         'limits': 'not a port of source health UI; native UI is reused; external game-event/Travel lifecycle callbacks beyond this covered startup are not admitted'}
+    if audit.get('source41Nut3Startup'):public['sourceNut3']={'rendererOnlyAwakeSha256':'0c971f4c7090327368e679064156d63e608601e97e71bac733b483ef054a8853','constructorTailBytes':'33d2e9899c0200','constructorTailVA':'0x180679070','baseConstructorVA':'0x1806a2d00','sourceBinarySha256':'5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671'}
+    return leaves, {'Zombie$$GetHealth', 'Zombie$$UpdateHealthText', 'TypeConfiguration$$EnsureZombiesLoaded'}, public
 
 
 
@@ -283,9 +318,9 @@ def hierarchy_audit_v2(path, assets, prefab, read, audit):
     binding = audit['runtimeClassBinding']
     def runtime_binding(row):
         loader=row.get('assets',{}).get('loader',{})
-        if audit.get('source41Snow3Startup'):
+        if audit.get('source41Snow3Startup') or audit.get('source41Doll3Startup') or audit.get('source41Nut3Startup'):
             candidates=loader.get('exportedCandidates',[])
-            if row['id'] not in (55,84,85) or len(candidates)!=1:return {}
+            if row['id'] not in ((103,106,107)if audit.get('source41Nut3Startup')else(21,22,23)if audit.get('source41Doll3Startup')else(55,84,85)) or len(candidates)!=1:return {}
             return {'prefab':candidates[0]['path'],'sha256':candidates[0]['sha256']}
         return loader.get('runtime',{})
     matches = [r for r in json.loads(source('catalog')) if r['id'] == binding['kind'] and

@@ -1,8 +1,22 @@
+#include "FusionNativeReactive41.h"
+#include "FusionSourceCaltrop41Rules.h"
+#include "FusionNativeProducer.h"
+#include "FusionNativeMoney.h"
+#include "../Coin.h"
 #include "FusionNativeVisual.h"
+#include "FusionSourceSquash41Rules.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionShulk268Rules.h"
+#include "FusionMiasmaCollision41.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionNativeEatEffect41.h"
 #include "FusionNativeGarlic.h"
 #include "FusionNativeCherryShooter.h"
@@ -255,6 +269,95 @@ bool Emit(Plant* plant,uint16_t kind,int row,uint8_t phase=0)
         plant->mNetId,GetNativePlantData(plant)->kind,p->mNetId,kind,row,phase,data.effectVariant,data.damage);
     return true;
 }
+bool SourceCaltropCurrent41(const NativePlant41Key& key)
+{const auto* c=key.app&&key.app->mBoard==key.board&&GetNativeContextLifetimeSerial41(key.board)==key.lifetimeSerial?GetNativeContext(key.board):nullptr;return c&&c->epoch==key.epoch&&!c->adventureTeardown;}
+bool SourceCaltropTouches41(const NativePlant41Key& key,float x,float y,Zombie* z,bool attack,bool car=false)
+{
+ const bool direct=attack&&(key.kind==1062||key.kind==1063||key.kind==1180);
+ const bool fume=key.kind==1438&&!car;
+ const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(key.board),cx=x+(fume?3.5*px:direct?0:.5*px),halfX=fume?3.5*px:.5*px,halfY=direct?.5*py:py;
+ std::array<MiasmaPoint41,8> points;uint8_t n=0;bool enabled=false,touches=false;
+ return QueryNativeMiasmaRootCollider41(z,points,n,enabled)&&enabled&&FusionShulkBoxPolygon41(cx-halfX,y-halfY,cx+halfX,y+halfY,{points.data(),n},touches)&&touches;
+}
+bool SourceCaltrop41(const Plant* p)
+{const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&FindSourceCaltrop41Profile(d->kind);}
+bool SourceCaltropReady41(Plant* p)
+{
+ NativePlant41Key key;float x=0,y=0;if(!TryBindNativePlant41(p,key)||!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ Zombie* z=nullptr;while(key.board->IterateZombies(z))if(const auto* d=GetNativeSourceZombieData(z);d&&!z->mDead&&!z->mNetGhost&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&z->mRow==p->mRow&&(key.kind==1438?SourceCaltrop41FumeTarget(GetNativeFusionZombieStatus(z),z->mMindControlled):SourceCaltrop41Target(GetNativeFusionZombieStatus(z),z->mMindControlled))&&SourceCaltropTouches41(key,x,y,z,false))return true;
+ return false;
+}
+bool SourceCaltropStrike41(Plant* p)
+{
+ NativePlant41Key key;float x=0,y=0;
+ if(!SourceCaltrop41(p)||!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(key.board)||!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ const auto* def=FusionFindPlant(key.kind);if(!def)return false;const int row=p->mRow,raw=def->damage,type=key.kind==1180?5:key.kind==1438?1:4;
+ std::vector<uint32_t> victims,cars;Zombie* z=nullptr;
+ while(key.board->IterateZombies(z))
+ {
+  const auto* d=GetNativeSourceZombieData(z);if(!d||z->mDead||z->mNetGhost||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||z->mRow!=row)continue;
+  if((key.kind==1438?SourceCaltrop41FumeTarget(GetNativeFusionZombieStatus(z),z->mMindControlled):SourceCaltrop41Target(GetNativeFusionZombieStatus(z),z->mMindControlled))&&SourceCaltropTouches41(key,x,y,z,true))victims.push_back(key.board->mZombies.DataArrayGetID(z));
+  if(SourceCaltrop41Driver(d->kind)&&GetNativeFusionZombieStatus(z)!=1&&SourceCaltropTouches41(key,x,y,z,false,true))cars.push_back(key.board->mZombies.DataArrayGetID(z));
+ }
+ for(auto uid:victims)if((z=key.board->mZombies.DataArrayTryToGet(uid)))
+ {
+  if(!CanApplyNativeSourceTypedDamage41(z,type,raw,key.kind,false))return false;
+  const auto* d=GetNativeSourceZombieData(z);
+  if(key.kind==1438&&d&&SourceCaltrop41Driver(d->kind)&&!SourceCaltrop41Boss(d->kind))
+  {
+   const int extra=int(float(int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth)*.3f);
+   if(!CanApplyNativeSourceTypedDamage41(z,4,extra,key.kind,false))return false;
+  }
+ }
+ if(key.kind==1063&&!victims.empty()&&!CanEmitNativeSourceCaltropSquash41(p,x,y))return false;
+ if(key.kind==1419&&!FusionProducerCanFitCallback(key.board->mCoins.mSize,key.board->mCoins.mMaxSize,1))return false;
+ // Existing native virtual KillByCaltrop bridge owns vehicle caps and death.
+ // Capture the whole damage pass before native Die retires the short plant.
+ for(auto uid:cars)
+ {
+  if(!SourceCaltropCurrent41(key))return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  if(GetNativeSourceZombieData(z)->kind==18)HandleNativeSpecialZombie269DriverCaltrop(z);else NativeZombie313Caltrop(z);
+  if(!SourceCaltropCurrent41(key))return true;LawnNet::NetPlaySourceSound284(key.app,77,.5f,1.f);
+  if((p=ResolveNativeAttributePlant41(key)))
+  {if(SourceCaltrop41Rock(key.kind))ApplyNativeSourcePlantDamage(p,50,0);else p->Die(0);}
+ }
+ for(auto uid:victims)
+ {
+  if(!SourceCaltropCurrent41(key))return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  if(!ApplyNativeSourceTypedDamage41(z,type,raw,key.kind,false))return false;
+  if(!SourceCaltropCurrent41(key))return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  if(key.kind==1438)
+  {
+   const auto* d=GetNativeSourceZombieData(z);
+   if(d&&SourceCaltrop41Driver(d->kind)&&!SourceCaltrop41Boss(d->kind))
+   {
+    const int extra=int(float(int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth)*.3f);
+    ApplyNativeSourceTypedDamage41(z,4,extra,key.kind,false);
+   }
+  }
+  else if(key.kind==1063)ApplyNativeSourceCaltropKnockBack41(z,.2f);
+  else if(key.kind==1062||key.kind==1075)NativeWarmAfterDamage(z);
+  else if(key.kind==1180)AddNativeColdLevel(z,10,0);
+  else if(key.kind==1074){ApplyNativeColdSlowFor41(z,1500,0);if(SourceCaltropCurrent41(key)&&(z=key.board->mZombies.DataArrayTryToGet(uid))&&!z->mDead)AddNativeColdLevel(z,5,0);}
+ }
+ if(!SourceCaltropCurrent41(key))return true;
+ if(!victims.empty())LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
+ if(key.kind==1063&&!victims.empty())
+ {
+  // Plant.Die keeps its allocated generation and metadata until Board cleanup.
+  // Source Unity Destroy likewise permits this synchronous derived continuation.
+  auto* rawParent=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto* d=GetNativePlantData(rawParent);
+  if(rawParent&&d&&d->kind==key.kind&&d->instanceToken==key.instanceToken)
+      EmitNativeSourceCaltropSquash41(rawParent,x,y);
+ }
+ if(key.kind==1419)
+ {
+  // Accepted continuation may outlive the last-kill award and its parent.
+  // Use the same native Coin allocation/value receiver as Producer13 sun.
+  if(auto* coin=key.board->AddCoin(int(x),int(y),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,5))AttachNativeCoinValue(key.board,coin,5);
+ }
+ return true;
+}
 void HitArea(Plant* plant,bool squash)
 {
     const uint16_t kind=GetNativePlantData(plant)->kind;
@@ -358,26 +461,103 @@ void SmallBlast(Plant* plant,bool potato)
         plant->mNetId,GetNativePlantData(plant)->kind,targets.size(),potato?600:1800,plant->mBoard->mMainCounter);
 }
 int ScaledTicks(double seconds,float speed) { return static_cast<int>(std::ceil(seconds/speed*100)); }
+bool SourceSquash41(const Plant* p)
+{const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&FindSourceSquash41Profile(d->kind);}
+bool SourceSquashTouches41(Plant* p,Zombie* z,bool attack)
+{
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touches=false;
+ if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active)return false;
+ const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(p->mBoard),cx=x+(attack?0:.5*px),range=SourceSquash41SearchRange(GetNativePlantData(p)->kind),width=(attack?1:range)*px,height=(attack?3:range)*py;
+ return FusionShulkBoxPolygon41(cx-width*.5,y-height*.5,cx+width*.5,y+height*.5,{points.data(),count},touches)&&touches;
+}
+bool SourceSquashBoardCurrent41(const NativePlant41Key& key)
+{return key.app&&key.app->mBoard==key.board&&GetNativeContextLifetimeSerial41(key.board)==key.lifetimeSerial&&GetNativeContext(key.board)&&GetNativeContext(key.board)->epoch==key.epoch&&!GetNativeContext(key.board)->adventureTeardown;}
+bool SourceSquashIce41(const NativePlant41Key& key,float x,float y,int row,int raw,bool apply)
+{
+ if(!SourceSquashBoardCurrent41(key))return false;
+ std::vector<uint32_t> victims;Zombie* z=nullptr;
+ while(key.board->IterateZombies(z))
+ {
+  const auto* d=GetNativeSourceZombieData(z);
+  if(z->mDead||z->mNetGhost||z->mMindControlled||!d||std::abs(z->mRow-row)>=2||!SourceSquash41IceStatus(GetNativeFusionZombieStatus(z)))continue;
+  std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool enabled=false;
+  if(!QueryNativeMiasmaRootCollider41(z,points,count,enabled))return false;if(!enabled)continue;
+  for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-x)/kFusionBasePixelsX);points[i].y=float((points[i].y-y)/GetNativeFusionPixelsY(key.board));}
+  bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,2,{points.data(),count},hit))return false;if(!hit)continue;
+  if(!GetNativeColdPolicy(z).freezeImplemented||!CanApplyNativeSourceTypedDamage41(z,1,raw,key.kind,false))return false;
+  victims.push_back(key.board->mZombies.DataArrayGetID(z));
+ }
+ if(!apply)return true;
+ // Source globalParticle97 only instantiates/sorts a picture. Keep the native
+ // reliable ice presentation while the actual typed gameplay stays below.
+ Particle(key.board,x,y,PARTICLE_ICE_TRAP);
+ for(auto uid:victims)
+ {
+  if(!SourceSquashBoardCurrent41(key))return true;
+  z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  if(!ApplyNativeSourceTypedDamage41(z,1,raw,key.kind,false))return false;
+  if(!SourceSquashBoardCurrent41(key))return true;
+  z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead)(void)ApplyNativeColdFreeze(z,400,0);
+ }
+ return true;
+}
+bool SourceSquashHit41(Plant* p)
+{
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
+ const auto* def=FusionFindPlant(key.kind);if(!def)return false;
+ Zombie* z=nullptr;std::vector<uint32_t> victims;
+ while(p->mBoard->IterateZombies(z))
+ {
+  const auto* d=GetNativeSourceZombieData(z);
+  if(d&&!z->mDead&&!z->mNetGhost&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&z->mRow==p->mRow&&
+   SourceSquash41HitStatus(GetNativeFusionZombieStatus(z),z->mMindControlled)&&SourceSquashTouches41(p,z,true))victims.push_back(p->mBoard->mZombies.DataArrayGetID(z));
+ }
+ // Whole actual victim set before callbacks. No alias or late row/category fallback.
+ for(auto uid:victims){z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&!CanApplyNativeSourceTypedDamage41(z,11,def->damage,key.kind,false))return false;}
+ for(auto uid:victims)
+ {
+  p=ResolveNativeAttributePlant41(key);if(!p)return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  if(key.kind==1229)
+  {
+   // Actual HypnoSquash.ActionOnZombie calls virtual SetMindControl(0)
+   // first; Type11 follows only if the same captured recipient remains hostile.
+   z->StartMindControlled();p=ResolveNativeAttributePlant41(key);if(!p)return true;
+   z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+   if(z->mMindControlled){z->StopEating();z->TrySpawnLevelAward();continue;}
+  }
+  (void)ApplyNativeSourceTypedDamage41(z,11,def->damage,key.kind,false);
+ }
+ return true;
+}
 void Squash(Plant* plant)
 {
+    NativePlant41Key sourceKey;const bool source41=SourceSquash41(plant);
+    if(source41&&(!TryBindNativePlant41(plant,sourceKey)||!NativeSourcePlantDamage41WorldSupported(plant->mBoard)))return;
     auto* data=GetNativePlantData(plant); const float speed=data->animationSpeed;
     if (plant->mState==STATE_NOTREADY)
     {
         Zombie* z=nullptr; Zombie* closest=nullptr; double distance=0; float px=0,py=0;
-        if (!Ground(plant,px,py)) return;
+        if (!(source41?GetNativeSourcePlantNodePoint(plant,"",px,py):Ground(plant,px,py))) return;
         while (plant->mBoard->IterateZombies(z))
         {
             float x=0,y=0;
-            if (!Normal(z) || z->mRow!=plant->mRow || !Touches(plant,z,false) || !z->GetShadowCenter(x,y)) continue;
+            if(source41)
+            {
+                const auto* actual=GetNativeSourceZombieData(z);
+                if(!actual||z->mDead||z->mNetGhost||z->mMindControlled||actual->collisionLayer41!=MiasmaSourceLayer41::Zombie||
+                    z->mRow!=plant->mRow||!SourceSquash41SearchStatus(GetNativeFusionZombieStatus(z))||!SourceSquashTouches41(plant,z,false)||!GetNativeSourceZombie269NodePoint(z,"",x,y))continue;
+            }
+            else if (!Normal(z) || z->mRow!=plant->mRow || !Touches(plant,z,false) || !z->GetShadowCenter(x,y)) continue;
             if (!closest || std::abs(x-px)<distance) { closest=z; distance=std::abs(x-px); }
         }
         if (!closest) return;
-        float x=0,y=0; closest->GetShadowCenter(x,y);
+        float x=0,y=0; if(source41){if(!GetNativeSourceZombie269NodePoint(closest,"",x,y))return;}else closest->GetShadowCenter(x,y);
         plant->mTargetZombieID=plant->mBoard->ZombieGetID(closest);
         plant->mTargetX=static_cast<int>(x); plant->mTargetY=plant->mBoard->mMainCounter;
         plant->mState=STATE_SQUASH_LOOK; plant->mStateCountdown=ScaledTicks(1.5*static_cast<double>(.8333333f)/static_cast<double>(1.2f),speed);
         Play(plant,x<px?"anim_lookleft":"anim_lookright",plant->mStateCountdown);
-        plant->mApp->PlayFoley(FOLEY_SQUASH_HMM); data->shootSeconds=0;
+        if(source41)LawnNet::NetPlaySourceSound284(plant->mApp,uint16_t(RandRangeInt(72,73)),.5f,1.f);else plant->mApp->PlayFoley(FOLEY_SQUASH_HMM); data->shootSeconds=0;
     }
     else if (plant->mState==STATE_SQUASH_LOOK && !plant->mStateCountdown)
     {
@@ -388,12 +568,12 @@ void Squash(Plant* plant)
     {
         float x=static_cast<float>(plant->mTargetX),y=0;
         auto* target=plant->mBoard->ZombieTryToGet(plant->mTargetZombieID);
-        if (Normal(target) && target->GetShadowCenter(x,y))
+        if (source41?(target&&!target->mDead&&GetNativeSourceZombieData(target)&&GetNativeSourceZombie269NodePoint(target,"",x,y)):(Normal(target)&&target->GetShadowCenter(x,y)))
         {
             const float time=(plant->mBoard->mMainCounter-plant->mTargetY)*.01f;
             if (time>0) x+=(x-plant->mTargetX)/time*.5f; // Source average observed motion, not new aim prediction.
         }
-        float px=0,py=0; Ground(plant,px,py);
+        float px=0,py=0; if(!(source41?GetNativeSourcePlantNodePoint(plant,"",px,py):Ground(plant,px,py)))return;
         plant->mTargetX=static_cast<int>(x-(px-plant->mX)); plant->mTargetY=plant->mY;
         plant->mLaunchCounter=plant->mX;
         plant->mState=STATE_SQUASH_RISING;
@@ -422,10 +602,61 @@ void Squash(Plant* plant)
         plant->mY=plant->mTargetY-static_cast<int>(1.75*kFusionBasePixelsY*plant->mStateCountdown/(std::max)(duration,1));
         if (!plant->mStateCountdown)
         {
-            HitArea(plant,true);
-            if (data->kind==1054) FireRow(plant->mBoard,plant->mRow);
-            plant->mBoard->ShakeBoard(1,4);
-            Particle(plant->mBoard,plant->mX+40.0f,plant->mY+80.0f,PARTICLE_DUST_SQUASH);
+            if(source41)
+            {
+                const bool cherry=sourceKey.kind==1344,jala=sourceKey.kind==1054,ice=sourceKey.kind==1228,doom=sourceKey.kind==1345;
+                float derivedX=0,derivedY=0;const int derivedRow=plant->mRow;
+                const auto* definition=FusionFindPlant(sourceKey.kind);if(!definition||!GetNativeSourcePlantNodePoint(plant,"",derivedX,derivedY))return;
+                const int derivedDamage=definition->damage;
+                const int derivedCol=sourceKey.board->PixelToGridXKeepOnBoard(int(derivedX),int(derivedY));
+                if(cherry)derivedY+=float(.5*GetNativeFusionPixelsY(sourceKey.board));
+                if(ice)derivedY+=float(.7*GetNativeFusionPixelsY(sourceKey.board));
+                // Doom source passes Vector2.zero: its board routine computes
+                // the landing cell center, rather than the airborne plant root.
+                if(doom){derivedX=float(sourceKey.board->GetCellCenterX(derivedCol,derivedRow));derivedY=float(sourceKey.board->GridToPixelY(derivedCol,derivedRow)+50);}
+                if(cherry&&!CanApplyNativeSourceCherry269ExplosionAt(sourceKey.board,derivedX,derivedY,derivedRow,0,sourceKey.kind,derivedDamage))return;
+                if(jala&&!CanApplyNativeSourceJala41(sourceKey.board,derivedRow,derivedDamage,sourceKey.kind))return;
+                if(ice&&!SourceSquashIce41(sourceKey,derivedX,derivedY,derivedRow,derivedDamage/3,false))return;
+                if(doom&&!CanApplyNativeSourceDoom41(sourceKey.board,derivedX,derivedY,derivedCol,derivedRow,true,false,derivedDamage,sourceKey.kind))return;
+                const auto continuation=[&]()
+                {
+                    if(!SourceSquashBoardCurrent41(sourceKey))return;
+                    if(cherry)(void)ApplyNativeSourceCherry269ExplosionAt(sourceKey.board,derivedX,derivedY,derivedRow,0,sourceKey.kind,derivedDamage);
+                    if(jala)(void)ApplyNativeSourceJala41(sourceKey.board,derivedRow,derivedDamage,sourceKey.kind);
+                    if(ice)(void)SourceSquashIce41(sourceKey,derivedX,derivedY,derivedRow,derivedDamage/3,true);
+                    if(doom)(void)ApplyNativeSourceDoom41(sourceKey.board,derivedX,derivedY,derivedCol,derivedRow,true,false,derivedDamage,sourceKey.kind);
+                };
+                if(!SourceSquashHit41(plant))return;
+                plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return;data=GetNativePlantData(plant);
+                float rootX=0,rootY=0;
+                if(!GetNativeSourcePlantNodePoint(plant,"",rootX,rootY))return;
+                const int column=plant->mBoard->PixelToGridXKeepOnBoard(int(rootX),int(rootY));
+                if(plant->mBoard->GetGridSquareTypeAt(column,plant->mRow)==GRIDSQUARE_POOL)
+                {
+                    // Exact gameplay continuation: land damage, Source75, Die8.
+                    // Existing native reliable pool splash represents the two
+                    // source cosmetic instantiations; exact WaterSplat pixels are partial.
+                    Particle(plant->mBoard,rootX,rootY,PARTICLE_POOL_SPLASH);
+                    LawnNet::NetPlaySourceSound284(plant->mApp,75,.5f,1.f);
+                    plant->Die(8);
+                    // Source Destroy is deferred: the derived callback still
+                    // runs after water Die8, using its captured caller values.
+                    continuation();
+                    return;
+                }
+                LawnNet::NetPlaySourceSound284(plant->mApp,74,.5f,1.f);
+                plant->mBoard->ShakeBoard(1,4);
+                continuation();
+                plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return;data=GetNativePlantData(plant);
+
+            }
+            else
+            {
+                HitArea(plant,true);
+                if (data->kind==1054) FireRow(plant->mBoard,plant->mRow);
+                Particle(plant->mBoard,plant->mX+40.0f,plant->mY+80.0f,PARTICLE_DUST_SQUASH);
+                plant->mBoard->ShakeBoard(1,4);
+            }
             plant->mState=STATE_SQUASH_DONE_FALLING;
             plant->mStateCountdown=ScaledTicks((1.5-static_cast<double>(.33333334f))/static_cast<double>(1.8f),speed);
         }
@@ -441,7 +672,9 @@ void InitializeNativeBatchAction(Plant* plant)
     const auto* profile=Profile(plant);
     if (!profile || !Host(plant) || plant->mDead) return;
     auto* data=GetNativePlantData(plant);
+    if(!InitializeNativeReactiveBlast41(plant)){plant->Die(255);return;}
     plant->mState=STATE_NOTREADY; plant->mDoSpecialCountdown=0; plant->mShootingCounter=0;
+    if(SourceSquash41(plant)){plant->SetSleeping(false);plant->mWakeUpCounter=0;}
     if (const auto* timing=Timing(plant))
     {
         if (profile->family==FusionBatchActionFamily::Caltrop)
@@ -545,7 +778,8 @@ bool UpdateNativeBatchAction(Plant* plant)
     {
         TryGetFusionCaltropCycleTicks(data->kind,RandRangeFloat(-.1f,.1f),plant->mLaunchCounter);
         Zombie* z=nullptr; bool found=false;
-        while (plant->mBoard->IterateZombies(z)) if (Normal(z) && z->mRow==plant->mRow && Touches(plant,z,false)) { found=true; break; }
+        if(SourceCaltrop41(plant))found=SourceCaltropReady41(plant);
+        else while (plant->mBoard->IterateZombies(z)) if (Normal(z) && z->mRow==plant->mRow && Touches(plant,z,false)) { found=true; break; }
         if (found && data->shootSeconds<0)
         { BeginNativeShooterShot(plant,*Timing(plant)); Play(plant,"anim_attack",static_cast<int>(std::ceil(FusionShooterDuration(*Timing(plant),data->animationSpeed)*100))); }
         return true;
@@ -596,7 +830,7 @@ bool DispatchNativeBatchShot(Plant* plant)
     {
         bool due=false; if (!TryGetFusionShooterEventAtCounter(*timing,data->animationSpeed,plant->mShootingCounter,i,due) || !due) continue;
         if (profile->family==FusionBatchActionFamily::Caltrop)
-        { if (!ApplyNativeFireCaltropStrike(plant)) HitArea(plant,false); }
+        { if(SourceCaltrop41(plant)){(void)SourceCaltropStrike41(plant);}else if (!ApplyNativeFireCaltropStrike(plant)) HitArea(plant,false); }
         else if (profile->family==FusionBatchActionFamily::Gloom) ApplyNativeAction266GloomAttack(plant);
         else if (profile->family==FusionBatchActionFamily::ManualFume) HitFume(plant,true,profile->damage);
         else if (profile->family==FusionBatchActionFamily::AdaptiveFume && plant->mState==STATE_KERNELPULT_BUTTER) HitFume(plant);
@@ -706,6 +940,114 @@ void ApplyNativeBatchDoomAt(Board* board,float x,float y,int col,int row,int dam
     }
     board->mApp->PlaySample(Sexy::SOUND_DOOMSHROOM); board->ShakeBoard(3,-4); Particle(board,x,y,PARTICLE_DOOM);
     LawnNet::NetTrace("Fusion native Doom col=%d row=%d pit=%d ice=%d damage=%d tick=%d",col,row,setPit?1:0,iceDoom?1:0,damage,board->mMainCounter);
+}
+
+namespace {
+struct BlastRef41 {uint32_t uid;uint16_t net;};
+struct Blast41 {
+ Board* board;LawnApp* app;uint64_t serial;uint32_t epoch;int row,raw,report;
+ float x,y;bool jala,ice;std::vector<BlastRef41> refs;
+ bool Same()const {const auto* c=GetNativeContext(board);return app&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial&&c&&c->epoch==epoch;}
+ Zombie* Live(BlastRef41 r)const {if(!Same())return nullptr;auto* z=board->mZombies.DataArrayTryToGet(r.uid);return z&&!z->mDead&&z->mNetId==r.net?z:nullptr;}
+};
+bool JalaTarget41(int kind,int status,int dz,bool controlled) {
+ // BoardAction.<FireLineDamage>.MoveNext497C80: these are ZombieType,
+ // not status aliases. Balloon-pumpkins44/46 are hit irrespective of row/MC.
+ return ((!controlled&&dz==0)||kind==44||kind==46)&&status!=21;
+}
+bool GatherBlast41(Blast41& a) {
+ if(!a.Same()||a.app->NetIsClient()||!CanonicalBoard(a.board)||
+    !NativeSourceDamage41WorldSupported(a.board)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)||
+    a.raw<0||a.report<0||a.report>=65535||!FusionFindPlant(a.report)||!FusionUsesSource41Plant(uint16_t(a.report))||
+    !std::isfinite(a.x)||!std::isfinite(a.y))return false;
+ Zombie* z=nullptr;while(a.board->IterateZombies(z)) {
+  if(z->mDead)continue;const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
+  if(a.jala) {if(!JalaTarget41(d->kind,GetNativeFusionZombieStatus(z),z->mRow-a.row,z->mMindControlled))continue;}
+  else if(a.ice) {if(z->mMindControlled)continue;}
+  else {
+   // SetDoom489A30 is Physics.OverlapCircleAll over all four source layers.
+   // Do not borrow the hostile-only Miasma layer admission predicate.
+   std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool enabled=false;
+   if(!QueryNativeMiasmaRootCollider41(z,points,count,enabled))return false;if(!enabled)continue;
+   for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-a.x)/kFusionBasePixelsX);points[i].y=float((points[i].y-a.y)/GetNativeFusionPixelsY(a.board));}
+   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,5,{points.data(),count},hit))return false;if(!hit)continue;
+  }
+  if(a.jala&&(d->kind==16||d->kind==18||d->kind==201)) {if(!CanRetireNativeSourceZombie313(z,2))return false;}
+  else if(a.jala&&d->kind==126) {} // exact source no-damage branch
+  else if(a.jala&&(d->kind==111||d->kind==127)) {
+   if(!CanApplyNativeSourceTypedDamage41(z,1,int((int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth)/3),a.report,true))return false;
+  } else if(!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report))return false;
+  a.refs.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
+ }
+ return true;
+}
+Blast41 BlastArgs41(Board* b,float x,float y,int row,int raw,int report,bool jala,bool ice) {
+ return {b,b?b->mApp:nullptr,b?GetNativeContextLifetimeSerial41(b):0,b&&GetNativeContext(b)?GetNativeContext(b)->epoch:0,row,raw,report,x,y,jala,ice,{}};
+}
+void ApplyBlastVictims41(Blast41& a) {
+ for(auto ref:a.refs) {
+  auto* z=a.Live(ref);if(!a.Same())return;if(!z)continue;
+  const int kind=GetNativeSourceZombieData(z)->kind;
+  if(a.jala) {
+   if(kind==16||kind==18||kind==201){RetireNativeSourceZombie313(z,2);continue;}
+   if(kind==126)continue;
+   if(kind==111||kind==127){ApplyNativeSourceTypedDamage41(z,1,int((int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth)/3),a.report,true);continue;}
+   NativeWarmAfterDamage(z);z=a.Live(ref);if(!a.Same())return;if(!z)continue;
+  } else if(a.ice) {
+   ApplyNativeColdFreeze(z,500);z=a.Live(ref);if(!a.Same())return;if(!z)continue;
+  }
+  ApplyNativeSourceCharred315(z,a.raw,a.report);
+ }
+}
+}
+bool CanApplyNativeSourceJala41(Board* b,int row,int raw,int report) {
+ auto a=BlastArgs41(b,0,0,row,raw,report,true,false);return GatherBlast41(a);
+}
+bool ApplyNativeSourceJala41(Board* b,int row,int raw,int report) {
+ auto a=BlastArgs41(b,0,0,row,raw,report,true,false);if(!GatherBlast41(a))return false;
+ // Source sound/visual birth precedes the ordinary coroutine's first pass.
+ b->DoFwoosh(row);LawnNet::NetBroadcastFwoosh(b->mApp,row);b->mApp->PlayFoley(FOLEY_JALAPENO_IGNITE);b->ShakeBoard(3,-4);
+ ApplyBlastVictims41(a);if(!a.Same())return true;
+ GridItem* item=nullptr;while(b->IterateGridItems(item))if(!item->mDead&&item->mGridItemType==GRIDITEM_LADDER&&item->mGridY==row)item->GridItemDie();
+ b->mIceTimer[row]=(std::min)(b->mIceTimer[row],20);return true;
+}
+namespace {
+GridItem* ExistingDoomCrater41(Board* b,int col,int row) {
+ GridItem* item=nullptr;while(b->IterateGridItems(item))if(!item->mDead&&item->mGridItemType==GRIDITEM_CRATER&&item->mGridX==col&&item->mGridY==row)return item;
+ return nullptr;
+}
+}
+bool CanApplyNativeSourceDoom41(Board* b,float x,float y,int col,int row,bool pit,bool ice,int raw,int report) {
+ if(!b)return false;
+ // SetCrater48AC70 water branch creates BrownLily12, not a ground crater.
+ // Do not silently substitute a native crater for that unsupported actor.
+ if(pit&&(!b->IsValidGridCell(col,row)||(!ExistingDoomCrater41(b,col,row)&&
+    (b->IsPoolSquare(col,row)||b->mGridItems.mSize>=b->mGridItems.mMaxSize))))return false;
+ auto a=BlastArgs41(b,x,y,row,raw,report,false,ice);return GatherBlast41(a);
+}
+bool ApplyNativeSourceDoom41(Board* b,float x,float y,int col,int row,bool pit,bool ice,int raw,int report) {
+ if(!CanApplyNativeSourceDoom41(b,x,y,col,row,pit,ice,raw,report))return false;
+ auto a=BlastArgs41(b,x,y,row,raw,report,false,ice);if(!GatherBlast41(a))return false;
+ ApplyBlastVictims41(a);if(!a.Same())return true;
+ // Native presentation is shared; source effect/model parity is a separate
+ // resource dependency. No source effect ID is aliased to a native enum.
+ b->mApp->PlaySample(Sexy::SOUND_DOOMSHROOM);b->ShakeBoard(3,-4);Particle(b,x,y,PARTICLE_DOOM);
+ if(pit&&a.Same()) {
+  // Existing source Crater refresh returns before destroying plants.
+  if(auto* crater=ExistingDoomCrater41(b,col,row)){crater->mGridItemCounter=18000;return true;}
+  if(auto* crater=b->AddACrater(col,row)) {
+   crater->mGridItemCounter=18000;
+   // SetCrater snapshots GetPlantsAt AFTER blast callbacks and creates the
+   // crater before virtual Die(0). Capture generations, never retain pointers
+   // across the first plant's recursive death/replacement callback.
+   std::vector<NativePlant41Key> plants;Plant* plant=nullptr;
+   while(b->IteratePlants(plant))if(!plant->mDead&&plant->mPlantCol==col&&plant->mRow==row) {
+    NativePlant41Key key;if(TryBindNativePlant41(plant,key))plants.push_back(key);
+   }
+   for(const auto& key:plants){if(!a.Same())return true;if(auto* current=ResolveNativeAttributePlant41(key))current->Die(0);}
+  }
+ }
+ return true;
 }
 
 void NativeBatchPlantRemoving(Plant* plant,int reason)

@@ -18,7 +18,7 @@ enum class FusionCampaign41Field : uint8_t
     ZombieCount,ZombieDamage,ZombieHealth,ZombieSpeed,
     bungiBattle,disableInInterlude,disableSelectCard,disableSummonZombie,isColumn,
     isConvey,isHammerZombie,isIndestructible,isLoonGame,isSeedRain,lessMoney,
-    lessSun,plantingZombie,smallZombie,snowBoss
+    lessSun,plantingZombie,smallZombie,snowBoss,ConveyorInterval
 };
 enum class FusionCampaign41Operation : uint8_t { Assign,Add,Half };
 struct FusionCampaign41SetupOp

@@ -66,6 +66,7 @@ bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor& d,
         {
         case Field::Sun:integer=&next.sun;break;case Field::Money:integer=&next.money;break;
         case Field::SeedCount:integer=&next.seedCount;break;case Field::AdventureBuff:integer=&next.adventureBuff;break;
+        case Field::ConveyorInterval:real=&next.conveyorInterval;break;
         case Field::FirstWave:real=&next.firstWave;break;case Field::WaveInterval:real=&next.waveInterval;break;
         case Field::ZombieCount:real=&next.zombieCount;break;case Field::ZombieHealth:real=&next.zombieHealth;break;
         case Field::ZombieDamage:real=&next.zombieDamage;break;case Field::ZombieSpeed:real=&next.zombieSpeed;break;

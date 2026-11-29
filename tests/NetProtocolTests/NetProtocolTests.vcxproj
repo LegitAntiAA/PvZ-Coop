@@ -165,7 +165,9 @@
     <ClCompile Include="FusionSimulationTests.cpp" />
     <ClCompile Include="FusionWireTests.cpp" />
     <ClCompile Include="FusionRoomWireTests.cpp" />
-    <ClCompile Include="FusionNativeWireTests.cpp" />
+    <ClCompile Include="FusionNativeWireTests.cpp">
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+    </ClCompile>
     <ClCompile Include="..\..\Lawn\Fusion\FusionNativeWire.cpp" />
     <ClCompile Include="FusionBankTests.cpp" />
     <ClCompile Include="FusionTutorialTests.cpp" />

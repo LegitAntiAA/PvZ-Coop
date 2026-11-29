@@ -1,6 +1,11 @@
 #include "FusionShulk268Rules.h"
 #include "FusionBasePlantRules.h"
 #include <cmath>
+#include <bit>
+#include <array>
+#include <algorithm>
+#include <limits>
+#include "FusionMiasmaRootShapes41.h"
 namespace LawnFusion
 {
 namespace
@@ -11,6 +16,75 @@ bool Box(uint16_t k,double& ox,double& oy,double& hw,double& hh)
 {if(k==89){ox=-.003484249*.276256;oy=-.07547948*.276256;hw=2.2239718*.276256*.5;hh=1.7006075*.276256*.5;return true;}
 if(k==94){ox=oy=0;hw=.7768318*.5;hh=.7768319*.5;return true;}return false;}
 }
+bool FusionShulkCore41Kind(uint16_t kind){return kind==33||kind==1177;}
+bool TryFusionShulkMelee41(int attack,int count,bool completeDamage,int& damage)
+{if(attack<0||count<=0)return false;damage=completeDamage?attack:(std::max)(1,attack/count);return true;}
+bool TryFusionShulkShield41(int shield,int maximum,bool doubled,int& result)
+{
+    if(shield<0||maximum<=0||maximum>(std::numeric_limits<int>::max)()/2)return false;
+    const int cap=doubled?maximum*2:maximum;
+    if(shield>=cap){result=cap;return true;}
+    const auto sum=uint32_t(shield)+uint32_t(doubled?10:5);
+    const int recovered=std::bit_cast<int>(sum);result=recovered>cap?cap:recovered;return true;
+}
+bool FusionShulkBoxPolygon41(double left,double top,double right,double bottom,std::span<const MiasmaPoint41> points,bool& touches)
+{
+    if(!std::isfinite(left+top+right+bottom)||left>=right||top>=bottom||points.size()<3)return false;
+    for(auto p:points)if(!std::isfinite(p.x)||!std::isfinite(p.y))return false;
+    bool inside=false;const double cx=(left+right)/2,cy=(top+bottom)/2;
+    for(size_t i=0,j=points.size()-1;i<points.size();j=i++){
+        const auto a=points[j],b=points[i];const double dx=double(b.x)-a.x,dy=double(b.y)-a.y;double lo=0,hi=1;
+        const auto clip=[&](double p,double q){if(p==0)return q>=0;const double r=q/p;if(p<0)lo=(std::max)(lo,r);else hi=(std::min)(hi,r);return lo<=hi;};
+        if(clip(-dx,a.x-left)&&clip(dx,right-a.x)&&clip(-dy,a.y-top)&&clip(dy,bottom-a.y)){touches=true;return true;}
+        if((a.y>cy)!=(b.y>cy))if(cx<(double(b.x)-a.x)*(cy-a.y)/(double(b.y)-a.y)+a.x)inside=!inside;
+    }
+    touches=inside;return true;
+}
+
+
+namespace {bool LeafGroundStatus41(int s)
+{
+    if(s==44)return false;
+    if(s>=3&&s<=13)return s==4||s==5||s==6||s==8||s==11;
+    if(s>=16&&s<=24)return s==17||s==18||s==19||s==22;
+    return true; // Exact Lawnf.InLandStatus888D80, not a guessed status range.
+}}
+bool FusionShulkLeaf41Target(int s,bool mc,bool beforeDying,bool alive)
+{return !mc&&!beforeDying&&alive&&s!=1&&LeafGroundStatus41(s);}
+bool FusionShulkLeaf41CanHit(int s,bool mc,bool beforeDying,bool alive,bool tracking,bool currentTarget)
+{
+    // SmoothTrack={GroundFilter,TargetOnly,LifeOnly}; Free={GroundFilter}.
+    // CanSearch always asks Alive, whereas CanHit asks it only for LifeOnly.
+    return !mc&&LeafGroundStatus41(s)&&(!tracking||(currentTarget&&!beforeDying&&alive&&s!=1));
+}
+bool TryStepFusionShulkSmooth41(float current,float target,float velocity,float dt,float& degrees,float& nextVelocity)
+{
+    if(!std::isfinite(current)||!std::isfinite(target)||!std::isfinite(velocity)||!std::isfinite(dt)||dt<=0)return false;
+    float delta=target-current;delta-=(std::floor)(delta/360.f)*360.f;
+    delta=(std::clamp)(delta,0.f,360.f);if(delta>180.f)delta-=360.f;
+    const float destination=current+delta,omega=2.f/.15f,x=omega*dt;
+    const float decay=1.f/(1.f+x+.48f*x*x+.235f*x*x*x);
+    const float change=current-destination,temp=(velocity+omega*change)*dt;
+    float v=(velocity-omega*temp)*decay,result=destination+(change+temp)*decay;
+    if((destination-current>0.f)==(result>destination)){result=destination;v=(result-destination)/dt;}
+    if(!std::isfinite(result)||!std::isfinite(v))return false;degrees=result;nextVelocity=v;return true;
+}
+namespace {constexpr double leafSx=.7768318,leafSy=.7768319,leafOx=-.00829649*leafSx,leafOy=.006222397*leafSy,leafHw=1.29076*leafSx*.5,leafHh=1.302192*leafSy*.5;}
+bool TryMakeFusionShulkLeaf41Rect(double x,double y,double a,double py,FusionRecipientRect& out)
+{
+    if(!std::isfinite(x+y+a+py)||py<=0)return false;const double c=std::cos(a),s=std::sin(a);
+    const double hw=(std::abs(c)*leafHw+std::abs(s)*leafHh)*kFusionBasePixelsX,hh=(std::abs(s)*leafHw+std::abs(c)*leafHh)*py;
+    out={x+(c*leafOx-s*leafOy)*kFusionBasePixelsX-hw,y-(s*leafOx+c*leafOy)*py-hh,2*hw,2*hh};return true;
+}
+bool FusionShulkLeaf41Touches(double x,double y,double a,double py,std::span<const MiasmaPoint41> polygon,bool& touches)
+{
+    if(!std::isfinite(x+y+a+py)||py<=0||polygon.size()<3||polygon.size()>8)return false;
+    std::array<MiasmaPoint41,8> local;const double c=std::cos(a),s=std::sin(a);
+    for(size_t i=0;i<polygon.size();++i){const double dx=(polygon[i].x-x)/kFusionBasePixelsX,dy=-(polygon[i].y-y)/py;
+        local[i]={float(c*dx+s*dy),float(-s*dx+c*dy)};}
+    return FusionShulkBoxPolygon41(leafOx-leafHw,leafOy-leafHh,leafOx+leafHw,leafOy+leafHh,{local.data(),polygon.size()},touches);
+}
+
 bool IsFusionShulk268Kind(uint16_t k){return k==33||k==1177;}
 bool FusionShulk268Target(int s,int row,bool mc,bool collider,bool alive)
 {return !row&&!mc&&collider&&alive&&s>=0&&s<=24&&s!=1&&s!=3&&s!=7&&s!=9&&s!=10&&s!=12&&s!=16&&s<20;}

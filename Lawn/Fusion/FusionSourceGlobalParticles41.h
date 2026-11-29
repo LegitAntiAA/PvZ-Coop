@@ -10,6 +10,9 @@ struct NativeGlobalParticle41Binding {
     bool admitBySource=true; // false preserves an existing legacy source-kind route.
 };
 inline constexpr NativeGlobalParticle41Binding kNativeGlobalParticles41[]={
+    {41,9041,0x6029,"source41/star6/41/effect.json","c943eb7714514de3f1f482b5c7f375d95fff1b394b69f05bac54a44473ce5b30",false},
+    {45,9045,0x602d,"source41/star6/45/effect.json","e08137657c577c28fc5d19f590e6b360e558cf5d1479d9f797de16627597717c",false},
+    {14,9015,0x600e,"source41/pooled14/effect.json","70bfcf458e6401e96842bec3df5d867938fa8134ffde607abe20dd14407fe6bc",false},
     {11,9011,0x600b,"source41/11/effect.json","33e0202fabac1ac47f802dac54ec494346d799be3331b4777e02c65a256b09de",false},
     {17,8917,0x6011,"source41/17/effect.json","d0b7cd347229836459e3748f7e3fe85a499df9d60dce8aa2d1cfb91bccbea7c7"},
     {54,9014,0x6036,"source41/54/effect.json","4bd12fba93e19fc333c75ca8a3bfdf24490c2379c1b0568e91e90c459b16b222",false},

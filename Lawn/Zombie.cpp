@@ -5379,6 +5379,7 @@ void Zombie::Update()
     TOD_ASSERT(!mDead);
 
     mZombieAge++;
+    LawnFusion::UpdateNativeSourceBlows41(this);
     if(LawnFusion::FusionDriver363Kind(LawnFusion::GetNativeSourceZombieData(this)?LawnFusion::GetNativeSourceZombieData(this)->kind:0xffff)){const uint32_t uid=mBoard->mZombies.DataArrayGetID(this);auto* board=mBoard;auto* app=mApp;LawnFusion::UpdateNativeDriver363PendingDeath(this);if(app->mBoard!=board||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
     bool doUpdate = false;
     if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO && mZombieType == ZombieType::ZOMBIE_BOSS)

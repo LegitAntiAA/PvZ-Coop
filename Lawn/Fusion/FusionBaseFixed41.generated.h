@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace LawnFusion {
-enum class SourceFixed41Certificate : uint8_t { Held, Plant, Shooter, WallNut, Pot, ScaredyShroom };
+enum class SourceFixed41Certificate : uint8_t { Held, Plant, Shooter, WallNut, Pot, ScaredyShroom, Shulkflower, CactusUmbrella, EmeraldUmbrella };
 struct SourceFixed41Binding { uint16_t kind; SourceFixed41Certificate certificate; };
 inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {0,SourceFixed41Certificate::Shooter},
@@ -34,6 +34,7 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {30,SourceFixed41Certificate::Plant},
     {31,SourceFixed41Certificate::Plant},
     {32,SourceFixed41Certificate::Shooter},
+    {33,SourceFixed41Certificate::Shulkflower},
     {34,SourceFixed41Certificate::Plant},
     {35,SourceFixed41Certificate::Plant},
     {36,SourceFixed41Certificate::Shooter},
@@ -126,10 +127,12 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {913,SourceFixed41Certificate::WallNut},
     {914,SourceFixed41Certificate::Shooter},
     {915,SourceFixed41Certificate::Plant},
+    {916,SourceFixed41Certificate::EmeraldUmbrella},
     {917,SourceFixed41Certificate::Plant},
     {918,SourceFixed41Certificate::Plant},
     {919,SourceFixed41Certificate::Shooter},
     {922,SourceFixed41Certificate::WallNut},
+    {923,SourceFixed41Certificate::EmeraldUmbrella},
     {924,SourceFixed41Certificate::Shooter},
     {925,SourceFixed41Certificate::WallNut},
     {926,SourceFixed41Certificate::Shooter},
@@ -345,6 +348,7 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {1172,SourceFixed41Certificate::Shooter},
     {1173,SourceFixed41Certificate::Plant},
     {1176,SourceFixed41Certificate::Plant},
+    {1177,SourceFixed41Certificate::Shulkflower},
     {1178,SourceFixed41Certificate::Plant},
     {1179,SourceFixed41Certificate::Plant},
     {1180,SourceFixed41Certificate::Plant},
@@ -353,6 +357,7 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {1183,SourceFixed41Certificate::Shooter},
     {1184,SourceFixed41Certificate::Pot},
     {1185,SourceFixed41Certificate::Plant},
+    {1186,SourceFixed41Certificate::CactusUmbrella},
     {1187,SourceFixed41Certificate::Plant},
     {1188,SourceFixed41Certificate::Plant},
     {1189,SourceFixed41Certificate::WallNut},
@@ -381,6 +386,7 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {1215,SourceFixed41Certificate::WallNut},
     {1216,SourceFixed41Certificate::Shooter},
     {1217,SourceFixed41Certificate::Shooter},
+    {1218,SourceFixed41Certificate::Shulkflower},
     {1219,SourceFixed41Certificate::Shooter},
     {1220,SourceFixed41Certificate::Shooter},
     {1221,SourceFixed41Certificate::Plant},
@@ -542,6 +548,7 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {1412,SourceFixed41Certificate::Shooter},
     {1413,SourceFixed41Certificate::WallNut},
     {1415,SourceFixed41Certificate::Plant},
+    {1416,SourceFixed41Certificate::Shulkflower},
     {1417,SourceFixed41Certificate::Plant},
     {1418,SourceFixed41Certificate::Plant},
     {1419,SourceFixed41Certificate::Plant},

@@ -3,6 +3,8 @@
 #include "FusionNativeLadder355.h"
 #include "FusionNativeDryGround353.h"
 #include "FusionNativeDayZombie273Bridge.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNextZombie343Rules.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeSourceClock313.h"
@@ -207,11 +209,14 @@ bool PrepareDoll(Zombie* z)
     const auto* source=GetNativeSourceZombieData(z);uint16_t child=0;
     if(!Host(z)||!source||!TryGetFusionDayZombie273DollChild(source->kind,child)||
         !FusionDayZombie273DollCanFall(z->mBoard->mZombies.mSize,z->mBoard->mZombies.mMaxSize))return false;
-    // MoveSpawnedZombieToTargetRow3866B0 starts an8s MoveRow continuation.
-    // The existing1s Garlic presentation is NOT an equivalent replacement.
-    if(const auto* row=GetNativeZombieGarlicData(z);row&&row->phase==GarlicActionPhase::Moving)return false;
+    const bool source41=FusionUsesSource41Zombie(source->kind);
+    // Retain the231 continuation guard. Source6802A0/45A5C0 instead places a
+    // fresh child at parent.theZombieRow and axis.x; SetTransform aligns Shadow.
+    if(const auto* row=GetNativeZombieGarlicData(z);!source41&&row&&row->phase==GarlicActionPhase::Moving)return false;
     std::string error;
-    if(!EnsureNativeSourceZombieVisuals(z->mBoard,source->kind,&error)||!FxReady(z->mBoard,11,&error))return false;
+    if(source41&&(!NativeSourceDamage41WorldSupported(z->mBoard)||!CanRetireNativeSourceZombie313(z,2,&error)))return false;
+    if(!EnsureNativeSourceZombieVisuals(z->mBoard,source->kind,&error)||
+       !(source41?EnsureNativeNpc41Effect(z->mBoard,11,&error):FxReady(z->mBoard,11,&error)))return false;
     if(FindFusionDayZombie273Profile(child))return CanSpawnNativeDayZombie273(z->mBoard,child,&error);
     return FindFusionZombieProfile(child)&&GetNativeSourceZombieCarrier(child)>=0&&EnsureNativeSourceZombieVisuals(z->mBoard,child,&error);
 }
@@ -222,6 +227,14 @@ void FinishDoll(Zombie* parent,Zombie* child)
     // parent retirement. ConeFall's child is synchronously culled by Die(2);
     // only a pinned ownerDestroyedBeforeRender model proof may admit this path.
     // No stock cone particle or alternate NPC artwork is manufactured here.
+    const auto* identity=GetNativeSourceZombieData(parent);
+    if(identity&&FusionUsesSource41Zombie(identity->kind))
+    {
+        const auto id=parent->mNetId;
+        if(!RetireNativeSourceZombie313(parent,2))
+            LawnNet::NetTrace("Fusion SourceDoll41 retirement refused id=%u reason=2",id);
+        return; // Never fall back to legacy loot on a source retirement refusal.
+    }
     parent->DieWithLoot();
 }
 bool ProjectileHit(Zombie* z,int sourceType,int damage,float knockback)
@@ -298,7 +311,9 @@ bool CanSpawnNativeGrassZombie284(Board* b,uint16_t kind,std::string* error)
             return reject("Source family actual model/root/state dependency is unavailable.");
         if(FusionDayZombie273Pole(dependency)&&
             (Sexy::SOUND_GRASSSTEP<0||Sexy::SOUND_POLEVAULT<0||!FxReady(b,23,error)))return false;
-        if((FusionDayZombie273Doll(dependency)||dependency==6)&&!FxReady(b,11,error))return false;
+        if(FusionDayZombie273Doll(dependency)&&FusionUsesSource41Zombie(dependency))
+        {if(!EnsureNativeNpc41Effect(b,11,error))return false;}
+        else if((FusionDayZombie273Doll(dependency)||dependency==6)&&!FxReady(b,11,error))return false;
         if(dependency==100&&!FxReady(b,0,error))return false;
         if(dependency==101&&!FxReady(b,10,error))return false;
         if(dependency==102&&!FxReady(b,16,error))return false;
