@@ -6,6 +6,8 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind) && (kind==1319 || kind==1322 || kind==1412))return SEED_PEASHOOTER;
+
     switch(kind)
     {
     case 900:return SEED_HYPNOSHROOM;

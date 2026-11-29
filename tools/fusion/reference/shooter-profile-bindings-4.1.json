@@ -7,8 +7,8 @@
     "path": "tools/fusion/reference/source-foundation-4.1.json",
     "sha256": "44104d7b2204152ef5276810efc061d632a513f92592bc659be44da6ccf51b1f"
   },
-  "expectedKinds": 23,
-  "expectedProfiles": 24,
+  "expectedKinds": 26,
+  "expectedProfiles": 27,
   "profiles": [
     {
       "kind": 0,
@@ -502,6 +502,72 @@
       },
       "muzzleOffsetX": 0.1,
       "projectileKind": 0
+    },
+    {
+      "kind": 1319,
+      "enumName": "JalaPeashooter",
+      "scriptClass": "JalaPeashooter",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/JalaPeashooter.cs",
+      "stats": "Resources/data/plants/JalaPeashooter.asset",
+      "controller": "Resources/plants/peashooter/PeaShooter.controller",
+      "clip": "Resources/plants/peashooter/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 175,
+      "sourceEmission": "Shooter.Shoot1/Shoot2 position without offset",
+      "sourceGate": "Dormant until reviewed catalog activation"
+    },
+    {
+      "kind": 1322,
+      "enumName": "JalaGatling",
+      "scriptClass": "JalaPeashooter",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/JalaPeashooter.cs",
+      "stats": "Resources/data/plants/JalaGatling.asset",
+      "controller": "Resources/plants/gatlingpea/GatlingPea.controller",
+      "clip": "Resources/plants/gatlingpea/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "GatlingPea_head/Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 175,
+      "sourceEmission": "Shooter.Shoot1/Shoot2 position without offset",
+      "sourceGate": "Dormant until reviewed catalog activation"
+    },
+    {
+      "kind": 1412,
+      "enumName": "StarPea",
+      "scriptClass": "StarPea",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/StarPea.cs",
+      "stats": "Resources/data/plants/StarPea.asset",
+      "controller": "Resources/plants/peashooter/starpea/StarPea.controller",
+      "clip": "Resources/plants/peashooter/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 227,
+      "sourceEmission": "Shooter.Shoot1/Shoot2 position without offset",
+      "sourceGate": "Dormant until reviewed catalog activation"
     }
   ],
   "sourceFiles": [
@@ -514,8 +580,20 @@
       "sha256": "b24f105ae1d001612dc767af168fbd4b248a44d4c13089f145f73bc63dbd3f4b"
     },
     {
+      "path": "Resources/Plants/PeaShooter/JalaPeashooter/Gatling/GatlingPeaprefab.prefab",
+      "sha256": "f519533816ae287077309fce61e8b62096c5005909c93b5396bb231a579e72fd"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/JalaPeashooter/Peashooterprefab.prefab",
+      "sha256": "b6f78d3a4d71b4775dda751b34001cbceeda4f8626cbe8b6b6a4009c34194452"
+    },
+    {
       "path": "Resources/Plants/PeaShooter/Peashooterprefab.prefab",
       "sha256": "a3babba47aabbc4d89b22f9a581ee422f81f412f890a6e95c9b428501996a77e"
+    },
+    {
+      "path": "Resources/Plants/PeaShooter/StarPea/StarPeaprefab.prefab",
+      "sha256": "54c800ec6407bc18f9c946917cc850ca6b7a4eaab638ee9b570cfb621a03ffac"
     },
     {
       "path": "Resources/Plants/ScaredyShroom/ScaredyShroomprefab.prefab",
@@ -638,6 +716,14 @@
       "sha256": "bbb33d93c6fba5e4b26b6c633b4f7c04b7315e51fa25f9f6b3bea9af982e8eea"
     },
     {
+      "path": "Resources/data/plants/JalaGatling.asset",
+      "sha256": "78237528bb698b93bcbc901693382184aabe0d0b69b96be97da9109d3a4a7fde"
+    },
+    {
+      "path": "Resources/data/plants/JalaPeashooter.asset",
+      "sha256": "dbe350008e65e9e99336027e44e9b81a1754ed416389effe942dabafa6541f2c"
+    },
+    {
       "path": "Resources/data/plants/PeaPuff.asset",
       "sha256": "ca516715d7810cc43279e9fdef8245ffa863408103dd07b5519d6a6aceb19688"
     },
@@ -676,6 +762,10 @@
     {
       "path": "Resources/data/plants/SnowPeaShooter.asset",
       "sha256": "f3e1e108d6ce1cb5022baebdc39d04ca0fee5890702527e813710bf6fe80a2ed"
+    },
+    {
+      "path": "Resources/data/plants/StarPea.asset",
+      "sha256": "e629ec31dfdb500b429f8e6e4946e71f34db1113bfeeac952d2a6fc7ac850f38"
     },
     {
       "path": "Resources/data/plants/SuperFume.asset",
@@ -954,6 +1044,14 @@
       "sha256": "5178bc81c51e430d637330782adf6c021a3ddc7084ada6fdddd76b44da94dac8"
     },
     {
+      "path": "Resources/plants/peashooter/starpea/StarPea.controller",
+      "sha256": "aec6d20bd69c59b93d6e19519ac27d870a7574a31fd8e45d93a9831985040732"
+    },
+    {
+      "path": "Resources/plants/peashooter/starpea/StarPea.controller.meta",
+      "sha256": "c8eb586c6a336bc99815ac7bc2e379f29b8960e5ebc719fb10bd1f37e66a00e8"
+    },
+    {
       "path": "Resources/plants/scaredyshroom/ScaredyShroom.controller",
       "sha256": "9962d647c045b639b792614c533ccc77ea984cbae1ebbef2c671163951b6d19c"
     },
@@ -1106,6 +1204,14 @@
       "sha256": "4301d38c787adb8663d7e2949be43f1f97c396fe476aa4d7b75c60bf44989063"
     },
     {
+      "path": "Scripts/Assembly-CSharp/JalaPeashooter.cs",
+      "sha256": "5ee8afcab291feec0c36723938596257be313076f9677d40a2a8d5668ed4305a"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/JalaPeashooter.cs.meta",
+      "sha256": "8b78c4573849b1633fca483e455fdf1638fe93f2cd887b1d7995c4d1f7a4117f"
+    },
+    {
       "path": "Scripts/Assembly-CSharp/PeaShooter.cs",
       "sha256": "3709762af5dcabbb26e9fbcedaf30349f387d7087002ebdd2f0843153152f725"
     },
@@ -1176,6 +1282,14 @@
     {
       "path": "Scripts/Assembly-CSharp/SnowPeaShooter.cs.meta",
       "sha256": "0cf27c21b36e8e4fc95304808bcdb16c56aad04bd8f10f88c4fbbc37142a62bd"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/StarPea.cs",
+      "sha256": "269f53da0c0dbec47e76f1cd5e0ef3e1c04a2dcde631d10b102737bb1da92e5c"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/StarPea.cs.meta",
+      "sha256": "570636d47705c65102dc20cfc61682073020cbda6593be7fd298c403b473ab6f"
     },
     {
       "path": "Scripts/Assembly-CSharp/SuperHypno.cs",

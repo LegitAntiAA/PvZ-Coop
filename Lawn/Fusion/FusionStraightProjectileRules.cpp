@@ -28,14 +28,40 @@ constexpr FusionStraightProjectileProfile profiles[] = {
     {97, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .48764962*1.7*pixelsX, .19262436*1.7*pixelsY,
         -.0044807494*1.7*pixelsX, -.007438913*1.7*pixelsY, true, 0},
+    // Exact source root BoxCollider2D .4x.4, identity TRS. Field-Y projection
+    // is applied by the native query on6-row terrain, as for the other source boxes.
+    {175, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
+    {227, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, false, 0},
     {18, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,
         3.5532758*.10968053*pixelsX, 1.4299067*.10968053*pixelsY,
         -.036273837*.10968053*pixelsX, .07308346*.10968053*pixelsY, false, 2}
 };
 }
 
+bool FusionSource41SharedProjectile(uint16_t kind)
+{
+    return kind==175 ? FusionUsesSource41Plant(1319)||FusionUsesSource41Plant(1322) :
+        kind==227 && FusionUsesSource41Plant(1412);
+}
+bool TryGetFusionSource41StarBurst(int tick,int age,unsigned& burst)
+{
+    if(tick<0 || age<0 || (tick&1))return false;
+    const int64_t birth=int64_t(tick)-age;
+    const auto half=[](int64_t value){return value>=0?value/2:-((-value+1)/2);};
+    const int64_t callbacks=half(tick)-half(birth);
+    if(callbacks<10 || callbacks>110 || (callbacks-10)%25)return false;
+    burst=unsigned((callbacks-10)/25);return true;
+}
+bool TryGetFusionSource41StarBurstAngle(unsigned ray,float& radians)
+{
+    if(ray>=5)return false;
+    radians=float(-36+72*int(ray))*.017453292f;return true;
+}
 const FusionStraightProjectileProfile* FindFusionStraightProjectileProfile(uint16_t kind)
 {
+    if ((kind==175 || kind==227) && !FusionSource41SharedProjectile(kind)) return nullptr;
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;
 }

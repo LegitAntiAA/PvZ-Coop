@@ -168,7 +168,7 @@ bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& erro
     if(kind==75&&!EnsureSpriteOverlay75(board,error))return false;
     if(kind==23)
         return WorldDefinition(board,5066,(ResourceRoot()/"zombies270"/"5066"/"effect.json").string(),error)!=nullptr;
-    if(kind==19||kind==21||kind==30)
+    if(kind==19||kind==21||kind==30||kind==44||kind==116)
         return WorldDefinition(board,kind,(ResourceRoot()/"source41"/std::to_string(kind)/"effect.json").string(),error)!=nullptr;
     if(kind==19||kind==21||kind==30||kind==75||kind==76||kind==77||kind==24||kind==97||kind==0||kind==10||kind==11||kind==16||kind==18||kind==32||kind==34||kind==35||kind==36||kind==41||kind==42||kind==49||kind==51||kind==54||kind==62||kind==63||kind==64||kind==99||kind==100||(kind>=2000&&kind<2100))
     {const auto path=kind<2000?ResourceRoot()/ ("source-"+std::to_string(kind))/"effect.json":ResourceRoot()/"embedded269"/std::to_string(kind)/"effect.json";
@@ -424,6 +424,8 @@ int NativeSourceEffectParticle269(uint16_t kind)
     case 19:return PARTICLE_FUSION_SOURCE19;
     case 21:return PARTICLE_FUSION_SOURCE21;
     case 30:return PARTICLE_FUSION_SOURCE30;
+    case 44:return PARTICLE_FUSION_SOURCE44;
+    case 116:return PARTICLE_FUSION_SOURCE116;
     case 23:return PARTICLE_FUSION_SOURCE23;
     case 75:return PARTICLE_FUSION_SOURCE75;
     case 76:return PARTICLE_FUSION_SOURCE76;
@@ -450,7 +452,7 @@ int NativeSourceEffectParticle269(uint16_t kind)
 }
 bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 {
-    for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
+    for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,44,116,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
         if(NativeSourceEffectParticle269(candidate)==effect){kind=candidate;return true;}
     return false;
 }

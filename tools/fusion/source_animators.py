@@ -20,6 +20,13 @@ def pea0_external_ui_closure(audit, source, assets, read, dump, metadata, by_va)
     contract = json.loads(source('closureContract'))
     allowed_roots={0:'PeaShooter',902:'UltimateTorch'}
     binding=audit['runtimeClassBinding'];class_name=allowed_roots.get(binding['kind'])
+    family=None
+    if class_name is None and audit.get('reviewedEmptyHudFamily'):
+        family=json.loads(source('emptyHudFamily'))
+        if family.get('schema')!=1 or family['runtimeClassBinding']!=binding or family['sourcePrefabSha256']!=audit['sourcePrefabSha256']:
+            raise ValueError('reviewed empty-HUD family identity differs')
+        class_name=binding['className']
+
     if class_name is None or binding!={'kind':binding['kind'],'className':class_name} or scope!={'kind':binding['kind'],'className':class_name,'initialRegisteredTargets':[],'parentField':'UIParent'}:
         raise ValueError('ordinary Pea0 UI scope differs')
     if contract['sourcePrefabSha256'] != audit['sourcePrefabSha256'] or contract['profile'] != 'ordinary-default-'+class_name+'-4.1':
@@ -90,6 +97,20 @@ def pea0_external_ui_closure(audit, source, assets, read, dump, metadata, by_va)
     hashes = {row['method']: hashlib.sha256(body['decompiled_code'].encode()).hexdigest() for row, body in by_va.values()}
     if hashes != contract['methodCodeHashes']:
         raise ValueError('ordinary Pea0 closure body set differs')
+    if family is not None:
+        base_raw=source('baseClosureContract');base=json.loads(base_raw)
+        if family['baseClosureSha256']!=hashlib.sha256(base_raw).hexdigest() or family['methodCodeHashes']!=hashes:
+            raise ValueError('reviewed empty-HUD shared body proof differs')
+        safe={0x180365650,0x180310b60,0x1803662d0,0x180366530,0x180366520,0x1827cfdd0,0x1827e5260,0x181687cc0,0x1827cf1c0,0x1827d82a0,0x18289ecd0,0x18031b4a0}
+        known={int(r['address'],16):r for r in base['leaves']}
+        for leaf in contract['leaves']:
+            va=int(leaf['address'],16);prior=known.get(va)
+            if prior is None or leaf['rawName']!=prior['rawName'] or leaf['sharedMethodAliases']!=prior['sharedMethodAliases']:
+                raise ValueError('empty-HUD family has unreviewed leaf identity')
+            for caller in leaf['callers']:
+                shared=base['methodCodeHashes'].get(caller)==hashes.get(caller)
+                if not shared and va not in safe:raise ValueError('new startup body has unreviewed hierarchy capability')
+
     leaves = {}
     for leaf in contract['leaves']:
         va = int(leaf['address'], 16)
@@ -107,7 +128,7 @@ def pea0_external_ui_closure(audit, source, assets, read, dump, metadata, by_va)
     indirect = {'HealthSlider$$UpdateText', 'HealthSlider$$set_HealthValue'}
     public = {'profile': contract['profile'], 'initialRegisteredTargets': [], 'parent': 'Board.UIParent',
               'healthHudSha256': hashlib.sha256(hud.read_bytes()).hexdigest(), 'completeRegistrationCallers': 54,
-              'scope': 'ordinary default Pea0 startup only; external HealthHUD receivers and zero-entry delegate loop; no arbitrary Func target admitted' if class_name=='PeaShooter' else 'ordinary default UltimateTorch startup only; same external HealthHUD and inherited empty registration hook; no arbitrary Func target admitted'}
+              'scope': 'ordinary default Pea0 startup only; external HealthHUD receivers and zero-entry delegate loop; no arbitrary Func target admitted' if class_name=='PeaShooter' else 'ordinary default UltimateTorch startup only; same external HealthHUD and inherited empty registration hook; no arbitrary Func target admitted' if class_name=='UltimateTorch' else 'reviewed source startup family; exact inherited empty HUD registration hook; new bodies restricted to already-reviewed non-hierarchy primitives'}
     return leaves, indirect, public
 
 

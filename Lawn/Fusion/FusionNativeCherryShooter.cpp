@@ -97,6 +97,9 @@ void InitializeNativeCherryShooter(Plant* plant)
     if (!definition || !definition->hasStats || definition->maxHealth <= 0) return;
     plant->mPlantHealth = plant->mPlantMaxHealth = definition->maxHealth;
     if (!InitializeNativeShooterTiming(plant, *FindFusionShooterTimingProfile(data->kind), false)) return;
+    // Shared4.1 Awake sets the one-shot AttributeCountdown15. AttributeEvent
+    // is the inherited empty callback for these two non-upgrade Jala leaves.
+    if(FusionUsesSource41Plant(data->kind) && (data->kind==1319 || data->kind==1322))plant->mStateCountdown=1500;
     LawnNet::NetTrace("Fusion native CherryShooter init id=%u health=%d launch=%d animationSpeed=%.9g",
         plant->mNetId, plant->mPlantMaxHealth, plant->mLaunchCounter, data->animationSpeed);
 }
@@ -280,6 +283,11 @@ bool GetNativeTimedPeaProjectileRect(const Projectile* projectile, Sexy::Rect& r
         rect = Sexy::Rect(0,0,0,0);
         return true;
     }
+    if(FusionSource41SharedProjectile(data->kind))
+    {
+        const double ratio=GetNativeFusionPixelsY(projectile->mBoard)/kFusionBasePixelsY;
+        bounds.y=y+(bounds.y-y)*ratio;bounds.height*=ratio;
+    }
     const int left = static_cast<int>(std::floor(bounds.x)), top = static_cast<int>(std::floor(bounds.y));
     rect = Sexy::Rect(left, top, static_cast<int>(std::ceil(bounds.x+bounds.width))-left,
         static_cast<int>(std::ceil(bounds.y+bounds.height))-top);
@@ -314,11 +322,13 @@ bool NativeTimedPeaProjectileExpired(const Projectile* projectile)
     if (!GetNativeTimedPeaProjectileCenter(projectile, x, y)) return true;
     Board* board = projectile->mBoard;
     const double sourceX = SourceProjectileX(projectile,x);
-    const double sourceY = 2.3-(y-(projectile->mBoard->GridToPixelY(0,0)+50))/(100.0/1.67);
+    const bool shared41=FusionSource41SharedProjectile(GetNativeProjectileData(projectile)->kind);
+    const double sourcePixelsY=shared41?GetNativeFusionPixelsY(projectile->mBoard):100.0/1.67;
+    const double sourceY = 2.3-(y-(projectile->mBoard->GridToPixelY(0,0)+50))/sourcePixelsY;
     // Source Board.Awake/SetBoundaries0x180312620/0x18031C5A0; NativeFusion
     // descriptor fixes10x5. Original bullets add+1 in Awake and+1 in MoveDie.
     const double maxX = 1.35*(board->GetColumnCount()-1)-4.8+1.85;
-    const double minY = 2.3-1.67*(kNativeFusionRows-1)-0.6;
+    const double minY = shared41?2.3-(100.0/sourcePixelsY)*(GetNativeFusionRowCount(board)-1)-.6:2.3-1.67*(kNativeFusionRows-1)-0.6;
     return FusionStraightProjectileExpired(*FindFusionStraightProjectileProfile(GetNativeProjectileData(projectile)->kind),
         sourceX, sourceY, projectile->mProjectileAge, -10.0, maxX, minY, 6.5, GetNativeProjectileData(projectile)->specialType);
 }

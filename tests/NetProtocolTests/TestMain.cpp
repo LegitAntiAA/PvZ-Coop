@@ -23,6 +23,7 @@ int RunFusionNextZombie343Tests(int&);
 #include "FusionCatalogTests.h"
 #include "FusionAlmanac41Tests.h"
 #include "FusionSource41CohortTests.h"
+#include "FusionSource41Next3Tests.h"
 #include "FusionCherryTests.h"
 #include "FusionPotatoTests.h"
 #include "FusionCherryShooterTests.h"
@@ -1113,6 +1114,9 @@ int main(int argc, char** argv)
 	const auto aFusionSource41Result = RunFusionSource41CohortTests();
 	gChecks += aFusionSource41Result.mChecks;
 	gFailures += aFusionSource41Result.mFailures;
+	const auto aFusionSource41Next3Result=RunFusionSource41Next3Tests();
+	gChecks+=aFusionSource41Next3Result.mChecks;
+	gFailures+=aFusionSource41Next3Result.mFailures;
 	const auto aFusionCherryResult = RunFusionCherryTests();
 	gChecks += aFusionCherryResult.mChecks;
 	gFailures += aFusionCherryResult.mFailures;

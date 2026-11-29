@@ -25,6 +25,12 @@ struct FusionStraightProjectileRect
 };
 
 const FusionStraightProjectileProfile* FindFusionStraightProjectileProfile(uint16_t kind);
+// Source4.1 reviewed ordinary emitter payloads. Catalog activation remains Root-owned.
+bool FusionSource41SharedProjectile(uint16_t kind);
+// Global50Hz source callbacks projected onto the native100Hz actor age.
+// False never changes output; no phase clock or per-actor cache is introduced.
+bool TryGetFusionSource41StarBurst(int boardTick, int projectileAge, unsigned& burst);
+bool TryGetFusionSource41StarBurstAngle(unsigned ray, float& radians);
 bool FusionStraightProjectileMetadataValid(uint16_t kind, ProjectileType nativeType, int damage, int sunOnHit);
 // Kind0 retains the existing native pea rectangle and returns false here.
 bool TryMakeFusionStraightProjectileRect(const FusionStraightProjectileProfile& profile,

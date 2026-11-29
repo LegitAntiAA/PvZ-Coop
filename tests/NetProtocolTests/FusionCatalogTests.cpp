@@ -22,10 +22,10 @@ FusionCatalogTestResult RunFusionCatalogTests()
     using namespace LawnFusion;
     result = {};
     std::printf("[ RUN      ] Fusion.SourceCatalogAndDirectionalRecipes\n");
-    CHECK(FusionPlantCount() == 286);
+    CHECK(FusionPlantCount() == 289);
     CHECK(FusionZombieCount() == 94);
-    CHECK(FusionBulletCount() == 103);
-    CHECK(FusionPlantAlmanacCount() == 281);
+    CHECK(FusionBulletCount() == 105);
+    CHECK(FusionPlantAlmanacCount() == 284);
     CHECK(FusionZombieAlmanacCount() == 88);
     size_t emptyPlantCost = 0;
     for (size_t i = 0; i < FusionPlantAlmanacCount(); ++i)
@@ -146,10 +146,10 @@ FusionCatalogTestResult RunFusionCatalogTests()
     CHECK(std::strcmp(FusionFindPlantAlmanac(1000)->nameUtf8,"Solar-shooter")==0);
     CHECK(FusionFindPlantAlmanac(1000)!=FusionFindReferencePlantAlmanac231(1000));
     const int source41Ids[]={0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,
-        1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182};
+        1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182,1319,1322,1412};
     size_t source41Count=0;
     for(size_t i=0;i<FusionPlantCount();++i)source41Count+=FusionUsesSource41Plant(FusionPlantAt(i)->id)?1:0;
-    CHECK(source41Count==29);
+    CHECK(source41Count==32);
     for(int id:source41Ids)CHECK(FusionUsesSource41Plant(id));
     for(int id:{-1,1,22,934,1030,1047,1062,1396,1397,65535,65536})CHECK(!FusionUsesSource41Plant(id));
     CHECK(std::strcmp(FusionFindPlant(934)->enumName,"SolarCabbage")==0);
@@ -166,7 +166,7 @@ FusionCatalogTestResult RunFusionCatalogTests()
     for (int unknownStats : {257, 258, 800})
         CHECK(FusionFindPlant(unknownStats) && !FusionFindPlant(unknownStats)->hasStats);
 
-    CHECK(GetFusionRecipeCount() == 410);
+    CHECK(GetFusionRecipeCount() == 416);
     const auto* recipes = GetFusionRecipes();
     for (size_t i = 0; i < GetFusionRecipeCount(); ++i)
     {
@@ -177,6 +177,24 @@ FusionCatalogTestResult RunFusionCatalogTests()
             CHECK(recipes[i - 1].existing < recipe.existing ||
                 (recipes[i - 1].existing == recipe.existing && recipes[i - 1].used < recipe.used));
     }
+    CHECK(FusionReferencePlantAlmanacCount231()==281);
+    const int appended[]={1319,1322,1412};
+    for(size_t i=0;i<3;++i)
+    {
+        CHECK(FusionPlantAt(286+i)->id==appended[i]);
+        CHECK(FusionPlantAlmanacAt(281+i)->id==appended[i]);
+        CHECK(!FusionFindReferencePlant231(appended[i]));
+        CHECK(!FusionFindReferencePlantAlmanac231(appended[i]));
+    }
+    for(const auto& r:{FusionRecipe{0,16,1319},FusionRecipe{16,0,1319},FusionRecipe{1032,16,1322},
+        FusionRecipe{16,1032,1322},FusionRecipe{0,23,1412},FusionRecipe{23,0,1412}})
+        CHECK(FindFusionRecipe(r.existing,r.used)&&FindFusionRecipe(r.existing,r.used)->result==r.result);
+    CHECK(!FindFusionRecipe(0,1321)&&!FindFusionRecipe(1320,1030)&&!FindFusionRecipe(1319,1090));
+    CHECK(FusionFindPlant(1319)->damage==30&&FusionFindPlant(1319)->sunCost==225);
+    CHECK(FusionFindPlant(1322)->damage==30&&FusionFindPlant(1322)->sunCost==525);
+    CHECK(FusionFindPlant(1412)->damage==20&&FusionFindPlant(1412)->sunCost==225);
+    CHECK(FusionFindBullet(175)&&FusionFindBullet(227));
+    CHECK(!FusionFindBullet(153)&&!FusionFindPlant(1320));
     const auto* basic = FindFusionRecipe(0, 1);
     CHECK(basic && basic->result == 1000);
     const auto* asymmetric = FindFusionRecipe(6, 0);

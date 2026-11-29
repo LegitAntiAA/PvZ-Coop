@@ -21,7 +21,7 @@ using Json = nlohmann::json;
 namespace fs = std::filesystem;
 FusionAlmanac41TestResult result;
 constexpr int ids[] = {0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,
-    1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182};
+    1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182,1319,1322,1412};
 void Check(bool ok,const char* expression,int line)
 {
     ++result.mChecks;
@@ -82,15 +82,15 @@ struct Fixture
             for(const auto& file:fs::directory_iterator(catalog))
             {
                 const auto name=file.path().filename().string();
-                if(file.is_regular_file()&&(name=="almanac.json"||name=="almanac.source41.en.29.json"||
-                    name=="almanac.source41.ru.29.json"||(name.rfind("almanac.ru.",0)==0&&file.path().extension()==".json")))
+                if(file.is_regular_file()&&(name=="almanac.json"||name=="almanac.source41.en.json"||
+                    name=="almanac.source41.ru.json"||(name.rfind("almanac.ru.",0)==0&&file.path().extension()==".json")))
                     fs::copy_file(file.path(),root/file.path().filename());
             }
         }
         catch(...){std::error_code ignored;fs::remove_all(root,ignored);throw;}
     }
     ~Fixture(){std::error_code ignored;fs::remove_all(root,ignored);}
-    fs::path Overlay(const char* language)const{return root/(std::string("almanac.source41.")+language+".29.json");}
+    fs::path Overlay(const char* language)const{return root/(std::string("almanac.source41.")+language+".json");}
 };
 bool Matches(const FusionAlmanacTranslation* text,const Json& row)
 {
@@ -109,7 +109,7 @@ Json CompleteLegacyEnglish(const fs::path& catalog)
 {
     Json book={{"schema",1},{"language","en"},{"sourceCatalogSha256",Sha256(catalog/"almanac.json")},
         {"groups",{{"plants",Json::array()},{"zombies",Json::array()}}}};
-    for(size_t i=0;i<FusionPlantAlmanacCount();++i)
+    for(size_t i=0;i<FusionReferencePlantAlmanacCount231();++i)
     {
         const auto* current=FusionPlantAlmanacAt(i);
         const auto* legacy=FusionFindReferencePlantAlmanac231(current->id);
@@ -134,10 +134,10 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
     try
     {
         const auto catalog=CatalogDirectory(catalogDirectory);
-        const auto ruOverlay=Read(catalog/"almanac.source41.ru.29.json");
-        const auto enOverlay=Read(catalog/"almanac.source41.en.29.json");
+        const auto ruOverlay=Read(catalog/"almanac.source41.ru.json");
+        const auto enOverlay=Read(catalog/"almanac.source41.en.json");
         CHECK(ruOverlay.at("entries").size()==std::size(ids));CHECK(enOverlay.at("entries").size()==std::size(ids));
-        Test("ActualBundledRussian29",[&]
+        Test("ActualBundledRussianCohort",[&]
         {
             Fixture f(catalog);FusionAlmanacTextProvider provider;std::string error;
             CHECK(provider.Load(f.root.string(),error));CHECK(error.empty());
@@ -145,7 +145,7 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             CHECK(provider.FindRussian(FusionPortraitGroup::Plants,1)!=nullptr);
             CHECK(provider.FindRussian(FusionPortraitGroup::Zombies,0)!=nullptr);
         });
-        Test("CompleteLegacyEnglishThenExactCurrent29",[&]
+        Test("CompleteLegacyEnglishThenExactCurrentCohort",[&]
         {
             Fixture f(catalog);const auto book=CompleteLegacyEnglish(f.root);const auto path=f.root/"legacy.en.json";Write(path,book);
             FusionAlmanacTextProvider provider;std::string error;CHECK(provider.LoadLocalized(f.root.string(),"en",path.string(),error));

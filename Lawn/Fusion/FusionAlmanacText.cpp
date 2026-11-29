@@ -82,7 +82,7 @@ bool SameText(const FusionAlmanacTranslation& a, const FusionAlmanacTranslation&
 void ApplySource41Overlay(const std::filesystem::path& root,const char* locale,
     std::map<uint32_t,FusionAlmanacTranslation>& entries)
 {
-    std::ifstream input(root/(std::string("almanac.source41.")+locale+".29.json"));
+    std::ifstream input(root/(std::string("almanac.source41.")+locale+".json"));
     if(!input)throw std::runtime_error("missing source4.1 almanac overlay");
     const auto book=nlohmann::json::parse(input);
     if(book.at("schema")!=1||book.at("sourceVersion")!="4.1"||book.at("language")!=locale||book.at("group")!="plants")
@@ -202,7 +202,7 @@ bool FusionAlmanacTextProvider::LoadLocalized(const std::string& directory, cons
         for (const auto group : {FusionPortraitGroup::Plants, FusionPortraitGroup::Zombies})
         {
             const std::string groupName = group == FusionPortraitGroup::Plants ? "plants" : "zombies";
-            const auto expected = group == FusionPortraitGroup::Plants ? FusionPlantAlmanacCount() : FusionZombieAlmanacCount();
+            const auto expected = group == FusionPortraitGroup::Plants ? FusionReferencePlantAlmanacCount231() : FusionZombieAlmanacCount();
             const auto& rows = groups.at(groupName);
             if (!rows.is_array() || rows.size() != expected)
                 throw std::runtime_error("English almanac group coverage mismatch: "+groupName);

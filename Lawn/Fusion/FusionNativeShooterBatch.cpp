@@ -1,6 +1,9 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativeStar269.h"
+#include "FusionNativeAction266.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionNativeShooter267.h"
 #include "FusionNative.h"
@@ -353,6 +356,61 @@ void TrackLanternStar(Projectile* p)
     if(distance>0){p->mVelX=float(dx/distance*5*kFusionBasePixelsX*.01);p->mVelY=float(-dy/distance*5*kFusionBasePixelsY*.01);}
     p->mRotation=float(-std::atan2(dy,dx));
 }
+bool ProbeNext3()
+{const auto* f=std::getenv("PVZ_COOP_SMOKE_FUSION_SOURCE41_NEXT3");return f&&f[0]=='1'&&!f[1];}
+void ProbeJalaNext3(Projectile* p,Zombie* target,const char* phase)
+{
+    if(!ProbeNext3())return;const auto* c=GetNativeContext(p->mBoard);const auto* action=GetNativeZombieActionData(target);
+    LawnNet::NetTrace("SMOKE_NEXT3_JALA epoch=%u projectile=%u target=%u phase=%s hp=%d jala=%d",c?c->epoch:0,p->mNetId,target->mNetId,phase,target->mBodyHealth,action&&action->jalaedOnDeath?1:0);
+}
+void Source41Impact(Projectile* p,Zombie* target)
+{
+    const auto data=*GetNativeProjectileData(p);
+    // Source Bullet_pea_jala.SetJalaed precedes TakeDamage, so its ordinary
+    // Jala damage policy sees the status during this same hit.
+    if(target)
+    {
+        if(data.kind==175){ProbeJalaNext3(p,target,"beforeJala");ApplyNativeAction266Jalaed(target);ProbeJalaNext3(p,target,"preDamage");}
+        target->TakeDamage(data.damage,0U);
+        if(data.kind==175)ProbeJalaNext3(p,target,"postDamage");
+    }
+    SpawnNativeSourceEffect269(p->mBoard,data.kind==175?116:44,p->mPosX+20,
+        p->mPosY+p->mPosZ+20,p->mRenderOrder+1,true);
+    if(!target)(void)RandRangeInt(0,2);
+    else if(target->mShieldType!=SHIELDTYPE_NONE)(void)RandRangeInt(14,15);
+    else if(target->mHelmType==HELMTYPE_TRAFFIC_CONE||target->mHelmType==HELMTYPE_FOOTBALL)
+    {(void)RandRangeInt(0,2);(void)RandRangeInt(12,13);}
+    else if(target->mHelmType!=HELMTYPE_NONE)(void)RandRangeInt(14,15);
+    else(void)RandRangeInt(0,2);
+    if(target)p->PlayImpactSound(target);else p->mApp->PlayFoley(FOLEY_SPLAT);
+}
+void Source41StarBurst(Projectile* parent)
+{
+    unsigned burst=0;if(!TryGetFusionSource41StarBurst(parent->mBoard->mMainCounter,parent->mProjectileAge,burst))return;
+    auto* b=parent->mBoard;const auto inherited=*GetNativeProjectileData(parent);
+    if(b->mProjectiles.mSize+5>b->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(b,39))return;
+    std::vector<Projectile*> staged;staged.reserve(5);bool complete=true;
+    const float x=parent->mPosX+20,y=parent->mPosY+parent->mPosZ+20;
+    for(unsigned ray=0;ray<5;++ray)
+    {
+        float angle=0;TryGetFusionSource41StarBurstAngle(ray,angle);
+        // Source Free5 has the same free planar velocity contract as native
+        // canonical Free2; preserve that explicit semantic mapping locally.
+        auto data=inherited;data.kind=39;data.specialType=2;
+        auto* child=b->AddProjectile(int(x-20),int(y-20),parent->mRenderOrder,parent->mRow,PROJECTILE_PEA);
+        if(!child){complete=false;break;}
+        staged.push_back(child);child->mProjectileType=PROJECTILE_STAR;child->mMotionType=MOTION_STAR;
+        child->mPosX=x-20;child->mPosY=y-20;child->mPosZ=0;child->mX=int(child->mPosX);child->mY=int(child->mPosY);child->mShadowY=y;
+        child->mVelX=float(6*std::cos(angle)*kFusionBasePixelsX*.01);
+        child->mVelY=float(-6*std::sin(angle)*GetNativeFusionPixelsY(b)*.01);
+        child->mVelZ=child->mAccZ=0;child->mRotation=-angle;child->mRotationSpeed=0;
+        child->mDamageRangeFlags=parent->mDamageRangeFlags;
+        if(!AttachNativeProjectile(b,child,data)){complete=false;break;}
+    }
+    if(!complete || staged.size()!=5)
+    {for(auto* child:staged)child->Die();return;}
+    if(ProbeNext3()){const auto* c=GetNativeContext(b);LawnNet::NetTrace("SMOKE_NEXT3_BURST epoch=%u parent=%u burst=%u children=%u,%u,%u,%u,%u sourceFree=5 nativeFree=2 age=%d tick=%d damage=%d",c?c->epoch:0,parent->mNetId,burst,staged[0]->mNetId,staged[1]->mNetId,staged[2]->mNetId,staged[3]->mNetId,staged[4]->mNetId,parent->mProjectileAge,b->mMainCounter,inherited.damage);}
+}
 void Retire(Projectile* p)
 {
     if(auto* c=GetNativeContext(p->mBoard))c->rollingHits.erase(p->mBoard->mProjectiles.DataArrayGetID(p));
@@ -525,7 +583,7 @@ bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
     if(IsNativeShooter267Projectile(p))return true;
     const auto* d=GetNativeProjectileData(p);if(!d)return false;
-    const bool family=(d->kind==39&&NativeProjectileValidationDamage369(*d)==40)||d->kind==3||d->kind==23||d->kind==38||d->kind==40||d->kind==100||d->kind==11||d->kind==90||d->kind==108||d->kind==46||d->kind==92||d->kind==95||d->kind==102||
+    const bool family=FusionSource41SharedProjectile(d->kind)||(d->kind==39&&NativeProjectileValidationDamage369(*d)==40)||d->kind==3||d->kind==23||d->kind==38||d->kind==40||d->kind==100||d->kind==11||d->kind==90||d->kind==108||d->kind==46||d->kind==92||d->kind==95||d->kind==102||
         ((d->kind==0||d->kind==15||d->kind==97)&&d->specialType>=15);
     // Admission is shared with allocation and FNS, including IceTorch stamps
     // on unheated cold payloads and heated Rage projectiles retaining way15.
@@ -537,6 +595,7 @@ bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
     if(IsNativeShooter267Projectile(p))return GetNativeShooter267ProjectileRect(p,rect);
     if(!IsNativeShooterBatchProjectile(p))return false;const auto* d=GetNativeProjectileData(p);
+    if(FusionSource41SharedProjectile(d->kind))return GetNativeTimedPeaProjectileRect(p,rect);
     if(d->kind==108)return GetNativeSource41ProjectileRect(p,rect);
     FusionRecipientRect r;
     if(d->kind==46||d->kind==40||d->kind==39)
@@ -562,6 +621,7 @@ bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 bool NativeShooterBatchProjectileExpired(const Projectile* p)
 {
     if(!IsNativeShooterBatchProjectile(p))return false;const auto* d=GetNativeProjectileData(p);auto* b=p->mBoard;
+    if(FusionSource41SharedProjectile(d->kind))return NativeTimedPeaProjectileExpired(p);
     if(d->kind==92&&p->mProjectileAge>75)return true;
     const double x=(p->mPosX+20-b->GetCellCenterX(0,0))/kFusionBasePixelsX-4.8;
     const double y=2.3-(p->mPosY+p->mPosZ+20-(b->GridToPixelY(0,0)+50))/kFusionBasePixelsY;
@@ -574,12 +634,20 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
     if(!IsNativeShooterBatchProjectile(p))return false;if(!Host(p)||p->mDead)return true;
     if(MoveNativeSource41Projectile(p))return true;
     if(NativeShooterBatchProjectileExpired(p)){Retire(p);return true;}
+    if(FusionSource41SharedProjectile(GetNativeProjectileData(p)->kind))
+    {
+        p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY+=p->mVelY;
+        if(GetNativeProjectileData(p)->kind==227)Source41StarBurst(p);
+        return true;
+    }
     if(GetNativeProjectileData(p)->kind==40)TrackLanternStar(p);
     p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY+=p->mVelY;return true;
 }
 bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 {
     if(IsNativeShooter267Projectile(p))return NativeShooter267ProjectileCanHit(p,z);
+    if(const auto* data=GetNativeProjectileData(p);data&&FusionSource41SharedProjectile(data->kind))
+        return z&&!NativeWater268ZombieCaptured(z)&&NativeTimedPeaProjectileCanHit(p,z);
     if(!IsNativeShooterBatchProjectile(p)||!Normal(z)||p->mBoard!=z->mBoard)return false;
     const auto* d=GetNativeProjectileData(p);
     if((d->kind==100||d->kind==102)&&d->specialType==18)return true;
@@ -590,6 +658,11 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
     if(IsNativeShooter267Projectile(p))return ApplyNativeShooter267ProjectileImpact(p,z);
     if(!IsNativeShooterBatchProjectile(p))return false;if(!Host(p)||p->mDead)return true;
+    if(FusionSource41SharedProjectile(GetNativeProjectileData(p)->kind))
+    {
+        if(z&&!NativeShooterBatchProjectileCanHit(p,z))return true;
+        Source41Impact(p,z);Retire(p);return true;
+    }
     if(!z)
     {
         const auto data=*GetNativeProjectileData(p);

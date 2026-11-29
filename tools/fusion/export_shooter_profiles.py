@@ -155,7 +155,7 @@ def export_source41_profiles(source, output, binding_path, bindings):
             current=export_animation.reference(transforms[current],"m_Father")
         if not current or current not in transforms or "/".join(reversed(segments)) != binding["muzzleNodePath"]:
             raise ValueError("source4.1 serialized shoot Transform differs")
-        if binding["muzzleOffsetX"] not in (.1,.3):
+        if binding["muzzleOffsetX"] not in (0,.1,.3):
             raise ValueError("unsupported audited source4.1 muzzle offset")
         if not re.search(r"\bclass\s+" + re.escape(binding["scriptClass"]) + r"\b", read(binding["script"])):
             raise ValueError("source4.1 root class differs")

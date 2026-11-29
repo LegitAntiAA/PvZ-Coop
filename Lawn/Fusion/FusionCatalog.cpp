@@ -32,8 +32,14 @@ const FusionAlmanacEntry* FusionFindPlantAlmanac(int id)
     if(const auto* entry=FindById(kFusionSource41FirstAlmanac,id))return entry;
     return FusionFindReferencePlantAlmanac231(id);
 }
-const FusionAlmanacEntry* FusionPlantAlmanacAt(size_t index) { return index < FusionPlantAlmanacCount() ? FusionFindPlantAlmanac(kFusionPlantAlmanac[index].id) : nullptr; }
-size_t FusionPlantAlmanacCount() { return sizeof(kFusionPlantAlmanac) / sizeof(kFusionPlantAlmanac[0]); }
+size_t FusionReferencePlantAlmanacCount231() { return sizeof(kFusionPlantAlmanac) / sizeof(kFusionPlantAlmanac[0]); }
+const FusionAlmanacEntry* FusionPlantAlmanacAt(size_t index)
+{
+    const auto legacyCount=FusionReferencePlantAlmanacCount231();
+    if(index<legacyCount)return FusionFindPlantAlmanac(kFusionPlantAlmanac[index].id);
+    return index<FusionPlantAlmanacCount()?FusionFindPlantAlmanac(kFusionSource41AppendedPlantIds[index-legacyCount]):nullptr;
+}
+size_t FusionPlantAlmanacCount() { return FusionReferencePlantAlmanacCount231()+sizeof(kFusionSource41AppendedPlantIds)/sizeof(kFusionSource41AppendedPlantIds[0]); }
 const FusionAlmanacEntry* FusionFindZombieAlmanac(int id) { return FindById(kFusionZombieAlmanac, id); }
 const FusionAlmanacEntry* FusionZombieAlmanacAt(size_t index) { return index < FusionZombieAlmanacCount() ? &kFusionZombieAlmanac[index] : nullptr; }
 size_t FusionZombieAlmanacCount() { return sizeof(kFusionZombieAlmanac) / sizeof(kFusionZombieAlmanac[0]); }
@@ -45,8 +51,13 @@ const FusionPlantDefinition* FusionFindPlant(int id)
     if(const auto* entry=FindById(kFusionSource41FirstPlants,id))return entry;
     return FindById(kFusionPlants,id);
 }
-const FusionPlantDefinition* FusionPlantAt(size_t index) { return index < FusionPlantCount() ? FusionFindPlant(kFusionPlants[index].id) : nullptr; }
-size_t FusionPlantCount() { return sizeof(kFusionPlants) / sizeof(kFusionPlants[0]); }
+const FusionPlantDefinition* FusionPlantAt(size_t index)
+{
+    constexpr size_t legacyCount=sizeof(kFusionPlants)/sizeof(kFusionPlants[0]);
+    if(index<legacyCount)return FusionFindPlant(kFusionPlants[index].id);
+    return index<FusionPlantCount()?FusionFindPlant(kFusionSource41AppendedPlantIds[index-legacyCount]):nullptr;
+}
+size_t FusionPlantCount() { return sizeof(kFusionPlants)/sizeof(kFusionPlants[0])+sizeof(kFusionSource41AppendedPlantIds)/sizeof(kFusionSource41AppendedPlantIds[0]); }
 const FusionEntityName* FusionFindZombie(int id) { return FindById(kFusionZombies, id); }
 const FusionEntityName* FusionZombieAt(size_t index) { return index < FusionZombieCount() ? &kFusionZombies[index] : nullptr; }
 size_t FusionZombieCount() { return sizeof(kFusionZombies) / sizeof(kFusionZombies[0]); }

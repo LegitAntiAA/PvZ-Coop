@@ -416,6 +416,9 @@ PlantPackage{1182, "batch-1182", "portrait-batch-1182"},
 PlantPackage{1183, "batch-1183", "portrait-batch-1183"},
 PlantPackage{1191, "batch-1191", "portrait-batch-1191"},
 PlantPackage{1192, "batch-1192", "portrait-batch-1192"},
+PlantPackage{1319, "plant-source41-1319", "portrait-source41-1319"},
+PlantPackage{1322, "plant-source41-1322", "portrait-source41-1322"},
+PlantPackage{1412, "plant-source41-1412", "portrait-source41-1412"},
 PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryShooter, "cherryshooter", "portrait-cherryshooter"},
             PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
@@ -565,6 +568,8 @@ ProjectilePackage{9,"projectile-source41-9","idle",0.0f},
 ProjectilePackage{105,"projectile-source41-105","FirePeaIdle",0.0f},
 ProjectilePackage{108,"projectile-source41-108","idle",0.0f},
 ProjectilePackage{109,"projectile-source41-109","Solar",0.0f},
+ProjectilePackage{175,"projectile-source41-175","idle",0.0f},
+ProjectilePackage{227,"projectile-source41-227","idle",0.0f},
 ProjectilePackage{8,"projectile-leaf269-8","Solar",0.0f},
 ProjectilePackage{51,"projectile-leaf269-51","idle",0.0f},
 ProjectilePackage{14,"projectile-batch-14","idle",0.0f},
@@ -659,7 +664,7 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{81,"projectile-money-81","idle",0.0f},
             ProjectilePackage{13,"projectile-colorfulpuff","idle",0.0f},
             ProjectilePackage{37,"projectile-cactus","idle",0.0f},
-            ProjectilePackage{39,"projectile-star","idle",0.0f}
+            ProjectilePackage{39,"projectile-source41-39","idle",0.0f}
 };
 const PlantPackage* PlantPackageFor(uint16_t kind)
 { for (const auto& package : plantPackages) if (package.kind == kind) return &package; return nullptr; }
@@ -721,6 +726,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1024) pending.push_back(9);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if (FusionUsesSource41Plant(kind)&&kind==1412) AddProjectileNeed(needs,39);
         if(FusionUsesSource41Plant(kind)&&(kind==1052||kind==902))
             for(uint16_t shot:{105,108,109})AddProjectileNeed(needs,shot);
         if (kind == 929 || kind == 1192 || kind == 1171) AddProjectileNeed(needs,92);
@@ -1754,6 +1760,12 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
             stage="source4.1 Fume effect: ";
             const uint16_t effect=kind==1023?21:kind==1037?30:19;
             if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,effect,&error))throw std::runtime_error(error);
+        }
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&
+            (kind==1319||kind==1322||kind==1412))
+        {
+            stage="source4.1 impact effect: ";
+            if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,kind==1412?44:116,&error))throw std::runtime_error(error);
         }
         const bool changed = !pending.plants.empty() || !pending.projectiles.empty() || !pending.portraits.empty();
         // All objects and map nodes are allocated and validated before these

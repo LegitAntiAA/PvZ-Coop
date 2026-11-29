@@ -235,6 +235,30 @@
       "introduce": "<align=left><color=black>\"One input, one output. That's the rule.\" Frostburn-wood prided himself on his structured logic. \"That's why I counteract Torchwood's flames with pure, unyielding frost.\" But put them together? Things got... messy. Fire and ice, heat and cold—sometimes they balanced, sometimes they clashed, and sometimes, well... physics just gave up.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchwood + Ice-shroom</color>\n",
       "sourceFieldsSha256": "458d047c6f78a675edee8f292e515b2ab40a0504f5cb3e7dd2a1d87ed322a4ac"
+    },
+    {
+      "id": 1319,
+      "name": "Blaze Pea",
+      "info": "Blaze Pea fires peas that inflict Enflamed.\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000> Attacks inflict Enflamed debuff.",
+      "introduce": "<align=left><color=black>This Peashooter loves roasted peas so much that even on the battlefield, he snacks between shots. \"Ahh! My peas!\" - looks like he accidentally spat out his snack again.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Jalapeno</color>\n",
+      "sourceFieldsSha256": "2bcf89aa70a371296f2d6bd6b0de0ff8f049fa1985332efd6824695f3c884af6"
+    },
+    {
+      "id": 1322,
+      "name": "Gatling Blaze",
+      "info": "Gatling Blaze fires 4 Blaze Peas at once.\n\n<color=black>Damage: </color><color=#8B0000>30×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000> Attacks inflict Enflamed debuff.</color>",
+      "introduce": "<align=left><color=black>Tired of treating endless burn victims, this pea doctor now takes his proud invention of pyrotherapy to cure the problem at its source.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea + Jalapeno</color>\n",
+      "sourceFieldsSha256": "39f8ec84814ec0b7d63127bc984f93fd4b4d721e359bf63a6b6627312a5fd9ce"
+    },
+    {
+      "id": 1412,
+      "name": "Starshooter",
+      "info": "Starshooter fires star peas that split into multiple stars before impact.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles split into 5 star projectiles in all directions every 0.5s (first at 0.2s), up to 5 times.</color>",
+      "introduce": "<align=left><color=black>Starshooter is very proud of itself and believes it shines like a star in the sky. Although others tell it that it does not actually emit light capable of piercing fog or darkness, this does not affect its good mood, and it even helps decorate a city hall ceiling with a starry sky design.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter +Starfruit</color>\n",
+      "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
     }
   ]
 }

@@ -15,6 +15,8 @@ const FusionRecipe kRecipes[] =
     {0, 4, 1007}, // Peashooter + PotatoMine -> PeaMine
     {0, 5, 1011}, // Peashooter + Chomper -> PeaChomper
     {0, 10, 1034}, // Peashooter + IceShroom -> SnowPeaShooter
+    {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
+    {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
     {0, 1001, 1008}, // Peashooter + Cherryshooter -> DoubleCherry
     {0, 1008, 1108}, // Peashooter + DoubleCherry -> CherrySplit
     {0, 1012, 1013}, // Peashooter + NutChomper -> SuperChomper
@@ -149,6 +151,7 @@ const FusionRecipe kRecipes[] =
     {15, 16, 1049}, // Tanglekelp + Jalapeno -> Jalakelp
     {15, 18, 1056}, // Tanglekelp + TorchWood -> KelpTorch
     {15, 1047, 1066}, // Tanglekelp + ThreeSquash -> SuperKelp
+    {16, 0, 1319}, // Reviewed Fusion4.1 acquisition
     {16, 2, 1179}, // Jalapeno + CherryBomb -> CherryJalapeno
     {16, 4, 1163}, // Jalapeno + PotatoMine -> JalaMine
     {16, 10, 1173}, // Jalapeno + IceShroom -> ObsidianJalapeno
@@ -158,6 +161,7 @@ const FusionRecipe kRecipes[] =
     {16, 18, 1053}, // Jalapeno + TorchWood -> JalaTorch
     {16, 32, 1149}, // Jalapeno + Melonpult -> FireMelon
     {16, 918, 919}, // Jalapeno + AshThreePeater -> SuperThreePeater
+    {16, 1032, 1322}, // Reviewed Fusion4.1 acquisition
     {16, 1053, 1052}, // Jalapeno + JalaTorch -> SuperTorch
     {16, 1058, 918}, // Jalapeno + DarkThreePeater -> AshThreePeater
     {16, 1109, 1167}, // Jalapeno + SniperPea -> FireSniper
@@ -198,6 +202,7 @@ const FusionRecipe kRecipes[] =
     {22, 23, 1084}, // Blower + StarFruit -> StarBlover
     {22, 25, 1102}, // Blower + Magnetshroom -> MagnetBlover
     {22, 29, 1181}, // Blower + Garlic -> GarlicBlover
+    {23, 0, 1412}, // Reviewed Fusion4.1 acquisition
     {23, 20, 1081}, // StarFruit + Plantern -> LanternStar
     {23, 21, 1085}, // StarFruit + Cactus -> CacstusStar
     {23, 22, 1084}, // StarFruit + Blower -> StarBlover
@@ -337,6 +342,7 @@ const FusionRecipe kRecipes[] =
     {1032, 2, 1017}, // GatlingPea + CherryBomb -> CherryGatling
     {1032, 10, 1106}, // GatlingPea + IceShroom -> SnowGatling
     {1032, 11, 907}, // GatlingPea + DoomShroom -> DoomGatling
+    {1032, 16, 1322}, // Reviewed Fusion4.1 acquisition
     {1034, 0, 1105}, // SnowPeaShooter + Peashooter -> DoubleSnow
     {1034, 1030, 1107}, // SnowPeaShooter + DoubleShooer -> SnowSplit
     {1034, 1090, 1106}, // SnowPeaShooter + SplitPea -> SnowGatling

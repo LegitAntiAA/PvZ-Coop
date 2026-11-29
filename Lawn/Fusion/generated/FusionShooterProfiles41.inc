@@ -34,4 +34,7 @@ constexpr FusionShooterTimingProfile profiles41[] = {
     {1042, 1.5f, source41Events3, 3.0, static_cast<double>(0.5f), true, 22, "shoot", "Shoot", 0.1f},
     {1046, 3.0f, source41Events9, 1.0, static_cast<double>(1.0f), true, 24, "shoot", "Shoot", 0.1f},
     {1058, 1.5f, source41Events4, 1.100000023841858, static_cast<double>(1.0f), true, 0, "shoot", "headPos2/Shoot", 0.1f},
+    {1319, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 175, "shoot", "Shoot", 0.0f},
+    {1322, 1.5f, source41Events5, 1.0, static_cast<double>(1.0f), true, 175, "shoot", "GatlingPea_head/Shoot", 0.0f},
+    {1412, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 227, "shoot", "Shoot", 0.0f},
 };

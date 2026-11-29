@@ -173,7 +173,45 @@ def rotation_curve(text):
  return range_curve(block(text,'curve'))
 
 
+def source41_identity_factory_pose(config_path, assets, prefab, source_id):
+ config_path=pathlib.Path(config_path);config=json.loads(config_path.read_text(encoding='utf-8'))
+ expected={44:('StarSplat','Resources/particle/prefabs/StarSplat.prefab'),116:('LightRedSplat','Resources/particle/prefabs/LightRedSplat.prefab')}
+ if config.get('schema')!=1 or config.get('sourceVersion')!='4.1' or config.get('profile')!='source41-next3-identity-factories' or source_id not in expected:raise ValueError('unsupported source41 identity factory owner')
+ def pinned(name):
+  row=config['inputs'][name];path=pathlib.Path(row['path']);path=path if path.is_absolute()else config_path.parent/path;raw=path.read_bytes()
+  if hashlib.sha256(raw).hexdigest()!=row['sha256']:raise ValueError('source41 identity evidence hash differs: '+name)
+  return raw.decode('utf-8-sig')if name=='enumScript'else json.loads(raw)
+ records=[r for r in config['records']if r['kind']==source_id]
+ if len(records)!=1:raise ValueError('source41 identity owner missing/duplicate')
+ row=records[0];name,path=expected[source_id]
+ if row['enumName']!=name or row['sourcePrefab']!=prefab or prefab!=path or row['sourcePrefabSha256']!=hashlib.sha256((assets/prefab).read_bytes()).hexdigest():raise ValueError('source41 identity source binding differs')
+ if not re.search(r'^\s*'+re.escape(name)+r'\s*=\s*'+str(source_id)+r',?\s*$',pinned('enumScript'),re.M):raise ValueError('source41 identity enum differs')
+ metadata=pinned('methodMap');base=0x180000000;codes={};checked=[]
+ expected_methods={0x1804ca480,0x1804c9ff0,0x180753380,0x180c68650,0x18071b1c0,0x18044ea20,0x180423ce0,0x180423bb0,0x1804241a0,0x180424080}
+ if {int(m['address'],16)for m in config['methods']}!=expected_methods or len(config['methods'])!=len(expected_methods):raise ValueError('source41 identity method closure differs')
+ for method in config['methods']:
+  va=int(method['address'],16);body=next((b for a,b in pinned(method['primary'])['functions'].items()if int(a,16)==va),None)
+  if not body or int(body['entry_point'],16)!=va or hashlib.sha256(body['decompiled_code'].encode()).hexdigest()!=method['codeSha256'] or not any(m['Address']+base==va and m['Name']==method['method']for m in metadata['ScriptMethod']):raise ValueError('source41 identity primary body/RVA differs')
+  codes[va]=body['decompiled_code'];checked.append({k:v for k,v in method.items()if k!='primary'})
+ for pointer,value in [(0x18351d278,'Particle/Prefabs/'),(0x1834f0190,'StarSplat')]:
+  if not any(m['Address']+base==pointer and m['Value']==value for m in metadata['ScriptString']):raise ValueError('source41 identity loader string differs')
+ if not any(m['Address']+base==0x1834d3740 and m['Name']=='UnityEngine.Quaternion_TypeInfo'for m in metadata['ScriptMetadata']):raise ValueError('source41 identity quaternion metadata differs')
+ if not any(m['Address']+base==0x183500fb8 and m['Name']=='Method$Core.Lawnf.GetDict<ParticleType, GameObject>()'for m in metadata['ScriptMetadataMethod']):raise ValueError('source41 identity loader generic type differs')
+ if not all(s in codes[0x180753380]for s in ('FUN_180c68650(DAT_18351d278,1,DAT_183500fb8)','(param_1 + 0x50) = uVar6')) or not all(s in codes[0x1804c9ff0]for s in ('+ 0x100)','(lVar4 + 0x50)','FUN_180c9b470')):raise ValueError('source41 identity dictionary loader differs')
+ if not all(s in codes[0x18071b1c0]for s in ('DAT_1834f0190','(lVar1 + 0x180) = uVar2')):raise ValueError('source41 identity array loader differs')
+ create=codes[0x18044ea20];manager=codes[0x1804ca480]
+ if not all(s in create for s in ('DAT_1834d3740','FUN_180c9b370(uVar5,&local_38,&local_28,uVar4','local_28 = uVar2','uStack_20 = uVar3')):raise ValueError('source41 identity direct birth pose differs')
+ if not all(s in manager for s in ('DAT_1834d3740','FUN_1827e5ee0(lVar7,&local_58,&local_48,0)','FUN_1827e7220(lVar7,&local_58,0)','if (param_6 == 0.0)','100 < iVar5')):raise ValueError('source41 identity pooled reset differs')
+ for va in (0x1804241a0,0x180424080):
+  if 'FUN_18044ea20(0x2c,'not in codes[va] or any(s in codes[va]for s in ('FUN_1827e7420','FUN_1827c2ff0')):raise ValueError('source41 identity Star caller differs')
+ for va in (0x180423ce0,0x180423bb0):
+  if not re.search(r'FUN_1804ca480\(lVar1,0x74,.*?,1,0,0\)',codes[va])or any(s in codes[va]for s in ('FUN_1827e7420','FUN_1827c2ff0')):raise ValueError('source41 identity Jala caller/scale differs')
+ q={'x':0.,'y':0.,'z':0.,'w':1.}
+ return q,{'sourceVersion':'4.1','method':'CreateParticle.SetParticle'if source_id==44 else'ParticleManager.SetParticle','factoryAddress':'0x18044ea20'if source_id==44 else'0x1804ca480','sourceKind':source_id,'effectiveQuaternion':q,'scalePolicy':'authored prefab preserved; pooled116 resets captured prefab scale and caller multiplier0','parent':'Board.transform','sourceBinarySha256':config['sourceBinarySha256'],'profileSha256':hashlib.sha256(config_path.read_bytes()).hexdigest(),'primaryBodies':checked,'runtimeBoundary':'source116 pool reuse/reset/drop threshold retained as provenance, native particle pooling/birth order/Unity shader equivalence NOT verified; native10ms projection and original serialized modules retained'}
+
+
 def source41_factory_pose(config_path, assets, prefab, source_id):
+ if json.loads(pathlib.Path(config_path).read_text(encoding='utf-8')).get('profile')=='source41-next3-identity-factories':return source41_identity_factory_pose(config_path,assets,prefab,source_id)
  config_path=pathlib.Path(config_path);config=json.loads(config_path.read_text(encoding='utf-8'))
  def pinned(row):
   path=pathlib.Path(row['path']);path=path if path.is_absolute() else config_path.parent/path

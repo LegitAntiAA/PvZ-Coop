@@ -57,6 +57,7 @@ struct FusionAlmanacEntry
 
 const FusionAlmanacEntry* FusionFindPlantAlmanac(int id);
 const FusionAlmanacEntry* FusionFindReferencePlantAlmanac231(int id);
+size_t FusionReferencePlantAlmanacCount231();
 const FusionAlmanacEntry* FusionPlantAlmanacAt(size_t index);
 size_t FusionPlantAlmanacCount();
 const FusionAlmanacEntry* FusionFindZombieAlmanac(int id);
