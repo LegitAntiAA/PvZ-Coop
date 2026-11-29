@@ -173,9 +173,86 @@ def rotation_curve(text):
  return range_curve(block(text,'curve'))
 
 
-def projected_rectangle(assets,prefab,trans,objects,tid,shape,pose_model,stationary_launch=False):
- if pose_model is None:raise ValueError('rectangle projection needs complete source model pose proof')
- model_path=pathlib.Path(pose_model);model=json.loads(model_path.read_text(encoding='utf-8-sig'))
+def source41_factory_pose(config_path, assets, prefab, source_id):
+ config_path=pathlib.Path(config_path);config=json.loads(config_path.read_text(encoding='utf-8'))
+ def pinned(row):
+  path=pathlib.Path(row['path']);path=path if path.is_absolute() else config_path.parent/path
+  raw=path.read_bytes()
+  if hashlib.sha256(raw).hexdigest()!=row['sha256']:raise ValueError('source41 factory evidence hash differs')
+  return path,raw
+ _,raw=pinned(config['manifest']);manifest=json.loads(raw)
+ matches=[r for r in manifest['records']if r['kind']==source_id and r['prefab']==prefab]
+ if manifest['sourceVersion']!='4.1' or manifest.get('schemaVersion')!=2 or len(matches)!=1 or source_id not in (19,21,30):raise ValueError('unsupported source41 factory pose owner')
+ row=matches[0];angle=1.5707963705062866
+ if row['prefabSha256']!=hashlib.sha256((assets/prefab).read_bytes()).hexdigest() or row['finalEulerRadians']!=[0,angle,0] or row['finalRotationAxis']!='Y' or row['rotationFactoryVA']!='0x1827c2ff0' or row['parent']!='Board.transform' or row['arrayOffset']!=32+8*source_id:
+  raise ValueError('source41 Fume Y90 factory contract differs')
+ if source_id in (21,30) and(row['instantiateEulerRadians']!=[0,angle,0] or row['instantiateRotationAxis']!='Y' or row['factoryVA']!='0x180c9b370' or not row['authoredRootRotationOverwrittenByArgument']):raise ValueError('source41 direct Fume factory contract differs')
+ root=pathlib.Path(config['primaryRoot']);root=root if root.is_absolute() else config_path.parent/root
+ loader=root/manifest['primaryRaw'];loader_raw=loader.read_bytes()
+ if hashlib.sha256(loader_raw).hexdigest()!=manifest['primaryRawSha256']:raise ValueError('source41 particle loader evidence differs')
+ _,metadata_raw=pinned(config['methodMap']);metadata=json.loads(metadata_raw);base=0x180000000
+ for va,name in [('0x180c9b370','UnityEngine.Object$$Instantiate<object>'),(row['rotationFactoryVA'],'UnityEngine.Quaternion$$Internal_FromEulerRad')]:
+  if not any(m['Address']+base==int(va,16)and m['Name']==name for m in metadata['ScriptMethod']):raise ValueError('source41 factory method RVA differs')
+ for pointer,value in [(manifest['prefixPointerVA'],manifest['prefix']),(row['namePointerVA'],row['enumName'])]:
+  if not any(m['Address']+base==int(pointer,16)and m['Value']==value for m in metadata['ScriptString']):raise ValueError('source41 particle loader string differs')
+ checked=[]
+ for caller in row['callers']:
+  proof=next(c for c in manifest['callerBodies']if c['method']==caller);primary=json.loads((root/proof['primaryRaw']).read_text(encoding='utf-8'));functions=primary.get('functions',primary)
+  body=next((v for a,v in functions.items()if int(a,16)==int(proof['entryPoint'],16)),None)
+  qualified='$$'.join(caller.rsplit('.',1))
+  if not body or hashlib.sha256(body['decompiled_code'].encode()).hexdigest()!=proof['decompiledCodeSha256'] or not all(s in body['decompiled_code']for s in ('FUN_1827c2ff0','0x3fc90fdb00000000')) or not any(m['Name']==qualified and m['Address']+base==int(proof['entryPoint'],16)for m in metadata['ScriptMethod']):raise ValueError('source41 Fume caller body differs')
+  code=body['decompiled_code'];operations=[p['operation']for p in proof['poseSequence']]
+  if proof['finalEulerRadians']!=[0,angle,0] or any(p['entryPoint']!='0x1827c2ff0' or p['eulerRadians']!=[0,angle,0]for p in proof['poseSequence']if p['operation']=='Quaternion.Internal_FromEulerRad'):raise ValueError('source41 caller quaternion argument differs')
+  if caller=='FumeShroom.Shoot1':
+   if source_id!=19 or proof['directInstantiateInCaller'] or operations!=['CreateParticle.SetParticle','GameObject.get_transform','Quaternion.Internal_FromEulerRad','Transform.set_rotation'] or 'FUN_180c9b370'in code or not all(s in code for s in ('FUN_18044ea20(0x13,','FUN_1827d4060','FUN_1827e7420')) or not(code.index('FUN_18044ea20')<code.index('FUN_1827c2ff0')<code.index('FUN_1827e7420')):raise ValueError('source41 ordinary19 post-create pose sequence differs')
+   sequence=proof['poseSequence']
+   if [p['entryPoint']for p in sequence]!=['0x18044ea20','0x1827d4060','0x1827c2ff0','0x1827e7420'] or sequence[0]['particleKind']!=19 or sequence[0]['birthRotation']!='Quaternion.identity' or not sequence[0]['setLayer']:raise ValueError('source41 ordinary19 pose call arguments differ')
+   factory=manifest['setParticleFactory'];factory_raw=(root/factory['primaryRaw']).read_bytes()
+   if hashlib.sha256(factory_raw).hexdigest()!=factory['primaryRawSha256']:raise ValueError('source41 ordinary19 factory evidence differs')
+   functions=json.loads(factory_raw)['functions'];f=next((v for a,v in functions.items()if int(a,16)==int(factory['entryPoint'],16)),None)
+   if factory['entryPoint']!='0x18044ea20' or factory['birthRotation']!='Quaternion.identity' or factory['parent']!='Board.transform' or factory['setLayerWhenRequestedVA']!='0x18044e700' or not f or hashlib.sha256(f['decompiled_code'].encode()).hexdigest()!=factory['decompiledCodeSha256'] or 'FUN_180c9b370'not in f['decompiled_code']:raise ValueError('source41 ordinary19 factory contract differs')
+   ps=[b for k,_,b in e.documents((assets/prefab).read_text(encoding='utf-8'))if k==198]
+   if len(ps)!=1 or e.required(ps[0],'prewarm')!='0' or e.required(block(ps[0],'EmissionModule'),'m_BurstCount')!='0' or manifest['cosmeticBoundary']['prewarm'] or manifest['cosmeticBoundary']['burstCount']!=0:raise ValueError('source41 ordinary19 prewarm/burst needs birth-order adapter')
+  elif not proof['directInstantiateInCaller'] or operations!=['Quaternion.Internal_FromEulerRad','Object.Instantiate'] or proof['poseSequence'][1]!={'operation':'Object.Instantiate','entryPoint':'0x180c9b370','birthRotation':'Y90','parent':'Board.transform'} or 'FUN_180c9b370'not in code or code.index('FUN_1827c2ff0')>code.index('FUN_180c9b370'):raise ValueError('source41 direct Fume pose sequence differs')
+  checked.append({'method':caller,'address':proof['entryPoint'],'codeSha256':proof['decompiledCodeSha256'],'poseSequence':proof['poseSequence']})
+ q={'x':0.,'y':math.sin(angle*.5),'z':0.,'w':math.cos(angle*.5)}
+ return q,{'sourceVersion':'4.1','method':'source caller-specific terminal Y90 pose at Shoot/Board.transform','directInstantiateAddress':'0x180c9b370','rotationFactoryAddress':row['rotationFactoryVA'],'sourceEulerRadians':[0,angle,0],'sourceAxis':'Y','effectiveQuaternion':q,'sourceBinarySha256':manifest['sourceBinarySha256'],'manifestSha256':hashlib.sha256(raw).hexdigest(),'loaderEvidenceSha256':manifest['primaryRawSha256'],'callers':checked,'simulationProperty':{'yaml':'moveWithTransform','raw':0,'enumMapping':'not independently decoded; do not reinterpret as the C# enum'},'birthOrderLimit':'ordinary19 creates then rotates synchronously; no prewarm/no burst. First continuous-emission timing versus post-create rotation and native10ms scheduling NOT Unity-runtime verified; final-Y90 compatibility projection requires native visual acceptance','numericPolicy':'source float Euler retained; standard quaternion evaluation, native float projection; no bit-exact Unity quaternion rounding claim'}
+
+
+def source41_material_profile(profile_path,assets,prefab,source_id,scope_ids,mat,mt,shader,shaderpath,factory_pose):
+ if profile_path is None:raise ValueError('source41 material requires exact scoped profile')
+ raw=pathlib.Path(profile_path).read_bytes();profile=json.loads(raw)
+ matches=[r for r in profile['entries']if r['sourceKind']==source_id and r['sourcePrefab']==prefab and r['sourceComponentIds']==scope_ids]
+ if profile.get('schema')!=1 or len(matches)!=1:raise ValueError('source41 material resource/prefab/PS profile differs')
+ row=matches[0];shaderhash=hashlib.sha256(shaderpath.read_bytes()).hexdigest();materialhash=hashlib.sha256(mat.read_bytes()).hexdigest()
+ if row['sourcePrefabSha256']!=hashlib.sha256((assets/prefab).read_bytes()).hexdigest() or row['shaderGuid']!=shader or row['shaderSha256']!=shaderhash or row['materialSource']!=mat.relative_to(assets).as_posix() or row['materialSha256']!=materialhash or row['normalizedMaterialSha256']!=hashlib.sha256(mt.replace(shader,row['oldShaderGuid']).encode()).hexdigest():raise ValueError('source41 material/shader hash differs')
+ if source_id in (19,21,30):
+  if scope_ids is not None or factory_pose is None:raise ValueError('source41 Fume material requires proven direct Y90 factory')
+ elif not 7000<=source_id<=7010 or scope_ids is None:raise ValueError('source41 embedded material outside reserved cohort')
+ saved=block(mt,'m_SavedProperties');floats=block(saved,'m_Floats');texture=block(block(saved,'m_TexEnvs'),'_MainTex')
+ if e.vector(texture,'m_Scale')!={'x':1.,'y':1.} or e.vector(texture,'m_Offset')!={'x':0.,'y':0.}:raise ValueError('source41 material UV is not identity')
+ if shader=='b4ffd20ff7792f447b3ba009dcb9a101':
+  if row['oldShaderGuid']!='9b96bf551cb095c48a0cf08916b3d634' or shaderhash!='39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc':raise ValueError('source41 Sprite-Lit source identity differs')
+  colors=block(saved,'m_Colors')
+  if any(e.vector(colors,key)!={'r':1.,'g':1.,'b':1.,'a':1.}for key in ('_Color','_Flip','_RendererColor')) or float(e.required(floats,'_EnableExternalAlpha'))!=0:raise ValueError('source41 Sprite-Lit material tint differs')
+  policy={'oldGuid':row['oldShaderGuid'],'newGuid':shader,'sourceShaderBytesIdentical':True,'materialNormalizedShaderGuidSha256':row['normalizedMaterialSha256'],'policy':'existing native-alpha compatibility projection only; compiled URP/HDR/soft-particle behavior not equivalent'}
+ elif shader=='0cc768990b7351a42bffa8216f48f775':
+  if source_id not in (7001,7002) or row['oldShaderGuid']!='bec799651b2ac204aa54e4b93aaa2d42' or shaderhash!='b592f06d8ca020c8aa029d80bf7b77d11acb281a4051a17ebc491f69e4588f34' or float(e.required(floats,'_Brightness'))!=1 or float(e.required(floats,'_Transparent'))!=1 or block(saved,'m_Colors').strip()not in ('','{}'):raise ValueError('source41 SuperTorch brightness profile differs')
+  stencil={key:float(e.required(floats,key))for key in ('_StencilRef','_StencilComp','_StencilOp')}
+  if stencil!={'_StencilRef':1.,'_StencilComp':3.,'_StencilOp':0.}:raise ValueError('source41 SuperTorch stencil metadata differs')
+  policy={'sourceShaderBytesIdentical':False,'sourceBlendProven':False,'sourceStencil':stencil,'sourceStencilDecoded':False,'sourceStencilEquivalent':False,'policy':'explicit native-alpha compatibility projection only; compiled stencil test/pipeline NOT decoded or equivalent; core visibility requires native inspection','materialNormalizedShaderGuidSha256':row['normalizedMaterialSha256']}
+ else:raise ValueError('unsupported source41 material shader')
+ policy['profileSha256']=hashlib.sha256(raw).hexdigest();policy['sourceShaderTextIsDummy']='DummyShaderTextExporter'in shaderpath.read_text(encoding='utf-8');return policy
+
+
+
+def projected_rectangle(assets,prefab,trans,objects,tid,shape,pose_model,stationary_launch=False,factory_root_rotation=None):
+ if pose_model is None:
+  if factory_root_rotation is None:raise ValueError('rectangle projection needs complete source model pose proof')
+  docs=e.documents((assets/prefab).read_text(encoding='utf-8'));
+  if len(docs)!=4 or sorted(k for k,_,_ in docs)!=[1,4,198,199]:raise ValueError('factory rectangle needs complete single-root particle-only source')
+  model_path=None;model={'sourcePrefab':prefab,'sources':[{'path':prefab,'sha256':hashlib.sha256((assets/prefab).read_bytes()).hexdigest()}],'clips':{}}
+ else:model_path=pathlib.Path(pose_model);model=json.loads(model_path.read_text(encoding='utf-8-sig'))
  source_hash=hashlib.sha256((assets/prefab).read_bytes()).hexdigest()
  if model['sourcePrefab']!=prefab or not any(s['path']==prefab and s['sha256']==source_hash for s in model['sources']):raise ValueError('rectangle model source hash differs')
  def mul(a,b):return [[sum(a[r][k]*b[k][c] for k in range(3)) for c in range(3)] for r in range(3)]
@@ -190,7 +267,7 @@ def projected_rectangle(assets,prefab,trans,objects,tid,shape,pose_model,station
  chain.reverse();paths=[];records=[];basis=[[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]]
  for index,(fileid,t) in enumerate(chain):
   paths.append('' if index==0 else '/'.join([e.required(objects[e.reference(v,'m_GameObject')],'m_Name')for _,v in chain[1:index+1]]))
-  q=e.vector(t,'m_LocalRotation');scale=e.vector(t,'m_LocalScale');records.append({'position':e.vector(t,'m_LocalPosition'),'rotation':q,'scale':scale})
+  q=factory_root_rotation if index==0 and factory_root_rotation is not None else e.vector(t,'m_LocalRotation');scale=e.vector(t,'m_LocalScale');records.append({'position':e.vector(t,'m_LocalPosition'),'rotation':q,'scale':scale})
   basis=mul(basis,rotation(q))
  for clip in model['clips'].values():
   for curve in clip['curves']:
@@ -205,10 +282,10 @@ def projected_rectangle(assets,prefab,trans,objects,tid,shape,pose_model,station
  if sum(abs(v[0])>1e-6 for v in axes)>1 or sum(abs(v[1])>1e-6 for v in axes)>1:raise ValueError('overlapping rectangle projection coordinates unsupported')
  launch=[basis[0][2],basis[1][2]]
  if math.hypot(*launch)<1e-6 and not stationary_launch:raise ValueError('rectangle launch normal has zero native projection')
- return {'basis':basis,'halfSize':half,'normal':[0,0,1],'scalingMode':1,'ancestorTrs':records,'staticAncestorRotations':True,'staticParticleScale':True,'offset':[0,0,0],'shapeRotation':[0,0,0],'sourceModelSha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),'sourcePrefabSha256':source_hash,'ancestorPaths':paths,'sourceProjectionPolicy':'Unity Local1: full ancestor rotation, only PS own local scale; actual node point supplies translation','sourceScalingModeReference':'https://docs.unity3d.com/kr/6000.0/ScriptReference/ParticleSystemScalingMode.Local.html'}
+ return {'basis':basis,'halfSize':half,'normal':[0,0,1],'scalingMode':1,'ancestorTrs':records,'staticAncestorRotations':True,'staticParticleScale':True,'offset':[0,0,0],'shapeRotation':[0,0,0],'sourceModelSha256':hashlib.sha256(model_path.read_bytes()).hexdigest() if model_path is not None else None,'sourcePrefabSha256':source_hash,'ancestorPaths':paths,'sourceProjectionPolicy':'Unity Local1: full ancestor rotation, only PS own local scale; actual node point supplies translation','sourceScalingModeReference':'https://docs.unity3d.com/kr/6000.0/ScriptReference/ParticleSystemScalingMode.Local.html'}
 
 
-def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lookup=None,factory_identity_root=False):
+def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lookup=None,factory_identity_root=False,source_material_profile=None,source_factory_pose_proof=None):
  assets=pathlib.Path(assets);output=pathlib.Path(output);output.mkdir(parents=True,exist_ok=True)
  used=set();guids=dict(guid_lookup)if guid_lookup is not None else{}
  def read(p):used.add(p);return p.read_text(encoding='utf-8')
@@ -223,8 +300,13 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
    if len(found)!=1:raise ValueError('ambiguous source GUID '+g)
    used.add(found[0]);guids[g]=found[0].with_suffix('')
   return guids[g]
+ factory_rotation,factory_pose=None,None
+ if source_factory_pose_proof is not None:
+  if scope_ids is not None or factory_identity_root:raise ValueError('source41 direct factory pose cannot combine with embedded/identity root')
+  factory_rotation,factory_pose=source41_factory_pose(source_factory_pose_proof,assets,prefab,source_id)
  docs=e.documents(read(assets/prefab));allowed={1,4,198,199,210} if factory_identity_root and scope_ids is None else {1,4,198,199}
  if scope_ids is None and any(k not in allowed for k,_,_ in docs):raise ValueError('unsupported source effect component')
+ if source_material_profile is not None and scope_ids is not None and(not scope_ids or len(scope_ids)!=len(set(scope_ids))or not set(scope_ids).issubset({i for k,i,_ in docs if k==198})):raise ValueError('source41 embedded PS scope is not actual source')
  objects={i:t for k,i,t in docs if k==1};trans={i:t for k,i,t in docs if k==4}
  root=next(i for i,t in trans.items() if not e.reference(t,'m_Father'))
  if factory_identity_root and scope_ids is not None:raise ValueError('factory pose applies only to standalone CreateParticle.SetParticle births')
@@ -242,11 +324,11 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
  # CreateParticle.SetParticle444630 supplies Quaternion.identity to Instantiate.
  # Preserve the prefab bytes as evidence, but sample the real spawned root pose.
  original_root_rotation=e.vector(trans[root],'m_LocalRotation')
- def effective_rotation(tid):return {'x':0.,'y':0.,'z':0.,'w':1.} if factory_identity_root and tid==root else e.vector(trans[tid],'m_LocalRotation')
+ def effective_rotation(tid):return factory_rotation if factory_rotation is not None and tid==root else {'x':0.,'y':0.,'z':0.,'w':1.} if factory_identity_root and tid==root else e.vector(trans[tid],'m_LocalRotation')
  children=[int(x) for x in re.findall(r'fileID: (-?\d+)',block(trans[root],'m_Children'))]
  if scope_ids is None and len(trans)!=len(children)+1:raise ValueError('nested particle transform hierarchy needs composed export')
  root_scale=e.vector(trans[root],'m_LocalScale') if scope_ids is None else {'x':1.,'y':1.,'z':1.}
- if max(root_scale.values())-min(root_scale.values())>1e-6 or min(root_scale.values())<=0 or (scope_ids is None and effective_rotation(root)!={'x':0.,'y':0.,'z':0.,'w':1.}):raise ValueError('nonuniform/rotated source root requires composed projection')
+ if max(root_scale.values())-min(root_scale.values())>1e-6 or min(root_scale.values())<=0 or (scope_ids is None and factory_rotation is None and effective_rotation(root)!={'x':0.,'y':0.,'z':0.,'w':1.}):raise ValueError('nonuniform/rotated source root requires composed projection')
  ps={e.reference(t,'m_GameObject'):t for k,_,t in docs if k==198};render={e.reference(t,'m_GameObject'):t for k,_,t in docs if k==199}
  emitters=[];sprite_cache={};sources=[]
  selected=[i for i,t in trans.items() if any(k==198 and j in scope_ids and e.reference(v,'m_GameObject')==e.reference(t,'m_GameObject') for k,j,v in docs)] if scope_ids is not None else [root]+children
@@ -304,7 +386,7 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
    if ty==12:
     if not trail:raise ValueError('SingleSidedEdge currently requires strict trail subset')
     record['shape']['projectedEdge']=projected_edge(assets,prefab,trans,objects,tid,shape,pathlib.Path(pose_model) if pose_model else None,e.reference,e.required,e.vector)
-   if ty==18:record['shape']['projectedRectangle']=projected_rectangle(assets,prefab,trans,objects,tid,shape,pose_model,record['speedRange']==[0.,0.])
+   if ty==18:record['shape']['projectedRectangle']=projected_rectangle(assets,prefab,trans,objects,tid,shape,pose_model,record['speedRange']==[0.,0.],factory_rotation)
    if ty==10:
     arc=block(shape,'arc')
     if record['speed']!=0 or effective_rotation(tid)!={'x':0.,'y':0.,'z':0.,'w':1.} or float(e.required(shape,'radiusThickness'))!=1 or float(e.required(arc,'value'))!=360 or int(e.required(arc,'mode'))!=0 or float(e.required(arc,'spread'))!=0:raise ValueError('circle particle requires full static disk/identity/zero launch speed')
@@ -378,10 +460,16 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
      shaderpath=resolve(shader);shadertext=read(shaderpath)
      shaderhash=hashlib.sha256(shaderpath.read_bytes()).hexdigest()
      materialhash=hashlib.sha256(mt.replace(shader,'9b96bf551cb095c48a0cf08916b3d634').encode()).hexdigest()
+     scoped_profile=None
      if scope_ids is None or prefab!=expected.get(source_id) or shaderhash!='39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc' or materialhash!='15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236':
-      raise ValueError('4.1 field Sprite-Lit exact source/material profile differs')
+      if source_material_profile is None:raise ValueError('4.1 field Sprite-Lit exact source/material profile differs')
+      scoped_profile=source41_material_profile(source_material_profile,assets,prefab,source_id,scope_ids,mat,mt,shader,shaderpath,factory_pose)
      record['shaderSource']=shaderpath.relative_to(assets).as_posix();record['shaderSha256']=shaderhash
-     record['sourceShaderIdentityProof']={'oldGuid':'9b96bf551cb095c48a0cf08916b3d634','newGuid':shader,'sourceShaderBytesIdentical':True,'materialNormalizedShaderGuidSha256':materialhash,'sourceShaderTextIsDummy':'DummyShaderTextExporter' in shadertext,'policy':'existing native-alpha compatibility projection only; no compiled URP/shader parity claim'}
+     record['sourceShaderIdentityProof']=scoped_profile if scoped_profile is not None else {'oldGuid':'9b96bf551cb095c48a0cf08916b3d634','newGuid':shader,'sourceShaderBytesIdentical':True,'materialNormalizedShaderGuidSha256':materialhash,'sourceShaderTextIsDummy':'DummyShaderTextExporter' in shadertext,'policy':'existing native-alpha compatibility projection only; no compiled URP/shader parity claim'}
+    elif shader=='0cc768990b7351a42bffa8216f48f775':
+     shaderpath=resolve(shader);read(shaderpath)
+     record['shaderSource']=shaderpath.relative_to(assets).as_posix();record['shaderSha256']=hashlib.sha256(shaderpath.read_bytes()).hexdigest()
+     record['nativeMaterialCompatibility']=source41_material_profile(source_material_profile,assets,prefab,source_id,scope_ids,mat,mt,shader,shaderpath,factory_pose)
     elif shader=='bec799651b2ac204aa54e4b93aaa2d42':
      saved=block(mt,'m_SavedProperties');floats=block(saved,'m_Floats');colors=block(saved,'m_Colors');texture=block(block(saved,'m_TexEnvs'),'_MainTex')
      if float(e.required(floats,'_Brightness'))!=1 or float(e.required(floats,'_Transparent'))!=1 or colors.strip() not in ('','{}'):raise ValueError('Brightness native-alpha policy requires identity brightness/transparency/no material tint')
@@ -409,8 +497,9 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
  result={'schema':2,'sourceKind':source_id,'sourcePrefab':prefab,'sourcePrefabSha256':hashlib.sha256((assets/prefab).read_bytes()).hexdigest(),'bindingScope':'embeddedParticleComponents' if scope_ids is not None else 'sourceFactoryEffect','sourceComponentIds':scope_ids,'nativeAdapter':'TodParticleSystem source-compatible gradient/ranged-size/speed-curve subset','emitters':emitters,'birthPoints':[],'sources':sources,'ignoredBindings':[],'deferredComponents':[],'limits':['Native2D sphere/cone projection and random distribution differ from Unity3D','Native10ms quantization and stopAction child-tree shutdown not Unity runtime verified','Shader HDR/soft-particle material edge behavior bounded; native alpha blend','Every source sprite retained; random starting UV phase uses native frame0; native lifetime animation approximates Unity phase','Fractional UV crops conservatively quantized <1texel/edge; sequence canvases center-padded preserving original source pixels/PPU']}
  if root_groups:result['sourceSortingGroups']=root_groups;result['sourceComponentCoverage']={'completeParticleOnly':True,'particleCount':len(ps_owners),'rendererCount':len(render_owners),'onlyAdditionalComponent':210}
  if factory_identity_root:result['sourceFactoryRootPose']={'method':'CreateParticle.SetParticle','address':'0x180444630','rotation':'Quaternion.identity','prefabRotation':original_root_rotation,'scale':'prefab preserved'}
+ if factory_pose is not None:result['sourceFactoryRootPose']={**factory_pose,'prefabRotation':original_root_rotation,'scale':'prefab preserved'}
  (output/'effect.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');return result
 
 if __name__=='__main__':
  import argparse
- p=argparse.ArgumentParser();p.add_argument('assets');p.add_argument('prefab');p.add_argument('output');p.add_argument('--source-id',type=int,required=True);p.add_argument('--factory-identity-root',action='store_true',help='only for source CreateParticle.SetParticle444630, which overwrites the root rotation');a=p.parse_args();q=export(pathlib.Path(a.assets),a.prefab,pathlib.Path(a.output),a.source_id,factory_identity_root=a.factory_identity_root);print('Source effect',q['sourceKind'],'strict native-subset emitters',len(q['emitters']),'birthPoints',len(q['birthPoints']))
+ p=argparse.ArgumentParser();p.add_argument('assets');p.add_argument('prefab');p.add_argument('output');p.add_argument('--source-id',type=int,required=True);p.add_argument('--factory-identity-root',action='store_true',help='only for source CreateParticle.SetParticle444630, which overwrites the root rotation');p.add_argument('--source-material-profile');p.add_argument('--source-factory-pose-proof');a=p.parse_args();q=export(pathlib.Path(a.assets),a.prefab,pathlib.Path(a.output),a.source_id,factory_identity_root=a.factory_identity_root,source_material_profile=a.source_material_profile,source_factory_pose_proof=a.source_factory_pose_proof);print('Source effect',q['sourceKind'],'strict native-subset emitters',len(q['emitters']),'birthPoints',len(q['birthPoints']))

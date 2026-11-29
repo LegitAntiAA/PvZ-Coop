@@ -69,9 +69,164 @@ def event_array_name(kind, state, used_names):
     return name
 
 
+def export_source41_profiles(source, output, binding_path, bindings):
+    """Source4.1 Data/Plants and exact Animator bindings; no runtime admission."""
+    repository = pathlib.Path(__file__).resolve().parents[2]
+    if bindings.get("sourceVersion") != "4.1" or digest(source / "GameAssembly.dll") != bindings["sourceBinarySha256"]:
+        raise ValueError("source4.1 shooter binary identity differs")
+    foundation_ref = bindings["foundationBindings"]
+    foundation_path = relative(repository, foundation_ref["path"])
+    if digest(foundation_path) != foundation_ref["sha256"]:
+        raise ValueError("source4.1 foundation identity differs")
+    foundation = load_json(foundation_path)
+    if foundation["sourceBinarySha256"] != bindings["sourceBinarySha256"]:
+        raise ValueError("source4.1 foundation binary differs")
+    assets = relative(source, bindings["assetRoot"])
+    pins = {item["path"]: item["sha256"] for item in bindings["sourceFiles"]}
+    if len(pins) != len(bindings["sourceFiles"]):
+        raise ValueError("duplicate source4.1 file proof")
+    used = set()
+
+    def read(key):
+        path = relative(assets, key)
+        if key not in pins or digest(path) != pins[key]:
+            raise ValueError("source4.1 file proof differs: " + key)
+        used.add(key)
+        return path.read_text(encoding="utf-8")
+
+    def guid(key):
+        match = re.search(r"^guid: ([0-9a-f]{32})$", read(key + ".meta"), re.M)
+        if not match:
+            raise ValueError("source4.1 GUID missing: " + key)
+        return match[1]
+
+    loader = {entry["id"]: entry for entry in foundation["plantBindings"]}
+    profiles, arrays, generated, seen = [], {}, [], set()
+    for binding in bindings["profiles"]:
+        kind, state_name = binding["kind"], binding["state"]
+        if type(kind) is not int or not 0 <= kind < 65535 or not isinstance(state_name, str) or not state_name:
+            raise ValueError("invalid source4.1 kind/state")
+        if (kind, state_name) in seen:
+            raise ValueError("duplicate source4.1 kind/state")
+        seen.add((kind, state_name))
+        runtime = loader[kind]["runtime"]
+        prefab_key = runtime["prefab"]
+        if pins.get(prefab_key) != runtime["sha256"]:
+            raise ValueError("source4.1 loader/prefab proof differs")
+        docs = export_animation.documents(read(prefab_key))
+        roots = [export_animation.reference(body,"m_GameObject") for tag, _, body in docs
+                 if tag == 4 and export_animation.reference(body,"m_Father") == 0]
+        if len(roots) != 1:
+            raise ValueError("source4.1 prefab root is ambiguous")
+        components = [body for tag, _, body in docs if tag == 114 and
+                      export_animation.reference(body,"m_GameObject") == roots[0] and
+                      export_animation.field(body,"thePlantType") is not None]
+        if len(components) != 1 or int(export_animation.required(components[0],"thePlantType")) != binding["serializedKind"]:
+            raise ValueError("source4.1 serialized root kind differs")
+        script_guid = guid(binding["script"])
+        if script_guid not in export_animation.required(components[0],"m_Script"):
+            raise ValueError("source4.1 root script GUID differs")
+        transforms={ident:body for tag,ident,body in docs if tag==4}
+        names={ident:export_animation.required(body,"m_Name")for tag,ident,body in docs if tag==1}
+        current=export_animation.reference(components[0],"shoot")
+        muzzle_binding=binding["muzzleBinding"]
+        if muzzle_binding["kind"]=="transform-find":
+            if current:
+                raise ValueError("source4.1 expected uncached source muzzle")
+            candidates=[ident for ident,body in transforms.items()if
+                names[export_animation.reference(body,"m_GameObject")]==muzzle_binding["path"] and
+                export_animation.reference(transforms.get(export_animation.reference(body,"m_Father"),""),"m_Father")==0]
+            if len(candidates)!=1:
+                raise ValueError("source4.1 Transform.Find muzzle is ambiguous")
+            current=candidates[0]
+            if "childIndex" in muzzle_binding:
+                children=re.findall(r"^  - \{fileID: (-?\d+)\}",export_animation.section(transforms[current],"m_Children"),re.M)
+                if muzzle_binding["childIndex"]!=0 or not children:
+                    raise ValueError("unsupported source4.1 muzzle child index")
+                current=int(children[0])
+        elif muzzle_binding["kind"]!="serialized-shoot":
+            raise ValueError("unsupported source4.1 muzzle binding")
+        segments=[]; visited=set()
+        while current in transforms and export_animation.reference(transforms[current],"m_Father"):
+            if current in visited:
+                raise ValueError("source4.1 muzzle hierarchy cycle")
+            visited.add(current)
+            segments.append(names[export_animation.reference(transforms[current],"m_GameObject")])
+            current=export_animation.reference(transforms[current],"m_Father")
+        if not current or current not in transforms or "/".join(reversed(segments)) != binding["muzzleNodePath"]:
+            raise ValueError("source4.1 serialized shoot Transform differs")
+        if binding["muzzleOffsetX"] not in (.1,.3):
+            raise ValueError("unsupported audited source4.1 muzzle offset")
+        if not re.search(r"\bclass\s+" + re.escape(binding["scriptClass"]) + r"\b", read(binding["script"])):
+            raise ValueError("source4.1 root class differs")
+        stats = read(binding["stats"])
+        if export_animation.required(stats,"hasStats") != "1" or export_animation.required(stats,"thePlantType") != binding["enumName"]:
+            raise ValueError("source4.1 stats identity differs")
+        interval = float32(float(export_animation.required(stats,"attackInterval")))
+        animators = [body for tag, _, body in docs if tag == 95]
+        if len(animators) != 1 or guid(binding["controller"]) not in export_animation.required(animators[0],"m_Controller"):
+            raise ValueError("source4.1 Animator controller differs")
+        clip_guid = guid(binding["clip"])
+        states = [body for tag, _, body in export_animation.documents(read(binding["controller"]))
+                  if tag == 1102 and export_animation.required(body,"m_Name") == state_name and
+                  clip_guid in export_animation.required(body,"m_Motion")]
+        if len(states) != 1:
+            raise ValueError("source4.1 Animator state/clip differs: " + str(kind) + "/" + state_name)
+        read(binding["clip"])
+        clip = export_animation.read_clip(relative(assets,binding["clip"]))
+        speed = float32(float(export_animation.required(states[0],"m_Speed")))
+        active = int(export_animation.required(states[0],"m_SpeedParameterActive"))
+        if active not in (0,1) or active and export_animation.required(states[0],"m_SpeedParameter") != "Speed":
+            raise ValueError("source4.1 Speed parameter differs")
+        callbacks = binding["callbacks"]
+        if clip["loop"] or not clip["events"] or not callbacks or len(set(callbacks)) != len(callbacks) or any(
+            event["functionName"] not in callbacks or event["intParameter"] != 0 or
+            event["floatParameter"] != 0 or event["stringParameter"] for event in clip["events"]) or \
+            {event["functionName"] for event in clip["events"]} != set(callbacks):
+            raise ValueError("source4.1 callback contract differs")
+        events = [float32(event["time"]) for event in clip["events"]]
+        duration = float32(clip["duration"])
+        payload = binding["projectileKind"]
+        if type(payload) is not int or not 0 <= payload <= 65535 or not math.isfinite(interval) or interval <= 0 or \
+            not math.isfinite(speed) or speed <= 0 or not math.isfinite(duration) or duration <= 0 or \
+            any(not math.isfinite(t) or t <= 0 or t > duration for t in events) or events != sorted(events):
+            raise ValueError("invalid source4.1 timing/payload")
+        literals = tuple(cpp_number(event["time"],"float32-promoted") for event in clip["events"])
+        if literals not in arrays:
+            arrays[literals] = "source41Events" + str(len(arrays))
+        generated.append("    {" + ", ".join((str(kind),repr(interval)+"f",arrays[literals],repr(speed),
+            cpp_number(clip["duration"],"float32-promoted"),"true" if active else "false",str(payload),
+            json.dumps(state_name),json.dumps(binding["muzzleNodePath"]),repr(binding["muzzleOffsetX"])+"f")) + "},\n")
+        profiles.append({"kind":kind,"visualState":state_name,"attackIntervalSeconds":interval,
+            "eventClipSeconds":events,"stateSpeed":speed,"clipDurationSeconds":duration,
+            "speedParameterActive":bool(active),"projectileKind":payload,"callbacks":callbacks,
+            "muzzleNodePath":binding["muzzleNodePath"],"muzzleOffsetX":binding["muzzleOffsetX"]})
+    if len(seen) != bindings["expectedProfiles"] or len({kind for kind, _ in seen}) != bindings["expectedKinds"]:
+        raise ValueError("source4.1 profile coverage differs")
+    if used != pins.keys():
+        raise ValueError("unused source4.1 proof files: " + str(sorted(pins.keys()-used)))
+    cpp = "// Generated by tools/fusion/export_shooter_profiles.py; catalog cohort controls activation.\n"
+    for literals, name in arrays.items():
+        cpp += "constexpr double " + name + "[] = {" + ", ".join(literals) + "};\n"
+    cpp += "constexpr FusionShooterTimingProfile profiles41[] = {\n" + "".join(generated) + "};\n"
+    manifest = {"schema":2,"sourceVersion":"4.1","sourceBinarySha256":bindings["sourceBinarySha256"],
+        "bindingsSha256":digest(binding_path),"generatorSha256":digest(pathlib.Path(__file__)),
+        "animationParserSha256":digest(pathlib.Path(export_animation.__file__)),
+        "foundationBindings":foundation_ref,"assetRoot":bindings["assetRoot"],
+        "sources":[{"path":key,"sha256":pins[key]} for key in sorted(used)],"profiles":profiles,
+        "cppSha256":hashlib.sha256(cpp.encode("ascii")).hexdigest(),"unsupported":[],
+        "limitations":["Curated source4.1 callback bindings do not enable runtime actors or prove native parity."]}
+    output.mkdir(parents=True,exist_ok=True)
+    (output/"FusionShooterProfiles41.inc").write_text(cpp,encoding="ascii",newline="\n")
+    (output/"manifest41.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8",newline="\n")
+    return manifest
+
+
 def export(source, output, binding_path):
     repository = pathlib.Path(__file__).resolve().parents[2]
     bindings = load_json(binding_path)
+    if bindings.get("schema") == 2:
+        return export_source41_profiles(source,output,binding_path,bindings)
     if bindings.get("schema") != 1 or digest(source / "GameAssembly.dll") != bindings["sourceBinarySha256"]:
         raise ValueError("shooter bindings require the audited GameAssembly.dll/schema")
     loader_path = relative(repository, bindings["loaderBindings"]["path"])

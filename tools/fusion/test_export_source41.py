@@ -1,5 +1,6 @@
 import hashlib
 import importlib.util
+import json
 import tempfile
 from pathlib import Path
 import unittest
@@ -8,6 +9,25 @@ TOOL=Path(__file__).resolve().with_name('export_source41.py')
 spec=importlib.util.spec_from_file_location('source41',TOOL);e=importlib.util.module_from_spec(spec);spec.loader.exec_module(e)
 
 class Source41Tests(unittest.TestCase):
+    def test_native_cohort_requires_verified_complete_source_rows(self):
+        row={'stats':{'hasStats':True,'values':dict(attackIntervalSeconds=1.5,
+            productionIntervalSeconds=0.0,damage=20,maxHealth=300,rechargeSeconds=7.5,sunCost=100)},
+            'almanac':{'name':'Plant','info':'Info','introduce':'Lore','cost':''},
+            'sourceFieldsSha256':'a'*64,'assets':{'verified':True},'enumName':'Plant'}
+        plants=[dict(row,id=k) for k in e.FIRST_FAMILY_PLANTS]
+        bullets=[{'id':k,'name':'Bullet'+str(k)} for k in e.FIRST_FAMILY_BULLETS]
+        files={'plants.json':json.dumps(plants).encode(),'enums.json':json.dumps({'BulletType':bullets}).encode()}
+        native=e.first_family(files)['FusionSource41CohortData.inc']
+        self.assertNotIn(b'{934,',native)
+        self.assertNotIn(b'{1047,',native)
+        plants[0]['assets']=None
+        files['plants.json']=json.dumps(plants).encode()
+        with self.assertRaisesRegex(ValueError,'Incomplete first-family'):e.first_family(files)
+
+    def test_native_cohort_does_not_fill_missing_projectiles(self):
+        with self.assertRaisesRegex(ValueError,'Missing first-family plant'):
+            e.first_family({'plants.json':b'[]','enums.json':b'{"BulletType": []}'})
+
     def test_namespace_ids_remain_separate(self):
         text='// Namespace: \npublic enum PlantType // TypeDefIndex: 1\n{\n public const PlantType Peashooter = 0;\n}\n// Namespace: NewTravel\npublic enum PlantType // TypeDefIndex: 2\n{\n public const PlantType Ulti_cherryGatling = 0;\n}\n'
         types=e.dump_types(text)

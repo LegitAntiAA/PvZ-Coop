@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 7000,
+      "sourcePrefab": "Resources/Plants/TorchWood/UltimateTorch/UltimateTorchprefab.prefab",
+      "sourcePrefabSha256": "0e6b2e6e11b9a02e024fefba3d7a275f3398a7ff9a6a9ff32813fa520f510b9c",
+      "sourceComponentIds": [
+        198705390221481576
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7001,
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "sourcePrefabSha256": "b4768501424dbc6a433c987c578f6eef2aaa40ecb2c0a33245f6671b594b556f",
+      "sourceComponentIds": [
+        198302127217294661
+      ],
+      "shaderGuid": "0cc768990b7351a42bffa8216f48f775",
+      "shaderSha256": "b592f06d8ca020c8aa029d80bf7b77d11acb281a4051a17ebc491f69e4588f34",
+      "oldShaderGuid": "bec799651b2ac204aa54e4b93aaa2d42",
+      "normalizedMaterialSha256": "28f28840cb735b4fb3f75443b15c899a6263d8d7181b2fdb6dba4784ed37c536",
+      "materialSource": "Resources/shaders/Brightness.mat",
+      "materialSha256": "8071c8cf1fe72895a01dda3eae7ee5592596682869628c3151b25e85fa16ed84"
+    },
+    {
+      "sourceKind": 7002,
+      "sourcePrefab": "Resources/Plants/TorchWood/SuperTorch/SuperTorchprefab.prefab",
+      "sourcePrefabSha256": "b4768501424dbc6a433c987c578f6eef2aaa40ecb2c0a33245f6671b594b556f",
+      "sourceComponentIds": [
+        198621510681728303
+      ],
+      "shaderGuid": "0cc768990b7351a42bffa8216f48f775",
+      "shaderSha256": "b592f06d8ca020c8aa029d80bf7b77d11acb281a4051a17ebc491f69e4588f34",
+      "oldShaderGuid": "bec799651b2ac204aa54e4b93aaa2d42",
+      "normalizedMaterialSha256": "28f28840cb735b4fb3f75443b15c899a6263d8d7181b2fdb6dba4784ed37c536",
+      "materialSource": "Resources/shaders/Brightness.mat",
+      "materialSha256": "8071c8cf1fe72895a01dda3eae7ee5592596682869628c3151b25e85fa16ed84"
+    },
+    {
+      "sourceKind": 7003,
+      "sourcePrefab": "Resources/Plants/TorchWood/JalaTorch/JalaTorchprefab.prefab",
+      "sourcePrefabSha256": "87f7c1bcd6246fe1b4fb59f16d6289a43f574cc5c1cdc7078b5ae8966940b143",
+      "sourceComponentIds": [
+        198161607090078389
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7004,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puff.prefab",
+      "sourcePrefabSha256": "0aadc9edc5078f81eccb64e1550a62faea1a37e1800f4ea8a37abf5aaff057b8",
+      "sourceComponentIds": [
+        198243736805655561
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7005,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_puffRandomColor.prefab",
+      "sourcePrefabSha256": "1b9f890f29c1bf0faed508eef52ba133d549043a9e78a14f8f9667f250f450d9",
+      "sourceComponentIds": [
+        198243736805655561
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7006,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPea.prefab",
+      "sourcePrefabSha256": "96eb0637a6e285d0db2ec64330216e8e9153d3538e5cd636b4382fb222f432a5",
+      "sourceComponentIds": [
+        198709867586078768
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7007,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_snowPuff.prefab",
+      "sourcePrefabSha256": "b52b6b5ab13234fa7de59178207c3514f0fdb6d881b66a77030e1ba8c998eec9",
+      "sourceComponentIds": [
+        198243736805655561
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7008,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_blackPuff.prefab",
+      "sourcePrefabSha256": "cdc82beb6a5b0b312b0675fd74e4a15e947deced16b94dd26f2b20e22af793d9",
+      "sourceComponentIds": [
+        198243736805655561
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7009,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_iceDoom.prefab",
+      "sourcePrefabSha256": "b32a8ffcc4e69b91cd6075c854f20e84163fbdbb068dd52b245add520c5325c7",
+      "sourceComponentIds": [
+        198061268324235159
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 7010,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_extremeSnowPea.prefab",
+      "sourcePrefabSha256": "d502fcc0cb18a1beff126dbd47bbf864a846066f4b1d1586baec64abc7e181b4",
+      "sourceComponentIds": [
+        198061268324235159
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 19,
+      "sourcePrefab": "Resources/particle/prefabs/Fume.prefab",
+      "sourcePrefabSha256": "208c361d0fd3fb9aa42fa7c46a32b057f2938815337d3bb62f46fa868d49e4e6",
+      "sourceComponentIds": null,
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 21,
+      "sourcePrefab": "Resources/particle/prefabs/FumeColorful.prefab",
+      "sourcePrefabSha256": "aa90cdfae99aff66c5a19b4c31c2b061bedea66cc1354f13174b0558bb91ddcb",
+      "sourceComponentIds": null,
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    },
+    {
+      "sourceKind": 30,
+      "sourcePrefab": "Resources/particle/prefabs/FumeIce.prefab",
+      "sourcePrefabSha256": "fae5914abf4077d9de804a0ba4e064cb24fc16f60673f7984a335da37ce191ff",
+      "sourceComponentIds": null,
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db"
+    }
+  ]
+}
