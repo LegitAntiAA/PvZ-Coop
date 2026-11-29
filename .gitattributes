@@ -6,6 +6,8 @@
 assets/fusion/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Sealed converter references are verified by their exact SHA256 bytes.
 tools/fusion/reference/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# The generated FixedUpdate certificate is checked by exact bytes.
+Lawn/Fusion/FusionBaseFixed41.generated.h -text
 # Download manifests verify these files byte for byte.
 assets/locales/** -text
 remote/languages/** -text
