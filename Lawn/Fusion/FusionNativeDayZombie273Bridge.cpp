@@ -54,7 +54,7 @@ bool GroundController(uint16_t kind)
     if(FindFusionDayZombie273Profile(kind)||SpecialZombie269PaperKind(kind))return true;
     // Existing actual ordinary, Door, TallIceNut and Football mechanisms.
     // Jackson additionally requires the FNS27 source controller contract below.
-    return kind==0||kind==2||kind==4||kind==8||kind==111||kind==9||kind==109||FusionJacksonFamily367Kind(kind)||FusionJackbox300Kind(kind);
+    return kind==0||(kind==1&&FusionUsesSource41Zombie(1))||kind==2||kind==4||kind==8||kind==111||kind==9||kind==109||FusionJacksonFamily367Kind(kind)||FusionJackbox300Kind(kind);
 }
 bool Coexisting313Controller(uint16_t kind)
 {return (GetNativeSourceZombieCarrier(kind)>=0&&FindSpecialZombie269Profile(kind))||

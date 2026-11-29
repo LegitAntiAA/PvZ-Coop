@@ -80,11 +80,13 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(data.kind!=104&&(data.paperShootTicks||data.paperShootEvent||head.mPresent))return false;
     if(data.kind!=18&&data.vehicleStopped)return false;
     if(data.kind!=222&&((data.sourceStatusLevel<0&&!(data.kind==205&&data.sourceStatusLevel== -10))||data.sourceStatusLevel>1000000))return false;
+    const bool flag41=data.kind==1&&FusionUsesSource41Zombie(1);
+    const bool cone41=(data.kind==2||data.kind==4)&&FusionUsesSource41Zombie(data.kind);
     const bool snow41=IsFusionSnowZombie41Kind(data.kind);
     if(snow41&&GetNativeSourceZombieCarrier(data.kind)<0)return false;
-    if((snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
+    if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
         !std::isfinite(data.originSpeed)||data.originSpeed<kFusionZombieMinimumOriginSpeed||
-        data.originSpeed>(data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
+        data.originSpeed>(flag41?kFusionZombieMaximumOriginSpeed*1.3f:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
         bool(data.sourceParentId)!=bool(data.sourceParentToken)||(data.dieWithParent&&!data.sourceParentId))return false;
     if(data.targetEntity==NativeZombieTargetEntity::None)return !data.targetId&&!data.targetGeneration;
     return (data.targetEntity==NativeZombieTargetEntity::Plant||data.targetEntity==NativeZombieTargetEntity::Zombie)&&data.targetId&&data.targetGeneration;

@@ -14,6 +14,7 @@
 #include "FusionDefenderRules.h"
 #include "FusionPlantTags41.h"
 #include "FusionPlantDamage41Initial.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionSourceField41.h"
 #include "FusionBatchActionRules.h"
 #include "FusionMoneyRules.h"
@@ -401,7 +402,7 @@ bool AttachNativePlant(Board* board, Plant* plant, const NativePlantData& data)
         {
             const auto* initial=FindPlantDamage41Initial(attached.kind);
             if(!initial)return false;
-            if(initial->baseGetDamage)
+            if(initial->baseGetDamage||NativeSourcePlantHasGetDamageOverride41(attached.kind))
             {
                 attached.sourceDamage41.ready=true;
                 attached.sourceDamage41.defence=initial->defence;

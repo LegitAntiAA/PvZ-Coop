@@ -9,6 +9,7 @@
 #include "FusionNativeWater268.h"
 #include "FusionNative.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeUmbrellaBatch.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeEffects269.h"
@@ -131,12 +132,13 @@ bool IsNativeSourcePlanarProjectile(const Projectile* p)
     return IsNativeSnowBall363(p)||(d&&(d->kind==58||d->kind==59||FusionCatapultCherry343MetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType,d->isZombieBullet,p->mProjectileType,p->mMotionType))&&d->specialType==13);
 }
 Projectile* SpawnNativeSourcePlanarProjectile(Board* b,uint16_t kind,int row,int damage,
-    float x,float y,float vx,float vy,float gravity,bool hostile)
+    float x,float y,float vx,float vy,float gravity,bool hostile,bool source41)
 {
     if(!CanApplyNativeFusionGameplay(b)||b->mApp->NetIsClient()||row<0||row>=GetNativeFusionRowCount(b)||
         (kind!=58&&kind!=59&&kind!=3)||damage<=0||(kind==3&&(damage!=60||!hostile))||(kind==58&&!hostile)||(kind==59&&hostile)||
         !std::isfinite(x)||!std::isfinite(y)||!std::isfinite(vx)||!std::isfinite(vy)||
         !std::isfinite(gravity)||gravity<=0||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
+    if(source41&&!NativeSourceDamage41WorldSupported(b))return nullptr;
     const uint16_t visuals[]={kind};std::string error;
     if(!EnsureNativeVisuals(b,{},visuals,&error))return nullptr;
     const auto type=kind==58?PROJECTILE_BASKETBALL:kind==3?PROJECTILE_PEA:PROJECTILE_MELON;
@@ -144,6 +146,9 @@ Projectile* SpawnNativeSourcePlanarProjectile(Board* b,uint16_t kind,int row,int
     if(!p)return nullptr;
     NativeProjectileData data;data.kind=kind;data.damage=damage;data.specialType=13;data.isZombieBullet=hostile;
     p->mMotionType=MOTION_LOBBED;
+    // Actual source NPC emitter has NoPlant reportType; never manufacture a
+    // parent plant identity. The physical legacy representative remains13.
+    if(source41&&!PrepareNativeProjectileSource41(data,-1,8)){p->Die();return nullptr;}
     if(!AttachNativeProjectile(b,p,data)){p->Die();return nullptr;}
     p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;
     p->mVelX=vx;p->mVelY=vy;p->mVelZ=0;p->mAccZ=gravity;
@@ -154,7 +159,7 @@ Projectile* SpawnNativeSourcePlanarProjectile(Board* b,uint16_t kind,int row,int
         p->mNetId,kind,row,damage,hostile?1:0,x,y,vx,vy,gravity,b->mMainCounter);
     return p;
 }
-Projectile* TryMakeNativeHostileCatapult343(Board* b,Plant* target,int row,float x,float y,uint16_t kind)
+Projectile* TryMakeNativeHostileCatapult343(Board* b,Plant* target,int row,float x,float y,uint16_t kind,bool source41)
 {
     if(kind!=3&&kind!=58)return nullptr;
     if(!b||!target||target->mBoard!=b||target->mDead||!target->mIsOnBoard||target->mRow!=row)return nullptr;
@@ -162,12 +167,12 @@ Projectile* TryMakeNativeHostileCatapult343(Board* b,Plant* target,int row,float
     FusionHostilePlanarShot shot;
     if(!TryMakeFusionHostileBasketballShot(x,y,tx,ty,shot,GetNativeFusionPixelsY(b)))return nullptr;
     auto* p=SpawnNativeSourcePlanarProjectile(b,kind,row,60,float(shot.x),float(shot.y),
-        float(shot.velocityX),float(shot.velocityY),float(shot.gravityY),true);
+        float(shot.velocityX),float(shot.velocityY),float(shot.gravityY),true,source41);
     if(p)p->mShadowY=ty;
     return p;
 }
-Projectile* TryMakeNativeHostileBasketball(Board* b,Plant* target,int row,float x,float y)
-{return TryMakeNativeHostileCatapult343(b,target,row,x,y,58);}
+Projectile* TryMakeNativeHostileBasketball(Board* b,Plant* target,int row,float x,float y,bool source41)
+{return TryMakeNativeHostileCatapult343(b,target,row,x,y,58,source41);}
 bool UpdateNativeSourcePlanarProjectile(Projectile* p)
 {
     if(UpdateNativeSnowBall363(p))return true;

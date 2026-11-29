@@ -7,8 +7,8 @@
     "path": "tools/fusion/reference/source-foundation-4.1.json",
     "sha256": "44104d7b2204152ef5276810efc061d632a513f92592bc659be44da6ccf51b1f"
   },
-  "expectedKinds": 31,
-  "expectedProfiles": 32,
+  "expectedKinds": 37,
+  "expectedProfiles": 38,
   "profiles": [
     {
       "kind": 0,
@@ -679,12 +679,153 @@
       "projectileKind": 177,
       "sourceEmission": "PeaShooter.Shoot1/Shooter.Shoot2",
       "sourceGate": "Dormant: Root must admit actor+177 effect/mover+global-ID dependencies;1386 tap1387 and1387 tap1388 input/economy remain held"
+    },
+    {
+      "kind": 1065,
+      "enumName": "GatlingPuff",
+      "scriptClass": "PeaSmallPuff",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/PeaSmallPuff.cs",
+      "stats": "Resources/data/plants/GatlingPuff.asset",
+      "controller": "Resources/plants/_mixer/doublepuff/GatlingPuff.controller",
+      "clip": "Resources/plants/_mixer/doublepuff/shoot_g.anim",
+      "state": "shoot_g",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "transform-find",
+        "path": "Shoot"
+      },
+      "muzzleOffsetX": 0.1,
+      "projectileKind": 10
+    },
+    {
+      "kind": 1158,
+      "enumName": "MagnetFume",
+      "scriptClass": "MagnetFume",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/MagnetFume.cs",
+      "stats": "Resources/data/plants/MagnetFume.asset",
+      "controller": "Resources/plants/fumeshroom/FumeShroom.controller",
+      "clip": "Resources/plants/fumeshroom/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "transform-find",
+        "path": "Shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 65535
+    },
+    {
+      "kind": 1159,
+      "enumName": "IronFume",
+      "scriptClass": "BucketFume",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/BucketFume.cs",
+      "stats": "Resources/data/plants/IronFume.asset",
+      "controller": "Resources/plants/fumeshroom/FumeShroom.controller",
+      "clip": "Resources/plants/fumeshroom/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "transform-find",
+        "path": "Shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 65535
+    },
+    {
+      "kind": 1160,
+      "enumName": "HelmetFume",
+      "scriptClass": "HelmetFume",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/HelmetFume.cs",
+      "stats": "Resources/data/plants/HelmetFume.asset",
+      "controller": "Resources/plants/fumeshroom/FumeShroom.controller",
+      "clip": "Resources/plants/fumeshroom/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "transform-find",
+        "path": "Shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 65535
+    },
+    {
+      "kind": 1172,
+      "enumName": "GarlicFume",
+      "scriptClass": "GarlicFume",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/GarlicFume.cs",
+      "stats": "Resources/data/plants/GarlicFume.asset",
+      "controller": "Resources/plants/fumeshroom/FumeShroom.controller",
+      "clip": "Resources/plants/fumeshroom/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "Shoot",
+      "muzzleBinding": {
+        "kind": "transform-find",
+        "path": "Shoot"
+      },
+      "muzzleOffsetX": 0.0,
+      "projectileKind": 65535
+    },
+    {
+      "kind": 1431,
+      "enumName": "FireSeaShroom",
+      "scriptClass": "SmallPuff",
+      "serializedKind": 0,
+      "script": "Scripts/Assembly-CSharp/SmallPuff.cs",
+      "stats": "Resources/data/plants/FireSeaShroom.asset",
+      "controller": "Resources/plants/seashroom/SeaShroom.controller",
+      "clip": "Resources/plants/seashroom/shoot.anim",
+      "state": "shoot",
+      "callbacks": [
+        "AnimShoot"
+      ],
+      "muzzleNodePath": "SeaShroom_body/SeaShroom_mouth",
+      "muzzleBinding": {
+        "kind": "serialized-shoot"
+      },
+      "muzzleOffsetX": 0.1,
+      "projectileKind": 9
     }
   ],
   "sourceFiles": [
     {
+      "path": "Resources/Plants/FumeShroom/BucketFume/BucketFumeprefab.prefab",
+      "sha256": "12f381627d39bd87c22ffefcd90771a766f0100a0c37fa74fafaa73075d07e57"
+    },
+    {
       "path": "Resources/Plants/FumeShroom/FumeShroomprefab.prefab",
       "sha256": "763f4786e3832bcbc1f799e7a9ae62c22bba557a55bf9d5809441e5e108e65bd"
+    },
+    {
+      "path": "Resources/Plants/FumeShroom/GarlicFume/Garlicfumeprefab.prefab",
+      "sha256": "86974ac417adbb8fe03e682a53fbf1f8f6d699418c6e40c15a8fad9fe273ce3a"
+    },
+    {
+      "path": "Resources/Plants/FumeShroom/HelmetFume/HelmetFumeprefab.prefab",
+      "sha256": "80dfe2adda40813e0cb0febadef807b816443930b65ec395a482bf8ea586ea7d"
+    },
+    {
+      "path": "Resources/Plants/FumeShroom/MagnetFume/MagnetFumeprefab.prefab",
+      "sha256": "f6476934b3a145a07e25acbcd684c438a37c8d5d130488dcefa19ed0be5c9ccb"
     },
     {
       "path": "Resources/Plants/GatlingPea/GatlingPeaprefab.prefab",
@@ -731,6 +872,10 @@
       "sha256": "031033c1461232eceba317d7da6b15b244a73191931bbfacc9602bd3bace6884"
     },
     {
+      "path": "Resources/Plants/SeaShroom/TorchSeaShroom/FireSeaShroomprefab.prefab",
+      "sha256": "fc6ec7e73190486ff8a3329c35f05144190cc4e4342dd97749d082e43d449ace"
+    },
+    {
       "path": "Resources/Plants/ShowPeaShooter/SnowPeaShooterprefab.prefab",
       "sha256": "c19cf7274784fbe5bc57dc481ff3d41fc0614f86ec8de720ff13c63d2bd5cb95"
     },
@@ -757,6 +902,10 @@
     {
       "path": "Resources/Plants/_Mixer/DoublePuff/DoublePuffprefab.prefab",
       "sha256": "11b43c781db44fcb657cfb16a9143e516c4cfc9dd5345f08100012be56c86c8d"
+    },
+    {
+      "path": "Resources/Plants/_Mixer/DoublePuff/GatlingPuffprefab.prefab",
+      "sha256": "b12c9ebb88678acdf1df0aef1d58e8a9e5883ad965c9bf99c3ae3af81426b77c"
     },
     {
       "path": "Resources/Plants/_Mixer/HypnoFume/HypnoFumeprefab.prefab",
@@ -819,8 +968,16 @@
       "sha256": "d17aa58c40ff2425e013841e70d22317d727ed8b7fb2bcb02205d3c90444d9b1"
     },
     {
+      "path": "Resources/data/plants/FireSeaShroom.asset",
+      "sha256": "a9e7b1831ebe2bb617a64ab496ac8c80477f26006ec7a63e25d95aef24b53ee0"
+    },
+    {
       "path": "Resources/data/plants/FumeShroom.asset",
       "sha256": "f8bb8952221691c50b54fba04af00df2a7954c3d047fcba30a8f423b0dee9550"
+    },
+    {
+      "path": "Resources/data/plants/GarlicFume.asset",
+      "sha256": "a74c9ca5d7edb880f1a1e43616e657694af6ac7b5e00c58759d1b60b5051cc1b"
     },
     {
       "path": "Resources/data/plants/GarlicGatling.asset",
@@ -847,6 +1004,14 @@
       "sha256": "0a6475c08f03f4c03d28c1a2ca62746ecbab3c53206d5835f61b0aa8a2699701"
     },
     {
+      "path": "Resources/data/plants/GatlingPuff.asset",
+      "sha256": "24d7ae44d32836ea0cd6a00439ab4ea2d17b60335a9aebf9a400d7ffb29af4ec"
+    },
+    {
+      "path": "Resources/data/plants/HelmetFume.asset",
+      "sha256": "29205801a98a7ca1f4bb2ca1e3ada0f5adee4d233a728f673c3f9e10ef5b789e"
+    },
+    {
       "path": "Resources/data/plants/HypnoFume.asset",
       "sha256": "97b3e2a69e7aa9d53c9a6156b2b1611adbd574a737508473606bed0f9042983c"
     },
@@ -863,6 +1028,10 @@
       "sha256": "7c2312701f06403fab558cfad33e6a8e57be92cfa27f6478f4e8a17105209873"
     },
     {
+      "path": "Resources/data/plants/IronFume.asset",
+      "sha256": "f2010db0bdf160373dab637d65bcae9e8d3fc17a5e3df5a180a6155ea46a6141"
+    },
+    {
       "path": "Resources/data/plants/IronPea.asset",
       "sha256": "bbb33d93c6fba5e4b26b6c633b4f7c04b7315e51fa25f9f6b3bea9af982e8eea"
     },
@@ -873,6 +1042,10 @@
     {
       "path": "Resources/data/plants/JalaPeashooter.asset",
       "sha256": "dbe350008e65e9e99336027e44e9b81a1754ed416389effe942dabafa6541f2c"
+    },
+    {
+      "path": "Resources/data/plants/MagnetFume.asset",
+      "sha256": "d49e41eede26bcd8d5f8503def8beaa86b9268538a24cad8562178cef555992b"
     },
     {
       "path": "Resources/data/plants/PeaPuff.asset",
@@ -955,12 +1128,28 @@
       "sha256": "c908a4929e2da941e2117b623aec102dc8be77bc26a165712cffefc8974e42e6"
     },
     {
+      "path": "Resources/plants/_mixer/doublepuff/GatlingPuff.controller",
+      "sha256": "4fc91de617ffd461057f2a064542c69be50923e8843a82a117ea996c7812103b"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublepuff/GatlingPuff.controller.meta",
+      "sha256": "9557fe058e787043ff46af940e10976b61b0f4d0901fa36b60b05156fabc6f4f"
+    },
+    {
       "path": "Resources/plants/_mixer/doublepuff/shoot.anim",
       "sha256": "5619b144f73b45c653d4e4bb851ddbf801c7f766fb495960c09d238b9507bc96"
     },
     {
       "path": "Resources/plants/_mixer/doublepuff/shoot.anim.meta",
       "sha256": "c7bfb60d84d312430936ca2fb04f211365a1ac5bdc1a6403ac705fe669685996"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublepuff/shoot_g.anim",
+      "sha256": "bc7fae67857226413874e0226e762246645598c0c54503dad8f52e761559e4ce"
+    },
+    {
+      "path": "Resources/plants/_mixer/doublepuff/shoot_g.anim.meta",
+      "sha256": "34053070a752961689e5db93a39063344ea3e20bca127fe87ce8ae4884b4384a"
     },
     {
       "path": "Resources/plants/_mixer/hypnofume/HypnoFume.controller",
@@ -1315,6 +1504,14 @@
       "sha256": "58a3519b9aa3cd808b621ce78238c7a8705c45ada721bd2dd4da87d5534d063c"
     },
     {
+      "path": "Scripts/Assembly-CSharp/BucketFume.cs",
+      "sha256": "6875a45b2c452bd5bf9ed50f564ec5590d1b333664c40983e4de4759f27cb295"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/BucketFume.cs.meta",
+      "sha256": "caeac8e496b0c76d6b65f8860efbf0589b86b31d77c276a090e34bf87c1a2394"
+    },
+    {
       "path": "Scripts/Assembly-CSharp/CherryGatling.cs",
       "sha256": "c01ddc259221169ec14f648f578c25629d54d7aad8f06492b92c8b956dd8d4b5"
     },
@@ -1329,6 +1526,14 @@
     {
       "path": "Scripts/Assembly-CSharp/FumeShroom.cs.meta",
       "sha256": "e768c407d068d12b28c5d3f168d082b861547c50ca969adf549daba8da50c83c"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicFume.cs",
+      "sha256": "4ae48e9a829fffb1cf1cbddcd45e383fac68ca01803293183ad554816260e67d"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/GarlicFume.cs.meta",
+      "sha256": "9e1d921ba24bf80f94b5b1c7010237cbbdf35d1a5ae29fc7e4d02ec278d2ea09"
     },
     {
       "path": "Scripts/Assembly-CSharp/GarlicPea.cs",
@@ -1361,6 +1566,14 @@
     {
       "path": "Scripts/Assembly-CSharp/GatlingPea.cs.meta",
       "sha256": "4cc0e449cb3ae9f7377bc77d615c0345e6201e5e1c0ab328b880a64d826c1565"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/HelmetFume.cs",
+      "sha256": "e658e4949527eb65f1ecb7f6d555e165f44e0396465edfdf67dabea6d6171176"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/HelmetFume.cs.meta",
+      "sha256": "852b605827fe50821d9cff60c5ab046d55164e9888ade41210cec9094420edd2"
     },
     {
       "path": "Scripts/Assembly-CSharp/HyponoFume.cs",
@@ -1417,6 +1630,14 @@
     {
       "path": "Scripts/Assembly-CSharp/JalaPeashooter.cs.meta",
       "sha256": "8b78c4573849b1633fca483e455fdf1638fe93f2cd887b1d7995c4d1f7a4117f"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/MagnetFume.cs",
+      "sha256": "f34147a9880dbbc9f55ece8d75cc4acb22da508697d8b20200c9ad58a10ed222"
+    },
+    {
+      "path": "Scripts/Assembly-CSharp/MagnetFume.cs.meta",
+      "sha256": "efbaa60cc58b1e10904bd8f6b8b30506065e6ad424dfe0b37eedb5eddb1063b7"
     },
     {
       "path": "Scripts/Assembly-CSharp/PeaShooter.cs",

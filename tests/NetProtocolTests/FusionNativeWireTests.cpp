@@ -1072,7 +1072,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             auto bad=snow;
             if(fault==0)bad.sourceZombies.clear();
-            if(fault==1)bad.sourceZombies[0].data.kind=0;
+            if(fault==1)bad.sourceZombies[0].data.kind=5;
             if(fault==2)bad.coldZombies[0].id=52;
             if(fault==3)bad.coldZombies[0].data.threshold=1100;
             NetBuffer untouched;untouched.mData=original;

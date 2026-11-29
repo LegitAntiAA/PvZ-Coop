@@ -75,6 +75,7 @@ constexpr FusionDefenderProfile source41Profiles[] = {
     {1352,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,425,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1444,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1454,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1048,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::ReflectHalf,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
 };
 
 }
@@ -115,6 +116,11 @@ bool TryGetFusionDefenderDamageStage(int health, int maximum, uint8_t previous, 
     else if (health < low) next = 2;
     stage = next;
     return true;
+}
+bool TryGetFusionSource41CounterBite50(uint16_t kind,FusionDefenderBiteEffect& out)
+{
+    if(!FusionUsesSource41Plant(kind)||(kind!=1048&&kind!=1088&&kind!=1110))return false;
+    FusionDefenderBiteEffect next;next.shieldlessDamage=50;out=next;return true;
 }
 bool TryGetFusionDefenderBiteEffect(uint16_t kind, int bite, FusionDefenderBiteEffect& effect)
 {

@@ -395,17 +395,12 @@
     {
       "group": "plants",
       "id": 26,
-      "prefab": "Resources/plants/cabbagepult/CabbagepultPreview.prefab",
+      "prefab": "Resources/Plants/Cabbagepult/Cabbagepultpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 240,
-        "id": 26,
-        "loadVA": "0x18039bea6",
-        "missingAsset": false,
-        "prefab": "Resources/plants/cabbagepult/CabbagepultPreview.prefab",
-        "resourcePath": "Plants/Cabbagepult/CabbagepultPreview",
-        "storeVA": "0x18039bec5",
-        "stringReferenceVA": "0x18039be9f"
+        "prefab": "Resources/Plants/Cabbagepult/Cabbagepultpreview.prefab",
+        "sha256": "d017d798a1d72a510594fa873ec8daa5e7ee8f5562b62c22b2357b0d407f12cf"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -492,17 +487,12 @@
     {
       "group": "plants",
       "id": 32,
-      "prefab": "Resources/plants/melonpult/MelonpultPreview.prefab",
+      "prefab": "Resources/Plants/Melonpult/Melonpultpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 288,
-        "id": 32,
-        "loadVA": "0x18039c07a",
-        "missingAsset": false,
-        "prefab": "Resources/plants/melonpult/MelonpultPreview.prefab",
-        "resourcePath": "Plants/Melonpult/MelonpultPreview",
-        "storeVA": "0x18039c099",
-        "stringReferenceVA": "0x18039c073"
+        "prefab": "Resources/Plants/Melonpult/Melonpultpreview.prefab",
+        "sha256": "121210ab4eb4f3756c738e7dfb5dc958fb4441499eca29dd39c590eeb9636545"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -2160,17 +2150,12 @@
     {
       "group": "plants",
       "id": 1048,
-      "prefab": "Resources/plants/wallnut/caltropnut/CaltropNutPreview.prefab",
+      "prefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8416,
-        "id": 1048,
-        "loadVA": "0x18039e1aa",
-        "missingAsset": false,
-        "prefab": "Resources/plants/wallnut/caltropnut/CaltropNutPreview.prefab",
-        "resourcePath": "Plants/WallNut/CaltropNut/CaltropNutPreview",
-        "storeVA": "0x18039e1cc",
-        "stringReferenceVA": "0x18039e1a3"
+        "prefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutpreview.prefab",
+        "sha256": "50b8ba7a2aec51cc10f45dca5287346673f79df635a5d5f22429b7f61ca1ca9f"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -2429,17 +2414,12 @@
     {
       "group": "plants",
       "id": 1065,
-      "prefab": "Resources/plants/_mixer/doublepuff/GatlingPuffPreview.prefab",
+      "prefab": "Resources/Plants/_Mixer/DoublePuff/GatlingPuffpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8552,
-        "id": 1065,
-        "loadVA": "0x18039e70b",
-        "missingAsset": false,
-        "prefab": "Resources/plants/_mixer/doublepuff/GatlingPuffPreview.prefab",
-        "resourcePath": "Plants/_Mixer/DoublePuff/GatlingPuffPreview",
-        "storeVA": "0x18039e72d",
-        "stringReferenceVA": "0x18039e704"
+        "prefab": "Resources/Plants/_Mixer/DoublePuff/GatlingPuffpreview.prefab",
+        "sha256": "53c8dd6a00738d376ccb12a7ca1411b2083fcdb95ac05cc2c0b252e80c728abf"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3196,17 +3176,12 @@
     {
       "group": "plants",
       "id": 1111,
-      "prefab": "Resources/plants/cabbagepult/suncabbage/SunCabbagePreview.prefab",
+      "prefab": "Resources/Plants/Cabbagepult/SunCabbage/SunCabbagepreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8920,
-        "id": 1111,
-        "loadVA": "0x18039f599",
-        "missingAsset": false,
-        "prefab": "Resources/plants/cabbagepult/suncabbage/SunCabbagePreview.prefab",
-        "resourcePath": "Plants/Cabbagepult/SunCabbage/SunCabbagePreview",
-        "storeVA": "0x18039f5bb",
-        "stringReferenceVA": "0x18039f592"
+        "prefab": "Resources/Plants/Cabbagepult/SunCabbage/SunCabbagepreview.prefab",
+        "sha256": "f89c61ee446b1b0046686c1cfd23e77772c75d263a75261a3543d8050179f415"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3271,68 +3246,48 @@
     {
       "group": "plants",
       "id": 1116,
-      "prefab": "Resources/plants/melonpult/wintermelon/WinterMelonPreview.prefab",
+      "prefab": "Resources/Plants/Melonpult/WinterMelon/WinterMelonpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8960,
-        "id": 1116,
-        "loadVA": "0x18039f72e",
-        "missingAsset": false,
-        "prefab": "Resources/plants/melonpult/wintermelon/WinterMelonPreview.prefab",
-        "resourcePath": "Plants/Melonpult/WinterMelon/WinterMelonPreview",
-        "storeVA": "0x18039f750",
-        "stringReferenceVA": "0x18039f727"
+        "prefab": "Resources/Plants/Melonpult/WinterMelon/WinterMelonpreview.prefab",
+        "sha256": "884696b40b9cc5901edaa5fbcbae58ff55ea6ca2259779f9a85ae7482a0d7280"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1117,
-      "prefab": "Resources/plants/cornpult/garliccorn/GarlicCornPreview.prefab",
+      "prefab": "Resources/Plants/Cornpult/GarlicCorn/GarlicCornpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8968,
-        "id": 1117,
-        "loadVA": "0x18039f77f",
-        "missingAsset": false,
-        "prefab": "Resources/plants/cornpult/garliccorn/GarlicCornPreview.prefab",
-        "resourcePath": "Plants/Cornpult/GarlicCorn/GarlicCornPreview",
-        "storeVA": "0x18039f7a1",
-        "stringReferenceVA": "0x18039f778"
+        "prefab": "Resources/Plants/Cornpult/GarlicCorn/GarlicCornpreview.prefab",
+        "sha256": "b4abf2c55492a05988e8aa80f55bb92fbe198b96ddd0ea4a9c930e4fa74be444"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1118,
-      "prefab": "Resources/plants/cabbagepult/garliccabbage/GarlicCabbagePreview.prefab",
+      "prefab": "Resources/Plants/Cabbagepult/GarlicCabbage/GarlicCabbagepreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8976,
-        "id": 1118,
-        "loadVA": "0x18039f7d0",
-        "missingAsset": false,
-        "prefab": "Resources/plants/cabbagepult/garliccabbage/GarlicCabbagePreview.prefab",
-        "resourcePath": "Plants/Cabbagepult/GarlicCabbage/GarlicCabbagePreview",
-        "storeVA": "0x18039f7f2",
-        "stringReferenceVA": "0x18039f7c9"
+        "prefab": "Resources/Plants/Cabbagepult/GarlicCabbage/GarlicCabbagepreview.prefab",
+        "sha256": "8776b9bd2e5a550fe020c661f4f7812f3b0040585c616406b416c719c8be726a"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1119,
-      "prefab": "Resources/plants/melonpult/garlicmelon/GarlicMelonPreview.prefab",
+      "prefab": "Resources/Plants/Melonpult/GarlicMelon/GarlicMelonpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8984,
-        "id": 1119,
-        "loadVA": "0x18039f821",
-        "missingAsset": false,
-        "prefab": "Resources/plants/melonpult/garlicmelon/GarlicMelonPreview.prefab",
-        "resourcePath": "Plants/Melonpult/GarlicMelon/GarlicMelonPreview",
-        "storeVA": "0x18039f843",
-        "stringReferenceVA": "0x18039f81a"
+        "prefab": "Resources/Plants/Melonpult/GarlicMelon/GarlicMelonpreview.prefab",
+        "sha256": "c7af2ba9d2672b162fe19f21d2e75558f4fecb522a6cb337a247466242a79ea7"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3356,17 +3311,12 @@
     {
       "group": "plants",
       "id": 1121,
-      "prefab": "Resources/plants/melonpult/cornmelon/CornMelonPreview.prefab",
+      "prefab": "Resources/Plants/Melonpult/CornMelon/CornMelonpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9000,
-        "id": 1121,
-        "loadVA": "0x18039f8c3",
-        "missingAsset": false,
-        "prefab": "Resources/plants/melonpult/cornmelon/CornMelonPreview.prefab",
-        "resourcePath": "Plants/Melonpult/CornMelon/CornMelonPreview",
-        "storeVA": "0x18039f8e5",
-        "stringReferenceVA": "0x18039f8bc"
+        "prefab": "Resources/Plants/Melonpult/CornMelon/CornMelonpreview.prefab",
+        "sha256": "1aeb61caca0d646d0f0cafacd4a71dbda6ddce7bc2f6ddc01df7570617233687"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3817,17 +3767,12 @@
     {
       "group": "plants",
       "id": 1149,
-      "prefab": "Resources/plants/melonpult/firemelon/FireMelonPreview.prefab",
+      "prefab": "Resources/Plants/Melonpult/FireMelon/FireMelonpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9224,
-        "id": 1149,
-        "loadVA": "0x1803a019f",
-        "missingAsset": false,
-        "prefab": "Resources/plants/melonpult/firemelon/FireMelonPreview.prefab",
-        "resourcePath": "Plants/Melonpult/FireMelon/FireMelonPreview",
-        "storeVA": "0x1803a01c1",
-        "stringReferenceVA": "0x1803a0198"
+        "prefab": "Resources/Plants/Melonpult/FireMelon/FireMelonpreview.prefab",
+        "sha256": "34308a60cfeb5063eaa8670fb1eb3a7c1a9bbfcc6b1c62b99d6080a1078b9ee5"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3970,51 +3915,36 @@
     {
       "group": "plants",
       "id": 1158,
-      "prefab": "Resources/plants/fumeshroom/magnetfume/MagnetFumePreview.prefab",
+      "prefab": "Resources/Plants/FumeShroom/MagnetFume/MagnetFumepreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9296,
-        "id": 1158,
-        "loadVA": "0x1803a0478",
-        "missingAsset": false,
-        "prefab": "Resources/plants/fumeshroom/magnetfume/MagnetFumePreview.prefab",
-        "resourcePath": "Plants/FumeShroom/MagnetFume/MagnetFumePreview",
-        "storeVA": "0x1803a049a",
-        "stringReferenceVA": "0x1803a0471"
+        "prefab": "Resources/Plants/FumeShroom/MagnetFume/MagnetFumepreview.prefab",
+        "sha256": "9cbf66b60d4042928d4ce2aa324efde5bc587508b39be946e99e61e2814feda4"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1159,
-      "prefab": "Resources/plants/fumeshroom/bucketfume/BucketFumePreview.prefab",
+      "prefab": "Resources/Plants/FumeShroom/BucketFume/BucketFumepreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9304,
-        "id": 1159,
-        "loadVA": "0x1803a04c9",
-        "missingAsset": false,
-        "prefab": "Resources/plants/fumeshroom/bucketfume/BucketFumePreview.prefab",
-        "resourcePath": "Plants/FumeShroom/BucketFume/BucketFumePreview",
-        "storeVA": "0x1803a04eb",
-        "stringReferenceVA": "0x1803a04c2"
+        "prefab": "Resources/Plants/FumeShroom/BucketFume/BucketFumepreview.prefab",
+        "sha256": "e493e79ee75b15eb1812955ae5d16465ec48c7bd89439801519d65efd4766883"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1160,
-      "prefab": "Resources/plants/fumeshroom/helmetfume/HelmetFumePreview.prefab",
+      "prefab": "Resources/Plants/FumeShroom/HelmetFume/HelmetFumepreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9312,
-        "id": 1160,
-        "loadVA": "0x1803a051a",
-        "missingAsset": false,
-        "prefab": "Resources/plants/fumeshroom/helmetfume/HelmetFumePreview.prefab",
-        "resourcePath": "Plants/FumeShroom/HelmetFume/HelmetFumePreview",
-        "storeVA": "0x1803a053c",
-        "stringReferenceVA": "0x1803a0513"
+        "prefab": "Resources/Plants/FumeShroom/HelmetFume/HelmetFumepreview.prefab",
+        "sha256": "0c4fafb7b64ea5d4a6b1a47c33cd8e9dc07ea4c896c1cdeee11021f8424af267"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4208,17 +4138,12 @@
     {
       "group": "plants",
       "id": 1172,
-      "prefab": "Resources/plants/fumeshroom/garlicfume/GarlicFumePreview.prefab",
+      "prefab": "Resources/Plants/FumeShroom/GarlicFume/Garlicfumepreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9408,
-        "id": 1172,
-        "loadVA": "0x1803a08e6",
-        "missingAsset": false,
-        "prefab": "Resources/plants/fumeshroom/garlicfume/GarlicFumePreview.prefab",
-        "resourcePath": "Plants/FumeShroom/GarlicFume/GarlicfumePreview",
-        "storeVA": "0x1803a0908",
-        "stringReferenceVA": "0x1803a08df"
+        "prefab": "Resources/Plants/FumeShroom/GarlicFume/Garlicfumepreview.prefab",
+        "sha256": "9c06834a0da428e1007ffec1bfc05b53ec70f2b29e83d96c9d51ce4aba52205c"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4850,46 +4775,28 @@
     {
       "group": "zombies",
       "id": 0,
-      "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",
+      "prefab": null,
       "sourceBinding": {
-        "cardComponentId": 114073289950958994,
-        "cardGameObjectId": 1099118695303065,
-        "runtime": {
-          "arrayByteOffset": 32,
-          "id": 0,
-          "loadVA": "0x1803a60b7",
-          "missingAsset": false,
-          "prefab": "Resources/zombies/_prefab/Zombie.prefab",
-          "resourcePath": "Zombies/_Prefab/Zombie",
-          "storeVA": "0x1803a60d3",
-          "stringReferenceVA": "0x1803a609a"
-        },
-        "spriteGuid": "d65fe90711778cd42b39415b90b8020b"
+        "model": "pilot/zombie-source41-0/animation.json",
+        "modelSha256": "c0f9af807e8748b758f2d07e2119ff48892d695455d2f0424a296d14989cf4d7",
+        "sourcePrefab": "Resources/zombies/_prefab/NormalZombie.prefab"
       },
-      "spriteRendererFileId": 212709741138840507,
-      "unsupportedReason": null
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
     },
     {
       "group": "zombies",
       "id": 2,
-      "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",
+      "prefab": null,
       "sourceBinding": {
-        "cardComponentId": 114256442895444096,
-        "cardGameObjectId": 1709867586078768,
-        "runtime": {
-          "arrayByteOffset": 48,
-          "id": 2,
-          "loadVA": "0x1803a610d",
-          "missingAsset": false,
-          "prefab": "Resources/zombies/_prefab/ConeZombie.prefab",
-          "resourcePath": "Zombies/_Prefab/ConeZombie",
-          "storeVA": "0x1803a6129",
-          "stringReferenceVA": "0x1803a60e9"
-        },
-        "spriteGuid": "248c7e25c3b068f4b9cb7372d1ca0c0b"
+        "model": "pilot/zombie-source41-2/animation.json",
+        "modelSha256": "3e2ddf7d54232c0d828255d6d2fd5640712b46bbe983f646d1c97a7a05078c16",
+        "sourcePrefab": "Resources/zombies/_prefab/ConeZombie.prefab"
       },
-      "spriteRendererFileId": 212776869072603399,
-      "unsupportedReason": null
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
     },
     {
       "group": "zombies",
@@ -4916,24 +4823,15 @@
     {
       "group": "zombies",
       "id": 4,
-      "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",
+      "prefab": null,
       "sourceBinding": {
-        "cardComponentId": 114232963309270849,
-        "cardGameObjectId": 1336590748365959,
-        "runtime": {
-          "arrayByteOffset": 64,
-          "id": 4,
-          "loadVA": "0x1803a61b9",
-          "missingAsset": false,
-          "prefab": "Resources/zombies/_prefab/BucketZombie.prefab",
-          "resourcePath": "Zombies/_Prefab/BucketZombie",
-          "storeVA": "0x1803a61d5",
-          "stringReferenceVA": "0x1803a6195"
-        },
-        "spriteGuid": "3580dcb661ff9b4459d46793fa563378"
+        "model": "pilot/zombie-source41-4/animation.json",
+        "modelSha256": "c069ad4c9a90008220a955ada4bfd0b81a95455c224ef3a1e7c6ac477a4afa07",
+        "sourcePrefab": "Resources/zombies/_prefab/BucketZombie.prefab"
       },
-      "spriteRendererFileId": 212105784172511506,
-      "unsupportedReason": null
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
     },
     {
       "group": "zombies",
@@ -5026,24 +4924,15 @@
     {
       "group": "zombies",
       "id": 9,
-      "prefab": "Resources/ui/almanac/AlmanacZombie.prefab",
+      "prefab": null,
       "sourceBinding": {
-        "cardComponentId": 114452709770756929,
-        "cardGameObjectId": 1693329660128220,
-        "runtime": {
-          "arrayByteOffset": 104,
-          "id": 9,
-          "loadVA": "0x1803a6367",
-          "missingAsset": false,
-          "prefab": "Resources/zombies/_prefab/FootballZombie.prefab",
-          "resourcePath": "Zombies/_Prefab/FootballZombie",
-          "storeVA": "0x1803a6383",
-          "stringReferenceVA": "0x1803a6343"
-        },
-        "spriteGuid": "1b0a3322b5b78444eb38a8443f799c78"
+        "model": "pilot/zombie-source41-9/animation.json",
+        "modelSha256": "b5434c895647ba1d9f4f595a07898fa5f9292ffd8866a3a47045af1e80204329",
+        "sourcePrefab": "Resources/zombies/_prefab/FootballZombie.prefab"
       },
-      "spriteRendererFileId": 212598443666368413,
-      "unsupportedReason": null
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
     },
     {
       "group": "zombies",
@@ -6817,6 +6706,19 @@
         "model": "pilot/zombie-source41-85/animation.json",
         "modelSha256": "3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3",
         "sourcePrefab": "Resources/zombies/_prefab/SnowBucketZombie.prefab"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": "admitted_source41_model_preview"
+    },
+    {
+      "group": "zombies",
+      "id": 1,
+      "prefab": null,
+      "sourceBinding": {
+        "model": "pilot/zombie-source41-1/animation.json",
+        "modelSha256": "14d876f40dd0ca7f22c9edb1fbc02eb27b01fee1e5d9bf90863465664bda6898",
+        "sourcePrefab": "Resources/zombies/_prefab/FlagZombie.prefab"
       },
       "sourceVersion": "4.1",
       "spriteRendererFileId": null,

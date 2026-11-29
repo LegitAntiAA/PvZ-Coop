@@ -45,7 +45,7 @@ Poison41Input97TestResult RunPoison41Input97Tests()
         Check(TryResolveFusionPoison41Inputs(203,env,out)&&out.addAllowed==!debuff&&out.setAllowed==!debuff,"PaperCherry203 only source Debuff1 branch suppresses both virtuals");
         Check(TryResolveFusionPoison41Inputs(0,env,out)&&out.addAllowed&&out.setAllowed,"Paper debuff not applied as universal NPC immunity");
     }
-    for(int id:{1,50,130,239,65535})
+    for(int id:{65534,65535})
     {FusionPoison41Inputs out;out.cap=120;Check(!TryResolveFusionPoison41Inputs(uint16_t(id),e,out)&&out.cap==120,"untyped/unported source ID transactionally closed");}
     for(int which=0;which<5;++which)
     {
@@ -54,6 +54,10 @@ Poison41Input97TestResult RunPoison41Input97Tests()
         FusionPoison41Inputs out;out.cap=120;out.ultiEmbered=true;
         Check(!TryResolveFusionPoison41Inputs(0,env,out)&&out.cap==120&&out.ultiEmbered,"unknown/Star/mode5000/Ulti13 contexts fail closed, no invented rank/mode");
     }
+    // Pure dispatch is now generated for239 source IDs. This is not runtime
+    // admission; the Native query still requires an actual attached actor.
+    for(int id:{1,50,130,239})
+    {FusionPoison41Inputs out;Check(TryResolveFusionPoison41Inputs(uint16_t(id),e,out)&&out.addAllowed&&out.setAllowed,"new generated source table known base/base identity");}
     FusionPoison41Inputs ordinary;FusionPoison41State after;bool effect=false;
     const FusionPoison41State fresh{5,0,0},active{5,3,.37f};
     Check(TryAddFusionPoison41(fresh,ordinary,after,effect)&&FusionPoison41RunsOnStart(fresh,effect),"new sixthAdd runs OnStart, clears Jala");

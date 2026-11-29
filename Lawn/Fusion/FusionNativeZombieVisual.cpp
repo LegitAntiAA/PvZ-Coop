@@ -1,6 +1,8 @@
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionSourceNpc41Visual.h"
+#include "FusionNativeFlag41.h"
 #include "FusionCampaign342Rules.h"
 #include "FusionSourceZombieClosure280.h"
 #include "FusionPerf377.h"
@@ -200,12 +202,15 @@ const char* CohortPackage316(uint16_t kind)
     }
 }
 
+bool Npc41(uint16_t kind){return FindNativeNpc41Model(kind)&&FusionUsesSource41Zombie(kind);}
+
 bool SnowKind41(uint16_t kind){return kind==55||kind==84||kind==85;}
 const char* SnowPrefab41(uint16_t kind)
 {return kind==55?"Resources/zombies/_prefab/SnowConeZombie.prefab":kind==84?"Resources/zombies/_prefab/SnowNormalZombie.prefab":kind==85?"Resources/zombies/_prefab/SnowBucketZombie.prefab":nullptr;}
 
 const char* PackageName(uint16_t kind)
 {
+    if(Npc41(kind))return FindNativeNpc41Model(kind)->package;
     if(SnowKind41(kind))return !FusionUsesSource41Zombie(kind)?nullptr:kind==55?"zombie-source41-55":kind==84?"zombie-source41-84":"zombie-source41-85";
     if(const auto* name=CohortPackage316(kind))return name;
     if(kind==105)return "zombie360-105";
@@ -322,15 +327,16 @@ struct ZombieModel
 
 struct MiasmaRootBinding41 {uint16_t kind;const char* modelSha256;std::array<float,10> currentRoot;float sourceScaleRatio;};
 constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
-    {0,"1961182090f908766a91e686d512244a7d1e8655225bbde710eb33ab1e718712",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {2,"2c3634ab130b825f71ad28b80e65eebd8e001025e44fc2dd938db7d3307e5ecf",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {0,"c0f9af807e8748b758f2d07e2119ff48892d695455d2f0424a296d14989cf4d7",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {1,"14d876f40dd0ca7f22c9edb1fbc02eb27b01fee1e5d9bf90863465664bda6898",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {2,"3e2ddf7d54232c0d828255d6d2fd5640712b46bbe983f646d1c97a7a05078c16",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {3,"5347e5d804e5f9133bde641c434e8fda9111278c0a40fe7665d03a02e2d9033c",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {4,"49c70aae600325599a5a95715dc4830e7e3768082955ea96d86c7e0c8bd58260",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {4,"c069ad4c9a90008220a955ada4bfd0b81a95455c224ef3a1e7c6ac477a4afa07",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {5,"b6d7638424c55e742586b279cb69ef4db6c70f078b33dcb4a047f542d66f14ea",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
     {6,"6ed4b4f2e875590ff08f2df47eef34a63e76fa7a3ee90123fdc28e72dd3563f8",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {7,"efdc4d160574499cb2f8d19f7e63189c4902dd2a8b490d28f0357f7b62413224",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {8,"f27b0f5bfbe8d6c92f9d06d8d95a04f55a873a9ef81aa71f4a6aff2477ac53c0",{-0.27f,-2.45f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {9,"7b13333092e4b1271d8b8edfab3f18768002127ccabe8e99ae7af07a0f29fa05",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {9,"b5434c895647ba1d9f4f595a07898fa5f9292ffd8866a3a47045af1e80204329",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {10,"dd254a5cb7c2f492e3ffc9beb5f480bd1ffa25e1750869febea1e03a0cad660c",{1.436f,0.122f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {11,"7655d941b1e236fa29bcaa4416b4387ba062349371b627a4b3119758c450e3c3",{2.988027f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {12,"08f1aea1d41a4167c367278763698a27fd976aec381e5532f4dedf13831bd1b7",{1.385f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
@@ -420,6 +426,21 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {223,"0abb6b81165dee1599eed9a972bd612b86846d3b9242322e69e7c017dcfa739e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2827066f,0.2827066f,0.2827066f},1.0f},
     {224,"63fc2cd047034310e6960b039b76d0f8c55165944ca584340f6e8bfbbefde1ae",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
 };
+constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
+{while(*a&&*a==*b){++a;++b;}return *a==*b;}
+constexpr bool SourceNpcRootPinsMatch41(std::span<const NativeNpc41Model> models,std::span<const MiasmaRootBinding41> bindings)
+{
+    for(const auto& model:models)
+    {
+        bool matched=false;
+        for(const auto& binding:bindings)
+            if(model.kind==binding.kind&&SourceNpcRootHashEqual41(model.modelSha,binding.modelSha256)){matched=true;break;}
+        if(!matched)return false;
+    }
+    return true;
+}
+static_assert(SourceNpcRootPinsMatch41(kNativeNpc41Models,kMiasmaRootBindings41),
+    "Source41 NPC visual model changed without matching independent root-collider proof");
 void AdmitMiasmaRoot41(uint16_t kind,const std::filesystem::path& path,const Json& package,ZombieModel& model)
 {
     const auto binding=std::find_if(std::begin(kMiasmaRootBindings41),std::end(kMiasmaRootBindings41),[&](const auto& b){return b.kind==kind;});
@@ -447,6 +468,22 @@ void AdmitMiasmaRoot41(uint16_t kind,const std::filesystem::path& path,const Jso
     model.miasmaRootScale41=binding->sourceScaleRatio;
     if(model.miasmaAnimatedBox41&&!model.rootBox313)return;
     model.miasmaRootAdmitted41=true;
+}
+
+void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const Json& package)
+{
+    const auto* profile=FindNativeNpc41Model(kind);if(!profile)return;
+    std::ifstream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+    if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
+        package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
+        throw std::runtime_error("source41 NPC complete source model differs");
+    if(profile->unbound)
+    {
+        const auto& proof=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
+        if(proof.at("schema")!=2||proof.at("sourceKind")!=kind||proof.at("sourcePrefab")!=profile->prefab||
+            package.at("sourceUnboundBindings").at(0).at("path")!="Zombie_body/FlagHand")
+            throw std::runtime_error("source41 NPC shared startup proof differs");
+    }
 }
 
 void ValidateSnowPackage41(uint16_t kind,const std::filesystem::path& path,const Json& package)
@@ -802,7 +839,8 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
         !package.at("omittedInactiveNodes").empty())
         throw std::runtime_error("incomplete source Zombie hierarchy/animation bindings");
     ValidateSnowPackage41(kind,path,package);
-    const bool snow=SnowKind41(kind);
+    ValidateNpcPackage41(kind,path,package);
+    const bool core=Npc41(kind),snow=SnowKind41(kind);
     if(CohortPrefab316(kind))return LoadCohort316(board,kind,path,package);
     const bool day=DayPrefab273(kind)!=nullptr,jackbox=FusionJackbox300Kind(kind);
     const char* expectedPrefab=snow?SnowPrefab41(kind):kind==200?"Resources/zombies/_prefab/SuperSubmarineZombie.prefab":kind==211?"Resources/zombies/_prefab/LandSubmarineZombie.prefab":day?DayPrefab273(kind):jackbox?JackboxPrefab300(kind):BatchPrefab282(kind);
@@ -996,7 +1034,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     std::string error;
     std::vector<int64_t> particleComponents;
     stages377.Mark("source-validation");
-    if(snow||FindSpecialZombie269Profile(kind)||day||BatchPrefab282(kind)||jackbox)
+    if(core||snow||FindSpecialZombie269Profile(kind)||day||BatchPrefab282(kind)||jackbox)
     {
         for(const auto& component:package.at("nonRenderingComponents"))
             if(component.at("typeId")==198||component.at("typeId")==199)particleComponents.push_back(component.at("fileId").get<int64_t>());
@@ -1006,6 +1044,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     if (!model->animation.LoadParsed(app,path.string(),package,error,particleComponents)) throw std::runtime_error(error);
     stages377.Mark("animation-load");
     std::vector<const char*> required=money?std::vector<const char*>{"idle","walk"}:std::vector<const char*>{"idle","walk","walk2","attack","die"};
+    if(Npc41(kind)&&kind==1)required={"idle","walk","walk_","attack","attack2","die","New State"};
     if(kind==111||kind==109||kind==9)required={"idle","walk","attack","die"};
     if(FusionSubmarine343Kind(kind))required={"idle","walk"};
     if(kind==18)required={"idle","die","shake"};
@@ -1308,7 +1347,7 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
         const auto* controller=JackboxState300(zombie);
         return controller&&GetNativeJackbox300Presentation(zombie,*controller,state,phase);
     }
-    if(!IsNativeDayZombie273(zombie)&&!SpecialZombie269PaperKind(data->kind)&&data->kind!=9&&!SnowKind41(data->kind))return false;
+    if(!Npc41(data->kind)&&!IsNativeDayZombie273(zombie)&&!SpecialZombie269PaperKind(data->kind)&&data->kind!=9&&!SnowKind41(data->kind))return false;
     auto* body=zombie->mApp->ReanimationTryToGet(zombie->mBodyReanimID);
     if(!body||!body->mDefinition||body->mFrameStart<0||body->mFrameCount<=0||
         !std::isfinite(body->mAnimTime)||body->mAnimTime<0||body->mAnimTime>1)return false;
@@ -1336,6 +1375,7 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
     if(FusionDayZombie273Doll(data->kind))
         return match("anim_walk","walk")||match("anim_walk2","walk2")||match("anim_eat","attack")||
             match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
+    if(Npc41(data->kind)&&data->kind==1)return match("anim_walk2","walk")||match("anim_walk","walk")||match("anim_eat","attack")||match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
     return match("anim_walk2","walk")||match("anim_eat","attack")||
         match("anim_death","die")||match("anim_idle","idle");
 }
@@ -1345,6 +1385,45 @@ bool SnowPose41(const Zombie*,const ZombieModel&,FusionAnimationDrawOptions&);
 bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDrawOptions& options)
 {
     const auto* data=GetNativeSourceZombieData(zombie);
+    if(data&&Npc41(data->kind))
+    {
+        options.nodeActivityOverrides.push_back({"LoseHead",!zombie->mHasHead});
+        options.nodeActivityOverrides.push_back({"LoseArm",!zombie->mHasArm});
+        if(!zombie->mHasHead)options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
+        if(!zombie->mHasArm)
+        {
+            options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
+            // The arm sprite persists, while source Animator curves and Write
+            // Defaults own its rendered scale. Do not replay the earlier script
+            // scale write after sampling that pose. Football's override is RET.
+            if(data->kind!=9)for(const auto& path:model.upperArmPaths)
+                options.spriteReplacements.push_back({path,model.damagedArm});
+        }
+
+        if(data->kind==1)
+        {
+            // Only this source additive layer is owned by the existing
+            // canonical auxiliary Graph313 clock; base motion stays native.
+            const char* incoming=nullptr,*outgoing=nullptr;float seconds=0,oldSeconds=0,weight=1;
+            if(!GetNativeFlag41Presentation(zombie,incoming,seconds,outgoing,oldSeconds,weight)||
+                !incoming||std::strcmp(incoming,"New State")||outgoing)return false;
+            options.extraStates.push_back({incoming,seconds,1});
+            if(data->firstArmorStage>1)return false;
+            if(data->firstArmorStage)
+            {options.spriteEnabledOverrides.push_back({"Zombie_body/FlagHand/Zombie_flaghand/Zombie_flag1",false});
+             options.nodeActivityOverrides.push_back({"Zombie_body/FlagHand/Zombie_flaghand",true});}
+            if(!zombie->mHasHead)options.nodeActivityOverrides.push_back({"Zombie_body/FlagHand",false});
+        }
+        if(data->kind==2||data->kind==4)
+        {
+            if(data->firstArmorStage>2)return false;
+            const char* loss=data->kind==2?"LoseCone":"LoseBucket";
+            options.nodeActivityOverrides.push_back({loss,!data->sourceFirstArmorPresent41});
+            if(!data->sourceFirstArmorPresent41)options.hiddenNodePaths.push_back(model.conePath);
+            else if(data->firstArmorStage)ReplaceSprite(options,model.conePath,model.damagedCone[data->firstArmorStage-1]);
+        }
+        return true;
+    }
     if(data&&SnowKind41(data->kind))return SnowPose41(zombie,model,options);
     if(data&&FusionRandomZombie360Kind(data->kind))
     {
@@ -2306,6 +2385,7 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
         if(package.at("schema")!=1||!package.at("ignoredBindings").empty()||!package.at("omittedInactiveNodes").empty())
             throw std::runtime_error("incomplete source Zombie preview package");
         ValidateSnowPackage41(kind,path,package);
+        ValidateNpcPackage41(kind,path,package);
         const char* expected=SnowKind41(kind)?SnowPrefab41(kind):CohortPrefab316(kind);
         if(!expected)expected=DayPrefab273(kind);
         if(!expected)expected=JackboxPrefab300(kind);
@@ -2435,7 +2515,7 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
 {
     const auto* data = GetNativeSourceZombieData(zombie);
     const bool cohort=data&&SharedKind316(data->kind);
-    const bool canonical=data&&(cohort||SnowKind41(data->kind)||FusionJacksonFamily367Kind(data->kind)||FusionJackbox300Kind(data->kind));
+    const bool canonical=data&&(cohort||Npc41(data->kind)||SnowKind41(data->kind)||FusionJacksonFamily367Kind(data->kind)||FusionJackbox300Kind(data->kind));
     // The native mower locator overlays the real body; it has no own artwork.
     if(canonical&&zombie->mZombiePhase==PHASE_ZOMBIE_MOWERED)return false;
     if (!graphics || !data || zombie->mApp != mImpl->app ||
@@ -2481,14 +2561,14 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
     FusionAnimationDrawOptions options = model.options;
     SpecialPose(zombie,model,options);
     if(!DayPose273(zombie,model,options))return true; // Unadmitted Day state never renders a native carrier alias.
-    if (!SnowKind41(data->kind)&&!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasHead)
+    if (!Npc41(data->kind)&&!SnowKind41(data->kind)&&!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasHead)
         options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
-    if (!SnowKind41(data->kind)&&!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasArm)
+    if (!Npc41(data->kind)&&!SnowKind41(data->kind)&&!DayPrefab273(data->kind)&&!FusionJacksonFamily367Kind(data->kind)&&!FusionJackbox300Kind(data->kind)&&!zombie->mHasArm)
     {
         options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
         for (const auto& path : model.upperArmPaths) ReplaceSprite(options,path,model.damagedArm);
     }
-    if (data->kind == 2||data->kind==4||data->kind==12||data->kind==13)
+    if (!Npc41(data->kind)&&(data->kind == 2||data->kind==4||data->kind==12||data->kind==13))
     {
         const auto expected=data->kind==2||data->kind==12?HELMTYPE_TRAFFIC_CONE:HELMTYPE_BUCKET;
         if (zombie->mHelmType != HELMTYPE_NONE && zombie->mHelmType != expected) return false;

@@ -1,4 +1,5 @@
 #include "FusionColdRules.h"
+#include "FusionZombieControl41.h"
 #include "FusionBasePlantRules.h"
 #include <limits>
 #include <algorithm>
@@ -38,11 +39,21 @@ bool FusionColdBurstCanDamage(int status,bool controlled,int rowDelta,int maximu
     default: return true;
     }
 }
+FusionColdPolicy GetFusionColdPolicy41(uint16_t kind)
+{
+    const auto cold=FusionZombieControlPolicy41(kind,FusionControlOperation41::SetCold);
+    const auto freeze=FusionZombieControlPolicy41(kind,FusionControlOperation41::SetFreeze);
+    return {FusionColdSimulation::Source41,cold==FusionControlVirtual41::PositiveLevel,
+        freeze==FusionControlVirtual41::PositiveLevel,cold!=FusionControlVirtual41::Held,
+        freeze!=FusionControlVirtual41::Held,cold==FusionControlVirtual41::Empty,freeze==FusionControlVirtual41::Empty};
+}
 bool FusionColdVirtualCallAllowed(const FusionColdPolicy& policy,bool freeze,int sourceControlLevel)
 {
     if(policy.simulation==FusionColdSimulation::Reference231)return true;
     if(policy.simulation!=FusionColdSimulation::Source41)return false;
-    return !(freeze?policy.freezeRequiresPositiveLevel:policy.coldRequiresPositiveLevel)||sourceControlLevel>0;
+    return (freeze?policy.freezeImplemented:policy.coldImplemented)&&
+        !(freeze?policy.freezeNoop:policy.coldNoop)&&
+        (!(freeze?policy.freezeRequiresPositiveLevel:policy.coldRequiresPositiveLevel)||sourceControlLevel>0);
 }
 bool FusionColdStateValid(int level,int threshold,int chilled,int frozen,FusionColdSimulation simulation)
 {
@@ -56,7 +67,8 @@ bool FusionColdStateValid(int level,int threshold,int chilled,int frozen,FusionC
 bool TrySetFusionColdSlow(const FusionColdState& before,FusionColdState& after,
     const FusionColdPolicy& policy,int sourceControlLevel,int ticks)
 {
-    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumSlowTicks)return false;
+    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumSlowTicks||
+        (policy.simulation==FusionColdSimulation::Source41&&!policy.coldImplemented))return false;
     auto next=before;
     if(FusionColdVirtualCallAllowed(policy,false,sourceControlLevel))
         next.chilledTicks=policy.simulation==FusionColdSimulation::Source41?(std::max)(before.chilledTicks,ticks):ticks;
@@ -66,7 +78,8 @@ bool TrySetFusionColdSlow(const FusionColdState& before,FusionColdState& after,
 bool TrySetFusionColdFreeze(const FusionColdState& before,int ticks,FusionColdState& after,
     const FusionColdPolicy& policy,int sourceControlLevel)
 {
-    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumFreezeTicks)return false;
+    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumFreezeTicks||
+        (policy.simulation==FusionColdSimulation::Source41&&!policy.freezeImplemented))return false;
     auto next=before;
     if(FusionColdVirtualCallAllowed(policy,true,sourceControlLevel))
     {

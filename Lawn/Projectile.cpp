@@ -29,6 +29,7 @@
 #include "Fusion/FusionNativeFire.h"
 #include "Fusion/FusionNativeLobber.h"
 #include "Fusion/FusionNativeGeneratedKernel41.h"
+#include "Fusion/FusionNativeGeneratedLobber41.h"
 #include "Fusion/FusionNativeBatchActions.h"
 #include "Fusion/FusionNativeRecipientShooters.h"
 #include "Fusion/FusionNativeShooterBatch.h"
@@ -484,6 +485,7 @@ void Projectile::CheckForCollision()
     if(LawnFusion::HandleNativeCompanion269ShotCollision(this))return;
     if (LawnFusion::HandleNativeStar269ProjectileCollision(this) ||
         LawnFusion::HandleNativeHypno269ProjectileCollision(this)) return;
+	if (LawnFusion::HandleNativeSourcePuff41Collision(this)) return;
 	if (LawnFusion::HandleNativeRollingProjectileCollision(this)) return;
 	if (LawnFusion::NativeBatchProjectileExpired(this) || LawnFusion::NativeTimedPeaProjectileExpired(this) || LawnFusion::NativePuffProjectileExpired(this))
 	{
@@ -1288,7 +1290,9 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 void Projectile::DoImpact(Zombie* theZombie)
 {
     if (theZombie && LawnFusion::NativeWater268ZombieCaptured(theZombie)) return;
+    if (LawnFusion::ApplyNativeSourcePuff41Impact(this,theZombie)) return;
     if (LawnFusion::ApplyNativeGeneratedKernel41Impact(this,theZombie)) return;
+    if (LawnFusion::ApplyNativeGeneratedLobber41Impact(this,theZombie)) return;
     if(LawnFusion::ApplyNativeWorldRemainder269Source91Impact(this,theZombie)||LawnFusion::ApplyNativeLastPlants269KelpImpact(this,theZombie))return;
     if (LawnFusion::ApplyNativeStar269ProjectileImpact(this,theZombie) ||
         LawnFusion::ApplyNativeHypno269ProjectileImpact(this,theZombie)) return;

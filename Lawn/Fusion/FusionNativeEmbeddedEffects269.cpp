@@ -1,6 +1,7 @@
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeNightZombie291Bridge.h"
 #include "FusionNativeEmbeddedEffects269.h"
+#include "FusionSourceNpc41Visual.h"
 #include "FusionNativeCapturedSourcePlant314.h"
 #include "FusionNativeWorldParticle269.h"
 #include "FusionNative.h"
@@ -41,6 +42,8 @@ const char* NativeSourceZombiePartNode284(uint8_t part)
 }
 const char* NativeSourceZombiePartNode313(uint16_t kind,uint8_t part)
 {
+    if(kind==1&&part==uint8_t(LawnNet::NetFusionZombiePart284::Flag))return "LoseHead/LoseFlag";
+    if(kind==4&&part==uint8_t(LawnNet::NetFusionZombiePart284::FirstArmor))return "LoseBucket";
     if(kind==114&&part==uint8_t(LawnNet::NetFusionZombiePart284::SecondArmor))return "LoseDoor";
     if((kind==114||kind==43||kind==212)&&part==uint8_t(LawnNet::NetFusionZombiePart284::FirstArmor))return "LoseBucket";
     return NativeSourceZombiePartNode284(part);
@@ -104,6 +107,15 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
             manifest.at("ownerScope")!="nativeSource41OrdinaryDefenders"||manifest.at("sourceVersion")!="4.1")throw std::runtime_error("source41 ordinary actor exact model/scope differs");
     }
     const bool snow=zombie&&(kind==55||kind==84||kind==85);
+    const auto* npc=zombie?FindNativeNpc41Model(kind):nullptr;
+    if(npc)
+    {
+        std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+        if(!FusionUsesSource41Zombie(kind)||manifest.at("ownerScope")!="nativeSource41Npcs"||manifest.at("sourceVersion")!="4.1"||
+            !file||Digest(bytes)!=npc->modelSha||plant->at("sourceModelSha256")!=npc->modelSha||
+            model.at("sourcePrefab")!=npc->prefab||plant->at("sourcePrefab")!=npc->prefab)
+            throw std::runtime_error("source41 NPC complete model/PS scope differs");
+    }
     if(snow)
     {
         const char* prefab=kind==55?"Resources/zombies/_prefab/SnowConeZombie.prefab":kind==84?"Resources/zombies/_prefab/SnowNormalZombie.prefab":"Resources/zombies/_prefab/SnowBucketZombie.prefab";
@@ -160,6 +172,13 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
             const auto node=entry.at("nodePath").get<std::string>();const int base=kind==55?7100:kind==84?7102:7104;
             if((node!="LoseHead"&&node!="LoseArm")||id!=base+(node=="LoseArm"?1:0)||entry.at("sourceModelSha256")!=plant->at("sourceModelSha256"))
                 throw std::runtime_error("source41 Snow exact loss resource differs");
+        }
+        if(npc)
+        {
+            const auto* exact=FindNativeNpc41Particle(uint16_t(id));
+            if(!exact||exact->kind!=kind||exact->component!=ps||exact->renderer!=renderer||entry.at("nodePath")!=exact->node||
+                entry.at("effectSha256")!=exact->effectSha||entry.at("sourceModelSha256")!=npc->modelSha)
+                throw std::runtime_error("source41 NPC exact PS/cache binding differs");
         }
         binding.path=entry.at("nodePath").get<std::string>();binding.emission=entry.at("defaultEmissionEnabled").get<bool>();
         if(std::none_of(model.at("nodes").begin(),model.at("nodes").end(),[&](const Json& n){return n.at("path")==binding.path;}))throw std::runtime_error("missing actual source particle node");
@@ -404,7 +423,7 @@ bool NativeEmbeddedEffects269::PlayZombieLimbEvent(Board* board,const LawnNet::N
     }
     const uint8_t part=uint8_t(event.mPart);
     const char* path=NativeSourceZombiePartNode313(event.mSourceKind,part);
-    const char* names[]={"arm","head","first-armor","second-armor","glasses"};
+    const char* names[]={"arm","head","first-armor","second-armor","glasses","flag"};
     const char* partName=names[part]; // Canonical event validation bounds part.
     const Impl::LimbKey key{event.mEpoch,event.mZombieId,event.mZombieToken,event.mSourceKind,part};
     if(mImpl->limbEvents.contains(key))
@@ -441,7 +460,7 @@ bool NativeEmbeddedEffects269::PlayZombieLimbEvent(Board* board,const LawnNet::N
     // AnimLoseActive37EF60 overwrites the serialized PS renderer order(19/20)
     // with owner SortingGroup+1. Do not add that discarded source default.
     int order=event.mRenderOrder+1;
-    if(event.mPart==LawnNet::NetFusionZombiePart284::Glasses)
+    if(event.mPart==LawnNet::NetFusionZombiePart284::Glasses||event.mPart==LawnNet::NetFusionZombiePart284::Flag)
     {
         // AnimLoseActive changes only its direct renderer. The nested PS
         // retains source layer "up" (TagManager ID327025431), order19.
@@ -452,7 +471,7 @@ bool NativeEmbeddedEffects269::PlayZombieLimbEvent(Board* board,const LawnNet::N
     if(!system)return drop("particle-capacity");
     // AnimLoseActive adds a plane to the directly selected PS only; its
     // already-active nested glasses retain their original collision module.
-    if(event.mPart!=LawnNet::NetFusionZombiePart284::Glasses&&
+    if(event.mPart!=LawnNet::NetFusionZombiePart284::Glasses&&event.mPart!=LawnNet::NetFusionZombiePart284::Flag&&
         !definition->BindSourceCollision(system,float(board->GridToPixelY(0,event.mRow)+80),true,&error))
     {system->ParticleSystemDie();return drop("collision-plane");}
     systemId=uint32_t(mImpl->app->ParticleGetID(system));
@@ -618,9 +637,12 @@ void NativeEmbeddedEffects269::Update(Board* board)
             // Reliable callbacks own exact part births, including after the
             // owner disappears. A hydrated missing part never starts a lease.
             bool reliable=false;
-            for(uint8_t part=0;part<=uint8_t(LawnNet::NetFusionZombiePart284::Glasses);++part)
-                if(binding.path==NativeSourceZombiePartNode313(data->kind,part)&&
-                    LawnNet::NetFusionZombiePart284Supported(data->kind,LawnNet::NetFusionZombiePart284(part)))reliable=true;
+            for(uint8_t part=0;part<=uint8_t(LawnNet::NetFusionZombiePart284::Flag);++part)
+            {
+                if(!LawnNet::NetFusionZombiePart284Supported(data->kind,LawnNet::NetFusionZombiePart284(part)))continue;
+                const char* path=NativeSourceZombiePartNode313(data->kind,part);
+                if(path&&binding.path==path){reliable=true;break;}
+            }
             if(reliable||(IsNativeDayZombie273(zombie)&&binding.path.starts_with("LoseHead/")))continue;
             auto& lease=mImpl->zombieLeases[key];bool active=false;float x=0,y=0;
             // AnimLoseActive detached the real source subtree. Its native Tod

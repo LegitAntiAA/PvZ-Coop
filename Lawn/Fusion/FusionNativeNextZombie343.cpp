@@ -16,7 +16,7 @@ bool ShootNativeCherryCatapult343(Zombie* z,NativeHeavyZombie313BState& s,Plant*
  if(!z||!d||d->kind!=112||z->mNetGhost||z->mApp->NetIsClient()||!h.graphStateFor||!h.sound||
     !TryPlanFusionCatapult343Shot(112,s.ammo,plan))return false;
  auto* g=h.graphStateFor(z);if(!g)return false;
- if(!TryMakeNativeHostileCatapult343(z->mBoard,p,z->mRow,x,y,plan.projectile))return false;
+ if(!TryMakeNativeHostileCatapult343(z->mBoard,p,z->mRow,x,y,plan.projectile,FusionUsesSource41Zombie(d->kind)))return false;
  s.ammo=plan.remaining;s.targetPlantUID=0;
  // Source bool shoot2 is true after five shots. Stored in the existing graph
  // bool Wait slot for THIS graph only; no canonical/second clock field.

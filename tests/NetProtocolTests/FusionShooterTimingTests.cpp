@@ -22,6 +22,11 @@ FusionShooterTimingTestResult RunFusionShooterTimingTests()
     using namespace LawnFusion;
     result = {};
     std::printf("[ RUN      ] Fusion.SharedShooterTimingProfiles\n");
+    const auto* sourceGatlingPuff=FindFusionSource41ShooterTimingProfile(1065);
+    CHECK(sourceGatlingPuff && sourceGatlingPuff->attackIntervalSeconds==2.25f && sourceGatlingPuff->eventClipSeconds.size()==4);
+    CHECK(sourceGatlingPuff==FindFusionSource41ShooterTimingProfile(1065,"shoot_g"));
+    CHECK(!FindFusionSource41ShooterTimingProfile(1065,"shoot"));
+    CHECK(!FindFusionSource41ShooterTimingProfile(1065,"unknown"));
     struct Vector { uint16_t kind; float speed; int counter; float duration; };
     // Source4.1 kinds6/7 use serialized float event times. Unmigrated1001/1004
     // retain their accepted legacy policies. Boundary vectors pin the exact

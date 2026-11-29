@@ -8,6 +8,19 @@ namespace
 #include "../../assets/fusion/catalog/FusionSource41CohortData.inc"
 
 template <typename T, size_t N>
+constexpr bool SortedUniqueIds(const T (&entries)[N])
+{
+    for(size_t i=1;i<N;++i)if(entries[i-1].id>=entries[i].id)return false;
+    return true;
+}
+static_assert(SortedUniqueIds(kFusionSource41FirstPlants));
+static_assert(SortedUniqueIds(kFusionSource41FirstAlmanac));
+static_assert(SortedUniqueIds(kFusionSource41FirstBullets));
+static_assert(SortedUniqueIds(kFusionSource41FirstZombies));
+static_assert(SortedUniqueIds(kFusionSource41FirstZombieStats));
+static_assert(SortedUniqueIds(kFusionSource41FirstZombieAlmanac));
+
+template <typename T, size_t N>
 const T* FindById(const T (&entries)[N], int id)
 {
     if (id < 0 || id >= kFusionNoPlant)

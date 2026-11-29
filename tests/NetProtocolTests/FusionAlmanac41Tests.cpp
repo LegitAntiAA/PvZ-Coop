@@ -20,7 +20,7 @@ using namespace LawnFusion;
 using Json = nlohmann::json;
 namespace fs = std::filesystem;
 FusionAlmanac41TestResult result;
-constexpr int ids[] = {0,1,3,6,7,9,14,18,19,24,27,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1073,1088,1089,1112,1114,1125,1130,1133,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
+constexpr int ids[] = {0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490,1065,1158,1159,1160,1172};
 void Check(bool ok,const char* expression,int line)
 {
     ++result.mChecks;
@@ -167,7 +167,7 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             for(const auto& row:ruOverlay.at("entries"))CHECK(Matches(provider.FindRussian(FusionPortraitGroup::Plants,row.at("id").get<uint16_t>()),row));
             CHECK(provider.FindRussian(FusionPortraitGroup::Plants,1)!=nullptr);
             CHECK(provider.FindRussian(FusionPortraitGroup::Zombies,0)!=nullptr);
-            CHECK(ruZombies.at("entries").size()==3);
+            CHECK(ruZombies.at("entries").size()==8);
             for(const auto& row:ruZombies.at("entries"))CHECK(Matches(provider.FindRussian(FusionPortraitGroup::Zombies,row.at("id").get<uint16_t>()),row));
         });
         Test("CompleteLegacyEnglishThenExactCurrentCohort",[&]
@@ -184,8 +184,8 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             }
             bool english=false;const auto* untouched=provider.Find(FusionPortraitGroup::Plants,2,&english);
             CHECK(english&&untouched&&untouched->nameUtf8=="Legacy name 2");
-            const auto* zombie=provider.Find(FusionPortraitGroup::Zombies,0,&english);CHECK(english&&zombie&&zombie->infoUtf8=="Legacy info 0");
-            CHECK(enZombies.at("entries").size()==3);
+            const auto* zombie=provider.Find(FusionPortraitGroup::Zombies,5,&english);CHECK(english&&zombie&&zombie->infoUtf8=="Legacy info 5");
+            CHECK(enZombies.at("entries").size()==8);
             for(const auto& row:enZombies.at("entries"))
             {
                 const auto* text=provider.Find(FusionPortraitGroup::Zombies,row.at("id").get<uint16_t>(),&english);
@@ -225,7 +225,7 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             for(int variant=0;variant<3;++variant)
             {
                 auto bad=ruZombies;
-                if(variant==0)bad["entries"][0]["id"]=0;
+                if(variant==0)bad["entries"][0]["id"]=130;
                 if(variant==1)bad["entries"][0]["sourceFieldsSha256"]=std::string(64,'0');
                 if(variant==2)bad["entries"].erase(bad["entries"].begin());
                 Write(f.root/"almanac.source41.zombies.ru.json",bad);

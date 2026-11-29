@@ -34,11 +34,28 @@ FusionColdPolicy GetNativeColdPolicy(const Zombie* target)
 {
     const auto* data=GetNativeSourceZombieData(target);
     if(!data||!FusionUsesSource41Zombie(data->kind))return {};
-    const bool positive=data->kind==55||data->kind==84||data->kind==85;
-    return {FusionColdSimulation::Source41,positive,positive};
+    return GetFusionColdPolicy41(data->kind);
+}
+bool HasNativeSource41Controls(const Zombie* target)
+{
+    const auto* data=GetNativeSourceZombieData(target);
+    return data&&FusionUsesSource41Zombie(data->kind);
+}
+bool NativeSource41ControlAllowed(const Zombie* target,FusionControlOperation41 operation,int level)
+{
+    const auto* data=GetNativeSourceZombieData(target);
+    if(!data||!FusionUsesSource41Zombie(data->kind)||
+        !FusionZombieControlAllowed41(FusionZombieControlPolicy41(data->kind,operation),level))return false;
+    const int status=GetNativeFusionZombieStatus(target);
+    if(operation==FusionControlOperation41::Buttered)
+        return FusionZombieBaseButterTarget41(data->kind,status,data->beforeDying);
+    if(operation==FusionControlOperation41::SetMindControl)return !target->mMindControlled&&status!=1;
+    return true;
 }
 namespace
 {
+bool LegacyColdRejected(const Zombie* target)
+{return !HasNativeSource41Controls(target)&&NativeSummon269RejectCold(target);}
 bool HostObject(const GameObject* object)
 {
     return object && object->mApp && !object->mApp->NetIsClient() && !object->mNetGhost &&
@@ -66,8 +83,8 @@ void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& r
     if(const auto* source=GetNativeSourceZombieData(zombie))
     {
         const int status=GetNativeFusionZombieStatus(zombie);
-        if(SpecialZombie269RejectEffect(source->kind,status,SpecialZombie269StatusEffect::Cold))state.chilledTicks=zombie->mChilledCounter;
-        if(SpecialZombie269RejectEffect(source->kind,status,SpecialZombie269StatusEffect::Freeze))state.frozenTicks=zombie->mIceTrapCounter;
+        if(!HasNativeSource41Controls(zombie)&&SpecialZombie269RejectEffect(source->kind,status,SpecialZombie269StatusEffect::Cold))state.chilledTicks=zombie->mChilledCounter;
+        if(!HasNativeSource41Controls(zombie)&&SpecialZombie269RejectEffect(source->kind,status,SpecialZombie269StatusEffect::Freeze))state.frozenTicks=zombie->mIceTrapCounter;
         // Source AddfreezeLevel commits level/threshold before virtual SetFreeze.
     }
     data.level = state.level;
@@ -87,7 +104,7 @@ void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& r
         // Source4.1 SetFreeze returns at status1 before its nested SetCold.
         // Accumulation above still commits; preserve the retiring real counters.
     }
-    else if(IsNativeZombie313(zombie))
+    else if(IsNativeZombie313(zombie)&&!HasNativeSource41Controls(zombie))
     {
         if(sourceOperation==1)NativeZombie313ApplyCold(zombie,false,sourceTicks,sourceControlLevel);
         else if(sourceOperation==2)NativeZombie313ApplyCold(zombie,true,sourceTicks,sourceControlLevel);
@@ -199,11 +216,10 @@ bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,Fusi
         !HostTarget(target,IsNativeSnowBall363(projectile)) || target->mBoard != projectile->mBoard ||
         (IsNativeSnowBall363(projectile)?target->mMindControlled!=GetNativeProjectileData(projectile)->isZombieBullet:!NativeTimedPeaProjectileCanHit(projectile,target))) return false;
     const auto* payload = GetNativeProjectileData(projectile);
-    if(NativeSummon269RejectCold(target))
+    if(LegacyColdRejected(target))
     {
-        // Money's source AddIceLevel/SetCold overrides are no-ops. Preserve
-        // the projectile's ordinary damage multiplier without creating cold
-        // state or accumulating a future frozen-damage bonus.
+        // Reference-only immunity. Source41 dispatch is operation-specific;
+        // Money inherits AddfreezeLevel/Cold/Freeze despite its other no-ops.
         const auto* profile=FindFusionColdProjectileProfile(payload->kind);
         if(!profile||damage<=0||damage>(std::numeric_limits<int>::max)()/profile->baseDamageMultiplier)return false;
         damage*=profile->baseDamageMultiplier;context.projectileKind=payload->kind;
@@ -249,14 +265,14 @@ void NativeColdDamageAfterShield(Zombie* target, const FusionColdDamageContext& 
     if (!applies) return;
     if(context.projectileKind==101)
     {
-        if(!HostTarget(target,true)||NativeSummon269RejectCold(target))return;auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
+        if(!HostTarget(target,true)||LegacyColdRejected(target))return;auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
         if(data&&TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),context.sourceControlLevel))
             Commit(target,*data,next,1,kFusionColdSlowTicks,context.sourceControlLevel);
     }else ApplyNativeColdSlow(target,context.sourceControlLevel);
 }
 void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
 {
-    if (!HostTarget(target) || NativeSummon269RejectCold(target)) return;
+    if (!HostTarget(target) || LegacyColdRejected(target)) return;
     auto* data = GetOrCreateNativeZombieColdData(target);
     FusionColdState next;
     if (data && TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel))
@@ -264,8 +280,8 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
 }
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {
-    if (!HostTarget(target) || NativeSummon269RejectCold(target)) return false;
-    if(const auto* source=GetNativeSourceZombieData(target);source&&
+    if (!HostTarget(target) || LegacyColdRejected(target)) return false;
+    if(const auto* source=GetNativeSourceZombieData(target);source&&!HasNativeSource41Controls(target)&&
        SpecialZombie269RejectEffect(source->kind,GetNativeFusionZombieStatus(target),SpecialZombie269StatusEffect::Freeze))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);
     FusionColdState next;
@@ -303,7 +319,7 @@ bool UpdateNativeColdContact(Plant* plant)
 }
 bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce)
 {
-    if (NativeSummon269RejectCold(target)) return false;
+    if (LegacyColdRejected(target)) return false;
     // Continuation of an admitted collision, also after lethal damage. The
     // metadata factory checks the allocated full generation, not its old HP.
     if (!HostObject(target) || target->mApp->mBoard != target->mBoard ||

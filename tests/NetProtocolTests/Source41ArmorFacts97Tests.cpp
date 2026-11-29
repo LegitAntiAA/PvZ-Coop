@@ -18,7 +18,7 @@ int RunSource41ArmorFacts97Tests(int& total){
  out=f;Check(!TryApplyFusionSource41ArmorEvent(119,f,FusionSource41ArmorEvent::IronBalloonReplaced,out)&&out.firstType==10,"Iron2 is not Iron29 replacement");
  Check(TryGetFusionSource41ArmorBirth(33,f)&&TryApplyFusionSource41ArmorEvent(33,f,FusionSource41ArmorEvent::LadderSecondRemoved,out)&&out.secondType==0&&!out.secondPresent,"actual Ladder direct callback clears enum+object");
  f={0,0,true,true};Check(FusionSource41ArmorFactsValid(f),"refs independent from enum at domain level");f.firstType=11;Check(!FusionSource41ArmorFactsValid(f),"first enum11 rejected");f.firstType=0;f.secondType=7;Check(!FusionSource41ArmorFactsValid(f),"second enum7 rejected");
- out={7,6,true,true};Check(!TryGetFusionSource41ArmorBirth(130,out)&&out.firstType==7&&out.secondType==6,"unadmitted birth fails transactional");
+ out={7,6,true,true};Check(!TryGetFusionSource41ArmorBirth(65535,out)&&out.firstType==7&&out.secondType==6,"unknown source birth fails transactional");
  for(const auto& row:kSource41ArmorBirths97){
   Check(FusionSource41ArmorFactsValid(row.facts),"all97 actual serialized defaults valid");
   Check(TryPlanGarlic177ImpactSound41(row.kind,row.facts,sound)&&sound.groups>=1&&sound.groups<=2,"all97 exact impact sound plan");

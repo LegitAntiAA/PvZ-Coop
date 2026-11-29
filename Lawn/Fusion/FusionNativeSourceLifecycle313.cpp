@@ -3,6 +3,7 @@
 #include "FusionNativeQing208.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeFlag41.h"
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -194,6 +195,8 @@ bool GetNativeSourceZombieBirthBudget319(Board* b,std::span<const uint16_t> kind
   if(!Definition(GetZombieDefinition(ZombieType(carrier)).mReanimationType,error))return false;
   FusionSourceDeathBudget319 one;one.zombies=one.reanimations=1;
   if(FusionWaterZombie313Kind(kind))one.reanimations=kind==20?1:FusionWaterShooter343Kind(kind)?3:2;
+  else if(kind==1)
+  {if(!EnsureNativeFlag41Resources(b,error))return false;one.reanimations=2;}
   else if(const auto* graph=FindFusionSourceGraph313(kind))
   {
    if(graph->layerCount<1||graph->layerCount>3||carrier!=ZOMBIE_NORMAL)return false;
@@ -274,7 +277,7 @@ bool RetireNativeSourceZombie313(Zombie* z,int reason)
  if(reason!=0)return Finish(r,reason);
  if(!AfterDeathEvent(r))return false;if(!(z=r.Get()))return true;
  RetireNativeSourceAdventureEnemy273(z);if(!(z=r.Get()))return true;
- if(FindFusionSourceGraph313(r.kind)||FusionWaterZombie313Kind(r.kind)||FusionJackbox300Kind(r.kind)||FusionJacksonFamily367Kind(r.kind))
+ if((r.kind!=1&&FindFusionSourceGraph313(r.kind))||FusionWaterZombie313Kind(r.kind)||FusionJackbox300Kind(r.kind)||FusionJacksonFamily367Kind(r.kind))
  {z->mVelX=0;z->mIsEating=false;z->mZombiePhase=PHASE_ZOMBIE_DYING;return true;}
  z->PlayDeathAnim(0);return true; // Existing admitted legacy native death path, under the reentry scope.
 }

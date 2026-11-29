@@ -30,6 +30,8 @@ bool NativeSourcePlantDamage41WorldSupported(const Board* board)
     // their own resolved Travel/jigsaw/Star environment facts.
     return NativeSourceDamage41WorldSupported(board);
 }
+bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind)
+{return kind==1048&&FusionUsesSource41Plant(kind);}
 namespace
 {
 bool BoundPlantDamage41(const Plant* p)
@@ -61,6 +63,20 @@ bool FinishPlantDamage41(Plant* p,int& damage)
         if(!other->mDead&&other->mMindControlled)
             if(const auto* source=GetNativeSourceZombieData(other);source&&source->kind==212)
             {facts.aura212=true;break;}
+    // CaltropNut.GetDamage first halves for exactsamecell kind1372, then
+    // delegates to Plant.GetDamage. No HP/team/layer/disabled filter isadded.
+    if(NativeSourcePlantHasGetDamageOverride41(data->kind))
+    {
+        bool present=false;Plant* otherPlant=nullptr;
+        while(p->mBoard->IteratePlants(otherPlant))
+        {
+            const auto* otherData=GetNativePlantData(otherPlant);
+            if(otherPlant->mDead||!otherPlant->mIsOnBoard||otherPlant->mPlantCol!=p->mPlantCol||
+               otherPlant->mRow!=p->mRow||!otherData||otherData->kind!=1372)continue;
+            present=true;break;
+        }
+        damage=SourceCaltropNutDamageInput41(damage,present);
+    }
     int resolved=0;size_t used=0;
     if(!TrySourcePlantGetDamage41(damage,facts,{},resolved,used))return false;
     // Overflow-indefinite is represented by the pure arithmetic contract;

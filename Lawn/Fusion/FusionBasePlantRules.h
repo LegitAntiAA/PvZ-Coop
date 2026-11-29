@@ -13,6 +13,8 @@ struct FusionFumeProfile
     bool hypnotize;
 };
 const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind);
+// Exact shared SmallPuff class cohort; caller owns source41 admission.
+bool FusionSource41SmallPuffPlant(uint16_t kind);
 // Existing6/7 keep their original registered rows/precision. New audited Fume
 // rows are shared with the global timing lookup by Root's family delegation.
 const FusionShooterTimingProfile* FindFusionBaseTimingProfile(uint16_t kind);
@@ -22,6 +24,22 @@ constexpr int kFusionChomperDigestTicks = 3000;
 constexpr float kFusionPuffPixelsPerTick = 3.2f;
 constexpr double kFusionBasePixelsX = 72.0 / 1.35;
 constexpr double kFusionBasePixelsY = 100.0 / 1.67;
+
+// Explicit source4.1 per-hit behavior; default false preserves231 callers.
+enum class FusionFumeMultiplier41 { One,FirstArmorObjectTriple,IronDouble };
+bool TryGetFusionFumeEffect41(uint16_t kind,uint16_t& sourceFx);
+struct FusionFumeHitPolicy41 {
+    int damageType=1,coldLevelsAfterDamage=0;
+    bool addPoisonAfterDamage=false;
+    FusionFumeMultiplier41 multiplier=FusionFumeMultiplier41::One;
+};
+bool TryGetFusionFumeHitPolicy41(uint16_t kind,FusionFumeHitPolicy41& out,bool source41=false);
+bool FusionZombieWithIron41(uint16_t kind,int firstArmorType,int secondArmorType);
+bool TryGetFusionFumeDamage41(const FusionFumeHitPolicy41&,int raw,uint16_t zombieKind,
+    int firstArmorType,int secondArmorType,bool firstArmorObject,int& out);
+// Scoped to kinds using the ordinary Plant.SearchUniqueZombie path and a
+// false KelpPlants category; source-only44 and beforeDying semantics stay explicit.
+bool FusionFumeOrdinaryTarget41(int status,bool sameRow,bool mindControlled,double deltaX,double range,bool acquisition=false);
 
 struct FusionChomperTiming
 {

@@ -6,6 +6,9 @@
 #include "FusionSourceZombieClosure280.h"
 #include "FusionCampaign272Rules.h"
 #include "FusionCampaign342Rules.h"
+#include "FusionCampaign41WavePlanner.h"
+#include "FusionCampaign41Adapter.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeZombieVisual.h"
 #include "../Board.h"
@@ -127,10 +130,31 @@ Result InitializeNativeAdventureScheduler273(Board* board,FusionAdventureSchedul
     {Reject(adapter,"Source scheduler requires the shared admitted source scene/controller policy.");return Result::NotReady;}
     const auto* config=FindFusionSourceAdventure272(level);
     if(!config||!BuildFusionCampaign342Plan(level,uint32_t(cycle),adapter.plan,error,coopDifficulty)){Reject(adapter,"Source scheduler descriptor is unavailable.");return Result::NotReady;}
-    const auto& roots=adapter.plan.possibleKinds; // Full row variants and exact Normal0 fallback, before RNG.
+    const auto* context=GetNativeContext(board);
+    if(!context||!context->sourceCampaign41Enabled||context->sourceCampaign41Key!=FusionCampaign41Key{0,uint16_t(level)}||
+       !NativeSourceDamage41WorldSupported(board))
+    {Reject(adapter,"Source4.1 campaign requires its canonical ordinary host world.");return Result::NotReady;}
+    const auto* descriptor=FindFusionCampaign41(context->sourceCampaign41Key);
+    if(!descriptor||descriptor->registeredLevelData||!descriptor->setup.empty()||descriptor->scene!=config->scene||
+       descriptor->rows!=config->rows||descriptor->columns!=config->columns||descriptor->firstCycleWaves!=config->firstCycleWaves)
+    {Reject(adapter,"Source4.1 mode0 descriptor differs from its native scene/session projection.");return Result::NotReady;}
+    auto roots=adapter.plan.possibleKinds; // Full row variants before any host RNG.
+    // InitZombie877650 inserts the actual Flag1 on every huge wave.
+    if(descriptor->firstCycleWaves>=10&&descriptor->scene!=40&&
+       std::find(roots.begin(),roots.end(),uint16_t(1))==roots.end())roots.push_back(1);
     if(!BuildFusionSourceZombieClosure280(roots,adapter.prepared,error)||
         !EnsureNativeSourceZombieClosure280(board,adapter.prepared,error))return Result::NotReady;
-    return InitializeFusionAdventureScheduler273(state,true,level,cycle,difficulty,random,&adapter,Ready,coopDifficulty);
+    FusionCampaign41WaveInput input;
+    input.key=descriptor->key;input.cycle=cycle;input.sourceDifficulty=difficulty;input.coopDifficulty=coopDifficulty;
+    // The canonical mode0 boot binds the default world profile. Source isSingle
+    // is a BoardTag and must never be inferred from the number of co-op peers.
+    input.settings.sun=config->initialSun;input.settings.money=config->initialMoney;
+    FusionCampaign41WavePlan plan;std::string why;
+    const auto planned=BuildFusionCampaign41Waves(input,random,&adapter,Ready,plan,why);
+    if(planned!=FusionCampaign41WaveResult::Okay)
+    {if(error)*error=why;return planned==FusionCampaign41WaveResult::RandomFailed?Result::RandomFailed:Result::NotReady;}
+    return InitializeFusionCampaign41Scheduler(state,true,input.key,cycle,difficulty,coopDifficulty,
+        input.settings,plan.waves,&adapter,Ready);
 }
 Result UpdateNativeAdventureScheduler273(Board* board,FusionAdventureScheduler273State& state,
     const FusionAdventureScheduler273Input& input,const FusionAdventureScheduler273Random& random,

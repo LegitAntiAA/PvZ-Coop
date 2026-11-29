@@ -5,6 +5,46 @@
   "group": "zombies",
   "entries": [
     {
+      "id": 0,
+      "name": "Zombie",
+      "info": "Regular Garden-variety zombie.\n\n<color=black>Damage: </color><color=#4B0082>50/0.5 (biting)</color>\n<color=black>Toughness: </color><color=#4B0082>270</color>",
+      "introduce": "<align=left><color=black>Zombie hates how his name makes him seem like an ordinary, well, zombie. He doesn't think of himself as some unnamed enemy or just another common corpse. He's an individual, damn it! And he's going to do something extraordinary, even if it kills you.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f4e9837483315d71ca30ee0f0c812c8295231174b60da8e5025cfae277b00ba1"
+    },
+    {
+      "name": "Flag Zombie",
+      "info": "Flag Zombie marks the arrival of a huge pile or \"wave\" of zombies.\n\n<color=black>Toughness: </color><color=#4B0082>270\n<color=black>Traits: </color><color=#4B0082>Only appears in flag waves by default, slightly faster than regular Zombies.</color>",
+      "introduce": "<align=left><color=black>Make no mistake, Flag Zombie loves brains but somewhere down the line he also picked up a fascination with flags. Maybe it's because the flags always have brains on them. Hard to say.</color>",
+      "cost": "",
+      "id": 1,
+      "sourceFieldsSha256": "bed0d4e519f009bae3fa6f44419544c34453809606e9413b14a3c00db926a92d"
+    },
+    {
+      "id": 2,
+      "name": "Conehead Zombie",
+      "info": "His traffic cone headpiece makes him twice as tough as normal zombies.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 370 (Type 1)</color>",
+      "introduce": "<align=left><color=black>The Conehead Zombie has no clue what a traffic cone is. To him, it looks like an ice cream cone, and when he finds out it can't eat it, he just sticks it on his head.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4cf5c1a2d7f211b4779944a307038e37bf834d20a6e86557cdf50e32f95218b5"
+    },
+    {
+      "id": 4,
+      "name": "Buckethead Zombie",
+      "info": "His bucket hat makes him extremely resistant to damage.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Bucket can be removed by Magnet-shrooms.</color>",
+      "introduce": "<align=left><color=black>Once upon a time, Buckethead Zombie, who was merely a painter, was hailed as a genius among zombies for his creative use of a bucket. Years have passed, and now the zombies wonder if he still has some secret killer tricks up his sleeve. Is he running out of ideas, or is he hiding something? Who knows?</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a7937aa00a657a6f27b97a97b1a4c1e4b929aee47d144d6ddea3051972676c6f"
+    },
+    {
+      "id": 9,
+      "name": "Football Zombie",
+      "info": "Runs super fast.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1400  (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Football Helmet can be removed by Magnet-shrooms.",
+      "introduce": "<align=left><color=black>Football Zombie is a sports star among zombies, admired by many for his heroic presence on the field. Many companies want to hire him, but his salary demands are steep—an annual pay of 10,000 brains.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "82387f0d3e524953e196febd9dd0d4c535b3f902f36ce4dde865d9d97e134e81"
+    },
+    {
       "id": 55,
       "name": "Frost Legion Blockhead",
       "info": "A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>500 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",

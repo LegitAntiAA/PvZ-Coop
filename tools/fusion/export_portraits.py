@@ -260,6 +260,31 @@ def validate(output, assets, assets41=None):
         raise ValueError("portrait manifest dropped source bindings")
 
 
+def validate_source41_zombie_fallback(package, package_path, kind, source_row, assets41, source_hashes):
+    """Full runtime model preview, independently of the strict static-card codec."""
+    candidates=source_row["assets"]["loader"]["exportedCandidates"]
+    if len(candidates)!=1 or package["sourcePrefab"]!=candidates[0]["path"] or digest(assets41/candidates[0]["path"])!=candidates[0]["sha256"]:
+        raise ValueError("source41 Zombie preview loader identity differs")
+    if package["schema"]!=1 or package["ignoredBindings"] or package["omittedInactiveNodes"] or not package["sprites"]:
+        raise ValueError("source41 Zombie fallback is incomplete")
+    if package.get("sourceUnboundBindings"):
+        audit=package["sourceUnboundHierarchyProof"]["startupHierarchyAudit"]["audit"]
+        if audit["schema"]!=2 or audit["sourceKind"]!=kind or audit["sourcePrefab"]!=package["sourcePrefab"]:
+            raise ValueError("source41 Zombie missing-target startup proof differs")
+    for item in package["sources"]:
+        relative=item["path"]
+        if not portable(relative) or ".." in pathlib.PurePosixPath(relative).parts:
+            raise ValueError("source41 Zombie fallback provenance escapes")
+        if relative not in source_hashes:source_hashes[relative]=digest(assets41/relative)
+        if source_hashes[relative]!=item["sha256"]:raise ValueError("source41 Zombie fallback source SHA differs")
+    pngs={r["sha256"]for r in package["sources"]if r["path"].lower().endswith(".png")}
+    for sprite in package["spriteVariants"].values():
+        relative=sprite["texture"]
+        if not portable(relative) or ".." in pathlib.PurePosixPath(relative).parts or digest(package_path.parent/relative)not in pngs:
+            raise ValueError("source41 Zombie fallback texture source differs")
+    if not all(math.isfinite(v)for v in package["visualBounds"].values()):raise ValueError("source41 Zombie fallback bounds invalid")
+
+
 def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
     """Prepare an overlay of exact static previews for the admitted native cohort."""
     repo, assets41, output = map(lambda p: pathlib.Path(p).resolve(), (repo, assets41, output))
@@ -334,12 +359,11 @@ def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
         bound["plants", kind] = {"group": "plants", "id": kind, "prefab": loader["prefab"],
             "spriteRendererFileId": None, "unsupportedReason": None, "sourceVersion": "4.1", "sourceBinding": loader}
         models.append({"kind": kind, "package": mapping[kind][1], "sha256": digest(package_path)})
+    zombie_catalog={row["id"]:row for row in read_json(pathlib.Path(catalog41).with_name("zombies.json"))}
     for kind in zombies:
-        package_path = repo / "assets/fusion/pilot" / ("zombie-source41-" + str(kind)) / "animation.json"
+        package_path = pilot / ("zombie-source41-" + str(kind)) / "animation.json"
         package = read_json(package_path)
-        audit = package["sourceUnboundHierarchyProof"]["startupHierarchyAudit"]["audit"]
-        if audit["schema"] != 2 or audit["sourceKind"] != kind or package["ignoredBindings"] or package["omittedInactiveNodes"]:
-            raise ValueError("Snow model fallback lacks its exact admitted source audit")
+        validate_source41_zombie_fallback(package,package_path,kind,zombie_catalog[kind],assets41,source_hashes)
         proof = {"sourcePrefab": package["sourcePrefab"], "model": "pilot/zombie-source41-" + str(kind) + "/animation.json", "modelSha256": digest(package_path)}
         manifest["groups"]["zombies"][str(kind)] = {"id": kind, "status": "unsupported", "publicAccepted": False,
             "package": None, "packageSha256": None, "reason": "admitted_source41_model_preview", "sourceVersion": "4.1", "sourceModelFallback": proof}

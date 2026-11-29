@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include "FusionNative.h"
+#include "FusionNativeCold.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeSummon269.h"
 #include "FusionNativeTravelConsumers369.h"
@@ -32,6 +33,7 @@ int GetNativePoisonLevel(const Zombie* z)
 {const auto* data=GetNativeZombieActionData(z);return data?data->poisonLevel:0;}
 bool AddNativePoisonLevel(Zombie* z)
 {
+    if(HasNativeSource41Controls(z))return AddNativePoisonLevel41(z);
     if(const auto* d=GetNativeZombieActionData(z);d&&d->poisonSource41)return AddNativePoisonLevel41(z);
     if(!HostActor(z)||z->mDead||NativeSummon269RejectStatus(z))return false;
     auto* data=GetOrCreateNativeZombieActionData(z);if(!data)return false;
@@ -44,6 +46,7 @@ bool AddNativePoisonLevel(Zombie* z)
 }
 bool SetNativePoison(Zombie* z,int ticks)
 {
+    if(HasNativeSource41Controls(z))return SetNativePoison41(z,float(ticks)/100.f);
     if(const auto* d=GetNativeZombieActionData(z);d&&d->poisonSource41)return SetNativePoison41(z,float(ticks)/100.f);
     if(!HostActor(z)||z->mDead||NativeSummon269RejectStatus(z))return false;
     auto* data=GetOrCreateNativeZombieActionData(z);if(!data)return false;

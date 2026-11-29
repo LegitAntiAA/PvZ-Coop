@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "profile": "source41-lobber11-identity-factories",
+  "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "enumScriptSha256": "1cce88ca9ae349559f87a5f845782128f68a6439e2a9d364a41a32018b8de000",
+  "methodMapSha256": "d280657ef0673d4ef43d6004104ce3393f1a772f9dd32878ebbf9598a36fa337",
+  "records": [
+    {
+      "kind": 55,
+      "enumName": "MelonSplat",
+      "sourcePrefab": "Resources/particle/prefabs/MelonSplat.prefab",
+      "sourcePrefabGuid": "1ee773e7a0abfa44285ba21e6a29c8fc",
+      "sourcePrefabSha256": "4dd78df1c3cc4034d9eed1b1b63243a15f7df8183ffecc8e2979b27f5e03f1ce",
+      "callers": [
+        {
+          "address": "0x18041f240",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 56,
+      "enumName": "WinterMelonSplat",
+      "sourcePrefab": "Resources/particle/prefabs/WinterMelonSplat.prefab",
+      "sourcePrefabGuid": "bf79971b8d373e04587d22a20775e601",
+      "sourcePrefabSha256": "4054a87a2ff98b926c2af7696e607d64b0bb258892163479a87063f7e9540f92",
+      "callers": [
+        {
+          "address": "0x18043bbd0",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 58,
+      "enumName": "Splat_white_big",
+      "sourcePrefab": "Resources/particle/prefabs/Splat_white_big.prefab",
+      "sourcePrefabGuid": "c48b8825bbf33d04cb6dbfdda0d48054",
+      "sourcePrefabSha256": "5bdd7ed2bbc27ce7119d07ce0228a9b61091591127b49398cec77a0500529f99",
+      "callers": [
+        {
+          "address": "0x180b0d410",
+          "route": "pooled"
+        }
+      ]
+    },
+    {
+      "kind": 60,
+      "enumName": "MelonSplat_kernal",
+      "sourcePrefab": "Resources/particle/prefabs/MelonSplat_kernal.prefab",
+      "sourcePrefabGuid": "6a277f960114e3e4b98dc7ae7f3ba085",
+      "sourcePrefabSha256": "3488aff89c026312ac84f4b23fe90ee9684d94ec4c5f0d45a0dc916fda5b6fb2",
+      "callers": [
+        {
+          "address": "0x180b07610",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 61,
+      "enumName": "MelonSplat_butter",
+      "sourcePrefab": "Resources/particle/prefabs/MelonSplat_butter.prefab",
+      "sourcePrefabGuid": "01a2cbcbe74b35943b0f2a576588ec24",
+      "sourcePrefabSha256": "cb5298204509d15b831c8cf0de64f8b34f63d4f1b48991cd6a504ca028949b07",
+      "callers": [
+        {
+          "address": "0x180afe7c0",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 74,
+      "enumName": "MelonSplat_fire",
+      "sourcePrefab": "Resources/particle/prefabs/MelonSplat_fire.prefab",
+      "sourcePrefabGuid": "48f55b9b926464c4c94aaff8f003c915",
+      "sourcePrefabSha256": "28772780ae92b07a0a55ba2af95e28a2d90bad5ecf99fbf3299ddfaba24e655b",
+      "callers": [
+        {
+          "address": "0x180b0b280",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 84,
+      "enumName": "Splat_sun",
+      "sourcePrefab": "Resources/particle/prefabs/Splat_sun.prefab",
+      "sourcePrefabGuid": "d0ec29d5f0323e6429ca8ff82b78068d",
+      "sourcePrefabSha256": "48332ba109235ba87871dc77cc30e62733f05184d7a2dc6d2c1237061f856af4",
+      "callers": [
+        {
+          "address": "0x1804315f0",
+          "route": "pooled"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "address": "0x1804ca480",
+      "method": "ParticleManager$$SetParticle",
+      "codeSha256": "dd0602a689d3ccea760c8c932834dd0b928329df080ed39beb56c2e4c2f86534"
+    },
+    {
+      "address": "0x1804c9ff0",
+      "method": "ParticleManager$$CreateParticle",
+      "codeSha256": "06f873b56f485df9c5d38ab92cb65782b9aa51e3397a96aac0b1b88517c772e6"
+    },
+    {
+      "address": "0x180753380",
+      "method": "ResourcesManager$$.ctor",
+      "codeSha256": "fbab7b75de656614eb1017c9c7c877ec89373d9fde5fb7580479bc51ddfb8898"
+    },
+    {
+      "address": "0x180c68650",
+      "method": "Core.Lawnf$$GetDict<Int32Enum, object>",
+      "codeSha256": "41cd7837837454eae99c716e52718533505ca38b6c0f05700ea25ac0e092c755"
+    },
+    {
+      "address": "0x18044ea20",
+      "method": "CreateParticle$$SetParticle",
+      "codeSha256": "9339e215ea94086f0b94722d7f7e89fd92338d62b01653a94fe60a1ab57349b4"
+    },
+    {
+      "address": "0x18071b1c0",
+      "method": "GameAPP$$LoadParticle",
+      "codeSha256": "a6df0e77fb8cd506be5774e45ae3bae104bba661b30a6494e6c8ccdd36b0130e"
+    },
+    {
+      "address": "0x18041f240",
+      "method": "Bullet_melon$$HitZombie",
+      "codeSha256": "fba6d901425e4723df8247c661957e8262c64a75c3b35e937291b8968bb315e9"
+    },
+    {
+      "address": "0x18043bbd0",
+      "method": "Bullet_winterMelon$$HitZombie",
+      "codeSha256": "620012b55ef5ded05378a93ac701a34b23f736d44a915516c4cdd958dc4cf1a3"
+    },
+    {
+      "address": "0x180b0d410",
+      "method": "Bullet_garlicMelon$$HitZombie",
+      "codeSha256": "8f2706d3340abe70add510d715f63f0a09fed260bbf6cf775a6bcdf69413ce30"
+    },
+    {
+      "address": "0x180b07610",
+      "method": "Bullet_cornMelon$$HitZombie",
+      "codeSha256": "b618286a047fd57935eae6674032e803c405ebdd92aa2e0c59ee09b5da30ed8b"
+    },
+    {
+      "address": "0x180afe7c0",
+      "method": "Bullet_butterMelon$$HitZombie",
+      "codeSha256": "f5f37690911bea3a6ad51ad0d993ff51347f3e48ac9201b24b64a4917b5831bb"
+    },
+    {
+      "address": "0x180b0b280",
+      "method": "Bullet_fireMelon$$HitZombie",
+      "codeSha256": "9b523793baeb76b3c27ca3d482b22e95ee18870ad00410fddcf6c61852206d80"
+    },
+    {
+      "address": "0x1804315f0",
+      "method": "Bullet_sunCabbage$$HitZombie",
+      "codeSha256": "c56858d885c95c80fbca99aae33be829617bfd795649b1836b4651afe0399668"
+    }
+  ]
+}

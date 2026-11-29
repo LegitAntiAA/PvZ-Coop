@@ -3,6 +3,8 @@
 #define LAWN_FUSION_NATIVE_PROJECTILE_METADATA_H
 #include "FusionNative.h"
 #include "FusionGeneratedKernel41Rules.h"
+#include "FusionSourcePuff41Rules.h"
+#include "FusionGeneratedLobber41Rules.h"
 #include "FusionBatchActionRules.h"
 #include "FusionFireRules.h"
 #include "FusionLobberRules.h"
@@ -38,6 +40,8 @@ inline bool NativeNew268ProjectileExtrasClear(const NativeProjectileData& d)
 {return !d.sunOnHit&&!d.fireState&&!d.lastTorchId&&!d.lastTorchToken&&!d.melonEnhanced&&!d.effectVariant;}
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))
+    {const auto* p=FindFusionLobberProjectileProfile(data.kind);return p?p->nativeType:PROJECTILE_PEA;}
     if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))return PROJECTILE_KERNEL;
     if(const auto* p=FindFusionSource41LobberProjectileProfile(data.kind))return p->nativeType;
     if(data.kind==91)return PROJECTILE_SPIKE;
@@ -61,6 +65,8 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& d
 
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&data.kind==9)return data.sourceMovingWay41==1?MOTION_PUFF:MOTION_STRAIGHT;
+    if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))return MOTION_LOBBED;
     if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))return MOTION_LOBBED;
     if(FusionSource41LobberProjectile(data.kind))return MOTION_LOBBED;
     if(data.sourceUnmodifiedDamage369){NativeProjectileData raw;if(!NormalizeNativeTravelProjectile369(data,raw))return MOTION_STRAIGHT;return NativeProjectileMetadataMotion(raw);}
@@ -110,6 +116,17 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(data.sourceRevision41&&data.kind==9)
+        return data.damage>=0&&type==PROJECTILE_PUFF&&SourcePuff41PhaseValid(data.sourceMovingWay41,motion==MOTION_STRAIGHT,motion==MOTION_PUFF,!data.specialType)&&
+            !data.sunOnHit&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&!data.effectVariant&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
+    if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))
+    {
+        const auto* p=FindFusionLobberProjectileProfile(data.kind);const auto* g=FindGeneratedLobber41(data.kind);
+        return p&&data.sourceMovingWay41==8&&data.damage>=0&&type==p->nativeType&&motion==MOTION_LOBBED&&
+            !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&
+            (!data.melonEnhanced||g->splashMode!=255)&&!data.effectVariant&&!data.isZombieBullet&&!data.hitLatched&&
+            !data.umbrellaed&&!data.goldAttracted;
+    }
     if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))
         return data.sourceMovingWay41==8&&data.damage>=0&&type==PROJECTILE_KERNEL&&motion==MOTION_LOBBED&&
             !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&

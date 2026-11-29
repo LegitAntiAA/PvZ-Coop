@@ -8,8 +8,11 @@
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeBasePlants.h"
+#include "FusionBasePlantRules.h"
 #include "FusionNativeLobber.h"
 #include "FusionGeneratedKernel41Rules.h"
+#include "FusionGeneratedLobber41Rules.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeRecipientShooters.h"
@@ -460,7 +463,7 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryGatling, "cherrygatling", "portrait-cherrygatling"},
             PlantPackage{kPeaPuff, "peapuff", "portrait-peapuff"},
             PlantPackage{kDoublePuff, "doublepuff", "portrait-doublepuff"},
-            PlantPackage{kGatlingPuff, "gatlingpuff", "portrait-gatlingpuff"},
+            PlantPackage{kGatlingPuff,"plant-source41-1065","portrait-source41-1065"},
             PlantPackage{kSplitPea, "splitpea", "portrait-splitpea"},
             PlantPackage{kCherrySplit, "cherrysplit", "portrait-cherrysplit"},
             PlantPackage{kSplitPuff, "splitpuff", "portrait-splitpuff"},
@@ -476,13 +479,13 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{1012, "nutchomper", "portrait-nutchomper"},
             PlantPackage{1014, "sunchomper", "portrait-sunchomper"},
             PlantPackage{1016, "cherrychomper", "portrait-cherrychomper"},
-            PlantPackage{26, "cabbage", "portrait-cabbage"},
-            PlantPackage{32, "melonpult", "portrait-melonpult"},
-            PlantPackage{1116, "wintermelon", "portrait-wintermelon"},
+            PlantPackage{26,"plant-source41-26","portrait-source41-26"},
+            PlantPackage{32,"plant-source41-32","portrait-source41-32"},
+            PlantPackage{1116,"plant-source41-1116","portrait-source41-1116"},
             PlantPackage{28, "cornpult", "portrait-cornpult"},
-            PlantPackage{1111, "suncabbage", "portrait-suncabbage"},
+            PlantPackage{1111,"plant-source41-1111","portrait-source41-1111"},
             PlantPackage{1113, "corncabbage", "portrait-corncabbage"},
-            PlantPackage{1121, "cornmelon", "portrait-cornmelon"},
+            PlantPackage{1121,"plant-source41-1121","portrait-source41-1121"},
             PlantPackage{1124, "cabbagemelon", "portrait-cabbagemelon"},
             PlantPackage{31,"batch-31","portrait-batch-31"},
             PlantPackage{1140,"batch-1140","portrait-batch-1140"},
@@ -490,7 +493,7 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{1138,"batch-1138","portrait-batch-1138"},
             PlantPackage{1141,"batch-1141","portrait-batch-1141"},
             PlantPackage{1029,"plant-source41-1029","portrait-source41-1029"},
-            PlantPackage{1048,"batch-1048","portrait-batch-1048"},
+            PlantPackage{1048,"plant-source41-1048","portrait-source41-1048"},
             PlantPackage{1189,"plant-source41-1189","portrait-source41-1189"},
             PlantPackage{1027,"plant-source41-1027","portrait-source41-1027"},
             PlantPackage{1028,"plant-source41-1028","portrait-source41-1028"},
@@ -521,15 +524,15 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{1025,"batch-1025","portrait-batch-1025"},
             PlantPackage{21,"cactus","portrait-cactus"},
             PlantPackage{23,"starfruit","portrait-starfruit"},
-PlantPackage{1117,"batch-1117","portrait-batch-1117"},
-PlantPackage{1118,"batch-1118","portrait-batch-1118"},
-PlantPackage{1119,"batch-1119","portrait-batch-1119"},
-PlantPackage{1149,"batch-1149","portrait-batch-1149"},
+PlantPackage{1117,"plant-source41-1117","portrait-source41-1117"},
+PlantPackage{1118,"plant-source41-1118","portrait-source41-1118"},
+PlantPackage{1119,"plant-source41-1119","portrait-source41-1119"},
+PlantPackage{1149,"plant-source41-1149","portrait-source41-1149"},
 PlantPackage{1126,"batch-1126","portrait-batch-1126"},
 PlantPackage{1079,"batch-1079","portrait-batch-1079"},
 PlantPackage{1081,"batch-1081","portrait-batch-1081"},
-PlantPackage{1159,"batch-1159","portrait-batch-1159"},
-PlantPackage{1160,"batch-1160","portrait-batch-1160"},
+PlantPackage{1159,"plant-source41-1159","portrait-source41-1159"},
+PlantPackage{1160,"plant-source41-1160","portrait-source41-1160"},
 PlantPackage{1011,"batch-1011","portrait-batch-1011"},
 PlantPackage{1135,"batch-1135","portrait-batch-1135"},
 PlantPackage{1005,"batch-1005","portrait-batch-1005"},
@@ -556,8 +559,8 @@ PlantPackage{1184,"batch-1184","portrait-batch-1184"},
 PlantPackage{1136,"batch-1136","portrait-batch-1136"},
 PlantPackage{1137,"batch-1137","portrait-batch-1137"},
 PlantPackage{1188,"batch-1188","portrait-batch-1188"},
-PlantPackage{1172,"batch-1172","portrait-batch-1172"},
-PlantPackage{1158,"batch-1158","portrait-batch-1158"},
+PlantPackage{1172,"plant-source41-1172","portrait-source41-1172"},
+PlantPackage{1158,"plant-source41-1158","portrait-source41-1158"},
 PlantPackage{1007,"batch-1007","portrait-batch-1007"},
 PlantPackage{919,"batch-919","portrait-batch-919"},
 PlantPackage{902,"batch-902","portrait-batch-902"},
@@ -659,20 +662,20 @@ ProjectilePackage{5,"projectile-batch-5","r",0.0f},
 ProjectilePackage{23,"projectile-batch-23","idle",0.0f},
 ProjectilePackage{38,"projectile-batch-38","idle",0.0f},
 ProjectilePackage{40,"projectile-batch-40","idle",0.0f},
-ProjectilePackage{61,"projectile-batch-61","idle",0.0f},
-ProjectilePackage{62,"projectile-batch-62","idle",0.0f},
-ProjectilePackage{63,"projectile-batch-63","idle",0.0f},
-ProjectilePackage{64,"projectile-batch-64","idle",0.0f},
+ProjectilePackage{61,"projectile-source41-61","idle",0.0f},
+ProjectilePackage{62,"projectile-source41-62","idle",0.0f},
+ProjectilePackage{63,"projectile-source41-63","idle",0.0f},
+ProjectilePackage{64,"projectile-source41-64","idle",0.0f},
 ProjectilePackage{71,"projectile-batch-71","idle",0.0f},
 ProjectilePackage{75,"projectile-batch-75","idle",0.0f},
-ProjectilePackage{86,"projectile-batch-86","idle",0.0f},
+ProjectilePackage{86,"projectile-source41-86","idle",0.0f},
 ProjectilePackage{100,"projectile-batch-100","idle",0.0f},
 ProjectilePackage{7,"projectile-batch-7","idle",0.0f},
 ProjectilePackage{36,"projectile-batch-36","idle",0.0f},
 ProjectilePackage{47,"projectile-batch-47","idle",0.0f},
 ProjectilePackage{101,"projectile-snowball363","idle",0.0f},
 ProjectilePackage{58,"projectile-batch-58","idle",0.0f},
-ProjectilePackage{59,"projectile-batch-59","idle",0.0f},
+ProjectilePackage{59,"projectile-source41-59","idle",0.0f},
 ProjectilePackage{87,"projectile-batch-87","FirePeaIdle",0.0f},
 ProjectilePackage{88,"projectile-batch-88","FirePeaIdle",0.0f}, // Attached87 FX only; no native projectile authority.
 ProjectilePackage{93,"projectile-batch-93","idle",0.0f},
@@ -698,13 +701,13 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{10, "projectile-puffpea", "idle", 0.0f},
             ProjectilePackage{15, "projectile-snowpea", "idle", 0.0f},
             ProjectilePackage{18, "projectile-icicle-small", "idle", 0.0f},
-            ProjectilePackage{53, "projectile-suncabbage", "idle", 0.0f},
+            ProjectilePackage{53,"projectile-source41-53","idle",0.0f},
             ProjectilePackage{54, "projectile-source41-54", "idle", 0.0f},
             ProjectilePackage{55, "projectile-butter", "idle", 0.0f},
             ProjectilePackage{56, "projectile-bigkernel", "idle", 0.0f},
             ProjectilePackage{57, "projectile-bigbutter", "idle", 0.0f},
-            ProjectilePackage{66, "projectile-cornmelon", "idle", 0.0f},
-            ProjectilePackage{67, "projectile-buttermelon", "idle", 0.0f},
+            ProjectilePackage{66,"projectile-source41-66","idle",0.0f},
+            ProjectilePackage{67,"projectile-source41-67","idle",0.0f},
             ProjectilePackage{70, "projectile-cabbagemelon", "idle", 0.0f},
             ProjectilePackage{74,"projectile-money-74","idle",0.0f},
             ProjectilePackage{76,"projectile-source41-76","idle",0.0f},
@@ -713,6 +716,8 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{13,"projectile-colorfulpuff","idle",0.0f},
             ProjectilePackage{37,"projectile-cactus","idle",0.0f},
             ProjectilePackage{39,"projectile-source41-39","idle",0.0f},
+            ProjectilePackage{52,"projectile-source41-52","idle",0.0f},
+            ProjectilePackage{60,"projectile-source41-60","idle",0.0f},
             ProjectilePackage{112,"projectile-source41-112","idle",0.0f},
             ProjectilePackage{119,"projectile-source41-119","idle",0.0f}
 };
@@ -1291,6 +1296,17 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
            std::abs(box.at("size").at("y").get<double>()-.30916628)>1e-8)
             throw std::runtime_error("source91 expanded collider differs");
     }
+    if(package.kind==9)
+    {
+        const auto& root=source.at("nodes").at(source.at("root").get<int>());const auto& boxes=source.at("colliders");
+        if(source.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_puff.prefab"||!visual->animation.IsStatic()||boxes.size()!=1||
+           root.at("position").at("x")!=0||root.at("position").at("y")!=0||root.at("position").at("z")!=0||
+           root.at("rotation").at("x")!=0||root.at("rotation").at("y")!=0||root.at("rotation").at("z")!=0||root.at("rotation").at("w")!=1||
+           root.at("scale").at("x")!=1||root.at("scale").at("y")!=1||root.at("scale").at("z")!=1||
+           std::abs(boxes[0].at("size").at("x").get<double>()-.32)>1e-8||std::abs(boxes[0].at("size").at("y").get<double>()-.43096197)>1e-8||
+           boxes[0].at("offset").at("x")!=0||std::abs(boxes[0].at("offset").at("y").get<double>()+.08048099)>1e-8)
+            throw std::runtime_error("source9 exact root BoxCollider2D/TRS differs");
+    }
     if(package.kind==177)
     {
         const auto& n=source.at("nodes").at(source.at("root").get<int>());const auto& boxes=source.at("colliders");
@@ -1298,6 +1314,16 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
            n.at("scale").at("x")!=1||n.at("scale").at("y")!=1||n.at("rotation").at("x")!=0||n.at("rotation").at("y")!=0||n.at("rotation").at("z")!=0||n.at("rotation").at("w")!=1||
            boxes[0].at("size").at("x")!=.4||boxes[0].at("size").at("y")!=.4||boxes[0].at("offset").at("x")!=0||boxes[0].at("offset").at("y")!=0)
             throw std::runtime_error("source177 exact static root collider/TRS differs");
+    }
+    if(const auto* shape=FindGeneratedLobber41Shape(package.kind))
+    {
+        const auto& root=source.at("nodes").at(source.at("root").get<int>());const auto& boxes=source.at("colliders");
+        if(source.at("sourcePrefab")!=shape->prefab||!visual->animation.IsStatic()||boxes.size()!=1||root.at("position").at("x")!=0||root.at("position").at("y")!=0||root.at("position").at("z")!=0||
+           root.at("rotation").at("x")!=0||root.at("rotation").at("y")!=0||root.at("rotation").at("z")!=0||root.at("rotation").at("w")!=1||
+           std::abs(root.at("scale").at("x").get<double>()-shape->scale)>1e-7||std::abs(root.at("scale").at("y").get<double>()-shape->scale)>1e-7||
+           std::abs(boxes[0].at("offset").at("x").get<double>()-shape->offsetX)>1e-7||std::abs(boxes[0].at("offset").at("y").get<double>()-shape->offsetY)>1e-7||
+           std::abs(boxes[0].at("size").at("x").get<double>()-shape->width)>1e-7||std::abs(boxes[0].at("size").at("y").get<double>()-shape->height)>1e-7||
+           source.at("nodes").at(1).at("path")!="Sprite")throw std::runtime_error("source4.1 Lobber exact root/box/rotating child differs");
     }
     if(const auto* kernel=FindGeneratedKernel41(package.kind))
     {
@@ -1312,7 +1338,7 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
         if(std::abs(boxes[0].at("size").at("x").get<double>()-kernel->width)>1e-7||std::abs(boxes[0].at("size").at("y").get<double>()-kernel->height)>1e-7||
            source.at("nodes").at(1).at("path")!="Sprite")throw std::runtime_error("source4.1 Kernel collider/rotating child differs");
     }
-    if(package.kind==8||package.kind==105||package.kind==108||package.kind==109||package.kind==177||FindGeneratedKernel41(package.kind))
+    if(package.kind==8||package.kind==9||package.kind==105||package.kind==108||package.kind==109||package.kind==177||FindGeneratedKernel41(package.kind)||FindGeneratedLobber41(package.kind))
     {
         const auto& boxes=source.at("colliders");
         if(boxes.size()!=1||boxes[0].at("type")!="box"||boxes[0].at("node")!=source.at("root")||
@@ -1830,12 +1856,16 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
                 }
         if(needs.plants.contains(937))
         {stage="Laser937 external ball: ";if(!EnsureLaser269(error))throw std::runtime_error(error);}
-        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&
-            (kind==7||kind==1023||kind==1025||kind==1037))
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
         {
+            uint16_t effect=0;
+            if(!TryGetFusionFumeEffect41(kind,effect)&&kind!=1025)continue;
+            if(kind==1025)effect=19;
             stage="source4.1 Fume effect: ";
-            const uint16_t effect=kind==1023?21:kind==1037?30:19;
             if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,effect,&error))throw std::runtime_error(error);
+            for(uint16_t sound:{0,1,2,58})
+                if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))
+                    throw std::runtime_error("source4.1 Fume sound unavailable sourceSound="+std::to_string(sound));
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&
             (kind==1319||kind==1322||kind==1412))
@@ -1857,6 +1887,18 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         for(auto kind:needs.projectiles)
         {
             uint16_t source=0;bool emitted=false;
+            if(kind==9)
+            {stage="source9 impact effect/audio: ";if(!PrepareNativeSourcePuff41Resources(mImpl->app->mBoard))throw std::runtime_error("source9 exact impact dependencies unavailable");}
+            if(FindGeneratedLobber41(kind))
+            {
+                stage="source4.1 generated Lobber effect/audio: ";
+                if(!EnsureNativeLobberProjectileEffects41(mImpl->app->mBoard,kind,&error)||
+                   !PrepareGeneratedLobber41Sounds(kind,[&](uint16_t id){
+                       if(LawnNet::NetSourceSound284Ready(mImpl->app,id))return true;
+                       error="source4.1 Lobber sound unavailable kind="+std::to_string(kind)+" sourceSound="+std::to_string(id);
+                       return false;}))
+                    throw std::runtime_error(error.empty()?"source4.1 Lobber sound unavailable":error);
+            }
             if(TryGetNativeOrdinary7ProjectileEffect41(kind,source,emitted))
             {
                 stage="source4.1 Ordinary7 projectile effect: ";
@@ -2626,9 +2668,10 @@ float NativeVisuals::SourceProjectileAnimationDuration41(uint16_t kind) const
 bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) const
 {
     const auto* data=GetNativeProjectileData(p);
-    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=105&&data->kind!=108&&data->kind!=109&&data->kind!=177&&!FindGeneratedKernel41(data->kind)))return false;
+    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=9&&data->kind!=105&&data->kind!=108&&data->kind!=109&&data->kind!=177&&!FindGeneratedKernel41(data->kind)&&!FindGeneratedLobber41(data->kind)))return false;
     if(data->kind==8&&!IsNativeSource41Projectile(p))return false;
-    if(FindGeneratedKernel41(data->kind)&&!data->sourceRevision41)return false;
+    if(data->kind==9&&!IsNativeSourcePuff41Projectile(p))return false;
+    if((FindGeneratedKernel41(data->kind)||FindGeneratedLobber41(data->kind))&&!data->sourceRevision41)return false;
     const auto found=mImpl->projectiles.find(data->kind);
     if(found==mImpl->projectiles.end())return false;
     const auto& visual=*found->second;
@@ -2710,7 +2753,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     if(data->kind==51)options.nodeRotations.push_back({"",projectile->mRotation,true});
     if(data->kind==8&&data->specialType==16){options.nodeRotations.push_back({"",projectile->mRotation,true});for(const char* node:{"Sun1","Sun2","Sun3"})options.nodeRotations.push_back({node,projectile->mRotationSpeed,false});}
     if(data->kind==38&&!data->effectVariant)options.colorMultiplierRGBA={69,26,0,255}; // Source(.27,.1,0,1).
-    if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
+    if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)||(data->sourceRevision41&&FindGeneratedLobber41(data->kind))) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
     if(IsNativeCannon268Projectile(projectile))
     {
         options.nodeRotations.push_back({"Sprite",projectile->mRotation,true});

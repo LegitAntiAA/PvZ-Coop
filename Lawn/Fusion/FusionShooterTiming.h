@@ -24,7 +24,10 @@ struct FusionShooterTimingProfile
 };
 
 // Reviewed source4.1 profiles are selected only by the catalog cohort gate.
-const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state = "shoot");
+// Default prefers shoot, then the sole source state. An explicit state is
+// always exact; unknown/ambiguous requests never fall back to another state.
+const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind);
+const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state);
 
 // Native aliases and abilities determine which source profiles are playable.
 const FusionShooterTimingProfile* FindFusionShooterTimingProfile(uint16_t kind);

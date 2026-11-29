@@ -1,6 +1,7 @@
 #include "FusionNativeButter.h"
 #include "FusionButterRules.h"
 #include "FusionNative.h"
+#include "FusionNativeCold.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "../Board.h"
 #include "../Zombie.h"
@@ -16,7 +17,9 @@ bool ApplyNativeFusionButter(Zombie* zombie, int ticks, bool showSprite)
         !IsNativeFusionGroundZombie(zombie) || zombie->IsDeadOrDying() || zombie->mBodyHealth <= 0 ||
         zombie->mMindControlled) return false;
     bool source313=false;
-    if(NativeZombie313StatusTarget(zombie,FusionExtendedEffect313::Butter,source313)){if(!source313)return false;}
+    if(HasNativeSource41Controls(zombie))
+    {if(!NativeSource41ControlAllowed(zombie,FusionControlOperation41::Buttered))return false;}
+    else if(NativeZombie313StatusTarget(zombie,FusionExtendedEffect313::Butter,source313)){if(!source313)return false;}
     else if(!zombie->mHasHead||!zombie->CanBeFrozen()||zombie->IsTangleKelpTarget()||zombie->IsBobsledTeamWithSled()||zombie->IsFlying())return false;
 
     const auto* before = GetNativeZombieButterData(zombie);

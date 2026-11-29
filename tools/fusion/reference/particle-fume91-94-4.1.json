@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "sourceBinarySha256": "5b2399a1b38668cdb43a7bc0377932a1a8c19c286b9809e350a1aaa83f95d671",
+  "enumScriptSha256": "1cce88ca9ae349559f87a5f845782128f68a6439e2a9d364a41a32018b8de000",
+  "methodMapSha256": "d280657ef0673d4ef43d6004104ce3393f1a772f9dd32878ebbf9598a36fa337",
+  "profile": "source41-fume91-94-direct-array-y90",
+  "records": [
+    {
+      "kind": 91,
+      "enumName": "AttackEnergy",
+      "loaderName": "Fume_magnet",
+      "sourcePrefab": "Resources/particle/prefabs/Fume_magnet.prefab",
+      "sourcePrefabGuid": "12f75743d62ec6841bddfaebec0723ff",
+      "sourcePrefabSha256": "3d64f9913d70e75d1e5736903628ce273e5d8a5c3ada446717fe0dd1cb1defd2",
+      "callers": [
+        {
+          "address": "0x18060d890",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 92,
+      "enumName": "DirtSplat",
+      "loaderName": "Fume_iron",
+      "sourcePrefab": "Resources/particle/prefabs/Fume_iron.prefab",
+      "sourcePrefabGuid": "3a818adf9cbff41418a8c903c8fb30f8",
+      "sourcePrefabSha256": "3703845546c04f71dda46f7f576555191196eecb41c07830ca9bdf81cf2301e7",
+      "callers": [
+        {
+          "address": "0x1805be1e0",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 93,
+      "enumName": "BombCloud_vision",
+      "loaderName": "Fume_helmet",
+      "sourcePrefab": "Resources/particle/prefabs/Fume_helmet.prefab",
+      "sourcePrefabGuid": "1c7abe0738a80dd4483b16016cb9d83c",
+      "sourcePrefabSha256": "8e612dd9e7df7eabc9fd8abca61e87ce1c55dae012503300f34887de60e8dc8e",
+      "callers": [
+        {
+          "address": "0x1805dceb0",
+          "route": "direct"
+        }
+      ]
+    },
+    {
+      "kind": 94,
+      "enumName": "FireOcean",
+      "loaderName": "Fume_garlic",
+      "sourcePrefab": "Resources/particle/prefabs/Fume_garlic.prefab",
+      "sourcePrefabGuid": "120ef92cc7ae27d489beaf20763dc2d7",
+      "sourcePrefabSha256": "ee34a9452e2b40bf0fec575be6655b55c05e7e5ea8e86a429f74ecaf9648c274",
+      "callers": [
+        {
+          "address": "0x1805dad60",
+          "route": "direct"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "address": "0x1804ca480",
+      "method": "ParticleManager$$SetParticle",
+      "codeSha256": "dd0602a689d3ccea760c8c932834dd0b928329df080ed39beb56c2e4c2f86534"
+    },
+    {
+      "address": "0x1804c9ff0",
+      "method": "ParticleManager$$CreateParticle",
+      "codeSha256": "06f873b56f485df9c5d38ab92cb65782b9aa51e3397a96aac0b1b88517c772e6"
+    },
+    {
+      "address": "0x180753380",
+      "method": "ResourcesManager$$.ctor",
+      "codeSha256": "fbab7b75de656614eb1017c9c7c877ec89373d9fde5fb7580479bc51ddfb8898"
+    },
+    {
+      "address": "0x180c68650",
+      "method": "Core.Lawnf$$GetDict<Int32Enum, object>",
+      "codeSha256": "41cd7837837454eae99c716e52718533505ca38b6c0f05700ea25ac0e092c755"
+    },
+    {
+      "address": "0x18044ea20",
+      "method": "CreateParticle$$SetParticle",
+      "codeSha256": "9339e215ea94086f0b94722d7f7e89fd92338d62b01653a94fe60a1ab57349b4"
+    },
+    {
+      "address": "0x18071b1c0",
+      "method": "GameAPP$$LoadParticle",
+      "codeSha256": "a6df0e77fb8cd506be5774e45ae3bae104bba661b30a6494e6c8ccdd36b0130e"
+    },
+    {
+      "address": "0x18060d890",
+      "method": "MagnetFume$$Shoot1",
+      "codeSha256": "6679b6323784ff9281cbdf906c6eba4c141b3a26519f25e1cdf9bc7035745247"
+    },
+    {
+      "address": "0x1805be1e0",
+      "method": "BucketFume$$Shoot1",
+      "codeSha256": "6f7061982e6eb25af7a56d5ffda0d33c70dcfb51df2783eb118ca24b6fa092fe"
+    },
+    {
+      "address": "0x1805dceb0",
+      "method": "HelmetFume$$Shoot1",
+      "codeSha256": "4fbe1937ac635b443b375b42a3021e5bc8508b4685c646482c6cf7fa71282244"
+    },
+    {
+      "address": "0x1805dad60",
+      "method": "GarlicFume$$Shoot1",
+      "codeSha256": "d23c14d0fb4e123ed51497eb994ceb573d89003b078d41b94c9cae4266c2516c"
+    }
+  ]
+}

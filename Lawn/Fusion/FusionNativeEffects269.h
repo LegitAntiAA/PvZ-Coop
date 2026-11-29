@@ -4,6 +4,7 @@
 #include "FusionNativeDoom269.h"
 #include "FusionSourceField41.h"
 #include "FusionSourceActorParticles41.h"
+#include "FusionSourceLobberEffects41.h"
 #include <span>
 #include <cstdint>
 #include <memory>
@@ -50,6 +51,7 @@ public:
     TodParticleSystem* Create(Board*,uint16_t sourceKind,float x,float y,int order,bool emission=true);
     NativeWorldParticle269Definition* WorldDefinition(Board*,uint16_t,const std::string& path,std::string& error);
     bool EnsureOrdinary7Effect41(Board*,uint16_t sourceKind,std::string& error);
+    bool EnsureLobberEffect41(Board*,uint16_t sourceKind,std::string& error);
     NativeWorldParticle269Definition* WorldActorDefinition41(Board*,uint16_t,const std::string&,std::string&);
     NativeWorldParticle269Definition* WorldFieldDefinition41(Board*,uint16_t,const std::string&,std::string&);
     void ReconcileField41(Board*,uint16_t,std::span<const NativeField41ParticleAnchor>,int order);
@@ -103,6 +105,9 @@ TodParticleSystem* SpawnNativeSourceEffect269(Board*,uint16_t sourceKind,float x
 bool EnsureNativeSourceEffect269(Board*,uint16_t sourceKind,std::string* error=nullptr);
 // The scope is fixed by these APIs; unknown source kinds/plants/projectiles
 // fail closed and cannot alias a legacy source-effect cache entry.
+bool EnsureNativeLobberEffect41(Board*,uint16_t sourceKind,std::string* error=nullptr);
+bool EnsureNativeLobberProjectileEffects41(Board*,uint16_t projectileKind,std::string* error=nullptr);
+TodParticleSystem* SpawnNativeLobberEffect41(Board*,uint16_t sourceKind,float x,float y,int order,bool broadcast);
 bool EnsureNativeOrdinary7Effect41(Board*,uint16_t sourceKind,std::string* error=nullptr);
 bool EnsureNativeOrdinary7PlantEffects41(Board*,uint16_t plantKind,std::string* error=nullptr);
 bool EnsureNativeOrdinary7ProjectileEffects41(Board*,uint16_t projectileKind,std::string* error=nullptr);

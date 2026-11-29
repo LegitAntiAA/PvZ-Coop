@@ -16,10 +16,10 @@ struct NativeSuperCherryStart
     bool plantContact=false;
 };
 Projectile* SpawnNativeSourcePlanarProjectile(Board* board,uint16_t kind,int row,int damage,
-    float centerX,float centerY,float velocityX,float velocityY,float gravityY,bool isZombieBullet);
-Projectile* TryMakeNativeHostileCatapult343(Board*,Plant*,int row,float shootX,float shootY,uint16_t bulletKind);
+    float centerX,float centerY,float velocityX,float velocityY,float gravityY,bool isZombieBullet,bool sourceRevision41=false);
+Projectile* TryMakeNativeHostileCatapult343(Board*,Plant*,int row,float shootX,float shootY,uint16_t bulletKind,bool sourceRevision41=false);
 Projectile* TryMakeNativeHostileBasketball(Board* board,Plant* target,int row,
-    float rawShootCenterX,float rawShootY);
+    float rawShootCenterX,float rawShootY,bool sourceRevision41=false);
 // Contact captures the selected target full generation and commits a real
 // BombCherry birth. Its Start continuation must not run inside this contact.
 using NativeSuperCherryContact=bool(*)(Projectile*,Plant* selectedTarget,bool plantContact);

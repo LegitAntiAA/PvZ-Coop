@@ -26,6 +26,10 @@ inline bool Native313GraphLayerZero(const FusionSourceGraph313View& v)
 inline bool Native313GraphViewValid(uint16_t kind,const NativeSourceGraph313Snapshot& v)
 {
     const auto* graph=FindFusionSourceGraph313(kind);
+    if(kind==1) return graph&&v.layerCount==2&&Native313GraphLayerZero(v.layers[0])&&
+        FusionSourceGraph313ViewValid(*graph,1,v.layers[1])&&v.layers[1].state==graph->layers[1].defaultState&&
+        v.layers[1].outgoing==v.layers[1].state&&v.layers[1].fadeDuration==0&&
+        Native313GraphLayerZero(v.layers[2])&&Native313AnimationViewValid(v.auxiliary[0])&&Native313AnimationZero(v.auxiliary[1]);
     if(!graph||v.layerCount<1||v.layerCount>3||v.layerCount!=graph->layerCount)return false;
     for(uint8_t layer=0;layer<3;++layer)
         if(layer<v.layerCount?!FusionSourceGraph313ViewValid(*graph,layer,v.layers[layer]):!Native313GraphLayerZero(v.layers[layer]))return false;
@@ -48,7 +52,7 @@ inline bool MakeNative313GraphFixture(uint16_t kind,NativeSourceGraph313Snapshot
 {
     const auto* graph=FindFusionSourceGraph313(kind);if(!graph||!graph->layerCount||graph->layerCount>3)return false;
     NativeSourceGraph313Snapshot v;v.layerCount=graph->layerCount;
-    for(uint8_t layer=0;layer<v.layerCount;++layer){v.layers[layer].state=graph->layers[layer].defaultState;v.layers[layer].outgoing=v.layers[layer].state;
+    for(uint8_t layer=0;layer<v.layerCount;++layer){if(kind==1&&layer==0)continue;v.layers[layer].state=graph->layers[layer].defaultState;v.layers[layer].outgoing=v.layers[layer].state;
         if(layer){auto& r=v.auxiliary[layer-1];r.mPresent=true;r.mFrameCount=1;}}
     if(!Native313GraphViewValid(kind,v))return false;out=v;return true;
 }

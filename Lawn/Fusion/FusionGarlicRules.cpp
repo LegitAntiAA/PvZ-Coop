@@ -1,4 +1,5 @@
 #include "FusionGarlicRules.h"
+#include "FusionZombieControl41.h"
 #include <algorithm>
 #include <cmath>
 #include <iterator>
@@ -116,7 +117,15 @@ bool TryGetFusionGarlicNpcPolicy41(uint16_t kind,FusionGarlicNpcPolicy41& result
     {223,FusionGarlicVirtual41::Base,FusionGarlicVirtual41::Base,FusionGarlicVirtual41::Base,true},
     {224,FusionGarlicVirtual41::Base,FusionGarlicVirtual41::Base,FusionGarlicVirtual41::Base,false},
     };
-    for(const auto& entry:source)if(entry.kind==kind){result=entry;return true;}
+    for(const auto& entry:source)if(entry.kind==kind)
+    {
+        auto next=entry;
+        const auto eat=FusionZombieControlPolicy41(kind,FusionControlOperation41::EatGarlic);
+        const auto garliced=FusionZombieControlPolicy41(kind,FusionControlOperation41::Garliced);
+        const auto convert=[](FusionControlVirtual41 p){return p==FusionControlVirtual41::Base?FusionGarlicVirtual41::Base:
+            p==FusionControlVirtual41::Empty?FusionGarlicVirtual41::Empty:FusionGarlicVirtual41::Unsupported;};
+        next.eat66=convert(eat);next.garliced67=convert(garliced);result=next;return true;
+    }
     return false;
 }
 bool FusionSource41EatGarlicAllowed(const FusionGarlicNpcPolicy41& policy,int status,
@@ -196,7 +205,7 @@ bool TryBeginFusionGarlicTimedAction(int rows,uint16_t wait,bool certain,GarlicA
 bool TryGetFusionSource41GarlicBitePlan(uint16_t kind,uint16_t potKind,bool reduced,
     GarlicBitePlan& plan,bool source41)
 {
-    constexpr uint16_t reviewed[] = {1130,1278,1323,1328,1385,1386,1387,1388};
+    constexpr uint16_t reviewed[] = {1117,1118,1119,1130,1172,1278,1323,1328,1385,1386,1387,1388};
     if (!source41 || std::find(std::begin(reviewed),std::end(reviewed),kind)==std::end(reviewed)) return false;
     const bool certain=potKind==1130;
     plan={ (reduced?10:15)-(certain?5:0),certain };

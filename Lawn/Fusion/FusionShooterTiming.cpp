@@ -61,6 +61,19 @@ int EventDeadline(const FusionShooterTimingProfile& profile, float speed, double
 }
 }
 
+const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind)
+{
+    if(const auto* profile=FindFusionSource41ShooterTimingProfile(kind,"shoot"))return profile;
+    if(!FusionUsesSource41Plant(kind))return nullptr;
+    const FusionShooterTimingProfile* only=nullptr;
+    for(const auto& profile:profiles41)if(profile.kind==kind)
+    {
+        if(only)return nullptr;
+        only=&profile;
+    }
+    return only;
+}
+
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;

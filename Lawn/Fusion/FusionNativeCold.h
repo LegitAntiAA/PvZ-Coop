@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_COLD_H
 
 #include "FusionColdRules.h"
+#include "FusionZombieControl41.h"
 class Plant;
 class Board;
 class Projectile;
@@ -28,6 +29,8 @@ bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,Fusi
 void NativeColdDamageAfterShield(Zombie* target, const FusionColdDamageContext& context, bool shieldPassed);
 // Shared source cold-slow effect after the caller admits a susceptible hit.
 FusionColdPolicy GetNativeColdPolicy(const Zombie* target);
+bool HasNativeSource41Controls(const Zombie* target);
+bool NativeSource41ControlAllowed(const Zombie* target,FusionControlOperation41 operation,int controlLevel=0);
 void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel=0);
 // Local source SetFreeze only. No global Board freeze/defender pulse or damage.
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel=0);

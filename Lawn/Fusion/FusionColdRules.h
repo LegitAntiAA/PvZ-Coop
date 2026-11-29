@@ -26,7 +26,10 @@ struct FusionColdPolicy
 {
     FusionColdSimulation simulation=FusionColdSimulation::Reference231;
     bool coldRequiresPositiveLevel=false,freezeRequiresPositiveLevel=false;
+    // Per-operation dispatch only. Appended defaults retain reference callers.
+    bool coldImplemented=true,freezeImplemented=true,coldNoop=false,freezeNoop=false;
 };
+FusionColdPolicy GetFusionColdPolicy41(uint16_t kind);
 bool FusionColdVirtualCallAllowed(const FusionColdPolicy& policy,bool freeze,int sourceControlLevel);
 struct FusionColdProjectileProfile
 {

@@ -2,6 +2,7 @@
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNative.h"
 #include "FusionNativeSourceClock313.h"
+#include "FusionNativeFlag41.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeWaterZombie313Bridge.h"
@@ -80,6 +81,8 @@ bool Definitions(uint16_t kind,const Native313Snapshot& v,const LawnNet::NetZomb
     const auto* d=Definition(GetZombieDefinition(FusionBoss361Kind(kind)?ZOMBIE_BOSS:kind==16?ZOMBIE_ZAMBONI:ZOMBIE_NORMAL).mReanimationType);
     if(!d||!Native313AnimationViewValid(body)||!LawnNet::NetZombieAnimStateFitsFrames(body,Frames(d)))
         return Reject("313 ghost body native definition/frame span unavailable",error);
+    if(v.graph&&kind==1)
+        return Native313ClockTrackMatches(REANIM_ZOMBIE,"anim_walk",v.graph->auxiliary[0])||Reject("Flag41 actual auxiliary track unavailable",error);
     if(v.graph)
     {
         const auto* g=FindFusionSourceGraph313(kind);
@@ -152,8 +155,9 @@ bool CaptureNative313(const Zombie* z,Native313Snapshot& out,std::string* error)
     else if(FindFusionExtendedZombie313Profile(d->kind))
     {const auto* s=GetNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return Reject("313 extended capture state unavailable",error);v.extended=*s;}
     else if(FusionBoss361Kind(d->kind)){const auto* state=GetNativeBoss361State(z);if(!state||!state->initialized||state->failed)return false;v.boss=state->view;}
+    else if(d->kind==1){v.graph.emplace();if(!CaptureNativeFlag41(z,*v.graph))return Reject("Flag41 capture unavailable",error);}
     else return Reject("313 capture family unsupported",error);
-    if(!v.water)
+    if(!v.water&&d->kind!=1)
     {
         const auto* g=GetNativeSourceGraph313(z);const auto* def=FindFusionSourceGraph313(d->kind);
         if(!g||!def||!g->initialized||g->failed||g->localUID!=uid)return Reject("313 graph capture state unavailable",error);
@@ -183,7 +187,7 @@ bool PreflightNative313GhostBatch(Board* b,std::span<const Native313GhostRequest
          if(n<count){if(!ids[n])++need;else if(!clocks.insert(ids[n]).second)return Reject("313 auxiliary shared between actors",error);}}
         FusionSourceDeathBudget319 add;add.reanimations=need;
         if(r.snapshot->boss){add.attachments=need;}
-        else if(r.snapshot->graph&&count)
+        else if(r.kind!=1&&r.snapshot->graph&&count)
         {
             auto* body=r.existing?LiveClock(b,uint32_t(r.existing->mBodyReanimID)):nullptr;
             if(r.existing&&!body)return Reject("313 existing ghost native body is absent",error);
@@ -205,6 +209,7 @@ bool AdoptNative313(Zombie* z,const Native313Snapshot& v,std::string* error)
     auto* b=z->mBoard;auto* c=GetNativeContext(b);const auto kind=data->kind;
     auto* body=LiveClock(b,uint32_t(z->mBodyReanimID));LawnNet::NetZombieAnimState bodyView;
     if(!CaptureClock(body,bodyView)||!Definitions(kind,v,bodyView,error))return false;
+    if(kind==1)return AdoptNativeFlag41(z,*v.graph,error);
     if(v.boss)
     {if(!AdoptNativeBoss361Actor(z,*v.boss))return Reject("Boss366 prepared native clock creation failed",error);
      auto* graph=EditNativeSourceGraph313(z);if(!graph)return false;graph->localUID=uid;graph->initialized=true;graph->initializedLayerMask343=7;std::copy(v.graph->layers.begin(),v.graph->layers.end(),graph->layers);

@@ -121,6 +121,13 @@
       "sourceModelSha256": "368c2c474d5fd31628976df1cb288e8f5a3dd6861b6ab5202a5fbf473906ca99",
       "count": 2,
       "status": "Passed"
+    },
+    {
+      "kind": 1048,
+      "sourcePrefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutprefab.prefab",
+      "sourceModelSha256": "289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491",
+      "count": 2,
+      "status": "Passed"
     }
   ],
   "bindings": [
@@ -735,6 +742,42 @@
       "sourcePlayOnAwake": true,
       "sourceStopAction": 2,
       "status": "Passed"
+    },
+    {
+      "plantKind": 1048,
+      "sourceKind": 1048,
+      "sourcePrefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutprefab.prefab",
+      "sourcePrefabSha256": "ed1b6886e228a240ae1579e4e644d1d7f0d40f61b72c4fd26e4df356a934c6b5",
+      "sourceModelSha256": "289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491",
+      "sourceParticleFileId": 198161607090078389,
+      "sourceRendererFileId": 199002669891404536,
+      "serializedParticleSha256": "162e53dc05d18c958138b85d2d15fb577f974a1057d00ea249c9ef2a8d745be4",
+      "serializedRendererSha256": "ec1ecfeb82fcb1cc8a955ee9c6cb82fda85879620753b1b25ed7eecdfe1c37aa",
+      "resourceKind": 7634,
+      "nodePath": "Wallnut_cracked1/NutDust",
+      "defaultNodeActive": false,
+      "defaultEmissionEnabled": true,
+      "sourcePlayOnAwake": true,
+      "sourceStopAction": 2,
+      "status": "Passed"
+    },
+    {
+      "plantKind": 1048,
+      "sourceKind": 1048,
+      "sourcePrefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutprefab.prefab",
+      "sourcePrefabSha256": "ed1b6886e228a240ae1579e4e644d1d7f0d40f61b72c4fd26e4df356a934c6b5",
+      "sourceModelSha256": "289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491",
+      "sourceParticleFileId": 198302127217294661,
+      "sourceRendererFileId": 199969106005120503,
+      "serializedParticleSha256": "74386668e92bb0feed0949d405bff6fa33714a0c6bdc50a7f6c309e9c5dfa449",
+      "serializedRendererSha256": "ee432ca74ff289a917e37f017f99089c01fc0ed68b096f9f0e7f5f1638b43a7c",
+      "resourceKind": 7635,
+      "nodePath": "Wallnut_cracked2/NutDust",
+      "defaultNodeActive": false,
+      "defaultEmissionEnabled": true,
+      "sourcePlayOnAwake": true,
+      "sourceStopAction": 2,
+      "status": "Passed"
     }
   ],
   "resources": [
@@ -974,6 +1017,20 @@
       "sourceKind": 1444,
       "package": "7633/effect.json",
       "effectSha256": "19fbbba71b44475c8560612230a7144c672909e942e3ead8315c919b713cb0af",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7634,
+      "sourceKind": 1048,
+      "package": "7634/effect.json",
+      "effectSha256": "48ebdc0aa112e846f234c559f504f2fee5c1d459ddb41f859f5fa32b658ffd5d",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7635,
+      "sourceKind": 1048,
+      "package": "7635/effect.json",
+      "effectSha256": "d08062ba2a877e7fb34e22dfcf40ba0c0e2cea57c9213d633832f6396276d372",
       "status": "Passed"
     }
   ],

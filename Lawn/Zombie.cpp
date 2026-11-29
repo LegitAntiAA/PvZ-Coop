@@ -1,4 +1,5 @@
 #include "Fusion/FusionPerf377.h"
+#include "Fusion/FusionNativeFlag41.h"
 #include "Fusion/FusionNativeDriver363.h"
 #include "Fusion/FusionQuickJackson367Rules.h"
 #include "Fusion/FusionNativeLadder355.h"
@@ -126,6 +127,13 @@ bool Source313Effect(const NativeZombie313Semantics& v,FusionExtendedEffect313 e
 }
 bool Source313Update(Zombie* z)
 {
+ if(const auto* d=GetNativeSourceZombieData(z);d&&d->kind==1&&FusionUsesSource41Zombie(1))
+ {
+  if(Source313Host(z)&&!z->mBoard->mPaused&&z->mApp->mGameScene==SCENE_PLAYING&&!UpdateNativeFlag41(z))
+  {if(auto* c=GetNativeContext(z->mBoard)){c->adventure.schedulerFailed=true;c->adventureScheduler.failed=true;}
+   LawnNet::NetTrace("Fusion Flag41 real auxiliary update failed id=%u",z->mNetId);return true;}
+  return false; // Native base AI, motion, bite and death remain the owner.
+ }
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z)||z->mBoard->mPaused||z->mApp->mGameScene!=SCENE_PLAYING)return true;
  // The native DYING branch skips UpdatePlaying's ordinary status decay. Source
  // Update still runs StatusUpdate before its death-controller callbacks.
@@ -8818,6 +8826,8 @@ void Zombie::SetMindControlled(bool theMindControlled)
 //0x52FA60
 void Zombie::StartMindControlled()
 {
+    if(LawnFusion::HasNativeSource41Controls(this)&&
+       !LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::SetMindControl))return;
     if(LawnFusion::IsNativeZombie313(this))
     {
         bool eligible=false;if(!LawnFusion::NativeZombie313StatusTarget(this,LawnFusion::FusionExtendedEffect313::MindControl,eligible)||!eligible)return;
@@ -8826,7 +8836,9 @@ void Zombie::StartMindControlled()
         else LawnFusion::ApplyNativeSourceMindControl313(this,0);
         return;
     }
-    if (LawnFusion::NativeSummon269RejectStatus(this)) return;
+    if(LawnFusion::HasNativeSource41Controls(this))
+    {if(!LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::SetMindControl))return;}
+    else if (LawnFusion::NativeSummon269RejectStatus(this)) return;
     if(!mMindControlled)LawnFusion::RetireNativeSourceAdventureEnemy273(this);
     mApp->PlaySample(SOUND_MINDCONTROLLED);
     SetMindControlled(true);
@@ -9426,6 +9438,7 @@ void Zombie::DieNoLoot()
     if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this)&&
        !LawnFusion::IsNativeSourceRetiring313(this)&&!LawnFusion::IsNativeSourceZombieInitializing313(this))
     {LawnFusion::RetireNativeSourceZombie313(this,2);return;}
+    if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&d->kind==1)LawnFusion::RemoveNativeFlag41(this);
     if(LawnFusion::IsNativeZombie313(this))
     {
         if(LawnFusion::GetNativeBoss361State(this))LawnFusion::RemoveNativeBoss361State(this);
@@ -9611,7 +9624,7 @@ void Zombie::StopZombieSound()
 //0x530950
 void Zombie::ApplyChill(bool theIsIceTrap)
 {
-    if(LawnFusion::IsNativeZombie313(this)){LawnFusion::ApplyNativeColdSlow(this);return;}
+    if(LawnFusion::HasNativeSource41Controls(this)||LawnFusion::IsNativeZombie313(this)){LawnFusion::ApplyNativeColdSlow(this);return;}
     if (!CanBeChilled())
         return;
 
@@ -9621,7 +9634,7 @@ void Zombie::ApplyChill(bool theIsIceTrap)
 
 void Zombie::SetColdCounters(int theChilledTicks, int theFrozenTicks)
 {
-    if ((theChilledTicks > 0 || theFrozenTicks > 0) && LawnFusion::NativeSummon269RejectCold(this)) return;
+    if ((theChilledTicks > 0 || theFrozenTicks > 0) && !LawnFusion::HasNativeSource41Controls(this) && LawnFusion::NativeSummon269RejectCold(this)) return;
     if (theChilledTicks < 0 || theFrozenTicks < 0) return;
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()))return;
     // Virtual source duration is applied by NativeCold BEFORE this raw commit.
@@ -10487,6 +10500,8 @@ Zombie::~Zombie()
 //0x531990
 bool Zombie::CanBeChilled()
 {
+    if(LawnFusion::HasNativeSource41Controls(this))
+        return !IsDeadOrDying()&&!mMindControlled&&LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::SetCold);
     bool eligible313=false;if(LawnFusion::NativeZombie313StatusTarget(this,LawnFusion::FusionExtendedEffect313::Cold,eligible313))return eligible313;
     if (LawnFusion::NativeSummon269RejectStatus(this)) return false;
     if ((mZombieType == ZombieType::ZOMBIE_ZAMBONI&&LawnFusion::GetNativeFusionZombieKind(this)!=14) || IsBobsledTeamWithSled())
@@ -10516,6 +10531,8 @@ bool Zombie::CanBeChilled()
 //0x531A10
 bool Zombie::CanBeFrozen()
 {
+    if(LawnFusion::HasNativeSource41Controls(this))
+        return !IsDeadOrDying()&&!mMindControlled&&LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::SetFreeze);
     bool eligible313=false;if(LawnFusion::NativeZombie313StatusTarget(this,LawnFusion::FusionExtendedEffect313::Freeze,eligible313))return eligible313;
     if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);source&&
        LawnFusion::SpecialZombie269RejectEffect(source->kind,LawnFusion::GetNativeFusionZombieStatus(this),LawnFusion::SpecialZombie269StatusEffect::Freeze))return false;
@@ -10898,6 +10915,8 @@ void Zombie::RemoveIceTrap()
 //0x5323C0
 void Zombie::HitIceTrap()
 {
+    if(LawnFusion::HasNativeSource41Controls(this))
+    {LawnFusion::ApplyNativeColdFreeze(this,LawnFusion::kFusionColdFreezeTicks);return;}
     if (LawnFusion::NativeSummon269RejectStatus(this)) return;
     bool cold = false;
     if (mChilledCounter > 0 || mIceTrapCounter != 0)
@@ -11042,6 +11061,12 @@ void Zombie::RemoveButter()
 //0x5326D0
 void Zombie::ApplyButter(int theTicks)
 {
+    if(LawnFusion::HasNativeSource41Controls(this))
+    {
+        if(theTicks<=0||!LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::Buttered))return;
+        if(theTicks>0)LawnFusion::NativeJackbox309AudioStatus(this,true);
+        mButteredCounter=theTicks;UpdateAnimSpeed();return;
+    }
     if(LawnFusion::IsNativeZombie313(this))
     {
         bool eligible=false;LawnFusion::NativeZombie313Semantics v;LawnFusion::FusionExtendedEffectAction313 action;int ticks;

@@ -327,7 +327,8 @@ static const FusionSourceGraph313Layer g223_layers[]={{0,g223_layerStates0,6,nul
 static const FusionSourceGraph313 g223={223,g223_states,10,g223_layers,3};
 }
 const FusionSourceGraph313* FindFusionSourceGraph208(uint16_t);
-const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){switch(kind){
+const FusionSourceGraph313* FindFusionFlag41Graph(uint16_t);
+const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){if(kind==1)return FindFusionFlag41Graph(kind);switch(kind){
 case 25:return &g25;
 case 26:return &g26;
 case 28:return &g28;

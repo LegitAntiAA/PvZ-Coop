@@ -1,3 +1,4 @@
+#include "FusionDefenderRules.h"
 #include "FusionNativeDefender.h"
 #include "FusionNative.h"
 #include "FusionNativeTravelUltimate370.h"
@@ -51,7 +52,8 @@ bool Recover(Plant* plant, int amount)
 bool Biter(Zombie* zombie, Plant* victim)
 {
     const auto* profile=Profile(victim);
-    const bool sourceButter=profile&&(profile->bite==FusionDefenderBite::Butter||FusionUsesSource41Plant(profile->kind));
+    const auto* data=GetNativePlantData(victim);
+    const bool sourceButter=(data&&FusionUsesSource41Plant(data->kind))||(profile&&profile->bite==FusionDefenderBite::Butter);
     return Host(victim) && zombie && zombie->mBoard == victim->mBoard && !zombie->mNetGhost &&
         !zombie->mDead && !zombie->IsDeadOrDying() && zombie->mBodyHealth > 0 &&
         (sourceButter?GetNativeSourceZombieData(zombie)!=nullptr:IsNativeFusionGroundZombie(zombie)) &&
@@ -180,8 +182,11 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
 {
     const auto* profile = Profile(victim);
     FusionDefenderBiteEffect effect;
-    if (!profile || !Biter(biter,victim) || !TryGetFusionDefenderBiteEffect(profile->kind,biteDamage,effect)) return;
-    const bool source41=FusionUsesSource41Plant(profile->kind);
+    const auto* victimKindData=GetNativePlantData(victim);if(!victimKindData||!Biter(biter,victim))return;
+    const auto kind=victimKindData->kind;
+    if(!TryGetFusionSource41CounterBite50(kind,effect)&&
+       (!profile||!TryGetFusionDefenderBiteEffect(kind,biteDamage,effect)))return;
+    const bool source41=FusionUsesSource41Plant(kind);
     if(source41&&effect.warm&&!CanApplyNativeSource41Jala(biter))return;
     auto* app=biter->mApp;auto* board=biter->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
     const auto uid=board->mZombies.DataArrayGetID(biter);const auto victimUid=board->mPlants.DataArrayGetID(victim);
@@ -202,7 +207,7 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
     if(effect.butteredTicks)
     {
         int ticks=0;
-        if(TryGetFusionDefenderButterTicks(profile->kind,biter->mButteredCounter,ticks))
+        if(TryGetFusionDefenderButterTicks(kind,biter->mButteredCounter,ticks))
             ApplyNativeFusionButter(biter,ticks,true);
     }
     if (effect.chilledTicks)
@@ -221,7 +226,7 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
     }
     if (effect.shieldlessDamage || effect.chilledTicks || effect.warm || effect.butteredTicks)
         LawnNet::NetTrace("Fusion native Defender bite plant=%u kind=%u target=%u bite=%d reflect=%d slow=%d levels=%d warm=%d tick=%d",
-            victim->mNetId,profile->kind,biter->mNetId,biteDamage,effect.shieldlessDamage,effect.chilledTicks,
+            victim->mNetId,kind,biter->mNetId,biteDamage,effect.shieldlessDamage,effect.chilledTicks,
             effect.coldLevels,effect.warm?1:0,victim->mBoard->mMainCounter);
     // EatEffect returns false for these effects. Caller still performs the
     // original bite; no source actor, plant timer or native phase is replaced.

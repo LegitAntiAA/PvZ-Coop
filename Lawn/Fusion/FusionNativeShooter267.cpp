@@ -1,3 +1,4 @@
+#include "FusionBasePlantRules.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeShooter267.h"
@@ -264,7 +265,11 @@ void Torch(Plant* p)
 }
 }
 bool IsNativeShooter267(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&IsFusionShooter267Kind(d->kind);}
+{const auto* d=GetNativePlantData(p);
+    // Source Fume callbacks now use the shared typed area-hit path. Ref231
+    // retains its own initializer, RNG, counters, target and death paths.
+    if(d&&FusionUsesSource41Plant(d->kind)){FusionFumeHitPolicy41 policy;if(TryGetFusionFumeHitPolicy41(d->kind,policy,true))return false;}
+    return d&&IsFusionShooter267Kind(d->kind);}
 const FusionShooterTimingProfile* GetNativeShooter267Timing(const Plant* p)
 {const auto* d=GetNativePlantData(p);if(!d)return nullptr;return FindFusionShooter267Timing(d->kind,d->kind==927&&d->batchMode==3?"shoot_loop":d->kind==904?"shooting":d->kind==1103?"shoot1":"shoot");}
 void InitializeNativeShooter267(Plant* p)

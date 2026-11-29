@@ -161,7 +161,10 @@ FusionZombieTestResult RunFusionZombieTests()
     CHECK(FindFusionZombieProfile(8)&&FindFusionZombieProfile(8)->secondArmor==1100);
     CHECK(FindFusionZombieProfile(11)&&FindFusionZombieProfile(11)->waterOnly);
     CHECK(FindFusionZombieProfile(41)&&FindFusionZombieProfile(41)->noAttack);
-    for(uint16_t kind:{uint16_t(1),uint16_t(65000),uint16_t(65535)})
+    CHECK(FindFusionZombieProfile(1)&&FindFusionZombieProfile(1)->maxHealth==270);
+    FusionZombieSpawn flagSpawn=sentinel;
+    CHECK(TryPrepareFusionZombieSpawn(1,2,1.f,flagSpawn)&&flagSpawn.kind==1&&flagSpawn.biteDamage==50);
+    for(uint16_t kind:{uint16_t(130),uint16_t(65000),uint16_t(65535)})
     {
         CHECK(!FindFusionZombieProfile(kind));FusionZombieSpawn spawn=sentinel;CHECK(!TryPrepareFusionZombieSpawn(kind,2,1.f,spawn) && spawn==sentinel);
         float factor=77;CHECK(!TryGetFusionZombieStatusSpeedFactor(kind,true,false,false,false,factor) && factor==77);

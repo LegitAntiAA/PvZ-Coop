@@ -3,6 +3,7 @@
 
 #include "../../SexyAppFramework/Rect.h"
 #include <cstdint>
+class Board;
 class Plant;
 class Zombie;
 class Projectile;
@@ -26,12 +27,17 @@ bool FireNativePeaChomper(Plant* plant);
 bool ApplyNativeFumeAreaDamage(Plant* plant, int damage, unsigned int flags);
 // Actual source4.1 Shoot callback only; true suppresses stock fallback even
 // when the cosmetic pool is full. Preflight owns resource admission.
+bool FireNativeSource41Fume(Plant*);
 bool EmitNativeSource41FumeEffect(Plant* plant);
 
 // Board coordinates of the existing native shadows; no camera/projection or
 // second actor positions. Geometry is the native-art adaptation of source units.
 bool GetNativeBasePlantGroundAnchor(Plant* plant, float& x, float& y);
 bool GetNativeBaseZombieGroundAnchor(Zombie* zombie, float& x, float& y);
+bool IsNativeSourcePuff41Projectile(const Projectile*);
+bool PrepareNativeSourcePuff41Resources(Board*);
+bool ApplyNativeSourcePuff41Impact(Projectile*,Zombie*);
+bool HandleNativeSourcePuff41Collision(Projectile*);
 bool IsNativePuffProjectile(const Projectile* projectile);
 void CreateNativePuffProjectile(Plant* plant, Projectile* projectile);
 bool GetNativePuffProjectileRect(const Projectile* projectile, Sexy::Rect& result);

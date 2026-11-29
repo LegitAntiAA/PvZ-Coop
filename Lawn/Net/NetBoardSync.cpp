@@ -359,7 +359,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
                     captured.paperShootEvent=uint8_t(zombie->mBossHeadCounter);
                 }
                 frame.sourceZombies.push_back({zombie->mNetId,captured});
-                if(LawnFusion::FusionWaterZombie313Kind(data->kind)||LawnFusion::NativeHeavyZombie313BKind(data->kind)||LawnFusion::FindFusionExtendedZombie313Profile(data->kind)||LawnFusion::FusionBoss361Kind(data->kind))
+                if(data->kind==1||LawnFusion::FusionWaterZombie313Kind(data->kind)||LawnFusion::NativeHeavyZombie313BKind(data->kind)||LawnFusion::FindFusionExtendedZombie313Profile(data->kind)||LawnFusion::FusionBoss361Kind(data->kind))
                 {
                     LawnFusion::Native313Snapshot mirror;std::string error;
                     if(!LawnFusion::CaptureNative313(zombie,mirror,&error)){NetTrace("FNS28 source313 capture rejected id=%u kind=%u error=%s",zombie->mNetId,data->kind,error.c_str());return false;}
@@ -801,7 +801,7 @@ bool NetPreflight313Resources(Board* board,const NetBuffer& body,const LawnFusio
             const int rows=NativeFusionRowsForBackground(frame.background);uint8_t water[6]{};if(rows==6)water[2]=water[3]=1;
             if(!FusionWaterZombie313WorldValid(kind,rows,rows==6,std::span<const uint8_t>(water,rows),row,bool(scan.mData[start+50]&128)))return false;
         }
-        if(FusionWaterZombie313Kind(kind)||NativeHeavyZombie313BKind(kind)||FindFusionExtendedZombie313Profile(kind)||FusionBoss361Kind(kind))
+        if(kind==1||FusionWaterZombie313Kind(kind)||NativeHeavyZombie313BKind(kind)||FindFusionExtendedZombie313Profile(kind)||FusionBoss361Kind(kind))
         {
             NetBuffer clock=scan;clock.mReadPos=start+68;NetZombieAnimState bodyClock;
             if(!NetDecodeZombieAnimState(clock,bodyClock))return false;
@@ -980,7 +980,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     }
     for(const auto& source:frame.sourceZombies)
     {
-        if(!LawnFusion::FusionWaterZombie313Kind(source.data.kind)&&!LawnFusion::NativeHeavyZombie313BKind(source.data.kind)&&!LawnFusion::FindFusionExtendedZombie313Profile(source.data.kind)&&!LawnFusion::FusionBoss361Kind(source.data.kind))continue;
+        if(source.data.kind!=1&&!LawnFusion::FusionWaterZombie313Kind(source.data.kind)&&!LawnFusion::NativeHeavyZombie313BKind(source.data.kind)&&!LawnFusion::FindFusionExtendedZombie313Profile(source.data.kind)&&!LawnFusion::FusionBoss361Kind(source.data.kind))continue;
         LawnFusion::Native313Snapshot mirror;NetGather313(frame,source.id,mirror);std::string error;
         if(!LawnFusion::AdoptNative313(board->NetGetGhostZombie(source.id),mirror,&error))
         {NetTrace("FNS28 prepared source313 adoption failed id=%u error=%s",source.id,error.c_str());return false;}
@@ -1112,6 +1112,21 @@ void NetRetireZombiePresentation(LawnApp* theApp, Zombie* theZombie)
     if(auto* context=LawnFusion::GetNativeContext(theZombie->mBoard))
     {
         const auto uid=theZombie->mBoard->mZombies.DataArrayGetID(theZombie);
+        if(const auto graph=context->sourceGraphs313.find(uid);
+            graph!=context->sourceGraphs313.end()&&graph->second.localUID==uid)
+        {
+            // Ghost retirement bypasses gameplay DieNoLoot. Release every
+            // holder-owned graph clock here, including partial additive graphs.
+            if(graph->second.initializedLayerMask343&1)
+                context->sourceGraphClocks313.erase(uint32_t(theZombie->mBodyReanimID));
+            for(const auto auxiliary:graph->second.auxiliaryUIDs)
+                if(auxiliary)
+                {
+                    context->sourceGraphClocks313.erase(auxiliary);
+                    theApp->RemoveReanimation(ReanimationID(auxiliary));
+                }
+            context->sourceGraphs313.erase(graph);
+        }
         if(const auto found=context->waterZombies313.find(uid);found!=context->waterZombies313.end()&&found->second.auxiliaryID)
             theApp->RemoveReanimation(ReanimationID(found->second.auxiliaryID));
         if(auto* captured=LawnFusion::GetNativeCapturedPlants314(theZombie->mBoard))captured->Retire(theZombie);
@@ -2155,6 +2170,7 @@ int SourceSound284(uint16_t kind)
     case 53:return Sexy::SOUND_BOWLING;
     case 54:return Sexy::SOUND_BOWLINGIMPACT;
     case 55:return Sexy::SOUND_BOWLINGIMPACT2;
+    case 58:return Sexy::SOUND_FUME;
     case 62:return Sexy::SOUND_FLOOP;
     case 63:return Sexy::SOUND_MINDCONTROLLED;
     case 64:return Sexy::SOUND_BONK;
@@ -2177,6 +2193,9 @@ int SourceSound284(uint16_t kind)
     case 90:return Sexy::SOUND_JACK_SURPRISE;
     case 91:return Sexy::SOUND_JACK_SURPRISE2;
     case 94:return Sexy::SOUND_WAKEUP;
+    case 98:return Sexy::SOUND_KERNELPULT;
+    case 99:return Sexy::SOUND_KERNELPULT2;
+    case 100:return Sexy::SOUND_BUTTER;
     case 101:return Sexy::SOUND_BASKETBALL;
     case 109:return Sexy::SOUND_POGO_ZOMBIE;
     case 110:return Sexy::SOUND_IMP;

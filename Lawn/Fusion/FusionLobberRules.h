@@ -71,6 +71,8 @@ bool TryMakeFusionLobberVelocityLaunch(const FusionLobberPoint& muzzle,const Fus
 bool AdvanceFusionLobberMotion(float velocityX, float accelerationY, float& x, float& height, float& velocityY);
 bool FusionLobberGroundHit(float heightFromShadow, float velocityY,double pixelsY = kFusionLobberPixelsY);
 bool FusionLobberExpired(double sourceX, int ageTicks, double minimumX, double maximumX);
+bool FusionSource41ThrowerStatusAllowed(int status);
+bool FusionSource41ThrowerBossKind(uint16_t kind);
 bool FusionLobberCanAcquire(int sourceStatus, bool sameRow, bool mindControlled, bool beforeDying,
     double plantShadowX, double zombieShadowX, double visionMaximum);
 bool FusionLobberSplashCanAffect(int sourceStatus, int rowDifference, bool mindControlled);

@@ -1,6 +1,6 @@
 #include "FusionPoisonRules.h"
+#include "FusionZombieControl41.h"
 #include <algorithm>
-#include <iterator>
 #include <cmath>
 
 namespace LawnFusion
@@ -121,117 +121,16 @@ bool TryStepFusionPoison41(const FusionPoison41State& before,float delta,const F
 
 bool FusionPoison41RunsOnStart(const FusionPoison41State& before,bool acceptedEffect)
 {return acceptedEffect&&FusionPoison41StateValid(before)&&before.remaining==0;}
-namespace {
-struct PoisonClassPolicy41 {uint16_t kind;uint8_t add,set;}; //0=noop,1=base,2=!Debuff1.
-constexpr PoisonClassPolicy41 poisonClassPolicy41[]={
-    {0,1,1},
-    {2,1,1},
-    {3,1,1},
-    {4,1,1},
-    {5,1,1},
-    {6,1,1},
-    {7,1,1},
-    {8,1,1},
-    {9,1,1},
-    {10,1,1},
-    {11,1,1},
-    {12,1,1},
-    {13,1,1},
-    {14,1,1},
-    {15,1,1},
-    {16,1,1},
-    {17,1,1},
-    {18,1,1},
-    {19,1,1},
-    {20,1,1},
-    {21,1,1},
-    {22,1,1},
-    {23,1,1},
-    {24,1,1},
-    {25,1,1},
-    {26,1,1},
-    {27,1,1},
-    {28,1,1},
-    {29,1,1},
-    {30,1,1},
-    {31,1,1},
-    {32,1,1},
-    {33,1,1},
-    {34,1,1},
-    {35,1,1},
-    {36,1,1},
-    {37,1,1},
-    {38,0,0},
-    {39,0,0},
-    {40,0,0},
-    {41,1,0},
-    {42,1,0},
-    {43,1,1},
-    {44,0,0},
-    {45,1,1},
-    {46,0,0},
-    {47,1,1},
-    {48,1,1},
-    {49,1,1},
-    {55,1,1},
-    {84,1,1},
-    {85,1,1},
-    {100,1,1},
-    {101,1,1},
-    {102,1,1},
-    {103,1,1},
-    {104,1,1},
-    {105,1,1},
-    {106,1,1},
-    {107,1,1},
-    {108,1,1},
-    {109,1,1},
-    {110,1,1},
-    {111,1,1},
-    {112,1,1},
-    {113,1,1},
-    {114,1,1},
-    {115,1,1},
-    {116,1,1},
-    {117,1,1},
-    {118,1,1},
-    {119,1,1},
-    {200,1,1},
-    {201,1,1},
-    {202,1,1},
-    {203,2,2},
-    {204,1,1},
-    {205,1,1},
-    {206,1,1},
-    {207,1,1},
-    {208,1,1},
-    {209,1,1},
-    {210,0,0},
-    {211,1,1},
-    {212,1,1},
-    {213,1,1},
-    {214,1,1},
-    {215,1,1},
-    {216,1,1},
-    {217,1,1},
-    {218,1,1},
-    {219,0,0},
-    {220,1,1},
-    {221,1,1},
-    {222,0,0},
-    {223,1,1},
-    {224,1,1},
-};
-}
 bool TryResolveFusionPoison41Inputs(uint16_t kind,const FusionPoison41Environment& e,FusionPoison41Inputs& out)
 {
     if(e.sourceLevelType!=0||!e.travelDebuffsKnown||e.travelDebuff5000||e.ultimate13Active)return false;
-    const auto it=std::lower_bound(std::begin(poisonClassPolicy41),std::end(poisonClassPolicy41),kind,
-        [](const auto& row,uint16_t value){return row.kind<value;});
-    if(it==std::end(poisonClassPolicy41)||it->kind!=kind)return false;
-    const auto allowed=[&](uint8_t policy){return policy==1||(policy==2&&!e.travelDebuff1);};
+    const auto add=FusionZombieControlPolicy41(kind,FusionControlOperation41::AddPoisonLevel);
+    const auto set=FusionZombieControlPolicy41(kind,FusionControlOperation41::SetPoison);
+    if(add==FusionControlVirtual41::Held||set==FusionControlVirtual41::Held)return false;
+    const auto allowed=[&](FusionControlVirtual41 policy)
+        {return FusionZombieControlAllowed41(policy,0,e.travelDebuffsKnown,e.travelDebuff1);};
     FusionPoison41Inputs result;
-    result.addAllowed=allowed(it->add);result.setAllowed=allowed(it->set);
+    result.addAllowed=allowed(add);result.setAllowed=allowed(set);
     // PoisonEffect inherits readonly SoftControl/HardControl fields, both managed
     // zero defaults. Base ctor writes only first+18; Poison ctor/factory never
     // writes28/29, and InheritFields copies age/rwkr/first only. Thus actual

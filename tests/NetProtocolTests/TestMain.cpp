@@ -1,6 +1,11 @@
 int RunFusionSnowGun363Tests(int&);
 int RunFusionPlantDamage41Tests(int&);
 int RunGeneratedKernel41Tests(int&);
+int RunMassNpc41CoreTests(int&);
+#include "FusionNpc41ControlTests.h"
+#include "FusionGeneratedLobber41Tests.h"
+#include "FusionSourcePuff41Tests.h"
+#include "FusionSourceNpcFacts239Tests.h"
 int RunNativeSource34Tests(int&);
 int RunFusionPlantDisable363Tests(int&);
 int RunFusionSnowZombie363Tests(int&);
@@ -1133,6 +1138,16 @@ int main(int argc, char** argv)
 	const auto aFusionCold41Result=RunFusionCold41Tests();
 	gFailures+=RunFusionPlantDamage41Tests(gChecks);
 	gFailures+=RunGeneratedKernel41Tests(gChecks);
+	gFailures+=RunMassNpc41CoreTests(gChecks);
+	const auto aNpc41ControlResult=RunFusionNpc41ControlTests();
+	gChecks+=aNpc41ControlResult.mChecks;
+	gFailures+=aNpc41ControlResult.mFailures;
+	const auto aGeneratedLobber41Result=RunFusionGeneratedLobber41Tests();
+	gChecks+=aGeneratedLobber41Result.mChecks;
+	gFailures+=aGeneratedLobber41Result.mFailures;
+	const auto aSourcePuff41Result=RunFusionSourcePuff41Tests();
+	gChecks+=aSourcePuff41Result.mChecks;
+	gFailures+=aSourcePuff41Result.mFailures;
 	gFailures+=RunNativeSource34Tests(gChecks);
 	gChecks+=aFusionCold41Result.mChecks;
 	gFailures+=aFusionCold41Result.mFailures;
@@ -1359,6 +1374,7 @@ int main(int argc, char** argv)
     gFailures+=RunNativeShared33ArmorTests(gChecks);
     gFailures+=RunMiasmaLayerCollision41Tests(gChecks);
     gFailures+=RunSource41ArmorFacts97Tests(gChecks);
+    gFailures+=RunFusionSourceNpcFacts239Tests(gChecks);
     gFailures+=RunSource41LobberPolicyTests(gChecks);
     gFailures+=RunFusionGarlic177RuntimeTests(gChecks);
 	std::printf("\nchecks=%d failures=%d skipped=%d\n", gChecks, gFailures, gSkipped);

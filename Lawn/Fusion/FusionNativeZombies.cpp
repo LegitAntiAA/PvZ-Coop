@@ -1,5 +1,6 @@
 #include "FusionNativeZombies.h"
 #include "FusionDriver363Rules.h"
+#include "FusionNativeFlag41.h"
 #include "FusionNativeSourceDirect362.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeDryGround353.h"
@@ -23,6 +24,7 @@
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionZombieMotion.h"
+#include "FusionSourceNpc41Birth.h"
 #include "FusionGarlicRules.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeFireActionBatch.h"
@@ -105,11 +107,11 @@ bool SpeedFactor(Zombie* zombie,const NativeSourceZombieData& data,float& factor
         garlic && !NativeSourceDeathIgnoresGarlic313(zombie) && FusionGarlicStopsWalking(*garlic),factor);
 }
 bool WalkCurve2(const NativeSourceZombieData& data)
-{return data.kind==111||(data.kind!=109&&data.kind!=9&&data.originSpeed>kFusionZombieWalk2Threshold);}
+{return (data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==111||(data.kind!=109&&data.kind!=9&&data.originSpeed>kFusionZombieWalk2Threshold);}
 float WalkDuration(uint16_t kind){return kind==9||kind==109?2.f:kFusionZombieWalkClipSeconds;}
 float AttackDuration(uint16_t kind){return FusionDayZombie273Pole(kind)?2.25f:kind==9||kind==109?2.9166667f:kFusionZombieAttackClipSeconds;}
 uint16_t MotionKind(const NativeSourceZombieData& data)
-{return data.kind==4||data.kind==111||IsFusionSnowZombie41Kind(data.kind)||FusionRandomZombie360Kind(data.kind)?0:FusionDayZombie273Doll(data.kind)?2:data.kind;}
+{return (data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==4||data.kind==111||IsFusionSnowZombie41Kind(data.kind)||FusionRandomZombie360Kind(data.kind)?0:FusionDayZombie273Doll(data.kind)?2:data.kind;}
 bool EatingBlocked(Zombie* zombie)
 {
     const auto* garlic=GetNativeZombieGarlicData(zombie);
@@ -212,7 +214,7 @@ bool Acquire(Zombie* zombie,NativeSourceZombieData& data,bool sourceClockOnly=fa
 
 namespace {
 bool ClockOnlyKind313(uint16_t kind)
-{return FusionJacksonFamily367Kind(kind)||FusionJackbox300Kind(kind)||FindFusionSourceGraph313(kind)||FusionWaterZombie313Kind(kind);}
+{return FusionJacksonFamily367Kind(kind)||FusionJackbox300Kind(kind)||(kind!=1&&FindFusionSourceGraph313(kind))||FusionWaterZombie313Kind(kind);}
 }
 void NativeClockOnlyZombieClear309(Zombie* zombie)
 {
@@ -349,6 +351,14 @@ bool CanAllocateNativeSourceDayBatch274(Board* board,std::span<const uint16_t> k
     return true;
 }
 
+bool QueryNativeFlag41AnimatorSpeed(const Zombie* zombie,float& out)
+{
+    const auto* data=GetNativeSourceZombieData(zombie);float factor=0;
+    if(!data||data->kind!=1||!IsNativeSourceZombie(zombie)||!SpeedFactor(const_cast<Zombie*>(zombie),*data,factor))return false;
+    const float speed=data->originSpeed*factor*GetNativeWater268GrapSpeedFactor(zombie);
+    if(!std::isfinite(speed)||speed<0)return false;out=speed;return true;
+}
+
 bool QueryNativeSource41ArmorFacts(const Zombie* zombie,FusionSource41ArmorFacts& out)
 {
     const auto* data=GetNativeSourceZombieData(zombie);FusionSource41ArmorFacts birth;
@@ -406,6 +416,23 @@ bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
         zombie->mHelmHealth=next.health;data->firstArmorStage=next.appearance;
         if(next.fall){zombie->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);}
         overkill=next.excess;return true;
+    }
+    if(FusionUsesSource41Zombie(data->kind)&&(data->kind==2||data->kind==4||data->kind==9))
+    {
+        overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying()||damage<0||zombie->mHelmHealth<=0)return true;
+        const int before=zombie->mHelmHealth;
+        if(damage>=before)
+        {
+            // Source FirstArmorFall occurs before reference/type clear, and
+            // never synthesizes a final nonlethal Broken callback.
+            if(!PlayNativeSourceZombieArmor284(zombie,true))return true;
+            zombie->mHelmHealth=0;zombie->mHelmType=HELMTYPE_NONE;
+            CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);
+            overkill=damage-before;return true;
+        }
+        uint8_t stage=data->firstArmorStage;
+        if(!TrySourceNpc41ArmorStage(before-damage,zombie->mHelmMaxHealth,stage,stage))return true;
+        zombie->mHelmHealth=before-damage;data->firstArmorStage=stage;return true;
     }
     if(data->kind==9)
     {
@@ -582,13 +609,14 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     }
     if((FusionSubmarine343Kind(kind)||kind==18)&&!EnsureNativeSourceEffect269(board,FusionSubmarine343Kind(kind)?35:36))return nullptr;
     std::string resourceError;
+    if(kind==1&&!EnsureNativeFlag41Resources(board,&resourceError))return nullptr;
     if (!EnsureNativeSourceZombieVisuals(board,kind,&resourceError))
     {
         LawnNet::NetTrace("Fusion source Zombie resource rejected kind=%u reason=%s",kind,resourceError.c_str());
         return nullptr;
     }
     const int nativeCarrier=GetNativeSourceZombieCarrier(kind);
-    if(typed313||kind==200||kind==211)
+    if(typed313||kind==1||kind==200||kind==211)
     {
         FusionSourceDeathBudget319 peak;const uint16_t batch[]={kind};
         if(!GetNativeSourceZombieBirthBudget319(board,batch,peak,&resourceError))return nullptr;
@@ -638,9 +666,9 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         const float carrierHealth=zombie->mZombieType==ZOMBIE_BOSS?float(zombie->mBodyMaxHealth):zombie->mZombieType==ZOMBIE_ZAMBONI?1350.f:
             zombie->mZombieType==ZOMBIE_POLEVAULTER?500.f:270.f;
         const float scale=float(zombie->mBodyMaxHealth)/carrierHealth;
-        zombie->mBodyHealth=zombie->mBodyMaxHealth=int(profile->maxHealth*scale);
-        zombie->mHelmHealth=zombie->mHelmMaxHealth=int(profile->firstArmor*scale);
-        zombie->mShieldHealth=zombie->mShieldMaxHealth=int(profile->secondArmor*scale);
+        zombie->mBodyHealth=zombie->mBodyMaxHealth=int(spawn.maxHealth*scale);
+        zombie->mHelmHealth=zombie->mHelmMaxHealth=int(spawn.firstArmor*scale);
+        zombie->mShieldHealth=zombie->mShieldMaxHealth=int(spawn.secondArmor*scale);
     }
     // Normal carriers have no native helmet by default; source armor still
     // needs the existing TakeHelmDamage path before body subtraction.
@@ -662,6 +690,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     { zombie->DieNoLoot(); return nullptr; }
     if(!InitializeNativeSource41ArmorFacts(zombie)||!InitializeNativeSource41DamageFacts(zombie)){zombie->DieNoLoot();return nullptr;}
     NativeSourceZombieInitialization313 sourceInitialization(zombie);
+    if(kind==1&&!InitializeNativeFlag41(zombie))return nullptr;
     if(board->StageHasRoof())
     {
         if(request.positioned)
@@ -753,7 +782,16 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie)
         return true;
     }
     if(IsFusionSummon269Money(data->kind))
-        TryStepFusionMoney269Health(data->kind,data->health,zombie->mBodyMaxHealth,float(zombie->mZombieAge)*.01f,.01f,data->health);
+    {
+        if(FusionUsesSource41Zombie(data->kind))
+        {
+            // Money.Update6A9DA0 calls base Update first, then latches at>15.
+            // FixedUpdate owns integer bleed on subsequent global50Hz callbacks.
+            // ZombieAge is the actual HOST native age; ghosts never run this.
+            if(float(zombie->mZombieAge)*.01f>15.f)data->beforeDying=true;
+        }
+        else TryStepFusionMoney269Health(data->kind,data->health,zombie->mBodyMaxHealth,float(zombie->mZombieAge)*.01f,.01f,data->health);
+    }
     zombie->mBodyHealth=NativeSourceZombieLivenessHealth(data->health);
     return false;
 }
@@ -767,6 +805,12 @@ bool ApplyNativeSourceZombieBodyDamage(Zombie* zombie,int damage)
     if (!TryApplyFusionZombieBodyDamage(data->kind,data->health,damage,remaining,projection)) return true;
     data->health=remaining;
     if(remaining<float(zombie->mBodyMaxHealth)/3.f)data->beforeDying=true;
+    if(data->kind==1&&FusionUsesSource41Zombie(1))
+    {
+        uint8_t dropped=data->firstArmorStage;
+        if(SourceNpc41FlagDropAfterBody(remaining,zombie->mBodyMaxHealth,zombie->mHasHead,data->beforeDying,dropped,dropped))
+            data->firstArmorStage=dropped;
+    }
     zombie->mBodyHealth=NativeSourceZombieLivenessHealth(remaining);
     return true; // Existing native damage-state callbacks continue after subtraction.
 }
@@ -842,6 +886,9 @@ bool TryShrinkNativeSourceZombie(Zombie* zombie)
 
 bool UpdateNativeSourceZombieAnimation(Zombie* zombie)
 {
+    if(const auto* d=GetNativeSourceZombieData(zombie);d&&d->kind==1&&FusionUsesSource41Zombie(1)&&
+       !zombie->mNetGhost&&!zombie->mApp->NetIsClient())
+        if(const auto* g=GetNativeSourceGraph313(zombie);g&&g->initialized&&!UpdateNativeFlag41Rates(zombie))return true;
     if(UpdateNativeJackbox309Animation(zombie))return true;
     if(UpdateNativeJackson291Animation(zombie))return true;
     if(UpdateNativeDayZombie273Animation(zombie))return true;
@@ -875,7 +922,9 @@ bool UpdateNativeSourceZombieAnimation(Zombie* zombie)
         body->mAnimRate=zombie->mOriginalAnimRate;return true;
     }
     const float duration=zombie->mIsEating ? AttackDuration(data->kind) : WalkDuration(data->kind);
-    if(data->kind==9||data->kind==109)rate=(zombie->mIsEating?2.f:1.7f)*data->originSpeed*factor;
+    if(data->kind==1&&FusionUsesSource41Zombie(1))
+    {if(!SourceNpc41FlagAnimationRate(zombie->mIsEating,data->originSpeed,factor,rate))return true;}
+    else if(data->kind==9||data->kind==109)rate=(zombie->mIsEating?2.f:1.7f)*data->originSpeed*factor;
     else if (zombie->mIsEating) rate=data->originSpeed*factor;
     else if (!TryGetFusionZombieWalkRate(MotionKind(*data),WalkCurve2(*data),data->originSpeed,factor,rate)) return true;
     // ApplyAnimRate would halve chill a second time. This rate already includes
@@ -965,7 +1014,8 @@ bool UpdateNativeSourceZombieAttack(Zombie* zombie)
     if (!cursor || !body) return true;
     if(!NativeDayZombie273CanUseSharedBite(zombie)){ClearTarget(zombie,*data);return true;}
     if(FindFusionZombieProfile(data->kind)->noAttack){ClearTarget(zombie,*data);return true;}
-    if (!FlatLive(zombie) || !zombie->mHasHead)
+    const bool source41=FusionUsesSource41Zombie(data->kind);
+    if (!FlatLive(zombie) || (!source41&&!zombie->mHasHead))
     { ClearTarget(zombie,*data); return true; }
     if (data->targetEntity==NativeZombieTargetEntity::None)
     {
@@ -984,7 +1034,7 @@ bool UpdateNativeSourceZombieAttack(Zombie* zombie)
     if (EatingBlocked(zombie)) return true;
     for (uint32_t i=0;i<events;++i)
     {
-        if (!FlatLive(zombie) || !zombie->mHasHead || EatingBlocked(zombie)) break;
+        if (!FlatLive(zombie) || !zombie->mHasHead || (source41&&data->beforeDying) || EatingBlocked(zombie)) break;
         if (auto* plant=LockedPlant(zombie,*data))
         {
             if (!HandleNativeBatchPlantEaten(zombie,plant)) zombie->EatPlant(plant);
@@ -1014,6 +1064,8 @@ bool GetNativeSourceZombiePresentation(const Zombie* zombie,const char*& stateNa
     const char* state=const_cast<Zombie*>(zombie)->IsDeadOrDying() ? "die" : zombie->mIsEating ?
         (data->kind==9?"eat":FindFusionZombieProfile(data->kind)->waterOnly?"attackinwater":"attack") : zombie->mInPool ? "swim" :
         data->kind==111||data->kind==109||data->kind==9?"walk":data->originSpeed>kFusionZombieWalk2Threshold ? "walk2" : "walk";
+    if(FusionUsesSource41Zombie(data->kind)&&data->kind==1&&!const_cast<Zombie*>(zombie)->IsDeadOrDying())
+        state=zombie->mIsEating?(data->beforeDying?"attack2":"attack"):(data->firstArmorStage?"walk_":"walk");
     if(IsFusionSummon269Money(data->kind))state="walk";
     stateName=state; normalizedPhase=body->mAnimTime;
     return true;

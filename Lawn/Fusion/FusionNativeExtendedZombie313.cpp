@@ -149,7 +149,7 @@ bool BodyContacts(Run& r,const NativeExtendedZombie313Input& input)
             bool nut=false,big=false,cal=false,umbrella=false,canBite=false;int level=0;if(!r.h.plantTraits(p,nut,big,level,cal,umbrella,canBite))return false;
             // Source Iron Enter only caltrop plants; canBeBitten decides150 vscrush.
             if(!cal)continue;if(!Preflight(r,NativeExtendedZombie313Operation::IronContact))return false;
-            if(canBite){if(!r.h.plantDamage(p,150,0))return false;r.h.flash(p);}
+            if(canBite){if(!r.h.plantDamage(p,150,FusionUsesSource41Zombie(r.kind)?20:0))return false;r.h.flash(p);}
             else{const int sound=r.h.randomInt(r.board,8,10);if(sound<8||sound>=10||!r.h.crush(r.z,p,false,sound))return false;}
             if(!Refresh(r))return true;
         }

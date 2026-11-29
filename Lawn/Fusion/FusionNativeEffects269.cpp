@@ -1,4 +1,6 @@
 #include "FusionNativeEffects269.h"
+#include "FusionSourceGlobalParticles41.h"
+#include "FusionSourceNpc41Visual.h"
 #include "FusionNativeWorldParticle269.h"
 #include "FusionAnimation.h"
 #include "FusionSourceSpriteScript366.h"
@@ -95,6 +97,7 @@ struct NativeSourceEffects269::Impl
     std::array<float,4> overlayColor75{};
     std::string overlayNode75;
     std::set<std::tuple<uint16_t,float,float>> ordinary7Admissions41;
+    std::set<std::tuple<uint16_t,float,float>> lobberAdmissions41;
     struct MiasmaLease41 {uint32_t system=0;};
     std::map<std::pair<uint32_t,uint32_t>,MiasmaLease41> miasmaLeases41;
     Board* miasmaBoard41=nullptr;uint32_t miasmaEpoch41=0;
@@ -197,6 +200,10 @@ void DrawNativeSourceEffectOverlay366(TodParticleSystem* system,Sexy::Graphics* 
 
 bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& error)
 {
+    if(const auto* source=FindNativeGlobalParticleSource41(kind))
+        return WorldDefinition(board,source->resourceKind,(ResourceRoot()/source->effect).string(),error)!=nullptr;
+    if(const auto* scoped=FindNativeLobberEffectResource41(kind);scoped&&!scoped->reuseExisting)
+        return EnsureLobberEffect41(board,scoped->sourceKind,error);
     if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind);scoped&&!scoped->reuseExisting)
         return EnsureOrdinary7Effect41(board,scoped->sourceKind,error);
     if(kind==75&&!EnsureSpriteOverlay75(board,error))return false;
@@ -293,7 +300,7 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
     const bool field=(kind==6000||kind==6001||FindNativeField41Particle(kind))&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
     if(kind==7200&&(!board||!mImpl->miasmaAdmissions41.contains({float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))})))return nullptr;
     if((kind==6000||kind==6001||FindNativeField41Particle(kind))&&!field)return nullptr; // Only the exact field manifest can admit this family.
-    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||kind==7200||field||actor41)
+    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||kind==7200||field||actor41||FindNativeNpc41Particle(kind))
     {
         // Binding preflight loaded this exact hashed resource already. AUX
         // resource paths belong to their manifest, not the plant-only folder.
@@ -308,11 +315,23 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
     }
     std::string error;if(!Ensure(board,kind,error)){LawnNet::NetTrace("Fusion source effect rejected kind=%u error=%s",kind,error.c_str());return nullptr;}
     if(kind!=52)
-    {const auto& resource=mImpl->worldDefinitions.at({kind==23?uint16_t(5066):kind,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))});
+    {const auto* source=FindNativeGlobalParticleSource41(kind);const uint16_t resourceKind=source?source->resourceKind:kind==23?uint16_t(5066):kind;
+     const auto& resource=mImpl->worldDefinitions.at({resourceKind,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))});
      const int mapped=NativeSourceEffectParticle269(kind);
      const auto effect=mapped<0?PARTICLE_FUSION_EMBEDDED269:ParticleEffect(mapped);
      auto* system=mImpl->holder->AllocParticleSystemFromDef(x,y,order,resource->Data(emission),effect);
+     if(system&&emission&&source)
+         if(const char* proof=std::getenv("PVZ_COOP_SMOKE_FUSION_PUFF41");proof&&!std::strcmp(proof,"1"))
+             LawnNet::NetTrace("SMOKE_PUFF41_FX role=%s source=%u resource=%u wire=%u system=%u x=%.9g y=%.9g order=%d realAllocation=1",
+                 board->mApp->NetIsClient()?"client":"host",source->sourceKind,source->resourceKind,source->wireEffect,
+                 unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
      const auto* flag=std::getenv("PVZ_COOP_SMOKE_FUSION_GARLIC41");
+     const auto* lobberFlag=std::getenv("PVZ_COOP_SMOKE_FUSION_LOBBER41");
+     if(system&&emission&&lobberFlag&&!std::strcmp(lobberFlag,"1"))
+         if(const auto* scoped=FindNativeLobberEffectResource41(kind))
+             LawnNet::NetTrace("SMOKE_LOBBER41_FX role=%s source=%u resource=%u system=%u x=%.9g y=%.9g order=%d realAllocation=1",
+                 board->mApp->NetIsClient()?"client":"host",scoped->sourceKind,scoped->resourceKind,
+                 unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
      if(kind==57&&system&&flag&&!std::strcmp(flag,"1"))
          LawnNet::NetTrace("SMOKE_GARLIC41_PS57 role=%s system=%u x=%.9g y=%.9g order=%d realAllocation=1",
              board->mApp->NetIsClient()?"client":"host",unsigned(mImpl->holder->mParticleSystems.DataArrayGetID(system)),x,y,order);
@@ -330,7 +349,17 @@ NativeWorldParticle269Definition* NativeSourceEffects269::WorldDefinition(Board*
     const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(board));const auto key=std::make_tuple(kind,px,py);
     const auto found=mImpl->worldDefinitions.find(key);if(found!=mImpl->worldDefinitions.end()){error.clear();return found->second.get();}
     auto definition=std::make_unique<NativeWorldParticle269Definition>();
-    if(!definition->Load(mImpl->app,kind,path,px,py,error))return nullptr;
+    const auto* npc=FindNativeNpc41Particle(kind);
+    const auto* source=FindNativeGlobalParticleResource41(kind);
+    if(source)
+    {
+        try{if(Sha256(path)!=source->effectSha256)throw std::runtime_error("source41 global particle exact resource hash differs");}
+        catch(const std::exception& exception){error=exception.what();return nullptr;}
+    }
+    if(kind>=8100&&kind<=8899&&!npc){error="unknown source41 NPC PS cache key";return nullptr;}
+    if(npc&&(!FusionUsesSource41Zombie(npc->kind)||Sha256(path)!=npc->effectSha))
+    {error="source41 NPC exact PS/source identity differs";return nullptr;}
+    if(!definition->Load(mImpl->app,source?source->sourceKind:npc?npc->kind:kind,path,px,py,error))return nullptr;
     auto* result=definition.get();mImpl->worldDefinitions.emplace(key,std::move(definition));return result;
 }
 NativeWorldParticle269Definition* NativeSourceEffects269::WorldActorDefinition41(Board* board,uint16_t resource,const std::string& path,std::string& error)
@@ -365,6 +394,56 @@ NativeWorldParticle269Definition* NativeSourceEffects269::WorldFieldDefinition41
     }
     catch(const std::exception& e){error=e.what();return nullptr;}
 }
+bool NativeSourceEffects269::EnsureLobberEffect41(Board* board,uint16_t sourceKind,std::string& error)
+{
+    try
+    {
+        const auto* binding=FindNativeLobberEffect41(sourceKind);
+        if(!binding||!board||board->mApp!=mImpl->app||board->mApp->mBoard!=board||!IsNativeFusionBoard(board)||
+           !mImpl->holder||!mImpl->app->mEffectSystem||mImpl->app->mEffectSystem->mParticleHolder!=mImpl->holder)
+            throw std::runtime_error("Lobber41 effect owner/scope/holder unavailable");
+        const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(board));
+        const auto admission=std::make_tuple(sourceKind,px,py);
+        if(mImpl->lobberAdmissions41.contains(admission)){error.clear();return true;}
+        if(Sha256(ResourceRoot()/"source41"/"lobber11"/"manifest.json")!="3bd58c09383cdf91559e1cc1f937d84af1290ce1665e01b44e5de483eb32a20d")
+            throw std::runtime_error("Lobber41 exact effect manifest differs");
+        const auto path=ResourceRoot()/binding->effect;
+        if(Sha256(path)!=binding->effectSha256)throw std::runtime_error("Lobber41 exact effect package differs");
+        if(binding->reuseExisting)
+        {if(sourceKind==0?!EnsureOrdinary7Effect41(board,0,error):!Ensure(board,57,error))return false;}
+        else
+        {
+            auto definition=std::make_unique<NativeWorldParticle269Definition>();
+            // Load attests ORIGINAL source ParticleType, never resource8955 etc.
+            if(!definition->Load(mImpl->app,binding->sourceKind,path.string(),px,py,error))return false;
+            if(!mImpl->worldDefinitions.emplace(std::make_tuple(binding->resourceKind,px,py),std::move(definition)).second)
+                throw std::runtime_error("Lobber41 resource cache identity occupied");
+        }
+        mImpl->lobberAdmissions41.insert(admission);error.clear();return true;
+    }
+    catch(const std::exception& e){error=e.what();return false;}
+}
+bool EnsureNativeLobberEffect41(Board* board,uint16_t sourceKind,std::string* error)
+{
+    auto* cache=GetNativeSourceEffects269(board,true);std::string message;
+    const bool okay=cache&&cache->EnsureLobberEffect41(board,sourceKind,message);
+    if(!cache)message="Lobber41 source cache unavailable";if(error)*error=message;return okay;
+}
+bool EnsureNativeLobberProjectileEffects41(Board* board,uint16_t kind,std::string* error)
+{
+    uint16_t source=0;bool emitted=false;
+    if(!TryGetNativeLobberProjectileEffect41(kind,source,emitted))
+    {if(error)*error="Projectile outside Lobber41 effect scope";return false;}
+    return !emitted||EnsureNativeLobberEffect41(board,source,error);
+}
+TodParticleSystem* SpawnNativeLobberEffect41(Board* board,uint16_t sourceKind,float x,float y,int order,bool broadcast)
+{
+    const auto* binding=FindNativeLobberEffect41(sourceKind);std::string error;
+    if(!binding||!EnsureNativeLobberEffect41(board,sourceKind,&error))
+    {LawnNet::NetTrace("Lobber41 source effect rejected sourceKind=%u error=%s",sourceKind,error.c_str());return nullptr;}
+    return SpawnNativeSourceEffect269(board,binding->resourceKind,x,y,order,broadcast);
+}
+
 bool NativeSourceEffects269::EnsureOrdinary7Effect41(Board* board,uint16_t sourceKind,std::string& error)
 {
     try
@@ -572,7 +651,7 @@ bool CommitSourcePart284(Zombie* zombie,const LawnNet::NetFusionLimbEvent276& ev
     auto* board=zombie->mBoard;
     auto* cache=GetNativeSourceEffects269(board,true);bool newEvent=false;
     const bool accepted=cache&&cache->PlayZombieLimbEvent(board,event,newEvent);
-    const char* names[]={"arm","head","first-armor","second-armor","glasses"};
+    const char* names[]={"arm","head","first-armor","second-armor","glasses","flag"};
     if(accepted&&newEvent)
         LawnNet::NetTrace("Fusion Day limb276 produced epoch=%u kind=%u id=%u token=%u part=%s row=%u birth=(%.3f,%.3f) ownerOrder=%d broadcastRequested=%d",
             event.mEpoch,event.mSourceKind,event.mZombieId,event.mZombieToken,names[uint8_t(event.mPart)],event.mRow,
@@ -588,9 +667,9 @@ bool PlayNativeSourceZombieLimb276(Zombie* zombie,bool head)
     if(data&&(data->kind==202||data->kind==204||data->kind==218||data->kind==220)&&
        (head||data->kind==218))return true;
     std::array<LawnNet::NetFusionLimbEvent276,2> events;
-    const size_t count=head&&data&&data->kind==5?2:1;
+    const size_t count=head&&data&&(data->kind==5||data->kind==1)?2:1;
     if(!CaptureSourcePart284(zombie,head?Part::Head:Part::Arm,events[0])||
-        (count==2&&!CaptureSourcePart284(zombie,Part::Glasses,events[1])))return false;
+        (count==2&&!CaptureSourcePart284(zombie,data->kind==1?Part::Flag:Part::Glasses,events[1])))return false;
     // Capture both original transforms before any head mutation/owner removal.
     // Each source PS has its own reliable identity and exact birth position.
     bool accepted=true;
@@ -605,7 +684,7 @@ bool PlayNativeSourceZombieArmor284(Zombie* zombie,bool firstArmor)
 }
 bool EmitNativeSourceZombiePart313(Zombie* zombie,uint8_t sourcePart)
 {
-    if(sourcePart>uint8_t(LawnNet::NetFusionZombiePart284::Glasses))return false;
+    if(sourcePart>uint8_t(LawnNet::NetFusionZombiePart284::Flag))return false;
     LawnNet::NetFusionLimbEvent276 event;
     return CaptureSourcePart284(zombie,LawnNet::NetFusionZombiePart284(sourcePart),event)&&CommitSourcePart284(zombie,event);
 }
@@ -618,8 +697,8 @@ bool NativeSourceEffects269::EnsureEmbeddedProjectile(Board* board,uint16_t kind
 bool NativeSourceEffects269::EnsureEmbeddedZombie(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
-    const bool snow=kind==55||kind==84||kind==85;
-    return mImpl->embedded->EnsureZombie(board,kind,model,(ResourceRoot()/(snow?"source41Snow":"zombies270")/"manifest.json").string(),error);
+    const bool snow=kind==55||kind==84||kind==85,npc=FindNativeNpc41Model(kind)&&FusionUsesSource41Zombie(kind);
+    return mImpl->embedded->EnsureZombie(board,kind,model,(ResourceRoot()/(npc?"source41Npcs":snow?"source41Snow":"zombies270")/"manifest.json").string(),error);
 }
 bool NativeSourceEffects269::EnsureField277(Board* board,uint16_t scene,const std::string& model,std::vector<int64_t>& proof,std::string& error)
 {
@@ -674,6 +753,8 @@ bool EnsureNativeSourceEffect269(Board* board,uint16_t kind,std::string* error)
 }
 int NativeSourceEffectParticle269(uint16_t kind)
 {
+    if(const auto* source=FindNativeGlobalParticleSource41(kind))return source->wireEffect;
+    if(const auto* scoped=FindNativeLobberEffectResource41(kind);scoped&&!scoped->reuseExisting)return scoped->particleEffect;
     if(const auto* scoped=FindNativeOrdinary7EffectResource41(kind);scoped&&!scoped->reuseExisting)return scoped->particleEffect;
     switch(kind)
     {
@@ -714,6 +795,8 @@ int NativeSourceEffectParticle269(uint16_t kind)
 }
 bool NativeSourceEffectKind269(int effect,uint16_t& kind)
 {
+    if(const auto* source=FindNativeGlobalParticleWire41(effect)){kind=source->sourceKind;return true;}
+    if(TryGetNativeLobberEffectReceiver41(effect,kind))return true;
     if(TryGetNativeOrdinary7EffectReceiver41(effect,kind))return true;
     for(uint16_t candidate:{0,10,11,16,18,19,21,23,24,30,44,57,116,75,76,77,97,32,34,35,36,41,42,49,51,52,54,62,63,64,99,100})
         if(NativeSourceEffectParticle269(candidate)==effect){kind=candidate;return true;}

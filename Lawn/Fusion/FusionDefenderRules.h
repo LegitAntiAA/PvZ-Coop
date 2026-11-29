@@ -49,6 +49,7 @@ std::size_t FusionDefenderProfileCount();
 bool FusionDefenderHasDamageStages(uint16_t kind);
 // Source WallNut.ReplaceSprite uses strict thirds; exact boundaries retain prior.
 bool TryGetFusionDefenderDamageStage(int health, int maximum, uint8_t previous, uint8_t& stage);
+bool TryGetFusionSource41CounterBite50(uint16_t kind,FusionDefenderBiteEffect& out);
 bool TryGetFusionDefenderBiteEffect(uint16_t kind, int actualBiteDamage, FusionDefenderBiteEffect& effect);
 // Source4.1 Butter refreshes preserve the longer existing duration.
 // Failure is transactional; legacy bite policies do not opt in.

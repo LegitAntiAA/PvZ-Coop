@@ -6179,6 +6179,7 @@ void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon
         LawnFusion::IsNativeHypno269Plant(this)) return;
     if (LawnFusion::FireNativePeaChomper(this)) return;
     if (LawnFusion::FireNativeLobberProjectile(this)) return;
+    if (LawnFusion::FireNativeSource41Fume(this)) return;
     if (mSeedType == SeedType::SEED_FUMESHROOM)
     {
         if (LawnFusion::IsNativeBaseMushroom(this)&&!LawnFusion::EmitNativeSource41FumeEffect(this))

@@ -1,6 +1,7 @@
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
 #include "FusionZombieRules.h"
+#include "FusionSourceNpc41Birth.h"
 #include "SpecialZombie269Rules.h"
 #include "FusionDayZombie273Rules.h"
 #include "FusionExtendedZombie313Rules.h"
@@ -71,7 +72,7 @@ bool TryStepFusionSnowZombie41Armor(uint16_t kind,int health,int maximum,int dam
     }
     output=next;return true;
 }
-const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
+static const FusionZombieProfile* FindFusionReferenceZombieProfile231(uint16_t kind)
 {
     for (const auto& profile:profiles) if (profile.kind==kind) return &profile;
     if(const auto* profile=FindFusionRandomZombie360Profile(kind))return profile;
@@ -81,8 +82,24 @@ const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
     if(const auto* profile=FindSpecialZombie269Profile(kind))return profile;
     return FindFusionDayZombie273Profile(kind); // Source facts; live creation has a separate complete-family gate.
 }
+const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
+{
+    if(FusionUsesSource41Zombie(kind))
+    {
+        static const auto source=[]
+        {
+            std::array<FusionZombieProfile,std::size(kSourceNpc41BirthFacts)> result{};
+            for(size_t i=0;i<result.size();++i)
+                result[i]=ApplySourceNpc41BirthFacts(kSourceNpc41BirthFacts[i],FindFusionReferenceZombieProfile231(kSourceNpc41BirthFacts[i].kind));
+            return result;
+        }();
+        for(const auto& profile:source)if(profile.kind==kind)return &profile;
+    }
+    return FindFusionReferenceZombieProfile231(kind);
+}
 int GetNativeSourceZombieCarrier(uint16_t kind)
 {
+    if(kind==1)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(IsFusionSnowZombie41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     switch(kind){case 44:case 46:return ZOMBIE_BOSS;case 0:case 10:case 105:case 110:case 215:case 207:case 208:case 11:case 41:case 42:return ZOMBIE_NORMAL;case 2:case 12:return ZOMBIE_TRAFFIC_CONE;
     case 4:case 13:case 111:return ZOMBIE_PAIL;case 9:case 109:return ZOMBIE_FOOTBALL;case 8:return ZOMBIE_DOOR;
@@ -102,8 +119,9 @@ bool TryPrepareFusionZombieSpawn(uint16_t kind, int sourcePreset, float draw, Fu
     const auto* profile=FindFusionZombieProfile(kind);
     if (!profile || sourcePreset!=kFusionZombieSourcePreset || !std::isfinite(draw) ||
         draw<kFusionZombieMinimumOriginSpeed || draw>kFusionZombieMaximumOriginSpeed) return false;
-    output={kind,profile->maxHealth,profile->firstArmor,profile->secondArmor,profile->biteDamage,draw,
-        kind!=111&&kind!=109&&kind!=9&&!FusionJacksonFamily367Kind(kind)&&draw>kFusionZombieWalk2Threshold};
+    const float speed=FusionUsesSource41Zombie(kind)?SourceNpc41OriginSpeedAfterStart(kind,draw):draw;
+    output={kind,profile->maxHealth,profile->firstArmor,profile->secondArmor,profile->biteDamage,speed,
+        kind==1||(kind!=111&&kind!=109&&kind!=9&&!FusionJacksonFamily367Kind(kind)&&speed>kFusionZombieWalk2Threshold)};
     return true;
 }
 

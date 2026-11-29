@@ -14,6 +14,8 @@ bool SetNativeSourceArmor41(Zombie*,float);
 bool SetNativeSourceFragile41(Zombie*,bool);
 bool NativeSourceDamage41WorldSupported(const Board*);
 // Whole operation preflight: run BEFORE Jala/particles/RNG in compiled callbacks.
+bool CanApplyNativeSourceTypedDamage41(Zombie*,int sourceType,int raw,int fromType=-1,bool fix=false);
+bool ApplyNativeSourceTypedDamage41(Zombie*,int sourceType,int raw,int fromType=-1,bool fix=false);
 bool CanApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int raw,int fromType,bool fix);
 bool ApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int raw,int fromType,bool fix);
 // Genuine source Charred, with independent source shield damage and type12

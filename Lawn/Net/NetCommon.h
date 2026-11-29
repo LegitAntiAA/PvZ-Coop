@@ -29,7 +29,7 @@ namespace LawnNet
 // (the host broadcasts the same sounds via events).
 extern bool gNetSuppressSounds;
 
-static const uint32_t NET_PROTOCOL_VERSION = 75; // FNS34 source projectile/factor/tag facts; Classic outer framing unchanged.
+static const uint32_t NET_PROTOCOL_VERSION = 76; // Source4.1 NPC armor/appearance domains; FNS34 layout unchanged.
 static const uint16_t NET_DEFAULT_PORT = 27713;			// PvZ co-op port
 static const int NET_MAX_PLAYERS = 4;					// 1 host + 3 clients
 static const int NET_MAX_NICK_CHARS = 16;
@@ -544,7 +544,7 @@ bool NetDecodeEndlessRepickEvent(NetBuffer& theBuffer, uint32_t& theStage);
 // Reliable host source loss survives removal before the next Board snapshot.
 // SendBoardEvent prepends the event byte; this payload contains no event type.
 static const size_t NET_FUSION_LIMB276_WIRE_BYTES = 26;
-enum class NetFusionZombiePart284 : uint8_t {Arm=0,Head=1,FirstArmor=2,SecondArmor=3,Glasses=4};
+enum class NetFusionZombiePart284 : uint8_t {Arm=0,Head=1,FirstArmor=2,SecondArmor=3,Glasses=4,Flag=5};
 bool NetFusionZombiePart284Supported(uint16_t sourceKind,NetFusionZombiePart284 part);
 struct NetFusionLimbEvent276
 {

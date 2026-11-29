@@ -97,7 +97,7 @@ bool Shot(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie313BHoo
  float x=0,y=0;std::string error;
  if(!h.node(z,"shoot",x,y)||!h.prepareShot(z,target,&error))return false;
  if(Kind(z)==112)return ShootNativeCherryCatapult343(z,s,target,x,y,h);
- if(!TryMakeNativeHostileBasketball(z->mBoard,target,z->mRow,x,y))return false;
+ if(!TryMakeNativeHostileBasketball(z->mBoard,target,z->mRow,x,y,FusionUsesSource41Zombie(Kind(z))))return false;
  if(s.ammo)--s.ammo;s.targetPlantUID=0;h.sound(z,101);if(!s.ammo)Trigger(z,s,h,Param::Walk2);return true;
 }
 }

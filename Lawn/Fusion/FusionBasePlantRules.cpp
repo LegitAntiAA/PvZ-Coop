@@ -1,4 +1,5 @@
 #include "FusionBasePlantRules.h"
+#include "FusionCatalog.h"
 #include "FusionChomperRules.h"
 #include "FusionShooterTiming.h"
 #include <bit>
@@ -33,12 +34,16 @@ bool ShooterStatus(int status)
 
 const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind)
 {
+    if(FusionUsesSource41Plant(kind)) {
+        static constexpr FusionFumeProfile additional[]={{1158,0,false},{1172,0,false}};
+        for(const auto& p:additional)if(p.kind==kind)return &p;
+    }
     for (const auto& profile:fumeProfiles) if (profile.kind==kind) return &profile;
     return nullptr;
 }
 const FusionShooterTimingProfile* FindFusionBaseTimingProfile(uint16_t kind)
 {
-    if (kind==6 || kind==7 || kind==19 || kind==1023 || kind==1037)
+    if (FusionSource41SmallPuffPlant(kind) || FindFusionFumeProfile(kind))
         if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind)) return profile;
     if(kind==19)return &seaPuffTiming;
     if (kind==1159)return &bucketTiming;
@@ -129,4 +134,60 @@ bool TryMakeFusionPuffRect(double x, double y, FusionBaseRect& result)
 }
 
 bool FusionPuffLifetimeExpired(int ageTicks) { return ageTicks < 0 || ageTicks > 75; }
+bool FusionSource41SmallPuffPlant(uint16_t kind)
+{return kind==6||kind==19||kind==1431;}
+bool TryGetFusionFumeHitPolicy41(uint16_t kind,FusionFumeHitPolicy41& out,bool source41)
+{
+    if(!source41)return false;
+    FusionFumeHitPolicy41 value;
+    switch(kind) {
+    case 7:case 1023:break;
+    case 1037:value.damageType=3;value.coldLevelsAfterDamage=5;break;
+    case 1158:value.multiplier=FusionFumeMultiplier41::IronDouble;break;
+    case 1159:value.multiplier=FusionFumeMultiplier41::FirstArmorObjectTriple;break;
+    case 1160:value.damageType=6;break;
+    case 1172:value.addPoisonAfterDamage=true;break;
+    default:return false;
+    }
+    out=value;return true;
+}
+bool FusionZombieWithIron41(uint16_t kind,int first,int second)
+{
+    if(first==2||first==4||first==7||first==8||second==1||second==3||second==6)return true;
+    switch(kind) {
+    case 14:case 16:case 18:case 29:case 38:case 39:case 40:
+    case 108:case 119:case 200:case 201:case 210:case 219:case 221:case 222:
+    case 237:case 250:case 310:case 311:case 312:case 313:case 314:case 321:case 322:case 323:return true;
+    default:return false;
+    }
+}
+bool TryGetFusionFumeDamage41(const FusionFumeHitPolicy41& p,int raw,uint16_t kind,
+    int first,int second,bool firstObject,int& out)
+{
+    if(raw<0||first<0||second<0)return false;
+    int factor=1;
+    if(p.multiplier==FusionFumeMultiplier41::FirstArmorObjectTriple&&firstObject)factor=3;
+    if(p.multiplier==FusionFumeMultiplier41::IronDouble&&FusionZombieWithIron41(kind,first,second))factor=2;
+    const int64_t value=int64_t(raw)*factor;
+    // Reviewed ordinary actor stats fit this domain; overflowing foreign
+    // mutable attack values are unbound, not silently saturated or wrapped.
+    if(value>(std::numeric_limits<int>::max)())return false;
+    out=static_cast<int>(value);return true;
+}
+bool FusionFumeOrdinaryTarget41(int status,bool row,bool mind,double dx,double range,bool acquisition)
+{
+    if(status<0||status>48||!row||mind||!std::isfinite(dx)||!std::isfinite(range)||range<=0)return false;
+    switch(status){case 1:case 3:case 7:case 9:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;}
+    return acquisition?dx>0&&dx<range:dx>=0&&dx<=range;
+}
+
+bool TryGetFusionFumeEffect41(uint16_t kind,uint16_t& sourceFx)
+{
+    uint16_t value=0;
+    switch(kind){case 7:value=19;break;case 1023:value=21;break;case 1037:value=30;break;
+    case 1158:value=91;break;case 1159:value=92;break;case 1160:value=93;break;case 1172:value=94;break;
+    default:return false;}
+    sourceFx=value;return true;
+}
+
 }

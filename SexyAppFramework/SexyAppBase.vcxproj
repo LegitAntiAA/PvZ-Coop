@@ -780,7 +780,10 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGarlic.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeLobber.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGeneratedKernel41.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeGeneratedLobber41.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeBase41Bridge.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeFlag41.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionSourceGraphFlag41Generated.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeDeath.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeProducer.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeSeedTypes.cpp" />

@@ -4,6 +4,8 @@
 # Exported Fusion packages contain byte-exact SHA256 references. Keep their
 # original bytes on every platform, including mixed LF/CRLF package exports.
 assets/fusion/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Sealed converter references are verified by their exact SHA256 bytes.
+tools/fusion/reference/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Download manifests verify these files byte for byte.
 assets/locales/** -text
 remote/languages/** -text

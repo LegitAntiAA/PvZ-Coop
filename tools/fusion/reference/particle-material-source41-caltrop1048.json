@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 1048,
+      "ownerDomain": "nativeSource41Plants",
+      "cacheResourceKind": 7634,
+      "sourcePrefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutprefab.prefab",
+      "sourcePrefabSha256": "ed1b6886e228a240ae1579e4e644d1d7f0d40f61b72c4fd26e4df356a934c6b5",
+      "sourceComponentIds": [
+        198161607090078389
+      ],
+      "sourceRendererFileId": 199002669891404536,
+      "nodePath": "Wallnut_cracked1/NutDust",
+      "sourceModel": "work/fusion/v41/automation/bulkcontent41/full-001/models/273bf1b48138820bd1801727/animation.json",
+      "sourceModelSha256": "289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491",
+      "serializedParticleSha256": "162e53dc05d18c958138b85d2d15fb577f974a1057d00ea249c9ef2a8d745be4",
+      "serializedRendererSha256": "ec1ecfeb82fcb1cc8a955ee9c6cb82fda85879620753b1b25ed7eecdfe1c37aa",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "playOnAwake": true,
+      "prewarm": 0,
+      "looping": 0,
+      "stopAction": 2
+    },
+    {
+      "sourceKind": 1048,
+      "ownerDomain": "nativeSource41Plants",
+      "cacheResourceKind": 7635,
+      "sourcePrefab": "Resources/Plants/WallNut/CaltropNut/CaltropNutprefab.prefab",
+      "sourcePrefabSha256": "ed1b6886e228a240ae1579e4e644d1d7f0d40f61b72c4fd26e4df356a934c6b5",
+      "sourceComponentIds": [
+        198302127217294661
+      ],
+      "sourceRendererFileId": 199969106005120503,
+      "nodePath": "Wallnut_cracked2/NutDust",
+      "sourceModel": "work/fusion/v41/automation/bulkcontent41/full-001/models/273bf1b48138820bd1801727/animation.json",
+      "sourceModelSha256": "289899f58b0956d0a7f2048c2a4a4d6a8539cf381d0634c97aedc25709069491",
+      "serializedParticleSha256": "74386668e92bb0feed0949d405bff6fa33714a0c6bdc50a7f6c309e9c5dfa449",
+      "serializedRendererSha256": "ee432ca74ff289a917e37f017f99089c01fc0ed68b096f9f0e7f5f1638b43a7c",
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236",
+      "playOnAwake": true,
+      "prewarm": 0,
+      "looping": 0,
+      "stopAction": 2
+    }
+  ]
+}

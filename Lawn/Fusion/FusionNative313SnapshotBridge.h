@@ -19,6 +19,7 @@ struct Native313Snapshot
 };
 inline bool Native313SnapshotValid(uint16_t kind,const Native313Snapshot& v)
 {
+    if(kind==1)return v.graph&&!v.water&&!v.heavy&&!v.extended&&!v.boss&&Native313GraphViewValid(kind,*v.graph);
     const bool water=FusionWaterZombie313Kind(kind),heavy=NativeHeavyZombie313BKind(kind);
     const bool extended=FindFusionExtendedZombie313Profile(kind)!=nullptr;
     const bool boss=FusionBoss361Kind(kind);

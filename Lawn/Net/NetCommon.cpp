@@ -712,10 +712,12 @@ bool NetDecodeEndlessRepickEvent(NetBuffer& theBuffer, uint32_t& theStage)
 bool NetFusionZombiePart284Supported(uint16_t kind,NetFusionZombiePart284 part)
 {
 	using Part=NetFusionZombiePart284;
-	if(part==Part::FirstArmor)return kind==48||kind==114||kind==9||kind==30||kind==43||kind==212;
+	if(part==Part::Flag)return kind==1;
+	if(part==Part::FirstArmor)return kind==2||kind==4||kind==48||kind==114||kind==9||kind==30||kind==43||kind==212;
 	if(part==Part::SecondArmor)return kind==5||kind==114;
 	if(part==Part::Glasses)return kind==5;
 	if(part!=Part::Arm&&part!=Part::Head)return false;
+	if(kind==0||kind==1||kind==2||kind==4)return true;
 	if(kind==55||kind==84||kind==85)return true; // Exact source41 loss resources7100..7105; no armor PS.
     if(kind==37||kind==38||kind==39||kind==213)return part==Part::Head;
     if(kind==105||kind==110||kind==215||kind==114||kind==118||kind==119||kind==25||kind==29||kind==202||kind==204||kind==220)return part==Part::Arm;
@@ -765,7 +767,7 @@ bool NetDecodeFusionLimbEvent276(NetBuffer& theBuffer, NetFusionLimbEvent276& th
 		!theBuffer.ReadU32(&aDecoded.mZombieToken) || !theBuffer.ReadU16(&aDecoded.mSourceKind) ||
 		!theBuffer.ReadU8(&aPart) || !theBuffer.ReadU8(&aDecoded.mRow) ||
 		!theBuffer.ReadF32(&aDecoded.mX) || !theBuffer.ReadF32(&aDecoded.mY) ||
-		!theBuffer.ReadI32(&aDecoded.mRenderOrder) || aPart > uint8_t(NetFusionZombiePart284::Glasses) || theBuffer.Remaining())
+		!theBuffer.ReadI32(&aDecoded.mRenderOrder) || aPart > uint8_t(NetFusionZombiePart284::Flag) || theBuffer.Remaining())
 	{
 		theBuffer.mReadPos = aStartReadPos;
 		return false;

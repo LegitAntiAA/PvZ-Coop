@@ -9,10 +9,11 @@ int RunMiasmaLayerCollision41Tests(int& total)
     int base=0,noop=0,iron=0;MiasmaSourceLayer41 after=MiasmaSourceLayer41::Zombie;
     for(auto shape:kMiasmaRootShapes41)
     {
+        if(!MiasmaLegacyConversionKind41(shape.id))continue; // Published98 callback regression; new239 geometry has its own suite.
         const auto id=shape.id;const bool noBase=id==41||id==42||id==43||id==44||id==46||id==212||(id>=218&&id<=224);
         const bool positive=id==38||id==39;const bool defaultBase=!noBase&&!positive;
         noBase?++noop:positive?++iron:++base;
-        auto points=FindMiasmaRootShape41(id);Check(points.size()==shape.count&&points.size()>=3,"all97 exact source paths resolve");
+        auto points=FindMiasmaRootShape41(id);Check(points.size()==shape.count&&points.size()>=3,"all98 exact source paths resolve");
         for(int flags=0;flags<8;++flags)
         {
             bool mc=(flags&1)!=0,buff=(flags&2)!=0;int status=(flags&4)?1:0;
@@ -24,11 +25,11 @@ int RunMiasmaLayerCollision41Tests(int& total)
                 after==((!noBase&&!mc&&!buff&&status!=1)?MiasmaSourceLayer41::Plant:MiasmaSourceLayer41::Zombie),"positive controlLevel invokesIron base but not noops");
             Check(TryMiasmaLayerEvent41(id,MiasmaSourceLayer41::Plant,MiasmaLayerEvent41::Convert,mc,status,buff,0,after)&&after==MiasmaSourceLayer41::Plant,"early return never restores prefab layer");
         }
-        bool hit=false;Check(TryMiasmaCirclePolygon41(points[0].x,points[0].y,.001,points,hit)&&hit,"all97 actual collider vertex contacts");
+        bool hit=false;Check(TryMiasmaCirclePolygon41(points[0].x,points[0].y,.001,points,hit)&&hit,"all98 actual collider vertex contacts");
     }
-    Check(base==82&&noop==13&&iron==2,"97body membership:77base+2Jackson+3Kirov,13noops,2Iron");
+    Check(base==83&&noop==13&&iron==2,"98body membership:77base+2Jackson+3Kirov+Flag,13noops,2Iron");
     after=MiasmaSourceLayer41::Plant;
-    Check(!TryMiasmaLayerEvent41(130,MiasmaSourceLayer41::Zombie,MiasmaLayerEvent41::Convert,false,0,false,1,after)&&after==MiasmaSourceLayer41::Plant,"unported130 rejected without mutation");
+    Check(!TryMiasmaLayerEvent41(65535,MiasmaSourceLayer41::Zombie,MiasmaLayerEvent41::Convert,false,0,false,1,after)&&after==MiasmaSourceLayer41::Plant,"unknownsource rejected without mutation");
     Check(!TryMiasmaLayerEvent41(0,static_cast<MiasmaSourceLayer41>(2),MiasmaLayerEvent41::Convert,false,0,false,1,after)&&after==MiasmaSourceLayer41::Plant,"unknown layer rejected transactionally");
     Check(!TryMiasmaLayerEvent41(0,MiasmaSourceLayer41::Zombie,static_cast<MiasmaLayerEvent41>(3),false,0,false,1,after)&&after==MiasmaSourceLayer41::Plant,"unknown mutation rejected transactionally");
     const MiasmaPoint41 box[]={{-1,-1},{1,-1},{1,1},{-1,1}};bool hit=false;
@@ -46,6 +47,6 @@ int RunMiasmaLayerCollision41Tests(int& total)
     Check(!TryMiasmaCirclePolygon41(-1,-1,1,invalid,hit)&&!hit,"late invalidvertex rejected before early touch can commit");
     hit=true;Check(!TryMiasmaCirclePolygon41(0,0,-1,box,hit)&&hit,"invalid radius preserves caller output");
     Check(!TryMiasmaCirclePolygon41(0,0,1,{box,2},hit)&&hit,"incomplete polygon preserves caller output");
-    std::printf("[Miasma layer/collider41] checks=%d failures=%d sourcePrefabs=97 nativeRuntime=NotExecuted\n",checks,failures);
+    std::printf("[Miasma layer/collider41] checks=%d failures=%d sourcePrefabs=98 nativeRuntime=NotExecuted\n",checks,failures);
     total+=checks;return failures;
 }

@@ -54,6 +54,12 @@
     <ClCompile Include="MiasmaPoison41Tests.cpp" />
     <ClCompile Include="FusionPlantDamage41Tests.cpp" />
     <ClCompile Include="GeneratedKernel41Tests.cpp" />
+    <ClCompile Include="FusionGeneratedLobber41Tests.cpp" />
+    <ClCompile Include="FusionSourceNpcFacts239Tests.cpp" />
+    <ClCompile Include="FusionSourcePuff41Tests.cpp" />
+    <ClCompile Include="MassNpc41CoreTests.cpp" />
+    <ClCompile Include="FusionNpc41ControlTests.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionSourceGraphFlag41Generated.cpp" />
     <ClCompile Include="NativeSource34Tests.cpp" />
     <ClCompile Include="Poison41Input97Tests.cpp" />
     <ClCompile Include="NativeShared33Tests.cpp" />

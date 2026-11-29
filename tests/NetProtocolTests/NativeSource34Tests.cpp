@@ -30,7 +30,7 @@ void Corrupt(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8
  C(!DecodeNativeSnapshot(input,eligible,19,retained,body));C(input.mData==before&&input.mReadPos==1&&retained.money==123&&retained.sourceZombies.size()==1&&body.Size()==1&&body.mReadPos==1&&body.mData[0]==0x42);
 }
 }
-int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==75);
+int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshotVersion==34&&LawnNet::NET_PROTOCOL_VERSION==76);
  NativePlantData pot;pot.kind=27;pot.instanceToken=0x330001;pot.sourceAbilityCooldown41=50;
  NativePlantData captured;
  C(NativePlantHasSourcePotCooldown41(27)&&NativePlantAbilityCooldown41Valid(pot));
@@ -53,7 +53,7 @@ int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshot
  if(v==0)q.sourceRevision41=false;if(v==1)q.sourceFromType41=-2;if(v==2)q.sourceFromType41=99999;if(v==3)q.sourceMovingWay41=18;
  if(v==4)q.sourceNativeAge41=0x80000000u;if(v==5)q.sourceExistAnchorAge41=151;if(v==6)q.sourceExistBaseSeconds41=std::numeric_limits<float>::quiet_NaN();if(v==7)q.sourceExistBaseSeconds41=-1;
  if(v==8)npc.sourceTakeDamageMultiplier41=std::numeric_limits<float>::infinity();if(v==9)npc.sourceFragileValue41=std::numeric_limits<float>::quiet_NaN();if(v==10)npc.sourceArmor41=std::numeric_limits<float>::infinity();
- if(v==11)npc.kind=0;if(v==12)bad.plants[0].data.sourceTagsReady41=false;if(v==13)bad.plants[0].data.sourceTags41=1u<<19;if(v==14)bad.plants[0].data.kind=2;Bad(bad);}
+  if(v==11)npc.kind=5;if(v==12)bad.plants[0].data.sourceTagsReady41=false;if(v==13)bad.plants[0].data.sourceTags41=1u<<19;if(v==14)bad.plants[0].data.kind=2;Bad(bad);}
  for(int v=0;v<7;++v){auto bad=f;auto& s=bad.plants[0].data.sourceDamage41;
  if(v==0)s.ready=false;if(v==1)s.defence=std::numeric_limits<float>::infinity();if(v==2)s.shield=-1;if(v==3)s.timers[2]=-1;if(v==4)s.timers[5]=std::numeric_limits<float>::quiet_NaN();if(v==5)s.hasEffect101=false;if(v==6)s.effect101=std::numeric_limits<float>::infinity();Bad(bad);}
  auto probe=legacy;probe.projectiles[0].data.sourceRevision41=true;Corrupt(legacy,probe,2);

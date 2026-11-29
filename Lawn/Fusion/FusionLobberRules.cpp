@@ -21,10 +21,32 @@ constexpr FusionLobberProfile source41Profiles[] = {
     {1315,173,PROJECTILE_MELON,200,0,0,false},
     {1489,258,PROJECTILE_CABBAGE,80,0,0,false},
     {1490,259,PROJECTILE_CABBAGE,160,0,0,false},
+    {26,52,PROJECTILE_CABBAGE,40,0,0},
+    {32,59,PROJECTILE_MELON,80,0,0},
+    {1111,53,PROJECTILE_CABBAGE,50,0,0},
+    {1116,60,PROJECTILE_WINTERMELON,80,0,0},
+    {1117,61,PROJECTILE_KERNEL,40,0,0},
+    {1117,62,PROJECTILE_BUTTER,60,0,0,true},
+    {1118,63,PROJECTILE_CABBAGE,40,0,0},
+    {1119,64,PROJECTILE_MELON,100,0,0},
+    {1121,66,PROJECTILE_MELON,140,0,0},
+    {1121,67,PROJECTILE_MELON,160,0,0,true},
+    {1149,86,PROJECTILE_MELON,120,0,0},
 };
 constexpr double source41LobberPuffEvent[]={static_cast<double>(.6166667f)};
 constexpr double source41LobberCornEvent[]={static_cast<double>(.33333334f)};
 constexpr double source41LobberCabbageEvent[]={static_cast<double>(.31666666f)};
+constexpr double source41ReuseEvent26[]={static_cast<double>(0.31666666f)};
+constexpr double source41ReuseEvent32[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1111[]={static_cast<double>(0.31666666f)};
+constexpr double source41ReuseEvent1116[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1117[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1117_alt[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1118[]={static_cast<double>(0.31666666f)};
+constexpr double source41ReuseEvent1119[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1121[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1121_alt[]={static_cast<double>(0.33333334f)};
+constexpr double source41ReuseEvent1149[]={static_cast<double>(0.33333334f)};
 constexpr FusionShooterTimingProfile source41Timing[]={
     {1209,3,source41LobberCornEvent,1,1,true,117,"shoot","Shoot"},
     {1209,3,source41LobberCornEvent,1,1,true,118,"shoot2","Shoot"},
@@ -36,6 +58,17 @@ constexpr FusionShooterTimingProfile source41Timing[]={
     {1315,3,source41LobberCornEvent,1,1,true,173,"shoot","Shoot"},
     {1489,3,source41LobberCabbageEvent,1,1,true,258,"shoot","Shoot"},
     {1490,3,source41LobberCabbageEvent,1,1,true,259,"shoot","Shoot"},
+    {26,3,source41ReuseEvent26,1,1,true,52,"shoot","Shoot"},
+    {32,3,source41ReuseEvent32,1,1,true,59,"shoot","Shoot"},
+    {1111,5,source41ReuseEvent1111,1,1,true,53,"shoot","Shoot"},
+    {1116,3,source41ReuseEvent1116,1,1,true,60,"shoot","Shoot"},
+    {1117,3,source41ReuseEvent1117,1,1,true,61,"shoot","Shoot"},
+    {1117,3,source41ReuseEvent1117_alt,1,1,true,62,"shoot2","Shoot"},
+    {1118,3,source41ReuseEvent1118,1,1,true,63,"shoot","Shoot"},
+    {1119,3,source41ReuseEvent1119,1,1,true,64,"shoot","Shoot"},
+    {1121,3,source41ReuseEvent1121,1,1,true,66,"shoot","Shoot"},
+    {1121,3,source41ReuseEvent1121_alt,1,1,true,67,"shoot2","Shoot"},
+    {1149,3,source41ReuseEvent1149,1,1,true,86,"shoot","Shoot"},
 };
 constexpr FusionLobberProfile profiles[] = {
     {26,52,PROJECTILE_CABBAGE,40,-.1617,1.2408},
@@ -112,11 +145,11 @@ bool Rect(const FusionLobberRect& r)
 bool FusionSource41LobberPlant(uint16_t kind)
 {for(const auto& p:source41Profiles)if(p.kind==kind)return true;return false;}
 bool FusionSource41LobberProjectile(uint16_t kind)
-{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return true;return false;}
+{for(const auto& p:source41Traits)if(p.kind==kind)return true;return false;}
 const FusionLobberProfile* FindFusionSource41LobberProfile(uint16_t kind,bool alternate)
 {for(const auto& p:source41Profiles)if(p.kind==kind&&p.alternate==alternate)return &p;return nullptr;}
 const FusionLobberProfile* FindFusionSource41LobberProjectileProfile(uint16_t kind)
-{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
+{if(!FusionSource41LobberProjectile(kind))return nullptr;for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
 const FusionShooterTimingProfile* FindFusionSource41LobberTiming(uint16_t kind,const char* state)
 {if(state)for(const auto& p:source41Timing)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return nullptr;}
 bool FusionSource41LobberMetadataValid(uint16_t kind,int damage,int sunOnHit,ProjectileType type)
@@ -151,11 +184,11 @@ bool TryGetFusionSource41LobberSplashDamage(int base,int colliderCount,bool enha
 bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pixelsY)
 {return std::isfinite(height)&&std::isfinite(downwardVelocity)&&std::isfinite(pixelsY)&&pixelsY>0&&height>float(-.5*pixelsY)&&downwardVelocity>0;}
 float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode)
-{return !shootingMode&&pot==1112&&(kind==1281||kind==1489||kind==1490)?2.f:original;}
+{return !shootingMode&&pot==1112&&(kind==26||kind==1111||kind==1118||kind==1281||kind==1489||kind==1490)?2.f:original;}
 int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)
-{return kind==1209||kind==1211?(pot==1114?2:4):0;}
+{return kind==1117||kind==1121||kind==1209||kind==1211?(pot==1114?2:4):0;}
 bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot)
-{return pot==1125&&(kind==1314||kind==1315);}
+{return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1149||kind==1314||kind==1315);}
 const FusionShooterTimingProfile* FindFusionExtendedLobberTimingProfile(uint16_t kind,const char* state)
 {if(kind==934)return FindFusionSolar269Timing(state);if(state)for(const auto& row:extendedTiming)if(row.kind==kind&&!std::strcmp(state,row.visualState))return &row;return nullptr;}
 const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind)
@@ -249,6 +282,14 @@ bool FusionLobberGroundHit(float height, float velocity,double pixelsY)
 { return std::isfinite(height) && std::isfinite(velocity)&&std::isfinite(pixelsY)&&pixelsY>0 && height > static_cast<float>(-.2*pixelsY) && velocity > 0; }
 bool FusionLobberExpired(double x, int age, double minimum, double maximum)
 { return !std::isfinite(x) || !std::isfinite(minimum) || !std::isfinite(maximum) || minimum >= maximum || age < 0 || age > 2000 || x < minimum || x > maximum; }
+bool FusionSource41ThrowerStatusAllowed(int status)
+{
+    if(status<0||status>48||status==44)return false;
+    switch(status){case 3:case 9:case 10:case 12:case 13:case 16:case 20:case 21:case 23:case 24:return false;}
+    return true;
+}
+bool FusionSource41ThrowerBossKind(uint16_t kind)
+{switch(kind){case 44:case 46:return true;default:return false;}}
 bool FusionLobberCanAcquire(int status, bool row, bool mind, bool dying, double px, double zx, double vision)
 {
     if (status < 0 || status > 25 || !row || mind || dying || !std::isfinite(px) || !std::isfinite(zx) ||

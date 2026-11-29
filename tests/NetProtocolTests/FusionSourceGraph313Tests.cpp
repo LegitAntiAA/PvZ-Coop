@@ -32,7 +32,12 @@ int RunFusionSourceGraph313Tests(int& checks)
         }
     }
     Check(FindFusionSourceGraph313(44)&&FindFusionSourceGraph313(46),"both source Boss graphs admitted");
-    Check(!FindFusionSourceGraph313(1)&&!FindFusionSourceGraph313(65535),"no unrelated graph admitted");
+    Check(!FindFusionSourceGraph313(0)&&!FindFusionSourceGraph313(65535),"no unrelated graph admitted");
+    const auto* flag=FindFusionSourceGraph313(1);
+    Check(flag&&flag->layerCount==2&&flag->layers[1].additive,"source Flag graph preserves its independent additive layer");
+    if(flag){const auto& layer=flag->layers[1];const auto& state=flag->states[layer.defaultState];
+        Check(layer.stateCount==1&&layer.anyCount==0&&std::string(state.name)=="New State"&&state.loop&&state.speedParameter==1&&
+              state.duration==.6666667f&&state.speed==1&&!state.edgeCount&&!state.markerCount,"exact event-free Flag layer contract");}
     const auto& g=*FindFusionSourceGraph313(35);FusionSourceGraph313View v;v.state=v.outgoing=State(g,"walk");
     const FusionSourceGraph313Edge* edge=nullptr;uint32_t consumed=255;FusionSourceGraph313Parameters p;p.attacking=true;p.triggers=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Throw);
     Check(SelectFusionSourceGraph313Edge(g,0,v,{},{},p,false,false,edge,consumed)&&edge&&edge->target==State(g,"attack")&&consumed==0,"ordered attack precedes throw on source walk");

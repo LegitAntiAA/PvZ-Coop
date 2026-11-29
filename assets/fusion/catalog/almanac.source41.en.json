@@ -85,12 +85,28 @@
       "sourceFieldsSha256": "70defa5e4dd99780d388891433aca2abe3400bcff05faac1b8e93a4e692b73de"
     },
     {
+      "id": 26,
+      "name": "Cabbage-pult",
+      "info": "Cabbage-pult launches cabbages to attack zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>Lobbed projectiles ignore handheld armor (Type 2).</color>",
+      "introduce": "<align=left><color=black>Some say love is like a cabbage; you have to peel it layer by layer to see the other person's heart. But Cabbage-pult has some reservations about this, as he is still single himself.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "d5fbc39b11fef70f0d76ff51fc19175fd0fd819b59ec27178bfbf10374aa3129"
+    },
+    {
       "id": 27,
       "name": "Flower Pot",
       "info": "Flower Pot allows planting plants above it.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enables plants to be planted on bare ground/roof.\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest, hold Left Alt key while fusing to forcibly fuse with Flower Pot. (requires BetterFusionSuite mod, included by default)</color>",
       "introduce": "<align=left><color=black>Plants always think Flower Pot is just a \"pot,\" but in reality, Flower Pot is a \"flower\" that just looks like a \"pot.\" Look, that little sprout is the bud of a flower.</color>",
       "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "01a0b07bb03404f003bc7cf03154d03c6aa1395bfdcc04f591512f00e362d0c3"
+    },
+    {
+      "id": 32,
+      "name": "Melon-pult",
+      "info": "Melon-pult launches melons at zombies to deal high damage.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Range: </color><color=#8B0000>Single lane</color>\n<color=black>Special: </color><color=#8B0000>Melons deal splash damage in a 1-tile radius with falloff, calculated as projectile damage ×8 /(number of zombies hit), capped at 1/3 of the projectile's base damage.</color>",
+      "introduce": "<align=left><color=black>During breaks, Melon-pult loves to split its melon arm into two, nibbling away to cool off. \"Want a taste?\" it asks the zombies cheerfully, while the plants around, sweltering in the heat, can only drool enviously.</color>",
+      "cost": "Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "4311c2974839a73bd684605ae9c4406a345f4e537105c4cec1bc2fc11a590c75"
     },
     {
       "id": 902,
@@ -253,6 +269,14 @@
       "sourceFieldsSha256": "a3f11287e9fdc68ec4e5a6e4f9b9fc205dd94639ee473b0a4043ae124b75181d"
     },
     {
+      "id": 1048,
+      "name": "Spike-nut",
+      "info": "Spike-nut punctures the tires of approaching Zombonis, and will still be standing afterwards!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Reflects 50 damage back to zombies biting it.\n<color=black>•</color> Punctures incoming tires in exchange for 500 Toughness. It cannot protect against submarines or being stomped by Gargantuars.</color>",
+      "introduce": "<align=left><color=black>Spike-nut is always glaring, always frowning. \"I need them to know I'm not a snack,\" he insists. The zombies, however, just laugh—because when has a Wall-nut ever been scary? Then they take a bite. Then they learn. The hard way.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Spikeweed</color>\n",
+      "sourceFieldsSha256": "5a30be415d5e9f40ebfb67d523dbb7ffcf2ee5bf4ef62f8b430bf12ea736c7e5"
+    },
+    {
       "id": 1052,
       "name": "Infernowood",
       "info": "Infernowood can provide an even stronger damage boost to projectiles!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Explodes like a Jalapeno upon death.\n<color=black>•</color> Ignites projectiles for the following effects:\n-Peas, Potatoes and Low-tier Ignited Peas: +40 damage\n-Hypno Peas: +30 damage\n-Blaze Peas: +30 damage, turn into phoenix peas\n-Snow Peas: Turn into regular peas\n-Cherries, Iron Peas, Football Peas, Suns: ×4 damage, Sun shots now drop 15 Suns instead of 5.\n<color=black>•</color> Deals 40 damage-over-time to nearby zombies every 1.5s.</color>",
@@ -285,6 +309,14 @@
       "sourceFieldsSha256": "fb44895f017bbaaf6f3985f101e2a3c1ef078aefe7f4ab8f29df7b3f8b3102ef"
     },
     {
+      "id": 1065,
+      "sourceFieldsSha256": "2670e85b9e126dc87c65082cbd0aa4a0707b48f1ec94a11f2bc3180315ab868b",
+      "name": "Gatling Pea-shroom",
+      "info": "Gatling Pea-shroom fires 4 small peas at once, with the added benefit of being able to be stacked!\n\n<color=black>Damage: </color><color=#8B0000>20×4/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "introduce": "<align=left><color=black>\"We're off to join the army!\" the three little mushrooms shouted with joy. Although their heights didn't meet the requirements and locating small helmets was a struggle, these challenges couldn't hold back the Gatling Pea-shrooms. United as one, they set their sights on becoming the top trio in the army.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea > Puff-shroom</color>\n"
+    },
+    {
       "id": 1073,
       "name": "Flame Tall-nut",
       "info": "Flame Tall-nut is a tall wall that enflames zombies that bite it.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>When affected by the Jalapeno, heals 3000 Toughness. Inflicts Enflamed debuff and deals 20 damage to zombies that bite him.</color>",
@@ -309,6 +341,14 @@
       "sourceFieldsSha256": "b96aca0ff857d377f009d604d7b8f3ff429a45b00a587fcc5ffaea7f1cacd8ad"
     },
     {
+      "id": 1111,
+      "name": "Solar-pult",
+      "info": "Launches solar cabbages to attack zombies and generate sun.\n\n<color=black>Damage: </color><color=#8B0000>50/5s</color>\n<color=black>Special: </color><color=#8B0000>Returns 100 Sun upon fusion. Each shot bounces once after hitting a zombie. For every 200 Sun, it can bounce one more time; each bounce drops 5 Sun.</color></color>",
+      "introduce": "<align=left><color=black>Some people ask why Solar-pult's little Suns disappear when thrown over the roof's right side. Solar-pult just smiles: \"Where do you think the front yard's Suns comes from?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cabbage-pult + Sunflower</color>\n",
+      "sourceFieldsSha256": "0b10e1fcb82d7b6d491257401350a0fa35a619a1fc553cacecbd5b11fa726434"
+    },
+    {
       "id": 1112,
       "name": "Cabbage Pot",
       "info": "Cabbage Pot provides an attack speed bonus to Cabbage-type plants above it.\n\n<color=black>Special: </color><color=#8B0000>Lowers the attack intervals of Wither-pult, Helios Cabbage and Selene Cabbage above it by 25%, other Cabbage plants by 33%.</color>",
@@ -323,6 +363,46 @@
       "introduce": "<align=left><color=black>Butter Pot believes he's more than just delicious. In his view, buttered corn provides more nutrients than soil, especially for fungi. Butter Pot's favorite plant is the Kernel-pult, his favorite food is butter, his favorite container is a cup, and his favorite song is \"Buttercup.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult > Flower Pot</color>\n",
       "sourceFieldsSha256": "9ff328f44041461dc87095a7a3d9c025cdcdfbf0fe4930c89848d53699f2cb9e"
+    },
+    {
+      "id": 1116,
+      "name": "Winter Melon",
+      "info": "Winter Melon launches frosty melons that slow zombies.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Applies 50 Cryo points to zombies hit. Zombies hit in the splash area gain 5 Cryo points. Deals 4x damage to Frozen zombies.</color>",
+      "introduce": "<align=left><color=black>Winter Melon once confessed to Melon-pult, \"I wasn't always this frosty. I just went into the freezer for a popsicle one day, and… well, here we are.\" </color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "7a8dac1a6a3bf04d09031c818c2dfb398aa6c5c7607c1cfc2ba73d2c2b59e76c"
+    },
+    {
+      "id": 1117,
+      "name": "Clove-pult",
+      "info": "Clove-pult throws small cloves at the zombies; sometimes they're buttered, which can negate the poison cap!\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Each attack deals an additional 5×(target Poison value) damage and then accumulates 1 Poison point. \n<color=black>•</color> At 5 points, the Toxic Effect is applied.\n<color=black>•</color> Has a 1/4 chance to throw garlic butter with 60 damage, immobilizing zombies for 4s, immediately poisoning the zombie for 9s and raising the Poison value cap to 30 points.\n<color=#5E1675>Poisoned Debuff: </color>Zombies lose (20×Poison point) Toughness per second while poisoned.</color>",
+      "introduce": "<align=left><color=black>\"In the 90's, people widely believed that the best way to deal with zombies was with cornmeal and black dog blood. For us plants, garlic is a strategic resource,\" Clove-pult says with a wise demeanor.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult + Garlic</color>\n",
+      "sourceFieldsSha256": "bf4963c31aef8ea94d2718938ca712909279123bf5d53d02a8f6351d966067c2"
+    },
+    {
+      "id": 1118,
+      "name": "Garbage-pult",
+      "info": "Garbage-pult launches stinky, poisonous cabbages at the zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> See Clove-pult for details on the Poison System.\n<color=black>•</color> Each time it hits a zombie with Poison Points greater than 0, it can bounce again. There is no limit to the amount of times it can bounce.\n<color=black>•</color> Each hit deals an additional 5×(target Poison value) damage and then adds 1 Poison point.\n<color=black>Special: </color><color=#8B0000>Launches a projectile that bounces once.</color>",
+      "introduce": "<align=left><color=black>\"The combination of cabbage and garlic is fresh, delicious, and healthy, and it's simple to make. Adding a few cloves of garlic before serving enhances the flavor,\" explains Chef Garlic. Eating garlic is also said to have some effect on preventing hair loss.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cabbage-pult + Garlic</color>\n",
+      "sourceFieldsSha256": "3d0a1e8c9e95a70b69452ebea80a91a2dee6b696bbc6a5704ba1245d3bb55b7f"
+    },
+    {
+      "id": 1119,
+      "name": "Garlic-pult",
+      "info": "Garlic-pult launches large garlics that poison zombies.\n\n<color=black>Damage: </color><color=#8B0000>100/3s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> See Clove-pult for details on the Poison System.\n<color=black>•</color> Direct hits deal an additional 20×(target Poison value) damage. Splashes deal an additional 5×(target Poison value) damage. Accumulates 1 Poison point for all zombies within the garlic melon's splash radius.</color>",
+      "introduce": "<align=left><color=black>Few dare to put on airs in front of Garlic-pult. Most take a detour when they see him, though he doesn't intend to be intimidating. He no longer seeks the popularity he had as a chef, but he does hope to make friends who appreciate the benefits of allicin. Now, plants finally embrace his unique charm, garlic and all.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Garlic + Melon-pult</color>\n",
+      "sourceFieldsSha256": "af349a99f0dd9dd12d0e08323d33d1317931c894a9e95b55c20426e626bd2c45"
+    },
+    {
+      "id": 1121,
+      "name": "Cob-pult",
+      "info": "Cob-pult throws large corns at the zombies; sometimes they're buttered, which can immobilize all zombies in an area!\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000>Has a 1/4 chance to throw a Buttered Corn with 140 damage, immobilizing the main target for 4 seconds and zombies in the splash range for (4 / total splash spread) seconds (minimum of 0.5).</color>",
+      "introduce": "<align=left><color=black>Cob-pult is often seen frowning. When asked why, he says nothing. \"People keep asking me if Buttered Corn is sticky or sweet,\" Cob-pult sighs. \"Why ask me? I don't eat it. Only the zombies would know.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "b173ae6a65022e983df72334e19cca991dba346cb4a3c495ff0e91d5b3ca25f8"
     },
     {
       "id": 1125,
@@ -347,6 +427,46 @@
       "introduce": "<align=left><color=black>Other flower pots are puzzled by the dense foliage of Umbrella Pot, but Umbrella Pot simply says, \"I just read the book <i>The Pot's Guide to Hair Care</i>.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Umbrella Leaf > Flower Pot</color>\n",
       "sourceFieldsSha256": "2137e5faa26b499bfa1088fe2d58273c12b92839f8688026d9fc3e8f937f443c"
+    },
+    {
+      "id": 1149,
+      "name": "Summer Melon",
+      "info": "Summer Melon lobs blazingly hot melons!\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000>Inflicts the Enflamed debuff.</color>",
+      "introduce": "<align=left><color=black>The plants always feel that red-rinded watermelons carry the festive vibe of New Year, crackling and popping with excitement. But Summer Melon explains, 'I didn't put firecrackers in the melon! It's just that sealed food explodes when heated—and you can't rush eating a hot watermelon!'</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Jalapeno</color>\n",
+      "sourceFieldsSha256": "123cb784d3ca97f916252bbcca2db12bcbd1967a3e573a8b3fa48fd45ffde6e3"
+    },
+    {
+      "id": 1158,
+      "sourceFieldsSha256": "8795cbe9983bdf1692f821db4c2d4065ef23e93ed50eb9371d5534316d3733ba",
+      "name": "Morph-shroom",
+      "info": "Putting an Iron Bucket on him might have interesting results.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Deals ×2 damage to Metal Zombies.</color>",
+      "introduce": "<align=left><color=black>'I used to ferment bread,' Morph-shroom explained, 'but now I collect metal to build the bread ovens.'</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Magnet-shroom</color>\n"
+    },
+    {
+      "id": 1159,
+      "sourceFieldsSha256": "36f2c9fb2b1c07e33c1720c09c8668a04ea5c1e72623c6a5562eb1c2abd6424d",
+      "name": "Rust-shroom",
+      "info": "There could be another twist if you give him a Football Helmet?\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>50/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Deals ×3 damage to Type 1 armors.</color>",
+      "introduce": "<align=left><color=black>'I got canned again!' cries Rust-shroom, who was Morph-shroom just a moment ago. 'All I did was accidentally make a coffee maker instead of an oven!'</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Morph-shroom</color>\n"
+    },
+    {
+      "id": 1160,
+      "sourceFieldsSha256": "78890a93ceb88b83184006a628b9f7521acd597af965692bdbb92a91cfc044fd",
+      "name": "Football-shroom",
+      "info": "Football-shroom sprays fumes that penetrate all kinds of armor!\n\n<color=black>Toughness: </color><color=#8B0000>3000</color>\n<color=black>Damage: </color><color=#8B0000>100/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Counts as an Advanced Fusion. Deals damage to armor and the zombie in the armor at the same time.</color>",
+      "introduce": "<align=left><color=black>\"I've always dreamed of being a Football player, and now I've finally got this hat of glory,\" said Football-shroom proudly. \"But today, I've decided to take a break on the sidelines.\" In reality, he's just a stadium security, keeping the overenthusiastic fans out with his spores.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Football Helmet > Rust-shroom</color>\n"
+    },
+    {
+      "id": 1172,
+      "sourceFieldsSha256": "5892b917a9bdbf776fecdc2f2b19b69a5eba2f0b0c5229898415014a0eac64b9",
+      "name": "Foul-shroom",
+      "info": "Foul-shroom sprays poison gas at zombies!\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s (Piercing)</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>Attack adds 1 Poison point to zombies.</color>\n<color=black>Special: </color><color=#8B0000>Zombies that bite it are forced to switch lanes.</color>",
+      "introduce": "<align=left><color=black>With a pale skin, a hairstyle that could rival a cathedral dome and a grin full of crooked teeth, Foul-shroom looks like it's auditioning for the villain in a fairytale. Ironically, he usually gets the role of a vampire.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Garlic</color>\n"
     },
     {
       "id": 1182,

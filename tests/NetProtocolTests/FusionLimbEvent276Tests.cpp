@@ -36,7 +36,7 @@ int RunFusionLimbEvent276Tests(int& checks)
     using namespace LawnNet;int failures=0;
     const auto check=[&](bool okay,int line){++checks;if(!okay){++failures;std::printf("FusionLimbEvent276Tests:%d failed\n",line);}};
 #define CHECK(x) check(bool(x),__LINE__)
-    CHECK(NET_PROTOCOL_VERSION==75&&BOARDEV_PRESENTATION_FWOOSH==27&&BOARDEV_FUSION_LIMB276==28&&BOARDEV_FUSION_CHARRED315==29);
+    CHECK(NET_PROTOCOL_VERSION==76&&BOARDEV_PRESENTATION_FWOOSH==27&&BOARDEV_FUSION_LIMB276==28&&BOARDEV_FUSION_CHARRED315==29);
     CHECK(NET_FUSION_LIMB276_WIRE_BYTES==26);
     constexpr std::array<uint8_t,26> golden={
         0x04,0x03,0x02,0x01,0x05,0x06,0x07,0x08,0x09,0x0a,0x03,0x00,0x01,0x04,
@@ -52,15 +52,15 @@ int RunFusionLimbEvent276Tests(int& checks)
     // have genuine arms+heads; the seven older Day plant/Doll variants only
     // have their admitted arms. Source Football9 falls first armor; Paper5
     // falls second armor and glasses. No carrier/resource ID substitutes.
-    // Bits are the specified wire part ordinals Arm0/Head1/First2/Second3/Glasses4.
+    // Bits are the specified wire part ordinals Arm0/Head1/First2/Second3/Glasses4/Flag5.
     struct CallbackOracle {uint16_t kind;uint8_t parts;};
     constexpr CallbackOracle callbacks[]={
         {3,0x03},{5,0x1b},{6,0x03},{7,0x03},{9,0x07},
         {21,0x01},{22,0x01},{23,0x01},{24,0x03},{30,0x07},{100,0x01},{101,0x01},{102,0x01},{103,0x01},{106,0x01},{107,0x01},{108,0x01},
-        {0,0},{1,0},{2,0},{4,0},{8,0},{10,0x03},{15,0},{25,0x01},{29,0x01},
+        {0,0x03},{1,0x23},{2,0x07},{4,0x07},{8,0},{10,0x03},{15,0},{25,0x01},{29,0x01},
         {37,0x02},{38,0x02},{39,0x02},{43,0x04},{212,0x04},{213,0x02},
         {104,0},{109,0},{111,0},{203,0},{65535,0}};
-    for(size_t i=0;i<std::size(callbacks);++i)for(uint8_t part=0;part<5;++part)
+    for(size_t i=0;i<std::size(callbacks);++i)for(uint8_t part=0;part<6;++part)
     {
         auto e=valid;e.mSourceKind=callbacks[i].kind;e.mPart=NetFusionZombiePart284(part);e.mRow=uint8_t(i%5);
         e.mEpoch+=uint32_t(i);e.mZombieId+=uint16_t(i);e.mZombieToken+=uint32_t(i);
@@ -86,7 +86,7 @@ int RunFusionLimbEvent276Tests(int& checks)
     }
     // Legacy Head3 byte1 is unchanged. New armor/glasses use that same single
     // byte position; the complete other24 bytes retain their established layout.
-    constexpr uint8_t newGoldenParts[][2]={{9,2},{5,3},{5,4},{10,0},{10,1},{24,0},{24,1},{30,2},{101,0},{102,0},{103,0}};
+    constexpr uint8_t newGoldenParts[][2]={{1,5},{0,1},{2,2},{4,2},{9,2},{5,3},{5,4},{10,0},{10,1},{24,0},{24,1},{30,2},{101,0},{102,0},{103,0}};
     for(const auto& oracle:newGoldenParts)
     {
         auto e=valid;e.mSourceKind=oracle[0];e.mPart=NetFusionZombiePart284(oracle[1]);
@@ -116,7 +116,7 @@ int RunFusionLimbEvent276Tests(int& checks)
     auto bad=valid;bad.mEpoch=0;invalid.push_back(bad);
     bad=valid;bad.mZombieId=0;invalid.push_back(bad);
     bad=valid;bad.mZombieToken=0;invalid.push_back(bad);
-    for(uint16_t kind:{uint16_t(0),uint16_t(1),uint16_t(2),uint16_t(4),uint16_t(8),uint16_t(15),uint16_t(104),uint16_t(65535)})
+    for(uint16_t kind:{uint16_t(8),uint16_t(15),uint16_t(104),uint16_t(65535)})
     {bad=valid;bad.mPart=NetFusionZombiePart284::Arm;bad.mSourceKind=kind;invalid.push_back(bad);}
     for(uint16_t kind:{uint16_t(21),uint16_t(22),uint16_t(23),uint16_t(100),uint16_t(106),uint16_t(107),uint16_t(108)})
     {bad=valid;bad.mSourceKind=kind;invalid.push_back(bad);}
