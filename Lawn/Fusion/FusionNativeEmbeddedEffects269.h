@@ -1,6 +1,9 @@
 #ifndef LAWN_FUSION_NATIVE_EMBEDDED_EFFECTS269_H
 #define LAWN_FUSION_NATIVE_EMBEDDED_EFFECTS269_H
 #include <cstdint>
+#include <span>
+#include "FusionSourceField41.h"
+#include "FusionSourceActorParticles41.h"
 #include <memory>
 #include <string>
 #include <vector>
@@ -15,6 +18,8 @@ const char* NativeSourceZombiePartNode313(uint16_t kind,uint8_t part);
 class NativeWorldParticle269Definition;
 // Root callbacks into the existing NativeSourceEffects269 resource cache.
 NativeWorldParticle269Definition* EnsureNativeEmbeddedParticle269Resource(Board*,uint16_t resourceKind,const std::string& effectJson,std::string& error);
+NativeWorldParticle269Definition* EnsureNativeActor41ParticleResource(Board*,uint16_t,const std::string&,std::string&);
+NativeWorldParticle269Definition* EnsureNativeField41ParticleResource(Board*,uint16_t,const std::string&,std::string&);
 TodParticleSystem* CreateNativeEmbeddedParticle269System(Board*,uint16_t resourceKind,NativeWorldParticle269Definition*,float x,float y,int order,bool emissionEnabled);
 // Same sampled hierarchy/options as the existing native plant Draw. This must
 // include parent activity, source curves and current runtime node overrides.
@@ -43,8 +48,10 @@ public:
     bool EnsureProjectile(Board*,uint16_t modelKey,const std::string& modelJson,const std::string& bindingManifest,std::string& error);
     bool EnsureZombie(Board*,uint16_t kind,const std::string& modelJson,const std::string& bindingManifest,std::string& error);
     bool EnsureField277(Board*,uint16_t scene,const std::string& model,const std::string& manifest,std::vector<int64_t>& proof,std::string& error);
+    bool ActorResourceAdmitted41(uint16_t resource) const;
     bool FieldResourceAdmitted277(uint16_t resource) const;
     void ReconcileField277(Board*,uint16_t scene,bool enabled,float x,float y,int order);
+    void ReconcileField41(Board*,uint16_t,std::span<const NativeField41ParticleAnchor>,int order);
     bool QueryField277(const Board*,uint16_t& resource,uint32_t& system,float& x,float& y) const;
     // Canonical host event, including before owner birth/after owner deletion.
     // Consume once per epoch/id/token/kind/part; no actor lookup or phase clock.

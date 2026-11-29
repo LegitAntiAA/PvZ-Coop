@@ -5,6 +5,12 @@
 #include "FusionNativeCold.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeButter.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeAction266.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionEquipmentRules.h"
+#include "../../Sexy.TodLib/TodCommon.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -45,10 +51,10 @@ bool Recover(Plant* plant, int amount)
 bool Biter(Zombie* zombie, Plant* victim)
 {
     const auto* profile=Profile(victim);
-    const bool sourceButter=profile&&profile->bite==FusionDefenderBite::Butter;
+    const bool sourceButter=profile&&(profile->bite==FusionDefenderBite::Butter||FusionUsesSource41Plant(profile->kind));
     return Host(victim) && zombie && zombie->mBoard == victim->mBoard && !zombie->mNetGhost &&
         !zombie->mDead && !zombie->IsDeadOrDying() && zombie->mBodyHealth > 0 &&
-        IsNativeFusionGroundZombie(zombie) &&
+        (sourceButter?GetNativeSourceZombieData(zombie)!=nullptr:IsNativeFusionGroundZombie(zombie)) &&
         (!GetNativeSourceZombieData(zombie) || sourceButter || (zombie->mZombiePhase == PHASE_ZOMBIE_NORMAL && !zombie->mInPool && !zombie->mOnHighGround)) &&
         !zombie->mMindControlled && !zombie->IsFlying() &&
         zombie->mRow == victim->mRow;
@@ -56,6 +62,65 @@ bool Biter(Zombie* zombie, Plant* victim)
 }
 
 bool IsNativeDefender(const Plant* plant) { return Profile(plant) != nullptr; }
+bool IsNativeSource41Defender(const Plant* plant)
+{const auto* d=GetNativePlantData(plant);return d&&FusionUsesSource41Plant(d->kind)&&Profile(plant);}
+namespace {
+bool EligibleSourcePotBody(const Plant* plant)
+{
+ if(!Current(plant))return false;const auto* d=GetNativePlantData(plant);if(!d||d->kind==12)return false;
+ if(FusionUsesSource41Plant(d->kind)){uint32_t flags=0;return TryGetNativeSourcePlantTags41(plant,flags)&&!(flags&((1u<<0)|(1u<<14)));}
+ // Existing231 neighbours retain their native layer semantics; never pretend
+ // a source fresh mask is their current mutable runtime tag state.
+ PlantsOnLawn nativeLayers{};plant->mBoard->GetPlantsOnLawn(plant->mPlantCol,plant->mRow,&nativeLayers);
+ return nativeLayers.mNormalPlant==plant||nativeLayers.mPumpkinPlant==plant;
+}
+bool SourcePotCarry(const Plant* pot)
+{
+ if(!Current(pot))return false;PlantsOnLawn cell{};auto* board=pot->mBoard;
+ board->GetPlantsOnLawn(pot->mPlantCol,pot->mRow,&cell);
+ for(const auto* p:{cell.mNormalPlant,cell.mPumpkinPlant,cell.mFlyingPlant})if(p!=pot&&EligibleSourcePotBody(p))return true;
+ if(pot->mPlantCol<=0)return false;board->GetPlantsOnLawn(pot->mPlantCol-1,pot->mRow,&cell);
+ for(const auto* p:{cell.mNormalPlant,cell.mPumpkinPlant,cell.mFlyingPlant})if(Current(p))
+ {const auto* d=GetNativePlantData(p);if(d&&FusionUsesSource41Plant(d->kind)){uint32_t flags=0;if(TryGetNativeSourcePlantTags41(p,flags)&&(flags&(1u<<9)))return true;}
+  else if(p->mSeedType==SEED_TALLNUT)return true;}
+ return false;
+}
+bool SourceNutBeingEaten(Plant* p)
+{
+ Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))
+ {if(z->mDead||z->mMindControlled||z->mRow!=p->mRow||!z->mIsEating||GetNativeFusionZombieStatus(z)==1)continue;
+  if(z->FindPlantTarget(ATTACKTYPE_CHEW)==p)return true;}
+ return false;
+}
+}
+bool CanApplyNativeSource41Defender(Board* board,uint16_t kind,std::string* error)
+{
+ if(!FusionUsesSource41Plant(kind)||!FindFusionDefenderProfile(kind))return true;
+ if(!NativeSourcePlantDamage41WorldSupported(board)){if(error)*error="source41 passive damage/world profile unavailable";return false;}
+ return true;
+}
+bool NativeSource41PotRaisesPlant(const Plant* p)
+{
+ if(!EligibleSourcePotBody(p))return false;PlantsOnLawn cell{};p->mBoard->GetPlantsOnLawn(p->mPlantCol,p->mRow,&cell);
+ const auto* data=GetNativePlantData(cell.mUnderPlant);const auto* profile=Profile(cell.mUnderPlant);
+ return data&&FusionUsesSource41Plant(data->kind)&&profile&&profile->family==FusionDefenderFamily::Pot;
+}
+bool NativeSource41PotBlocksCrush(const Plant* p)
+{const auto* profile=Profile(p);return IsNativeSource41Defender(p)&&profile&&profile->family==FusionDefenderFamily::Pot&&p->mStateCountdown>0;}
+void NativeSource41DefenderTryDisabled(Plant* p)
+{const auto* profile=Profile(p);if(Host(p)&&IsNativeSource41Defender(p)&&profile&&profile->family==FusionDefenderFamily::Pot)
+ {p->mStateCountdown=0;GetNativePlantData(p)->sourceAbilityCooldown41=0;}}
+bool UpdateNativeSource41Defender(Plant* p)
+{
+ if(!IsNativeSource41Defender(p))return false;
+ if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
+ NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ const bool held=profile->family==FusionDefenderFamily::Pot?SourcePotCarry(p):SourceNutBeingEaten(p);
+ if(!held)d->idleSeconds+=.01f;
+ if(profile->family==FusionDefenderFamily::Pot)d->sourceAbilityCooldown41=uint16_t((std::max)(0,(std::min)(50,p->mStateCountdown)));
+ return true;
+}
+
 void InitializeNativeDefender(Plant* plant)
 {
     const auto* profile = Profile(plant);
@@ -63,6 +128,15 @@ void InitializeNativeDefender(Plant* plant)
     plant->mPlantMaxHealth = plant->mPlantHealth = profile->maxHealth;
     auto* data = GetNativePlantData(plant);
     data->damageStage = 0;
+    if(FusionUsesSource41Plant(profile->kind))
+    {
+        // Equipment's existing initializer already sampled this same source
+        // Awake origin speed. Never sample twice for1027/1028/1029.
+        if(!FindFusionEquipmentProfile(profile->kind))data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        if(profile->family==FusionDefenderFamily::Pot)
+        {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
+    }
+
     LawnNet::NetTrace("Fusion native Defender init id=%u token=%u kind=%u hp=%d layer=%d pending=%u",
         plant->mNetId,data->instanceToken,data->kind,plant->mPlantHealth,static_cast<int>(profile->layer),profile->pendingDependencies);
 }
@@ -107,8 +181,24 @@ void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
     const auto* profile = Profile(victim);
     FusionDefenderBiteEffect effect;
     if (!profile || !Biter(biter,victim) || !TryGetFusionDefenderBiteEffect(profile->kind,biteDamage,effect)) return;
-    if (effect.shieldlessDamage) biter->TakeDamage(effect.shieldlessDamage,1U);
-    if (effect.warm) NativeWarmAfterDamage(biter);
+    const bool source41=FusionUsesSource41Plant(profile->kind);
+    if(source41&&effect.warm&&!CanApplyNativeSource41Jala(biter))return;
+    auto* app=biter->mApp;auto* board=biter->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
+    const auto uid=board->mZombies.DataArrayGetID(biter);const auto victimUid=board->mPlants.DataArrayGetID(victim);
+    const auto* victimData=GetNativePlantData(victim);const auto victimKind=victimData->kind;const auto victimToken=victimData->instanceToken;
+    const auto* sourceBiter=GetNativeSourceZombieData(biter);const int biterKind=sourceBiter?sourceBiter->kind:-1;
+    if (effect.shieldlessDamage)
+    {
+        if(source41)ApplyNativeSourceTypedDamage313(biter,4,effect.shieldlessDamage,false);
+        else biter->TakeDamage(effect.shieldlessDamage,1U);
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||
+           board->mZombies.DataArrayTryToGet(uid)!=biter||board->mPlants.DataArrayTryToGet(victimUid)!=victim)return;
+        const auto* currentVictim=GetNativePlantData(victim);const auto* currentBiter=GetNativeSourceZombieData(biter);
+        if(!currentVictim||currentVictim->kind!=victimKind||currentVictim->instanceToken!=victimToken||
+           (currentBiter?currentBiter->kind:-1)!=biterKind)return;
+    }
+
+    if (effect.warm){if(source41)ApplyNativeAction266Jalaed(biter,true);else NativeWarmAfterDamage(biter);}
     if(effect.butteredTicks)
     {
         int ticks=0;
@@ -140,6 +230,8 @@ bool NativeDefenderBlocksDamage(Plant* plant, int sourceDamageType)
 {
     const auto* profile = Profile(plant);
     if (!profile || !Host(plant) || profile->layer != FusionDefenderLayer::Under) return false;
+    if(FusionUsesSource41Plant(profile->kind))
+        return plant->mStateCountdown>0||FusionDefenderBlocksPotDamage(profile->kind,SourcePotCarry(plant),sourceDamageType);
     PlantsOnLawn layers{};
     plant->mBoard->GetPlantsOnLawn(plant->mPlantCol,plant->mRow,&layers);
     const bool carrying = (Current(layers.mNormalPlant) && SameCell(plant,layers.mNormalPlant)) ||
@@ -195,4 +287,15 @@ bool ApplyNativeDefenderBucket(Plant* plant, int bucket, Plant* replacement)
         plant->mNetId,old->kind,bucket,before,plant->mPlantHealth,plant->mBoard->mMainCounter);
     return true;
 }
+bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
+{
+ const auto* d=GetNativePlantData(p);
+ if(!Host(p)||!d||!FusionUsesSource41Plant(d->kind)||d->kind!=1334||incoming!=19||
+    !NativeSourcePlantDamage41WorldSupported(p->mBoard)||p->mBoard->mPaused)return false;
+ int recovered=0;
+ if(!TryGetFusionSource41DefenderFeed(d->kind,incoming,p->mPlantHealth,p->mPlantMaxHealth,recovered))return false;
+ if(recovered>p->mPlantHealth&&!Recover(p,recovered-p->mPlantHealth))return false;
+ p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);return true;
+}
+
 }

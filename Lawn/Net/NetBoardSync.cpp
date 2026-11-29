@@ -320,7 +320,9 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             }
             if (const auto* data = LawnFusion::GetNativeProjectileData(projectile))
             {
-                frame.projectiles.push_back({projectile->mNetId,*data});
+                LawnFusion::NativeProjectileData captured;
+                if(!LawnFusion::CaptureNativeProjectileSource41(projectile,captured))return false;
+                frame.projectiles.push_back({projectile->mNetId,captured});
                 if(const auto* star=LawnFusion::GetNativeStar269ProjectileState(projectile))frame.star269Projectiles.push_back({projectile->mNetId,*star});
             }
             if(const auto* companion=LawnFusion::GetNativeCompanion269State(projectile))
@@ -957,7 +959,11 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     for(const auto& record:frame.equipmentCoins)
     {auto* c=board->NetGetGhostCoin(record.id);context->equipmentCoins[board->mCoins.DataArrayGetID(c)]=record.data;}
 	LawnFusion::RefreshNativeDroppedCard269Cursors(board);
-	for (const auto& record : frame.projectiles) LawnFusion::AttachNativeProjectile(board, board->NetGetGhostProjectile(record.id), record.data);
+    for(const auto& record:frame.projectiles)
+    {
+        auto* p=board->NetGetGhostProjectile(record.id);
+        if(!LawnFusion::AttachNativeProjectile(board,p,record.data)||!LawnFusion::AdoptNativeProjectileSource41(p,record.data))return false;
+    }
 	for (const auto& record : frame.sourceZombies)
     {
         auto* zombie=board->NetGetGhostZombie(record.id);

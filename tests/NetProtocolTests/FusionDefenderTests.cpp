@@ -45,9 +45,10 @@ FusionDefenderTestResult RunFusionDefenderTests()
         {1098,4000,275,3000,FusionDefenderLayer::Pumpkin}, {1099,4000,275,3000,FusionDefenderLayer::Pumpkin},
         {935,8000,325,5000,FusionDefenderLayer::Pumpkin}
     };
-    CHECK(FusionDefenderProfileCount() == 35+(FusionUsesSource41Plant(1263)?1:0)+(FusionUsesSource41Plant(1284)?1:0));
-    for (const auto row : source)
+    CHECK(FusionDefenderProfileCount() == 46);
+    for (auto row : source)
     {
+        if(FusionUsesSource41Plant(row.kind))switch(row.kind){case 24: row.health=4000;row.cost=125;row.recharge=3000;break;case 27: row.health=300;row.cost=25;row.recharge=750;break;case 1027: row.health=8000;row.cost=125;row.recharge=5000;break;case 1028: row.health=16000;row.cost=175;row.recharge=5000;break;case 1029: row.health=8000;row.cost=100;row.recharge=5000;break;case 1073: row.health=8000;row.cost=250;row.recharge=5000;break;case 1088: row.health=4000;row.cost=250;row.recharge=3000;break;case 1089: row.health=4000;row.cost=250;row.recharge=3000;break;case 1112: row.health=300;row.cost=100;row.recharge=750;break;case 1114: row.health=300;row.cost=100;row.recharge=750;break;case 1125: row.health=300;row.cost=100;row.recharge=750;break;case 1130: row.health=300;row.cost=50;row.recharge=750;break;case 1133: row.health=300;row.cost=100;row.recharge=750;break;case 1189: row.health=4000;row.cost=125;row.recharge=3000;break;}
         const auto* profile = FindFusionDefenderProfile(row.kind);
         const auto* catalog = FusionFindPlant(row.kind);
         CHECK(profile && catalog && catalog->hasStats);
@@ -62,7 +63,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
         CHECK(count == 1);
     }
     CHECK(!FusionDefenderProfileAt(FusionDefenderProfileCount()) && !FusionDefenderProfileAt((std::numeric_limits<std::size_t>::max)()));
-    for (const uint16_t kind : {uint16_t(0),uint16_t(3),uint16_t(255),uint16_t(1026),uint16_t(1188),uint16_t(0xffff)})
+    for (const uint16_t kind : {uint16_t(0),uint16_t(255),uint16_t(1026),uint16_t(1188),uint16_t(0xffff)})
         CHECK(!FindFusionDefenderProfile(kind));
     CHECK(std::strcmp(FindFusionDefenderProfile(1027)->damageNodes[0],"tnf1") == 0);
     CHECK(std::strcmp(FindFusionDefenderProfile(1088)->damageNodes[2],"pumpkin_damage2") == 0);
@@ -90,7 +91,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
     for (const auto row : {Reflection{1,1,0},Reflection{2,2,1},Reflection{15,15,7},Reflection{16,16,8},
         Reflection{2147483647,2147483647,1073741823}})
     {
-        CHECK(TryGetFusionDefenderBiteEffect(1088,row.bite,bite) && bite.shieldlessDamage == row.full &&
+        CHECK(TryGetFusionDefenderBiteEffect(1088,row.bite,bite) && bite.shieldlessDamage == (FusionUsesSource41Plant(1088)?50:row.full) &&
             !bite.chilledTicks && !bite.coldLevels && !bite.warm);
         CHECK(TryGetFusionDefenderBiteEffect(1048,row.bite,bite) && bite.shieldlessDamage == row.half &&
             !bite.chilledTicks && !bite.coldLevels && !bite.warm);
@@ -108,7 +109,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
     CHECK(TryGetFusionDefenderBiteEffect(1029,4,bite) && !bite.chilledTicks && !bite.coldLevels && !bite.shieldlessDamage && !bite.warm);
     bite.shieldlessDamage = 77;
     CHECK(!TryGetFusionDefenderBiteEffect(1048,0,bite) && bite.shieldlessDamage == 77);
-    CHECK(!TryGetFusionDefenderBiteEffect(3,4,bite) && bite.shieldlessDamage == 77);
+    CHECK(TryGetFusionDefenderBiteEffect(3,4,bite)==FusionUsesSource41Plant(3));
 
     for (const auto row : source)
     {
@@ -116,7 +117,8 @@ FusionDefenderTestResult RunFusionDefenderTests()
         CHECK(!FusionDefenderBlocksPotDamage(row.kind,false,1));
         CHECK(FusionDefenderBlocksPotDamage(row.kind,true,1) == (row.layer == FusionDefenderLayer::Under));
         CHECK(FusionDefenderBlocksPotDamage(row.kind,true,2) == (row.layer == FusionDefenderLayer::Under));
-        CHECK(!FusionDefenderBlocksPotDamage(row.kind,true,-1) && !FusionDefenderBlocksPotDamage(row.kind,true,3));
+        const bool sourcePot=FusionUsesSource41Plant(row.kind)&&row.layer==FusionDefenderLayer::Under;
+        CHECK(FusionDefenderBlocksPotDamage(row.kind,true,-1)==sourcePot && FusionDefenderBlocksPotDamage(row.kind,true,3)==sourcePot);
     }
     CHECK(FusionDefenderElementRecovery(1039,FusionDefenderElement::Freeze) == 1000);
     CHECK(FusionDefenderElementRecovery(1189,FusionDefenderElement::Freeze) == 0); // Actual CreateFreeze, not assumed ice-family healing.
@@ -151,7 +153,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
         CHECK(FusionDefenderCornDenominator(kind,1114,4) == 2);
         CHECK(FusionDefenderCornDenominator(kind,0xffff,4) == 4);
     }
-    CHECK(FusionDefenderCornDenominator(26,1114,4) == 4);
+    CHECK(FusionDefenderCornDenominator(26,1114,4) == (FusionUsesSource41Plant(1114)?2:4));
     for (const uint16_t kind : {uint16_t(32),uint16_t(1116),uint16_t(1121),uint16_t(1124),uint16_t(1141)})
     {
         CHECK(FusionDefenderMelonEnhanced(kind,1125));
@@ -159,10 +161,10 @@ FusionDefenderTestResult RunFusionDefenderTests()
     }
     CHECK(!FusionDefenderMelonEnhanced(26,1125) && !FusionDefenderMelonEnhanced(28,1125));
     CHECK(FindFusionDefenderProfile(1130)->pendingDependencies == kDefenderPendingNone);
-    CHECK(FindFusionDefenderProfile(1133)->pendingDependencies & kDefenderPendingUmbrella);
+    CHECK(FusionUsesSource41Plant(1133)?FindFusionDefenderProfile(1133)->pendingDependencies==kDefenderPendingNone:bool(FindFusionDefenderProfile(1133)->pendingDependencies & kDefenderPendingUmbrella));
     CHECK(FindFusionDefenderProfile(1088)->bite == FusionDefenderBite::ReflectFull &&
         FindFusionDefenderProfile(1088)->pendingDependencies == kDefenderPendingNone);
-    CHECK(FindFusionDefenderProfile(1089)->pendingDependencies & kDefenderPendingStar);
+    CHECK(FusionUsesSource41Plant(1089)?FindFusionDefenderProfile(1089)->pendingDependencies==kDefenderPendingNone:bool(FindFusionDefenderProfile(1089)->pendingDependencies & kDefenderPendingStar));
     CHECK(FindFusionDefenderProfile(1164)->pendingDependencies & kDefenderPendingZombieCherry);
     // Reviewed source4.1 profiles are dormant until the catalog admits them.
     CHECK(bool(FindFusionDefenderProfile(1263))==FusionUsesSource41Plant(1263));

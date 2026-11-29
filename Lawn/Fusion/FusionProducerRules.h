@@ -23,6 +23,8 @@ constexpr uint8_t kFusionSunNutRewardMask = 3;
 const FusionProducerProfile* FindFusionProducerProfile(uint16_t kind);
 bool IsNativeProducerKind(uint16_t kind);
 bool FusionProducerProfileValid(const FusionProducerProfile& profile);
+// Only the exact SunFlower source base family; other producers keep their policy.
+bool FusionProducerUsesSource41Cycle(const FusionProducerProfile& profile);
 bool TryGetFusionProducerInitialTicks(float sourceSeconds, int& ticks);
 bool TryGetFusionProducerInitialTicks(const FusionProducerProfile& profile, float sourceSeconds, int& ticks);
 bool TryGetFusionProducerCycleTicks(const FusionProducerProfile& profile, int jitterSeconds, int& ticks);

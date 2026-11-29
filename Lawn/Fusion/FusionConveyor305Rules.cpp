@@ -24,8 +24,15 @@ bool StepFusionConveyor305(int sourceLevel, FusionConveyor305State& state,
     std::span<const FusionPlantId> queuedKinds, float deltaSeconds, bool paused,
     const FusionConveyor305RandomIndex& randomIndex, FusionConveyor305Step& output)
 {
-    const auto* profile = FindFusionConveyor305Profile(sourceLevel);
-    if (!profile || !std::isfinite(state.elapsedSeconds) || state.elapsedSeconds < 0.0f ||
+    const auto* profile=FindFusionConveyor305Profile(sourceLevel);
+    return profile&&StepFusionConveyor305(*profile,state,queuedKinds,deltaSeconds,paused,randomIndex,output);
+}
+bool StepFusionConveyor305(const FusionConveyor305Profile& selected,FusionConveyor305State& state,
+    std::span<const FusionPlantId> queuedKinds,float deltaSeconds,bool paused,
+    const FusionConveyor305RandomIndex& randomIndex,FusionConveyor305Step& output)
+{
+    const auto* profile=&selected;
+    if (profile->orderedPool.empty()||!std::isfinite(profile->intervalSeconds)||profile->intervalSeconds<=0|| !std::isfinite(state.elapsedSeconds) || state.elapsedSeconds < 0.0f ||
         !std::isfinite(deltaSeconds) || deltaSeconds < 0.0f || queuedKinds.size() > kFusionSourceConveyor305Capacity) return false;
     for (const auto kind : queuedKinds)
         if (std::find(profile->orderedPool.begin(), profile->orderedPool.end(), kind) == profile->orderedPool.end()) return false;

@@ -48,30 +48,59 @@ constexpr FusionDefenderProfile profiles[] = {
 // their existing table, public iteration indices and damage behavior.
 constexpr FusionDefenderProfile source41Profiles[] = {
     {1263,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::Butter,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
-    {1284,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,6000,75,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone}
+    {1284,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,6000,75,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {3,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,50,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {24,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {27,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,25,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1027,FusionDefenderFamily::TallNut,FusionDefenderLayer::Body,8000,125,5000,FusionDefenderBite::None,{"tnf1","tnf2","tnf3"},kDefenderPendingNone},
+    {1028,FusionDefenderFamily::TallNut,FusionDefenderLayer::Body,16000,175,5000,FusionDefenderBite::None,{"tnf1","tnf2","tnf3"},kDefenderPendingNone},
+    {1029,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,8000,100,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1073,FusionDefenderFamily::TallNut,FusionDefenderLayer::Body,8000,250,5000,FusionDefenderBite::Fire,{"tnf1","tnf2","tnf3"},kDefenderPendingNone},
+    {1088,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,250,3000,FusionDefenderBite::ReflectFull,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1089,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,250,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1112,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1114,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1125,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1130,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,50,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1133,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1189,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,125,3000,FusionDefenderBite::Cold,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1200,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,2000,150,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1235,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,175,3000,FusionDefenderBite::Fire,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1278,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,100,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1283,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,50,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1289,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1311,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1323,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1334,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1352,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,425,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1444,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1454,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
 };
 
 }
 const FusionDefenderProfile* FindFusionDefenderProfile(uint16_t kind)
 {
+    if(FusionUsesSource41Plant(kind))for(const auto& row:source41Profiles)if(row.kind==kind)return &row;
     for(const auto& row:profiles)if(row.kind==kind)return &row;
     if(const auto* extra=FindFusionExtras268DefenderProfile(kind))return extra;
-    if(FusionUsesSource41Plant(kind))for(const auto& row:source41Profiles)if(row.kind==kind)return &row;
     return nullptr;
 }
 const FusionDefenderProfile* FusionDefenderProfileAt(std::size_t index)
 {
     constexpr auto count=sizeof(profiles)/sizeof(profiles[0]);
-    if(index<count)return &profiles[index];
+    if(index<count)return FindFusionDefenderProfile(profiles[index].kind);
     if(index==count)return FindFusionExtras268DefenderProfile(1129);
     index-=count+1;
-    for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind)){if(!index)return &row;--index;}
+    for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind))
+    {bool existing=false;for(const auto& legacy:profiles)if(legacy.kind==row.kind)existing=true;
+     if(!existing){if(!index)return &row;--index;}}
     return nullptr;
 }
 std::size_t FusionDefenderProfileCount()
 {
     auto count=sizeof(profiles)/sizeof(profiles[0])+1;
-    for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind))++count;
+    for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind))
+    {bool existing=false;for(const auto& legacy:profiles)if(legacy.kind==row.kind)existing=true;if(!existing)++count;}
     return count;
 }
 bool FusionDefenderHasDamageStages(uint16_t kind)
@@ -92,7 +121,8 @@ bool TryGetFusionDefenderBiteEffect(uint16_t kind, int bite, FusionDefenderBiteE
     const auto* row = FindFusionDefenderProfile(kind);
     if (!row || bite <= 0) return false;
     FusionDefenderBiteEffect next;
-    if (row->bite == FusionDefenderBite::ReflectHalf) next.shieldlessDamage = bite/2;
+    if(FusionUsesSource41Plant(kind)&&kind==1088)next.shieldlessDamage=50;
+    else if (row->bite == FusionDefenderBite::ReflectHalf) next.shieldlessDamage = bite/2;
     else if (row->bite == FusionDefenderBite::ReflectFull) next.shieldlessDamage = bite;
     else if (row->bite == FusionDefenderBite::Cold) { next.chilledTicks = 1000; next.coldLevels = 10; }
     else if (row->bite == FusionDefenderBite::Fire) { next.shieldlessDamage = 20; next.warm = true; }
@@ -110,7 +140,8 @@ bool FusionDefenderBlocksPotDamage(uint16_t kind, bool carrying, int type)
 {
     const auto* row = FindFusionDefenderProfile(kind);
     // Only source-known mapped damage callers opt in; unknown native events do not.
-    return row && row->layer == FusionDefenderLayer::Under && carrying && type > 0 && type <= 2;
+    return row && row->layer == FusionDefenderLayer::Under && carrying &&
+        (FusionUsesSource41Plant(kind)?type!=0:type>0&&type<=2);
 }
 int FusionDefenderElementRecovery(uint16_t kind, FusionDefenderElement element)
 {
@@ -131,6 +162,17 @@ bool TryGetFusionDefenderBucketEffect(uint16_t kind, int bucket, FusionDefenderB
 float FusionDefenderLobberInterval(uint16_t kind, uint16_t pot, float original)
 {
     if (pot != 1112 || !std::isfinite(original) || original <= 0) return original;
+    if(FusionUsesSource41Plant(pot))
+    {
+        switch(kind){
+        case 26:case 952:case 1113:case 1118:case 1124:case 1134:case 1135:case 1281:case 1375:case 1378:case 1398:return 2.f;
+        case 914:case 934:case 955:case 1439:return 1.5f;
+        case 1111:case 1126:return 3.33f;
+        case 1399:return 10.f;
+        case 1491:return .67f;
+        default:return original; //1499 unsupported own source context; not admitted.
+        }
+    }
     switch (kind)
     {
     case 26: case 1113: case 1118: case 1124: case 1134: case 1135: return 2.0f;
@@ -142,6 +184,7 @@ float FusionDefenderLobberInterval(uint16_t kind, uint16_t pot, float original)
 int FusionDefenderCornDenominator(uint16_t kind, uint16_t pot, int original)
 {
     if (pot != 1114 || original <= 0) return original;
+    if(FusionUsesSource41Plant(pot))return 2; // Source UniqueEffect writes the shared kernel-ratio field for every occupant.
     switch (kind)
     {
     case 28: case 914: case 1113: case 1117: case 1121: case 1126: case 1138: case 1139: return 2;
@@ -158,4 +201,10 @@ bool FusionDefenderMelonEnhanced(uint16_t kind, uint16_t pot)
     default: return false;
     }
 }
+bool TryGetFusionSource41DefenderFeed(uint16_t kind,uint16_t incoming,int health,int maximum,int& recovered)
+{
+ if(kind!=1334||incoming!=19||!FusionUsesSource41Plant(kind)||health<=0||maximum<=0||health>maximum)return false;
+ recovered=int((std::min)(int64_t(maximum),int64_t(health)+maximum/3));return true;
+}
+
 }

@@ -11,6 +11,7 @@
 #include "FusionNativeVisual.h"
 #include "FusionNativeGlove.h"
 #include "FusionDefenderRules.h"
+#include "FusionNativeDefender.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeWater268.h"
 #include "FusionWater268Rules.h"
@@ -103,6 +104,7 @@ struct PlacementPlan
     uint16_t kind = kFusionNoPlant, firstParent = kFusionNoPlant;
     std::vector<Plant*> puffParents;
     FusionPuffSpread377Plan puffSpread;
+    bool sourceFeed41=false;
 };
 bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
 {
@@ -255,6 +257,11 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
     if(incomingLayer==PlacementLayer::Flying&&cell.mFlyingPlant&&cell.mFlyingPlant!=moving)return false;
     constexpr PlacementLayer layers[] = {PlacementLayer::Body,PlacementLayer::Under,PlacementLayer::Pumpkin,PlacementLayer::Flying};
     for (auto layer : layers) if (!CurrentLayerActor(board,LayerActor(cell,layer),layer)) return false;
+    if(!moving&&incoming==19&&cell.mPumpkinPlant)
+        if(const auto* recipient=GetNativePlantData(cell.mPumpkinPlant);
+           recipient&&recipient->kind==1334&&FusionUsesSource41Plant(recipient->kind))
+        {plan={cell.mPumpkinPlant,1334,1334};plan.sourceFeed41=true;return true;}
+
     if(cell.mNormalPlant&&(incoming==7||incoming==9))
         if(const auto* data=GetNativePlantData(cell.mNormalPlant);data&&data->kind==6)
         {
@@ -565,7 +572,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
         sourcePacket!=context->packets.end()&&sourcePacket->second.kind==incoming.kind&&
         CanUseNativeConveyorPacket308(board,incoming.packetId,requestingSlot);
     if (!MakePlacementPlan(board,column,row,incoming.kind,plan,movingSource,requestingSlot == -1||sourceCard||conveyorCard)) return nullptr;
-    if ((!movingSource || plan.parent) && board->mPlants.mSize >= board->mPlants.mMaxSize)
+    if (!plan.sourceFeed41 && (!movingSource || plan.parent) && board->mPlants.mSize >= board->mPlants.mMaxSize)
     {
         LawnNet::NetTrace("Fusion native placement rejected reason=capacity kind=%u column=%d row=%d slot=%d",
             incoming.kind, column, row, requestingSlot);
@@ -586,6 +593,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
+        if(plan.sourceFeed41)return ApplyNativeSource41DefenderFeed(parent,incoming.kind)?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
     }
@@ -754,7 +762,17 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
     context->seed = seed;
     context->level = level;
     context->adventure = board->mApp->mSourceAdventure;
+    if(context->adventure.enabled)
+    {
+        const FusionCampaign41Key key{0,context->adventure.run.level};
+        if(!FindFusionCampaign41(key))return false;
+        context->sourceCampaign41Key=key;context->sourceCampaign41Enabled=true;
+    }
     context->validation = !context->adventure.enabled&&board->mApp->IsFusionValidationFixture();
+    // These are the existing ordinary story / explicit validation entrypoints.
+    // A future nondefault source mode must bind its own profile before actor admission.
+    if(context->adventure.enabled||context->validation)
+        context->sourceDamageProfile41=LawnFusionGenerated41::SourceDamage41WorldProfile::OrdinaryAdventureDefault;
     const auto* sourceLevel=context->adventure.enabled?FindFusionSourceAdventure272(context->adventure.run.level):nullptr;
     if(context->adventure.enabled&&!sourceLevel)return false;
     const bool conveyor=GetNativeBankPolicy308(board)==FusionBankPolicy::SourceConveyor;

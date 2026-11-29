@@ -12,6 +12,9 @@
 #include "../Net/NetJackbox309Audio.h"
 #include "NativeSpecialZombie269.h"
 #include "FusionDefenderRules.h"
+#include "FusionPlantTags41.h"
+#include "FusionPlantDamage41Initial.h"
+#include "FusionSourceField41.h"
 #include "FusionBatchActionRules.h"
 #include "FusionMoneyRules.h"
 #include "FusionNativeProjectileMetadata.h"
@@ -39,11 +42,13 @@
 #include "../Zombie.h"
 #include "../Widget/GameButton.h"
 #include "../../LawnApp.h"
+#include <atomic>
 
 namespace LawnFusion
 {
 namespace
 {
+std::atomic<uint64_t> nativeContextLifetimeSequence41{1};
 template <typename T> uint32_t LiveId(DataArray<T>& array, const T* entity)
 {
     if (!array.mBlock || !entity) return 0;
@@ -57,12 +62,18 @@ template <typename T> uint32_t LiveId(DataArray<T>& array, const T* entity)
 }
 }
 
-NativeContext::NativeContext()
+NativeContext::NativeContext() : lifetimeSerial(nativeContextLifetimeSequence41.fetch_add(1,std::memory_order_relaxed))
 {
     for (auto& terrain : lastColumnTerrain) terrain = GRIDSQUARE_GRASS;
 }
 NativeContext::~NativeContext()
 {if(capturedPlants314)capturedPlants314->Clear();}
+
+uint64_t GetNativeContextLifetimeSerial41(const Board* board)
+{
+    const auto* context=GetNativeContext(board);
+    return context?context->lifetimeSerial:0;
+}
 
 NativeCapturedPlants314* GetNativeCapturedPlants314(Board* board)
 {
@@ -367,7 +378,7 @@ bool AttachNativePlant(Board* board, Plant* plant, const NativePlantData& data)
     auto* context = GetNativeContext(board);
     if (!context || !plant || plant->mBoard != board ||
         GetNativeSeedForPlant(data.kind) == SEED_NONE || !FusionNativeAnimationSpeedValid(data.kind, data.animationSpeed) ||
-        !NativePlantAbilityCooldown41Valid(data) ||
+        !NativePlantAbilityCooldown41Valid(data) || !NativePlantSourceTags41Valid(data) || !NativePlantSourceDamage41Valid(data) ||
         (data.kind == 1012 || FindFusionStrongChomperProfile(data.kind) || FusionDefenderHasDamageStages(data.kind) || data.kind == 29 ? data.damageStage > 2 : data.damageStage != 0)) return false;
     const uint32_t id = LiveId(board->mPlants, plant);
     if (!id) return false;
@@ -376,13 +387,108 @@ bool AttachNativePlant(Board* board, Plant* plant, const NativePlantData& data)
     {
         if (!attached.instanceToken) return false;
     }
-    else attached.instanceToken = id;
+    else
+    {
+        attached.instanceToken = id;
+        if(FusionUsesSource41Plant(attached.kind)&&!attached.sourceTagsReady41)
+        {
+            // This seam precedes PlantInitialize. It binds only a fresh native
+            // actor; a later attachment must not erase mutable source tags.
+            if(context->plants.contains(id)||!Source41Generated::TryGetPlantTags41(attached.kind,attached.sourceTags41))return false;
+            attached.sourceTagsReady41=true;
+        }
+        if(FusionUsesSource41Plant(attached.kind)&&!attached.sourceDamage41.ready&&!context->plants.contains(id))
+        {
+            const auto* initial=FindPlantDamage41Initial(attached.kind);
+            if(!initial)return false;
+            if(initial->baseGetDamage)
+            {
+                attached.sourceDamage41.ready=true;
+                attached.sourceDamage41.defence=initial->defence;
+                attached.sourceDamage41.shield=initial->shield;
+                attached.sourceDamage41.undead=initial->undead;
+            }
+        }
+    }
     context->plants[id] = attached;
     if (plant->mNetGhost || (plant->mApp && plant->mApp->NetIsClient()))
         RestoreNativeFireActionPresentation(plant);
     return true;
 }
 
+bool TryGetNativeSourcePlantTags41(const Plant* plant,uint32_t& out)
+{
+    if(!plant||!plant->mApp||plant->mApp->mBoard!=plant->mBoard||plant->mDead||!plant->mIsOnBoard)return false;
+    const auto* data=GetNativePlantData(plant);
+    if(!data||!data->sourceTagsReady41||!NativePlantSourceTags41Valid(*data))return false;
+    out=data->sourceTags41;return true;
+}
+bool QueryNativeSourceCampaignScene41(const Board* board,uint16_t& scene)
+{
+    if(!board||!board->mApp||board->mApp->mBoard!=board||!IsNativeFusionBoard(board))return false;
+    const auto* context=GetNativeContext(board);
+    if(!context||!context->lifetimeSerial||context->adventureTeardown||!context->sourceCampaign41Enabled)return false;
+    const auto* descriptor=FindFusionCampaign41(context->sourceCampaign41Key);
+    if(!descriptor)return false;
+    scene=descriptor->scene;return true;
+}
+bool SetNativeSourcePlantTags41(Plant* plant,uint32_t mask)
+{
+    if(mask&~0x7ffffu||!plant||!plant->mApp||plant->mApp->NetIsClient()||plant->mNetGhost||
+        plant->mApp->mBoard!=plant->mBoard||plant->mDead||!plant->mIsOnBoard)return false;
+    auto* data=GetNativePlantData(plant);
+    if(!data||!data->sourceTagsReady41||!NativePlantSourceTags41Valid(*data))return false;
+    data->sourceTags41=mask;return true;
+}
+bool RefreshNativeSourcePlantTags41(Plant* plant)
+{
+    uint32_t mask=0;
+    const auto* data=GetNativePlantData(plant);
+    if(!data||!TryGetNativeSourcePlantTags41(plant,mask)||!Source41Generated::ApplyPlantTags41(data->kind,mask))return false;
+    return SetNativeSourcePlantTags41(plant,mask);
+}
+
+bool PrepareNativeProjectileSource41(NativeProjectileData& data,int from,uint8_t way,int age,float seconds)
+{
+    if(age<0||!std::isfinite(seconds)||seconds<0)return false;
+    auto next=data;next.sourceRevision41=true;next.sourceFromType41=from;next.sourceMovingWay41=way;
+    next.sourceNativeAge41=next.sourceExistAnchorAge41=uint32_t(age);next.sourceExistBaseSeconds41=seconds;
+    if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
+}
+bool CaptureNativeProjectileSource41(const Projectile* p,NativeProjectileData& out)
+{
+    const auto* d=GetNativeProjectileData(p);if(!p||!d||!p->mBoard)return false;
+    const uint32_t uid=LiveId(p->mBoard->mProjectiles,p);
+    LawnFusionGenerated41::SourceProjectileCore41View next;
+    if(!LawnFusionGenerated41::TryCaptureSourceProjectileCore41(
+        {d->sourceRevision41,d->sourceFromType41,d->sourceMovingWay41,d->sourceNativeAge41,d->sourceExistAnchorAge41,d->sourceExistBaseSeconds41},d->kind,
+        uid,uid,p->mProjectileAge,[](int id){return id==-1||FusionFindPlant(id)!=nullptr;},
+        [](unsigned id){return FusionFindBullet(id)!=nullptr;},next))return false;
+    auto captured=*d;captured.sourceNativeAge41=next.nativeAge;out=captured;return true;
+}
+bool AdoptNativeProjectileSource41(Projectile* p,const NativeProjectileData& data)
+{
+    if(!p||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||
+       !(p->mNetGhost||p->mApp->NetIsClient())||!GetNativeProjectileData(p)||!NativeProjectileSource41FieldsValid(data))return false;
+    if(data.sourceRevision41)p->mProjectileAge=int(data.sourceNativeAge41);
+    return true;
+}
+bool SampleNativeProjectileSourceExist41(const Projectile* p,float& out)
+{
+    const auto* d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&
+        LawnFusionGenerated41::TrySampleSourceExist41(d->sourceMovingWay41,p->mProjectileAge,
+            {int(d->sourceExistAnchorAge41),d->sourceExistBaseSeconds41},out);
+}
+bool ChangeNativeProjectileSourceMovingWay41(Projectile* p,uint8_t way)
+{
+    auto* d=GetNativeProjectileData(p);if(!p||!d||!d->sourceRevision41||p->mDead||p->mNetGhost||
+       !p->mApp||p->mApp->NetIsClient()||p->mApp->mBoard!=p->mBoard)return false;
+    LawnFusionGenerated41::SourceExistAnchor41 anchor;
+    if(!LawnFusionGenerated41::TryRebaseSourceExist41(d->sourceMovingWay41,way,p->mProjectileAge,
+        {int(d->sourceExistAnchorAge41),d->sourceExistBaseSeconds41},anchor))return false;
+    d->sourceMovingWay41=way;d->sourceNativeAge41=d->sourceExistAnchorAge41=uint32_t(anchor.nativeAge);
+    d->sourceExistBaseSeconds41=anchor.seconds;return true;
+}
 bool AttachNativeProjectile(Board* board, Projectile* projectile, const NativeProjectileData& data)
 {
     auto* context = GetNativeContext(board);
@@ -395,6 +501,8 @@ bool AttachNativeProjectile(Board* board, Projectile* projectile, const NativePr
     const bool freshStar=!star&&!board->mApp->NetIsClient()&&!projectile->mNetGhost&&
         NativeStar269MetadataValid(data,projectile->mProjectileType,projectile->mMotionType);
     if(!NativeProjectileMetadataValid(data,projectile->mProjectileType,projectile->mMotionType,star)&&!freshStar)return false;
+    if(data.sourceRevision41&&!projectile->mNetGhost&&!board->mApp->NetIsClient()&&
+       (projectile->mProjectileAge<0||data.sourceNativeAge41!=uint32_t(projectile->mProjectileAge)))return false;
     context->projectiles[id] = data;
     if(FusionStar269ProjectileClass(data.kind)&&!board->mApp->NetIsClient()&&!projectile->mNetGhost)
         return NativeStar269ProjectileCreated(projectile);

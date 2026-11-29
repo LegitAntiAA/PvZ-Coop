@@ -54,9 +54,9 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
         CHECK(!TryGetFusionChomperTiming(speed, timing));
         CHECK(!FusionNativeAnimationSpeedValid(5, speed));
     }
-    for (uint16_t kind : {uint16_t(1), uint16_t(2), uint16_t(3), uint16_t(4)})
+    for (uint16_t kind : {uint16_t(1), uint16_t(2), uint16_t(4)})
         CHECK(FusionNativeAnimationSpeedValid(kind, 1) && !FusionNativeAnimationSpeedValid(kind, 1.01f));
-    for (uint16_t kind : {uint16_t(0), uint16_t(1000)})
+    for (uint16_t kind : {uint16_t(0), uint16_t(3), uint16_t(1000)})
         CHECK(FusionNativeAnimationSpeedValid(kind, 1) && FusionNativeAnimationSpeedValid(kind, 1.01f));
     CHECK(!FusionBaseCanAcquire(6, 0, true, false, false, 0));
     CHECK(FusionBaseCanAcquire(6, 0, true, false, false, .001));

@@ -60,5 +60,8 @@ bool TryGetFusionDefenderBucketEffect(uint16_t kind, int sourceBucketType, Fusio
 float FusionDefenderLobberInterval(uint16_t bodyKind, uint16_t potKind, float original);
 int FusionDefenderCornDenominator(uint16_t bodyKind, uint16_t potKind, int original);
 bool FusionDefenderMelonEnhanced(uint16_t bodyKind, uint16_t potKind);
+// Actual Mouse.TryEatSeashroom health operation; recipient identity is retained.
+bool TryGetFusionSource41DefenderFeed(uint16_t kind,uint16_t incoming,int health,int maximum,int& recovered);
+
 }
 #endif

@@ -17,7 +17,8 @@ void NativeAction266PlantRemoving(Plant* plant,int sourceReason);
 void NativeAction266ChomperSwallowStarted(Plant* plant);
 bool NativeAction266GloomAcquire(Plant* plant,Zombie* zombie);
 void ApplyNativeAction266GloomAttack(Plant* plant);
-void ApplyNativeAction266Jalaed(Zombie* zombie);
+bool CanApplyNativeSource41Jala(const Zombie*);
+void ApplyNativeAction266Jalaed(Zombie* zombie,bool source41=false);
 // Existing native Squish invokes source Crashed; rocks survive this transition.
 bool HandleNativeAction266Crush(Plant* plant);
 }

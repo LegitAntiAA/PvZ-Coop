@@ -62,8 +62,13 @@ FusionProducerTestResult RunFusionProducerTests()
         for (int jitter:{-2,0,2})
         {
             int ticks=77;
-            CHECK(TryGetFusionProducerCycleTicks(*profile,jitter,ticks) && ticks==(sample.interval+jitter)*100+1);
+            if(FusionProducerUsesSource41Cycle(*profile))CHECK(!TryGetFusionProducerCycleTicks(*profile,jitter,ticks)&&ticks==77);
+            else CHECK(TryGetFusionProducerCycleTicks(*profile,jitter,ticks) && ticks==(sample.interval+jitter)*100+1);
         }
+        if(FusionProducerUsesSource41Cycle(*profile))
+        {int ticks=77;CHECK(TryGetFusionProducerCycleTicks(*profile,1.0f,ticks)&&ticks==sample.interval*100+1);
+         CHECK(!TryGetFusionProducerCycleTicks(*profile,std::nextafter(.95f,0.f),ticks));
+         CHECK(!TryGetFusionProducerCycleTicks(*profile,std::nextafter(1.05f,2.f),ticks));}
         int unchanged=77;
         CHECK(!TryGetFusionProducerCycleTicks(*profile,-3,unchanged) && unchanged==77);
         CHECK(!TryGetFusionProducerCycleTicks(*profile,3,unchanged) && unchanged==77);

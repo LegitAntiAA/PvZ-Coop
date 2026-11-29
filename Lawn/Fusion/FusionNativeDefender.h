@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_DEFENDER_H
 
 #include "FusionDefenderRules.h"
+#include <string>
 class Board;
 class Plant;
 class Zombie;
@@ -9,6 +10,18 @@ class Zombie;
 namespace LawnFusion
 {
 bool IsNativeDefender(const Plant* plant);
+// Exact source base family: metadata extends the existing real native actor.
+bool IsNativeSource41Defender(const Plant*);
+bool CanApplyNativeSource41Defender(Board*,uint16_t,std::string* error=nullptr);
+bool UpdateNativeSource41Defender(Plant*);
+bool NativeSource41PotBlocksCrush(const Plant*);
+void NativeSource41DefenderTryDisabled(Plant*);
+// Root shared projection applies this source .1Y lift after undoing the
+// stock flowerpot artwork padding; node/box/draw queries use the same basis.
+bool NativeSource41PotRaisesPlant(const Plant*);
+// Source Mouse.TryEatSeashroom, real paid packet operation, no new actor.
+bool ApplyNativeSource41DefenderFeed(Plant*,uint16_t incoming);
+
 void InitializeNativeDefender(Plant* plant);
 void NativeDefenderHealthChanged(Plant* plant);
 // Read the actual native under-slot. No cached support actor/bonus or second clock.

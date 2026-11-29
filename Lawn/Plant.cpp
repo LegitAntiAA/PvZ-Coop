@@ -1,6 +1,7 @@
 
 #include "Coin.h"
 #include "Plant.h"
+#include "Fusion/FusionNativeDefender.h"
 #include <algorithm>
 #include "Fusion/FusionNativeBossRoom366.h"
 #include "Board.h"
@@ -2973,6 +2974,7 @@ void Plant::RemoveEffects()
 //0x462B80
 void Plant::Squish()
 {
+    if(LawnFusion::NativeSource41PotBlocksCrush(this))return;
     if(LawnFusion::NativeRollingActor269SuppressSourceDie(this))return;
     if (LawnFusion::NativeStar269Invulnerable(this)) return;
     if(LawnFusion::GetNativePlantData(this)){LawnFusion::ApplyNativeSourcePlantCrashed366(this);return;}

@@ -10,6 +10,7 @@
 #include "FusionNativeGarlic.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeProducer.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionFireActionBatchRules.h"
 #include "../Board.h"
 #include "../Plant.h"
@@ -211,8 +212,12 @@ bool NativeAction266GloomAcquire(Plant* p,Zombie* z)
     float x=0,y=0;if(!p->GetShadowCenter(x,y))return false;const auto r=z->GetZombieRect();
     return FusionAction266GloomTouches(GetNativePlantData(p)->kind,z->mRow-p->mRow,x,y,r.mX,r.mY,r.mWidth,r.mHeight);
 }
-void ApplyNativeAction266Jalaed(Zombie* z)
+bool CanApplyNativeSource41Jala(const Zombie* z)
+{bool allowed=false;const auto* d=GetNativeSourceZombieData(z);return d&&NativeSourcePlantDamage41WorldSupported(z->mBoard)&&TryGetFusionSource41JalaPolicy(d->kind,allowed);}
+void ApplyNativeAction266Jalaed(Zombie* z,bool source41)
 {
+    if(source41){bool allowed=false;const auto* d=GetNativeSourceZombieData(z);if(!CanApplyNativeSource41Jala(z)||!d||!TryGetFusionSource41JalaPolicy(d->kind,allowed)||!allowed)return;}
+
     if(!z||z->mDead||z->mNetGhost||!z->mApp||z->mApp->NetIsClient())return;
     NativeWarmAfterDamage(z);
     auto* d=GetOrCreateNativeZombieActionData(z);if(d)d->jalaedOnDeath=true;

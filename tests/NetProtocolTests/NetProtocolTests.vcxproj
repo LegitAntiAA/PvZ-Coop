@@ -52,6 +52,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="MiasmaPoison41Tests.cpp" />
+    <ClCompile Include="FusionPlantDamage41Tests.cpp" />
+    <ClCompile Include="GeneratedKernel41Tests.cpp" />
+    <ClCompile Include="NativeSource34Tests.cpp" />
     <ClCompile Include="Poison41Input97Tests.cpp" />
     <ClCompile Include="NativeShared33Tests.cpp" />
     <ClCompile Include="NativeShared33ArmorTests.cpp" />
@@ -224,6 +227,9 @@
     <ClCompile Include="..\..\Lawn\Update\UpdateService.cpp" />
     <ClCompile Include="FusionCampaign272Tests.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureScheduler273.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionCampaign41Registry.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionCampaign41Adapter.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionCampaign41WavePlanner.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureProgress273.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionAdventureSession273.cpp" />
     <ClCompile Include="FusionAdventureScheduler273Tests.cpp" />

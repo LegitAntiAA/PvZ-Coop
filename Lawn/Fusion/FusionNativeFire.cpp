@@ -75,7 +75,11 @@ bool SourceFirePeas41(Plant* torch, Projectile* original, const NativeProjectile
     const FusionTorchConversion& plan)
 {
     auto* board=torch->mBoard;
-    NativeProjectileData data=incoming;
+    // Legacy DTOs did not retain the source way/report/clock. Never infer
+    // those facts from an ambiguous native phase while upgrading a payload.
+    if(!incoming.sourceRevision41)return false;
+    NativeProjectileData data;
+    if(!CaptureNativeProjectileSource41(original,data))return false;
     const int64_t actual=int64_t(incoming.damage)*plan.sourceDamageMultiplier+plan.sourceDamageAddition;
     if (actual<=0 || actual>(std::numeric_limits<int>::max)()) return false;
     data.kind=plan.kind; data.damage=int(actual); data.sunOnHit=plan.sunOnHit; data.fireState=plan.fireState;

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 18,
+      "sourceFieldScene": 18,
+      "ownerDomain": "nativeBoardField41",
+      "cacheResourceKind": 7500,
+      "sourcePrefab": "Resources/background/prefab/Snow.prefab",
+      "sourcePrefabSha256": "f71648bcfc73ea98fbe22679601b3df756bd75b996affca603deaf937a141e34",
+      "sourceComponentIds": [
+        198291844617409189
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    },
+    {
+      "sourceKind": 18,
+      "sourceFieldScene": 18,
+      "ownerDomain": "nativeBoardField41",
+      "cacheResourceKind": 7501,
+      "sourcePrefab": "Resources/background/prefab/Snow.prefab",
+      "sourcePrefabSha256": "f71648bcfc73ea98fbe22679601b3df756bd75b996affca603deaf937a141e34",
+      "sourceComponentIds": [
+        198833703512093738
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    },
+    {
+      "sourceKind": 20,
+      "sourceFieldScene": 20,
+      "ownerDomain": "nativeBoardField41",
+      "cacheResourceKind": 7502,
+      "sourcePrefab": "Resources/background/prefab/Snow_6.prefab",
+      "sourcePrefabSha256": "53d6027e152330cb2a5ea89e3cfe24827bf0f0e2984c9c79ffcd4729e288ac34",
+      "sourceComponentIds": [
+        198107629493147155
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    },
+    {
+      "sourceKind": 20,
+      "sourceFieldScene": 20,
+      "ownerDomain": "nativeBoardField41",
+      "cacheResourceKind": 7503,
+      "sourcePrefab": "Resources/background/prefab/Snow_6.prefab",
+      "sourcePrefabSha256": "53d6027e152330cb2a5ea89e3cfe24827bf0f0e2984c9c79ffcd4729e288ac34",
+      "sourceComponentIds": [
+        198726790013014859
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    },
+    {
+      "sourceKind": 40,
+      "sourceFieldScene": 40,
+      "ownerDomain": "nativeBoardField41",
+      "cacheResourceKind": 7504,
+      "sourcePrefab": "Resources/background/prefab/NightSnow.prefab",
+      "sourcePrefabSha256": "978960c8b3bf044eaf051a30f185ddfff29193efe94d4f5cade28aea819af9d6",
+      "sourceComponentIds": [
+        198217368724061974
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    },
+    {
+      "sourceKind": 40,
+      "sourceFieldScene": 40,
+      "ownerDomain": "nativeBoardField41",
+      "cacheResourceKind": 7505,
+      "sourcePrefab": "Resources/background/prefab/NightSnow.prefab",
+      "sourcePrefabSha256": "978960c8b3bf044eaf051a30f185ddfff29193efe94d4f5cade28aea819af9d6",
+      "sourceComponentIds": [
+        198060945828524476
+      ],
+      "shaderGuid": "b4ffd20ff7792f447b3ba009dcb9a101",
+      "shaderSha256": "39eb05c5d704c20d9fe845ed01d0206f0468477feaec635a06d3b705518a51cc",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "materialSource": "Material/Sprite-Lit-Default.mat",
+      "materialSha256": "47f0f184282f856a82b04a59bec69d0b3627ca752cf6d64fb5371478a93db7db",
+      "normalizedMaterialSha256": "15480e3bcd837b8129c6fa847fd8a3e1f93172dac09c3d39d5939476221a1236"
+    }
+  ]
+}

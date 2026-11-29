@@ -2,6 +2,9 @@
 #define LAWN_FUSION_NATIVE_EFFECTS269_H
 #include "../../ConstEnums.h"
 #include "FusionNativeDoom269.h"
+#include "FusionSourceField41.h"
+#include "FusionSourceActorParticles41.h"
+#include <span>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -47,6 +50,9 @@ public:
     TodParticleSystem* Create(Board*,uint16_t sourceKind,float x,float y,int order,bool emission=true);
     NativeWorldParticle269Definition* WorldDefinition(Board*,uint16_t,const std::string& path,std::string& error);
     bool EnsureOrdinary7Effect41(Board*,uint16_t sourceKind,std::string& error);
+    NativeWorldParticle269Definition* WorldActorDefinition41(Board*,uint16_t,const std::string&,std::string&);
+    NativeWorldParticle269Definition* WorldFieldDefinition41(Board*,uint16_t,const std::string&,std::string&);
+    void ReconcileField41(Board*,uint16_t,std::span<const NativeField41ParticleAnchor>,int order);
     bool EnsureMiasma41(Board*,std::string& error);
     void ReconcileMiasma41(Board*);
     void RetireMiasma41(Projectile*);
@@ -83,6 +89,9 @@ bool PlayNativeSourceZombieArmor284(Zombie*,bool firstArmor);
 // Full canonical seen-set survives owner deletion and resets with Board/epoch.
 bool PlayNativeSourceZombieLimbEvent276(Board*,const LawnNet::NetFusionLimbEvent276&);
 bool EnsureNativeField277Resources(Board*,uint16_t scene,const std::string& model,std::vector<int64_t>& proof,std::string& error);
+void ReconcileNativeField41Particles(Board*,uint16_t,std::span<const NativeField41ParticleAnchor>,int order);
+NativeWorldParticle269Definition* EnsureNativeActor41ParticleResource(Board*,uint16_t,const std::string&,std::string&);
+NativeWorldParticle269Definition* EnsureNativeField41ParticleResource(Board*,uint16_t,const std::string&,std::string&);
 void ReconcileNativeField277Particle(Board*,uint16_t scene,bool enabled,float x,float y,int order);
 bool QueryNativeField277Particle(const Board*,uint16_t& resource,uint32_t& system,float& x,float& y);
 // Explicit reliable-event mapping; dynamic cache resource IDs never enter the

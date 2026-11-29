@@ -1,5 +1,8 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeLobber.h"
+#include "FusionNativeGeneratedKernel41.h"
+#include "FusionGeneratedKernel41Rules.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNative.h"
 #include "../Net/NetFusionOrdinary7Smoke.h"
 #include "FusionNativeMorePlants269Backend.h"
@@ -143,14 +146,20 @@ void EmitFiveSun(Projectile* projectile, bool ground)
 namespace
 {
 Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
-    uint16_t kind,int damage,bool enhanced,uint8_t variant=0)
+    uint16_t kind,int damage,bool enhanced,uint8_t variant=0,bool source41=false,int fromType=-1)
 {
+    const bool kernel41=source41&&FindGeneratedKernel41(kind);
+    if(source41&&(!kernel41||enhanced||variant||damage<0||!NativeSourceDamage41WorldSupported(board)||
+        row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
+        !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||launch.accelerationY<=0||
+        (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
     const auto* profile=FindFusionLobberProjectileProfile(kind);
-    if(!profile || board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,kind))return nullptr;
-    auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,profile->nativeType);
+    if((!profile&&!kernel41) || board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,kind))return nullptr;
+    auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?PROJECTILE_KERNEL:profile->nativeType);
     if(!p)return nullptr;
     NativeProjectileData d;d.kind=kind;d.damage=damage;d.melonEnhanced=enhanced;d.effectVariant=variant;
     p->mMotionType=MOTION_LOBBED;
+    if(kernel41&&!PrepareNativeProjectileSource41(d,fromType,8)){p->Die();return nullptr;}
     if(!AttachNativeProjectile(board,p,d)){p->Die();return nullptr;}
     p->mPosX=float(launch.spawn.x-20);p->mPosY=baseline-20;p->mPosZ=float(launch.spawn.y-baseline);
     p->mVelX=float(launch.velocityX);p->mVelY=0;p->mVelZ=float(launch.velocityY);p->mAccZ=float(launch.accelerationY);
@@ -177,6 +186,11 @@ Projectile* EmitNativeLobberChild(Board* board,int row,float baseline,const Fusi
     uint16_t kind,int damage,bool enhanced,uint8_t variant)
 {
     return EmitLobberChild(board,row,baseline,launch,kind,damage,enhanced,variant);
+}
+Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
+    uint16_t kind,int damage,int fromType)
+{
+    return EmitLobberChild(board,row,baseline,launch,kind,damage,false,0,true,fromType);
 }
 bool TryActivateNativeGoldCabbage(Plant* plant)
 {
@@ -400,6 +414,7 @@ bool FireNativeLobberProjectile(Plant* plant)
         static_cast<int>(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,plant->mRow,0),plant->mRow,profile->nativeType);
     if (!projectile) return true;
     NativeProjectileData bullet; bullet.kind = payload; bullet.damage = profile->damage; bullet.sunOnHit = traits->sunReward ? 5 : 0;
+    if(source41&&!PrepareNativeProjectileSource41(bullet,data->kind,8)){projectile->Die();return true;}
     if(solar)bullet.specialType=13;
     if(data->kind==1126)
     {
@@ -433,6 +448,7 @@ bool FireNativeLobberProjectile(Plant* plant)
 bool IsNativeLobberProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&data->sourceRevision41&&FindGeneratedKernel41(data->kind))return IsNativeGeneratedKernel41(projectile);
     if(!data||data->isZombieBullet||data->hitLatched||!FindFusionLobberProjectileTraits(data->kind))return false;
     if(FusionMore269PlanarLobber(data->kind)&&IsNativeMore269Projectile(projectile))return true;
     if((data->kind==59&&data->specialType==13)||data->umbrellaed)
@@ -469,6 +485,7 @@ bool GetNativeLobberProjectileCenter(const Projectile* projectile, float& x, flo
 bool GetNativeLobberProjectileRect(const Projectile* projectile, Sexy::Rect& rect)
 {
     if (!IsNativeLobberProjectile(projectile)) return false;
+    if(IsNativeGeneratedKernel41(projectile))return GetNativeSource41ProjectileRect(projectile,rect);
     float x = 0, y = 0; FusionLobberRect r;
     if (!GetNativeLobberProjectileCenter(projectile,x,y) || !TryMakeFusionLobberRect(GetNativeProjectileData(projectile)->kind,x,y,r,GetNativeFusionPixelsY(projectile->mBoard)))
     { rect = Sexy::Rect(0,0,0,0); return true; }
@@ -482,16 +499,22 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
     if(MoveNativeMore269PlanarLobber(projectile))return true;
     if(IsNativeSourcePlanarProjectile(projectile))return false; // Actual source-planar58/59 owns its movement step.
     if (!Host(projectile) || projectile->mDead) return true;
+    if(IsNativeGeneratedKernel41(projectile)&&!NativeSourceDamage41WorldSupported(projectile->mBoard))return true;
     float x = 0, y = 0;
     if (!AdvanceFusionLobberMotion(projectile->mVelX,projectile->mAccZ,projectile->mPosX,projectile->mPosZ,projectile->mVelZ) ||
         !GetNativeLobberProjectileCenter(projectile,x,y)) { Retire(projectile); return true; }
+    const bool kernel41=IsNativeGeneratedKernel41(projectile);
     const auto* traits = FindFusionLobberProjectileTraits(GetNativeProjectileData(projectile)->kind);
     UpdateNativeCannon268LittleGoldRotation(projectile);
-    if (GetNativeProjectileData(projectile)->kind!=80&&traits->sourceRotation) projectile->mRotation -= static_cast<float>(3.14159265358979323846/36.0); //−500°/s, once per native tick.
+    if(kernel41)projectile->mRotation+=GeneratedKernel41RotationStep(projectile->mBoard->mMainCounter,projectile->mVelX,GetNativeProjectileData(projectile)->sourceMovingWay41);
+    if (!kernel41&&GetNativeProjectileData(projectile)->kind!=80&&traits->sourceRotation) projectile->mRotation -= static_cast<float>(3.14159265358979323846/36.0); //−500°/s, once per native tick.
     const auto* board = projectile->mBoard;
     const double sourceX = (x-projectile->mBoard->GetCellCenterX(0,0))/kFusionLobberPixelsX-4.8;
     const double maximum = 1.35*(board->GetColumnCount()-1)-4.8+1.85+1;
-    if (FusionLobberExpired(sourceX,projectile->mProjectileAge,-10,maximum)) { Retire(projectile); return true; }
+    float sourceSeconds=0;
+    if ((kernel41&&(!SampleNativeProjectileSourceExist41(projectile,sourceSeconds)||sourceSeconds>20.f||
+        FusionLobberExpired(sourceX,0,-10,maximum)))||(!kernel41&&FusionLobberExpired(sourceX,projectile->mProjectileAge,-10,maximum))) { Retire(projectile); return true; }
+    if(kernel41)return NativeGeneratedKernel41Contact(projectile);
     Sexy::Rect rect; GetNativeLobberProjectileRect(projectile,rect);
     auto* context=GetNativeContext(projectile->mBoard);
     const auto generation=projectile->mBoard->mProjectiles.DataArrayGetID(projectile);
@@ -629,6 +652,7 @@ bool Source41LobberImpact(Projectile* p,Zombie* primary)
 }
 bool ApplyNativeLobberImpact(Projectile* projectile, Zombie* primary)
 {
+    if(ApplyNativeGeneratedKernel41Impact(projectile,primary))return true;
     if (!IsNativeLobberProjectile(projectile)) return false;
     if (!Host(projectile) || projectile->mDead) return true;
     if (primary && (!Normal(primary) || primary->mBoard != projectile->mBoard || primary->mRow != projectile->mRow)) return true;

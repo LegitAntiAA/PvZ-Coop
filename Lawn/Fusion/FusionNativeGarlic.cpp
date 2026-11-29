@@ -5,6 +5,8 @@
 #include "FusionNativeDefender.h"
 #include "FusionDefenderRules.h"
 #include "FusionRecipe.h"
+#include "FusionNativePoison.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionNativePlacement.h"
 #include "../Board.h"
 #include "../Plant.h"
@@ -195,6 +197,20 @@ NativeGarlicBiteResult BeginNativeSource41GarlicBite(Zombie* zombie,Plant* victi
 {
     if(!IsNativeSource41GarlicPlant(victim))return NativeGarlicBiteResult::NotGarlic;
     const auto* plantData=GetNativePlantData(victim);
+    // EatEffect708350: Poison10 precedes virtual66, even when that virtual
+    // is a source empty override. Never substitute AddPoisonLevel.
+    if(plantData->kind==1278||plantData->kind==1323)
+    {
+        if(!zombie||!zombie->mApp||zombie->mApp->mBoard!=victim->mBoard||zombie->mBoard!=victim->mBoard||
+           zombie->mNetGhost||zombie->mApp->NetIsClient()||zombie->mDead||victim->mDead||victim->mNetGhost||
+           !victim->mIsOnBoard||zombie->mBoard->mPaused||!NativeSourcePlantDamage41WorldSupported(zombie->mBoard))return NativeGarlicBiteResult::HandledBlocked;
+        auto* app=zombie->mApp;auto* board=zombie->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
+        const auto zuid=board->mZombies.DataArrayGetID(zombie),puid=board->mPlants.DataArrayGetID(victim);
+        if(!SetNativePoison41(zombie,10.f))return NativeGarlicBiteResult::HandledBlocked;
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||
+           board->mZombies.DataArrayTryToGet(zuid)!=zombie||board->mPlants.DataArrayTryToGet(puid)!=victim)return NativeGarlicBiteResult::HandledBlocked;
+        plantData=GetNativePlantData(victim);if(!plantData)return NativeGarlicBiteResult::HandledBlocked;
+    }
     if(!Source41HostZombie(zombie)||zombie->mBoard!=victim->mBoard||zombie->mBoard->mPaused||
         victim->mDead||victim->mNetGhost||!victim->mIsOnBoard||victim->mPlantHealth<=0||victim->mRow!=zombie->mRow||
         victim->mPlantCol<0||victim->mPlantCol>=victim->mBoard->GetColumnCount())return NativeGarlicBiteResult::HandledBlocked;

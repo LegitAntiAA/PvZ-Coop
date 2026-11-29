@@ -2,6 +2,7 @@
 #ifndef LAWN_FUSION_NATIVE_PROJECTILE_METADATA_H
 #define LAWN_FUSION_NATIVE_PROJECTILE_METADATA_H
 #include "FusionNative.h"
+#include "FusionGeneratedKernel41Rules.h"
 #include "FusionBatchActionRules.h"
 #include "FusionFireRules.h"
 #include "FusionLobberRules.h"
@@ -37,6 +38,7 @@ inline bool NativeNew268ProjectileExtrasClear(const NativeProjectileData& d)
 {return !d.sunOnHit&&!d.fireState&&!d.lastTorchId&&!d.lastTorchToken&&!d.melonEnhanced&&!d.effectVariant;}
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))return PROJECTILE_KERNEL;
     if(const auto* p=FindFusionSource41LobberProjectileProfile(data.kind))return p->nativeType;
     if(data.kind==91)return PROJECTILE_SPIKE;
     if(data.kind==30)return PROJECTILE_PEA;
@@ -59,6 +61,7 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& d
 
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))return MOTION_LOBBED;
     if(FusionSource41LobberProjectile(data.kind))return MOTION_LOBBED;
     if(data.sourceUnmodifiedDamage369){NativeProjectileData raw;if(!NormalizeNativeTravelProjectile369(data,raw))return MOTION_STRAIGHT;return NativeProjectileMetadataMotion(raw);}
     if((data.kind==0||data.kind==1||data.kind==11)&&data.specialType==9)return MOTION_BACKWARDS;
@@ -107,6 +110,10 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))
+        return data.sourceMovingWay41==8&&data.damage>=0&&type==PROJECTILE_KERNEL&&motion==MOTION_LOBBED&&
+            !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&
+            !data.effectVariant&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(const auto* source=FindFusionSource41LobberProjectileProfile(data.kind))
         return FusionUsesSource41Plant(source->kind)&&FusionFindBullet(data.kind)&&
             FusionSource41LobberMetadataValid(data.kind,data.damage,data.sunOnHit,type)&&motion==MOTION_LOBBED&&
@@ -226,6 +233,7 @@ inline bool NativeDay273ProjectileMetadataValid(const NativeProjectileData& data
 inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
     ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState* star=nullptr)
 {
+    if(!NativeProjectileSource41FieldsValid(data))return false;
     if(data.sourceUnmodifiedDamage369){NativeProjectileData raw;return NormalizeNativeTravelProjectile369(data,raw)&&NativeProjectileMetadataValid(raw,type,motion,star);}
     if(!star&&NativeDay273ProjectileMetadataValid(data,type,motion))return true;
     if(data.kind==101)return !star&&NativeNew268ProjectileExtrasClear(data)&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&FusionSnowBall363Metadata(data.kind,data.damage,data.specialType,type,motion);

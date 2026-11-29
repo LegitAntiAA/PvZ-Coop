@@ -1,0 +1,165 @@
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativePlantDamage.h"
+#include <algorithm>
+#include <iterator>
+#include "../Board.h"
+#include "../Plant.h"
+#include "../Zombie.h"
+#include "../../LawnApp.h"
+#include <cmath>
+
+namespace LawnFusion
+{
+namespace
+{
+bool Scope(const LawnApp* app,const Board* board)
+{
+    if(!app||app->mBoard!=board||!board||board->mApp!=app||!IsNativeFusionBoard(board))return false;
+    const auto* context=GetNativeContext(board);
+    return context&&(IsNativeSourceAdventure273(board)||context->validation);
+}
+bool Host(const NativePlant41Key& key)
+{return Scope(key.app,key.board)&&!key.app->NetIsClient();}
+Plant* Resolve(const NativePlant41Key& key)
+{
+    // app/current-board validation precedes dereferencing a possibly old Board.
+    if(!Scope(key.app,key.board)||!key.fullUid||!key.instanceToken)return nullptr;
+    const auto* context=GetNativeContext(key.board);if(!context||context->epoch!=key.epoch)return nullptr;
+    if(!key.lifetimeSerial||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return nullptr;
+    auto* plant=key.board->mPlants.DataArrayTryToGet(key.fullUid);
+    if(!plant||plant->mApp!=key.app||plant->mBoard!=key.board)return nullptr;
+    const auto* data=GetNativePlantData(plant);
+    return data&&data->instanceToken==key.instanceToken&&data->kind==key.kind&&
+        FusionUsesSource41Plant(data->kind)?plant:nullptr;
+}
+}
+
+bool TryBindNativePlant41(const Plant* source,NativePlant41Key& out)
+{
+    if(!source||!Scope(source->mApp,source->mBoard))return false;
+    const auto* data=GetNativePlantData(source);
+    if(!data||!data->instanceToken||!FusionUsesSource41Plant(data->kind))return false;
+    // GameObject initializes Row=-1; do not read uninitialized Plant fields
+    // before the real PlantInitialize has established its valid grid cell.
+    if(source->mRow<0||!source->mBoard->IsValidGridCell(source->mPlantCol,source->mRow))return false;
+    NativePlant41Key key{source->mApp,source->mBoard,
+        source->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(source)),data->instanceToken,
+        GetNativeContext(source->mBoard)->epoch,GetNativeContextLifetimeSerial41(source->mBoard),data->kind};
+    if(Resolve(key)!=source)return false;
+    out=key;return true;
+}
+bool TryReadNativePlant41(const NativePlant41Key& key,NativePlant41Facts& out)
+{
+    const auto* plant=Resolve(key);if(!plant)return false;
+    NativePlant41Facts value;
+    value.fullUid=key.fullUid;value.instanceToken=key.instanceToken;value.kind=key.kind;
+    value.row=plant->mRow;value.column=plant->mPlantCol;
+    value.health=plant->mPlantHealth;value.maxHealth=plant->mPlantMaxHealth;
+    value.nativeOriginX=plant->mX;value.nativeOriginY=plant->mY;
+    value.team=0; // The admitted native Adventure plant team is Player, regardless of owner slot.
+    value.dead=plant->mDead;
+    float x=0,y=0;
+    if(GetNativeSourcePlantNodePoint(plant,"",x,y)&&std::isfinite(x)&&std::isfinite(y))
+    {value.rootBoardPointAvailable=true;value.rootBoardX=x;value.rootBoardY=y;}
+    // Pose/resource queries must not make a stale generation look current.
+    if(Resolve(key)!=plant)return false;
+    out=value;return true;
+}
+bool TrySetNativePlantTeam41(const NativePlant41Key& key,int sourceTeam)
+{
+    auto* plant=Resolve(key);
+    return plant&&Host(key)&&!plant->mNetGhost&&sourceTeam==0;
+    // Team1 requires a real independent enemy-plant fact and native targeting
+    // integration; never reinterpret owner slot or trigger MindControl here.
+}
+bool TryReadNativeZombieTeam41(const Zombie* source,int& out)
+{
+    if(!source||!Scope(source->mApp,source->mBoard))return false;
+    const auto* data=GetNativeSourceZombieData(source);if(!data||!data->instanceToken)return false;
+    auto* board=source->mBoard;
+    const auto uid=board->mZombies.DataArrayGetID(const_cast<Zombie*>(source));
+    const auto* current=board->mZombies.DataArrayTryToGet(uid);
+    if(current!=source)return false;
+    const auto* rebound=GetNativeSourceZombieData(current);
+    if(!rebound||rebound->instanceToken!=data->instanceToken||rebound->kind!=data->kind)return false;
+    out=current->mMindControlled?0:1;return true;
+}
+
+NativePlant41ConstructionPermit::NativePlant41ConstructionPermit(Board* board,uint32_t uid)
+{
+    if(!board||!Scope(board->mApp,board)||board->mApp->NetIsClient())return;
+    auto* plant=board->mPlants.DataArrayTryToGet(uid);
+    if(!plant||plant->mNetGhost||plant->mRow!=-1)return;
+    const auto* data=GetNativePlantData(plant);
+    if(!data||data->instanceToken!=uid||!FusionUsesSource41Plant(data->kind))return;
+    mKey={board->mApp,board,uid,data->instanceToken,GetNativeContext(board)->epoch,GetNativeContextLifetimeSerial41(board),data->kind};
+}
+bool NativePlant41ConstructionPermit::Apply(const NativePlant41InitialFields& fields) const
+{
+    auto* plant=Resolve(mKey);
+    if(!plant||!Host(mKey)||plant->mNetGhost||plant->mRow!=-1)return false;
+    if(fields.setCell&&(fields.row<-1||fields.column<-1||!mKey.board->IsValidGridCell(
+        fields.column<0?0:fields.column,fields.row<0?0:fields.row)))return false;
+    if(fields.setVitals&&(fields.health<0||fields.maxHealth<0||fields.health>fields.maxHealth))return false;
+    // Raw constructor stores only: no damage/Die/producer/nut-particle hooks.
+    // PlantInitialize and source DataAsset application follow this phase.
+    if(fields.setCell){plant->mRow=fields.row;plant->mPlantCol=fields.column;}
+    if(fields.setVitals){plant->mPlantHealth=fields.health;plant->mPlantMaxHealth=fields.maxHealth;}
+    return true;
+}
+bool NativePlant41ConstructionPermit::AppliesToSourceKind41(uint16_t kind) const
+{return mKey.kind==kind&&Resolve(mKey)!=nullptr;}
+bool NativePlant41ConstructionPermit::ApplySourceBaseCore41(NativePlant41CtorCoreResult& out) const
+{
+    auto* plant=Resolve(mKey);
+    if(!plant||!Host(mKey)||plant->mNetGhost||plant->mRow!=-1||
+       !NativeSourcePlantDamage41WorldSupported(mKey.board))return false;
+    auto* data=GetNativePlantData(plant);
+    // Typed metadata is attached before PlantInitialize. A reused/live actor
+    // cannot enter this raw-constructor phase. Prefab/data initialization follows.
+    if(!data||!data->sourceDamage41.ready||!NativePlantSourceDamage41Valid(*data)||
+       data->sourceDamage41.defence!=1.f||data->sourceDamage41.shield!=0||data->sourceDamage41.undead||
+       !data->disable363.empty()||data->productionTicks||data->pendingProductionTicks||
+       data->damageStage||data->idleSeconds!=0.f||data->shootSeconds!=-1.f||
+       data->sourceAbilityCooldown41||data->batchShotCount||data->batchRageTicks||data->batchMode||data->batchBagCount||
+       data->producerRewardFlags||data->deathEventFlags||data->crushFlags366||data->waterTargetId||data->waterTargetToken)return false;
+    for(float timer:data->sourceDamage41.timers)if(timer!=0.f)return false;
+    // Source ctor stores300/300 before deserialization/DataAsset load. Do not
+    // use Recover/TakeDamage or emit damage-stage/payout/death callbacks here.
+    plant->mPlantHealth=300;plant->mPlantMaxHealth=300;
+    data->animationSpeed=1.f;
+    // firstParent/secondParent here are co-op acquisition metadata already
+    // attached by Board. The ctor's raw -1 source fields must not erase them.
+    NativePlant41CtorCoreResult result;
+    result.nativeVitals=true;result.nativeAnimation=true;result.canonicalDamageDefaults=true;
+    // No fake true: damageAdder/healthAdder/speedAdder/eveBuffs/zombieList,
+    // source-only scalar reads and Entity refs require their own callback
+    // bindings before a full-constructor/whole-actor certificate is admitted.
+    out=result;return true;
+}
+bool ApplyNativeSource41BaseFixedBlood41(Plant* plant)
+{
+    constexpr uint16_t reviewed71[]={0,1,3,6,7,9,14,18,19,24,27,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1073,1088,1089,1112,1114,1125,1130,1133,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
+    const auto* scopeData=GetNativePlantData(plant);
+    if(!scopeData||!std::binary_search(std::begin(reviewed71),std::end(reviewed71),scopeData->kind))return false;
+    NativePlant41Key key;
+    if(!TryBindNativePlant41(plant,key)||!Host(key)||plant->mNetGhost||plant->mDead||
+       plant->mPlantHealth<=0||plant->mBoard->mPaused||plant->mApp->mGameScene!=SCENE_PLAYING||
+       !NativeSourcePlantDamage41WorldSupported(plant->mBoard))return false;
+    const auto* data=GetNativePlantData(plant);
+    if(!data||!data->sourceDamage41.ready||!NativePlantSourceDamage41Valid(*data))return false;
+    // TimeManager.asset FixedTimestep=.02; native simulationstep=.01.
+    // Root's callsite must remain once-per-Plant-update, before timer stepping.
+    if((plant->mBoard->mMainCounter&1)==0&&data->sourceDamage41.timers[2]>0.f)
+    {
+        ApplyNativeSourcePlantDamage(plant,1,0);
+        // Resolve the full generation before touching the actor again.
+        return Resolve(key)!=plant||plant->mDead;
+    }
+    return false;
+}
+
+}

@@ -150,6 +150,13 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.ultimateMelonPot370&&v.kind!=914)io.valid=false;
     io.U16(v.sourceAbilityCooldown41);
     if(!NativePlantAbilityCooldown41Valid(v))io.valid=false;
+    io.Bool(v.sourceTagsReady41);io.U32(v.sourceTags41);
+    if(!NativePlantSourceTags41Valid(v))io.valid=false;
+    auto& damage=v.sourceDamage41;
+    io.Bool(damage.ready);io.F32(damage.defence);io.I32(damage.shield);io.Bool(damage.undead);
+    for(auto& timer:damage.timers)io.F32(timer);
+    io.U8(damage.jigsawMask);io.Bool(damage.hasEffect101);io.F32(damage.effect101);
+    if(!NativePlantSourceDamage41Valid(v))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeProjectileData& v)
 {
@@ -160,6 +167,9 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.Bool(v.goldAttracted);
     io.I32(v.sourceUnmodifiedDamage369);
     io.I32(v.sourceSteelAttack370);io.F32(v.sourceSteelFactor370);io.U8(v.sourceSteelHits370);
+    io.Bool(v.sourceRevision41);io.I32(v.sourceFromType41);io.U8(v.sourceMovingWay41);
+    io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
+    if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
 }
 
 template <typename IO> void Fields(IO& io, NativeZombieColdData& v)
@@ -216,6 +226,8 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.U8(v.sourceFirstArmorType41);io.U8(v.sourceSecondArmorType41);
     io.Bool(v.sourceFirstArmorPresent41);io.Bool(v.sourceSecondArmorPresent41);
     if(v.sourceFirstArmorType41>10||v.sourceSecondArmorType41>6)io.valid=false;
+    io.F32(v.sourceTakeDamageMultiplier41);io.F32(v.sourceFragileValue41);io.F32(v.sourceArmor41);io.Bool(v.sourceFragile41);
+    if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({v.sourceTakeDamageMultiplier41,v.sourceFragileValue41,v.sourceArmor41,v.sourceFragile41}))io.valid=false;
 }
 
 void Fields(Writer& io,NativeStar269PlantState& v)
@@ -607,7 +619,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const auto& v = record.data;
         const bool validOwner = v.owner < kFusionBankPlayers || (v.owner == LawnNet::NET_SHARED_OWNER && v.packetId == 0);
         if (!v.instanceToken || !instanceTokens.insert(v.instanceToken).second ||
-            !SupportedPlant(v.kind) || !validOwner || !NativePlantAbilityCooldown41Valid(v) || v.randomOrigin > 10 ||
+            !SupportedPlant(v.kind) || !validOwner || !NativePlantAbilityCooldown41Valid(v) ||
+            !NativePlantSourceTags41Valid(v)||!NativePlantSourceDamage41Valid(v)||v.randomOrigin > 10 ||
             (bankPolicy==FusionBankPolicy::SourceConveyor&&v.randomOrigin) || (!v.packetId && v.randomOrigin) ||
             (v.productionTicks < 0 && !(v.kind==924 && v.productionTicks==-100)) || v.productionTicks > 1000000 || v.pendingProductionTicks < 0 || v.pendingProductionTicks > 1000000 ||
             !std::isfinite(v.idleSeconds) || v.idleSeconds < 0 || v.idleSeconds > 10000000 ||

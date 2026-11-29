@@ -605,8 +605,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         data.kind = kind; data.owner = LawnNet::NET_SHARED_OWNER;
         data.instanceToken = 0x10002u + static_cast<uint32_t>(producers.plants.size());
         if (kind != 1) { data.firstParent = 1; data.secondParent = kind == 1033 ? 1 : 3; }
-        CHECK(TryGetFusionProducerCycleTicks(*FindFusionProducerProfile(kind), 2, data.productionTicks));
-        CHECK(data.productionTicks == (kind == 1 ? 2701 : kind == 1033 ? 2201 : 1701));
+        const auto* profile=FindFusionProducerProfile(kind);
+        CHECK(profile&&(FusionProducerUsesSource41Cycle(*profile) ?
+            TryGetFusionProducerCycleTicks(*profile,1.05f,data.productionTicks) :
+            TryGetFusionProducerCycleTicks(*profile,2,data.productionTicks)));
+        CHECK(data.productionTicks == (kind == 1 ? 2625 : kind == 1033 ? 2201 : 1701));
         data.pendingProductionTicks = 50;
         data.producerRewardFlags = kind == 1006 ? 3 : 0;
         producers.plants.push_back({static_cast<uint16_t>(21 + producers.plants.size()), data});
@@ -632,12 +635,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             auto invalidProducer = producers;
             auto& data = invalidProducer.plants[i].data;
-            if (field == 0) ++data.productionTicks;
+            if (field == 0) data.productionTicks = FusionProducerMaximumTicks(data.kind)+1;
             else if (field == 1) data.pendingProductionTicks = 51;
             else data.producerRewardFlags = data.kind == 1006 ? 4 : 1;
-            // The original1000 example is below its maximum, so move this
-            // negative explicitly past its source25+2 strict deadline.
-            if (field == 0 && i == 0) data.productionTicks = 2702;
             NetBuffer preserved; preserved.mData = original;
             CHECK(!EncodeNativeSnapshot(invalidProducer, eligible, preserved));
             CHECK(preserved.mData == original && preserved.mReadPos == 0);
@@ -676,7 +676,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     constexpr size_t headerBytes = kNativeFusionSnapshotHeaderBytes, bankStateBytes = 22, selectedPacketBytes = 21, nativePacketBytes = 17;
     const size_t firstPlant = headerBytes + 6 + bankStateBytes + 2 + source.selection.packets.size()*selectedPacketBytes +
         2 + source.packets.size()*nativePacketBytes + 2;
-    constexpr size_t plantBytes = 68, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21;
+    constexpr size_t plantBytes = 121, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21;
     // These live recipes preserve the Puff kind but replace its generation.
     // Refusing the resulting ancestry drops every snapshot until the plant dies.
     for (const uint16_t incoming : {7, 9})
@@ -1093,7 +1093,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     NetBuffer rejectedCount; rejectedCount.mData = original;
     CHECK(!EncodeNativeSnapshot(maximumCold, eligible, rejectedCount) && rejectedCount.mData == original);
 
-    constexpr size_t projectileMetadataBytes = 39, coldRecordBytes = 18; // FNS30 appends base damage and Steel birth provenance.
+    constexpr size_t projectileMetadataBytes = 57, coldRecordBytes = 18; // FNS30 appends base damage and Steel birth provenance.
     const size_t coldCount = firstPlant + source.plants.size()*plantBytes + 2 + source.projectiles.size()*projectileMetadataBytes;
     const size_t firstCold = coldCount + 2;
     // FNS12 appends source projectile traits, action masks, typed cash and the

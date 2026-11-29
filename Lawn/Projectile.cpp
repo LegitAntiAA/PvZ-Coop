@@ -28,6 +28,7 @@
 #include "Fusion/FusionNativeCold.h"
 #include "Fusion/FusionNativeFire.h"
 #include "Fusion/FusionNativeLobber.h"
+#include "Fusion/FusionNativeGeneratedKernel41.h"
 #include "Fusion/FusionNativeBatchActions.h"
 #include "Fusion/FusionNativeRecipientShooters.h"
 #include "Fusion/FusionNativeShooterBatch.h"
@@ -1287,6 +1288,7 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 void Projectile::DoImpact(Zombie* theZombie)
 {
     if (theZombie && LawnFusion::NativeWater268ZombieCaptured(theZombie)) return;
+    if (LawnFusion::ApplyNativeGeneratedKernel41Impact(this,theZombie)) return;
     if(LawnFusion::ApplyNativeWorldRemainder269Source91Impact(this,theZombie)||LawnFusion::ApplyNativeLastPlants269KelpImpact(this,theZombie))return;
     if (LawnFusion::ApplyNativeStar269ProjectileImpact(this,theZombie) ||
         LawnFusion::ApplyNativeHypno269ProjectileImpact(this,theZombie)) return;

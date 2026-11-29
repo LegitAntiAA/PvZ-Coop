@@ -10,6 +10,7 @@
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNativeRandomTravel369.h"
 #include "FusionNative.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeDayZombie273Bridge.h"
 #include "FusionNativeNightZombie291Bridge.h"
@@ -495,6 +496,7 @@ Zombie* TrySpawnNativeAdventureWaveVariant(Board* board, int nativeType, int row
 Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnRequest& request)
 {
     const auto kind=request.kind;const int row=request.row,fromWave=request.fromWave,preset=request.sourcePreset;
+    if(FusionUsesSource41Zombie(kind)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
     // Snow data declares waterForm=Nothing. Preserve the bounded dry/roof
     // carrier route; source/model/PS/part capability activation is Root-owned.
     if(IsFusionSnowZombie41Kind(kind)&&(!FusionUsesSource41Zombie(kind)||!CurrentBoard(board)||
@@ -658,7 +660,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     data.health=static_cast<float>(zombie->mBodyHealth);
     if (!AttachNativeSourceZombieData(board,zombie,data))
     { zombie->DieNoLoot(); return nullptr; }
-    if(!InitializeNativeSource41ArmorFacts(zombie)){zombie->DieNoLoot();return nullptr;}
+    if(!InitializeNativeSource41ArmorFacts(zombie)||!InitializeNativeSource41DamageFacts(zombie)){zombie->DieNoLoot();return nullptr;}
     NativeSourceZombieInitialization313 sourceInitialization(zombie);
     if(board->StageHasRoof())
     {

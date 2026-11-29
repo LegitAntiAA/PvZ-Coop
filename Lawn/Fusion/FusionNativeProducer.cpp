@@ -124,7 +124,8 @@ bool UpdateNativeProducer(Plant* plant)
     if (AdvanceFusionProducerCounter(counter))
     {
         int cycle = 0;
-        const bool valid = profile.mode == FusionProducerMode::MoneyPot ? TryGetFusionProducerCycleTicks(profile,RandRangeFloat(.9f,1.1f),cycle) :
+        const bool valid = FusionProducerUsesSource41Cycle(profile) ? TryGetFusionProducerCycleTicks(profile,RandRangeFloat(.95f,1.05f),cycle) :
+            profile.mode == FusionProducerMode::MoneyPot ? TryGetFusionProducerCycleTicks(profile,RandRangeFloat(.9f,1.1f),cycle) :
             profile.mode == FusionProducerMode::Marigold ? TryGetFusionProducerCycleTicks(profile,RandRangeFloat(-2,2),cycle) :
             TryGetFusionProducerCycleTicks(profile,RandRangeInt(-2,2),cycle);
         if (!valid) return true;

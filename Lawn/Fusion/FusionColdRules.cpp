@@ -93,6 +93,8 @@ bool TryAddFusionColdLevels(const FusionColdState& before,int amount,FusionColdS
     if(!Valid(before,policy.simulation)||amount<=0||before.level>(std::numeric_limits<int>::max)()-amount)return false;
     auto next=before;
     next.level+=amount;
+    // Source4.1 +0x114 is freezeSpeed (1 unfrozen, 0 frozen), not a timer.
+    // Its !=0 test maps to the native remaining-freeze counter being zero.
     if(next.frozenTicks==0&&next.level>=next.threshold)
     {
         next.level=0;

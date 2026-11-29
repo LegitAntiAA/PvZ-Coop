@@ -15,7 +15,7 @@ namespace LawnNet { class NetBuffer; }
 
 namespace LawnFusion
 {
-constexpr uint16_t kNativeFusionSnapshotVersion=33;
+constexpr uint16_t kNativeFusionSnapshotVersion=34;
 constexpr size_t kNativeFusionSnapshotHeaderBytes=24;
 constexpr size_t kNativeFusionSnapshotMaximumDecodedBytes=2*1024*1024;
 
@@ -27,7 +27,7 @@ inline bool TryCaptureNativePlantAbilityCooldown41(const NativePlantData& before
     if(!generation||before.instanceToken!=generation||!NativePlantAbilityCooldown41Valid(before))return false;
     auto captured=before;
     if(NativePlantHasSourceAbilityCooldown41(before.kind))
-    {if(actualCountdown<0||actualCountdown>1500)return false;captured.sourceAbilityCooldown41=uint16_t(actualCountdown);}
+    {if(actualCountdown<0||actualCountdown>(NativePlantHasSourcePotCooldown41(before.kind)?50:1500))return false;captured.sourceAbilityCooldown41=uint16_t(actualCountdown);}
     out=captured;return true;
 }
 

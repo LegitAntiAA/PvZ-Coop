@@ -704,6 +704,9 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionConveyor305Rules.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeConveyor308.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionAdventureScheduler273.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionCampaign41Registry.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionCampaign41Adapter.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionCampaign41WavePlanner.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionAdventureProgress273.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionAdventureSession273.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeAdventureScheduler273.cpp" />
@@ -776,6 +779,8 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionNativeZombieVisual.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGarlic.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeLobber.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeGeneratedKernel41.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeBase41Bridge.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeDeath.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeProducer.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeSeedTypes.cpp" />

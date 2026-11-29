@@ -13,6 +13,22 @@
       "sourceFieldsSha256": "a5ff27409d9f0fa363115f8b27b51f209fe692300758cd79e2c33e5f7de7e4b1"
     },
     {
+      "id": 1,
+      "name": "Sunflower",
+      "info": "Sunflowers are essential for you to produce extra sun. Try planting as many as you can!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>First production is 4~7s after planting.</color>",
+      "introduce": "<align=left><color=black>Sunflower can't resist bouncing to the beat. Which beat is that? Why, the life-giving jazzy rhythm of the Earth itself, thumping at a frequency only Sunflower can hear.</color>",
+      "cost": "Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "668ded2b51f3c0cfc018f96f22484476dc7f51ad5dc14cf83037eaf25b4a6b20"
+    },
+    {
+      "id": 3,
+      "name": "Wall-nut",
+      "info": "Wall-nuts have hard shells which protect your other plants.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Wall-nut and subsequent fusions prevent splash damage from explosive cherries at difficulty 4 or lower. </color>",
+      "introduce": "<align=left><color=black>\"People wonder how I feel about getting constantly chewed on by zombies,\" says Wall-nut. \"What they don't realize is that with my limited senses, all I can feel is a kind of tingling, like a relaxing back rub.\"</color>",
+      "cost": "Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "b77b3581e6598c047e6d29afa87a55abc36fa538458249c4ce6c9a9a11c12e70"
+    },
+    {
       "id": 6,
       "name": "Puff-shroom",
       "info": "Puff-shrooms are cheap, but can only fire a short distance.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Range: </color><color=#8B0000>2.5 tiles ahead</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can stack up to three times in a single tile.\n<color=black>•</color> Puff-shroom fusions can only be created by planting the other ingredient on Puff-shroom(s), and this will also attempt to fuse with other plants on the same tile (Pots, Pumpkins).\n<color=black>•</color> Short plant (evades straight-firing projectiles).</color>\n<color=black>Spreading: </color><color=#8B0000>Plant Fume-shroom or Scaredy-shroom on 1/2/3 Puff-shrooms to spread it to empty tiles ahead/in a fan shape, spawning 1/3/6 Puff-shrooms.</color>",
@@ -59,6 +75,22 @@
       "introduce": "<align=left><color=black>Sea-shroom has never seen the sea. It's in his name, he's heard loads about it, but he's just never found the time. One day, though, it'll go down.</color>",
       "cost": "Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "120aab34e57956824f3a114b6ef19b9c6f2cc442f1775e4ff6eeee7182f9ff17"
+    },
+    {
+      "id": 24,
+      "name": "Pumpkin",
+      "info": "Pumpkins protect plants that are within their shells.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Pumpkin and subsequent fusions prevent splash damage from explosive cherries at difficulty 4 or lower. Use a Pumpkin seed packet on Pumpkin and his fusions with less than 2/3 Toughness to restore HP to full.</color>\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest, hold Left Shift key while fusing to forcibly fuse with Pumpkin. (requires BetterFusionSuite mod, included by default)</color>",
+      "introduce": "<align=left><color=black>Pumpkin had just wrapped up his part-time gig. \"Honestly, it was a pretty fun experience,\" he chuckled. \"But can someone explain why they kept stuffing candy and candles inside me?\"</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "70defa5e4dd99780d388891433aca2abe3400bcff05faac1b8e93a4e692b73de"
+    },
+    {
+      "id": 27,
+      "name": "Flower Pot",
+      "info": "Flower Pot allows planting plants above it.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enables plants to be planted on bare ground/roof.\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest, hold Left Alt key while fusing to forcibly fuse with Flower Pot. (requires BetterFusionSuite mod, included by default)</color>",
+      "introduce": "<align=left><color=black>Plants always think Flower Pot is just a \"pot,\" but in reality, Flower Pot is a \"flower\" that just looks like a \"pot.\" Look, that little sprout is the bud of a flower.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "01a0b07bb03404f003bc7cf03154d03c6aa1395bfdcc04f591512f00e362d0c3"
     },
     {
       "id": 902,
@@ -139,6 +171,30 @@
       "introduce": "<align=left><color=black>Charm-shroom speaks with a soft smile, \"Each spore carries my love, and when they bloom, it's like a spring breeze caressing the air.\" She even twisted her head into a heart to express her feelings. Her eyes shine with sincerity, hoping that maybe, just maybe, the zombies will understand her love.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Scaredy-shroom + Hypno-shroom</color>\n",
       "sourceFieldsSha256": "02752a268e75d34a1582e6809bec6ca280ea7003f5bf1b6f3333dd3ab5d110d1"
+    },
+    {
+      "id": 1027,
+      "name": "Tall-nut",
+      "info": "Tall-nuts are heavy-duty wall plants that can't be vaulted or jumped over.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>Tall plant. Blocks Pole-vaulting Zombies, Dolphin Riders and Pogo Zombies. Cannot block Yeti Riders and charged Pogo jumps. Can only be placed on existing Wall-nuts.</color>",
+      "introduce": "<align=left><color=black>\"People wonder if there's a rivalry between Wall-nut and Tall-nut. Tall-nut laughs a rich, baritone laugh. 'How could there be anything between us? We are brothers. If you knew what Wall-nut has done for me...' Tall-nut's voice trails off and he smiles knowingly.\"</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "7205b0846e182f603d1c17d29647f0161dd660ff1c52c758708ba127b271cd86"
+    },
+    {
+      "id": 1028,
+      "name": "Football-nut",
+      "info": "Football-nut is able to withstand a huge amount of damage!\n\n<color=black>Toughness: </color><color=#8B0000>16000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Metal plant. Can be fed metal objects to restore 500 Toughness.\n<color=black>•</color> Tall plant.</color>",
+      "introduce": "<align=left><color=black>Football-nut looked fierce, causing some small plants that didn't know the truth to feel scared by his appearance. However, the plants that understood Football-nut knew that beneath his serious exterior lay a strong determination to protect his companions. The stolen helmet undoubtedly boosted his confidence.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Football Helmet > Tall-nut</color>\n",
+      "sourceFieldsSha256": "aba7544cf9ea2ea4dc811b2e823fd8b557d5c07095e0a2b6edd893cb8e53720c"
+    },
+    {
+      "id": 1029,
+      "name": "Buck-nut",
+      "info": "Buck-nut blocks the zombies' advance with a wall of iron.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Can be fed corresponding metal objects to restore 500 Toughness. This also applies to other Metal Plants. All Bucket plants receive half the damage from explosive cherries.</color>",
+      "introduce": "<align=left><color=black>Plants hold conflicting feelings about Buck-nut. As an exemplary soldier, he executes orders with unwavering precision, yet his cold demeanor leaves much to be desired. The rust at the corners of his mouth hints at a storied past. In the quiet moments, however, Buck-nut wrestles with an unspoken worry: \"How do I prevent rust in a humid garden?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Wall-nut</color>\n",
+      "sourceFieldsSha256": "2136f0b36365ac28591bac8dd25bc850cf00fd0e4e16c56fcb37faafb482d50b"
     },
     {
       "id": 1032,
@@ -229,12 +285,196 @@
       "sourceFieldsSha256": "fb44895f017bbaaf6f3985f101e2a3c1ef078aefe7f4ab8f29df7b3f8b3102ef"
     },
     {
+      "id": 1073,
+      "name": "Flame Tall-nut",
+      "info": "Flame Tall-nut is a tall wall that enflames zombies that bite it.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>When affected by the Jalapeno, heals 3000 Toughness. Inflicts Enflamed debuff and deals 20 damage to zombies that bite him.</color>",
+      "introduce": "<align=left><color=black>Flame Tall-nut is a huge fan of the Olympics and passionately insists that Torchwood be chosen as the Olympic torch. Cautious warning to the uninformed though: do not try to eat him. You may find yourself burning up from the spicy heat.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Tall-nut</color>\n",
+      "sourceFieldsSha256": "d27d63723308d69bfe775b46008755a9c88ebd432bca5efad4bfd6f92f071581"
+    },
+    {
+      "id": 1088,
+      "name": "Thorny Pumpkin",
+      "info": "Thorny Pumpkin counterattacks the zombies that bite it.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Reflects 50 damage back to zombies biting it.</color>",
+      "introduce": "<align=left><color=black>Thorny Pumpkin might look like a distant relative of Pumpkin, but its current form comes from a desert adventure with Blover. Strangely enough, it doesn't seem to have visible thorns, yet plants that try to hop into it always get poked, leaving them questioning how it happens.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cactus > Pumpkin</color>\n",
+      "sourceFieldsSha256": "11716ce5ab3a0b0152658ec5ed2c2bf3cc0180c0cba0e76d077431a64174095b"
+    },
+    {
+      "id": 1089,
+      "name": "Starry Pumpkin",
+      "info": "Starry Pumpkin empowers only a couple of Starfruit fusions.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Quadruples the attraction limits of Starblover plants (Starblover to 80, and Pulsar to 240).\n<color=black>•</color> Allows Solarfruit to use Sun to shoot automatically.</color>",
+      "introduce": "<align=left><color=black>People often wonder how many languages Starry Pumpkin must know to communicate effortlessly with all the plants. Starry Pumpkin smiles and says, \"Actually, I only speak Starfruit's language, since he's the only one I work closely with.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Starfruit > Pumpkin</color>\n",
+      "sourceFieldsSha256": "b96aca0ff857d377f009d604d7b8f3ff429a45b00a587fcc5ffaea7f1cacd8ad"
+    },
+    {
+      "id": 1112,
+      "name": "Cabbage Pot",
+      "info": "Cabbage Pot provides an attack speed bonus to Cabbage-type plants above it.\n\n<color=black>Special: </color><color=#8B0000>Lowers the attack intervals of Wither-pult, Helios Cabbage and Selene Cabbage above it by 25%, other Cabbage plants by 33%.</color>",
+      "introduce": "<align=left><color=black>\"I'm not just a pot to hold cabbages, and Cabbage-pult is not the weakest plant! Cabbage-pult and I are best buddies,\" Cabbage Pot says confidently. Their friendship might have come to be because... one of them is balding, and the other is already bald.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cabbage-pult > Flower Pot</color>\n",
+      "sourceFieldsSha256": "32522532fbbf233415ff1ea85a3a3fd7775b491465a75895fdbe06cf8c9bc1e8"
+    },
+    {
+      "id": 1114,
+      "name": "Butter Pot",
+      "info": "Butter Pot increases the butter chance of all Kernel-type plants above it.\n\n<color=black>Special: </color><color=#8B0000>Raises the butter chance from 1/4 to 1/2.</color>",
+      "introduce": "<align=left><color=black>Butter Pot believes he's more than just delicious. In his view, buttered corn provides more nutrients than soil, especially for fungi. Butter Pot's favorite plant is the Kernel-pult, his favorite food is butter, his favorite container is a cup, and his favorite song is \"Buttercup.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult > Flower Pot</color>\n",
+      "sourceFieldsSha256": "9ff328f44041461dc87095a7a3d9c025cdcdfbf0fe4930c89848d53699f2cb9e"
+    },
+    {
+      "id": 1125,
+      "name": "Melon Pot",
+      "info": "Melon Pot enhances melon-type plants by removing their splash damage falloff!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Returns an extra 150 Sun on fusion.\n<color=black>•</color> Doubles the splash damage of most Melons above it, with no falloff; damage remains at 2/3 of base damage. Makes Chrono Melons spread Chronoshift to 3 more targets. Makes Maelonstrom spread Chronoshift to 1 more targets. Increases Doom-pult's damage radius when hitting on a Irradiated Crater.</color>",
+      "introduce": "<align=left><color=black>Frugal Melon Pot can't stand to see Melon-pult throw melons without a thought for cost, so after defeating the zombies, Melon Pot secretly collects the shattered melon fragments scattered on the ground. \"This is called soilless cultivation,\" Melon Pot explained. \"Not just any plant can be grown in the ground here; every inch of soil is precious.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult > Flower Pot</color>\n",
+      "sourceFieldsSha256": "0e8b34410b4acb84f42eb0346381b5cf300659f6b7d6a6ec4ec65c967b13748f"
+    },
+    {
+      "id": 1130,
+      "name": "Garlic Pot",
+      "info": "Garlic Pot reduces the biting damage taken by garlic-type plants on top, and has a garlic effect itself.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Forces zombies to move towards the middle row.\n<color=black>•</color> Reduces the biting damage taken by garlic-type plants on top to 10.</color>",
+      "introduce": "<align=left><color=black>Garlic Pot has long wanted to help the plants in its pot get a thorough sterilization, especially those on the front lines in direct contact with zombies. However, it seems only garlic-type plants are willing to grow in its pot. \"Some plants would rather face zombies than catch my garlic smell,\" Garlic Pot sighed. \"Now I can only use garlic to disinfect garlic, and they just say it's a perfect match.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Garlic > Flower Pot</color>\n",
+      "sourceFieldsSha256": "fc88fee04105dc4eebcb6d97e7f5d9b9a1ff6634f5440e76e3ccff96f9201f0d"
+    },
+    {
+      "id": 1133,
+      "name": "Umbrella Pot",
+      "info": "Umbrella Pot enhances umbrella-type plants in unique ways!\n\n<color=black>Umbrella Husk:</color> <color=#8B0000>+2 Seconds immobilization, +50% knockback distance</color>\n<color=black>Umbrella Clove, Umbrella Ultimate Moves:</color> <color=#8B0000>Knockback distance ×2</color>\n<color=black>Umbrella Rind, Aegis:</color> <color=#8B0000>Damage of reflected projectiles ×2</color>\n<color=black>Umbrella Kale, Midas:</color> <color=#8B0000>Can attack zombies on adjacent lanes\n<color=black>Other Umbrellas: </color><color=#8B0000>Knockback distance +50%</color></color>",
+      "introduce": "<align=left><color=black>Other flower pots are puzzled by the dense foliage of Umbrella Pot, but Umbrella Pot simply says, \"I just read the book <i>The Pot's Guide to Hair Care</i>.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Umbrella Leaf > Flower Pot</color>\n",
+      "sourceFieldsSha256": "2137e5faa26b499bfa1088fe2d58273c12b92839f8688026d9fc3e8f937f443c"
+    },
+    {
       "id": 1182,
       "name": "Frostburn-wood",
       "info": "Frostburn-wood can turn normal peas into snow peas or polar ice peas, and water orbs into ice blocks.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Turns the normal peas that pass through into snow peas, and the snow peas that pass through into polar ice peas for ×2 damage and ×2 Cryo points.\n<color=black>•</color> Turns the water orbs from Spruce Sprayshooters into ice blocks.\n<color=black>•</color> Turns ignited peas into regular peas with 20 damage.</color>",
       "introduce": "<align=left><color=black>\"One input, one output. That's the rule.\" Frostburn-wood prided himself on his structured logic. \"That's why I counteract Torchwood's flames with pure, unyielding frost.\" But put them together? Things got... messy. Fire and ice, heat and cold—sometimes they balanced, sometimes they clashed, and sometimes, well... physics just gave up.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchwood + Ice-shroom</color>\n",
       "sourceFieldsSha256": "458d047c6f78a675edee8f292e515b2ab40a0504f5cb3e7dd2a1d87ed322a4ac"
+    },
+    {
+      "id": 1187,
+      "name": "Silver Sunflower",
+      "info": "Silver Sunflower generates Sun faster.\n\n<color=black>Sun Output: </color><color=#8B0000>25/15s</color>",
+      "introduce": "<align=left><color=black>Who says sunflowers only bask in the sun? Silver Sunflower has a knack for more than just growing—she's a master silversmith! With techniques passed down from her brewer, she forges dazzling silverware and jewelry, each piece shimmering with history. As they say, \"A brewer's legacy lives on, and elegance never goes unnoticed.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Marigold</color>\n",
+      "sourceFieldsSha256": "f5ff3b70f32adcf319deccb095c789feda025337a84b16d1dbc35cbddb806a24"
+    },
+    {
+      "id": 1189,
+      "name": "Frost Wall-nut",
+      "info": "Zombies that bite Frost Wall-nut are slowed down.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Zombies that chew it will be slowed down and will accrue Cryo points. Frost Wall-nuts can be upgraded to Frost Tall-nuts using a Fertilizer.</color>",
+      "introduce": "<align=left><color=black>Frost Wall-nut huffed as he hit the ground again. \"Do the janitors ever remember to put up 'Caution: Slippery Floor' signs!?\" he grumbled. But in his frustration, he failed to realize something very concerning—he was shrinking.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "06ee2ede051f53c942f2f5f13dd453410187cb39158d3731a1f47d0be00ab5c2"
+    },
+    {
+      "id": 1200,
+      "name": "Scareless Pumpkin",
+      "info": "Scaredy plants inside the Scareless Pumpkin will no longer be afraid.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>Scaredy plants inside the pumpkin will not be afraid (Frenzy-shroom and Gatling Frenzy-shroom will not self-destruct).</color>",
+      "introduce": "<align=left><color=black>\"Trust me, it's very safe inside.\" Scareless Pumpkin gently reassures Scaredy-shroom, as the built-in phonograph and fairy tale books help them no longer worry about the zombie horde.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom > Pumpkin</color>\n",
+      "sourceFieldsSha256": "ab3e05db12463dd5abfdfacf73f5f4186f07273b1991a0f1125eb9bdb689bf32"
+    },
+    {
+      "id": 1209,
+      "name": "Kernel Morph",
+      "info": "Kernel Morph can fuse with metal objects and changes into the corresponding form based on the type of object.\n\n<color=black>Damage: </color><color=#8B0000>60/3s</color>\n<color=black>Special: </color><color=#8B0000>Has a 25% chance to throw a magnetic butter with 80 damage, and stuns the target for 4s. Can fuse with Bucket and Chrono Core.</color>",
+      "introduce": "<align=left><color=black>\"The elderly also need to learn to keep up with the times,\" the Kernel Morph said, \"This new force of magnetism has truly opened my eyes.\" Of course, there is a small problem; it always makes the neighbors think he's a scrap collector.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "d6f070bd3ce97e848077c0d17b35b57b1f5c8699f326a4379b7d0bd4a492014b"
+    },
+    {
+      "id": 1211,
+      "name": "Bolt-pult",
+      "info": "Bolt-pult throws Iron kernels or Iron butter that is miraculously effective against Type 1 armor.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Has a 25% chance to throw an Iron butter with 100 damage, which stuns the target for 4 seconds and removes their Type 1 armor instantly.</color>",
+      "introduce": "<align=left><color=black>Bolt-pult has been considering buying some anti-rust paint lately, as his butter always ends up with a bit of a rusty taste, which seriously hinders his ability to make butter cakes for his brothers. \"Butter with a rusty taste might only be good for fighting zombies.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Kernel Morph</color>\n",
+      "sourceFieldsSha256": "719b0d0928e74b62c4684a363f82ca24247caf642f664d62f7f8f3794f997b05"
+    },
+    {
+      "id": 1235,
+      "name": "Flame Wall-nut",
+      "info": "Flame Wall-nut scorches zombies that try taking a bite.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Deals 20 damage to biters and inflicts Enflamed debuff. Flame Wall-nuts can be upgraded to Flame Tall-nuts using a Fertilizer.</color>",
+      "introduce": "<align=left><color=black>\"Always wear a smile\"—that’s rule number one for Flame Wall-nut, the ever-patient restaurant server. Even when half-melted Frost Wall-nut is slipping all over the floor yelling about the lack of a 'Wet Floor' sign, he just keeps smiling. And sizzling.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Jalapeno</color>\n",
+      "sourceFieldsSha256": "2f306fa94e13a6fece925fd7608fe94e1056f6c774128368960e2ec39a3a538f"
+    },
+    {
+      "id": 1263,
+      "name": "Butter-nut",
+      "info": "Butter-nut butters zombies every time they try to bit him, now that's what you call a \"head-butter awakening.\"\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>When bitten, immobilizes the attacking Zombie with Butter for 2s.</color>",
+      "introduce": "<align=left><color=black>\"They're terrifying, just like in disaster movies.\" Butter-nut trembles as he hides his face behind butter. But the chance to observe zombies up close fills him with curiosity, and in the end, he can't help but peek out from behind the butter, studying these creatures frozen in the last frame of their lives.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "e784e25fd4e2474c743901f96b74707942288df080ce59cdcafec3dce8de52a6"
+    },
+    {
+      "id": 1278,
+      "name": "Foul-nut",
+      "info": "Foul-nut redirects and poisons zombies that bite while protecting the plants behind.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>When bitten, poisons attacker for 10s and gives them 1 Poison point.</color>",
+      "introduce": "<align=left><color=black>Foul-nut believes even zombies deserve a balanced diet. He'll always stand between them and your brains, gently nudging them toward healthier options like Cabbage-nut.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Garlic</color>\n",
+      "sourceFieldsSha256": "5a2f45ab2c5cf22813469d35aded0f616c26a4c3a27bfe543600bb3954dee8d8"
+    },
+    {
+      "id": 1280,
+      "name": "Slice-pult",
+      "info": "Slice-pult trades its splash damage for a smaller size, and its projectiles are twice as effective against shrunken zombies!\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Melon slices no longer do splash damage but deal double the damage to shrunken zombies.</color>",
+      "introduce": "<align=left><color=black>Slice-pults love to share, even with zombies. They chop their melons into small slices and toss them over. Strangely, zombies are terrible at catching them…</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "0762c48d57380890433bb4457cbf7ece3998c388cd1b3b54df273ed45abd466d"
+    },
+    {
+      "id": 1283,
+      "name": "Roasted Wall-nut",
+      "info": "Roasted Wall-nut is formed in intense temperatures, but not different at all from the original.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Cannot be used for fusions.\n<color=black>•</color> Can be converted to a regular Wall-nut using an Ice Pot.</color>",
+      "introduce": "<align=left><color=black>\"Light, grant me warmth, grant me strength.\" Roasted Wall-nut smiles, radiating a delicate glow… and the scent of cumin. Fresh from a barbecue party, his crispy shell draws hungry eyes from everyone, zombies included.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4655e3d5d49beda5af6b27ead56403207454c73e6ebc9303b6bbcfac3ae92fe2"
+    },
+    {
+      "id": 1284,
+      "name": "Silver-nut",
+      "info": "Silver Wall-nut is made of silver, and comes with higher Toughness.\n\n<color=black>Toughness: </color><color=#8B0000>6000</color>",
+      "introduce": "<align=left><color=black>\"I'm a valuable item,\" says Silver-nut, \"Handle me with care.\" After quitting his job at the bowling alley, he thought about starting the \"Nonferrous Metal Protection Association,\" but nothing came of it, as he'd spent all his money keeping his silver paint in perfect condition.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Marigold</color>\n",
+      "sourceFieldsSha256": "2df03bc095db59d01999bc42c44bd392994316949d643bea04aa8dab4e13290c"
+    },
+    {
+      "id": 1289,
+      "name": "Roasted Pumpkin",
+      "info": "Roasted Pumpkin is just a Pumpkin physically, but a bright yellow visually.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Cannot be used for fusions.\n<color=black>•</color> Can be converted to a regular Pumpkin using an Ice Pot.</color>",
+      "introduce": "<align=left><color=black>\"Happy Halloween!\" calls Roasted Pumpkin, handing out bags of candy to mischievous little plants. And when the candy's gone, don't forget to come see his stage play—he might just play the Headless Horseman himself!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b2b0c30f22058f3671d239151ebe51eae6c99ec2df35a1cd61ea0e54bf08a9f5"
+    },
+    {
+      "id": 1311,
+      "name": "Nut Pot",
+      "info": "Nut Pot gives the plant on its tile a damage reduction, and it's immune to lava!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Reduces incoming damage to the plant on top by 20%.\n<color=black>•</color> Immune to Lava tile damage and protects the plant on top.\n<color=black>•</color> Lava tiles deal 50 damage per second to plants and zombies on them, prioritizing Flower Pots, dealing 10 damage to them instead.</color>",
+      "introduce": "<align=left><color=black>Everyone speculated about Nut Pot's appearance: some said he was a broken nut, others that he was a damaged daruma doll. Whatever others guessed, Nut Pot didn't answer. Those boring past events were buried by lava. \"At least now, I am a Pot,\" he said.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut > Flower Pot</color>\n",
+      "sourceFieldsSha256": "85b9c0f45e2967940d15b631874c93b9309f3121a2c76f47a4cc01ad635b25d7"
+    },
+    {
+      "id": 1314,
+      "name": "Melon Morph",
+      "info": "Melon Morph can merge with metallic objects to gain new properties!\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000> Deals 2× damage to zombies with Type 1 Armor. Can fuse with Bucket and Chrono Core.</color>",
+      "introduce": "<align=left><color=black>Melon Morph used to work at the Electromagnetics Research Institute and once proposed a conjectured model of magnetic poles, suggesting that magnetic poles are distributed like watermelon seeds embedded in a watermelon. However, his theory was ignored, because he was only the institute's watermelon supplier.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "e90230f17786ff1d2f86571380feb948019949215a548c81bb17b86a56cc4943"
+    },
+    {
+      "id": 1315,
+      "name": "Metal-pult",
+      "info": "Metal-pult lobs melons that deal a very large amount of damage.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>200/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Deals 2× damage to zombies with Type 1 Armor.</color>",
+      "introduce": "<align=left><color=black>Covering his body in iron saved the Metal-pult from ending up at the fruit stall, but he still faces many troubles, like spending heavily on rust-proofing and constantly answering other curious plants: \"Are your leaves also made of iron? Can iron leaves be used as fruit knives?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Melon Morph</color>\n",
+      "sourceFieldsSha256": "bc7351620e11519f63cf82ed5ba7e49e06c3c42e0fa2b6fabea785b34bd9868c"
     },
     {
       "id": 1319,
@@ -253,28 +493,12 @@
       "sourceFieldsSha256": "39f8ec84814ec0b7d63127bc984f93fd4b4d721e359bf63a6b6627312a5fd9ce"
     },
     {
-      "id": 1412,
-      "name": "Starshooter",
-      "info": "Starshooter fires star peas that split into multiple stars before impact.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles split into 5 star projectiles in all directions every 0.5s (first at 0.2s), up to 5 times.</color>",
-      "introduce": "<align=left><color=black>Starshooter is very proud of itself and believes it shines like a star in the sky. Although others tell it that it does not actually emit light capable of piercing fog or darkness, this does not affect its good mood, and it even helps decorate a city hall ceiling with a starry sky design.</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Peashooter +Starfruit</color>\n",
-      "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
-    },
-    {
-      "id": 1263,
-      "name": "Butter-nut",
-      "info": "Butter-nut butters zombies every time they try to bit him, now that's what you call a \"head-butter awakening.\"\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>When bitten, immobilizes the attacking Zombie with Butter for 2s.</color>",
-      "introduce": "<align=left><color=black>\"They're terrifying, just like in disaster movies.\" Butter-nut trembles as he hides his face behind butter. But the chance to observe zombies up close fills him with curiosity, and in the end, he can't help but peek out from behind the butter, studying these creatures frozen in the last frame of their lives.</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Kernel-pult</color>\n",
-      "sourceFieldsSha256": "e784e25fd4e2474c743901f96b74707942288df080ce59cdcafec3dce8de52a6"
-    },
-    {
-      "id": 1284,
-      "name": "Silver-nut",
-      "info": "Silver Wall-nut is made of silver, and comes with higher Toughness.\n\n<color=black>Toughness: </color><color=#8B0000>6000</color>",
-      "introduce": "<align=left><color=black>\"I'm a valuable item,\" says Silver-nut, \"Handle me with care.\" After quitting his job at the bowling alley, he thought about starting the \"Nonferrous Metal Protection Association,\" but nothing came of it, as he'd spent all his money keeping his silver paint in perfect condition.</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Marigold</color>\n",
-      "sourceFieldsSha256": "2df03bc095db59d01999bc42c44bd392994316949d643bea04aa8dab4e13290c"
+      "id": 1323,
+      "name": "Stinky Pumpkin",
+      "info": "Stinky Pumpkin poisons and redirects biters to protect the plant inside.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000> Zombies that bite him will be poisoned for 10s, forced to change lanes and accumulate 1 Poison point.</color>",
+      "introduce": "<align=left><color=black>After countless revisions, Stinky Pumpkin is finally combat-ready. Compared to regular Garlic, it fixes issues like weak defense, space efficiency and inability to protect plants from projectiles. As for that smell… well, time to test everyone's endurance.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Garlic > Pumpkin</color>\n",
+      "sourceFieldsSha256": "51194625389fb1b5ba590f3cd3f3551c74276a005d12624c1492975f6bf3b728"
     },
     {
       "id": 1328,
@@ -283,6 +507,14 @@
       "introduce": "<align=left><color=black>\"Ugh, your taste stinks! I hate you two!\" cries the third head. Zombies think he's crying from his fellows' smell, but actually, it's just because of their terrible taste in music. \"We don't even have noses,\" the first head explains.\n\n-Written by silver fool</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Garlic</color>\n",
       "sourceFieldsSha256": "d3ede969e3420e1bfa75b866e5f937101a3d7bd3f6cd15f5972e957393b2ee70"
+    },
+    {
+      "id": 1334,
+      "name": "Sea-shell",
+      "info": "Sea-shell can regenerate some of its health at the cost of a Sea-shroom.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Land plant. Can be fed Sea-shroom seed packets to heal by 1/3 max HP.</color>",
+      "introduce": "<align=left><color=black>Once a star performer at the World Marine Life Festival and the pride of the Sea-shroom colony, Sea-shell can no longer float on water. Everything changed after that dreadful Halloween party. He wore a pumpkin head for the perfect performance, only to find he could never take it off again.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sea-shroom > Pumpkin</color>\n",
+      "sourceFieldsSha256": "5f0b2f2e89fdb065d62cb4364fe51a89de7ead76a7c844e6156a5c19fb71fff3"
     },
     {
       "id": 1385,
@@ -317,44 +549,12 @@
       "sourceFieldsSha256": "61c628dc48162787ba9e2c9c539211a0647ec7594278368c924f74dca478a938"
     },
     {
-      "id": 1209,
-      "name": "Kernel Morph",
-      "info": "Kernel Morph can fuse with metal objects and changes into the corresponding form based on the type of object.\n\n<color=black>Damage: </color><color=#8B0000>60/3s</color>\n<color=black>Special: </color><color=#8B0000>Has a 25% chance to throw a magnetic butter with 80 damage, and stuns the target for 4s. Can fuse with Bucket and Chrono Core.</color>",
-      "introduce": "<align=left><color=black>\"The elderly also need to learn to keep up with the times,\" the Kernel Morph said, \"This new force of magnetism has truly opened my eyes.\" Of course, there is a small problem; it always makes the neighbors think he's a scrap collector.</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult + Magnet-shroom</color>\n",
-      "sourceFieldsSha256": "d6f070bd3ce97e848077c0d17b35b57b1f5c8699f326a4379b7d0bd4a492014b"
-    },
-    {
-      "id": 1211,
-      "name": "Bolt-pult",
-      "info": "Bolt-pult throws Iron kernels or Iron butter that is miraculously effective against Type 1 armor.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Has a 25% chance to throw an Iron butter with 100 damage, which stuns the target for 4 seconds and removes their Type 1 armor instantly.</color>",
-      "introduce": "<align=left><color=black>Bolt-pult has been considering buying some anti-rust paint lately, as his butter always ends up with a bit of a rusty taste, which seriously hinders his ability to make butter cakes for his brothers. \"Butter with a rusty taste might only be good for fighting zombies.\"</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Kernel Morph</color>\n",
-      "sourceFieldsSha256": "719b0d0928e74b62c4684a363f82ca24247caf642f664d62f7f8f3794f997b05"
-    },
-    {
-      "id": 1280,
-      "name": "Slice-pult",
-      "info": "Slice-pult trades its splash damage for a smaller size, and its projectiles are twice as effective against shrunken zombies!\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Melon slices no longer do splash damage but deal double the damage to shrunken zombies.</color>",
-      "introduce": "<align=left><color=black>Slice-pults love to share, even with zombies. They chop their melons into small slices and toss them over. Strangely, zombies are terrible at catching them…</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult > Puff-shroom</color>\n",
-      "sourceFieldsSha256": "0762c48d57380890433bb4457cbf7ece3998c388cd1b3b54df273ed45abd466d"
-    },
-    {
-      "id": 1314,
-      "name": "Melon Morph",
-      "info": "Melon Morph can merge with metallic objects to gain new properties!\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000> Deals 2× damage to zombies with Type 1 Armor. Can fuse with Bucket and Chrono Core.</color>",
-      "introduce": "<align=left><color=black>Melon Morph used to work at the Electromagnetics Research Institute and once proposed a conjectured model of magnetic poles, suggesting that magnetic poles are distributed like watermelon seeds embedded in a watermelon. However, his theory was ignored, because he was only the institute's watermelon supplier.</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Magnet-shroom</color>\n",
-      "sourceFieldsSha256": "e90230f17786ff1d2f86571380feb948019949215a548c81bb17b86a56cc4943"
-    },
-    {
-      "id": 1315,
-      "name": "Metal-pult",
-      "info": "Metal-pult lobs melons that deal a very large amount of damage.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>200/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Deals 2× damage to zombies with Type 1 Armor.</color>",
-      "introduce": "<align=left><color=black>Covering his body in iron saved the Metal-pult from ending up at the fruit stall, but he still faces many troubles, like spending heavily on rust-proofing and constantly answering other curious plants: \"Are your leaves also made of iron? Can iron leaves be used as fruit knives?\"</color>",
-      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Melon Morph</color>\n",
-      "sourceFieldsSha256": "bc7351620e11519f63cf82ed5ba7e49e06c3c42e0fa2b6fabea785b34bd9868c"
+      "id": 1412,
+      "name": "Starshooter",
+      "info": "Starshooter fires star peas that split into multiple stars before impact.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles split into 5 star projectiles in all directions every 0.5s (first at 0.2s), up to 5 times.</color>",
+      "introduce": "<align=left><color=black>Starshooter is very proud of itself and believes it shines like a star in the sky. Although others tell it that it does not actually emit light capable of piercing fog or darkness, this does not affect its good mood, and it even helps decorate a city hall ceiling with a starry sky design.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter +Starfruit</color>\n",
+      "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
     },
     {
       "id": 1489,

@@ -245,6 +245,8 @@ bool Emit(Plant* plant,uint16_t kind,int row,uint8_t phase=0)
     p->mShadowY=static_cast<float>(board->GridToPixelY(plant->mPlantCol,row)+50);
     NativeProjectileData data; data.kind=kind;
     data.damage=FusionUsesSource41Plant(sourceKind)?FusionFindPlant(sourceKind)->damage:20; data.specialType=phase;
+    if(FusionUsesSource41Plant(sourceKind)&&
+       ((phase!=0&&phase!=kFusionThreeUpper&&phase!=kFusionThreeLower)||!PrepareNativeProjectileSource41(data,sourceKind,phase?2:0))){p->Die();return false;}
     if (kind==13) data.effectVariant=static_cast<uint8_t>(RandRangeInt(0,6));
     if (!AttachNativeTravelProjectile369(plant,p,data)) { p->Die(); return false; }
     LawnNet::NetTrace("Fusion native Batch projectile plant=%u kind=%u id=%u payload=%u row=%d phase=%u variant=%u damage=%d",
@@ -880,6 +882,7 @@ bool MoveNativeSource41Projectile(Projectile* p)
             if (!TryAdvanceFusionSplitProjectilePhase(x,-10.0,data->specialType,next)) { p->Die(); return true; }
             if (next!=data->specialType)
             {
+                if(data->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(p,0)){p->Die();return true;}
                 data->specialType=next; p->mMotionType=MOTION_STRAIGHT;
                 // New source payload identity retains its conversion stamp.
                 p->SyncFireballPresentationDirection();

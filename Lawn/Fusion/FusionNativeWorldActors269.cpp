@@ -286,31 +286,37 @@ bool ApplyNativeGarlic177Impact(Projectile* p,Zombie* target)
 {
     const auto* data=GetNativeProjectileData(p);if(!data||data->kind!=177)return false;
     if(!Playing(p)||p->mDead)return true;auto* b=p->mBoard;auto* app=p->mApp;
+    const uint64_t boardLifetime=GetNativeContextLifetimeSerial41(b);if(!boardLifetime)return true;
     const uint32_t projectileUID=b->mProjectiles.DataArrayGetID(p);const uint16_t projectileId=p->mNetId;
     const int row=target?target->mRow:p->mRow;const int damage=data->damage;
+    const bool source41=data->sourceRevision41;const int sourceReport=data->sourceFromType41;
+    if(source41&&target&&!CanApplyNativeSourceProjectileDamage41(p,target,0,damage,sourceReport,false))return true;
     const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
     PlayNativeGarlic177HitSound(p,target);
     struct Retire
     {
-        LawnApp* app;Board* board;uint32_t uid;uint16_t id;
+        LawnApp* app;Board* board;uint32_t uid;uint16_t id;uint64_t lifetime;
         ~Retire()
         {
-            if(app->mBoard!=board)return;
+            if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=lifetime)return;
             if(auto* current=board->mProjectiles.DataArrayTryToGet(uid);current&&!current->mDead&&current->mNetId==id)current->Die();
         }
-    } retire{app,b,projectileUID,projectileId};
+    } retire{app,b,projectileUID,projectileId,boardLifetime};
     SpawnNativeSourceEffect269(b,57,x,y,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true); // Cosmetic capacity drops never retry damage.
     if(target)
     {
-        const auto uid=b->mZombies.DataArrayGetID(target);target->TakeDamage(damage,0U);
-        if(app->mBoard!=b)return true;
+        const auto uid=b->mZombies.DataArrayGetID(target);
+        if(source41)
+        {if(!ApplyNativeSourceProjectileDamage41(p,target,0,damage,sourceReport,false))return true;}
+        else target->TakeDamage(damage,0U);
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=boardLifetime)return true;
         target=b->mZombies.DataArrayTryToGet(uid);if(!target||target->mDead)return true;
         if(!AddNativePoisonLevel41(target))return true;
         const auto* poison=GetNativeZombieActionData(target);
         if(poison&&(poison->poisonSource41?poison->poisonRemaining41>0:poison->poisonTicks>0))
         {float sx=0,sy=0;if(target->GetShadowCenter(sx,sy)&&SpawnNativeNormalMiasma41(b,target->mRow,sx,sy)==NativeMiasma41BirthResult::Rejected)return true;}
     }
-    if(app->mBoard==b)
+    if(app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==boardLifetime)
         if(auto* current=b->mProjectiles.DataArrayTryToGet(projectileUID);current&&!current->mDead&&current->mNetId==projectileId)
             LawnNet::NetSmokeObserveGarlic41Impact(current,target);
     return true;

@@ -398,6 +398,7 @@ void Source41StarBurst(Projectile* parent)
         // Source Free5 has the same free planar velocity contract as native
         // canonical Free2; preserve that explicit semantic mapping locally.
         auto data=inherited;data.kind=39;data.specialType=2;
+        if(inherited.sourceRevision41&&!PrepareNativeProjectileSource41(data,inherited.sourceFromType41,5)){complete=false;break;}
         auto* child=b->AddProjectile(int(x-20),int(y-20),parent->mRenderOrder,parent->mRow,PROJECTILE_PEA);
         if(!child){complete=false;break;}
         staged.push_back(child);child->mProjectileType=PROJECTILE_STAR;child->mMotionType=MOTION_STAR;

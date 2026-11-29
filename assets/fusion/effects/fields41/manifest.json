@@ -1,0 +1,543 @@
+{
+  "schema": 1,
+  "sourceVersion": "4.1",
+  "ownerScope": "nativeBoardField41",
+  "fields": [
+    {
+      "sourceSceneType": 18,
+      "nativeBackground": "BACKGROUND_1_DAY",
+      "sourcePrefab": "Resources/background/prefab/Snow.prefab",
+      "sourceModelSha256": "4e50b4b925746f2cd04a257ba29dc57a1022c37cf933e48b19fb1c6d60b6a46a",
+      "count": 2,
+      "validatedParticleComponents": [
+        198291844617409189,
+        199344419225485095,
+        198833703512093738,
+        199632746491512912
+      ],
+      "artSpritePathPrefix": "bg/",
+      "status": "Passed",
+      "sourceRows": 5,
+      "sourceColumns": 10
+    },
+    {
+      "sourceSceneType": 20,
+      "nativeBackground": "BACKGROUND_1_DAY",
+      "sourcePrefab": "Resources/background/prefab/Snow_6.prefab",
+      "sourceModelSha256": "9be237aa9150c8f0befdfbc6fe0b2ce37852cf404612bef5f06def8b6c04701b",
+      "count": 2,
+      "validatedParticleComponents": [
+        198107629493147155,
+        199833703512093738,
+        198726790013014859,
+        199436073260064126
+      ],
+      "artSpritePathPrefix": "bg/",
+      "status": "Passed",
+      "sourceRows": 6,
+      "sourceColumns": 10
+    },
+    {
+      "sourceSceneType": 40,
+      "nativeBackground": "BACKGROUND_2_NIGHT",
+      "sourcePrefab": "Resources/background/prefab/NightSnow.prefab",
+      "sourceModelSha256": "61f3b8372adbf12e94919787bfb8e05c1b8ebca94597b60a7b86eda995fbb686",
+      "count": 2,
+      "validatedParticleComponents": [
+        198217368724061974,
+        199089843903986396,
+        198060945828524476,
+        199900271049623953
+      ],
+      "artSpritePathPrefix": "Background/",
+      "status": "Passed",
+      "sourceRows": 5,
+      "sourceColumns": 10
+    }
+  ],
+  "bindings": [
+    {
+      "sourceSceneType": 18,
+      "sourceKind": 18,
+      "nativeBackground": "BACKGROUND_1_DAY",
+      "sourcePrefab": "Resources/background/prefab/Snow.prefab",
+      "sourcePrefabSha256": "f71648bcfc73ea98fbe22679601b3df756bd75b996affca603deaf937a141e34",
+      "sourceModelSha256": "4e50b4b925746f2cd04a257ba29dc57a1022c37cf933e48b19fb1c6d60b6a46a",
+      "sourceParticleFileId": 198291844617409189,
+      "sourceRendererFileId": 199344419225485095,
+      "serializedParticleSha256": "9da09250d16573e32d7e0df4f484bc45c9487af154f839da786f514d71a4d11b",
+      "serializedRendererSha256": "3e78474d782b70ef99356b7d501d4046be0129c274656ac8a45ae00d4dadd086",
+      "resourceKind": 7500,
+      "nodePath": "Snow",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "sourceHierarchy": [
+        {
+          "path": "",
+          "transformFileId": 4336590748365959,
+          "gameObjectFileId": 1709254077376921,
+          "serializedTransformSha256": "19a6c4c77cfa0083d91716895318ca581a96ee9f54ff3f87b33b20de8e0dddfc",
+          "serializedGameObjectSha256": "10a72709f020ccfea06662048f6ff381c91ad6845f5d68707f1ebb229d852412",
+          "position": {
+            "x": -10.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        },
+        {
+          "path": "Snow",
+          "transformFileId": 4967328832014496,
+          "gameObjectFileId": 1705390221481576,
+          "serializedTransformSha256": "8dc6f788e175cdffcd3213bc9d30adde0b000499d5047671514bdce6978c9174",
+          "serializedGameObjectSha256": "47b54d2efd64478746a5565393f34513934dd0941e0a84e46d65480e1cc3b291",
+          "position": {
+            "x": 14.11,
+            "y": 2.07,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        }
+      ],
+      "status": "Passed",
+      "sourceSortingLayerId": 0,
+      "sourceSortingOrder": 0,
+      "sourcePrewarm": true,
+      "sourceSimulationSpaceRaw": 0,
+      "sourceScalingModeRaw": 1
+    },
+    {
+      "sourceSceneType": 18,
+      "sourceKind": 18,
+      "nativeBackground": "BACKGROUND_1_DAY",
+      "sourcePrefab": "Resources/background/prefab/Snow.prefab",
+      "sourcePrefabSha256": "f71648bcfc73ea98fbe22679601b3df756bd75b996affca603deaf937a141e34",
+      "sourceModelSha256": "4e50b4b925746f2cd04a257ba29dc57a1022c37cf933e48b19fb1c6d60b6a46a",
+      "sourceParticleFileId": 198833703512093738,
+      "sourceRendererFileId": 199632746491512912,
+      "serializedParticleSha256": "4b0c1fb19d0cbb8249f49dcf4f5c073815a5ef770b2156d886e9334fcea06584",
+      "serializedRendererSha256": "f9cff43ff25c6ad41341a8f1d91d9bfe154f74a5f133797ec16d50e82d8c9dbf",
+      "resourceKind": 7501,
+      "nodePath": "Snow2",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": false,
+      "sourceHierarchy": [
+        {
+          "path": "",
+          "transformFileId": 4336590748365959,
+          "gameObjectFileId": 1709254077376921,
+          "serializedTransformSha256": "19a6c4c77cfa0083d91716895318ca581a96ee9f54ff3f87b33b20de8e0dddfc",
+          "serializedGameObjectSha256": "10a72709f020ccfea06662048f6ff381c91ad6845f5d68707f1ebb229d852412",
+          "position": {
+            "x": -10.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        },
+        {
+          "path": "Snow2",
+          "transformFileId": 4107629493147155,
+          "gameObjectFileId": 1977153420339851,
+          "serializedTransformSha256": "810f5121dbdcaa628e5594de9c3c761919ac44c6f1a1ed28bcc06eb0dab6ac67",
+          "serializedGameObjectSha256": "990519b32167b0083a412b40b16391f2bd0e3d9f9c3c769f609766e051b2ce25",
+          "position": {
+            "x": 14.11,
+            "y": 2.07,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        }
+      ],
+      "status": "Passed",
+      "sourceSortingLayerId": 0,
+      "sourceSortingOrder": 0,
+      "sourcePrewarm": false,
+      "sourceSimulationSpaceRaw": 0,
+      "sourceScalingModeRaw": 1
+    },
+    {
+      "sourceSceneType": 20,
+      "sourceKind": 20,
+      "nativeBackground": "BACKGROUND_1_DAY",
+      "sourcePrefab": "Resources/background/prefab/Snow_6.prefab",
+      "sourcePrefabSha256": "53d6027e152330cb2a5ea89e3cfe24827bf0f0e2984c9c79ffcd4729e288ac34",
+      "sourceModelSha256": "9be237aa9150c8f0befdfbc6fe0b2ce37852cf404612bef5f06def8b6c04701b",
+      "sourceParticleFileId": 198107629493147155,
+      "sourceRendererFileId": 199833703512093738,
+      "serializedParticleSha256": "dcab739f7601f09cbc3790a555cc0c133c6b2dea1c2cb43dd556c0e32188dbbb",
+      "serializedRendererSha256": "f9cff43ff25c6ad41341a8f1d91d9bfe154f74a5f133797ec16d50e82d8c9dbf",
+      "resourceKind": 7502,
+      "nodePath": "Snow",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "sourceHierarchy": [
+        {
+          "path": "",
+          "transformFileId": 4256069497284392,
+          "gameObjectFileId": 1709254077376921,
+          "serializedTransformSha256": "8934887ae12f68d9dde020a27de2f32dd4efa9fc668d9b205b6583514cc70713",
+          "serializedGameObjectSha256": "83592262e1ec714d25a0d6baeeeaeed78e2ea1d2c7dc7f32ace64aa9f6fbc516",
+          "position": {
+            "x": -10.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        },
+        {
+          "path": "Snow",
+          "transformFileId": 4919942235722503,
+          "gameObjectFileId": 1977153420339851,
+          "serializedTransformSha256": "b1cf7757d0a03b3c658522566978ec90672ea285ad5a0707c5d6350167f987fc",
+          "serializedGameObjectSha256": "82e6c681c0173c73cc6283fe357f1b365800f929cd148e82a2511b8ca295ef64",
+          "position": {
+            "x": 14.11,
+            "y": 2.07,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        }
+      ],
+      "status": "Passed",
+      "sourceSortingLayerId": 0,
+      "sourceSortingOrder": 0,
+      "sourcePrewarm": true,
+      "sourceSimulationSpaceRaw": 0,
+      "sourceScalingModeRaw": 1
+    },
+    {
+      "sourceSceneType": 20,
+      "sourceKind": 20,
+      "nativeBackground": "BACKGROUND_1_DAY",
+      "sourcePrefab": "Resources/background/prefab/Snow_6.prefab",
+      "sourcePrefabSha256": "53d6027e152330cb2a5ea89e3cfe24827bf0f0e2984c9c79ffcd4729e288ac34",
+      "sourceModelSha256": "9be237aa9150c8f0befdfbc6fe0b2ce37852cf404612bef5f06def8b6c04701b",
+      "sourceParticleFileId": 198726790013014859,
+      "sourceRendererFileId": 199436073260064126,
+      "serializedParticleSha256": "4908fdcbd750e3d9d5cfa5fd48536c8a197a883e1da837089fb5325d71205a06",
+      "serializedRendererSha256": "0efdb1898dbdb989b2aa05bcf3aa84ea38a5f61420ae0b218f8b803d49390a85",
+      "resourceKind": 7503,
+      "nodePath": "Snow2",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": false,
+      "sourceHierarchy": [
+        {
+          "path": "",
+          "transformFileId": 4256069497284392,
+          "gameObjectFileId": 1709254077376921,
+          "serializedTransformSha256": "8934887ae12f68d9dde020a27de2f32dd4efa9fc668d9b205b6583514cc70713",
+          "serializedGameObjectSha256": "83592262e1ec714d25a0d6baeeeaeed78e2ea1d2c7dc7f32ace64aa9f6fbc516",
+          "position": {
+            "x": -10.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        },
+        {
+          "path": "Snow2",
+          "transformFileId": 4719342369648492,
+          "gameObjectFileId": 1336590748365959,
+          "serializedTransformSha256": "f5d949727c0696ca6c1b98d64ff57774372c7aff7e602d2927df3d0ba216eaa0",
+          "serializedGameObjectSha256": "46183022db11e8ef75984389e19f62aaf5ac75a3315a2c2be821b64267d4c41a",
+          "position": {
+            "x": 14.11,
+            "y": 2.07,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        }
+      ],
+      "status": "Passed",
+      "sourceSortingLayerId": 0,
+      "sourceSortingOrder": 0,
+      "sourcePrewarm": false,
+      "sourceSimulationSpaceRaw": 0,
+      "sourceScalingModeRaw": 1
+    },
+    {
+      "sourceSceneType": 40,
+      "sourceKind": 40,
+      "nativeBackground": "BACKGROUND_2_NIGHT",
+      "sourcePrefab": "Resources/background/prefab/NightSnow.prefab",
+      "sourcePrefabSha256": "978960c8b3bf044eaf051a30f185ddfff29193efe94d4f5cade28aea819af9d6",
+      "sourceModelSha256": "61f3b8372adbf12e94919787bfb8e05c1b8ebca94597b60a7b86eda995fbb686",
+      "sourceParticleFileId": 198217368724061974,
+      "sourceRendererFileId": 199089843903986396,
+      "serializedParticleSha256": "cc332c80f3da6568b42d7b4eceb17dcdf3659701fd3655a0caeb26b5371704dc",
+      "serializedRendererSha256": "862af3011e06372c96ee3c3c7a8b662d798b8fbfbc129bb02eb4ebf81e1b240b",
+      "resourceKind": 7504,
+      "nodePath": "Snow",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": true,
+      "sourceHierarchy": [
+        {
+          "path": "",
+          "transformFileId": 4025901758691103,
+          "gameObjectFileId": 1709254077376921,
+          "serializedTransformSha256": "10d0d354a5ecc41c8ccf10e9d1cf119ecdefb6b51f17100b16c019d2d2f29b20",
+          "serializedGameObjectSha256": "79b37274d9d29c3f3f47058caa0ce0305420fa0ba82c9c96a7999d46217478a0",
+          "position": {
+            "x": -10.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        },
+        {
+          "path": "Snow",
+          "transformFileId": 4733206282342372,
+          "gameObjectFileId": 1589667821646929,
+          "serializedTransformSha256": "c62f0c967adb1181092547a6c75db01a170ad69ee663965ac63ba9ffcb11cb20",
+          "serializedGameObjectSha256": "f1a4c68d1f4493b0ea0315350ee2f395882b79db9f31adbbc2f934edb5880ce6",
+          "position": {
+            "x": 14.11,
+            "y": 2.07,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        }
+      ],
+      "status": "Passed",
+      "sourceSortingLayerId": 0,
+      "sourceSortingOrder": 0,
+      "sourcePrewarm": true,
+      "sourceSimulationSpaceRaw": 0,
+      "sourceScalingModeRaw": 1
+    },
+    {
+      "sourceSceneType": 40,
+      "sourceKind": 40,
+      "nativeBackground": "BACKGROUND_2_NIGHT",
+      "sourcePrefab": "Resources/background/prefab/NightSnow.prefab",
+      "sourcePrefabSha256": "978960c8b3bf044eaf051a30f185ddfff29193efe94d4f5cade28aea819af9d6",
+      "sourceModelSha256": "61f3b8372adbf12e94919787bfb8e05c1b8ebca94597b60a7b86eda995fbb686",
+      "sourceParticleFileId": 198060945828524476,
+      "sourceRendererFileId": 199900271049623953,
+      "serializedParticleSha256": "6b4c2a5460819d36b5a32f94f243d99b2f71e3da5d3b1258bc05830217b890fe",
+      "serializedRendererSha256": "42deeb82b65368a35bf058da615fa74cb237d74cbda03842d2452e0de27e0b55",
+      "resourceKind": 7505,
+      "nodePath": "Snow2",
+      "defaultNodeActive": true,
+      "defaultEmissionEnabled": false,
+      "sourceHierarchy": [
+        {
+          "path": "",
+          "transformFileId": 4025901758691103,
+          "gameObjectFileId": 1709254077376921,
+          "serializedTransformSha256": "10d0d354a5ecc41c8ccf10e9d1cf119ecdefb6b51f17100b16c019d2d2f29b20",
+          "serializedGameObjectSha256": "79b37274d9d29c3f3f47058caa0ce0305420fa0ba82c9c96a7999d46217478a0",
+          "position": {
+            "x": -10.0,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        },
+        {
+          "path": "Snow2",
+          "transformFileId": 4808113985169905,
+          "gameObjectFileId": 1372920208702427,
+          "serializedTransformSha256": "a8657ec4d190ab38fc4d37e8d5777b09577c426791567ef943dcfd8365e64b6a",
+          "serializedGameObjectSha256": "29355f534c7ed7728b9f465a6f1aea2a1c4d1c1ce14e768cc456444a329eefa4",
+          "position": {
+            "x": 14.11,
+            "y": 2.0699997,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": -0.0,
+            "y": -0.0,
+            "z": -0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "active": true
+        }
+      ],
+      "status": "Passed",
+      "sourceSortingLayerId": 0,
+      "sourceSortingOrder": 0,
+      "sourcePrewarm": false,
+      "sourceSimulationSpaceRaw": 0,
+      "sourceScalingModeRaw": 1
+    }
+  ],
+  "resources": [
+    {
+      "resourceKind": 7500,
+      "sourceKind": 18,
+      "package": "7500/effect.json",
+      "effectSha256": "68810da726fb3b27c08fb521d202efac591d700224a19eacb6409494d4589f78",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7501,
+      "sourceKind": 18,
+      "package": "7501/effect.json",
+      "effectSha256": "98d2a3776974b9629e3fae22524792ad4ef8ddb50a32e6ad19bf1df1d7ab14eb",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7502,
+      "sourceKind": 20,
+      "package": "7502/effect.json",
+      "effectSha256": "6843dbb9a5bf95d89066194ebb626f2bfd188613aa6fba9a82c3021db38b314e",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7503,
+      "sourceKind": 20,
+      "package": "7503/effect.json",
+      "effectSha256": "e7a5b1b1867b8b097db44a9896bc183df524888bfdfe67cbc21b27bfb0d8c726",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7504,
+      "sourceKind": 40,
+      "package": "7504/effect.json",
+      "effectSha256": "cb98892565072a592abc18a7e59db2aacfc1a111df1da045a8c16caf3d5c1710",
+      "status": "Passed"
+    },
+    {
+      "resourceKind": 7505,
+      "sourceKind": 40,
+      "package": "7505/effect.json",
+      "effectSha256": "ea228b7fc7b72f93e4e359b51732cdee27a670793151d3673a4f4c25bb799cda",
+      "status": "Passed"
+    }
+  ],
+  "nativeLoad": "Not executed",
+  "runtime": "Not executed",
+  "limits": [
+    "Existing native-alpha Sprite-Lit compatibility projection; compiled URP/HDR pipeline not equivalent",
+    "Native10ms particle integration/RNG differs from Unity; prewarm through native emitter initialization, actual phase/appearance pending native frames",
+    "Phase0 static field sprite composition retains all original art; native camera/grid alignment requires Root frame acceptance"
+  ]
+}

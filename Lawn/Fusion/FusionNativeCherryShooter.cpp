@@ -176,6 +176,7 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     data.damage = damage;
     data.sunOnHit = 0;
     data.specialType = emission ? emission->specialType : 0;
+    if(source41&&!PrepareNativeProjectileSource41(data,plantKind,data.specialType==1?7:0)){projectile->Die();return;}
     float groundX = 0.0f, groundY = 0.0f;
     projectile->mMotionType = data.specialType == 1 ? MOTION_BACKWARDS : MOTION_STRAIGHT;
     if (!GetNativeCherryShooterGroundAnchor(source, groundX, groundY) ||
@@ -237,6 +238,7 @@ bool UpdateNativeTimedPeaProjectileMotion(Projectile* projectile)
     { projectile->Die(); return true; }
     if (next != data->specialType)
     {
+        if(data->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(projectile,0)){projectile->Die();return true;}
         data->specialType = next;
         projectile->mMotionType = MOTION_STRAIGHT;
         data->lastTorchId = 0;

@@ -20,7 +20,7 @@ using namespace LawnFusion;
 using Json = nlohmann::json;
 namespace fs = std::filesystem;
 FusionAlmanac41TestResult result;
-constexpr int ids[] = {0,6,7,9,14,18,19,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1182,1319,1322,1412,1263,1284,1328,1385,1386,1387,1388,1209,1211,1280,1314,1315,1489,1490};
+constexpr int ids[] = {0,1,3,6,7,9,14,18,19,24,27,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1052,1053,1055,1058,1073,1088,1089,1112,1114,1125,1130,1133,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490};
 void Check(bool ok,const char* expression,int line)
 {
     ++result.mChecks;
@@ -182,8 +182,8 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
                 CHECK(translated&&source&&translated->nameUtf8==source->nameUtf8&&translated->infoUtf8==source->infoUtf8&&
                     translated->loreUtf8==source->loreUtf8&&translated->costUtf8==source->costUtf8);
             }
-            bool english=false;const auto* untouched=provider.Find(FusionPortraitGroup::Plants,1,&english);
-            CHECK(english&&untouched&&untouched->nameUtf8=="Legacy name 1");
+            bool english=false;const auto* untouched=provider.Find(FusionPortraitGroup::Plants,2,&english);
+            CHECK(english&&untouched&&untouched->nameUtf8=="Legacy name 2");
             const auto* zombie=provider.Find(FusionPortraitGroup::Zombies,0,&english);CHECK(english&&zombie&&zombie->infoUtf8=="Legacy info 0");
             CHECK(enZombies.at("entries").size()==3);
             for(const auto& row:enZombies.at("entries"))
@@ -251,7 +251,9 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             CHECK(!provider.LoadLocalized(f.root.string(),"en",path.string(),error));
             CHECK(error.find("English almanac source mismatch: plants/1000")!=std::string::npos);
             bool english=true;const auto* fallback=provider.Find(FusionPortraitGroup::Plants,1000,&english);
-            CHECK(!english&&fallback&&Matches(fallback,ruOverlay.at("entries").at(8)));
+            const Json* expected=nullptr;
+            for(const auto& row:ruOverlay.at("entries"))if(row.at("id")==1000)expected=&row;
+            CHECK(!english&&fallback&&expected&&Matches(fallback,*expected));
         });
         Test("LegacyRussianUsesReferenceHashBeforeOverlay",[&]
         {

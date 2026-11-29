@@ -1,12 +1,21 @@
 #pragma once
 #include <string>
-class Zombie;
+class Zombie;class Projectile;class Board;
 namespace LawnFusion
 {
 // Base GetDamage only; family virtual overrides/caps are applied by their
 // typed bridge after this result. Source212 protection respects fix/MC.
-bool ResolveNativeSourceBaseDamage315(Zombie*,int raw,bool fix,int& resolved);
-bool ApplyNativeSourceTypedDamage313(Zombie*,int sourceType,int raw,bool fix=false);
+bool ResolveNativeSourceBaseDamage315(Zombie*,int raw,bool fix,int& resolved,int sourceReportType=-1);
+bool ApplyNativeSourceTypedDamage313(Zombie*,int sourceType,int raw,bool fix=false,int sourceReportType=-1);
+bool InitializeNativeSource41DamageFacts(Zombie*);
+bool SetNativeSourceTakeDamageMultiplier41(Zombie*,float);
+bool SetNativeSourceFragileValue41(Zombie*,float);
+bool SetNativeSourceArmor41(Zombie*,float);
+bool SetNativeSourceFragile41(Zombie*,bool);
+bool NativeSourceDamage41WorldSupported(const Board*);
+// Whole operation preflight: run BEFORE Jala/particles/RNG in compiled callbacks.
+bool CanApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int raw,int fromType,bool fix);
+bool ApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int raw,int fromType,bool fix);
 // Genuine source Charred, with independent source shield damage and type12
 // fallback. No native18U/burn substitution and no native integer-HP threshold.
 bool CanApplyNativeSourceCharred315(Zombie*,int,std::string* error=nullptr);

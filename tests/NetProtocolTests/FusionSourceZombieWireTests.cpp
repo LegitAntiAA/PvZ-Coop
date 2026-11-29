@@ -30,7 +30,7 @@ void Check(bool condition,int line)
 }
 #define CHECK(condition) Check(!!(condition),__LINE__)
 constexpr uint32_t kEpoch = 19;
-constexpr size_t kHeaderBytes = kNativeFusionSnapshotHeaderBytes, kSourceRecordBytes = 60;
+constexpr size_t kHeaderBytes = kNativeFusionSnapshotHeaderBytes, kSourceRecordBytes = 73;
 // FNS30 empty tail AFTER sourceZombies, independently counted from the wire
 // contract:26 family-vector U16 counts (including Boss361), remainder Board
 // Bool+3I32+pending U16, GoldHypno Bool, source/extended ledger4x32 bits,

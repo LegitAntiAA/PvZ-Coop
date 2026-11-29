@@ -299,7 +299,15 @@
       1314,
       1315,
       1489,
-      1490
+      1490,
+      1200,
+      1235,
+      1278,
+      1283,
+      1289,
+      1311,
+      1323,
+      1334
     ],
     "zombies": [
       0,
@@ -397,8 +405,8 @@
   },
   "counts": {
     "plants": {
-      "ready": 298,
-      "total": 298,
+      "ready": 306,
+      "total": 306,
       "unsupported": 0
     },
     "zombies": {
@@ -429,17 +437,18 @@
       "1": {
         "id": 1,
         "package": "plants/1/animation.json",
-        "packageSha256": "640663379f1986fa7297380d6fe92b7c7de2346f68e64c4fab456d22eed7c4a8",
+        "packageSha256": "f851baa3fccac147f4b3d94d24c76a7ae3d76b896b916260c8e8b345b1f34852",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/sunflower/SunflowerPreview.prefab",
+        "sourcePrefab": "Resources/Plants/SunFlower/Sunflowerpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
           "maxX": 0.5565000116825103,
-          "maxY": 0.61075000166893,
+          "maxY": 0.6124999999999999,
           "minX": -0.5600000083446502,
-          "minY": -0.5932500183582305
+          "minY": -0.5915000200271606
         }
       },
       "10": {
@@ -902,48 +911,51 @@
       "1027": {
         "id": 1027,
         "package": "plants/1027/animation.json",
-        "packageSha256": "a9547e59511fdb54564ebd6b1f3007b5eab514f17b2948d7f2fab839075e2447",
+        "packageSha256": "42eb02ebebc8450f40601be8ff0cefd8d8077eddab16dc256b0ceef18f532194",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/tallnut/TallNutPreview.prefab",
+        "sourcePrefab": "Resources/Plants/TallNut/TallNutpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.5940000057220459,
-          "maxY": 0.8760000228881836,
-          "minX": -0.5940000057220459,
-          "minY": -0.8760000228881836
+          "maxX": 0.6,
+          "maxY": 0.8880000114440918,
+          "minX": -0.6,
+          "minY": -0.8880000114440918
         }
       },
       "1028": {
         "id": 1028,
         "package": "plants/1028/animation.json",
-        "packageSha256": "990e22a8522fe5e2c7e81a831ddfe7665166f9ee453d7561baf91d32d5d27663",
+        "packageSha256": "5990256dcd58e569efdf92d0591562621f0098e4cdd18ca5cbab22d692efc9e1",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/tallnut/TallNutFootballPreview.prefab",
+        "sourcePrefab": "Resources/Plants/TallNut/TallNutFootballpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.7065000057220459,
+          "maxX": 0.7079999685287476,
           "maxY": 0.9119999885559081,
-          "minX": -0.7065000057220459,
+          "minX": -0.7079999685287476,
           "minY": -0.9119999885559081
         }
       },
       "1029": {
         "id": 1029,
         "package": "plants/1029/animation.json",
-        "packageSha256": "b7567a9189964ade93e31e382e5c3c85516932fbf4244446e2490151e9a7c678",
+        "packageSha256": "746a6e028f9d013fec510d5e481be91142fbb3765cd34d62ebfdffa24ee2d6f7",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/wallnut/IronNutPreview.prefab",
+        "sourcePrefab": "Resources/Plants/WallNut/IronNutpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.5804999828338623,
+          "maxX": 0.5820000171661377,
           "maxY": 0.6239999771118164,
-          "minX": -0.5804999828338623,
+          "minX": -0.5820000171661377,
           "minY": -0.6239999771118164
         }
       },
@@ -1649,16 +1661,17 @@
       "1073": {
         "id": 1073,
         "package": "plants/1073/animation.json",
-        "packageSha256": "f5b7308d65e54448d7f2f3090c86ecb80e41ae2cd984aa718cb01f50dbefa6ba",
+        "packageSha256": "45084cae72765acad337d9be1bf86a0a6dbf0fd239902c109539b6d1f4268514",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/tallnut/TallFireNutPreview.prefab",
+        "sourcePrefab": "Resources/Plants/TallNut/TallFireNutpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.6915000200271606,
+          "maxX": 0.6959999799728394,
           "maxY": 1.0980000257492064,
-          "minX": -0.6915000200271606,
+          "minX": -0.6959999799728394,
           "minY": -1.0980000257492064
         }
       },
@@ -1889,33 +1902,35 @@
       "1088": {
         "id": 1088,
         "package": "plants/1088/animation.json",
-        "packageSha256": "7c79b2549023bb5e369c87d6b6e45149d6e841c2e2a52c6083c917042d08d4a9",
+        "packageSha256": "367a48a6cd65785b01ccc0fad4a399594c0466c61f50df4f4ddeaa9a982a3891",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pumpkin/cactuspumpkin/CactusPumpkinPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pumpkin/CactusPumpkin/CactusPumpkinpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.9674999713897705,
+          "maxX": 0.972000002861023,
           "maxY": 0.5880000114440918,
-          "minX": -0.9674999713897705,
+          "minX": -0.972000002861023,
           "minY": -0.5880000114440918
         }
       },
       "1089": {
         "id": 1089,
         "package": "plants/1089/animation.json",
-        "packageSha256": "385b1512d000d5cf0f48bedee18c37b8f8be2359e330d726b6a45204e3b45e36",
+        "packageSha256": "fd5cf56d6da9177d5c2a56a971bf59103a3e422d0a658d181eb19939f27e24f0",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pumpkin/starpumpkin/StarPumpkinPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pumpkin/StarPumpkin/StarPumpkinpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
           "maxX": 0.8760000228881836,
-          "maxY": 0.6285000085830689,
+          "maxY": 0.6299999713897705,
           "minX": -0.8760000228881836,
-          "minY": -0.6285000085830689
+          "minY": -0.6299999713897705
         }
       },
       "1090": {
@@ -2289,17 +2304,18 @@
       "1112": {
         "id": 1112,
         "package": "plants/1112/animation.json",
-        "packageSha256": "f84a5158fbbe1b5f1781dadefc37faa6b2bf2f25dbf72fd26cfa11c1a1f00816",
+        "packageSha256": "0f9dd437a30c3cab552538c3c80fd594fddfd27e452c3a37104d98f2a2edb341",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pot/cabbagepot/CabbagePotPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pot/CabbagePot/CabbagePotpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.6171000015735627,
-          "maxY": 0.5378999984264374,
-          "minX": -0.6171000015735627,
-          "minY": -0.5378999984264374
+          "maxX": 0.6203999984264374,
+          "maxY": 0.5411999952793122,
+          "minX": -0.6203999984264374,
+          "minY": -0.5411999952793122
         }
       },
       "1113": {
@@ -2321,17 +2337,18 @@
       "1114": {
         "id": 1114,
         "package": "plants/1114/animation.json",
-        "packageSha256": "9eeacb80d90e4d1dc0f29d90427ff175f769ec5cd398b5ba0309676ad8a97b68",
+        "packageSha256": "2cf92b9dc4a238b49d7dbbf295dbea5b7e92980af1d01665416db25dbf53c2a5",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pot/cornpot/CornPotPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pot/CornPot/CornPotpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.6799293279647828,
-          "maxY": 0.38523283481597903,
-          "minX": -0.5806706893444061,
-          "minY": -0.674067177772522
+          "maxX": 0.6834891200065613,
+          "maxY": 0.3888331460952759,
+          "minX": -0.5837108516693116,
+          "minY": -0.6803668570518494
         }
       },
       "1115": {
@@ -2497,16 +2514,17 @@
       "1125": {
         "id": 1125,
         "package": "plants/1125/animation.json",
-        "packageSha256": "6637c83fe6242fccebeca8cae7f27b23c3b1d2da62a6a3884a20de49eaca826f",
+        "packageSha256": "b7039c15dcb1539dc7fd2c98b22e77ac9fb56d9b25fec87ffde13808349c7578",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pot/melonpot/MelonPotPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pot/MelonPot/MelonPotpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.6962999653816223,
+          "maxX": 0.699599962234497,
           "maxY": 0.5346000015735627,
-          "minX": -0.6962999653816223,
+          "minX": -0.699599962234497,
           "minY": -0.5378999984264374
         }
       },
@@ -2577,17 +2595,18 @@
       "1130": {
         "id": 1130,
         "package": "plants/1130/animation.json",
-        "packageSha256": "2cce940ec7fc365fbb63dea62e9783382518726f8db8ebf65bacfbdf83fa3499",
+        "packageSha256": "d44ae41fe840bc16bdd22e64b89aa90aebfcc26386ca609c99a0fafc641d9e6f",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pot/garlicpot/GarlicPotPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pot/GarlicPot/GarlicPotpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.5824499952793122,
-          "maxY": 0.6253499937057495,
-          "minX": -0.5824499952793122,
-          "minY": -0.6253499937057495
+          "maxX": 0.5873999905586242,
+          "maxY": 0.6269999921321869,
+          "minX": -0.5873999905586242,
+          "minY": -0.6269999921321869
         }
       },
       "1131": {
@@ -2625,17 +2644,18 @@
       "1133": {
         "id": 1133,
         "package": "plants/1133/animation.json",
-        "packageSha256": "a9078954ac6458acb49b039937f54b72079a93f601920493486deeea8b8bf928",
+        "packageSha256": "c1c443b468a322470ff2bae5ebe6462fe9c8b594edeb5ba4538d6495ed428d54",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pot/umbrellapot/UmbrellaPotPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pot/UmbrellaPot/UmbrellaPotpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.7953000283241273,
-          "maxY": 0.6451500141620636,
-          "minX": -0.7953000283241273,
-          "minY": -0.5824499952793122
+          "maxX": 0.798600025177002,
+          "maxY": 0.6534000062942505,
+          "minX": -0.798600025177002,
+          "minY": -0.5807999968528748
         }
       },
       "1134": {
@@ -3490,16 +3510,17 @@
       "1187": {
         "id": 1187,
         "package": "plants/1187/animation.json",
-        "packageSha256": "0dd68fec1a006e4922f7774bc532c9f23881c95dd7c208b6cc7ac3d4575bd1f3",
+        "packageSha256": "8fd9fc47033c383dc5bb0a3a2c16f4ac691db64a13b3033546a8b4a28d5b039d",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/sunflower/moneysunflower/SilverSunflowerPreview.prefab",
+        "sourcePrefab": "Resources/Plants/SunFlower/MoneySunflower/SilverSunflowerpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.5512500166893005,
+          "maxX": 0.5530000150203704,
           "maxY": 0.5950000166893005,
-          "minX": -0.5512500166893005,
+          "minX": -0.5530000150203704,
           "minY": -0.5950000166893005
         }
       },
@@ -3522,11 +3543,12 @@
       "1189": {
         "id": 1189,
         "package": "plants/1189/animation.json",
-        "packageSha256": "e4ba53456238f12bfb7e5ce3160fd58e7f1bb6f3f881aa6182ae70b4bcad9f1e",
+        "packageSha256": "023643f07b1a054db59b71af716fdc6a603fd935fac05c3eeb0408b5fdc1d161",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/wallnut/icenut/IceNutPreview.prefab",
+        "sourcePrefab": "Resources/Plants/WallNut/IceNut/IceNutpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
           "maxX": 0.6945000171661376,
@@ -3599,6 +3621,23 @@
           "minY": -0.4420000046491623
         }
       },
+      "1200": {
+        "id": 1200,
+        "package": "plants/1200/animation.json",
+        "packageSha256": "3b9995f52575e275d34d728a72d62d8d8f5ab9d2b95473f85abc792b9014dd75",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/Pumpkin/ScaredyPumpkin/ScaredyPumpkinpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.7260000228881835,
+          "maxY": 0.4860000014305115,
+          "minX": -0.7170000314712525,
+          "minY": -0.4860000014305115
+        }
+      },
       "1209": {
         "id": 1209,
         "package": "plants/1209/animation.json",
@@ -3633,6 +3672,23 @@
           "minY": -0.4157517671585083
         }
       },
+      "1235": {
+        "id": 1235,
+        "package": "plants/1235/animation.json",
+        "packageSha256": "30283161f83e737c0c51b65b70cf8e05363c815e9c41b78949011f65e6730a4d",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/WallNut/FireNut/FireNutpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.6359999656677245,
+          "maxY": 0.7200000286102295,
+          "minX": -0.6359999656677245,
+          "minY": -0.7200000286102295
+        }
+      },
       "1263": {
         "id": 1263,
         "package": "plants/1263/animation.json",
@@ -3648,6 +3704,23 @@
           "maxY": 0.7200000286102295,
           "minX": -0.5940000057220459,
           "minY": -0.7200000286102295
+        }
+      },
+      "1278": {
+        "id": 1278,
+        "package": "plants/1278/animation.json",
+        "packageSha256": "85e0fb0fecf3f5d5d235130f04acbc6e76038de1b939ddf0bb6aea4ee82ea37c",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/WallNut/GarlicNut/GarlicNutpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.5399999856948853,
+          "maxY": 0.7440000057220458,
+          "minX": -0.5399999856948853,
+          "minY": -0.7440000057220458
         }
       },
       "1280": {
@@ -3667,6 +3740,23 @@
           "minY": -0.4270000100135803
         }
       },
+      "1283": {
+        "id": 1283,
+        "package": "plants/1283/animation.json",
+        "packageSha256": "5df7cfd4da25087836ad2ee03452d305f96c9a90bb78d554f993727498e7177f",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/TorchWood/NutTorch/TorchFireNutpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.5399999856948853,
+          "maxY": 0.6239999771118164,
+          "minX": -0.5399999856948853,
+          "minY": -0.6239999771118164
+        }
+      },
       "1284": {
         "id": 1284,
         "package": "plants/1284/animation.json",
@@ -3684,6 +3774,23 @@
           "minY": -0.6255000114440917
         }
       },
+      "1289": {
+        "id": 1289,
+        "package": "plants/1289/animation.json",
+        "packageSha256": "ce4186d04c057ba0e89bad30db29c6246a1f79de7e232839e266f0e3158a29f9",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/Pumpkin/TorchPumpkin/TorchFirePumpkinpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.7260000228881835,
+          "maxY": 0.48000000715255736,
+          "minX": -0.7170000314712525,
+          "minY": -0.48000000715255736
+        }
+      },
       "13": {
         "id": 13,
         "package": "plants/13/animation.json",
@@ -3698,6 +3805,23 @@
           "maxY": 0.714449987411499,
           "minX": -0.5906999874114991,
           "minY": -0.714449987411499
+        }
+      },
+      "1311": {
+        "id": 1311,
+        "package": "plants/1311/animation.json",
+        "packageSha256": "cc8a9a3a0add62f58de7d5e8a1f825b6d3dc09de7ef14cb3fcc255038f683f17",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/Pot/NutPot/NutPotpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.5939999842643738,
+          "maxY": 0.5477999889850617,
+          "minX": -0.5939999842643738,
+          "minY": -0.5477999889850617
         }
       },
       "1314": {
@@ -3768,6 +3892,23 @@
           "minY": -0.6256000065803529
         }
       },
+      "1323": {
+        "id": 1323,
+        "package": "plants/1323/animation.json",
+        "packageSha256": "37a7ab707b3725767578d3e6bbb5e04f06c51d9cc513f3fd842cf6719a762978",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/Pumpkin/GarlicPumpkin/GarlicPumpkinpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.7260000228881835,
+          "maxY": 0.48000000715255736,
+          "minX": -0.7170000314712525,
+          "minY": -0.48000000715255736
+        }
+      },
       "1328": {
         "id": 1328,
         "package": "plants/1328/animation.json",
@@ -3783,6 +3924,23 @@
           "maxY": 0.5612000131607056,
           "minX": -0.49680001974105836,
           "minY": -0.5612000131607056
+        }
+      },
+      "1334": {
+        "id": 1334,
+        "package": "plants/1334/animation.json",
+        "packageSha256": "2a4fa312d76fea7f4c03fe68693985d99c903ad3e00f8ffa2376783ef30908f0",
+        "publicAccepted": true,
+        "reason": null,
+        "sourcePrefab": "Resources/Plants/Pumpkin/SeaPumpkin/SeaPumpkinpreview.prefab",
+        "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
+        "status": "ready",
+        "visualBounds": {
+          "maxX": 0.8911736011505127,
+          "maxY": 0.33735204935073854,
+          "minX": -0.8488263845443725,
+          "minY": -0.6826479434967041
         }
       },
       "1385": {
@@ -4086,17 +4244,18 @@
       "24": {
         "id": 24,
         "package": "plants/24/animation.json",
-        "packageSha256": "b753c79cd99d0f2fb0dcba88d35b23078ac296e917b14211444910235815ddc2",
+        "packageSha256": "4c6ac0c7098122427d3ada4decf1e7c8224dac871e57fa9b67700b7fb6620850",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pumpkin/PumpkinPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pumpkin/Pumpkinpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
           "maxX": 0.7260000228881835,
-          "maxY": 0.4815000057220459,
+          "maxY": 0.4860000014305115,
           "minX": -0.7170000314712525,
-          "minY": -0.4815000057220459
+          "minY": -0.4860000014305115
         }
       },
       "241": {
@@ -4358,16 +4517,17 @@
       "27": {
         "id": 27,
         "package": "plants/27/animation.json",
-        "packageSha256": "03a858d422e310f577ec60eb4876714eaaa6437fedb8461559cf57ca3b264b83",
+        "packageSha256": "45c1b0ab3f50652dd8489cebfefffa46903a7d9dbf483de4014d816efd9ae18b",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/pot/PotPreview.prefab",
+        "sourcePrefab": "Resources/Plants/Pot/Potpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.5709000062942505,
+          "maxX": 0.5742000031471253,
           "maxY": 0.5280000078678131,
-          "minX": -0.5709000062942505,
+          "minX": -0.5742000031471253,
           "minY": -0.5280000078678131
         }
       },
@@ -4406,17 +4566,18 @@
       "3": {
         "id": 3,
         "package": "plants/3/animation.json",
-        "packageSha256": "6696353fda8492c30693216ca3b38126687a86a17c1029840da2355aa48ea98a",
+        "packageSha256": "46682025544bf490ca060a7af39285b4ea92bbf80a5c210e67f74effde78a9ab",
         "publicAccepted": true,
         "reason": null,
-        "sourcePrefab": "Resources/plants/wallnut/WallNutPreview.prefab",
+        "sourcePrefab": "Resources/Plants/WallNut/WallNutpreview.prefab",
         "sourceSpriteRendererFileId": null,
+        "sourceVersion": "4.1",
         "status": "ready",
         "visualBounds": {
-          "maxX": 0.5369999885559081,
-          "maxY": 0.6255000114440917,
-          "minX": -0.5369999885559081,
-          "minY": -0.6255000114440917
+          "maxX": 0.5399999856948853,
+          "maxY": 0.6299999713897705,
+          "minX": -0.5399999856948853,
+          "minY": -0.6299999713897705
         }
       },
       "30": {
@@ -6551,13 +6712,23 @@
   },
   "schema": 1,
   "source41Projection": {
-    "cohortSha256": "537473daf023e32277b422e31b42911d4094cdd794c9ff8ce410f1dcc0407735",
-    "nativePackageTableSha256": "5602b9813ecde27b94274ed2da170e755497e9febd4421be03859c5064a64bc0",
+    "cohortSha256": "80772bd784429cf8796d56f68be8a3eb070c886dbdec2d8f6b770ba20e9f0158",
+    "nativePackageTableSha256": "cf28d891bcfb676be57e33b1bce94f4718ec2ab09ad50e3ab3a457f1b58f2374",
     "plants": [
       {
         "kind": 0,
         "package": "portrait-source41-0",
         "sha256": "9ecb75372d01b80ad7e4d3cd5350dea37e54742ff188267acb6993490f39f69f"
+      },
+      {
+        "kind": 1,
+        "package": "portrait-source41-1",
+        "sha256": "f851baa3fccac147f4b3d94d24c76a7ae3d76b896b916260c8e8b345b1f34852"
+      },
+      {
+        "kind": 3,
+        "package": "portrait-source41-3",
+        "sha256": "46682025544bf490ca060a7af39285b4ea92bbf80a5c210e67f74effde78a9ab"
       },
       {
         "kind": 6,
@@ -6588,6 +6759,16 @@
         "kind": 19,
         "package": "portrait-batch-19",
         "sha256": "0103ba9c3ffcfd206c94a0226c19d98fc2089b649acc47286f4180bab28053b7"
+      },
+      {
+        "kind": 24,
+        "package": "portrait-source41-24",
+        "sha256": "4c6ac0c7098122427d3ada4decf1e7c8224dac871e57fa9b67700b7fb6620850"
+      },
+      {
+        "kind": 27,
+        "package": "portrait-source41-27",
+        "sha256": "45c1b0ab3f50652dd8489cebfefffa46903a7d9dbf483de4014d816efd9ae18b"
       },
       {
         "kind": 902,
@@ -6638,6 +6819,21 @@
         "kind": 1026,
         "package": "portrait-batch-1026",
         "sha256": "71c0f53f7c96116dcddeb588c006144f0114c56a3818b30365f106a1d3b64c4d"
+      },
+      {
+        "kind": 1027,
+        "package": "portrait-source41-1027",
+        "sha256": "42eb02ebebc8450f40601be8ff0cefd8d8077eddab16dc256b0ceef18f532194"
+      },
+      {
+        "kind": 1028,
+        "package": "portrait-source41-1028",
+        "sha256": "5990256dcd58e569efdf92d0591562621f0098e4cdd18ca5cbab22d692efc9e1"
+      },
+      {
+        "kind": 1029,
+        "package": "portrait-source41-1029",
+        "sha256": "746a6e028f9d013fec510d5e481be91142fbb3765cd34d62ebfdffa24ee2d6f7"
       },
       {
         "kind": 1032,
@@ -6695,9 +6891,64 @@
         "sha256": "a938b4eb5987565247e2461d6776678e690894bad6779a72aa19b2aa9c5fdb3a"
       },
       {
+        "kind": 1073,
+        "package": "portrait-source41-1073",
+        "sha256": "45084cae72765acad337d9be1bf86a0a6dbf0fd239902c109539b6d1f4268514"
+      },
+      {
+        "kind": 1088,
+        "package": "portrait-source41-1088",
+        "sha256": "367a48a6cd65785b01ccc0fad4a399594c0466c61f50df4f4ddeaa9a982a3891"
+      },
+      {
+        "kind": 1089,
+        "package": "portrait-source41-1089",
+        "sha256": "fd5cf56d6da9177d5c2a56a971bf59103a3e422d0a658d181eb19939f27e24f0"
+      },
+      {
+        "kind": 1112,
+        "package": "portrait-source41-1112",
+        "sha256": "0f9dd437a30c3cab552538c3c80fd594fddfd27e452c3a37104d98f2a2edb341"
+      },
+      {
+        "kind": 1114,
+        "package": "portrait-source41-1114",
+        "sha256": "2cf92b9dc4a238b49d7dbbf295dbea5b7e92980af1d01665416db25dbf53c2a5"
+      },
+      {
+        "kind": 1125,
+        "package": "portrait-source41-1125",
+        "sha256": "b7039c15dcb1539dc7fd2c98b22e77ac9fb56d9b25fec87ffde13808349c7578"
+      },
+      {
+        "kind": 1130,
+        "package": "portrait-source41-1130",
+        "sha256": "d44ae41fe840bc16bdd22e64b89aa90aebfcc26386ca609c99a0fafc641d9e6f"
+      },
+      {
+        "kind": 1133,
+        "package": "portrait-source41-1133",
+        "sha256": "c1c443b468a322470ff2bae5ebe6462fe9c8b594edeb5ba4538d6495ed428d54"
+      },
+      {
         "kind": 1182,
         "package": "portrait-batch-1182",
         "sha256": "07a26c7e2c8fed404c05837c81521995183ee49b9c9c628be8865f4969a2f6c8"
+      },
+      {
+        "kind": 1187,
+        "package": "portrait-source41-1187",
+        "sha256": "8fd9fc47033c383dc5bb0a3a2c16f4ac691db64a13b3033546a8b4a28d5b039d"
+      },
+      {
+        "kind": 1189,
+        "package": "portrait-source41-1189",
+        "sha256": "023643f07b1a054db59b71af716fdc6a603fd935fac05c3eeb0408b5fdc1d161"
+      },
+      {
+        "kind": 1200,
+        "package": "portrait-source41-1200",
+        "sha256": "3b9995f52575e275d34d728a72d62d8d8f5ab9d2b95473f85abc792b9014dd75"
       },
       {
         "kind": 1209,
@@ -6710,9 +6961,19 @@
         "sha256": "ec636c151a8e3a3d81b896b433949acd7bd6f12941a15f58cd6053a81860c094"
       },
       {
+        "kind": 1235,
+        "package": "portrait-source41-1235",
+        "sha256": "30283161f83e737c0c51b65b70cf8e05363c815e9c41b78949011f65e6730a4d"
+      },
+      {
         "kind": 1263,
         "package": "portrait-source41-1263",
         "sha256": "4888084e0f9e18b8331c41fd7f8eec24cc82b3defd26a99104e9482389c2d6b9"
+      },
+      {
+        "kind": 1278,
+        "package": "portrait-source41-1278",
+        "sha256": "85e0fb0fecf3f5d5d235130f04acbc6e76038de1b939ddf0bb6aea4ee82ea37c"
       },
       {
         "kind": 1280,
@@ -6720,9 +6981,24 @@
         "sha256": "ecfdbb12f63ac21db6f091a84b537c1c2b6803b36e4239cd582f5277a714d8a8"
       },
       {
+        "kind": 1283,
+        "package": "portrait-source41-1283",
+        "sha256": "5df7cfd4da25087836ad2ee03452d305f96c9a90bb78d554f993727498e7177f"
+      },
+      {
         "kind": 1284,
         "package": "portrait-source41-1284",
         "sha256": "ca3c57131bf397bd6246917327af92f65ea346071cd6a08464b9befd4ad9e38f"
+      },
+      {
+        "kind": 1289,
+        "package": "portrait-source41-1289",
+        "sha256": "ce4186d04c057ba0e89bad30db29c6246a1f79de7e232839e266f0e3158a29f9"
+      },
+      {
+        "kind": 1311,
+        "package": "portrait-source41-1311",
+        "sha256": "cc8a9a3a0add62f58de7d5e8a1f825b6d3dc09de7ef14cb3fcc255038f683f17"
       },
       {
         "kind": 1314,
@@ -6745,9 +7021,19 @@
         "sha256": "09e7fc9c8ec67e5f755d1e80093595d6ba29b83410f55b7c8191e1cb02bc6979"
       },
       {
+        "kind": 1323,
+        "package": "portrait-source41-1323",
+        "sha256": "37a7ab707b3725767578d3e6bbb5e04f06c51d9cc513f3fd842cf6719a762978"
+      },
+      {
         "kind": 1328,
         "package": "portrait-source41-1328",
         "sha256": "94af4a5e63fdbd7a9cdcd7963576b8b4e94736c0da5a6b5e982d2792da3beb7b"
+      },
+      {
+        "kind": 1334,
+        "package": "portrait-source41-1334",
+        "sha256": "2a4fa312d76fea7f4c03fe68693985d99c903ad3e00f8ffa2376783ef30908f0"
       },
       {
         "kind": 1385,
@@ -6794,12 +7080,16 @@
   },
   "sourceBinarySha256": "b19cfc30b2061514689a93191a979e76335dd02f5c12e550e1bb62de9578b94f",
   "staticOnly": true,
-  "textureBytes": 109273408,
-  "textureCount": 400,
+  "textureBytes": 112966871,
+  "textureCount": 425,
   "textures": {
     "plants/0/textures/8ace702f8a4d.png": {
       "bytes": 60320,
       "sha256": "8ace702f8a4d0d59cccfdd961596c6a3290c64ef324fa1bfc2b97015f5d32ad2"
+    },
+    "plants/1/textures/9adb42261581.png": {
+      "bytes": 99597,
+      "sha256": "9adb422615817d9e673fc6c0be96670971b57dd8ea10941878355b51e5f17471"
     },
     "plants/1000/textures/0d95576463c9.png": {
       "bytes": 249619,
@@ -6836,6 +7126,18 @@
     "plants/1026/textures/b538d9f71c5a.png": {
       "bytes": 102784,
       "sha256": "b538d9f71c5ab21c509c2456f6363ea5d330aeb71ac25db3e721c40262ec6a8a"
+    },
+    "plants/1027/textures/6442608f9ce0.png": {
+      "bytes": 15459,
+      "sha256": "6442608f9ce0d23fbe026efd08c0409f49a9d212799c523538d766ca21bf67cb"
+    },
+    "plants/1028/textures/aa457c5df559.png": {
+      "bytes": 196924,
+      "sha256": "aa457c5df5593462358edb753851dac9ff32f04fe179592e84b71a1fb8b6ea63"
+    },
+    "plants/1029/textures/53df39e97f34.png": {
+      "bytes": 140285,
+      "sha256": "53df39e97f347fa1e57288413c3b9e531a200010441ef69b1e9890448858181a"
     },
     "plants/1032/textures/727414a1ece2.png": {
       "bytes": 203624,
@@ -6881,9 +7183,53 @@
       "bytes": 172266,
       "sha256": "f9f2271bd5db99dedfa6109a461cdb8f5c5456b5f449cdad23e0ddf3734995ec"
     },
+    "plants/1073/textures/61e9ec45be14.png": {
+      "bytes": 234673,
+      "sha256": "61e9ec45be14379100b9586e738f7b1587c6194566d7537f593ea9b37aa38a5c"
+    },
+    "plants/1088/textures/2b53245c8379.png": {
+      "bytes": 229392,
+      "sha256": "2b53245c8379bec43529e68c659c9f373275bab1cdeff8e16bcf1de4b0d05ba4"
+    },
+    "plants/1089/textures/9f9bbbf7326b.png": {
+      "bytes": 216022,
+      "sha256": "9f9bbbf7326be8f2e2df4cf175fadbb9ffad8571a3224a5b51eb006fbbb8c5c5"
+    },
+    "plants/1112/textures/e6d85aaf6ead.png": {
+      "bytes": 112462,
+      "sha256": "e6d85aaf6ead6fc23484925391cc0746e7088c9460a47dd5fda6dd6d874091f1"
+    },
+    "plants/1114/textures/a115c1cf3951.png": {
+      "bytes": 120721,
+      "sha256": "a115c1cf3951d8e5da58f4482e393771f035394234729b38675d2cdf42291617"
+    },
+    "plants/1125/textures/398abdba5fd9.png": {
+      "bytes": 151580,
+      "sha256": "398abdba5fd9c7aeb93c46ac5b01b8bbd340fe4732104a0520d2438ab1ffb470"
+    },
+    "plants/1130/textures/5df5b5214f5c.png": {
+      "bytes": 137947,
+      "sha256": "5df5b5214f5cf23336bffc7fa8ca2eae000f6da788ba8d3bab67b949657edf3f"
+    },
+    "plants/1133/textures/bbd2f0d3eb67.png": {
+      "bytes": 147225,
+      "sha256": "bbd2f0d3eb67654c8c4bc24068b0271942b6d5d9b0d2890f3aab919f7b1d8570"
+    },
     "plants/1182/textures/53980abc45bf.png": {
       "bytes": 170416,
       "sha256": "53980abc45bf85e435f3425f44a444fca249942d4a9946701b6f1f048be1294a"
+    },
+    "plants/1187/textures/ea14fbd4ca24.png": {
+      "bytes": 116923,
+      "sha256": "ea14fbd4ca24fc8306503517eb40253100ba2c90e95fd2d4491435844a496c5b"
+    },
+    "plants/1189/textures/5cd9972593b7.png": {
+      "bytes": 273729,
+      "sha256": "5cd9972593b746d510e1bfb6dffaad2d98a25566507e01974805d04f34112073"
+    },
+    "plants/1200/textures/1f403c4ef3d2.png": {
+      "bytes": 156326,
+      "sha256": "1f403c4ef3d2cbc5553ee26c6b8820e42198cc7377e414fd7b5d9c7c2f01435b"
     },
     "plants/1209/textures/a3c8eb0cb388.png": {
       "bytes": 164004,
@@ -6893,17 +7239,37 @@
       "bytes": 159784,
       "sha256": "fe2c73f85a36814603ea8762fbca9583bd903889676ff52befc714349a9052b7"
     },
+    "plants/1235/textures/49d3f6ef721a.png": {
+      "bytes": 141282,
+      "sha256": "49d3f6ef721a489c9172ef3ae3f035bc2a478c2cc3d9e5b03f9a3b70e2929212"
+    },
     "plants/1263/textures/c15e90678377.png": {
       "bytes": 169378,
       "sha256": "c15e906783775e95da0e7b761117cb2d0a024125f33b5c394e8d9d076d530b70"
+    },
+    "plants/1278/textures/007309d8b3e2.png": {
+      "bytes": 152600,
+      "sha256": "007309d8b3e2b7db088276cf2d4fb47b94258a7c9241e0345621058a15dad871"
     },
     "plants/1280/textures/cb8b872ef2f2.png": {
       "bytes": 40958,
       "sha256": "cb8b872ef2f28871ffcb386269dfd255ade8e4df78c2e7727e3bbae71bbf5ba5"
     },
+    "plants/1283/textures/2ee15ad4f9af.png": {
+      "bytes": 96083,
+      "sha256": "2ee15ad4f9af4ee1fbed71d12126c051978ec266b18bc0b7adf9c7dd62b813cb"
+    },
     "plants/1284/textures/409c62a58db9.png": {
       "bytes": 738071,
       "sha256": "409c62a58db98f8338884d355d3934dae379f9e2bba703b65fdd7a264d8d8442"
+    },
+    "plants/1289/textures/f9993b05a519.png": {
+      "bytes": 119625,
+      "sha256": "f9993b05a519e75a9d385923b31154c5fe3bc312a4ad9febeeed2723fb60a9b7"
+    },
+    "plants/1311/textures/12654a54560e.png": {
+      "bytes": 119539,
+      "sha256": "12654a54560ed81e2f2f188f7fdfd41744be66b3deee28a8b376cddff62123b5"
     },
     "plants/1314/textures/716247232571.png": {
       "bytes": 156411,
@@ -6921,9 +7287,17 @@
       "bytes": 225429,
       "sha256": "4b0da06276faab7f8f5a51a178f7e962b50551643a885968526602b5ace750dd"
     },
+    "plants/1323/textures/b4279dd7758d.png": {
+      "bytes": 169016,
+      "sha256": "b4279dd7758d481ee24b656bbfa645f0c95aab3759f1a0ea689b18b5d117c768"
+    },
     "plants/1328/textures/b73219cb6c01.png": {
       "bytes": 177527,
       "sha256": "b73219cb6c01567d31a81fab9b7aacad24f21e6247082dab2753f4891f5c2995"
+    },
+    "plants/1334/textures/ef061cb964f0.png": {
+      "bytes": 194474,
+      "sha256": "ef061cb964f09796e08013f4554a71c16c30bb5c5510445daf737f93a341d4bc"
     },
     "plants/1385/textures/7042c3889cb7.png": {
       "bytes": 176312,
@@ -6964,6 +7338,18 @@
     "plants/19/textures/75308a33d712.png": {
       "bytes": 62129,
       "sha256": "75308a33d71270adfd160650e69fc789dc7f8930c39a74871524439ccc81ba43"
+    },
+    "plants/24/textures/f83a6dd0f20b.png": {
+      "bytes": 141532,
+      "sha256": "f83a6dd0f20b4032341f360de1f77c55ea58d1b08cb0425ab654679388dc152d"
+    },
+    "plants/27/textures/c5bcd1e0ce6e.png": {
+      "bytes": 97753,
+      "sha256": "c5bcd1e0ce6e15cc13ac192697646be6caf40d9ae6a5e13c3edc2d616b63b426"
+    },
+    "plants/3/textures/8035625851b3.png": {
+      "bytes": 112294,
+      "sha256": "8035625851b308a6a022e8055e8c3495d549cd4ca3ef3165dc828ec3ff049593"
     },
     "plants/6/textures/969ed3497ccf.png": {
       "bytes": 97928,

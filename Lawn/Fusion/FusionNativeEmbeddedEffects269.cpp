@@ -96,6 +96,13 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     const auto& families=manifest.at(field?"fields":zombie?"zombies":projectile?"projectiles":"plants");const char* key=field?"sourceSceneType":projectile?"modelKey":"kind";
     const auto plant=std::find_if(families.begin(),families.end(),[=](const Json& p){return p.at(key)==kind;});
     if(plant==families.end()||plant->at("status")!="Passed")throw std::runtime_error("source embedded particle family remains blocked");
+    const bool actor41=!field&&!projectile&&!zombie&&NativeActorParticleModelHash41(kind);
+    if(actor41)
+    {
+        std::ifstream input(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
+        if(!input||Digest(bytes)!=NativeActorParticleModelHash41(kind)||plant->at("sourceModelSha256")!=NativeActorParticleModelHash41(kind)||
+            manifest.at("ownerScope")!="nativeSource41OrdinaryDefenders"||manifest.at("sourceVersion")!="4.1")throw std::runtime_error("source41 ordinary actor exact model/scope differs");
+    }
     const bool snow=zombie&&(kind==55||kind==84||kind==85);
     if(snow)
     {
@@ -108,13 +115,17 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     }
     if(field)
     {
+        const bool field41=NativeField41ModelHash(kind)!=nullptr;
         const char* prefab=kind==1?"Resources/background/prefab/Night.prefab":kind==2?"Resources/background/prefab/Pool.prefab":
-            kind==3?"Resources/background/prefab/NightPool.prefab":kind==4?"Resources/background/prefab/Roof.prefab":nullptr;
-        const char* background=kind==1?"BACKGROUND_2_NIGHT":kind==2?"BACKGROUND_3_POOL":kind==3?"BACKGROUND_4_FOG":"BACKGROUND_5_ROOF";
+            kind==3?"Resources/background/prefab/NightPool.prefab":kind==4?"Resources/background/prefab/Roof.prefab":
+            kind==18?"Resources/background/prefab/Snow.prefab":kind==20?"Resources/background/prefab/Snow_6.prefab":kind==40?"Resources/background/prefab/NightSnow.prefab":nullptr;
+        const char* background=kind==1?"BACKGROUND_2_NIGHT":kind==2?"BACKGROUND_3_POOL":kind==3?"BACKGROUND_4_FOG":kind==4?"BACKGROUND_5_ROOF":kind==40?"BACKGROUND_2_NIGHT":"BACKGROUND_1_DAY";
         std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
-        if(!prefab||manifest.at("ownerScope")!="nativeBoardField277"||plant->at("nativeBackground").get<std::string>()!=background||
+        if(!prefab||manifest.at("ownerScope")!=(field41?"nativeBoardField41":"nativeBoardField277")||plant->at("nativeBackground").get<std::string>()!=background||
             model.at("sourcePrefab").get<std::string>()!=prefab||plant->at("sourcePrefab").get<std::string>()!=prefab||!file||Digest(bytes)!=plant->at("sourceModelSha256").get<std::string>())
             throw std::runtime_error("source field model identity differs");
+        if(field41&&(manifest.at("sourceVersion")!="4.1"||Digest(bytes)!=NativeField41ModelHash(kind)||plant->at("count")!=2))
+            throw std::runtime_error("source41 field pinned model/count differs");
     }
     std::map<std::pair<int,int64_t>,std::string> actual;
     for(const auto& component:model.at("nonRenderingComponents"))
@@ -157,13 +168,26 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
         const auto relative=std::filesystem::path(resource->at("package").get<std::string>());if(relative.is_absolute()||relative.lexically_normal().string().find("..")!=std::string::npos)throw std::runtime_error("invalid embedded particle resource path");
         binding.package=(std::filesystem::path(manifestPath).parent_path()/relative).string();std::ifstream file(binding.package,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!file||Digest(bytes)!=resource->at("effectSha256").get<std::string>())throw std::runtime_error("compiled source particle resource hash differs");
+        if(actor41)
+        {
+            const auto* profile=FindNativeActorParticle41(uint16_t(id));const Json effect=Json::parse(bytes);
+            if(!profile||profile->kind!=kind||profile->component!=ps||profile->renderer!=renderer||binding.path!=profile->node||
+                resource->at("effectSha256")!=profile->effectSha||effect.at("sourceKind")!=kind||effect.at("sourceComponentIds")!=Json::array({ps})||
+                effect.at("sourcePrefab")!=model.at("sourcePrefab")||effect.at("emitters").size()!=1||effect.at("emitters").at(0).at("sourceStopAction")!=2)
+                throw std::runtime_error("source41 ordinary actor PS/cache/source identity differs");
+        }
         if(field)
         {
-            const Json effect=Json::parse(bytes);const auto& rectangle=effect.at("emitters").at(0).at("shape").at("projectedRectangle");
+            const Json effect=Json::parse(bytes);const auto& shape=effect.at("emitters").at(0).at("shape");
+            const bool field41=NativeField41ModelHash(kind)!=nullptr;
+            const auto* profile=field41?FindNativeField41Particle(uint16_t(id)):nullptr;
+            if(field41&&(!profile||profile->scene!=kind||profile->component!=ps||binding.path!=profile->node||resource->at("effectSha256")!=profile->effectSha||shape.at("type")!=12))
+                throw std::runtime_error("source41 field scene/cache/component identity differs");
+            const auto& rectangle=shape.at(field41?"projectedEdge":"projectedRectangle");
             if(entry.at("sourceModelSha256")!=plant->at("sourceModelSha256")||
                 rectangle.at("sourceModelSha256")!=plant->at("sourceModelSha256")||
                 effect.at("sourceComponentIds")!=Json::array({ps})||effect.at("sourcePrefab")!=model.at("sourcePrefab")||
-                effect.at("sourceKind")!=id||!effect.at("ignoredBindings").empty()||!effect.at("deferredComponents").empty()||
+                effect.at("sourceKind")!=(field41?int(kind):id)||!effect.at("ignoredBindings").empty()||!effect.at("deferredComponents").empty()||
                 rectangle.at("sourcePrefabSha256")!=entry.at("sourcePrefabSha256")||effect.at("sourcePrefabSha256")!=entry.at("sourcePrefabSha256"))
                 throw std::runtime_error("source field particle/model proof differs");
             const auto& chain=entry.at("sourceHierarchy");
@@ -198,6 +222,7 @@ struct NativeEmbeddedEffects269::Impl
     LawnApp* app=nullptr;TodParticleHolder* holder=nullptr;
     std::map<uint16_t,std::vector<Binding>> bindings;
     std::map<std::pair<uint32_t,int64_t>,Lease> leases;
+    std::set<std::tuple<uint32_t,uint16_t,uint32_t,int64_t>> retiredActor41;
     std::map<uint32_t,std::pair<uint32_t,uint16_t>> capturedOwners314; // actual ownerLocalUID -> captureToken/kind.
     std::map<std::tuple<uint32_t,uint32_t,uint16_t,int64_t>,Lease> capturedLeases314;
 
@@ -208,6 +233,7 @@ struct NativeEmbeddedEffects269::Impl
     std::map<std::tuple<uint32_t,uint16_t,int64_t>,Lease> derivedPlantLeases;
     std::map<uint16_t,std::vector<Binding>> zombieBindings;
     std::map<uint16_t,std::vector<Binding>> fieldBindings;
+    std::map<uint16_t,Lease> fieldLeases41;uint64_t fieldOwnerSerial41=0;uint16_t fieldScene41=0;
     uint16_t fieldScene=0,fieldResource=0;uint32_t fieldSystem=0;float fieldX=0,fieldY=0;
     std::map<std::tuple<uint32_t,uint16_t,int64_t>,Lease> zombieLeases;
     // Separate from actor-owned polling leases: a reliable loss can arrive
@@ -221,18 +247,19 @@ struct NativeEmbeddedEffects269::Impl
     TodParticleSystem* System(uint32_t id) const
     {return id&&app&&app->mEffectSystem&&app->mEffectSystem->mParticleHolder==holder?app->ParticleTryToGet(static_cast<ParticleSystemID>(id)):nullptr;}
     void Kill(Lease& lease){if(auto* system=System(lease.system))system->ParticleSystemDie();lease.system=0;}
+    void StopField41(){for(auto& p:fieldLeases41)Kill(p.second);fieldLeases41.clear();fieldOwnerSerial41=0;fieldScene41=0;}
     void StopField(){if(auto* system=System(fieldSystem))system->ParticleSystemDie();fieldScene=fieldResource=0;fieldSystem=0;fieldX=fieldY=0;}
     bool Valid(Board* board) const{return board&&app&&app->mBoard==board&&board->mApp==app&&IsNativeFusionBoard(board)&&app->mEffectSystem&&app->mEffectSystem->mParticleHolder==holder&&holder;}
 };
 NativeEmbeddedEffects269::NativeEmbeddedEffects269(LawnApp* app):mImpl(std::make_unique<Impl>())
 {mImpl->app=app;mImpl->holder=app&&app->mEffectSystem?app->mEffectSystem->mParticleHolder:nullptr;}
-NativeEmbeddedEffects269::~NativeEmbeddedEffects269(){mImpl->StopField();for(auto& entry:mImpl->leases)mImpl->Kill(entry.second);for(auto& entry:mImpl->capturedLeases314)mImpl->Kill(entry.second);for(auto& entry:mImpl->projectileLeases)mImpl->Kill(entry.second);for(auto& entry:mImpl->derivedPlantLeases)mImpl->Kill(entry.second);for(auto& entry:mImpl->zombieLeases)mImpl->Kill(entry.second);for(auto& entry:mImpl->limbEvents)if(auto* system=mImpl->System(entry.second))system->ParticleSystemDie();}
+NativeEmbeddedEffects269::~NativeEmbeddedEffects269(){mImpl->StopField41();mImpl->StopField();for(auto& entry:mImpl->leases)mImpl->Kill(entry.second);for(auto& entry:mImpl->capturedLeases314)mImpl->Kill(entry.second);for(auto& entry:mImpl->projectileLeases)mImpl->Kill(entry.second);for(auto& entry:mImpl->derivedPlantLeases)mImpl->Kill(entry.second);for(auto& entry:mImpl->zombieLeases)mImpl->Kill(entry.second);for(auto& entry:mImpl->limbEvents)if(auto* system=mImpl->System(entry.second))system->ParticleSystemDie();}
 bool NativeEmbeddedEffects269::Ensure(Board* board,uint16_t kind,const std::string& model,const std::string& manifest,std::string& error)
 {
     try
     {
         if(!mImpl->Valid(board))throw std::runtime_error("native embedded particle board unavailable");if(mImpl->bindings.contains(kind)){error.clear();return true;}
-        auto bindings=LoadBindings(kind,model,manifest);for(auto& binding:bindings){binding.definition=EnsureNativeEmbeddedParticle269Resource(board,binding.resource,binding.package,error);if(!binding.definition)return false;}
+        auto bindings=LoadBindings(kind,model,manifest);for(auto& binding:bindings){binding.definition=FindNativeActorParticle41(binding.resource)?EnsureNativeActor41ParticleResource(board,binding.resource,binding.package,error):EnsureNativeEmbeddedParticle269Resource(board,binding.resource,binding.package,error);if(!binding.definition)return false;}
         mImpl->bindings.emplace(kind,std::move(bindings));error.clear();return true;
     }
     catch(const std::exception& ex){error=ex.what();return false;}
@@ -267,14 +294,17 @@ bool NativeEmbeddedEffects269::EnsureField277(Board* board,uint16_t scene,const 
     try
     {
         if(!mImpl->Valid(board))throw std::runtime_error("native field particle Board unavailable");
-        if(!((scene==1&&board->mBackground==BACKGROUND_2_NIGHT)||(scene==2&&board->mBackground==BACKGROUND_3_POOL)||
+        uint16_t actualScene=0;const bool field41=NativeField41ModelHash(scene)!=nullptr;
+        const bool actualField41=field41&&QueryNativeSourceCampaignScene41(board,actualScene)&&actualScene==scene&&
+            board->mBackground==(scene==40?BACKGROUND_2_NIGHT:BACKGROUND_1_DAY)&&GetNativeFusionRowCount(board)==(scene==20?6:5);
+        if(!(actualField41||(scene==1&&board->mBackground==BACKGROUND_2_NIGHT)||(scene==2&&board->mBackground==BACKGROUND_3_POOL)||
              (scene==3&&board->mBackground==BACKGROUND_4_FOG)||(scene==4&&board->mBackground==BACKGROUND_5_ROOF)))
             throw std::runtime_error("native field scene/background differs");
         auto found=mImpl->fieldBindings.find(scene);
         if(found==mImpl->fieldBindings.end())
         {
             auto bindings=LoadBindings(scene,model,manifest,false,false,true);
-            for(auto& binding:bindings){binding.definition=EnsureNativeEmbeddedParticle269Resource(board,binding.resource,binding.package,error);if(!binding.definition)return false;}
+            for(auto& binding:bindings){binding.definition=field41?EnsureNativeField41ParticleResource(board,binding.resource,binding.package,error):EnsureNativeEmbeddedParticle269Resource(board,binding.resource,binding.package,error);if(!binding.definition)return false;}
             found=mImpl->fieldBindings.emplace(scene,std::move(bindings)).first;
         }
         for(const auto& b:found->second){proof.push_back(b.component);proof.push_back(b.renderer);}
@@ -282,11 +312,53 @@ bool NativeEmbeddedEffects269::EnsureField277(Board* board,uint16_t scene,const 
     }
     catch(const std::exception& e){error=e.what();return false;}
 }
+bool NativeEmbeddedEffects269::ActorResourceAdmitted41(uint16_t resource) const
+{
+    const auto* profile=FindNativeActorParticle41(resource);if(!profile)return false;
+    const auto owner=mImpl->bindings.find(profile->kind);if(owner==mImpl->bindings.end())return false;
+    return std::any_of(owner->second.begin(),owner->second.end(),[&](const Binding& b){return b.resource==resource&&b.component==profile->component&&b.definition;});
+}
 bool NativeEmbeddedEffects269::FieldResourceAdmitted277(uint16_t resource) const
 {
+    if(const auto* profile=FindNativeField41Particle(resource))
+    {
+        const auto found=mImpl->fieldBindings.find(profile->scene);
+        return found!=mImpl->fieldBindings.end()&&found->second.size()==2&&
+            std::any_of(found->second.begin(),found->second.end(),[&](const Binding& b){return b.resource==resource&&b.component==profile->component&&b.definition;});
+    }
     const auto found=mImpl->fieldBindings.find(resource==6000?2:resource==6001?3:0);
     return (resource==6000||resource==6001)&&found!=mImpl->fieldBindings.end()&&found->second.size()==1&&
         found->second.front().resource==resource&&found->second.front().definition;
+}
+void NativeEmbeddedEffects269::ReconcileField41(Board* board,uint16_t scene,std::span<const NativeField41ParticleAnchor> anchors,int order)
+{
+    uint16_t actual=0;const uint64_t serial=GetNativeContextLifetimeSerial41(board);
+    if(!mImpl->Valid(board)||!serial||!NativeField41ModelHash(scene)||!QueryNativeSourceCampaignScene41(board,actual)||actual!=scene||anchors.size()!=2)
+    {mImpl->StopField41();return;}
+    const auto found=mImpl->fieldBindings.find(scene);
+    if(found==mImpl->fieldBindings.end()||found->second.size()!=2){mImpl->StopField41();return;}
+    for(const auto& b:found->second)
+    {
+        const auto count=std::count_if(anchors.begin(),anchors.end(),[&](const auto& a){return a.component==b.component&&std::isfinite(a.x)&&std::isfinite(a.y);});
+        if(count!=1){mImpl->StopField41();return;}
+    }
+    if(mImpl->fieldOwnerSerial41!=serial||mImpl->fieldScene41!=scene)mImpl->StopField41();
+    mImpl->fieldOwnerSerial41=serial;mImpl->fieldScene41=scene;
+    for(const auto& b:found->second)
+    {
+        const auto& a=*std::find_if(anchors.begin(),anchors.end(),[&](const auto& a){return a.component==b.component;});
+        auto& lease=mImpl->fieldLeases41[b.resource];
+        if(!a.active){mImpl->Kill(lease);continue;}
+        auto* system=mImpl->System(lease.system);
+        if(!system||system->mDead)
+        {
+            system=CreateNativeEmbeddedParticle269System(board,b.resource,b.definition,a.x,a.y,order,b.emission);
+            if(system&&!b.definition->PrewarmSource41(system)){system->ParticleSystemDie();system=nullptr;}
+            lease.system=system?uint32_t(mImpl->app->ParticleGetID(system)):0;
+            if(system)LawnNet::NetTrace("Fusion field41 particle born scene=%u resource=%u component=%lld system=%u localOnly=1",scene,b.resource,static_cast<long long>(b.component),lease.system);
+        }
+        if(system){system->mDontUpdate=board->mPaused;system->mRenderOrder=order;system->SystemMove(a.x,a.y);}
+    }
 }
 void NativeEmbeddedEffects269::ReconcileField277(Board* board,uint16_t scene,bool enabled,float x,float y,int order)
 {
@@ -396,7 +468,7 @@ void NativeEmbeddedEffects269::Update(Board* board)
     // current immutable projection definition on the real native update phase.
     for(auto& entry:mImpl->bindings)for(auto& binding:entry.second)
     {
-        std::string error;auto* definition=EnsureNativeEmbeddedParticle269Resource(board,binding.resource,binding.package,error);
+        std::string error;auto* definition=FindNativeActorParticle41(binding.resource)?EnsureNativeActor41ParticleResource(board,binding.resource,binding.package,error):EnsureNativeEmbeddedParticle269Resource(board,binding.resource,binding.package,error);
         if(definition==binding.definition)continue;
         for(auto& held:mImpl->leases)if(held.first.second==binding.component)
         {
@@ -404,6 +476,11 @@ void NativeEmbeddedEffects269::Update(Board* board)
             if(data&&data->kind==entry.first){mImpl->Kill(held.second);held.second.active=false;}
         }
         binding.definition=definition; // Failed projection admission cannot use old geometry.
+    }
+    for(auto it=mImpl->retiredActor41.begin();it!=mImpl->retiredActor41.end();)
+    {
+        const auto* owner=board->mPlants.DataArrayTryToGet(std::get<0>(*it));const auto* data=owner?GetNativePlantData(owner):nullptr;
+        if(!data||data->kind!=std::get<1>(*it)||data->instanceToken!=std::get<2>(*it))it=mImpl->retiredActor41.erase(it);else ++it;
     }
     std::set<std::pair<uint32_t,int64_t>> observed;Plant* plant=nullptr;const auto* context=GetNativeContext(board);
     while(board->IteratePlants(plant))
@@ -415,6 +492,13 @@ void NativeEmbeddedEffects269::Update(Board* board)
         {
             const auto key=std::make_pair(generation,binding.component);observed.insert(key);auto& lease=mImpl->leases[key];bool active=false;float x=0,y=0;
             if(!binding.definition){mImpl->Kill(lease);lease.active=false;continue;}
+            const auto retiredKey=std::make_tuple(generation,data->kind,data->instanceToken,binding.component);
+            if(FindNativeActorParticle41(binding.resource))
+            {
+                const auto* previous=mImpl->System(lease.system);
+                if(lease.active&&lease.system&&(!previous||previous->mDead))mImpl->retiredActor41.insert(retiredKey);
+                if(mImpl->retiredActor41.contains(retiredKey)){mImpl->Kill(lease);lease.active=false;continue;}
+            }
             if(!GetNativeSourcePlantNodeActivity(plant,binding.path.c_str(),active)||!GetNativeSourcePlantNodePoint(plant,binding.path.c_str(),x,y)||!std::isfinite(x)||!std::isfinite(y))active=false;
             if(!active){mImpl->Kill(lease);lease.active=false;lease.stopped=false;continue;}
             const bool emission=lease.emission<0?binding.emission:lease.emission!=0;active=active&&!lease.stopped;

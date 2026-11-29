@@ -1,4 +1,5 @@
 #include "Fusion/FusionPerf377.h"
+#include "Fusion/FusionNativeDefender.h"
 #include "Fusion/FusionNativeTravelConsumers369.h"
 #include "ModText.h"
 #include "Fusion/FusionNativeTravelBuff369.h"
@@ -3079,6 +3080,7 @@ Plant* Board::NewPlant(int theGridX, int theGridY, SeedType theSeedType, SeedTyp
 	if (LawnFusion::IsNativeFusionBoard(this) && !IsValidGridCell(theGridX, theGridY)) return nullptr;
 	if (LawnFusion::IsNativeFusionBoard(this) && theFusionData && theFusionData->kind != LawnFusion::kFusionNoPlant)
 	{
+        if(!mApp->NetIsClient()&&!LawnFusion::CanApplyNativeSource41Defender(this,theFusionData->kind))return nullptr;
         if(!mApp->NetIsClient()&&LawnFusion::IsNativeSource41GarlicKind(theFusionData->kind)&&
            !LawnFusion::NativePoison41WorldSupported(this))return nullptr;
         if(!mApp->NetIsClient()&&theFusionData->kind==1056&&(!LawnFusion::EnsureNativeLastPlants269TorchConversions(this)||

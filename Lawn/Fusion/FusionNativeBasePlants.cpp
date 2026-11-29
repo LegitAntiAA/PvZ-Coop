@@ -479,6 +479,7 @@ void CreateNativePuffProjectile(Plant* plant, Projectile* projectile)
     const auto* source=GetNativePlantData(plant);
     if (!HostPlant(plant) || !source || (source->kind!=6&&source->kind!=19) || !projectile) return;
     NativeProjectileData data; data.kind = 9;
+    if(FusionUsesSource41Plant(source->kind)&&!PrepareNativeProjectileSource41(data,source->kind,1)){projectile->Die();return;}
     if (!AttachNativeTravelProjectile369(plant,projectile,data)) { projectile->Die(); return; }
     // Preserve real native Puff muzzle/FX/art. Only physics and source identity
     // change; the native40x40 logical centre is still (posX+20,posY+posZ+20).

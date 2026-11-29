@@ -89,12 +89,14 @@ FusionMoneyTestResult RunFusionMoneyTests()
         CHECK(!TryGetFusionProducerInitialTicks(*profile,7.01f,ticks) && ticks==77);
     }
     struct OldProducer { uint16_t kind; int maximum; };
-    for (const auto sample : {OldProducer{1,2701},OldProducer{1000,2701},OldProducer{1006,1701},OldProducer{1033,2201}})
+    for (const auto sample : {OldProducer{1,2625},OldProducer{1000,2701},OldProducer{1006,1701},OldProducer{1033,2201}})
     {
         const auto* profile=FindFusionProducerProfile(sample.kind); int ticks=77;
         CHECK(profile && profile->mode==FusionProducerMode::Sun && FusionProducerMaximumTicks(sample.kind)==sample.maximum);
         CHECK(profile && TryGetFusionProducerInitialTicks(*profile,4,ticks) && ticks==401);
-        CHECK(profile && TryGetFusionProducerCycleTicks(*profile,2,ticks) && ticks==sample.maximum);
+        if(profile&&FusionProducerUsesSource41Cycle(*profile))
+            CHECK(TryGetFusionProducerCycleTicks(*profile,1.05f,ticks) && ticks==sample.maximum);
+        else CHECK(profile && TryGetFusionProducerCycleTicks(*profile,2,ticks) && ticks==sample.maximum);
     }
     CHECK(FusionProducerMaximumTicks(65535)==0);
 

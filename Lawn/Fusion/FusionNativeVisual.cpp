@@ -1,4 +1,5 @@
 #include "FusionNativeVisual.h"
+#include "FusionSourceField41.h"
 #include "FusionPerf377.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeCapturedSourcePlant314.h"
@@ -8,6 +9,7 @@
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeLobber.h"
+#include "FusionGeneratedKernel41Rules.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeRecipientShooters.h"
@@ -106,10 +108,10 @@ float FieldX(float sourceX) { return 76.0f+(sourceX+4.8f)*kFieldPixelsX; }
 float FieldY(float sourceY) { return 130.0f-(sourceY-2.3f)*kFieldPixelsY; }
 float FieldY277(const Board* board,float sourceY)
 {return 130.0f-(sourceY-2.3f)*float(GetNativeFusionPixelsY(board));}
-struct FieldSpec277 {BackgroundType background;uint16_t scene;const char* package;const char* plane;const char* clip;};
+struct FieldSpec277 {BackgroundType background;uint16_t scene;const char* package;const char* plane;const char* clip;const char* prefix="bg";};
 Sexy::Image* NativeFieldImage277(uint16_t scene)
 {
-    switch(scene){case 1:return Sexy::IMAGE_BACKGROUND2;case 2:return Sexy::IMAGE_BACKGROUND3;
+    switch(scene){case 18:case 20:return Sexy::IMAGE_BACKGROUND1;case 40:case 1:return Sexy::IMAGE_BACKGROUND2;case 2:return Sexy::IMAGE_BACKGROUND3;
         case 3:return Sexy::IMAGE_BACKGROUND4;case 4:return Sexy::IMAGE_BACKGROUND5;default:return nullptr;}
 }
 const FieldSpec277* SourceFieldSpec277(const Board* board)
@@ -117,15 +119,27 @@ const FieldSpec277* SourceFieldSpec277(const Board* board)
     static constexpr FieldSpec277 specs[]={{BACKGROUND_2_NIGHT,1,"background2","bg/bg","motion1"},
         {BACKGROUND_3_POOL,2,"background3","bg/bg","motion1"},{BACKGROUND_4_FOG,3,"background4","bg/bg","motion1"},
         {BACKGROUND_5_ROOF,4,"background5","bg/back/background","motion"}};
+    static constexpr FieldSpec277 source41[]={
+        {BACKGROUND_1_DAY,18,"background-source41-18","bg/bg","motion1","bg"},
+        {BACKGROUND_1_DAY,20,"background-source41-20","bg/bg","motion1","bg"},
+        {BACKGROUND_2_NIGHT,40,"background-source41-40","Background/ground","idle","Background"}};
+    uint16_t scene=0;
+    if(board&&QueryNativeSourceCampaignScene41(board,scene))
+        for(const auto& spec:source41)if(spec.scene==scene)return &spec;
     if(board)for(const auto& spec:specs)if(board->mBackground==spec.background)return &spec;
     return nullptr;
 }
 
+uint8_t SourceFieldKey277(const Board* board)
+{
+    const auto* spec=SourceFieldSpec277(board);
+    return spec&&NativeField41ModelHash(spec->scene)?uint8_t(spec->scene+16):uint8_t(board->mBackground);
+}
 struct SourceFieldFrame377
 {
     float left=0,right=0,top=0,bottom=0,planeHeight=0;
 };
-SourceFieldFrame377 ReadSourceFieldFrame377(const Json& package,const char* planePath)
+SourceFieldFrame377 ReadSourceFieldFrame377(const Json& package,const char* planePath,const char* artPrefix="bg")
 {
     const auto& nodes=package.at("nodes");
     struct Frame {float x=0,y=0,sx=1,sy=1;bool active=true;};
@@ -165,7 +179,7 @@ SourceFieldFrame377 ReadSourceFieldFrame377(const Json& package,const char* plan
     {
         const int index=sprite.at("node").get<int>();
         const auto path=nodes.at(index).at("path").get<std::string>();
-        if((path!="bg"&&!path.starts_with("bg/"))||!sprite.at("enabled").get<bool>())continue;
+        if((path!=artPrefix&&!path.starts_with(std::string(artPrefix)+"/"))||!sprite.at("enabled").get<bool>())continue;
         const Frame world=frame(index);if(!world.active)continue;
         if(path==planePath)
         {
@@ -419,8 +433,8 @@ PlantPackage{1192, "batch-1192", "portrait-batch-1192"},
 PlantPackage{1319, "plant-source41-1319", "portrait-source41-1319"},
 PlantPackage{1322, "plant-source41-1322", "portrait-source41-1322"},
 PlantPackage{1412, "plant-source41-1412", "portrait-source41-1412"},
-PlantPackage{1263, "plant-source41-1263", "portrait-source41-1263"},
-PlantPackage{1284, "plant-source41-1284", "portrait-source41-1284"},
+PlantPackage{1263,"plant-source41-1263","portrait-source41-1263"},
+PlantPackage{1284,"plant-source41-1284","portrait-source41-1284"},
 PlantPackage{1328, "plant-source41-1328", "portrait-source41-1328"},
 PlantPackage{1385, "plant-source41-1385", "portrait-source41-1385"},
 PlantPackage{1386, "plant-source41-1386", "portrait-source41-1386"},
@@ -438,7 +452,7 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
             PlantPackage{kSunNut, "sunnut", "portrait-sunnut"},
             PlantPackage{kTwinFlower, "twinflower", "portrait-twinflower"},
-            PlantPackage{1187, "silversunflower", "portrait-silversunflower"},
+            PlantPackage{1187,"plant-source41-1187","portrait-source41-1187"},
             PlantPackage{1180, "icecaltrop", "portrait-icecaltrop"},
             PlantPackage{kDoubleCherry, "doublecherry", "portrait-doublecherry"},
             PlantPackage{kDoubleShooter, "doubleshooter", "portrait-doubleshooter"},
@@ -475,22 +489,22 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{1134,"batch-1134","portrait-batch-1134"},
             PlantPackage{1138,"batch-1138","portrait-batch-1138"},
             PlantPackage{1141,"batch-1141","portrait-batch-1141"},
-            PlantPackage{1029,"batch-1029","portrait-batch-1029"},
+            PlantPackage{1029,"plant-source41-1029","portrait-source41-1029"},
             PlantPackage{1048,"batch-1048","portrait-batch-1048"},
-            PlantPackage{1189,"batch-1189","portrait-batch-1189"},
-            PlantPackage{1027,"batch-1027","portrait-batch-1027"},
-            PlantPackage{1028,"batch-1028","portrait-batch-1028"},
+            PlantPackage{1189,"plant-source41-1189","portrait-source41-1189"},
+            PlantPackage{1027,"plant-source41-1027","portrait-source41-1027"},
+            PlantPackage{1028,"plant-source41-1028","portrait-source41-1028"},
             PlantPackage{1039,"batch-1039","portrait-batch-1039"},
-            PlantPackage{1073,"batch-1073","portrait-batch-1073"},
-            PlantPackage{27,"batch-27","portrait-batch-27"},
-            PlantPackage{1112,"batch-1112","portrait-batch-1112"},
-            PlantPackage{1114,"batch-1114","portrait-batch-1114"},
-            PlantPackage{1125,"batch-1125","portrait-batch-1125"},
-            PlantPackage{1130,"batch-1130","portrait-batch-1130"},
-            PlantPackage{1133,"batch-1133","portrait-batch-1133"},
-            PlantPackage{24,"batch-24","portrait-batch-24"},
-            PlantPackage{1088,"batch-1088","portrait-batch-1088"},
-            PlantPackage{1089,"batch-1089","portrait-batch-1089"},
+            PlantPackage{1073,"plant-source41-1073","portrait-source41-1073"},
+            PlantPackage{27,"plant-source41-27","portrait-source41-27"},
+            PlantPackage{1112,"plant-source41-1112","portrait-source41-1112"},
+            PlantPackage{1114,"plant-source41-1114","portrait-source41-1114"},
+            PlantPackage{1125,"plant-source41-1125","portrait-source41-1125"},
+            PlantPackage{1130,"plant-source41-1130","portrait-source41-1130"},
+            PlantPackage{1133,"plant-source41-1133","portrait-source41-1133"},
+            PlantPackage{24,"plant-source41-24","portrait-source41-24"},
+            PlantPackage{1088,"plant-source41-1088","portrait-source41-1088"},
+            PlantPackage{1089,"plant-source41-1089","portrait-source41-1089"},
             PlantPackage{1164,"batch-1164","portrait-batch-1164"},
             PlantPackage{8,"batch-8","portrait-batch-8"},
             PlantPackage{1022,"batch-1022","portrait-batch-1022"},
@@ -573,7 +587,17 @@ PlantPackage{1186,"batch-1186","portrait-batch-1186"},
 PlantPackage{19,"batch-19","portrait-batch-19"},
 PlantPackage{1086,"batch-1086","portrait-batch-1086"},
 PlantPackage{1078,"batch-1078","portrait-batch-1078"},
-            PlantPackage{29,"garlic","portrait-garlic"}
+            PlantPackage{29,"garlic","portrait-garlic"},
+PlantPackage{1,"plant-source41-1","portrait-source41-1"},
+PlantPackage{3,"plant-source41-3","portrait-source41-3"},
+PlantPackage{1200,"plant-source41-1200","portrait-source41-1200"},
+PlantPackage{1235,"plant-source41-1235","portrait-source41-1235"},
+PlantPackage{1278,"plant-source41-1278","portrait-source41-1278"},
+PlantPackage{1283,"plant-source41-1283","portrait-source41-1283"},
+PlantPackage{1289,"plant-source41-1289","portrait-source41-1289"},
+PlantPackage{1311,"plant-source41-1311","portrait-source41-1311"},
+PlantPackage{1323,"plant-source41-1323","portrait-source41-1323"},
+PlantPackage{1334,"plant-source41-1334","portrait-source41-1334"},
 };
 struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; };
 const ProjectilePackage projectilePackages[] = {
@@ -616,7 +640,7 @@ ProjectilePackage{68,"projectile-batch-68","idle",0.0f},
 ProjectilePackage{69,"projectile-batch-69","idle",0.0f},
 ProjectilePackage{72,"projectile-batch-72","idle",0.0f},
 ProjectilePackage{73,"projectile-batch-73","idle",0.0f},
-ProjectilePackage{77,"projectile-batch-77","idle",0.0f},
+ProjectilePackage{77,"projectile-source41-77","idle",0.0f},
 ProjectilePackage{79,"projectile-batch-79","idle",0.0f},
 ProjectilePackage{80,"projectile-batch-80","idle",0.0f},
 ProjectilePackage{82,"projectile-batch-82","idle",0.0f},
@@ -675,7 +699,7 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{15, "projectile-snowpea", "idle", 0.0f},
             ProjectilePackage{18, "projectile-icicle-small", "idle", 0.0f},
             ProjectilePackage{53, "projectile-suncabbage", "idle", 0.0f},
-            ProjectilePackage{54, "projectile-kernel", "idle", 0.0f},
+            ProjectilePackage{54, "projectile-source41-54", "idle", 0.0f},
             ProjectilePackage{55, "projectile-butter", "idle", 0.0f},
             ProjectilePackage{56, "projectile-bigkernel", "idle", 0.0f},
             ProjectilePackage{57, "projectile-bigbutter", "idle", 0.0f},
@@ -683,12 +707,14 @@ ProjectilePackage{1, "projectile-cherry", "idle", 0.0f},
             ProjectilePackage{67, "projectile-buttermelon", "idle", 0.0f},
             ProjectilePackage{70, "projectile-cabbagemelon", "idle", 0.0f},
             ProjectilePackage{74,"projectile-money-74","idle",0.0f},
-            ProjectilePackage{76,"projectile-money-76","idle",0.0f},
+            ProjectilePackage{76,"projectile-source41-76","idle",0.0f},
             ProjectilePackage{78,"projectile-money-78","idle",0.0f},
             ProjectilePackage{81,"projectile-money-81","idle",0.0f},
             ProjectilePackage{13,"projectile-colorfulpuff","idle",0.0f},
             ProjectilePackage{37,"projectile-cactus","idle",0.0f},
-            ProjectilePackage{39,"projectile-source41-39","idle",0.0f}
+            ProjectilePackage{39,"projectile-source41-39","idle",0.0f},
+            ProjectilePackage{112,"projectile-source41-112","idle",0.0f},
+            ProjectilePackage{119,"projectile-source41-119","idle",0.0f}
 };
 const PlantPackage* PlantPackageFor(uint16_t kind)
 { for (const auto& package : plantPackages) if (package.kind == kind) return &package; return nullptr; }
@@ -712,6 +738,8 @@ bool SourcePlantVisualGround377(Plant* plant,float& x,float& y)
 {
     if (!plant->GetShadowCenter(x,y)) return false;
     y -= SourceUnderlayerCarrierHeight377(plant);
+    if(NativeSource41PotRaisesPlant(plant))
+    {y-=PlantFlowerPotHeightOffset(plant->mSeedType,1.f);y-=.1f*float(GetNativeFusionPixelsY(plant->mBoard));}
     return true;
 }
 struct NativePlantRestAnchor289 {uint16_t kind;float shadowX,shadowY;};
@@ -924,6 +952,7 @@ struct NativeVisuals::Impl
         std::unique_ptr<Sexy::MemoryImage> image;
         Sexy::SexyMatrix3 matrix;
         uint16_t scene=0;float waterX=0,waterY=0;
+        std::vector<NativeField41ParticleAnchor> field41;
     };
     std::map<uint8_t,std::unique_ptr<FieldVisual277>> fieldBiomes;
     std::map<uint8_t,std::string> fieldFailures;
@@ -1270,7 +1299,20 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
            boxes[0].at("size").at("x")!=.4||boxes[0].at("size").at("y")!=.4||boxes[0].at("offset").at("x")!=0||boxes[0].at("offset").at("y")!=0)
             throw std::runtime_error("source177 exact static root collider/TRS differs");
     }
-    if(package.kind==8||package.kind==105||package.kind==108||package.kind==109||package.kind==177)
+    if(const auto* kernel=FindGeneratedKernel41(package.kind))
+    {
+        const auto& root=source.at("nodes").at(source.at("root").get<int>());
+        const auto& boxes=source.at("colliders");
+        if(source.at("sourcePrefab")!=kernel->prefab||!visual->animation.IsStatic()||boxes.size()!=1||
+           std::abs(root.at("position").at("x").get<double>()-kernel->rootX)>1e-7||std::abs(root.at("position").at("y").get<double>()-kernel->rootY)>1e-7||root.at("position").at("z")!=0||
+           root.at("rotation").at("x")!=0||root.at("rotation").at("y")!=0||root.at("rotation").at("z")!=0||root.at("rotation").at("w")!=1||
+           std::abs(root.at("scale").at("x").get<double>()-kernel->scale)>1e-7||std::abs(root.at("scale").at("y").get<double>()-kernel->scale)>1e-7||
+           std::abs(boxes[0].at("offset").at("x").get<double>()-kernel->offsetX)>1e-8||std::abs(boxes[0].at("offset").at("y").get<double>()-kernel->offsetY)>1e-8)
+            throw std::runtime_error("source4.1 Kernel static root/TRS differs");
+        if(std::abs(boxes[0].at("size").at("x").get<double>()-kernel->width)>1e-7||std::abs(boxes[0].at("size").at("y").get<double>()-kernel->height)>1e-7||
+           source.at("nodes").at(1).at("path")!="Sprite")throw std::runtime_error("source4.1 Kernel collider/rotating child differs");
+    }
+    if(package.kind==8||package.kind==105||package.kind==108||package.kind==109||package.kind==177||FindGeneratedKernel41(package.kind))
     {
         const auto& boxes=source.at("colliders");
         if(boxes.size()!=1||boxes[0].at("type")!="box"||boxes[0].at("node")!=source.at("root")||
@@ -2495,7 +2537,7 @@ bool NativePlantVisualStateSupported(const Plant* plant,std::string* error)
     const auto* data=GetNativePlantData(plant);bool okay=true;const char* why="";
     if(data&&data->kind==1104&&GetNativeFireLightLevel(plant)!=0)
     {okay=false;why="source1104 visual admission is ordinary-light0 only; light/Meteorite particle branches pending";}
-    if(data&&data->kind==1089&&data->damageStage!=0)
+    if(data&&data->kind==1089&&!FusionUsesSource41Plant(data->kind)&&data->damageStage!=0)
     {okay=false;why="source1089 visual admission is damage-stage0 only; active damage-dust branches pending";}
     if(error)*error=why;return okay;
 }
@@ -2584,8 +2626,9 @@ float NativeVisuals::SourceProjectileAnimationDuration41(uint16_t kind) const
 bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) const
 {
     const auto* data=GetNativeProjectileData(p);
-    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=105&&data->kind!=108&&data->kind!=109&&data->kind!=177))return false;
+    if(!mImpl||!p||p->mDead||!data||(data->kind!=8&&data->kind!=105&&data->kind!=108&&data->kind!=109&&data->kind!=177&&!FindGeneratedKernel41(data->kind)))return false;
     if(data->kind==8&&!IsNativeSource41Projectile(p))return false;
+    if(FindGeneratedKernel41(data->kind)&&!data->sourceRevision41)return false;
     const auto found=mImpl->projectiles.find(data->kind);
     if(found==mImpl->projectiles.end())return false;
     const auto& visual=*found->second;
@@ -2667,7 +2710,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     if(data->kind==51)options.nodeRotations.push_back({"",projectile->mRotation,true});
     if(data->kind==8&&data->specialType==16){options.nodeRotations.push_back({"",projectile->mRotation,true});for(const char* node:{"Sun1","Sun2","Sun3"})options.nodeRotations.push_back({node,projectile->mRotationSpeed,false});}
     if(data->kind==38&&!data->effectVariant)options.colorMultiplierRGBA={69,26,0,255}; // Source(.27,.1,0,1).
-    if (lobber && lobber->sourceRotation) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
+    if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
     if(IsNativeCannon268Projectile(projectile))
     {
         options.nodeRotations.push_back({"Sprite",projectile->mRotation,true});
@@ -2757,16 +2800,17 @@ void NativeVisuals::ReconcileField(Board* board)
 {
     if(!mImpl||!board||!board->mApp||board->mApp!=mImpl->app||board->mApp->mBoard!=board)return;
     const auto* spec=SourceFieldSpec277(board);
+    if(!spec||!NativeField41ModelHash(spec->scene))ReconcileNativeField41Particles(board,0,{},0);
     if(!spec)
-    {ReconcileNativeField277Particle(board,0,false,0,0,0);return;}
-    const uint8_t key=uint8_t(board->mBackground);
+    {ReconcileNativeField41Particles(board,0,{},0);ReconcileNativeField277Particle(board,0,false,0,0,0);return;}
+    const uint8_t key=SourceFieldKey277(board);
     if(mImpl->fieldFailures.contains(key))
-    {ReconcileNativeField277Particle(board,0,false,0,0,0);return;}
+    {ReconcileNativeField41Particles(board,0,{},0);ReconcileNativeField277Particle(board,0,false,0,0,0);return;}
     auto found=mImpl->fieldBiomes.find(key);
     // Native resources finish loading after NativeContext construction. This
     // is a pending state, not a permanent source-resource failure.
     if(found==mImpl->fieldBiomes.end()&&!NativeFieldImage277(spec->scene))
-    {ReconcileNativeField277Particle(board,0,false,0,0,0);return;}
+    {ReconcileNativeField41Particles(board,0,{},0);ReconcileNativeField277Particle(board,0,false,0,0,0);return;}
     if(found==mImpl->fieldBiomes.end())
     {
     try
@@ -2786,7 +2830,7 @@ void NativeVisuals::ReconcileField(Board* board)
         for(const auto& sprite:package.at("sprites"))
         {
             const int index=sprite.at("node").get<int>();const auto nodePath=nodes.at(index).at("path").get<std::string>();
-            if(nodePath.starts_with("bg/"))
+            if(nodePath.starts_with(std::string(spec->prefix)+"/"))
             {
                 ++sprites;
                 if(sprite.value("maskInteraction",0)!=0)throw std::runtime_error("source backdrop requires a live gameplay mask");
@@ -2818,7 +2862,7 @@ void NativeVisuals::ReconcileField(Board* board)
         auto visual=std::make_unique<Impl::FieldVisual277>();visual->scene=spec->scene;
         visual->image=std::make_unique<Sexy::MemoryImage>(board->mApp);visual->image->Create(int(right-left),int(top-bottom));visual->image->Clear();
         Sexy::Graphics canvas(visual->image.get());canvas.SetLinearBlend(true);
-        FusionAnimationDrawOptions options;options.spritePathPrefix="bg";
+        FusionAnimationDrawOptions options;options.spritePathPrefix=spec->prefix;
         background.DrawPose(&canvas,-left,top,1,spec->clip,0,nullptr,-1,1,&options);
         visual->matrix.LoadIdentity();visual->matrix.m00=kFieldPixelsX/100;visual->matrix.m11=float(GetNativeFusionPixelsY(board))/100;
         visual->matrix.m02=FieldX(rootX+(left+right)*.005f);visual->matrix.m12=FieldY277(board,rootY+(top+bottom)*.005f)+gap;
@@ -2830,9 +2874,18 @@ void NativeVisuals::ReconcileField(Board* board)
                 throw std::runtime_error("source biome water node is unavailable");
             visual->waterX=FieldX(rootX+x);visual->waterY=FieldY277(board,rootY+y)+gap;
         }
+        if(NativeField41ModelHash(spec->scene))for(const auto& particle:kNativeField41Particles)if(particle.scene==spec->scene)
+        {
+            float x=0,y=0;bool active=false;
+            if(!background.TryGetNodeOffset(particle.node,x,y,spec->clip,0,nullptr,-1,1,&options)||
+                !background.TryGetNodeActivity(particle.node,active,spec->clip,0,nullptr,-1,1,&options))
+                throw std::runtime_error("source41 field actual particle node unavailable");
+            visual->field41.push_back({particle.component,FieldX(rootX+x),FieldY277(board,rootY+y)+gap,active});
+        }
         const float fit=SourceFieldFit377(board,height);
         FitSourceFieldMatrix377(board,fit,lawnBottom,visual->matrix);
         if(spec->scene==2||spec->scene==3)FitSourceFieldPoint377(board,fit,lawnBottom,visual->waterX,visual->waterY);
+        for(auto& anchor:visual->field41)FitSourceFieldPoint377(board,fit,lawnBottom,anchor.x,anchor.y);
         found=mImpl->fieldBiomes.emplace(key,std::move(visual)).first;
         LawnNet::NetTrace("Fusion field277 art ready background=%d package=%s sprites=%zu cells=10x%d nativeLawnBottom=%.3f baseShiftY=%.3f uniformFit=%.6f sourceViewportBottom=%d phase=0 sourceOnly=1",int(board->mBackground),spec->package,sprites,rows,lawnBottom,gap,fit,board->mApp->mHeight-(board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetY:0));
     }
@@ -2846,6 +2899,7 @@ void NativeVisuals::ReconcileField(Board* board)
     {
         const auto& v=*found->second;
         ReconcileNativeField277Particle(board,v.scene,v.scene==2||v.scene==3,v.waterX,v.waterY,Board::MakeRenderOrder(RENDER_LAYER_UI_BOTTOM,0,1));
+        if(NativeField41ModelHash(v.scene))ReconcileNativeField41Particles(board,v.scene,v.field41,Board::MakeRenderOrder(RENDER_LAYER_UI_BOTTOM,0,1));
     }
 }
 bool NativeVisuals::FieldCameraRange377(Board* board,int& minimum,int& maximum)
@@ -2854,7 +2908,7 @@ bool NativeVisuals::FieldCameraRange377(Board* board,int& minimum,int& maximum)
     // Fail closed at the normal, unpanned lawn while source metadata is invalid.
     // This query runs from the first native Board::Move, before any field draw.
     minimum=maximum=0;
-    const uint8_t key=uint8_t(board->mBackground);
+    const uint8_t key=SourceFieldKey277(board);
     if(mImpl->fieldFrameFailures377.contains(key))return true;
     try
     {
@@ -2863,7 +2917,7 @@ bool NativeVisuals::FieldCameraRange377(Board* board,int& minimum,int& maximum)
         {
             const auto* spec=SourceFieldSpec277(board);
             found=mImpl->fieldFrames377.emplace(key,ReadSourceFieldFrame377(
-                ReadPackage(PackageRoot()/(spec?spec->package:"background1")/"animation.json"),spec?spec->plane:"bg/bg")).first;
+                ReadPackage(PackageRoot()/(spec?spec->package:"background1")/"animation.json"),spec?spec->plane:"bg/bg",spec?spec->prefix:"bg")).first;
         }
         const auto& frame=found->second;const float fit=SourceFieldFit377(board,frame.planeHeight);
         const float left=SourceFieldFitX377(frame.left,fit),right=SourceFieldFitX377(frame.right,fit);
@@ -2889,7 +2943,7 @@ bool NativeVisuals::QueryField(const Board* board,NativeFieldView277& out) const
     out.background=uint8_t(board->mBackground);
     if(SourceFieldSpec277(board))
     {
-        out.sourceSelected=true;const auto found=mImpl->fieldBiomes.find(out.background);
+        out.sourceSelected=true;const auto found=mImpl->fieldBiomes.find(SourceFieldKey277(board));
         out.artReady=found!=mImpl->fieldBiomes.end()&&found->second->image;
         QueryNativeField277Particle(board,out.waterResource,out.waterSystemId,out.waterX,out.waterY);return true;
     }
@@ -2938,7 +2992,7 @@ void NativeVisuals::DrawChooserPreview(Sexy::Graphics* graphics,Board* board) co
     int yardLeft=0,yardWidth=240;
     if(source)
     {
-        const auto found=mImpl->fieldFrames377.find(uint8_t(board->mBackground));
+        const auto found=mImpl->fieldFrames377.find(SourceFieldKey277(board));
         if(found==mImpl->fieldFrames377.end())return;
         const float fit=SourceFieldFit377(board,found->second.planeHeight);
         yardLeft=int(std::ceil(SourceFieldFitX377(kFieldRight,fit)))+12;
@@ -2966,7 +3020,7 @@ bool NativeVisuals::DrawField(Sexy::Graphics* graphics, Board* board, bool useCl
 {
     if(mImpl&&graphics&&board&&SourceFieldSpec277(board))
     {
-        const auto found=mImpl->fieldBiomes.find(uint8_t(board->mBackground));
+        const auto found=mImpl->fieldBiomes.find(SourceFieldKey277(board));
         if(found==mImpl->fieldBiomes.end()||!found->second->image)return false;
         graphics->DrawImageMatrix(found->second->image.get(),found->second->matrix);return true;
     }

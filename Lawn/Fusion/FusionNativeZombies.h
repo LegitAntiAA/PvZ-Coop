@@ -2,6 +2,8 @@
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
 
 #include "FusionZombieRules.h"
+#include "FusionCatalog.h"
+#include "FusionSourceDamage41Rules.h"
 #include "FusionSource41ArmorFacts.h"
 #include "../Net/NetCommon.h"
 #include <cmath>
@@ -47,6 +49,8 @@ struct NativeSourceZombieData
     bool beforeDying=false; // Source base BodyTakeDamage latch, independent of deferred limb presentation.
     int32_t sourceStatusLevel=0; // Source Zombie.statusLevel(E0), distinct from current status(2C).
     MiasmaSourceLayer41 collisionLayer41=MiasmaSourceLayer41::Zombie; // Actual source root layer, never inferred from MC.
+    float sourceTakeDamageMultiplier41=1,sourceFragileValue41=1,sourceArmor41=0;
+    bool sourceFragile41=false; // Actual mutable source fields; not native armor or HP deductions.
     uint8_t sourceFirstArmorType41=0,sourceSecondArmorType41=0; // Mutable source enums, independent of HP/native armor.
     bool sourceFirstArmorPresent41=false,sourceSecondArmorPresent41=false; // Actual source GameObject reference presence.
 };
@@ -62,6 +66,8 @@ struct NativeSourceZombieCursor
 
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
+    if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||
+        (!FusionUsesSource41Zombie(data.kind)&&(data.sourceTakeDamageMultiplier41!=1||data.sourceFragileValue41!=1||data.sourceArmor41!=0||data.sourceFragile41)))return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
     if(data.sourceFirstArmorType41>10||data.sourceSecondArmorType41>6)return false;
     const auto& head=data.paperHead;

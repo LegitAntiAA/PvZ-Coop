@@ -6,6 +6,8 @@
 #define LAWN_FUSION_NATIVE_H
 
 #include "FusionSeedBank.h"
+#include "FusionSourceProjectileCore41Rules.h"
+#include "FusionPlantDamage41Rules.h"
 #include "FusionRoof350Rules.h"
 #include "FusionRollingProjectileRules.h"
 #include "FusionGarlicRules.h"
@@ -24,6 +26,7 @@
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeHostileProjectile.h"
 #include "FusionAdventureSession273.h"
+#include "FusionCampaign41Registry.h"
 #include "FusionAdventureScheduler273.h"
 #include "FusionNativeDayZombie273.h"
 #include "FusionNativeNightZombie281.h"
@@ -157,14 +160,34 @@ struct NativePlantData
     std::vector<uint16_t> disable363; // Source timed TryBeDisable/Active refcount stack, tail preserves aggregate order.
     bool ultimateMelonPot370 = false; //914 source UniqueEffect latches WithMelonPot after ExtraShoot.
     uint16_t sourceAbilityCooldown41=0; // Snapshot mirror of actual native activation cooldown, never a second clock.
+    bool sourceTagsReady41=false;
+    uint32_t sourceTags41=0; // Source PlantTag's nineteen mutable booleans, captured with this generation.
+    SourcePlantDamage41State sourceDamage41;
 };
+inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
+{
+    return data.sourceTagsReady41 ? FusionUsesSource41Plant(data.kind)&&!(data.sourceTags41&~0x7ffffu) : data.sourceTags41==0;
+}
+inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
+{
+    return SourcePlantDamage41StateValid(data.sourceDamage41)&&(!data.sourceDamage41.ready||FusionUsesSource41Plant(data.kind));
+}
+bool TryGetNativeSourcePlantTags41(const Plant*,uint32_t&);
+bool SetNativeSourcePlantTags41(Plant*,uint32_t);
+bool RefreshNativeSourcePlantTags41(Plant*);
+inline bool NativePlantHasSourcePotCooldown41(uint16_t kind)
+{
+    if(!FusionUsesSource41Plant(kind))return false;
+    switch(kind){case 27:case 1112:case 1114:case 1125:case 1130:case 1133:case 1311:case 1454:return true;default:return false;}
+}
 inline bool NativePlantHasSourceAbilityCooldown41(uint16_t kind)
 {
     if(!FusionUsesSource41Plant(kind))return false;
+    if(NativePlantHasSourcePotCooldown41(kind))return true;
     switch(kind){case 1319:case 1322:case 1385:case 1386:case 1387:case 1388:return true;default:return false;}
 }
 inline bool NativePlantAbilityCooldown41Valid(const NativePlantData& data)
-{return NativePlantHasSourceAbilityCooldown41(data.kind)?data.sourceAbilityCooldown41<=1500:data.sourceAbilityCooldown41==0;}
+{return NativePlantHasSourceAbilityCooldown41(data.kind)?data.sourceAbilityCooldown41<=(NativePlantHasSourcePotCooldown41(data.kind)?50:1500):data.sourceAbilityCooldown41==0;}
 
 struct NativeProjectileData
 {
@@ -185,7 +208,26 @@ struct NativeProjectileData
     int sourceSteelAttack370 = 0;
     float sourceSteelFactor370 = 0;
     uint8_t sourceSteelHits370 = 0;
+    bool sourceRevision41=false;
+    int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
+    uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
+    uint32_t sourceNativeAge41=0; // Host capture mirror of real native age.
+    uint32_t sourceExistAnchorAge41=0;
+    float sourceExistBaseSeconds41=0; // Value at anchor; never a separately ticking clock.
 };
+
+inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
+{
+    return LawnFusionGenerated41::SourceProjectileCore41Domain(
+        {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,
+        [](int id){return id==-1||FusionFindPlant(id)!=nullptr;},[](unsigned id){return FusionFindBullet(id)!=nullptr;});
+}
+// Actual accepted source operations must pass the source way explicitly.
+bool PrepareNativeProjectileSource41(NativeProjectileData&,int fromType,uint8_t sourceWay,int nativeAge=0,float existSeconds=0);
+bool CaptureNativeProjectileSource41(const Projectile*,NativeProjectileData&);
+bool AdoptNativeProjectileSource41(Projectile*,const NativeProjectileData&);
+bool ChangeNativeProjectileSourceMovingWay41(Projectile*,uint8_t sourceWay);
+bool SampleNativeProjectileSourceExist41(const Projectile*,float&);
 
 struct NativePacketData
 {
@@ -266,6 +308,7 @@ struct NativeContext
 {
     NativeContext();
     ~NativeContext();
+    const uint64_t lifetimeSerial = 0; // Local Board lifetime; never FNS, save data or a simulation clock.
     FusionFriendlyHint377 friendlyHint377; // Derived local proof, never FNS/save.
     struct FriendlyProbe377
     {
@@ -278,7 +321,12 @@ struct NativeContext
     std::vector<int> temporaryLightDeadlines; // Host-only expiries on the real Board tick.
     uint16_t temporaryLightLevel = 0; // Source additive room-light leases; clients only adopt.
     bool validation = true;
+    // Explicit accepted source world contract, not a fallback for unbound Travel/Rogue/talents.
+    LawnFusionGenerated41::SourceDamage41WorldProfile sourceDamageProfile41=LawnFusionGenerated41::SourceDamage41WorldProfile::Unbound;
+    bool sourcePlantDamageWorldRefused41=false; // Host diagnostic latch; never FNS/save.
     FusionAdventureSession273 adventure;
+    bool sourceCampaign41Enabled=false;
+    FusionCampaign41Key sourceCampaign41Key{}; // Immutable for this Board; derived from canonical boot.
     FusionAdventureScheduler273State adventureScheduler; // Host-private; never serialized.
     int adventureTick = -1;
     int adventureEnemyCount = 0;
@@ -394,6 +442,7 @@ void PruneNativeMetadata(Board* board);
 bool IsNativeFusionBoard(const Board* board);
 NativeContext* GetNativeContext(Board* board);
 const NativeContext* GetNativeContext(const Board* board);
+uint64_t GetNativeContextLifetimeSerial41(const Board* board);
 // True always preserves the original candidate scan; Classic/friendly callers
 // take that path. False is only a native hostile empty-friendly proof.
 bool NativeZombieMayHaveOpposite377(const Zombie* zombie);

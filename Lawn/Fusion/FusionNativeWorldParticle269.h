@@ -18,6 +18,9 @@ public:
     bool Load(LawnApp*,uint16_t sourceKind,const std::string& packageJsonPath,float pixelsX,float pixelsY,std::string& error);
     TodParticleDefinition* Data(bool emissionEnabled=true) const;
     bool SetEmission(TodParticleSystem*,bool enabled) const;
+    // One source initialization phase through the native emitter Update path.
+    // Caller invokes once immediately after birth, never during reconciliation.
+    bool PrewarmSource41(TodParticleSystem*) const;
     // Bind the actual Board row-plane after allocation, before the next native
     // update. The caller supplies the source-backed plane in Board pixels.
     bool BindSourceCollision(TodParticleSystem*,float groundY,bool zombieHeadCallback,std::string* error=nullptr) const;

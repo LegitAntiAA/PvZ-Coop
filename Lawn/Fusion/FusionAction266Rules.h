@@ -15,5 +15,8 @@ bool FusionAction266GloomTouches(uint16_t kind,int rowDelta,double shadowX,doubl
 bool TryGetFusionAction266RockStage(int health,int maximum,uint8_t& stage);
 bool TryGetFusionAction266LanternHeal(int sourceLightLevel,int& amount);
 bool TryGetFusionAction266Ticks(double seconds,float speed,int& ticks);
+// Exact current97 effective virtual57 SetJalaed, ordinary source41 profile.
+bool TryGetFusionSource41JalaPolicy(uint16_t kind,bool& allowed);
+
 }
 #endif

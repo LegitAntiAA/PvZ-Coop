@@ -288,10 +288,12 @@ bool NativeSourceEffects269::Ensure(Board* board,uint16_t kind,std::string& erro
 TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,float x,float y,int order,bool emission)
 {
     if(!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096)return nullptr;
-    const bool field=(kind==6000||kind==6001)&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
+    const bool actor41=FindNativeActorParticle41(kind)&&mImpl->embedded&&mImpl->embedded->ActorResourceAdmitted41(kind);
+    if(kind>=7600&&kind<=7999&&!actor41)return nullptr;
+    const bool field=(kind==6000||kind==6001||FindNativeField41Particle(kind))&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
     if(kind==7200&&(!board||!mImpl->miasmaAdmissions41.contains({float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))})))return nullptr;
-    if((kind==6000||kind==6001)&&!field)return nullptr; // Only the exact field manifest can admit this family.
-    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||kind==7200||field)
+    if((kind==6000||kind==6001||FindNativeField41Particle(kind))&&!field)return nullptr; // Only the exact field manifest can admit this family.
+    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||kind==7200||field||actor41)
     {
         // Binding preflight loaded this exact hashed resource already. AUX
         // resource paths belong to their manifest, not the plant-only folder.
@@ -330,6 +332,38 @@ NativeWorldParticle269Definition* NativeSourceEffects269::WorldDefinition(Board*
     auto definition=std::make_unique<NativeWorldParticle269Definition>();
     if(!definition->Load(mImpl->app,kind,path,px,py,error))return nullptr;
     auto* result=definition.get();mImpl->worldDefinitions.emplace(key,std::move(definition));return result;
+}
+NativeWorldParticle269Definition* NativeSourceEffects269::WorldActorDefinition41(Board* board,uint16_t resource,const std::string& path,std::string& error)
+{
+    const auto* profile=FindNativeActorParticle41(resource);
+    if(!profile||!board||board->mApp!=mImpl->app||board->mApp->mBoard!=board||!IsNativeFusionBoard(board)||!mImpl->holder||
+        !mImpl->app->mEffectSystem||mImpl->app->mEffectSystem->mParticleHolder!=mImpl->holder){error="actor41 owner/resource unavailable";return nullptr;}
+    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(board));const auto key=std::make_tuple(resource,px,py);
+    const auto found=mImpl->worldDefinitions.find(key);if(found!=mImpl->worldDefinitions.end()){error.clear();return found->second.get();}
+    try
+    {
+        if(Sha256(path)!=profile->effectSha)throw std::runtime_error("actor41 exact resource hash differs");
+        auto pending=std::make_unique<NativeWorldParticle269Definition>();
+        if(!pending->Load(mImpl->app,profile->kind,path,px,py,error))return nullptr;
+        auto* result=pending.get();mImpl->worldDefinitions.emplace(key,std::move(pending));return result;
+    }
+    catch(const std::exception& e){error=e.what();return nullptr;}
+}
+NativeWorldParticle269Definition* NativeSourceEffects269::WorldFieldDefinition41(Board* board,uint16_t resource,const std::string& path,std::string& error)
+{
+    const auto* profile=FindNativeField41Particle(resource);
+    if(!profile||!board||board->mApp!=mImpl->app||board->mApp->mBoard!=board||!IsNativeFusionBoard(board)||!mImpl->holder||
+        !mImpl->app->mEffectSystem||mImpl->app->mEffectSystem->mParticleHolder!=mImpl->holder){error="field41 owner/resource unavailable";return nullptr;}
+    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(board));const auto key=std::make_tuple(resource,px,py);
+    const auto found=mImpl->worldDefinitions.find(key);if(found!=mImpl->worldDefinitions.end()){error.clear();return found->second.get();}
+    try
+    {
+        if(Sha256(path)!=profile->effectSha)throw std::runtime_error("field41 exact resource hash differs");
+        auto pending=std::make_unique<NativeWorldParticle269Definition>();
+        if(!pending->Load(mImpl->app,profile->scene,path,px,py,error))return nullptr;
+        auto* result=pending.get();mImpl->worldDefinitions.emplace(key,std::move(pending));return result;
+    }
+    catch(const std::exception& e){error=e.what();return nullptr;}
 }
 bool NativeSourceEffects269::EnsureOrdinary7Effect41(Board* board,uint16_t sourceKind,std::string& error)
 {
@@ -489,6 +523,7 @@ void PlayNativeGarlic177HitSound(Projectile* projectile,Zombie* target)
 bool NativeSourceEffects269::EnsureEmbedded(Board* board,uint16_t kind,const std::string& model,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
+    if(NativeActorParticleModelHash41(kind))return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/"source41Actors"/"manifest.json").string(),error);
     const bool source41=FusionUsesSource41Plant(kind)&&(kind==902||kind==1052||kind==1053);
     return mImpl->embedded->Ensure(board,kind,model,(ResourceRoot()/(source41?"source41":"embedded269")/"manifest.json").string(),error);
 }
@@ -589,7 +624,7 @@ bool NativeSourceEffects269::EnsureEmbeddedZombie(Board* board,uint16_t kind,con
 bool NativeSourceEffects269::EnsureField277(Board* board,uint16_t scene,const std::string& model,std::vector<int64_t>& proof,std::string& error)
 {
     if(!mImpl->embedded)mImpl->embedded=std::make_unique<NativeEmbeddedEffects269>(mImpl->app);
-    return mImpl->embedded->EnsureField277(board,scene,model,(ResourceRoot()/"fields277"/"manifest.json").string(),proof,error);
+    return mImpl->embedded->EnsureField277(board,scene,model,(ResourceRoot()/(scene==18||scene==20||scene==40?"fields41":"fields277")/"manifest.json").string(),proof,error);
 }
 void NativeSourceEffects269::ReconcileField277(Board* board,uint16_t scene,bool enabled,float x,float y,int order)
 {if(mImpl->embedded)mImpl->embedded->ReconcileField277(board,scene,enabled,x,y,order);}
@@ -600,6 +635,14 @@ bool EnsureNativeField277Resources(Board* board,uint16_t scene,const std::string
     auto* cache=GetNativeSourceEffects269(board,true);
     return cache&&cache->EnsureField277(board,scene,model,proof,error);
 }
+void NativeSourceEffects269::ReconcileField41(Board* board,uint16_t scene,std::span<const NativeField41ParticleAnchor> anchors,int order)
+{if(mImpl->embedded)mImpl->embedded->ReconcileField41(board,scene,anchors,order);}
+void ReconcileNativeField41Particles(Board* board,uint16_t scene,std::span<const NativeField41ParticleAnchor> anchors,int order)
+{if(auto* cache=GetNativeSourceEffects269(board,false))cache->ReconcileField41(board,scene,anchors,order);}
+NativeWorldParticle269Definition* EnsureNativeActor41ParticleResource(Board* board,uint16_t id,const std::string& path,std::string& error)
+{auto* cache=GetNativeSourceEffects269(board,true);return cache?cache->WorldActorDefinition41(board,id,path,error):nullptr;}
+NativeWorldParticle269Definition* EnsureNativeField41ParticleResource(Board* board,uint16_t id,const std::string& path,std::string& error)
+{auto* cache=GetNativeSourceEffects269(board,true);return cache?cache->WorldFieldDefinition41(board,id,path,error):nullptr;}
 void ReconcileNativeField277Particle(Board* board,uint16_t scene,bool enabled,float x,float y,int order)
 {if(auto* cache=GetNativeSourceEffects269(board,false))cache->ReconcileField277(board,scene,enabled,x,y,order);}
 bool QueryNativeField277Particle(const Board* board,uint16_t& resource,uint32_t& system,float& x,float& y)

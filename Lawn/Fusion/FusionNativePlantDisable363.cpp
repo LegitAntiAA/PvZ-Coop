@@ -3,6 +3,7 @@
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeBasePlants.h"
+#include "FusionNativeDefender.h"
 #include "FusionShooterTiming.h"
 #include "FusionCatalog.h"
 #include "../Plant.h"
@@ -37,6 +38,7 @@ bool CanDisableNativePlant363(const Plant* p)
 }
 bool DisableNativePlant363(Plant* p)
 {
+ NativeSource41DefenderTryDisabled(p); // Pot virtual TryBeDisable always resets AttributeCountdown after the base attempt.
  if(!CanDisableNativePlant363(p))return false;auto* d=GetNativePlantData(p);if(FusionSourcePlantDisable363Immune(d->kind))return true;
  std::vector<uint16_t> next;if(!TryAddFusionPlantDisable363(d->disable363,next))return false;
  auto* c=GetNativeContext(p->mBoard);if(!c)return false;auto& state=c->plantDisables363[UID(p)];state.epoch=c->epoch;state.lastTick=p->mBoard->mMainCounter;state.clocks=Clocks(p);d->disable363=std::move(next);ApplyNativePlantDisable363Color(p);return true;

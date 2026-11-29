@@ -5,6 +5,8 @@
 #include "FusionNative.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeVisual.h"
 #include "FusionCherryRules.h"
 #include "FusionPotatoRules.h"
@@ -207,10 +209,13 @@ void NativePlantHealthChanged(Plant* plant)
 
 void UpdateNativePlant(Plant* plant)
 {
+    if(ApplyNativeSource41BaseFixedBlood41(plant))return;
+    UpdateNativePlantDamage41Timers(plant);
     if(NativePlantDisabled363(plant))return; // Main Animator/phase only; health hooks run separately.
     if (!HasNativeContext(plant) || plant->mDead || plant->mNetGhost) return;
     NativePlantData* data = GetNativePlantData(plant);
     if (!data) return;
+    if(UpdateNativeSource41Defender(plant))return;
     if(IsNativeRollingActor269(plant))return;
     if(IsNativeLastPlants269(plant)){UpdateNativeLastPlants269Phase(plant);return;}
     if(IsNativeWorldRemainder269Plant(plant)){UpdateNativeWorldRemainder269PlantPhase(plant);return;}

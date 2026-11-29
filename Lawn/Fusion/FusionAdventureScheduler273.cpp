@@ -13,6 +13,19 @@ namespace
 using Result=FusionAdventureScheduler273Result;
 bool Valid(const FusionAdventureScheduler273State& s)
 {
+    if(s.preparedSource41)
+    {
+        return s.initialized&&(s.sourceMode41==0||s.sourceMode41==8||s.sourceMode41==10)&&s.level>0&&s.cycle>0&&
+            s.sourceDifficulty>=0&&s.sourceDifficulty<=5&&s.coopDifficulty>=1&&s.coopDifficulty<=10&&
+            s.rows>=1&&s.rows<=6&&s.maximumWaves>0&&s.maximumWaves<=LawnNet::kGameplayMaximumWaves&&
+            s.wave>=0&&s.wave<=s.maximumWaves&&s.waves.size()==size_t(s.maximumWaves)&&
+            std::isfinite(s.countdown)&&std::isfinite(s.hold)&&s.hold>=0&&
+            std::isfinite(s.healthElapsed)&&s.healthElapsed>=0&&std::isfinite(s.hugeElapsed)&&s.hugeElapsed>=0&&
+            std::isfinite(s.currentHealth)&&std::isfinite(s.latestWaveHealth)&&
+            std::isfinite(s.interval41)&&s.interval41>0&&std::isfinite(s.hold41)&&s.hold41>=0&&
+            std::isfinite(s.shortHold41)&&s.shortHold41>=0&&std::isfinite(s.hugeHold41)&&s.hugeHold41>=0&&
+            (s.hugeWarning||s.hugeElapsed==0);
+    }
     const auto* config=FindFusionSourceAdventure272(s.level);int waves=0;
     return s.initialized&&config&&s.sourceDifficulty>=0&&s.sourceDifficulty<=5&&
         TryGetFusionCoopAdventureWaves272(s.level,s.cycle,s.coopDifficulty,waves)&&waves==s.maximumWaves&&
@@ -109,6 +122,27 @@ Result InitializeFusionAdventureScheduler273(FusionAdventureScheduler273State& s
     }
     candidate.initialized=true;state=std::move(candidate);return Result::Okay;
 }
+Result InitializeFusionAdventurePrepared41(FusionAdventureScheduler273State& state,bool host,
+    uint8_t mode,int level,int cycle,int difficulty,int rows,int coop,
+    std::span<const std::vector<uint16_t>> waves,float first,float interval,float hold,float shortHold,float hugeHold,
+    void* user,bool (*ready)(void*,uint16_t))
+{
+    if(!host)return Result::NotHost;
+    if(!ready||!std::isfinite(first)||first<0||waves.empty()||waves.size()>size_t(LawnNet::kGameplayMaximumWaves))return Result::Invalid;
+    FusionAdventureScheduler273State next;
+    next.preparedSource41=true;next.sourceMode41=mode;next.level=level;next.cycle=cycle;
+    next.sourceDifficulty=difficulty;next.coopDifficulty=coop;next.rows=rows;
+    next.maximumWaves=int(waves.size());next.countdown=first;next.interval41=interval;
+    next.hold41=hold;next.shortHold41=shortHold;next.hugeHold41=hugeHold;
+    next.waves.assign(waves.begin(),waves.end());next.initialized=true;
+    if(!Valid(next))return Result::Invalid;
+    for(const auto& wave:next.waves)
+    {
+        if(wave.empty())return Result::Invalid;
+        for(const auto kind:wave)if(!ready(user,kind))return Result::NotReady;
+    }
+    state=std::move(next);return Result::Okay;
+}
 Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state,
     const FusionAdventureScheduler273Input& input,const FusionAdventureScheduler273Callbacks& cb,
     FusionAdventureScheduler273Events& events)
@@ -137,11 +171,11 @@ Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state
     if(!std::isfinite(next.countdown)||!std::isfinite(next.hold))return Fail(state,Result::Invalid);
     float threshold=0;
     if(!Real(cb.random,3.5f,4.f,threshold))return Fail(state,Result::RandomFailed);
-    if(next.currentHealth<next.latestWaveHealth/threshold&&next.wave>0&&next.hold>4.2f)
+    if(next.currentHealth<next.latestWaveHealth/threshold&&next.wave>0&&next.hold>(state.preparedSource41?state.hold41:4.2f))
     {
         float jitter=0;
         if(!Real(cb.random,.95f,1.05f,jitter))return Fail(state,Result::RandomFailed);
-        const volatile float shortened=jitter*1.8f;
+        const volatile float shortened=jitter*(state.preparedSource41?state.shortHold41:1.8f);
         next.countdown=(std::min)(next.countdown,float(shortened));next.hold=0;
     }
     if(next.countdown>=0){Commit(state,next);return Result::Okay;}
@@ -151,7 +185,7 @@ Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state
         if(!next.hugeWarning){next.hugeWarning=true;events.hugeWarning=true;}
         next.hugeElapsed+=dt;
         if(!std::isfinite(next.hugeElapsed))return Fail(state,Result::Invalid);
-        if(next.hugeElapsed<=5.f){Commit(state,next);return Result::Okay;}
+        if(next.hugeElapsed<=(state.preparedSource41?state.hugeHold41:5.f)){Commit(state,next);return Result::Okay;}
         next.hugeElapsed=0;
     }
     const auto& kinds=state.waves[size_t(wave-1)];
@@ -170,7 +204,7 @@ Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state
     if(!cb.spawn||!cb.spawn(cb.user,wave,batch,initialHealth)||!std::isfinite(initialHealth))
         return Fail(state,Result::SpawnFailed);
     next.wave=wave;next.hugeWarning=false;next.latestWaveHealth=initialHealth;
-    next.currentHealth+=initialHealth;next.countdown=30.f;
+    next.currentHealth+=initialHealth;next.countdown=state.preparedSource41?state.interval41:30.f;
     if(!std::isfinite(next.currentHealth))return Fail(state,Result::HealthFailed);
     events.firstWave=wave==1;events.finalWave=wave==state.maximumWaves;
     events.spawnedWave=wave;events.spawnedCount=uint32_t(batch.size());

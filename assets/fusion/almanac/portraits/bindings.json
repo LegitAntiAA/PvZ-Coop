@@ -15,17 +15,12 @@
     {
       "group": "plants",
       "id": 1,
-      "prefab": "Resources/plants/sunflower/SunflowerPreview.prefab",
+      "prefab": "Resources/Plants/SunFlower/Sunflowerpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 40,
-        "id": 1,
-        "loadVA": "0x18039b74a",
-        "missingAsset": false,
-        "prefab": "Resources/plants/sunflower/SunflowerPreview.prefab",
-        "resourcePath": "Plants/SunFlower/SunflowerPreview",
-        "storeVA": "0x18039b766",
-        "stringReferenceVA": "0x18039b743"
+        "prefab": "Resources/Plants/SunFlower/Sunflowerpreview.prefab",
+        "sha256": "93f1bb78aadf994480407e8179f16fb0a5b8cff168e0fb4e5040ea36bc2a97c6"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -49,17 +44,12 @@
     {
       "group": "plants",
       "id": 3,
-      "prefab": "Resources/plants/wallnut/WallNutPreview.prefab",
+      "prefab": "Resources/Plants/WallNut/WallNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 56,
-        "id": 3,
-        "loadVA": "0x18039b7da",
-        "missingAsset": false,
-        "prefab": "Resources/plants/wallnut/WallNutPreview.prefab",
-        "resourcePath": "Plants/WallNut/WallNutPreview",
-        "storeVA": "0x18039b7f6",
-        "stringReferenceVA": "0x18039b7d3"
+        "prefab": "Resources/Plants/WallNut/WallNutpreview.prefab",
+        "sha256": "39d86f3e582e62d0e7da7f4e1b116450229aa96623ed3626ca5202441695c29f"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -376,17 +366,12 @@
     {
       "group": "plants",
       "id": 24,
-      "prefab": "Resources/plants/pumpkin/PumpkinPreview.prefab",
+      "prefab": "Resources/Plants/Pumpkin/Pumpkinpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 224,
-        "id": 24,
-        "loadVA": "0x18039be0a",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pumpkin/PumpkinPreview.prefab",
-        "resourcePath": "Plants/Pumpkin/PumpkinPreview",
-        "storeVA": "0x18039be29",
-        "stringReferenceVA": "0x18039be03"
+        "prefab": "Resources/Plants/Pumpkin/Pumpkinpreview.prefab",
+        "sha256": "b77b5c906d2a9d2f16114703fd4a40f0af413f5638ec180d9bcd52cf66b50023"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -427,17 +412,12 @@
     {
       "group": "plants",
       "id": 27,
-      "prefab": "Resources/plants/pot/PotPreview.prefab",
+      "prefab": "Resources/Plants/Pot/Potpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 248,
-        "id": 27,
-        "loadVA": "0x18039bef4",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pot/PotPreview.prefab",
-        "resourcePath": "Plants/Pot/PotPreview",
-        "storeVA": "0x18039bf13",
-        "stringReferenceVA": "0x18039beed"
+        "prefab": "Resources/Plants/Pot/Potpreview.prefab",
+        "sha256": "c0198fb958813b12b7992e915c3d601ea8f0767e3acf1d457dce5cf72d5a7485"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -1873,51 +1853,36 @@
     {
       "group": "plants",
       "id": 1027,
-      "prefab": "Resources/plants/tallnut/TallNutPreview.prefab",
+      "prefab": "Resources/Plants/TallNut/TallNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8248,
-        "id": 1027,
-        "loadVA": "0x18039db05",
-        "missingAsset": false,
-        "prefab": "Resources/plants/tallnut/TallNutPreview.prefab",
-        "resourcePath": "Plants/TallNut/TallNutPreview",
-        "storeVA": "0x18039db27",
-        "stringReferenceVA": "0x18039dafe"
+        "prefab": "Resources/Plants/TallNut/TallNutpreview.prefab",
+        "sha256": "e9b5ef2f466cebfddbdc7360095e9171f5262c727269c8867aa8a65eaea68e26"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1028,
-      "prefab": "Resources/plants/tallnut/TallNutFootballPreview.prefab",
+      "prefab": "Resources/Plants/TallNut/TallNutFootballpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8256,
-        "id": 1028,
-        "loadVA": "0x18039db56",
-        "missingAsset": false,
-        "prefab": "Resources/plants/tallnut/TallNutFootballPreview.prefab",
-        "resourcePath": "Plants/TallNut/TallNutFootballPreview",
-        "storeVA": "0x18039db78",
-        "stringReferenceVA": "0x18039db4f"
+        "prefab": "Resources/Plants/TallNut/TallNutFootballpreview.prefab",
+        "sha256": "cb08916897a60698cd660355f69c89a44bf00f369baa6bb446f3b7dd62943c59"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1029,
-      "prefab": "Resources/plants/wallnut/IronNutPreview.prefab",
+      "prefab": "Resources/Plants/WallNut/IronNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8264,
-        "id": 1029,
-        "loadVA": "0x18039dba7",
-        "missingAsset": false,
-        "prefab": "Resources/plants/wallnut/IronNutPreview.prefab",
-        "resourcePath": "Plants/WallNut/IronNutPreview",
-        "storeVA": "0x18039dbc9",
-        "stringReferenceVA": "0x18039dba0"
+        "prefab": "Resources/Plants/WallNut/IronNutpreview.prefab",
+        "sha256": "a5900ba252567a6a0186cf131808553fb6f5518a6ae4a720e4753148c1610d51"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -2600,17 +2565,12 @@
     {
       "group": "plants",
       "id": 1073,
-      "prefab": "Resources/plants/tallnut/TallFireNutPreview.prefab",
+      "prefab": "Resources/Plants/TallNut/TallFireNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8616,
-        "id": 1073,
-        "loadVA": "0x18039e993",
-        "missingAsset": false,
-        "prefab": "Resources/plants/tallnut/TallFireNutPreview.prefab",
-        "resourcePath": "Plants/TallNut/TallFireNutPreview",
-        "storeVA": "0x18039e9b5",
-        "stringReferenceVA": "0x18039e98c"
+        "prefab": "Resources/Plants/TallNut/TallFireNutpreview.prefab",
+        "sha256": "2a3a18089e8d5e7422308d31c727a95f9ed5b5e13cfbf0da4e4224fa5109e9d0"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -2855,34 +2815,24 @@
     {
       "group": "plants",
       "id": 1088,
-      "prefab": "Resources/plants/pumpkin/cactuspumpkin/CactusPumpkinPreview.prefab",
+      "prefab": "Resources/Plants/Pumpkin/CactusPumpkin/CactusPumpkinpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8736,
-        "id": 1088,
-        "loadVA": "0x18039ee52",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pumpkin/cactuspumpkin/CactusPumpkinPreview.prefab",
-        "resourcePath": "Plants/Pumpkin/CactusPumpkin/CactusPumpkinPreview",
-        "storeVA": "0x18039ee74",
-        "stringReferenceVA": "0x18039ee4b"
+        "prefab": "Resources/Plants/Pumpkin/CactusPumpkin/CactusPumpkinpreview.prefab",
+        "sha256": "17c8f1f121ba5e12177f5548398778f00cd338bee9c428127d5fc0c54fe269d0"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
     {
       "group": "plants",
       "id": 1089,
-      "prefab": "Resources/plants/pumpkin/starpumpkin/StarPumpkinPreview.prefab",
+      "prefab": "Resources/Plants/Pumpkin/StarPumpkin/StarPumpkinpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8744,
-        "id": 1089,
-        "loadVA": "0x18039eea3",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pumpkin/starpumpkin/StarPumpkinPreview.prefab",
-        "resourcePath": "Plants/Pumpkin/StarPumpkin/StarPumpkinPreview",
-        "storeVA": "0x18039eec5",
-        "stringReferenceVA": "0x18039ee9c"
+        "prefab": "Resources/Plants/Pumpkin/StarPumpkin/StarPumpkinpreview.prefab",
+        "sha256": "a84c85566e26d8ec0f7fe165495e86ff54f78d9bcc93af1da471a44c63994504"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3263,17 +3213,12 @@
     {
       "group": "plants",
       "id": 1112,
-      "prefab": "Resources/plants/pot/cabbagepot/CabbagePotPreview.prefab",
+      "prefab": "Resources/Plants/Pot/CabbagePot/CabbagePotpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8928,
-        "id": 1112,
-        "loadVA": "0x18039f5ea",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pot/cabbagepot/CabbagePotPreview.prefab",
-        "resourcePath": "Plants/Pot/CabbagePot/CabbagePotPreview",
-        "storeVA": "0x18039f60c",
-        "stringReferenceVA": "0x18039f5e3"
+        "prefab": "Resources/Plants/Pot/CabbagePot/CabbagePotpreview.prefab",
+        "sha256": "f855e44a0185ab9eccbfa349d670759552718fc4186db2a2746e4a314ea24e37"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3297,17 +3242,12 @@
     {
       "group": "plants",
       "id": 1114,
-      "prefab": "Resources/plants/pot/cornpot/CornPotPreview.prefab",
+      "prefab": "Resources/Plants/Pot/CornPot/CornPotpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 8944,
-        "id": 1114,
-        "loadVA": "0x18039f68c",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pot/cornpot/CornPotPreview.prefab",
-        "resourcePath": "Plants/Pot/CornPot/CornPotPreview",
-        "storeVA": "0x18039f6ae",
-        "stringReferenceVA": "0x18039f685"
+        "prefab": "Resources/Plants/Pot/CornPot/CornPotpreview.prefab",
+        "sha256": "37877af3d49fbd0fdf30e779183b3bbd1873bd0cb2e64f3ea2d196ea7d73bed4"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3484,17 +3424,12 @@
     {
       "group": "plants",
       "id": 1125,
-      "prefab": "Resources/plants/pot/melonpot/MelonPotPreview.prefab",
+      "prefab": "Resources/Plants/Pot/MelonPot/MelonPotpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9032,
-        "id": 1125,
-        "loadVA": "0x18039fa07",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pot/melonpot/MelonPotPreview.prefab",
-        "resourcePath": "Plants/Pot/MelonPot/MelonPotPreview",
-        "storeVA": "0x18039fa29",
-        "stringReferenceVA": "0x18039fa00"
+        "prefab": "Resources/Plants/Pot/MelonPot/MelonPotpreview.prefab",
+        "sha256": "b97364b2e95086590476d6b68a6ad7e68b8c4f859c0c471eb23257338db554bd"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3569,17 +3504,12 @@
     {
       "group": "plants",
       "id": 1130,
-      "prefab": "Resources/plants/pot/garlicpot/GarlicPotPreview.prefab",
+      "prefab": "Resources/Plants/Pot/GarlicPot/GarlicPotpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9072,
-        "id": 1130,
-        "loadVA": "0x18039fb9c",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pot/garlicpot/GarlicPotPreview.prefab",
-        "resourcePath": "Plants/Pot/GarlicPot/GarlicPotPreview",
-        "storeVA": "0x18039fbbe",
-        "stringReferenceVA": "0x18039fb95"
+        "prefab": "Resources/Plants/Pot/GarlicPot/GarlicPotpreview.prefab",
+        "sha256": "0980b66d3e9f8acf707e6699c8a38c468ad53de86161641a6d197050e6f9665f"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -3620,17 +3550,12 @@
     {
       "group": "plants",
       "id": 1133,
-      "prefab": "Resources/plants/pot/umbrellapot/UmbrellaPotPreview.prefab",
+      "prefab": "Resources/Plants/Pot/UmbrellaPot/UmbrellaPotpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9096,
-        "id": 1133,
-        "loadVA": "0x18039fc8f",
-        "missingAsset": false,
-        "prefab": "Resources/plants/pot/umbrellapot/UmbrellaPotPreview.prefab",
-        "resourcePath": "Plants/Pot/UmbrellaPot/UmbrellaPotPreview",
-        "storeVA": "0x18039fcb1",
-        "stringReferenceVA": "0x18039fc88"
+        "prefab": "Resources/Plants/Pot/UmbrellaPot/UmbrellaPotpreview.prefab",
+        "sha256": "3dbe673f22be08c11e2907d222ed3dccdd7d82a83efe47ec89d7addfb6776cf3"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4533,17 +4458,12 @@
     {
       "group": "plants",
       "id": 1187,
-      "prefab": "Resources/plants/sunflower/moneysunflower/SilverSunflowerPreview.prefab",
+      "prefab": "Resources/Plants/SunFlower/MoneySunflower/SilverSunflowerpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9528,
-        "id": 1187,
-        "loadVA": "0x1803a0da5",
-        "missingAsset": false,
-        "prefab": "Resources/plants/sunflower/moneysunflower/SilverSunflowerPreview.prefab",
-        "resourcePath": "Plants/SunFlower/MoneySunflower/SilverSunflowerPreview",
-        "storeVA": "0x1803a0dc7",
-        "stringReferenceVA": "0x1803a0d9e"
+        "prefab": "Resources/Plants/SunFlower/MoneySunflower/SilverSunflowerpreview.prefab",
+        "sha256": "10f73bd7cefeaa1f2a8a91cf7654e1069469bd417d5818d1e20aa1e10650828b"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4567,17 +4487,12 @@
     {
       "group": "plants",
       "id": 1189,
-      "prefab": "Resources/plants/wallnut/icenut/IceNutPreview.prefab",
+      "prefab": "Resources/Plants/WallNut/IceNut/IceNutpreview.prefab",
       "sourceBinding": {
-        "arrayByteOffset": 9544,
-        "id": 1189,
-        "loadVA": "0x1803a0e47",
-        "missingAsset": false,
-        "prefab": "Resources/plants/wallnut/icenut/IceNutPreview.prefab",
-        "resourcePath": "Plants/WallNut/IceNut/IceNutPreview",
-        "storeVA": "0x1803a0e69",
-        "stringReferenceVA": "0x1803a0e40"
+        "prefab": "Resources/Plants/WallNut/IceNut/IceNutpreview.prefab",
+        "sha256": "33090e81fe5e5e93a1a314b7f68bf7615065bde4408db0bd0770594da6acb53d"
       },
+      "sourceVersion": "4.1",
       "spriteRendererFileId": null,
       "unsupportedReason": null
     },
@@ -4831,6 +4746,102 @@
       "sourceBinding": {
         "prefab": "Resources/Plants/Cabbagepult/IronCabbage/IronCabbagepreview.prefab",
         "sha256": "58ecf2eed9eed38d7f0f6b2786f9a0e53a9cda6a7390d651600b1c4e3fb62fb5"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1200,
+      "prefab": "Resources/Plants/Pumpkin/ScaredyPumpkin/ScaredyPumpkinpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/Pumpkin/ScaredyPumpkin/ScaredyPumpkinpreview.prefab",
+        "sha256": "cc4b584166135689a0fbdf057b7849e5e9a070145dc2443287ad97bfeae4015a"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1235,
+      "prefab": "Resources/Plants/WallNut/FireNut/FireNutpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/WallNut/FireNut/FireNutpreview.prefab",
+        "sha256": "672ad2a2eb18e442f8a76454bd82286b8f98f64e031d9a9307af946568d0c8a2"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1278,
+      "prefab": "Resources/Plants/WallNut/GarlicNut/GarlicNutpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/WallNut/GarlicNut/GarlicNutpreview.prefab",
+        "sha256": "ead04c4db84d007315df7735d0f00dd48d8d8f0a8ad16d2da9cf90ea3607f43a"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1283,
+      "prefab": "Resources/Plants/TorchWood/NutTorch/TorchFireNutpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/TorchWood/NutTorch/TorchFireNutpreview.prefab",
+        "sha256": "032e7cea351c9f813bd66a0302c1dc36a548ed61311dfe9ed001f2527a614b2a"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1289,
+      "prefab": "Resources/Plants/Pumpkin/TorchPumpkin/TorchFirePumpkinpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/Pumpkin/TorchPumpkin/TorchFirePumpkinpreview.prefab",
+        "sha256": "ae86352177559a77f86f5e581321006d4fd368cb54fa2c4bd9d5fd1764aaeb40"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1311,
+      "prefab": "Resources/Plants/Pot/NutPot/NutPotpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/Pot/NutPot/NutPotpreview.prefab",
+        "sha256": "284e29df839971f47ecc63e72b5b620fc2789aa333c45eebb0a898a55cb20b29"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1323,
+      "prefab": "Resources/Plants/Pumpkin/GarlicPumpkin/GarlicPumpkinpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/Pumpkin/GarlicPumpkin/GarlicPumpkinpreview.prefab",
+        "sha256": "f82dffb0460a68a198a8cfba9bad0b7cca82e37d24e244c09231980b577ed08d"
+      },
+      "sourceVersion": "4.1",
+      "spriteRendererFileId": null,
+      "unsupportedReason": null
+    },
+    {
+      "group": "plants",
+      "id": 1334,
+      "prefab": "Resources/Plants/Pumpkin/SeaPumpkin/SeaPumpkinpreview.prefab",
+      "sourceBinding": {
+        "prefab": "Resources/Plants/Pumpkin/SeaPumpkin/SeaPumpkinpreview.prefab",
+        "sha256": "4dff2f0eebae7019ae4c41c49db566f494ae0194c7cbf2ab8ecf5b27360439bf"
       },
       "sourceVersion": "4.1",
       "spriteRendererFileId": null,

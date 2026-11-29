@@ -1,4 +1,5 @@
 #include "FusionProducerRules.h"
+#include "FusionCatalog.h"
 #include "FusionRollingProjectileRules.h"
 #include "../../ConstEnums.h"
 #include <cmath>
@@ -56,6 +57,12 @@ bool FusionProducerProfileValid(const FusionProducerProfile& profile)
         (profile.periodicCoinCount == 1 || profile.periodicCoinCount == 2);
 }
 
+bool FusionProducerUsesSource41Cycle(const FusionProducerProfile& profile)
+{
+    return profile.mode == FusionProducerMode::Sun &&
+        (profile.kind == 1 || profile.kind == 1187) && FusionUsesSource41Plant(profile.kind);
+}
+
 bool TryGetFusionProducerInitialTicks(float sourceSeconds, int& ticks)
 {
     return sourceSeconds >= 4 && sourceSeconds <= 7 && Deadline(sourceSeconds,ticks);
@@ -68,11 +75,15 @@ bool TryGetFusionProducerInitialTicks(const FusionProducerProfile& profile, floa
 
 bool TryGetFusionProducerCycleTicks(const FusionProducerProfile& profile, int jitterSeconds, int& ticks)
 {
-    return FusionProducerProfileValid(profile) && profile.mode == FusionProducerMode::Sun && jitterSeconds >= -2 && jitterSeconds <= 2 &&
+    return !FusionProducerUsesSource41Cycle(profile) && FusionProducerProfileValid(profile) && profile.mode == FusionProducerMode::Sun && jitterSeconds >= -2 && jitterSeconds <= 2 &&
         Deadline(profile.intervalSeconds+static_cast<float>(jitterSeconds),ticks);
 }
 bool TryGetFusionProducerCycleTicks(const FusionProducerProfile& profile, float jitter, int& ticks)
 {
+    if (FusionProducerProfileValid(profile) && FusionProducerUsesSource41Cycle(profile))
+        return std::isfinite(jitter) && jitter >= .95f && jitter <= 1.05f &&
+            Deadline(profile.intervalSeconds*jitter,ticks);
+
     if (FusionProducerProfileValid(profile) && profile.mode == FusionProducerMode::MoneyPot)
         return std::isfinite(jitter) && jitter >= .9f && jitter <= 1.1f &&
             Deadline(profile.intervalSeconds*jitter,ticks,true);
@@ -83,7 +94,8 @@ int FusionProducerMaximumTicks(uint16_t kind)
 {
     const auto* profile = FindFusionProducerProfile(kind); int initial = 0, cycle = 0;
     if (!profile || !TryGetFusionProducerInitialTicks(*profile,7,initial)) return 0;
-    const bool valid = profile->mode == FusionProducerMode::MoneyPot ? TryGetFusionProducerCycleTicks(*profile,1.1f,cycle) :
+    const bool valid = FusionProducerUsesSource41Cycle(*profile) ? TryGetFusionProducerCycleTicks(*profile,1.05f,cycle) :
+        profile->mode == FusionProducerMode::MoneyPot ? TryGetFusionProducerCycleTicks(*profile,1.1f,cycle) :
         profile->mode == FusionProducerMode::Marigold ? TryGetFusionProducerCycleTicks(*profile,2.0f,cycle) :
         TryGetFusionProducerCycleTicks(*profile,2,cycle);
     return valid ? (initial > cycle ? initial : cycle) : 0;

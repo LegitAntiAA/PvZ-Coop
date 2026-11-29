@@ -1,4 +1,5 @@
 #include "FusionNativeWorldParticle269.h"
+#include "FusionSourceField41.h"
 #include "FusionNativeSourceTrails360.h"
 #include "FusionWorldParticle269Rules.h"
 #include "FusionParticleCollision269Rules.h"
@@ -128,6 +129,7 @@ struct NativeWorldParticle269Definition::Impl
     std::vector<std::vector<ParticleField>> fields;
     std::vector<Sexy::SharedImageRef> images;
     std::vector<Collision> collisions;
+    std::vector<int> prewarmTicks41;
     std::vector<std::unique_ptr<NativeSourceTrails360>> trails;
     void Track(FloatParameterTrack& target,std::span<const FusionWorldParticle269Sample> values)
     {
@@ -141,6 +143,21 @@ struct NativeWorldParticle269Definition::Impl
 NativeWorldParticle269Definition::NativeWorldParticle269Definition()=default;
 NativeWorldParticle269Definition::~NativeWorldParticle269Definition()=default;
 TodParticleDefinition* NativeWorldParticle269Definition::Data(bool enabled) const {return mImpl?(enabled?&mImpl->native:&mImpl->muted):nullptr;}
+bool NativeWorldParticle269Definition::PrewarmSource41(TodParticleSystem* system) const
+{
+    if(!mImpl||!system||system->mDead||!system->mParticleHolder||(system->mParticleDef!=&mImpl->native&&system->mParticleDef!=&mImpl->muted))return false;
+    std::vector<std::pair<TodParticleEmitter*,size_t>> pending;
+    for(auto* node=system->mEmitterList.mHead;node;node=node->mNext)
+    {
+        auto* emitter=system->mParticleHolder->mEmitters.DataArrayTryToGet(uint32_t(node->mValue));
+        if(!emitter||emitter->mDead)return false;size_t i=0;
+        while(i<mImpl->emitters.size()&&emitter->mEmitterDef!=&mImpl->emitters[i]&&emitter->mEmitterDef!=&mImpl->mutedEmitters[i])++i;
+        if(i==mImpl->emitters.size()||emitter->mSystemAge!=0)return false;
+        pending.emplace_back(emitter,i);
+    }
+    for(const auto& [emitter,i]:pending)for(int n=0;n<mImpl->prewarmTicks41[i];++n)emitter->Update();
+    return true;
+}
 bool NativeWorldParticle269Definition::SetEmission(TodParticleSystem* system,bool enabled) const
 {
     if(!mImpl||!system||system->mDead||!system->mParticleHolder||(system->mParticleDef!=&mImpl->native&&system->mParticleDef!=&mImpl->muted))return false;
@@ -190,6 +207,9 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
         definition->emitters.resize(count);definition->names.resize(count);definition->fields.resize(count);definition->collisions.resize(count);definition->trails.resize(count);
         definition->native.mEmitterDefs=definition->emitters.data();definition->native.mEmitterDefCount=int(count);
         const float pixels=std::sqrt(px*py);std::size_t i=0;
+        definition->prewarmTicks41.resize(count);
+        const bool field41=data.value("bindingScope",std::string())=="embeddedParticleComponents"&&
+            data.at("sourceComponentIds").size()==1&&NativeField41SourceIdentity(kind,data.at("sourcePrefab").get<std::string>().c_str(),data.at("sourceComponentIds").at(0).get<int64_t>());
         for(const auto& source:data.at("emitters"))
         {
             for(const auto& module:source.at("enabledModules"))
@@ -208,6 +228,11 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
             // Source Meteorite trails genuinely retain particles for5..25s.
             const float delay=Number(source.at("delay"),0,10),duration=Number(source.at("duration"),.001f,10),life=Number(source.at("lifetime"),.01f,30);const int lifeTicks=Ticks(life);const bool loop=source.value("looping",false);const int total=loop?Ticks(duration):Ticks(delay+duration+life);const float last=float(total-1);
             if(loop&&delay!=0)throw std::runtime_error("looping source delay requires one-shot delay phase");
+            if(source.value("sourcePrewarm",false))
+            {
+                if(!field41||!loop||delay!=0)throw std::runtime_error("source prewarm owner/loop requires explicit capability");
+                definition->prewarmTicks41[i]=Ticks(duration)-1;
+            }
             if(loop)out.mParticleFlags|=1<<int(ParticleFlags::PARTICLE_SYSTEM_LOOPS);
             const int simulation=source.at("sourceSimulationSpace").get<int>();if(simulation<0||simulation>1)throw std::runtime_error("unsupported custom source simulation space");
             if(simulation==1)out.mParticleFlags|=1<<int(ParticleFlags::PARTICLE_PARTICLES_DONT_FOLLOW);
@@ -276,7 +301,7 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
                 }
             }
             float edgeSpeedScale=scale*pixels;
-            if(type==12){if(!trail)throw std::runtime_error("SingleSidedEdge requires source Trail360 subset");const auto& d=shape.at("projectedEdge");
+            if(type==12){if(!trail&&!field41)throw std::runtime_error("SingleSidedEdge requires proven source trail/field");const auto& d=shape.at("projectedEdge");
                 if(d.at("edgeAxis")!=Json::array({1,0,0})||d.at("launchAxis")!=Json::array({0,1,0}))throw std::runtime_error("invalid source edge axes");
                 std::vector<FusionWorldParticle269Transform> chain;const char* axes[]={"x","y","z","w"};for(const auto& t:d.at("ancestorTrs")){FusionWorldParticle269Transform v;for(int a=0;a<3;++a){v.position[a]=Number(t.at("position").at(axes[a]),-10000,10000);v.scale[a]=Number(t.at("scale").at(axes[a]),.00001f,1000);v.rotation[a]=Number(t.at("rotation").at(axes[a]),-1.001f,1.001f);}v.rotation[3]=Number(t.at("rotation").at("w"),-1.001f,1.001f);chain.push_back(v);}
                 std::array<float,9> basis;if(chain.empty()||chain.size()>64||!ComposeFusionWorldParticle269LocalBasis(chain,basis))throw std::runtime_error("unsupported source edge frame");
@@ -287,7 +312,7 @@ bool NativeWorldParticle269Definition::Load(LawnApp* app,uint16_t kind,const std
                 definition->Track(out.mEmitterBoxX,{{0,-std::abs(ex)*radius,std::abs(ex)*radius}});definition->Track(out.mEmitterBoxY,{{0,-std::abs(ey)*radius,std::abs(ey)*radius}});
                 float angle=float(std::atan2(nx,ny)*180/3.141592653589793);if(std::abs(angle)<1e-6f)angle=360;definition->Constant(out.mLaunchAngle,angle);
             }
-            const float speedHigh=Number(source.at("speed"),trail?-100:0,100),speedScale=type==18?rectangle.launchSpeedScale:edgeSpeedScale;const auto speedRange=source.value("speedRange",Json::array({speedHigh,speedHigh}));definition->Track(out.mLaunchSpeed,{{0,Number(speedRange[0],trail?-100:0,speedHigh)*speedScale,speedHigh*speedScale}});
+            const float speedHigh=Number(source.at("speed"),trail||field41?-100:0,100),speedScale=type==18?rectangle.launchSpeedScale:edgeSpeedScale;const auto speedRange=source.value("speedRange",Json::array({speedHigh,speedHigh}));definition->Track(out.mLaunchSpeed,{{0,Number(speedRange[0],trail||field41?-100:0,speedHigh)*speedScale,speedHigh*speedScale}});
             for(auto* track:{&out.mSystemRed,&out.mSystemGreen,&out.mSystemBlue,&out.mSystemAlpha,&out.mSystemBrightness,&out.mParticleBrightness})definition->Constant(*track,1);
             const auto& color=source.at("color");const auto& gradient=source.at("colorCurve");
             const auto interpolation=source.value("colorInterpolation",std::string("linear"));

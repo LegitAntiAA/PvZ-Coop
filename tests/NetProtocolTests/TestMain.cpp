@@ -1,4 +1,7 @@
 int RunFusionSnowGun363Tests(int&);
+int RunFusionPlantDamage41Tests(int&);
+int RunGeneratedKernel41Tests(int&);
+int RunNativeSource34Tests(int&);
 int RunFusionPlantDisable363Tests(int&);
 int RunFusionSnowZombie363Tests(int&);
 int RunFusionGroundShooter343Tests(int&);
@@ -1128,6 +1131,9 @@ int main(int argc, char** argv)
 	gChecks+=aFusionSource41Next3Result.mChecks;
 	gFailures+=aFusionSource41Next3Result.mFailures;
 	const auto aFusionCold41Result=RunFusionCold41Tests();
+	gFailures+=RunFusionPlantDamage41Tests(gChecks);
+	gFailures+=RunGeneratedKernel41Tests(gChecks);
+	gFailures+=RunNativeSource34Tests(gChecks);
 	gChecks+=aFusionCold41Result.mChecks;
 	gFailures+=aFusionCold41Result.mFailures;
 	const auto aFusionSnow41Result=RunFusionSnowZombie41Tests();
