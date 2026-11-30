@@ -51,7 +51,7 @@ bool SquashRequest(Zombie* z,Plant* p,FusionSourceObstacle313Spawn& out)
 {
  float x=0,y=0,gx=0,gy=0;
  if(!GetNativeSourceZombie269NodePoint(z,"Zombie_head/SquashPrefab",x,y)||!NativeSourceGroundAnchor313(z,gx,gy))return false;
- FusionSourceObstacle313Spawn s;s.kind=FusionSourceObstacle313Kind::ZombieSquash;s.ownerId=z->mNetId;s.ownerToken=GetNativeSourceZombieData(z)->instanceToken;s.row=z->mRow;s.centerX=x;s.centerY=y;s.groundY=gy;s.variant=Kind(z)==116?1:0;s.squashColumn=uint8_t(p->mPlantCol);s.squashFire=s.variant&&z->mChilledCounter==0&&z->mIceTrapCounter==0;s.renderOrder=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,s.row,0);out=s;return true;
+ FusionSourceObstacle313Spawn s;s.kind=FusionSourceObstacle313Kind::ZombieSquash;s.ownerId=z->mNetId;s.ownerToken=GetNativeSourceZombieData(z)->instanceToken;s.row=z->mRow;s.centerX=x;s.centerY=y;s.groundY=gy;s.variant=Kind(z)==116?1:0;s.squashColumn=uint8_t(p->mPlantCol);s.squashFire=s.variant&&z->mChilledCounter==0&&z->mIceTrapCounter==0;s.squashGourmet41=Kind(z)==133&&FusionUsesSource41Zombie(133);s.renderOrder=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,s.row,0);out=s;return true;
 }
 bool StartSquash(Zombie* z,Plant* p)
 {
@@ -85,9 +85,9 @@ bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile)
  for(int col=0;col<b->GetColumnCount();++col)for(auto uid:Plants(b,row,col))
  {
   if(!Same(app,b,epoch))return true;auto* p=b->mPlants.DataArrayTryToGet(uid);if(!Live(p))continue;const auto k=GetNativePlantData(p)->kind;
-  if(k==913||k==925){const int recovery=NativeTravelUltimate370ElementRecovery(p,true,0);if(recovery){p->mPlantHealth=(std::min)(p->mPlantMaxHealth,int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+recovery)));NativePlantHealthChanged(p);}continue;}
+  if(k==913||k==925){const int recovery=NativeTravelUltimate370ElementRecovery(p,true,0);if(recovery&&NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=(std::min)(p->mPlantMaxHealth,int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+recovery)));NativePlantHealthChanged(p);}continue;}
   if(k==919)continue;
-  if(k==1038){p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+3000);NativePlantHealthChanged(p);continue;}
+  if(k==1038){if(!NativeSourcePlantRecoveryAllowed41(p))continue;p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+3000);NativePlantHealthChanged(p);continue;}
   if(k==1129){NativeMachine268Element(b,row,2);continue;}
   if(hostile)ApplyNativeSourcePlantDamage(p,1000000,0);
  }
@@ -100,7 +100,7 @@ bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile)
 bool EnsureNativeFinish363Resources(Board* b,uint16_t k,std::string* error)
 {
  if(!FusionFinish363Kind(k)||!IsNativeSourceWorld313(b)||!EnsureNativeSourceZombieVisuals(b,k,error)||!CanQueryNativeSourceZombieRoot273(b,k))return false;
- if(k==115||k==116){if(!EnsureNativeSourceObstacle313Resources(b,FusionSourceObstacle313Kind::ZombieSquash,k==116?1:0,error))return false;}
+ if(k==115||k==116||k==133){if(k==133){const uint16_t children[]={115,116};if(!EnsureNativeSourceZombieClosure280(b,children,error)||!EnsureNativeSourceEffect269(b,11,error))return false;}if(!EnsureNativeSourceObstacle313Resources(b,FusionSourceObstacle313Kind::ZombieSquash,k==116?1:0,error))return false;}
  else{const uint16_t child=116;if(!EnsureNativeSourceZombieClosure280(b,std::span(&child,1),error))return false;}
  return LawnNet::NetSourceSound284Ready(b->mApp,42)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
 }
@@ -138,9 +138,31 @@ bool UpdateNativeSquashItem363(Projectile* p)
  float x=0,y=0;if(!NativeSourcePointToBoard313(b,p->mRow,p->mShadowY,sx,sy,x,y))return false;p->mPosX=x-20;p->mPosY=y-20;p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;
  dx=targetX-sx;dy=targetY-sy;if(std::sqrt(dx*dx+dy*dy)>=(std::max)(1.f,b->GetSpeedValue(b->mSpeedMod))*.1f)return true;
  if(d->squashPhase==1){d->squashPhase=2;d->squashPhaseAge=uint32_t(p->mProjectileAge);return true;}
- const int row=p->mRow,col=d->squashColumn;const bool fire=d->squashFire;const uint32_t epoch=GetNativeContext(b)->epoch;if(fire&&!CanApplyNativeSourceFireLine363(b,row,true))return false;d->squashPhase=4;d->squashPhaseAge=uint32_t(p->mProjectileAge);
- for(auto uid:Plants(b,row,col))
- {if(!Same(app,b,epoch))return true;auto* plant=b->mPlants.DataArrayTryToGet(uid);if(!Live(plant))continue;const auto k=GetNativePlantData(plant)->kind;const bool five=(k==903||k==913||k==921||k==925||k==931||k==1151);bool cal=false,nut=false;int level=0;if(!GetNativeSpecialZombie269PlantTraits(plant,cal,nut,level))return false;if(five)ApplyNativeSourcePlantDamage(plant,500,0);else if(!nut||level<3)plant->Die(0);else ApplyNativeSourcePlantDamage(plant,1000,0);}
- if(!Same(app,b,epoch))return true;LawnNet::NetPlaySourceSound284(app,74,.5f);b->ShakeBoard(3,3);return !fire||ApplyNativeSourceFireLine363(b,row,true);
+ const int row=p->mRow,col=d->squashColumn;const bool fire=d->squashFire,gourmet=d->squashGourmet41;
+ const uint32_t epoch=GetNativeContext(b)->epoch;const auto serial=GetNativeContextLifetimeSerial41(b);
+ const auto victims=Plants(b,row,col);std::vector<uint16_t> children;
+ if(gourmet)
+ {
+  if(victims.empty())children.push_back(133);
+  else{if(victims.size()>=3)children.push_back(116);for(size_t i=0;i<(std::min)(size_t(3),victims.size());++i)children.push_back(115);}
+  FusionSourceDeathBudget319 peak;if(!EnsureNativeSourceZombieClosure280(b,children)||!GetNativeSourceZombieBirthBudget319(b,children,peak)||!CanAllocateNativeSourceBudget319(b,peak))return false;
+ }
+ if(fire&&!CanApplyNativeSourceFireLine363(b,row,true))return false;
+ const float impactX=p->mPosX+20,impactY=p->mPosY+20;const int wave=0,order=p->mRenderOrder;
+ const auto current=[&](){return app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;};
+ d->squashPhase=4;d->squashPhaseAge=uint32_t(p->mProjectileAge);
+ for(auto uid:victims)
+ {if(!current())return true;auto* plant=b->mPlants.DataArrayTryToGet(uid);if(!Live(plant))continue;const auto k=GetNativePlantData(plant)->kind;const bool five=(k==903||k==913||k==921||k==925||k==931||k==1151);bool cal=false,nut=false;int level=0;if(!GetNativeSpecialZombie269PlantTraits(plant,cal,nut,level))return false;if(five)ApplyNativeSourcePlantDamage(plant,500,0);else if(!nut||level<3)plant->Die(0);else ApplyNativeSourcePlantDamage(plant,1000,0);}
+ if(!current())return true;LawnNet::NetPlaySourceSound284(app,74,.5f);b->ShakeBoard(3,3);
+ if(fire&&!ApplyNativeSourceFireLine363(b,row,true))return false;
+ if(gourmet)
+ {
+  for(auto kind:children)
+  {if(!current())return true;NativeSourceZombieSpawnRequest request;request.kind=kind;request.row=row;request.fromWave=wave;
+   request.positioned=true;request.shadowX=impactX+RandRangeFloat(-.5f,1.f)*float(kFusionBasePixelsX);
+   if(!SpawnNativeSourceZombie(b,request))return false;}
+  if(current())SpawnNativeSourceEffect269(b,11,impactX,impactY-float(GetNativeFusionPixelsY(b)),order,true);
+ }
+ return true;
 }
 }

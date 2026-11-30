@@ -21,6 +21,7 @@
 #include "FusionDefenderRules.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeBatchActions.h"
 #include "FusionNativeWater268.h"
 #include "FusionWater268Rules.h"
 #include "FusionNativeEquipment268.h"
@@ -153,7 +154,7 @@ bool PuffMixCapacity(Board* board,uint16_t kind,size_t count)
         room(effects->mAttachmentHolder->mAttachments,count*heads);
 }
 bool WaterKind(uint16_t kind)
-{ return (FusionUsesSource41Plant(kind)&&(FusionSource41SmallPuffWaterPlant(kind)||SourceSquash41WaterKind(kind)))||kind==12||kind==19||kind==1077||kind==1078||kind==1086||kind==1101||IsFusionWater268WaterPlant(kind); }
+{ return (FusionUsesSource41Plant(kind)&&(kind==1294||FusionSource41SmallPuffWaterPlant(kind)||SourceSquash41WaterKind(kind)))||kind==12||kind==19||kind==1077||kind==1078||kind==1086||kind==1101||IsFusionWater268WaterPlant(kind); }
 bool TerrainAllows(Board* board,int column,int row,uint16_t kind,const PlantsOnLawn& cell,const Plant* replaced=nullptr)
 {
     const auto tile=board->GetGridSquareTypeAt(column,row);
@@ -276,6 +277,9 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         if(!TerrainAllows(board,column,row,incoming,cell,moving))return false;
         plan={nullptr,incoming,kFusionNoPlant};return true;
     }
+    if(!moving&&incoming==19&&cell.mNormalPlant)
+        if(const auto*recipient=GetNativePlantData(cell.mNormalPlant);recipient&&recipient->kind==1294&&FusionUsesSource41Plant(1294))
+        {plan={cell.mNormalPlant,1294,1294};plan.sourceFeed41=true;return true;}
     if(!moving&&incoming==19&&cell.mPumpkinPlant)
         if(const auto* recipient=GetNativePlantData(cell.mPumpkinPlant);
            recipient&&recipient->kind==1334&&FusionUsesSource41Plant(recipient->kind))
@@ -624,7 +628,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
-        if(plan.sourceFeed41)return ApplyNativeSource41DefenderFeed(parent,incoming.kind)?parent:nullptr;
+        if(plan.sourceFeed41)return (parentData->kind==1294?FeedNativeSourceScaredySea41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
     }

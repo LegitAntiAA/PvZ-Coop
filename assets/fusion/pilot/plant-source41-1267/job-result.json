@@ -1,0 +1,32 @@
+{
+  "domain": "plant",
+  "kind": 1267,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PeaShooter/HypnoPeashooter/HypnoPeashooterprefab.prefab",
+  "output": "models/03947a351e56192617f3c5a3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 17,
+    "4": 17,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 15
+  },
+  "status": "Unbound",
+  "modelSha256": "4728261923483feb80f311e7218759a102df49a662c7684dd2ee17b0080cee4a",
+  "ignoredBindings": [
+    "PeaShooter_Head/Circle",
+    "PeaShooter_Head/Circle_1"
+  ],
+  "deferredComponents": [],
+  "nodes": 17,
+  "sprites": 15,
+  "clips": 2,
+  "sourceInputs": 43,
+  "textureLinks": 1,
+  "seconds": 1.0650168999563903
+}

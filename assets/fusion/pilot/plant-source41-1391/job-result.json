@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1391,
+  "role": "runtime",
+  "prefab": "Resources/Plants/TorchWood/GarlicTorch/GarlicTorchprefab.prefab",
+  "output": "models/a101a415270b99e8e7703b81",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "74dae0e104229a6d5b35ba66803795bf0bd8456aff5121689e60c87084af4f25",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.3927148999646306
+}

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1141,
+  "role": "preview",
+  "prefab": "Resources/Plants/Melonpult/MoneyMelon/SilverMelonpreview.prefab",
+  "output": "models/6acbd1dcc797fae99344bfcb",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "838cb647c3c0ebb8d6f3b3ba84616fbd09c2c17d4a628b7b311c8434155f1f05",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.11649769986979663
+}

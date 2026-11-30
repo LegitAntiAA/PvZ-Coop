@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1394,
+  "role": "runtime",
+  "prefab": "Resources/Plants/TorchWood/HypnoTorch/HypnoTorchprefab.prefab",
+  "output": "models/4a08fdf82bcd04315508e21d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 6,
+    "4": 6,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "696c4904d817f4c89ee31484794776c5db10b8abb31516ccae93c711009faafa",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 6,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 23,
+  "textureLinks": 1,
+  "seconds": 2.867947399849072
+}

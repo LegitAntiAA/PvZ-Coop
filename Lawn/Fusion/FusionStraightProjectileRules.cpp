@@ -32,6 +32,12 @@ constexpr FusionStraightProjectileProfile profiles[] = {
     // is applied by the native query on6-row terrain, as for the other source boxes.
     {177, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
+    {153, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
+    {154, PROJECTILE_PEA, 60, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
+    {206, PROJECTILE_PEA, 60, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {175, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {227, PROJECTILE_PEA, 20, kFusionCherryProjectilePixelsPerTick, 2000, true,

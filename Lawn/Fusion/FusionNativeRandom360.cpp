@@ -60,7 +60,7 @@ bool Prepare(Zombie* z,const NativeRandom360Hooks& h,Plan& out,std::string* erro
  const bool water=z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL;FusionSourceDeathBudget319 peak;bool possible=false;
  for(uint16_t selected:p.pool)
  {
-  uint16_t emitted=0;if(!ResolveFusionRandom360DirectKind(selected,water,emitted))continue; // Genuine source-null; stays in RNG pool.
+  uint16_t emitted=0;if(!(FusionUsesSource41Zombie(d->kind)?ResolveFusionSourceRandom41DirectKind(selected,water,emitted):ResolveFusionRandom360DirectKind(selected,water,emitted)))continue; // Genuine source-null; stays in RNG pool.
   possible=true;
   if(h.prepareOutcome)
   {if(!h.prepareOutcome(z->mBoard,emitted,z->mRow,z->mMindControlled,error))return false;}
@@ -116,7 +116,7 @@ bool Fall(Zombie* z,const NativeRandom360Hooks& h,std::string* error)
   for(unsigned attempt=0;attempt<65536&&!child;++attempt)
   {
    const auto selected=p.pool[size_t(RandRangeInt(0,int(p.pool.size())-1))];uint16_t emitted=0;
-   if(!ResolveFusionRandom360DirectKind(selected,z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL,emitted))continue;
+   if(!(FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind)?ResolveFusionSourceRandom41DirectKind(selected,z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL,emitted):ResolveFusionRandom360DirectKind(selected,z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL,emitted)))continue;
    child=Spawn(z,emitted,p.shadowX,h);
    if(!child)return Reject(error,"Random360 prepared nonnull native child factory unexpectedly failed");
   }

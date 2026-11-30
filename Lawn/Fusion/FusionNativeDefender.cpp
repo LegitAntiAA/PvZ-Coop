@@ -44,6 +44,7 @@ bool Recover(Plant* plant, int amount)
 {
     if (!Host(plant) || !Profile(plant) || amount <= 0 || plant->mPlantMaxHealth <= 0 ||
         plant->mPlantHealth > plant->mPlantMaxHealth) return false;
+    if(!NativeSourcePlantRecoveryAllowed41(plant))return true;
     plant->mPlantHealth = static_cast<int>((std::min)(static_cast<int64_t>(plant->mPlantMaxHealth),
         static_cast<int64_t>(plant->mPlantHealth)+amount));
     NativeDefenderHealthChanged(plant);
@@ -258,7 +259,10 @@ void NativeDefenderElementPulse(Board* board, FusionDefenderElement element, int
     {
         const auto* profile = Profile(plant);
         if (!profile || (element == FusionDefenderElement::Fire && plant->mRow != row)) continue;
-        const int amount = NativeTravelUltimate370ElementRecovery(plant,element==FusionDefenderElement::Fire,FusionDefenderElementRecovery(profile->kind,element));
+        const bool sourceTall=FusionUsesSource41Plant(profile->kind)&&(profile->kind==913||profile->kind==925);
+        const int amount = sourceTall&&element==FusionDefenderElement::Freeze?
+            static_cast<int>(float(plant->mPlantMaxHealth-plant->mPlantHealth)*.1f):
+            NativeTravelUltimate370ElementRecovery(plant,element==FusionDefenderElement::Fire,FusionDefenderElementRecovery(profile->kind,element));
         const int before = plant->mPlantHealth;
         if (amount && Recover(plant,amount))
             LawnNet::NetTrace("Fusion native Defender pulse plant=%u kind=%u element=%d before=%d after=%d amount=%d row=%d tick=%d",

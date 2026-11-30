@@ -44,7 +44,7 @@ bool Host(const GameObject* o){return o&&o->mApp&&o->mBoard&&o->mApp->mBoard==o-
 bool Playing(const GameObject* o){return Host(o)&&!o->mBoard->mPaused&&o->mApp->mGameScene==SCENE_PLAYING;}
 bool Wet(const Plant* p){return p->mBoard->mPlantRow[p->mRow]==PLANTROW_POOL;}
 void Heal(Plant* p,int amount)
-{if(amount<=0||RecoverNativeChomper268(p,amount))return;p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p);}
+{if(amount<=0||!NativeSourcePlantRecoveryAllowed41(p)||RecoverNativeChomper268(p,amount))return;p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p);}
 bool Summon(Plant* p,FusionSummon269Choice choice,int row=-1,float x=std::numeric_limits<float>::quiet_NaN())
 {
     float px=0,py=0;if(!p->GetShadowCenter(px,py))return false;

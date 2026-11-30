@@ -421,6 +421,30 @@
       "sourceFieldsSha256": "3e7f8af34137288f03965a4a717d90fddbbc8d72e96878dbc891f4526bc92c3b"
     },
     {
+      "id": 79,
+      "name": "Rush Football Zombie",
+      "info": "Advances by nimbly circumventing blocking plants.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1400  (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Ignores plants.</color>",
+      "introduce": "<align=left><color=black>Rather than smashing through defenses head-on, the Rush Football Zombie excels at using his agility to dash straight past them. What confuses him most is that, despite effortlessly bypassing countless defenses, he still can't get past that seemingly harmless lawn mower.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "afac51496aff0ebf9fd38bea894f43cfcb33c1e47fc57a954cf8cd20c01acc97"
+    },
+    {
+      "id": 81,
+      "name": "Coach Zombie",
+      "info": "Trains Pole Vaulting Zombies. If his manual is destroyed, he'll start barking orders and personally step in to lead.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 720  (Type 2)</color>\n<color=black>Movement Speed: </color><color=#4B0082>Slow; Medium Fast after manual is destroyed</color>\n<color=black>Traits: </color><color=#4B0082>Increases the jump distance of all pole-vaulting zombies in his lane by 1 tile. After his manual is destroyed, this bonus increases to 1.5 tiles and he summons a Pole Vaulting Zombie in the same lane. This buff is unstackable and always uses the larger value if multiple are active.</color>",
+      "introduce": "<align=left><color=black>\"Don't walk away,\" what a touching phrase… unfortunately it's coming from the Coach Zombie. Every pole vaulter already knows what he'll say next: \"Don't walk away, start running!\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0032a957aa3384e127b6193a022aa10f5d2dc411d8f025649013213885a19006"
+    },
+    {
+      "id": 82,
+      "name": "Buckethead Newspaper",
+      "info": "Firmly believes in the protective power of metal, and shares his \"expertise\" with others through his magazine.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1) + 1100 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>On spawn, grants 50 DR Value to himself and all other Newspaper Zombies in the same lane. After his magazine is destroyed, this bonus increases to 100.</color>\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom</color>",
+      "introduce": "<align=left><color=black>What do lawn mowers, popcorn machines, and Buckethead Newspaper Zombies have in common? They're all tough as steel, painted red, very old — and they all creak when they move.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ed2db47b2244b0537153445a34fc788219ee9aca8f83ef2ec3ac5a11f419b653"
+    },
+    {
       "id": 84,
       "name": "Морозный легионер",
       "info": "Обычный зомби, обитающий в тундре.\n\n<color=black>Прочность: </color><color=#4B0082>270</color>\n<color=black>Особенности: </color><color=#4B0082>Невосприимчив к охлаждению и заморозке.</color>",
@@ -437,12 +461,28 @@
       "sourceFieldsSha256": "249fc15542028d0355e8d64611498ae2379e3af8bc8c65812c00bb0f27434e52"
     },
     {
+      "id": 87,
+      "name": "Aluminum-head Zombie",
+      "info": "Wears a sturdy and insulating aluminum helmet.\n\n<color=black>Toughness: </color>270 + 1470 (Type 1)\n<color=black>Movement Speed: </color>Slow</color>",
+      "introduce": "<align=left><color=black>Aluminum-head Zombie is delightfully ecstatic that Magnet-shroom can't absorb his armor, but at the same time he's a bit puzzled — after all, silver-gray and hard things are Iron. That's just common sense for us zombies! \"Aluminium? What is that?\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "bde6133deb39a60e01b8adf863aac4d5864102dc10017a5eabfb0c2513e4674d"
+    },
+    {
       "id": 91,
       "name": "Зомби-футболист с шестом",
       "info": "A Football zombie that also pole-vaults.\n\n<color=black>Toughness: </color>720+1400 (Type 1)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color><color=#4B0082>Vaults over the first Plant he encounters (blocked by Tall Plants), then loses his pole.</color>",
       "introduce": "<align=left><color=black>No one knows why Pole-Vaulting Football Zombie brings a pole to a football game, but according to him, it's because he wants to use it to jump over that horse wearing a jersey.</color>",
       "cost": "",
       "sourceFieldsSha256": "fe7c867a04e97de289a44de5f4c1a4aabfb65da7e63f1ad09aab809cb1f4a3d3"
+    },
+    {
+      "id": 97,
+      "name": "Snow Crab",
+      "info": "A tiny creature that lives inside blocks of ice.\n\n<color=black>Toughness: </color>200\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color><color=#4B0082>Ignores plants when moving. Difficult to target due to its low height. When an Ice Block is destroyed by the enemy on the Snow Night map, a Snow Crab is spawned.</color>",
+      "introduce": "<align=left><color=black>Snow Crabs aren't crabs in the traditional sense. They make their homes in ice and use insulating fuzz to keep out the cold instead of a shell. They even occasionally trade blocks of ice with their neighbours to find one that better fits their size. When boiling water or cooking with ice on the tundra, make sure to pick them out first. A pot of Snow Crab soup with fuzz floating in it isn't nearly as appetising as you might think.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5cc87012f12368230f2bec46c3fbb4391c3fa4107f6670d4c7e4bcecbcda4a4f"
     },
     {
       "id": 100,
@@ -587,6 +627,54 @@
       "introduce": "<align=left><color=black>Faced with doubts from fellow zombies, Buckshoot-copter tried to prove his veteran status with an old group photo. \"But… where are you in this?\" they asked. He stared at the black-and-white film, just as puzzled.</color>",
       "cost": "",
       "sourceFieldsSha256": "40294f55e27d67a0c62bf369db61af44f26c2d0cd061c5d6f040d12e03535b0a"
+    },
+    {
+      "id": 122,
+      "name": "Turbo Gargantuar",
+      "info": "Fast-moving Gargantuar.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. Has ×2 the attack speed, movement speed and throwing speed of a regular Gargantuar.</color>",
+      "introduce": "<align=left><color=black>Turbo Gargantuar is always at the forefront in pursuit of fresh brains. Thanks to his outstanding record, Dr. Zomboss once personally awarded him the Second-Class Tombstone Medal. Sadly, as an exemplary warrior, he never gets to join the zombie parade, as his stride just never matches the others.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "727e133c950a7245fcd6efa7de3fb45a68bcf05dd4c6753c2022cab04f100470"
+    },
+    {
+      "id": 123,
+      "name": "Shepherd Gargantuar",
+      "info": "Gargantuar that summons Imps with every smash.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. Every time he successfully smashes a plant, an Imp is summoned.</color>",
+      "introduce": "<align=left><color=black>Shepherd Gargantuar swings his power pole, and Imps swarm out from under the ground. These little troublemakers bring plenty of fun, but headaches, too, to their master's life… especially right after he's cracked open a Wall-nut.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "376dbdb90a976f9abc70b73cbab478a2965eb1eb024c7c176cd3c0848d2d4aaf"
+    },
+    {
+      "id": 124,
+      "name": "Volley Gargantuar",
+      "info": "Gargantuar with more Imps hiding on his back.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. Throws 5 Imps at once.</color>",
+      "introduce": "<align=left><color=black>Volley Gargantuar is a descendant of the Sloth Gargantuar from the Frostbite Caves. Those before him have thrown different things, from throwing Jack-in-the-box Zombies to throwing other Gargantuars. He thought he should go back to the roots and throw more Imps, 5 to be exact, a testament to his lineage.\n\n-Written by Medineer Gaming</color>",
+      "cost": "",
+      "sourceFieldsSha256": "29249ba15488c9df232d13dc4795802738384d6ea3542c5683f9ea45967d1c80"
+    },
+    {
+      "id": 130,
+      "name": "Gatling Pea Zombie",
+      "info": "Fires multiple peas at your plants.\n\n<color=black>Damage: </color><color=#4B0082>20×4/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>500</color>",
+      "introduce": "<align=left><color=black>His overwhelming firepower lets him face any challenge in the coolest way possible. Whether you admit it or not, that's become his defining trait among zombies. In public, people don't even remember his name, just \"that guy with the weird headgear,\" which honestly stings a bit.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ed245a8bf558587bbf92a4f3b3f87df1ecfe1d31889f846f23931e988d808f53"
+    },
+    {
+      "id": 131,
+      "name": "Gatling Snow Zombie",
+      "info": "Fires multiple Snow peas at your plants and freezes them.\n\n<color=black>Damage: </color><color=#4B0082>20×4/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>500</color>\n<color=black>Traits: </color><color=#4B0082>Has a chance to freeze plants; deals 4× damage to frozen plants.</color>",
+      "introduce": "<align=left><color=black>The Gatling Snow Zombie is extremely sensitive to cold. He bundles up in thick clothing and constantly fires the chill inside him out through his peas. He even refuses to eat brains below 20°C, yet he's still shivering non-stop.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "cc73546ac26b8e85b4e914dfd3aa00772ab70aa84a42172ec94fc7668f462ed3"
+    },
+    {
+      "id": 133,
+      "name": "Nyan Squash Zombie",
+      "info": "Summons Squash Zombies based on the number of plants crushed.\n\n<color=black>Toughness: </color><color=#4B0082>1500</color>\n<color=black>Traits: </color><color=#4B0082>When she encounters a plant, her head detaches from her body and crushes all non-flying plants in the tile. She then summons Squash Zombies in that tile equal to the number of Plants there (up to 3) and dies. If there are 3 or more Plants, she also summons one Spicy Squash Zombie. If she fails to squash any plant, she revives at full HP.</color>",
+      "introduce": "<align=left><color=black>Zombotanies and their corresponding plants often have a rather strained relationship, but Nyan Squash Zombie and Nyan Squash get along remarkably well. They often chat, sing, and shop for new outfits together. Sometimes, she even helps Nyan Squash with hunting for Endoflames to squash on the lawn.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "877369dd1693bebb258afebbc7e6980af23b52265a1eafd762041972eca715b1"
     },
     {
       "id": 200,
@@ -771,6 +859,54 @@
       "introduce": "<color=#3D1400>Величие королевы не подлежит сомнению: одного взгляда достаточно, чтобы слуги задрожали. Впрочем, королева любит делиться. Помимо бомб в её коробке припасены подарки детям, и ей уже не терпится их раздать.</color>",
       "cost": "",
       "sourceFieldsSha256": "2e929aca5de2300cd1ff38f227c35aab736f324fe388286d5ec12d0c478a10bc"
+    },
+    {
+      "id": 227,
+      "name": "Frost Tall-nut Iceclaw",
+      "info": "Frost Tall-nut Zombies with icy claws. They pack a punch.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Frost Tall-nut Zombie. Transformed from regular zombies by Doominator and Thornminator.</color>",
+      "introduce": "<align=left><color=black>Unlike other zombies that live surrounding the snow, Frost Tall-nut Iceclaw Zombie doesn't like hiding in igloos to escape the freezing winds. Not because his consitution allows for resistance to the cold... but because his head's too big!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "92a151135881675e05dd15e1a67c2dd2f48581859814fbc76da0dfb98d60a95e"
+    },
+    {
+      "id": 248,
+      "name": "Obsidian Tall-nut Iceclaw",
+      "info": "Possesses sharp obsidian iceclaws that deal tremendous damage.\n\n<color=black>Damage: </color><color=#4B0082>1000\n<color=black>Toughness: </color>720 + 4400 (Type 1)\n<color=black>Movement Speed: </color>Medium\n<color=black>Traits: </color>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
+      "introduce": "<align=left><color=black>Obsidian Tall-nut Iceclaw Zombie loves to meditate. He likes to find a quiet place to sit down, gently stroking his weathered obsidian head with his claws, producing a pleasing rustling sound. He lets his thoughts drift with time, only to gather again at some moment, pulling him back to reality. Looking at the obsidian powder he scraped off, he can't help but exclaim: \"Wow, I'm so cool I'm literally flaking!\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0d00b0883ec645bd81b77f26a763886254b51e643b2974b94d4994defdd556a9"
+    },
+    {
+      "id": 303,
+      "name": "Giga Football Zombie",
+      "info": "A linebacker geared for stealth.\n\n<color=black>Toughness: </color><color=#4B0082>6000 + 6000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Tier 1 Evolved Zombie.</color>",
+      "introduce": "<align=left><color=black>Tired of the spotlight, Giga Football Zombie swapped out his bright red jersey for a pitch-black one that blends into the night. Unfortunately, the new look makes him resemble a bank robber more than a footballer.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "926a25aa97f85a896520384f1ffa540cf6c8b3a2863ba76b73f04eb005e2d315"
+    },
+    {
+      "id": 304,
+      "name": "Giga Football-nut Elite",
+      "info": "A hardened warrior, fearless in the dark.\n\n<color=black>Toughness: </color><color=#4B0082>12000 + 12000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 2 Evolved Zombie. \n<color=black>•</color> Regenerates 5% max HP every 3s.</color>",
+      "introduce": "<align=left><color=black>Emerging from the depths of an eerie realm, Giga Football-nut Elite Zombie is a living mystery. He embodies being dark, dangerous, and disoriented. Even he can't recall his origins, only that the past feels like a lucid dream that fades with dawn.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5bafc562eaa778710df62089ee2c241acc1b527c42e12e7814cfce289a4744d2"
+    },
+    {
+      "id": 305,
+      "name": "Giga Football-nut Leader",
+      "info": "Tears through the frontlines with ruthless power.\n\n<color=black>Damage: </color><color=#4B0082>200 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> Inherits traits from previous tier(s).\n<color=black>•</color> Immune to knockback, chill, freeze, and butter.\n<color=black>•</color> Bites disable plant healing and make victims receive triple damage for 1s.</color>",
+      "introduce": "<align=left><color=black>Right-hand zombie to the Striker, Giga Football-nut Leader is admired by subordinates and trusted by command. He's loyal, skilled, and confused why commendations never come in the form of fresh brains.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b6bbd7740035db7bfbc4974c9dcd8558b01157b9841cf668c7727b72397337cb"
+    },
+    {
+      "id": 306,
+      "name": "Giga Buckshot Leader",
+      "info": "Suppressive fire that doesn't cease.\n\n<color=black>Damage: </color><color=#4B0082>200 (bite) 80/0.1s (iron pea)</color>\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> Immune to knockback, chill, freeze, and butter.</color>",
+      "introduce": "<align=left><color=black>Feared on the battlefield, beloved off it. Giga Buckshot Leader dazzles troops with his signature trick: hiding bullets in his banner.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f107724c177a51773c9ce679d31acb3a85f34c122cdb0afe6bdc626d69620a22"
     }
   ]
 }

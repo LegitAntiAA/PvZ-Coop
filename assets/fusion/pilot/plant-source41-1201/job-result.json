@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1201,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ScaredyShroom/ScaredyStar/ScaredyStarprefab.prefab",
+  "output": "models/898cb5dafdb3f057f03780fc",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 17,
+    "4": 17,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 10
+  },
+  "status": "StrictArt",
+  "modelSha256": "4af003a662ad733f71a5a38a3259e1321cbb18c8bc2210330f65b2ff8d10eeaa",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 17,
+  "sprites": 10,
+  "clips": 5,
+  "sourceInputs": 41,
+  "textureLinks": 2,
+  "seconds": 4.426574599929154
+}

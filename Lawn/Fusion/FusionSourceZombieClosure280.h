@@ -29,12 +29,13 @@ inline bool BuildFusionSourceZombieClosure280(std::span<const uint16_t> roots,
         }
         for(auto child:FusionExtended347Dependencies(kind))if(!self(self,child,root))return false;
         for(auto child:FusionDayZombie273NpcDependencies(kind))if(!self(self,child,root))return false;
-        if((kind==35||kind==36||kind==40||kind==43||kind==212)&&!self(self,37,root))return false;
+        if((FusionGargantuarOrdinary313Kind(kind)||kind==40||kind==43||kind==212)&&!self(self,37,root))return false;
         if((kind==43||kind==212)&&!self(self,40,root))return false;
         if(kind==212&&!self(self,213,root))return false;
         if(kind==223&&!self(self,203,root))return false;
         if(kind==207&&!self(self,6,root))return false;
         if(kind==209&&!self(self,30,root))return false;
+        if(kind==133)for(uint16_t k:{115,116})if(!self(self,k,root))return false;
         if(kind==117&&!self(self,116,root))return false;
         if(kind==201)for(uint16_t k:{16,18,10})if(!self(self,k,root))return false;
         if(kind==222)for(uint16_t k:{201,207,217})if(!self(self,k,root))return false;

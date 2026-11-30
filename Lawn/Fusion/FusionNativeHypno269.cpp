@@ -7,6 +7,12 @@
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeWater268.h"
+#include "FusionNativeFire.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeDayZombie273.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeZombieVisual.h"
+#include "../Net/NetPresentation.h"
 #include "../Board.h"
 #include "../Coin.h"
 #include "../Plant.h"
@@ -173,8 +179,42 @@ bool GetNativeHypno269ProjectileRect(const Projectile* p,Sexy::Rect& rect)
 }
 bool NativeHypno269ProjectileCanHit(const Projectile* p,Zombie* z)
 {return IsNativeHypno269Projectile(p)&&Target(z)&&p->mBoard==z->mBoard&&FusionPuffLove269CanHit(GetNativeFusionZombieStatus(z),p->mRow==z->mRow,z->mMindControlled,NativeWater268ZombieCaptured(z));}
+bool SourceHypnoPea41Impact(Projectile*p,Zombie*z)
+{
+    const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||(d->kind!=153&&d->kind!=154))return false;
+    if(!Playing(p)||p->mDead||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+    const auto shot=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b),epoch=uint64_t(GetNativeContext(b)->epoch);
+    const auto uid=b->mProjectiles.DataArrayGetID(p),zuid=z?b->mZombies.DataArrayGetID(z):0;const auto*zd=GetNativeSourceZombieData(z);const auto token=zd?zd->instanceToken:0;
+    const bool pending=zd&&zd->beforeDying;const int64_t hp=zd?zd->health:0;const int row=z?z->mRow:p->mRow;
+    const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;const int order=p->mRenderOrder;
+    const auto same=[&](){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch;};
+    const auto projectile=[&](){auto*q=same()?b->mProjectiles.DataArrayTryToGet(uid):nullptr;return q&&!q->mDead?q:nullptr;};
+    const auto target=[&](){auto*q=same()?b->mZombies.DataArrayTryToGet(zuid):nullptr;const auto*a=GetNativeSourceZombieData(q);return q&&a&&a->instanceToken==token?q:nullptr;};
+    if(z&&(!zd||!CanApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false)))return true;
+    if(z){if(shot.kind==154)(void)ApplyNativeSourceFireZombieDamage41(p,z,true);else (void)ApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false);}
+    if(!same())return true;z=target();
+    if(shot.kind==153){
+        FusionSource41ImpactSoundPlan sound;FusionSource41ArmorFacts facts;const auto*a=GetNativeSourceZombieData(z);
+        if(z&&a&&QueryNativeSource41ArmorFacts(z,facts)&&TryPlanGarlic177ImpactSound41(a->kind,facts,sound))for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1);
+        else if(!z)LawnNet::NetPlaySourceSound284(app,uint16_t(Sexy::Rand(3)),.5f,1);
+    }
+    if(shot.kind==154&&!z){LawnNet::NetPlaySourceSound284(app,uint16_t(Sexy::Rand(3)),.5f,1);app->AddTodParticle(x,y,order+1,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(app,x,y,order+1,PARTICLE_FIREBALL_DEATH);}
+    if(auto*q=projectile())q->Die();if(!same())return true;
+    if(shot.kind==153){app->AddTodParticle(x,y,order+1,zuid?PARTICLE_MIND_CONTROL:PARTICLE_PEA_SPLAT);LawnNet::NetBroadcastParticle(app,x,y,order+1,zuid?PARTICLE_MIND_CONTROL:PARTICLE_PEA_SPLAT);}
+    z=target();zd=GetNativeSourceZombieData(z);
+    // Exact beforeDying0x14D transition OR body health crossing zero; MC is unrelated.
+    if(z&&zd&&((!pending&&zd->beforeDying)||(hp>0&&zd->health<=0&&!zd->beforeDying))){
+        float zx=0,zy=0;if(z->GetShadowCenter(zx,zy)&&!b->IsPoolSquare(b->PixelToGridX(int(zx),int(zy)),row)){
+            NativeSourceZombieSpawnRequest request;request.kind=100;request.row=row;request.positioned=request.friendly=true;request.shadowX=zx;
+            if(auto*born=SpawnNativeSourceZombie(b,request))(void)SetNativeSourceHypnoPea41(born,true);
+            if(same()){app->AddTodParticle(zx,zy-float(.5*GetNativeFusionPixelsY(b)),order+1,PARTICLE_MIND_CONTROL);LawnNet::NetBroadcastParticle(app,zx,zy-float(.5*GetNativeFusionPixelsY(b)),order+1,PARTICLE_MIND_CONTROL);}
+        }}
+    return true;
+}
+
 bool ApplyNativeHypno269ProjectileImpact(Projectile* p,Zombie* primary)
 {
+    if(SourceHypnoPea41Impact(p,primary))return true;
     if(!IsNativeHypno269Projectile(p))return false;if(!Playing(p)||p->mDead)return true;
     if(primary&&!NativeHypno269ProjectileCanHit(p,primary))return true;
     HitSound(p,primary);

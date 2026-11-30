@@ -8,12 +8,12 @@ namespace LawnFusion
 // Source ApplyDamage702FB0;1/3/14 keep full first/body damage after the independent
 // second-armor callback. IceAll3 invokes virtual SetCold10 before all armor.
 inline bool SourceTypedDamage315Supported(int type)
-{return type==0||type==1||type==3||type==4||type==5||type==6||type==10||type==11||type==12||type==14;}
+{return type==0||type==1||type==2||type==3||type==4||type==5||type==6||type==10||type==11||type==12||type==14;}
 inline bool SourceTypedDamage315ColdBeforeArmor(int type){return type==3||type==5;}
 inline bool SourceTypedDamage315FirstConsumes(int type){return SourceTypedDamage315Supported(type)&&type!=6;}
 // Source5 SetCold10,level0 then first/body only, as Source4.
 inline bool SourceTypedDamage315SecondDamages(int type){return SourceTypedDamage315Supported(type)&&type!=4&&type!=5;}
-inline bool SourceTypedDamage315SecondConsumes(int type){return type==0;}
+inline bool SourceTypedDamage315SecondConsumes(int type){return type==0||type==2;}
 
 // Source ApplyDamage702FB0 case11 precedes ALL armor callbacks. Equality
 // follows ordinary independent-second/consuming-first/body dispatch.

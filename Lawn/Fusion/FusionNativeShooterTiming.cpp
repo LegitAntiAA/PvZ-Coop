@@ -459,7 +459,7 @@ bool Source1425Event5BoardBindings41(Board* board)
         switch(d->kind){case 908:case 986:case 987:case 1404:case 1405:case 1442:case 1473:case 1493:return false;default:break;}
         // Existing legacy Kelp/Yellower receiver identities need their own
         // captured-damage+way closure, never an arbitrary20 fallback.
-        switch(d->kind){case 1056:case 1059:case 1178:case 1150:return false;default:break;}
+        switch(d->kind){case 1056:if(!FusionUsesSource41Plant(1056))return false;break;case 1178:if(!FusionUsesSource41Plant(1178))return false;break;case 1059:if(!FusionUsesSource41Plant(1059))return false;break;case 1150:return false;default:break;}
     }
     return true;
 }
@@ -615,9 +615,9 @@ bool QueryNativeSource1425Near41(Plant* p,bool& answer)
     }
     answer=false;return true;
 }
-bool QueryNativeSource1425Shootable41(Plant* p,bool& answer)
+bool QueryNativeSourceScaredyShootable41(Plant* p,bool& answer)
 {
-    if(!Attack41Current(p,false)||(!IsNativeSource1425Plant41(p)&&!IsNativeSource930Plant41(p))||!Source1425Ordinary41(p))return false;
+    if(!Attack41Current(p,false)||(!IsNativeSource1425Plant41(p)&&!IsNativeSource930Plant41(p)&&!SourceScaredy41MainKind(GetNativePlantData(p)->kind))||!Source1425Ordinary41(p))return false;
     bool dream=false;if(!TryQueryNativeSourceScaredyDream41(p->mBoard,dream))return false;
     if(dream){answer=true;return true;}
     float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;
@@ -633,6 +633,7 @@ bool QueryNativeSource1425Shootable41(Plant* p,bool& answer)
     }
     answer=NativeGoldMagnet269CanTrigger(p);return true;
 }
+bool QueryNativeSource1425Shootable41(Plant*p,bool&answer){if(!IsNativeSource1425Plant41(p)&&!IsNativeSource930Plant41(p))return false;return QueryNativeSourceScaredyShootable41(p,answer);}
 bool CanCreateNativeSource1425Plant41(Board* board)
 {
     bool dream=false;

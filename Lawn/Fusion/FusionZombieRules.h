@@ -33,6 +33,10 @@ struct FusionZombieSpawn
 // Source4.1 SnowNormalZombie family. Profiles are facts; carrier/admission is
 // separately gated by the Root-owned complete4.1 cohort decision.
 bool IsFusionSnowZombie41Kind(uint16_t kind);
+bool FusionSourceBasic41Kind(uint16_t kind);
+bool FusionSourceFootballClock41(uint16_t kind);
+bool FusionSourceBlackFootball41Kind(uint16_t kind);
+bool FusionSourceIceZombie41Kind(uint16_t kind);
 bool FusionSnowZombie41AppearanceValid(uint16_t kind,uint8_t appearance);
 bool TryEncodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t stage,bool outerHidden,uint8_t& appearance);
 bool TryDecodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t appearance,uint8_t& stage,bool& outerHidden);

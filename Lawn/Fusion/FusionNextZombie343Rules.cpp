@@ -9,6 +9,7 @@ constexpr FusionZombieProfile profiles[]={
 {112,1350,0,0,50},
 {113,720,0,0,50},
 {114,1350,1100,1100,50},
+{133,1500,0,0,50},
 {115,500,0,0,50},
 {116,1500,0,0,50},
 {117,500,0,0,50},
@@ -32,7 +33,7 @@ case 49:out=0;return true;
 case 112:out=31;return true;
 case 113:out=27;return true;
 case 114:out=8;return true;
-case 115:out=0;return true;
+case 133:case 115:out=0;return true;
 case 116:out=0;return true;
 case 117:out=0;return true;
 case 118:out=0;return true;

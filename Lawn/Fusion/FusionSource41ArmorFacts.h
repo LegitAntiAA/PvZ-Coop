@@ -350,9 +350,9 @@ inline constexpr FusionSource41ArmorBirth kSource41ArmorBirths239[]={
     {339,{0,0,false,false}},
 };
 inline bool SourceImpactSoundFactsAdmitted41(uint16_t kind)
-{for(const auto& row:kSource41ArmorBirths97)if(row.kind==kind)return true;return false;}
+{if(kind==122||kind==123||kind==124||kind==306||kind==305||kind==227||kind==248||kind==303||kind==304||kind==81||kind==82||kind==79||kind==87||kind==97)return true;for(const auto& row:kSource41ArmorBirths97)if(row.kind==kind)return true;return false;}
 inline bool SourceArmorHeadLossFactsAdmitted41(uint16_t kind)
-{for(const auto& row:kSource41ArmorBirths97)if(row.kind==kind)return true;return false;}
+{if(kind==306||kind==305||kind==227||kind==248||kind==303||kind==304||kind==81||kind==82||kind==79||kind==87||kind==97)return true;for(const auto& row:kSource41ArmorBirths97)if(row.kind==kind)return true;return false;}
 inline bool TryGetFusionSource41ArmorBirth(uint16_t kind,FusionSource41ArmorFacts& out)
 {for(const auto& row:kSource41ArmorBirths239)if(row.kind==kind){out=row.facts;return true;}return false;}
 enum class FusionSource41ArmorEvent:uint8_t {FirstRemoved,SecondRemoved,DoorSecondObjectDestroyed,LadderSecondRemoved,IronBalloonReplaced,BodyHeadLossCompleted};
@@ -369,7 +369,7 @@ inline bool TryApplyFusionSource41ArmorEvent(uint16_t kind,const FusionSource41A
         if(!SourceArmorHeadLossFactsAdmitted41(kind))return false; // Composite callback closure remains separately admitted.
         // Exact referenced GameObjects under source ZombieHead-tagged deletion
         // roots. Do not infer current presence from HP/type/native HasHead.
-        switch(kind){case 2:case 4:case 9:case 12:case 13:case 21:case 22:case 23:case 29:case 30:case 34:case 43:case 48:case 55:case 85:case 103:case 105:case 106:case 107:case 109:case 110:case 111:case 114:case 118:case 202:case 204:case 209:case 212:case 215:case 220:case 223:next.firstPresent=false;break;default:break;}
+        switch(kind){case 306:case 305:case 227:case 248:case 303:case 304:case 82:case 79:case 87:case 2:case 4:case 9:case 12:case 13:case 21:case 22:case 23:case 29:case 30:case 34:case 43:case 48:case 55:case 85:case 103:case 105:case 106:case 107:case 109:case 110:case 111:case 114:case 118:case 202:case 204:case 209:case 212:case 215:case 220:case 223:next.firstPresent=false;break;default:break;}
         // Source BodyTakeDamage invokes virtual SecondArmorFall after head
         // removal. Only these current97 overrides change these source facts.
         if(kind==8||kind==114)next.secondPresent=false;

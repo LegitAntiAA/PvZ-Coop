@@ -1,0 +1,33 @@
+{
+  "domain": "plant",
+  "kind": 37,
+  "role": "runtime",
+  "prefab": "Resources/Plants/IceLotus/IceLotusprefab.prefab",
+  "output": "models/861bbd38eccf050f560f7a9a",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 15,
+    "4": 15,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 13,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "0d808f7bb05ecf715e8f4fa02d50c15718665881d35e8a7f606357ed41ba8f63",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 15,
+  "sprites": 13,
+  "clips": 2,
+  "sourceInputs": 37,
+  "textureLinks": 1,
+  "seconds": 1.7513756998814642
+}

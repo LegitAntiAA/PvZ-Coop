@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1461,
+  "role": "preview",
+  "prefab": "Resources/Plants/Starfruit/GarlicStar/GarlicStarpreview.prefab",
+  "output": "models/3c4cd427837fc3af518f506e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "375ded57e7a4917039073b32d83d2d38a8e2e449a36a66b07ebe82a631972458",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.14584030001424253
+}

@@ -179,7 +179,14 @@ bool GetNativeRemaining269VisualLayer(const Plant* p,unsigned layer,const char*&
 bool NativeRemaining269Invulnerable(const Plant* p)
 {return Current(p)&&GetNativePlantData(p)->kind==241;}
 uint16_t NativeRemaining269SnowGatlingPayload(const Plant* source)
-{bool bean=false;if(Current(source)){Plant* p=nullptr;while(source->mBoard->IteratePlants(p))if(const auto* d=GetNativePlantData(p))if(!p->mDead&&d->kind==241&&p->mRow==source->mRow&&p->mPlantCol==source->mPlantCol)bean=true;}return FusionRemaining269SnowGatlingPayload(bean);}
+{
+ const auto* sourceData=GetNativePlantData(source);
+ if(sourceData&&FusionUsesSource41Plant(sourceData->kind)&&(sourceData->kind==1105||sourceData->kind==1107)){
+  Plant* p=nullptr;while(source->mBoard->IteratePlants(p))if(const auto*d=GetNativePlantData(p))
+   if(!p->mDead&&d->kind==241&&std::abs(p->mRow-source->mRow)<=1&&std::abs(p->mPlantCol-source->mPlantCol)<=1)return 97;
+  return 15;
+ }
+bool bean=false;if(Current(source)){Plant* p=nullptr;while(source->mBoard->IteratePlants(p))if(const auto* d=GetNativePlantData(p))if(!p->mDead&&d->kind==241&&p->mRow==source->mRow&&p->mPlantCol==source->mPlantCol)bean=true;}return FusionRemaining269SnowGatlingPayload(bean);}
 bool CapNativeRemaining269Damage(const Plant* p,int& damage)
 {return Current(p)&&GetNativePlantData(p)->kind==1151&&TryCapFusionSuperMachine269Damage(p->mPlantMaxHealth,damage,damage);}
 void NativeRemaining269HealthChanged(Plant* p)

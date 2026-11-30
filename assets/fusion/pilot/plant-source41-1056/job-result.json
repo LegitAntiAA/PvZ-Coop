@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1056,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/KelpTorch/KelpTorchprefab.prefab",
+  "output": "models/2004ff061c621333a9f2f682",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 14,
+    "331": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "614af4c1063c6c248969062e27767cc5e80356c84f8bf2d86c495bfdc5395734",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 14,
+  "clips": 2,
+  "sourceInputs": 53,
+  "textureLinks": 2,
+  "seconds": 0.5712699999567121
+}

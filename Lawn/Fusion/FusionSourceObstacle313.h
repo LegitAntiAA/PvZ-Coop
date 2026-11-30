@@ -19,14 +19,15 @@ struct FusionSourceObstacle313View
     int32_t ageTicks=0; // Snapshot mirror of actual Projectile.mProjectileAge.
     float velocityX=0,velocityY=0,velocityZ=0,accelerationZ=0;
     uint8_t squashPhase=0,squashColumn=0;uint32_t squashPhaseAge=0;bool squashFire=false;
+    bool squashGourmet41=false; // Captured parent kind133; survives real parent retirement.
     LawnNet::NetZombieAnimState clock; // Genuine MachineBall Animator only.
 };
 inline bool FusionSourceObstacle313ControllerValid(const FusionSourceObstacle313View& d)
 {
-    if(d.kind!=FusionSourceObstacle313Kind::ZombieSquash&&(d.squashPhase||d.squashColumn||d.squashPhaseAge||d.squashFire))return false;
+    if(d.kind!=FusionSourceObstacle313Kind::ZombieSquash&&(d.squashPhase||d.squashColumn||d.squashPhaseAge||d.squashFire||d.squashGourmet41))return false;
     if(!d.instanceToken||!d.ownerId||!d.ownerToken||bool(d.targetPlantId)!=bool(d.targetPlantToken)||
        (d.drownLongFlash&&(d.kind!=FusionSourceObstacle313Kind::DrownWeapon||!(d.variant&2))))return false;
-    if(d.kind==FusionSourceObstacle313Kind::ZombieSquash)return !d.targetPlantId&&!d.targetPlantToken&&!d.fromHypno&&!d.landed&&!d.hit&&!d.exploded&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash&&d.variant<=1&&d.squashPhase<=4&&d.squashColumn<10&&(!d.squashFire||d.variant==1);
+    if(d.kind==FusionSourceObstacle313Kind::ZombieSquash)return !d.targetPlantId&&!d.targetPlantToken&&!d.fromHypno&&!d.landed&&!d.hit&&!d.exploded&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash&&d.variant<=1&&d.squashPhase<=4&&d.squashColumn<10&&(!d.squashFire||d.variant==1)&&(!d.squashGourmet41||d.variant==0);
     if(d.kind==FusionSourceObstacle313Kind::DrownWeapon)return !d.fromHypno&&d.variant<=3&&d.hitCount<=301&&
         (!(d.variant&1)||!d.targetPlantId)&&((d.variant&2)?!d.hit:(!d.exploded&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash));
     if(d.kind==FusionSourceObstacle313Kind::KirovBomb)return !d.targetPlantId&&!d.targetPlantToken&&!d.landed&&!d.hit&&d.variant<=1&&!d.hitCount&&!d.lastHitAge;
@@ -57,6 +58,7 @@ struct FusionSourceObstacle313Spawn
     bool fromHypno=false;
     uint8_t variant=0; // SuperBall0=43/1=212; Machine/BossBall0=fire/1=ice.
     uint8_t squashColumn=0;bool squashFire=false; // Genuine selected cell + prefab/cold birth input.
+    bool squashGourmet41=false; // Source133 exact parent capture, independent of visual variant.
     float sourceBirthVelocityX366=0; // BossBall only: Awake(-.5/-1)*Start1.5, source units/sec.
     int growthRenderOrder366=0; // HOST birth input: source row-layer mapping after Bigger1s; raw order is canonical.
 };

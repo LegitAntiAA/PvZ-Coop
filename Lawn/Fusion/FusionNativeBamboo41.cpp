@@ -51,7 +51,7 @@ int Neighbours(Plant* p) {
  }return count;
 }
 void Recover(Plant* p,int amount) {
- if(!Host(p)||amount<=0||p->mPlantHealth>=p->mPlantMaxHealth)return;
+ if(!Host(p)||amount<=0||p->mPlantHealth>=p->mPlantMaxHealth||!NativeSourcePlantRecoveryAllowed41(p))return;
  // Ordinary profile: no Travel/heal-conversion modifiers. The actual Plant
  // Recover adds truncated health then virtual LimHealth clamps to maximum.
  p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p);

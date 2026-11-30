@@ -122,6 +122,17 @@ inline constexpr SourceNpc41BirthFacts kSourceNpc41BirthFacts[]={
     {222,48000,0,0,500},
     {224,48000,0,0,500},
     {219,300000,0,0,50},
+    {81,720,0,720,50},
+    {82,270,1100,1100,50},
+    {130,500,0,0,50},
+    {131,500,0,0,50},
+    {303,6000,6000,0,50},
+    {304,12000,12000,0,100},
+    {305,24000,24000,0,200},
+    {306,24000,24000,0,200},
+    {122,3000,0,0,1800},
+    {123,3000,0,0,1800},
+    {124,3000,0,0,1800},
 };
 inline FusionZombieProfile ApplySourceNpc41BirthFacts(const SourceNpc41BirthFacts& fact,const FusionZombieProfile* native)
 {

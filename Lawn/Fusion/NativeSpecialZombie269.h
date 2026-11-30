@@ -8,6 +8,7 @@ bool IsNativeSpecialZombie269(const Zombie*);
 // Invoke AFTER a real typed factory attaches source identity/HP/armor. This
 // sets native paper phase/submarine water state, never advertises admission.
 bool InitializeNativeSpecialZombie269(Zombie*);
+float NativeSourceCoachPush41(const Zombie*);
 // Early UpdateActions and UpdateAnimSpeed hooks; the existing body Reanimation
 // is the only paper transition clock. Host mutation/client read-only pose.
 bool UpdateNativeSpecialZombie269(Zombie*);

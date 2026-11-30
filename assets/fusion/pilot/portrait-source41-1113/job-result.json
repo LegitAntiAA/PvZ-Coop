@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1113,
+  "role": "preview",
+  "prefab": "Resources/Plants/Cabbagepult/CornCabbage/CornCabbagepreview.prefab",
+  "output": "models/d49205face2e1c229173defa",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "3bc4215e39f3ee5f617f972755424f014b80bcde2ddeb9310a2859a883e923f7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.14255500002764165
+}

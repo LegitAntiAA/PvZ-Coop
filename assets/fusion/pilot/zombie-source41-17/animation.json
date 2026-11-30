@@ -4417,9 +4417,78 @@
         "y": 0.0
       },
       "pixelsPerUnit": 100.0
+    },
+    "5eee7f6a73138ca4f9f9b48d21baf27a": {
+      "texture": "textures/964e3e2ba2e0.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_snorkle_outerarm_upper2\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 31\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    94f11c167f9af0e408d153dc2709661e: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 34dd902a5b44d6044bf17f068c5717b8, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: 52b81ebeec51383e0000000052b81e3eec51383e0000000052b81ebeec5138be0000000052b81e3eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 31\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 15.5, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: -0.024999999, y: 0.17999999}\n    - {x: -0.155, y: 0.11}\n    - {x: -0.155, y: -0.17999999}\n    - {x: 0.055, y: -0.17999999}\n    - {x: 0.155, y: -0.07}\n    - {x: 0.155, y: 0.13}\n    - {x: 0.145, y: 0.17999999}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.1550000011920929,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": -3.845460953251008e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.1550000011920929,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 1.000000003845461,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.1550000011920929,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": -3.845460953251008e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.1550000011920929,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 1.000000003845461,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 31.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 31.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
     }
   },
-  "extraSpriteGuids": {},
+  "extraSpriteGuids": {
+    "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.asset": "5eee7f6a73138ca4f9f9b48d21baf27a"
+  },
   "anchors": {
     "shadow": {
       "path": "Shadow",
@@ -27835,62 +27904,6 @@
       "sha256": "0d596963dfdc7ae18d293c1d7379a9b4b13c3515226c383a6f10979e625e28e6"
     },
     {
-      "path": "Resources/zombies/zombie_snorkle/backtoswim.anim",
-      "sha256": "91d8afddbf1d31dde0d84fadbdba1eb38f8e70fae99a5e638133307ecedf6bc9"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/backtoswim.anim.meta",
-      "sha256": "157aea6675438a3b1332859af20c148344ffea7fc8fe539857fa4df356a460d6"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/die.anim",
-      "sha256": "79ffca5912bc91aa09e9530e503e0c3ddbeab4106273e2420b8a9dd5bc8c0c65"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/die.anim.meta",
-      "sha256": "672b93a06d46d52e60f22791805ce38b15ff8bb4267eca2becb7f7c0ac2e7dfa"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/eat.anim",
-      "sha256": "7cf0d94c88ef27f8552734c4a7e23adf1891d72e0d259430436bd4703f3e67f6"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/eat.anim.meta",
-      "sha256": "3fda7b143d33bf4c3a99f282c6dfe133e0db8abd14e9d58ebf9b8920f4579ec3"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/idle.anim",
-      "sha256": "bee528d6a712024b64eb77244da164b7feeea22eb6f37a4ac554317c114a7bd9"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/idle.anim.meta",
-      "sha256": "83a5a02018620d3e629b4d83d3b6b96c176ccd091f1e738b9f3a79c4518c2275"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/swim.anim",
-      "sha256": "844d5c7b26f3d82a44e8ee8d7d52a7efc1878f5af2f281299a02f26141bd51e3"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/swim.anim.meta",
-      "sha256": "83afde60613c1aa5c33845c1769f90f5100dd18a3104e5c2979f25f15a8643d4"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/uptoeat.anim",
-      "sha256": "cc785b0d4c8de82b6274d3f9ae329151aaf59017f3cff33f1803f33aaf80dae3"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/uptoeat.anim.meta",
-      "sha256": "c4d46ed9ce0a1756292fdc650ebcf1b48f2e454f501aaa669f9566512fba4457"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/water.anim",
-      "sha256": "39291334768357143496d036c521e88b120d8fcf5ef2aecf57afc36072db6b93"
-    },
-    {
-      "path": "Resources/zombies/zombie_snorkle/water.anim.meta",
-      "sha256": "0ec56e41566176ceaa0aa709062416832c769185def6ff5433a74ef9b8321438"
-    },
-    {
       "path": "Resources/zombies/zombie_snorkle/Zombie_outerarm_hand.asset",
       "sha256": "d381dab2bcb5bae4cdcffa7e27115536f89f6ecb613e56f058b4fab4aa6b8c8d"
     },
@@ -28051,6 +28064,22 @@
       "sha256": "da0d43aa8b60ccddac9c6c4530d789e5c4af8c00b913b4bce90fde1a00321b09"
     },
     {
+      "path": "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.asset",
+      "sha256": "1a4a265f87e68326aadd76bf14d2b3af38f4c63ad30b18d5323a017af2f77bc5"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.asset.meta",
+      "sha256": "0efd46736f9778f8bec67e2e61b30a783b411ecd84acfedb7c1e79a9a5ca036c"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.png",
+      "sha256": "964e3e2ba2e0a3aeca46ac0db901ffc6f42b23d90909f709ad53d68194cb06c6"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.png.meta",
+      "sha256": "bd3f9ce3e010d2fc4a2ac2f5c0d24c803763b4b5626395ca558b84d90faf3a00"
+    },
+    {
       "path": "Resources/zombies/zombie_snorkle/Zombie_snorkle_outerleg_foot.asset",
       "sha256": "b88629328255f595d976b96183c6e210ad85093608553abeb5966e3a0718f984"
     },
@@ -28129,6 +28158,62 @@
     {
       "path": "Resources/zombies/zombie_snorkle/Zombie_snorkle_whitewater3.png.meta",
       "sha256": "25635ebb8b9e12ef7f3384dfd18eec95adbd49ff2070a98a4983030dd788bc38"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/backtoswim.anim",
+      "sha256": "91d8afddbf1d31dde0d84fadbdba1eb38f8e70fae99a5e638133307ecedf6bc9"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/backtoswim.anim.meta",
+      "sha256": "157aea6675438a3b1332859af20c148344ffea7fc8fe539857fa4df356a460d6"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/die.anim",
+      "sha256": "79ffca5912bc91aa09e9530e503e0c3ddbeab4106273e2420b8a9dd5bc8c0c65"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/die.anim.meta",
+      "sha256": "672b93a06d46d52e60f22791805ce38b15ff8bb4267eca2becb7f7c0ac2e7dfa"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/eat.anim",
+      "sha256": "7cf0d94c88ef27f8552734c4a7e23adf1891d72e0d259430436bd4703f3e67f6"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/eat.anim.meta",
+      "sha256": "3fda7b143d33bf4c3a99f282c6dfe133e0db8abd14e9d58ebf9b8920f4579ec3"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/idle.anim",
+      "sha256": "bee528d6a712024b64eb77244da164b7feeea22eb6f37a4ac554317c114a7bd9"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/idle.anim.meta",
+      "sha256": "83a5a02018620d3e629b4d83d3b6b96c176ccd091f1e738b9f3a79c4518c2275"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/swim.anim",
+      "sha256": "844d5c7b26f3d82a44e8ee8d7d52a7efc1878f5af2f281299a02f26141bd51e3"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/swim.anim.meta",
+      "sha256": "83afde60613c1aa5c33845c1769f90f5100dd18a3104e5c2979f25f15a8643d4"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/uptoeat.anim",
+      "sha256": "cc785b0d4c8de82b6274d3f9ae329151aaf59017f3cff33f1803f33aaf80dae3"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/uptoeat.anim.meta",
+      "sha256": "c4d46ed9ce0a1756292fdc650ebcf1b48f2e454f501aaa669f9566512fba4457"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/water.anim",
+      "sha256": "39291334768357143496d036c521e88b120d8fcf5ef2aecf57afc36072db6b93"
+    },
+    {
+      "path": "Resources/zombies/zombie_snorkle/water.anim.meta",
+      "sha256": "0ec56e41566176ceaa0aa709062416832c769185def6ff5433a74ef9b8321438"
     },
     {
       "path": "Sprite/Square_0.asset",

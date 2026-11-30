@@ -4,6 +4,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeFireActionBatch.h"
+#include "FusionSourceTorch41Rules.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeShooter267.h"
 #include "FusionShooter267Rules.h"
@@ -585,6 +586,7 @@ bool ApplyNativeFireActionSpecial(Plant* p)
 }
 void UpdateNativeFireActionPhase(Plant* p)
 {
+    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourceTorch41MainKind(d->kind))return;
     if(IsNativeShooter267(p)){UpdateNativeShooter267Phase(p);return;}
     const auto* profile=Profile(p);if(!profile||!Host(p)||p->mDead)return;
     auto* d=GetNativePlantData(p);
@@ -644,6 +646,7 @@ void NativeFireActionHealthChanged(Plant* p)
 }
 bool GetNativeFireActionVisualPose(const Plant* p,const char*& state,float& elapsed)
 {
+    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourceTorch41MainKind(d->kind)){state=d->kind==1389&&d->sourceTorchFume41.phase==1?"shoot":"idle";elapsed=d->kind==1389&&d->sourceTorchFume41.phase?d->sourceTorchFume41.seconds:d->idleSeconds;return true;}
     if(IsNativeShooter267(p))return GetNativeShooter267VisualPose(p,state,elapsed);
     const auto* profile=Profile(p);if(!profile)return false;
     const auto* d=GetNativePlantData(p);state="idle";elapsed=d->idleSeconds;

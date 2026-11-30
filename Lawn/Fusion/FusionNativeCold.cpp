@@ -212,9 +212,11 @@ bool IsNativeColdProjectile(const Projectile* projectile)
 bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,FusionColdDamageContext& context,
     int sourceForce,int sourceControlLevel)
 {
+    const auto* npcShot=GetNativeProjectileData(projectile);
+    const bool npc15=npcShot&&npcShot->kind==15&&npcShot->sourceRevision41&&npcShot->sourceShootByZombie41&&npcShot->sourceFromType41==-1;
     if (!IsNativeColdProjectile(projectile) || !HostObject(projectile) || projectile->mDead ||
-        !HostTarget(target,IsNativeSnowBall363(projectile)) || target->mBoard != projectile->mBoard ||
-        (IsNativeSnowBall363(projectile)?target->mMindControlled!=GetNativeProjectileData(projectile)->isZombieBullet:!NativeTimedPeaProjectileCanHit(projectile,target))) return false;
+        !HostTarget(target,IsNativeSnowBall363(projectile)||npc15) || target->mBoard != projectile->mBoard ||
+        (IsNativeSnowBall363(projectile)||npc15?target->mMindControlled!=GetNativeProjectileData(projectile)->isZombieBullet:!NativeTimedPeaProjectileCanHit(projectile,target))) return false;
     const auto* payload = GetNativeProjectileData(projectile);
     if(LegacyColdRejected(target))
     {
@@ -278,9 +280,9 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
     if (data && TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel))
         Commit(target,*data,next,1,kFusionColdSlowTicks,sourceControlLevel);
 }
-bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel)
+bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bool allowControlled)
 {
-    if(ticks<0||ticks>kFusionColdMaximumSlowTicks||!HostTarget(target)||LegacyColdRejected(target))return false;
+    if(ticks<0||ticks>kFusionColdMaximumSlowTicks||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
     if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return false;
     Commit(target,*data,next,1,ticks,sourceControlLevel);return true;

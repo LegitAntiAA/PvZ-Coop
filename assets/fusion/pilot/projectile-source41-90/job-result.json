@@ -1,0 +1,72 @@
+{
+  "id": 90,
+  "enumName": "Bullet_puffIronPea",
+  "binding": {
+    "id": 90,
+    "enumName": "Bullet_puffIronPea",
+    "resourceKey": "Bullet/Prefabs/Bullet_puffIronPea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_puffIronPea.prefab",
+    "prefabSha256": "9c4effe5d319f846340531b2638ec2cc4c058f05b1e8ce1676ba596dc60a0d35",
+    "prefabGuid": "7abfeed1d860e1a40bcd93c970aec20c",
+    "rootBindings": [
+      {
+        "className": "Bullet_ironPea",
+        "parentClass": "Bullet",
+        "scriptGuid": "f1edd69494563554bd642cb02b5dffa8",
+        "script": "Scripts/Assembly-CSharp/Bullet_ironPea.cs",
+        "scriptSha256": "a3503df8bd7df0f2d2963597451b884f46a62c2ac0b9e969548431ded242d731",
+        "scriptMetaSha256": "f38403afa5f833c3f4bc86cc1cdc9ed77f320be9e8247709bd17f8be0a16a434",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_ironPea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/90",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "ac1cad1f05e1cc4eff786f881142c5653ee09cdfe257b97e34a6285cf85bb344",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_puffIronPea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.27522,
+        "y": 0.27522,
+        "z": 0.27522
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.030092400033026934
+}

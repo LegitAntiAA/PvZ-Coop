@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1138,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Cornpult/MoneyCorn/SilverCornprefab.prefab",
+  "output": "models/8c450f1d9b662a69a3f56703",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 25,
+    "4": 25,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 23
+  },
+  "status": "StrictArt",
+  "modelSha256": "c7db183daf44054c1143e6718c545a94980ab057f653a1c04d81fe52f071144a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 25,
+  "sprites": 23,
+  "clips": 3,
+  "sourceInputs": 59,
+  "textureLinks": 1,
+  "seconds": 0.8983897999860346
+}

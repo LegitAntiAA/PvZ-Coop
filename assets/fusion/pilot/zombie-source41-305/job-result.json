@@ -1,0 +1,35 @@
+{
+  "domain": "zombie",
+  "kind": 305,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/BlackFootball_c.prefab",
+  "output": "models/24f38740c8df92256bed14f3",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 28,
+    "4": 28,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 24,
+    "198": 1,
+    "199": 1
+  },
+  "status": "Unbound",
+  "modelSha256": "2184d22775c4d6b1815babd6cb55da69c088ddaa20771536e3e80aa8975b917c",
+  "ignoredBindings": [
+    "Zombie_jaw"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 28,
+  "sprites": 24,
+  "clips": 4,
+  "sourceInputs": 63,
+  "textureLinks": 2,
+  "seconds": 0.2350260999519378
+}

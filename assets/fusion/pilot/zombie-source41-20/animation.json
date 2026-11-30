@@ -11181,7 +11181,9 @@
       "pixelsPerUnit": 100.0
     }
   },
-  "extraSpriteGuids": {},
+  "extraSpriteGuids": {
+    "Resources/zombies/zombie_drown/losearm.asset": "bd9ffa4d48e631f47a4e034e6a5bc0b2"
+  },
   "anchors": {
     "shadow": {
       "path": "Shadow",
@@ -75797,108 +75799,12 @@
       "sha256": "2c10b7c6e3690526e6dbddbc64051d5db37ea92b854709d35beb5e727dadc226"
     },
     {
-      "path": "Resources/zombies/zombie_drown/drown.png",
-      "sha256": "5bfa6f0b01ff28cf45f8284234d164fa9ab91e67b7d2205e6994615374628b82"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/drown.png.meta",
-      "sha256": "4e4a58837b4685d86f29b9b8bea081cf9bb903f0ef1ebb60bf5b3766565eca88"
-    },
-    {
       "path": "Resources/zombies/zombie_drown/Drown_zombie.controller",
       "sha256": "2995a03dc4862fff9f661157ac458f15fdef0686ef3edd43d1a2152fa356b4d6"
     },
     {
       "path": "Resources/zombies/zombie_drown/Drown_zombie.controller.meta",
       "sha256": "6cfa14f0dc83bcebe6f2347537574001eeab2f4ef18060435fff7f0a28a9b3ef"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao1.asset",
-      "sha256": "02560273456050a175f73284ecddc8463054eee1648e2bdb38b3af17bdf11d34"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao1.asset.meta",
-      "sha256": "e8759784efae09889233d034f306005426b50e5e52d32fdef46b0f2248ab30a8"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao2.asset",
-      "sha256": "bf6903f3158a672e62e4ff9567939447f991ad6c8b45e99e508aa960521b0389"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao2.asset.meta",
-      "sha256": "ad02a5fa1fda0fb54277b09d2cf2ecf25d64db4d6877a2d27c8832564d673726"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao3.asset",
-      "sha256": "e4636a1802efd935be18b7b107b47dc8465c01cead762c2ab7153bb7aa9c1603"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao3.asset.meta",
-      "sha256": "80cd355cc3b82a28463ff31c07ff629b160f15c582b495a9d439ee70dbebcf0b"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao4.asset",
-      "sha256": "10ff3b2310a8a47d026fc4ab2a2735f87977c7c310c70c32e097e8ef1ac7a75e"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao4.asset.meta",
-      "sha256": "460035d82b31e8bf8762af5edb153638a366f2d2ec4013552810753d920f50f5"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao5.asset",
-      "sha256": "cae19a7d2273d8e7f168f37dc5d7a55ffa8800f9c6eea0702032030f84a41d4f"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao5.asset.meta",
-      "sha256": "b90f620e89f94d0295b87048a41d23f5b5ba82f84400777c33aa4d440d25e1a9"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao_body1.asset",
-      "sha256": "5bf8f5b042ea1d6981d77f5d4dbe6f6766f7ec5178d8eb8f47507831fb1e1f60"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao_body1.asset.meta",
-      "sha256": "918b46ac7fa4ea3499ae3aeab6b84b2a2542595a0063d985fddd1d384fa5b591"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao_body2.asset",
-      "sha256": "d44a7ed1034d53cb30f430bca43435ea84980db7aae7a515f9a157ff437598ff"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/haicao_body2.asset.meta",
-      "sha256": "567ed6773dd0128977b1153f44acc2d34566579e27797b72a9b74ae685785ed8"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/hat.asset",
-      "sha256": "06a2eeabf90806eddbbac0d2806afe618b87d2f32a9bea75c6d4ba88e9715972"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/hat.asset.meta",
-      "sha256": "912c1315a2eb22d3f98d131e1e62d66605dbd9957b69db259d4939a9d602bcfd"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/losearm.asset",
-      "sha256": "b6cd8dc4bbaed60af197572be82a3bfbcd50044f9ca090b8af2069df2a6a9b45"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/losearm.asset.meta",
-      "sha256": "2be9d505eb90cfd20a1f8156eaef8f6acbeb2dff89c89cc7c3e250a5c435b992"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/outleg.asset",
-      "sha256": "ba80f555f2eb2a78b95a33736f2e9f2fc7d2320010cddc99d177269db3b9d9a6"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/outleg.asset.meta",
-      "sha256": "65c9453780d6610c8ec03124922bc8e3e349494ab2ff61bd0834baa16f713d85"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/throw.anim",
-      "sha256": "e92a83870abbaa4a44765e6b0e35449ca933ff1e5866e37f3fa3c203394acd18"
-    },
-    {
-      "path": "Resources/zombies/zombie_drown/throw.anim.meta",
-      "sha256": "a8f275ca9042b8b6e34015b27919e9a1480287ce612f052b68fe08ba240461f9"
     },
     {
       "path": "Resources/zombies/zombie_drown/Zombie_head.asset",
@@ -76107,6 +76013,102 @@
     {
       "path": "Resources/zombies/zombie_drown/Zombie_polevaulter_walk.anim.meta",
       "sha256": "47f635a9a522e44da7670233ba0d690a43a2c2bc20ed92bbfff3d529a807de57"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/drown.png",
+      "sha256": "5bfa6f0b01ff28cf45f8284234d164fa9ab91e67b7d2205e6994615374628b82"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/drown.png.meta",
+      "sha256": "4e4a58837b4685d86f29b9b8bea081cf9bb903f0ef1ebb60bf5b3766565eca88"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao1.asset",
+      "sha256": "02560273456050a175f73284ecddc8463054eee1648e2bdb38b3af17bdf11d34"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao1.asset.meta",
+      "sha256": "e8759784efae09889233d034f306005426b50e5e52d32fdef46b0f2248ab30a8"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao2.asset",
+      "sha256": "bf6903f3158a672e62e4ff9567939447f991ad6c8b45e99e508aa960521b0389"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao2.asset.meta",
+      "sha256": "ad02a5fa1fda0fb54277b09d2cf2ecf25d64db4d6877a2d27c8832564d673726"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao3.asset",
+      "sha256": "e4636a1802efd935be18b7b107b47dc8465c01cead762c2ab7153bb7aa9c1603"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao3.asset.meta",
+      "sha256": "80cd355cc3b82a28463ff31c07ff629b160f15c582b495a9d439ee70dbebcf0b"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao4.asset",
+      "sha256": "10ff3b2310a8a47d026fc4ab2a2735f87977c7c310c70c32e097e8ef1ac7a75e"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao4.asset.meta",
+      "sha256": "460035d82b31e8bf8762af5edb153638a366f2d2ec4013552810753d920f50f5"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao5.asset",
+      "sha256": "cae19a7d2273d8e7f168f37dc5d7a55ffa8800f9c6eea0702032030f84a41d4f"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao5.asset.meta",
+      "sha256": "b90f620e89f94d0295b87048a41d23f5b5ba82f84400777c33aa4d440d25e1a9"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao_body1.asset",
+      "sha256": "5bf8f5b042ea1d6981d77f5d4dbe6f6766f7ec5178d8eb8f47507831fb1e1f60"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao_body1.asset.meta",
+      "sha256": "918b46ac7fa4ea3499ae3aeab6b84b2a2542595a0063d985fddd1d384fa5b591"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao_body2.asset",
+      "sha256": "d44a7ed1034d53cb30f430bca43435ea84980db7aae7a515f9a157ff437598ff"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/haicao_body2.asset.meta",
+      "sha256": "567ed6773dd0128977b1153f44acc2d34566579e27797b72a9b74ae685785ed8"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/hat.asset",
+      "sha256": "06a2eeabf90806eddbbac0d2806afe618b87d2f32a9bea75c6d4ba88e9715972"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/hat.asset.meta",
+      "sha256": "912c1315a2eb22d3f98d131e1e62d66605dbd9957b69db259d4939a9d602bcfd"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/losearm.asset",
+      "sha256": "b6cd8dc4bbaed60af197572be82a3bfbcd50044f9ca090b8af2069df2a6a9b45"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/losearm.asset.meta",
+      "sha256": "2be9d505eb90cfd20a1f8156eaef8f6acbeb2dff89c89cc7c3e250a5c435b992"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/outleg.asset",
+      "sha256": "ba80f555f2eb2a78b95a33736f2e9f2fc7d2320010cddc99d177269db3b9d9a6"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/outleg.asset.meta",
+      "sha256": "65c9453780d6610c8ec03124922bc8e3e349494ab2ff61bd0834baa16f713d85"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/throw.anim",
+      "sha256": "e92a83870abbaa4a44765e6b0e35449ca933ff1e5866e37f3fa3c203394acd18"
+    },
+    {
+      "path": "Resources/zombies/zombie_drown/throw.anim.meta",
+      "sha256": "a8f275ca9042b8b6e34015b27919e9a1480287ce612f052b68fe08ba240461f9"
     },
     {
       "path": "Resources/zombies/zombie_polevaulter/Zombie_head.asset",

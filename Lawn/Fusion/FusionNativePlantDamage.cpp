@@ -33,7 +33,7 @@ bool NativeSourcePlantDamage41WorldSupported(const Board* board)
     return NativeSourceDamage41WorldSupported(board);
 }
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind)
-{return kind==1048&&FusionUsesSource41Plant(kind);}
+{return (kind==1048||kind==931)&&FusionUsesSource41Plant(kind);}
 namespace
 {
 bool BoundPlantDamage41(const Plant* p)
@@ -92,6 +92,21 @@ bool FinishPlantDamage41(Plant* p,int& damage)
     if(damage>0)return false;
     p->mRecentlyEatenCountdown=50;NativePlantHealthChanged(p);return true;
 }
+}
+bool CanSetNativeSourcePlantTimer41(const Plant* p,uint8_t slot)
+{return slot<2&&BoundPlantDamage41(p);}
+bool SetNativeSourcePlantTimer41(Plant* p,uint8_t slot,float seconds)
+{
+    if(slot>=2||!std::isfinite(seconds)||seconds<0||!p||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||
+       p->mApp->NetIsClient()||p->mNetGhost||p->mDead||!p->mIsOnBoard||!IsNativeFusionBoard(p->mBoard))return false;
+    auto* d=GetNativePlantData(p);
+    if(!d||d->instanceToken!=p->mBoard->mPlants.DataArrayGetID(p)||!d->sourceDamage41.ready||!NativePlantSourceDamage41Valid(*d))return false;
+    d->sourceDamage41.timers[slot]=seconds;return true;
+}
+bool NativeSourcePlantRecoveryAllowed41(const Plant* p)
+{
+    const auto* d=GetNativePlantData(p);
+    return !d||!d->sourceDamage41.ready||d->sourceDamage41.timers[0]<=0;
 }
 void UpdateNativePlantDamage41Timers(Plant* p)
 {
@@ -153,6 +168,10 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(CapNativeRemaining269Damage(p,damage)||CapNativeMachine268Damage(p,damage))return FinishPlantDamage41(p,damage);
     if(RedirectNativeTravelUltimate370Damage(p,damage,sourceType))return true;
     if(TryHandleNativeDefender267Damage(p,damage,sourceType))return true;
+    // UltimateTallNut.Instead405280 is false; shared type17 goes directly
+    // through its actual GetDamage/shield/body continuation.
+    if(const auto* d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==913||d->kind==925))
+      return FinishPlantDamage41(p,damage);
     if(TryHandleNativeUmbrella267Damage(p,damage,sourceType))return true;
     if(TryRedirectNativeMachine268Damage(p,damage))return true;
     damage=NativeTravelUltimate370TurretIncoming(p,damage);

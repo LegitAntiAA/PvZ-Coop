@@ -41,7 +41,7 @@ bool Overlaps(const Sexy::Rect& a, const Sexy::Rect& b)
         a.mY <= b.mY + b.mHeight && a.mY + a.mHeight >= b.mY;
 }
 bool SourceChomperBlock41(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==4&&d->sourceFromType41==1011&&d->sourceMovingWay41==10&&FusionUsesSource41Plant(1011);}
+{const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==4&&(d->sourceFromType41==1011||d->sourceFromType41==1452)&&d->sourceMovingWay41==10&&FusionUsesSource41Plant(uint16_t(d->sourceFromType41));}
 bool SourceChomperBlockTouches41(const Projectile* p,Zombie* z)
 {
  float x=0,y=0;FusionRollingRect box;
@@ -73,6 +73,7 @@ bool Expired(Projectile* projectile)
 bool IsNativeRollingProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(SourceChomperBlock41(projectile))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     return data && !data->sunOnHit && projectile->mProjectileType == PROJECTILE_PEA &&
         ((data->kind==2&&NativeProjectileValidationDamage369(*data)==20&&!data->specialType)||
         ((data->kind==4||data->kind==5||data->kind==6)&&NativeProjectileValidationDamage369(*data)==80&&data->specialType==1));

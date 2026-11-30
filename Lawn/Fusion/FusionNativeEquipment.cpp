@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeEquipment268.h"
 #include "FusionNativeExtras268.h"
@@ -95,6 +96,7 @@ void RecoverOnSourceDie(Board* b,FusionEquipmentType type)
     if(!TryGetFusionBucketDeathRecovery(int(type),int(supers.size()),int(ordinary.size()),kind,amount))return;
     for(auto id:kind==1151?supers:ordinary)if((p=b->mPlants.DataArrayTryToGet(id))&&!p->mDead&&p->mPlantHealth>0)
     {
+        if(!NativeSourcePlantRecoveryAllowed41(p))continue;
         if(kind==1129){RecoverNativeMachine268(p,amount);continue;}
         p->mPlantHealth=static_cast<int>((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));
         p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);

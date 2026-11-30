@@ -29,6 +29,14 @@ bool TryGetFusionObsidian267Damage(uint16_t k,int incoming,int type,int count,in
     }
     return true;
 }
+bool TryGetSourceObsidian41Damage(uint16_t k,int incoming,int type,int count,int& applied,bool& shared)
+{
+ if(!SourceObsidian41Kind(k)||incoming<0||type<0||type>22||count<0)return false;
+ shared=false;applied=(std::min)(incoming,k==931?1000:200);
+ // DamageType.UltimateTallNutAll is17 in the actual source enum.
+ if(k!=931&&type!=17){if(!count)return false;applied=(std::max)(applied/count,1);shared=true;}
+ return true;
+}
 bool TryAdvanceFusionObsidian267Store(uint32_t before,int damage,uint32_t& after,bool& explode)
 {
     if(before>1000||damage<0)return false;

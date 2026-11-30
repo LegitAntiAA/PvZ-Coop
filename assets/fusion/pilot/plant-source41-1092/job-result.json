@@ -1,0 +1,35 @@
+{
+  "domain": "plant",
+  "kind": 1092,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pumpkin/MagnetPumpkin/MagnetPumpkinprefab.prefab",
+  "output": "models/05a12fa09510294ec3d11471",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "61": 2,
+    "95": 1,
+    "50": 1,
+    "114": 1,
+    "212": 5,
+    "198": 2,
+    "199": 2,
+    "210": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "a02dff03c78a238a45119be97001f806aa5f3562f8611592bb4ccd54552ff25f",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 9,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.3725608999375254
+}

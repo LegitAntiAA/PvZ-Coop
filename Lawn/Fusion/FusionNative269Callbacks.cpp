@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNative.h"
 #include "FusionNativeCompanions269.h"
@@ -43,6 +44,7 @@ bool TrySpendNativeSuperSun269Sun(Plant* p,int cost)
 bool RecoverNativeCompanions269Plant(Plant* p,int amount)
 {
     if(!HostLive(p)||amount<0)return false;
+    if(!NativeSourcePlantRecoveryAllowed41(p))return true;
     // Plant.Recover180466F90: resolve its real source resource before the
     // health operation. Cosmetic pool exhaustion must never cancel healing.
     const bool effectReady=EnsureNativeSourceEffect269(p->mBoard,16);

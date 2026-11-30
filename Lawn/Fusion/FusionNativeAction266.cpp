@@ -1,3 +1,10 @@
+#include "FusionNativeZombies.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeAction266.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
@@ -93,6 +100,59 @@ void SunBomb(Plant* p)
     LawnNet::NetTrace("Fusion native Action266 SunBomb plant=%u victims=%zu tick=%d",p->mNetId,victims.size(),p->mBoard->mMainCounter);
     p->Die();
 }
+bool SourceGloom41(const Plant* p)
+{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&IsFusionAction266Gloom(d->kind);}
+bool SourceGloomTouches41(Plant* p,Zombie* z,bool attack)
+{
+ if(!SourceGloom41(p)||!z||z->mBoard!=p->mBoard||z->mDead)return false;
+ const auto* d=GetNativeSourceZombieData(z);const auto* own=GetNativePlantData(p);
+ if(!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||std::abs(z->mRow-p->mRow)>1||
+    !SourceGloomStatus41(GetNativeFusionZombieStatus(z),z->mMindControlled,attack&&own->kind==1070))return false;
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;
+ std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false;
+ if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active)return false;
+ for(unsigned i=0;i<n;++i){polygon[i].x=float((polygon[i].x-x)/kFusionBasePixelsX);polygon[i].y=float((polygon[i].y-y)/GetNativeFusionPixelsY(p->mBoard));}
+ bool hit=false;return TryMiasmaCirclePolygon41(0,0,2.f,{polygon.data(),n},hit)&&hit;
+}
+void SourceGloomAttack41(Plant* p)
+{
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(key.board)||
+    !Host(p)||p->mDead||key.board->mPaused)return;
+ const auto same=[&](){if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return false;
+  const auto*c=GetNativeContext(key.board);return c&&c->epoch==key.epoch;};
+ int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return;
+ for(uint16_t sound:{0,1,2})if(!LawnNet::NetSourceSound284Ready(key.app,sound))return;
+ struct Ref{uint32_t uid,token;uint16_t id;};std::vector<Ref> refs;Zombie* z=nullptr;
+ const int type=key.kind==1072?3:1;
+ while(key.board->IterateZombies(z)){
+  if(!SourceGloomTouches41(p,z,true)||!CanApplyNativeSourceTypedDamage41(z,type,raw,key.kind,false)||
+     (key.kind==1071&&!CanApplyNativeSource41Jala(z)))continue;
+  const auto*d=GetNativeSourceZombieData(z);refs.push_back({key.board->mZombies.DataArrayGetID(z),d->instanceToken,z->mNetId});
+ }
+ // Direct source37/38/39 visuals remain concrete native FumeCloud in this
+ // gameplay port. This is a finite retained visual, not an arbitrary FX alias.
+ float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"Shoot",x,y)){
+  key.app->AddTodParticle(x,y,p->mRenderOrder+1,PARTICLE_FUMECLOUD);
+  LawnNet::NetBroadcastParticle(key.app,x,y,p->mRenderOrder+1,PARTICLE_FUMECLOUD);
+ }
+ if(key.kind==1071)std::reverse(refs.begin(),refs.end()); // Actual FireGloom list reverse traversal.
+ bool hit=false;
+ for(auto ref:refs){
+  if(!same())return;
+  z=key.board->mZombies.DataArrayTryToGet(ref.uid);const auto*d=GetNativeSourceZombieData(z);
+  if(!z||z->mDead||z->mNetId!=ref.id||!d||d->instanceToken!=ref.token)continue;
+  hit=true;(void)ApplyNativeSourceTypedDamage41(z,type,raw,key.kind,false);
+  if(!same())return;
+  z=key.board->mZombies.DataArrayTryToGet(ref.uid);d=GetNativeSourceZombieData(z);
+  if(!z||z->mDead||z->mNetId!=ref.id||!d||d->instanceToken!=ref.token)continue;
+  if(key.kind==1071)ApplyNativeAction266Jalaed(z,true);
+  else if(key.kind==1072)AddNativeColdLevel(z,5);
+ }
+ if(hit&&same())
+  LawnNet::NetPlaySourceSound284(key.app,uint16_t(Sexy::Rand(3)),.5f,1.f);
+}
+
+
 }
 bool InitializeNativeAction266(Plant* p)
 {
@@ -102,7 +162,10 @@ bool InitializeNativeAction266(Plant* p)
     {InitializeNativeBatchAction(p);p->mDoSpecialCountdown=Ticks(static_cast<double>(20.0f*RandRangeFloat(.95f,1.05f)));d->batchMode=0;return true;}
     if(d->kind!=1002&&d->kind!=1087&&d->kind!=1145&&d->kind!=1146&&d->kind!=1163)return false;
     p->mState=STATE_NOTREADY;p->mStateCountdown=0;p->mDoSpecialCountdown=0;p->mDisappearCountdown=0;p->mShootingCounter=0;p->mTargetX=0;
-    p->mIsAsleep=false;p->mWakeUpCounter=0;d->animationSpeed=RandRangeFloat(.9f,1.1f);d->shootSeconds=-1;
+    p->mIsAsleep=false;p->mWakeUpCounter=0;
+    // Source Defender initialization below owns its one Awake origin draw.
+    if(!FusionUsesSource41Plant(d->kind)||!IsNativeDefender(p))d->animationSpeed=RandRangeFloat(.9f,1.1f);
+    d->shootSeconds=-1;
     if(d->kind==1002){p->mDoSpecialCountdown=Ticks(1,d->animationSpeed);d->shootSeconds=0;}
     if(d->kind==1087)p->mLaunchCounter=1500;
     if(d->kind==1145||d->kind==1146||d->kind==1087)InitializeNativeDefender(p);
@@ -119,7 +182,7 @@ bool UpdateNativeAction266(Plant* p)
     if(kind==1087&&--p->mLaunchCounter<=0)
     {
         p->mLaunchCounter=1500;int amount=0;
-        if(TryGetFusionAction266LanternHeal(GetNativeFireLightLevel(p),amount)&&amount>0)
+        if(TryGetFusionAction266LanternHeal(GetNativeFireLightLevel(p),amount)&&amount>0&&NativeSourcePlantRecoveryAllowed41(p))
         {const int before=p->mPlantHealth;p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+amount);NativePlantHealthChanged(p);
          LawnNet::NetTrace("Fusion native Action266 Lantern heal plant=%u amount=%d hp=%d->%d light=%d tick=%d",p->mNetId,amount,before,p->mPlantHealth,GetNativeFireLightLevel(p),p->mBoard->mMainCounter);}
     }
@@ -212,6 +275,7 @@ void NativeAction266ChomperSwallowStarted(Plant* p)
 }
 bool NativeAction266GloomAcquire(Plant* p,Zombie* z)
 {
+    if(SourceGloom41(p))return Host(p)&&!p->mDead&&SourceGloomTouches41(p,z,false);
     if(!Host(p)||p->mDead||!Target(z)||p->mBoard!=z->mBoard)return false;
     float x=0,y=0;if(!p->GetShadowCenter(x,y))return false;const auto r=z->GetZombieRect();
     return FusionAction266GloomTouches(GetNativePlantData(p)->kind,z->mRow-p->mRow,x,y,r.mX,r.mY,r.mWidth,r.mHeight);
@@ -228,6 +292,7 @@ void ApplyNativeAction266Jalaed(Zombie* z,bool source41)
 }
 void ApplyNativeAction266GloomAttack(Plant* p)
 {
+    if(SourceGloom41(p)){SourceGloomAttack41(p);return;}
     if(!Host(p)||p->mDead)return;const auto kind=GetNativePlantData(p)->kind;if(!IsFusionAction266Gloom(kind))return;
     std::vector<ZombieID> targets;Zombie* z=nullptr;
     while(p->mBoard->IterateZombies(z))if(NativeAction266GloomAcquire(p,z))targets.push_back(p->mBoard->ZombieGetID(z));

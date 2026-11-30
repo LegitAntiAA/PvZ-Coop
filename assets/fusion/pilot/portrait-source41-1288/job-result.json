@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1288,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/TorchPumpkin/TorchPumpkinpreview.prefab",
+  "output": "models/dfd6b8619cf72e53d79e5d9d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "686b62fd21f958c6cbc79caa9ab7d9e9a758ff9e3f2ab7e8032c2b7f6ebccef5",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.18046969990245998
+}

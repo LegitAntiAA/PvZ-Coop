@@ -80,5 +80,6 @@ bool RestoreNativeSource1425AttackClock41(Plant*); // Last realDisable363 lease 
 bool UpdateNativeSource1425Plant41(Plant*); // true owns route, including refused bindings/client/pause.
 bool QueryNativeSource1425Near41(Plant*,bool&);
 bool QueryNativeSource1425Shootable41(Plant*,bool&);
+bool QueryNativeSourceScaredyShootable41(Plant*,bool&);
 }
 #endif

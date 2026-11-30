@@ -20,7 +20,7 @@ enum FusionDayZombie273Capability : uint32_t
     Day273DollFall=16, Day273Pole=32, Day273HeadClock=64,
     Day273Bullet0=128, Day273Bullet11=256, Day273PlantContact=512,
     Day273Fx=1024, Day273BodyParts=2048, Day273BucketItem=4096,
-    Day273BulletCherry=8192, Day273BulletSuperCherry=16384
+    Day273BulletCherry=8192, Day273BulletSuperCherry=16384, Day273BulletCold=32768
 };
 uint32_t FusionDayZombie273RequiredCapabilities(uint16_t kind);
 bool FusionDayZombie273CapabilitiesReady(uint16_t kind,uint32_t actual);
@@ -68,6 +68,8 @@ struct FusionDayZombie273Shot
     bool hostile=false;
     float offsetX=0;
 };
+std::span<const float> FusionDayZombie273ShotEvents(uint16_t kind);
+float FusionDayZombie273HeadRate(uint16_t kind);
 bool TryMakeFusionDayZombie273Shot(uint16_t kind,int sourceStatus,bool beforeDying,bool changingRow,
     int sourceMoveType,bool controlled,FusionDayZombie273Shot&);
 bool FusionDayZombie273ProjectileTuple(uint16_t kind,int damage,uint8_t way,bool hostile);

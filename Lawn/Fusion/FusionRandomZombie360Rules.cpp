@@ -1,4 +1,6 @@
 #include "FusionRandomZombie360Rules.h"
+#include "FusionSourceRandomRoster41.h"
+#include "FusionCatalog.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -17,9 +19,28 @@ bool BuildFusionRandom360Pool(uint16_t parent,bool controlled,std::vector<uint16
 {
  if(!FusionRandomZombie360Kind(parent)){if(error)*error="Unknown source random parent";return false;}
  std::vector<uint16_t> next;
+ if(FusionUsesSource41Zombie(parent))
+ {
+  // Source215 additionally depends on live Leader/UltiLevel rules; no old-pool alias.
+  if(parent==215){if(error)*error="Source215 live leader/level policy not implemented";return false;}
+  // ActualTypeMgr8DC1A0 ordinary nonsnowmap: Air6 || SnowOnly7 || Boss0 || Banned8.
+  // SourceRandom6B8250 additionally excludes Ultimate and (whenMC) UselessHypno.
+  for(const auto& f:kSourceRandomNpc41Facts)
+   if(!(f.flags&31)&&(!controlled||!(f.flags&32)))next.push_back(f.kind);
+  if(next.empty()){if(error)*error="Source41 ordinary random pool empty";return false;}
+  out.swap(next);return true;
+ }
  for(uint16_t k:sourcePrefabs)if((parent==215?k>=200:k<150)&&!FusionRandom360NotRandom(k)&&(!controlled||!FusionRandom360UselessHypno(k)))next.push_back(k);
  if(next.empty()){if(error)*error="Source random pool empty";return false;}
  out.swap(next);if(error)error->clear();return true;
+}
+bool ResolveFusionSourceRandom41DirectKind(uint16_t kind,bool water,uint16_t& emitted)
+{
+ const auto* f=FindSourceRandomNpc41Fact(kind);if(!f)return false;
+ if(!water){emitted=kind;return true;}
+ if(f->waterForm>=0){emitted=uint16_t(f->waterForm);return true;}
+ if(f->flags&(1|64)){emitted=kind;return true;} // ActualAir/Water tags; never class-name guessing.
+ return false; // Genuine source-null remains an RNG outcome.
 }
 bool ResolveFusionRandom360DirectKind(uint16_t k,bool water,uint16_t& emitted)
 {

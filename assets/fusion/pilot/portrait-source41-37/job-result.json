@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 37,
+  "role": "preview",
+  "prefab": "Resources/Plants/IceLotus/IceLotuspreview.prefab",
+  "output": "models/96ea002edb676a2caf7d046e",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f69515a7c69e329eb69025995606cc82c41178d1c58b0bfc2bb74b1567f8f917",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.47308030002750456
+}

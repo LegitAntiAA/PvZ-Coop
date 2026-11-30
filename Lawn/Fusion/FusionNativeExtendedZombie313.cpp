@@ -59,15 +59,17 @@ bool SetImps(Run& r)
     }
     return true;
 }
-bool Throw(Run& r)
+bool ThrowOne(Run& r,uint32_t* born=nullptr,bool prepared=false)
 {
+    if(born)*born=0;
     if(r.z->mMindControlled||r.s->sourceStatus==1)return true;NativeExtendedZombie313Input i;
-    if(!Input(r,i))return false;if(!Preflight(r,NativeExtendedZombie313Operation::Throw))return false;
+    if(!Input(r,i))return false;if(!prepared&&!Preflight(r,NativeExtendedZombie313Operation::Throw))return false;
     if(r.kind==43||r.kind==212)
     {if(!r.h.projectile(r.z,r.kind))return false;if(!Refresh(r))return true;r.s->ballRemoved=true;return true;}
-    if(r.kind!=35&&r.kind!=36)return false;
+    if(!FusionGargantuarOrdinary313Kind(r.kind))return false;
     float x=0,y=0;if(!r.h.sourceNode(r.z,"Shoot",x,y))return false;
     Zombie* child=r.h.spawn(r.z,37,9.9f,false);const uint32_t uid=child?r.board->mZombies.DataArrayGetID(child):0;
+    if(born)*born=uid;
     if(!uid||!Refresh(r))return uid!=0;
     NativeExtendedZombie313Input childInput;auto* cs=r.h.stateFor(child);
     if(!cs||!r.h.input(child,childInput)||!r.h.placeRoot(child,x,childInput.sourceRootY+(i.slope?.3f:0)))return false;
@@ -76,6 +78,22 @@ bool Throw(Run& r)
     if(!Refresh(r))return true;child=r.board->mZombies.DataArrayTryToGet(uid);
     if(child&&!r.h.transferThrowStatus(r.z,child))return false;if(!Refresh(r))return true;
     if(!SoundRange(r,110,112))return false;if(!Refresh(r))return true;r.s->carriedImpRemoved=true;return true;
+}
+bool Throw(Run& r)
+{
+    if(r.kind!=124)return ThrowOne(r);
+    // Actual YellowGargantuar.AnimThrow calls base five times; each base call
+    // owns its sound RNG, status transfer and genuine thrown Imp initializer.
+    if(!Preflight(r,NativeExtendedZombie313Operation::Throw))return false;
+    for(int n=0;n<5;++n)
+    {
+        uint32_t born=0;if(!ThrowOne(r,&born,true))return false;if(!Refresh(r))return true;
+        if(born)
+        {const float jitter=r.h.randomFloat(r.board,-.5f,.5f);if(!std::isfinite(jitter)||jitter<-.5f||jitter>.5f)return false;
+         if(auto* child=r.board->mZombies.DataArrayTryToGet(born);child&&!child->mDead&&!r.h.translateRoot(child,jitter,0))return false;
+         if(!Refresh(r))return true;}
+    }
+    return true;
 }
 bool Hammer(Run& r)
 {
@@ -105,7 +123,8 @@ bool Hammer(Run& r)
         if(!r.h.plantTraits(p,nut,big,level,cal,umbrella,canBite))return false;
         const auto plan=PlanFusionUltimateGarg270PlantHit(GetNativePlantData(p)->kind,big,nut,level);
         if(plan==FusionUltimateGarg270PlantHit::Damage500||plan==FusionUltimateGarg270PlantHit::Damage1000)
-        {r.h.flash(p);if(!r.h.plantDamage(p,plan==FusionUltimateGarg270PlantHit::Damage500?500:1000,0))return false;}
+        {r.h.flash(p);const int damage=plan==FusionUltimateGarg270PlantHit::Damage500?500:1000;
+         if(!r.h.plantDamage(p,damage,(r.kind==122||r.kind==123||r.kind==124)?20:0))return false;}
         else if(plan==FusionUltimateGarg270PlantHit::Crush)
         {const int sound=r.h.randomInt(r.board,8,10);if(sound<8||sound>=10||!r.h.crush(r.z,p,true,sound))return false;}
         if(!Refresh(r))return true;
@@ -186,11 +205,12 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     NativeExtendedZombie313Input input;if(!Input(r,input)||!Preflight(r,NativeExtendedZombie313Operation::Initialize)||!NativeSourceGraph313ClockTracksReady(z,h.graph))return false;
     if(!h.graph.stateFor(z))return false;
     s={};s.initialized=true;s.bornFrame=input.frame;
-    s.sourceStatus=(r.kind==35||r.kind==36||r.kind==43||r.kind==212)?15:r.kind==213?16:(FusionBalloon343Kind(r.kind)||r.kind==26)?10:0;
+    if(r.kind==122){auto* d=GetNativeSourceZombieData(z);d->originSpeed*=2.f;}
+    s.sourceStatus=(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212)?15:r.kind==213?16:(FusionBalloon343Kind(r.kind)||r.kind==26)?10:0;
     s.uniqueType=r.kind==38?4:r.kind==39?5:0;s.visible=r.kind!=37;s.rootFlip=z->mMindControlled;s.bombPresent=r.kind==26;
     if(FusionExtendedZombie347Kind(r.kind)&&!InitializeNativeExtended347Fields(z,s,h))return Fail(r,"Source347 genuine initialization failed after preflight.");
     if(r.kind==37)s.impMaximumVx=input.factoryAxisColumn<6?-2.f:-3.f;
-    if(r.kind==35||r.kind==36){const int weapon=h.randomInt(r.board,0,3);if(weapon<0||weapon>2)return Fail(r,"Source313 weapon RNG invalid after preflight.");s.weapon=uint8_t(weapon);}
+    if(FusionGargantuarOrdinary313Kind(r.kind)){const int weapon=h.randomInt(r.board,0,3);if(weapon<0||weapon>2)return Fail(r,"Source313 weapon RNG invalid after preflight.");s.weapon=uint8_t(weapon);}
     if(r.kind==40){const int first=h.randomInt(r.board,0,3);if(first<0||first>2)return Fail(r,"Source313 Machine RNG invalid.");int type=first;if(input.eveWorld)type=h.randomInt(r.board,1,3);if(type<0||type>2)return Fail(r,"Source313 Machine alternate RNG invalid.");s.machineType=uint8_t(type);h.sound(z,53,.5f);}
     if(r.kind==26&&input.playMachineSound)h.sound(z,input.alternateMachineSound?92:76,1.f);
     if(FusionBalloon343Kind(r.kind)&&input.playMachineSound)h.sound(z,86,.5f);
@@ -246,7 +266,7 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     if(r.kind==37&&!s.visible&&i.frame>s.bornFrame)s.visible=true;
     if(!FusionFinish363Kind(r.kind)&&r.kind!=49&&FusionExtendedZombie313BaseLimbCallbacks(r.kind)&&s.sourceStatus==0&&!i.beforeDying&&((r.kind!=202&&r.kind!=218)||s.isThrow))
     {bool attacking=false;if(!h.baseContact(z,attacking))return Fail(r,"Source313 shared base contact unavailable.");if(!Refresh(r))return true;r.z->mIsEating=attacking;}
-    if(r.kind==35||r.kind==36||r.kind==43||r.kind==212){if(!ProbeGarg(r,i))return Fail(r,"Source313 Garg contact failed.");}
+    if(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212){if(!ProbeGarg(r,i))return Fail(r,"Source313 Garg contact failed.");}
     if(FusionExtendedZombie347Kind(r.kind))
     {if(!UpdateNativeExtended347Fields(z,s,h))return Fail(r,"Source347 prepared update failed.");if(!Refresh(r))return true;}
     if((r.kind==26||r.kind==205||r.kind==206)&&!i.beforeDying)

@@ -5,6 +5,7 @@
 #include "FusionNativeDayZombie273Bridge.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionNextZombie343Rules.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeSourceClock313.h"
@@ -52,6 +53,7 @@ bool Current(const Board* b)
 bool GroundController(uint16_t kind)
 {
     const auto* profile=FindFusionZombieProfile(kind);
+    if(FusionSourceBasic41Kind(kind))return profile&&!profile->waterOnly;
     if(!profile||profile->waterOnly||profile->noAttack)return false;
     if(FindFusionDayZombie273Profile(kind)||SpecialZombie269PaperKind(kind))return true;
     // Existing actual ordinary, Door, TallIceNut and Football mechanisms.
@@ -240,6 +242,7 @@ void FinishDoll(Zombie* parent,Zombie* child)
 bool ProjectileHit(Zombie* z,int sourceType,int damage,float knockback)
 {
     if(!Host(z)||z->IsDeadOrDying()||damage<0||(sourceType!=0&&sourceType!=4)||!std::isfinite(knockback))return false;
+    bool eligible=false;if(NativeZombie313StatusTarget(z,FusionExtendedEffect313::Knockback,eligible)&&!eligible)knockback=0;
     float x=0,y=0;double delta=0;
     if(knockback!=0)
     {
@@ -262,6 +265,17 @@ bool ProjectileHit(Zombie* z,int sourceType,int damage,float knockback)
 bool ProjectileContact(Projectile* p,Zombie* z,int type,int damage,float knockback)
 {
     const auto* source=GetNativeProjectileData(p);
+    if(p&&source&&!p->mDead&&!p->mNetGhost&&z&&p->mBoard==z->mBoard&&source->kind==11&&source->sourceRevision41&&source->sourceFromType41==268&&
+       !source->sourceShootByZombie41&&z->mMindControlled==source->isZombieBullet&&NativeDayZombie273ProjectileMetadataValid(*source,p->mProjectileType,p->mMotionType))
+    {
+        if(!CanApplyNativeSourceTypedDamage41(z,type,damage,268,false))return false;
+        auto* b=z->mBoard;auto* app=z->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
+        const auto uid=b->mZombies.DataArrayGetID(z);
+        if(!ApplyNativeSourceTypedDamage41(z,type,damage,268,false))return false;
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||GetNativeContext(b)->epoch!=epoch)return true;
+        z=b->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&knockback!=0)ApplyNativeSourceCaltropKnockBack41(z,knockback);
+        return true;
+    }
     return p&&source&&!p->mDead&&!p->mNetGhost&&z&&p->mBoard==z->mBoard&&source->isZombieBullet&&z->mMindControlled&&
         NativeDayZombie273ProjectileMetadataValid(*source,p->mProjectileType,p->mMotionType)&&ProjectileHit(z,type,damage,knockback);
 }
@@ -314,16 +328,19 @@ bool CanSpawnNativeGrassZombie284(Board* b,uint16_t kind,std::string* error)
         if(FusionDayZombie273Doll(dependency)&&FusionUsesSource41Zombie(dependency))
         {if(!EnsureNativeNpc41Effect(b,11,error))return false;}
         else if((FusionDayZombie273Doll(dependency)||dependency==6||(FusionUsesSource41Zombie(dependency)&&FusionDancePole343Kind(dependency)))&&!FxReady(b,11,error))return false;
-        if(dependency==100&&!FxReady(b,0,error))return false;
+        if((dependency==100||dependency==130)&&!FxReady(b,0,error))return false;
+        if(dependency==131&&!FxReady(b,24,error))return false;
         if(dependency==101&&!FxReady(b,10,error))return false;
         if(dependency==102&&!FxReady(b,16,error))return false;
-        if(dependency==108&&!FxReady(b,18,error))return false;
+        if((dependency==108||dependency==306)&&!FxReady(b,18,error))return false;
         if((dependency==106||dependency==108)&&!CanCreateNativeEquipmentVisual(b,FusionEquipmentType::Bucket))
             return reject("Actual source Bucket item resource is unavailable.");
         if(FusionDayZombie273Shooter(dependency))
         {
             FusionDayZombie273Shot sourceShot;if(!TryMakeFusionDayZombie273Shot(dependency,0,false,false,0,false,sourceShot))return false;
             NativeProjectileData shot;shot.kind=sourceShot.kind;shot.damage=sourceShot.damage;shot.specialType=sourceShot.way;shot.isZombieBullet=sourceShot.hostile;
+            if(dependency==306&&!PrepareNativeProjectileSource41(shot,268,sourceShot.way==9?6:0))return false;
+            if(dependency==131){if(!PrepareNativeProjectileSource41(shot,-1,sourceShot.way==9?6:0))return false;shot.sourceShootByZombie41=true;}
             if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_BACKWARDS)||!EnsureNativeProjectileVisuals(b,shot.kind))
                 return reject("Source hostile projectile family is not ready.");
         }

@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 2,
+  "role": "preview",
+  "prefab": "Resources/Plants/CherryBomb/CherryBombpreview.prefab",
+  "output": "models/07ca0153bb22e3c0f869a9cf",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b863696a8efd998d45c0fe9a7424653c06b9c30d2dd0310815689b685b089ea5",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.07876819977536798
+}

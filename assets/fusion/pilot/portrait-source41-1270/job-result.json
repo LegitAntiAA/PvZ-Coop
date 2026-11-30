@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1270,
+  "role": "preview",
+  "prefab": "Resources/Plants/PeaShooter/HypnoPeashooter/Gatling/GatlingPeapreview.prefab",
+  "output": "models/928ac42bfd63ec9b9b98276a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "60c3d1ed6ccc3b0181dc71270529b1570823f650eef8467d1aed931153a62511",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.13303370005451143
+}

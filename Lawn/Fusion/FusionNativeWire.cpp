@@ -6,6 +6,7 @@
 #include "FusionDrown343Rules.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeWire.h"
+#include "FusionSourceTorch41Rules.h"
 #include "FusionPlantAttack41Wire.h"
 #include "FusionPlantDisable363Rules.h"
 #include "FusionMorePlants269Rules.h"
@@ -95,13 +96,13 @@ template<class IO>void Fields(IO& io,FusionSourceObstacle313View& v)
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U16(v.targetPlantId);io.U32(v.ownerToken);io.U32(v.targetPlantToken);
     io.Bool(v.landed);io.Bool(v.hit);io.Bool(v.fromHypno);io.Bool(v.exploded);
     io.U8(v.variant);io.U16(v.hitCount);io.Bool(v.drownLongFlash);io.U32(v.lastHitAge);Fields(io,v.clock);
-    io.I32(v.ageTicks);io.F32(v.velocityX);io.F32(v.velocityY);io.F32(v.velocityZ);io.F32(v.accelerationZ);io.U8(v.squashPhase);io.U8(v.squashColumn);io.U32(v.squashPhaseAge);io.Bool(v.squashFire);
+    io.I32(v.ageTicks);io.F32(v.velocityX);io.F32(v.velocityY);io.F32(v.velocityZ);io.F32(v.accelerationZ);io.U8(v.squashPhase);io.U8(v.squashColumn);io.U32(v.squashPhaseAge);io.Bool(v.squashFire);io.Bool(v.squashGourmet41);
 }
 
 template <typename IO> void DayFields273(IO& io,NativeDayZombie273State& state)
 {
     io.F32(state.shootCountdown);io.U8(state.status);io.U8(state.armorStage);
-    io.U8(state.shootEvent);io.Bool(state.shadowEnabled);io.F32(state.sourcePoleAcceleration41);
+    io.U8(state.shootEvent);io.Bool(state.shadowEnabled);io.F32(state.sourcePoleAcceleration41);io.Bool(state.sourceHypnoPea41);
 }
 void Fields(Writer& io,NativeDayZombie273State& state)
 {
@@ -176,6 +177,12 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     auto& furnace=v.sourceFurnace41;
     io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);
     if(!NativePlantSourceAttribute41Valid(v))io.valid=false;
+    auto& torch=v.sourceTorchFume41;io.Bool(torch.trigger);io.U8(torch.phase);io.F32(torch.seconds);
+    uint16_t pulses=uint16_t(torch.pending.size());io.U16(pulses);if constexpr(std::is_same_v<IO,Reader>)torch.pending.resize(pulses);
+    for(auto&pulse:torch.pending){io.F32(pulse.elapsed);io.U8(pulse.event);}if(!SourceTorchFume41StateValid(FusionUsesSource41Plant(v.kind)?v.kind:0,torch))io.valid=false;
+    auto& scared=v.sourceScaredy41;io.Bool(scared.ready);io.Bool(scared.queued);io.Bool(scared.shot);io.Bool(scared.empowered);io.U8(scared.phase);
+    io.F32(scared.countdown);io.F32(scared.seconds);io.F32(scared.fade);io.F32(scared.scaredSeconds);io.F32(scared.parent.dreamTime);io.I32(scared.parent.onShootTimes);io.F32(scared.parent.fastShootTimer);io.Bool(scared.parent.fastShoot);
+    if(!SourceScaredy41StateValid(FusionUsesSource41Plant(v.kind)?v.kind:0,scared))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeProjectileData& v)
 {
@@ -242,6 +249,7 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     v.targetEntity = static_cast<NativeZombieTargetEntity>(entity);
     io.U16(v.targetId); io.U32(v.targetGeneration);
     io.U16(v.sourceParentId);io.U32(v.sourceParentToken);io.Bool(v.dieWithParent);io.U8(v.firstArmorStage);
+    io.U8(v.sourcePaperArmor41);io.U8(v.sourcePaperShieldStage41);
     io.U8(v.paperShootTicks);io.U8(v.paperShootEvent);
     auto& head=v.paperHead;
     io.Bool(head.mPresent);io.Bool(head.mDead);io.U16(head.mFrameStart);io.U16(head.mFrameCount);
@@ -293,6 +301,7 @@ template <typename IO> void Fields(IO& io,NativeCompanion269State& v)
     uint8_t family=static_cast<uint8_t>(v.family);io.U8(family);v.family=static_cast<FusionCompanion269Family>(family);
     io.U32(v.instanceToken);io.U16(v.parentId);io.U32(v.parentToken);io.U16(v.targetId);io.U32(v.targetToken);
     io.F32(v.offsetX);io.F32(v.offsetY);io.F32(v.positionOffset);io.F32(v.shootCountdown);
+    io.Bool(v.source41);io.I32(v.sourceCherryDamage41);
     io.Bool(v.onTarget);io.Bool(v.smallVariant);io.Bool(v.shotEmitted);io.I32(v.ageTicks);io.I32(v.shootStartAge);
 }
 template <typename IO> void Fields(IO& io,FusionWorld269Reference& v){io.U16(v.id);io.U32(v.token);}
@@ -573,7 +582,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(owner!=frame.sourceZombies.end()&&(v.kind==FusionSourceObstacle313Kind::DrownWeapon?
             !FusionDrown343OwnerVariant(owner->data.kind,v.variant):v.kind==FusionSourceObstacle313Kind::KirovBomb?
             owner->data.kind!=(v.variant?206:26):v.kind==FusionSourceObstacle313Kind::MachineBall?
-            !machineOwner:v.kind==FusionSourceObstacle313Kind::BossBall? !FusionBoss361Kind(owner->data.kind):unsigned(v.kind)==7?owner->data.kind!=(v.variant?116:115):unsigned(v.kind)==5?owner->data.kind!=221:owner->data.kind!=expected))return false;
+            !machineOwner:v.kind==FusionSourceObstacle313Kind::BossBall? !FusionBoss361Kind(owner->data.kind):unsigned(v.kind)==7?owner->data.kind!=(v.squashGourmet41?133:v.variant?116:115):unsigned(v.kind)==5?owner->data.kind!=221:owner->data.kind!=expected))return false;
     }
     std::set<std::pair<uint16_t,uint32_t>> capturedOriginals;
     for(const auto& record:frame.capturedPlants314)
@@ -658,6 +667,10 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if (v.kind == 1006 ? (v.producerRewardFlags & ~kFusionSunNutRewardMask) != 0 : v.producerRewardFlags != 0) return false;
         if (!FusionDeathFlagsValid(v.kind, v.deathEventFlags,FusionUsesSource41Plant(v.kind))) return false;
         if (v.kind == 1012 || v.kind==1129 || v.kind==1147 || v.kind==1164 || FindFusionStrongChomperProfile(v.kind) || FusionDefenderHasDamageStages(v.kind) || IsFusionAction266Rock(v.kind) || v.kind == 29 ? v.damageStage > 2 : v.damageStage != 0) return false;
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==2){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==37){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks>1||v.batchBagCount>1||v.batchMode>1||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>2):(v.shootSeconds!=-1)))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceTorch41MainKind(v.kind)){if(v.batchRageTicks||v.batchBagCount||v.batchMode||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceScaredy41MainKind(v.kind)){if(!v.sourceScaredy41.ready||v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceBlover41Kind(v.kind))
         {const float speed=v.kind==1086?1:v.animationSpeed;if(v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchBagCount||v.batchShotCount||v.batchRageTicks||v.shootSeconds<0||v.shootSeconds>(SourceBlover41PulseKind(v.kind)?11.f:2.f)+.48333332f/speed+.02f)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceDoomShooter41MainKind(v.kind))
@@ -739,7 +752,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FindFusionCannon268Profile(v.kind)){if(!Cannon268PlantValid(v))return false;continue;}
         if (v.kind==1078 ?
             !FusionSeaLantern267StateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,v.productionTicks,v.pendingProductionTicks) :
-            v.kind==12 ? !FusionWater267PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
+            v.kind==12 ? !(FusionUsesSource41Plant(12)?(!v.batchShotCount&&!v.batchRageTicks&&(v.batchBagCount==65535||SourceLily41CanMimic(v.batchBagCount))&&v.batchMode<=1):FusionWater267PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode)) :
             IsFusionAction267Kind(v.kind) ? !FusionAction267PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
             IsFusionUmbrellaBatchKind(v.kind) ? !FusionUmbrellaBatchPlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
             IsFusionEconomyBatchKind(v.kind) ?
@@ -763,7 +776,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const float umbrellaDuration=FusionUmbrellaBatchMaximumDuration(v.kind,v.animationSpeed);
         if((action267Duration>0&&v.shootSeconds>=action267Duration)||(umbrellaDuration>0&&v.shootSeconds>=umbrellaDuration))return false;
         if(IsFusionAction267Kind(v.kind)&&(v.productionTicks>FusionAction267MaximumProductionTicks(v.kind)||v.pendingProductionTicks>50))return false;
-        if(v.kind==12&&(v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1.f))return false;
+        if(v.kind==12&&(v.productionTicks||v.shootSeconds!=-1.f||v.pendingProductionTicks>(FusionUsesSource41Plant(12)&&v.batchBagCount==11?9000:0)))return false;
         if(v.kind==1078&&((!v.batchMode&&v.shootSeconds!=-1.f)||v.shootSeconds>=1.f/v.animationSpeed))return false;
         if (v.kind==1188&&(v.productionTicks>kFusionGoldSunflowerCycleTicks||v.pendingProductionTicks>10||
             ((v.batchMode!=0)!=(v.pendingProductionTicks!=0)))) return false;
@@ -979,7 +992,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(!NativeCompanion269StateValid(v)||!companionTokens.insert(v.instanceToken).second||
             std::any_of(frame.projectiles.begin(),frame.projectiles.end(),[&](const auto& p){return p.id==record.id;}))return false;
         const auto parent=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==v.parentId&&p.data.instanceToken==v.parentToken;});
-        if(parent==frame.plants.end()||!FindFusionCompanions269Profile(parent->data.kind))return false;
+        if(parent==frame.plants.end()||!FindFusionCompanions269Profile(parent->data.kind)||v.source41!=FusionUsesSource41Plant(parent->data.kind)||
+            (v.sourceCherryDamage41&&(!v.source41||parent->data.kind!=1178)))return false;
         const auto slots=std::find_if(frame.companionPlants269.begin(),frame.companionPlants269.end(),[&](const auto& p){return p.id==v.parentId;});
         if(slots==frame.companionPlants269.end()||std::none_of(slots->data.children.begin(),slots->data.children.end(),[&](const auto& c){return c.id==record.id&&c.token==v.instanceToken;}))return false;
         if(v.targetId&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==v.targetId&&z.data==v.targetToken;}))return false;

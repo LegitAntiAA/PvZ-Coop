@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1070,
+  "role": "runtime",
+  "prefab": "Resources/Plants/GloomShroom/GloomShroomprefab.prefab",
+  "output": "models/aa5d76de8a632880cebd8b57",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 12
+  },
+  "status": "StrictArt",
+  "modelSha256": "dcddf261358e4549d0231f2558683bbe9e2c7a937534019b392b676a8c459c4e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 12,
+  "clips": 2,
+  "sourceInputs": 37,
+  "textureLinks": 1,
+  "seconds": 1.520320300012827
+}

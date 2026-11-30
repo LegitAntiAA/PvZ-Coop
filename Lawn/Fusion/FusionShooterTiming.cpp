@@ -40,6 +40,18 @@ namespace
 {
 #include "generated/FusionShooterProfiles.inc"
 #include "generated/FusionShooterProfiles41.inc"
+constexpr double puffShooter41Events929[]={double(0.5f),double(0.7f),double(0.9f),double(1.1f)};
+constexpr FusionShooterTimingProfile puffShooter41Profile929{929,1.5f,puffShooter41Events929,double(1.3f),double(1.25f),true,95,"shoot_g","Shoot",0.0f};
+constexpr double puffShooter41Events1105[]={double(0.53333336f),double(1.0666667f)};
+constexpr FusionShooterTimingProfile puffShooter41Profile1105{1105,1.5f,puffShooter41Events1105,double(2.0f),double(1.3333334f),true,15,"shoot","Shoot",0.0f};
+constexpr double puffShooter41Events1107[]={double(0.6666667f),double(1.0f)};
+constexpr FusionShooterTimingProfile puffShooter41Profile1107{1107,1.5f,puffShooter41Events1107,double(2.0f),double(1.3333334f),true,15,"shoot","Shoot",0.0f};
+constexpr double puffShooter41Events1152[]={double(0.38333333f)};
+constexpr FusionShooterTimingProfile puffShooter41Profile1152{1152,2.25f,puffShooter41Events1152,double(1.0f),double(0.5f),true,90,"shoot","Shoot",0.1f};
+constexpr double puffShooter41Events1153[]={double(0.38333333f),double(0.38333333f),double(0.6333333f)};
+constexpr FusionShooterTimingProfile puffShooter41Profile1153{1153,2.25f,puffShooter41Events1153,double(1.0f),double(0.71666664f),true,10,"shoot","Shoot",0.0f};
+constexpr double puffShooter41Events1431[]={double(0.3f)};
+constexpr FusionShooterTimingProfile puffShooter41Profile1431{1431,1.5f,puffShooter41Events1431,double(1.0f),double(0.5f),true,9,"shoot","SeaShroom_body/SeaShroom_mouth",0.1f};
 bool InRange(float value, float minimum, float maximum)
 {
     return std::isfinite(value) && value >= minimum && value <= maximum;
@@ -66,11 +78,11 @@ int EventDeadline(const FusionShooterTimingProfile& profile, float speed, double
 }
 
 bool FusionStandardShooter41Kind(uint16_t kind)
-{return SourceFreePeaTap41Kind(kind)||kind==1001||kind==1030||kind==1090||kind==1106||kind==1431;}
+{return (kind>=1267&&kind<=1270)||SourceFreePeaTap41Kind(kind)||kind==1001||kind==1030||kind==1090||kind==1106||kind==1431||kind==1153||kind==929||kind==1152;}
 bool TryGetFusionStandardShooter41Sound(uint16_t kind,unsigned draw,uint16_t& sound)
 {
     if(!FusionStandardShooter41Kind(kind)||draw>1)return false;
-    sound=kind==1106?68:kind==1431?57:static_cast<uint16_t>(3+draw);
+    sound=(kind==1107||kind==1106||kind==929)?68:kind==1431?57:static_cast<uint16_t>(3+draw);
     return true;
 }
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind)
@@ -89,6 +101,12 @@ const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
+    if(kind==929&&std::strcmp(state,puffShooter41Profile929.visualState)==0)return &puffShooter41Profile929;
+    if(kind==1105&&std::strcmp(state,puffShooter41Profile1105.visualState)==0)return &puffShooter41Profile1105;
+    if(kind==1107&&std::strcmp(state,puffShooter41Profile1107.visualState)==0)return &puffShooter41Profile1107;
+    if(kind==1152&&std::strcmp(state,puffShooter41Profile1152.visualState)==0)return &puffShooter41Profile1152;
+    if(kind==1153&&std::strcmp(state,puffShooter41Profile1153.visualState)==0)return &puffShooter41Profile1153;
+    if(kind==1431&&std::strcmp(state,puffShooter41Profile1431.visualState)==0)return &puffShooter41Profile1431;
     if(const auto* profile=FindSourceStar41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
     if(const auto*profile=FindSourceDoomShooter41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
     if(const auto*profile=FindSourceSniper41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;

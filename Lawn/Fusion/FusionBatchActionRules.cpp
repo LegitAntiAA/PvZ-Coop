@@ -87,6 +87,11 @@ const FusionBatchActionProfile* FindFusionSource41PassiveBatchProfile(uint16_t k
 }
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 {
+    static constexpr FusionBatchActionProfile lotus{37,FusionBatchActionFamily::Passive,0,false};if(kind==37&&FusionUsesSource41Plant(37))return &lotus;
+    static constexpr FusionBatchActionProfile seaScaredy{1294,FusionBatchActionFamily::Scaredy,20,false};if(kind==1294&&FusionUsesSource41Plant(kind))return &seaScaredy;
+    static constexpr FusionBatchActionProfile chomperScaredy{1452,FusionBatchActionFamily::Scaredy,20,false};if(kind==1452&&FusionUsesSource41Plant(kind))return &chomperScaredy;
+    static constexpr FusionBatchActionProfile cherryScaredy{1274,FusionBatchActionFamily::Scaredy,20,false};if(kind==1274&&FusionUsesSource41Plant(kind))return &cherryScaredy;
+    static constexpr FusionBatchActionProfile starScaredy{1201,FusionBatchActionFamily::Scaredy,20,false};if(kind==1201&&FusionUsesSource41Plant(kind))return &starScaredy;
     if(FusionUsesSource41Plant(kind))if(const auto* source=FindSourceCaltrop41Profile(kind))return source;
     if(FusionUsesSource41Plant(kind))if(const auto* p=FindFusionSource41PassiveBatchProfile(kind))return p;
     if(FusionUsesSource41Plant(kind))if(const auto* p=FindSourceSquash41Profile(kind))return p;
@@ -97,6 +102,7 @@ const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 }
 bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode,bool source41)
 {
+    if(source41&&kind==37)return !shots&&rage<=1&&bag<=1&&mode<=1;
     if (source41 && (kind==1000 || kind==1055)) return shots<=2&&!rage&&!bag&&!mode;
     return (kind==1042 ? shots<=14 : shots==0) && rage==0 && bag==0 && (kind==1171 ? mode<=1 : mode==0); }
 bool TryGetFusionScaredyFearTiming(uint16_t kind,float speed,FusionScaredyFearTiming& result)

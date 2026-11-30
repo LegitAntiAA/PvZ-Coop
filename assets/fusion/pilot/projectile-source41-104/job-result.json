@@ -1,0 +1,73 @@
+{
+  "id": 104,
+  "enumName": "Bullet_fireStar",
+  "binding": {
+    "id": 104,
+    "enumName": "Bullet_fireStar",
+    "resourceKey": "Bullet/Prefabs/Bullet_fireStar",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_fireStar.prefab",
+    "prefabSha256": "92716b3ff67b18f3063716d5f6a5f97d8fb3f033002eaad30bc5cd65e6445e89",
+    "prefabGuid": "f5b88ec5dce70c349b6750307290fcb8",
+    "rootBindings": [
+      {
+        "className": "Bullet_fireStar",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "041172ddb9780e8073ce180962975cb4",
+        "script": "Scripts/Assembly-CSharp/Bullet_fireStar.cs",
+        "scriptSha256": "b811c5bdd32b1a4ec3b8fb2904f1572b646d705844535dbcd498c30b4c33bdb2",
+        "scriptMetaSha256": "6a834507f07a73d17dcf24f3831ec2930e1970c279bec84bf7f866b34cc08352",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_fireStar",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/104",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "498f32ecba9efaff1d56d065b59baabdbd1ad26270a6750b34c16a0c50c6fe1d",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_fireStar",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.08636269997805357
+}

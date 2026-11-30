@@ -5,7 +5,7 @@
 class Zombie;class Board;class Projectile;class Plant;
 namespace LawnFusion {
 struct NativeSourceObstacle313Data;
-constexpr bool FusionFinish363Kind(uint16_t k){return k==115||k==116||k==117;}
+constexpr bool FusionFinish363Kind(uint16_t k){return k==115||k==116||k==117||k==133;}
 const FusionSourceGraph313* FindFusionFinish363Graph(uint16_t);
 bool SourceRootDeltaFinish363(uint16_t,uint8_t,FusionSourceGraph313Cursor,FusionSourceGraph313Cursor,double&);
 bool EnsureNativeFinish363Resources(Board*,uint16_t,std::string* error=nullptr);

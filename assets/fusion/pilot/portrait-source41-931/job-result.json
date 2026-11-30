@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 931,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/ObsidianWallNut/ObsidianWallNutpreview.prefab",
+  "output": "models/1644fc56c95008835f2257fa",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "5afde8de55a42f4d903a07b4391333ae2c59762311d3615b985fb7e9d58c1b0e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19436029996722937
+}

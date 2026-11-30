@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1197,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Starfruit/StarTorch/StarTorchprefab.prefab",
+  "output": "models/a85509033cd96b91a111009e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 2
+  },
+  "status": "StrictArt",
+  "modelSha256": "9556850103ac065b39ac8f8e6a06899bcc19b925b0fbf062fcd4dbe823f0a003",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 2,
+  "clips": 2,
+  "sourceInputs": 15,
+  "textureLinks": 0,
+  "seconds": 0.5071030999533832
+}

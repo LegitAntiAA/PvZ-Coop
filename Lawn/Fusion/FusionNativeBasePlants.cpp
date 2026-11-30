@@ -484,7 +484,7 @@ bool UpdateNativeChomper(Plant* plant)
             PlayTimedBody(plant, "anim_swallow", timing.swallow, false);
             const int before = plant->mPlantHealth;
             int after = before;
-            if (TryRecoverFusionChomper(kind,before,plant->mPlantMaxHealth,after))
+            if (NativeSourcePlantRecoveryAllowed41(plant)&&TryRecoverFusionChomper(kind,before,plant->mPlantMaxHealth,after))
             {
                 plant->mPlantHealth = after;
                 NativePlantHealthChanged(plant);
@@ -753,7 +753,7 @@ struct SourcePuffOps41
 bool IsNativeSourcePuff41Projectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
-    return p&&d&&d->sourceRevision41&&d->kind==9&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+    return p&&d&&d->sourceRevision41&&(d->kind==9||d->kind==155)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool PrepareNativeSourcePuff41Resources(Board* board)
 {

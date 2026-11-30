@@ -1,6 +1,7 @@
 #ifndef LAWN_FUSION_NATIVE_DAY_ZOMBIE273_H
 #define LAWN_FUSION_NATIVE_DAY_ZOMBIE273_H
 #include "FusionDayZombie273Rules.h"
+#include "FusionCatalog.h"
 #include "FusionLadder355Rules.h"
 #include "../Net/NetCommon.h"
 #include <cmath>
@@ -15,7 +16,9 @@ struct NativeDayZombie273State
     float sourcePoleAcceleration41=0; // Source77 field2C0; canonical serialized0..1.
     uint8_t status=0,armorStage=0,shootEvent=0;
     bool shadowEnabled=true;
+    bool sourceHypnoPea41=false; // PeaShooterZ.hypnoPea2A8; Source100/130 only.
     LawnNet::NetZombieAnimState head; // Snapshot of actual attached native Reanimation.
+    int coachLastNativeAge41=-1; // Host-only fixed-step dedupe, no wire/hash.
     bool dollFalling=false; // Host-only recursion guard; DO NOT encode/hash.
     int poleEventFrame=-1; // Host-only consumed body span, not a phase clock.
     FusionZombieClipPosition poleEvent{};
@@ -35,9 +38,10 @@ const NativeDayZombie273State* GetNativeDayZombie273(const Zombie*);
 // Capture fills head only in the outbound copy; drawing reads the live resource.
 inline bool NativeDayZombie273ControllerValid(uint16_t kind,const NativeDayZombie273State& s)
 {
+    if(s.sourceHypnoPea41&&((kind!=100&&kind!=130)||!FusionUsesSource41Zombie(kind)))return false;
     if(!std::isfinite(s.sourcePoleAcceleration41)||s.sourcePoleAcceleration41<0||s.sourcePoleAcceleration41>1||
         (kind!=77&&s.sourcePoleAcceleration41!=0))return false;
-    if(!FindFusionDayZombie273Profile(kind)||s.armorStage>2||s.shootEvent>2||!std::isfinite(s.shootCountdown)||
+    if(!FindFusionDayZombie273Profile(kind)||s.armorStage>2||s.shootEvent>((kind==130||kind==131)?5:2)||!std::isfinite(s.shootCountdown)||
         s.shootCountdown<-.01f||s.shootCountdown>(kind==102?3.1f:1.6f))return false;
     if(FusionDayZombie273Pole(kind)){if(s.status!=0&&s.status!=2&&s.status!=3)return false;if(s.shadowEnabled!=(s.status!=3))return false;}
     else if(s.status||!s.shadowEnabled)return false;
@@ -94,6 +98,9 @@ Coin* DropNativeDayZombie273Bucket(Zombie*);
 bool PrepareNativeDayZombie273HeadLoss(Zombie*,uint32_t nativeDamageFlags);
 // True holds source health admission while its genuine Bucket birth is pending.
 bool UpdateNativeDayZombie273PendingHeadLoss(Zombie*);
+// Source100/130 PeaShooterZ virtual GetBulletType. Enabling currently accepts
+// actual friendly/MC source153 backend only;131 retains its own15 override.
+bool SetNativeSourceHypnoPea41(Zombie*,bool enabled);
 Projectile* CreateNativeDayZombie273Shot(Zombie*);
 bool IsNativeDayZombie273HostileProjectile(const Projectile*);
 // Root dispatches this before stock projectile movement/collision. Friendly or

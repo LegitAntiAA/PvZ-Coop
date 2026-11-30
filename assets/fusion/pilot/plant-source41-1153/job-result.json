@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1153,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SmallPuff/SplitPuff/SplitPuffprefab.prefab",
+  "output": "models/f89d87f2ce3a122e3282c90a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 12,
+    "4": 12,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "ee9ffdbad19334a17f57f34c172108e325b56efed3dbfa2a9d2024bf2bc6c3e3",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 12,
+  "sprites": 8,
+  "clips": 2,
+  "sourceInputs": 27,
+  "textureLinks": 1,
+  "seconds": 0.8871071001049131
+}

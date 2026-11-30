@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1107,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PeaShooter/SplitPea/SnowSplit/SnowSplitprefab.prefab",
+  "output": "models/77fe0dab59eb6c4f96f0d80d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 18
+  },
+  "status": "StrictArt",
+  "modelSha256": "891a14287c5b68acad5780feb0232b2bc959697aba85afc009d2b45daa18ec1c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 18,
+  "clips": 2,
+  "sourceInputs": 45,
+  "textureLinks": 3,
+  "seconds": 0.17711349995806813
+}

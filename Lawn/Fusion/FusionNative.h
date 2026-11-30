@@ -1,3 +1,5 @@
+#include "FusionAction267Rules.h"
+#include "FusionEquipmentRules.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceLaunch41Rules.h"
 #include "FusionSourceReactive41Rules.h"
@@ -18,6 +20,8 @@
 #include "FusionSourceTangle41Rules.h"
 #include "FusionSourceScaredyPot41Rules.h"
 #include "FusionSourceDoomShooter41Rules.h"
+#include "FusionSourceScaredy41Rules.h"
+#include "FusionSourceTorch41Rules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShulk268Rules.h"
 #include "FusionFurnace41Rules.h"
@@ -185,6 +189,8 @@ struct NativePlantData
     SourceScaredyPot41State sourceScaredyPot41;
     float sourceDoomScaredyCooldown41=0;
     SourceDoomShooter41State sourceDoomShooter41;
+    SourceScaredy41State sourceScaredy41;
+    SourceTorchFume41State sourceTorchFume41;
     SourceBloverPulse41State sourceBloverPulse41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
@@ -220,9 +226,21 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceMagnetPumpkin41Kind(d.kind)){
+      const auto& c=d.sourceAttribute41;
+      return c.ready&&c.remaining>=0.f&&c.remaining<=6.f&&c.last>=0.f&&c.last<=6.f&&c.maximum==-1.f&&
+        !c.completionPending&&!c.revision&&!d.sourceAttributeCount41&&neutral;
+    }
+    if(FusionUsesSource41Plant(d.kind)&&SourceObsidian41Kind(d.kind))
+        return SourceObsidian41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceBamboo41Kind(d.kind))
         return neutral&&(d.kind==1259||d.sourceAttributeCount41==0)&&
             (SourceBamboo41ClockKind(d.kind)?SourceBamboo41ClockValid(d.sourceAttribute41):!d.sourceAttribute41.ready);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==37){const auto& c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<5;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==38)return neutral&&!d.sourceAttribute41.ready;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1294){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1452){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=40&&c.last>=0&&c.last<=40&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1171){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=20&&c.last>=0&&c.last<=20&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&SourceReactive41ClockKind(d.kind))
         return SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceUmbrella41MainKind(d.kind))
@@ -236,6 +254,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
         return c.ready&&c.remaining>=0.f&&c.remaining<=.5f&&c.last>=0.f&&c.last<=.5f&&c.maximum==-1.f&&
             !c.completionPending&&!c.revision&&!d.sourceAttributeCount41&&neutral;
     }
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1389)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=300;
     const auto* profile=FindSourceFurnace41Profile(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!profile)
         return !d.sourceAttribute41.ready&&d.sourceAttributeCount41==0&&neutral;

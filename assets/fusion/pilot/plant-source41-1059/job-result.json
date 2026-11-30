@@ -1,0 +1,34 @@
+{
+  "domain": "plant",
+  "kind": 1059,
+  "role": "runtime",
+  "prefab": "Resources/Plants/TorchWood/SquashTorch/SquashTorchprefab.prefab",
+  "output": "models/e752fa357c1cae4532a3eb67",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "95": 1,
+    "198": 1,
+    "199": 1,
+    "212": 7
+  },
+  "status": "DeferredPS",
+  "modelSha256": "a75328f0ddcc30aaec50dd30dc471070b9678f66eec7bd8a77977f412b43a472",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 9,
+  "sprites": 7,
+  "clips": 1,
+  "sourceInputs": 27,
+  "textureLinks": 1,
+  "seconds": 0.9173295998480171
+}

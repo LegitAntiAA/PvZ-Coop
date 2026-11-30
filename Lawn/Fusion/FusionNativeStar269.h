@@ -64,7 +64,9 @@ inline bool NativeStar269ProjectileStateValid(uint16_t kind,uint8_t way,const Na
     if(s.ownerId)return way==10&&s.accelerated&&!s.colliderEnabled&&s.ownerSlot<240;
     return !s.ownerSlot&&way!=10;
 }
+bool ConvertNativeSourceTorchStar41(Plant*,Projectile*);
 bool NativeSourceStar41WorldSupported(const Board*);
+bool EmitNativeSourceScaredyStar41(Plant*);
 bool IsNativeStar269Plant(const Plant*);
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant*);
 bool InitializeNativeStar269Plant(Plant*);

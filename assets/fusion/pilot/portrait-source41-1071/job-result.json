@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1071,
+  "role": "preview",
+  "prefab": "Resources/Plants/GloomShroom/FireGloompreview.prefab",
+  "output": "models/1030637797ce631e20ed1c80",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "1efec2aaa27fae07707f46d1ed091d05100f0034d0b85efed6e940832742baea",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.2013737999368459
+}

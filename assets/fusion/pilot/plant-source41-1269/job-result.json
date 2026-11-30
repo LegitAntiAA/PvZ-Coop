@@ -1,0 +1,34 @@
+{
+  "domain": "plant",
+  "kind": 1269,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PeaShooter/HypnoPeashooter/Split/HypnoSplitprefab.prefab",
+  "output": "models/427a9eac94e9f6d862e53a40",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 18
+  },
+  "status": "Unbound",
+  "modelSha256": "ba585751e1effb52c6c87ddc58acecfc197ef45a22e436e03e3b5d08077a9a48",
+  "ignoredBindings": [
+    "PeaShooter_Head/PeaShooter_blink1",
+    "PeaShooter_Head/PeaShooter_blink1 (1)",
+    "PeaShooter_Head/PeaShooter_blink2",
+    "PeaShooter_Head/PeaShooter_blink2 (1)"
+  ],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 18,
+  "clips": 2,
+  "sourceInputs": 49,
+  "textureLinks": 1,
+  "seconds": 0.8879136999603361
+}

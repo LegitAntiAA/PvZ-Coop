@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1139,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Cornpult/MoneyCorn/GoldCornprefab.prefab",
+  "output": "models/b12e30619bd4a90ca3f081a7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 33,
+    "4": 33,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 29
+  },
+  "status": "StrictArt",
+  "modelSha256": "443080d64296438ba837593915b774c7fb1e84cfe5e8e50436967f3c08285a23",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 33,
+  "sprites": 29,
+  "clips": 4,
+  "sourceInputs": 75,
+  "textureLinks": 2,
+  "seconds": 2.0123411000240594
+}

@@ -741,7 +741,7 @@ void TickNativeWater268ZombieState(Zombie* z)
 float GetNativeWater268GrapSpeedFactor(const Zombie* z)
 {const auto* d=GetNativeZombieActionData(z);return d&&d->waterGrapTicks>0?.5f:1.f;}
 bool SourceKelp29(const Projectile* p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==29;}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==29||d->kind==30);}
 bool SourceKelp29SplashAllowed(Zombie* z)
 {const auto*d=GetNativeSourceZombieData(z);const int t=NativeSource41ZombieFirstArmorType(z);return d&&t!=1&&(t<3||t>6)&&d->kind!=14;}
 bool SourceKelp29Touches(Projectile*p,Zombie*z,bool circle=false,float circleRadius=1.f)
@@ -754,16 +754,19 @@ bool SourceKelp29Touches(Projectile*p,Zombie*z,bool circle=false,float circleRad
     for(unsigned i=0;i<count;++i)points[i]={(points[i].x-x)/px,-(points[i].y-y)/py};
     if(circle)return TryMiasmaCirclePolygon41(0,0,circleRadius,{points.data(),count},touch)&&touch;
     if(GetNativeProjectileData(p)->kind==32){constexpr float s=.061242823f,ox=.04242277f*s,oy=2.6244638f*s,hx=5.310795f*s*.5f,hy=17.018724f*s*.5f;return FusionShulkBoxPolygon41(ox-hx,oy-hy,ox+hx,oy+hy,{points.data(),count},touch)&&touch;}
+    if(GetNativeProjectileData(p)->kind==30){constexpr float hx=.27739394f*1.7f*.5f,hy=.24820518f*1.7f*.5f;return FusionShulkBoxPolygon41(-hx,-hy,hx,hy,{points.data(),count},touch)&&touch;}
     constexpr float scale=.828495f,ox=.015661418f*scale,oy=-.0071810186f*scale,hx=.511238f*scale*.5f,hy=.5101826f*scale*.5f;
     return FusionShulkBoxPolygon41(ox-hx,oy-hy,ox+hx,oy+hy,{points.data(),count},touch)&&touch;
 }
+bool NativeSourceFireSputter41Allowed(Zombie*z){return SourceKelp29SplashAllowed(z);}
+bool NativeSourceProjectileCircle41Touches(Projectile*p,Zombie*z,float radius){return SourceKelp29Touches(p,z,true,radius);}
 bool SourceKelp29Impact(Projectile*p,Zombie*z)
 {
     if(!SourceKelp29(p))return false;
     if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
     const auto shot=*GetNativeProjectileData(p);SourceTrackKey41 key(p);
     for(uint16_t sound:{0,1,2,3,4,12,13,14,15,59,60})if(!LawnNet::NetSourceSound284Ready(p->mApp,sound))return true;
-    if(!z){LawnNet::NetPlaySourceSound284(key.app,uint16_t(Sexy::Rand(3)),.5f,1);if((p=key.P()))p->Die();return true;}
+    if(!z){LawnNet::NetPlaySourceSound284(key.app,uint16_t(Sexy::Rand(3)),.5f,1);if((p=key.P())){if(shot.kind==30){const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;key.app->AddTodParticle(x,y,p->mRenderOrder+1,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(key.app,x,y,p->mRenderOrder+1,PARTICLE_FIREBALL_DEATH);}p->Die();}return true;}
     const auto* zd=GetNativeSourceZombieData(z);if(!zd||!CanApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false))return true;
     const auto zuid=key.board->mZombies.DataArrayGetID(z),ztoken=zd->instanceToken;const auto zid=z->mNetId;
     const auto target=[&](){auto*q=key.Same()?key.board->mZombies.DataArrayTryToGet(zuid):nullptr;const auto*d=GetNativeSourceZombieData(q);return q&&q->mNetId==zid&&d&&d->instanceToken==ztoken?q:nullptr;};

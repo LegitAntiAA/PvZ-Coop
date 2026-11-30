@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 38,
+  "role": "runtime",
+  "prefab": "Resources/Plants/WaterAloes/WaterAloesprefab.prefab",
+  "output": "models/ff458830ee33cd412b69aea1",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 7,
+    "212": 14
+  },
+  "status": "StrictArt",
+  "modelSha256": "a11de7c12eb3a9719d0eeb0b4cff376c9fb44b360c654bbc55b7faec0f4c9d85",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 24,
+  "sprites": 14,
+  "clips": 2,
+  "sourceInputs": 43,
+  "textureLinks": 1,
+  "seconds": 1.131369800074026
+}

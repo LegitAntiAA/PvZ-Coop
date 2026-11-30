@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
 #include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionPerf377.h"
@@ -5509,7 +5510,7 @@ void Board::MouseDownWithTool(int x, int y, int theClickCount, CursorType theCur
 	if (LawnFusion::IsNativeFusionBoard(this) && theCursorType == CURSOR_TYPE_SHOVEL)
 	{
 		Plant* target = ToolHitTest(x, y);
-		if (target && LawnFusion::IsNativeGlovePlantReserved(this, target, anActingSlot)) return;
+		if (target && (LawnFusion::IsNativeGlovePlantReserved(this, target, anActingSlot)||LawnFusion::NativeBrownLily41(target))) return;
 	}
 
 #ifdef _DS_MINIGAMES

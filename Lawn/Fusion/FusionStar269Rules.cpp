@@ -25,7 +25,7 @@ const FusionShooterTimingProfile timings[]={
 const FusionShooterTimingProfile* FindFusionStar269TimingProfile(uint16_t kind)
 {for(const auto& p:timings)if(p.kind==kind)return &p;return nullptr;}
 bool FusionStar269ProjectileClass(uint16_t kind)
-{return kind>=39&&kind<=49&&kind!=47;}
+{return kind==104||kind==246||(kind>=39&&kind<=49&&kind!=47);}
 bool FusionStar269CanHitStatus(uint8_t way,int status)
 {
     if(status<0||status==3||status==9||status==12||status==13||status==16||status==20||status==21)return false;

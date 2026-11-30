@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1135,
+  "role": "preview",
+  "prefab": "Resources/Plants/Cabbagepult/MoneyCabbage/GoldCabbagepreview.prefab",
+  "output": "models/e72b99737c4c0a1ba8dbfe50",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9072736e614affd80d8d53e44f2afa9ddaf51152e11eaf585ba11a50fc0afbe4",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.6583246001973748
+}

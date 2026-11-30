@@ -1,0 +1,73 @@
+{
+  "id": 132,
+  "enumName": "Bullet_water",
+  "binding": {
+    "id": 132,
+    "enumName": "Bullet_water",
+    "resourceKey": "Bullet/Prefabs/Bullet_water",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_water.prefab",
+    "prefabSha256": "2d5ed52b3b96200a1c9d3338567feaab0d8f6ceaa8cfe72cfb509e1c084216e0",
+    "prefabGuid": "b50d2c17537389a49a208d72476aa945",
+    "rootBindings": [
+      {
+        "className": "Bullet_water",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "0a639270e59c9c7f7f8db308babdb486",
+        "script": "Scripts/Assembly-CSharp/Bullet_water.cs",
+        "scriptSha256": "c9cc055d91a2f0221ba87c1d5a293687f7a39bcfed60be00f3f2f7d8af7e6b95",
+        "scriptMetaSha256": "2941eaaa0907db3dcaea8e7a4cba37186353da1910f2fc1244da1babda46e780",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_water",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/132",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "d64c5732b832ea3632e1ff7c4bf3430a5cb64f6fc32ea5eee604c7b7cb205dea",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_water",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -0.031,
+        "y": -0.138,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09230079990811646
+}

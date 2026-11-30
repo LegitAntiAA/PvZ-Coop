@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 12,
+  "role": "preview",
+  "prefab": "Resources/Plants/LilyPad/LilyPadpreview.prefab",
+  "output": "models/b3d792e0fdbf2c0d5683d3f2",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "d0b13d7307620654dc0f7eaad2d89b3f957e5058304a22838a8bb202fc08bebd",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.030966200167313218
+}

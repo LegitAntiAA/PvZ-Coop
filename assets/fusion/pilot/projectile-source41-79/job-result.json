@@ -1,0 +1,74 @@
+{
+  "id": 79,
+  "enumName": "Bullet_goldButter",
+  "binding": {
+    "id": 79,
+    "enumName": "Bullet_goldButter",
+    "resourceKey": "Bullet/Prefabs/Bullet_goldButter",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_goldButter.prefab",
+    "prefabSha256": "54df616e886af5d677255c8d9c993897c73883ae2d069d18219aed0de8ebd86d",
+    "prefabGuid": "ba848578247bc6b459470d6fd0143073",
+    "rootBindings": [
+      {
+        "className": "Bullet_silverButter",
+        "parentClass": "Bullet_butter",
+        "scriptGuid": "6ba795e94f4f55a77c034d14a3abf6b1",
+        "script": "Scripts/Assembly-CSharp/Bullet_silverButter.cs",
+        "scriptSha256": "136e55d322053f5e837fd552c9ca07b60b163f98839eb454eff1807842173b44",
+        "scriptMetaSha256": "3987e57735b28e9948c1ffdd499ea5f693d92eadebaba2932c7cf940541c102e",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_silverButter",
+          "Bullet_butter",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/79",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "4dbb092eed397674a89203b69c79ff46bb10d9a6cde5bdb77fa1419964bc570a",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_goldButter",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.05826449999585748
+}

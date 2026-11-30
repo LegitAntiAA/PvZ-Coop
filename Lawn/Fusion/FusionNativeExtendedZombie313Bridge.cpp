@@ -5,6 +5,7 @@
 #include "FusionNativeDriver363.h"
 #include "../Net/NetCommon.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeVisual.h"
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeGroundShooter343.h"
 #include "FusionNativeSnowZombie363.h"
@@ -134,10 +135,11 @@ bool Resources(Board* b,uint16_t kind,std::string* e)
     if(FusionFinish363Kind(kind))return EnsureNativeFinish363Resources(b,kind,e);
     if(kind==49)return EnsureNativeSnowGun363Resources(b,e);
     if(FusionDriver363Kind(kind))return EnsureNativeDriver363Resources(b,kind,e);
-    std::vector<uint16_t> models{kind};if(kind==35||kind==36||kind==43||kind==40)models.push_back(37);if(kind==212){models.push_back(213);models.push_back(40);models.push_back(37);}if(kind==43)models.push_back(40);
+    std::vector<uint16_t> models{kind};if(FusionGargantuarOrdinary313Kind(kind)||kind==43||kind==40)models.push_back(37);if(kind==212){models.push_back(213);models.push_back(40);models.push_back(37);}if(kind==43)models.push_back(40);
     for(auto k:models)if(!EnsureNativeSourceZombieVisuals(b,k,e)||!CanQueryNativeSourceZombieRoot273(b,k))return false;
     std::vector<uint16_t> effects;std::vector<uint16_t> sounds;
-    if(kind==35||kind==36){sounds={8,9,110,111,112,74};}
+    if(kind==123)effects.push_back(11);
+    if(FusionGargantuarOrdinary313Kind(kind)){sounds={8,9,110,111,112,74};}
     if(kind==38||kind==39){if(FusionUsesSource41Zombie(kind)){if(!EnsureNativeNpc41Effect(b,54,e))return false;}else effects={54};sounds={8,9,43,62,63};if(!EnsureNativeSourceAnimatedEffect313(b,20,e))return false;}
     if(kind==43||kind==212){effects={11,41,42,54,63,64};sounds={8,9,43,74,112};}
     if(kind==40){effects={54,63,64};sounds={8,9,43,53,54,55,72,73,77};if(!CanCreateNativeEquipmentVisual(b,FusionEquipmentType::Machine))return Reject("Source40 possible Machine equipment resource unavailable before type RNG.",e);SpecialZombie269CrashPlan plan;if(!TryPlanSpecialZombie269Crash(40,0,false,false,0,plan))return Reject("Shared source CrashEntity40 policy not integrated yet.",e);}
@@ -230,7 +232,22 @@ bool Transfer(Zombie* parent,Zombie* child)
 bool SourceNode(Zombie* z,const char* p,float& x,float& y){return NativeSourcePoint313(z,p,x,y);}
 bool PlantDamage(Plant* p,int n,int t){if(!Live(p)||n<0)return false;ApplyNativeSourcePlantDamage(p,n,t);return true;}
 bool Crush(Zombie* z,Plant* p,bool sourceCrash,int sound)
-{if(!Host(z)||!Live(p))return false;(void)sourceCrash;LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(sound),.5f);p->mSquished=true;p->Die(0);return true;}
+{
+ if(!Host(z)||!Live(p))return false;
+ if(Kind(z)!=123){(void)sourceCrash;LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(sound),.5f);p->mSquished=true;p->Die(0);return true;}
+ // GreenGargantuar CrashPlant calls the ordinary crush then, only when its
+ // actual isCrashed latch is true, creates37 at plant.transform.x + effect11.
+ auto* b=z->mBoard;auto* app=z->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
+ const int row=p->mRow;float x=0,y=0,land=0;
+ if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ const float sx=float((x-b->GetCellCenterX(0,row))/kFusionBasePixelsX-4.8);
+ const uint16_t child[]={37};if(!NativeSourceRowLandY313(b,sx,row,land)||!CanAllocateNativeSourceZombieBatch280(b,child)||!EnsureNativeSourceEffect269(b,11))return false;
+ LawnNet::NetPlaySourceSound284(app,uint16_t(sound),.5f);p->mSquished=true;p->Die(0);
+ if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||GetNativeContext(b)->epoch!=epoch)return true;
+ if(!SpawnNativeExtendedZombieAtAxis313(b,37,row,sx,land,false))return false;
+ if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||GetNativeContext(b)->epoch!=epoch)return true;
+ SpawnNativeSourceEffect269(b,11,x,y-float(.5*GetNativeFusionPixelsY(b)),Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true);return true;
+}
 bool Effect(Zombie* z,uint16_t k,float sx,float sy)
 {
     if(!Host(z))return false;
@@ -263,7 +280,7 @@ bool Preflight(Zombie* z,NativeExtendedZombie313Operation op,std::string* e)
     if(!Host(z)||!Resources(z->mBoard,Kind(z),e))return false;const auto kind=Kind(z);
     if(FusionExtendedZombie347Kind(kind))return PreflightNativeExtended347(z,op==NativeExtendedZombie313Operation::Initialize?NativeExtended347Operation::Initialize:op==NativeExtendedZombie313Operation::MachineDeath||op==NativeExtendedZombie313Operation::KirovDeath||op==NativeExtendedZombie313Operation::IronDeath?NativeExtended347Operation::Death:NativeExtended347Operation::Throw,e);std::vector<uint16_t> children;
     if(op==NativeExtendedZombie313Operation::Hammer&&(kind==43||kind==212))children.assign(3,kind==212?213:37);
-    if((op==NativeExtendedZombie313Operation::Throw||op==NativeExtendedZombie313Operation::BodyChange)&&(kind==35||kind==36))children={37};
+    if((op==NativeExtendedZombie313Operation::Throw||op==NativeExtendedZombie313Operation::BodyChange)&&(FusionGargantuarOrdinary313Kind(kind)))children.assign(kind==124?5:1,37);
     if(op==NativeExtendedZombie313Operation::MachineDeath){const auto* s=GetNativeExtendedZombie313(z);if(!s)return false;if(s->machineType==0)return CanCreateNativeEquipment(z->mBoard,FusionEquipmentType::Machine);children.assign(5,37);const auto* row=GetNativeZombieGarlicData(z);if(row&&row->phase==GarlicActionPhase::Moving)return true;if(!z->mMindControlled){FusionSourceObstacle313Spawn r;if(!ObstacleRequest(z,FusionSourceObstacle313Kind::MachineBall,s->machineType==2?1:0,"Shadow",r)||!CanSpawnNativeSourceObstacle313(z->mBoard,r,e))return false;}}
     if(op==NativeExtendedZombie313Operation::KirovBomb){FusionSourceObstacle313Spawn r;if(!ObstacleRequest(z,FusionSourceObstacle313Kind::KirovBomb,0,"Bomb",r)||!CanSpawnNativeSourceObstacle313(z->mBoard,r,e))return false;}
     if(op==NativeExtendedZombie313Operation::Throw&&(kind==43||kind==212)){FusionSourceObstacle313Spawn r;if(!ObstacleRequest(z,FusionSourceObstacle313Kind::SuperBall,kind==212?1:0,"Shoot",r)||!CanSpawnNativeSourceObstacle313(z->mBoard,r,e))return false;}

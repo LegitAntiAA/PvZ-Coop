@@ -64,7 +64,8 @@ const FusionLobberProfile* PlantProfile(uint16_t kind,bool alternate=false)
         FindFusionSource41LobberProfile(kind,alternate):FindFusionLobberProfile(kind,alternate);
 }
 int CornDenominator(uint16_t kind)
-{return FusionUsesSource41Plant(kind)&&FusionSource41LobberPlant(kind)?
+{if(kind==38&&FusionUsesSource41Plant(38))return 0;
+return FusionUsesSource41Plant(kind)&&FusionSource41LobberPlant(kind)?
     (FindFusionSource41LobberProfile(kind,true)?4:0):FusionLobberCornDenominator(kind);}
 float LobberInterval(Plant* plant,float original)
 {
@@ -176,7 +177,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
     if(kernel41&&!EnsureNativeGeneratedKernel41Effects(board,kind))return nullptr;
     if(generated41&&!PrepareNativeGeneratedLobber41(board,kind))return nullptr;
-    const auto* profile=ordinary41?FindFusionSource41LobberProjectileProfile(kind):FindFusionLobberProjectileProfile(kind);
+    const auto* profile=ordinary41||generated41?FindFusionSource41LobberProjectileProfile(kind):FindFusionLobberProjectileProfile(kind);
     if((!profile&&!kernel41) || board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,kind))return nullptr;
     auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?(FindGeneratedKernel41(kind)->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL):profile->nativeType);
     if(!p)return nullptr;
@@ -400,7 +401,8 @@ bool FireNativeLobberProjectile(Plant* plant)
     if(solar){int initial=0;if(TryGetFusionShooterShotCounter(*FindFusionSolar269Timing(),data->animationSpeed,initial))GetNativePlantData(plant)->shootSeconds=(initial-plant->mShootingCounter)*.01f;}
     if(!solar)context->lobberAims.erase(found); // Legacy one-event ownership remains unchanged.
     const auto* profile = PlantProfile(data->kind,CornDenominator(data->kind) && plant->mState == STATE_KERNELPULT_BUTTER);
-    const uint16_t payload=solar?FusionSolar269Projectile(NativeSolar269TravelUltimate22(plant)):profile?profile->projectileKind:0xffff;
+    if(source41&&data->kind==38){auto*d=GetNativePlantData(plant);const bool charged=d->sourceAttributeCount41>0;if(charged)--d->sourceAttributeCount41;profile=FindFusionSource41LobberProfile(38,charged);}
+    const uint16_t payload=source41&&profile?profile->projectileKind:solar?FusionSolar269Projectile(NativeSolar269TravelUltimate22(plant)):profile?profile->projectileKind:0xffff;
     const auto* traits = profile ? FindFusionLobberProjectileTraits(payload) : nullptr;
     const bool kernel41=source41&&FindGeneratedKernel41(payload);
     int pierceLimit = 0;
@@ -452,6 +454,11 @@ bool FireNativeLobberProjectile(Plant* plant)
         auto* app=plant->mApp;auto* board=plant->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
         const auto plantKind=data->kind;const auto plantToken=data->instanceToken;
         int currentDamage=0;if(!GetNativeSourceAttackDamage41(plant,currentDamage))return true;
+        // Actual shared Thrower.Shoot2 stores attackDamage+20. Water38's
+        // charged alternate is emitted by its custom Shoot1 and is excluded.
+        if(profile->alternate&&plantKind!=38){
+            const int64_t raw=int64_t(currentDamage)+20;if(raw>(std::numeric_limits<int>::max)())return true;currentDamage=int(raw);
+        }
         projectile=EmitNativeSource41CapturedLobberChild(board,plant->mRow,sy,launch,payload,currentDamage,plantKind,plant);
         if(!projectile)return true;
         if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||board->mPlants.DataArrayTryToGet(plantUid)!=plant)return true;
@@ -625,10 +632,41 @@ void Source41LobberEffect(Projectile* p,uint16_t kind,float x,float y)
 {SpawnNativeOrdinary7Effect41(p->mBoard,kind,x,y,p->mRenderOrder+1,true);}
 // Queries/BeSmall are supplied by the owning typed-NPC/FNS33 implementation.
 // No scale comparison or native-carrier armor-enum reinterpretation is allowed.
+bool SourceAloeImpact41(Projectile*p,Zombie*z)
+{
+    const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||(d->kind!=132&&d->kind!=133))return false;
+    if(!Host(p)||p->mDead||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+    const auto shot=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b),epoch=uint64_t(GetNativeContext(b)->epoch);
+    const auto uid=b->mProjectiles.DataArrayGetID(p),zuid=z?b->mZombies.DataArrayGetID(z):0;const auto*zd=GetNativeSourceZombieData(z);const auto token=zd?zd->instanceToken:0;
+    const auto same=[&](){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch;};
+    const auto projectile=[&](){auto*q=same()?b->mProjectiles.DataArrayTryToGet(uid):nullptr;return q&&!q->mDead?q:nullptr;};
+    const auto target=[&](){auto*q=same()?b->mZombies.DataArrayTryToGet(zuid):nullptr;const auto*s=GetNativeSourceZombieData(q);return q&&s&&s->instanceToken==token?q:nullptr;};
+    if(z){
+        const int64_t maximum=int64_t(shot.damage)*(shot.kind==133?8:1);
+        if(!zd||maximum>(std::numeric_limits<int>::max)()||!CanApplyNativeSourceProjectileDamage41(p,z,shot.kind==133?5:4,int(maximum),shot.sourceFromType41,false))return true;
+        if(shot.kind==133){
+            if(FusionZombieControlPolicy41(zd->kind,FusionControlOperation41::SetCold)==FusionControlVirtual41::Held)return true;
+            AddNativeColdLevel(z,40,0);if(!(p=projectile()))return true;if(!(z=target())){Retire(p);return true;}
+        }
+        const int raw=shot.kind==133?shot.damage*(z->mIceTrapCounter>0?8:2):shot.damage;
+        (void)ApplyNativeSourceProjectileDamage41(p,z,shot.kind==133?5:4,raw,shot.sourceFromType41,false);
+        if(!(p=projectile()))return true;z=target();
+        if(z&&shot.kind==133){ApplyNativeColdSlowFor41(z,1500,1);if(!(p=projectile()))return true;z=target();}
+        if(z){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;const auto*s=GetNativeSourceZombieData(z);
+            if(s&&QueryNativeSource41ArmorFacts(z,facts)&&TryPlanGarlic177ImpactSound41(s->kind,facts,sound))
+                for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1);
+        }
+    }else LawnNet::NetPlaySourceSound284(app,uint16_t(Sexy::Rand(3)),.5f,1);
+    if((p=projectile())){const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;const auto effect=shot.kind==133?PARTICLE_SNOWPEA_SPLAT:PARTICLE_POOL_SPLASH;
+        app->AddTodParticle(x,y,p->mRenderOrder+1,effect);LawnNet::NetBroadcastParticle(app,x,y,p->mRenderOrder+1,effect);Retire(p);}
+    return true;
+}
+
 bool Source41LobberImpact(Projectile* p,Zombie* primary)
 {
     auto* data=GetNativeProjectileData(p);const auto kind=data->kind;
     if(!FusionSource41LobberProjectile(kind))return false;
+    if(SourceAloeImpact41(p,primary))return true;
     float x=0,y=0;if(!GetNativeLobberProjectileCenter(p,x,y)){Retire(p);return true;}
     const bool contact=primary!=nullptr;
     const auto targetUID=primary?p->mBoard->mZombies.DataArrayGetID(primary):0;

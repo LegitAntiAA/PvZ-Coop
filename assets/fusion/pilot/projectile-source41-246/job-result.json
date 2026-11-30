@@ -1,0 +1,73 @@
+{
+  "id": 246,
+  "enumName": "Bullet_star_garlic",
+  "binding": {
+    "id": 246,
+    "enumName": "Bullet_star_garlic",
+    "resourceKey": "Bullet/Prefabs/Bullet_star_garlic",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_star_garlic.prefab",
+    "prefabSha256": "c8d0888dc1092d8b26010433ff35d50f1568132eb8978f12e7c8223cab4e9629",
+    "prefabGuid": "42b1f000b4943644891e46acca9609c1",
+    "rootBindings": [
+      {
+        "className": "Bullet_star_garlic",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "56ab8765c90336ab444e1bd45227a202",
+        "script": "Scripts/Assembly-CSharp/Bullet_star_garlic.cs",
+        "scriptSha256": "84e43073577f378a4408e978c2c35c204d8f3273465fb07e306c7c8836485ce4",
+        "scriptMetaSha256": "2a0600b54b36f9e4615ae715ae95520209436004aaac3cadd114fc6727e17862",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_star_garlic",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/246",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "96f3abf5503f0d914ec58082b141836339c05de3a8d058f46f2b8e6696b37546",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_star_garlic",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09181000012904406
+}

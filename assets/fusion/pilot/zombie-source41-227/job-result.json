@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 227,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/IceClawZombie.prefab",
+  "output": "models/e88019e3623b09e57daa602c",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 23
+  },
+  "status": "StrictArt",
+  "modelSha256": "34194800eda456652be1440f58d1970f92f59f03b024fb9f10bd997b65d55424",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 29,
+  "sprites": 23,
+  "clips": 4,
+  "sourceInputs": 67,
+  "textureLinks": 3,
+  "seconds": 0.6009959999937564
+}

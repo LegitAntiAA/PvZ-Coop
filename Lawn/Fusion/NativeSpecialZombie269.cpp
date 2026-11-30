@@ -8,6 +8,8 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
+#include "FusionNativeDayZombie273.h"
+#include "FusionNativeDayZombie273Bridge.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeFireActionBatch.h"
@@ -90,11 +92,55 @@ void ClearTarget(Zombie* z)
 bool IsNativeSpecialZombie269(const Zombie* z)
 {const auto* d=GetNativeSourceZombieData(z);return z&&d&&FindSpecialZombie269Profile(d->kind)&&
     z->mBoard&&IsNativeFusionBoard(z->mBoard)&&z->mApp;}
+namespace {
+bool ReinforceSourcePaper41(Zombie* owner,uint8_t tier,bool commit)
+{
+    if(!owner||tier<1||tier>2||!FusionUsesSource41Zombie(82))return false;
+    std::vector<uint32_t> targets;Zombie* z=nullptr;
+    while(owner->mBoard->IterateZombies(z))
+    {
+        const auto* d=GetNativeSourceZombieData(z);
+        if(z->mDead||z->mMindControlled||z->mRow!=owner->mRow||!d||!SpecialZombie269PaperModifierRecipient41(d->kind))continue;
+        if(!FusionUsesSource41Zombie(d->kind)||d->sourcePaperArmor41>2)return false;
+        const float next=(std::max)(0.f,d->sourceArmor41+float(50*int(tier)-50*int(d->sourcePaperArmor41)));
+        if(!std::isfinite(next)||next>1000000)return false;
+        targets.push_back(owner->mBoard->mZombies.DataArrayGetID(z));
+    }
+    if(commit)for(auto uid:targets)
+    {auto* d=GetNativeSourceZombieData(owner->mBoard->mZombies.DataArrayTryToGet(uid));if(!d)return false;
+     d->sourceArmor41=(std::max)(0.f,d->sourceArmor41+float(50*int(tier)-50*int(d->sourcePaperArmor41)));d->sourcePaperArmor41=tier;}
+    return true;
+}
+bool CoachSourceBirthReady41(Zombie* owner)
+{
+    const auto* d=GetNativeSourceZombieData(owner);if(!d||d->kind!=81||owner->mMindControlled)return true;
+    std::string why;return CanSpawnNativeGrassZombie284(owner->mBoard,3,&why);
+}
+void CoachSourceBirth41(Zombie* owner)
+{
+    if(owner->mMindControlled)return;
+    NativeSourceZombieSpawnRequest r;r.kind=3;r.row=owner->mRow;r.fromWave=owner->mFromWave;r.positioned=true;
+    r.shadowX=owner->mBoard->GetCellCenterX(0,r.row)+float((9.9+4.8)*kFusionBasePixelsX);
+    if(auto* child=SpawnNativeSourceZombie(owner->mBoard,r))
+    {if(auto* d=GetNativeSourceZombieData(child))d->originSpeed*=2.f;UpdateNativeDayZombie273Animation(child);}
+}
+}
+float NativeSourceCoachPush41(const Zombie* target)
+{
+    const auto* d=GetNativeSourceZombieData(target);const auto* s=GetNativeDayZombie273(target);
+    if(!d||!s||!FusionUsesSource41Zombie(d->kind)||!FusionDayZombie273Pole(d->kind)||s->status!=3||target->mMindControlled)return 0;
+    float push=0;Zombie* z=nullptr;
+    while(target->mBoard->IterateZombies(z))
+    {const auto* c=GetNativeSourceZombieData(z);if(!c||c->kind!=81||!FusionUsesSource41Zombie(81)||z->mDead||z->IsDeadOrDying()||z->mMindControlled||z->mRow!=target->mRow)continue;
+     push=(std::min)(push,PaperStatus(z)==6?-1.125f:-.5f);}
+    return push;
+}
 bool InitializeNativeSpecialZombie269(Zombie* z)
 {
     if(!IsNativeSpecialZombie269(z))return false;if(!Host(z))return true;
     const auto kind=GetNativeSourceZombieData(z)->kind;
     if(Paper(z)){z->mZombiePhase=PHASE_NEWSPAPER_READING;z->mSummonCounter=0;z->mBossHeadCounter=0;StartNativeSpecialZombie269Walk(z,0);}
+    if(kind==82&&FusionUsesSource41Zombie(82)&&!ReinforceSourcePaper41(z,1,true))return false;
     if(FusionSubmarine343Kind(kind)||kind==18)StartNativeSpecialZombie269Vehicle(z);
     return true;
 }
@@ -132,7 +178,12 @@ bool UpdateNativeSpecialZombie269(Zombie* z)
         if(body&&SpecialZombie269PaperAngryDue(body->mAnimTime))
         {
             // Actual losePaper event1.9166666, Paper.AngrySound35A050→status6.
+            const auto kind=GetNativeSourceZombieData(z)->kind;
+            if(kind==81&&FusionUsesSource41Zombie(81)&&!CoachSourceBirthReady41(z))return true;
+            if(kind==82&&FusionUsesSource41Zombie(82)&&!z->mMindControlled&&!ReinforceSourcePaper41(z,2,false))return true;
             z->mZombiePhase=PHASE_NEWSPAPER_MAD;z->mApp->PlayFoley(FOLEY_NEWSPAPER_RARRGH);
+            if(kind==82&&FusionUsesSource41Zombie(82)&&!z->mMindControlled)(void)ReinforceSourcePaper41(z,2,true);
+            if(kind==81&&FusionUsesSource41Zombie(81))CoachSourceBirth41(z);
             StartNativeSpecialZombie269Walk(z,0);UpdateNativeSpecialZombie269Animation(z);
         }
     }

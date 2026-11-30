@@ -7,7 +7,7 @@ inline bool SourceMine41Kind(uint16_t k) {return k==4||k==1009||k==1231||k==1422
 inline bool SourceMine41ProducerKind(uint16_t k) {return k==1009;}
 inline bool SourceIceInstant41Kind(uint16_t k) {return k==10||k==1367;}
 inline bool SourceReactive41ClockKind(uint16_t k) {return SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
-inline bool SourceReactive41BlastKind(uint16_t k) {return k==11||k==16||k==1040||k==1336;}
+inline bool SourceReactive41BlastKind(uint16_t k) {return k==2||k==11||k==16||k==1040||k==1336;}
 inline bool SourceContactMine41Kind(uint16_t k) {return k==1162||k==1163;}
 inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||SourceContactMine41Kind(k);}
 // Source typed ancestry, not an admission list: property setter requires a

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1146,
+  "role": "preview",
+  "prefab": "Resources/Plants/Garlic/MoneyGarlic/GoldGarlicpreview.prefab",
+  "output": "models/6b5916e9e00654a7cc605297",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "d78475bf7110db71b78be435cd33dbb70a1d9970bc2c41697c16892453e0108a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.14533880003727973
+}

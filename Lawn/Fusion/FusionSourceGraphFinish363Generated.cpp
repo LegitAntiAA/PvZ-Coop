@@ -10,6 +10,8 @@ static const FusionSourceGraph313Condition g115_conditions2[]={{FusionSourceGrap
 static const FusionSourceGraph313Edge g115_edges3[]={{1,0.25f,0.f,0.75f,false,true,true,g115_conditions2,1}};
 static const FusionSourceGraph313Layer g115_layers[]={{0,g115_layerStates0,3,g115_edges3,1,false}};
 static const FusionSourceGraph313 g115={115,g115_states,3,g115_layers,1};
+// Source133 cached controller/states/markers compare identical; actor identity remains133.
+static const FusionSourceGraph313 g133={133,g115_states,3,g115_layers,1};
 static const FusionSourceGraph313Marker g116_markers1[]={{1.f,FusionSourceGraph313Event::FallSound,0},{1.3333334f,FusionSourceGraph313Event::Destroy,0}};
 static const FusionSourceGraph313Condition g116_conditions0[]={{FusionSourceGraph313Param::Speed,3,0.f},{FusionSourceGraph313Param::Jump,1,0.f}};
 static const FusionSourceGraph313Edge g116_edges1[]={{0,0.25f,0.f,0.86956525f,true,true,true,g116_conditions0,2}};
@@ -40,6 +42,7 @@ static const FusionSourceGraph313Layer g117_layers[]={{0,g117_layerStates0,6,g11
 static const FusionSourceGraph313 g117={117,g117_states,8,g117_layers,3};
 }
 const FusionSourceGraph313* FindFusionFinish363Graph(uint16_t kind){switch(kind){
+case 133:return &g133;
 case 115:return &g115;
 case 116:return &g116;
 case 117:return &g117;

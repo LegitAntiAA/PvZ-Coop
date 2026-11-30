@@ -21,7 +21,14 @@ struct FusionBucketReceiverEffect
 enum class FusionEquipmentCaptureCommit : uint8_t {Helmet,Door,Ladder,Jackbox,Pogo,Pickaxe,IronHead,MachineObject};
 struct FusionEquipmentCapturePlan
 {FusionEquipmentType type=FusionEquipmentType::None;FusionEquipmentCaptureCommit commit=FusionEquipmentCaptureCommit::Helmet;bool preserveReturnedBucket=false;};
-struct FusionMagnetGraphNode {uint16_t kind;int column,row;bool live=true;};
+// Ephemeral query facts: source uses its current mutable PlantTag, legacy
+// callers retain their original immutable membership table and constructors.
+struct FusionMagnetGraphNode {uint16_t kind;int column,row;bool live=true;bool sourceMemberBound=false,sourceMember=false;};
+inline bool SourceMagnetPumpkin41Kind(uint16_t k){return k==1092||k==1097||k==1098||k==1099||k==1169;}
+inline bool SourceMagnetPumpkin41Metal(int first,int second,int k){
+ if(first==2||first==4||first==7||first==8||second==1||second==3||second==6)return true;
+ switch(k){case 14:case 16:case 18:case 38:case 39:case 40:case 108:case 200:case 201:case 210:case 219:case 221:case 222:case 237:case 310:case 311:case 312:case 313:case 314:case 321:case 322:case 323:return true;default:return false;}
+}
 bool FusionEquipmentTypeValid(int type);
 const FusionEquipmentProfile* FindFusionEquipmentProfile(uint16_t kind);
 std::size_t FusionEquipmentProfileCount();

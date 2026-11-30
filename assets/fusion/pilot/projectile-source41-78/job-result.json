@@ -1,0 +1,74 @@
+{
+  "id": 78,
+  "enumName": "Bullet_silverButter",
+  "binding": {
+    "id": 78,
+    "enumName": "Bullet_silverButter",
+    "resourceKey": "Bullet/Prefabs/Bullet_silverButter",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_silverButter.prefab",
+    "prefabSha256": "c3256903eb2d0ef6c75f9c3c8cc62227c342fafef04d5f2da5acf172d7d64cbc",
+    "prefabGuid": "1d207f496b218e147be6140e68a4e240",
+    "rootBindings": [
+      {
+        "className": "Bullet_silverButter",
+        "parentClass": "Bullet_butter",
+        "scriptGuid": "6ba795e94f4f55a77c034d14a3abf6b1",
+        "script": "Scripts/Assembly-CSharp/Bullet_silverButter.cs",
+        "scriptSha256": "136e55d322053f5e837fd552c9ca07b60b163f98839eb454eff1807842173b44",
+        "scriptMetaSha256": "3987e57735b28e9948c1ffdd499ea5f693d92eadebaba2932c7cf940541c102e",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_silverButter",
+          "Bullet_butter",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/78",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "76b226021ebba16195e8c1e1ae7d3bec9cf69ce98541e79cbd07777d416187b4",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_silverButter",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.08740029996261
+}

@@ -1,0 +1,74 @@
+{
+  "id": 82,
+  "enumName": "Bullet_goldMelon",
+  "binding": {
+    "id": 82,
+    "enumName": "Bullet_goldMelon",
+    "resourceKey": "Bullet/Prefabs/Bullet_goldMelon",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_goldMelon.prefab",
+    "prefabSha256": "50dd8d9c12b7e2ba15fd1a18016866d539df1252ec1d8ef189e6a7abb38c08f4",
+    "prefabGuid": "769995474487ba94b9d191254a04abdc",
+    "rootBindings": [
+      {
+        "className": "Bullet_silverMelon",
+        "parentClass": "Bullet_melon",
+        "scriptGuid": "c2c2c70853576666b975d189bcbc6561",
+        "script": "Scripts/Assembly-CSharp/Bullet_silverMelon.cs",
+        "scriptSha256": "385d1530f23cfc9e1d19099acfb076fbb5fe8af7d548c5c9f3fd883d324e1830",
+        "scriptMetaSha256": "72d9ea639714981d2f2b53be87cf6c169a3830f394025010b29606cace2d5ba2",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_silverMelon",
+          "Bullet_melon",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/82",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "ebe61cb425aada894d0c22d8e87ba0ff54c8421c7cfc93cdb31cb8e4fc740106",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_goldMelon",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.04672430013306439
+}

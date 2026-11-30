@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1282,
+  "role": "preview",
+  "prefab": "Resources/Plants/TorchWood/NutTorch/NutTorchpreview.prefab",
+  "output": "models/117e6a9fede2a03b89496c43",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "15331be8b0674d3af5060139da1607322b740976d924a724d8e29482b1203154",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.16178369987756014
+}

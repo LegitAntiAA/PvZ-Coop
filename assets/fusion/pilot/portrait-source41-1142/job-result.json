@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1142,
+  "role": "preview",
+  "prefab": "Resources/Plants/Melonpult/MoneyMelon/GoldMelonpreview.prefab",
+  "output": "models/97c671550a91cc8ce2473847",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "62faff0c761f01e8e10a94a181adbb6d584c479bda6a0887ae3fa15a4ac00747",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.1564567000605166
+}

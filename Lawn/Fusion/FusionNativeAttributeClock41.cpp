@@ -1,3 +1,5 @@
+#include "FusionAction267Rules.h"
+#include "FusionEquipmentRules.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionShulk268Rules.h"
@@ -13,7 +15,7 @@ SourceAttributeClock41* EditNativeAttributeClock41(Plant* p)
     NativePlant41Key key;
     if(!TryBindNativePlant41(p,key))return nullptr;
     auto* d=GetNativePlantData(p);
-    return d&&(SourceBamboo41ClockKind(d->kind)||FindSourceFurnace41Profile(d->kind)||SourceFreePeaTap41Kind(d->kind)||FusionShulkCore41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceUmbrella41MainKind(d->kind)||SourceChomper41SimpleKind(d->kind))?&d->sourceAttribute41:nullptr;
+    return d&&(SourceObsidian41Kind(d->kind)||d->kind==1171||d->kind==1294||d->kind==1452||d->kind==37||SourceMagnetPumpkin41Kind(d->kind)||SourceBamboo41ClockKind(d->kind)||FindSourceFurnace41Profile(d->kind)||SourceFreePeaTap41Kind(d->kind)||FusionShulkCore41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceUmbrella41MainKind(d->kind)||SourceChomper41SimpleKind(d->kind))?&d->sourceAttribute41:nullptr;
 }
 Plant* ResolveNativeAttributePlant41(const NativePlant41Key& key) {
     NativePlant41Facts facts;

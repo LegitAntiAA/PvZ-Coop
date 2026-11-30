@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1294,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ScaredyShroom/SeaScaedyshroom/SeaScaedyshroomprefab.prefab",
+  "output": "models/49b643f797b84b350ca4de02",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 11
+  },
+  "status": "StrictArt",
+  "modelSha256": "16b1ec85e2eb9e66fb02ef0362f402e7b248bf9b97f3ef5a03d70834a3b387c7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 11,
+  "clips": 6,
+  "sourceInputs": 45,
+  "textureLinks": 1,
+  "seconds": 0.8518145000562072
+}

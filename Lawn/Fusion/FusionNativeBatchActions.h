@@ -8,6 +8,7 @@ class Projectile;
 class Zombie;
 namespace LawnFusion
 {
+bool FeedNativeSourceScaredySea41(Plant*);
 bool IsNativeBatchAction(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeBatchTimingProfile(const Plant* plant);
 void InitializeNativeBatchAction(Plant* plant);

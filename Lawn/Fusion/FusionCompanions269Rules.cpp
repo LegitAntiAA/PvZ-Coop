@@ -84,6 +84,8 @@ int FusionSuperSun269IncomingDamage(bool common){return common?10:50;}
 int FusionSuperSun269SummonCost(bool advanced){return advanced?200:500;}
 bool NativeCompanion269StateValid(const NativeCompanion269State& v)
 {
+    if(v.sourceCherryDamage41<0||(!v.source41&&v.sourceCherryDamage41)||
+        (v.sourceCherryDamage41&&(v.family!=FusionCompanion269Family::CherryLittleFly||!v.smallVariant)))return false;
     if(static_cast<unsigned>(v.family)>static_cast<unsigned>(FusionCompanion269Family::CherryLittleFly)||
        !v.instanceToken||!v.parentId||!v.parentToken||((v.targetId==0)!=(v.targetToken==0))||
        !std::isfinite(v.offsetX)||v.offsetX<-.1f||v.offsetX>.1f||!std::isfinite(v.offsetY)||v.offsetY<-.1f||v.offsetY>.1f||

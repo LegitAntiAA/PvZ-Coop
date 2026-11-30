@@ -12758,9 +12758,204 @@
         "y": 0.0
       },
       "pixelsPerUnit": 100.0
+    },
+    "12ec7875ff39a4e4d9c1ac3fda4f75ee": {
+      "texture": "textures/2eea37c9574a.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_outerarm_upper2\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0.076120496\n    width: 70.92388\n    height: 144.80554\n  m_Offset: {x: 0.038059216, y: 0.52111024}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5005366, y: 0.5035987}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    ef7e20177b7278046b9c4f4ad6e257dc: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 18a875e04faa6c149865f16bb29f620a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 48\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 16\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0f000e000c0007000c000e0002000c00070000000c00020003000c0000000b000c0003000d000c000b000a0009000700080007000900050007000800060007000500010006000500040001000500030004000500000004000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 16\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 320\n      _typelessdata: 5c8f82bec3f5a8be000000003d0a97be3333b3be0000000085eb91be5c8fc2be000000007b14ae3dec51383f000000003d0a97bec3f5a8be00000000ae47a1beec51383f00000000ae47a1bea470bdbe000000001f85abbea470bdbe00000000d7a3b0be8fc2353f000000008fc2b5bed7a3303f000000008fc2b5bea470bdbe000000008fc2b53eae47e13e00000000cdcc8c3e48e13abf000000008fc2b53e14ae07bf000000008fc2b5becdccccbe000000008fc2b5be48e13abf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0.076120496\n      width: 70.92388\n      height: 144.80554\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 35.5, z: 100, w: 73}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.225, y: -0.51}\n    - {x: 0.275, y: -0.42}\n    - {x: 0.355, y: -0.07}\n    - {x: 0.355, y: 0.17}\n    - {x: 0.175, y: 0.48}\n    - {x: -0.024999999, y: 0.7}\n    - {x: -0.185, y: 0.7}\n    - {x: -0.24499999, y: 0.69}\n    - {x: -0.315, y: 0.62}\n    - {x: -0.355, y: 0.52}\n    - {x: -0.355, y: -0.13}\n    - {x: -0.315, y: -0.22}\n    - {x: -0.275, y: -0.28}\n    - {x: -0.33499998, y: -0.51}\n    - {x: -0.345, y: -0.59}\n    - {x: -0.24499999, y: -0.71999997}\n    - {x: 0.035, y: -0.71999997}\n    - {x: 0.145, y: -0.65}\n    - {x: 0.125, y: -0.48999998}\n    - {x: 0.085, y: -0.44}\n  - - {x: 0.055, y: -0.16}\n    - {x: 0.095, y: -0.14}\n    - {x: 0.095, y: -0.17}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.2549999952316284,
+            "y": -0.33000001311302185,
+            "z": 0.0,
+            "u": 0.14084507713855152,
+            "v": 0.7260274062417957
+          },
+          {
+            "x": -0.29499998688697815,
+            "y": -0.3499999940395355,
+            "z": 0.0,
+            "u": 0.08450706072256599,
+            "v": 0.7397260233147503
+          },
+          {
+            "x": -0.2849999964237213,
+            "y": -0.3799999952316284,
+            "z": 0.0,
+            "u": 0.09859155433278688,
+            "v": 0.7602739693367317
+          },
+          {
+            "x": 0.08500000089406967,
+            "y": 0.7200000286102295,
+            "z": 0.0,
+            "u": 0.619718311118408,
+            "v": 0.006849295472445505
+          },
+          {
+            "x": -0.29499998688697815,
+            "y": -0.33000001311302185,
+            "z": 0.0,
+            "u": 0.08450706072256599,
+            "v": 0.7260274062417957
+          },
+          {
+            "x": -0.3149999976158142,
+            "y": 0.7200000286102295,
+            "z": 0.0,
+            "u": 0.05633803152702224,
+            "v": 0.006849295472445505
+          },
+          {
+            "x": -0.3149999976158142,
+            "y": -0.3700000047683716,
+            "z": 0.0,
+            "u": 0.05633803152702224,
+            "v": 0.7534246608002545
+          },
+          {
+            "x": -0.33500000834465027,
+            "y": -0.3700000047683716,
+            "z": 0.0,
+            "u": 0.028169002331478496,
+            "v": 0.7534246608002545
+          },
+          {
+            "x": -0.3449999988079071,
+            "y": 0.7099999785423279,
+            "z": 0.0,
+            "u": 0.0140845087212576,
+            "v": 0.013698644834021945
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": 0.6899999976158142,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 0.027397261906976556
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": -0.3700000047683716,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 0.7534246608002545
+          },
+          {
+            "x": 0.35499998927116394,
+            "y": 0.4399999976158142,
+            "z": 0.0,
+            "u": 0.9999999848889632,
+            "v": 0.19863013861930534
+          },
+          {
+            "x": 0.2750000059604645,
+            "y": -0.7300000190734863,
+            "z": 0.0,
+            "u": 0.8873239520569922,
+            "v": 1.0000000130640316
+          },
+          {
+            "x": 0.35499998927116394,
+            "y": -0.5299999713897705,
+            "z": 0.0,
+            "u": 0.9999999848889632,
+            "v": 0.8630136790340894
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": -0.4000000059604645,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 0.7739726068222359
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": -0.7300000190734863,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 1.0000000130640316
+          }
+        ],
+        "indices": [
+          15,
+          14,
+          12,
+          7,
+          12,
+          14,
+          2,
+          12,
+          7,
+          0,
+          12,
+          2,
+          3,
+          12,
+          0,
+          11,
+          12,
+          3,
+          13,
+          12,
+          11,
+          10,
+          9,
+          7,
+          8,
+          7,
+          9,
+          5,
+          7,
+          8,
+          6,
+          7,
+          5,
+          1,
+          6,
+          5,
+          4,
+          1,
+          5,
+          3,
+          4,
+          5,
+          0,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.076120496,
+        "width": 70.92388,
+        "height": 144.80554,
+        "yTop": 1.118339504000005
+      },
+      "logicalSize": {
+        "width": 70.92388,
+        "height": 144.80554
+      },
+      "pivot": {
+        "x": 0.5005366,
+        "y": 0.5035987
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
     }
   },
-  "extraSpriteGuids": {},
+  "extraSpriteGuids": {
+    "Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset": "12ec7875ff39a4e4d9c1ac3fda4f75ee"
+  },
   "anchors": {
     "shadow": {
       "path": "Shadow",
@@ -46260,6 +46455,14 @@
   "unusedSpriteBonesExplicitlyAllowed": false,
   "sources": [
     {
+      "path": "Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset",
+      "sha256": "db5b0421afcdda177452bc6199efa918f5722c3e49a0a051d46e5ddc197dd8c9"
+    },
+    {
+      "path": "Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset.meta",
+      "sha256": "0d020c3f6f8bd10153a5553d1a38bad2debb6a06e8dc75a75c7f85c8393a35e3"
+    },
+    {
       "path": "Resources/board/plantshadow.asset",
       "sha256": "91df4d53cbbff726a1f7e5ff1810c72f870524148074a1a038a939b27e2af074"
     },
@@ -46280,6 +46483,14 @@
       "sha256": "a16938775571554b686430aa39aad749e97380df9f2bd31d001c6aeee3a181f5"
     },
     {
+      "path": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.png",
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.png.meta",
+      "sha256": "e8a881c713661e83fb84d266cfbd7b7a4351d048e4ef5c3cc789c0b735e151f1"
+    },
+    {
       "path": "Resources/zombies/zombie_football/football/Zombie_football_leftarm_eatinghand_1.asset",
       "sha256": "7ea86acb31f6f5e24589b5874f7c80c700f408741d3c06bd0894eb2bfd374f8e"
     },
@@ -46294,6 +46505,14 @@
     {
       "path": "Resources/zombies/zombie_football/football/Zombie_football_outerarm_eatinghand.asset.meta",
       "sha256": "4d4b038c07a0c65310ff4f49a05c17d10ea0e9bd293e4f24950644f6927889a9"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/GatlingFootballZombie.controller",
+      "sha256": "6e2ee26eb35ad50cfa831882806e64ecbffda7231e940fa3c0a7835f8c367ece"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/GatlingFootballZombie.controller.meta",
+      "sha256": "0f498b284474ef5a135e0f94502a13524b04f55ed6578bc3d3635e919653d42c"
     },
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/die.anim",
@@ -46374,6 +46593,126 @@
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/GatlingPea_mouth_overlay_0.asset.meta",
       "sha256": "e8f5a5cdb82b19bd20e1b7feff675a360c6ecf97d5da3e1be257ae96f1971a35"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/PeaShooter_eyebrow.asset",
+      "sha256": "6008e07c2f9c827dd1d70c1022e19f80abffef084680c89aab65a2ac07820bf0"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/PeaShooter_eyebrow.asset.meta",
+      "sha256": "7a3ab9cf5e5206377119f20064eabbcc6496e45b1002df15afec29b5ff17f1ee"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinghand_2.asset",
+      "sha256": "bb664d4b404ff682f7b46f71f56785dfd9ea494cdc95613ffc5ae02fbc209f19"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinghand_2.asset.meta",
+      "sha256": "4c3297cffad8d10effa51248f7e8d6d8db104987957a445dde843a32e19aae49"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinglower_0.asset",
+      "sha256": "9f4711febf555023872276ef040b3ed558f9cbc25d232ab080c7a387b96943f2"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinglower_0.asset.meta",
+      "sha256": "46ae43fd3bf335e00900f091768df1b7c9dfe76d931d71d03bc67f2700be6d78"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_hand_0.asset",
+      "sha256": "eaa0cd7539ea5a269496892fbfaa8840833ebee7941532f8b555fef6e98aebee"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_hand_0.asset.meta",
+      "sha256": "2bc48016a69b158d7a93eda9dec46150087a4b912174c4fac6020ef3f7e2cb6a"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_foot_0.asset",
+      "sha256": "9c3191beb29a355bc116462a0d4ea6c774bb7fe94ffcbd221b7284daa5b1030d"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_foot_0.asset.meta",
+      "sha256": "a763972aa46fa7702cd14f153cee2ff169c6c4bc3ed28f9ed120386f4311602c"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_lower_1.asset",
+      "sha256": "0234893adca58680525b45a3c0483e51658c47487c34715c3af1bfa05e418964"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_lower_1.asset.meta",
+      "sha256": "327f4858fc187875e59aa8cedaf74250d02bc30589dc13f11281edbd906ac723"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_upper_2.asset",
+      "sha256": "56e32e5e68beca498aed106a16bfcfc792c091b91c24f9a2e1b728396897d7c8"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_upper_2.asset.meta",
+      "sha256": "c59d9a175b8f53ee94c87ec9f2c75e3c8781451986568684bdd1b654321fc9c7"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_lowerbody.asset",
+      "sha256": "49bc202bad9afbd1c8e5be2300f3ac304ac39689c878f629d5ccfe0d48746c04"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_lowerbody.asset.meta",
+      "sha256": "70667784ae6dbfc5be56098017afebd28bcf9bbe20444b917e85e678b80e3180"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_outerarm_eatinghand_2.asset",
+      "sha256": "c35494a2b5a3f0172e51b7b1a0fca32e80c38f43aa15990c40ca7532b5e87f76"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_outerarm_eatinghand_2.asset.meta",
+      "sha256": "85e6eebed1f7574c5f7a8eaf07e8cc6fd533d0fac245a92772d09b5f2fb21d53"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_foot.asset",
+      "sha256": "0983c3b12098e89caa86f64db4eb4569b0d9850f37837b346d10072561b2a7ea"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_foot.asset.meta",
+      "sha256": "c79e8c4c82f80f3dedd088831b5af670dfc7d4c7dc24c388abeade97ea7ca9a3"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_lower_2.asset",
+      "sha256": "6f42712ce2fb98b21312e1d7b280582be5d79f0c350dac6ba30606b7492a72c1"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_lower_2.asset.meta",
+      "sha256": "b0fa2a27126dcfd59820181dcbdc482cc64d2987b0b0bff4f92c01fb7ca40cf8"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_upper_1.asset",
+      "sha256": "eb40b588b836662286447384182f1cd95c27bdfc1792ccc1d23259db76a41a77"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_upper_1.asset.meta",
+      "sha256": "fe8ac4ec7cc5be62fb258b2656c9e8febd2798a1cd692989ec30600f88a1551c"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody2_2.asset",
+      "sha256": "edee7eadd32bb6fa67e4f8236f58a6a66f2fed1c76c21481b643cb93d5d27508"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody2_2.asset.meta",
+      "sha256": "60e64aeb7350c0983e744e3333a80b1e8fa5a6204a313dd9ce264499e29b7917"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody3_0.asset",
+      "sha256": "345b86e84b26b777950b6668f29dbf204d2f307a4d681d7e07979bf08490e234"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody3_0.asset.meta",
+      "sha256": "915450387b8006410b1179f6a362226c896a97f8b2eb3938e56fa5b30fa0009f"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody_2.asset",
+      "sha256": "1a8288cc69e46fb7a44acb18b40511ff12a419ab4cef58eb48a4737d39a81392"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody_2.asset.meta",
+      "sha256": "8181b8bedd75651c9643cd50ba8814fedd2c943375c324c4672486a57de7f2a5"
     },
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/hairleaf1_1_4.asset",
@@ -46632,84 +46971,12 @@
       "sha256": "afcd403ac5b8de1cd7960851d1792467105e95ad0e1ea88bd481cc7f77044fa6"
     },
     {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/PeaShooter_eyebrow.asset",
-      "sha256": "6008e07c2f9c827dd1d70c1022e19f80abffef084680c89aab65a2ac07820bf0"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/PeaShooter_eyebrow.asset.meta",
-      "sha256": "7a3ab9cf5e5206377119f20064eabbcc6496e45b1002df15afec29b5ff17f1ee"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinghand_2.asset",
-      "sha256": "bb664d4b404ff682f7b46f71f56785dfd9ea494cdc95613ffc5ae02fbc209f19"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinghand_2.asset.meta",
-      "sha256": "4c3297cffad8d10effa51248f7e8d6d8db104987957a445dde843a32e19aae49"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinglower_0.asset",
-      "sha256": "9f4711febf555023872276ef040b3ed558f9cbc25d232ab080c7a387b96943f2"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_eatinglower_0.asset.meta",
-      "sha256": "46ae43fd3bf335e00900f091768df1b7c9dfe76d931d71d03bc67f2700be6d78"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_hand_0.asset",
-      "sha256": "eaa0cd7539ea5a269496892fbfaa8840833ebee7941532f8b555fef6e98aebee"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftarm_hand_0.asset.meta",
-      "sha256": "2bc48016a69b158d7a93eda9dec46150087a4b912174c4fac6020ef3f7e2cb6a"
-    },
-    {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/zombie_football_leftarm_upper.asset",
       "sha256": "c6d08f1c0718cd976ae5f0478822ffea7c5acabe46880ef11c647346093842cf"
     },
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/zombie_football_leftarm_upper.asset.meta",
       "sha256": "75fed37ca0c01020697498fe88ea0bb4585c2cda28be1dfe9cd9d0464599dfeb"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_foot_0.asset",
-      "sha256": "9c3191beb29a355bc116462a0d4ea6c774bb7fe94ffcbd221b7284daa5b1030d"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_foot_0.asset.meta",
-      "sha256": "a763972aa46fa7702cd14f153cee2ff169c6c4bc3ed28f9ed120386f4311602c"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_lower_1.asset",
-      "sha256": "0234893adca58680525b45a3c0483e51658c47487c34715c3af1bfa05e418964"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_lower_1.asset.meta",
-      "sha256": "327f4858fc187875e59aa8cedaf74250d02bc30589dc13f11281edbd906ac723"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_upper_2.asset",
-      "sha256": "56e32e5e68beca498aed106a16bfcfc792c091b91c24f9a2e1b728396897d7c8"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_leftleg_upper_2.asset.meta",
-      "sha256": "c59d9a175b8f53ee94c87ec9f2c75e3c8781451986568684bdd1b654321fc9c7"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_lowerbody.asset",
-      "sha256": "49bc202bad9afbd1c8e5be2300f3ac304ac39689c878f629d5ccfe0d48746c04"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_lowerbody.asset.meta",
-      "sha256": "70667784ae6dbfc5be56098017afebd28bcf9bbe20444b917e85e678b80e3180"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_outerarm_eatinghand_2.asset",
-      "sha256": "c35494a2b5a3f0172e51b7b1a0fca32e80c38f43aa15990c40ca7532b5e87f76"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_outerarm_eatinghand_2.asset.meta",
-      "sha256": "85e6eebed1f7574c5f7a8eaf07e8cc6fd533d0fac245a92772d09b5f2fb21d53"
     },
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/zombie_football_rightarm_hand.asset",
@@ -46734,62 +47001,6 @@
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/zombie_football_rightarm_upper.asset.meta",
       "sha256": "2baf3cf045170b6517e34d24226e58c1e6e5a6d6c63351280d5b9808a1ff6ba1"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_foot.asset",
-      "sha256": "0983c3b12098e89caa86f64db4eb4569b0d9850f37837b346d10072561b2a7ea"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_foot.asset.meta",
-      "sha256": "c79e8c4c82f80f3dedd088831b5af670dfc7d4c7dc24c388abeade97ea7ca9a3"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_lower_2.asset",
-      "sha256": "6f42712ce2fb98b21312e1d7b280582be5d79f0c350dac6ba30606b7492a72c1"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_lower_2.asset.meta",
-      "sha256": "b0fa2a27126dcfd59820181dcbdc482cc64d2987b0b0bff4f92c01fb7ca40cf8"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_upper_1.asset",
-      "sha256": "eb40b588b836662286447384182f1cd95c27bdfc1792ccc1d23259db76a41a77"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_rightleg_upper_1.asset.meta",
-      "sha256": "fe8ac4ec7cc5be62fb258b2656c9e8febd2798a1cd692989ec30600f88a1551c"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody2_2.asset",
-      "sha256": "edee7eadd32bb6fa67e4f8236f58a6a66f2fed1c76c21481b643cb93d5d27508"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody2_2.asset.meta",
-      "sha256": "60e64aeb7350c0983e744e3333a80b1e8fa5a6204a313dd9ce264499e29b7917"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody3_0.asset",
-      "sha256": "345b86e84b26b777950b6668f29dbf204d2f307a4d681d7e07979bf08490e234"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody3_0.asset.meta",
-      "sha256": "915450387b8006410b1179f6a362226c896a97f8b2eb3938e56fa5b30fa0009f"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody_2.asset",
-      "sha256": "1a8288cc69e46fb7a44acb18b40511ff12a419ab4cef58eb48a4737d39a81392"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/gatlingblackfootballaltas/Zombie_football_upperbody_2.asset.meta",
-      "sha256": "8181b8bedd75651c9643cd50ba8814fedd2c943375c324c4672486a57de7f2a5"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/GatlingFootballZombie.controller",
-      "sha256": "6e2ee26eb35ad50cfa831882806e64ecbffda7231e940fa3c0a7835f8c367ece"
-    },
-    {
-      "path": "Resources/zombies/zombie_football/gatlingfootballzombie/GatlingFootballZombie.controller.meta",
-      "sha256": "0f498b284474ef5a135e0f94502a13524b04f55ed6578bc3d3635e919653d42c"
     },
     {
       "path": "Resources/zombies/zombie_football/gatlingfootballzombie/idle.anim",

@@ -2,6 +2,7 @@
 #include "FusionNative.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeProducer.h"
+#include "FusionNativeFire.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeDefender.h"
 #include "FusionShooterTiming.h"
@@ -86,6 +87,8 @@ bool HandleNativeDisabledPlantAbilities363(Plant* p)
  if(!NativePlantDisabled363(p))return false;
  // Existing Producer class explicitly distinguishes AnimatorSpeed from
  // GameRunning/OutsideIZ; its already-scheduled Invoke still runs first.
- if(IsNativeProducer(p))UpdateNativeProducer(p);return true;
+ if(IsNativeProducer(p))UpdateNativeProducer(p);
+ // Source Torch collision callbacks and its scheduled UniTask delays remain active.
+ (void)UpdateNativeSourceTorch41(p);return true;
 }
 }

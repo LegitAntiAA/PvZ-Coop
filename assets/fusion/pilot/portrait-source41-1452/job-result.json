@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1452,
+  "role": "preview",
+  "prefab": "Resources/Plants/ScaredyShroom/ChomperScaredy/ChomperScaredypreview.prefab",
+  "output": "models/17f8dcd8b66c5c9afff90e38",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "8caa38917f641c06226e48557a53691519c361c310e55d150982c446365e0f90",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.6473873001523316
+}

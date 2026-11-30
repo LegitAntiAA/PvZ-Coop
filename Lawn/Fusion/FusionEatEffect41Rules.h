@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace LawnFusion {
-enum class SourceEatReaction41 : uint8_t { NoEffect, Garlic, Reflect50, Fire20, Butter2, PoisonGarlic, Kelp5, MindControlDie, MindControl };
+enum class SourceEatReaction41 : uint8_t { NoEffect, Garlic, Reflect50, Fire20, Butter2, PoisonGarlic, Kelp5, MindControlDie, MindControl, Reflect100 };
 struct SourceEatPolicy41 { uint16_t kind;SourceEatReaction41 reaction; };
 inline constexpr SourceEatPolicy41 kSourceEatPolicies41[]={
     {0,SourceEatReaction41::NoEffect},
@@ -724,7 +724,10 @@ inline constexpr SourceEatPolicy41 kSourceEatPolicies41[]={
 // Its actual native binding must be ready before the facade is admitted.
 inline bool TryFindSourceEatReaction41(uint16_t kind,bool canonicalGarlic,SourceEatReaction41& out)
 {
+    if(kind==1394){out=SourceEatReaction41::MindControlDie;return true;}
+    if(kind==1461){out=SourceEatReaction41::Garlic;return true;}
     if(canonicalGarlic){out=SourceEatReaction41::Garlic;return true;}
+    if(kind==931){out=SourceEatReaction41::Reflect100;return true;} // OnEat564EE0 ordinary path.
     size_t a=0,b=sizeof(kSourceEatPolicies41)/sizeof(kSourceEatPolicies41[0]);
     while(a<b){const size_t m=a+(b-a)/2;if(kSourceEatPolicies41[m].kind<kind)a=m+1;else b=m;}
     if(a==sizeof(kSourceEatPolicies41)/sizeof(kSourceEatPolicies41[0])||kSourceEatPolicies41[a].kind!=kind)return false;
@@ -747,7 +750,8 @@ SourceEatOutcome41 DispatchSourceEatEffect41(uint16_t kind,bool canonicalGarlic,
         n.EatGarlic(1.f,true);if(!n.ActorsStillCurrent())return SourceEatOutcome41::ActorsRetired;
         return SourceEatOutcome41::SkipBite;
     case SourceEatReaction41::Reflect50:
-        n.TakeDamageFromPlant(50,4,kind,false);if(!n.ActorsStillCurrent())return SourceEatOutcome41::ActorsRetired;
+    case SourceEatReaction41::Reflect100:
+        n.TakeDamageFromPlant(policy==SourceEatReaction41::Reflect100?100:50,4,kind,false);if(!n.ActorsStillCurrent())return SourceEatOutcome41::ActorsRetired;
         return SourceEatOutcome41::ContinueBite;
     case SourceEatReaction41::Fire20:
         n.TakeDamageFromPlant(20,4,kind,false);if(!n.ActorsStillCurrent())return SourceEatOutcome41::ActorsRetired;

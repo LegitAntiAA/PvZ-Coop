@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeZombies.h"
 #include "FusionDriver363Rules.h"
 #include "FusionNativeFlag41.h"
@@ -110,11 +111,11 @@ bool SpeedFactor(Zombie* zombie,const NativeSourceZombieData& data,float& factor
     if(valid)factor*=NativeWater268ZombieCaptured(zombie)?0:GetNativeSourceKelpedSpeed41(zombie);return valid;
 }
 bool WalkCurve2(const NativeSourceZombieData& data)
-{return (data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==111||(data.kind!=109&&data.kind!=9&&data.originSpeed>kFusionZombieWalk2Threshold);}
-float WalkDuration(uint16_t kind){return kind==9||kind==109?2.f:kFusionZombieWalkClipSeconds;}
-float AttackDuration(uint16_t kind){return kind==91&&FusionUsesSource41Zombie(kind)?2.9333334f:FusionDayZombie273Pole(kind)?2.25f:kind==9||kind==109?2.9166667f:kFusionZombieAttackClipSeconds;}
+{return (data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==111||(!FusionSourceFootballClock41(data.kind)&&!FusionSourceIceZombie41Kind(data.kind)&&data.kind!=97&&data.originSpeed>kFusionZombieWalk2Threshold);}
+float WalkDuration(uint16_t kind){if(FusionSourceIceZombie41Kind(kind))return 3.3333333f;return kind==97?.5f:FusionSourceFootballClock41(kind)?2.f:kFusionZombieWalkClipSeconds;}
+float AttackDuration(uint16_t kind){if(FusionSourceIceZombie41Kind(kind))return 2.25f;return kind==91&&FusionUsesSource41Zombie(kind)?2.9333334f:FusionDayZombie273Pole(kind)?2.25f:FusionSourceFootballClock41(kind)?2.9166667f:kFusionZombieAttackClipSeconds;}
 uint16_t MotionKind(const NativeSourceZombieData& data)
-{return (data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==4||data.kind==111||IsFusionSnowZombie41Kind(data.kind)||FusionRandomZombie360Kind(data.kind)?0:FusionDayZombie273Doll(data.kind)?2:data.kind;}
+{return (data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==4||data.kind==111||data.kind==87||IsFusionSnowZombie41Kind(data.kind)||FusionRandomZombie360Kind(data.kind)?0:FusionDayZombie273Doll(data.kind)?2:data.kind;}
 bool EatingBlocked(Zombie* zombie)
 {
     const auto* garlic=GetNativeZombieGarlicData(zombie);
@@ -420,6 +421,33 @@ bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
         if(next.fall){zombie->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);}
         overkill=next.excess;return true;
     }
+    if(FusionSourceIceZombie41Kind(data->kind))
+    {
+        // Actual6961B0: for non55 IceZombie, clear reference/type after lethal
+        // first damage, but do NOT destroy its retained first-armor GameObject.
+        overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying()||damage<0||zombie->mHelmHealth<=0)return true;
+        const int hp=zombie->mHelmHealth;
+        if(damage>=hp)
+        {zombie->mHelmHealth=0;zombie->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);overkill=damage-hp;}
+        else
+        {zombie->mHelmHealth=hp-damage;const float h=float(zombie->mHelmHealth),m=float(zombie->mHelmMaxHealth);
+         data->firstArmorStage=h>(m+m)/3.f?0:h>m/3.f?1:2;}
+        return true;
+    }
+    if(FusionUsesSource41Zombie(data->kind)&&(data->kind==79||data->kind==87||data->kind==82||FusionSourceBlackFootball41Kind(data->kind)))
+    {
+        overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying()||damage<0||zombie->mHelmHealth<=0)return true;
+        const int hp=zombie->mHelmHealth;
+        if(damage>=hp)
+        {zombie->mHelmHealth=0;zombie->mHelmType=HELMTYPE_NONE;
+         CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);overkill=damage-hp;}
+        else
+        {zombie->mHelmHealth=hp-damage;const float h=float(zombie->mHelmHealth),m=float(zombie->mHelmMaxHealth);
+         data->firstArmorStage=h>(m+m)/3.f?0:h>m/3.f?1:2;}
+        // Both source overrides call Lawnf.ChangeSprite (child stages).
+        // Base FirstArmorFall's FAF is presentation-only; no equipment alias.
+        return true;
+    }
     if(data->kind==91&&FusionUsesSource41Zombie(91))
     {
         overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying()||damage<0)return true;
@@ -488,6 +516,8 @@ void RefreshNativeSpecialZombie269PaperArmor(Zombie* zombie)
     if(!data||!SpecialZombie269PaperKind(data->kind)||!HostPlaying(zombie)||
         zombie->mShieldHealth<=0||zombie->mShieldMaxHealth<=0)return;
     const int hp=zombie->mShieldHealth,maximum=zombie->mShieldMaxHealth;
+    if((data->kind==81||data->kind==82)&&FusionUsesSource41Zombie(data->kind))
+    {const float h=float(hp),m=float(maximum);data->sourcePaperShieldStage41=h>(m+m)/3.f?0:h>m/3.f?1:2;return;}
     if(data->kind==5)
     {
         int sprite=-1;uint8_t stage=data->firstArmorStage;
@@ -686,7 +716,11 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     }
     // Normal carriers have no native helmet by default; source armor still
     // needs the existing TakeHelmDamage path before body subtraction.
-    if(kind==91&&FusionUsesSource41Zombie(kind))zombie->mHelmType=HELMTYPE_FOOTBALL;
+    if(FusionSourceIceZombie41Kind(kind))zombie->mHelmType=HELMTYPE_WALLNUT;
+    if(FusionSourceBlackFootball41Kind(kind))zombie->mHelmType=HELMTYPE_FOOTBALL;
+    if((kind==91||kind==79)&&FusionUsesSource41Zombie(kind))zombie->mHelmType=HELMTYPE_FOOTBALL;
+    if(kind==87&&FusionUsesSource41Zombie(kind))zombie->mHelmType=HELMTYPE_TRAFFIC_CONE;
+    if(kind==82&&FusionUsesSource41Zombie(kind))zombie->mHelmType=HELMTYPE_BUCKET;
     if(kind==106)zombie->mHelmType=HELMTYPE_BUCKET;
     if(kind==103||kind==107||(IsFusionSnowZombie41Kind(kind)&&profile->firstArmor))zombie->mHelmType=HELMTYPE_WALLNUT;
     if(FusionRandomZombie360Kind(kind))zombie->mHelmType=HELMTYPE_TRAFFIC_CONE;
@@ -705,6 +739,8 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     { zombie->DieNoLoot(); return nullptr; }
     if(!InitializeNativeSource41ArmorFacts(zombie)||!InitializeNativeSource41DamageFacts(zombie)){zombie->DieNoLoot();return nullptr;}
     NativeSourceZombieInitialization313 sourceInitialization(zombie);
+    if((kind==304||kind==305)&&FusionUsesSource41Zombie(kind))
+    {auto& state=GetNativeContext(board)->nextZombies343[data.instanceToken];state={};state.initialized=true;state.attributeCountdown=3.f;}
     if(kind==1&&!InitializeNativeFlag41(zombie))return nullptr;
     if(board->StageHasRoof())
     {
@@ -807,6 +843,32 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie)
         }
         else TryStepFusionMoney269Health(data->kind,data->health,zombie->mBodyMaxHealth,float(zombie->mZombieAge)*.01f,.01f,data->health);
     }
+    if((data->kind==304||data->kind==305)&&FusionUsesSource41Zombie(data->kind))
+    {
+        // Actual BlackFootball_b.AttributeEvent676400: Recover5percent first
+        // max only while the referenced first-armor object still exists.
+        auto& state=GetNativeContext(zombie->mBoard)->nextZombies343[data->instanceToken];
+        if(state.initialized&&state.attributeTick!=zombie->mBoard->mMainCounter)
+        {
+            state.attributeTick=zombie->mBoard->mMainCounter;
+            if(state.attributeCountdown>0)
+            {
+                state.attributeCountdown-=.01f;
+                if(state.attributeCountdown<=0)
+                {
+                    state.attributeCountdown=0;
+                    if(NativeSource41ZombieHasFirstArmor(zombie))
+                    {
+                        const int gain=int(float(zombie->mHelmMaxHealth)*.05f);
+                        zombie->mHelmHealth=int((std::min)(int64_t(zombie->mHelmMaxHealth),int64_t(zombie->mHelmHealth)+gain));
+                        const float h=float(zombie->mHelmHealth),m=float(zombie->mHelmMaxHealth);
+                        data->firstArmorStage=h>(m+m)/3.f?0:h>m/3.f?1:2;
+                        state.attributeCountdown=3.f;
+                    }
+                }
+            }
+        }
+    }
     zombie->mBodyHealth=NativeSourceZombieLivenessHealth(data->health);
     return false;
 }
@@ -848,7 +910,9 @@ bool ApplyNativeSourceZombieDeathClock284(Zombie* zombie)
     if(!body||body->mFrameCount<=0)return false;
     float seconds=0,multiplier=0;
     if(data->kind==5||(FusionUsesSource41Zombie(data->kind)&&SpecialZombie269PaperKind(data->kind))){seconds=.8333333f;multiplier=.5f;}
-    else if(data->kind==9){seconds=1.4166666f;multiplier=1.2f;}
+    else if(data->kind==9||(data->kind==79&&FusionUsesSource41Zombie(79))||FusionSourceBlackFootball41Kind(data->kind)){seconds=1.4166666f;multiplier=1.2f;}
+    else if(data->kind==97&&FusionUsesSource41Zombie(97)){seconds=.5833333f;multiplier=1.f;}
+    else if(FusionSourceIceZombie41Kind(data->kind)){seconds=2.1666667f;multiplier=1.f;}
     else if(data->kind==6||data->kind==7||(FusionUsesSource41Zombie(data->kind)&&FusionDayZombie273Pole(data->kind)))
     {FusionDayZombie273Clip clip;if(!TryGetFusionDayZombie273Clip(data->kind,1,false,clip))return false;
      seconds=clip.seconds;multiplier=clip.multiplier;}
@@ -864,11 +928,11 @@ bool UpdateNativeSourceZombieDeath284(Zombie* zombie)
     if(UpdateNativeJackson291(zombie))return true;
     if(!IsNativeSourceZombie(zombie))return false;
     const auto* data=GetNativeSourceZombieData(zombie);
-    if(data->kind!=5&&data->kind!=6&&data->kind!=7&&data->kind!=9&&!(FusionUsesSource41Zombie(data->kind)&&(FusionDayZombie273Pole(data->kind)||SpecialZombie269PaperKind(data->kind))))return false;
+    if(data->kind!=5&&data->kind!=6&&data->kind!=7&&data->kind!=9&&!(FusionUsesSource41Zombie(data->kind)&&(FusionDayZombie273Pole(data->kind)||SpecialZombie269PaperKind(data->kind)||data->kind==79||data->kind==97||FusionSourceBlackFootball41Kind(data->kind)||FusionSourceIceZombie41Kind(data->kind))))return false;
     if(zombie->mZombiePhase!=PHASE_ZOMBIE_DYING)return false;
     if(!HostPlaying(zombie))return true;
     auto* body=Body(zombie);if(!body){zombie->DieNoLoot();return true;}
-    const float fall=(data->kind==5||(FusionUsesSource41Zombie(data->kind)&&SpecialZombie269PaperKind(data->kind)))?.43333334f/.8333333f:data->kind==9?
+    const float fall=(data->kind==5||(FusionUsesSource41Zombie(data->kind)&&SpecialZombie269PaperKind(data->kind)))?.43333334f/.8333333f:data->kind==97?.25f/.5833333f:(data->kind==9||data->kind==79||FusionSourceBlackFootball41Kind(data->kind))?
         1.0833334f/1.4166666f:data->kind==91?1.0833334f/1.4166666f:1.5f/2.1666667f;
     if(body->ShouldTriggerTimedEvent(fall))zombie->mApp->PlayFoley(FOLEY_ZOMBIE_FALLING);
     if(body->mLoopCount>0)zombie->DieNoLoot(); // Source DestoryZombie at actual clip end.
@@ -941,7 +1005,8 @@ bool UpdateNativeSourceZombieAnimation(Zombie* zombie)
     const float duration=zombie->mIsEating ? AttackDuration(data->kind) : WalkDuration(data->kind);
     if(data->kind==1&&FusionUsesSource41Zombie(1))
     {if(!SourceNpc41FlagAnimationRate(zombie->mIsEating,data->originSpeed,factor,rate))return true;}
-    else if(data->kind==9||data->kind==109)rate=(zombie->mIsEating?2.f:1.7f)*data->originSpeed*factor;
+    else if(FusionSourceIceZombie41Kind(data->kind))rate=data->originSpeed*factor;
+    else if(FusionSourceFootballClock41(data->kind))rate=(zombie->mIsEating?2.f:(data->kind==304||data->kind==305)?2.5f:1.7f)*data->originSpeed*factor;
     else if (zombie->mIsEating) rate=data->originSpeed*factor;
     else if (!TryGetFusionZombieWalkRate(MotionKind(*data),WalkCurve2(*data),data->originSpeed,factor,rate)) return true;
     // ApplyAnimRate would halve chill a second time. This rate already includes
@@ -998,7 +1063,14 @@ static bool UpdateNativeSourceZombieWalkingCore41(Zombie* zombie)
         std::isfinite(zombie->mScaleZombie) && zombie->mScaleZombie>0)
     {
         double delta=0;
-        if(data->kind==9||data->kind==109)
+        if(FusionSourceIceZombie41Kind(data->kind))
+        {
+            // Cached Ice walk has the exact Pole3 walk2 X keys/slopes, with
+            // root scale1.25, state speed1. Reuse its existing Hermite sampler.
+            if(TryGetFusionDayZombie273RootDelta(3,0,cursor->motion,current,zombie->mMindControlled,
+                (1.25*72.0/1.35)*zombie->mScaleZombie,delta)&&std::isfinite(zombie->mPosX+delta))zombie->mPosX+=float(delta);
+        }
+        else if(FusionSourceFootballClock41(data->kind))
         {
             // Actual TallNutFootball walk root:6.73->6.2499995 over2s,
             // linear Hermite slope-.24000025, source root scale1.2.
@@ -1011,7 +1083,7 @@ static bool UpdateNativeSourceZombieWalkingCore41(Zombie* zombie)
             }
         }
         else if (TryGetFusionZombieRootDelta(MotionKind(*data),WalkCurve2(*data),
-            cursor->motion,current,zombie->mMindControlled,delta,(data->kind==4?.30*72.0/1.35:kRootPixels)*zombie->mScaleZombie) &&
+            cursor->motion,current,zombie->mMindControlled,delta,((data->kind==4||data->kind==97)?.30*72.0/1.35:kRootPixels)*zombie->mScaleZombie) &&
             std::isfinite(zombie->mPosX+delta)) zombie->mPosX+=static_cast<float>(delta);
     }
     // Consume even stopped spans: restoring movement cannot replay frozen or
@@ -1064,7 +1136,23 @@ bool UpdateNativeSourceZombieAttack(Zombie* zombie)
         if (!FlatLive(zombie) || !zombie->mHasHead || (source41&&data->beforeDying) || EatingBlocked(zombie)) break;
         if (auto* plant=LockedPlant(zombie,*data))
         {
+            const bool blackDebuff=data->kind==305&&source41;
+            auto* board=zombie->mBoard;auto* app=zombie->mApp;
+            const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
+            const auto plantUID=board->mPlants.DataArrayGetID(plant);const auto plantId=plant->mNetId;
+            const auto zombieUID=board->mZombies.DataArrayGetID(zombie);
+            if(blackDebuff&&(!CanSetNativeSourcePlantTimer41(plant,0)||!CanSetNativeSourcePlantTimer41(plant,1)))
+            {LawnNet::NetTrace("Fusion Source305 debuff refused unbound plant id=%u",plantId);return true;}
             if (!HandleNativeBatchPlantEaten(zombie,plant)) zombie->EatPlant(plant);
+            if(blackDebuff)
+            {
+                if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||GetNativeContext(board)->epoch!=epoch)return true;
+                if(auto* target=board->mPlants.DataArrayTryToGet(plantUID);target&&!target->mDead&&target->mIsOnBoard&&target->mNetId==plantId)
+                {SetNativeSourcePlantTimer41(target,0,1.f);SetNativeSourcePlantTimer41(target,1,1.f);}
+                // Plant reactions can retire the last hostile actor. Its
+                // accepted secondary effect still commits before we stop.
+                if(board->mZombies.DataArrayTryToGet(zombieUID)!=zombie||zombie->mDead)return true;
+            }
         }
         else if (auto* target=LockedZombie(zombie,*data)) zombie->EatZombie(target);
         else { ClearTarget(zombie,*data); break; }
@@ -1090,7 +1178,7 @@ bool GetNativeSourceZombiePresentation(const Zombie* zombie,const char*& stateNa
     if (!body || !std::isfinite(body->mAnimTime) || body->mAnimTime<0 || body->mAnimTime>1) return false;
     const char* state=const_cast<Zombie*>(zombie)->IsDeadOrDying() ? "die" : zombie->mIsEating ?
         (data->kind==9?"eat":FindFusionZombieProfile(data->kind)->waterOnly?"attackinwater":"attack") : zombie->mInPool ? "swim" :
-        data->kind==111||data->kind==109||data->kind==9?"walk":data->originSpeed>kFusionZombieWalk2Threshold ? "walk2" : "walk";
+        data->kind==111||FusionSourceFootballClock41(data->kind)||FusionSourceIceZombie41Kind(data->kind)||data->kind==97?"walk":data->originSpeed>kFusionZombieWalk2Threshold ? "walk2" : "walk";
     if(FusionUsesSource41Zombie(data->kind)&&data->kind==1&&!const_cast<Zombie*>(zombie)->IsDeadOrDying())
         state=zombie->mIsEating?(data->beforeDying?"attack2":"attack"):(data->firstArmorStage?"walk_":"walk");
     if(IsFusionSummon269Money(data->kind))state="walk";

@@ -59,6 +59,8 @@ bool ShotReady(Board* board,uint16_t kind,bool controlled,std::string& error)
         FusionDayZombie273Shot shot;
         if(!TryMakeFusionDayZombie273Shot(kind,0,false,false,controlled?1:0,controlled,shot))return false;
         data.kind=shot.kind;data.damage=shot.damage;data.specialType=shot.way;data.isZombieBullet=shot.hostile;
+        if(kind==306&&!PrepareNativeProjectileSource41(data,268,shot.way==9?6:0))return false;
+        if(kind==131){if(!PrepareNativeProjectileSource41(data,-1,shot.way==9?6:0))return false;data.sourceShootByZombie41=true;}
     }
     return NativeProjectileMetadataValid(data,PROJECTILE_PEA,data.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT)&&
         EnsureNativeProjectileVisuals(board,data.kind,&error);
@@ -92,9 +94,10 @@ bool EnsureNativeSourceZombieClosure280(Board* board,std::span<const uint16_t> r
         if(FusionJacksonFamily367Kind(kind)&&!board->mApp->NetIsClient()&&!CanSpawnNativeJackson291(board,kind,&detail))return Reject(kind,detail,error);
         if(FusionDayZombie273Pole(kind)&&(Sexy::SOUND_GRASSSTEP<0||Sexy::SOUND_POLEVAULT<0||!effect(23)))return Reject(kind,"Pole sound/effect23 dependency unavailable: "+detail,error);
         if(kind==100&&!effect(0))return Reject(kind,detail,error);
+        if(kind==131&&!effect(24))return Reject(kind,detail,error);
         if(kind==101&&!effect(10))return Reject(kind,detail,error);
         if(kind==102&&!effect(16))return Reject(kind,detail,error);
-        if(kind==108&&!effect(18))return Reject(kind,detail,error);
+        if((kind==108||kind==306)&&!effect(18))return Reject(kind,detail,error);
         if((FusionSubmarine343Kind(kind)||kind==18)&&!effect(FusionSubmarine343Kind(kind)?35:36))return Reject(kind,detail,error);
         if((kind==106||kind==108)&&!CanCreateNativeEquipmentVisual(board,FusionEquipmentType::Bucket))
             return Reject(kind,"actual source Bucket item visual is unavailable",error);

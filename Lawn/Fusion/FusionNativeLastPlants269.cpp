@@ -1,4 +1,6 @@
 #include "FusionNativeProjectileBuff369.h"
+#include "FusionNativeProjectileMetadata.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionBasePlantRules.h"
@@ -167,7 +169,7 @@ bool CanCreateNativeLastPlants269(Plant* p)
     if(!IsNativeLastPlants269(p)||!Host(p))return false;const auto kind=GetNativePlantData(p)->kind;
     if(kind==918)return true;
     if(kind==900)return EmperorReady(p);if(kind==938)return GoldReady(p);
-    if(kind==1056)return IsNativeWater268ImplementedKind(1056)&&KelpSupplyReady(p)&&EnsureNativeLastPlants269TorchConversions(p->mBoard);
+    if(kind==1056)return IsNativeWater268ImplementedKind(1056)&&KelpSupplyReady(p)&&(FusionUsesSource41Plant(1056)?NativeSourceDamage41WorldSupported(p->mBoard):EnsureNativeLastPlants269TorchConversions(p->mBoard));
     return CanReplaceNativeLastPlants269Wheat(p);
 }
 bool InitializeNativeLastPlants269(Plant* p)
@@ -275,6 +277,10 @@ bool HandleNativeLastPlants269TorchContact(Plant* p,Projectile* q)
 {
     const auto* d=GetNativePlantData(p);if(!d||d->kind!=1056)return false;
     if(!Playing(p)||!q||q->mDead||q->mBoard!=p->mBoard||q->mNetGhost)return true;
+    if(FusionUsesSource41Plant(1056)){
+        if(!NativeSourceDamage41WorldSupported(p->mBoard)||(d->batchShotCount==100&&!KelpSupplyReady(p)))return true;
+        if(ConvertNativeSourceKelpTorch41(p,q)){auto*w=GetNativePlantData(p);if(++w->batchShotCount>100){w->batchShotCount=0;KelpSupply(p);}}return true;
+    }
     NativeProjectileData legacy;const auto* b=GetNativeProjectileData(q);
     if(!b&&q->mProjectileType==PROJECTILE_PEA&&q->mMotionType==MOTION_STRAIGHT&&q->GetProjectileDef().mDamage==20)b=&legacy;
     if(!b)return true;
@@ -304,6 +310,7 @@ Projectile* CreateNativeLastPlants269FireKelp(Plant* p,Projectile* original)
 bool IsNativeLastPlants269KelpProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
+    if(d&&d->sourceRevision41&&d->kind==30)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     return d&&FusionLastPlants269KelpProjectileValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType)&&p->mProjectileType==PROJECTILE_PEA&&
         p->mMotionType==(d->specialType==2?MOTION_STAR:MOTION_STRAIGHT)&&d->fireState==1&&d->lastTorchId&&d->lastTorchToken&&
         !d->sunOnHit&&!d->melonEnhanced&&!d->effectVariant&&!d->isZombieBullet&&!d->hitLatched&&!d->umbrellaed&&!d->goldAttracted;
@@ -316,6 +323,7 @@ bool GetNativeLastPlants269KelpProjectileRect(const Projectile* p,Sexy::Rect& ou
 bool MoveNativeLastPlants269KelpProjectile(Projectile* p)
 {
     if(!IsNativeLastPlants269KelpProjectile(p))return false;if(!Playing(p))return true;
+    if(GetNativeProjectileData(p)->sourceRevision41)return UpdateSourceKelp29(p);
     auto* board=p->mBoard;const double py=GetNativeFusionPixelsY(board),x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
     // Source Bullet.MoveDieUpdate, shared with the proven PuffLove adapter.
     if(x<board->GetCellCenterX(0,0)-7.2*kFusionBasePixelsX||x>board->GetCellCenterX(board->GetColumnCount()-1,p->mRow)+3.85*kFusionBasePixelsX||
@@ -334,6 +342,7 @@ bool MoveNativeLastPlants269KelpProjectile(Projectile* p)
 bool ApplyNativeLastPlants269KelpImpact(Projectile* p,Zombie* primary)
 {
     if(!IsNativeLastPlants269KelpProjectile(p))return false;if(!Playing(p))return true;
+    if(GetNativeProjectileData(p)->sourceRevision41)return SourceKelp29Impact(p,primary);
     const int damage=GetNativeProjectileData(p)->damage;
     if(primary)
     {

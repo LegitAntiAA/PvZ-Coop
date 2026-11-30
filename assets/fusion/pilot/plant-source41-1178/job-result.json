@@ -1,0 +1,34 @@
+{
+  "domain": "plant",
+  "kind": 1178,
+  "role": "runtime",
+  "prefab": "Resources/Plants/TorchWood/CherryTorch/CherryTorchprefab.prefab",
+  "output": "models/272f2ffb1530d53f5309d71a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 21,
+    "4": 21,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 18,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "753e964598137aa250e79708f820dc4303081c5f9c7d46b470c8e5d767bad516",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 21,
+  "sprites": 18,
+  "clips": 1,
+  "sourceInputs": 45,
+  "textureLinks": 1,
+  "seconds": 2.236262299818918
+}

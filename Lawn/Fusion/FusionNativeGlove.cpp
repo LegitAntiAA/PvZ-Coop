@@ -1,3 +1,4 @@
+#include "FusionNativeWaterPlants267.h"
 #include "FusionNativeGlove.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionGloveRules.h"
@@ -57,7 +58,7 @@ Plant* Resolve(Board* board, FusionGloveIdentity identity)
 bool Live(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return plant && data && plant->mIsOnBoard && !plant->mDead && !plant->mNetGhost &&
+    return plant && data && !NativeBrownLily41(plant) && plant->mIsOnBoard && !plant->mDead && !plant->mNetGhost &&
         !NativeBatchPlantUntargetable(plant) &&
         !plant->mSquished && plant->mBurnedCounter == -1 && plant->mPlantHealth > 0 &&
         plant->mOnBungeeState == PlantOnBungeeState::NOT_ON_BUNGEE &&

@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1171,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ScaredyShroom/ScaredPotato/ScaredyPotatoprefab.prefab",
+  "output": "models/da0ce3d64c2dcc85261d50cd",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 18,
+    "4": 18,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 16
+  },
+  "status": "StrictArt",
+  "modelSha256": "1fa9ff9832b99b1774f45b0855211fde107b6e5ac09e076745b16be73c67427d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 18,
+  "sprites": 16,
+  "clips": 5,
+  "sourceInputs": 55,
+  "textureLinks": 2,
+  "seconds": 1.29674409981817
+}

@@ -13,7 +13,15 @@ constexpr double source41Events10[] = {static_cast<double>(0.53333336f), static_
 constexpr double source41Events11[] = {static_cast<double>(0.6666667f), static_cast<double>(1.0f)};
 constexpr double source41Events12[] = {static_cast<double>(0.5f), static_cast<double>(0.7f), static_cast<double>(0.9f), static_cast<double>(1.1f)};
 constexpr double source41Events13[] = {static_cast<double>(0.41666666f)};
+constexpr double source41HypnoEvents1267[]={double(0.6666667f)};
+constexpr double source41HypnoEvents1268[]={double(0.53333336f),double(1.0666667f)};
+constexpr double source41HypnoEvents1269[]={double(0.6666667f),double(1.0f)};
+constexpr double source41HypnoEvents1270[]={double(0.33333334f),double(0.5f),double(0.6666667f),double(0.8333333f)};
 constexpr FusionShooterTimingProfile profiles41[] = {
+    {1267,1.5f,source41HypnoEvents1267,double(2.0f),double(1.0f),true,153,"shoot","Shoot",0},
+    {1268,1.5f,source41HypnoEvents1268,double(2.0f),double(1.3333334f),true,153,"shoot","Shoot",0},
+    {1269,1.5f,source41HypnoEvents1269,double(2.0f),double(1.3333334f),true,153,"shoot","Shoot",0},
+    {1270,1.5f,source41HypnoEvents1270,double(1.0f),double(1.0f),true,153,"shoot","GatlingPea_head/Shoot",0},
     {0, 1.5f, source41Events0, 2.0, static_cast<double>(1.0f), true, 0, "shoot", "Shoot", 0.1f},
     {6, 1.5f, source41Events1, 1.0, static_cast<double>(0.5f), true, 9, "shoot", "Shoot", 0.1f},
     {7, 1.5f, source41Events2, 1.0, static_cast<double>(1.0f), true, 65535, "shoot", "Shoot", 0.1f},

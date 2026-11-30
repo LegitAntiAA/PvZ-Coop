@@ -4,6 +4,7 @@
 namespace LawnFusion
 {
 bool FusionLily267CanMimic(uint16_t kind);
+bool SourceLily41CanMimic(uint16_t kind);
 bool FusionLily267DoubleBoxKind(uint16_t kind);
 bool FusionWater267PlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t lilyType,uint8_t cover);
 constexpr int kFusionLily267CycleTicks=9001; // Source strict growTime>90 seconds.

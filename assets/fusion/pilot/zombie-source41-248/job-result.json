@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 248,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/ObsidianClawZombie.prefab",
+  "output": "models/7ef76d151ad882031a3f3b31",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 27,
+    "4": 27,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 21
+  },
+  "status": "StrictArt",
+  "modelSha256": "6031c7029af56bacd895b6b2a2b1e784ba8e6825fdcbcf6a6809faee77036887",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 27,
+  "sprites": 21,
+  "clips": 4,
+  "sourceInputs": 65,
+  "textureLinks": 3,
+  "seconds": 0.49180709989741445
+}

@@ -1,0 +1,35 @@
+{
+  "domain": "plant",
+  "kind": 1098,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pumpkin/JackboxPumpkin/JackboxPumpkinprefab.prefab",
+  "output": "models/cc34408191d48fbccd6793d6",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 10,
+    "4": 10,
+    "61": 2,
+    "95": 1,
+    "50": 1,
+    "114": 1,
+    "212": 5,
+    "198": 2,
+    "199": 2,
+    "210": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "fa3bda1cd9179e47a025a76563baac2cd7cd40dce5abb284069277085c5804f3",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 10,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.49802329996600747
+}

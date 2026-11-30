@@ -17,6 +17,9 @@ bool FusionUsesSource41Zombie(int id); // Root catalog contract, false until com
 namespace
 {
 constexpr FusionZombieProfile profiles[] = {
+    {227,270,1100,0,300,false},{248,720,4400,0,1000,false},
+    {303,6000,6000,0,50,false},{304,12000,12000,0,100,false},{305,24000,24000,0,200,false},
+    {79,270,1400,0,50,false,false,true},{87,270,1470,0,50},{97,200,0,0,50,false,false,true},
     {0,270,0,0,50},{2,270,370,0,50},{4,270,1100,0,50},
     {55,270,370,0,50},{84,270,0,0,50},{85,270,1100,0,50},
     {44,60000,0,0,50,false,false,true},{46,60000,0,0,50,false,false,true},
@@ -35,6 +38,14 @@ bool ProjectSourceHealth(float health, int& output)
 bool ClipPositionValid(FusionZombieClipPosition position,float duration)
 { return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=duration; }
 }
+bool FusionSourceBasic41Kind(uint16_t kind)
+{return FusionUsesSource41Zombie(kind)&&(kind==79||kind==87||kind==97||FusionSourceIceZombie41Kind(kind)||FusionSourceBlackFootball41Kind(kind)||IsFusionSnowZombie41Kind(kind));}
+bool FusionSourceFootballClock41(uint16_t kind)
+{return kind==9||kind==109||(kind==79&&FusionUsesSource41Zombie(kind))||FusionSourceBlackFootball41Kind(kind);}
+bool FusionSourceIceZombie41Kind(uint16_t kind)
+{return (kind==227||kind==248)&&FusionUsesSource41Zombie(kind);}
+bool FusionSourceBlackFootball41Kind(uint16_t kind)
+{return (kind==303||kind==304||kind==305||kind==306)&&FusionUsesSource41Zombie(kind);}
 bool IsFusionSnowZombie41Kind(uint16_t kind)
 { return kind==55||kind==84||kind==85; }
 bool FusionSnowZombie41AppearanceValid(uint16_t kind,uint8_t appearance)
@@ -99,6 +110,12 @@ const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
 }
 int GetNativeSourceZombieCarrier(uint16_t kind)
 {
+    if(kind==227||kind==248)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==303||kind==304||kind==305||kind==306)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==122||kind==123||kind==124)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==133)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==81||kind==82)return FusionUsesSource41Zombie(kind)?ZOMBIE_NEWSPAPER:-1;
+    if(kind==131||kind==130||kind==79||kind==87||kind==97)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==91||kind==77)return FusionUsesSource41Zombie(kind)?ZOMBIE_POLEVAULTER:-1;
     if(kind==1)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(IsFusionSnowZombie41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
@@ -137,13 +154,14 @@ bool TryGetFusionZombieStatusSpeedFactor(uint16_t kind, bool chilled, bool froze
 bool TryCountFusionZombieAttackEvents(uint16_t kind, FusionZombieClipPosition previous,
     FusionZombieClipPosition current, uint32_t& output)
 {
+    if(FusionSourceIceZombie41Kind(kind))return TryCountFusionDayZombie273Bites(3,previous,current,output);
     if(FusionDayZombie273Pole(kind))return TryCountFusionDayZombie273Bites(kind,previous,current,output);
     const auto* profile=FindFusionZombieProfile(kind);
-    const float duration=(kind==9||kind==109)?2.9166667f:FusionJacksonFamily367Kind(kind)?2.7333333f:kFusionZombieAttackClipSeconds;
+    const float duration=FusionSourceFootballClock41(kind)?2.9166667f:FusionJacksonFamily367Kind(kind)?2.7333333f:kFusionZombieAttackClipSeconds;
     if (!profile || profile->noAttack || !ClipPositionValid(previous,duration) || !ClipPositionValid(current,duration) ||
         current.loop<previous.loop || (current.loop==previous.loop && current.seconds<previous.seconds)) return false;
     uint64_t count=0;
-    const std::array<float,2> callbacks=(kind==9||kind==109)?std::array<float,2>{1.0166667f,2.4833333f}:
+    const std::array<float,2> callbacks=FusionSourceFootballClock41(kind)?std::array<float,2>{1.0166667f,2.4833333f}:
         FusionJacksonFamily367Kind(kind)?std::array<float,2>{1.0833334f,2.4f}:
         profile->waterOnly?std::array<float,2>{.33333334f,.96666664f}:kFusionZombieAttackEvents;
     for (float event:callbacks)

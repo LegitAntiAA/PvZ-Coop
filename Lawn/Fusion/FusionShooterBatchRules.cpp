@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionShooterBatchRules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionShooter267Rules.h"
@@ -76,7 +77,10 @@ bool IsFusionShooterBatchKind(uint16_t kind)
     return FindFusionShooterBatchTimingProfile(kind)!=nullptr;
 }
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind)
-{for(const auto& p:profiles)if(p.kind==kind)return &p;return FindFusionShooter267Timing(kind);}
+{
+ if(FusionUsesSource41Plant(kind)&&(kind==929||kind==1107||kind==1152))return FindFusionSource41ShooterTimingProfile(kind);
+ for(const auto& p:profiles)if(p.kind==kind)return &p;return FindFusionShooter267Timing(kind);
+}
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind,const char* state)
 {if(state)for(const auto& p:profiles)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return FindFusionShooter267Timing(kind,state);}
 const FusionShooterTimingProfile* FindFusionBigGatlingTimingProfile(uint32_t count,bool looping)

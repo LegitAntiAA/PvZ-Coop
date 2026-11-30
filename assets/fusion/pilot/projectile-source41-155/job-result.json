@@ -1,0 +1,75 @@
+{
+  "id": 155,
+  "enumName": "Bullet_puff_cherry",
+  "binding": {
+    "id": 155,
+    "enumName": "Bullet_puff_cherry",
+    "resourceKey": "Bullet/Prefabs/Bullet_puff_cherry",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_puff_cherry.prefab",
+    "prefabSha256": "ded56517752bca67673f35207267bf7d6b1cdb1c3f1c26419c23e28f5aa6081c",
+    "prefabGuid": "ad390de8ca9998646b235adec3640ee2",
+    "rootBindings": [
+      {
+        "className": "Bullet_puff",
+        "parentClass": "Bullet",
+        "scriptGuid": "347da017b540e23ccf9f9bfa2a1503c8",
+        "script": "Scripts/Assembly-CSharp/Bullet_puff.cs",
+        "scriptSha256": "433efb62685b701073b209c7c8d59f2d8e667ae737f0b4b8a959fcc57cdec7bb",
+        "scriptMetaSha256": "59ff351675afd8e37c885ed20ade90003935fee2ced5558f6957b963bccfd28c",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_puff",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/155",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "DeferredPS",
+  "modelSha256": "e56449d7a6897831e69c16fab51875757a9c67ad59e55b1927d93d67872f1b76",
+  "nodes": 2,
+  "sprites": 1,
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_puff_cherry",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 5,
+  "seconds": 0.13424690021201968
+}

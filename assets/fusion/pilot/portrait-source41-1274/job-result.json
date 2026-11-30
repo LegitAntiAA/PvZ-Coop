@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1274,
+  "role": "preview",
+  "prefab": "Resources/Plants/ScaredyShroom/CherryScaredy/CherryScaredypreview.prefab",
+  "output": "models/b8f92b41abb559b6153e2c37",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b08dbd7c95df1be3dfa32b69527c4856f32b1c42b8a24bca4caaffcd4cbd1329",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.45912279980257154
+}

@@ -1,0 +1,76 @@
+{
+  "id": 15,
+  "enumName": "Bullet_snowPea",
+  "binding": {
+    "id": 15,
+    "enumName": "Bullet_snowPea",
+    "resourceKey": "Bullet/Prefabs/Bullet_snowPea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_snowPea.prefab",
+    "prefabSha256": "96eb0637a6e285d0db2ec64330216e8e9153d3538e5cd636b4382fb222f432a5",
+    "prefabGuid": "84b81f00f3be2554a9ab3d466614d7bb",
+    "rootBindings": [
+      {
+        "className": "Bullet_snowPea",
+        "parentClass": "Bullet_pea",
+        "scriptGuid": "86faaef0f52a7f51775e891d6c96651a",
+        "script": "Scripts/Assembly-CSharp/Bullet_snowPea.cs",
+        "scriptSha256": "33bee1bfdeb57ef3dd0e629be332fe38259fc4d06c7fa146a2faee3ba6ddefe9",
+        "scriptMetaSha256": "5a4833fa311473e12b65bfd6825966d6830e53c72dce9cd82a55701dfdcb24d8",
+        "componentFileId": 114099118695303065,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_snowPea",
+          "Bullet_pea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/15",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "DeferredPS",
+  "modelSha256": "ac03fc884fdb0ca21939fa3eedb62ebb5882dca5db9275309fe851e96174987e",
+  "nodes": 4,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_snowPea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.5062028,
+        "y": 1.5062028,
+        "z": 1.5062028
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09600090002641082
+}

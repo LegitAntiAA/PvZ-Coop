@@ -13,6 +13,7 @@ struct NativeCompanion269State
     uint16_t parentId=0,targetId=0;
     uint32_t parentToken=0,targetToken=0;
     float offsetX=0,offsetY=0,positionOffset=0,shootCountdown=1;
+    bool source41=false;int sourceCherryDamage41=0; // Actual SummonPlant captured dmg; child.fromType stays prefab-1.
     bool onTarget=false,smallVariant=false,shotEmitted=false;
     int ageTicks=0; // Snapshot mirror of real Projectile.mProjectileAge; never ticked separately.
     int shootStartAge=-1; // Native Projectile.mProjectileAge is the only age.
@@ -61,6 +62,7 @@ bool TryActivateNativeSuperSun269(Plant*);
 bool TrySupplementNativeCompanions269(Plant*);
 // Called only after a proven actual Torch projectile contact, not prediction.
 bool TrySummonNativeCherryTorch269(Plant*);
+bool TrySummonNativeSourceCherryTorch41(Plant*,int capturedDamage);
 void NativeCherryTorch269ConversionCommitted(Plant*);
 bool IsNativeCompanion269(const Projectile*);
 bool UpdateNativeCompanion269(Projectile*);

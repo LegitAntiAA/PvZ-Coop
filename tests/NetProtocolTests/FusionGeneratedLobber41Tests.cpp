@@ -25,7 +25,7 @@ struct Ops {
  void Splash(int n){Add("A"+std::to_string(n));}void Cold(int n){Add("C"+std::to_string(n));}
  void PoisonAdd(){Add("P");}void PoisonSet(){Add("T");}void Jala(){Add("J");}
  void Butter(float n,bool sprite){Add("U"+std::to_string(int(n))+":"+(sprite?"1":"0"));}
- void ExtendForPoison(){Add("X");}
+ void ExtendForPoison(){Add("X");}void HalfBounce(){Add("H");}void Money(int k){Add("$"+std::to_string(k));}
 };
 void Order(int kind,const char* expected,bool land=false)
 {Ops n;C(land?RunGeneratedLobber41Land(uint16_t(kind),n):RunGeneratedLobber41Hit(uint16_t(kind),n),"known source callback");std::string got;for(auto& s:n.log){if(!got.empty())got+=' ';got+=s;}C(got==expected,"primary ordered operation oracle");}
@@ -33,6 +33,10 @@ void Order(int kind,const char* expected,bool land=false)
 FusionGeneratedLobber41TestResult RunFusionGeneratedLobber41Tests()
 {
  checks=failures=0;
+ Order(56,"D4:100 M E44 H");Order(57,"D4:100 M U4:1 E44 H");Order(70,"E55 D4:100 A5 Q104:2 H");
+ Order(74,"D4:100 E67 M R");Order(75,"D4:100 E44 M R");Order(76,"Q98:2 D4:100 R");Order(77,"Q98:2 D4:100 R");
+ Order(78,"Q100:1 E67 $38 D4:100 U4:1 R");Order(79,"Q100:1 E44 $39 D4:100 U4:1 R");
+ Order(81,"E70 D4:100 A0 Q104:2 R");Order(82,"E71 D4:100 A0 Q104:2 R");
  Order(52,"D4:100 E0 M R");Order(53,"D4:100 M B S E84");
  Order(59,"E55 D1:100 A0 Q104:2 R");Order(60,"E56 D3:400 C50 A4 Q104:2 R");
  Order(61,"Q98:2 D4:140 P R");Order(62,"Q100:1 E57 D4:140 U4:0 T R");

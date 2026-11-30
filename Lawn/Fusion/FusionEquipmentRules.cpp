@@ -60,18 +60,19 @@ bool FusionEquipmentMagnetMember(uint16_t kind)
 }
 bool FusionEquipmentGraphAdjacent(int ax,int ay,int bx,int by)
 {return std::abs(int64_t(ax)-bx)<2&&std::abs(int64_t(ay)-by)<2;}
+static bool GraphMember41(const FusionMagnetGraphNode& n){return n.sourceMemberBound?n.sourceMember:FusionEquipmentMagnetMember(n.kind);}
 bool TryGetFusionMagnetComponentSizes(const FusionMagnetGraphNode* nodes,std::size_t count,std::vector<uint32_t>& out)
 {
     if((!nodes&&count)||count>(std::numeric_limits<uint32_t>::max)())return false;
     std::vector<std::size_t> parent(count);std::vector<uint32_t> sizes(count,0);
     for(std::size_t i=0;i<count;++i)
-    {if(nodes[i].column<0||nodes[i].row<0)return false;parent[i]=i;if(nodes[i].live&&FusionEquipmentMagnetMember(nodes[i].kind))sizes[i]=1;}
+    {if(nodes[i].column<0||nodes[i].row<0)return false;parent[i]=i;if(nodes[i].live&&GraphMember41(nodes[i]))sizes[i]=1;}
     const auto root=[&](std::size_t i){while(parent[i]!=i){parent[i]=parent[parent[i]];i=parent[i];}return i;};
     for(std::size_t i=0;i<count;++i)if(sizes[i])for(std::size_t j=0;j<i;++j)
-        if(nodes[j].live&&FusionEquipmentMagnetMember(nodes[j].kind)&&FusionEquipmentGraphAdjacent(nodes[i].column,nodes[i].row,nodes[j].column,nodes[j].row))
+        if(nodes[j].live&&GraphMember41(nodes[j])&&FusionEquipmentGraphAdjacent(nodes[i].column,nodes[i].row,nodes[j].column,nodes[j].row))
         {const auto a=root(i),b=root(j);if(a!=b){parent[a]=b;sizes[b]+=sizes[a];}}
     std::vector<uint32_t> result(count,0);
-    for(std::size_t i=0;i<count;++i)if(nodes[i].live&&FusionEquipmentMagnetMember(nodes[i].kind))result[i]=sizes[root(i)];
+    for(std::size_t i=0;i<count;++i)if(nodes[i].live&&GraphMember41(nodes[i]))result[i]=sizes[root(i)];
     out=std::move(result);return true;
 }
 bool TryGetFusionEquipmentArmorCapture(int slot,int type,FusionEquipmentCapturePlan& out)

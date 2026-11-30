@@ -11,6 +11,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionLobberProfile source41Profiles[] = {
+    {38,132,PROJECTILE_CABBAGE,20,0,0,false},{38,133,PROJECTILE_CABBAGE,20,0,0,true},
     {28,54,PROJECTILE_KERNEL,20,0,0,false},
     {28,55,PROJECTILE_BUTTER,40,0,0,true},
     {1376,201,PROJECTILE_KERNEL,20,0,0,false},
@@ -36,6 +37,19 @@ constexpr FusionLobberProfile source41Profiles[] = {
     {1121,66,PROJECTILE_MELON,140,0,0},
     {1121,67,PROJECTILE_MELON,160,0,0,true},
     {1149,86,PROJECTILE_MELON,120,0,0},
+    {934,53,PROJECTILE_CABBAGE,300,0,0,false},
+    {1113,56,PROJECTILE_KERNEL,40,0,0,false},
+    {1113,57,PROJECTILE_BUTTER,60,0,0,true},
+    {1124,70,PROJECTILE_MELON,80,0,0,false},
+    {1134,74,PROJECTILE_CABBAGE,60,0,0,false},
+    {1135,75,PROJECTILE_CABBAGE,80,0,0,false},
+    {1138,76,PROJECTILE_KERNEL,40,0,0,false},
+    {1138,78,PROJECTILE_BUTTER,60,0,0,true},
+    {1139,77,PROJECTILE_KERNEL,60,0,0,false},
+    {1139,79,PROJECTILE_BUTTER,80,0,0,true},
+    {1141,81,PROJECTILE_MELON,100,0,0,false},
+    {1142,82,PROJECTILE_MELON,120,0,0,false},
+
 };
 constexpr double source41LobberPuffEvent[]={static_cast<double>(.6166667f)};
 constexpr double source41LobberCornEvent[]={static_cast<double>(.33333334f)};
@@ -51,7 +65,33 @@ constexpr double source41ReuseEvent1119[]={static_cast<double>(0.33333334f)};
 constexpr double source41ReuseEvent1121[]={static_cast<double>(0.33333334f)};
 constexpr double source41ReuseEvent1121_alt[]={static_cast<double>(0.33333334f)};
 constexpr double source41ReuseEvent1149[]={static_cast<double>(0.33333334f)};
+constexpr double aloe38Event[]={double(1.0166667f)};
+constexpr double sourceWideThrower934_0[]={double(0.33333334f),double(0.5f),double(0.6666667f),double(0.8333333f),double(1.0f)};
+constexpr double sourceWideThrower1113_0[]={double(0.31666666f)};
+constexpr double sourceWideThrower1113_1[]={double(0.31666666f)};
+constexpr double sourceWideThrower1124_0[]={double(0.33333334f)};
+constexpr double sourceWideThrower1134_0[]={double(0.31666666f)};
+constexpr double sourceWideThrower1135_0[]={double(0.31666666f)};
+constexpr double sourceWideThrower1138_0[]={double(0.33333334f)};
+constexpr double sourceWideThrower1138_1[]={double(0.33333334f)};
+constexpr double sourceWideThrower1139_0[]={double(0.33333334f)};
+constexpr double sourceWideThrower1139_1[]={double(0.33333334f)};
+constexpr double sourceWideThrower1141_0[]={double(0.33333334f)};
+constexpr double sourceWideThrower1142_0[]={double(0.33333334f)};
 constexpr FusionShooterTimingProfile source41Timing[]={
+    {934,2.0f,sourceWideThrower934_0,1.3f,double(1.3333334f),true,53,"shoot","Shoot"},
+    {1113,3.0f,sourceWideThrower1113_0,1.0f,double(1.0f),true,56,"shoot","Shoot"},
+    {1113,3.0f,sourceWideThrower1113_1,1.0f,double(1.0f),true,57,"shoot2","Shoot"},
+    {1124,3.0f,sourceWideThrower1124_0,1.0f,double(1.0f),true,70,"shoot","Shoot"},
+    {1134,3.0f,sourceWideThrower1134_0,1.0f,double(1.0f),true,74,"shoot","Shoot"},
+    {1135,3.0f,sourceWideThrower1135_0,1.0f,double(1.0f),true,75,"shoot","Shoot"},
+    {1138,3.0f,sourceWideThrower1138_0,1.0f,double(1.0f),true,76,"shoot","Shoot"},
+    {1138,3.0f,sourceWideThrower1138_1,1.0f,double(1.0f),true,78,"shoot2","Shoot"},
+    {1139,3.0f,sourceWideThrower1139_0,1.0f,double(1.0f),true,77,"shoot","Shoot"},
+    {1139,3.0f,sourceWideThrower1139_1,1.0f,double(1.0f),true,79,"shoot2","Shoot"},
+    {1141,3.0f,sourceWideThrower1141_0,1.0f,double(1.0f),true,81,"shoot","Shoot"},
+    {1142,3.0f,sourceWideThrower1142_0,1.0f,double(1.0f),true,82,"shoot","Shoot"},
+    {38,3,aloe38Event,2,2,true,132,"shoot","ice1"},
     {28,3,source41LobberCornEvent,1,1,true,54,"shoot","Shoot"},
     {28,3,source41LobberCornEvent,1,1,true,55,"shoot2","Shoot"},
     {1376,3,source41LobberCornEvent,1,1,true,201,"shoot","Shoot"},
@@ -112,6 +152,9 @@ constexpr FusionShooterTimingProfile extendedTiming[]={
     {1126,5,superEvent,1,static_cast<double>(1.1666666f),true,71},
     {1135,3,cabbageEvent,1,1,true,75}, {1135,3,cabbageEvent,1,1,true,75,"supershoot"}};
 constexpr FusionLobberProjectileTraits source41Traits[]={
+    // Existing Lobber geometry projects a uniform.4; these source roots are1.
+    {132,1,FusionLobberBounce::None,false,false,false,false,true,.2580477*2.5,.249569*2.5,-.012531117*2.5,.0046491325*2.5},
+    {133,1,FusionLobberBounce::None,false,false,false,false,true,.4067508*2.5,.3553408*2.5,-.011647761*2.5,.0046491474*2.5},
     {117,1,FusionLobberBounce::None,false,false,false,false,true,1.2586598,0.51232433,-0.012087107,-0.022978932},
     {118,1,FusionLobberBounce::None,false,false,true,false,true,2.0175073,1.3134866,-0.012087107,-0.07117817},
     {121,1,FusionLobberBounce::None,false,false,false,false,true,1.2586598,0.51232433,-0.012087107,-0.022978932},
@@ -157,7 +200,7 @@ bool FusionSource41LobberProjectile(uint16_t kind)
 const FusionLobberProfile* FindFusionSource41LobberProfile(uint16_t kind,bool alternate)
 {for(const auto& p:source41Profiles)if(p.kind==kind&&p.alternate==alternate)return &p;return nullptr;}
 const FusionLobberProfile* FindFusionSource41LobberProjectileProfile(uint16_t kind)
-{if(!FusionSource41LobberProjectile(kind))return nullptr;for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
+{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
 const FusionShooterTimingProfile* FindFusionSource41LobberTiming(uint16_t kind,const char* state)
 {if(state)for(const auto& p:source41Timing)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return nullptr;}
 bool FusionSource41LobberMetadataValid(uint16_t kind,int damage,int sunOnHit,ProjectileType type)

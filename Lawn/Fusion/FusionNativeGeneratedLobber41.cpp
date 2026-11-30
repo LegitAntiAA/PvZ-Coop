@@ -1,3 +1,4 @@
+#include "FusionNativeMoney.h"
 #include "FusionNativeGeneratedLobber41.h"
 #include "FusionGeneratedLobber41Rules.h"
 #include "FusionNative.h"
@@ -33,9 +34,32 @@ bool IsNativeGeneratedLobber41(const Projectile* p)
  return p&&d&&d->sourceRevision41&&d->sourceMovingWay41==8&&FindGeneratedLobber41(d->kind)&&
   NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
+namespace {
+bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
+bool EnsureWideLobberEffects41(Board* b,uint16_t k)
+{
+ if(!WideLobber41Kind(k))return EnsureNativeLobberProjectileEffects41(b,k);
+ //44 already has exact source4.1 resource parity.67/70/71 deliberately retain
+ // their concrete native cabbage/melon particle visual in this main port.
+ if(k==56||k==57||k==75||k==79)return EnsureNativeSourceEffect269(b,44);
+ if(k==70)return EnsureNativeLobberEffect41(b,55);
+ return true;
+}
+void SpawnWideLobberEffect41(Board* b,uint16_t source,float x,float y,int order,bool broadcast)
+{
+ if(source==44){(void)SpawnNativeSourceEffect269(b,44,x,y,order,broadcast);return;}
+ if(source==67||source==70||source==71){
+  const auto native=source==67?PARTICLE_CABBAGE_SPLAT:PARTICLE_MELONSPLASH;
+  b->mApp->AddTodParticle(x,y,order,native);if(broadcast)LawnNet::NetBroadcastParticle(b->mApp,x,y,order,native);return;
+ }
+ (void)SpawnNativeLobberEffect41(b,source,x,y,order,broadcast);
+}
+}
+
+bool EnsureNativeGeneratedLobber41Effects(Board* b,uint16_t kind){return EnsureWideLobberEffects41(b,kind);}
 bool PrepareNativeGeneratedLobber41(Board* b,uint16_t kind)
 {return b&&FindGeneratedLobber41(kind)&&NativeSourceDamage41WorldSupported(b)&&
- EnsureNativeProjectileVisuals(b,kind)&&EnsureNativeLobberProjectileEffects41(b,kind);}
+ EnsureNativeProjectileVisuals(b,kind)&&EnsureWideLobberEffects41(b,kind);}
 namespace {
 struct Ref41 {uint32_t uid=0;uint16_t id=0;};
 struct LobberOps41 {
@@ -75,7 +99,7 @@ struct LobberOps41 {
    for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-x)/px);points[i].y=float((points[i].y-cy)/py);}
    bool touches=false;if(!TryMiasmaCirclePolygon41(0,0,1.5,{points.data(),count},touches))return false;
    if(touches){all.push_back({board->mZombies.DataArrayGetID(z),z->mNetId});
-    if(all.size()==kGeneratedLobber41OverlapCapacity)break;}
+    if(kind!=70&&all.size()==kGeneratedLobber41OverlapCapacity)break;}
   }
   return true;
  }
@@ -90,7 +114,7 @@ struct LobberOps41 {
  bool Preflight()
  {
   if(!Playing()||!IsNativeGeneratedLobber41(P())||!NativeSourceDamage41WorldSupported(board)||
-   !std::isfinite(x)||!std::isfinite(y)||base<0||!EnsureNativeLobberProjectileEffects41(board,kind))return false;
+   !std::isfinite(x)||!std::isfinite(y)||base<0||!EnsureWideLobberEffects41(board,kind))return false;
   const auto* profile=FindGeneratedLobber41(kind);
   if(hasTarget)
   {
@@ -99,7 +123,7 @@ struct LobberOps41 {
    if(kind==60){if(z->mIceTrapCounter>0&&base>(std::numeric_limits<int>::max)()/4)return false;raw=FrozenDamage();}
    if(!CheckTarget(z,profile->damageType,raw))return false;
    if(kind==86&&!CanApplyNativeSource41Jala(z))return false;
-   if(kind==52||kind==53){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
+   if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
     const auto* source=GetNativeSourceZombieData(z);if(!source||!QueryNativeSource41ArmorFacts(z,facts))return false;
     facts.secondType=0;if(!TryPlanGarlic177ImpactSound41(source->kind,facts,sound))return false;}
   }
@@ -117,6 +141,7 @@ struct LobberOps41 {
     if(profile->splashMode==3&&!CanApplyNativeSource41Jala(z))return false;
    }
   }
+  if((kind==78||kind==79)&&board->mCoins.mSize>=board->mCoins.mMaxSize)return false;
   ready=true;return true;
  }
  void Sound(int first,int count)
@@ -133,7 +158,7 @@ struct LobberOps41 {
  {
   if(!Same()||!ready)return;
   const auto* z=Z(true);const int effectRow=hasTarget&&kind!=52?(z?z->mRow:targetRow):row;
-  SpawnNativeLobberEffect41(board,source,x,y+(kind==86?.3f*float(GetNativeFusionPixelsY(board)):0),
+  SpawnWideLobberEffect41(board,source,x,y+(kind==86?.3f*float(GetNativeFusionPixelsY(board)):0),
    Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,effectRow,1),true);
  }
  void Sun()
@@ -159,13 +184,19 @@ struct LobberOps41 {
  void PoisonSet(){if(Playing())if(auto* z=Z(true))(void)SetNativePoison41(z,10.f);}
  void Butter(float seconds,bool sprite){if(Playing())if(auto* z=Z(true))ApplyNativeFusionButter(z,int(seconds*100),sprite);}
  void Jala(){if(Playing())if(auto* z=Z(true))ApplyNativeAction266Jalaed(z,true);}
+ void Money(uint16_t item){if(Playing())(void)EmitNativeMoneyItem(board,x,y,item);}
+ void HalfBounce(){if(auto* p=P();p&&p->mVelZ>0&&(kind==70||prior<3)){p->mVelX*=.5f;p->mVelZ*= -.5f;}}
  void Bounce(){if(auto* p=P())TryGeneratedLobber41NativeBounce(prior,p->mVelX,p->mVelZ);}
  void ExtendForPoison()
  {if(P()&&GetNativePoisonLevel(Z(true))>0){auto& limit=GetNativeContext(board)->lobberPierceLimits[uid];if(limit<(std::numeric_limits<int>::max)())++limit;}}
  void Splash(int mode)
  {
   if(!Playing())return;std::vector<Ref41> all;if(!Gather(all)||all.empty())return;
-  int damage=0;if(!TryGeneratedLobber41Splash(base,int(all.size()),enhanced,damage))return;
+  if(mode==5){
+   all.erase(std::remove_if(all.begin(),all.end(),[&](const Ref41& ref){auto* z=Z(ref);return !z||ref.uid==target.uid||!SplashTarget(z);}),all.end());
+   if(all.empty())return;
+  }
+  int damage=0;if(!(mode==5?TryGeneratedLobber41CabbageSplash(base,int(all.size()),enhanced,damage):TryGeneratedLobber41Splash(base,int(all.size()),enhanced,damage)))return;
   float butter=0;if(mode==1&&!TryGeneratedLobber41ButterSeconds(int(all.size()),butter))return;
   for(auto ref:all)
   {

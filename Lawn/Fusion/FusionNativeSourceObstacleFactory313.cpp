@@ -103,7 +103,7 @@ bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn
     if((s.kind==FusionSourceObstacle313Kind::KirovBomb&&data->kind!=(s.variant?206:26))||
        (s.kind==FusionSourceObstacle313Kind::SpiderWeapon&&data->kind!=221)||
        (s.kind==FusionSourceObstacle313Kind::BossBall&&(data->kind!=44&&data->kind!=46)))return Reject("Source obstacle owner/variant differs.",error);
-    if(s.kind==FusionSourceObstacle313Kind::ZombieSquash&&((data->kind!=115&&data->kind!=116)||s.variant!=(data->kind==116?1:0)||s.squashColumn>=10||s.fromHypno))return Reject("Source Squash owner/prefab/cell differs.",error);
+    if(s.kind==FusionSourceObstacle313Kind::ZombieSquash&&((data->kind!=115&&data->kind!=116&&data->kind!=133)||s.variant!=(data->kind==116?1:0)||s.squashGourmet41!=(data->kind==133&&FusionUsesSource41Zombie(133))||s.squashColumn>=10||s.fromHypno))return Reject("Source Squash owner/prefab/cell differs.",error);
     if(s.kind!=FusionSourceObstacle313Kind::DrownWeapon)return CanCreateNativeExtendedObstacle313(b,s,error);
     if(!FusionDrown343OwnerVariant(data->kind,s.variant)||s.fromHypno||((s.variant&1)&&s.targetPlantId)||bool(s.targetPlantId)!=bool(s.targetPlantToken))
         return Reject("Source DrownWeapon factory contract differs.",error);

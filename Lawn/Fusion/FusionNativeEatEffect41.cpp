@@ -1,3 +1,4 @@
+#include "FusionNativeZombies.h"
 #include "FusionNativeEatEffect41.h"
 #include "FusionEatEffect41Rules.h"
 #include "FusionNative.h"
@@ -8,6 +9,7 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativePlacement.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -42,6 +44,7 @@ struct Pair
     uint64_t serial=0;
     uint32_t zombieUID=0,plantUID=0,zombieToken=0,plantToken=0;
     uint16_t zombieKind=0,plantKind=0;
+    bool sourceDoomStore=false; // Actual EatEffect708E73 Zombie.isDoom=true before MC/Die.
     bool Current()const
     {
         if(!app||app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||
@@ -88,7 +91,8 @@ bool Ready(const Pair& p,SourceEatReaction41 reaction)
     case SourceEatReaction41::NoEffect:return true;
     case SourceEatReaction41::Garlic:return GarlicReady(p);
     case SourceEatReaction41::Reflect50:
-        return CanApplyNativeSourceTypedDamage41(p.zombie,4,50,p.plantKind,false);
+    case SourceEatReaction41::Reflect100:
+        return CanApplyNativeSourceTypedDamage41(p.zombie,4,reaction==SourceEatReaction41::Reflect100?100:50,p.plantKind,false);
     case SourceEatReaction41::Fire20:
         return CanApplyNativeSourceTypedDamage41(p.zombie,4,20,p.plantKind,false)&&CanApplyNativeSource41Jala(p.zombie);
     case SourceEatReaction41::Butter2:
@@ -116,7 +120,14 @@ bool Prepare(Zombie* z,Plant* p,Pair& pair,SourceEatReaction41& reaction)
     // Actual fresh source roots have garlic=false. The accepted ordinary
     // campaign profile excludes its Eve writer; dynamic-garlic worlds stay
     // unbound rather than substituting a tag or inventing a network field.
-    return Capture(z,p,pair)&&TryFindSourceEatReaction41(pair.plantKind,false,reaction)&&Ready(pair,reaction);
+    if(!Capture(z,p,pair))return false;
+    if(pair.plantKind==1045){
+        // Keep the generated symbolic classifier held. This native binding
+        // explicitly implements the independently inventoried bool store.
+        reaction=SourceEatReaction41::MindControlDie;pair.sourceDoomStore=true;
+        return Ready(pair,reaction)&&GetOrCreateNativeZombieActionData(z)!=nullptr;
+    }
+    return TryFindSourceEatReaction41(pair.plantKind,false,reaction)&&Ready(pair,reaction);
 }
 NativeSourceEatResult41 Garlic(const Pair& p,int& damage,bool poisonApplied)
 {
@@ -141,8 +152,9 @@ NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& dam
         return NativeSourceEatResult41::ContinueBite;
     case SourceEatReaction41::Garlic:return Garlic(pair,damage,false);
     case SourceEatReaction41::Reflect50:
+    case SourceEatReaction41::Reflect100:
     case SourceEatReaction41::Fire20:
-        if(!ApplyNativeSourceTypedDamage41(z,4,reaction==SourceEatReaction41::Reflect50?50:20,pair.plantKind,false))
+        if(!ApplyNativeSourceTypedDamage41(z,4,reaction==SourceEatReaction41::Reflect100?100:reaction==SourceEatReaction41::Reflect50?50:20,pair.plantKind,false))
             return NativeSourceEatResult41::SkipBite; // Never fall back after committing an operation.
         if(!pair.Current())return NativeSourceEatResult41::ActorsRetired;
         if(reaction==SourceEatReaction41::Fire20)ApplyNativeAction266Jalaed(z,true);
@@ -157,6 +169,7 @@ NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& dam
         return Garlic(pair,damage,true);
     case SourceEatReaction41::MindControlDie:
     case SourceEatReaction41::MindControl:
+        if(pair.sourceDoomStore){auto* state=GetOrCreateNativeZombieActionData(z);if(!state)return NativeSourceEatResult41::SkipBite;state->doomOnDeath=true;}
         // Empty/suppressed source SetMindControl still consumes this bite.
         if(NativeSource41ControlAllowed(z,FusionControlOperation41::SetMindControl))z->StartMindControlled();
         if(!pair.Current())return NativeSourceEatResult41::ActorsRetired;
@@ -164,7 +177,9 @@ NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& dam
         {
             const uint16_t plantId=p->mNetId,zombieId=z->mNetId;
             const bool friendly=z->mMindControlled;
+            const int col=p->mPlantCol,row=p->mRow;const uint8_t owner=GetNativePlantData(p)->owner;
             p->Die(); // Actual source reason0.
+            if(pair.plantKind==1394&&pair.app->mBoard==pair.board&&GetNativeContextLifetimeSerial41(pair.board)==pair.serial){NativePlantData request;request.kind=18;request.owner=owner;(void)TrySpawnNativeFusionPlant(pair.board,col,row,request);}
             if(const auto* smoke=std::getenv("PVZ_COOP_SMOKE_FUSION_EAT41");smoke&&!std::strcmp(smoke,"1")&&pair.plantKind==8&&
                 pair.app->mBoard==pair.board&&GetNativeContextLifetimeSerial41(pair.board)==pair.serial)
                 LawnNet::NetTrace("SMOKE_EAT41_APPLY role=host plant=%u token=%u biter=%u biterToken=%u reaction=MindControlDie result=ActorsRetired control=0 plantDieReason=0 MC=%d mode=0 validation=0",plantId,pair.plantToken,zombieId,pair.zombieToken,friendly?1:0);

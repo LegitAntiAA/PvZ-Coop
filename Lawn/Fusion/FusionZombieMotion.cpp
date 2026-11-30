@@ -30,11 +30,12 @@ constexpr RootKey walk2Keys[] = {
     {1.1f,1.6935483f,-2.5161293f,-2.5161285f},
     {1.3333334f,1.0387096f,-2.1977112f,-2.1977108f},
     {1.6166667f,.55806446f,-1.6963955f,0}};
-bool Supported(uint16_t kind) { return kind==0 || kind==2; }
-std::span<const RootKey> Keys(bool walk2)
-{ return walk2 ? std::span<const RootKey>(walk2Keys) : std::span<const RootKey>(walkKeys); }
-bool PositionValid(FusionZombieClipPosition position)
-{ return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=kFusionZombieWalkClipSeconds; }
+constexpr RootKey crab97Keys[]={{0,0,0,-1.6666666f},{.5f,-.8333333f,-1.6666671f,0}};
+bool Supported(uint16_t kind) { return kind==0 || kind==2 || kind==97; }
+std::span<const RootKey> Keys(uint16_t kind,bool walk2)
+{ return kind==97?std::span<const RootKey>(crab97Keys):walk2 ? std::span<const RootKey>(walk2Keys) : std::span<const RootKey>(walkKeys); }
+bool PositionValid(uint16_t kind,FusionZombieClipPosition position)
+{ return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=(kind==97?.5f:kFusionZombieWalkClipSeconds); }
 float Sample(std::span<const RootKey> keys, float seconds)
 {
     if(seconds<=keys.front().time)return keys.front().value;
@@ -56,14 +57,14 @@ bool TryGetFusionZombieWalkRate(uint16_t kind, bool walk2, float originSpeed, fl
         originSpeed>kFusionZombieMaximumOriginSpeed||!std::isfinite(statusFactor)||
         (statusFactor!=0 && statusFactor!=.5f && statusFactor!=1))return false;
     const float animatorSpeed=originSpeed*statusFactor;
-    output=(walk2?.5f:.4f)*animatorSpeed;
+    output=(kind==97?1.f:walk2?.5f:.4f)*animatorSpeed;
     return true;
 }
 
 bool TrySampleFusionZombieRootX(uint16_t kind, bool walk2, float clipSeconds, float& output)
 {
-    if(!Supported(kind)||!PositionValid({0,clipSeconds}))return false;
-    const float sample=Sample(Keys(walk2),clipSeconds);
+    if(!Supported(kind)||!PositionValid(kind,{0,clipSeconds}))return false;
+    const float sample=Sample(Keys(kind,walk2),clipSeconds);
     if(!std::isfinite(sample))return false;
     output=sample;
     return true;
@@ -72,11 +73,11 @@ bool TrySampleFusionZombieRootX(uint16_t kind, bool walk2, float clipSeconds, fl
 bool TryGetFusionZombieRootDelta(uint16_t kind, bool walk2, FusionZombieClipPosition previous,
     FusionZombieClipPosition current, bool facingRight, double& output, double explicitScale)
 {
-    if(!Supported(kind)||!PositionValid(previous)||!PositionValid(current)||current.loop<previous.loop||
+    if(!Supported(kind)||!PositionValid(kind,previous)||!PositionValid(kind,current)||current.loop<previous.loop||
         (current.loop==previous.loop&&current.seconds<previous.seconds)||!std::isfinite(explicitScale)||explicitScale<0)return false;
     float before=0,after=0;
     if(!TrySampleFusionZombieRootX(kind,walk2,previous.seconds,before)||!TrySampleFusionZombieRootX(kind,walk2,current.seconds,after))return false;
-    const auto keys=Keys(walk2);
+    const auto keys=Keys(kind,walk2);
     const double cycle=static_cast<double>(keys.back().value)-keys.front().value;
     // Subtract loop counters before multiplying to avoid cancellation of huge
     // absolute positions when only the current local frame is needed.

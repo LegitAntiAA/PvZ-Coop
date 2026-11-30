@@ -1,0 +1,73 @@
+{
+  "id": 77,
+  "enumName": "Bullet_goldKernal",
+  "binding": {
+    "id": 77,
+    "enumName": "Bullet_goldKernal",
+    "resourceKey": "Bullet/Prefabs/Bullet_goldKernal",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_goldKernal.prefab",
+    "prefabSha256": "26c223f01e8634006d268668a4c01c7e39a88e7946f8e34537f0f8370379ba5e",
+    "prefabGuid": "287340bfdfd2e4d4ab7a1ac23c6a2cfa",
+    "rootBindings": [
+      {
+        "className": "Bullet_kernal",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "a021c67192e7c699dff7ab3364b7209b",
+        "script": "Scripts/Assembly-CSharp/Bullet_kernal.cs",
+        "scriptSha256": "cc6ae564714565acc02040423092f344a50f748aa792f258984c225a5eaa09d3",
+        "scriptMetaSha256": "04e47b9166026743e0baefdaaf99111399ae5c33514ee85e80cc9148f2894026",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_kernal",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/77",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "2bbab900761f46f0741d2751673d53721127a2d2b5c4c6f2dae6dd67daafbe00",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_goldKernal",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.06724649993702769
+}

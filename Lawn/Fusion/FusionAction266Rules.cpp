@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionAction266Rules.h"
 #include "FusionFireActionBatchRules.h"
 #include <cmath>
@@ -28,7 +29,11 @@ bool IsFusionAction266Kind(uint16_t kind)
 bool IsFusionAction266Gloom(uint16_t kind){return kind>=1070&&kind<=1072;}
 bool IsFusionAction266Rock(uint16_t kind){return kind==1060||kind==1074||kind==1075;}
 const FusionShooterTimingProfile* FindFusionAction266TimingProfile(uint16_t kind)
-{for(const auto& clock:clocks)if(clock.kind==kind)return &clock;return nullptr;}
+{
+ static const FusionShooterTimingProfile source1070{1070,1.9f,gloomEvents,double(1.4f),double(2.0166667f),true,0xffff,"attack"};
+ if(kind==1070&&FusionUsesSource41Plant(kind))return &source1070;
+ for(const auto& clock:clocks)if(clock.kind==kind)return &clock;return nullptr;
+}
 bool FusionAction266PlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode)
 {
     if(!IsFusionAction266Kind(kind)||shots||rage||bag)return false;

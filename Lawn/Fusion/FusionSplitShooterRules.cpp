@@ -7,6 +7,20 @@ namespace LawnFusion
 {
 namespace
 {
+constexpr FusionSplitEmissionSpec source41HypnoSplit[]={
+    {1269,0,153,0,0,1,"PeaShooter_Head/Shoot2",true,true},
+    {1269,0,153,0,0,0,"Shoot",false,false},
+    {1269,1,153,0,0,1,"PeaShooter_Head/Shoot2",true,true}};
+constexpr FusionSplitEmissionSpec source41SnowSplit[] = {
+    {1107,0,15,0,0,1,"PeaShooter_Head/Shoot2",true,false},
+    {1107,0,15,0,0,0,"Shoot",true,true},
+    {1107,1,15,0,0,1,"PeaShooter_Head/Shoot2",true,false}
+};
+constexpr FusionSplitEmissionSpec source41SplitPuff[] = {
+    {1153,0,10,0,0,1,"Shoot2",false,true},
+    {1153,1,10,0,0,0,"Shoot",false,true},
+    {1153,2,10,0,0,1,"Shoot2",false,true}
+};
 constexpr FusionSplitEmissionSpec source41GarlicSplit[] = {
     {1387,0,177,0,0,1,"PeaShooter_Head/Shoot2"},
     {1387,0,177,0,0,0,"Shoot"},
@@ -51,6 +65,9 @@ constexpr FusionSplitEmissionSpec snowSplit[] = {
 
 std::span<const FusionSplitEmissionSpec> GetFusionSource41SplitEmissionSpecs(uint16_t kind)
 {
+    if(kind==1269)return source41HypnoSplit;
+    if(kind==1107)return source41SnowSplit;
+    if(kind==1153)return source41SplitPuff;
     if(kind==1090)return source41SplitPea;
     if(kind==1108)return source41CherrySplit;
     if(kind==1321)return source41JalaSplit;

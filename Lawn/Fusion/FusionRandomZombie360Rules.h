@@ -15,6 +15,7 @@ std::span<const uint16_t> FusionRandom360SourcePrefabs();
 bool BuildFusionRandom360Pool(uint16_t,bool controlled,std::vector<uint16_t>&,std::string* error=nullptr);
 // Source direct SetZombie ordinary non-IZ terrain check, not wave row repair.
 // false means genuine source null, retaining the RNG draw/retry. output atomic.
+bool ResolveFusionSourceRandom41DirectKind(uint16_t selected,bool water,uint16_t& emitted);
 bool ResolveFusionRandom360DirectKind(uint16_t selected,bool water,uint16_t& emitted);
 struct FusionRandom360Health {float health=0;int maximum=0,first=0,firstMaximum=0,second=0,secondMaximum=0;bool operator==(const FusionRandom360Health&)const=default;};
 bool ScaleFusionRandom360Health(const FusionRandom360Health&,float factor,FusionRandom360Health&);

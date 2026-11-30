@@ -1,0 +1,77 @@
+{
+  "id": 97,
+  "enumName": "Bullet_extremeSnowPea",
+  "binding": {
+    "id": 97,
+    "enumName": "Bullet_extremeSnowPea",
+    "resourceKey": "Bullet/Prefabs/Bullet_extremeSnowPea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_extremeSnowPea.prefab",
+    "prefabSha256": "d502fcc0cb18a1beff126dbd47bbf864a846066f4b1d1586baec64abc7e181b4",
+    "prefabGuid": "58f367d9863677e4599e40321a6a81ec",
+    "rootBindings": [
+      {
+        "className": "Bullet_extremeSnowPea",
+        "parentClass": "Bullet_snowPea",
+        "scriptGuid": "4c7eddde92a72cb7a6e5e53874ea95a5",
+        "script": "Scripts/Assembly-CSharp/Bullet_extremeSnowPea.cs",
+        "scriptSha256": "ea8c0e41467611fb7e217b992ac336909bf45cf2fe948ebd292c070c3788a653",
+        "scriptMetaSha256": "6713bd040a451c8472a7586ed86ed836ca6cc94df3b44fe155934558c2375657",
+        "componentFileId": 114099118695303065,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_extremeSnowPea",
+          "Bullet_snowPea",
+          "Bullet_pea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/97",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "DeferredPS",
+  "modelSha256": "1bba4cf82d83c4057f03d478c9bf2fa1b7d8a542c0c3bfd8fda6e7dd7997a7a4",
+  "nodes": 4,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_extremeSnowPea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.5062028,
+        "y": 1.5062028,
+        "z": 1.5062028
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.0706466999836266
+}

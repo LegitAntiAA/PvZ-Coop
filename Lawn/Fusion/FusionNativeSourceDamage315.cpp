@@ -185,6 +185,8 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     // ElitePaper.TakeDamage6891B0 changes only damageMaker=self and type0 in4;
     // actual disassembly preserves incoming reportType and fix stack arguments.
     type=SourceProtectedPaperType41(z,type);
+    if(type==2&&FusionUsesSource41Zombie(d->kind))
+    {FusionSource41ArmorFacts f;if(!QueryNativeSource41ArmorFacts(z,f)||(!f.secondPresent&&!GetNativeColdPolicy(z).coldImplemented))return false;}
     if(SourceTypedDamage315ColdBeforeArmor(type)&&HasNativeSource41Controls(z)&&!GetNativeColdPolicy(z).coldImplemented)return false;
     // Reserve the possible source Die2 closure before calculator RNG or any
     // armor callback. Money overrides the complete pipeline and never uses it.
@@ -307,8 +309,21 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     // it does not create a Charred picture or substitute a native damage flag.
     if(sourceType==11&&SourceType11Crush315(GetNativeSourceZombieData(z)->health,z->mHelmHealth,remaining))
         return RetireNativeSourceZombie313(z,2);
-    if(SourceTypedDamage315ColdBeforeArmor(sourceType)&&(raw!=0||sourceType==5))
-    {ApplyNativeColdSlow(z);z=live();if(!z||z->mDead)return true;}
+    bool ice2Cold=false;
+    if(sourceType==2)
+    {
+        bool second=z->mShieldType!=SHIELDTYPE_NONE;
+        if(FusionUsesSource41Zombie(typedSource->kind))
+        {FusionSource41ArmorFacts f;if(!QueryNativeSource41ArmorFacts(z,f))return false;second=f.secondPresent;}
+        ice2Cold=!second; // Source702FB0 case2 tests the object BEFORE damage, not shield overflow.
+    }
+    if(ice2Cold||(SourceTypedDamage315ColdBeforeArmor(sourceType)&&(raw!=0||sourceType==5)))
+    {
+        if(FusionUsesSource41Zombie(typedSource->kind))
+        {if(!ApplyNativeColdSlowFor41(z,kFusionColdSlowTicks,0,true))return false;}
+        else ApplyNativeColdSlow(z);
+        z=live();if(!z||z->mDead)return true;
+    }
     // Source702FB0: source4 bypasses second armor ONLY; source1/3/6/10/12 damage second armor
     // independently; source0 consumes it before the same first-armor path.
     if(SourceTypedDamage315SecondDamages(sourceType)&&remaining>0&&z->mShieldType!=SHIELDTYPE_NONE)

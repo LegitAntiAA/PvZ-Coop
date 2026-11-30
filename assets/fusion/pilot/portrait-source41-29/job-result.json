@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 29,
+  "role": "preview",
+  "prefab": "Resources/Plants/Garlic/Garlicpreview.prefab",
+  "output": "models/d38f2eb5b7763cb8dac05775",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ddcc6b20c923e668c18853295dc8b4f721f742fa8d280b706089b263bfbd1df1",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.05842130002565682
+}

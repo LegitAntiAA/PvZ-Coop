@@ -1,0 +1,72 @@
+{
+  "id": 153,
+  "enumName": "Bullet_hypnoPea",
+  "binding": {
+    "id": 153,
+    "enumName": "Bullet_hypnoPea",
+    "resourceKey": "Bullet/Prefabs/Bullet_hypnoPea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_hypnoPea.prefab",
+    "prefabSha256": "419f18687990ce24c8fff8c90363c7f6711fe66c600db1bbad8ee487fee528d6",
+    "prefabGuid": "8a41a01b328ac7649828e90696ae14f0",
+    "rootBindings": [
+      {
+        "className": "Bullet_hypnoPea",
+        "parentClass": "Bullet",
+        "scriptGuid": "6b3793148385e5fbcbf0e356e8327003",
+        "script": "Scripts/Assembly-CSharp/Bullet_hypnoPea.cs",
+        "scriptSha256": "3f9e7c18d16600377bebffda12765a2c992ddcc4964a7f302fb339e9be4f3408",
+        "scriptMetaSha256": "60f1a8af3dbc6f26394a95944519bd26addfc4664eb4a4084e8c3e1d5ba7d7ee",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_hypnoPea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/153",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "3364677381f5c0542817ec40e7d53741fa13726cb877f8779ad5f2dbef5c3abe",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_hypnoPea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.4185,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09843590017408133
+}

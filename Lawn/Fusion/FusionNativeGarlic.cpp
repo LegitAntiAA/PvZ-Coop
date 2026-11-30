@@ -1,3 +1,4 @@
+#include "FusionEatEffect41Rules.h"
 #include "FusionNativeGarlic.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePlantDisable363.h"
@@ -131,6 +132,12 @@ bool IsNativeGarlicPlant(const Plant* plant)
 {
     if (!plant || !CurrentBoard(plant->mBoard) || plant->mApp != plant->mBoard->mApp) return false;
     const auto* data = GetNativePlantData(plant);
+    // Root-class identity is not the bite operation: actual global EatEffect
+    // gives Silver/GoldGarlic NoEffect, while29 and1130 retain Garlic.
+    if(data&&FusionUsesSource41Plant(data->kind)){
+        SourceEatReaction41 reaction;
+        if(TryFindSourceEatReaction41(data->kind,false,reaction)&&reaction==SourceEatReaction41::NoEffect)return false;
+    }
     return data && IsFusionGarlicKind(data->kind) && GetNativeSeedForPlant(data->kind) != SEED_NONE &&
         plant->mSeedType == GetNativeSeedForPlant(data->kind);
 }

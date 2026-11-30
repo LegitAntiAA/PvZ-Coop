@@ -3256,7 +3256,7 @@ void Plant::UpdateAbilities()
         return;
     }
 
-    if (!LawnFusion::UpdateNativeLastPlants269(this) && !LawnFusion::UpdateNativeWorldRemainder269Plant(this) &&
+    if (!LawnFusion::UpdateNativeSourceTorch41(this) && !LawnFusion::UpdateNativeLastPlants269(this) && !LawnFusion::UpdateNativeWorldRemainder269Plant(this) &&
         !LawnFusion::UpdateNativeMorePlants269(this) && !LawnFusion::UpdateNativeRemainingLeaves269Plant(this) && !LawnFusion::UpdateNativeRemaining269Plant(this) && !LawnFusion::UpdateNativeSummonPlants269(this) && !LawnFusion::UpdateNativeCompanions269Plant(this) && !LawnFusion::UpdateNativeWorld269Plant(this) &&
         !LawnFusion::UpdateNativeStar269Plant(this) && !LawnFusion::UpdateNativeDoom269Plant(this) &&
         !LawnFusion::UpdateNativeHypno269Plant(this) && !LawnFusion::UpdateNativeSolar269(this) &&

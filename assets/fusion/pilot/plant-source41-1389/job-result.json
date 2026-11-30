@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1389,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/TorchFume/TorchFumeprefab.prefab",
+  "output": "models/efdcd32854b122e1a576b56d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 10,
+    "4": 10,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "14b1fb28a1d36d0a0a99085d4f466417735fad3c42b02c7e61a28b5710ad2a50",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 10,
+  "sprites": 5,
+  "clips": 3,
+  "sourceInputs": 29,
+  "textureLinks": 1,
+  "seconds": 0.5049173999577761
+}

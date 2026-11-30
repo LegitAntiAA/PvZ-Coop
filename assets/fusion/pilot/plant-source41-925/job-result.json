@@ -1,0 +1,34 @@
+{
+  "domain": "plant",
+  "kind": 925,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PotatoMine/ObsidianPotatoNut/ObsidianPotatoNutprefab.prefab",
+  "output": "models/02e88bc1a33efd787698d74a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 4,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "ee86a77654ec12271734a2ffba7884e517ab4b86d651b34d999b5e53babe278c",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 7,
+  "sprites": 4,
+  "clips": 1,
+  "sourceInputs": 17,
+  "textureLinks": 1,
+  "seconds": 0.8586812999565154
+}

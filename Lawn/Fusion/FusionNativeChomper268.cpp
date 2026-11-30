@@ -260,6 +260,7 @@ void NativeChomper268HealthChanged(Plant* p)
 bool RecoverNativeChomper268(Plant* p,int amount)
 {
     if(!Host(p)||amount<0||!FindFusionStrongChomperProfile(GetNativePlantData(p)->kind))return false;
+    if(!NativeSourcePlantRecoveryAllowed41(p))return true;
     p->mPlantHealth=int((std::min)(int64_t((std::numeric_limits<int>::max)()),int64_t(p->mPlantHealth)+NativeTravelUltimate370Recovery(p,amount)));NativeChomper268HealthChanged(p);return true;
 }
 bool InitializeNativeChomper268Plant(Plant* p)

@@ -8,6 +8,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
+    {81,720,0,720,50,true},{82,270,1100,1100,50,true},
     {5,270,0,200,50,true},{14,1350,0,0,500,true,true,true},{15,720,0,1100,400,true},
     {18,2700,0,0,500,true,false,true},{104,1500,0,200,50,true}};
 struct RootKey {float time,x,inSlope,outSlope;};
@@ -22,7 +23,9 @@ constexpr RootKey paperRoot[]={
 bool Position(FusionZombieClipPosition p,float duration)
 {return std::isfinite(p.seconds)&&p.seconds>=0&&p.seconds<=duration;}
 }
-bool SpecialZombie269PaperKind(uint16_t kind){return kind==5||kind==15||kind==104;}
+bool SpecialZombie269PaperKind(uint16_t kind){return kind==5||kind==15||kind==104||((kind==81||kind==82)&&FusionUsesSource41Zombie(kind));}
+bool SpecialZombie269PaperModifierRecipient41(uint16_t kind)
+{switch(kind){case 5:case 15:case 59:case 81:case 82:case 104:case 203:case 223:case 242:return true;default:return false;}}
 const FusionZombieProfile* FindSpecialZombie269Profile(uint16_t kind)
 {if(kind==200||kind==211)return FindFusionNextZombie343Profile(kind);for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 bool SpecialZombie269RejectEffect(uint16_t kind,int status,SpecialZombie269StatusEffect effect)
@@ -33,7 +36,7 @@ uint32_t SpecialZombie269RequiredCapabilities(uint16_t kind)
     {
     case 14:case 200:case 211:return Special269Model|Special269Crash|Special269BodyParts|Special269DeathEffect|
         Special269VehicleMotion|Special269VehicleContacts|Special269IncomingDamage|Special269Water;
-    case 5:case 15:return Special269Model|Special269PaperTransition|Special269PaperMotion|Special269PaperBite;
+    case 81:case 82:case 5:case 15:return Special269Model|Special269PaperTransition|Special269PaperMotion|Special269PaperBite;
     case 18:return Special269Model|Special269Crash|Special269BodyParts|Special269DeathEffect|Special269DriverTerrain|
         Special269VehicleMotion|Special269VehicleContacts|Special269IncomingDamage|Special269DeathClock;
     case 104:return Special269Model|Special269PaperTransition|Special269PaperShot|Special269PaperMotion|Special269PaperBite;

@@ -1,5 +1,6 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeCompanions269.h"
+#include "FusionNativeZombieVisual.h"
 #include "FusionNative.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeShooterTiming.h"
@@ -10,6 +11,8 @@
 #include "FusionNativeFire.h"
 #include "FusionNativeStar269.h"
 #include "FusionNativeWater268.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeSummonPlants269.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeVisual.h"
 #include "FusionRecipientShooterRules.h"
@@ -62,23 +65,24 @@ Zombie* Target(Projectile* p,NativeCompanion269State& s)
     s.targetId=0;s.targetToken=0;return nullptr;
 }
 bool Eligible(Zombie* z,const NativeCompanion269State& s)
-{return Live(z)&&FusionCompanion269CanTarget(s.family,GetNativeFusionZombieStatus(z),z->mMindControlled,s.smallVariant);}
+{if(s.source41){if(!Live(z)||!GetNativeSourceZombieData(z)||z->mMindControlled)return false;const int v=GetNativeFusionZombieStatus(z);if(s.family==FusionCompanion269Family::LittleFly)return v==10;return v!=1&&v!=3&&v!=9&&v!=12&&!(v>=20&&v<=24)&&v!=27&&v!=44&&(!s.smallVariant||(v!=7&&v!=10));}
+ return Live(z)&&FusionCompanion269CanTarget(s.family,GetNativeFusionZombieStatus(z),z->mMindControlled,s.smallVariant);}
 Zombie* Acquire(Projectile* p,NativeCompanion269State& s)
 {
     const auto point=Source(p->mBoard,p->mPosX+20,p->mPosY+20);Zombie* best=nullptr;float distance=0;
-    for(int pass=0;pass<(s.family==FusionCompanion269Family::LittleFly?1:2);++pass)
+    for(int pass=0;pass<(s.family==FusionCompanion269Family::LittleFly?1:s.source41?3:2);++pass)
     {
         Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))
         {
-            if(!Eligible(z,s)||(pass==0&&GetNativeFusionZombieStatus(z)!=10))continue;
-            float x=0,y=0;if(!z->GetShadowCenter(x,y))continue;const auto shadow=Source(p->mBoard,x,y);const float d=std::hypot(shadow.x-point.x,shadow.y-point.y);
+            if(!Eligible(z,s)||(pass==0&&GetNativeFusionZombieStatus(z)!=10)||(s.source41&&s.family!=FusionCompanion269Family::LittleFly&&((pass==0&&z->mRow!=p->mRow)||(pass==1&&(GetNativeFusionZombieStatus(z)!=10||z->mRow==p->mRow)))))continue;
+            float x=0,y=0;if(s.source41?!GetNativeSourceZombie269NodePoint(z,"",x,y):!z->GetShadowCenter(x,y))continue;const auto shadow=Source(p->mBoard,x,y);const float d=std::hypot(shadow.x-point.x,shadow.y-point.y);
             if(!best||d<distance){best=z;distance=d;}
         }
         if(best)break;
     }
     s.targetId=best?best->mNetId:0;s.targetToken=best?p->mBoard->mZombies.DataArrayGetID(best):0;return best;
 }
-bool SpawnChild(Plant* p,size_t index,bool supplement=false)
+bool SpawnChild(Plant* p,size_t index,bool supplement=false,int sourceCherryDamage=300)
 {
     auto* s=EditNativeCompanions269PlantState(p);const auto* profile=FindFusionCompanions269Profile(GetNativePlantData(p)->kind);
     if(!s||!profile||index>=s->children.size())return false;
@@ -89,6 +93,7 @@ bool SpawnChild(Plant* p,size_t index,bool supplement=false)
     if(torch){if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;}
     else {x-=float(.5*kFusionBasePixelsX);y-=RandRangeFloat(1.3f,1.5f)*float(GetNativeFusionPixelsY(p->mBoard));}
     NativeCompanion269State state;state.family=profile->childFamily;state.parentId=p->mNetId;state.parentToken=GetNativePlantData(p)->instanceToken;
+    state.source41=FusionUsesSource41Plant(GetNativePlantData(p)->kind);state.sourceCherryDamage41=state.source41&&torch?sourceCherryDamage:0;
     state.smallVariant=torch;state.positionOffset=torch?float(index)*.2f:float(index)*.3f;
     state.offsetX=RandRangeFloat(-.1f,.1f);state.offsetY=RandRangeFloat(-.1f,.1f);
     auto* q=CreateNativeCompanion269Carrier(p->mBoard,state,torch?0:p->mRow,x,y);
@@ -265,14 +270,17 @@ void NativeCompanions269PlantRemoving(Plant* p,int reason)
     auto* s=EditNativeCompanions269PlantState(p);if(s)
     {const auto children=s->children;s->recreateDeadlines.clear();s->children.assign(children.size(),{});for(const auto ref:children)if(auto* q=Child(p,ref))q->Die();}
     if(GetNativePlantData(p)->kind==1178&&FusionDeathReasonHasEffects(reason))
-    {float x=0,y=0;if(p->GetShadowCenter(x,y))ApplyNativeCompanions269PlantCherryExplosion(p,x,y-float(.5*GetNativeFusionPixelsY(p->mBoard)),p->mRow);}
+    {float x=0,y=0;if(FusionUsesSource41Plant(1178)){if(GetNativeSourcePlantNodePoint(p,"",x,y))(void)ApplyNativeSourceCherry269ExplosionAt(p->mBoard,x,y-float(.5*GetNativeFusionPixelsY(p->mBoard)),p->mRow,0,1178,1800);}
+     else if(p->GetShadowCenter(x,y))ApplyNativeCompanions269PlantCherryExplosion(p,x,y-float(.5*GetNativeFusionPixelsY(p->mBoard)),p->mRow);}
 }
 bool AdjustNativeCompanions269Damage(Plant* p,int& damage,int sourceType)
 {
     if(!Playing(p)||!Live(p)||!IsNativeCompanions269Plant(p)||damage<=0)return false;
     const auto kind=GetNativePlantData(p)->kind;
     if(kind==905){EmitNativeSourceSun(p,2,false);damage=FusionSuperSun269IncomingDamage(HasNativeCompanions269Trait(p,NativeCompanions269Trait::Common5));}
-    if(kind==1169&&sourceType==2){RecoverNativeCompanions269Plant(p,damage);return true;}
+    if(kind==1169&&(FusionUsesSource41Plant(kind)?sourceType==16:sourceType==2)){
+      RecoverNativeCompanions269Plant(p,FusionUsesSource41Plant(kind)?p->mPlantMaxHealth:damage);return true;
+    }
     return sourceType==2&&(kind==1110||kind==911||kind==922);
 }
 bool TryActivateNativeSuperSun269(Plant* p)
@@ -284,6 +292,10 @@ bool TryActivateNativeSuperSun269(Plant* p)
 }
 bool TrySupplementNativeCompanions269(Plant* p)
 {if(!Playing(p)||!Live(p)||!GetNativePlantData(p)||(GetNativePlantData(p)->kind!=911&&GetNativePlantData(p)->kind!=922))return false;CreateFlies(p,true);return true;}
+bool TrySummonNativeSourceCherryTorch41(Plant*p,int raw){
+    if(!Playing(p)||!Live(p)||raw<0||!GetNativePlantData(p)||GetNativePlantData(p)->kind!=1178||!FusionUsesSource41Plant(1178))return false;
+    auto*s=EditNativeCompanions269PlantState(p);if(!s)return false;for(size_t i=0;i<s->children.size();++i)if(!Child(p,s->children[i]))if(SpawnChild(p,i,false,raw)){p->mTargetX=0;GetNativePlantData(p)->batchShotCount=0;return true;}return false;
+}
 bool TrySummonNativeCherryTorch269(Plant* p)
 {
     if(!Playing(p)||!Live(p)||!GetNativePlantData(p)||GetNativePlantData(p)->kind!=1178)return false;
@@ -324,7 +336,8 @@ bool UpdateNativeCompanion269(Projectile* p)
         {float x=0,y=0;if(parent->GetShadowCenter(x,y)){auto hold=Source(p->mBoard,x,y);hold.x+=s->positionOffset-.5f;hold.y+=1.4f;TryMoveFusionCompanion269(point,hold,.01f,point);Position(p,point);TryRotateFusionCompanion269(p->mRotation,0,.01f,p->mRotation);}}
     }
     if(s->family==FusionCompanion269Family::CherryLittleFly&&s->onTarget&&target)
-    {const int row=target->mRow,variant=s->smallVariant?2:0;p->Die();ApplyNativeCompanion269CherryExplosion(p,row,variant);return true;}
+    {const int row=target->mRow,variant=s->smallVariant?2:0;const bool source=s->source41;const int raw=s->smallVariant?s->sourceCherryDamage41:1800;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;p->Die();
+        if(source){if(app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial)(void)ApplyNativeSourceCherry269ExplosionAt(b,x,y,row,variant,-1,raw);}else ApplyNativeCompanion269CherryExplosion(p,row,variant);return true;}
     if(s->family!=FusionCompanion269Family::CherryLittleFly)
     {
         bool trigger=false;float after=0;if(TryStepFusionCompanion269Shoot(s->shootCountdown,.01f,s->onTarget,after,trigger))s->shootCountdown=after;

@@ -56,7 +56,8 @@ void NativeExtras268HealthChanged(Plant* p)
 }
 bool RecoverNativeMachine268(Plant* p,int amount)
 {
-    if(!Live(p)||!IsNativeMachine268(p))return false;int after=0;
+    if(!Live(p)||!IsNativeMachine268(p))return false;
+    if(!NativeSourcePlantRecoveryAllowed41(p))return true;int after=0;
     if(!TryGetFusionMachine268Recovery(p->mPlantHealth,amount,after))return false;
     const int before=p->mPlantHealth;p->mPlantHealth=after;p->mEatenFlashCountdown=25;
     NativePlantHealthChanged(p);NativeExtras268HealthChanged(p);

@@ -83,6 +83,7 @@ const char* CohortPrefab316(uint16_t kind)
 {
     switch(kind)
     {
+    case 133:return FusionUsesSource41Zombie(133)?"Resources/zombies/_prefab/SqualourZombie.prefab":nullptr;
     case 115:return "Resources/zombies/_prefab/SquashZombie.prefab";
     case 116:return "Resources/zombies/_prefab/JalaSquashZombie.prefab";
     case 117:return "Resources/zombies/_prefab/JalapenoZombie.prefab";
@@ -125,6 +126,9 @@ const char* CohortPrefab316(uint16_t kind)
     case 32:return "Resources/zombies/_prefab/PogoZombie.prefab";
     case 33:return "Resources/zombies/_prefab/LadderZombie.prefab";
     case 34:return "Resources/zombies/_prefab/SuperPogoZombie.prefab";
+    case 122:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BlueGargantuar.prefab":nullptr;
+    case 123:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/GreenGargantuar.prefab":nullptr;
+    case 124:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/YellowGargantuar.prefab":nullptr;
     case 35:return "Resources/zombies/_prefab/Gargantuar.prefab";
     case 36:return "Resources/zombies/_prefab/RedGargantuar.prefab";
     case 37:return "Resources/zombies/_prefab/ImpZombie.prefab";
@@ -287,6 +291,8 @@ const char* DayPrefab273(uint16_t kind)
 {
     switch(kind)
     {
+    case 131:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowGatlingPeaZombie.prefab":nullptr;
+    case 130:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/GatlingPeaZombie.prefab":nullptr;
     case 77:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperPolevaulter.prefab":nullptr;
     case 91:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/PolFootballZombie.prefab":nullptr;
     case 217:return "Resources/zombies/_prefab/SuperDancePolZombie.prefab";
@@ -363,20 +369,20 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {13,"f17b5405b54edfb05424b05c7c6e329509d7a15d7217feb507a1df94958c1ffb",{5.43f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {14,"dfc05ddaa428f669d690c0ba674da8358291078e90c17fe970358944240723c3",{7.32f,-1.68f,0.0f,0.0f,0.0f,0.0f,1.0f,0.9f,0.9f,0.9f},1.0f},
     {15,"57d90b8ebb0243c9f618bb22f391202e67a36f64443173f0590efe7aeb2f06af",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
-    {16,"6d8d08368860f1a64ea48ddaa629a63b3c0229129d7a9ed23badb731e73b7cc7",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
-    {17,"5478d3aea0da11570e6b9f34c0c1e39ef067388b9c5b099dcbd52421335dd89c",{4.493f,-0.049f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {16,"ab8a86b362a1050a3a76f1a81f292cae484623b92b9dd02be6e1f746421b1147",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {17,"1ea283e518973775c2cfd071078650d5583e37925d065c7b75dce08c58177112",{4.493f,-0.049f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {18,"3f943f0c86045f44d28d38f8929629829ed3e56cf386dde4199dde0e82ac05d8",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
-    {19,"8f32913010385788c5035f02c7c88a01cfe88a4b4efeedd80a58e418fdbbcf4b",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
-    {20,"469186f1872bee362894276b5803fd772a8e1c3a5314b7e9edb26fb9e4f9b5a5",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {19,"6dd620769fd7097e07b275ede1db892c3d7cce57a563ff7be8b0902290bc63c4",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
+    {20,"6a8d8382c4225fd81239437a6cdae65b5e2fdde40b0ec6b9fc97a3bb5a1090e8",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {21,"7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {22,"55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {23,"3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {24,"ce86e38b7ab167354470d7c5ebd4e0c52a12afbd99540874bff308a7fc5915a5",{0.366f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {25,"c929ef69ecbd4dd7b33c8691eb59932d78cca2869b3af9fded79ef1c78404f4c",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {25,"b4e95e04db1c29484b1667c0bbe844155fae30646ff292599676c695a82aff4a",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {26,"ffb94947fdf0533fa1289e7a3ae419a0db7583929416e922592a0a4c192f7a3a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.55f,0.55f,0.55f},1.0f},
-    {27,"2bad53b3af538d1849203c6b4583eb5c3e2cd01331e05b3c7d683332154cfe0a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
+    {27,"9e88238b993b2ec7ce173d9fa7708028606f7d72a9fae6a49e636ee8c69baf82",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
     {28,"763ba0f3a71857e4e5efc3c2612c6535858a270e16d289a24f5f8415cfb059f1",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {29,"d456ddd7a9c217c79c857751a71aba26d42ed565bee1058896dedf75a461d23e",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {29,"78062d0629747320eba4d18a7bf4f250754cdc415131b39ff42028a8bdde8b16",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {30,"da256f9dde4d19e07157770c47b4c52c7a6aedad063b0c8eec4044f99c5d1aa2",{0.366f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {31,"08d9de09f41937b25a350850de1718b1b2d3536f23497c8a2e8304a88275f712",{4.531f,-2.228f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
     {32,"1df30c789b33990b1113cbef3d3628529da3ed77e1835cfccbe2a67ecf8dc259",{0.432f,-2.566f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
@@ -413,15 +419,15 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {110,"234a5f24d0e3cfe8d3ae473a3fe988837cf6ea28cf3b14f2b12a4a4c8cda3284",{0.81f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {111,"2bc66a468c651c183e53710e358537a69597a8619e538f13e3455ac4fa0fb02c",{0.903f,-0.395f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {112,"6c184a6525b0e0c98f05a0614bea43c017d77cb92b66e94e728d5f81846b24b8",{4.411f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
-    {113,"9d10842108811cbc9b2530360363fce2af200b38df3c9a7748e3a627997bca06",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
-    {114,"d461d95158ac4c84834e4c86c94f684c3f20a22f1da3d46cd5ba41727da08ef6",{1.243f,-2.545f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {115,"d216dfa7dd0e488bd054fa36f778c057eab05eb870dc05457da67f87b6eb2faa",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {116,"614c956c7cdb94118920e963cee2c4c04a15a108e7a998a37065dcde86276e6b",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {113,"c6e32b0f5ab57fd2a79acdd502b1ef81add3c67629310614827b662b2ee9be21",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
+    {114,"de7cd5028053c9e9e92ee3db982463e80db30a141b564bdc149fadf5aceff676",{1.243f,-2.545f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {115,"edf4efae82e8e244342aee3a7818d290487c87c38b2f26016120fcfc058f1864",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {116,"54004bcdcddf5dd261cd5bdf054af7de11483a9506c07fd2c7453acad952c19f",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {117,"00565d4b45d13e7d6e47a107f1b924ff5334641eb4de22417c8a68915a74d803",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {118,"b3c9679bc4eb7d481ab41a4b2869a4cbc071594e22a5ea02ef0f6e08e0a2dec3",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {119,"025a3fc98b95e8b6dc8c2819ffb315d305e9705176913d30f9e76a5b55a01621",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {118,"e04ec099231cfb4d1c7f830afaad18a856e1b31989bdce7c8c5057b4833f04ce",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {119,"0f747b77158b5f916179aa1e2ede7a27b1dbbca5090a9b0a439392c1f6c53b5a",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {200,"7f0cd6f2bc39d34a8910a6bafa1870c3f731e8d34df85374444d21ba7c097346",{-1.579f,1.639f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
-    {201,"b6afdc014c62e5ba60601b6e913424e3c1e8cadc01237b7aa78e47c4486ef482",{4.89f,-1.24f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {201,"66ee1ee65c0475d48f76705f55b0a7f9b82b2551aa8ad9ff46d7d91e661ede50",{4.89f,-1.24f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {202,"3fc405ca7cf90f03ad3df77c81e972d942a0651700c5b7cc0e0da96c3736a744",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {203,"2554211c8a21540f340b81fa4c5844e92152f02ee0bb31dc1cee178435e8f3c4",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
     {204,"daba6b4a22909450d7aa919ee04461304534e5d9712c56fa6555dac198e59489",{2.28f,-1.87f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
@@ -447,6 +453,23 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {224,"bdf62d5e7f7d3605fd5d384e4f430bed73d228711eaa8388a37798d03f812809",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
     {77,"0dbce191a53e95a080c3fe5270e6edf2f09ffefcb56c1380cb3977d8d251821f",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {91,"e63fef1f5505e2e6ccca022109aba28caf5bf95ba5ec328b91c1ee5944b5fc2a",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {79,"f30266911522c8b79e675b4ea0ce1a933ddbc0cb8d882de2acbcd6734145af2b",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {81,"93ac8c7588760e415cdaa9350332b8f2ae91397271837d477af49310170816c3",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
+    {82,"61ca1d994093d441f968ad00a440bbcd86f78a8f7371b213a7a3fe0abc0346bd",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
+    {87,"2e2a878e00f53fa8ca1afa311f001c8f88d6e32d28efbf7b7070f7df047f3e44",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {97,"43c25de10c28a84642d2b1a49f7b32e2b26ebeaa55e32c63ed70f1e4facf0d60",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {130,"ab11adcf130dbdf0120350f7a940fe87e64b48b8adda7657f45e1d3ead7d8e6a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {133,"34553140ea799a2c5587bb00cd61cb15759648fda54a93876556f481ac2adfb6",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {131,"810b12a038a680ca63a2ab692168a22403ffeb33fc386f1a16202675521ab682",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {303,"d40e2a0809f642b97c76ae9aae03e42602e189c54bf78738ed9cd23ad799c5bc",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {304,"6593a3a0d819cfe16f29cf849685bac11337dfbed86c4ec1108f29b0004330bd",{5.724592f,-1.9587507f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {227,"2357ec45ebce31980649bc4fd1b6cacbd22cb5f9f8237e574ea2ae7fc2eba617",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {248,"383dbaf9ef2bc9eefbc11bf261e838b79703497c9a19654732bc9ac71a72a1c1",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {305,"1671cb559310bb7ac35465e8ddc0909ae2de2435e7945e51bd4fa70c22b6f94f",{5.724592f,-1.9587507f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {306,"45d9aac7e78b90930a55120d3cc6d9fd431aedaf1b677e391b4000cbcaeec19b",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {122,"a8cb91727437737397ea95eaf6576b3e6b0b050d1288f045d628fb556182b150",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {123,"a30a659508d60a859b23976e4ee25106f7e4538185ce0df51522159d0f7d5871",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {124,"b9acc8c5bbfacf8468c6594e372b1795c06918154d335575fb6a57e4feae96ac",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -499,6 +522,33 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
     if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
         package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
         throw std::runtime_error("source41 NPC complete source model differs");
+    if(profile->unbound&&FusionSourceIceZombie41Kind(kind))
+    {
+        const auto& proof=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
+        if(profile->unbound!=12||proof.at("schema")!=2||proof.at("sourceKind")!=kind||proof.at("runtimeClass")!="IceZombie"||proof.at("sourcePrefab")!=profile->prefab)
+            throw std::runtime_error("IceZombie retained absent jaw scope differs");
+        for(const auto& b:package.at("sourceUnboundBindings"))if(b.at("path")!="Zombie_jaw")throw std::runtime_error("unreviewed IceZombie missing path");
+        return;
+    }
+    if(profile->unbound&&(kind==304||kind==305))
+    {
+        const auto& proof=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
+        if(profile->unbound!=3||proof.at("schema")!=2||proof.at("sourceKind")!=kind||proof.at("runtimeClass")!=(kind==304?"BlackFootballZombie_b":"BlackFootballZombie_c")||proof.at("sourcePrefab")!=profile->prefab)
+            throw std::runtime_error("BlackFootball retained absent jaw scope differs");
+        for(const auto& b:package.at("sourceUnboundBindings"))if(b.at("path")!="Zombie_jaw"||b.at("clip")!="die")
+            throw std::runtime_error("unreviewed BlackFootball missing path");
+        return;
+    }
+    if(profile->unbound&&kind==81)
+    {
+        const auto& proof=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
+        if(proof.at("schema")!=2||proof.at("sourceKind")!=81||proof.at("runtimeClass")!="CoachPaper"||proof.at("sourcePrefab")!=profile->prefab)
+            throw std::runtime_error("Coach retained missing-curve scope differs");
+        for(const auto& b:package.at("sourceUnboundBindings"))
+        {const auto path=b.at("path").get<std::string>();
+         if(path!="Zombie_paper_leftarm_upper2"&&path!="Zombie_paper_paper2"&&path!="Zombie_paper_paper3")throw std::runtime_error("unreviewed Coach missing path");}
+        return;
+    }
     if(profile->unbound)
     {
         const auto& proof=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
@@ -747,7 +797,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     switch(kind)
     {
     case 201:requireExtra("Resources/Zombies/InTravel/JacksonDriver/damage1.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/Zombie_zamboni_2_damage1.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/damage2.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/Zombie_zamboni_2_damage2.asset");requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
-    case 115:case 116:case 117:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
+    case 133:case 115:case 116:case 117:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 49:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 114:
         requireExtra("Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset");
@@ -982,8 +1032,8 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
             throw std::runtime_error("source41 Snow armor child order differs");
     }
     const bool money=kind==41||kind==42,vehicle=FusionSubmarine343Kind(kind)||kind==18,helmet=kind==2||kind==4||kind==9||kind==12||kind==13||FusionRandomZombie360Kind(kind);
-    if (shadowPath.empty() || !foundShadow || (!money&&!vehicle&&(model->headPaths.empty() ||
-        (!jackbox&&model->handPaths.empty()) || (kind!=109&&kind!=9&&model->upperArmPaths.empty()))) || (helmet && model->conePath.empty())||
+    if (shadowPath.empty() || !foundShadow || (!money&&!vehicle&&kind!=97&&(model->headPaths.empty() ||
+        (!jackbox&&model->handPaths.empty()) || (kind!=109&&kind!=9&&kind!=79&&kind!=97&&!FusionSourceBlackFootball41Kind(kind)&&model->upperArmPaths.empty()))) || (helmet && model->conePath.empty())||
         (kind==8&&(model->shieldPath.empty()||model->shieldHandPaths.size()!=3)))
         throw std::runtime_error("missing source Zombie appearance tags/Shadow/Cone");
     if(jackbox)
@@ -1007,7 +1057,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     // The real native shadow remains in Board's separate shadow render pass.
     model->options.hiddenNodePaths.push_back(shadowPath);
     // Football.ChangeArmSpirte is a no-op and has no ZombieArmUpper tag.
-    if(!snow&&!money&&kind!=9&&kind!=200&&kind!=211&&kind!=207)model->damagedArm = ExtraSprite(package,jackbox?
+    if(!snow&&!money&&kind!=9&&kind!=79&&kind!=97&&!FusionSourceBlackFootball41Kind(kind)&&!FusionSourceIceZombie41Kind(kind)&&kind!=131&&kind!=81&&kind!=82&&kind!=200&&kind!=211&&kind!=207)model->damagedArm = ExtraSprite(package,jackbox?
         "Resources/zombies/jackbox/Zombie_jackbox_outerarm_lower2.asset":FusionDayZombie273Pole(kind)?
         "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset":
         kind==5?"Resources/zombies/paperzombie/paper_bone.asset":
@@ -1062,7 +1112,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     {model->damagedCone[0]=ExtraSprite(package,"Resources/zombies/zombie_football/Zombie_football_helmet2.asset");model->damagedCone[1]=ExtraSprite(package,"Resources/zombies/zombie_football/Zombie_football_helmet3.asset");}
     if(kind==8)
     {model->damagedShield[0]=ExtraSprite(package,"Resources/zombies/door/Zombie_screendoor2.asset");model->damagedShield[1]=ExtraSprite(package,"Resources/zombies/door/Zombie_screendoor3.asset");}
-    if(SpecialZombie269PaperKind(kind))
+    if(SpecialZombie269PaperKind(kind)&&kind!=81&&kind!=82)
     {
         const char* first=kind==5?"Resources/zombies/paperzombie/paper2.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper1.asset";
         const char* second=kind==5?"Resources/zombies/paperzombie/paper3.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper2.asset";
@@ -1086,7 +1136,9 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     stages377.Mark("animation-load");
     std::vector<const char*> required=money?std::vector<const char*>{"idle","walk"}:std::vector<const char*>{"idle","walk","walk2","attack","die"};
     if(Npc41(kind)&&kind==1)required={"idle","walk","walk_","attack","attack2","die","New State"};
-    if(kind==111||kind==109||kind==9)required={"idle","walk","attack","die"};
+    if(kind==111||kind==109||kind==9||kind==79||FusionSourceBlackFootball41Kind(kind)||FusionSourceIceZombie41Kind(kind))required={"idle","walk","attack","die"};
+    if(kind==306)required.push_back("shoot");
+    if(kind==97)required={"idle","walk","die"};
     if(FusionSubmarine343Kind(kind))required={"idle","walk"};
     if(kind==18)required={"idle","die","shake"};
     if(SpecialZombie269PaperKind(kind))required={"idle","walk","walk2","attack","attack2","losePaper","die"};
@@ -1252,6 +1304,26 @@ void SpecialPose(const Zombie* zombie,const ZombieModel& model,FusionAnimationDr
     }
     if(SpecialZombie269PaperKind(data->kind))
     {
+        if((data->kind==81||data->kind==82)&&FusionUsesSource41Zombie(data->kind))
+        {
+            if(!zombie->mHasHead)options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
+            if(!zombie->mHasArm)
+            {options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
+             options.spriteEnabledOverrides.push_back({"Zombie_paper_leftarm_upper",false});
+             options.nodeActivityOverrides.push_back({"Zombie_paper_leftarm_upper/Zombie_paper_leftarm_upper_1",true});}
+            const auto stage=data->sourcePaperShieldStage41;
+            options.spriteEnabledOverrides.push_back({"Zombie_paper_paper1",stage==0});
+            options.nodeActivityOverrides.push_back({"Zombie_paper_paper1/Zombie_paper_paper1_1",stage==1});
+            options.nodeActivityOverrides.push_back({"Zombie_paper_paper1/Zombie_paper_paper1_2",stage==2});
+            if(zombie->mShieldType==SHIELDTYPE_NONE)options.hiddenNodePaths.push_back("Zombie_paper_paper1");
+            if(data->kind==82)
+            {const std::string armor="Zombie_head/Zombie_bucket1";const int first=data->firstArmorStage;
+             if(!data->sourceFirstArmorPresent41)options.hiddenNodePaths.push_back(armor);
+             else{options.spriteEnabledOverrides.push_back({armor,first==0});
+                  options.nodeActivityOverrides.push_back({armor+"/Zombie_bucket1_1",first==1});
+                  options.nodeActivityOverrides.push_back({armor+"/Zombie_bucket1_2",first==2});}}
+            return;
+        }
         options.nodeActivityOverrides.push_back({"LoseHead",!zombie->mHasHead});
         options.nodeActivityOverrides.push_back({"LoseArm",!zombie->mHasArm});
         if(data->firstArmorStage>0&&data->firstArmorStage<=2)
@@ -1411,8 +1483,9 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
     if(SpecialZombie269PaperKind(data->kind))
         return match("anim_walk","walk")||match("anim_walk_nopaper","walk2")||match("anim_eat","attack")||
             match("anim_eat_nopaper","attack2")||match("anim_gasp","losePaper")||match("anim_death","die")||match("anim_idle","idle");
-    if(data->kind==9)
+    if(data->kind==9||data->kind==79||FusionSourceIceZombie41Kind(data->kind))
         return match("anim_walk","walk")||match("anim_eat","attack")||match("anim_death","die")||match("anim_idle","idle");
+    if(data->kind==97)return match("anim_walk","walk")||match("anim_death","die")||match("anim_idle","idle");
     if(FusionDayZombie273Doll(data->kind))
         return match("anim_walk","walk")||match("anim_walk2","walk2")||match("anim_eat","attack")||
             match("anim_eat2","attack2")||match("anim_death","die")||match("anim_idle","idle");
@@ -1431,6 +1504,52 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
     const auto* data=GetNativeSourceZombieData(zombie);
     if(data&&Npc41(data->kind)&&!FusionDayZombie273Doll(data->kind)&&!FusionDayZombie273NutArmor(data->kind))
     {
+        if(data->kind==100||data->kind==130||data->kind==131||data->kind==306)
+        {
+            const auto* day=GetNativeDayZombie273(zombie);if(!day||!NativeDayZombie273ControllerValid(data->kind,*day))return false;
+            if(data->kind==100)
+            {options.nodeActivityOverrides.push_back({"Zombie_head/HypnoHead",day->sourceHypnoPea41});
+             options.nodeActivityOverrides.push_back({"Zombie_head/NormalHead",!day->sourceHypnoPea41});}
+            // Reuse the canonical native head clock for the source core model
+            // too. Its early return below used to bypass the existing Day path.
+            const char* head=nullptr;float phase=0;const bool playing=GetNativeDayZombie273HeadPose(zombie,head,phase);
+            if(day->shootEvent&&!playing)return false;
+            if(playing)
+            {if(!head)return false;const auto duration=model.durations.find(head);if(duration==model.durations.end())return false;
+             options.extraStates.push_back({head,phase*duration->second,model.animation.GetStateLayer(head)});}
+        }
+        if(data->kind==81||data->kind==82)return true; // Their child-renderer overrides belong to SpecialPose below.
+        if(data->kind==97)return true; // Source Crab has no head/hand/arm-tagged children.
+        if(FusionSourceIceZombie41Kind(data->kind))
+        {
+            const int stage=data->firstArmorStage;if(stage>2)return false;
+            // Reference cleared by lethal FirstArmorTakeDamage; actual first
+            // object survives. Keep its last stage until genuine head loss.
+            options.spriteEnabledOverrides.push_back({"Zombie_head/1",stage==0});
+            options.nodeActivityOverrides.push_back({"Zombie_head/1/2",stage==1});
+            options.nodeActivityOverrides.push_back({"Zombie_head/1/3",stage==2});
+        }
+        if(FusionSourceBlackFootball41Kind(data->kind))
+        {
+            const std::string armor=data->kind==306?"Zombie_football_head/HeadPos/GatlingPea_head/GatlingPea_helmet":
+                data->kind==303?"Zombie_football_helmet":"Zombie_football_head";
+            if(!data->sourceFirstArmorPresent41)options.hiddenNodePaths.push_back(armor);
+            else
+            {const int stage=data->firstArmorStage;if(stage>2)return false;
+             options.spriteEnabledOverrides.push_back({armor,stage==0});
+             options.nodeActivityOverrides.push_back({armor+(data->kind==306?"/GatlingPea_helmet 2":data->kind==303?"/Zombie_football_helmet_1":"/Zombie_football_head_1"),stage==1});
+             options.nodeActivityOverrides.push_back({armor+(data->kind==306?"/GatlingPea_helmet 3":data->kind==303?"/Zombie_football_helmet_2":"/Zombie_football_head_2"),stage==2});}
+        }
+        if(data->kind==79||data->kind==87)
+        {
+            const std::string armor=data->kind==79?"Zombie_football_helmet":"Zombie_head/Cone_1";
+            if(!data->sourceFirstArmorPresent41)options.hiddenNodePaths.push_back(armor);
+            else
+            {const int stage=data->firstArmorStage;if(stage>2)return false;
+             options.spriteEnabledOverrides.push_back({armor,stage==0});
+             options.nodeActivityOverrides.push_back({armor+(data->kind==79?"/Zombie_football_helmet_1":"/Cone_1"),stage==1});
+             options.nodeActivityOverrides.push_back({armor+(data->kind==79?"/Zombie_football_helmet_2":"/Cone_2"),stage==2});}
+        }
         if(FusionDayZombie273Pole(data->kind))
         {
             const auto* state=GetNativeDayZombie273(zombie);if(!state)return false;
@@ -1446,7 +1565,11 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
             // The arm sprite persists, while source Animator curves and Write
             // Defaults own its rendered scale. Do not replay the earlier script
             // scale write after sampling that pose. Football's override is RET.
-            if(data->kind!=9)for(const auto& path:model.upperArmPaths)
+            if(FusionSourceIceZombie41Kind(data->kind))
+            {options.spriteEnabledOverrides.push_back({"Zombie_polevaulter_outerarm_upper",false});options.nodeActivityOverrides.push_back({"Zombie_polevaulter_outerarm_upper/Zombie_polevaulter_outerarm_upper_1",true});}
+            else if(data->kind==131)
+            {options.spriteEnabledOverrides.push_back({"Zombie_outerarm_upper",false});options.nodeActivityOverrides.push_back({"Zombie_outerarm_upper/Zombie_outerarm_upper_1",true});}
+            else if(data->kind!=9&&data->kind!=79&&!FusionSourceBlackFootball41Kind(data->kind))for(const auto& path:model.upperArmPaths)
                 options.spriteReplacements.push_back({path,model.damagedArm});
         }
 
@@ -1548,7 +1671,7 @@ void ExtendedMutations316(uint16_t kind,const FusionExtendedZombie313View& state
 {
     switch(kind)
     {
-    case 35:
+    case 122:case 123:case 124:case 35:
         if(state.bodyStage==1)
         {
             options.nodeActivityOverrides.push_back({"Zombie_gargantuar_body1/Zombie_gargantuar_body1_2",true});
@@ -2138,13 +2261,13 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
                 if(!z->mHasHead)pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
                 if(!z->mHasArm){pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
                     for(const auto& arm:model.upperArmPaths){pose.options.spriteEnabledOverrides.push_back({arm,false});pose.options.nodeActivityOverrides.push_back({arm+"/arm1_1",true});}}}
-            else if(kind==115||kind==116||kind==117||kind==49||kind==114||kind==118)
+            else if(kind==133||kind==115||kind==116||kind==117||kind==49||kind==114||kind==118)
             {
                 if(!z->mHasHead)pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
                 if(!z->mHasArm)
                 {
                     pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
-                    for(const auto& arm:model.upperArmPaths)if(!Extra316(model,pose.options,arm,(kind==115||kind==116||kind==117||kind==49)?"Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset":"Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset",4.f))return false;
+                    for(const auto& arm:model.upperArmPaths)if(!Extra316(model,pose.options,arm,(kind==133||kind==115||kind==116||kind==117||kind==49)?"Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset":"Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset",4.f))return false;
                 }
             }
             else if(kind==25||kind==29||kind==119||kind==213)
@@ -2185,7 +2308,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
                 if(state->bodyStage==2)pose.options.nodeActivityOverrides.push_back({"Credits_speaker_overlay_1",false});
                 if(state->bodyStage==2)pose.options.nodeActivityOverrides.push_back({"Credits_speaker_overlay \u0436\u2039\u00b7\u0438\u0491\u045c_1",false});
             }
-            if((kind==115||kind==116)&&state->squashLaunched363)pose.options.hiddenNodePaths.push_back("Zombie_head/SquashPrefab");
+            if((kind==133||kind==115||kind==116)&&state->squashLaunched363)pose.options.hiddenNodePaths.push_back("Zombie_head/SquashPrefab");
             if(kind==48)
             {
                 if(!FieldChildren351(model,pose.options,"theFirstArmor",state->firstArmorStage))return false;
@@ -2315,7 +2438,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         }
         else return false;
     }
-    const bool baseParts=kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
+    const bool baseParts=kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
         kind==28||kind==32||kind==33||kind==34||kind==45||kind==203||kind==223||
         kind==202||kind==204||kind==218||kind==220;
     if(baseParts)

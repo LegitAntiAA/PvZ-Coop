@@ -3,7 +3,7 @@
 #include "FusionEquipmentRules.h"
 #include <cstdint>
 #include <limits>
-class Plant;class Board;class Coin;
+class Plant;class Board;class Coin;class Zombie;
 namespace LawnFusion
 {
 enum NativeEquipmentPlantPose : uint8_t
@@ -32,6 +32,9 @@ inline bool NativeEquipmentPlantStateValid(uint16_t kind,const NativeEquipmentPl
     if(kind==1101)return s.seaGrown==(s.seaCallbacks>=3);
     return !s.seaCallbacks&&!s.seaGrown&&(kind==1100||s.retainedRowRange==2);
 }
+// Actual canonical Jackbox/Heavy object views supply mutable source enum74.
+// Unknown/unbound unique producers return false; no HP/status inference.
+bool QueryNativeUniqueItemType41(const Zombie*,uint8_t&);
 bool IsNativeEquipmentPlant(const Plant* plant);
 void InitializeNativeEquipmentPlant(Plant* plant);
 // Intercept before Classic magnet/producer family updates. The1154 normal

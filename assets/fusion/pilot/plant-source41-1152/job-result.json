@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1152,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SmallPuff/IronPuff/IronPuffprefab.prefab",
+  "output": "models/3f2a2a55a81ccd877215c6d4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 10,
+    "4": 10,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "10b8742e4588a4f787c72f484dba5af339ab6bb6a11f0679dd17e22eee817761",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 10,
+  "sprites": 8,
+  "clips": 2,
+  "sourceInputs": 27,
+  "textureLinks": 1,
+  "seconds": 1.2282615001313388
+}

@@ -1,4 +1,5 @@
 #include "FusionSourceRoot313.h"
+#include "FusionExtendedZombie313Rules.h"
 #include <cmath>
 namespace LawnFusion { namespace {
 struct Key {double t,x,inSlope,outSlope;};
@@ -21,7 +22,7 @@ static const Key k29_1[]={{0.0,7.2322583,0.0,-1.3741937},{2.0,4.483871,-1.374193
 static const Key k29_3[]={{0.0,7.2322583,0.0,-1.431452},{0.8,6.0870967,-0.7399195,-0.73991954},{1.0,6.0774193,-0.6633069,-0.6633065},{1.8,5.0548387,-1.2782259,0.0}};
 static const Key k29_5[]={{0.0,7.2322583,0.0,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
-bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+bool CurveFor(uint16_t kind,uint8_t state,Curve& c){if(kind!=35&&kind!=36&&FusionGargantuarOrdinary313Kind(kind))kind=35;switch((unsigned(kind)<<8)|state){
 case 8961: c={k35_1,9,0.36,3.5833333,true};return true;
 case 9217: c={k36_1,9,0.36,3.5833333,true};return true;
 case 9729: c={k38_1,10,0.6,1.9333333,true};return true;

@@ -1,4 +1,6 @@
+#include "FusionNativeSummonPlants269.h"
 #include "FusionNativeBamboo41.h"
+#include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionReactiveContact41Geometry.generated.h"
 #include "FusionNative.h"
@@ -42,7 +44,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 }
 
 namespace {
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==2||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -282,7 +284,7 @@ bool GatherFreeze(Board* b,int ticks,std::vector<Ref>& refs) {
 bool CanApplyNativeSourceGlobalFreeze41(Board* b,int ticks) {std::vector<Ref> refs;return GatherFreeze(b,ticks,refs);}
 bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
  if(!std::isfinite(x)||!std::isfinite(y))return false;std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
- Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead)InfluenceNativeBamboo41ByIce(influenced);
+ Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);}
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {
   const auto* d=GetNativeSourceZombieData(z);const int kind=d->kind,status=GetNativeFusionZombieStatus(z);
@@ -309,6 +311,12 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  SourceAttack41View attack;if(!QueryNativeSourceAttack41(p,attack))return true;
  auto* b=p->mBoard;World world(b);const int row=p->mRow,col=p->mPlantCol;
+ if(key.kind==2) {
+  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;y-=float(.5*GetNativeFusionPixelsY(b));
+  if(!CanApplyNativeSourceCherry269ExplosionAt(b,x,y,row,0,key.kind,attack.damage))return true;
+  ApplyNativeSourceCherry269ExplosionAt(b,x,y,row,0,key.kind,attack.damage);
+  if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
+ }
  if(key.kind==1336) {
   HypnoJala41Context action{World(b),attack.damage,key.kind};const NativeSourceBlastAfter41 after{HypnoJala41Ready,HypnoJala41Apply,&action};
   if(!CanApplyNativeSourceJala41(b,row,0,key.kind,&after))return true;
@@ -331,12 +339,30 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  if(ice&&!SetNativeSourceIceDoomFreeze41(b,10.f))return true;
  ApplyNativeSourceDoom41(b,x,y,col,row,true,ice,attack.damage,key.kind);return true;
 }
+bool CanApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report)
+{
+    if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
+       !std::isfinite(x)||!std::isfinite(y)||row<0||row>=GetNativeFusionRowCount(b)||raw<0)return false;
+    Zombie*z=nullptr;while(b->IterateZombies(z)){
+        const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
+        bool hit=false;if(!CircleHit(z,x,y,1,hit))return false;if(hit&&!CanApplyNativeSourceTypedDamage41(z,10,raw,report,false))return false;
+    }return true;
+}
+bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report)
+{
+    if(!CanApplyNativeSourcePotatoArea41(b,x,y,row,raw,report))return false;World world(b);std::vector<Ref> refs;Zombie*z=nullptr;
+    while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
+        bool hit=false;if(CircleHit(z,x,y,1,hit)&&hit)refs.push_back({b->mZombies.DataArrayGetID(z),z->mNetId});}
+    for(auto ref:refs){if(!world.Same())return true;if((z=world.Resolve(ref)))ApplyNativeSourceTypedDamage41(z,10,raw,report,false);}return true;
+}
+
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
- if(SourceContactReactive41Kind(d->kind)) {
+ if(d->kind==2||SourceContactReactive41Kind(d->kind)) {
+  if(d->kind==2){d->animationSpeed=1.f;LawnNet::NetPlaySourceSound284(p->mApp,39,.5f,1.f);} // Bomb state does not use the random Speed parameter.
   d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;
   p->mState=STATE_NOTREADY;p->mDoSpecialCountdown=p->mStateCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
  }
@@ -351,6 +377,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;
+ if(d->kind==2){if(d->idleSeconds>=1.f)ApplyNativeReactiveBlast41(p);return true;}
  if(SourceContactReactive41Kind(d->kind))return UpdateContactReactive41(p);
  if(SourceIceInstant41Kind(d->kind)||p->mState==STATE_NOTREADY){AdvanceNativeAttributeClock41(p,.01f,Attribute);return true;}
  if(p->mState==STATE_POTATO_RISING) {
@@ -361,7 +388,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
- state=SourceIceInstant41Kind(d->kind)?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
+ state=d->kind==2?"Bomb":SourceIceInstant41Kind(d->kind)?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;
 }
 void NativeReactive41Removing(Plant* p,int reason) {

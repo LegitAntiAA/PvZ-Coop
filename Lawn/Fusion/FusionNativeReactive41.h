@@ -2,6 +2,8 @@
 #include "FusionSourceReactive41Rules.h"
 class Plant;class Board;
 namespace LawnFusion {
+bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report);
+bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report);
 bool IsNativeReactive41(const Plant*);
 void NativeReactive41Removing(Plant*,int sourceReason);
 // Root binds the one real Board+180 canonical field, not the old raw U8.

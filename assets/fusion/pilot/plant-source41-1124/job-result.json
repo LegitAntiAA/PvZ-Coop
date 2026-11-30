@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1124,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Melonpult/CabbageMelon/CabbageMelonprefab.prefab",
+  "output": "models/6866d81af6d00207a22b64a8",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 15
+  },
+  "status": "StrictArt",
+  "modelSha256": "c3aec726763107e672bc63a088905b0bbbaffb883e72683ea90b9f5b96db638f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 15,
+  "clips": 2,
+  "sourceInputs": 41,
+  "textureLinks": 1,
+  "seconds": 0.6776363998651505
+}

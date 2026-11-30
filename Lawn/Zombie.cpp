@@ -1,3 +1,4 @@
+#include "Fusion/FusionSourceKnockBack41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeFlag41.h"
 #include "Fusion/FusionNativeDriver363.h"
@@ -184,6 +185,10 @@ bool Source313FirstArmor(Zombie* z,int damage,int& overflow)
 }
 bool NativeZombie313StatusTarget(const Zombie* z,FusionExtendedEffect313 effect,bool& eligible)
 {
+ if(effect==FusionExtendedEffect313::Knockback)
+  if(const auto* d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&FusionSourceKnockBackEmpty41(d->kind))
+  {eligible=false;return true;} // Exact virtual RET, shared by every manual knockback caller.
+
  if(!IsNativeZombie313(z))return false;eligible=false;NativeZombie313Semantics v;FusionExtendedEffectAction313 action;int ticks=0;
  if(Source313Host(z)&&GetNativeZombie313Semantics(z,v)&&Source313Effect(v,effect,0,action,ticks))eligible=action!=FusionExtendedEffectAction313::Suppress;
  return true;
@@ -4269,7 +4274,7 @@ void Zombie::DropHead(unsigned int theDamageFlags)
     mHasHead = false;
     SetupReanimForLostHead();
     if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);
-        LawnFusion::IsNativeZombie313(this)||LawnFusion::IsNativeDayZombie273(this)||(source&&LawnNet::NetFusionZombiePart284Supported(source->kind,LawnNet::NetFusionZombiePart284::Arm)))
+        LawnFusion::IsNativeZombie313(this)||LawnFusion::IsNativeDayZombie273(this)||(source&&((LawnFusion::FusionSourceBasic41Kind(source->kind)||((source->kind==81||source->kind==82)&&LawnFusion::FusionUsesSource41Zombie(source->kind)))||LawnNet::NetFusionZombiePart284Supported(source->kind,LawnNet::NetFusionZombiePart284::Arm))))
     {
         // Flags/stump and source106/108 Bucket gameplay above are independent
         // of the genuine cosmetic callback. Other Day heads have no fall PS.
@@ -4278,7 +4283,13 @@ void Zombie::DropHead(unsigned int theDamageFlags)
         // real source BodyTakeDamage callback.
         LawnFusion::PlayNativeSourceZombieLimb276(this,true);
         if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
+        {
             LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::BodyHeadLossCompleted);
+            // Source destroys these head-owned armor references. Keep C0 HP
+            // (case11 reads it), but remove the real native armor target.
+            if(source&&LawnFusion::FusionSourceBasic41Kind(source->kind)&&(source->kind==79||source->kind==87||LawnFusion::FusionSourceBlackFootball41Kind(source->kind)||LawnFusion::FusionSourceIceZombie41Kind(source->kind)))mHelmType=HELMTYPE_NONE;
+            if(source&&source->kind==82&&LawnFusion::FusionUsesSource41Zombie(82))mHelmType=HELMTYPE_NONE;
+        }
         if(!mNetGhost)mApp->PlayFoley(FoleyType::FOLEY_LIMBS_POP);
         return;
     }
@@ -4663,7 +4674,7 @@ void Zombie::SetupReanimForLostArm(unsigned int theDamageFlags)
     }
 
     if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);
-        LawnFusion::IsNativeZombie313(this)||LawnFusion::IsNativeDayZombie273(this)||(source&&LawnNet::NetFusionZombiePart284Supported(source->kind,LawnNet::NetFusionZombiePart284::Arm)))
+        LawnFusion::IsNativeZombie313(this)||LawnFusion::IsNativeDayZombie273(this)||(source&&((LawnFusion::FusionSourceBasic41Kind(source->kind)||((source->kind==81||source->kind==82)&&LawnFusion::FusionUsesSource41Zombie(source->kind)))||LawnNet::NetFusionZombiePart284Supported(source->kind,LawnNet::NetFusionZombiePart284::Arm))))
         return; // Hydration-safe native stump only; actual DropArm owns the event.
 
     if (!mInPool && !TestBit(theDamageFlags, DamageFlags::DAMAGE_DOESNT_LEAVE_BODY))
@@ -4790,7 +4801,7 @@ void Zombie::DropArm(unsigned int theDamageFlags)
     mHasArm = false;
     SetupReanimForLostArm(theDamageFlags);
     if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);
-        LawnFusion::IsNativeZombie313(this)||LawnFusion::IsNativeDayZombie273(this)||(source&&LawnNet::NetFusionZombiePart284Supported(source->kind,LawnNet::NetFusionZombiePart284::Arm)))
+        LawnFusion::IsNativeZombie313(this)||LawnFusion::IsNativeDayZombie273(this)||(source&&((LawnFusion::FusionSourceBasic41Kind(source->kind)||((source->kind==81||source->kind==82)&&LawnFusion::FusionUsesSource41Zombie(source->kind)))||LawnNet::NetFusionZombiePart284Supported(source->kind,LawnNet::NetFusionZombiePart284::Arm))))
         LawnFusion::PlayNativeSourceZombieLimb276(this,false);
     mApp->PlayFoley(FoleyType::FOLEY_LIMBS_POP);
 }

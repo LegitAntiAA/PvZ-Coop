@@ -6,6 +6,7 @@
 #include "FusionNextZombie343Rules.h"
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
+#include "FusionExtendedZombie313Rules.h"
 #include "FusionGroundShooter343Rules.h"
 #include "FusionSnowZombie363Rules.h"
 #include "FusionSnowGun363Rules.h"
@@ -328,7 +329,10 @@ static const FusionSourceGraph313 g223={223,g223_states,10,g223_layers,3};
 }
 const FusionSourceGraph313* FindFusionSourceGraph208(uint16_t);
 const FusionSourceGraph313* FindFusionFlag41Graph(uint16_t);
-const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){if(kind==1)return FindFusionFlag41Graph(kind);switch(kind){
+const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){if(kind!=35&&kind!=36&&FusionGargantuarOrdinary313Kind(kind)){
+ static const FusionSourceGraph313 inherited[]={{122,g35_states,5,g35_layers,1},{123,g35_states,5,g35_layers,1},{124,g35_states,5,g35_layers,1}};
+ return &inherited[kind-122]; // Exact own cached controllers/clips equal35; distinct graph identity retained.
+}if(kind==1)return FindFusionFlag41Graph(kind);switch(kind){
 case 25:return &g25;
 case 26:return &g26;
 case 28:return &g28;

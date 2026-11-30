@@ -304,7 +304,7 @@ def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
     visual = visual_path.read_text(encoding="utf-8-sig")
     constants = {name: int(value) for name, value in re.findall(r"\b(k\w+)\s*=\s*(\d+)\b", visual)}
     mapping = {}
-    for key, runtime, preview in re.findall(r'PlantPackage\{\s*(\w+),\s*"([^"]+)",\s*"([^"]+)"\}', visual):
+    for key, runtime, preview in re.findall(r'PlantPackage\{\s*(\w+),\s*"([^"]+)",\s*"([^"]+)"(?:,\s*(?:true|false))?\s*\}', visual):
         kind = int(key) if key.isdecimal() else constants[key]
         if kind in mapping:
             raise ValueError("duplicate native PlantPackage identity")

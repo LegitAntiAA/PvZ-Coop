@@ -1,4 +1,5 @@
 #include "FusionNativeFinish363.h"
+#include "FusionCatalog.h"
 #include "FusionDriver363Rules.h"
 #include "FusionExtendedZombie313Rules.h"
 #include "FusionExtendedZombie347Rules.h"
@@ -10,9 +11,11 @@
 #include <cmath>
 namespace LawnFusion
 {
+bool FusionGargantuarOrdinary313Kind(uint16_t kind)
+{return kind==35||kind==36||((kind==122||kind==123||kind==124)&&FusionUsesSource41Zombie(kind));}
 bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie313View& v)
 {
-    if(kind!=115&&kind!=116&&v.squashLaunched363)return false;
+    if(kind!=115&&kind!=116&&kind!=133&&v.squashLaunched363)return false;
     if(v.secondArmorStage343>2||(kind!=114&&v.secondArmorStage343))return false;
     if(kind!=208&&v.quickMove208)return false;
     if(FusionExtendedZombie347Kind(kind))return FusionExtended347ViewValid(kind,v);
@@ -22,9 +25,9 @@ bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie31
         !std::isfinite(v.impVerticalSpeed)||std::abs(v.impVerticalSpeed)>4096||!std::isfinite(v.impMaximumVx)||(v.impMaximumVx!= -3&&v.impMaximumVx!= -2)||
         !std::isfinite(v.uniqueSpeed)||v.uniqueSpeed<=0||v.uniqueSpeed>4096)return false;
     if(v.sourceStatus!=0&&v.sourceStatus!=1)
-    {if((kind==35||kind==36||kind==43||kind==212)?v.sourceStatus!=15:
+    {if((FusionGargantuarOrdinary313Kind(kind)||kind==43||kind==212)?v.sourceStatus!=15:
         kind==37?v.sourceStatus!=16&&v.sourceStatus!=17:kind==213?v.sourceStatus!=16:(FusionBalloon343Kind(kind)||kind==26)?v.sourceStatus!=10:true)return false;}
-    if(kind!=35&&kind!=36&&(v.weapon||v.carriedImpRemoved))return false;
+    if(!FusionGargantuarOrdinary313Kind(kind)&&(v.weapon||v.carriedImpRemoved))return false;
     if(kind!=43&&kind!=212&&v.ballRemoved)return false;
     if(kind!=26&&v.bombPresent)return false;
     if(kind!=40&&(v.machineType||v.uniqueSpeed!=1))return false;
@@ -38,11 +41,12 @@ bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie31
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
+ {122,3000,0,0,1800,true,false,true},{123,3000,0,0,1800,true,false,true},{124,3000,0,0,1800,true,false,true},
  {35,3000,0,0,50,true,false,true},{36,6000,0,0,50,true,false,true},{38,3000,0,0,50,true,false,true},{39,6000,0,0,50,true,false,true},
  {43,8000,24000,0,50,true,false,true},{37,270,0,0,50,true},{40,1350,0,0,50,true,false,true},
  {212,8000,24000,0,50,true,false,true},{213,1500,0,0,200,true},
  {25,270,20,0,50,true},{29,270,500,0,50,true},{26,1350,0,0,500,true,false,true}};
-bool Garg(uint16_t k){return k==35||k==36||k==43||k==212;}
+bool Garg(uint16_t k){return FusionGargantuarOrdinary313Kind(k)||k==43||k==212;}
 bool Iron(uint16_t k){return k==38||k==39;}
 uint8_t GargBody(float hp,int maximum,uint8_t previous)
 {
@@ -172,8 +176,8 @@ bool TryGetFusionGarg313SpawnPlan(uint16_t k,bool hammer,FusionGarg313SpawnPlan&
         plan.childKind=k==212?213:37;plan.minimumCount=1;plan.maximumCount=3;
         plan.rootOffsetX=-3;plan.rootOffsetY=1;plan.jitterMin=-1;plan.jitterMax=1;
     }
-    else if(k==35||k==36)
-    {plan.childKind=37;plan.minimumCount=plan.maximumCount=1;plan.thrown=true;plan.defaultFactoryXBeforeReposition=true;}
+    else if(FusionGargantuarOrdinary313Kind(k))
+    {plan.childKind=37;plan.minimumCount=plan.maximumCount=k==124?5:1;plan.thrown=true;plan.defaultFactoryXBeforeReposition=true;}
     else return false; //43/212 throw a genuine separate ball, not a fake direct NPC.
     output=plan;return true;
 }

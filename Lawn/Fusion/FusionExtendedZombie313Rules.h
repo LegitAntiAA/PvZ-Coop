@@ -7,6 +7,8 @@ enum class FusionExtendedZombie313Family:uint8_t {Gargantuar,IronGargantuar,Imp,
 const FusionZombieProfile* FindFusionExtendedZombie313Profile(uint16_t);
 bool TryGetFusionExtendedZombie313Family(uint16_t,FusionExtendedZombie313Family&);
 bool FusionExtendedZombie313OwnBodyDamage(uint16_t);
+// Actual Gargantuar lineage, with per-actor callbacks retained below.
+bool FusionGargantuarOrdinary313Kind(uint16_t);
 bool FusionExtendedZombie313BaseLimbCallbacks(uint16_t);
 struct FusionExtendedZombie313View
 {

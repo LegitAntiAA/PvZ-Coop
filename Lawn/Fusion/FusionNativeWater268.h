@@ -29,6 +29,11 @@ Projectile* SpawnNativeWater268Homing(Board* board,uint16_t kind,int row,int dam
     float centerX,float centerY,float angleRadians);
 Projectile* SpawnNativeSourceCactus41(Plant*,float x,float y,int rawDamage,bool airborne);
 Projectile* SpawnNativeSourceCactusFree41(Plant*,float x,float y,float angleRadians,int rawDamage);
+// Shared actual Kelp29/FireKelp30 collision and movement.
+bool UpdateSourceKelp29(Projectile*);
+bool SourceKelp29Impact(Projectile*,Zombie*);
+bool NativeSourceFireSputter41Allowed(Zombie*);
+bool NativeSourceProjectileCircle41Touches(Projectile*,Zombie*,float radius);
 bool IsNativeWater268Projectile(const Projectile* projectile);
 bool GetNativeWater268ProjectileRect(const Projectile* projectile,Sexy::Rect& rect);
 bool UpdateNativeWater268Projectile(Projectile* projectile);

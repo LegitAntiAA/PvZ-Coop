@@ -1,0 +1,74 @@
+{
+  "id": 95,
+  "enumName": "Bullet_sunSpike",
+  "binding": {
+    "id": 95,
+    "enumName": "Bullet_sunSpike",
+    "resourceKey": "Bullet/Prefabs/Bullet_sunSpike",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_sunSpike.prefab",
+    "prefabSha256": "f183fd1dda801aa24645613427eff1fac4c1b4a94df00fcbd417d0d3ee79e96e",
+    "prefabGuid": "b0cf9bcec1deda74292f330ae6f4491e",
+    "rootBindings": [
+      {
+        "className": "Bullet_sunSpike",
+        "parentClass": "Bullet_iceSpark",
+        "scriptGuid": "a19de2c61e756315d60e8a512758bdf0",
+        "script": "Scripts/Assembly-CSharp/Bullet_sunSpike.cs",
+        "scriptSha256": "29472577166d0312c0f24e38943effae9e0cf6175eb2ecfb912be6ecac38ef84",
+        "scriptMetaSha256": "65fdfd500827408c33e96f76ff849de58a2a2be00f9e10c3d1603ca27b05d7cd",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_sunSpike",
+          "Bullet_iceSpark",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/95",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "5522695997011ba89d3f2500c7effa413e42bbc7c4b20b6e138d32a6b0958cba",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_sunSpike",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.10968053,
+        "y": 0.10968053,
+        "z": 0.10968053
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.12099279998801649
+}

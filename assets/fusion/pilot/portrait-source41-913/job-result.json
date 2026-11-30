@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 913,
+  "role": "preview",
+  "prefab": "Resources/Plants/TallNut/UltimateTallNut/UltimateTallNutpreview.prefab",
+  "output": "models/72a94e721c879da65879ecc1",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "00a9cb2fbfec10a42340b78858a2df0f79e9963bf985d384572d94ee83d45b27",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.21434020018205047
+}

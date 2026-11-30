@@ -11,10 +11,10 @@ float Assign(const SourceAttributeClock41& state,float value) {
 }
 }
 bool SourceFreePeaTap41Kind(uint16_t kind)
-{return kind==1008||kind==1108||kind==1320||kind==1321;}
+{return kind==1008||kind==1108||kind==1320||kind==1321||kind==1105||kind==1107;}
 bool TryGetSourceFreePeaTap41Result(uint16_t kind,uint16_t& result)
 {
-    switch(kind){case 1008:result=1108;break;case 1108:result=1017;break;
+    switch(kind){case 1105:result=1107;break;case 1107:result=1106;break;case 1008:result=1108;break;case 1108:result=1017;break;
         case 1320:result=1321;break;case 1321:result=1322;break;default:return false;}
     return true;
 }

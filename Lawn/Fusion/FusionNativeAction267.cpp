@@ -1,3 +1,7 @@
+#include "FusionNativeVisual.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeAction267.h"
 #include "FusionNativeFireActionBatch.h"
@@ -35,8 +39,63 @@ bool Host(const Plant* p)
 int Rows(Board* b){return b->StageHas6Rows()?6:5;}
 bool Live(Plant* p){return Host(p)&&p->mPlantHealth>0;}
 void Recover(Plant* p,int amount)
-{const int before=p->mPlantHealth;p->mPlantHealth=static_cast<int>((std::min)(int64_t(p->mPlantMaxHealth),int64_t(before)+amount));NativePlantHealthChanged(p);
+{if(!NativeSourcePlantRecoveryAllowed41(p))return;const int before=p->mPlantHealth;p->mPlantHealth=static_cast<int>((std::min)(int64_t(p->mPlantMaxHealth),int64_t(before)+amount));NativePlantHealthChanged(p);
  LawnNet::NetTrace("Fusion native Action267 regen plant=%u kind=%u amount=%d hp=%d->%d tick=%d",p->mNetId,GetNativePlantData(p)->kind,amount,before,p->mPlantHealth,p->mBoard->mMainCounter);}
+bool SourceObsidianAttribute41(const NativePlant41Key& key)
+{
+ auto* p=ResolveNativeAttributePlant41(key);if(!p||!Host(p))return false;
+ auto* c=EditNativeAttributeClock41(p);if(!c)return false;SourceAttributeClock41 next;
+ if(!TryAssignSourceAttributeCountdown41(*c,15.f,next))return false;*c=next;
+ Recover(p,1500);return true;
+}
+bool SourceObsidianStore41(Plant* p,int damage)
+{
+ auto* d=GetNativePlantData(p);if(!d||d->kind!=925||damage<=0)return true;
+ uint32_t after=0;bool explode=false;
+ if(!TryAdvanceFusionObsidian267Store(d->batchShotCount,damage,after,explode))return false;
+ if(!explode){d->batchShotCount=after;return true;}
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y)||!CanApplyNativeSourcePotatoArea41(p->mBoard,x,y,p->mRow,500,925))return false;
+ // The source float270 contains only integral incoming damage; while in
+ // [0,1000] it is exactly represented by the existing canonical count.
+ // Consume before callbacks so a recursive area reaction cannot replay it.
+ d->batchShotCount=0;
+ return ApplyNativeSourcePotatoArea41(p->mBoard,x,y,p->mRow,500,925);
+}
+bool SourceObsidianDamage41(Plant* p,int& damage,int type)
+{
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(key.board))return true;
+ if(!SourceObsidianStore41(p,damage))return true;
+ p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ if(key.kind!=931&&type==16){
+  Plant* q=nullptr;while(key.board->IteratePlants(q)){
+   const auto* d=GetNativePlantData(q);if(!q->mDead&&q->mIsOnBoard&&d&&q->mRow==p->mRow&&q->mPlantCol==p->mPlantCol){
+    if(d->kind==935||d->kind==1098||d->kind==1169)return true;
+    // The source also inspects911/922's actual fly list. Its future child
+    // controller is not substituted by an HP/default fact in this cut.
+    if(d->kind==911||d->kind==922)return true;
+   }
+  }
+ }
+ struct Ref{uint32_t uid,token;uint16_t kind;};std::vector<Ref> refs;
+ if(key.kind!=931&&type!=17){Plant* other=nullptr;while(key.board->IteratePlants(other)){
+  const auto* d=GetNativePlantData(other);
+  if(Live(other)&&d&&(d->kind==913||d->kind==925))refs.push_back({key.board->mPlants.DataArrayGetID(other),d->instanceToken,d->kind});
+ }}
+ int applied=damage;bool shared=false;
+ if(!TryGetSourceObsidian41Damage(key.kind,damage,type,static_cast<int>(refs.size()),applied,shared))return true;
+ damage=applied;if(!shared)return false;
+ for(const auto& ref:refs){
+  // The origin may die during this distribution; its captured board lease
+  // still guards the remaining actual source list. Do not require its life.
+  if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial||
+     !GetNativeContext(key.board)||GetNativeContext(key.board)->epoch!=key.epoch)return true;
+  auto* other=key.board->mPlants.DataArrayTryToGet(ref.uid);const auto* d=GetNativePlantData(other);
+  if(!Live(other)||!d||d->kind!=ref.kind||d->instanceToken!=ref.token)continue;
+  ApplyNativeSourcePlantDamage(other,applied,FusionUsesSource41Plant(d->kind)?17:3);
+ }
+ return true;
+}
+
 void Store(Plant* p,int damage)
 {
     auto* d=GetNativePlantData(p);uint32_t after=0;bool explode=false;
@@ -102,9 +161,14 @@ bool InitializeNativeAction267(Plant* p)
 {
     if(IsNativeSourceBlover41Plant(p)){InitializeNativeFireAction(p);return true;}
     if(!Host(p))return false;auto* d=GetNativePlantData(p);if(!IsFusionAction267Kind(d->kind))return false;
-    d->animationSpeed=RandRangeFloat(.9f,1.1f);d->shootSeconds=-1;d->batchMode=0;d->batchShotCount=0;
+    // Source Defender init below samples the one actual Awake origin speed.
+    if(!SourceObsidian41Kind(d->kind)||!FusionUsesSource41Plant(d->kind))d->animationSpeed=RandRangeFloat(.9f,1.1f);
+    d->shootSeconds=-1;d->batchMode=0;d->batchShotCount=0;
     p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=p->mDisappearCountdown=p->mShootingCounter=0;p->mTargetX=0;
     if(IsFusionObsidian267Kind(d->kind))p->mTargetX=1500;
+    if(SourceObsidian41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)){
+      d->sourceAttribute41={true,15.f,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};p->mTargetX=0;
+    }
     if(d->kind==906)
     {p->mPlantMaxHealth=p->mPlantHealth=8000;InitializeNativeShooterTiming(p,*FindFusionAction267TimingProfile(906),true);}
     else if(d->kind==931||d->kind==913||d->kind==925||d->kind==936)InitializeNativeDefender(p);
@@ -120,6 +184,9 @@ bool UpdateNativeAction267(Plant* p)
     if(IsNativeSourceBlover41Plant(p)){return UpdateNativeFireAction(p);}
     if(!Current(p))return false;auto* d=GetNativePlantData(p);const auto kind=d->kind;if(!IsFusionAction267Kind(kind))return false;
     if(!Host(p))return true;
+    if(SourceObsidian41Kind(kind)&&FusionUsesSource41Plant(kind)){
+      AdvanceNativeAttributeClock41(p,.01f,SourceObsidianAttribute41);return true;
+    }
     if(IsFusionObsidian267Kind(kind)&&p->mTargetX>0&&!--p->mTargetX){p->mTargetX=1500;Recover(p,kind==906?500:1500);}
     if(kind==1077&&p->mTargetX>0&&!--p->mTargetX)
     {if(d->batchMode<2){++d->batchMode;p->mStateCountdown=100;d->shootSeconds=0;p->mTargetX=d->batchMode==1?4000:0;}}
@@ -148,6 +215,7 @@ bool UpdateNativeAction267Phase(Plant* p)
     if(IsNativeSourceBlover41Plant(p)){UpdateNativeFireActionPhase(p);return true;}
     if(!Host(p))return false;auto* d=GetNativePlantData(p);if(!IsFusionAction267Kind(d->kind))return false;
     if(d->kind==906){UpdateNativeShooterPhase(p,*FindFusionAction267TimingProfile(906));return true;}
+    if(SourceObsidian41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)){UpdateNativeSource41Defender(p);return true;}
     d->idleSeconds+=.01f;
     if(d->kind==1077){d->shootSeconds=p->mStateCountdown>0?(100-p->mStateCountdown)*.01f:-1;return true;}
     if(d->shootSeconds>=0&&!d->batchMode)d->shootSeconds+=.01f;
@@ -188,12 +256,16 @@ bool TryHandleNativeDefender267Damage(Plant* p,int& damage,int type)
 {
     if(!Live(p)||damage<0)return false;auto* d=GetNativePlantData(p);const auto kind=d->kind;
     if(!IsFusionObsidian267Kind(kind))return false;
+    if(SourceObsidian41Kind(kind)&&FusionUsesSource41Plant(kind))return SourceObsidianDamage41(p,damage,type);
     if(kind==906&&HasNativeTravelAdvanced369(p->mBoard,7))damage=(std::max)(1,int(float(damage)*.05f));
     if(kind==925&&damage>0)Store(p,damage);
     const auto victims=kind==913||kind==925?Group(p->mBoard):std::vector<uint32_t>();
     int applied=damage;bool shared=false;if(!TryGetFusionObsidian267Damage(kind,damage,type,static_cast<int>(victims.size()),applied,shared))return false;
     damage=applied;if(!shared)return false;
-    for(auto id:victims){auto* other=p->mBoard->mPlants.DataArrayTryToGet(id);if(Live(other))ApplyNativeSourcePlantDamage(other,applied,3);}
+    for(auto id:victims){auto* other=p->mBoard->mPlants.DataArrayTryToGet(id);if(Live(other)){
+      const auto* target=GetNativePlantData(other);
+      ApplyNativeSourcePlantDamage(other,applied,target&&FusionUsesSource41Plant(target->kind)?17:3);
+    }}
     return true;
 }
 void NativeAction267HealthChanged(Plant* p)

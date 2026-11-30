@@ -1,3 +1,4 @@
+#include "../../Lawn/Fusion/FusionEatEffect41Rules.h"
 #include "FusionAction267Tests.h"
 #include "../../Lawn/Fusion/FusionAction267Rules.h"
 #include "../../Lawn/Fusion/FusionUmbrellaBatchRules.h"
@@ -19,6 +20,16 @@ FusionAction267TestResult RunFusionAction267Tests()
     CHECK(TryGetFusionObsidian267Damage(931,3200,0,0,applied,shared)&&applied==1000&&!shared);
     CHECK(TryGetFusionObsidian267Damage(906,3200,0,0,applied,shared)&&applied==3200&&!shared);
     CHECK(!TryGetFusionObsidian267Damage(931,-1,0,0,applied,shared));
+    // Source4.1 uses real enum17; reference231 remains its original3.
+    CHECK(TryGetSourceObsidian41Damage(913,1000,17,0,applied,shared)&&applied==200&&!shared);
+    CHECK(TryGetSourceObsidian41Damage(925,1000,3,4,applied,shared)&&applied==50&&shared);
+    CHECK(TryGetSourceObsidian41Damage(931,9000,18,0,applied,shared)&&applied==1000&&!shared);
+    CHECK(!TryGetSourceObsidian41Damage(906,1000,17,0,applied,shared));
+    CHECK(!TryGetSourceObsidian41Damage(913,1000,0,0,applied,shared));
+    SourceAttributeClock41 obsidianClock{true,15.f,-1.f,0.f,false,0};
+    CHECK(SourceObsidian41ClockValid(obsidianClock));obsidianClock.remaining=15.01f;
+    CHECK(!SourceObsidian41ClockValid(obsidianClock));
+    SourceEatReaction41 obsidianEat;CHECK(TryFindSourceEatReaction41(931,false,obsidianEat)&&obsidianEat==SourceEatReaction41::Reflect100);
     uint32_t stored=999;bool explode=false;
     CHECK(TryAdvanceFusionObsidian267Store(999,1,stored,explode)&&stored==1000&&!explode);
     CHECK(TryAdvanceFusionObsidian267Store(1000,1,stored,explode)&&stored==0&&explode);

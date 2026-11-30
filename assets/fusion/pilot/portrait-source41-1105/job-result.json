@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1105,
+  "role": "preview",
+  "prefab": "Resources/Plants/ShowPeaShooter/DoubleSnow/DoubleSnowpreview.prefab",
+  "output": "models/670dedc73df42e8b774edc80",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ff10d7e6676494f9e231feb84014f9d5083ee0c36f719aea8acdf8ee2af3de25",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.16269190004095435
+}

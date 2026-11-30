@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 97,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SnowCrab.prefab",
+  "output": "models/ac1df22041f297b72906c850",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 10,
+    "4": 10,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 9
+  },
+  "status": "StrictArt",
+  "modelSha256": "43c25de10c28a84642d2b1a49f7b32e2b26ebeaa55e32c63ed70f1e4facf0d60",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 10,
+  "sprites": 9,
+  "clips": 3,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 0.49620839999988675
+}

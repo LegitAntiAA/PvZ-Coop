@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 131,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SnowGatlingPeaZombie.prefab",
+  "output": "models/0324d8f4b86aa1d4d0477804",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 31,
+    "4": 31,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 27,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "810b12a038a680ca63a2ab692168a22403ffeb33fc386f1a16202675521ab682",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 31,
+  "sprites": 27,
+  "clips": 5,
+  "sourceInputs": 69,
+  "textureLinks": 3,
+  "seconds": 0.4212472001090646
+}

@@ -1,0 +1,72 @@
+{
+  "id": 92,
+  "enumName": "Bullet_puffPotato",
+  "binding": {
+    "id": 92,
+    "enumName": "Bullet_puffPotato",
+    "resourceKey": "Bullet/Prefabs/Bullet_puffPotato",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_puffPotato.prefab",
+    "prefabSha256": "ce1bb2edd76361834a2b50c0173c8ac77cd09765d640577a81108081354bddb6",
+    "prefabGuid": "be73b0c008ab7624cb1c9a8dbf059762",
+    "rootBindings": [
+      {
+        "className": "Bullet_puffPotato",
+        "parentClass": "Bullet",
+        "scriptGuid": "81cb5b18662eb15607efbb5cf671220c",
+        "script": "Scripts/Assembly-CSharp/Bullet_puffPotato.cs",
+        "scriptSha256": "4e4ba9621aa74a0148c18a06a1b7c92ed8ba7cf02fb09392b039e785ff1a9026",
+        "scriptMetaSha256": "2069ef27629e631f8aeeadedfcf7fe93997e1530c07c4cbab34c3be432af0757",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_puffPotato",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/92",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "4bd6ab6697bec2b7cefaa7d15c79c4a765d473c3a318c86a2ea7d789a2b08df8",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_puffPotato",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.055819999892264605
+}

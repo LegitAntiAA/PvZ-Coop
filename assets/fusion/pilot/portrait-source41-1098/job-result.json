@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1098,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/JackboxPumpkin/JackboxPumpkinpreview.prefab",
+  "output": "models/521ef8eac1b4e086abc767dd",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "8bffb50790d00fb4faf179da81d284b1ef98091f756c41dc191b38c1ae2f8d28",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.40298729995265603
+}

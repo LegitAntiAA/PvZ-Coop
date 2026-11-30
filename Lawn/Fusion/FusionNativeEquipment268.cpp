@@ -1,3 +1,12 @@
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativeHeavyZombie313BBridge.h"
+#include "FusionNativeJackbox309Bridge.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionNativeEquipment268.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNative.h"
@@ -34,6 +43,15 @@ bool Current(const Plant* p)
 bool Live(const Plant* p){return Current(p)&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0;}
 bool Host(const Plant* p)
 {return Current(p)&&!p->mNetGhost&&!p->mApp->NetIsClient()&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING;}
+bool CurrentGraphMember41(const Plant* p) {
+ const auto* d=GetNativePlantData(p);if(!d)return false;
+ if(FusionUsesSource41Plant(d->kind)){uint32_t tag=0;return TryGetNativeSourcePlantTags41(p,tag)&&(tag&(1u<<13));}
+ return FusionEquipmentMagnetMember(d->kind);
+}
+FusionMagnetGraphNode GraphNode41(Plant* p) {
+ const auto* d=GetNativePlantData(p);const bool bound=d&&FusionUsesSource41Plant(d->kind);
+ return {d?d->kind:uint16_t(65535),p->mPlantCol,p->mRow,true,bound,bound&&CurrentGraphMember41(p)};
+}
 int Ticks(float seconds){return static_cast<int>(std::ceil(double(seconds)*100));}
 bool Target(Zombie* z)
 {return z&&!z->mDead&&!z->IsDeadOrDying()&&z->mBodyHealth>0&&!z->mMindControlled&&z->mHasHead;}
@@ -138,8 +156,8 @@ void Search(Plant* p,const FusionMagnetCaptureProfile& profile)
 std::vector<Plant*> Component(Plant* p)
 {
     std::vector<Plant*> all;std::vector<FusionMagnetGraphNode> nodes;Plant* other=nullptr;std::size_t own=0;
-    while(p->mBoard->IteratePlants(other))if(Live(other)&&FusionEquipmentMagnetMember(GetNativePlantData(other)->kind))
-    {if(other==p)own=all.size();all.push_back(other);nodes.push_back({GetNativePlantData(other)->kind,other->mPlantCol,other->mRow,true});}
+    while(p->mBoard->IteratePlants(other))if(Live(other)&&CurrentGraphMember41(other))
+    {if(other==p)own=all.size();all.push_back(other);nodes.push_back(GraphNode41(other));}
     if(all.empty()||own>=all.size()||all[own]!=p)return {};
     std::vector<bool> reached(all.size(),false);reached[own]=true;bool changed=true;
     while(changed){changed=false;for(std::size_t i=0;i<all.size();++i)if(!reached[i])for(std::size_t j=0;j<all.size();++j)
@@ -185,8 +203,45 @@ float SourceSpeed(Zombie* z)
     // explicit. Initial fixture velocity0 is not an animation-speed override.
     return z->IsImmobilizied()?0.f:z->IsMovingAtChilledSpeed()?.5f:1.f;
 }
+bool SourcePumpkin41(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceMagnetPumpkin41Kind(d->kind);}
+bool SourcePumpkinBox41(Plant* p,Zombie* z) {
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));y-=1.2f*py;
+ const std::array<MiasmaPoint41,4> box={{{x-1.5f*px,y-1.5f*py},{x+1.5f*px,y-1.5f*py},{x+1.5f*px,y+1.5f*py},{x-1.5f*px,y+1.5f*py}}};
+ std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false;
+ return QueryNativeMiasmaRootCollider41(z,polygon,n,active)&&active&&SourceMine41PolygonsTouch(box,{polygon.data(),n});
+}
+bool SourcePumpkinAttribute41(const NativePlant41Key& key) {
+ auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ if(auto* c=EditNativeAttributeClock41(p)){SourceAttributeClock41 next;if(TryAssignSourceAttributeCountdown41(*c,6.f,next))*c=next;}
+ if(!NativeSourceDamage41WorldSupported(key.board))return true;
+ RebuildNativeEquipmentGraph(key.board);const int count=GetNativeEquipmentGraphCount(p);
+ struct Hit {uint32_t uid;uint16_t net;int raw;};std::vector<Hit> hits;
+ Zombie* z=nullptr;while(key.board->IterateZombies(z)){
+  const auto* d=GetNativeSourceZombieData(z);
+  if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||z->mMindControlled||std::abs(z->mRow-p->mRow)>1||!SourcePumpkinBox41(p,z))continue;
+  const bool metal=SourceMagnetPumpkin41Metal(d->sourceFirstArmorType41,d->sourceSecondArmorType41,d->kind);
+  uint8_t unique=0;
+  if(!metal&&(!QueryNativeUniqueItemType41(z,unique)||unique<1||unique>3))continue;
+  const float value=float(count*20)*d->sourceFragileValue41;
+  if(!std::isfinite(value)||value<0.f||value>=2147483648.f)continue;
+  int raw=int(value);float zx=0,zy=0;if(!GetNativeSourceZombie269NodePoint(z,"",zx,zy))continue;
+  const int col=key.board->PixelToGridX(zx,zy);
+  const bool water=key.board->IsValidGridCell(col,z->mRow)&&key.board->GetGridSquareTypeAt(col,z->mRow)==GRIDSQUARE_POOL;
+  if(water){if(raw>(std::numeric_limits<int>::max)()/2)continue;raw+=raw;}
+  if(!CanApplyNativeSourceTypedDamage41(z,4,raw,key.kind,false))continue;
+  hits.push_back({key.board->mZombies.DataArrayGetID(z),z->mNetId,raw});
+ }
+ for(auto hit:hits){if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return true;
+  const auto* c=GetNativeContext(key.board);if(!c||c->epoch!=key.epoch)return true;
+  z=key.board->mZombies.DataArrayTryToGet(hit.uid);if(z&&!z->mDead&&z->mNetId==hit.net)ApplyNativeSourceTypedDamage41(z,4,hit.raw,key.kind,false);
+ }
+ return true;
+}
+
 void Pumpkin(Plant* p)
 {
+    if(SourcePumpkin41(p)){NativePlant41Key key;if(TryBindNativePlant41(p,key))SourcePumpkinAttribute41(key);return;}
     RebuildNativeEquipmentGraph(p->mBoard);const auto* own=GetNativeEquipmentPlantState(p);float x=0,y=0;
     if(!own||!p->GetShadowCenter(x,y))return;const double py=GetNativeFusionPixelsY(p->mBoard);
     const Sexy::Rect area(int(std::floor(x-1.5*kFusionBasePixelsX)),int(std::floor(y-1.7*py)),int(std::ceil(3*kFusionBasePixelsX)),int(std::ceil(3*py)));
@@ -222,13 +277,27 @@ bool ProduceItem(Plant* p)
     return coin!=nullptr;
 }
 }
+bool QueryNativeUniqueItemType41(const Zombie* z,uint8_t& out) {
+ if(!z||!z->mBoard||!z->mApp||z->mApp->mBoard!=z->mBoard)return false;
+ const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
+ const auto uid=z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z));
+ if(!uid||z->mBoard->mZombies.DataArrayTryToGet(uid)!=z)return false;
+ switch(d->kind){
+ case 24:case 30:{const auto* state=GetNativeJackbox309(z);if(!state||!state->initialized||state->failed)return false;out=state->boxPresent?1:0;return true;}
+ case 28:case 32:{const auto* state=GetNativeHeavyZombie313B(z);if(!state||!state->initialized||state->failed)return false;int first=0,second=0,unique=0;
+  if(!GetNativeHeavyZombie313BEquipment(z,first,second,unique)||unique<0||unique>5)return false;out=uint8_t(unique);return true;}
+ case 38:case 39:return false; // Pulse's independent source kind predicate already admits them; no invented mutable4/5 projection.
+ case 75:return false; // HypnoJalapenoPickaxe: not admitted; no controller binding.
+ default:out=0;return true; // Remaining pinned239 prefab/default ordinary native paths have no unique item.
+ }
+}
 bool IsNativeEquipmentPlant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&FindFusionEquipmentProfile(d->kind);}
 int GetNativeEquipmentGraphCount(const Plant* target)
 {
-    if(!Live(target)||!FusionEquipmentMagnetMember(GetNativePlantData(target)->kind))return 0;
+    if(!Live(target)||!CurrentGraphMember41(target))return 0;
     std::vector<Plant*> plants;std::vector<FusionMagnetGraphNode> nodes;Plant* plant=nullptr;
-    while(target->mBoard->IteratePlants(plant))if(Live(plant)&&FusionEquipmentMagnetMember(GetNativePlantData(plant)->kind))
-    {plants.push_back(plant);nodes.push_back({GetNativePlantData(plant)->kind,plant->mPlantCol,plant->mRow,true});}
+    while(target->mBoard->IteratePlants(plant))if(Live(plant)&&CurrentGraphMember41(plant))
+    {plants.push_back(plant);nodes.push_back(GraphNode41(plant));}
     std::vector<uint32_t> sizes;if(!TryGetFusionMagnetComponentSizes(nodes.data(),nodes.size(),sizes))return 0;
     const auto found=std::find(plants.begin(),plants.end(),target);
     return found==plants.end()?0:int(sizes[std::distance(plants.begin(),found)]);
@@ -237,8 +306,8 @@ void RebuildNativeEquipmentGraph(Board* b)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b))return;
     std::vector<Plant*> plants;std::vector<FusionMagnetGraphNode> nodes;Plant* p=nullptr;
-    while(b->IteratePlants(p))if(Live(p)&&FusionEquipmentMagnetMember(GetNativePlantData(p)->kind))
-    {plants.push_back(p);nodes.push_back({GetNativePlantData(p)->kind,p->mPlantCol,p->mRow,true});}
+    while(b->IteratePlants(p))if(Live(p)&&CurrentGraphMember41(p))
+    {plants.push_back(p);nodes.push_back(GraphNode41(p));}
     std::vector<uint32_t> sizes;if(!TryGetFusionMagnetComponentSizes(nodes.data(),nodes.size(),sizes))return;
     for(std::size_t i=0;i<plants.size();++i)if(auto* state=GetNativeEquipmentPlantState(plants[i]))state->componentSize=static_cast<uint16_t>(sizes[i]);
 }
@@ -252,6 +321,10 @@ void InitializeNativeEquipmentPlant(Plant* p)
     d->productionTicks=d->pendingProductionTicks=0;p->mLaunchCounter=0;p->mState=STATE_READY;
     if(profile->family==FusionEquipmentFamily::Defender||profile->family==FusionEquipmentFamily::Pumpkin)InitializeNativeDefender(p);
     if(d->kind==1154)InitializeNativeProducer(p);
+    if(SourcePumpkin41(p)){
+      d->sourceAttribute41={true,6.f,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};p->mTargetX=0;
+      if(const auto* def=FusionFindPlant(d->kind);def&&def->hasStats)p->mPlantHealth=p->mPlantMaxHealth=def->maxHealth;
+    }
     if(d->kind==1102){p->mDoSpecialCountdown=Ticks(.38333333f/d->animationSpeed);d->batchMode=kEquipmentBlow;d->shootSeconds=0;}
     RebuildNativeEquipmentGraph(p->mBoard);
 }
@@ -259,6 +332,7 @@ bool UpdateNativeEquipmentPlant(Plant* p)
 {
     if(!IsNativeEquipmentPlant(p))return false;if(!Host(p)||!Live(p)||p->mSquished)return true;
     auto* d=GetNativePlantData(p);const auto* profile=FindFusionEquipmentProfile(d->kind);
+    if(SourcePumpkin41(p)){AdvanceNativeAttributeClock41(p,.01f,SourcePumpkinAttribute41);return true;}
     if(d->kind==1102&&p->mTargetY>0&&!--p->mTargetY){p->Die();return true;}
     if(d->kind==1154)
     {
@@ -278,7 +352,7 @@ bool UpdateNativeEquipmentPlant(Plant* p)
 }
 void UpdateNativeEquipmentPlantPhase(Plant* p)
 {
-    if(!IsNativeEquipmentPlant(p)||!Host(p)||!Live(p))return;auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
+    if(!IsNativeEquipmentPlant(p)||!Host(p)||!Live(p))return;if(SourcePumpkin41(p)){UpdateNativeSource41Defender(p);return;}auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
     if(d->shootSeconds>=0)d->shootSeconds+=.01f;
     if(d->batchMode==kEquipmentBlow&&d->shootSeconds>=1.2666667f/d->animationSpeed)
     {d->batchMode=kEquipmentBlowLoop;d->shootSeconds=0;}
@@ -324,7 +398,7 @@ bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
     const uint16_t old=p->mNetId;auto* b=p->mBoard;
     if(effect.replacementKind!=65535){if(!TryReplaceNativeEquipmentReceiver(p,effect.replacementKind,FusionUsesSource41Plant(GetNativePlantData(p)->kind)?type:FusionEquipmentType::None))return false;}
     else if(effect.sunValue){if(!EmitNativeSourceSun(p,0))return false;}
-    else {p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+effect.recoverHealth));p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);}
+    else if(NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+effect.recoverHealth));p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);}
     if(item&&(b->mCoins.DataArrayTryToGet(itemToken)!=item||!ConsumeNativeEquipment(item)))return false;
     LawnNet::NetTrace("Fusion equipment receiver plant=%u type=%u replacement=%u recover=%d sun=%d tick=%d",old,unsigned(type),effect.replacementKind,effect.recoverHealth,effect.sunValue,b->mMainCounter);return true;
 }

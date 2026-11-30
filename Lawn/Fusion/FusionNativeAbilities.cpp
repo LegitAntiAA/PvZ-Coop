@@ -87,6 +87,10 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(data->kind==29&&FusionUsesSource41Plant(29)){
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        return; // Fresh HP/sourceDamage/tags already bound by the common init.
+    }
     if(InitializeNativeBamboo41(plant))return;
     if(InitializeNativeReactive41(plant))return;
     const bool sourceShulk41=FusionUsesSource41Plant(data->kind)&&FusionShulkCore41Kind(data->kind);

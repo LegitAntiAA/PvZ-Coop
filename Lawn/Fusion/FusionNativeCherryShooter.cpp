@@ -86,6 +86,8 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 bool IsNativeTimedPeaProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&data->sourceRevision41&&(data->kind==206||data->kind==153||data->kind==154))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
+    if(data&&data->kind==15&&data->sourceShootByZombie41&&NativeDay273ProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType))return true;
     if(data&&data->sourceCapturedAttack41&&FindFusionStraightProjectileProfile(data->kind))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(data&&NativeSource1425ProjectileMetadata41(*data,projectile->mProjectileType,projectile->mMotionType))return true;
     if(data&&data->sourceRevision41&&data->kind==127)
@@ -192,8 +194,8 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     const bool split = !GetFusionSplitEmissionSpecs(plantKind).empty();
     if ((split && (!emission || !FusionSplitEmissionValid(plantKind,*emission))) || (!split && emission))
     { projectile->Die(); return; }
-    const uint16_t payloadKind = emission ? emission->projectileKind :
-        plantKind==1034 && FusionUsesSource41Plant(plantKind) ? NativeRemaining269SnowGatlingPayload(source) : profile->projectileKind;
+    const uint16_t payloadKind = (plantKind==1105||plantKind==1107)&&FusionUsesSource41Plant(plantKind)?NativeRemaining269SnowGatlingPayload(source):emission ? emission->projectileKind :
+        (plantKind==1034||plantKind==1105||plantKind==1107) && FusionUsesSource41Plant(plantKind) ? NativeRemaining269SnowGatlingPayload(source) : profile->projectileKind;
     const auto* payload = FindFusionStraightProjectileProfile(payloadKind);
     if (!payload) return;
     const auto* definition = FusionFindPlant(GetNativePlantData(source)->kind);
@@ -223,9 +225,9 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     // adaptation.60 is art scale; physical velocity uses72/1.35.
     float muzzleX = .514f, muzzleY = .6003f;
     if (emission) { muzzleX = emission->muzzleX; muzzleY = emission->muzzleY; }
-    else if (FindFusionColdProjectileProfile(data.kind) && !TryGetFusionColdMuzzle(plantKind,muzzleX,muzzleY))
+    else if (!source41 && FindFusionColdProjectileProfile(data.kind) && !TryGetFusionColdMuzzle(plantKind,muzzleX,muzzleY))
     { projectile->Die(); return; }
-    else if (data.kind == 10 && !TryGetFusionPuffPeaMuzzle(plantKind, muzzleX, muzzleY))
+    else if (!source41 && data.kind == 10 && !TryGetFusionPuffPeaMuzzle(plantKind, muzzleX, muzzleY))
     { projectile->Die(); return; }
     float centerX = groundX+muzzleX*60.0f;
     float centerY = groundY-muzzleY*60.0f;
@@ -328,7 +330,7 @@ bool GetNativeTimedPeaProjectileRect(const Projectile* projectile, Sexy::Rect& r
         rect = Sexy::Rect(0,0,0,0);
         return true;
     }
-    if(FusionSource41SharedProjectile(data->kind)||data->kind==127)
+    if(FusionSource41SharedProjectile(data->kind)||data->kind==153||data->kind==154||data->kind==206||data->kind==127)
     {
         const double ratio=GetNativeFusionPixelsY(projectile->mBoard)/kFusionBasePixelsY;
         bounds.y=y+(bounds.y-y)*ratio;bounds.height*=ratio;
@@ -367,7 +369,7 @@ bool NativeTimedPeaProjectileExpired(const Projectile* projectile)
     if (!GetNativeTimedPeaProjectileCenter(projectile, x, y)) return true;
     Board* board = projectile->mBoard;
     const double sourceX = SourceProjectileX(projectile,x);
-    const bool shared41=FusionSource41SharedProjectile(GetNativeProjectileData(projectile)->kind)||GetNativeProjectileData(projectile)->kind==127;
+    const bool shared41=FusionSource41SharedProjectile(GetNativeProjectileData(projectile)->kind)||GetNativeProjectileData(projectile)->kind==153||GetNativeProjectileData(projectile)->kind==154||GetNativeProjectileData(projectile)->kind==206||GetNativeProjectileData(projectile)->kind==127;
     const double sourcePixelsY=shared41?GetNativeFusionPixelsY(projectile->mBoard):100.0/1.67;
     const double sourceY = 2.3-(y-(projectile->mBoard->GridToPixelY(0,0)+50))/sourcePixelsY;
     // Source Board.Awake/SetBoundaries0x180312620/0x18031C5A0; NativeFusion

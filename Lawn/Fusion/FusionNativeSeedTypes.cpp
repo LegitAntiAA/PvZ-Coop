@@ -14,6 +14,11 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)){if(kind==1282||kind==1391)return SEED_TORCHWOOD;if(kind==1288)return SEED_PUMPKINSHELL;}
+    if(kind==1461&&FusionUsesSource41Plant(1461))return SEED_STARFRUIT;
+    if(FusionUsesSource41Plant(kind)&&kind>=1267&&kind<=1270)return SEED_PEASHOOTER;
+    if((kind==1394||kind==1389||kind==1197)&&FusionUsesSource41Plant(kind))return SEED_TORCHWOOD;
+    if(kind==37&&FusionUsesSource41Plant(37))return SEED_MARIGOLD;
     if(FusionUsesSource41Plant(kind)&&SourceBamboo41Kind(kind))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&SourceBlover41PulseKind(kind))return SEED_BLOVER;
     if(FusionUsesSource41Plant(kind)&&SourceContactMine41Kind(kind))return SEED_POTATOMINE;

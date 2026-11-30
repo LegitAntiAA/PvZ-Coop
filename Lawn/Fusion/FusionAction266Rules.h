@@ -6,6 +6,12 @@ namespace LawnFusion
 {
 bool IsFusionAction266Kind(uint16_t kind);
 bool IsFusionAction266Gloom(uint16_t kind);
+// Actual Plant.AttackLandZombie4CB3B0 jump-table; SearchUnique49 additionally
+// rejects status1. No blanket head/flying/captured/beforeDying inference.
+inline bool SourceGloomStatus41(int status,bool controlled,bool attackLand=false){
+ if(controlled||(!attackLand&&status==1))return false;
+ switch(status){case 3:case 7:case 9:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}
+}
 bool IsFusionAction266Rock(uint16_t kind);
 const FusionShooterTimingProfile* FindFusionAction266TimingProfile(uint16_t kind);
 bool FusionAction266PlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode);

@@ -150,6 +150,8 @@ bool Source1425CapturedDamage41(uint16_t kind,int damage,uint8_t fire,int report
 {
     if(report!=1425&&report!=-1)return false;
     if(report==-1&&!stamped)return false;
+    if(kind==177)return !fire&&(report==1425?(damage>=30&&damage<=655422):damage==30);
+    if(kind==206)return fire==1&&(report==1425?(damage>=60&&damage<=1310844&&damage%2==0):damage==60);
     if(kind==0)
     {
         if(fire==0)return report==1425?(damage>=20&&damage<=655412):damage==20;

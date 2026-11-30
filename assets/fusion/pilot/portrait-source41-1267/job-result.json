@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1267,
+  "role": "preview",
+  "prefab": "Resources/Plants/PeaShooter/HypnoPeashooter/HypnoPeashooterpreview.prefab",
+  "output": "models/90c51f74bd5378bf404d8dcd",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9a65a0af294a328a4d18d92956d000133951024041a25b48a4f6d54c7ea8701c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.12540500005707145
+}

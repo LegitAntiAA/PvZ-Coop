@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 130,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/GatlingPeaZombie.prefab",
+  "output": "models/716e1abbf9af90088de444e9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 30,
+    "4": 30,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 27,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "ab11adcf130dbdf0120350f7a940fe87e64b48b8adda7657f45e1d3ead7d8e6a",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 30,
+  "sprites": 27,
+  "clips": 5,
+  "sourceInputs": 73,
+  "textureLinks": 5,
+  "seconds": 0.45741549995727837
+}

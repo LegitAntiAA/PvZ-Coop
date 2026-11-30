@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
 
 #include "FusionZombieRules.h"
+#include "SpecialZombie269Rules.h"
 #include "FusionSourceBlow41Rules.h"
 #include <vector>
 #include "FusionCatalog.h"
@@ -49,6 +50,7 @@ struct NativeSourceZombieData
     uint8_t firstArmorStage=0; // Persistent appearance; Snow85=stage+3*outerHidden(0..5),55=0..2,84=0.
     // Day273 status/armor/head variants live in their separately validated
     // full-UID state; they must not overload these legacy Paper/vehicle fields.
+    uint8_t sourcePaperArmor41=0,sourcePaperShieldStage41=0; // ArmorBonus11:0/50/100; independent shield child stage.
     uint8_t paperShootTicks=0,paperShootEvent=0;
     LawnNet::NetZombieAnimState paperHead; // Actual attached native Reanimation, never a client clock.
     bool vehicleStopped=false; // Actual source18 beforeDying/collider-off presentation.
@@ -87,6 +89,9 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
         !LawnNet::NetZombieAnimStateFitsFrames(head,65535))return false;
     if(!head.mPresent&&(head.mDead||head.mFrameStart||head.mFrameCount||head.mAnimTime||
         head.mAnimRate||head.mLoopType||head.mLoopCount))return false;
+    if(data.sourcePaperArmor41>2||data.sourcePaperShieldStage41>2||
+        (data.sourcePaperArmor41&&!SpecialZombie269PaperModifierRecipient41(data.kind))||
+        (data.kind!=81&&data.kind!=82&&data.sourcePaperShieldStage41))return false;
     if(data.kind!=104&&(data.paperShootTicks||data.paperShootEvent||head.mPresent))return false;
     if(data.kind!=18&&data.vehicleStopped)return false;
     if(data.kind!=222&&((data.sourceStatusLevel<0&&!(data.kind==205&&data.sourceStatusLevel== -10))||data.sourceStatusLevel>1000000))return false;
@@ -94,9 +99,9 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     const bool cone41=(data.kind==2||data.kind==4)&&FusionUsesSource41Zombie(data.kind);
     const bool snow41=IsFusionSnowZombie41Kind(data.kind);
     if(snow41&&GetNativeSourceZombieCarrier(data.kind)<0)return false;
-    if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
+    if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((FusionSourceIceZombie41Kind(data.kind)||FusionSourceBlackFootball41Kind(data.kind)||data.kind==82||data.kind==79||data.kind==87||data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
         !std::isfinite(data.originSpeed)||data.originSpeed<kFusionZombieMinimumOriginSpeed||
-        data.originSpeed>(flag41?kFusionZombieMaximumOriginSpeed*1.3f:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
+        data.originSpeed>(flag41?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
         bool(data.sourceParentId)!=bool(data.sourceParentToken)||(data.dieWithParent&&!data.sourceParentId))return false;
     if(data.targetEntity==NativeZombieTargetEntity::None)return !data.targetId&&!data.targetGeneration;
     return (data.targetEntity==NativeZombieTargetEntity::Plant||data.targetEntity==NativeZombieTargetEntity::Zombie)&&data.targetId&&data.targetGeneration;

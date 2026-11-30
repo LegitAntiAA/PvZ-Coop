@@ -17,6 +17,18 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {56,44,44,4,255,true,true},
+    {57,44,44,4,255,true,true},
+    {70,55,55,4,5,true,true},
+    {74,67,67,4,255,false,false},
+    {75,44,44,4,255,false,false},
+    {76,65535,65535,4,255,false,false},
+    {77,65535,65535,4,255,false,false},
+    {78,67,67,4,255,false,false},
+    {79,44,44,4,255,false,false},
+    {81,70,70,4,0,false,false},
+    {82,71,71,4,0,false,false},
+
     {52,0,0,4,255,false,false},
     {53,84,84,4,255,true,true},
     {59,55,55,1,0,false,false},
@@ -54,6 +66,13 @@ inline bool TryGeneratedLobber41Splash(int damage,int colliderCount,bool enhance
        double(value)>double((std::numeric_limits<int>::max)()))return false;
     out=int(value);return true;
 }
+inline bool TryGeneratedLobber41CabbageSplash(int raw,int targets,bool enhanced,int& out)
+{
+ if(raw<0||targets<=0)return false;
+ const int divided=GeneratedLobber41Signed(uint32_t(raw)*8U)/targets;
+ const float result=enhanced?float(raw)*.6666667f:(std::min)(float((std::max)(divided,1)),float(raw)*.33333334f);
+ if(!std::isfinite(result)||result<0.f||double(result)>(std::numeric_limits<int>::max)())return false;out=int(result);return true;
+}
 inline bool TryGeneratedLobber41ButterSeconds(int colliderCount,float& out)
 {if(colliderCount<=0||colliderCount>50)return false;out=(std::max)(float(4/colliderCount),.5f);return true;}
 
@@ -81,20 +100,31 @@ inline bool GeneratedLobber41SplashTarget(int status,int rowDelta,bool controlle
 // Bullet_melon.cctor allocates BOTH Physics2D query and target arrays at50.
 inline constexpr int kGeneratedLobber41OverlapCapacity=50;
 inline int GeneratedLobber41InitialLimit(uint16_t kind,int wallet)
-{return kind==53?(std::clamp)(wallet/200+1,2,6):kind==63?3:1;}
+{return kind==53?(std::clamp)(wallet/200+1,2,6):kind==63||kind==56||kind==57?3:kind==70?2:1;}
 inline bool TryGeneratedLobber41AfterCallback(int prior,int currentCapacity,bool& retire)
 {if(prior<0||currentCapacity<1)return false;retire=int64_t(prior)+1>=currentCapacity;return true;}
 template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready ready)
 {
  if(!FindGeneratedLobber41(kind))return false;
- if(kind==52||kind==53){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
- if(kind==61)return ready(98)&&ready(99);
- if(kind==62)return ready(100);
+ if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==61||kind==76||kind==77)return ready(98)&&ready(99);
+ if(kind==62||kind==78||kind==79)return ready(100);
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
  return ready(104)&&ready(105);
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {56,.4f,1.6900997f,1.1213596f,-0.012087107f,-0.022978932f,"Resources/bullet/prefabs/Bullet_bigKernal.prefab"},
+    {57,.4f,1.6900997f,1.1213596f,-0.012087107f,-0.022978932f,"Resources/bullet/prefabs/Bullet_bigButter.prefab"},
+    {70,.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_cabbageMelon.prefab"},
+    {74,.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_silverCabbage.prefab"},
+    {75,.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_goldCabbage.prefab"},
+    {76,.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,"Resources/bullet/prefabs/Bullet_silverKernal.prefab"},
+    {77,.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,"Resources/bullet/prefabs/Bullet_goldKernal.prefab"},
+    {78,.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_silverButter.prefab"},
+    {79,.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_goldButter.prefab"},
+    {81,.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_silverMelon.prefab"},
+    {82,.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_goldMelon.prefab"},
     {52,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_cabbage.prefab"},
     {53,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_sunCabbage.prefab"},
     {59,0.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_melon.prefab"},
@@ -129,7 +159,7 @@ inline bool TryGeneratedLobber41NativeBounce(int priorHits,float& vx,float& nati
 inline float GeneratedLobber41RotationStep(uint16_t kind,int boardTick,float vx,unsigned sourceWay)
 {
  if(boardTick<0||boardTick%2)return 0;
- if(kind==53||kind==63)return -500.f*.02f*float(3.14159265358979323846/180.);
+ if(const auto* p=FindGeneratedLobber41(kind);p&&p->sunRotation)return -500.f*.02f*float(3.14159265358979323846/180.);
  return GeneratedKernel41RotationStep(boardTick,vx,sourceWay);
 }
 
@@ -140,6 +170,13 @@ template<class Native> bool RunGeneratedLobber41Hit(uint16_t kind,Native& n)
  if(!n.Ready())return false;
  switch(kind)
  {
+ case 56:n.Damage(4,n.Base());n.MaterialSound();n.Effect(44);n.HalfBounce();break;
+ case 57:n.Damage(4,n.Base());n.MaterialSound();n.Butter(4.f,true);n.Effect(44);n.HalfBounce();break;
+ case 70:n.Effect(55);n.Damage(4,n.Base());n.Splash(5);n.Sound(104,2);n.HalfBounce();break;
+ case 74:case 75:n.Damage(4,n.Base());n.Effect(kind==74?67:44);n.MaterialSound();n.Retire();break;
+ case 76:case 77:n.Sound(98,2);n.Damage(4,n.Base());n.Retire();break;
+ case 78:case 79:n.Sound(100,1);n.Effect(kind==78?67:44);n.Money(kind==78?38:39);n.Damage(4,n.Base());n.Butter(4.f,true);n.Retire();break;
+ case 81:case 82:n.Effect(kind==81?70:71);n.Damage(4,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
  case 52:n.Damage(4,n.Base());n.Effect(0);n.MaterialSound();n.Retire();break;
  case 53:n.Damage(4,n.Base());n.MaterialSound();n.Bounce();n.Sun();n.Effect(84);break;
  case 59:n.Effect(55);n.Damage(1,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
@@ -160,6 +197,12 @@ template<class Native> bool RunGeneratedLobber41Land(uint16_t kind,Native& n)
  if(!n.Ready())return false;
  switch(kind)
  {
+ case 56:case 57:n.Effect(44);n.Sound(0,3);break;
+ case 70:n.Effect(55);n.Splash(5);n.Sound(104,2);break;
+ case 74:case 75:n.Effect(kind==74?67:44);n.Sound(0,3);break;
+ case 76:case 77:n.Sound(98,2);break;
+ case 78:case 79:n.Sound(100,1);n.Effect(kind==78?67:44);n.Money(kind==78?38:39);break;
+ case 81:case 82:n.Effect(kind==81?70:71);n.Splash(0);n.Sound(104,2);break;
  case 52:n.Effect(0);n.Sound(0,3);break;
  case 53:n.Effect(84);n.Sun();n.Sound(0,3);break;
  case 61:n.Sound(98,2);break;
