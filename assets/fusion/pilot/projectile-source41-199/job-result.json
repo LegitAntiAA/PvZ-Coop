@@ -1,0 +1,73 @@
+{
+  "id": 199,
+  "enumName": "Bullet_star_ifv",
+  "binding": {
+    "id": 199,
+    "enumName": "Bullet_star_ifv",
+    "resourceKey": "Bullet/Prefabs/Bullet_star_ifv",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_star_ifv.prefab",
+    "prefabSha256": "8b8083ebec5016cea1cdf1a328e31ca259bfb423c34e765965bf03761eaaee66",
+    "prefabGuid": "299931d8712ffb947996b0dfbdd78d9e",
+    "rootBindings": [
+      {
+        "className": "Bullet_jackboxStar",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "e4adfa623817ad24350d6ffae61a87f1",
+        "script": "Scripts/Assembly-CSharp/Bullet_jackboxStar.cs",
+        "scriptSha256": "f26a0d92c8501e38e4639b16ecf025f8076e2dd2fdd2fb55c875a4f9673f9576",
+        "scriptMetaSha256": "a1747a6c17af0f3db90d058501fbb7d59b79af02393d4e7e53b908abe8e694db",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_jackboxStar",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/199",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "6ea7d69ac07ebf9b6690419f29feb4726e1707d4a2c95f261888d13103aec356",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_star_ifv",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09900060016661882
+}

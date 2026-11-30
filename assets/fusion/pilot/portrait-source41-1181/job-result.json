@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1181,
+  "role": "preview",
+  "prefab": "Resources/Plants/Blover/GarlicBlover/GarlicBloverpreview.prefab",
+  "output": "models/f8e5d612cf74a5f9a26b96fd",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ab2bb352d9d473c69eb7256b57a9435f0ab6c3d3d155053a656128c1b7dd496c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.28453800012357533
+}

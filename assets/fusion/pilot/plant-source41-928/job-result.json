@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 928,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/HypnoDoom/SuperHypnoDoom/SuperHypnoDoomprefab.prefab",
+  "output": "models/86105c5eff6ff3b765eb762a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "34c0b3326098a617518cb50b49611d982bd3b58c3f2fd1755f27c1b588f9c1d2",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 3,
+  "clips": 2,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 0.17713520000688732
+}

@@ -333,12 +333,14 @@ const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){if(kind!=35&
  static const FusionSourceGraph313 inherited[]={{122,g35_states,5,g35_layers,1},{123,g35_states,5,g35_layers,1},{124,g35_states,5,g35_layers,1}};
  return &inherited[kind-122]; // Exact own cached controllers/clips equal35; distinct graph identity retained.
 }if(kind==1)return FindFusionFlag41Graph(kind);switch(kind){
+case 327:case 328:case 329:return FindFusionSourceGraph343(kind);
 case 25:return &g25;
 case 26:return &g26;
 case 28:return &g28;
 case 29:return &g29;
 case 31:return &g31;
 case 32:return &g32;
+case 72:{static const FusionSourceGraph313 own{72,g33_states,7,g33_layers,1};return &own;}
 case 33:return &g33;
 case 34:return &g34;
 case 35:return &g35;
@@ -353,5 +355,5 @@ case 203:return &g203;
 case 212:return &g212;
 case 213:return &g213;
 case 223:return &g223;
-default:if(FusionBoss361Kind(kind))return FindFusionBoss361Graph(kind);if(FusionFinish363Kind(kind))return FindFusionFinish363Graph(kind);if(FusionDriver363Kind(kind))return FindFusionDriver363Graph(kind);if(kind==209)return FindFusionLate363Graph(kind);if(kind==208)return FindFusionSourceGraph208(kind);if(kind==49)return FindFusionSnowGun363Graph(kind);if(FusionSnowZombie363Kind(kind))return FindFusionSnow363Graph(kind);if(FusionGroundShooter343Kind(kind))return FindFusionGround343Graph(kind);if(kind==112||kind==216||kind==113||kind==214)return FindFusionSourceGraph343(kind);return FindFusionSourceGraph347(kind);}}
+default:if(kind>=333&&kind<=335)return FindFusionSourceGraph343(kind);if(FusionBoss361Kind(kind))return FindFusionBoss361Graph(kind);if(FusionFinish363Kind(kind))return FindFusionFinish363Graph(kind);if(FusionDriver363Kind(kind))return FindFusionDriver363Graph(kind);if(kind==209)return FindFusionLate363Graph(kind);if(kind==208)return FindFusionSourceGraph208(kind);if(kind==49)return FindFusionSnowGun363Graph(kind);if(FusionSnowZombie363Kind(kind))return FindFusionSnow363Graph(kind);if(FusionGroundShooter343Kind(kind))return FindFusionGround343Graph(kind);if(kind==112||kind==216||kind==113||kind==214)return FindFusionSourceGraph343(kind);return FindFusionSourceGraph347(kind);}}
 }

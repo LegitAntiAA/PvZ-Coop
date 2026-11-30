@@ -130,6 +130,7 @@ bool AdvanceFusionHostilePlanarShot(FusionHostilePlanarShot& s)
 }
 bool TryMakeFusionHostileProjectileRect(uint16_t kind,double x,double y,double py,FusionRecipientRect& r)
 {
+    if(kind==233){if(!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(py)||py<=0)return false;const double w=1.6142018*.4,h=1.5192549*.4,ox=-.07381749*.4,oy=.031705976*.4;r={x+(ox-w*.5)*kFusionBasePixelsX,y-(oy+h*.5)*py,w*kFusionBasePixelsX,h*py};return true;}
     if(kind==3){FusionRecipientRect raw;if(!TryMakeFusionShooterBatchProjectileRect(3,x,y,raw)||!std::isfinite(py)||py<=0)return false;raw.y=y+(raw.y-y)*py/kFusionBasePixelsY;raw.height*=py/kFusionBasePixelsY;r=raw;return true;}
     if((kind!=58&&kind!=59)||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(py)||py<=0)return false;
     // Enabled root BoxCollider2D dimensions, including source rootScale .4.

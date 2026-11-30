@@ -26,7 +26,7 @@ bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie31
         !std::isfinite(v.uniqueSpeed)||v.uniqueSpeed<=0||v.uniqueSpeed>4096)return false;
     if(v.sourceStatus!=0&&v.sourceStatus!=1)
     {if((FusionGargantuarOrdinary313Kind(kind)||kind==43||kind==212)?v.sourceStatus!=15:
-        kind==37?v.sourceStatus!=16&&v.sourceStatus!=17:kind==213?v.sourceStatus!=16:(FusionBalloon343Kind(kind)||kind==26)?v.sourceStatus!=10:true)return false;}
+        kind==37?v.sourceStatus!=16&&v.sourceStatus!=17:kind==213?v.sourceStatus!=16:(FusionBalloon343Kind(kind)||kind==26||FusionSourceKirovA41Kind(kind))?v.sourceStatus!=10:true)return false;}
     if(!FusionGargantuarOrdinary313Kind(kind)&&(v.weapon||v.carriedImpRemoved))return false;
     if(kind!=43&&kind!=212&&v.ballRemoved)return false;
     if(kind!=26&&v.bombPresent)return false;
@@ -35,12 +35,13 @@ bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie31
     if(kind==38||kind==39){if(v.uniqueType!=0&&v.uniqueType!=(kind==38?4:5))return false;}else if(v.uniqueType)return false;
     if(!FusionBalloon343Kind(kind)&&v.fallen)return false;
     if(kind!=37&&(!v.visible||v.adjustingImp||v.impVerticalSpeed!=1||v.impMaximumVx!= -3))return false;
-    if(FusionExtendedZombie313OwnBodyDamage(kind)&&kind!=201&&v.beforeDying)return false;
+    if(FusionExtendedZombie313OwnBodyDamage(kind)&&kind!=201&&!FusionSourceKirovA41Kind(kind)&&v.beforeDying)return false;
     return true;
 }
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
+ {327,3000,0,0,500,true,false,true},{328,6000,0,0,5000,true,false,true},{329,12000,0,0,500,true,false,true},
  {122,3000,0,0,1800,true,false,true},{123,3000,0,0,1800,true,false,true},{124,3000,0,0,1800,true,false,true},
  {35,3000,0,0,50,true,false,true},{36,6000,0,0,50,true,false,true},{38,3000,0,0,50,true,false,true},{39,6000,0,0,50,true,false,true},
  {43,8000,24000,0,50,true,false,true},{37,270,0,0,50,true},{40,1350,0,0,50,true,false,true},
@@ -64,11 +65,11 @@ bool TryGetFusionExtendedZombie313Family(uint16_t k,FusionExtendedZombie313Famil
     else if(Iron(k))family=FusionExtendedZombie313Family::IronGargantuar;
     else if(k==37||k==213)family=FusionExtendedZombie313Family::Imp;
     else if(k==40)family=FusionExtendedZombie313Family::Machine;
-    else if(FusionBalloon343Kind(k)||k==26)family=FusionExtendedZombie313Family::Flying;
+    else if(FusionBalloon343Kind(k)||k==26||FusionSourceKirovA41Kind(k))family=FusionExtendedZombie313Family::Flying;
     else return false;
     output=family;return true;
 }
-bool FusionExtendedZombie313OwnBodyDamage(uint16_t k){return FusionDriver363Kind(k)||Garg(k)||Iron(k)||k==40||k==26||FusionExtended347OwnBody(k);}
+bool FusionExtendedZombie313OwnBodyDamage(uint16_t k){return FusionSourceKirovA41Kind(k)||FusionDriver363Kind(k)||Garg(k)||Iron(k)||k==40||k==26||FusionExtended347OwnBody(k);}
 bool FusionExtendedZombie313BaseLimbCallbacks(uint16_t k){return k==208||FusionFinish363Kind(k)||k==37||k==213||FusionBalloon343Kind(k)||FusionGroundShooter343Kind(k)||k==49||FusionSnowZombie363Kind(k)||FusionExtended347BaseLimbs(k);}
 bool TryPlanFusionExtendedEffect313(uint16_t k,int status,FusionExtendedEffect313 effect,float seconds,FusionExtendedEffectAction313& output,float& resulting)
 {
@@ -120,7 +121,7 @@ bool TryPlanFusionExtendedBody313(uint16_t k,float hp,int maximum,int damage,uin
             if(plan.health<float(maximum)/3){plan.removeIronHead=true;plan.uniqueType=0;}
         }
     }
-    else if(k==26)
+    else if(k==26||FusionSourceKirovA41Kind(k))
     {
         if(plan.health<float(maximum)/3)plan.bodyStage=2;
         else if(plan.health>=float(maximum)/3&&plan.health<float(int32_t(uint32_t(maximum)*2U))/3)plan.bodyStage=1;
@@ -165,7 +166,7 @@ bool TryNormalizeFusionExtendedDeath313(uint16_t k,int reason,int& output)
 {
     if(FusionExtendedZombie347Kind(k))return TryNormalizeFusionExtended347Death(k,reason,output);
     if(!FindFusionExtendedZombie313Profile(k)||reason<0)return false;
-    output=(FusionDriver363Kind(k)||k==40)?(reason==1?1:2):k==26&&reason==0?2:reason;return true;
+    output=(FusionSourceKirovA41Kind(k)||FusionDriver363Kind(k)||k==40)?(reason==1?1:2):k==26&&reason==0?2:reason;return true;
 }
 bool TryGetFusionGarg313SpawnPlan(uint16_t k,bool hammer,FusionGarg313SpawnPlan& output)
 {

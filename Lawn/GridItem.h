@@ -2,6 +2,8 @@
 #define __GRIDITEM_H__
 
 #include "../ConstEnums.h"
+#include "Fusion/FusionFrozenPlant41Rules.h"
+#include "Fusion/FusionCrater41Rules.h"
 
 #define NUM_MOTION_TRAIL_FRAMES 12
 
@@ -48,6 +50,9 @@ public:
 	MotionTrailFrame		mMotionTrailFrames[NUM_MOTION_TRAIL_FRAMES];	//+0x54
 	int						mMotionTrailCount;								//+0xE4
 	unsigned short			mNetId;											// co-op: stable id assigned by the host
+	LawnFusion::NativeFrozenPlant41State mFusionFrozen41;
+    LawnFusion::NativeCrater41State mFusionCrater41;
+	bool                    mFusionCurseLadder41=false; // Source GridLadder.isCurse; canonical native wire.
 	bool					mNetGhost;										// co-op: client-side mirror
 
 public:

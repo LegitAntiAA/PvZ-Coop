@@ -121,7 +121,7 @@ bool CanSpawnNativeJackson291(Board* b,std::string* error){return CanSpawnNative
 bool CanSpawnNativeJackson291(Board* b,uint16_t kind,std::string* error)
 {
  if(error)error->clear();if(kNativeFusionSnapshotVersion<27||!FusionJacksonFamily367Kind(kind))return false;
- if(kind==10)return CanSpawnNativeGrassZombie284(b,10,error)&&ClockReady(kind,error);
+ if(kind==10||kind==64)return CanSpawnNativeGrassZombie284(b,kind,error)&&ClockReady(kind,error);
  if(!EnsureNativeQuickJackson367Resources(b,error)||!ClockReady(kind,error))return false;
  const uint16_t parent[]={207};FusionSourceDeathBudget319 peak;
  return GetNativeSourceZombieBirthBudget319(b,parent,peak,error)&&CanAllocateNativeSourceBudget319(b,peak,error);

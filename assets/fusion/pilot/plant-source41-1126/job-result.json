@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1126,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Melonpult/SuperMelon/SuperMelonprefab.prefab",
+  "output": "models/dd466c5291eebddaf682fcdb",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 26
+  },
+  "status": "StrictArt",
+  "modelSha256": "77d16617c81e1a085469fe0c49066480fe6717e1e936408ffcd0e9bd77d6d0d9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 29,
+  "sprites": 26,
+  "clips": 2,
+  "sourceInputs": 63,
+  "textureLinks": 1,
+  "seconds": 1.7405155999585986
+}

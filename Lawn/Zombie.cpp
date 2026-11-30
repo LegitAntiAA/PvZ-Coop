@@ -1,3 +1,7 @@
+﻿#include "Fusion/FusionNextZombie343Rules.h"
+#include "Fusion/FusionNativePortal41.h"
+#include "Fusion/FusionNativeCherryShooter.h"
+#include "Fusion/FusionNativeProducer.h"
 #include "Fusion/FusionSourceKnockBack41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeFlag41.h"
@@ -47,6 +51,7 @@
 #include "Net/NetPresentation.h"
 #include "Net/NetManager.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativeShooter267.h"
 #include "Fusion/FusionNativeSourceLaunch41.h"
 #include "Fusion/FusionNativeRandomTravel369.h"
 #include "Fusion/FusionNativeZombieVisual.h"
@@ -97,9 +102,9 @@ bool GetNativeZombie313Semantics(const Zombie* z,NativeZombie313Semantics& out)
   // GetShadowCenter calls IsWalkingBackwards/IsFlying during those queries.
   v.status=s->sourceStatus;v.beforeDying=s->beforeDying;v.rootFlip=s->rootFlip;
   v.inWater=z->mBoard&&z->mRow>=0&&z->mRow<GetNativeFusionRowCount(z->mBoard)&&z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL;
-  v.flying=v.kind==26||v.kind==205||v.kind==206||((v.kind==25||v.kind==29||v.kind==221)&&v.status==10);
+  v.flying=FusionSourceKirovA41Kind(v.kind)||v.kind==26||v.kind==205||v.kind==206||((v.kind==25||v.kind==29||v.kind==221)&&v.status==10);
   v.offGround=(v.kind==37&&(v.status==16||v.status==17))||(v.kind==213&&v.status==16);
-  v.colliderEnabled=v.kind!=26&&v.kind!=205&&(v.kind!=37||s->visible);
+  v.colliderEnabled=v.kind!=26&&v.kind!=205&&((v.kind!=37&&v.kind!=57)||s->visible)&&(!FusionSourceKirovA41Kind(v.kind)||!s->beforeDying);
   v.ownBodyDamage=FusionExtendedZombie313OwnBodyDamage(v.kind);if(FusionDriver363Kind(v.kind))v.colliderEnabled=NativeDriver363ColliderEnabled(z);
  }
  if(v.status==1||z->mDead)v.colliderEnabled=false;out=v;return true;
@@ -142,7 +147,7 @@ bool Source313Update(Zombie* z)
  // Update still runs StatusUpdate before its death-controller callbacks.
  if(z->mZombiePhase==PHASE_ZOMBIE_DYING&&z->mChilledCounter>0)--z->mChilledCounter;
  auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
- const bool launched=NativeSourceLaunch41BlocksHorizontal(z);const float launchX=z->mPosX;
+ const bool launched=NativeSourceLaunch41BlocksHorizontal(z)||NativeSourceBlown41BlocksHorizontal(z);const float launchX=z->mPosX;
  if(FusionBoss361Kind(GetNativeSourceZombieData(z)->kind))UpdateNativeBoss361Actor(z);
  else if(FusionWaterZombie313Kind(GetNativeSourceZombieData(z)->kind))UpdateNativeWaterZombie313Actor(z);
  else if(NativeHeavyZombie313BKind(GetNativeSourceZombieData(z)->kind))UpdateNativeHeavyZombie313BActor(z);
@@ -224,7 +229,7 @@ bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceCo
  return true;
 }
 bool NativeZombie313Caltrop(Zombie* z)
-{if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;const auto k=GetNativeSourceZombieData(z)->kind;if(FusionDriver363Kind(k))NativeDriver363Caltrop(z);else if(k==16)NativeWaterZombie313ActorCaltrop(z);else if(k==31)NativeHeavyZombie313BActorCaltrop(z);return true;}
+{if(const auto* d=GetNativeSourceZombieData(z);d&&FusionSourceDriverA41Kind(d->kind)){if(z->mNetGhost||z->mApp->NetIsClient())return true;return HandleNativeSpecialZombie269DriverCaltrop(z);}if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;const auto k=GetNativeSourceZombieData(z)->kind;if(FusionDriver363Kind(k))NativeDriver363Caltrop(z);else if(k==16)NativeWaterZombie313ActorCaltrop(z);else if(FusionCatapult343Kind(k))NativeHeavyZombie313BActorCaltrop(z);return true;}
 bool NativeZombie313LoseEquipment(Zombie* z,int reason)
 {
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;
@@ -2754,7 +2759,7 @@ void Zombie::UpdateZombieGargantuar()
                             aPlant->mPlantHealth = max(aPlant->mPlantHealth - DAMAGE, 1);
                             aPlant->AnimateNuts();
                             mBoard->mPlantsEaten++;
-                            aPlant->Squish();
+                            aPlant->Squish(this);
                         }
                         else {
                             aPlant->mPlantHealth = max(aPlant->mPlantHealth - DAMAGE, 1);
@@ -4257,7 +4262,7 @@ void Zombie::DropHead(unsigned int theDamageFlags)
         if(mNetGhost||mApp->NetIsClient())return;
         LawnFusion::NativeZombie313Semantics v;if(!LawnFusion::GetNativeZombie313Semantics(this,v)||v.ownBodyDamage)return;
         if(v.kind==17)LawnFusion::NativeWaterZombie313ActorHeadLost(this);
-        else if(v.kind==32||v.kind==34)LawnFusion::NativeHeavyZombie313BActorHeadLost(this);
+        else if(v.kind==32||v.kind==34||LawnFusion::FusionJackboxJump41Kind(v.kind))LawnFusion::NativeHeavyZombie313BActorHeadLost(this);
         else if(v.kind==37)mVelX=mVelZ=0; // Genuine Imp LoseHeadEvent357070.
         if(mDead)return;
     }
@@ -4287,7 +4292,7 @@ void Zombie::DropHead(unsigned int theDamageFlags)
             LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::BodyHeadLossCompleted);
             // Source destroys these head-owned armor references. Keep C0 HP
             // (case11 reads it), but remove the real native armor target.
-            if(source&&LawnFusion::FusionSourceBasic41Kind(source->kind)&&(source->kind==79||source->kind==87||LawnFusion::FusionSourceBlackFootball41Kind(source->kind)||LawnFusion::FusionSourceIceZombie41Kind(source->kind)))mHelmType=HELMTYPE_NONE;
+            if(source&&(((source->kind==80||source->kind==78)&&LawnFusion::FusionUsesSource41Zombie(source->kind))||LawnFusion::FusionDayZombie273RollingFlag41(source->kind)||(LawnFusion::FusionSourceBasic41Kind(source->kind)&&(source->kind==79||source->kind==87||LawnFusion::FusionSourceBlackFootball41Kind(source->kind)||LawnFusion::FusionSourceIceZombie41Kind(source->kind)||LawnFusion::FusionSourcePickaxe41Kind(source->kind)))))mHelmType=HELMTYPE_NONE;
             if(source&&source->kind==82&&LawnFusion::FusionUsesSource41Zombie(82))mHelmType=HELMTYPE_NONE;
         }
         if(!mNetGhost)mApp->PlayFoley(FoleyType::FOLEY_LIMBS_POP);
@@ -5392,7 +5397,14 @@ void Zombie::Update()
     TOD_ASSERT(!mDead);
 
     mZombieAge++;
-    LawnFusion::UpdateNativeSourceBlows41(this);
+    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+     LawnFusion::UpdateNativeSourcePortalEffect41(this);
+     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+     LawnFusion::UpdateNativeSourceSpruceEffects41(this);
+     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+
+    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);LawnFusion::UpdateNativeSourceBlows41(this);if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
     if(LawnFusion::FusionDriver363Kind(LawnFusion::GetNativeSourceZombieData(this)?LawnFusion::GetNativeSourceZombieData(this)->kind:0xffff)){const uint32_t uid=mBoard->mZombies.DataArrayGetID(this);auto* board=mBoard;auto* app=mApp;LawnFusion::UpdateNativeDriver363PendingDeath(this);if(app->mBoard!=board||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
     bool doUpdate = false;
     if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO && mZombieType == ZombieType::ZOMBIE_BOSS)
@@ -5703,6 +5715,8 @@ void Zombie::UpdateZombieDog() {
 //0x52B280
 void Zombie::CheckForBoardEdge()
 {
+    if(LawnFusion::HandleNativeReturningPaper59BoardEdge(this))return;
+    if(LawnFusion::NativeSourceBlown41BlocksHorizontal(this))return; // Source OverRangeDie owns the actual right boundary/reason2.
     if (IsWalkingBackwards() && mPosX > 850.0f)
     {
         // Leaving the opposite edge is a noncombat despawn (Digger/Yeti or a
@@ -5765,8 +5779,10 @@ void Zombie::UpdatePlaying()
     LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSamplePlaying,SampleZombiePerf377(this));
     LawnFusion::UpdateNativeSpecialZombie269VehiclePendingDeath(this,LawnFusion::EmitNativeSpecialZombie269VehicleFx);
     if(mDead)return;
+    if(LawnFusion::UpdateNativeSourceTimeBomb41(this))return;
     LawnFusion::TickNativeWater268ZombieState(this);
     if (LawnFusion::UpdateNativeSourceZombieHealth(this)) return;
+    if (LawnFusion::UpdateNativeSourceProjectile60(this)) return;
     if (LawnFusion::IsNativeFusionBoard(mBoard))
     {
         LawnFusion::UpdateNativePoison(this);
@@ -5890,6 +5906,7 @@ void Zombie::UpdatePlaying()
     }
     if(LawnFusion::IsNativeSpecialZombie269Vehicle(this))
     {
+        if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&(d->kind==314||d->kind==313||d->kind==311))LawnFusion::UpdateNativeSpecialZombie269(this);
         LawnFusion::MoveNativeSpecialZombie269Vehicle(this,LawnFusion::GetNativeSourceZombie269NodePoint);
         LawnFusion::UpdateNativeSpecialZombie269VehicleContacts(this,LawnFusion::GetNativeSourceZombie269NodePoint,
             LawnFusion::GetNativeSpecialZombie269PlantTraits);
@@ -6438,6 +6455,7 @@ void Zombie::DrawZombie(Graphics* g, const ZombieDrawPosition& theDrawPos)
 //0x52BEE0
 bool Zombie::IsWalkingBackwards()
 {
+    if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&d->kind==59&&LawnFusion::FusionUsesSource41Zombie(59)&&d->sourcePaperReturning59)return true;
     LawnFusion::NativeZombie313Semantics source313;if(LawnFusion::GetNativeZombie313Semantics(this,source313))return source313.rootFlip;
     if (mMindControlled)
         return true;
@@ -8187,7 +8205,7 @@ void Zombie::SquishAllInSquare(int theX, int theY, ZombieAttackType theAttackTyp
                 )
             {
                 mBoard->mPlantsEaten++;
-                aPlant->Squish();
+                aPlant->Squish(this);
 
                 int theNextGrid = theX + (IsWalkingBackwards() ? 1 : -1);
 
@@ -8300,7 +8318,7 @@ void Zombie::CheckSquish(ZombieAttackType theAttackType)
 //0x52EEF0
 bool Zombie::IsImmobilizied()
 {
-    return mIceTrapCounter > 0 || mButteredCounter > 0 || mYampolineCounter > 0;
+    return LawnFusion::NativeSourcePortaled41(this) || mIceTrapCounter > 0 || mButteredCounter > 0 || mYampolineCounter > 0;
 }
 
 //0x52EF10
@@ -8645,6 +8663,7 @@ void Zombie::CheckIfPreyCaught()
 {
     LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSamplePrey,SampleZombiePerf377(this));
     if(LawnFusion::IsNativeZombie313(this))return; // Contact/target acquisition belongs to the typed family.
+    if (LawnFusion::NativeSourcePortaled41(this)) return;
     if (LawnFusion::UpdateNativeSourceZombieAttack(this)) return;
     if (const auto* garlic = LawnFusion::GetNativeZombieGarlicData(this))
         if (LawnFusion::FusionGarlicPreventsEating(*garlic)) return;
@@ -9033,7 +9052,7 @@ void Zombie::EatPlant(Plant* thePlant)
     }
     if(!sourceEat41Handled&&!source41GarlicHandled)LawnFusion::NativeDefenderBeforeBite(this,thePlant,aBiteDamage);
     if (!LawnFusion::AdjustNativeSourcePlantDamage(thePlant,aBiteDamage,0))
-        thePlant->mPlantHealth -= aBiteDamage;
+    {thePlant->mPlantHealth -= aBiteDamage;LawnFusion::NativeSourcePlantHealthEvent41(thePlant,aBiteDamage,false,false);}
     thePlant->mRecentlyEatenCountdown = 50;
     if (mApp->IsIZombieLevel() && mJustGotShotCounter < -500)
     {
@@ -9462,6 +9481,7 @@ void Zombie::DieNoLoot()
     if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this)&&
        !LawnFusion::IsNativeSourceRetiring313(this)&&!LawnFusion::IsNativeSourceZombieInitializing313(this))
     {LawnFusion::RetireNativeSourceZombie313(this,2);return;}
+    LawnFusion::NativeSourceFireFly41Dying(this);
     if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&d->kind==1)LawnFusion::RemoveNativeFlag41(this);
     if(LawnFusion::IsNativeZombie313(this))
     {
@@ -10248,6 +10268,8 @@ void Zombie::TakeBodyDamage(int theDamage, unsigned int theDamageFlags)
         if(auto* s=LawnFusion::EditNativeExtendedZombie313(this);s&&LawnFusion::ApplyNativeExtendedZombie313BodyDamage(this,*s,theDamage,LawnFusion::GetNativeExtendedZombie313Hooks()))return;
     }
     if(LawnFusion::ApplyNativeSpecialZombie269VehicleBodyDamage(this,theDamage,LawnFusion::EmitNativeSpecialZombie269VehicleFx))return;
+    if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&(LawnFusion::FusionSourceElephant41Kind(d->kind)||(d->kind==98&&LawnFusion::FusionUsesSource41Zombie(98))))
+    {if(!TestBit(theDamageFlags,DamageFlags::DAMAGE_DOESNT_CAUSE_FLASH))mJustGotShotCounter=25;LawnFusion::ApplyNativeSourceNoLimbBody41(this,theDamage);return;}
     // Direct source Real6/native body callers must retain Money's same
     // body-only override, without native limbs/death animation callbacks.
     if (LawnFusion::NativeSummon269MoneyDamage(this,theDamage)) return;
@@ -10447,6 +10469,13 @@ void Zombie::TakeDamage(int theDamage, unsigned int theDamageFlags, const LawnFu
         if(damageSource&&LawnFusion::FusionExtendedZombie347Kind(damageSource->kind))
         {if(!LawnFusion::ResolveNativeExtended347Damage(this,theDamage,false,sourceResolved))return;}
         else if(!LawnFusion::ResolveNativeSourceBaseDamage315(this,theDamage,false,sourceResolved))return;
+        const auto* flySource=LawnFusion::GetNativeSourceZombieData(this);
+        if(flySource&&flySource->sourceFireFlyCount41){
+            auto* flyBoard=mBoard;auto* flyApp=mApp;const auto flySerial=LawnFusion::GetNativeContextLifetimeSerial41(flyBoard);
+            const auto flyUid=flyBoard->mZombies.DataArrayGetID(this);
+            LawnFusion::NativeSourceFireFly41TakingDamage(this);
+            if(flyApp->mBoard!=flyBoard||LawnFusion::GetNativeContextLifetimeSerial41(flyBoard)!=flySerial||flyBoard->mZombies.DataArrayTryToGet(flyUid)!=this||mDead)return;
+        }
         theDamage=LawnFusion::ResolveNativeHeavyDamage313B(this,sourceResolved);
         if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);source&&LawnFusion::FindFusionExtendedZombie313Profile(source->kind))
             if(!LawnFusion::TryCapFusionExtendedZombie313Damage(source->kind,theDamage,theDamage))return;
@@ -12420,6 +12449,7 @@ void Zombie::GetTrackPosition(const char* theTrackName, float& thePosX, float& t
 //0x534680
 bool Zombie::IsFlying()
 {
+    if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&d->kind==60&&LawnFusion::FusionUsesSource41Zombie(60))return true;
     LawnFusion::NativeZombie313Semantics source313;if(LawnFusion::GetNativeZombie313Semantics(this,source313))return source313.flying;
     return mZombiePhase == ZombiePhase::PHASE_BALLOON_SWING || mZombiePhase == ZombiePhase::PHASE_BALLOON_FLYING || mZombiePhase == ZombiePhase::PHASE_BALLOON_POPPING 
 #ifdef _HAS_BLOOM_AND_DOOM_CONTENTS
@@ -12666,7 +12696,7 @@ void Zombie::BossRVLanding()
     {
         if (aPlant->mRow >= mTargetRow && aPlant->mRow <= mTargetRow + 1 && aPlant->mPlantCol >= mTargetCol && aPlant->mPlantCol <= mTargetCol + 2)
         {
-            aPlant->Squish();
+            aPlant->Squish(this);
         }
     }
 
@@ -12836,7 +12866,7 @@ void Zombie::BossStompContact()
     {
         if (aPlant->mRow >= mTargetRow && aPlant->mRow <= mTargetRow + 1 && aPlant->mPlantCol >= 5)
         {
-            aPlant->Squish();
+            aPlant->Squish(this);
         }
     }
 

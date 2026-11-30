@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 947,
+  "role": "preview",
+  "prefab": "Resources/Plants/SpruceShooter/UltimateSpruce/UltimateSprucepreview.prefab",
+  "output": "models/59e2d5ceb331422711111d00",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "bcde592a28e0006d68b97bd3220a813a69e95631500ea362b50a6d0527372d81",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.23913419991731644
+}

@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 60,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/ProjectileZombie.prefab",
+  "output": "models/04e4adc5b9e8edc06feaa1e9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 3,
+    "4": 3,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "95": 1,
+    "212": 2
+  },
+  "status": "StrictArt",
+  "modelSha256": "e90fc0aa7b4e17d5bd4478a6104bf99a25f1c21d01f4f5a8c5538c714820a04e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 3,
+  "sprites": 2,
+  "clips": 0,
+  "sourceInputs": 11,
+  "textureLinks": 1,
+  "seconds": 0.13226250000298023
+}

@@ -1,3 +1,4 @@
+#include "FusionNativePortal41.h"
 #include "FusionNativeGeneratedKernel41.h"
 #include "FusionGeneratedKernel41Rules.h"
 #include "FusionGeneratedProjectile41Callbacks.h"
@@ -20,7 +21,7 @@
 #include "../../LawnApp.h"
 namespace LawnFusion {
 bool EnsureNativeGeneratedKernel41Effects(Board* b,uint16_t kind)
-{return kind==55?EnsureNativeSourceEffect269(b,44):kind==202?EnsureNativeSourceEffect269(b,24):FindGeneratedKernel41(kind)!=nullptr;}
+{return kind==55||kind==113||kind==140?EnsureNativeSourceEffect269(b,44):kind==226?EnsureNativeSourceEffect269(b,27):kind==202?EnsureNativeSourceEffect269(b,24):FindGeneratedKernel41(kind)!=nullptr;}
 bool IsNativeGeneratedKernel41(const Projectile* p)
 {const auto* d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&FindGeneratedKernel41(d->kind)&&
  NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
@@ -43,7 +44,9 @@ struct KernelFacade41 {
   if(!z)return false;
   const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
   const auto known=[&](FusionControlOperation41 op){return FusionZombieControlPolicy41(d->kind,op)!=FusionControlVirtual41::Held;};
-  if(kind==55&&!known(FusionControlOperation41::Buttered))return false;
+  if((kind==55||kind==226||((kind==113||kind==140)&&NativeSource41ZombieIsSmall(z)))&&!known(FusionControlOperation41::Buttered))return false;
+  if((kind==113||kind==140)&&!NativeSource41ZombieIsSmall(z)&&!CanApplyNativeSource41ZombieBeSmall(z,.7f))return false;
+  if((kind==225||kind==226)&&!CanSetNativeSourceEmbered41(z))return false;
   if(kind==201||kind==202){if(!known(FusionControlOperation41::SetCold)||!known(FusionControlOperation41::SetFreeze)||FrozenDamage()<0)return false;}
   if(kind==220&&!CanApplyNativeSource41Jala(z))return false;
   return CanApplyNativeSourceProjectileDamage41(p,z,(kind==201||kind==202)?5:4,(kind==201||kind==202)?FrozenDamage():damage,report,false);
@@ -66,6 +69,10 @@ struct KernelFacade41 {
    if((kind==201||kind==202)&&prefrozen&&int64_t(raw)==int64_t(damage)*4)LawnNet::NetTrace("SMOKE_KERNEL_G3_FROZEN kind=%u projectile=%u target=%u token=%u base=%d raw=%d prefrozen=1 multiplier=4 actualCall=1",kind,id,zid,token,damage,raw);
   }
  }
+ void SmallButter(){if(!LiveFullUid())return;if(auto*z=Z()){
+  if(NativeSource41ZombieIsSmall(z))ApplyNativeFusionButter(z,150,true);
+  else ApplyNativeSource41ZombieBeSmall(z,.7f);}}
+ void EmberAfterRetirement(){if(SameBoard()&&!app->NetIsClient())if(auto*z=Z())SetNativeSourceEmbered41(z,false);}
  void RetireFullUid(){if(auto* p=P())p->Die();}
 };
 }
@@ -80,7 +87,16 @@ bool ApplyNativeGeneratedKernel41Impact(Projectile* p,Zombie* z)
  // Refusal is consumed, never retried through the old2.3 Kernel callback.
  if(!n.BindingsReady())return true;
  GetNativeProjectileData(p)->hitLatched=true;
- if(z)(void)LawnFusionGenerated41::DispatchGeneratedKernel41Hit(data->kind,n);else(void)LawnFusionGenerated41::DispatchGeneratedKernel41Land(data->kind,n);
+ if(n.kind==113||n.kind==140){
+  if(z){n.SourceFixedSound(100);n.SourceEffect(44);n.Damage(n.damage,4,n.report,false);n.SmallButter();n.RetireFullUid();}
+  else (void)LawnFusionGenerated41::Projectile55Land(n);
+ }else if(n.kind==225||n.kind==226){
+  if(n.kind==226){n.SourceFixedSound(100);n.SourceEffect(27);}
+  else n.SourceSoundRange(98,100);
+  if(z){n.Damage(n.damage,4,n.report,false);if(n.kind==226)n.Butter(400,true);}
+  n.RetireFullUid();if(z)n.EmberAfterRetirement();
+ }else if(z)(void)LawnFusionGenerated41::DispatchGeneratedKernel41Hit(n.kind,n);
+ else(void)LawnFusionGenerated41::DispatchGeneratedKernel41Land(n.kind,n);
  return true;
 }
 bool NativeGeneratedKernel41Contact(Projectile* p)

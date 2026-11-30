@@ -1,6 +1,9 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeHostileProjectile.h"
+#include "FusionNativeJackbox309Bridge.h"
+#include "FusionNativeZombies.h"
+#include <climits>
 #include "FusionNativeSnowGun363.h"
 #include "FusionHostileProjectileRules.h"
 #include "FusionBasePlantRules.h"
@@ -19,6 +22,7 @@
 #include "FusionNative.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeBasePlants.h"
 #include "FusionNativeUmbrellaBatch.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeEffects269.h"
@@ -85,7 +89,7 @@ struct SourceCherry41
     {if(target)selected=PlantRef(target);}
     bool Same()const {const auto* c=app&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial?GetNativeContext(board):nullptr;return c&&c->epoch==epoch;}
     Projectile* P()const {if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);const auto* d=GetNativeProjectileData(p);
-        return p&&p->mNetId==id&&!p->mDead&&d&&d->kind==3&&d->sourceRevision41&&d->sourceMovingWay41==8? p:nullptr;}
+        return p&&p->mNetId==id&&!p->mDead&&d&&d->kind==3&&d->sourceRevision41&&(d->sourceMovingWay41==8||(d->sourceShootByZombie41&&(d->sourceMovingWay41==0||d->sourceMovingWay41==6)))? p:nullptr;}
     bool Playing()const {auto* p=P();return p&&!app->NetIsClient()&&!p->mNetGhost&&!board->mPaused&&CanApplyNativeFusionGameplay(board);}
     CherryTarget41 PlantRef(Plant* p)const {const auto* d=GetNativePlantData(p);return p&&d?CherryTarget41{board->mPlants.DataArrayGetID(p),d->instanceToken,p->mNetId}:CherryTarget41{};}
     CherryTarget41 ZombieRef(Zombie* z)const {const auto* d=GetNativeSourceZombieData(z);return z&&d?CherryTarget41{board->mZombies.DataArrayGetID(z),d->instanceToken,z->mNetId}:CherryTarget41{};}
@@ -164,7 +168,8 @@ struct SourceCherry41
     bool Preflight()const
     {
         if(!Playing()||!PrepareNativeSourceSuperCherry41(board)||!std::isfinite(x)||!std::isfinite(y))return false;
-        const auto* d=GetNativeProjectileData(P());if(d->specialType!=13||!d->isZombieBullet||raw!=60||report!=-1)return false;
+        const auto* d=GetNativeProjectileData(P());if(!d->isZombieBullet||report!=-1)return false;
+        if(!(d->specialType==13&&raw==60)&&!(d->sourceShootByZombie41&&!d->specialType&&(raw==300||raw==1000||raw==1800)))return false;
         std::vector<CherryTarget41> plants,zombies;if(!Gather(plants,zombies))return false;
         if(auto* target=PlantAt(selected)){plants.push_back(selected);Plant* q=nullptr;while(board->mPlants.IterateNext(q))
             if(q!=target&&!q->mDead&&q->mIsOnBoard&&GetNativePlantData(q)&&FusionSuperCherryCollateralCell(q->mPlantCol-target->mPlantCol,q->mRow-target->mRow))plants.push_back(PlantRef(q));}
@@ -206,12 +211,31 @@ bool SourceSuperCherryImpact41(Projectile* p,Plant* target,bool contact)
 
 }
 
+Projectile* CreateNativeSourceNpcCherry41(Zombie* z,int row,float x,float y,int raw,uint8_t status)
+{
+    const auto* parent=GetNativeSourceZombieData(z);
+    if(!z||!parent||!SourceGatlingPaper41Kind(parent->kind)||!FusionUsesSource41Zombie(parent->kind)||z->mDead||z->mNetGhost||
+       !z->mBoard||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(z->mBoard)||
+       row!=z->mRow||!std::isfinite(x)||!std::isfinite(y)||(raw!=300&&raw!=1000&&raw!=1800)||(status!=0&&status!=6))return nullptr;
+    NativeProjectileData d;d.kind=3;d.damage=raw;d.isZombieBullet=!z->mMindControlled;
+    if(!PrepareNativeProjectileSource41(d,-1,z->IsWalkingBackwards()?0:6))return nullptr;
+    d.sourceShootByZombie41=true;d.sourceBulletStatus41=status;
+    if(!NativeProjectileMetadataValid(d,PROJECTILE_PEA,MOTION_STRAIGHT)||!EnsureNativeProjectileVisuals(z->mBoard,3)||
+       !PrepareNativeSourceSuperCherry41(z->mBoard)||z->mBoard->mProjectiles.mSize>=z->mBoard->mProjectiles.mMaxSize)return nullptr;
+    auto* p=z->mBoard->AddProjectile(int(x-20),int(y-20),z->mRenderOrder-1,row,PROJECTILE_PEA);if(!p)return nullptr;
+    p->mMotionType=MOTION_STRAIGHT;p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mShadowY=y;
+    p->mVelX=float((d.sourceMovingWay41==0?1:-1)*.06*kFusionBasePixelsX);p->mVelY=p->mVelZ=p->mAccZ=0;
+    p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mRotation=p->mRotationSpeed=0;
+    if(!AttachNativeProjectile(z->mBoard,p,d)){p->Die();return nullptr;}
+    LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(RandRangeInt(3,4)),.5f);return p;
+}
 bool PrepareNativeSourceSuperCherry41(Board* b)
 {return NativeSourceDamage41WorldSupported(b)&&EnsureNativeNpc41Effect(b,14)&&LawnNet::NetSourceSound284Ready(b->mApp,40);}
 
 bool IsNativeSourceSuperCherryProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
+    if(d&&d->kind==3&&d->sourceRevision41&&d->sourceShootByZombie41&&d->isZombieBullet)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(d&&d->kind==3&&NativeProjectileValidationDamage369(*d)==300&&d->isZombieBullet&&d->goldAttracted&&(d->specialType==4||d->specialType==5))
         return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     return d&&d->isZombieBullet&&(FusionSuperCherryProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),
@@ -247,7 +271,7 @@ bool UpdateNativeSourceSuperCherryProjectile(Projectile* p,NativeSuperCherryCont
     {
         const auto* target=GetNativePlantData(plant);
         if(!target||plant->mDead||plant->mPlantHealth<=0||
-            !FusionSuperCherryPlantCollides(target->kind,p->mRow,plant->mRow,NativeSourcePlantColliderEnabled(plant))||
+            (target->kind==1456&&FusionUsesSource41Plant(1456)?(p->mRow!=plant->mRow||!NativeSourcePlantColliderEnabled(plant)||NativeSourceSeaChomper41Short(plant)):!FusionSuperCherryPlantCollides(target->kind,p->mRow,plant->mRow,NativeSourcePlantColliderEnabled(plant)))||
             !Touches(rect,plant->GetPlantRect()))continue;
         if(TryReflectNativeSuperCherryProjectile(p,plant))return true;
         contact(p,SelectNativeSuperCherryPlantTarget(p,plant),true);
@@ -304,22 +328,48 @@ bool UpdateNativeSuperCherryStart(Projectile* p)
     return true;
 }
 
+namespace {
+void BlackJackbox233Curse41(Plant*p){SetNativeSourcePlantCurse41(p,10.f,false);}
+bool BlackJackbox233Impact41(Projectile*p,int row)
+{
+ const auto*d=GetNativeProjectileData(p);if(!d||d->kind!=233||!d->sourceRevision41)return false;
+ auto*b=p->mBoard;auto*app=p->mApp;const auto*c=GetNativeContext(b);if(!c||d->hitLatched||p->mDead)return true;
+ const auto uid=b->mProjectiles.DataArrayGetID(p);const auto id=p->mNetId;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=c->epoch;
+ NativeJackbox300Explosion e;e.ownerId=id;e.ownerToken=uid;e.sourceKind=253;e.row=row;e.controlled=!d->isZombieBullet;e.renderOrder=p->mRenderOrder;e.centerX=e.shadowX=p->mPosX+20;e.centerY=e.shadowY=p->mPosY+p->mPosZ+20;
+ e.capturedZombieDamage41=e.capturedPlantDamage41=d->damage;e.plantAfter41=BlackJackbox233Curse41;
+ if(!CanEmitNativeSourceZombieExplosion343(b,e,nullptr,21))return true;GetNativeProjectileData(p)->hitLatched=true;
+ if(!EmitNativeSourceZombieExplosion343(b,e,21))return true;
+ if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+ p=b->mProjectiles.DataArrayTryToGet(uid);if(p&&!p->mDead&&p->mNetId==id)p->Die();return true;
+}
+}
+Projectile* CreateNativeSourceBlackJackbox233(Zombie*z,float x,float y)
+{
+ const auto*d=GetNativeSourceZombieData(z);if(!z||!d||d->kind!=253||!FusionUsesSource41Zombie(253)||z->mDead||!NativeSourceDamage41WorldSupported(z->mBoard))return nullptr;
+ auto*b=z->mBoard;const int attack=GetNativeSourceZombieBiteDamage(z,50);if(attack<0||attack>INT_MAX/20)return nullptr;
+ float tx=float(b->GetCellCenterX(z->mMindControlled?b->GetColumnCount()-1:0,z->mRow)),ty=float(b->GetPosYBasedOnRow(tx,z->mRow)+79);
+ if(!z->mMindControlled){Plant*q=nullptr;while(b->IteratePlants(q)){const auto*pd=GetNativePlantData(q);uint32_t tags=0;if(q->mDead||!q->mIsOnBoard||q->mRow!=z->mRow||!pd||!TryGetNativeSourcePlantTags41(q,tags)||(tags&(Source41Generated::Tag41_flyingPlant|Source41Generated::Tag41_potPlant)))continue;
+   if(!GetNativeBasePlantGroundAnchor(q,tx,ty))return nullptr;ty-=.75f*float(GetNativeFusionPixelsY(b));break;}}
+ const float gravity=14.715f*float(GetNativeFusionPixelsY(b))*.0001f;
+ return SpawnNativeSourcePlanarProjectile(b,233,z->mRow,attack*20,x,y,(tx-x)/150.f,(ty-y)/150.f-gravity*75.f,gravity,!z->mMindControlled,true);
+}
+
 bool IsNativeSourcePlanarProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
-    return IsNativeSnowBall363(p)||(d&&(d->kind==58||d->kind==59||FusionCatapultCherry343MetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType,d->isZombieBullet,p->mProjectileType,p->mMotionType))&&d->specialType==13);
+    return IsNativeSnowBall363(p)||(d&&(d->kind==58||d->kind==59||(d->sourceRevision41&&d->kind==233)||FusionCatapultCherry343MetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType,d->isZombieBullet,p->mProjectileType,p->mMotionType))&&d->specialType==13);
 }
 Projectile* SpawnNativeSourcePlanarProjectile(Board* b,uint16_t kind,int row,int damage,
     float x,float y,float vx,float vy,float gravity,bool hostile,bool source41)
 {
     if(!CanApplyNativeFusionGameplay(b)||b->mApp->NetIsClient()||row<0||row>=GetNativeFusionRowCount(b)||
-        (kind!=58&&kind!=59&&kind!=3)||damage<=0||(kind==3&&(damage!=60||!hostile))||(kind==58&&!hostile)||(kind==59&&hostile)||
+        (kind!=58&&kind!=59&&kind!=3&&kind!=233)||(kind==233&&!source41)||damage<=0||(kind==3&&(damage!=60||!hostile))||(kind==58&&!hostile)||(kind==59&&hostile)||
         !std::isfinite(x)||!std::isfinite(y)||!std::isfinite(vx)||!std::isfinite(vy)||
         !std::isfinite(gravity)||gravity<=0||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
     if(source41&&!NativeSourceDamage41WorldSupported(b))return nullptr;
     const uint16_t visuals[]={kind};std::string error;
     if(!EnsureNativeVisuals(b,{},visuals,&error))return nullptr;
-    const auto type=kind==58?PROJECTILE_BASKETBALL:kind==3?PROJECTILE_PEA:PROJECTILE_MELON;
+    const auto type=kind==58?PROJECTILE_BASKETBALL:kind==3||kind==233?PROJECTILE_PEA:PROJECTILE_MELON;
     auto* p=b->AddProjectile(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,type);
     if(!p)return nullptr;
     NativeProjectileData data;data.kind=kind;data.damage=damage;data.specialType=13;data.isZombieBullet=hostile;
@@ -327,6 +377,7 @@ Projectile* SpawnNativeSourcePlanarProjectile(Board* b,uint16_t kind,int row,int
     // Actual source NPC emitter has NoPlant reportType; never manufacture a
     // parent plant identity. The physical legacy representative remains13.
     if(source41&&!PrepareNativeProjectileSource41(data,-1,8)){p->Die();return nullptr;}
+    if(kind==233)data.sourceShootByZombie41=true;
     if(!AttachNativeProjectile(b,p,data)){p->Die();return nullptr;}
     p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;
     p->mVelX=vx;p->mVelY=vy;p->mVelZ=0;p->mAccZ=gravity;
@@ -378,6 +429,7 @@ bool UpdateNativeSourcePlanarProjectile(Projectile* p)
                 if(plant->mDead||!plant->mIsOnBoard||plant->mPlantHealth<=0||plant->mRow!=p->mRow||
                     !target||target->kind==254||!NativeSourcePlantColliderEnabled(plant)||!Touches(rect,plant->GetPlantRect()))continue;
                 if(TryInterceptNativeUmbrella(p,plant))return true;
+                if(GetNativeProjectileData(p)->kind==233)return BlackJackbox233Impact41(p,plant->mRow);
                 if(SourceBasketballPlantImpact41(p,plant))return true;
                 data=GetNativeProjectileData(p);
                 if(data->kind==3)
@@ -392,7 +444,7 @@ bool UpdateNativeSourcePlanarProjectile(Projectile* p)
                 LawnNet::NetTrace("Fusion native hostile plant hit projectile=%u plant=%u damage=%d tick=%d",p->mNetId,plant->mNetId,damage,b->mMainCounter);
                 p->Die();return true;
             }
-            if(data->kind==3)
+            if(data->kind==3||data->kind==233)
             {
                 Zombie* z=nullptr;
                 while(b->mZombies.IterateNext(z))
@@ -401,6 +453,7 @@ bool UpdateNativeSourcePlanarProjectile(Projectile* p)
                     if(z->mDead||!z->mMindControlled||z->mRow!=p->mRow||GetNativeFusionZombieHealth(z)<=0||
                        !FusionDayZombie273ProjectileCanHit(status)||NativeWater268ZombieCaptured(z)||
                        (GetNativeZombie313Semantics(z,target)&&!target.colliderEnabled)||!Touches(rect,z->GetZombieRect()))continue;
+                    if(data->kind==233)return BlackJackbox233Impact41(p,z->mRow);
                     QueueNativeSuperCherryStart(p,nullptr,false);
                     return true;
                 }
@@ -408,15 +461,17 @@ bool UpdateNativeSourcePlanarProjectile(Projectile* p)
         }
         else
         {
+            if(data->kind==233){Zombie*z=nullptr;while(b->IterateZombies(z)){NativeZombie313Semantics target;const int status=GetNativeFusionZombieStatus(z);if(z->mDead||z->mMindControlled||z->mRow!=p->mRow||GetNativeFusionZombieHealth(z)<=0||!FusionDayZombie273ProjectileCanHit(status)||NativeWater268ZombieCaptured(z)||(GetNativeZombie313Semantics(z,target)&&!target.colliderEnabled)||!Touches(rect,z->GetZombieRect()))continue;return BlackJackbox233Impact41(p,z->mRow);}}
             Zombie* zombie=nullptr;
             while(b->mZombies.IterateNext(zombie))
                 if(!zombie->mDead&&!zombie->mMindControlled&&zombie->mBodyHealth>0&&zombie->mRow==p->mRow&&
-                    Touches(rect,zombie->GetZombieRect())&&ApplyNativeUmbrellaProjectileImpact(p,zombie))return true;
+                    Touches(rect,zombie->GetZombieRect())&&data->kind!=233&&ApplyNativeUmbrellaProjectileImpact(p,zombie))return true;
         }
     }
     // The source tests the moving root against LandY+.5 only while falling.
     if(shot.velocityY>0&&shot.y>p->mShadowY-.5*GetNativeFusionPixelsY(b))
     {
+        if(data->kind==233)return BlackJackbox233Impact41(p,p->mRow);
         if(data->kind==3){QueueNativeSuperCherryStart(p,nullptr,false);return true;}
         if(data->kind==59)ApplyNativeUmbrellaProjectileImpact(p,nullptr);
         if(!p->mDead)p->Die();

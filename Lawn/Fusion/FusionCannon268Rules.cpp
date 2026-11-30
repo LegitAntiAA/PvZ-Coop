@@ -1,5 +1,8 @@
 #include "FusionCannon268Rules.h"
+#include "FusionSourceCannon41Rules.h"
+#include "FusionCatalog.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -45,7 +48,15 @@ const FusionShooterTimingProfile charges[]={
     {1123,36,chargeReady,1.2,2,true,0xffff,"charge"},{915,36,chargeReady,1.2,2,true,0xffff,"charge"}};
 }
 const FusionCannon268Profile* FindFusionCannon268Profile(uint16_t kind)
-{for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
+{
+    static const auto source=[] {
+        auto result=std::to_array(profiles);
+        for(auto& p:result)if(SourceCannon41Kind(p.kind))if(const auto* d=FusionFindPlant(p.kind);d&&d->hasStats)
+        {p.damage=d->damage;p.health=d->maxHealth;p.sunCost=d->sunCost;p.rechargeSeconds=d->rechargeSeconds;p.attackIntervalSeconds=d->attackIntervalSeconds;}
+        return result;
+    }();
+    for(size_t i=0;i<std::size(profiles);++i)if(profiles[i].kind==kind)return FusionUsesSource41Plant(kind)&&SourceCannon41Kind(kind)?&source[i]:&profiles[i];return nullptr;
+}
 const FusionShooterTimingProfile* FindFusionCannon268Timing(uint16_t kind,bool charge)
 {
     if(charge){for(const auto& p:charges)if(p.kind==kind)return &p;}
@@ -108,7 +119,7 @@ bool TryGetFusionCannon268DoomDamage(int base,float body,int armor,int& damage)
     damage=static_cast<int>(result);return true;
 }
 bool IsFusionCannon268Way14(uint16_t kind)
-{return kind==65||kind==68||kind==69||kind==73||kind==83||kind==84;}
+{return kind==65||kind==68||kind==69||kind==73||kind==83||kind==84||(kind==184&&FusionUsesSource41Plant(304));}
 bool FusionCannon268RotationValid(float rotation)
 {return rotation==kFusionCannon268UpRotation||rotation==kFusionCannon268DownRotation;}
 double FusionCannon268LandingProbe(uint16_t kind)

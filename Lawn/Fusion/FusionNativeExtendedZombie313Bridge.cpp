@@ -1,3 +1,4 @@
+#include "FusionNativePortal41.h"
 #include "FusionNativeQuickJackson367.h"
 #include "FusionSourceRootQing369.h"
 #include "FusionNativeQing208.h"
@@ -145,6 +146,7 @@ bool Resources(Board* b,uint16_t kind,std::string* e)
     if(kind==40){effects={54,63,64};sounds={8,9,43,53,54,55,72,73,77};if(!CanCreateNativeEquipmentVisual(b,FusionEquipmentType::Machine))return Reject("Source40 possible Machine equipment resource unavailable before type RNG.",e);SpecialZombie269CrashPlan plan;if(!TryPlanSpecialZombie269Crash(40,0,false,false,0,plan))return Reject("Shared source CrashEntity40 policy not integrated yet.",e);}
     if(kind==213)effects={11};
     if(kind==25||kind==29)sounds={77,86};
+    if(FusionSourceKirovA41Kind(kind)){effects={34,41};sounds={3,4,43,83};if(kind==328){const uint16_t children[]={206};if(!EnsureNativeSourceZombieClosure280(b,children,e))return false;}}
     if(kind==26){effects={34,41};sounds={3,4,43,76,92};}
     for(auto k:effects)if(!FxReady(b,k,e))return false;for(auto k:sounds)if(!LawnNet::NetSourceSound284Ready(b->mApp,k))return Reject("Extended313 genuine source sound unavailable.",e);
     Zombie* z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&!GetNativeSourceZombieData(z))return Reject("Extended313 source world contains an untyped NPC.",e);
@@ -164,7 +166,7 @@ bool Input(Zombie* z,NativeExtendedZombie313Input& out)
     float low=0,top=0;if(!NativeSourceBounds313(z->mBoard,low,i.sourceRightBoundary,top))return false;
     const auto* row=GetNativeZombieGarlicData(z);i.changingRow=row&&row->phase==GarlicActionPhase::Moving;
     float factor=0;if(!TryGetFusionZombieStatusSpeedFactor(d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,row&&FusionGarlicStopsWalking(*row)&&!NativeSourceDeathIgnoresGarlic313(z),factor))return false;
-    i.sourceSpeed=d->originSpeed*factor*s->uniqueSpeed*GetNativeWater268GrapSpeedFactor(z);
+    i.sourceSpeed=NativeSourcePortaled41(z)?0:d->originSpeed*factor*s->uniqueSpeed*GetNativeWater268GrapSpeedFactor(z);
     i.inWater=z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL;i.slope=z->mBoard->StageHasRoof();
     i.factoryAxisColumn=z->mBoard->PixelToGridX(int(z->mPosX+40),int(z->mPosY));
     // Ordinary source worlds: no IZE/Eve/Travel/script variants are admitted.
@@ -300,13 +302,13 @@ bool Preflight(Zombie* z,NativeExtendedZombie313Operation op,std::string* e)
     return true;
 }
 bool EventPreflight(Zombie* z,FusionSourceGraph313Event ev,std::string* e)
-{if(FusionDriver363Kind(Kind(z)))return CanDriver363GraphEvent(z,ev,e);if(Kind(z)==49&&ev==FusionSourceGraph313Event::Shoot)return CanShootNativeSnowGun363(z,e);if(FusionGroundShooter343Kind(Kind(z))&&ev==FusionSourceGraph313Event::Shoot)return CanShootNativeGround343(z,e);auto op=NativeExtendedZombie313Operation::Particle;switch(ev){case FusionSourceGraph313Event::Throw:op=NativeExtendedZombie313Operation::Throw;break;case FusionSourceGraph313Event::Crash:op=Kind(z)==26?NativeExtendedZombie313Operation::KirovCrash:NativeExtendedZombie313Operation::Hammer;break;case FusionSourceGraph313Event::Bomb:op=NativeExtendedZombie313Operation::KirovBomb;break;default:break;}return Preflight(z,op,e);}
+{if(FusionSourceKirovA41Kind(Kind(z))){if(ev==FusionSourceGraph313Event::Crash)return CanRetireNativeSourceZombie313(z,0,e);return ev==FusionSourceGraph313Event::Shoot;}if(FusionDriver363Kind(Kind(z)))return CanDriver363GraphEvent(z,ev,e);if(Kind(z)==49&&ev==FusionSourceGraph313Event::Shoot)return CanShootNativeSnowGun363(z,e);if(FusionGroundShooter343Kind(Kind(z))&&ev==FusionSourceGraph313Event::Shoot)return CanShootNativeGround343(z,e);auto op=NativeExtendedZombie313Operation::Particle;switch(ev){case FusionSourceGraph313Event::Throw:op=NativeExtendedZombie313Operation::Throw;break;case FusionSourceGraph313Event::Crash:op=Kind(z)==26?NativeExtendedZombie313Operation::KirovCrash:NativeExtendedZombie313Operation::Hammer;break;case FusionSourceGraph313Event::Bomb:op=NativeExtendedZombie313Operation::KirovBomb;break;default:break;}return Preflight(z,op,e);}
 bool GraphParameters(Zombie* z,FusionSourceGraph313Parameters& p)
-{NativeExtendedZombie313Input i;auto* s=EditNativeExtendedZombie313(z);if(!s||!Input(z,i))return false;p.speed=i.sourceSpeed;p.attacking=z->mIsEating;if(Kind(z)==49)p.wait=NativeSnowGun363Shooting(z);if(Kind(z)==114)p.wait=z->mShieldType==SHIELDTYPE_NONE;return true;}
+{NativeExtendedZombie313Input i;auto* s=EditNativeExtendedZombie313(z);if(!s||!Input(z,i))return false;p.speed=i.sourceSpeed;p.attacking=z->mIsEating;if(FusionJacksonA41Kind(Kind(z)))p.wait=NativeJacksonA41NeedsDancer(z);if(Kind(z)==49)p.wait=NativeSnowGun363Shooting(z);if(Kind(z)==114)p.wait=z->mShieldType==SHIELDTYPE_NONE;return true;}
 bool GraphEvent(Zombie* z,FusionSourceGraph313Event ev,int32_t n){if(FusionDriver363Kind(Kind(z)))return Driver363GraphEvent(z,ev);if(Kind(z)==208&&(ev==FusionSourceGraph313Event::StartQuickMove||ev==FusionSourceGraph313Event::QuickMoveOver||ev==FusionSourceGraph313Event::Bite||ev==FusionSourceGraph313Event::Destroy))return QEvent369(z,ev);if(Kind(z)==49&&ev==FusionSourceGraph313Event::Shoot)return ShootNativeSnowGun363(z);if(FusionGroundShooter343Kind(Kind(z))&&ev==FusionSourceGraph313Event::Shoot)return ShootNativeGround343(z);return DispatchNativeExtendedZombie313Event(z,ev,n,GetNativeExtendedZombie313Hooks());}
-bool RootDelta(Zombie* z,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out){if(FusionFinish363Kind(Kind(z)))return SourceRootDeltaFinish363(Kind(z),state,a,b,out);if(FusionDriver363Kind(Kind(z))){out=0;return true;}return Kind(z)==208?SourceRootDeltaQing369(208,state,a,b,out):Kind(z)==49?SourceRootDeltaSnowGun363(49,state,a,b,out):FusionSnowZombie363Kind(Kind(z))?SourceRootDeltaSnow363(Kind(z),state,a,b,out):FusionGroundShooter343Kind(Kind(z))?SourceRootDeltaGround343(Kind(z),state,a,b,out):FusionExtendedZombie347Kind(Kind(z))?SourceRootDelta347(Kind(z),state,a,b,out):SourceRootDelta313(Kind(z),state,a,b,out);}
+bool RootDelta(Zombie* z,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out){if(FusionSourceKirovA41Kind(Kind(z)))return SourceKirovA41Root(Kind(z),state,a,b,out);if(FusionFinish363Kind(Kind(z)))return SourceRootDeltaFinish363(Kind(z),state,a,b,out);if(FusionDriver363Kind(Kind(z))){out=0;return true;}return Kind(z)==208?SourceRootDeltaQing369(208,state,a,b,out):Kind(z)==49?SourceRootDeltaSnowGun363(49,state,a,b,out):FusionSnowZombie363Kind(Kind(z))?SourceRootDeltaSnow363(Kind(z),state,a,b,out):FusionGroundShooter343Kind(Kind(z))?SourceRootDeltaGround343(Kind(z),state,a,b,out):FusionExtendedZombie347Kind(Kind(z))?SourceRootDelta347(Kind(z),state,a,b,out):SourceRootDelta313(Kind(z),state,a,b,out);}
 bool MoveRoot(Zombie* z,double source)
-{const auto* s=GetNativeExtendedZombie313(z);if(!s||!std::isfinite(source))return false;const double delta=source*kFusionBasePixelsX*z->mScaleZombie*(s->rootFlip?-1:1);if(!std::isfinite(z->mPosX+delta))return false;z->mPosX+=float(delta);z->mX=int(z->mPosX);return true;}
+{if(Kind(z)==57)if(const auto*s=GetNativeExtendedZombie313(z);s&&s->sourceStatus==31)return true;const auto* s=GetNativeExtendedZombie313(z);if(!s||!std::isfinite(source))return false;const double delta=source*kFusionBasePixelsX*z->mScaleZombie*(s->rootFlip?-1:1);if(!std::isfinite(z->mPosX+delta))return false;z->mPosX+=float(delta);z->mX=int(z->mPosX);return true;}
 bool NullExit(Zombie*,uint8_t,uint8_t){return false;}
 bool MachineDeath(Zombie* z,uint8_t type)
 {

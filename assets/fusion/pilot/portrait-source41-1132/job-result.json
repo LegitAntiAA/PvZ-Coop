@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1132,
+  "role": "preview",
+  "prefab": "Resources/Plants/CobCannon/MelonCannon/MelonCannonpreview.prefab",
+  "output": "models/182acbaf3bbd1c356c8658ec",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9114fbc843f3517bf24eedac1b61cb10671b3d3271004d0644af5a3a5f96eb0c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19926109979860485
+}

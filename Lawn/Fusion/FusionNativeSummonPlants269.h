@@ -5,6 +5,7 @@
 class Plant;class Zombie;class Coin;class Projectile;class Board;
 namespace LawnFusion
 {
+struct NativeSourceBlastAfter41;
 bool IsNativeSummonPlants269(const Plant*);
 bool InitializeNativeSummonPlants269(Plant*);
 bool UpdateNativeSummonPlants269(Plant*);
@@ -38,7 +39,7 @@ void ApplyNativeSummonPlants269CherryArea(Board*,float x,float y,int row);
 // variant2 Explode300/radius1.5. Source particle slots2/14 use native FX here.
 // sourceFromType=-1 retains the legacy branch. Source callbacks pass their
 // actual parent kind and captured raw damage; preflight is query-only.
-bool CanApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType,int capturedDamage=-1);
-bool ApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType=-1,int capturedDamage=-1);
+bool CanApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr);
+bool ApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType=-1,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr);
 }
 #endif

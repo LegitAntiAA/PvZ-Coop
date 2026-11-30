@@ -1,4 +1,13 @@
 #include "FusionNativeRollingActors269.h"
+#include "FusionSourceWheat41Pools.generated.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativeDroppedCards269.h"
+#include "FusionNativeEffects269.h"
+#include "FusionPlantTags41.h"
+#include "FusionNativeFire.h"
+#include <cmath>
+#include <limits>
 #include "FusionNative269RemainderCallbacks.h"
 #include "FusionNative.h"
 #include "FusionNativePlacement.h"
@@ -157,5 +166,180 @@ Plant* NativeWheat269Replace(Plant* p)
 void NativeWheat269ApplyMaterial(Plant* p)
 {
     if(Host(p))LawnNet::NetTrace("Fusion Wheat269 material NotAvailable id=%u sourceWheatColorModeGated=1",p->mNetId);
+}
+
+namespace
+{
+struct WheatWorld41
+{
+    LawnApp* app;Board* board;uint64_t serial;uint32_t epoch;
+    explicit WheatWorld41(Board* b):app(b->mApp),board(b),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch){}
+    bool Same()const
+    {
+        if(!app||app->mBoard!=board||!serial||GetNativeContextLifetimeSerial41(board)!=serial)return false;
+        const auto* c=GetNativeContext(board);return c&&c->epoch==epoch&&!c->adventureTeardown;
+    }
+};
+struct WheatPlant41
+{
+    WheatWorld41 world;uint32_t uid,token;uint16_t kind;
+    explicit WheatPlant41(Plant* p):world(p->mBoard),uid(p->mBoard->mPlants.DataArrayGetID(p)),
+        token(GetNativePlantData(p)->instanceToken),kind(GetNativePlantData(p)->kind){}
+    Plant* Resolve()const
+    {
+        if(!world.Same())return nullptr;auto* p=world.board->mPlants.DataArrayTryToGet(uid);const auto* d=GetNativePlantData(p);
+        return p&&!p->mDead&&d&&d->kind==kind&&d->instanceToken==token?p:nullptr;
+    }
+};
+bool SourceWheatRunning41(Plant* p)
+{
+    return Host(p)&&Present(p)&&!p->mBoard->mPaused&&!p->mBoard->mTimeStopCounter&&
+        p->mApp->mGameScene==SCENE_PLAYING&&CanApplyNativeFusionGameplay(p->mBoard)&&NativeSourceWheat41WorldSupported(p->mBoard);
+}
+bool SourceWheatEnemies41(const Plant* p)
+{
+    const auto* c=GetNativeContext(p->mBoard);
+    // The existing source Adventure ledger counts actual birth/death/MC, not
+    // HP or a wave timer. Validation boards use their real native population.
+    if(c->sourceCampaign41Enabled)return c->adventureEnemyCount>0;
+    return NativeWheat269CanAdvance(p);
+}
+Plant* WheatFactory41(const WheatWorld41& world,int col,int row,uint16_t kind)
+{
+    if(!world.Same())return nullptr;
+    NativePlantData incoming;incoming.kind=kind;incoming.owner=LawnNet::NET_SHARED_OWNER;
+    // Source SetPlant creates a fresh world actor. There is no packet debit,
+    // forged paid lineage, inherited health, or filtered second RNG draw.
+    Plant* child=TrySpawnNativeFusionPlant(world.board,col,row,incoming);
+    if(child)return child;
+    if(!world.Same())return nullptr;
+    const float x=float(world.board->GetCellCenterX(col,row));
+    const float y=float(world.board->GridToPixelY(col,row)+50);
+    auto* card=CreateNativeDroppedCard269(world.board,kind,0,x,y);
+    LawnNet::NetTrace("Fusion SourceWheat41 selectedFactoryUnavailable kind=%u cardCreated=%d noReroll=1",kind,card?1:0);
+    return nullptr;
+}
+bool WheatPosition41(Plant* p,float& x,float& y)
+{return GetNativeSourcePlantNodePoint(p,"",x,y);}
+bool SourceWheatTransform41(Plant* p,NativeWheat269State state)
+{
+    const auto pool=SourceWheat41Pool(state.wheatType41);
+    float x=0,y=0;if(pool.empty()||!WheatPosition41(p,x,y)||!EnsureNativeSourceEffect269(p->mBoard,11))return false;
+    const WheatPlant41 parent(p);const int col=p->mPlantCol,row=p->mRow,order=p->mRenderOrder;
+    // Actual WheatUpdate4D5CB0: virtual Die1, direct FX11, then the SINGLE
+    // uniform draw from the complete loader-ordered source pool.
+    p->Die(1);
+    if(!parent.world.Same())return true;
+    (void)SpawnNativeSourceEffect269(parent.world.board,11,x,y-float(.5*GetNativeFusionPixelsY(parent.world.board)),order,true);
+    if(!parent.world.Same())return true;
+    const int draw=RandRangeInt(0,int(pool.size())-1);const uint16_t kind=pool[size_t(draw)];
+    auto* child=WheatFactory41(parent.world,col,row,kind);
+    if(!child||!parent.world.Same())return true;
+    const WheatPlant41 born(child);auto* next=EditNativeWheat269State(child,true);
+    if(!next)return true;
+    // SetPlant/Start has already run on this actual child. Preserve its own
+    // initial time (e.g. a fresh ObsidianWheat's30), then copy ONLY wheatType.
+    next->source41=true;next->wheatType41=state.wheatType41;next->isFromWheat=true;
+    if(born.Resolve())NativeWheat269ApplyMaterial(child);
+    LawnNet::NetTrace("Fusion SourceWheat41 transform source=%u token=%u type=%u draw=%d pool=%u chosen=%u child=%u sourceMain=%d",
+        parent.uid,parent.token,unsigned(state.wheatType41),draw,unsigned(pool.size()),kind,born.uid,FusionUsesSource41Plant(kind)?1:0);
+    return true;
+}
+int SourceImitateHealth41(int before,float factor)
+{
+    const float f=float(before)*factor;
+    const int add=!std::isfinite(f)||double(f)<-2147483648.||double(f)>=2147483648.?
+        (std::numeric_limits<int32_t>::min)():int(f);
+    const int64_t sum=int64_t(before)+add;
+    return sum>2147483647?int(sum-4294967296LL):sum< -2147483648LL?int(sum+4294967296LL):int(sum);
+}
+bool SourceImitateTransform41(Plant* p,const NativeWheat269State state)
+{
+    auto* b=p->mBoard;const uint16_t oldKind=GetNativePlantData(p)->kind;
+    std::vector<uint16_t> choices;Plant* q=nullptr;
+    // Actual Get1x1Plants list order, WITHOUT a native-readiness filter.
+    while(b->IteratePlants(q))
+    {
+        const auto* d=GetNativePlantData(q);
+        if(!q||q->mDead||!q->mIsOnBoard||!d||q->mPlantCol!=p->mPlantCol||q->mRow!=p->mRow||d->kind==oldKind)continue;
+        uint32_t tags=0;int attack=0;
+        if(!TryGetNativeSourcePlantTags41(q,tags)||!GetNativeSourceAttackDamage41(q,attack))
+            return false; // Unknown live mutable facts refuse the operation before RNG.
+        const uint32_t excluded=Source41Generated::Tag41_flyingPlant|Source41Generated::Tag41_waterPlant|
+            Source41Generated::Tag41_pumpkinPlant|Source41Generated::Tag41_potPlant;
+        if((q->mPlantMaxHealth>300||attack!=0)&&!(tags&excluded))choices.push_back(d->kind);
+    }
+    if(choices.empty()){if(auto* s=EditNativeWheat269State(p))s->effect100Remaining41=3.f;return false;}
+    float x=0,y=0;if(!EnsureNativeSourceEffect269(b,11)||!WheatPosition41(p,x,y)||state.count41==(std::numeric_limits<int32_t>::max)())return false;
+    const WheatPlant41 parent(p);const int col=p->mPlantCol,row=p->mRow,order=p->mRenderOrder;
+    // Source3F1BE0 draws a real same-cell kind BEFORE Die1/SetPlant.
+    const int draw=RandRangeInt(0,int(choices.size())-1);const uint16_t kind=choices[size_t(draw)];
+    p->Die(1);if(!parent.world.Same())return true;
+    auto* child=WheatFactory41(parent.world,col,row,kind);if(!child||!parent.world.Same())return true;
+    const WheatPlant41 born(child);
+    // key18 belongs to the transformed child's actual class, not to303.
+    // Explicit unsupported non-source child logic is not relabelled Source41.
+    if(!SetNativeSourceImitateWheat18_41(child,state.count41))
+    {LawnNet::NetTrace("Fusion SourceImitate41 selectedChildModifierUnavailable kind=%u uid=%u noReroll=1",kind,born.uid);return true;}
+    if(!(child=born.Resolve()))return true;
+    const float factor=.5f+float(state.count41)*.1f;
+    child->mPlantMaxHealth=SourceImitateHealth41(child->mPlantMaxHealth,factor);
+    child->mPlantHealth=SourceImitateHealth41(child->mPlantHealth,factor);
+    auto* next=EditNativeWheat269State(child,true);if(!next)return true;
+    next->source41=true;next->effect100Remaining41=30.f;next->count41=state.count41+1;
+    NativeWheat269ApplyMaterial(child);if(!(child=born.Resolve()))return true;
+    if(WheatPosition41(child,x,y))
+        (void)SpawnNativeSourceEffect269(parent.world.board,11,x,y-float(.5*GetNativeFusionPixelsY(parent.world.board)),order,true);
+    LawnNet::NetTrace("Fusion SourceImitate41 transform source=%u token=%u draw=%d chosen=%u child=%u count=%d key18=%.9g",
+        parent.uid,parent.token,draw,kind,born.uid,state.count41+1,1.f+float(state.count41)*.3f);
+    return true;
+}
+}
+bool SourceWheat41Kind(uint16_t kind){return kind==240||kind==253||kind==303;}
+bool NativeSourceWheat41WorldSupported(const Board* b)
+{return Current(b)&&NativeSourceDamage41WorldSupported(b);}
+bool InitializeNativeSourceWheat41(Plant* p)
+{
+    const auto* d=GetNativePlantData(p);
+    if(!d||!FusionUsesSource41Plant(d->kind)||!SourceWheat41Kind(d->kind)||!NativeSourceWheat41WorldSupported(p->mBoard))return false;
+    if(!Host(p))return true;
+    const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
+    if(auto* existing=EditNativeWheat269State(p);existing&&existing->source41)return true;
+    auto* s=EditNativeWheat269State(p,true);if(!s)return false;*s={};s->source41=true;
+    if(d->kind==303)s->effect100Remaining41=3.f;
+    else {s->wheatType41=d->kind==240?2:1;s->isFromWheat=true;s->wheatTime=d->kind==240?30.f:0.f;}
+    // Actual240 prefab recover=false. Ordinary profile excludes the separate
+    // BoardGame1/WheatProtection fast-start branches, never guessed from waves.
+    p->mPlantHealth=p->mPlantMaxHealth=def->maxHealth;p->SetSleeping(false);p->mWakeUpCounter=0;
+    p->mLaunchCounter=p->mStateCountdown=p->mShootingCounter=p->mDoSpecialCountdown=0;p->mState=STATE_NOTREADY;
+    auto* edit=GetNativePlantData(p);edit->animationSpeed=RandRangeFloat(.9f,1.1f);edit->idleSeconds=0;edit->shootSeconds=-1;
+    edit->productionTicks=edit->pendingProductionTicks=0;return true;
+}
+bool UpdateNativeSourceWheat41(Plant* p)
+{
+    auto* s=EditNativeWheat269State(p);if(!s||!s->source41||!NativeWheat269StateValid(*s))return false;
+    if(!SourceWheatRunning41(p)||s->lastTick==p->mBoard->mMainCounter)return false;
+    s->lastTick=p->mBoard->mMainCounter;
+    // Effect100.OnUpdate is independent of the wheat/enemy/Animator gate.
+    if(s->effect100Remaining41>=0)
+    {
+        const float remaining=s->effect100Remaining41-.01f;
+        s->effect100Remaining41=(std::max)(0.f,remaining);
+        if(remaining<0&&SourceImitateTransform41(p,*s))return true;
+    }
+    if(p->mDead)return true;
+    // A failed query consumed no actor/RNG; reacquire because no map reference
+    // is allowed to outlive a recursive factory/death callback.
+    s=EditNativeWheat269State(p);if(!s||!s->source41)return false;
+    if(s->wheatType41&&GetNativePlantData(p)->animationSpeed>0&&SourceWheatEnemies41(p))
+    {
+        s->wheatTime=s->wheatTime+.01f;
+        if(s->wheatTime>31.f)
+        {
+            s->wheatTime=(std::min)(32.f,s->wheatTime);
+            return SourceWheatTransform41(p,*s);
+        }
+    }
+    return false;
 }
 }

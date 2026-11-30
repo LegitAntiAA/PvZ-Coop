@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 215,
+  "role": "preview",
+  "prefab": "Resources/Plants/BucketPlant/MachineShardPlantpreview.prefab",
+  "output": "models/bc748c7c58ab5346fcf02d69",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "7b7642633289ddac02918403d1b8cd9d3c7e08c57d748f12e0eb37ac0827cb16",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.027846800163388252
+}

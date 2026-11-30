@@ -26,10 +26,15 @@ bool QueryNativeSourceAttack41(const Plant*,SourceAttack41View&);
 // Capture actual current source attack at emission, including key27/Jala/self modifiers.
 bool GetNativeSourceAttackDamage41(const Plant*,int& damage);
 bool SetNativeSourceAttackModifier27_41(Plant*,float value);
+// Actual TorchSea Summon: permanent key54 +1 capped11, not a timed lease.
+bool GrowNativeSourceSeaShroom41(Plant*);
+bool SetNativeSourceImitateWheat18_41(Plant*,int32_t count);
+bool SetNativeSourceAttackDamage41(Plant*,int value);
 bool PrepareNativeSource930Shot41(Plant*,SourceAttackEmission41&);
 bool PrepareNativeSource1425Shot41(Plant*,SourceAttackEmission41&);
 bool ApplyNativeSource1425Scared41(Plant*);
 bool AddNativeSourceJalaCornLease41(Plant*,float sourceSeconds);
+bool AddNativeSourceSunRepairLease31_41(Plant*);
 bool StepNativeSourceAttack41(Plant*,float sourceDelta,float resolvedWorkSpeed,bool advanceCountdown);
 // Explicit source adapters, never an implicit successful/no-op default. Caller
 // supplies the real source Shootable, parent AnimShoot event/counter dispatch,

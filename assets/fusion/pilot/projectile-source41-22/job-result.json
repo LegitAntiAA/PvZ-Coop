@@ -1,0 +1,75 @@
+{
+  "id": 22,
+  "enumName": "Bullet_blackPuff",
+  "binding": {
+    "id": 22,
+    "enumName": "Bullet_blackPuff",
+    "resourceKey": "Bullet/Prefabs/Bullet_blackPuff",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_blackPuff.prefab",
+    "prefabSha256": "cdc82beb6a5b0b312b0675fd74e4a15e947deced16b94dd26f2b20e22af793d9",
+    "prefabGuid": "61d6e924ca207ae438bb38cd165d57c9",
+    "rootBindings": [
+      {
+        "className": "Bullet_blackPuff",
+        "parentClass": "Bullet",
+        "scriptGuid": "01724025e3ab59c4d2e3e8016f1bef8b",
+        "script": "Scripts/Assembly-CSharp/Bullet_blackPuff.cs",
+        "scriptSha256": "415235e5696cfee89e1ced85c1dd5464855b1332bb06e961e0f212b4aa7f67b5",
+        "scriptMetaSha256": "18664d136f38eb9575ae0395a6e947c6387d9733b83bf10dde534a476ed41489",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_blackPuff",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/22",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "DeferredPS",
+  "modelSha256": "b69d109a63acaa70b686a5dfea6f5e11219e6957098fe7287f3151530d503ced",
+  "nodes": 2,
+  "sprites": 1,
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_blackPuff",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 5,
+  "seconds": 0.050256900023669004
+}

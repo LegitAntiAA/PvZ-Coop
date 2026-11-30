@@ -1,5 +1,10 @@
+#include "FusionAnimation.h"
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionNativeEffects269.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeShooterTiming.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeZombies.h"
@@ -40,16 +45,16 @@ bool Overlaps(const Sexy::Rect& a, const Sexy::Rect& b)
     return a.mX <= b.mX + b.mWidth && a.mX + a.mWidth >= b.mX &&
         a.mY <= b.mY + b.mHeight && a.mY + a.mHeight >= b.mY;
 }
+bool SourceNut41(const Projectile*p)
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==2||d->kind==232);}
 bool SourceChomperBlock41(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==4&&(d->sourceFromType41==1011||d->sourceFromType41==1452)&&d->sourceMovingWay41==10&&FusionUsesSource41Plant(uint16_t(d->sourceFromType41));}
+{const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&((d->kind==4&&(d->sourceFromType41==1011||d->sourceFromType41==1452))||(d->kind>=4&&d->kind<=6&&d->sourceFromType41==1013))&&d->sourceMovingWay41==10&&FusionUsesSource41Plant(uint16_t(d->sourceFromType41));}
 bool SourceChomperBlockTouches41(const Projectile* p,Zombie* z)
 {
- float x=0,y=0;FusionRollingRect box;
- if(!GetNativeRollingProjectileCenter(p,x,y)||!TryMakeFusionRollingRect(4,x,y,box))return false;
- const double ratio=GetNativeFusionPixelsY(p->mBoard)/kFusionRollingPixelsY;box.y=y+(box.y-y)*ratio;box.height*=ratio;
- std::array<MiasmaPoint41,8> points;uint8_t count=0;bool enabled=false,touches=false;
- return QueryNativeMiasmaRootCollider41(z,points,count,enabled)&&enabled&&
-  FusionShulkBoxPolygon41(box.x,box.y,box.x+box.width,box.y+box.height,{points.data(),count},touches)&&touches;
+ FusionAnimationBoxCollider303 box;std::array<MiasmaPoint41,4> shot;std::array<MiasmaPoint41,8> points;uint8_t count=0;bool enabled=false;
+ if(!GetNativeSourceProjectileBox41(p,box)||!QueryNativeMiasmaRootCollider41(z,points,count,enabled)||!enabled)return false;
+ for(unsigned i=0;i<4;++i)shot[i]={float(p->mPosX+20+box.corners[i][0]*kFusionBasePixelsX),float(p->mPosY+p->mPosZ+20-box.corners[i][1]*GetNativeFusionPixelsY(p->mBoard))};
+ return SourceMine41PolygonsTouch({shot.data(),4},{points.data(),count});
 }
 bool Expired(Projectile* projectile)
 {
@@ -57,7 +62,7 @@ bool Expired(Projectile* projectile)
     if (!GetNativeRollingProjectileCenter(projectile, x, y)) return true;
     Board* board = projectile->mBoard;
     const double sourceX = (x - board->GetCellCenterX(0,0)) / kFusionRollingPixelsX - 4.8;
-    if(GetNativeProjectileData(projectile)->kind==6)
+    if(GetNativeProjectileData(projectile)->kind==6||SourceNut41(projectile))
     {
         const double py=GetNativeFusionPixelsY(board),pitch=GetNativeFusionRowCount(board)==6?85.:100.;
         const double sourceY=2.3-(y-(board->GridToPixelY(0,0)+50))/py;
@@ -73,7 +78,7 @@ bool Expired(Projectile* projectile)
 bool IsNativeRollingProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
-    if(SourceChomperBlock41(projectile))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
+    if(SourceChomperBlock41(projectile)||SourceNut41(projectile))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     return data && !data->sunOnHit && projectile->mProjectileType == PROJECTILE_PEA &&
         ((data->kind==2&&NativeProjectileValidationDamage369(*data)==20&&!data->specialType)||
         ((data->kind==4||data->kind==5||data->kind==6)&&NativeProjectileValidationDamage369(*data)==80&&data->specialType==1));
@@ -81,6 +86,14 @@ bool IsNativeRollingProjectile(const Projectile* projectile)
 
 bool NativeRollingProjectileCanHit(const Projectile* projectile, Zombie* zombie)
 {
+    if(SourceNut41(projectile)){
+        const auto*d=GetNativeSourceZombieData(zombie);if(!zombie||!d||zombie->mDead||zombie->mNetGhost||zombie->mBoard!=projectile->mBoard||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||
+            !FusionRollingProjectileCanHit(GetNativeFusionZombieStatus(zombie),zombie->mRow==projectile->mRow,zombie->mMindControlled,false,GetNativeFusionZombieHealth(zombie)))return false;
+        float x=0,y=0;FusionRollingRect box;if(!GetNativeRollingProjectileCenter(projectile,x,y)||!TryMakeFusionRollingRect(2,x,y,box))return false;
+        const double ratio=GetNativeFusionPixelsY(projectile->mBoard)/kFusionRollingPixelsY;box.y=y+(box.y-y)*ratio;box.height*=ratio;
+        std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touch=false;
+        return QueryNativeMiasmaRootCollider41(zombie,points,count,active)&&active&&FusionShulkBoxPolygon41(box.x,box.y,box.x+box.width,box.y+box.height,{points.data(),count},touch)&&touch;
+    }
     if(SourceChomperBlock41(projectile))
     {
         const auto* d=GetNativeSourceZombieData(zombie);
@@ -144,6 +157,9 @@ void CreateNativeRollingProjectile(Plant* plant, Projectile* projectile)
         !projectile || projectile->mNetGhost || projectile->mBoard != plant->mBoard) return;
     float x = 0, ground = 0;
     NativeProjectileData bullet; bullet.kind = 2;
+    if(FusionUsesSource41Plant(data->kind)){
+        if(!GetNativeSourceAttackDamage41(plant,bullet.damage)||!PrepareNativeProjectileSource41(bullet,data->kind,1)||!MarkNativeSourceCapturedAttack41(bullet,plant)){projectile->Die();return;}
+    }
     if (!plant->GetShadowCenter(x, ground) || !AttachNativeTravelProjectile369(plant,projectile,bullet))
     { projectile->Die(); return; }
     const float centerX = static_cast<float>(x + .785 * kFusionRollingPixelsX);
@@ -178,9 +194,9 @@ bool GetNativeRollingProjectileRect(const Projectile* projectile, Sexy::Rect& re
     if (!IsNativeRollingProjectile(projectile)) return false;
     float x = 0, y = 0;
     FusionRollingRect bounds;
-    if (!GetNativeRollingProjectileCenter(projectile, x, y) || !TryMakeFusionRollingRect(GetNativeProjectileData(projectile)->kind,x, y, bounds))
+    if (!GetNativeRollingProjectileCenter(projectile, x, y) || !TryMakeFusionRollingRect(GetNativeProjectileData(projectile)->kind==232?2:GetNativeProjectileData(projectile)->kind,x, y, bounds))
     { rect = Sexy::Rect(0,0,0,0); return true; }
-    if(GetNativeProjectileData(projectile)->kind==6)
+    if(GetNativeProjectileData(projectile)->kind==6||SourceNut41(projectile))
     {const double ratio=GetNativeFusionPixelsY(projectile->mBoard)/kFusionRollingPixelsY;bounds.y=y+(bounds.y-y)*ratio;bounds.height*=ratio;}
     const int left = static_cast<int>(std::floor(bounds.x)), top = static_cast<int>(std::floor(bounds.y));
     rect = Sexy::Rect(left, top, static_cast<int>(std::ceil(bounds.x + bounds.width)) - left,
@@ -192,7 +208,7 @@ bool UpdateNativeRollingProjectileMotion(Projectile* projectile)
 {
     if (!IsNativeRollingProjectile(projectile)) return false;
     if (Host(projectile) && !AdvanceFusionRollingMotion(
-        {projectile->mVelX, projectile->mAccZ, GetNativeProjectileData(projectile)->kind==2?kFusionRollingRadiansPerTick:0.0f},
+        {projectile->mVelX, projectile->mAccZ, (GetNativeProjectileData(projectile)->kind==2||GetNativeProjectileData(projectile)->kind==232)?kFusionRollingRadiansPerTick:0.0f},
         projectile->mPosX, projectile->mPosZ, projectile->mVelZ, projectile->mRotation)) projectile->Die();
     return true;
 }
@@ -208,10 +224,10 @@ bool HandleNativeRollingProjectileCollision(Projectile* projectile)
     std::vector<ZombieID> targets;
     Zombie* zombie = nullptr;
     while (projectile->mBoard->IterateZombies(zombie))
-        if (NativeRollingProjectileCanHit(projectile, zombie) && (SourceChomperBlock41(projectile)||Overlaps(rect, zombie->GetZombieRect())))
+        if (NativeRollingProjectileCanHit(projectile, zombie) && (SourceChomperBlock41(projectile)||SourceNut41(projectile)||Overlaps(rect, zombie->GetZombieRect())))
             targets.push_back(projectile->mBoard->ZombieGetID(zombie));
     for (ZombieID id : targets)
-        if (auto* target = projectile->mBoard->ZombieTryToGet(id)) projectile->DoImpact(target);
+        if (auto* target = projectile->mBoard->ZombieTryToGet(id)) {projectile->DoImpact(target);if(projectile->mDead)break;}
     return true;
 }
 
@@ -219,9 +235,9 @@ bool ApplyNativeRollingProjectileImpact(Projectile* projectile, Zombie* zombie)
 {
     if (!IsNativeRollingProjectile(projectile)) return false;
     if (!Host(projectile) || !NativeRollingProjectileCanHit(projectile, zombie)) return true;
-    if(SourceChomperBlock41(projectile))
+    if(SourceChomperBlock41(projectile)||SourceNut41(projectile))
     {
-        const auto shot=*GetNativeProjectileData(projectile);
+        const bool nut=SourceNut41(projectile);const auto shot=*GetNativeProjectileData(projectile);const bool knock=SourceChomperBlock41(projectile)&&(shot.kind==5||shot.kind==6);
         if(!CanApplyNativeSourceProjectileDamage41(projectile,zombie,0,shot.damage,shot.sourceFromType41,false))return true;
         auto* app=projectile->mApp;auto* board=projectile->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
         const uint32_t pid=board->mProjectiles.DataArrayGetID(projectile),zid=board->mZombies.DataArrayGetID(zombie);
@@ -235,10 +251,12 @@ bool ApplyNativeRollingProjectileImpact(Projectile* projectile, Zombie* zombie)
         (void)ApplyNativeSourceProjectileDamage41(projectile,zombie,0,shot.damage,shot.sourceFromType41,false);
         if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
         if(auto* target=board->mZombies.DataArrayTryToGet(zid))
-            if(const auto* current=GetNativeSourceZombieData(target);current&&QueryNativeSource41ArmorFacts(target,facts))material=TryPlanGarlic177ImpactSound41(current->kind,facts,sound);
-        app->AddTodParticle(x,y,order+1,PARTICLE_PEA_SPLAT);LawnNet::NetBroadcastParticle(app,x,y,order+1,PARTICLE_PEA_SPLAT);
+            if(const auto* current=GetNativeSourceZombieData(target);current&&QueryNativeSource41ArmorFacts(target,facts)){material=TryPlanGarlic177ImpactSound41(current->kind,facts,sound);if(knock)ApplyNativeSourceCaltropKnockBack41(target,.25f);}
+        if(!nut)SpawnNativeSourceEffect269(board,12,x,y,order+1,true);else {app->AddTodParticle(x,y,order+1,PARTICLE_PEA_SPLAT);LawnNet::NetBroadcastParticle(app,x,y,order+1,PARTICLE_PEA_SPLAT);}
         if(material)for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(app,static_cast<uint16_t>(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1.f);
-        return true; // Source SetPenetrationTime uses INT_MAX; one hit per fullUID.
+        if(nut)if(auto*p=board->mProjectiles.DataArrayTryToGet(pid);p&&!p->mDead)
+            if(FusionProjectileHitCount(GetNativeContext(board)->rollingHits,pid)>=size_t(shot.sourcePierceMaxHits41))p->Die();
+        return true; // Actual source Nut/232 callback is Type0 + PS7 + material sound, no Warm.
     }
     auto* context = GetNativeContext(projectile->mBoard);
     const uint32_t projectileId = projectile->mBoard->mProjectiles.DataArrayGetID(projectile);

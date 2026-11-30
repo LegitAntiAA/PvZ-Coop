@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeHypno269.h"
 #include "FusionNative.h"
@@ -5,6 +6,7 @@
 #include "FusionNativeEquipment.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeShooterTiming.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeFire.h"
@@ -63,10 +65,12 @@ bool Acquire(Plant* p)
 void Emit(Plant* plant)
 {
     auto* d=GetNativePlantData(plant);auto* b=plant->mBoard;uint16_t payload=0;int damage=0;
-    if(!TryGetFusionHypno269Projectile(d->kind,80,GetNativeHypno269PlantLevel(plant),payload,damage)||
+    int actualAttack=80;if(FusionUsesSource41Plant(d->kind)&&!GetNativeSourceAttackDamage41(plant,actualAttack))return;
+    if(!TryGetFusionHypno269Projectile(d->kind,actualAttack,GetNativeHypno269PlantLevel(plant),payload,damage)||
         b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,payload))return;
     float x=0,y=0;if(!GetNativeSourcePlantNodePoint(plant,"Shoot",x,y))return;x+=float(.1*kFusionBasePixelsX);
     NativeProjectileData data;data.kind=payload;data.damage=damage;data.specialType=0;
+    if(FusionUsesSource41Plant(d->kind)&&(!PrepareNativeProjectileSource41(data,d->kind,0)||!MarkNativeSourceCapturedAttack41(data,plant)))return;
     const auto type=NativeProjectileMetadataType(data);const auto motion=NativeProjectileMetadataMotion(data);
     if(!NativeProjectileMetadataValid(data,type,motion))return;
     auto* projectile=b->AddProjectile(int(x-20),int(y-20),plant->mRenderOrder-1,plant->mRow,type);if(!projectile)return;
@@ -77,7 +81,7 @@ void Emit(Plant* plant)
     projectile->mDamageRangeFlags=plant->GetDamageRangeFlags(WEAPON_PRIMARY);
     if(!AttachNativeTravelProjectile369(plant,projectile,data)){projectile->Die();return;}
     if(d->batchShotCount<uint32_t((std::numeric_limits<int>::max)()))++d->batchShotCount;
-    plant->mApp->PlayFoley(FOLEY_THROW);
+    if(FusionUsesSource41Plant(d->kind))LawnNet::NetPlaySourceSound284(plant->mApp,57,.5f,1);else plant->mApp->PlayFoley(FOLEY_THROW);
     LawnNet::NetTrace("Fusion Hypno269 emit source=%u token=%u kind=%u projectile=%u payload=14 damage=%d status=%u shotStatus=%u x=%.9g y=%.9g tick=%d",
         plant->mNetId,d->instanceToken,d->kind,projectile->mNetId,damage,d->batchMode,d->batchBagCount,x,y,b->mMainCounter);
 }
@@ -94,20 +98,26 @@ bool InitializeNativeHypno269Plant(Plant* p)
     if(!IsNativeHypno269Plant(p)||!Host(p))return false;auto* d=GetNativePlantData(p);
     if(!InitializeNativeShooterTiming(p,*FindFusionHypno269TimingProfile(d->kind),true))return false;
     p->mPlantHealth=p->mPlantMaxHealth=300;p->mState=STATE_READY;p->mShootingCounter=0;
-    p->mStateCountdown=d->kind==924?-100:0;d->productionTicks=p->mStateCountdown;
+    p->mStateCountdown=d->kind==924&&!FusionUsesSource41Plant(924)?-100:0;d->productionTicks=p->mStateCountdown;
+    if(d->kind==924&&FusionUsesSource41Plant(924)){d->sourceAttribute41={true,0,-1,0,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};}
     d->pendingProductionTicks=0;d->batchMode=0;d->batchBagCount=0;d->batchShotCount=d->batchRageTicks=0;return true;
 }
 void UpdateNativeHypno269Phase(Plant* p)
 {
     if(!IsNativeHypno269Plant(p)||!Playing(p)||p->mDead)return;auto* d=GetNativePlantData(p);
-    if(d->kind==924&&p->mStateCountdown==0){d->batchMode=0;p->mStateCountdown=-100;}
+    if(d->kind==924&&!FusionUsesSource41Plant(924)&&p->mStateCountdown==0){d->batchMode=0;p->mStateCountdown=-100;}
     d->productionTicks=d->kind==924?p->mStateCountdown:0;
     if(const auto* profile=GetNativeHypno269Timing(p))UpdateNativeShooterPhase(p,*profile);
+}
+namespace {
+bool SourceUltimateHypnoExpired41(const NativePlant41Key&key)
+{auto*p=ResolveNativeAttributePlant41(key);if(!p)return false;GetNativePlantData(p)->batchMode=0;return true;}
 }
 bool UpdateNativeHypno269Plant(Plant* p)
 {
     if(!IsNativeHypno269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
-    if(--p->mLaunchCounter<0)
+    if(d->kind==924&&FusionUsesSource41Plant(924)){NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;AdvanceNativeAttributeClock41(p,.01f,SourceUltimateHypnoExpired41);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}
+    if(AdvanceNativeSourceAttackCounter41(p)<0)
     {
         auto cycle=*FindFusionHypno269TimingProfile(d->kind);
         cycle.attackIntervalSeconds=float(p->mLaunchRate)*.01f;
@@ -132,7 +142,8 @@ bool DispatchNativeHypno269Shot(Plant* p)
 }
 bool CanUseNativeHypno269Item(const Plant* p)
 {
-    const auto* d=GetNativePlantData(p);return Host(p)&&!p->mDead&&d&&d->kind==924&&
+    const auto* d=GetNativePlantData(p);if(d&&d->kind==924&&FusionUsesSource41Plant(924))return Host(p)&&!p->mDead&&NativePlantSourceAttribute41Valid(*d)&&(d->batchMode==0||d->batchMode==4||d->batchMode==5)&&std::isfinite(d->sourceAttribute41.remaining+30.f);
+    return Host(p)&&!p->mDead&&d&&d->kind==924&&
         (d->batchMode==0||d->batchMode==4||d->batchMode==5)&&(p->mStateCountdown==-100||p->mStateCountdown>=0)&&
         p->mStateCountdown<=(std::numeric_limits<int>::max)()-3000;
 }
@@ -140,7 +151,9 @@ bool TryUseNativeHypno269Item(Plant* p,Coin* item)
 {
     if(!CanUseNativeHypno269Item(p))return false;
     if(item&&(item->mBoard!=p->mBoard||!ConsumeNativeEquipment(item)))return false;
-    auto* d=GetNativePlantData(p);d->batchMode=d->batchMode?5:4;p->mStateCountdown+=3000;d->productionTicks=p->mStateCountdown;
+    auto* d=GetNativePlantData(p);
+    if(FusionUsesSource41Plant(924)){SourceAttributeClock41 next;if(!TryAssignSourceAttributeCountdown41(d->sourceAttribute41,d->sourceAttribute41.remaining+30.f,next))return false;d->sourceAttribute41=next;d->batchMode=d->batchMode?5:4;return true;}
+    d->batchMode=d->batchMode?5:4;p->mStateCountdown+=3000;d->productionTicks=p->mStateCountdown;
     LawnNet::NetTrace("Fusion Hypno269 charge source=%u token=%u status=%u attributeTicks=%d tick=%d",p->mNetId,d->instanceToken,d->batchMode,p->mStateCountdown,p->mBoard->mMainCounter);return true;
 }
 bool GetNativeHypno269ChargeNodes(const Plant* p,bool& first,bool& second)
@@ -158,7 +171,7 @@ bool GetNativeHypno269VisualLayers(const Plant* p,std::array<NativeHypno269Layer
 }
 bool IsNativeHypno269Projectile(const Projectile* p)
 {
-    const auto* d=GetNativeProjectileData(p);return d&&FusionHypno269ProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType)&&
+    const auto* d=GetNativeProjectileData(p);if(d&&d->sourceRevision41&&d->kind==14)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);return d&&FusionHypno269ProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType)&&
         p->mProjectileType==PROJECTILE_PUFF&&p->mMotionType==MOTION_STRAIGHT;
 }
 bool MoveNativeHypno269Projectile(Projectile* p)
@@ -212,8 +225,39 @@ bool SourceHypnoPea41Impact(Projectile*p,Zombie*z)
     return true;
 }
 
+namespace {
+bool SourcePuffLoveImpact41(Projectile*p,Zombie*primary)
+{
+    const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=14)return false;
+    if(!Playing(p)||p->mDead||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+    const auto shot=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mProjectiles.DataArrayGetID(p);
+    const auto current=[&](){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return static_cast<Projectile*>(nullptr);auto*q=b->mProjectiles.DataArrayTryToGet(uid);return q&&!q->mDead?q:nullptr;};
+    const int row=primary?primary->mRow:p->mRow;std::vector<uint32_t> ids;Zombie*z=nullptr;
+    while(b->IterateZombies(z)){
+        const auto*a=GetNativeSourceZombieData(z);const int status=GetNativeFusionZombieStatus(z);
+        if(z->mDead||!a||a->collisionLayer41!=MiasmaSourceLayer41::Zombie||status==44||!FusionPuffLove269CanSplash(status,z->mRow-row,z->mMindControlled,false)||!NativeSourceProjectileCircle41Touches(p,z,1.5f))continue;
+        if(!CanApplyNativeSourceProjectileDamage41(p,z,1,shot.damage,shot.sourceFromType41,false))return true;ids.push_back(b->mZombies.DataArrayGetID(z));
+    }
+    FusionSource41ImpactSoundPlan sound;FusionSource41ArmorFacts facts;const auto*pd=GetNativeSourceZombieData(primary);
+    if(!primary){sound.groups=1;sound.first[0]=0;sound.count[0]=3;}
+    else if(!pd||!QueryNativeSource41ArmorFacts(primary,facts)||!TryPlanGarlic177ImpactSound41(pd->kind,facts,sound))sound.groups=0;
+    for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1);
+    const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
+    app->AddTodParticle(x,y,p->mRenderOrder+1,PARTICLE_MIND_CONTROL);LawnNet::NetBroadcastParticle(app,x,y,p->mRenderOrder+1,PARTICLE_MIND_CONTROL);
+    for(auto zid:ids){if(!(p=current()))return true;z=b->mZombies.DataArrayTryToGet(zid);const auto*a=GetNativeSourceZombieData(z);if(!z||z->mDead||!a)continue;const auto token=a->instanceToken;
+        (void)ApplyNativeSourceProjectileDamage41(p,z,1,shot.damage,shot.sourceFromType41,false);if(!(p=current()))return true;z=b->mZombies.DataArrayTryToGet(zid);a=GetNativeSourceZombieData(z);if(!z||z->mDead||!a||a->instanceToken!=token)continue;
+        const float maximum=float(int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth);
+        if(maximum<=0)continue;const float ratio=std::clamp((GetNativeFusionZombieHealth(z)+float(z->mHelmHealth))/maximum,0.f,1.f);
+        const float chance=(std::min)(.25f,1.f-std::sqrt(ratio/.6f));
+        // Actual source consumes one Random.Range even when chance is negative.
+        if(RandRangeFloat(0,1)<chance){z->StopEating();z->StartMindControlled();}
+    }
+    if(auto*q=current())q->Die();return true;
+}
+}
 bool ApplyNativeHypno269ProjectileImpact(Projectile* p,Zombie* primary)
 {
+    if(SourcePuffLoveImpact41(p,primary))return true;
     if(SourceHypnoPea41Impact(p,primary))return true;
     if(!IsNativeHypno269Projectile(p))return false;if(!Playing(p)||p->mDead)return true;
     if(primary&&!NativeHypno269ProjectileCanHit(p,primary))return true;

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1306,
+  "role": "preview",
+  "prefab": "Resources/Plants/GatlingPea/HelmetGatling/HelmetGatlingpreview.prefab",
+  "output": "models/54af37761a8b6291133c9265",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "e56f1eeb4ac77fcccbf3328deb287971bd83350aac6cc158a9b3bfc3c63be34e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.16134150000289083
+}

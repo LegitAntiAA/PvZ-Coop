@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1403,
+  "role": "preview",
+  "prefab": "Resources/Plants/IceLotus/ThornsLotus/ThornsLotuspreview.prefab",
+  "output": "models/69eaaf1b18e5981d8acfb42f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "3c3a03e7fbe28f1ee13845cce872c85e3b38d5d27aa689c05f024902d4a1b139",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.1010179000440985
+}

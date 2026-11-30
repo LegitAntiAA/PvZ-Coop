@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 240,
+  "role": "runtime",
+  "prefab": "Resources/Plants/UniquePlants/Wheat/ObsidianWheatprefab.prefab",
+  "output": "models/87225bc9ace4b8500ba9a812",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 6,
+    "4": 6,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "103147696a5eed6bb00e3c499c2e1eddd2e32e1196a025f9eae5a78ba94a7302",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 6,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.19044469995424151
+}

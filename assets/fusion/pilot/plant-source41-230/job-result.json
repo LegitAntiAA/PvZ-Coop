@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 230,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_TowerPlant/Sunshroom/More/FireSunshroom_aprefab.prefab",
+  "output": "models/4a0a1ad745791fda5a43b59e",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "29c686af6922374c5b839175f5acf633fa12ea84536886567a27269a33017b33",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 8,
+  "clips": 0,
+  "sourceInputs": 25,
+  "textureLinks": 1,
+  "seconds": 0.24421529984101653
+}

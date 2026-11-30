@@ -11,6 +11,7 @@ bool InitializeNativeSpecialZombie269(Zombie*);
 float NativeSourceCoachPush41(const Zombie*);
 // Early UpdateActions and UpdateAnimSpeed hooks; the existing body Reanimation
 // is the only paper transition clock. Host mutation/client read-only pose.
+bool HandleNativeReturningPaper59BoardEdge(Zombie*);
 bool UpdateNativeSpecialZombie269(Zombie*);
 bool UpdateNativeSpecialZombie269Animation(Zombie*);
 bool BeginNativeSpecialZombie269PaperFall(Zombie*);

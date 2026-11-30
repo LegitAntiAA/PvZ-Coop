@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1081,
+  "role": "preview",
+  "prefab": "Resources/Plants/Starfruit/LanternStar/LanternStarpreview.prefab",
+  "output": "models/73d357387849291508b7b11c",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "5678fe4ad479ff1d78ace6c92d7e0cb48fdb0e608fec36a839ebd37b1f3b4665",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.21683210018090904
+}

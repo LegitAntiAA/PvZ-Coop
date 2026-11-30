@@ -42,6 +42,14 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
 {
     if(!s.instanceToken||s.ageTicks<0||s.nextShotAge<0||!std::isfinite(s.targetX)||!std::isfinite(s.targetY)||
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
+    if(s.family==NativeWorldRemainder269Family::JumpSun41)
+    {
+        if(s.parent.id||s.parent.token||s.parentDamage<0||s.nextShotAge||s.targetX||s.targetY||s.shots||s.type||s.ready||s.sun||
+           s.jumpTargets41.size()>65535||s.jumpCursor41>s.jumpTargets41.size()||s.jumpLive41>10||s.jumpSpeed41!=6.f)return false;
+        for(const auto& t:s.jumpTargets41)if(!t.id||!t.token)return false;
+        return true;
+    }
+    if(!s.jumpTargets41.empty()||s.jumpCursor41||s.jumpLive41||s.jumpSpeed41!=0)return false;
     if(s.family==NativeWorldRemainder269Family::LourFly)
     {
         if(s.ready&&int64_t(s.nextShotAge)>int64_t(s.ageTicks)+10)return false;

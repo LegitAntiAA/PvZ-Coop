@@ -19,6 +19,7 @@ struct FusionShooterTimingProfile;
 bool NativeSource41ZombieIsSmall(const Zombie* zombie);
 bool NativeSource41ZombieHasFirstArmor(const Zombie* zombie);
 int NativeSource41ZombieFirstArmorType(const Zombie* zombie);
+bool CanApplyNativeSource41ZombieBeSmall(const Zombie* zombie,float scale);
 bool ApplyNativeSource41ZombieBeSmall(Zombie* zombie,float scale);
 bool IsNativeLobber(const Plant* plant);
 bool TryActivateNativeGoldCabbage(Plant* plant);
@@ -28,6 +29,8 @@ void InitializeNativeLobber(Plant* plant);
 bool ResetNativeLobberLaunchCounter(Plant* plant);
 void BeginNativeLobberShot(Plant* plant, Zombie* target);
 void UpdateNativeLobberPhase(Plant* plant);
+//1196 ShootUpdate precedes its own timer288 step; consumes stock UpdateShooter.
+bool UpdateNativeSourceMelonFume1196(Plant*);
 Zombie* FindNativeLobberTarget(Plant* plant, int row);
 bool FireNativeLobberProjectile(Plant* plant);
 bool IsNativeLobberProjectile(const Projectile* projectile);

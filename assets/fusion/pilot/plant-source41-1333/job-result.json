@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1333,
+  "role": "runtime",
+  "prefab": "Resources/Plants/HypnoShroom/CherryHypno/CherryHypnoprefab.prefab",
+  "output": "models/e8094e53b0f63e5a797d9550",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "95": 1,
+    "212": 6
+  },
+  "status": "StrictArt",
+  "modelSha256": "cbcf7c20e9f28edebd281213c38065e9412b00b60ae0c66dde55df981295d339",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 9,
+  "sprites": 6,
+  "clips": 1,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 1.0741800998803228
+}

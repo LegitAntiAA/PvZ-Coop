@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1174,
+  "role": "preview",
+  "prefab": "Resources/Plants/Chomper/BigChomper/BigChomperpreview.prefab",
+  "output": "models/21636ca19827537e33dc6a05",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "6ad118fe416d9ef0cebe4c02303d4936e58d446580f2cbe20157a4f0649be777",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19929010001942515
+}

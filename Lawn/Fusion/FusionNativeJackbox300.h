@@ -1,7 +1,7 @@
 #pragma once
 #include "FusionJackbox300Rules.h"
 #include <string>
-class Zombie;class Board;class LawnApp;
+class Zombie;class Board;class LawnApp;class Plant;
 
 namespace LawnFusion
 {
@@ -34,6 +34,8 @@ struct NativeJackbox300Explosion
     bool controlled=false;
     // Lawnf.ZombieExplode4017D0 source operands. Native bridge projects the
     // source circle accurately; it must not substitute a native pixel circle.
+    int capturedZombieDamage41=1800,capturedPlantDamage41=1000000; // Actual Lawnf.ZombieExplode operands; defaults preserve legacy.
+    void (*plantAfter41)(Plant*)=nullptr; // Captured source Action<Plant>, host-only standalone payload.
     static constexpr float sourceRadius=2;
     static constexpr int plantDamage=1000000,zombieCharredDamage=1800,sourceDamageType=2;
 };

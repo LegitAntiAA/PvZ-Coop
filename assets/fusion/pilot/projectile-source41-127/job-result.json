@@ -1,0 +1,73 @@
+{
+  "id": 127,
+  "enumName": "Bullet_spruce",
+  "binding": {
+    "id": 127,
+    "enumName": "Bullet_spruce",
+    "resourceKey": "Bullet/Prefabs/Bullet_spruce",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_spruce.prefab",
+    "prefabSha256": "f9badd01ddefe116e7e4bdd59f5154d8c8a98e0845321c055bbeb5154608939d",
+    "prefabGuid": "05058199dd4bd8444b026e6f1a10fc62",
+    "rootBindings": [
+      {
+        "className": "Bullet_spruce",
+        "parentClass": "Bullet_pierce",
+        "scriptGuid": "19334df43e589c182e564582ae7f3d24",
+        "script": "Scripts/Assembly-CSharp/Bullet_spruce.cs",
+        "scriptSha256": "77b0e4a143650a26b85e2f475e0d3a16b23e7418a094196a9892a927a8abb8a3",
+        "scriptMetaSha256": "8d6757844cb59d8b4f59a8287a6f3d3e1b9bc0d224c38beb886622ef209d7527",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_spruce",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/127",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "4f369a36f0e51f23e7c8acf8005255dafc3d338b46fc73441c451c41a348b367",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_spruce",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 3.597,
+        "y": 0.209,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09645289997570217
+}

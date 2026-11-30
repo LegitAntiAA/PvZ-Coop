@@ -12,6 +12,10 @@ namespace LawnFusion
 struct NativeProjectileData;
 bool IsNativeSourceBlover41Plant(const Plant*);
 bool NativeSourceBlover41WorldSupported(const Board*);
+bool NativeSourceBlown41BlocksHorizontal(const Zombie*);
+bool CanAttachNativeSourceBlow41(const Zombie*);
+bool AttachNativeSourceBlow41(Zombie*);
+bool SetNativeSourceLoveEffect41(Zombie*,bool active);
 void UpdateNativeSourceBlows41(Zombie*);
 bool IsNativeFireAction(const Plant* plant);
 void InitializeNativeFireAction(Plant* plant);
@@ -19,6 +23,7 @@ void InitializeNativeFireAction(Plant* plant);
 // Caltrop family continue. No independent simulation/entity storage is owned.
 bool UpdateNativeFireAction(Plant* plant);
 void UpdateNativeFireActionPhase(Plant* plant);
+void StartNativeSourceCactusBlover41(Plant*);
 bool ApplyNativeFireActionSpecial(Plant* plant);
 void NativeFireActionPlantRemoving(Plant* plant,int sourceReason);
 bool NativeFireActionUntargetable(const Plant* plant);
@@ -36,6 +41,8 @@ bool ApplyNativeFireCaltropStrike(Plant* plant);
 bool CanEmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY);
 bool EmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY,int capturedAttack);
 void ApplyNativeSourceCaltropKnockBack41(Zombie*,float sourceDistance);
+// Actual slot78 RealKnockBack accepts signed distance and bypasses slot79 RET.
+bool ApplyNativeSourceRealKnockBack41(Zombie*,float sourceDistance);
 bool EmitNativeFireThree(Plant* plant, const NativeProjectileData* inherited = nullptr);
 void NativeFireConversionCommitted(Plant* plant);
 bool IsNativeFireActionProjectile(const Projectile* projectile);

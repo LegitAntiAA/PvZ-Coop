@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1248,
+  "role": "preview",
+  "prefab": "Resources/Plants/SunFlower/DoomSunflower/DoomSunflowerpreview.prefab",
+  "output": "models/2e2b2a5f67df2af9dcb946f3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b9b1ac0e1d0cf5353a3a803c145449437169008f2c56b9c099463faa92d3eeee",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.5224656001664698
+}

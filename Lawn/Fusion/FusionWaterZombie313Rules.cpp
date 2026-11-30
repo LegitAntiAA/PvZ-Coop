@@ -15,7 +15,7 @@ bool Range(uint16_t k,Phase p)
     if(k==16)return p==Phase::DriverIdle||p==Phase::DriverDamaged;
     if(k==17)return p>=Phase::SnorkelSwim&&p<=Phase::SnorkelDeath;
     if(FusionDolphin343Kind(k))return p>=Phase::DolphinRide&&p<=Phase::DolphinDeath;
-    if(k==20)return p>=Phase::DrownWalk&&p<=Phase::DrownDeath;
+    if(FusionDrown313Kind(k))return p>=Phase::DrownWalk&&p<=Phase::DrownDeath;
     return false;
 }
 bool Position(uint16_t k,Phase p,FusionZombieClipPosition& a,FusionZombieClipPosition& b)
@@ -29,6 +29,7 @@ bool Position(uint16_t k,Phase p,FusionZombieClipPosition& a,FusionZombieClipPos
 struct Key {float time,value,inSlope,outSlope;};
 struct Root {uint16_t kind;Phase phase;const Key* keys;size_t count;};
 #include "FusionWaterRoot313.inc"
+#include "FusionDrownA41Root.inc"
 double Sample(const Root& r,float time)
 {
     if(time<=r.keys[0].time)return r.keys[0].value;
@@ -47,7 +48,7 @@ constexpr Event events[]={
     {Phase::DrownThrow,.68333334f,Water313Throw},{Phase::DrownEat,.98333335f,Water313Bite},{Phase::DrownEat,2.f,Water313Bite},
     {Phase::DrownDeath,1.5f,Water313Fall},{Phase::DrownDeath,2.1666667f,Water313Destroy}};
 }
-bool FusionWaterZombie313Kind(uint16_t k){return k==16||k==17||k==19||k==20||k==27||FusionWaterShooter343Kind(k);}
+bool FusionWaterZombie313Kind(uint16_t k){return k==16||k==17||k==19||FusionDrown313Kind(k)||k==27||FusionWaterShooter343Kind(k);}
 bool FusionWaterZombie313SourceInWater(uint16_t k){return k==17||FusionDolphin343Kind(k);}
 bool TryGetFusionWaterZombie313Clip(uint16_t k,Phase p,FusionWaterZombie313Clip& out)
 {
@@ -73,6 +74,9 @@ bool TryGetFusionWaterZombie313Clip(uint16_t k,Phase p,FusionWaterZombie313Clip&
     case Phase::DrownDeath:c={"die","anim_death",2.1666667f,1.8f,false,true};break;
     default:return false;
     }
+    if(FusionDrownA41Kind(k))
+    {if(p==Phase::DrownThrow){c.seconds=k==315?2.0833333f:k==316?3.7833333f:23.5f;c.multiplier=k==317?1.2f:1.f;}
+     if(p==Phase::DrownEat&&k!=315)c.multiplier=1.5f;}
     out=c;return true;
 }
 bool FusionWaterZombie313ViewValid(uint16_t k,const FusionWaterZombie313View& v)
@@ -87,7 +91,7 @@ bool FusionWaterZombie313ViewValid(uint16_t k,const FusionWaterZombie313View& v)
     else if(v.driverSpeed||v.driverStage||!v.colliderEnabled)return false;
     if(k==17&&v.sourceStatus!=0&&v.sourceStatus!=1&&v.sourceStatus!=7)return false;
     if((FusionDolphin343Kind(k))&&v.sourceStatus!=0&&v.sourceStatus!=1&&v.sourceStatus!=8&&v.sourceStatus!=9)return false;
-    if(k==20&&v.sourceStatus>1)return false;
+    if(FusionDrown313Kind(k)&&v.sourceStatus>1&&!((FusionDrownA41Kind(k)||k==51)&&v.sourceStatus==30))return false;
     if(!v.transitionTotal&&(v.transitionElapsed||v.outgoingSourceSeconds||v.outgoing!=v.phase))return false;
 
     const auto zeroAnim=[](const LawnNet::NetZombieAnimState& a){return !a.mPresent&&!a.mDead&&!a.mFrameStart&&!a.mFrameCount&&a.mAnimTime==0&&a.mAnimRate==0&&!a.mLoopType&&!a.mLoopCount;};
@@ -101,18 +105,20 @@ bool FusionWaterZombie313ViewValid(uint16_t k,const FusionWaterZombie313View& v)
     if(!std::isfinite(h.mAnimTime)||h.mAnimTime<0||h.mAnimTime>1||!std::isfinite(h.mAnimRate)||std::abs(h.mAnimRate)>10000||
         h.mLoopType>5||!LawnNet::NetZombieAnimStateFitsFrames(h,65535))return false;
     if(!h.mPresent&&(h.mDead||h.mFrameStart||h.mFrameCount||h.mAnimTime||h.mAnimRate||h.mLoopType||h.mLoopCount))return false;
-    if(k==20&&(h.mPresent||v.auxiliaryActive||v.auxiliaryTransitionElapsed||v.auxiliaryTransitionTotal))return false;
+    if(FusionDrown313Kind(k)&&(h.mPresent||v.auxiliaryActive||v.auxiliaryTransitionElapsed||v.auxiliaryTransitionTotal))return false;
     if(k!=16&&(v.auxiliaryTransitionElapsed||v.auxiliaryTransitionTotal))return false;
     return true;
 }
 bool FusionWaterZombie313WireViewValid(uint16_t k,const FusionWaterZombie313View& v)
-{return FusionWaterZombie313ViewValid(k,v)&&(k==20?!v.auxiliary.mPresent:v.auxiliary.mPresent&&!v.auxiliary.mDead)&&(!FusionWaterShooter343Kind(k)||(v.shootClock343.mPresent&&!v.shootClock343.mDead));}
+{return FusionWaterZombie313ViewValid(k,v)&&(FusionDrown313Kind(k)?!v.auxiliary.mPresent:v.auxiliary.mPresent&&!v.auxiliary.mDead)&&(!FusionWaterShooter343Kind(k)||(v.shootClock343.mPresent&&!v.shootClock343.mDead));}
 bool InitializeFusionWaterZombie313View(uint16_t k,FusionWaterZombie313View& out)
 {
     FusionWaterZombie313View v;
     switch(k){case 16:v.phase=Phase::DriverIdle;v.driverSpeed=.8f;break;
         case 17:v.phase=Phase::SnorkelSwim;v.sourceStatus=7;break;
         case 19:case 27:case 113:case 214:v.phase=Phase::DolphinRide;v.sourceStatus=8;break;
+        case 315:case 316:case 317:v.phase=Phase::DrownWalk;v.sourceStatus=30;break;
+        case 51:v.phase=Phase::DrownWalk;v.sourceStatus=30;break;
         case 20:v.phase=Phase::DrownWalk;break;default:return false;}
     if(FusionWaterShooter343Kind(k)){const auto* g=FindFusionSourceGraph313(k);if(!g||g->layerCount!=3)return false;v.shoot343.state=v.shoot343.outgoing=g->layers[2].defaultState;}
     v.auxiliaryActive=k==17||FusionDolphin343Kind(k);v.outgoing=v.phase;out=v;return true;
@@ -132,7 +138,7 @@ bool TrySelectFusionWaterZombie313Transition(uint16_t k,const FusionWaterZombie3
     case Phase::DolphinSwim:if(!attack||speed==0)return false;t={Phase::DolphinEat,0,.25f,false};break;
     case Phase::DolphinEat:if(attack||speed==0)return false;t={Phase::DolphinSwim,0,.25f,false};break;
     case Phase::DrownWalk:if(!throwing||speed==0)return false;t={Phase::DrownThrow,0,.25f,false};break;
-    case Phase::DrownThrow:t={Phase::DrownWalk2,1,0,true};break;
+    case Phase::DrownThrow:{FusionWaterZombie313Clip c;if(!TryGetFusionWaterZombie313Clip(k,v.phase,c))return false;t={Phase::DrownWalk2,c.seconds,0,true};}break;
     case Phase::DrownWalk2:if(!attack||speed==0)return false;t={Phase::DrownEat,0,.25f,false};break;
     case Phase::DrownEat:if(attack||speed==0)return false;t={Phase::DrownWalk2,0,.25f,false};break;
     default:return false;
@@ -154,7 +160,9 @@ bool TryAdvanceFusionWaterZombie313Clock(uint16_t k,Phase p,FusionZombieClipPosi
 }
 bool TryGetFusionWaterZombie313RootDelta(uint16_t k,Phase p,FusionZombieClipPosition a,FusionZombieClipPosition b,double& out)
 {
-    if(!Position(k,p,a,b))return false;double delta=0;
+    if(!Position(k,p,a,b))return false;double delta=0;if(k==51)k=20; // Same actual root clips, separate SnowDrown controller identity.
+    if(FusionDrownA41Kind(k))
+    {for(const auto& r:drownA41Roots)if(r.kind==k&&r.phase==p){delta=double(b.loop-a.loop)*(r.keys[r.count-1].value-r.keys[0].value)+Sample(r,b.seconds)-Sample(r,a.seconds);break;}out=delta;return std::isfinite(delta);}
     for(const auto& r:roots)if(r.kind==(FusionWaterShooter343Kind(k)?27:k)&&r.phase==p)
     {delta=double(b.loop-a.loop)*(r.keys[r.count-1].value-r.keys[0].value)+Sample(r,b.seconds)-Sample(r,a.seconds);break;}
     if(!std::isfinite(delta))return false;out=delta;return true;
@@ -162,6 +170,7 @@ bool TryGetFusionWaterZombie313RootDelta(uint16_t k,Phase p,FusionZombieClipPosi
 bool TryGetFusionWaterZombie313NextEvent(uint16_t k,Phase p,FusionZombieClipPosition a,FusionZombieClipPosition& out,uint16_t& bits)
 {
     auto b=a;FusionWaterZombie313Clip c;if(!Position(k,p,a,b)||!TryGetFusionWaterZombie313Clip(k,p,c))return false;
+    if(FusionDrownA41Kind(k)&&p==Phase::DrownThrow){for(const auto& event:drownA41Throws)if(event.kind==k&&event.seconds>a.seconds){out={a.loop,event.seconds};bits=Water313Throw;return true;}return false;}
     for(const auto& event:events)if(event.phase==p&&event.seconds>a.seconds){out={a.loop,event.seconds};bits=event.bits;return true;}
     if(c.loop&&a.loop<(std::numeric_limits<uint32_t>::max)())for(const auto& event:events)if(event.phase==p){out={a.loop+1,event.seconds};bits=event.bits;return true;}
     return false;
@@ -169,6 +178,7 @@ bool TryGetFusionWaterZombie313NextEvent(uint16_t k,Phase p,FusionZombieClipPosi
 bool TryGetFusionWaterZombie313Events(uint16_t k,Phase p,FusionZombieClipPosition a,FusionZombieClipPosition b,uint16_t& out)
 {
     if(!Position(k,p,a,b))return false;uint16_t bits=0;
+    if(FusionDrownA41Kind(k)&&p==Phase::DrownThrow){for(const auto& event:drownA41Throws)if(event.kind==k&&a.seconds<event.seconds&&b.seconds>=event.seconds)bits|=Water313Throw;out=bits;return true;}
     for(const auto& event:events)if(event.phase==p&&((b.loop==a.loop&&a.seconds<event.seconds&&b.seconds>=event.seconds)||
         (b.loop>a.loop&&(a.seconds<event.seconds||b.seconds>=event.seconds||b.loop>a.loop+1))))bits|=event.bits;
     out=bits;return true;
@@ -221,7 +231,7 @@ bool FusionWaterZombie313WorldValid(uint16_t k,int rows,bool pool,std::span<cons
     // The genuine controlled factory450B00 has only a row bounds check;
     // hostile451130 filters WATER rows; its dry restriction is IZ-only.
     // Wave NewZombieUpdate row repair remains a separate caller policy.
-    return controlled||(ordinaryDirectNonIZ&&!water[row])||((k==16||k==20)?!water[row]:water[row]!=0);
+    return controlled||(ordinaryDirectNonIZ&&!water[row])||((k==16||FusionDrown313Kind(k))?!water[row]:water[row]!=0);
 }
 }
 
@@ -233,7 +243,8 @@ const FusionZombieProfile* FindFusionWaterZombie313Profile(uint16_t kind)
 {
     static constexpr FusionZombieProfile rows[]={
         {16,1350,0,0,500,false,false,true},{17,270,0,0,50},
-        {19,720,0,0,50},{20,720,0,0,50},{27,720,0,0,50}};
+        {315,3000,3000,0,50},{316,6000,6000,0,50},{317,12000,12000,0,50},
+        {19,720,0,0,50},{20,720,0,0,50},{51,720,0,0,50},{27,720,0,0,50}};
     if(FusionWaterShooter343Kind(kind))return FindFusionNextZombie343Profile(kind);
     for(const auto& row:rows)if(row.kind==kind)return &row;return nullptr;
 }

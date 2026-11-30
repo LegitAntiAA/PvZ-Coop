@@ -1,0 +1,73 @@
+{
+  "id": 118,
+  "enumName": "Bullet_butter_magnet",
+  "binding": {
+    "id": 118,
+    "enumName": "Bullet_butter_magnet",
+    "resourceKey": "Bullet/Prefabs/Bullet_butter_magnet",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_butter_magnet.prefab",
+    "prefabSha256": "2e4a0021f0a06ac3fefbab8f361cca7d1f6666b04dad5d5298e97c13a0664018",
+    "prefabGuid": "b0fd24e5815561c448089c4f3d284fb2",
+    "rootBindings": [
+      {
+        "className": "Bullet_butter",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "800eb3c1667414166f78a971de0ba82d",
+        "script": "Scripts/Assembly-CSharp/Bullet_butter.cs",
+        "scriptSha256": "66a31edb6723b5616e13e0a24b0467d4e62efcf5b8bc0f19d3379d92e90070b5",
+        "scriptMetaSha256": "c667324340388ef311ef5388bb0bdb38faa12b248d094ad94db508239d5a9695",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_butter",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/118",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "1b00836b2ed406fae4902f09412a51626e2ccecdd82fd54a6cd26275d11962fa",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_butter_magnet",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.05777049995958805
+}

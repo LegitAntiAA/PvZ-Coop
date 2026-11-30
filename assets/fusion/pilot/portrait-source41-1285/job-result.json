@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1285,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/MoneyNut/GoldNutpreview.prefab",
+  "output": "models/395dcca3f2092c3d41de45b7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "63b66e2e303b7fac770368db63ec8a5f5e3ec1c5ef07dbb05073410a1d0f4424",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.04955270001664758
+}

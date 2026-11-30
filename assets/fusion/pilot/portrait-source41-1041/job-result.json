@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1041,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Mixer/IceHypno/IceHypnopreview.prefab",
+  "output": "models/83e7352ef577c9ae32a080af",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b170df310d099e9c2f8d6fcfb63e86d1000833dbff411cc1f47baa367c324efd",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.13875879999250174
+}

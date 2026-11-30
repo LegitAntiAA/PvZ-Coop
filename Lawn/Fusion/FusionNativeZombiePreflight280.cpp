@@ -59,7 +59,7 @@ bool ShotReady(Board* board,uint16_t kind,bool controlled,std::string& error)
         FusionDayZombie273Shot shot;
         if(!TryMakeFusionDayZombie273Shot(kind,0,false,false,controlled?1:0,controlled,shot))return false;
         data.kind=shot.kind;data.damage=shot.damage;data.specialType=shot.way;data.isZombieBullet=shot.hostile;
-        if(kind==306&&!PrepareNativeProjectileSource41(data,268,shot.way==9?6:0))return false;
+        if(FusionSourceRapidFootball41Kind(kind)&&!PrepareNativeProjectileSource41(data,268,shot.way==9?6:0))return false;
         if(kind==131){if(!PrepareNativeProjectileSource41(data,-1,shot.way==9?6:0))return false;data.sourceShootByZombie41=true;}
     }
     return NativeProjectileMetadataValid(data,PROJECTILE_PEA,data.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT)&&
@@ -97,8 +97,8 @@ bool EnsureNativeSourceZombieClosure280(Board* board,std::span<const uint16_t> r
         if(kind==131&&!effect(24))return Reject(kind,detail,error);
         if(kind==101&&!effect(10))return Reject(kind,detail,error);
         if(kind==102&&!effect(16))return Reject(kind,detail,error);
-        if((kind==108||kind==306)&&!effect(18))return Reject(kind,detail,error);
-        if((FusionSubmarine343Kind(kind)||kind==18)&&!effect(FusionSubmarine343Kind(kind)?35:36))return Reject(kind,detail,error);
+        if((kind==108||FusionSourceRapidFootball41Kind(kind))&&!effect(18))return Reject(kind,detail,error);
+        if((FusionSubmarine343Kind(kind)||FusionSourceDriverA41Kind(kind)||kind==18)&&!effect(FusionSubmarineA41Kind(kind)?34:FusionSubmarine343Kind(kind)?35:36))return Reject(kind,detail,error);
         if((kind==106||kind==108)&&!CanCreateNativeEquipmentVisual(board,FusionEquipmentType::Bucket))
             return Reject(kind,"actual source Bucket item visual is unavailable",error);
         if(FusionDayZombie273Shooter(kind)||kind==104)
@@ -120,7 +120,9 @@ bool EnsureNativeSourceZombieClosure280(Board* board,std::span<const uint16_t> r
         // the controller or claim host pool capacity.
         if((FindFusionDayZombie273Profile(kind)||kind==5||kind==9)&&!board->mApp->NetIsClient()&&!CanSpawnNativeGrassZombie284(board,kind,&detail))
             return Reject(kind,detail,error);
-        if(IsFusionSummon269Money(kind))
+        if(kind==65&&FusionUsesSource41Zombie(65))
+        {if(!EnsureNativeNpc41Effect(board,11,error))return false;}
+        else if(IsFusionSummon269Money(kind))
         {
             int item=0,count=0,value=0;CoinType type;
             if(!TryGetFusionMoney269Reward(kind,item,count)||!TryGetFusionMoneyItem(uint16_t(item),type,value)||count<1)

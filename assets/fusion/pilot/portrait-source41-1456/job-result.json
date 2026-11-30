@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1456,
+  "role": "preview",
+  "prefab": "Resources/Plants/Chomper/SeaChomper/SeaChomperpreview.prefab",
+  "output": "models/834b8f11c16e5d07daaf4930",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f6d0fe09db17f59eeac1dc63e6b1ee261f99ad807975eeb486985798719b8b06",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.17103859991766512
+}

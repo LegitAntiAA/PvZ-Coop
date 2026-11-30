@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1195,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pot/LanternPot/LanternPotprefab.prefab",
+  "output": "models/629c45de03bc78984b1f8945",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "fcf142a7fc9bcac558dc41d85118dc51ad659ebe40a3ae3f994fb60d786675ab",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 17,
+  "textureLinks": 1,
+  "seconds": 0.4190277000889182
+}

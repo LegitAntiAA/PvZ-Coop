@@ -1,5 +1,6 @@
 #include "FusionRollingActors269Rules.h"
 #include "FusionNativeRollingActors269.h"
+#include "FusionCatalog.h"
 #include <cmath>
 #include <algorithm>
 #include <limits>
@@ -53,5 +54,20 @@ bool NativeRollingActor269StateValid(const NativeRollingActor269State& v)
     std::isfinite(v.originX)&&std::isfinite(v.originY)&&std::isfinite(v.rootOffsetX)&&std::isfinite(v.rootOffsetY)&&
     std::abs(v.originX)<=4096&&std::abs(v.originY)<=4096&&std::abs(v.rootOffsetX)<=1024&&std::abs(v.rootOffsetY)<=1024;}
 bool NativeWheat269StateValid(const NativeWheat269State& v)
-{return v.isFromWheat&&std::isfinite(v.wheatTime)&&v.wheatTime>=0&&v.wheatTime<=32;}
+{
+    if(!std::isfinite(v.wheatTime)||v.wheatTime<0||v.wheatTime>32)return false;
+    if(!v.source41)return v.isFromWheat&&!v.wheatType41&&v.effect100Remaining41==-1&&!v.count41;
+    if(v.wheatType41>2||v.isFromWheat!=(v.wheatType41!=0)||v.count41<0||
+       !std::isfinite(v.effect100Remaining41)||v.effect100Remaining41< -1||v.effect100Remaining41>30)return false;
+    if(!v.wheatType41&&v.wheatTime!=0)return false;
+    if(v.effect100Remaining41== -1&&v.count41)return false;
+    return v.wheatType41||v.effect100Remaining41>=0;
+}
+bool NativeWheat269SourceJoinValid(uint16_t kind,const NativeWheat269State& v)
+{
+    if(!NativeWheat269StateValid(v))return false;
+    // Source operations propagate these fields to the actual transformed kind.
+    // They are not restricted to the original Wheat/ImitateWheat prefab.
+    return !v.source41||FusionFindPlant(kind)!=nullptr;
+}
 }

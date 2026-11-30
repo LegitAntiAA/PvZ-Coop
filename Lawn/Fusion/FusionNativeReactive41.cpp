@@ -1,3 +1,11 @@
+﻿#include "FusionNativeEffects269.h"
+#include "FusionNativeSpruce41.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativePortal41.h"
+#include "../GridItem.h"
+#include "FusionNativeGarlic.h"
+#include "FusionNativeRemainingPlants269.h"
+#include "../Coin.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
@@ -44,7 +52,8 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 }
 
 namespace {
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==2||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool ApplyBombExtra41(Plant*);
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -257,6 +266,7 @@ bool UpdateContactReactive41(Plant* p) {
 
 bool Attribute(const NativePlant41Key& key) {
  auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ if(key.kind==1249){p->mState=STATE_POTATO_ARMED;return true;}
  if(SourceMine41Kind(key.kind)){p->mState=STATE_POTATO_RISING;p->mStateCountdown=0;GetNativePlantData(p)->shootSeconds=0;p->mApp->PlayFoley(FOLEY_DIRT_RISE);return true;}
  float x=0,y=0;if(!RootPoint(p,x,y))return false;
  if(!CanApplyNativeSourceGlobalFreeze41(key.board,key.kind==1367?500:400))return false;
@@ -284,7 +294,7 @@ bool GatherFreeze(Board* b,int ticks,std::vector<Ref>& refs) {
 bool CanApplyNativeSourceGlobalFreeze41(Board* b,int ticks) {std::vector<Ref> refs;return GatherFreeze(b,ticks,refs);}
 bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
  if(!std::isfinite(x)||!std::isfinite(y))return false;std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
- Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);}
+ Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);}
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {
   const auto* d=GetNativeSourceZombieData(z);const int kind=d->kind,status=GetNativeFusionZombieStatus(z);
@@ -311,6 +321,7 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  SourceAttack41View attack;if(!QueryNativeSourceAttack41(p,attack))return true;
  auto* b=p->mBoard;World world(b);const int row=p->mRow,col=p->mPlantCol;
+ if(SourceBombExtra41Kind(key.kind)){ApplyBombExtra41(p);return true;}
  if(key.kind==2) {
   float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;y-=float(.5*GetNativeFusionPixelsY(b));
   if(!CanApplyNativeSourceCherry269ExplosionAt(b,x,y,row,0,key.kind,attack.damage))return true;
@@ -348,36 +359,66 @@ bool CanApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,in
         bool hit=false;if(!CircleHit(z,x,y,1,hit))return false;if(hit&&!CanApplyNativeSourceTypedDamage41(z,10,raw,report,false))return false;
     }return true;
 }
-bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report)
+bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback)
 {
     if(!CanApplyNativeSourcePotatoArea41(b,x,y,row,raw,report))return false;World world(b);std::vector<Ref> refs;Zombie*z=nullptr;
     while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
         bool hit=false;if(CircleHit(z,x,y,1,hit)&&hit)refs.push_back({b->mZombies.DataArrayGetID(z),z->mNetId});}
-    for(auto ref:refs){if(!world.Same())return true;if((z=world.Resolve(ref)))ApplyNativeSourceTypedDamage41(z,10,raw,report,false);}return true;
+    for(auto ref:refs){if(!world.Same())return true;if((z=world.Resolve(ref))){ApplyNativeSourceTypedDamage41(z,10,raw,report,false);if(!world.Same())return true;if(callback&&(z=world.Resolve(ref)))callback(z);}}return true;
 }
+
+#include "FusionNativeBombExtra41.inc"
+#include "FusionNativeSeedEffect41.inc"
 
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(SourceBombExtra41Kind(d->kind))return InitializeBombExtra41(p);
+ if(SourceSeedEffect41Kind(d->kind))return InitializeSeedEffect41(p);
  if(d->kind==2||SourceContactReactive41Kind(d->kind)) {
   if(d->kind==2){d->animationSpeed=1.f;LawnNet::NetPlaySourceSound284(p->mApp,39,.5f,1.f);} // Bomb state does not use the random Speed parameter.
   d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;
   p->mState=STATE_NOTREADY;p->mDoSpecialCountdown=p->mStateCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
  }
  if(SourceMine41ProducerKind(d->kind))InitializeNativeProducer(p);
- const float countdown=SourceMine41Kind(d->kind)?RandRangeFloat(14,16):1.5f;
+ const float countdown=d->kind==1249?30.f:SourceMine41Kind(d->kind)?RandRangeFloat(14,16):1.5f;
  d->sourceAttribute41={true,countdown,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};
  d->shootSeconds=-1;d->idleSeconds=0;
  p->SetSleeping(false);p->mWakeUpCounter=0;p->mDoSpecialCountdown=0;p->mStateCountdown=0;p->mState=STATE_NOTREADY;return true;
+}
+namespace {
+bool UpdateSourceDoomSeed41(Plant* p) {
+ if(p->mState!=STATE_POTATO_ARMED){AdvanceNativeAttributeClock41(p,.01f,Attribute);return true;}
+ if(p->mBoard->mMainCounter&1)return true; // Actual FixedUpdate50Hz.
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;World world(p->mBoard);
+ float x=0,y=0;if(!RootPoint(p,x,y))return true;y-=.5f*float(GetNativeFusionPixelsY(p->mBoard));
+ Zombie*z=nullptr;bool trigger=false;
+ while(p->mBoard->IterateZombies(z)) {
+  const auto*d=GetNativeSourceZombieData(z);
+  if(z->mDead||!d||z->mMindControlled||d->beforeDying||d->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
+  bool hit=false;if(!CircleHit(z,x,y,4.f,hit))return true;if(hit){trigger=true;break;}
+ }
+ if(!trigger)return true;
+ const int col=p->mPlantCol,row=p->mRow;
+ // Actual52A4A0: literal1800/type25/report1249, not mutable parent attack.
+ const float blastX=float(p->mBoard->GetCellCenterX(col,row)-.3*kFusionBasePixelsX);
+ const float blastY=float(p->mBoard->GetPosYBasedOnRow(blastX,row)+50-.2*GetNativeFusionPixelsY(p->mBoard));
+ if(!CanApplyNativeSourceDoom41(p->mBoard,blastX,blastY,col,row,true,false,1800,1249))return true;
+ p->Die(0);if(!world.Same())return true;
+ ApplyNativeSourceDoom41(world.b,blastX,blastY,col,row,true,false,1800,1249);return true;
+}
 }
 bool UpdateNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;
+ if(SourceBombExtra41Kind(d->kind))return UpdateBombExtra41(p);
+ if(SourceSeedEffect41Kind(d->kind))return UpdateSeedEffect41(p);
  if(d->kind==2){if(d->idleSeconds>=1.f)ApplyNativeReactiveBlast41(p);return true;}
+ if(d->kind==1249)return UpdateSourceDoomSeed41(p);
  if(SourceContactReactive41Kind(d->kind))return UpdateContactReactive41(p);
  if(SourceIceInstant41Kind(d->kind)||p->mState==STATE_NOTREADY){AdvanceNativeAttributeClock41(p,.01f,Attribute);return true;}
  if(p->mState==STATE_POTATO_RISING) {
@@ -388,6 +429,8 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(SourceSeedEffect41Kind(d->kind)){state=d->kind==238&&d->sourceSeedEffectPhase41?"lightout":"idle";elapsed=d->kind==238&&d->sourceSeedEffectPhase41?d->shootSeconds:d->idleSeconds;return true;}
+ if(SourceBombExtra41Kind(d->kind)){state=d->kind==1308?"explode":"idle";elapsed=d->kind==1308?d->idleSeconds*.8f/d->animationSpeed:d->idleSeconds;return true;}
  state=d->kind==2?"Bomb":SourceIceInstant41Kind(d->kind)?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;
 }
@@ -396,6 +439,38 @@ void NativeReactive41Removing(Plant* p,int reason) {
  if(!p||!d||!FusionUsesSource41Plant(d->kind)||!SourceContactReactive41Kind(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
  if(SourceContactMine41Kind(d->kind)){if(reason==0&&p->mState==STATE_DOINGSPECIAL)ExplodeContactMine41(p);return;}
  if(d->kind==1044)DoomPuff41Explode(p);
+}
+
+void InitializeNativeSourceCrater41(GridItem*g,float x,float y){
+ if(!g||!g->mBoard||!IsNativeFusionBoard(g->mBoard)||g->mGridItemType!=GRIDITEM_CRATER)return;
+ auto&s=g->mFusionCrater41;if(!s.ready)s={};s.ready=true;s.maximum=180;s.elapsed=0;g->mPosX=x;g->mPosY=y;g->mGridItemCounter=18000;
+}
+bool SetNativeSourceCraterEmbered41(Board*b,int col,int row,bool value){
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b))return false;
+ GridItem*g=nullptr;while(b->IterateGridItems(g))if(!g->mDead&&g->mGridItemType==GRIDITEM_CRATER&&g->mGridX==col&&g->mGridY==row){
+  if(!g->mFusionCrater41.ready)InitializeNativeSourceCrater41(g,float(b->GetCellCenterX(col,row)-.3*kFusionBasePixelsX),float(b->GridToPixelY(col,row)+50-.2*GetNativeFusionPixelsY(b)));
+  g->mFusionCrater41.embered=value;return true;
+ }return false;
+}
+void UpdateNativeSourceCrater41(GridItem*g){
+ if(!g||g->mDead||!g->mFusionCrater41.ready||!g->mApp||g->mApp->NetIsClient()||g->mApp->mBoard!=g->mBoard||g->mBoard->mPaused||g->mApp->mGameScene!=SCENE_PLAYING)return;
+ auto*b=g->mBoard;World world(b);const auto uid=b->mGridItems.DataArrayGetID(g);auto&s=g->mFusionCrater41;
+ // Source Crater.Update adds elapsed, then CraterUpdate adds it again only
+ // while the lowest-health same-row Pot1454 is present.
+ s.elapsed+=.01f;Plant*pot=nullptr;Plant*p=nullptr;while(b->IteratePlants(p)){
+  const auto*d=GetNativePlantData(p);if(!p->mDead&&d&&d->kind==1454&&p->mRow==g->mGridY&&(!pot||p->mPlantHealth<pot->mPlantHealth))pot=p;
+ }
+ if(pot){s.elapsed+=.01f;s.recover-=.01f;if(s.recover<0){s.recover=1;RecoverNativeSourcePlant41(pot,int(float(pot->mPlantMaxHealth)*.02f));if(!world.Same())return;g=b->mGridItems.DataArrayTryToGet(uid);if(!g||g->mDead)return;}}
+ auto&state=g->mFusionCrater41;
+ if(state.elapsed>state.maximum){g->GridItemDie();return;}
+ g->mGridItemCounter=(std::max)(1,int(std::ceil((state.maximum-state.elapsed)*100.f)));
+ if(!state.embered||(b->mMainCounter&1))return;
+ std::vector<Ref> hits;Zombie*z=nullptr;while(b->IterateZombies(z)){
+  const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||z->mRow!=g->mGridY||!ContactMine41LandStatus(GetNativeFusionZombieStatus(z)))continue;
+  const auto*a=GetNativeZombieActionData(z);if(a&&a->sourceEmberActive41)continue;
+  bool hit=false;if(CircleHit(z,g->mPosX,g->mPosY,.5f,hit)&&hit)hits.push_back({b->mZombies.DataArrayGetID(z),z->mNetId});
+ }
+ for(auto ref:hits){if(!world.Same())return;if((z=world.Resolve(ref)))SetNativeSourceEmbered41(z,false);}
 }
 
 }

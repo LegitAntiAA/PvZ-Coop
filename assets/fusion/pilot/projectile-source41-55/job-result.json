@@ -1,0 +1,73 @@
+{
+  "id": 55,
+  "enumName": "Bullet_butter",
+  "binding": {
+    "id": 55,
+    "enumName": "Bullet_butter",
+    "resourceKey": "Bullet/Prefabs/Bullet_butter",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_butter.prefab",
+    "prefabSha256": "10cf8a0750a9c337d5e1e8305dfc8eb9bd7f422b926510996645837448f0d4ff",
+    "prefabGuid": "3b1567886a68b2a4693c0609bf1d3c5c",
+    "rootBindings": [
+      {
+        "className": "Bullet_butter",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "800eb3c1667414166f78a971de0ba82d",
+        "script": "Scripts/Assembly-CSharp/Bullet_butter.cs",
+        "scriptSha256": "66a31edb6723b5616e13e0a24b0467d4e62efcf5b8bc0f19d3379d92e90070b5",
+        "scriptMetaSha256": "c667324340388ef311ef5388bb0bdb38faa12b248d094ad94db508239d5a9695",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_butter",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/55",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "97949490e0314b9d5b90aeb3a3a29ca431df8c11500855063e60673df8e0d8ff",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_butter",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.054933799896389246
+}

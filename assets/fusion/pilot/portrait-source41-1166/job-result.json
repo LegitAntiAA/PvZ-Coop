@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1166,
+  "role": "preview",
+  "prefab": "Resources/Plants/Magnetshroom/CherryMagnet/CherryMagnetpreview.prefab",
+  "output": "models/237f7d154071be0f3424f3c2",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "8c44f94162a3a55f8025ed50c49d0a4f8091b6f7fa8ee33e38765895b8568dfd",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.35898280004039407
+}

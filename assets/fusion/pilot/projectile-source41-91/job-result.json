@@ -1,0 +1,72 @@
+{
+  "id": 91,
+  "enumName": "Bullet_lourCactus",
+  "binding": {
+    "id": 91,
+    "enumName": "Bullet_lourCactus",
+    "resourceKey": "Bullet/Prefabs/Bullet_lourCactus",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_lourCactus.prefab",
+    "prefabSha256": "5e66d7ae42371dc001b83c8fc9691ef48f2a28cc3002075650a7eb8fc1c56210",
+    "prefabGuid": "438f40b6cdb8b0441b1a261ab6731f23",
+    "rootBindings": [
+      {
+        "className": "Bullet_lourCactus",
+        "parentClass": "Bullet",
+        "scriptGuid": "156a9a588d8546c33f78b6de3f33f06b",
+        "script": "Scripts/Assembly-CSharp/Bullet_lourCactus.cs",
+        "scriptSha256": "0f84551ea6a336fe64d0ea4437a69ce1a5d2d6ac94fdc5de96e9fce6038982ec",
+        "scriptMetaSha256": "de2e0ac8846ed0cec88760d0871ca928fcd85ea6d2546cf3f99faae01a68aad9",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_lourCactus",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/91",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "ae0b1f73d3db3c84c41a72ae6f284f354c935554853a92c17d79bcf987148ac7",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_lourCactus",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.147374999942258
+}

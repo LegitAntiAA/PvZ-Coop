@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1101,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SeaShroom/SeaMagnet/SeaMagnetprefab.prefab",
+  "output": "models/5711cf7bc63df746d35140f3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 26
+  },
+  "status": "StrictArt",
+  "modelSha256": "53fdf1a596ba8ce5a0b30c5fc02b8f9bd1675fae441f350dd7c985c2e1de97f3",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 29,
+  "sprites": 26,
+  "clips": 4,
+  "sourceInputs": 65,
+  "textureLinks": 1,
+  "seconds": 1.4526998000219464
+}

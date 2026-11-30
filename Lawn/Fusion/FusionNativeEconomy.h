@@ -4,6 +4,7 @@
 class Plant;
 namespace LawnFusion
 {
+bool UpdateNativeSourceGoldSunflower41(Plant*);
 bool InitializeNativeEconomyPlant(Plant* plant);
 bool UpdateNativeEconomyPlant(Plant* plant);
 bool UpdateNativeEconomyPhase(Plant* plant);

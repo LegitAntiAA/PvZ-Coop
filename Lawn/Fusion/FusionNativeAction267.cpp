@@ -39,7 +39,7 @@ bool Host(const Plant* p)
 int Rows(Board* b){return b->StageHas6Rows()?6:5;}
 bool Live(Plant* p){return Host(p)&&p->mPlantHealth>0;}
 void Recover(Plant* p,int amount)
-{if(!NativeSourcePlantRecoveryAllowed41(p))return;const int before=p->mPlantHealth;p->mPlantHealth=static_cast<int>((std::min)(int64_t(p->mPlantMaxHealth),int64_t(before)+amount));NativePlantHealthChanged(p);
+{if(!NativeSourcePlantRecoveryAllowed41(p))return;const int before=p->mPlantHealth;p->mPlantHealth=static_cast<int>((std::min)(int64_t(p->mPlantMaxHealth),int64_t(before)+amount));NativePlantHealthChanged(p,amount,true,false);
  LawnNet::NetTrace("Fusion native Action267 regen plant=%u kind=%u amount=%d hp=%d->%d tick=%d",p->mNetId,GetNativePlantData(p)->kind,amount,before,p->mPlantHealth,p->mBoard->mMainCounter);}
 bool SourceObsidianAttribute41(const NativePlant41Key& key)
 {

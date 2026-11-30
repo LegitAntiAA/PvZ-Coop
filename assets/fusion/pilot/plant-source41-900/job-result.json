@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 900,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Travel/HyponoT/HypnoEmperorprefab.prefab",
+  "output": "models/a34c4f8f5f30393d0246d916",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 10
+  },
+  "status": "StrictArt",
+  "modelSha256": "55e2dc16d61b47a1679a1776bb6547f9acf1da0940192624dfad092a4d06ec4b",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 10,
+  "clips": 2,
+  "sourceInputs": 33,
+  "textureLinks": 1,
+  "seconds": 0.9665761000942439
+}

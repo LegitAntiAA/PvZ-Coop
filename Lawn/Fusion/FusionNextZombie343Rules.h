@@ -7,8 +7,11 @@ namespace LawnFusion
 // Source inheritance/factory contracts; these do not register/admit any NPC.
 const FusionZombieProfile* FindFusionNextZombie343Profile(uint16_t kind);
 bool TryGetFusionNextZombie343BaseKind(uint16_t kind,uint16_t& baseKind);
-constexpr bool FusionCatapult343Kind(uint16_t k){return k==31||k==112||k==216;}
-constexpr bool FusionSubmarine343Kind(uint16_t k){return k==14||k==200||k==211;}
+constexpr bool FusionDrownCatapultA41Kind(uint16_t k){return k>=333&&k<=335;}
+constexpr bool FusionDrownCatapult343Kind(uint16_t k){return k==216||FusionDrownCatapultA41Kind(k);}
+constexpr bool FusionCatapult343Kind(uint16_t k){return k==31||k==112||FusionDrownCatapult343Kind(k);}
+constexpr bool FusionSubmarineA41Kind(uint16_t k){return k==310||k==311||k==312||k==313||k==314;}
+constexpr bool FusionSubmarine343Kind(uint16_t k){return k==14||k==200||k==211||FusionSubmarineA41Kind(k);}
 constexpr bool FusionDancePole343Kind(uint16_t k){return k==6||k==217;}
 constexpr bool FusionDriver343Kind(uint16_t k){return k==18||k==201||k==222;}
 bool TryApplyFusionLandSubmarine343Drain(float health,int maximum,bool controlled,float dt,float&);

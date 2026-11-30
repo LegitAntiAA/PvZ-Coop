@@ -1,6 +1,8 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeSpruce41.h"
 #include "FusionNativeSnowGun363.h"
+#include "FusionHeavyZombie313BRules.h"
 #include "FusionColdRules.h"
 #include "FusionNative.h"
 #include "FusionNativeZombie313Dispatch.h"
@@ -182,6 +184,7 @@ bool ApplyNativeColdBoardFreeze(Board* board, float x, float y)
         !IsNativeFusionBoard(board) || !NativeFusionBackgroundValid(static_cast<uint8_t>(board->mBackground)) || !std::isfinite(x) || !std::isfinite(y)) return false;
     // Also a continuation of an already-admitted death effect. Do not reject
     // the remaining callbacks merely because a previous kill awarded the level.
+    Plant* influenced=nullptr;while(board->IteratePlants(influenced))if(!influenced->mDead)InfluenceNativeSourceSpruce41ByIce(influenced);
     NativeDefenderElementPulse(board,FusionDefenderElement::Freeze);
     NativeMachine268Element(board,-1,1);
     std::vector<ZombieID> targets;
@@ -267,28 +270,33 @@ void NativeColdDamageAfterShield(Zombie* target, const FusionColdDamageContext& 
     if (!applies) return;
     if(context.projectileKind==101)
     {
-        if(!HostTarget(target,true)||LegacyColdRejected(target))return;auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
-        if(data&&TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),context.sourceControlLevel))
-            Commit(target,*data,next,1,kFusionColdSlowTicks,context.sourceControlLevel);
+        (void)ApplyNativeColdSlowFor41(target,kFusionColdSlowTicks,context.sourceControlLevel,true);
     }else ApplyNativeColdSlow(target,context.sourceControlLevel);
 }
 void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
-{
-    if (!HostTarget(target) || LegacyColdRejected(target)) return;
-    auto* data = GetOrCreateNativeZombieColdData(target);
-    FusionColdState next;
-    if (data && TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel))
-        Commit(target,*data,next,1,kFusionColdSlowTicks,sourceControlLevel);
-}
+{(void)ApplyNativeColdSlowFor41(target,kFusionColdSlowTicks,sourceControlLevel,false);}
 bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bool allowControlled)
 {
     if(ticks<0||ticks>kFusionColdMaximumSlowTicks||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
     if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return false;
+    if(NativeSourceWaterSpray41Pending(target)){
+        auto* app=target->mApp;auto* board=target->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
+        const auto uid=board->mZombies.DataArrayGetID(target),epoch=GetNativeContext(board)->epoch;
+        const auto* sd=GetNativeSourceZombieData(target);const uint32_t token=sd?sd->instanceToken:0;
+        NativeSourceSpruce41ColdStarting(target,false,sourceControlLevel);
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
+        target=board->mZombies.DataArrayTryToGet(uid);sd=GetNativeSourceZombieData(target);
+        if(!target||target->mDead||!sd||sd->instanceToken!=token)return true;
+        data=GetOrCreateNativeZombieColdData(target);
+        if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return true;
+    }
     Commit(target,*data,next,1,ticks,sourceControlLevel);return true;
 }
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {
+    if(const auto*d=GetNativeSourceZombieData(target);d&&d->kind==253&&FusionUsesSource41Zombie(253))sourceControlLevel=0; // Jackbox override forwards base with level0.
+    if(const auto*d=GetNativeSourceZombieData(target);d&&FusionJackboxJump41Kind(d->kind)&&FusionUsesSource41Zombie(d->kind)&&(GetNativeFusionZombieStatus(target)!=0||d->beforeDying))return ApplyNativeColdSlowFor41(target,1500,0,false);
     if (!HostTarget(target) || LegacyColdRejected(target)) return false;
     if(const auto* source=GetNativeSourceZombieData(target);source&&!HasNativeSource41Controls(target)&&
        SpecialZombie269RejectEffect(source->kind,GetNativeFusionZombieStatus(target),SpecialZombie269StatusEffect::Freeze))return false;

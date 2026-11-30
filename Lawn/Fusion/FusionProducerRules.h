@@ -1,7 +1,9 @@
 #ifndef LAWN_FUSION_PRODUCER_RULES_H
 #define LAWN_FUSION_PRODUCER_RULES_H
 
+#include "FusionAttributeClock41Rules.h"
 #include <cstdint>
+#include <vector>
 
 namespace LawnFusion
 {
@@ -17,6 +19,33 @@ struct FusionProducerProfile
     FusionProducerGate gate;
     FusionProducerMode mode = FusionProducerMode::Sun;
 };
+// Actual source producer fields. No Attribute-clock/legacy integer alias.
+struct SourceProducerRepairTarget41 {uint16_t id=0;uint32_t token=0;};
+// Actual SunRepair IEnumerator captured list, cursor, item budget and WaitForSeconds.
+struct SourceProducerRepair41
+{
+    std::vector<SourceProducerRepairTarget41> recipients;
+    uint16_t cursor=0;
+    int32_t remainingItems=0;
+    float remaining=0;
+    uint32_t initialNativeTick=0; // Same-step scheduling anchor; never another clock.
+};
+struct SourceProducer41State
+{
+    bool ready=false;
+    float remaining=0,interval=0,pending=-1,changeRemaining=0;
+    // SunShroom.isGrowen / FireSunshroom.theStatus / Solar.blink.activeSelf,
+    // finite per-kind interpretation. These are distinct source fields.
+    uint8_t stage=0;
+    std::vector<SourceProducerRepair41> repairJobs;
+};
+bool SourceProducer41Kind(uint16_t);
+bool SourceProducerSun41FieldsValid(uint16_t item,uint8_t action,uint16_t targetId,uint32_t targetToken,int followValue);
+
+bool SourceProducer41StateValid(uint16_t,const SourceProducer41State&);
+bool SourceProducerAttribute41FieldsValid(uint16_t,const SourceAttributeClock41&,int32_t count);
+bool TryInitializeSourceProducer41(uint16_t,float actualInitialRemaining,SourceProducer41State&);
+bool TryStepSourceProducer41(SourceProducer41State&,float delta,bool canProduce,bool& callback,bool& scheduled);
 constexpr int kFusionProducerDelayTicks = 50;
 constexpr uint8_t kFusionSunNutRewardMask = 3;
 

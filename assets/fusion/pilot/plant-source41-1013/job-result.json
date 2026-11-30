@@ -1,0 +1,39 @@
+{
+  "domain": "plant",
+  "kind": 1013,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/SuperChomper/SuperChomperprefab.prefab",
+  "output": "models/59c5f0db1d9ec483bfb31195",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 32,
+    "4": 32,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "95": 1,
+    "212": 28,
+    "198": 2,
+    "199": 2
+  },
+  "status": "Unbound",
+  "modelSha256": "4686ad04e61cb5d0dc67497cff15af872483a7ed9b7a12327403940ce6ec99d1",
+  "ignoredBindings": [
+    "path_0x27397F26_qNnIsRJ",
+    "path_0x48953804_lInjWuL",
+    "path_0xBE302E9C_UUmMPsJ",
+    "path_0xD19C69BE_UrMtrkJ"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 32,
+  "sprites": 28,
+  "clips": 2,
+  "sourceInputs": 67,
+  "textureLinks": 2,
+  "seconds": 2.4707311000674963
+}

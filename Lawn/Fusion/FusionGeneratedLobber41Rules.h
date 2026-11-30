@@ -17,6 +17,15 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {157,0,0,4,255,true,true},
+    {211,116,116,4,255,false,false},
+    {223,27,27,10,255,false,false},
+    {71,55,55,4,0,false,false},
+    {103,55,55,1,0,false,false},
+    {174,125,125,1,255,false,false},
+    {219,27,27,1,255,false,false},
+    {221,44,44,4,255,false,false},
+
     {56,44,44,4,255,true,true},
     {57,44,44,4,255,true,true},
     {70,55,55,4,5,true,true},
@@ -100,13 +109,16 @@ inline bool GeneratedLobber41SplashTarget(int status,int rowDelta,bool controlle
 // Bullet_melon.cctor allocates BOTH Physics2D query and target arrays at50.
 inline constexpr int kGeneratedLobber41OverlapCapacity=50;
 inline int GeneratedLobber41InitialLimit(uint16_t kind,int wallet)
-{return kind==53?(std::clamp)(wallet/200+1,2,6):kind==63||kind==56||kind==57?3:kind==70?2:1;}
+{return kind==53?(std::clamp)(wallet/200+1,2,6):kind==63||kind==56||kind==57||kind==157?3:kind==70?2:1;}
 inline bool TryGeneratedLobber41AfterCallback(int prior,int currentCapacity,bool& retire)
 {if(prior<0||currentCapacity<1)return false;retire=int64_t(prior)+1>=currentCapacity;return true;}
 template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready ready)
 {
  if(!FindGeneratedLobber41(kind))return false;
- if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==219)return ready(70);
+ if(kind==221)return ready(100);
+ if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==61||kind==76||kind==77)return ready(98)&&ready(99);
  if(kind==62||kind==78||kind==79)return ready(100);
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
@@ -114,6 +126,18 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {157,0.35f,1.0f,1.0f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_cabbage_small.prefab"},
+    {211,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_fire.prefab"},
+    {223,0.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_doomMelon.prefab"},
+    {71,0.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_superMelon.prefab"},
+    {221,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_butter_jala.prefab"},
+
+    {219,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_doom.prefab"},
+
+    {174,0.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_melon_portal.prefab"},
+
+    {103,0.54f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_bigMelon.prefab"},
+
     {56,.4f,1.6900997f,1.1213596f,-0.012087107f,-0.022978932f,"Resources/bullet/prefabs/Bullet_bigKernal.prefab"},
     {57,.4f,1.6900997f,1.1213596f,-0.012087107f,-0.022978932f,"Resources/bullet/prefabs/Bullet_bigButter.prefab"},
     {70,.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_cabbageMelon.prefab"},
@@ -177,6 +201,14 @@ template<class Native> bool RunGeneratedLobber41Hit(uint16_t kind,Native& n)
  case 76:case 77:n.Sound(98,2);n.Damage(4,n.Base());n.Retire();break;
  case 78:case 79:n.Sound(100,1);n.Effect(kind==78?67:44);n.Money(kind==78?38:39);n.Damage(4,n.Base());n.Butter(4.f,true);n.Retire();break;
  case 81:case 82:n.Effect(kind==81?70:71);n.Damage(4,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
+ case 223:break; // HitZombie decrements hitCount, cancelling helper increment. Ground owns the blast.
+ case 211:n.Jala();n.Damage(4,n.Base());n.FireCabbageChildren();n.Effect(116);n.MaterialSound();n.Retire();break;
+ case 157:n.SmallCabbagePrefix();n.Damage(4,n.Base());n.MaterialSound();n.Effect(0);n.Bounce();break;
+ case 71:n.Effect(55);n.Effect(60);n.Damage(4,n.Base());n.Splash(0);n.Sound(104,2);n.SuperMelonChildren();n.Retire();break;
+ case 103:n.Effect(55);n.Damage(1,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
+ case 174:n.Effect(125);n.PortalMelon();n.Sound(104,2);n.Retire();break;
+ case 219:n.Sound(70,1);n.Damage(1,n.Base());n.DoomCabbage();n.Retire();break;
+ case 221:n.Jala();n.JalaRow();n.Butter(4.f,true);n.Sound(100,1);n.Effect(44);n.Retire();break;
  case 52:n.Damage(4,n.Base());n.Effect(0);n.MaterialSound();n.Retire();break;
  case 53:n.Damage(4,n.Base());n.MaterialSound();n.Bounce();n.Sun();n.Effect(84);break;
  case 59:n.Effect(55);n.Damage(1,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
@@ -203,6 +235,14 @@ template<class Native> bool RunGeneratedLobber41Land(uint16_t kind,Native& n)
  case 76:case 77:n.Sound(98,2);break;
  case 78:case 79:n.Sound(100,1);n.Effect(kind==78?67:44);n.Money(kind==78?38:39);break;
  case 81:case 82:n.Effect(kind==81?70:71);n.Splash(0);n.Sound(104,2);break;
+ case 223:n.DoomMelon();break;
+ case 211:n.Effect(116);n.Sound(0,3);break;
+ case 157:n.Sound(0,3);n.Effect(0);break;
+ case 71:n.Effect(55);n.Effect(60);n.Splash(0);n.Sound(104,2);break;
+ case 103:n.Effect(55);n.Splash(0);n.Sound(104,2);break;
+ case 174:n.Effect(125);n.PortalMelon();n.Sound(104,2);break;
+ case 219:n.Effect(27);n.Sound(70,1);break;
+ case 221:n.JalaRow();n.Sound(100,1);n.Effect(44);break;
  case 52:n.Effect(0);n.Sound(0,3);break;
  case 53:n.Effect(84);n.Sun();n.Sound(0,3);break;
  case 61:n.Sound(98,2);break;

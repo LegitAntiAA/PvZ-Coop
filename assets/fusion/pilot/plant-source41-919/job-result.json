@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 919,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ThreePeater/SuperThreePeater/SuperThreePeaterprefab.prefab",
+  "output": "models/f99173c0d0071cbef1c671b1",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 30,
+    "4": 30,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 25
+  },
+  "status": "StrictArt",
+  "modelSha256": "6fc41f6d831e7d7b471d40abad77de928f8ca94012019b9214b75cabf50bcb65",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 30,
+  "sprites": 25,
+  "clips": 7,
+  "sourceInputs": 59,
+  "textureLinks": 1,
+  "seconds": 2.162355599924922
+}

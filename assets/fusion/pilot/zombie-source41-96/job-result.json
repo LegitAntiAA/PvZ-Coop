@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 96,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/LostSnowMonster.prefab",
+  "output": "models/ef375784cbaedb35bb18c005",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 13,
+    "4": 13,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 12
+  },
+  "status": "StrictArt",
+  "modelSha256": "6c128cb10a308336f07cbabeb970a30fa6f6e43f0411caee64e74a8a42402490",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 13,
+  "sprites": 12,
+  "clips": 6,
+  "sourceInputs": 65,
+  "textureLinks": 1,
+  "seconds": 1.2496265000663698
+}

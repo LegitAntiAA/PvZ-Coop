@@ -1,0 +1,31 @@
+{
+  "domain": "plant",
+  "kind": 1395,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/KelpFume/KelpFumeprefab.prefab",
+  "output": "models/31ed5e6cd78148190b056930",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 174,
+    "4": 174,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 46,
+    "212": 55,
+    "210": 36,
+    "331": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "f0d606b475e9923ea22cacb8a2f3e739141d0c42d635bb66837786d06fc73a83",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 174,
+  "sprites": 55,
+  "clips": 5,
+  "sourceInputs": 137,
+  "textureLinks": 2,
+  "seconds": 6.4792241000104696
+}

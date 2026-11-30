@@ -25,13 +25,14 @@ constexpr FusionEquipmentProfile profiles[]={
     {1028,FusionEquipmentFamily::Defender,16000,0,175,5000,0,0},
     {1029,FusionEquipmentFamily::Defender,8000,0,100,5000,0,0},
     {1154,FusionEquipmentFamily::Producer,300,0,150,750,10,30},
+    {974,FusionEquipmentFamily::Producer,300,0,375,5000,10,30},
     {1169,FusionEquipmentFamily::Pumpkin,12000,0,450,5000,6,6}};
 constexpr uint16_t members[]={25,246,247,909,911,920,922,924,935,1092,1093,1094,1095,1096,
     1097,1098,1099,1100,1101,1102,1103,1104,1154,1157,1158,1159,1160,1166,1169};
 }
-bool FusionEquipmentTypeValid(int type){return type>=0&&type<=10;}
+bool FusionEquipmentTypeValid(int type){return type>=0&&type<=11;}
 const FusionEquipmentProfile* FindFusionEquipmentProfile(uint16_t kind)
-{for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
+{if(kind==974&&!FusionUsesSource41Plant(974))return nullptr;for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 std::size_t FusionEquipmentProfileCount(){return sizeof(profiles)/sizeof(profiles[0]);}
 const FusionEquipmentProfile* FusionEquipmentProfileAt(std::size_t i){return i<FusionEquipmentProfileCount()?&profiles[i]:nullptr;}
 bool TryGetFusionMagnetCaptureProfile(uint16_t kind,int light,bool grown,int previousRows,FusionMagnetCaptureProfile& out)
@@ -101,7 +102,7 @@ bool TryGetFusionEquipmentArmorCapture(int slot,int type,FusionEquipmentCaptureP
 }
 bool TryGetFusionEquipmentPrefabIndex(int type,int& index)
 {
-    constexpr int indices[]={4,6,7,8,-1,-1,17,42,30,31,5};
+    constexpr int indices[]={4,6,7,8,-1,-1,17,42,30,31,5,-1};
     if(!FusionEquipmentTypeValid(type)||indices[type]<0)return false;index=indices[type];return true;
 }
 bool FusionMagnetPumpkinMetalTarget(int first,int second,int unique,int kind)
@@ -126,6 +127,14 @@ bool TryGetFusionBucketReceiverEffect(uint16_t kind,int type,int hp,int maximum,
     FusionBucketReceiverEffect e;
     if(source41)
     {
+        if(type==int(FusionEquipmentType::PortalHeart))
+        {
+            // Actual Bucket.Recipes461EC0; the target factory owns admission.
+            constexpr std::pair<uint16_t,uint16_t> portalReceivers[]={
+                {0,1208},{3,1215},{1209,1210},{1489,1491},{1213,1214},{1314,1316},{985,986}};
+            for(const auto& row:portalReceivers)if(kind==row.first)
+            {if(!FusionUsesSource41Plant(row.second))return false;e.replacementKind=row.second;out=e;return true;}
+        }
         // Bucket.Recipes: real equipment type0, no selectable PlantType224.
         constexpr std::pair<uint16_t,uint16_t> sourceReceivers[]={{13,1253},{1209,1211},{1314,1315},{1489,1490},{1158,1159}};
         for(const auto& entry:sourceReceivers)if(kind==entry.first)
@@ -165,6 +174,12 @@ bool TryGetFusionSunMagnetWeightedItem(int draw,int& item,FusionEquipmentType& t
     constexpr int items[]={4,4,4,6,6,8,8,7,7,41};
     constexpr FusionEquipmentType types[]={FusionEquipmentType::Bucket,FusionEquipmentType::Bucket,FusionEquipmentType::Bucket,FusionEquipmentType::Helmet,FusionEquipmentType::Helmet,FusionEquipmentType::Pickaxe,FusionEquipmentType::Pickaxe,FusionEquipmentType::Jackbox,FusionEquipmentType::Jackbox,FusionEquipmentType::Machine};
     if(draw<0||draw>=10)return false;item=items[draw];type=types[draw];return true;
+}
+bool TryGetFusionSourceSunMagnetItem41(int draw,FusionEquipmentType& type)
+{
+    constexpr FusionEquipmentType choices[]={FusionEquipmentType::Bucket,FusionEquipmentType::Helmet,
+        FusionEquipmentType::Pickaxe,FusionEquipmentType::Jackbox,FusionEquipmentType::PortalHeart,FusionEquipmentType::Machine};
+    if(draw<0||draw>=6)return false;type=choices[draw];return true;
 }
 bool TryGetFusionSunMagnetPeriodicSeconds(int jitter,float& seconds)
 {if(jitter< -2||jitter>2)return false;seconds=25.f+jitter;return true;}

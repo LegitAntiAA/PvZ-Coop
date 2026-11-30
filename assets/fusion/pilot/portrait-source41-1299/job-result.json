@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1299,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/NutPumpkin/NutPumpkinpreview.prefab",
+  "output": "models/c97f4065ae851590a2ccb228",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b19f17947e5f513b5e41ab37798b1a621fbf66ca6e42b0669515291eaf977226",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.7824862999841571
+}

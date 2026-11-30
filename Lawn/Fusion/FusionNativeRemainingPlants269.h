@@ -10,6 +10,7 @@ bool CanCreateNativeRemaining269DroppedCard(Board*,uint16_t kind);
 bool CreateNativeRemaining269DroppedCard(Plant*,uint16_t kind,float x,float y);
 bool GetNativeRemaining269PlantTags(const Plant*,bool& flying,bool& pumpkin,bool& pot,bool& lily);
 bool CreateNativeRemaining269Fertilize(Plant*,float x,float y);
+bool ApplyNativeSourceStarUp41(Plant*);
 bool IsNativeRemaining269Plant(const Plant*);
 bool InitializeNativeRemaining269Plant(Plant*);
 bool UpdateNativeRemaining269Plant(Plant*);

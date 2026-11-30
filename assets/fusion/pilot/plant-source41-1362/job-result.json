@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1362,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/PotatoFume/PotatoFumeprefab.prefab",
+  "output": "models/22d0a9a61da528be54ec7703",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 28,
+    "4": 28,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 25
+  },
+  "status": "StrictArt",
+  "modelSha256": "1b3c1b59dac55e9f48ec196f578b872536939a277a84c775461305a926bf04a7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 28,
+  "sprites": 25,
+  "clips": 3,
+  "sourceInputs": 65,
+  "textureLinks": 1,
+  "seconds": 1.1130896999966353
+}

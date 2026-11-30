@@ -26,7 +26,7 @@ int Damage(const SourcePlantAttack41State& s)
 }
 bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add)
 {
-    if(!Finite(value)||(key!=48&&key!=54&&key!=27))return false;
+    if(!Finite(value)||(key!=48&&key!=54&&key!=27&&key!=18&&key!=31))return false;
     if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
     unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
     if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
@@ -48,44 +48,72 @@ bool Finalize(SourcePlantAttack41State& next,SourcePlantAttack41State& out)
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
 {
     if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PeaScaredy1425)||s.baseDamage<0||s.damage<0||
-       !Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
-       s.damageCount>s.damageEntries.size()||s.jalaRemaining.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
+       !Finite(s.externalSpeed)||s.externalSpeed<-.750001f||s.externalSpeed>.000001f||!Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
+       s.damageCount>s.damageEntries.size()||s.jalaRemaining.size()>65535||s.sunRepairRemaining31.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
        !SourceShooterParent41StateValid(s.parent)||(!Mutable(s)&&!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)
-        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.attributeSpeed==0&&s.countdown==0&&
-            !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&s.damageEntries[0].key==0&&s.damageEntries[0].value==0&&
-            s.damageEntries[1].key==0&&s.damageEntries[1].value==0&&s.damageEntries[2].key==0&&s.damageEntries[2].value==0&&s.jalaRemaining.empty();
+        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.externalSpeed==0&&s.attributeSpeed==0&&s.countdown==0&&
+            !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&
+            std::all_of(s.damageEntries.begin(),s.damageEntries.end(),[](const auto& e){return !e.key&&e.value==0;})&&s.jalaRemaining.empty()&&s.sunRepairRemaining31.empty();
     if(Mutable(s)){if(s.interval<=0||!s.baseDamage)return false;}
-    else if(s.interval!=0||s.speedAdder!=0||s.attributeSpeed!=0||s.countdown!=0||s.selfSpeedPresent||s.selfSpeed!=0||s.shootSpeedWritten||s.shootSpeed!=0)return false;
+    else if(s.interval!=0||s.countdown!=0||s.selfSpeedPresent||s.selfSpeed!=0||s.shootSpeedWritten||s.shootSpeed!=0)return false;
     if(s.shootSpeedWritten?s.shootSpeed<1:s.shootSpeed!=0)return false;
-    if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.selfSpeedPresent||s.selfSpeed!=0||s.speedAdder!=0||s.attributeSpeed!=(Mutable(s)?1.f:0.f)))return false;
+    if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.selfSpeedPresent||s.selfSpeed!=0||std::abs(s.speedAdder-s.externalSpeed)>.00001f))return false;
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
     if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
-    bool seen48=false,seen54=false,seen27=false;
+    bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false;
     for(unsigned i=0;i<s.damageEntries.size();++i)
     {
         const auto& e=s.damageEntries[i];if(!Finite(e.value))return false;
         if(i>=s.damageCount){if(e.key||e.value!=0)return false;continue;}
         if(e.key==48){if(seen48||e.value!=float(s.jalaRemaining.size())*.5f)return false;seen48=true;}
-        else if(e.key==54){if(seen54||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;seen54=true;}
+        else if(e.key==54){if(seen54||(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||e.value<0||e.value>11||std::floor(e.value)!=e.value)))return false;seen54=true;}
         else if(e.key==27){if(seen27||e.value<0||e.value>.6000001f)return false;seen27=true;}
+        else if(e.key==18){if(seen18||e.value<1.f||e.value>1.f+float((std::numeric_limits<int32_t>::max)())*.3f)return false;seen18=true;}
+        else if(e.key==31){if(seen31)return false;seen31=true;}
         else return false;
     }
+    if(!seen31&&!s.sunRepairRemaining31.empty())return false;
     if(!seen48&&!s.jalaRemaining.empty())return false;
-    if(!s.baseDamage&&(s.damageCount||!s.jalaRemaining.empty()))return false;
+    if(!s.baseDamage&&(s.damageCount||!s.jalaRemaining.empty()||!s.sunRepairRemaining31.empty()))return false;
     for(float remaining:s.jalaRemaining)if(!Finite(remaining)||remaining<=0||remaining>6)return false;
-    return s.damage==Damage(s);
+    for(float remaining:s.sunRepairRemaining31)if(!Finite(remaining)||remaining<=0||remaining>30)return false;
+    // Damage is an actual mutable source backing field. Direct assignment
+    // (e.g.1194 ->1042) need not equal the latest ModifyDamage recomputation.
+    return true;
 }
 bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy policy,int damage,float interval,float countdown,SourcePlantAttack41State& out)
 {
     if(policy==SourcePlantAttack41Policy::Unbound)return false;
-    SourcePlantAttack41State s;s.policy=policy;s.baseDamage=s.damage=damage;
+    SourcePlantAttack41State s;s.policy=policy;s.baseDamage=s.damage=damage;s.attributeSpeed=1.f;
     if(Mutable(s)){s.attributeSpeed=1.f;s.interval=interval;s.countdown=countdown;if(!TryInitializeSourceShooterParent41(s.parent))return false;}
     else if(interval!=0||countdown!=0)return false;
     return Finalize(s,out);
 }
+bool TryAddSourcePlantSpeed41(SourcePlantAttack41State& s,float delta)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!Finite(delta))return false;
+    auto next=s;next.externalSpeed+=delta;next.speedAdder+=delta;next.attributeSpeed+=delta;
+    return Finalize(next,s);
+}
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State& s,float value)
 {if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||value<0||value>.6000001f)return false;auto next=s;return ModifyDamage(next,27,value,false)&&Finalize(next,s);}
+bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State& s)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy!=SourcePlantAttack41Policy::DamageOnly)return false;
+    float value=0;for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)value=s.damageEntries[i].value;
+    auto next=s;return ModifyDamage(next,54,(std::min)(11.f,value+1.f),false)&&Finalize(next,s);
+}
+bool TryAssignSourcePlantDamage41(SourcePlantAttack41State& s,int value)
+{
+    if(value<0||s.policy==SourcePlantAttack41Policy::Unbound||!SourcePlantAttack41StateValid(s))return false;
+    auto next=s;next.damage=value;return Finalize(next,s);
+}
+bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State& s,int32_t count)
+{
+    if(count<0||!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
+    auto next=s;return ModifyDamage(next,18,1.f+float(count)*.3f,false)&&Finalize(next,s);
+}
 bool TrySource1425Shot41(SourcePlantAttack41State& s,SourceAttackEmission41& out)
 {
     if(!SourcePlantAttack41StateValid(s)||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;
@@ -129,6 +157,14 @@ bool TryAddSourceJalaCornLease41(SourcePlantAttack41State& s,float seconds)
     auto next=s;next.jalaRemaining.push_back(seconds);
     if(!ModifyDamage(next,48,.5f,true))return false;return Finalize(next,s);
 }
+bool TryAddSourceSunRepairLease31_41(SourcePlantAttack41State& s)
+{
+    if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
+    if(!s.baseDamage)return true;
+    if(s.sunRepairRemaining31.size()==65535)return false;
+    auto next=s;next.sunRepairRemaining31.push_back(30.f);
+    return ModifyDamage(next,31,.1f,true)&&Finalize(next,s);
+}
 bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float workSpeed,bool advance)
 {
     if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!Finite(delta)||delta<0||
@@ -143,6 +179,14 @@ bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float wo
         else next.jalaRemaining[kept++]=after;
     }
     next.jalaRemaining.resize(kept);
+    kept=0;
+    for(float remaining:next.sunRepairRemaining31)
+    {
+        const float after=remaining-delta;
+        if(after<=0){if(!ModifyDamage(next,31,-.1f,true))return false;}
+        else next.sunRepairRemaining31[kept++]=after;
+    }
+    next.sunRepairRemaining31.resize(kept);
     return Finalize(next,s);
 }
 

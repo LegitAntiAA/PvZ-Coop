@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1260,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SpruceShooter/BambooSpruce/BambooSpruceprefab.prefab",
+  "output": "models/38bc0da7abb779d11163a134",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 16,
+    "4": 16,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 7
+  },
+  "status": "StrictArt",
+  "modelSha256": "54a692d0878051ca674fc39b4306b5e6acd4b1613a379d71afd80003ae6fd947",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 16,
+  "sprites": 7,
+  "clips": 2,
+  "sourceInputs": 25,
+  "textureLinks": 1,
+  "seconds": 1.191005100030452
+}

@@ -1,0 +1,29 @@
+{
+  "domain": "zombie",
+  "kind": 336,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/ElephantZombie_a.prefab",
+  "output": "models/4d5128282772819355b26e52",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 55,
+    "4": 55,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 29
+  },
+  "status": "StrictArt",
+  "modelSha256": "ecc52fd0759aaa6049a818f7c09cf6670c161925f4424696b6c7f2326f1deb7e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 55,
+  "sprites": 29,
+  "clips": 5,
+  "sourceInputs": 61,
+  "textureLinks": 1,
+  "seconds": 0.6592512000352144
+}

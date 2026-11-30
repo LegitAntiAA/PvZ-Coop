@@ -3,6 +3,8 @@
 #include "FusionZombieRules.h"
 namespace LawnFusion
 {
+constexpr bool FusionSourceDriverA41Kind(uint16_t k){return k>=321&&k<=323;}
+constexpr bool SourceGatlingPaper41Kind(uint16_t k){return k==300||k==301||k==302;}
 enum SpecialZombie269Capability:uint32_t
 {Special269Model=1,Special269Crash=2,Special269BodyParts=4,Special269DeathEffect=8,
  Special269PaperTransition=16,Special269PaperShot=32,Special269DriverTerrain=64,

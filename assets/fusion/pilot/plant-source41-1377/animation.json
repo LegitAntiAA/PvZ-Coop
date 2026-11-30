@@ -1,0 +1,1655 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/SmallPuff/KelpPuff/KelpPuffprefab.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": false,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "KelpPuffPrefab",
+      "active": true,
+      "tag": "Plant",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -1.3256,
+        "y": -0.9308,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.15,
+        "y": 0.15,
+        "z": 0.15
+      }
+    },
+    {
+      "name": "Tanglekelp_whitewater1",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Tanglekelp_whitewater1",
+      "position": {
+        "x": 0.09400049,
+        "y": 0.92199993,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 2.0,
+        "z": 2.0
+      }
+    },
+    {
+      "name": "inwater",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "inwater",
+      "position": {
+        "x": -0.1160002,
+        "y": 1.852,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 2.0,
+        "y": 2.0,
+        "z": 2.0
+      }
+    },
+    {
+      "name": "Shadow",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Shadow",
+      "position": {
+        "x": 0.03,
+        "y": 0.59,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 6.0,
+        "y": 6.0,
+        "z": 0.85714287
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "guid": null,
+      "node": 3,
+      "sortingOrder": 0,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/ef670dbb6d40.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: inwater\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 240\n    height: 206\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34bb7a94911639048a89e388a77069c1: 4064087031645572523\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 85991344533ca0f4aac486e8854e966c, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700030006000500040003000500000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 9a99993f295c0f3f00000000c3f5883fa4707dbf000000009a99993f295c0fbf000000000ad7833f0ad783bf00000000a4707d3f0ad7833f000000005c8f42bf0ad7833f000000003d0a57bf0ad783bf000000009a9999bff6281c3f000000009a9999bf52b85ebf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 240\n      height: 206\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 124, z: 100, w: 107}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.2000000476837158,
+            "y": 0.5600000023841858,
+            "z": 0.0,
+            "u": 0.47656250931322575,
+            "v": 0.6816406245343387
+          },
+          {
+            "x": 1.0700000524520874,
+            "y": -0.9900000095367432,
+            "z": 0.0,
+            "u": 0.4511718852445483,
+            "v": 0.9843750018626451
+          },
+          {
+            "x": 1.2000000476837158,
+            "y": -0.5600000023841858,
+            "z": 0.0,
+            "u": 0.47656250931322575,
+            "v": 0.9003906254656613
+          },
+          {
+            "x": 1.0299999713897705,
+            "y": -1.0299999713897705,
+            "z": 0.0,
+            "u": 0.44335936941206455,
+            "v": 0.9921874944120646
+          },
+          {
+            "x": 0.9900000095367432,
+            "y": 1.0299999713897705,
+            "z": 0.0,
+            "u": 0.43554687686264515,
+            "v": 0.5898437555879354
+          },
+          {
+            "x": -0.7599999904632568,
+            "y": 1.0299999713897705,
+            "z": 0.0,
+            "u": 0.09375000186264515,
+            "v": 0.5898437555879354
+          },
+          {
+            "x": -0.8399999737739563,
+            "y": -1.0299999713897705,
+            "z": 0.0,
+            "u": 0.07812500512227416,
+            "v": 0.9921874944120646
+          },
+          {
+            "x": -1.2000000476837158,
+            "y": 0.6100000143051147,
+            "z": 0.0,
+            "u": 0.007812490686774254,
+            "v": 0.6718749972060323
+          },
+          {
+            "x": -1.2000000476837158,
+            "y": -0.8700000047683716,
+            "z": 0.0,
+            "u": 0.007812490686774254,
+            "v": 0.9609375009313226
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          3,
+          6,
+          5,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/smallpuff/kelppuff/inwater.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 240.0,
+        "height": 206.0,
+        "yTop": 302.0
+      },
+      "logicalSize": {
+        "width": 240.0,
+        "height": 206.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "0e1bd8c5b00ae384081a2c1921b829a5",
+      "node": 2,
+      "sortingOrder": 3,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/ef670dbb6d40.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Tanglekelp_whitewater1\n  m_Rect:\n    serializedVersion: 2\n    x: 252\n    y: 185\n    width: 215\n    height: 35\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34bb7a94911639048a89e388a77069c1: 6638890167170534331\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 85991344533ca0f4aac486e8854e966c, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 9\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 5\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 040003000100000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 5\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 104\n      _typelessdata: 9a99893f3333333e00000000ec5188bf333333be000000009a99893f333333be000000009a9989bf3333333e000000009a9989bf52b81ebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 252\n      y: 185\n      width: 215\n      height: 35\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 359.5, z: 100, w: 202.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.0750000476837158,
+            "y": 0.17499999701976776,
+            "z": 0.0,
+            "u": 0.9121093843132257,
+            "v": 0.5703125005820766
+          },
+          {
+            "x": -1.065000057220459,
+            "y": -0.17499999701976776,
+            "z": 0.0,
+            "u": 0.4941406138241291,
+            "v": 0.6386718744179234
+          },
+          {
+            "x": 1.0750000476837158,
+            "y": -0.17499999701976776,
+            "z": 0.0,
+            "u": 0.9121093843132257,
+            "v": 0.6386718744179234
+          },
+          {
+            "x": -1.0750000476837158,
+            "y": 0.17499999701976776,
+            "z": 0.0,
+            "u": 0.49218749068677425,
+            "v": 0.5703125005820766
+          },
+          {
+            "x": -1.0750000476837158,
+            "y": -0.1550000011920929,
+            "z": 0.0,
+            "u": 0.49218749068677425,
+            "v": 0.6347656252328306
+          }
+        ],
+        "indices": [
+          4,
+          3,
+          1,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater1.asset",
+      "textureRect": {
+        "x": 252.0,
+        "y": 185.0,
+        "width": 215.0,
+        "height": 35.0,
+        "yTop": 292.0
+      },
+      "logicalSize": {
+        "width": 215.0,
+        "height": 35.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "2d0d182297993044c9fec43058475a12",
+      "node": 1,
+      "sortingOrder": 6,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "2d0d182297993044c9fec43058475a12": {
+      "texture": "textures/ef670dbb6d40.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Tanglekelp_whitewater1\n  m_Rect:\n    serializedVersion: 2\n    x: 252\n    y: 185\n    width: 215\n    height: 35\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34bb7a94911639048a89e388a77069c1: 6638890167170534331\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 85991344533ca0f4aac486e8854e966c, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 9\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 5\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 040003000100000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 5\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 104\n      _typelessdata: 9a99893f3333333e00000000ec5188bf333333be000000009a99893f333333be000000009a9989bf3333333e000000009a9989bf52b81ebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 252\n      y: 185\n      width: 215\n      height: 35\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 359.5, z: 100, w: 202.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.0750000476837158,
+            "y": 0.17499999701976776,
+            "z": 0.0,
+            "u": 0.9121093843132257,
+            "v": 0.5703125005820766
+          },
+          {
+            "x": -1.065000057220459,
+            "y": -0.17499999701976776,
+            "z": 0.0,
+            "u": 0.4941406138241291,
+            "v": 0.6386718744179234
+          },
+          {
+            "x": 1.0750000476837158,
+            "y": -0.17499999701976776,
+            "z": 0.0,
+            "u": 0.9121093843132257,
+            "v": 0.6386718744179234
+          },
+          {
+            "x": -1.0750000476837158,
+            "y": 0.17499999701976776,
+            "z": 0.0,
+            "u": 0.49218749068677425,
+            "v": 0.5703125005820766
+          },
+          {
+            "x": -1.0750000476837158,
+            "y": -0.1550000011920929,
+            "z": 0.0,
+            "u": 0.49218749068677425,
+            "v": 0.6347656252328306
+          }
+        ],
+        "indices": [
+          4,
+          3,
+          1,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater1.asset",
+      "textureRect": {
+        "x": 252.0,
+        "y": 185.0,
+        "width": 215.0,
+        "height": 35.0,
+        "yTop": 292.0
+      },
+      "logicalSize": {
+        "width": 215.0,
+        "height": 35.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "0e1bd8c5b00ae384081a2c1921b829a5": {
+      "texture": "textures/ef670dbb6d40.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: inwater\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 240\n    height: 206\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34bb7a94911639048a89e388a77069c1: 4064087031645572523\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 85991344533ca0f4aac486e8854e966c, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700030006000500040003000500000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 9a99993f295c0f3f00000000c3f5883fa4707dbf000000009a99993f295c0fbf000000000ad7833f0ad783bf00000000a4707d3f0ad7833f000000005c8f42bf0ad7833f000000003d0a57bf0ad783bf000000009a9999bff6281c3f000000009a9999bf52b85ebf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 240\n      height: 206\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 124, z: 100, w: 107}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.2000000476837158,
+            "y": 0.5600000023841858,
+            "z": 0.0,
+            "u": 0.47656250931322575,
+            "v": 0.6816406245343387
+          },
+          {
+            "x": 1.0700000524520874,
+            "y": -0.9900000095367432,
+            "z": 0.0,
+            "u": 0.4511718852445483,
+            "v": 0.9843750018626451
+          },
+          {
+            "x": 1.2000000476837158,
+            "y": -0.5600000023841858,
+            "z": 0.0,
+            "u": 0.47656250931322575,
+            "v": 0.9003906254656613
+          },
+          {
+            "x": 1.0299999713897705,
+            "y": -1.0299999713897705,
+            "z": 0.0,
+            "u": 0.44335936941206455,
+            "v": 0.9921874944120646
+          },
+          {
+            "x": 0.9900000095367432,
+            "y": 1.0299999713897705,
+            "z": 0.0,
+            "u": 0.43554687686264515,
+            "v": 0.5898437555879354
+          },
+          {
+            "x": -0.7599999904632568,
+            "y": 1.0299999713897705,
+            "z": 0.0,
+            "u": 0.09375000186264515,
+            "v": 0.5898437555879354
+          },
+          {
+            "x": -0.8399999737739563,
+            "y": -1.0299999713897705,
+            "z": 0.0,
+            "u": 0.07812500512227416,
+            "v": 0.9921874944120646
+          },
+          {
+            "x": -1.2000000476837158,
+            "y": 0.6100000143051147,
+            "z": 0.0,
+            "u": 0.007812490686774254,
+            "v": 0.6718749972060323
+          },
+          {
+            "x": -1.2000000476837158,
+            "y": -0.8700000047683716,
+            "z": 0.0,
+            "u": 0.007812490686774254,
+            "v": 0.9609375009313226
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          3,
+          6,
+          5,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/smallpuff/kelppuff/inwater.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 240.0,
+        "height": 206.0,
+        "yTop": 302.0
+      },
+      "logicalSize": {
+        "width": 240.0,
+        "height": 206.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "9b4b01aff0d50884a880a5353c38e11a": {
+      "texture": "textures/ef670dbb6d40.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Tanglekelp_whitewater2\n  m_Rect:\n    serializedVersion: 2\n    x: 252\n    y: 142\n    width: 219\n    height: 35\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34bb7a94911639048a89e388a77069c1: 6972706870586863173\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 85991344533ca0f4aac486e8854e966c, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 12\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 6\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 050004000300000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 6\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 128\n      _typelessdata: f6288c3f3333333e0000000014ae673f333333be00000000f6288c3f000000be000000003d0a77bf333333be00000000f6288cbf3333333e00000000f6288cbf7b14aebd000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 252\n      y: 142\n      width: 219\n      height: 35\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 361.5, z: 100, w: 159.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.0950000286102295,
+            "y": 0.17499999701976776,
+            "z": 0.0,
+            "u": 0.9199218805879354,
+            "v": 0.6542968755820766
+          },
+          {
+            "x": 0.9049999713897705,
+            "y": -0.17499999701976776,
+            "z": 0.0,
+            "u": 0.8828124944120646,
+            "v": 0.7226562494179234
+          },
+          {
+            "x": 1.0950000286102295,
+            "y": -0.125,
+            "z": 0.0,
+            "u": 0.9199218805879354,
+            "v": 0.712890625
+          },
+          {
+            "x": -0.9649999737739563,
+            "y": -0.17499999701976776,
+            "z": 0.0,
+            "u": 0.5175781301222742,
+            "v": 0.7226562494179234
+          },
+          {
+            "x": -1.0950000286102295,
+            "y": 0.17499999701976776,
+            "z": 0.0,
+            "u": 0.49218749441206455,
+            "v": 0.6542968755820766
+          },
+          {
+            "x": -1.0950000286102295,
+            "y": -0.08500000089406967,
+            "z": 0.0,
+            "u": 0.49218749441206455,
+            "v": 0.705078125174623
+          }
+        ],
+        "indices": [
+          5,
+          4,
+          3,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater2.asset",
+      "textureRect": {
+        "x": 252.0,
+        "y": 142.0,
+        "width": 219.0,
+        "height": 35.0,
+        "yTop": 335.0
+      },
+      "logicalSize": {
+        "width": 219.0,
+        "height": 35.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "6985d917474d85140a4f38254fb47f15": {
+      "texture": "textures/ef670dbb6d40.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Tanglekelp_whitewater3\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 432\n    width: 214\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34bb7a94911639048a89e388a77069c1: 458147209826703512\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 85991344533ca0f4aac486e8854e966c, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000500060005000700040005000600030005000400000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: c3f5883fec51383e000000001f856b3f0ad723be00000000c3f5883f0ad723bc000000005c8f423fec5138be000000007b142ebeec51383e000000005c8f42bfec5138be000000007b146ebf7b142e3e00000000c3f588bf8fc2f53d00000000c3f588bf295c8fbd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 432\n      width: 214\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 111, z: 100, w: 450}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.0700000524520874,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.4257812602445483,
+            "v": 0.08593749860301614
+          },
+          {
+            "x": 0.9200000166893005,
+            "y": -0.1599999964237213,
+            "z": 0.0,
+            "u": 0.396484378259629,
+            "v": 0.15234374930150807
+          },
+          {
+            "x": 1.0700000524520874,
+            "y": -0.009999999776482582,
+            "z": 0.0,
+            "u": 0.4257812602445483,
+            "v": 0.12304687495634425
+          },
+          {
+            "x": 0.7599999904632568,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.36523437313735485,
+            "v": 0.15625000139698386
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.18359374965075403,
+            "v": 0.08593749860301614
+          },
+          {
+            "x": -0.7599999904632568,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.06835937686264515,
+            "v": 0.15625000139698386
+          },
+          {
+            "x": -0.9300000071525574,
+            "y": 0.17000000178813934,
+            "z": 0.0,
+            "u": 0.03515624860301614,
+            "v": 0.08789062465075403
+          },
+          {
+            "x": -1.0700000524520874,
+            "y": 0.11999999731779099,
+            "z": 0.0,
+            "u": 0.007812489755451679,
+            "v": 0.09765625052386895
+          },
+          {
+            "x": -1.0700000524520874,
+            "y": -0.07000000029802322,
+            "z": 0.0,
+            "u": 0.007812489755451679,
+            "v": 0.13476562505820766
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          5,
+          6,
+          5,
+          7,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater3.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 432.0,
+        "width": 214.0,
+        "height": 36.0,
+        "yTop": 44.0
+      },
+      "logicalSize": {
+        "width": 214.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {
+    "shadow": {
+      "path": "Shadow",
+      "x": 0.0045,
+      "y": 0.0885,
+      "relativeToRuntimeRoot": true
+    }
+  },
+  "visualBounds": {
+    "minX": -0.37740004430511476,
+    "maxX": 0.34259998430511474,
+    "minY": -0.03119999141693114,
+    "maxY": 0.5867999914169311
+  },
+  "clips": {
+    "idle": {
+      "name": "idle",
+      "duration": 2.0,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": true,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "inwater",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.1160002,
+                "y": 1.852,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": -0.11600017,
+                "y": 1.76,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -0.1160002,
+                "y": 1.852,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "inwater"
+        },
+        {
+          "kind": "scale",
+          "path": "inwater",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 2.0,
+                "y": 2.0,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 2.1,
+                "y": 1.775,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 2.0,
+                "y": 2.0,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "inwater"
+        }
+      ],
+      "events": []
+    },
+    "explode": {
+      "name": "explode",
+      "duration": 0.6666667,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": false,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "Tanglekelp_whitewater1",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.09400049,
+                "y": 0.92199993,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.083333336,
+              "value": {
+                "x": 0.075439,
+                "y": 1.0042,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 3.9828635e-08,
+                "y": -1.7638217e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.16666667,
+              "value": {
+                "x": 0.09400049,
+                "y": 0.92199993,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -3.9828635e-08,
+                "y": 1.7638217e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.25,
+              "value": {
+                "x": 0.075439,
+                "y": 1.0042,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 7.928842e-08,
+                "y": -2.830184e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": 0.16082,
+                "y": 0.62608,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -5.8626483e-08,
+                "y": -3.364121e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Tanglekelp_whitewater1"
+        },
+        {
+          "kind": "scale",
+          "path": "Tanglekelp_whitewater1",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 2.0,
+                "y": 2.0,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.083333336,
+              "value": {
+                "x": 1.82322,
+                "y": 1.82322,
+                "z": 1.82322
+              },
+              "inSlope": {
+                "x": 3.7932872e-07,
+                "y": 3.7932872e-07,
+                "z": 3.7932872e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.16666667,
+              "value": {
+                "x": 2.0,
+                "y": 2.0,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": -3.7932872e-07,
+                "y": -3.7932872e-07,
+                "z": -3.7932872e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.25,
+              "value": {
+                "x": 1.82322,
+                "y": 1.82322,
+                "z": 1.82322
+              },
+              "inSlope": {
+                "x": 5.1290806e-07,
+                "y": 5.1290806e-07,
+                "z": 5.1290806e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": 2.6364,
+                "y": 2.6364,
+                "z": 2.6364
+              },
+              "inSlope": {
+                "x": 2.3636234e-07,
+                "y": 2.3636234e-07,
+                "z": 2.3636234e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Tanglekelp_whitewater1"
+        },
+        {
+          "kind": "scale",
+          "path": "inwater",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 2.0,
+                "y": 2.0,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.083333336,
+              "value": {
+                "x": 1.82322,
+                "y": 1.82322,
+                "z": 1.82322
+              },
+              "inSlope": {
+                "x": 3.7932872e-07,
+                "y": 3.7932872e-07,
+                "z": 3.7932872e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.16666667,
+              "value": {
+                "x": 2.0,
+                "y": 2.0,
+                "z": 2.0
+              },
+              "inSlope": {
+                "x": -3.7932872e-07,
+                "y": -3.7932872e-07,
+                "z": -3.7932872e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.25,
+              "value": {
+                "x": 1.82322,
+                "y": 1.82322,
+                "z": 1.82322
+              },
+              "inSlope": {
+                "x": 5.1290806e-07,
+                "y": 5.1290806e-07,
+                "z": 5.1290806e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": 2.6364,
+                "y": 2.6364,
+                "z": 2.6364
+              },
+              "inSlope": {
+                "x": 2.3636234e-07,
+                "y": 2.3636234e-07,
+                "z": 2.3636234e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "inwater"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.6666667,
+          "functionName": "AnimExplode",
+          "intParameter": 0,
+          "floatParameter": 0.0,
+          "stringParameter": ""
+        }
+      ]
+    },
+    "water": {
+      "name": "water",
+      "duration": 0.21666667,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": true,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "sprite",
+          "path": "Tanglekelp_whitewater1",
+          "keys": [
+            {
+              "time": 0.0,
+              "spriteGuid": "2d0d182297993044c9fec43058475a12"
+            },
+            {
+              "time": 0.06666667,
+              "spriteGuid": "9b4b01aff0d50884a880a5353c38e11a"
+            },
+            {
+              "time": 0.13333334,
+              "spriteGuid": "6985d917474d85140a4f38254fb47f15"
+            },
+            {
+              "time": 0.2,
+              "spriteGuid": "2d0d182297993044c9fec43058475a12"
+            }
+          ],
+          "sourceBindingPath": "Tanglekelp_whitewater1"
+        }
+      ],
+      "events": []
+    }
+  },
+  "controller": {
+    "states": [
+      {
+        "id": 1102730242686860875,
+        "name": "idle",
+        "clip": "idle",
+        "speed": 1.0,
+        "speedParameterActive": true,
+        "speedParameter": "Speed"
+      },
+      {
+        "id": 1102618682377417806,
+        "name": "explode",
+        "clip": "explode",
+        "speed": 1.0,
+        "speedParameterActive": false,
+        "speedParameter": ""
+      },
+      {
+        "id": 1102099118695303065,
+        "name": "water",
+        "clip": "water",
+        "speed": 1.0,
+        "speedParameterActive": true,
+        "speedParameter": "Speed"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Base Layer",
+        "blendingMode": 0,
+        "defaultState": 1102730242686860875,
+        "states": [
+          1102730242686860875,
+          1102618682377417806
+        ],
+        "defaultWeight": 0.0
+      },
+      {
+        "name": "water",
+        "blendingMode": 1,
+        "defaultState": 1102099118695303065,
+        "states": [
+          1102099118695303065
+        ],
+        "defaultWeight": 1.0
+      }
+    ],
+    "serializedController": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!91 &9100000\nAnimatorController:\n  serializedVersion: 5\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: KelpPuff\n  m_AnimatorParameters:\n  - m_Name: Speed\n    m_Type: 1\n    m_DefaultFloat: 1\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  - m_Name: shoot\n    m_Type: 9\n    m_DefaultFloat: 0\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  m_AnimatorLayers:\n  - serializedVersion: 5\n    m_Name: Base Layer\n    m_StateMachine: {fileID: 1107709254077376921}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 0\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 0\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n  - serializedVersion: 5\n    m_Name: water\n    m_StateMachine: {fileID: 1107884547391421755}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 1\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 1\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n--- !u!1107 &1107709254077376921\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Base Layer\n  m_ChildStates:\n  - m_State: {fileID: 1102730242686860875}\n    m_Position: {x: 0, y: 0, z: 0}\n  - m_State: {fileID: 1102618682377417806}\n    m_Position: {x: 250, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions: []\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102730242686860875}\n--- !u!1102 &1102730242686860875\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: idle\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions:\n  - {fileID: 1101724804207875695}\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 1\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: dd08c1b77223c25499421cf585987f9b, type: 2}\n  m_Tag:\n  m_SpeedParameter: Speed\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1101 &1101724804207875695\nAnimatorStateTransition:\n  serializedVersion: 3\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name:\n  m_Conditions:\n  - m_ConditionMode: 1\n    m_ConditionEvent: shoot\n    m_EventTreshold: 0\n  m_DstStateMachine: {fileID: 0}\n  m_DstState: {fileID: 1102618682377417806}\n  m_Solo: 0\n  m_Mute: 0\n  m_IsExit: 0\n  m_TransitionDuration: 0.25\n  m_TransitionOffset: 0\n  m_ExitTime: 0.875\n  m_HasExitTime: 0\n  m_HasFixedDuration: 1\n  m_InterruptionSource: 0\n  m_OrderedInterruption: 1\n  m_CanTransitionToSelf: 1\n--- !u!1102 &1102618682377417806\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: explode\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions:\n  - {fileID: 1101703437598541787}\n  m_StateMachineBehaviours: []\n  m_Position: {x: 250, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 0\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: d7bb1a951b0d50447b26e87a04826741, type: 2}\n  m_Tag:\n  m_SpeedParameter:\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1101 &1101703437598541787\nAnimatorStateTransition:\n  serializedVersion: 3\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name:\n  m_Conditions: []\n  m_DstStateMachine: {fileID: 0}\n  m_DstState: {fileID: 1102730242686860875}\n  m_Solo: 0\n  m_Mute: 0\n  m_IsExit: 0\n  m_TransitionDuration: 0.25\n  m_TransitionOffset: 0\n  m_ExitTime: 0.625\n  m_HasExitTime: 1\n  m_HasFixedDuration: 1\n  m_InterruptionSource: 0\n  m_OrderedInterruption: 1\n  m_CanTransitionToSelf: 1\n--- !u!1107 &1107884547391421755\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: water\n  m_ChildStates:\n  - m_State: {fileID: 1102099118695303065}\n    m_Position: {x: 0, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions: []\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102099118695303065}\n--- !u!1102 &1102099118695303065\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: water\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 1\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: cf9f58c471859d049aad8f5d79aed55f, type: 2}\n  m_Tag:\n  m_SpeedParameter: Speed\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n"
+  },
+  "nonRenderingComponents": [
+    {
+      "typeId": 61,
+      "fileId": 61884547391421755,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0.15845585, y: 2.9903362}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 6.143691, y: 6.9806724}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 50,
+      "fileId": 50099118695303065,
+      "serializedComponent": "Rigidbody2D:\n  serializedVersion: 4\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_BodyType: 1\n  m_Simulated: 1\n  m_UseFullKinematicContacts: 0\n  m_UseAutoMass: 0\n  m_Mass: 1\n  m_LinearDrag: 0\n  m_AngularDrag: 0.05\n  m_GravityScale: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_Interpolate: 0\n  m_SleepingMode: 1\n  m_CollisionDetection: 0\n  m_Constraints: 0\n"
+    },
+    {
+      "typeId": 114,
+      "fileId": 114061268324235159,
+      "serializedComponent": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 38bd17cfc5233b23d6577090f2f9f319, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  anim: {fileID: 0}\n  board: {fileID: 0}\n  axis: {fileID: 0}\n  plantLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  zombieLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  jigsawType:\n  sortingGroup: {fileID: 0}\n  healthSlider: {fileID: 0}\n  levelIcon: {fileID: 0}\n  cheatIcon: {fileID: 0}\n  targetPlant: {fileID: 0}\n  followed: {fileID: 0}\n  targetZombie: {fileID: 0}\n  shoot: {fileID: 4044625135789424}\n  shoot2: {fileID: 0}\n  next: {fileID: 0}\n  pre: {fileID: 0}\n  snakeNext: {fileID: 0}\n  snakePre: {fileID: 0}\n  rb: {fileID: 0}\n  connectPlant: {fileID: 0}\n  jalapuff: {fileID: 0}\n  skinType: 0\n  thePlantMaxHealth: 300\n  thePlantHealth: 300\n  theShieldHealth: 0\n  attackDamage: 20\n  thePlantColumn: 0\n  thePlantRow: 0\n  magnetCount: 0\n  theLevel: 0\n  wheatType: 0\n  disableCount: 0\n  attributeCount: 0\n  shootingLevel: 0\n  shootingCurse: 0\n  killCount: 0\n  puffPlace: 0\n  baseLayer: 0\n  currentLightLevel: 0\n  butterP: 4\n  thePlantStage: 0\n  freezeLevel: 0\n  defence: 1\n  moveSpeed: 8\n  thePlantAttackInterval: 0\n  thePlantProduceInterval: 0\n  thePlantSpeed: 1\n  brightness: 1\n  moveTime: 0\n  attackSpeedAdder: 0\n  attributeSpeed: 1\n  attributeFloat: 0\n  startPos: {x: 0, y: 0, z: 0}\n  cannonTarget: {x: 0, y: 0, z: 0}\n  plantTag:\n    flyingPlant: 0\n    hardLandPlant: 0\n    waterPlant: 0\n    snowPlant: 0\n    pumpkinPlant: 0\n    lanternPlant: 0\n    smallLanternPlant: 0\n    puffPlant: 0\n    nutPlant: 0\n    tallNutPlant: 0\n    potatoPlant: 0\n    caltropPlant: 0\n    tanglekelpPlant: 0\n    magnetPlant: 0\n    potPlant: 0\n    doubleBoxPlant: 0\n    spickRockPlant: 0\n    icePlant: 0\n    firePlant: 0\n  theStatus: 0\n  thePlantType: 0\n  theLilyType: -1\n  firstParent: -1\n  secondParent: -1\n  size: {x: 1, y: 1}\n  dieReason: 0\n  bulletLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  potLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  airLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  thePlantAttackCountDown: 0\n  thePlantProduceCountDown: 0\n  attributeCountdown: 0\n  lightCountDown: 0\n  flashCountDown: 0\n  wheatTime: 0\n  lastTakeDamgeTime: 0\n  isLily: 0\n  imitatless: 0\n  invincible: 0\n  isShort: 0\n  dying: 0\n  alwaysLightUp: 0\n  isCrashed: 0\n  melonSputter: 0\n  dieMeansLose: 0\n  isConnected: 0\n  keepShooting: 0\n  waitingDestory: 0\n  hid: 0\n  uncrashable: 0\n  isFlashing: 0\n  undead: 0\n  garlic: 0\n  freeMoving: 1\n  starUp: 0\n  hoverGardenPlant: {fileID: 0}\n  r: {fileID: 212589667821646929}\n  gold: {fileID: 21300000, guid: 25a65a855ccb7a64aa4789053decf120, type: 2}\n"
+    }
+  ],
+  "colliders": [
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61884547391421755,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 0.15845585,
+        "y": 2.9903362
+      },
+      "size": {
+        "x": 6.143691,
+        "y": 6.9806724
+      }
+    }
+  ],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/explode.anim",
+      "sha256": "a6629acd4d48faf690d642b01a25ca1f95dac28d8919de4a06fca87b06d069e1"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/explode.anim.meta",
+      "sha256": "18f9f310d8e797b57a14fa28c3b50c5e2d571b9863e68d56c9bf64b6c35f56e3"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/idle.anim",
+      "sha256": "198126ff53d5e170ce3409a63770c0ce4f6c62c8605df39e6916fef56ba7fdfd"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/idle.anim.meta",
+      "sha256": "f1e2ca9146dbe76f7c19686d291659bdc3d585510c1703d0b97a55d4494c3c5e"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/inwater.asset",
+      "sha256": "39d0b4ac7dc19adcf1ef3f747aeee5530ffbe5645853120f988b953081df1eae"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/inwater.asset.meta",
+      "sha256": "f5bcf869081189e3054213c0ff4b4396b5e51fcf18c2e2620daa731e40253a63"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/KelpPuff.controller",
+      "sha256": "35273064e3e2a9f0d133800f34e9da73b69f2b6924221038e3fdc52922ff39df"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/KelpPuff.controller.meta",
+      "sha256": "2fda83fad0c75d6c6e5fc39c349c749649d91964dfbf464a1317c6e5042df021"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/KelpPuff.png",
+      "sha256": "ef670dbb6d403169ec6031077985c2d866f993c510f9cab492446233e9ebb0a3"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/KelpPuff.png.meta",
+      "sha256": "42b518df73b6c72efbe511ced2c6ab386b970661ed433ef172ca9534b1ecf997"
+    },
+    {
+      "path": "Resources/Plants/SmallPuff/KelpPuff/KelpPuffprefab.prefab",
+      "sha256": "5345cda4a8a42aef8894b3b7d2ce79903ccfc921ddab40edbde0d9875c5a5ab8"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater1.asset",
+      "sha256": "d9840b23b44978f410c881f72d641ba993373e5755c449a024f7002ece7ef540"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater1.asset.meta",
+      "sha256": "9d14c303e57076ceca1c32cda29e445d572b4457bc7bc2115b255c32b1d4a80e"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater2.asset",
+      "sha256": "dadeb1194cf9d06db4638b257bdc283c1a275490290467590682a86db11f2977"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater2.asset.meta",
+      "sha256": "b4aa8824fdbb0eec92ae379097c9961e958128c85d72a407efbe90ea1307e8f3"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater3.asset",
+      "sha256": "6c31612b8b529fef599d4457d843021d9897438850ac6b70f9ebea326c5c5538"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/Tanglekelp_whitewater3.asset.meta",
+      "sha256": "8e1ffb5f515e6f9145f298f968181283d3e6d30a7634283cf06d861aae228093"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/water.anim",
+      "sha256": "aee668a322cb890e1c012f6dea685585141bbd3f64b2bccbb2aaafa4c242950e"
+    },
+    {
+      "path": "Resources/plants/smallpuff/kelppuff/water.anim.meta",
+      "sha256": "80ecb47eb3c0b2cf4980cf3a505e3ef6c075ba3128d8b0eefe16879e99083c7f"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "physicsFeatures": [
+    "boxY303"
+  ],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1078,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SeaShroom/SeaLantern/SeaLanternprefab.prefab",
+  "output": "models/154dedbcd45e0df63a4df8ed",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 12
+  },
+  "status": "StrictArt",
+  "modelSha256": "4a8eec26031816176f285275ed77862074b993de4e3374425f43724294542c88",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 12,
+  "clips": 3,
+  "sourceInputs": 35,
+  "textureLinks": 0,
+  "seconds": 1.4622659999877214
+}

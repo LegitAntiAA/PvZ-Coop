@@ -1,8 +1,11 @@
+#include "FusionProducerRules.h"
+#include "FusionSourceSpruce41Rules.h"
 #include "FusionAction267Rules.h"
 #include "FusionEquipmentRules.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceLaunch41Rules.h"
 #include "FusionSourceReactive41Rules.h"
+#include "FusionSourceLotus41Rules.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
 #include "FusionFriendlyHint377Rules.h"
@@ -13,9 +16,12 @@
 
 #include "FusionSeedBank.h"
 #include "FusionSourceProjectileCore41Rules.h"
+#include "FusionSourceFumeRain41Rules.h"
+#include "FusionSourceUltimateGatling41Rules.h"
 #include "FusionPlantDamage41Rules.h"
 #include "FusionPlantAttack41Rules.h"
 #include "FusionSourceSniper41Rules.h"
+#include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCapturedAttack41Rules.h"
 #include "FusionSourceTangle41Rules.h"
 #include "FusionSourceScaredyPot41Rules.h"
@@ -24,6 +30,7 @@
 #include "FusionSourceTorch41Rules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShulk268Rules.h"
+#include "FusionSeaLantern267Rules.h"
 #include "FusionFurnace41Rules.h"
 #include "FusionRoof350Rules.h"
 #include "FusionRollingProjectileRules.h"
@@ -75,6 +82,10 @@ namespace LawnNet { class NetJackbox309Audio; }
 
 namespace LawnFusion
 {
+// Source4.1 runtime prefabs have one base Plant component and no derived or
+// child MonoBehaviour: these five do not inherit their older231 name behavior.
+inline bool SourcePlainPlant41Kind(uint16_t kind)
+{switch(kind){case 918:case 1022:case 1213:case 1251:case 1273:return true;default:return false;}}
 constexpr int kNativeFusionColumns = 10;
 constexpr int kNativeFusionRows = 5;
 constexpr int kNativeFusionCellPitchX = 72;
@@ -177,21 +188,42 @@ struct NativePlantData
     uint32_t waterTargetToken = 0;
     std::vector<uint16_t> disable363; // Source timed TryBeDisable/Active refcount stack, tail preserves aggregate order.
     bool ultimateMelonPot370 = false; //914 source UniqueEffect latches WithMelonPot after ExtraShoot.
+    int32_t sourceSnapshotHealth41=0,sourceSnapshotMaximum41=0; // Wire-only capture of actual Plant Int32 HP; zero before capture.
     uint16_t sourceAbilityCooldown41=0; // Snapshot mirror of actual native activation cooldown, never a second clock.
     bool sourceTagsReady41=false;
     uint32_t sourceTags41=0; // Source PlantTag's nineteen mutable booleans, captured with this generation.
+    float sourceWetRemaining41=0,sourceWetContribution41=0,sourceAttackTickFraction41=0;
+    float sourceCurseValue41=0; // Actual PlantCurseEffect.Value; zero means no live effect.
     SourcePlantDamage41State sourceDamage41;
     SourcePlantAttack41State sourceAttack41;
+    SourceProducer41State sourceProducer41;
+    SourceSpruce41State sourceSpruce41;
     SourceAttributeClock41 sourceAttribute41;
     int32_t sourceAttributeCount41=0;
+    float sourceStarGrowWait41=-1;
+    SourceChomperDerived41State sourceChomperDerived41;
+    SourceUltimateGatling41State sourceUltimateGatling41;
+    SourceShooterGroup41State sourceShooterGroup41;
+    float sourceNutFlashInterval41=3,sourceNutFlashElapsed41=0;
+    int32_t sourceCryo41=0; // Actual Plant.cryo, reset at the accepted100-point threshold.
+    float sourceGoldSunflowerWait41=-1; // Actual ContinueProduce WaitForSeconds continuation, -1 stopped.
+    float sourceMelonFumeTimer41=0; // Actual MelonFume.timer288, separate from attribute/attack countdowns.
+    float sourceNutGrowth41=0; // Actual NutPumpkin.nut Transform.localScale.x gameplay clock.
+    uint8_t sourceSeedEffectPhase41=0; // Actual Chrysantheautumn lightout graph state.
+    float sourceSkillRemaining41=0; // Actual Plant.theSkillCountdown.
+    bool sourceStarUp41=false; // Actual Plant.starUp; set only after its virtual OnStarUp accepts.
+    int32_t sourcePlantStage41=0; // Actual Plant.thePlantStage; distinct from crack appearance.
     SourceFurnace41State sourceFurnace41;
     SourceSniper41State sourceSniper41;
     SourceScaredyPot41State sourceScaredyPot41;
+    bool sourceScaredyNutNear41=false;
+    float sourceScaredyNutTime41=0,sourceScaredyNutCooldown41=0,sourceScaredyNutAction41=-1;
     float sourceDoomScaredyCooldown41=0;
     SourceDoomShooter41State sourceDoomShooter41;
     SourceScaredy41State sourceScaredy41;
     SourceTorchFume41State sourceTorchFume41;
     SourceBloverPulse41State sourceBloverPulse41;
+    std::vector<SourceFumeRain41State> sourceFumeRain41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 {
@@ -199,23 +231,41 @@ inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
+    if(data.sourceCryo41<0||data.sourceCryo41>=100)return false;
+    if(!std::isfinite(data.sourceCurseValue41)||data.sourceCurseValue41<0)return false;
     return SourcePlantDamage41StateValid(data.sourceDamage41)&&(!data.sourceDamage41.ready||FusionUsesSource41Plant(data.kind));
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourceSpruce41StateValid(d.kind,d.sourceSpruce41)||(d.sourceSpruce41.ready&&!FusionUsesSource41Plant(d.kind))||
+       (d.sourceSpruce41.thornsFromType!=-1&&d.sourceSpruce41.thornsFromType!=0&&!FusionFindPlant(d.sourceSpruce41.thornsFromType)))return false;
+    if(!std::isfinite(d.sourceNutFlashInterval41)||(d.sourceNutFlashInterval41!=1&&d.sourceNutFlashInterval41!=3&&d.sourceNutFlashInterval41!=5)||
+       !std::isfinite(d.sourceNutFlashElapsed41)||d.sourceNutFlashElapsed41<0||d.sourceNutFlashElapsed41>5.02f||
+       ((d.kind!=1010||!FusionUsesSource41Plant(1010))&&(d.sourceNutFlashInterval41!=3||d.sourceNutFlashElapsed41!=0)))return false;
+    if(!std::isfinite(d.sourceScaredyNutTime41)||d.sourceScaredyNutTime41<0||d.sourceScaredyNutTime41>1.021f||
+       !std::isfinite(d.sourceScaredyNutCooldown41)||d.sourceScaredyNutCooldown41<-.021f||d.sourceScaredyNutCooldown41>5||
+       !std::isfinite(d.sourceScaredyNutAction41)||d.sourceScaredyNutAction41< -1||d.sourceScaredyNutAction41>.5f||
+       ((d.kind!=1310||!FusionUsesSource41Plant(1310))&&(d.sourceScaredyNutNear41||d.sourceScaredyNutTime41||d.sourceScaredyNutCooldown41||d.sourceScaredyNutAction41!=-1)))return false;
+    if(!SourceFumeRain41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceFumeRain41))return false;
     if(!SourceBloverPulse41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceBloverPulse41))return false;
     if(!SourceDoomShooter41StateValid(d.sourceDoomShooter41)||(d.sourceDoomShooter41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceDoomShooter41MainKind(d.kind))))return false;
     if(!std::isfinite(d.sourceDoomScaredyCooldown41)||d.sourceDoomScaredyCooldown41<0||d.sourceDoomScaredyCooldown41>3||((d.kind!=972||!FusionUsesSource41Plant(972))&&d.sourceDoomScaredyCooldown41!=0))return false;
     if(!SourceScaredyPot41StateValid(d.sourceScaredyPot41)||(d.sourceScaredyPot41.ready&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1357)))return false;
     if(!SourceSniper41StateValid(d.sourceSniper41)||(d.sourceSniper41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceSniper41Kind(d.kind))))return false;
+    if(!std::isfinite(d.sourceWetRemaining41)||d.sourceWetRemaining41<0||d.sourceWetRemaining41>5||
+       !std::isfinite(d.sourceWetContribution41)||(d.sourceWetContribution41!=0&&d.sourceWetContribution41!=-.25f&&d.sourceWetContribution41!=-.5f&&d.sourceWetContribution41!=-.75f)||
+       ((d.sourceWetRemaining41==0)!=(d.sourceWetContribution41==0))||!std::isfinite(d.sourceAttackTickFraction41)||d.sourceAttackTickFraction41<0||d.sourceAttackTickFraction41>=1)return false;
+    if(!SourceProducer41StateValid(d.kind,d.sourceProducer41)||
+       (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePlantAttack41StateValid(s))return false;
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&d.kind!=1431)for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(SourceDoomShooter41MainKind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&(d.kind==1194?d.batchShotCount<=60:d.kind==1440?d.batchShotCount==0:d.batchShotCount<16);
     if(SourceSniper41Kind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&d.batchShotCount==0;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&SourceReactive41MainKind(d.kind))return true;
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&(SourceReactive41MainKind(d.kind)||SourceLotus41Kind(d.kind)||d.kind==1402))return true;
     if(s.policy==SourcePlantAttack41Policy::GatlingDoom930)return (d.kind==930||d.kind==972)&&d.batchShotCount<16;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
     // Only the real1425 timeline route is admitted here. Source930 remains held.
@@ -226,6 +276,29 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1154||d.kind==974))
+        return SourceSunMagnet41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1188){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=5&&c.last>=0&&c.last<=5&&c.maximum==-1&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=200;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1196){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=1&&c.last>=0&&c.last<=1&&c.maximum==-1&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==254||d.kind==1434))return neutral&&!d.sourceAttribute41.ready&&(d.kind==1434||d.sourceAttributeCount41>=0);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1299)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3;
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1091||d.kind==1371))return neutral&&SourceAttributeClock41Valid(d.sourceAttribute41)&&d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==234)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2;
+    if(FusionUsesSource41Plant(d.kind)&&SourceSpruce41Kind(d.kind)){
+        const auto&c=d.sourceAttribute41;
+        const bool countKind=d.kind==947||d.kind==1219||d.kind==1220||d.kind==1221;
+        if(!neutral||(!countKind&&d.sourceAttributeCount41!=0))return false;
+        if(!SourceSpruce41ClockKind(d.kind))return !c.ready;
+        const float maximum=d.kind==947?5.f:10.f;
+        return SourceAttributeClock41Valid(c)&&c.ready&&c.remaining>=0&&c.remaining<=maximum&&c.last>=0&&c.last<=maximum&&c.maximum==-1;
+    }
+    if(FusionUsesSource41Plant(d.kind)&&SourceProducer41Kind(d.kind))return SourceProducerAttribute41FieldsValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41)&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1266){const auto&c=d.sourceAttribute41;return c.ready&&c.remaining>=0&&c.remaining<=1&&c.last>=0&&c.last<=1&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2048&&neutral;}
+    if(FusionUsesSource41Plant(d.kind)&&SourceLantern41Kind(d.kind))
+        return SourceLantern41ClockValid(d.kind,d.sourceAttribute41)&&
+            (d.kind==1341||d.sourceAttributeCount41==0)&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&SourceMagnetCapture41Kind(d.kind))
+        return SourceMagnetCapture41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceMagnetPumpkin41Kind(d.kind)){
       const auto& c=d.sourceAttribute41;
       return c.ready&&c.remaining>=0.f&&c.remaining<=6.f&&c.last>=0.f&&c.last<=6.f&&c.maximum==-1.f&&
@@ -236,24 +309,36 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceBamboo41Kind(d.kind))
         return neutral&&(d.kind==1259||d.sourceAttributeCount41==0)&&
             (SourceBamboo41ClockKind(d.kind)?SourceBamboo41ClockValid(d.sourceAttribute41):!d.sourceAttribute41.ready);
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==37){const auto& c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<5;}
+    if(FusionUsesSource41Plant(d.kind)&&SourceLotus41Kind(d.kind)){const auto& c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<5;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==38)return neutral&&!d.sourceAttribute41.ready;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1294){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1452){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=40&&c.last>=0&&c.last<=40&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1171){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=20&&c.last>=0&&c.last<=20&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&SourceSeedEffect41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceAttributeClock41Valid(d.sourceAttribute41);
+    if(FusionUsesSource41Plant(d.kind)&&SourceBombExtra41Kind(d.kind))return neutral&&d.sourceAttributeCount41>=0&&(d.kind==1332?SourceAttributeClock41Valid(d.sourceAttribute41):!d.sourceAttribute41.ready);
     if(FusionUsesSource41Plant(d.kind)&&SourceReactive41ClockKind(d.kind))
         return SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceUmbrella41MainKind(d.kind))
         return SourceUmbrella41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceFreePeaTap41Kind(d.kind))
         return SourceFreePeaTap41ClockValid(d.sourceAttribute41)&&d.sourceAttributeCount41==0&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1083){const auto&c=d.sourceAttribute41;return c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=60&&c.last>=0&&c.last<=60&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&neutral;}
     if(FusionUsesSource41Plant(d.kind)&&SourceChomper41SimpleKind(d.kind))
-        return SourceChomper41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
+        return SourceChomper41ClockValid(d.sourceAttribute41)&&(d.kind==1456?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3):!d.sourceAttributeCount41)&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1013)return SourceChomper41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&FusionShulkCore41Kind(d.kind)){
         const auto& c=d.sourceAttribute41;
         return c.ready&&c.remaining>=0.f&&c.remaining<=.5f&&c.last>=0.f&&c.last<=.5f&&c.maximum==-1.f&&
             !c.completionPending&&!c.revision&&!d.sourceAttributeCount41&&neutral;
     }
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1291||d.kind==1362)){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==924){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.last>=0&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1306)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<12;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==927)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41<=150000;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1285)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=1000000999;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1147){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=45&&c.last>=0&&c.last<=45&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==900||d.kind==917)){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=30&&c.last>=0&&c.last<=30&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1199){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=600&&c.last>=0&&c.last<=600&&c.maximum==-1&&!c.completionPending&&!c.revision&&(d.batchMode==0||d.batchMode==18);}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1389)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=300;
     const auto* profile=FindSourceFurnace41Profile(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!profile)
@@ -286,6 +371,8 @@ struct NativeProjectileData
     int sunOnHit = 0;
     uint8_t specialType = 0; // Source ordinary0, outbound Split_left1, returned Split2.
     uint8_t fireState = 0; // Source ordinary0, yellow1, orange2, red3; kind remains unchanged.
+    uint16_t sourceParentId41=0;
+    uint32_t sourceParentToken41=0;
     uint16_t lastTorchId = 0;
     uint32_t lastTorchToken = 0; // Actor identity survives movement and retirement.
     bool melonEnhanced = false; // Source pot trait captured at emission.
@@ -300,7 +387,9 @@ struct NativeProjectileData
     uint8_t sourceSteelHits370 = 0;
     bool sourceShootByZombie41=false; // Actual Bullet.shootByZombie+C4; independent of fromEnemy/team.
     bool sourceRevision41=false;
+    int32_t sourcePeaFumeBaseDamage41=0;uint32_t sourcePeaFumeBoosts41=0; // Actual PeaFume +1 payload ledger; native velocity is canonical.
     bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
+    int32_t sourcePierceMaxHits41=0; // Actual Bullet.maxHitCount; Nut InitData sets INT_MAX.
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
@@ -311,8 +400,11 @@ struct NativeProjectileData
 
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
+    if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
+    if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
+    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=232))&&d.sourcePierceMaxHits41))return false;
     if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;
-    return (d.sourceRevision41&&SourceDoomProjectile41Kind(d.kind)?SourceDoomProjectile41Status(d.sourceBulletStatus41):d.sourceBulletStatus41==0)&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
+    return (d.sourceRevision41&&(SourceDoomProjectile41Kind(d.kind)||(d.kind==3&&d.sourceShootByZombie41))?SourceDoomProjectile41Status(d.sourceBulletStatus41):(d.sourceRevision41&&d.kind==8&&d.sourceFromType41==1348&&d.sourceMovingWay41==5?d.sourceBulletStatus41==3:d.sourceRevision41&&d.kind==211?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==40&&d.sourceFromType41==1081?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==4):d.sourceBulletStatus41==0))&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
         {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,
         [](int id){return id==-1||FusionFindPlant(id)!=nullptr;},[](unsigned id){return FusionFindBullet(id)!=nullptr;});
 }
@@ -354,6 +446,8 @@ struct NativeZombieActionData
     SourceLaunch41State launch41;
     uint8_t colorMask = 0; // Seven source Puff_randomColor effects, keyed by full generation.
     float scale = 1.0f; // Mirror of the native mScaleZombie property, not a second transform.
+    bool sourceGold41=false,sourceGoldDropCommitted41=false;
+    float sourceGoldCurseRemaining41=0;int sourceGoldCurseReward41=0;
     bool doomOnDeath = false; // Source isDoom tag, consumed once by the real death path.
     bool jalaedOnDeath = false; // Source fire tag; poison may clear it before death.
     int poisonLevel = 0;
@@ -365,10 +459,13 @@ struct NativeZombieActionData
     float poisonRemaining41=0,poisonPulseRemaining41=0;
     bool sourceUltiEmbered41=false,sourceEmberActive41=false,sourceIsSmall41=false;
     float sourceSmallFactor41=1.f;
+    float sourceSeaMarkRemaining41=0;
     float sourceEmberRemaining41=0;
 };
 inline bool NativeZombieAction41FieldsValid(const NativeZombieActionData& d)
 {
+    if(!std::isfinite(d.sourceGoldCurseRemaining41)||d.sourceGoldCurseRemaining41<0||d.sourceGoldCurseRemaining41>1||(d.sourceGoldCurseReward41!=0&&d.sourceGoldCurseReward41!=1000&&d.sourceGoldCurseReward41!=2000)||(d.sourceGoldDropCommitted41&&!d.sourceGold41))return false;
+    if(!std::isfinite(d.sourceSeaMarkRemaining41)||d.sourceSeaMarkRemaining41<0)return false;
     if(!std::isfinite(d.sourceEmberRemaining41)||d.sourceEmberRemaining41<0||d.sourceEmberRemaining41>1||d.sourceEmberActive41!=(d.sourceEmberRemaining41>0))return false;
     if(!SourceLaunch41StateValid(d.launch41))return false;
     if(!std::isfinite(d.sourceSmallFactor41)||(d.sourceIsSmall41?(d.sourceSmallFactor41<=0||d.sourceSmallFactor41>1):d.sourceSmallFactor41!=1))return false;
@@ -383,6 +480,10 @@ struct NativeCoinData
 {
     int value = 25;
     bool money = false;
+    uint16_t sourceSunItem41=65535;
+    int32_t sourceSunFollowValue41=-1;
+    uint8_t sourceSunAction41=0; // None0 / actual BigSun1245 action1 / Solar954 action2.
+    uint16_t sourceSunTargetId41=0;uint32_t sourceSunTargetToken41=0;
     NativeCoinData() = default;
     NativeCoinData(int amount, bool isMoney = false) : value(amount), money(isMoney) {}
 };
@@ -403,6 +504,8 @@ struct NativeGloveHold
     uint32_t instanceToken = 0;
 };
 
+struct NativeDoomNpc41Parent {uint32_t uid=0,token=0;};
+struct NativeDoomNpc41Pulse {uint32_t plantUid=0,plantToken=0,parentUid=0,parentToken=0;uint16_t plantId=0;int deadline=0,raw=0;};
 struct NativeContext
 {
     NativeContext();
@@ -459,6 +562,9 @@ struct NativeContext
     std::unordered_map<uint32_t, uint32_t> lobberPlantTargets; // Full projectile generation -> full target Plant generation.
     std::unordered_map<uint32_t, int> lobberPierceLimits; // Host-only emission snapshot.
     std::unordered_map<uint32_t, NativeProjectileData> projectiles;
+    // HOST captured native callback references/deadlines; clients only adopt HP snapshots.
+    std::unordered_map<uint32_t,NativeDoomNpc41Parent> sourceDoomNpc41Parents;
+    std::vector<NativeDoomNpc41Pulse> sourceDoomNpc41Pulses;int sourceDoomNpc41LastTick=-1;
     std::unordered_map<uint32_t, NativeSuperCherryStart> superCherryStarts; // Host-only native projectile-age continuations.
     std::unordered_map<uint32_t, NativeStar269PlantState> star269Plants;
     std::unordered_map<uint32_t, NativeStar269ProjectileState> star269Projectiles;
@@ -496,6 +602,7 @@ struct NativeContext
     float travelBuffCooldown369=0;
     int travelBuffTick369=-1;
     std::unordered_map<uint32_t, NativeHeavyZombie313BState> heavyZombies313B;
+    float sourceGoldDropPoints41=0;int sourceGoldCurseDueWave41=0,sourceGoldCurseLeaderWave41=-1,sourceGoldCurseRewardWave41=-1;
     float sourcePoints=500.f; // Source Board.thePoints124, distinct from native sun and Fusion money.
     FusionExtendedBoard313State extendedBoard313;
     std::unordered_map<uint32_t,NativeNextZombie343State> nextZombies343;
@@ -511,6 +618,7 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeSourceZombieCursor> sourceZombieCursors; // Host-only consumed native animation spans.
     FusionRollingHitHistory rollingHits; // Host-only full-generation impact history.
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> fireContacts; // Current native contact episodes only.
+    std::unordered_map<uint32_t,std::unordered_set<uint32_t>> sourceIceLanternTargets41; // Host-only full generation histories.
     std::array<NativeGloveHold, kFusionBankPlayers> gloveHolds{};
     int gloveCooldownTicks = 0;
     int gloveTick = -1; // Cache of Board.mMainCounter; not another simulation clock.
@@ -591,7 +699,8 @@ void PruneNativeZombieGarlicData(Board* board);
 // Hooks execute within the existing native entity lifecycle, never alongside
 // a separate FusionSimulation::Step or independent renderer world.
 void NativePlantInitialized(Plant* plant);
-void NativePlantHealthChanged(Plant* plant);
+// Actual source Event14/15 payload, distinct from an HP mirror refresh.
+void NativePlantHealthChanged(Plant* plant,int sourceEventValue41=0,bool recovery41=false,bool real41=false);
 void UpdateNativePlant(Plant* plant);
 void NativeProjectileCreated(Plant* source, Projectile* projectile, const FusionSplitEmissionSpec* fusionEmission = nullptr);
 int GetNativeProjectileDamage(const Projectile* projectile, int fallback);

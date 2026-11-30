@@ -1,0 +1,73 @@
+{
+  "id": 258,
+  "enumName": "Bullet_cabbage_magnet",
+  "binding": {
+    "id": 258,
+    "enumName": "Bullet_cabbage_magnet",
+    "resourceKey": "Bullet/Prefabs/Bullet_cabbage_magnet",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_cabbage_magnet.prefab",
+    "prefabSha256": "8a54468ab90d1a7dfa0326c2048fcdd33bd6ced9366783a9f15a1ec35789a342",
+    "prefabGuid": "d1b1bf331c095fb4c8c1fd5aed3e6eae",
+    "rootBindings": [
+      {
+        "className": "Bullet_cabbage_magnet",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "62bba0425f93bbb1337dd528ac7bbc82",
+        "script": "Scripts/Assembly-CSharp/Bullet_cabbage_magnet.cs",
+        "scriptSha256": "fa54ef3593d32eda5c5d2f467bf31fd948429b3e55789ccb99057600663582c1",
+        "scriptMetaSha256": "730ae95b709ced09d29322ad3d6aba4c9bdc76fb31bdf1caf7690a036fd69a3d",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_cabbage_magnet",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/258",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "e60798944ccf85d00101b2ef7893a62efb1ba1926bc5ff9e439a4f1b5a9e577b",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_cabbage_magnet",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.06943809986114502
+}

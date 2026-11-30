@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1251,
+  "role": "preview",
+  "prefab": "Resources/Plants/DoomShroom/SilverDoom/SilverDoompreview.prefab",
+  "output": "models/53ed555b12d3c00992d4805d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "39d804998948baa938db6d5c7ae85050d71337bc95d9893c5901064ea47ae43d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.29442849988117814
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "enumName": "Bullet_pea",
+  "binding": {
+    "id": 0,
+    "enumName": "Bullet_pea",
+    "resourceKey": "Bullet/Prefabs/Bullet_pea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_pea.prefab",
+    "prefabSha256": "cf2f6d51645210e977a91795fe59349657f27edc237a0fa5687f96b715503abb",
+    "prefabGuid": "5472cf06b74e1c1418af7db106445192",
+    "rootBindings": [
+      {
+        "className": "Bullet_pea",
+        "parentClass": "Bullet",
+        "scriptGuid": "0a8a5b0a7627c9e4efbbd9c07ecce42d",
+        "script": "Scripts/Assembly-CSharp/Bullet_pea.cs",
+        "scriptSha256": "cdd53259443112b5d1b9e609fdb149fdd77de958f43fd73684592c93a8e687ec",
+        "scriptMetaSha256": "6f9cbc259f6a75e12ac7bf753f0e200a87602ba277c9988b7ad092ed614dcfee",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_pea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/0",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "d0b906ebea4b52fde71ff0b25a6738df3b876243aa5d31f6a4435603cfcf564f",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_pea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09014310012571514
+}

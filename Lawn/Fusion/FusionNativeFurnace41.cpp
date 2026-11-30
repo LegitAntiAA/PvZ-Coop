@@ -1,4 +1,6 @@
 #include "FusionNativeFurnace41.h"
+#include "FusionNativeFrozenPlant41.h"
+#include "../GridItem.h"
 #include "FusionNative.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeVisual.h"
@@ -42,12 +44,8 @@ bool NativeFurnace41EmptyFrozenSetSupported(const Board* board)
        context->sourceCampaign41Key.mode!=0)return false;
     const auto* descriptor=FindFusionCampaign41(context->sourceCampaign41Key);
     if(!descriptor||descriptor->registeredLevelData||descriptor->scene>4)return false;
-    // Actual mode0 boot and these five full field prefabs have no SnowMap,
-    // scene18 freezer initializer, SnowSub2 strategy or event-node startup.
-    // Reference231 has no FrozenPlant carrier. Newly admitted source creators
-    // invalidate this bounded empty query until their real carrier is joined.
-    return !FusionUsesSource41Plant(233)&&!FusionUsesSource41Zombie(202)&&
-        !FusionUsesSource41Zombie(259)&&!FusionUsesSource41Zombie(262);
+    // Actual FrozenPlant8 actors now share the real native GridItem pool.
+    return true;
 }
 namespace {
 bool BoardCurrent(const NativePlant41Key& k) {
@@ -163,11 +161,17 @@ bool AttributeEvent(const NativePlant41Key& key) {
     if(!Fields(p,clock,count,furnace)){Refuse(key,"state");return false;}
     SourceAttributeClock41 reset;
     if(!TryAssignSourceAttributeCountdown41(*clock,3.f,reset)){Refuse(key,"reset");return false;}*clock=reset;
-    // This admitted ordinary boundary is an actually empty typed query. Any
-    // FrozenPlant-capable world/creator rejects before committing this phase.
     if(!NativeFurnace41EmptyFrozenSetSupported(key.board)){Refuse(key,"frozen-world");return false;}
     const int column=p->mPlantCol,row=p->mRow;
     const auto* profile=FindSourceFurnace41Profile(key.kind);if(!profile){Refuse(key,"profile");return false;}
+    std::vector<uint32_t> frozen;GridItem* ice=nullptr;
+    while(key.board->IterateGridItems(ice))if(!ice->mDead&&ice->mGridItemType==GRIDITEM_FUSION_FREEZED&&
+        SourceFurnace41HeatCell(key.kind,int64_t(ice->mGridX)-column,int64_t(ice->mGridY)-row,false))frozen.push_back(key.board->mGridItems.DataArrayGetID(ice));
+    for(auto uid:frozen){if(!BoardCurrent(key))return false;ice=key.board->mGridItems.DataArrayTryToGet(uid);if(!ice||ice->mDead)continue;
+        int32_t damage=0;if(!TrySourceFurnace41HeatDamage(ice->mFusionFrozen41.maxHealth,damage))return false;
+        DamageNativeFrozenPlant41(ice,damage,false);
+    }
+    p=ResolveNativeAttributePlant41(key);if(!p||!Fields(p,clock,count,furnace))return false;
     if(profile->advanced) {
         bool superNearby=false;if(!HasSuperFurnace(key,column,row,superNearby)){Refuse(key,"super-capability");return false;}
         SourceFurnaceFuelPlan41 plan;

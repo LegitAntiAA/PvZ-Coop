@@ -1372,6 +1372,10 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
                 }
             }
     }
+    if(options){
+        if(!std::isfinite(options->rootScaleMultiplier)||options->rootScaleMultiplier<=0)return false;
+        for(auto& component:pose[root].scale)component*=options->rootScaleMultiplier;
+    }
     if (options && options->rootFlipX) pose[root].scale[0] = -pose[root].scale[0];
     if (options)
         for (const auto& position : options->nodeWorldPositions)
@@ -1462,6 +1466,12 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
     result=pendingResult;return true;
 }
 
+std::vector<int64_t> FusionAnimation::RootBoxColliderIds303() const
+{
+ std::vector<int64_t> result;if(!mImpl)return result;
+ for(const auto&box:mImpl->boxes)if(box.node==mImpl->root)result.push_back(box.fileId);
+ return result;
+}
 bool FusionAnimation::TryGetBoxCollider303(int64_t fileId,FusionAnimationBoxCollider303& result,
     const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,
     float speed,const FusionAnimationDrawOptions* options) const

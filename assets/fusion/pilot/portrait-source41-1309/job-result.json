@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1309,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/LanternNut/LanternNutpreview.prefab",
+  "output": "models/6ea4a55d94e68bc134201b7c",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "15f99272ece1b4145a5e3feaf1acc0640f5eacc81b97fbcd6c492c4990001c1e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.15960120013915002
+}

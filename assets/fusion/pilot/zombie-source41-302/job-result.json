@@ -1,0 +1,39 @@
+{
+  "domain": "zombie",
+  "kind": 302,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/GatlingPaper_c.prefab",
+  "output": "models/7d5ae1fdee1e9af85813a67a",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 65,
+    "4": 65,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 57,
+    "210": 1,
+    "198": 2,
+    "199": 2
+  },
+  "status": "Unbound",
+  "modelSha256": "2795af13684e2fc0c9dea55428e02d1b8658af6b72260de4b1da9dafab97d460",
+  "ignoredBindings": [
+    "path_0x5FF04E3A_NImTKMN",
+    "path_0xAC153D67_LUQuThH",
+    "path_0xB1FE2F16_NLVjqsL",
+    "path_0xC6F91F80_jkOUOPN"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 65,
+  "sprites": 57,
+  "clips": 10,
+  "sourceInputs": 109,
+  "textureLinks": 3,
+  "seconds": 0.6869332999922335
+}

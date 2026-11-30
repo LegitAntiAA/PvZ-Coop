@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 83,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/PenguinZombie.prefab",
+  "output": "models/bdc4f85dd76c2e412aef2c79",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 23,
+    "4": 23,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 20
+  },
+  "status": "StrictArt",
+  "modelSha256": "a43ae0114b92eba423fc37ce0cd7d99c4948c9aad379b3c8253c83b6e73a8a98",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 23,
+  "sprites": 20,
+  "clips": 5,
+  "sourceInputs": 53,
+  "textureLinks": 1,
+  "seconds": 1.2233955999836326
+}

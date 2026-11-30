@@ -1,0 +1,35 @@
+{
+  "domain": "plant",
+  "kind": 1444,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pumpkin/EnderPumpkin/EnderPumpkinprefab.prefab",
+  "output": "models/186502da6fbd78802098226f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "114": 1,
+    "61": 2,
+    "95": 1,
+    "50": 1,
+    "212": 5,
+    "198": 2,
+    "199": 2,
+    "210": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "368c2c474d5fd31628976df1cb288e8f5a3dd6861b6ab5202a5fbf473906ca99",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 9,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.20171070005744696
+}

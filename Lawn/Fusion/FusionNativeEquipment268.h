@@ -1,8 +1,10 @@
 #ifndef LAWN_FUSION_NATIVE_EQUIPMENT268_H
 #define LAWN_FUSION_NATIVE_EQUIPMENT268_H
 #include "FusionEquipmentRules.h"
+#include "FusionCatalog.h"
 #include <cstdint>
 #include <limits>
+#include <vector>
 class Plant;class Board;class Coin;class Zombie;
 namespace LawnFusion
 {
@@ -27,7 +29,7 @@ inline bool NativeEquipmentPlantStateValid(uint16_t kind,const NativeEquipmentPl
 {
     const auto* profile=FindFusionEquipmentProfile(kind);
     if(!profile||s.componentSize<1||s.componentSize>1024||s.retainedRowRange<2||s.retainedRowRange>5||s.seaCallbacks>static_cast<uint32_t>((std::numeric_limits<int>::max)())||!FusionEquipmentTypeValid(int(s.lastCapturedType))||((s.targetItemId==0)!=(s.targetItemToken==0)))return false;
-    if(s.pendingItemDraw< -1||s.pendingItemDraw>9||(kind!=1154&&s.pendingItemDraw!=-1))return false;
+    if(s.pendingItemDraw< -1||s.pendingItemDraw>((kind==1154||kind==974)&&FusionUsesSource41Plant(kind)?5:9)||(kind!=1154&&kind!=974&&s.pendingItemDraw!=-1))return false;
     if(profile->family!=FusionEquipmentFamily::Capture&&(s.targetItemId||s.lastCapturedType!=FusionEquipmentType::Bucket))return false;
     if(kind==1101)return s.seaGrown==(s.seaCallbacks>=3);
     return !s.seaCallbacks&&!s.seaGrown&&(kind==1100||s.retainedRowRange==2);
@@ -46,6 +48,7 @@ void NativeEquipmentPlantRemoving(Plant* plant,int reason);
 void NativeEquipmentCoinRemoving268(Coin* coin);
 void RebuildNativeEquipmentGraph(Board* board);
 int GetNativeEquipmentGraphCount(const Plant* plant);
+bool QueryNativeSourceMagnetRecipients41(Plant*,std::vector<Plant*>&);
 bool CanUseNativeEquipmentOnPlant(const Plant* plant,FusionEquipmentType type);
 // Root authenticates the lease. Null item is reserved for source graph calls.
 bool TryUseNativeEquipmentOnPlant(Plant* plant,FusionEquipmentType type,Coin* item);

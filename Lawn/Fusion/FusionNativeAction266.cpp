@@ -1,4 +1,5 @@
 #include "FusionNativeZombies.h"
+#include "FusionNativeWater268.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionNativeZombieVisual.h"
@@ -183,7 +184,7 @@ bool UpdateNativeAction266(Plant* p)
     {
         p->mLaunchCounter=1500;int amount=0;
         if(TryGetFusionAction266LanternHeal(GetNativeFireLightLevel(p),amount)&&amount>0&&NativeSourcePlantRecoveryAllowed41(p))
-        {const int before=p->mPlantHealth;p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+amount);NativePlantHealthChanged(p);
+        {const int before=p->mPlantHealth;p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+amount);NativePlantHealthChanged(p,amount,true,false);
          LawnNet::NetTrace("Fusion native Action266 Lantern heal plant=%u amount=%d hp=%d->%d light=%d tick=%d",p->mNetId,amount,before,p->mPlantHealth,GetNativeFireLightLevel(p),p->mBoard->mMainCounter);}
     }
     if(kind==1146&&p->mState==STATE_DOINGSPECIAL&&p->mStateCountdown==0)
@@ -307,6 +308,7 @@ void ApplyNativeAction266GloomAttack(Plant* p)
 }
 bool HandleNativeAction266Crush(Plant* p)
 {
+    if(ExplodeNativeKelpPuff41(p))return true;
     if(!Host(p)||p->mDead||!IsFusionAction266Rock(GetNativePlantData(p)->kind))return false;
     // Source calls Plant.Crashed then clears isCrashed. Persistent squished
     // retirement belongs to the ordinary native path, so rocks consume it here.

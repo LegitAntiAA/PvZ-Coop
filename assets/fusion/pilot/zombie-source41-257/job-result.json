@@ -1,0 +1,37 @@
+{
+  "domain": "zombie",
+  "kind": 257,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperBlackFootball.prefab",
+  "output": "models/27f3e5fd71752d90d59ec3c1",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 28,
+    "4": 28,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 25,
+    "198": 1,
+    "199": 1
+  },
+  "status": "Unbound",
+  "modelSha256": "1a79f7bf76f392124943a2901bc08a117ed357b3c709e8bbf557bb53669af1ce",
+  "ignoredBindings": [
+    "Zombie_football_head",
+    "Zombie_football_helmet",
+    "Zombie_jaw"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 28,
+  "sprites": 25,
+  "clips": 5,
+  "sourceInputs": 75,
+  "textureLinks": 5,
+  "seconds": 0.2747972998768091
+}

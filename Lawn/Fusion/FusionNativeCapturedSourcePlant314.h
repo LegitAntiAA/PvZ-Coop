@@ -14,7 +14,7 @@ namespace LawnFusion
 using CapturedMatrix314=std::array<float,6>;
 struct CapturedSourceOptions314
 {
- bool rootFlipX=false;std::array<int,4> colorMultiplierRGBA{255,255,255,255};float attackSpeed=1;
+ float rootScaleMultiplier=1.f;bool rootFlipX=false;std::array<int,4> colorMultiplierRGBA{255,255,255,255};float attackSpeed=1;
  std::string spritePathPrefix;
  std::vector<FusionAnimationDrawOptions::SpriteEnabled> spriteEnabledOverrides;
  std::vector<FusionAnimationDrawOptions::SpriteSorting> spriteSortingOverrides;

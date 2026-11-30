@@ -1,5 +1,6 @@
 #include "FusionCampaign272Rules.h"
 #include "FusionCampaign342Rules.h"
+#include "FusionZombieRules.h"
 #include "../Net/NetGameplayPolicy.h"
 #include <algorithm>
 
@@ -8,6 +9,7 @@ namespace LawnFusion
 namespace
 {
 #include "generated/FusionSourceLevels272.inc"
+#include "generated/FusionCampaignMainNpc41.inc"
 }
 
 const FusionSourceAdventure272* FindFusionSourceAdventure272(int level)
@@ -34,7 +36,14 @@ bool TryGetFusionCoopAdventureWaves272(int level,int cycle,int difficulty,int& w
 bool BuildFusionCoopAdventureRoster272(int level,int difficulty,std::vector<uint16_t>& roster)
 {
  const auto* source=FindFusionSourceAdventure272(level);if(!source||difficulty<1||difficulty>10)return false;
- std::vector<uint16_t> next(source->allowedZombieKinds.begin(),source->allowedZombieKinds.end());
+ std::vector<uint16_t> next;
+ const auto main=[](uint16_t k){
+  // Temporary runtime-artifact hold only; the181 main-code table stays intact.
+  constexpr uint16_t notSupportedArtifacts[]={319,320};
+  for(auto held:notSupportedArtifacts)if(k==held)return false;
+  for(const auto& r:campaignMainNpc41)if(r.kind==k)return true;return false;
+ };
+ for(auto k:source->allowedZombieKinds)if(main(k))next.push_back(k);
  if(difficulty>1&&!source->conveyor)
  {
   // Classic unlocks introductions through difficulty*5. Fusion omits each
@@ -42,7 +51,7 @@ bool BuildFusionCoopAdventureRoster272(int level,int difficulty,std::vector<uint
   const int frontier=difficulty*5-difficulty/2;
   for(const auto& weight:zombieWeights272)
   {
-   const auto kind=weight.kind;
+   const auto kind=weight.kind;if(!main(kind))continue;
    if(std::find(next.begin(),next.end(),kind)!=next.end())continue;
    if((kind==14||kind==27||kind==200||kind==214)&&source->rows!=6)continue;
    // Keep Classic's unavailable-air-counter and night vehicle restrictions.
@@ -56,6 +65,19 @@ bool BuildFusionCoopAdventureRoster272(int level,int difficulty,std::vector<uint
    for(int id=1;id<=frontier;++id)if(FusionSourceAdventureAllowsZombie272(id,kind))
    {next.push_back(kind);break;}
   }
+ }
+ // Existing authored rosters/45 descriptors stay intact. This native
+ // expansion admits only joined main-code actors; source costs/categories
+ // still govern weighted selection and the original difficulty wave budgets.
+ const int frontier=(std::max)(level,difficulty>1?difficulty*5-difficulty/2:level);
+ for(const auto& candidate:campaignMainNpc41)
+ {
+  const auto kind=candidate.kind;if(!main(kind)||kind==1||kind==60)continue; // Flag remains forced by source;60 is the physical NPC projectile dependency.
+  if(candidate.introduction>frontier||std::find(next.begin(),next.end(),kind)!=next.end())continue;
+  const auto* profile=FindFusionZombieProfile(kind);if(!profile||GetNativeSourceZombieCarrier(kind)<0)continue;
+  if((profile->waterOnly||kind==14||kind==17||kind==19||kind==27||kind==113||kind==200||kind==214)&&source->rows!=6)continue;
+  if((source->scene==1||source->scene==3)&&(kind==16||kind==18||kind==201))continue;
+  next.push_back(kind);
  }
  roster=std::move(next);return true;
 }

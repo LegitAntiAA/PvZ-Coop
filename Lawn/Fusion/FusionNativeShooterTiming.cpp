@@ -1,4 +1,6 @@
+#include "FusionNativeSpruce41.h"
 #include "FusionNativeVisual.h"
+#include "FusionNativeBasePlants.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeZombies.h"
@@ -99,7 +101,10 @@ bool QueryNativeSourceAttack41(const Plant* p,SourceAttack41View& out)
     if(!Attack41Current(p,false))return false;const auto* d=GetNativePlantData(p);
     if(!NativePlantSourceAttack41Valid(*d)||d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound)return false;
     const auto& s=d->sourceAttack41;
-    out={s.damage,s.interval,s.speedAdder,s.attributeSpeed,s.countdown,s.shootSpeedWritten,s.shootSpeed};return true;
+    out={s.damage,s.interval,s.speedAdder,s.attributeSpeed,s.countdown,s.shootSpeedWritten,s.shootSpeed};
+    if(d->kind==1497){out.speedAdder+=d->sourceShooterGroup41.selfSpeed;out.attributeSpeed+=d->sourceShooterGroup41.selfSpeed;}
+    if(d->kind==1042&&d->sourceScaredy41.ready)out.interval=d->sourceScaredy41.interval;
+    return true;
 }
 bool GetNativeSourceAttackDamage41(const Plant* p,int& damage)
 {SourceAttack41View current;if(!QueryNativeSourceAttack41(p,current))return false;damage=current.damage;return true;}
@@ -109,6 +114,34 @@ bool SetNativeSourceAttackModifier27_41(Plant* p,float value)
     if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
     d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;Attack41Key key(p);auto next=d->sourceAttack41;
     if(!TrySetSourcePlantAttackModifier27_41(next,value))return false;auto*current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+}
+bool GrowNativeSourceSeaShroom41(Plant* p)
+{
+    if(!Attack41Current(p,true)||GetNativePlantData(p)->kind!=1431)return false;
+    auto*d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto next=d->sourceAttack41;
+    if(!TryGrowSourceSeaShroom54_41(next))return false;
+    auto*current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+}
+bool SetNativeSourceAttackDamage41(Plant* p,int value)
+{
+    if(value<0||!Attack41Current(p,true))return false;auto* d=GetNativePlantData(p);
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&
+       !InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
+    d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto next=d->sourceAttack41;
+    if(!TryAssignSourcePlantDamage41(next,value))return false;
+    auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+}
+bool SetNativeSourceImitateWheat18_41(Plant* p,int32_t count)
+{
+    if(!Attack41Current(p,true))return false;auto* d=GetNativePlantData(p);
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&
+       !InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
+    d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto next=d->sourceAttack41;
+    if(!TrySetSourceImitateWheat18_41(next,count))return false;
+    auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
 }
 bool PrepareNativeSource930Shot41(Plant* p,SourceAttackEmission41& out)
 {
@@ -142,6 +175,16 @@ bool AddNativeSourceJalaCornLease41(Plant* p,float sourceSeconds)
     if(!NativePlantSourceAttack41Valid(*d)||!TryGetNativeSourcePlantTags41(p,tags)||(tags&(1u<<18))==0)return false;
     Attack41Key key(p);auto state=d->sourceAttack41;
     if(!TryAddSourceJalaCornLease41(state,sourceSeconds))return false;auto* current=key.Resolve();if(!current)return false;
+    current->sourceAttack41=std::move(state);return true;
+}
+bool AddNativeSourceSunRepairLease31_41(Plant* p)
+{
+    if(!Attack41Current(p,true))return false;auto* d=GetNativePlantData(p);
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&
+       !InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
+    d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
+    Attack41Key key(p);auto state=d->sourceAttack41;
+    if(!TryAddSourceSunRepairLease31_41(state))return false;auto* current=key.Resolve();if(!current)return false;
     current->sourceAttack41=std::move(state);return true;
 }
 bool StepNativeSourceAttack41(Plant* p,float sourceDelta,float resolvedWorkSpeed,bool advanceCountdown)
@@ -383,6 +426,7 @@ void UpdateNativeShooterPhase(Plant* plant, const FusionShooterTimingProfile& pr
 
 bool DispatchNativeShooterEvents(Plant* plant)
 {
+    if(DispatchNativeSourceSpruce41(plant))return true;
     if(NativePlantDisabled363(plant))return true;
     if (auto* source=GetNativePlantData(plant); source && FusionUsesSource41Plant(source->kind))
     {
@@ -415,6 +459,7 @@ bool DispatchNativeShooterEvents(Plant* plant)
                 plant->mShootingCounter > 0 && plant->mShootingCounter <= initial)
                 source->shootSeconds = static_cast<float>(initial-plant->mShootingCounter)*.01f;
         }
+    if(DispatchNativeDerivedFume41Events(plant))return true;
     if(DispatchNativeLastPlants269Events(plant)||DispatchNativeWorldRemainder269Shot(plant))return true;
     if(DispatchNativeMorePlants269Events(plant)||DispatchNativeRemainingLeaves269Events(plant)||DispatchNativeRemaining269Events(plant)||DispatchNativeSummonPlants269Events(plant)||DispatchNativeCompanions269Events(plant)||DispatchNativeWorld269Shot(plant))return true;
     if (DispatchNativeStar269Shot(plant)) return true;
@@ -493,11 +538,11 @@ void Source1425Event5_41(Plant* p)
 void EmitSource1425Shot41(Plant* p,const SourceAttackEmission41& emission)
 {
     if(!Attack41Current(p,true)||!Source1425Bindings41(p)||emission.projectile!=0||
-       emission.bulletStatus!=SourceAttackBulletStatus41::Default||!Source1425CapturedDamage41(0,emission.damage,0,1425,false))return;
+       emission.bulletStatus!=SourceAttackBulletStatus41::Default||emission.damage<0)return;
     Attack41Key key(p);float x=0,y=0,groundX=0,groundY=0;
     if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y)||!GetNativeSourcePlantNodePoint(p,"Shadow",groundX,groundY)||!key.Resolve())return;
     NativeProjectileData data;data.kind=0;data.damage=emission.damage;
-    if(!PrepareNativeProjectileSource41(data,1425,0)||!NativeProjectileMetadataValid(data,PROJECTILE_PEA,MOTION_STRAIGHT))return;
+    if(!PrepareNativeProjectileSource41(data,1425,0)||!MarkNativeSourceCapturedAttack41(data,p)||!NativeProjectileMetadataValid(data,PROJECTILE_PEA,MOTION_STRAIGHT))return;
     auto* board=p->mBoard;auto* shot=board->AddProjectile(int(x-20),int(y-20),p->mRenderOrder+1,p->mRow,PROJECTILE_PEA);
     if(!shot)return;
     shot->mPosX=x-20;shot->mPosY=y-20;shot->mPosZ=0;shot->mX=int(shot->mPosX);shot->mY=int(shot->mPosY);shot->mShadowY=groundY;

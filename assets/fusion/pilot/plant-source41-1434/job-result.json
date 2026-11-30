@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1434,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Cornpult/ThreeCorn/ThreeCornprefab.prefab",
+  "output": "models/68a410b22d3eae6180870356",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 38,
+    "4": 38,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 35,
+    "210": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "585eb7810893617fcc425fe7965f11bb82677a3d80a7f3256f6ba68f4d2293c7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 38,
+  "sprites": 35,
+  "clips": 3,
+  "sourceInputs": 83,
+  "textureLinks": 1,
+  "seconds": 1.7130222001578659
+}

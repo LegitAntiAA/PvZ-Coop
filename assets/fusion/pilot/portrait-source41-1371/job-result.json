@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1371,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/DoomPumpkin/Pumpkinpreview.prefab",
+  "output": "models/5fd0cf918bb6a2de1305aa60",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "59732fd1111a15158d2ffa8fe4fb51b229091ebebf5ee60502e97d06fe729fa9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19777959981001914
+}

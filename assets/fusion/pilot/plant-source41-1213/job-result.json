@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1213,
+  "role": "runtime",
+  "prefab": "Resources/Plants/DoomShroom/MagnetDoom/MagnetDoomprefab.prefab",
+  "output": "models/852e4279a5e1ef0b5addeabe",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "bd3e0926c333ba941c58e8f822ffd3b168a0a5fb9c1afe64e6125f0a69b6c697",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 1.5840385998599231
+}

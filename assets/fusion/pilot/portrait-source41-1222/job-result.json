@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1222,
+  "role": "preview",
+  "prefab": "Resources/Plants/IceLotus/ShulkLotus/ShulkLotuspreview.prefab",
+  "output": "models/e1fbc3b1dcf5f3feedc9f785",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "7bfdc991b2a1a757bf3ca5f54c5cc7573106611b08ed797ddf332979bfe6d3ef",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.1853881999850273
+}

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1462,
+  "role": "preview",
+  "prefab": "Resources/Plants/Chomper/IceChomper/IceChomperpreview.prefab",
+  "output": "models/1f9434b160a7a20544a7ffb6",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "d8bd6a27b96a2fef257cfb06c6cd1b62bc2ada186abeae2c9a6bb0f2b8fa5b2e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.11770100006833673
+}

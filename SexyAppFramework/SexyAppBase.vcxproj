@@ -548,6 +548,8 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionPotatoRules.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionCherryShooterRules.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeCherryShooter.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativeSpruce41.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionNativePortal41.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeRollingProjectile.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGlove.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeGloveUI.cpp" />

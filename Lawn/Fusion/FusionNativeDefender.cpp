@@ -1,5 +1,18 @@
+﻿#include "FusionPlantTags41.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativePlacement.h"
+#include "FusionRecipe.h"
+#include "FusionPlantKind41Rules.h"
+#include "FusionNativeRemainingPlants269.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionGeneratedKernel41Rules.h"
 #include "FusionDefenderRules.h"
 #include "FusionNativeDefender.h"
+#include "FusionNativeEffects269.h"
+#include "../Net/NetPresentation.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionNative.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeZombie313Dispatch.h"
@@ -42,6 +55,8 @@ bool SameCell(const Plant* a, const Plant* b)
 { return a && b && a->mBoard == b->mBoard && a->mPlantCol == b->mPlantCol && a->mRow == b->mRow; }
 bool Recover(Plant* plant, int amount)
 {
+    if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind))return RecoverNativeSourcePlant41(plant,amount);
+
     if (!Host(plant) || !Profile(plant) || amount <= 0 || plant->mPlantMaxHealth <= 0 ||
         plant->mPlantHealth > plant->mPlantMaxHealth) return false;
     if(!NativeSourcePlantRecoveryAllowed41(plant))return true;
@@ -65,6 +80,54 @@ bool Biter(Zombie* zombie, Plant* victim)
 }
 
 bool IsNativeDefender(const Plant* plant) { return Profile(plant) != nullptr; }
+bool RecoverNativeDefender41(Plant* plant,int amount){return IsNativeSource41Defender(plant)&&Recover(plant,amount);}
+bool RecoverNativeSourcePlant41(Plant*p,int amount)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||amount<0)return false;
+ if(!NativeSourcePlantRecoveryAllowed41(p))return true;
+ const int maximum=d->kind==310?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
+ if(p->mPlantHealth>maximum)p->mPlantHealth=maximum;
+ NativePlantHealthChanged(p,amount,true,false);return true;
+}
+bool AddNativeSourcePlantShield41(Plant*p,float value)
+{
+ auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||!std::isfinite(value))return false;
+ const int amount=PlantDamageSourceInt32(value);const int64_t shield=int64_t(d->sourceDamage41.shield)+amount;
+ if(shield<0||shield>(std::numeric_limits<int>::max)())return false;
+ d->sourceDamage41.shield=int(shield);
+ // Actual GetShield invokes virtual LimHealth after the shield addition.
+ const int limit=d->kind==310?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ p->mPlantHealth=(std::min)(p->mPlantHealth,limit);NativeDefenderHealthChanged(p);return true;
+}
+void ReceiveNativeSourceMachineRecovery41(Plant*p,int value,bool donorNut)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=310||!FusionUsesSource41Plant(310)||!Host(p)||p->mDead)return;
+ const int amount=PlantDamageSourceInt32(float(value)*(donorNut?1.f:10.f));
+ if(amount>=0)(void)RecoverNativeSourcePlant41(p,amount);
+}
+bool TryNativeSourceGoldNutSkill41(Plant* p)
+{
+    auto*d=GetNativePlantData(p);if(!d||d->kind!=1285||!FusionUsesSource41Plant(1285)||!Host(p)||p->mBoard->mPaused||p->mEatenFlashCountdown>0)return false;
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+    if(p->mPlantMaxHealth<1000000000){p->mPlantMaxHealth+=1000;d->sourceAttributeCount41+=1000;}
+    float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"",x,y))SpawnNativeSourceEffect269(key.board,69,x,float(y-.3*GetNativeFusionPixelsY(key.board)),p->mRenderOrder,true);
+    if(!(p=ResolveNativeAttributePlant41(key)))return true;
+    (void)Recover(p,p->mPlantMaxHealth);if(!(p=ResolveNativeAttributePlant41(key)))return true;
+    LawnNet::NetPlaySourceSound284(key.app,42,.5f,1.f);p->mEatenFlashCountdown=500;return true;
+}
+bool TryGetNativeSourceLimitDamage41(const Plant* p,int& limit)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind))return false;
+ switch(d->kind){
+ case 234:case 913:case 925:limit=200;return true;
+ case 931:case 310:limit=1000;return true;
+ case 1129:case 1151:limit=p->mPlantMaxHealth;return true;
+ case 1266:case 1013:limit=p->mPlantMaxHealth/3;return true;
+ default:return false; // Actual base Plant.get_LimDamage is INT_MAX.
+ }
+}
+
 bool IsNativeSource41Defender(const Plant* plant)
 {const auto* d=GetNativePlantData(plant);return d&&FusionUsesSource41Plant(d->kind)&&Profile(plant);}
 namespace {
@@ -117,13 +180,84 @@ void MaintainNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p)||!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return;
  NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ if(d->kind==1010){
+    const int hp=p->mPlantHealth;
+    if(hp>3000||(hp>2000&&hp<=2667)||(hp>500&&hp<1333))d->sourceNutFlashInterval41=5;
+    if((hp>2667&&hp<3000)||(hp>1333&&hp<2000)||hp<500)d->sourceNutFlashInterval41=1;
+    d->sourceNutFlashElapsed41+=.01f;
+    if(d->sourceNutFlashElapsed41>d->sourceNutFlashInterval41){d->sourceNutFlashElapsed41=0;p->mEatenFlashCountdown=20;}
+ }
+
  if(profile->family==FusionDefenderFamily::Pot)d->sourceAbilityCooldown41=uint16_t((std::max)(0,(std::min)(50,p->mStateCountdown)));
 }
+namespace {
+bool SourceScaredyNutBox41(Plant* p,Zombie* z)
+{
+    float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+    std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false;
+    if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active)return false;
+    std::array<SourceAttackPoint41,8> points;
+    for(unsigned i=0;i<n;++i)points[i]={(polygon[i].x-x)/kFusionBasePixelsX,-(polygon[i].y-y)/GetNativeFusionPixelsY(p->mBoard)};
+    bool hit=false;return TrySource1425NearBox41(0,0,points.data(),n,hit)&&hit;
+}
+void SourceScaredyNutAction41(Plant* p)
+{
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+    struct Ref{uint32_t uid;uint16_t id;};std::vector<Ref> targets;Zombie*z=nullptr;
+    while(key.board->IterateZombies(z))if(!z->mDead&&!z->mMindControlled&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z))&&SourceScaredyNutBox41(p,z))targets.push_back({key.board->mZombies.DataArrayGetID(z),z->mNetId});
+    for(auto ref:targets){
+        if(!(p=ResolveNativeAttributePlant41(key)))return;z=key.board->mZombies.DataArrayTryToGet(ref.uid);
+        if(!z||z->mDead||z->mNetId!=ref.id)continue;
+        ApplyNativeSourceCaltropKnockBack41(z,2.f);
+        if(!(p=ResolveNativeAttributePlant41(key)))return;z=key.board->mZombies.DataArrayTryToGet(ref.uid);
+        if(!z||z->mDead||z->mNetId!=ref.id)continue;
+        if(CanApplyNativeSourceTypedDamage41(z,6,20,1310,false))ApplyNativeSourceTypedDamage41(z,6,20,1310,false);
+        if(!(p=ResolveNativeAttributePlant41(key)))return;z=key.board->mZombies.DataArrayTryToGet(ref.uid);
+        float x=0,y=0;if(z&&z->mNetId==ref.id&&GetNativeSourceZombie269NodePoint(z,"",x,y))SpawnNativeSourceEffect269(key.board,107,x,float(y-GetNativeFusionPixelsY(key.board)),p->mRenderOrder,true);
+        if(!ResolveNativeAttributePlant41(key))return;LawnNet::NetPlaySourceSound284(key.app,64,.5f,1.f);
+    }
+}
+}
+bool UpdateNativeSourceScaredyNut41(Plant* p)
+{
+    auto*d=GetNativePlantData(p);if(!d||d->kind!=1310||!FusionUsesSource41Plant(1310))return false;
+    if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||p->mBoard->mTimeStopCounter)return true;
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+    if(d->sourceScaredyNutAction41>=0){d->sourceScaredyNutAction41-=.01f;if(d->sourceScaredyNutAction41<=0){d->sourceScaredyNutAction41=-1;SourceScaredyNutAction41(p);if(!(p=ResolveNativeAttributePlant41(key)))return true;d=GetNativePlantData(p);}}
+    if(NativePlantDisabled363(p)||p->mSquished)return true;d->idleSeconds+=.01f;
+    if(p->mBoard->mMainCounter&1)return true;
+    PlantsOnLawn layers{};p->mBoard->GetPlantsOnLawn(p->mPlantCol,p->mRow,&layers);
+    if(const auto* shell=GetNativePlantData(layers.mPumpkinPlant);shell&&shell->kind==1200){d->sourceScaredyNutNear41=false;return true;}
+    bool found=false;Zombie*z=nullptr;while(p->mBoard->IterateZombies(z))
+        if(!z->mDead&&Source1425NearTarget41(GetNativeFusionZombieStatus(z),z->mMindControlled)&&SourceScaredyNutBox41(p,z)){found=true;break;}
+    if(found&&d->sourceScaredyNutCooldown41<=0){
+        d->sourceScaredyNutNear41=true;d->sourceScaredyNutTime41+=.02f;
+        if(d->sourceScaredyNutTime41>1.f){d->sourceScaredyNutTime41=0;d->sourceScaredyNutCooldown41=5.f;d->sourceScaredyNutAction41=.5f;}
+    }else{
+        d->sourceScaredyNutNear41=false;d->sourceScaredyNutTime41=0;
+        if(d->sourceScaredyNutCooldown41>0)d->sourceScaredyNutCooldown41-=.02f;
+    }
+    return true;
+}
+#include "FusionNativePumpkinExtra41.inc"
+
 bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
  auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ if(d->kind==1091||d->kind==1371){AdvanceNativeAttributeClock41(p,.01f,PumpkinExtraAttribute41);d=GetNativePlantData(p);if(!d||p->mDead)return true;}
+ if(d->kind==1299)UpdateNutPumpkin41(p);
+ if(d->kind==1255&&!(p->mBoard->mMainCounter&1)&&d->sourceDamage41.lastTakeDamageTime>1.f&&p->mPlantHealth<p->mPlantMaxHealth){
+  ++p->mPlantHealth;NativeDefenderHealthChanged(p); // Actual direct health++, independent of RecoverLess.
+ }
+ if(d->kind==1266){
+  AdvanceNativeAttributeClock41(p,.01f,[](const NativePlant41Key& key){
+   auto* self=ResolveNativeAttributePlant41(key);if(!self)return true;int count=0;Plant* other=nullptr;
+   while(key.board->IteratePlants(other))if(!other->mDead){uint32_t tags=0;if(TryGetNativeSourcePlantTags41(other,tags)&&(tags&Source41Generated::Tag41_nutPlant))++count;}
+   auto* data=GetNativePlantData(self);data->sourceAttributeCount41=count;auto*c=EditNativeAttributeClock41(self);SourceAttributeClock41 next;if(c&&TryAssignSourceAttributeCountdown41(*c,1.f,next))*c=next;return true;
+  });
+ }
  const bool held=profile->family==FusionDefenderFamily::Pot?SourcePotCarry(p):SourceNutBeingEaten(p);
  if(!held)d->idleSeconds+=.01f;
  return true;
@@ -143,6 +277,11 @@ void InitializeNativeDefender(Plant* plant)
         if(!FindFusionEquipmentProfile(profile->kind))data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
+        if(profile->kind==1091)data->sourceAttribute41={true,30.f,-1.f,0,false,0};
+        if(profile->kind==1371){data->sourceAttribute41={true,RandRangeFloat(.1f,.5f),-1.f,0,false,0};data->sourceAttributeCount41=RandRangeInt(80,95);}
+        if(profile->kind==1299){data->sourceAttributeCount41=3;data->sourceNutGrowth41=.01f;}
+        if(profile->kind==1285)plant->mPlantMaxHealth+=data->sourceAttributeCount41;
+        if(profile->kind==1266){data->sourceAttributeCount41=0;data->sourceAttribute41={true,1.f,-1.f,0.f,false,0};}
     }
 
     LawnNet::NetTrace("Fusion native Defender init id=%u token=%u kind=%u hp=%d layer=%d pending=%u",
@@ -156,6 +295,17 @@ void NativeDefenderHealthChanged(Plant* plant)
         plant->mApp->NetIsClient() || plant->mNetGhost || !profile->damageNodes[0] || plant->mDead) return;
     auto* data = GetNativePlantData(plant);
     uint8_t stage = data->damageStage;
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==234){
+        const int lower=plant->mPlantMaxHealth/3,upper=int(int64_t(plant->mPlantMaxHealth)*2/3);
+        const int reached=plant->mPlantHealth<lower?2:plant->mPlantHealth>lower&&plant->mPlantHealth<upper?1:0;
+        if(reached>data->sourceAttributeCount41){
+            data->sourceAttributeCount41=reached;
+            if(auto*c=GetNativeContext(plant->mBoard)){const float next=c->sourcePoints+500.f;if(std::isfinite(next))c->sourcePoints=next;}
+            float x=0,y=0;if(GetNativeSourcePlantNodePoint(plant,"",x,y))SpawnNativeSourceEffect269(plant->mBoard,106,x,y,plant->mRenderOrder,true);
+            LawnNet::NetPlaySourceSound284(plant->mApp,125,.5f,1.f);
+        }
+    }
+
     if (TryGetFusionDefenderDamageStage(plant->mPlantHealth,plant->mPlantMaxHealth,data->damageStage,stage))
         data->damageStage = stage;
 }

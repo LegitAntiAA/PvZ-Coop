@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 212,
+  "role": "preview",
+  "prefab": "Resources/Plants/BucketPlant/JackboxPlantpreview.prefab",
+  "output": "models/0f9f73b1cc7f279d43ca5d84",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "e5aa39cd39f278ab0eb81e5052e93200a1675097636f60ee2969016adf977bdc",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.037734200013801455
+}

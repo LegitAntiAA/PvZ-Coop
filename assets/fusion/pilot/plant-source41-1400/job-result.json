@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1400,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Cornpult/JalaCorn/JalaCornprefab.prefab",
+  "output": "models/ac4c780107aa6185881d1806",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 27,
+    "4": 27,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 24
+  },
+  "status": "StrictArt",
+  "modelSha256": "99f70f1f1dbec373d2e9510c1374528b64fbc96b7350bbcc781dfadf4b3426fc",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 27,
+  "sprites": 24,
+  "clips": 4,
+  "sourceInputs": 67,
+  "textureLinks": 1,
+  "seconds": 1.6748322998173535
+}

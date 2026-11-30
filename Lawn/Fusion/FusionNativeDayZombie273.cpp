@@ -1,4 +1,8 @@
 #include "FusionNativeZombies.h"
+#include "FusionNativeNextZombie343State.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeProjection313.h"
+#include "../Coin.h"
 #include "FusionNativeCold.h"
 #include "FusionNativePlantDisable363.h"
 #include "NativeSpecialZombie269.h"
@@ -11,6 +15,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeEffects269.h"
@@ -110,6 +115,46 @@ bool StartPoleJump(Zombie* z,NativeDayZombie273State& state)
     if(auto* cursor=Cursor(z)){cursor->motion={};cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=true;cursor->attackValid=false;}
     UpdateNativeDayZombie273Animation(z);return true;
 }
+bool UpdateRollingFlag41(Zombie* z,NativeDayZombie273State& state)
+{
+    if(!FusionDayZombie273RollingFlag41(Kind(z)))return false;
+    auto* body=Body(z);if(!body)return true;
+    if(state.status==34&&z->mZombieAge%2==0&&z->mIsEating)
+    {
+        float factor=0;if(!Factor(z,factor)||factor<=0)return true;
+        z->StopEating();state.status=3;state.shadowEnabled=true;
+        z->PlayZombieReanim("anim_jump",REANIM_PLAY_ONCE_AND_HOLD,0,0);
+        state.poleEvent={};state.poleEventFrame=body->mFrameStart;state.poleEventValid=true;
+        if(auto* cursor=Cursor(z)){cursor->motion={};cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=true;cursor->attackValid=false;}
+        UpdateNativeDayZombie273Animation(z);
+    }
+    if(state.status!=3)return true;
+    FusionZombieClipPosition now;if(!Read(body,1.0833334f,now))return true;
+    const auto before=state.poleEvent;const bool due=state.poleEventValid&&state.poleEventFrame==body->mFrameStart&&
+        uint64_t(now.loop)+(now.seconds>=.5f)>uint64_t(before.loop)+(before.seconds>=.5f);
+    if(due&&Kind(z)==257&&!z->mMindControlled)
+    {
+        std::vector<uint16_t> children(size_t(GetNativeFusionRowCount(z->mBoard)),256);
+        if(!CanAllocateNativeSourceZombieBatch280(z->mBoard,children))return true;
+        auto* app=z->mApp;auto* board=z->mBoard;const auto uid=board->mZombies.DataArrayGetID(z);
+        const auto token=GetNativeSourceZombieData(z)->instanceToken,epoch=GetNativeContext(board)->epoch;
+        const auto serial=GetNativeContextLifetimeSerial41(board);
+        state.poleEvent=now;state.poleEventFrame=body->mFrameStart;state.poleEventValid=true;
+        for(int row=0;row<GetNativeFusionRowCount(board);++row)
+        {
+            NativeSourceZombieSpawnRequest request;request.kind=256;request.row=row;request.fromWave=z->mFromWave;
+            request.positioned=true;request.shadowX=float(board->GetCellCenterX(0,row)+(9.9+4.8)*kFusionBasePixelsX);request.withEffect=false;
+            if(!SpawnNativeSourceZombie(board,request))return true;
+            if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
+            auto* live=board->mZombies.DataArrayTryToGet(uid);const auto* d=GetNativeSourceZombieData(live);
+            if(!live||live->mDead||!d||d->instanceToken!=token)return true;z=live;
+        }
+    }
+    state.poleEvent=now;state.poleEventFrame=body->mFrameStart;state.poleEventValid=true;
+    if(body->mLoopCount>0)
+    {state.status=0;state.poleEventValid=false;StartNativeDayZombie273Walk(z);}
+    return true;
+}
 void LandPole(Zombie* z,NativeDayZombie273State& state)
 {state.shadowEnabled=true;state.status=0;state.poleEventValid=false;StartNativeDayZombie273Walk(z);}
 void Pole(Zombie* z,NativeDayZombie273State& state,const NativeDayZombie273Hooks& hooks)
@@ -140,7 +185,18 @@ void Pole(Zombie* z,NativeDayZombie273State& state,const NativeDayZombie273Hooks
         TryGetFusionDayZombie273PoleEvents(Kind(z),state.poleEvent,now,events);
     state.poleEvent=now;state.poleEventFrame=body->mFrameStart;state.poleEventValid=true;
     if(events&Day273JumpSound1)hooks.poleEvent(z,Day273JumpSound1);
-    if(events&Day273JumpSound2)hooks.poleEvent(z,Day273JumpSound2);
+    if(events&Day273JumpSound2)
+    {
+        auto* app=z->mApp;auto* board=z->mBoard;const auto uid=board->mZombies.DataArrayGetID(z);
+        const auto token=GetNativeSourceZombieData(z)->instanceToken;
+        const auto epoch=GetNativeContext(board)->epoch;const auto serial=GetNativeContextLifetimeSerial41(board);
+        hooks.poleEvent(z,Day273JumpSound2);
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return;
+        auto* live=board->mZombies.DataArrayTryToGet(uid);const auto* d=GetNativeSourceZombieData(live);
+        if(live!=z||!live||live->mDead||!d||d->instanceToken!=token)return;
+        // Portal80 may have changed both axis and row inside the callback.
+        if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return;
+    }
     if((events&Day273JumpFail)&&!(Kind(z)==77&&FusionUsesSource41Zombie(77)&&state.sourcePoleAcceleration41>=.8f))
     {
         Plant* p=nullptr;
@@ -163,16 +219,18 @@ void Pole(Zombie* z,NativeDayZombie273State& state,const NativeDayZombie273Hooks
     }
 }
 }
+#include "FusionNativeNutExtra41.inc"
 bool IsNativeDayZombie273(const Zombie* z)
 {return z&&z->mBoard&&IsNativeFusionBoard(z->mBoard)&&FindFusionDayZombie273Profile(Kind(z));}
 bool InitializeNativeDayZombie273(Zombie* z)
 {
     if(!IsNativeDayZombie273(z))return false;if(!Host(z))return true;
     auto* s=EditNativeDayZombie273(z,true);if(!s)return false;
-    *s=NativeDayZombie273State{};s->status=FusionDayZombie273Pole(Kind(z))?2:0;
+    *s=NativeDayZombie273State{};s->status=FusionDayZombie273RollingFlag41(Kind(z))?34:FusionDayZombie273Pole(Kind(z))?2:0;
     z->mZombiePhase=PHASE_ZOMBIE_NORMAL;
+    if(FusionSourceNutExtra41Kind(Kind(z))){auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;v.attributeCountdown=Kind(z)==126?1.f:Kind(z)==127?0.f:15.f;}
     if(FusionDayZombie273Shooter(Kind(z))&&!Head(z))return false;
-    if(Kind(z)==306){s->shootCountdown=.1f;return StartNativeSourceZombieWalk(z,0);}
+    if(FusionSourceRapidFootball41Kind(Kind(z))){s->shootCountdown=.1f;return StartNativeSourceZombieWalk(z,0);}
     if(!FusionDayZombie273Doll(Kind(z)))return StartNativeDayZombie273Walk(z);
     return true;
 }
@@ -180,7 +238,7 @@ bool EnsureNativeDayZombie273ShooterHead(Zombie* z)
 {return IsNativeDayZombie273(z)&&FusionDayZombie273Shooter(Kind(z))&&Head(z);}
 bool UpdateNativeDayZombie273Animation(Zombie* z)
 {
-    if(Kind(z)==306)return false; // Existing Black body/root/attack clocks own this actor.
+    if(FusionSourceRapidFootball41Kind(Kind(z)))return false; // Existing Black body/root/attack clocks own this actor.
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     if(!Host(z)||z->mDead)return true;
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);FusionDayZombie273Clip clip;float factor=1;
@@ -188,7 +246,7 @@ bool UpdateNativeDayZombie273Animation(Zombie* z)
     if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),dying?1:s->status,z->mIsEating,clip)||(!dying&&!Factor(z,factor)))return true;
     // Pole jump disables Animator's Speed parameter; origin/chill/freeze only
     // affect the run/walk/eat states. Native Board pause still stops its clock.
-    const float speed=FusionDayZombie273Pole(Kind(z))&&s->status==3&&!dying?1.f:
+    const float speed=(FusionDayZombie273Pole(Kind(z))||FusionDayZombie273RollingFlag41(Kind(z)))&&s->status==3&&!dying?1.f:
         GetNativeSourceZombieData(z)->originSpeed*factor*
         (Kind(z)==77&&FusionUsesSource41Zombie(77)&&s->status==2?1.f+s->sourcePoleAcceleration41:1.f);
     z->mOriginalAnimRate=body->mFrameCount*clip.multiplier*speed/clip.seconds;
@@ -196,7 +254,7 @@ bool UpdateNativeDayZombie273Animation(Zombie* z)
 }
 bool StartNativeDayZombie273Walk(Zombie* z,int blend)
 {
-    if(Kind(z)==306)return false; // Existing Black body/root/attack clocks own this actor.
+    if(FusionSourceRapidFootball41Kind(Kind(z)))return false; // Existing Black body/root/attack clocks own this actor.
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     if(!Host(z)||z->IsDeadOrDying())return true;
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);FusionDayZombie273Clip clip;
@@ -207,7 +265,7 @@ bool StartNativeDayZombie273Walk(Zombie* z,int blend)
 }
 bool MoveNativeDayZombie273(Zombie* z)
 {
-    if(Kind(z)==306)return false; // Existing Black body/root/attack clocks own this actor.
+    if(FusionSourceRapidFootball41Kind(Kind(z)))return false; // Existing Black body/root/attack clocks own this actor.
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     if(!Host(z)||z->IsDeadOrDying())return true;
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);auto* cursor=Cursor(z);FusionDayZombie273Clip clip;FusionZombieClipPosition now;
@@ -227,7 +285,7 @@ bool MoveNativeDayZombie273(Zombie* z)
     double delta=0;
     if(moving&&cursor->motionValid&&cursor->motionFrameStart==body->mFrameStart&&std::isfinite(z->mScaleZombie)&&z->mScaleZombie>0&&
         TryGetFusionDayZombie273RootDelta(Kind(z),s->status,cursor->motion,now,z->mMindControlled,
-            (FusionDayZombie273Pole(Kind(z))?1.25:.31)*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+            ((FusionDayZombie273Pole(Kind(z))||Kind(z)==125)?1.25:.31)*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
     cursor->motion=now;cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=moving;
     RecoverNativeDayLadder355(z);return true;
 }
@@ -237,6 +295,7 @@ bool UpdateNativeDayZombie273(Zombie* z,const NativeDayZombie273Hooks& hooks)
     auto* s=EditNativeDayZombie273(z);if(!s)return true;
     if(z->IsDeadOrDying()){s->danceSpawnPending=false;return true;}
     if((Kind(z)==6||(FusionUsesSource41Zombie(Kind(z))&&FusionDancePole343Kind(Kind(z))))&&s->danceSpawnPending)RetryNativeDancePole284(z);
+    if(UpdateRollingFlag41(z,*s))return true;
     if(FusionDayZombie273Pole(Kind(z)))
     {
         if(Kind(z)==77&&FusionUsesSource41Zombie(77)&&s->status==2)
@@ -244,16 +303,17 @@ bool UpdateNativeDayZombie273(Zombie* z,const NativeDayZombie273Hooks& hooks)
             {s->sourcePoleAcceleration41=(std::min)(1.f,s->sourcePoleAcceleration41+.01f*.1f);UpdateNativeDayZombie273Animation(z);}}
         Pole(z,*s,hooks);return true;
     }
+    if(FusionSourceNutExtra41Kind(Kind(z)))return UpdateNativeNutExtra41(z);
     if(!FusionDayZombie273Shooter(Kind(z)))return true;
     auto* head=z->mApp->ReanimationTryToGet(z->mSpecialHeadReanimID);float factor=0;
     if(!head||!Factor(z,factor))return true;
     head->mAnimRate=head->mFrameCount*FusionDayZombie273HeadRate(Kind(z))*GetNativeSourceZombieData(z)->originSpeed*factor; // Actual1s source head clip/controller speed.
-    const float shootInterval=Kind(z)==306?.1f/(.2f+.8f*(std::clamp)(GetNativeSourceZombieData(z)->originSpeed*factor,0.f,1.f)):
+    const float shootInterval=FusionSourceRapidFootball41Kind(Kind(z))?.1f/(.2f+.8f*(std::clamp)(GetNativeSourceZombieData(z)->originSpeed*factor,0.f,1.f)):
         FusionDayZombie273ShootInterval(Kind(z));
     float after=s->shootCountdown;bool play=false;
-    if(TryStepFusionDayZombie273Shoot(Kind(z),s->shootCountdown,shootInterval,.01f,0,z->mBoard->mTimeStopCounter>0,!z->mHasHead||(Kind(z)==306&&GetNativeSourceZombieData(z)->beforeDying),0,after,play))
+    if(TryStepFusionDayZombie273Shoot(Kind(z),s->shootCountdown,shootInterval,.01f,0,z->mBoard->mTimeStopCounter>0,!z->mHasHead||(FusionSourceRapidFootball41Kind(Kind(z))&&GetNativeSourceZombieData(z)->beforeDying),0,after,play))
     {
-        if(play)after=Kind(z)==306?shootInterval:shootInterval+RandRangeFloat(-.1f,.1f);
+        if(play)after=FusionSourceRapidFootball41Kind(Kind(z))?shootInterval:shootInterval+RandRangeFloat(-.1f,.1f);
         s->shootCountdown=after;
         if(play){head->PlayReanim("anim_shooting",REANIM_PLAY_ONCE_AND_HOLD,0,head->mAnimRate);s->shootEvent=1;}
     }
@@ -271,7 +331,7 @@ bool GetNativeDayZombie273Status(const Zombie* z,int& status)
 }
 bool GetNativeDayZombie273Presentation(const Zombie* z,const char*& clip,float& phase)
 {
-    if(Kind(z)==306)return false; // Existing Black body/root/attack clocks own this actor.
+    if(FusionSourceRapidFootball41Kind(Kind(z)))return false; // Existing Black body/root/attack clocks own this actor.
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     const auto* s=GetNativeDayZombie273(z);const auto* body=Body(z);FusionDayZombie273Clip c;
     if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),const_cast<Zombie*>(z)->IsDeadOrDying()?1:s->status,z->mIsEating,c)||
@@ -286,7 +346,7 @@ bool GetNativeDayZombie273HeadPose(const Zombie* z,const char*& clip,float& phas
     clip="shoot";phase=head->mAnimTime;return true;
 }
 bool NativeDayZombie273CanUseSharedBite(const Zombie* z)
-{const auto* s=GetNativeDayZombie273(z);return !FusionDayZombie273Pole(Kind(z))||(s&&s->status==0);}
+{const auto* s=GetNativeDayZombie273(z);if(FusionDayZombie273RollingFlag41(Kind(z)))return s&&s->status!=3;return !FusionDayZombie273Pole(Kind(z))||(s&&s->status==0);}
 bool ApplyNativeDayZombie273Armor(Zombie* z,int damage,int& overkill,const NativeDayZombie273Hooks& hooks)
 {
     const auto kind=Kind(z);if(!IsNativeDayZombie273(z)||(!FusionDayZombie273Doll(kind)&&!FusionDayZombie273NutArmor(kind)))return false;
@@ -344,6 +404,21 @@ bool ApplyNativeDayZombie273Armor(Zombie* z,int damage,int& overkill,const Nativ
     s->armorStage=stage;z->mHelmHealth=after;if(!after){z->mHelmType=HELMTYPE_NONE;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
     overkill=excess;return true;
 }
+bool ConvertNativeSourceWhite78(Zombie* z,uint16_t childKind)
+{
+    if(!Host(z)||Kind(z)!=78||!FusionUsesSource41Zombie(78)||(childKind!=9&&childKind!=79&&childKind!=303))return false;
+    auto* board=z->mBoard;auto* app=z->mApp;float x=0,y=0;
+    const uint16_t child[]={childKind};
+    if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y)||!CanAllocateNativeSourceZombieBatch280(board,child)||!CanRetireNativeSourceZombie313(z,2))return false;
+    const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
+    NativeSourceZombieSpawnRequest request;request.kind=childKind;request.row=z->mRow;request.fromWave=z->mFromWave;
+    request.friendly=z->mMindControlled;request.positioned=true;request.shadowX=x;request.withEffect=false;
+    // Actual702320/7025B0 calls virtualDie2 before creating the new source
+    // actor. All birth arguments and armor presence were captured beforehand.
+    if(!RetireNativeSourceZombie313(z,2))return false;
+    if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
+    return SpawnNativeSourceZombie(board,request)!=nullptr;
+}
 Coin* DropNativeDayZombie273Bucket(Zombie* z)
 {
     if(!Host(z)||(Kind(z)!=106&&Kind(z)!=108)||!CanCreateNativeEquipment(z->mBoard,FusionEquipmentType::Bucket))return nullptr;
@@ -352,6 +427,32 @@ Coin* DropNativeDayZombie273Bucket(Zombie* z)
 }
 bool PrepareNativeDayZombie273HeadLoss(Zombie* z,uint32_t flags)
 {
+    if(Kind(z)==78&&FusionUsesSource41Zombie(78)&&Host(z))
+    {
+        auto* state=EditNativeDayZombie273(z);if(!state)return false;
+        const auto uid=z->mBoard->mZombies.DataArrayGetID(z);
+        const auto it=GetNativeContext(z->mBoard)->nextZombies343.find(uid);
+        if(state->headDropPending||(it!=GetNativeContext(z->mBoard)->nextZombies343.end()&&it->second.attributeCountdown>12.f))
+        {
+            state->headDropPending=true;state->headDropDamageFlags=flags;
+            ConvertNativeSourceWhite78(z,303);return false; // Parent retired or exact conversion pending; never continue old pointer.
+        }
+    }
+    if(Kind(z)==80&&FusionUsesSource41Zombie(80)&&Host(z))
+    {
+        auto* s=EditNativeDayZombie273(z);if(!s)return false;
+        // Source679050 invokes virtual DropArmor even after armor depletion.
+        // The MC branch deliberately returns null, without blocking head loss.
+        if(!z->mMindControlled)
+        {
+            float x=0,y=0;
+            if(!CanCreateNativeEquipment(z->mBoard,FusionEquipmentType::PortalHeart)||
+               !GetNativeSourceZombie269NodePoint(z,"Shadow",x,y)||
+               !CreateNativeEquipment(z->mBoard,FusionEquipmentType::PortalHeart,x,y-float(GetNativeFusionPixelsY(z->mBoard)),true))
+            {s->headDropPending=true;s->headDropDamageFlags=flags;return false;}
+        }
+        s->headDropPending=false;s->headDropDamageFlags=0;return true;
+    }
     if((Kind(z)!=106&&Kind(z)!=108)||!Host(z))return true;
     auto* s=EditNativeDayZombie273(z);if(!s)return false;
     if(!DropNativeDayZombie273Bucket(z))
@@ -363,7 +464,14 @@ bool UpdateNativeDayZombie273PendingHeadLoss(Zombie* z)
     if(!IsNativeDayZombie273(z)||!Host(z))return false;
     auto* s=EditNativeDayZombie273(z);if(!s||!s->headDropPending)return false;
     if(!z->mHasHead){s->headDropPending=false;s->headDropDamageFlags=0;return false;}
-    z->DropHead(s->headDropDamageFlags);return s->headDropPending;
+    auto* board=z->mBoard;auto* app=z->mApp;const auto uid=board->mZombies.DataArrayGetID(z);
+    const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
+    const auto token=GetNativeSourceZombieData(z)->instanceToken;
+    z->DropHead(s->headDropDamageFlags);
+    if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
+    auto* live=board->mZombies.DataArrayTryToGet(uid);const auto* data=GetNativeSourceZombieData(live);
+    if(!live||live->mDead||!data||data->instanceToken!=token)return true;
+    const auto* state=GetNativeDayZombie273(live);return state&&state->headDropPending;
 }
 bool NativeDayZombie273ProjectileMetadataValid(const NativeProjectileData& d,ProjectileType type,ProjectileMotion motion)
 {
@@ -395,13 +503,13 @@ Projectile* CreateNativeDayZombie273Shot(Zombie* z)
     {if(!z->mMindControlled)return nullptr;shot.kind=153;shot.damage=20;shot.way=0;shot.hostile=false;}
     // Actual source100 serialized shoot Transform4397768327470545 remains
     // NormalHead/Shoot even after Bullet_hypnoPea toggles the two head objects.
-    float x=0,y=0;const char* muzzle=Kind(z)==306?"Zombie_football_head/HeadPos/GatlingPea_head/paokou3_mid/Shoot":(Kind(z)==130||Kind(z)==131)?"Zombie_head/GatlingPea_head/Shoot":
+    float x=0,y=0;const char* muzzle=FusionSourceRapidFootball41Kind(Kind(z))?"Zombie_football_head/HeadPos/GatlingPea_head/paokou3_mid/Shoot":(Kind(z)==130||Kind(z)==131)?"Zombie_head/GatlingPea_head/Shoot":
         Kind(z)==100&&FusionUsesSource41Zombie(100)?"Zombie_head/NormalHead/Shoot":"Zombie_head/Shoot";
     if(!GetNativeSourceZombie269NodePoint(z,muzzle,x,y))return nullptr;
     NativeProjectileData d;d.kind=shot.kind;d.damage=shot.damage;d.specialType=shot.way;d.isZombieBullet=shot.hostile;
     if(Kind(z)==131||s->sourceHypnoPea41)
     {if(!PrepareNativeProjectileSource41(d,-1,shot.way==9?6:0))return nullptr;d.sourceShootByZombie41=true;}
-    if(Kind(z)==306&&!PrepareNativeProjectileSource41(d,268,shot.way==9?6:0))return nullptr;
+    if(FusionSourceRapidFootball41Kind(Kind(z))&&!PrepareNativeProjectileSource41(d,268,shot.way==9?6:0))return nullptr;
     const auto motion=shot.way==9?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(!NativeProjectileMetadataValid(d,PROJECTILE_PEA,motion)||!EnsureNativeProjectileVisuals(z->mBoard,d.kind)||
         z->mBoard->mProjectiles.mSize>=z->mBoard->mProjectiles.mMaxSize)return nullptr;

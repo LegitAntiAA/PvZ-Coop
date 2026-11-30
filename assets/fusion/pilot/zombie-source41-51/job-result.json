@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 51,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SnowDrownZombie.prefab",
+  "output": "models/1d1b5ae155fb02e2caf82734",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 51,
+    "4": 51,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 46,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "7573360ac7da48dc5c68e9fd4ab6fba3361ab64187958f3f1aa325f74d22cb2b",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 51,
+  "sprites": 46,
+  "clips": 6,
+  "sourceInputs": 113,
+  "textureLinks": 3,
+  "seconds": 3.1821011998690665
+}

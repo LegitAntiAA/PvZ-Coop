@@ -32,12 +32,17 @@ NativeGarlicBiteResult BeginNativeGarlicBite(Zombie* zombie, Plant* victim, Garl
 bool BeginNativeGarlicEffect(Zombie* zombie,uint16_t waitTicks,bool certainRow);
 // Direct source Garliced(false,certain): no plant bite and no delayed wait.
 bool BeginNativeGarliced(Zombie* zombie,bool certainRow = false);
+// Source virtual67; independent of delayed virtual66 and legacy timed actions.
+bool BeginNativeSourceGarliced41(Zombie*,bool certainRow=false);
 // Caller owns state by full native generation and calls once per host tick.
 // Speed is the existing effective movement speed: only0 stalls row progress.
 bool UpdateNativeGarlicAction(Zombie* zombie, GarlicActionState& state, float effectiveMovementSpeed);
 // Snapshot-only client adoption: image/sorting presentation, never a timer/RNG.
 bool RestoreNativeGarlicPresentation(Zombie* zombie, const GarlicActionState& state);
 bool BeginNativeSourceRowDuration313(Zombie*,float sourceSeconds);
+// Source70B280/75C930: adjacent compatible terrain, immediate SetTransform.
+bool MoveNativeSourceAdjacentRow41(Zombie*);
+bool MoveNativeSourceZombieToRow41(Zombie*,int targetRow);
 void NativeGarlicHealthChanged(Plant* plant);
 }
 #endif

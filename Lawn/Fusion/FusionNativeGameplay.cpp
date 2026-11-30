@@ -1,3 +1,5 @@
+#include "FusionNativeProducer.h"
+#include "FusionNativeBasePlants.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
@@ -278,8 +280,8 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         plan={nullptr,incoming,kFusionNoPlant};return true;
     }
     if(!moving&&incoming==19&&cell.mNormalPlant)
-        if(const auto*recipient=GetNativePlantData(cell.mNormalPlant);recipient&&recipient->kind==1294&&FusionUsesSource41Plant(1294))
-        {plan={cell.mNormalPlant,1294,1294};plan.sourceFeed41=true;return true;}
+        if(const auto*recipient=GetNativePlantData(cell.mNormalPlant);recipient&&(recipient->kind==1294||recipient->kind==1291||recipient->kind==1297||recipient->kind==1305)&&FusionUsesSource41Plant(recipient->kind))
+        {plan={cell.mNormalPlant,recipient->kind,recipient->kind};plan.sourceFeed41=true;return true;}
     if(!moving&&incoming==19&&cell.mPumpkinPlant)
         if(const auto* recipient=GetNativePlantData(cell.mPumpkinPlant);
            recipient&&recipient->kind==1334&&FusionUsesSource41Plant(recipient->kind))
@@ -628,7 +630,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
-        if(plan.sourceFeed41)return (parentData->kind==1294?FeedNativeSourceScaredySea41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
+        if(plan.sourceFeed41)return (parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
     }
@@ -668,6 +670,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     if(FusionUsesSource41Plant(result)&&SourceReactive41MainKind(result)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&SourceUmbrella41MainKind(result)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&FusionShulkCore41Kind(result)&&!NativeShulk41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&SourceWheat41Kind(result)&&!NativeSourceWheat41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&SourceDoomShooter41MainKind(result)&&!NativeSourceDoomShooter41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&SourceSniper41Kind(result)&&!NativeSourceSniper41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&FindSourceStar41(result)&&!NativeSourceStar41WorldSupported(board))return nullptr;
@@ -1089,6 +1092,7 @@ void PruneNativeMetadata(Board* board)
     Prune(board->mProjectiles, context->umbrellaBlocks);
     Prune(board->mPlants, context->umbrellaPoses);
     Prune(board->mProjectiles, context->fireContacts);
+    Prune(board->mPlants, context->sourceIceLanternTargets41);
     // Dead coins still allocated in the DataArray retain their value for
     // ScoreCoin, which asks GetSunValue after calling Die.
     Prune(board->mCoins, context->coinValues);

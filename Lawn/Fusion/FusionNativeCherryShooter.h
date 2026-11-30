@@ -49,6 +49,11 @@ bool NativeSpruce41WorldSupported(const Board*);
 bool IsNativeSpruce41Projectile(const Projectile*);
 bool ApplyNativeSpruce41Impact(Projectile*,Zombie*);
 bool HandleNativeSpruce41Collision(Projectile*);
+bool AttachNativeSourceBallistaBomb41(Zombie*,int raw,int report,uint16_t particle);
+bool SetNativeSourceWaterSpray41(Zombie*,float seconds=5.f);
+bool NativeSourceWaterSpray41Pending(const Zombie*);
+bool ActivateNativeSourceWaterSpray41(Zombie*);
+void UpdateNativeSourceSpruceEffects41(Zombie*);
 
 }
 

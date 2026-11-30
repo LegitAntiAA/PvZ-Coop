@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 304,
+  "role": "preview",
+  "prefab": "Resources/Plants/SunFlower/UltimateSunflower/SolarSunflower/SolarSunflowerpreview.prefab",
+  "output": "models/bd0e0cac5fbf64377b7643ef",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9554c137679f4fcc2cded7c917c5cad84dd5804bb9c1ed8eabfa7978b283c60a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.09044169983826578
+}

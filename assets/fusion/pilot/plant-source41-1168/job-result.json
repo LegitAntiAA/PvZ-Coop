@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1168,
+  "role": "runtime",
+  "prefab": "Resources/Plants/GatlingPea/SuperGatling/SuperGatlingprefab.prefab",
+  "output": "models/69e942a2141b9e1bdc0cdc2a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 25,
+    "4": 25,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 23
+  },
+  "status": "StrictArt",
+  "modelSha256": "02e4aa86b753d0835fda54140d4f06bfd91a3ca3282f0b5a953033c6044f920d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 25,
+  "sprites": 23,
+  "clips": 3,
+  "sourceInputs": 51,
+  "textureLinks": 3,
+  "seconds": 0.7384921000339091
+}

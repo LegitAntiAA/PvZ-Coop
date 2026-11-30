@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1082,
+  "role": "preview",
+  "prefab": "Resources/Plants/Blover/CactusBlover/CactusBloverpreview.prefab",
+  "output": "models/f08239d4f79029fb8f676ebb",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "0a3d55f42c29005fae213d2d6528fbb14889190d5c41df2959bd49bd4245d62e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.5689524998888373
+}

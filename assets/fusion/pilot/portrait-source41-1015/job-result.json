@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1015,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Mixer/PotatoChomper/PotatoChomperpreview.prefab",
+  "output": "models/fc3125737c2347e6c47f249e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "e291fefbfe92f9461aa563e0bef2d146f03a14b5092f48a1a87539134d7abbe1",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.3040964000392705
+}

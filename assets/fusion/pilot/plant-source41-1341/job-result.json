@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1341,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Plantern/DoomPlantern/DoomPlanternprefab.prefab",
+  "output": "models/9abdf28e7cdced4997008ece",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "94bbe7d4277ae9b76dee1cbc23a31517a1ca3f33f442b9fe42096a55444aa4fd",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 0.4786600999068469
+}

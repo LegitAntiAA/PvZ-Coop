@@ -1,6 +1,15 @@
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
 namespace LawnFusion { namespace {
+#include "FusionSourceBlackJackbox253.inc"
+#include "FusionSourceWaterJackbox41.inc"
+#include "FusionSourceLostSnow41.inc"
+#include "FusionSourceJackboxJump41.inc"
+#include "FusionSourcePickaxeUnderground41.inc"
+#include "FusionSourceJacksonA41.inc"
+#include "FusionSourceSnowBroad41.inc"
+#include "FusionSourceEndoflame259.inc"
+#include "FusionSourceSnowDrown262.inc"
 static const FusionSourceGraph313Condition g202_conditions0[]={{FusionSourceGraph313Param::Throw,1,0.f},{FusionSourceGraph313Param::Speed,3,0.f}};
 static const FusionSourceGraph313Edge g202_edges1[]={{5,0.25f,0.f,0.9166667f,false,true,true,g202_conditions0,2}};
 static const FusionSourceGraph313Condition g202_conditions2[]={{FusionSourceGraph313Param::Attacking,1,0.f},{FusionSourceGraph313Param::Speed,3,0.f}};
@@ -116,6 +125,15 @@ static const FusionSourceGraph313Layer g224_layers[]={{0,g224_layerStates0,5,g22
 static const FusionSourceGraph313 g224={224,g224_states,5,g224_layers,1};
 }
 const FusionSourceGraph313* FindFusionSourceGraph347(uint16_t kind){switch(kind){
+case 262:return &snow262;
+case 259:return &endo259;
+case 56:return &snow56;case 57:return &snow57;case 62:return &snow62;case 83:return &snow83;case 86:return &snow86;
+case 307:return &jackson307;case 308:return &jackson308;case 309:return &jackson309;
+case 319:return &digpick319;case 320:return &digpick320;
+case 324:return &jumpbox324;case 325:return &jumpbox325;case 326:return &jumpbox326;
+case 95:return &lostsnow95;case 96:return &lostsnow96;
+case 239:return &waterbox239;
+case 253:return &blackbox253;
 case 202:return &g202;
 case 204:return &g204;
 case 205:return &g205;

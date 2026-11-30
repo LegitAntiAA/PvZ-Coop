@@ -1,3 +1,5 @@
+﻿#include "FusionNativePlantDisable363.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionLobberRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeLobber.h"
@@ -108,16 +110,17 @@ bool Ground(Projectile* p)
         FusionSource41LobberGroundHit(p->mPosZ,p->mVelZ,pixelsY):FusionLobberGroundHit(p->mPosZ,p->mVelZ,pixelsY);
 }
 bool Frozen(const Zombie* target) { return target->mIceTrapCounter > 0; }
-Plant* RedirectUmbrella(Plant* source,float firstTargetX)
+Plant* RedirectUmbrella(Plant* source,float firstTargetX,int sourceRow=-1)
 {
     Plant* p=nullptr;Plant* first=nullptr;
+    if(sourceRow<0)sourceRow=source->mRow;
     while(source->mBoard->IteratePlants(p))
     {
         const auto* d=GetNativePlantData(p);float x=0,y=0;
         // Thrower.AnimShoot scans the actual cell columns from its own column;
         // source+1B0 is the captured zombie B0.x, not the shooter's root X.
         const bool relay=d&&(d->kind==1128||d->kind==916||(IsNativeSolar269(source)&&FusionSolar269RelayKind(d->kind)));
-        if(p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||!relay||p->mRow!=source->mRow||
+        if(p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||!relay||p->mRow!=sourceRow||
             p->mPlantCol<source->mPlantCol||!p->GetShadowCenter(x,y)||x>=firstTargetX)continue;
         if(!first||p->mPlantCol<first->mPlantCol)first=p;
     }
@@ -277,7 +280,13 @@ void InitializeNativeLobber(Plant* plant)
     initial.attackIntervalSeconds = data->kind==934?GetNativeSolar269LobberInterval(plant):LobberInterval(plant,timing->attackIntervalSeconds);
     if (!InitializeNativeShooterTiming(plant,initial,false)) return;
     if (CornDenominator(data->kind)) plant->mState = STATE_NOTREADY;
-    if(data->kind==1126)plant->mLaunchCounter=0;
+    if(data->kind==1196&&FusionUsesSource41Plant(1196)){
+      auto*d=GetNativePlantData(plant);d->sourceMelonFumeTimer41=0;d->batchMode=0;
+      SourceAttributeClock41 c;c.ready=true;SourceAttributeClock41 next;
+      if(TryAssignSourceAttributeCountdown41(c,1,next))d->sourceAttribute41=next;
+    }
+    if(data->kind==1126){plant->mLaunchCounter=0;
+      if(FusionUsesSource41Plant(1126))GetNativePlantData(plant)->sourceAttack41.countdown=0;}
     if(data->kind==934){auto* d=GetNativePlantData(plant);d->batchMode=0;d->batchRageTicks=d->batchBagCount=0;plant->mTargetX=0;}
     if(FindFusionCannon268LobberProfile(data->kind))
     {
@@ -296,6 +305,40 @@ bool ResetNativeLobberLaunchCounter(Plant* plant)
     if(FusionUsesSource41Plant(data->kind)&&FusionSource41LobberPlant(data->kind))
     {auto cycle=*timing;cycle.attackIntervalSeconds=interval;return TryGetFusionShooterCycleTicks(cycle,RandRangeFloat(.95f,1.05f),plant->mLaunchCounter);}
     return TryGetFusionLobberCycleTicks(data->kind,RandRangeFloat(-.1f,.1f),plant->mLaunchCounter,interval);
+}
+namespace {
+bool MelonFumeAttribute1196(const NativePlant41Key& key)
+{
+ auto*p=ResolveNativeAttributePlant41(key);if(!p)return false;auto*d=GetNativePlantData(p);
+ if(!d||d->kind!=1196)return false;
+ if(!d->batchMode)d->batchMode=17;
+ SourceAttributeClock41 next;if(!TryAssignSourceAttributeCountdown41(d->sourceAttribute41,1,next))return false;
+ d->sourceAttribute41=next;return true;
+}
+void StepMelonFume1196(const NativePlant41Key& key)
+{
+ auto*p=ResolveNativeAttributePlant41(key);if(!p||!LivePlant(p)||p->mIsAsleep)return;
+ SourceAttack41View attack;if(!QueryNativeSourceAttack41(p,attack)||attack.speedAdder< -1)return;
+ auto*d=GetNativePlantData(p);
+ d->sourceMelonFumeTimer41=(std::min)(30.f,d->sourceMelonFumeTimer41+.01f*(1+attack.speedAdder));
+ // Plant's ordinary Attribute clock is separate from MelonFume.timer288.
+ const float elapsed=.01f*GetNativeSourceAttributeSpeedFactor41(p);
+ if(std::isfinite(elapsed)&&elapsed>=0)AdvanceNativeAttributeClock41(p,elapsed,MelonFumeAttribute1196);
+}
+}
+bool UpdateNativeSourceMelonFume1196(Plant* p)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=1196||!FusionUsesSource41Plant(1196))return false;
+ if(!LivePlant(p)||p->mIsAsleep||NativePlantDisabled363(p)||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+ AdvanceNativeSourceAttackCounter41(p);
+ // Source60DD10 calls Thrower.PlantShootUpdate only after charge readiness.
+ // In particular, do not reset an expired attack timer while still charging.
+ if(d->batchMode==17&&d->sourceMelonFumeTimer41>1.5f&&p->mLaunchCounter<=0){
+  ResetNativeLobberLaunchCounter(p);
+  if(auto*z=FindNativeLobberTarget(p,p->mRow))BeginNativeLobberShot(p,z);
+ }
+ StepMelonFume1196(key);return true;
 }
 void BeginNativeLobberShot(Plant* plant, Zombie* target)
 {
@@ -346,6 +389,9 @@ void UpdateNativeLobberPhase(Plant* plant)
 Zombie* FindNativeLobberTarget(Plant* plant, int row)
 {
     if (!LivePlant(plant)) return nullptr;
+    const auto* own=GetNativePlantData(plant);
+    if(own&&own->kind==1196&&FusionUsesSource41Plant(1196)&&
+       (own->batchMode!=17||own->sourceMelonFumeTimer41<=1.5f))return nullptr;
     float x = 0, y = 0;
     if (!plant->GetShadowCenter(x,y)) return nullptr;
     const double maximum = plant->mBoard->GetCellCenterX(plant->mBoard->GetColumnCount()-1,row)+1.85*kFusionLobberPixelsX;
@@ -354,18 +400,81 @@ Zombie* FindNativeLobberTarget(Plant* plant, int row)
     {
         float tx = 0, ty = 0;
         const auto* pd=GetNativePlantData(plant);const bool source41=pd&&FusionUsesSource41Plant(pd->kind)&&FusionSource41LobberPlant(pd->kind);
-        const auto* zd=GetNativeSourceZombieData(target);const bool sameRow=target->mRow==row||(source41&&zd&&FusionSource41ThrowerBossKind(zd->kind));
+        const auto* zd=GetNativeSourceZombieData(target);const bool sameRow=target->mRow==row||(source41&&(pd->kind==1433||pd->kind==1434)&&std::abs(target->mRow-row)<=1)||(source41&&zd&&FusionSource41ThrowerBossKind(zd->kind));
+        if(source41&&pd->kind==1203&&target->mRow!=row)continue; // Own override has strict same-row, no boss exception.
         if(!sameRow||!SourcePlantTarget(plant,target)||!target->GetShadowCenter(tx,ty))continue;
-        if(source41){if(!(x<tx&&tx<maximum))continue;}
+        if(source41){if(!(x<tx&&tx<maximum))continue;if(pd->kind==1196&&!(tx<x+7.0f*float(kFusionLobberPixelsX)))continue;}
         else if(!FusionLobberCanAcquire(GetNativeFusionZombieStatus(target),sameRow,target->mMindControlled,target->IsDeadOrDying(),x,tx,maximum))continue;
-        if (!closest || tx-x < distance) { closest = target; distance = tx-x; }
+        if(source41&&pd->kind==1203){
+            // CornPuff5D2A90 keeps nearest-all and nearest-not-small separately,
+            // then prefers the latter. Both use actual source isSmall metadata.
+            const bool targetSmall=NativeSource41ZombieIsSmall(target);
+            const bool previousSmall=closest&&NativeSource41ZombieIsSmall(closest);
+            if(closest&&!previousSmall&&targetSmall)continue;
+            if(!closest||(previousSmall&&!targetSmall)||tx-x<distance){closest=target;distance=tx-x;}
+        }else if (!closest || tx-x < distance) { closest = target; distance = tx-x; }
     }
     return closest;
+}
+namespace {
+bool FireNativeThreeMelon41(Plant* parent)
+{
+ const auto*d=GetNativePlantData(parent);if(!d||(d->kind!=1433&&d->kind!=1434)||!FusionUsesSource41Plant(d->kind))return false;
+ if(!LivePlant(parent))return true;NativePlant41Key key;if(!TryBindNativePlant41(parent,key))return true;
+ const uint16_t kind=d->kind;const bool corn=kind==1434,alternate=corn&&parent->mState==STATE_KERNELPULT_BUTTER;
+ const uint16_t payload=corn?(alternate?55:54):59;
+ const int sourceRow=parent->mRow,rows=GetNativeFusionRowCount(parent->mBoard);const auto*timing=GetNativeLobberTimingProfile(parent);
+ if(!timing)return true;
+ const auto emit=[&](int row,float edgeX,uint32_t forcedTarget)->bool{
+  auto*p=ResolveNativeAttributePlant41(key);if(!p||!LivePlant(p))return false;
+  float sx=0,sy=0,mx=0,my=0;if(!p->GetShadowCenter(sx,sy)||!GetNativeSourcePlantNodePoint(p,timing->muzzleNodePath,mx,my))return false;
+  mx+=edgeX*float(kFusionLobberPixelsX);
+  Zombie*z=nullptr,*target=nullptr;float best=0;
+  if(forcedTarget){target=p->mBoard->mZombies.DataArrayTryToGet(forcedTarget);if(!target||target->mDead)return true;}
+  else{
+   const float maximum=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,row)+1.85*kFusionLobberPixelsX);
+   while(p->mBoard->IterateZombies(z)){float x=0,y=0;if(z->mRow!=row||!SourcePlantTarget(p,z)||!z->GetShadowCenter(x,y)||x<=sx||x>=maximum)continue;
+    if(!target||x<best){target=z;best=x;}}
+  }
+  const float baseline=sy+float(p->mBoard->GridToPixelY(p->mPlantCol,row)-p->mBoard->GridToPixelY(p->mPlantCol,sourceRow));
+  FusionLobberPoint b{double(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,row)),baseline},velocity{};
+  FusionLobberRect rect{};const FusionLobberRect*box=nullptr;
+  if(target){rect=TargetRect(target);b={rect.x+rect.width*.5,rect.y};box=&rect;
+   if(!target->IsImmobilizied()&&!target->mIsEating)velocity.x=(target->IsWalkingBackwards()?1:-1)*target->mVelX*100*(target->IsMovingAtChilledSpeed()?CHILLED_SPEED_FACTOR:1)*p->mBoard->GetPvPZombieSpeedMultiplier()*GetNativeWater268GrapSpeedFactor(target);}
+  uint32_t relayUid=0;
+  if(!forcedTarget)if(auto*relay=RedirectUmbrella(p,float(b.x),row)){float x=0,y=0;
+   if(relay->GetShadowCenter(x,y)){b={x,y-.75*GetNativeFusionPixelsY(p->mBoard)};velocity={};box=nullptr;relayUid=p->mBoard->mPlants.DataArrayGetID(relay);}}
+  FusionLobberLaunch launch;if(!TryMakeFusionLobberVelocityLaunch({mx,my},b,velocity,1.5,box,launch,GetNativeFusionPixelsY(p->mBoard)))return true;
+  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return false;
+  if(alternate){if(raw>(std::numeric_limits<int>::max)()-20)return false;raw+=20;}
+  auto*q=EmitNativeSource41CapturedLobberChild(p->mBoard,row,baseline,launch,payload,raw,kind,p);
+  if(q){if(relayUid)GetNativeContext(q->mBoard)->lobberPlantTargets[q->mBoard->mProjectiles.DataArrayGetID(q)]=relayUid;
+   p=ResolveNativeAttributePlant41(key);if(!p)return false;
+   if(!corn)if(auto*shot=GetNativeProjectileData(q))shot->melonEnhanced=FusionSource41LobberMelonEnhanced(kind,GetNativeDefenderPotKind(p));}
+  return true;
+ };
+ if(!emit(sourceRow?sourceRow-1:sourceRow,sourceRow?0.f:.5f,0))return true;
+ if(!emit(sourceRow<rows-1?sourceRow+1:sourceRow,sourceRow<rows-1?0.f:(corn?-.5f:.5f),0))return true;
+ if(corn){
+  auto*p=ResolveNativeAttributePlant41(key);if(!p)return true;auto*state=GetNativePlantData(p);
+  if(!alternate)state->sourceAttributeCount41=GeneratedLobber41Signed(uint32_t(state->sourceAttributeCount41)+1U);
+  std::vector<uint32_t> pool;Zombie*z=nullptr;
+  while(p->mBoard->IterateZombies(z))if(std::abs(z->mRow-sourceRow)<=1&&SourcePlantTarget(p,z))pool.push_back(p->mBoard->mZombies.DataArrayGetID(z));
+  for(int i=1;!pool.empty();++i){p=ResolveNativeAttributePlant41(key);if(!p)return true;state=GetNativePlantData(p);
+   if(i>=state->sourceAttributeCount41)break;
+   const uint32_t targetUid=pool[Sexy::Rand(int(pool.size()))];auto*target=p->mBoard->mZombies.DataArrayTryToGet(targetUid);
+   if(target&&!target->mDead)if(!emit(target->mRow,0,targetUid))return true;
+  }
+  if(alternate){p=ResolveNativeAttributePlant41(key);if(!p)return true;GetNativePlantData(p)->sourceAttributeCount41=0;}
+ }
+ (void)emit(sourceRow,0,0);return true;
+}
 }
 bool FireNativeLobberProjectile(Plant* plant)
 {
     if (!IsNativeLobber(plant)) return false;
     if (!LivePlant(plant)) return true;
+    if(FireNativeThreeMelon41(plant))return true;
     if(HandleNativeSolar269LobberEvent(plant))return true;
     if(FireNativeCannon268Money(plant))return true;
     if(GetNativePlantData(plant)->kind==1135 && GetNativePlantData(plant)->batchMode)
@@ -405,8 +514,9 @@ bool FireNativeLobberProjectile(Plant* plant)
     const uint16_t payload=source41&&profile?profile->projectileKind:solar?FusionSolar269Projectile(NativeSolar269TravelUltimate22(plant)):profile?profile->projectileKind:0xffff;
     const auto* traits = profile ? FindFusionLobberProjectileTraits(payload) : nullptr;
     const bool kernel41=source41&&FindGeneratedKernel41(payload);
+    const bool generated41=source41&&FindGeneratedLobber41(payload);
     int pierceLimit = 0;
-    if ((!traits&&!kernel41) || (!source41&&!TryGetFusionLobberPierceLimit(payload,plant->mBoard->mSunMoney,pierceLimit))) return true;
+    if ((!traits&&!kernel41&&!generated41) || (!source41&&!TryGetFusionLobberPierceLimit(payload,plant->mBoard->mSunMoney,pierceLimit))) return true;
     float sx = 0, sy = 0;
     if (!plant->GetShadowCenter(sx,sy)) return true;
     const double pixelsY=GetNativeFusionPixelsY(plant->mBoard);
@@ -454,6 +564,10 @@ bool FireNativeLobberProjectile(Plant* plant)
         auto* app=plant->mApp;auto* board=plant->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
         const auto plantKind=data->kind;const auto plantToken=data->instanceToken;
         int currentDamage=0;if(!GetNativeSourceAttackDamage41(plant,currentDamage))return true;
+        if(plantKind==1196){const float extra=float(currentDamage/2)*data->sourceMelonFumeTimer41;
+            if(!std::isfinite(extra)||extra<0||double(extra)>(std::numeric_limits<int>::max)()-currentDamage)return true;
+            currentDamage+=int(extra);
+        }
         // Actual shared Thrower.Shoot2 stores attackDamage+20. Water38's
         // charged alternate is emitted by its custom Shoot1 and is excluded.
         if(profile->alternate&&plantKind!=38){
@@ -465,8 +579,18 @@ bool FireNativeLobberProjectile(Plant* plant)
         const auto* current=GetNativePlantData(plant);
         if(!current||current->kind!=plantKind||current->instanceToken!=plantToken)return true;
         data=current;context=GetNativeContext(board);
+        if(plantKind==1196){auto*live=GetNativePlantData(plant);SourceAttributeClock41 next;
+            if(TryAssignSourceAttributeCountdown41(live->sourceAttribute41,1,next))live->sourceAttribute41=next;
+            live->sourceMelonFumeTimer41=0;
+        }
         auto* born=GetNativeProjectileData(projectile);if(!born)return true;
-        born->melonEnhanced=!profile->alternate&&traits&&traits->splash&&FusionSource41LobberMelonEnhanced(plantKind,GetNativeDefenderPotKind(plant));
+        born->melonEnhanced=!profile->alternate&&FusionSource41LobberMelonEnhanced(plantKind,GetNativeDefenderPotKind(plant));
+        if(plantKind==1126){
+            // UniqueEffect627060 captures live butterP (2 or4 from actual Pot)
+            // in the existing child chance projection; no Source/legacy alias.
+            born->effectVariant=GetNativeDefenderCornDenominator(plant,4)==2?1:0;
+            if(RandRangeInt(0,99)<42){GetNativePlantData(plant)->sourceAttack41.countdown=.1f;plant->mLaunchCounter=10;}
+        }
         bullet=*born;
         if(aim.targetPlant)context->lobberPlantTargets[board->mProjectiles.DataArrayGetID(projectile)]=aim.targetGeneration;
     }
@@ -889,6 +1013,17 @@ bool NativeSource41ZombieIsSmall(const Zombie* z)
 {
     const auto* source=GetNativeSourceZombieData(z);const auto* action=GetNativeZombieActionData(z);
     return source&&SmallScope41(source->kind)&&action&&SmallFields41(*action)&&action->sourceIsSmall41;
+}
+bool CanApplyNativeSource41ZombieBeSmall(const Zombie* z,float factor)
+{
+ if(!z||!z->mBoard||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||
+  !IsNativeFusionBoard(z->mBoard)||z->mBoard->mPaused||!std::isfinite(factor)||factor<=0||factor>1)return false;
+ const auto*d=GetNativeSourceZombieData(z);if(!d||!SmallScope41(d->kind))return false;
+ if(d->kind==37||d->kind==213)return CanRetireNativeSourceZombie313(const_cast<Zombie*>(z),2);
+ const auto*a=GetNativeZombieActionData(z);if(a&&!SmallFields41(*a))return false;
+ if((a&&a->sourceIsSmall41)||SmallBoss41(d->kind))return true;
+ SmallHealth41 next;return CanProjectNativeSourceSmall41(z->mBoard,d->kind)&&
+  PrepareSmallHealth41(d->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,z->mShieldHealth,z->mShieldMaxHealth,factor,next);
 }
 bool ApplyNativeSource41ZombieBeSmall(Zombie* z,float factor)
 {

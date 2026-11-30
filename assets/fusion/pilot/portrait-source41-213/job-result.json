@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 213,
+  "role": "preview",
+  "prefab": "Resources/Plants/BucketPlant/PickaxePlantpreview.prefab",
+  "output": "models/37ee20696d31553820d92df9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f3cc720d11897e5d844b85e22b3b1eabd4f81e49f762952db3addd182ba10b7a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.02940550004132092
+}

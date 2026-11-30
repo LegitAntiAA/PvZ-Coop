@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1083,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Starfruit/SeaStar/SeaStarfruitprefab.prefab",
+  "output": "models/8203ea104eec260fe215ff12",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 6
+  },
+  "status": "StrictArt",
+  "modelSha256": "9c472683127ecf43b790fb2f3dc48fbd54397f1f382b7aae8bd6bb40302ed5bf",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 6,
+  "clips": 5,
+  "sourceInputs": 27,
+  "textureLinks": 0,
+  "seconds": 4.517829600023106
+}

@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1120,
+  "role": "runtime",
+  "prefab": "Resources/Plants/CobCannon/CobCannonprefab.prefab",
+  "output": "models/8b2ff47e58ad93f2937579cc",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 18,
+    "4": 18,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 16
+  },
+  "status": "StrictArt",
+  "modelSha256": "7c0cad963d294939233d25ae75740463a5fbbc29d7c5e904296601f17cf5cc68",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 18,
+  "sprites": 16,
+  "clips": 4,
+  "sourceInputs": 45,
+  "textureLinks": 0,
+  "seconds": 1.3774751999881119
+}

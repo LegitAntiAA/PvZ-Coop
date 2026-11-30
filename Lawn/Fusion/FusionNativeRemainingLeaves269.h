@@ -24,6 +24,7 @@ struct NativeFertilize269Data
 {
  uint32_t instanceToken=0;uint16_t targetId=0;uint32_t targetToken=0;
  NativeFertilize269Phase phase=NativeFertilize269Phase::Falling;uint8_t heldSlot=255;
+ bool sourceZombie41=false; // Actual Fertilize.zombie, not an equipment/bucket type.
  int phaseStartAge=0;float anchorX=0,anchorY=0;
 };
 inline bool NativeFertilize269DataValid(const NativeFertilize269Data& d)
@@ -42,6 +43,9 @@ bool CanCreateNativeRemaining269Fertilize(Board*,unsigned count=1,std::string* e
 bool PreflightNativeFertilize269Upgrade(Coin*,std::string* error=nullptr);
 void ReduceNativeFertilize269Attribute(Plant*,int maximumTicks);
 bool CreateNativeRemaining269Fertilize(Plant*,float x,float y);
+bool CreateNativeSourceFertilize41(Board*,float x,float y,bool zombie,Coin** created=nullptr);
+bool UseNativeSourceFertilize41(Coin*,int column,int row);
+bool NativeSourceFertilizeGivingAllowed41(const Board*);
 bool IsNativeFertilize269(const Coin*);
 bool PickNativeFertilize269(Coin*,int authenticatedSlot);
 bool UseNativeFertilize269(Coin*,int authenticatedSlot,int column,int row);

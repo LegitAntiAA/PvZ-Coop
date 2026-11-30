@@ -1,3 +1,5 @@
+#include "Fusion/FusionNativeSpruce41.h"
+#include "Fusion/FusionNativePlantDamage.h"
 #include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionNativeBamboo41.h"
 
@@ -1356,7 +1358,8 @@ void Plant::StarFruitFire()
 void Plant::UpdateShooter()
 {
     if(LawnFusion::NativePlantDisabled363(this))return;
-    mLaunchCounter--;
+    if(LawnFusion::UpdateNativeSourceMelonFume1196(this))return;
+    LawnFusion::AdvanceNativeSourceAttackCounter41(this);
     if (mLaunchCounter <= 0)
     {
         if (!LawnFusion::ResetNativeLobberLaunchCounter(this) &&
@@ -1372,6 +1375,7 @@ void Plant::UpdateShooter()
             mLaunchCounter = 26;
 #endif
 
+        if(LawnFusion::TryLaunchNativeCherryFume41(this))return;
         if (mSeedType == SeedType::SEED_THREEPEATER)
         {
             LaunchThreepeater();
@@ -2975,12 +2979,12 @@ void Plant::RemoveEffects()
 }
 
 //0x462B80
-void Plant::Squish()
+void Plant::Squish(Zombie* theFusionCrusher)
 {
     if(LawnFusion::NativeSource41PotBlocksCrush(this))return;
     if(LawnFusion::NativeRollingActor269SuppressSourceDie(this))return;
     if (LawnFusion::NativeStar269Invulnerable(this)) return;
-    if(LawnFusion::GetNativePlantData(this)){LawnFusion::ApplyNativeSourcePlantCrashed366(this);return;}
+    if(LawnFusion::GetNativePlantData(this)){LawnFusion::ApplyNativeSourcePlantCrashed366(this,theFusionCrusher);return;}
     if (LawnFusion::HandleNativeAction267Crush(this) || LawnFusion::HandleNativeAction266Crush(this)) return;
     if (NotOnGround())
         return;
@@ -3205,7 +3209,8 @@ void Plant::UpdateAbilities()
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
 
-    if(LawnFusion::IsNativeBamboo41(this)||LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSource930Plant41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
+    const auto* sourceWheat=LawnFusion::GetNativePlantData(this);
+    if((sourceWheat&&LawnFusion::FusionUsesSource41Plant(sourceWheat->kind)&&LawnFusion::SourcePlainPlant41Kind(sourceWheat->kind))||LawnFusion::IsNativeSourceSpruce41(this)||(sourceWheat&&LawnFusion::FusionUsesSource41Plant(sourceWheat->kind)&&(LawnFusion::SourceProducer41Kind(sourceWheat->kind)||LawnFusion::SourceWheat41Kind(sourceWheat->kind)||sourceWheat->kind==1396||sourceWheat->kind==1397||sourceWheat->kind==1188))||LawnFusion::IsNativeBamboo41(this)||LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSource930Plant41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
     {
         LawnFusion::UpdateNativePlant(this);
         return;
@@ -6789,6 +6794,7 @@ void Plant::Die(int theFusionRemovalReason)
     if(const auto* d=LawnFusion::GetNativePlantData(this);d&&(d->crushFlags366&2)){mDead=true;RemoveEffects();return;}
     if(LawnFusion::NativeRollingActor269SuppressSourceDie(this,theFusionRemovalReason))return;
     const bool firstRemoval = !mDead;
+    if(firstRemoval&&theFusionRemovalReason!=255&&theFusionRemovalReason!=9&&theFusionRemovalReason!=10&&theFusionRemovalReason!=13)LawnFusion::NativeSourceProducer41PlantRemoving(this,theFusionRemovalReason);
     if (theFusionRemovalReason != 255) LawnFusion::NativeProducerDying(this);
 
     if (IsOnBoard() && !mApp->GetDialog(DIALOG_ALMANAC) && mApp->ChallengeHasScores(mApp->mGameMode) && mApp->IsIZombieLevel()) {

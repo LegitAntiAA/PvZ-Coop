@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 20,
+  "role": "preview",
+  "prefab": "Resources/Plants/Plantern/Planternpreview.prefab",
+  "output": "models/b752c46f41121db94a454748",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "7a34da470e6313d70452c03c5bc256d7492e7ac636a8ad0ab10c302042d82eb0",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.07378779980354011
+}

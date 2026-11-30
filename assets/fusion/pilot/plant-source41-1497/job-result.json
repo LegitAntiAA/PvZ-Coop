@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1497,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ScaredyShroom/ThreeScaredy/ThreeScaredyprefab.prefab",
+  "output": "models/ef03736ac3d6e81337eb2107",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 25
+  },
+  "status": "StrictArt",
+  "modelSha256": "451c7fd98d384a196f7a9681e5ea6da2eacf603123c7758bb7acc20fb21c99dd",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 29,
+  "sprites": 25,
+  "clips": 15,
+  "sourceInputs": 93,
+  "textureLinks": 1,
+  "seconds": 6.368664900073782
+}

@@ -28,6 +28,14 @@ NativeExtended347BitePreparation PrepareNativeExtended347Bite(Zombie*,Plant*,Nat
 bool ApplyNativeExtended347CapturedBite(const NativeExtended347BiteCapture&,int damage);
 int NativeExtended347AttackDamage(const Zombie*,int fallback);
 bool NativeExtended347Bomb(Zombie*);
+bool SetNativeSourceBreakdown41(Zombie*);
+bool HasNativeSourceBreakdown41(const Zombie*);
+bool NativeJacksonA41NeedsDancer(Zombie*);
+bool ApplyNativePickaxeUndergroundArmor41(Zombie*,int,int&);
+bool NativeSnowBroad41CharredNoPicture(const Zombie*);
+bool CheckNativeSourceEndoflame259Collision(Projectile*);
+bool ApplyNativeSourceEndoflame259Recoil(Zombie*,int raw);
+bool NativeSnowFootballDrownBite41(Zombie*,Plant*,Zombie*);
 bool NativeExtended347MachineDeath(Zombie*);
 bool BeforeRetireNativeExtended347(Zombie*,int reason,const NativeExtendedZombie313Hooks&);
 // Root calls at successful hostile factory commit, never from source Start or

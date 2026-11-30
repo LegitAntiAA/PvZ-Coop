@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 912,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Blover/CactusBlover/UltimateLittleFly/UltimateFlyprefab.prefab",
+  "output": "models/ae1fa04ab6018457d66fbdde",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 27,
+    "4": 27,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 19
+  },
+  "status": "StrictArt",
+  "modelSha256": "5d5d53f5d5f42c225ddfca4471dcc52f11459fc8b33712dbaf54b615e4619122",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 27,
+  "sprites": 19,
+  "clips": 3,
+  "sourceInputs": 51,
+  "textureLinks": 2,
+  "seconds": 1.978721700143069
+}

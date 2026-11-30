@@ -13,6 +13,7 @@ struct SourcePlantDamage41State {
     float defence=1;
     int shield=0;
     bool undead=false;
+    float lastTakeDamageTime=0; // Actual Plant+210, advanced by base PlantUpdate.
     std::array<float,8> timers{};
     uint8_t jigsawMask=0;
     bool hasEffect101=false;
@@ -22,7 +23,7 @@ struct SourcePlantDamage41State {
 inline bool SourcePlantDamage41StateValid(const SourcePlantDamage41State& s)
 {
     if(!s.ready)return s==SourcePlantDamage41State{};
-    if(!std::isfinite(s.defence)||s.shield<0||!std::isfinite(s.effect101)||(!s.hasEffect101&&s.effect101!=0))return false;
+    if(!std::isfinite(s.defence)||!std::isfinite(s.lastTakeDamageTime)||s.lastTakeDamageTime<0||s.shield<0||!std::isfinite(s.effect101)||(!s.hasEffect101&&s.effect101!=0))return false;
     for(float timer:s.timers)if(!std::isfinite(timer)||timer<0)return false;
     return true;
 }
@@ -30,7 +31,7 @@ inline bool TryStepSourcePlantTimers41(const SourcePlantDamage41State& before,fl
     SourcePlantDamage41State& after,bool& ironCurtainExpired)
 {
     if(!before.ready||!SourcePlantDamage41StateValid(before)||!std::isfinite(elapsed)||elapsed<0)return false;
-    auto s=before;bool expired=false;
+    auto s=before;bool expired=false;s.lastTakeDamageTime+=elapsed;
     for(std::size_t i=0;i<s.timers.size();++i)if(s.timers[i]>0)
     {
         s.timers[i]-=elapsed;

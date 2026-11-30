@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1297,
+  "role": "preview",
+  "prefab": "Resources/Plants/SeaShroom/IceSeaShroom/IceSeaShroompreview.prefab",
+  "output": "models/41c07a8d5793c88d18fae328",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "7f6379d6f8bc3a6d05c899a25a1e7e0a663b28d815306e102fb34e6150621a21",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.26859780005179346
+}

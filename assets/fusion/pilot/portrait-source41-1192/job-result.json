@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1192,
+  "role": "preview",
+  "prefab": "Resources/Plants/Chomper/DoomChomper/DoomChomperpreview.prefab",
+  "output": "models/42a7095b7de608d19046ecef",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "2d01e8e75cedbdfc7821e98c84543e1b0bcfb3c72aaa653e55b9bdccce206256",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.25020539993420243
+}

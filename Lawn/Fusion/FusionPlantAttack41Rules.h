@@ -25,13 +25,15 @@ struct SourcePlantAttack41State
     SourcePlantAttack41Policy policy=SourcePlantAttack41Policy::Unbound;
     int baseDamage=0,damage=0;
     float interval=0,speedAdder=0,attributeSpeed=0,countdown=0;
+    float externalSpeed=0; // Actual external AddSpeed contributions, independent of keySelf.
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,3> damageEntries{}; // Actual insertion order: keys54/48/27.
+    std::array<SourceAttackContribution41,5> damageEntries{}; // Actual insertion order: keys54/48/27/18/31.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
     std::vector<float> jalaRemaining; // Each entry is one independent +.5 contribution.
+    std::vector<float> sunRepairRemaining31; // Independent30s +.1 callbacks; preserve accumulated f32 residue.
 };
 enum class SourceAttackBulletStatus41:int32_t {Default=0,DoomBig=6}; // Actual BulletStatus, NOT MoveWay or seconds.
 struct SourceAttackEmission41
@@ -41,12 +43,17 @@ struct SourceAttackEmission41
 };
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State&);
 bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy,int baseDamage,float interval,float countdown,SourcePlantAttack41State&);
+bool TryAddSourcePlantSpeed41(SourcePlantAttack41State&,float);
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
+bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State&);
+bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State&,int32_t effectCount);
+bool TryAssignSourcePlantDamage41(SourcePlantAttack41State&,int value);
 bool TrySource1425Shot41(SourcePlantAttack41State&,SourceAttackEmission41&);
 bool TrySource1425Scared41(SourcePlantAttack41State&);
 bool TrySourceMutableAttackReenabled41(SourcePlantAttack41State&); // ActualTryBeActive154->1E8, noRNG.
 bool TrySource930Shot41(SourcePlantAttack41State&,uint32_t& doomTimes,SourceAttackEmission41&); // Ordinary world: no Travel2/3.
 bool TryAddSourceJalaCornLease41(SourcePlantAttack41State&,float sourceSeconds); // Exactly3 or6; value+.5, key48.
+bool TryAddSourceSunRepairLease31_41(SourcePlantAttack41State&);
 bool TryStepSourcePlantAttack41(SourcePlantAttack41State&,float sourceDelta,float workSpeed,bool advanceAttackCountdown);
 
 // Source1425's immutable captured damage domain. The complete reachable f32

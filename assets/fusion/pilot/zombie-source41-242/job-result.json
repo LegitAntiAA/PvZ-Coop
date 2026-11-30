@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 242,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/DoomPaper.prefab",
+  "output": "models/eb992ea18e05043c1b717e6a",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 59,
+    "4": 59,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 50,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "801c3fbea1d3e9adf07c91cb1c6363af47c5f2ca590f58e26b3fb76c94cf031e",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 59,
+  "sprites": 50,
+  "clips": 8,
+  "sourceInputs": 129,
+  "textureLinks": 3,
+  "seconds": 1.0306528001092374
+}

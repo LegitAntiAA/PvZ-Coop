@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1330,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ThreePeater/CherryThreePeater/CherryThreePeaterprefab.prefab",
+  "output": "models/a07c035269077fcb7714b07e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 35,
+    "4": 35,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 28
+  },
+  "status": "StrictArt",
+  "modelSha256": "7ba0a009ef7de1e4877d46c026ab33d5be54b4ec013aef65dc57a94f6b533a1d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 35,
+  "sprites": 28,
+  "clips": 7,
+  "sourceInputs": 59,
+  "textureLinks": 1,
+  "seconds": 4.682931500021368
+}

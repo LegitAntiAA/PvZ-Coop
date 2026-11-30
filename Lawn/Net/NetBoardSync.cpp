@@ -182,6 +182,8 @@ bool NetFusionPlantHealthValid(const LawnFusion::NativeSnapshotFrame* frame,uint
         const auto record=std::find_if(frame->plants.begin(),frame->plants.end(),[=](const auto& r){return r.id==id;});
         if(record==frame->plants.end())return false;
         const auto& d=record->data;
+        if(LawnFusion::FusionUsesSource41Plant(d.kind))return d.sourceSnapshotMaximum41>0&&d.sourceSnapshotHealth41>=0&&
+            health==(std::min)(65535,d.sourceSnapshotHealth41)&&maximum==(std::min)(65535,d.sourceSnapshotMaximum41);
         if(d.kind==255)
         {const auto rolling=std::find_if(frame->rollingPlants269.begin(),frame->rollingPlants269.end(),[=](const auto& p){return p.id==id;});
          return rolling!=frame->rollingPlants269.end()&&maximum==4000&&health==(std::max)(0,(std::min)(65535,rolling->data.health));}
@@ -258,6 +260,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
 	if (!context || !board->mSeedBank) return false;
     NetPruneNativeFusionBridgeMetadata(board,*context);
 	frame.epoch = context->epoch;
+    frame.sourceGoldDropPoints41=context->sourceGoldDropPoints41;frame.sourceGoldCurseDueWave41=context->sourceGoldCurseDueWave41;frame.sourceGoldCurseLeaderWave41=context->sourceGoldCurseLeaderWave41;frame.sourceGoldCurseRewardWave41=context->sourceGoldCurseRewardWave41;
     frame.sourcePoints=context->sourcePoints;frame.extendedBoard313=context->extendedBoard313;
     frame.bossRoom366=context->bossRoom366;frame.bossRoom366.lastTick=-1;
     if(frame.bossRoom366.trophyId&&!(frame.bossRoom366.won&&frame.bossRoom366.trophyClaimed))
@@ -294,6 +297,9 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             LawnFusion::NativePlantData captured;
             if(!LawnFusion::TryCaptureNativePlantAbilityCooldown41(*data,
                 board->mPlants.DataArrayGetID(plant),plant->mStateCountdown,captured))return false;
+            if(LawnFusion::FusionUsesSource41Plant(captured.kind)){
+                captured.sourceSnapshotHealth41=(std::max)(0,plant->mPlantHealth);captured.sourceSnapshotMaximum41=plant->mPlantMaxHealth;
+            }else captured.sourceSnapshotHealth41=captured.sourceSnapshotMaximum41=0;
             if (captured.kind != 1000 && LawnFusion::IsNativeProducerKind(captured.kind))
 				captured.productionTicks = plant->mLaunchCounter;
 			frame.plants.push_back({plant->mNetId, captured});
@@ -305,7 +311,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             if(const auto* rolling=LawnFusion::GetNativeRollingActor269State(plant))
             {LawnFusion::NativeRollingActor269Snapshot mirror;static_cast<LawnFusion::NativeRollingActor269State&>(mirror)=*rolling;mirror.health=plant->mPlantHealth;frame.rollingPlants269.push_back({plant->mNetId,mirror});}
             if(const auto* wheat=LawnFusion::GetNativeWheat269State(plant))
-                frame.wheatPlants269.push_back({plant->mNetId,{wheat->isFromWheat,wheat->wheatTime}});
+                frame.wheatPlants269.push_back({plant->mNetId,{wheat->isFromWheat,wheat->wheatTime,wheat->source41,wheat->wheatType41,wheat->effect100Remaining41,wheat->count41}});
 		}
 	Projectile* projectile = nullptr;
 	while (board->mProjectiles.IterateNext(projectile))
@@ -351,10 +357,10 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             {
                 auto captured=*data;
                 if(data->kind==18)captured.vehicleStopped=zombie->mFlatTires;
-                if(data->kind==104)
+                if(data->kind==104||data->kind==242||LawnFusion::SourceGatlingPaper41Kind(data->kind))
                 {
                     if(zombie->mSummonCounter<0||zombie->mSummonCounter>75||
-                       zombie->mBossHeadCounter<0||zombie->mBossHeadCounter>2||
+                       zombie->mBossHeadCounter<0||zombie->mBossHeadCounter>((data->kind==242||LawnFusion::SourceGatlingPaper41Kind(data->kind))?5:2)||
                        !NetCaptureReanimState(board->mApp,zombie->mSpecialHeadReanimID,captured.paperHead))return false;
                     captured.paperShootTicks=uint8_t(zombie->mSummonCounter);
                     captured.paperShootEvent=uint8_t(zombie->mBossHeadCounter);
@@ -501,7 +507,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 	}
 	if (packetIds.size() != frame.packets.size()) return false;
 	uint8_t miasmaRows41=0;
-	const size_t sizes[] = {NET_PLANT_WIRE_BYTES, NET_ZOMBIE_WIRE_BYTES, NET_PROJECTILE_WIRE_BYTES, NET_COIN_WIRE_BYTES, NET_MOWER_WIRE_BYTES, 37};
+	const size_t sizes[] = {NET_PLANT_WIRE_BYTES, NET_ZOMBIE_WIRE_BYTES, NET_PROJECTILE_WIRE_BYTES, NET_COIN_WIRE_BYTES, NET_MOWER_WIRE_BYTES, 38};
 	for (int section = 0; section < 6; ++section)
 	{
 		uint16_t count = 0;
@@ -721,11 +727,13 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 			}
 			else if (section == 5)
 			{
-                if(NetHas313(frame)&&type!=GRIDITEM_LADDER)return false;
+                if(NetHas313(frame)&&type!=GRIDITEM_LADDER&&type!=GRIDITEM_FUSION_FREEZED&&type!=GRIDITEM_CRATER)return false;
 				if (scan.mData[start + 4] >= LawnFusion::kNativeFusionColumns ||
 					scan.mData[start + 5] >= LawnFusion::NativeFusionRowsForBackground(frame.background)) return false;
 			}
 			scan.mReadPos = start + sizes[section];
+            if(section==5&&type==GRIDITEM_FUSION_FREEZED){LawnFusion::NativeFrozenPlant41State frozen;if(!LawnFusion::ReadNativeFrozenPlant41(scan,frozen))return false;}
+            if(section==5&&type==GRIDITEM_CRATER){LawnFusion::NativeCrater41State crater;if(!LawnFusion::ReadNativeCrater41(scan,crater))return false;}
 		}
 	}
 	if (scan.Remaining() || plantIds.size() != frame.plants.size()||zombieIds.size()!=frame.zombieIdentities.size()) return false;
@@ -933,7 +941,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {
         auto* p=board->NetGetGhostPlant(record.id);
         auto& wheat=context->wheatPlants269[board->mPlants.DataArrayGetID(p)];
-        wheat.isFromWheat=record.data.isFromWheat;wheat.wheatTime=record.data.wheatTime;wheat.lastTick=-1;
+        wheat.isFromWheat=record.data.isFromWheat;wheat.wheatTime=record.data.wheatTime;wheat.source41=record.data.source41;wheat.wheatType41=record.data.wheatType41;wheat.effect100Remaining41=record.data.effect100Remaining41;wheat.count41=record.data.count41;wheat.lastTick=-1;
     }
 	context->packets.clear();
 	for (const auto& record : frame.packets) context->packets.emplace(record.id, record.data);
@@ -973,7 +981,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
         auto* zombie=board->NetGetGhostZombie(record.id);
         if(!LawnFusion::AttachNativeSourceZombieData(board,zombie,record.data))return false;
         if(record.data.kind==18)zombie->mFlatTires=record.data.vehicleStopped;
-        if(record.data.kind==104)
+        if(record.data.kind==104||record.data.kind==242||LawnFusion::SourceGatlingPaper41Kind(record.data.kind))
         {
             if(!LawnFusion::InitializeNativeSpecialZombie269PaperAddon(zombie))return false;
             zombie->mSummonCounter=record.data.paperShootTicks;
@@ -1008,6 +1016,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
         captures->Prune();
     }
     else if(!frame.capturedPlants314.empty())return false;
+    context->sourceGoldDropPoints41=frame.sourceGoldDropPoints41;context->sourceGoldCurseDueWave41=frame.sourceGoldCurseDueWave41;context->sourceGoldCurseLeaderWave41=frame.sourceGoldCurseLeaderWave41;context->sourceGoldCurseRewardWave41=frame.sourceGoldCurseRewardWave41;
     context->sourcePoints=frame.sourcePoints;context->extendedBoard313=frame.extendedBoard313;
     context->jackboxZombies300.clear();
     for(const auto& record:frame.jackboxZombies300)
@@ -1318,7 +1327,7 @@ bool NetDay273AllocationCapacity(Board* board,const NetBuffer& body,const LawnFu
     if(!scan.ReadU8(&packets)||packets>SEEDBANK_CAPACITY||scan.Remaining()<packets*NET_SEED_PACKET_WIRE_BYTES)
         return reject("packet-framing");
     scan.mReadPos+=packets*NET_SEED_PACKET_WIRE_BYTES;
-    const size_t sizes[]={NET_PLANT_WIRE_BYTES,NET_ZOMBIE_WIRE_BYTES,NET_PROJECTILE_WIRE_BYTES,NET_COIN_WIRE_BYTES,NET_MOWER_WIRE_BYTES,37};
+    const size_t sizes[]={NET_PLANT_WIRE_BYTES,NET_ZOMBIE_WIRE_BYTES,NET_PROJECTILE_WIRE_BYTES,NET_COIN_WIRE_BYTES,NET_MOWER_WIRE_BYTES,38};
     for(int section=0;section<6;++section)
     {
         uint16_t count=0;
@@ -1406,7 +1415,7 @@ bool NetDay273AllocationCapacity(Board* board,const NetBuffer& body,const LawnFu
                     reanims+=8;++attachments;headEffects=8;
                     if(!plainDefinition(REANIM_ZOMBATAR))return reject("Zombatar-definition",section,type);
                 }
-                if(source!=frame.sourceZombies.end()&&(source->data.kind==104||LawnFusion::FusionDayZombie273Shooter(source->data.kind)))
+                if(source!=frame.sourceZombies.end()&&(source->data.kind==104||source->data.kind==242||LawnFusion::SourceGatlingPaper41Kind(source->data.kind)||LawnFusion::FusionDayZombie273Shooter(source->data.kind)))
                 {
                     ++reanims;++attachments;headEffects=1;
                     if(!plainDefinition(REANIM_PEASHOOTER))return reject("source-head-definition",section,type);
@@ -1460,10 +1469,12 @@ bool NetDay273AllocationCapacity(Board* board,const NetBuffer& body,const LawnFu
             {
                 const auto state=scan.ReadU8Or(),col=scan.ReadU8Or(),row=scan.ReadU8Or();
                 const auto counter=scan.ReadI32Or();
-                if(!board->IsValidGridCell(col,row)||!LawnFusion::IsNativeSourceCellItem313(uint8_t(type),state,counter))
+                if(!board->IsValidGridCell(col,row)||(type==GRIDITEM_FUSION_FREEZED?state!=GRIDITEM_STATE_NORMAL:!LawnFusion::IsNativeSourceCellItem313(uint8_t(type),state,counter)))
                     return reject("invalid-source-cell-item",section,type);
             }
             scan.mReadPos=start+sizes[section];
+            if(section==5&&type==GRIDITEM_FUSION_FREEZED){LawnFusion::NativeFrozenPlant41State frozen;if(!LawnFusion::ReadNativeFrozenPlant41(scan,frozen))return reject("invalid-source-frozen-grid",section,type);}
+            if(section==5&&type==GRIDITEM_CRATER){LawnFusion::NativeCrater41State crater;if(!LawnFusion::ReadNativeCrater41(scan,crater))return reject("invalid-source-crater-grid",section,type);}
         }
     }
     if(scan.Remaining())return reject("trailing-raw-body");
@@ -1903,6 +1914,7 @@ bool NetGridStateMatchesType(uint8_t theType, uint8_t theState)
 	{
 	case GRIDITEM_GRAVESTONE:		return theState <= GRIDITEM_STATE_GRAVESTONE_SPECIAL;
 	case GRIDITEM_CRATER:
+    case GRIDITEM_FUSION_FREEZED:
 	case GRIDITEM_LADDER:
 	case GRIDITEM_BRAIN:			return theState == GRIDITEM_STATE_NORMAL;
 	case GRIDITEM_PORTAL_CIRCLE:
@@ -3012,6 +3024,7 @@ void Board::NetEncodeSnapshot(NetBuffer& b)
 		aBody.WriteU8((uint8_t)aGridItem->mGridX);
 		aBody.WriteU8((uint8_t)aGridItem->mGridY);
 		aBody.WriteI32(aGridItem->mGridItemCounter);
+		aBody.WriteU8(aGridItem->mFusionCurseLadder41?1:0);
 		aBody.WriteI32(aGridItem->mRenderOrder);
 		aBody.WriteF32(aGridItem->mPosX);
 		aBody.WriteF32(aGridItem->mPosY);
@@ -3023,6 +3036,8 @@ void Board::NetEncodeSnapshot(NetBuffer& b)
 		aBody.WriteU16((uint16_t)min(65535, max(0, aGridItem->mTransparentCounter)));
 		aBody.WriteU8((uint8_t)min(255, max(0, aGridItem->mSunCount)));
 		aBody.WriteU8(aGridItem->mHighlighted ? 1 : 0);
+        if(aGridItem->mGridItemType==GRIDITEM_FUSION_FREEZED)LawnFusion::WriteNativeFrozenPlant41(aBody,aGridItem->mFusionFrozen41);
+        if(aGridItem->mGridItemType==GRIDITEM_CRATER)LawnFusion::WriteNativeCrater41(aBody,aGridItem->mFusionCrater41);
 		aCount++;
 	}
 	b.WriteU16(aCount);
@@ -4505,6 +4520,12 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		PlantState aPreviousState = aPlant->mState;
 		aPlant->mPlantHealth = aWire.mHealth;
 		aPlant->mPlantMaxHealth = aWire.mMaxHealth;
+                if(aNativeFusion){
+                    const auto source=std::find_if(aFusionFrame.plants.begin(),aFusionFrame.plants.end(),[&](const auto& r){return r.id==aWire.mId;});
+                    if(source!=aFusionFrame.plants.end()&&LawnFusion::FusionUsesSource41Plant(source->data.kind)){
+                        aPlant->mPlantHealth=source->data.sourceSnapshotHealth41;aPlant->mPlantMaxHealth=source->data.sourceSnapshotMaximum41;
+                    }
+                }
                 aPlant->mState = (PlantState)aWire.mState;
                 aPlant->mIsAsleep = (aWire.mFlags & 1) != 0;
                 aPlant->mSquished = (aWire.mFlags & 2) != 0;
@@ -5426,7 +5447,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 	std::map<unsigned short, bool> aSeenGridItems;
 	for (int i = 0; i < aCount; i++)
 	{
-		static const size_t GRID_ITEM_WIRE_BYTES = 37;
+		static const size_t GRID_ITEM_WIRE_BYTES = 38;
 		if (b.Remaining() < GRID_ITEM_WIRE_BYTES)
 		{
 			NetTrace("snapshot grid section truncated index=%d count=%u remaining=%zu", i, aCount, b.Remaining());
@@ -5438,6 +5459,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		uint8_t aX = b.ReadU8Or();
 		uint8_t aY = b.ReadU8Or();
 		int32_t aCounter = b.ReadI32Or();
+		uint8_t aCurseLadder41 = b.ReadU8Or();
 		int32_t aRenderOrder = b.ReadI32Or();
 		float aPosX = b.ReadF32Or();
 		float aPosY = b.ReadF32Or();
@@ -5449,13 +5471,18 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		uint16_t aTransparentCounter = b.ReadU16Or();
 		uint8_t aSunCount = b.ReadU8Or();
 		uint8_t aFlags = b.ReadU8Or();
+        LawnFusion::NativeFrozenPlant41State aFrozen41;
+        if(aType==GRIDITEM_FUSION_FREEZED&&(!LawnFusion::IsNativeFusionBoard(this)||!LawnFusion::ReadNativeFrozenPlant41(b,aFrozen41)))return;
+        LawnFusion::NativeCrater41State aCrater41;
+        if(aType==GRIDITEM_CRATER&&!LawnFusion::ReadNativeCrater41(b,aCrater41))return;
 		bool aPortal = aType == (uint8_t)GridItemType::GRIDITEM_PORTAL_CIRCLE ||
 			aType == (uint8_t)GridItemType::GRIDITEM_PORTAL_SQUARE;
 		bool aValidCell = IsValidGridCell(aX, aY) ||
 			(!LawnFusion::IsNativeFusionBoard(this) && aPortal && aX == MAX_GRID_SIZE_X && aY < MAX_GRID_SIZE_Y);
 		bool aValid = anId != 0 && aType >= (uint8_t)GridItemType::GRIDITEM_GRAVESTONE &&
-			aType <= (uint8_t)GridItemType::GRIDITEM_IZOMBIE_BRAIN &&
-			NetGridStateMatchesType(aType, aState) && aValidCell &&
+			aType <= (uint8_t)GridItemType::GRIDITEM_FUSION_FREEZED &&
+			NetGridStateMatchesType(aType, aState) && aValidCell && aCurseLadder41<=1 &&
+			(!aCurseLadder41||aType==(uint8_t)GRIDITEM_LADDER) &&
 			(aZombieType == 255 || aZombieType < (uint8_t)ZombieType::NUM_ZOMBIE_TYPES) &&
 			(aSeedType == 255 || aSeedType < (uint8_t)SeedType::NUM_SEED_TYPES) &&
 			aScaryPotType <= (uint8_t)ScaryPotType::SCARYPOT_SUN &&
@@ -5525,6 +5552,8 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		aGridItem->mGridX = aX;
 		aGridItem->mGridY = aY;
 		aGridItem->mGridItemCounter = aCounter;
+		aGridItem->mFusionCurseLadder41 = aCurseLadder41!=0;
+        aGridItem->mFusionFrozen41=aFrozen41;aGridItem->mFusionCrater41=aCrater41;
 		aGridItem->mRenderOrder = aRenderOrder;
 		aGridItem->mPosX = aPosX;
 		aGridItem->mPosY = aPosY;

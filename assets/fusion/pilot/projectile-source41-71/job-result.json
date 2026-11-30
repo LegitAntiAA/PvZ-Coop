@@ -1,0 +1,74 @@
+{
+  "id": 71,
+  "enumName": "Bullet_superMelon",
+  "binding": {
+    "id": 71,
+    "enumName": "Bullet_superMelon",
+    "resourceKey": "Bullet/Prefabs/Bullet_superMelon",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_superMelon.prefab",
+    "prefabSha256": "83a5add0a53525912e86f5644502ce70ed900d14804efa21edf44e7f16b4b95a",
+    "prefabGuid": "0098ca74c0e29b54cb90f8b2902fc0d0",
+    "rootBindings": [
+      {
+        "className": "Bullet_superMelon",
+        "parentClass": "Bullet_melon",
+        "scriptGuid": "a815ab4d4c69baf98d5cae0003e00f6e",
+        "script": "Scripts/Assembly-CSharp/Bullet_superMelon.cs",
+        "scriptSha256": "b484e0ead017dd6d978ed150e67fb49b0f7d5a935486612a001fb81c8a838913",
+        "scriptMetaSha256": "89f076a80317098d2712537644a7614dc672789e14a05149316d97e9e349cbeb",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_superMelon",
+          "Bullet_melon",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/71",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "62cb387105c7c45aaf57b1f6649330caf7727d25f9dd497719e9ce0c4e9f34ed",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_superMelon",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.23643109994009137
+}

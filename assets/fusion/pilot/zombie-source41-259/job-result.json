@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 259,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/UltimateEndoflameZombie.prefab",
+  "output": "models/3cc2c42f4d43f0888b1086f1",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 172,
+    "4": 172,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 165
+  },
+  "status": "StrictArt",
+  "modelSha256": "cb3d3f746456d00495bcb0b80fc575d8920ca9d88d566b570ae6b0667f4f2e83",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 172,
+  "sprites": 165,
+  "clips": 9,
+  "sourceInputs": 259,
+  "textureLinks": 1,
+  "seconds": 3.1758459000848234
+}

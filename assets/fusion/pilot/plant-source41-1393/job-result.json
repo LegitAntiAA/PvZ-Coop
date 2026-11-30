@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1393,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/CactusFume/CactusFumeprefab.prefab",
+  "output": "models/f58c9d70c51fbb75e290b5e9",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 18,
+    "4": 18,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 13
+  },
+  "status": "StrictArt",
+  "modelSha256": "7fab9b79c76e1ee3dd5fdd955aa32d9579a13677b0ed37455e670a26ecd76e8c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 18,
+  "sprites": 13,
+  "clips": 6,
+  "sourceInputs": 45,
+  "textureLinks": 1,
+  "seconds": 3.8244505000766367
+}

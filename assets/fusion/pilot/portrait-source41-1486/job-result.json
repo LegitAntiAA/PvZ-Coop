@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1486,
+  "role": "preview",
+  "prefab": "Resources/Plants/Chomper/ChomperBlover/ChomperBloverpreview.prefab",
+  "output": "models/89a8aa8f012aefabc8fb2969",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "97fc2e9ff3e756a4f89d28eb44645da27dc8c7f0878a32f1fadb4c75db0eb778",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.27637999993748963
+}

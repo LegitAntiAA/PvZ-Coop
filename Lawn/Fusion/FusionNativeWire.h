@@ -15,7 +15,7 @@ namespace LawnNet { class NetBuffer; }
 
 namespace LawnFusion
 {
-constexpr uint16_t kNativeFusionSnapshotVersion=40;
+constexpr uint16_t kNativeFusionSnapshotVersion=41;
 constexpr size_t kNativeFusionSnapshotHeaderBytes=24;
 constexpr size_t kNativeFusionSnapshotMaximumDecodedBytes=2*1024*1024;
 
@@ -64,7 +64,7 @@ inline bool TryRegisterNativeMiasma41Row(int row,int rows,uint8_t& mask)
     mask|=uint8_t(1u<<row);return true;
 }
 
-struct NativeWheat269Snapshot {bool isFromWheat=false;float wheatTime=0;};
+struct NativeWheat269Snapshot {bool isFromWheat=false;float wheatTime=0;bool source41=false;uint8_t wheatType41=0;float effect100Remaining41=-1;int32_t count41=0;};
 struct NativeRollingActor269Snapshot:NativeRollingActor269State {int health=4000;}; // Actual native HP mirror, including source negative HP.
 // Pure admission of actual native raw fields; no timer or actor is duplicated.
 inline bool NativeEquipmentRawClockValid(const NativeEquipmentData& d,int age,int fullLifetime,uint16_t prefixLifetime)
@@ -82,6 +82,7 @@ inline bool NativeProjectileRawRotationValid(const NativeProjectileData& d,Proje
     if(d.kind==41||d.kind==42)return type==PROJECTILE_STAR&&
         motion==(d.kind==42&&d.specialType==6?MOTION_HOMING:MOTION_STAR)&&
         NativeProjectileMetadataValid(d,type,motion)&&rotationSpeed>=0&&rotationSpeed<=6.283186f;
+    if(d.sourceRevision41&&SourceSpruce41Projectile(d.kind))return NativeProjectileMetadataValid(d,type,motion)&&std::abs(rotationSpeed)<=6.283186f;
     if(d.kind==94)return type==PROJECTILE_PEA&&((d.specialType==16&&motion==MOTION_HOMING)||(d.specialType==2&&motion==MOTION_STAR))&&std::abs(rotationSpeed)<=6.283186f;
     return true;
 }
@@ -138,6 +139,7 @@ struct NativeSnapshotFrame
     NativeBossRoom366 bossRoom366;
     std::vector<NativeSnapshotRecord<FusionSourceObstacle313View>> sourceObstacles313;
     std::vector<NativeSnapshotRecord<CapturedSourcePlant314View>> capturedPlants314;
+    float sourceGoldDropPoints41=0;int sourceGoldCurseDueWave41=0,sourceGoldCurseLeaderWave41=-1,sourceGoldCurseRewardWave41=-1;
     float sourcePoints=500;
     FusionExtendedBoard313State extendedBoard313;
     std::vector<NativeSnapshotRecord<NativeStar269PlantState>> star269Plants;

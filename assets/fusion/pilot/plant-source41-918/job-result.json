@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 918,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ThreePeater/AshThreePeater/AshThreePeaterprefab.prefab",
+  "output": "models/3e35b84766808f4c5c471747",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 25,
+    "4": 25,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 19
+  },
+  "status": "StrictArt",
+  "modelSha256": "063fc071fabb7c0dd8d77710c0173915595ce190dcb1a02c98581ba4f84e34ac",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 25,
+  "sprites": 19,
+  "clips": 1,
+  "sourceInputs": 43,
+  "textureLinks": 1,
+  "seconds": 1.1009875000454485
+}

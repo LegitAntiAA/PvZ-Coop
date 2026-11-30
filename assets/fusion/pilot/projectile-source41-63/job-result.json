@@ -1,0 +1,74 @@
+{
+  "id": 63,
+  "enumName": "Bullet_garlicCabbage",
+  "binding": {
+    "id": 63,
+    "enumName": "Bullet_garlicCabbage",
+    "resourceKey": "Bullet/Prefabs/Bullet_garlicCabbage",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_garlicCabbage.prefab",
+    "prefabSha256": "046c53e81762c3e47c96720633d7e89004c3e8c665920cab6acd21da83e5df30",
+    "prefabGuid": "60b2818287d91b445b3357891298050f",
+    "rootBindings": [
+      {
+        "className": "Bullet_garlicCabbage",
+        "parentClass": "Bullet_sunCabbage",
+        "scriptGuid": "eec13e95087808a95ae136133df865fb",
+        "script": "Scripts/Assembly-CSharp/Bullet_garlicCabbage.cs",
+        "scriptSha256": "b482ee5f24a8c54db03ee160733f28ef4555a6ada562a89ede754e2d70410e93",
+        "scriptMetaSha256": "bb589b1b6d3db84df87548c898f45c84358c88ec4922a40220bdeda5492edcd6",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_garlicCabbage",
+          "Bullet_sunCabbage",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/63",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "09a407cf34759489dcfd6395dc5f76a6914a62c2acf79f2b4030bd9b840d97ac",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_garlicCabbage",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 1.6419857000000775
+}

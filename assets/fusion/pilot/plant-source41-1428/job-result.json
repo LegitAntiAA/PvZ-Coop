@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1428,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/CherryFume/CherryFumeprefab.prefab",
+  "output": "models/61bf25b0af4f0d24bac49adf",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 10
+  },
+  "status": "StrictArt",
+  "modelSha256": "5b4203302283d70736a74a3de0d08a5f9d3a82465f3f7c4a6842797f88ce3069",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 10,
+  "clips": 2,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 0.6233621998690069
+}

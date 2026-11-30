@@ -1,4 +1,4 @@
-#include "FusionNativeGoldBoss269Adapter.h"
+﻿#include "FusionNativeGoldBoss269Adapter.h"
 #include "FusionNativeUltimateGargantuar270.h"
 #include "FusionNative.h"
 #include "FusionNativeVisual.h"
@@ -23,19 +23,6 @@ template<class State> State* EditZombieState(Zombie* z,std::unordered_map<uint32
     if(create)return &states[uid];
     const auto it=states.find(uid);return it==states.end()?nullptr:&it->second;
 }
-}
-bool CanCreditNativeGoldPaper269SourcePoints(Board* b,float amount)
-{
-    const auto* c=Current(b)?GetNativeContext(b):nullptr;
-    return c&&!b->mApp->NetIsClient()&&std::isfinite(amount)&&amount>=0&&
-        std::isfinite(c->sourcePoints)&&c->sourcePoints>=0&&std::isfinite(c->sourcePoints+amount);
-}
-bool CreditNativeGoldPaper269SourcePoints(Board* b,float amount)
-{
-    if(!CanCreditNativeGoldPaper269SourcePoints(b,amount))return false;
-    auto* c=GetNativeContext(b);c->sourcePoints+=amount;
-    LawnNet::NetTrace("Fusion Gold270 points amount=%.9g total=%.9g tick=%d",amount,c->sourcePoints,b->mMainCounter);
-    return true;
 }
 NativeGoldBoss269State* EditNativeGoldBoss269State(Zombie* z,bool create)
 {

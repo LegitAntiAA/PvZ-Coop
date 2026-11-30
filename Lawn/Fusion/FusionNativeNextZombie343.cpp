@@ -27,7 +27,7 @@ bool ShootNativeCherryCatapult343(Zombie* z,NativeHeavyZombie313BState& s,Plant*
 bool ShootNativeDrownCatapult343(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie313BHooks& h)
 {
  const auto* d=GetNativeSourceZombieData(z);float x=0,y=0;
- if(!d||d->kind!=216||!s.ammo||s.ammo>2||!h.sound||!GetNativeSourceZombie269NodePoint(z,"Shoot",x,y))return false;
+ if(!d||!FusionDrownCatapult343Kind(d->kind)||!s.ammo||s.ammo>2||!h.sound||!GetNativeSourceZombie269NodePoint(z,"Shoot",x,y))return false;
  const auto& weapon=GetNativeDrownWeapon313Hooks();
  if(!CanSpawnNativeDrownVolley343(z,x,y,weapon))return false;
  --s.ammo; // Source decrements even on MC, before spawning its entire volley.
@@ -36,7 +36,7 @@ bool ShootNativeDrownCatapult343(Zombie* z,NativeHeavyZombie313BState& s,const N
 }
 bool ApplyNativeDrownCatapult343Body(Zombie* z,NativeHeavyZombie313BState& s,int damage,const NativeHeavyZombie313BHooks& h)
 {
- auto* d=GetNativeSourceZombieData(z);if(!d||d->kind!=216||damage<0||!h.sourceDie||!std::isfinite(d->health-float(damage)))return false;
+ auto* d=GetNativeSourceZombieData(z);if(!d||!FusionDrownCatapult343Kind(d->kind)||damage<0||!h.sourceDie||!std::isfinite(d->health-float(damage)))return false;
  d->health-=damage;z->mBodyHealth=NativeSourceZombieLivenessHealth(d->health);
  if(d->health<float(z->mBodyMaxHealth/2))s.catapultFlags343|=1;
  if(d->health<=0)h.sourceDie(z,2);return true;

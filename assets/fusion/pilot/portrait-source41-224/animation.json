@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/BucketPlant/BucketPlantpreview.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": true,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "BucketPlantPreview",
+      "active": true,
+      "tag": "Preview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -0.088,
+        "y": 0.966,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.5000001,
+        "y": 1.5000001,
+        "z": 1.5000001
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/4827ca446ea4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_bucket1\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 62\n    height: 67\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    ca4ae27e1ac6b1f459c146edab74b5ac: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 8d80cd6153c5e5f43b2f867909841b9a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700040006000500000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 295c8f3e1f85ab3e0000000052b89e3e85eb51be0000000052b89e3ef6289c3e00000000cdcccc3d1f85abbe00000000cdccccbd1f85abbe000000009a9919be1f85ab3e000000009a9999bed7a370be0000000052b89ebe7b14ae3d0000000052b89ebe14ae47be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 62\n      height: 67\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 31, z: 100, w: 33.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.26999998, y: 0.295}\n    - {x: 0.17999999, y: 0.33499998}\n    - {x: -0.089999996, y: 0.33499998}\n    - {x: -0.22, y: 0.085}\n    - {x: -0.31, y: -0.015}\n    - {x: -0.31, y: -0.185}\n    - {x: -0.14, y: -0.33499998}\n    - {x: 0.089999996, y: -0.33499998}\n    - {x: 0.29, y: -0.16499999}\n    - {x: 0.31, y: -0.13499999}\n    - {x: 0.31, y: 0.255}\n  - - {x: -0.12, y: -0.185}\n    - {x: -0.19999999, y: -0.114999995}\n    - {x: -0.19999999, y: -0.105}\n    - {x: -0.22, y: -0.085}\n    - {x: -0.19999999, y: -0.074999996}\n    - {x: -0.14999999, y: -0.125}\n    - {x: -0.14, y: -0.125}\n    - {x: -0.13, y: -0.145}\n    - {x: -0.04, y: -0.185}\n    - {x: -0.02, y: -0.185}\n    - {x: -0.01, y: -0.195}\n    - {x: 0.049999997, y: -0.195}\n    - {x: 0.06, y: -0.205}\n    - {x: 0.08, y: -0.195}\n    - {x: 0.02, y: -0.21499999}\n    - {x: 0.01, y: -0.235}\n    - {x: -0.04, y: -0.235}\n    - {x: -0.04, y: -0.225}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.2800000011920929,
+            "y": 0.33500000834465027,
+            "z": 0.0,
+            "u": 0.9516129051485369,
+            "v": -1.2454701936448487e-08
+          },
+          {
+            "x": 0.3100000023841858,
+            "y": -0.20499999821186066,
+            "z": 0.0,
+            "u": 1.000000003845461,
+            "v": 0.8059701465848667
+          },
+          {
+            "x": 0.3100000023841858,
+            "y": 0.3050000071525574,
+            "z": 0.0,
+            "u": 1.000000003845461,
+            "v": 0.044776108727526354
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": -0.33500000834465027,
+            "z": 0.0,
+            "u": 0.6612903249840583,
+            "v": 1.000000012454702
+          },
+          {
+            "x": -0.10000000149011612,
+            "y": -0.33500000834465027,
+            "z": 0.0,
+            "u": 0.33870967501594174,
+            "v": 1.000000012454702
+          },
+          {
+            "x": -0.15000000596046448,
+            "y": 0.33500000834465027,
+            "z": 0.0,
+            "u": 0.2580645065153799,
+            "v": -1.2454701936448487e-08
+          },
+          {
+            "x": -0.30000001192092896,
+            "y": -0.23499999940395355,
+            "z": 0.0,
+            "u": 0.01612901303075975,
+            "v": 0.8507462677670948
+          },
+          {
+            "x": -0.3100000023841858,
+            "y": 0.08500000089406967,
+            "z": 0.0,
+            "u": -3.845460953251008e-09,
+            "v": 0.3731343270237766
+          },
+          {
+            "x": -0.3100000023841858,
+            "y": -0.19499999284744263,
+            "z": 0.0,
+            "u": -3.845460953251008e-09,
+            "v": 0.7910447654439442
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          4,
+          6,
+          5,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/image/reanim/Zombie_bucket1.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 62.0,
+        "height": 67.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 62.0,
+        "height": 67.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "f3156a9447dd27d41b75d48bb4580afe",
+      "node": 0,
+      "sortingOrder": 19,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "f3156a9447dd27d41b75d48bb4580afe": {
+      "texture": "textures/4827ca446ea4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_bucket1\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 62\n    height: 67\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    ca4ae27e1ac6b1f459c146edab74b5ac: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 8d80cd6153c5e5f43b2f867909841b9a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700040006000500000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 295c8f3e1f85ab3e0000000052b89e3e85eb51be0000000052b89e3ef6289c3e00000000cdcccc3d1f85abbe00000000cdccccbd1f85abbe000000009a9919be1f85ab3e000000009a9999bed7a370be0000000052b89ebe7b14ae3d0000000052b89ebe14ae47be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 62\n      height: 67\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 31, z: 100, w: 33.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.26999998, y: 0.295}\n    - {x: 0.17999999, y: 0.33499998}\n    - {x: -0.089999996, y: 0.33499998}\n    - {x: -0.22, y: 0.085}\n    - {x: -0.31, y: -0.015}\n    - {x: -0.31, y: -0.185}\n    - {x: -0.14, y: -0.33499998}\n    - {x: 0.089999996, y: -0.33499998}\n    - {x: 0.29, y: -0.16499999}\n    - {x: 0.31, y: -0.13499999}\n    - {x: 0.31, y: 0.255}\n  - - {x: -0.12, y: -0.185}\n    - {x: -0.19999999, y: -0.114999995}\n    - {x: -0.19999999, y: -0.105}\n    - {x: -0.22, y: -0.085}\n    - {x: -0.19999999, y: -0.074999996}\n    - {x: -0.14999999, y: -0.125}\n    - {x: -0.14, y: -0.125}\n    - {x: -0.13, y: -0.145}\n    - {x: -0.04, y: -0.185}\n    - {x: -0.02, y: -0.185}\n    - {x: -0.01, y: -0.195}\n    - {x: 0.049999997, y: -0.195}\n    - {x: 0.06, y: -0.205}\n    - {x: 0.08, y: -0.195}\n    - {x: 0.02, y: -0.21499999}\n    - {x: 0.01, y: -0.235}\n    - {x: -0.04, y: -0.235}\n    - {x: -0.04, y: -0.225}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.2800000011920929,
+            "y": 0.33500000834465027,
+            "z": 0.0,
+            "u": 0.9516129051485369,
+            "v": -1.2454701936448487e-08
+          },
+          {
+            "x": 0.3100000023841858,
+            "y": -0.20499999821186066,
+            "z": 0.0,
+            "u": 1.000000003845461,
+            "v": 0.8059701465848667
+          },
+          {
+            "x": 0.3100000023841858,
+            "y": 0.3050000071525574,
+            "z": 0.0,
+            "u": 1.000000003845461,
+            "v": 0.044776108727526354
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": -0.33500000834465027,
+            "z": 0.0,
+            "u": 0.6612903249840583,
+            "v": 1.000000012454702
+          },
+          {
+            "x": -0.10000000149011612,
+            "y": -0.33500000834465027,
+            "z": 0.0,
+            "u": 0.33870967501594174,
+            "v": 1.000000012454702
+          },
+          {
+            "x": -0.15000000596046448,
+            "y": 0.33500000834465027,
+            "z": 0.0,
+            "u": 0.2580645065153799,
+            "v": -1.2454701936448487e-08
+          },
+          {
+            "x": -0.30000001192092896,
+            "y": -0.23499999940395355,
+            "z": 0.0,
+            "u": 0.01612901303075975,
+            "v": 0.8507462677670948
+          },
+          {
+            "x": -0.3100000023841858,
+            "y": 0.08500000089406967,
+            "z": 0.0,
+            "u": -3.845460953251008e-09,
+            "v": 0.3731343270237766
+          },
+          {
+            "x": -0.3100000023841858,
+            "y": -0.19499999284744263,
+            "z": 0.0,
+            "u": -3.845460953251008e-09,
+            "v": 0.7910447654439442
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          4,
+          6,
+          5,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/image/reanim/Zombie_bucket1.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 62.0,
+        "height": 67.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 62.0,
+        "height": 67.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {},
+  "visualBounds": {
+    "minX": -0.4650000345762789,
+    "maxX": 0.4650000345762789,
+    "minY": -0.5025000460169763,
+    "maxY": 0.5025000460169763
+  },
+  "clips": {},
+  "controller": {
+    "states": [],
+    "layers": [],
+    "serializedController": ""
+  },
+  "nonRenderingComponents": [],
+  "colliders": [],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/Plants/BucketPlant/BucketPlantpreview.prefab",
+      "sha256": "bdbe5b554db9bbe0f1552d68e10a45af1a5643e77c30beda9a21620863597eb6"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_bucket1.asset",
+      "sha256": "7ccca9b067f003fa13bc753e3e6c80a07b5d11355052f65925e540f93a0bb9dc"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_bucket1.asset.meta",
+      "sha256": "d5dc4ee4636a57be37ecaa09a62b9b70ed73c88e77b52341298d1696134da565"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_bucket1.png",
+      "sha256": "4827ca446ea47b63605a765d4c93f57a4ad2ea88797761416496354ba7996ec5"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_bucket1.png.meta",
+      "sha256": "c665d091718fef563b33c6542c2b630618e2b7bbf3ce91cdf871bd45a9ddeef8"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

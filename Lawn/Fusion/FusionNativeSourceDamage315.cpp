@@ -1,3 +1,4 @@
+#include "FusionNativeProducer.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionDriver363Rules.h"
 #include "FusionNativeQuickJackson367.h"
@@ -83,10 +84,11 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)
-{return kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==224;}
+{return kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==224;}
 bool SourceBossDamageGate41(Zombie* z,bool& immune)
 {
     immune=false;const auto* d=GetNativeSourceZombieData(z);
+    if(d&&d->kind==259&&FusionUsesSource41Zombie(259)){const auto*s=GetNativeExtendedZombie313(z);if(!s)return false;immune=s->sourceStatus==0;return true;}
     if(!d||!FusionUsesSource41Zombie(d->kind)||!FusionBoss361Kind(d->kind))return true;
     int status=0;bool collider=false;if(!GetNativeBoss361Semantics(z,status,collider))return false;
     immune=status==21;return true; // Source72DD70 whole virtualTakeDamage RET.
@@ -94,6 +96,7 @@ bool SourceBossDamageGate41(Zombie* z,bool& immune)
 int SourceProtectedPaperType41(Zombie* z,int type)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return type;
+    if(SourceGatlingPaper41Kind(d->kind)&&z->mZombiePhase!=PHASE_NEWSPAPER_MAD)return 0;
     if(d->kind==15&&z->mZombiePhase==PHASE_NEWSPAPER_READING)return 0;
     if(d->kind==203)if(const auto* s=GetNativeHeavyZombie313B(z);s&&s->gold.status==4)return 0;
     return type;
@@ -101,7 +104,7 @@ int SourceProtectedPaperType41(Zombie* z,int type)
 bool SourcePaperCharredRedirect41(Zombie* z)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;
-    if(d->kind==15)return z->mZombiePhase!=PHASE_NEWSPAPER_MAD;
+    if(d->kind==15||d->kind==242||SourceGatlingPaper41Kind(d->kind))return z->mZombiePhase!=PHASE_NEWSPAPER_MAD;
     if(d->kind==203)if(const auto* s=GetNativeHeavyZombie313B(z))return s->gold.status!=6;
     return false;
 }
@@ -110,7 +113,7 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     if(!Authority(z)||raw<0)return false;
     const auto* d=GetNativeSourceZombieData(z);const auto* c=GetNativeContext(z->mBoard);
     const auto* initial=FindSourceDamage41InitialFacts(d->kind);
-    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=207&&d->kind!=45&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
+    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
        !NativeSourceDamage41WorldSupported(z->mBoard)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     // Source CheckExist234 reads Board.zombieTypeCount, not target.kind. The
@@ -124,7 +127,8 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     SourceDamage41Inputs s;s.profile=c->sourceDamageProfile41;s.fix=fix;s.fromType=report;
     s.difficulty=c->adventure.enabled?c->adventure.sourceDifficulty:kFusionZombieSourcePreset;
     s.mindControlled=z->mMindControlled;s.takeMultiplier=d->sourceTakeDamageMultiplier41;
-    s.fragileValue=d->sourceFragileValue41;s.armor=d->sourceArmor41;s.fragile=d->sourceFragile41;
+    s.fragileValue=d->sourceFragileValue41;s.armor=d->sourceArmor41;
+    if(const auto*a=GetNativeZombieActionData(z);a&&a->sourceGoldCurseRemaining41>0)s.armor+=100.f;s.fragile=d->sourceFragile41;
     // The only live source-health dependency is fragile's integer division.
     // A fractional legacy health value is not silently converted to source long.
     if(s.fragile&&std::trunc(d->health)!=d->health)return false;
@@ -137,6 +141,8 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
 }
 bool ResolveDamage41(Zombie* z,int raw,bool fix,int report,int& resolved,bool commit)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==129&&FusionUsesSource41Zombie(129))return ResolveNativeSourceNut129Damage41(z,commit,resolved);
+    if(const auto* d=GetNativeSourceZombieData(z);d&&d->kind==60&&FusionUsesSource41Zombie(60)){resolved=raw;return raw>=0;} // Actual6B4730 returns the input, bypassing base modifiers.
     bool bossImmune=false;if(!SourceBossDamageGate41(z,bossImmune))return false;
     if(bossImmune&&raw>=0){resolved=0;return true;}
     const auto* d=GetNativeSourceZombieData(z);int filtered=raw;
@@ -174,6 +180,10 @@ bool SetNativeSourceFragileValue41(Zombie* z,float v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,v,d->sourceArmor41,d->sourceFragile41);}
 bool SetNativeSourceArmor41(Zombie* z,float v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,d->sourceFragileValue41,v,d->sourceFragile41);}
+bool ApplyNativeSourceFlyArmor41(Zombie*z){
+ const auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;if(d->sourceFlyArmor41)return true;
+ if(!SetNativeSourceArmor41(z,(std::max)(0.f,d->sourceArmor41-200.f)))return false;GetNativeSourceZombieData(z)->sourceFlyArmor41=true;return true;
+}
 bool SetNativeSourceFragile41(Zombie* z,bool v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,d->sourceFragileValue41,d->sourceArmor41,v);}
 bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,bool fix)
@@ -195,6 +205,7 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     // Money.TakeDamage6A9D70 overrides the complete pipeline: INT32 subtraction,
     // brightness=.3, virtual UpdateHealthText; no calculator, armor or crit RNG.
     if(IsFusionSummon269Money(d->kind))return NativeSourceDamage41WorldSupported(z->mBoard);
+    if(d->kind==129){int preview=0;return ResolveNativeSourceNut129Damage41(z,false,preview);}
     SourceDamage41Inputs inputs;return QueryDamage41(z,raw,fix,report,inputs);
 }
 bool CanApplyNativeSourceProjectileDamage41(Projectile* p,Zombie* z,int type,int raw,int report,bool fix)
@@ -228,12 +239,12 @@ bool ResolveNativeSourceBaseDamage315(Zombie* z,int raw,bool fix,int& resolved,i
     return TrySourceBaseDamage315(raw,z->mMindControlled,action&&action->jalaedOnDeath,resolved,
         context&&context->extendedBoard313.ultimateCount>0,fix,HasNativeTravelAdvanced369(z->mBoard,11),HasNativeTravelAdvanced369(z->mBoard,15),HasNativeTravelAdvanced369(z->mBoard,28));
 }
-static bool CanApplyNativeSourceType12Picture315(Zombie* z,int damage,std::string* error,int report)
+static bool CanApplyNativeSourceType12Picture315(Zombie* z,int damage,std::string* error,int report,bool fix)
 {
     if(!Authority(z)||damage<0||(report!=-1&&!FusionFindPlant(report))){if(error)*error="Source Charred requires an authoritative ordinary source world.";return false;}
     if(const auto* d=GetNativeSourceZombieData(z);d&&(d->kind==222||d->kind==218||d->kind==219||d->kind==220||d->kind==221||d->kind==224))return true;
     if(FusionBoss361Kind(GetNativeSourceZombieData(z)->kind))return true;
-    if(UsesNativeHeavyCharred313B(z))return CanApplyNativeHeavyCharred313B(z,damage,false,error);
+    if(UsesNativeHeavyCharred313B(z))return CanApplyNativeHeavyCharred313B(z,damage,fix,error);
     // Validate the exact current picture before any shield/armor callback. A
     // status/flag that excludes standalone art still permits genuine Die2.
     SourceCharred311Birth birth;bool visual=false;
@@ -241,40 +252,44 @@ static bool CanApplyNativeSourceType12Picture315(Zombie* z,int damage,std::strin
     int resolved=0;
     const auto* d=GetNativeSourceZombieData(z);
     if(!SourceCharred315Direct(d->health,z->mHelmHealth,damage,kFusionZombieSourcePreset)&&
-       !(FusionUsesSource41Zombie(d->kind)?ResolveDamage41(z,damage,false,report,resolved,false):ResolveNativeSourceBaseDamage315(z,damage,false,resolved,report)))return false;
+       !(FusionUsesSource41Zombie(d->kind)?ResolveDamage41(z,damage,fix,report,resolved,false):ResolveNativeSourceBaseDamage315(z,damage,fix,resolved,report)))return false;
     return !visual||EnsureNativeSourceAnimated317(z->mBoard,birth.variant,1,error);
 }
-bool CanApplyNativeSourceCharred315(Zombie* z,int damage,std::string* error,int report)
+bool CanApplyNativeSourceCharred315(Zombie* z,int damage,std::string* error,int report,bool fix)
 {
+    if(NativeSnowBroad41CharredNoPicture(z)||NativeNutExtra41CharredNoPicture(z))return CanApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     const auto* d=GetNativeSourceZombieData(z);
     if(d&&FusionUsesSource41Zombie(d->kind)&&
        (SourceMaxDamage14Npc41(d->kind)||d->kind==219||SourcePaperCharredRedirect41(z)))
-        return CanApplyNativeSourceTypedDamage41(z,10,damage,report,false);
-    return CanApplyNativeSourceType12Picture315(z,damage,error,report);
+        return CanApplyNativeSourceTypedDamage41(z,10,damage,report,fix);
+    return CanApplyNativeSourceType12Picture315(z,damage,error,report,fix);
 }
-bool ApplyNativeSourceCharred315(Zombie* z,int damage,int report)
+bool ApplyNativeSourceCharred315(Zombie* z,int damage,int report,bool fix)
 {
+    if(NativeSnowBroad41CharredNoPicture(z)||NativeNutExtra41CharredNoPicture(z))return ApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     const auto* maxSource=GetNativeSourceZombieData(z);
     // Source68C520 virtual Charred defaults to10; Type14 is retained by callers
     // using the typed API directly. It never substitutes a burned picture.
     if(maxSource&&FusionUsesSource41Zombie(maxSource->kind)&&(SourceMaxDamage14Npc41(maxSource->kind)||maxSource->kind==219))
-        return ApplyNativeSourceTypedDamage41(z,10,damage,report,false);
-    if(SourcePaperCharredRedirect41(z))return ApplyNativeSourceTypedDamage41(z,10,damage,report,false);
-    if(GetNativeSourceZombieData(z)&&GetNativeSourceZombieData(z)->kind==222)return ApplyNativeSourceTypedDamage313(z,10,damage,false,report);
-    if(!CanApplyNativeSourceCharred315(z,damage,nullptr,report))return false;
-    if(FusionBoss361Kind(GetNativeSourceZombieData(z)->kind))return ApplyNativeSourceTypedDamage313(z,4,damage,false,report);
-    if(ApplyNativeExtended347Charred(z,damage,false))return true;
-    if(UsesNativeHeavyCharred313B(z))return ApplyNativeHeavyCharred313B(z,damage,false);
+        return ApplyNativeSourceTypedDamage41(z,10,damage,report,fix);
+    if(SourcePaperCharredRedirect41(z))return ApplyNativeSourceTypedDamage41(z,10,damage,report,fix);
+    if(GetNativeSourceZombieData(z)&&GetNativeSourceZombieData(z)->kind==222)return ApplyNativeSourceTypedDamage313(z,10,damage,fix,report);
+    if(!CanApplyNativeSourceCharred315(z,damage,nullptr,report,fix))return false;
+    if(FusionBoss361Kind(GetNativeSourceZombieData(z)->kind))return ApplyNativeSourceTypedDamage313(z,4,damage,fix,report);
+    if(ApplyNativeExtended347Charred(z,damage,fix))return true;
+    if(UsesNativeHeavyCharred313B(z))return ApplyNativeHeavyCharred313B(z,damage,fix);
     const auto* d=GetNativeSourceZombieData(z);
     if(SourceCharred315Direct(d->health,z->mHelmHealth,damage,kFusionZombieSourcePreset))return Terminal(z);
-    return ApplyNativeSourceTypedDamage313(z,12,damage,false,report);
+    return ApplyNativeSourceTypedDamage313(z,12,damage,fix,report);
 }
 bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,int sourceReportType)
 {
     if(!Authority(z)||raw<0||!SourceTypedDamage315Supported(sourceType))return false;
     bool bossImmune=false;if(!SourceBossDamageGate41(z,bossImmune))return false;if(bossImmune)return true;
+    if(GetNativeSourceZombieData(z)->kind==259&&!ApplyNativeSourceEndoflame259Recoil(z,raw))return false;
+    if(GetNativeSourceZombieData(z)->kind==62&&FusionUsesSource41Zombie(62)&&RandRangeInt(0,2)==0)return true; // Actual MiniSnowMonster.TakeDamage one-in-three dodge.
     sourceType=SourceProtectedPaperType41(z,sourceType);
-    if(sourceType==12&&!CanApplyNativeSourceType12Picture315(z,raw,nullptr,sourceReportType))return false;
+    if(sourceType==12&&!NativeSnowBroad41CharredNoPicture(z)&&!NativeNutExtra41CharredNoPicture(z)&&!CanApplyNativeSourceType12Picture315(z,raw,nullptr,sourceReportType,fix))return false;
     int filtered=raw;if(FilterNativeJackbox309Damage(z,raw,filtered)&&filtered==0)return true;
     if(GetNativeSourceZombieData(z)->kind==222&&!FusionUsesSource41Zombie(222))filtered=(std::min)(5000,filtered);
     int remaining=0;
@@ -299,6 +314,14 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     // typed315 pipeline and its real Heavy armor/body callbacks, so Type14 and
     // strict-before-shield Type11 do not fall through the older Gold planner.
     const bool sourcePaper203=typedSource&&typedSource->kind==203&&FusionUsesSource41Zombie(203);
+    // SourceTakeDamage712250 calls OnTakeDamage70E810 after GetDamage,
+    // before virtual ApplyDamage/armor. This counter is an accepted source effect.
+    {auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
+     const uint64_t serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
+     NativeSourceFireFly41TakingDamage(z);
+     if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return true;
+     const auto*c=GetNativeContext(board);if(!c||c->epoch!=epoch)return true;
+     z=board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)return true;}
     if(!sourcePaper203&&ApplyNativeHeavyTakeDamage313B(z,remaining,sourceType))return true;
     auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
     const uint64_t lifetime=GetNativeContextLifetimeSerial41(board);const uint32_t epoch=GetNativeContext(board)->epoch;
@@ -336,7 +359,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     {const int after=z->TakeHelmDamage(remaining,0U);if(SourceTypedDamage315FirstConsumes(sourceType))remaining=after;}
     z=live();if(!z||z->mDead||remaining==0)return true;
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
-    if(sourceType==12&&SourceType12Charred315(d->health,remaining))return Terminal(z);
+    if(sourceType==12&&!NativeSnowBroad41CharredNoPicture(z)&&!NativeNutExtra41CharredNoPicture(z)&&SourceType12Charred315(d->health,remaining))return Terminal(z);
     z->TakeBodyDamage(remaining,0U);return true;
 }
 bool CanApplyNativeJackbox309Charred(Zombie* z,int damage,std::string* error)

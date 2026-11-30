@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1129,
+  "role": "runtime",
+  "prefab": "Resources/Plants/WallNut/MachineNut/MachineNutprefab.prefab",
+  "output": "models/26393d5ab8cd109562924fc4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 10
+  },
+  "status": "StrictArt",
+  "modelSha256": "f45de643a2afa244758181ad6b768cd4f77131dab02e0bb4730d1749c35ccc9f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 10,
+  "clips": 2,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 0.40908110002055764
+}

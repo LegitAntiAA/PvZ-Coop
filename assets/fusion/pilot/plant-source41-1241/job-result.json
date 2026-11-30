@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1241,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Chomper/LanternChomper/LanternChomperprefab.prefab",
+  "output": "models/e922974deccb27a2fb2b8e3d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 41,
+    "4": 41,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 33,
+    "210": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "e8d5ffebc8c94baab045c4305da23807bea8aea05f169ca39af8238aabafedd4",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 41,
+  "sprites": 33,
+  "clips": 4,
+  "sourceInputs": 85,
+  "textureLinks": 2,
+  "seconds": 4.354787799995393
+}

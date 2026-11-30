@@ -24,6 +24,8 @@ bool QueryNativePoison41Inputs(const Zombie*,FusionPoison41Inputs&);
 bool NativePoison41WorldSupported(const Board*);
 bool AddNativePoisonLevel41(Zombie*);
 bool SetNativePoison41(Zombie*,float sourceSeconds=10);
+// Actual direct poisonLevel=max(old,minimum), then the separate virtual SetPoison.
+bool SetNativePoisonMinimum41(Zombie*,int minimum);
 void WarmNativePoison41(Zombie*); // Exact RemoveBuff4: only an existing timed effect is removed.
 
 }

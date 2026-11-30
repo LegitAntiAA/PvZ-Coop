@@ -65,6 +65,7 @@ struct FusionAnimationDrawOptions
         float outgoingElapsedSeconds = 0;
         float incomingWeight = 1;
     };
+    float rootScaleMultiplier = 1.f; // Runtime root localScale, sampled by nodes/colliders/Draw together.
     bool rootFlipX = false; // Reflect the complete source hierarchy around its placed root.
     bool restPoseOnly = false; // Explicit read-only pre-Animator query. DrawPose refuses it.
     std::array<int,4> colorMultiplierRGBA{255,255,255,255};
@@ -228,6 +229,7 @@ public:
         const FusionAnimationDrawOptions* options=nullptr) const;
     // Exact serialized component identity, including static sibling boxes.
     // Unknown/ambiguous/invalid samples preserve the ENTIRE output unchanged.
+    std::vector<int64_t> RootBoxColliderIds303() const;
     bool TryGetBoxCollider303(int64_t sourceFileId,FusionAnimationBoxCollider303& result,
         const char* baseState,float baseElapsedSeconds,const char* actionState=nullptr,
         float actionElapsedSeconds=-1,float animatorSpeed=1,

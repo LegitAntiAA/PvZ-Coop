@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/SunFlower/DoomSunflower/DoomSeedpreview.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": true,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "DoomSeedPreview",
+      "active": true,
+      "tag": "Preview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 1.2684767,
+        "y": 0.49227107,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": 0.69862264,
+        "w": 0.7154904
+      },
+      "scale": {
+        "x": 0.3,
+        "y": 0.3,
+        "z": 0.3
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/c7abc8f7fa61.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomBullet\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 2475\n    width: 136\n    height: 136\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    d93097ae6c55add4fac7b1fa3f9070a2: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b337a989bf3489e4fbf4eb635d96123a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 24\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 10\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 090008000600070006000800040006000700050006000400010005000400030001000400000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 10\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 208\n      _typelessdata: 7b142e3f1f85eb3e00000000cdcc0c3f7b142ebf000000007b142e3f0ad7a3be000000006666e63e7b142e3f00000000cdcc4cbd7b142e3f00000000ec5138be7b142ebf00000000713d0abf6666e6be000000003d0a17bf5c8f023f000000007b142ebfb81e853e000000007b142ebf3333b3be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 2475\n      width: 136\n      height: 136\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 2475}\n    settingsRaw: 67\n    uvTransform: {x: 100, y: 68, z: 100, w: 2543}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.68, y: 0.14999999}\n    - {x: 0.64, y: 0.29}\n    - {x: 0.48, y: 0.53999996}\n    - {x: 0.26, y: 0.66999996}\n    - {x: -0.02, y: 0.66999996}\n    - {x: -0.12, y: 0.55}\n    - {x: -0.21, y: 0.38}\n    - {x: -0.53, y: 0.37}\n    - {x: -0.66999996, y: 0.14}\n    - {x: -0.66999996, y: -0.17}\n    - {x: -0.65, y: -0.29999998}\n    - {x: -0.45, y: -0.44}\n    - {x: -0.17, y: -0.41}\n    - {x: -0.099999994, y: -0.57}\n    - {x: -0.02, y: -0.65999997}\n    - {x: 0.25, y: -0.65999997}\n    - {x: 0.56, y: -0.45999998}\n    - {x: 0.68, y: -0.17999999}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.6800000071525574,
+            "y": 0.46000000834465027,
+            "z": 0.0,
+            "u": 0.06640625034924597,
+            "v": 0.3679199216712732
+          },
+          {
+            "x": 0.550000011920929,
+            "y": -0.6800000071525574,
+            "z": 0.0,
+            "u": 0.06005859433207661,
+            "v": 0.395751953299623
+          },
+          {
+            "x": 0.6800000071525574,
+            "y": -0.3199999928474426,
+            "z": 0.0,
+            "u": 0.06640625034924597,
+            "v": 0.386962890450377
+          },
+          {
+            "x": 0.44999998807907104,
+            "y": 0.6800000071525574,
+            "z": 0.0,
+            "u": 0.05517578066792339,
+            "v": 0.362548827950377
+          },
+          {
+            "x": -0.05000000074505806,
+            "y": 0.6800000071525574,
+            "z": 0.0,
+            "u": 0.030761718713620212,
+            "v": 0.362548827950377
+          },
+          {
+            "x": -0.18000000715255737,
+            "y": -0.6800000071525574,
+            "z": 0.0,
+            "u": 0.024414062150754035,
+            "v": 0.395751953299623
+          },
+          {
+            "x": -0.5400000214576721,
+            "y": -0.44999998807907104,
+            "z": 0.0,
+            "u": 0.0068359364522621036,
+            "v": 0.3901367184589617
+          },
+          {
+            "x": -0.5899999737739563,
+            "y": 0.5099999904632568,
+            "z": 0.0,
+            "u": 0.00439453253056854,
+            "v": 0.36669921898283064
+          },
+          {
+            "x": -0.6800000071525574,
+            "y": 0.25999999046325684,
+            "z": 0.0,
+            "u": -3.4924596548080444e-10,
+            "v": 0.37280273460783064
+          },
+          {
+            "x": -0.6800000071525574,
+            "y": -0.3499999940395355,
+            "z": 0.0,
+            "u": -3.4924596548080444e-10,
+            "v": 0.38769531235448085
+          }
+        ],
+        "indices": [
+          9,
+          8,
+          6,
+          7,
+          6,
+          8,
+          4,
+          6,
+          7,
+          5,
+          6,
+          4,
+          1,
+          5,
+          4,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/bullet/bulletspirtes/DoomBullet.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 2475.0,
+        "width": 136.0,
+        "height": 136.0,
+        "yTop": 1485.0
+      },
+      "logicalSize": {
+        "width": 136.0,
+        "height": 136.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "5ee86aaa8f8d52449bf1f3bbf38b3bbf",
+      "node": 0,
+      "sortingOrder": 1,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "5ee86aaa8f8d52449bf1f3bbf38b3bbf": {
+      "texture": "textures/c7abc8f7fa61.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomBullet\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 2475\n    width: 136\n    height: 136\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    d93097ae6c55add4fac7b1fa3f9070a2: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b337a989bf3489e4fbf4eb635d96123a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 24\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 10\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 090008000600070006000800040006000700050006000400010005000400030001000400000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 10\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 208\n      _typelessdata: 7b142e3f1f85eb3e00000000cdcc0c3f7b142ebf000000007b142e3f0ad7a3be000000006666e63e7b142e3f00000000cdcc4cbd7b142e3f00000000ec5138be7b142ebf00000000713d0abf6666e6be000000003d0a17bf5c8f023f000000007b142ebfb81e853e000000007b142ebf3333b3be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 2475\n      width: 136\n      height: 136\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 2475}\n    settingsRaw: 67\n    uvTransform: {x: 100, y: 68, z: 100, w: 2543}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.68, y: 0.14999999}\n    - {x: 0.64, y: 0.29}\n    - {x: 0.48, y: 0.53999996}\n    - {x: 0.26, y: 0.66999996}\n    - {x: -0.02, y: 0.66999996}\n    - {x: -0.12, y: 0.55}\n    - {x: -0.21, y: 0.38}\n    - {x: -0.53, y: 0.37}\n    - {x: -0.66999996, y: 0.14}\n    - {x: -0.66999996, y: -0.17}\n    - {x: -0.65, y: -0.29999998}\n    - {x: -0.45, y: -0.44}\n    - {x: -0.17, y: -0.41}\n    - {x: -0.099999994, y: -0.57}\n    - {x: -0.02, y: -0.65999997}\n    - {x: 0.25, y: -0.65999997}\n    - {x: 0.56, y: -0.45999998}\n    - {x: 0.68, y: -0.17999999}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.6800000071525574,
+            "y": 0.46000000834465027,
+            "z": 0.0,
+            "u": 0.06640625034924597,
+            "v": 0.3679199216712732
+          },
+          {
+            "x": 0.550000011920929,
+            "y": -0.6800000071525574,
+            "z": 0.0,
+            "u": 0.06005859433207661,
+            "v": 0.395751953299623
+          },
+          {
+            "x": 0.6800000071525574,
+            "y": -0.3199999928474426,
+            "z": 0.0,
+            "u": 0.06640625034924597,
+            "v": 0.386962890450377
+          },
+          {
+            "x": 0.44999998807907104,
+            "y": 0.6800000071525574,
+            "z": 0.0,
+            "u": 0.05517578066792339,
+            "v": 0.362548827950377
+          },
+          {
+            "x": -0.05000000074505806,
+            "y": 0.6800000071525574,
+            "z": 0.0,
+            "u": 0.030761718713620212,
+            "v": 0.362548827950377
+          },
+          {
+            "x": -0.18000000715255737,
+            "y": -0.6800000071525574,
+            "z": 0.0,
+            "u": 0.024414062150754035,
+            "v": 0.395751953299623
+          },
+          {
+            "x": -0.5400000214576721,
+            "y": -0.44999998807907104,
+            "z": 0.0,
+            "u": 0.0068359364522621036,
+            "v": 0.3901367184589617
+          },
+          {
+            "x": -0.5899999737739563,
+            "y": 0.5099999904632568,
+            "z": 0.0,
+            "u": 0.00439453253056854,
+            "v": 0.36669921898283064
+          },
+          {
+            "x": -0.6800000071525574,
+            "y": 0.25999999046325684,
+            "z": 0.0,
+            "u": -3.4924596548080444e-10,
+            "v": 0.37280273460783064
+          },
+          {
+            "x": -0.6800000071525574,
+            "y": -0.3499999940395355,
+            "z": 0.0,
+            "u": -3.4924596548080444e-10,
+            "v": 0.38769531235448085
+          }
+        ],
+        "indices": [
+          9,
+          8,
+          6,
+          7,
+          6,
+          8,
+          4,
+          6,
+          7,
+          5,
+          6,
+          4,
+          1,
+          5,
+          4,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/bullet/bulletspirtes/DoomBullet.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 2475.0,
+        "width": 136.0,
+        "height": 136.0,
+        "yTop": 1485.0
+      },
+      "logicalSize": {
+        "width": 136.0,
+        "height": 136.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {},
+  "visualBounds": {
+    "minX": -0.204299773551075,
+    "maxX": 0.20787769569487693,
+    "minY": -0.2064465267413888,
+    "maxY": 0.20723366969779639
+  },
+  "clips": {},
+  "controller": {
+    "states": [],
+    "layers": [],
+    "serializedController": ""
+  },
+  "nonRenderingComponents": [],
+  "colliders": [],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/bullet/bulletspirtes/DoomBullet.asset",
+      "sha256": "96a646dc2e6e168b4dbd62a5c4a9cafc6905b9e7bc86186fbd3261b3a8251f7c"
+    },
+    {
+      "path": "Resources/bullet/bulletspirtes/DoomBullet.asset.meta",
+      "sha256": "aabc6f0dc6b3a1cf2d109a00491592e3992da753cec10f714e258f14a38e9ebe"
+    },
+    {
+      "path": "Resources/Plants/SunFlower/DoomSunflower/DoomSeedpreview.prefab",
+      "sha256": "80bcd3ed7a1955930efef63a716112cc568b50b6f773f8fb9430dd9ff239e9e1"
+    },
+    {
+      "path": "Texture2D/sactx-0-2048x4096-Crunch-New Sprite Atlas-46f7c416.png",
+      "sha256": "c7abc8f7fa6180f14d7539a42a4401d549489ccbffeafefe3145adff287d3844"
+    },
+    {
+      "path": "Texture2D/sactx-0-2048x4096-Crunch-New Sprite Atlas-46f7c416.png.meta",
+      "sha256": "bdfb6eee272be2dc763f4ad3cc506c61b0df6c3958da17c5e6ec8ac77772d55e"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

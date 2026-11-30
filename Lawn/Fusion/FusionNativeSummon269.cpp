@@ -1,4 +1,5 @@
 #include "FusionNativeSummon269.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -54,7 +55,8 @@ Zombie* TrySpawnNativeSummon269(Plant* parent,const FusionSummon269Choice& choic
     if(replace)DetachChildren(parent,true);
     auto* child=SpawnNativeSourceZombie(parent->mBoard,request);if(!child)return nullptr;
     if(choice.post==FusionSummon269Post::BreakSecondArmor)
-        child->TakeDamage(child->mShieldMaxHealth,0U);
+        if(FusionUsesSource41Plant(identity->kind)&&GetNativeSourceZombieData(child))(void)ApplyNativeSourceTypedDamage41(child,0,child->mShieldHealth,-1,false);
+        else child->TakeDamage(child->mShieldMaxHealth,0U);
     if(choice.post==FusionSummon269Post::Health60)
     {
         auto* data=GetNativeSourceZombieData(child);data->health=.6f*data->health;
@@ -87,6 +89,14 @@ bool NativeSummon269RejectCold(const Zombie* zombie)
 void NativeSummon269MoneyDied(Zombie* zombie)
 {
     const auto* d=GetNativeSourceZombieData(zombie);int item=0,count=0;
+    if(d&&d->kind==65&&FusionUsesSource41Zombie(65))
+    {
+        if(!Host(zombie->mBoard)||zombie->mDroppedLoot)return;
+        float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(zombie,"Shadow",x,y))return;
+        zombie->mDroppedLoot=true;
+        SpawnNativeNpc41Effect(zombie->mBoard,11,x,y-float(.5*GetNativeFusionPixelsY(zombie->mBoard)),zombie->mRenderOrder,true);
+        return; // Actual6BDA80 overrides Money.DieEvent: no source coins.
+    }
     if(!zombie||!Host(zombie->mBoard)||!d||zombie->mDroppedLoot||!TryGetFusionMoney269Reward(d->kind,item,count))return;
     const bool source41=FusionUsesSource41Zombie(d->kind);
     if(!source41)zombie->mDroppedLoot=true; // Preserve the legacy latch ordering.

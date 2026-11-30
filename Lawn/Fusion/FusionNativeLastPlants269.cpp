@@ -1,6 +1,12 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeZombiePreflight280.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionNativeGoldBoss269Adapter.h"
+#include "FusionNativeMoney.h"
+#include <limits>
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionBasePlantRules.h"
@@ -155,6 +161,7 @@ void FireKelpImpactEffect(Projectile* p)
     LawnNet::NetBroadcastParticle(p->mApp,x,y,p->mRenderOrder+1,PARTICLE_FIREBALL_DEATH);
 }
 }
+#include "FusionSourceGold41.inc"
 bool CanPlaceNativeEmperor269(Board* b,int row)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||!IsNativeFusionBoard(b))return false;
@@ -168,7 +175,7 @@ bool CanCreateNativeLastPlants269(Plant* p)
 {
     if(!IsNativeLastPlants269(p)||!Host(p))return false;const auto kind=GetNativePlantData(p)->kind;
     if(kind==918)return true;
-    if(kind==900)return EmperorReady(p);if(kind==938)return GoldReady(p);
+    if(kind==900)return EmperorReady(p);if(kind==938)return FusionUsesSource41Plant(938)?NativeSourceDamage41WorldSupported(p->mBoard):GoldReady(p);
     if(kind==1056)return IsNativeWater268ImplementedKind(1056)&&KelpSupplyReady(p)&&(FusionUsesSource41Plant(1056)?NativeSourceDamage41WorldSupported(p->mBoard):EnsureNativeLastPlants269TorchConversions(p->mBoard));
     return CanReplaceNativeLastPlants269Wheat(p);
 }
@@ -188,7 +195,7 @@ bool InitializeNativeLastPlants269(Plant* p)
             p->mNetId,d->instanceToken,p->mRow,p->mStateCountdown,p->mBoard->mMainCounter);
     }
     if(d->kind==938)p->mStateCountdown=151;
-    if(d->kind==253)p->mLaunchCounter=FusionLastPlants269WheatTicks(NativeLastPlants269WheatFastStart(p->mBoard));
+    if(d->kind==253&&!FusionUsesSource41Plant(253))p->mLaunchCounter=FusionLastPlants269WheatTicks(NativeLastPlants269WheatFastStart(p->mBoard));
     d->productionTicks=d->kind==253?p->mLaunchCounter:p->mStateCountdown;return true;
 }
 bool UpdateNativeLastPlants269(Plant* p)
@@ -214,8 +221,8 @@ bool UpdateNativeLastPlants269(Plant* p)
           {p->mStateCountdown=int(seconds*100);d->batchMode=1;
            LawnNet::NetTrace("Fusion Emperor269 trigger parent=%u token=%u countdown=%d tick=%d",p->mNetId,d->instanceToken,p->mStateCountdown,p->mBoard->mMainCounter);}}}
     }
-    else if(d->kind==938&&!d->batchMode&&!p->mStateCountdown){GoldSummon(p);if(p->mDead)return true;}
-    else if(d->kind==253&&NativeLastPlants269WheatClockRunning(p))
+    else if(d->kind==938&&!d->batchMode&&!p->mStateCountdown){if(!ApplyNativeSourceGoldHypno938(p))GoldSummon(p);if(p->mDead)return true;}
+    else if(d->kind==253&&!FusionUsesSource41Plant(253)&&NativeLastPlants269WheatClockRunning(p))
     {
         if(p->mLaunchCounter>1)--p->mLaunchCounter;
         else if(CanReplaceNativeLastPlants269Wheat(p)){if(ReplaceNativeLastPlants269Wheat(p))return true;}

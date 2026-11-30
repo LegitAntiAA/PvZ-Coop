@@ -1,3 +1,5 @@
+#include "FusionNativeEffects269.h"
+#include "FusionSourceBamboo41Rules.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionSpruce41Rules.h"
 #include "FusionAdventureResult41Rules.h"
@@ -8,6 +10,7 @@
 #include "../Net/NetPresentation.h"
 #include "FusionNativeVisual.h"
 #include "FusionBasePlantRules.h"
+#include "FusionGeneratedKernel41Rules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeGarlic.h"
@@ -348,6 +351,7 @@ bool NativeCherryProjectileCanHit(const Projectile* projectile, Zombie* zombie)
 
 bool NativeTimedPeaProjectileCanHit(const Projectile* projectile, Zombie* zombie)
 {
+    if(const auto*d=GetNativeProjectileData(projectile);d&&d->sourceRevision41&&(d->sourceFromType41==1165||d->sourceFromType41==1168)&&d->sourceMovingWay41==16){const auto*s=GetNativeSourceZombieData(zombie);return IsNativeTimedPeaProjectile(projectile)&&s&&zombie->mBoard==projectile->mBoard&&!zombie->mDead&&!zombie->mMindControlled&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(zombie));}
     if (!IsNativeTimedPeaProjectile(projectile) || projectile->mNetGhost || !projectile->mApp || projectile->mApp->NetIsClient() ||
         !zombie || zombie->mDead || zombie->IsDeadOrDying() || zombie->IsFlying() || !IsNativeFusionGroundZombie(zombie)) return false;
     // Supported source ground families. Native dead phases are rejected independently;
@@ -483,6 +487,72 @@ bool HandleNativeSpruce41Collision(Projectile* p)
         p=board->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;
     }
     return true;
+}
+
+namespace {
+struct SpruceEffectWorld41 {
+ LawnApp*app;Board*b;uint64_t serial;uint32_t epoch,uid;uint16_t id;uint32_t token;
+ explicit SpruceEffectWorld41(Zombie*z):app(z->mApp),b(z->mBoard),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),
+  uid(b->mZombies.DataArrayGetID(z)),id(z->mNetId),token(GetNativeSourceZombieData(z)->instanceToken){}
+ bool Same()const {return app&&app->mBoard==b&&serial==GetNativeContextLifetimeSerial41(b)&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;}
+ Zombie* Get()const {if(!Same())return nullptr;auto*z=b->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+  return z&&!z->mDead&&z->mNetId==id&&d&&d->instanceToken==token?z:nullptr;}
+};
+bool SpruceEffectCurrent41(const Zombie*z)
+{return z&&z->mApp&&z->mBoard&&z->mApp->mBoard==z->mBoard&&!z->mDead&&!z->mNetGhost&&!z->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(z->mBoard)&&GetNativeSourceZombieData(z);}
+void ExplodeSourceBallista41(Zombie*owner,const SourceBallistaBomb41State& bomb)
+{
+ const SpruceEffectWorld41 world(owner);float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(owner,"",x,y))return;
+ const int row=owner->mRow;y-=.8f*float(GetNativeFusionPixelsY(world.b)); // actual CC3C=.8f
+ (void)SpawnNativeSourceEffect269(world.b,bomb.particle,x,y,Board::MakeRenderOrder(RENDER_LAYER_TOP,0,0),true);
+ if(!world.Same())return;
+ struct Ref{uint32_t uid;uint16_t id;uint32_t token;};std::vector<Ref> refs;Zombie*z=nullptr;
+ while(world.b->IterateZombies(z)){
+  const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||z->mMindControlled||std::abs(z->mRow-row)>1||
+   d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceBamboo41LandStatus(GetNativeFusionZombieStatus(z)))continue;
+  std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false,hit=false;
+  if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active)continue;
+  for(unsigned j=0;j<n;++j){polygon[j].x=float((polygon[j].x-x)/kFusionBasePixelsX);polygon[j].y=float((y-polygon[j].y)/GetNativeFusionPixelsY(world.b));}
+  if(TryMiasmaCirclePolygon41(0,0,1.5,{polygon.data(),n},hit)&&hit)refs.push_back({world.b->mZombies.DataArrayGetID(z),z->mNetId,d->instanceToken});
+ }
+ for(auto ref:refs){if(!world.Same())return;z=world.b->mZombies.DataArrayTryToGet(ref.uid);const auto*d=GetNativeSourceZombieData(z);
+  if(z&&!z->mDead&&z->mNetId==ref.id&&d&&d->instanceToken==ref.token)(void)ApplyNativeSourceTypedDamage41(z,10,bomb.raw,bomb.report,false);}
+ if(world.Same())LawnNet::NetPlaySourceSound284(world.app,bomb.particle==108?139:40,bomb.particle==108?1.f:.2f,1.f);
+}
+}
+bool AttachNativeSourceBallistaBomb41(Zombie*z,int raw,int report,uint16_t particle)
+{
+ if(!SpruceEffectCurrent41(z)||raw<0||(report!=-1&&!FusionFindPlant(report))||(particle!=107&&particle!=108))return false;
+ auto*d=GetNativeSourceZombieData(z);if(d->sourceBallistaBombs41.size()==65535)return false;
+ d->sourceBallistaBombs41.push_back({.3f,raw,report,particle});return true;
+}
+bool SetNativeSourceWaterSpray41(Zombie*z,float seconds)
+{
+ if(!SpruceEffectCurrent41(z)||!std::isfinite(seconds)||seconds<0||seconds>5)return false;
+ auto&s=GetNativeSourceZombieData(z)->sourceWaterSpray41;
+ if(!s.present)s={true,false,seconds,10.f};else s.liveRemaining=seconds;return true;
+}
+bool NativeSourceWaterSpray41Pending(const Zombie*z)
+{const auto*d=GetNativeSourceZombieData(z);return d&&d->sourceWaterSpray41.present&&!d->sourceWaterSpray41.active;}
+bool ActivateNativeSourceWaterSpray41(Zombie*z)
+{
+ if(!SpruceEffectCurrent41(z))return false;auto&s=GetNativeSourceZombieData(z)->sourceWaterSpray41;
+ if(!s.present||s.active)return false;s.active=true;return true;
+}
+void UpdateNativeSourceSpruceEffects41(Zombie*z)
+{
+ if(!SpruceEffectCurrent41(z)||z->mBoard->mPaused||z->mBoard->mTimeStopCounter||z->mApp->mGameScene!=SCENE_PLAYING)return;
+ const SpruceEffectWorld41 world(z);auto*d=GetNativeSourceZombieData(z);
+ auto& water=d->sourceWaterSpray41;
+ if(water.present){float& clock=water.active?water.coolRemaining:water.liveRemaining;clock-=.01f;
+  if(clock<0||d->beforeDying||GetNativeFusionZombieStatus(z)==1)water={};}
+ // AddComponent creates independent components. Remove each BEFORE callback;
+ // newly attached components from recursive damage are not consumed this pass.
+ const size_t initial=d->sourceBallistaBombs41.size();
+ for(size_t i=initial;i>0;--i){z=world.Get();if(!z)return;d=GetNativeSourceZombieData(z);
+  if(i>d->sourceBallistaBombs41.size())continue;auto bomb=d->sourceBallistaBombs41[i-1];bomb.remaining-=.01f;
+  if(bomb.remaining>=0){d->sourceBallistaBombs41[i-1]=bomb;continue;}
+  d->sourceBallistaBombs41.erase(d->sourceBallistaBombs41.begin()+i-1);ExplodeSourceBallista41(z,bomb);}
 }
 
 }

@@ -1,0 +1,93 @@
+{
+  "id": 87,
+  "enumName": "Bullet_firePea_super",
+  "binding": {
+    "id": 87,
+    "enumName": "Bullet_firePea_super",
+    "resourceKey": "Bullet/Prefabs/Bullet_firePea_super",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_firePea_super.prefab",
+    "prefabSha256": "94e05c84ba2e33a8c5b912f82a8c2fe965b50295943085924c36b4604588a5c1",
+    "prefabGuid": "6fccffe10fe82aa4b90c51845e13a046",
+    "rootBindings": [
+      {
+        "className": "Bullet_firePea_super",
+        "parentClass": "Bullet_pierce",
+        "scriptGuid": "397c66a78ec0eb11e7c267111807462c",
+        "script": "Scripts/Assembly-CSharp/Bullet_firePea_super.cs",
+        "scriptSha256": "628d2bf4286aa70cbc66dfe951aae3811206fa6a1fb370330ffc8fc88264643f",
+        "scriptMetaSha256": "01edd4763df0050ef57b78e68e627e28f69937709e75f175964f0bb40cb119e2",
+        "componentFileId": 114243736805655561,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_firePea_super",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/87",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "b9eba0aaf0979e6e5f27029cc0e72ca2ca29e10616c4c29d4877b16206e74450",
+  "nodes": 4,
+  "sprites": 3,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [
+    {
+      "id": 1102730242686860875,
+      "name": "FirePeaIdle",
+      "clip": "FirePeaIdle",
+      "speed": 1.0,
+      "speedParameterActive": false,
+      "speedParameter": ""
+    },
+    {
+      "id": 1102724804207875695,
+      "name": "stop",
+      "clip": "stop",
+      "speed": 1.0,
+      "speedParameterActive": false,
+      "speedParameter": ""
+    }
+  ],
+  "clips": [
+    "FirePeaIdle",
+    "stop"
+  ],
+  "rootNodes": [
+    {
+      "name": "Bullet_firePea_super",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 21,
+  "seconds": 0.2376759999897331
+}

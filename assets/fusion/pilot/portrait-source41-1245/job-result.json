@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1245,
+  "role": "preview",
+  "prefab": "Resources/Plants/SunShroom/BigSunShroom/BigSunShroompreview.prefab",
+  "output": "models/a7d390c454e754c4a7741d6f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "568b344386c3490b1ef67283c533ce2ad7e5f084fb0182a46f157de06f708906",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.15373589983209968
+}

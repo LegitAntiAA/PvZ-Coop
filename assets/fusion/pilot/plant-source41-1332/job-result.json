@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1332,
+  "role": "runtime",
+  "prefab": "Resources/Plants/CherryBomb/DoomCherry/DoomCherryprefab.prefab",
+  "output": "models/cbee55509a8265d375e0da81",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "95": 1,
+    "50": 1,
+    "61": 2,
+    "114": 1,
+    "212": 10
+  },
+  "status": "StrictArt",
+  "modelSha256": "90ed5cd2e2617dd530602735a905554598f8a8888a1e72dac6c843e67d2d5919",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 10,
+  "clips": 2,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 1.5972462000790983
+}

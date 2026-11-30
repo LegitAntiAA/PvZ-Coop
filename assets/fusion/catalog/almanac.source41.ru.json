@@ -165,6 +165,14 @@
       "sourceFieldsSha256": "120aab34e57956824f3a114b6ef19b9c6f2cc442f1775e4ff6eeee7182f9ff17"
     },
     {
+      "id": 20,
+      "name": "Фонарик",
+      "info": "Освещает область, позволяя видеть сквозь туман на поле, и немного повышает уровень освещения.\n\n<color=#3D1400>Особенности:</color><color=red>Рассеивает туман.</color>\n<color=#3D1400>Уровень освещения:</color><color=red>Повышает освещение клеток в области 3×3 на 1.</color>",
+      "introduce": "<color=#3D1400>Фонарик бросает вызов науке, просто делая своё дело. Другие растения поглощают свет и выделяют кислород, а Фонарик поглощает темноту и выделяет свет. На вопросы об этом он отвечает осторожно: «Я бы не называл это колдовством. И никакими тёмными силами я не пользуюсь. Я просто... Пожалуй, я уже сказал достаточно».</color>",
+      "cost": "Стоимость:<color=red>25</color>\nПерезарядка:<color=red>15 с</color>",
+      "sourceFieldsSha256": "f44652a5ac949ebdb66a416fd931015ca12c64f2171bce17ee27f17987c86401"
+    },
+    {
       "id": 21,
       "name": "Кактус",
       "info": "Стреляет колючками по наземным и воздушным целям. Урон: 20 каждые 1,5 с. В первую очередь выбирает воздушных зомби.",
@@ -195,6 +203,14 @@
       "introduce": "Тыква только что закончила свою подработку. «Честно говоря, это было довольно весело, — усмехается она. — Но кто-нибудь объяснит, зачем в меня всё время набивали конфеты и свечи?»",
       "cost": "Стоимость: 125\nПерезарядка: 30 с\n",
       "sourceFieldsSha256": "70defa5e4dd99780d388891433aca2abe3400bcff05faac1b8e93a4e692b73de"
+    },
+    {
+      "id": 25,
+      "name": "Магнитогриб",
+      "info": "Притягивает железные предметы, которые носят зомби.\n\n<color=#3D1400>Особенности:</color><color=red>Притягивает железные предметы.</color>\n<color=#3D1400>Магнитная система:</color><color=red>Если на одной из 8 соседних клеток есть другое магнитное растение, оба входят в одну магнитную систему. В каждой системе может быть сколько угодно растений.</color>",
+      "introduce": "<color=#3D1400>Всем любопытно: почему Магнитогриб продолжает что-то переваривать, если притянутая железяка уже пошла на скрещивание? «Я не бездельничаю! — сердится он. — Меня просто оглушило прилетевшим железом!»</color>",
+      "cost": "Стоимость:<color=red>100</color>\nПерезарядка:<color=red>7.5 с</color>",
+      "sourceFieldsSha256": "918dda42eea2ab32107e746ba37b788caa7e64ae4386b39e8d13e60b313a6627"
     },
     {
       "id": 26,
@@ -301,12 +317,188 @@
       "sourceFieldsSha256": "2bdcbd55449e5f3b2892f2c13ad9e861eb89327571c47734696390c508095849"
     },
     {
+      "id": 212,
+      "name": "Jack-in-the-Box",
+      "info": "The Jack-in-the-Box can fuse with certain plants, allowing them to generate or defend against Jack-in-the-Box explosions.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "introduce": "<align=left><color=black>Surprise, shock, panic; the Jack-in-the-Box zombie couldn't tell them apart, and so, this terrifying box was created.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "e1c3cd23798271a41388cbc116eef818b1bb11353ef47f1342fa8544a1ab842f"
+    },
+    {
+      "id": 213,
+      "name": "Pickaxe",
+      "info": "The Pickaxe can fuse with certain plants, enabling them to block Digger Zombies from progressing or attack zombies while being concealed underground.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "introduce": "<align=left><color=black>This pickaxe belonged to a Digger Zombie whose application for a mining license was rejected. Unbeknownst to that poor, honest, brainless fellow, his peers were all still mining without licenses.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "baa5e34da29521d09c327601e6d1807026a0233fda8c803f90e1dc5b1ca6a511"
+    },
+    {
+      "id": 214,
+      "name": "Chrono Core",
+      "info": "The Chrono Core can fuse with certain plants, letting them inherit the powers of chronoshift.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "introduce": "<align=left><color=black>WARNING: It is best not to touch this object. While it appears to be a small fake black hole, it still possesses an unforgiving event horizon.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "dfe79f279c3f4a7996d8d9c175346c07d6fc556d3c8923a15b294e12554e1151"
+    },
+    {
+      "id": 215,
+      "name": "Mecha Fragment",
+      "info": "The Mecha Fragment can fuse with Wall-nut, allowing it to absorb damage for nearby plants.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "introduce": "<align=left><color=black>The reason this fragment was able to fall off and be picked up is because it was wasn't installed properly in the first place. This faulty construction work is precisely the reason Mecha-nut Zombies are prone to breaking down.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "89ad7fd629d1a3e536527eea473adfbe67d1f8507ab5483b63ccbad7bc44771f"
+    },
+    {
+      "id": 216,
+      "name": "Giga Mecha Fragment",
+      "info": "The Giga Mecha Fragment can fuse with Wall-nut, granting it a massive amount of HP and allowing it to absorb damage for nearby plants.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.",
+      "introduce": "<align=left><color=black>While the new Giga Mecha Fragments vastly improved performance across the board compared to their predecessor, sales remained sluggish; rumors from competitors claimed the new fragments were merely made of plastic. This issue was only resolved with Gfishtus Corps releasing a statement proving the fragments were made from \"brain matter\".</color>",
+      "cost": "",
+      "sourceFieldsSha256": "989416f4bc1f4909e7292b5cf366ff45ca529dfcb03a4d87d15ff84335a21bd7"
+    },
+    {
+      "id": 224,
+      "name": "Bucket",
+      "info": "The Bucket can fuse with certain plants, making them hard as iron.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.\n<color=black>•</color> Plants with Bucket in their recipe have higher toughness and take half damage from explosive cherries.</color>",
+      "introduce": "<align=left><color=black>Ever since the first bucket was made, it has found many unusual uses: armor, fusion materials, roadblocks, and more. Yet despite all that, it has never once been used as an actual bucket.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "97bb7e61bb33f903d56e156332b7f2cc63607e565dc32a60e18b077403b4fbc6"
+    },
+    {
+      "id": 225,
+      "name": "Football Helmet",
+      "info": "The Football Helmet can fuse with certain plants, making them hard as steel.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.\n<color=black>•</color> Plants with Football Helmet in their recipe have higher toughness and take half damage from explosive cherries.</color>",
+      "introduce": "<align=left><color=black>\"You can find these things everywhere on a football field,\" the plants say. But the Football Gatling replies solemnly: \"This helmet is special, because its former owner truly understood football.\"</color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "b182f12bd6c59f9733adfc7a0dcf0ad95ff8a14bab477ccc17cd8766cd7f0883"
+    },
+    {
+      "id": 230,
+      "name": "Lumo-shroom: Lumo-sun",
+      "info": "Lumo-sun is a Sun-shroom living in symbiosis with lumoflies, its sun drops are worth a little more.\n\n<color=blue>PvZ: Symbiosis Collab Plant</color>\n<color=black>Sun Output: </color><color=#8B0000>20→35/25s\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Sun-shrooms convert into Lumo-shrooms, gaining the <u>Lumo-sun</u> ability after 150s if their tile's Lumos Level is 1 or higher. Each additional Lumos Level accelerates the conversion by 100%.\n<color=black>•</color> Lumo-sun: Produces Lumo-sun, which is worth 20 each (35 when grown up).</color>",
+      "introduce": "<align=left><color=black>The first time Lumo-shroom saw a lumofly as a child, she was captivated. The flickering lights in the grass: a life so beautiful yet fleeting, like lamps or stars, painting the night sky with dreams. Perhaps that's why she looks at the lumo-suns she produces with joy instead of distaste.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sun-shroom + Lumos Level</color>\n",
+      "sourceFieldsSha256": "c25ad0dcb06bfacf3a1879919c6c72ef23d400c73d6b2757b750749773ef1b2d"
+    },
+    {
+      "id": 231,
+      "name": "Lumo-shroom: Lumo-sprite",
+      "info": "Lumo-sprite is the second form of Lumo-shroom, it gives zombies that bite it their own Lumo-sprites!\n\n<color=blue>PvZ: Symbiosis Collab Plant</color>\n<color=black>Sun Output: </color><color=#8B0000>20→35/25s\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> After an additional 150s under Lumos, Lumo-shrooms gain the <u>Lumo-sprite</u> ability. Each additional Lumos Level accelerates upgrades speed by 100%.\n<color=black>•</color> Lumo-sprite: When a zombie bites a Lumo-shroom, 1 Lumo-sprite starts to follow that zombie (2 if grown up). Each time a followed zombie takes damage, 1 Lumo-sprite flies off and produces a small Lumo-sun. When the zombie dies, all Lumo-sprites following it are released, dropping an equal number of Lumo-suns. A zombie can have up to 20 Lumo-sprites following it at once.</color>",
+      "introduce": "<align=left><color=black>It wasn't until she heard the story of \"decayed grass giving birth to lumoflies\" that Lumo-shroom understood why her friends never seemed sad when parting. To them, each cycle was a grand reunion, not the end of life. \"We are destined to part, but we are also destined to meet again.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Lumo-shroom + Lumos Level</color>\n",
+      "sourceFieldsSha256": "2fbaa40f78c5aecbda66e3f0b01be2bb6eb0582a78eb30fe085fa04f552caad4"
+    },
+    {
+      "id": 232,
+      "name": "Lumo-shroom: Lumo-burst",
+      "info": "Lumo-burst is the third form of Lumo-shroom, it explodes into many Lumo-sprites when eaten!\n\n<color=blue>PvZ: Symbiosis Collab Plant</color>\n<color=black>Sun Output: </color><color=#8B0000>20→35/25s\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> After yet another 150s under Lumos, Lumo-shrooms finally gain the <u>Lumo-burst</u> ability. Each additional Lumos Level accelerates upgrades speed by 100%.\n<color=black>•</color> Lumo-burst: When a Lumo-shroom dies, all zombies in a small radius are followed by five Lumo-flies (increased range when grown up).</color>",
+      "introduce": "<align=left><color=black>\"If you look up and see the fireflies swarming, that's me, back by your side.\" Lumo-shroom never feared death. Born of decayed grass, shining at summer's end, she embraces a final, resolute brilliance to ignite the symphony of rebirth. As night falls, silence spreads, the wheel of yin and yang turns, and the cycle endures forever.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Lumo-shroom + Lumos Level</color>\n",
+      "sourceFieldsSha256": "1fcc93cdb08855984fe5a87ca17accbc48f5dd6cef9cf821bda50949b0f5147e"
+    },
+    {
+      "id": 234,
+      "name": "Diamond Mine",
+      "info": "Diamond Mine is a Mine that's as hard and as rare as diamonds.\n\n<color=#4A2900>Usage Condition: Odyssey: Randomized | Easter Egg plant with very rare chance of appearing</color>\n<color=black>Toughness: </color><color=#8B0000>32000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Anti-crush, takes no more than 200 damage per hit.\n<color=black>•</color> Produces 500 points on damage phase transitions and on death.</color>",
+      "introduce": "<align=left><color=black>\"I was always a weakling growing up, no match for zombies, and nobody wanted to play with me,\" said Diamond Mine. \"But now, wrapped in diamond, I'm strong—and ready to fight back.\" He really needs to, though—he's already racked up quite the tab with Marigold.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1f933e7b578e68f4c8c1b4164bfc552aee28d0e93d3014dc29d93820a5f1f277"
+    },
+    {
+      "id": 238,
+      "name": "Chrysanctum",
+      "info": "Chrysanctum grants nearby plants temporary invincibility!\n\n<color=blue>PvZ: Ultimate Collab Plant</color>\n<color=black>Special: </color><color=#8B0000>\nDisappears 2s after planting. Grants all plants in a 3×3 area 6s of immunity to all damage and crushing.</color>",
+      "introduce": "<align=left><color=black>Chrysanctum loves the snowy plains—every second here is rewarding and joyful. After all, he'd never seen snow before.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "883bb3152b3bc4a1e659d5b6d547f0cacf2257955778f126997f5ec396f92958"
+    },
+    {
+      "id": 240,
+      "name": "Obsidian Barley",
+      "info": "Obsidian Barley is a sleek, obsidian-like version of Barley that periodically transforms into a random Odyssey plant.\n\n<color=#4A2900>Usage Conditions: Replaces Barley in Odyssey: Adventure</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Transforms into a random Ultimate plant every 30s (excluding Avarice-shroom)</color>",
+      "introduce": "<align=left><color=black>The Obsidian Barley statue in the garden is rumored to be the result of a plants' building game gone rogue. \"Who knows,\" says Obsidian Barley with a chuckle. \"I think they saw me as the ultimate 'Build & Guess' challenge long before I arrived. But hey, I don't mind — who wouldn't want more chances to show off their looks?\"</color>",
+      "cost": "Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>60s</color>\n",
+      "sourceFieldsSha256": "bd047d73d6f0d22b98cd186c93c77a041998a17836eb3349242581ccf7fe932a"
+    },
+    {
+      "id": 241,
+      "name": "Ледяной боб",
+      "info": "Ой↑-ой↓!\n\n<color=#3D1400>Условие использования:</color><color=red>Пройти «Ореховый бильярд 1».</color>\n<color=#3D1400>Особенности:</color><color=red>Неуязвим, зомби не выбирают его целью. Занимает воздушный слой клетки: относится к растениям-спутникам и не делит клетку с другими спутниками, кроме спутника, сопутствующего Тыкве. Усиливает ледяных стрелков под собой: они выпускают полярные горошины, урон и накопление заморозки ×2.</color>",
+      "introduce": "<color=#3D1400>Как крохотный волшебный боб создаёт вокруг такой холод? «Знаете, почему Рогоз чихает за стиркой? — спрашивает Ледяной боб. — Потому что стирает шерстяную кофту. Кошачью шерсть, понимаете?»</color>",
+      "cost": "Стоимость:<color=red>125</color>\nПерезарядка:<color=red>30 с</color>",
+      "sourceFieldsSha256": "c67a1d1d24c573fb2cf3028cd8450006f362ee97fdca5fb5748e635d073dddf1"
+    },
+    {
+      "id": 249,
+      "name": "Звездофрукт-мечник",
+      "info": "Гость из далёких краёв. Думаю, вы захотите с ним подружиться.\n\n<color=#3D1400>Урон:</color><color=red>200*5+30*20/6 с</color>\n<color=#3D1400>Особенности:</color><color=red>При каждой атаке выпускает 5 мечей с неограниченным пробитием и уроном 200. Кроме того, наносит зомби в пределах соседней клетки 20 ударов общим уроном 600.</color>",
+      "introduce": "<color=#3D1400>«Прошёл с боями тысячи вёрст, одним мечом сдержал несметное войско». Звездофрукт-мечник больше всего любит выпить и почитать стихи. Своим мастерством косплея он очень доволен. «Мой меч никогда не видел крови — ведь это всего лишь украшение».</color>",
+      "cost": "Стоимость:<color=red>325</color>\nПерезарядка:<color=red>30 с</color>",
+      "sourceFieldsSha256": "1eb6b85b15f2e15b0d77b40a78433a4aca7552345105d75daf851da668461cd5"
+    },
+    {
+      "id": 253,
+      "name": "Ячмень",
+      "info": "Ячмень каждые 30 с превращается в случайное растение.\n\n<color=#3D1400>Особенности:</color><color=red>Каждые 30 с превращается в случайное растение.</color>",
+      "introduce": "<color=#3D1400>Ячмень называет себя мастером на все руки. Другие растения считают его обычным статистом: в конце концов, всю работу всё равно делают другие, разве нет?</color>",
+      "cost": "Стоимость:<color=red>50</color>\nПерезарядка:<color=red>30 с</color>",
+      "sourceFieldsSha256": "d07fee1f48e45875066984d889ef7a68160fd8acd9755e2382b63a724845298e"
+    },
+    {
+      "id": 254,
+      "name": "Пламенный лотос",
+      "info": "Пламенный лотос поглощает снаряды и производит солнце.\n\n<color=#3D1400>Прочность:</color><color=red>1200</color>\n<color=#3D1400>Особенности:</color><color=red>Каждый поглощённый снаряд отнимает 200 здоровья и даёт 25 солнца. После смерти оставляет удобрение.</color>",
+      "introduce": "<color=#3D1400>Пылкий маленький цветок не грезит о славе лучшего производителя солнца. Пламенный лотос собиралась устроиться Подсолнухом, пока не выяснила, что начинает светиться только после укусов. Все винят факел у неё на голове. Лишь сама она уверена: дело в её пламенном взгляде.</color>",
+      "cost": "Стоимость:<color=red>125</color>\nПерезарядка:<color=red>50 с</color>",
+      "sourceFieldsSha256": "d327c5b68023d804dd81c6546c9a09eb33a8fb8b088768e4aff759f7c1f00589"
+    },
+    {
+      "id": 303,
+      "name": "Mimic-rye",
+      "info": "Mimic-rye regularly transforms into nearby offensive or defensive plants, growing stronger through mimic-ry'e'.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Every 30s, transforms into a random plant within a 3×3 area.\n<color=black>•</color> Gains +100% attack and +50% max HP on the first successful transformation; each subsequent transformation grants an additional +30% attack and +20% max HP.\n<color=black>•</color> Can transform into: non-flying plants whose damage is not 0 or toughness exceeds 300, excluding pumpkins, lily pads, pots, and other barley-type plants (and their transformations).</color>",
+      "introduce": "<align=left><color=black>Mimic-rye is a master of imitation. Ever since joining a imitation show, even the originals he mimicked could only take second place.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ec47f8b3fe3f330d1104206c171fdde818c82ba3949f84d67ecc56fc8904839b"
+    },
+    {
+      "id": 304,
+      "name": "Enlightened Solarnova",
+      "info": "Enlightened Solarnova forges her produced sun and nearby projectiles into solar judgments that rain down from above, causing area explosions.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Sun Output: </color><color=#8B0000>50/3s</color>\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When producing sun, if zombies are present, converts the sun into a solar judgment and fires it at the nearest zombie.\n<color=black>•</color> When firing a solar judgment, absorbs plant-side projectiles within a 1.5-tile radius, gaining +2% damage per projectile absorbed.\n<color=black>•</color> Solar Judgments: Falls from the sky, dealing AoE damage (1.5-tile radius) and dropping 50 sun; can target flying zombies.\n<color=black>Ultimate: </color>Costs 16000 Coins; fires 1 solar judgment at every zombie present.</color>",
+      "introduce": "<align=left><color=black>Legend says she once served the Sun itself, carrying its fiercest light within her radiant bloom. When danger draws near, Enlightened Solarnova turns that blessing into judgment - every beam of sunlight she fires is a decree of holy fire.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b78b2f9cb19a95565d2ca806aea80caf22b4ea46711a38c7cc6235a2ae1af0f5"
+    },
+    {
+      "id": 308,
+      "name": "Bedrock Tall-nut",
+      "info": "An indestructible Tall-nut; its resilience exists in a realm far beyond normal standards.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Toughness: </color><color=#8B0000>640000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Tall plant, anti-crush.\n<color=black>•</color> Immune to damage and mining progress. Can still be affected by insta-kill mechanics and the curse effect.</color>",
+      "introduce": "<align=left><color=black>When Bedrock Tall-nut awoke from his slumber, the world before him was vastly different from the one he remembered. He had no idea how long he had slept, recalling only that he seemed to have been moved around frequently during his nap. Later, while chatting with other plants in the garden, he learned that he had been resold as an ancient artifact during the centuries he had slept through.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "39f1e26b3ecb805f81408318897f58532bde1773073046c3e4d1b45e2ebfe1ac"
+    },
+    {
+      "id": 310,
+      "name": "Ultra Mecha-nut",
+      "info": "Possesses a massive body that absorbs damage for all plants on the lawn, and heals itself when other plants are healed.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Toughness: </color><color=#8B0000>64000</color>\n<color=black>Damage Cap: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Titan and tall plant, anti-crush.\n<color=black>•</color> Max HP can exceed toughness.\n<color=black>•</color> Absorbs damage for all plants across the field. Heals itself by the same amount whenever other plants on the field heal, and heals ×10 the amount from metal objects compared to Giga Mecha-nut.</color>",
+      "introduce": "<align=left><color=black>The Ultra Mecha-nut is a plant you can spot from across the lawn. Rumor has it that it was once modified by Dr. Edgar, though he himself doesn't seem to recall the event. Meanwhile, with the help of his fellow Wall-nuts, his renewable energy business has officially gone public under the stock ticker \"NUTS\".</color>",
+      "cost": "",
+      "sourceFieldsSha256": "e08bcd6545540b5ed49819c52899dbcb0ce31d6ae5cb8bcf888d2d67875ac2ed"
+    },
+    {
       "id": 363,
       "name": "Breeze Blover (TD)",
       "info": "Breeze Blover chills zombies accross the entire lawn for a limited time, and converts Snow Peas to Polar Peas!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Deals 1 damage and applies 20 Cryo points to all zombies on the lawn. Can target air.\n<color=black>•</color> Converts all snow peas on screen to polar ice peas.</color>",
       "introduce": "<align=left><color=black>Breeze Blover is a -4°C air conditioner. When his chilly breeze blows, it feels like stepping straight into winter. Even Snow Pea is frozen, the cold wind actually froze his own projectiles. What could possibly be colder than that? Answer: The atmosphere after Coldsnap Bean's told one of his totally tone deaf jokes.</color>",
       "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
       "sourceFieldsSha256": "ba2a6a283b307e122ddb2e1d770be8bf58f54476269f885b5872e21ef11bd59f"
+    },
+    {
+      "id": 900,
+      "name": "Гипноимператор",
+      "info": "Каждые 30 с призывает сильного зомби сражаться за вас.\n\n<color=#3D1400>Условие использования:</color><color=red>Режим «Путешествие».</color>\n<color=#3D1400>Особенности:</color><color=red>Укусивший его зомби становится загипнотизированным, не более 5 раз. Каждые 30 с призывает одного союзного зомби: Высокого ореха-футболиста, Вишнёвого газетчика без газеты, усиленного ледозаливщика или Зомби-учёного; в воде призывает механического дельфина. Смерть Гипнокоролевы в области 3×3 вызывает дополнительный призыв.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Гипногриб+Гипногриб</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Армия из бобов: интервал призыва сокращается до 10 с; открывается разновидность Гипнокоролева.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>Отборное войско: позволяет призывать ультимативных зомби.</color>",
+      "introduce": "<color=#3D1400>Гипноимператор любит своих товарищей-зомби. «Они очень помогли мне на пути к императорскому титулу», — говорит он. Другие растения от этих могучих зомби дрожат от страха, но Гипноимператор об этом даже не подозревает.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5938db8252ed5970a77a10fdfc19f5186b5348194f05d13388469d3948ecdc8b"
     },
     {
       "id": 902,
@@ -325,6 +517,22 @@
       "sourceFieldsSha256": "2b71f7a9c03bbb2abec5860f4403cb34fb2c155430ce9fc019fd3d8eda3711d0"
     },
     {
+      "id": 911,
+      "name": "Ультимативная лазерная Тыква",
+      "info": "Создаёт Ультимативные лазерные дроны для атаки зомби.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Урон:</color><color=red>200/1 с (спутник), 200/1.5 с (Ультимативный лазерный дрон)</color>\n<color=#3D1400>Прочность:</color><color=red>16000</color>\n<color=#3D1400>Особенности:</color><color=red>Появляется с 1 спутником, атакующим по всему полю. Затем каждые 30 с создаёт Ультимативный лазерный дрон в области 3×3 и превращает одну Многофункциональную Тыкву из своей магнитной системы в Ультимативную Тыкву; последнюю не превращает. При связи с Многофункциональной Тыквой получает её эффекты. Созданный лазерный дрон заменяет имеющийся клеверный шар.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Супертыква+Магнитный Клевер-вентилятор</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Триединство: число спутников повышается до 3.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>Лазерные лучи: сила атаки спутников x3.</color>",
+      "introduce": "<color=#3D1400>«Магнитогриб невероятно силён: композитная броня, электромагнитные катапульты и плазменные пушки появились почти через век после первых авианосцев», — говорит Ультимативная лазерная Тыква. Остальные завидуют её фантастическому оснащению. Только Магнитогриб знает, что ей просто прилетело метеоритом Ультимативного Звездофрукта-императора.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "3d2497686d11fcb624de6e8af3f35745f4495d294a96c7784dcb64e20dca2ea8"
+    },
+    {
+      "id": 912,
+      "name": "Ультимативный лазерный дрон",
+      "info": "Стреляет пробивающими лазерными лучами.\n\n<color=#3D1400>Урон:</color><color=red>200/1.5 с (растение), 200/1 с (спутник)</color>",
+      "introduce": "<color=#3D1400>Спасибо Ультимативному Звездофрукту-императору — теперь у нас целый набор нового оснащения! Взгляните: композитная броня, электромагнитный высокоскоростной пропеллер, плазменная пушка... Погодите! Нет! Моя любимая ваза!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "e962db96b813eaa80af7048fc5c158d574217e608db941a18ccce09b09d2c3d5"
+    },
+    {
       "id": 913,
       "name": "Ультимативный обсидиановый Высокий орех",
       "info": "Защита в 4 раза выше, чем у обычного Высокого ореха.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Прочность:</color><color=red>32000</color>\n<color=#3D1400>Особенности:</color><color=red>Каждые 15 с восстанавливает 1500 здоровья. Выдерживает наезд машин; урон за одно попадание не превышает 200. Каждый полученный урон поровну распределяется между всеми Ультимативными Высокими орехами на поле. Останавливает и зомби с воздушными шарами.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Ледяной Высокий орех+Огненный Высокий орех</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Плечом к плечу: принимает урон за растения слева и справа.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>Закалённый льдом и пламенем: эффект Ледяного гриба восстанавливает 10000 здоровья, а Халапеньо — всё здоровье.</color>\n<color=#3D1400>Синергия:</color><color=red>Я — легенда: когда получены все улучшения Ультимативного вишнёвого бога войны и Ультимативного обсидианового Высокого ореха, может выпасть золотое улучшение синергии. Если оба растения одновременно на поле, атаки бога войны наносят урон по области, его здоровье больше не ограничено сверху, а обсидиановый Высокий орех получает дополнительно 90% снижения урона.</color>",
@@ -341,6 +549,38 @@
       "sourceFieldsSha256": "47fe72c5566f0328deb040cda8f25a3f5f2f81b2b8507c6627713619d2b88b0f"
     },
     {
+      "id": 917,
+      "name": "Гипнокоролева",
+      "info": "Призывает Вишнёвого газетчика сражаться за вас.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Особенности:</color><color=red>Разновидность Гипноимператора; переключается с помощью Гипногриба и Вишнёвой бомбы. Обладает его свойствами, но призывает только Вишнёвого газетчика без газеты. Призываемого в воде ультимативного зомби заменяет снежный всадник с вишнёвым пулемётом. Смерть Гипноимператора в области 3×3 вызывает дополнительный призыв.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Гипноимператор+Вишнёвая бомба</color>",
+      "introduce": "<color=#3D1400>Подданным Гипноимператора любопытно, почему их правитель выбрал такую крошечную королеву. «Она моя наставница и когда-то спасла мне жизнь, — отвечает он. — А почему именно королева... посмотрите сами». Репортёр-Гипногриб оборачивается и видит, как Гипнокоролева вишнями разносит толпу грибов, признававшихся императору в любви.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a7a8fca1ed22377db4e8a071461b58c91ef46ecf477f702b2f0c6ff75bfcc62f"
+    },
+    {
+      "id": 918,
+      "name": "Пепельный Трёхстрел",
+      "info": "Ждёт своего возрождения.\n\n<color=#3D1400>Условие использования:</color><color=red>Режим «Путешествие».</color>\n<color=#3D1400>Особенности:</color><color=red>Халапеньо превратил его в пепел. Больше не может атаковать.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Обугленный Трёхстрел+Халапеньо</color>",
+      "introduce": "<color=#3D1400>Пламя пожирает остатки тела, жар испытывает последнюю волю. Жизнь тлеет, словно гаснущая свеча на ветру, а каждый вдох пронзает болью, будто тысячи стрел. Но посмотрите: Пепельный Трёхстрел всё ещё стоит на земле! Он верит, что сияние, оставшееся в глубине тела, обретёт вечность в самом грандиозном взрыве и расцвете. </color>",
+      "cost": "",
+      "sourceFieldsSha256": "ed6c003d6ada800d496bcff6398415bfc369a067d6462828bd8c138fb10d4652"
+    },
+    {
+      "id": 919,
+      "name": "Огнерождённый Трёхстрел",
+      "info": "Возрождение в огне!\n\n<color=#3D1400>Условие использования:</color><color=red>Режим «Путешествие».</color>\n<color=#3D1400>Урон:</color><color=red>160x3/1.5 с</color>\n<color=#3D1400>Особенности:</color><color=red>При появлении и смерти вызывает пламя по всему полю. Снаряды накладывают «Перегрев» и пробивают цели до 3 раз. Могут пройти через Ультимативный огненный Кабачкопень, удваивая урон.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Пепельный Трёхстрел+Халапеньо</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Жгучая ярость: огненные горошины накладывают «Перегрев», а его усиление урона повышается с 50% до 150%.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>«Сто шагов — стрела»: пули Огнерождённого трёхстрела не теряют пробитие; число пробиваемых целей не ограничено.</color>",
+      "introduce": "<color=#3D1400>Никто не знал, способен ли огонь действительно дать растению новую жизнь. Это была лишь легенда: все, кто за ней устремлялся, обращались в пепел. Пока он сам не стал новой легендой. «Я не знаю, сколько раз придётся пройти через пламя. Но ради них я обязан добиться успеха».</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9e9d02d81a0ecfe3b8c6e81610023043a04f6106309a73e78461fcd087f33f8c"
+    },
+    {
+      "id": 922,
+      "name": "Ультимативная тыква магнитного взрыва",
+      "info": "Периодически создаёт вишнёвых спутников для атаки зомби. Невосприимчива к взрывным вишнёвым снарядам и восстанавливает от них здоровье.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Прочность:</color><color=red>16000</color>\n<color=#3D1400>Особенности:</color><color=red>Разновидность Ультимативной лазерной Тыквы; переключается с помощью Кактуса и Вишнёвой бомбы. Больше не производит стационарных дронов. Вишнёвые взрывы не ранят её, а лечат так же, как Вишнёвый орех. Сопутствующий спутник становится самолётиком-смертником со взрывом Вишнёвой бомбы; после взрыва восстанавливается через 30 с.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Ультимативная лазерная Тыква+Вишнёвая бомба</color>",
+      "introduce": "<color=#3D1400>Вишня? Тыква? Или новый вид после скрещивания? Для Ультимативной тыквы магнитного взрыва это неважно. Она хочет лишь угощать детей вкусными вишнями на Хэллоуин, а злодеев — вишнёвыми бомбами.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "dc8c34bc477b934d3b1d153cd8a360fba8b37c4dfefb3e469448410bf3f61294"
+    },
+    {
       "id": 923,
       "name": "Рубиновый Зонтолист",
       "info": "Условие использования: режим «Путешествие», модификатор изумрудного зонтолиста.\nПрочность:4000. Отражает снаряды зомби, кроме трезубцев, и получает на90% меньше урона. Не усиливает навесные снаряды и не притягивает трезубцы. Отражение взрывной вишни, раздражённого снаряда Судьбы и снежка отнимает200/200/50 прочности. Модификатор: бесплатная автоматическая особая способность с перезарядкой7,5с.",
@@ -349,12 +589,28 @@
       "sourceFieldsSha256": "53f4da413d25708ff686876968db296bf345cdf76295ab2302fa9d2b29ea11ca"
     },
     {
+      "id": 924,
+      "name": "Ультимативный Гипногриб",
+      "info": "Обладает сильнейшим гипнозом.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Урон:</color><color=red>80/2 с</color>\n<color=#3D1400>Особенности:</color><color=red>Снаряд наносит урон по площади радиусом 1 клетка без ослабления. Его можно есть бесконечно: каждый раз он гипнотизирует зомби. Нажатие с железным предметом даёт 1 уровень заряда и 30 с заряженного состояния, максимум 2 уровня. При 1 уровне выпускает 2 снаряда за атаку, при 2 — 4. Каждое растение магнитной системы даёт снарядам +5% урона.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Супергипногриб+Гипномагнитогриб (порядок не важен)</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Всеобщее спасение: порог здоровья для гипноза снарядами повышается до 100%.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>«Вечный двигатель»: Ультимативный гипногриб всегда на пике, интервал 1 сек</color>",
+      "introduce": "<color=#3D1400>«Красота тоже должна идти в ногу с технологиями, иначе не завоюешь сердца новых господ зомби», — говорит Ультимативный Гипногриб. Она стала изучать магнитные технологии у Магнитогриба и его умелых друзей. В конце концов радионаушники снова сделали её знаменитостью среди зомби.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b4b220f8de4ccff493d8c2186fbb5d1fdb7ef4f5c76abbbdda10981f1dcb7b90"
+    },
+    {
       "id": 925,
       "name": "Ультимативный обсидиановый картофельный орех",
       "info": "Невероятно прочен и способен останавливать зомби-шахтёров.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Прочность:</color><color=red>32000</color>\n<color=#3D1400>Особенности:</color><color=red>Разновидность Ультимативного обсидианового Высокого ореха; переключается с помощью Картофельной мины и Высокого ореха. Блокирует зомби-шахтёров. После каждых 1000 полученного урона до учёта снижения урона вызывает небольшой взрыв Картофельного ореха, наносящий 500 урона зомби в малой области.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Ультимативный Высокий орех+Картофельная мина",
       "introduce": "<color=#3D1400>Обсидиановый картофельный орех невелик, но умеет многое и никогда не боится зомби. Впрочем, забот хватает: квадратные человечки всё время колотят его по голове алмазными кирками.</color>",
       "cost": "",
       "sourceFieldsSha256": "e2dc52242df4281eb2f5c4d052f217b405cd846ec7444396d8b1aabf3b4ff09e"
+    },
+    {
+      "id": 928,
+      "name": "Гриб наваждения",
+      "info": "Переверни ход битвы!\n\n<color=#3D1400>Условие использования:</color><color=red>Режим «Путешествие».</color>\n<color=#3D1400>Особенности:</color><color=red>Гипнотизирует зомби в области обычного Гриба судьбы. При смерти или уходе с поля эти зомби вызывают эффект Гриба судьбы, не оставляя воронки.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Гипногриб судьбы+Гриб судьбы (порядок не важен)</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Управляемый синтез: все взрывы Грибов судьбы перестают оставлять воронки; открывается Гриб алчности.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>Сила толпы: при взрыве призывает 3 загипнотизированных Вооружённых Гаргантюа, а возле каждого загипнотизированного зомби — союзного ледозаливщика.</color>",
+      "introduce": "<color=#3D1400>Всем любопытно, как Гриб наваждения подчиняет себе таких громадин. Бесконечное разрушение должно было погрузить всё в тишину... Но на вопросы она отвечает, одиноко сидя на вершине башни и потягивая вино сновидений: «Уничтожение? Нет. Я лишь позволяю им обрести новую жизнь в иллюзии».</color>",
+      "cost": "",
+      "sourceFieldsSha256": "57cfa6a2546b5e7ac795379788dcb51a4bca8484000fc8ea87c72e8b1b3c7f1d"
     },
     {
       "id": 930,
@@ -373,6 +629,30 @@
       "sourceFieldsSha256": "7a2d9832fab81c4fc18436875bdc74c56839c5d1eac86e48b7c46bf22be993f3"
     },
     {
+      "id": 938,
+      "name": "Гриб алчности",
+      "info": "Она может призывать зомби-предводителей!\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Особенности:</color><color=red>Разновидность Гриба наваждения; переключается с помощью Гриба судьбы и Бархатцев. Через 1.5 с после посадки призывает предводителя по текущей локации и одного Ультимативного Гаргантюа. День — Профессор, ночь — Генерал, бассейн — Гастрольный автомобиль, туман — Неболом (UltimateKirovZombie), крыша 1 — Трезубец, крыша 2 — Клоунский монарх, крыша 3 — «Рыбный шар». Во всех рядах также призывает соответствующих обычных ультимативных зомби. Победа над предводителем даёт много очков, солнца и монет. Победа над обычным ультимативным зомби даёт среднее количество солнца и монет, а также 1 случайную карточку коробки-сюрприза. Призыв доступен только раз за раунд. Это растение не выпадает из случайных коробок-сюрпризов.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Гриб наваждения+Бархатцы</color>",
+      "introduce": "<color=#3D1400>«Страх, подозрения, трусость? Нет! Всё это ничтожно перед алчностью». Гриб алчности небрежно бросает золотую монету и смотрит, как та стремительно падает в бездну. В отличие от Гриба наваждения, подчиняющего сознание, она управляет неискоренимыми желаниями. «Выходи, — медленно произносит она, глядя в глубокую тьму. — Я чувствую тебя. Больше не прячься».</color>",
+      "cost": "",
+      "sourceFieldsSha256": "c44911760394ea35ff4d9fd0c70ce8aef8ec6004522be68dd5a55f246f62cdcf"
+    },
+    {
+      "id": 947,
+      "name": "Lifereaver Spruce",
+      "info": "Cold gathers on spruce leaves, and lotuses bloom in the trees.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>60/0.02s (lasts 5s)</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1/1/15/60 ice charges when affected by snowball/snow trident/Ice-shroom/blizzard respectively. Passively gains 1 ice charge every 5s.\n<color=black>•</color> Fires a boreal reaper saw every 1.5s that turns into a homing shot on hit, with each instance of attack applying Deep Chill, adding 1 Cryo Point, and granting 1 ice charge.\n<color=black>•</color> When ice charge exceeds 50, it depletes to 0 every 5s to heal all plants in a 3×3 area for (ice charge ÷ number of plants)×(0.3×shield + 0.7×HP).\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Boreal reaper saws now last for 15s\n2. Healing is no longer split among plants</color>",
+      "introduce": "<align=left><color=black>At the heart of the tundra stands the Lifereaver Spruce, guardian of the frozen wilds. For years, it has endured unyielding winters, its branches heavy with frost, crowned with delicate lotus blooms. Even when playful newcomers etch runes across its bark, it remains steadfast and unshaken.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Supershooter + Snowbloom Spruce</color>\n",
+      "sourceFieldsSha256": "f1d2fe01967be93c408a7fea1b5ee85582bc03560d8cc7d4c52a0e361efabf9f"
+    },
+    {
+      "id": 954,
+      "name": "Princess Solarnova",
+      "info": "Princess Solarnova generates sun at extreme speed while melting down nearby projectiles. Can either unleash or store her energy on command.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Sun Output: </color><color=#8B0000>50/3s</color>\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Generates Sun and consumes nearby plant projectiles to absorb energy (1 damage = 1 energy). Energy is capped at Attack damage ×4; excess energy is converted to Sun (1 projectile = 5 Sun).\n<color=black>•</color> When energy exceeds Attack damage, fires a solar shot that explodes on impact, dealing 100% Damage in a small area.\n<color=black>•</color> Using a Coffee Bean toggles active/inactive modes. Does not attack in inactive mode.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. When a solar shot hits a zombie, it causes nearby projectiles to explode as well, dealing 10% attack damage\n2. Energy cap ×3, Sun storage amount ×3</color>",
+      "introduce": "<align=left><color=black>Solarnova is princess of the Solaria Kingdom and a world-famous pop idol. Her hit single Dance of the Blazing Sun is so popular that even Dr. Edgar is rumored to own a copy. Despite her fame, she's approachable and loves meeting her subjects and fans, but just don't get too close, or her warmth might burn you.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Torchflower + Golden Sunflower</color>\n",
+      "sourceFieldsSha256": "f9751d73cb11cd046c18088d73b18100ca86694bcf383a2727e6ab4cf9109e37"
+    },
+    {
       "id": 971,
       "name": "Улучшенный пулемётный думогриб",
       "info": "SP Gatling Doom fires Irradiated Shells that inflict extra effects based on status debuffs.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Doom Gatling's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Doom Gatling, inherits its other traits.\n<color=black>•</color> Fires Irradiated Shells that ignore Type 2 armor in rounds of 4 and applies Irradiated debuff. Fires an Ultimate Irradiated Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Irradiated Shell is shot. Ultimate Irradiated Shells deal splash damage over a large area twice.\n<color=black>•</color> Depending on the target's debuffs, gains the following effects:\n- Chilled: Freezes the target for 1s and multiplies the damage of this hit by 4.\n- Enflamed: Triggers an Enflamed explosion dealing the same damage as this hit.\n - Poisoned: Deals extra damage equal to (hit damage × 0.5 × [Poison value]).\n<color=black>•</color> Only Ultimate Irradiated Shell's second explosion triggers the effects above. See Doomwood's entry for extra interactions between Irradiated and other debuffs.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
@@ -389,6 +669,22 @@
       "sourceFieldsSha256": "8265884d9cb9b46d2943377fb019283c3ea93cb17430f3764be9517a62e28f96"
     },
     {
+      "id": 974,
+      "name": "Dyson Magnet",
+      "info": "Dyson Magnet produces metal objects in accordance to the size of its magnetic system, while granting damage bonuses and healing to magnetic plants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Tesla Magnet's Modifier</color><color=black>\nSun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Tesla Magnet.\n<color=black>•</color> Produces a random metal object every 30s (10s for initial production) and recovers 500 HP on production. Drag a metal object on it and it will produce 25 Sun. \n<color=black>•</color> Produced metal object is automatically given to Grenadier Magnet, Hypno Magnet or Charmatron directly in front.\n<color=black>•</color> Metal production speed is increased by (1 + 0.15 × [Lumos Level] + 0.05×n), where n is the Number of Magnetic Connections in the same System, up to a maximum of 4×.\n<color=black>•</color> When producing Metal, grants every other plant in its Magnetic System a 10% attack bonus for 30s. If a plant is not at full HP, restores 500 HP for it; otherwise, spawns a random Metal Object at that plant's location. The number of Metal Objects generated by this effect does not exceed (3 + (n/m)/4), where m is the number of Dyson Magnets in the system.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Metal Production CD halved | Dyson Magnet Subspecies Unlocked\n2. Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) → (3 + (n/m)/3)</color>",
+      "introduce": "<align=left><color=black>Dyson Magnet has spent her whole life trying to harness the power of stars themselves to help her fellow magnetic friends. Starting off small, at least in her mind, she has been successful in linking the power of the Sun to the power of any magnetic system she desires to join; effortlessly providing sustenance to her allies without expecting much in return. Her final goal is to harness the power of a galaxy, and become so efficient in transforming energy that she can unite the plants and zombies. She would also like to find a partner, possibly becoming the queen of a kingdom with a certain other plant...</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Cherry Bomb <-> Sunflower</color>\n",
+      "sourceFieldsSha256": "5e80fae5f5a18a3b77a114f0f01c4694bd0b0a46b0fd6c268349c8a83e854756"
+    },
+    {
+      "id": 976,
+      "name": "Quasar",
+      "info": "Quasar integrates the traits of multiple magnetic Starfruit variants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Omni Pumpkin</color><color=black>\nDamage: </color><color=#8B0000>160×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Omni Pumpkin.\n<color=black>•</color> Cannot be targeted by zombies and is ignored by zombies. Immune to crush.\n<color=black>•</color> Fires quasar projectiles that deal full splash damage in a 1-tile radius (single lane) with no falloff.\n<color=black>•</color> Magnetars within the same magnetic system as Quasars fire one additional quasar projectile when attacking, dealing damage equal to the Quasar's attack power.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. On entry, resets and grants connected Magnetic Plants an additional Attack buff of 0.5% × number of Magnetic Plants\n2. Now counts twice towards the number of Magnetic Plants</color>",
+      "introduce": "<align=left><color=black>\"It's time to become a BIG Starfruit!\" Quasar shouts excitedly every time he's lifted into the air by a Gardening Glove. Even though his armor is cobbled together from leftover meteor fragments, hardly enough to support his dream of flight, he enjoys every moment of it. Just don't tell him he looks like a crab, or a bug.</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Pumpkin <-> Starfruit</color>\n",
+      "sourceFieldsSha256": "dc3489b10c421b0c011557f7d2eb02a7ce307947957f08acc9471396c2d970b7"
+    },
+    {
       "id": 1000,
       "name": "Горохоподсолнух",
       "info": "Горохоподсолнух стреляет солнечными снарядами, которые иногда производят солнце.\n\n<color=black>Производство солнца: </color><color=#8B0000>25/25с</color>\n<color=black>Урон: </color><color=#8B0000>30/1.5с</color>\n<color=black>Особенности: </color><color=#8B0000>Каждый третий выстрел при попадании в цель даёт 5 солнца.",
@@ -403,6 +699,14 @@
       "introduce": "<align=left><color=black>«Думаешь, у меня вспыльчивый характер? У меня? Ха! Сам ты красный и горячий! Вся твоя семья красная!» Вишнестрел терпеть не мог шуток о цвете своей головы. Но шутки быстро закончились. Всё вышло случайно: съев особые вишни, Горохострел покраснел, стал горячим и, к своему удивлению, научился стрелять вишнями.</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Горохострел + Вишнёвая бомба</color>\n",
       "sourceFieldsSha256": "1c5638020e223b2da4a96d2912564967d9f08d400cb8be1b0f1669b51b23cbb0"
+    },
+    {
+      "id": 1003,
+      "name": "Вишнёвый орех",
+      "info": "Вишнёвый орех поглощает урон от взрывов и восстанавливает здоровье.\n\n<color=#3D1400>Прочность:</color><color=red>4000</color>\n<color=#3D1400>Особенности:</color><color=red>Невосприимчив к урону взрывных вишен. Попадание взрывной вишни восстанавливает 200 здоровья, взрыв Вишнёвой бомбы — 2000. При гибели вызывает взрыв Вишнёвой бомбы.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Орех+Вишнёвая бомба</color>",
+      "introduce": "<color=#3D1400>​«Слышал, зомби жалуются, что им никак не удаётся поесть вишни. Ну вот же я!» Простодушный Вишнёвый орех покачивает листочком на голове и уверяет, что у него самый настоящий вишнёвый вкус. «Только договоримся: когда в следующий раз будет вишня, поделитесь со мной. Ничего, если окажется погорячее: я ведь именно для этого и родился!»</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0973f981fbfa9e26c45cf6b4ed6285b3d9725da5c8bac1b807855db3133faa4a"
     },
     {
       "id": 1006,
@@ -429,6 +733,14 @@
       "sourceFieldsSha256": "46db3bf5164d11b01359f840cdff7c559c3c05d75af7702049467a8d69317e81"
     },
     {
+      "id": 1010,
+      "name": "Картофельный орех",
+      "info": "Картофельный орех взрывается и при повреждении.\n\n<color=#3D1400>Прочность:</color><color=red>4000</color>\n<color=#3D1400>Особенности:</color><color=red>При каждом повреждении взрывается, нанося зомби в небольшой области 500 урона; при гибели — 1800.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Орех+Картофельная мина</color>",
+      "introduce": "<color=#3D1400>​Теперь он гораздо выше и крепче прежнего. У Картофельного ореха огромные выразительные глаза и плотная мякоть. Но в душе он очень раним и боится снова стать низеньким. А зомби говорят о нём так: «Ещё кусочек — и взорвётся!»</color>",
+      "cost": "",
+      "sourceFieldsSha256": "95d0c95f3e51d4242d57777aaad2983a5a65f198285ce48c42fb21e87a2f580b"
+    },
+    {
       "id": 1011,
       "name": "Пожиратель-стрелок",
       "info": "Пожиратель-стрелок после поглощения выпускает части зомби вдоль ряда.\n\n<color=black>Урон: </color><color=#8B0000>Мгновенное убийство (поглощение); 80/3 с (часть зомби)</color>\n<color=black>Время переваривания: </color><color=#8B0000>30 с</color>\n<color=black>Особенности: </color><color=#8B0000>Во время жевания выплёвывает катящиеся части зомби, каждая наносит 80 урона и пробивает неограниченное число целей.</color>",
@@ -445,12 +757,28 @@
       "sourceFieldsSha256": "b297814f639208957161da344502dcd145265f7a98cd4f5e44cfee6340272a94"
     },
     {
+      "id": 1013,
+      "name": "Суперзубастик",
+      "info": "Суперзубастик выдерживает удары и сам умеет драться. Надёжное растение для передовой!\n\n<color=#3D1400>Прочность:</color><color=red>4000</color>\n<color=#3D1400>Особенности:</color><color=red>Кусает зомби, нанося 200 урона и восстанавливая 200 здоровья, затем выпускает останки (урон 80, неограниченное пробитие). При укусе зомби со здоровьем не выше 500 и без брони первого типа наносит 500 урона, восстанавливает 400 здоровья и выпускает останки с отбрасыванием. Раз в 40 с следующий обычный укус наносит миллион урона и восстанавливает столько же здоровья. Здоровье может превышать прочность, но не более чем до её четырёхкратного значения. Пока здоровье выше прочности, каждую секунду теряет 200 здоровья. Получаемый за один раз урон не превышает 1/3 прочности.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Горохострел+Зубастик+Орех</color>",
+      "introduce": "<color=#3D1400>​Суперзубастик всегда заботился о здоровье и за едой тщательно всё пережёвывал и медленно глотал — хотя глотанием это не назовёшь. Даже рот у него стал заметно меньше. «Эти большеротые не только есть прилично не умеют, но и в спортзал не ходят. Оттого и рассыпаются от первого удара. Разве таких отправишь на передовую?» — презрительно говорит Суперзубастик, поднимая гантели. «Почему я такой бодрый? Я ем только самую питательную часть зомби, а все объедки выплёвываю. Они никак не влияют на моё здоровье». Что-то в последнее время на заднем дворе многовато мусора. — Дейв​​</color>",
+      "cost": "",
+      "sourceFieldsSha256": "381c7f836b8b09c160312258392ba32b1cb08f662028d3adad824a88bee0a0a6"
+    },
+    {
       "id": 1014,
       "name": "Солнечный пожиратель",
       "info": "Солнечный пожиратель производит солнце после переваривания зомби.\n\n<color=black>Урон: </color><color=#8B0000>Мгновенное убийство (поглощение)</color>\n<color=black>Время переваривания: </color><color=#8B0000>40 с</color>\n<color=black>Особенности: </color><color=#8B0000>Производит 100 солнца после проглатывания зомби.</color>",
       "introduce": "<align=left><color=black>Всем было интересно, как Солнечный пожиратель превращает проглоченных зомби в солнце, но он не спешил делиться секретом. Однажды Подсолнух обнаружила, что её запас подкормки заметно уменьшился. Так и выяснилось: зомби здесь были ни при чём.</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Подсолнух + Пожиратель</color>\n",
       "sourceFieldsSha256": "69883d6ed4537e32c1891c57bac559950162dba3d3a8419d78e585da7cab81b8"
+    },
+    {
+      "id": 1015,
+      "name": "Картофельный Зубастик",
+      "info": "Картофельный Зубастик выращивает перед собой картофель, проглотив зомби.\n\n<color=#3D1400>Урон:</color><color=red>мгновенное убийство</color>\n<color=#3D1400>Особенности:</color><color=red>После проглатывания сажает перед собой уже готовую Картофельную мину.</color>\n<color=#3D1400>Время переваривания:</color><color=red>20 с</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Зубастик+Картофельная мина</color>",
+      "introduce": "<color=#3D1400>​Картофельный Зубастик невероятно вкусный, словно порция саморазогревающегося картофельного пюре. Зомби от него без ума, а больше всего хвалят его картошку фри. Один за другим они идут на её аромат, не подозревая, что сами станут обедом Картофельного Зубастика. «Сижу и жду добычу, вот и всё, — говорит он, пережёвывая. — Их питательные вещества превратятся в новые мины».</color>",
+      "cost": "",
+      "sourceFieldsSha256": "850b7f110cd1a3912c87bdb264ba064a2d81e3dd4d48944154fa63532e38c061"
     },
     {
       "id": 1016,
@@ -499,6 +827,14 @@
       "introduce": "<align=left><color=black>Орех или гриб? Зачем переживать из-за названий? Орехогриб всё равно не собирается признаваться, что на самом деле он замаскированный мацутакэ.</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Стена-орех > Гриб-пуф</color>\n",
       "sourceFieldsSha256": "9d3a8231788e80c5ac8fb6dfd1d6438fabfeb1b462570dea35731d6ac8ad289b"
+    },
+    {
+      "id": 1022,
+      "name": "Гипногрибок",
+      "info": "Зомби, съевший Гипногрибок, разворачивается и сражается на вашей стороне!\n\n<color=#3D1400>Особенности:</color><color=red>Уменьшает 1 зомби (его здоровье сокращается вдвое), после чего тот сражается на вашей стороне.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Пыхтящий гриб+Гипногриб (порядок важен)</color>",
+      "introduce": "<color=#3D1400>​«В детстве я всегда считал, что зомби — чудовища, которые бывают только в сказках, — неспешно объясняет Гипногрибок. — Не удивляйтесь: я просто возвращаю зомби тот облик, который им полагается иметь в сказке».</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ebf0ceb47b0b70cd327b671cbf4e628c117333e4f6837f12843cf714a2108bab"
     },
     {
       "id": 1023,
@@ -645,6 +981,14 @@
       "sourceFieldsSha256": "1416375be3d96c920338a5327076a6b2089e905f69c1e2964b1c99858619471a"
     },
     {
+      "id": 1041,
+      "name": "Ледяной гипногриб",
+      "info": "Съевший его зомби превращается в союзного ледяного высокого ореха-зомби.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "1f2a5f6f49a1f04af038f6a6e85f1ce836f7b027d337f51d6b835f45132dac65"
+    },
+    {
       "id": 1042,
       "name": "Трусливый гриб судьбы",
       "info": "Трусливый гриб судьбы ускоряет стрельбу с каждой атакой, но самоуничтожается, если зомби подойдут слишком близко!\n\n<color=black>Урон: </color><color=#8B0000>20/1.5с (минимальный интервал 0.25с)</color>\n<color=black>Особенности: </color><color=#8B0000>Каждая атака уменьшает интервал стрельбы на 0.1с, вплоть до 0.25с. При приближении зомби прячется и сбрасывает ускорение. Если зомби приблизятся при максимальной скорости стрельбы, взрывается.</color>",
@@ -773,6 +1117,14 @@
       "sourceFieldsSha256": "f6b9bb0c4b2c68c2957380dba1f60d75c5b0bacd07c2373d8e835b8b89ce90ff"
     },
     {
+      "id": 1061,
+      "name": "Огненная колючка-пень",
+      "info": "Поджигает маленькие горошины и прокалывает шины.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "50d9ea39cd27f3613cc7550845c3014b6b1f2814fe4eecd2178956d9cfaa2263"
+    },
+    {
       "id": 1062,
       "name": "Колючка-халапеньо",
       "info": "Атакует наступающих зомби и накладывает перегрев.",
@@ -885,12 +1237,52 @@
       "sourceFieldsSha256": "30a0124a62e97dee1055e2ff82fb0fa431261f00850d850cad12ba0af485c9cf"
     },
     {
+      "id": 1078,
+      "name": "Морской фонарик",
+      "info": "Рассеивает туман и возвращает солнце. По мере роста увеличивает радиус света.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "4dc244aea71f97de4ea813d5ea193d8df979d47a42fd9a06f1d9a4c1f6b1ed36"
+    },
+    {
       "id": 1080,
       "name": "Светящийся клевер",
       "info": "Рассеивает туман и повышает уровень света для светозависимых растений на поле.",
       "introduce": "",
       "cost": "",
       "sourceFieldsSha256": "3969285737f5c5f46aafd1e967267f9802deae5ae550924072f0ba3e69e3fbad"
+    },
+    {
+      "id": 1081,
+      "name": "Светящийся звездофрукт",
+      "info": "При освещении выпускает звёзды, преследующие зомби впереди.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "e688ea610ad2db5c505a23d490fa82f5162d37aecabfdaadb4a19551256d35da"
+    },
+    {
+      "id": 1082,
+      "name": "Кактусовый клевер",
+      "info": "Выпускает шипы по воздушным зомби и не занимает клетку посадки.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "0d1e86b6cb2f9981b3d4b06923f10959ca8b854ed27e669d8bc05500eb682586"
+    },
+    {
+      "id": 1083,
+      "name": "Морской звездофрукт",
+      "info": "Водное растение, которое после роста выпускает звёзды двойными залпами.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "54e9aa2f2fd2cbc4be68b2604750835a7f22d0602624e1b0b2d10fb474caa1e8"
+    },
+    {
+      "id": 1085,
+      "name": "Кактусовый звездофрукт",
+      "info": "Атакует только воздушных зомби.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "6711bd66c9af0f3cf278d1982623c6a5229de00ccb15d303ba4f5aedcd4c6ea7"
     },
     {
       "id": 1086,
@@ -931,6 +1323,14 @@
       "introduce": "<align=left><color=black>Братья Раздвоенные горохострелы вечно спорили, куда лучше стрелять — вперёд или назад. Теперь они нашли хитрое решение: пусть горошины отскакивают обратно. Вопрос решён!</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Двойной горохострел + Горохострел</color>\n",
       "sourceFieldsSha256": "705931d6cbe943220387f8ae3f009ffb5c7f25203ff36974dab0a519e511dd87"
+    },
+    {
+      "id": 1091,
+      "name": "Тыква-вентилятор",
+      "info": "Периодически создаёт клевер, рассеивающий туман на поле.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "6d216da306b377398dede2d67f78b42b815bfcce188960e8c39c5c59b72a14c1"
     },
     {
       "id": 1092,
@@ -997,6 +1397,30 @@
       "sourceFieldsSha256": "cf8c33d9b293f0b094f4027422459cc92860c77e2647203bbc32bc68e641520a"
     },
     {
+      "id": 1100,
+      "name": "Светящийся магнитогриб",
+      "info": "Освещение увеличивает дальность притяжения железа и сокращает перезарядку.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "96370c7d6cdeac9a49294abba0906df4b8c58fc3967ec00b0a84afc79ff28f2e"
+    },
+    {
+      "id": 1101,
+      "name": "Морской магнитогриб",
+      "info": "Со временем вырастает вместе с размером притянутых железных предметов.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "e8119146ef430fd1454a0ced208307417e815c3f837f3f11a4442a8b3e0043c7"
+    },
+    {
+      "id": 1102,
+      "name": "Магнитный клевер",
+      "info": "Притягивает железное снаряжение со всего поля.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "8eeca114ff95edd1c7960915104907f032568e320a8a98a1899cd3f207daa2ea"
+    },
+    {
       "id": 1105,
       "name": "Двойной снежный горохострел",
       "info": "Последовательно выпускает две ледяные горошины.",
@@ -1035,6 +1459,14 @@
       "introduce": "",
       "cost": "",
       "sourceFieldsSha256": "188361438875eda1f789cc76071654003bbab928f240fe1d5220305d017fb0ed"
+    },
+    {
+      "id": 1110,
+      "name": "Супертыква",
+      "info": "Имеет летающего помощника и вызывает подкрепления для атаки воздушных зомби.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "7d46421edcf69b825732499ac00b8eabe1164ba7404466961d4c981fc6874e2d"
     },
     {
       "id": 1111,
@@ -1109,12 +1541,36 @@
       "sourceFieldsSha256": "af349a99f0dd9dd12d0e08323d33d1317931c894a9e95b55c20426e626bd2c45"
     },
     {
+      "id": 1120,
+      "name": "Кукурузная пушка",
+      "info": "Вручную выпускает мощный кукурузный снаряд по выбранной области.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "3a52618adbe4e9484d83c8a235d7c6061c1024eb752c11584fd331ef235c26e7"
+    },
+    {
       "id": 1121,
       "name": "Кукурузно-арбузная пульта",
       "info": "Кукурузно-арбузная пульта бросает большие початки кукурузы. Иногда они покрыты маслом, которое обездвиживает всех зомби в области взрыва!\n\n<color=black>Урон: </color><color=#8B0000>120 раз в 3 с</color>\n<color=black>Особенность: </color><color=#8B0000>С вероятностью 1/4 бросает кукурузу с маслом с уроном 140. Основная цель обездвиживается на 4 с, а остальные зомби в области взрыва — на 4 / число задетых целей секунд, но не менее чем на 0,5 с.</color>",
       "introduce": "<align=left><color=black>Кукурузно-арбузная пульта часто хмурится и не объясняет почему. «Меня всё спрашивают, какая кукуруза с маслом — липкая или сладкая, — вздыхает он. — Зачем спрашивать меня? Я её не ем. Это только зомби знают».</color>",
       "cost": "Рецепт скрещивания: <color=#8B0000>Арбузопульта + Кукурузопульта</color>\n",
       "sourceFieldsSha256": "b173ae6a65022e983df72334e19cca991dba346cb4a3c495ff0e91d5b3ca25f8"
+    },
+    {
+      "id": 1122,
+      "name": "Огненная пушка",
+      "info": "Вручную обстреливает выбранную область, перегревает зомби и может объединять растения с халапеньо.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "46559a46aa63634532ec5a8c24f1e5325b304a9b52d8b7b14b27c37349250f83"
+    },
+    {
+      "id": 1123,
+      "name": "Ледяная пушка",
+      "info": "Вручную обстреливает выбранную область, замораживает зомби и может объединять растения с ледяным грибом.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "794bc8cc61fb6409e7698dfe4f4bb43798861d7f8dde7f64f3f634b2418fa438"
     },
     {
       "id": 1124,
@@ -1133,6 +1589,14 @@
       "sourceFieldsSha256": "0e8b34410b4acb84f42eb0346381b5cf300659f6b7d6a6ec4ec65c967b13748f"
     },
     {
+      "id": 1126,
+      "name": "Суперпульта",
+      "info": "Бросает смешанные снаряды и способна выпускать серии выстрелов.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "44824c83f33ddc7b8ec4e0eebcd2989051cc11d4ad4cd66be4cf4d36f291adbc"
+    },
+    {
       "id": 1127,
       "name": "Чесночный зонтолист",
       "info": "Отбрасывает приближающихся зомби, наносит40 урона и заставляет сменить ряд.\nПрочность:1000. Расход прочности при отбрасывании такой же, как у масляного зонтолиста.",
@@ -1149,6 +1613,14 @@
       "sourceFieldsSha256": "8cb71954a3de9298f605689abee85a6decf90a923a78523d155f8a17100cadbc"
     },
     {
+      "id": 1129,
+      "name": "Механический орех",
+      "info": "Получает огненную или ледяную форму от халапеньо и ледяного гриба. Эффект срабатывает после гибели.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "1e25fa1cc95cf2655b36936f54e8c52b039398babeab1e64b1a50764a9bac137"
+    },
+    {
       "id": 1130,
       "name": "Чесночный горшок",
       "info": "Уменьшает урон от укусов по чесночным растениям сверху и сам обладает чесночным эффектом.\n\nОсобенности:\n• Направляет зомби к среднему ряду.\n• Ограничивает урон от укуса по чесночному растению сверху до 10.",
@@ -1163,6 +1635,14 @@
       "introduce": "Ореховый зонтолист — модный садовый парикмахер. Он создаёт причёски на твёрдой ореховой скорлупе; недолговечность укладки не мешает успеху его шестого салона.",
       "cost": "Цена: 400 солнца. Перезарядка: 7.5 с.",
       "sourceFieldsSha256": "11f81b9037e9e29ed07d3a78da3b6aca251f81680c39d6f8d9139b96efbb9ced"
+    },
+    {
+      "id": 1132,
+      "name": "Арбузная пушка",
+      "info": "Вручную обрушивает множество арбузов на выбранную область.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "00ff745e1e4565927792edeb1b5253eb58923f337ae1e6ac61b6722a712fa0a5"
     },
     {
       "id": 1133,
@@ -1277,6 +1757,14 @@
       "sourceFieldsSha256": "253f892551f5a1c690c261d39442164972834640d749f51392dc13210b409554"
     },
     {
+      "id": 1147,
+      "name": "Гипноорех",
+      "info": "Призывает гипнотизированных зомби на вашу сторону.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "20e58dbd7105a582a1de791289b778ae8637fa6755e8319db35711c3d22dc5cc"
+    },
+    {
       "id": 1148,
       "name": "Суперзонтолист",
       "info": "Прочность:4000. Объединяет свойства чесночного и золотого зонтолистов; приоритетная цель для трезубцев.\nОсобая способность:3000 монет, перезарядка7,5с. Отбрасывает зомби поблизости; превращает цели с запасом прочности ниже25% в серебряные статуи стоимостью1000 монет, ниже10% — в золотые стоимостью3000. Цели без подходящей статуи сразу приносят монеты.",
@@ -1307,6 +1795,14 @@
       "introduce": "",
       "cost": "",
       "sourceFieldsSha256": "495c10f88585eb196d3bcc4b00bbb92fd3f014d1ef305076d47e4582145901f9"
+    },
+    {
+      "id": 1154,
+      "name": "Солнечный магнитогриб",
+      "info": "Создаёт железные предметы и может превращать их в солнце.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "760c8a5c6d4673796907ccd648288ae8da4cf8a0550375ca9625d45374e0f2cc"
     },
     {
       "id": 1155,
@@ -1349,6 +1845,14 @@
       "cost": "Рецепт слияния: <color=#8B0000>Футбольный шлем > Железный дымогриб</color>\n"
     },
     {
+      "id": 1161,
+      "name": "Гороховая турель",
+      "info": "После подготовки выпускает плотный поток горошин по зомби впереди.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "47c70012e58c4dcafb9226997803acafc9fe06ebe9103af544fb9800f74e4161"
+    },
+    {
       "id": 1162,
       "name": "Вишнёвая картофельная мина",
       "info": "При контакте с живым наземным зомби взрывается, нанося 1800 урона, и пытается создать картофельные мины в квадрате 3×3. Новые картофельные мины готовятся 5 секунд.",
@@ -1363,6 +1867,38 @@
       "introduce": "Её пламя быстро проходит, зато сюрпризы на линии остаются надолго.",
       "cost": "Рецепт: Картофельная мина + Халапеньо.",
       "sourceFieldsSha256": "5ed3d47bcd330dbd1d1b1ef5dcfc1483f6dfcf86012498a7aa5e73b83304d6be"
+    },
+    {
+      "id": 1164,
+      "name": "Вишнёвая тыква",
+      "info": "Защищает растения и устойчива к вишнёвым взрывам.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "87fc79405c6ade8c99031ac1084b378678d8b022a27bf31a8c9b38b76fda1a1f"
+    },
+    {
+      "id": 1165,
+      "name": "Суперснежный пулемётчик",
+      "info": "Стреляет ледяными горошинами и иногда выпускает особенно длинную серию.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "ccd8f34400bd97ba1523c91eb23ed144e9f8713efd945e514d0c99bb0dc4e796"
+    },
+    {
+      "id": 1166,
+      "name": "Вишнёвый магнитогриб",
+      "info": "Использует притянутое железо для атак по зомби впереди.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "ea2fe9868bc1f5afc2c4bc3272d830dc30ec7a8e62c02379c9fb2666ebd14183"
+    },
+    {
+      "id": 1168,
+      "name": "Суперпулемётчик",
+      "info": "Стреляет горошинами и иногда выпускает особенно длинную серию.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "df49d5a9b4bfbaee39d859e9f4bc5ff9d40ed00552273ac70d03ec09dfa3d779"
     },
     {
       "id": 1169,
@@ -1389,6 +1925,22 @@
       "cost": "Рецепт слияния: <color=#8B0000>Дымогриб + Чеснок</color>\n"
     },
     {
+      "id": 1174,
+      "name": "Гигантский Зубастик",
+      "info": "Поглощает зомби перед собой.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "029fde186a0a12afa7a4494307f46d26b8f7d254c9c196908c7ad6b2eb6eb300"
+    },
+    {
+      "id": 1176,
+      "name": "Гипноклевер",
+      "info": "Притягивает союзных гипнотизированных зомби обратно к вашей стороне.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "46a435d0459a257483a46126b4bdc454baa3700e46eaf79450730e0e04a10b84"
+    },
+    {
       "id": 1177,
       "name": "Двойной стальнолист",
       "info": "Двойной стальнолист одной головой атакует зомби вблизи, а другой запускает самонаводящиеся снаряды!\n\n<color=black>Урон: </color><color=#8B0000>8 каждые 0,02 с вблизи; 16 каждые 1,5 с на расстоянии</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Передняя голова атакует как обычный стальнолист, а задняя выбирает зомби по всему экрану, отдавая предпочтение летающим.\n<color=black>•</color> Получает 5 единиц щита каждые 0,5 с, максимум — 300.</color>",
@@ -1411,6 +1963,14 @@
       "introduce": "",
       "cost": "",
       "sourceFieldsSha256": "3c84f312e74be6051acdc4963ea5f9180206bef26ac8ef74cb061b0ec107e982"
+    },
+    {
+      "id": 1181,
+      "name": "Чесночный клевер",
+      "info": "Вызывает отравление у зомби.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "04ff3e676c6a7065bbbe282d9a6cb697d26739c72d72868063185acfb02f1cff"
     },
     {
       "id": 1182,
@@ -1461,6 +2021,14 @@
       "sourceFieldsSha256": "f5ff3b70f32adcf319deccb095c789feda025337a84b16d1dbc35cbddb806a24"
     },
     {
+      "id": 1188,
+      "name": "Золотой подсолнух",
+      "info": "Быстро производит солнце и имеет платную особую способность.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "584ee1bf510daa2b97ac2b8275b84727691dfb8d5ba8e91015339c089eb69fbd"
+    },
+    {
       "id": 1189,
       "name": "Ледяной орех",
       "info": "Замедляет кусающих его зомби.\n\nПрочность: 4000.\nОсобенности: замедляет нападающего и накапливает у него очки холода. Удобрение превращает Ледяной орех в Ледяной высокий орех.",
@@ -1469,12 +2037,68 @@
       "sourceFieldsSha256": "06ee2ede051f53c942f2f5f13dd453410187cb39158d3731a1f47d0be00ab5c2"
     },
     {
+      "id": 1190,
+      "name": "Картофельная тыква",
+      "info": "Невысокая защитная разновидность тыквы.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "47f714945671cabaeed1ecfcf6551fdacde018ecc8e06857fa51b5a074514299"
+    },
+    {
+      "id": 1192,
+      "name": "Зубастик судьбы",
+      "info": "Поглощает зомби перед собой и вызывает эффект гриба судьбы.",
+      "introduce": "",
+      "cost": "",
+      "sourceFieldsSha256": "7b59d173104115020ca151943b55c099caf7ece17008269be23736e30b417ced"
+    },
+    {
+      "id": 1193,
+      "name": "Flame-shroom",
+      "info": "Flame-shroom spews fumes ahead that deals enflaming damage.\n\n<color=black>Damage: </color><color=#8B0000>1×33/1.5s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Deals fire damage and inflicts Enflamed debuff. Flame-shrooms can be upgraded to Flame Gloom-shrooms using a Fertilizer.</color>",
+      "introduce": "<align=left><color=black>As the head chef of the restaurant, performing a fiery dragon dance on the teppan is a must-have show for every dinner. But every time, at least one guest ends up getting burned. Word has it that to make up for it, the Flame-shroom gave them an encore performance.</color>",
+      "cost": "Fusion Recipe: Fume-shroom + Jalapeno<color=#8B0000></color>\n",
+      "sourceFieldsSha256": "14a52e60e66233081b42653a5a9ed1abcdf153db3988b683f723f046ccfd9614"
+    },
+    {
+      "id": 1194,
+      "name": "Doom Pea",
+      "info": "Doom pea is a damage-scaling Peashooter and the perfect partner for Frenzy-shroom.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Attacks penetrate Type 2 armor. Damage increases by 1 each attack, up to 60. If a Frenzy-shroom is planted 1 tile behind it, Doom Pea gains Frenzy-shroom's attack speed and Frenzy-shroom gains Doom Pea's attack damage.</color>",
+      "introduce": "<align=left><color=black>Doom Pea and Frenzy-shroom are great friends—one's a hothead, the other’s laid-back. But together, they're the perfect pair. \"We may be opposites, but we bring out the best in each other.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "53ae983695f4e652826df6beb92c5d4d3f6bebfb626b6706b2fab8e6f51c4fa3"
+    },
+    {
+      "id": 1195,
+      "name": "Lumos Pot",
+      "info": "Lumos Pot is a Flower Pot that can be used as a small Plantern, providing 1 Lumos level for its tile.\n\n<color=black>Special: </color><color=#8B0000>Dispels a small patch of fog, providing 1 Lumos level for its tile.</color>",
+      "introduce": "<align=left><color=black>The Lumos Pot always emits a warm glow, so it is often used as a nightlight. If you look closely, you will also find a small inscription on the edge of the pot that says, \"Firefly habitat, please do not disturb.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Flower Pot > Plantern</color>\n",
+      "sourceFieldsSha256": "fbf75eeb5a135aac74dfdce1e21f359ddd5663c3890849677103aad44a308d1b"
+    },
+    {
+      "id": 1196,
+      "name": "Spring Melon",
+      "info": "Spring Melon charges its attack when no zombies are near, then uses that energy to launch a powerful melon when they get close!\n\n<color=black>Damage: </color><color=#8B0000>120/4s</color>\n<color=black>Range:</color><color=#8B0000> 4 tiles ahead</color>\n<color=black>Special: </color><color=#8B0000>Charges when not attacking for at least 4.5s to increase damage to (1 + charge time × 0.5) times the base damage. Maximum charge time: 30s.</color>",
+      "introduce": "<align=left><color=black>\"Holding your breath, focusing, and striking with precision!\" Spring Melon is very patient, always waiting for the perfect moment to make a move. If you ask him how he manages to stay calm, he will always mention his mentor, Imitater.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Melon-pult</color>\n",
+      "sourceFieldsSha256": "1b470b781060001d57b81cfcd779b813db74d2a013d86f3c3c4ce0ae364c48b2"
+    },
+    {
       "id": 1197,
       "name": "Sparkwood",
       "info": "Sparkwood ignites star projectiles.\n\n<color=black>Special: </color><color=#8B0000>Ignites passing star-shaped projectiles (except thorn stars and jack-in-the-box stars), adding 20 damage and removing their other traits. Ignited stars do splash damage in a similar way to ignited peas.</color>",
       "introduce": "<align=left><color=black>After graduating from university, Sparkwood returned to the mountainous region to teach. \"From the moment I received an education, I understood that knowledge is meant to be passed on like a 'spark'!\" The flame of knowledge ignited the students' enthusiasm and also the zombies.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchwood + Starfruit</color>\n",
       "sourceFieldsSha256": "c2afecaec68c89bcd8d4ced0bc152cf748dfe666a4a38c0f00974779c266da5c"
+    },
+    {
+      "id": 1199,
+      "name": "Doomwood",
+      "info": "Doomwood can give peas the ability to apply Irradiated when charged.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When its Irradiation value is 0, it behaves the same as Torchwood.\n<color=black>•</color> When the Irradiation value is not 0, turns peas and regular ignited peas into Irradiated peas, with +30 damage and a no falloff 1/3 splash damage. Irradiated peas inflict the Irradiated debuff.\n<color=black>•</color> Can also use 10 Irradiation values to strengthen Doom peas or Mini Doom-shroom projectiles, ×2 or ×6 their damage respectively, and to enhance their splash effect to be the same as an Ultimate Doom Shell.</color>\n<color=#7303fc>Irradiation value: </color><color=#8B0000>\n<color=black>•</color> Initial: 60, Maximum: 60, 1 point is lost per second.\n<color=black>•</color> Gains 60 points when affected by Doom-shroom explosions, and 10 points when any zombie within a 5×5 area dies with the Irradiated debuff. After igniting 60 projectiles, instantly restores Irradiation points to 60 the next time it reaches 0.\n<color=black>•</color> Irradiated can coexist with the Chilled, Enflamed and Poisoned debuff:\n- Chilled: Irradiated adds another 10% to the slow factor.\n- Enflamed: Irradiated adds another 10% to the extra damage.\n - Poisoned: Irradiated makes Poison last indefinitely.</color>",
+      "introduce": "<align=left><color=black>Whenever someone asks Doomwood, \"What's the secret to grilling?\" he just silently collects and repurposes the embers. It's not that he's indifferent; if he spoke, you'd just end up with a face full of ash.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Torchwood</color>\n",
+      "sourceFieldsSha256": "e9184362d7008801767a690e1cf8085f6f56320e0d45bee809dc2db08010872b"
     },
     {
       "id": 1200,
@@ -1491,6 +2115,14 @@
       "introduce": "<align=left><color=black>\"Guys in the distance, no matter who you are, except for the circus people, don't come over!\" The Starry-shroom, trembled, \"I, I am very powerful!\" He kept attacking, thinking that this would scare off those with ill intentions, but he didn't notice that his bullets weren't even hitting straight ahead.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Starfruit + Scaredy-shroom</color>\n",
       "sourceFieldsSha256": "1a754993334bc77e1aee40f8ece8c1c76309693cd5a6c3fcb9ecfbd8070d452c"
+    },
+    {
+      "id": 1203,
+      "name": "Baby Corn",
+      "info": "Baby Corn has a chance to throw a small butter that shrinks zombies.\n\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Has a 25% chance to throw a small butter that deals 40 damage, which shrinks the size and health of non-shrunken zombies by a factor of 0.7, otherwise it will be stunned for 1.5s, while Imps are killed instantly. Prioritizes zombies that are not shrunken.</color>",
+      "introduce": "<align=left><color=black>\"The results of this experiment: dense planting is not conducive to plant growth, and the corn ears have obviously shrunk.\" Dave bent down, took out a magnifying glass, and looked at the Baby Corn, \"Not suitable for making corn rolls anymore.\" Baby Corn said angrily, \"The results of this experiment show that the concentrated ones are all the essence!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "adb758df7a173deb0147fc06bb5595ea83bbc74b9d3d4c0a8160dfd4b9354e66"
     },
     {
       "id": 1206,
@@ -1515,6 +2147,54 @@
       "introduce": "<align=left><color=black>Железная кукуруза подумывает купить антикоррозийную краску: её масло всегда приобретает привкус ржавчины, и это ужасно мешает печь масляные пироги для братьев. «Масло со вкусом ржавчины, пожалуй, годится только для борьбы с зомби».</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Ведро > Магнитная кукуруза</color>\n",
       "sourceFieldsSha256": "719b0d0928e74b62c4684a363f82ca24247caf642f664d62f7f8f3794f997b05"
+    },
+    {
+      "id": 1213,
+      "name": "Dormant-shroom",
+      "info": "Dormant-shroom does not explode, but can be fused with metal to transform into a corresponding form.\n\n<color=black>Special: </color><color=#8B0000>Does not explode until further fusion.</color>",
+      "introduce": "<align=left><color=black>Using magnetism to confine nuclear energy is a topic that Dormant-shroom has been researching for a long time. This is a difficult task, and timing is crucial; numerous laboratories of his are now in ruins. However, it seems that the zombies are more eager for him to succeed than the plants.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "c6390bbf61afc2d872a0241dc7e838f29d9e319ec09fee7b0a9df3a14965e3e5"
+    },
+    {
+      "id": 1217,
+      "name": "Spruce Sawshooter",
+      "info": "Spruce Sawshooter fires piercing saws that latch onto zombies.\n\n<color=black>Damage: </color><color=#8B0000>80/3s; 1×75/1.5s (Spinning spruce needle)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles pierce once (including ice blocks) and leave spinning spruce needles on the first zombie hit.\n<color=black>•</color> Spinning needles deal 1 damage every 0.02s for 1.5s.</color>",
+      "introduce": "<align=left><color=black>In the snowy plains, it’s said that the taller the Christmas tree, the happier the next year will be. So who can place the star on top? That's a job for the Spruce Sawshooter and his unmatched aim.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Saw-me-not</color>\n",
+      "sourceFieldsSha256": "6d586104cbeeb6a32d44c4df3f7f0e1f6f7f61599c2f1aa34e2794fc8f77a28a"
+    },
+    {
+      "id": 1219,
+      "name": "Spruce Sprayshooter",
+      "info": "Spruce Sprayshooter shoots water orbs or consumes ice charges to launch ice blocks instead.\n\n<color=black>Damage: </color><color=#8B0000>50/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1/1/15 ice charges when affected by snowball/snow trident/Ice-shroom respectively.\n<color=black>•</color> Uses 1 ice charge to shoot an ice block with double the damage that inflicts Deep Chill and adds 40 Cryo points, dealing ×4 damage to Frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
+      "introduce": "<align=left><color=black>Can an archer compete without a bow? Spruce Sprayshooter shrugs: \"It's just waterbending.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Aloe Aqua</color>\n",
+      "sourceFieldsSha256": "d0532b2129e44c475400d622e73afa564e865dc350075d474f108ed734dd62fc"
+    },
+    {
+      "id": 1220,
+      "name": "Spruce Supershooter",
+      "info": "Spruce Supershooter shoots spinning hydro-saws that cling to zombies or consumes ice charges to shoot spinning cryo-needles instead.\n\n<color=black>Damage: </color><color=#8B0000>5×75/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1/1/15 ice charges when affected by snowball/snow trident/Ice-shroom respectively.\n<color=black>•</color> Spinning hydro-needles deal 5 damage per 0.02 seconds and last 1.5 seconds.\n<color=black>•</color> Uses 1 ice charge to shoot spinning cryo-needles with double the damage that inflict Deep Chill and adds 1 Cryo points, dealing ×4 damage to Frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
+      "introduce": "<align=left><color=black>Spruce Supershooter is stern, cold, and strict—perfect traits for a top-tier coach.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Aloe Aqua + Saw-me-not</color>\n",
+      "sourceFieldsSha256": "02067b3fb9b8d56486b51075819f0aa83943cf29be5cc3ea2d831ae0f9363fe5"
+    },
+    {
+      "id": 1221,
+      "name": "Snowbloom Spruce",
+      "info": "Snowbloom Spruce consumes some of its charges to heal plants nearby and shoot a powerful projectile!\n\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1 ice charge passively every 10 seconds.\n<color=black>•</color> Gains 1/1/60 ice charges when affected by snowball/snow trident/blizzard respectively.\n<color=black>•</color> Awakens at 5 charges, firing an ice orb that deals 100 damage with 3×3 splash (no falloff) and inflicts Deep Chill.\n<color=black>•</color> While awake, consumes 1 charge per sec to heal a 3×3 area by 50 HP. Returns to sleep when charge is exhausted.</color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
+      "introduce": "<align=left><color=black>\"People talk about iron trees blooming or old trees flowering,\" Snowbloom Spruce murmurs. \"But I’m neither iron nor old. I just... never mind.\" He stops talking to admire his blossoms.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Snow Lotus</color>\n",
+      "sourceFieldsSha256": "21b46557457b2424b3285ec5b94892d38e2d53caef57643c2d33d17e281a4a92"
+    },
+    {
+      "id": 1222,
+      "name": "Shield Lotus",
+      "info": "Shield Lotus uses some of its charges to give plants around her permanent shields!\n\n<color=black>Special: </color><color=#8B0000>Inherits Snow Lotus traits. Healing also grants 50 points of Shield to each plant. See Saw-me-not for shield mechanic explanation.</color>",
+      "introduce": "<align=left><color=black>\"Her bunny ears are so cute!\" \"She’s adorable even when asleep!\" \"Like a rose!\" Shield Lotus sleepily swats away the fans that lack a sense of personal space—yes, she's thorny like a rose, but that hasn’t stopped the admiration.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snow Lotus + Saw-me-not</color>\n",
+      "sourceFieldsSha256": "24c223267aa216d8f292074570cc499628594c451f1323185a2fac7de3bb7206"
     },
     {
       "id": 1223,
@@ -1565,6 +2245,14 @@
       "sourceFieldsSha256": "153da17806c134ac489011766b0b586269576ab90ce5d43992c37a69203bd7e9"
     },
     {
+      "id": 1230,
+      "name": "Hypno Garlic",
+      "info": "Hypno Garlic can move hypnotized zombies to other lanes.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Causes hypnotized zombies that touch him to switch lanes.\n<color=black>•</color> When bitten, hypnotizes the attacker, forces it to switch lanes, then reverts to a regular Garlic.</color>",
+      "introduce": "<align=left><color=black>Hypno Garlic doesn't quite fit in with the rest of the garlic family — he's far too popular for that. Loved and envied by his kin, he pays them no mind. All he wants is to pull his hat low over his eyes and enjoy a peaceful nap whenever he can.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Garlic + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "548067a22a74ab77a677f0eec32226136efb6a2945d5e6afc9a4e12b3a8889de"
+    },
+    {
       "id": 1231,
       "name": "Гипномина",
       "info": "Гипнотизирует зомби в области взрыва. Тем, кого нельзя загипнотизировать, наносит1800урона. Низкое растение.",
@@ -1589,12 +2277,108 @@
       "sourceFieldsSha256": "2f306fa94e13a6fece925fd7608fe94e1056f6c774128368960e2ec39a3a538f"
     },
     {
+      "id": 1236,
+      "name": "Doom-nut",
+      "info": "Doom-nut is immune to all explosions, and explodes in a large area upon its own death. \n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to non-physical explosions. \n<color=black>•</color> Prevents Doom-shroom Zombies in a 3×3 area from exploding. \n<color=black>•</color> Heals for 100 HP when a zombie with Irradiated debuff dies in a 5×5 area.\n<color=black>•</color> Triggers Doom-shroom effect on death.</color>",
+      "introduce": "<align=left><color=black>Doom-nut is a huge fan of Batman. He rarely speaks, preferring to lurk in shadows, and only shows up at the occasional Comic-cons. One time, he startled Cosmo-pult in a hallway. \"When did Doom-shroom get... this bulky?\" the old corn muttered.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "bc49c4f96d1303c7e9f1baf5e83663ba785c923d3f499f6ef70f944f463591e7"
+    },
+    {
+      "id": 1241,
+      "name": "Lumos Angler",
+      "info": "Lumos Angler lures in zombies to snack on with his lophos.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000> Each Lumos level reduces digestion time by 10s to a minimum of 10s.</color>\n<color=black>Special: </color><color=#8B0000>Upon successful digestion, pulls a nearby zombie from adjacent lanes to its lane, if there are no zombies in its lane.</color>",
+      "introduce": "<align=left><color=black>They say Lumos Angler has never gone hungry—not once. Every chomp lands a juicy zombie. He even published a book sharing his secrets: \"Wiggle... wiggle... zombies love a gentle glow.\" — From his work Lantern.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper + Plantern</color>\n",
+      "sourceFieldsSha256": "499a1803340fe35cb660d67e479e419d2835b1011bfb0e7ce34bf1f54df7b4fe"
+    },
+    {
+      "id": 1245,
+      "name": "Sunrise-shroom",
+      "info": "Sunrise-shroom takes in sun from around itself and gives it back later with some extra interest!\n\n<color=black>Sun Output: </color><color=#8B0000>25/20s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Absorbs dropped Sun within a 5×5 area, multiplies their value by ×1.3, and stores them.\n<color=black>•</color> Releases as much Sun as possible in batches of 25 along with the next production.</color>",
+      "introduce": "<align=left><color=black>A seasoned sunlight banker, Sunrise-shroom offers high interest on your deposits.\"You chose a time deposit,\" he says sternly to a frustrated Twin Solar-nut. \"Withdrawals aren't allowed just yet.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Fume-shroom</color>\n",
+      "sourceFieldsSha256": "5ff12843dd812bcbd5e7359d1e7b9b96a246b877ea72d546af4be9fb0480bc92"
+    },
+    {
+      "id": 1246,
+      "name": "Sunny-shroom",
+      "info": "Sunny-shroom produces sun faster and faster until they become scared again.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Production interval gradually shortens to 10s.\n<color=black>•</color> Cowers in fear when zombies approach, resetting interval back to 25s and producing 25 Sun immediately.</color>",
+      "introduce": "<align=left><color=black>Sunny-shroom's been working on a new breathing method to quickly vent all that awful sunlight. But… \"Ahh! Zombies!!\" And just like that, he's curled up, trembling, forgetting everything. As for the breathing method? He'll figure it out when the zombies walk away.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Scaredy-shroom</color>\n",
+      "sourceFieldsSha256": "50cbdbec50539b1df1f3934d5e9b88b31c31834e50270cbc8ea3b303600e497e"
+    },
+    {
+      "id": 1247,
+      "name": "Spruce Ballista",
+      "info": "Spruce Ballista fires giant spruce bolts that pierce through zombies and detonate with a short delay.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Must be planted on two side-by-side Spruce Sharpshooters.\n<color=black>•</color> Bolts pierce up to 2 times (can pierce ice) and explode 0.3s after hitting a zombie, dealing AoE damage in a small area.</color>",
+      "introduce": "<align=left><color=black>Pulling a giant ballista is exhausting, so even Spruce Ballista needs a vacation. Thanks to Astro-nut's help, he found a job in another world: Helping to launch angry avians at some very green, very smug pigs.</color>",
+      "cost": "Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "81cfec3181c467903295a995441eac82668feef3105bd03541a3ff6ed9ebb745"
+    },
+    {
+      "id": 1248,
+      "name": "Doomflower",
+      "info": "Doomflower plants Doom-spores around herself, which grow and detonate remotely.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Every 50s, plants one Doom-spore randomly in a 3×3 area around herself.\n<color=black>•</color> Doom-spores take 30s to grow and once mature, if a zombie enters their blast radius, they detonate like a Doom-shroom.</color>",
+      "introduce": "<align=left><color=black>Garden games sometimes come down to pure luck. That's when Doomflower steps up.\"Why always me?\" \"Because you're destined. Or doomed.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "7fbe32e7bc259e45dfb303f20ea29b810d55ccb6615fcac57f9bde2c4783d2c4"
+    },
+    {
+      "id": 1249,
+      "name": "Doom-spore",
+      "info": "Doom-spore takes time to grow, but when ready, explodes when zombies get near!\n\n<color=black>Special: </color><color=#8B0000>Takes 30s to grow and once mature, if a zombie enters his blast radius, detonates like a Doom-shroom.</color>",
+      "introduce": "<align=left><color=black>Quietly growing on the lawn, Doom-spore hums the lullaby taught by Doomflower, dreaming of becoming a rising sun... and of no longer being mistaken for a rusty bolt.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "062f2084adae8a358aed95ecc2d171acce79867b218d1e3335f2206e9eaf607a"
+    },
+    {
+      "id": 1251,
+      "name": "Silver Doom-shroom",
+      "info": "Silver Doom-shroom does not explode, he's waiting for his payment.\n\n<color=black>Special: </color><color=#8B0000>Does not explode.</color>",
+      "introduce": "<align=left><color=black>Silver Doom-shroom turned destruction into a money-making venture — and a lucrative one at that. Of course, he spent his first fortune immediately... on a fancy new skin.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Marigold</color>\n",
+      "sourceFieldsSha256": "82e176d2a088e87b595284a7f38eef47fefeac0cb65b19bf445cf59984d2bf43"
+    },
+    {
+      "id": 1252,
+      "name": "Golden Doom-shroom",
+      "info": "Golden Doom-shroom will explode for some money, and will still stand afterwards!\n\n<color=black>Special: </color><color=#8B0000>Does not passively explode.</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 3000 Coins, Cooldown: 30s; releases a Doom-shroom effect that does not leave a crater.</color>",
+      "introduce": "<align=left><color=black>\"Ahem, eyes over here.\" That's how Golden Doom-shroom begins every Wall-nut Street summit. The other tycoons fear him—not just for his wealth, but for his power to erase their wealth in one glorious blast.</color>",
+      "cost": "Upgrade Cost: <color=#8B0000>6000 Coins</color>\n",
+      "sourceFieldsSha256": "66306fe53dabdb3c39af07bb9c9cfae756fc998ec8ff87c7d6a0cf9de1367915"
+    },
+    {
       "id": 1253,
       "name": "Железный кабачок",
       "info": "Железный кабачок наносит повышенный урон раздавливанием!\n\n<color=black>Прочность: </color><color=#8B0000>1000</color>\n<color=black>Урон: </color><color=#8B0000>3240 (раздавливание)</color>\n<color=black>Радиус обнаружения: </color><color=#8B0000>0,5 клетки слева; 1 клетка справа</color>\n<color=black>Особенности: </color><color=#8B0000>Металлическое растение. Соответствующие металлические предметы восстанавливают ему 500 прочности. Получает половину урона от взрывных вишен.</color>",
       "introduce": "<align=left><color=black>Железный кабачок облачился в холодную сталь: он стал крепче, тяжелее и опаснее. Только не говорите о «заклёпках» на его лице. Он уверяет, что это детали конструкции, а не прыщи.</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Ведро > Кабачок</color>\n",
       "sourceFieldsSha256": "ec9673736075dd6dace0079edd632a1cac7a5754e020062e22479de85f96b9ae"
+    },
+    {
+      "id": 1254,
+      "name": "Atlantis Ballista",
+      "info": "Targets struck by Atlantis Ballista become more vulnerable to chill.\n\n<color=black>Damage: </color><color=#8B0000>80/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Fires 4 bolts in quick succesion before resting for 3s.\n<color=black>•</color> 90% chance to fire Tidal Bolts. Applies Soaked for 5s. A soaked zombie will be frozen instead of chilled when hit by any cryo system attack. The status is then cleared and cannot be reapplied for 10s.\n<color=black>•</color> 10% chance to fire Ice Bolts. Applies Deep Chill.</color>",
+      "introduce": "<align=left><color=black>Atlantis Ballista once served proudly atop the castle walls, convinced his power was like a roaring tsunami. Turns out, everyone was just talking about the screech his strings made when reloading. Embarrassed but undeterred, he found salvation in aloe juice. Now his bolts are smoother, deadlier, and most importantly, much quieter.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua > Spruce Ballista</color>\n",
+      "sourceFieldsSha256": "de01f941eb891187e0abbaea42ca46d6eea38e130efb5b55d9c40831f85c2aeb"
+    },
+    {
+      "id": 1255,
+      "name": "Drone-nut",
+      "info": "Drone-nut shields all plants on his tile from damage, and can passively heal himself.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Absorbs damage for his own tile.\n<color=black>•</color> If undamaged for 10s, regenerates 1 HP every 0.02s.</color>",
+      "introduce": "<align=left><color=black>Some claim zombies have mastered the martial arts to be able to harm plants with falling petals. Most plants dismiss it. But Drone-nut disagrees. \"It's true,\" he says, floating overhead. \"I've blocked such blows. Three times.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Blover</color>\n",
+      "sourceFieldsSha256": "a9aa0b0422c8d4039679b48abf03209b4d757b9840b98489db3a24a8d6b4fb42"
+    },
+    {
+      "id": 1257,
+      "name": "Star-nut",
+      "info": "Star-nut releases 5 stars for each bit of damage it takes.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Fires five 20-damage stars in all directions when damaged.</color>",
+      "introduce": "<align=left><color=black>Star-nut lives under a rock and rarely moves. It's not because he's lazy, but because he's got standards. He'll only act if invited by a certain square friend to jellyfishing… or to prank a cephalopodic neighbor.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Starfruit</color>\n",
+      "sourceFieldsSha256": "e48410b53e3156cf1da199f5f6dc4a81e2dbf45657ea4886c4e48cb8391f8bd3"
     },
     {
       "id": 1258,
@@ -1611,6 +2395,14 @@
       "introduce": "Ледяной бамбук любит путешествовать и рассказывать о родной снежной стране. Жаль, что снежный мешок у него за спиной все принимают за шишку.",
       "cost": "Рецепт: Бамбуковая преграда + Водяное алоэ.",
       "sourceFieldsSha256": "bbb69d107df2936f629242a6e84991991b886b0fb4979ac3d96993c7351680d1"
+    },
+    {
+      "id": 1260,
+      "name": "Bamboo Shooter",
+      "info": "Bamboo Shooter fires bamboo bolts that deal high damage at the cost of Bamboo Shooters' own health!\n\n<color=black>Toughness: </color><color=#8B0000>1800</color>\n<color=black>Damage: </color><color=#8B0000>60/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Shots pierce once.\n<color=black>•</color> When a shot hits a zombie: If HP is higher than the zombie's, deals damage equal to the HP difference to self and the zombie is instantly killed. If lower, HP is reduced to a minimum of 300, and the zombie takes damage equivalent to the difference. This ability does not activate if HP is 300 or lower.</color>",
+      "introduce": "<align=left><color=black>The zombies thought they could avoid any road accidents by steering clear of Bamblocks. But ever since the Bamboo Shooter arrived, sharpened shoots started flying their way. Scattering in panic, they fled while shouting, \"Shoot! Shoots!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Bamblock</color>\n",
+      "sourceFieldsSha256": "3f028eaf97e6fda7289aead5eb3edaf839951cc31a49cd2adf7fe37028a89271"
     },
     {
       "id": 1263,
@@ -1635,6 +2427,14 @@
       "introduce": "<align=left><color=black>Самый высокий телохранитель охранной компании «Бамбуковый заслон», Бамбуковая печь остаётся незаметной, но бдительной. Во всех схватках с зомби она ещё ни разу не получила ранения. Блестящий послужной список!</color>",
       "cost": "Слияние: <color=#8B0000>Пихтовая печь + Бамбуковый заслон</color>\n",
       "sourceFieldsSha256": "f504cf5670644a548ff24e742a713de29c713275b36af393f9e5db4a4872fb22"
+    },
+    {
+      "id": 1266,
+      "name": "Jugger-nut",
+      "info": "Jugger-nut gains higher defense the more types of defensive plants are on the field.\n\n<color=black>Toughness: </color><color=#8B0000>32000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Tall plant.\n<color=black>•</color> Anti-crush, damage received is capped at 1/3 Toughness.\n<color=black>•</color> After Damage Cap, damage is reduced by dividing it by (1 + 0.1×number of defensive plant types on the field).</color>",
+      "introduce": "<align=left><color=black>The plants always complain that Jugger-nut is an obstacle to the view, and that despite being so large he does nothing to get rid of the zombies in front of him. \"He's lazy, I don't think he got here on his own,\" some said. \"He rolled down a mountain and ended up here,\" others mocked. But Jugger-nut had no intention of answering them because like his shell, his will was hardened to protect the plants that needed him, after all.\n\n-Written by Ultra Badlander</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut ∞ [Tall-nut] ∞ Wall-nut < Jicamagic (Place On Middle)</color>\n",
+      "sourceFieldsSha256": "429008cce25600c1cff740a470dc7f9f359e68fa09c5ce386f58457245a11e27"
     },
     {
       "id": 1267,
@@ -1667,6 +2467,14 @@
       "introduce": "<align=left><color=black>Gatling Hypno is a star in the Zombuddies Club. \"There's nothing wrong with my eyes. I know which zombies can be redeemed.\" He harshly criticizes the radical Hypno Squash: \"He's too violent, we should be friendlier with our potential collaborators.\" Their debate is now so intense that only the two of them remain in the club, besides the one who started it all.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea + Hypno-shroom</color>\n",
       "sourceFieldsSha256": "79e3ca7989b2ac40966100362869325003c66c9fd446194ce800a82814e8a474"
+    },
+    {
+      "id": 1273,
+      "name": "Camo-shroom",
+      "info": "Camo-shroom provides camouflage to nearby Scaredy-shrooms hiding from zombies.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant.\n<color=black>•</color> Zombies won't eat hiding Scaredy-type plants in a 3×3 area around the Camo-shroom.</color>",
+      "introduce": "<align=left><color=black>Camo-shroom cares for his friends. Even though he can fly away from the danger of zombies, into the clouds of high above, he can't simply abandon his roots. In an attempt to protect them, he covers them with his leaves and begs the zombies not to hurt them. And the zombies, for some reason, listen.\n\n-Written by Ultra Badlander</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom + Blover</color>\n",
+      "sourceFieldsSha256": "6c477f703a8af16de4d5a92223fea9cf5d12424ec4a0b2d65fa060946c833bc4"
     },
     {
       "id": 1274,
@@ -1709,6 +2517,14 @@
       "sourceFieldsSha256": "0762c48d57380890433bb4457cbf7ece3998c388cd1b3b54df273ed45abd466d"
     },
     {
+      "id": 1281,
+      "name": "Sprout-pult",
+      "info": "Sprout-pult can pass the shrunken effect of a zombie to other zombies by using its bouncing sprouts.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Shots bounce twice. If a shot hits a shrunken zombie, it gains the ability to shrink the next zombies hit.</color>",
+      "introduce": "<align=left><color=black>People say Sprout-pult holds the magical power to shrink zombies. And the secret, they claim, is in the bounce. But only Baby Corn knows the real reason: there's a tiny pat of butter hidden inside. The cabbage leaves are just too thick for it to pop out… so of course it needs to bounce first to shrink a zombie.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cabbage-pult > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "b367ec555323db5a75448e0bf636ecc0a465b98335c1c34f65568d715273d2f1"
+    },
+    {
       "id": 1282,
       "name": "Nutwood",
       "info": "Nutwood summons a Roasted Wall-nut after igniting enough projectiles.\n\n<color=black>Special: </color><color=#8B0000>For every 50 peas lit, a Roasted Wall-nut is spawned in front.</color>",
@@ -1733,6 +2549,14 @@
       "sourceFieldsSha256": "2df03bc095db59d01999bc42c44bd392994316949d643bea04aa8dab4e13290c"
     },
     {
+      "id": 1285,
+      "name": "Golden-nut",
+      "info": "Golden-nut is made of gold, with even higher toughness and can use its Ultimate to boost its max HP and restore health.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 1000 Coins, Cooldown: 5s; Increases max Toughness by 1000 and restores health equal to its full Toughness.</color>",
+      "introduce": "<align=left><color=black>Zombies just can't resist biting into Golden-nut's shell to see what's inside. It's not magic; there's simply a rumor among zombies that he's a chocolate truffle wrapped in gold foil.</color>",
+      "cost": "Upgrade Cost: <color=#8B0000>1000 Coins, 1 instance of Ultimate included</color>\n",
+      "sourceFieldsSha256": "77737ae932ed0a2fcf4b2f14b8e835c998fc7549259d4b0752e1f369b3bdb1ff"
+    },
+    {
       "id": 1288,
       "name": "Pumpkin Brazier",
       "info": "Pumpkin Brazier can summon Roasted Pumpkins after igniting enough projectiles.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>For every 50 peas lit, a Roasted Pumpkin is spawned in front.</color>",
@@ -1749,6 +2573,14 @@
       "sourceFieldsSha256": "b2b0c30f22058f3671d239151ebe51eae6c99ec2df35a1cd61ea0e54bf08a9f5"
     },
     {
+      "id": 1291,
+      "name": "Shark-shroom",
+      "info": "Shark-shroom 'feeds' on Sea-shrooms, boosting its range, it can also buff Kraken-shroom!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Using a Sea-shroom seed packet on him extends his range to the full lane for 10s.\n<color=black>•</color> Knocks back zombies knocked back by Kraken-shroom within the last 3s.</color>",
+      "introduce": "<align=left><color=black>'I come from the vast ocean,' Shark-shroom boasts. \"With this shark mimicry, I can scare off any predator. It's an evolution only possible in the deep sea.\" He loves telling tales of his past to Sea-shrooms, but never reveals why he left the ocean: the disguise often attracts real sharks.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "0bed5394f8975a4bf27619f9d4b962bc3eca15d001f5b45969c74414ae10f556"
+    },
+    {
       "id": 1294,
       "name": "Hermit-shroom",
       "info": "Hermit-shroom stays scared until you use a Sea-shroom on him, then he attacks for a while before becoming scared again..\n\n<color=black>Damage: </color><color=#8B0000>20/0.5s</color>\n<color=black>Special: </color><color=#8B0000>Hides himself by default. Using a Sea-shroom seed packet on him makes him attack for 10s, after which he cowers again. Is short when hiding.</color>",
@@ -1757,12 +2589,100 @@
       "sourceFieldsSha256": "32ad6e6641c035c11cc75f3cc6261523485751643728de3a01800a43b396d3fd"
     },
     {
+      "id": 1297,
+      "name": "Swell-shroom",
+      "info": "Swell-shroom inflates after consuming Sea-shrooms, emitting cold air around himself.\n\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles). Loses the ability to attack. Using a Sea-shroom seed packet on him makes him swell up and freeze all zombies in a 3×3 area, applying chill and dealing 20 damage.</color>",
+      "introduce": "<align=left><color=black>\"Hey, stay away from me! Let me be alone quietly, or I'll stab you with ice spikes!\" Swell-shroom inflates to scare approaching enemies. Watching the ice spikes protruding out towards the zombies, the other plants can't help but wonder: who's really approaching whom?</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "46a6458ec757008fc526d23c72a5264c3b96a9fafb8cee8af4eb9026b116926b"
+    },
+    {
+      "id": 1298,
+      "name": "Boost-shroom",
+      "info": "Boost-shrooms fume can give projectiles extra momentum and damage.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Has full-lane range. While emitting fumes, boosts straight-shooting projectiles ahead, increasing their speed and +1 damage every 0.02s. The boost is stackable.</color>",
+      "introduce": "<align=left><color=black>\"To pea or not to pea?\" for Boost-shroom, that is the question. From a young age he rejected shooting peas. He stated he would rather help other plants. when asked where his desire to help others came from, he said, \"Plantern has been a huge role model for me growing up.\"\n\n-Written by Berfy Boy</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Fume-shroom</color>\n",
+      "sourceFieldsSha256": "d35b6d20930a1caa942fecaff07bc5a6316af6e9e1d0f948e353a33b0d1808b8"
+    },
+    {
+      "id": 1299,
+      "name": "Nut Shell",
+      "info": "Nut Shell grows Wall-nuts inside itself, which can either be used to heal other plants or be converted into a Wall-nut seed packet.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>Spawns a Mini-nut every 50s. When the Mini-nut is fully grown, it is consumed to heal a nearby damaged Pumpkin-type plant for up to 1000 HP or to produce a Wall-nut seed packet if no such plant exists. A single Nut Shell can produce at most 3 Wall-nut seed packets.</color>",
+      "introduce": "<align=left><color=black>For the Nut Shell, all that matters is creating a good internal environment for the smaller Nuts to grow. He ignores the outside noise and even zombie bites. The only thing he cares about is other plants crowding his internal space, a space he reserves specifically for the Mini-nuts.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut > Pumpkin</color>\n",
+      "sourceFieldsSha256": "59311701a897be4079505a5aea250bdf7ffd728366347bc4e26826a0b613a04f"
+    },
+    {
+      "id": 1300,
+      "name": "Brood-shroom",
+      "info": "Brood-shroom can shoot glooms in a small area, and waves of spores in all directions!\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>(20+20×8)×4/1.9s</color>\n<color=black>Special: </color><color=#8B0000>Emits an extra long-ranged spore in 8 directions each attack.</color>",
+      "introduce": "<align=left><color=black>Can mushrooms grow on mushrooms? According to Professor Cherryz, Brood-shrooms are rare large composite colonies, but they refuse to admit they are a collection of many individuals. To prove this, they try with all their might to eject extra spores.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom ∞ [Gloom-shroom] ∞ Puff-shroom < Jicamagic (Place On Middle)</color>\n",
+      "sourceFieldsSha256": "de46c72d42d6308f42461d1235a57d4500f47e2926c8bca5ec39ffb9ed765f33"
+    },
+    {
+      "id": 1304,
+      "name": "Torchflower",
+      "info": "Torchflower periodically turns nearby projectiles into Sun!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>Each time she produces Sun, converts all plant (and hypnotized zombie) projectiles in a 1.5 tile radius into Sun at a rate of 5 Sun per projectile.</color>",
+      "introduce": "<align=left><color=black>Torchflower is always cheerful, even able to smile through her doctoral dissertation. \"Become the sunshine you have always been looking for.\" she wrote in the acknowledgments at the end of her paper.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Torchwood</color>\n",
+      "sourceFieldsSha256": "164f79e930fcfe2d74a6c7cdb3c80ea4406ae10986c876fcc2b948fe6a0cc060"
+    },
+    {
+      "id": 1305,
+      "name": "Jelly-shroom",
+      "info": "Jelly-shroom summons browncoats in the water after using a Sea-shroom on it.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Summons a hypnotized Ducky Tube Zombie (browncoat) that fights for you after consuming a Sea-shroom.\n<color=black>•</color> When bitten, hypnotizes the attacker, then disappears.</color>",
+      "introduce": "<align=left><color=black>\"Am I a Jellyfish? Or a Mushroom? Guess wrong, and you'll have to work for me.\" The Jelly-shroom loves playing these games with brainless zombies and has never lost. The closest to the right answer was Professor Cherryz, who answered \"I know Box Jellies are not true Jellies… Are you one of those?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "ef09ec4de3f4d7726ae08552de76f817b60c06bd99ed361c54f48ffae6f4578b"
+    },
+    {
+      "id": 1306,
+      "name": "Football Gatling",
+      "info": "Football Gatling fires 4 buck peas at a time, and somtimes fires a red one which scares football players away!\n\n<color=black>Toughness: </color><color=#8B0000>3000</color>\n<color=black>Damage: </color><color=#8B0000>80×4/2s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Metal plant. Counts as an Advanced Fusion.\n<color=black>•</color> Projectiles knock back zombies and instantly break Type 2 armor (before damage reduction).\n<color=black>•</color> Every 12th shot is a Football Pea that causes hit Red-colored Football Zombies to run away from your house.</color>",
+      "introduce": "<align=left><color=black>\"Foul play! You're out!\" Football Gatling is the strictest and most hot-tempered referee on the field, upholding football rules. From start to finish, his mouth never stops, constantly trying to eject players who don't understand the game.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Football Helmet > Gatling Pea</color>\n",
+      "sourceFieldsSha256": "17c17098de0972d4eb97835087444dd132b8263f0712d706261e410bb016052c"
+    },
+    {
+      "id": 1308,
+      "name": "Solar Flare",
+      "info": "Solar Flare can convert both zombies AND plants into sun!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Returns 25 Sun for every zombie hit.\n<color=black>•</color> Also deals 1800 damage to all plants in her lane. Each affected plant drops 50 Sun and boosts Solar Flare's damage by 500. If a plant would be destroyed, it has a 1/3 chance to survive with 1 HP remaining.</color>",
+      "introduce": "<align=left><color=black>Why do so many plants feel distant from her? She can't figure it out: \"I can both defend you and bring you sunshine!\" She believes she's brighter and sunnier than Jalapeno, but other plants think she's more destructive.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Jalapeno</color>\n",
+      "sourceFieldsSha256": "1cc6dd4473ddee5722adbabc1f7255ec8e7f1950075814c5dbc88816278f1068"
+    },
+    {
+      "id": 1309,
+      "name": "Illumi-nut",
+      "info": "Illumi-nut gives off lumos levels and can heal its hard shell periodically.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=#99582a>Lumos System: </color><color=#8B0000>Provides 1 Lumos Level in a 3×3 area. Restores 150 Toughness per Lumos Level every 15s.</color>",
+      "introduce": "<align=left><color=black>\"Streetlights sometimes malfunction, and that’s normal. This is when my role as a backup streetlight becomes important, though everyone seems worried about me,\" said Illumi-nut. He didn't know that others worry not about his brightness, but that he might break the streetlight frame.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Plantern</color>\n",
+      "sourceFieldsSha256": "bcedf1cdab8fead007e3bc9741829eb87090f5dd750a948cf3e70239cd44de00"
+    },
+    {
+      "id": 1310,
+      "name": "Sturdy-shroom",
+      "info": "Sturdy-shroom can knock back zombies after being scared for too long!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000> After cowering for 10s, immediately stands up and knocks back nearby zombies, dealing 20 damage to the zombie's body, its Type 1 armor and Type 2 armor simultaneously. For the next 5s, he will not hide himself again. While cowering, takes 50% reduced damage.</color>",
+      "introduce": "<align=left><color=black>Sturdy-shroom was originally shy like other Scaredy-shrooms, until seeing distant relatives with \"Mushroom Power\" on TV — unafraid of zombies. He decided to learn from them, nicknamed himself \"Mushroom Lee,\" and trained day and night to face zombies without fear.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Scaredy-shroom</color>\n",
+      "sourceFieldsSha256": "7888b82b6bf57b2b79bc60acb37634b70ea293dd9528d95dbb9736dca098ac47"
+    },
+    {
       "id": 1311,
       "name": "Ореховый горшок",
       "info": "Уменьшает урон по растению сверху и не боится лавы.\n\nОсобенности:\n• Растение сверху получает на 20% меньше урона.\n• Невосприимчив к лаве и защищает от неё растение сверху.\n• Клетки лавы наносят растениям и зомби 50 урона в секунду. В первую очередь страдают горшки, но получают только 10 урона.",
       "introduce": "Все гадают, на что похож Ореховый горшок: на разбитый орех или повреждённую куклу дарума. Он не отвечает. Эти скучные события давно погребены под лавой. «По крайней мере, теперь я горшок», — говорит он.",
       "cost": "Рецепт скрещивания: Орех > Цветочный горшок\n",
       "sourceFieldsSha256": "85b9c0f45e2967940d15b631874c93b9309f3121a2c76f47a4cc01ad635b25d7"
+    },
+    {
+      "id": 1313,
+      "name": "Tangle-nut",
+      "info": "Tangle-nut applies Tangle Value onto zombies that hurt it.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000> When bitten, inflicts 1 Tangle value on the attacker. When crushed, loses 50 HP every 0.02s and inflicts 1 Tangle value each time.</color>",
+      "introduce": "<align=left><color=black>Everyone says Tangle-nut is very reclusive, with such tangled problems that it is difficult to unravel to reach such a hard heart. But who can deny his desire for solitude? No one, except Cattail, who sometimes mistakes him for a ball of string to play with.\n\n-Written by Ultra Badlander</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "33015f3601facf5f7517bdfd4a686c5ec5dabe013a4ba3a6ff0d08fe8120436f"
     },
     {
       "id": 1314,
@@ -1779,6 +2699,14 @@
       "introduce": "<align=left><color=black>Железная оболочка спасла Железный арбуз от фруктового прилавка, но хлопот всё равно хватает: приходится много тратиться на защиту от ржавчины и постоянно отвечать любопытным растениям: «Твои листья тоже железные? Можно использовать их как фруктовые ножи?»</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Ведро > Магнитный арбуз</color>\n",
       "sourceFieldsSha256": "bc7351620e11519f63cf82ed5ba7e49e06c3c42e0fa2b6fabea785b34bd9868c"
+    },
+    {
+      "id": 1316,
+      "name": "Chrono Melon",
+      "info": "Chrono Melon can spread the Chronoshift effect to other zombies if it hits a zombie under the Chronoshift effect!\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Splash damage is equal to main damage and has no falloff.\n<color=black>•</color> If a zombie directly hit or in splash radius has Chronoshift effect, up to 3 splash targets (6 if buffed by Melon Pot) will also be afflicted with the effect.</color>",
+      "introduce": "<align=left><color=black>\"I'm just standing on the shoulders of giants!\" Chrono Melon humbly says. \"I never had the power to reverse time; I only spread temporal chaos.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Melon Morph</color>\n",
+      "sourceFieldsSha256": "d59ba3e12635de4aab5c41337c6425b90f688238f899a767806e4056735d5d2d"
     },
     {
       "id": 1319,
@@ -1821,12 +2749,60 @@
       "sourceFieldsSha256": "51194625389fb1b5ba590f3cd3f3551c74276a005d12624c1492975f6bf3b728"
     },
     {
+      "id": 1324,
+      "name": "Sunny Pumpkin",
+      "info": "Sunny Pumpkin gives shield to itself and the plant inside every time it produces sun!\n\n<color=black>Toughness: </color><color=#8B0000>4000 + ?</color>\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000> Gives 50 HP as Shield to all plants in her tile every time she produces Sun. The total Shield value has no upper cap.</color>",
+      "introduce": "<align=left><color=black>Recently obsessed with camping, Sunny Pumpkin beams: \"Camping's the best! I get to shield everyone and be their little sun!\" Rain or zombies, her teammates love having her around.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower > Pumpkin</color>\n",
+      "sourceFieldsSha256": "212631ad916de6f51faac3f1f232986734190796866db5ec4508373a41df1a52"
+    },
+    {
+      "id": 1325,
+      "name": "Sundae-shroom",
+      "info": "When Sundae-shroom produces sun, it chills all zombies on screen, eventually disappearing and freezing zombies on screen after enough production.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> At each sun production, makes all frozen zombies drop 15 sun.\n<color=black>•</color> For the first two sun production cycles, triggers Ice-shroom effects that inflict chill but don't freeze. On the third cycle, triggers full Ice-shroom effect, then disappears.</color>",
+      "introduce": "<align=left><color=black>As rare as a polar sunrise, this frosty innovator spends all his time perfecting his craft of dessert-making. His signature sundae is the Sunny Orange Delight, loved by plants and zombies alike (even if it drains the last of their warmth).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "f385ad1db140f4ed5f9323522c628f253d872824b7267309aece47082d4ecaff"
+    },
+    {
+      "id": 1326,
+      "name": "Comet-shroom",
+      "info": "Comet-shroom releases a Solar Comet that ricochets among zombies upon it's death.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When bitten, hypnotizes the attacker and summons a Solar Comet.\n<color=black>•</color> The Solar Comet seeks out zombies (prioritizing hypnotized ones) and bounces between them, up to 10 times. When it hits a hypnotized zombie, it deals 200 damage and drops 25 Sun. When it hits a non-hypnotized zombie, it deals 100 damage and drops 15 Sun.\n<color=black>•</color> After the Comet completes its bounces or disappears, it drops an additional 25 Sun.</color>",
+      "introduce": "<align=left><color=black>Every year, she joins the garden darting contest - hitting zombies flying, snorkling, hypnotized, or even hypnotized with her sun-shaped darts. Despite her flawless precision, she never wins… the judges can never find her.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "5c028afd9db7ffc63eb40f450d97f69227ae98a80ff93aaea1dcce0b92400fed"
+    },
+    {
       "id": 1328,
       "name": "Зловонный трёхстрел",
       "info": "Зловонный трёхстрел выпускает горошины по 3 дорожкам. Попав в отравленного зомби, они могут создать ядовитое облако!\n\n<color=black>Урон: </color><color=#8B0000>30×3/1.5с</color>\n<color=#5E1675>Ядовитая система: </color><color=#8B0000>\n<color=black>•</color> При попадании снаряды добавляют зомби 1 единицу яда.\n<color=black>•</color> Если поражённый зомби уже отравлен, у его ног появляется ядовитое облако на 6с. Каждую секунду оно добавляет всем зомби внутри 1 единицу яда и наносит урон, равный 20× общему числу снарядов в одном залпе всех стреляющих прямо растений ядовитой системы на этой дорожке. На каждой дорожке одновременно может существовать не более 1 ядовитого облака.</color>",
       "introduce": "<align=left><color=black>«Фу, у вас отвратительный вкус! Ненавижу вас обоих!» — плачет третья голова. Зомби думают, что она плачет из-за запаха соседей, но на самом деле причина — их ужасный музыкальный вкус. «У нас даже носов нет», — объясняет первая голова.\n\n— Автор: silver fool</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Трёхстрел + Чеснок</color>\n",
       "sourceFieldsSha256": "d3ede969e3420e1bfa75b866e5f937101a3d7bd3f6cd15f5972e957393b2ee70"
+    },
+    {
+      "id": 1330,
+      "name": "Cherry-spreader",
+      "info": "Cherry-spreader fires half-ripe cherries across three lanes. They stick to zombies and mature after a short delay, then explode.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles attach to targets and explode after 6s with a 1-tile splash radius. Each zombie can only have one half-ripe cherry attached.\n<color=black>•</color> While attached, half-ripe cherries absorb 25% of all cherry-type projectile and cherry explosion damage the zombie takes, adding that to its final explosion damage.</color>",
+      "introduce": "<align=left><color=black>\"Delicious cherries!\" \"Fresh cherries!\" \"Cheap cherries!\" Cherry-spreader's three mouths shout tirelessly, yet their cherry business never seems to take off. Those who have tried them say these cherries are just <i>too</i> sticky.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Threepeater</color>\n",
+      "sourceFieldsSha256": "3463c7fb5951ede90a7c055e270b48e8ddf1428a5c97cfe05c505332312863bf"
+    },
+    {
+      "id": 1332,
+      "name": "Black Cherry",
+      "info": "Black Cherry unleashes a Cherry Bomb blast, then explodes as a Doom-shroom explosion, its damage increasing the more zombies it killed initially.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Triggers a Cherry Bomb explosion on fusion, and explodes like a Doom-shroom after 1.5s.\n<color=black>•</color> The Doom-shroom blast deals 1800 base Cremator damage, increasing by a factor of (# of zombies hit by the initial Cherry bomb explosion) × 1/6. (For reference, if one zombie is hit by the initial cherry explosion, the cremator damage will be 7/6 times the original damage).</color>",
+      "introduce": "<align=left><color=black>\"You can't host a party in the garden without a permit.\" Black Cherry casually tells the unregistered zombies off. \"The first time's just a warning. If they still don't leave after that, I'll take action. Well, some can't even handle the warning.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "e4c19d611c978be7e54ff70737a70a38d5cd5dfbfb5b31122b570e3c6d939761"
+    },
+    {
+      "id": 1333,
+      "name": "Catalyst-shroom",
+      "info": "Catalyst-shroom turns the zombie that bites it into an Explode-o-Shooter zombie that fights for you!\n\n<color=black>Special: </color><color=#8B0000>Upon being bitten, turns the zombie into a Hypnotized Explode-o-shooter Zombie and disappears.</color>",
+      "introduce": "<align=left><color=black>Catalyst-shroom was nearly expelled from the Zombuddies Club. The zombies she hypnotized always turned furious and destructive, which the club considered contrary to its peaceful values. She defended herself with a single sentence: \"I'm merely helping my zombie friends vent their frustration toward Dr. Edgar.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "5039fc5f5a26076041e4406fe70485cd2a4fa532c8f824a7ae3ec00b161a5a95"
     },
     {
       "id": 1334,
@@ -1837,12 +2813,36 @@
       "sourceFieldsSha256": "5f0b2f2e89fdb065d62cb4364fe51a89de7ead76a7c844e6156a5c19fb71fff3"
     },
     {
+      "id": 1335,
+      "name": "Hypno Chomper",
+      "info": "Hypno Chomper devours hypnotized zombies and converts them into Hypno-shrooms.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Also targets Hypnotized zombies and drops a Hypno-shroom seed packet on a successful devour of a Hypnotized zombie, then digests for 10s.\n<color=black>•</color> When bitten, hypnotizes the attacker, then reverts to a Chomper.</color>",
+      "introduce": "<align=left><color=black>Hypno Chomper looks down on his fellow Chompers. He thinks they're rude, picky eaters, and lazy freeloaders who produce nothing for the garden, unlike him, with his dazzling, radiant skin.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "b9d99b9b9775bbeaac70d79007962dd2aebf1d310b26ead812ef39d8a1b79520"
+    },
+    {
       "id": 1336,
       "name": "Гипноперец",
       "info": "Гипнотизирует зомби на своей линии, у которых текущее здоровье тела и первой брони меньше 900. Остальным наносит 1800 урона с кремацией.",
       "introduce": "«На самом деле я совершенно безобиден», — говорит Гипноперец, поправляя шляпу. «Я помогаю зомби найти скрытую хрупкость, отказаться от притворства и стать открытыми, честными друзьями». А пламя? «Это всего лишь магия гипнозия. Хрупким зомби совсем не больно».",
       "cost": "Рецепт: Гипногриб + Халапеньо.",
       "sourceFieldsSha256": "0a38f4c60ec8087b4a77914a41a553581f8681cbcdfba8fd54edf82b9adcc6ed"
+    },
+    {
+      "id": 1338,
+      "name": "Aurora Plantern",
+      "info": "Aurora Platern chills zombies near it and gives lasers going through it chilling properties.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Plantern traits.\n<color=black>•</color> Once per second, deals 20 damage and applies Chill to zombies in within a 1.1-tile radius, and prolongs the Freeze duration of the zombies already frozen by 1s (cannot be reapplied to the same zombie).\n<color=black>•</color> Anti-ground Lasers from Lumos Cactus/Ray-shroom turn cyan and gain the ability to apply Chill after passing through.</color>",
+      "introduce": "<align=left><color=black>Winter is the season for meditation. The cold sharpens the mind. With gnawing winds and silent nights, such a perfect time for reflection should not be wasted. For days on end, the night-watching Aurora Plantern has been pondering what he should be thinking about. Oh wait, that's it! Thinking about what to think about!</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Plantern</color>\n",
+      "sourceFieldsSha256": "b42d37fb3507af9a1f973b0d84ec9666f52aee46ac0fbdbc266549f0413b644b"
+    },
+    {
+      "id": 1341,
+      "name": "Blacklight Plantern",
+      "info": "Blacklight Plantern can give Doomwood extra charges, and gives lasers explosive properites!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Plantern traits.\n<color=black>•</color> Every 3s, supplies Doomwoods in a 3×3 area with 3 Irradiation value.\n<color=black>•</color> Anti-ground Lasers from Lumos Cactus/Ray-shroom turn purple and gain the ability to trigger a 1-tile explosion dealing 10 damage on hit after passing through.</color>",
+      "introduce": "<align=left><color=black>Blacklight Plantern doesn't consume darkness to create light. Their light is fueled by their contempt for the Zombies, and a couple grams of plutonium. \"My light burns with rage. Pray you don't find it pointed at you.\"\n\n-Written by Goober</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Plantern</color>\n",
+      "sourceFieldsSha256": "4cbf4f663c07decc86c16234fc9eec711ad2e39dedbe82875cf753bd2ec665b2"
     },
     {
       "id": 1344,
@@ -1861,6 +2861,22 @@
       "sourceFieldsSha256": "4d3926921f1c61b09e29d4baf0dc5ccb84a4bc4caab5088caca2ce6176c44738"
     },
     {
+      "id": 1348,
+      "name": "Solar Blover",
+      "info": "Solar Blover shoots out many sun shots while active, dropping sun when hitting zombies.\n\n<color=black>Damage: </color><color=#8B0000>10×72</color>\n<color=black>Special: </color><color=#8B0000>Spins its leaves and fires two spirals totaling 72 Sun Shots. Each shot drops 5 Sun upon hitting a target and can be buffed by Infernowood to deal 40 damage and drop 15 Sun instead.</color>",
+      "introduce": "<align=left><color=black>Solar Blover always wears a gentle smile, often saying, \"Clear skies and a spring breeze filled with sunshine - how pleasant!\" Sadly, zombies don't understand this beauty. What she blows out isn't a soft spring wind, it's pure solar wind.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Blover</color>\n",
+      "sourceFieldsSha256": "df24edc3cc6ed351c8376403a2de56486b3fc8f067b00666db8f018eaa22b4a3"
+    },
+    {
+      "id": 1352,
+      "name": "Melon Shell",
+      "info": "Melon Shell throws bonus watermelons when protecting a catapult-type plant.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>80/?s</color>\n<color=black>Special: </color><color=#8B0000>Each time the catapult plant inside attacks, it simultaneously launches an additional watermelon.</color>",
+      "introduce": "<align=left><color=black>\"Ha ha! Guess where my eyebrows are!\" Melon Pumpkin laughs at the audience. A famous rooftop magician, he excels at all kinds of tricks, including making half of his eyes disappear. Of course, his proudest illusion is the Great Melon Transformation. To this day, no one has ever seen how he hides a watermelon inside a Melon-pult's bucket.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult > Pumpkin</color>\n",
+      "sourceFieldsSha256": "0254607041746ac9905f21770d8051727a6ea68d0cb9781642bc58ef436fb89e"
+    },
+    {
       "id": 1354,
       "name": "Картофельный кабачок",
       "info": "Картофельный кабачок похож на обычного, но срабатывает гораздо легче.\n\n<color=black>Урон: </color><color=#8B0000>1800 (раздавливание)</color>\n<color=black>Радиус обнаружения: </color><color=#8B0000>1,5 клетки слева; 2,5 клетки справа</color>",
@@ -1877,6 +2893,22 @@
       "sourceFieldsSha256": "cc0ec98203c93ab3be23ad548b119e0aac570abe1afa1c09561f5e057fff7615"
     },
     {
+      "id": 1358,
+      "name": "Ray-shroom",
+      "info": "Ray-shroom fires a piercing laser ray, its damage falls off with distance but increases with Lumos.\n\n<color=black>Damage: </color><color=#8B0000>10/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Fires across the entire lane with unlimited pierce.\n<color=black>•</color> Each Lumos level increases damage by 0.5×.\n<color=black>•</color> Damage increases by 1.6×(5 - column distance to the target). At Lumos level 3 or higher, this instead becomes 0.8×(10 - column distance).</color>",
+      "introduce": "<align=left><color=black>\"Every plant I see is wearing sunglasses,\" Ray-shroom grumbles. \"It's ridiculous, so pretentious!\" In the end, Ray-shroom chalks it up to some inexplicable trend, while the other plants agree that staring directly at an ultra-high-power laser emitter is obviously bad for your eyesight…</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Plantern</color>\n",
+      "sourceFieldsSha256": "6614686a61976b267ea7aa78e2de397cab4f2222791c3dee079e649df98f1c40"
+    },
+    {
+      "id": 1362,
+      "name": "Starch-shroom",
+      "info": "Starch-shroom sprays potato onto zombies ahead, and sometimes causes each zombie in range to explode!\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every 10th attack, triggers a Potato Mine explosion that deals 300 damage at the position of each zombie hit.</color>",
+      "introduce": "<align=left><color=black>After accepting a brand partnership offer from Potato Mine, Starch-shroom quit his bakery job. \"Joining the explosive-making industry was the best decision I've ever made,\" says Starch-shroom. \"Spraying starch straight from your mouth is way more efficient than fermenting bread!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Fume-shroom</color>\n",
+      "sourceFieldsSha256": "f74988c7ecba8e021a69a337f88dab9ab333f7468711d72bb08b82a8238758e7"
+    },
+    {
       "id": 1367,
       "name": "Серебряный ледяной гриб",
       "info": "Замораживает зомби на1секунду дольше обычного Ледяного гриба.",
@@ -1885,12 +2917,36 @@
       "sourceFieldsSha256": "7e81551ea05943fd4391ff658a96a0a7704a90e181a35af6498715949946365e"
     },
     {
+      "id": 1371,
+      "name": "Doom Pumpkin",
+      "info": "Doom Pumpkin can use 100% of its charge to fuse the plant inside with a Doom-shroom! No explosions included.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gains 1% charge every 0.5s; enters the field with a starting charge between 80%-95% randomly.\n<color=black>•</color> When charge meter is full (100%), can consume all charge to transform one plant on his tile into a fusion of that plant and Doom-shroom (the resulting plant must not be an Odyssey fusion).</color>",
+      "introduce": "<align=left><color=black>Doom Pumpkin is always advertising his services as being great for healthier-looking skin, but plant inspectors often complain that his treatments are dangerously radioactive.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Pumpkin</color>\n",
+      "sourceFieldsSha256": "e93cd88b8e2314c796669c3c20c6c0aea0ca28f721609e6ec78466400d8f4240"
+    },
+    {
       "id": 1376,
       "name": "Ледяная кукурузопульта",
       "info": "Ледяная кукурузопульта бросает замороженные зёрна, которые охлаждают зомби. Иногда вместо них она бросает замороженное масло, которое замораживает зомби.\n\n<color=black>Урон: </color><color=#8B0000>20/3с</color>\n<color=#0077b6>Криосистема: </color><color=#8B0000>Атаки накладывают охлаждение, добавляют 10 криоочков и наносят ×4 урона замороженным зомби.</color>\n<color=black>Особенность: </color><color=#8B0000>С вероятностью 25% бросает замороженный брусок масла, который замораживает зомби на 4 секунды.</color>",
       "introduce": "<align=left><color=black>Чтобы заморозить идеальное масло, Ледяная кукурузопульта специально съездила в Сибирь. Теперь её масло гладкое, как мрамор: тяжёлое, твёрдое и красивое; оно с приятным стуком падает зомби на голову.</color>",
       "cost": "Рецепт слияния: <color=#8B0000>Ледогриб + Кукурузопульта</color>\n",
       "sourceFieldsSha256": "5590eab4a2a105e569fe4532a1049ef3a371ac5aab86845c3257a9597ccc69cc"
+    },
+    {
+      "id": 1377,
+      "name": "Tingle Kelp",
+      "info": "Tingle Kelp can spawn from the death of zombies by tangle projectiles, it bursts into a bunch of tangle projectiles of its own on contact.\n\n<color=black>Damage: </color><color=#8B0000>20 × 30</color>\n<color=black>Special: </color><color=#8B0000>When a zombie comes into contact with Tingle Kelp, it will burst into 30 kelp projectiles that inflict 1 Tangle value before disappearing. If a zombie is killed by a kelp projectile, an extra Tingle Kelp will spawn on that tile (if possible).</color>",
+      "introduce": "<align=left><color=black>Tingle Kelp is extremely vigilant. It lives alone, foraging only in shallow waters. When necessary, it even hides beneath zombies to evade predators. It sleeps with one eye open—no easy feat for a plant with only one eye.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "40e75fb73abcf62696c7bfa456a1711d636b5f205949af42a27d9f8a5089f739"
+    },
+    {
+      "id": 1379,
+      "name": "Triplantern",
+      "info": "Triplantern provides triple the Lumos of a normal Plantern and splits lasers into three.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Provides 3 Lumos levels in a 3×3 area.\n<color=black>•</color> Lumos Cactus and Ray-shroom anti-ground lasers that pass through will create two additional lasers in the same lane, each dealing 30 damage.</color>",
+      "introduce": "<align=left><color=black>Triplantern's favorite number is three. Triple the light, triple the vision, even triple the salary. With savings that generous, he can afford triple the snacks, neatly stored in his triple lamp cases. The triple things that he hates are triple the zombies, triple the waves and triple the gacha levels.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Plantern</color>\n",
+      "sourceFieldsSha256": "d1fc40f47f98904434a89ba9999dffedc172ef0c4a54988fc691c18f71de9e8f"
     },
     {
       "id": 1385,
@@ -1949,12 +3005,92 @@
       "sourceFieldsSha256": "b137a14b9d27dfdaa23df0cc386382b33d738fac0a0ba6e8e101f2fefee49445"
     },
     {
+      "id": 1393,
+      "name": "Saguaro-shroom",
+      "info": "Saguraro-shroom fires stronger fumes on the ground, and can be clicked on to target aerial zombies instead.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Click to switch between different attack modes:\n<color=black>-</color> Low Altitude: hits both ground and air;\n<color=black>-</color> High Altitude: ×4 damage, anti-air only.</color>",
+      "introduce": "<align=left><color=black>\"The fog is too thick! I can't breathe!\" Saguaro-shroom exclaims, stretching his body to raise his breathing pores above the fog. \"That's better… though I can't go any higher, or the air will soon be out of oxygen!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Cactus</color>\n",
+      "sourceFieldsSha256": "340a043361275d2a20b096f823cee8901f04d7adec1038515adfb9f7f5ab8769"
+    },
+    {
       "id": 1394,
       "name": "Hypnowood",
       "info": "Hypnowood can summon hypnotized Gatling Pea Zombies to fight for you after igniting enough projectiles.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Summons a hypnotized Gatling Pea Zombie for every 60 projectiles ignited (not counting projectiles from hypnotized zombies).\n<color=black>•</color> Hypno Peas count as 4 projectiles.\n<color=black>•</color> When bitten, hypnotizes the attacker, and reverts to Torchwood.\n<color=black>•</color> Affects the following projectiles:\n<color=black>-</color> Peas: Ignited for +20 damage;\n<color=black>-</color> Hypno Peas: Ignited for +30 damage;\n<color=black>-</color> Snow Peas: Reverts to Peas.</color>",
       "introduce": "<align=left><color=black>As a rising star of the poolside variety scene, Hypnowood quickly gained a huge following of zombies and plants alike. Her fiery charm and helpful nature became her trademark. But like many public figures, she is plagued by rumors: plastic surgery and excessive use of cosmetics have always followed her.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom + Torchwood</color>\n",
       "sourceFieldsSha256": "3575f1d981b352efe49093ebcf4b129c6821ee76d01e9428dfeb9f8cc0e19d80"
+    },
+    {
+      "id": 1395,
+      "name": "Grapple Kelp",
+      "info": "Grapple Kelp deals high damage to zombies with tangle value and deals knockback!\n\n<color=black>Damage: </color><color=#8B0000>30×3/3s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Attacks all zombies within 4.5 tiles in front three times. Each hit applies 1 Tangle Stack and triggers these effects:\n<color=black>-</color> 1st hit: +1 extra stack;\n<color=black>-</color> 2nd hit: Deals additional damage equal to 5×(current stacks on the zombie);\n<color=black>-</color> 3rd hit: knockback.</color>",
+      "introduce": "<align=left><color=black>Grapple Kelp has a unique sense of art, believing that absolute chaos is the highest form of beauty. His untamed curls have never been groomed, instead growing into a style of their own. Because of this, he has been absent from every underwater zombie cleanup mission.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "58ea736829ad88506ea901457da9441360c8c45c7ef619714c37122477f425a0"
+    },
+    {
+      "id": 1396,
+      "name": "Puff-shroom Spreading: Fume-shroom",
+      "info": "Spreading Puff-shrooms using Fume-shroom will spread them out on the tiles ahead, and will create extra Puff-shrooms in the process!\n\n<color=black>Special: </color><color=#8B0000>Plants down a Fume-shroom in place of the Puff-shroom and spawns Puff-shrooms in equal intervals ahead (decreasing per tile). The more Puff-shrooms consumed in fusion, the more will be spawned.</color>",
+      "introduce": "<align=left><color=black></color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "61f8561c71d7bccd82094979eae71cab9972fd1c303d5682295c252e71cd39d6"
+    },
+    {
+      "id": 1397,
+      "name": "Puff-shroom Spreading: Scaredy-shroom",
+      "info": "Spreading Puff-shrooms using Scaredy-shroom will spread them out on ajacent tiles, and will create extra Puff-shrooms in the process!\n\n<color=black>Special: </color><color=#8B0000>Plants down a Scaredy-shroom in place of the Puff-shroom and spawns Puff-shrooms evenly across front, upper, and lower adjacent tiles (prioritizing front). The more Puff-shrooms consumed in fusion, the more will be spawned.</color>",
+      "introduce": "<align=left><color=black></color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "41bed0721cc961a99260d28c9ac839f2a1bca8460238dd38231a6350a4696dd7"
+    },
+    {
+      "id": 1398,
+      "name": "Kimchi-pult",
+      "info": "Kimchi-pult hurls cabbages that explode into smaller cabbage pieces on impact.\n\n<color=black>Damage: </color><color=#8B0000>60/3s</color>\n<color=black>Special: </color><color=#8B0000>On hit, projectile splits into smaller projectiles across a 3×3 area (1/3 damage each), all applying Enflamed debuff before dealing damage.</color>",
+      "introduce": "<align=left><color=black>Thanks to his mastery of chili sauce, his Korean restaurant is always booming. Its owner, Kimchi-pult, is just as fiery, bold, passionate, and intense. There's only one thing to remember when eating his food: once you're full, leave quickly… or he'll serve you another round.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "ae360b42fed62c1cf0e812f2c0d2924146fef6fa21e4c9b80a9b46e561e29990"
+    },
+    {
+      "id": 1399,
+      "name": "Damage-pult",
+      "info": "Damage-pult launches high-damage cabbages that trigger explosions on Irradiated targets.\n\n<color=black>Damage: </color><color=#8B0000>1800/15s</color>\n<color=black>Special: </color><color=#8B0000>When hitting Irradiated zombies, the projectile causes a small splash explosion dealing 1/3 damage without falloff.</color>",
+      "introduce": "<align=left><color=black>\"I am the hunter of the night,\" he declares. His dark skin blends perfectly into darkness, but his glowing red eyes often give him away. Still, Damage-pult refuses to wear sunglasses, calling it \"the gaze of death\"… though in truth, he just can't figure out how to take his contact off.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "e1e2de09d4e8768b37dfe977dec098d48e37c64baaf2d3e433ce8fd18540a90e"
+    },
+    {
+      "id": 1400,
+      "name": "Popcorn-pult",
+      "info": "Popcorn-pult throws enflaming kernels or magma butter that ignites enemies and empowers fire-type plants.\n\n<color=black>Damage: </color><color=#8B0000>30/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles apply Enflamed debuff before dealing damage.\n<color=black>•</color> Has 25% chance to launch Magma Butter (50 damage): applies 4s stun, triggers a full-lane Jalapeno effect with 50 damage, and grants fire plants (Jalapeno fusions) +50% attack damage for 6s (Odyssey ones +25% instead).</color>",
+      "introduce": "<align=left><color=black>\"Our popcorn is made from 100% natural ingredients!\" Popcorn-pult proudly advertises. However, customers often question his claim, mostly because his butter seems permanently burning-hot and impossible to cool.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "14c53e2ef1eb32dc9e2f6e69860b0e5aa5d322649a3d0d8c4fd18b4613e71ff4"
+    },
+    {
+      "id": 1402,
+      "name": "Bamblichen",
+      "info": "Bamblichen releases a ring of snowballs every time it takes a hit!\n\n<color=black>Toughness: </color><color=#8B0000>1500</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Upon contact with zombies, bursts into a ring of snowballs: 5 are black snowballs dealing 100 damage, and 3 are white snowballs.</color>",
+      "introduce": "<align=left><color=black>Snowman-building is one of the most common pastimes in the Snowy Plains, and Snowthorn Winter Shoot Barricade especially enjoys making itself into a snowman. Blending into the snowmen not only conceals itself, but also allows it to severely punish zombies who kick them around. Hearing their screams echo across the wilderness is a lesson etched deep into the bones.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bamblock + Hoarfrost Lichen</color>\n",
+      "sourceFieldsSha256": "0b967e694e1f14002a6c14ba782025ad6700cdc983854e85f04a35c9399e41fd"
+    },
+    {
+      "id": 1403,
+      "name": "Hoarfrost Lotus",
+      "info": "Hoarfrost Lotus uses the cold to grant charges to certain plants, but freezes plants nearby not adapted to the winter.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Gains 1 ice charge every 5s. Gains 1/1/60 ice charges when affected by snowball/snow trident/blizzard respectively.\n<color=black>•</color> May consume 5 charges to awaken. Upon awakening, heals plants in a 3×3 area for 100 HP and applies Freeze, additionally awakening Snow Lotus-type plants and granting 5 ice charge to Aloe Aqua-type plants and Snowbloom Spruce. Afterwards, it enters at least 2s of CD.</color>",
+      "introduce": "<align=left><color=black>According to legend, lotus flowers in the Snowy Plains grow atop dangerous snowy peaks, visible only to the brave. Hoarfrost Lotus dismisses this idea. It grows at the ordinary mountain base, using every bit of strength to push through frozen soil and snow. The dark soil stains on its leaves speak of its effort. One does not need to reach the peak; stepping into the Snowy Plains itself is already an act of courage. Hoarfrost Lotus is the medal of that courage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snow Lotus + Hoarfrost Lichen</color>\n",
+      "sourceFieldsSha256": "65dc9226cdaaff19f93022c1a6cd7d700829df2d9453ad7c66bb494225dffc3f"
+    },
+    {
+      "id": 1408,
+      "name": "Doom-pult",
+      "info": "Doom-pult throws radiation-infused watermelons that explode on impact, releasing powerful blasts when craters form.\n\n<color=black>Damage: </color><color=#8B0000>1800/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles do not hit zombies directly; instead they trigger Doom-shroom explosions on landing (same damage, leaving Irradiated Craters).\n<color=black>•</color> If the landing tile already has a crater or is in water, it deals reduced damage (1/18) in a small area instead; this area's range increases if buffed by Melon Pot.\nIrradiated Crater applies Irradiated debuff to zombies on the same tile.</color>",
+      "introduce": "<align=left><color=black>You can usually tell a watermelon's taste just by lightly tapping its surface. A crisp sound means a sweet melon, a dull sound means a fleshy one… and a deafening sound? That's a Doom Watermelon.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Melon-pult</color>\n",
+      "sourceFieldsSha256": "60e7240c54c9fc9287e634073dce008dcd7b8535424e96679569a9f78ab6a6b2"
     },
     {
       "id": 1412,
@@ -1997,6 +3133,22 @@
       "sourceFieldsSha256": "bada9774104f2413340c7c408a287d9c4384ef572cf5242b5d1274b859497c23"
     },
     {
+      "id": 1421,
+      "name": "Hot Potato",
+      "info": "Hot Potato ignites Small Peas and Potato Peas, creating Roasted Potatoes from them.\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Affects certain projectiles that pass through it:\n\tSmall Peas, Potato Peas: Ignited, +20 damage\n\tRolling Wall-nuts: Damage ×2 and piercing count reset\n<color=black>•</color> For every 100+ projectiles affected, a Roasted Potato is spawned in front (Potato Peas count as 8 projectiles).\n<color=black>•</color> Triggers a Potato Mine explosion upon death.</color>",
+      "introduce": "<align=left><color=black>Hot Potato only wanted to be an ordinary landmine, until an incendiary shell landed on his fuse. Though he's unhappy about no longer being able to stay hidden, becoming the darling of the mess hall has turned out to be a blessing in disguise.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Torchwood</color>\n",
+      "sourceFieldsSha256": "5c819476bb7b01a133bacdb78fac5310732d6b81e63987f62f1d8a669db56fad"
+    },
+    {
+      "id": 1422,
+      "name": "Roasted Potato",
+      "info": "A fiery reflection of a Potato Mine, with little difference from the original.\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000> Short plant. Cannot be fused. Can be transformed into an armed Potato Mine using an Ice Pot.</color>",
+      "introduce": "<align=left><color=black>Freshly pulled from an oven, Roasted Potato couldn't help but shout, \"Which careless fool tossed me in there without preparing me first?\" He's so furious that the first thing to bump into him is going to regret it.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5a83834fb001fa8317afb43f69c0c87c35d3300b3299f8eb2a8f210e69c1ac73"
+    },
+    {
       "id": 1424,
       "name": "Снайперский пожиратель",
       "info": "Атакует зомби впереди на любой линии, включая летающих. Перед уроном пытается проглотить цель. Каждая шестая атака наносит 1000000 урона и позволяет проглатывать любую цель, кроме мини-боссов. Обычный урон: 500 каждые 3 секунды.",
@@ -2021,6 +3173,46 @@
       "sourceFieldsSha256": "46a1d6c5bb1332e023c0d33cd24967f60818c7038f9d9d84b44978e1aa5d500b"
     },
     {
+      "id": 1428,
+      "name": "Trigger-shroom",
+      "info": "Trigger-shroom's fumes catalyze Pink Cherries into Exploding Cherries.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When attacking, converts up to 4 straight-firing cherry projectiles or ignited cherry projectiles within 5.5 tiles ahead into explosive cherries. Converted cherries deal double damage.\n<color=black>•</color> If there are convertible projectiles within range, it will attack even without a zombie.</color>",
+      "introduce": "<align=left><color=black>To improve the efficiency of the cherry projectile production line, Trigger-shroom created a brand-new dye. It dries quickly, is easy to apply, and does not fade easily. It is practically flawless, except for the fact that it is also highly volatile.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Fume-shroom</color>\n",
+      "sourceFieldsSha256": "88c847ffe7ea682392abd2bae96195da8d74951e7bd612884afa51426b68077e"
+    },
+    {
+      "id": 1430,
+      "name": "Torch Driftwood",
+      "info": "Torch Driftwood ignites passing projectiles and can create Sea-shrooms from absorbing flame energy nearby.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Has Torchwood's projectile-enhancing ability, with additional effects on certain projectiles:\n ·  Pea: Ignited, +20 damage.\n ·  Kelp shot: Ignited, +20 damage, splash damage applies 1 Tangle point.\n<color=black>•</color> For every 100 projectiles ignited, spawns a Roasted Sea-shroom in front that cannot be used in fusions. If a Roasted Sea-shroom already exists, it gains 20 attack power and slightly increases in size, up to 11 times.</color>",
+      "introduce": "<align=left><color=black>Torch Driftwood is very proud of the blazing flame burning atop his head, which makes him look full of energy. To maintain that fiery appearance, he has to constantly tread water and keep his head above the surface. His thick, root-like tentacles show just how much effort he puts into it.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Torchwood > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "e02b1577ac95137e4d00003ff955653485ee2f59f8f91f1ebc33742cb1f0ae46"
+    },
+    {
+      "id": 1431,
+      "name": "Roasted Sea-shroom",
+      "info": "Roasted Sea-shroom is capable of absorbing the glow produced by Torch Driftwood.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Cannot be used in fusions.\n<color=black>•</color> Can be strengthened with Torch Driftwood.</color>",
+      "introduce": "<align=left><color=black>A tool tempered by fire becomes stronger. Roasted Sea-shroom knows this well. He firmly believes that if he simply stays submerged in water, one day he will temper himself into a truly resilient Sea-shroom. One day...</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b63d5f5391df9e79941d9eea14dcab2469361269fb339cb56ed17c1e9c0c60af"
+    },
+    {
+      "id": 1433,
+      "name": "Melon Tri-pult",
+      "info": "Rapidly throws watermelons across three lanes.\n\n<color=black>Damage: </color><color=#8B0000>80×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Each attack cycle targets his own lane and the two lanes above and below. Attacks benefit from edge lane compensation.</color>",
+      "introduce": "<align=left><color=black>Melon Tri-pult isn't actually sure whether he has seeds, but he still believes he's seedless. \"Triploid watermelons are seedless. At least, that's what the book says.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Melon-pult</color>\n",
+      "sourceFieldsSha256": "e435c8c53d9de5013dff21666d5245ad471c763ecdc12543964a57c4e7061cb5"
+    },
+    {
+      "id": 1434,
+      "name": "Kernel Tri-pult",
+      "info": "Rapidly fires projectiles across three lanes, continuously increasing projectile count when butter is not thrown.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Each attack cycle targets his own lane and the two lanes above and below. Attacks benefit from edge lane compensation.\n<color=black>•</color> Each cycle has a 25% chance to throw butter dealing 40 damage. If butter is not thrown this cycle, the next cycle gain 1 additional projectile (the extra projectiles are randomly distributed). Throwing butter resets the bonus.</color>",
+      "introduce": "<align=left><color=black>Kernel Tri-pult works at a butter factory, sorting butter and corn kernels. His work efficiency is impressive, but every time he reaches the final batch, he gets a headache — he can only sort in multiples of three. When only one kernel remains, he never knows how to package it.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "3828a6aa3e4f548f2e714b61c391868d3893607e288909fc7db84facab1a1fce"
+    },
+    {
       "id": 1438,
       "name": "Колючий дымогриб",
       "info": "Наносит 40 урона каждые 1.5 секунды. Низкое растение, не преграждает путь зомби. При контакте прокалывает шины машины и исчезает. Дополнительно наносит машинам 30% максимальной прочности, кроме машин мини-боссов.",
@@ -2037,6 +3229,30 @@
       "sourceFieldsSha256": "b7d63c3711c317a7eb8af4b74f933f9cc2b488ada6277c79f7a521c69c193a8c"
     },
     {
+      "id": 1444,
+      "name": "Ender Pumpkin",
+      "info": "Ender Pumpkin automatically retrieves and plants seeds from the Ender Dimension based on samples inside.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000> Every 1s, retrieves the seed packet corresponding to the primary plant in this tile from the shared Ender Storage and plants it in another Ender Pumpkin with an empty primary position.</color>",
+      "introduce": "<align=left><color=black>Ender Pumpkins never have to worry about going hungry. As long as one of their companions is well fed, none of them will feel hungry. When it comes to food, there's only one thing they need to worry about: whether one of their prank-loving companions has been drinking expired milk.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4ca1923db0cfd999c969c9b74aaf89208bbbc3562524355687fbec90a4c4d119"
+    },
+    {
+      "id": 1446,
+      "name": "Penny-shroom",
+      "info": "Penny-shroom produces a small amount of money, then produces more after growing up.\n\n<color=black>Coin Production: </color><color=#8B0000>100→300/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Can be stacked.\n<color=black>•</color> At first, produces 100 Coins each time. Grows up 120s after being planted, increasing its production to 300 each time.</color>",
+      "introduce": "<align=left><color=black>Penny Shroom is an amazing listener. She loves talking to others, listening to gossip, listening to other's stories, listening to others talk in general. You can read about how much she loves listening in her book, A Penny For Your Thoughts. Only audiobook format as of current.\n\n- Written by Doot</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Marigold > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "9d67c970bd3befd4190c228ae4d495f1525807ff1cc388a8e44270e5e4cce21a"
+    },
+    {
+      "id": 1447,
+      "name": "Loan-shroom",
+      "info": "Loan-shroom is a forward-thinking money producer that grows your savings in Golden Coffee Beans and withdraws them in batches when producing money.\n\n<color=black>Coin Production: </color><color=#8B0000>900/50s</color>\n<color=black>Special: </color><color=#8B0000>When producing money, withdraws stored money in batches of 1000 (Diamond) whenever possible, until the stored balance falls below 50% of the amount withdrawn.\n<color=black>Ultimate: </color><color=#8B0000>Costs 1000 Coins; deposits 1250 Coins as stored balance.</color>",
+      "introduce": "<align=left><color=black>Despite being a banker, Loan-shroom has no grand ambitions. What he thinks about most each day is simply stopping by for a hot coffee made from golden coffee beans after work. That's all.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Marigold</color>\n",
+      "sourceFieldsSha256": "e81387214648f8a8996de8f57513452184ac260cb47e18ae77596a50af84eee1"
+    },
+    {
       "id": 1452,
       "name": "Hungry-shroom",
       "info": "When scared, Hungry-shroom swallows nearby Zombies and spits out chunks of corpses to attack once the threat has passed.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>When scared, swallows up to 3 Zombies within a 3×3 area. This effect then enters a 40s CD, during which it fires ground-rolling chunks of corpses with infinite pierce.</color>",
@@ -2045,12 +3261,44 @@
       "sourceFieldsSha256": "4a14465de6bb3dff7aca2dc2c7099ea8ed4f247ffa4e3625c6930c9c6e461195"
     },
     {
+      "id": 1454,
+      "name": "Doom Pot",
+      "info": "Doom Pot sacrifices its own health to prevent craters from appearing.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can lose 75 max HP, then lose HP equal to 20% of its max HP, to prevent a crater from forming on its tile.\n<color=black>•</color> While present, reduces crater recovery time to 90s. Craters heal the Doom Pot with the lowest HP in their lane by 2% max HP every second.</color>",
+      "introduce": "<align=left><color=black>One of Doom Pot's biggest secrets is what it's made of: what kind of flowerpot can survive an atomic explosion completely intact? \"Well, I wouldn't say completely intact.\" He chuckles. \"Special flexible material plus a heat-resistant coating. Works pretty well, don't you think?\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Flower Pot</color>\n",
+      "sourceFieldsSha256": "812b3b4070740a7b42d00b3357e318c7d80b6ce2ca86dd152de5f5145927ea83"
+    },
+    {
+      "id": 1456,
+      "name": "Gulper-shroom",
+      "info": "Gulper-shroom grows larger while digesting, with his swallowing ability growing along with it.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Aquatic plant, short plant (before second growth).\n<color=black>•</color> Grows once after finishing digestion, up to 3 times. Each growth reduces digestion time by 10s and increases targeting range forward by 0.37 tiles. After final growth, he can swallow giant zombies.</color>",
+      "introduce": "<align=left><color=black>Gulper-shroom sits \"lower\" on the food chain than Shark-shroom and Orca-shroom, despite having a larger mouth. Well, that's mainly because he simply lives in much deeper waters.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "cb694410f696263317bf49ca45c82719533473c7c9b8f301d1022781723a8693"
+    },
+    {
       "id": 1461,
       "name": "Starlic",
       "info": "Starlic fires poisonous stars.\n\n<color=black>Damage: </color><color=#8B0000>30×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Poison stars gain a damage bonus of (5× the target's current Poison point), then inflict 1 Poison point onto the target after dealing damage.</color>",
       "introduce": "<align=left><color=black>Starlic does three things every day: stays up all night playing video games, bathes in garlic juice, and replaces all three meals with garlic-flavored milk tea loaded with triple sugar. His neighbors gave up trying to convince him to keep a regular schedule long ago, and hardly anyone wants to talk to the guy who smells like garlic all over. But he's happy, and that's all that matters to him.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Starfruit + Garlic</color>\n",
       "sourceFieldsSha256": "2188fdef0f53257ecc27c6f48aaeb434f04bebef82f8bd803a11edfbeb5159c6"
+    },
+    {
+      "id": 1462,
+      "name": "Frostbiter",
+      "info": "Frostbiter eats only frozen zombies.\n\n<color=black>Damage: </color><color=#8B0000>40 / Insta-kill (Devour)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can only swallow frozen zombies. Successfully swallowing a zombie releases an Ice-shroom effect that only freezes for 1 second.\n<color=black>•</color> If unsuccessful, deals damage to zombies in a 3×3 area, inflicts Chilled, and applies 50 Cryo Points.</color>",
+      "introduce": "<align=left><color=black>After becoming a breakout star in the <i>Arctic Monster</i> series, Frostbiter quickly became rather picky. He only wears custom vintage outfits, refuses to appear in any show that doesn't air during prime time, and eats nothing but various kinds of ice cream.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "b70207ba10ca8f4d7ea1de9f53bd752484c9395c3c254679576984ba45da93ad"
+    },
+    {
+      "id": 1472,
+      "name": "Fume-spreader",
+      "info": "Fume-spreader fires fumes down 3 lanes.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>When planted in an edge lane, its damage in its own lane is doubled.</color>",
+      "introduce": "<align=left><color=black>Thanks to the success of <i>Bad Fungi</i>, the game based on him, Fume-spreader has gained both fame and fortune as an inventor and aviator. \"Being different is an opportunity given to me by King Fungi,\" he humbly told reporters. \"I simply seized that opportunity. I couldn't have made the game without these two extra spore heads. They make excellent propellers.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Threepeater</color>\n",
+      "sourceFieldsSha256": "ccb6c101991339f6ce7bbb2e74fb2382b7a5bc400a7e13d809f10108f37aeb5f"
     },
     {
       "id": 1480,
@@ -2085,6 +3333,22 @@
       "sourceFieldsSha256": "9c17babead2059c378d8a88c3b008db3a75637625d770754e80beb086106abe1"
     },
     {
+      "id": 1485,
+      "name": "Snow Threepeater",
+      "info": "Snow Threepeater fires Snow Peas at any three rows on the field.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1s</color>\n<color=black>Special: </color><color=#8B0000>Fires one Ice Pea at each of up to 3 rows with the leftmost zombies; attacks inflict Chill, 10 Cryo Points and deal ×4 damage to frozen zombies.</color>",
+      "introduce": "<align=left><color=black>Unlike other plants of their kind, the three heads of Snow Threepeater can each stretch farther on their own, thanks to the large gaps between their birth times. They distinguish their ages by the number of icicles on their heads: the eldest has two icicles, having been born at 2 a.m.; the second has one icicle, having been born at 1 p.m.; and the youngest has three icicles, because he's the third-born.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Threepeater</color>\n",
+      "sourceFieldsSha256": "4417f001e8b8bb15c71b7c42c01dd53422459a5343503c5716721a1ee89e8495"
+    },
+    {
+      "id": 1486,
+      "name": "Flytrapper",
+      "info": "Flytrapper hovers in the air and devours nearby ground or airborne targets.\n\n<color=black>Damage: </color><color=#8B0000> Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Can eat both land and flying zombies.</color>",
+      "introduce": "<align=left><color=black>After shedding its cumbersome roots, Flytrapper took its first step toward conquering the skies as a predator. The advantage of attacking from above greatly expanded its menu, but it also brought an unexpected problem: it ate so many zombies that its face turned green..</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper + Blover</color>\n",
+      "sourceFieldsSha256": "4768af52d34973bbaa0db5e1e51eef9288892af45511322098871b40f28e7f96"
+    },
+    {
       "id": 1489,
       "name": "Магнитная капустопульта",
       "info": "Капустопульта, способная сливаться с металлическим снаряжением.\n\n<color=black>Урон: </color><color=#8B0000>80/3с</color>\n<color=black>Совместимое снаряжение: </color><color=#8B0000>Вёдра, Ядра хроноса</color>\n<color=black>Формула слияния: </color><color=#8B0000>Капустопульта + Магнитогриб</color>",
@@ -2099,6 +3363,14 @@
       "introduce": "<align=left><color=black>Ведряная капустопульта обожает металлофон и ценит это искусство даже на поле боя. Она завернула клавиши в кочаны и исполняет великолепные мелодии металлическим звоном. Зомби, которым посчастливилось их услышать, заявили, что мотив буквально пробирает до мозга костей.</color>",
       "cost": "",
       "sourceFieldsSha256": "b4202f68495642e266a1989f34afa560631fb96d727c36e87736e5b752cb8860"
+    },
+    {
+      "id": 1497,
+      "name": "Triple Scaredy-shroom",
+      "info": "Shoots across 3 lanes with rapidly rising attack speed; makes a desperate stand when overwhelmed.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: ① </color><color=#8B0000>Gains 5% attack speed boost per attack round (up to 150%).</color>\n<color=black>② </color><color=#8B0000>For each zombie within a 3×3 area, ducks the bottom, top, and middle head in order; when all are ducked, fires 20 peas into each of the 3 lanes, then resets the attack speed boost.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Scaredy-shroom + Threepeater</color>",
+      "introduce": "<align=left><color=black>Triple Scaredy-shroom won the Scaredy-shroom division champion in the 6th Courage Competition. Even though they couldn't pass a single test stage, at least they weren't afraid of the other two heads right beside them.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4260920f2653115da6f4a9bea69ddd84645c0b2b02b317e039adb7c8d83353e6"
     }
   ]
 }

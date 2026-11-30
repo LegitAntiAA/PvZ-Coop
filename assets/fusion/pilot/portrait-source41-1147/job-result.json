@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1147,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/HypnoNut/HypnoNutpreview.prefab",
+  "output": "models/1d62ecaf32b345cd98850323",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "1980efcf53a5770920a5a8d312a088642e546abe7e208bb5f49307d3790d7748",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.6826300998218358
+}

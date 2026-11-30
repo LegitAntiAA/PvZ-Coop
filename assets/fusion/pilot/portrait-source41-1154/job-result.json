@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1154,
+  "role": "preview",
+  "prefab": "Resources/Plants/Magnetshroom/SunMagnet/SunMagnetpreview.prefab",
+  "output": "models/122c389ec4e8932c8a7ebd4f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f7ae1ed9e12b01195844f9d00d508631ee861003003650923b45356ef4e99278",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.24911540001630783
+}

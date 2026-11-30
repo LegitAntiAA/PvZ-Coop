@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1335,
+  "role": "preview",
+  "prefab": "Resources/Plants/Chomper/HypnoChomper/HypnoChomperpreview.prefab",
+  "output": "models/37ff804ff5ab760b529c14f4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "07c5f7748f2f2c5c975d71d9dd1f9ac40cb7cf017df76685e6c8781b0e51de98",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.7852264000102878
+}

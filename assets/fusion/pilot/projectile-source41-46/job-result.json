@@ -1,0 +1,73 @@
+{
+  "id": 46,
+  "enumName": "Bullet_ironStar",
+  "binding": {
+    "id": 46,
+    "enumName": "Bullet_ironStar",
+    "resourceKey": "Bullet/Prefabs/Bullet_ironStar",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_ironStar.prefab",
+    "prefabSha256": "aead133a4265424c5f37995e5e032e95062d819d6c49ff86ba3493794e4172d4",
+    "prefabGuid": "8a06aef5d18a4a547be7e3c9bea22bfe",
+    "rootBindings": [
+      {
+        "className": "Bullet_ironStar",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "49216f8220c82f0a48b6414fbd537e30",
+        "script": "Scripts/Assembly-CSharp/Bullet_ironStar.cs",
+        "scriptSha256": "5280965e02c6e495c06716bb276c610237c24589d4260d2c25d455e2618c9287",
+        "scriptMetaSha256": "79c7642cc111ca6cf422c71514656270dd9f7ead53e1f9cfc330335daa1a04a6",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_ironStar",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/46",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "878c4647ef6d608238ce787550f675c3001551d98a659623f17e902d867398cc",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_ironStar",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07426850008778274
+}

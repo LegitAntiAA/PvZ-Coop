@@ -1,0 +1,72 @@
+{
+  "id": 98,
+  "enumName": "Bullet_silverCoin",
+  "binding": {
+    "id": 98,
+    "enumName": "Bullet_silverCoin",
+    "resourceKey": "Bullet/Prefabs/Bullet_silverCoin",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_silverCoin.prefab",
+    "prefabSha256": "c2634b67431e16f4dae18f3d9627f5d4e34f62f66ff7c56405d7b5a09d3dc287",
+    "prefabGuid": "e0c3618fc33766c428319440532ef37b",
+    "rootBindings": [
+      {
+        "className": "Bullet_silverCoin",
+        "parentClass": "Bullet",
+        "scriptGuid": "2a315ddae4dd0aacf8b4f719ba11b603",
+        "script": "Scripts/Assembly-CSharp/Bullet_silverCoin.cs",
+        "scriptSha256": "d472b7b82139d16099016523497a00c61f8843dcf7918611819687891ca1a4a6",
+        "scriptMetaSha256": "465f77ad98cbbb1c2edea9bb3bb7f5822e5a4c8268e58895203ace3203de55d4",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_silverCoin",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/98",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "5e3b16351759d11b98da3e848130398bd8bf647330171dea3999ffca6a1b807c",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_silverCoin",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.174088,
+        "y": 1.174088,
+        "z": 1.174088
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.062334900023415685
+}

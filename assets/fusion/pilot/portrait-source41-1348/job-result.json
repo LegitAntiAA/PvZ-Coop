@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1348,
+  "role": "preview",
+  "prefab": "Resources/Plants/Blover/SunBlover/SunBloverpreview.prefab",
+  "output": "models/feac91c830d935b8dd7312b0",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "097b87ab6654b1a183a7e6e3990c77ae2074e13485c8a0bb2714d8c79bc19b78",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.2267724999692291
+}

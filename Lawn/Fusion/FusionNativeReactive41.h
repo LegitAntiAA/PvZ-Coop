@@ -1,9 +1,13 @@
 #pragma once
 #include "FusionSourceReactive41Rules.h"
-class Plant;class Board;
+class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
+void InitializeNativeSourceCrater41(GridItem*,float x,float y);
+bool SetNativeSourceCraterEmbered41(Board*,int column,int row,bool value=true);
+void UpdateNativeSourceCrater41(GridItem*);
 bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report);
-bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report);
+using NativeSourcePotatoCallback41=void(*)(Zombie*);
+bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr);
 bool IsNativeReactive41(const Plant*);
 void NativeReactive41Removing(Plant*,int sourceReason);
 // Root binds the one real Board+180 canonical field, not the old raw U8.
@@ -13,6 +17,7 @@ bool InitializeNativeReactive41(Plant*);
 bool UpdateNativeReactive41(Plant*);
 bool InitializeNativeReactiveBlast41(Plant*);
 bool ApplyNativeReactiveBlast41(Plant*);
+bool TryActivateNativeSourceBombSkill41(Plant*);
 bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);
 // Source CreateFreeze488C50 ordinary-world branch, with source duration and
 // source null damage maker/report(-1). No caller plant is required or retired.

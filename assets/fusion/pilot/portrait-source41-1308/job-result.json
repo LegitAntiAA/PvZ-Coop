@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1308,
+  "role": "preview",
+  "prefab": "Resources/Plants/Jalapeno/SunJalapeno/SunJalapenopreview.prefab",
+  "output": "models/b1d8b6ab8416c869216cec39",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "bca023912ba2faf4fd2cbdf7af70a5d45499ef1cba0c04ef1e9dc80c8128cf74",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.11583609995432198
+}

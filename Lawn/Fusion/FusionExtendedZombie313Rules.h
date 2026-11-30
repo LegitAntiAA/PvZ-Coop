@@ -1,8 +1,11 @@
 #pragma once
 #include "FusionZombieRules.h"
+#include "FusionSourceGraph313.h"
 #include <cstdint>
 namespace LawnFusion
 {
+constexpr bool FusionSourceKirovA41Kind(uint16_t k){return k>=327&&k<=329;}
+bool SourceKirovA41Root(uint16_t,uint8_t,FusionSourceGraph313Cursor,FusionSourceGraph313Cursor,double&);
 enum class FusionExtendedZombie313Family:uint8_t {Gargantuar,IronGargantuar,Imp,Machine,Flying};
 const FusionZombieProfile* FindFusionExtendedZombie313Profile(uint16_t);
 bool TryGetFusionExtendedZombie313Family(uint16_t,FusionExtendedZombie313Family&);

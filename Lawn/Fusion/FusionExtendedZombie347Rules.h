@@ -6,10 +6,19 @@
 #include <span>
 namespace LawnFusion
 {
+constexpr bool FusionBlackJackbox41Kind(uint16_t k){return k==253;}
+constexpr bool FusionWaterJackbox41Kind(uint16_t k){return k==239;}
+constexpr bool FusionLostSnow41Kind(uint16_t k){return k==95||k==96;}
+constexpr bool FusionPickaxeUnderground41Kind(uint16_t k){return k==319||k==320;}
+constexpr bool FusionJacksonA41Kind(uint16_t k){return k==307||k==308||k==309;}
+constexpr bool FusionSnowMonsterBroad41Kind(uint16_t k){return k==56||k==57;}
+constexpr bool FusionPenguinBroad41Kind(uint16_t k){return k==83||k==86;}
+constexpr bool FusionSnowBroad41Kind(uint16_t k){return FusionSnowMonsterBroad41Kind(k)||FusionPenguinBroad41Kind(k)||k==62;}
+constexpr bool FusionFootballDrown41Kind(uint16_t k){return k==202||k==262;}
 const FusionZombieProfile* FindFusionExtendedZombie347Profile(uint16_t);
 bool FusionExtendedZombie347Kind(uint16_t);
 std::span<const uint16_t> FusionExtended347Dependencies(uint16_t);
-enum class FusionExtended347Family:uint8_t {Football,Airship,Machine,Spider,Jackbox};
+enum class FusionExtended347Family:uint8_t {Football,Airship,Machine,Spider,Jackbox,Endoflame,SnowBroad,JacksonA,PickaxeUnderground,LostSnow,WaterJackbox,BlackJackbox};
 bool TryGetFusionExtended347Family(uint16_t,FusionExtended347Family&);
 bool FusionExtended347ViewValid(uint16_t,const FusionExtendedZombie313View&);
 bool FusionExtended347OwnBody(uint16_t);

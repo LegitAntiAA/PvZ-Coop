@@ -1,0 +1,42 @@
+{
+  "domain": "zombie",
+  "kind": 59,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/DolphinPaper.prefab",
+  "output": "models/5dc6c79b302ffad7dfeac954",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 28,
+    "4": 28,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 23,
+    "198": 2,
+    "199": 2
+  },
+  "status": "Unbound",
+  "modelSha256": "24a72c4b012da0a6edd47f09fffe21545487bb6d7d12b75935b564fd47b5245a",
+  "ignoredBindings": [
+    "Zombie_hair",
+    "Zombie_jaw",
+    "Zombie_paper_glasses",
+    "Zombie_paper_head_look",
+    "Zombie_paper_leftarm_upper2",
+    "Zombie_paper_paper2",
+    "Zombie_paper_paper3",
+    "Zombie_pupils"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 28,
+  "sprites": 23,
+  "clips": 7,
+  "sourceInputs": 73,
+  "textureLinks": 2,
+  "seconds": 0.6239775998983532
+}

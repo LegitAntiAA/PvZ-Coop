@@ -13,6 +13,7 @@ bool UpdateNativeWater268Plant(Plant* plant);
 bool UpdateNativeWater268Phase(Plant* plant);
 bool DispatchNativeWater268Events(Plant* plant);
 bool ApplyNativeWater268Special(Plant* plant);
+bool ExplodeNativeKelpPuff41(Plant*);
 void NativeWater268PlantRemoving(Plant* plant,int sourceReason);
 void NativeSourceTangle41Removing(Plant*);
 bool NativeWater268ZombieCaptured(const Zombie* zombie);
@@ -27,6 +28,7 @@ void TickNativeWater268ZombieState(Zombie* zombie);
 float GetNativeWater268GrapSpeedFactor(const Zombie* zombie);
 Projectile* SpawnNativeWater268Homing(Board* board,uint16_t kind,int row,int damage,
     float centerX,float centerY,float angleRadians);
+Projectile* CreateNativeSourceTrack41(Plant*,uint16_t kind,int row,int raw,float x,float y,float angle,uint8_t way);
 Projectile* SpawnNativeSourceCactus41(Plant*,float x,float y,int rawDamage,bool airborne);
 Projectile* SpawnNativeSourceCactusFree41(Plant*,float x,float y,float angleRadians,int rawDamage);
 // Shared actual Kelp29/FireKelp30 collision and movement.

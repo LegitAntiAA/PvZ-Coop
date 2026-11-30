@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 224,
+  "role": "runtime",
+  "prefab": "Resources/Plants/BucketPlant/BucketPlantprefab.prefab",
+  "output": "models/c0509dd76a6f996baadb7d3e",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "b839460190087da711e91d837d96129fd94219ee980485bfce18df4a44a40d36",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 4,
+  "clips": 1,
+  "sourceInputs": 21,
+  "textureLinks": 4,
+  "seconds": 0.07373009994626045
+}

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1472,
+  "role": "preview",
+  "prefab": "Resources/Plants/FumeShroom/PeaFume/ThreeFume/ThreeFumepreview.prefab",
+  "output": "models/cf8009252ccf955db6ed3c1e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "554b88596eb30909a1fad6fec672eaaa0b8c129a65ff646d9b3f4461ca92021d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.07362699997611344
+}

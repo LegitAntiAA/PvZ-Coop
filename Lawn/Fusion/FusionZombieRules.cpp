@@ -5,6 +5,8 @@
 #include "SpecialZombie269Rules.h"
 #include "FusionDayZombie273Rules.h"
 #include "FusionExtendedZombie313Rules.h"
+#include "FusionExtendedZombie347Rules.h"
+#include "FusionNextZombie343Rules.h"
 #include "FusionHeavyZombie313BRules.h"
 #include "FusionWaterZombie313Rules.h"
 #include "../../ConstEnums.h"
@@ -17,6 +19,12 @@ bool FusionUsesSource41Zombie(int id); // Root catalog contract, false until com
 namespace
 {
 constexpr FusionZombieProfile profiles[] = {
+    {64,720,0,0,50,false},{65,500,0,0,50,true,false,true},
+    {98,3000,0,0,200,false},{258,1500,0,0,200,false},
+    {58,720,1400,0,50,false},{318,3000,3000,0,50,false},
+    {254,18000,0,0,1800,false},
+    {88,6000,0,0,1800,false},{336,18000,0,0,1800,false},{337,36000,0,0,3600,false},{338,72000,0,0,7200,false},
+    {74,720,0,0,50,false},{120,1500,0,0,50,false},
     {227,270,1100,0,300,false},{248,720,4400,0,1000,false},
     {303,6000,6000,0,50,false},{304,12000,12000,0,100,false},{305,24000,24000,0,200,false},
     {79,270,1400,0,50,false,false,true},{87,270,1470,0,50},{97,200,0,0,50,false,false,true},
@@ -39,13 +47,21 @@ bool ClipPositionValid(FusionZombieClipPosition position,float duration)
 { return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=duration; }
 }
 bool FusionSourceBasic41Kind(uint16_t kind)
-{return FusionUsesSource41Zombie(kind)&&(kind==79||kind==87||kind==97||FusionSourceIceZombie41Kind(kind)||FusionSourceBlackFootball41Kind(kind)||IsFusionSnowZombie41Kind(kind));}
+{return FusionUsesSource41Zombie(kind)&&(kind==65||kind==98||kind==258||kind==79||kind==87||kind==97||FusionSourceTimedBlast41Kind(kind)||FusionSourceElephant41Kind(kind)||FusionSourcePickaxe41Kind(kind)||FusionSourceIceZombie41Kind(kind)||FusionSourceBlackFootball41Kind(kind)||IsFusionSnowZombie41Kind(kind));}
 bool FusionSourceFootballClock41(uint16_t kind)
-{return kind==9||kind==109||(kind==79&&FusionUsesSource41Zombie(kind))||FusionSourceBlackFootball41Kind(kind);}
+{return (kind==78&&FusionUsesSource41Zombie(78))||FusionDayZombie273RollingFlag41(kind)||kind==9||kind==109||(kind==79&&FusionUsesSource41Zombie(kind))||FusionSourceBlackFootball41Kind(kind);}
+bool FusionSourcePickaxe41Kind(uint16_t kind)
+{return (kind==58||kind==318)&&FusionUsesSource41Zombie(kind);}
+bool FusionSourceElephant41Kind(uint16_t kind)
+{return (kind==88||kind==254||kind==336||kind==337||kind==338)&&FusionUsesSource41Zombie(kind);}
+bool FusionSourceTimedBlast41Kind(uint16_t kind)
+{return (kind==74||kind==120)&&FusionUsesSource41Zombie(kind);}
 bool FusionSourceIceZombie41Kind(uint16_t kind)
 {return (kind==227||kind==248)&&FusionUsesSource41Zombie(kind);}
+bool FusionSourceRapidFootball41Kind(uint16_t kind)
+{return (kind==225||kind==306)&&FusionUsesSource41Zombie(kind);}
 bool FusionSourceBlackFootball41Kind(uint16_t kind)
-{return (kind==303||kind==304||kind==305||kind==306)&&FusionUsesSource41Zombie(kind);}
+{return (kind==225||kind==303||kind==304||kind==305||kind==306)&&FusionUsesSource41Zombie(kind);}
 bool IsFusionSnowZombie41Kind(uint16_t kind)
 { return kind==55||kind==84||kind==85; }
 bool FusionSnowZombie41AppearanceValid(uint16_t kind,uint8_t appearance)
@@ -110,13 +126,41 @@ const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
 }
 int GetNativeSourceZombieCarrier(uint16_t kind)
 {
+    if(kind==253)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==239)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionLostSnow41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionJackboxJump41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionPickaxeUnderground41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionSourceNutExtra41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionJacksonA41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionSnowBroad41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==259)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==51||kind==262)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionSourceKirovA41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionSourceDriverA41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_ZAMBONI:-1;
+    if(FusionDrownCatapultA41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(FusionDrownA41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==60)return FusionUsesSource41Zombie(60)?ZOMBIE_NORMAL:-1;
+    if(SourceGatlingPaper41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NEWSPAPER:-1;
+    if(FusionSubmarineA41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_ZAMBONI:-1;
+    if(kind==66||kind==256||kind==257)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==242)return FusionUsesSource41Zombie(242)?ZOMBIE_NEWSPAPER:-1;
+    if(kind==59)return FusionUsesSource41Zombie(59)?ZOMBIE_NEWSPAPER:-1;
+    if(kind==78)return FusionUsesSource41Zombie(78)?ZOMBIE_NORMAL:-1;
+    if(kind==64||kind==65)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==72)return FusionUsesSource41Zombie(72)?ZOMBIE_NORMAL:-1;
+    if(kind==125)return FusionUsesSource41Zombie(125)?ZOMBIE_NORMAL:-1;
+    if(kind==98||kind==258)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==58||kind==318)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==88||kind==254||kind==336||kind==337||kind==338)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==74||kind==120)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==227||kind==248)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
-    if(kind==303||kind==304||kind==305||kind==306)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==225||kind==303||kind==304||kind==305||kind==306)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==122||kind==123||kind==124)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==133)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==81||kind==82)return FusionUsesSource41Zombie(kind)?ZOMBIE_NEWSPAPER:-1;
     if(kind==131||kind==130||kind==79||kind==87||kind==97)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
-    if(kind==91||kind==77)return FusionUsesSource41Zombie(kind)?ZOMBIE_POLEVAULTER:-1;
+    if(kind==91||kind==77||kind==80)return FusionUsesSource41Zombie(kind)?ZOMBIE_POLEVAULTER:-1;
     if(kind==1)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(IsFusionSnowZombie41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     switch(kind){case 44:case 46:return ZOMBIE_BOSS;case 0:case 10:case 105:case 110:case 215:case 207:case 208:case 11:case 41:case 42:return ZOMBIE_NORMAL;case 2:case 12:return ZOMBIE_TRAFFIC_CONE;
@@ -155,15 +199,20 @@ bool TryCountFusionZombieAttackEvents(uint16_t kind, FusionZombieClipPosition pr
     FusionZombieClipPosition current, uint32_t& output)
 {
     if(FusionSourceIceZombie41Kind(kind))return TryCountFusionDayZombie273Bites(3,previous,current,output);
-    if(FusionDayZombie273Pole(kind))return TryCountFusionDayZombie273Bites(kind,previous,current,output);
+    if(FusionDayZombie273Pole(kind)||(kind==78&&FusionUsesSource41Zombie(78))||FusionDayZombie273RollingFlag41(kind)||(kind==125&&FusionUsesSource41Zombie(125)))return TryCountFusionDayZombie273Bites(kind,previous,current,output);
     const auto* profile=FindFusionZombieProfile(kind);
-    const float duration=FusionSourceFootballClock41(kind)?2.9166667f:FusionJacksonFamily367Kind(kind)?2.7333333f:kFusionZombieAttackClipSeconds;
+    const float duration=kind==98?1.f:kind==258?2.1666667f:FusionSourcePickaxe41Kind(kind)?2.f:FusionSourceFootballClock41(kind)?2.9166667f:FusionJacksonFamily367Kind(kind)?2.7333333f:kFusionZombieAttackClipSeconds;
     if (!profile || profile->noAttack || !ClipPositionValid(previous,duration) || !ClipPositionValid(current,duration) ||
         current.loop<previous.loop || (current.loop==previous.loop && current.seconds<previous.seconds)) return false;
     uint64_t count=0;
-    const std::array<float,2> callbacks=FusionSourceFootballClock41(kind)?std::array<float,2>{1.0166667f,2.4833333f}:
+    const std::array<float,2> callbacks=FusionSourcePickaxe41Kind(kind)?std::array<float,2>{.8333333f,1.5666667f}:FusionSourceFootballClock41(kind)?std::array<float,2>{1.0166667f,2.4833333f}:
         FusionJacksonFamily367Kind(kind)?std::array<float,2>{1.0833334f,2.4f}:
         profile->waterOnly?std::array<float,2>{.33333334f,.96666664f}:kFusionZombieAttackEvents;
+    if(kind==258&&FusionUsesSource41Zombie(kind))
+    {for(float event:{.9166667f,1.8333334f})count+=uint64_t(current.loop)+(current.seconds>=event)-uint64_t(previous.loop)-(previous.seconds>=event);
+     output=uint32_t(count);return count<=(std::numeric_limits<uint32_t>::max)();}
+    if(kind==98&&FusionUsesSource41Zombie(kind))
+    {count=uint64_t(current.loop)+(current.seconds>=.4f)-uint64_t(previous.loop)-(previous.seconds>=.4f);output=uint32_t(count);return count<=(std::numeric_limits<uint32_t>::max)();}
     for (float event:callbacks)
     {
         const uint64_t before=static_cast<uint64_t>(previous.loop)+(previous.seconds>=event ? 1U:0U);

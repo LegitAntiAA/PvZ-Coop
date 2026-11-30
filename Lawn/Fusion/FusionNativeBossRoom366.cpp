@@ -1,3 +1,5 @@
+#include "FusionNativePoison.h"
+#include "FusionNativeWater268.h"
 #include "FusionNativeBossRoom366.h"
 #include "FusionAnimation.h"
 #include "../../third_party/nlohmann/json.hpp"
@@ -18,6 +20,7 @@
 #include "FusionNativeStar269.h"
 #include "FusionNativeFireActionBatch.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeLastPlants269.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeDroppedCards269.h"
 #include "FusionNativeConveyor308.h"
@@ -208,7 +211,13 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss)
 {
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
- const auto kind=d->kind;d->crushFlags366|=1;
+ const auto kind=d->kind;
+ if(kind==1377&&FusionUsesSource41Plant(kind))return ExplodeNativeKelpPuff41(p);
+ if(kind==1313&&FusionUsesSource41Plant(kind)){
+   if(boss&&!boss->mDead&&!boss->mMindControlled)(void)SetNativeSourceKelped41(boss,1.f,false);
+   ApplyNativeSourcePlantDamage(p,50,0);return true;
+ }
+ if(kind==938&&FusionUsesSource41Plant(938))return ApplyNativeSourceGoldHypno938(p);d->crushFlags366|=1;
  const auto* bossData=GetNativeSourceZombieData(boss);const bool isBoss=bossData&&FusionBoss361Kind(bossData->kind);
  const bool immune=kind==13||kind==15||kind==1049||kind==1050||kind==1051||kind==1054||kind==1057||kind==1066;
  const bool rock=kind==906||kind==1060||kind==1074||kind==1075;

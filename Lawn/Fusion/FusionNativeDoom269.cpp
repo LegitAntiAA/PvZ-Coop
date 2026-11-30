@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeDoom269.h"
@@ -139,7 +140,7 @@ bool UpdateNativeDoom269Plant(Plant* p)
     {ApplyNativeDoom269World(p,1800,false,true);if(!p->mDead)p->Die();return true;}
     auto timing=*FindFusionDoom269Timing(kind);timing.attackIntervalSeconds=state->interval;
     bool trigger=false;
-    if(--p->mLaunchCounter<=0){ResetNativeShooterLaunchCounter(p,timing);trigger=HasTarget(p);}
+    if(AdvanceNativeSourceAttackCounter41(p)<=0){ResetNativeShooterLaunchCounter(p,timing);trigger=HasTarget(p);}
     if(kind==910){if(trigger&&GetNativePlantData(p)->shootSeconds<0)BeginNativeShooterShot(p,timing);return true;}
     int initial=0;if(!TryGetFusionShooterShotCounter(timing,GetNativePlantData(p)->animationSpeed,initial))return true;
     const int eventDeadline=int(std::ceil(timing.eventClipSeconds[0]/double(GetNativePlantData(p)->animationSpeed)*100));

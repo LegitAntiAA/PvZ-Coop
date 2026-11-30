@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1199,
+  "role": "runtime",
+  "prefab": "Resources/Plants/TorchWood/DoomTorch/DoomTorchprefab.prefab",
+  "output": "models/ab240b20cbab581860fe81eb",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "86259a1611c978a32b9979c4759c6ff5e3318be5636695bb2c63fd7e89e69b24",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 4,
+  "clips": 3,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 1.1579907999839634
+}

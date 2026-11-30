@@ -1,0 +1,37 @@
+{
+  "domain": "plant",
+  "kind": 304,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SunFlower/UltimateSunflower/SolarSunflower/SolarSunflowerprefab.prefab",
+  "output": "models/658777720652df97c9d5a46d",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 35,
+    "4": 35,
+    "95": 2,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 32,
+    "210": 1,
+    "198": 1,
+    "199": 1
+  },
+  "status": "Unbound",
+  "modelSha256": "824750120817e5a09eff5deda2742712aeca3833e14d02e56592e1ad7bda0bbd",
+  "ignoredBindings": [
+    "face/21",
+    "face/n"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 35,
+  "sprites": 32,
+  "clips": 3,
+  "sourceInputs": 81,
+  "textureLinks": 1,
+  "seconds": 0.8105287998914719
+}

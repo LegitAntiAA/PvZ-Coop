@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 238,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Linkage/Chrysantheautumn/Chrysantheautumnprefab.prefab",
+  "output": "models/d82ad31cc2eb9c2237edb208",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 17,
+    "4": 17,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 16
+  },
+  "status": "StrictArt",
+  "modelSha256": "7d7bcdd8c10fea6472ed34269ac7b2be7e99f5d615c9d8a9f87daa722f9e8d09",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 17,
+  "sprites": 16,
+  "clips": 2,
+  "sourceInputs": 43,
+  "textureLinks": 1,
+  "seconds": 0.3793258999940008
+}

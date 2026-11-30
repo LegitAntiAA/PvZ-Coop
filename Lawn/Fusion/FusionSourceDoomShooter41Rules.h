@@ -7,7 +7,7 @@
 #include <array>
 #include <cmath>
 namespace LawnFusion {
-inline bool SourceDoomProjectile41Kind(uint16_t k){return k==23||k==123||k==126||k==194||k==195;}
+inline bool SourceDoomProjectile41Kind(uint16_t k){return k==23||k==123||k==124||k==125||k==126||k==194||k==195;}
 inline bool SourceDoomShooter41Kind(uint16_t k){return k==907||k==930||k==971||k==972||k==1194||k==1440;}
 inline bool SourceDoomShooter41MainKind(uint16_t k){return k==907||k==971||k==1194||k==1440;}
 struct SourceDoomShooter41State {bool ready=false;float countdown=0,interval=0,extraCountdown=0;SourceShooterParent41State parent;};
@@ -27,9 +27,9 @@ inline bool SourceDoomProjectile41Touches(uint16_t k,float x,float y,float px,fl
 {
     if(!SourceDoomProjectile41Kind(k)||px<=0||py<=0||points.size()<3||points.size()>8)return false;
     std::array<MiasmaPoint41,8> local;for(size_t i=0;i<points.size();++i)local[i]={(points[i].x-x)/px,-(points[i].y-y)/py};
-    const double size=k==123?.4:(k==126||k==195?8.:4.)*.124992006;
+    const double size=(k==123||k==124)?.4:(k==126||k==195?8.:4.)*.124992006;
     return FusionShulkBoxPolygon41(-size*.5,-size*.5,size*.5,size*.5,{local.data(),points.size()},touch);
 }
-inline bool SourceDoomProjectile41Target(unsigned way,int status,int rowDelta,bool controlled)
-{return !controlled&&GeneratedKernel41GroundStatus(status)&&(way==5||rowDelta==0);}
+inline bool SourceDoomProjectile41Target(unsigned way,int status,int rowDelta,bool controlled,bool hostile=false)
+{return controlled==hostile&&GeneratedKernel41GroundStatus(status)&&(way==5||rowDelta==0);}
 }

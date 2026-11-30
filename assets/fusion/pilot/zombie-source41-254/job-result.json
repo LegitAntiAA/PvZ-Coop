@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 254,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/BlackElephantZombie.prefab",
+  "output": "models/6cae9ab54a332e25d8589d67",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 74,
+    "4": 74,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 48
+  },
+  "status": "StrictArt",
+  "modelSha256": "74d310fce0b360a75b7ace8e69ed8ca5975b638d965b161ff13fb77e0bcbf7d7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 74,
+  "sprites": 48,
+  "clips": 5,
+  "sourceInputs": 81,
+  "textureLinks": 1,
+  "seconds": 2.2996739998925477
+}

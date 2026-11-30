@@ -4,6 +4,8 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativeVisual.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Coin.h"
@@ -60,7 +62,7 @@ bool RecoverNativeMachine268(Plant* p,int amount)
     if(!NativeSourcePlantRecoveryAllowed41(p))return true;int after=0;
     if(!TryGetFusionMachine268Recovery(p->mPlantHealth,amount,after))return false;
     const int before=p->mPlantHealth;p->mPlantHealth=after;p->mEatenFlashCountdown=25;
-    NativePlantHealthChanged(p);NativeExtras268HealthChanged(p);
+    NativePlantHealthChanged(p,amount,true,false);NativeExtras268HealthChanged(p);
     LawnNet::NetTrace("Fusion extras268 recover machine=%u amount=%d hp=%d->%d tick=%d",p->mNetId,amount,before,after,p->mBoard->mMainCounter);return true;
 }
 void NativeMachine268Element(Board* b,int row,uint8_t form)
@@ -80,6 +82,12 @@ void NativeExtras268PlantRemoving(Plant* p,int reason)
 {
     if(!Host(p)||!p->mDead||!p->mIsOnBoard||!IsNativeMachine268(p)||reason<0||reason>7)return;
     const auto form=GetNativePlantData(p)->batchMode;float x=0,y=0;
+    if(FusionUsesSource41Plant(1129)){
+        if(form==1&&GetNativeSourcePlantNodePoint(p,"",x,y))ApplyNativeSourceGlobalFreeze41(p->mBoard,x,y-float(.5*GetNativeFusionPixelsY(p->mBoard)),400);
+        else if(form==2)(void)ApplyNativeSourceJala41(p->mBoard,p->mRow,1800,1129);
+        return;
+    }
+
     if(form==1&&p->GetShadowCenter(x,y))ApplyNativeColdBoardFreeze(p->mBoard,x,y-.5f*float(GetNativeFusionPixelsY(p->mBoard)));
     else if(form==2)ApplyNativeBatchFireRow(p->mBoard,p->mRow,1800);
     LawnNet::NetTrace("Fusion extras268 death machine=%u form=%u reason=%d tick=%d",p->mNetId,unsigned(form),reason,p->mBoard->mMainCounter);

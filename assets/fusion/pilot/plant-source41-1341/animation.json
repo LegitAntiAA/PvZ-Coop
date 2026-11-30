@@ -1,0 +1,5212 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/Plantern/DoomPlantern/DoomPlanternprefab.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": false,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "DoomPlanternPrefab",
+      "active": true,
+      "tag": "Plant",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 3.365,
+        "y": 0.95,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.3,
+        "y": 0.3,
+        "z": 0.3
+      }
+    },
+    {
+      "name": "Plantern_leaf5",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf5",
+      "position": {
+        "x": -0.215,
+        "y": 2.74,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf42",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf42",
+      "position": {
+        "x": 0.28,
+        "y": 3.0049999,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf4",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf4",
+      "position": {
+        "x": -0.33,
+        "y": 3.1,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf32",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf32",
+      "position": {
+        "x": -1.395,
+        "y": 3.2749999,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf22",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf22",
+      "position": {
+        "x": -1.685,
+        "y": 3.5549998,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf12",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf12",
+      "position": {
+        "x": 1.515,
+        "y": 3.85,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf3",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf3",
+      "position": {
+        "x": 1.445,
+        "y": 3.475,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf2",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf2",
+      "position": {
+        "x": 1.685,
+        "y": 3.5549998,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_leaf1",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_leaf1",
+      "position": {
+        "x": -1.475,
+        "y": 3.8999999,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_body",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_body",
+      "position": {
+        "x": -0.0150001,
+        "y": 2.6299999,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Plantern_stem",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Plantern_stem",
+      "position": {
+        "x": 0.109999895,
+        "y": 0.78,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Shadow",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Shadow",
+      "position": {
+        "x": 0.06,
+        "y": 0.57,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 6.143166,
+        "y": 6.143166,
+        "z": 0.8775952
+      }
+    },
+    {
+      "name": "Light",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Light",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/61db4d594b32.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: plantshadow\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 88\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    b79a0977f249dd948866a2f5a914ba3a: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f4457149938bde4bafd1595cd7cde33, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1beec51383e00000000ae47e13eec51383e00000000ae47e1beec5138be00000000ae47e13eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 88\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 44, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/board/plantshadow.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 88.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 88.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "54d8646a7af89cc468f402b56be3d3ab",
+      "node": 12,
+      "sortingOrder": 0,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/12524a2ad744.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Plantern_stem\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 421\n    width: 175\n    height: 154\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    5ccb0c1872e45334caf8bf3bce00928b: 6232982263401187934\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: ca86bd34bba395d4497e999098e92beb, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 24\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 10\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 090008000400070004000800060004000700050004000600000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 10\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 208\n      _typelessdata: 48e11a3fb81e453f000000000000603f14ae07bf000000000000603fec51383e00000000295ccf3eb81e45bf00000000e17ad4beb81e45bf000000007b14eebeb81e453f000000000ad743bfb81e853e00000000ec5158bf8fc2f53c00000000000060bf0ad7a3bd00000000000060bf3d0ad7be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 421\n      width: 175\n      height: 154\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 91.5, z: 100, w: 498}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.6050000190734863,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.2968750037252903,
+            "v": 0.43847656436264515
+          },
+          {
+            "x": 0.875,
+            "y": -0.5299999713897705,
+            "z": 0.0,
+            "u": 0.349609375,
+            "v": 0.5654296847060323
+          },
+          {
+            "x": 0.875,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.349609375,
+            "v": 0.49609374930150807
+          },
+          {
+            "x": 0.4050000011920929,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.25781250023283064,
+            "v": 0.5888671856373549
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.0976562516298145,
+            "v": 0.5888671856373549
+          },
+          {
+            "x": -0.4650000035762787,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.08789062430150807,
+            "v": 0.43847656436264515
+          },
+          {
+            "x": -0.7649999856948853,
+            "y": 0.25999999046325684,
+            "z": 0.0,
+            "u": 0.029296877793967724,
+            "v": 0.4882812509313226
+          },
+          {
+            "x": -0.8450000286102295,
+            "y": 0.029999999329447746,
+            "z": 0.0,
+            "u": 0.013671869412064552,
+            "v": 0.5107421875654836
+          },
+          {
+            "x": -0.875,
+            "y": -0.07999999821186066,
+            "z": 0.0,
+            "u": 0.0078125,
+            "v": 0.521484374825377
+          },
+          {
+            "x": -0.875,
+            "y": -0.41999998688697815,
+            "z": 0.0,
+            "u": 0.0078125,
+            "v": 0.5546874987194315
+          }
+        ],
+        "indices": [
+          9,
+          8,
+          4,
+          7,
+          4,
+          8,
+          6,
+          4,
+          7,
+          5,
+          4,
+          6,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/plantern/doomplantern/Plantern_stem.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 421.0,
+        "width": 175.0,
+        "height": 154.0,
+        "yTop": 449.0
+      },
+      "logicalSize": {
+        "width": 175.0,
+        "height": 154.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "80089d4575aa0f44ea0e53ae9906dee9",
+      "node": 11,
+      "sortingOrder": 1,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/12524a2ad744.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Plantern_body\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 363\n    height: 409\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    5ccb0c1872e45334caf8bf3bce00928b: -6028442394061067637\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: ca86bd34bba395d4497e999098e92beb, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 120\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 34\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 1c0012001300210001001f0002001f00010020001f0002001e001f0020000f001f001e001d000f001e0012000f001d001c000f00120013000f001c0010000f00130008000d0007000b0007000d00040007000b000c0004000b00060004000c0006000c001a001b001a000c001900150018001700180015001600170015001400160015000e0014001500110014000e00120014001100130012001100100011000e000f0010000e0009000f000e000d0009000e000a000d000e00080009000d000b000d000a000c000b000a00090008000500070005000800040005000700060005000400030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 34\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 688\n      _typelessdata: ec51e8bfe17a843f00000000ae47d1bf5c8f823e00000000ae47b1bf0ad7d33f00000000ec51e8bfec51183f000000008fc2e53f713d6a3f000000003d0ae73f14ae27bf000000003d0ae73f713d6a3f00000000295cdf3f3d0a773f000000006666d63f5c8f923f00000000f628cc3f3333a3bf000000003d0ae73f85eba13f00000000d7a3e03fc3f5983f000000003d0ae73f6666963f000000006666d63fc3f5983f00000000f6288c3f48e10240000000008fc2b53e48e102c0000000003d0a97be1f85fb3f00000000295ccfbe1f85fb3f00000000e17ad4be713dfa3f00000000e17ad4be713dfa3f0000000052b8debe1f85fb3f00000000ec51f8be48e10240000000000ad7e3be713dfa3f00000000ae4701bfc3f5f83f000000007b140ebfc3f5f83f0000000014ae27bf295cff3f00000000ec51e83f713d6a3f00000000ec51e83f0000903f00000000e17ad4be713dfa3f000000009a99d9be713dfa3f000000001f850bbf14aef73f00000000295c2fbf48e102c0000000003d0a37bf1f85fb3f00000000e17ae4bf8fc2a5bf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 363\n      height: 409\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 185.5, z: 100, w: 208.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -1.815000057220459,
+            "y": 1.034999966621399,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.695312503259629
+          },
+          {
+            "x": -1.6349999904632568,
+            "y": 0.2549999952316284,
+            "z": 0.0,
+            "u": 0.04296875186264515,
+            "v": 0.7714843754656613
+          },
+          {
+            "x": -1.3849999904632568,
+            "y": 1.6549999713897705,
+            "z": 0.0,
+            "u": 0.09179687686264515,
+            "v": 0.6347656277939677
+          },
+          {
+            "x": -1.815000057220459,
+            "y": 0.5950000286102295,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.7382812472060323
+          },
+          {
+            "x": 1.7949999570846558,
+            "y": 0.9150000214576721,
+            "z": 0.0,
+            "u": 0.7128906166180968,
+            "v": 0.7070312479045242
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": -0.6549999713897705,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.8603515597060323
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": 0.9150000214576721,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.7070312479045242
+          },
+          {
+            "x": 1.7450000047683716,
+            "y": 0.9649999737739563,
+            "z": 0.0,
+            "u": 0.7031250009313226,
+            "v": 0.7021484400611371
+          },
+          {
+            "x": 1.6749999523162842,
+            "y": 1.1449999809265137,
+            "z": 0.0,
+            "u": 0.6894531156867743,
+            "v": 0.6845703143626451
+          },
+          {
+            "x": 1.5950000286102295,
+            "y": -1.274999976158142,
+            "z": 0.0,
+            "u": 0.6738281305879354,
+            "v": 0.9208984351716936
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": 1.2649999856948853,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.6728515638969839
+          },
+          {
+            "x": 1.7549999952316284,
+            "y": 1.1950000524520874,
+            "z": 0.0,
+            "u": 0.7050781240686774,
+            "v": 0.6796874948777258
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": 1.1749999523162842,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.6816406296566129
+          },
+          {
+            "x": 1.6749999523162842,
+            "y": 1.1950000524520874,
+            "z": 0.0,
+            "u": 0.6894531156867743,
+            "v": 0.6796874948777258
+          },
+          {
+            "x": 1.0950000286102295,
+            "y": 2.0450000762939453,
+            "z": 0.0,
+            "u": 0.5761718805879354,
+            "v": 0.5966796800494194
+          },
+          {
+            "x": 0.35499998927116394,
+            "y": -2.0450000762939453,
+            "z": 0.0,
+            "u": 0.4316406229045242,
+            "v": 0.9960937574505806
+          },
+          {
+            "x": -0.29499998688697815,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.3046875025611371,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -0.4050000011920929,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.28320312476716936,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.2812500016298145,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.2812500016298145,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.4350000023841858,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.2773437495343387,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -0.48500001430511475,
+            "y": 2.0450000762939453,
+            "z": 0.0,
+            "u": 0.2675781222060323,
+            "v": 0.5966796800494194
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.27539062639698386,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.5049999952316284,
+            "y": 1.9450000524520874,
+            "z": 0.0,
+            "u": 0.2636718759313226,
+            "v": 0.6064453073777258
+          },
+          {
+            "x": -0.5550000071525574,
+            "y": 1.9450000524520874,
+            "z": 0.0,
+            "u": 0.25390624860301614,
+            "v": 0.6064453073777258
+          },
+          {
+            "x": -0.6549999713897705,
+            "y": 1.9950000047683716,
+            "z": 0.0,
+            "u": 0.23437500558793545,
+            "v": 0.6015624995343387
+          },
+          {
+            "x": 1.815000057220459,
+            "y": 0.9150000214576721,
+            "z": 0.0,
+            "u": 0.7167968861758709,
+            "v": 0.7070312479045242
+          },
+          {
+            "x": 1.815000057220459,
+            "y": 1.125,
+            "z": 0.0,
+            "u": 0.7167968861758709,
+            "v": 0.6865234375
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.2812500016298145,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.42500001192092896,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.27929687267169356,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.5450000166893005,
+            "y": 1.934999942779541,
+            "z": 0.0,
+            "u": 0.255859371740371,
+            "v": 0.6074218805879354
+          },
+          {
+            "x": -0.6850000023841858,
+            "y": -2.0450000762939453,
+            "z": 0.0,
+            "u": 0.2285156245343387,
+            "v": 0.9960937574505806
+          },
+          {
+            "x": -0.7149999737739563,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.22265625512227416,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -1.784999966621399,
+            "y": -1.2949999570846558,
+            "z": 0.0,
+            "u": 0.013671881519258022,
+            "v": 0.9228515583090484
+          }
+        ],
+        "indices": [
+          28,
+          18,
+          19,
+          33,
+          1,
+          31,
+          2,
+          31,
+          1,
+          32,
+          31,
+          2,
+          30,
+          31,
+          32,
+          15,
+          31,
+          30,
+          29,
+          15,
+          30,
+          18,
+          15,
+          29,
+          28,
+          15,
+          18,
+          19,
+          15,
+          28,
+          16,
+          15,
+          19,
+          8,
+          13,
+          7,
+          11,
+          7,
+          13,
+          4,
+          7,
+          11,
+          12,
+          4,
+          11,
+          6,
+          4,
+          12,
+          6,
+          12,
+          26,
+          27,
+          26,
+          12,
+          25,
+          21,
+          24,
+          23,
+          24,
+          21,
+          22,
+          23,
+          21,
+          20,
+          22,
+          21,
+          14,
+          20,
+          21,
+          17,
+          20,
+          14,
+          18,
+          20,
+          17,
+          19,
+          18,
+          17,
+          16,
+          17,
+          14,
+          15,
+          16,
+          14,
+          9,
+          15,
+          14,
+          13,
+          9,
+          14,
+          10,
+          13,
+          14,
+          8,
+          9,
+          13,
+          11,
+          13,
+          10,
+          12,
+          11,
+          10,
+          9,
+          8,
+          5,
+          7,
+          5,
+          8,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/plantern/doomplantern/Plantern_body.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 363.0,
+        "height": 409.0,
+        "yTop": 611.0
+      },
+      "logicalSize": {
+        "width": 363.0,
+        "height": 409.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "6383bb70c49d10d4f9b3977f8c24ed84",
+      "node": 10,
+      "sortingOrder": 2,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "6383bb70c49d10d4f9b3977f8c24ed84": {
+      "texture": "textures/12524a2ad744.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Plantern_body\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 363\n    height: 409\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    5ccb0c1872e45334caf8bf3bce00928b: -6028442394061067637\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: ca86bd34bba395d4497e999098e92beb, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 120\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 34\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 1c0012001300210001001f0002001f00010020001f0002001e001f0020000f001f001e001d000f001e0012000f001d001c000f00120013000f001c0010000f00130008000d0007000b0007000d00040007000b000c0004000b00060004000c0006000c001a001b001a000c001900150018001700180015001600170015001400160015000e0014001500110014000e00120014001100130012001100100011000e000f0010000e0009000f000e000d0009000e000a000d000e00080009000d000b000d000a000c000b000a00090008000500070005000800040005000700060005000400030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 34\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 688\n      _typelessdata: ec51e8bfe17a843f00000000ae47d1bf5c8f823e00000000ae47b1bf0ad7d33f00000000ec51e8bfec51183f000000008fc2e53f713d6a3f000000003d0ae73f14ae27bf000000003d0ae73f713d6a3f00000000295cdf3f3d0a773f000000006666d63f5c8f923f00000000f628cc3f3333a3bf000000003d0ae73f85eba13f00000000d7a3e03fc3f5983f000000003d0ae73f6666963f000000006666d63fc3f5983f00000000f6288c3f48e10240000000008fc2b53e48e102c0000000003d0a97be1f85fb3f00000000295ccfbe1f85fb3f00000000e17ad4be713dfa3f00000000e17ad4be713dfa3f0000000052b8debe1f85fb3f00000000ec51f8be48e10240000000000ad7e3be713dfa3f00000000ae4701bfc3f5f83f000000007b140ebfc3f5f83f0000000014ae27bf295cff3f00000000ec51e83f713d6a3f00000000ec51e83f0000903f00000000e17ad4be713dfa3f000000009a99d9be713dfa3f000000001f850bbf14aef73f00000000295c2fbf48e102c0000000003d0a37bf1f85fb3f00000000e17ae4bf8fc2a5bf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 363\n      height: 409\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 185.5, z: 100, w: 208.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -1.815000057220459,
+            "y": 1.034999966621399,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.695312503259629
+          },
+          {
+            "x": -1.6349999904632568,
+            "y": 0.2549999952316284,
+            "z": 0.0,
+            "u": 0.04296875186264515,
+            "v": 0.7714843754656613
+          },
+          {
+            "x": -1.3849999904632568,
+            "y": 1.6549999713897705,
+            "z": 0.0,
+            "u": 0.09179687686264515,
+            "v": 0.6347656277939677
+          },
+          {
+            "x": -1.815000057220459,
+            "y": 0.5950000286102295,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.7382812472060323
+          },
+          {
+            "x": 1.7949999570846558,
+            "y": 0.9150000214576721,
+            "z": 0.0,
+            "u": 0.7128906166180968,
+            "v": 0.7070312479045242
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": -0.6549999713897705,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.8603515597060323
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": 0.9150000214576721,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.7070312479045242
+          },
+          {
+            "x": 1.7450000047683716,
+            "y": 0.9649999737739563,
+            "z": 0.0,
+            "u": 0.7031250009313226,
+            "v": 0.7021484400611371
+          },
+          {
+            "x": 1.6749999523162842,
+            "y": 1.1449999809265137,
+            "z": 0.0,
+            "u": 0.6894531156867743,
+            "v": 0.6845703143626451
+          },
+          {
+            "x": 1.5950000286102295,
+            "y": -1.274999976158142,
+            "z": 0.0,
+            "u": 0.6738281305879354,
+            "v": 0.9208984351716936
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": 1.2649999856948853,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.6728515638969839
+          },
+          {
+            "x": 1.7549999952316284,
+            "y": 1.1950000524520874,
+            "z": 0.0,
+            "u": 0.7050781240686774,
+            "v": 0.6796874948777258
+          },
+          {
+            "x": 1.8049999475479126,
+            "y": 1.1749999523162842,
+            "z": 0.0,
+            "u": 0.7148437397554517,
+            "v": 0.6816406296566129
+          },
+          {
+            "x": 1.6749999523162842,
+            "y": 1.1950000524520874,
+            "z": 0.0,
+            "u": 0.6894531156867743,
+            "v": 0.6796874948777258
+          },
+          {
+            "x": 1.0950000286102295,
+            "y": 2.0450000762939453,
+            "z": 0.0,
+            "u": 0.5761718805879354,
+            "v": 0.5966796800494194
+          },
+          {
+            "x": 0.35499998927116394,
+            "y": -2.0450000762939453,
+            "z": 0.0,
+            "u": 0.4316406229045242,
+            "v": 0.9960937574505806
+          },
+          {
+            "x": -0.29499998688697815,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.3046875025611371,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -0.4050000011920929,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.28320312476716936,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.2812500016298145,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.2812500016298145,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.4350000023841858,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.2773437495343387,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -0.48500001430511475,
+            "y": 2.0450000762939453,
+            "z": 0.0,
+            "u": 0.2675781222060323,
+            "v": 0.5966796800494194
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.27539062639698386,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.5049999952316284,
+            "y": 1.9450000524520874,
+            "z": 0.0,
+            "u": 0.2636718759313226,
+            "v": 0.6064453073777258
+          },
+          {
+            "x": -0.5550000071525574,
+            "y": 1.9450000524520874,
+            "z": 0.0,
+            "u": 0.25390624860301614,
+            "v": 0.6064453073777258
+          },
+          {
+            "x": -0.6549999713897705,
+            "y": 1.9950000047683716,
+            "z": 0.0,
+            "u": 0.23437500558793545,
+            "v": 0.6015624995343387
+          },
+          {
+            "x": 1.815000057220459,
+            "y": 0.9150000214576721,
+            "z": 0.0,
+            "u": 0.7167968861758709,
+            "v": 0.7070312479045242
+          },
+          {
+            "x": 1.815000057220459,
+            "y": 1.125,
+            "z": 0.0,
+            "u": 0.7167968861758709,
+            "v": 0.6865234375
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.2812500016298145,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.42500001192092896,
+            "y": 1.9550000429153442,
+            "z": 0.0,
+            "u": 0.27929687267169356,
+            "v": 0.6054687458090484
+          },
+          {
+            "x": -0.5450000166893005,
+            "y": 1.934999942779541,
+            "z": 0.0,
+            "u": 0.255859371740371,
+            "v": 0.6074218805879354
+          },
+          {
+            "x": -0.6850000023841858,
+            "y": -2.0450000762939453,
+            "z": 0.0,
+            "u": 0.2285156245343387,
+            "v": 0.9960937574505806
+          },
+          {
+            "x": -0.7149999737739563,
+            "y": 1.965000033378601,
+            "z": 0.0,
+            "u": 0.22265625512227416,
+            "v": 0.604492184240371
+          },
+          {
+            "x": -1.784999966621399,
+            "y": -1.2949999570846558,
+            "z": 0.0,
+            "u": 0.013671881519258022,
+            "v": 0.9228515583090484
+          }
+        ],
+        "indices": [
+          28,
+          18,
+          19,
+          33,
+          1,
+          31,
+          2,
+          31,
+          1,
+          32,
+          31,
+          2,
+          30,
+          31,
+          32,
+          15,
+          31,
+          30,
+          29,
+          15,
+          30,
+          18,
+          15,
+          29,
+          28,
+          15,
+          18,
+          19,
+          15,
+          28,
+          16,
+          15,
+          19,
+          8,
+          13,
+          7,
+          11,
+          7,
+          13,
+          4,
+          7,
+          11,
+          12,
+          4,
+          11,
+          6,
+          4,
+          12,
+          6,
+          12,
+          26,
+          27,
+          26,
+          12,
+          25,
+          21,
+          24,
+          23,
+          24,
+          21,
+          22,
+          23,
+          21,
+          20,
+          22,
+          21,
+          14,
+          20,
+          21,
+          17,
+          20,
+          14,
+          18,
+          20,
+          17,
+          19,
+          18,
+          17,
+          16,
+          17,
+          14,
+          15,
+          16,
+          14,
+          9,
+          15,
+          14,
+          13,
+          9,
+          14,
+          10,
+          13,
+          14,
+          8,
+          9,
+          13,
+          11,
+          13,
+          10,
+          12,
+          11,
+          10,
+          9,
+          8,
+          5,
+          7,
+          5,
+          8,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/plantern/doomplantern/Plantern_body.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 363.0,
+        "height": 409.0,
+        "yTop": 611.0
+      },
+      "logicalSize": {
+        "width": 363.0,
+        "height": 409.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "80089d4575aa0f44ea0e53ae9906dee9": {
+      "texture": "textures/12524a2ad744.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Plantern_stem\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 421\n    width: 175\n    height: 154\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    5ccb0c1872e45334caf8bf3bce00928b: 6232982263401187934\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: ca86bd34bba395d4497e999098e92beb, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 24\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 10\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 090008000400070004000800060004000700050004000600000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 10\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 208\n      _typelessdata: 48e11a3fb81e453f000000000000603f14ae07bf000000000000603fec51383e00000000295ccf3eb81e45bf00000000e17ad4beb81e45bf000000007b14eebeb81e453f000000000ad743bfb81e853e00000000ec5158bf8fc2f53c00000000000060bf0ad7a3bd00000000000060bf3d0ad7be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 421\n      width: 175\n      height: 154\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 91.5, z: 100, w: 498}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.6050000190734863,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.2968750037252903,
+            "v": 0.43847656436264515
+          },
+          {
+            "x": 0.875,
+            "y": -0.5299999713897705,
+            "z": 0.0,
+            "u": 0.349609375,
+            "v": 0.5654296847060323
+          },
+          {
+            "x": 0.875,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.349609375,
+            "v": 0.49609374930150807
+          },
+          {
+            "x": 0.4050000011920929,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.25781250023283064,
+            "v": 0.5888671856373549
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.0976562516298145,
+            "v": 0.5888671856373549
+          },
+          {
+            "x": -0.4650000035762787,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.08789062430150807,
+            "v": 0.43847656436264515
+          },
+          {
+            "x": -0.7649999856948853,
+            "y": 0.25999999046325684,
+            "z": 0.0,
+            "u": 0.029296877793967724,
+            "v": 0.4882812509313226
+          },
+          {
+            "x": -0.8450000286102295,
+            "y": 0.029999999329447746,
+            "z": 0.0,
+            "u": 0.013671869412064552,
+            "v": 0.5107421875654836
+          },
+          {
+            "x": -0.875,
+            "y": -0.07999999821186066,
+            "z": 0.0,
+            "u": 0.0078125,
+            "v": 0.521484374825377
+          },
+          {
+            "x": -0.875,
+            "y": -0.41999998688697815,
+            "z": 0.0,
+            "u": 0.0078125,
+            "v": 0.5546874987194315
+          }
+        ],
+        "indices": [
+          9,
+          8,
+          4,
+          7,
+          4,
+          8,
+          6,
+          4,
+          7,
+          5,
+          4,
+          6,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/plantern/doomplantern/Plantern_stem.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 421.0,
+        "width": 175.0,
+        "height": 154.0,
+        "yTop": 449.0
+      },
+      "logicalSize": {
+        "width": 175.0,
+        "height": 154.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "54d8646a7af89cc468f402b56be3d3ab": {
+      "texture": "textures/61db4d594b32.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: plantshadow\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 88\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    b79a0977f249dd948866a2f5a914ba3a: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f4457149938bde4bafd1595cd7cde33, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1beec51383e00000000ae47e13eec51383e00000000ae47e1beec5138be00000000ae47e13eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 88\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 44, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/board/plantshadow.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 88.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 88.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {
+    "shadow": {
+      "path": "Shadow",
+      "x": 0.018,
+      "y": 0.17099999999999999,
+      "relativeToRuntimeRoot": true
+    }
+  },
+  "visualBounds": {
+    "minX": -0.7928979076060653,
+    "maxX": 0.8288979076060653,
+    "minY": -0.16073097718180418,
+    "maxY": 1.4024999928881836
+  },
+  "clips": {
+    "idle": {
+      "name": "idle",
+      "duration": 2.0,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": true,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf32",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": -35.238
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -11.746
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.2002618e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 15.607
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.8055032e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -19.92382
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf32"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf22",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": -20.918999
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -6.973
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -4.9392327e-08
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 46.083
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.8040826e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -58.82934
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf22"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf1",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": -20.918999
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -6.973
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -4.9392327e-08
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 26.31
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -1.4354489e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -33.587246
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf1"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf5",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": -39.522
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -13.174
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 8.526087e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 26.077
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -2.2158138e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -33.2898
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf5"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf4",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": -34.211998
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -11.404
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -8.637269e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 50.973
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.3213677e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -65.07194
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf4"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf42",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 70.206
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 23.402
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -7.398129e-07
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -33.399
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -3.25893e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 42.637012
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf42"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf2",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 48.315
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 16.105
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 5.982324e-07
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -35.023
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -1.7690909e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 44.71024
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf2"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf12",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 22.203
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 7.401
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -6.461501e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -31.576
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 7.898171e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 40.30978
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf12"
+        },
+        {
+          "kind": "euler",
+          "path": "Plantern_leaf3",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 52.071
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 17.357
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -2.1466136e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -31.576
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -5.255123e-06
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 40.30978
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf3"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf5",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.215,
+                "y": 2.74,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.21899995,
+                "y": -0.26400018,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": -0.288,
+                "y": 2.652,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 1.617272e-08,
+                "y": -0.24821922,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": -0.2482192,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": -0.078,
+                "y": 2.438,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 6.7377286e-08,
+                "y": -9.70678e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -0.215,
+                "y": 2.74,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.17489363,
+                "y": 0.385532,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf5"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf42",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.28,
+                "y": 3.0049999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.05400002,
+                "y": -0.22800064,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 0.298,
+                "y": 2.9289997,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -6.437304e-09,
+                "y": -0.227671,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": -0.227671,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 0.271,
+                "y": 2.7280002,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -6.3217134e-09,
+                "y": -7.826826e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 0.28,
+                "y": 3.0049999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.011489366,
+                "y": 0.35361663,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf42"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf4",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.33,
+                "y": 3.1,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.014999986,
+                "y": -0.09600091,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": -0.335,
+                "y": 3.0679996,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.015616433,
+                "y": -0.105206475,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.015616433,
+                "y": -0.105206475,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": -0.349,
+                "y": 2.755,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.5911219e-09,
+                "y": 2.454699e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -0.33,
+                "y": 3.1,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.024255315,
+                "y": 0.4404253,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf4"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf32",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -1.395,
+                "y": 3.2749999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.029999971,
+                "y": -0.26099968,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": -1.405,
+                "y": 3.188,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 3.5762753e-09,
+                "y": -0.3764999,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": -0.3764999,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": -1.4011632,
+                "y": 3.024,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0135848615,
+                "y": -0.09056594,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.013584866,
+                "y": -0.09056595,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": -1.393,
+                "y": 3.004,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 1.4340525e-09,
+                "y": 4.761152e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -1.395,
+                "y": 3.2749999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.002553159,
+                "y": 0.3459574,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf32"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf22",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -1.685,
+                "y": 3.5549998,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.069000006,
+                "y": -0.11699867,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": -1.708,
+                "y": 3.5160003,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 8.225442e-09,
+                "y": -0.2339974,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": -0.23399736,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": -1.6761334,
+                "y": 3.2884398,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.11283183,
+                "y": -0.47660396,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.11283186,
+                "y": -0.47660404,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": -1.6083318,
+                "y": 3.095,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 1.5532645e-08,
+                "y": -1.7092047e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -1.685,
+                "y": 3.5549998,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.09787424,
+                "y": 0.5872336,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf22"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf12",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.515,
+                "y": 3.85,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.0029997826,
+                "y": 0.03300047,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.514,
+                "y": 3.861,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 3.5760195e-10,
+                "y": -3.9339625e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 1.578,
+                "y": 3.529,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 4.7818432e-08,
+                "y": 1.3740322e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.515,
+                "y": 3.85,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.08042548,
+                "y": 0.40978703,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf12"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf3",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.445,
+                "y": 3.475,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.02429974,
+                "y": -0.22799993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.4531,
+                "y": 3.399,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -2.8967548e-09,
+                "y": -0.24986292,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": -0.24986292,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 1.356,
+                "y": 3.117,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -6.0583565e-09,
+                "y": 2.1144801e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.445,
+                "y": 3.475,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.11361716,
+                "y": 0.45702106,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf3"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf2",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.685,
+                "y": 3.5549998,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.10200083,
+                "y": 0.15900064,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.7190002,
+                "y": 3.608,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.2159447e-08,
+                "y": -1.8954353e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": 1.5648252,
+                "y": 3.143161,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -7.939153e-08,
+                "y": 7.285381e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.685,
+                "y": 3.5549998,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.15341467,
+                "y": 0.5257516,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf2"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_leaf1",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -1.475,
+                "y": 3.8999999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.06300008,
+                "y": -0.33899975,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": -1.496,
+                "y": 3.787,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.12161762,
+                "y": -0.54888797,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.121617615,
+                "y": -0.54888797,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": -1.5560784,
+                "y": 3.5340745,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.18113202,
+                "y": -0.45509452,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.18113203,
+                "y": -0.45509428,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": -1.656,
+                "y": 3.385,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.9243316e-08,
+                "y": -5.726557e-10,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -1.475,
+                "y": 3.8999999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.23106383,
+                "y": 0.65744656,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf1"
+        },
+        {
+          "kind": "position",
+          "path": "Plantern_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.0150001,
+                "y": 2.6299999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.21666667,
+              "value": {
+                "x": -0.026,
+                "y": 2.554,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -0.012000012,
+                "y": -0.26999998,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.011999995,
+                "y": -0.26999998,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": -0.029,
+                "y": 2.36,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -6.76499e-10,
+                "y": 1.4323471e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.2166667,
+              "value": {
+                "x": -0.0150001,
+                "y": 2.416,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.2972695e-08,
+                "y": 0.22400007,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": 0.22399998,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -0.0150001,
+                "y": 2.6299999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": -9.351997e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_body"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf5",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf5"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf42",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf42"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf4",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf4"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf32",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf32"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf22",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf22"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf12",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf12"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf3",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf3"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf2",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf2"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_leaf1",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.07499993,
+                "y": -0.07499993,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.33333334,
+              "value": {
+                "x": 1.025,
+                "y": 0.975,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -8.940688e-09,
+                "y": 8.940688e-09,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.014999986,
+                "y": 0.014999986,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_leaf1"
+        },
+        {
+          "kind": "scale",
+          "path": "Plantern_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.21666667,
+              "value": {
+                "x": 1.0121875,
+                "y": 0.99952745,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.048749916,
+                "y": -0.0018901827,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.048749924,
+                "y": -0.0018901825,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 1.063125,
+                "y": 0.9504687,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -2.480078e-08,
+                "y": 1.1697652e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Plantern_body"
+        }
+      ],
+      "events": []
+    }
+  },
+  "controller": {
+    "states": [
+      {
+        "id": 1102730242686860875,
+        "name": "idle",
+        "clip": "idle",
+        "speed": 1.0,
+        "speedParameterActive": true,
+        "speedParameter": "Speed"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Base Layer",
+        "blendingMode": 0,
+        "defaultState": 1102730242686860875,
+        "states": [
+          1102730242686860875
+        ],
+        "defaultWeight": 0.0
+      }
+    ],
+    "serializedController": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!91 &9100000\nAnimatorController:\n  serializedVersion: 5\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Plantern\n  m_AnimatorParameters:\n  - m_Name: Speed\n    m_Type: 1\n    m_DefaultFloat: 1\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  m_AnimatorLayers:\n  - serializedVersion: 5\n    m_Name: Base Layer\n    m_StateMachine: {fileID: 1107709254077376921}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 0\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 0\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n--- !u!1107 &1107709254077376921\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Base Layer\n  m_ChildStates:\n  - m_State: {fileID: 1102730242686860875}\n    m_Position: {x: 0, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions: []\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102730242686860875}\n--- !u!1102 &1102730242686860875\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: idle\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 1\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: bfe8488a482c0ac46acda60a545adc06, type: 2}\n  m_Tag:\n  m_SpeedParameter: Speed\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n"
+  },
+  "nonRenderingComponents": [
+    {
+      "typeId": 61,
+      "fileId": 61985305603660343,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0.018927813, y: 2.3659651}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 4.293424, y: 4.6467404}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 61,
+      "fileId": 61705390221481576,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 1.0031693, y: 2.5236955}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 2.0725713, y: 4.5584106}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 50,
+      "fileId": 50977153420339851,
+      "serializedComponent": "Rigidbody2D:\n  serializedVersion: 4\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_BodyType: 1\n  m_Simulated: 1\n  m_UseFullKinematicContacts: 0\n  m_UseAutoMass: 0\n  m_Mass: 1\n  m_LinearDrag: 0\n  m_AngularDrag: 0.05\n  m_GravityScale: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_Interpolate: 0\n  m_SleepingMode: 1\n  m_CollisionDetection: 0\n  m_Constraints: 0\n"
+    },
+    {
+      "typeId": 114,
+      "fileId": 114256069497284392,
+      "serializedComponent": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 991ad699caf06a668472b6323a00dc37, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  anim: {fileID: 0}\n  board: {fileID: 0}\n  axis: {fileID: 0}\n  plantLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  zombieLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  jigsawType:\n  sortingGroup: {fileID: 0}\n  healthSlider: {fileID: 0}\n  levelIcon: {fileID: 0}\n  cheatIcon: {fileID: 0}\n  targetPlant: {fileID: 0}\n  followed: {fileID: 0}\n  targetZombie: {fileID: 0}\n  shoot: {fileID: 0}\n  shoot2: {fileID: 0}\n  next: {fileID: 0}\n  pre: {fileID: 0}\n  snakeNext: {fileID: 0}\n  snakePre: {fileID: 0}\n  rb: {fileID: 0}\n  connectPlant: {fileID: 0}\n  jalapuff: {fileID: 0}\n  skinType: 0\n  thePlantMaxHealth: 300\n  thePlantHealth: 300\n  theShieldHealth: 0\n  attackDamage: 20\n  thePlantColumn: 0\n  thePlantRow: 0\n  magnetCount: 0\n  theLevel: 0\n  wheatType: 0\n  disableCount: 0\n  attributeCount: 0\n  shootingLevel: 0\n  shootingCurse: 0\n  killCount: 0\n  puffPlace: 0\n  baseLayer: 0\n  currentLightLevel: 0\n  butterP: 4\n  thePlantStage: 0\n  freezeLevel: 0\n  defence: 1\n  moveSpeed: 8\n  thePlantAttackInterval: 0\n  thePlantProduceInterval: 0\n  thePlantSpeed: 1\n  brightness: 1\n  moveTime: 0\n  attackSpeedAdder: 0\n  attributeSpeed: 1\n  attributeFloat: 0\n  startPos: {x: 0, y: 0, z: 0}\n  cannonTarget: {x: 0, y: 0, z: 0}\n  plantTag:\n    flyingPlant: 0\n    hardLandPlant: 0\n    waterPlant: 0\n    snowPlant: 0\n    pumpkinPlant: 0\n    lanternPlant: 0\n    smallLanternPlant: 0\n    puffPlant: 0\n    nutPlant: 0\n    tallNutPlant: 0\n    potatoPlant: 0\n    caltropPlant: 0\n    tanglekelpPlant: 0\n    magnetPlant: 0\n    potPlant: 0\n    doubleBoxPlant: 0\n    spickRockPlant: 0\n    icePlant: 0\n    firePlant: 0\n  theStatus: 0\n  thePlantType: 0\n  theLilyType: -1\n  firstParent: -1\n  secondParent: -1\n  size: {x: 1, y: 1}\n  dieReason: 0\n  bulletLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  potLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  airLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  thePlantAttackCountDown: 0\n  thePlantProduceCountDown: 0\n  attributeCountdown: 0\n  lightCountDown: 0\n  flashCountDown: 0\n  wheatTime: 0\n  lastTakeDamgeTime: 0\n  isLily: 0\n  imitatless: 0\n  invincible: 0\n  isShort: 0\n  dying: 0\n  alwaysLightUp: 0\n  isCrashed: 0\n  melonSputter: 0\n  dieMeansLose: 0\n  isConnected: 0\n  keepShooting: 0\n  waitingDestory: 0\n  hid: 0\n  uncrashable: 0\n  isFlashing: 0\n  undead: 0\n  garlic: 0\n  freeMoving: 1\n  starUp: 0\n  hoverGardenPlant: {fileID: 0}\n  lightPrefab: {fileID: 1709254077376921, guid: 4866883d13793764b874c08f03163da8, type: 2}\n"
+    }
+  ],
+  "colliders": [
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61985305603660343,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 0.018927813,
+        "y": 2.3659651
+      },
+      "size": {
+        "x": 4.293424,
+        "y": 4.6467404
+      }
+    },
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61705390221481576,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 1.0031693,
+        "y": 2.5236955
+      },
+      "size": {
+        "x": 2.0725713,
+        "y": 4.5584106
+      }
+    }
+  ],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/board/plantshadow.asset",
+      "sha256": "91df4d53cbbff726a1f7e5ff1810c72f870524148074a1a038a939b27e2af074"
+    },
+    {
+      "path": "Resources/board/plantshadow.asset.meta",
+      "sha256": "f396c2a653d9cd05e401f9d7f83ff56dfe9903aa3ced5bdcfe14583638e2e113"
+    },
+    {
+      "path": "Resources/board/plantshadow.png",
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    {
+      "path": "Resources/board/plantshadow.png.meta",
+      "sha256": "56b6283afadf1e38b059bd482a3f58f4a8db289998a8df2a4b621e0caad3b5b4"
+    },
+    {
+      "path": "Resources/plants/plantern/doomplantern/DoomPlantern.png",
+      "sha256": "12524a2ad7441cc4dfaf13cd00d0ab6c46ddaf50c526305c9bc85a42af683a1a"
+    },
+    {
+      "path": "Resources/plants/plantern/doomplantern/DoomPlantern.png.meta",
+      "sha256": "4bb6dc735dbc1c5028d40e2a3b1ece16370ca6ed92b068a7bcc863b40c8d16f6"
+    },
+    {
+      "path": "Resources/Plants/Plantern/DoomPlantern/DoomPlanternprefab.prefab",
+      "sha256": "17a914552eca69255cb89018c968ae244d110f3298d2fae712ac1b2b857dff86"
+    },
+    {
+      "path": "Resources/plants/plantern/doomplantern/Plantern_body.asset",
+      "sha256": "f4bff47901019fd1fb8344f3ebc70291f1b6269832499cd663421127cd74cf7a"
+    },
+    {
+      "path": "Resources/plants/plantern/doomplantern/Plantern_body.asset.meta",
+      "sha256": "c2ddd31afc9359c991da6c91d925325f01c6892dfca5763b02291128848b8845"
+    },
+    {
+      "path": "Resources/plants/plantern/doomplantern/Plantern_stem.asset",
+      "sha256": "33f99c740085993cade847f5612f5136423ba5bcf98af00ce4df292c0c8cdae5"
+    },
+    {
+      "path": "Resources/plants/plantern/doomplantern/Plantern_stem.asset.meta",
+      "sha256": "762cf3c0ad792d7bdb9b2d371f8f5f32475774eca0156faf29a9295bb02b22c5"
+    },
+    {
+      "path": "Resources/plants/plantern/idle.anim",
+      "sha256": "ae1dfbbad0daad6cd0598be5d21315e092dd0e1bee3f67e7eeccb8c85898e878"
+    },
+    {
+      "path": "Resources/plants/plantern/idle.anim.meta",
+      "sha256": "1da12e4c1b3b47ef07f2e642b010ec809d23a0698450069475ff7b8d2cf3acba"
+    },
+    {
+      "path": "Resources/plants/plantern/Plantern.controller",
+      "sha256": "e7f2585ed9e1ddb0fc147b4d9b9a9781061691cac5191fb4ae630b69ca16eff8"
+    },
+    {
+      "path": "Resources/plants/plantern/Plantern.controller.meta",
+      "sha256": "388e97814cb402f12240739f2be4f51ba140f57746303cb685ef55abc0c59e14"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "physicsFeatures": [
+    "boxY303"
+  ],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

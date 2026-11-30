@@ -1,6 +1,7 @@
 #include "FusionCatalog.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShooterTiming.h"
+#include "FusionSourceSpruce41Rules.h"
 #include "FusionBatchActionRules.h"
 #include "FusionRecipientShooterRules.h"
 #include "FusionBasePlantRules.h"
@@ -101,6 +102,8 @@ const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
+    if(SourceSpruce41Kind(kind)){const auto*p=FindSourceSpruce41Timing(kind,std::strcmp(state,"shoot2")==0);return p&&std::strcmp(p->visualState,state)==0?p:nullptr;}
+    if(SourceDerivedFume41Kind(kind)){const auto*p=FindSourceDerivedFume41Timing(kind,std::strcmp(state,"shoot2")==0);return p&&std::strcmp(state,p->visualState)==0?p:nullptr;}
     if(kind==929&&std::strcmp(state,puffShooter41Profile929.visualState)==0)return &puffShooter41Profile929;
     if(kind==1105&&std::strcmp(state,puffShooter41Profile1105.visualState)==0)return &puffShooter41Profile1105;
     if(kind==1107&&std::strcmp(state,puffShooter41Profile1107.visualState)==0)return &puffShooter41Profile1107;
@@ -253,6 +256,7 @@ float FusionShooterMaximumDuration(uint16_t kind, float speed)
             if(InRange(speed,.9f,1.1f))maximum=(std::max)(maximum,(kind==21?.68333334f:.6666667f)/speed);}
 
         if(const auto* profile=FindSourceStar41Timing(kind))maximum=FusionShooterDuration(*profile,speed);
+        if(kind==1083)maximum=(std::max)(maximum,FusionShooterDuration(sourceSeaStar41MatureTiming,speed));
         for (const auto& profile:profiles41)
             if (profile.kind==kind) maximum=(std::max)(maximum,FusionShooterDuration(profile,speed));
         for (const char* state:{"shoot","shoot2"})

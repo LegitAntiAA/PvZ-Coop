@@ -15,7 +15,9 @@ struct RootKey {float time,value,inSlope,outSlope;};
 struct RootCurve {uint16_t kind;const char* state;float duration,scale;bool loop;std::span<const RootKey> keys;};
 #include "FusionHeavyZombie313BRoots.inc"
 constexpr FusionZombieProfile profiles[]={
-    {28,720,0,0,50},{31,850,0,0,500},{32,720,0,0,50},{33,720,0,720,50},
+    {324,3000,3000,0,50},{325,6000,6000,0,50},{326,12000,12000,0,50},
+    {333,3000,0,0,500},{334,3000,3000,0,500},{335,6000,6000,0,500},
+    {72,720,0,1350,50},{28,720,0,0,50},{31,850,0,0,500},{32,720,0,0,50},{33,720,0,720,50},
     {34,270,2200,0,50},{45,720,0,0,50},{203,1500,0,1500,400},{223,1500,12000,1500,50}};
 float Sample(std::span<const RootKey> keys,float t)
 {
@@ -59,8 +61,8 @@ bool FusionMiner313BPlantSurprises(uint16_t kind,std::span<const uint16_t> conte
 }
 bool FusionPogo313BViewValid(uint16_t kind,const FusionPogo313BView& s)
 {
-    if((kind!=32&&!FusionSuperPogo363Kind(kind))||s.wait>2)return false;
-    if(s.status!=0&&s.status!=1&&s.status!=14&&(!FusionSuperPogo363Kind(kind)||(s.status!=19&&s.status!=20)))return false;
+    if((!FusionPogoShared41Kind(kind))||s.wait>2)return false;
+    if(s.status!=0&&s.status!=1&&s.status!=14&&(!FusionBigPogoShared41Kind(kind)||(s.status!=19&&s.status!=20)))return false;
     if(kind==32&&(s.jumped||s.lostJumper))return false;
     return s.status==1||s.shadowEnabled==(s.status!=20);
 }
@@ -80,10 +82,10 @@ float FusionPogo313BHorizontalSpeed(uint8_t wait,float speed,bool right)
 {return wait<=2&&Finite(speed)?(right?1.f:-1.f)*speed*(wait?1.7f:.8f):0.f;}
 void FusionPogo313BLoseJumper(FusionPogo313BView& s,uint16_t kind,bool dying,int reason)
 {
-    if(kind!=32&&!FusionSuperPogo363Kind(kind))return;
+    if(!FusionPogoShared41Kind(kind))return;
     if(!dying)s.status=0;
     s.shadowEnabled=true;
-    if(FusionSuperPogo363Kind(kind)&&reason==0)s.lostJumper=true;
+    if(FusionBigPogoShared41Kind(kind)&&reason==0)s.lostJumper=true;
 }
 bool StepFusionSuperPogo313B(const FusionPogo313BView& s,float wait,float dt,float x,float jumpX,float maximum,bool controlled,FusionSuperPogo313BStep& out)
 {
@@ -174,6 +176,7 @@ float FusionBungee313BInitialMarkerY(int row)
 bool TryGetFusionHeavy313BRootDelta(uint16_t kind,const char* state,FusionZombieClipPosition a,FusionZombieClipPosition b,bool right,double& out)
 {
     if(!state)return false;
+    if(kind==72)kind=33; // Same inherited Ladder controller/root, distinct72 actor.
     for(const auto& curve:rootCurves)if(curve.kind==kind&&std::string_view(curve.state)==state)
     {
         if(!Finite(a.seconds)||!Finite(b.seconds)||a.seconds<0||b.seconds<0||a.seconds>curve.duration||b.seconds>curve.duration||

@@ -1,4 +1,17 @@
+﻿#include "FusionNativeFire.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeGarlic.h"
+#include "FusionNativeSeaLantern267.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionMiasmaCollision41.h"
 #include "FusionBasePlantRules.h"
+#include "FusionGeneratedKernel41Rules.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativePlantDisable363.h"
+#include <limits>
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePlantDamage.h"
@@ -82,6 +95,8 @@ const FusionChomperProfile* LiveChomperProfile41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return !d?nullptr:SourceChomper41(p)?FindSourceChomper41Profile(d->kind):FindFusionChomperProfile(d->kind);}
 bool SourceChomperAttribute41(const NativePlant41Key& key)
 {auto* p=ResolveNativeAttributePlant41(key);if(!p||!SourceChomper41(p))return false;p->mLaunchCounter=0;if(key.kind==1011)p->mTargetX=0;return true;}
+float ChomperRange41(const Plant*);
+bool ChomperCheck41(const Plant*,Zombie*);
 Zombie* SourceChomperTarget41(Plant* p)
 {
  if(!NativeSourcePlantDamage41WorldSupported(p->mBoard)||!LawnNet::NetSourceSound284Ready(p->mApp,49))return nullptr;
@@ -89,14 +104,14 @@ Zombie* SourceChomperTarget41(Plant* p)
  Zombie* z=nullptr;Zombie* best=nullptr;float bestX=0;
  while(p->mBoard->IterateZombies(z))
  {
-  const auto* d=GetNativeSourceZombieData(z);if(!d||z->mDead||z->mNetGhost||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||
-   !SourceChomper41CanAcquire(GetNativeFusionZombieStatus(z),z->mMindControlled,d->beforeDying))continue;
+  const auto* d=GetNativeSourceZombieData(z);if(!d||z->mDead||z->mNetGhost||(d->collisionLayer41!=MiasmaSourceLayer41::Zombie&&!(GetNativePlantData(p)->kind==1335&&d->collisionLayer41==MiasmaSourceLayer41::Plant))||
+   !ChomperCheck41(p,z))continue;
   if(EatingThisPlant(p,z))return z;
   std::array<MiasmaPoint41,8> polygon;uint8_t count=0;bool active=false,touches=false;
   if(!QueryNativeMiasmaRootCollider41(z,polygon,count,active)||!active)continue;
   const double pixelsY=GetNativeFusionPixelsY(p->mBoard);
-  // Actual4.1 Affine axis+(1,0), size(ChompRange2,2), layer Zombie.
-  if(!FusionShulkBoxPolygon41(px,py-pixelsY,px+2*kFusionBasePixelsX,py+pixelsY,{polygon.data(),count},touches)||!touches)continue;
+  // Actual GetBoxCollidersFromOrigin(root+(0,1),right,ChompRange,2).
+  if(!FusionShulkBoxPolygon41(px,py-2*pixelsY,px+ChomperRange41(p)*kFusionBasePixelsX,py,{polygon.data(),count},touches)||!touches)continue;
   float x=0,y=0;if(GetNativeSourceZombie269NodePoint(z,"",x,y)&&(!best||x<bestX)){best=z;bestX=x;}
  }
  return best;
@@ -134,6 +149,10 @@ Zombie* FindChomperTarget(Plant* plant)
 }
 }
 
+#include "FusionSourceChomperDerived41.inc"
+#include "FusionSourceSetCherry41.inc"
+#include "FusionSourceFloatingFume41.inc"
+#include "FusionSourceFumeDerived41.inc"
 bool IsNativeBasePlant(const Plant* plant, uint16_t kind)
 {
     const auto* data = GetNativePlantData(plant);
@@ -149,7 +168,7 @@ bool IsNativeBaseMushroom(const Plant* plant)
 bool IsNativeChomper(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return data && FindFusionChomperProfile(data->kind) && plant->mSeedType == SEED_CHOMPER;
+    return data && (FusionUsesSource41Plant(data->kind)?FindSourceChomper41Profile(data->kind):FindFusionChomperProfile(data->kind)) && plant->mSeedType == SEED_CHOMPER;
 }
 
 bool GetNativeChomperVisualPose(const Plant* plant, const char*& sourceState, float& elapsedSeconds)
@@ -206,7 +225,7 @@ void InitializeNativeBasePlant(Plant* plant)
         if(SourceChomper41(plant))
         {
             auto* clock=EditNativeAttributeClock41(plant);if(!clock||clock->ready)return;
-            *clock={};clock->ready=true;
+            *clock={};clock->ready=true;data->sourceChomperDerived41.digestInterval=float(chomper->digestTicks)*.01f;
         }
 
         data->productionTicks = data->pendingProductionTicks = 0;
@@ -221,7 +240,8 @@ void InitializeNativeBasePlant(Plant* plant)
         }
         if(data->kind==1174)plant->mTargetX=0; // Host-only original digest length, not a second countdown.
     }
-    else if (!InitializeNativeShooterTiming(plant, *FindFusionBaseTimingProfile(data->kind), true)) return;
+    else if (!InitializeNativeShooterTiming(plant, *BaseTiming(plant), true)) return;
+    InitializeDerivedFume41(plant);
     LawnNet::NetTrace("Fusion native base init id=%u kind=%u health=%d speed=%.9g launch=%d awake=%d",
         plant->mNetId, data->kind, plant->mPlantHealth, data->animationSpeed, plant->mLaunchCounter, !plant->mIsAsleep);
 }
@@ -229,15 +249,15 @@ void InitializeNativeBasePlant(Plant* plant)
 bool ResetNativeBaseLaunchCounter(Plant* plant)
 {
     return HostPlant(plant) && IsNativeBaseMushroom(plant) &&
-        ResetNativeShooterLaunchCounter(plant, *FindFusionBaseTimingProfile(GetNativePlantData(plant)->kind));
+        ResetNativeShooterLaunchCounter(plant, *BaseTiming(plant));
 }
 
 void BeginNativeBaseShot(Plant* plant)
 {
     if (!HostPlant(plant) || !IsNativeBaseMushroom(plant)) return;
     auto* data = GetNativePlantData(plant);
-    if (!BeginNativeShooterShot(plant, *FindFusionBaseTimingProfile(data->kind))) return;
-    PlayTimedBody(plant, "anim_shooting", static_cast<int>(std::ceil(FusionBaseShootDuration(data->kind, data->animationSpeed) * 100)), false);
+    if (!BeginNativeShooterShot(plant, *BaseTiming(plant))) return;
+    PlayTimedBody(plant, "anim_shooting", static_cast<int>(std::ceil(FusionShooterDuration(*BaseTiming(plant),data->animationSpeed) * 100)), false);
     LawnNet::NetTrace("Fusion native base trigger id=%u kind=%u shootCounter=%d speed=%.9g",
         plant->mNetId, data->kind, plant->mShootingCounter, data->animationSpeed);
 }
@@ -245,6 +265,7 @@ void BeginNativeBaseShot(Plant* plant)
 void UpdateNativeBasePlantPhase(Plant* plant)
 {
     if (!HostPlant(plant)) return;
+    if(DerivedFume41(plant)){NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;UpdateDerivedFume41(plant);if((plant=ResolveNativeAttributePlant41(key)))UpdateNativeShooterPhase(plant,*BaseTiming(plant));return;}
     auto* data = GetNativePlantData(plant);
     if (IsNativeChomper(plant))
     {
@@ -261,7 +282,7 @@ void UpdateNativeBasePlantPhase(Plant* plant)
         case STATE_CHOMPER_BITING_GOT_ONE: elapsed = timing.chew - plant->mStateCountdown; break;
         case STATE_CHOMPER_BITING_MISSED: elapsed = timing.biteEnd - plant->mStateCountdown; break;
         case STATE_CHOMPER_DIGESTING:
-            elapsed = profile->digestTicks - plant->mLaunchCounter - (timing.chew - timing.bite); break;
+            elapsed = (SourceChomper41(plant)?int(std::ceil(EditNativeAttributeClock41(plant)->last*100)):profile->digestTicks) - plant->mLaunchCounter - (timing.chew - timing.bite); break;
         case STATE_CHOMPER_SWALLOWING: elapsed = timing.swallow - plant->mStateCountdown; break;
         default: break;
         }
@@ -291,6 +312,7 @@ Zombie* FindNativeBaseShooterTarget(Plant* plant, int row)
     float px = 0, py = 0;
     if (!GetNativeBasePlantGroundAnchor(plant, px, py)) return nullptr;
     const auto kind = GetNativePlantData(plant)->kind;
+    if(DerivedFume41(plant)){std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(plant->mBoard,order))return nullptr;for(auto uid:order){auto*z=plant->mBoard->mZombies.DataArrayTryToGet(uid);float x=0,y=0;if(z&&GetNativeSourceZombie269NodePoint(z,"",x,y)&&x<plant->mBoard->GetCellCenterX(plant->mBoard->GetColumnCount()-1,row)+1.85*kFusionBasePixelsX&&FumeTarget41(plant,z,true))return z;}return nullptr;}
     FusionFumeHitPolicy41 sourcePolicy;
     const bool sourceSearch=FusionUsesSource41Plant(kind)&&
         (FusionSource41SmallPuffPlant(kind)||TryGetFusionFumeHitPolicy41(kind,sourcePolicy,true));
@@ -339,6 +361,7 @@ bool UpdateNativeChomper(Plant* plant)
     if(source41)
     {
         if(!TryBindNativePlant41(plant,sourceKey)||!NativeSourcePlantDamage41WorldSupported(plant->mBoard))return true;
+        ChomperDerivedTick41(plant);plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return true;
         const auto result=AdvanceNativeAttributeClock41(plant,.01f,SourceChomperAttribute41);
         if(result!=NativeAttributeStep41Result::Advanced)return true;
         plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return true;
@@ -373,6 +396,7 @@ bool UpdateNativeChomper(Plant* plant)
     }
     else if (plant->mState == STATE_CHOMPER_BITING && plant->mStateCountdown == 0)
     {
+        if(source41&&ChomperDerivedBite41(plant,timing))return true;
         Zombie* target = plant->mBoard->ZombieTryToGet(plant->mTargetZombieID);
         bool eat = NormalZombie(target) && (EatingThisPlant(plant, target) ||
             (!target->mMindControlled && !target->IsDeadOrDying() && target->mBodyHealth > 0));
@@ -439,7 +463,7 @@ bool UpdateNativeChomper(Plant* plant)
                 if(!RetireNativeSourceZombie313(target,2))return true;
                 plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return true;
                 auto* clock=EditNativeAttributeClock41(plant);SourceAttributeClock41 next;
-                if(!clock||!TryAssignSourceAttributeCountdown41(*clock,float(profile->digestTicks)*.01f,next))return true;*clock=next;
+                if(!clock||!TryAssignSourceAttributeCountdown41(*clock,GetNativePlantData(plant)->sourceChomperDerived41.digestInterval,next))return true;*clock=next;
             }
             else if(!target->mDead)
             {target->DropHelm(0U); target->DropShield(0U); target->DropFlag();target->DieWithLoot();}
@@ -480,14 +504,15 @@ bool UpdateNativeChomper(Plant* plant)
         {
             plant->mState = STATE_CHOMPER_SWALLOWING;
             plant->mStateCountdown = timing.swallow;
-            if(kind==1015)NativeAction266ChomperSwallowStarted(plant);
+            if(source41)ChomperDerivedSwallow41(plant);
+            else if(kind==1015)NativeAction266ChomperSwallowStarted(plant);
             PlayTimedBody(plant, "anim_swallow", timing.swallow, false);
             const int before = plant->mPlantHealth;
             int after = before;
             if (NativeSourcePlantRecoveryAllowed41(plant)&&TryRecoverFusionChomper(kind,before,plant->mPlantMaxHealth,after))
             {
                 plant->mPlantHealth = after;
-                NativePlantHealthChanged(plant);
+                NativePlantHealthChanged(plant,after-before,true,false);
                 if(source41)
                 {
                     plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return true;
@@ -531,6 +556,7 @@ bool UpdateNativeChomper(Plant* plant)
 
 bool FireNativeSource41Fume(Plant* plant)
 {
+    if(FireDerivedFume41(plant))return true;
     const auto* data=GetNativePlantData(plant);uint16_t sourceFx=0;
     if(!data||!FusionUsesSource41Plant(data->kind)||!TryGetFusionFumeEffect41(data->kind,sourceFx))return false;
     if(!HostPlant(plant)||!plant->IsInPlay()||plant->mBoard->mPaused||

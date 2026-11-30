@@ -2,6 +2,7 @@
 #include "FusionSourceReactive41Rules.h"
 #include "FusionSourceCaltrop41Rules.h"
 #include "FusionNative.h"
+#include "FusionSeaLantern267Rules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionDefenderRules.h"
@@ -14,17 +15,40 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&(kind==976||kind==311||kind==1457))return SEED_STARFRUIT;
+    if(FusionUsesSource41Plant(kind)&&kind==310)return SEED_WALLNUT;
+    if(FusionUsesSource41Plant(kind)&&kind==1324)return SEED_PUMPKINSHELL;
+    if(FusionUsesSource41Plant(kind)&&SourceSeedEffect41Kind(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&SourceBombExtra41Kind(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&SourcePlainPlant41Kind(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&SourceSpruce41Kind(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&(kind==234||kind==1003||kind==1010||kind==1236||kind==1257))return SEED_WALLNUT;
+    if(FusionUsesSource41Plant(kind)&&(kind==1444||kind==1164||kind==1352||kind==1190))return SEED_PUMPKINSHELL;
+    if(FusionUsesSource41Plant(kind)&&SourceShooterGroup41Kind(kind))return kind==1306?SEED_GATLINGPEA:kind==1330||kind==1485||kind==1497?SEED_THREEPEATER:SEED_FUMESHROOM;
+    if(FusionUsesSource41Plant(kind)&&SourceProducer41Kind(kind))return SEED_SUNFLOWER;
+    if((kind==1297||kind==1305)&&FusionUsesSource41Plant(kind))return SEED_SEASHROOM;
+    if(kind==1249&&FusionUsesSource41Plant(kind))return SEED_POTATOMINE;
+    if((kind==1313||kind==1255||kind==1310||kind==1285)&&FusionUsesSource41Plant(kind))return SEED_WALLNUT;
+    if(kind==308&&FusionUsesSource41Plant(kind))return SEED_TALLNUT;
+    if(kind==1266&&FusionUsesSource41Plant(kind))return SEED_WALLNUT;
+    if(FusionUsesSource41Plant(kind)&&(kind==1396||kind==1397))return kind==1396?SEED_FUMESHROOM:SEED_SCAREDYSHROOM;
+    if(FusionUsesSource41Plant(kind)&&SourceDerivedFume41Kind(kind))return SEED_FUMESHROOM;
+    if(FusionUsesSource41Plant(kind)&&SourceLantern41Kind(kind))return kind==1195?SEED_FLOWERPOT:kind==1309?SEED_WALLNUT:SEED_PLANTERN;
+    if((kind==938||kind==1333)&&FusionUsesSource41Plant(kind))return SEED_HYPNOSHROOM;
+    if(FusionUsesSource41Plant(kind)&&FusionSource41BucketPlant(kind))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)){if(kind==1282||kind==1391)return SEED_TORCHWOOD;if(kind==1288)return SEED_PUMPKINSHELL;}
     if(kind==1461&&FusionUsesSource41Plant(1461))return SEED_STARFRUIT;
     if(FusionUsesSource41Plant(kind)&&kind>=1267&&kind<=1270)return SEED_PEASHOOTER;
-    if((kind==1394||kind==1389||kind==1197)&&FusionUsesSource41Plant(kind))return SEED_TORCHWOOD;
-    if(kind==37&&FusionUsesSource41Plant(37))return SEED_MARIGOLD;
+    if((kind==1394||kind==1389||kind==1197||kind==1430||kind==1421||kind==1199)&&FusionUsesSource41Plant(kind))return SEED_TORCHWOOD;
+    if(SourceLotus41Kind(kind)&&FusionUsesSource41Plant(kind))return SEED_MARIGOLD;
+    if((kind==240||kind==303)&&FusionUsesSource41Plant(kind))return SEED_SUNFLOWER;
     if(FusionUsesSource41Plant(kind)&&SourceBamboo41Kind(kind))return SEED_WALLNUT;
-    if(FusionUsesSource41Plant(kind)&&SourceBlover41PulseKind(kind))return SEED_BLOVER;
+    if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))return SEED_BLOVER;
     if(FusionUsesSource41Plant(kind)&&SourceContactMine41Kind(kind))return SEED_POTATOMINE;
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
+    if(kind==1377&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
     if(FusionUsesSource41Plant(kind)&&SourceDoomShooter41MainKind(kind))return kind==1440?SEED_THREEPEATER:SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&(kind==930||kind==972))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceMine41Kind(kind))return SEED_POTATOMINE;
@@ -199,6 +223,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1012:
     case 1014:
     case 1192:
+    case 1241:case 1335:case 1456:case 1462:case 1486:
     case 1016: return SEED_CHOMPER;
     case 6:
     case 1170:
@@ -258,6 +283,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&FusionSource41BucketPlant(kind))return true;
     if(kind==35&&FusionUsesSource41Plant(kind))return true;
     return (kind==36&&FusionUsesSource41Plant(kind))||kind==250||kind==243||kind==248||kind==256||kind==241||kind==244||kind==245||kind<=15||kind==25 || kind == 33 || kind == 16 || kind == 17 || kind == 18 || kind == 19 || kind == 30 ||
         kind == 20 || kind == 21 || kind == 22 || kind == 23 || kind == 24 || kind == 26 || kind == 27 || kind == 28 || kind == 29 || kind == 31 || kind == 32;

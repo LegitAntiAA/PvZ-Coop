@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1408,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Melonpult/DoomMelon/DoomMelonprefab.prefab",
+  "output": "models/b8de92bb1bd2f93d942db7ce",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 13,
+    "4": 13,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 11
+  },
+  "status": "StrictArt",
+  "modelSha256": "d15cc2eb8aee12c797f80510e9a328ddbf802ebfbf8523b2b0e3ab3c63e06168",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 13,
+  "sprites": 11,
+  "clips": 2,
+  "sourceInputs": 35,
+  "textureLinks": 1,
+  "seconds": 1.7489748001098633
+}

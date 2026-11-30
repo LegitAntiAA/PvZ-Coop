@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 917,
+  "role": "runtime",
+  "prefab": "Resources/Plants/HypnoShroom/HypnoQueen/HypnoQueenprefab.prefab",
+  "output": "models/494211a7c416499d4a9bbdaa",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 18
+  },
+  "status": "StrictArt",
+  "modelSha256": "9dd1eb6ba6d0a7be896def35b4c6d874b2bc3d066dfa3df5806477aa7848683e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 18,
+  "clips": 2,
+  "sourceInputs": 49,
+  "textureLinks": 2,
+  "seconds": 1.2522302998695523
+}

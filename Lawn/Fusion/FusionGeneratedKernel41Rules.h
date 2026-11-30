@@ -5,6 +5,10 @@
 namespace LawnFusion {
 struct GeneratedKernel41Profile {uint16_t kind;float scale,width,height,offsetX,offsetY,rootX,rootY;const char* prefab;bool butterCarrier=false;};
 inline constexpr GeneratedKernel41Profile generatedKernel41Profiles[]={
+    {113,0.2f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,0.f,0.f,"Resources/bullet/prefabs/Bullet_smallButter.prefab",true},
+    {140,1.0f,0.37224346f,0.3554712f,0.0f,0.0f,0.f,0.f,"Resources/bullet/prefabs/Bullet_kernal_ultimate.prefab",true},
+    {225,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.f,0.f,"Resources/bullet/prefabs/Bullet_kernal_doom.prefab",false},
+    {226,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,0.f,0.f,"Resources/bullet/prefabs/Bullet_butter_doom.prefab",true},
     {54,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_kernal.prefab"},
     {76,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_silverKernal.prefab"},
     {77,0.4f,1.2586598f,0.51232433f,-0.012087107f,-0.022978932f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_goldKernal.prefab"},

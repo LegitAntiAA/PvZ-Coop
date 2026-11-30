@@ -1,0 +1,74 @@
+{
+  "id": 202,
+  "enumName": "Bullet_butter_ice",
+  "binding": {
+    "id": 202,
+    "enumName": "Bullet_butter_ice",
+    "resourceKey": "Bullet/Prefabs/Bullet_butter_ice",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_butter_ice.prefab",
+    "prefabSha256": "c91cd4bc35d5a5302cd4880148d251c0e7563d4bb1f17c34d97191cd00dd6c7c",
+    "prefabGuid": "e9cc0f478ad9da0438616aed340a40a3",
+    "rootBindings": [
+      {
+        "className": "Bullet_butter_ice",
+        "parentClass": "Bullet_butter",
+        "scriptGuid": "a6f1aecf1e9406e22d0e55e1c68b6db5",
+        "script": "Scripts/Assembly-CSharp/Bullet_butter_ice.cs",
+        "scriptSha256": "5fd4d7f24ba1fa3ed87039328dfe464b1dd8a649af45184c42ecdec58e6419f6",
+        "scriptMetaSha256": "62e0e02b374c3c1740f342d140691268d139eee8027d91223a8a80cde17ab537",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_butter_ice",
+          "Bullet_butter",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/202",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "e1def4e5d714f89d75d11d0f19764df6975d066f2d5a4922773a479b82b0a6a3",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_butter_ice",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.059210200095549226
+}

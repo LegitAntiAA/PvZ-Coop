@@ -1,0 +1,35 @@
+{
+  "domain": "plant",
+  "kind": 1352,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pumpkin/MelonPumpkin/MelonPumpkinprefab.prefab",
+  "output": "models/89a1c016989c602ba2cb8324",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "61": 2,
+    "95": 1,
+    "50": 1,
+    "114": 1,
+    "212": 7,
+    "198": 2,
+    "199": 2,
+    "210": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "69853dc3c91fca36d2d9baed1e7684ffa2e7f42a6abbb0e9ea596fe29b0db662",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 11,
+  "sprites": 7,
+  "clips": 1,
+  "sourceInputs": 23,
+  "textureLinks": 1,
+  "seconds": 0.6897168001160026
+}

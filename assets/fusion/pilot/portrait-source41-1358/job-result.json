@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1358,
+  "role": "preview",
+  "prefab": "Resources/Plants/FumeShroom/LanternFume/LanternFumepreview.prefab",
+  "output": "models/d7c54c0d0ef1a4cd4e44a0cc",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "4c394985970b6d3fb4d941d5aa22497f980281360419e4d57e022f79a77540db",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.13121529994532466
+}

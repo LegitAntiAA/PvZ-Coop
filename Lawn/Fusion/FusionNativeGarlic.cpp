@@ -350,6 +350,23 @@ bool BeginNativeGarlicEffect(Zombie* zombie,uint16_t waitTicks,bool certainRow)
     LawnNet::NetTrace("Fusion native Garlic skill zombie=%u wait=%u certain=%d tick=%d",zombie->mNetId,waitTicks,certainRow?1:0,zombie->mBoard->mMainCounter);
     return true;
 }
+bool BeginNativeSourceGarliced41(Zombie* zombie,bool certainRow)
+{
+    if(!zombie||!CurrentBoard(zombie->mBoard)||zombie->mDead||zombie->mNetGhost||
+       zombie->mApp->NetIsClient()||zombie->mBoard->mPaused)return false;
+    const auto*source=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
+    if(!source||!TryGetFusionGarlicNpcPolicy41(source->kind,policy))return false;
+    const auto*old=GetNativeZombieGarlicData(zombie);
+    const bool changing=old&&(old->targetRow>=0||(old->policy==FusionGarlicPolicy::Reference231&&old->phase==GarlicActionPhase::Moving));
+    if(!FusionSource41GarlicedAllowed(policy,GetNativeFusionZombieStatus(zombie),old&&old->waitTicks,changing))return true;
+    if(!Source41HostZombie(zombie))return false;
+    auto*state=GetOrCreateNativeZombieGarlicData(zombie,FusionGarlicPolicy::Source41);
+    if(!state||!ValidateFusionGarlicAction(*state,Rows(zombie->mBoard)))return false;
+    // Execute the existing source row continuation now, without advancing a wait clock.
+    auto next=*state;next.policy=FusionGarlicPolicy::Source41;next.phase=GarlicActionPhase::Waiting;
+    next.waitTicks=1;next.certainRow=certainRow;*state=next;
+    return Source41RowStart(zombie,*state)&&RestoreNativeGarlicPresentation(zombie,*state);
+}
 bool BeginNativeGarliced(Zombie* zombie,bool certainRow)
 {
     if(!HostZombie(zombie)||NativeSummon269RejectStatus(zombie)||zombie->mBoard->mPaused)return false;
@@ -398,6 +415,32 @@ bool BeginNativeSourceRowDuration313(Zombie* z,float seconds)
     const float y=z->GetPosYBasedOnRow(target);
     if(!TryStartFusionSourceRowDuration313(*state,rows,from,target,z->mPosY,y,seconds))return false;
     z->SetRow(FusionGarlicLogicalRow(*state,from));SortingRow(z,FusionGarlicSortingRow(*state,from));return true;
+}
+bool MoveNativeSourceZombieToRow41(Zombie*z,int target)
+{
+ if(!z||!CurrentBoard(z->mBoard)||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(z->mBoard)||target<0||target>=Rows(z->mBoard)||!GetNativeSourceZombieData(z))return false;
+ const auto*s=GetNativeZombieGarlicData(z);if(s&&s->phase!=GarlicActionPhase::Idle)return false;
+ const int from=z->mRow;if(from<0||from>=Rows(z->mBoard)||(z->mBoard->mPlantRow[target]==PLANTROW_POOL)!=(z->mBoard->mPlantRow[from]==PLANTROW_POOL))return false;
+ const float dy=z->GetPosYBasedOnRow(target)-z->GetPosYBasedOnRow(from);if(!std::isfinite(z->mPosY+dy))return false;z->mPosY+=dy;z->mY=int(z->mPosY);z->SetRow(target);SortingRow(z,target);return true;
+}
+bool MoveNativeSourceAdjacentRow41(Zombie* z)
+{
+    if(!z||!CurrentBoard(z->mBoard)||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||
+       z->mBoard->mPaused||!CanApplyNativeFusionGameplay(z->mBoard)||!std::isfinite(z->mPosY))return false;
+    const auto* source=GetNativeSourceZombieData(z);
+    if(!source||!FusionUsesSource41Zombie(source->kind))return false;
+    const auto* state=GetNativeZombieGarlicData(z);const int rows=Rows(z->mBoard),from=z->mRow;
+    // The source instant move owns no Garlic timer/face. A previously accepted
+    // row coroutine is an explicit unsupported overlapping operation.
+    if(from<0||from>=rows||(state&&(!ValidateFusionGarlicAction(*state,rows)||state->phase!=GarlicActionPhase::Idle)))return false;
+    const auto compatible=[&](int row){return row>=0&&row<rows&&
+        (z->mBoard->mPlantRow[row]==PLANTROW_POOL)==(z->mBoard->mPlantRow[from]==PLANTROW_POOL);};
+    GarlicRowPlan plan;if(!TryPlanFusionGarlicRow(from,rows,compatible(from-1),compatible(from+1),false,plan))return false;
+    const int target=plan.randomZeroRow==plan.randomOneRow?plan.randomZeroRow:
+        (RandRangeInt(0,1)==0?plan.randomZeroRow:plan.randomOneRow);
+    const float dy=z->GetPosYBasedOnRow(target)-z->GetPosYBasedOnRow(from);
+    if(!std::isfinite(z->mPosY+dy))return false;
+    z->mPosY+=dy;z->mY=int(z->mPosY);z->SetRow(target);SortingRow(z,target);return true;
 }
 void NativeGarlicHealthChanged(Plant* plant)
 {

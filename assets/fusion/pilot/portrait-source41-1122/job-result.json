@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1122,
+  "role": "preview",
+  "prefab": "Resources/Plants/CobCannon/FireCannon/FireCannonpreview.prefab",
+  "output": "models/8936980626bfc5f3011917e7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f3b59cdb2aa652d4a7e9f1307104aee349c490eca01d87afe2ac8cacd453852e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.14003599993884563
+}

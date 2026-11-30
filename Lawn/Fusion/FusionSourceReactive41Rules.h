@@ -6,8 +6,10 @@ namespace LawnFusion {
 inline bool SourceMine41Kind(uint16_t k) {return k==4||k==1009||k==1231||k==1422;}
 inline bool SourceMine41ProducerKind(uint16_t k) {return k==1009;}
 inline bool SourceIceInstant41Kind(uint16_t k) {return k==10||k==1367;}
-inline bool SourceReactive41ClockKind(uint16_t k) {return SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
-inline bool SourceReactive41BlastKind(uint16_t k) {return k==2||k==11||k==16||k==1040||k==1336;}
+inline bool SourceSeedEffect41Kind(uint16_t k){return k==238||k==241||k==1230;}
+inline bool SourceBombExtra41Kind(uint16_t k){return k==1252||k==1308||k==1332;}
+inline bool SourceReactive41ClockKind(uint16_t k) {return k==1249||SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
+inline bool SourceReactive41BlastKind(uint16_t k) {return k==2||k==11||k==16||k==1040||k==1336||SourceBombExtra41Kind(k)||SourceSeedEffect41Kind(k);}
 inline bool SourceContactMine41Kind(uint16_t k) {return k==1162||k==1163;}
 inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||SourceContactMine41Kind(k);}
 // Source typed ancestry, not an admission list: property setter requires a
@@ -17,7 +19,7 @@ inline bool SourceContactMine41FuturePotato(uint16_t k) {
 }
 inline bool SourceReactive41MainKind(uint16_t k) {return SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
 inline bool SourceReactive41ClockValid(uint16_t k,const SourceAttributeClock41& c) {
- const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:-1.f;
+ const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:k==1249?30.f:-1.f;
  return max>0&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=max&&
   c.last>=0&&c.last<=max&&c.maximum==-1.f&&!c.completionPending&&!c.revision;
 }

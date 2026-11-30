@@ -7,6 +7,7 @@
 #include <limits>
 #include <algorithm>
 #include <initializer_list>
+#include <array>
 
 namespace LawnFusion
 {
@@ -83,10 +84,11 @@ const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t k
 }
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind,const char* state)
 {if(state)for(const auto& p:profiles)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return FindFusionShooter267Timing(kind,state);}
-const FusionShooterTimingProfile* FindFusionBigGatlingTimingProfile(uint32_t count,bool looping)
+const FusionShooterTimingProfile* FindFusionBigGatlingTimingProfile(uint32_t count,bool looping,bool source41)
 {
     if(count>static_cast<uint32_t>((std::numeric_limits<int>::max)()))return nullptr;
-    return &bigGatling[(count>300?4:count>100?2:0)+(looping?1:0)];
+    static const auto source=[] {std::array<FusionShooterTimingProfile,6> rows;std::copy(std::begin(bigGatling),std::end(bigGatling),rows.begin());for(size_t i=0;i<6;++i)rows[i].stateSpeed=i>=4?1.6875:i>=2?1.125:.75;return rows;}();
+    const size_t index=(count>300?4:count>100?2:0)+(looping?1:0);return source41?&source[index]:&bigGatling[index];
 }
 float FusionShooterBatchMaximumDuration(uint16_t kind,float speed)
 {
@@ -100,10 +102,10 @@ float FusionShooterBatchMaximumDuration(uint16_t kind,float speed)
     if(kind==1191||kind==933)maximum=(std::max)(maximum,float(std::ceil(static_cast<double>(1.8333334f)/(static_cast<double>(.6f)*speed)*100))*.01f);
     return maximum;
 }
-bool TryGetFusionBigGatlingPhaseTicks(uint8_t mode,float speed,uint32_t count,int& ticks)
+bool TryGetFusionBigGatlingPhaseTicks(uint8_t mode,float speed,uint32_t count,int& ticks,bool source41)
 {
     float velocity=0,rate=0;
-    if(!std::isfinite(speed)||speed<.9f||speed>1.1f||!TryGetFusionGatlingMilestone(count,velocity,rate))return false;
+    if(!std::isfinite(speed)||speed<.9f||speed>1.1f||!TryGetFusionGatlingMilestone(count,velocity,rate,source41))return false;
     double seconds=0;
     // Actual controller fixed-duration transitions, not additional clocks.
     switch(mode)
@@ -119,14 +121,14 @@ bool TryGetFusionBigGatlingPhaseTicks(uint8_t mode,float speed,uint32_t count,in
     ticks=static_cast<int>(std::ceil(seconds*100));return true;
 }
 bool TryRephaseFusionBigGatling(uint8_t mode,float speed,uint32_t count,
-    std::size_t event,int& shootingCounter,int& stateCountdown,float& elapsedSeconds)
+    std::size_t event,int& shootingCounter,int& stateCountdown,float& elapsedSeconds,bool source41)
 {
     if(mode!=2&&mode!=3)return false;
-    const auto* profile=FindFusionBigGatlingTimingProfile(count,mode==3);
+    const auto* profile=FindFusionBigGatlingTimingProfile(count,mode==3,source41);
     int initial=0,total=0;
     if(!profile||event>=profile->eventClipSeconds.size()||
         !TryGetFusionShooterShotCounter(*profile,speed,initial)||
-        !TryGetFusionBigGatlingPhaseTicks(mode,speed,count,total))return false;
+        !TryGetFusionBigGatlingPhaseTicks(mode,speed,count,total,source41))return false;
     const int elapsed=static_cast<int>(std::ceil(profile->eventClipSeconds[event]/profile->stateSpeed*100));
     shootingCounter=initial-elapsed;
     stateCountdown=(std::max)(0,total-elapsed);
@@ -187,11 +189,11 @@ bool TryDrawFusionDoomCactusBag(uint16_t remaining,int draw,uint16_t& next,bool&
     if(remaining>20||draw<0||draw>remaining)return false;
     special=draw==remaining;next=special?20:static_cast<uint16_t>(remaining-1);return true;
 }
-bool TryGetFusionGatlingMilestone(uint32_t callbacks,float& speed,float& rate)
+bool TryGetFusionGatlingMilestone(uint32_t callbacks,float& speed,float& rate,bool source41)
 {
     if(callbacks>static_cast<uint32_t>((std::numeric_limits<int>::max)()))return false;
     speed=callbacks>300?12.f:callbacks>100?9.f:6.f;
-    rate=callbacks>300?2.f:callbacks>100?1.5f:1.f;return true;
+    rate=source41?(callbacks>300?1.6875f:callbacks>100?1.125f:.75f):(callbacks>300?2.f:callbacks>100?1.5f:1.f);return true;
 }
 bool FusionShooterBatchInvulnerable(uint16_t kind,int remaining)
 {return (kind==1165||kind==1168)&&remaining>0&&remaining<=500;}

@@ -249,7 +249,7 @@ bool ApplyNativeGoldBoss269CrashContact(Zombie* z,Plant* p)
  if(!d||!TryGetSpecialZombie269SourcePlantTraits(d->kind,spike,nut,level)||spike)return false;
  const bool tough=d->kind==903||d->kind==913||d->kind==921||d->kind==925||d->kind==1151;const bool slippery=d->kind==931||d->kind==1048;
  if(slippery){auto* s=EditNativeGoldBoss269State(z);if(s&&s->status==4){z->mShieldHealth=1;NativeGoldBoss269Damage(z,2,0);if(z->mDead)return true;}}
- if(tough||slippery||nut&&level>=3){ApplyNativeSourcePlantDamage(p,tough||slippery?500:1000,0);z->mPosX+=float(kFusionBasePixelsX);z->mX=int(z->mPosX);}else p->Squish();return true;
+ if(tough||slippery||nut&&level>=3){ApplyNativeSourcePlantDamage(p,tough||slippery?500:1000,0);z->mPosX+=float(kFusionBasePixelsX);z->mX=int(z->mPosX);}else p->Squish(z);return true;
 }
 bool UpdateNativeGoldPaper269Attack(Zombie* z)
 {

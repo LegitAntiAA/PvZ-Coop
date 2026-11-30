@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1221,
+  "role": "preview",
+  "prefab": "Resources/Plants/SpruceShooter/LotusSpruce/LotusSprucepreview.prefab",
+  "output": "models/539e2498cdddfd6cea785c5d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "a274a58385328bace8da70e9a0151541bd2a6f48f303d0096bb60ec83d7af7ae",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.3338673000689596
+}

@@ -1,0 +1,86 @@
+{
+  "id": 6,
+  "enumName": "Bullet_zombieBlock3",
+  "binding": {
+    "id": 6,
+    "enumName": "Bullet_zombieBlock3",
+    "resourceKey": "Bullet/Prefabs/Bullet_zombieBlock3",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_zombieBlock3.prefab",
+    "prefabSha256": "119702c3a046dbfafe6b0e2868a243c00e7765d811ae9e5680a80201a8cb1b09",
+    "prefabGuid": "4ffb05b7d5ed66c4181833685991cf9c",
+    "rootBindings": [
+      {
+        "className": "Bullet_zombieBlock2",
+        "parentClass": "Bullet_zombieBlock",
+        "scriptGuid": "13c55a8b601e754925999bf6b1ba529e",
+        "script": "Scripts/Assembly-CSharp/Bullet_zombieBlock2.cs",
+        "scriptSha256": "ed3456567f50f1b475917e61820af900a9efe83dc494e9480a97e3e52afbda84",
+        "scriptMetaSha256": "7f402286cc7e2de7987c686f7e7d7c753bb4bd88ebd1025ba38b798dfcb19715",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_zombieBlock2",
+          "Bullet_zombieBlock",
+          "Bullet_nut",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/6",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "4b8dfac8bb786802542199f6716115fafea6298d2ad04a682ed6ee1df9ff4971",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [
+    {
+      "id": 1102730242686860875,
+      "name": "r",
+      "clip": "r",
+      "speed": 2.0,
+      "speedParameterActive": false,
+      "speedParameter": ""
+    }
+  ],
+  "clips": [
+    "r"
+  ],
+  "rootNodes": [
+    {
+      "name": "Bullet_zombieBlock3",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.15,
+        "y": 0.15,
+        "z": 0.15
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 13,
+  "seconds": 0.05184430000372231
+}

@@ -1,0 +1,35 @@
+{
+  "domain": "zombie",
+  "kind": 125,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Zombie9527.prefab",
+  "output": "models/dce835acba3b45581c9f1109",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 33,
+    "4": 33,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 27,
+    "198": 4,
+    "199": 4
+  },
+  "status": "Unbound",
+  "modelSha256": "164159f107ea95d586451c9cf68db76a761906c8b17c13590751da361d5e7056",
+  "ignoredBindings": [
+    "path_0xA995A2A1_rpshrlH"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 33,
+  "sprites": 27,
+  "clips": 4,
+  "sourceInputs": 67,
+  "textureLinks": 2,
+  "seconds": 1.0819540000520647
+}

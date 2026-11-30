@@ -25,6 +25,7 @@ bool NativeHeavyZombie313BActorLoseObject(Zombie*,int sourceReason=0);
 // from carrier type. Successful real Coin capture calls ActorLoseObject.
 bool GetNativeHeavyZombie313BEquipment(const Zombie*,int& first,int& second,int& unique);
 bool NativeHeavyZombie313BActorCaltrop(Zombie*);
+bool NativeJackboxJumpHeadLost41(Zombie*);
 bool NativeHeavyZombie313BActorHeadLost(Zombie*);
 bool NativeHeavyZombie313BRejectStatus(const Zombie*,bool mindControl,bool knockback,bool freezeOrButter);
 bool NativeHeavyZombie313BRejectCold(const Zombie*);

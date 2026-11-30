@@ -7935,6 +7935,7 @@ void Board::UpdateGame()
 	mMainCounter++;
 	LawnFusion::UpdateNativeFireLight(this);
     LawnFusion::UpdateNativeWorldRemainder269Board(this);
+    LawnFusion::UpdateNativeSourceNpcDoom41(this);
 	UpdateSunSpawning();
 	UpdateZombieSpawning();
     LawnFusion::StepNativeSourceIceDoomFreeze41(this);
@@ -13616,7 +13617,7 @@ void Board::UpdateGridItems()
 			aGridItem->mGridItemCounter++;
 		}
 
-		if (aGridItem->mGridItemType == GridItemType::GRIDITEM_CRATER && mApp->mGameScene == GameScenes::SCENE_PLAYING)
+		if (aGridItem->mGridItemType == GridItemType::GRIDITEM_CRATER && !aGridItem->mFusionCrater41.ready && mApp->mGameScene == GameScenes::SCENE_PLAYING)
 		{
 			if (aGridItem->mGridItemCounter > 0)
 			{

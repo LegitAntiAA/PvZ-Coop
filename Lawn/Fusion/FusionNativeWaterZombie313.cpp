@@ -1,3 +1,4 @@
+#include "FusionNativePortal41.h"
 #include "FusionNativeWaterZombie313.h"
 #include "FusionNativeSourceDirect362.h"
 #include "FusionNative.h"
@@ -51,6 +52,7 @@ bool Factor(Zombie* z,float& out)
 {
  const auto* d=GetNativeSourceZombieData(z);const auto* g=GetNativeZombieGarlicData(z);
  if(!d)return false;
+ if(NativeSourcePortaled41(z)){out=0;return true;}
  if(d->kind==16)return TryGetFusionZombieStatusSpeedFactor(0,false,false,z->mButteredCounter>0,false,out);
  if(!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
     g&&FusionGarlicStopsWalking(*g)&&!NativeSourceDeathIgnoresGarlic313(z),out))return false;
@@ -78,6 +80,7 @@ bool Enter(Run& r,Phase phase,float blend)
  // All are CLOCK-ONLY raw carrier loops. Nonloop source poses clamp only in
  // the source sampler; actual native time may exceed1 for exit1.0034704.
  r.z->PlayZombieReanim(c.nativeTrack,REANIM_LOOP,0,0);
+ if((FusionDrownA41Kind(r.kind)||r.kind==51)&&phase==Phase::DrownThrow)r.s->sourceStatus=0;
  if(r.kind==17&&phase==Phase::SnorkelSwim)r.s->sourceStatus=7;
  if(r.kind==17&&phase==Phase::SnorkelEat)r.s->sourceStatus=0;
  return Write(r.z,phase,{})&&UpdateNativeWaterZombie313Animation(r.z,*r.s);
@@ -115,7 +118,7 @@ float WaitEvent(uint16_t kind,Phase phase,FusionZombieClipPosition at,float rate
 bool Motion(Run& r,double delta)
 {
  if(!delta)return true;
- const double scale=(r.kind==17||r.kind==20?1.25:1.35)*kFusionBasePixelsX*r.z->mScaleZombie;
+ const double scale=(r.kind==17||FusionDrown313Kind(r.kind)?1.25:1.35)*kFusionBasePixelsX*r.z->mScaleZombie;
  const double dx=delta*scale*(r.s->facingRight?-1:1);
  if(!std::isfinite(r.z->mPosX+dx))return false;
  r.z->mPosX+=float(dx);r.z->mX=int(r.z->mPosX);return true;
@@ -229,8 +232,8 @@ bool InitializeNativeWaterZombie313(Zombie* z,NativeWaterZombie313State& s,const
  std::string error;if(!uid||!h.prepare(z,NativeWaterZombie313Operation::Initialize,&error))return false;
  FusionWaterZombie313View v;const auto kind=GetNativeSourceZombieData(z)->kind;if(!InitializeFusionWaterZombie313View(kind,v))return false;
  s=NativeWaterZombie313State{};static_cast<FusionWaterZombie313View&>(s)=v;s.localUID=uid;s.initialized=true;s.facingRight=z->mMindControlled;
- if(kind!=20&&!StartAuxiliary(z,s,s.auxiliaryActive)){s.failed=true;return false;}
- if(kind==20){const int draw=h.randomInt(z->mBoard,5,10);if(draw<5||draw>=10){s.failed=true;return false;}s.throwCountdown=float(draw);}
+ if(!FusionDrown313Kind(kind)&&!StartAuxiliary(z,s,s.auxiliaryActive)){s.failed=true;return false;}
+ if(FusionDrown313Kind(kind)){const int lo=FusionDrownA41Kind(kind)?6:5,hi=FusionDrownA41Kind(kind)?9:10;const int draw=h.randomInt(z->mBoard,lo,hi);if(draw<lo||draw>=hi){s.failed=true;return false;}s.throwCountdown=float(draw);}
  auto r=Capture(z,s,h);if(!Enter(r,s.phase,0)){s.failed=true;return false;}
  z->mInPool=z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL;z->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;
  if(kind==16)h.sound(z,76,1);if(FusionDolphin343Kind(kind))h.sound(z,78,1);
@@ -242,7 +245,7 @@ bool UpdateNativeWaterZombie313Animation(Zombie* z,NativeWaterZombie313State& s)
  auto* body=Body(z);if(!Factor(z,factor)||!TryGetFusionWaterZombie313Clip(d->kind,s.phase,clip)||!Matches(body,clip))return false;
  const float speed=d->originSpeed*factor;
  body->mAnimRate=body->mFrameCount*clip.multiplier*(clip.speedParameter?speed:1)/clip.seconds;z->mOriginalAnimRate=body->mAnimRate;
- if(d->kind!=20)
+ if(!FusionDrown313Kind(d->kind))
  {
   auto* a=z->mApp->ReanimationTryToGet(static_cast<ReanimationID>(s.auxiliaryID));if(!a||a->mFrameCount<=0)return false;
   const float seconds=d->kind==16?.15f:d->kind==17?.26666668f:.35000002f;
@@ -272,8 +275,8 @@ bool UpdateNativeWaterZombie313(Zombie* z,NativeWaterZombie313State& s,const Nat
   // Dolphin's source override allows base contact only atstatus0. Drown
   // initial contact requests its one throw without binding an eating target.
   if(r.kind==17||(FusionDolphin343Kind(r.kind)&&r.s->sourceStatus==0)||
-     (r.kind==20&&r.s->phase!=Phase::DrownWalk))contact=h.contact(r.z,true);
-  if(r.kind==20&&r.s->phase==Phase::DrownWalk&&!r.z->mMindControlled&&h.drownContact(r.z))r.s->throwRequested=true;
+     (FusionDrown313Kind(r.kind)&&r.s->phase!=Phase::DrownWalk))contact=h.contact(r.z,true);
+  if((r.kind==20||r.kind==51)&&r.s->phase==Phase::DrownWalk&&!r.z->mMindControlled&&h.drownContact(r.z))r.s->throwRequested=true;
   if(FusionDolphin313CanProbe(r.kind,r.s->sourceStatus,r.z->mMindControlled,r.z->mIceTrapCounter>0))
   {
    bool blocked=false;float x=0,y=0;
@@ -283,7 +286,7 @@ bool UpdateNativeWaterZombie313(Zombie* z,NativeWaterZombie313State& s,const Nat
     r.s->jumpFailed=blocked;r.s->failShadowX=x;r.s->failShadowY=y;r.s->sourceStatus=9;r.s->jumpRequested=true;h.sound(r.z,79,.5f);
    }
   }
-  if(r.kind==20)
+  if(FusionDrown313Kind(r.kind))
   {
    float after=0;bool due=false;if(!TryStepFusionDrown313Countdown(r.s->throwCountdown,r.s->phase==Phase::DrownThrow||r.s->phase==Phase::DrownWalk2||
         r.s->phase==Phase::DrownEat,r.z->mMindControlled,GetNativeSourceZombieData(r.z)->beforeDying,.01f,after,due)){r.s->failed=true;return true;}
@@ -310,7 +313,7 @@ bool BeginNativeWaterZombie313Death(Zombie* z,NativeWaterZombie313State& s,int r
  if((k==17&&s.sourceStatus==7)||dolphin){h.retire(z,2);return true;}
  if(reason!=0){h.retire(z,reason);return true;}
  auto r=Capture(z,s,h);FusionZombieClipPosition at;if(!Read(z,s.phase,at))return false;s.incoming=at;
- const Phase death=k==17?Phase::SnorkelDeath:k==20?Phase::DrownDeath:Phase::DolphinDeath;
+ const Phase death=k==17?Phase::SnorkelDeath:FusionDrown313Kind(k)?Phase::DrownDeath:Phase::DolphinDeath;
  s.sourceStatus=1;return Enter(r,death,.25f);
 }
 bool NativeWaterZombie313LoseHead(Zombie* z,NativeWaterZombie313State& s,const NativeWaterZombie313Hooks& h)
@@ -352,7 +355,7 @@ int NativeWaterZombie313Status(const NativeWaterZombie313State& s){return s.sour
 bool CaptureNativeWaterZombie313Auxiliary(const Zombie* z,const NativeWaterZombie313State& s,LawnNet::NetZombieAnimState& out)
 {
  LawnNet::NetZombieAnimState v;const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
- if(d->kind==20){out=v;return true;}
+ if(FusionDrown313Kind(d->kind)){out=v;return true;}
  const auto* a=z->mApp->ReanimationTryToGet(static_cast<ReanimationID>(s.auxiliaryID));if(!a||a->mDead)return false;
  v.mPresent=true;v.mDead=a->mDead;v.mFrameStart=a->mFrameStart;v.mFrameCount=a->mFrameCount;v.mAnimTime=a->mAnimTime;v.mAnimRate=a->mAnimRate;
  v.mLoopType=uint8_t(a->mLoopType);v.mLoopCount=uint8_t((std::clamp)(a->mLoopCount,0,255));out=v;return true;
@@ -360,7 +363,7 @@ bool CaptureNativeWaterZombie313Auxiliary(const Zombie* z,const NativeWaterZombi
 bool AdoptNativeWaterZombie313Auxiliary(Zombie* z,NativeWaterZombie313State& s,const LawnNet::NetZombieAnimState& v)
 {
  const auto* d=GetNativeSourceZombieData(z);if(!d||!FusionWaterZombie313Kind(d->kind)||(!z->mNetGhost&&!z->mApp->NetIsClient()))return false;
- if(d->kind==20)return !v.mPresent;
+ if(FusionDrown313Kind(d->kind))return !v.mPresent;
  FusionWaterZombie313View candidate=s;candidate.auxiliary=v;
  if(!v.mPresent||!FusionWaterZombie313ViewValid(d->kind,candidate))return false;
  ReanimatorEnsureDefinitionLoaded(REANIM_ZOMBIE,false);
@@ -392,7 +395,7 @@ bool GetNativeWaterZombie313Blend(const Zombie* z,const NativeWaterZombie313Stat
 }
 bool GetNativeWaterZombie313Auxiliary(const Zombie* z,const NativeWaterZombie313State& s,const char*& name,float& seconds,float& weight,int& layer)
 {
- const auto* d=GetNativeSourceZombieData(z);if(!d||d->kind==20)return false;
+ const auto* d=GetNativeSourceZombieData(z);if(!d||FusionDrown313Kind(d->kind))return false;
  LawnNet::NetZombieAnimState clock;if(z->mNetGhost||z->mApp->NetIsClient())clock=s.auxiliary;
  else if(!CaptureNativeWaterZombie313Auxiliary(z,s,clock))return false;
  if(!clock.mPresent)return false;const float length=d->kind==16?.15f:d->kind==17?.26666668f:.35000002f;

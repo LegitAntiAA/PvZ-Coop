@@ -1,6 +1,10 @@
 #include "FusionNativeTravelPlantActions369.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeZombiePreflight280.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativeZombies.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionBasePlantRules.h"
@@ -9,6 +13,7 @@
 #include "FusionNativeSummon269.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeEquipment268.h"
+#include "FusionAction266Rules.h"
 #include "FusionNativeMoney.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeShooterTiming.h"
@@ -44,7 +49,7 @@ bool Host(const GameObject* o){return o&&o->mApp&&o->mBoard&&o->mApp->mBoard==o-
 bool Playing(const GameObject* o){return Host(o)&&!o->mBoard->mPaused&&o->mApp->mGameScene==SCENE_PLAYING;}
 bool Wet(const Plant* p){return p->mBoard->mPlantRow[p->mRow]==PLANTROW_POOL;}
 void Heal(Plant* p,int amount)
-{if(amount<=0||!NativeSourcePlantRecoveryAllowed41(p)||RecoverNativeChomper268(p,amount))return;p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p);}
+{if(amount<=0||!NativeSourcePlantRecoveryAllowed41(p)||RecoverNativeChomper268(p,amount))return;p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p,amount,true,false);}
 bool Summon(Plant* p,FusionSummon269Choice choice,int row=-1,float x=std::numeric_limits<float>::quiet_NaN())
 {
     float px=0,py=0;if(!p->GetShadowCenter(px,py))return false;
@@ -68,15 +73,25 @@ Plant* Parent(Coin* c)
 }
 void RetargetWeapon(Plant* p,Coin* c)
 {
-    auto* d=GetNativeEquipmentData(c);Zombie* chosen=nullptr;Zombie* z=nullptr;double best=0;float x=0,y=0;if(!p->GetShadowCenter(x,y))return;
-    while(p->mBoard->IterateZombies(z))if(!z->mDead&&!z->IsDeadOrDying()&&!z->mMindControlled&&!NativeWater268ZombieCaptured(z)&&z->mRow==p->mRow)
-    {float zx=0,zy=0;if(!z->GetShadowCenter(zx,zy))continue;const double at=std::hypot((zx-x)/kFusionBasePixelsX,(zy-y)/GetNativeFusionPixelsY(p->mBoard));
+    auto* d=GetNativeEquipmentData(c);Zombie* chosen=nullptr;Zombie* z=nullptr;double best=0;float x=0,y=0;if(!(FusionUsesSource41Plant(1166)?GetNativeSourcePlantNodePoint(p,"",x,y):p->GetShadowCenter(x,y)))return;
+    while(p->mBoard->IterateZombies(z))if(!z->mDead&&z->mRow==p->mRow&&(FusionUsesSource41Plant(1166)?SourceGloomStatus41(GetNativeFusionZombieStatus(z),z->mMindControlled):(!z->IsDeadOrDying()&&!z->mMindControlled&&!NativeWater268ZombieCaptured(z))))
+    {float zx=0,zy=0;if(!(FusionUsesSource41Plant(1166)?GetNativeSourceZombie269NodePoint(z,"",zx,zy):z->GetShadowCenter(zx,zy)))continue;const double at=std::hypot((zx-x)/kFusionBasePixelsX,(zy-y)/GetNativeFusionPixelsY(p->mBoard));
      if(!chosen||at<best){chosen=z;best=at;}}
-    if(chosen){const auto r=chosen->GetZombieRect();d->pullEndX=float(r.mX+r.mWidth*.5);d->pullEndY=float(r.mY+r.mHeight*.5);GetNativePlantData(p)->batchBagCount=uint16_t(chosen->mRow);}
+    if(chosen){
+      if(FusionUsesSource41Plant(1166)){
+        std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
+        if(!QueryNativeMiasmaRootCollider41(chosen,points,count,active)||!active)return;
+        float lx=points[0].x,hx=lx,ly=points[0].y,hy=ly;
+        for(unsigned i=1;i<count;++i){lx=(std::min)(lx,points[i].x);hx=(std::max)(hx,points[i].x);ly=(std::min)(ly,points[i].y);hy=(std::max)(hy,points[i].y);}
+        d->pullEndX=(lx+hx)*.5f;d->pullEndY=(ly+hy)*.5f;
+      }else {const auto r=chosen->GetZombieRect();d->pullEndX=float(r.mX+r.mWidth*.5);d->pullEndY=float(r.mY+r.mHeight*.5);}
+      GetNativePlantData(p)->batchBagCount=uint16_t(chosen->mRow);
+    }
 }
 void CherryImpact(Plant* p,float x,float y,int row)
 {
-    ApplyNativeSourceCherry269ExplosionAt(p->mBoard,x,y,row,2);
+    if(FusionUsesSource41Plant(GetNativePlantData(p)->kind)){int raw=0;if(GetNativeSourceAttackDamage41(p,raw))ApplyNativeSourceCherry269ExplosionAt(p->mBoard,x,y,row,2,GetNativePlantData(p)->kind,raw);}
+    else ApplyNativeSourceCherry269ExplosionAt(p->mBoard,x,y,row,2);
 }
 void GoldCapture(Plant* p)
 {
@@ -117,6 +132,73 @@ bool CherryMagnetProtection(Plant* p)
     for(auto* q:component){const auto* d=GetNativePlantData(q);if(d&&(d->kind==935||d->kind==1097))return true;}return false;
 }
 }
+namespace {
+struct HypnoWorld41 {
+ Board*b;LawnApp*app;uint64_t serial;uint32_t epoch;
+ explicit HypnoWorld41(Board*board):b(board),app(board->mApp),serial(GetNativeContextLifetimeSerial41(board)),epoch(GetNativeContext(board)->epoch){}
+ bool Same()const{return app->mBoard==b&&serial&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;}
+};
+bool HypnoDoomReady41(Zombie*z,void*)
+{return z&&GetNativeSourceZombieData(z)&&GetNativeContext(z->mBoard)&&std::isfinite(GetNativeFusionZombieHealth(z));}
+void HypnoDoomEffect41(Zombie*z,void*context)
+{
+ auto&w=*static_cast<HypnoWorld41*>(context);if(!w.Same()||z->mDead)return;
+ const auto uid=w.b->mZombies.DataArrayGetID(z);const auto net=z->mNetId;
+ const int64_t current=int64_t(GetNativeFusionZombieHealth(z))+z->mHelmHealth+z->mShieldHealth;
+ const int64_t total=int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth;
+ const auto*old=GetNativeZombieActionData(z);const bool doomed=old&&old->doomOnDeath;
+ if(current<total/2||(doomed&&current<(total*3)/4))z->StartMindControlled();
+ if(!w.Same())return;z=w.b->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead||z->mNetId!=net)return;
+ if(auto*a=GetOrCreateNativeZombieActionData(z))a->doomOnDeath=true; // Source doomWithPit=false is the existing death-tag contract.
+}
+bool SourceHypnoDoomExplode41(Plant*p)
+{
+ if(!FusionUsesSource41Plant(928)||GetNativePlantData(p)->kind!=928)return false;
+ auto*b=p->mBoard;if(!GetNativeContext(b))return true;HypnoWorld41 world(b);
+ int raw=0;float rootX=0,rootY=0;if(!GetNativeSourceAttackDamage41(p,raw)||!GetNativeSourcePlantNodePoint(p,"",rootX,rootY))return true;
+ const int row=p->mRow,col=p->mPlantCol;const uint16_t child=43;
+ if(!EnsureNativeSourceZombieClosure280(b,{&child,1})||!CanAllocateNativeSourceZombieBatch280(b,{&child,1}))return true;
+ const float x=float(b->GetCellCenterX(col,row)-.3*kFusionBasePixelsX);
+ const float y=float(b->GetPosYBasedOnRow(x,row)+50-.2*GetNativeFusionPixelsY(b));
+ const NativeSourceBlastAfter41 after{HypnoDoomReady41,HypnoDoomEffect41,&world};
+ if(!CanApplyNativeSourceDoom41(b,x,y,col,row,true,false,raw,928,&after))return true;
+ p->Die(0);if(!world.Same())return true;
+ if(!ApplyNativeSourceDoom41(b,x,y,col,row,true,false,raw,928,&after)||!world.Same())return true;
+ NativeSourceZombieSpawnRequest request;request.kind=child;request.row=row;request.positioned=true;request.shadowX=rootX;request.friendly=true;request.withEffect=false;
+ (void)SpawnNativeSourceZombie(b,request);return true;
+}
+bool SourceHypnoSummoner41(const Plant*p)
+{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==900||d->kind==917);}
+bool TriggerSourceHypnoSummon41(Plant*p)
+{
+    if(!SourceHypnoSummoner41(p)||!Playing(p)||p->mDead)return false;
+    if(!BeginNativeShooterShot(p,*FindFusionSummonPlants269Timing(GetNativePlantData(p)->kind)))return false;
+    LawnNet::NetPlaySourceSound284(p->mApp,83,.5f,1);return true;
+}
+bool SourceHypnoNutAttribute41(const NativePlant41Key& key)
+{
+    auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;
+    float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+    FusionSummon269Choice choice;choice.kind=Wet(p)?12:105;choice.friendly=choice.withEffect=true;
+    (void)Summon(p,choice,p->mRow,x);
+    if((p=ResolveNativeAttributePlant41(key)))GetNativePlantData(p)->sourceAttribute41.remaining=45.f;
+    return true;
+}
+bool SourceHypnoAttribute41(const NativePlant41Key&key)
+{
+    auto*p=ResolveNativeAttributePlant41(key);if(!p)return false;auto*d=GetNativePlantData(p);d->sourceAttribute41.remaining=30;
+    return TriggerSourceHypnoSummon41(p);
+}
+void SourceHypnoSummon41(Plant*p)
+{
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;
+    const uint16_t kind=GetNativePlantData(p)->kind;const bool water=Wet(p);uint16_t child=14;
+    if(!water){constexpr uint16_t ordinary[]={15,118,35,104};child=kind==917?104:ordinary[RandRangeInt(0,3)];}
+    FusionSummon269Choice choice;choice.kind=child;choice.friendly=choice.withEffect=true;
+    if(child==104)choice.post=FusionSummon269Post::BreakSecondArmor;
+    (void)TrySpawnNativeSummon269(p,choice,p->mRow,x); // Real source factory, MC and post-armor callback.
+}
+}
 bool IsNativeSummonPlants269(const Plant* p){const auto* d=GetNativePlantData(p);return d&&IsFusionSummonPlants269Kind(d->kind);}
 bool InitializeNativeSummonPlants269(Plant* p)
 {
@@ -126,10 +208,13 @@ bool InitializeNativeSummonPlants269(Plant* p)
     d->animationSpeed=RandRangeFloat(.9f,1.1f);d->idleSeconds=0;d->shootSeconds=-1;d->productionTicks=d->pendingProductionTicks=0;
     d->batchMode=0;d->batchRageTicks=d->batchBagCount=0;d->batchShotCount=0;
     if(d->kind==917){d->batchBagCount=5;p->mStateCountdown=3000;}
-    if(d->kind==1147)p->mStateCountdown=4500;
+    if(SourceHypnoSummoner41(p)){d->batchBagCount=5;p->mStateCountdown=0;d->sourceAttribute41={true,30,-1,0,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};}
+    if(d->kind==1147){p->mStateCountdown=4500;
+        if(FusionUsesSource41Plant(1147)){p->mStateCountdown=0;d->sourceAttribute41={true,45,-1,0,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};}}
+
     if(d->kind==1150)p->mStateCountdown=250;
-    if(d->kind==1166){p->mLaunchCounter=100;p->mTargetX=0;}
-    if(d->kind==928){d->batchMode=1;BeginNativeShooterShot(p,*FindFusionSummonPlants269Timing(928));}
+    if(d->kind==1166){p->mLaunchCounter=100;p->mTargetX=0;if(FusionUsesSource41Plant(1166)){d->sourceAttribute41={true,0,-1,0,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};}}
+    if(d->kind==928){d->batchMode=1;BeginNativeShooterShot(p,*FindFusionSummonPlants269Timing(928));if(FusionUsesSource41Plant(928))LawnNet::NetPlaySourceSound284(p->mApp,39,.5f,1);}
     d->productionTicks=p->mStateCountdown;return true;
 }
 void UpdateNativeSummonPlants269Phase(Plant* p)
@@ -145,6 +230,13 @@ void UpdateNativeSummonPlants269Phase(Plant* p)
 bool UpdateNativeSummonPlants269(Plant* p)
 {
     if(!IsNativeSummonPlants269(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
+    if(SourceHypnoSummoner41(p)){
+        if(!d->batchBagCount){p->Die(0);return true;}
+        (void)AdvanceNativeAttributeClock41(p,.01f,SourceHypnoAttribute41);return true;
+    }
+    if(d->kind==1147&&FusionUsesSource41Plant(1147)){
+        AdvanceNativeAttributeClock41(p,.01f,SourceHypnoNutAttribute41);return true;
+    }
     if(d->kind==917&&d->batchBagCount==0){p->Die();return true;}
     if((d->kind==917||d->kind==1150||d->kind==1147)&&p->mStateCountdown==0)
     {
@@ -155,18 +247,20 @@ bool UpdateNativeSummonPlants269(Plant* p)
     if(d->kind==1150&&d->batchMode==1)GoldCapture(p);
     if(d->kind==1166)
     {
+        const bool source=FusionUsesSource41Plant(1166);
+        NativePlant41Key sourceKey;if(source){if(!TryBindNativePlant41(p,sourceKey))return true;UpdateNativeEquipmentPlant(p);if(!(p=ResolveNativeAttributePlant41(sourceKey)))return true;d=GetNativePlantData(p);}
         auto* weapon=Weapon(p);
         if(!weapon)
         {
             // Root registers1166 as the same proven Magnet capture profile.
             // Its existing TargetX is the sole inherited cooldown clock.
-            if(!UpdateNativeEquipmentPlant(p)&&p->mTargetX>0)--p->mTargetX;
+            if(!source&&!UpdateNativeEquipmentPlant(p)&&p->mTargetX>0)--p->mTargetX;
             if(d->shootSeconds==0&&p->mShootingCounter==0)p->mShootingCounter=int(std::ceil(FusionSummonPlants269MaximumDuration(1166,d->animationSpeed)*100))+1;
             if(auto* item=GetNativeEquipmentHeldBy(p))if(const auto* e=GetNativeEquipmentData(item))
                 if(!e->weapon&&e->phase==NativeEquipmentPhase::Attached)CommitNativeCherryMagnet269Capture(p,item);
             weapon=Weapon(p);
         }
-        else if(p->mTargetX>0)--p->mTargetX;
+        else if(!source&&p->mTargetX>0)--p->mTargetX;
         if(weapon){if(--p->mLaunchCounter<0){p->mLaunchCounter=300;RetargetWeapon(p,weapon);}}
         else p->mLaunchCounter=100;
         d->productionTicks=p->mTargetX;
@@ -181,10 +275,11 @@ bool DispatchNativeSummonPlants269Events(Plant* p)
     {
         bool due=false;if(!TryGetFusionShooterEventAtCounter(*timing,d->animationSpeed,p->mShootingCounter,i,due)||!due)continue;
         if(d->kind==928)
-        {std::vector<NativeSourceZombieSpawnRequest> children;
+        {if(SourceHypnoDoomExplode41(p))return true;std::vector<NativeSourceZombieSpawnRequest> children;
          if(!PrepareNativeHypnoDoom369(p,children))return true;
          float x=0,y=0;p->GetShadowCenter(x,y);auto* b=p->mBoard;const int col=p->mPlantCol,row=p->mRow;
          p->Die();ApplyNativeBatchDoomAt(b,x,y,col,row,1800,true,false);CommitNativeHypnoDoom369(b,children);return true;}
+        if(SourceHypnoSummoner41(p)){SourceHypnoSummon41(p);continue;}
         if(d->kind==917){FusionSummon269Choice c;TryChooseFusionHypno269(917,Wet(p),false,false,false,0,c);Summon(p,c);}
         if(d->kind==1157){FusionSummon269Choice c;if(TryChooseFusionMagnet269(uint8_t(d->batchBagCount),RandRangeInt(0,2),Wet(p),c))Summon(p,c);d->batchMode=0;}
         if(d->kind==1150)
@@ -196,12 +291,12 @@ bool GetNativeSummonPlants269VisualPose(const Plant* p,const char*& state,float&
 {if(!IsNativeSummonPlants269(p))return false;const auto* d=GetNativePlantData(p);const auto* t=FindFusionSummonPlants269Timing(d->kind);
  state=d->shootSeconds>=0?(t?t->visualState:d->kind==1166?"attrack":"idle"):d->kind==1166&&Weapon(p)?"idle2":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;return std::isfinite(seconds)&&seconds>=0;}
 int NativeSummonPlants269VisualLayer(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&d->kind==917&&d->shootSeconds>=0?1:0;}
+{const auto* d=GetNativePlantData(p);return d&&(d->kind==917||SourceHypnoSummoner41(p))&&d->shootSeconds>=0?1:0;}
 bool CanUseNativeSummonPlants269Item(const Plant* p,FusionEquipmentType type,const Coin* item)
 {
-    const auto* d=GetNativePlantData(p);if(!d||!Playing(p)||p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||uint8_t(type)>10)return false;
+    const auto* d=GetNativePlantData(p);if(!d||!Playing(p)||p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||!FusionEquipmentTypeValid(int(type)))return false;
     if(d->kind==1166)
-    {const auto* coin=GetNativeEquipmentData(item);return !Weapon(p)&&d->productionTicks==0&&
+    {const auto* coin=GetNativeEquipmentData(item);return !Weapon(p)&&(FusionUsesSource41Plant(d->kind)?d->sourceAttribute41.ready&&d->sourceAttribute41.remaining==0:d->productionTicks==0)&&
         (!item||(!item->mDead&&item->mBoard==p->mBoard&&coin&&!coin->weapon));}
     if(d->kind!=1157)return false;
     for(int draw=0;draw<3;++draw){FusionSummon269Choice c;if(!TryChooseFusionMagnet269(uint8_t(type),draw,Wet(p),c)||!FindFusionZombieProfile(c.kind)||!EnsureNativeSourceZombieVisuals(p->mBoard,c.kind))return false;}
@@ -214,6 +309,7 @@ bool TryUseNativeSummonPlants269Item(Plant* p,FusionEquipmentType type,Coin* ite
     {if(item&&(item->mBoard!=p->mBoard||!ConsumeNativeEquipment(item)))return false;d->batchBagCount=uint16_t(type);d->batchMode=2;return BeginNativeShooterShot(p,*FindFusionSummonPlants269Timing(1157));}
     if(!item)return true; // Source null Bucket succeeds without creating a weapon.
     if(!CommitNativeCherryMagnet269Capture(p,item))return false;p->mTargetX=1500;
+    if(FusionUsesSource41Plant(d->kind)){auto*c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;if(c&&TryAssignSourceAttributeCountdown41(*c,15,next))*c=next;p->mTargetX=0;}
     item->mVelX=float(RandRangeFloat(-4,-2)*kFusionBasePixelsX*.01);item->mVelY=float(-RandRangeFloat(-1,1)*GetNativeFusionPixelsY(p->mBoard)*.01);
     d->productionTicks=p->mTargetX;return true;
 }
@@ -230,6 +326,7 @@ bool CommitNativeCherryMagnet269Capture(Plant* p,Coin* item)
     constexpr float a=.2617994f;item->mVelX=float((std::cos(a)*dx-std::sin(a)*dy)*kFusionBasePixelsX*.01);
     item->mVelY=float(-(std::cos(a)*dy+std::sin(a)*dx)*GetNativeFusionPixelsY(p->mBoard)*.01);
     pd->batchMode=1;pd->batchBagCount=uint16_t(p->mRow);pd->batchShotCount=0;
+    if(FusionUsesSource41Plant(pd->kind)){auto*state=GetNativeEquipmentPlantState(p);state->targetItemId=item->mNetId;state->targetItemToken=d->instanceToken;}
     if(pd->shootSeconds<0){p->mShootingCounter=int(std::ceil(FusionSummonPlants269MaximumDuration(1166,pd->animationSpeed)*100))+1;pd->shootSeconds=0;}return true;
 }
 bool NativeGoldMagnet269CanTrigger(const Plant* source)
@@ -241,9 +338,29 @@ bool NativeGoldMagnet269CanTrigger(const Plant* source)
 }
 bool HandleNativeSummonPlants269Eaten(Zombie* z,Plant* p)
 {
-    auto* d=GetNativePlantData(p);if(!d||(d->kind!=917&&d->kind!=1041))return false;
+    auto* d=GetNativePlantData(p);if(!d||(d->kind!=917&&d->kind!=1041&&!(d->kind==1333&&FusionUsesSource41Plant(1333))&&!(d->kind==900&&SourceHypnoSummoner41(p))))return false;
+    if(SourceHypnoSummoner41(p)){
+        if(!Playing(p)||p->mDead||!z||z->mBoard!=p->mBoard||z->mDead)return true;
+        NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+        z->StopEating();z->StartMindControlled();if((p=ResolveNativeAttributePlant41(key))){auto*current=GetNativePlantData(p);if(current->batchBagCount)--current->batchBagCount;}return true;
+    }
     if(!Playing(p)||p->mDead||!z||z->mBoard!=p->mBoard||z->mDead)return true;
     if(d->kind==917){z->StopEating();z->StartMindControlled();if(d->batchBagCount)--d->batchBagCount;return true;}
+    if((d->kind==1041||d->kind==1333)&&FusionUsesSource41Plant(d->kind)){
+        const bool ice=d->kind==1041;
+        auto*b=p->mBoard;if(!GetNativeContext(b))return true;HypnoWorld41 world(b);NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+        const auto uid=b->mZombies.DataArrayGetID(z);const auto net=z->mNetId;const int row=z->mRow,kind=GetNativeFusionZombieKind(z);
+        const bool retire=kind!=218&&kind!=220&&kind!=230;
+        float x=0,y=0,zx=0,zy=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y)||!GetNativeSourceZombie269NodePoint(z,"",zx,zy))return true;
+        const uint16_t child=b->IsPoolSquare(b->PixelToGridXKeepOnBoard(int(zx),int(zy)),row)?13:(ice?111:102);
+        if((ice&&!CanApplyNativeSourceGlobalFreeze41(b,400))||(retire&&!CanRetireNativeSourceZombie313(z,2))||
+           !EnsureNativeSourceZombieClosure280(b,{&child,1})||!CanAllocateNativeSourceZombieBatch280(b,{&child,1}))return true;
+        if(ice)ApplyNativeSourceGlobalFreeze41(b,x,y,400);if(!world.Same())return true;
+        if((p=ResolveNativeAttributePlant41(key)))p->Die(0);if(!world.Same())return true;
+        if(retire){z=b->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&z->mNetId==net)RetireNativeSourceZombie313(z,2);if(!world.Same())return true;}
+        NativeSourceZombieSpawnRequest request;request.kind=child;request.row=row;request.positioned=true;request.shadowX=zx;request.friendly=true;request.withEffect=true;
+        (void)SpawnNativeSourceZombie(b,request);return true;
+    }
     float x=0,y=0,zx=0,zy=0;p->GetShadowCenter(x,y);z->GetShadowCenter(zx,zy);const int row=z->mRow;
     ApplyNativeColdBoardFreeze(p->mBoard,x,y);p->Die();const int kind=GetNativeFusionZombieKind(z);if(kind!=218&&kind!=220)z->DieWithLoot();
     FusionSummon269Choice c;TryChooseFusionIceHypno269(p->mBoard->mPlantRow[row]==PLANTROW_POOL,c);Summon(p,c,row,zx);return true;
@@ -253,6 +370,16 @@ bool ReceiveNativeHypnoNut269Color(Plant* p,Projectile* q)
     auto* d=GetNativePlantData(p);const auto* b=GetNativeProjectileData(q);if(!d||d->kind!=1147||!b||b->kind!=16)return false;
     if(!Playing(p)||p->mDead||q->mDead||q->mBoard!=p->mBoard)return true;uint16_t after=0;bool rainbow=false;
     if(!TryReceiveFusionHypnoNut269Color(d->batchRageTicks,b->effectVariant,after,rainbow))return true;
+    if(FusionUsesSource41Plant(1147)){
+        NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+        q->Die();if(!(p=ResolveNativeAttributePlant41(key)))return true;
+        p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,10);Heal(p,100);
+        if(!(p=ResolveNativeAttributePlant41(key)))return true;GetNativePlantData(p)->batchRageTicks=after;
+        if(rainbow){float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;
+            FusionSummon269Choice c;c.kind=Wet(p)?13:110;c.friendly=c.withEffect=true;
+            (void)Summon(p,c,p->mRow,x);if((p=ResolveNativeAttributePlant41(key)))Heal(p,p->mPlantMaxHealth);
+        }return true;
+    }
     q->Die();Heal(p,100);d->batchRageTicks=after;if(rainbow){FusionSummon269Choice c;TryChooseFusionNut269(true,Wet(p),c);Summon(p,c);Heal(p,p->mPlantMaxHealth);}return true;
 }
 Plant* NativeSummonPlants269EatingCover(Zombie* z,Plant* target)
@@ -276,8 +403,17 @@ bool UpdateNativeSummonPlants269Coin(Coin* c)
     c->mVelX=after.x*px*.01f;c->mVelY=-after.y*py*.01f;
     c->mPosX+=c->mVelX;c->mPosY+=c->mVelY;c->mX=c->mY=0;
     if(impact)
-    {const float x=d->pullEndX,y=d->pullEndY;d->pullEndX=d->pullEndY=0;++pd->batchShotCount;CherryImpact(p,x,y,pd->batchBagCount);
-     if(pd->batchShotCount>=5){pd->batchShotCount=0;pd->batchMode=0;p->mTargetX=(std::min)(p->mTargetX,50);pd->productionTicks=p->mTargetX;RetireNativeEquipment(c,false);}}
+    {const float x=d->pullEndX,y=d->pullEndY;const int row=pd->batchBagCount;
+     NativePlant41Key key;const bool source=FusionUsesSource41Plant(pd->kind);int raw=0;
+     if(source&&(!TryBindNativePlant41(p,key)||!LawnNet::NetSourceSound284Ready(key.app,40)||!GetNativeSourceAttackDamage41(p,raw)||!CanApplyNativeSourceCherry269ExplosionAt(c->mBoard,x,y,row,2,pd->kind,raw)))return true;
+     const auto coinId=c->mNetId;const auto token=d->instanceToken;d->pullEndX=d->pullEndY=0;
+     CherryImpact(p,x,y,row);
+     if(source){if(!(p=ResolveNativeAttributePlant41(key)))return true;c=ResolveNativeEquipment(key.board,coinId,token);if(!c)return true;pd=GetNativePlantData(p);LawnNet::NetPlaySourceSound284(key.app,40,.5f,1);}
+     ++pd->batchShotCount;
+     if(pd->batchShotCount>=5){pd->batchShotCount=0;pd->batchMode=0;
+       if(source){auto*clock=EditNativeAttributeClock41(p);SourceAttributeClock41 next;if(clock&&clock->remaining>.5f&&TryAssignSourceAttributeCountdown41(*clock,.5f,next))*clock=next;}
+       else {p->mTargetX=(std::min)(p->mTargetX,50);pd->productionTicks=p->mTargetX;}
+       RetireNativeEquipment(c,false);}}
     return true;
 }
 bool MoveNativeGoldMagnet269Projectile(Projectile* q)
@@ -295,6 +431,11 @@ void NativeSummonPlants269Removing(Plant* p,int reason)
 {
     if(!IsNativeSummonPlants269(p)||!Host(p))return;const auto* d=GetNativePlantData(p);
     if(d->kind==1166)if(auto* coin=Weapon(p))RetireNativeEquipment(coin,false);
+    if(SourceHypnoSummoner41(p)&&reason>=0&&reason<=7){
+        auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const uint16_t wanted=d->kind==900?917:900;
+        std::vector<uint32_t> peers;Plant*q=nullptr;while(b->IteratePlants(q))if(!q->mDead&&GetNativePlantData(q)&&GetNativePlantData(q)->kind==wanted&&FusionUsesSource41Plant(wanted)&&std::abs(q->mRow-p->mRow)<=1&&std::abs(q->mPlantCol-p->mPlantCol)<=1)peers.push_back(b->mPlants.DataArrayGetID(q));
+        for(auto uid:peers){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return;if((q=b->mPlants.DataArrayTryToGet(uid))&&!q->mDead)(void)TriggerSourceHypnoSummon41(q);}return;
+    }
     if(d->kind==917&&reason>=0&&reason<=7)
     {Plant* q=nullptr;while(p->mBoard->IteratePlants(q))if(const auto* qd=GetNativePlantData(q))if(!q->mDead&&qd->kind==900&&std::abs(q->mRow-p->mRow)<=1&&std::abs(q->mPlantCol-p->mPlantCol)<=1)
       LawnNet::NetTrace("Fusion SummonPlants269 BLOCKED death recipient900 controller parent=%u target=%u",p->mNetId,q->mNetId);}
@@ -316,9 +457,10 @@ bool CherryLand41(int status) {
  // AoeDamage.InLandAoeRange84FD00 + exact PE jump table84FD50.
  if(status<0)return false;switch(status){case 1:case 7:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}
 }
-bool GatherCherryArea41(CherryArea41& a) {
+bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nullptr) {
+ if(after&&(!after->ready||!after->apply))return false;
  if(!a.Same()||a.app->NetIsClient()||!NativeSourceDamage41WorldSupported(a.board)||
-    a.report<0||a.report>=65535||!FusionUsesSource41Plant(uint16_t(a.report))||!FusionFindPlant(a.report)||
+    a.report< -1||a.report>=65535||(a.report!=-1&&(!FusionUsesSource41Plant(uint16_t(a.report))||!FusionFindPlant(a.report)))||
     !std::isfinite(a.x)||!std::isfinite(a.y)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)||
     (a.variant!=0&&a.variant!=2)||a.damage<0)return false;
  const double radius=a.variant==2?1.5:2.,px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(a.board);
@@ -335,6 +477,7 @@ bool GatherCherryArea41(CherryArea41& a) {
   const int amount=half?a.damage/2:a.damage;
   if(a.variant==0){if(!CanApplyNativeSourceCharred315(z,amount,nullptr,a.report))return false;}
   else if(!CanApplyNativeSourceTypedDamage41(z,10,amount,a.report,false))return false;
+  if(after&&!after->ready(z,after->context))return false;
   a.zombies.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
  }
  // Capture existing recipients before damage callbacks can create new plants.
@@ -354,22 +497,25 @@ CherryArea41 CherryAreaArgs41(Board* b,float x,float y,int row,int variant,int r
   b&&GetNativeContext(b)?GetNativeContext(b)->epoch:0,variant,report,raw<0?(variant==2?300:1800):raw,row,x,y,{},{}};
 }
 }
-bool CanApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int report,int raw) {
- if(raw<-1)return false;auto area=CherryAreaArgs41(b,x,y,row,variant,report,raw);return GatherCherryArea41(area);
+bool CanApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int report,int raw,bool sourceAnonymous,const NativeSourceBlastAfter41* after) {
+ if(raw<-1||(report==-1&&(!sourceAnonymous||raw<0)))return false;auto area=CherryAreaArgs41(b,x,y,row,variant,report,raw);return GatherCherryArea41(area,after);
 }
-bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int sourceFromType,int capturedDamage)
+bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int sourceFromType,int capturedDamage,bool sourceAnonymous,const NativeSourceBlastAfter41* after)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||
        !std::isfinite(x)||!std::isfinite(y)||row<0||row>=GetNativeFusionRowCount(b)||(variant!=0&&variant!=2))return false;
-    if(sourceFromType!=-1) {
+    if(sourceAnonymous&&capturedDamage<0)return false;
+    if(sourceFromType!=-1||sourceAnonymous) {
         if(capturedDamage<-1)return false;auto area=CherryAreaArgs41(b,x,y,row,variant,sourceFromType,capturedDamage);
-        if(!GatherCherryArea41(area))return false;
+        if(!GatherCherryArea41(area,after))return false;
         for(auto ref:area.zombies) {
             auto* z=area.Resolve(ref);if(!area.Same())return true;if(!z)continue;
             const auto* source=GetNativeSourceZombieData(z);if(!source)continue;
             const int damage=source->kind==107?area.damage/2:area.damage;
             if(variant==0)ApplyNativeSourceCharred315(z,damage,sourceFromType);
             else ApplyNativeSourceTypedDamage41(z,10,damage,sourceFromType,false);
+            if(!area.Same())return true;
+            if(after){z=b->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.id)after->apply(z,after->context);if(!area.Same())return true;}
         }
         if(!area.Same())return true;
         for(auto key:area.plants){if(!area.Same())return true;if(auto* p=ResolveNativeAttributePlant41(key))Heal(p,variant==0?1000:100);}

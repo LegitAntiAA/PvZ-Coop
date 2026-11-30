@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1003,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Mixer/CherryNut/CherryNutpreview.prefab",
+  "output": "models/c8ef589c8dcf9abd1b5b4980",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "e6db1ce301bb1819e1cf0bf33096efedd5e7cca80e55e81cf054ed62d8f6bff8",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.08870690013282001
+}

@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 258,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/ArmoredImpZombie.prefab",
+  "output": "models/ba1bdc686189176e079ff66e",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 35,
+    "4": 35,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 30,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "c3f887d763aaee5b3b9ec96382ceb95e9261d119b6c31311f9a1ed69f4c35340",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 35,
+  "sprites": 30,
+  "clips": 4,
+  "sourceInputs": 75,
+  "textureLinks": 1,
+  "seconds": 0.8128247999120504
+}

@@ -1,4 +1,5 @@
 #include "FusionSummon269Rules.h"
+#include "FusionCatalog.h"
 #include <cstring>
 #include <algorithm>
 #include <cmath>
@@ -119,7 +120,7 @@ bool TryPlanFusionUmbrella269(uint16_t kind,float body,int armor,int maximum,int
     }
     output=next;return true;
 }
-bool IsFusionSummon269Money(uint16_t kind){return kind==41||kind==42;}
+bool IsFusionSummon269Money(uint16_t kind){return kind==41||kind==42||(kind==65&&FusionUsesSource41Zombie(65));}
 bool IsFusionSummon269BigKind(uint16_t kind)
 {
     constexpr uint16_t kinds[]={14,16,18,31,35,36,38,39,40,43,44,46,112,200,201,210,212,216,218,219,220,221,222,223,224};

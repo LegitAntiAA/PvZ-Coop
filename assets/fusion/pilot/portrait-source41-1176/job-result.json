@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1176,
+  "role": "preview",
+  "prefab": "Resources/Plants/Blover/HypnoBlover/HypnoBloverpreview.prefab",
+  "output": "models/e12306331bb268ca8e9ae589",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f7666008a9dafd7f3b62631b8fa967d9569cfe6888ffd0e85b4b37907fac7a0c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 1.1160745001398027
+}

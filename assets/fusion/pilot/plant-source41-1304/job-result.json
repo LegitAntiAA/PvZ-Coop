@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1304,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SunFlower/TorchSunflower/TorchSunflowerprefab.prefab",
+  "output": "models/087638d0f826d9651e5c1f40",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 11
+  },
+  "status": "StrictArt",
+  "modelSha256": "4828c0e86cfd0267d34b97b56f7f6f7e8e77baa81d71f0399c367c8b9e5b3818",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 11,
+  "clips": 1,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 0.3682201998308301
+}

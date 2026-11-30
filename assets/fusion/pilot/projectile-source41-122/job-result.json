@@ -1,0 +1,74 @@
+{
+  "id": 122,
+  "enumName": "Bullet_butter_iron",
+  "binding": {
+    "id": 122,
+    "enumName": "Bullet_butter_iron",
+    "resourceKey": "Bullet/Prefabs/Bullet_butter_iron",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_butter_iron.prefab",
+    "prefabSha256": "7292ff0d6216adbdaddeef73cb13537fe9bc9048815f64415f48e9906f0bc53d",
+    "prefabGuid": "4871639adfd1fda44897edf5c15ad11a",
+    "rootBindings": [
+      {
+        "className": "Bullet_butter_iron",
+        "parentClass": "Bullet_butter",
+        "scriptGuid": "fae93881aa9caaaefccc6c6e86ae80a0",
+        "script": "Scripts/Assembly-CSharp/Bullet_butter_iron.cs",
+        "scriptSha256": "658dae1ad426d07dc32417273b6b69634b0e87c30cea39e5f395bcc0ac8c7691",
+        "scriptMetaSha256": "f2ae9063434295340af69def27e300bb6efd22e477f31d727d3e46ebcf761840",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_butter_iron",
+          "Bullet_butter",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/122",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "baa177f784801204236b7a1a52baa516af0831e08365af680e43cab66c8444cc",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_butter_iron",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07517630001530051
+}

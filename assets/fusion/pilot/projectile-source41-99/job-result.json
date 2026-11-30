@@ -1,0 +1,72 @@
+{
+  "id": 99,
+  "enumName": "Bullet_goldCoin",
+  "binding": {
+    "id": 99,
+    "enumName": "Bullet_goldCoin",
+    "resourceKey": "Bullet/Prefabs/Bullet_goldCoin",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_goldCoin.prefab",
+    "prefabSha256": "c7d8830ac8b3c8b65c388f97644e991a0b33a52b3e21b57d34d49fcc3581d53a",
+    "prefabGuid": "72c4a0ab821984342be29b20a48eca4b",
+    "rootBindings": [
+      {
+        "className": "Bullet_silverCoin",
+        "parentClass": "Bullet",
+        "scriptGuid": "2a315ddae4dd0aacf8b4f719ba11b603",
+        "script": "Scripts/Assembly-CSharp/Bullet_silverCoin.cs",
+        "scriptSha256": "d472b7b82139d16099016523497a00c61f8843dcf7918611819687891ca1a4a6",
+        "scriptMetaSha256": "465f77ad98cbbb1c2edea9bb3bb7f5822e5a4c8268e58895203ace3203de55d4",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_silverCoin",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/99",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "f39456b5bd7d6e0e202f5e0e35f7e852c54b0860046f149af7629461e796e600",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_goldCoin",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.174088,
+        "y": 1.174088,
+        "z": 1.174088
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.1125946999527514
+}

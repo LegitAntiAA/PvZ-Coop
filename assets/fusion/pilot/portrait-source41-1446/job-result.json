@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1446,
+  "role": "preview",
+  "prefab": "Resources/Plants/SunShroom/CoinShroom/CoinShroompreview.prefab",
+  "output": "models/ff06d307c5b8c71bd9bb1a76",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "84313d2ee9afe1352e10e5dffa46d9704fa7292274bf4b08ee869e3145c78827",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.454710999969393
+}

@@ -1,5 +1,6 @@
 #include "FusionCompanions269Rules.h"
 #include "FusionNativeCompanions269.h"
+#include "FusionCatalog.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -16,6 +17,8 @@ const FusionCompanions269Profile profiles[]={
     {1169,0,FusionCompanion269Family::LittleFly,6,6},
     {1178,3,FusionCompanion269Family::CherryLittleFly,0,0}};
 constexpr double events[]={double(.45f),double(.75f)};
+constexpr double sourceFlyEvents41[]={double(.5f)};
+const FusionShooterTimingProfile sourceFlyTiming41{912,1.5f,sourceFlyEvents41,double(1.2f),double(.6f),true,65535,"shoot"};
 const FusionShooterTimingProfile flyTiming{912,1.5f,events,double(1.2f),double(.9f),true,65535,"shoot"};
 constexpr double littleEvents[]={double(.45f),double(.75f)},ultimateEvents[]={double(.5f)};
 const FusionShooterTimingProfile auxiliaryTiming[]={
@@ -26,7 +29,7 @@ bool Point(FusionCompanion269Point p){return std::isfinite(p.x)&&std::isfinite(p
 const FusionCompanions269Profile* FindFusionCompanions269Profile(uint16_t kind)
 {for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 const FusionShooterTimingProfile* FindFusionCompanions269Timing(uint16_t kind)
-{return kind==912?&flyTiming:nullptr;}
+{return kind==912?(FusionUsesSource41Plant(912)?&sourceFlyTiming41:&flyTiming):nullptr;}
 const FusionShooterTimingProfile* FindFusionCompanion269Animation(FusionCompanion269Family family)
 {
     if(family==FusionCompanion269Family::LittleFly)return &auxiliaryTiming[0];
@@ -84,6 +87,7 @@ int FusionSuperSun269IncomingDamage(bool common){return common?10:50;}
 int FusionSuperSun269SummonCost(bool advanced){return advanced?200:500;}
 bool NativeCompanion269StateValid(const NativeCompanion269State& v)
 {
+    if((!v.source41&&v.sourceReport41!=-1)||(v.sourceReport41!=-1&&v.sourceReport41!=911&&v.sourceReport41!=922&&v.sourceReport41!=1110))return false;
     if(v.sourceCherryDamage41<0||(!v.source41&&v.sourceCherryDamage41)||
         (v.sourceCherryDamage41&&(v.family!=FusionCompanion269Family::CherryLittleFly||!v.smallVariant)))return false;
     if(static_cast<unsigned>(v.family)>static_cast<unsigned>(FusionCompanion269Family::CherryLittleFly)||

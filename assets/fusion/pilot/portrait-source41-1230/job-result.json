@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1230,
+  "role": "preview",
+  "prefab": "Resources/Plants/Garlic/HypnoGarlic/HypnoGarlicpreview.prefab",
+  "output": "models/20751e0427aeb0ce8182c9b5",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "57cf7c041ff8cbdea246b18dbd07ba4602e20e44fa3cf155f6ec30c61648759f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.24417380010709167
+}

@@ -9,8 +9,10 @@ namespace LawnFusion
 // model, native hooks and wire state are present on both peers.
 const FusionZombieProfile* FindFusionDayZombie273Profile(uint16_t kind);
 bool FusionDayZombie273Pole(uint16_t kind);
+bool FusionDayZombie273RollingFlag41(uint16_t kind);
 bool FusionDayZombie273Doll(uint16_t kind);
 bool FusionDayZombie273Shooter(uint16_t kind);
+constexpr bool FusionSourceNutExtra41Kind(uint16_t k){return k>=126&&k<=129;}
 bool FusionDayZombie273NutArmor(uint16_t kind);
 float FusionDayZombie273ShootInterval(uint16_t kind);
 std::span<const uint16_t> FusionDayZombie273NpcDependencies(uint16_t kind);

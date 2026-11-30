@@ -36,7 +36,12 @@ bool IsFusionSnowZombie41Kind(uint16_t kind);
 bool FusionSourceBasic41Kind(uint16_t kind);
 bool FusionSourceFootballClock41(uint16_t kind);
 bool FusionSourceBlackFootball41Kind(uint16_t kind);
+// Actual108-derived rapid shooter225 and BlackFootball306 share the same head clock.
+bool FusionSourceRapidFootball41Kind(uint16_t kind);
 bool FusionSourceIceZombie41Kind(uint16_t kind);
+bool FusionSourceTimedBlast41Kind(uint16_t kind);
+bool FusionSourceElephant41Kind(uint16_t kind);
+bool FusionSourcePickaxe41Kind(uint16_t kind);
 bool FusionSnowZombie41AppearanceValid(uint16_t kind,uint8_t appearance);
 bool TryEncodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t stage,bool outerHidden,uint8_t& appearance);
 bool TryDecodeFusionSnowZombie41Appearance(uint16_t kind,uint8_t appearance,uint8_t& stage,bool& outerHidden);

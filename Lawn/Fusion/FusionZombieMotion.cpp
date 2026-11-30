@@ -30,12 +30,16 @@ constexpr RootKey walk2Keys[] = {
     {1.1f,1.6935483f,-2.5161293f,-2.5161285f},
     {1.3333334f,1.0387096f,-2.1977112f,-2.1977108f},
     {1.6166667f,.55806446f,-1.6963955f,0}};
+constexpr RootKey pickaxe58Keys[]={{0.0f,0.0f,0.0f,-0.34142858f},{0.5833333f,-0.19916666f,-0.19071427f,-0.19071425f},{0.6666667f,-0.20249999f,-0.117500015f,-0.11749998f},{1.0f,-0.26749998f,-0.29374996f,-0.29374996f},{1.3333334f,-0.3983333f,-0.43125007f,-0.43125007f},{1.6666666f,-0.555f,-0.38375014f,-0.38375002f},{2.0f,-0.65416664f,-0.21624987f,-0.21624997f},{2.3333333f,-0.69916666f,-0.18812495f,-0.18812495f},{3.0f,-0.8599999f,-0.24124981f,0.0f}};
+constexpr RootKey elephant88Keys[]={{0.0f,2.44f,0.0f,0.0f},{0.85f,-0.536f,1.02858195e-07f,-(std::numeric_limits<float>::infinity)()},{1.4333333f,-0.536f,0.0f,0.0f},{2.5166667f,-2.532f,7.929167e-07f,-(std::numeric_limits<float>::infinity)()},{3.0f,-2.532f,0.0f,0.0f}};
 constexpr RootKey crab97Keys[]={{0,0,0,-1.6666666f},{.5f,-.8333333f,-1.6666671f,0}};
-bool Supported(uint16_t kind) { return kind==0 || kind==2 || kind==97; }
+constexpr RootKey ordinary98Keys[]={{0.f,0.f,0.f,-1.6666666f},{2.f,-3.3333333f,-1.6666671f,0.f}};
+constexpr RootKey ordinary258Keys[]={{0.f,0.f,0.f,-1.4533333f},{0.25f,-0.3633333f,-1.3066658f,-1.3066666f},{0.5f,-0.6533333f,-1.1000001f,-1.0999999f},{0.75f,-0.91333324f,-0.67499995f,-0.67499995f},{1.0833334f,-1.0166667f,-0.6283333f,-0.6283332f},{1.3333334f,-1.2533332f,-1.4533337f,-1.4533331f},{1.5833334f,-1.7433332f,-1.0333338f,-1.0333333f},{2.0833333f,-1.7966665f,-0.15333341f,-0.15333344f},{2.5833333f,-1.8966666f,-0.2000003f,0.f}};
+bool Supported(uint16_t kind) { return kind==0 || kind==2 || kind==98 || kind==258 || kind==97 || kind==58 || kind==88; }
 std::span<const RootKey> Keys(uint16_t kind,bool walk2)
-{ return kind==97?std::span<const RootKey>(crab97Keys):walk2 ? std::span<const RootKey>(walk2Keys) : std::span<const RootKey>(walkKeys); }
+{ return kind==98?std::span<const RootKey>(ordinary98Keys):kind==258?std::span<const RootKey>(ordinary258Keys):kind==88?std::span<const RootKey>(elephant88Keys):kind==58?std::span<const RootKey>(pickaxe58Keys):kind==97?std::span<const RootKey>(crab97Keys):walk2 ? std::span<const RootKey>(walk2Keys) : std::span<const RootKey>(walkKeys); }
 bool PositionValid(uint16_t kind,FusionZombieClipPosition position)
-{ return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=(kind==97?.5f:kFusionZombieWalkClipSeconds); }
+{ return std::isfinite(position.seconds) && position.seconds>=0 && position.seconds<=(kind==98?2.f:kind==258?2.5833333f:(kind==58||kind==88)?3.f:kind==97?.5f:kFusionZombieWalkClipSeconds); }
 float Sample(std::span<const RootKey> keys, float seconds)
 {
     if(seconds<=keys.front().time)return keys.front().value;
@@ -57,7 +61,7 @@ bool TryGetFusionZombieWalkRate(uint16_t kind, bool walk2, float originSpeed, fl
         originSpeed>kFusionZombieMaximumOriginSpeed||!std::isfinite(statusFactor)||
         (statusFactor!=0 && statusFactor!=.5f && statusFactor!=1))return false;
     const float animatorSpeed=originSpeed*statusFactor;
-    output=(kind==97?1.f:walk2?.5f:.4f)*animatorSpeed;
+    output=(kind==98?1.f:kind==258?1.5f:(kind==58||kind==88)?.5f:kind==97?1.f:walk2?.5f:.4f)*animatorSpeed;
     return true;
 }
 

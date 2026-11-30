@@ -1,0 +1,74 @@
+{
+  "id": 64,
+  "enumName": "Bullet_garlicMelon",
+  "binding": {
+    "id": 64,
+    "enumName": "Bullet_garlicMelon",
+    "resourceKey": "Bullet/Prefabs/Bullet_garlicMelon",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_garlicMelon.prefab",
+    "prefabSha256": "e4a2d7178ce14f894e70ee4387ea527644bc773f17af93dbcc77e242b4a77c4d",
+    "prefabGuid": "b709e8bec328abe4ba40a4ee24fc62e3",
+    "rootBindings": [
+      {
+        "className": "Bullet_garlicMelon",
+        "parentClass": "Bullet_melon",
+        "scriptGuid": "c7622d847bce27def2aa10f54ee3588e",
+        "script": "Scripts/Assembly-CSharp/Bullet_garlicMelon.cs",
+        "scriptSha256": "bd724a4a1b4a652ebabf319f55000a7ff77872991783b700636ad31460bd2e76",
+        "scriptMetaSha256": "f9d2a062a9ff9b20a36ac00a012e608ed7f63fea81e73d12f428680b1240cc3a",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_garlicMelon",
+          "Bullet_melon",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/64",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "a8c3d453d7b9cf2bace616e65583e2178bd0641a5985fcbf67ba065c71a8aa85",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_garlicMelon",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.4341028998605907
+}

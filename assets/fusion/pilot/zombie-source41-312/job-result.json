@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 312,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Submarine_b2.prefab",
+  "output": "models/6c4377bc512e45a8c7166bfe",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "6a1d560a1156708b39c780563b0e715a5e775d2b50e596ea9518d83b4584fa4b",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 4,
+  "clips": 4,
+  "sourceInputs": 29,
+  "textureLinks": 1,
+  "seconds": 0.1535126999951899
+}

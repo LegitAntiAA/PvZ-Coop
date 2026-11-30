@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1010,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Mixer/PotatoNut/PotatoNutpreview.prefab",
+  "output": "models/c2509d0d883e766d3c1c5d79",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "993ac3b55dbdd4285b8becd94d95fd732d174dc81c5364e50edcd2becf75f5a2",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.1054129998665303
+}

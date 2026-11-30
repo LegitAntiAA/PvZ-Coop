@@ -1,0 +1,72 @@
+{
+  "id": 1,
+  "enumName": "Bullet_cherry",
+  "binding": {
+    "id": 1,
+    "enumName": "Bullet_cherry",
+    "resourceKey": "Bullet/Prefabs/Bullet_cherry",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_cherry.prefab",
+    "prefabSha256": "5946e665f87801cc6c41b90aabdfaeda1032f7f28c74aff2ec4e5718a6d26f21",
+    "prefabGuid": "549f56a78970c8642b01dc7e040b5833",
+    "rootBindings": [
+      {
+        "className": "Bullet_cherry",
+        "parentClass": "Bullet",
+        "scriptGuid": "f7bd9885d18a7ed1ed9b1bbbae677388",
+        "script": "Scripts/Assembly-CSharp/Bullet_cherry.cs",
+        "scriptSha256": "cef9ce8071cd2ff1684855a3fa44d97764294d5034898dcd3d7ccb6258d094cc",
+        "scriptMetaSha256": "74817215802a518a52c021847ed34a339960d0fe6c42c18ecc8e115ebfc9800a",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_cherry",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/1",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "0c8d6ccfd9428f06fcd056c7ad8b19d0b9285bb0f93024307b29f7c58d20cb7d",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_cherry",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.03417981
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.2,
+        "y": 0.2,
+        "z": 0.2
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.06090219994075596
+}

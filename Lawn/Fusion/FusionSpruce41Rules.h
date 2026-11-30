@@ -3,6 +3,14 @@
 #include <cstdint>
 
 namespace LawnFusion {
+struct SourceBallistaBomb41State {float remaining=.3f;int32_t raw=0,report=0;uint16_t particle=107;};
+struct SourceWaterSpray41State {bool present=false,active=false;float liveRemaining=0,coolRemaining=0;};
+inline bool SourceBallistaBomb41Valid(const SourceBallistaBomb41State& s)
+{return std::isfinite(s.remaining)&&s.remaining>=0&&s.remaining<=.3f&&s.raw>=0&&s.report>=-1&&(s.particle==107||s.particle==108);}
+inline bool SourceWaterSpray41Valid(const SourceWaterSpray41State& s)
+{return !s.present?!s.active&&s.liveRemaining==0&&s.coolRemaining==0:
+ std::isfinite(s.liveRemaining)&&s.liveRemaining>=0&&s.liveRemaining<=5&&std::isfinite(s.coolRemaining)&&s.coolRemaining>=0&&s.coolRemaining<=10;}
+
 // Bullet_spruce.SetPenetrationTime428A00 writes2 after Bullet.InitData.
 // The counter is Projectile::mNumPierced on the authoritative host only.
 inline bool TrySpruce41AcceptedHit(int before,int& after,bool& retire)

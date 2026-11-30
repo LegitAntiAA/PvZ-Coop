@@ -6,6 +6,8 @@
 #include "FusionSourceGraph313.h"
 namespace LawnFusion
 {
+constexpr bool FusionDrownA41Kind(uint16_t k){return k>=315&&k<=317;}
+constexpr bool FusionDrown313Kind(uint16_t k){return k==20||k==51||FusionDrownA41Kind(k);}
 enum class FusionWaterZombie313Phase:uint8_t
 {
     DriverIdle,DriverDamaged,SnorkelSwim,SnorkelUp,SnorkelEat,SnorkelDown,SnorkelDeath,

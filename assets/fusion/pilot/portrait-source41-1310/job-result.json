@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1310,
+  "role": "preview",
+  "prefab": "Resources/Plants/ScaredyShroom/ScaredyNut/ScaredyNutpreview.prefab",
+  "output": "models/f2a8139974428aa0bdac93b3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "24395982726f36b01386d77e544a1ae0a281ed966b2b974a05fd7d349908bcb7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.14780620019882917
+}

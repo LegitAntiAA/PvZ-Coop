@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1377,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SmallPuff/KelpPuff/KelpPuffprefab.prefab",
+  "output": "models/052a69d874ce47bd600c197b",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "817fe007519eb674e7e69cf7a8b81d6d2343e80f572258cc9268f73686691a30",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 3,
+  "clips": 3,
+  "sourceInputs": 19,
+  "textureLinks": 0,
+  "seconds": 0.23242349992506206
+}

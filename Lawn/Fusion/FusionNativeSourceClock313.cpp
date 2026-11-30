@@ -17,7 +17,7 @@ namespace LawnFusion
 bool IsNativeSourceCellItem313(uint8_t type, uint8_t state, int counter)
 {
     return state == GRIDITEM_STATE_NORMAL &&
-        (type == GRIDITEM_LADDER || (type == GRIDITEM_CRATER && counter > 0 && counter <= 18000));
+        (type == GRIDITEM_LADDER || type == GRIDITEM_FUSION_FREEZED || (type == GRIDITEM_CRATER && counter > 0 && counter <= 18000));
 }
 namespace
 {
@@ -53,7 +53,8 @@ bool IsNativeSourceWorld313(const Board* b)
         // Doom's native crater and the source ladder are ordinary cell items,
         // not foreign scene initializers. Keep their real geometry/state gates.
         if(item->mBoard!=b||item->mApp!=b->mApp||!b->IsValidGridCell(item->mGridX,item->mGridY)||
-           !IsNativeSourceCellItem313(uint8_t(item->mGridItemType),uint8_t(item->mGridItemState),item->mGridItemCounter))return false;
+           !IsNativeSourceCellItem313(uint8_t(item->mGridItemType),uint8_t(item->mGridItemState),item->mGridItemCounter)||
+           (item->mGridItemType==GRIDITEM_FUSION_FREEZED&&!NativeFrozenPlant41StateValid(item->mFusionFrozen41)))return false;
     }
     return true;
 }

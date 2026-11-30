@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 66,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/FlagFootball.prefab",
+  "output": "models/c7c300ba78ceb52b1db7c4d9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 32,
+    "4": 32,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 28,
+    "198": 3,
+    "199": 3
+  },
+  "status": "DeferredPS",
+  "modelSha256": "043434ac1c55e16a0fcca74e781a750f3d6ce058cb5d2a9192bacc07595d368a",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 32,
+  "sprites": 28,
+  "clips": 5,
+  "sourceInputs": 75,
+  "textureLinks": 2,
+  "seconds": 0.6924163999501616
+}

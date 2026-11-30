@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1433,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Melonpult/ThreeMelon/ThreeMelonprefab.prefab",
+  "output": "models/bcc682ca1177d9c7113193da",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 26,
+    "4": 26,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 23
+  },
+  "status": "StrictArt",
+  "modelSha256": "58b1b0ed0e33fddf7717ebc23a010293b9e4d2fae57be776ae3ef97d363cf141",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 26,
+  "sprites": 23,
+  "clips": 2,
+  "sourceInputs": 57,
+  "textureLinks": 2,
+  "seconds": 1.195066599873826
+}

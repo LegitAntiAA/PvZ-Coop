@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1398,
+  "role": "preview",
+  "prefab": "Resources/Plants/Cabbagepult/FireCabbage/FireCabbagepreview.prefab",
+  "output": "models/d6df8daef1b87b1e8d2a2db5",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "3e63376d170b4339e91a852068087e9a795200971e7b4806c667ccba66c8bc1c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.15513839991763234
+}

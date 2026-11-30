@@ -1,0 +1,34 @@
+{
+  "domain": "zombie",
+  "kind": 323,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Driver_c.prefab",
+  "output": "models/047d95ea93fd5749b01b9e61",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 46,
+    "4": 46,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 28,
+    "198": 4,
+    "199": 4
+  },
+  "status": "DeferredPS",
+  "modelSha256": "cdb8debe26cc8c9d932347288ae71d72112900728b040673f907c9ef4c11302a",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 46,
+  "sprites": 28,
+  "clips": 4,
+  "sourceInputs": 63,
+  "textureLinks": 1,
+  "seconds": 0.5781843001022935
+}

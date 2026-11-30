@@ -14,11 +14,11 @@ bool FusionShooterBatchStateValid(uint16_t kind, uint32_t shotCount,
 bool IsFusionShooterBatchKind(uint16_t kind);
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind);
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind, const char* state);
-const FusionShooterTimingProfile* FindFusionBigGatlingTimingProfile(uint32_t callbacks, bool loop);
+const FusionShooterTimingProfile* FindFusionBigGatlingTimingProfile(uint32_t callbacks, bool loop,bool source41=false);
 float FusionShooterBatchMaximumDuration(uint16_t kind,float animationSpeed);
-bool TryGetFusionBigGatlingPhaseTicks(uint8_t mode,float animationSpeed,uint32_t callbacks,int& ticks);
+bool TryGetFusionBigGatlingPhaseTicks(uint8_t mode,float animationSpeed,uint32_t callbacks,int& ticks,bool source41=false);
 bool TryRephaseFusionBigGatling(uint8_t mode,float animationSpeed,uint32_t callbacks,
-    std::size_t eventIndex,int& shootingCounter,int& stateCountdown,float& elapsedSeconds);
+    std::size_t eventIndex,int& shootingCounter,int& stateCountdown,float& elapsedSeconds,bool source41=false);
 bool TryGetFusionDoomCactusAngle(float sourceElapsedSeconds,float& radians);
 bool TryGetFusionShooterBatchCycleTicks(uint16_t kind, float jitter, int& ticks);
 // Source Sniper increments only after a successful target check; every sixth
@@ -28,7 +28,7 @@ bool TryAdvanceFusionSniperShot(uint16_t kind, uint32_t previous, uint32_t& next
 // The caller supplies the source RangeInt(0, remainingFalse+1) draw.
 bool TryDrawFusionDoomCactusBag(uint16_t remainingFalse, int draw,
     uint16_t& nextRemainingFalse, bool& superSkill);
-bool TryGetFusionGatlingMilestone(uint32_t successfulCallbacks, float& speed, float& rate);
+bool TryGetFusionGatlingMilestone(uint32_t successfulCallbacks, float& speed, float& rate,bool source41=false);
 bool FusionShooterBatchInvulnerable(uint16_t kind, int remainingRageTicks);
 bool FusionSniperCanAcquire(int status, bool controlled, bool dying, double plantX,
     double zombieX, double visionX);

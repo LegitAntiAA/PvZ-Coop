@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1123,
+  "role": "preview",
+  "prefab": "Resources/Plants/CobCannon/IceCannon/IceCannonpreview.prefab",
+  "output": "models/31799d0ac200779868f54c4d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ca8d9af0fcd9190e12cc591fb6131495264c892c076c3748e4d36c581bbf2e98",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.17295089992694557
+}

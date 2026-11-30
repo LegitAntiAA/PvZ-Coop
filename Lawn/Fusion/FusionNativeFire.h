@@ -8,6 +8,10 @@ class Zombie;
 namespace LawnFusion
 {
 bool UpdateNativeSourceTorch41(Plant*);
+bool InitializeNativeSourceDoomTorch41(Plant*);
+bool CanChargeNativeSourceDoomTorch41(const Plant*,float sourceSeconds);
+bool ChargeNativeSourceDoomTorch41(Plant*,float sourceSeconds);
+void UpdateNativeSourceDoomTorchCharge41(Plant*);
 bool HandleNativeTorchwood(Plant* plant);
 // One already-observed physical contact. Policy must be the REAL source kind;
 // success commits actual metadata/fresh allocation before retiring the input.
@@ -16,6 +20,7 @@ bool TryConvertNativeTorchProjectile(Plant*,Projectile*,uint16_t sourceTorchKind
 bool ConvertNativeSourceBloverSnow97_41(Board*,Projectile*,uint16_t callerKind,uint16_t callerId,uint32_t callerToken);
 bool ConvertNativeSourceKelpTorch41(Plant*,Projectile*);
 bool IsNativeHotProjectile(const Projectile* projectile);
+bool ApplyNativeSourcePurple110Impact41(Projectile*,Zombie*);
 bool ApplyNativeSourceFireZombieDamage41(Projectile*,Zombie*,bool warm,int primarySourceType=0);
 bool ApplyNativeFireImpact(Projectile* projectile, Zombie* primary);
 void NativeWarmAfterDamage(Zombie* target);

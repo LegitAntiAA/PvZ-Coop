@@ -17,7 +17,7 @@
 #include <thread>
 #include <windows.h>
 
-const uint32_t LawnNet::NET_PROTOCOL_VERSION = 87; // Source4.1 shared current attack, effects and expanded actor cohort.
+const uint32_t LawnNet::NET_PROTOCOL_VERSION = 88; // Source4.1 shared current attack, effects and expanded actor cohort.
 
 bool LawnNet::NetNormalizeUtf8(const std::string& theInput, size_t theMaxBytes,
 	size_t theMaxCodePoints, bool theAllowSpaces, std::string& theOutput, bool theTrim)

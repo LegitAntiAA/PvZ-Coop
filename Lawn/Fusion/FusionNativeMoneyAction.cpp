@@ -1,3 +1,5 @@
+#include "FusionNativeDefender.h"
+#include "FusionNativeReactive41.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "../ModText.h"
 #include "FusionNativeMoneyAction.h"
@@ -51,7 +53,7 @@ Availability Preview(const Plant* p,int slot,FusionMoneyActionQuote& quote)
                 (d->kind==1136?(identity->kind==1137||identity->kind==936):identity->kind==1188))++goldCount;
     if(!TryGetFusionMoneyActionQuote(d->kind,d->kind==1136&&HasNativeTravelAdvanced369(p->mBoard,21)?(std::min)(goldCount,2):goldCount,quote)||
         (quote.upgrade&&GetNativeSeedForPlant(quote.resultKind)==SEED_NONE))return Availability::Unsupported;
-    if(!quote.upgrade&&p->mEatenFlashCountdown>0)return Availability::Cooldown;
+    if(!quote.upgrade&&(FusionUsesSource41Plant(d->kind)&&(d->kind==1188||d->kind==1252)?d->sourceSkillRemaining41>0:p->mEatenFlashCountdown>0))return Availability::Cooldown;
     if(c->money<quote.fee)return Availability::Funds;
     const int coins=FusionMoneySpendSunCount(quote.fee,p->mApp->IsIZombieLevel())+
         (!quote.upgrade&&d->kind==1188&&d->batchShotCount?1:0);
@@ -76,7 +78,12 @@ void Explain(Board* b,Availability status,const FusionMoneyActionQuote& quote)
 bool Skill(Plant* p)
 {
     const auto* d=GetNativePlantData(p);
-    if(!d||!Living(p)||p->mEatenFlashCountdown>0)return false;
+    if(!d||!Living(p))return false;
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1188)return TryActivateNativeEconomySkill(p);
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1252)return TryActivateNativeSourceBombSkill41(p);
+    if(p->mEatenFlashCountdown>0)return false;
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1285)return TryNativeSourceGoldNutSkill41(p);
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1447)return TryActivateNativeSourceProducer41(p);
     if(d->kind==1188||d->kind==1137)return TryActivateNativeEconomySkill(p);
     if(d->kind==1144||d->kind==916||d->kind==923||d->kind==1148)return TryActivateNativeUmbrellaBatchSkill(p);
     if(d->kind==934)return TryActivateNativeSolar269Skill(p);

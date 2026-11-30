@@ -1,5 +1,6 @@
 #include "FusionNativeAdventureScheduler273.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionNativeLastPlants269.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombiePreflight280.h"
@@ -80,8 +81,9 @@ bool Dependencies41(const FusionCampaign342Plan& plan,const FusionCampaign41Wave
 bool Ready(void* user,uint16_t kind)
 {
     auto& a=*static_cast<Adapter*>(user);
-    return std::find(a.prepared.begin(),a.prepared.end(),kind)!=a.prepared.end()||
-        Reject(a,"Source scheduler kind is absent from its prepared descriptor dependency closure.");
+    std::vector<uint16_t> actual;if(!FusionCampaign342SpawnKinds(a.plan,kind,actual)||actual.empty())return false;
+    return std::all_of(actual.begin(),actual.end(),[&](uint16_t k){return std::find(a.prepared.begin(),a.prepared.end(),k)!=a.prepared.end();})||
+        Reject(a,"Source scheduler actual row variant is absent from its prepared dependency closure.");
 }
 bool Health(void* user,float& output)
 {
@@ -152,6 +154,7 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
         // Birth-only translation of the actual posed source ROOT. A shadow
         // anchor has a nonzero source offset and must not be mistaken for root.
         z->mPosX+=sourceRootX-rootX;z->mX=int(z->mPosX);
+        NativeSourceNaturalGoldLeader41(z,wave);
         b->RustleBushForZombie(z);
         health.push_back({source->health,z->mHelmHealth,z->mShieldHealth,false});
     }

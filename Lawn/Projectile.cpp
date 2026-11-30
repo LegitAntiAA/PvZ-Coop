@@ -1,3 +1,7 @@
+#include "Fusion/FusionNativeSpruce41.h"
+#include "Fusion/FusionNativeFrozenPlant41.h"
+#include "Fusion/FusionNativeExtendedZombie347.h"
+#include "Fusion/FusionNativeProducer.h"
 #include "Board.h"
 #include "Plant.h"
 #include "Zombie.h"
@@ -1290,7 +1294,9 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 //0x46E000
 void Projectile::DoImpact(Zombie* theZombie)
 {
+    if(LawnFusion::ApplyNativeSourceSpruce41Impact(this,theZombie))return;
     if (theZombie && LawnFusion::NativeWater268ZombieCaptured(theZombie)) return;
+    if(LawnFusion::ApplyNativeSourceProducerProjectile41(this,theZombie))return;
     if (LawnFusion::ApplyNativeSpruce41Impact(this,theZombie)) return;
     if (LawnFusion::ApplyNativeSourcePuff41Impact(this,theZombie)) return;
     if (LawnFusion::ApplyNativeGeneratedKernel41Impact(this,theZombie)) return;
@@ -1592,6 +1598,12 @@ void Projectile::DoImpact(Zombie* theZombie)
 //0x46E460
 void Projectile::Update()
 {
+    if(LawnFusion::CheckNativeSourceEndoflame259Collision(this))return;
+    if(LawnFusion::IsNativeSourceSpruce41Projectile(this)){
+        if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
+        LawnFusion::UpdateNativeSourceSpruce41Projectile(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
+    }
+    if(LawnFusion::UpdateNativeSourceProducerProjectile41(this)){if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;}
     if(LawnFusion::UpdateNativeSourceObstacle313(this))return;
     if(LawnFusion::IsNativeWorld269Miasma41(this))
     {
@@ -1654,6 +1666,7 @@ void Projectile::Update()
 	else 
 	{
 		UpdateMotion();
+        if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);
 		AttachmentUpdateAndMove(mAttachmentID, mPosX, mPosY + mPosZ);
 	}
 }

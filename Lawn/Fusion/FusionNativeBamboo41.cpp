@@ -1,4 +1,5 @@
 #include "FusionNativeBamboo41.h"
+#include "FusionNativeSpruce41.h"
 #include "FusionNative.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePlantDamage.h"
@@ -51,10 +52,10 @@ int Neighbours(Plant* p) {
  }return count;
 }
 void Recover(Plant* p,int amount) {
- if(!Host(p)||amount<=0||p->mPlantHealth>=p->mPlantMaxHealth||!NativeSourcePlantRecoveryAllowed41(p))return;
+ if(!Host(p)||amount<=0||!NativeSourcePlantRecoveryAllowed41(p))return;
  // Ordinary profile: no Travel/heal-conversion modifiers. The actual Plant
  // Recover adds truncated health then virtual LimHealth clamps to maximum.
- p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p);
+ p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));NativePlantHealthChanged(p,amount,true,false);
 }
 bool Attribute(const NativePlant41Key& key) {
  auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;auto* d=GetNativePlantData(p);
@@ -71,31 +72,32 @@ bool Crash(Plant* p,Zombie* z) {
  const uint32_t token=pd->instanceToken;const uint16_t pid=p->mNetId,zid=z->mNetId,kind=pd->kind;const int maximum=p->mPlantMaxHealth;
  float factor=1.f;if(kind==1258)factor+=float(Neighbours(p))*.3f;
  if(kind==1259){if(pd->sourceAttributeCount41>0)factor=3.f;else if(z->mChilledCounter>0)factor=2.f;} // Actual HasBuff(Cold0).
+ int thornsRaw=0;float thornsX=0,thornsY=0;const bool thorns=kind==1402&&GetNativeSourceAttackDamage41(p,thornsRaw)&&GetNativeSourcePlantNodePoint(p,"",thornsX,thornsY);const int sourceRow=p->mRow;
  const int64_t current=int64_t(GetNativeFusionZombieHealth(z))+z->mHelmHealth;
  const bool kill=float(current)<=float(maximum)*factor;
  const int raw=kill?1:int(float(maximum)*factor);
  if(!CanApplyNativeSourceTypedDamage41(z,kill?1:4,raw,kind,false))return false;
+ const auto finish=[&](){if(thorns&&w.Same())EmitNativeSourceThornsRing41(w.b,thornsRaw,kind,sourceRow,thornsX,thornsY-.5f*float(GetNativeFusionPixelsY(w.b)),pid,token);return true;};
  if(kind==1259&&pd->sourceAttributeCount41>0)--pd->sourceAttributeCount41;
  if(kill){
   LawnNet::NetPlaySourceSound284(w.app,RandRangeInt(0,2),.5f,1.f);
   ApplyNativeSourcePlantDamage(p,int(float(current)/factor),0);
-  if(!w.Same()||!(z=w.ZombieAt(zuid,zid)))return true;
+  if(!w.Same()||!(z=w.ZombieAt(zuid,zid)))return finish();
   // Exact Bamboo50E400 stores all three health fields zero before TakeDamage1
   // and Die0. Armor enum/reference facts remain for the real virtual pipeline.
   z->mBodyHealth=0;z->mHelmHealth=0;z->mShieldHealth=0;
   ApplyNativeSourceTypedDamage41(z,1,1,kind,false);
-  if(!w.Same())return true;if((z=w.ZombieAt(zuid,zid)))RetireNativeSourceZombie313(z,0);
+  if(!w.Same())return finish();if((z=w.ZombieAt(zuid,zid)))RetireNativeSourceZombie313(z,0);
  }else{
   // Source pooled109 steam is presentation, not an independent damage actor.
   float x=0,y=0;const bool pose=GetNativeSourcePlantNodePoint(p,"",x,y);const int order=p->mRenderOrder;
-  p->Die(0);if(!w.Same()||!(z=w.ZombieAt(zuid,zid)))return true;
-  ApplyNativeSourceTypedDamage41(z,4,raw,kind,false);if(!w.Same())return true;
+  p->Die(0);if(!w.Same()||!(z=w.ZombieAt(zuid,zid)))return finish();
+  ApplyNativeSourceTypedDamage41(z,4,raw,kind,false);if(!w.Same())return finish();
   if(pose){w.app->AddTodParticle(x,y,order+1,PARTICLE_POWIE);LawnNet::NetBroadcastParticle(w.app,x,y,order+1,PARTICLE_POWIE);}
   LawnNet::NetPlaySourceSound284(w.app,RandRangeInt(8,9),.5f,1.f);
  }
  // Parent identity is captured even when its source continuation survives Die.
- // Thorns1402's snowBall101/224 radial continuation is explicitly not bound.
- (void)w.PlantAt(puid,pid,token);return true;
+ (void)w.PlantAt(puid,pid,token);return finish();
 }
 }
 bool IsNativeBamboo41(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceBamboo41Kind(d->kind);}
@@ -104,6 +106,7 @@ bool InitializeNativeBamboo41(Plant* p) {
  if(!IsNativeBamboo41(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!Host(p)){p->Die(255);return true;}auto* d=GetNativePlantData(p);
  d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->animationSpeed=RandRangeFloat(.9f,1.1f);d->idleSeconds=0;d->shootSeconds=-1;
+ if(d->kind==1402&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return true;
  if(SourceBamboo41ClockKind(d->kind))d->sourceAttribute41={true,1.5f,-1.f,0.f,false,0};
  p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
 }

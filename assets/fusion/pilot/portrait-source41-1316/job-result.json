@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1316,
+  "role": "preview",
+  "prefab": "Resources/Plants/Melonpult/PortalMeon/PortalMelonpreview.prefab",
+  "output": "models/d2973811e7734d0d97884d6a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "79f7263abc05b579a8092ce95daace3f81f04ef7054853b85b2b36f558a1a4d9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.08852200000546873
+}

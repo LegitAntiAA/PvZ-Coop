@@ -1,3 +1,5 @@
+﻿#include "FusionNativeShooterTiming.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
@@ -8,6 +10,9 @@
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeEquipment268.h"
+#include "FusionNativeZombies.h"
+#include "FusionAction266Rules.h"
+#include "FusionSourceMagnetAnchors41.generated.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNative.h"
 #include "FusionNativeDefender.h"
@@ -102,13 +107,15 @@ bool NativeArmorPoint(Plant* p,Zombie* z,FusionEquipmentType type,float& x,float
     x+=image->GetCelWidth()*.4f;y+=image->GetCelHeight()*.4f+PlantDrawHeightOffset(p->mBoard,p,p->mSeedType,p->mPlantCol,p->mRow);
     return std::isfinite(x)&&std::isfinite(y);
 }
+bool SourceCapture41(const Plant*);
 void Captured(Plant* p,Coin* coin,const FusionMagnetCaptureProfile& profile,int row,float x,float y,FusionEquipmentType capturedType)
 {
     p->mTargetX=Ticks(profile.cooldownSeconds);auto* visual=GetNativePlantData(p);
+    if(SourceCapture41(p)){auto* c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;if(c&&TryAssignSourceAttributeCountdown41(*c,profile.cooldownSeconds,next))*c=next;p->mTargetX=0;}
     if(visual->kind!=1102){visual->batchMode=kEquipmentAttract;visual->shootSeconds=0;}
     auto* state=GetNativeEquipmentPlantState(p);const auto* item=GetNativeEquipmentData(coin);
     state->lastCapturedType=capturedType;state->targetItemId=coin->mNetId;state->targetItemToken=item->instanceToken;
-    if(profile.lightBurst)
+    if(profile.lightBurst&&!SourceCapture41(p))
     {
         std::vector<ZombieID> victims;Zombie* z=nullptr;
         while(p->mBoard->IterateZombies(z))if(Target(z)&&z->mRow==row&&Circle(x,y,z->GetZombieRect(),1,GetNativeFusionPixelsY(p->mBoard)))victims.push_back(p->mBoard->ZombieGetID(z));
@@ -116,8 +123,99 @@ void Captured(Plant* p,Coin* coin,const FusionMagnetCaptureProfile& profile,int 
     }
     LawnNet::NetTrace("Fusion equipment capture plant=%u kind=%u coin=%u captureType=%u payloadType=%u cooldown=%d row=%d tick=%d",p->mNetId,GetNativePlantData(p)->kind,coin->mNetId,unsigned(capturedType),unsigned(item->type),p->mTargetX,row,p->mBoard->mMainCounter);
 }
+bool SourceCapture41(const Plant* p)
+{const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceMagnetCapture41Kind(d->kind);}
+void SourceUpdate41(Plant*);
+bool SourceTouch41(Plant* p,Zombie* z,float radius,float cx,float cy)
+{
+    const auto* d=GetNativeSourceZombieData(z);
+    if(!d||z->mDead||z->mNetGhost||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||z->mMindControlled)return false;
+    std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false;
+    if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active)return false;
+    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));
+    for(unsigned i=0;i<n;++i){polygon[i].x=(polygon[i].x-cx)/px;polygon[i].y=(polygon[i].y-cy)/py;}
+    bool hit=false;return TryMiasmaCirclePolygon41(0,0,radius,{polygon.data(),n},hit)&&hit;
+}
+bool SourceMagnetPlan41(Zombie* z,FusionEquipmentCapturePlan& plan,int& slot,const char*& path)
+{
+    const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
+    const auto* anchor=FindSourceMagnetAnchor41(d->kind);if(!anchor)return false;
+    if(d->kind==80&&FusionUsesSource41Zombie(80)&&d->sourceFirstArmorType41==5)
+    {
+        if(!d->sourceFirstArmorPresent41||anchor->first!=5||!*anchor->firstPath)return false;
+        plan.type=FusionEquipmentType::PortalHeart;plan.commit=FusionEquipmentCaptureCommit::Helmet;
+        slot=0;path=anchor->firstPath;return true;
+    }
+    if(d->sourceFirstArmorType41==2||d->sourceFirstArmorType41==4){
+        if(!d->sourceFirstArmorPresent41||anchor->first!=d->sourceFirstArmorType41||!*anchor->firstPath)return false;
+        slot=0;path=anchor->firstPath;return TryGetFusionEquipmentArmorCapture(0,d->sourceFirstArmorType41,plan);
+    }
+    // Returned WallNut/TallNut buckets require their source virtual factory;
+    // retain those receivers explicitly rather than transplanting a new item.
+    if(d->sourceFirstArmorType41==7||d->sourceFirstArmorType41==8)return false;
+    if(d->sourceSecondArmorType41==1||d->sourceSecondArmorType41==3){
+        if(!d->sourceSecondArmorPresent41||anchor->second!=d->sourceSecondArmorType41||!*anchor->secondPath)return false;
+        if(d->sourceSecondArmorType41==1&&d->kind!=8&&d->kind!=114)return false;
+        if(d->sourceSecondArmorType41==3&&d->kind!=33)return false;
+        slot=1;path=anchor->secondPath;return TryGetFusionEquipmentArmorCapture(1,d->sourceSecondArmorType41,plan);
+    }
+    uint8_t unique=0;if(!QueryNativeUniqueItemType41(z,unique)||!unique||unique>3||!*anchor->uniquePath)return false;
+    if(unique==1&&!CanDisarmNativeJackbox309(z))return false;
+    if((unique==2||unique==3)&&!GetNativeHeavyZombie313B(z))return false;
+    slot=2;path=anchor->uniquePath;return TryGetFusionEquipmentArmorCapture(2,unique,plan);
+}
+bool SourceMagnetCommit41(Zombie* z,int slot,FusionEquipmentType type)
+{
+    if(slot==0){z->mHelmHealth=0;z->mHelmType=HELMTYPE_NONE;return CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);}
+    if(slot==1){
+        if(type==FusionEquipmentType::Ladder){z->mShieldHealth=0;return NativeHeavyZombie313BActorLoseObject(z);}
+        z->ShowDoorArms(false);z->mShieldType=SHIELDTYPE_NONE;z->mShieldHealth=0;
+        return CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::SecondRemoved);
+    }
+    return type==FusionEquipmentType::Jackbox?CommitNativeJackbox309Disarm(z):NativeHeavyZombie313BActorLoseObject(z);
+}
+bool SourceCaptureZombie41(Plant* p,Zombie* z,const FusionMagnetCaptureProfile& profile)
+{
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourceDamage41WorldSupported(key.board))return false;
+    const auto* zd=GetNativeSourceZombieData(z);if(!zd||z->mDead||z->mMindControlled)return false;
+    const auto uid=key.board->mZombies.DataArrayGetID(z);const auto token=zd->instanceToken;const auto net=z->mNetId;const int row=z->mRow;
+    FusionEquipmentCapturePlan plan;int slot=-1;const char* path=nullptr;
+    if(!SourceMagnetPlan41(z,plan,slot,path)||!CanCreateNativeEquipment(key.board,plan.type)||!LawnNet::NetSourceSound284Ready(key.app,83))return false;
+    float x=0,y=0,ex=0,ey=0;
+    if(!GetNativeSourceZombie269NodePoint(z,path,x,y)||!TryGetNativeEquipmentHoldAnchor(p,ex,ey))return false;
+    if(zd->kind==80){if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;y-=float(GetNativeFusionPixelsY(key.board));}
+    struct Victim{uint32_t uid,token;};std::vector<Victim> burst;int raw=0;
+    if(profile.lightBurst){
+        if(!GetNativeSourceAttackDamage41(p,raw))return false;
+        Zombie* other=nullptr;while(key.board->IterateZombies(other))if(other->mRow==row&&SourceGloomStatus41(GetNativeFusionZombieStatus(other),other->mMindControlled,true)&&SourceTouch41(p,other,1,x,y)){
+            const auto* d=GetNativeSourceZombieData(other);if(!CanApplyNativeSourceTypedDamage41(other,4,raw,key.kind,false))return false;
+            burst.push_back({key.board->mZombies.DataArrayGetID(other),d->instanceToken});
+        }
+    }
+    auto* coin=CreateNativeEquipmentForCapture(p,plan.type,x,y,ex,ey);if(!coin)return false;
+    const auto coinId=coin->mNetId;const auto coinToken=GetNativeEquipmentData(coin)->instanceToken;
+    if(!SourceMagnetCommit41(z,slot,plan.type)){if(auto*c=ResolveNativeEquipment(key.board,coinId,coinToken))RetireNativeEquipment(c,false);return false;}
+    // Actual source Lantern.AttrackItem type4 area precedes base AttrackItem.
+    for(const auto& hit:burst){if(!(p=ResolveNativeAttributePlant41(key)))return true;auto* other=key.board->mZombies.DataArrayTryToGet(hit.uid);const auto* d=GetNativeSourceZombieData(other);if(other&&!other->mDead&&d&&d->instanceToken==hit.token)ApplyNativeSourceTypedDamage41(other,4,raw,key.kind,false);}
+    if(!(p=ResolveNativeAttributePlant41(key)))return true;coin=ResolveNativeEquipment(key.board,coinId,coinToken);if(!coin)return true;
+    Captured(p,coin,profile,row,x,y,plan.type);LawnNet::NetPlaySourceSound284(key.app,83,.5f,1);
+    LawnNet::NetTrace("Fusion sourceMagnet41 capture plant=%u kind=%u target=%u token=%u uid=%u coin=%u slot=%d item=%u",p->mNetId,key.kind,net,token,uid,coinId,slot,unsigned(plan.type));return true;
+}
+void SourceSearch41(Plant* p,const FusionMagnetCaptureProfile& profile)
+{
+    if(GetNativeEquipmentHeldBy(p))return;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+    float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;y-=.5f*float(GetNativeFusionPixelsY(key.board));
+    std::vector<uint32_t> targets;Zombie* z=nullptr;
+    while(key.board->IterateZombies(z))if(!z->mDead&&!z->mMindControlled&&(profile.wholeWorld||
+        (std::abs(z->mRow-p->mRow)<=profile.rowRange&&SourceTouch41(p,z,profile.radius,x,y))))targets.push_back(key.board->mZombies.DataArrayGetID(z));
+    for(auto uid:targets){if(!(p=ResolveNativeAttributePlant41(key)))return;z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&SourceCaptureZombie41(p,z,profile))return;}
+    // Existing native Ladder grid carrier remains its concrete representation.
+    // Its source prefab shape is not approximated by a zero-area point here.
+}
+
 bool CaptureZombie(Plant* p,Zombie* z,const FusionMagnetCaptureProfile& profile)
 {
+    if(SourceCapture41(p))return SourceCaptureZombie41(p,z,profile);
     if(!Target(z))return false;FusionEquipmentCapturePlan plan;
     if(!TryGetFusionEquipmentArmorCapture(0,First(z),plan)&&!TryGetFusionEquipmentArmorCapture(1,Second(z),plan)&&!TryGetFusionEquipmentArmorCapture(2,Unique(z),plan))return false;
     if(plan.preserveReturnedBucket||!CanCreateNativeEquipment(p->mBoard,plan.type))return false;
@@ -138,6 +236,7 @@ bool CaptureLadder(Plant* p,GridItem* item,const FusionMagnetCaptureProfile& pro
 }
 void Search(Plant* p,const FusionMagnetCaptureProfile& profile)
 {
+    if(SourceCapture41(p)){SourceSearch41(p,profile);return;}
     if(GetNativeEquipmentHeldBy(p))return;float x=0,y=0;if(!p->GetShadowCenter(x,y))return;
     const double py=GetNativeFusionPixelsY(p->mBoard);Zombie* z=nullptr;
     // Source Physics2D order has no native equivalent; real DataArray order is
@@ -172,6 +271,7 @@ bool Sink(Plant* target,FusionEquipmentType type,Coin* item)
 }
 void Rearm(Plant* p)
 {
+    NativePlant41Key sourceKey;const bool source=SourceCapture41(p);if(source&&!TryBindNativePlant41(p,sourceKey))return;
     auto* state=GetNativeEquipmentPlantState(p);if(!state)return;const auto type=state->lastCapturedType;
     auto* visual=GetNativePlantData(p);
     if(visual->kind!=1102){visual->batchMode=kEquipmentIdle;visual->shootSeconds=-1;visual->idleSeconds=0;}
@@ -184,13 +284,29 @@ void Rearm(Plant* p)
      if(k==1157){hypno.push_back(q);if(q->mRow==p->mRow)sameRow.push_back(q);}}
     if(box)Sink(box,type,nullptr);else if(machine)Sink(machine,type,nullptr);
     else {auto& eligible=sameRow.empty()?hypno:sameRow;if(!eligible.empty())Sink(eligible[RandRangeInt(0,int(eligible.size())-1)],type,nullptr);}
+    if(source&&!(p=ResolveNativeAttributePlant41(sourceKey)))return;
+    state=GetNativeEquipmentPlantState(p);visual=GetNativePlantData(p);
     if(GetNativePlantData(p)->kind==1101)
     {
         if(state->seaCallbacks<static_cast<uint32_t>((std::numeric_limits<int>::max)()))++state->seaCallbacks;
-        if(state&&state->seaCallbacks>=3&&!state->seaGrown){state->seaGrown=true;visual->batchMode=kEquipmentGrow;visual->shootSeconds=0;}
+        if(state&&state->seaCallbacks>=3&&!state->seaGrown){state->seaGrown=true;visual->batchMode=kEquipmentGrow;visual->shootSeconds=0;if(source)LawnNet::NetPlaySourceSound284(p->mApp,56,.5f,1);}
     }
     LawnNet::NetTrace("Fusion equipment rearm plant=%u type=%u tick=%d",p->mNetId,unsigned(type),p->mBoard->mMainCounter);
 }
+bool SourceRearm41(const NativePlant41Key& key)
+{auto* p=ResolveNativeAttributePlant41(key);if(p)Rearm(p);return true;}
+void SourceUpdate41(Plant* p)
+{
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+    if(GetNativePlantData(p)->kind==1102&&p->mTargetY>0&&!--p->mTargetY){p->Die();return;}
+    AdvanceNativeAttributeClock41(p,.01f,SourceRearm41);
+    if(!(p=ResolveNativeAttributePlant41(key)))return;
+    const auto* clock=EditNativeAttributeClock41(p);
+    // Source Magnet.FixedUpdate performs searches at50Hz; Attribute is the
+    // existing100Hz Plant.Update clock, independent of Animator speed.
+    if(clock&&clock->remaining==0&&!(key.board->mMainCounter&1)){FusionMagnetCaptureProfile profile;if(CaptureProfile(p,profile))Search(p,profile);}
+}
+
 float SourceSpeed(Zombie* z)
 {
     if(const auto* source=GetNativeSourceZombieData(z))
@@ -256,8 +372,43 @@ void Pumpkin(Plant* p)
         z->TakeDamage(damage,1U);LawnNet::NetTrace("Fusion equipment Pumpkin plant=%u target=%u damage=%d graph=%u water=%d tick=%d",p->mNetId,z->mNetId,damage,own->componentSize,water?1:0,p->mBoard->mMainCounter);
     }
 }
+bool SourceSunMagnetAttribute41(const NativePlant41Key& key)
+{
+    auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;
+    auto* clock=EditNativeAttributeClock41(p);if(!clock)return false;
+    SourceAttributeClock41 next;if(!TryAssignSourceAttributeCountdown41(*clock,30.f,next))return false;
+    *clock=next;p->mTargetY=50;
+    p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,50);return true;
+}
+bool ProduceSourceSunMagnetItem41(Plant* p)
+{
+    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+    auto* state=GetNativeEquipmentPlantState(p);if(!state)return false;
+    if(state->pendingItemDraw<0)state->pendingItemDraw=int8_t(RandRangeInt(0,5));
+    FusionEquipmentType type;if(!TryGetFusionSourceSunMagnetItem41(state->pendingItemDraw,type))return false;
+    float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;
+    y-=float(GetNativeFusionPixelsY(key.board));
+    Plant* right=nullptr;
+    while(key.board->IteratePlants(right))if(Live(right)&&right->mRow==p->mRow&&right->mPlantCol==p->mPlantCol+1)
+    {
+        const auto* d=GetNativePlantData(right);if(!d)continue;
+        if(d->kind==1157&&CanUseNativeEquipmentOnPlant(right,type))return Sink(right,type,nullptr);
+        if(d->kind==924&&CanUseNativeEquipmentOnPlant(right,FusionEquipmentType::Bucket))return Sink(right,FusionEquipmentType::Bucket,nullptr);
+        if(d->kind==1166)
+        {auto* item=CreateNativeEquipment(key.board,type,x,y);if(!item)return false;
+         (void)Sink(right,FusionEquipmentType::Bucket,item);return true;}
+    }
+    if(!CreateNativeEquipment(key.board,type,x,y))return false;
+    if(ResolveNativeAttributePlant41(key))LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(3,4)),.5f,1);
+    return true;
+}
 bool ProduceItem(Plant* p)
 {
+    if(const auto* data=GetNativePlantData(p);data&&FusionUsesSource41Plant(data->kind)&&(data->kind==1154||data->kind==974)){
+        const bool emitted=ProduceSourceSunMagnetItem41(p);
+        if(emitted&&data->kind==974)StartNativeSourceSunRepair41(p);
+        return emitted;
+    }
     auto* state=GetNativeEquipmentPlantState(p);if(!state)return false;
     if(state->pendingItemDraw<0)state->pendingItemDraw=static_cast<int8_t>(RandRangeInt(0,9));
     int itemKind=0;FusionEquipmentType type=FusionEquipmentType::None;
@@ -292,6 +443,12 @@ bool QueryNativeUniqueItemType41(const Zombie* z,uint8_t& out) {
  }
 }
 bool IsNativeEquipmentPlant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&FindFusionEquipmentProfile(d->kind);}
+bool QueryNativeSourceMagnetRecipients41(Plant* p,std::vector<Plant*>& out)
+{
+    if(!Live(p)||!CurrentGraphMember41(p))return false;
+    auto result=Component(p);if(result.empty())return false;
+    out=std::move(result);return true;
+}
 int GetNativeEquipmentGraphCount(const Plant* target)
 {
     if(!Live(target)||!CurrentGraphMember41(target))return 0;
@@ -320,9 +477,18 @@ void InitializeNativeEquipmentPlant(Plant* p)
     p->mTargetX=Ticks(profile->initialAttributeSeconds);p->mTargetY=0;p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;
     d->productionTicks=d->pendingProductionTicks=0;p->mLaunchCounter=0;p->mState=STATE_READY;
     if(profile->family==FusionEquipmentFamily::Defender||profile->family==FusionEquipmentFamily::Pumpkin)InitializeNativeDefender(p);
-    if(d->kind==1154)InitializeNativeProducer(p);
+    if(d->kind==1154||d->kind==974)
+    {
+        if(d->kind==1154)InitializeNativeProducer(p);
+        if(FusionUsesSource41Plant(d->kind))
+        {d->sourceAttribute41={true,10.f,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};p->mTargetX=0;}
+    }
     if(SourcePumpkin41(p)){
       d->sourceAttribute41={true,6.f,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};p->mTargetX=0;
+      if(const auto* def=FusionFindPlant(d->kind);def&&def->hasStats)p->mPlantHealth=p->mPlantMaxHealth=def->maxHealth;
+    }
+    if(SourceCapture41(p)){
+      d->sourceAttribute41={true,d->kind==1102?.5f:0.f,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};p->mTargetX=0;
       if(const auto* def=FusionFindPlant(d->kind);def&&def->hasStats)p->mPlantHealth=p->mPlantMaxHealth=def->maxHealth;
     }
     if(d->kind==1102){p->mDoSpecialCountdown=Ticks(.38333333f/d->animationSpeed);d->batchMode=kEquipmentBlow;d->shootSeconds=0;}
@@ -333,12 +499,25 @@ bool UpdateNativeEquipmentPlant(Plant* p)
     if(!IsNativeEquipmentPlant(p))return false;if(!Host(p)||!Live(p)||p->mSquished)return true;
     auto* d=GetNativePlantData(p);const auto* profile=FindFusionEquipmentProfile(d->kind);
     if(SourcePumpkin41(p)){AdvanceNativeAttributeClock41(p,.01f,SourcePumpkinAttribute41);return true;}
+    if(SourceCapture41(p)){SourceUpdate41(p);return true;}
     if(d->kind==1102&&p->mTargetY>0&&!--p->mTargetY){p->Die();return true;}
-    if(d->kind==1154)
+    if(d->kind==1154||d->kind==974)
     {
-        UpdateNativeProducer(p);
+        const bool source=FusionUsesSource41Plant(d->kind);NativePlant41Key key;
+        if(source&&!TryBindNativePlant41(p,key))return true;
+        if(d->kind==1154)UpdateNativeProducer(p);
+        if(source&&!(p=ResolveNativeAttributePlant41(key)))return true;
         if(p->mTargetY>0&&!--p->mTargetY)
-        {if(ProduceItem(p))GetNativeEquipmentPlantState(p)->pendingItemDraw=-1;else {p->mTargetY=1;return true;}}
+        {
+            const bool produced=ProduceItem(p);
+            if(source&&!(p=ResolveNativeAttributePlant41(key)))return true;
+            if(produced){if(auto* current=GetNativeEquipmentPlantState(p))current->pendingItemDraw=-1;}
+            else {p->mTargetY=1;return true;}
+        }
+        if(source)
+        {float speed=1.f;
+            if(d->kind==974){speed=(std::min)(4.f,1.f+.15f*float(GetNativeFireLightLevel(p))+.05f*float(GetNativeEquipmentGraphCount(p)));d->sourceAttack41.attributeSpeed=speed;}
+            AdvanceNativeAttributeClock41(p,.01f,SourceSunMagnetAttribute41);return true;}
     }
     if(p->mTargetX>0&&!--p->mTargetX)
     {
@@ -367,13 +546,24 @@ bool ApplyNativeEquipmentPlantSpecial(Plant* p)
 {
     if(!IsNativeEquipmentPlant(p))return false;if(GetNativePlantData(p)->kind!=1102)return true;
     if(!Host(p)||!Live(p)||p->mTargetY)return true;
+    if(SourceCapture41(p)){
+      if(!NativeSourceBlover41WorldSupported(p->mBoard)||!LawnNet::NetSourceSound284Ready(p->mApp,87))return true;
+      NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+      std::vector<uint32_t> targets;Zombie* z=nullptr;
+      while(key.board->IterateZombies(z))if(!z->mDead&&GetNativeFusionZombieStatus(z)==10)targets.push_back(key.board->mZombies.DataArrayGetID(z));
+      unsigned attached=0;for(auto uid:targets){if(!(p=ResolveNativeAttributePlant41(key)))return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&CanAttachNativeSourceBlow41(z)&&AttachNativeSourceBlow41(z))++attached;}
+      if(!(p=ResolveNativeAttributePlant41(key)))return true;
+      if(key.board->mBackground==BACKGROUND_4_FOG)key.board->mFogBlownCountDown=3000;
+      p->mTargetY=1000;LawnNet::NetPlaySourceSound284(key.app,87,.5f,1);
+      LawnNet::NetTrace("Fusion sourceMagnetBlover41 targets=%zu attached=%u unsupported=%zu",targets.size(),attached,targets.size()-attached);return true;
+    }
     Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))if(Target(z)&&z->IsFlying())z->mBlowingAway=true;
     p->mBoard->mFogBlownCountDown=4000;p->mTargetY=1000;p->mApp->PlaySample(Sexy::SOUND_BLOVER);return true;
 }
 void NativeEquipmentPlantRemoving(Plant* p,int)
 {
     if(!Current(p)||p->mNetGhost||p->mApp->NetIsClient()||!IsNativeEquipmentPlant(p))return;
-    if(auto* coin=GetNativeEquipmentHeldBy(p)){if(GetNativePlantData(p)->kind==1102)ConsumeNativeEquipment(coin);else DropNativeEquipmentFromPlant(coin);}
+    if(auto* coin=GetNativeEquipmentHeldBy(p)){if(GetNativePlantData(p)->kind==1102||(SourceCapture41(p)&&GetNativePlantData(p)->kind==1166&&GetNativeEquipmentData(coin)->weapon))ConsumeNativeEquipment(coin);else DropNativeEquipmentFromPlant(coin);}
     RebuildNativeEquipmentGraph(p->mBoard);
 }
 void NativeEquipmentCoinRemoving268(Coin* coin)
@@ -398,7 +588,7 @@ bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
     const uint16_t old=p->mNetId;auto* b=p->mBoard;
     if(effect.replacementKind!=65535){if(!TryReplaceNativeEquipmentReceiver(p,effect.replacementKind,FusionUsesSource41Plant(GetNativePlantData(p)->kind)?type:FusionEquipmentType::None))return false;}
     else if(effect.sunValue){if(!EmitNativeSourceSun(p,0))return false;}
-    else if(NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+effect.recoverHealth));p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);}
+    else if(NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+effect.recoverHealth));p->mEatenFlashCountdown=25;NativePlantHealthChanged(p,effect.recoverHealth,true,false);}
     if(item&&(b->mCoins.DataArrayTryToGet(itemToken)!=item||!ConsumeNativeEquipment(item)))return false;
     LawnNet::NetTrace("Fusion equipment receiver plant=%u type=%u replacement=%u recover=%d sun=%d tick=%d",old,unsigned(type),effect.replacementKind,effect.recoverHealth,effect.sunValue,b->mMainCounter);return true;
 }

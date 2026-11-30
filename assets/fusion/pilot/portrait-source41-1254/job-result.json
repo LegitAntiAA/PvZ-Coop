@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1254,
+  "role": "preview",
+  "prefab": "Resources/Plants/SpruceBallista/WaterBallista/WaterBallistapreview.prefab",
+  "output": "models/e851edf3ba409ed0ecec63f4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "39a83a788e5b2e30c885f5c22c49d7cc7ac591f6abbbc94bcf59e01e6678d1b1",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.18679290008731186
+}

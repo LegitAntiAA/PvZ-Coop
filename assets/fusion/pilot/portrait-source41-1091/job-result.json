@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1091,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/BloverPumpkin/BloverPumpkinpreview.prefab",
+  "output": "models/f27ceddc17e0dc677318e3d4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "c62bc69c3541b25bd882ff8d3478b85b9c0131b2de0d5585e22c57897afc8aee",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.2998225998599082
+}

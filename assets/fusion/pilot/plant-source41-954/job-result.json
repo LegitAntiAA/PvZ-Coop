@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 954,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SunFlower/UltimateSunflower/UltimateSunflowerprefab.prefab",
+  "output": "models/a71ee4df39f624d2c2edff4f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 30,
+    "4": 30,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 29
+  },
+  "status": "StrictArt",
+  "modelSha256": "c6c89cc83c3bbb87860ad50bdc122bcfe9d96c1783fbd6acef62bb8f905d3b6f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 30,
+  "sprites": 29,
+  "clips": 1,
+  "sourceInputs": 69,
+  "textureLinks": 1,
+  "seconds": 1.1844823001883924
+}

@@ -5,7 +5,7 @@ namespace LawnFusion
 // Exact TypeMgr source predicates, primary313B:40D030/40D0F0/40D220.
 // Source categories are NOT inferred from native carrier or C# inheritance.
 constexpr bool FusionSourceZombieIsAir313(uint16_t kind)
-{return kind==25||kind==26||kind==29||kind==119||kind==205||kind==206;}
+{return (kind>=327&&kind<=329)||kind==25||kind==26||kind==29||kind==119||kind==205||kind==206;}
 constexpr bool FusionSourceZombieIsDriver313(uint16_t kind)
 {return kind==14||kind==16||kind==18||kind==31||kind==112||kind==200||kind==201||kind==216||kind==222||kind==223;}
 constexpr bool FusionSourceZombieIsGargantuar313(uint16_t kind)

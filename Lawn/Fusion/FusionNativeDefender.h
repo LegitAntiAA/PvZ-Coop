@@ -10,12 +10,19 @@ class Zombie;
 namespace LawnFusion
 {
 bool IsNativeDefender(const Plant* plant);
+bool RecoverNativeDefender41(Plant*,int amount);
+bool RecoverNativeSourcePlant41(Plant*,int amount);
+bool AddNativeSourcePlantShield41(Plant*,float value);
+void ReceiveNativeSourceMachineRecovery41(Plant*,int value,bool donorNut);
+bool TryNativeSourceGoldNutSkill41(Plant*);
+bool TryGetNativeSourceLimitDamage41(const Plant*,int& limit);
 // Exact source base family: metadata extends the existing real native actor.
 bool IsNativeSource41Defender(const Plant*);
 bool CanApplyNativeSource41Defender(Board*,uint16_t,std::string* error=nullptr);
 // Common health/cooldown projection never owns a derived ability phase.
 void MaintainNativeSource41Defender(Plant*);
 bool UpdateNativeSource41Defender(Plant*);
+bool UpdateNativeSourceScaredyNut41(Plant*);
 bool NativeSource41PotBlocksCrush(const Plant*);
 void NativeSource41DefenderTryDisabled(Plant*);
 // Root shared projection applies this source .1Y lift after undoing the

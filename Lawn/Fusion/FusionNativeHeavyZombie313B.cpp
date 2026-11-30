@@ -1,3 +1,4 @@
+#include "FusionNativePortal41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeBossBungee366.h"
 #include "FusionLateZombie363Rules.h"
@@ -5,6 +6,8 @@
 #include "FusionNextZombie343Rules.h"
 #include "FusionNativeNextZombie343.h"
 #include "FusionSourceZombieTypes313.h"
+#include "FusionExtendedZombie347Rules.h"
+#include "FusionNativeNextZombie343State.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -16,6 +19,8 @@
 #include "../Board.h"
 #include "../Zombie.h"
 #include "../Plant.h"
+#include "../GridItem.h"
+#include "FusionNativePlantDamage.h"
 #include "../GridItem.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/Reanimator.h"
@@ -40,7 +45,7 @@ bool Speed(Zombie* z,float& speed)
 {
  const auto* d=GetNativeSourceZombieData(z);const auto* g=GetNativeZombieGarlicData(z);
  if(!d||!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,g&&FusionGarlicStopsWalking(*g)&&!NativeSourceDeathIgnoresGarlic313(z),speed))return false;
- speed*=d->originSpeed*GetNativeWater268GrapSpeedFactor(z);return std::isfinite(speed);
+ speed=NativeSourcePortaled41(z)?0:speed*d->originSpeed*GetNativeWater268GrapSpeedFactor(z);return std::isfinite(speed);
 }
 bool Touches(const Plant* p,float x,float y,float w,float height)
 {const auto r=const_cast<Plant*>(p)->GetPlantRect();return x<=r.mX+r.mWidth&&x+w>=r.mX&&y<=r.mY+r.mHeight&&y+height>=r.mY;}
@@ -89,6 +94,12 @@ bool SetLadder(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie31
  if(!p||z->mBoard->GetLadderAt(p->mPlantCol,p->mRow)){Trigger(z,s,h,Param::Back);return true;}
  auto& pool=z->mBoard->mGridItems;if(!pool.mBlock||pool.mSize>=pool.mMaxSize)return false;
  auto* ladder=z->mBoard->AddALadder(p->mPlantCol,p->mRow);if(!ladder)return false;
+ if(Kind(z)==72)
+ {ladder->mFusionCurseLadder41=true;SetNativeSourcePlantCurse41(p,10.f,false);}
+ // Actual33/72 accepted placement destroys the carried second object and
+ // clears HP/max/type, not merely its rendered visibility.
+ z->mShieldHealth=z->mShieldMaxHealth=0;z->mShieldType=SHIELDTYPE_NONE;
+ CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::LadderSecondRemoved);
  s.status=0;s.ladderVisible=false;Trigger(z,s,h,Param::LadderOver);h.ladderPlaced(z,p);return true;
 }
 bool Shot(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie313BHooks& h)
@@ -106,9 +117,10 @@ bool InitializeNativeHeavyZombie313B(Zombie* z,NativeHeavyZombie313BState& s,con
 {
  if(!Authority(z)||!Hooks(h)||!NativeSourceGraph313ClockTracksReady(z,graph,nullptr))return false;
  auto* gs=h.graphStateFor(z);if(!gs)return false;s={};s.initialized=true;
- const auto kind=Kind(z);if(kind==28)s.status=12;if(FusionCatapult343Kind(kind))s.ammo=kind==216?2:25;
- if(kind==32||FusionSuperPogo363Kind(kind)){s.status=14;s.jumpSpeed=RandRangeFloat(1.1f,1.4f);z->mPhaseCounter=0;}
- if(kind==33){s.status=18;s.ladderVisible=true;}
+ const auto kind=Kind(z);if(kind==28)s.status=12;if(FusionCatapult343Kind(kind))s.ammo=FusionDrownCatapult343Kind(kind)?2:25;
+ if(FusionPogoShared41Kind(kind)){s.status=14;s.jumpSpeed=RandRangeFloat(1.1f,1.4f);z->mPhaseCounter=kind==326?490:0;
+ if(FusionJackboxJump41Kind(kind)){auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;}}
+ if(FusionLadder313BKind(kind)){s.status=18;s.ladderVisible=true;}
  if(kind==45){s.status=22;s.bungee.status=22;z->mPhaseCounter=250;z->mSummonCounter=200;}
  if(Gold(kind)){s.gold={};z->mSummonCounter=kind==223?13:0;}
  if(!InitializeNativeSourceGraph313(z,*h.graphStateFor(z),graph))return false;
@@ -155,14 +167,15 @@ bool UpdateNativeHeavyZombie313B(Zombie* z,NativeHeavyZombie313BState& s,const N
    if(!h.crash(z)){s.failed=true;return true;}
   }
  }
- if((k==32||FusionSuperPogo363Kind(k))&&!z->IsDeadOrDying())
+ if((FusionPogoShared41Kind(k))&&!z->IsDeadOrDying())
  {
   if(s.status==14&&!z->mMindControlled&&!s.pogoWait&&!(z->mBoard->mMainCounter&1))
   {Plant* p=nullptr;while(z->mBoard->mPlants.IterateNext(p)){FusionHeavy313BPlant t;if(!h.plantTraits(p,t)){s.failed=true;return true;}if(FusionPogo313BCanPause(Pogo(s),false,z->mRow,shadowX,t)&&GroundBox(z,p,h,true)){s.pogoPaused=true;s.pogoWait=2;z->mVelX=0;break;}}}
-  if(FusionSuperPogo363Kind(k))
+  if(FusionBigPogoShared41Kind(k))
   {
    FusionSuperPogo313BStep step;
-   if(!StepFusionSuperPogo313B(Pogo(s),z->mPhaseCounter*.01f,.01f,axisX,max-2.5f,max,z->mMindControlled,step)){s.failed=true;return true;}
+   const bool revived=FusionJackboxJump41Kind(k)&&GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken].jackboxRevived41;
+   if(!StepFusionSuperPogo313B(Pogo(s),z->mPhaseCounter*.01f,.01f,axisX,max-(k==326?.5f:2.5f),max,z->mMindControlled||revived,step)){s.failed=true;return true;}
    Pogo(s,step.after);z->mPhaseCounter=int(std::lround(step.waitSeconds*100));
    if(step.startJump){Trigger(z,s,h,Param::Jump);z->mVelX=float(-4.25*kFusionBasePixelsX*.01);z->mVelZ=float(6*GetNativeFusionPixelsY(z->mBoard)*.01);}
    if(s.status==20)
@@ -211,14 +224,14 @@ bool DispatchNativeHeavyZombie313BEvent(Zombie* z,NativeHeavyZombie313BState& s,
  case Event::Destroy:h.sourceDie(z,2);return true;
  case Event::FallSound:h.fallSound(z);return true;
  case Event::Bite:h.bite(z);return true;
- case Event::Shoot:return k==216?ShootNativeDrownCatapult343(z,s,h):FusionCatapult343Kind(k)&&Shot(z,s,h);
- case Event::ReplaceBomb:if(k!=216)return false;s.catapultFlags343|=2;return true; // Exact AnimRelodeOver.
- case Event::SetLadder:return k==33&&SetLadder(z,s,h);
- case Event::LandSound:if(k==32||FusionSuperPogo363Kind(k)){auto p=Pogo(s);if(!FusionPogo313BLandSound(p))return false;Pogo(s,p);h.sound(z,109);return true;}return false;
+ case Event::Shoot:return FusionDrownCatapult343Kind(k)?ShootNativeDrownCatapult343(z,s,h):FusionCatapult343Kind(k)&&Shot(z,s,h);
+ case Event::ReplaceBomb:if(!FusionDrownCatapult343Kind(k))return false;s.catapultFlags343|=2;return true; // Exact AnimRelodeOver.
+ case Event::SetLadder:return FusionLadder313BKind(k)&&SetLadder(z,s,h);
+ case Event::LandSound:if(FusionPogoShared41Kind(k)){auto p=Pogo(s);if(!FusionPogo313BLandSound(p))return false;Pogo(s,p);h.sound(z,109);return true;}return false;
  case Event::JumpFail:
-  if(k==32||FusionSuperPogo363Kind(k))
+  if(FusionPogoShared41Kind(k))
   {Plant* p=nullptr;while(z->mBoard->mPlants.IterateNext(p)){FusionHeavy313BPlant t;float x=0,y=0;if(!h.plantTraits(p,t)||!h.sourcePoint(z,"Shadow",x,y))return false;if(FusionPogo313BJumpBlocked(Pogo(s),z->IsDeadOrDying(),z->mRow,x,t)&&GroundBox(z,p,h,false)){if(!h.setAxis(z,t.shadowX+.5f,y))return false;h.sound(z,64);return h.sourceEffect(z,23,1.75f);}}return true;}return false;
- case Event::BigJump:if(!FusionSuperPogo363Kind(k))return false;if(!z->IsDeadOrDying())s.status=20;s.shadowEnabled=false;return true;
+ case Event::BigJump:if(!FusionBigPogoShared41Kind(k))return false;if(!z->IsDeadOrDying())s.status=20;s.shadowEnabled=false;return true;
  case Event::ChangeStatus:if(k!=28)return false;s.status=0;return true;
  case Event::Catch:return k==45&&Catch(z,s,h);
  default:return false;
@@ -229,12 +242,13 @@ bool RootDeltaNativeHeavyZombie313B(Zombie* z,const NativeHeavyZombie313BState& 
  const auto* graph=FindFusionSourceGraph313(Kind(z));if(!graph||state>=graph->stateCount)return false;
  const char* name=graph->states[state].name;bool moving=false;
  const auto k=Kind(z);if(FusionCatapult343Kind(k))moving=(!std::strcmp(name,"walk")||!std::strcmp(name,"walk2")||(k==112&&!std::strcmp(name,"walk1")))&&!s.caltropDying;
- else if(k==33)moving=!std::strcmp(name,"walk")||!std::strcmp(name,"walk2");
- else if(k==32||FusionSuperPogo363Kind(k))moving=s.status==0&&!std::strcmp(name,"walk2");
+ else if(FusionLadder313BKind(k))moving=!std::strcmp(name,"walk")||!std::strcmp(name,"walk2");
+ else if(FusionPogoShared41Kind(k))moving=s.status==0&&!std::strcmp(name,"walk2");
  else if(k==28)moving=!std::strcmp(name,"mine")||!std::strcmp(name,"walk1")||!std::strcmp(name,"landing");
  else if(Gold(k))moving=!std::strcmp(name,"walk")||!std::strcmp(name,"walk2");
  if(!moving||z->mIsEating||z->IsDeadOrDying()){out=0;return true;}
- if(k==112||k==216){double delta=0;if(!SourceRootDelta343(k,state,a,b,delta))return false;out=z->mMindControlled!=s.lookBack?-delta:delta;return true;}
+ if(k==112||FusionDrownCatapult343Kind(k)){double delta=0;if(!SourceRootDelta343(FusionDrownCatapultA41Kind(k)?216:k,state,a,b,delta))return false;out=z->mMindControlled!=s.lookBack?-delta:delta;return true;}
+ if(FusionJackboxJump41Kind(k)){double d=0;if(!SourceRootDelta347(k,state,a,b,d))return false;out=z->mMindControlled!=s.lookBack?-d:d;return true;}
  if(k==209){double d=0;if(!SourceRootDeltaLate363(k,state,a,b,d))return false;out=z->mMindControlled!=s.lookBack?-d:d;return true;}
  return TryGetFusionHeavy313BRootDelta(k,name,{a.loop,a.seconds},{b.loop,b.seconds},z->mMindControlled!=s.lookBack,out);
 }
@@ -244,18 +258,18 @@ bool NativeHeavyZombie313BContact(Zombie* z,NativeHeavyZombie313BState& s,Plant*
  const auto k=Kind(z);
  if(FusionCatapult343Kind(k)||Gold(k)){h.crash(z);return true;}
  FusionHeavy313BPlant t;if(!h.plantTraits(p,t))return true;
- if(k==33&&FusionLadder313BCanSet(s.status,z->mMindControlled,z->IsDeadOrDying(),z->mRow,t))
+ if(FusionLadder313BKind(k)&&FusionLadder313BCanSet(s.status,z->mMindControlled,z->IsDeadOrDying(),z->mRow,t))
  {s.targetPlantUID=z->mBoard->mPlants.DataArrayGetID(p);Trigger(z,s,h,Param::Ladder);return true;}
  if(k==28&&s.status==12&&t.row==z->mRow)
  {std::vector<uint16_t> contents;if((t.kind==911||t.kind==922)&&!h.magnetContents(p,contents)){s.failed=true;return true;}if(FusionMiner313BPlantSurprises(t.kind,contents))NativeMiner313BAxeLost(z,s,false,h);return true;}
  if(s.status==0)h.contact(z,true);return true;
 }
 bool NativeHeavyZombie313BLoseLadder(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie313BHooks& h)
-{if(Kind(z)!=33)return false;if(!Authority(z))return true;s.status=0;s.ladderVisible=false;z->mShieldType=SHIELDTYPE_NONE;Trigger(z,s,h,Param::LoseLadder);CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::LadderSecondRemoved);return true;}
+{if(!FusionLadder313BKind(Kind(z)))return false;if(!Authority(z))return true;s.status=0;s.ladderVisible=false;z->mShieldType=SHIELDTYPE_NONE;Trigger(z,s,h,Param::LoseLadder);CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::LadderSecondRemoved);return true;}
 bool NativeHeavyZombie313BLoseJumper(Zombie* z,NativeHeavyZombie313BState& s,int reason,const NativeHeavyZombie313BHooks& h)
 {
- const auto k=Kind(z);if(k!=32&&!FusionSuperPogo363Kind(k))return false;if(!Authority(z))return true;
- if(FusionSuperPogo363Kind(k)&&s.status==20){float x=0,y=0,land=0;if(!h.sourcePoint(z,"axis",x,y)||!h.landY(z->mBoard,x,z->mRow,land)||!h.setAxis(z,x,land)){s.failed=true;return true;}}
+ const auto k=Kind(z);if(!FusionPogoShared41Kind(k))return false;if(!Authority(z))return true;
+ if(FusionBigPogoShared41Kind(k)&&s.status==20){float x=0,y=0,land=0;if(!h.sourcePoint(z,"axis",x,y)||!h.landY(z->mBoard,x,z->mRow,land)||!h.setAxis(z,x,land)){s.failed=true;return true;}}
  auto p=Pogo(s);FusionPogo313BLoseJumper(p,k,z->IsDeadOrDying(),reason);Pogo(s,p);z->mVelX=z->mVelZ=0;z->mHasObject=false;Trigger(z,s,h,Param::Walk);return true;
 }
 bool NativeMiner313BAxeLost(Zombie* z,NativeHeavyZombie313BState& s,bool natural,const NativeHeavyZombie313BHooks& h)

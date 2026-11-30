@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1203,
+  "role": "preview",
+  "prefab": "Resources/Plants/SmallPuff/CornPuff/CornPuffpreview.prefab",
+  "output": "models/6ce2a7166cfaf3b4e8626ad4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9daf8e7f646de4fc6434ee877d7229a6b6806d86186827717e14c77fdd72a036",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.22397330007515848
+}

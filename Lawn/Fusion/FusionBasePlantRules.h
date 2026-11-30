@@ -6,12 +6,17 @@
 namespace LawnFusion
 {
 struct FusionShooterTimingProfile;
+// Exact ordinary BucketPlant root cohort; source admission stays at the caller.
+inline bool FusionSource41BucketPlant(uint16_t kind)
+{return (kind>=212&&kind<=216)||kind==224||kind==225;}
 struct FusionFumeProfile
 {
     uint16_t kind;
     int coldLevelsAfterDamage;
     bool hypnotize;
 };
+inline bool SourceDerivedFume41Kind(uint16_t k){return k==1193||k==1291||k==1362||k==1393||k==1395||k==1428||k==1492;}
+const FusionShooterTimingProfile* FindSourceDerivedFume41Timing(uint16_t kind,bool alternate=false);
 const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind);
 // Exact shared SmallPuff class cohort; caller owns source41 admission.
 bool FusionSource41SmallPuffPlant(uint16_t kind);

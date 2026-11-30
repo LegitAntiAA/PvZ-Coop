@@ -110,7 +110,7 @@ struct Recipient
 bool Recipients(Board* b,const NativeJackbox300Explosion& e,std::vector<Recipient>& out,std::string* error,bool common=false)
 {
     if(!(common?IsNativeSourceWorld313(b):World(b))||!std::isfinite(e.centerX+e.centerY+e.shadowX+e.shadowY)||e.row<0||e.row>=GetNativeFusionRowCount(b)||
-        !e.ownerId||!e.ownerToken||(common?!FindFusionZombieProfile(e.sourceKind):!FusionJackbox300Kind(e.sourceKind)))return Reject("Invalid Jackbox source explosion/world.",error);
+        e.capturedZombieDamage41<0||e.capturedPlantDamage41<0||!e.ownerId||!e.ownerToken||(common?!FindFusionZombieProfile(e.sourceKind):!FusionJackbox300Kind(e.sourceKind)))return Reject("Invalid Jackbox source explosion/world.",error);
     std::vector<Recipient> planned;
     if(!e.controlled)
     {
@@ -131,7 +131,7 @@ bool Recipients(Board* b,const NativeJackbox300Explosion& e,std::vector<Recipien
         if(!data)return Reject("Jackbox source explosion world contains an untyped NPC.",error);
         if(ZombieRecipient(z,e))
         {
-            if(!CanApplyNativeJackbox309Charred(z,1800,error))return false;
+            if(!CanApplyNativeJackbox309Charred(z,e.capturedZombieDamage41,error))return false;
             planned.push_back({b->mZombies.DataArrayGetID(z),z->mNetId,false});
         }
         // This source branch exists only for an uncontrolled explosion.
@@ -188,14 +188,16 @@ bool Explode(Board* b,const NativeJackbox300Explosion& e,bool common=false,int s
     SpawnNativeSourceEffect269(b,42,e.centerX,e.centerY,e.renderOrder+1,true);
     b->ShakeBoard(3,3); // Existing native board-shake presentation adaptation.
     LawnNet::NetTrace("Fusion Jackbox309 explosion id=%u token=%u kind=%u row=%d controlled=%d recipients=%zu sourceRadius=2 x=%.9g y=%.9g",e.ownerId,e.ownerToken,e.sourceKind,e.row,e.controlled?1:0,targets.size(),e.centerX,e.centerY);
-    auto* app=b->mApp;
+    auto* app=b->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
     for(const auto& target:targets)
     {
-        if(app->mBoard!=b)return true;
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
         if(target.plant)
         {
             auto* p=b->mPlants.DataArrayTryToGet(target.generation);
-            if(p&&p->mNetId==target.id&&PlantRecipient(p,e))ApplyNativeSourcePlantDamage(p,1000000,sourcePlantDamageType);
+            if(p&&p->mNetId==target.id&&PlantRecipient(p,e)){ApplyNativeSourcePlantDamage(p,e.capturedPlantDamage41,sourcePlantDamageType);
+             if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+             p=b->mPlants.DataArrayTryToGet(target.generation);if(p&&p->mNetId==target.id&&e.plantAfter41)e.plantAfter41(p);}
         }
         else
         {
@@ -207,7 +209,7 @@ bool Explode(Board* b,const NativeJackbox300Explosion& e,bool common=false,int s
                 {d->health=(std::min)(d->health+3200.f,float(z->mBodyMaxHealth));z->mBodyHealth=NativeSourceZombieLivenessHealth(d->health);}
                 continue; // Source changes NO phase/part/beforeDying/death flags.
             }
-            if(z&&z->mNetId==target.id&&ZombieRecipient(z,e)&&!ApplyNativeJackbox309Charred(z,1800))
+            if(z&&z->mNetId==target.id&&ZombieRecipient(z,e)&&!ApplyNativeJackbox309Charred(z,e.capturedZombieDamage41))
                 return false;
         }
     }
@@ -328,7 +330,7 @@ bool CanSpawnNativeJackbox309(Board* b,uint16_t kind,std::string* error)
 }
 bool CanEmitNativeSourceZombieExplosion343(Board* b,const NativeJackbox300Explosion& e,std::string* error,int sourcePlantDamageType)
 {
- std::vector<Recipient> targets;return (sourcePlantDamageType==0||sourcePlantDamageType==2)&&IsNativeSourceWorld313(b)&&!b->mApp->NetIsClient()&&
+ std::vector<Recipient> targets;return (sourcePlantDamageType==0||sourcePlantDamageType==2||sourcePlantDamageType==16||sourcePlantDamageType==21)&&IsNativeSourceWorld313(b)&&!b->mApp->NetIsClient()&&
   LawnNet::NetSourceSound284Ready(b->mApp,43)&&EnsureNativeSourceEffect269(b,42,error)&&Recipients(b,e,targets,error,true);
 }
 bool EmitNativeSourceZombieExplosion343(Board* b,const NativeJackbox300Explosion& e,int sourcePlantDamageType)

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1061,
+  "role": "preview",
+  "prefab": "Resources/Plants/Caltrop/FireSpike/FireSpikepreview.prefab",
+  "output": "models/9bf05f6fb6073c1c2bf2d4a3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "978b670dd6a71065f55c4eda1a415c21e98218a1dabfebdc55d51a81604a5eed",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.7269247998483479
+}

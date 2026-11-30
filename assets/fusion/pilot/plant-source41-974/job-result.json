@@ -1,0 +1,34 @@
+{
+  "domain": "plant",
+  "kind": 974,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Magnetshroom/UltimateSunMagnet/UltimateSunMagnetprefab.prefab",
+  "output": "models/897e388d19702ae330783f45",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 27,
+    "4": 27,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 19,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "f742c884e666a9b561d554c5e810267244d1b91ff03f45cd80950e6553d6df2f",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 27,
+  "sprites": 19,
+  "clips": 1,
+  "sourceInputs": 47,
+  "textureLinks": 1,
+  "seconds": 2.303200799971819
+}

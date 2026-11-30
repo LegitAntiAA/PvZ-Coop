@@ -1,0 +1,39 @@
+{
+  "domain": "plant",
+  "kind": 1081,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Starfruit/LanternStar/LanternStarprefab.prefab",
+  "output": "models/eb2017c99476384028af40ea",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 16,
+    "4": 16,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 8,
+    "198": 1,
+    "199": 1
+  },
+  "status": "Unbound",
+  "modelSha256": "0250b30ece9395d164eaf35857ed90d39fda5eba3720676d6031d97e7fccb4ac",
+  "ignoredBindings": [
+    "Starfruit_body/Garlic_stink1",
+    "Starfruit_body/Garlic_stink2",
+    "Starfruit_body/Garlic_stink3",
+    "Starfruit_body/Garlic_stink4"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 16,
+  "sprites": 8,
+  "clips": 2,
+  "sourceInputs": 29,
+  "textureLinks": 0,
+  "seconds": 2.272036099806428
+}

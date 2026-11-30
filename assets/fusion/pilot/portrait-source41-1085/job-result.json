@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1085,
+  "role": "preview",
+  "prefab": "Resources/Plants/Starfruit/CactusStar/CactusStarpreview.prefab",
+  "output": "models/2909188147da517ee3e87e30",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "35e7e82eb7f74ce28433e0a9c81c874743d8b27443543cb95ef28fa13c9fdde4",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 1.2138978000730276
+}

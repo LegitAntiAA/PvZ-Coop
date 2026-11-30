@@ -36,6 +36,8 @@ constexpr FusionStraightProjectileProfile profiles[] = {
         .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {154, PROJECTILE_PEA, 60, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
+    {110, PROJECTILE_PEA, 50, kFusionCherryProjectilePixelsPerTick, 2000, true,
+        .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {206, PROJECTILE_PEA, 60, kFusionCherryProjectilePixelsPerTick, 2000, true,
         .4*pixelsX, .4*pixelsY, 0, 0, true, 0},
     {175, PROJECTILE_PEA, 30, kFusionCherryProjectilePixelsPerTick, 2000, true,
@@ -53,13 +55,14 @@ constexpr FusionStraightProjectileProfile profiles[] = {
 
 bool FusionSource41SharedProjectile(uint16_t kind)
 {
+    if(kind==110)return FusionUsesSource41Plant(1199);
     if(kind==177)return FusionUsesSource41Plant(1385)||FusionUsesSource41Plant(1386)||FusionUsesSource41Plant(1387)||FusionUsesSource41Plant(1388)||FusionUsesSource41Plant(1328);
     return kind==175 ? FusionUsesSource41Plant(1319)||FusionUsesSource41Plant(1320)||FusionUsesSource41Plant(1321)||FusionUsesSource41Plant(1322) :
         kind==227 && FusionUsesSource41Plant(1412);
 }
 bool FusionSource41SharedProjectilePhaseValid(uint16_t kind,uint8_t phase,ProjectileMotion motion)
 {
-    if(kind==177)return ((phase==0||phase==2)&&motion==MOTION_STRAIGHT)||
+    if(kind==177||kind==110)return ((phase==0||phase==2)&&motion==MOTION_STRAIGHT)||
         (phase==1&&motion==MOTION_BACKWARDS)||((phase==3||phase==4)&&motion==MOTION_THREEPEATER);
     if(kind==175)return ((phase==0||phase==2)&&motion==MOTION_STRAIGHT)||
         (phase==1&&motion==MOTION_BACKWARDS);

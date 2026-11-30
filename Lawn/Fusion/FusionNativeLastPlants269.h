@@ -5,6 +5,12 @@
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
+bool SetNativeSourceGold41(Zombie*);
+bool QueueNativeSourceGoldCurse41(Board*);
+void NativeSourceNaturalGoldLeader41(Zombie*,int actualSourceWave);
+void UpdateNativeSourceGoldCurse41(Zombie*);
+void NativeSourceGoldDeath41(Zombie*);
+bool ApplyNativeSourceGoldHypno938(Plant*);
 // Root binds real source mode/Travel state; unavailable factories remain gates.
 bool NativeLastPlants269Advanced(const Plant*,unsigned trait);
 bool NativeLastPlants269Shooting(const Board*);

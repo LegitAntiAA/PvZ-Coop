@@ -1,0 +1,29 @@
+{
+  "domain": "zombie",
+  "kind": 329,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Kirov_c.prefab",
+  "output": "models/aa8f6a4c30a9636e99d208f2",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 12,
+    "4": 12,
+    "50": 1,
+    "95": 1,
+    "61": 1,
+    "114": 1,
+    "212": 11
+  },
+  "status": "StrictArt",
+  "modelSha256": "ccff9b380b497c747285519aec2d504a12bbf0f92f9b6fd762d861977afee214",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 12,
+  "sprites": 11,
+  "clips": 5,
+  "sourceInputs": 41,
+  "textureLinks": 1,
+  "seconds": 1.315687300171703
+}

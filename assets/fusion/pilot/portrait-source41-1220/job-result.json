@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1220,
+  "role": "preview",
+  "prefab": "Resources/Plants/SpruceShooter/SuperSpruce/SuperSprucepreview.prefab",
+  "output": "models/11b17c04efab2c38e31fa58c",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "281d5248eef4267f3725e3f54be2041bce1d88d50a639a0e1d0a1c0ccacefa74",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.35371610010042787
+}

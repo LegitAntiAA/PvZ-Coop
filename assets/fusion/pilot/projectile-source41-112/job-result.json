@@ -1,0 +1,73 @@
+{
+  "id": 112,
+  "enumName": "Bullet_smallKernal",
+  "binding": {
+    "id": 112,
+    "enumName": "Bullet_smallKernal",
+    "resourceKey": "Bullet/Prefabs/Bullet_smallKernal",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_smallKernal.prefab",
+    "prefabSha256": "25a746769204e13de5265d3c26405f01b6c2ab83815ad5fb2dca7c83f2e33960",
+    "prefabGuid": "2e9a8b1d24aac424789ad417b2a98577",
+    "rootBindings": [
+      {
+        "className": "Bullet_kernal",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "a021c67192e7c699dff7ab3364b7209b",
+        "script": "Scripts/Assembly-CSharp/Bullet_kernal.cs",
+        "scriptSha256": "cc6ae564714565acc02040423092f344a50f748aa792f258984c225a5eaa09d3",
+        "scriptMetaSha256": "04e47b9166026743e0baefdaaf99111399ae5c33514ee85e80cc9148f2894026",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_kernal",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/112",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "b3dcde13a686f791b7898dc6cca4310ecd22c30b09a061149bae559c471172f3",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_smallKernal",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.2,
+        "y": 0.2,
+        "z": 0.2
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.03343349997885525
+}

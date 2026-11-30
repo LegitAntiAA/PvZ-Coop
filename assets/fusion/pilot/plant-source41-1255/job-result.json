@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1255,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Blover/NutBlover/NutBloverprefab.prefab",
+  "output": "models/b486886eddd0efa0dfb2c5ce",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 8,
+    "4": 8,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 7
+  },
+  "status": "StrictArt",
+  "modelSha256": "1a23bd93a6f42fb480382430b844691f240410e75076a2b0b3c24a03a8abfb86",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 8,
+  "sprites": 7,
+  "clips": 1,
+  "sourceInputs": 23,
+  "textureLinks": 1,
+  "seconds": 0.8054232001304626
+}

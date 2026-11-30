@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1431,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SeaShroom/TorchSeaShroom/FireSeaShroomprefab.prefab",
+  "output": "models/4571a1a6ecd68cb34c7a8453",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "b725884a9624295037f5a9f143d8f695d1d571c73fe5dee2dc721d1c6faa336c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 8,
+  "clips": 2,
+  "sourceInputs": 25,
+  "textureLinks": 0,
+  "seconds": 0.4595524000469595
+}

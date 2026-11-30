@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 308,
+  "role": "runtime",
+  "prefab": "Resources/Plants/TallNut/UltimateTallNut/BedRockTallNutprefab.prefab",
+  "output": "models/97e83410f7c9802421bfcdd3",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 2
+  },
+  "status": "StrictArt",
+  "modelSha256": "269886db42dd7d9f2086dc13d9863e46589c7c8c6965bf126f1b7d83fc82f0b7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 2,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 0.1734829000197351
+}

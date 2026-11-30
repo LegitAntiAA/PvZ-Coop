@@ -33,10 +33,23 @@ bool ShooterStatus(int status)
 }
 }
 
+const FusionShooterTimingProfile* FindSourceDerivedFume41Timing(uint16_t k,bool alternate)
+{
+ constexpr static double event[]={double(.35f)},air[]={double(.33333334f)},kelp[]={0,double(.5f),1};
+ static const FusionShooterTimingProfile rows[]={
+ {1193,1.5f,event,1,1,true,65535,"shoot","Shoot",0},
+ {1291,1.5f,event,1,1,true,65535,"shoot","Shoot",0},
+ {1362,1.5f,event,1,1,true,65535,"shoot","Shoot",0},
+ {1393,1.5f,event,1,1,true,65535,"shoot","Shoot",0},{1428,1.5f,event,1,1,true,65535,"shoot","Shoot",0},{1492,1.5f,event,1,1,true,65535,"shoot","Shoot",0}};
+ static const FusionShooterTimingProfile triple{1395,3.f,kelp,1.5,1.5,true,65535,"f(x)=sinx","Shoot",0};
+ if(k==1395)return &triple;
+ static const FusionShooterTimingProfile up{1393,1.5f,air,1,double(.8333333f),true,65535,"shoot2","Shoot",0};
+ if(k==1393&&alternate)return &up;for(const auto&p:rows)if(p.kind==k)return &p;return nullptr;
+}
 const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind)
 {
     if(FusionUsesSource41Plant(kind)) {
-        static constexpr FusionFumeProfile additional[]={{1158,0,false},{1172,0,false}};
+        static constexpr FusionFumeProfile additional[]={{1158,0,false},{1172,0,false},{1193,0,false},{1291,0,false},{1362,0,false},{1393,0,false},{1395,0,false},{1428,0,false},{1492,0,false}};
         for(const auto& p:additional)if(p.kind==kind)return &p;
     }
     for (const auto& profile:fumeProfiles) if (profile.kind==kind) return &profile;
@@ -44,6 +57,7 @@ const FusionFumeProfile* FindFusionFumeProfile(uint16_t kind)
 }
 const FusionShooterTimingProfile* FindFusionBaseTimingProfile(uint16_t kind)
 {
+    if(FusionUsesSource41Plant(kind)&&SourceDerivedFume41Kind(kind))return FindSourceDerivedFume41Timing(kind);
     if (FusionSource41SmallPuffPlant(kind) || FindFusionFumeProfile(kind))
         if (const auto* profile=FindFusionSource41ShooterTimingProfile(kind)) return profile;
     if(kind==19)return &seaPuffTiming;

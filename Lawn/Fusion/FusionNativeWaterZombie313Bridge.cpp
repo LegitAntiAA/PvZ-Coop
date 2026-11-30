@@ -73,14 +73,14 @@ bool Resources(Board* b,uint16_t kind,std::string* error)
         std::none_of(tracks.begin(),tracks.end(),[&](const char* old){return !std::strcmp(old,clip.nativeTrack);}))tracks.push_back(clip.nativeTrack);}
     const auto carrier=kind==16?ZOMBIE_ZAMBONI:ZOMBIE_NORMAL;
     if(tracks.empty()||!Definition(GetZombieDefinition(carrier).mReanimationType,tracks,error))return false;
-    const char* aux[]={"anim_walk"};if(kind!=20&&!Definition(REANIM_ZOMBIE,aux,error))return false;
+    const char* aux[]={"anim_walk"};if(!FusionDrown313Kind(kind)&&!Definition(REANIM_ZOMBIE,aux,error))return false;
     const auto sound=[&](uint16_t id){return LawnNet::NetSourceSound284Ready(b->mApp,id)||Reject("Water313 genuine sound unavailable: "+std::to_string(id),error);};
     // All own callback resources are prepared before the source startup draws.
     if(kind==16)
     {for(uint16_t id:std::array<uint16_t,7>{8,9,43,72,73,76,77})if(!sound(id))return false;
         return EnsureNativeSourceEffect269(b,34,error);}
     if(FusionWaterShooter343Kind(kind)&&!EnsureNativeWaterShoot343Resources(b,kind,error))return false;
-    if(kind==20)
+    if(FusionDrown313Kind(kind))
     {return sound(3)&&sound(4)&&EnsureNativeDrownWeapon313Visuals(b,error);}
     if(!EnsureNativeSourceAnimated317(b,3,0,error)||!EnsureNativeSourceEffect269(b,32,error)||!sound(75))return false;
     if(FusionDolphin343Kind(kind))
@@ -91,7 +91,7 @@ bool Prepare(Zombie* z,NativeWaterZombie313Operation operation,std::string* erro
 {
     if(!Host(z)||!Resources(z->mBoard,Kind(z),error))return false;
     if(operation==NativeWaterZombie313Operation::Initialize)
-        return Pool(z->mBoard,0,Kind(z)==20?0:FusionWaterShooter343Kind(Kind(z))?2:1,error);
+        return Pool(z->mBoard,0,FusionDrown313Kind(Kind(z))?0:FusionWaterShooter343Kind(Kind(z))?2:1,error);
     if(operation==NativeWaterZombie313Operation::Splash)return EnsureNativeSourceAnimated317(z->mBoard,3,1,error);
     // Death has no OWN gameplay descendants in any of these five families.
     // Existing source particle capacity drops are cosmetic, not callback replay.
@@ -188,7 +188,7 @@ void DriverContacts(Zombie* z)
         {ApplyNativeSourcePlantDamage(p,tough||slippery?500:1000,0);if(app->mBoard!=b)return;
             z=b->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)return;
             z->mPosX+=float(kFusionBasePixelsX);z->mX=int(z->mPosX);LawnNet::NetPlaySourceSound284(app,uint16_t(RandRangeInt(72,73)),.5f);}
-        else {(void)RandRangeInt(8,9);p->Squish();}
+        else {(void)RandRangeInt(8,9);p->Squish(z);}
         if(app->mBoard!=b)return;z=b->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)return;
     }
     for(uint32_t target:enemies)
@@ -213,9 +213,9 @@ const NativeWaterZombie313Hooks& GetNativeWaterZombie313Hooks()
 bool EnsureNativeWaterZombie313Resources(Board* b,uint16_t kind,std::string* error)
 {return Resources(b,kind,error);}
 bool CanSpawnNativeWaterZombie313(Board* b,uint16_t kind,int row,bool controlled,std::string* error)
-{return NativeWaterZombie313WorldValid(b,kind,row,error,controlled)&&Resources(b,kind,error)&&Pool(b,1,kind==20?1:FusionWaterShooter343Kind(kind)?3:2,error);}
+{return NativeWaterZombie313WorldValid(b,kind,row,error,controlled)&&Resources(b,kind,error)&&Pool(b,1,FusionDrown313Kind(kind)?1:FusionWaterShooter343Kind(kind)?3:2,error);}
 bool CanAllocateNativeWaterZombie313Batch(Board* b,std::span<const uint16_t> kinds,std::string* error)
-{size_t clocks=0;for(uint16_t k:kinds){if(!Resources(b,k,error))return false;clocks+=k==20?1:FusionWaterShooter343Kind(k)?3:2;}return Pool(b,kinds.size(),clocks,error);}
+{size_t clocks=0;for(uint16_t k:kinds){if(!Resources(b,k,error))return false;clocks+=FusionDrown313Kind(k)?1:FusionWaterShooter343Kind(k)?3:2;}return Pool(b,kinds.size(),clocks,error);}
 bool InitializeNativeWaterZombie313Actor(Zombie* z)
 {
     if(!z||!FusionWaterZombie313Kind(Kind(z))||!Resources(z->mBoard,Kind(z),nullptr))return false;

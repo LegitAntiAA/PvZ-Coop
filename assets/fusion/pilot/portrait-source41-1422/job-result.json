@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1422,
+  "role": "preview",
+  "prefab": "Resources/Plants/PotatoMine/TorchMine/FireMinepreview.prefab",
+  "output": "models/d31c1c86ce100ba1f178487d",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "02d54fbe49b000e7793e94c2504020c5cca92cd66180fb941953b4387c0343fc",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.16159549984149635
+}

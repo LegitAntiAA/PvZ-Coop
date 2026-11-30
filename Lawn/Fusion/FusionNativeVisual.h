@@ -7,6 +7,7 @@
 #include <memory>
 #include <span>
 #include <string>
+#include <vector>
 
 class Board;
 class Coin;
@@ -82,12 +83,14 @@ public:
     bool CapturedPlantNode314(uint16_t,const FrozenSourcePose314&,const CapturedMatrix314&,const char*,float&,float&,bool&) const;
     bool CollectCapturedPlantMasks314(Sexy::Graphics*,uint16_t,const FrozenSourcePose314&,const CapturedMatrix314&,std::vector<FusionAnimationMask>&) const;
 
+    bool PlantRootBoxes41(const Plant*,std::vector<FusionAnimationBoxCollider303>&) const;
     bool GetPlantNodePoint(const Plant* plant,const char* path,float& x,float& y) const;
     bool GetPlantNodeActivity(const Plant*,const char* path,bool& active) const;
     bool GetPlantNodeTransform(const Plant* plant,const char* path,std::array<float,6>& out) const;
     bool DrawPumpkinBack(Sexy::Graphics* graphics, Plant* pumpkin) const;
     bool DrawProjectile(Sexy::Graphics* graphics, Projectile* projectile) const;
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
+    bool SourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint = false) const;
     bool DrawField(Sexy::Graphics* graphics, Board* board, bool useClassicArt);
     void UpdateChooserPreview(Board* board);
@@ -113,6 +116,7 @@ bool EnsureNativeProjectileVisuals(Board* board, uint16_t kind, std::string* err
 bool InitializeNativeSource41ProjectileAnimation(Projectile*,uint16_t kind);
 bool GetNativeSource41ProjectileRect(const Projectile*,Sexy::Rect&);
 bool GetNativeSnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&);
+bool GetNativeSourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&);
 bool EnsureNativePortraitVisuals(Board* board, uint16_t kind, std::string* error = nullptr);
 // Main resource thread, once per rendered frame, outside Draw/snapshot mutation.
 // Intro/paused only: one complete resource per call, selected directed recipes only.
@@ -133,6 +137,8 @@ bool GetNativeFusionPlantOverlayOrder(Plant*,int& order);
 void ConfirmNativeFusionPlantOverlayQueued(Plant*);
 bool DrawNativeFusionPlantOverlay(Sexy::Graphics*,Plant*);
 // Board coordinates from the actual current source pose, shared with Draw.
+// Native world-pixel corners from the actual root Collider2D components.
+bool GetNativeSourcePlantRootBoxes41(const Plant*,std::vector<FusionAnimationBoxCollider303>&);
 bool GetNativeSourcePlantNodePoint(const Plant* plant,const char* path,float& x,float& y);
 bool GetNativeSourcePlantNodeActivity(const Plant*,const char* path,bool& active);
 // Board=(a*x+c*y+tx,b*x+d*y+ty), input is parent-local source units.

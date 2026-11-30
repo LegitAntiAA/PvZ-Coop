@@ -111,7 +111,7 @@ bool Ready(const Pair& p,SourceEatReaction41 reaction)
     case SourceEatReaction41::MindControlDie:
     case SourceEatReaction41::MindControl:
         return KnownControl(p,FusionControlOperation41::SetMindControl);
-    case SourceEatReaction41::Kelp5:return false; // No source SetKelped5 backend yet.
+    case SourceEatReaction41::Kelp5:return NativeSourceDamage41WorldSupported(p.board);
     }
     return false;
 }
@@ -121,6 +121,7 @@ bool Prepare(Zombie* z,Plant* p,Pair& pair,SourceEatReaction41& reaction)
     // campaign profile excludes its Eve writer; dynamic-garlic worlds stay
     // unbound rather than substituting a tag or inventing a network field.
     if(!Capture(z,p,pair))return false;
+    if(pair.plantKind==1181){reaction=SourceEatReaction41::Garlic;return Ready(pair,reaction);}
     if(pair.plantKind==1045){
         // Keep the generated symbolic classifier held. This native binding
         // explicitly implements the independently inventoried bool store.
@@ -185,7 +186,9 @@ NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& dam
                 LawnNet::NetTrace("SMOKE_EAT41_APPLY role=host plant=%u token=%u biter=%u biterToken=%u reaction=MindControlDie result=ActorsRetired control=0 plantDieReason=0 MC=%d mode=0 validation=0",plantId,pair.plantToken,zombieId,pair.zombieToken,friendly?1:0);
         }
         return pair.Current()?NativeSourceEatResult41::SkipBite:NativeSourceEatResult41::ActorsRetired;
-    case SourceEatReaction41::Kelp5:return NativeSourceEatResult41::Unbound;
+    case SourceEatReaction41::Kelp5:
+        if(!SetNativeSourceKelped41(z,5.f,false))return NativeSourceEatResult41::SkipBite;
+        return pair.Current()?NativeSourceEatResult41::ContinueBite:NativeSourceEatResult41::ActorsRetired;
     }
     return NativeSourceEatResult41::Unbound;
 }

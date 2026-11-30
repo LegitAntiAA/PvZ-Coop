@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 924,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/SuperHypno/UltimateHypno/UltimateHypnoprefab.prefab",
+  "output": "models/d95df7115a33a4b11adefb71",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 19
+  },
+  "status": "StrictArt",
+  "modelSha256": "88c324c58d6319a97c434b27021094b521ba763456a9747bc3de05023220c5af",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 19,
+  "clips": 8,
+  "sourceInputs": 81,
+  "textureLinks": 1,
+  "seconds": 2.740140800131485
+}

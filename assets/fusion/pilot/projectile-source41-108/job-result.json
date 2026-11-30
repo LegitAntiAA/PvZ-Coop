@@ -1,0 +1,72 @@
+{
+  "id": 108,
+  "enumName": "Bullet_redIronPea",
+  "binding": {
+    "id": 108,
+    "enumName": "Bullet_redIronPea",
+    "resourceKey": "Bullet/Prefabs/Bullet_redIronPea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_redIronPea.prefab",
+    "prefabSha256": "04ec8b83a64addf8527247cb8e91263fcfe078dd9ec7d7e4e036cf880a8edb49",
+    "prefabGuid": "4e422535730683242a6f31e1f5c9a2f4",
+    "rootBindings": [
+      {
+        "className": "Bullet_ironPea",
+        "parentClass": "Bullet",
+        "scriptGuid": "f1edd69494563554bd642cb02b5dffa8",
+        "script": "Scripts/Assembly-CSharp/Bullet_ironPea.cs",
+        "scriptSha256": "a3503df8bd7df0f2d2963597451b884f46a62c2ac0b9e969548431ded242d731",
+        "scriptMetaSha256": "f38403afa5f833c3f4bc86cc1cdc9ed77f320be9e8247709bd17f8be0a16a434",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_ironPea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/108",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "9686e6ac8262e90a41ab56c12d03707309c316a2c0cd1e8693414ec9e02f092e",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_redIronPea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.04981229989789426
+}

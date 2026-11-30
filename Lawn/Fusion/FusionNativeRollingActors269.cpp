@@ -132,7 +132,8 @@ uint16_t GetNativeRollingActor269ArtworkKind(const Plant* p)
 {const auto* s=GetNativeRollingActor269State(p);return s?s->factoryKind:65535;}
 bool InitializeNativeWheat269(Plant* p)
 {
-    const auto* d=GetNativePlantData(p);if(!d||d->kind!=253)return false;
+    const auto* d=GetNativePlantData(p);if(d&&FusionUsesSource41Plant(d->kind)&&SourceWheat41Kind(d->kind))return InitializeNativeSourceWheat41(p);
+    if(!d||d->kind!=253)return false;
     if(!Host(p))return true;if(!NativeWheat269ReplacementReady(p->mBoard))return false;
     auto* s=EditNativeWheat269State(p,true);if(!s)return false;
     *s={};s->isFromWheat=true;s->wheatTime=FusionWheat269InitialTime(NativeWheat269SpecialMode(p->mBoard));return true;
@@ -145,7 +146,8 @@ bool MarkNativeWheat269Replacement(Plant* p)
 }
 bool UpdateNativeWheat269(Plant* p)
 {
-    auto* s=EditNativeWheat269State(p);if(!s||!s->isFromWheat)return false;
+    auto* s=EditNativeWheat269State(p);if(s&&s->source41)return UpdateNativeSourceWheat41(p);
+    if(!s||!s->isFromWheat)return false;
     if(!Playing(p)||p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||s->lastTick==p->mBoard->mMainCounter)return false;
     s->lastTick=p->mBoard->mMainCounter;
     float after=s->wheatTime;bool transform=after>31.f;

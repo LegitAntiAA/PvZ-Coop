@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1165,
+  "role": "preview",
+  "prefab": "Resources/Plants/GatlingPea/SuperSnowGatling/SuperSnowGatlingpreview.prefab",
+  "output": "models/71ac25d24c28629f3d8dfed7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "c3983478bd9969d0b772ab27689336971dd9be18762edc379107fe18cf257af6",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19545380002819002
+}

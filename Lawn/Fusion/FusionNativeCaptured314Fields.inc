@@ -38,7 +38,7 @@ template<class IO>void Fields(IO& io,FusionAnimationDrawOptions::SpriteReplaceme
 {Fields(io,v.nodePath);Fields(io,v.spriteGuid);io.F32(v.scaleX);io.F32(v.scaleY);io.F32(v.scaleZ);io.Bool(v.overrideScale);}
 template<class IO>void Fields(IO& io,CapturedSourceOptions314& v)
 {
-    io.Bool(v.rootFlipX);for(auto& c:v.colorMultiplierRGBA)io.I32(c);io.F32(v.attackSpeed);Fields(io,v.spritePathPrefix);
+    io.F32(v.rootScaleMultiplier);io.Bool(v.rootFlipX);for(auto& c:v.colorMultiplierRGBA)io.I32(c);io.F32(v.attackSpeed);Fields(io,v.spritePathPrefix);
     CapturedList314(io,v.spriteEnabledOverrides);CapturedList314(io,v.spriteSortingOverrides);
     CapturedList314(io,v.sortingGroupOverrides);CapturedList314(io,v.maskSortingOverrides);
     CapturedList314(io,v.hiddenNodePaths);CapturedList314(io,v.nodeActivityOverrides);

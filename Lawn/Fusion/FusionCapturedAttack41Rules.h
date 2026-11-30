@@ -1,23 +1,43 @@
 #pragma once
+#include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCatalog.h"
+#include "FusionSourceSpruce41Rules.h"
 #include "FusionShooterTiming.h"
 #include "FusionLobberRules.h"
 #include "FusionGeneratedKernel41Rules.h"
 #include "FusionGeneratedLobber41Rules.h"
 #include "FusionSourceStar41Rules.h"
 #include "FusionSourceDoomShooter41Rules.h"
+#include "FusionSourceCannon41Rules.h"
 #include "FusionSplitShooterRules.h"
 namespace LawnFusion {
 inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
-    switch(k){case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
-    return SourceStar41CoreProjectile(k)||SourceDoomProjectile41Kind(k)||FindGeneratedKernel41(k)||FindGeneratedLobber41(k)||FusionSource41LobberProjectile(k);
+    if(SourceSpruce41Projectile(k))return true;
+    switch(k){case 51:case 4:case 5:case 6:case 168:case 178:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
+    return SourceCannon41Projectile(k)||SourceStar41CoreProjectile(k)||SourceDoomProjectile41Kind(k)||FindGeneratedKernel41(k)||FindGeneratedLobber41(k)||FusionSource41LobberProjectile(k);
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
-    if(from<0||from==1425||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
+    if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
+    if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
+    if(from==1425&&k==0)return true;
+    if((from==1168&&k==0)||(from==1165&&(k==15||k==97)))return true;
+    if(from==1161&&k==0)return true;
+    if(from==919&&k==87)return true;
+    if(from==927&&k==93)return true;
+    if(from==249&&k==51)return true;
+    if(from==1081&&(k==39||k==40))return true;
+    if(from==1013&&k>=4&&k<=6)return true;
+    if(SourceShooterGroup41Origin(from,k))return true;
+    if(from==1492&&k==263)return true;
+    if(from==1348&&k==8)return true;
+    if(from==924&&k==14)return true;
+    if(from==1042&&k==22)return true;
+    if(from==1377&&(k==29||k==115))return true;
+    if(SourceCannon41Kind(uint16_t(from))&&SourceCannon41Payload(uint16_t(from))==k)return true;
     if((from==1105||from==1107)&&k==97)return true;
     if(const auto*p=FindFusionSource41ShooterTimingProfile(uint16_t(from));p&&p->projectileKind==k)return true;
     if(const auto*p=FindSourceStar41(uint16_t(from));p&&p->projectile==k)return true;
@@ -26,7 +46,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     return false;
 }
 inline bool SourceCapturedAttack41FireKind(uint16_t k)
-{switch(k){case 104:case 153:case 154:case 177:case 206:case 0:case 1:case 8:case 10:case 11:case 15:case 97:case 105:case 108:case 109:return true;default:return false;}}
+{switch(k){case 110:case 104:case 153:case 154:case 177:case 206:case 0:case 1:case 8:case 10:case 11:case 15:case 97:case 105:case 108:case 109:return true;default:return false;}}
 inline bool SourceCapturedAttack41FireOrigin(int from)
 {for(uint16_t k:{0,1,8,10,11,15,97,105,108,109,153,177,39,43,44,45,46,246})if(SourceCapturedAttack41Origin(from,k))return true;return false;}
 inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_t k)
@@ -37,16 +57,24 @@ inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_
 }
 inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint32_t token)
 {
-    if(!SourceCapturedAttack41Payload(k)||from==1425)return false;
+    if(!SourceCapturedAttack41Payload(k))return false;
+    if(k==3&&torch&&token&&FusionUsesSource41Plant(1428)&&(from==-1||SourceCapturedAttack41Origin(from,1)||SourceCapturedAttack41Origin(from,105)||SourceCapturedAttack41FireOrigin(from)))return true;
     if(SourceCapturedAttack41Origin(from,k))return true;
+    if(k==232&&torch&&token&&(from==-1||SourceCapturedAttack41Origin(from,2)))return true;
     if(from==1412&&k==39&&FusionUsesSource41Plant(1412))return true; // Actual227 burst copies captured damage/report.
-    if(from==-1)return (torch&&token&&(k==0||k==15||k==97||k==177||k==206||k==104))||SourceCapturedAttack41AnonymousOrigin(1090,k)||SourceCapturedAttack41AnonymousOrigin(1321,k)||SourceCapturedAttack41AnonymousOrigin(1153,k)||SourceCapturedAttack41AnonymousOrigin(1269,k);
+    if(from==-1)return (torch&&token&&(k==110||k==0||k==15||k==97||k==177||k==206||k==104))||SourceCapturedAttack41AnonymousOrigin(1090,k)||SourceCapturedAttack41AnonymousOrigin(1321,k)||SourceCapturedAttack41AnonymousOrigin(1153,k)||SourceCapturedAttack41AnonymousOrigin(1269,k);
     return SourceCapturedAttack41FireKind(k)&&torch&&token&&SourceCapturedAttack41FireOrigin(from);
 }
 // Nominal damage is a SHAPE-validation witness only. Never feed it to damage,
 // captured emission arithmetic, heat additions, actor ledgers or collision.
 inline bool SourceCapturedAttack41FireShape(uint16_t k,uint8_t fire,bool smallShot,int& nominal)
 {
+    if(k==51&&!fire&&!smallShot){nominal=200;return true;}
+    if(k>=4&&k<=6&&!fire&&!smallShot){nominal=80;return true;}
+    if(k==3&&!fire){nominal=300;return true;}
+    if(k==14&&!fire&&!smallShot){nominal=80;return true;}
+    if(k==110&&!fire&&!smallShot){nominal=50;return true;}
+    if(k==232&&!fire&&!smallShot){nominal=40;return true;}
     if(k==104&&fire==1&&!smallShot){nominal=40;return true;}
     if(k==154&&fire==1&&!smallShot){nominal=60;return true;}
     if(k==153&&!fire&&!smallShot){nominal=30;return true;}

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1100,
+  "role": "preview",
+  "prefab": "Resources/Plants/Magnetshroom/LanternMagnet/LanternMagnetpreview.prefab",
+  "output": "models/80ffc045d8ebd1c364257c76",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "45aca44b4342be4f3dbfa65439a9254aa6a6eae1761950d1a89fbeee2be06a3b",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.4905480998568237
+}

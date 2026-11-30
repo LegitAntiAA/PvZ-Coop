@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 234,
+  "role": "preview",
+  "prefab": "Resources/Plants/PotatoMine/DiamondPotatoNut/DiamondPotatoNutpreview.prefab",
+  "output": "models/f891215ed02179b328a07194",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9553ba2522b747d52667c1fbf8710025ca72bfb591c3fd503ee55b99d2392169",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.14222220005467534
+}

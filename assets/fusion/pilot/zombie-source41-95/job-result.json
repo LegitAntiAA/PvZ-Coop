@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 95,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/LostPenguin.prefab",
+  "output": "models/74cab295bd8d537dfa45f45f",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 16,
+    "4": 16,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 15
+  },
+  "status": "StrictArt",
+  "modelSha256": "541d88461b2cfe8d4e3595a018332dc0f26cc659908ff16f108a92dfd83ab61e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 16,
+  "sprites": 15,
+  "clips": 4,
+  "sourceInputs": 45,
+  "textureLinks": 1,
+  "seconds": 0.5404346000868827
+}

@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 303,
+  "role": "preview",
+  "prefab": "Resources/Plants/UniquePlants/Wheat/ImitateWheat/ImitateWheatpreview.prefab",
+  "output": "models/6e815d0a8b358df49d77232a",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ef2aa47b19a9e28907b273d81de3e772585e99206c08b4c11cb13e9d41360b43",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.09456120012328029
+}

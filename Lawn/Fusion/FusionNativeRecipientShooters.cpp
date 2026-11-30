@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeRecipientShooters.h"
 #include "FusionNative.h"
@@ -120,12 +121,12 @@ bool UpdateNativeRecipientShooter(Plant* plant)
 {
     const auto* profile=Timing(plant);if(!profile)return false;if(!Host(plant)||plant->mDead)return true;
     if(SourceCactus41(plant)&&(plant->mState==STATE_CACTUS_RISING||plant->mState==STATE_CACTUS_LOWERING)) {
-        if(plant->mStateCountdown>0){--plant->mLaunchCounter;return true;}
+        if(plant->mStateCountdown>0){AdvanceNativeSourceAttackCounter41(plant);return true;}
         const bool high=plant->mState==STATE_CACTUS_RISING;plant->mState=high?STATE_CACTUS_HIGH:STATE_CACTUS_LOW;
         auto* d=GetNativePlantData(plant);d->productionTicks=0;d->shootSeconds=-1;
         if(plant->mTargetZombieID!=ZOMBIEID_NULL){BeginNativeShooterShot(plant,*Timing(plant));Play(plant);}
     }
-    if(--plant->mLaunchCounter>0)return true;
+    if(AdvanceNativeSourceAttackCounter41(plant)>0)return true;
     if(SourceCactus41(plant)) {
         ResetNativeShooterLaunchCounter(plant,*profile);
         if(GetNativePlantData(plant)->shootSeconds>=0)return true;

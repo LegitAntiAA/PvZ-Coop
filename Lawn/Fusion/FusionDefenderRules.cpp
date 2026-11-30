@@ -10,6 +10,10 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionDefenderProfile profiles[] = {
+    {1454,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1091,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1299,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,8000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1371,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,250,5000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1092,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1097,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,8000,275,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1098,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,275,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
@@ -48,6 +52,26 @@ constexpr FusionDefenderProfile profiles[] = {
 // Only this reviewed source4.1 cohort uses these profiles; legacy IDs retain
 // their existing table, public iteration indices and damage behavior.
 constexpr FusionDefenderProfile source41Profiles[] = {
+    {310,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,64000,750,9000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1324,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1129,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,100,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {234,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,32000,400,9000,FusionDefenderBite::None,{"ObsidianPotatoNut_body","ObsidianPotatoNut_body2","ObsidianPotatoNut_body3"},kDefenderPendingNone},
+    {1190,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,150,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1257,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,175,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1164,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,275,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1352,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,425,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1003,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,200,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1010,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,75,3000,FusionDefenderBite::None,{"PotatoMine_body","PotatoMine_body2","PotatoMine_body3"},kDefenderPendingNone},
+    {1236,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,175,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1444,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1285,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,8000,100,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1310,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,75,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1255,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1313,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,75,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {308,FusionDefenderFamily::TallNut,FusionDefenderLayer::Body,640000,900,9000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1266,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,32000,325,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
+    {1195,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,25,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1309,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,75,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
     {1357,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,25,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1263,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::Butter,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
     {1284,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,6000,75,3000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},

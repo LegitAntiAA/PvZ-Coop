@@ -1,0 +1,32 @@
+{
+  "domain": "plant",
+  "kind": 1194,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PeaShooter/DoomPeashooter/DoomPeashooterprefab.prefab",
+  "output": "models/2da5c8ddd1c3b4e605810897",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 15,
+    "4": 15,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 14
+  },
+  "status": "Unbound",
+  "modelSha256": "7240ebddbaf7891f9d639a255d10a25b6d4dd8d8e8225e9a0416b9a9e1139a77",
+  "ignoredBindings": [
+    "PeaShooter_Head/Circle",
+    "PeaShooter_Head/Circle_1"
+  ],
+  "deferredComponents": [],
+  "nodes": 15,
+  "sprites": 14,
+  "clips": 2,
+  "sourceInputs": 41,
+  "textureLinks": 1,
+  "seconds": 1.0150347000453621
+}

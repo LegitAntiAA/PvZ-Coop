@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1266,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/HugeWallNut/HugeNutpreview.prefab",
+  "output": "models/d3e969165328999f8c2a721f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "4a2d44a40c3852d320f2eb2cec04c49982b2864194e3e61d8f9644d6578e1cd9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19931360008195043
+}

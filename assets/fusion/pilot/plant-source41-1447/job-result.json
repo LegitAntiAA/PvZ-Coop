@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1447,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SunShroom/BigCoinShroom/BigCoinShroomprefab.prefab",
+  "output": "models/7ce8df6450de3363ddb4c190",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "3029a766ce93a18e5b3d289a5db3ddf1ce3bd3ba8c0a3581ddc06ad54f610958",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 0.16355739999562502
+}

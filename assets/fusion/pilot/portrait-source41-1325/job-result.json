@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1325,
+  "role": "preview",
+  "prefab": "Resources/Plants/IceShroom/SunIceShroom/SunIceShroompreview.prefab",
+  "output": "models/8dd611490d1336af37960da7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "09296a34e656be92e9aad2abec18c5209bb225bc33c6feada5709bf44ef1f9c2",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.695292699849233
+}

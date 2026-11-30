@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1313,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/KelpNut/KelpNutpreview.prefab",
+  "output": "models/0a8a03292cef93cd33af73fa",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "fdbea967cbe40a70027cef43de8a590ded8b861a3919ecc92ede468939cc3156",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.43020799988880754
+}

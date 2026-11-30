@@ -5,7 +5,7 @@ namespace LawnFusion {
 inline bool SourceBamboo41Kind(uint16_t k) {return k==39||k==1258||k==1259||k==1264||k==1402;}
 inline bool SourceBamboo41Type(uint16_t k) {return SourceBamboo41Kind(k)||k==980;}
 inline bool SourceBamboo41ClockKind(uint16_t k) {return k==1258||k==1264;}
-inline bool SourceBamboo41CompleteMain(uint16_t k) {return SourceBamboo41Kind(k)&&k!=1402;}
+inline bool SourceBamboo41CompleteMain(uint16_t k) {return SourceBamboo41Kind(k);}
 inline bool SourceBamboo41ClockValid(const SourceAttributeClock41& c) {
  return c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0.f&&c.remaining<=1.5f&&c.last>=0.f&&c.last<=1.5f&&
   c.maximum==-1.f&&!c.completionPending&&!c.revision;

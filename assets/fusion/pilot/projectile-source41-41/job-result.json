@@ -1,0 +1,73 @@
+{
+  "id": 41,
+  "enumName": "Bullet_seaStar",
+  "binding": {
+    "id": 41,
+    "enumName": "Bullet_seaStar",
+    "resourceKey": "Bullet/Prefabs/Bullet_seaStar",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_seaStar.prefab",
+    "prefabSha256": "56b5862cdc6858bc93b89e057201b36abe88d564855533f984421d2eb15e2b5a",
+    "prefabGuid": "4615a5c58104ebe48baf4b9567a37ab6",
+    "rootBindings": [
+      {
+        "className": "Bullet_seaStar",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "41fb927f2eddff948b6f74464e970833",
+        "script": "Scripts/Assembly-CSharp/Bullet_seaStar.cs",
+        "scriptSha256": "9ccc1a351f948c72b995ac5534bea3311a899c5bdcd919bb6c4ad6cdf1d56a83",
+        "scriptMetaSha256": "0db24210f31e4540746d2db0e9d97bcc514684633cdf16a5237ff0688e38a625",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_seaStar",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/41",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "59e14e86ec20d9d47a3cab37971fd98d9ebc3953fa7fd62f64a4cb07f3ef13d4",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_seaStar",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.05816940008662641
+}

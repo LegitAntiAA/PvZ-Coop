@@ -1,4 +1,5 @@
 #include "FusionNativePoison.h"
+#include "FusionNativeLastPlants269.h"
 #include <algorithm>
 #include <cmath>
 #include "FusionNative.h"
@@ -71,6 +72,8 @@ void UpdateNativePoison(Zombie* z)
     if(HostPoison41(z)&&!z->mBoard->mPaused&&z->mApp->mGameScene==SCENE_PLAYING)
         if(auto*a=GetNativeZombieActionData(z);a&&a->sourceEmberActive41){a->sourceEmberRemaining41=(std::max)(0.f,a->sourceEmberRemaining41-.01f);a->sourceEmberActive41=a->sourceEmberRemaining41>0;}
 
+    UpdateNativeSourceGoldCurse41(z);
+    if(HostPoison41(z)&&!z->mBoard->mPaused&&z->mApp->mGameScene==SCENE_PLAYING)if(auto*a=GetNativeZombieActionData(z);a&&a->sourceSeaMarkRemaining41>0)a->sourceSeaMarkRemaining41=(std::max)(0.f,a->sourceSeaMarkRemaining41-.01f);
     UpdateNativeSourceKelped41(z);
     if(UpdateNativePoison41(z))return;
     if(!HostActor(z)||z->mDead||z->IsDeadOrDying()||z->mBodyHealth<=0||z->mBoard->mPaused||
@@ -165,6 +168,15 @@ bool SetNativePoison41(Zombie* z,float seconds)
     if(!v.setAllowed)return true;auto* d=GetOrCreateNativeZombieActionData(z);if(!d)return false;
     FusionPoison41State before,after;bool effect=false;if(!ReadPoison41(*d,before)||!TrySetFusionPoison41(before,seconds,v,after,effect))return false;
     CommitPoison41(*d,after);if(FusionPoison41RunsOnStart(before,effect))d->jalaedOnDeath=false;return true;
+}
+bool SetNativePoisonMinimum41(Zombie* z,int minimum)
+{
+    if(!HostPoison41(z)||minimum<0||minimum>5)return false;
+    FusionPoison41Inputs input;if(!QueryNativePoison41Inputs(z,input))return false;
+    auto*d=GetOrCreateNativeZombieActionData(z);FusionPoison41State state;
+    if(!d||!ReadPoison41(*d,state))return false;
+    state.level=(std::max)(state.level,minimum);if(!FusionPoison41StateValid(state))return false;
+    CommitPoison41(*d,state);return SetNativePoison41(z);
 }
 void WarmNativePoison41(Zombie* z)
 {

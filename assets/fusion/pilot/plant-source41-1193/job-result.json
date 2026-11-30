@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1193,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/FireFume/FireFumeprefab.prefab",
+  "output": "models/499fb79e7558e7ca4d6d183b",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 10,
+    "4": 10,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 9
+  },
+  "status": "StrictArt",
+  "modelSha256": "a3f6462c2ffa3c7a014fd978b3b3c323717ab42af69cf7c8b6efcad0ffce4e71",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 10,
+  "sprites": 9,
+  "clips": 3,
+  "sourceInputs": 35,
+  "textureLinks": 1,
+  "seconds": 0.9336711000651121
+}

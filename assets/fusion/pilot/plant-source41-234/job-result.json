@@ -1,0 +1,33 @@
+{
+  "domain": "plant",
+  "kind": 234,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PotatoMine/DiamondPotatoNut/DiamondPotatoNutprefab.prefab",
+  "output": "models/b991e4bf3a8438f50b013223",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 4,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "52d3bd3484eb2c0779f6faabbc9cc515baa0933c176759e6455c588ea9266eb0",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 7,
+  "sprites": 4,
+  "clips": 1,
+  "sourceInputs": 17,
+  "textureLinks": 1,
+  "seconds": 0.6692206999287009
+}

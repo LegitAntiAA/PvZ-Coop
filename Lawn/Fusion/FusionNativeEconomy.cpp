@@ -1,4 +1,8 @@
 #include "FusionNativeEconomy.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNative.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeDefender.h"
@@ -19,11 +23,36 @@ NativePlantData* Host(Plant* p)
         p->mApp->mBoard==p->mBoard&&!p->mDead&&p->mIsOnBoard?d:nullptr;
 }
 }
+namespace {
+bool GoldSunflowerAttribute41(const NativePlant41Key&key){
+ auto*p=ResolveNativeAttributePlant41(key);if(!p)return true;auto*d=GetNativePlantData(p);d->sourceAttributeCount41=(std::min)(200,d->sourceAttributeCount41+1);
+ SourceAttributeClock41 next;if(TryAssignSourceAttributeCountdown41(d->sourceAttribute41,1,next))d->sourceAttribute41=next;return true;
+}
+void GoldSunflowerContinue41(Plant*p){
+ auto*d=GetNativePlantData(p);if(d->sourceAttributeCount41<=0){d->sourceGoldSunflowerWait41=-1;return;}
+ LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(3+Sexy::Rand(2)),.3f,1);
+ EmitNativeSourceSun(p,1,false);--d->sourceAttributeCount41;d->sourceGoldSunflowerWait41=.1f;
+}
+}
+bool UpdateNativeSourceGoldSunflower41(Plant*p){
+ const auto*d0=GetNativePlantData(p);if(!d0||d0->kind!=1188||!FusionUsesSource41Plant(1188))return false;
+ auto*d=Host(p);if(!d||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+ if(d->sourceSkillRemaining41>0)d->sourceSkillRemaining41=(std::max)(0.f,d->sourceSkillRemaining41-.01f);
+ if(d->sourceGoldSunflowerWait41>=0){d->sourceGoldSunflowerWait41-=.01f;if(d->sourceGoldSunflowerWait41<=0)GoldSunflowerContinue41(p);}
+ if(!(p=ResolveNativeAttributePlant41(key)))return true;
+ if(!NativePlantDisabled363(p))AdvanceNativeAttributeClock41(p,.01f,GoldSunflowerAttribute41);
+ if((p=ResolveNativeAttributePlant41(key)))GetNativePlantData(p)->idleSeconds+=.01f;return true;
+}
 bool InitializeNativeEconomyPlant(Plant* p)
 {
     const auto* current=GetNativePlantData(p);
     if(!current||!IsFusionEconomyBatchKind(current->kind))return false;
     auto* d=Host(p);if(!d)return true;
+    if(d->kind==1188&&FusionUsesSource41Plant(1188)){
+        d->animationSpeed=RandRangeFloat(.9f,1.1f);d->sourceAttribute41={true,5.f,-1.f,0,false,0};d->sourceAttributeCount41=0;d->sourceSkillRemaining41=0;d->sourceGoldSunflowerWait41=-1;
+        p->mLaunchCounter=p->mLaunchRate=p->mStateCountdown=p->mShootingCounter=p->mDoSpecialCountdown=0;p->SetSleeping(false);d->productionTicks=d->pendingProductionTicks=0;d->batchShotCount=d->batchBagCount=d->batchRageTicks=d->batchMode=0;d->idleSeconds=0;d->shootSeconds=-1;return true;
+    }
     if(IsNativeDefender(p))InitializeNativeDefender(p);
     d->animationSpeed=RandRangeFloat(.9f,1.1f);
     InitializeNativeProducer(p);
@@ -46,6 +75,7 @@ bool InitializeNativeEconomyPlant(Plant* p)
 }
 bool UpdateNativeEconomyPlant(Plant* p)
 {
+    if(UpdateNativeSourceGoldSunflower41(p))return true;
     const auto* current=GetNativePlantData(p);
     if(!current||!IsFusionEconomyBatchKind(current->kind))return false;
     auto* d=Host(p);
@@ -84,6 +114,12 @@ bool UpdateNativeEconomyPlant(Plant* p)
 bool TryActivateNativeEconomySkill(Plant* p)
 {
     auto* d=Host(p);
+    if(d&&d->kind==1188&&FusionUsesSource41Plant(1188)){
+        if(d->sourceSkillRemaining41>0||!CanApplyNativeFusionGameplay(p->mBoard))return false;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+        float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"",x,y))SpawnNativeSourceEffect269(p->mBoard,69,x,y-float(.75*GetNativeFusionPixelsY(p->mBoard)),p->mRenderOrder,true);
+        RecoverNativeSourcePlant41(p,p->mPlantMaxHealth);p=ResolveNativeAttributePlant41(key);if(!p)return true;LawnNet::NetPlaySourceSound284(p->mApp,66,.5f,1);
+        GoldSunflowerContinue41(p);if((p=ResolveNativeAttributePlant41(key)))GetNativePlantData(p)->sourceSkillRemaining41=float(GetNativePlantData(p)->sourceAttributeCount41)*.1f;return true;
+    }
     if(!d||(d->kind!=1188&&d->kind!=1137)||p->mEatenFlashCountdown>0||
         !CanApplyNativeFusionGameplay(p->mBoard))return false;
     if(d->kind==1188&&d->batchShotCount&&

@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1305,
+  "role": "runtime",
+  "prefab": "Resources/Plants/HypnoShroom/SeaHypno/SeaHypnoprefab.prefab",
+  "output": "models/a61af3bd1cc3aacdd1c0351a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 15,
+    "4": 15,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 13
+  },
+  "status": "StrictArt",
+  "modelSha256": "91de4bf9bf32471e4eb4c0370ca6cf2c57bcd78f2c4b98729591b5137a726b37",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 15,
+  "sprites": 13,
+  "clips": 2,
+  "sourceInputs": 35,
+  "textureLinks": 1,
+  "seconds": 0.5308952999766916
+}

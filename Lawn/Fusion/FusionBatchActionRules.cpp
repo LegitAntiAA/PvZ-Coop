@@ -2,6 +2,7 @@
 #include "FusionCatalog.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionBatchActionRules.h"
+#include "FusionSourceLotus41Rules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionAction266Rules.h"
 #include <algorithm>
@@ -81,13 +82,15 @@ const FusionBatchActionProfile* FindFusionSource41PassiveBatchProfile(uint16_t k
 {
     static constexpr FusionBatchActionProfile source[]={
         {8,FusionBatchActionFamily::Hypno,0,false},
-        {1021,FusionBatchActionFamily::Passive,0,false}};
+        {1021,FusionBatchActionFamily::Passive,0,false},
+        {1297,FusionBatchActionFamily::Passive,0,false},{1305,FusionBatchActionFamily::Passive,0,false},
+        {1333,FusionBatchActionFamily::Passive,0,false}};
     for(const auto& profile:source)if(profile.kind==kind)return &profile;
     return nullptr;
 }
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 {
-    static constexpr FusionBatchActionProfile lotus{37,FusionBatchActionFamily::Passive,0,false};if(kind==37&&FusionUsesSource41Plant(37))return &lotus;
+    static constexpr FusionBatchActionProfile lotuses[]={{37,FusionBatchActionFamily::Passive,0,false},{1222,FusionBatchActionFamily::Passive,0,false},{1403,FusionBatchActionFamily::Passive,0,false}};if(FusionUsesSource41Plant(kind))for(const auto&p:lotuses)if(p.kind==kind)return &p;
     static constexpr FusionBatchActionProfile seaScaredy{1294,FusionBatchActionFamily::Scaredy,20,false};if(kind==1294&&FusionUsesSource41Plant(kind))return &seaScaredy;
     static constexpr FusionBatchActionProfile chomperScaredy{1452,FusionBatchActionFamily::Scaredy,20,false};if(kind==1452&&FusionUsesSource41Plant(kind))return &chomperScaredy;
     static constexpr FusionBatchActionProfile cherryScaredy{1274,FusionBatchActionFamily::Scaredy,20,false};if(kind==1274&&FusionUsesSource41Plant(kind))return &cherryScaredy;
@@ -102,7 +105,7 @@ const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 }
 bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode,bool source41)
 {
-    if(source41&&kind==37)return !shots&&rage<=1&&bag<=1&&mode<=1;
+    if(source41&&SourceLotus41Kind(kind))return !shots&&rage<=1&&bag<=1&&mode<=1;
     if (source41 && (kind==1000 || kind==1055)) return shots<=2&&!rage&&!bag&&!mode;
     return (kind==1042 ? shots<=14 : shots==0) && rage==0 && bag==0 && (kind==1171 ? mode<=1 : mode==0); }
 bool TryGetFusionScaredyFearTiming(uint16_t kind,float speed,FusionScaredyFearTiming& result)

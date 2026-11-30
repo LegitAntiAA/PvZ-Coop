@@ -1,0 +1,3629 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/SeaShroom/TorchSeaShroom/FireSeaShroomprefab.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": false,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "FireSeaShroomPrefab",
+      "active": true,
+      "tag": "Plant",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -0.69,
+        "y": -0.965,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
+      }
+    },
+    {
+      "name": "SeaShroom_body",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "SeaShroom_body",
+      "position": {
+        "x": -0.07500005,
+        "y": 1.505,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_lips",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_lips",
+      "position": {
+        "x": 1.1499999,
+        "y": -0.06000006,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_mouth",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_mouth",
+      "position": {
+        "x": 0.8800001,
+        "y": -0.05499995,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_head",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_head",
+      "position": {
+        "x": 0.0,
+        "y": 0.52499974,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_foam",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_foam",
+      "position": {
+        "x": 0.034999967,
+        "y": -0.53000003,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_blink2",
+      "active": false,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_blink2",
+      "position": {
+        "x": 0.42999995,
+        "y": 0.07499993,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_blink1",
+      "active": false,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_blink1",
+      "position": {
+        "x": 0.43999982,
+        "y": 0.08500016,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "SeaShroom_tentacles",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "SeaShroom_body/SeaShroom_tentacles",
+      "position": {
+        "x": 0.07500005,
+        "y": -0.9549999,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Shadow",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Shadow",
+      "position": {
+        "x": 0.04,
+        "y": 0.88,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 5.0,
+        "y": 5.0,
+        "z": 5.0
+      }
+    },
+    {
+      "name": "Shoot",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Shoot",
+      "position": {
+        "x": 1.271,
+        "y": 1.493,
+        "z": 0.013911259
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 5.0,
+        "y": 5.0,
+        "z": 5.0
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_tentacles\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 166\n    width: 270\n    height: 108\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -3683093909594202577\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 69\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 20\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0e000c0011000b0011000c000a0011000b001300120009000d0009001200110009000d000e0011000d000a0009001100070006000f0010000f00060005000c000d000e000d000c000b000c0005000a000b00050009000a000500080009000500070008000500060007000500040006000500000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 20\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 400\n      _typelessdata: 6666a63f5c8f023f00000000cdccac3f713d8abe00000000cdccac3f14aec73e000000000ad7a33fd7a3f0be0000000085eb913f5c8fc2be0000000014ae873f713d0a3f000000000ad7833fae4761be000000003d0a573f713d0abf0000000014ae473fb81e05bf000000003333333f713d0abf0000000052b89e3eec5138be000000000000803e0ad7a3bd000000005c8f423e00000000000000008fc275bf713d0a3f000000007b142e3e8fc2f5bc00000000d7a3903f713d0abf000000008fc2953f6666e6be000000001f856b3eae47e1bd00000000cdccacbfec5138be00000000cdccacbf713d0abf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 166\n      width: 270\n      height: 108\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 139, z: 100, w: 220}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.2999999523162842,
+            "y": 0.5099999904632568,
+            "z": 0.0,
+            "u": 0.5253906156867743,
+            "v": 0.47070312686264515
+          },
+          {
+            "x": 1.350000023841858,
+            "y": -0.27000001072883606,
+            "z": 0.0,
+            "u": 0.5351562546566129,
+            "v": 0.6230468770954758
+          },
+          {
+            "x": 1.350000023841858,
+            "y": 0.38999998569488525,
+            "z": 0.0,
+            "u": 0.5351562546566129,
+            "v": 0.4941406277939677
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.4699999988079071,
+            "z": 0.0,
+            "u": 0.5214843694120646,
+            "v": 0.6621093747671694
+          },
+          {
+            "x": 1.1399999856948853,
+            "y": -0.3799999952316284,
+            "z": 0.0,
+            "u": 0.4941406222060323,
+            "v": 0.6445312490686774
+          },
+          {
+            "x": 1.059999942779541,
+            "y": 0.5400000214576721,
+            "z": 0.0,
+            "u": 0.4785156138241291,
+            "v": 0.4648437458090484
+          },
+          {
+            "x": 1.0299999713897705,
+            "y": -0.2199999988079071,
+            "z": 0.0,
+            "u": 0.47265624441206455,
+            "v": 0.6132812497671694
+          },
+          {
+            "x": 0.8399999737739563,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.43554686987772584,
+            "v": 0.6757812541909516
+          },
+          {
+            "x": 0.7799999713897705,
+            "y": -0.5199999809265137,
+            "z": 0.0,
+            "u": 0.42382811941206455,
+            "v": 0.6718749962747097
+          },
+          {
+            "x": 0.699999988079071,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.40820312267169356,
+            "v": 0.6757812541909516
+          },
+          {
+            "x": 0.3100000023841858,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.3320312504656613,
+            "v": 0.6054687513969839
+          },
+          {
+            "x": 0.25,
+            "y": -0.07999999821186066,
+            "z": 0.0,
+            "u": 0.3203125,
+            "v": 0.585937499650754
+          },
+          {
+            "x": 0.1899999976158142,
+            "y": 0.0,
+            "z": 0.0,
+            "u": 0.3085937495343387,
+            "v": 0.5703125
+          },
+          {
+            "x": -0.9599999785423279,
+            "y": 0.5400000214576721,
+            "z": 0.0,
+            "u": 0.08398437919095159,
+            "v": 0.4648437458090484
+          },
+          {
+            "x": 0.17000000178813934,
+            "y": -0.029999999329447746,
+            "z": 0.0,
+            "u": 0.30468750034924597,
+            "v": 0.5761718748690328
+          },
+          {
+            "x": 1.1299999952316284,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.4921874990686774,
+            "v": 0.6757812541909516
+          },
+          {
+            "x": 1.1699999570846558,
+            "y": -0.44999998807907104,
+            "z": 0.0,
+            "u": 0.49999999161809683,
+            "v": 0.6582031226716936
+          },
+          {
+            "x": 0.23000000417232513,
+            "y": -0.10999999940395355,
+            "z": 0.0,
+            "u": 0.31640625081490725,
+            "v": 0.5917968748835847
+          },
+          {
+            "x": -1.350000023841858,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.007812495343387127,
+            "v": 0.6054687513969839
+          },
+          {
+            "x": -1.350000023841858,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.007812495343387127,
+            "v": 0.6757812541909516
+          }
+        ],
+        "indices": [
+          14,
+          12,
+          17,
+          11,
+          17,
+          12,
+          10,
+          17,
+          11,
+          19,
+          18,
+          9,
+          13,
+          9,
+          18,
+          17,
+          9,
+          13,
+          14,
+          17,
+          13,
+          10,
+          9,
+          17,
+          7,
+          6,
+          15,
+          16,
+          15,
+          6,
+          5,
+          12,
+          13,
+          14,
+          13,
+          12,
+          11,
+          12,
+          5,
+          10,
+          11,
+          5,
+          9,
+          10,
+          5,
+          8,
+          9,
+          5,
+          7,
+          8,
+          5,
+          6,
+          7,
+          5,
+          4,
+          6,
+          5,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_tentacles.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 166.0,
+        "width": 270.0,
+        "height": 108.0,
+        "yTop": 238.0
+      },
+      "logicalSize": {
+        "width": 270.0,
+        "height": 108.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "d3ccf840919b9814598b7cee25059c47",
+      "node": 8,
+      "sortingOrder": 1,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_body\n  m_Rect:\n    serializedVersion: 2\n    x: 241\n    y: 4\n    width: 183\n    height: 113\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 7727081350375086860\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 27\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 13\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0c000b0008000a0008000b00070008000a00090008000700060005000400000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 13\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 264\n      _typelessdata: 1f85eb3dd7a3103f00000000713d6a3fd7a310bf00000000713d6a3fd7a3103f0000000014ae27bfd7a310bf000000000ad743bfe17ad4be000000007b144ebf85eb513e000000007b144ebf5c8f82be000000008fc255bfec51f83e00000000a4705dbf295ccf3e000000008fc255bf52b8de3e00000000000060bf6666063f00000000713d6abf6666063f00000000713d6abf295ccf3e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 241\n      y: 4\n      width: 183\n      height: 113\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 332.5, z: 100, w: 60.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.11500000208616257,
+            "y": 0.5649999976158142,
+            "z": 0.0,
+            "u": 0.6718750004074536,
+            "v": 0.7714843754656613
+          },
+          {
+            "x": 0.9150000214576721,
+            "y": -0.5649999976158142,
+            "z": 0.0,
+            "u": 0.8281250041909516,
+            "v": 0.9921874995343387
+          },
+          {
+            "x": 0.9150000214576721,
+            "y": 0.5649999976158142,
+            "z": 0.0,
+            "u": 0.8281250041909516,
+            "v": 0.7714843754656613
+          },
+          {
+            "x": -0.6549999713897705,
+            "y": -0.5649999976158142,
+            "z": 0.0,
+            "u": 0.5214843805879354,
+            "v": 0.9921874995343387
+          },
+          {
+            "x": -0.7649999856948853,
+            "y": -0.41499999165534973,
+            "z": 0.0,
+            "u": 0.5000000027939677,
+            "v": 0.9628906233701855
+          },
+          {
+            "x": -0.8050000071525574,
+            "y": 0.20499999821186066,
+            "z": 0.0,
+            "u": 0.49218749860301614,
+            "v": 0.841796875349246
+          },
+          {
+            "x": -0.8050000071525574,
+            "y": -0.2549999952316284,
+            "z": 0.0,
+            "u": 0.49218749860301614,
+            "v": 0.9316406240686774
+          },
+          {
+            "x": -0.8349999785423279,
+            "y": 0.48500001430511475,
+            "z": 0.0,
+            "u": 0.4863281291909516,
+            "v": 0.7871093722060323
+          },
+          {
+            "x": -0.8650000095367432,
+            "y": 0.4050000011920929,
+            "z": 0.0,
+            "u": 0.48046874813735485,
+            "v": 0.8027343747671694
+          },
+          {
+            "x": -0.8349999785423279,
+            "y": 0.4350000023841858,
+            "z": 0.0,
+            "u": 0.4863281291909516,
+            "v": 0.7968749995343387
+          },
+          {
+            "x": -0.875,
+            "y": 0.5249999761581421,
+            "z": 0.0,
+            "u": 0.478515625,
+            "v": 0.7792968796566129
+          },
+          {
+            "x": -0.9150000214576721,
+            "y": 0.5249999761581421,
+            "z": 0.0,
+            "u": 0.4707031208090484,
+            "v": 0.7792968796566129
+          },
+          {
+            "x": -0.9150000214576721,
+            "y": 0.4050000011920929,
+            "z": 0.0,
+            "u": 0.4707031208090484,
+            "v": 0.8027343747671694
+          }
+        ],
+        "indices": [
+          12,
+          11,
+          8,
+          10,
+          8,
+          11,
+          7,
+          8,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_body_0.asset",
+      "textureRect": {
+        "x": 241.0,
+        "y": 4.0,
+        "width": 183.0,
+        "height": 113.0,
+        "yTop": 395.0
+      },
+      "logicalSize": {
+        "width": 183.0,
+        "height": 113.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "49fb83e7db1a0974db5f5314652466ec",
+      "node": 1,
+      "sortingOrder": 2,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_blink1\n  m_Rect:\n    serializedVersion: 2\n    x: 373\n    y: 166\n    width: 83\n    height: 50\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 990456570787017210\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: e17ad4be0000803e00000000e17ad43e000080be00000000e17ad43e0000803e00000000e17ad4be000080be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 373\n      y: 166\n      width: 83\n      height: 50\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 414.5, z: 100, w: 191}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.7285156266298145,
+            "v": 0.578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.8906249983701855,
+            "v": 0.67578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.8906249983701855,
+            "v": 0.578125
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.7285156266298145,
+            "v": 0.67578125
+          }
+        ],
+        "indices": [
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink1.asset",
+      "textureRect": {
+        "x": 373.0,
+        "y": 166.0,
+        "width": 83.0,
+        "height": 50.0,
+        "yTop": 296.0
+      },
+      "logicalSize": {
+        "width": 83.0,
+        "height": 50.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "f6164759304d1c541b64cde602d3b60c",
+      "node": 7,
+      "sortingOrder": 3,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_blink2\n  m_Rect:\n    serializedVersion: 2\n    x: 282\n    y: 166\n    width: 83\n    height: 50\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -1083846180723372904\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: e17ad4be0000803e00000000e17ad43e000080be00000000e17ad43e0000803e00000000e17ad4be000080be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 282\n      y: 166\n      width: 83\n      height: 50\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 323.5, z: 100, w: 191}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.5507812516298145,
+            "v": 0.578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.7128906233701855,
+            "v": 0.67578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.7128906233701855,
+            "v": 0.578125
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.5507812516298145,
+            "v": 0.67578125
+          }
+        ],
+        "indices": [
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink2.asset",
+      "textureRect": {
+        "x": 282.0,
+        "y": 166.0,
+        "width": 83.0,
+        "height": 50.0,
+        "yTop": 296.0
+      },
+      "logicalSize": {
+        "width": 83.0,
+        "height": 50.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "bbe26706cb4cdde44aa8e887b7de442d",
+      "node": 6,
+      "sortingOrder": 4,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_foam\n  m_Rect:\n    serializedVersion: 2\n    x: 282\n    y: 224\n    width: 138\n    height: 25\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -2605469258359595278\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: d7a330bf0000003e00000000d7a3303f0000003e00000000d7a330bf000000be00000000d7a3303f000000be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 282\n      y: 224\n      width: 138\n      height: 25\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 351, z: 100, w: 236.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.6899999976158142,
+            "y": 0.125,
+            "z": 0.0,
+            "u": 0.5507812504656613,
+            "v": 0.513671875
+          },
+          {
+            "x": 0.6899999976158142,
+            "y": 0.125,
+            "z": 0.0,
+            "u": 0.8203124995343387,
+            "v": 0.513671875
+          },
+          {
+            "x": -0.6899999976158142,
+            "y": -0.125,
+            "z": 0.0,
+            "u": 0.5507812504656613,
+            "v": 0.5625
+          },
+          {
+            "x": 0.6899999976158142,
+            "y": -0.125,
+            "z": 0.0,
+            "u": 0.8203124995343387,
+            "v": 0.5625
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_foam.asset",
+      "textureRect": {
+        "x": 282.0,
+        "y": 224.0,
+        "width": 138.0,
+        "height": 25.0,
+        "yTop": 263.0
+      },
+      "logicalSize": {
+        "width": 138.0,
+        "height": 25.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "3638d45078463394ea00a6aad7fe2a3d",
+      "node": 5,
+      "sortingOrder": 5,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_head\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 229\n    height: 154\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 5021540814437951652\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 18\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 8\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 070006000400050004000600030004000500010004000300000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 8\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 160\n      _typelessdata: 85eb313fb81e453f000000005c8f923fec5138be000000005c8f923fec51b83e00000000e17ad4beb81e453f00000000e17a34bfb81e45bf00000000333353bf1f852b3f000000005c8f92bfcdcc4c3e000000005c8f92bfb81e45bf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 229\n      height: 154\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 118.5, z: 100, w: 81}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.6949999928474426,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.36718749860301614,
+            "v": 0.6914062537252903
+          },
+          {
+            "x": 1.1449999809265137,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.4550781212747097,
+            "v": 0.8769531263969839
+          },
+          {
+            "x": 1.1449999809265137,
+            "y": 0.36000001430511475,
+            "z": 0.0,
+            "u": 0.4550781212747097,
+            "v": 0.7714843722060323
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.1503906266298145,
+            "v": 0.6914062537252903
+          },
+          {
+            "x": -0.7049999833106995,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.09375000325962901,
+            "v": 0.9921874962747097
+          },
+          {
+            "x": -0.824999988079071,
+            "y": 0.6700000166893005,
+            "z": 0.0,
+            "u": 0.07031250232830644,
+            "v": 0.710937496740371
+          },
+          {
+            "x": -1.1449999809265137,
+            "y": 0.20000000298023224,
+            "z": 0.0,
+            "u": 0.007812503725290298,
+            "v": 0.8027343744179234
+          },
+          {
+            "x": -1.1449999809265137,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.007812503725290298,
+            "v": 0.9921874962747097
+          }
+        ],
+        "indices": [
+          7,
+          6,
+          4,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_head.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 229.0,
+        "height": 154.0,
+        "yTop": 354.0
+      },
+      "logicalSize": {
+        "width": 229.0,
+        "height": 154.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "1d8b6b71f6cf9c74b911c6b80ba4cc64",
+      "node": 4,
+      "sortingOrder": 6,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_mouth\n  m_Rect:\n    serializedVersion: 2\n    x: 464\n    y: 166\n    width: 29\n    height: 42\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -8215573817709426670\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: e17a14be3d0a573e00000000e17a143e3d0a573e00000000e17a14be3d0a57be00000000e17a143e3d0a57be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 464\n      y: 166\n      width: 29\n      height: 42\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 478.5, z: 100, w: 187}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.14499999582767487,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9062500008149073,
+            "v": 0.5937500012805685
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9628906241850927,
+            "v": 0.5937500012805685
+          },
+          {
+            "x": -0.14499999582767487,
+            "y": -0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9062500008149073,
+            "v": 0.6757812487194315
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": -0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9628906241850927,
+            "v": 0.6757812487194315
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_mouth.asset",
+      "textureRect": {
+        "x": 464.0,
+        "y": 166.0,
+        "width": 29.0,
+        "height": 42.0,
+        "yTop": 304.0
+      },
+      "logicalSize": {
+        "width": 29.0,
+        "height": 42.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "d1e0f0036ce054c44a367df04d7803ef",
+      "node": 3,
+      "sortingOrder": 7,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_lips\n  m_Rect:\n    serializedVersion: 2\n    x: 432\n    y: 4\n    width: 33\n    height: 71\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 8572868039753671444\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 15\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 7\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060005000400000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 7\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 152\n      _typelessdata: 5c8fc23d8fc2b53e00000000c3f5283ed7a370be00000000c3f5283ed7a3703e000000007b14ae3d8fc2b5be0000000052b81ebe8fc2b5be00000000c3f528be8fc2b53e00000000c3f528bed7a3b0be000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 432\n      y: 4\n      width: 33\n      height: 71\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 448.5, z: 100, w: 39.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.0949999988079071,
+            "y": 0.35499998927116394,
+            "z": 0.0,
+            "u": 0.8945312497671694,
+            "v": 0.8535156270954758
+          },
+          {
+            "x": 0.16500000655651093,
+            "y": -0.23499999940395355,
+            "z": 0.0,
+            "u": 0.9082031262805685,
+            "v": 0.9687499998835847
+          },
+          {
+            "x": 0.16500000655651093,
+            "y": 0.23499999940395355,
+            "z": 0.0,
+            "u": 0.9082031262805685,
+            "v": 0.8769531251164153
+          },
+          {
+            "x": 0.08500000089406967,
+            "y": -0.35499998927116394,
+            "z": 0.0,
+            "u": 0.892578125174623,
+            "v": 0.9921874979045242
+          },
+          {
+            "x": -0.1550000011920929,
+            "y": -0.35499998927116394,
+            "z": 0.0,
+            "u": 0.8457031247671694,
+            "v": 0.9921874979045242
+          },
+          {
+            "x": -0.16500000655651093,
+            "y": 0.35499998927116394,
+            "z": 0.0,
+            "u": 0.8437499987194315,
+            "v": 0.8535156270954758
+          },
+          {
+            "x": -0.16500000655651093,
+            "y": -0.3449999988079071,
+            "z": 0.0,
+            "u": 0.8437499987194315,
+            "v": 0.9902343747671694
+          }
+        ],
+        "indices": [
+          6,
+          5,
+          4,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_lips.asset",
+      "textureRect": {
+        "x": 432.0,
+        "y": 4.0,
+        "width": 33.0,
+        "height": 71.0,
+        "yTop": 437.0
+      },
+      "logicalSize": {
+        "width": 33.0,
+        "height": 71.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "16d26dc40fb0e79419156dc05373c278",
+      "node": 2,
+      "sortingOrder": 8,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "49fb83e7db1a0974db5f5314652466ec": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_body\n  m_Rect:\n    serializedVersion: 2\n    x: 241\n    y: 4\n    width: 183\n    height: 113\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 7727081350375086860\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 27\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 13\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0c000b0008000a0008000b00070008000a00090008000700060005000400000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 13\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 264\n      _typelessdata: 1f85eb3dd7a3103f00000000713d6a3fd7a310bf00000000713d6a3fd7a3103f0000000014ae27bfd7a310bf000000000ad743bfe17ad4be000000007b144ebf85eb513e000000007b144ebf5c8f82be000000008fc255bfec51f83e00000000a4705dbf295ccf3e000000008fc255bf52b8de3e00000000000060bf6666063f00000000713d6abf6666063f00000000713d6abf295ccf3e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 241\n      y: 4\n      width: 183\n      height: 113\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 332.5, z: 100, w: 60.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.11500000208616257,
+            "y": 0.5649999976158142,
+            "z": 0.0,
+            "u": 0.6718750004074536,
+            "v": 0.7714843754656613
+          },
+          {
+            "x": 0.9150000214576721,
+            "y": -0.5649999976158142,
+            "z": 0.0,
+            "u": 0.8281250041909516,
+            "v": 0.9921874995343387
+          },
+          {
+            "x": 0.9150000214576721,
+            "y": 0.5649999976158142,
+            "z": 0.0,
+            "u": 0.8281250041909516,
+            "v": 0.7714843754656613
+          },
+          {
+            "x": -0.6549999713897705,
+            "y": -0.5649999976158142,
+            "z": 0.0,
+            "u": 0.5214843805879354,
+            "v": 0.9921874995343387
+          },
+          {
+            "x": -0.7649999856948853,
+            "y": -0.41499999165534973,
+            "z": 0.0,
+            "u": 0.5000000027939677,
+            "v": 0.9628906233701855
+          },
+          {
+            "x": -0.8050000071525574,
+            "y": 0.20499999821186066,
+            "z": 0.0,
+            "u": 0.49218749860301614,
+            "v": 0.841796875349246
+          },
+          {
+            "x": -0.8050000071525574,
+            "y": -0.2549999952316284,
+            "z": 0.0,
+            "u": 0.49218749860301614,
+            "v": 0.9316406240686774
+          },
+          {
+            "x": -0.8349999785423279,
+            "y": 0.48500001430511475,
+            "z": 0.0,
+            "u": 0.4863281291909516,
+            "v": 0.7871093722060323
+          },
+          {
+            "x": -0.8650000095367432,
+            "y": 0.4050000011920929,
+            "z": 0.0,
+            "u": 0.48046874813735485,
+            "v": 0.8027343747671694
+          },
+          {
+            "x": -0.8349999785423279,
+            "y": 0.4350000023841858,
+            "z": 0.0,
+            "u": 0.4863281291909516,
+            "v": 0.7968749995343387
+          },
+          {
+            "x": -0.875,
+            "y": 0.5249999761581421,
+            "z": 0.0,
+            "u": 0.478515625,
+            "v": 0.7792968796566129
+          },
+          {
+            "x": -0.9150000214576721,
+            "y": 0.5249999761581421,
+            "z": 0.0,
+            "u": 0.4707031208090484,
+            "v": 0.7792968796566129
+          },
+          {
+            "x": -0.9150000214576721,
+            "y": 0.4050000011920929,
+            "z": 0.0,
+            "u": 0.4707031208090484,
+            "v": 0.8027343747671694
+          }
+        ],
+        "indices": [
+          12,
+          11,
+          8,
+          10,
+          8,
+          11,
+          7,
+          8,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_body_0.asset",
+      "textureRect": {
+        "x": 241.0,
+        "y": 4.0,
+        "width": 183.0,
+        "height": 113.0,
+        "yTop": 395.0
+      },
+      "logicalSize": {
+        "width": 183.0,
+        "height": 113.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "16d26dc40fb0e79419156dc05373c278": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_lips\n  m_Rect:\n    serializedVersion: 2\n    x: 432\n    y: 4\n    width: 33\n    height: 71\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 8572868039753671444\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 15\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 7\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060005000400000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 7\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 152\n      _typelessdata: 5c8fc23d8fc2b53e00000000c3f5283ed7a370be00000000c3f5283ed7a3703e000000007b14ae3d8fc2b5be0000000052b81ebe8fc2b5be00000000c3f528be8fc2b53e00000000c3f528bed7a3b0be000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 432\n      y: 4\n      width: 33\n      height: 71\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 448.5, z: 100, w: 39.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.0949999988079071,
+            "y": 0.35499998927116394,
+            "z": 0.0,
+            "u": 0.8945312497671694,
+            "v": 0.8535156270954758
+          },
+          {
+            "x": 0.16500000655651093,
+            "y": -0.23499999940395355,
+            "z": 0.0,
+            "u": 0.9082031262805685,
+            "v": 0.9687499998835847
+          },
+          {
+            "x": 0.16500000655651093,
+            "y": 0.23499999940395355,
+            "z": 0.0,
+            "u": 0.9082031262805685,
+            "v": 0.8769531251164153
+          },
+          {
+            "x": 0.08500000089406967,
+            "y": -0.35499998927116394,
+            "z": 0.0,
+            "u": 0.892578125174623,
+            "v": 0.9921874979045242
+          },
+          {
+            "x": -0.1550000011920929,
+            "y": -0.35499998927116394,
+            "z": 0.0,
+            "u": 0.8457031247671694,
+            "v": 0.9921874979045242
+          },
+          {
+            "x": -0.16500000655651093,
+            "y": 0.35499998927116394,
+            "z": 0.0,
+            "u": 0.8437499987194315,
+            "v": 0.8535156270954758
+          },
+          {
+            "x": -0.16500000655651093,
+            "y": -0.3449999988079071,
+            "z": 0.0,
+            "u": 0.8437499987194315,
+            "v": 0.9902343747671694
+          }
+        ],
+        "indices": [
+          6,
+          5,
+          4,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_lips.asset",
+      "textureRect": {
+        "x": 432.0,
+        "y": 4.0,
+        "width": 33.0,
+        "height": 71.0,
+        "yTop": 437.0
+      },
+      "logicalSize": {
+        "width": 33.0,
+        "height": 71.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "d1e0f0036ce054c44a367df04d7803ef": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_mouth\n  m_Rect:\n    serializedVersion: 2\n    x: 464\n    y: 166\n    width: 29\n    height: 42\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -8215573817709426670\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: e17a14be3d0a573e00000000e17a143e3d0a573e00000000e17a14be3d0a57be00000000e17a143e3d0a57be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 464\n      y: 166\n      width: 29\n      height: 42\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 478.5, z: 100, w: 187}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.14499999582767487,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9062500008149073,
+            "v": 0.5937500012805685
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9628906241850927,
+            "v": 0.5937500012805685
+          },
+          {
+            "x": -0.14499999582767487,
+            "y": -0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9062500008149073,
+            "v": 0.6757812487194315
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": -0.20999999344348907,
+            "z": 0.0,
+            "u": 0.9628906241850927,
+            "v": 0.6757812487194315
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_mouth.asset",
+      "textureRect": {
+        "x": 464.0,
+        "y": 166.0,
+        "width": 29.0,
+        "height": 42.0,
+        "yTop": 304.0
+      },
+      "logicalSize": {
+        "width": 29.0,
+        "height": 42.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "1d8b6b71f6cf9c74b911c6b80ba4cc64": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_head\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 229\n    height: 154\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 5021540814437951652\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 18\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 8\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 070006000400050004000600030004000500010004000300000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 8\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 160\n      _typelessdata: 85eb313fb81e453f000000005c8f923fec5138be000000005c8f923fec51b83e00000000e17ad4beb81e453f00000000e17a34bfb81e45bf00000000333353bf1f852b3f000000005c8f92bfcdcc4c3e000000005c8f92bfb81e45bf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 229\n      height: 154\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 118.5, z: 100, w: 81}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.6949999928474426,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.36718749860301614,
+            "v": 0.6914062537252903
+          },
+          {
+            "x": 1.1449999809265137,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.4550781212747097,
+            "v": 0.8769531263969839
+          },
+          {
+            "x": 1.1449999809265137,
+            "y": 0.36000001430511475,
+            "z": 0.0,
+            "u": 0.4550781212747097,
+            "v": 0.7714843722060323
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": 0.7699999809265137,
+            "z": 0.0,
+            "u": 0.1503906266298145,
+            "v": 0.6914062537252903
+          },
+          {
+            "x": -0.7049999833106995,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.09375000325962901,
+            "v": 0.9921874962747097
+          },
+          {
+            "x": -0.824999988079071,
+            "y": 0.6700000166893005,
+            "z": 0.0,
+            "u": 0.07031250232830644,
+            "v": 0.710937496740371
+          },
+          {
+            "x": -1.1449999809265137,
+            "y": 0.20000000298023224,
+            "z": 0.0,
+            "u": 0.007812503725290298,
+            "v": 0.8027343744179234
+          },
+          {
+            "x": -1.1449999809265137,
+            "y": -0.7699999809265137,
+            "z": 0.0,
+            "u": 0.007812503725290298,
+            "v": 0.9921874962747097
+          }
+        ],
+        "indices": [
+          7,
+          6,
+          4,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_head.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 229.0,
+        "height": 154.0,
+        "yTop": 354.0
+      },
+      "logicalSize": {
+        "width": 229.0,
+        "height": 154.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "3638d45078463394ea00a6aad7fe2a3d": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_foam\n  m_Rect:\n    serializedVersion: 2\n    x: 282\n    y: 224\n    width: 138\n    height: 25\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -2605469258359595278\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: d7a330bf0000003e00000000d7a3303f0000003e00000000d7a330bf000000be00000000d7a3303f000000be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 282\n      y: 224\n      width: 138\n      height: 25\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 351, z: 100, w: 236.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.6899999976158142,
+            "y": 0.125,
+            "z": 0.0,
+            "u": 0.5507812504656613,
+            "v": 0.513671875
+          },
+          {
+            "x": 0.6899999976158142,
+            "y": 0.125,
+            "z": 0.0,
+            "u": 0.8203124995343387,
+            "v": 0.513671875
+          },
+          {
+            "x": -0.6899999976158142,
+            "y": -0.125,
+            "z": 0.0,
+            "u": 0.5507812504656613,
+            "v": 0.5625
+          },
+          {
+            "x": 0.6899999976158142,
+            "y": -0.125,
+            "z": 0.0,
+            "u": 0.8203124995343387,
+            "v": 0.5625
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_foam.asset",
+      "textureRect": {
+        "x": 282.0,
+        "y": 224.0,
+        "width": 138.0,
+        "height": 25.0,
+        "yTop": 263.0
+      },
+      "logicalSize": {
+        "width": 138.0,
+        "height": 25.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "bbe26706cb4cdde44aa8e887b7de442d": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_blink2\n  m_Rect:\n    serializedVersion: 2\n    x: 282\n    y: 166\n    width: 83\n    height: 50\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -1083846180723372904\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: e17ad4be0000803e00000000e17ad43e000080be00000000e17ad43e0000803e00000000e17ad4be000080be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 282\n      y: 166\n      width: 83\n      height: 50\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 323.5, z: 100, w: 191}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.5507812516298145,
+            "v": 0.578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.7128906233701855,
+            "v": 0.67578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.7128906233701855,
+            "v": 0.578125
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.5507812516298145,
+            "v": 0.67578125
+          }
+        ],
+        "indices": [
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink2.asset",
+      "textureRect": {
+        "x": 282.0,
+        "y": 166.0,
+        "width": 83.0,
+        "height": 50.0,
+        "yTop": 296.0
+      },
+      "logicalSize": {
+        "width": 83.0,
+        "height": 50.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "f6164759304d1c541b64cde602d3b60c": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_blink1\n  m_Rect:\n    serializedVersion: 2\n    x: 373\n    y: 166\n    width: 83\n    height: 50\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: 990456570787017210\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: e17ad4be0000803e00000000e17ad43e000080be00000000e17ad43e0000803e00000000e17ad4be000080be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 373\n      y: 166\n      width: 83\n      height: 50\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 414.5, z: 100, w: 191}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.7285156266298145,
+            "v": 0.578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.8906249983701855,
+            "v": 0.67578125
+          },
+          {
+            "x": 0.41499999165534973,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.8906249983701855,
+            "v": 0.578125
+          },
+          {
+            "x": -0.41499999165534973,
+            "y": -0.25,
+            "z": 0.0,
+            "u": 0.7285156266298145,
+            "v": 0.67578125
+          }
+        ],
+        "indices": [
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink1.asset",
+      "textureRect": {
+        "x": 373.0,
+        "y": 166.0,
+        "width": 83.0,
+        "height": 50.0,
+        "yTop": 296.0
+      },
+      "logicalSize": {
+        "width": 83.0,
+        "height": 50.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "d3ccf840919b9814598b7cee25059c47": {
+      "texture": "textures/60f5b15a94a9.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom_tentacles\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 166\n    width: 270\n    height: 108\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    64d77518492f5f64598257e96ff79d00: -3683093909594202577\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c217ae449d925d440842689c2d26ed36, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 69\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 20\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0e000c0011000b0011000c000a0011000b001300120009000d0009001200110009000d000e0011000d000a0009001100070006000f0010000f00060005000c000d000e000d000c000b000c0005000a000b00050009000a000500080009000500070008000500060007000500040006000500000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 20\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 400\n      _typelessdata: 6666a63f5c8f023f00000000cdccac3f713d8abe00000000cdccac3f14aec73e000000000ad7a33fd7a3f0be0000000085eb913f5c8fc2be0000000014ae873f713d0a3f000000000ad7833fae4761be000000003d0a573f713d0abf0000000014ae473fb81e05bf000000003333333f713d0abf0000000052b89e3eec5138be000000000000803e0ad7a3bd000000005c8f423e00000000000000008fc275bf713d0a3f000000007b142e3e8fc2f5bc00000000d7a3903f713d0abf000000008fc2953f6666e6be000000001f856b3eae47e1bd00000000cdccacbfec5138be00000000cdccacbf713d0abf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 166\n      width: 270\n      height: 108\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 139, z: 100, w: 220}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.2999999523162842,
+            "y": 0.5099999904632568,
+            "z": 0.0,
+            "u": 0.5253906156867743,
+            "v": 0.47070312686264515
+          },
+          {
+            "x": 1.350000023841858,
+            "y": -0.27000001072883606,
+            "z": 0.0,
+            "u": 0.5351562546566129,
+            "v": 0.6230468770954758
+          },
+          {
+            "x": 1.350000023841858,
+            "y": 0.38999998569488525,
+            "z": 0.0,
+            "u": 0.5351562546566129,
+            "v": 0.4941406277939677
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.4699999988079071,
+            "z": 0.0,
+            "u": 0.5214843694120646,
+            "v": 0.6621093747671694
+          },
+          {
+            "x": 1.1399999856948853,
+            "y": -0.3799999952316284,
+            "z": 0.0,
+            "u": 0.4941406222060323,
+            "v": 0.6445312490686774
+          },
+          {
+            "x": 1.059999942779541,
+            "y": 0.5400000214576721,
+            "z": 0.0,
+            "u": 0.4785156138241291,
+            "v": 0.4648437458090484
+          },
+          {
+            "x": 1.0299999713897705,
+            "y": -0.2199999988079071,
+            "z": 0.0,
+            "u": 0.47265624441206455,
+            "v": 0.6132812497671694
+          },
+          {
+            "x": 0.8399999737739563,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.43554686987772584,
+            "v": 0.6757812541909516
+          },
+          {
+            "x": 0.7799999713897705,
+            "y": -0.5199999809265137,
+            "z": 0.0,
+            "u": 0.42382811941206455,
+            "v": 0.6718749962747097
+          },
+          {
+            "x": 0.699999988079071,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.40820312267169356,
+            "v": 0.6757812541909516
+          },
+          {
+            "x": 0.3100000023841858,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.3320312504656613,
+            "v": 0.6054687513969839
+          },
+          {
+            "x": 0.25,
+            "y": -0.07999999821186066,
+            "z": 0.0,
+            "u": 0.3203125,
+            "v": 0.585937499650754
+          },
+          {
+            "x": 0.1899999976158142,
+            "y": 0.0,
+            "z": 0.0,
+            "u": 0.3085937495343387,
+            "v": 0.5703125
+          },
+          {
+            "x": -0.9599999785423279,
+            "y": 0.5400000214576721,
+            "z": 0.0,
+            "u": 0.08398437919095159,
+            "v": 0.4648437458090484
+          },
+          {
+            "x": 0.17000000178813934,
+            "y": -0.029999999329447746,
+            "z": 0.0,
+            "u": 0.30468750034924597,
+            "v": 0.5761718748690328
+          },
+          {
+            "x": 1.1299999952316284,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.4921874990686774,
+            "v": 0.6757812541909516
+          },
+          {
+            "x": 1.1699999570846558,
+            "y": -0.44999998807907104,
+            "z": 0.0,
+            "u": 0.49999999161809683,
+            "v": 0.6582031226716936
+          },
+          {
+            "x": 0.23000000417232513,
+            "y": -0.10999999940395355,
+            "z": 0.0,
+            "u": 0.31640625081490725,
+            "v": 0.5917968748835847
+          },
+          {
+            "x": -1.350000023841858,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.007812495343387127,
+            "v": 0.6054687513969839
+          },
+          {
+            "x": -1.350000023841858,
+            "y": -0.5400000214576721,
+            "z": 0.0,
+            "u": 0.007812495343387127,
+            "v": 0.6757812541909516
+          }
+        ],
+        "indices": [
+          14,
+          12,
+          17,
+          11,
+          17,
+          12,
+          10,
+          17,
+          11,
+          19,
+          18,
+          9,
+          13,
+          9,
+          18,
+          17,
+          9,
+          13,
+          14,
+          17,
+          13,
+          10,
+          9,
+          17,
+          7,
+          6,
+          15,
+          16,
+          15,
+          6,
+          5,
+          12,
+          13,
+          14,
+          13,
+          12,
+          11,
+          12,
+          5,
+          10,
+          11,
+          5,
+          9,
+          10,
+          5,
+          8,
+          9,
+          5,
+          7,
+          8,
+          5,
+          6,
+          7,
+          5,
+          4,
+          6,
+          5,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/seashroom/torchseashroom/SeaShroom_tentacles.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 166.0,
+        "width": 270.0,
+        "height": 108.0,
+        "yTop": 238.0
+      },
+      "logicalSize": {
+        "width": 270.0,
+        "height": 108.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {
+    "shadow": {
+      "path": "Shadow",
+      "x": 0.01,
+      "y": 0.22,
+      "relativeToRuntimeRoot": true
+    }
+  },
+  "visualBounds": {
+    "minX": -0.3375000059604645,
+    "maxX": 0.3375000059604645,
+    "minY": 0.0025000196355819404,
+    "maxY": 0.6999999302316284
+  },
+  "clips": {
+    "idle": {
+      "name": "idle",
+      "duration": 2.0,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": true,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "SeaShroom_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.07500005,
+                "y": 1.505,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.0074999034,
+                "y": -0.022599936,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": -0.07875,
+                "y": 1.4937,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": -0.07500005,
+                "y": 1.505,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.5,
+              "value": {
+                "x": -0.07875,
+                "y": 1.4937,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": -0.07500005,
+                "y": 1.505,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0074999034,
+                "y": 0.022599936,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body"
+        },
+        {
+          "kind": "scale",
+          "path": "SeaShroom_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.099999905,
+                "y": -0.100000024,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 1.05,
+                "y": 0.95,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -0.099999964,
+                "y": 0.099999964,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -0.099999964,
+                "y": 0.099999964,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.5,
+              "value": {
+                "x": 0.95,
+                "y": 1.05,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 2.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.100000024,
+                "y": -0.099999905,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body"
+        }
+      ],
+      "events": []
+    },
+    "shoot": {
+      "name": "shoot",
+      "duration": 0.5,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": false,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "euler",
+          "path": "SeaShroom_body/SeaShroom_tentacles",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.3,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -14.055
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -2.9113295e-05
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -2.3695817e-05
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_tentacles"
+        },
+        {
+          "kind": "position",
+          "path": "SeaShroom_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.07500005,
+                "y": 1.505,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 0.043000028,
+                "y": 1.563,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 2.5242565e-07,
+                "y": -1.02221954e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.3,
+              "value": {
+                "x": 0.043,
+                "y": 1.5164,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": -0.15199977,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": -0.15199979,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": -0.07500005,
+                "y": 1.505,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -3.6358844e-07,
+                "y": 2.0980837e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body"
+        },
+        {
+          "kind": "position",
+          "path": "SeaShroom_body/SeaShroom_mouth",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.8800001,
+                "y": -0.05499995,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 0.76,
+                "y": -0.054999948,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -9.894366e-08,
+                "y": -1.6653345e-15,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 0.8800001,
+                "y": -0.05499995,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.1920926e-07,
+                "y": -5.8560563e-15,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_mouth"
+        },
+        {
+          "kind": "position",
+          "path": "SeaShroom_body/SeaShroom_lips",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.1499999,
+                "y": -0.06000006,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 1.0299999,
+                "y": -0.060000062,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 5.3644182e-08,
+                "y": 1.6653345e-15,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 1.1499999,
+                "y": -0.06000006,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -9.059906e-08,
+                "y": 5.8560563e-15,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_lips"
+        },
+        {
+          "kind": "position",
+          "path": "SeaShroom_body/SeaShroom_tentacles",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.07500005,
+                "y": -0.9549999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 0.07500005,
+                "y": -0.913,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.23666637,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.2366664,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.3,
+              "value": {
+                "x": -0.021,
+                "y": -0.884,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 1.3351453e-07,
+                "y": 2.3245883e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 0.07500005,
+                "y": -0.9549999,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -9.536729e-08,
+                "y": 2.5451192e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_tentacles"
+        },
+        {
+          "kind": "scale",
+          "path": "SeaShroom_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 1.1716471,
+                "y": 1.1716471,
+                "z": 1.1716471
+              },
+              "inSlope": {
+                "x": 1.5214962e-07,
+                "y": 1.5214962e-07,
+                "z": 1.5214962e-07
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.3,
+              "value": {
+                "x": 1.1716471,
+                "y": 0.80953485,
+                "z": 1.1716471
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 4.166419e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 1.5083468e-07,
+                "y": -7.275368e-07,
+                "z": 1.5083468e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body"
+        },
+        {
+          "kind": "scale",
+          "path": "SeaShroom_body/SeaShroom_head",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 0.86742,
+                "y": 0.86742,
+                "z": 0.86742
+              },
+              "inSlope": {
+                "x": 2.1185576e-07,
+                "y": 2.1185576e-07,
+                "z": 2.1185576e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 5.4951503e-08,
+                "y": 5.4951503e-08,
+                "z": 5.4951503e-08
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_head"
+        },
+        {
+          "kind": "scale",
+          "path": "SeaShroom_body/SeaShroom_tentacles",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 0.86742,
+                "y": 0.86742,
+                "z": 0.86742
+              },
+              "inSlope": {
+                "x": -1.2732109,
+                "y": 2.1185576e-07,
+                "z": 2.1185576e-07
+              },
+              "outSlope": {
+                "x": -1.2732108,
+                "y": "-Infinity",
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.3,
+              "value": {
+                "x": 0.61803675,
+                "y": 0.86742,
+                "z": 0.86742
+              },
+              "inSlope": {
+                "x": -8.830514e-07,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -2.3252359e-07,
+                "y": -5.2586785e-07,
+                "z": -5.2586785e-07
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_tentacles"
+        },
+        {
+          "kind": "float",
+          "path": "SeaShroom_body/SeaShroom_blink2",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": "Infinity",
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "time": 0.28333333,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": "Infinity",
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "time": 0.31666666,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "attribute": "m_IsActive",
+          "classID": 1,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_blink2"
+        },
+        {
+          "kind": "float",
+          "path": "SeaShroom_body/SeaShroom_blink1",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": "Infinity",
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "time": 0.25,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": "Infinity",
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "time": 0.35,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "attribute": "m_IsActive",
+          "classID": 1,
+          "sourceBindingPath": "SeaShroom_body/SeaShroom_blink1"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.3,
+          "functionName": "AnimShoot",
+          "intParameter": 0,
+          "floatParameter": 0.0,
+          "stringParameter": ""
+        }
+      ]
+    }
+  },
+  "controller": {
+    "states": [
+      {
+        "id": 1102724804207875695,
+        "name": "idle",
+        "clip": "idle",
+        "speed": 1.0,
+        "speedParameterActive": true,
+        "speedParameter": "Speed"
+      },
+      {
+        "id": 1102618682377417806,
+        "name": "shoot",
+        "clip": "shoot",
+        "speed": 1.0,
+        "speedParameterActive": true,
+        "speedParameter": "Speed"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Base Layer",
+        "blendingMode": 0,
+        "defaultState": 1102724804207875695,
+        "states": [
+          1102724804207875695,
+          1102618682377417806
+        ],
+        "defaultWeight": 0.0
+      }
+    ],
+    "serializedController": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!91 &9100000\nAnimatorController:\n  serializedVersion: 5\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: SeaShroom\n  m_AnimatorParameters:\n  - m_Name: shoot\n    m_Type: 9\n    m_DefaultFloat: 0\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  - m_Name: Speed\n    m_Type: 1\n    m_DefaultFloat: 1\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  m_AnimatorLayers:\n  - serializedVersion: 5\n    m_Name: Base Layer\n    m_StateMachine: {fileID: 1107709254077376921}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 0\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 0\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n--- !u!1107 &1107709254077376921\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Base Layer\n  m_ChildStates:\n  - m_State: {fileID: 1102724804207875695}\n    m_Position: {x: 0, y: 0, z: 0}\n  - m_State: {fileID: 1102618682377417806}\n    m_Position: {x: 250, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions:\n  - {fileID: 1101730242686860875}\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102724804207875695}\n--- !u!1101 &1101730242686860875\nAnimatorStateTransition:\n  serializedVersion: 3\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name:\n  m_Conditions:\n  - m_ConditionMode: 1\n    m_ConditionEvent: shoot\n    m_EventTreshold: 0\n  m_DstStateMachine: {fileID: 0}\n  m_DstState: {fileID: 1102618682377417806}\n  m_Solo: 0\n  m_Mute: 0\n  m_IsExit: 0\n  m_TransitionDuration: 0.25\n  m_TransitionOffset: 0\n  m_ExitTime: 0.75\n  m_HasExitTime: 0\n  m_HasFixedDuration: 1\n  m_InterruptionSource: 0\n  m_OrderedInterruption: 1\n  m_CanTransitionToSelf: 1\n--- !u!1102 &1102724804207875695\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: idle\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 1\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: 2a8a3f2a10a590e4fb2d67cd6711c4d4, type: 2}\n  m_Tag:\n  m_SpeedParameter: Speed\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1102 &1102618682377417806\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: shoot\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions:\n  - {fileID: 1101703437598541787}\n  m_StateMachineBehaviours: []\n  m_Position: {x: 250, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 1\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: f97082ecb00902a43b9da0ec8c0a6af1, type: 2}\n  m_Tag:\n  m_SpeedParameter: Speed\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1101 &1101703437598541787\nAnimatorStateTransition:\n  serializedVersion: 3\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name:\n  m_Conditions: []\n  m_DstStateMachine: {fileID: 0}\n  m_DstState: {fileID: 1102724804207875695}\n  m_Solo: 0\n  m_Mute: 0\n  m_IsExit: 0\n  m_TransitionDuration: 0.25\n  m_TransitionOffset: 0\n  m_ExitTime: 0.75\n  m_HasExitTime: 1\n  m_HasFixedDuration: 1\n  m_InterruptionSource: 0\n  m_OrderedInterruption: 1\n  m_CanTransitionToSelf: 1\n"
+  },
+  "nonRenderingComponents": [
+    {
+      "typeId": 61,
+      "fileId": 61589667821646929,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: -0.0825026, y: 2.286505}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 5.596583, y: 4.912987}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 61,
+      "fileId": 61372920208702427,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0.4125138, y: 1.3907608}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 1.8250276, y: 2.8857772}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 50,
+      "fileId": 50025901758691103,
+      "serializedComponent": "Rigidbody2D:\n  serializedVersion: 4\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_BodyType: 1\n  m_Simulated: 1\n  m_UseFullKinematicContacts: 0\n  m_UseAutoMass: 0\n  m_Mass: 1\n  m_LinearDrag: 0\n  m_AngularDrag: 0.05\n  m_GravityScale: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_Interpolate: 0\n  m_SleepingMode: 1\n  m_CollisionDetection: 0\n  m_Constraints: 0\n"
+    },
+    {
+      "typeId": 114,
+      "fileId": 114705390221481576,
+      "serializedComponent": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e16be41eba6ec8da762263e8da65c34a, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  anim: {fileID: 0}\n  board: {fileID: 0}\n  axis: {fileID: 0}\n  plantLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  zombieLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  jigsawType:\n  sortingGroup: {fileID: 0}\n  healthSlider: {fileID: 0}\n  levelIcon: {fileID: 0}\n  cheatIcon: {fileID: 0}\n  targetPlant: {fileID: 0}\n  followed: {fileID: 0}\n  targetZombie: {fileID: 0}\n  shoot: {fileID: 4002669891404536}\n  shoot2: {fileID: 0}\n  next: {fileID: 0}\n  pre: {fileID: 0}\n  snakeNext: {fileID: 0}\n  snakePre: {fileID: 0}\n  rb: {fileID: 0}\n  connectPlant: {fileID: 0}\n  jalapuff: {fileID: 0}\n  skinType: 0\n  thePlantMaxHealth: 300\n  thePlantHealth: 300\n  theShieldHealth: 0\n  attackDamage: 20\n  thePlantColumn: 0\n  thePlantRow: 0\n  magnetCount: 0\n  theLevel: 0\n  wheatType: 0\n  disableCount: 0\n  attributeCount: 0\n  shootingLevel: 0\n  shootingCurse: 0\n  killCount: 0\n  puffPlace: 0\n  baseLayer: 0\n  currentLightLevel: 0\n  butterP: 4\n  thePlantStage: 0\n  freezeLevel: 0\n  defence: 1\n  moveSpeed: 8\n  thePlantAttackInterval: 0\n  thePlantProduceInterval: 0\n  thePlantSpeed: 1\n  brightness: 1\n  moveTime: 0\n  attackSpeedAdder: 0\n  attributeSpeed: 1\n  attributeFloat: 0\n  startPos: {x: 0, y: 0, z: 0}\n  cannonTarget: {x: 0, y: 0, z: 0}\n  plantTag:\n    flyingPlant: 0\n    hardLandPlant: 0\n    waterPlant: 0\n    snowPlant: 0\n    pumpkinPlant: 0\n    lanternPlant: 0\n    smallLanternPlant: 0\n    puffPlant: 0\n    nutPlant: 0\n    tallNutPlant: 0\n    potatoPlant: 0\n    caltropPlant: 0\n    tanglekelpPlant: 0\n    magnetPlant: 0\n    potPlant: 0\n    doubleBoxPlant: 0\n    spickRockPlant: 0\n    icePlant: 0\n    firePlant: 0\n  theStatus: 0\n  thePlantType: 0\n  theLilyType: -1\n  firstParent: -1\n  secondParent: -1\n  size: {x: 1, y: 1}\n  dieReason: 0\n  bulletLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  potLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  airLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  thePlantAttackCountDown: 0\n  thePlantProduceCountDown: 0\n  attributeCountdown: 0\n  lightCountDown: 0\n  flashCountDown: 0\n  wheatTime: 0\n  lastTakeDamgeTime: 0\n  isLily: 0\n  imitatless: 0\n  invincible: 0\n  isShort: 1\n  dying: 0\n  alwaysLightUp: 0\n  isCrashed: 0\n  melonSputter: 0\n  dieMeansLose: 0\n  isConnected: 0\n  keepShooting: 0\n  waitingDestory: 0\n  hid: 0\n  uncrashable: 0\n  isFlashing: 0\n  undead: 0\n  garlic: 0\n  freeMoving: 1\n  starUp: 0\n  hoverGardenPlant: {fileID: 0}\n  dreamTime: 0.1\n  onShootTimes: 0\n  fastShoot: 0\n"
+    }
+  ],
+  "colliders": [
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61589667821646929,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": -0.0825026,
+        "y": 2.286505
+      },
+      "size": {
+        "x": 5.596583,
+        "y": 4.912987
+      }
+    },
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61372920208702427,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 0.4125138,
+        "y": 1.3907608
+      },
+      "size": {
+        "x": 1.8250276,
+        "y": 2.8857772
+      }
+    }
+  ],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/plants/seashroom/idle.anim",
+      "sha256": "b87a7fffb0ecf8cf664334501602c563b6b277a43ffcf73457d15470ddc5e6c8"
+    },
+    {
+      "path": "Resources/plants/seashroom/idle.anim.meta",
+      "sha256": "b45436b8dac44c625a4441507bd13a70007f32b3c75602a4321f0a1ffc83c4fc"
+    },
+    {
+      "path": "Resources/plants/seashroom/SeaShroom.controller",
+      "sha256": "0ce125f1fb1487bfd968c4829a70ef402df16849fb5c4d913fc8a5ce0902ca86"
+    },
+    {
+      "path": "Resources/plants/seashroom/SeaShroom.controller.meta",
+      "sha256": "0f65c96a8d769e3d49cb8c763c02db04da918928f1998d9742d4de5a0c9ed4cd"
+    },
+    {
+      "path": "Resources/plants/seashroom/shoot.anim",
+      "sha256": "0ecd7a9fd890df8c21781f80374f9332e1c16d5269b56b1f1cda7554f730bb73"
+    },
+    {
+      "path": "Resources/plants/seashroom/shoot.anim.meta",
+      "sha256": "f5032498d3ec975e4e1ab7dcd6e8491d91f666df077d98de14e5335a9d261a1e"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/FireSeaShroom.png",
+      "sha256": "60f5b15a94a9cd68cb1f7b9330adc3e628681cf3e31e737775cae975ea0db632"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/FireSeaShroom.png.meta",
+      "sha256": "cb57a2ca8173f7d88db8fe8777819ca50489d381d4613fe88979d7a9d811faeb"
+    },
+    {
+      "path": "Resources/Plants/SeaShroom/TorchSeaShroom/FireSeaShroomprefab.prefab",
+      "sha256": "fc6ec7e73190486ff8a3329c35f05144190cc4e4342dd97749d082e43d449ace"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink1.asset",
+      "sha256": "39961f90a75edab6c610816cda14f469ea4db4f7693c20e648423d29f2bf12fd"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink1.asset.meta",
+      "sha256": "983d2e3983c8bdb8d904460328f02ee0a752ab6a9a0da0f27ac04595df43abca"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink2.asset",
+      "sha256": "26854ee91ef936583ca436c4c50955bcbcd02dc8bf1f306b65918db5c4cee61a"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_blink2.asset.meta",
+      "sha256": "91eee4a8befc6d2d511362ec0fc921d1e4017145a15f3366bc20ef7218eda92a"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_body_0.asset",
+      "sha256": "2365c7a07348cf8e49cb13c766ff7a337a8b4717901babb9474ddfd34172e7c1"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_body_0.asset.meta",
+      "sha256": "dcc4224918394c2e96a45125693037b5dbaed921fc1f2432349403722173fa17"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_foam.asset",
+      "sha256": "85c494d487897bac72bf2f9ae56b60ed8283caae4b096c211a3d256e98593d71"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_foam.asset.meta",
+      "sha256": "99be885ecb0c292a60aefbd2b845f7748184a07725c3d31501d4609ec830b794"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_head.asset",
+      "sha256": "a7e4b85c13d51d3ccee9adb880e8b0ee57defa7e4fbe2d27aa329fce5b095af6"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_head.asset.meta",
+      "sha256": "9439f2418d3d12febe5e105935b3ecc1744d0be3ec070a61410badc3e9bedc6f"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_lips.asset",
+      "sha256": "081eddfb5be049ee5fa4475df2e19d7b7bf96d1e9f081dbb1128b86f47a0e1cb"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_lips.asset.meta",
+      "sha256": "b91c18911a363032f9cf1f52656e1159857c4be4bee0b720d7478be8a67bfe02"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_mouth.asset",
+      "sha256": "548dbb720d534b28286fba98b783f1e09ef0900a63521e1092c4e6922664748d"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_mouth.asset.meta",
+      "sha256": "b63d6950c376a9edd6759c3e78e49a501bd4db67694f561aea7bf6162515f767"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_tentacles.asset",
+      "sha256": "da01d68254cef41c5747eea3f741ad278740adeada7313314782a6d7b8165839"
+    },
+    {
+      "path": "Resources/plants/seashroom/torchseashroom/SeaShroom_tentacles.asset.meta",
+      "sha256": "ab99819ca7348c26b06524a52703d3959f32888bc359da54ae1bef207a612349"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "physicsFeatures": [
+    "boxY303"
+  ],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

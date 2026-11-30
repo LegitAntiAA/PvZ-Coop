@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1190,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/PotatoPumpkin/PotatoPumpkinpreview.prefab",
+  "output": "models/bebffc23ec9f421091dc4a6a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "92a72a82fc6da47a0fdf43705e7ffad5e5e4e3ff0de3cb90a8539dcb0204a456",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19866320001892745
+}

@@ -1,6 +1,11 @@
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
+#include "FusionExtendedZombie313Rules.h"
+#include <algorithm>
+#include <cmath>
+#include <string_view>
 namespace LawnFusion { namespace {
+#include "FusionSourceKirovA41.inc"
 static const FusionSourceGraph313Condition g112_conditions0[]={{FusionSourceGraph313Param::Shooting,1,0.f}};
 static const FusionSourceGraph313Condition g112_conditions1[]={{FusionSourceGraph313Param::Wait,1,0.f}};
 static const FusionSourceGraph313Edge g112_edges2[]={{2,0.f,0.f,1.f,false,true,true,g112_conditions0,1},{6,0.25f,0.f,0.875f,false,true,true,g112_conditions1,1}};
@@ -152,6 +157,8 @@ static const FusionSourceGraph313Condition g216_conditions8[]={{FusionSourceGrap
 static const FusionSourceGraph313Edge g216_edges9[]={{8,0.25f,0.f,0.75f,false,true,true,g216_conditions8,1}};
 static const FusionSourceGraph313Layer g216_layers[]={{0,g216_layerStates0,7,g216_edges7,2,false},{7,g216_layerStates1,2,g216_edges9,1,true}};
 static const FusionSourceGraph313 g216={216,g216_states,9,g216_layers,2};
+// Actual333/334/335 controllers retain these same states, edges, markers and clips.
+static const FusionSourceGraph313 g333={333,g216_states,9,g216_layers,2},g334={334,g216_states,9,g216_layers,2},g335={335,g216_states,9,g216_layers,2};
 static const FusionSourceGraph313Condition g217_conditions0[]={{FusionSourceGraph313Param::IdleToWalk,1,0.f}};
 static const FusionSourceGraph313Edge g217_edges1[]={{1,0.25f,0.f,0.8333333f,true,true,true,g217_conditions0,1}};
 static const FusionSourceGraph313Condition g217_conditions2[]={{FusionSourceGraph313Param::Jump,1,0.f},{FusionSourceGraph313Param::Speed,3,0.f}};
@@ -195,7 +202,15 @@ static const FusionSourceGraph313Edge g48_edges5[]={{3,0.25f,0.f,0.75f,false,tru
 static const FusionSourceGraph313Layer g48_layers[]={{0,g48_layerStates0,4,g48_edges5,1,false}};
 static const FusionSourceGraph313 g48={48,g48_states,4,g48_layers,1};
 }
+bool SourceKirovA41Root(uint16_t k,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out)
+{
+ const auto* g=FindFusionSourceGraph313(k);if(!g||state>=g->stateCount||!FusionSourceGraph313CursorValid(g->states[state],a)||!FusionSourceGraph313CursorValid(g->states[state],b)||b.loop<a.loop||(b.loop==a.loop&&b.seconds<a.seconds))return false;
+ out=0;if(std::string_view(g->states[state].name)!="walk")return true;
+ const double last=k==329?2.:2.1,delta=k==327?-.352:k==328?-.587:-.37454545;
+ out=(double(b.loop-a.loop)*delta+((std::min)(last,double(b.seconds))-(std::min)(last,double(a.seconds)))*delta/last)*.55;return std::isfinite(out);
+}
 const FusionSourceGraph313* FindFusionSourceGraph343(uint16_t kind){switch(kind){
+case 327:return &kirov327;case 328:return &kirov328;case 329:return &kirov329;
 case 112:return &g112;
 case 113:return &g113;
 case 115:return &g115;
@@ -205,6 +220,7 @@ case 119:return &g119;
 case 200:return &g200;
 case 211:return &g211;
 case 214:return &g214;
+case 333:return &g333;case 334:return &g334;case 335:return &g335;
 case 216:return &g216;
 case 217:return &g217;
 case 47:return &g47;

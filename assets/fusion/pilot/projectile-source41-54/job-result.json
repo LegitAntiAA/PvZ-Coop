@@ -1,0 +1,73 @@
+{
+  "id": 54,
+  "enumName": "Bullet_kernal",
+  "binding": {
+    "id": 54,
+    "enumName": "Bullet_kernal",
+    "resourceKey": "Bullet/Prefabs/Bullet_kernal",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_kernal.prefab",
+    "prefabSha256": "a5107f6778e093a91c5a668bfe632448bbd8f475d782dd99a29a4a74301ba4ae",
+    "prefabGuid": "f8a4342722c69e448b8baa16aad9e63e",
+    "rootBindings": [
+      {
+        "className": "Bullet_kernal",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "a021c67192e7c699dff7ab3364b7209b",
+        "script": "Scripts/Assembly-CSharp/Bullet_kernal.cs",
+        "scriptSha256": "cc6ae564714565acc02040423092f344a50f748aa792f258984c225a5eaa09d3",
+        "scriptMetaSha256": "04e47b9166026743e0baefdaaf99111399ae5c33514ee85e80cc9148f2894026",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_kernal",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/54",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "d1895571f7413a61f72085b8961bf44f6f7a36d6082863d448c9e0b35203a60e",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_kernal",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.1738410999532789
+}

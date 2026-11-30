@@ -1,3 +1,9 @@
+#include "FusionNativeSeaLantern267.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeCold.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeZombieVisual.h"
@@ -47,8 +53,10 @@ bool SourceStarPlant41(const Plant* p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&FindSourceStar41(d->kind);}
 bool SourceStarProjectile41(const Projectile* p)
 {const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&SourceStar41CoreProjectile(d->kind);}
+#include "FusionSourceStarDerived41.inc"
 Zombie* SourceStarAcquire41(Plant* p)
 {
+    Zombie*derived=nullptr;if(StarDerivedTarget41(p,derived))return derived;
     float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return nullptr;const double py=GetNativeFusionPixelsY(p->mBoard);
     constexpr double dx[]={2,2,0,0,-1},dy[]={-1,1,-1,1,0};y-=float(.3*py);
     for(size_t ray=0;ray<5;++ray){Zombie*z=nullptr;while(p->mBoard->IterateZombies(z)){
@@ -61,17 +69,20 @@ Zombie* SourceStarAcquire41(Plant* p)
 bool SourceStarEmit41(Plant* plant,size_t index,bool scaredy=false)
 {
     const auto*d=GetNativePlantData(plant);const auto*profile=FindSourceStar41(d->kind);const auto*stats=FusionFindPlant(d->kind);auto*b=plant->mBoard;
-    if(!profile||!stats||!NativeSourceDamage41WorldSupported(b)||index>=5||!EnsureNativeProjectileVisuals(b,profile->projectile)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
+    const uint16_t payload=d->kind==1081?(StarLight41(plant)>0?40:39):profile?profile->projectile:0xffff;
+    if(!profile||!stats||!NativeSourceDamage41WorldSupported(b)||index>=5||!EnsureNativeProjectileVisuals(b,payload)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
     for(uint16_t sound:{3,4})if(!LawnNet::NetSourceSound284Ready(plant->mApp,sound))return false;
     char path[]="Shoot1";path[5]=char('1'+index);std::array<float,6> pose;if(!GetNativeSourcePlantNodeTransform(plant,path,pose))return false;
-    const float angle=std::atan2(-pose[1],pose[0]),x=pose[4],y=pose[5];const uint8_t way=scaredy?5:index==2?6:5;
+    const float angle=std::atan2(-pose[1],pose[0])+(!scaredy&&index==2?float(3.14159265358979323846):0.f),x=pose[4],y=pose[5];const uint8_t way=scaredy?5:index==2?6:5;
     auto*q=b->AddProjectile(int(x-20),int(y-20),plant->mRenderOrder-1,plant->mRow,PROJECTILE_PEA);if(!q)return false;
     int raw=0;if(!GetNativeSourceAttackDamage41(plant,raw)){q->Die();return false;}
-    NativeProjectileData data;data.kind=profile->projectile;data.damage=raw;data.specialType=scaredy?2:index==2?9:2;
+    NativeProjectileData data;data.kind=payload;data.damage=raw;data.specialType=scaredy?2:index==2?9:2;
     q->mProjectileType=PROJECTILE_STAR;q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
     q->mVelX=float(6*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-6*std::sin(angle)*GetNativeFusionPixelsY(b)*.01);q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;
     q->mX=int(q->mPosX);q->mY=int(q->mPosY);q->mDamageRangeFlags=plant->GetDamageRangeFlags(WEAPON_PRIMARY);
-    if(!PrepareNativeProjectileSource41(data,d->kind,way,q->mProjectileAge)||!AttachNativeTravelProjectile369(plant,q,data)){q->Die();return false;}
+    if(!PrepareNativeProjectileSource41(data,d->kind,way,q->mProjectileAge)){q->Die();return false;}
+    if(d->kind==1081&&StarLight41(plant)>2)data.sourceBulletStatus41=4;
+    if(!AttachNativeTravelProjectile369(plant,q,data)){q->Die();return false;}
     LawnNet::NetTrace("Fusion sourceStar41 emit plant=%u token=%u kind=%u projectile=%u payload=%u from=%u way=%u damage=%d node=%s angle=%.9g",plant->mNetId,d->instanceToken,d->kind,q->mNetId,data.kind,d->kind,way,data.damage,path,angle);return true;
 }
 struct SourceStarCall41 {
@@ -84,21 +95,21 @@ struct SourceStarCall41 {
     bool Same()const {const auto*c=app&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial?GetNativeContext(board):nullptr;return serial&&c&&c->epoch==epoch;}
     Projectile* P()const {if(!Same())return nullptr;auto*p=board->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);return p&&!p->mDead&&p->mNetId==id&&d&&d->kind==kind&&d->sourceRevision41?p:nullptr;}
     Zombie* Z(bool retired=false)const {if(!Same()||!zuid)return nullptr;auto*z=board->mZombies.DataArrayTryToGet(zuid);const auto*d=GetNativeSourceZombieData(z);return z&&(retired||!z->mDead)&&z->mNetId==zid&&d&&d->instanceToken==ztoken?z:nullptr;}
-    uint16_t Effect()const{return kind==246?57:kind==46?18:kind==43?41:kind==44?45:kind==45?46:44;}
+    uint16_t Effect()const{return kind==41?17:kind==42?0:kind==246?57:kind==46?18:(kind==43||kind==199)?41:kind==44?45:kind==45?46:44;}
     uint16_t Resource()const{return Effect()==41?9041:Effect()==45?9045:Effect();}
     bool SoundPlan(FusionSource41ImpactSoundPlan& plan)const {if(!zuid){plan.groups=1;plan.first[0]=0;plan.count[0]=3;return true;}auto*z=Z(true);const auto*d=GetNativeSourceZombieData(z);FusionSource41ArmorFacts f;return d&&QueryNativeSource41ArmorFacts(z,f)&&TryPlanGarlic177ImpactSound41(d->kind,f,plan);}
-    bool Ready()const {if(!P()||!NativeSourceDamage41WorldSupported(board))return false;if(!(Effect()==18||Effect()==46?EnsureNativeOrdinary7Effect41(board,Effect()):EnsureNativeSourceEffect269(board,Resource())))return false;for(uint16_t s:{0,1,2,12,13,14,15,43})if(!LawnNet::NetSourceSound284Ready(app,s))return false;return true;}
-    void Finish(){if(!P())return;if(Effect()==18||Effect()==46)SpawnNativeOrdinary7Effect41(board,Effect(),x,y,order,true);else SpawnNativeSourceEffect269(board,Resource(),x,y,order,true);if(!Same())return;
-        if(kind==43)LawnNet::NetPlaySourceSound284(app,43,.2f,1.f);else{FusionSource41ImpactSoundPlan plan;if(SoundPlan(plan))for(uint8_t i=0;i<plan.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(plan.first[i]+Sexy::Rand(plan.count[i])),.5f,1.f);}if(auto*p=P())p->Die();}
+    bool Ready()const {if(!P()||!NativeSourceDamage41WorldSupported(board))return false;if(Effect()&&!(Effect()==18||Effect()==46?EnsureNativeOrdinary7Effect41(board,Effect()):EnsureNativeSourceEffect269(board,Resource())))return false;for(uint16_t s:{0,1,2,12,13,14,15,43})if(!LawnNet::NetSourceSound284Ready(app,s))return false;return true;}
+    void Finish(){if(!P())return;if(Effect()==18||Effect()==46)SpawnNativeOrdinary7Effect41(board,Effect(),x,y,order,true);else if(Effect())SpawnNativeSourceEffect269(board,Resource(),x,y,order,true);if(!Same())return;
+        if(kind==43||kind==199)LawnNet::NetPlaySourceSound284(app,43,.2f,1.f);else{FusionSource41ImpactSoundPlan plan;if(SoundPlan(plan))for(uint8_t i=0;i<plan.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(plan.first[i]+Sexy::Rand(plan.count[i])),.5f,1.f);}if(auto*p=P())p->Die();}
 };
 bool SourceStarImpact41(Projectile*p,Zombie*z)
 {
     if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead)return true;SourceStarCall41 call(p,z);if(call.kind!=104&&!call.Ready())return true;
-    if(z){const auto*zd=GetNativeSourceZombieData(z);if(!zd||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceStar41CanHit(GetNativeFusionZombieStatus(z),z->mMindControlled,z->mRow-p->mRow,call.way))return true;}
+    if(z&&!StarCanHit41(p,z))return true;
     if(call.kind==104){if(z){p->mRow=z->mRow;(void)ApplyNativeSourceFireZombieDamage41(p,z,true,SourceStar41HitType(104,call.way,call.backward));}
         else{LawnNet::NetPlaySourceSound284(call.app,uint16_t(59+Sexy::Rand(2)),.5f,1);call.app->AddTodParticle(call.x,call.y,call.order,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(call.app,call.x,call.y,call.order,PARTICLE_FIREBALL_DEATH);}
         if(auto*q=call.P())q->Die();return true;}
-    if(call.kind==43){std::vector<uint32_t> targets;Zombie*q=nullptr;
+    if(call.kind==43||call.kind==199){std::vector<uint32_t> targets;Zombie*q=nullptr;
         while(call.board->IterateZombies(q)){const auto*d=GetNativeSourceZombieData(q);if(!d||q->mDead||q->mMindControlled||q->mRow!=call.row||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(q)))continue;
             std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touch=false;if(!QueryNativeMiasmaRootCollider41(q,points,count,active)||!active)continue;
             for(uint8_t i=0;i<count;++i){points[i].x=float((points[i].x-call.x)/kFusionBasePixelsX);points[i].y=float((points[i].y-call.y)/GetNativeFusionPixelsY(call.board));}
@@ -117,7 +128,7 @@ bool SourceStarCollision41(Projectile*p)
 {
     if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead||!NativeStar269ProjectileColliderEnabled(p))return true;
     auto*b=p->mBoard;const auto data=*GetNativeProjectileData(p);Zombie*z=nullptr;
-    while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(!d||z->mDead||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceStar41CanHit(GetNativeFusionZombieStatus(z),z->mMindControlled,z->mRow-p->mRow,data.sourceMovingWay41))continue;
+    while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(!d||!StarCanHit41(p,z))continue;
         std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touch=false;if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active)continue;
         if(SourceStar41Touches(p->mPosX+20,p->mPosY+p->mPosZ+20,p->mRotation,kFusionBasePixelsX,GetNativeFusionPixelsY(b),{points.data(),count},touch)&&touch){SourceStarImpact41(p,z);return true;}}
     return true;
@@ -192,6 +203,7 @@ Zombie* Acquire(Plant* p)
 bool Emit(Plant* plant,std::size_t index)
 {
     if(SourceStarPlant41(plant))return SourceStarEmit41(plant,index);
+    if(GetNativePlantData(plant)->kind==1082&&FusionUsesSource41Plant(1082)){int raw=0;float x=0,y=0;return GetNativeSourceAttackDamage41(plant,raw)&&GetNativeSourcePlantNodePoint(plant,"Shoot",x,y)&&CreateNativeSourceTrack41(plant,37,plant->mRow,raw,x,y,0,4);}
     auto* b=plant->mBoard;const auto* d=GetNativePlantData(plant);const auto* definition=FusionFindPlant(d->kind);
     int initial=0;if(const auto* timing=GetNativeStar269Timing(plant))if(TryGetFusionShooterShotCounter(*timing,d->animationSpeed,initial))GetNativePlantData(plant)->shootSeconds=(initial-plant->mShootingCounter)*.01f;
     FusionStar269Shot spec;if(!definition||!TryMakeFusionStar269Shot(d->kind,GetNativeFireLightLevel(plant),GetNativeStar269MagnetCount(plant),definition->damage,spec))return false;
@@ -215,7 +227,7 @@ bool HomingEligible(Projectile* p,Zombie* z)
     const int status=GetNativeFusionZombieStatus(z);
     if(d->kind==42){if(status!=10)return false;}
     else if(!(d->kind==49&&status==10)&&!FusionPlantSearchUniqueZombieAllowed(status,z->mMindControlled,z->IsDeadOrDying()))return false;
-    const bool allRows=s->accelerated||d->effectVariant==4||(d->kind==40&&d->effectVariant==1);
+    const bool allRows=s->accelerated||d->effectVariant==4||(d->kind==40&&(d->effectVariant==1||(d->sourceRevision41&&d->sourceBulletStatus41==4)));
     if((d->kind==40||d->kind==48)&&!allRows&&z->mRow!=p->mRow)return false;
     float zx=0,zy=0;return z->GetShadowCenter(zx,zy)&&zx<float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,z->mRow)+1.85*kFusionBasePixelsX);
 }
@@ -223,7 +235,7 @@ void Retarget(Projectile* p,NativeStar269ProjectileState& state)
 {
     Zombie* nearest=nullptr;Zombie* z=nullptr;double best=0;const bool preferAir=GetNativeProjectileData(p)->kind==49;
     while(p->mBoard->IterateZombies(z))if(HomingEligible(p,z))
-    {if(preferAir&&nearest&&nearest->IsFlying()&&!z->IsFlying())continue;const auto r=z->GetZombieRect();const auto a=Source(p->mBoard,p->mPosX+20,p->mPosY+p->mPosZ+20),t=Source(p->mBoard,float(r.mX+r.mWidth*.5),float(r.mY+r.mHeight*.5));const double dx=t.x-a.x,dy=t.y-a.y,dist=dx*dx+dy*dy;if(!nearest||(preferAir&&z->IsFlying()&&!nearest->IsFlying())||dist<best){nearest=z;best=dist;}}
+    {if(preferAir&&nearest&&nearest->IsFlying()&&!z->IsFlying())continue;const auto r=z->GetZombieRect();float cx=float(r.mX+r.mWidth*.5),cy=float(r.mY+r.mHeight*.5);if(GetNativeProjectileData(p)->sourceRevision41&&!StarTargetCenter41(z,cx,cy))continue;const auto a=Source(p->mBoard,p->mPosX+20,p->mPosY+p->mPosZ+20),t=Source(p->mBoard,cx,cy);const double dx=t.x-a.x,dy=t.y-a.y,dist=dx*dx+dy*dy;if(!nearest||(preferAir&&z->IsFlying()&&!nearest->IsFlying())||dist<best){nearest=z;best=dist;}}
     p->mTargetZombieID=nearest?p->mBoard->ZombieGetID(nearest):ZOMBIEID_NULL;
     state.targetZombieId=nearest?nearest->mNetId:0;state.targetZombieToken=nearest?p->mBoard->mZombies.DataArrayGetID(nearest):0;
 }
@@ -241,7 +253,7 @@ void Track(Projectile* p,NativeStar269ProjectileState& s)
     const int status=GetNativeFusionZombieStatus(z);const bool lantern=d->kind==40||d->kind==42||d->kind==48||d->kind==49;
     const bool badStatus=lantern?status==1:status==1||status==7||status==12||status==16||(status>=21&&status<=24);
     if(!Target(z)||badStatus){Retarget(p,s);return;}
-    const auto r=z->GetZombieRect();const double dx=(r.mX+r.mWidth*.5-p->mPosX-20)/kFusionBasePixelsX,dy=-(r.mY+r.mHeight*.5-p->mPosY-p->mPosZ-20)/GetNativeFusionPixelsY(p->mBoard),length=std::hypot(dx,dy);
+    const auto r=z->GetZombieRect();float cx=float(r.mX+r.mWidth*.5),cy=float(r.mY+r.mHeight*.5);if(d->sourceRevision41&&!StarTargetCenter41(z,cx,cy))return;const double dx=(cx-p->mPosX-20)/kFusionBasePixelsX,dy=-(cy-p->mPosY-p->mPosZ-20)/GetNativeFusionPixelsY(p->mBoard),length=std::hypot(dx,dy);
     s.colliderEnabled=true;if(length>1e-5){p->mVelX=float(dx/length*s.trackSpeed*kFusionBasePixelsX*.01);p->mVelY=float(-dy/length*s.trackSpeed*GetNativeFusionPixelsY(p->mBoard)*.01);}else p->mVelX=p->mVelY=0;
     p->mRotation=float(std::atan2(dy,dx));s.targetZombieId=z->mNetId;s.targetZombieToken=p->mBoard->mZombies.DataArrayGetID(z);
 }
@@ -250,7 +262,7 @@ bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
 {
     const auto*td=GetNativePlantData(t);const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeStar269ProjectileState(p);
     if(!td||td->kind!=1197||!FusionUsesSource41Plant(1197)||!Playing(t)||t->mDead||!p||p->mDead||p->mBoard!=t->mBoard||!d||!s||!s->colliderEnabled||
-        !d->sourceRevision41||!SourceStar41CoreProjectile(d->kind)||d->kind==43||d->kind==104||d->isZombieBullet||
+        !d->sourceRevision41||!SourceStar41CoreProjectile(d->kind)||d->kind==43||d->kind==199||d->kind==104||d->isZombieBullet||
         (d->lastTorchId==t->mNetId&&d->lastTorchToken==td->instanceToken)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType,s)||
         d->damage>(std::numeric_limits<int>::max)()-20)return false;
     auto*b=t->mBoard;if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,104))return false;
@@ -274,10 +286,28 @@ bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
 
 bool NativeSourceStar41WorldSupported(const Board* b)
 {const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;}
+Zombie* FindNativeSourceStarTarget41(Plant*p){return p&&Playing(p)&&NativeSourceStar41WorldSupported(p->mBoard)?SourceStarAcquire41(p):nullptr;}
 bool EmitNativeSourceScaredyStar41(Plant*p){const auto*d=GetNativePlantData(p);if(!d||d->kind!=1201||!SourceStarPlant41(p)||!Playing(p))return false;bool emitted=false;for(size_t i=0;i<5;++i)emitted=SourceStarEmit41(p,i,true)||emitted;LawnNet::NetPlaySourceSound284(p->mApp,57,.5f,1);return emitted;}
+bool EmitNativeSourceNutStars41(Board*b,int row,int order,float x,float y,int raw)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceStar41WorldSupported(b)||raw<0||!EnsureNativeProjectileVisuals(b,39))return false;
+ constexpr float degrees[]={30,-30,180,90,-90};bool result=false;
+ for(unsigned i=0;i<5;++i){
+    if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return result;
+    auto*q=b->AddProjectile(int(x-20),int(y-20),order,row,PROJECTILE_STAR);if(!q)continue;
+    const float angle=degrees[i]*float(3.14159265358979323846/180.);const uint8_t way=i==2?6:5;
+    q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
+    q->mVelX=float(6*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-6*std::sin(angle)*GetNativeFusionPixelsY(b)*.01);
+    q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;q->mDamageRangeFlags=1;
+    NativeProjectileData shot;shot.kind=39;shot.damage=raw;shot.specialType=way==6?9:2;
+    // Actual StarNut.SetBullet only assigns Damage; factory FromType remains-1.
+    if(!PrepareNativeProjectileSource41(shot,-1,way,q->mProjectileAge)||!AttachNativeProjectile(b,q,shot)){q->Die();continue;}
+    result=true;
+ }return result;
+}
 bool IsNativeStar269Plant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&d->kind!=1201&&(SourceStarPlant41(p)||FindFusionStar269Profile(d->kind));}
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d?(SourceStarPlant41(p)?FindFusionShooterTimingProfile(d->kind):FindFusionStar269TimingProfile(d->kind)):nullptr;}
+{const auto* d=GetNativePlantData(p);return d?(SourceStarPlant41(p)?(d->kind==1083&&d->sourceAttributeCount41>0?&sourceSeaStar41MatureTiming:FindFusionShooterTimingProfile(d->kind)):FindFusionStar269TimingProfile(d->kind)):nullptr;}
 bool InitializeNativeStar269Plant(Plant* p)
 {
     if(!IsNativeStar269Plant(p))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);
@@ -287,12 +317,14 @@ bool InitializeNativeStar269Plant(Plant* p)
     {auto* s=EditNativeStar269PlantState(p,true);if(!s)return false;*s={};d->animationSpeed=RandRangeFloat(.9f,1.1f);return BeginNativeShooterShot(p,*GetNativeStar269Timing(p));}
     if(d->kind==1089){InitializeNativeDefender(p);return true;}
     if(!InitializeNativeShooterTiming(p,*GetNativeStar269Timing(p),false))return false;
-    if(d->kind==1082)Blow(p);return true;
+    if(StarWater41(p)){auto*c=EditNativeAttributeClock41(p);if(!c||c->ready)return false;c->ready=true;if(!TryAssignSourceAttributeCountdown41(*c,60,*c))return false;}
+    if(d->kind==1082){if(FusionUsesSource41Plant(1082))StartNativeSourceCactusBlover41(p);else Blow(p);}return true;
 }
 bool UpdateNativeStar269Plant(Plant* p)
 {
     if(!IsNativeStar269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
-    if(SourceStarPlant41(p)&&!NativeSourceStar41WorldSupported(p->mBoard))return true;
+    if(SourceStarPlant41(p)&&(!NativeSourceStar41WorldSupported(p->mBoard)||NativePlantDisabled363(p)))return true;
+    if(!StarDerivedUpdate41(p))return true;d=GetNativePlantData(p);
     if(d->kind==1104&&GetNativeFireLightLevel(p)>=4)TryActivateNativeStar269Meteorite(p);
     if(Storage(d->kind))
     {
@@ -316,7 +348,7 @@ bool UpdateNativeStar269Plant(Plant* p)
         return true;
     }
     const auto* clock=GetNativeStar269Timing(p);if(!clock)return true;
-    if(--p->mLaunchCounter<=0){ResetNativeShooterLaunchCounter(p,*clock);if(d->shootSeconds<0&&Acquire(p))BeginNativeShooterShot(p,*clock);}return true;
+    if(AdvanceNativeSourceAttackCounter41(p)<=0){ResetNativeShooterLaunchCounter(p,*clock);if(d->shootSeconds<0&&(StarAuto41(p)||Acquire(p)))BeginNativeShooterShot(p,*clock);}return true;
 }
 void UpdateNativeStar269PlantPhase(Plant* p)
 {if(IsNativeStar269Plant(p)&&Playing(p)&&!p->mDead&&(!SourceStarPlant41(p)||NativeSourceStar41WorldSupported(p->mBoard))){const auto* clock=GetNativeStar269Timing(p);if(clock)UpdateNativeShooterPhase(p,*clock);else GetNativePlantData(p)->idleSeconds+=.01f;}}
@@ -331,8 +363,9 @@ bool DispatchNativeStar269Shot(Plant* p)
 bool GetNativeStar269VisualPose(const Plant* p,const char*& state,float& seconds)
 {
     if(!IsNativeStar269Plant(p))return false;const auto* d=GetNativePlantData(p);
+    if(StarWater41(p)&&d->sourceStarGrowWait41>=0){state="grow";seconds=1.f/d->animationSpeed-d->sourceStarGrowWait41;return true;}
     if(Storage(d->kind)){state=d->shootSeconds>=0?"blow":d->batchMode?"blowloop":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;}
-    else {state=d->shootSeconds>=0?"shoot":d->kind==1082?"blowloop":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;}
+    else {state=d->shootSeconds>=0?(StarWater41(p)&&d->sourceAttributeCount41>0?"shoot2":"shoot"):StarWater41(p)&&d->sourceAttributeCount41>0?"idle2":d->kind==1082?"blowloop":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;}
     return std::isfinite(seconds)&&seconds>=0;
 }
 void NativeStar269PlantRemoving(Plant* p,int reason)
@@ -341,7 +374,7 @@ void NativeStar269PlantRemoving(Plant* p,int reason)
     for(auto& ref:s->slots){if(auto* q=Resolve(p->mBoard,ref)){if(reason!=255)Release(q,d->kind,true);else q->Die();}ref={};}s->attracting=false;
 }
 bool NativeStar269Invulnerable(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&d->kind==1095&&IsNativeFusionBoard(p->mBoard);}
+{const auto* d=GetNativePlantData(p);return d&&(d->kind==1095||(d->kind==976&&FusionUsesSource41Plant(976)))&&IsNativeFusionBoard(p->mBoard);}
 bool NativeStar269ProjectileCreated(Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);if(!Host(p)||!d||!StarPayload(d->kind))return false;
@@ -379,7 +412,7 @@ bool MoveNativeStar269Projectile(Projectile* p)
     auto* s=EditNativeStar269ProjectileState(p);auto* d=GetNativeProjectileData(p);
     // Keep the proven Water268 straight/penetrating leaf until real capture or
     // its natural source tracking transition. No duplicate movement/spin.
-    if((d->kind==41||d->kind==42)&&d->specialType!=6&&d->specialType!=10)return false;
+    if((d->kind==41||d->kind==42)&&!d->sourceRevision41&&d->specialType!=6&&d->specialType!=10)return false;
     p->mRotationSpeed=std::fmod(p->mRotationSpeed+float(s->trackSpeed*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
     if(d->specialType==10)
     {
@@ -400,7 +433,7 @@ bool MoveNativeStar269Projectile(Projectile* p)
             }
         }
     }
-    if((d->kind==40||d->kind==48)&&p->mProjectileAge>30)d->specialType=6;
+    if((d->kind==40||d->kind==48||d->kind==42)&&p->mProjectileAge>30&&(!d->sourceRevision41||!d->goldAttracted)&&d->specialType!=6){if(d->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(p,3))return true;d=GetNativeProjectileData(p);d->specialType=6;}
     p->mMotionType=d->specialType==6?MOTION_HOMING:MOTION_STAR;
     if(d->specialType==6)Track(p,*s);
     p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY+=p->mVelY;

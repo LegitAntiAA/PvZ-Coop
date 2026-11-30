@@ -97,7 +97,7 @@ void MachineContacts(Zombie* z,NativeUltimateDeps270State& s)
         {ApplyNativeSourcePlantDamage(p,1000,0);auto* d=GetNativeSourceZombieData(z);d->originSpeed=(std::max)(.2f,d->originSpeed*.6f);bounce=true;}
         else if(pd->kind==903||pd->kind==913||pd->kind==921||pd->kind==925||pd->kind==931||pd->kind==1048||pd->kind==1151||nut&&level>=3)
         {ApplyNativeSourcePlantDamage(p,nut&&level>=3?1000:500,0);z->mPosX+=float(kFusionBasePixelsX);bounce=true;}
-        else{p->Squish();bounce=true;}
+        else{p->Squish(z);bounce=true;}
         if(bounce){StartMachineRow(z,s);return;}
     }
     Zombie* q=nullptr;while(z->mBoard->IterateZombies(q))if(TargetLive(z,q)&&Touch(r,q->GetZombieRect()))

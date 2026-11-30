@@ -1,0 +1,84 @@
+{
+  "id": 110,
+  "enumName": "Bullet_firePea_purple",
+  "binding": {
+    "id": 110,
+    "enumName": "Bullet_firePea_purple",
+    "resourceKey": "Bullet/Prefabs/Bullet_firePea_purple",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_firePea_purple.prefab",
+    "prefabSha256": "8c4d017f7af5d07d21e9fb0b1d3a2a59d2a9e2456826432cb40e5ace23630081",
+    "prefabGuid": "e8c67deb48423db4c82f5d3e08ada9f1",
+    "rootBindings": [
+      {
+        "className": "Bullet_firePea_purple",
+        "parentClass": "Bullet_firePea",
+        "scriptGuid": "0d8bc90d1787f5dc4283c188611b0cb8",
+        "script": "Scripts/Assembly-CSharp/Bullet_firePea_purple.cs",
+        "scriptSha256": "3e659edba088907d83e0150a2ba656dc216433668ddc859d9a1a3d97915ed6ba",
+        "scriptMetaSha256": "f86b23cebd2ae7dc41e53d07319756b210078ad1cff74530f437b41170bf9a06",
+        "componentFileId": 114061268324235159,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_firePea_purple",
+          "Bullet_firePea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/110",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "151c58023dc8453f2e3ae0dacc62202b69cad168f2cb3810a437cbad69940e36",
+  "nodes": 5,
+  "sprites": 3,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [
+    {
+      "id": 1102730242686860875,
+      "name": "idle",
+      "clip": "idle",
+      "speed": 1.0,
+      "speedParameterActive": false,
+      "speedParameter": ""
+    }
+  ],
+  "clips": [
+    "idle"
+  ],
+  "rootNodes": [
+    {
+      "name": "Bullet_firePea_purple",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 19,
+  "seconds": 0.24670320004224777
+}

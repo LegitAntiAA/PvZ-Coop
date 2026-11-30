@@ -8,7 +8,7 @@
 namespace LawnFusion {
 struct SourceStar41Profile {uint16_t kind,projectile;};
 inline constexpr SourceStar41Profile sourceStar41Profiles[]={
-    {1461,246},{1201,39},{23,39},{1093,45},{1094,43},{1095,44},{1096,46},{1183,39}
+    {976,199},{1081,40},{1083,41},{1085,42},{1461,246},{1201,39},{23,39},{1093,45},{1094,43},{1095,44},{1096,46},{1183,39}
 };
 inline const SourceStar41Profile* FindSourceStar41(uint16_t kind)
 {for(const auto& p:sourceStar41Profiles)if(p.kind==kind)return &p;return nullptr;}
@@ -19,7 +19,13 @@ inline constexpr double sourceStar41Events1094[]={double(0.41666666f)};
 inline constexpr double sourceStar41Events1095[]={double(0.41666666f)};
 inline constexpr double sourceStar41Events1096[]={double(0.41666666f)};
 inline constexpr double sourceStar41Events1183[]={double(0.25f)};
+inline constexpr double sourceSeaStar41MatureEvents[]={double(.41666666f),double(.6666667f)};
+inline constexpr FusionShooterTimingProfile sourceSeaStar41MatureTiming={1083,1.5f,sourceSeaStar41MatureEvents,1,double(.8333333f),true,41,"shoot2"};
 inline constexpr FusionShooterTimingProfile sourceStar41Timings[]={
+    {976,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,199,"shoot"},
+    {1081,3.f,sourceStar41Events23,double(1.1f),double(.6666667f),true,40,"shoot"},
+    {1083,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,41,"shoot"},
+    {1085,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,42,"shoot"},
     {1461,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,246,"shoot"},
     {23,1.5f,sourceStar41Events23,double(1.1f),double(0.6666667f),true,39,"shoot"},
     {1093,1.5f,sourceStar41Events1093,double(1.1f),double(0.6666667f),true,45,"shoot"},
@@ -32,11 +38,11 @@ inline const FusionShooterTimingProfile* FindSourceStar41Timing(uint16_t kind)
 {for(const auto& p:sourceStar41Timings)if(p.kind==kind)return &p;return nullptr;}
 
 inline bool SourceStar41CoreProjectile(uint16_t kind)
-{return kind==104||kind==246||kind==39||kind==43||kind==44||kind==45||kind==46;}
+{return kind==199||kind==40||kind==41||kind==42||kind==104||kind==246||kind==39||kind==43||kind==44||kind==45||kind==46;}
 inline bool SourceStar41CanHit(int status,bool controlled,int rowDelta,uint8_t sourceWay)
 {return !controlled&&GeneratedKernel41GroundStatus(status)&&(sourceWay!=6||!rowDelta);}
 inline int SourceStar41HitType(uint16_t kind,uint8_t sourceWay,bool backward)
-{return (kind==39||kind==246||kind==104)&&(sourceWay==6||backward)?4:0;}
+{return (kind==39||kind==40||kind==246||kind==104)&&(sourceWay==6||backward)?4:0;}
 inline bool TrySourceStar41Damage(uint16_t kind,int raw,int first,int second,int secondHealth,int& out)
 {
     if(!SourceStar41CoreProjectile(kind)||raw<0||secondHealth<0)return false;

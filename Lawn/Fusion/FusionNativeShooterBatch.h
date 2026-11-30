@@ -10,6 +10,10 @@ class Zombie;
 
 namespace LawnFusion
 {
+Projectile* CreateNativeSourceNpcDoom41(Zombie*,uint16_t kind,int row,float x,float y,int raw);
+void UpdateNativeSourceNpcDoom41(Board*);
+bool EmitNativeSourceBloverSun41(Plant*,int shot);
+Projectile* EmitNativeSourceFloatingSpore41(Plant*,float x,float y,int capturedDamage);
 bool NativeSourceDoomShooter41WorldSupported(const Board*);
 bool InitializeNativeSourceDoomShooter41Plant(Plant*);
 Projectile* LaunchNativeSourceDoom41(Plant*,uint16_t kind,int damage,int row,uint8_t way,uint8_t status,float x,float y,int report);
@@ -19,6 +23,10 @@ bool IsNativeSourceScaredyPot41(const Plant*);
 void InitializeNativeSourceScaredyPot41(Plant*);
 void UpdateNativeSourceScaredyPot41(Plant*);
 void RemoveNativeSourceScaredyPot41(Plant*);
+bool ApplyNativeSourceLaserModifiers41(Plant*,int row,float x,float y,float length);
+bool SetNativeSourceTimeBomb41(Zombie*,int raw,int report);
+bool ChargeNativeSourceTimeBomb41(Zombie*,int raw);
+bool UpdateNativeSourceTimeBomb41(Zombie*);
 bool IsNativeShooterBatch(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* plant);
 void InitializeNativeShooterBatch(Plant* plant);
@@ -31,6 +39,9 @@ bool ApplyNativeShooterBatchSpecial(Plant* plant);
 bool GetNativeShooterBatchVisualPose(const Plant* plant,const char*& state,float& elapsed);
 bool GetNativeShooterBatchBaseVisualPose(const Plant* plant,const char*& state,float& elapsed);
 bool NativeShooterBatchInvulnerable(const Plant* plant);
+bool IsNativeSourceGatlingRage41(const Plant*);
+bool StartNativeSourceGatlingSuper41(Plant*,float seconds=5);
+bool SetNativeSourceGatlingKeepShooting41(Plant*,bool);
 // Hook after the existing Chomper controller accepts a real swallowed target.
 void NativeShooterBatchChomperSwallowed(Plant* plant);
 

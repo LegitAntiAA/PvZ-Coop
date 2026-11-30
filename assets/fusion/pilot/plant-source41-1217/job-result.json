@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1217,
+  "role": "runtime",
+  "prefab": "Resources/Plants/SpruceShooter/SpruceShulk/SpruceShulkprefab.prefab",
+  "output": "models/6c2f543433a612a0cd4a4abb",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 13,
+    "4": 13,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 11
+  },
+  "status": "StrictArt",
+  "modelSha256": "49f98835dcc1f588c4faf2c635ee30389e650250ae516ec7d87c331fab32e5ca",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 13,
+  "sprites": 11,
+  "clips": 2,
+  "sourceInputs": 33,
+  "textureLinks": 1,
+  "seconds": 0.7469935000408441
+}

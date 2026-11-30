@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1022,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Mixer/HypnoPuff/HypnoPuffpreview.prefab",
+  "output": "models/8b8b3b76162728031d134dae",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "7aaca3b1277f68824880f75a8895d114c6a0db13b5d8893d4f17c8ca3f9c3bd2",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.1881004001479596
+}

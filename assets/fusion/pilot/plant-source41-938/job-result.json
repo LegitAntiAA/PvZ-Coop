@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 938,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/HypnoDoom/GoldHypnoDoom/GoldHypnoDoomprefab.prefab",
+  "output": "models/e328206b75527f60a1ede3f1",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "b86d4936c59d3e9f7710e44eced1ef8f69bc67f67b3ca8d75f39a464f7d2fc81",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 3,
+  "clips": 2,
+  "sourceInputs": 25,
+  "textureLinks": 2,
+  "seconds": 0.6118252999149263
+}

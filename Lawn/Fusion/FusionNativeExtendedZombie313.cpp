@@ -1,5 +1,12 @@
+﻿#include "FusionNativeSourceClock313.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeFinish363.h"
+#include "FusionNativeObstacle313.h"
+#include "FusionNativeProjection313.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeZombiePreflight280.h"
+#include "FusionNativeNextZombie343State.h"
 #include "FusionNativeDriver363.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNativeExtendedZombie313.h"
@@ -194,6 +201,50 @@ bool BodyContacts(Run& r,const NativeExtendedZombie313Input& input)
     return true;
 }
 }
+namespace {
+bool KirovBombRequest41(Zombie* z,const char* muzzle,int damage,int type,FusionSourceObstacle313Spawn& q)
+{
+ const auto* d=GetNativeSourceZombieData(z);float gx=0;if(!d||!GetNativeSourceZombie269NodePoint(z,muzzle,q.centerX,q.centerY)||!NativeSourceGroundAnchor313(z,gx,q.groundY))return false;
+ q.kind=FusionSourceObstacle313Kind::KirovBomb;q.ownerId=z->mNetId;q.ownerToken=d->instanceToken;q.row=z->mRow;q.fromHypno=z->mMindControlled;
+ q.kirovDamage41=damage;q.kirovPlantDamageType41=type;q.renderOrder=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,z->mRow,1);return true;
+}
+bool ShootNativeSourceKirovA41(Zombie* z,bool inherited,const NativeExtendedZombie313Hooks& h)
+{
+ auto* d=GetNativeSourceZombieData(z);if(!d||!FusionSourceKirovA41Kind(d->kind))return false;auto* s=h.stateFor(z);if(!s||s->sourceStatus==1)return true;
+ auto* b=z->mBoard;
+ if(d->kind==328&&!inherited)
+ {const uint16_t children[]={206};float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y)||!CanAllocateNativeSourceZombieBatch280(b,children))return false;
+  const int hp=z->mBodyMaxHealth/10;auto* child=SpawnNativeExtendedZombieAtAxis313(b,206,z->mRow,x,y,z->mMindControlled);if(!child)return false;
+  child->mBodyMaxHealth=child->mBodyHealth=hp;GetNativeSourceZombieData(child)->health=float(hp);
+  GetNativeContext(b)->nextZombies343[d->instanceToken].attributeCountdown=3.f;h.sound(z,uint16_t(h.randomInt(b,3,5)),.5f);return true;}
+ const int count=d->kind==329&&!inherited?2:1,damage=d->kind==329&&!inherited?300:500,type=d->kind==329&&!inherited?0:16;
+ if(uint64_t(b->mProjectiles.mSize)+count>b->mProjectiles.mMaxSize)return false;
+ const char* nodes[]={"11/Superbomb_1","SuperbombSprites","Left/Superbomb","Right/Superbomb "};FusionSourceObstacle313Spawn q[2];
+ for(int n=0;n<count;++n)if(!KirovBombRequest41(z,n?nodes[3]:nodes[d->kind-327],damage,type,q[n])||!CanSpawnNativeSourceObstacle313(b,q[n]))return false;
+ if(inherited)h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
+ for(int n=0;n<count;++n)if(!SpawnNativeSourceObstacle313(b,q[n]))return false;return true;
+}
+bool UpdateNativeSourceKirovA41(Zombie* z,const NativeExtendedZombie313Hooks& h)
+{
+ const auto* d=GetNativeSourceZombieData(z);auto* s=h.stateFor(z);if(!d||!s)return false;if(s->sourceStatus==1||d->beforeDying||d->kind==329)return true;
+ auto& p=GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken];if(p.attributeCountdown<=0)return true;p.attributeCountdown-=.01f;if(p.attributeCountdown>0)return true;p.attributeCountdown=1.5f;
+ float x=0,y=0;if(!h.sourceNode(z,"axis",x,y))return false;std::vector<NativeExtendedZombie313Ref> hits;if(!h.contacts(z,{x,y,1,1},hits))return false;
+ for(const auto& ref:hits)
+ {bool target=false;if(ref.zombie){auto* q=z->mBoard->mZombies.DataArrayTryToGet(ref.localUID);target=z->mMindControlled&&q&&!q->mDead&&!q->mMindControlled&&q->mRow==z->mRow&&FusionKirov313Target313(GetNativeFusionZombieStatus(q),true,true);}
+  else{auto* q=z->mBoard->mPlants.DataArrayTryToGet(ref.localUID);const auto* pd=GetNativePlantData(q);
+   const bool pickaxe=pd&&(pd->kind==219||pd->kind==976||pd->kind==1095||pd->kind==3500||pd->kind==3501||pd->kind==3502);
+   target=!z->mMindControlled&&PlantLive(q)&&q->mRow==z->mRow&&!pickaxe;}
+  if(target){if(!ShootNativeSourceKirovA41(z,true,h))return false;h.sound(z,uint16_t(h.randomInt(z->mBoard,3,5)),.5f);break;}}
+ return true;
+}
+}
+bool ApplyNativeSourceAirCrash41(Zombie* z,float value)
+{
+ auto* d=GetNativeSourceZombieData(z);if(!Host(z)||!d||!FusionSourceKirovA41Kind(d->kind)||!std::isfinite(value))return false;
+ const float next=d->sourceAirCrashCount41+value;if(!std::isfinite(next))return false;auto* s=EditNativeExtendedZombie313(z);auto* g=EditNativeSourceGraph313(z);if(!s||!g)return false;
+ d->sourceAirCrashCount41=next;if(next<float((d->kind-327)*10+20))return true;
+ s->beforeDying=true;d->beforeDying=true;g->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Crash);GetNativeExtendedZombie313Hooks().sound(z,83,1.f);return true;
+}
 bool NativeExtendedZombie313StateValid(uint16_t kind,const NativeExtendedZombie313State& s)
 {
     const auto* g=FindFusionSourceGraph313(kind);if(!g||!FusionExtendedZombie313ViewValid(kind,s))return false;
@@ -206,9 +257,10 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     if(!h.graph.stateFor(z))return false;
     s={};s.initialized=true;s.bornFrame=input.frame;
     if(r.kind==122){auto* d=GetNativeSourceZombieData(z);d->originSpeed*=2.f;}
-    s.sourceStatus=(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212)?15:r.kind==213?16:(FusionBalloon343Kind(r.kind)||r.kind==26)?10:0;
+    s.sourceStatus=(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212)?15:r.kind==213?16:(FusionBalloon343Kind(r.kind)||r.kind==26||FusionSourceKirovA41Kind(r.kind))?10:0;
     s.uniqueType=r.kind==38?4:r.kind==39?5:0;s.visible=r.kind!=37;s.rootFlip=z->mMindControlled;s.bombPresent=r.kind==26;
     if(FusionExtendedZombie347Kind(r.kind)&&!InitializeNativeExtended347Fields(z,s,h))return Fail(r,"Source347 genuine initialization failed after preflight.");
+    if(FusionSourceKirovA41Kind(r.kind)){auto& p=GetNativeContext(r.board)->nextZombies343[r.uid];p={};p.initialized=true;p.attributeCountdown=r.kind==327?1.5f:3.f;}
     if(r.kind==37)s.impMaximumVx=input.factoryAxisColumn<6?-2.f:-3.f;
     if(FusionGargantuarOrdinary313Kind(r.kind)){const int weapon=h.randomInt(r.board,0,3);if(weapon<0||weapon>2)return Fail(r,"Source313 weapon RNG invalid after preflight.");s.weapon=uint8_t(weapon);}
     if(r.kind==40){const int first=h.randomInt(r.board,0,3);if(first<0||first>2)return Fail(r,"Source313 Machine RNG invalid.");int type=first;if(input.eveWorld)type=h.randomInt(r.board,1,3);if(type<0||type>2)return Fail(r,"Source313 Machine alternate RNG invalid.");s.machineType=uint8_t(type);h.sound(z,53,.5f);}
@@ -216,7 +268,8 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     if(FusionBalloon343Kind(r.kind)&&input.playMachineSound)h.sound(z,86,.5f);
     if(r.kind==212&&!h.sourceBoard212(z,true))return Fail(r,"Source212 Board lifetime initialization failed after preflight.");
     if(!InitializeNativeSourceGraph313(z,*h.graph.stateFor(z),h.graph))return Fail(r,"Source313 native graph initialization failed.");if(!Refresh(r))return true;
-    return PlayNativeSourceGraph313(r.z,*h.graph.stateFor(r.z),0,FusionDriver363Kind(r.kind)?"idle":"walk",0,h.graph);
+    if(r.kind==328||r.kind==329)h.graph.stateFor(r.z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
+    return PlayNativeSourceGraph313(r.z,*h.graph.stateFor(r.z),0,r.kind==95?"skating":r.kind==259?"buded":FusionDriver363Kind(r.kind)?"idle":"walk",0,h.graph);
 }
 bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
@@ -247,6 +300,7 @@ bool FallNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const
 }
 bool ApplyNativeExtendedZombie313ArmorDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,int& remaining,const NativeExtendedZombie313Hooks& h)
 {
+    if(ApplyNativePickaxeUndergroundArmor41(z,damage,remaining))return true;
     if(ApplyNativeSnow363FirstArmor(z,damage,remaining))return true;
     if(FusionGroundShooter343Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)&&ApplyNativeGround343FirstArmor(z,damage,remaining))return true;
     if(!Host(z)||!Ready(h))return false;auto r=Capture(z,s,h);NativeExtendedZombie313Input input;FusionFlightArmor313Plan plan;
@@ -264,11 +318,12 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     if(!s.initialized||s.failed)return true;if(s.logicTick==z->mBoard->mMainCounter)return true;s.logicTick=z->mBoard->mMainCounter;
     auto r=Capture(z,s,h);NativeExtendedZombie313Input i;if(!Input(r,i))return Fail(r,"Source313 actual world input unavailable.");
     if(r.kind==37&&!s.visible&&i.frame>s.bornFrame)s.visible=true;
-    if(!FusionFinish363Kind(r.kind)&&r.kind!=49&&FusionExtendedZombie313BaseLimbCallbacks(r.kind)&&s.sourceStatus==0&&!i.beforeDying&&((r.kind!=202&&r.kind!=218)||s.isThrow))
+    if(!FusionFinish363Kind(r.kind)&&r.kind!=49&&FusionExtendedZombie313BaseLimbCallbacks(r.kind)&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
     {bool attacking=false;if(!h.baseContact(z,attacking))return Fail(r,"Source313 shared base contact unavailable.");if(!Refresh(r))return true;r.z->mIsEating=attacking;}
     if(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212){if(!ProbeGarg(r,i))return Fail(r,"Source313 Garg contact failed.");}
     if(FusionExtendedZombie347Kind(r.kind))
     {if(!UpdateNativeExtended347Fields(z,s,h))return Fail(r,"Source347 prepared update failed.");if(!Refresh(r))return true;}
+    if(FusionSourceKirovA41Kind(r.kind)&&!UpdateNativeSourceKirovA41(z,h))return Fail(r,"Source Kirov family callback refused");if(!Refresh(r))return true;
     if((r.kind==26||r.kind==205||r.kind==206)&&!i.beforeDying)
     {
         float vx=0,vy=0;if(r.kind!=206&&(!TryGetFusionKirov313Velocity(i.sourceSpeed,s.rootFlip,i.travelDebuff6,i.slope,i.sourceRootX,vx,vy)||!h.setVelocity(z,vx,vy)))return Fail(r,"Source313 Kirov native rigid velocity unavailable.");
@@ -304,8 +359,10 @@ bool DispatchNativeExtendedZombie313Event(Zombie* z,FusionSourceGraph313Event ev
     if(!Host(z)||!Ready(h))return false;auto* s=h.stateFor(z);if(!s||!s->initialized||s->failed)return false;auto r=Capture(z,*s,h);NativeExtendedZombie313Input i;
     switch(event)
     {
+    case FusionSourceGraph313Event::Shoot:if(FusionSourceKirovA41Kind(r.kind))return ShootNativeSourceKirovA41(z,false,h);return false;
     case FusionSourceGraph313Event::Throw:return Throw(r);
     case FusionSourceGraph313Event::Crash:
+        if(FusionSourceKirovA41Kind(r.kind)){h.retire(z,0);return true;}
         if(r.kind!=26)return Hammer(r);
         if(!Input(r,i)||!Preflight(r,NativeExtendedZombie313Operation::KirovCrash))return false;
         if(!h.kirovCrash(z,i.sourceShadowX,i.sourceShadowY,2,1000))return false;if(Refresh(r))h.retire(r.z,2);return true;
@@ -370,6 +427,7 @@ NativeExtendedZombie313Death BeginNativeExtendedZombie313Death(Zombie* z,NativeE
     if(!Refresh(r))return NativeExtendedZombie313Death::OwnerRetired;
     if(r.kind==40)
     {if(!h.machineDeath(z,s.machineType)){Fail(r,"Source40 prepared death failed after event consumption; no retry.");return NativeExtendedZombie313Death::Refused;}return Refresh(r)?NativeExtendedZombie313Death::Proceed:NativeExtendedZombie313Death::OwnerRetired;}
+    if(FusionSourceKirovA41Kind(r.kind)){h.sound(z,43,.5f);if(!h.effect(z,34,input.sourceAxisX,input.sourceAxisY+1.5f))return NativeExtendedZombie313Death::Refused;return NativeExtendedZombie313Death::Proceed;}
     if(r.kind==26)
     {h.sound(z,43,.5f);if(!h.effect(z,34,input.sourceShadowX+(input.sourceStatusLevel<10?0:-1.f),input.sourceShadowY+(input.sourceStatusLevel<10?1.5f:.3f)))return NativeExtendedZombie313Death::Refused;return NativeExtendedZombie313Death::Proceed;}
     if((r.kind==38||r.kind==39)&&reason==2)

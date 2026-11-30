@@ -65,6 +65,7 @@ bool Coexisting313Controller(uint16_t kind)
     FusionWaterZombie313Kind(kind)||FindFusionSourceGraph313(kind);}
 bool Coexisting313Actor(Zombie* z)
 {
+    if(const auto* d=GetNativeSourceZombieData(z);d&&d->kind==60&&FusionUsesSource41Zombie(60))return z->mApp->ReanimationTryToGet(z->mBodyReanimID)!=nullptr;
     // Vehicle269 owns its native body clock rather than a313 graph/state
     // record. Validate that real controller when a Day actor joins its world.
     if(IsNativeSpecialZombie269Vehicle(z))
@@ -161,7 +162,7 @@ bool DanceChildEffect(Zombie* parent,Zombie* child,bool dance)
 {
     const auto* source=GetNativeSourceZombieData(parent);const auto* born=GetNativeSourceZombieData(child);
     if(!Host(parent)||!child||child->mBoard!=parent->mBoard||!source||!born||
-        (dance?(!FusionDancePole343Kind(source->kind)||born->kind!=7):(!FusionJacksonFamily367Kind(source->kind)||born->kind!=6)))return false;
+        (dance?(!FusionDancePole343Kind(source->kind)||born->kind!=7):(!FusionJacksonFamily367Kind(source->kind)||born->kind!=(source->kind==64?65:6))))return false;
     float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(child,dance?"":"Shadow",x,y))return false;
     // The resource was validated before any RNG/birth. Native cosmetic pool
     // exhaustion is an acknowledged one-shot drop, never another child batch.
@@ -183,7 +184,32 @@ void PoleEvent(Zombie* z,uint8_t event)
     // LoadSound3A1330 slots50/51: grassstep / polevault. PlaySample already
     // publishes these native samples through reliable BOARDEV_SOUND once.
     if(event==Day273JumpSound1)z->mApp->PlaySample(Sexy::SOUND_GRASSSTEP);
-    else if(event==Day273JumpSound2)z->mApp->PlaySample(Sexy::SOUND_POLEVAULT);
+    else if(event==Day273JumpSound2)
+    {
+        z->mApp->PlaySample(Sexy::SOUND_POLEVAULT);
+        const auto* d=GetNativeSourceZombieData(z);
+        if(d&&d->kind==80&&FusionUsesSource41Zombie(80))
+        {
+            // Actual6B4260: presentation, signed virtual79, optional instant
+            // row placement, presentation. The ordinary pole jump still owns
+            // the real body/root clock and its eventual landing callback.
+            auto* app=z->mApp;auto* board=z->mBoard;
+            const auto uid=board->mZombies.DataArrayGetID(z),token=d->instanceToken;
+            const auto epoch=GetNativeContext(board)->epoch;const auto serial=GetNativeContextLifetimeSerial41(board);
+            const auto current=[&]() -> Zombie* {if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return nullptr;
+                const auto* c=GetNativeContext(board);if(!c||c->epoch!=epoch)return nullptr;
+                auto* p=board->mZombies.DataArrayTryToGet(uid);const auto* s=GetNativeSourceZombieData(p);
+                return p&&!p->mDead&&s&&s->kind==80&&s->instanceToken==token?p:nullptr;};
+            const auto fx=[&](Zombie* p){float x=0,y=0;if(GetNativeSourceZombie269NodePoint(p,"Shadow",x,y))
+                SpawnNativeNpc41Effect(board,11,x,y-float(.7*GetNativeFusionPixelsY(board)),p->mRenderOrder,true);};
+            fx(z);z=current();if(!z)return;
+            constexpr float distances[]={0.f,-1.f,-2.f,1.f};
+            ApplyNativeSourceCaltropKnockBack41(z,distances[RandRangeInt(0,3)]);
+            z=current();if(!z)return;
+            if(RandRangeInt(0,2)!=0)MoveNativeSourceAdjacentRow41(z);
+            z=current();if(z)fx(z);
+        }
+    }
     else if(event==Day273JumpOver)
     {
         const auto* source=GetNativeSourceZombieData(z);auto* state=EditNativeDayZombie273(z);
@@ -309,6 +335,8 @@ bool CanSpawnNativeGrassZombie284(Board* b,uint16_t kind,std::string* error)
 {
     if(error)error->clear();
     const auto reject=[&](const char* reason){if(error)*error=reason;return false;};
+    if(FusionDayZombie273RollingFlag41(kind)&&!NativeSourceDamage41WorldSupported(b))
+        return reject("Source Flag family requires ordinary false Travel34/35 world.");
     std::vector<uint16_t> closure;
     if(!Current(b)||b->mApp->mGameMode!=GAMEMODE_ADVENTURE||!OrdinarySourceGrass(b,kind,closure))
         return reject("Source family requires the genuine ordinary grass controller/dependency world.");
@@ -328,18 +356,26 @@ bool CanSpawnNativeGrassZombie284(Board* b,uint16_t kind,std::string* error)
         if(FusionDayZombie273Doll(dependency)&&FusionUsesSource41Zombie(dependency))
         {if(!EnsureNativeNpc41Effect(b,11,error))return false;}
         else if((FusionDayZombie273Doll(dependency)||dependency==6||(FusionUsesSource41Zombie(dependency)&&FusionDancePole343Kind(dependency)))&&!FxReady(b,11,error))return false;
+        if(dependency==257)
+        {for(int row=0;row<GetNativeFusionRowCount(b);++row)if(b->mPlantRow[row]==PLANTROW_POOL)
+            return reject("SuperBlackFlag all-row child256 requires its genuine dry-row factory.");}
+        if(dependency==80&&FusionUsesSource41Zombie(80)&&
+            (!EnsureNativeNpc41Effect(b,11,error)||!CanCreateNativeEquipmentVisual(b,FusionEquipmentType::PortalHeart)))
+            return reject("Portal source jump/drop requires actual effect11 and PortalHeart11.");
+        if(SourceGatlingPaper41Kind(dependency)&&!EnsureNativeProjectileVisuals(b,3))return reject("GatlingPaper requires Source3 receiver.");
+        if(dependency==242&&!EnsureNativeProjectileVisuals(b,194))return reject("DoomPaper requires real Source194 callback receiver.");
         if((dependency==100||dependency==130)&&!FxReady(b,0,error))return false;
         if(dependency==131&&!FxReady(b,24,error))return false;
         if(dependency==101&&!FxReady(b,10,error))return false;
         if(dependency==102&&!FxReady(b,16,error))return false;
-        if((dependency==108||dependency==306)&&!FxReady(b,18,error))return false;
+        if((dependency==108||FusionSourceRapidFootball41Kind(dependency))&&!FxReady(b,18,error))return false;
         if((dependency==106||dependency==108)&&!CanCreateNativeEquipmentVisual(b,FusionEquipmentType::Bucket))
             return reject("Actual source Bucket item resource is unavailable.");
         if(FusionDayZombie273Shooter(dependency))
         {
             FusionDayZombie273Shot sourceShot;if(!TryMakeFusionDayZombie273Shot(dependency,0,false,false,0,false,sourceShot))return false;
             NativeProjectileData shot;shot.kind=sourceShot.kind;shot.damage=sourceShot.damage;shot.specialType=sourceShot.way;shot.isZombieBullet=sourceShot.hostile;
-            if(dependency==306&&!PrepareNativeProjectileSource41(shot,268,sourceShot.way==9?6:0))return false;
+            if(FusionSourceRapidFootball41Kind(dependency)&&!PrepareNativeProjectileSource41(shot,268,sourceShot.way==9?6:0))return false;
             if(dependency==131){if(!PrepareNativeProjectileSource41(shot,-1,sourceShot.way==9?6:0))return false;shot.sourceShootByZombie41=true;}
             if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_BACKWARDS)||!EnsureNativeProjectileVisuals(b,shot.kind))
                 return reject("Source hostile projectile family is not ready.");

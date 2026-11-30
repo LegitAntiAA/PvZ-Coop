@@ -1,0 +1,72 @@
+{
+  "id": 93,
+  "enumName": "Bullet_steelPea",
+  "binding": {
+    "id": 93,
+    "enumName": "Bullet_steelPea",
+    "resourceKey": "Bullet/Prefabs/Bullet_steelPea",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_steelPea.prefab",
+    "prefabSha256": "2a6f671e38702e90472f7e2ea031ae791d9e662d22672095a89022e42347c0e2",
+    "prefabGuid": "f8bbc559f4264ba429e77ed38bd93d65",
+    "rootBindings": [
+      {
+        "className": "Bullet_steelPea",
+        "parentClass": "Bullet",
+        "scriptGuid": "000e14d03c04d188412c4a604a07e675",
+        "script": "Scripts/Assembly-CSharp/Bullet_steelPea.cs",
+        "scriptSha256": "53bcac75d6be005bc675f2dd744b435e160d3bc3df7c0481cd19ddb0ff8cacb0",
+        "scriptMetaSha256": "75db0ac14f3ab1e24838c93446d80ed4fa61f4e079fd24795c486266aeb6e43d",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_steelPea",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/93",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "efaf39d6653019611030a7c2c52104fe1ab117020e99e02830f9527a9a6cda83",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_steelPea",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.34,
+        "y": 0.34,
+        "z": 0.34
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.08822600007988513
+}

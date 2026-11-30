@@ -1,0 +1,35 @@
+{
+  "domain": "plant",
+  "kind": 911,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pumpkin/UltimatePumpkin/UltimatePumpkinprefab.prefab",
+  "output": "models/4cdd46ff2182459e4d3051a7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 12,
+    "4": 12,
+    "61": 2,
+    "95": 1,
+    "50": 1,
+    "114": 1,
+    "212": 7,
+    "198": 2,
+    "199": 2,
+    "210": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "25bd7202a3a6cf2727cc4b007c482549494a1c4a13c7f1d9d7e1724bcf65816b",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 12,
+  "sprites": 7,
+  "clips": 1,
+  "sourceInputs": 23,
+  "textureLinks": 1,
+  "seconds": 0.4590117000043392
+}

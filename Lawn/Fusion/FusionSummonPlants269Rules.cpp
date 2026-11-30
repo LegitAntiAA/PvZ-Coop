@@ -1,4 +1,5 @@
 #include "FusionSummonPlants269Rules.h"
+#include "FusionCatalog.h"
 #include "../../ConstEnums.h"
 #include <algorithm>
 #include <cmath>
@@ -17,9 +18,13 @@ const FusionShooterTimingProfile timings[]={
 bool Point(FusionCherryMagnet269Point p){return std::isfinite(p.x)&&std::isfinite(p.y);}
 }
 bool IsFusionSummonPlants269Kind(uint16_t k)
-{return k==917||k==928||k==1041||k==1147||k==1150||k==1157||k==1164||k==1166;}
+{return (k==900&&FusionUsesSource41Plant(900))||k==917||k==928||k==1041||k==1147||k==1150||k==1157||k==1164||k==1166;}
 const FusionShooterTimingProfile* FindFusionSummonPlants269Timing(uint16_t k)
-{for(const auto& p:timings)if(p.kind==k)return &p;return nullptr;}
+{
+ static const FusionShooterTimingProfile source[]={{900,30,summon,.5,double(.6666667f),true,65535,"summon"},{917,30,summon,.5,double(.6666667f),true,65535,"summon"}};
+ if(FusionUsesSource41Plant(k))for(const auto&p:source)if(p.kind==k)return &p;
+ for(const auto& p:timings)if(p.kind==k)return &p;return nullptr;
+}
 float FusionSummonPlants269MaximumDuration(uint16_t k,float speed)
 {if(k==1166)return std::isfinite(speed)&&speed>=.9f&&speed<=1.1f?float(double(.68333334f)/speed):0;
  const auto* t=FindFusionSummonPlants269Timing(k);return t?FusionShooterDuration(*t,speed):0;}

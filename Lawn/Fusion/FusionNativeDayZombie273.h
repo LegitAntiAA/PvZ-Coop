@@ -43,7 +43,8 @@ inline bool NativeDayZombie273ControllerValid(uint16_t kind,const NativeDayZombi
         (kind!=77&&s.sourcePoleAcceleration41!=0))return false;
     if(!FindFusionDayZombie273Profile(kind)||s.armorStage>2||s.shootEvent>((kind==130||kind==131)?5:2)||!std::isfinite(s.shootCountdown)||
         s.shootCountdown<-.01f||s.shootCountdown>(kind==102?3.1f:1.6f))return false;
-    if(FusionDayZombie273Pole(kind)){if(s.status!=0&&s.status!=2&&s.status!=3)return false;if(s.shadowEnabled!=(s.status!=3))return false;}
+    if(FusionDayZombie273RollingFlag41(kind)){if((s.status!=0&&s.status!=3&&s.status!=34)||!s.shadowEnabled)return false;}
+    else if(FusionDayZombie273Pole(kind)){if(s.status!=0&&s.status!=2&&s.status!=3)return false;if(s.shadowEnabled!=(s.status!=3))return false;}
     else if(s.status||!s.shadowEnabled)return false;
     if(!FusionDayZombie273Doll(kind)&&!FusionDayZombie273NutArmor(kind)&&s.armorStage)return false;
     return FusionDayZombie273Shooter(kind)||(!s.shootEvent&&s.shootCountdown==1.5f);
@@ -76,6 +77,8 @@ struct NativeDayZombie273Hooks
     // weapon flags are not the source damage enum; no allegiance substitution.
     bool (*projectileHitZombie)(Projectile*,Zombie*,int sourceType,int damage,float sourceKnockback)=nullptr;
 };
+bool NativeNutExtra41CharredNoPicture(const Zombie*);
+bool ResolveNativeSourceNut129Damage41(Zombie*,bool commit,int&);
 bool IsNativeDayZombie273(const Zombie*);
 bool InitializeNativeDayZombie273(Zombie*);
 // Presentation allocation only; valid on a validated ghost during adoption.
@@ -95,6 +98,7 @@ bool ApplyNativeDayZombie273Armor(Zombie*,int damage,int& overkill,const NativeD
 // Actual source106 DropArmor /106+108 LoseHeadEvent instantiate Items/Bucket
 // at Shadow+(0,1). Hook the source callback, not ordinary armor HP depletion.
 Coin* DropNativeDayZombie273Bucket(Zombie*);
+bool ConvertNativeSourceWhite78(Zombie*,uint16_t childKind);
 bool PrepareNativeDayZombie273HeadLoss(Zombie*,uint32_t nativeDamageFlags);
 // True holds source health admission while its genuine Bucket birth is pending.
 bool UpdateNativeDayZombie273PendingHeadLoss(Zombie*);

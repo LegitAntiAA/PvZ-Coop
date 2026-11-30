@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1281,
+  "role": "preview",
+  "prefab": "Resources/Plants/SmallPuff/CabbagePuff/CabbagePuffpreview.prefab",
+  "output": "models/0fa34def9db4742ea90652bc",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "569be521d17bf35c61f607f45b6c4635481e9869ab429ddadbc1600c28af55f9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.293537899851799
+}

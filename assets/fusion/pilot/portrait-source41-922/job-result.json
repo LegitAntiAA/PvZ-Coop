@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 922,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/CherryUltimatePumpkin/UltimatePumpkinpreview.prefab",
+  "output": "models/05ef46c47af08ccccb6407df",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "efaeac57f2c54148d8d3137636c3412fe5ced78df295713ff12e32adad9f1d1a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.2883657000493258
+}

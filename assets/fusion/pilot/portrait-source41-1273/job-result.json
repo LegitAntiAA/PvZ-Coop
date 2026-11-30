@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1273,
+  "role": "preview",
+  "prefab": "Resources/Plants/ScaredyShroom/ScaredyBlover/ScaredyBloverpreview.prefab",
+  "output": "models/cb35dd0c98a2e8e49df47bb7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "aedeeaa7bfdb8346dcd5f69caa0b0737a6a72446d8f4255c2f9ff42a651dfe16",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.18799949996173382
+}

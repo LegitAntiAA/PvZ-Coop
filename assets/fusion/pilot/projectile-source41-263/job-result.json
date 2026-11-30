@@ -1,0 +1,72 @@
+{
+  "id": 263,
+  "enumName": "Bullet_floatingFumeSpore",
+  "binding": {
+    "id": 263,
+    "enumName": "Bullet_floatingFumeSpore",
+    "resourceKey": "Bullet/Prefabs/Bullet_floatingFumeSpore",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_floatingFumeSpore.prefab",
+    "prefabSha256": "b006215273c921e03c818ef841518e1aa6bf302d69116604ac6c21d1cefe992e",
+    "prefabGuid": "46b81325c822d17419e0850168da5e88",
+    "rootBindings": [
+      {
+        "className": "Bullet_puff",
+        "parentClass": "Bullet",
+        "scriptGuid": "347da017b540e23ccf9f9bfa2a1503c8",
+        "script": "Scripts/Assembly-CSharp/Bullet_puff.cs",
+        "scriptSha256": "433efb62685b701073b209c7c8d59f2d8e667ae737f0b4b8a959fcc57cdec7bb",
+        "scriptMetaSha256": "59ff351675afd8e37c885ed20ade90003935fee2ced5558f6957b963bccfd28c",
+        "componentFileId": 114099118695303065,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_puff",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/263",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "02fb12812c7438c5e60778dc594c813cc19eb1a54ed8d9f83506bf1cd0ec8223",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_floatingFumeSpore",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.04881249996833503
+}

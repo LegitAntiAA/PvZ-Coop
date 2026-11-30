@@ -1,4 +1,4 @@
-#include "FusionPerf377.h"
+﻿#include "FusionPerf377.h"
 #include <cstdlib>
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -278,6 +278,7 @@ bool IsNativeFusionGroundZombie(const Zombie* zombie)
 int GetNativeFusionZombieStatus(const Zombie* zombie)
 {
     if (!zombie) return -1;
+    if(const auto* d=GetNativeSourceZombieData(zombie);d&&d->kind==60&&FusionUsesSource41Zombie(60))return zombie->mDead?1:10;
     NativeZombie313Semantics semantic;
     if(GetNativeZombie313Semantics(zombie,semantic))return semantic.status;
     if (!GetNativeSourceZombieData(zombie))
@@ -452,7 +453,7 @@ bool RefreshNativeSourcePlantTags41(Plant* plant)
 bool PrepareNativeProjectileSource41(NativeProjectileData& data,int from,uint8_t way,int age,float seconds)
 {
     if(age<0||!std::isfinite(seconds)||seconds<0)return false;
-    auto next=data;next.sourceRevision41=true;next.sourceFromType41=from;next.sourceMovingWay41=way;next.sourceBulletStatus41=0;next.sourceCapturedAttack41=false;
+    auto next=data;next.sourceRevision41=true;next.sourceFromType41=from;next.sourceMovingWay41=way;next.sourceBulletStatus41=0;next.sourceCapturedAttack41=false;next.sourcePeaFumeBoosts41=0;next.sourcePeaFumeBaseDamage41=0;next.sourcePierceMaxHits41=next.kind==2||next.kind==232?(std::numeric_limits<int>::max)():0;
     next.sourceNativeAge41=next.sourceExistAnchorAge41=uint32_t(age);next.sourceExistBaseSeconds41=seconds;
     if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
 }
@@ -640,7 +641,14 @@ bool AttachNativeCoinValue(Board* board, Coin* coin, int value, bool money)
             (!coin->IsSun() || !FusionSunCoinMetadataValid(coin->mType,value)))) return false;
     const uint32_t id = LiveId(board->mCoins, coin);
     if (!id) return false;
-    context->coinValues[id] = NativeCoinData(value,money);
+    auto next=NativeCoinData(value,money);
+    if(!money)if(const auto found=context->coinValues.find(id);found!=context->coinValues.end())
+    {
+        next.sourceSunItem41=found->second.sourceSunItem41;next.sourceSunAction41=found->second.sourceSunAction41;
+        next.sourceSunTargetId41=found->second.sourceSunTargetId41;next.sourceSunTargetToken41=found->second.sourceSunTargetToken41;
+        next.sourceSunFollowValue41=found->second.sourceSunFollowValue41;
+    }
+    context->coinValues[id] = next;
     return true;
 }
 
@@ -689,4 +697,18 @@ void ApplyNativeSourceSquashDamage(Zombie* zombie,int damage)
     if(!garg&&float(damage)>=GetNativeFusionZombieHealth(zombie)+float(zombie->mHelmHealth))zombie->DieWithLoot();
     else zombie->TakeDamage(damage,1U); // Second armor was already processed exactly once.
 }
+bool CanCreditNativeGoldPaper269SourcePoints(Board* b,float amount)
+{
+    const auto* c=b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b)?GetNativeContext(b):nullptr;
+    return c&&!b->mApp->NetIsClient()&&std::isfinite(amount)&&amount>=0&&
+        std::isfinite(c->sourcePoints)&&c->sourcePoints>=0&&std::isfinite(c->sourcePoints+amount);
+}
+bool CreditNativeGoldPaper269SourcePoints(Board* b,float amount)
+{
+    if(!CanCreditNativeGoldPaper269SourcePoints(b,amount))return false;
+    auto* c=GetNativeContext(b);c->sourcePoints+=amount;
+    LawnNet::NetTrace("Fusion Gold270 points amount=%.9g total=%.9g tick=%d",amount,c->sourcePoints,b->mMainCounter);
+    return true;
+}
+
 }

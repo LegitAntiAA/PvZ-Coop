@@ -11,6 +11,7 @@
 #include "FusionWater268Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeLastPlants269.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeSourceDamage315.h"
@@ -476,13 +477,14 @@ Projectile* SpawnNativeSourceCactusFree41(Plant* source,float x,float y,float an
  return SpawnSourceTrack41(source,37,source->mRow,raw,x,y,angle,5);
 }
 
+Projectile* CreateNativeSourceTrack41(Plant*p,uint16_t kind,int row,int raw,float x,float y,float angle,uint8_t way){return SpawnSourceTrack41(p,kind,row,raw,x,y,angle,way);}
 Projectile* SpawnNativeSourceCactus41(Plant* p,float x,float y,int raw,bool high)
 {
  const auto* d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=21&&d->kind!=1427))return nullptr;
  return SpawnSourceTrack41(p,d->kind==1427?234:37,p->mRow,raw,x,y,0,high?4:0);
 }
 bool IsNativeWater268ImplementedKind(uint16_t k)
-{return KelpImplemented(k)||IsFusionWater268HomingPlant(k)||Sea(k)||k==1085;}
+{return !((k==1083||k==1085)&&FusionUsesSource41Plant(k))&&((k==1377&&FusionUsesSource41Plant(k))||KelpImplemented(k)||IsFusionWater268HomingPlant(k)||Sea(k)||k==1085);}
 const FusionShooterTimingProfile* GetNativeWater268Timing(const Plant* p)
 {if(!Current(p))return nullptr;const auto* d=GetNativePlantData(p);return FindFusionWater268Timing(d->kind,Sea(d->kind)&&d->batchBagCount>0,d->batchMode==1);}
 bool InitializeNativeWater268Plant(Plant* p)
@@ -501,6 +503,10 @@ bool InitializeNativeWater268Plant(Plant* p)
     if(d->kind==252)p->mStateCountdown=int(std::ceil(double(12.433333f)*double(.8304291f)/(4*d->animationSpeed)*100));
     if(Sea(d->kind))p->mStateCountdown=d->kind==1076?12001:6001;
     d->productionTicks=p->mStateCountdown;
+    if(d->kind==1377&&FusionUsesSource41Plant(1377)){
+        if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
+        Plant* other=nullptr;while(p->mBoard->IteratePlants(other))if(const auto* data=GetNativePlantData(other);data&&(data->kind==941||data->kind==5003)){d->batchBagCount=1;break;}
+    }
     if(SourceCattail41(p)&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f))return false;
     return true;
 }
@@ -508,6 +514,17 @@ bool UpdateNativeWater268Plant(Plant* p)
 {
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     if(!Host(p)||p->mSquished||(FusionUsesSource41Plant(GetNativePlantData(p)->kind)&&(GetNativePlantData(p)->kind==1051||GetNativePlantData(p)->kind==1066)&&NativePlantDisabled363(p)))return true;auto* d=GetNativePlantData(p);
+    if(d->kind==1377&&FusionUsesSource41Plant(1377)){
+        if(NativePlantDisabled363(p)||p->mIsAsleep||d->batchMode||p->mBoard->mMainCounter%2)return true;
+        float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;
+        Zombie* z=nullptr;while(p->mBoard->IterateZombies(z)){
+            if(z->mDead||z->mMindControlled||z->mRow!=p->mRow||!GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z)))continue;
+            std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false,hit=false;if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active)continue;
+            for(unsigned i=0;i<count;++i)points[i]={(points[i].x-x)/float(kFusionBasePixelsX),(points[i].y-y)/float(GetNativeFusionPixelsY(p->mBoard))};
+            if(TryMiasmaCirclePolygon41(0,0,.7,{points.data(),count},hit)&&hit){d->batchMode=1;d->shootSeconds=0;p->mShootingCounter=68;break;}
+        }
+        return true;
+    }
     if(KelpImplemented(d->kind))
     {
         if(d->kind==1050&&d->batchMode==3&&!CapturedTarget(p))
@@ -559,6 +576,7 @@ bool UpdateNativeWater268Phase(Plant* p)
 {
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     if(!Host(p))return true;auto* d=GetNativePlantData(p);
+    if(d->kind==1377&&FusionUsesSource41Plant(1377)){d->idleSeconds+=.01f;if(d->batchMode)d->shootSeconds=(68-p->mShootingCounter)*.01f;return true;}
     if(Sea(d->kind)&&d->batchMode==2)
     {d->idleSeconds+=.01f;const int total=int(std::ceil(100./(d->kind==1076?1:d->animationSpeed)));d->shootSeconds=(total-p->mStateCountdown)*.01f;}
     else if(d->kind==1050)
@@ -569,10 +587,33 @@ bool UpdateNativeWater268Phase(Plant* p)
     return true;
 }
 bool ApplyNativeWater268Special(Plant* p)
-{return Current(p)&&KelpImplemented(GetNativePlantData(p)->kind);}
+{return Current(p)&&(KelpImplemented(GetNativePlantData(p)->kind)||(GetNativePlantData(p)->kind==1377&&FusionUsesSource41Plant(1377)));}
+bool ExplodeNativeKelpPuff41(Plant* p)
+{
+    auto* d=GetNativePlantData(p);if(!d||d->kind!=1377||!FusionUsesSource41Plant(1377))return false;
+    if(!Host(p)||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+    int raw=0;float x=0,y=0;auto* b=p->mBoard;
+    const uint16_t bullet=d->batchBagCount?115:29;
+    if(!GetNativeSourceAttackDamage41(p,raw)||!GetNativeSourcePlantNodePoint(p,"",x,y)||!EnsureNativeProjectileVisuals(b,bullet))return true;
+    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
+    for(int i=0;i<30;++i){
+        const float sx=x+RandRangeFloat(-.1f,.1f)*px,sy=y-RandRangeFloat(-.1f,.1f)*py;
+        const float spin=bullet==115?RandRangeFloat(1.8f,2.f):0;
+        auto* q=b->AddProjectile(int(sx-20),int(sy-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)continue;
+        NativeProjectileData shot;shot.kind=bullet;shot.damage=raw;
+        q->mMotionType=MOTION_LOBBED;q->mProjectileType=PROJECTILE_PEA;
+        if(!PrepareNativeProjectileSource41(shot,1377,8)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot)){q->Die();continue;}
+        q->mPosX=sx-20;q->mPosY=sy-20;q->mPosZ=0;q->mVelZ=0;q->mRotation=0;q->mRotationSpeed=spin*px*.01f;
+        q->mVelX=RandRangeFloat(-2.f,2.f)*px*.01f;q->mVelY=-RandRangeFloat(2.f,3.f)*py*.01f;q->mAccZ=10.f*py*.0001f;
+        const float land=b->StageHasRoof()?GetNativeFusionRoofRowY350(b,sx,p->mRow):float(b->GridToPixelY(0,p->mRow));q->mShadowY=land+50-.2f*py;
+        q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+    }
+    (void)SpawnNativeSourceEffect269(b,108,x,y,p->mRenderOrder,true);LawnNet::NetPlaySourceSound284(p->mApp,75,.5f,1.f);p->Die(0);return true;
+}
 bool DispatchNativeWater268Events(Plant* p)
 {
     if(!Current(p))return false;auto* pd=GetNativePlantData(p);
+    if(pd->kind==1377&&FusionUsesSource41Plant(1377)){if(pd->batchMode&&p->mShootingCounter==0)ExplodeNativeKelpPuff41(p);return true;}
     if(pd->kind==1050)
     {
         if(!Host(p))return true;
@@ -678,6 +719,7 @@ bool GetNativeWater268VisualPose(const Plant* p,const char*& state,float& second
 {
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     const auto* d=GetNativePlantData(p);state="idle";seconds=d->idleSeconds;
+    if(d->kind==1377&&FusionUsesSource41Plant(1377)){if(d->batchMode){state="explode";seconds=d->shootSeconds;}return true;}
     if(d->kind==1050&&d->shootSeconds>=0){state="searchzombie";seconds=d->shootSeconds;}
     else if(KelpImplemented(d->kind))return true; // Grab/shoot are independent additive layers.
     else if(d->kind==252&&d->productionTicks>0)
@@ -753,7 +795,7 @@ bool SourceKelp29Touches(Projectile*p,Zombie*z,bool circle=false,float circleRad
     const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
     for(unsigned i=0;i<count;++i)points[i]={(points[i].x-x)/px,-(points[i].y-y)/py};
     if(circle)return TryMiasmaCirclePolygon41(0,0,circleRadius,{points.data(),count},touch)&&touch;
-    if(GetNativeProjectileData(p)->kind==32){constexpr float s=.061242823f,ox=.04242277f*s,oy=2.6244638f*s,hx=5.310795f*s*.5f,hy=17.018724f*s*.5f;return FusionShulkBoxPolygon41(ox-hx,oy-hy,ox+hx,oy+hy,{points.data(),count},touch)&&touch;}
+    if(GetNativeProjectileData(p)->kind==32||GetNativeProjectileData(p)->kind==115){constexpr float s=.061242823f,ox=.04242277f*s,oy=2.6244638f*s,hx=5.310795f*s*.5f,hy=17.018724f*s*.5f;return FusionShulkBoxPolygon41(ox-hx,oy-hy,ox+hx,oy+hy,{points.data(),count},touch)&&touch;}
     if(GetNativeProjectileData(p)->kind==30){constexpr float hx=.27739394f*1.7f*.5f,hy=.24820518f*1.7f*.5f;return FusionShulkBoxPolygon41(-hx,-hy,hx,hy,{points.data(),count},touch)&&touch;}
     constexpr float scale=.828495f,ox=.015661418f*scale,oy=-.0071810186f*scale,hx=.511238f*scale*.5f,hy=.5101826f*scale*.5f;
     return FusionShulkBoxPolygon41(ox-hx,oy-hy,ox+hx,oy+hy,{points.data(),count},touch)&&touch;
@@ -773,6 +815,11 @@ bool SourceKelp29Impact(Projectile*p,Zombie*z)
     (void)ApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false);
     if(!(p=key.P()))return true;if(!(z=target())){p->Die();return true;}
     if(z->mInPool)(void)SetNativeSourceKelped41(z,2.f,false);
+    if(shot.kind==29){
+        if(!(p=key.P()))return true;z=target();FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
+        if(z&&GetNativeSourceZombieData(z)&&QueryNativeSource41ArmorFacts(z,facts)&&TryPlanGarlic177ImpactSound41(GetNativeSourceZombieData(z)->kind,facts,sound))for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(key.app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1);
+        if((p=key.P()))p->Die();return true;
+    }
     if(!(p=key.P()))return true;if(!(z=target())){p->Die();return true;}NativeWarmAfterDamage(z);
     if(!(p=key.P()))return true;if(!(z=target())){p->Die();return true;}
     if(SourceKelp29SplashAllowed(z))
@@ -810,15 +857,16 @@ bool UpdateSourceKelp29(Projectile*p)
     if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(d->sourceMovingWay41,age,expired))return true;
     if(expired||Outside(p))return SourceKelp29Impact(p,nullptr);
     const float py=float(GetNativeFusionPixelsY(p->mBoard));
+    if(d->sourceMovingWay41==8){p->mVelY+=p->mAccZ;if(p->mPosY+20>=p->mShadowY&&p->mVelY>0)return SourceKelp29Impact(p,nullptr);}
     if(d->sourceMovingWay41==2){const float land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,p->mPosX+20,p->mRow):float(p->mBoard->GridToPixelY(0,p->mRow));float step=0;
         if(!TryGetFusionSource41ThreeStep(land+50-py,p->mPosY+20,6,step))return true;p->mVelX=float(6*kFusionBasePixelsX*.01);p->mVelY=step;}
-    p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY=p->mPosY+20+float(.7*py);p->mX=int(p->mPosX);p->mY=int(p->mPosY);
+    p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;if(d->sourceMovingWay41!=8)p->mShadowY=p->mPosY+20+float(.7*py);p->mX=int(p->mPosX);p->mY=int(p->mPosY);
     Zombie*z=nullptr;while(p->mBoard->IterateZombies(z))if(!z->mDead&&!z->mMindControlled&&z->mRow==p->mRow&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z))&&SourceKelp29Touches(p,z))return SourceKelp29Impact(p,z);
     return true;
 }
 
 bool SourceKelp32(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==32;}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==32||d->kind==115);}
 bool SourceKelp32Area(Projectile*p)
 {
     const auto shot=*GetNativeProjectileData(p);SourceTrackKey41 key(p);std::vector<uint32_t> victims;Zombie*z=nullptr;
@@ -826,9 +874,11 @@ bool SourceKelp32Area(Projectile*p)
         victims.push_back(key.board->mZombies.DataArrayGetID(z));
     bool hit=false;
     for(auto uid:victims){if(!(p=key.P()))return false;z=key.board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(!z||z->mDead||!d)continue;const auto token=d->instanceToken;
-        if(!ApplyNativeSourceProjectileDamage41(p,z,1,shot.damage,shot.sourceFromType41,false))continue;hit=true;
+        const int64_t raw=int64_t(shot.damage)+(shot.kind==115?int(GetNativeContext(key.board)->sourceGoldDropPoints41):0);
+        if(raw>(std::numeric_limits<int>::max)()||!ApplyNativeSourceProjectileDamage41(p,z,1,int(raw),shot.sourceFromType41,false))continue;hit=true;
         if(!(p=key.P()))return false;z=key.board->mZombies.DataArrayTryToGet(uid);d=GetNativeSourceZombieData(z);
         if(z&&d&&d->instanceToken==token&&z->mInPool)(void)SetNativeSourceKelped41(z,2.f,false);
+        if(shot.kind==115){if(!(p=key.P()))return false;z=key.board->mZombies.DataArrayTryToGet(uid);d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token)(void)SetNativeSourceGold41(z);}
     }
     if(hit&&key.P())LawnNet::NetPlaySourceSound284(key.app,uint16_t(Sexy::Rand(3)),.5f,1);
     return key.P()!=nullptr;
@@ -862,7 +912,10 @@ bool UpdateSourceKelp32(Projectile*p)
     if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(d->sourceMovingWay41,age,expired))return true;
     if(expired||Outside(p)){LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(Sexy::Rand(3)),.5f,1);p->Die();return true;}
     const float py=float(GetNativeFusionPixelsY(p->mBoard)),land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,p->mPosX+20,p->mRow):float(p->mBoard->GridToPixelY(0,p->mRow));
-    if(d->specialType==255){
+    if(d->sourceMovingWay41==8){
+        if(p->mPosY+20>=p->mShadowY&&p->mVelY>0){p->mPosY=p->mShadowY-20;p->mVelY=-4.f*py*.01f;if(!SourceKelp32Area(p))return true;}
+        p->mVelY+=p->mAccZ;
+    }else if(d->specialType==255){
         p->mShadowY=land+50-.2f*py;
         if(p->mPosY+20>=p->mShadowY&&p->mVelY>0){p->mPosY=p->mShadowY-20;p->mVelY=-4.f*py*.01f;if(!SourceKelp32Area(p))return true;}
         p->mVelY+=p->mAccZ;
@@ -878,6 +931,7 @@ bool UpdateSourceKelp32(Projectile*p)
 bool IsNativeWater268Projectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
+    if(d&&d->sourceRevision41&&(d->kind==41||d->kind==42))return false;
     if(SourceTrack41(p)||SourceKelp29(p)||SourceKelp32(p))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(!d||!FusionWater268ProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType))return false;
     // Ordinary puff9 remains owned by its canonical native controller.
@@ -891,7 +945,7 @@ bool IsNativeWater268Projectile(const Projectile* p)
 bool GetNativeWater268ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {
     if(!IsNativeWater268Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
-    if(!TryMakeFusionWater268ProjectileRect(d->kind==234?37:d->kind,p->mPosX+20,p->mPosY+20,p->mRotation,GetNativeFusionPixelsY(p->mBoard),r))return false;
+    if(!TryMakeFusionWater268ProjectileRect(d->kind==234?37:d->kind==115?32:d->kind,p->mPosX+20,p->mPosY+20,p->mRotation,GetNativeFusionPixelsY(p->mBoard),r))return false;
     out=Sexy::Rect(int(std::floor(r.x)),int(std::floor(r.y)),int(std::ceil(r.width)),int(std::ceil(r.height)));return true;
 }
 namespace

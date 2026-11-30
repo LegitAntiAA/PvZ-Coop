@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1252,
+  "role": "preview",
+  "prefab": "Resources/Plants/DoomShroom/GoldDoom/GoldDoompreview.prefab",
+  "output": "models/a7bcac8bb50578658361d25e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "14db7f20ed8880e812dbab38e046232f4fca5e569aa068e877702a352bfff81f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.22715360019356012
+}

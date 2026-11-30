@@ -1,0 +1,35 @@
+{
+  "domain": "zombie",
+  "kind": 129,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperSunNutZombie.prefab",
+  "output": "models/974a25d57a01bc4e763aed6c",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 18,
+    "198": 1,
+    "199": 1
+  },
+  "status": "Unbound",
+  "modelSha256": "d77789b82ef65bb73902d804c36ab2a8f7c2eb542fb12ed87442816334028fc0",
+  "ignoredBindings": [
+    "Zombie_tie"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 20,
+  "sprites": 18,
+  "clips": 4,
+  "sourceInputs": 57,
+  "textureLinks": 3,
+  "seconds": 1.1072708999272436
+}

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1247,
+  "role": "preview",
+  "prefab": "Resources/Plants/SpruceBallista/SpruceBallistapreview.prefab",
+  "output": "models/abe8657e7559b9a04216c800",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "4f127e09d7242722a9efce167a944a224b0bdad53b3eda22f961b70152a5bd89",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.392790500074625
+}

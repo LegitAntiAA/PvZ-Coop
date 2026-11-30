@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 62,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/MiniSnowMonster.prefab",
+  "output": "models/fea28b72ba887cfd641da7ae",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "22428df03f2ee6572f596360a037466093e791abc416870bea9f751391faa032",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 9,
+  "sprites": 8,
+  "clips": 3,
+  "sourceInputs": 29,
+  "textureLinks": 1,
+  "seconds": 0.3501023999415338
+}

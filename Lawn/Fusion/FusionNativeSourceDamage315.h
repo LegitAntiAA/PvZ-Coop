@@ -13,6 +13,7 @@ bool SetNativeSourceZombieLevel41(Zombie*,int level);
 bool SetNativeSourceTakeDamageMultiplier41(Zombie*,float);
 bool SetNativeSourceFragileValue41(Zombie*,float);
 bool SetNativeSourceArmor41(Zombie*,float);
+bool ApplyNativeSourceFlyArmor41(Zombie*);
 bool SetNativeSourceFragile41(Zombie*,bool);
 bool NativeSourceDamage41WorldSupported(const Board*);
 // Whole operation preflight: run BEFORE Jala/particles/RNG in compiled callbacks.
@@ -22,6 +23,6 @@ bool CanApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,i
 bool ApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int raw,int fromType,bool fix);
 // Genuine source Charred, with independent source shield damage and type12
 // fallback. No native18U/burn substitution and no native integer-HP threshold.
-bool CanApplyNativeSourceCharred315(Zombie*,int,std::string* error=nullptr,int sourceReportType=-1);
-bool ApplyNativeSourceCharred315(Zombie*,int,int sourceReportType=-1);
+bool CanApplyNativeSourceCharred315(Zombie*,int,std::string* error=nullptr,int sourceReportType=-1,bool fix=false);
+bool ApplyNativeSourceCharred315(Zombie*,int,int sourceReportType=-1,bool fix=false);
 }

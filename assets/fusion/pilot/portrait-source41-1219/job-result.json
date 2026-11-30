@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1219,
+  "role": "preview",
+  "prefab": "Resources/Plants/SpruceShooter/WaterSpruce/WaterSprucepreview.prefab",
+  "output": "models/7eec31be01669927420f8112",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "357bcde1fea1d21b36624ec22082829ba05b0fe6f0edf708cbcd3aa64889dc48",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.570005200104788
+}

@@ -1,0 +1,74 @@
+{
+  "id": 172,
+  "enumName": "Bullet_melon_magnet",
+  "binding": {
+    "id": 172,
+    "enumName": "Bullet_melon_magnet",
+    "resourceKey": "Bullet/Prefabs/Bullet_melon_magnet",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_melon_magnet.prefab",
+    "prefabSha256": "c8094fdf19fc1592bafd9400267263fbbc676de66f588401460f95307cca57ac",
+    "prefabGuid": "01482e61f771e154392de778fd782ca1",
+    "rootBindings": [
+      {
+        "className": "Bullet_melon_magnet",
+        "parentClass": "Bullet_melon",
+        "scriptGuid": "d7d5518d8dfecbfe8a99e89d56c22941",
+        "script": "Scripts/Assembly-CSharp/Bullet_melon_magnet.cs",
+        "scriptSha256": "af59291b732405302c7574cbf9aef146694938002459fdf56d8435c20da1b387",
+        "scriptMetaSha256": "53bb35c935f8499aa50edf2718a6d931a7f405a7584e9743e05da18a64400a16",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_melon_magnet",
+          "Bullet_melon",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/172",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "fef1a45c903671fd6949e1d345f78cef739ed38e1db7e7dcfa8f5cef182c7d69",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_melon_magnet",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09860689984634519
+}

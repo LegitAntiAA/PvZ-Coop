@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1397,
+  "role": "preview",
+  "prefab": "Resources/Plants/ScaredyShroom/SpreadScaredyShroompreview.prefab",
+  "output": "models/5e261892599dd1d5e662576a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9a3a0b2fb979ed27a034092ec82f3d2870379745f6583a8b38b4ae25fc8d77d6",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.11249900003895164
+}

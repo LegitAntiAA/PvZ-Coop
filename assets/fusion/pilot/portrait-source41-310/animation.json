@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/WallNut/MachineNut/UltimateMachineNutpreview.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": true,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "UltimateMachineNutPreview",
+      "active": true,
+      "tag": "Preview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -0.813,
+        "y": -0.6,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/398d92bea122.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: yuan1\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 627\n    height: 629\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    399b5ea0875248a4fb3dd7e13f3e5d9b: -8339472113489724917\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f90a555aed024d4d88fe3b001a1d1e8, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700030006000500040003000500000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 66663e401f854b3f00000000d7a348400ad7d3bf00000000d7a34840cdcc2c3f0000000014ae2f40ae4749c000000000ec51a83fae47494000000000e17a2cc0ae47494000000000a47045c0ae4749c000000000d7a348c00000384000000000d7a348c0a47045c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 627\n      height: 629\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 317.5, z: 100, w: 318.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 2.9749999046325684,
+            "y": 0.7950000166893005,
+            "z": 0.0,
+            "u": 0.6005859281867743,
+            "v": 0.8056640616850927
+          },
+          {
+            "x": 3.134999990463257,
+            "y": -1.6549999713897705,
+            "z": 0.0,
+            "u": 0.6162109365686774,
+            "v": 0.9252929673530161
+          },
+          {
+            "x": 3.134999990463257,
+            "y": 0.675000011920929,
+            "z": 0.0,
+            "u": 0.6162109365686774,
+            "v": 0.8115234369179234
+          },
+          {
+            "x": 2.744999885559082,
+            "y": -3.1449999809265137,
+            "z": 0.0,
+            "u": 0.5781249888241291,
+            "v": 0.9980468740686774
+          },
+          {
+            "x": 1.315000057220459,
+            "y": 3.1449999809265137,
+            "z": 0.0,
+            "u": 0.43847656808793545,
+            "v": 0.6909179696813226
+          },
+          {
+            "x": -2.694999933242798,
+            "y": 3.1449999809265137,
+            "z": 0.0,
+            "u": 0.04687500651925802,
+            "v": 0.6909179696813226
+          },
+          {
+            "x": -3.0850000381469727,
+            "y": -3.1449999809265137,
+            "z": 0.0,
+            "u": 0.008789058774709702,
+            "v": 0.9980468740686774
+          },
+          {
+            "x": -3.134999990463257,
+            "y": 2.875,
+            "z": 0.0,
+            "u": 0.003906250931322575,
+            "v": 0.7041015625
+          },
+          {
+            "x": -3.134999990463257,
+            "y": -3.0850000381469727,
+            "z": 0.0,
+            "u": 0.003906250931322575,
+            "v": 0.9951171893626451
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          3,
+          6,
+          5,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/machinenutzombie/ultimatemachinenut/yuan1.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 627.0,
+        "height": 629.0,
+        "yTop": 1415.0
+      },
+      "logicalSize": {
+        "width": 627.0,
+        "height": 629.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "082e381ff99edde4d9d5b5b935f6d3b8",
+      "node": 0,
+      "sortingOrder": 0,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "082e381ff99edde4d9d5b5b935f6d3b8": {
+      "texture": "textures/398d92bea122.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: yuan1\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 627\n    height: 629\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    399b5ea0875248a4fb3dd7e13f3e5d9b: -8339472113489724917\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f90a555aed024d4d88fe3b001a1d1e8, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700030006000500040003000500000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 66663e401f854b3f00000000d7a348400ad7d3bf00000000d7a34840cdcc2c3f0000000014ae2f40ae4749c000000000ec51a83fae47494000000000e17a2cc0ae47494000000000a47045c0ae4749c000000000d7a348c00000384000000000d7a348c0a47045c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 627\n      height: 629\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 317.5, z: 100, w: 318.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 2.9749999046325684,
+            "y": 0.7950000166893005,
+            "z": 0.0,
+            "u": 0.6005859281867743,
+            "v": 0.8056640616850927
+          },
+          {
+            "x": 3.134999990463257,
+            "y": -1.6549999713897705,
+            "z": 0.0,
+            "u": 0.6162109365686774,
+            "v": 0.9252929673530161
+          },
+          {
+            "x": 3.134999990463257,
+            "y": 0.675000011920929,
+            "z": 0.0,
+            "u": 0.6162109365686774,
+            "v": 0.8115234369179234
+          },
+          {
+            "x": 2.744999885559082,
+            "y": -3.1449999809265137,
+            "z": 0.0,
+            "u": 0.5781249888241291,
+            "v": 0.9980468740686774
+          },
+          {
+            "x": 1.315000057220459,
+            "y": 3.1449999809265137,
+            "z": 0.0,
+            "u": 0.43847656808793545,
+            "v": 0.6909179696813226
+          },
+          {
+            "x": -2.694999933242798,
+            "y": 3.1449999809265137,
+            "z": 0.0,
+            "u": 0.04687500651925802,
+            "v": 0.6909179696813226
+          },
+          {
+            "x": -3.0850000381469727,
+            "y": -3.1449999809265137,
+            "z": 0.0,
+            "u": 0.008789058774709702,
+            "v": 0.9980468740686774
+          },
+          {
+            "x": -3.134999990463257,
+            "y": 2.875,
+            "z": 0.0,
+            "u": 0.003906250931322575,
+            "v": 0.7041015625
+          },
+          {
+            "x": -3.134999990463257,
+            "y": -3.0850000381469727,
+            "z": 0.0,
+            "u": 0.003906250931322575,
+            "v": 0.9951171893626451
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          3,
+          6,
+          5,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/machinenutzombie/ultimatemachinenut/yuan1.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 627.0,
+        "height": 629.0,
+        "yTop": 1415.0
+      },
+      "logicalSize": {
+        "width": 627.0,
+        "height": 629.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {},
+  "visualBounds": {
+    "minX": -1.2539999961853028,
+    "maxX": 1.2539999961853028,
+    "minY": -1.2579999923706056,
+    "maxY": 1.2579999923706056
+  },
+  "clips": {},
+  "controller": {
+    "states": [],
+    "layers": [],
+    "serializedController": ""
+  },
+  "nonRenderingComponents": [],
+  "colliders": [],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/Plants/WallNut/MachineNut/UltimateMachineNutpreview.prefab",
+      "sha256": "0f537edf60aeb20b88cfd7777f5f3ec7863b032831401207aff6c559a8cf412e"
+    },
+    {
+      "path": "Resources/zombies/machinenutzombie/ultimatemachinenut/UltimateMachineNut.png",
+      "sha256": "398d92bea122f9fd13ade09f3196468f2fc55ee62ab3a2861349a8634587c649"
+    },
+    {
+      "path": "Resources/zombies/machinenutzombie/ultimatemachinenut/UltimateMachineNut.png.meta",
+      "sha256": "9299cfc121e82357d6d321fd249fb785b5b3df99f3c6c686d92cccfa13d0e191"
+    },
+    {
+      "path": "Resources/zombies/machinenutzombie/ultimatemachinenut/yuan1.asset",
+      "sha256": "6cd7a05f74bfa0e6fbf2464952b0364b3d6a5915cdb1776d69c01a32a4534be9"
+    },
+    {
+      "path": "Resources/zombies/machinenutzombie/ultimatemachinenut/yuan1.asset.meta",
+      "sha256": "6a183d1f27f2c102f57d8ef8abfb587d4eb23396f282577ceb57ef18428d5128"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

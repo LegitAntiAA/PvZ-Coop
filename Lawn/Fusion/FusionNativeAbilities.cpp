@@ -1,5 +1,7 @@
+#include "FusionNativeSpruce41.h"
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeFire.h"
 #include "FusionProducerRules.h"
 #include <cstdlib>
 #include "FusionBasePlantRules.h"
@@ -27,6 +29,7 @@
 #include "FusionNativeRecipientShooters.h"
 #include "FusionNativeGarlic.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativeShooter267.h"
 #include "FusionNativeFireActionBatch.h"
 #include "FusionNativeEconomy.h"
 #include "FusionNativeAction266.h"
@@ -87,10 +90,35 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(FusionUsesSource41Plant(data->kind)&&SourcePlainPlant41Kind(data->kind)){
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        plant->mLaunchCounter=plant->mShootingCounter=plant->mDoSpecialCountdown=plant->mStateCountdown=0;
+        plant->SetSleeping(false);return;
+    }
+
+    if(FusionUsesSource41Plant(data->kind)&&(data->kind==1396||data->kind==1397)){
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        data->batchMode=1;plant->mLaunchCounter=plant->mShootingCounter=plant->mStateCountdown=plant->mDoSpecialCountdown=0;plant->SetSleeping(false);plant->mSubclass=SUBCLASS_NORMAL;return;
+    }
     if(data->kind==29&&FusionUsesSource41Plant(29)){
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
         return; // Fresh HP/sourceDamage/tags already bound by the common init.
     }
+    // Actual Plant.Awake4CB480 samples one originSpeed before Start.
+    // HP/tags/shield already came from the shared source initializer.
+    if(FusionUsesSource41Plant(data->kind)&&FusionSource41BucketPlant(data->kind))
+    {
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        return;
+    }
+    if(FusionUsesSource41Plant(data->kind)&&SourceProducer41Kind(data->kind)){
+        if(data->kind==1324)InitializeNativeDefender(plant);
+        else if(data->kind==974)InitializeNativeEquipmentPlant(plant);
+        else if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        if(!InitializeNativeSourceProducer41(plant)&&!plant->mNetGhost&&!plant->mApp->NetIsClient())plant->Die(255);
+        return;
+    }
+    if(InitializeNativeSourceSpruce41(plant))return;
     if(InitializeNativeBamboo41(plant))return;
     if(InitializeNativeReactive41(plant))return;
     const bool sourceShulk41=FusionUsesSource41Plant(data->kind)&&FusionShulkCore41Kind(data->kind);
@@ -111,6 +139,8 @@ void NativePlantInitializedController41(Plant* plant)
         }
         return;
     }
+    if(FusionUsesSource41Plant(data->kind)&&SourceWheat41Kind(data->kind))
+    {if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWheat41(plant))plant->Die(255);return;}
     if(data->kind==255){InitializeNativeRollingActor269(plant,255);return;}
     if(IsNativeLastPlants269(plant))
     {
@@ -229,11 +259,13 @@ void NativePlantInitialized(Plant* plant)
     if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return;auto*p=b->mPlants.DataArrayTryToGet(uid);auto*d=GetNativePlantData(p);
     if(!p||p->mDead||p->mNetGhost||app->NetIsClient()||!d||d->instanceToken!=token||!FusionUsesSource41Plant(d->kind)||
        d->sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound)return;
+    if(d->kind==1199)(void)InitializeNativeSourceDoomTorch41(p);
     (void)InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0);
 }
 
-void NativePlantHealthChanged(Plant* plant)
+void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery41,bool real41)
 {
+    NativeSourcePlantHealthEvent41(plant,sourceEventValue41,recovery41,real41);
     NativeSummonPlants269HealthChanged(plant);
     NativeRemaining269HealthChanged(plant);
     NativeChomper268HealthChanged(plant);
@@ -249,10 +281,28 @@ void NativePlantHealthChanged(Plant* plant)
 
 void UpdateNativePlant(Plant* plant)
 {
+    if(UpdateNativeSourceSpread41(plant))return;
     if(ApplyNativeSource41BaseFixedBlood41(plant))return;
+    if(UpdateNativeSourcePlantCurse41(plant))return;
     UpdateNativePlantDamage41Timers(plant);
+    UpdateNativeSourcePlantWet41(plant);
+    if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind)){
+        if(!plant->mDead&&!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!plant->mBoard->mPaused&&plant->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(plant)->idleSeconds+=.01f;
+        return;
+    }
+
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(UpdateNativeSourceSpruce41(plant))return;
+    if(UpdateNativeSourceGoldSunflower41(plant))return;
+    if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceProducer41Kind(d->kind)){
+        const bool equipment=d->kind==974;NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
+        UpdateNativeSourceProducer41(plant);if(!(plant=ResolveNativeAttributePlant41(key)))return;
+        if(equipment)UpdateNativeEquipmentPlant(plant);
+        if((plant=ResolveNativeAttributePlant41(key)))GetNativePlantData(plant)->idleSeconds+=.01f;
+        return;
+    }
+    if(UpdateNativeSourceScaredyNut41(plant))return;
     if(UpdateNativeSource930Plant41(plant)||UpdateNativeSource1425Plant41(plant))return;
     if(const auto* d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceMine41ProducerKind(d->kind))UpdateNativeProducer(plant);
     if(UpdateNativeBamboo41(plant))return;
@@ -278,6 +328,7 @@ void UpdateNativePlant(Plant* plant)
     }
     MaintainNativeSource41Defender(plant);
     UpdateNativeSourceScaredyPot41(plant);
+    if(FusionUsesSource41Plant(data->kind)&&SourceWheat41Kind(data->kind)){data->idleSeconds+=.01f;return;}
     if(IsNativeRollingActor269(plant))return;
     if(IsNativeLastPlants269(plant)){UpdateNativeLastPlants269Phase(plant);return;}
     if(IsNativeWorldRemainder269Plant(plant)){UpdateNativeWorldRemainder269PlantPhase(plant);return;}
@@ -371,6 +422,7 @@ void NativeProjectileCreated(Plant* source, Projectile* projectile, const Fusion
 {
     if (!HasNativeContext(source) || !projectile || source->mNetGhost || projectile->mNetGhost ||
         projectile->mBoard != source->mBoard) return;
+    if(CreateNativeSourceSpruce41Shot(source,projectile))return;
     const NativePlantData* plant = GetNativePlantData(source);
     if(plant&&plant->kind==0&&!FusionUsesSource41Plant(0)&&projectile->mProjectileType==PROJECTILE_PEA&&
         projectile->mMotionType==MOTION_STRAIGHT&&!GetNativeProjectileData(projectile))

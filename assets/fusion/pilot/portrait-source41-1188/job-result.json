@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1188,
+  "role": "preview",
+  "prefab": "Resources/Plants/SunFlower/MoneySunflower/GoldSunflowerpreview.prefab",
+  "output": "models/7cddd7e9f2a7ae68dde3b7dc",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ef0aab1924590a0e8f2e89592776de3fb143ca918068b1e9013c68606e0ad7c2",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.20842260005883873
+}

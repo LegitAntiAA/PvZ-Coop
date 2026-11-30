@@ -6,6 +6,10 @@
 
 namespace LawnFusion
 {
+constexpr bool FusionJackboxJump41Kind(uint16_t k){return k>=324&&k<=326;}
+constexpr bool FusionPogoShared41Kind(uint16_t k){return k==32||k==34||k==209||FusionJackboxJump41Kind(k);}
+constexpr bool FusionBigPogoShared41Kind(uint16_t k){return k==34||k==209||k==325||k==326;}
+constexpr bool FusionLadder313BKind(uint16_t kind){return kind==33||kind==72;}
 const FusionZombieProfile* FindFusionHeavyZombie313BProfile(uint16_t kind);
 // Source identities/tags are supplied by the existing native actors/TypeMgr.
 // Positions/velocities here are source units, never another actor/world.

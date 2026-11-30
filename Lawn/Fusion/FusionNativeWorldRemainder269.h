@@ -13,7 +13,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -22,6 +22,10 @@ struct NativeWorldRemainder269AuxState
     int parentDamage=0; // Source managed owner.damage survives Unity destruction.
     int ageTicks=0,nextShotAge=0; // age mirrors real Projectile.mProjectileAge.
     uint8_t shots=0,type=0;bool ready=false,sun=false,impacted=false;
+    std::vector<NativeWorldRemainder269Reference> jumpTargets41;
+    uint16_t jumpCursor41=0;
+    uint8_t jumpLive41=0;
+    float jumpSpeed41=0;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};
@@ -58,6 +62,7 @@ void UpdateNativeWorldRemainder269Board(Board*);
 bool ActivateNativeWorldRemainder269Meteorite(Board*);
 Projectile* CreateNativeWorldRemainder269Meteorite(Board*,uint8_t type);
 bool SummonNativeWorldRemainder269LourFly(Plant*);
+Projectile* CreateNativeSourceJumpSun41(Board*,float rootX,float rootY,int row,int actualDamage);
 bool IsNativeWorldRemainder269Aux(const Projectile*);
 bool UpdateNativeWorldRemainder269Aux(Projectile*);
 bool MoveNativeWorldRemainder269Source91(Projectile*);

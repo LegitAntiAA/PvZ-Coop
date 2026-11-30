@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1396,
+  "role": "preview",
+  "prefab": "Resources/Plants/FumeShroom/SpreadFumepreview.prefab",
+  "output": "models/a1c8d291612029a8a1ef7a6e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "75ef9a38d21b24cd7e7c601de8a85f98944acfe907af18f0abd64976e48cf2ea",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.09452270017936826
+}

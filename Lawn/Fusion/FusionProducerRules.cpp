@@ -16,6 +16,17 @@ bool TryAdvanceFusionPeaSunSource41Shot(uint32_t previous, uint32_t& next, int& 
 
 namespace
 {
+constexpr FusionProducerProfile sourceProducer41Profiles[]={
+    {1324,15,1,FusionProducerGate::AnimatorSpeed},
+    {210,20,2,FusionProducerGate::AnimatorSpeed},
+    {230,25,1,FusionProducerGate::AnimatorSpeed},{231,25,1,FusionProducerGate::AnimatorSpeed},{232,25,1,FusionProducerGate::AnimatorSpeed},
+    {304,3,1,FusionProducerGate::AnimatorSpeed},{954,3,1,FusionProducerGate::AnimatorSpeed},
+    {974,25,1,FusionProducerGate::AnimatorSpeed},
+    {1245,20,1,FusionProducerGate::AnimatorSpeed},{1246,25,1,FusionProducerGate::AnimatorSpeed},
+    {1248,50,1,FusionProducerGate::AnimatorSpeed},{1304,25,1,FusionProducerGate::AnimatorSpeed},
+    {1325,25,1,FusionProducerGate::AnimatorSpeed},{1326,25,1,FusionProducerGate::AnimatorSpeed},
+    {1446,25,1,FusionProducerGate::AnimatorSpeed},{1447,50,1,FusionProducerGate::AnimatorSpeed},
+};
 constexpr FusionProducerProfile profiles[] = {
     {1,25,1,FusionProducerGate::AnimatorSpeed},
     {1154,25,1,FusionProducerGate::AnimatorSpeed},
@@ -42,6 +53,7 @@ bool Deadline(float seconds, int& ticks, bool inclusive = false)
 
 const FusionProducerProfile* FindFusionProducerProfile(uint16_t kind)
 {
+    if(FusionUsesSource41Plant(kind))for(const auto& p:sourceProducer41Profiles)if(p.kind==kind)return &p;
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;
 }
@@ -139,14 +151,16 @@ bool TryGetFusionSourceSunValue(uint16_t sourceItem, int& value)
     case 1: value=50; return true;
     case 2: value=15; return true;
     case 13: value=5; return true;
+    case 53: value=35; return true; // Actual CoinSun.SetCost ordinary BlueSun.
+    case 54: value=20; return true; // SmallBlueSun, not normal15sun.
     default: return false;
     }
 }
 
 bool FusionSunCoinMetadataValid(int type, int value)
 {
-    return (type == COIN_SMALLSUN && (value == 5 || value == 15)) ||
-        (type == COIN_SUN && value == 25) || (type == COIN_LARGESUN && value == 50);
+    return (type == COIN_SMALLSUN && (value == 5 || value == 15 || value ==20)) ||
+        (type == COIN_SUN && (value == 25 || value ==35)) || (type == COIN_LARGESUN && value == 50);
 }
 
 int FusionSunNutStage(int health)
@@ -163,6 +177,66 @@ bool TryConsumeFusionSunNutReward(int health, bool isIZ, uint8_t& flags, int& co
     const uint8_t bit = stage == 1 ? 1 : stage == 2 ? 2 : 0;
     coinCount = 0;
     if (!isIZ && bit && !(flags & bit)) { flags |= bit; coinCount = 1; }
+    return true;
+}
+bool SourceProducerSun41FieldsValid(uint16_t item,uint8_t action,uint16_t id,uint32_t token,int follow)
+{
+    if(item!=65535&&item!=0&&item!=1&&item!=2&&item!=13&&item!=53&&item!=54)return false;
+    if(action>2||((id==0)!=(token==0))||follow< -1)return false;
+    if(!action)return !id&&!token&&follow== -1;
+    // Claimed/dead local tombstones are excluded from outgoing live Coin rows.
+    return id&&token&&(action==2||follow== -1);
+}
+bool SourceProducer41Kind(uint16_t kind)
+{for(const auto& p:sourceProducer41Profiles)if(p.kind==kind)return true;return false;}
+bool SourceProducer41StateValid(uint16_t kind,const SourceProducer41State& s)
+{
+    if(!s.ready)return s.remaining==0&&s.interval==0&&s.pending== -1&&s.changeRemaining==0&&!s.stage&&s.repairJobs.empty();
+    if(!SourceProducer41Kind(kind)||!std::isfinite(s.remaining)||!std::isfinite(s.interval)||!std::isfinite(s.pending)||
+       !std::isfinite(s.changeRemaining)||s.remaining<0||s.remaining>53||s.interval<=0||s.interval>50||s.pending< -1||s.pending>.5f||s.changeRemaining<0||s.changeRemaining>150)return false;
+    if(kind!=974&&!s.repairJobs.empty())return false;
+    if(s.repairJobs.size()>65535)return false;
+    for(const auto& job:s.repairJobs)
+    {
+        if(job.recipients.size()>1024||job.cursor>job.recipients.size()||!std::isfinite(job.remaining)||job.remaining<0||job.remaining>.1f)return false;
+        for(const auto& target:job.recipients)if(!target.id||!target.token)return false;
+    }
+    const float nominal=[&](){for(const auto& p:sourceProducer41Profiles)if(p.kind==kind)return p.intervalSeconds;return 0.f;}();
+    if(kind==1246){if(s.interval<9.99f||s.interval>25)return false;}else if(s.interval!=nominal)return false;
+    if(kind==230||kind==231||kind==232)return s.stage==0||s.stage==34;
+    if(kind==1446)return s.stage<=1;
+    if(kind==954)return s.stage<=1&&s.changeRemaining==0;
+    return !s.stage&&s.changeRemaining==0;
+}
+bool SourceProducerAttribute41FieldsValid(uint16_t kind,const SourceAttributeClock41& c,int32_t count)
+{
+    if(!SourceProducer41Kind(kind)||!SourceAttributeClock41Valid(c))return false;
+    if(kind==974)return (c.ready&&c.remaining>=0&&c.remaining<=30&&c.last>=0&&c.last<=30&&c.maximum==-1&&!c.completionPending&&!c.revision)&&count==0;
+    if(kind==230||kind==231||kind==232||kind==1446||kind==210)
+    {
+        const float maximum=kind==210?90.f:120.f;
+        if(!c.ready||c.remaining<0||c.remaining>maximum||c.last<0||c.last>maximum||c.maximum!=-1||c.completionPending||c.revision)return false;
+        return kind==230||kind==231||kind==232?count>=0:count==0;
+    }
+    if(c.ready||c.remaining||c.last||c.maximum!=-1||c.completionPending||c.revision)return false;
+    if(kind==1325)return count>=0&&count<=3;
+    // These are real unchecked mutable Int32 source counters (not SUN wallets).
+    return kind==1245||kind==954||kind==1447||count==0;
+}
+bool TryInitializeSourceProducer41(uint16_t kind,float initial,SourceProducer41State& out)
+{
+    if(!SourceProducer41Kind(kind)||!std::isfinite(initial)||initial<4||initial>7)return false;
+    SourceProducer41State next;next.ready=true;next.remaining=initial;
+    for(const auto& p:sourceProducer41Profiles)if(p.kind==kind)next.interval=p.intervalSeconds;
+    if(kind==230||kind==231||kind==232){next.stage=34;next.changeRemaining=150.f;}
+    if(!SourceProducer41StateValid(kind,next))return false;out=next;return true;
+}
+bool TryStepSourceProducer41(SourceProducer41State& s,float delta,bool active,bool& callback,bool& scheduled)
+{
+    if(!s.ready||!std::isfinite(delta)||delta<0||delta>1)return false;
+    callback=scheduled=false;
+    if(s.pending>=0){s.pending-=delta;if(s.pending<=0){s.pending=-1;callback=true;}}
+    if(active){s.remaining-=delta;if(s.remaining<0){s.remaining=0;scheduled=true;}}
     return true;
 }
 }

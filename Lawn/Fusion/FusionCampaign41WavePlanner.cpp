@@ -51,14 +51,11 @@ Result PreparePool41(const FusionCampaign41WaveInput& in,Prepared41& out,std::st
     // Repeated authored entries do not duplicate its final-wave tail.
     auto& roster=out.roster;
     for(auto kind:descriptor->roster)if(!Contains(roster,kind))roster.push_back(kind);
-    if(in.key.mode==0&&in.coopDifficulty>1)
+    if(in.key.mode==0)
     {
-        const auto* legacy=FindFusionSourceAdventure272(in.key.level);
-        if(!legacy||legacy->allowedZombieKinds.size()!=roster.size())return fail(Result::Invalid,"legacy co-op projection/source roster differs");
-        for(auto k:legacy->allowedZombieKinds)if(!Contains(roster,k))return fail(Result::Invalid,"legacy co-op projection/source kind differs");
         std::vector<uint16_t> projected;
-        if(!BuildFusionCoopAdventureRoster272(in.key.level,in.coopDifficulty,projected))return fail(Result::Invalid,"native co-op roster projection unavailable");
-        for(auto k:projected)if(!Contains(roster,k))roster.push_back(k);
+        if(!BuildFusionCoopAdventureRoster272(in.key.level,in.coopDifficulty,projected))return fail(Result::Invalid,"native main NPC roster projection unavailable");
+        roster=std::move(projected);
     }
     auto& dependencies=out.dependencies;dependencies=roster;
     const auto addDependency=[&](uint16_t k){if(!Contains(dependencies,k))dependencies.push_back(k);};

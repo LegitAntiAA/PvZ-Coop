@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1402,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Bamboo/ThornsBamboo/ThornsBambooprefab.prefab",
+  "output": "models/bdf6c14d36f3c0d95b02f227",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "cbc85eb2d0bed038099b9dd71ea0478d1a341f64b41df7346a6f3fcd83ebfa0e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 4,
+  "clips": 1,
+  "sourceInputs": 17,
+  "textureLinks": 1,
+  "seconds": 0.45015299995429814
+}

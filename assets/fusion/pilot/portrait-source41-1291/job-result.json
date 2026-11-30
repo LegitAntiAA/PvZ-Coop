@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1291,
+  "role": "preview",
+  "prefab": "Resources/Plants/FumeShroom/SeaFume/SeaFumepreview.prefab",
+  "output": "models/a31f7f0791de5677ecfc16ac",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "0c0b6907119380cc3d20d47a0f130ebf23138a5980f5e21382705975c35ea19c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.26484169997274876
+}

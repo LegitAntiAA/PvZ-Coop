@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 241,
+  "role": "preview",
+  "prefab": "Resources/Plants/IceBean/IceBeanpreview.prefab",
+  "output": "models/1ce3609548ceb022b1285f0c",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "92b15630a1da87cd91d24973d55a64da5434334c3c0f4318e068d664e2a0685e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.05515259993262589
+}

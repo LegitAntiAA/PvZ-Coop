@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1236,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/DoomNut/DoomNutpreview.prefab",
+  "output": "models/7f4127730c40964dc10c509b",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "75cbe867fa62e4eb4ad9e9b2caad91a71793a45dfa3658a6d507a8741e20e517",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.17996350000612438
+}

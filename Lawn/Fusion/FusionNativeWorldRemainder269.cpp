@@ -1,3 +1,7 @@
+﻿#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeEffects269.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNative.h"
@@ -14,6 +18,7 @@
 #include "../Projectile.h"
 #include "../Zombie.h"
 #include "../Net/NetCommon.h"
+#include "../Net/NetPresentation.h"
 #include "../../LawnApp.h"
 #include "../../Sexy.TodLib/TodCommon.h"
 #include "../../Sexy.TodLib/TodFoley.h"
@@ -151,7 +156,7 @@ bool UpdateNativeWorldRemainder269Plant(Plant* p)
 {
     if(!IsNativeWorldRemainder269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
     if(d->kind==918)return true;
-    if(--p->mLaunchCounter<=0)
+    if(AdvanceNativeSourceAttackCounter41(p)<=0)
     {
         const auto* timing=FindFusionWorldRemainder269Timing(d->kind);
         if(d->kind==909)p->mLaunchCounter=HasNativeWorldRemainder269Trait(p->mBoard,NativeWorldRemainder269Trait::Ultimate8)||NativeWorldRemainder269ShootingBoard(p->mBoard)?50:150;
@@ -228,6 +233,77 @@ bool SummonNativeWorldRemainder269LourFly(Plant* p)
     auto* s=EditNativeWorldRemainder269AuxState(q,true);if(!s){q->Die();return false;}
     *s={};s->family=NativeWorldRemainder269Family::LourFly;s->instanceToken=p->mBoard->mProjectiles.DataArrayGetID(q);s->parent=Ref(p);s->targetX=x;s->targetY=y;s->parentDamage=GetNativeTravelPlantAttack369(p,FusionFindPlant(926)->damage);return true;
 }
+namespace {
+struct JumpWorld41 {
+    Board*b;LawnApp*app;uint64_t serial;uint32_t epoch,uid;uint16_t netId;
+    explicit JumpWorld41(Projectile*p):b(p->mBoard),app(p->mApp),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),
+        uid(b->mProjectiles.DataArrayGetID(p)),netId(p->mNetId){}
+    bool Same()const {return app&&app->mBoard==b&&serial==GetNativeContextLifetimeSerial41(b)&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;}
+    Projectile* Get()const {if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto*s=GetNativeWorldRemainder269AuxState(p);
+        return p&&!p->mDead&&p->mNetId==netId&&s&&s->family==NativeWorldRemainder269Family::JumpSun41?p:nullptr;}
+};
+Zombie* JumpTarget41(Board*b,const NativeWorldRemainder269Reference& ref)
+{
+    Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&z->mNetId==ref.id)
+    {const auto*d=GetNativeSourceZombieData(z);return d&&d->instanceToken==ref.token?z:nullptr;}return nullptr;
+}
+void JumpSunCoin41(const JumpWorld41& key,float x,float y,bool isSmallSun)
+{
+    if(!key.Same())return;const int value=isSmallSun?15:25;
+    auto*c=key.b->AddCoin(x-20,y-20,isSmallSun?COIN_SMALLSUN:COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
+    if(key.Same()&&c)(void)AttachNativeCoinValue(key.b,c,value);
+}
+void EndJumpSun41(Projectile*p)
+{
+    auto*s=EditNativeWorldRemainder269AuxState(p);if(!s||s->impacted)return;
+    const JumpWorld41 key(p);const float x=p->mPosX+20,y=p->mPosY+20;s->impacted=true;
+    // ActualJumpSun.Die4BD910 destroys this generation then emitsSmallSun2.
+    p->Die();if(key.Same())JumpSunCoin41(key,x,y,true);
+}
+bool UpdateJumpSun41(Projectile*p)
+{
+    if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+    const JumpWorld41 key(p);auto*s=EditNativeWorldRemainder269AuxState(p);if(!s||s->impacted)return true;
+    Zombie*z=nullptr;
+    // ActualSource destroys removed references; preserve the original sorted list.
+    while(s->jumpCursor41<s->jumpTargets41.size()&&!(z=JumpTarget41(p->mBoard,s->jumpTargets41[s->jumpCursor41])))++s->jumpCursor41;
+    if(!z){EndJumpSun41(p);return true;}
+    float tx=0,ty=0;if(!GetNativeSourceZombie269NodePoint(z,"",tx,ty))return true;
+    ty-=.5f*float(GetNativeFusionPixelsY(p->mBoard));
+    const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(p->mBoard),dx=(tx-p->mPosX-20)/px,dy=(ty-p->mPosY-20)/py,d=std::hypot(dx,dy);
+    const double step=s->jumpSpeed41*.01,part=d>step?step/d:1.;
+    Position(p,float(p->mPosX+20+dx*part*px),float(p->mPosY+20+dy*part*py));
+    const double left=std::hypot((tx-p->mPosX-20)/px,(ty-p->mPosY-20)/py);
+    if(left>=.1)return true;
+    const auto target=s->jumpTargets41[s->jumpCursor41];const bool friendly=z->mMindControlled;const int raw=friendly?s->parentDamage:s->parentDamage/2,row=z->mRow;
+    if(!CanApplyNativeSourceTypedDamage41(z,4,raw,1326,false))return true;
+    ++s->jumpCursor41;if(s->jumpLive41)--s->jumpLive41;
+    const float x=p->mPosX+20,y=p->mPosY+20;const int order=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1);
+    ApplyNativeSourceTypedDamage41(z,4,raw,1326,false);
+    if(!key.Same())return true;
+    JumpSunCoin41(key,x,y,!friendly);if(!key.Same())return true;
+    LawnNet::NetPlaySourceSound284(key.app,16,.5f,1.f);
+    LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
+    (void)SpawnNativeSourceEffect269(key.b,84,x,y,order,true);
+    p=key.Get();if(!p)return true;s=EditNativeWorldRemainder269AuxState(p);
+    if(!s->jumpLive41)EndJumpSun41(p);return true;
+}
+}
+Projectile* CreateNativeSourceJumpSun41(Board*b,float x,float y,int row,int raw)
+{
+    if(!b||!b->mApp||b->mApp->NetIsClient()||b->mPaused||raw<0||!NativeSourceDamage41WorldSupported(b)||!FusionUsesSource41Plant(1326))return nullptr;
+    std::vector<Zombie*> targets;Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&GetNativeSourceZombieData(z))targets.push_back(z);
+    // ExactStart4BDA00 OrderByDescending(MindControl), stable within each group.
+    std::stable_sort(targets.begin(),targets.end(),[](const Zombie*a,const Zombie*b){return int(a->mMindControlled)>int(b->mMindControlled);});
+    if(targets.size()>65535)return nullptr;
+    auto*p=CreateNativeAuxiliary269Carrier(b,row,x,y);if(!p)return nullptr;
+    auto*s=EditNativeWorldRemainder269AuxState(p,true);if(!s){p->Die();return nullptr;}
+    *s={};s->family=NativeWorldRemainder269Family::JumpSun41;s->instanceToken=b->mProjectiles.DataArrayGetID(p);s->parentDamage=raw;
+    // ActualreferencedSmallSun.prefab305e2dec: serializedlive10/speed6 (ctor4 is overwritten).
+    s->jumpLive41=10;s->jumpSpeed41=6.f;
+    for(auto* target:targets){const auto*d=GetNativeSourceZombieData(target);s->jumpTargets41.push_back({target->mNetId,d->instanceToken});}
+    return p;
+}
 bool IsNativeWorldRemainder269Aux(const Projectile* p)
 {return p&&IsNativeFusionBoard(p->mBoard)&&GetNativeWorldRemainder269AuxState(p);}
 bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
@@ -270,6 +346,7 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
+    if(s->family==NativeWorldRemainder269Family::JumpSun41)return UpdateJumpSun41(p);
     if(s->family==NativeWorldRemainder269Family::Meteorite)
     {
         if(s->impacted)return true;p->mVelY+=float(.00098*GetNativeFusionPixelsY(p->mBoard));Position(p,p->mPosX+20+p->mVelX,p->mPosY+20+p->mVelY);p->mRotation=std::fmod(p->mRotation-pi*.01f,2*pi);

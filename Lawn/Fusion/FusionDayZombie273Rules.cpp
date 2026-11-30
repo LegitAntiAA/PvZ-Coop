@@ -11,11 +11,13 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
-    {306,24000,24000,0,200,false},{131,500,0,0,50,false},{130,500,0,0,50,false},{77,1350,0,0,50,false},{91,720,1400,0,50,false},{3,720,0,0,50,false},{6,720,0,0,50,false},{7,270,0,0,50,false},{21,2000,4400,0,50,false},
+    {126,270,2200,0,100,false},{127,1500,4500,0,200,false},{128,270,1100,0,50,false},{129,270,1100,0,50,false},
+    {78,270,1400,0,50,false},{66,720,1400,0,50,false},{256,3000,6000,0,100,false},{257,3000,12000,0,200,false},{125,9527,0,0,50,false},{225,3000,3000,0,100,false},{306,24000,24000,0,200,false},{131,500,0,0,50,false},{130,500,0,0,50,false},{80,720,1100,0,50,false},{77,1350,0,0,50,false},{91,720,1400,0,50,false},{3,720,0,0,50,false},{6,720,0,0,50,false},{7,270,0,0,50,false},{21,2000,4400,0,50,false},
     {22,2000,2200,0,50,false},{23,2000,1100,0,50,false},
     {100,270,0,0,50,false},{101,500,0,0,50,false},{102,500,0,0,50,false},
     {103,270,1100,0,50,false},{106,270,2200,0,50,false},
     {107,270,1100,0,50,false},{108,1350,0,0,50,false}};
+constexpr uint16_t whiteDeps78[]={9,79,303};
 constexpr uint16_t coachDeps[]={3};
 constexpr uint16_t danceDeps[]={7},jacksonDeps[]={6,7};
 constexpr uint16_t diamondDeps[]={22,23,2},goldDeps[]={23,2},silverDeps[]={2};
@@ -50,6 +52,7 @@ constexpr RootKey footballPolewalk[]={{0.f,6.73f,0.f,-0.24000025f},{2.f,6.249999
 constexpr RootKey footballPolejump[]={{0.f,5.608333f,0.f,0.f},{0.75f,5.6016665f,-0.030188657f,-0.030188652f},{0.8833333f,5.5341663f,-0.4599993f,-0.45999908f},{1.f,5.4866667f,-0.101784915f,-0.10178498f},{2.75f,4.1024995f,-0.868799f,-0.86879915f},{3.0833333f,3.6499999f,4.393099e-07f,0.f}};
 constexpr RootKey footballPolewalk2[]={{0.f,6.73f,0.f,-0.24000025f},{2.f,6.2499995f,-0.24000025f,0.f}};
 constexpr RootKey superPoleJump[]={{0.f,4.1048f,0.f,0.f},{1.f,3.536f,-0.5765333f,-0.5765333f},{1.5f,3.2400002f,-0.59199953f,-0.59199953f},{3.f,-0.12159979f,4.7683716e-07f,-(std::numeric_limits<float>::infinity)()},{3.5f,-0.121599995f,0.f,0.f}};
+constexpr RootKey flagRoll41[]={{0.f,5.60928f,0.f,-(std::numeric_limits<float>::infinity)()},{0.16666667f,5.60928f,0.f,0.f},{0.33333334f,5.4224997f,-0.8150421f,-0.8150419f},{1.0833334f,2.3866665f,2.569222e-06f,0.f}};
 bool SpanValid(FusionZombieClipPosition a,FusionZombieClipPosition b,float duration,bool loop=true)
 {
     return std::isfinite(a.seconds)&&std::isfinite(b.seconds)&&a.seconds>=0&&b.seconds>=0&&
@@ -84,13 +87,17 @@ int WrappedTwoThirds(int maximum)
 }
 const FusionZombieProfile* FindFusionDayZombie273Profile(uint16_t kind)
 {if(kind==217)return FindFusionNextZombie343Profile(kind);for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
-bool FusionDayZombie273Pole(uint16_t kind){return kind==3||FusionDancePole343Kind(kind)||kind==7||((kind==91||kind==77)&&FusionUsesSource41Zombie(kind));}
+bool FusionDayZombie273RollingFlag41(uint16_t kind)
+{return (kind==66||kind==256||kind==257)&&FusionUsesSource41Zombie(kind);}
+bool FusionDayZombie273Pole(uint16_t kind){return kind==3||FusionDancePole343Kind(kind)||kind==7||((kind==91||kind==77||kind==80)&&FusionUsesSource41Zombie(kind));}
 bool FusionDayZombie273Doll(uint16_t kind){return kind==21||kind==22||kind==23;}
-bool FusionDayZombie273Shooter(uint16_t kind){return (kind==306&&FusionUsesSource41Zombie(306))||kind==100||kind==101||kind==102||kind==108||((kind==130||kind==131)&&FusionUsesSource41Zombie(kind));}
-bool FusionDayZombie273NutArmor(uint16_t kind){return kind==103||kind==106||kind==107;}
+bool FusionDayZombie273Shooter(uint16_t kind){return FusionSourceRapidFootball41Kind(kind)||kind==100||kind==101||kind==102||kind==108||((kind==130||kind==131)&&FusionUsesSource41Zombie(kind));}
+bool FusionDayZombie273NutArmor(uint16_t kind){return kind==103||kind==106||kind==107||FusionSourceNutExtra41Kind(kind);}
 float FusionDayZombie273ShootInterval(uint16_t kind){return FusionDayZombie273Shooter(kind)?(kind==102?3.f:1.5f):0.f;}
 std::span<const uint16_t> FusionDayZombie273NpcDependencies(uint16_t kind)
 {
+    static constexpr uint16_t fireNut[]={127},sunNut[]={129};if(kind==126)return fireNut;if(kind==128)return sunNut;
+    if(kind==78&&FusionUsesSource41Zombie(78))return whiteDeps78;
     if(kind==81&&FusionUsesSource41Zombie(81))return coachDeps;
     if(kind==10)return jacksonDeps;if(FusionDancePole343Kind(kind))return danceDeps;if(kind==21)return diamondDeps;if(kind==22)return goldDeps;if(kind==23)return silverDeps;
     return {};
@@ -99,6 +106,7 @@ uint32_t FusionDayZombie273RequiredCapabilities(uint16_t kind)
 {
     if(!FindFusionDayZombie273Profile(kind))return 0;
     uint32_t result=Day273Model|Day273Wire|Day273SharedBody|Day273BodyParts;
+    if(((kind==125||kind==78)&&FusionUsesSource41Zombie(kind))||FusionDayZombie273RollingFlag41(kind))return result|Day273PlantContact;
     if(FusionDayZombie273Pole(kind))return result|Day273Pole|Day273PlantContact|Day273Fx;
     if(FusionDayZombie273Doll(kind))return result|Day273Armor|Day273DollFall|Day273Fx|Day273HeadClock;
     if(FusionDayZombie273NutArmor(kind))return result|Day273Armor|(kind==106?Day273BucketItem:0);
@@ -120,7 +128,15 @@ bool FusionDayZombie273Ready(uint16_t kind,uint32_t actual,std::span<const uint1
 bool TryGetFusionDayZombie273Clip(uint16_t kind,int status,bool eating,FusionDayZombie273Clip& out)
 {
     FusionDayZombie273Clip c;
-    if(FusionDayZombie273Pole(kind))
+    if(FusionDayZombie273RollingFlag41(kind)||(kind==78&&FusionUsesSource41Zombie(78)))
+    {
+        if(status==3)c={"roll","anim_jump",1.0833334f,1.f,false};
+        else if(status==1)c={"die","anim_death",1.4166666f,1.2f,false};
+        else if(status==0||status==34)c=eating?FusionDayZombie273Clip{(kind==66||kind==78)?"eat":"eat_black","anim_eat",2.9166667f,2.f,true}:
+            FusionDayZombie273Clip{(kind==66||kind==78)?"walk":"walk_black","anim_walk",2.f,1.7f,true};
+        else return false;out=c;return true;
+    }
+    if(FusionDayZombie273Pole(kind)||(kind==125&&FusionUsesSource41Zombie(125)))
     {
         if(status==2)c={"walk","anim_run",3,2.5f,true};
         else if(status==3)c={"jump","anim_jump",3.5f,2,false};
@@ -157,9 +173,19 @@ bool TryGetFusionDayZombie273RootDelta(uint16_t kind,int status,FusionZombieClip
     FusionZombieClipPosition after,bool right,double projection,double& out)
 {
     if(!std::isfinite(projection)||projection<0)return false;
+    if(FusionDayZombie273RollingFlag41(kind)||(kind==78&&FusionUsesSource41Zombie(78)))
+    {
+        if(status!=0&&status!=3&&status!=34)return false;
+        const auto keys=status==3?std::span<const RootKey>(flagRoll41):std::span<const RootKey>(footballPolewalk);
+        const float duration=status==3?1.0833334f:2.f;
+        if(status==3&&after.loop==1&&after.seconds==duration)after.loop=0;
+        if(!SpanValid(before,after,duration,status!=3))return false;
+        const double raw=double(after.loop-before.loop)*(double(Sample(keys,duration))-Sample(keys,0))+double(Sample(keys,after.seconds))-Sample(keys,before.seconds);
+        out=raw*projection*(1.2/.31)*(right?-1:1);return std::isfinite(out);
+    }
     if(FusionDayZombie273Shooter(kind)||FusionDayZombie273NutArmor(kind))
         return status==0&&TryGetFusionZombieRootDelta(0,true,before,after,right,out,projection);
-    if(!FusionDayZombie273Pole(kind))return false;
+    if(!FusionDayZombie273Pole(kind)&&!(kind==125&&FusionUsesSource41Zombie(125)))return false;
 
     if(kind==91&&FusionUsesSource41Zombie(kind))
     {
@@ -188,7 +214,9 @@ bool TryGetFusionDayZombie273RootDelta(uint16_t kind,int status,FusionZombieClip
 }
 bool TryCountFusionDayZombie273Bites(uint16_t kind,FusionZombieClipPosition a,FusionZombieClipPosition b,uint32_t& count)
 {
-    if(!FusionDayZombie273Pole(kind))return false;
+    if(FusionDayZombie273RollingFlag41(kind)||(kind==78&&FusionUsesSource41Zombie(78)))
+    {constexpr float events[]={1.0166667f,2.4833333f};return Count(a,b,2.9166667f,events,count);}
+    if(!FusionDayZombie273Pole(kind)&&!(kind==125&&FusionUsesSource41Zombie(125)))return false;
     if(kind==91&&FusionUsesSource41Zombie(kind))
     {constexpr float events[]={1.0166667f,2.4833333f};return Count(a,b,2.9333334f,events,count);}
     constexpr float events[]={.98333335f,2.f};return Count(a,b,2.25f,events,count);
@@ -231,7 +259,7 @@ std::span<const float> FusionDayZombie273ShotEvents(uint16_t kind)
     return (kind==130||kind==131)&&FusionUsesSource41Zombie(kind)?std::span<const float>(gatling):std::span<const float>(pea);
 }
 float FusionDayZombie273HeadRate(uint16_t kind)
-{return kind==306?10.f:(kind==130||kind==131)&&FusionUsesSource41Zombie(kind)?1.f:2.f;}
+{return FusionSourceRapidFootball41Kind(kind)?10.f:(kind==130||kind==131)&&FusionUsesSource41Zombie(kind)?1.f:2.f;}
 bool TryMakeFusionDayZombie273Shot(uint16_t kind,int status,bool pending,bool changing,int move,bool controlled,FusionDayZombie273Shot& out)
 {
     if(!FusionDayZombie273Shooter(kind)||status==1||pending||changing||(move!=0&&move!=1))return false;
@@ -269,7 +297,7 @@ bool TryGetFusionDayZombie273ArmorStage(uint16_t kind,int health,int maximum,uin
 {
     if((!FusionDayZombie273Doll(kind)&&!FusionDayZombie273NutArmor(kind))||maximum<=0||health<0||health>maximum||previous>2)return false;
     uint8_t next=previous;
-    if(kind==103||kind==107)
+    if(kind==103||kind==107||FusionSourceNutExtra41Kind(kind))
     {
         const uint32_t twice=uint32_t(maximum)*2U;
         const int64_t wrapped=twice&0x80000000U?int64_t(twice)-0x100000000LL:twice;

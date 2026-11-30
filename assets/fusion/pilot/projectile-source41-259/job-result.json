@@ -1,0 +1,73 @@
+{
+  "id": 259,
+  "enumName": "Bullet_cabbage_iron",
+  "binding": {
+    "id": 259,
+    "enumName": "Bullet_cabbage_iron",
+    "resourceKey": "Bullet/Prefabs/Bullet_cabbage_iron",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_cabbage_iron.prefab",
+    "prefabSha256": "066febb0d06147ab8b4832f7f4925c80a5385c0cb316241e3a37cfa99bf98951",
+    "prefabGuid": "68c466e778972b24885ba7138e1d7a8f",
+    "rootBindings": [
+      {
+        "className": "Bullet_cabbage_iron",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "6e36efa34a9c072f66213c4b7f05f37d",
+        "script": "Scripts/Assembly-CSharp/Bullet_cabbage_iron.cs",
+        "scriptSha256": "050901d20d8c8ec417f1134e12eccc9d7a76ee62cb1c6276f6e7a4ab6c570155",
+        "scriptMetaSha256": "7971703ecb62707a8117405b25d05b7929a2e7c65e2e01d12efcbcc65aebad8c",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_cabbage_iron",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/259",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "6d08b6551471636fe463cf5f6a5d805898e9a0a724d1b1df365022f28a93dc3e",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_cabbage_iron",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.038614399963989854
+}

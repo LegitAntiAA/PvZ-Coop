@@ -9,6 +9,7 @@ class Zombie;
 namespace LawnFusion
 {
 bool FeedNativeSourceScaredySea41(Plant*);
+bool FeedNativeSourceSeaFed41(Plant*);
 bool IsNativeBatchAction(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeBatchTimingProfile(const Plant* plant);
 void InitializeNativeBatchAction(Plant* plant);
@@ -18,6 +19,7 @@ void NativeBatchPlantPlaced(Plant* plant);
 // After UpdateShooting and native mStateCountdown--, before vanilla family/
 // UpdateShooter. true suppresses those family branches, not common DoSpecial.
 bool UpdateNativeBatchAction(Plant* plant);
+bool UpdateNativeSourceSpread41(Plant*);
 void UpdateNativeBatchActionPhase(Plant* plant);
 bool DispatchNativeBatchShot(Plant* plant);
 bool ApplyNativeBatchSpecial(Plant* plant);
@@ -38,8 +40,11 @@ void ApplyNativeBatchDoomAt(Board* board,float nativeShadowX,float nativeShadowY
 struct NativeSourceBlastAfter41 {bool (*ready)(Zombie*,void*)=nullptr;void (*apply)(Zombie*,void*)=nullptr;void* context=nullptr;};
 bool CanApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
-bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType);
-bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType);
+// BoardAction.SetSmallDoom48B270: opposite team, radius1.5, typed10/plant18, report-1.
+bool CanApplyNativeSourceSmallDoom41(Board*,float x,float y,int row,bool sourceFriendly,int raw=1800);
+bool ApplyNativeSourceSmallDoom41(Board*,float x,float y,int row,bool sourceFriendly,int raw=1800);
+bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
+bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool HandleNativeBatchPlantEaten(Zombie* zombie, Plant* plant);
 bool NativeBatchPlantUntargetable(const Plant* plant);
 bool NativeBatchPlantInvincible(const Plant* plant);

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1161,
+  "role": "preview",
+  "prefab": "Resources/Plants/GatlingPea/BigGatlingPea/BigGatlingPeapreview.prefab",
+  "output": "models/49f6c6b34ef3e566fef7e738",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "739d2eb8a4dda9e4200301c7f1a35155ad63c36a9154ce82de8dff7b591ba6dd",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.19110559998080134
+}

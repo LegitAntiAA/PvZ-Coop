@@ -67,18 +67,18 @@ bool StartSquash(Zombie* z,Plant* p)
  auto* d=GetNativeSourceZombieData(z);auto* s=EditNativeExtendedZombie313(z);if(!d||!s)return false;d->beforeDying=s->beforeDying=true;s->squashLaunched363=true;d->health=(std::min)(d->health,float(z->mBodyMaxHealth/3));z->mBodyHealth=NativeSourceZombieLivenessHealth(d->health);return true;
 }
 }
-bool CanApplyNativeSourceFireLine363(Board* b,int row,bool hostile,std::string* error)
-{std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra)){if(error)*error="Source FireLine whole target/death/conversion closure unavailable";return false;}return LawnNet::NetSourceSound284Ready(b->mApp,42);}
-bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile)
+bool CanApplyNativeSourceFireLine363(Board* b,int row,bool hostile,std::string* error,int sourceReport,int capturedRaw,bool fix)
+{if(capturedRaw<0)return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra)){if(error)*error="Source FireLine whole target/death/conversion closure unavailable";return false;}return LawnNet::NetSourceSound284Ready(b->mApp,42);}
+bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport,int capturedRaw,bool fix)
 {
- std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra))return false;
+ if(capturedRaw<0)return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra))return false;
  auto* app=b->mApp;const uint32_t epoch=GetNativeContext(b)->epoch;
  for(auto uid:targets)
  {
   if(!Same(app,b,epoch))return true;auto* z=b->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
   if(hostile){float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y)||!RetireNativeSourceZombie313(z,2))return false;if(!Same(app,b,epoch))return true;if(!SpawnNativeExtendedZombieAtAxis313(b,116,row,x,y,false))return false;}
   else if(Kind(z)==16||Kind(z)==18||Kind(z)==201){if(!RetireNativeSourceZombie313(z,2))return false;}
-  else{NativeWarmAfterDamage(z);if(!ApplyNativeSourceCharred315(z,1800))return false;}
+  else{NativeWarmAfterDamage(z);if(!ApplyNativeSourceCharred315(z,capturedRaw,sourceReport,fix))return false;}
  }
  if(!Same(app,b,epoch))return true;
  // Source walks the actual cell lists in column order, after zombie callbacks.

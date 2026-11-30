@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 25,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Magnetshroom/Magnetshroomprefab.prefab",
+  "output": "models/b96cb392622ebd56421c2a60",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "95": 1,
+    "212": 17
+  },
+  "status": "StrictArt",
+  "modelSha256": "8bb7678d68e0de7a5d424657a54a002957b2d5b16da07d4560894211f4053a71",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 17,
+  "clips": 3,
+  "sourceInputs": 53,
+  "textureLinks": 1,
+  "seconds": 0.5638802999164909
+}

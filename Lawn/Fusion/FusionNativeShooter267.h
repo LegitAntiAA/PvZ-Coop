@@ -5,6 +5,7 @@
 class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
+void NativeSourcePlantHealthEvent41(Plant*,int value,bool recovery,bool real);
 bool IsNativeShooter267(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooter267Timing(const Plant* plant);
 void InitializeNativeShooter267(Plant* plant);

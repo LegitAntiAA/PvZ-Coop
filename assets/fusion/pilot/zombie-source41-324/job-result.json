@@ -1,0 +1,36 @@
+{
+  "domain": "zombie",
+  "kind": 324,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Jackbox_a.prefab",
+  "output": "models/4b0814d0ea7fd754083d40d4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 35,
+    "4": 35,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 26,
+    "198": 2,
+    "199": 2
+  },
+  "status": "Unbound",
+  "modelSha256": "b911a2902d2d5d2beb6c7124ec44b9bbdc9d2c3f584660bd97dfe4de6a7ece6c",
+  "ignoredBindings": [
+    "Zombie_innerleg_foot"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 35,
+  "sprites": 26,
+  "clips": 6,
+  "sourceInputs": 71,
+  "textureLinks": 1,
+  "seconds": 1.3721334000583738
+}

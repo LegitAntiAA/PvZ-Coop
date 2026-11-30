@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1326,
+  "role": "runtime",
+  "prefab": "Resources/Plants/HypnoShroom/SunHypno/SunHypnoprefab.prefab",
+  "output": "models/ccd4dcb3b6f15df35eb91c63",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "895855479e6103d11571b0700b4c825eb4aa21d086c47aeecdd511f7903c0a2e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 7,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 1.4219027999788523
+}

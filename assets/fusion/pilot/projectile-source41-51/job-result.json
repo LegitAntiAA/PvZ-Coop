@@ -1,0 +1,73 @@
+{
+  "id": 51,
+  "enumName": "Bullet_sword",
+  "binding": {
+    "id": 51,
+    "enumName": "Bullet_sword",
+    "resourceKey": "Bullet/Prefabs/Bullet_sword",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_sword.prefab",
+    "prefabSha256": "576fbbdf92a171417d81c6d62279e2cfb7fa99be2b2690c358e536e27474d2a0",
+    "prefabGuid": "b924be01776d6a049a35827fe3d2d693",
+    "rootBindings": [
+      {
+        "className": "Bullet_sword",
+        "parentClass": "Bullet_pierce",
+        "scriptGuid": "40e7f131c27862af2db4cc5183944e5e",
+        "script": "Scripts/Assembly-CSharp/Bullet_sword.cs",
+        "scriptSha256": "9703e7cc8a6cca7c9b76b07135aa2f5757bd32be73d0a9a6e8c45c9c31f315ae",
+        "scriptMetaSha256": "45d3389c48be524e4145d80761a7c9fae0b70ef4f139a1dd1bdb7d4e60d2d76f",
+        "componentFileId": 114703437598541787,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_sword",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/51",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "99519d0890fe7fd4890e176b75e47fe5daf7702139532487a883b05e4cab98e0",
+  "nodes": 1,
+  "sprites": 1,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_sword",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.7071068,
+        "w": 0.7071068
+      },
+      "scale": {
+        "x": 0.3,
+        "y": 0.4,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 5,
+  "seconds": 0.09826630004681647
+}

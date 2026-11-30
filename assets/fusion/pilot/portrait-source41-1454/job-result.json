@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1454,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pot/DoomPot/DoomPotpreview.prefab",
+  "output": "models/36c82fe980c01bd154984ff0",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "494eaa236985ae6d7644af23abedde657c5ab423164bd3a51cdc7589294f5f91",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.1006628000177443
+}

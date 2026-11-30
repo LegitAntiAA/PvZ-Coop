@@ -1,0 +1,29 @@
+{
+  "domain": "zombie",
+  "kind": 334,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Drownpult_b.prefab",
+  "output": "models/6d406aef926b17dc59da4af8",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 58,
+    "4": 58,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 55
+  },
+  "status": "StrictArt",
+  "modelSha256": "174aa19ee1634446b90a012e77a20f8ee2bd4255ab81c8ca14daeb17cb5b8214",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 58,
+  "sprites": 55,
+  "clips": 7,
+  "sourceInputs": 129,
+  "textureLinks": 1,
+  "seconds": 0.42955180001445115
+}

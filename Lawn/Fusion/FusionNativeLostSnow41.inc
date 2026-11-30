@@ -1,0 +1,29 @@
+namespace {
+bool LostSnow41Alive(Zombie*z)
+{const auto*d=GetNativeSourceZombieData(z);return z&&!z->mDead&&d&&!d->beforeDying&&GetNativeFusionZombieStatus(z)!=1&&d->health>0;}
+bool LostSnow41Event(Zombie*z,FusionSourceGraph313Event ev,const NativeExtendedZombie313Hooks&h)
+{
+ if(ev==FusionSourceGraph313Event::Land){auto*s=EditNativeExtendedZombie313(z);if(!s)return false;s->sourceStatus=0;return true;}
+ if(ev==FusionSourceGraph313Event::Bite){const auto kind=Kind(z);Owner owner(z);if(!NativeSourcePickaxeBite41(z))return false;if(kind==95)if((z=owner.Get()))h.sound(z,74,.5f);return true;}return false;
+}
+bool UpdateLostSnow41(Zombie*z,NativeExtendedZombie313State&s,const NativeExtendedZombie313Hooks&h)
+{
+ if(s.sourceStatus==1)return true;auto*c=GetNativeContext(z->mBoard);auto i=c->nextZombies343.find(GetNativeSourceZombieData(z)->instanceToken);if(i==c->nextZombies343.end())return false;
+ auto&v=i->second;
+ if(v.lostBreakTicks41&&!--v.lostBreakTicks41){const auto phase=v.lostBreakPhase41;v.lostBreakPhase41=0;
+  if(LostSnow41Alive(z)){const char*state=Kind(z)==95?"walk":phase==1?"walk2":"walk";if(!PlayNativeSourceGraph313(z,*h.graph.stateFor(z),0,state,0,h.graph))return false;}
+  if(Kind(z)==96){if(phase==1&&!z->mMindControlled){v.lostBreakPhase41=2;v.lostBreakTicks41=600;}else if(phase==2)GetNativeSourceZombieData(z)->sourceLostBroken41=false;}}
+ if(!LostSnow41Alive(z))return true;
+ if(Kind(z)==95&&s.sourceStatus==43){std::vector<NativeExtendedZombie313Ref>hits;if(!h.bodyContacts(z,hits))return false;Owner owner(z);for(const auto&hit:hits){bool reacted=false;if(!h.eatContact(z,hit,reacted))return false;z=owner.Get();if(!z)return true;}return true;}
+ bool attacking=false;if(!h.baseContact(z,attacking))return false;z->mIsEating=attacking;return true;
+}
+}
+bool HasNativeSourceBreakdown41(const Zombie*z)
+{const auto*d=GetNativeSourceZombieData(z);return d&&FusionLostSnow41Kind(d->kind)&&d->sourceLostBroken41;}
+bool SetNativeSourceBreakdown41(Zombie*z)
+{
+ if(!Host(z)||!FusionLostSnow41Kind(Kind(z)))return false;auto*d=GetNativeSourceZombieData(z);if(d->sourceLostBroken41||!LostSnow41Alive(z))return true;
+ auto*c=GetNativeContext(z->mBoard);auto i=c->nextZombies343.find(d->instanceToken);if(i==c->nextZombies343.end())return false;const auto&h=GetNativeExtendedZombie313Hooks();auto*s=EditNativeExtendedZombie313(z);if(!s)return false;
+ d->sourceLostBroken41=true;if(Kind(z)==95)s->sourceStatus=0;i->second.lostBreakTicks41=401;i->second.lostBreakPhase41=1;h.sound(z,64,.5f);
+ return PlayNativeSourceGraph313(z,*h.graph.stateFor(z),0,"idle",0,h.graph);
+}

@@ -4,7 +4,7 @@
 #include <cstdint>
 class Board;
 class Plant;
-class Projectile;
+class Projectile;class Zombie;
 
 namespace LawnFusion
 {
@@ -15,6 +15,7 @@ struct NativeSuperCherryStart
     int birthAge=0;
     bool plantContact=false;
 };
+Projectile* CreateNativeSourceBlackJackbox233(Zombie*,float shootX,float shootY);
 Projectile* SpawnNativeSourcePlanarProjectile(Board* board,uint16_t kind,int row,int damage,
     float centerX,float centerY,float velocityX,float velocityY,float gravityY,bool isZombieBullet,bool sourceRevision41=false);
 Projectile* TryMakeNativeHostileCatapult343(Board*,Plant*,int row,float shootX,float shootY,uint16_t bulletKind,bool sourceRevision41=false);
@@ -29,6 +30,7 @@ bool UpdateNativeSourceSuperCherryProjectile(Projectile*,NativeSuperCherryContac
 bool QueueNativeSuperCherryStart(Projectile*,Plant* selectedTarget,bool plantContact);
 // Source41 contact executes immediately; the Reference231 queue remains below.
 bool PrepareNativeSourceSuperCherry41(Board*);
+Projectile* CreateNativeSourceNpcCherry41(Zombie*,int row,float x,float y,int raw,uint8_t status=0);
 bool UpdateNativeSuperCherryStart(Projectile*);
 bool IsNativeSourcePlanarProjectile(const Projectile* projectile);
 bool UpdateNativeSourcePlanarProjectile(Projectile* projectile);

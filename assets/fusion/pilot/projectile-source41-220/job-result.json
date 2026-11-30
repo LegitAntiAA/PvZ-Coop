@@ -1,0 +1,73 @@
+{
+  "id": 220,
+  "enumName": "Bullet_kernal_jala",
+  "binding": {
+    "id": 220,
+    "enumName": "Bullet_kernal_jala",
+    "resourceKey": "Bullet/Prefabs/Bullet_kernal_jala",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_kernal_jala.prefab",
+    "prefabSha256": "8fba9301b9730426626c227f61196a3ebbe1dc539bd3fee18f63316c4935e653",
+    "prefabGuid": "646f1bfc9296b3840a69f29211512e23",
+    "rootBindings": [
+      {
+        "className": "Bullet_kernal_jala",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "7e3ef0fa4a630f72399028f68befed73",
+        "script": "Scripts/Assembly-CSharp/Bullet_kernal_jala.cs",
+        "scriptSha256": "aab2e4730afa51724c76c414199dc74b767d7667f892e1506c85830b4923dbc5",
+        "scriptMetaSha256": "4eebaff5cf9819e5e6f2dbffddcd81a61fbc747959c50b4ab725c082a2d36321",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_kernal_jala",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/220",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "48febaffff01bc4935e2740a88a636100cbb03b6580a61bad40e84e64b5cf684",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_kernal_jala",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07621630001813173
+}

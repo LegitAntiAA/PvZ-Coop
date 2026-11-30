@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 56,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SnowMonsterZombie.prefab",
+  "output": "models/917770bb79654b8eedb480d0",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 17,
+    "4": 17,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 16
+  },
+  "status": "StrictArt",
+  "modelSha256": "1c93c82ad2c17d3b8608c803971d1ee99d950f60f562df9354bde82efd6e6777",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 17,
+  "sprites": 16,
+  "clips": 4,
+  "sourceInputs": 45,
+  "textureLinks": 2,
+  "seconds": 1.6305460999719799
+}

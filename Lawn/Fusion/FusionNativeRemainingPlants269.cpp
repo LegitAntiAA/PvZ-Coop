@@ -1,4 +1,10 @@
-#include "FusionNativeProjectileBuff369.h"
+﻿#include "FusionNativeProjectileBuff369.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeProducer.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeRemainingLeaves269.h"
+#include "FusionAnimation.h"
+#include "../Coin.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionNative.h"
 #include "FusionNativeZombie313Dispatch.h"
@@ -19,6 +25,7 @@
 #include "../Projectile.h"
 #include "../Board.h"
 #include "../Net/NetCommon.h"
+#include "../Net/NetPresentation.h"
 #include "../../LawnApp.h"
 #include "../../Resources.h"
 #include "../../Sexy.TodLib/TodCommon.h"
@@ -99,15 +106,65 @@ void Imitate(Plant* source)
     float x=0,y=0;if(!source->GetShadowCenter(x,y)||!CanCreateNativeRemaining269DroppedCard(source->mBoard,kind))return;
     source->Die();CreateNativeRemaining269DroppedCard(source,kind,x,y-float(.5*GetNativeFusionPixelsY(source->mBoard)));
 }
+bool EndoTouches41(Projectile*q,float x,float y)
+{
+    FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(q,box)||!box.enabled||!box.nodeActive)return false;
+    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(q->mBoard));
+    std::array<std::array<double,2>,4> points;
+    for(unsigned i=0;i<4;++i)points[i]={(q->mPosX+20-x)/px+box.corners[i][0],-(q->mPosY+q->mPosZ+20-y)/py+box.corners[i][1]};
+    bool inside=false;
+    for(unsigned i=0,j=3;i<4;j=i++){
+        const auto&a=points[j];const auto&b=points[i];const double dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;
+        const double t=length?(std::max)(0.,(std::min)(1.,-(a[0]*dx+a[1]*dy)/length)):0.;
+        const double ex=a[0]+t*dx,ey=a[1]+t*dy;if(ex*ex+ey*ey<=.75*.75)return true;
+        if((a[1]>0)!=(b[1]>0)&&0<(b[0]-a[0])*(-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+    }
+    return inside;
+}
 void Endo(Plant* p)
 {
-    float x=0,y=0;if(!p->GetShadowCenter(x,y))return;y-=float(.4*GetNativeFusionPixelsY(p->mBoard));
-    std::vector<uint32_t> hits;Projectile* q=nullptr;while(p->mBoard->IterateProjectiles(q))if(!q->mDead&&GetNativeProjectileData(q)&&Circle(p->mBoard,x,y,.75,q->GetProjectileRect()))hits.push_back(p->mBoard->mProjectiles.DataArrayGetID(q));
-    for(auto id:hits)if((q=p->mBoard->mProjectiles.DataArrayTryToGet(id))&&!q->mDead)
-    {auto* d=GetNativeProjectileData(q);if(!d)continue;float px=0,py=0;p->GetShadowCenter(px,py);
-     if(p->mPlantHealth>0)EmitNativeMoneyItem(p->mBoard,px,py,0);
-     d->hitLatched=true;ApplyNativeSourcePlantDamage(p,200,0);q->Die();if(p->mDead)break;}
+    if(p->mBoard->mMainCounter%2||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||p->mApp->mGameScene!=SCENE_PLAYING)return;
+    NativePlant41Key key;float x=0,y=0;if(!TryBindNativePlant41(p,key)||!GetNativeSourcePlantNodePoint(p,"",x,y))return;
+    const float queryY=y-float(.4*GetNativeFusionPixelsY(key.board));
+    struct Hit{uint32_t uid;uint16_t id;};std::vector<Hit> hits;Projectile*q=nullptr;
+    while(key.board->IterateProjectiles(q))if(!q->mDead&&GetNativeProjectileData(q)&&EndoTouches41(q,x,queryY))hits.push_back({key.board->mProjectiles.DataArrayGetID(q),q->mNetId});
+    for(auto hit:hits){
+        // The source OverlapCircleAll result is captured before callbacks.
+        if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return;
+        auto*ctx=GetNativeContext(key.board);if(!ctx||ctx->epoch!=key.epoch)return;
+        p=key.board->mPlants.DataArrayTryToGet(key.fullUid);auto*d=GetNativePlantData(p);
+        if(!p||!d||d->instanceToken!=key.instanceToken)return;
+        q=key.board->mProjectiles.DataArrayTryToGet(hit.uid);if(!q||q->mDead||q->mNetId!=hit.id)continue;
+        if(p->mPlantHealth>0){
+            LawnNet::NetPlaySourceSound284(key.app,uint16_t(59+Sexy::Rand(2)),.5f,1);
+            auto*c=key.board->AddCoin(int(x-20),int(y-20),COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,25);
+            if(c&&AttachNativeCoinValue(key.board,c,25)){auto it=ctx->coinValues.find(key.board->mCoins.DataArrayGetID(c));if(it!=ctx->coinValues.end())it->second.sourceSunItem41=0;NativeSourceProducerSunBorn41(c);}
+        }
+        q=key.board->mProjectiles.DataArrayTryToGet(hit.uid);if(q&&!q->mDead&&q->mNetId==hit.id)q->Die();
+        if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return;
+        p=key.board->mPlants.DataArrayTryToGet(key.fullUid);d=GetNativePlantData(p);if(!p||!d||d->instanceToken!=key.instanceToken)return;
+        if(!d->sourceStarUp41){if(--d->sourceAttributeCount41<=0&&!p->mDead)p->Die(0);}
+        else if(++d->sourceAttributeCount41>=20){
+            d->sourceAttributeCount41=0;std::vector<uint32_t> recipients;Plant*target=nullptr;
+            while(key.board->IteratePlants(target))if(!target->mDead&&std::abs(target->mPlantCol-p->mPlantCol)<=1&&std::abs(target->mRow-p->mRow)<=1){
+                uint32_t tags=0;if(TryGetNativeSourcePlantTags41(target,tags)&&!(tags&((1U<<0)|(1U<<14)|(1U<<4))))recipients.push_back(key.board->mPlants.DataArrayGetID(target));
+            }
+            for(auto uid:recipients){
+                if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return;
+                target=key.board->mPlants.DataArrayTryToGet(uid);if(!target||target->mDead)continue;
+                Coin*c=nullptr;if(CreateNativeSourceFertilize41(key.board,x,y-float(GetNativeFusionPixelsY(key.board)),false,&c))UseNativeSourceFertilize41(c,target->mPlantCol,target->mRow);
+            }
+        }
+        // Virtual LimHealth is the base cap for EndoFlame; it has no HP debit.
+        if(key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return;
+        p=key.board->mPlants.DataArrayTryToGet(key.fullUid);if(p)p->mPlantHealth=(std::min)(p->mPlantHealth,p->mPlantMaxHealth);
+    }
 }
+}
+bool ApplyNativeSourceStarUp41(Plant*p)
+{
+ if(!Host(p))return false;auto*d=GetNativePlantData(p);if(!FusionUsesSource41Plant(d->kind)||d->sourceStarUp41||d->kind!=254)return false;
+ d->sourceAttributeCount41=0;p->mPlantHealth=(std::min)(p->mPlantHealth,p->mPlantMaxHealth);d->sourceStarUp41=true;return true;
 }
 bool IsNativeRemaining269Plant(const Plant* p)
 {return Current(p)&&FusionRemaining269ControllerKind(GetNativePlantData(p)->kind);}
@@ -118,6 +175,7 @@ bool InitializeNativeRemaining269Plant(Plant* p)
     p->mStateCountdown=p->mShootingCounter=p->mDoSpecialCountdown=p->mLaunchCounter=0;p->mTargetZombieID=ZOMBIEID_NULL;
     d->batchMode=d->damageStage=0;d->batchBagCount=d->batchRageTicks=0;d->batchShotCount=0;d->waterTargetId=0;d->waterTargetToken=0;
     d->animationSpeed=RandRangeFloat(.9f,1.1f);d->idleSeconds=0;d->shootSeconds=-1;d->productionTicks=d->pendingProductionTicks=0;
+    if(d->kind==254&&FusionUsesSource41Plant(254)){p->mPlantHealth=p->mPlantMaxHealth=300;d->sourceAttributeCount41=6;}
     if(d->kind==244)p->mStateCountdown=200;if(d->kind==245)p->mStateCountdown=150;
     if(d->kind==250)BeginNativeShooterShot(p,*FindFusionRemaining269Timing(250));
     if(d->kind==1175){d->batchMode=1;p->mStateCountdown=300;TryGetFusionShooterInitialTicks(*FindFusionRemaining269Timing(1175),RandRangeFloat(.2f,.8f),p->mLaunchCounter);}
@@ -162,7 +220,7 @@ bool DispatchNativeRemaining269Events(Plant* p)
     return true;
 }
 void NativeRemaining269PlantRemoving(Plant* p,int reason)
-{if(!Current(p)||p->mApp->NetIsClient())return;const auto* d=GetNativePlantData(p);if(d->kind==254&&reason>=0&&reason<=7){float x=0,y=0;if(p->GetShadowCenter(x,y))CreateNativeRemaining269Fertilize(p,x,y-float(GetNativeFusionPixelsY(p->mBoard)));}}
+{if(!Current(p)||p->mApp->NetIsClient())return;const auto* d=GetNativePlantData(p);if(d->kind==254&&reason!=9&&reason!=10&&reason!=13&&reason!=255){float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"",x,y))CreateNativeSourceFertilize41(p->mBoard,x,y-float(GetNativeFusionPixelsY(p->mBoard)),false);}}
 void NativeRemaining269ZombieRemoving(Zombie* z)
 {if(!z||!z->mBoard||z->mApp->NetIsClient()||!IsNativeFusionBoard(z->mBoard))return;Plant* p=nullptr;while(z->mBoard->IteratePlants(p))if(auto* d=GetNativePlantData(p))if(!p->mDead&&d->kind==1175&&d->waterTargetId==z->mNetId&&d->waterTargetToken==unsigned(z->mBoard->ZombieGetID(z)))ClearTarget(p);}
 bool GetNativeRemaining269VisualPose(const Plant* p,const char*& state,float& seconds)
@@ -181,7 +239,7 @@ bool NativeRemaining269Invulnerable(const Plant* p)
 uint16_t NativeRemaining269SnowGatlingPayload(const Plant* source)
 {
  const auto* sourceData=GetNativePlantData(source);
- if(sourceData&&FusionUsesSource41Plant(sourceData->kind)&&(sourceData->kind==1105||sourceData->kind==1107)){
+ if(sourceData&&FusionUsesSource41Plant(sourceData->kind)&&(sourceData->kind==1105||sourceData->kind==1107||sourceData->kind==1165)){
   Plant* p=nullptr;while(source->mBoard->IteratePlants(p))if(const auto*d=GetNativePlantData(p))
    if(!p->mDead&&d->kind==241&&std::abs(p->mRow-source->mRow)<=1&&std::abs(p->mPlantCol-source->mPlantCol)<=1)return 97;
   return 15;

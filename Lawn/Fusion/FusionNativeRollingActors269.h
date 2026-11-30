@@ -19,7 +19,21 @@ struct NativeRollingActor269State
     std::vector<NativeRollingActor269Damage> damageHistory;
     int enterCount=0;
 };
-struct NativeWheat269State {bool isFromWheat=false;float wheatTime=0;int lastTick=-1;};
+struct NativeWheat269State
+{
+    bool isFromWheat=false;float wheatTime=0;
+    // Source Plant.wheatType +11C / wheatTime +20C. Type0 is not a wheat clock.
+    bool source41=false;uint8_t wheatType41=0;
+    // Effect100's real timer +28 and count +2C. -1 denotes no Effect100.
+    float effect100Remaining41=-1;int32_t count41=0;
+    int lastTick=-1; // Host-only once-per-native-step guard, not a second clock.
+};
+bool SourceWheat41Kind(uint16_t kind);
+bool NativeSourceWheat41WorldSupported(const Board*);
+bool InitializeNativeSourceWheat41(Plant*);
+bool UpdateNativeSourceWheat41(Plant*);
+bool NativeWheat269SourceJoinValid(uint16_t kind,const NativeWheat269State&);
+bool SetNativeSourceImitateWheat18_41(Plant*,int32_t count);
 NativeRollingActor269State* EditNativeRollingActor269State(Plant*,bool create=false);
 const NativeRollingActor269State* GetNativeRollingActor269State(const Plant*);
 NativeWheat269State* EditNativeWheat269State(Plant*,bool create=false);

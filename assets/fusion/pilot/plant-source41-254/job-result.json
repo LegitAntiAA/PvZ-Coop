@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 254,
+  "role": "runtime",
+  "prefab": "Resources/Plants/UniquePlants/Endoflame/EndoFlameprefab.prefab",
+  "output": "models/cc0e2710a22990eeb9aed804",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 14,
+    "4": 14,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 13
+  },
+  "status": "StrictArt",
+  "modelSha256": "ee51050024ade06e1adf3e9a4f77a25a823764e7a78bd24a72138a1882c73c5f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 14,
+  "sprites": 13,
+  "clips": 1,
+  "sourceInputs": 35,
+  "textureLinks": 1,
+  "seconds": 0.34046909981407225
+}

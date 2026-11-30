@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1485,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ThreePeater/IceThreePeater/IceThreePeaterprefab.prefab",
+  "output": "models/25ebaa365311cf5004b649b5",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 33,
+    "4": 33,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 28
+  },
+  "status": "StrictArt",
+  "modelSha256": "aa73fb84c6dc7a5d90a94e7e024515a6b5b72d7b097985e1b12d16bae494c53d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 33,
+  "sprites": 28,
+  "clips": 7,
+  "sourceInputs": 61,
+  "textureLinks": 1,
+  "seconds": 0.5369332998525351
+}

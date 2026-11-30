@@ -1,10 +1,12 @@
 #ifndef LAWN_FUSION_NATIVE_CANNON_268_H
 #define LAWN_FUSION_NATIVE_CANNON_268_H
 #include "FusionCannon268Rules.h"
+class Board;
 #include "../../SexyAppFramework/Rect.h"
 class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
+Projectile* SpawnNativeSourceSunCannon41(Board*,int row,int raw,float x,float y,float targetX,float targetY);
 bool IsNativeCannon268(const Plant* plant);
 bool CanAimNativeCannon268(const Plant* plant);
 // Root authenticates full plant ID/token and player ownership before this call.

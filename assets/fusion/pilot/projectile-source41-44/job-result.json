@@ -1,0 +1,73 @@
+{
+  "id": 44,
+  "enumName": "Bullet_pickaxeStar",
+  "binding": {
+    "id": 44,
+    "enumName": "Bullet_pickaxeStar",
+    "resourceKey": "Bullet/Prefabs/Bullet_pickaxeStar",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_pickaxeStar.prefab",
+    "prefabSha256": "55b81efd0d68df7ae94ba7b937434e1958edba45372e43f5f398cf85c447f516",
+    "prefabGuid": "9d8d8753124fa6d4fa795909baf4b148",
+    "rootBindings": [
+      {
+        "className": "Bullet_pickaxeStar",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "3d6643482e5cfd2ab3f341b638ad875d",
+        "script": "Scripts/Assembly-CSharp/Bullet_pickaxeStar.cs",
+        "scriptSha256": "624504b858ca6e17d8e87440d5a1dd31ee97db5e11bb53d914eb1b3d57aad6e1",
+        "scriptMetaSha256": "1452389fa22c8634ecaa28dd4749558b44dcef784d773163b8ccf59210169521",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_pickaxeStar",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/44",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "72785721f32693399eaa7ee6db4f4f50222aba149830e5a16328622810e11a8b",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_pickaxeStar",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.0981513001024723
+}

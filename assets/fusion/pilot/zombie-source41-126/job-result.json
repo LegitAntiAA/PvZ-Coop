@@ -1,0 +1,38 @@
+{
+  "domain": "zombie",
+  "kind": 126,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/TallFireNutZombie.prefab",
+  "output": "models/41a9e3f4b151bfc332cd13c9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 27,
+    "4": 27,
+    "95": 2,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 23,
+    "198": 1,
+    "199": 1
+  },
+  "status": "Unbound",
+  "modelSha256": "9488d96b1116765387b3b8f468431a669e8dae9ec86a9dc86b375b90a2f94d8e",
+  "ignoredBindings": [
+    "Zombie_head/tallHead/tnf1",
+    "Zombie_head/tallHead/tnf2",
+    "Zombie_head/tallHead/tnf3",
+    "Zombie_tie"
+  ],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 27,
+  "sprites": 23,
+  "clips": 6,
+  "sourceInputs": 81,
+  "textureLinks": 3,
+  "seconds": 0.5853007999248803
+}

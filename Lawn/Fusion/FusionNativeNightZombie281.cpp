@@ -121,6 +121,14 @@ bool Birth(Zombie* z,const FusionNightZombie281Children& plan,const NativeNightZ
   if(!child||!data||data->kind!=p.kind||!GetNativeSourceZombie269NodePoint(child,"",rootX,rootY)||
       !std::isfinite(wantedRoot)||!std::isfinite(child->mPosX+wantedRoot-rootX))
   {failed=true;if(error)*error="Night284 prepared typed child/root initialization failed; partial batch cannot retry.";return false;}
+  if(const auto* parent=GetNativeSourceZombieData(z);parent&&parent->kind==64)
+  {
+      // Source6B8950 copies current long body/2 and maximum/2 to each
+      // actual StoneDancer; this is not the65 default500HP substitution.
+      const int health=int(parent->health)/2,maximum=z->mBodyMaxHealth/2;
+      auto* cd=GetNativeSourceZombieData(child);if(!cd)return false;
+      child->mBodyMaxHealth=maximum;cd->health=float(health);child->mBodyHealth=NativeSourceZombieLivenessHealth(cd->health);
+  }
   // SetZombie positions the actual child ROOT at the requested source X.
   // Birth-only projection, before any child update or cosmetic publication.
   child->mPosX+=wantedRoot-rootX;child->mX=int(child->mPosX);
@@ -141,6 +149,13 @@ bool Summon(Zombie* z,NativeNightZombie281State& s,const NativeNightZombie281Hoo
  if(!TryPlanFusionJackson281(z->mRow,std::span<const uint8_t>(rows.data(),count),x,h.eveBalanced(z->mBoard),
    z->IsDeadOrDying()?1:0,!z->mHasHead,z->mMindControlled,Present(z,s),plan))return false;
  if(z->IsDeadOrDying()||!z->mHasHead){s.summonPending=false;return true;}
+ const auto* owner=GetNativeSourceZombieData(z);
+ if(owner&&owner->kind==64)
+ {
+     // Source SandJackson.zombies serialized 41000000 = sole65. Its
+     // inherited four-slot geometry/status/living-reference policy is intact.
+     for(size_t i=0;i<plan.count;++i)plan.actors[i].kind=65;
+ }
  std::string error;
  if(!Birth(z,plan,h,false,&s.dancers,s.failed,&error))return false;
  s.loseDancer=false;s.summonPending=false;return true;

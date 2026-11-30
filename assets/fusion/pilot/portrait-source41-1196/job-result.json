@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1196,
+  "role": "preview",
+  "prefab": "Resources/Plants/FumeShroom/MelonFume/MelonFumepreview.prefab",
+  "output": "models/81a77dc307244279c2cab36f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "be8acabcc117dea43c222225a34abd37a8d47165d14d7a868f3ee0836639b499",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.4987622001208365
+}

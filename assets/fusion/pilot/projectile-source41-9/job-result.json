@@ -1,0 +1,75 @@
+{
+  "id": 9,
+  "enumName": "Bullet_puff",
+  "binding": {
+    "id": 9,
+    "enumName": "Bullet_puff",
+    "resourceKey": "Bullet/Prefabs/Bullet_puff",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_puff.prefab",
+    "prefabSha256": "0aadc9edc5078f81eccb64e1550a62faea1a37e1800f4ea8a37abf5aaff057b8",
+    "prefabGuid": "4c5f44f2e096fc84fb64becf5a7d6aad",
+    "rootBindings": [
+      {
+        "className": "Bullet_puff",
+        "parentClass": "Bullet",
+        "scriptGuid": "347da017b540e23ccf9f9bfa2a1503c8",
+        "script": "Scripts/Assembly-CSharp/Bullet_puff.cs",
+        "scriptSha256": "433efb62685b701073b209c7c8d59f2d8e667ae737f0b4b8a959fcc57cdec7bb",
+        "scriptMetaSha256": "59ff351675afd8e37c885ed20ade90003935fee2ced5558f6957b963bccfd28c",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_puff",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/9",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "DeferredPS",
+  "modelSha256": "b58a50dde363f5755573bec466c2502fb1047a617052d008625f42037ff19b07",
+  "nodes": 2,
+  "sprites": 1,
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_puff",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 5,
+  "seconds": 0.1701359001453966
+}

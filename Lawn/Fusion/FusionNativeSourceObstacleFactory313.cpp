@@ -46,15 +46,17 @@ bool KeptClock(Board* b,const Projectile* p,const FusionSourceObstacle313View& v
 }
 bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind kind,uint8_t variant,std::string* error)
 {
-    if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>7||
+    if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>8||
        (kind==FusionSourceObstacle313Kind::DrownWeapon?variant>3:kind==FusionSourceObstacle313Kind::SpiderWeapon?variant!=0:variant>1))
         return Reject("Source obstacle resource identity invalid.",error);
+    if(kind==FusionSourceObstacle313Kind::JackboxBomb&&variant)return false;
     auto* v=Visuals(b);std::string why;if(!v||!v->Ensure(kind,variant,why)){if(error)*error=why;return false;}
     if((kind==FusionSourceObstacle313Kind::ZombieSquash||kind==FusionSourceObstacle313Kind::MachineBall||kind==FusionSourceObstacle313Kind::BossBall))
     {
         ReanimatorEnsureDefinitionLoaded(REANIM_ZOMBIE,false);
         if(!gReanimatorDefArray||unsigned(REANIM_ZOMBIE)>=gReanimatorDefCount)return false;
     }
+    if(kind==FusionSourceObstacle313Kind::JackboxBomb)return EnsureNativeSourceEffect269(b,42,error)&&LawnNet::NetSourceSound284Ready(b->mApp,43);
     if(kind==FusionSourceObstacle313Kind::ZombieSquash)return LawnNet::NetSourceSound284Ready(b->mApp,74)&&LawnNet::NetSourceSound284Ready(b->mApp,42);
     for(uint16_t fx:kind==FusionSourceObstacle313Kind::DrownWeapon?std::initializer_list<uint16_t>{}:
         (kind==FusionSourceObstacle313Kind::MachineBall||kind==FusionSourceObstacle313Kind::BossBall)?std::initializer_list<uint16_t>{63,64}:std::initializer_list<uint16_t>{41,42})
@@ -95,16 +97,19 @@ bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn
        std::abs(s.centerX)>4096||std::abs(s.centerY)>4096||std::abs(s.groundY)>4096||
        !b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)
         return Reject("Source obstacle factory requires the live host world and one actual projectile slot.",error);
+    if(s.spiderSubmarine311&&(s.kind!=FusionSourceObstacle313Kind::SpiderWeapon||s.fromHypno))return Reject("Source311 SpiderWeapon birth policy differs.",error);
     if(s.kind!=FusionSourceObstacle313Kind::BossBall&&(s.sourceBirthVelocityX366||s.growthRenderOrder366))return Reject("BossBall birth-only fields on another source obstacle.",error);
     const auto* owner=b->mZombies.DataArrayTryToGet(s.ownerToken);
     const auto* data=GetNativeSourceZombieData(owner);
-    if(!owner||owner->mDead||owner->mNetId!=s.ownerId||!data||data->instanceToken!=s.ownerToken)
+    if(s.kind!=FusionSourceObstacle313Kind::JackboxBomb&&(!owner||owner->mDead||owner->mNetId!=s.ownerId||!data||data->instanceToken!=s.ownerToken))
         return Reject("Source obstacle factory owner generation changed.",error);
-    if((s.kind==FusionSourceObstacle313Kind::KirovBomb&&data->kind!=(s.variant?206:26))||
-       (s.kind==FusionSourceObstacle313Kind::SpiderWeapon&&data->kind!=221)||
+    if(s.kind==FusionSourceObstacle313Kind::JackboxBomb){if(!FusionUsesSource41Zombie(239)||(data&&data->kind!=239))return Reject("JackboxBomb239 captured owner differs",error);return CanCreateNativeExtendedObstacle313(b,s,error);}
+    if((s.kind==FusionSourceObstacle313Kind::KirovBomb&&(s.kirovDamage41?(data->kind<327||data->kind>329||s.variant||s.kirovDamage41!=(data->kind==329?300:500)||s.kirovPlantDamageType41!=(data->kind==329?0:16)):data->kind!=(s.variant?206:26)))||
+       (s.kind==FusionSourceObstacle313Kind::SpiderWeapon&&data->kind!=(s.spiderSubmarine311?311:221))||
        (s.kind==FusionSourceObstacle313Kind::BossBall&&(data->kind!=44&&data->kind!=46)))return Reject("Source obstacle owner/variant differs.",error);
     if(s.kind==FusionSourceObstacle313Kind::ZombieSquash&&((data->kind!=115&&data->kind!=116&&data->kind!=133)||s.variant!=(data->kind==116?1:0)||s.squashGourmet41!=(data->kind==133&&FusionUsesSource41Zombie(133))||s.squashColumn>=10||s.fromHypno))return Reject("Source Squash owner/prefab/cell differs.",error);
     if(s.kind!=FusionSourceObstacle313Kind::DrownWeapon)return CanCreateNativeExtendedObstacle313(b,s,error);
+    if(s.drownSource41!=((FusionUsesSource41Zombie(data->kind)&&(data->kind==51||data->kind==202||data->kind==262))||(data->kind>=315&&data->kind<=317)||(data->kind>=333&&data->kind<=335))||s.drownCold41!=(data->kind==51||data->kind==262)||s.drownFree41!=(data->kind==335&&s.variant==0)||s.drownDamageAdder41!=(s.targetPlantId?(data->kind==316?100:data->kind==317?300:0):0))return Reject("Source Drown actor/weapon payload differs.",error);
     if(!FusionDrown343OwnerVariant(data->kind,s.variant)||s.fromHypno||((s.variant&1)&&s.targetPlantId)||bool(s.targetPlantId)!=bool(s.targetPlantToken))
         return Reject("Source DrownWeapon factory contract differs.",error);
     if(s.targetPlantId)
@@ -127,7 +132,7 @@ Projectile* SpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313S
     auto* d=EditNativeSourceObstacle313(p,true);bool ready=d!=nullptr;
     if(ready&&s.kind==FusionSourceObstacle313Kind::DrownWeapon)
     {
-        *d={};d->kind=s.kind;d->variant=s.variant;d->instanceToken=b->mProjectiles.DataArrayGetID(p);
+        *d={};d->kind=s.kind;d->variant=s.variant;d->drownSource41=s.drownSource41;d->drownFree41=s.drownFree41;d->drownCold41=s.drownCold41;d->drownDamageAdder41=s.drownDamageAdder41;d->instanceToken=b->mProjectiles.DataArrayGetID(p);
         d->ownerId=s.ownerId;d->ownerToken=s.ownerToken;d->targetPlantId=s.targetPlantId;d->targetPlantToken=s.targetPlantToken;
         p->mPosX=s.centerX-20;p->mPosY=s.centerY-20;p->mShadowY=s.groundY;
         p->mRenderOrder=s.renderOrder;p->mX=int(p->mPosX);p->mY=int(p->mPosY);

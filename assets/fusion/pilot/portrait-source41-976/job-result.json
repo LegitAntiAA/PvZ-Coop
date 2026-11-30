@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 976,
+  "role": "preview",
+  "prefab": "Resources/Plants/Starfruit/IFVStar/IFVStarpreview.prefab",
+  "output": "models/f646c201924f13e091467c11",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b87634d1b5da2365833d6a5cc2034c000218321612b1cfbc09cd9b36eada670a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.21123339980840683
+}

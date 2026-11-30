@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeProducer.h"
 #include "Coin.h"
 #include "Fusion/FusionNativeBossRoom366.h"
 #include "CoinMotion.h"
@@ -41,6 +42,7 @@ Coin::~Coin()
 void Coin::CoinInitialize(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion)
 {
     CoinInitializeInternal(theX, theY, theCoinType, theCoinMotion, false, nullptr);
+    LawnFusion::NativeSourceProducerSunBorn41(this);
 }
 
 void Coin::CoinInitializeNetGhost(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion, const PottedPlant* thePottedPlantVisual)
@@ -528,6 +530,7 @@ void Coin::ScoreCoin()
     if (IsSun())
     {
         int aSunValue = GetSunValue();
+        if(LawnFusion::DispatchNativeSourceProducerSun41(this,aSunValue))return;
         mBoard->AddSunMoney(aSunValue);
 
         if (!mApp->GetDialog(DIALOG_ALMANAC) && mApp->ChallengeHasScores(mApp->mGameMode) && mApp->IsIZombieLevel()) {
@@ -858,6 +861,7 @@ void Coin::Update()
     const bool sourceTutorial=sourceContext&&sourceContext->adventure.enabled&&
         LawnFusion::FusionAdventureCardsIgnoreExpiry273(sourceContext->adventure.run);
     if(LawnFusion::UpdateNativeFertilize269(this)||LawnFusion::UpdateNativeDroppedCard269(this,sourceTutorial))return;
+    if(LawnFusion::UpdateNativeSourceProducerSun41(this))return;
     mCoinAge++;
     if (LawnFusion::UpdateNativeEquipmentCoin(this)) return;
     if (mApp->mGameScene != GameScenes::SCENE_PLAYING && mApp->mGameScene != GameScenes::SCENE_AWARD && mBoard && !mBoard->mCutScene->ShouldRunUpsellBoard())

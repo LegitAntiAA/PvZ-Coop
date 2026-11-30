@@ -1,5 +1,19 @@
+﻿#include "FusionAnimation.h"
+#include "FusionNativeWorldActors269.h"
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeStar269.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionMiasmaCollision41.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativeProjectileBuff369.h"
+#include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeRemainingLeaves269.h"
+#include "FusionNativeFrozenPlant41.h"
+#include "FusionNativeZombies.h"
+#include "../GridItem.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionNative.h"
 #include "FusionNativeVisual.h"
@@ -62,6 +76,7 @@ Projectile* Emit(Plant* p,uint16_t kind,uint8_t way,int damage,const char* path,
     auto* b=p->mBoard;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,path,x,y)||!EnsureNativeProjectileVisuals(b,kind)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
     auto* q=b->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
     NativeProjectileData d;d.kind=kind;d.damage=damage;d.specialType=way;d.effectVariant=kind==8?3:0;q->mMotionType=kind==8?MOTION_HOMING:MOTION_STAR;
+    if(kind==51&&GetNativePlantData(p)->kind==249&&FusionUsesSource41Plant(249)&&(!PrepareNativeProjectileSource41(d,249,way==9?6:5)||!MarkNativeSourceCapturedAttack41(d,p))){q->Die();return nullptr;}
     if(!AttachNativeTravelProjectile369(p,q,d)){q->Die();return nullptr;}
     q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mShadowY=y;q->mRotation=float(angle);q->mRotationSpeed=0;
     q->mVelX=float(std::cos(angle)*(kind==8?5:6)*kFusionBasePixelsX*.01);q->mVelY=float(-std::sin(angle)*(kind==8?5:6)*GetNativeFusionPixelsY(b)*.01);
@@ -74,8 +89,10 @@ void EndoShoot(Plant* p)
     constexpr const char* paths[]={"Weapon/right1","Weapon/right2","Weapon/right3","Weapon/right4","Weapon/left1","Weapon/left2","Weapon/left3","Weapon/left4"};
     for(auto* path:paths)Emit(p,8,16,damage,path,0);++GetNativePlantData(p)->batchShotCount;
 }
+#include "FusionSourceSwordStar41.inc"
 bool SwordArea(Plant* p)
 {
+    if(SourceSword41(p))return SourceSwordArea41(p,true);
     float x=0,y=0;if(!p->GetShadowCenter(x,y))return false;y-=float(.3*GetNativeFusionPixelsY(p->mBoard));
     std::vector<ZombieID> hits;Zombie* z=nullptr;const double ratio=kFusionBasePixelsY/GetNativeFusionPixelsY(p->mBoard);
     while(p->mBoard->IterateZombies(z))if(!z->mDead&&!NativeWater268ZombieCaptured(z)&&FusionPuffLove269CanSplash(GetNativeFusionZombieStatus(z),z->mRow-p->mRow,z->mMindControlled,false))
@@ -84,6 +101,7 @@ bool SwordArea(Plant* p)
 }
 bool PlantHasTarget(Plant* p)
 {
+    if(SourceSword41(p))return SourceSwordArea41(p,false)||FindNativeSourceStarTarget41(p);
     float x=0,y=0;p->GetShadowCenter(x,y);const double py=GetNativeFusionPixelsY(p->mBoard);const bool sword=GetNativePlantData(p)->kind==249;
     Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))
     {if(z->mDead||NativeWater268ZombieCaptured(z)||!FusionPlantSearchUniqueZombieAllowed(GetNativeFusionZombieStatus(z),z->mMindControlled,z->IsDeadOrDying()))continue;
@@ -94,7 +112,7 @@ bool PlantHasTarget(Plant* p)
     return false;
 }
 void SwordShoot(Plant* p)
-{constexpr const char* paths[]={"Shoot1","Shoot2","Shoot3","Shoot4","Shoot5"};constexpr double angles[]={1.5707963267948966,-1.5707963267948966,3.141592653589793, .5235987755982988,-.5235987755982988};
+{if(SourceSword41(p)){SourceSwordShoot41(p);return;}constexpr const char* paths[]={"Shoot1","Shoot2","Shoot3","Shoot4","Shoot5"};constexpr double angles[]={1.5707963267948966,-1.5707963267948966,3.141592653589793, .5235987755982988,-.5235987755982988};
  for(unsigned i=0;i<5;++i)Emit(p,51,i==2?9:2,200,paths[i],angles[i]);++GetNativePlantData(p)->batchShotCount;}
 Plant* FertilizeTarget(Coin* c)
 {const auto* d=GetNativeFertilize269Data(c);if(!d||!d->targetId||!d->targetToken)return nullptr;Plant* p=nullptr;
@@ -180,6 +198,24 @@ bool FertilizePlan269(Coin* coin,Plant* target,std::vector<FertilizeRecipient269
 }
 void Upgrade(Coin* c)
 {
+    auto* typed=EditNativeFertilize269Data(c);if(!typed)return;
+    if(typed->sourceZombie41)
+    {
+        auto* target=FertilizeTarget(c);auto*b=c->mBoard;auto*app=c->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
+        const auto uid=b->mCoins.DataArrayGetID(c);const int col=target?target->mPlantCol:-1,row=target?target->mRow:-1;bool made=false;
+        std::vector<uint32_t> plants;Plant*p=nullptr;
+        if(target)while(b->IteratePlants(p))if(!p->mDead&&p->mIsOnBoard&&p->mPlantCol==col&&p->mRow==row)plants.push_back(b->mPlants.DataArrayGetID(p));
+        for(auto id:plants)
+        {if(auto*actual=b->mPlants.DataArrayTryToGet(id);actual&&!actual->mDead)made=FreezeNativeSourcePlant41(actual,true)!=nullptr||made;
+         if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return;}
+        c=b->mCoins.DataArrayTryToGet(uid);if(!c||c->mDead)return;typed=EditNativeFertilize269Data(c);if(!typed)return;
+        if(made)c->Die();else{typed->phase=NativeFertilize269Phase::World;typed->targetId=0;typed->targetToken=0;typed->heldSlot=255;typed->phaseStartAge=0;c->mCoinAge=c->mDisappearCounter=0;c->mPosX=typed->anchorX-20;c->mPosY=typed->anchorY-20;}
+        return;
+    }
+    // Actual Fertilize.Upgrade checks HasZombie259 inside the cell loop:
+    // no heal/upgrade occurs, but the selected ordinary item is consumed.
+    if(!NativeSourceFertilizeGivingAllowed41(c->mBoard)){c->Die();return;}
+
     auto* target=FertilizeTarget(c);if(!target){c->Die();return;}auto* b=c->mBoard;const int col=target->mPlantCol,row=target->mRow;
     std::vector<FertilizeRecipient269> plan;std::string error;
     if(!FertilizePlan269(c,target,plan,&error))
@@ -227,17 +263,17 @@ bool InitializeNativeRemainingLeaves269Plant(Plant* p)
  p->mStateCountdown=p->mDoSpecialCountdown=p->mShootingCounter=0;GetNativePlantData(p)->batchShotCount=0;return InitializeNativeShooterTiming(p,*FindFusionRemainingLeaves269Timing(stats->id),true);}
 bool UpdateNativeRemainingLeaves269Plant(Plant* p)
 {if(!IsNativeRemainingLeaves269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);const auto* t=FindFusionRemainingLeaves269Timing(d->kind);
- if(--p->mLaunchCounter<=0){ResetNativeShooterLaunchCounter(p,*t);if(d->shootSeconds<0&&PlantHasTarget(p))BeginNativeShooterShot(p,*t);}return true;}
+ if(AdvanceNativeSourceAttackCounter41(p)<=0){ResetNativeShooterLaunchCounter(p,*t);if(d->shootSeconds<0&&PlantHasTarget(p))BeginNativeShooterShot(p,*t);}return true;}
 void UpdateNativeRemainingLeaves269Phase(Plant* p)
 {if(IsNativeRemainingLeaves269Plant(p)&&Playing(p)&&!p->mDead)UpdateNativeShooterPhase(p,*FindFusionRemainingLeaves269Timing(GetNativePlantData(p)->kind));}
 bool DispatchNativeRemainingLeaves269Events(Plant* p)
 {if(!IsNativeRemainingLeaves269Plant(p))return false;if(!Playing(p)||p->mDead)return true;const auto* t=FindFusionRemainingLeaves269Timing(GetNativePlantData(p)->kind);
  for(unsigned i=0;i<t->eventClipSeconds.size();++i){bool due=false;if(!TryGetFusionShooterEventAtCounter(*t,GetNativePlantData(p)->animationSpeed,p->mShootingCounter,i,due)||!due)continue;
- if(t->kind==242)EndoShoot(p);else if(FusionSword269AttackEvent(i)){if(SwordArea(p))p->mApp->PlayFoley(FOLEY_CHERRYBOMB);}else SwordShoot(p);}return true;}
+ if(t->kind==242)EndoShoot(p);else if(FusionSword269AttackEvent(i)){if(SwordArea(p)){if(SourceSword41(p))LawnNet::NetPlaySourceSound284(p->mApp,97,.5f,1.f);else p->mApp->PlayFoley(FOLEY_CHERRYBOMB);}}else SwordShoot(p);}return true;}
 bool GetNativeRemainingLeaves269VisualPose(const Plant* p,const char*& state,float& seconds)
 {if(!IsNativeRemainingLeaves269Plant(p))return false;const auto* d=GetNativePlantData(p);state=d->shootSeconds>=0?"shoot":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;return true;}
 bool IsNativeRemainingLeaves269Projectile(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);return d&&FusionRemainingLeaves269ProjectileValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType,d->effectVariant,p->mProjectileType,p->mMotionType);}
+{const auto* d=GetNativeProjectileData(p);return d&&(SourceSwordBullet41(p)?NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType):FusionRemainingLeaves269ProjectileValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType,d->effectVariant,p->mProjectileType,p->mMotionType));}
 bool GetNativeRemainingLeaves269ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {if(!IsNativeRemainingLeaves269Projectile(p))return false;const auto* d=GetNativeProjectileData(p);const double c=std::cos(p->mRotation),s=std::sin(p->mRotation),py=GetNativeFusionPixelsY(p->mBoard);
  const double offset=d->kind==51?2.5235982*.3:0,hw=d->kind==51?3.8728037*.3*.5:.2,hh=d->kind==51?.5446532*.4*.5:.2;
@@ -246,6 +282,7 @@ bool GetNativeRemainingLeaves269ProjectileRect(const Projectile* p,Sexy::Rect& o
 bool MoveNativeRemainingLeaves269Projectile(Projectile* p)
 {
     if(!IsNativeRemainingLeaves269Projectile(p))return false;if(!Playing(p)||p->mDead)return true;const auto* d=GetNativeProjectileData(p);const double py=GetNativeFusionPixelsY(p->mBoard);
+    if(SourceSwordBullet41(p)){float age=0;bool expired=false;if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(d->sourceMovingWay41,age,expired))return true;if(expired){p->Die();return true;}}
     if(d->kind==8)
     {auto* z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);if(!Eligible(z,true)){const bool empty=p->mTargetZombieID==ZOMBIEID_NULL;z=Nearest(p);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;
       if(empty){p->mVelX=float(std::cos(p->mRotation)*5*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(p->mRotation)*5*py*.01);}}
@@ -261,6 +298,7 @@ bool MoveNativeRemainingLeaves269Projectile(Projectile* p)
 bool ApplyNativeRemainingLeaves269Impact(Projectile* p,Zombie* z)
 {
     if(!IsNativeRemainingLeaves269Projectile(p)||!Playing(p)||p->mDead||!z||z->mDead)return false;const auto d=*GetNativeProjectileData(p);
+    if(SourceSwordBullet41(p)){if(!SourceSwordTarget41(p,z)||!CanApplyNativeSourceProjectileDamage41(p,z,4,d.damage,249,false))return true;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mProjectiles.DataArrayGetID(p),zuid=b->mZombies.DataArrayGetID(z);const auto id=p->mNetId;auto*c=GetNativeContext(b);if(c&&RememberFusionRollingHit(c->rollingHits,uid,zuid)){(void)ApplyNativeSourceProjectileDamage41(p,z,4,d.damage,249,false);if(app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial){p=b->mProjectiles.DataArrayTryToGet(uid);if(p&&!p->mDead&&p->mNetId==id)PlayNativeGarlic177HitSound(p,b->mZombies.DataArrayTryToGet(zuid));}}return true;}
     if(!FusionRemainingLeaves269CanHit(d.kind,d.specialType,GetNativeFusionZombieStatus(z),z->mRow==p->mRow,z->mMindControlled,!NativeWater268ZombieCaptured(z)))return false;
     if(d.kind==8)
     {z->TakeDamage(d.damage,0U);p->PlayImpactSound(z);p->Die();return true;}
@@ -269,6 +307,7 @@ bool ApplyNativeRemainingLeaves269Impact(Projectile* p,Zombie* z)
 }
 bool HandleNativeRemainingLeaves269Collision(Projectile* p)
 {if(!IsNativeRemainingLeaves269Projectile(p))return false;if(!Playing(p)||p->mDead)return true;const auto* d=GetNativeProjectileData(p);Zombie* z=nullptr;
+ if(SourceSwordBullet41(p)){std::vector<ZombieID> hits;while(p->mBoard->IterateZombies(z))if(SourceSwordTarget41(p,z)&&SourceSwordTouches41(p,z))hits.push_back(p->mBoard->ZombieGetID(z));auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mProjectiles.DataArrayGetID(p);const auto id=p->mNetId;for(auto ref:hits){z=b->ZombieTryToGet(ref);if(z)ApplyNativeRemainingLeaves269Impact(p,z);if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return true;p=b->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead||p->mNetId!=id)return true;}return true;}
  while(p->mBoard->IterateZombies(z))if(!z->mDead)
  {if(d->kind==8&&p->mBoard->ZombieTryToGet(p->mTargetZombieID)!=z)continue;const auto r=z->GetZombieRect();
   if(FusionRemainingLeaves269Touches(d->kind,p->mPosX+20,p->mPosY+20,p->mRotation,GetNativeFusionPixelsY(p->mBoard),{double(r.mX),double(r.mY),double(r.mWidth),double(r.mHeight)}))ApplyNativeRemainingLeaves269Impact(p,z);if(p->mDead)break;}return true;}
@@ -285,7 +324,19 @@ bool CanCreateNativeRemaining269Fertilize(Board* b,unsigned count,std::string* e
     return true;
 }
 bool PreflightNativeFertilize269Upgrade(Coin* coin,std::string* error)
-{std::vector<FertilizeRecipient269> plan;return FertilizePlan269(coin,FertilizeTarget(coin),plan,error);}
+{const auto*d=GetNativeFertilize269Data(coin);if(d&&d->sourceZombie41)return FertilizeTarget(coin)!=nullptr;std::vector<FertilizeRecipient269> plan;return FertilizePlan269(coin,FertilizeTarget(coin),plan,error);}
+bool NativeSourceFertilizeGivingAllowed41(const Board* b)
+{
+ if(!b)return false;Zombie*z=nullptr;while(const_cast<Board*>(b)->IterateZombies(z))if(!z->mDead){const auto*d=GetNativeSourceZombieData(z);if(d&&d->kind==259)return false;}return true;
+}
+bool CreateNativeSourceFertilize41(Board* b,float x,float y,bool zombie,Coin** created)
+{
+ if(created)*created=nullptr;
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096||!CanCreateNativeRemaining269Fertilize(b))return false;
+ auto*c=b->mCoins.DataArrayAlloc();c->mApp=b->mApp;c->mBoard=b;c->CoinInitializeNetGhost(int(x-20),int(y-20),COIN_NONE,COIN_MOTION_COIN,nullptr);c->mNetGhost=false;c->mNetId=b->NetAllocId();if(!c->mNetId){b->mCoins.DataArrayFree(c);return false;}
+ auto*d=EditNativeFertilize269Data(c,true);if(!d){b->mCoins.DataArrayFree(c);return false;}*d={};d->sourceZombie41=zombie;d->instanceToken=b->mCoins.DataArrayGetID(c);d->anchorX=x;d->anchorY=y;
+ c->mPosX=x-20;c->mPosY=y-20;c->mX=c->mY=0;c->mCoinAge=c->mDisappearCounter=0;c->mVelX=RandRangeFloat(-1.5f,1.5f)*float(kFusionBasePixelsX*.01);c->mVelY=-4.f*float(GetNativeFusionPixelsY(b)*.01);if(created)*created=c;return true;
+}
 bool CreateNativeRemaining269Fertilize(Plant* p,float x,float y)
 {
     if(!Host(p)||!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096||
@@ -299,10 +350,12 @@ bool PickNativeFertilize269(Coin* c,int slot)
  Coin* other=nullptr;while(c->mBoard->IterateCoins(other))if(other!=c&&!other->mDead)if(const auto* od=GetNativeFertilize269Data(other))if(od->heldSlot==slot)return false;
  d->heldSlot=uint8_t(slot);d->phase=NativeFertilize269Phase::Cursor;d->phaseStartAge=c->mCoinAge;return true;}
 bool UseNativeFertilize269(Coin* c,int slot,int col,int row)
-{auto* d=EditNativeFertilize269Data(c);if(!d||!Playing(c)||!Active(c->mBoard,slot)||d->heldSlot!=slot||d->phase!=NativeFertilize269Phase::Cursor||!c->mBoard->IsValidGridCell(col,row))return false;
+{auto*d=EditNativeFertilize269Data(c);return d&&Playing(c)&&Active(c->mBoard,slot)&&d->heldSlot==slot&&d->phase==NativeFertilize269Phase::Cursor&&UseNativeSourceFertilize41(c,col,row);}
+bool UseNativeSourceFertilize41(Coin*c,int col,int row)
+{auto* d=EditNativeFertilize269Data(c);if(!d||!Playing(c)||!c->mBoard->IsValidGridCell(col,row))return false;
  Plant* p=nullptr;while(c->mBoard->IteratePlants(p))if(!p->mDead&&GetNativePlantData(p)&&p->mPlantCol==col&&p->mRow==row)
  {float x=0,y=0;std::vector<FertilizeRecipient269> plan;std::string error;
-  if(!p->GetShadowCenter(x,y)||!FertilizePlan269(c,p,plan,&error))return false;
+  if(!p->GetShadowCenter(x,y)||(!d->sourceZombie41&&NativeSourceFertilizeGivingAllowed41(c->mBoard)&&!FertilizePlan269(c,p,plan,&error)))return false;
   d->targetId=p->mNetId;d->targetToken=GetNativePlantData(p)->instanceToken;d->phase=NativeFertilize269Phase::Using;d->phaseStartAge=c->mCoinAge;d->heldSlot=255;
   c->mPosX=x-20;c->mPosY=y-float(1.5*GetNativeFusionPixelsY(c->mBoard))-20;return true;}return false;}
 bool PutDownNativeFertilize269(Coin* c,int slot)

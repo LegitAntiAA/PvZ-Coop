@@ -29,6 +29,8 @@ bool ThrowNativeDrownWeapon313(Zombie*,const NativeDrownWeapon313Hooks&);
 //216 real AnimShoot: whole14-P/model preflight precedes all28 jitter draws.
 bool CanSpawnNativeDrownVolley343(Zombie*,float shootX,float shootY,const NativeDrownWeapon313Hooks&,std::string* error=nullptr);
 bool SpawnNativeDrownVolley343(Zombie*,float shootX,float shootY,const NativeDrownWeapon313Hooks&);
+bool CanEmitNativeDrownpult335Death(Zombie*,std::string* error=nullptr);
+bool EmitNativeDrownpult335Death(Zombie*);
 // Root common typed-obstacle dispatcher advances Projectile.mProjectileAge
 // exactly once before this call. Ghosts adopt native fields and never tick.
 bool UpdateNativeDrownWeapon313(Projectile*,FusionSourceObstacle313View&,const NativeDrownWeapon313Hooks&);

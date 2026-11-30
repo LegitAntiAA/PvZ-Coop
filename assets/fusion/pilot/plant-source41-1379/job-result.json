@@ -1,0 +1,31 @@
+{
+  "domain": "plant",
+  "kind": 1379,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Plantern/ThreePlantern/ThreePlanternprefab.prefab",
+  "output": "models/57b4df2f6a4fdb29a08eca61",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 22,
+    "4": 22,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 18
+  },
+  "status": "Unbound",
+  "modelSha256": "1e2a73906aa6d9e12a1d5de319dbf714bd1a33b38df41f72a2262389f6edcdfd",
+  "ignoredBindings": [
+    "UltimateLight"
+  ],
+  "deferredComponents": [],
+  "nodes": 22,
+  "sprites": 18,
+  "clips": 2,
+  "sourceInputs": 49,
+  "textureLinks": 1,
+  "seconds": 0.5719320999924093
+}

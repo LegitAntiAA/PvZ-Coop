@@ -1,3 +1,4 @@
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeMorePlants269.h"
 #include "FusionNative.h"
 #include "FusionNativeShooterTiming.h"
@@ -108,7 +109,7 @@ bool UpdateNativeMorePlants269(Plant* p)
  if(p->mStateCountdown==0)
  {p->mStateCountdown=(25+RandRangeInt(-2,2))*100;d->pendingProductionTicks=50;}
  d->productionTicks=p->mStateCountdown;
- if(--p->mLaunchCounter<0)
+ if(AdvanceNativeSourceAttackCounter41(p)<0)
  {ResetNativeShooterLaunchCounter(p,*t);bool target=false;Zombie* z=nullptr;float x=0,y=0;p->GetShadowCenter(x,y);
   while(p->mBoard->IterateZombies(z))if(!z->mDead&&FusionPlantSearchUniqueZombieAllowed(GetNativeFusionZombieStatus(z),z->mMindControlled,!z->mHasHead||z->IsDeadOrDying())&&!NativeWater268ZombieCaptured(z)&&z->mRow==p->mRow)
   {float zx=0,zy=0;if(z->GetShadowCenter(zx,zy)&&zx>x&&zx<p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)+1.85*kFusionBasePixelsX){target=true;break;}}

@@ -8,7 +8,13 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
-    {81,720,0,720,50,true},{82,270,1100,1100,50,true},
+    {321,6000,0,0,500,true,false,true},{322,12000,0,0,500,true,false,true},{323,24000,0,0,500,true,false,true},
+    {311,6000,0,0,500,true,true,true},
+    {313,12000,0,0,500,true,true,true},
+    {60,1000,0,0,0,true,false,true},
+    {300,1500,0,1500,400,true},{301,3000,0,3000,400,true},{302,6000,0,6000,400,true},
+    {310,3000,0,0,500,true,true,true},{312,6000,0,0,500,true,true,true},{314,12000,0,0,500,true,true,true},
+    {242,1500,0,1500,400,true},{59,720,0,720,50,true},{81,720,0,720,50,true},{82,270,1100,1100,50,true},
     {5,270,0,200,50,true},{14,1350,0,0,500,true,true,true},{15,720,0,1100,400,true},
     {18,2700,0,0,500,true,false,true},{104,1500,0,200,50,true}};
 struct RootKey {float time,x,inSlope,outSlope;};
@@ -23,21 +29,21 @@ constexpr RootKey paperRoot[]={
 bool Position(FusionZombieClipPosition p,float duration)
 {return std::isfinite(p.seconds)&&p.seconds>=0&&p.seconds<=duration;}
 }
-bool SpecialZombie269PaperKind(uint16_t kind){return kind==5||kind==15||kind==104||((kind==81||kind==82)&&FusionUsesSource41Zombie(kind));}
+bool SpecialZombie269PaperKind(uint16_t kind){return kind==5||kind==15||kind==104||(SourceGatlingPaper41Kind(kind)&&FusionUsesSource41Zombie(kind))||((kind==242||kind==59||kind==81||kind==82)&&FusionUsesSource41Zombie(kind));}
 bool SpecialZombie269PaperModifierRecipient41(uint16_t kind)
 {switch(kind){case 5:case 15:case 59:case 81:case 82:case 104:case 203:case 223:case 242:return true;default:return false;}}
 const FusionZombieProfile* FindSpecialZombie269Profile(uint16_t kind)
 {if(kind==200||kind==211)return FindFusionNextZombie343Profile(kind);for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 bool SpecialZombie269RejectEffect(uint16_t kind,int status,SpecialZombie269StatusEffect effect)
-{return kind==18||(kind==15&&status==5&&effect!=SpecialZombie269StatusEffect::Cold);}
+{return FusionSourceDriverA41Kind(kind)||kind==18||(kind==15&&status==5&&effect!=SpecialZombie269StatusEffect::Cold);}
 uint32_t SpecialZombie269RequiredCapabilities(uint16_t kind)
 {
     switch(kind)
     {
-    case 14:case 200:case 211:return Special269Model|Special269Crash|Special269BodyParts|Special269DeathEffect|
+    case 310:case 311:case 312:case 313:case 314:case 14:case 200:case 211:return Special269Model|Special269Crash|Special269BodyParts|Special269DeathEffect|
         Special269VehicleMotion|Special269VehicleContacts|Special269IncomingDamage|Special269Water;
-    case 81:case 82:case 5:case 15:return Special269Model|Special269PaperTransition|Special269PaperMotion|Special269PaperBite;
-    case 18:return Special269Model|Special269Crash|Special269BodyParts|Special269DeathEffect|Special269DriverTerrain|
+    case 300:case 301:case 302:case 242:case 59:case 81:case 82:case 5:case 15:return Special269Model|Special269PaperTransition|Special269PaperMotion|Special269PaperBite;
+    case 321:case 322:case 323:case 18:return Special269Model|Special269Crash|Special269BodyParts|Special269DeathEffect|Special269DriverTerrain|
         Special269VehicleMotion|Special269VehicleContacts|Special269IncomingDamage|Special269DeathClock;
     case 104:return Special269Model|Special269PaperTransition|Special269PaperShot|Special269PaperMotion|Special269PaperBite;
     default:return 0;
@@ -47,7 +53,7 @@ bool SpecialZombie269CapabilitiesReady(uint16_t kind,uint32_t actual)
 {const auto required=SpecialZombie269RequiredCapabilities(kind);return required&&(actual&required)==required;}
 bool TryGetSpecialZombie269BodyStage(uint16_t kind,float hp,int maximum,uint8_t& stage)
 {
-    if((!FusionSubmarine343Kind(kind)&&kind!=18)||!std::isfinite(hp)||maximum<=0||hp>maximum)return false;
+    if((!FusionSubmarine343Kind(kind)&&!FusionSourceDriverA41Kind(kind)&&kind!=18)||!std::isfinite(hp)||maximum<=0||hp>maximum)return false;
     // Source14 doubles I32 before converting; source18 adds two F32 maxima.
     // Equality retains the higher-health image in both actual source bodies.
     const uint32_t twice=uint32_t(maximum)*2U;
@@ -60,8 +66,8 @@ bool TryGetSpecialZombie269PaperClip(uint16_t kind,int status,bool eating,Specia
     if(!SpecialZombie269PaperKind(kind)||(status!=4&&status!=5&&status!=6))return false;
     SpecialZombie269PaperClip p;
     if(status==5)p={"losePaper",2,1};
-    else if(eating)p={status==6?"attack2":"attack",2,status==6?(kind==15?6.f:3.f):2.f};
-    else if(status==6)p={"walk2",kind!=104?2.0166667f:2.f,kind==15?4.f:1.f};
+    else if(eating)p={status==6?"attack2":"attack",2,status==6?((kind==15||kind==242||SourceGatlingPaper41Kind(kind))?6.f:3.f):2.f};
+    else if(status==6)p={"walk2",kind!=104?2.0166667f:2.f,(kind==15||kind==242||SourceGatlingPaper41Kind(kind))?4.f:1.f};
     else p={"walk",2,.4f};
     out=p;return true;
 }
@@ -103,7 +109,7 @@ bool StepSpecialZombie269PaperShootCounter(int& ticks,bool angry,bool stopped,bo
 }
 bool TryPlanSpecialZombie269Crash(uint16_t sourceKind,uint16_t plantKind,bool caltrop,bool isNut,int level,SpecialZombie269CrashPlan& out)
 {
-    if((!FusionSubmarine343Kind(sourceKind)&&sourceKind!=18&&sourceKind!=40)||level<0)return false;
+    if((!FusionSubmarine343Kind(sourceKind)&&!FusionSourceDriverA41Kind(sourceKind)&&sourceKind!=18&&sourceKind!=40)||level<0)return false;
     SpecialZombie269CrashPlan p;
     if(!caltrop)
     {
@@ -142,7 +148,10 @@ bool TryGetSpecialZombie269SourcePlantTraits(uint16_t kind,bool& caltrop,bool& n
 }
 bool TryGetSpecialZombie269VehicleClip(uint16_t kind,bool pending,SpecialZombie269PaperClip& out,bool severe)
 {
+    if(FusionSourceDriverA41Kind(kind)){out=pending?SpecialZombie269PaperClip{"die",1,.9f}:SpecialZombie269PaperClip{"walk",2,2};return true;}
     if(!FusionSubmarine343Kind(kind)&&kind!=18)return false;
+    if(kind==313){out={"walk",1.0166667f,.5f};return true;}
+    if(FusionSubmarineA41Kind(kind)){out={"walk",1.f,.5f};return true;}
     if(kind==200){out={"walk",1.0166667f,.5f};return true;}if(kind==211){out={"walk",1.f,.5f};return true;}
     out=kind==14?SpecialZombie269PaperClip{"walk",1.6833333f,1}:
         pending?SpecialZombie269PaperClip{"die",1,.9f}:severe?SpecialZombie269PaperClip{"shake",.15f,1}:SpecialZombie269PaperClip{"idle",2,2};

@@ -1,0 +1,72 @@
+{
+  "id": 177,
+  "enumName": "Bullet_pea_garlic",
+  "binding": {
+    "id": 177,
+    "enumName": "Bullet_pea_garlic",
+    "resourceKey": "Bullet/Prefabs/Bullet_pea_garlic",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_pea_garlic.prefab",
+    "prefabSha256": "41ac819cf4bcb5a6d56ead06f48b464b8f097e7812691a1eb8f22a00ed1ba2f3",
+    "prefabGuid": "6f667fc9a432c414cbbfa77ae4ed490f",
+    "rootBindings": [
+      {
+        "className": "Bullet_pea_garlic",
+        "parentClass": "Bullet",
+        "scriptGuid": "ebfdc267dd65588e020ddb34385cf5bd",
+        "script": "Scripts/Assembly-CSharp/Bullet_pea_garlic.cs",
+        "scriptSha256": "74debb8a789d5d15a9c98a38f32f846fbc85a403e3b25a425476bd93f2a1abc7",
+        "scriptMetaSha256": "d59f9bde246c717956e1205e1b60b251a250ce54795bddf38349f290774a4fc5",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_pea_garlic",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/177",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "a6afed3ecd75a16a7f1d95122f971424c602887182c5f3156c65f3c9fb5df4f5",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_pea_garlic",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.033803999889642
+}

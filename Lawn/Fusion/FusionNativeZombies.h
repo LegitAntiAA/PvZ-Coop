@@ -2,6 +2,10 @@
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
 
 #include "FusionZombieRules.h"
+#include "FusionSourceShooterGroup41Rules.h"
+#include "FusionSpruce41Rules.h"
+#include "FusionSourcePortal41Rules.h"
+#include "FusionDayZombie273Rules.h"
 #include "SpecialZombie269Rules.h"
 #include "FusionSourceBlow41Rules.h"
 #include <vector>
@@ -33,12 +37,22 @@ bool InitializeNativeSource41ArmorFacts(Zombie*);
 bool CommitNativeSource41ArmorEvent(Zombie*,FusionSource41ArmorEvent);
 struct NativeSourceZombieData
 {
+    SourceTimeBomb41State sourceTimeBomb41;
+    std::vector<SourceBallistaBomb41State> sourceBallistaBombs41;
+    SourceWaterSpray41State sourceWaterSpray41;
+    SourcePortalEffect41State sourcePortal41;
     std::vector<SourceBlow41State> sourceBlows41;
+    uint8_t sourceFireFlyCount41=0; // Actual Zombie.fireFlyedCount23C, accepted positive additions cap20.
     int32_t sourceKelpTimes41=0;
     float sourceKelpRemaining41=0;
+    int32_t sourceEndoflameBlocks41=0; // Actual259 blockCount.
+    float sourceAirCrashCount41=0; // Actual Kirov_a.CurrentCount, independent of statusLevel.
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
     float originSpeed=1.0f;
+    float submarineShootSeconds311=0;bool submarineShooting311=false;
+    uint8_t submarinePhase313=0;float submarineShootSeconds313=0;bool submarineShooting313=false;
+    float projectileVx60=0,projectileVy60=0,projectileAx60=0,projectileAy60=0,projectileAngle60=0;
     int32_t sourceLevel41=1; // Source Zombie.level(D4), .ctor=1; independentofstatusLevel.
     float health=270.0f;
     NativeZombieTargetEntity targetEntity=NativeZombieTargetEntity::None;
@@ -53,11 +67,17 @@ struct NativeSourceZombieData
     uint8_t sourcePaperArmor41=0,sourcePaperShieldStage41=0; // ArmorBonus11:0/50/100; independent shield child stage.
     uint8_t paperShootTicks=0,paperShootEvent=0;
     LawnNet::NetZombieAnimState paperHead; // Actual attached native Reanimation, never a client clock.
+    bool sourceSpeedAura41=false; // Source314 permanent origin-speed write, independent of uniqueSpeed.
+    bool sourcePaperReturning59=false; // Actual DolphinPaper.Angry direction/uniqueSpeed4, persistent through death.
     bool vehicleStopped=false; // Actual source18 beforeDying/collider-off presentation.
+    bool sourceCurse13=false; // Actual EffectType.ZombieCurse13 presence, not PlantCurse/GoldCurse or beforeDying.
+    bool sourceLoveEffect41=false; // Actual permanent EffectType.Love11 membership, independent of MC.
+    bool sourceLostBroken41=false; // Actual IBreakableZombie.IsBroken95/96.
     bool beforeDying=false; // Source base BodyTakeDamage latch, independent of deferred limb presentation.
     int32_t sourceStatusLevel=0; // Source Zombie.statusLevel(E0), distinct from current status(2C).
     MiasmaSourceLayer41 collisionLayer41=MiasmaSourceLayer41::Zombie; // Actual source root layer, never inferred from MC.
     float sourceTakeDamageMultiplier41=1,sourceFragileValue41=1,sourceArmor41=0;
+    bool sourceFlyArmor41=false; // ArmorBonus4 previous value:0 or-200; overwrite, never stacked.
     bool sourceFragile41=false; // Actual mutable source fields; not native armor or HP deductions.
     uint8_t sourceFirstArmorType41=0,sourceSecondArmorType41=0; // Mutable source enums, independent of HP/native armor.
     bool sourceFirstArmorPresent41=false,sourceSecondArmorPresent41=false; // Actual source GameObject reference presence.
@@ -74,16 +94,23 @@ struct NativeSourceZombieCursor
 
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
+    if(data.sourceLostBroken41&&data.kind!=95&&data.kind!=96)return false;
+    if(!SourceTimeBomb41Valid(data.sourceTimeBomb41))return false;
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||
-        (!FusionUsesSource41Zombie(data.kind)&&(data.sourceTakeDamageMultiplier41!=1||data.sourceFragileValue41!=1||data.sourceArmor41!=0||data.sourceFragile41)))return false;
+        (!FusionUsesSource41Zombie(data.kind)&&(data.sourceFlyArmor41||data.sourceTakeDamageMultiplier41!=1||data.sourceFragileValue41!=1||data.sourceArmor41!=0||data.sourceFragile41)))return false;
     if(!std::isfinite(data.sourceKelpRemaining41)||data.sourceKelpRemaining41<0||(!FusionUsesSource41Zombie(data.kind)&&(data.sourceKelpTimes41||data.sourceKelpRemaining41!=0)))return false;
+    if(!std::isfinite(data.sourceAirCrashCount41)||(!(data.kind>=327&&data.kind<=329)&&data.sourceAirCrashCount41))return false;
+    if(data.sourceBallistaBombs41.size()>65535||!SourceWaterSpray41Valid(data.sourceWaterSpray41)||!SourcePortalEffect41Valid(data.sourcePortal41))return false;
+    for(const auto&bomb:data.sourceBallistaBombs41)if(!SourceBallistaBomb41Valid(bomb)||(bomb.report!=-1&&!FusionFindPlant(bomb.report)))return false;
+    if(data.sourceEndoflameBlocks41<0||(data.kind!=259&&data.sourceEndoflameBlocks41))return false;
+    if(data.sourceFireFlyCount41>20)return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
     if(data.sourceLevel41<1||data.sourceLevel41>7158278)return false;
     if(data.sourceFirstArmorType41>10||data.sourceSecondArmorType41>6)return false;
-    if(data.sourceBlows41.size()>65535||(!data.sourceBlows41.empty()&&(!FusionUsesSource41Zombie(data.kind)||!SourceBlow41GroundKind(data.kind))))return false;
-    for(const auto& blow:data.sourceBlows41)if(!SourceBlow41StateValid(blow))return false;
+    if(data.sourceBlows41.size()>65535||(!data.sourceBlows41.empty()&&!FusionUsesSource41Zombie(data.kind)))return false;
+    for(const auto& blow:data.sourceBlows41)if(!SourceBlow41StateValid(blow)||!SourceBlow41KindSupportsMode(data.kind,blow.mode))return false;
     const auto& head=data.paperHead;
-    if(data.paperShootTicks>75||data.paperShootEvent>2||
+    if(data.paperShootTicks>75||data.paperShootEvent>((data.kind==242||SourceGatlingPaper41Kind(data.kind))?5:2)||
         !std::isfinite(head.mAnimTime)||head.mAnimTime<0||head.mAnimTime>1||
         !std::isfinite(head.mAnimRate)||std::abs(head.mAnimRate)>10000||head.mLoopType>5||
         !LawnNet::NetZombieAnimStateFitsFrames(head,65535))return false;
@@ -92,16 +119,23 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(data.sourcePaperArmor41>2||data.sourcePaperShieldStage41>2||
         (data.sourcePaperArmor41&&!SpecialZombie269PaperModifierRecipient41(data.kind))||
         (data.kind!=81&&data.kind!=82&&data.sourcePaperShieldStage41))return false;
-    if(data.kind!=104&&(data.paperShootTicks||data.paperShootEvent||head.mPresent))return false;
+    if(data.kind!=104&&data.kind!=242&&!SourceGatlingPaper41Kind(data.kind)&&(data.paperShootTicks||data.paperShootEvent||head.mPresent))return false;
+    for(float v:{data.projectileVx60,data.projectileVy60,data.projectileAx60,data.projectileAy60,data.projectileAngle60})
+        if(!std::isfinite(v)||std::abs(v)>100000||(data.kind!=60&&v!=0))return false;
+    if(data.submarinePhase313>3||!std::isfinite(data.submarineShootSeconds313)||data.submarineShootSeconds313<0||data.submarineShootSeconds313>1.5f||
+        (data.kind!=313&&(data.submarinePhase313||data.submarineShootSeconds313||data.submarineShooting313)))return false;
+    if(!std::isfinite(data.submarineShootSeconds311)||data.submarineShootSeconds311<0||data.submarineShootSeconds311>.6f||
+        (data.kind!=311&&(data.submarineShootSeconds311||data.submarineShooting311)))return false;
+    if(data.sourcePaperReturning59&&(data.kind!=59||!FusionUsesSource41Zombie(59)))return false;
     if(data.kind!=18&&data.vehicleStopped)return false;
     if(data.kind!=222&&((data.sourceStatusLevel<0&&!(data.kind==205&&data.sourceStatusLevel== -10))||data.sourceStatusLevel>1000000))return false;
     const bool flag41=data.kind==1&&FusionUsesSource41Zombie(1);
     const bool cone41=(data.kind==2||data.kind==4)&&FusionUsesSource41Zombie(data.kind);
     const bool snow41=IsFusionSnowZombie41Kind(data.kind);
     if(snow41&&GetNativeSourceZombieCarrier(data.kind)<0)return false;
-    if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((FusionSourceIceZombie41Kind(data.kind)||FusionSourceBlackFootball41Kind(data.kind)||data.kind==82||data.kind==79||data.kind==87||data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
+    if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:FusionSourcePickaxe41Kind(data.kind)?data.firstArmorStage>(data.kind==58?8:2):snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((SourceGatlingPaper41Kind(data.kind)||data.kind==242||data.kind==59||data.kind==78||FusionDayZombie273RollingFlag41(data.kind)||data.kind==125||data.kind==98||FusionSourceElephant41Kind(data.kind)||FusionSourceIceZombie41Kind(data.kind)||FusionSourceBlackFootball41Kind(data.kind)||data.kind==80||data.kind==82||data.kind==79||data.kind==87||data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
         !std::isfinite(data.originSpeed)||data.originSpeed<kFusionZombieMinimumOriginSpeed||
-        data.originSpeed>(flag41?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
+        data.originSpeed>(data.sourceSpeedAura41?8.f:(flag41||FusionDayZombie273RollingFlag41(data.kind))?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==125?3*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
         bool(data.sourceParentId)!=bool(data.sourceParentToken)||(data.dieWithParent&&!data.sourceParentId))return false;
     if(data.targetEntity==NativeZombieTargetEntity::None)return !data.targetId&&!data.targetGeneration;
     return (data.targetEntity==NativeZombieTargetEntity::Plant||data.targetEntity==NativeZombieTargetEntity::Zombie)&&data.targetId&&data.targetGeneration;
@@ -139,6 +173,8 @@ Zombie* TrySpawnNativeAdventureWaveVariant(Board* board, int nativeType, int row
 int GetNativeSourceZombieCarrier(uint16_t kind);
 bool IsNativeSourceZombie(const Zombie* zombie);
 bool ApplyNativeSourceZombie111Armor(Zombie*,int damage,int& remaining);
+bool UpdateNativeSourceProjectile60(Zombie*);
+Zombie* SpawnNativeSourceProjectile60(Board*,int row,float x,float y,float vx,float vy,float ax,float ay);
 bool EmitNativeSpecialZombie269VehicleFx(Zombie*,uint16_t sourceParticle,float x,float y);
 bool GetNativeSpecialZombie269PlantTraits(const Plant*,bool& isCaltrop,bool& isNut,int& sourceLevel);
 void RefreshNativeSpecialZombie269PaperArmor(Zombie*);
@@ -149,6 +185,9 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie);
 // True means typed source subtraction was handled, including authority refusal;
 // caller must not also execute the native mBodyHealth -= damage statement.
 bool ApplyNativeSourceZombieBodyDamage(Zombie* zombie,int damage);
+bool UpdateNativeSourcePickaxeProgress41(Zombie*,float sourceDigSpeed);
+bool NativeSourcePickaxeBite41(Zombie*);
+bool ApplyNativeSourceNoLimbBody41(Zombie*,int damage);
 int GetNativeSourceZombieBiteDamage(const Zombie* zombie,int nativeDamage);
 // Root replaces only the typed1022 raw integer-halving block with this call.
 // False rejects atomically; do not fall back to raw mutation for a typed actor.
@@ -159,6 +198,7 @@ bool TryShrinkNativeSourceZombie(Zombie* zombie);
 bool UpdateNativeSourceZombieAnimation(Zombie* zombie);
 bool StartNativeSourceZombieWalk(Zombie* zombie,int blendTime);
 bool UpdateNativeSourceZombieWalking(Zombie* zombie);
+bool ApplyNativeSourceAirCrash41(Zombie*,float value);
 bool UpdateNativeSourceZombieAttack(Zombie* zombie);
 
 // Shared source clock-only contact/bites; real native entity/full-generation identity.

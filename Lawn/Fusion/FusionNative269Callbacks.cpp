@@ -1,6 +1,7 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNative.h"
+#include "FusionNativeDefender.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeWorldActors269.h"
 #include "FusionNativeSummonPlants269.h"
@@ -48,10 +49,10 @@ bool RecoverNativeCompanions269Plant(Plant* p,int amount)
     // Plant.Recover180466F90: resolve its real source resource before the
     // health operation. Cosmetic pool exhaustion must never cancel healing.
     const bool effectReady=EnsureNativeSourceEffect269(p->mBoard,16);
-    if(!RecoverNativeMachine268(p,amount)&&!RecoverNativeChomper268(p,amount))
+    if(!(FusionUsesSource41Plant(GetNativePlantData(p)->kind)?RecoverNativeSourcePlant41(p,amount):RecoverNativeMachine268(p,amount))&&!RecoverNativeChomper268(p,amount))
     {
         p->mPlantHealth=int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));
-        p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);
+        p->mEatenFlashCountdown=25;NativePlantHealthChanged(p,amount,true,false);
     }
     float x=0,y=0;
     if(effectReady&&p->GetShadowCenter(x,y))

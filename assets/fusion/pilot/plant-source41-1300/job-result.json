@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1300,
+  "role": "runtime",
+  "prefab": "Resources/Plants/GloomShroom/BigGloom/BigGloomprefab.prefab",
+  "output": "models/126f3419a0b2e19ac8b40d59",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 34,
+    "4": 34,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 30
+  },
+  "status": "StrictArt",
+  "modelSha256": "c24dfa56ccc76af3b876f70759adc5f7850e2dd0412c227350419df14948559d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 34,
+  "sprites": 30,
+  "clips": 2,
+  "sourceInputs": 71,
+  "textureLinks": 1,
+  "seconds": 2.8804639999289066
+}

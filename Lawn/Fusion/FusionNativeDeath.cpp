@@ -1,9 +1,13 @@
-#include "FusionNativeDeath.h"
+﻿#include "FusionNativeEffects269.h"
+#include "FusionNativeVisual.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeSummonPlants269.h"
+#include "FusionNativeDeath.h"
+#include "FusionNativeBasePlants.h"
+#include "FusionNativeSeaLantern267.h"
 #include "FusionNativeFurnace41.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNative.h"
-#include "FusionNativeSummonPlants269.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeWorldActors269.h"
@@ -152,6 +156,14 @@ void NativePlantHealthChangedForDeath(Plant* plant)
     if (!plant || !HostGameplay(plant->mBoard)) return;
     auto* data = HostPlant(plant,false);
     if (!data || (data->kind != 1010 && data->kind != 1190)) return;
+    if((data->kind==1010||data->kind==1190)&&FusionUsesSource41Plant(data->kind)){
+        int raw=0;if(!TryConsumeFusionPotatoNutThreshold(plant->mPlantHealth,plant->mPlantMaxHealth,data->deathEventFlags,raw)||!raw)return;
+        float x=0,y=0;if(GetNativeSourcePlantNodePoint(plant,"",x,y)){
+            (void)ApplyNativeSourcePotatoArea41(plant->mBoard,x,y,plant->mRow,raw,data->kind);
+            SpawnNativeSourceEffect269(plant->mBoard,8,x,y,plant->mRenderOrder,true);
+            LawnNet::NetPlaySourceSound284(plant->mApp,47,.5f,1.f);
+        }return;
+    }
     NativeBlastSpec spec;
     if (!MakeBlast(plant,data->kind,true,spec)) return;
     int damage = 0;
@@ -164,7 +176,11 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind))return;
+
+    RemoveNativeSourceLantern41(plant);
     NativeReactive41Removing(plant,sourceReason);
+    NativeSourceChomper41Removing(plant,sourceReason);
     // Identity cleanup is unconditional; source damage/release effects retain
     // the same explicit removal-reason policy as the existing death families.
     RemoveNativeSourceScaredyPot41(plant);
@@ -191,6 +207,25 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     // Source ContactMine only invokes its concrete continuation after a
     // real contact Die0. Ordinary death must not inherit legacy spawn/blast.
     if(data&&FusionUsesSource41Plant(data->kind)&&SourceContactMine41Kind(data->kind))return;
+    if(data&&FusionUsesSource41Plant(data->kind)&&(data->kind==1003||data->kind==1010||data->kind==1190||data->kind==1236||data->kind==234)){
+        float x=0,y=0;if(!GetNativeSourcePlantNodePoint(plant,"",x,y))return;
+        const auto kind=data->kind;const int row=plant->mRow,col=plant->mPlantCol,order=plant->mRenderOrder;
+        auto* board=plant->mBoard;auto* app=plant->mApp;
+        if(kind==234){
+            if(auto*c=GetNativeContext(board)){const float next=c->sourcePoints+500.f;if(std::isfinite(next))c->sourcePoints=next;}
+            SpawnNativeSourceEffect269(board,106,x,y,order,true);LawnNet::NetPlaySourceSound284(app,125,.5f,1.f);
+        }else if(kind==1003){
+            y-=float(.5*GetNativeFusionPixelsY(board));
+            (void)ApplyNativeSourceCherry269ExplosionAt(board,x,y,row,0,kind,1800);
+            board->ShakeBoard(3,-4);LawnNet::NetPlaySourceSound284(app,40,.5f,1.f);
+        }else if(kind==1010||kind==1190){
+            (void)ApplyNativeSourcePotatoArea41(board,x,y,row,1800,kind);
+            SpawnNativeSourceEffect269(board,8,x,y,order,true);if(kind==1010)board->ShakeBoard(3,-4);
+            LawnNet::NetPlaySourceSound284(app,47,.5f,1.f);
+        }else{const int raw=data->sourceAttack41.damage;
+            (void)ApplyNativeSourceDoom41(board,x,y,col,row,false,false,raw,kind);}
+        return;
+    }
     const auto* profile = data ? FindFusionDeathProfile(data->kind) : nullptr;
     NativeBlastSpec spec;
     if (!profile || !MakeBlast(plant,data->kind,false,spec))

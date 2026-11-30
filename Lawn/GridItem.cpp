@@ -1,5 +1,6 @@
 #include "Board.h"
 #include "GridItem.h"
+#include "Fusion/FusionNativeReactive41.h"
 #include "Challenge.h"
 #include "ZenGarden.h"
 #include "../LawnApp.h"
@@ -13,6 +14,7 @@
 #include "../Sexy.TodLib/TodParticle.h"
 #include "../SexyAppFramework/WidgetManager.h"
 #include "Net/NetCommon.h"
+#include "Fusion/FusionNativeFrozenPlant41.h"
 
 using namespace Sexy;
 
@@ -29,6 +31,7 @@ GridItem::GridItem()
     mGridX = 0;
     mGridY = 0;
     mGridItemCounter = 0;
+    mFusionCurseLadder41 = false;
     mRenderOrder = 0;
     mDead = false;
     mGridItemReanimID = ReanimationID::REANIMATIONID_NULL;
@@ -616,6 +619,8 @@ void GridItem::UpdateBrain()
 //0x44E5E0
 void GridItem::Update()
 {
+    if(mGridItemType==GRIDITEM_CRATER&&mFusionCrater41.ready){LawnFusion::UpdateNativeSourceCrater41(this);return;}
+    if(mGridItemType==GRIDITEM_FUSION_FREEZED){LawnFusion::UpdateNativeFrozenPlant41(this);return;}
     Reanimation* aGridItemReanim = mApp->ReanimationTryToGet(mGridItemReanimID);
     if (aGridItemReanim)
     {

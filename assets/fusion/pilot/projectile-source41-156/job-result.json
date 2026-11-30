@@ -1,0 +1,72 @@
+{
+  "id": 156,
+  "enumName": "Bullet_melon_small",
+  "binding": {
+    "id": 156,
+    "enumName": "Bullet_melon_small",
+    "resourceKey": "Bullet/Prefabs/Bullet_melon_small",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_melon_small.prefab",
+    "prefabSha256": "d35e81a10dba5c28bc36dffd6c850949db57db643cf13a95dfbe636c8c406317",
+    "prefabGuid": "ff710844b8164104c868efb75c9741f3",
+    "rootBindings": [
+      {
+        "className": "Bullet_melon_small",
+        "parentClass": "Bullet",
+        "scriptGuid": "4d404fb20dad94b86ba6b00a4c43236b",
+        "script": "Scripts/Assembly-CSharp/Bullet_melon_small.cs",
+        "scriptSha256": "c235149649f2ae3faef004765cf850796899425bdc521015c300594874484bf3",
+        "scriptMetaSha256": "f150656eb47a1fbd8e604761c994590c32a966aa1f588339ed60a0fe9e057512",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_melon_small",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/156",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "b619d6dcb233292061d857bbeb332f4d576a8a32244efe2d5e28a8da79e2ff73",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_melon_small",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 2.322,
+        "y": 1.165,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.35,
+        "y": 0.35,
+        "z": 0.35
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.04893580009229481
+}

@@ -1,8 +1,12 @@
+#include "FusionNativeProducer.h"
 #include "FusionNativeLateZombie363.h"
+#include "FusionNextZombie343Rules.h"
 #include "FusionNativeQuickJackson367.h"
 #include "FusionNativeQing208.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeProjection313.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeFlag41.h"
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNative.h"
@@ -16,8 +20,10 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeDroppedCards269.h"
+#include "FusionNativeSummon269.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeLastPlants269.h"
 #include "FusionDayZombie273Rules.h"
 #include "NativeSpecialZombie269.h"
 #include "../Board.h"
@@ -58,7 +64,7 @@ thread_local std::vector<Ref> active;
 struct Scope{explicit Scope(const Ref& r){active.push_back(r);}~Scope(){active.pop_back();}};
 bool Active(const Ref& r)
 {for(const auto& a:active)if(a.board==r.board&&a.uid==r.uid&&a.epoch==r.epoch&&a.token==r.token)return true;return false;}
-int Reason(uint16_t kind,int reason){return kind==45||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
+int Reason(uint16_t kind,int reason){if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||kind==45||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
 bool Definition(ReanimationType type,std::string* error)
 {
  ReanimatorEnsureDefinitionLoaded(type,false);
@@ -88,7 +94,7 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
   p.consumed=s->deathConsumed;p.machineType=s->machineType;
   const auto& h=GetNativeExtendedZombie313Hooks();NativeExtendedZombie313Input input;
   if(!h.input(z,input))return Reject(error,"Source extended retirement input unavailable.");p.changingRow=input.changingRow;
-  if(!p.consumed&&!h.preflight(z,r.kind==40?NativeExtendedZombie313Operation::MachineDeath:r.kind==26?NativeExtendedZombie313Operation::KirovDeath:NativeExtendedZombie313Operation::IronDeath,error))return false;
+  if(!p.consumed&&!h.preflight(z,r.kind==40?NativeExtendedZombie313Operation::MachineDeath:(r.kind==26||FusionSourceKirovA41Kind(r.kind))?NativeExtendedZombie313Operation::KirovDeath:NativeExtendedZombie313Operation::IronDeath,error))return false;
  }
  else if(NativeHeavyZombie313BKind(r.kind))
  {
@@ -120,6 +126,11 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
   for(uint16_t sound=0;sound<3;++sound)if(!LawnNet::NetSourceSound284Ready(z->mApp,sound))return Reject(error,"Source Die1 sound0/1/2 mapping unavailable.");
  }
  if(!PlanFusionSourceDeathLeaves319(p,out))return Reject(error,"Source mandatory death leaf plan invalid.");
+ if(FusionSourceDriverA41Kind(r.kind)&&!z->mMindControlled)
+ {const uint16_t children[]={r.kind==321?uint16_t(10):uint16_t(r.kind-1)};FusionSourceDeathBudget319 extra;
+  if(!EnsureNativeSourceZombieClosure280(r.board,children,error)||!GetNativeSourceZombieBirthBudget319(r.board,children,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
+ if(r.kind==335&&!z->mMindControlled){const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;FusionSourceDeathBudget319 extra;extra.projectiles=int(s->ammo)*14;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
+ if(r.kind==98&&FusionUsesSource41Zombie(98)){FusionSourceDeathBudget319 extra;extra.coins=1;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==201||r.kind==209||r.kind==222){FusionSourceDeathBudget319 extra;if(!PlanNativeLate363Death(z,p.reason,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  return true;
 }
@@ -137,6 +148,7 @@ bool Points(const Ref& r)
 bool ClearDeathStatus(const Ref& r)
 {
  auto* z=r.Get();if(!z)return true;
+ NativeSourceFireFly41Dying(z);if(!(z=r.Get()))return true;
  // Release active capture ownership before retained native death
  // presentation. The hand keeps its existing grab/sink timers.
  NativeWater268ZombieRemoving(z);
@@ -158,6 +170,38 @@ bool AfterDeathEvent(const Ref& r)
 {
  if(!Points(r))return false;
  if(auto* z=r.Get();z&&r.kind==208&&!NativeQing208DieEvent369(z))return false;
+ if(auto* z=r.Get();z&&r.kind==98&&FusionUsesSource41Zombie(98))
+ {
+  auto* c=GetNativeContext(r.board);auto& once=c->nextZombies343[r.uid];
+  if(!once.deathConsumed)
+  {float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;
+   // Actual6B9040 creates source ItemType.NormalSun0. Native coin physics
+   // retains its ordinary presentation; value25/real collect/sync is shared.
+   auto* coin=r.board->AddCoin(int(x-20),int(y-20),COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,25);
+   if(!coin||!AttachNativeCoinValue(r.board,coin,25))return false;once.deathConsumed=true;}
+ }
+ if(auto* z=r.Get();z&&FusionSourceDriverA41Kind(r.kind))
+ {
+  auto& once=GetNativeContext(r.board)->nextZombies343[r.uid];
+  if(!once.deathConsumed)
+  {
+   float x=0,y=0,axisX=0,axisY=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y)||!NativeSourcePoint313(z,"axis",axisX,axisY))return false;
+   const bool controlled=z->mMindControlled;const int row=z->mRow,order=z->mRenderOrder;auto* app=z->mApp;
+   once.deathConsumed=true;LawnNet::NetPlaySourceSound284(app,43,.5f);
+   SpawnNativeSourceEffect269(r.board,36,x,float(y-.6*GetNativeFusionPixelsY(r.board)),order+1,true);
+   if(!controlled&&r.Get()&&!SpawnNativeExtendedZombieAtAxis313(r.board,r.kind==321?10:uint16_t(r.kind-1),row,axisX,axisY,false))return false;
+  }
+ }
+ if(auto* z=r.Get();z&&FusionSubmarineA41Kind(r.kind))
+ {
+  auto& once=GetNativeContext(r.board)->nextZombies343[r.uid];
+  if(!once.deathConsumed)
+  {float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;
+   once.deathConsumed=true;LawnNet::NetPlaySourceSound284(z->mApp,43,.5f);
+   SpawnNativeSourceEffect269(r.board,34,x,float(y-.6*GetNativeFusionPixelsY(r.board)),z->mRenderOrder+1,true);}
+ }
+ if(auto* z=r.Get())NativeSourceGoldDeath41(z);
+ if(auto* z=r.Get();z&&r.kind==65&&FusionUsesSource41Zombie(65))NativeSummon269MoneyDied(z);
  if(auto* z=r.Get())NativeBatchZombieDying(z); // Source points BEFORE JalaedExplode/drop callbacks.
  return true;
 }
@@ -190,11 +234,11 @@ bool GetNativeSourceZombieBirthBudget319(Board* b,std::span<const uint16_t> kind
   {if(carrier!=ZOMBIE_BOSS||!Definition(REANIM_BOSS,error)||!Definition(REANIM_BOSS_DRIVER,error))return false;
    FusionSourceDeathBudget319 one;one.zombies=1;one.reanimations=3;one.attachments=2;if(!AddFusionSourceDeathBudget319(sum,one,sum))return false;continue;}
   if(carrier!=ZOMBIE_NORMAL&&carrier!=ZOMBIE_TRAFFIC_CONE&&carrier!=ZOMBIE_PAIL&&carrier!=ZOMBIE_DOOR&&carrier!=ZOMBIE_POLEVAULTER&&carrier!=ZOMBIE_NEWSPAPER&&carrier!=ZOMBIE_FOOTBALL&&
-     !(carrier==ZOMBIE_ZAMBONI&&(kind==14||kind==16||kind==18||kind==200||kind==211)))
+     !(carrier==ZOMBIE_ZAMBONI&&(kind==14||kind==16||kind==18||kind==200||kind==211||FusionSubmarineA41Kind(kind)||FusionSourceDriverA41Kind(kind))))
    return Reject(error,"Source birth peak has an uncovered native initializer.");
   if(!Definition(GetZombieDefinition(ZombieType(carrier)).mReanimationType,error))return false;
   FusionSourceDeathBudget319 one;one.zombies=one.reanimations=1;
-  if(FusionWaterZombie313Kind(kind))one.reanimations=kind==20?1:FusionWaterShooter343Kind(kind)?3:2;
+  if(FusionWaterZombie313Kind(kind))one.reanimations=FusionDrown313Kind(kind)?1:FusionWaterShooter343Kind(kind)?3:2;
   else if(kind==1)
   {if(!EnsureNativeFlag41Resources(b,error))return false;one.reanimations=2;}
   else if(const auto* graph=FindFusionSourceGraph313(kind))
@@ -206,7 +250,7 @@ bool GetNativeSourceZombieBirthBudget319(Board* b,std::span<const uint16_t> kind
    if(graph->layerCount>1&&!span("anim_head1"))return Reject(error,"Source auxiliary actual native head track span unavailable.");
    one.reanimations=graph->layerCount;one.attachments=graph->layerCount>1?1:0;
   }
-  else if(FusionDayZombie273Shooter(kind)||kind==104){if(!Definition(REANIM_PEASHOOTER,error))return false;one.reanimations++;one.attachments++;}
+  else if(FusionDayZombie273Shooter(kind)||kind==104||kind==242||SourceGatlingPaper41Kind(kind)){if(!Definition(REANIM_PEASHOOTER,error))return false;one.reanimations++;one.attachments++;}
   if(!AddFusionSourceDeathBudget319(sum,one,sum))return Reject(error,"Source birth peak overflow.");
  }
  out=sum;return true;

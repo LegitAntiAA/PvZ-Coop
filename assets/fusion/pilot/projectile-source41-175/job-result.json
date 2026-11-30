@@ -1,0 +1,72 @@
+{
+  "id": 175,
+  "enumName": "Bullet_pea_jala",
+  "binding": {
+    "id": 175,
+    "enumName": "Bullet_pea_jala",
+    "resourceKey": "Bullet/Prefabs/Bullet_pea_jala",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_pea_jala.prefab",
+    "prefabSha256": "ed43cceadbcfeba660a9a82fbc79dce6a3a224359c0c3dcefd35f88243594d4f",
+    "prefabGuid": "e28ac4ad48b0550488c1828fc8a300c3",
+    "rootBindings": [
+      {
+        "className": "Bullet_pea_jala",
+        "parentClass": "Bullet",
+        "scriptGuid": "7fc99efcfc7b54c12ebac8ad9f195f42",
+        "script": "Scripts/Assembly-CSharp/Bullet_pea_jala.cs",
+        "scriptSha256": "6e39b4461156a4852cbaca63e5aebc7d66b6fb06bf54ac3b95c7c7c6b7ec84a3",
+        "scriptMetaSha256": "5da0fe77bea1cd1dc4b770435727c0a8e96c348fbd036454f2d2f385c642ea40",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_pea_jala",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/175",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "199b64abd8effd9c5fd382802b71fc5b2d383f48a94f08771809803067fb65d7",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_pea_jala",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07587729999795556
+}

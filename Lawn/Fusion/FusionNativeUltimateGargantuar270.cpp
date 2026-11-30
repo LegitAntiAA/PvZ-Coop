@@ -102,7 +102,7 @@ bool Crash(Zombie* z,NativeUltimateGarg270NodeQuery node)
     {const auto kind=GetNativePlantData(p)->kind;bool caltrop=false,nut=false;int level=0;
      if(!TryGetSpecialZombie269SourcePlantTraits(kind,caltrop,nut,level))continue;
      const auto hit=PlanFusionUltimateGarg270PlantHit(kind,kind==251||kind==255,nut,level);
-     if(hit==FusionUltimateGarg270PlantHit::Crush)p->Squish();
+     if(hit==FusionUltimateGarg270PlantHit::Crush)p->Squish(z);
      else if(hit!=FusionUltimateGarg270PlantHit::Ignore)ApplyNativeSourcePlantDamage(p,hit==FusionUltimateGarg270PlantHit::Damage500?500:1000,0);}
     std::vector<ZombieID> zombies;Zombie* q=nullptr;while(z->mBoard->IterateZombies(q))if(Target(z,q)&&Touch(a,q->GetZombieRect()))zombies.push_back(z->mBoard->ZombieGetID(q));
     for(auto id:zombies)if((q=z->mBoard->ZombieTryToGet(id))&&Target(z,q))q->TakeDamage(1800,1U); // Source Shieldless4.

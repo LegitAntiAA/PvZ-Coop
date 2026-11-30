@@ -1,3 +1,10 @@
+﻿#include "FusionNativeReactive41.h"
+#include "../GridItem.h"
+#include "FusionNativePortal41.h"
+#include "FusionPlantKind41Rules.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionNativeShooterTiming.h"
+#include "../Plant.h"
 #include "FusionNativeMoney.h"
 #include "FusionNativeGeneratedLobber41.h"
 #include "FusionGeneratedLobber41Rules.h"
@@ -38,6 +45,14 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==71)return EnsureNativeLobberEffect41(b,55)&&EnsureNativeLobberEffect41(b,60);
+ if(k==174)return EnsureNativeSourceEffect269(b,125);
+ if(k==223)return EnsureNativeSourceEffect269(b,27);
+ if(k==211)return EnsureNativeSourceEffect269(b,116);
+ if(k==157)return EnsureNativeLobberEffect41(b,0);
+ if(k==219)return EnsureNativeSourceEffect269(b,27);
+ if(k==221)return EnsureNativeSourceEffect269(b,44);
+ if(k==103)return EnsureNativeLobberEffect41(b,55);
  if(!WideLobber41Kind(k))return EnsureNativeLobberProjectileEffects41(b,k);
  //44 already has exact source4.1 resource parity.67/70/71 deliberately retain
  // their concrete native cabbage/melon particle visual in this main port.
@@ -47,7 +62,7 @@ bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 }
 void SpawnWideLobberEffect41(Board* b,uint16_t source,float x,float y,int order,bool broadcast)
 {
- if(source==44){(void)SpawnNativeSourceEffect269(b,44,x,y,order,broadcast);return;}
+ if(source==116||source==27||source==125||source==44){(void)SpawnNativeSourceEffect269(b,source,x,y,order,broadcast);return;}
  if(source==67||source==70||source==71){
   const auto native=source==67?PARTICLE_CABBAGE_SPLAT:PARTICLE_MELONSPLASH;
   b->mApp->AddTodParticle(x,y,order,native);if(broadcast)LawnNet::NetBroadcastParticle(b->mApp,x,y,order,native);return;
@@ -84,10 +99,10 @@ struct LobberOps41 {
  int Base()const{return base;}
  int PoisonDamage(int factor)const{return GeneratedLobber41PoisonDamage(base,GetNativePoisonLevel(Z(true)),factor);}
  int FrozenDamage()const{return Z(true)&&Z(true)->mIceTrapCounter>0?int(int64_t(base)*4):base;}
- bool Gather(std::vector<Ref41>& all)const
+ bool Gather(std::vector<Ref41>& all,double radius=1.5,double sourceDown=.5)const
  {
   if(!P())return false;all.clear();Zombie* z=nullptr;
-  const double px=kFusionLobberPixelsX,py=GetNativeFusionPixelsY(board),cy=y+.5*py;
+  const double px=kFusionLobberPixelsX,py=GetNativeFusionPixelsY(board),cy=y+sourceDown*py;
   while(board->IterateZombies(z))
   {
    if(z->mDead)continue;const auto* source=GetNativeSourceZombieData(z);
@@ -97,9 +112,9 @@ struct LobberOps41 {
    if(!QueryNativeMiasmaRootCollider41(z,points,count,active))return false;
    if(!active)continue;
    for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-x)/px);points[i].y=float((points[i].y-cy)/py);}
-   bool touches=false;if(!TryMiasmaCirclePolygon41(0,0,1.5,{points.data(),count},touches))return false;
+   bool touches=false;if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},touches))return false;
    if(touches){all.push_back({board->mZombies.DataArrayGetID(z),z->mNetId});
-    if(kind!=70&&all.size()==kGeneratedLobber41OverlapCapacity)break;}
+    if(kind!=70&&kind!=174&&kind!=219&&kind!=223&&all.size()==kGeneratedLobber41OverlapCapacity)break;}
   }
   return true;
  }
@@ -121,12 +136,22 @@ struct LobberOps41 {
    auto* z=Z();if(!z)return false;int raw=base;
    if(kind>=61&&kind<=64){raw=PoisonDamage(20);if(raw<0)return false;}
    if(kind==60){if(z->mIceTrapCounter>0&&base>(std::numeric_limits<int>::max)()/4)return false;raw=FrozenDamage();}
-   if(!CheckTarget(z,profile->damageType,raw))return false;
-   if(kind==86&&!CanApplyNativeSource41Jala(z))return false;
-   if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
+   if(kind!=174&&kind!=221&&kind!=223&&!CheckTarget(z,profile->damageType,raw))return false;
+   if(kind==221&&!CanApplyNativeSource41Jala(z))return false;
+   if(kind==221&&FusionZombieControlPolicy41(GetNativeSourceZombieData(z)->kind,FusionControlOperation41::Buttered)==FusionControlVirtual41::Held)return false;
+   if(kind==157&&GetNativeProjectileData(P())->effectVariant&&!NativeSource41ZombieIsSmall(z)&&!CanApplyNativeSource41ZombieBeSmall(z,.7f))return false;
+   if((kind==86||kind==211)&&!CanApplyNativeSource41Jala(z))return false;
+   if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==211||kind==157){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
     const auto* source=GetNativeSourceZombieData(z);if(!source||!QueryNativeSource41ArmorFacts(z,facts))return false;
     facts.secondType=0;if(!TryPlanGarlic177ImpactSound41(source->kind,facts,sound))return false;}
   }
+  if(kind==223&&!DoomMelonReady())return false;
+  if(kind==174||kind==219){std::vector<Ref41> all;if(!Gather(all))return false;
+   for(auto ref:all)if(auto*z=Z(ref);z&&WideGround(z)){
+    if(!CheckTarget(z,1,kind==219?base/3:base))return false;
+    if(kind==174&&!CanSetNativeSourcePortaled41(z,1.5f))return false;
+   }}
+  if(kind==221&&!CanApplyNativeSourceJala41(board,row,base,report))return false;
   // Validate capabilities before the first primary side effect. The source
   // overlap list itself is queried AGAIN at Splash, after primary callbacks.
   if(profile->splashMode!=255)
@@ -210,6 +235,116 @@ struct LobberOps41 {
    if(mode==1)ApplyNativeFusionButter(z,int(butter*100),true);
    else if(mode==2)(void)AddNativePoisonLevel41(z);
    else if(mode==3&&Playing())ApplyNativeAction266Jalaed(z,true);
+  }
+ }
+ bool BigBombTarget(const Zombie*z)const
+ {if(!z||z->mMindControlled||std::abs(z->mRow-row)>2)return false;
+  switch(GetNativeFusionZombieStatus(z)){case 1:case 7:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}}
+ bool DoomMelonUsesPit(int& col)const
+ {
+  col=board->PixelToGridX(int(x),int(y));if(!board->IsValidGridCell(col,row)||board->IsPoolSquare(col,row))return false;
+  GridItem*g=nullptr;while(board->IterateGridItems(g))if(!g->mDead&&g->mGridItemType==GRIDITEM_CRATER&&g->mGridX==col&&g->mGridY==row)return false;
+  return true;
+ }
+ bool DoomMelonReady()const
+ {
+  if(hasTarget)return true; // Source target contact is deliberately not a blast.
+  int col=0;if(DoomMelonUsesPit(col))return CanApplyNativeSourceDoom41(board,x,y,col,row,true,false,base,report);
+  if(!board->IsValidGridCell(col,row))return false;
+  std::vector<Ref41> all;if(!Gather(all,enhanced?2:1.5,-.7))return false;
+  for(auto r:all)if(auto*z=Z(r);BigBombTarget(z)&&!CanApplyNativeSourceTypedDamage41(z,10,base/18,report,false))return false;
+  return true;
+ }
+ void DoomMelon()
+ {
+  if(!Playing())return;int col=0;
+  if(DoomMelonUsesPit(col)){
+   if(ApplyNativeSourceDoom41(board,x,y,col,row,true,false,base,report)&&Same())
+    (void)SetNativeSourceCraterEmbered41(board,col,row,true);
+   return;
+  }
+  Effect(27);std::vector<Ref41> all;if(!Gather(all,enhanced?2:1.5,-.7))return;
+  for(auto r:all){if(!Playing())return;if(auto*z=Z(r);BigBombTarget(z))ApplyNativeSourceTypedDamage41(z,10,base/18,report,false);}
+  Sound(70,1);
+ }
+ bool WideGround(const Zombie*z)const
+ {const int status=GetNativeFusionZombieStatus(z);return status!=3&&status!=44&&
+  (status<9||status>24||status==11||status==14||status==15||status==17||status==18||status==19||status==22);}
+ void FireCabbageChildren()
+ {
+  auto*p=P();if(!p||!Playing()||GetNativeProjectileData(p)->sourceBulletStatus41!=0)return;
+  auto*z=Z(true);if(!z)return;
+  float zx=0,zy=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",zx,zy))return;
+  const int centerCol=board->PixelToGridX(int(zx),int(zy)),sourceRow=row;
+  const float originalBaseline=p->mPosY+20;
+  // Source loops rows before columns; every valid cell gets one literal .8s
+  // throw with zero target velocity, childStatus9 and raw/3. No RNG here.
+  for(int dr=-1;dr<=1;++dr)for(int dc=-1;dc<=1;++dc){
+   if(!Playing())return;const int r=sourceRow+dr,c=centerCol+dc;if(!board->IsValidGridCell(c,r))continue;
+   const float baseline=originalBaseline+float(board->GridToPixelY(c,r)-board->GridToPixelY(c,sourceRow));
+   FusionLobberLaunch launch;const FusionLobberPoint spawn{x,y-.3*GetNativeFusionPixelsY(board)};
+   const FusionLobberPoint destination{double(board->GetCellCenterX(c,r)),double(board->GridToPixelY(c,r)+50)};
+   if(!TryMakeFusionLobberVelocityLaunch(spawn,destination,{},.8,nullptr,launch,GetNativeFusionPixelsY(board)))continue;
+   auto*child=EmitNativeSource41LobberChild(board,r,baseline,launch,211,base/3,report);
+   if(child)if(auto*d=GetNativeProjectileData(child))d->sourceBulletStatus41=9;
+   // Source changes ONLY child0.localScale to.5. The root collider stays the
+   // real211 shape; exact child visual override is deferred with presentation.
+  }
+ }
+ void SmallCabbagePrefix()
+ {
+  if(!Playing())return;auto*z=Z();if(!z)return;auto*d=GetNativeProjectileData(P());
+  // Actual private bool160 remembers that this projectile touched a small
+  // victim. It is the existing157 effectVariant0/1 wire projection.
+  if(NativeSource41ZombieIsSmall(z))d->effectVariant=1;
+  else if(d->effectVariant)ApplyNativeSource41ZombieBeSmall(z,.7f);
+ }
+ void SuperMelonChildren()
+ {
+  auto*p=P();if(!p||!Playing())return;
+  const int chance=GetNativeProjectileData(p)->effectVariant?2:4;
+  const float baseY=p->mPosY+20,gravity=p->mAccZ,vx=p->mVelX,vz=p->mVelZ;
+  const int outputRow=targetRow;
+  FusionLobberLaunch a;a.spawn={x,y-.3*GetNativeFusionPixelsY(board)};a.accelerationY=gravity;
+  a.velocityX=vx*.5f;a.velocityY=-std::abs(vz)*.5f;
+  auto*first=EmitNativeSource41LobberChild(board,outputRow,baseY,a,70,80,report);
+  if(first)GetNativeProjectileData(first)->melonEnhanced=enhanced;
+  if(!Playing())return;
+  const bool butter=Sexy::Rand(chance)==0;
+  a.velocityX=vx*.3f;a.velocityY=-std::abs(vz)*.3f;
+  auto*second=EmitNativeSource41LobberChild(board,outputRow,baseY,a,butter?67:66,butter?160:140,report);
+  if(second)GetNativeProjectileData(second)->melonEnhanced=enhanced;
+ }
+ void PortalMelon()
+ {
+  if(!Playing())return;std::vector<Ref41> all;if(!Gather(all))return;
+  all.erase(std::remove_if(all.begin(),all.end(),[&](Ref41 r){auto*z=Z(r);return !z||!WideGround(z)||z->mMindControlled||std::abs(z->mRow-row)>1;}),all.end());
+  // Actual FirstOrDefault(z=>z.HasBuff(5)) must exist before spreading Portal.
+  bool any=false;for(auto r:all)if(auto*z=Z(r);z&&NativeSourcePortaled41(z)){any=true;break;}
+  int left=enhanced?6:3;
+  if(any)for(auto r:all){if(!Playing())return;if(auto*z=Z(r))SetNativeSourcePortaled41(z,1.5f);if(left--<=0)break;}
+  for(auto r:all){if(!Playing())return;if(auto*z=Z(r))ApplyNativeSourceProjectileDamage41(P(),z,1,base,report,false);}
+ }
+ void DoomCabbage()
+ {
+  if(!Playing())return;const auto*z=Z(true);const auto*a=GetNativeZombieActionData(z);
+  const bool ember=a&&a->sourceEmberActive41;Effect(27);if(!ember)return;
+  std::vector<Ref41> all;if(!Gather(all))return;
+  // B01920 contains Abs(0), not a row-distance test. Source layer filtering
+  // remains in Gather; never insert a new adjacency/HP-derived predicate.
+  for(auto r:all){if(!Playing())return;auto*q=Z(r);if(!q||r.uid==target.uid||!WideGround(q))continue;
+   ApplyNativeSourceProjectileDamage41(P(),q,1,base/3,report,false);}
+ }
+ void JalaRow()
+ {
+  if(!Playing())return;const int plantsRow=hasTarget?targetRow:row;
+  if(!ApplyNativeSourceJala41(board,row,base,report)||!Playing())return;
+  struct PlantRef {uint32_t uid,token;uint16_t id;};std::vector<PlantRef> plants;Plant*q=nullptr;
+  while(board->IteratePlants(q)){const auto*d=GetNativePlantData(q);if(!q->mDead&&q->mIsOnBoard&&q->mRow==plantsRow&&d)plants.push_back({board->mPlants.DataArrayGetID(q),d->instanceToken,q->mNetId});}
+  for(const auto&r:plants){if(!Playing())return;q=board->mPlants.DataArrayTryToGet(r.uid);const auto*d=GetNativePlantData(q);
+   if(!q||q->mDead||q->mNetId!=r.id||!d||d->instanceToken!=r.token)continue;
+   uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(q,tags)||!(tags&(1u<<18)))continue;
+   AddNativeSourceJalaCornLease41(q,SourceIsUltiPlant41(d->kind)&&GetNativeProjectileData(P())->sourceBulletStatus41!=9?3.f:6.f);
   }
  }
  void Retire(){if(auto* p=P())p->Die();}

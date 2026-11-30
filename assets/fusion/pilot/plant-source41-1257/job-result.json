@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1257,
+  "role": "runtime",
+  "prefab": "Resources/Plants/WallNut/StarNut/StarNutprefab.prefab",
+  "output": "models/92dcc722f51a53e22e1c9eac",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 7
+  },
+  "status": "StrictArt",
+  "modelSha256": "17730cba8c8c1f54eb1506f6bc56f0477dabaad67e20122c00555919ab26b274",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 9,
+  "sprites": 7,
+  "clips": 2,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 0.45035970001481473
+}
