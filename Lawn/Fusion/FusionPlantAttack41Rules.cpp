@@ -26,7 +26,7 @@ int Damage(const SourcePlantAttack41State& s)
 }
 bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add)
 {
-    if(!Finite(value)||(key!=48&&key!=54))return false;
+    if(!Finite(value)||(key!=48&&key!=54&&key!=27))return false;
     if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
     unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
     if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
@@ -49,25 +49,26 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
 {
     if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PeaScaredy1425)||s.baseDamage<0||s.damage<0||
        !Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
-       s.damageCount>2||s.jalaRemaining.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
+       s.damageCount>s.damageEntries.size()||s.jalaRemaining.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
        !SourceShooterParent41StateValid(s.parent)||(!Mutable(s)&&!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)
         return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.attributeSpeed==0&&s.countdown==0&&
             !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&s.damageEntries[0].key==0&&s.damageEntries[0].value==0&&
-            s.damageEntries[1].key==0&&s.damageEntries[1].value==0&&s.jalaRemaining.empty();
+            s.damageEntries[1].key==0&&s.damageEntries[1].value==0&&s.damageEntries[2].key==0&&s.damageEntries[2].value==0&&s.jalaRemaining.empty();
     if(Mutable(s)){if(s.interval<=0||!s.baseDamage)return false;}
     else if(s.interval!=0||s.speedAdder!=0||s.attributeSpeed!=0||s.countdown!=0||s.selfSpeedPresent||s.selfSpeed!=0||s.shootSpeedWritten||s.shootSpeed!=0)return false;
     if(s.shootSpeedWritten?s.shootSpeed<1:s.shootSpeed!=0)return false;
     if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.selfSpeedPresent||s.selfSpeed!=0||s.speedAdder!=0||s.attributeSpeed!=(Mutable(s)?1.f:0.f)))return false;
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
     if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
-    bool seen48=false,seen54=false;
-    for(unsigned i=0;i<2;++i)
+    bool seen48=false,seen54=false,seen27=false;
+    for(unsigned i=0;i<s.damageEntries.size();++i)
     {
         const auto& e=s.damageEntries[i];if(!Finite(e.value))return false;
         if(i>=s.damageCount){if(e.key||e.value!=0)return false;continue;}
         if(e.key==48){if(seen48||e.value!=float(s.jalaRemaining.size())*.5f)return false;seen48=true;}
         else if(e.key==54){if(seen54||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;seen54=true;}
+        else if(e.key==27){if(seen27||e.value<0||e.value>.6000001f)return false;seen27=true;}
         else return false;
     }
     if(!seen48&&!s.jalaRemaining.empty())return false;
@@ -83,6 +84,8 @@ bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy policy,int damag
     else if(interval!=0||countdown!=0)return false;
     return Finalize(s,out);
 }
+bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State& s,float value)
+{if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||value<0||value>.6000001f)return false;auto next=s;return ModifyDamage(next,27,value,false)&&Finalize(next,s);}
 bool TrySource1425Shot41(SourcePlantAttack41State& s,SourceAttackEmission41& out)
 {
     if(!SourcePlantAttack41StateValid(s)||s.policy!=SourcePlantAttack41Policy::PeaScaredy1425)return false;
@@ -149,18 +152,18 @@ bool Source1425CapturedDamage41(uint16_t kind,int damage,uint8_t fire,int report
     if(report==-1&&!stamped)return false;
     if(kind==0)
     {
-        if(fire==0)return report==1425?(damage>=20&&damage<=655400):damage==20;
+        if(fire==0)return report==1425?(damage>=20&&damage<=655412):damage==20;
         if(!stamped)return false;
-        if(fire==1)return damage>=40&&damage<=655420;
-        if(fire==2)return report==1425?(damage>=50&&damage<=655450):
-            damage==50||(damage>=70&&damage<=655450);
-        if(fire==3)return report==1425?(damage>=50&&damage<=655490):
-            damage==50||damage==60||(damage>=70&&damage<=655490);
+        if(fire==1)return damage>=40&&damage<=655432;
+        if(fire==2)return report==1425?(damage>=50&&damage<=655462):
+            damage==50||(damage>=70&&damage<=655462);
+        if(fire==3)return report==1425?(damage>=50&&damage<=655502):
+            damage==50||damage==60||(damage>=70&&damage<=655502);
         return false;
     }
     if(fire||!stamped)return false;
-    if(kind==15)return report==1425?(damage>=20&&damage<=655400):damage==20;
-    if(kind==97)return report==1425?(damage>=40&&damage<=1310800&&!(damage&1)):damage==40;
+    if(kind==15)return report==1425?(damage>=20&&damage<=655412):damage==20;
+    if(kind==97)return report==1425?((damage>=20&&damage<=655412)||(damage>=40&&damage<=1310824&&!(damage&1))):(damage==20||damage==40);
     return false;
 }
 bool Source1425SearchTarget41(int status,bool controlled)

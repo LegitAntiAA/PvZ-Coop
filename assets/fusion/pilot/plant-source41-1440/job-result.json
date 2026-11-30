@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1440,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ThreePeater/DoomThreePeater/DoomThreePeaterprefab.prefab",
+  "output": "models/1234eeebeda7a97cd0915529",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 37,
+    "4": 37,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 33
+  },
+  "status": "StrictArt",
+  "modelSha256": "59f6b31f97aebfb8f4c725cbbbac4a3997f2b1c2dcbab1a6b41ff10669eda959",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 37,
+  "sprites": 33,
+  "clips": 8,
+  "sourceInputs": 69,
+  "textureLinks": 1,
+  "seconds": 1.4269793001003563
+}

@@ -1,0 +1,35 @@
+{
+  "domain": "zombie",
+  "kind": 47,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SnowZombie.prefab",
+  "output": "models/d5dc93719ad2aa04e30d976a",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "95": 1,
+    "61": 1,
+    "50": 2,
+    "114": 2,
+    "212": 17,
+    "198": 5,
+    "199": 5,
+    "58": 1,
+    "331": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "5c3e4b50927dbbc69eb5e91b5a6ba337c1c723072629f86a7031777624795bc7",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 24,
+  "sprites": 17,
+  "clips": 4,
+  "sourceInputs": 53,
+  "textureLinks": 1,
+  "seconds": 0.8303177000489086
+}

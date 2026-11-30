@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1275,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Blover/DoomBlover/DoomBloverprefab.prefab",
+  "output": "models/6276a36e0ef72e2b26e430f3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 8,
+    "4": 8,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 7
+  },
+  "status": "StrictArt",
+  "modelSha256": "7e640a7f72186fceeee54725dd68e5d28c7ca28d7823a3b74f14490a010d66ff",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 8,
+  "sprites": 7,
+  "clips": 3,
+  "sourceInputs": 29,
+  "textureLinks": 1,
+  "seconds": 1.2941750001627952
+}

@@ -313,7 +313,7 @@ bool CanSpawnNativeGrassZombie284(Board* b,uint16_t kind,std::string* error)
             (Sexy::SOUND_GRASSSTEP<0||Sexy::SOUND_POLEVAULT<0||!FxReady(b,23,error)))return false;
         if(FusionDayZombie273Doll(dependency)&&FusionUsesSource41Zombie(dependency))
         {if(!EnsureNativeNpc41Effect(b,11,error))return false;}
-        else if((FusionDayZombie273Doll(dependency)||dependency==6)&&!FxReady(b,11,error))return false;
+        else if((FusionDayZombie273Doll(dependency)||dependency==6||(FusionUsesSource41Zombie(dependency)&&FusionDancePole343Kind(dependency)))&&!FxReady(b,11,error))return false;
         if(dependency==100&&!FxReady(b,0,error))return false;
         if(dependency==101&&!FxReady(b,10,error))return false;
         if(dependency==102&&!FxReady(b,16,error))return false;

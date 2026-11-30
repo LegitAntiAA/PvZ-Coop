@@ -63,7 +63,8 @@ bool SourceStarEmit41(Plant* plant,size_t index)
     char path[]="Shoot1";path[5]=char('1'+index);std::array<float,6> pose;if(!GetNativeSourcePlantNodeTransform(plant,path,pose))return false;
     const float angle=std::atan2(-pose[1],pose[0]),x=pose[4],y=pose[5];const uint8_t way=index==2?6:5;
     auto*q=b->AddProjectile(int(x-20),int(y-20),plant->mRenderOrder-1,plant->mRow,PROJECTILE_PEA);if(!q)return false;
-    NativeProjectileData data;data.kind=profile->projectile;data.damage=stats->damage;data.specialType=index==2?9:2;
+    int raw=0;if(!GetNativeSourceAttackDamage41(plant,raw)){q->Die();return false;}
+    NativeProjectileData data;data.kind=profile->projectile;data.damage=raw;data.specialType=index==2?9:2;
     q->mProjectileType=PROJECTILE_STAR;q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
     q->mVelX=float(6*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-6*std::sin(angle)*GetNativeFusionPixelsY(b)*.01);q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;
     q->mX=int(q->mPosX);q->mY=int(q->mPosY);q->mDamageRangeFlags=plant->GetDamageRangeFlags(WEAPON_PRIMARY);

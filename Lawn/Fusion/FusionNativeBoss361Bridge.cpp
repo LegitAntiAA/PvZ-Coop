@@ -94,7 +94,7 @@ Reanimation* Clock(Zombie* z,uint8_t layer)
 bool LayerActive(Zombie* z,uint8_t layer)
 {const auto* s=GetNativeBoss361State(z);return s&&(layer!=1||s->view.rvVisible);}
 bool Defined(Board*,std::span<uint16_t> out,uint16_t& count)
-{constexpr uint16_t genuineLoaded[]={0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49};uint16_t n=0;for(uint16_t k:genuineLoaded){if(n>=out.size())return false;out[n++]=k;}count=n;return true;}
+{constexpr uint16_t genuineLoaded[]={0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49};uint16_t n=0;for(uint16_t k:genuineLoaded){if(n>=out.size())return false;out[n++]=k;}if(FusionUsesSource41Zombie(44)||FusionUsesSource41Zombie(46)){if(n>=out.size())return false;out[n++]=112;}count=n;return true;}
 bool Facts(Zombie* z,NativeBoss361Facts& f)
 {
  const auto* d=GetNativeSourceZombieData(z);const auto* s=GetNativeBoss361State(z);const auto* room=GetNativeBossRoom366(z->mBoard);if(!d||!s||!room)return false;
@@ -121,7 +121,7 @@ bool BallRequest(Zombie* z,const FusionBoss361View& v,FusionSourceObstacle313Spa
 {float land=0;const auto* room=GetNativeBossRoom366(z->mBoard);return room&&Node(z,"Zombie_boss_jaw",x,y)&&TargetGround(z,v.targetRow,x,land)&&
  MakeNativeBossBall366Request(z,v.ballType,v.targetRow,x,y,land,room->fastBoard,Board::MakeRenderOrder(RENDER_LAYER_ZOMBIE,v.targetRow,0),request,error);}
 bool ChildPool(Board* b,bool boss2,std::vector<uint16_t>& out)
-{uint16_t defined[99]{},pool[99]{},n=0,count=0;if(!Defined(b,defined,n)||!FusionBoss361BuildChildPool(boss2,std::span(defined,n),pool,count))return false;out.assign(pool,pool+count);return !out.empty();}
+{uint16_t defined[99]{},pool[99]{},n=0,count=0;if(!Defined(b,defined,n)||!(FusionUsesSource41Zombie(boss2?46:44)?FusionBoss361BuildSource41Pool(std::span(defined,n),pool,count):FusionBoss361BuildChildPool(boss2,std::span(defined,n),pool,count)))return false;out.assign(pool,pool+count);return !out.empty();}
 bool Ensure(Board* b,uint16_t kind,std::string* error)
 {
  if(!World(b,kind)||GetNativeSourceZombieCarrier(kind)!=ZOMBIE_BOSS||!EnsureNativeSourceZombieVisuals(b,kind,error)||!EnsureNativeBossRoom366(b,error))return false;

@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 217,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperDancePolZombie.prefab",
+  "output": "models/a2eecd8545d98db62b3119f7",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 26,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "ffc848650e8075f08df9cfe07afe8377d07196356354d0578c28f869faef29b2",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 29,
+  "sprites": 26,
+  "clips": 6,
+  "sourceInputs": 67,
+  "textureLinks": 1,
+  "seconds": 1.5114595000632107
+}

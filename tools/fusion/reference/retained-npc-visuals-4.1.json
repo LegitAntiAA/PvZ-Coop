@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "kind": 26,
+      "package": "zombie313-26",
+      "modelSha256": "ffb94947fdf0533fa1289e7a3ae419a0db7583929416e922592a0a4c192f7a3a",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 28,
+      "package": "zombie313-28",
+      "modelSha256": "763ba0f3a71857e4e5efc3c2612c6535858a270e16d289a24f5f8415cfb059f1",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 32,
+      "package": "zombie313-32",
+      "modelSha256": "1df30c789b33990b1113cbef3d3628529da3ed77e1835cfccbe2a67ecf8dc259",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 34,
+      "package": "zombie313-34",
+      "modelSha256": "322d0eed80ce5efca969ee4c9fa43ff0923b8093ac7537a8ed27799f9fc89c61",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 43,
+      "package": "zombie313-43",
+      "modelSha256": "8ec1d5752254e51b8b40cd896c25590aeeb33380c54691277308fa5ea82513ca",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 44,
+      "package": "zombie361-44",
+      "modelSha256": "8e8a968eeb084b40d88f4be25cdb3ba898ec2f65dcc0f2aee4921575503e0532",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 45,
+      "package": "zombie313-45",
+      "modelSha256": "a43211435d15302af2ea05414c051c7b89a956ae9a867897ae17b34ce1252334",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 46,
+      "package": "zombie361-46",
+      "modelSha256": "b8dffe2302fff1e22610e3dddd7b5b9748ebc3075c0fe2465f5cbb5556c460a3",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 49,
+      "package": "zombie363-49",
+      "modelSha256": "19d3799af8f766a635516ed5cec8d7c61be8bbb03531486b22d152d6e22ea786",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 104,
+      "package": "zombie270-104",
+      "modelSha256": "7c6f7e865eb6b65b18867ef5984aaa11ad642edc4eef16fc672a3c98afc1c061",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 109,
+      "package": "zombie-batch-109-native22",
+      "modelSha256": "67ba3ec48a6b75bd297719f9d1d1119c315a363f16323e9a08c9771fdfaedc20",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 111,
+      "package": "zombie-batch-111-native22",
+      "modelSha256": "2bc66a468c651c183e53710e358537a69597a8619e538f13e3455ac4fa0fb02c",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 117,
+      "package": "zombie363-117",
+      "modelSha256": "00565d4b45d13e7d6e47a107f1b924ff5334641eb4de22417c8a68915a74d803",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 202,
+      "package": "zombie351-202",
+      "modelSha256": "3fc405ca7cf90f03ad3df77c81e972d942a0651700c5b7cc0e0da96c3736a744",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 203,
+      "package": "zombie313-203",
+      "modelSha256": "2554211c8a21540f340b81fa4c5844e92152f02ee0bb31dc1cee178435e8f3c4",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 204,
+      "package": "zombie351-204",
+      "modelSha256": "daba6b4a22909450d7aa919ee04461304534e5d9712c56fa6555dac198e59489",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 206,
+      "package": "zombie351-206",
+      "modelSha256": "221d8d6650e69067f54cc1e0cef0dc2f57772b5a93ca87cf12b416f93d245df5",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 209,
+      "package": "zombie363-209",
+      "modelSha256": "c8247f2a6b954d0c55b36572e942f61ee01e052eb3980eb8428f0b34daf0a087",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 212,
+      "package": "zombie313-212",
+      "modelSha256": "22e90227a3a08c8ab1e711f31adcef64fb32f9828eaf38f4481fbf9b3f013239",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    },
+    {
+      "kind": 214,
+      "package": "zombie343-214",
+      "modelSha256": "6c02a4a6e1e45aa495cc4246dec537a0cf79089d3e70271e9a4148e732a067c3",
+      "reason": "Existing native model of the same actor retained; new source model binding incomplete. Gameplay admission does not claim updated visual parity."
+    }
+  ]
+}

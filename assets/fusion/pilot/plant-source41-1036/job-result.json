@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1036,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/SmallIceShroom/SmallIceShroomprefab.prefab",
+  "output": "models/c7702b318244f449d9a56266",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "c753fe6d2dd20bb2fc38e2d3ce933d1168b9e0ee516295dc185c331dcf39940a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 1.1798799999523908
+}

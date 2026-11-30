@@ -1,0 +1,31 @@
+{
+  "domain": "plant",
+  "kind": 1066,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/SuperKelp/SuperKelpprefab.prefab",
+  "output": "models/c2ead021edc103eff2941b5c",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 39,
+    "4": 39,
+    "95": 1,
+    "61": 1,
+    "114": 1,
+    "50": 1,
+    "331": 2,
+    "210": 1,
+    "212": 26
+  },
+  "status": "StrictArt",
+  "modelSha256": "6b68338aceff1d6f270860c25c003e2d4c2f0d4fa7da98c3571a3ed0ce9257df",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 39,
+  "sprites": 26,
+  "clips": 4,
+  "sourceInputs": 85,
+  "textureLinks": 3,
+  "seconds": 2.7049157000146806
+}

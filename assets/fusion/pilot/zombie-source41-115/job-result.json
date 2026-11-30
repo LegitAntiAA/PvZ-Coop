@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 115,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SquashZombie.prefab",
+  "output": "models/72923fc669f4be897ac524bb",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 20,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "d216dfa7dd0e488bd054fa36f778c057eab05eb870dc05457da67f87b6eb2faa",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 24,
+  "sprites": 20,
+  "clips": 3,
+  "sourceInputs": 55,
+  "textureLinks": 3,
+  "seconds": 0.4124090000987053
+}

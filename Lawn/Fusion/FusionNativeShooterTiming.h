@@ -23,6 +23,9 @@ bool DispatchNativeShooterEvents(Plant* plant);
 bool InitializeNativeSourceAttack41(Plant*,SourcePlantAttack41Policy,float actualInitialCountdown);
 struct SourceAttack41View {int damage=0;float interval=0,speedAdder=0,attributeSpeed=0,countdown=0;bool shootSpeedWritten=false;float shootSpeed=0;};
 bool QueryNativeSourceAttack41(const Plant*,SourceAttack41View&);
+// Capture actual current source attack at emission, including key27/Jala/self modifiers.
+bool GetNativeSourceAttackDamage41(const Plant*,int& damage);
+bool SetNativeSourceAttackModifier27_41(Plant*,float value);
 bool PrepareNativeSource930Shot41(Plant*,SourceAttackEmission41&);
 bool PrepareNativeSource1425Shot41(Plant*,SourceAttackEmission41&);
 bool ApplyNativeSource1425Scared41(Plant*);
@@ -66,6 +69,9 @@ bool AdvanceNativeSourceShooterFixed41(Plant*,float fixedDelta,bool sourceActive
 // Ordinary1425 built-in consumer. Requires real source BoardTag query below;
 // no mode/defaultzero is a substitute. Root's immutable-campaign adapter owns it.
 bool TryQueryNativeSourceScaredyDream41(const Board*,bool&); // Exact unregistered mode0/Day0 path candidate; Root review required.
+bool IsNativeSource930Plant41(const Plant*);
+bool InitializeNativeSource930Plant41(Plant*);
+bool UpdateNativeSource930Plant41(Plant*);
 bool IsNativeSource1425Plant41(const Plant*);
 bool CanCreateNativeSource1425Plant41(Board*);
 bool InitializeNativeSource1425Plant41(Plant*);

@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 218,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/UltimateFootballDrown.prefab",
+  "output": "models/67d569af850404569a9fb691",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 35,
+    "4": 35,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 33
+  },
+  "status": "StrictArt",
+  "modelSha256": "1e2564b2bf9cd3b020b24a26c3c43c3ced49b648c7d2388903f1be3cbe0b5db3",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 35,
+  "sprites": 33,
+  "clips": 6,
+  "sourceInputs": 85,
+  "textureLinks": 1,
+  "seconds": 1.2932239999063313
+}

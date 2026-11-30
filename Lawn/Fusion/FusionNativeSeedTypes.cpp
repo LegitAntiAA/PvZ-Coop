@@ -1,3 +1,4 @@
+#include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceReactive41Rules.h"
 #include "FusionSourceCaltrop41Rules.h"
 #include "FusionNative.h"
@@ -13,6 +14,14 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&SourceBamboo41Kind(kind))return SEED_WALLNUT;
+    if(FusionUsesSource41Plant(kind)&&SourceBlover41PulseKind(kind))return SEED_BLOVER;
+    if(FusionUsesSource41Plant(kind)&&SourceContactMine41Kind(kind))return SEED_POTATOMINE;
+    if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
+    if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
+    if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
+    if(FusionUsesSource41Plant(kind)&&SourceDoomShooter41MainKind(kind))return kind==1440?SEED_THREEPEATER:SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&(kind==930||kind==972))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceMine41Kind(kind))return SEED_POTATOMINE;
     if(FusionUsesSource41Plant(kind)&&SourceIceInstant41Kind(kind))return SEED_ICESHROOM;
     if(FusionUsesSource41Plant(kind)&&FindSourceCaltrop41Profile(kind))return SourceCaltrop41Rock(kind)?SEED_SPIKEROCK:SEED_SPIKEWEED;

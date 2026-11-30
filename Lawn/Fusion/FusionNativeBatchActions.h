@@ -33,8 +33,10 @@ void ApplyNativeBatchDoomAt(Board* board,float nativeShadowX,float nativeShadowY
     int damage=1800,bool setPit=true,bool iceDoom=false);
 // Source41 synchronous ordinary-world continuation; callers preflight before
 // retiring their source actor. Explicit reportType is never inferred from UID.
-bool CanApplyNativeSourceJala41(Board*,int row,int raw,int reportType);
-bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType);
+// Ephemeral source Action<Zombie> continuation. No world state/clock/VM.
+struct NativeSourceBlastAfter41 {bool (*ready)(Zombie*,void*)=nullptr;void (*apply)(Zombie*,void*)=nullptr;void* context=nullptr;};
+bool CanApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
+bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType);
 bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType);
 bool HandleNativeBatchPlantEaten(Zombie* zombie, Plant* plant);

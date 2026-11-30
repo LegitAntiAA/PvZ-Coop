@@ -1,0 +1,540 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/bullet/prefabs/Bullet_kelp.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": true,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "Bullet_kelp",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.828495,
+        "y": 0.828495,
+        "z": 0.828495
+      }
+    },
+    {
+      "name": "Shadow",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Shadow",
+      "position": {
+        "x": 0.0,
+        "y": -0.75,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.69774,
+        "y": 0.58145,
+        "z": 2.3258
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/c7abc8f7fa61.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: kelp\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 3325\n    width: 65\n    height: 54\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    e03a2c305a6e54947a07f012da585663: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b337a989bf3489e4fbf4eb635d96123a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 18\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 8\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 070006000500040005000600030005000400000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 8\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 160\n      _typelessdata: 14ae873e713d8a3e000000006666a63e9a9919be000000006666a63ecdcc4c3e000000005c8f823e713d8abe00000000f6285cbe713d8a3e00000000cdcc8cbe713d8abe000000006666a6be8fc2f53d000000006666a6be0ad723be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 3325\n      width: 65\n      height: 54\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 3325}\n    settingsRaw: 67\n    uvTransform: {x: 100, y: 32.5, z: 100, w: 3352}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.325, y: 0.01}\n    - {x: 0.195, y: 0.17}\n    - {x: 0.175, y: 0.26}\n    - {x: -0.005, y: 0.26}\n    - {x: -0.055, y: 0.22}\n    - {x: -0.205, y: 0.16}\n    - {x: -0.315, y: -0.02}\n    - {x: -0.315, y: -0.089999996}\n    - {x: -0.235, y: -0.12}\n    - {x: -0.125, y: -0.22}\n    - {x: -0.085, y: -0.25}\n    - {x: 0.055, y: -0.24}\n    - {x: 0.145, y: -0.25}\n    - {x: 0.175, y: -0.25}\n    - {x: 0.325, y: -0.12}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.26499998569488525,
+            "y": 0.27000001072883606,
+            "z": 0.0,
+            "u": 0.02880859305150807,
+            "v": 0.17504882786306553
+          },
+          {
+            "x": 0.32499998807907104,
+            "y": -0.15000000596046448,
+            "z": 0.0,
+            "u": 0.03173828066792339,
+            "v": 0.18530273452051915
+          },
+          {
+            "x": 0.32499998807907104,
+            "y": 0.20000000298023224,
+            "z": 0.0,
+            "u": 0.03173828066792339,
+            "v": 0.17675781242724042
+          },
+          {
+            "x": 0.2549999952316284,
+            "y": -0.27000001072883606,
+            "z": 0.0,
+            "u": 0.028320312267169356,
+            "v": 0.18823242213693447
+          },
+          {
+            "x": -0.2150000035762787,
+            "y": 0.27000001072883606,
+            "z": 0.0,
+            "u": 0.005371093575377017,
+            "v": 0.17504882786306553
+          },
+          {
+            "x": -0.2750000059604645,
+            "y": -0.27000001072883606,
+            "z": 0.0,
+            "u": 0.0024414059589616954,
+            "v": 0.18823242213693447
+          },
+          {
+            "x": -0.32499998807907104,
+            "y": 0.11999999731779099,
+            "z": 0.0,
+            "u": 5.820766091346741e-10,
+            "v": 0.17871093756548362
+          },
+          {
+            "x": -0.32499998807907104,
+            "y": -0.1599999964237213,
+            "z": 0.0,
+            "u": 5.820766091346741e-10,
+            "v": 0.1855468749126885
+          }
+        ],
+        "indices": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/bullet/bulletspirtes/kelp.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 3325.0,
+        "width": 65.0,
+        "height": 54.0,
+        "yTop": 717.0
+      },
+      "logicalSize": {
+        "width": 65.0,
+        "height": 54.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "84b9c4479de84c042927c400ad02d972",
+      "node": 0,
+      "sortingOrder": 0,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/61db4d594b32.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: plantshadow\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 88\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    b79a0977f249dd948866a2f5a914ba3a: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f4457149938bde4bafd1595cd7cde33, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1beec51383e00000000ae47e13eec51383e00000000ae47e1beec5138be00000000ae47e13eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 88\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 44, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/board/plantshadow.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 88.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 88.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "54d8646a7af89cc468f402b56be3d3ab",
+      "node": 1,
+      "sortingOrder": 0,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "84b9c4479de84c042927c400ad02d972": {
+      "texture": "textures/c7abc8f7fa61.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: kelp\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 3325\n    width: 65\n    height: 54\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    e03a2c305a6e54947a07f012da585663: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b337a989bf3489e4fbf4eb635d96123a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 18\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 8\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 070006000500040005000600030005000400000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 8\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 160\n      _typelessdata: 14ae873e713d8a3e000000006666a63e9a9919be000000006666a63ecdcc4c3e000000005c8f823e713d8abe00000000f6285cbe713d8a3e00000000cdcc8cbe713d8abe000000006666a6be8fc2f53d000000006666a6be0ad723be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 3325\n      width: 65\n      height: 54\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 3325}\n    settingsRaw: 67\n    uvTransform: {x: 100, y: 32.5, z: 100, w: 3352}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.325, y: 0.01}\n    - {x: 0.195, y: 0.17}\n    - {x: 0.175, y: 0.26}\n    - {x: -0.005, y: 0.26}\n    - {x: -0.055, y: 0.22}\n    - {x: -0.205, y: 0.16}\n    - {x: -0.315, y: -0.02}\n    - {x: -0.315, y: -0.089999996}\n    - {x: -0.235, y: -0.12}\n    - {x: -0.125, y: -0.22}\n    - {x: -0.085, y: -0.25}\n    - {x: 0.055, y: -0.24}\n    - {x: 0.145, y: -0.25}\n    - {x: 0.175, y: -0.25}\n    - {x: 0.325, y: -0.12}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.26499998569488525,
+            "y": 0.27000001072883606,
+            "z": 0.0,
+            "u": 0.02880859305150807,
+            "v": 0.17504882786306553
+          },
+          {
+            "x": 0.32499998807907104,
+            "y": -0.15000000596046448,
+            "z": 0.0,
+            "u": 0.03173828066792339,
+            "v": 0.18530273452051915
+          },
+          {
+            "x": 0.32499998807907104,
+            "y": 0.20000000298023224,
+            "z": 0.0,
+            "u": 0.03173828066792339,
+            "v": 0.17675781242724042
+          },
+          {
+            "x": 0.2549999952316284,
+            "y": -0.27000001072883606,
+            "z": 0.0,
+            "u": 0.028320312267169356,
+            "v": 0.18823242213693447
+          },
+          {
+            "x": -0.2150000035762787,
+            "y": 0.27000001072883606,
+            "z": 0.0,
+            "u": 0.005371093575377017,
+            "v": 0.17504882786306553
+          },
+          {
+            "x": -0.2750000059604645,
+            "y": -0.27000001072883606,
+            "z": 0.0,
+            "u": 0.0024414059589616954,
+            "v": 0.18823242213693447
+          },
+          {
+            "x": -0.32499998807907104,
+            "y": 0.11999999731779099,
+            "z": 0.0,
+            "u": 5.820766091346741e-10,
+            "v": 0.17871093756548362
+          },
+          {
+            "x": -0.32499998807907104,
+            "y": -0.1599999964237213,
+            "z": 0.0,
+            "u": 5.820766091346741e-10,
+            "v": 0.1855468749126885
+          }
+        ],
+        "indices": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/bullet/bulletspirtes/kelp.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 3325.0,
+        "width": 65.0,
+        "height": 54.0,
+        "yTop": 717.0
+      },
+      "logicalSize": {
+        "width": 65.0,
+        "height": 54.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "54d8646a7af89cc468f402b56be3d3ab": {
+      "texture": "textures/61db4d594b32.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: plantshadow\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 88\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    b79a0977f249dd948866a2f5a914ba3a: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f4457149938bde4bafd1595cd7cde33, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1beec51383e00000000ae47e13eec51383e00000000ae47e1beec5138be00000000ae47e13eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 88\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 44, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/board/plantshadow.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 88.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 88.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {
+    "shadow": {
+      "path": "Shadow",
+      "x": 0.0,
+      "y": -0.6213712499999999,
+      "relativeToRuntimeRoot": true
+    }
+  },
+  "visualBounds": {
+    "minX": -0.26926086512356995,
+    "maxX": 0.26926086512356995,
+    "minY": -0.70808236864059,
+    "maxY": 0.22369365888878703
+  },
+  "clips": {},
+  "controller": {
+    "states": [],
+    "layers": [],
+    "serializedController": ""
+  },
+  "nonRenderingComponents": [
+    {
+      "typeId": 61,
+      "fileId": 61703437598541787,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0.015661418, y: -0.0071810186}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 0.65, y: 0.54}\n    newSize: {x: 0.28, y: 0.28}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 0.511238, y: 0.5101826}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 114,
+      "fileId": 114884547391421755,
+      "serializedComponent": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 10492a954904511128dcb7b1458b0f3e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  board: {fileID: 0}\n  sortingGroup: {fileID: 0}\n  shadow: {fileID: 0}\n  rb: {fileID: 0}\n  col: {fileID: 0}\n  hitHelper: {fileID: 0}\n  zombieLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  theBulletType: 0\n  minX: 0\n  minY: 0\n  maxX: 0\n  maxY: 0\n  targetZombie: {fileID: 0}\n  targetPlant: {fileID: 0}\n  targetProjectiles: []\n  torchWood: {fileID: 0}\n  from: {fileID: 0}\n  from_zombie: {fileID: 0}\n  fromType: 0\n  blackHole: {fileID: 0}\n  theStatus: 0\n  rogueStatus: 0\n  cannonPos: {x: 0, y: 0}\n  theBulletRow: 0\n  shootByZombie: 0\n  _moveWay: 0\n  hitFilters:\n  _damage: 0\n  hitCount: 0\n  maxHitCount: 0\n  attributeCount: 0\n  indexInArray: 0\n  shootingLevel: 0\n  isLand: 0\n  melonSputter: 0\n  umbrellaed: 0\n  goldMagneted: 0\n  accelerate: 0\n  blocked: 0\n  angularVelocity: 0\n  velocity: {x: 0, y: 0}\n  acceleration: {x: 0, y: 0}\n  moveSpeed: 0\n  trackSpeed: 0\n  normalSpeed: 0\n  magnetNutAngle: 0\n  theExistTime: 0\n  shootingfloat: 0\n"
+    }
+  ],
+  "colliders": [
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61703437598541787,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 0.015661418,
+        "y": -0.0071810186
+      },
+      "size": {
+        "x": 0.511238,
+        "y": 0.5101826
+      }
+    }
+  ],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/board/plantshadow.asset",
+      "sha256": "91df4d53cbbff726a1f7e5ff1810c72f870524148074a1a038a939b27e2af074"
+    },
+    {
+      "path": "Resources/board/plantshadow.asset.meta",
+      "sha256": "f396c2a653d9cd05e401f9d7f83ff56dfe9903aa3ced5bdcfe14583638e2e113"
+    },
+    {
+      "path": "Resources/board/plantshadow.png",
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    {
+      "path": "Resources/board/plantshadow.png.meta",
+      "sha256": "56b6283afadf1e38b059bd482a3f58f4a8db289998a8df2a4b621e0caad3b5b4"
+    },
+    {
+      "path": "Resources/bullet/bulletspirtes/kelp.asset",
+      "sha256": "5740e5a0d3e1b07f97b5b4a1a99bfd3c4d7415336a9f4c17f379d380e4387ed6"
+    },
+    {
+      "path": "Resources/bullet/bulletspirtes/kelp.asset.meta",
+      "sha256": "8994862801a24e5c183993f12a829f7b6a06bf69d9eaec77203ec864c52a4bbc"
+    },
+    {
+      "path": "Resources/bullet/prefabs/Bullet_kelp.prefab",
+      "sha256": "4e287e4f55664f562ab866882bdddce3f36b4294c357b80cbf5675d37e0826dd"
+    },
+    {
+      "path": "Texture2D/sactx-0-2048x4096-Crunch-New Sprite Atlas-46f7c416.png",
+      "sha256": "c7abc8f7fa6180f14d7539a42a4401d549489ccbffeafefe3145adff287d3844"
+    },
+    {
+      "path": "Texture2D/sactx-0-2048x4096-Crunch-New Sprite Atlas-46f7c416.png.meta",
+      "sha256": "bdfb6eee272be2dc763f4ad3cc506c61b0df6c3958da17c5e6ec8ac77772d55e"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "physicsFeatures": [
+    "boxY303"
+  ],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

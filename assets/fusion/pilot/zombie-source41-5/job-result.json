@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 5,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/PaperZombie.prefab",
+  "output": "models/bb21338b37ecc2d80c3bc553",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 33,
+    "4": 33,
+    "95": 1,
+    "114": 1,
+    "61": 1,
+    "50": 1,
+    "212": 28,
+    "198": 4,
+    "199": 4
+  },
+  "status": "DeferredPS",
+  "modelSha256": "ad63134a2e9727e4c59c9a088b694459caab2ee2543346a3566c238740482edc",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 33,
+  "sprites": 28,
+  "clips": 7,
+  "sourceInputs": 83,
+  "textureLinks": 2,
+  "seconds": 1.25991789996624
+}

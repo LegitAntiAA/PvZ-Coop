@@ -109,6 +109,14 @@
       "sourceFieldsSha256": "ed0453b422482173fb0d275dbc1a741076476260a7c4149f1dbe645662715b15"
     },
     {
+      "id": 15,
+      "name": "Tangle Kelp",
+      "info": "Tangle Kelp are aquatic plants that pull the first zombie that nears them underwater.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles). Does not block zombies.</color>",
+      "introduce": "<align=left><color=black>\"I'm totally invisible,\" Tangle Kelp thinks to himself. \"I'll hide here just below the surface, and nobody will see me.\" His friends tell him they can see him perfectly well, but he'll never change.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "af6145d634ef11ea843e06d571ab0b8f4fa710c7574698ffe2b4ef4b041d0042"
+    },
+    {
       "id": 16,
       "name": "Jalapeno",
       "info": "Jalapenos destroy an entire row of zombies.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Range: </color><color=#8B0000> Single lane</color>\n<color=black>Special: </color><color=#8B0000>Instantly eliminates Zombonis and their ice trails.</color>",
@@ -139,6 +147,14 @@
       "introduce": "<align=left><color=black>Sea-shroom has never seen the sea. It's in his name, he's heard loads about it, but he's just never found the time. One day, though, it'll go down.</color>",
       "cost": "Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "120aab34e57956824f3a114b6ef19b9c6f2cc442f1775e4ff6eeee7182f9ff17"
+    },
+    {
+      "id": 21,
+      "name": "Cactus",
+      "info": "Cacti shoot spikes that can hit both ground and air targets.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Prioritizes flying zombies.</color>",
+      "introduce": "<align=left><color=black>She's prickly, sure, but Cactus' spikes belie a spongy heart filled with love and goodwill. She just wants to hug and be hugged. Most folks can't hang with that, but Cactus doesn't mind. She's been seeing an armadillo for a while and it really seems to be working out.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "4d0b325e2e41de1484adf34d081d260e6322eef0537d0c135095168aa5e04971"
     },
     {
       "id": 22,
@@ -237,12 +253,36 @@
       "sourceFieldsSha256": "75de9f0c463f878d3a4c3aea1b101610783225acc6c25ca2c64dec119bcbd210"
     },
     {
+      "id": 39,
+      "name": "Bamblock",
+      "info": "Bamblock damages incoming zombies at the cost of its own HP.\n\n<color=black>Toughness: </color><color=#8B0000>1500</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Other plants cannot absorb damage for Bamblocks.\n<color=black>•</color> Immune to crush.\n<color=black>•</color> On contact with a zombie, instantly defeats the zombie if the zombie's HP is less than or equal to his own, but takes damage equal to that zombie's HP. Against zombies with higher HP, deals damage equal to his own HP to the zombie and destroys himself.\n<color=black>•</color> Considered to be deglaciated by the plants when deglaciated.</color>",
+      "introduce": "<align=left><color=black>\"Where there's a will, there’s a wall.\" That's Bamblock's motto. \"Back when I first sprouted, folks said I was just a pesky pebble underfoot. But I kept growing, and now I've become an official traffic cone.\" If you ask how long ago that was? \"Three days,\" he says.</color>",
+      "cost": "Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>15s</color>\n",
+      "sourceFieldsSha256": "2bdcbd55449e5f3b2892f2c13ad9e861eb89327571c47734696390c508095849"
+    },
+    {
+      "id": 363,
+      "name": "Breeze Blover (TD)",
+      "info": "Breeze Blover chills zombies accross the entire lawn for a limited time, and converts Snow Peas to Polar Peas!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Deals 1 damage and applies 20 Cryo points to all zombies on the lawn. Can target air.\n<color=black>•</color> Converts all snow peas on screen to polar ice peas.</color>",
+      "introduce": "<align=left><color=black>Breeze Blover is a -4°C air conditioner. When his chilly breeze blows, it feels like stepping straight into winter. Even Snow Pea is frozen, the cold wind actually froze his own projectiles. What could possibly be colder than that? Answer: The atmosphere after Coldsnap Bean's told one of his totally tone deaf jokes.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "ba2a6a283b307e122ddb2e1d770be8bf58f54476269f885b5872e21ef11bd59f"
+    },
+    {
       "id": 902,
       "name": "Infernal Squashwood",
       "info": "Infernal Squashwood spawns a Spicy Squash after igniting a number of projectiles!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Infernowood's traits, and burns zombies in a 3×3 area for 300 damage every 3s.\n<color=black>•</color> Projectiles that pass through it gain the followng effects:\n ·  Explosive Cherry : Becomes bouncing spicy squash that explodes after every bounce.\n ·  Phoenix Pea: Damage ×2\n ·  Obsidian Shell: Damage ×2\n ·  Explosive Potato: Ignited, damage ×4, but no longer explodes\n ·  Doom Shell: Becomes bouncing doom squash that deals explosive damage in a tiny area each bounce. Ultimate Doom Shell's bouncing releases Doom explosions. Irradiated Doom Shells still cause Irradiated.\n<color=black>•</color> For every 61 projectiles ignited, spawns a Spicy Squash in front.\n ·  Explosive Cherries and Doom Shells count as 3 projectiles.\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. Projectiles required to spawn a Spicy plant are halved\n2. Ignites the lane immediately when spawning a Spicy plant is not possible</color>\n\n<color=black>Gatling Cherrybomber Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Cherrybomber and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Gatling Cherrybomber now fires equal amounts of projectiles across three lanes when attacking, with the upper and lower projectiles following sine and cosine trajectories. Jalapeno blasts from Infernal Squashwoods now also triggers Cherry Bomb effect on certain Cherry Bomb fusions. Explosive Cherry projectile count for Infernal Squashwood to spawn Spicy plants ×2, and gain [(number of Gatling Cherrybombers) * 0.2] bonus damage</color>",
       "introduce": "<align=left><color=black>Infernal Squashwood has a high opinion of himself, but other plants regard him with disdain, particularly those in the pea family. \"He's too picky! He possesses such strong power, yet it only benefits cherries,\" they say. This infuriates Infernal Squashwood. \"I'm just allergic to peas…\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Infernowood + Spicy Squash</color>\n",
       "sourceFieldsSha256": "9aa1e85d6fcb2b4ba870d1ab3c3d1293aaebfe806491e93ebcdb71909d81e90c"
+    },
+    {
+      "id": 907,
+      "name": "Gatling Doom",
+      "info": "Gatling Doom is destruction incarnate. Fires rounds of destruction to decimate those unlucky enough to face its wrath.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fires Doom Shells that ignore Type 2 armor in rounds of 4. Fires an Ultimate Doom Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Doom Shell is shot. Ultimate Doom Shells deal splash damage over a large area after dealing the initial single-target damage.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
+      "introduce": "<align=left><color=black>\"Gatling Doom is dangerous and should not be approached. It is a forbidden force in the world.\" Despite the frightening tales circulating among the plants, Gatling Doom is not as it seems. In fact, it is one of the friendliest plants. However, the zombies turned to ashes would disagree.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "2b71f7a9c03bbb2abec5860f4403cb34fb2c155430ce9fc019fd3d8eda3711d0"
     },
     {
       "id": 916,
@@ -259,6 +299,30 @@
       "introduce": "<align=left><color=black>Many question the relationship between Midas Umbrella and Aegis Umbrella. \"We're brothers!\" Aegis confidently declares, thumping its canopy. \"My dear elder brother is just going through a rough patch emotionally.\"</color>",
       "cost": "Conversion Recipe: <color=#8B0000>Cabbage-pult <-> Melon-pult</color>\n",
       "sourceFieldsSha256": "53f4da413d25708ff686876968db296bf345cdf76295ab2302fa9d2b29ea11ca"
+    },
+    {
+      "id": 930,
+      "name": "Gatling Frenzy-shroom",
+      "info": "Gradually speeds up its rate of fire to become even more powerful than Gatling Doom himself! Very unstable however.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Gatling Doom's Modifier</color>\n<color=black>Damage: </color><color=#8B0000>300/1.5s (0.2s Minimum)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Gatling Doom.\n<color=black>•</color> Each attack will shorten the attack interval by 0.1s, to a minimum of 0.2s. Explodes when zombies get near.\n<color=black>•</color> Fires an Ultimate Doom Shell every 16 attacks, dealing 1800 damage, and then rests for 4.5s.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every 4 attacks | Effects also apply to SP variants</color>",
+      "introduce": "<align=left><color=black>Compared to the composed demeanor of Gatling Doom, Gatling Frenzy-shroom has a much shorter temper, especially when someone calls her a \"Gray Egg\". She often yells \"Quietus!\" and charges into the fray.</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Peashooter <-> Scaredy-shroom</color>\n",
+      "sourceFieldsSha256": "5673fb5fac3951c366c8ede2cf248608b410c2dd0c0048bf4bc13a207e05294c"
+    },
+    {
+      "id": 971,
+      "name": "SP Gatling Doom",
+      "info": "SP Gatling Doom fires Irradiated Shells that inflict extra effects based on status debuffs.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Doom Gatling's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Doom Gatling, inherits its other traits.\n<color=black>•</color> Fires Irradiated Shells that ignore Type 2 armor in rounds of 4 and applies Irradiated debuff. Fires an Ultimate Irradiated Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Irradiated Shell is shot. Ultimate Irradiated Shells deal splash damage over a large area twice.\n<color=black>•</color> Depending on the target's debuffs, gains the following effects:\n- Chilled: Freezes the target for 1s and multiplies the damage of this hit by 4.\n- Enflamed: Triggers an Enflamed explosion dealing the same damage as this hit.\n - Poisoned: Deals extra damage equal to (hit damage × 0.5 × [Poison value]).\n<color=black>•</color> Only Ultimate Irradiated Shell's second explosion triggers the effects above. See Doomwood's entry for extra interactions between Irradiated and other debuffs.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
+      "introduce": "<align=left><color=black>Silence. Deep, cold silence. The ashes of what was once thriving crackle faintly. Nothing remains; only lifeless cinders as far as the eye can see. A light breeze brushes across the barren field. This land is scorched now. This is the end.</color>",
+      "cost": "Promotion Recipe: <color=#8B0000>Doom-shroom > Gatling Doom</color>\n",
+      "sourceFieldsSha256": "fbdea72d0676cf716a489f6a56c846377ba41c1be2e1b7e1a1d9222cf2fefd11"
+    },
+    {
+      "id": 972,
+      "name": "SP Gatling Frenzy-shroom",
+      "info": "SP Gatling Frenzy-shroom fires special Irradiated Shells at accelerating rates that enhance status effects, resetting attack rate if zombies dare come near..\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Doom Gatling's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>300/1.5s (0.2 Minimum)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Gatling Frenzy-shroom, inherits its other traits; Subspecies of SP Gatling Doom.\n<color=black>•</color> Fires Irradiated Shells. Fires an Ultimate Irradiated Shell every 16 attacks, dealing 1800 damage, and then rests for 4.5s.\n<color=black>•</color> When frightened, resets attack speed and triggers a craterless Doom-shroom effect (does not self-destruct).\n<color=black>•</color> Depending on the target's debuffs, gains the following effects:\n- Chilled: Chilled duration increased by 25%.\n- Enflamed: Damage bonus increased by an additive 40%, stackable with other increases.\n- Poisoned: Poison points now stack twice.</color>\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every 4 attacks | Effects also apply to SP variants</color>\n\n<color=black>Cherrybomber Drone Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Cherrybomber and Gatling Doom's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> When Cherrybomber Drone and SP Gatling Frenzy-shroom are on the same tile, they perform coordinated attacks, and the former gains 0.05 energy while the latter gains 0.1 energy. Energy drains at 0.3 per second. For the first 7 whole points of energy, each increases the number of shots fired during coordinated attacks by 1. Energy above 7 increases the 8th bullet’s damage by ×(1 + excess point).</color>",
+      "introduce": "<align=left><color=black>SP Gatling Frenzy-shroom has been growing her hair out for a while now. A lot of people ask how the crack in her helmet got there. She always answers, \"Oh, that was on purpose. It lets my hair show.\"</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Peashooter <-> Scaredy-shroom</color>\nPromotion Recipe: <color=#8B0000>Doom-shroom > Gatling Frenzy-shroom</color>\n",
+      "sourceFieldsSha256": "8265884d9cb9b46d2943377fb019283c3ea93cb17430f3764be9517a62e28f96"
     },
     {
       "id": 1000,
@@ -477,6 +541,14 @@
       "sourceFieldsSha256": "c19b567d58caf2998b4207d5ba096489705a12684139398259549866134f6408"
     },
     {
+      "id": 1036,
+      "name": "Hail-shroom",
+      "info": "Hail-shroom can temporarily freeze zombies they come into contact with.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Freezes zombies that eat it in place.</color>",
+      "introduce": "<align=left><color=black>\"Smaller in size, same big abilities!\" Hail-shroom's signature poker face never cracks as he delivers his jokes, and that might just be why zombies freeze on the spot.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "992675d79d9cec4beb8dc402d5be1ccda0a675a747ce579858771caa70226a7a"
+    },
+    {
       "id": 1037,
       "name": "Frost-shroom",
       "info": "Frost-shroom's fumes can pass through and freeze zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s (Piercing) </color>\n<color=#0077b6>Cryo System: </color><color=#8B0000> Attacks inflict chill and add 5 Cryo points. Frost-shrooms can be upgraded to Frost Gloom-shrooms using a Fertilizer.</color>",
@@ -501,12 +573,28 @@
       "sourceFieldsSha256": "cbcff9f62160de1bc3f15ab6958fe1094ddbd0f0ed4bcd1db3553a6e144fdc6d"
     },
     {
+      "id": 1040,
+      "name": "Demise-shroom",
+      "info": "Demise-shroom can destroy zombies accross the entire screen and freeze time.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Freezes surviving zombies for 5 seconds. Also freezes the level temporarily – no new zombies will appear within 10 seconds.</color>",
+      "introduce": "<align=left><color=black>\"I will freeze the world, and silence will reign. The extreme cold will disrupt your body's temperature system, so it won't be very painful,\" Demise-shroom proclaims. He seldom appears in battle, but when he does, a blizzard follows in his wake. With a flash of white light, even time seems to freeze.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "1416375be3d96c920338a5327076a6b2089e905f69c1e2964b1c99858619471a"
+    },
+    {
       "id": 1042,
       "name": "Frenzy-shroom",
       "info": "Frenzy-shroom's attack speed increases as it attacks, but it will self destruct if zombies get too close!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s (0.25s Minimum)</color>\n<color=black>Special: </color><color=#8B0000>Each attack will shorten the attack interval by 0.1s, to a minimum of 0.25s. Hides and resets when zombies get near. Will explode when zombies get near while peak attack speed is reached.</color>",
       "introduce": "<align=left><color=black>While some plants instinctively bury their heads when nervous, Frenzy-shroom thrives on excitement. His adrenaline spikes, causing his spores to fire at an increasing rate. It's wise to avoid provoking him again, or he might explode from all that pent-up energy.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom + Doom-shroom</color>\n",
       "sourceFieldsSha256": "35de8afbae394baa4c5418e2abe63f1c73fccd4728d2a62243404a2e11ba5c41"
+    },
+    {
+      "id": 1044,
+      "name": "Boom-shroom",
+      "info": "Boom-shroom will explode when it comes into contact with a zombie.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Will explode when zombies get close.</color>",
+      "introduce": "<align=left><color=black>Boom-shroom may be small, but his temper is explosive. Disagree with him, and he might blow up—no eye contact needed. It's best to admire him from afar—just don't get too close, or things might get messy.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "54c9b71dd6f3ab90342368ba599c228cf1abadf615461e71bf90585ea2b0707e"
     },
     {
       "id": 1046,
@@ -523,6 +611,22 @@
       "introduce": "<align=left><color=black>Spike-nut is always glaring, always frowning. \"I need them to know I'm not a snack,\" he insists. The zombies, however, just laugh—because when has a Wall-nut ever been scary? Then they take a bite. Then they learn. The hard way.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Spikeweed</color>\n",
       "sourceFieldsSha256": "5a30be415d5e9f40ebfb67d523dbb7ffcf2ee5bf4ef62f8b430bf12ea736c7e5"
+    },
+    {
+      "id": 1049,
+      "name": "Spicy Kelp",
+      "info": "Spicy Kelp will burn the entire row of zombies upon contact.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown) + 1800 (Cremator)</color>",
+      "introduce": "<align=left><color=black>\"Passion is like fire,\" and Spicy Kelp knows this saying all too well. No amount of water can quench their fervent flames! Too bad, the nearby zombies can only feel the heat of the \"grilling\". Look at them, they have already turned to ashes in this relentless fire!</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "07b2ecda440a1ec075d4f42a85bd9d6dbcb2991003072ae7fb7c8bde7c637805"
+    },
+    {
+      "id": 1051,
+      "name": "Kelp-spreader",
+      "info": "Can fire kelps that slow down aquatic zombies accross multiple lanes.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s + Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>Each attack adds 1 Tangle value.</color>\n<color=#006400>Tangled Debuff: </color><color=#8B0000>Slows targets and stackable with Chill. Zombies affected receive more and more additional percentage damage from kelps based on the zombie's Tangle Value, until they're insta-killed when the Tangle Value is full (30).</color>",
+      "introduce": "<align=left><color=black>Kelp-spreader basked in the sun, his eyes scanning the horizon. \"Many plants are scared of my gaze,\" he chuckled. \"But they'd understand if they had to wear three pairs of sunglasses for protection like I do!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "21c4a688322b90d8652833b984dacb9fe6566e1c12053a7147081beb3dc7b7ee"
     },
     {
       "id": 1052,
@@ -603,6 +707,38 @@
       "info": "Gatling Pea-shroom fires 4 small peas at once, with the added benefit of being able to be stacked!\n\n<color=black>Damage: </color><color=#8B0000>20×4/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
       "introduce": "<align=left><color=black>\"We're off to join the army!\" the three little mushrooms shouted with joy. Although their heights didn't meet the requirements and locating small helmets was a struggle, these challenges couldn't hold back the Gatling Pea-shrooms. United as one, they set their sights on becoming the top trio in the army.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Gatling Pea > Puff-shroom</color>\n"
+    },
+    {
+      "id": 1066,
+      "name": "Hydra Kelp",
+      "info": "Hydra Kelp fires kelps that bounce upon contact and slow down water zombies, can also drag 3 zombies under the water.\n\n<color=black>Damage: </color><color=#8B0000>40×3/3s + Insta-kill (Drown) ×3</color>\n<color=#006400>Tangled Debuff: </color><color=#8B0000>Kelps bounce upon contact, dealing 40 damage to nearby zombies when they land. Each kelp 1 Tangle Value upon contact.</color>\n<color=black>Special: </color><color=#8B0000>Can drag 3 zombies under the water (CD: 1s).</color>",
+      "introduce": "<align=left><color=black>Hydra Kelp possesses a contemplative heart. If you hand him a glass of root beer, be prepared for a discourse on Nietzsche's or Kant's works.Although he has profound musings, sometimes he longs for lighthearted conversations.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Squash > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "4e5801e01b8ce12f9c939b89f8a25da1b0b58ff9db2016c4a435f885343540b5"
+    },
+    {
+      "id": 1067,
+      "name": "Cattail",
+      "info": "Cattails can attack any lane and shoot down balloon zombies.\n\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Can only be placed on existing Lily Pads.</color>",
+      "introduce": "<align=left><color=black>\"Woof!\" says Cattail. \"Woof woof woof! Does this confuse you? Do you expect me to say 'Meow' like a cat because the word 'cat' is in my name and I also look like a cat? That's not how things work around here. I refuse to be pigeonholed.\"</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "0592d7fd38aa4d805bb2afa3c7cda53d05d9bf8c4e5f1e5127793fcb783d1a60"
+    },
+    {
+      "id": 1068,
+      "name": "Frost Cattail",
+      "info": "Frost Cattail can attack any zombie in any lane and deal extra damage to chilled targets.\n\n<color=black>Damage: </color><color=#8B0000>40×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Deals ×2 damage to chilled zombies. Deals ×4 damage to frozen zombies.</color>",
+      "introduce": "<align=left><color=black>\"I'm not just a cat... I'm... I'm a super blue cat!\" declared Frost Cattail. \"Do you have some cold catnip...?\" His love for catnip shines through, and he has an undeniable fascination with all things cool.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Cattail</color>\n",
+      "sourceFieldsSha256": "4cfaf60318e94a9fbf2ea4226213df73d4de9aa4817b9ac9f407fc4873527af4"
+    },
+    {
+      "id": 1069,
+      "name": "Flame Cattail",
+      "info": "Flame Cattails attack zombies in any lane and deal higher damage to enflamed targets.\n\n<color=black>Damage: </color><color=#8B0000>40×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Deals ×3 damage to Enflamed zombies.</color>",
+      "introduce": "<align=left><color=black>\"When I was young, I thought I'd be a regular Cattail,\" Flame Cattail said, warming her tail with pride. \"Turns out, I'm a blazing inferno of awesomeness!\" Frost Cattail sighed from the corner, muttering, \"Showoff.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Cattail</color>\n",
+      "sourceFieldsSha256": "9ed19ab2f07bf9bb61b3e20a180f3ae7d744a910c4f139bc82d3bb666dc5bfdc"
     },
     {
       "id": 1073,
@@ -925,6 +1061,14 @@
       "sourceFieldsSha256": "667fab6fa805a885147bf3fdb5e154c8fd3b885c0315b7cba70c363b26203799"
     },
     {
+      "id": 1156,
+      "name": "Roasted Kelp",
+      "info": "Rumor has it that this Kelp also thrives in lava.\n\n<color=black>Toughness: </color><color=#8B0000>300</color>\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>Cannot be used in fusions.</color>",
+      "introduce": "<align=left><color=black>Managing a hot spring isn't easy, but Roasted Kelp takes pride in having zero customer complaint. In fact they seem to enjoy their dip a little too much to the point of never returning.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "afd3de6627b187f1cf303396e9982b1c710c06506be9913ae63d9988c4e82f85"
+    },
+    {
       "id": 1158,
       "sourceFieldsSha256": "8795cbe9983bdf1692f821db4c2d4065ef23e93ed50eb9371d5534316d3733ba",
       "name": "Morph-shroom",
@@ -947,6 +1091,22 @@
       "info": "Football-shroom sprays fumes that penetrate all kinds of armor!\n\n<color=black>Toughness: </color><color=#8B0000>3000</color>\n<color=black>Damage: </color><color=#8B0000>100/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Counts as an Advanced Fusion. Deals damage to armor and the zombie in the armor at the same time.</color>",
       "introduce": "<align=left><color=black>\"I've always dreamed of being a Football player, and now I've finally got this hat of glory,\" said Football-shroom proudly. \"But today, I've decided to take a break on the sidelines.\" In reality, he's just a stadium security, keeping the overenthusiastic fans out with his spores.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Football Helmet > Rust-shroom</color>\n"
+    },
+    {
+      "id": 1162,
+      "name": "Cluster Mine",
+      "info": "Cluster Mine splits into 8 Potato Mines in surrounding tiles.\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Explodes like a Potato Mine and spawns Potato Mines that only need 5s to arm themselves in a 3×3 range upon defeat.</color>",
+      "introduce": "<align=left><color=black>Cluster Mine is a top chef, and his \"hash cherries\" and \"potato jam\" are highly praised in the plant world. If he runs out of ingredients, he will cheerfully say: \"I'll go buy some.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "bd476a76d2377686203159a50ff536b53b21c6a5ff5a298d998e294a3274df9b"
+    },
+    {
+      "id": 1163,
+      "name": "Chip Mine",
+      "info": "Chip Mine splits into 7 Potato Mines in her lane. \n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Explodes like a Potato Mine and spawns up to 7 Potato Mines that only need 5s to arm themselves in her lane upon defeat.</color>",
+      "introduce": "<align=left><color=black>Chip Mine is a capable assistant to Cluster Mine, but most of her dishes are given low ratings by customers. \"What's going on—\" Chip Mine feels really guilty but doesn't know why. The truth is, she is not sensitive to spicy flavors and always adds too much chili.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Jalapeno</color>\n",
+      "sourceFieldsSha256": "5ed3d47bcd330dbd1d1b1ef5dcfc1483f6dfcf86012498a7aa5e73b83304d6be"
     },
     {
       "id": 1172,
@@ -1117,6 +1277,14 @@
       "sourceFieldsSha256": "e5dced219b53ef14f3f4bee0901394f6c489c7cb5399960d3cb488c81ddead31"
     },
     {
+      "id": 1233,
+      "name": "Kelp Mine",
+      "info": "Tangle Mine explodes in an area after drowning a zombie.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Insta-kills the first approaching zombie and deals 600 damage to zombies in a 3×3 area.</color>",
+      "introduce": "<align=left><color=black>\"Beware, ships — reefs ahead!\" Kelp Mine serves as the river's safety officer, signaling danger with a red light. He does a solid job, since wherever he appears, danger is never far behind.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "aa44bd001349ea8e3dc70f6449335d397f334f710ec5dbfb9bb70eebc0881fcb"
+    },
+    {
       "id": 1235,
       "name": "Flame Wall-nut",
       "info": "Flame Wall-nut scorches zombies that try taking a bite.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Deals 20 damage to biters and inflicts Enflamed debuff. Flame Wall-nuts can be upgraded to Flame Tall-nuts using a Fertilizer.</color>",
@@ -1133,6 +1301,22 @@
       "sourceFieldsSha256": "ec9673736075dd6dace0079edd632a1cac7a5754e020062e22479de85f96b9ae"
     },
     {
+      "id": 1258,
+      "name": "Bamblotus",
+      "info": "Bamblotus is a self-healing barricade that grows stronger with other nearby bamboo.\n\n<color=black>Toughness: </color><color=#8B0000>1500</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Heals himself by 50 HP when charged.\n<color=black>•</color> Recovers 40 HP every 1.5s. This HP recovery is increased by 100% for each adjacent Bamblock-type plants.\n<color=black>•</color> Resilience (defaults to 1): Incoming damage is divided by resilience. Max HP is treated as multiplied by resilience. Resilience is increased by 0.3 for each adjacent Bamblock-type plant.</color>",
+      "introduce": "<align=left><color=black>Every winter, Bamblotus tries to impress potential mates with a dazzling petal display. But his performance often goes… too fast. And too cold. The girls walk away before he even finishes blooming.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bamblock + Snow Lotus</color>\n",
+      "sourceFieldsSha256": "4be241d8fb07504a9d5eceb8a113bb0879fa3b6594aa8b616f82dd31a3c5ba45"
+    },
+    {
+      "id": 1259,
+      "name": "Bambloe",
+      "info": "Bambloe can use its charges to decrase the amount of damage it takes.\n\n<color=black>Toughness: </color><color=#8B0000>1500</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Gains ice charges like Aloe Aqua.\n<color=black>•</color> Resilience (defaults to 1): Incoming damage is divided by resilience. Max HP is treated as multiplied by resilience. Consumes 1 charge to raise resilience by 2. Gains 1 resilience when fighting chilled/frozen zombies (not stackable with previous ability).</color>",
+      "introduce": "<align=left><color=black>Bambloe loves to travel and promote his snowy hometown. But no one ever seems interested. \"They always think the pack on my back is just a bump from getting whacked,\" he complains. \"No wonder they think the tundra's an unforgiving place.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bamblock + Aloe Aqua</color>\n",
+      "sourceFieldsSha256": "bbb69d107df2936f629242a6e84991991b886b0fb4979ac3d96993c7351680d1"
+    },
+    {
       "id": 1263,
       "name": "Butter-nut",
       "info": "Butter-nut butters zombies every time they try to bit him, now that's what you call a \"head-butter awakening.\"\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>When bitten, immobilizes the attacking Zombie with Butter for 2s.</color>",
@@ -1141,12 +1325,36 @@
       "sourceFieldsSha256": "e784e25fd4e2474c743901f96b74707942288df080ce59cdcafec3dce8de52a6"
     },
     {
+      "id": 1264,
+      "name": "Bamblade",
+      "info": "Bamblade steadily generates its own protective shield.\n\n<color=black>Toughness: </color><color=#8B0000>1500</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Generates 60 points of Shield every 1.5s, up to (max HP×1 + 60) points.\n<color=black>•</color> Considered to be deglaciated by the plants when deglaciated.</color>",
+      "introduce": "<align=left><color=black>\"We're supposed to be barriers, yet zombies always gnaw on us like we're snacks,\" Bamblade laments. Determined, she sets out to master tougher parrying and counterattack skills. Whether she's succeeded is unclear, but she sure looks tastier than ever.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bamblock + Saw-me-not</color>\n",
+      "sourceFieldsSha256": "b62525bebd4602f34fe728d4d818ac0086ab4fe18fee5b634179afbb173620db"
+    },
+    {
       "id": 1265,
       "name": "Bamboo Firnace",
       "info": "Bamboo Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 50s.</color>",
       "introduce": "<align=left><color=black>As the tallest bodyguard from the Bamblock Security Company, Bamboo Firnace stays hidden yet alert. Across all his zombie encounters, he's never got injured—not even once. That's a pretty dazzling record.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Firnace + Bamblock</color>\n",
       "sourceFieldsSha256": "f504cf5670644a548ff24e742a713de29c713275b36af393f9e5db4a4872fb22"
+    },
+    {
+      "id": 1275,
+      "name": "Fallout Blover",
+      "info": "Fallout Blover deals ticks of damage to all zombies on the field for a limited time, even more if the zombie is Irradiated..\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Every second, deals 180 Cremator damage to all zombies on the lawn. Can target air.</color>",
+      "introduce": "<align=left><color=black>Nyan Squash just wanted a stronger fan… but not even nuclear power can seem to meet her requirements. \"This is a terrible model,\" Zomboss noted. \"All that heat and waste product? Blasted straight out.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "dc5bca4782400a672a33d304d729bfc37180e63a08aac04b30baeaa5cda18ecb"
+    },
+    {
+      "id": 1276,
+      "name": "Breeze Blover",
+      "info": "Breeze Blover chills zombies accross the entire lawn for a limited time, and converts Snow Peas to Polar Peas!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Every second, deals 1 damage and applies 20 Cryo points to all zombies on the lawn. Can target air.\n<color=black>•</color> Converts all snow peas on screen to polar ice peas.</color>",
+      "introduce": "<align=left><color=black>Breeze Blover is a -4°C air conditioner. When his chilly breeze blows, it feels like stepping straight into winter. Even Snow Pea is frozen, the cold wind actually froze his own projectiles. What could possibly be colder than that? Answer: The atmosphere after Coldsnap Bean's told one of his totally tone deaf jokes.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "401b07e12bc7546c05c01dafee837458258ea319b28789debf653913cb39cc42"
     },
     {
       "id": 1278,
@@ -1269,6 +1477,14 @@
       "sourceFieldsSha256": "5f0b2f2e89fdb065d62cb4364fe51a89de7ead76a7c844e6156a5c19fb71fff3"
     },
     {
+      "id": 1336,
+      "name": "Hypno Pepper",
+      "info": "Hypno Pepper explodes, hypnotizing zombies it hits if they are at a low enough health.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Hypnotizes all zombies with less than 900 HP in its lane. Deals 1800 Cremator damage to all other zombies in its lane.</color>",
+      "introduce": "<align=left><color=black>\"I'm actually very harmless,\" said Hypno Pepper, adjusting his hat. \"I help zombies find their hidden fragility, guiding them to drop their pretense and become open, honest friends.\" As for the blazing flames? \"That's just the hypnotium doing its magic. It doesn't really hurt the fragile zombies.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom + Jalapeno</color>\n",
+      "sourceFieldsSha256": "0a38f4c60ec8087b4a77914a41a553581f8681cbcdfba8fd54edf82b9adcc6ed"
+    },
+    {
       "id": 1344,
       "name": "Cherry Squash",
       "info": "Cherry Squash unleashes a Cherry Bomb explosion upon squashing a zombie.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash) + 1800 (3×3, Cremator)</color>\n<color=black>Detection Range: </color><color=#8B0000>2 tiles to the left; 3 tiles to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing, triggers a Cherry Bomb explosion.</color>",
@@ -1283,6 +1499,14 @@
       "introduce": "<align=left><color=black>Don't let his small size fool you - his ambitions are anything but small. \"I won't live under the Masher's protection forever. I'm jumping out to find my own life.\" With that, he leaps forward and crushes the zombie in his way. Maybe one day, he too will find a pit of his own, just like the Masher did.</color>",
       "cost": "",
       "sourceFieldsSha256": "cd60df4436931d2b9dd4c974d1d65ee0b3c87cb285e4c1b3b5a22ec853077d05"
+    },
+    {
+      "id": 1357,
+      "name": "Scaredy Pot",
+      "info": "Scaredy Pot gives damage boosts based on the value of the plant placed on top, but loses it all when zombies approach it.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Grants the plant placed on top an attack damage bonus equal to [0.04 × (that plant's Sun cost)]%, up to 20%.\n<color=black>•</color> If the plant on top is a Scaredy-type mushroom, the attack bonus becomes 2×(base bonus + 10%), up to 60%.\n<color=black>•</color> Becomes frightened when zombies are present within a 3×3 area and stops providing attack bonus while frightened. After leaving the frightened state, the attack bonus gradually recovers over 3s.</color>",
+      "introduce": "<align=left><color=black>At school, Scaredy Flower Pot always curls up and avoids interacting with others. Because the mushrooms he grows are fewer than those of his classmates, he believes he is inferior. What his fear prevents him from noticing is that his classmates are actually envious - the mushrooms he grows are the most delicious of all.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Scaredy-shroom > Flower Pot</color>\n",
+      "sourceFieldsSha256": "cc0ec98203c93ab3be23ad548b119e0aac570abe1afa1c09561f5e057fff7615"
     },
     {
       "id": 1367,
@@ -1349,6 +1573,30 @@
       "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
     },
     {
+      "id": 1414,
+      "name": "Doom Kelp",
+      "info": "Doom Kelp explodes like a Doom-shroom on activation.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown) + 1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Triggers a craterless Doom-shroom effect upon death.</color>",
+      "introduce": "<align=left><color=black>Due to long nights spent researching fusion problems and chronic sleep deprivation, Doom Kelp's eyes are bloodshot. Many colleagues suggested he get more rest and treat his red eyes, but he refused completely. \"If I did that… my face would just show as a puddle of pitch black in photos… just the thought of that is terrifying.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "98959c91de2295ba5a205796047564a8fb136520f599d656cd90188a4016587a"
+    },
+    {
+      "id": 1415,
+      "name": "Thornweed",
+      "info": "Thornweed can shoot spikes upwards to attack zombies, even airborne ones!\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>Each attack fires 3 spikes upward; both regular attack and projectiles can hit flying zombies.</color>",
+      "introduce": "<align=left><color=black>She used to be a simple Cactus working at the Elephant research institute, addressing the elephants.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Cactus</color>\n",
+      "sourceFieldsSha256": "fa94da9ea733bbc63be1395698e4985ee82bf76274edd2e45fde26e8ea08e18e"
+    },
+    {
+      "id": 1418,
+      "name": "Springweed",
+      "info": "Springweed launches nearby zombies upward and disorients them.\n\n<color=black>Damage: </color><color=#8B0000>80/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Launches zombies upward for a short time when attacking. Effect is reduced to 1/3 against giant zombies. Instantly kills Imps. Cannot launch boss zombies or vehicles.</color>",
+      "introduce": "<align=left><color=black>Unlike his lazy cousin, Springweed is very diligent in his work as a mental health therapist. So far, the only prescription he has ever written is: \"Go jump on a trampoline for a while.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Melon-pult</color>\n",
+      "sourceFieldsSha256": "4101e96c28c4bd9ed628b53653a44c6b7b2c62f454ca7726866f1579fdf9b8f5"
+    },
+    {
       "id": 1419,
       "name": "Solarweed",
       "info": "Solarweed generates sun when it pokes a zombie.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>Drops 5 sun on each attack.</color>",
@@ -1373,12 +1621,28 @@
       "sourceFieldsSha256": "5f78d0708b2b0f49aeaee107243a9bce33f2f89219607d583103a2b7a3b2bd4e"
     },
     {
+      "id": 1427,
+      "name": "Ice Cactus",
+      "info": "Ice Cactus fires icy spikes that are especially effective against airborne and frozen targets.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Against airborne targets, projectiles pierce twice and deal ×4 damage.</color>",
+      "introduce": "<align=left><color=black>\"It really is cold up here!\" Ice Cactus often sighs this way, leaving other plants rather confused. But it is not hard to understand. After all, if you returned from the clouds with your face covered in frost, you would probably say the same thing.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Cactus</color>\n",
+      "sourceFieldsSha256": "46a1d6c5bb1332e023c0d33cd24967f60818c7038f9d9d84b44978e1aa5d500b"
+    },
+    {
       "id": 1438,
       "name": "Caltrop-shroom",
       "info": "Caltrop-shroom sprays spiky fumes that pop tires.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Cannot block zombies. Can pop vehicle tires on contact then disappears.\n<color=black>•</color> Attacks deal 30% max HP damage to vehicles (excluding mini-boss vehicles).</color>",
       "introduce": "<align=left><color=black>What we know about Caltrop-shroom is that he was once a police officer who resigned due to injury. Beyond that, we know nothing about his previous work. A recent discovery may help uncover his past: a plant spotted him frantically searching for a race game where players control Spikeweed.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Spikeweed</color>\n",
       "sourceFieldsSha256": "846e3e31e6fed53c4e0247a386ce285d6993cdc51f9305530bb878e668875f5c"
+    },
+    {
+      "id": 1440,
+      "name": "Doom-spreader",
+      "info": "Doom-spreader fires Doom peas across three lanes.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Doom peas penetrate type 2 armor.\n<color=black>•</color> Every 7th attack fires three large Doom Shells dealing 3× damage. They can pierce type 2 armor, dealing single-target damage before exploding in a 3-tile radius.</color>",
+      "introduce": "<align=left><color=black>Three heads give Doom-spreader triple the thinking power, allowing him to achieve great accomplishments in nuclear physics research. Outside of academia, he also enjoys pondering other questions — such as why certain plants always try to stuff Jalapeno onto him.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Threepeater</color>\n",
+      "sourceFieldsSha256": "b7d63c3711c317a7eb8af4b74f933f9cc2b488ada6277c79f7a521c69c193a8c"
     },
     {
       "id": 1480,

@@ -18,6 +18,7 @@
 #include "FusionWorldActors269Rules.h"
 #include "FusionStar269Rules.h"
 #include "FusionSourceSniper41Rules.h"
+#include "FusionSourceDoomShooter41Rules.h"
 #include "FusionSourceStar41Rules.h"
 #include "FusionDoom269Rules.h"
 #include "FusionSummonPlants269Rules.h"
@@ -89,6 +90,7 @@ const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
     if(const auto* profile=FindSourceStar41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
+    if(const auto*profile=FindSourceDoomShooter41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
     if(const auto*profile=FindSourceSniper41Timing(kind))if(std::strcmp(profile->visualState,state)==0)return profile;
     if(const auto* profile=FindFusionSource41LobberTiming(kind,state))return profile;
     for (const auto& profile : profiles41)
@@ -124,7 +126,11 @@ const FusionShooterTimingProfile* FindFusionShooterTimingProfile(uint16_t kind)
 
 const FusionShooterTimingProfile* FindFusionShooterTimingProfile(uint16_t kind, const char* state)
 {
-    if (FusionUsesSource41Plant(kind)) return FindFusionSource41ShooterTimingProfile(kind,state);
+    if (FusionUsesSource41Plant(kind)) {
+        if(kind==1067||kind==1068||kind==1069)return FindFusionWater268Timing(kind,state);
+        if(kind==21||kind==1427)return FindFusionRecipientTimingProfile(kind,state);
+        return FindFusionSource41ShooterTimingProfile(kind,state);
+    }
     if(const auto* profile=FindFusionWorldActors269Timing(kind))return state&&std::strcmp(profile->visualState,state)==0?profile:nullptr;
     if(const auto* profile=FindFusionLastPlants269Timing(kind))return state&&std::strcmp(profile->visualState,state)==0?profile:nullptr;
     if(const auto* profile=FindFusionWorldRemainder269Timing(kind))return state&&std::strcmp(profile->visualState,state)==0?profile:nullptr;
@@ -224,6 +230,10 @@ float FusionShooterMaximumDuration(uint16_t kind, float speed)
     if (FusionUsesSource41Plant(kind))
     {
         float maximum=0;
+        if(kind==1067||kind==1068||kind==1069)if(const auto* p=FindFusionWater268Timing(kind))maximum=FusionShooterDuration(*p,speed);
+        if(kind==21||kind==1427){for(bool high:{false,true})if(const auto* p=FindFusionRecipientTimingProfile(kind,high))maximum=(std::max)(maximum,FusionShooterDuration(*p,speed));
+            if(InRange(speed,.9f,1.1f))maximum=(std::max)(maximum,(kind==21?.68333334f:.6666667f)/speed);}
+
         if(const auto* profile=FindSourceStar41Timing(kind))maximum=FusionShooterDuration(*profile,speed);
         for (const auto& profile:profiles41)
             if (profile.kind==kind) maximum=(std::max)(maximum,FusionShooterDuration(profile,speed));

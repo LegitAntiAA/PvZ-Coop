@@ -20,8 +20,9 @@ bool Host(const Zombie* z){return Typed(z)&&!z->mDead&&!z->mNetGhost&&!z->mApp->
 bool EnsureNativeQuickJackson367Resources(Board* b,std::string* error){const uint16_t children[]={6};
  return IsNativeSourceWorld313(b)&&EnsureNativeSourceZombieVisuals(b,207,error)&&CanQueryNativeSourceZombieRoot273(b,207)&&
   EnsureNativeSourceZombieClosure280(b,children,error)&&EnsureNativeSourceEffect269(b,11,error)&&LawnNet::NetSourceSound284Ready(b->mApp,69);}
-bool InitializeNativeQuickJackson367Presentation(Zombie* z){return !Typed(z)||(Host(z)&&SetNativeSourceZombieEmission360(z,"Trail_1/Trail_1",true));}
-bool FinishNativeQuickJackson367MoonWalk(Zombie* z){if(!Typed(z))return true;if(!Host(z)||!SetNativeSourceZombieEmission360(z,"Trail_1/Trail_1",false))return false;z->mVelX=0;return true;}
+bool InitializeNativeQuickJackson367Presentation(Zombie* z){return !Typed(z)||(Host(z)&&
+ (FusionUsesSource41Zombie(207)||SetNativeSourceZombieEmission360(z,"Trail_1/Trail_1",true)));} // Cached source PS-only Trail is a disclosed visual omission.
+bool FinishNativeQuickJackson367MoonWalk(Zombie* z){if(!Typed(z))return true;if(!Host(z)||(!FusionUsesSource41Zombie(207)&&!SetNativeSourceZombieEmission360(z,"Trail_1/Trail_1",false)))return false;z->mVelX=0;return true;}
 bool StepNativeQuickJackson367Position(Zombie* z,bool& stop){stop=false;if(!Typed(z))return true;if(!Host(z))return false;
  const auto* d=GetNativeSourceZombieData(z);const auto* row=GetNativeZombieGarlicData(z);float factor=0,delta=0,x=0,y=0;
  if(!d||!TryGetFusionZombieStatusSpeedFactor(d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,row&&FusionGarlicStopsWalking(*row),factor)||

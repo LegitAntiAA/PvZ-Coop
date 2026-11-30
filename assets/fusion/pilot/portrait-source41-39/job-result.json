@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 39,
+  "role": "preview",
+  "prefab": "Resources/Plants/Bamboo/Bamboopreview.prefab",
+  "output": "models/6dc5a2beb39adf6c400e991d",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "9e4cfab8416dce2614d86db4bbf60578397f16a217d12d1737ec63c96aae5b6f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.06389779993332922
+}

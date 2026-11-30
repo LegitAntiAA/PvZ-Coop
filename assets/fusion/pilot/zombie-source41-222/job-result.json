@@ -1,0 +1,29 @@
+{
+  "domain": "zombie",
+  "kind": 222,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/UltimateJacksonDriver.prefab",
+  "output": "models/9c97dbe1264dde4d7853c296",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 71,
+    "4": 71,
+    "61": 1,
+    "50": 1,
+    "114": 2,
+    "95": 2,
+    "210": 1,
+    "212": 68
+  },
+  "status": "StrictArt",
+  "modelSha256": "229f99acf6dcf22cc5a75af26015d12d454b07aa5a72e575a693811e941fb3d3",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 71,
+  "sprites": 68,
+  "clips": 3,
+  "sourceInputs": 147,
+  "textureLinks": 2,
+  "seconds": 2.231194500112906
+}

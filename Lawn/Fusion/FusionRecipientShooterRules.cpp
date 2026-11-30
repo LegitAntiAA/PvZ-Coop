@@ -34,10 +34,14 @@ bool Collider(uint16_t kind,double vx,double vy,double& c,double& s,double& hw,d
 }
 }
 const FusionShooterTimingProfile* FindFusionRecipientTimingProfile(uint16_t kind,bool airborne)
-{ return kind==21?&timings[airborne?1:0]:kind==23&&!airborne?&timings[2]:nullptr; }
+{ static const FusionShooterTimingProfile iceLow{1427,1.5f,cactusEvent,1,.5,true,234,"shoot1"};
+  static const FusionShooterTimingProfile iceHigh{1427,1.5f,cactusUpperEvent,1,.5,true,234,"shoot2"};
+  if(kind==1427)return airborne?&iceHigh:&iceLow;
+  return kind==21?&timings[airborne?1:0]:kind==23&&!airborne?&timings[2]:nullptr; }
 const FusionShooterTimingProfile* FindFusionRecipientTimingProfile(uint16_t kind,const char* state)
 {
     if (!state) return nullptr;
+    if(kind==1427)return FindFusionRecipientTimingProfile(kind,std::strcmp(state,"shoot2")==0);
     for (const auto& p:timings) if (p.kind==kind && std::strcmp(p.visualState,state)==0) return &p;
     return nullptr;
 }

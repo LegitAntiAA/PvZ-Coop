@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 18,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperDriver.prefab",
+  "output": "models/5b6478f404fbefbe4c996648",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 28,
+    "4": 28,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 22,
+    "198": 4,
+    "199": 4
+  },
+  "status": "DeferredPS",
+  "modelSha256": "3f943f0c86045f44d28d38f8929629829ed3e56cf386dde4199dde0e82ac05d8",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 28,
+  "sprites": 22,
+  "clips": 3,
+  "sourceInputs": 55,
+  "textureLinks": 1,
+  "seconds": 0.8636231999844313
+}

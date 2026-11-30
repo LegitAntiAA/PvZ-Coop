@@ -24,6 +24,8 @@ bool FusionBoss361ViewValid(const FusionBoss361View&);
 bool FusionBoss361AllowChild(uint16_t kind,bool boardBoss2);
 bool FusionBoss361BuildChildPool(bool boardBoss2,std::span<const uint16_t> genuineDefinedPrefabs,
                                std::span<uint16_t> output,uint16_t& count);
+std::span<const uint16_t> FusionBoss361Source41Roster();
+bool FusionBoss361BuildSource41Pool(std::span<const uint16_t> defined,std::span<uint16_t> output,uint16_t& count);
 enum class FusionBoss361Decision:uint8_t {None,HeadEnter,Spawn,Stomp,Attack,Bungi,Rv};
 struct FusionBoss361Plan
 {

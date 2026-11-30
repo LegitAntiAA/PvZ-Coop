@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1414,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Tanglekelp/DoomKelp/DoomKelpprefab.prefab",
+  "output": "models/e16135856be5c7b1986b200a",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 25,
+    "4": 25,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 19,
+    "331": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "fa26224373f82ecb7c7a8054f2b6b3e39e3c1ba87b2ea810fff0a556d1973787",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 25,
+  "sprites": 19,
+  "clips": 2,
+  "sourceInputs": 57,
+  "textureLinks": 2,
+  "seconds": 1.0464260000735521
+}

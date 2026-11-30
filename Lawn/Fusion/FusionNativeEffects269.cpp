@@ -636,6 +636,16 @@ bool PlayNativeSourceZombieLimbEvent276(Board* board,const LawnNet::NetFusionLim
 }
 namespace
 {
+bool DeferNpc41PartPresentation(Zombie* zombie)
+{
+    if(!zombie||zombie->mNetGhost||!zombie->mApp||zombie->mApp->NetIsClient()||
+       zombie->mApp->mBoard!=zombie->mBoard||!IsNativeSourceWorld313(zombie->mBoard)||
+       zombie->mRow<0||zombie->mRow>=GetNativeFusionRowCount(zombie->mBoard))return false;
+    const auto* data=GetNativeSourceZombieData(zombie);const auto* model=data?FindNativeNpc41Model(data->kind):nullptr;
+    if(!model||!model->cosmeticParticlesDeferred||!FusionUsesSource41Zombie(data->kind))return false;
+    const auto uid=zombie->mBoard->mZombies.DataArrayGetID(zombie);
+    return uid&&zombie->mBoard->mZombies.DataArrayTryToGet(uid)==zombie&&EnsureNativeSourceZombieVisuals(zombie->mBoard,data->kind);
+}
 bool CaptureSourcePart284(Zombie* zombie,LawnNet::NetFusionZombiePart284 part,LawnNet::NetFusionLimbEvent276& event)
 {
     if(!zombie||zombie->mNetGhost||!zombie->mApp||zombie->mApp->NetIsClient()||
@@ -670,6 +680,7 @@ bool CommitSourcePart284(Zombie* zombie,const LawnNet::NetFusionLimbEvent276& ev
 }
 bool PlayNativeSourceZombieLimb276(Zombie* zombie,bool head)
 {
+    if(DeferNpc41PartPresentation(zombie))return true;
     using Part=LawnNet::NetFusionZombiePart284;
     const auto* data=GetNativeSourceZombieData(zombie);
     if(data&&(data->kind==202||data->kind==204||data->kind==218||data->kind==220)&&
@@ -686,6 +697,7 @@ bool PlayNativeSourceZombieLimb276(Zombie* zombie,bool head)
 }
 bool PlayNativeSourceZombieArmor284(Zombie* zombie,bool firstArmor)
 {
+    if(DeferNpc41PartPresentation(zombie))return true;
     LawnNet::NetFusionLimbEvent276 event;
     return CaptureSourcePart284(zombie,firstArmor?LawnNet::NetFusionZombiePart284::FirstArmor:
         LawnNet::NetFusionZombiePart284::SecondArmor,event)&&CommitSourcePart284(zombie,event);
@@ -693,6 +705,7 @@ bool PlayNativeSourceZombieArmor284(Zombie* zombie,bool firstArmor)
 bool EmitNativeSourceZombiePart313(Zombie* zombie,uint8_t sourcePart)
 {
     if(sourcePart>uint8_t(LawnNet::NetFusionZombiePart284::Flag))return false;
+    if(DeferNpc41PartPresentation(zombie))return true;
     LawnNet::NetFusionLimbEvent276 event;
     return CaptureSourcePart284(zombie,LawnNet::NetFusionZombiePart284(sourcePart),event)&&CommitSourcePart284(zombie,event);
 }

@@ -1,0 +1,34 @@
+{
+  "domain": "zombie",
+  "kind": 207,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/QuickJacksonZombie.prefab",
+  "output": "models/e5d1509ab3375408cb65d9b6",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 30,
+    "4": 30,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "210": 1,
+    "198": 3,
+    "199": 3,
+    "212": 25
+  },
+  "status": "DeferredPS",
+  "modelSha256": "4a1c1bff23a7d7dc63990f45cb17a380b083415b1d0c458ef836bf74f79f3938",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 30,
+  "sprites": 25,
+  "clips": 7,
+  "sourceInputs": 71,
+  "textureLinks": 2,
+  "seconds": 0.6970508999656886
+}

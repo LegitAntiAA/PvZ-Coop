@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeReactive41.h"
+#include "Fusion/FusionNativeBamboo41.h"
 
 #include "Coin.h"
 #include "Plant.h"
@@ -3204,7 +3205,7 @@ void Plant::UpdateAbilities()
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
 
-    if(LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
+    if(LawnFusion::IsNativeBamboo41(this)||LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSource930Plant41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
     {
         LawnFusion::UpdateNativePlant(this);
         return;

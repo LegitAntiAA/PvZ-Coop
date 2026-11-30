@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1264,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Bamboo/ShulkBamboo/ShulkBambooprefab.prefab",
+  "output": "models/6a678fda2f11ce34b35827b8",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 6,
+    "4": 6,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "3d5811ca750ac41513fb7c2c5f658fa48345ae6725e4f7932f262d52b700c0da",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 6,
+  "sprites": 5,
+  "clips": 1,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.3542713997885585
+}

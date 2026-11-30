@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 219,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/UltimateMachineNutZombie.prefab",
+  "output": "models/f7c73ec22334cd2b10739b9b",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 5,
+    "4": 5,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "1f3f3ff5a44cdeca9865cd79c20b5f1e643b2ffb8554e9ed2cdf9bc22c9bdf47",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 5,
+  "sprites": 4,
+  "clips": 2,
+  "sourceInputs": 19,
+  "textureLinks": 1,
+  "seconds": 0.10001400019973516
+}

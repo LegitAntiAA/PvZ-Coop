@@ -1,0 +1,72 @@
+{
+  "id": 37,
+  "enumName": "Bullet_cactus",
+  "binding": {
+    "id": 37,
+    "enumName": "Bullet_cactus",
+    "resourceKey": "Bullet/Prefabs/Bullet_cactus",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_cactus.prefab",
+    "prefabSha256": "a7bc9aa85402bf2b5d2adae76b5f03024e4a57bb2e1820959b35d907a7b7535a",
+    "prefabGuid": "9391912431cf49d41a5090c70e03847f",
+    "rootBindings": [
+      {
+        "className": "Bullet_cactus",
+        "parentClass": "Bullet",
+        "scriptGuid": "95d0888ca95e5f65dca492e128c74c70",
+        "script": "Scripts/Assembly-CSharp/Bullet_cactus.cs",
+        "scriptSha256": "d2b5c3c855a0e038e415119c530880235bc7ad7ba5594d04754e665d04f0c0cc",
+        "scriptMetaSha256": "629c63dbe00b312e2b979a961a1ea5c1f9215f808a8e3ecc56c03d5ce00ce82a",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_cactus",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/37",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "cf40fdd1a26fe71a07b4057d7fa52809ea6247efd133cb53a4ce6e655f1300d9",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_cactus",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.029433599906042218
+}

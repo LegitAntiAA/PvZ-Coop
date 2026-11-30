@@ -1,0 +1,34 @@
+{
+  "domain": "zombie",
+  "kind": 118,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/GatlingFootballZombie.prefab",
+  "output": "models/cb8f0a60737e9fb1167f92ed",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 66,
+    "4": 66,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 60,
+    "210": 1,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "b3c9679bc4eb7d481ab41a4b2869a4cbc071594e22a5ea02ef0f6e08e0a2dec3",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 66,
+  "sprites": 60,
+  "clips": 5,
+  "sourceInputs": 143,
+  "textureLinks": 2,
+  "seconds": 1.6928099000360817
+}

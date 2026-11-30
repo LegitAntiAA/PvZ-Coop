@@ -1,4 +1,5 @@
 #include "FusionNativeZombies.h"
+#include "FusionNextZombie343Rules.h"
 #include "FusionNativeLadder355.h"
 #include "FusionNativeDayZombie273.h"
 #include "FusionNativeDayZombie273Bridge.h"
@@ -131,13 +132,13 @@ void Pole(Zombie* z,NativeDayZombie273State& state,const NativeDayZombie273Hooks
     }
     if(state.status!=3)return;
     auto* body=Body(z);FusionZombieClipPosition now;uint8_t events=0;
-    if(!Read(body,3.5f,now))return;
+    FusionDayZombie273Clip jumpClip;if(!TryGetFusionDayZombie273Clip(Kind(z),3,false,jumpClip)||!Read(body,jumpClip.seconds,now))return;
     if(state.poleEventValid&&state.poleEventFrame==body->mFrameStart)
-        TryGetFusionDayZombie273PoleEvents(state.poleEvent,now,events);
+        TryGetFusionDayZombie273PoleEvents(Kind(z),state.poleEvent,now,events);
     state.poleEvent=now;state.poleEventFrame=body->mFrameStart;state.poleEventValid=true;
     if(events&Day273JumpSound1)hooks.poleEvent(z,Day273JumpSound1);
     if(events&Day273JumpSound2)hooks.poleEvent(z,Day273JumpSound2);
-    if(events&Day273JumpFail)
+    if((events&Day273JumpFail)&&!(Kind(z)==77&&FusionUsesSource41Zombie(77)&&state.sourcePoleAcceleration41>=.8f))
     {
         Plant* p=nullptr;
         while(z->mBoard->mPlants.IterateNext(p))
@@ -155,7 +156,7 @@ void Pole(Zombie* z,NativeDayZombie273State& state,const NativeDayZombie273Hooks
     {
         LandPole(z,state);
         // DancePole6 override calls base JumpOver first, then births real kind7.
-        if(Kind(z)==6&&!z->IsDeadOrDying()&&z->mHasHead)hooks.poleEvent(z,Day273JumpOver);
+        if((Kind(z)==6||(FusionUsesSource41Zombie(Kind(z))&&FusionDancePole343Kind(Kind(z))))&&!z->IsDeadOrDying()&&z->mHasHead)hooks.poleEvent(z,Day273JumpOver);
     }
 }
 }
@@ -183,7 +184,8 @@ bool UpdateNativeDayZombie273Animation(Zombie* z)
     // Pole jump disables Animator's Speed parameter; origin/chill/freeze only
     // affect the run/walk/eat states. Native Board pause still stops its clock.
     const float speed=FusionDayZombie273Pole(Kind(z))&&s->status==3&&!dying?1.f:
-        GetNativeSourceZombieData(z)->originSpeed*factor;
+        GetNativeSourceZombieData(z)->originSpeed*factor*
+        (Kind(z)==77&&FusionUsesSource41Zombie(77)&&s->status==2?1.f+s->sourcePoleAcceleration41:1.f);
     z->mOriginalAnimRate=body->mFrameCount*clip.multiplier*speed/clip.seconds;
     body->mAnimRate=z->mOriginalAnimRate;return true;
 }
@@ -220,8 +222,14 @@ bool UpdateNativeDayZombie273(Zombie* z,const NativeDayZombie273Hooks& hooks)
     if(!IsNativeDayZombie273(z))return false;if(!Host(z)||z->mDead)return true;
     auto* s=EditNativeDayZombie273(z);if(!s)return true;
     if(z->IsDeadOrDying()){s->danceSpawnPending=false;return true;}
-    if(Kind(z)==6&&s->danceSpawnPending)RetryNativeDancePole284(z);
-    if(FusionDayZombie273Pole(Kind(z))){Pole(z,*s,hooks);return true;}
+    if((Kind(z)==6||(FusionUsesSource41Zombie(Kind(z))&&FusionDancePole343Kind(Kind(z))))&&s->danceSpawnPending)RetryNativeDancePole284(z);
+    if(FusionDayZombie273Pole(Kind(z)))
+    {
+        if(Kind(z)==77&&FusionUsesSource41Zombie(77)&&s->status==2)
+        {float factor=0;if(Factor(z,factor)&&factor!=0)
+            {s->sourcePoleAcceleration41=(std::min)(1.f,s->sourcePoleAcceleration41+.01f*.1f);UpdateNativeDayZombie273Animation(z);}}
+        Pole(z,*s,hooks);return true;
+    }
     if(!FusionDayZombie273Shooter(Kind(z)))return true;
     auto* head=z->mApp->ReanimationTryToGet(z->mSpecialHeadReanimID);float factor=0;
     if(!head||!Factor(z,factor))return true;

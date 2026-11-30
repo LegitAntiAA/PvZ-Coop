@@ -1,6 +1,10 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeRecipientShooters.h"
 #include "FusionNative.h"
+#include "FusionNativeWater268.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeMorePlants269Backend.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionBasePlantRules.h"
@@ -29,8 +33,9 @@ bool Host(const GameObject* object)
 }
 bool Normal(Zombie* z)
 { return Host(z)&&!z->mDead&&!z->IsDeadOrDying()&&IsNativeFusionGroundZombie(z)&&!z->mMindControlled&&!z->IsFlying()&&(!GetNativeSourceZombieData(z)||(!z->mInPool&&!z->mOnHighGround)); }
+bool SourceCactus41(const Plant* p){const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==21||d->kind==1427);}
 const FusionShooterTimingProfile* Timing(const Plant* p)
-{ const auto* d=GetNativePlantData(p);return d?FindFusionRecipientTimingProfile(d->kind,false):nullptr; }
+{ const auto* d=GetNativePlantData(p);return d?FindFusionRecipientTimingProfile(d->kind,SourceCactus41(p)&&p->mState==STATE_CACTUS_HIGH):nullptr; }
 void Play(Plant* plant)
 {
     auto* body=plant->mApp->ReanimationTryToGet(plant->mBodyReanimID);
@@ -46,6 +51,16 @@ Zombie* Acquire(Plant* plant)
 {
     float x=0,y=0;if(!plant->GetShadowCenter(x,y))return nullptr;
     const auto kind=GetNativePlantData(plant)->kind;auto* board=plant->mBoard;
+    if(SourceCactus41(plant)) {
+        float px=0,py=0;if(!GetNativeSourcePlantNodePoint(plant,"",px,py))return nullptr;
+        const double vision=board->GetCellCenterX(board->GetColumnCount()-1,plant->mRow)+1.85*kFusionBasePixelsX;
+        Zombie* first=nullptr,*z=nullptr;while(board->IterateZombies(z)) {
+            if(z->mDead||z->mMindControlled||z->mRow!=plant->mRow)continue;
+            const int s=GetNativeFusionZombieStatus(z);if(s==1||s==3||s==7||s==9||s==12||s==13||(s>=20&&s<=24)||s==44)continue;
+            float zx=0,zy=0;if(!GetNativeSourceZombie269NodePoint(z,"",zx,zy)||zx<=px||zx>=vision)continue;
+            if(s==10)return z;if(!first)first=z;
+        }return first;
+    }
     if(kind==21)
     {
         Zombie* z=nullptr;const double vision=board->GetCellCenterX(board->GetColumnCount()-1,plant->mRow)+1.85*kFusionBasePixelsX;
@@ -96,26 +111,63 @@ const FusionShooterTimingProfile* GetNativeRecipientTimingProfile(const Plant* p
 void InitializeNativeRecipientShooter(Plant* plant)
 {
     const auto* profile=Timing(plant);if(!profile||!Host(plant)||plant->mDead)return;
-    plant->mState=STATE_NOTREADY;plant->mStateCountdown=plant->mDoSpecialCountdown=plant->mShootingCounter=0;
+    plant->mState=SourceCactus41(plant)?STATE_CACTUS_LOW:STATE_NOTREADY;plant->mStateCountdown=plant->mDoSpecialCountdown=plant->mShootingCounter=0;
     if(InitializeNativeShooterTiming(plant,*profile,false))
         LawnNet::NetTrace("Fusion native Recipient init id=%u kind=%u launch=%d speed=%.9g",plant->mNetId,profile->kind,plant->mLaunchCounter,GetNativePlantData(plant)->animationSpeed);
+    if(SourceCactus41(plant))InitializeNativeSourceAttack41(plant,SourcePlantAttack41Policy::DamageOnly,0.f);
 }
 bool UpdateNativeRecipientShooter(Plant* plant)
 {
     const auto* profile=Timing(plant);if(!profile)return false;if(!Host(plant)||plant->mDead)return true;
+    if(SourceCactus41(plant)&&(plant->mState==STATE_CACTUS_RISING||plant->mState==STATE_CACTUS_LOWERING)) {
+        if(plant->mStateCountdown>0){--plant->mLaunchCounter;return true;}
+        const bool high=plant->mState==STATE_CACTUS_RISING;plant->mState=high?STATE_CACTUS_HIGH:STATE_CACTUS_LOW;
+        auto* d=GetNativePlantData(plant);d->productionTicks=0;d->shootSeconds=-1;
+        if(plant->mTargetZombieID!=ZOMBIEID_NULL){BeginNativeShooterShot(plant,*Timing(plant));Play(plant);}
+    }
     if(--plant->mLaunchCounter>0)return true;
+    if(SourceCactus41(plant)) {
+        ResetNativeShooterLaunchCounter(plant,*profile);
+        if(GetNativePlantData(plant)->shootSeconds>=0)return true;
+        auto* target=Acquire(plant);const bool high=target&&GetNativeFusionZombieStatus(target)==10;
+        plant->mTargetZombieID=target?plant->mBoard->ZombieGetID(target):ZOMBIEID_NULL;
+        if(high!=(plant->mState==STATE_CACTUS_HIGH)) {
+            plant->mState=high?STATE_CACTUS_RISING:STATE_CACTUS_LOWERING;
+            const float duration=high?.6666667f:profile->kind==21?.68333334f:.6666667f;
+            plant->mStateCountdown=int(std::ceil(duration/GetNativePlantData(plant)->animationSpeed*100));
+            GetNativePlantData(plant)->productionTicks=plant->mStateCountdown;GetNativePlantData(plant)->shootSeconds=0;return true;
+        }
+        if(!target)return true;
+        if(BeginNativeShooterShot(plant,*Timing(plant)))Play(plant);return true;
+    }
     if(profile->kind==21)TryGetFusionCactusCycleTicks(RandRangeFloat(-.1f,.1f),plant->mLaunchCounter);
     else ResetNativeShooterLaunchCounter(plant,*profile);
     if(GetNativePlantData(plant)->shootSeconds<0&&Acquire(plant)&&BeginNativeShooterShot(plant,*profile))Play(plant);
     return true;
 }
 void UpdateNativeRecipientShooterPhase(Plant* plant)
-{ const auto* profile=Timing(plant);if(profile&&Host(plant)&&!plant->mDead)UpdateNativeShooterPhase(plant,*profile); }
+{
+ const auto* profile=Timing(plant);if(!profile||!Host(plant)||plant->mDead)return;
+ if(SourceCactus41(plant)&&(plant->mState==STATE_CACTUS_RISING||plant->mState==STATE_CACTUS_LOWERING)){
+  auto* d=GetNativePlantData(plant);const float clip=plant->mState==STATE_CACTUS_RISING?.6666667f:d->kind==21?.68333334f:.6666667f;
+  const int total=int(std::ceil(clip/d->animationSpeed*100));d->idleSeconds+=.01f;
+  d->shootSeconds=(std::max)(0,total-plant->mStateCountdown)*.01f;d->productionTicks=plant->mStateCountdown;return;
+ }
+ UpdateNativeShooterPhase(plant,*profile);
+}
 bool DispatchNativeRecipientShot(Plant* plant)
 {
     const auto* profile=Timing(plant);if(!profile)return false;if(!Host(plant)||plant->mDead)return true;
     bool due=false;const auto* data=GetNativePlantData(plant);
     if(!TryGetFusionShooterEventAtCounter(*profile,data->animationSpeed,plant->mShootingCounter,0,due)||!due)return true;
+    if(SourceCactus41(plant)) {
+        if(plant->mState==STATE_CACTUS_RISING||plant->mState==STATE_CACTUS_LOWERING)return true;
+        SourceAttack41View attack;float x=0,y=0;const bool high=plant->mState==STATE_CACTUS_HIGH;
+        if(!QueryNativeSourceAttack41(plant,attack)||!GetNativeSourcePlantNodePoint(plant,high?"Shoot2":"Shoot",x,y)||
+           !LawnNet::NetSourceSound284Ready(plant->mApp,3)||!LawnNet::NetSourceSound284Ready(plant->mApp,4))return true;
+        if(SpawnNativeSourceCactus41(plant,x,y,attack.damage,high))LawnNet::NetPlaySourceSound284(plant->mApp,uint16_t(3+Sexy::Rand(2)),.5f,1.f);
+        return true;
+    }
     for(std::size_t i=0;i<FusionRecipientEmissionCount(data->kind);++i)
     {FusionRecipientEmissionSpec spec;if(TryGetFusionRecipientEmission(data->kind,i,spec))Emit(plant,spec,i);}
     (void)RandRangeInt(3,4); // Source RangeInt(3,5), one draw after the entire callback.
@@ -124,12 +176,14 @@ bool DispatchNativeRecipientShot(Plant* plant)
 bool GetNativeRecipientVisualPose(const Plant* plant,const char*& state,float& elapsed)
 {
     const auto* profile=Timing(plant);const auto* data=GetNativePlantData(plant);if(!profile||!data)return false;
-    state=data->shootSeconds>=0?profile->visualState:"idle";elapsed=data->shootSeconds>=0?data->shootSeconds:data->idleSeconds;
+    if(SourceCactus41(plant)&&(plant->mState==STATE_CACTUS_RISING||plant->mState==STATE_CACTUS_LOWERING)){state=plant->mState==STATE_CACTUS_RISING?"rise":"lower";elapsed=data->shootSeconds;return true;}
+    state=data->shootSeconds>=0?profile->visualState:SourceCactus41(plant)&&plant->mState==STATE_CACTUS_HIGH?"idle2":"idle";elapsed=data->shootSeconds>=0?data->shootSeconds:data->idleSeconds;
     return std::isfinite(elapsed)&&elapsed>=0;
 }
 bool IsNativeRecipientProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
+    if(d&&d->sourceRevision41&&(d->kind==37||d->kind==234))return false;
     if(d&&d->kind==37&&IsNativeMore269Projectile(p))return true;
     return d&&!d->fireState&&!d->lastTorchId&&!d->lastTorchToken&&!d->melonEnhanced&&!d->effectVariant&&
         FusionRecipientProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->sunOnHit,d->specialType,p->mProjectileType,p->mMotionType);

@@ -5,8 +5,8 @@ namespace LawnFusion
 {
 bool FusionPlantDisable363ViewValid(std::span<const uint16_t> v)
 {return v.size()<=65535&&std::is_sorted(v.begin(),v.end())&&std::all_of(v.begin(),v.end(),[](uint16_t n){return n>0&&n<=kFusionSnowBallDisable363Ticks;});}
-bool TryAddFusionPlantDisable363(std::span<const uint16_t> before,std::vector<uint16_t>& out)
-{if(!FusionPlantDisable363ViewValid(before)||before.size()==65535)return false;std::vector<uint16_t> next(before.begin(),before.end());next.push_back(kFusionSnowBallDisable363Ticks);out=std::move(next);return true;}
+bool TryAddFusionPlantDisable363(std::span<const uint16_t> before,std::vector<uint16_t>& out,uint16_t ticks)
+{if(!ticks||ticks>kFusionSnowBallDisable363Ticks||!FusionPlantDisable363ViewValid(before)||before.size()==65535)return false;std::vector<uint16_t> next(before.begin(),before.end());next.insert(std::upper_bound(next.begin(),next.end(),ticks),ticks);out=std::move(next);return true;}
 bool TickFusionPlantDisable363(std::vector<uint16_t>& v,bool& active)
 {if(!FusionPlantDisable363ViewValid(v))return false;const bool was=!v.empty();for(auto& t:v)--t;v.erase(v.begin(),std::find_if(v.begin(),v.end(),[](uint16_t n){return n!=0;}));active=was&&v.empty();return true;}
 // Verbatim predicates from TypeMgr40D140/40D290. These are source element

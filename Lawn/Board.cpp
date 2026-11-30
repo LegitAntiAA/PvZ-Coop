@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeSourceDamage315.h"
+#include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeDefender.h"
 #include "Fusion/FusionNativeShooterTiming.h"
@@ -7935,6 +7936,7 @@ void Board::UpdateGame()
     LawnFusion::UpdateNativeWorldRemainder269Board(this);
 	UpdateSunSpawning();
 	UpdateZombieSpawning();
+    LawnFusion::StepNativeSourceIceDoomFreeze41(this);
 	UpdateIce();
 	if (mIceTrapCounter > 0)
 	{

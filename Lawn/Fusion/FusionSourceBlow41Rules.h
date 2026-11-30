@@ -20,5 +20,12 @@ inline bool TryStepSourceBlow41Ground(SourceBlow41State& s,float sourceX,float d
     if(!std::isfinite(elapsed)||!std::isfinite(next))return false;
     s.elapsed=elapsed;moved=next;remove=done;return true;
 }
-inline bool SourceBlover41Kind(uint16_t kind){return kind==22||kind==1080||kind==1086;}
+inline bool SourceBlover41PulseKind(uint16_t k){return k==363||k==1275||k==1276;}
+struct SourceBloverPulse41State {float countdown=0;uint8_t pulses=0;bool begun=false;};
+inline bool SourceBloverPulse41StateValid(uint16_t k,bool source,const SourceBloverPulse41State&s)
+{
+    if(!source||!SourceBlover41PulseKind(k))return s.countdown==0&&!s.pulses&&!s.begun;
+    return std::isfinite(s.countdown)&&s.countdown>=0&&s.countdown<=1&&s.pulses<=10&&(s.begun||(s.countdown==1&&!s.pulses));
+}
+inline bool SourceBlover41Kind(uint16_t kind){return kind==22||kind==1080||kind==1086||SourceBlover41PulseKind(kind);}
 }

@@ -184,9 +184,8 @@ bool UpdateNativeSourceAdventure273(Board* b)
     if(tutorial.completed&&!FusionAdventureScheduler273TutorOver(c->adventureScheduler))
     {Failed(b,"source TutorOver could not set the five-second wave countdown");return true;}
     FusionAdventureScheduler273Input input;input.host=true;input.deltaSeconds=.01f;
-    input.tutorial=view.run.tutorial.active;
-    // Admitted ordinary grass worlds have allowSummon=true and no
-    // Boss/ScaryPot/IceDoom controller; shared capability admission owns this.
+    input.tutorial=view.run.tutorial.active;input.iceDoom=c->sourceIceDoomFreezeTime41>0;
+    // IceDoom is read before the shared Board tick decrements its source clock.
     FusionAdventureScheduler273Events events;std::string error;
     const auto status=UpdateNativeAdventureScheduler273(b,c->adventureScheduler,input,BoardRandom(b),events,&error);
     if(status!=Result::Okay)

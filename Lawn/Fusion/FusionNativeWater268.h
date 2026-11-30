@@ -14,6 +14,7 @@ bool UpdateNativeWater268Phase(Plant* plant);
 bool DispatchNativeWater268Events(Plant* plant);
 bool ApplyNativeWater268Special(Plant* plant);
 void NativeWater268PlantRemoving(Plant* plant,int sourceReason);
+void NativeSourceTangle41Removing(Plant*);
 bool NativeWater268ZombieCaptured(const Zombie* zombie);
 void NativeWater268ZombieRemoving(Zombie* zombie);
 bool GetNativeWater268VisualPose(const Plant* plant,const char*& state,float& seconds);
@@ -26,6 +27,8 @@ void TickNativeWater268ZombieState(Zombie* zombie);
 float GetNativeWater268GrapSpeedFactor(const Zombie* zombie);
 Projectile* SpawnNativeWater268Homing(Board* board,uint16_t kind,int row,int damage,
     float centerX,float centerY,float angleRadians);
+Projectile* SpawnNativeSourceCactus41(Plant*,float x,float y,int rawDamage,bool airborne);
+Projectile* SpawnNativeSourceCactusFree41(Plant*,float x,float y,float angleRadians,int rawDamage);
 bool IsNativeWater268Projectile(const Projectile* projectile);
 bool GetNativeWater268ProjectileRect(const Projectile* projectile,Sexy::Rect& rect);
 bool UpdateNativeWater268Projectile(Projectile* projectile);

@@ -3,6 +3,10 @@
 class Plant;class Board;
 namespace LawnFusion {
 bool IsNativeReactive41(const Plant*);
+void NativeReactive41Removing(Plant*,int sourceReason);
+// Root binds the one real Board+180 canonical field, not the old raw U8.
+bool SetNativeSourceIceDoomFreeze41(Board*,float seconds);
+void StepNativeSourceIceDoomFreeze41(Board*);
 bool InitializeNativeReactive41(Plant*);
 bool UpdateNativeReactive41(Plant*);
 bool InitializeNativeReactiveBlast41(Plant*);

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1415,
+  "role": "preview",
+  "prefab": "Resources/Plants/Caltrop/CactusCaltrop/CactusCaltroppreview.prefab",
+  "output": "models/0e53db67086af8fd959e6dc4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "bb94bca19892213e1c7aced08f01619835924002ff2ee3d3fadba9b7d32fb36b",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.06679980014450848
+}

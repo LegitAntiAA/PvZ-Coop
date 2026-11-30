@@ -12,6 +12,7 @@ struct NativeProjectileData;
 struct NativeDayZombie273State
 {
     float shootCountdown=1.5f;
+    float sourcePoleAcceleration41=0; // Source77 field2C0; canonical serialized0..1.
     uint8_t status=0,armorStage=0,shootEvent=0;
     bool shadowEnabled=true;
     LawnNet::NetZombieAnimState head; // Snapshot of actual attached native Reanimation.
@@ -34,6 +35,8 @@ const NativeDayZombie273State* GetNativeDayZombie273(const Zombie*);
 // Capture fills head only in the outbound copy; drawing reads the live resource.
 inline bool NativeDayZombie273ControllerValid(uint16_t kind,const NativeDayZombie273State& s)
 {
+    if(!std::isfinite(s.sourcePoleAcceleration41)||s.sourcePoleAcceleration41<0||s.sourcePoleAcceleration41>1||
+        (kind!=77&&s.sourcePoleAcceleration41!=0))return false;
     if(!FindFusionDayZombie273Profile(kind)||s.armorStage>2||s.shootEvent>2||!std::isfinite(s.shootCountdown)||
         s.shootCountdown<-.01f||s.shootCountdown>(kind==102?3.1f:1.6f))return false;
     if(FusionDayZombie273Pole(kind)){if(s.status!=0&&s.status!=2&&s.status!=3)return false;if(s.shadowEnabled!=(s.status!=3))return false;}

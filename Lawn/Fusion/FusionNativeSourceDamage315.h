@@ -8,6 +8,8 @@ namespace LawnFusion
 bool ResolveNativeSourceBaseDamage315(Zombie*,int raw,bool fix,int& resolved,int sourceReportType=-1);
 bool ApplyNativeSourceTypedDamage313(Zombie*,int sourceType,int raw,bool fix=false,int sourceReportType=-1);
 bool InitializeNativeSource41DamageFacts(Zombie*);
+bool SetNativeSourceZombieLevel41(Zombie*,int level);
+// Base calculator includes explicit Source219 all-type level cap at its wrapper.
 bool SetNativeSourceTakeDamageMultiplier41(Zombie*,float);
 bool SetNativeSourceFragileValue41(Zombie*,float);
 bool SetNativeSourceArmor41(Zombie*,float);

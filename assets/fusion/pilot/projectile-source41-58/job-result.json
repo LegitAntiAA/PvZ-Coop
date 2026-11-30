@@ -1,0 +1,73 @@
+{
+  "id": 58,
+  "enumName": "Bullet_basketball",
+  "binding": {
+    "id": 58,
+    "enumName": "Bullet_basketball",
+    "resourceKey": "Bullet/Prefabs/Bullet_basketball",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_basketball.prefab",
+    "prefabSha256": "b617f2b1bd2f42a63ba3507b81c3c7ecb313a6e307161161424bb3a765b1bc39",
+    "prefabGuid": "75ff81f17d1e76a4b9149fbcc546b3ce",
+    "rootBindings": [
+      {
+        "className": "Bullet_basketball",
+        "parentClass": "Bullet_cabbage",
+        "scriptGuid": "ab7b74d5f666a12174f4a0b5f4c4bacb",
+        "script": "Scripts/Assembly-CSharp/Bullet_basketball.cs",
+        "scriptSha256": "99bd527611d7f6e03ff6e3b647e12d20eb6cc90fb4f01c2289580a01f19e0302",
+        "scriptMetaSha256": "1c90f8b7ddd4ad6823b8d9aacabc9a9b338ee6089d9731bab0780d102bee4fd2",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_basketball",
+          "Bullet_cabbage",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/58",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "a9a5a955d5f078c0069331f281484755b17762b1da51635bf5575390f13cd748",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_basketball",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.4,
+        "y": 0.4,
+        "z": 0.4
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 1.2620839001610875
+}

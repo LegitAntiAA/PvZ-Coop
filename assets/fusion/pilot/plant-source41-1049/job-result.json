@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1049,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/Jalatang/Jalatangprefab.prefab",
+  "output": "models/6fe407675940cda3681725f7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 19,
+    "331": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ed93e10c669db986aeee7c65ba48557ee7daa406881b95b0e0f4befa9aae964f",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 24,
+  "sprites": 19,
+  "clips": 2,
+  "sourceInputs": 57,
+  "textureLinks": 1,
+  "seconds": 0.47032790002413094
+}

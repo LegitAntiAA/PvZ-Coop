@@ -44,6 +44,7 @@ bool TryCountFusionDayZombie273Bites(uint16_t kind,FusionZombieClipPosition befo
     FusionZombieClipPosition after,uint32_t& count);
 enum FusionDayZombie273PoleEvent : uint8_t {Day273JumpSound1=1,Day273JumpSound2=2,Day273JumpFail=4,Day273JumpOver=8};
 bool TryGetFusionDayZombie273PoleEvents(FusionZombieClipPosition before,FusionZombieClipPosition after,uint8_t& events);
+bool TryGetFusionDayZombie273PoleEvents(uint16_t kind,FusionZombieClipPosition before,FusionZombieClipPosition after,uint8_t& events);
 struct FusionDayZombie273PlantTraits
 {
     bool flying=false,caltrop=false,tallNut=false,ladder=false;

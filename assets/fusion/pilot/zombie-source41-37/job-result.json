@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 37,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/ImpZombie.prefab",
+  "output": "models/b5be2622c55965218805b452",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 19,
+    "4": 19,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 16,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "0209da0db0303709edf44d01961754026bcc9da69ddae3d50bbca89d170934b5",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 19,
+  "sprites": 16,
+  "clips": 6,
+  "sourceInputs": 51,
+  "textureLinks": 1,
+  "seconds": 1.5637115000281483
+}

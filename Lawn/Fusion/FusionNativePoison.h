@@ -13,6 +13,10 @@ void WarmNativePoison(Zombie* zombie);
 // Called once from the canonical host Zombie update. Frozen/buttered actors
 // still advance this source status; ghosts adopt metadata without ticking it.
 void UpdateNativePoison(Zombie* zombie);
+// Source SetKelped duration/land modifier; independent of legacy water grap stacks.
+bool SetNativeSourceKelped41(Zombie*,float seconds,bool land);
+float GetNativeSourceKelpedSpeed41(const Zombie*);
+void UpdateNativeSourceKelped41(Zombie*);
 
 // Root binds exact source traits/virtual eligibility; false keeps capability
 // closed. Never infer ultiEmbered/Ember from sprite tint. Unhandled mode5000 is closed.

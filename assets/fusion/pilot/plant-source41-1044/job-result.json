@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1044,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/DoomPuff/PuffDoomprefab.prefab",
+  "output": "models/a35da1380c3604db04e329de",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "7574c34cf5d695689406b2f2d3071c3b3544576bd647cdebdf87f2b2be28050b",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 0.22489980002865195
+}

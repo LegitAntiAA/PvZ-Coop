@@ -1,3 +1,4 @@
+#include "FusionNativeBamboo41.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNative.h"
 #include "FusionNativePlacement.h"
@@ -127,6 +128,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
     if(SourceIronCurtain41(p))return true;
+    if(NativeBamboo41UsesOwnDamage(p))return !BoundPlantDamage41(p)||FinishPlantDamage41(p,damage);
     if(ApplyNativeRollingActor269Damage(p,damage,sourceType)||NativeRemaining269Invulnerable(p))return true;
     if(!p||p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||p->mNetGhost||
         !GetNativePlantData(p)||!CanApplyNativeFusionGameplay(p->mBoard)||(damage<=0&&!BoundPlantDamage41(p)))return false;

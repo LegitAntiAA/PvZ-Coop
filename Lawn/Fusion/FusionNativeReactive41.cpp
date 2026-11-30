@@ -1,11 +1,19 @@
+#include "FusionNativeBamboo41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionReactiveContact41Geometry.generated.h"
 #include "FusionNative.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeZombie313Dispatch.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeSummon269.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeProducer.h"
+#include "FusionNativePlacement.h"
+#include "FusionRecipe.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionMiasmaCollision41.h"
@@ -22,8 +30,19 @@
 #include <vector>
 #include <array>
 namespace LawnFusion {
+bool SetNativeSourceIceDoomFreeze41(Board* b,float seconds)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||!std::isfinite(seconds)||seconds<0||seconds>10)return false;
+ auto* c=GetNativeContext(b);if(!c)return false;c->sourceIceDoomFreezeTime41=seconds;return true;
+}
+void StepNativeSourceIceDoomFreeze41(Board* b)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||b->mPaused||b->mApp->mGameScene!=SCENE_PLAYING)return;
+ auto* c=GetNativeContext(b);if(c&&c->sourceIceDoomFreezeTime41>0)c->sourceIceDoomFreezeTime41=(std::max)(0.f,c->sourceIceDoomFreezeTime41-.01f);
+}
+
 namespace {
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceReactive41ClockKind(d->kind);}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -31,6 +50,41 @@ struct World {
  bool Same()const {if(!app||app->mBoard!=b||!serial||serial!=GetNativeContextLifetimeSerial41(b))return false;const auto* c=GetNativeContext(b);return c&&c->epoch==epoch;}
  Zombie* Resolve(Ref r)const {if(!Same())return nullptr;auto* z=b->mZombies.DataArrayTryToGet(r.uid);return z&&!z->mDead&&z->mNetId==r.id?z:nullptr;}
 };
+struct HypnoJala41Context {World world;int raw,report;};
+bool HypnoJala41Ready(Zombie* z,void* opaque) {
+ auto& a=*static_cast<HypnoJala41Context*>(opaque);const auto* d=GetNativeSourceZombieData(z);
+ if(!a.world.Same()||!d)return false;
+ if(d->kind==16||d->kind==18||d->kind==201)return true; // FireLine's preceding genuine Die2.
+ if(!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report))return false;
+ if(z->mMindControlled)return true;
+ // The preceding FireLine operation can cross the threshold (including
+ // source zero-damage's minimum debit), so preflight the possible MC tail.
+ const auto policy=FusionZombieControlPolicy41(d->kind,FusionControlOperation41::SetMindControl);
+ if(policy==FusionControlVirtual41::Held)return false;
+ if(!FusionZombieControlAllowed41(policy,0)||GetNativeFusionZombieStatus(z)==1)return true;
+ // Source operation semantics come from the actual per-virtual table. Keep
+ // a legacy receiver only when its existing public MC route can execute it.
+ if(!HasNativeSource41Controls(z)&&!IsNativeZombie313(z)&&NativeSummon269RejectStatus(z))return false;
+ if(IsNativeZombie313(z)) {
+  bool allowed=false;if(!NativeZombie313StatusTarget(z,FusionExtendedEffect313::MindControl,allowed))return false;
+  if(allowed){FusionSourceDeathBudget319 budget;if(!PrepareNativeSourceMindControl313(z->mBoard,budget)||!CanAllocateNativeSourceBudget319(z->mBoard,budget))return false;}
+ }
+ return true;
+}
+void HypnoJala41Apply(Zombie* z,void* opaque) {
+ auto& a=*static_cast<HypnoJala41Context*>(opaque);if(!a.world.Same()||!z||z->mDead)return;
+ const auto* d=GetNativeSourceZombieData(z);if(!d)return;
+ const Ref ref{uint32_t(z->mBoard->mZombies.DataArrayGetID(z)),z->mNetId};
+ if(GetNativeFusionZombieHealth(z)+z->mHelmHealth<a.raw/2) {
+  const auto policy=FusionZombieControlPolicy41(d->kind,FusionControlOperation41::SetMindControl);
+  if(FusionZombieControlAllowed41(policy,0)&&GetNativeFusionZombieStatus(z)!=1)z->StartMindControlled();
+  z=a.world.Resolve(ref);if(!z)return;if(z->mMindControlled)return;
+ }
+ // Actual4E03D0: CurrentFirstHealth threshold, virtual SetMindControl,
+ // then Charred(sourceType12, rawattack, reportparent, fixfalse) if unchanged.
+ ApplyNativeSourceCharred315(z,a.raw,a.report);
+}
+
 bool RootPoint(const Plant* p,float& x,float& y) {return GetNativeSourcePlantNodePoint(p,"",x,y);}
 bool CircleHit(Zombie* z,float x,float y,float radius,bool& hit) {
  std::array<MiasmaPoint41,8> v{};uint8_t n=0;bool on=false;
@@ -79,6 +133,126 @@ bool ExplodeMine(Plant* p) {
  b->mApp->AddTodParticle(x,y,order+1,PARTICLE_POTATO_MINE);LawnNet::NetBroadcastParticle(b->mApp,x,y,order+1,PARTICLE_POTATO_MINE);
  b->mApp->PlaySample(Sexy::SOUND_POTATO_MINE);b->ShakeBoard(3,-4);return true;
 }
+bool ContactTarget41(Plant* p,Zombie* z) {
+ const auto* zd=GetNativeSourceZombieData(z);if(!zd||!z||z->mDead||z->mRow!=p->mRow||z->mMindControlled||zd->beforeDying)return false;
+ const int s=GetNativeFusionZombieStatus(z),kind=GetNativePlantData(p)->kind;
+ if(kind==1044)return s!=1&&s!=10;
+ // SmallIce575110 invokes base Plant.SearchUniqueZombie4D2790 after its
+ // explicit BeforeDying/MC/HasBuff(Freeze2) tests.
+ return z->mIceTrapCounter==0&&s!=1&&s!=3&&s!=7&&s!=9&&s!=10&&s!=12&&s!=16&&!(s>=20&&s<=24)&&s!=44;
+}
+bool ContactTouches41(Plant* p,Zombie* z) {
+ std::array<float,6> m{};if(!GetNativeSourcePlantNodeTransform(p,"",m))return false;
+ std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false;
+ if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active)return false;
+ for(const auto& box:kReactiveContact41Boxes)if(box.kind==GetNativePlantData(p)->kind){
+  std::array<MiasmaPoint41,4> b{};
+  for(unsigned i=0;i<4;++i){const float x=box.x+(i==0||i==3?-.5f:.5f)*box.w,y=box.y+(i<2?-.5f:.5f)*box.h;b[i]={m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]};}
+  if(SourceMine41PolygonsTouch(b,{polygon.data(),n}))return true;
+ }
+ return false;
+}
+bool DoomPuff41Explode(Plant* p) {
+ auto* d=GetNativePlantData(p);if(!d||d->kind!=1044||!FusionUsesSource41Plant(d->kind))return false;
+ if(d->deathEventFlags&1)return true;
+ if(!NativeSourceDamage41WorldSupported(p->mBoard)||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly)return true;
+ float x=0,y=0;if(!RootPoint(p,x,y))return true;World world(p->mBoard);
+ const int raw=d->sourceAttack41.damage,report=d->kind,row=p->mRow,order=p->mRenderOrder;
+ std::vector<Ref> refs;Zombie* z=nullptr;
+ while(world.b->IterateZombies(z)) {
+  if(z->mDead||z->mRow!=row||z->mMindControlled)continue;bool hit=false;
+  if(!CircleHit(z,x,y,1.f,hit))return true;if(!hit)continue;
+  if(!CanApplyNativeSourceCharred315(z,raw,nullptr,report))return true;
+  refs.push_back({world.b->mZombies.DataArrayGetID(z),z->mNetId});
+ }
+ // Source exploded+270 is committed BEFORE sound/physics/damage callbacks.
+ d->deathEventFlags|=1;p->mState=STATE_DOINGSPECIAL;
+ // Shared native presentation retained; direct source27 prefab parity is
+ // separately supplied by the Doom projectile resource cohort.
+ LawnNet::NetPlaySourceSound284(world.app,41,.5f,1.f);world.b->mApp->AddTodParticle(x,y,order+1,PARTICLE_DOOM);
+ LawnNet::NetBroadcastParticle(world.app,x,y,order+1,PARTICLE_DOOM);world.b->ShakeBoard(3,-4);
+ for(auto ref:refs){if(!world.Same())return true;if(auto* target=world.Resolve(ref))ApplyNativeSourceCharred315(target,raw,report);}
+ return true;
+}
+bool ContactMine41LandStatus(int s) {
+ // Exact InLandStatus888D80 two PE jump tables (3..13,16..24), plus44.
+ return s!=3&&s!=7&&s!=9&&s!=10&&s!=12&&s!=13&&s!=16&&s!=20&&s!=21&&s!=23&&s!=24&&s!=44;
+}
+bool ContactMine41Target(Plant* p,Zombie* z) {
+ const auto* d=GetNativeSourceZombieData(z);
+ return d&&z&&!z->mDead&&!d->beforeDying&&GetNativeFusionZombieHealth(z)>0&&
+  GetNativeFusionZombieStatus(z)!=1&&!z->mMindControlled&&z->mRow==p->mRow&&ContactMine41LandStatus(GetNativeFusionZombieStatus(z));
+}
+bool SpawnPreparedContactMine41(const World& w,int col,int row) {
+ if(!w.Same())return false;Plant* target=nullptr;
+ if(!ResolveNativeFusionPlacementTarget(w.b,col,row,4,target,true))return false;
+ uint16_t result=4;
+ if(target){const auto* d=GetNativePlantData(target);const auto* r=d?FindFusionRecipe(d->kind,4):nullptr;if(!r)return false;result=r->result;}
+ // Actual SetPlant can mix. A future unported PotatoMine-derived result
+ // cannot receive source's property setter through a legacy timer alias.
+ if(SourceContactMine41FuturePotato(result)&&(!FusionUsesSource41Plant(result)||!SourceMine41Kind(result)))return false;
+ NativePlantData incoming;incoming.kind=4;incoming.owner=LawnNet::NET_SHARED_OWNER;
+ Plant* child=TrySpawnNativeFusionPlant(w.b,col,row,incoming);if(!w.Same()||!child)return false;
+ const auto* data=GetNativePlantData(child);
+ if(data&&FusionUsesSource41Plant(data->kind)&&SourceMine41Kind(data->kind)) {
+  if(auto* clock=EditNativeAttributeClock41(child)) {SourceAttributeClock41 assigned;
+   if(TryAssignSourceAttributeCountdown41(*clock,5.f,assigned))*clock=assigned;
+  }
+ }
+ return true; // Source decrements success budget for every non-null result.
+}
+void ExplodeContactMine41(Plant* p) {
+ auto* d=GetNativePlantData(p);if(!d||!SourceContactMine41Kind(d->kind))return;
+ World w(p->mBoard);if(!w.Same()||!NativeSourceDamage41WorldSupported(w.b))return;
+ const int kind=d->kind,row=p->mRow,col=p->mPlantCol,order=p->mRenderOrder;
+ float x=0,y=0;if(!RootPoint(p,x,y))return;
+ std::vector<Ref> refs;Zombie* z=nullptr;
+ while(w.b->IterateZombies(z)) {
+  const auto* zd=GetNativeSourceZombieData(z);
+  if(z->mDead||!zd||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
+  bool hit=false;if(!CircleHit(z,x,y,1.f,hit))return;if(!hit)continue;
+  if(!CanApplyNativeSourceTypedDamage41(z,10,1800,kind,false))return;
+  refs.push_back({w.b->mZombies.DataArrayGetID(z),z->mNetId});
+ }
+ // ContactMine.Die0 already committed mDead; no post-callback parent deref.
+ // Both concrete ExplodeOnContact implementations use literal1800, radius1.
+ for(auto r:refs){if(!w.Same())return;if(auto* live=w.Resolve(r))ApplyNativeSourceTypedDamage41(live,10,1800,kind,false);}
+ if(!w.Same())return;
+ w.app->AddTodParticle(x,y,order+1,PARTICLE_POTATO_MINE);LawnNet::NetBroadcastParticle(w.app,x,y,order+1,PARTICLE_POTATO_MINE);
+ LawnNet::NetPlaySourceSound284(w.app,47,.5f,1.f);w.b->ShakeBoard(3,-4);
+ if(kind==1162) {
+  for(int c=col-1;c<=col+1;++c)for(int r=row-1;r<=row+1;++r){if(!w.Same())return;SpawnPreparedContactMine41(w,c,r);}
+ } else {
+  int successes=0;const int last=w.b->GetColumnCount()*2;
+  // Actual loop is do/while: attempts indices0..2*columnCount inclusive.
+  for(int i=0;i<=last&&successes<7;++i){if(!w.Same())return;const int offset=(i%2?-1:1)*(i/2+1);if(SpawnPreparedContactMine41(w,col+offset,row))++successes;}
+ }
+}
+
+bool UpdateContactReactive41(Plant* p) {
+ const auto* d=GetNativePlantData(p);if(!d||!SourceContactReactive41Kind(d->kind))return false;
+ if(p->mBoard->mMainCounter&1)return true; // Actual physics OnTriggerStay50Hz.
+ World world(p->mBoard);const auto uid=p->mBoard->mPlants.DataArrayGetID(p);const auto token=d->instanceToken;const auto id=p->mNetId;
+ Zombie* z=nullptr;while(world.b->IterateZombies(z))if((SourceContactMine41Kind(d->kind)?ContactMine41Target(p,z):ContactTarget41(p,z))&&ContactTouches41(p,z)) {
+  if(SourceContactMine41Kind(d->kind)){p->mState=STATE_DOINGSPECIAL;p->Die(0);return true;}
+  if(d->kind==1044){DoomPuff41Explode(p);}
+  else {
+   float x=0,y=0;if(!RootPoint(p,x,y))return true;const int order=p->mRenderOrder;
+   // Return value is deliberately ignored: source consumes this plant after
+   // the virtual SetFreeze call, including Empty/positive-level suppression.
+   ApplyNativeColdFreeze(z,400,0);
+   if(!world.Same())return true;p=world.b->mPlants.DataArrayTryToGet(uid);const auto* same=GetNativePlantData(p);
+   if(!p||p->mNetId!=id||!same||same->instanceToken!=token)return true;
+   LawnNet::NetPlaySourceSound284(world.app,67,.5f,1.f);
+   world.b->mApp->AddTodParticle(x,y,order+1,PARTICLE_ICE_TRAP);
+   LawnNet::NetBroadcastParticle(world.app,x,y,order+1,PARTICLE_ICE_TRAP);
+  }
+  if(!world.Same())return true;p=world.b->mPlants.DataArrayTryToGet(uid);const auto* now=GetNativePlantData(p);
+  if(p&&!p->mDead&&p->mNetId==id&&now&&now->instanceToken==token)p->Die(0);return true;
+ }
+ return true;
+}
+
 bool Attribute(const NativePlant41Key& key) {
  auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;
  if(SourceMine41Kind(key.kind)){p->mState=STATE_POTATO_RISING;p->mStateCountdown=0;GetNativePlantData(p)->shootSeconds=0;p->mApp->PlayFoley(FOLEY_DIRT_RISE);return true;}
@@ -108,6 +282,7 @@ bool GatherFreeze(Board* b,int ticks,std::vector<Ref>& refs) {
 bool CanApplyNativeSourceGlobalFreeze41(Board* b,int ticks) {std::vector<Ref> refs;return GatherFreeze(b,ticks,refs);}
 bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
  if(!std::isfinite(x)||!std::isfinite(y))return false;std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
+ Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead)InfluenceNativeBamboo41ByIce(influenced);
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {
   const auto* d=GetNativeSourceZombieData(z);const int kind=d->kind,status=GetNativeFusionZombieStatus(z);
@@ -131,12 +306,14 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  const auto* d=GetNativePlantData(p);
  if(!d||!FusionUsesSource41Plant(d->kind)||!SourceReactive41BlastKind(d->kind))return false;
  if(p->mNetGhost||p->mApp->NetIsClient()||p->mDead)return true;
- //1040's effect1 Board.freezeRemaining10 is a separate canonical join; the
- // main7 source cohort excludes it until that actual world state is wired.
- if(d->kind==1040)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  SourceAttack41View attack;if(!QueryNativeSourceAttack41(p,attack))return true;
  auto* b=p->mBoard;World world(b);const int row=p->mRow,col=p->mPlantCol;
+ if(key.kind==1336) {
+  HypnoJala41Context action{World(b),attack.damage,key.kind};const NativeSourceBlastAfter41 after{HypnoJala41Ready,HypnoJala41Apply,&action};
+  if(!CanApplyNativeSourceJala41(b,row,0,key.kind,&after))return true;
+  ApplyNativeSourceJala41(b,row,0,key.kind,&after);if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
+ }
  if(key.kind==16) {
   if(!CanApplyNativeSourceJala41(b,row,attack.damage,key.kind))return true;
   ApplyNativeSourceJala41(b,row,attack.damage,key.kind);
@@ -146,14 +323,23 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  // Native calibration's cell Shadow Y is land+.7; sourceY is inverted here.
  const float x=float(b->GetCellCenterX(col,row)-.3*kFusionBasePixelsX);
  const float y=float(b->GetPosYBasedOnRow(x,row)+50-.2*GetNativeFusionPixelsY(b));
- if(!CanApplyNativeSourceDoom41(b,x,y,col,row,true,false,attack.damage,key.kind))return true;
- p->Die(0);if(world.Same())ApplyNativeSourceDoom41(b,x,y,col,row,true,false,attack.damage,key.kind);return true;
+ const bool ice=key.kind==1040;
+ if(!CanApplyNativeSourceDoom41(b,x,y,col,row,true,ice,attack.damage,key.kind))return true;
+ p->Die(0);if(!world.Same())return true;
+ // Source IceDoom.AnimExplode4E0DE0 passes iceDoom=true/effect1. SetDoom
+ // assigns Board.iceDoomFreezeTime10 before the all-NPC freeze/damage loop.
+ if(ice&&!SetNativeSourceIceDoomFreeze41(b,10.f))return true;
+ ApplyNativeSourceDoom41(b,x,y,col,row,true,ice,attack.damage,key.kind);return true;
 }
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(SourceContactReactive41Kind(d->kind)) {
+  d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;
+  p->mState=STATE_NOTREADY;p->mDoSpecialCountdown=p->mStateCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
+ }
  if(SourceMine41ProducerKind(d->kind))InitializeNativeProducer(p);
  const float countdown=SourceMine41Kind(d->kind)?RandRangeFloat(14,16):1.5f;
  d->sourceAttribute41={true,countdown,-1.f,0.f,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};
@@ -165,6 +351,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;
+ if(SourceContactReactive41Kind(d->kind))return UpdateContactReactive41(p);
  if(SourceIceInstant41Kind(d->kind)||p->mState==STATE_NOTREADY){AdvanceNativeAttributeClock41(p,.01f,Attribute);return true;}
  if(p->mState==STATE_POTATO_RISING) {
   d->shootSeconds+=.01f*d->animationSpeed;
@@ -177,4 +364,11 @@ bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elap
  state=SourceIceInstant41Kind(d->kind)?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;
 }
+void NativeReactive41Removing(Plant* p,int reason) {
+ const auto* d=GetNativePlantData(p);
+ if(!p||!d||!FusionUsesSource41Plant(d->kind)||!SourceContactReactive41Kind(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
+ if(SourceContactMine41Kind(d->kind)){if(reason==0&&p->mState==STATE_DOINGSPECIAL)ExplodeContactMine41(p);return;}
+ if(d->kind==1044)DoomPuff41Explode(p);
+}
+
 }

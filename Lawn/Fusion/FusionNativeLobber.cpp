@@ -165,7 +165,7 @@ void EmitFiveSun(Projectile* projectile, bool ground)
 namespace
 {
 Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
-    uint16_t kind,int damage,bool enhanced,uint8_t variant=0,bool source41=false,int fromType=-1)
+    uint16_t kind,int damage,bool enhanced,uint8_t variant=0,bool source41=false,int fromType=-1,const Plant* capturedEmitter=nullptr)
 {
     const bool kernel41=source41&&FindGeneratedKernel41(kind);
     const bool generated41=source41&&FindGeneratedLobber41(kind);
@@ -183,6 +183,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     NativeProjectileData d;d.kind=kind;d.damage=damage;d.melonEnhanced=enhanced;d.effectVariant=variant;
     p->mMotionType=MOTION_LOBBED;
     if(source41&&!PrepareNativeProjectileSource41(d,fromType,8)){p->Die();return nullptr;}
+    if(capturedEmitter)(void)MarkNativeSourceCapturedAttack41(d,capturedEmitter);
     if(!AttachNativeProjectile(board,p,d)){p->Die();return nullptr;}
     p->mPosX=float(launch.spawn.x-20);p->mPosY=baseline-20;p->mPosZ=float(launch.spawn.y-baseline);
     p->mVelX=float(launch.velocityX);p->mVelY=0;p->mVelZ=float(launch.velocityY);p->mAccZ=float(launch.accelerationY);
@@ -213,6 +214,9 @@ Projectile* EmitNativeLobberChild(Board* board,int row,float baseline,const Fusi
 Projectile* EmitNativeSource41LobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,int fromType)
 {return EmitLobberChild(board,row,baseline,launch,kind,damage,false,0,true,fromType);}
+Projectile* EmitNativeSource41CapturedLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
+    uint16_t kind,int damage,int fromType,const Plant* actualEmitter)
+{return EmitLobberChild(board,row,baseline,launch,kind,damage,false,0,true,fromType,actualEmitter);}
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,int fromType)
 {
@@ -447,7 +451,8 @@ bool FireNativeLobberProjectile(Plant* plant)
         const auto plantUid=plant->mBoard->mPlants.DataArrayGetID(plant);
         auto* app=plant->mApp;auto* board=plant->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
         const auto plantKind=data->kind;const auto plantToken=data->instanceToken;
-        projectile=EmitNativeSource41LobberChild(board,plant->mRow,sy,launch,payload,profile->damage,plantKind);
+        int currentDamage=0;if(!GetNativeSourceAttackDamage41(plant,currentDamage))return true;
+        projectile=EmitNativeSource41CapturedLobberChild(board,plant->mRow,sy,launch,payload,currentDamage,plantKind,plant);
         if(!projectile)return true;
         if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||board->mPlants.DataArrayTryToGet(plantUid)!=plant)return true;
         const auto* current=GetNativePlantData(plant);
@@ -507,6 +512,7 @@ bool IsNativeLobberProjectile(const Projectile* projectile)
         return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if((data->kind==53||data->kind==75)&&data->specialType==13)
         return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
+    if(data->sourceCapturedAttack41)return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(FusionSource41LobberProjectile(data->kind))
         return !data->specialType&&!data->fireState&&!data->lastTorchId&&!data->lastTorchToken&&
             FusionSource41LobberMetadataValid(data->kind,NativeProjectileValidationDamage369(*data),data->sunOnHit,projectile->mProjectileType);

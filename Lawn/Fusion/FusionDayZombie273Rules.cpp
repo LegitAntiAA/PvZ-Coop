@@ -1,4 +1,5 @@
 #include "FusionDayZombie273Rules.h"
+#include "FusionCatalog.h"
 #include "FusionNextZombie343Rules.h"
 #include <cstring>
 #include "FusionZombieMotion.h"
@@ -10,7 +11,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
-    {3,720,0,0,50,false},{6,720,0,0,50,false},{7,270,0,0,50,false},{21,2000,4400,0,50,false},
+    {77,1350,0,0,50,false},{91,720,1400,0,50,false},{3,720,0,0,50,false},{6,720,0,0,50,false},{7,270,0,0,50,false},{21,2000,4400,0,50,false},
     {22,2000,2200,0,50,false},{23,2000,1100,0,50,false},
     {100,270,0,0,50,false},{101,500,0,0,50,false},{102,500,0,0,50,false},
     {103,270,1100,0,50,false},{106,270,2200,0,50,false},
@@ -44,6 +45,10 @@ constexpr RootKey danceWalk[]={
     {2.6833334f,4.4639997f,-5.983824e-10f,0},
     {2.9833333f,4.4751997f,0.046769667f,0.046769667f},
     {3.3333333f,4.4944f,-1.0605386e-08f,0}};
+constexpr RootKey footballPolewalk[]={{0.f,6.73f,0.f,-0.24000025f},{2.f,6.2499995f,-0.24000025f,0.f}};
+constexpr RootKey footballPolejump[]={{0.f,5.608333f,0.f,0.f},{0.75f,5.6016665f,-0.030188657f,-0.030188652f},{0.8833333f,5.5341663f,-0.4599993f,-0.45999908f},{1.f,5.4866667f,-0.101784915f,-0.10178498f},{2.75f,4.1024995f,-0.868799f,-0.86879915f},{3.0833333f,3.6499999f,4.393099e-07f,0.f}};
+constexpr RootKey footballPolewalk2[]={{0.f,6.73f,0.f,-0.24000025f},{2.f,6.2499995f,-0.24000025f,0.f}};
+constexpr RootKey superPoleJump[]={{0.f,4.1048f,0.f,0.f},{1.f,3.536f,-0.5765333f,-0.5765333f},{1.5f,3.2400002f,-0.59199953f,-0.59199953f},{3.f,-0.12159979f,4.7683716e-07f,-(std::numeric_limits<float>::infinity)()},{3.5f,-0.121599995f,0.f,0.f}};
 bool SpanValid(FusionZombieClipPosition a,FusionZombieClipPosition b,float duration,bool loop=true)
 {
     return std::isfinite(a.seconds)&&std::isfinite(b.seconds)&&a.seconds>=0&&b.seconds>=0&&
@@ -56,6 +61,7 @@ float Sample(std::span<const RootKey> keys,float seconds)
     if(seconds>=keys.back().time)return keys.back().value;
     size_t i=1;while(keys[i].time<=seconds)++i;
     const auto& a=keys[i-1];const auto& b=keys[i];
+    if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.value;
     const float d=b.time-a.time,t=(seconds-a.time)/d,t2=t*t,t3=t2*t;
     return (2*t3-3*t2+1)*a.value+(t3-2*t2+t)*d*a.outSlope+
         (-2*t3+3*t2)*b.value+(t3-t2)*d*b.inSlope;
@@ -77,7 +83,7 @@ int WrappedTwoThirds(int maximum)
 }
 const FusionZombieProfile* FindFusionDayZombie273Profile(uint16_t kind)
 {if(kind==217)return FindFusionNextZombie343Profile(kind);for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
-bool FusionDayZombie273Pole(uint16_t kind){return kind==3||FusionDancePole343Kind(kind)||kind==7;}
+bool FusionDayZombie273Pole(uint16_t kind){return kind==3||FusionDancePole343Kind(kind)||kind==7||((kind==91||kind==77)&&FusionUsesSource41Zombie(kind));}
 bool FusionDayZombie273Doll(uint16_t kind){return kind==21||kind==22||kind==23;}
 bool FusionDayZombie273Shooter(uint16_t kind){return kind==100||kind==101||kind==102||kind==108;}
 bool FusionDayZombie273NutArmor(uint16_t kind){return kind==103||kind==106||kind==107;}
@@ -120,10 +126,20 @@ bool TryGetFusionDayZombie273Clip(uint16_t kind,int status,bool eating,FusionDay
             FusionDayZombie273Clip{"walk2","anim_walk",3.3333333f,.5f,true};
         else if(status==1)c={"die","anim_death",2.1666667f,FusionDancePole343Kind(kind)?2.f:1.8f,false};
         else return false;
+        if(kind==91&&FusionUsesSource41Zombie(kind))
+        {
+            if(status==2)c={"walk","anim_run",2.0166667f,1.7f,true};
+            else if(status==3)c={"jump","anim_jump",3.2666667f,2.f,false};
+            else if(status==0)c=eating?FusionDayZombie273Clip{"eat","anim_eat",2.9333334f,2.f,true}:
+                FusionDayZombie273Clip{"walk2","anim_walk",2.0166667f,1.7f,true};
+            else if(status==1)c={"die","anim_death",1.4166666f,1.2f,false};
+            out=c;return true;
+        }
         // The staged Pole6/7 Animator serializes original clip names.
-        if(kind!=3)c.sourceName=status==2?"Zombie_polevaulter_run":status==3?
+        if(kind!=3||FusionUsesSource41Zombie(kind))c.sourceName=status==2?"Zombie_polevaulter_run":status==3?
             (FusionDancePole343Kind(kind)?"Zombie_polevaulter_jump 1":"Zombie_polevaulter_jump"):status==1?
             "Zombie_polevaulter_die":eating?"Zombie_polevaulter_eat":"Zombie_polevaulter_walk";
+        if(kind==77&&FusionUsesSource41Zombie(kind)&&status==3)c.sourceName="jump";
     }
     else if(FusionDayZombie273Shooter(kind)||FusionDayZombie273NutArmor(kind))
     {
@@ -143,10 +159,22 @@ bool TryGetFusionDayZombie273RootDelta(uint16_t kind,int status,FusionZombieClip
         return status==0&&TryGetFusionZombieRootDelta(0,true,before,after,right,out,projection);
     if(!FusionDayZombie273Pole(kind))return false;
 
+    if(kind==91&&FusionUsesSource41Zombie(kind))
+    {
+        const std::span<const RootKey> keys=status==2?std::span<const RootKey>(footballPolewalk):
+            status==3?std::span<const RootKey>(footballPolejump):std::span<const RootKey>(footballPolewalk2);
+        const float duration=status==3?3.2666667f:2.0166667f;
+        if(status!=0&&status!=2&&status!=3)return false;
+        if(status==3&&after.loop==1&&after.seconds==duration)after.loop=0;
+        if(!SpanValid(before,after,duration,status!=3))return false;
+        const double raw=double(after.loop-before.loop)*(double(Sample(keys,duration))-Sample(keys,0))+
+            double(Sample(keys,after.seconds))-Sample(keys,before.seconds);
+        out=raw*projection*(1.2/1.25)*(right?-1:1);return std::isfinite(out);
+    }
     if(kind==217){const auto* graph=FindFusionSourceGraph343(kind);if(!graph)return false;const char* state=status==2?"walk":status==3?"jump":status==0?"walk2":nullptr;if(!state)return false;
       for(uint8_t i=0;i<graph->stateCount;++i)if(!std::strcmp(graph->states[i].name,state)){if(status==3&&after.loop==1&&after.seconds==3.5f)after.loop=0;double scaled=0;if(!SourceRootDelta343(kind,i,{before.loop,before.seconds},{after.loop,after.seconds},scaled))return false;out=scaled*(projection/1.25)*(right?-1:1);return std::isfinite(out);}return false;}
     std::span<const RootKey> keys;float duration=0;
-    if(status==2){keys=run;duration=3;}else if(status==3){keys=jump;duration=3.5f;}
+    if(status==2){keys=run;duration=3;}else if(status==3){keys=kind==77&&FusionUsesSource41Zombie(kind)?std::span<const RootKey>(superPoleJump):std::span<const RootKey>(jump);duration=3.5f;}
     else if(status==0){keys=FusionDancePole343Kind(kind)?std::span<const RootKey>(danceWalk):std::span<const RootKey>(walk);duration=3.3333333f;}else return false;
     // A native PLAY_ONCE carrier may report loopCount1 at its final held frame.
     if(status==3&&after.loop==1&&after.seconds==duration)after.loop=0;
@@ -159,6 +187,8 @@ bool TryGetFusionDayZombie273RootDelta(uint16_t kind,int status,FusionZombieClip
 bool TryCountFusionDayZombie273Bites(uint16_t kind,FusionZombieClipPosition a,FusionZombieClipPosition b,uint32_t& count)
 {
     if(!FusionDayZombie273Pole(kind))return false;
+    if(kind==91&&FusionUsesSource41Zombie(kind))
+    {constexpr float events[]={1.0166667f,2.4833333f};return Count(a,b,2.9333334f,events,count);}
     constexpr float events[]={.98333335f,2.f};return Count(a,b,2.25f,events,count);
 }
 bool TryGetFusionDayZombie273PoleEvents(FusionZombieClipPosition a,FusionZombieClipPosition b,uint8_t& out)
@@ -166,6 +196,16 @@ bool TryGetFusionDayZombie273PoleEvents(FusionZombieClipPosition a,FusionZombieC
     if(b.loop==1&&b.seconds==3.5f)b.loop=0;
     if(!SpanValid(a,b,3.5f,false))return false;
     constexpr float times[]={.75f,1.5f,2.f,3.5f};uint8_t events=0;
+    for(int i=0;i<4;++i)if(a.seconds<times[i]&&b.seconds>=times[i])events|=uint8_t(1U<<i);
+    out=events;return true;
+}
+bool TryGetFusionDayZombie273PoleEvents(uint16_t kind,FusionZombieClipPosition a,FusionZombieClipPosition b,uint8_t& out)
+{
+    if(kind!=91||!FusionUsesSource41Zombie(kind))return TryGetFusionDayZombie273PoleEvents(a,b,out);
+    constexpr float duration=3.2666667f;
+    if(b.loop==1&&b.seconds==duration)b.loop=0;
+    if(!SpanValid(a,b,duration,false))return false;
+    constexpr float times[]={.75f,1.5f,2.f,3.25f};uint8_t events=0;
     for(int i=0;i<4;++i)if(a.seconds<times[i]&&b.seconds>=times[i])events|=uint8_t(1U<<i);
     out=events;return true;
 }

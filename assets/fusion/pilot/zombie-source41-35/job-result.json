@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 35,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/Gargantuar.prefab",
+  "output": "models/80a4d41f9382aee907c6a596",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 46,
+    "4": 46,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 44
+  },
+  "status": "StrictArt",
+  "modelSha256": "3a985db560e408c3f189a17482e9bf51892a6cd4a514c97c103c12721b51a5ac",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 46,
+  "sprites": 44,
+  "clips": 5,
+  "sourceInputs": 105,
+  "textureLinks": 1,
+  "seconds": 2.7931166000198573
+}

@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 211,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/LandSubmarine.prefab",
+  "output": "models/b5c2b44396ca77896c250e5a",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "ba490786433acc04baf1ceee7857b1fe7e087041a0e9728d331c6ac88e96d831",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 9,
+  "sprites": 4,
+  "clips": 2,
+  "sourceInputs": 17,
+  "textureLinks": 0,
+  "seconds": 0.15905270003713667
+}

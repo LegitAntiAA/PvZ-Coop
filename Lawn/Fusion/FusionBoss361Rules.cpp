@@ -29,6 +29,17 @@ bool FusionBoss361AllowChild(uint16_t k,bool boss2)
  switch(int(k)-28){case 0:case 6:case 8:case 9:case 11:case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:case 20:return false;}
  return k!=212&&(k<218||k>224);
 }
+std::span<const uint16_t> FusionBoss361Source41Roster()
+{
+ // Exact ordered List<ZombieType> in Source ZombieBoss.GetZombieType; Boss2 inherits it.
+ static constexpr uint16_t kinds[]={0,2,4,3,5,8,9,20,24,30,32,34,31,112,33,35,23,7};return kinds;
+}
+bool FusionBoss361BuildSource41Pool(std::span<const uint16_t> defined,std::span<uint16_t> output,uint16_t& count)
+{
+ const auto source=FusionBoss361Source41Roster();if(output.size()<source.size())return false;
+ for(auto kind:source)if(std::find(defined.begin(),defined.end(),kind)==defined.end())return false;
+ std::copy(source.begin(),source.end(),output.begin());count=uint16_t(source.size());return true;
+}
 bool FusionBoss361BuildChildPool(bool boss2,std::span<const uint16_t> prefabs,std::span<uint16_t> output,uint16_t& count)
 {
  uint16_t n=0;for(uint16_t k=0;k<99;++k)if(std::find(prefabs.begin(),prefabs.end(),k)!=prefabs.end()&&FusionBoss361AllowChild(k,boss2))++n;

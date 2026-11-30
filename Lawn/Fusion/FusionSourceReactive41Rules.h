@@ -7,8 +7,15 @@ inline bool SourceMine41Kind(uint16_t k) {return k==4||k==1009||k==1231||k==1422
 inline bool SourceMine41ProducerKind(uint16_t k) {return k==1009;}
 inline bool SourceIceInstant41Kind(uint16_t k) {return k==10||k==1367;}
 inline bool SourceReactive41ClockKind(uint16_t k) {return SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
-inline bool SourceReactive41BlastKind(uint16_t k) {return k==11||k==16||k==1040;}
-inline bool SourceReactive41MainKind(uint16_t k) {return SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k);}
+inline bool SourceReactive41BlastKind(uint16_t k) {return k==11||k==16||k==1040||k==1336;}
+inline bool SourceContactMine41Kind(uint16_t k) {return k==1162||k==1163;}
+inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||SourceContactMine41Kind(k);}
+// Source typed ancestry, not an admission list: property setter requires a
+// real canonical PotatoMine clock for these possible world-factory results.
+inline bool SourceContactMine41FuturePotato(uint16_t k) {
+ switch(k){case 4:case 983:case 1007:case 1009:case 1231:case 1232:case 1339:case 1340:case 1364:case 1401:case 1422:return true;default:return false;}
+}
+inline bool SourceReactive41MainKind(uint16_t k) {return SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
 inline bool SourceReactive41ClockValid(uint16_t k,const SourceAttributeClock41& c) {
  const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:-1.f;
  return max>0&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=max&&

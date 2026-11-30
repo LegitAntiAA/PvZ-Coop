@@ -33,9 +33,12 @@ bool CommitNativeSource41ArmorEvent(Zombie*,FusionSource41ArmorEvent);
 struct NativeSourceZombieData
 {
     std::vector<SourceBlow41State> sourceBlows41;
+    int32_t sourceKelpTimes41=0;
+    float sourceKelpRemaining41=0;
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
     float originSpeed=1.0f;
+    int32_t sourceLevel41=1; // Source Zombie.level(D4), .ctor=1; independentofstatusLevel.
     float health=270.0f;
     NativeZombieTargetEntity targetEntity=NativeZombieTargetEntity::None;
     uint16_t targetId=0;
@@ -71,7 +74,9 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
 {
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||
         (!FusionUsesSource41Zombie(data.kind)&&(data.sourceTakeDamageMultiplier41!=1||data.sourceFragileValue41!=1||data.sourceArmor41!=0||data.sourceFragile41)))return false;
+    if(!std::isfinite(data.sourceKelpRemaining41)||data.sourceKelpRemaining41<0||(!FusionUsesSource41Zombie(data.kind)&&(data.sourceKelpTimes41||data.sourceKelpRemaining41!=0)))return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
+    if(data.sourceLevel41<1||data.sourceLevel41>7158278)return false;
     if(data.sourceFirstArmorType41>10||data.sourceSecondArmorType41>6)return false;
     if(data.sourceBlows41.size()>65535||(!data.sourceBlows41.empty()&&(!FusionUsesSource41Zombie(data.kind)||!SourceBlow41GroundKind(data.kind))))return false;
     for(const auto& blow:data.sourceBlows41)if(!SourceBlow41StateValid(blow))return false;

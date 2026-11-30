@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1336,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Jalapeno/HypnoJalapeno/HypnoJalapenoprefab.prefab",
+  "output": "models/e772ed9e2b595e82c0369e3f",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "525a1cffabfcba632559d16dcf0a037a8c3cd5e680151934ca252a327022ed62",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 9,
+  "sprites": 8,
+  "clips": 3,
+  "sourceInputs": 31,
+  "textureLinks": 1,
+  "seconds": 0.6351212998852134
+}

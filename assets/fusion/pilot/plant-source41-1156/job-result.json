@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1156,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Tanglekelp/FireKelp/Firekelpprefab.prefab",
+  "output": "models/bde82637f97b0addcfccb601",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "95": 1,
+    "212": 19,
+    "331": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "6cff3ee6a62971bc12d99348948efc358bcf555476a5b0a56ce660543a7bad3b",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 24,
+  "sprites": 19,
+  "clips": 2,
+  "sourceInputs": 57,
+  "textureLinks": 2,
+  "seconds": 2.1576747000217438
+}

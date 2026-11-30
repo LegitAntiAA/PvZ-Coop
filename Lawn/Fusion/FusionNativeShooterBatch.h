@@ -10,8 +10,15 @@ class Zombie;
 
 namespace LawnFusion
 {
+bool NativeSourceDoomShooter41WorldSupported(const Board*);
+bool InitializeNativeSourceDoomShooter41Plant(Plant*);
+Projectile* LaunchNativeSourceDoom41(Plant*,uint16_t kind,int damage,int row,uint8_t way,uint8_t status,float x,float y,int report);
 bool NativeSourceSniper41WorldSupported(const Board*);
 bool InitializeNativeSourceSniper41Plant(Plant*);
+bool IsNativeSourceScaredyPot41(const Plant*);
+void InitializeNativeSourceScaredyPot41(Plant*);
+void UpdateNativeSourceScaredyPot41(Plant*);
+void RemoveNativeSourceScaredyPot41(Plant*);
 bool IsNativeShooterBatch(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* plant);
 void InitializeNativeShooterBatch(Plant* plant);

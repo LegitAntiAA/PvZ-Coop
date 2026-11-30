@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 77,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperPolevaulter.prefab",
+  "output": "models/7f3aecda59e307165159c51f",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 34,
+    "4": 34,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 30,
+    "198": 3,
+    "199": 3
+  },
+  "status": "DeferredPS",
+  "modelSha256": "0dbce191a53e95a080c3fe5270e6edf2f09ffefcb56c1380cb3977d8d251821f",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 34,
+  "sprites": 30,
+  "clips": 6,
+  "sourceInputs": 81,
+  "textureLinks": 3,
+  "seconds": 0.8086347000207752
+}

@@ -16,7 +16,7 @@ struct FusionDeathProfile
     bool createsMines;
 };
 const FusionDeathProfile* FindFusionDeathProfile(uint16_t kind);
-bool FusionDeathFlagsValid(uint16_t kind, uint8_t flags);
+bool FusionDeathFlagsValid(uint16_t kind, uint8_t flags,bool source41=false);
 bool FusionDeathReasonHasEffects(int sourceReason);
 // Invalid arguments leave flags and damage unchanged. Consumed bands never reset.
 bool TryConsumeFusionPotatoNutThreshold(int health, int maxHealth, uint8_t& flags, int& damage);

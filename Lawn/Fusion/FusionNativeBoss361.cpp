@@ -138,7 +138,7 @@ bool DispatchNativeBoss361Event(Zombie* z,FusionSourceGraph313Event e,int value,
  if(e==E::BossSpawn)
  {
   uint16_t prefabs[99]{},pool[99]{},n=0,count=0;NativeBoss361Facts facts;
-  if(!h.facts(z,facts)||!h.definedSourcePrefabs(c.board,prefabs,n)||n>99||!FusionBoss361BuildChildPool(facts.boardBoss2,std::span(prefabs,n),pool,count))return false;
+  if(!h.facts(z,facts)||!h.definedSourcePrefabs(c.board,prefabs,n)||n>99||!(FusionUsesSource41Zombie(c.kind)?FusionBoss361BuildSource41Pool(std::span(prefabs,n),pool,count):FusionBoss361BuildChildPool(facts.boardBoss2,std::span(prefabs,n),pool,count)))return false;
   if(s->view.summonCount<5)a.childKind=0;else if(s->view.summonCount<8)a.childKind=2;
   else{if(!count)return false;const int index=h.randomInt(c.board,0,count);if(index<0||index>=count)return Fail(c,"Boss361 child pool draw outside exact source interval.");a.childKind=pool[index];}
   // Source factory then counters. No replay after a partial child operation.

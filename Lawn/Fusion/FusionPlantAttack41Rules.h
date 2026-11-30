@@ -28,7 +28,7 @@ struct SourcePlantAttack41State
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,2> damageEntries{}; // Actual insertion order: keys54/48 only.
+    std::array<SourceAttackContribution41,3> damageEntries{}; // Actual insertion order: keys54/48/27.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
     std::vector<float> jalaRemaining; // Each entry is one independent +.5 contribution.
@@ -41,6 +41,7 @@ struct SourceAttackEmission41
 };
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State&);
 bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy,int baseDamage,float interval,float countdown,SourcePlantAttack41State&);
+bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
 bool TrySource1425Shot41(SourcePlantAttack41State&,SourceAttackEmission41&);
 bool TrySource1425Scared41(SourcePlantAttack41State&);
 bool TrySourceMutableAttackReenabled41(SourcePlantAttack41State&); // ActualTryBeActive154->1E8, noRNG.
@@ -49,7 +50,7 @@ bool TryAddSourceJalaCornLease41(SourcePlantAttack41State&,float sourceSeconds);
 bool TryStepSourcePlantAttack41(SourcePlantAttack41State&,float sourceDelta,float workSpeed,bool advanceAttackCountdown);
 
 // Source1425's immutable captured damage domain. The complete reachable f32
-// ledger is20..655400; transforms preserve exact finite source arithmetic.
+// ledger is20..655412; transforms preserve exact finite source arithmetic.
 // report=-1 is the actual NEW ThreeTorch child default, not recovered ancestry.
 bool Source1425CapturedDamage41(uint16_t kind,int damage,uint8_t fire,int report,bool stamped);
 bool Source1425SearchTarget41(int status,bool controlled);

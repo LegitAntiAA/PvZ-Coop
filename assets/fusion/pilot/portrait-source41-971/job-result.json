@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 971,
+  "role": "preview",
+  "prefab": "Resources/Plants/Travel/DoomGatling/UltimateDoomGatling/UltimateDoomGatlingpreview.prefab",
+  "output": "models/6fbb62c99c178cb7d2ed6b88",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "f24356fd91063ce8bccd3ac69455468712b87ea5f3281f83926e3f2aaeffd3b6",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.12750339997000992
+}

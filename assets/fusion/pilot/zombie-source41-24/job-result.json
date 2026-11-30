@@ -1,0 +1,34 @@
+{
+  "domain": "zombie",
+  "kind": 24,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/JackboxZombie.prefab",
+  "output": "models/524f76c34572f58986ebf99c",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 25,
+    "4": 25,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "82": 1,
+    "212": 22,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "ce86e38b7ab167354470d7c5ebd4e0c52a12afbd99540874bff308a7fc5915a5",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 25,
+  "sprites": 22,
+  "clips": 5,
+  "sourceInputs": 67,
+  "textureLinks": 1,
+  "seconds": 1.0124439999926835
+}

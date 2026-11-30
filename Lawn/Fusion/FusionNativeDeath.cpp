@@ -1,5 +1,7 @@
 #include "FusionNativeDeath.h"
+#include "FusionNativeReactive41.h"
 #include "FusionNativeFurnace41.h"
+#include "FusionNativeShooterBatch.h"
 #include "FusionNative.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeLastPlants269.h"
@@ -162,8 +164,11 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    NativeReactive41Removing(plant,sourceReason);
     // Identity cleanup is unconditional; source damage/release effects retain
     // the same explicit removal-reason policy as the existing death families.
+    RemoveNativeSourceScaredyPot41(plant);
+    NativeSourceTangle41Removing(plant);
     NativeFurnace41Removing(plant);
     if(const auto* data=GetNativePlantData(plant);data&&data->kind==900)
         NativeLastPlants269Removing(plant,sourceReason);
@@ -183,6 +188,9 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     NativeFireActionPlantRemoving(plant,sourceReason);
     NativeBatchPlantRemoving(plant,sourceReason);
     const auto* data = HostPlant(plant,true);
+    // Source ContactMine only invokes its concrete continuation after a
+    // real contact Die0. Ordinary death must not inherit legacy spawn/blast.
+    if(data&&FusionUsesSource41Plant(data->kind)&&SourceContactMine41Kind(data->kind))return;
     const auto* profile = data ? FindFusionDeathProfile(data->kind) : nullptr;
     NativeBlastSpec spec;
     if (!profile || !MakeBlast(plant,data->kind,false,spec))

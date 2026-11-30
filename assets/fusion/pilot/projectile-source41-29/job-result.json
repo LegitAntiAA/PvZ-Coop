@@ -1,0 +1,72 @@
+{
+  "id": 29,
+  "enumName": "Bullet_kelp",
+  "binding": {
+    "id": 29,
+    "enumName": "Bullet_kelp",
+    "resourceKey": "Bullet/Prefabs/Bullet_kelp",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_kelp.prefab",
+    "prefabSha256": "4e287e4f55664f562ab866882bdddce3f36b4294c357b80cbf5675d37e0826dd",
+    "prefabGuid": "3f3e4910d7965ff4a8771f4d60b6d88d",
+    "rootBindings": [
+      {
+        "className": "Bullet_kelp",
+        "parentClass": "Bullet",
+        "scriptGuid": "10492a954904511128dcb7b1458b0f3e",
+        "script": "Scripts/Assembly-CSharp/Bullet_kelp.cs",
+        "scriptSha256": "5ae135c14a195fad92f46e018da81a71e4c1c27e8b040c614ab7c5bad2c6e186",
+        "scriptMetaSha256": "416fbe04141b29ec227fd4c1ce16e509d2182a974c4221f8d39ac202959328ac",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_kelp",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/29",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "19b950022a7fc31d159bc2db23d3bbc78ad9554897565c49db05eb37645d27d4",
+  "nodes": 2,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_kelp",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.828495,
+        "y": 0.828495,
+        "z": 0.828495
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.09605950000695884
+}

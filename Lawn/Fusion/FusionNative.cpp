@@ -452,9 +452,18 @@ bool RefreshNativeSourcePlantTags41(Plant* plant)
 bool PrepareNativeProjectileSource41(NativeProjectileData& data,int from,uint8_t way,int age,float seconds)
 {
     if(age<0||!std::isfinite(seconds)||seconds<0)return false;
-    auto next=data;next.sourceRevision41=true;next.sourceFromType41=from;next.sourceMovingWay41=way;
+    auto next=data;next.sourceRevision41=true;next.sourceFromType41=from;next.sourceMovingWay41=way;next.sourceBulletStatus41=0;next.sourceCapturedAttack41=false;
     next.sourceNativeAge41=next.sourceExistAnchorAge41=uint32_t(age);next.sourceExistBaseSeconds41=seconds;
     if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
+}
+bool MarkNativeSourceCapturedAttack41(NativeProjectileData& data,const Plant* p)
+{
+    const auto*d=GetNativePlantData(p);
+    if(!p||!d||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||p->mDead||!p->mIsOnBoard||p->mNetGhost||p->mApp->NetIsClient()||
+       !data.sourceRevision41||data.isZombieBullet||(data.sourceFromType41!=d->kind&&!(data.sourceFromType41==-1&&SourceCapturedAttack41AnonymousOrigin(d->kind,data.kind)))||d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||
+       !SourceCapturedAttack41Origin(d->kind,data.kind))return false;
+    const auto uid=p->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(p));if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p)return false;
+    auto next=data;next.sourceCapturedAttack41=true;if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
 }
 bool CaptureNativeProjectileSource41(const Projectile* p,NativeProjectileData& out)
 {

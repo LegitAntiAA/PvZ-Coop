@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 91,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/PolFootballZombie.prefab",
+  "output": "models/bccc64ef31e378f6d63e91f4",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 25,
+    "198": 3,
+    "199": 3
+  },
+  "status": "DeferredPS",
+  "modelSha256": "e63fef1f5505e2e6ccca022109aba28caf5bf95ba5ec328b91c1ee5944b5fc2a",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 29,
+  "sprites": 25,
+  "clips": 6,
+  "sourceInputs": 73,
+  "textureLinks": 1,
+  "seconds": 2.233823799993843
+}

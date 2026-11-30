@@ -11,7 +11,7 @@ struct NativePlantDisable363State
 {uint32_t epoch=0;int lastTick=-1;std::array<uint32_t,8> clocks{};};
 bool NativePlantDisabled363(const Plant*);
 bool CanDisableNativePlant363(const Plant*);
-bool DisableNativePlant363(Plant*);
+bool DisableNativePlant363(Plant*,uint16_t ticks=kFusionSnowBallDisable363Ticks);
 void UpdateNativePlantDisables363(Board*);
 void ReconcileNativePlantDisables363(Board*); // Complete raw snapshot + metadata already adopted.
 bool NativePlantDisable363HoldsClock(const Reanimation*);

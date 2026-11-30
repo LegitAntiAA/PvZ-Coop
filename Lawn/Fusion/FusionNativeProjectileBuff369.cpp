@@ -12,6 +12,7 @@ bool AttachNativeTravelProjectile369(Plant* source,Projectile* projectile,Native
  const auto* plant=GetNativePlantData(source);
  if(!source||!plant||!projectile||projectile->mBoard!=source->mBoard||source->mNetGhost||
   !source->mApp||source->mApp->NetIsClient()||projectile->mNetGhost)return false;
+ (void)MarkNativeSourceCapturedAttack41(data,source);
  const auto* def=FusionFindPlant(plant->kind);if(!def)return false;
  // Preserve the source attack coefficient after parent AdjustDamage.
  // The baseline tuple remains subject to the existing strict metadata checks.

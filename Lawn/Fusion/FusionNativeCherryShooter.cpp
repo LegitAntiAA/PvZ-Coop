@@ -70,7 +70,7 @@ bool IsNativeCherryShooter(const Plant* plant)
 bool IsNativeCherryProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
-    return data && data->kind == 1 && FusionStraightProjectileMetadataValid(1,PROJECTILE_PEA,NativeProjectileValidationDamage369(*data),0) &&
+    return data && data->kind == 1 && (data->sourceCapturedAttack41?NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType):FusionStraightProjectileMetadataValid(1,PROJECTILE_PEA,NativeProjectileValidationDamage369(*data),0)) &&
         data->sunOnHit == 0 && projectile->mProjectileType == PROJECTILE_PEA;
 }
 
@@ -86,6 +86,7 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 bool IsNativeTimedPeaProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&data->sourceCapturedAttack41&&FindFusionStraightProjectileProfile(data->kind))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(data&&NativeSource1425ProjectileMetadata41(*data,projectile->mProjectileType,projectile->mMotionType))return true;
     if(data&&data->sourceRevision41&&data->kind==127)
         return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
@@ -198,9 +199,10 @@ void CreateNativeTimedPeaProjectile(Plant* source, Projectile* projectile, const
     const auto* definition = FusionFindPlant(GetNativePlantData(source)->kind);
     const bool source41=FusionUsesSource41Plant(plantKind);
     if(plantKind==36&&!NativeSpruce41WorldSupported(source->mBoard)){projectile->Die();return;}
-    const int damage=definition&&source41?definition->damage:payload->damage;
+    int damage=payload->damage;
+    if(source41&&payloadKind!=127&&!GetNativeSourceAttackDamage41(source,damage)){projectile->Die();return;}
     if (!definition || !definition->hasStats || (!source41 && definition->damage!=payload->damage) ||
-        !FusionStraightProjectileMetadataValid(payloadKind,payload->nativeType,damage,0))
+        !FusionStraightProjectileMetadataValid(payloadKind,payload->nativeType,source41?payload->damage:damage,0))
     { projectile->Die(); return; }
     NativeProjectileData data;
     data.kind = payloadKind;

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1418,
+  "role": "preview",
+  "prefab": "Resources/Plants/Caltrop/MelonCaltrop/MelonCaltroppreview.prefab",
+  "output": "models/7a450785dca673e73782a6c4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "25752cb4eca8b909ae4185e594a939eca2621f8555b810a782ea3a7fbdddc8f0",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.09687749994918704
+}

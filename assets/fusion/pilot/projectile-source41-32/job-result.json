@@ -1,0 +1,73 @@
+{
+  "id": 32,
+  "enumName": "Bullet_squashKelp",
+  "binding": {
+    "id": 32,
+    "enumName": "Bullet_squashKelp",
+    "resourceKey": "Bullet/Prefabs/Bullet_squashKelp",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_squashKelp.prefab",
+    "prefabSha256": "845ce7d10d5a0e331dd29064fe02c1e96d57ec2a016af7adc31eb128358e4004",
+    "prefabGuid": "95a1e2bb3ba08a742aac224405899fdd",
+    "rootBindings": [
+      {
+        "className": "Bullet_squashKelp",
+        "parentClass": "Bullet_squash",
+        "scriptGuid": "0eae9075755bbb2efa9eec707a2a7cb4",
+        "script": "Scripts/Assembly-CSharp/Bullet_squashKelp.cs",
+        "scriptSha256": "bb445eb83400af5cca9ed63de27b9ff297508269eaead8a171db7cf916316cd5",
+        "scriptMetaSha256": "af8b0397d6f6a5553c6ac0a972f2f01e1b5df2e3b37f5608dfdad069c7941611",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_squashKelp",
+          "Bullet_squash",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/32",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "f277d5f722ea88e4479b3a025062c96f891586bea2653260e1b7c68e5f7dcf8d",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_squashKelp",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.061242823,
+        "y": 0.061242823,
+        "z": 0.061242823
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07463689986616373
+}

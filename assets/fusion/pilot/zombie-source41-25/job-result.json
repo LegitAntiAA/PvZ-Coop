@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 25,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/BalloonZombie.prefab",
+  "output": "models/9829937d991e1e3d585516c9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 22,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "c929ef69ecbd4dd7b33c8691eb59932d78cca2869b3af9fded79ef1c78404f4c",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 24,
+  "sprites": 22,
+  "clips": 7,
+  "sourceInputs": 71,
+  "textureLinks": 1,
+  "seconds": 1.1091517999302596
+}

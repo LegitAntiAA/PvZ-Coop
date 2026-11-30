@@ -1,3 +1,5 @@
+#include "FusionSourceBamboo41Rules.h"
+#include "FusionSourceLaunch41Rules.h"
 #include "FusionSourceReactive41Rules.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
@@ -12,6 +14,10 @@
 #include "FusionPlantDamage41Rules.h"
 #include "FusionPlantAttack41Rules.h"
 #include "FusionSourceSniper41Rules.h"
+#include "FusionCapturedAttack41Rules.h"
+#include "FusionSourceTangle41Rules.h"
+#include "FusionSourceScaredyPot41Rules.h"
+#include "FusionSourceDoomShooter41Rules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShulk268Rules.h"
 #include "FusionFurnace41Rules.h"
@@ -176,6 +182,10 @@ struct NativePlantData
     int32_t sourceAttributeCount41=0;
     SourceFurnace41State sourceFurnace41;
     SourceSniper41State sourceSniper41;
+    SourceScaredyPot41State sourceScaredyPot41;
+    float sourceDoomScaredyCooldown41=0;
+    SourceDoomShooter41State sourceDoomShooter41;
+    SourceBloverPulse41State sourceBloverPulse41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 {
@@ -187,14 +197,21 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourceBloverPulse41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceBloverPulse41))return false;
+    if(!SourceDoomShooter41StateValid(d.sourceDoomShooter41)||(d.sourceDoomShooter41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceDoomShooter41MainKind(d.kind))))return false;
+    if(!std::isfinite(d.sourceDoomScaredyCooldown41)||d.sourceDoomScaredyCooldown41<0||d.sourceDoomScaredyCooldown41>3||((d.kind!=972||!FusionUsesSource41Plant(972))&&d.sourceDoomScaredyCooldown41!=0))return false;
+    if(!SourceScaredyPot41StateValid(d.sourceScaredyPot41)||(d.sourceScaredyPot41.ready&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1357)))return false;
     if(!SourceSniper41StateValid(d.sourceSniper41)||(d.sourceSniper41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceSniper41Kind(d.kind))))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePlantAttack41StateValid(s))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
+    if(SourceDoomShooter41MainKind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&(d.kind==1194?d.batchShotCount<=60:d.kind==1440?d.batchShotCount==0:d.batchShotCount<16);
     if(SourceSniper41Kind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&d.batchShotCount==0;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&SourceReactive41MainKind(d.kind))return true;
+    if(s.policy==SourcePlantAttack41Policy::GatlingDoom930)return (d.kind==930||d.kind==972)&&d.batchShotCount<16;
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
     // Only the real1425 timeline route is admitted here. Source930 remains held.
     return s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&d.kind==1425&&d.batchShotCount==0;
 }
@@ -203,6 +220,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceBamboo41Kind(d.kind))
+        return neutral&&(d.kind==1259||d.sourceAttributeCount41==0)&&
+            (SourceBamboo41ClockKind(d.kind)?SourceBamboo41ClockValid(d.sourceAttribute41):!d.sourceAttribute41.ready);
     if(FusionUsesSource41Plant(d.kind)&&SourceReactive41ClockKind(d.kind))
         return SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceUmbrella41MainKind(d.kind))
@@ -229,7 +249,7 @@ bool RefreshNativeSourcePlantTags41(Plant*);
 inline bool NativePlantHasSourcePotCooldown41(uint16_t kind)
 {
     if(!FusionUsesSource41Plant(kind))return false;
-    switch(kind){case 27:case 1112:case 1114:case 1125:case 1130:case 1133:case 1311:case 1454:return true;default:return false;}
+    switch(kind){case 1357:case 27:case 1112:case 1114:case 1125:case 1130:case 1133:case 1311:case 1454:return true;default:return false;}
 }
 inline bool NativePlantHasSourceAbilityCooldown41(uint16_t kind)
 {
@@ -261,7 +281,9 @@ struct NativeProjectileData
     uint8_t sourceSteelHits370 = 0;
     bool sourceShootByZombie41=false; // Actual Bullet.shootByZombie+C4; independent of fromEnemy/team.
     bool sourceRevision41=false;
+    bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
+    uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
     uint32_t sourceNativeAge41=0; // Host capture mirror of real native age.
     uint32_t sourceExistAnchorAge41=0;
@@ -270,11 +292,13 @@ struct NativeProjectileData
 
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
-    return (!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
+    if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;
+    return (d.sourceRevision41&&SourceDoomProjectile41Kind(d.kind)?SourceDoomProjectile41Status(d.sourceBulletStatus41):d.sourceBulletStatus41==0)&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
         {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,
         [](int id){return id==-1||FusionFindPlant(id)!=nullptr;},[](unsigned id){return FusionFindBullet(id)!=nullptr;});
 }
 // Actual accepted source operations must pass the source way explicitly.
+bool MarkNativeSourceCapturedAttack41(NativeProjectileData&,const Plant* actualEmitter);
 bool PrepareNativeProjectileSource41(NativeProjectileData&,int fromType,uint8_t sourceWay,int nativeAge=0,float existSeconds=0);
 bool CaptureNativeProjectileSource41(const Projectile*,NativeProjectileData&);
 bool AdoptNativeProjectileSource41(Projectile*,const NativeProjectileData&);
@@ -308,6 +332,7 @@ struct NativeZombieButterData
 
 struct NativeZombieActionData
 {
+    SourceLaunch41State launch41;
     uint8_t colorMask = 0; // Seven source Puff_randomColor effects, keyed by full generation.
     float scale = 1.0f; // Mirror of the native mScaleZombie property, not a second transform.
     bool doomOnDeath = false; // Source isDoom tag, consumed once by the real death path.
@@ -321,9 +346,12 @@ struct NativeZombieActionData
     float poisonRemaining41=0,poisonPulseRemaining41=0;
     bool sourceUltiEmbered41=false,sourceEmberActive41=false,sourceIsSmall41=false;
     float sourceSmallFactor41=1.f;
+    float sourceEmberRemaining41=0;
 };
 inline bool NativeZombieAction41FieldsValid(const NativeZombieActionData& d)
 {
+    if(!std::isfinite(d.sourceEmberRemaining41)||d.sourceEmberRemaining41<0||d.sourceEmberRemaining41>1||d.sourceEmberActive41!=(d.sourceEmberRemaining41>0))return false;
+    if(!SourceLaunch41StateValid(d.launch41))return false;
     if(!std::isfinite(d.sourceSmallFactor41)||(d.sourceIsSmall41?(d.sourceSmallFactor41<=0||d.sourceSmallFactor41>1):d.sourceSmallFactor41!=1))return false;
     if(!d.poisonSource41)return d.poisonRemaining41==0&&d.poisonPulseRemaining41==0&&
         FusionPoisonStateValid({d.poisonLevel,d.poisonTicks,d.poisonDamageTicks});
@@ -377,6 +405,7 @@ struct NativeContext
     LawnFusionGenerated41::SourceDamage41WorldProfile sourceDamageProfile41=LawnFusionGenerated41::SourceDamage41WorldProfile::Unbound;
     bool sourcePlantDamageWorldRefused41=false; // Host diagnostic latch; never FNS/save.
     FusionAdventureSession273 adventure;
+    float sourceIceDoomFreezeTime41=0; // Source Board.iceDoomFreezeTime; host ticks, clients adopt.
     bool sourceCampaign41Enabled=false;
     FusionCampaign41Key sourceCampaign41Key{}; // Immutable for this Board; derived from canonical boot.
     FusionAdventureScheduler273State adventureScheduler; // Host-private; never serialized.

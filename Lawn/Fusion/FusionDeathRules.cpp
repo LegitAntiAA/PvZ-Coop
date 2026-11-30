@@ -26,8 +26,8 @@ const FusionDeathProfile* FindFusionDeathProfile(uint16_t kind)
     for (const auto& profile : profiles) if (profile.kind == kind) return &profile;
     return nullptr;
 }
-bool FusionDeathFlagsValid(uint16_t kind, uint8_t flags)
-{ return kind == 1010 || kind == 1190 ? flags <= 3 : flags == 0; }
+bool FusionDeathFlagsValid(uint16_t kind, uint8_t flags,bool source41)
+{ if(source41&&kind==1044)return flags<=1;return kind == 1010 || kind == 1190 ? flags <= 3 : flags == 0; }
 bool FusionDeathReasonHasEffects(int sourceReason)
 { return sourceReason >= 0 && sourceReason <= 7; }
 

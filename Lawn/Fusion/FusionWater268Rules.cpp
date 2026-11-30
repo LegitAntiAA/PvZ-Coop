@@ -1,4 +1,6 @@
 #include "FusionWater268Rules.h"
+#include "FusionCatalog.h"
+#include "FusionSourceTangle41Rules.h"
 #include "FusionBasePlantRules.h"
 #include <cmath>
 #include <cstring>
@@ -30,9 +32,9 @@ constexpr FusionShooterTimingProfile timings[]={
     {1085,1.5f,starEvents,static_cast<double>(1.1f),static_cast<double>(.6666667f),true,42,"shoot"}};
 }
 bool IsFusionWater268Kind(uint16_t k)
-{return k==15||k==1049||k==1050||k==1051||k==1056||k==1066||k==1156||k==252||k==1067||k==1068||k==1069||k==1076||k==1083||k==1175||k==1085;}
+{return (FusionUsesSource41Plant(k)&&SourceTangle41MainKind(k))||k==15||k==1049||k==1050||k==1051||k==1056||k==1066||k==1156||k==252||k==1067||k==1068||k==1069||k==1076||k==1083||k==1175||k==1085;}
 bool IsFusionWater268WaterPlant(uint16_t k)
-{return k==15||k==1049||k==1050||k==1051||k==1056||k==1175||k==1066||k==1156||IsFusionWater268HomingPlant(k)||k==1076||k==1083;}
+{return (FusionUsesSource41Plant(k)&&SourceTangle41MainKind(k))||k==15||k==1049||k==1050||k==1051||k==1056||k==1175||k==1066||k==1156||IsFusionWater268HomingPlant(k)||k==1076||k==1083;}
 bool FusionWater268StarTarget(int status,bool mc,bool collider,bool alive)
 {return status==10&&!mc&&collider&&alive;}
 bool FusionWater268StarTrackingDue(uint8_t way,int age)
@@ -67,8 +69,8 @@ bool FusionWater268PlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,ui
     if(!IsFusionWater268Kind(kind)||rage)return false;
     if(IsFusionWater268HomingPlant(kind)||kind==1085)return !bag&&!mode;
     if(kind==1050)return !shots&&bag<3&&mode<=3;
-    if(kind==15||kind==1049||kind==1156)return !shots&&!bag&&mode<=2;
-    if(kind==1051||kind==1066)return !bag&&mode<=2;
+    if(kind==15||kind==1049||kind==1156||(FusionUsesSource41Plant(kind)&&(kind==1233||kind==1414)))return !shots&&!bag&&mode<=2;
+    if(kind==1051||kind==1066)return (kind==1066&&FusionUsesSource41Plant(1066)?bag<3:!bag)&&mode<=2;
     if(kind==1076||kind==1083)return bag<=1&&mode<=2;
     return false; // Other profiles remain gated until their full callbacks exist.
 }
@@ -76,7 +78,7 @@ bool FusionWater268HomingMetadataValid(uint16_t k,int damage,uint8_t way)
 {return way==6&&((k==20&&damage==40)||((k==37||k==34)&&damage==20)||(k==35&&damage==40));}
 bool FusionWater268CaptureStateValid(uint16_t k,uint8_t mode,int grab,int sink,uint16_t id,uint32_t token,float speed)
 {
-    if(k!=15&&k!=1049&&k!=1156&&k!=1050&&k!=1051&&k!=1056&&k!=1066)return false;int total=0;
+    if(k!=15&&k!=1049&&k!=1156&&k!=1050&&k!=1051&&k!=1056&&k!=1066&&!(FusionUsesSource41Plant(k)&&(k==1233||k==1414)))return false;int total=0;
     if(!TryGetFusionWater268GrabTicks(speed,total)||mode>(k==1050?3:2)||grab<0||sink<0)return false;
     if(!mode)return !grab&&!sink&&!id&&!token;
     if((id==0)!=(token==0))return false;

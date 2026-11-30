@@ -1,0 +1,72 @@
+{
+  "id": 34,
+  "enumName": "Bullet_iceTrack",
+  "binding": {
+    "id": 34,
+    "enumName": "Bullet_iceTrack",
+    "resourceKey": "Bullet/Prefabs/Bullet_iceTrack",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_iceTrack.prefab",
+    "prefabSha256": "fb664177ee362e1c851e3b854d03be74760219ba1ac5902ba12692e5e525f63e",
+    "prefabGuid": "8aacc92b976f59642bf5375fa1cf7100",
+    "rootBindings": [
+      {
+        "className": "Bullet_iceTrack",
+        "parentClass": "Bullet",
+        "scriptGuid": "586cfc566881bbcca48e33d7a4a1b9f0",
+        "script": "Scripts/Assembly-CSharp/Bullet_iceTrack.cs",
+        "scriptSha256": "3c48a48c4952b3a3e06a6b6b3af1b2d8cc235446bf34341263b128ef0ce9e8d7",
+        "scriptMetaSha256": "3e9710557e9d2692cd39ca0def1996ddfa8c29c8711a174da768e05f7d6f0f1d",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_iceTrack",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/34",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "0fc6bcd113a0257419f6ef12145583c008d816d0ad2c59cd6190dd81e5fa143a",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_iceTrack",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.08184390002861619
+}

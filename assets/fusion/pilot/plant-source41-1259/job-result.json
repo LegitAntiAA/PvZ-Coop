@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1259,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Bamboo/WaterBamboo/WaterBambooprefab.prefab",
+  "output": "models/dd5d153a86b7bfc715d3c765",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 6
+  },
+  "status": "StrictArt",
+  "modelSha256": "6b2b3abe915d2651b557177f70b608bbbe408aa20c26dae0455c48c261c89446",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 7,
+  "sprites": 6,
+  "clips": 1,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 0.42157659982331097
+}

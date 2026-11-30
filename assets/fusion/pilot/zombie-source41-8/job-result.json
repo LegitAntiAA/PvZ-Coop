@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 8,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/DoorZombie.prefab",
+  "output": "models/46251f71af7081b1be89bdcb",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 27,
+    "4": 27,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 23,
+    "198": 3,
+    "199": 3
+  },
+  "status": "DeferredPS",
+  "modelSha256": "e7daa0dbc7cb92bcf47d2fce5bfddbecab945ad422afd39f0fed656ab2fe6a27",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 27,
+  "sprites": 23,
+  "clips": 7,
+  "sourceInputs": 79,
+  "textureLinks": 3,
+  "seconds": 1.1599135000724345
+}

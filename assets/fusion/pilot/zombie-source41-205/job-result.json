@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 205,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperKirov.prefab",
+  "output": "models/3d0966badd49dcf2741258b9",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "50": 1,
+    "95": 1,
+    "60": 1,
+    "114": 1,
+    "212": 9
+  },
+  "status": "StrictArt",
+  "modelSha256": "c53db1478f7bf8b43532d5766a9809c42667fea10c9528a4b0e4b0834931a80d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 9,
+  "clips": 3,
+  "sourceInputs": 35,
+  "textureLinks": 1,
+  "seconds": 0.3188106999732554
+}

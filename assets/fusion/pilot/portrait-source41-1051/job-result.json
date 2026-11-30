@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1051,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Mixer/Threetang/Threetangpreview.prefab",
+  "output": "models/876e56b3e9ad08e71ed18e24",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "68dac68fd44e623bd27869d4d0dad0003e9dc761169f1ef902a69ba7865e48c7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.12963359989225864
+}

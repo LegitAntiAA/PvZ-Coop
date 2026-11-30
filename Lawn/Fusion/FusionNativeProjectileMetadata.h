@@ -41,6 +41,8 @@ inline bool NativeNew268ProjectileExtrasClear(const NativeProjectileData& d)
 {return !d.sunOnHit&&!d.fireState&&!d.lastTorchId&&!d.lastTorchToken&&!d.melonEnhanced&&!d.effectVariant;}
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&SourceDoomProjectile41Kind(data.kind))return PROJECTILE_PEA;
+    if(data.sourceRevision41&&data.kind==234)return PROJECTILE_SPIKE;
     if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))
     {const auto* p=FindFusionLobberProjectileProfile(data.kind);return p?p->nativeType:PROJECTILE_PEA;}
     if(data.sourceRevision41)if(const auto* p=FindGeneratedKernel41(data.kind))return p->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL;
@@ -66,6 +68,8 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& d
 
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&SourceDoomProjectile41Kind(data.kind))return MOTION_STRAIGHT;
+    if(data.sourceRevision41&&data.kind==234)return MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==9)return data.sourceMovingWay41==1?MOTION_PUFF:MOTION_STRAIGHT;
     if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))return MOTION_LOBBED;
     if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))return MOTION_LOBBED;
@@ -125,9 +129,28 @@ inline bool NativeSource1425ProjectileMetadata41(const NativeProjectileData& d,P
 }
 // Shared admission contract for native allocation, pure metadata and body preflight.
 // The frame has no physics copy; its canonical motion is refined by the raw body.
+inline bool NormalizeNativeCapturedAttack41(const NativeProjectileData& in,NativeProjectileData& out)
+{
+    if(!in.sourceCapturedAttack41||!NativeProjectileSource41FieldsValid(in))return false;
+    auto copy=in;copy.sourceCapturedAttack41=false;int nominal=0;
+    if(SourceCapturedAttack41FireShape(in.kind,in.fireState,in.kind==0&&in.effectVariant==1,nominal))copy.damage=nominal;
+    else if(const auto*p=FindFusionSource41LobberProjectileProfile(in.kind))copy.damage=p->damage;
+    else if(const auto*p=FindFusionStraightProjectileProfile(in.kind))copy.damage=p->damage;
+    else if(SourceStar41CoreProjectile(in.kind))copy.damage=20;
+    else if(FindGeneratedKernel41(in.kind)||FindGeneratedLobber41(in.kind)||SourceDoomProjectile41Kind(in.kind))copy.damage=0;
+    else if(in.kind==2||in.kind==13)copy.damage=20;
+    else return false;
+    out=copy;return true;
+}
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(data.sourceCapturedAttack41){NativeProjectileData shape;return NormalizeNativeCapturedAttack41(data,shape)&&NativeProjectileMetadataValidCore(shape,type,motion);}
+    if(data.sourceRevision41&&SourceDoomProjectile41Kind(data.kind))
+        return NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&type==PROJECTILE_PEA&&motion==MOTION_STRAIGHT&&
+            data.specialType==0&&(data.sourceMovingWay41==0||data.sourceMovingWay41==2||data.sourceMovingWay41==5)&&
+            !data.sunOnHit&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&!data.effectVariant&&
+            !data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(NativeSource1425ProjectileMetadata41(data,type,motion))return true;
     if(data.kind==127)
         return data.sourceRevision41&&FusionUsesSource41Plant(36)&&data.sourceFromType41==36&&data.sourceMovingWay41==0&&
@@ -170,6 +193,15 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     if((data.kind==75||data.kind==53)&&data.damage==300&&data.specialType==13)
         return data.sunOnHit==(data.kind==53?5:0)&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&
             !data.melonEnhanced&&!data.effectVariant&&type==PROJECTILE_CABBAGE&&motion==MOTION_LOBBED;
+    if(data.sourceRevision41&&(data.kind==34||data.kind==35||data.kind==37||data.kind==234))return
+        NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.goldAttracted&&data.damage>=0&&type==PROJECTILE_SPIKE&&
+        ((data.specialType==6&&data.sourceMovingWay41==3&&motion==MOTION_HOMING)||
+         (data.kind==37&&data.specialType==7&&data.sourceMovingWay41==5&&motion==MOTION_STAR)||
+         ((data.kind==37||data.kind==234)&&data.specialType==0&&(data.sourceMovingWay41==0||data.sourceMovingWay41==4)&&motion==MOTION_STRAIGHT));
+    if(data.sourceRevision41&&data.kind==32)return NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&data.damage>=0&&data.sourceFromType41==-1&&type==PROJECTILE_PEA&&
+        ((data.specialType==0&&data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||((data.specialType==4||data.specialType==5)&&data.sourceMovingWay41==2&&motion==MOTION_THREEPEATER)||(data.specialType==255&&data.sourceMovingWay41==15&&motion==MOTION_LOBBED));
+    if(data.sourceRevision41&&data.kind==29)return NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&data.damage>=0&&data.sourceFromType41==-1&&type==PROJECTILE_PEA&&
+        ((data.specialType==0&&data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||((data.specialType==4||data.specialType==5)&&data.sourceMovingWay41==2&&motion==MOTION_THREEPEATER));
     if(NativeWater268Metadata(data))return NativeNew268ProjectileExtrasClear(data)&&
         FusionWater268ProjectileMetadataValid(data.kind,data.damage,data.specialType)&&
         type==NativeProjectileMetadataType(data)&&motion==NativeProjectileMetadataMotion(data);
@@ -252,6 +284,7 @@ inline bool NativeStar269MetadataValid(const NativeProjectileData& d,ProjectileT
     const NativeStar269ProjectileState* state=nullptr)
 {
     if(d.sourceUnmodifiedDamage369){NativeProjectileData raw;return NormalizeNativeTravelProjectile369(d,raw)&&NativeStar269MetadataValid(raw,type,motion,state);}
+    if(d.sourceCapturedAttack41){NativeProjectileData shape;return NormalizeNativeCapturedAttack41(d,shape)&&NativeStar269MetadataValid(shape,type,motion,state);}
 
     if(state&&state->backwardShot41&&!d.sourceRevision41)return false;
     if(d.sourceRevision41&&SourceStar41CoreProjectile(d.kind)){

@@ -1,0 +1,73 @@
+{
+  "id": 194,
+  "enumName": "Bullet_doom_ulti",
+  "binding": {
+    "id": 194,
+    "enumName": "Bullet_doom_ulti",
+    "resourceKey": "Bullet/Prefabs/Bullet_doom_ulti",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_doom_ulti.prefab",
+    "prefabSha256": "d1c156f3874fc24dedf5740f974b2bc636017ddc1a7fe40560cd792b8a2fceef",
+    "prefabGuid": "8781a3c1da643dd4aa4d922665e521db",
+    "rootBindings": [
+      {
+        "className": "Bullet_doom_ulti",
+        "parentClass": "Bullet_doom",
+        "scriptGuid": "713a0b489ad5a90a8b678596c4d78795",
+        "script": "Scripts/Assembly-CSharp/Bullet_doom_ulti.cs",
+        "scriptSha256": "e49be80852e4ded84fbeebe53ce6346c7c42324be31e78e22919c6cec0db9496",
+        "scriptMetaSha256": "eaf4f17eb9f55f9dc3ac3df13d73d2502b00069de77d66e2744ac8ba769479f4",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_doom_ulti",
+          "Bullet_doom",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/194",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "8593ddcb4935fcd53c1f308e1c8ea6d80d465068a51aca8eeb07ff77d36edc78",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_doom_ulti",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.124992006,
+        "y": 0.124992006,
+        "z": 0.124992006
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.04600039985962212
+}

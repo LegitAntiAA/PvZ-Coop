@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 907,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Travel/DoomGatling/DoomGatlingprefab.prefab",
+  "output": "models/861af9f8fa2a79fbf2a34f40",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 21,
+    "4": 21,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 20
+  },
+  "status": "StrictArt",
+  "modelSha256": "8169ffaaf2bd3b0f86c35a217fbeceb6ef49ac90f712575833e86d7d72556653",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 21,
+  "sprites": 20,
+  "clips": 2,
+  "sourceInputs": 45,
+  "textureLinks": 1,
+  "seconds": 2.241846299963072
+}

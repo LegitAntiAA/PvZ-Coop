@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 208,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/QingZombie.prefab",
+  "output": "models/82230591cf6210490043db6e",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 26,
+    "4": 26,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "198": 3,
+    "199": 3,
+    "212": 21
+  },
+  "status": "DeferredPS",
+  "modelSha256": "27c8456fc4ff7867b372d365f92dbf139dcc66e2cb31346e47542c3aecf7fce1",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 26,
+  "sprites": 21,
+  "clips": 6,
+  "sourceInputs": 59,
+  "textureLinks": 1,
+  "seconds": 0.8553557000122964
+}

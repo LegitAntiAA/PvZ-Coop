@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 108,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/IronPeaZombie.prefab",
+  "output": "models/b94270a357b896a7817c5939",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 24,
+    "4": 24,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 22,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "ee68d3c29ed88cfb9bfafaa7357dcc49a83a2e382877d769988916906fd2db5e",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 24,
+  "sprites": 22,
+  "clips": 5,
+  "sourceInputs": 71,
+  "textureLinks": 3,
+  "seconds": 0.3178121999371797
+}

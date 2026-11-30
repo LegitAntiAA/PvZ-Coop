@@ -34,7 +34,7 @@ bool AddNativeFireLight(Board* board,int ticks = 3000);
 // Shared Caltrop dispatcher invokes this before its ordinary HitArea fallback.
 bool ApplyNativeFireCaltropStrike(Plant* plant);
 bool CanEmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY);
-bool EmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY);
+bool EmitNativeSourceCaltropSquash41(Plant*,float rootX,float rootY,int capturedAttack);
 void ApplyNativeSourceCaltropKnockBack41(Zombie*,float sourceDistance);
 bool EmitNativeFireThree(Plant* plant, const NativeProjectileData* inherited = nullptr);
 void NativeFireConversionCommitted(Plant* plant);

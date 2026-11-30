@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 100,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/PeaShooterZombie.prefab",
+  "output": "models/2861c6b94886860e6d1721e7",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 30,
+    "4": 30,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 25,
+    "198": 1,
+    "199": 1
+  },
+  "status": "DeferredPS",
+  "modelSha256": "c92b8f0e7777166efc71c306b0ecc1127f24d5ba25b221414262f696db5516be",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 30,
+  "sprites": 25,
+  "clips": 5,
+  "sourceInputs": 77,
+  "textureLinks": 5,
+  "seconds": 1.7509393999353051
+}

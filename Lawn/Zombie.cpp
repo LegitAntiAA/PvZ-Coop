@@ -46,6 +46,7 @@
 #include "Net/NetPresentation.h"
 #include "Net/NetManager.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativeSourceLaunch41.h"
 #include "Fusion/FusionNativeRandomTravel369.h"
 #include "Fusion/FusionNativeZombieVisual.h"
 #include "Fusion/FusionNativeEffects269.h"
@@ -140,11 +141,12 @@ bool Source313Update(Zombie* z)
  // Update still runs StatusUpdate before its death-controller callbacks.
  if(z->mZombiePhase==PHASE_ZOMBIE_DYING&&z->mChilledCounter>0)--z->mChilledCounter;
  auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
+ const bool launched=NativeSourceLaunch41BlocksHorizontal(z);const float launchX=z->mPosX;
  if(FusionBoss361Kind(GetNativeSourceZombieData(z)->kind))UpdateNativeBoss361Actor(z);
  else if(FusionWaterZombie313Kind(GetNativeSourceZombieData(z)->kind))UpdateNativeWaterZombie313Actor(z);
  else if(NativeHeavyZombie313BKind(GetNativeSourceZombieData(z)->kind))UpdateNativeHeavyZombie313BActor(z);
  else UpdateNativeExtendedZombie313Bridge(z);
- if(app->mBoard==board)if(auto* live=board->mZombies.DataArrayTryToGet(uid);live&&!live->mDead&&GetNativeExtendedZombie313(live))MoveNativeExtendedZombie313Physics(live);
+ if(app->mBoard==board)if(auto* live=board->mZombies.DataArrayTryToGet(uid);live&&!live->mDead){if(GetNativeExtendedZombie313(live))MoveNativeExtendedZombie313Physics(live);if(launched){live->mPosX=launchX;live->mX=int(launchX);}}
  return true;
 }
 bool Source313BodyRect(Zombie* z,Sexy::Rect& out)
@@ -5397,6 +5399,7 @@ void Zombie::Update()
 
     if (doUpdate)
     {
+        LawnFusion::UpdateNativeSourceLaunch41(this);
         if (mZombiePhase == ZombiePhase::PHASE_ZOMBIE_BURNED)
         {
             UpdateBurn();
@@ -5862,7 +5865,7 @@ void Zombie::UpdatePlaying()
     if (auto* garlic = LawnFusion::GetNativeZombieGarlicData(this))
     {
         const auto previousPhase = garlic->phase;
-        const float speed = mVelX * (IsMovingAtChilledSpeed() ? CHILLED_SPEED_FACTOR : 1.0f) * mBoard->GetPvPZombieSpeedMultiplier() * LawnFusion::GetNativeWater268GrapSpeedFactor(this);
+        const float speed = mVelX * (IsMovingAtChilledSpeed() ? CHILLED_SPEED_FACTOR : 1.0f) * mBoard->GetPvPZombieSpeedMultiplier() * LawnFusion::GetNativeWater268GrapSpeedFactor(this) * LawnFusion::GetNativeSourceKelpedSpeed41(this);
         if (LawnFusion::UpdateNativeGarlicAction(this,*garlic,speed) && previousPhase != garlic->phase)
             UpdateAnimSpeed();
     }
@@ -12079,6 +12082,7 @@ void Zombie::UpdateMowered()
 //0x533F70
 bool Zombie::HasShadow()
 {
+    if(LawnFusion::NativeSourceLaunch41HideAxisRenderer(this))return false;
     if (mZombiePhase == ZombiePhase::PHASE_ZOMBIE_DYING ||
         mZombiePhase == ZombiePhase::PHASE_DIGGER_RISING ||
         mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING_PAUSE_WITHOUT_AXE ||

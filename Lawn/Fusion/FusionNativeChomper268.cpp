@@ -240,8 +240,8 @@ void SourceShulkAttack41(Plant* p)
     while(p->mBoard->IterateZombies(z)){
         if(!z||z->mDead||!FusionFumeOrdinaryTarget41(GetNativeFusionZombieStatus(z),true,z->mMindControlled,0,1))continue;
         bool hit=false;if(!SourceShulkTouches41(p,z,.6,1.1,hit))return;if(hit)hits.push_back(p->mBoard->ZombieGetID(z));}
-    if(hits.empty())return;const auto* definition=FusionFindPlant(key.kind);int damage=0;
-    if(!definition||!TryFusionShulkMelee41(definition->damage,int(hits.size()),false,damage))return;
+    if(hits.empty())return;int currentDamage=0,damage=0;
+    if(!GetNativeSourceAttackDamage41(p,currentDamage)||!TryFusionShulkMelee41(currentDamage,int(hits.size()),false,damage))return;
     for(auto id:hits){p=ResolveNativeAttributePlant41(key);if(!p)return;z=key.board->ZombieTryToGet(id);if(z&&!z->mDead&&!CanApplyNativeSourceTypedDamage41(z,0,damage,key.kind,false))return;}
     for(auto id:hits){p=ResolveNativeAttributePlant41(key);if(!p)return;z=key.board->ZombieTryToGet(id);if(z&&!z->mDead)(void)ApplyNativeSourceTypedDamage41(z,0,damage,key.kind,false);}
 }

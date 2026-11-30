@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1357,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pot/ScaredyPot/ScaredyPotprefab.prefab",
+  "output": "models/9ce8bf563ef334b748f09b06",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "665066052bead800bbddec74b89ec5255173d061904f62a65204bd3fe43a021a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 7,
+  "sprites": 4,
+  "clips": 1,
+  "sourceInputs": 17,
+  "textureLinks": 1,
+  "seconds": 0.32974600000306964
+}

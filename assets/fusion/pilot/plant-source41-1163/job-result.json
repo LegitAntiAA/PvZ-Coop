@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1163,
+  "role": "runtime",
+  "prefab": "Resources/Plants/PotatoMine/JalaMine/JalaMineprefab.prefab",
+  "output": "models/7dc3e306b0fc22cc67be7620",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 23,
+    "4": 23,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 22
+  },
+  "status": "StrictArt",
+  "modelSha256": "7e5ecbb95efc7ea18d5de8982e9821325c0644cf90d35a51373774ea1d99fa69",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 23,
+  "sprites": 22,
+  "clips": 1,
+  "sourceInputs": 55,
+  "textureLinks": 2,
+  "seconds": 1.3185847999993712
+}

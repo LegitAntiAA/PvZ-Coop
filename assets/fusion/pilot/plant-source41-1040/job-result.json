@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1040,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_Mixer/IceDoom/IceDoomprefab.prefab",
+  "output": "models/cbbdb208f708ba331712ffe6",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 6,
+    "4": 6,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "1e50ee61f206c91cdb8d312c9e43af19587277110ff321862f6298c8ec635c07",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 6,
+  "sprites": 5,
+  "clips": 2,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 0.5783616998232901
+}

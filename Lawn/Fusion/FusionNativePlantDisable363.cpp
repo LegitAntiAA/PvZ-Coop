@@ -21,7 +21,7 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 {return {uint32_t(p->mBodyReanimID),uint32_t(p->mHeadReanimID),uint32_t(p->mHeadReanimID2),uint32_t(p->mHeadReanimID3),uint32_t(p->mBlinkReanimID),uint32_t(p->mLightReanimID),uint32_t(p->mSleepingReanimID),uint32_t(p->mSpecialReanimID)};}
 void RestoreIntervals(Plant* p)
 {
- if(IsNativeSource1425Plant41(p))
+ if(IsNativeSource1425Plant41(p)||IsNativeSource930Plant41(p))
  {
   if(!RestoreNativeSource1425AttackClock41(p))LawnNet::NetTrace("Fusion source1425 re-enable clock binding failed id=%u",p->mNetId);
   return;
@@ -43,11 +43,11 @@ bool CanDisableNativePlant363(const Plant* p)
  if(FusionSourcePlantDisable363Immune(d->kind))return true;
  return FusionPlantDisable363ViewValid(d->disable363)&&d->disable363.size()<65535&&p->mApp->ReanimationTryToGet(p->mBodyReanimID)!=nullptr;
 }
-bool DisableNativePlant363(Plant* p)
+bool DisableNativePlant363(Plant* p,uint16_t ticks)
 {
  NativeSource41DefenderTryDisabled(p); // Pot virtual TryBeDisable always resets AttributeCountdown after the base attempt.
- if(!CanDisableNativePlant363(p))return false;auto* d=GetNativePlantData(p);if(FusionSourcePlantDisable363Immune(d->kind))return true;
- std::vector<uint16_t> next;if(!TryAddFusionPlantDisable363(d->disable363,next))return false;
+ if(!ticks||ticks>kFusionSnowBallDisable363Ticks||!CanDisableNativePlant363(p))return false;auto* d=GetNativePlantData(p);if(FusionSourcePlantDisable363Immune(d->kind))return true;
+ std::vector<uint16_t> next;if(!TryAddFusionPlantDisable363(d->disable363,next,ticks))return false;
  auto* c=GetNativeContext(p->mBoard);if(!c)return false;auto& state=c->plantDisables363[UID(p)];state.epoch=c->epoch;state.lastTick=p->mBoard->mMainCounter;state.clocks=Clocks(p);d->disable363=std::move(next);ApplyNativePlantDisable363Color(p);return true;
 }
 void ReconcileNativePlantDisables363(Board* b)

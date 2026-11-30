@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 200,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/SuperSubmarine.prefab",
+  "output": "models/632bd341c73210c58d5f9ea7",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 13,
+    "4": 13,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 8
+  },
+  "status": "StrictArt",
+  "modelSha256": "7f0cd6f2bc39d34a8910a6bafa1870c3f731e8d34df85374444d21ba7c097346",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 13,
+  "sprites": 8,
+  "clips": 3,
+  "sourceInputs": 33,
+  "textureLinks": 0,
+  "seconds": 0.31480720010586083
+}

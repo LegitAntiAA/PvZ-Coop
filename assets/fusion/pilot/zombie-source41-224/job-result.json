@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 224,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/UltimateJackboxZombie.prefab",
+  "output": "models/31fa358b2a488f02720b534b",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 98,
+    "4": 98,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "212": 97
+  },
+  "status": "StrictArt",
+  "modelSha256": "bdf62d5e7f7d3605fd5d384e4f430bed73d228711eaa8388a37798d03f812809",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 98,
+  "sprites": 97,
+  "clips": 4,
+  "sourceInputs": 211,
+  "textureLinks": 1,
+  "seconds": 2.1182611999101937
+}

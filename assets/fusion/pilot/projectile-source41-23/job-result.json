@@ -1,0 +1,72 @@
+{
+  "id": 23,
+  "enumName": "Bullet_doom",
+  "binding": {
+    "id": 23,
+    "enumName": "Bullet_doom",
+    "resourceKey": "Bullet/Prefabs/Bullet_doom",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_doom.prefab",
+    "prefabSha256": "37261ba52dbe173dac4d1d747e2d08262d888c3c2f4f7bbf3915f9b33db4e832",
+    "prefabGuid": "a7d9f316f7b7c56428c1fc83d33685be",
+    "rootBindings": [
+      {
+        "className": "Bullet_doom",
+        "parentClass": "Bullet",
+        "scriptGuid": "402daab2211929f87feeed2dceafe38b",
+        "script": "Scripts/Assembly-CSharp/Bullet_doom.cs",
+        "scriptSha256": "fe233ce55cdf8856ff8452424343932d75f17922f93521e3d5d3093550097642",
+        "scriptMetaSha256": "5da5cefaae27d40221980a1ac6e9a54b0654326d135f5b0d0d3c3a55930ceca4",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_doom",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/23",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "44ddab618ef6a851b34a7f757469e60eb5dfd1c6016c42e2043dc935cfc9c652",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_doom",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.124992006,
+        "y": 0.124992006,
+        "z": 0.124992006
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07644979981705546
+}

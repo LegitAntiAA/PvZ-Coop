@@ -2,10 +2,10 @@
   "bakeRevision": 1,
   "complete": true,
   "counts": {
-    "plants": 333,
-    "zombies": 94
+    "plants": 350,
+    "zombies": 100
   },
-  "declaredStaticTextures": 532,
+  "declaredStaticTextures": 565,
   "groups": {
     "plants": {
       "0": {
@@ -364,7 +364,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 15467,
+        "visiblePixels": 15137,
         "x": 640,
         "y": 0
       },
@@ -400,7 +400,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 11147,
+        "visiblePixels": 11052,
         "x": 0,
         "y": 160
       },
@@ -436,7 +436,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 16587,
+        "visiblePixels": 16245,
         "x": 640,
         "y": 160
       },
@@ -481,7 +481,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 12783,
+        "visiblePixels": 12579,
         "x": 160,
         "y": 320
       },
@@ -499,7 +499,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 16035,
+        "visiblePixels": 15766,
         "x": 480,
         "y": 320
       },
@@ -634,7 +634,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 13594,
+        "visiblePixels": 13493,
         "x": 320,
         "y": 640
       },
@@ -652,7 +652,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 12838,
+        "visiblePixels": 12629,
         "x": 640,
         "y": 640
       },
@@ -661,7 +661,7 @@
         "modelPortrait": false,
         "page": 3,
         "status": "ready",
-        "visiblePixels": 13533,
+        "visiblePixels": 13423,
         "x": 800,
         "y": 640
       },
@@ -1453,7 +1453,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 12619,
+        "visiblePixels": 12615,
         "x": 640,
         "y": 0
       },
@@ -1507,7 +1507,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 11545,
+        "visiblePixels": 11391,
         "x": 320,
         "y": 160
       },
@@ -1516,7 +1516,7 @@
         "modelPortrait": false,
         "page": 6,
         "status": "ready",
-        "visiblePixels": 11392,
+        "visiblePixels": 11448,
         "x": 480,
         "y": 160
       },
@@ -1889,6 +1889,15 @@
         "x": 640,
         "y": 0
       },
+      "1233": {
+        "id": 1233,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 13236,
+        "x": 160,
+        "y": 320
+      },
       "1235": {
         "id": 1235,
         "modelPortrait": false,
@@ -1907,6 +1916,24 @@
         "x": 800,
         "y": 0
       },
+      "1258": {
+        "id": 1258,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 14876,
+        "x": 320,
+        "y": 320
+      },
+      "1259": {
+        "id": 1259,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 12785,
+        "x": 480,
+        "y": 320
+      },
       "1263": {
         "id": 1263,
         "modelPortrait": false,
@@ -1916,6 +1943,15 @@
         "x": 640,
         "y": 0
       },
+      "1264": {
+        "id": 1264,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 12447,
+        "x": 640,
+        "y": 320
+      },
       "1265": {
         "id": 1265,
         "modelPortrait": false,
@@ -1924,6 +1960,24 @@
         "visiblePixels": 11954,
         "x": 320,
         "y": 640
+      },
+      "1275": {
+        "id": 1275,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 11577,
+        "x": 800,
+        "y": 320
+      },
+      "1276": {
+        "id": 1276,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 11770,
+        "x": 960,
+        "y": 320
       },
       "1278": {
         "id": 1278,
@@ -2069,6 +2123,15 @@
         "x": 160,
         "y": 480
       },
+      "1336": {
+        "id": 1336,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 7536,
+        "x": 1120,
+        "y": 320
+      },
       "1344": {
         "id": 1344,
         "modelPortrait": false,
@@ -2086,6 +2149,15 @@
         "visiblePixels": 12261,
         "x": 1120,
         "y": 0
+      },
+      "1357": {
+        "id": 1357,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 16698,
+        "x": 0,
+        "y": 480
       },
       "1367": {
         "id": 1367,
@@ -2168,6 +2240,33 @@
         "x": 480,
         "y": 0
       },
+      "1414": {
+        "id": 1414,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 12797,
+        "x": 160,
+        "y": 480
+      },
+      "1415": {
+        "id": 1415,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 6396,
+        "x": 320,
+        "y": 480
+      },
+      "1418": {
+        "id": 1418,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 8992,
+        "x": 480,
+        "y": 480
+      },
       "1419": {
         "id": 1419,
         "modelPortrait": false,
@@ -2195,6 +2294,15 @@
         "x": 640,
         "y": 480
       },
+      "1427": {
+        "id": 1427,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 14135,
+        "x": 640,
+        "y": 480
+      },
       "1438": {
         "id": 1438,
         "modelPortrait": false,
@@ -2203,6 +2311,15 @@
         "visiblePixels": 10479,
         "x": 640,
         "y": 160
+      },
+      "1440": {
+        "id": 1440,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 14320,
+        "x": 800,
+        "y": 480
       },
       "1480": {
         "id": 1480,
@@ -2263,7 +2380,7 @@
         "modelPortrait": false,
         "page": 0,
         "status": "ready",
-        "visiblePixels": 13116,
+        "visiblePixels": 13067,
         "x": 1120,
         "y": 160
       },
@@ -2600,6 +2717,24 @@
         "x": 480,
         "y": 480
       },
+      "363": {
+        "id": 363,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 11770,
+        "x": 960,
+        "y": 160
+      },
+      "39": {
+        "id": 39,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 11507,
+        "x": 800,
+        "y": 160
+      },
       "4": {
         "id": 4,
         "modelPortrait": false,
@@ -2722,7 +2857,7 @@
         "modelPortrait": false,
         "page": 1,
         "status": "ready",
-        "visiblePixels": 14227,
+        "visiblePixels": 14217,
         "x": 0,
         "y": 320
       },
@@ -2929,7 +3064,7 @@
         "modelPortrait": false,
         "page": 1,
         "status": "ready",
-        "visiblePixels": 10735,
+        "visiblePixels": 10743,
         "x": 1120,
         "y": 640
       },
@@ -3004,6 +3139,24 @@
         "visiblePixels": 12650,
         "x": 1120,
         "y": 0
+      },
+      "971": {
+        "id": 971,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 13037,
+        "x": 1120,
+        "y": 160
+      },
+      "972": {
+        "id": 972,
+        "modelPortrait": false,
+        "page": 8,
+        "status": "ready",
+        "visiblePixels": 14189,
+        "x": 0,
+        "y": 320
       }
     },
     "zombies": {
@@ -3027,37 +3180,37 @@
       },
       "10": {
         "id": 10,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7423,
+        "visiblePixels": 6737,
         "x": 640,
         "y": 160
       },
       "100": {
         "id": 100,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 6040,
+        "visiblePixels": 7721,
         "x": 0,
         "y": 640
       },
       "101": {
         "id": 101,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 6162,
+        "visiblePixels": 7494,
         "x": 160,
         "y": 640
       },
       "102": {
         "id": 102,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 6559,
+        "visiblePixels": 7494,
         "x": 320,
         "y": 640
       },
@@ -3111,7 +3264,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 7966,
+        "visiblePixels": 7821,
         "x": 480,
         "y": 0
       },
@@ -3129,7 +3282,7 @@
         "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 8621,
+        "visiblePixels": 8289,
         "x": 0,
         "y": 320
       },
@@ -3153,10 +3306,10 @@
       },
       "112": {
         "id": 112,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 11808,
+        "visiblePixels": 11522,
         "x": 320,
         "y": 160
       },
@@ -3165,7 +3318,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 12091,
+        "visiblePixels": 11216,
         "x": 480,
         "y": 160
       },
@@ -3174,7 +3327,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 9008,
+        "visiblePixels": 9224,
         "x": 640,
         "y": 160
       },
@@ -3183,7 +3336,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 6288,
+        "visiblePixels": 6444,
         "x": 0,
         "y": 320
       },
@@ -3192,7 +3345,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 6294,
+        "visiblePixels": 6443,
         "x": 160,
         "y": 320
       },
@@ -3207,19 +3360,28 @@
       },
       "118": {
         "id": 118,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 12174,
+        "visiblePixels": 10330,
         "x": 480,
         "y": 320
+      },
+      "119": {
+        "id": 119,
+        "modelPortrait": true,
+        "page": 65539,
+        "status": "ready",
+        "visiblePixels": 6662,
+        "x": 480,
+        "y": 640
       },
       "12": {
         "id": 12,
         "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 6887,
+        "visiblePixels": 6284,
         "x": 160,
         "y": 320
       },
@@ -3228,61 +3390,61 @@
         "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7856,
+        "visiblePixels": 7546,
         "x": 320,
         "y": 320
       },
       "14": {
         "id": 14,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7767,
+        "visiblePixels": 6086,
         "x": 480,
         "y": 320
       },
       "15": {
         "id": 15,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7767,
+        "visiblePixels": 8057,
         "x": 640,
         "y": 320
       },
       "16": {
         "id": 16,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 14831,
+        "visiblePixels": 14616,
         "x": 0,
         "y": 480
       },
       "17": {
         "id": 17,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 6201,
+        "visiblePixels": 6043,
         "x": 160,
         "y": 480
       },
       "18": {
         "id": 18,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 11192,
+        "visiblePixels": 11691,
         "x": 320,
         "y": 480
       },
       "19": {
         "id": 19,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 9895,
+        "visiblePixels": 9528,
         "x": 480,
         "y": 480
       },
@@ -3297,28 +3459,28 @@
       },
       "20": {
         "id": 20,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 4634,
+        "visiblePixels": 4484,
         "x": 640,
         "y": 480
       },
       "200": {
         "id": 200,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 7680,
+        "visiblePixels": 6314,
         "x": 640,
         "y": 320
       },
       "201": {
         "id": 201,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 11462,
+        "visiblePixels": 11120,
         "x": 0,
         "y": 480
       },
@@ -3354,7 +3516,7 @@
         "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 6786,
+        "visiblePixels": 6788,
         "x": 640,
         "y": 480
       },
@@ -3369,19 +3531,19 @@
       },
       "207": {
         "id": 207,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 7408,
+        "visiblePixels": 6736,
         "x": 160,
         "y": 640
       },
       "208": {
         "id": 208,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 8335,
+        "visiblePixels": 6933,
         "x": 320,
         "y": 640
       },
@@ -3405,10 +3567,19 @@
       },
       "210": {
         "id": 210,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65538,
         "status": "ready",
-        "visiblePixels": 16610,
+        "visiblePixels": 13099,
+        "x": 640,
+        "y": 640
+      },
+      "211": {
+        "id": 211,
+        "modelPortrait": true,
+        "page": 65539,
+        "status": "ready",
+        "visiblePixels": 7981,
         "x": 640,
         "y": 640
       },
@@ -3423,10 +3594,10 @@
       },
       "213": {
         "id": 213,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 11278,
+        "visiblePixels": 9449,
         "x": 160,
         "y": 0
       },
@@ -3450,10 +3621,10 @@
       },
       "216": {
         "id": 216,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 14784,
+        "visiblePixels": 13408,
         "x": 640,
         "y": 0
       },
@@ -3462,25 +3633,25 @@
         "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 4132,
+        "visiblePixels": 3696,
         "x": 0,
         "y": 160
       },
       "218": {
         "id": 218,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 6319,
+        "visiblePixels": 4465,
         "x": 160,
         "y": 160
       },
       "219": {
         "id": 219,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 16615,
+        "visiblePixels": 13113,
         "x": 320,
         "y": 160
       },
@@ -3495,28 +3666,28 @@
       },
       "220": {
         "id": 220,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 9352,
+        "visiblePixels": 9546,
         "x": 480,
         "y": 160
       },
       "221": {
         "id": 221,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 12571,
+        "visiblePixels": 8402,
         "x": 640,
         "y": 160
       },
       "222": {
         "id": 222,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 13902,
+        "visiblePixels": 13961,
         "x": 0,
         "y": 320
       },
@@ -3531,10 +3702,10 @@
       },
       "224": {
         "id": 224,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65539,
         "status": "ready",
-        "visiblePixels": 12405,
+        "visiblePixels": 10983,
         "x": 320,
         "y": 320
       },
@@ -3549,19 +3720,19 @@
       },
       "24": {
         "id": 24,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 9756,
+        "visiblePixels": 8814,
         "x": 480,
         "y": 640
       },
       "25": {
         "id": 25,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7652,
+        "visiblePixels": 5316,
         "x": 640,
         "y": 640
       },
@@ -3576,10 +3747,10 @@
       },
       "27": {
         "id": 27,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 11932,
+        "visiblePixels": 11511,
         "x": 160,
         "y": 0
       },
@@ -3594,37 +3765,37 @@
       },
       "29": {
         "id": 29,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 8897,
+        "visiblePixels": 6518,
         "x": 480,
         "y": 0
       },
       "3": {
         "id": 3,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 7509,
+        "visiblePixels": 3453,
         "x": 320,
         "y": 0
       },
       "30": {
         "id": 30,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 8371,
+        "visiblePixels": 8027,
         "x": 640,
         "y": 0
       },
       "31": {
         "id": 31,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 11489,
+        "visiblePixels": 11341,
         "x": 0,
         "y": 160
       },
@@ -3639,10 +3810,10 @@
       },
       "33": {
         "id": 33,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 10509,
+        "visiblePixels": 9307,
         "x": 320,
         "y": 160
       },
@@ -3657,28 +3828,28 @@
       },
       "35": {
         "id": 35,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 13312,
+        "visiblePixels": 12188,
         "x": 640,
         "y": 160
       },
       "36": {
         "id": 36,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 13313,
+        "visiblePixels": 12184,
         "x": 0,
         "y": 320
       },
       "37": {
         "id": 37,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 9177,
+        "visiblePixels": 9137,
         "x": 160,
         "y": 320
       },
@@ -3711,10 +3882,10 @@
       },
       "40": {
         "id": 40,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 16277,
+        "visiblePixels": 12907,
         "x": 640,
         "y": 320
       },
@@ -3724,7 +3895,7 @@
         "page": 65539,
         "status": "ready",
         "visiblePixels": 9657,
-        "x": 320,
+        "x": 640,
         "y": 480
       },
       "42": {
@@ -3733,8 +3904,8 @@
         "page": 65539,
         "status": "ready",
         "visiblePixels": 9800,
-        "x": 480,
-        "y": 480
+        "x": 0,
+        "y": 640
       },
       "43": {
         "id": 43,
@@ -3745,6 +3916,15 @@
         "x": 0,
         "y": 480
       },
+      "44": {
+        "id": 44,
+        "modelPortrait": true,
+        "page": 65539,
+        "status": "ready",
+        "visiblePixels": 8790,
+        "x": 160,
+        "y": 640
+      },
       "45": {
         "id": 45,
         "modelPortrait": false,
@@ -3754,12 +3934,21 @@
         "x": 160,
         "y": 480
       },
+      "46": {
+        "id": 46,
+        "modelPortrait": true,
+        "page": 65539,
+        "status": "ready",
+        "visiblePixels": 9509,
+        "x": 320,
+        "y": 640
+      },
       "47": {
         "id": 47,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65537,
         "status": "ready",
-        "visiblePixels": 10362,
+        "visiblePixels": 9378,
         "x": 320,
         "y": 480
       },
@@ -3783,10 +3972,10 @@
       },
       "5": {
         "id": 5,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 9637,
+        "visiblePixels": 8472,
         "x": 640,
         "y": 0
       },
@@ -3801,28 +3990,37 @@
       },
       "6": {
         "id": 6,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 5230,
+        "visiblePixels": 3698,
         "x": 0,
         "y": 160
       },
       "7": {
         "id": 7,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 2564,
+        "visiblePixels": 3502,
         "x": 160,
         "y": 160
       },
+      "77": {
+        "id": 77,
+        "modelPortrait": true,
+        "page": 65539,
+        "status": "ready",
+        "visiblePixels": 3765,
+        "x": 320,
+        "y": 480
+      },
       "8": {
         "id": 8,
-        "modelPortrait": false,
+        "modelPortrait": true,
         "page": 65536,
         "status": "ready",
-        "visiblePixels": 10974,
+        "visiblePixels": 10470,
         "x": 320,
         "y": 160
       },
@@ -3852,6 +4050,15 @@
         "visiblePixels": 8278,
         "x": 480,
         "y": 160
+      },
+      "91": {
+        "id": 91,
+        "modelPortrait": true,
+        "page": 65539,
+        "status": "ready",
+        "visiblePixels": 5496,
+        "x": 480,
+        "y": 480
       }
     }
   },
@@ -3860,14 +4067,14 @@
       "file": "plants_0.png",
       "height": 800,
       "key": 0,
-      "sha256": "b4b88bc37577d0c883daaa9e157af9e79c313c2cc4c6d85400cb9f6fa5381d41",
+      "sha256": "9417aee1e5df3f8a16479a87d0b1bac3cdacf7a3f6bfc673b847c5b5b5aaa7aa",
       "width": 1280
     },
     {
       "file": "plants_1.png",
       "height": 800,
       "key": 1,
-      "sha256": "158efcf146497bdc0423a79566fa728e2eb21e73f12781ef1e01d949618bccdd",
+      "sha256": "e667d98c7b55550c89a510a5a9065e2858a66ac996d5a4332845de6c054a3de6",
       "width": 1280
     },
     {
@@ -3881,7 +4088,7 @@
       "file": "plants_3.png",
       "height": 800,
       "key": 3,
-      "sha256": "932645cf2046e40be29287125ab8794c1f9580ad9f05f68dee1af63daf79151f",
+      "sha256": "9bd2de489099e4adcd0d4029dc661e1018b6fed01c2490a0a19a626b2c8a21fe",
       "width": 1280
     },
     {
@@ -3902,7 +4109,7 @@
       "file": "plants_6.png",
       "height": 800,
       "key": 6,
-      "sha256": "3e716d302cbabd6e81161aff9951ce2d5b138e41bc8e4ac773e105b9979f4b01",
+      "sha256": "aafc362370fc5e892f3a15d26698ef82ad273c68646135ae2db7e27cf4aed9de",
       "width": 1280
     },
     {
@@ -3916,45 +4123,45 @@
       "file": "plants_8.png",
       "height": 800,
       "key": 8,
-      "sha256": "693f64d8d76d0cfa69b9a5f84d207cf9a51754689d45353dae7a1cd82aaacbfe",
+      "sha256": "32d0c7b4d548efa9eefeb5e36ef8069f8b4d6662d9bfa8a1842469561de9f64f",
       "width": 1280
     },
     {
       "file": "zombies_0.png",
       "height": 800,
       "key": 65536,
-      "sha256": "116c862622aeb927c330b5be75c7b150aa99e1335ef1b2cc773ecd944d6a3ba6",
+      "sha256": "26a20b59cf3a44200826ae44ffd959f3808b6aa562b59abb6482c5e8661e7bb5",
       "width": 800
     },
     {
       "file": "zombies_1.png",
       "height": 800,
       "key": 65537,
-      "sha256": "a640ff40976349964e7a82599106a0c7d62af5a2651c0027550f6c4343399f32",
+      "sha256": "d50d0f97dc099c8606af0e325d18c0d55292c5138c1b75878f7d11e6eb6c1c72",
       "width": 800
     },
     {
       "file": "zombies_2.png",
       "height": 800,
       "key": 65538,
-      "sha256": "bc2bdcaabf0a722b4ebd2e497c6aee6c0929f0fc22b21bc7d06203446c9bfce7",
+      "sha256": "8d71b31365859390801d3c92e2fbe3c9b7a9a39b21006a9c8f9249066b24e966",
       "width": 800
     },
     {
       "file": "zombies_3.png",
       "height": 800,
       "key": 65539,
-      "sha256": "27cc38dfee1af84c64e150173efa923f531550b51cda2b064e2a30c9ad6a51a5",
+      "sha256": "4e2463c712a6ab85b17989606b1d8660ea8820db0c7212bd2ef0e0051ee7aa23",
       "width": 800
     }
   ],
   "portraitSize": 160,
-  "ready": 427,
+  "ready": 450,
   "schema": 1,
   "sourceInputs": {
     "almanac/portraits/manifest.json": {
-      "bytes": 385270,
-      "sha256": "e2a4c50b8c0211e9d0f4d2fda060c41b225fa5a6e94bfafa060533e8fbc73605"
+      "bytes": 418817,
+      "sha256": "8bfdbdc43ef92aafa6dadcc66bb07cc47745a8ab0a95a4d876c195bb76ad32f9"
     },
     "almanac/portraits/plants/0/animation.json": {
       "bytes": 31389,
@@ -4233,8 +4440,12 @@
       "sha256": "28cfc54ca217bcdbc115ae4ac7a660f88c038412762118f64bbc42615fec7de8"
     },
     "almanac/portraits/plants/1036/animation.json": {
-      "bytes": 43063,
-      "sha256": "45babf6bca5f4600f33e3395098450d79d26cdcca26a966d0dc8422cb07f8862"
+      "bytes": 42712,
+      "sha256": "502e5f0b05d5b933242dd132a99d03adddf50f2db2b9630fb7802c5cbb1a94c0"
+    },
+    "almanac/portraits/plants/1036/textures/34c9b157aecc.png": {
+      "bytes": 122098,
+      "sha256": "34c9b157aecc4028403a1c361cca4cc205efeed7549410353fac82e90c7fa35b"
     },
     "almanac/portraits/plants/1037/animation.json": {
       "bytes": 64411,
@@ -4261,8 +4472,12 @@
       "sha256": "fc6d5beda27962bc662eda2a2cf8c81787ead4a8a0ce21df5acf1a494cc03b79"
     },
     "almanac/portraits/plants/1040/animation.json": {
-      "bytes": 72267,
-      "sha256": "93924fb252c27718fe8edf3a290bc1d2b1ab6675ca6b1fb223d4abaed32a581c"
+      "bytes": 73179,
+      "sha256": "f397f08d4566b7672a66d8f9ba78435f994a51fd90a623b5576b623e4d47ef6f"
+    },
+    "almanac/portraits/plants/1040/textures/52f1a20a153a.png": {
+      "bytes": 215142,
+      "sha256": "52f1a20a153a4aec83564d9325eb4f3c46f80d58a42a7947fe324308cd619f74"
     },
     "almanac/portraits/plants/1041/animation.json": {
       "bytes": 47671,
@@ -4281,8 +4496,12 @@
       "sha256": "273e44f8b909d388f07b59052c522e318683ae853b7dae80955e6089c5dca1ad"
     },
     "almanac/portraits/plants/1044/animation.json": {
-      "bytes": 31467,
-      "sha256": "dd172a1cb38ef109f230e3defeac79e6d3d1a1d2ee78b79c348ad0940ef3ee4f"
+      "bytes": 31565,
+      "sha256": "0c487392fdebbbe7cb9e9cbcaaf55e96e00fbe76a0285e99297222648bf20372"
+    },
+    "almanac/portraits/plants/1044/textures/f60a3f9affb6.png": {
+      "bytes": 82898,
+      "sha256": "f60a3f9affb6b1746c810b6b0ad1f5f21a53e9a40c41bfc5b7a3ab6a315e22ef"
     },
     "almanac/portraits/plants/1045/animation.json": {
       "bytes": 39200,
@@ -4309,16 +4528,24 @@
       "sha256": "446f3e9ce443fc6bc19bbb07ff16d4ca98fdf228c66ec90c48a5f2f8070b9b7b"
     },
     "almanac/portraits/plants/1049/animation.json": {
-      "bytes": 54572,
-      "sha256": "2b37cb74633ccf78fa72ff07b1af4206285bf04f74a831580408e22b9ae2de52"
+      "bytes": 57524,
+      "sha256": "1775f4c8c2d9ab542cbcb4f2697e6931a6bf45ab8166058d9eeae9c742d75531"
+    },
+    "almanac/portraits/plants/1049/textures/f8b6c845181d.png": {
+      "bytes": 165559,
+      "sha256": "f8b6c845181db4a532598aec44143f729696c5cc5b39cad6f665b16c76ba70b9"
     },
     "almanac/portraits/plants/1050/animation.json": {
       "bytes": 74686,
       "sha256": "9ab272c36e569eccafb4c438f8bcb161a039e3575028842f0a9787625587821a"
     },
     "almanac/portraits/plants/1051/animation.json": {
-      "bytes": 56817,
-      "sha256": "4448c0cf7b02358d67db09d6030ed68e60e40b8ce1949cb05b6bf4aae1cff151"
+      "bytes": 56283,
+      "sha256": "68dac68fd44e623bd27869d4d0dad0003e9dc761169f1ef902a69ba7865e48c7"
+    },
+    "almanac/portraits/plants/1051/textures/cb79a99e8585.png": {
+      "bytes": 177383,
+      "sha256": "cb79a99e85858be45265c223f25b45cecd367e7b52b554e6f0d1858195cb693e"
     },
     "almanac/portraits/plants/1052/animation.json": {
       "bytes": 51681,
@@ -4417,20 +4644,36 @@
       "sha256": "6946752dfbb07861affebe323423b8497f6e09a1a90b5f62e76a074e8b18d9c0"
     },
     "almanac/portraits/plants/1066/animation.json": {
-      "bytes": 92151,
-      "sha256": "2814f27f79cff6ad43d0324469755218f0f86e0a5a7305ff9d6085fd6ced842b"
+      "bytes": 92061,
+      "sha256": "efd5077abb841f614bd5b385881fe070015c090a4a0d54e3fca46dc66b6997ee"
+    },
+    "almanac/portraits/plants/1066/textures/7798d9957e0b.png": {
+      "bytes": 301143,
+      "sha256": "7798d9957e0b003c4501cbe9e937afa8002c6d6178f736a23a5f010e9a121ed7"
     },
     "almanac/portraits/plants/1067/animation.json": {
-      "bytes": 46250,
-      "sha256": "13704ec8833806355354c8f8e3e1c18ecb27a55f9305af54bfb2eb699ec28341"
+      "bytes": 46272,
+      "sha256": "1db69cb818b82719baa950fdc7d2ad050a12fae6a477282d380697694fabfcbe"
+    },
+    "almanac/portraits/plants/1067/textures/48725056a176.png": {
+      "bytes": 144056,
+      "sha256": "48725056a1766fd5581719f5a5a19408682a84b77a6b82abe1a06c1cf70e1d5b"
     },
     "almanac/portraits/plants/1068/animation.json": {
-      "bytes": 65756,
-      "sha256": "b1775ee9f0d2a8622de31527939e2eea9bc5b77b7731dd21b5534a6e2dbc085c"
+      "bytes": 63830,
+      "sha256": "f2fd18daec356ad67dbece08e48b559b99fd9122fb2d0bf8db8436d12581625f"
+    },
+    "almanac/portraits/plants/1068/textures/37b262720426.png": {
+      "bytes": 163807,
+      "sha256": "37b262720426aa30e7cddcf63c6cc3f5a815679dd85ddb4b7c40c71a788050ee"
     },
     "almanac/portraits/plants/1069/animation.json": {
-      "bytes": 46930,
-      "sha256": "e163c845b54bbd9f3f0256ec3ae406c478a2f65c57d272d449c4197167adbc45"
+      "bytes": 45215,
+      "sha256": "7a8e26eb5db6b107e4bc4efa17e3ea8fd3fb233a62a35096b389d546a0d0e5c5"
+    },
+    "almanac/portraits/plants/1069/textures/1c9c349bc8f5.png": {
+      "bytes": 187048,
+      "sha256": "1c9c349bc8f5a28f256f5933693d5171745faa3d536020e801062a77b03b4753"
     },
     "almanac/portraits/plants/1070/animation.json": {
       "bytes": 44027,
@@ -4945,8 +5188,12 @@
       "sha256": "1af88296f7073eb0059bd1cc15a8567bbc942ac79ff90c6706403d8fc2cb81dc"
     },
     "almanac/portraits/plants/1156/animation.json": {
-      "bytes": 133827,
-      "sha256": "a4ce1997afb3cf0033a41c2d89204bbe5d78bd97af6380ace2aa1ed4cf6b6913"
+      "bytes": 133102,
+      "sha256": "ac11042bf3ce001ea3631a3680a2625610c6b820712386cd95c081c5ea2ed9a2"
+    },
+    "almanac/portraits/plants/1156/textures/d7873a9602be.png": {
+      "bytes": 136663,
+      "sha256": "d7873a9602be1411ef73c82f697030175b9da1724fe4e29553bc02f0ed8a069a"
     },
     "almanac/portraits/plants/1157/animation.json": {
       "bytes": 46159,
@@ -4981,12 +5228,20 @@
       "sha256": "33da51329c4a66faf3f4a40dc4b7b04413502c01c855c696dd73ea9af15a271d"
     },
     "almanac/portraits/plants/1162/animation.json": {
-      "bytes": 41132,
-      "sha256": "dfe0ab9cb5f129fd840fa83660c9f440cb38007f6eae62c5474134ad3244544e"
+      "bytes": 42980,
+      "sha256": "ee364727076e62069751772201d849c6220d86b8d1ab060010385887dd41c838"
+    },
+    "almanac/portraits/plants/1162/textures/e1b2b26e98ab.png": {
+      "bytes": 158999,
+      "sha256": "e1b2b26e98abaf461db7683d6169ac2e2f4ff3b6d48b2f468a79a045aaef0da2"
     },
     "almanac/portraits/plants/1163/animation.json": {
-      "bytes": 63726,
-      "sha256": "0243f268f3937b5780cfda5825cf4c3097bde65bcddcf8fa7d9a5aa26b93df3d"
+      "bytes": 64778,
+      "sha256": "5d0a5e3893e34190460ab6fcbda98e85a60ea9bace8d9259a1783180e8320ba8"
+    },
+    "almanac/portraits/plants/1163/textures/dac00a64621b.png": {
+      "bytes": 182278,
+      "sha256": "dac00a64621baa9bbf99f5938b1f6d700b53ccdb6609d98dc0140a1632279e65"
     },
     "almanac/portraits/plants/1164/animation.json": {
       "bytes": 62454,
@@ -5236,6 +5491,14 @@
       "bytes": 158890,
       "sha256": "0263da1ab76adf1dc9d044a5a98947e512a9ff1385d4e4bee476ff7bc43a9c13"
     },
+    "almanac/portraits/plants/1233/animation.json": {
+      "bytes": 60458,
+      "sha256": "1c2df274c0d13b0b9d284835c25434a6ce525788028c47bd428212de9d57c8f7"
+    },
+    "almanac/portraits/plants/1233/textures/f57d68dca0f8.png": {
+      "bytes": 163765,
+      "sha256": "f57d68dca0f88c10ac6f93c53457eda19ffbc8f66f9a6824f1dc825c172025fb"
+    },
     "almanac/portraits/plants/1235/animation.json": {
       "bytes": 49246,
       "sha256": "30283161f83e737c0c51b65b70cf8e05363c815e9c41b78949011f65e6730a4d"
@@ -5252,6 +5515,22 @@
       "bytes": 141570,
       "sha256": "0880c5f950294f292c388ad37e1b27535cd7b2d3a22082447445b862fff483b2"
     },
+    "almanac/portraits/plants/1258/animation.json": {
+      "bytes": 60809,
+      "sha256": "0d26a630440d82bc5ec2727a5bc627dd22db28b7b164eeef415dcdbe015bc65e"
+    },
+    "almanac/portraits/plants/1258/textures/378cccb44f60.png": {
+      "bytes": 231966,
+      "sha256": "378cccb44f601926acf8667dcf3f95f04da23c9e9225ecf6f281466968868407"
+    },
+    "almanac/portraits/plants/1259/animation.json": {
+      "bytes": 50837,
+      "sha256": "f88fa48d85e5e10aefbd8a981f12959533485c64f2fdd856bf0d05c661d86120"
+    },
+    "almanac/portraits/plants/1259/textures/f7f6568b8d65.png": {
+      "bytes": 196108,
+      "sha256": "f7f6568b8d65df21f413e9d3b78a89045eee74636a92af42fde5ea74a2fdd65b"
+    },
     "almanac/portraits/plants/1263/animation.json": {
       "bytes": 46300,
       "sha256": "4888084e0f9e18b8331c41fd7f8eec24cc82b3defd26a99104e9482389c2d6b9"
@@ -5260,6 +5539,14 @@
       "bytes": 169378,
       "sha256": "c15e906783775e95da0e7b761117cb2d0a024125f33b5c394e8d9d076d530b70"
     },
+    "almanac/portraits/plants/1264/animation.json": {
+      "bytes": 50339,
+      "sha256": "e5987eded99586f534d2f855b1a0b4007184b154636259699fba17d6c2109abd"
+    },
+    "almanac/portraits/plants/1264/textures/2d9a3ec9e55c.png": {
+      "bytes": 206836,
+      "sha256": "2d9a3ec9e55c2020e12f4f7bb786f10c48e9aa0ed2752578ca5c975a1c458b67"
+    },
     "almanac/portraits/plants/1265/animation.json": {
       "bytes": 67355,
       "sha256": "63baca938296ed0dd15ba5b5ce5720d66a1047b4e45b9a62daae1722555dab9c"
@@ -5267,6 +5554,22 @@
     "almanac/portraits/plants/1265/textures/e8bc0409e4c2.png": {
       "bytes": 303283,
       "sha256": "e8bc0409e4c2de73f1aac91c8992adb77d6a97f2350cd7c04743e6ab38c698d0"
+    },
+    "almanac/portraits/plants/1275/animation.json": {
+      "bytes": 43570,
+      "sha256": "ab42eb5c934a682d3788573a02c6e286e2e5d86932c3c873786b7f6cba22c08b"
+    },
+    "almanac/portraits/plants/1275/textures/bdcca964de43.png": {
+      "bytes": 118663,
+      "sha256": "bdcca964de435b44eae85c243917ec792889582bd504abf4a6c70476b37e9472"
+    },
+    "almanac/portraits/plants/1276/animation.json": {
+      "bytes": 43177,
+      "sha256": "35aa712c475db1290a50e36d7e7995de71dfabcd8c0b103aad033c64c3c75d81"
+    },
+    "almanac/portraits/plants/1276/textures/e5422afad603.png": {
+      "bytes": 163620,
+      "sha256": "e5422afad603ffc535472f08ec140ef77eb092eefeb026a10d6d6cf0aebd7bf1"
     },
     "almanac/portraits/plants/1278/animation.json": {
       "bytes": 65018,
@@ -5396,6 +5699,14 @@
       "bytes": 194474,
       "sha256": "ef061cb964f09796e08013f4554a71c16c30bb5c5510445daf737f93a341d4bc"
     },
+    "almanac/portraits/plants/1336/animation.json": {
+      "bytes": 31534,
+      "sha256": "fa0a487bdda2d5d7debeb9f245641464480b3718c2a101f37e0d067b5e092c2a"
+    },
+    "almanac/portraits/plants/1336/textures/a4e0e95b3a67.png": {
+      "bytes": 115977,
+      "sha256": "a4e0e95b3a6779e3bc59fc6e6be8f1158b499bb000e71ec2a0a20888bd7f9dfb"
+    },
     "almanac/portraits/plants/1344/animation.json": {
       "bytes": 46970,
       "sha256": "421ef122df2d8ad083d79174a00b93be6cb41531dab2ff89a43fb0c4fa778608"
@@ -5411,6 +5722,14 @@
     "almanac/portraits/plants/1354/textures/d3032997493c.png": {
       "bytes": 149941,
       "sha256": "d3032997493c34c4635ddd9c3c9ea810f1ec941743d9871250603f933e17988d"
+    },
+    "almanac/portraits/plants/1357/animation.json": {
+      "bytes": 31364,
+      "sha256": "9c2b022680f91ffc53e87dfd9744a48184510a648650f27e298be0c51b4cc5b0"
+    },
+    "almanac/portraits/plants/1357/textures/19cbf74a3b47.png": {
+      "bytes": 110868,
+      "sha256": "19cbf74a3b4701b5ba4aae99c72b50670e788b35297ada33f9c19683f49b3881"
     },
     "almanac/portraits/plants/1367/animation.json": {
       "bytes": 43568,
@@ -5484,6 +5803,30 @@
       "bytes": 179178,
       "sha256": "0caceec3f9841482a16e1094399ff5a806b11d01b61ff8ba243c304f66a853fc"
     },
+    "almanac/portraits/plants/1414/animation.json": {
+      "bytes": 57726,
+      "sha256": "91d839b9166cc18698493735d47e84f97be73978df589e24e29073a74e12d375"
+    },
+    "almanac/portraits/plants/1414/textures/3293a3a85d4e.png": {
+      "bytes": 149232,
+      "sha256": "3293a3a85d4e385f1e14ca24d12872960208f436879cf74d4ad7876f188ce484"
+    },
+    "almanac/portraits/plants/1415/animation.json": {
+      "bytes": 37979,
+      "sha256": "bb94bca19892213e1c7aced08f01619835924002ff2ee3d3fadba9b7d32fb36b"
+    },
+    "almanac/portraits/plants/1415/textures/6e632bda8d42.png": {
+      "bytes": 76925,
+      "sha256": "6e632bda8d42f69e9ea2f1bac62c01a7382386541acce247bbd82268ba94aa92"
+    },
+    "almanac/portraits/plants/1418/animation.json": {
+      "bytes": 61314,
+      "sha256": "25752cb4eca8b909ae4185e594a939eca2621f8555b810a782ea3a7fbdddc8f0"
+    },
+    "almanac/portraits/plants/1418/textures/51370efcf5de.png": {
+      "bytes": 113599,
+      "sha256": "51370efcf5deb67d9c0e6f7d9fcc3d7c3283499bfce1c356c493b9efeb15b986"
+    },
     "almanac/portraits/plants/1419/animation.json": {
       "bytes": 32346,
       "sha256": "935af35f256175f6daad3282c3aeefe3fb7fce9825bea956342174408019a0e0"
@@ -5508,6 +5851,14 @@
       "bytes": 84773,
       "sha256": "895b599466a68817acae6b61753e25acbc0aca7d197a7636bfbac722891e9898"
     },
+    "almanac/portraits/plants/1427/animation.json": {
+      "bytes": 55680,
+      "sha256": "ed77940fc90547561dee81117de9aad3d3f3f7b2dfbee210e4012e13894a83c1"
+    },
+    "almanac/portraits/plants/1427/textures/d58626ece544.png": {
+      "bytes": 166293,
+      "sha256": "d58626ece5443b6deb319dc45f2f7c32d4dcf84252a702a5bcd431bf0dd610b7"
+    },
     "almanac/portraits/plants/1438/animation.json": {
       "bytes": 33571,
       "sha256": "31545ff27f1275f5537240b3b4fc1f75dc75abb376866c9f54ebe65bdb19b3e2"
@@ -5515,6 +5866,14 @@
     "almanac/portraits/plants/1438/textures/79ba9023c1d9.png": {
       "bytes": 87442,
       "sha256": "79ba9023c1d9458325699b52a9bc946a93a061256df3c8858ab6f2d7b6cdf85a"
+    },
+    "almanac/portraits/plants/1440/animation.json": {
+      "bytes": 54765,
+      "sha256": "cff4a9392a7c7cd0ca93c454d4feb4af8a0a9d1bf46eb76c2556414cbc4a70e6"
+    },
+    "almanac/portraits/plants/1440/textures/7fff192565bf.png": {
+      "bytes": 174909,
+      "sha256": "7fff192565bf59331bd3e21d633fc01c5e856393f8e3d507293fc66061775719"
     },
     "almanac/portraits/plants/1480/animation.json": {
       "bytes": 82095,
@@ -5565,8 +5924,12 @@
       "sha256": "c4929bfa27c756539b5f0f8c3039f72d08c823a275649d735c794f846d48eb4f"
     },
     "almanac/portraits/plants/15/animation.json": {
-      "bytes": 58306,
-      "sha256": "4215bc21c424f372bd9aa525b240b7a06e92e23ac9c1139cf5dd824c330fbbd5"
+      "bytes": 58032,
+      "sha256": "4de9411525bbde36760c464ee51f1dde7e1d2bc60788468aefb5513e4da1616d"
+    },
+    "almanac/portraits/plants/15/textures/95fd7271c8de.png": {
+      "bytes": 151704,
+      "sha256": "95fd7271c8de0843ced8a7476e937da7c13e5670de6f319a74a56347d6c6c739"
     },
     "almanac/portraits/plants/16/animation.json": {
       "bytes": 31523,
@@ -5609,8 +5972,12 @@
       "sha256": "aad7e88dee98946aa67cf923b1a58c9b6d782c9125daa6f55646fd5e410f9b75"
     },
     "almanac/portraits/plants/21/animation.json": {
-      "bytes": 45494,
-      "sha256": "99ccd17c965ab4d10a2459f7fa2235c779f8ecc7aecf3cbe68058a570009e68d"
+      "bytes": 45516,
+      "sha256": "3a91b8adb38b723e2b73deb4039c847ed908944994bff4d5f4f68d3b2ccc3a5c"
+    },
+    "almanac/portraits/plants/21/textures/011249cde3fc.png": {
+      "bytes": 177144,
+      "sha256": "011249cde3fc68675db61294fe6e3b07f9d051af854bc6c7351e74554c201df0"
     },
     "almanac/portraits/plants/22/animation.json": {
       "bytes": 42022,
@@ -5784,6 +6151,22 @@
       "bytes": 177280,
       "sha256": "fa175e1da6609ad5c130eab643847f373dc41ea0fd5afbc32c20eb234e36f550"
     },
+    "almanac/portraits/plants/363/animation.json": {
+      "bytes": 43187,
+      "sha256": "a9feb944fccf9ce7a75ddb3de0cb31ddedcb2916ef63da310948fe0467b099f2"
+    },
+    "almanac/portraits/plants/363/textures/e5422afad603.png": {
+      "bytes": 163620,
+      "sha256": "e5422afad603ffc535472f08ec140ef77eb092eefeb026a10d6d6cf0aebd7bf1"
+    },
+    "almanac/portraits/plants/39/animation.json": {
+      "bytes": 46866,
+      "sha256": "9e4cfab8416dce2614d86db4bbf60578397f16a217d12d1737ec63c96aae5b6f"
+    },
+    "almanac/portraits/plants/39/textures/0e348113c24c.png": {
+      "bytes": 178187,
+      "sha256": "0e348113c24c10c129874195f4616d6fa6e16a953bd1f12ce9ea5d8032d80678"
+    },
     "almanac/portraits/plants/4/animation.json": {
       "bytes": 56133,
       "sha256": "0d95a4d376ea73a89c99ee2bce80465ec38018b8e123639c6c8d09b0e1101b47"
@@ -5865,8 +6248,12 @@
       "sha256": "45beaa670cf6773abf21afe4a519c2eb2b38c264e77ca24f20cb640d0e1173e2"
     },
     "almanac/portraits/plants/907/animation.json": {
-      "bytes": 67239,
-      "sha256": "ce77ca2915112db85a53c3c189fdce0409251648682c45f9ad420e8e662fb01a"
+      "bytes": 67261,
+      "sha256": "3b1a51c7dfebedb93898f3e12802c5a3a0f106ddb5755e874734f11e08b37bf8"
+    },
+    "almanac/portraits/plants/907/textures/5453bfaec8c9.png": {
+      "bytes": 203655,
+      "sha256": "5453bfaec8c9547bcc3934f9970c7b847f2f05a09e696d384991ae10c3db70c2"
     },
     "almanac/portraits/plants/908/animation.json": {
       "bytes": 78938,
@@ -5965,8 +6352,12 @@
       "sha256": "05ed69942c6dc086daae489bef939268e81755f29f0491c9ce72cb4439c67a80"
     },
     "almanac/portraits/plants/930/animation.json": {
-      "bytes": 50415,
-      "sha256": "4ee4f9d2688e461cbc69d6799d9a68007fab0a42d71f7ca7df1eb98deae64333"
+      "bytes": 51897,
+      "sha256": "416bdf8e8048f55cf590487990ccf9153ce9c4af9ce04f2b2fac18374ab2028c"
+    },
+    "almanac/portraits/plants/930/textures/55ba05ba2739.png": {
+      "bytes": 131560,
+      "sha256": "55ba05ba2739f8348b1ae9c28163dab0884eacd64b40180aa76eaf360d7f031d"
     },
     "almanac/portraits/plants/931/animation.json": {
       "bytes": 54278,
@@ -6000,17 +6391,25 @@
       "bytes": 64664,
       "sha256": "86464180d4cd3feee6ac0d68f81c13b0b6ae3f0114a25ff4b340889a7c508e65"
     },
+    "almanac/portraits/plants/971/animation.json": {
+      "bytes": 76911,
+      "sha256": "f24356fd91063ce8bccd3ac69455468712b87ea5f3281f83926e3f2aaeffd3b6"
+    },
+    "almanac/portraits/plants/971/textures/e44ce04aeb89.png": {
+      "bytes": 255904,
+      "sha256": "e44ce04aeb893a19eecce41b9b1e74669517c7699d4d3f3546a5589abdb9eb76"
+    },
+    "almanac/portraits/plants/972/animation.json": {
+      "bytes": 59053,
+      "sha256": "6951059534a1ba1ae05d816b844f73c90765e5e86f1632530bb9df34b7308151"
+    },
+    "almanac/portraits/plants/972/textures/c96914c550a6.png": {
+      "bytes": 178490,
+      "sha256": "c96914c550a6740dead44538c987b8985d5ae42d7a4c8cebbd89e35aa5b975e4"
+    },
     "almanac/portraits/textures/00bf925a40e4eeb326c1d819039b50f52aec3da5c4a36d224a02d590990a614c.png": {
       "bytes": 25578,
       "sha256": "00bf925a40e4eeb326c1d819039b50f52aec3da5c4a36d224a02d590990a614c"
-    },
-    "almanac/portraits/textures/011249cde3fc68675db61294fe6e3b07f9d051af854bc6c7351e74554c201df0.png": {
-      "bytes": 177144,
-      "sha256": "011249cde3fc68675db61294fe6e3b07f9d051af854bc6c7351e74554c201df0"
-    },
-    "almanac/portraits/textures/013b33ca1b02941a8925c4a725070ec0cda437cc08453221993c73883c175e25.png": {
-      "bytes": 282525,
-      "sha256": "013b33ca1b02941a8925c4a725070ec0cda437cc08453221993c73883c175e25"
     },
     "almanac/portraits/textures/0363cb8e26e19249a4910971dd80b3efa077e6a37826a5212ef44bdfeb9a2a5a.png": {
       "bytes": 184150,
@@ -6020,17 +6419,9 @@
       "bytes": 398551,
       "sha256": "03a993b2e1a7ab46c5d3e9e843f670c85c433466c7fe0b8c909f4b90b24991ce"
     },
-    "almanac/portraits/textures/06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
-    },
     "almanac/portraits/textures/0724afd6ba752864bf68a4e373437ed0b26a138c98119d6bb208440ca56d89f6.png": {
       "bytes": 207262,
       "sha256": "0724afd6ba752864bf68a4e373437ed0b26a138c98119d6bb208440ca56d89f6"
-    },
-    "almanac/portraits/textures/0884ab91329d6c6217a61aeb38dd2dc2b171db9e8b58a01529aaae46381faa78.png": {
-      "bytes": 752361,
-      "sha256": "0884ab91329d6c6217a61aeb38dd2dc2b171db9e8b58a01529aaae46381faa78"
     },
     "almanac/portraits/textures/0c190a70481f4a6c5850658639ff4737c15b9c97c808c5185f6a38d2c353d5e0.png": {
       "bytes": 313470,
@@ -6039,10 +6430,6 @@
     "almanac/portraits/textures/0dd35a8e535157cb2530498b283ba60d66284261ab574b15257b6c79c351989d.png": {
       "bytes": 394024,
       "sha256": "0dd35a8e535157cb2530498b283ba60d66284261ab574b15257b6c79c351989d"
-    },
-    "almanac/portraits/textures/100f010263a98e2a3489240b9d260131f9e02810f9b93bb83bbdf55487dce069.png": {
-      "bytes": 625562,
-      "sha256": "100f010263a98e2a3489240b9d260131f9e02810f9b93bb83bbdf55487dce069"
     },
     "almanac/portraits/textures/123b2b943d7c8e58ff5c3c9e72f138b3770178e6fcc9d3ba70c5cf6df9660eec.png": {
       "bytes": 201982,
@@ -6092,10 +6479,6 @@
       "bytes": 423138,
       "sha256": "1cab13a55b0819bd31abfbdbe99889d2a66eb02f20019adc61ed1ff436ba80b4"
     },
-    "almanac/portraits/textures/1e6511047db6d60bc1ae4058b1cce21a71cc26368618ed096a5cd49103a152ed.png": {
-      "bytes": 873761,
-      "sha256": "1e6511047db6d60bc1ae4058b1cce21a71cc26368618ed096a5cd49103a152ed"
-    },
     "almanac/portraits/textures/1f70c4034a99f8f34d4ad1af746306e4bbb5e934d02dd79d232ee87fafbf46de.png": {
       "bytes": 963450,
       "sha256": "1f70c4034a99f8f34d4ad1af746306e4bbb5e934d02dd79d232ee87fafbf46de"
@@ -6116,21 +6499,9 @@
       "bytes": 294214,
       "sha256": "2518c2ec7f0a035a5ceec56db4f3578da298880bd60e8d956ab2ed8dc9bc5508"
     },
-    "almanac/portraits/textures/2778d93f18c7e61d935bc933a79564aee6c6fe6ef5b207444c685d191e31efa7.png": {
-      "bytes": 269561,
-      "sha256": "2778d93f18c7e61d935bc933a79564aee6c6fe6ef5b207444c685d191e31efa7"
-    },
     "almanac/portraits/textures/295f5881ba22b53ce9a53ea0e5f15d66e735211760e6553c223904e2b1f8b393.png": {
       "bytes": 206288,
       "sha256": "295f5881ba22b53ce9a53ea0e5f15d66e735211760e6553c223904e2b1f8b393"
-    },
-    "almanac/portraits/textures/2a0d19fc60fb971c57f433bb9a11d0e3e8548d0abb458084ee0aa26a1848ebfd.png": {
-      "bytes": 419710,
-      "sha256": "2a0d19fc60fb971c57f433bb9a11d0e3e8548d0abb458084ee0aa26a1848ebfd"
-    },
-    "almanac/portraits/textures/2a5ff33858580ff6a43b90492664c8bdbb7d26006c508a9e606113ecea603cfa.png": {
-      "bytes": 259378,
-      "sha256": "2a5ff33858580ff6a43b90492664c8bdbb7d26006c508a9e606113ecea603cfa"
     },
     "almanac/portraits/textures/2c705b50d7cb9a83644e58669bcac3f998bdca00077f86076fc2d731846f5f6b.png": {
       "bytes": 211250,
@@ -6172,14 +6543,6 @@
       "bytes": 217974,
       "sha256": "377f0c5528a0b9d38236d2d7a2c1b612cf331b3798f5cbe6657ee65e073489c1"
     },
-    "almanac/portraits/textures/3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37.png": {
-      "bytes": 47436,
-      "sha256": "3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37"
-    },
-    "almanac/portraits/textures/3b3e530878db6403aea98fcced70496d23903aa25c84b57b0d7a2176a69a8703.png": {
-      "bytes": 23512,
-      "sha256": "3b3e530878db6403aea98fcced70496d23903aa25c84b57b0d7a2176a69a8703"
-    },
     "almanac/portraits/textures/3b777b8073bd558f1e35b50337dd61226f4d8f606c56eeb67357510acf92a8d0.png": {
       "bytes": 130620,
       "sha256": "3b777b8073bd558f1e35b50337dd61226f4d8f606c56eeb67357510acf92a8d0"
@@ -6187,50 +6550,6 @@
     "almanac/portraits/textures/3bc0dcbae21af77d89d68a19ae250653f48591e92de02adab4113dc514670a8e.png": {
       "bytes": 265930,
       "sha256": "3bc0dcbae21af77d89d68a19ae250653f48591e92de02adab4113dc514670a8e"
-    },
-    "almanac/portraits/textures/3d2cbe0325b6d2d14eb36acccfeb06ea65ba1ccf7e064ca0f143d24846de7887.png": {
-      "bytes": 188067,
-      "sha256": "3d2cbe0325b6d2d14eb36acccfeb06ea65ba1ccf7e064ca0f143d24846de7887"
-    },
-    "almanac/portraits/textures/3dae050cef7f718bc5d12f82017e8509cf8d0dc925ae522a4bf0b49bc013d6a4.png": {
-      "bytes": 474053,
-      "sha256": "3dae050cef7f718bc5d12f82017e8509cf8d0dc925ae522a4bf0b49bc013d6a4"
-    },
-    "almanac/portraits/textures/3e5c466e040470da60081b9e22268e8bf59077f41376ada2eba859cbea9a98aa.png": {
-      "bytes": 54063,
-      "sha256": "3e5c466e040470da60081b9e22268e8bf59077f41376ada2eba859cbea9a98aa"
-    },
-    "almanac/portraits/textures/3f12b09b79e88899b4920e5c455f31ea8cc28144532e430fd734f8da8ed93cda.png": {
-      "bytes": 290454,
-      "sha256": "3f12b09b79e88899b4920e5c455f31ea8cc28144532e430fd734f8da8ed93cda"
-    },
-    "almanac/portraits/textures/4205bf129571ee97219dfbb4b7ecc811fedf9ea644c83ea26f7fbda39804657e.png": {
-      "bytes": 1690815,
-      "sha256": "4205bf129571ee97219dfbb4b7ecc811fedf9ea644c83ea26f7fbda39804657e"
-    },
-    "almanac/portraits/textures/427d6720a4c367fb29d4e4ada276e004b2c20ab94b2adae3b4f1b19917f4c076.png": {
-      "bytes": 25619,
-      "sha256": "427d6720a4c367fb29d4e4ada276e004b2c20ab94b2adae3b4f1b19917f4c076"
-    },
-    "almanac/portraits/textures/42c73fe69d5cfd872683dd7353c93645c8a573bf16c85859033e3bd8e8c63228.png": {
-      "bytes": 475275,
-      "sha256": "42c73fe69d5cfd872683dd7353c93645c8a573bf16c85859033e3bd8e8c63228"
-    },
-    "almanac/portraits/textures/43b41f1cd4b7ec03e23e9f509e25d1ee8aeb82e7bbb1f36043505fb86329df81.png": {
-      "bytes": 1414554,
-      "sha256": "43b41f1cd4b7ec03e23e9f509e25d1ee8aeb82e7bbb1f36043505fb86329df81"
-    },
-    "almanac/portraits/textures/44a714b8bcfaba11d01f048c48dcb6ea5d7acbf97980cdec2bfe929aad5c9628.png": {
-      "bytes": 3224,
-      "sha256": "44a714b8bcfaba11d01f048c48dcb6ea5d7acbf97980cdec2bfe929aad5c9628"
-    },
-    "almanac/portraits/textures/48725056a1766fd5581719f5a5a19408682a84b77a6b82abe1a06c1cf70e1d5b.png": {
-      "bytes": 144056,
-      "sha256": "48725056a1766fd5581719f5a5a19408682a84b77a6b82abe1a06c1cf70e1d5b"
-    },
-    "almanac/portraits/textures/4c52d62140a6014a100af2787429982b75b6daca15a808e245072f4f78bd78a5.png": {
-      "bytes": 335564,
-      "sha256": "4c52d62140a6014a100af2787429982b75b6daca15a808e245072f4f78bd78a5"
     },
     "almanac/portraits/textures/4c8f46a7c99c393c2fa1e07be08810f951f7f40ca628bc7ffea043cb1b646c5a.png": {
       "bytes": 139233,
@@ -6243,10 +6562,6 @@
     "almanac/portraits/textures/4edab8462801aca338d27f29fc1d16898c4a7ca4a929283069a8a07ee9e9dab5.png": {
       "bytes": 344016,
       "sha256": "4edab8462801aca338d27f29fc1d16898c4a7ca4a929283069a8a07ee9e9dab5"
-    },
-    "almanac/portraits/textures/503d40f8db102cb491d0e6bd14d438d584d716e82b1b0ab080de0ded85f2b9fa.png": {
-      "bytes": 1230483,
-      "sha256": "503d40f8db102cb491d0e6bd14d438d584d716e82b1b0ab080de0ded85f2b9fa"
     },
     "almanac/portraits/textures/50733d4b5ab57adfdd722743ec1a2ed8d738fb4e082559a9fdf522967dc4a148.png": {
       "bytes": 168812,
@@ -6264,14 +6579,6 @@
       "bytes": 773743,
       "sha256": "52be36744f1bb574d9df71b04a5f15a657842cb890e422e7d9e38f2f0132bbbf"
     },
-    "almanac/portraits/textures/549ecceabca20ffff60fcb53d2511907dbe48d087ba75b5ce1e2d41878983d00.png": {
-      "bytes": 88477,
-      "sha256": "549ecceabca20ffff60fcb53d2511907dbe48d087ba75b5ce1e2d41878983d00"
-    },
-    "almanac/portraits/textures/559224149c085227553c986799b5bf0aa2029ddad5d6275f189b6a56a2f78978.png": {
-      "bytes": 304396,
-      "sha256": "559224149c085227553c986799b5bf0aa2029ddad5d6275f189b6a56a2f78978"
-    },
     "almanac/portraits/textures/5865fea9b164fc16d9358534b26a4910595d28f52afb0eb2cf3a2285113416ae.png": {
       "bytes": 247367,
       "sha256": "5865fea9b164fc16d9358534b26a4910595d28f52afb0eb2cf3a2285113416ae"
@@ -6279,10 +6586,6 @@
     "almanac/portraits/textures/5981c45be895054f7e6ba81d66183a97fe12a0feee788ecdce3dd24552ac14d4.png": {
       "bytes": 315591,
       "sha256": "5981c45be895054f7e6ba81d66183a97fe12a0feee788ecdce3dd24552ac14d4"
-    },
-    "almanac/portraits/textures/5b12fcd55660e24a177a1bc5dfb88e03862566c3d41efce4cda6da363cd650f3.png": {
-      "bytes": 149291,
-      "sha256": "5b12fcd55660e24a177a1bc5dfb88e03862566c3d41efce4cda6da363cd650f3"
     },
     "almanac/portraits/textures/5caa26a19921d3c2550876bd5df16c8e95b62a8a50eb6aa5dfeae9ea26bc272e.png": {
       "bytes": 300831,
@@ -6296,17 +6599,9 @@
       "bytes": 169052,
       "sha256": "5f786155d8e3c20c8f9e00cfc297264605d6161a3aba117a7e52dd607e68e83b"
     },
-    "almanac/portraits/textures/60a92f750cd0fb1d9d53bdbb4973b9b9bd0fe3c5d0a7fd2d658c3e0146b1b086.png": {
-      "bytes": 189933,
-      "sha256": "60a92f750cd0fb1d9d53bdbb4973b9b9bd0fe3c5d0a7fd2d658c3e0146b1b086"
-    },
     "almanac/portraits/textures/62b74a39a42f9593e9ae060011413755ce171dd10fa68ab64c2582f4e6c2b313.png": {
       "bytes": 640943,
       "sha256": "62b74a39a42f9593e9ae060011413755ce171dd10fa68ab64c2582f4e6c2b313"
-    },
-    "almanac/portraits/textures/62ccaf1a807d3c95e2589b056312f95dd50c0e786928388d7f23ed2efd939255.png": {
-      "bytes": 1183434,
-      "sha256": "62ccaf1a807d3c95e2589b056312f95dd50c0e786928388d7f23ed2efd939255"
     },
     "almanac/portraits/textures/6341daea63e630ff27db1fb1dd8b6f4e6f330e641be90470bb9a7636e77ec709.png": {
       "bytes": 237046,
@@ -6331,10 +6626,6 @@
     "almanac/portraits/textures/675420d1c6aebd45da18957271117c9a54b6e71b25acbac63d10c650dbd71cfd.png": {
       "bytes": 434401,
       "sha256": "675420d1c6aebd45da18957271117c9a54b6e71b25acbac63d10c650dbd71cfd"
-    },
-    "almanac/portraits/textures/67e766e30cd6870b7c3c9c5e4745549ff052a699d3213486326c0993ad35926e.png": {
-      "bytes": 138078,
-      "sha256": "67e766e30cd6870b7c3c9c5e4745549ff052a699d3213486326c0993ad35926e"
     },
     "almanac/portraits/textures/696164fa2b68270eceaff8e7389cb93b088c94f4f5a11441052b5b26dc60e0bd.png": {
       "bytes": 148092,
@@ -6376,10 +6667,6 @@
       "bytes": 98678,
       "sha256": "6fda416f4fc834924584563a5099ed9716e6b6a85cf82ffdc449a40bef46d706"
     },
-    "almanac/portraits/textures/707f44c28cf87d3126c902c5cc707eb5c814cdcde13e6689a2f347db0f83dcbb.png": {
-      "bytes": 750337,
-      "sha256": "707f44c28cf87d3126c902c5cc707eb5c814cdcde13e6689a2f347db0f83dcbb"
-    },
     "almanac/portraits/textures/71148e4d11b780e93a617cc9156340645184e578b77d127a5dcbeeb5fb3b41c8.png": {
       "bytes": 237100,
       "sha256": "71148e4d11b780e93a617cc9156340645184e578b77d127a5dcbeeb5fb3b41c8"
@@ -6404,25 +6691,13 @@
       "bytes": 417446,
       "sha256": "7509d752133024f544892a979b8f3ea082bb22b6969d64eb6ae2af64b7f3077b"
     },
-    "almanac/portraits/textures/753dbc146c471e4e1754b6cf2834be77ac291977990dd998c425d57cbe9b1d60.png": {
-      "bytes": 286045,
-      "sha256": "753dbc146c471e4e1754b6cf2834be77ac291977990dd998c425d57cbe9b1d60"
-    },
     "almanac/portraits/textures/75939608f25f7419dca38f6616380811fbd223878e658946e6bd26cebe68d460.png": {
       "bytes": 232131,
       "sha256": "75939608f25f7419dca38f6616380811fbd223878e658946e6bd26cebe68d460"
     },
-    "almanac/portraits/textures/75b12a62fe878b2e994baabbe0e6e4c9d055979113d2e123c651cdc2e2a3a64f.png": {
-      "bytes": 24772,
-      "sha256": "75b12a62fe878b2e994baabbe0e6e4c9d055979113d2e123c651cdc2e2a3a64f"
-    },
     "almanac/portraits/textures/7626741d95f3839f304645399d601cb42e452a8d6f4ce575fd4be9ad3c6832ea.png": {
       "bytes": 245149,
       "sha256": "7626741d95f3839f304645399d601cb42e452a8d6f4ce575fd4be9ad3c6832ea"
-    },
-    "almanac/portraits/textures/769544abef83ebce592e145f285cf099a14f1c0c379c4adf56467241b9089745.png": {
-      "bytes": 150552,
-      "sha256": "769544abef83ebce592e145f285cf099a14f1c0c379c4adf56467241b9089745"
     },
     "almanac/portraits/textures/77a5bd79a822413b0db37943b861d22410724fb35fc25575d7c897290e574ce3.png": {
       "bytes": 2772655,
@@ -6484,18 +6759,6 @@
       "bytes": 120096,
       "sha256": "8b07942fb8c6aa61740f03f0b5bbb5abd3760c278c6c7ffcaf9cb987d14ba4e3"
     },
-    "almanac/portraits/textures/8c37c8692abc85439cf1f5a8d757a58161f7411ea43f48f26159398dc5d762f4.png": {
-      "bytes": 135075,
-      "sha256": "8c37c8692abc85439cf1f5a8d757a58161f7411ea43f48f26159398dc5d762f4"
-    },
-    "almanac/portraits/textures/8d181e594b87242482cde35e3a8533a20effc2ef886cd6ab23c9f6194dccd5fb.png": {
-      "bytes": 228977,
-      "sha256": "8d181e594b87242482cde35e3a8533a20effc2ef886cd6ab23c9f6194dccd5fb"
-    },
-    "almanac/portraits/textures/8f67d65597d1f912426f183192717337941c098ea346433fb08d1454e5d922e0.png": {
-      "bytes": 36285,
-      "sha256": "8f67d65597d1f912426f183192717337941c098ea346433fb08d1454e5d922e0"
-    },
     "almanac/portraits/textures/912d17d07a51442b4d2b9bc6502c6a9ba2d240703b58cd3a452f93f23ff89264.png": {
       "bytes": 215267,
       "sha256": "912d17d07a51442b4d2b9bc6502c6a9ba2d240703b58cd3a452f93f23ff89264"
@@ -6512,17 +6775,9 @@
       "bytes": 115593,
       "sha256": "92050890b53026436e8bab2bdfff615f6beb28585dbe53152c2a5a0068a0a41f"
     },
-    "almanac/portraits/textures/94cb2298ec9896c4f8efaf6c6dfcec2da31abac69dc5ea28a6449907b28daeaa.png": {
-      "bytes": 21329,
-      "sha256": "94cb2298ec9896c4f8efaf6c6dfcec2da31abac69dc5ea28a6449907b28daeaa"
-    },
     "almanac/portraits/textures/956f82898fd344d295c81738d59426ae94eb0238a92bf78317efc8fc97d091f1.png": {
       "bytes": 83056,
       "sha256": "956f82898fd344d295c81738d59426ae94eb0238a92bf78317efc8fc97d091f1"
-    },
-    "almanac/portraits/textures/9582c4a670b18aa009b18a80a2d9a0996439269d88194b0df7a10ab20d558ab3.png": {
-      "bytes": 219121,
-      "sha256": "9582c4a670b18aa009b18a80a2d9a0996439269d88194b0df7a10ab20d558ab3"
     },
     "almanac/portraits/textures/9634e48d03e7564a11eadf6ecbbe146739885c6204ba35e6462245be5a4fca88.png": {
       "bytes": 228378,
@@ -6539,10 +6794,6 @@
     "almanac/portraits/textures/994dae5989b40a166fdb0d2d3dbc7a4007d30d9ac382fc603ec4c5e421ea6b97.png": {
       "bytes": 331087,
       "sha256": "994dae5989b40a166fdb0d2d3dbc7a4007d30d9ac382fc603ec4c5e421ea6b97"
-    },
-    "almanac/portraits/textures/9af8169b6cd929ac15d3e4ca1cd6be9c783f6e5163b1cb8b3cfa18e600000122.png": {
-      "bytes": 276149,
-      "sha256": "9af8169b6cd929ac15d3e4ca1cd6be9c783f6e5163b1cb8b3cfa18e600000122"
     },
     "almanac/portraits/textures/9c9d16852c17cc4b0a921edc1ebeb083d49eafea59f4ee8c0ea4956e24ef36c1.png": {
       "bytes": 197252,
@@ -6572,18 +6823,6 @@
       "bytes": 454127,
       "sha256": "a2f743818c706a39418ba029a2ef4f57f9cc998982cb1e2aaab73cc51786c15c"
     },
-    "almanac/portraits/textures/a3c75f39ab565d5e9f9caea33e7924d7432b733a7d2b41d4ce9a9f3240f09468.png": {
-      "bytes": 13032,
-      "sha256": "a3c75f39ab565d5e9f9caea33e7924d7432b733a7d2b41d4ce9a9f3240f09468"
-    },
-    "almanac/portraits/textures/a61dc759780da6540eeea331dc81e68ec5cf1d426a000d155bcf3282df6538b2.png": {
-      "bytes": 425582,
-      "sha256": "a61dc759780da6540eeea331dc81e68ec5cf1d426a000d155bcf3282df6538b2"
-    },
-    "almanac/portraits/textures/a65347d88a1345b9d9c7bd3fbb6cc6ed345b735309f45fafbf733342dd926ae1.png": {
-      "bytes": 970158,
-      "sha256": "a65347d88a1345b9d9c7bd3fbb6cc6ed345b735309f45fafbf733342dd926ae1"
-    },
     "almanac/portraits/textures/a766fbef360ee7449447ea20fa01359047662fde523cdef9fd25af28e8db4cd2.png": {
       "bytes": 245740,
       "sha256": "a766fbef360ee7449447ea20fa01359047662fde523cdef9fd25af28e8db4cd2"
@@ -6592,25 +6831,9 @@
       "bytes": 229036,
       "sha256": "a7dddc0ad26565e241194f240cb917dd2a2d05eccd803776f016d3fadb75ef37"
     },
-    "almanac/portraits/textures/a9967d0bda670dc32cf7a39393907b00cde45f7e803fb2124484d1bcb8d7fb40.png": {
-      "bytes": 1069882,
-      "sha256": "a9967d0bda670dc32cf7a39393907b00cde45f7e803fb2124484d1bcb8d7fb40"
-    },
-    "almanac/portraits/textures/aaee9e9e10ca9691656199aeb0ba31bad511fa4547d2e9f80c6cb35f9beb4ae9.png": {
-      "bytes": 949886,
-      "sha256": "aaee9e9e10ca9691656199aeb0ba31bad511fa4547d2e9f80c6cb35f9beb4ae9"
-    },
     "almanac/portraits/textures/adafbc3049ce81028f4cea6369b27ef858888f34fa7d80bc0adce7bada52928d.png": {
       "bytes": 58040,
       "sha256": "adafbc3049ce81028f4cea6369b27ef858888f34fa7d80bc0adce7bada52928d"
-    },
-    "almanac/portraits/textures/ae55d33ea622adc3161578657b446e321f805fd914cd69fcabbed9377a14b463.png": {
-      "bytes": 1154676,
-      "sha256": "ae55d33ea622adc3161578657b446e321f805fd914cd69fcabbed9377a14b463"
-    },
-    "almanac/portraits/textures/af6f4ea66a9a7844fd02f8d6a89386fb5cc6c5f0d674a537c16f41e4f4325eca.png": {
-      "bytes": 30506,
-      "sha256": "af6f4ea66a9a7844fd02f8d6a89386fb5cc6c5f0d674a537c16f41e4f4325eca"
     },
     "almanac/portraits/textures/af843b2a67a05fafbda1830f4996ac8df530d5be61fe6401bb88673cde41d050.png": {
       "bytes": 242104,
@@ -6627,10 +6850,6 @@
     "almanac/portraits/textures/b3f753fe57f51e7c7d3b65c039197870b2fdbc5bdc2c2e64320011dd7aa28e66.png": {
       "bytes": 219935,
       "sha256": "b3f753fe57f51e7c7d3b65c039197870b2fdbc5bdc2c2e64320011dd7aa28e66"
-    },
-    "almanac/portraits/textures/b4d42d3667376c1385aa0382f80169efe4c502bf9ea566925c67bf7b5fb52bbe.png": {
-      "bytes": 253004,
-      "sha256": "b4d42d3667376c1385aa0382f80169efe4c502bf9ea566925c67bf7b5fb52bbe"
     },
     "almanac/portraits/textures/b5102154f2cfa767e676bd06c2bea777458e6b312f95e62d3c7b46d2189ac539.png": {
       "bytes": 406251,
@@ -6651,14 +6870,6 @@
     "almanac/portraits/textures/b96dcdb668211bd4c2ff792fc56e605910a84b06b8d801ac6301b09164cb2ff5.png": {
       "bytes": 7511,
       "sha256": "b96dcdb668211bd4c2ff792fc56e605910a84b06b8d801ac6301b09164cb2ff5"
-    },
-    "almanac/portraits/textures/ba17fda610b781ac22ca67a7de95b4624c0f34739ee98853dd3507ffbbcbbe04.png": {
-      "bytes": 333305,
-      "sha256": "ba17fda610b781ac22ca67a7de95b4624c0f34739ee98853dd3507ffbbcbbe04"
-    },
-    "almanac/portraits/textures/bd0489ee433e14a47fda247a4787b972c795997f67bb95da6211088ca7c3c634.png": {
-      "bytes": 367512,
-      "sha256": "bd0489ee433e14a47fda247a4787b972c795997f67bb95da6211088ca7c3c634"
     },
     "almanac/portraits/textures/be16beee2af85f3bbcb7232a3436db4c34c71553e47581e1468b7dc1763935c6.png": {
       "bytes": 198542,
@@ -6688,37 +6899,17 @@
       "bytes": 551485,
       "sha256": "c777b39353042f24ea58c3a1fc33744eb6e65d6c63c00021c50c34da27e19f94"
     },
-    "almanac/portraits/textures/c7cc5ba3ba9412cfddcd9d498a1c2d612431affbcacf8b1f87e0e6c7d1587ab1.png": {
-      "bytes": 238722,
-      "sha256": "c7cc5ba3ba9412cfddcd9d498a1c2d612431affbcacf8b1f87e0e6c7d1587ab1"
-    },
     "almanac/portraits/textures/c96a8992806ab0ca32d79d123e86b75f37a0910303b1056e3a3ef5f0da14040c.png": {
       "bytes": 229600,
       "sha256": "c96a8992806ab0ca32d79d123e86b75f37a0910303b1056e3a3ef5f0da14040c"
-    },
-    "almanac/portraits/textures/c984eb020afc2e95abc0c553d81550f14fb47de6e605a64a07c1058d61dcb162.png": {
-      "bytes": 144889,
-      "sha256": "c984eb020afc2e95abc0c553d81550f14fb47de6e605a64a07c1058d61dcb162"
     },
     "almanac/portraits/textures/cd40ee50e4663ec25a2525d851f2a6fd92c2a9411f18aeb7949a224783a1b0db.png": {
       "bytes": 112610,
       "sha256": "cd40ee50e4663ec25a2525d851f2a6fd92c2a9411f18aeb7949a224783a1b0db"
     },
-    "almanac/portraits/textures/cead27b6a744ffde390d67933550f0e9ef6a194be0cd9ae6aceae77a7a46c2ae.png": {
-      "bytes": 705941,
-      "sha256": "cead27b6a744ffde390d67933550f0e9ef6a194be0cd9ae6aceae77a7a46c2ae"
-    },
     "almanac/portraits/textures/d1c01e9326ed6c057574c8aecf76ec9948634ebf161fdd8660d1e6ff4598b311.png": {
       "bytes": 174846,
       "sha256": "d1c01e9326ed6c057574c8aecf76ec9948634ebf161fdd8660d1e6ff4598b311"
-    },
-    "almanac/portraits/textures/d23e501397f7b66e69673c525ee7a0e9bf26b8c4e35721cf6c8e17d35d010bc6.png": {
-      "bytes": 27297,
-      "sha256": "d23e501397f7b66e69673c525ee7a0e9bf26b8c4e35721cf6c8e17d35d010bc6"
-    },
-    "almanac/portraits/textures/d5047aea0bcff0104dddaff4d35fc228b015a4ab35c0a9c3b0c0ba4a5e2b6412.png": {
-      "bytes": 187239,
-      "sha256": "d5047aea0bcff0104dddaff4d35fc228b015a4ab35c0a9c3b0c0ba4a5e2b6412"
     },
     "almanac/portraits/textures/d6663dc805ada7c68f3c2d037d8a3f76047bd20befa53ec63bd2af6a94a96384.png": {
       "bytes": 284456,
@@ -6727,10 +6918,6 @@
     "almanac/portraits/textures/d7d1fe6b4b1ced03bb08b087feb4968a0499f6d507fcb18dc52d830e5e5fb48d.png": {
       "bytes": 232031,
       "sha256": "d7d1fe6b4b1ced03bb08b087feb4968a0499f6d507fcb18dc52d830e5e5fb48d"
-    },
-    "almanac/portraits/textures/d8685fd1e827ce7f1cdaed6dfed24fc6e8c399e51de60da531a74b1bdc1cd76c.png": {
-      "bytes": 53241,
-      "sha256": "d8685fd1e827ce7f1cdaed6dfed24fc6e8c399e51de60da531a74b1bdc1cd76c"
     },
     "almanac/portraits/textures/d8c7082cfe24648a00bb27a14cb8fd093894157951a07ea94f707d9b048e49ad.png": {
       "bytes": 395078,
@@ -6800,14 +6987,6 @@
       "bytes": 485023,
       "sha256": "eb94790ff545ea7f405825de68c0705bfa3622e8257e06d9cc9523030f58dfc0"
     },
-    "almanac/portraits/textures/ee00576286a862a75b50b98720b364ee078e89b84af6ed598913cf5f9d3c76d6.png": {
-      "bytes": 56415,
-      "sha256": "ee00576286a862a75b50b98720b364ee078e89b84af6ed598913cf5f9d3c76d6"
-    },
-    "almanac/portraits/textures/eea29d6edbfa5995f05e90840d37172c20795b43f47afcb6bd795db02f552112.png": {
-      "bytes": 65869,
-      "sha256": "eea29d6edbfa5995f05e90840d37172c20795b43f47afcb6bd795db02f552112"
-    },
     "almanac/portraits/textures/f12d48031813d7c8afab1180c0d7552026f05d7524857d2c1492d0db2f882381.png": {
       "bytes": 231083,
       "sha256": "f12d48031813d7c8afab1180c0d7552026f05d7524857d2c1492d0db2f882381"
@@ -6824,25 +7003,9 @@
       "bytes": 924724,
       "sha256": "f2ce42884c9af2a3cde259ffb6e61e97f38ae9a3905fe917172643a43ec533d4"
     },
-    "almanac/portraits/textures/f35eaea87793c68f515156d7aa947beced1aa0d55b05a2695abe14fa018de04f.png": {
-      "bytes": 52275,
-      "sha256": "f35eaea87793c68f515156d7aa947beced1aa0d55b05a2695abe14fa018de04f"
-    },
-    "almanac/portraits/textures/f5112b6d887ce361d302a242dd3a27a8b0ff4faa4ddc5fa5e4dfce847d2c36a1.png": {
-      "bytes": 873541,
-      "sha256": "f5112b6d887ce361d302a242dd3a27a8b0ff4faa4ddc5fa5e4dfce847d2c36a1"
-    },
-    "almanac/portraits/textures/f51c1ae7caa5bf56eb1bb9aad38d5c7d45d9635462f0654d927939d88927612d.png": {
-      "bytes": 690435,
-      "sha256": "f51c1ae7caa5bf56eb1bb9aad38d5c7d45d9635462f0654d927939d88927612d"
-    },
     "almanac/portraits/textures/f53ca16a4d80fede8914171d0acb62b290211a9896093f50afcd9c73961f90e2.png": {
       "bytes": 1503964,
       "sha256": "f53ca16a4d80fede8914171d0acb62b290211a9896093f50afcd9c73961f90e2"
-    },
-    "almanac/portraits/textures/f60533f22dea771f6cd483882b21470dc440378ecd6c892a2939f195c8e99ada.png": {
-      "bytes": 226403,
-      "sha256": "f60533f22dea771f6cd483882b21470dc440378ecd6c892a2939f195c8e99ada"
     },
     "almanac/portraits/textures/f69e94254b3e4e5171dbd1cb02ec7f848adacd22df8bfeb54d39e6f906c364fa.png": {
       "bytes": 225538,
@@ -6860,22 +7023,6 @@
       "bytes": 277938,
       "sha256": "fe26494debe9594fb4e9f2891288b8d9e6dfaa855dc9e58f073ef712e304a1f4"
     },
-    "almanac/portraits/zombies/10/animation.json": {
-      "bytes": 22496,
-      "sha256": "211b3c27c736b933431de702d0b2d10ba6d3203b06aac10888230902467d27a0"
-    },
-    "almanac/portraits/zombies/100/animation.json": {
-      "bytes": 278273,
-      "sha256": "e6f371acceafb062bc7e0b7c4a38166ee12369c33440d39cd517e18c966fcbe7"
-    },
-    "almanac/portraits/zombies/101/animation.json": {
-      "bytes": 360682,
-      "sha256": "dd09e06e7c374a058b99fe747064a93e51615b7828abe7c567b472a22e7f58ae"
-    },
-    "almanac/portraits/zombies/102/animation.json": {
-      "bytes": 360320,
-      "sha256": "85b0511d153d7f0bd348fe57ee89f27cb2b01bb61fb169567b06af2fe9b257cd"
-    },
     "almanac/portraits/zombies/104/animation.json": {
       "bytes": 65470,
       "sha256": "47cdd4fba5d5b56b6f46d51c4b88b98cdf2af0fdb89c2301f539867c19705806"
@@ -6891,50 +7038,6 @@
     "almanac/portraits/zombies/111/animation.json": {
       "bytes": 30057,
       "sha256": "ed0d4330ec5393c6ef51e92904be4c5effc5985dde16005cf2b43978f8a243d0"
-    },
-    "almanac/portraits/zombies/112/animation.json": {
-      "bytes": 129307,
-      "sha256": "9600b45b8bb08766db50567e81e07d1c9a1928dcfb370d9c221d13fc6631ecf0"
-    },
-    "almanac/portraits/zombies/118/animation.json": {
-      "bytes": 32788,
-      "sha256": "d2905d4002886558b541dc1634d0fb34c41f811341aec13eba5f97a68d71ba36"
-    },
-    "almanac/portraits/zombies/14/animation.json": {
-      "bytes": 38489,
-      "sha256": "470740d9f3f31e360353e024f50fe11c938e05acaa2d60f9bd03bedd454298ef"
-    },
-    "almanac/portraits/zombies/15/animation.json": {
-      "bytes": 363195,
-      "sha256": "af46afa9dbd9c2550d56e68710b2a7e070ecec7a5b2a51b140fea78c3b981878"
-    },
-    "almanac/portraits/zombies/16/animation.json": {
-      "bytes": 243623,
-      "sha256": "0581d17c2cdf292698f0b1a183975444240e4d212996ab4a88349223c9bc0a97"
-    },
-    "almanac/portraits/zombies/17/animation.json": {
-      "bytes": 24232,
-      "sha256": "6892763bf32c563dfe93f040f5107a6e7e04c958f97bd41c5971926e96058e6f"
-    },
-    "almanac/portraits/zombies/18/animation.json": {
-      "bytes": 259338,
-      "sha256": "eb968389cd1e07b1decb6fb5b0fdd1fd2a3e889065aa824448e753a36ce37fd4"
-    },
-    "almanac/portraits/zombies/19/animation.json": {
-      "bytes": 22951,
-      "sha256": "dc74f5706120d0b2e66094e1434d8d9424abb61998c680957ee1eb3c3e9bf5c8"
-    },
-    "almanac/portraits/zombies/20/animation.json": {
-      "bytes": 39773,
-      "sha256": "54906b05273dfcfb27caf804e67cd04b8642e16a7ab3db6673fc28b93491a3b3"
-    },
-    "almanac/portraits/zombies/200/animation.json": {
-      "bytes": 44311,
-      "sha256": "69fa930e67d3bf497b59e2e4532c7c946c62a0bdfed05929ba1aece0251bae8f"
-    },
-    "almanac/portraits/zombies/201/animation.json": {
-      "bytes": 260358,
-      "sha256": "d1901d334325f0f7c985ef6c97b3bf890dbcde3b88a46bdd966b88d064ece395"
     },
     "almanac/portraits/zombies/202/animation.json": {
       "bytes": 40575,
@@ -6952,21 +7055,9 @@
       "bytes": 34517,
       "sha256": "50f3f93b1b40e7129d99f49e2baef02551de80c60f00b86264615c6934e8b685"
     },
-    "almanac/portraits/zombies/207/animation.json": {
-      "bytes": 22518,
-      "sha256": "00ee4ca8e5d4b669b6c8c1760484147e364ee5fbd50ffb027eea62ba177aba15"
-    },
-    "almanac/portraits/zombies/208/animation.json": {
-      "bytes": 145688,
-      "sha256": "4dc6395d8cbf9b8de5299c96aa582695eaf6e7af54a931e23a59d2a1381ed045"
-    },
     "almanac/portraits/zombies/209/animation.json": {
       "bytes": 83538,
       "sha256": "ceed240561bf7e22c7f8aad69eada4453fdd91d506da19ef0e625aba179a6ce9"
-    },
-    "almanac/portraits/zombies/210/animation.json": {
-      "bytes": 19687,
-      "sha256": "66c34d24abacd5d371103a2a6d5f92eb124f13875eb990b41485cceea3075b1c"
     },
     "almanac/portraits/zombies/212/animation.json": {
       "bytes": 180125,
@@ -6976,41 +7067,9 @@
       "bytes": 1102060,
       "sha256": "6e7068a818e89fa1b77dab41322d881b44b00c7937221941c34c4457b9b9264f"
     },
-    "almanac/portraits/zombies/213/animation.json": {
-      "bytes": 89797,
-      "sha256": "d505d07830723b0169556717e932eb82fc369d7a6ae5116d9bb81970b0eb3c84"
-    },
-    "almanac/portraits/zombies/213/textures/427609dbe736.png": {
-      "bytes": 251676,
-      "sha256": "427609dbe736f11d401513e145dbd19cfbfe3db2c772369599ed013c602fbae0"
-    },
     "almanac/portraits/zombies/214/animation.json": {
       "bytes": 33410,
       "sha256": "25f26643d3070d627b8354824e12fad0f3bcda6641740619095f65c84a4471a7"
-    },
-    "almanac/portraits/zombies/216/animation.json": {
-      "bytes": 152487,
-      "sha256": "05bd92c046926af8db7d6e9698e40a3b51c7f30597b95ab24df20b437a4c0677"
-    },
-    "almanac/portraits/zombies/218/animation.json": {
-      "bytes": 87371,
-      "sha256": "74d24fe3043337e6d94f7a5e3b36ac056d2b25263ba4d4b3c82886202e18174e"
-    },
-    "almanac/portraits/zombies/219/animation.json": {
-      "bytes": 20771,
-      "sha256": "8f1862ad053d9b5cece4ee4a7346bcf4e306e05f17b9ee7e76a9d7c946f8fbc1"
-    },
-    "almanac/portraits/zombies/220/animation.json": {
-      "bytes": 235049,
-      "sha256": "b251415a1d7fa489fa05d0e2ff0e63ec23e142376c991ba21f278943e83866af"
-    },
-    "almanac/portraits/zombies/221/animation.json": {
-      "bytes": 262092,
-      "sha256": "c130e609f05cafcf2123a30a9f08a8a1d6c07d63f23f44a1bb6ec58022d89757"
-    },
-    "almanac/portraits/zombies/222/animation.json": {
-      "bytes": 122272,
-      "sha256": "88a1c9f5cde0f143d8109f04276f24861b4a365602c6882811beb5b124f5f160"
     },
     "almanac/portraits/zombies/223/animation.json": {
       "bytes": 171115,
@@ -7020,77 +7079,21 @@
       "bytes": 993233,
       "sha256": "9c18313726ac196612246b21f48f129165e81d9895368438e6ec5069855471f5"
     },
-    "almanac/portraits/zombies/224/animation.json": {
-      "bytes": 158088,
-      "sha256": "5d9b60eea5ab56dd4f7c7085bdb13c80a9ed4590dcbe5d31bc663d059636c137"
-    },
-    "almanac/portraits/zombies/24/animation.json": {
-      "bytes": 24200,
-      "sha256": "8f7bf9418531855b85ad2ba5d318bd8143f50dccbaa56342d3d6092d01ab0120"
-    },
-    "almanac/portraits/zombies/25/animation.json": {
-      "bytes": 78051,
-      "sha256": "7bc68cdf7c3a7fcf2d8c9563aa884d32047a4ee3465c44d7da0e302fc83da473"
-    },
     "almanac/portraits/zombies/26/animation.json": {
       "bytes": 60659,
       "sha256": "6546d62d397b17bc557b0979933777cfa4dfe4920f700658ef7cf38d67f264c1"
-    },
-    "almanac/portraits/zombies/27/animation.json": {
-      "bytes": 31616,
-      "sha256": "8d47409c71dedaddedcb7c7854212ea6fadead62b46626c43ffa96fc92b169ec"
     },
     "almanac/portraits/zombies/28/animation.json": {
       "bytes": 23046,
       "sha256": "f2413f0cdf6fd3894e9d95daa11958927abf72ea8477d51dc53d7f3013516cbd"
     },
-    "almanac/portraits/zombies/29/animation.json": {
-      "bytes": 94912,
-      "sha256": "51b2a79026cab16b01910ff7f7832eba56de4aa181a6e4fba71d391323014925"
-    },
-    "almanac/portraits/zombies/3/animation.json": {
-      "bytes": 29237,
-      "sha256": "2701ab61d966e92300e0e053327b46f3635354e7c714222f5bfd238737cf9416"
-    },
-    "almanac/portraits/zombies/30/animation.json": {
-      "bytes": 31974,
-      "sha256": "9c34e3071b56653d38cf63573198d38c9c97398ac3e8544216fd748d5c4b6626"
-    },
-    "almanac/portraits/zombies/31/animation.json": {
-      "bytes": 127365,
-      "sha256": "0cc95f9773dbb825df139973243289a0b3273591922c1b6846be10f278866ca4"
-    },
     "almanac/portraits/zombies/32/animation.json": {
       "bytes": 72435,
       "sha256": "7bdb56cf0bbe2cce3938f4a87ea2bb5110e47515d82a36040d0aa652d8b29d55"
     },
-    "almanac/portraits/zombies/33/animation.json": {
-      "bytes": 39058,
-      "sha256": "56144e0997d6c5b4f199395010559e11ed1664669d2b3a7b394d9165fb314d20"
-    },
     "almanac/portraits/zombies/34/animation.json": {
       "bytes": 93658,
       "sha256": "950bdd1f490fcb7611028594e592f391051630370e31316949983f665007c199"
-    },
-    "almanac/portraits/zombies/35/animation.json": {
-      "bytes": 126569,
-      "sha256": "9b9246dcbf22d53c0ea4212a8a1a60d0048ab8c527f16344e752bd109cd68fdf"
-    },
-    "almanac/portraits/zombies/36/animation.json": {
-      "bytes": 128083,
-      "sha256": "0cdb2b42fbcef46902430ec26134ecb166cc5e51715197ac3d6339a7d60f6097"
-    },
-    "almanac/portraits/zombies/37/animation.json": {
-      "bytes": 38292,
-      "sha256": "9f6966993e9f0a0a6a81408e20366a26aa320393dedb8a639da0e6d64ebaac08"
-    },
-    "almanac/portraits/zombies/37/textures/50fc6e0286f7.png": {
-      "bytes": 111712,
-      "sha256": "50fc6e0286f736befdb7cc08d5c5bad4cc472fe6337e1c3fe6975e65c4f39f19"
-    },
-    "almanac/portraits/zombies/40/animation.json": {
-      "bytes": 22371,
-      "sha256": "c2611e56e0f77bfbff2bfaf22a0c373d8905e8669ffab5e566567dde542a36e5"
     },
     "almanac/portraits/zombies/43/animation.json": {
       "bytes": 171751,
@@ -7100,93 +7103,9 @@
       "bytes": 46345,
       "sha256": "afa6c65d6115549d2c0d83072a6ed57da5eab37b8682d21de6b488383093e3e6"
     },
-    "almanac/portraits/zombies/47/animation.json": {
-      "bytes": 31121,
-      "sha256": "b89f3c813260136fc75f66273819492254584f5a60217efc96ee3dfbe49ee789"
-    },
     "almanac/portraits/zombies/49/animation.json": {
       "bytes": 41128,
       "sha256": "23738dc4282e66345ba5d0de8b5b3fd2624b4c2fa1f2f932e5311d838f891572"
-    },
-    "almanac/portraits/zombies/5/animation.json": {
-      "bytes": 124302,
-      "sha256": "81642d465494d8a4ba54f060ca17e0d21359c74845a8090b168f190bbf3f184e"
-    },
-    "almanac/portraits/zombies/6/animation.json": {
-      "bytes": 30430,
-      "sha256": "95e5bc087726f2ad3c325462c543b627cd87ae853e71b6f4d9b4fb43628df691"
-    },
-    "almanac/portraits/zombies/7/animation.json": {
-      "bytes": 277310,
-      "sha256": "3fc496f64352ba8aa1266c6c7af834b2811b8e23508a099cb745cae23513bc00"
-    },
-    "almanac/portraits/zombies/8/animation.json": {
-      "bytes": 132249,
-      "sha256": "3f87c8a46fed07f18cfe20d9d75f71affafd328c2bfea49eec8448c5ff6d35ee"
-    },
-    "pilot/batch-15/textures/cb2bbfc571c0.png": {
-      "bytes": 2254,
-      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
-    },
-    "pilot/cactus/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie-batch-11/animation.json": {
-      "bytes": 2332877,
-      "sha256": "7655d941b1e236fa29bcaa4416b4387ba062349371b627a4b3119758c450e3c3"
-    },
-    "pilot/zombie-batch-11/textures/170f45ae1eba.png": {
-      "bytes": 10149,
-      "sha256": "170f45ae1ebacac75beb9d4246ce0b3e2a9f59c73d38fd3166d21d7017aa96c8"
-    },
-    "pilot/zombie-batch-11/textures/69b71c6d59b7.png": {
-      "bytes": 3349,
-      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
-    },
-    "pilot/zombie-batch-11/textures/aab2daf640db.png": {
-      "bytes": 8822,
-      "sha256": "aab2daf640db9541df5c0033e82826de3f66a7f02a5e36d2a153d0c258a30fc1"
-    },
-    "pilot/zombie-batch-11/textures/b00fdbe1ccb9.png": {
-      "bytes": 2053,
-      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
-    },
-    "pilot/zombie-batch-11/textures/df8f82c94944.png": {
-      "bytes": 1981,
-      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
-    },
-    "pilot/zombie-batch-12/animation.json": {
-      "bytes": 2418739,
-      "sha256": "08f1aea1d41a4167c367278763698a27fd976aec381e5532f4dedf13831bd1b7"
-    },
-    "pilot/zombie-batch-13/animation.json": {
-      "bytes": 2420783,
-      "sha256": "ab407bb3703e2116716335757bd59e2edc9a80cc1d48c01a19e7ef28c8b34790"
-    },
-    "pilot/zombie-batch-4/textures/31796c435eb1.png": {
-      "bytes": 8380,
-      "sha256": "31796c435eb13c33cfd134d434f65183a525068c5c6b8278c56651c4cb6ad3c6"
-    },
-    "pilot/zombie-batch-4/textures/4827ca446ea4.png": {
-      "bytes": 7463,
-      "sha256": "4827ca446ea47b63605a765d4c93f57a4ad2ea88797761416496354ba7996ec5"
-    },
-    "pilot/zombie-batch-4/textures/aad5159a474a.png": {
-      "bytes": 7962,
-      "sha256": "aad5159a474a08c638948cbd91bd8eeb435174485681aa10e48513d0fcfa0a85"
-    },
-    "pilot/zombie-cone/textures/3c85fbf6b45d.png": {
-      "bytes": 5955,
-      "sha256": "3c85fbf6b45d9d442e51a419d9c1a432211b1c717471e52d50da98238fe41ef8"
-    },
-    "pilot/zombie-cone/textures/81f5a8927764.png": {
-      "bytes": 6416,
-      "sha256": "81f5a8927764ce5ba914853ca03cdd08f61f46f74ad01ff0d4c5d42fcf14023b"
-    },
-    "pilot/zombie-cone/textures/ab40fa38d022.png": {
-      "bytes": 4531,
-      "sha256": "ab40fa38d022b60d99879b998460fef3f96ddc7f7d96a8cdf2f71e93a119152d"
     },
     "pilot/zombie-source41-0/animation.json": {
       "bytes": 2339825,
@@ -7225,6 +7144,86 @@
       "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
     },
     "pilot/zombie-source41-1/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-10/animation.json": {
+      "bytes": 2796406,
+      "sha256": "c38879569913323582141cb68994fc06f9358e6f1cd3e30eee05f0e0c44ebe4e"
+    },
+    "pilot/zombie-source41-10/textures/008d986b0c8e.png": {
+      "bytes": 639450,
+      "sha256": "008d986b0c8e3650a87bfb1d7e17cf8c00ca0d44ecb300ee10ef13fa6e53d7cf"
+    },
+    "pilot/zombie-source41-10/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-100/animation.json": {
+      "bytes": 1306277,
+      "sha256": "c92b8f0e7777166efc71c306b0ecc1127f24d5ba25b221414262f696db5516be"
+    },
+    "pilot/zombie-source41-100/textures/012194bb0e77.png": {
+      "bytes": 3232581,
+      "sha256": "012194bb0e772ef3b99be1a02c323dd0a8fb2d925824de87b5247c3f15f8cfc6"
+    },
+    "pilot/zombie-source41-100/textures/2c4794f62207.png": {
+      "bytes": 2960775,
+      "sha256": "2c4794f622073d5415a0bbb24eccdff5e3746f5ab8c621b4a1e2f7861cae9aab"
+    },
+    "pilot/zombie-source41-100/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-100/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-100/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-100/textures/bf67237ffb88.png": {
+      "bytes": 257047,
+      "sha256": "bf67237ffb88c2deba72de5608d4149e01465d12d16bf9f53f5fa592a766fe8f"
+    },
+    "pilot/zombie-source41-101/animation.json": {
+      "bytes": 1305913,
+      "sha256": "983eb3702d8a29967dda445661a6f45e0a426c4b66e2ac5d9e7f0b7d026edc9a"
+    },
+    "pilot/zombie-source41-101/textures/012194bb0e77.png": {
+      "bytes": 3232581,
+      "sha256": "012194bb0e772ef3b99be1a02c323dd0a8fb2d925824de87b5247c3f15f8cfc6"
+    },
+    "pilot/zombie-source41-101/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-101/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-101/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-102/animation.json": {
+      "bytes": 1305834,
+      "sha256": "2bb689c7afb3f6adc39f181e98ef6fe0bb5c7d00e3b1a8126dc39f15ef058dad"
+    },
+    "pilot/zombie-source41-102/textures/012194bb0e77.png": {
+      "bytes": 3232581,
+      "sha256": "012194bb0e772ef3b99be1a02c323dd0a8fb2d925824de87b5247c3f15f8cfc6"
+    },
+    "pilot/zombie-source41-102/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-102/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-102/textures/61db4d594b32.png": {
       "bytes": 1770,
       "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
     },
@@ -7320,6 +7319,478 @@
       "bytes": 130246,
       "sha256": "d863f7da42445de911fcde497a512f056d8acb7f02c1aab69c648f09c09bcb3b"
     },
+    "pilot/zombie-source41-108/animation.json": {
+      "bytes": 1266378,
+      "sha256": "ee68d3c29ed88cfb9bfafaa7357dcc49a83a2e382877d769988916906fd2db5e"
+    },
+    "pilot/zombie-source41-108/textures/03501c44f701.png": {
+      "bytes": 418636,
+      "sha256": "03501c44f70131876ca4d84ea73bc23867c2f81269cf4cfe896d2f62c5382318"
+    },
+    "pilot/zombie-source41-108/textures/181d7013a3ee.png": {
+      "bytes": 232060,
+      "sha256": "181d7013a3ee8f6f752b2b31226eed898505a2067a39d874dafe979db4155808"
+    },
+    "pilot/zombie-source41-108/textures/3b55b7f039c2.png": {
+      "bytes": 127880,
+      "sha256": "3b55b7f039c27c693c8c795d4f60b4bd678b67ad69a969f35c38fdbdf6026952"
+    },
+    "pilot/zombie-source41-108/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-108/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-108/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-11/animation.json": {
+      "bytes": 2306621,
+      "sha256": "ca25b84e6dfbd7b8aa6c226cc3b298751adb93367d9f050ef678e2fa1b1b65d1"
+    },
+    "pilot/zombie-source41-11/textures/170f45ae1eba.png": {
+      "bytes": 10149,
+      "sha256": "170f45ae1ebacac75beb9d4246ce0b3e2a9f59c73d38fd3166d21d7017aa96c8"
+    },
+    "pilot/zombie-source41-11/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-11/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-11/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-11/textures/69b71c6d59b7.png": {
+      "bytes": 3349,
+      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
+    },
+    "pilot/zombie-source41-11/textures/aab2daf640db.png": {
+      "bytes": 8822,
+      "sha256": "aab2daf640db9541df5c0033e82826de3f66a7f02a5e36d2a153d0c258a30fc1"
+    },
+    "pilot/zombie-source41-11/textures/b00fdbe1ccb9.png": {
+      "bytes": 2053,
+      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
+    },
+    "pilot/zombie-source41-11/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-11/textures/df8f82c94944.png": {
+      "bytes": 1981,
+      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
+    },
+    "pilot/zombie-source41-112/animation.json": {
+      "bytes": 3242612,
+      "sha256": "6c184a6525b0e0c98f05a0614bea43c017d77cb92b66e94e728d5f81846b24b8"
+    },
+    "pilot/zombie-source41-112/textures/5d017645555a.png": {
+      "bytes": 1954113,
+      "sha256": "5d017645555a353be1680da47bc4427a94aaaac6d02331887cc195caecf841bc"
+    },
+    "pilot/zombie-source41-112/textures/85d5c3b6a6b2.png": {
+      "bytes": 1348059,
+      "sha256": "85d5c3b6a6b24d1729e600445cf599f0c306d4667ae7b5fee37e7bbf70b1fbbf"
+    },
+    "pilot/zombie-source41-113/animation.json": {
+      "bytes": 1579103,
+      "sha256": "9d10842108811cbc9b2530360363fce2af200b38df3c9a7748e3a627997bca06"
+    },
+    "pilot/zombie-source41-113/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-113/textures/69b71c6d59b7.png": {
+      "bytes": 3349,
+      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
+    },
+    "pilot/zombie-source41-113/textures/b00fdbe1ccb9.png": {
+      "bytes": 2053,
+      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
+    },
+    "pilot/zombie-source41-113/textures/c684aeadc68e.png": {
+      "bytes": 100641,
+      "sha256": "c684aeadc68e9f4324eda1962ca36c486d4a0d221359dfc8f1f5d3897255b7a2"
+    },
+    "pilot/zombie-source41-113/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-113/textures/df8f82c94944.png": {
+      "bytes": 1981,
+      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
+    },
+    "pilot/zombie-source41-114/animation.json": {
+      "bytes": 1746211,
+      "sha256": "d461d95158ac4c84834e4c86c94f684c3f20a22f1da3d46cd5ba41727da08ef6"
+    },
+    "pilot/zombie-source41-114/textures/03501c44f701.png": {
+      "bytes": 418636,
+      "sha256": "03501c44f70131876ca4d84ea73bc23867c2f81269cf4cfe896d2f62c5382318"
+    },
+    "pilot/zombie-source41-114/textures/181d7013a3ee.png": {
+      "bytes": 232060,
+      "sha256": "181d7013a3ee8f6f752b2b31226eed898505a2067a39d874dafe979db4155808"
+    },
+    "pilot/zombie-source41-114/textures/240c9b7f4b19.png": {
+      "bytes": 21742,
+      "sha256": "240c9b7f4b19070e331601768dfa82d84dd69972a6ad406da1fce34a23d8730e"
+    },
+    "pilot/zombie-source41-114/textures/3b55b7f039c2.png": {
+      "bytes": 127880,
+      "sha256": "3b55b7f039c27c693c8c795d4f60b4bd678b67ad69a969f35c38fdbdf6026952"
+    },
+    "pilot/zombie-source41-114/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-114/textures/4827ca446ea4.png": {
+      "bytes": 7463,
+      "sha256": "4827ca446ea47b63605a765d4c93f57a4ad2ea88797761416496354ba7996ec5"
+    },
+    "pilot/zombie-source41-114/textures/580e4fbe6b11.png": {
+      "bytes": 851,
+      "sha256": "580e4fbe6b1117235fb0d56dbe9c2af27f5377bd73c0f427bf2c6a258f123c66"
+    },
+    "pilot/zombie-source41-114/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-114/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-114/textures/704412a96a92.png": {
+      "bytes": 2209,
+      "sha256": "704412a96a9278caf119c2f7debff86273488110781e3a730ebeb2c76b9c130c"
+    },
+    "pilot/zombie-source41-114/textures/a60d2a119e66.png": {
+      "bytes": 4016,
+      "sha256": "a60d2a119e6632edf3aa54302f6891f7d1588aeb2c9c775e0b985575de12a0dd"
+    },
+    "pilot/zombie-source41-115/animation.json": {
+      "bytes": 1036061,
+      "sha256": "d216dfa7dd0e488bd054fa36f778c057eab05eb870dc05457da67f87b6eb2faa"
+    },
+    "pilot/zombie-source41-115/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-115/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-115/textures/8a28c2c65fad.png": {
+      "bytes": 140496,
+      "sha256": "8a28c2c65fad5e6e3a9ef7a866c358aa43adec758c425da3f9e113c500fb4ac0"
+    },
+    "pilot/zombie-source41-116/animation.json": {
+      "bytes": 1036051,
+      "sha256": "614c956c7cdb94118920e963cee2c4c04a15a108e7a998a37065dcde86276e6b"
+    },
+    "pilot/zombie-source41-116/textures/359030ea475a.png": {
+      "bytes": 124633,
+      "sha256": "359030ea475a0c4b1c78ace209c29eb7782ced2b50b0bc55fc91c0f821561d34"
+    },
+    "pilot/zombie-source41-116/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-116/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-118/animation.json": {
+      "bytes": 1735739,
+      "sha256": "b3c9679bc4eb7d481ab41a4b2869a4cbc071594e22a5ea02ef0f6e08e0a2dec3"
+    },
+    "pilot/zombie-source41-118/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-118/textures/8aa0f2f11ad4.png": {
+      "bytes": 1719313,
+      "sha256": "8aa0f2f11ad434d0ee7ceac197219793cfc9d9079fe7c70c2039e7243ec062cc"
+    },
+    "pilot/zombie-source41-118/textures/dcfbc60a0689.png": {
+      "bytes": 754417,
+      "sha256": "dcfbc60a06897deb1efc872292fd4d482e7eb4991fddc2e39abe2779f2b7e147"
+    },
+    "pilot/zombie-source41-119/animation.json": {
+      "bytes": 1764596,
+      "sha256": "025a3fc98b95e8b6dc8c2819ffb315d305e9705176913d30f9e76a5b55a01621"
+    },
+    "pilot/zombie-source41-119/textures/03501c44f701.png": {
+      "bytes": 418636,
+      "sha256": "03501c44f70131876ca4d84ea73bc23867c2f81269cf4cfe896d2f62c5382318"
+    },
+    "pilot/zombie-source41-119/textures/181d7013a3ee.png": {
+      "bytes": 232060,
+      "sha256": "181d7013a3ee8f6f752b2b31226eed898505a2067a39d874dafe979db4155808"
+    },
+    "pilot/zombie-source41-119/textures/3b55b7f039c2.png": {
+      "bytes": 127880,
+      "sha256": "3b55b7f039c27c693c8c795d4f60b4bd678b67ad69a969f35c38fdbdf6026952"
+    },
+    "pilot/zombie-source41-119/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-119/textures/87c4d7b23ef7.png": {
+      "bytes": 908446,
+      "sha256": "87c4d7b23ef703acddcaa5261361f2f67647550e4f2618280be042f001b0c8c4"
+    },
+    "pilot/zombie-source41-119/textures/a074e1ba40a6.png": {
+      "bytes": 435205,
+      "sha256": "a074e1ba40a6e7ba0941694375a841bc3fdc6cddee3bab10f8d2abf7544b156b"
+    },
+    "pilot/zombie-source41-12/animation.json": {
+      "bytes": 2406871,
+      "sha256": "19c297ff65c34a57a6f9369e192c40ad9f3750cacfc6627e4a378e98976eded8"
+    },
+    "pilot/zombie-source41-12/textures/170f45ae1eba.png": {
+      "bytes": 10149,
+      "sha256": "170f45ae1ebacac75beb9d4246ce0b3e2a9f59c73d38fd3166d21d7017aa96c8"
+    },
+    "pilot/zombie-source41-12/textures/3c85fbf6b45d.png": {
+      "bytes": 5955,
+      "sha256": "3c85fbf6b45d9d442e51a419d9c1a432211b1c717471e52d50da98238fe41ef8"
+    },
+    "pilot/zombie-source41-12/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-12/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-12/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-12/textures/69b71c6d59b7.png": {
+      "bytes": 3349,
+      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
+    },
+    "pilot/zombie-source41-12/textures/81f5a8927764.png": {
+      "bytes": 6416,
+      "sha256": "81f5a8927764ce5ba914853ca03cdd08f61f46f74ad01ff0d4c5d42fcf14023b"
+    },
+    "pilot/zombie-source41-12/textures/aab2daf640db.png": {
+      "bytes": 8822,
+      "sha256": "aab2daf640db9541df5c0033e82826de3f66a7f02a5e36d2a153d0c258a30fc1"
+    },
+    "pilot/zombie-source41-12/textures/ab40fa38d022.png": {
+      "bytes": 4531,
+      "sha256": "ab40fa38d022b60d99879b998460fef3f96ddc7f7d96a8cdf2f71e93a119152d"
+    },
+    "pilot/zombie-source41-12/textures/b00fdbe1ccb9.png": {
+      "bytes": 2053,
+      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
+    },
+    "pilot/zombie-source41-12/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-12/textures/df8f82c94944.png": {
+      "bytes": 1981,
+      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
+    },
+    "pilot/zombie-source41-13/animation.json": {
+      "bytes": 2409716,
+      "sha256": "f17b5405b54edfb05424b05c7c6e329509d7a15d7217feb507a1df94958c1ffb"
+    },
+    "pilot/zombie-source41-13/textures/170f45ae1eba.png": {
+      "bytes": 10149,
+      "sha256": "170f45ae1ebacac75beb9d4246ce0b3e2a9f59c73d38fd3166d21d7017aa96c8"
+    },
+    "pilot/zombie-source41-13/textures/31796c435eb1.png": {
+      "bytes": 8380,
+      "sha256": "31796c435eb13c33cfd134d434f65183a525068c5c6b8278c56651c4cb6ad3c6"
+    },
+    "pilot/zombie-source41-13/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-13/textures/4827ca446ea4.png": {
+      "bytes": 7463,
+      "sha256": "4827ca446ea47b63605a765d4c93f57a4ad2ea88797761416496354ba7996ec5"
+    },
+    "pilot/zombie-source41-13/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-13/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-13/textures/69b71c6d59b7.png": {
+      "bytes": 3349,
+      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
+    },
+    "pilot/zombie-source41-13/textures/aab2daf640db.png": {
+      "bytes": 8822,
+      "sha256": "aab2daf640db9541df5c0033e82826de3f66a7f02a5e36d2a153d0c258a30fc1"
+    },
+    "pilot/zombie-source41-13/textures/aad5159a474a.png": {
+      "bytes": 7962,
+      "sha256": "aad5159a474a08c638948cbd91bd8eeb435174485681aa10e48513d0fcfa0a85"
+    },
+    "pilot/zombie-source41-13/textures/b00fdbe1ccb9.png": {
+      "bytes": 2053,
+      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
+    },
+    "pilot/zombie-source41-13/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-13/textures/df8f82c94944.png": {
+      "bytes": 1981,
+      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
+    },
+    "pilot/zombie-source41-14/animation.json": {
+      "bytes": 299865,
+      "sha256": "dfc05ddaa428f669d690c0ba674da8358291078e90c17fe970358944240723c3"
+    },
+    "pilot/zombie-source41-14/textures/630ffd3a0cc0.png": {
+      "bytes": 1366,
+      "sha256": "630ffd3a0cc03471a78fa91e09846f48df1972843df9ca3d13101d798f9f7623"
+    },
+    "pilot/zombie-source41-14/textures/940d8c2d4e8d.png": {
+      "bytes": 1318,
+      "sha256": "940d8c2d4e8d3fae1008b6bd89bed1087314f12b4771d983e1c90cb1c298d98d"
+    },
+    "pilot/zombie-source41-14/textures/96a760bc0054.png": {
+      "bytes": 1370,
+      "sha256": "96a760bc0054daebe3f97d3f6bea5904b559eed943459c93f4b5f2f116c580cf"
+    },
+    "pilot/zombie-source41-14/textures/fde0daa97694.png": {
+      "bytes": 335315,
+      "sha256": "fde0daa976942c27d51559f4afd3f519644c4e604a13e1f64d3c5b78b0dddf56"
+    },
+    "pilot/zombie-source41-15/animation.json": {
+      "bytes": 2681582,
+      "sha256": "57d90b8ebb0243c9f618bb22f391202e67a36f64443173f0590efe7aeb2f06af"
+    },
+    "pilot/zombie-source41-15/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-15/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-15/textures/6267d34f800c.png": {
+      "bytes": 186,
+      "sha256": "6267d34f800cd9186fe3758e541178af5665ea62bd50595e13baed1223d0644a"
+    },
+    "pilot/zombie-source41-15/textures/7c0fa5b9735a.png": {
+      "bytes": 815498,
+      "sha256": "7c0fa5b9735ae2b1533de62103e90bf6f4a7a13681a5c59047412ae4f7f6d3d8"
+    },
+    "pilot/zombie-source41-15/textures/cc36dc99a52e.png": {
+      "bytes": 812179,
+      "sha256": "cc36dc99a52e3577bc9dda619758984e5a64ffa4cd228e5b8375e4bb8b270a8b"
+    },
+    "pilot/zombie-source41-15/textures/ce31d01b6a78.png": {
+      "bytes": 99701,
+      "sha256": "ce31d01b6a78368708765bbbdba1ee39fbf1a531060fb0501c23b079200a553d"
+    },
+    "pilot/zombie-source41-16/animation.json": {
+      "bytes": 1208899,
+      "sha256": "6d8d08368860f1a64ea48ddaa629a63b3c0229129d7a9ed23badb731e73b7cc7"
+    },
+    "pilot/zombie-source41-16/textures/3efa92a9a7bc.png": {
+      "bytes": 1498642,
+      "sha256": "3efa92a9a7bc200773ffd82b7079a3b89f013d975d2c3c427c9179a8f9515a91"
+    },
+    "pilot/zombie-source41-16/textures/70b0fc1bdda0.png": {
+      "bytes": 107754,
+      "sha256": "70b0fc1bdda0a0088c04a12707535033f887ad02bbc843128b40eb0d278a8982"
+    },
+    "pilot/zombie-source41-16/textures/77056b2eb5e4.png": {
+      "bytes": 164354,
+      "sha256": "77056b2eb5e4a9d1ac3fbbea5e9e087db3bd5be7b3a0e357d7bcc6c32cfe4f96"
+    },
+    "pilot/zombie-source41-17/animation.json": {
+      "bytes": 984320,
+      "sha256": "5478d3aea0da11570e6b9f34c0c1e39ef067388b9c5b099dcbd52421335dd89c"
+    },
+    "pilot/zombie-source41-17/textures/264d3ef03238.png": {
+      "bytes": 1312,
+      "sha256": "264d3ef03238aceff4d71a2c87146dfbdabf78358844474fc7d9bad75c9f7af5"
+    },
+    "pilot/zombie-source41-17/textures/98b6fa9ded8b.png": {
+      "bytes": 7975,
+      "sha256": "98b6fa9ded8b6aa238949f49702883e578c307eab5a773bd96c3b3f71ee61ad3"
+    },
+    "pilot/zombie-source41-17/textures/a0f232451e05.png": {
+      "bytes": 1335,
+      "sha256": "a0f232451e052c51b0d8fb68093e5f890fa13926b5f66b18d1b3bec07b61ba26"
+    },
+    "pilot/zombie-source41-17/textures/abfb867297ae.png": {
+      "bytes": 57678,
+      "sha256": "abfb867297aedaf31b206a66292ec9a38a373522dc1425f6758a0ee98f452ca4"
+    },
+    "pilot/zombie-source41-17/textures/c371b51dfe5d.png": {
+      "bytes": 1531,
+      "sha256": "c371b51dfe5d2bd832a6d9bbdb5e680ffa76dc4f6ed300da3b731ff6d0d0b290"
+    },
+    "pilot/zombie-source41-17/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-18/animation.json": {
+      "bytes": 1062482,
+      "sha256": "3f943f0c86045f44d28d38f8929629829ed3e56cf386dde4199dde0e82ac05d8"
+    },
+    "pilot/zombie-source41-18/textures/3efa92a9a7bc.png": {
+      "bytes": 1498642,
+      "sha256": "3efa92a9a7bc200773ffd82b7079a3b89f013d975d2c3c427c9179a8f9515a91"
+    },
+    "pilot/zombie-source41-18/textures/a5ae396887e4.png": {
+      "bytes": 814778,
+      "sha256": "a5ae396887e45df97cdcff612cf0e5aeebf6dbdf6e42bb0ebf63036a90a0121a"
+    },
+    "pilot/zombie-source41-19/animation.json": {
+      "bytes": 1608478,
+      "sha256": "8f32913010385788c5035f02c7c88a01cfe88a4b4efeedd80a58e418fdbbcf4b"
+    },
+    "pilot/zombie-source41-19/textures/1a7d3a2eb328.png": {
+      "bytes": 47794,
+      "sha256": "1a7d3a2eb3281983d3a6345390f9a88059f24e062cc67171d22801c86b92d6a4"
+    },
+    "pilot/zombie-source41-19/textures/4c33e87e5d1a.png": {
+      "bytes": 13927,
+      "sha256": "4c33e87e5d1a47163028682b3c7bab43abc21cfe1772a53c7111f3f0e53a50ca"
+    },
+    "pilot/zombie-source41-19/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-19/textures/69b71c6d59b7.png": {
+      "bytes": 3349,
+      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
+    },
+    "pilot/zombie-source41-19/textures/b00fdbe1ccb9.png": {
+      "bytes": 2053,
+      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
+    },
+    "pilot/zombie-source41-19/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-19/textures/df8f82c94944.png": {
+      "bytes": 1981,
+      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
+    },
     "pilot/zombie-source41-2/animation.json": {
       "bytes": 2425859,
       "sha256": "3e2ddf7d54232c0d828255d6d2fd5640712b46bbe983f646d1c97a7a05078c16"
@@ -7351,6 +7822,82 @@
     "pilot/zombie-source41-2/textures/ab40fa38d022.png": {
       "bytes": 4531,
       "sha256": "ab40fa38d022b60d99879b998460fef3f96ddc7f7d96a8cdf2f71e93a119152d"
+    },
+    "pilot/zombie-source41-20/animation.json": {
+      "bytes": 2522536,
+      "sha256": "469186f1872bee362894276b5803fd772a8e1c3a5314b7e9edb26fb9e4f9b5a5"
+    },
+    "pilot/zombie-source41-20/textures/3afcb687d2fd.png": {
+      "bytes": 47436,
+      "sha256": "3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37"
+    },
+    "pilot/zombie-source41-20/textures/5bfa6f0b01ff.png": {
+      "bytes": 327620,
+      "sha256": "5bfa6f0b01ff28cf45f8284234d164fa9ab91e67b7d2205e6994615374628b82"
+    },
+    "pilot/zombie-source41-20/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-20/textures/fdceb525ce35.png": {
+      "bytes": 1522,
+      "sha256": "fdceb525ce35397f756f763a503e3b9bb934c93dfd787a25467d0810134c9a02"
+    },
+    "pilot/zombie-source41-200/animation.json": {
+      "bytes": 191422,
+      "sha256": "7f0cd6f2bc39d34a8910a6bafa1870c3f731e8d34df85374444d21ba7c097346"
+    },
+    "pilot/zombie-source41-200/textures/44508ebad907.png": {
+      "bytes": 200305,
+      "sha256": "44508ebad9079fde3ba78dc2a1317f75144f3c1742913ce1bad19e09860f894f"
+    },
+    "pilot/zombie-source41-200/textures/947c84ea81ab.png": {
+      "bytes": 426769,
+      "sha256": "947c84ea81abad5470d5160e8bf4a0241a154f8add72d9de820de6658418b783"
+    },
+    "pilot/zombie-source41-201/animation.json": {
+      "bytes": 1077682,
+      "sha256": "b6afdc014c62e5ba60601b6e913424e3c1e8cadc01237b7aa78e47c4486ef482"
+    },
+    "pilot/zombie-source41-201/textures/1678e05d602f.png": {
+      "bytes": 1773876,
+      "sha256": "1678e05d602fcfefc2f4d8954487f26ae673acf9c48f2816bdbdc6a290a750b0"
+    },
+    "pilot/zombie-source41-205/animation.json": {
+      "bytes": 273085,
+      "sha256": "c53db1478f7bf8b43532d5766a9809c42667fea10c9528a4b0e4b0834931a80d"
+    },
+    "pilot/zombie-source41-205/textures/16adf17e1b5e.png": {
+      "bytes": 764635,
+      "sha256": "16adf17e1b5e74a4351c7b9a69bf890781fa2efe07dfb5da77260ceb12210774"
+    },
+    "pilot/zombie-source41-205/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-207/animation.json": {
+      "bytes": 2865332,
+      "sha256": "4a1c1bff23a7d7dc63990f45cb17a380b083415b1d0c458ef836bf74f79f3938"
+    },
+    "pilot/zombie-source41-207/textures/008d986b0c8e.png": {
+      "bytes": 639450,
+      "sha256": "008d986b0c8e3650a87bfb1d7e17cf8c00ca0d44ecb300ee10ef13fa6e53d7cf"
+    },
+    "pilot/zombie-source41-207/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-208/animation.json": {
+      "bytes": 1275343,
+      "sha256": "27c8456fc4ff7867b372d365f92dbf139dcc66e2cb31346e47542c3aecf7fce1"
+    },
+    "pilot/zombie-source41-208/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-208/textures/7f4724e5467f.png": {
+      "bytes": 470778,
+      "sha256": "7f4724e5467f5f261b57d2d3800892ad34fd2048507536b5951af5e1f46cebde"
     },
     "pilot/zombie-source41-21/animation.json": {
       "bytes": 4373055,
@@ -7384,6 +7931,90 @@
       "bytes": 75025,
       "sha256": "ed4f213e4f3c2a9712dc671251a62e4333bad1b54909aeb48c189548919798da"
     },
+    "pilot/zombie-source41-210/animation.json": {
+      "bytes": 75526,
+      "sha256": "d53b61f4f98b00dc1d6a43e94855232c7d5043f196019f0186b4114fcf2772c0"
+    },
+    "pilot/zombie-source41-210/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-210/textures/6fd590dc89d3.png": {
+      "bytes": 1288804,
+      "sha256": "6fd590dc89d3ac559af10abb46821726bf2062e90804c42482121bc7ec6e2ba5"
+    },
+    "pilot/zombie-source41-211/animation.json": {
+      "bytes": 116525,
+      "sha256": "ba490786433acc04baf1ceee7857b1fe7e087041a0e9728d331c6ac88e96d831"
+    },
+    "pilot/zombie-source41-211/textures/b4e5dbde62d3.png": {
+      "bytes": 450589,
+      "sha256": "b4e5dbde62d3cd1d33a7c2fafad00fb82bbff492a7307935476514281128fbed"
+    },
+    "pilot/zombie-source41-213/animation.json": {
+      "bytes": 1982772,
+      "sha256": "b579bfaea72c42bc24b296d79ebc61922c12bbc550706be1e7f8a0378c72cf6c"
+    },
+    "pilot/zombie-source41-213/textures/11b5ac92956a.png": {
+      "bytes": 77356,
+      "sha256": "11b5ac92956a00abcaaf13466114ce4716444ca1fbf4f718052e6559a88e8f9e"
+    },
+    "pilot/zombie-source41-213/textures/4e7830612f8e.png": {
+      "bytes": 79832,
+      "sha256": "4e7830612f8eaa1320a7608c87c8618131520cec1fe0ce85d3de02336e44c56d"
+    },
+    "pilot/zombie-source41-213/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-213/textures/fdb88436170c.png": {
+      "bytes": 793965,
+      "sha256": "fdb88436170c88c7da8664413111cc4d5810a3064ddfdc2fa7ab3f0aed5217b1"
+    },
+    "pilot/zombie-source41-216/animation.json": {
+      "bytes": 3521803,
+      "sha256": "59cb67e3466f57f74f5065a72d2478a8ec22e7b911e18c409fb7f6a517a13f9e"
+    },
+    "pilot/zombie-source41-216/textures/b35cd8cf0c75.png": {
+      "bytes": 1282222,
+      "sha256": "b35cd8cf0c75f82b24d96e0c0778384267f9c81eb9bd527ff1234a5044dc8dce"
+    },
+    "pilot/zombie-source41-217/animation.json": {
+      "bytes": 2480087,
+      "sha256": "ffc848650e8075f08df9cfe07afe8377d07196356354d0578c28f869faef29b2"
+    },
+    "pilot/zombie-source41-217/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-217/textures/8d912d84dee6.png": {
+      "bytes": 54439,
+      "sha256": "8d912d84dee6d98e903df83d6ea816c467e8e9353710bb3e4f9361f93c01ad11"
+    },
+    "pilot/zombie-source41-218/animation.json": {
+      "bytes": 1942827,
+      "sha256": "1e2564b2bf9cd3b020b24a26c3c43c3ced49b648c7d2388903f1be3cbe0b5db3"
+    },
+    "pilot/zombie-source41-218/textures/35fa16e98579.png": {
+      "bytes": 944658,
+      "sha256": "35fa16e98579aaaea5d544051326904083de37b8d96e565a4b1bd9112e23e613"
+    },
+    "pilot/zombie-source41-218/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-219/animation.json": {
+      "bytes": 74946,
+      "sha256": "1f3f3ff5a44cdeca9865cd79c20b5f1e643b2ffb8554e9ed2cdf9bc22c9bdf47"
+    },
+    "pilot/zombie-source41-219/textures/398d92bea122.png": {
+      "bytes": 923941,
+      "sha256": "398d92bea122f9fd13ade09f3196468f2fc55ee62ab3a2861349a8634587c649"
+    },
+    "pilot/zombie-source41-219/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
     "pilot/zombie-source41-22/animation.json": {
       "bytes": 4373605,
       "sha256": "55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35"
@@ -7416,6 +8047,74 @@
       "bytes": 81649,
       "sha256": "fbef7a8727ddbeb2692e2f8f2851be7e32942c9da7dc6d6f952660f0cc5c31e9"
     },
+    "pilot/zombie-source41-220/animation.json": {
+      "bytes": 1357915,
+      "sha256": "3abb8aa72bac1510cceaf1a153bcb0afb46be8baadf395eeb210562bd06dd773"
+    },
+    "pilot/zombie-source41-220/textures/07f196ebd71b.png": {
+      "bytes": 877322,
+      "sha256": "07f196ebd71b19e4af5e1a5f2493dc8c5b5f6ce27d6cab43b4210657455baefb"
+    },
+    "pilot/zombie-source41-220/textures/363a711647e5.png": {
+      "bytes": 227573,
+      "sha256": "363a711647e59a940bdb77cabfdaa0c23bc0d5970a0cffd726f24958b34e3258"
+    },
+    "pilot/zombie-source41-220/textures/45da433669b8.png": {
+      "bytes": 33139,
+      "sha256": "45da433669b89d7b095ec96583ebee322ebbaab72a145959c72de0e62f2955c4"
+    },
+    "pilot/zombie-source41-220/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-220/textures/f6a932169573.png": {
+      "bytes": 764165,
+      "sha256": "f6a932169573c703748261b53dda0b430f6fa6c80290c21d2a6638eebcb793fe"
+    },
+    "pilot/zombie-source41-221/animation.json": {
+      "bytes": 4416796,
+      "sha256": "2a6376053428da371961f828aa1b88e702a4dfaf0a59a7fe21584b1527b9cef1"
+    },
+    "pilot/zombie-source41-221/textures/2647e47fdb5a.png": {
+      "bytes": 1963817,
+      "sha256": "2647e47fdb5abd02238fae74d1217f6873263e3654bffb35bcfd470cbfff6603"
+    },
+    "pilot/zombie-source41-221/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-222/animation.json": {
+      "bytes": 2010963,
+      "sha256": "229f99acf6dcf22cc5a75af26015d12d454b07aa5a72e575a693811e941fb3d3"
+    },
+    "pilot/zombie-source41-222/textures/008d986b0c8e.png": {
+      "bytes": 639450,
+      "sha256": "008d986b0c8e3650a87bfb1d7e17cf8c00ca0d44ecb300ee10ef13fa6e53d7cf"
+    },
+    "pilot/zombie-source41-222/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-222/textures/8819c8d497af.png": {
+      "bytes": 2193262,
+      "sha256": "8819c8d497afa800b33967ff429e6e75b397ef467739f59b1923959b88cda003"
+    },
+    "pilot/zombie-source41-224/animation.json": {
+      "bytes": 2267488,
+      "sha256": "bdf62d5e7f7d3605fd5d384e4f430bed73d228711eaa8388a37798d03f812809"
+    },
+    "pilot/zombie-source41-224/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-224/textures/8ec366256c08.png": {
+      "bytes": 209540,
+      "sha256": "8ec366256c08d4c728780bf62b1e26e83346d76ea366b0161f01604f5c370be3"
+    },
+    "pilot/zombie-source41-224/textures/e064b73c3fed.png": {
+      "bytes": 1271261,
+      "sha256": "e064b73c3fed3db7e1908c6e5bea78928d78c5413451a56e33b362b04fcf2642"
+    },
     "pilot/zombie-source41-23/animation.json": {
       "bytes": 4367911,
       "sha256": "3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e"
@@ -7447,6 +8146,198 @@
     "pilot/zombie-source41-23/textures/efe97b946268.png": {
       "bytes": 79876,
       "sha256": "efe97b94626809cb86289da7ec874120e11418df8bbd0a85a1f184da1f33bc6f"
+    },
+    "pilot/zombie-source41-24/animation.json": {
+      "bytes": 1459533,
+      "sha256": "ce86e38b7ab167354470d7c5ebd4e0c52a12afbd99540874bff308a7fc5915a5"
+    },
+    "pilot/zombie-source41-24/textures/4d0e34404f72.png": {
+      "bytes": 6646,
+      "sha256": "4d0e34404f721e119940e31155b7679e69fbcdde5f70a768662bc7b2a76df17d"
+    },
+    "pilot/zombie-source41-24/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-24/textures/9882687c15b1.png": {
+      "bytes": 190761,
+      "sha256": "9882687c15b16710cfcbc38137f5119ee68cee06f451527d402de930280382a0"
+    },
+    "pilot/zombie-source41-24/textures/b7762f13c185.png": {
+      "bytes": 1150,
+      "sha256": "b7762f13c1850fad6d58534a78670a0c07260aaba642a1d1599c5371953eae3e"
+    },
+    "pilot/zombie-source41-24/textures/d617eb708d46.png": {
+      "bytes": 7562,
+      "sha256": "d617eb708d464f3d173af07b642126e0a0d9c0fd92114fefcdb14f070d90f525"
+    },
+    "pilot/zombie-source41-24/textures/e27d41d44c8d.png": {
+      "bytes": 2775,
+      "sha256": "e27d41d44c8d2f7db6323c44b44d39ceb0b152d19ad898b5efeb3f75ad81bed2"
+    },
+    "pilot/zombie-source41-25/animation.json": {
+      "bytes": 1858476,
+      "sha256": "c929ef69ecbd4dd7b33c8691eb59932d78cca2869b3af9fded79ef1c78404f4c"
+    },
+    "pilot/zombie-source41-25/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-25/textures/a074e1ba40a6.png": {
+      "bytes": 435205,
+      "sha256": "a074e1ba40a6e7ba0941694375a841bc3fdc6cddee3bab10f8d2abf7544b156b"
+    },
+    "pilot/zombie-source41-27/animation.json": {
+      "bytes": 1627375,
+      "sha256": "2bad53b3af538d1849203c6b4583eb5c3e2cd01331e05b3c7d683332154cfe0a"
+    },
+    "pilot/zombie-source41-27/textures/4afa2224fd8f.png": {
+      "bytes": 104581,
+      "sha256": "4afa2224fd8f5d9efb3fd641a6a21cfeade87ace445e3ef8c3bcdb22c55f73b9"
+    },
+    "pilot/zombie-source41-27/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-27/textures/69b71c6d59b7.png": {
+      "bytes": 3349,
+      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
+    },
+    "pilot/zombie-source41-27/textures/b00fdbe1ccb9.png": {
+      "bytes": 2053,
+      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
+    },
+    "pilot/zombie-source41-27/textures/cb2bbfc571c0.png": {
+      "bytes": 2254,
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    "pilot/zombie-source41-27/textures/df8f82c94944.png": {
+      "bytes": 1981,
+      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
+    },
+    "pilot/zombie-source41-29/animation.json": {
+      "bytes": 1910430,
+      "sha256": "d456ddd7a9c217c79c857751a71aba26d42ed565bee1058896dedf75a461d23e"
+    },
+    "pilot/zombie-source41-29/textures/53df39e97f34.png": {
+      "bytes": 140285,
+      "sha256": "53df39e97f347fa1e57288413c3b9e531a200010441ef69b1e9890448858181a"
+    },
+    "pilot/zombie-source41-29/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-29/textures/87c4d7b23ef7.png": {
+      "bytes": 908446,
+      "sha256": "87c4d7b23ef703acddcaa5261361f2f67647550e4f2618280be042f001b0c8c4"
+    },
+    "pilot/zombie-source41-29/textures/a074e1ba40a6.png": {
+      "bytes": 435205,
+      "sha256": "a074e1ba40a6e7ba0941694375a841bc3fdc6cddee3bab10f8d2abf7544b156b"
+    },
+    "pilot/zombie-source41-3/animation.json": {
+      "bytes": 2467589,
+      "sha256": "09fc2c5cec7a3bc0e545f0c28df7674b3a3ed0f9070e85812edd6ec5234981f6"
+    },
+    "pilot/zombie-source41-3/textures/2bafef96a9c5.png": {
+      "bytes": 1368,
+      "sha256": "2bafef96a9c5bdcf4d56723241923665ed9f3405f8bff5fcb196fa686023e6e5"
+    },
+    "pilot/zombie-source41-3/textures/3afcb687d2fd.png": {
+      "bytes": 47436,
+      "sha256": "3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37"
+    },
+    "pilot/zombie-source41-3/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-3/textures/fdceb525ce35.png": {
+      "bytes": 1522,
+      "sha256": "fdceb525ce35397f756f763a503e3b9bb934c93dfd787a25467d0810134c9a02"
+    },
+    "pilot/zombie-source41-30/animation.json": {
+      "bytes": 1541680,
+      "sha256": "da256f9dde4d19e07157770c47b4c52c7a6aedad063b0c8eec4044f99c5d1aa2"
+    },
+    "pilot/zombie-source41-30/textures/4d0e34404f72.png": {
+      "bytes": 6646,
+      "sha256": "4d0e34404f721e119940e31155b7679e69fbcdde5f70a768662bc7b2a76df17d"
+    },
+    "pilot/zombie-source41-30/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-30/textures/8155fc804843.png": {
+      "bytes": 125455,
+      "sha256": "8155fc804843930fdc5b06274f68455a6e53442792a2efec97863107c85f1785"
+    },
+    "pilot/zombie-source41-30/textures/9882687c15b1.png": {
+      "bytes": 190761,
+      "sha256": "9882687c15b16710cfcbc38137f5119ee68cee06f451527d402de930280382a0"
+    },
+    "pilot/zombie-source41-30/textures/b7762f13c185.png": {
+      "bytes": 1150,
+      "sha256": "b7762f13c1850fad6d58534a78670a0c07260aaba642a1d1599c5371953eae3e"
+    },
+    "pilot/zombie-source41-30/textures/e27d41d44c8d.png": {
+      "bytes": 2775,
+      "sha256": "e27d41d44c8d2f7db6323c44b44d39ceb0b152d19ad898b5efeb3f75ad81bed2"
+    },
+    "pilot/zombie-source41-31/animation.json": {
+      "bytes": 2556210,
+      "sha256": "08d9de09f41937b25a350850de1718b1b2d3536f23497c8a2e8304a88275f712"
+    },
+    "pilot/zombie-source41-31/textures/85d5c3b6a6b2.png": {
+      "bytes": 1348059,
+      "sha256": "85d5c3b6a6b24d1729e600445cf599f0c306d4667ae7b5fee37e7bbf70b1fbbf"
+    },
+    "pilot/zombie-source41-33/animation.json": {
+      "bytes": 2022988,
+      "sha256": "4363ec9ec29a59f4d8f87fa22eb0f6c72dcc36901a9f46454d0ce385fed91d76"
+    },
+    "pilot/zombie-source41-33/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-33/textures/d5f737745ed0.png": {
+      "bytes": 236608,
+      "sha256": "d5f737745ed098f8086377821b999bc07a46937de3022b87187915536f0be03d"
+    },
+    "pilot/zombie-source41-35/animation.json": {
+      "bytes": 3275093,
+      "sha256": "3a985db560e408c3f189a17482e9bf51892a6cd4a514c97c103c12721b51a5ac"
+    },
+    "pilot/zombie-source41-35/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-35/textures/626922e39118.png": {
+      "bytes": 2565340,
+      "sha256": "626922e3911811846954d698bc402925a8976fc51e13fd3227ea38132a8e3c2f"
+    },
+    "pilot/zombie-source41-36/animation.json": {
+      "bytes": 3275188,
+      "sha256": "c38e4434ee15d2c86b78b0a334e25c937c591a1febc143748ed8fe39f6eef680"
+    },
+    "pilot/zombie-source41-36/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-36/textures/626922e39118.png": {
+      "bytes": 2565340,
+      "sha256": "626922e3911811846954d698bc402925a8976fc51e13fd3227ea38132a8e3c2f"
+    },
+    "pilot/zombie-source41-37/animation.json": {
+      "bytes": 1382047,
+      "sha256": "0209da0db0303709edf44d01961754026bcc9da69ddae3d50bbca89d170934b5"
+    },
+    "pilot/zombie-source41-37/textures/1f2ef3e7f109.png": {
+      "bytes": 134418,
+      "sha256": "1f2ef3e7f1096a69156f659a842f83eef543eb24626c7d7b0d3bc163184188b4"
+    },
+    "pilot/zombie-source41-37/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
     },
     "pilot/zombie-source41-38/animation.json": {
       "bytes": 1410527,
@@ -7504,6 +8395,18 @@
       "bytes": 7962,
       "sha256": "aad5159a474a08c638948cbd91bd8eeb435174485681aa10e48513d0fcfa0a85"
     },
+    "pilot/zombie-source41-40/animation.json": {
+      "bytes": 162569,
+      "sha256": "4a65b0d786e363ef58812c48ced682a91660a2215b7dab1bb860b05a7d56a2e6"
+    },
+    "pilot/zombie-source41-40/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-40/textures/ef96eb9d2174.png": {
+      "bytes": 2361479,
+      "sha256": "ef96eb9d21742797c649e02c0e9bcce5cd8797f3c9e8934e42bd36c9cbaf276f"
+    },
     "pilot/zombie-source41-41/animation.json": {
       "bytes": 35268,
       "sha256": "8ec40eaf95a6d38bdfc1f5ecf3ff6954de6ea05041fe176a4c77e8677fbfb6ae"
@@ -7520,6 +8423,22 @@
       "bytes": 740878,
       "sha256": "f615c6d570f37457899ba6fcf7d26eeaf292fa7b6120d5ec276455b6b1cb506a"
     },
+    "pilot/zombie-source41-47/animation.json": {
+      "bytes": 1241835,
+      "sha256": "5c3e4b50927dbbc69eb5e91b5a6ba337c1c723072629f86a7031777624795bc7"
+    },
+    "pilot/zombie-source41-47/textures/3f6bd49c628d.png": {
+      "bytes": 5471,
+      "sha256": "3f6bd49c628da186396c430e36cbce8089231ac810690a2d8a09da964cb06ad0"
+    },
+    "pilot/zombie-source41-47/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-47/textures/86db7b3f8486.png": {
+      "bytes": 107034,
+      "sha256": "86db7b3f8486e1eff88748ab0970a4f892e1b4af66db8b9874855d4e514c53ee"
+    },
     "pilot/zombie-source41-48/animation.json": {
       "bytes": 1216764,
       "sha256": "78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87"
@@ -7535,6 +8454,26 @@
     "pilot/zombie-source41-48/textures/b49ef4ae23f7.png": {
       "bytes": 7312,
       "sha256": "b49ef4ae23f7a033108b42ee0dd0cc344939d98cc1462f26e860d9302b278e30"
+    },
+    "pilot/zombie-source41-5/animation.json": {
+      "bytes": 2716015,
+      "sha256": "ad63134a2e9727e4c59c9a088b694459caab2ee2543346a3566c238740482edc"
+    },
+    "pilot/zombie-source41-5/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-5/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-5/textures/6267d34f800c.png": {
+      "bytes": 186,
+      "sha256": "6267d34f800cd9186fe3758e541178af5665ea62bd50595e13baed1223d0644a"
+    },
+    "pilot/zombie-source41-5/textures/7c0fa5b9735a.png": {
+      "bytes": 815498,
+      "sha256": "7c0fa5b9735ae2b1533de62103e90bf6f4a7a13681a5c59047412ae4f7f6d3d8"
     },
     "pilot/zombie-source41-55/animation.json": {
       "bytes": 2424679,
@@ -7555,6 +8494,106 @@
     "pilot/zombie-source41-55/textures/72f7811f4a92.png": {
       "bytes": 4224802,
       "sha256": "72f7811f4a9299b96d775b16f4764bf17237e89d3d11707c78da0a192d9414dd"
+    },
+    "pilot/zombie-source41-6/animation.json": {
+      "bytes": 2479912,
+      "sha256": "6b997d14dcd5f6704bafdf12897d8ca21f84b68ea4ae10ad48392b30bde47c89"
+    },
+    "pilot/zombie-source41-6/textures/2e7cadbc0994.png": {
+      "bytes": 49467,
+      "sha256": "2e7cadbc0994ebe43c12cd867e868ee921f3422eb9843464aa9c564fb98eff18"
+    },
+    "pilot/zombie-source41-6/textures/3afcb687d2fd.png": {
+      "bytes": 47436,
+      "sha256": "3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37"
+    },
+    "pilot/zombie-source41-6/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-6/textures/c4e9c1159e7a.png": {
+      "bytes": 810,
+      "sha256": "c4e9c1159e7a8f8070b9147e0c8a5b9626801f84eb824dfcb327bb732fe206e5"
+    },
+    "pilot/zombie-source41-7/animation.json": {
+      "bytes": 2487890,
+      "sha256": "b61bbfbd73f77c0c9781e643a65764b9a2617e09798dd629346fdc9243befbe5"
+    },
+    "pilot/zombie-source41-7/textures/2bafef96a9c5.png": {
+      "bytes": 1368,
+      "sha256": "2bafef96a9c5bdcf4d56723241923665ed9f3405f8bff5fcb196fa686023e6e5"
+    },
+    "pilot/zombie-source41-7/textures/3afcb687d2fd.png": {
+      "bytes": 47436,
+      "sha256": "3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37"
+    },
+    "pilot/zombie-source41-7/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-7/textures/a3c75f39ab56.png": {
+      "bytes": 13032,
+      "sha256": "a3c75f39ab565d5e9f9caea33e7924d7432b733a7d2b41d4ce9a9f3240f09468"
+    },
+    "pilot/zombie-source41-7/textures/c4e9c1159e7a.png": {
+      "bytes": 810,
+      "sha256": "c4e9c1159e7a8f8070b9147e0c8a5b9626801f84eb824dfcb327bb732fe206e5"
+    },
+    "pilot/zombie-source41-7/textures/fdceb525ce35.png": {
+      "bytes": 1522,
+      "sha256": "fdceb525ce35397f756f763a503e3b9bb934c93dfd787a25467d0810134c9a02"
+    },
+    "pilot/zombie-source41-77/animation.json": {
+      "bytes": 2631978,
+      "sha256": "0dbce191a53e95a080c3fe5270e6edf2f09ffefcb56c1380cb3977d8d251821f"
+    },
+    "pilot/zombie-source41-77/textures/14eb3da2e5da.png": {
+      "bytes": 239794,
+      "sha256": "14eb3da2e5daed39b3c5f3e40c9e893d510f4cdf68102cbe6e3523f838517904"
+    },
+    "pilot/zombie-source41-77/textures/2bafef96a9c5.png": {
+      "bytes": 1368,
+      "sha256": "2bafef96a9c5bdcf4d56723241923665ed9f3405f8bff5fcb196fa686023e6e5"
+    },
+    "pilot/zombie-source41-77/textures/3afcb687d2fd.png": {
+      "bytes": 47436,
+      "sha256": "3afcb687d2fd286a147bd43ec544b7dd62096a4c070432a2843b1bcd36fbdf37"
+    },
+    "pilot/zombie-source41-77/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-8/animation.json": {
+      "bytes": 2538344,
+      "sha256": "e7daa0dbc7cb92bcf47d2fce5bfddbecab945ad422afd39f0fed656ab2fe6a27"
+    },
+    "pilot/zombie-source41-8/textures/240c9b7f4b19.png": {
+      "bytes": 21742,
+      "sha256": "240c9b7f4b19070e331601768dfa82d84dd69972a6ad406da1fce34a23d8730e"
+    },
+    "pilot/zombie-source41-8/textures/434918e85628.png": {
+      "bytes": 793260,
+      "sha256": "434918e856280ad1948bd12844dd8c8a19392ad9c3805be61d7b3deaa19d739d"
+    },
+    "pilot/zombie-source41-8/textures/580e4fbe6b11.png": {
+      "bytes": 851,
+      "sha256": "580e4fbe6b1117235fb0d56dbe9c2af27f5377bd73c0f427bf2c6a258f123c66"
+    },
+    "pilot/zombie-source41-8/textures/5a3fd899dc0a.png": {
+      "bytes": 2148,
+      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
+    },
+    "pilot/zombie-source41-8/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    "pilot/zombie-source41-8/textures/704412a96a92.png": {
+      "bytes": 2209,
+      "sha256": "704412a96a9278caf119c2f7debff86273488110781e3a730ebeb2c76b9c130c"
+    },
+    "pilot/zombie-source41-8/textures/a60d2a119e66.png": {
+      "bytes": 4016,
+      "sha256": "a60d2a119e6632edf3aa54302f6891f7d1588aeb2c9c775e0b985575de12a0dd"
     },
     "pilot/zombie-source41-84/animation.json": {
       "bytes": 2349754,
@@ -7604,161 +8643,17 @@
       "bytes": 754417,
       "sha256": "dcfbc60a06897deb1efc872292fd4d482e7eb4991fddc2e39abe2779f2b7e147"
     },
-    "pilot/zombie/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
+    "pilot/zombie-source41-91/animation.json": {
+      "bytes": 2687444,
+      "sha256": "e63fef1f5505e2e6ccca022109aba28caf5bf95ba5ec328b91c1ee5944b5fc2a"
     },
-    "pilot/zombie/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    "pilot/zombie-source41-91/textures/61db4d594b32.png": {
+      "bytes": 1770,
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
     },
-    "pilot/zombie/textures/5a3fd899dc0a.png": {
-      "bytes": 2148,
-      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
-    },
-    "pilot/zombie273-108/animation.json": {
-      "bytes": 1275374,
-      "sha256": "6a1dba8280d33cf820ed554527bd6ba663c5402fcd02c866e5adf4d6c48f8f90"
-    },
-    "pilot/zombie273-108/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
-    },
-    "pilot/zombie273-108/textures/2073c62103dc.png": {
-      "bytes": 246223,
-      "sha256": "2073c62103dcf2423eb79648a66bcd79a6f8fce412cae1868b38680ea0c0e424"
-    },
-    "pilot/zombie273-108/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
-    },
-    "pilot/zombie273-108/textures/2effffe6b379.png": {
-      "bytes": 137708,
-      "sha256": "2effffe6b37965f393b43987d4451874be7e4ae28d6e7e210dfe9d15c5b92994"
-    },
-    "pilot/zombie273-108/textures/5a3fd899dc0a.png": {
-      "bytes": 2148,
-      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
-    },
-    "pilot/zombie273-108/textures/6545195b89c6.png": {
-      "bytes": 457498,
-      "sha256": "6545195b89c6f3e24fdc5dff195318ef9ebd9884eea86ea6bb81d0fee6cc5934"
-    },
-    "pilot/zombie273-108/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie343-113/animation.json": {
-      "bytes": 1584980,
-      "sha256": "3607f05ae6e2ab3d9e6c9f60add4161ec16d6444a7332c06d8c8c44d9e47caa8"
-    },
-    "pilot/zombie343-113/textures/69b71c6d59b7.png": {
-      "bytes": 3349,
-      "sha256": "69b71c6d59b7bfc659f8188cc6c59fb2790e619dac7fec8320755105d70a2117"
-    },
-    "pilot/zombie343-113/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie343-113/textures/b00fdbe1ccb9.png": {
-      "bytes": 2053,
-      "sha256": "b00fdbe1ccb9cef696dadfa34e56b67da73d8658a5d5f58f666dd8865abd88c0"
-    },
-    "pilot/zombie343-113/textures/c6301e9a2a36.png": {
-      "bytes": 1715,
-      "sha256": "c6301e9a2a36a5c8d16b70762aa07f2a7ec2100f93e00db297206fac2f0fb3ae"
-    },
-    "pilot/zombie343-113/textures/c684aeadc68e.png": {
-      "bytes": 100641,
-      "sha256": "c684aeadc68e9f4324eda1962ca36c486d4a0d221359dfc8f1f5d3897255b7a2"
-    },
-    "pilot/zombie343-113/textures/cb2bbfc571c0.png": {
-      "bytes": 2254,
-      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
-    },
-    "pilot/zombie343-113/textures/df8f82c94944.png": {
-      "bytes": 1981,
-      "sha256": "df8f82c9494424d75521b63930c28b062e6492a6e710cf6c3f68fb5f87c06075"
-    },
-    "pilot/zombie343-114/animation.json": {
-      "bytes": 1794150,
-      "sha256": "0e28fd4eee921cf8853553a0431312ef3f28d76931ae24e8ec093da70366eab7"
-    },
-    "pilot/zombie343-114/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
-    },
-    "pilot/zombie343-114/textures/2073c62103dc.png": {
-      "bytes": 246223,
-      "sha256": "2073c62103dcf2423eb79648a66bcd79a6f8fce412cae1868b38680ea0c0e424"
-    },
-    "pilot/zombie343-114/textures/240c9b7f4b19.png": {
-      "bytes": 21742,
-      "sha256": "240c9b7f4b19070e331601768dfa82d84dd69972a6ad406da1fce34a23d8730e"
-    },
-    "pilot/zombie343-114/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
-    },
-    "pilot/zombie343-114/textures/2effffe6b379.png": {
-      "bytes": 137708,
-      "sha256": "2effffe6b37965f393b43987d4451874be7e4ae28d6e7e210dfe9d15c5b92994"
-    },
-    "pilot/zombie343-114/textures/31796c435eb1.png": {
-      "bytes": 8380,
-      "sha256": "31796c435eb13c33cfd134d434f65183a525068c5c6b8278c56651c4cb6ad3c6"
-    },
-    "pilot/zombie343-114/textures/4827ca446ea4.png": {
-      "bytes": 7463,
-      "sha256": "4827ca446ea47b63605a765d4c93f57a4ad2ea88797761416496354ba7996ec5"
-    },
-    "pilot/zombie343-114/textures/580e4fbe6b11.png": {
-      "bytes": 851,
-      "sha256": "580e4fbe6b1117235fb0d56dbe9c2af27f5377bd73c0f427bf2c6a258f123c66"
-    },
-    "pilot/zombie343-114/textures/5a3fd899dc0a.png": {
-      "bytes": 2148,
-      "sha256": "5a3fd899dc0af9dc81fd8fb2fdeda631652c8ef3bf0e3cbeabeff9f88e5a8e38"
-    },
-    "pilot/zombie343-114/textures/6545195b89c6.png": {
-      "bytes": 457498,
-      "sha256": "6545195b89c6f3e24fdc5dff195318ef9ebd9884eea86ea6bb81d0fee6cc5934"
-    },
-    "pilot/zombie343-114/textures/704412a96a92.png": {
-      "bytes": 2209,
-      "sha256": "704412a96a9278caf119c2f7debff86273488110781e3a730ebeb2c76b9c130c"
-    },
-    "pilot/zombie343-114/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie343-114/textures/a60d2a119e66.png": {
-      "bytes": 4016,
-      "sha256": "a60d2a119e6632edf3aa54302f6891f7d1588aeb2c9c775e0b985575de12a0dd"
-    },
-    "pilot/zombie343-114/textures/aad5159a474a.png": {
-      "bytes": 7962,
-      "sha256": "aad5159a474a08c638948cbd91bd8eeb435174485681aa10e48513d0fcfa0a85"
-    },
-    "pilot/zombie343-114/textures/d64c43054722.png": {
-      "bytes": 21851,
-      "sha256": "d64c43054722a7f4634b4f2169e5f58ea2e4edd695d9582c06ad54d216356331"
-    },
-    "pilot/zombie343-114/textures/d8e8fd8f61b1.png": {
-      "bytes": 20282,
-      "sha256": "d8e8fd8f61b1931a411462f1a1927ca9a13ed87470b75d544a7fb274945ddbff"
-    },
-    "pilot/zombie351-205/animation.json": {
-      "bytes": 264172,
-      "sha256": "b547184b6063a5a74de09a25cd990fb31740eb6647631a1257e97ef5d4e52efe"
-    },
-    "pilot/zombie351-205/textures/48be3bf18471.png": {
-      "bytes": 881445,
-      "sha256": "48be3bf184714319a62940ce6bd2a2c629966830ffec18b4e0fb62a3881bffad"
-    },
-    "pilot/zombie351-205/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
+    "pilot/zombie-source41-91/textures/64e590adb37e.png": {
+      "bytes": 597564,
+      "sha256": "64e590adb37e2810f11ca734d454271f577b30bd972e229805e63fdd140d321b"
     },
     "pilot/zombie351-206/animation.json": {
       "bytes": 145094,
@@ -7771,26 +8666,6 @@
     "pilot/zombie351-206/textures/7924e0d6960d.png": {
       "bytes": 2111,
       "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie351-217/animation.json": {
-      "bytes": 2480390,
-      "sha256": "82ae34140d7ee6cee9827e3def3982d01b0a89a24eb935b6e1728de7819b1f14"
-    },
-    "pilot/zombie351-217/textures/2e7cadbc0994.png": {
-      "bytes": 49467,
-      "sha256": "2e7cadbc0994ebe43c12cd867e868ee921f3422eb9843464aa9c564fb98eff18"
-    },
-    "pilot/zombie351-217/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
-    },
-    "pilot/zombie351-217/textures/c4e9c1159e7a.png": {
-      "bytes": 810,
-      "sha256": "c4e9c1159e7a8f8070b9147e0c8a5b9626801f84eb824dfcb327bb732fe206e5"
-    },
-    "pilot/zombie351-217/textures/e8481520059d.png": {
-      "bytes": 52977,
-      "sha256": "e8481520059df5944b0d1a8794daa76475310c4f73eef10ed181bc6cefa35407"
     },
     "pilot/zombie360-110/animation.json": {
       "bytes": 1707329,
@@ -7848,45 +8723,97 @@
       "bytes": 167858,
       "sha256": "fc33083a04eb592d8800fd721077915e89469b41f2140fb344e591d0c2b547e0"
     },
-    "pilot/zombie363-115/animation.json": {
-      "bytes": 1046077,
-      "sha256": "b0d150723111d0e7888a386ac362f41ac5a58d9b28896a2f23bc67aea666bb33"
+    "pilot/zombie361-44/animation.json": {
+      "bytes": 9576506,
+      "sha256": "8e8a968eeb084b40d88f4be25cdb3ba898ec2f65dcc0f2aee4921575503e0532"
     },
-    "pilot/zombie363-115/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
+    "pilot/zombie361-44/textures/133cdd025b80.png": {
+      "bytes": 143527,
+      "sha256": "133cdd025b8029bf92a46b4128e1215c6301e2abeb31d0aea6e43cbd290d384a"
     },
-    "pilot/zombie363-115/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    "pilot/zombie361-44/textures/20ac6fbce8f1.png": {
+      "bytes": 21518,
+      "sha256": "20ac6fbce8f1d597019e352dc247ff6c482659865cc7af4c65ce6193b22f3864"
     },
-    "pilot/zombie363-115/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
+    "pilot/zombie361-44/textures/2810f851e45f.png": {
+      "bytes": 547,
+      "sha256": "2810f851e45fecdde9705e228da56cd31dc4377cb3234d06f1f55d247fbab6eb"
     },
-    "pilot/zombie363-115/textures/e2b016226430.png": {
-      "bytes": 156522,
-      "sha256": "e2b016226430649d61b95da668ae01d5953c9e0078523cd96d36474baadc85b4"
+    "pilot/zombie361-44/textures/281e9eb4be2c.png": {
+      "bytes": 32127,
+      "sha256": "281e9eb4be2c20c88e05f2bd7b8054aadb2891fee30686d0dbd5bc3fa4540d84"
     },
-    "pilot/zombie363-116/animation.json": {
-      "bytes": 1046067,
-      "sha256": "3cfd4d206a8d0b1a376bbb2cee297b969ae928281173660a0759958fc576fae5"
+    "pilot/zombie361-44/textures/39c1f88fb293.png": {
+      "bytes": 1925291,
+      "sha256": "39c1f88fb29379a858bab56c3b71c1dfee844c94bc36b678f2712e1d94f72df4"
     },
-    "pilot/zombie363-116/textures/06e58d03117a.png": {
-      "bytes": 280381,
-      "sha256": "06e58d03117a6a52d157547e5d2ca1de1a29301a1ff265f51f22828675387ded"
+    "pilot/zombie361-44/textures/4787b1acba50.png": {
+      "bytes": 1242316,
+      "sha256": "4787b1acba503adb1f57a1faf08d4bf48409ea2bc0a3e2e0793a17511cff6177"
     },
-    "pilot/zombie363-116/textures/2eea37c9574a.png": {
-      "bytes": 14387,
-      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    "pilot/zombie361-44/textures/5c2d3543a7c2.png": {
+      "bytes": 3674,
+      "sha256": "5c2d3543a7c2a63f715fe5a2ce5dfd1723a06ca5277e9c1f20e7732781b37c17"
     },
-    "pilot/zombie363-116/textures/7924e0d6960d.png": {
-      "bytes": 2111,
-      "sha256": "7924e0d6960dcba0b775b7ebc7d6a49ecb82b27b55b3216f4f6d83f04492a45a"
+    "pilot/zombie361-44/textures/c82c2ae9b582.png": {
+      "bytes": 119248,
+      "sha256": "c82c2ae9b5826157a0397d9a840453d595f0541e90c9df44a2daccf928c14dcc"
     },
-    "pilot/zombie363-116/textures/83ee96411e8a.png": {
-      "bytes": 137348,
-      "sha256": "83ee96411e8a33cdd3689e43b072958e818a8b5f2e520c76e3d4c92db958f12c"
+    "pilot/zombie361-44/textures/eb0efe09c56c.png": {
+      "bytes": 65611,
+      "sha256": "eb0efe09c56cfec078eca747b19519bd05badd01a748f8f2fd9d26f2b92fe64d"
+    },
+    "pilot/zombie361-46/animation.json": {
+      "bytes": 9847858,
+      "sha256": "b8dffe2302fff1e22610e3dddd7b5b9748ebc3075c0fe2465f5cbb5556c460a3"
+    },
+    "pilot/zombie361-46/textures/133cdd025b80.png": {
+      "bytes": 143527,
+      "sha256": "133cdd025b8029bf92a46b4128e1215c6301e2abeb31d0aea6e43cbd290d384a"
+    },
+    "pilot/zombie361-46/textures/20ac6fbce8f1.png": {
+      "bytes": 21518,
+      "sha256": "20ac6fbce8f1d597019e352dc247ff6c482659865cc7af4c65ce6193b22f3864"
+    },
+    "pilot/zombie361-46/textures/2810f851e45f.png": {
+      "bytes": 547,
+      "sha256": "2810f851e45fecdde9705e228da56cd31dc4377cb3234d06f1f55d247fbab6eb"
+    },
+    "pilot/zombie361-46/textures/281e9eb4be2c.png": {
+      "bytes": 32127,
+      "sha256": "281e9eb4be2c20c88e05f2bd7b8054aadb2891fee30686d0dbd5bc3fa4540d84"
+    },
+    "pilot/zombie361-46/textures/386c7f4f9fff.png": {
+      "bytes": 80689,
+      "sha256": "386c7f4f9fff9f709574c0b5b7571cec4fbe8d3807646e35d775bbbb448f8a0c"
+    },
+    "pilot/zombie361-46/textures/39c1f88fb293.png": {
+      "bytes": 1925291,
+      "sha256": "39c1f88fb29379a858bab56c3b71c1dfee844c94bc36b678f2712e1d94f72df4"
+    },
+    "pilot/zombie361-46/textures/4787b1acba50.png": {
+      "bytes": 1242316,
+      "sha256": "4787b1acba503adb1f57a1faf08d4bf48409ea2bc0a3e2e0793a17511cff6177"
+    },
+    "pilot/zombie361-46/textures/5c2d3543a7c2.png": {
+      "bytes": 3674,
+      "sha256": "5c2d3543a7c2a63f715fe5a2ce5dfd1723a06ca5277e9c1f20e7732781b37c17"
+    },
+    "pilot/zombie361-46/textures/dc4bd756c641.png": {
+      "bytes": 2309778,
+      "sha256": "dc4bd756c641ea38535eb99c9b4d45285b4a24da8ba88c646fe9885a431924a4"
+    },
+    "pilot/zombie361-46/textures/eb0efe09c56c.png": {
+      "bytes": 65611,
+      "sha256": "eb0efe09c56cfec078eca747b19519bd05badd01a748f8f2fd9d26f2b92fe64d"
+    },
+    "pilot/zombie361-46/textures/f201ca3a6810.png": {
+      "bytes": 2403915,
+      "sha256": "f201ca3a68108bdf75af072c33ac97306a942caac7a266ae16fcea92346d1b1c"
+    },
+    "pilot/zombie361-46/textures/f3872c931725.png": {
+      "bytes": 2322253,
+      "sha256": "f3872c931725713ca695cf72bcbcd4e132ac94655f5425b0a8075f2d7a841805"
     },
     "pilot/zombie363-117/animation.json": {
       "bytes": 1761642,
@@ -7913,7 +8840,7 @@
       "sha256": "c958b22b496fc7f3b1d5ef0c4912814aa7428be90138fa41df18c9ab2e6836a8"
     }
   },
-  "sourceManifestSha256": "e2a4c50b8c0211e9d0f4d2fda060c41b225fa5a6e94bfafa060533e8fbc73605",
+  "sourceManifestSha256": "8bfdbdc43ef92aafa6dadcc66bb07cc47745a8ab0a95a4d876c195bb76ad32f9",
   "unavailable": 0,
-  "verifiedStaticTextures": 398
+  "verifiedStaticTextures": 368
 }

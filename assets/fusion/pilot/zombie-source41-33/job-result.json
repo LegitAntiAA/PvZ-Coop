@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 33,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/LadderZombie.prefab",
+  "output": "models/01f3a2bb598c0edeff299e60",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 31,
+    "4": 31,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 28,
+    "198": 2,
+    "199": 2
+  },
+  "status": "DeferredPS",
+  "modelSha256": "4363ec9ec29a59f4d8f87fa22eb0f6c72dcc36901a9f46454d0ce385fed91d76",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 31,
+  "sprites": 28,
+  "clips": 7,
+  "sourceInputs": 77,
+  "textureLinks": 1,
+  "seconds": 1.1959597999230027
+}

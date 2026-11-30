@@ -1,0 +1,33 @@
+{
+  "domain": "zombie",
+  "kind": 201,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/JacksonDriver.prefab",
+  "output": "models/add99787d5a1c1816651fc69",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 39,
+    "4": 39,
+    "61": 1,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 22,
+    "198": 4,
+    "199": 4
+  },
+  "status": "DeferredPS",
+  "modelSha256": "b6afdc014c62e5ba60601b6e913424e3c1e8cadc01237b7aa78e47c4486ef482",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 39,
+  "sprites": 22,
+  "clips": 3,
+  "sourceInputs": 51,
+  "textureLinks": 0,
+  "seconds": 0.6122571998275816
+}

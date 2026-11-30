@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1233,
+  "role": "preview",
+  "prefab": "Resources/Plants/PotatoMine/KelpMine/Water/KelpMine_waterpreview.prefab",
+  "output": "models/745996aae3a4c67b7b3d6f8b",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "1c2df274c0d13b0b9d284835c25434a6ce525788028c47bd428212de9d57c8f7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.31423059990629554
+}

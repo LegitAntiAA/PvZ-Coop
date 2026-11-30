@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 972,
+  "role": "preview",
+  "prefab": "Resources/Plants/ScaredyShroom/SuperDoomScaredy/UltimateDoomScared/UltimateDoomScaredpreview.prefab",
+  "output": "models/8e873503e6d1f8878b9d2b50",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "6951059534a1ba1ae05d816b844f73c90765e5e86f1632530bb9df34b7308151",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.17988909990526736
+}

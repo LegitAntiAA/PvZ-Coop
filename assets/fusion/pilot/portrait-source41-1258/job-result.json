@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1258,
+  "role": "preview",
+  "prefab": "Resources/Plants/Bamboo/LotusBamboo/LotusBamboopreview.prefab",
+  "output": "models/b627ae7c5f1f956519725be3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "0d26a630440d82bc5ec2727a5bc627dd22db28b7b164eeef415dcdbe015bc65e",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.13910570018924773
+}

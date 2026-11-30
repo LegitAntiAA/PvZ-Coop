@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 363,
+  "role": "runtime",
+  "prefab": "Resources/Plants/_TowerPlant/IceBlover/IceBloverprefab.prefab",
+  "output": "models/999dab205c9b15808c5dcab1",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 8,
+    "4": 8,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 7
+  },
+  "status": "StrictArt",
+  "modelSha256": "cd51bc16eff09d76498a3f7c1d18a2463bad6f12ad3cf6a1bf9a3e93e3a05af0",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 8,
+  "sprites": 7,
+  "clips": 3,
+  "sourceInputs": 29,
+  "textureLinks": 1,
+  "seconds": 0.6589471001643687
+}

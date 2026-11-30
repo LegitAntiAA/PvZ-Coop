@@ -1,0 +1,34 @@
+{
+  "domain": "zombie",
+  "kind": 12,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/ConeZombieDuck.prefab",
+  "output": "models/72210ac7100c7e37455c7c3f",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "331": 1,
+    "212": 24,
+    "199": 3,
+    "198": 3
+  },
+  "status": "DeferredPS",
+  "modelSha256": "19c297ff65c34a57a6f9369e192c40ad9f3750cacfc6627e4a378e98976eded8",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 29,
+  "sprites": 24,
+  "clips": 9,
+  "sourceInputs": 103,
+  "textureLinks": 10,
+  "seconds": 0.3361320002004504
+}

@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 15,
+  "role": "preview",
+  "prefab": "Resources/Plants/Tanglekelp/Tanglekelppreview.prefab",
+  "output": "models/4b5de5362848a3b6e055f711",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "4de9411525bbde36760c464ee51f1dde7e1d2bc60788468aefb5513e4da1616d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.29285069997422397
+}

@@ -1,0 +1,73 @@
+{
+  "id": 195,
+  "enumName": "Bullet_doom_big_ulti",
+  "binding": {
+    "id": 195,
+    "enumName": "Bullet_doom_big_ulti",
+    "resourceKey": "Bullet/Prefabs/Bullet_doom_big_ulti",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_doom_big_ulti.prefab",
+    "prefabSha256": "58b6b638153bd604b5e9dff2c96d8e6643324776b3c822d3740bcc4fd6c5dbc8",
+    "prefabGuid": "8f74f38c59b6aab40b3a2c86980f3b11",
+    "rootBindings": [
+      {
+        "className": "Bullet_doom_ulti",
+        "parentClass": "Bullet_doom",
+        "scriptGuid": "713a0b489ad5a90a8b678596c4d78795",
+        "script": "Scripts/Assembly-CSharp/Bullet_doom_ulti.cs",
+        "scriptSha256": "e49be80852e4ded84fbeebe53ce6346c7c42324be31e78e22919c6cec0db9496",
+        "scriptMetaSha256": "eaf4f17eb9f55f9dc3ac3df13d73d2502b00069de77d66e2744ac8ba769479f4",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_doom_ulti",
+          "Bullet_doom",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/195",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "19db51491785f5bb6ed92cce7c2049f35dd948fae150e9c86a16adf233932ab2",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_doom_big_ulti",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.124992006,
+        "y": 0.124992006,
+        "z": 0.124992006
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.05576010001823306
+}

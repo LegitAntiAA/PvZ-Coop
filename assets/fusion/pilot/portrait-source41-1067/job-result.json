@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1067,
+  "role": "preview",
+  "prefab": "Resources/Plants/CattailPlant/CattailPlantpreview.prefab",
+  "output": "models/5c77dc9acd1533c3ef85ee44",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "1db69cb818b82719baa950fdc7d2ad050a12fae6a477282d380697694fabfcbe",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.31785580003634095
+}

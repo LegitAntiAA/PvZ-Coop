@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1068,
+  "role": "runtime",
+  "prefab": "Resources/Plants/CattailPlant/IceCattailprefab.prefab",
+  "output": "models/deafdbebfb1058352e9a1c90",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 16,
+    "4": 16,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 13
+  },
+  "status": "StrictArt",
+  "modelSha256": "f182d33e46fed1a9105b7885d62152dd33c57152411a0f7fafbba09b150a98f2",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 16,
+  "sprites": 13,
+  "clips": 2,
+  "sourceInputs": 35,
+  "textureLinks": 0,
+  "seconds": 2.8014939001295716
+}

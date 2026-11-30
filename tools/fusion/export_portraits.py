@@ -366,7 +366,19 @@ def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
             "spriteRendererFileId": None, "unsupportedReason": None, "sourceVersion": "4.1", "sourceBinding": loader}
         models.append({"kind": kind, "package": mapping[kind][1], "sha256": digest(package_path)})
     zombie_catalog={row["id"]:row for row in read_json(pathlib.Path(catalog41).with_name("zombies.json"))}
+    retained_path=repo/"tools/fusion/reference/retained-npc-visuals-4.1.json"
+    retained={row["kind"]:row for row in read_json(retained_path)["entries"]} if retained_path.exists() else {}
     for kind in zombies:
+        if kind in retained:
+            row=retained[kind]
+            old_model=repo/"assets/fusion/pilot"/row["package"]/"animation.json"
+            if not portable(row["package"]) or ".." in pathlib.PurePosixPath(row["package"]).parts or digest(old_model)!=row["modelSha256"]:
+                raise ValueError("retained native NPC preview identity differs")
+            if str(kind)not in manifest["groups"]["zombies"]:
+                proof={"sourcePrefab":read_json(old_model)["sourcePrefab"],"model":"pilot/"+row["package"]+"/animation.json","modelSha256":row["modelSha256"]}
+                manifest["groups"]["zombies"][str(kind)]={"id":kind,"status":"unsupported","publicAccepted":False,"package":None,"packageSha256":None,"reason":"retained_native_model_preview","sourceVersion":"reference231","sourceModelFallback":proof}
+                bound["zombies",kind]={"group":"zombies","id":kind,"prefab":None,"spriteRendererFileId":None,"unsupportedReason":"retained_native_model_preview","sourceVersion":"reference231","sourceBinding":proof}
+            continue
         package_path = pilot / ("zombie-source41-" + str(kind)) / "animation.json"
         package = read_json(package_path)
         validate_source41_zombie_fallback(package,package_path,kind,zombie_catalog[kind],assets41,source_hashes)
@@ -382,6 +394,7 @@ def merge_admitted41(repo, assets41, catalog41, output, pilot_root=None):
     manifest["catalogOrder"] = orders
     manifest["source41Projection"] = {"cohortSha256": digest(cohort_path), "nativePackageTableSha256": digest(visual_path),
         "sourceCatalogSha256": digest(pathlib.Path(catalog41)), "plants": models, "zombies": zombies}
+    manifest["source41Projection"]["retainedNativeVisuals"]=[retained[k] for k in zombies if k in retained]
     manifest["counts"] = {group: {"total": len(rows), "ready": sum(r["publicAccepted"] for r in rows.values()),
         "unsupported": sum(not r["publicAccepted"] for r in rows.values())} for group, rows in manifest["groups"].items()}
     manifest["textureCount"] = len(manifest["textures"])

@@ -394,7 +394,7 @@ bool UpdateNativeChomper(Plant* plant)
         if(eat&&source41&&profile->cherryBite)
         {
             const auto* definition=FusionFindPlant(kind);if(!definition||!GetNativeSourcePlantNodePoint(plant,"",sourceCherryX,sourceCherryY))return true;
-            sourceCherryX+=float(1.5*kFusionBasePixelsX);sourceCherryY-=float(.5*GetNativeFusionPixelsY(plant->mBoard));sourceCherryDamage=definition->damage;
+            sourceCherryX+=float(1.5*kFusionBasePixelsX);sourceCherryY-=float(.5*GetNativeFusionPixelsY(plant->mBoard));if(!GetNativeSourceAttackDamage41(plant,sourceCherryDamage))return true;
             if(!CanApplyNativeSourceCherry269ExplosionAt(plant->mBoard,sourceCherryX,sourceCherryY,plant->mRow,0,kind,sourceCherryDamage))return true;
         }
 
@@ -577,7 +577,8 @@ bool PrepareSourceFumeHit41(Plant* plant,Zombie* target,FusionFumeHitPolicy41& p
     const auto* def=FusionFindPlant(d->kind);if(!def)return false;
     FusionSource41ArmorFacts armor;
     if(policy.multiplier!=FusionFumeMultiplier41::One&&!QueryNativeSource41ArmorFacts(target,armor))return false;
-    if(!TryGetFusionFumeDamage41(policy,def->damage,z->kind,armor.firstType,armor.secondType,armor.firstPresent,amount)||
+    int raw=0;if(!GetNativeSourceAttackDamage41(plant,raw))return false;
+    if(!TryGetFusionFumeDamage41(policy,raw,z->kind,armor.firstType,armor.secondType,armor.firstPresent,amount)||
        !CanApplyNativeSourceTypedDamage41(target,policy.damageType,amount,d->kind,false))return false;
     if(policy.coldLevelsAfterDamage&&!HasNativeSource41Controls(target))return false;
     if(policy.addPoisonAfterDamage){FusionPoison41Inputs inputs;if(!QueryNativePoison41Inputs(target,inputs))return false;}
@@ -607,7 +608,7 @@ bool ApplyNativeFumeAreaDamage(Plant* plant, int damage, unsigned int flags)
     const auto* profile=data ? FindFusionFumeProfile(data->kind) : nullptr;
     if (!profile) return false;
     if (!HostPlant(plant)) return true;
-    if (FusionUsesSource41Plant(data->kind)) damage=FusionFindPlant(data->kind)->damage;
+    if(FusionUsesSource41Plant(data->kind)&&!GetNativeSourceAttackDamage41(plant,damage))return true;
     if(!FusionUsesSource41Plant(data->kind)&&data->kind==1159){damage=40;flags=2U;}
     if(!FusionUsesSource41Plant(data->kind)&&data->kind==1160)damage=80;
     FusionFumeHitPolicy41 sourcePolicy;const bool sourceHit=TryGetFusionFumeHitPolicy41(data->kind,sourcePolicy,FusionUsesSource41Plant(data->kind));
@@ -804,7 +805,7 @@ void CreateNativePuffProjectile(Plant* plant, Projectile* projectile)
     const auto* source=GetNativePlantData(plant);
     if (!HostPlant(plant) || !source || (source->kind!=6&&source->kind!=19&&!(FusionUsesSource41Plant(source->kind)&&FusionSource41SmallPuffPlant(source->kind))) || !projectile) return;
     NativeProjectileData data; data.kind = 9;
-    if(FusionUsesSource41Plant(source->kind))data.damage=FusionFindPlant(source->kind)->damage;
+    if(FusionUsesSource41Plant(source->kind)&&!GetNativeSourceAttackDamage41(plant,data.damage)){projectile->Die();return;}
     if(FusionUsesSource41Plant(source->kind)&&!PrepareNativeProjectileSource41(data,source->kind,1)){projectile->Die();return;}
     // The factory hook runs before Plant::Fire assigns Puff motion. Initialize
     // the real body before attachment validates its source metadata.

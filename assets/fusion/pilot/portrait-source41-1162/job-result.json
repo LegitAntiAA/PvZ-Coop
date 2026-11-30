@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1162,
+  "role": "preview",
+  "prefab": "Resources/Plants/PotatoMine/CherryMine/CherryMinepreview.prefab",
+  "output": "models/12c4d4a283a4b3c2829bbfb4",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "ee364727076e62069751772201d849c6220d86b8d1ab060010385887dd41c838",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.8988198998849839
+}

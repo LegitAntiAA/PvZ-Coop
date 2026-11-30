@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 21,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Cactus/Cactusprefab.prefab",
+  "output": "models/4ea06be159ecf72d589609ea",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 19,
+    "4": 19,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 15
+  },
+  "status": "StrictArt",
+  "modelSha256": "340d1d09e0f101dd8a1e15c2ccaa1ae0e1f86bee9c677534c848cab740c4596c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 19,
+  "sprites": 15,
+  "clips": 6,
+  "sourceInputs": 51,
+  "textureLinks": 1,
+  "seconds": 0.6602439999114722
+}

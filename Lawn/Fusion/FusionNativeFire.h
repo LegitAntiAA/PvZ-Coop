@@ -11,6 +11,8 @@ bool HandleNativeTorchwood(Plant* plant);
 // One already-observed physical contact. Policy must be the REAL source kind;
 // success commits actual metadata/fresh allocation before retiring the input.
 bool TryConvertNativeTorchProjectile(Plant*,Projectile*,uint16_t sourceTorchKind,bool& counted);
+// Actual IceBlover KeepEffect: captured caller stamp survives its preceding Die.
+bool ConvertNativeSourceBloverSnow97_41(Board*,Projectile*,uint16_t callerKind,uint16_t callerId,uint32_t callerToken);
 bool IsNativeHotProjectile(const Projectile* projectile);
 bool ApplyNativeFireImpact(Projectile* projectile, Zombie* primary);
 void NativeWarmAfterDamage(Zombie* target);

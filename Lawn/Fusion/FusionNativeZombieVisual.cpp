@@ -1,6 +1,7 @@
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionNativeWater268.h"
 #include "FusionSourceNpc41Visual.h"
 #include "FusionNativeFlag41.h"
 #include "FusionCampaign342Rules.h"
@@ -204,6 +205,23 @@ const char* CohortPackage316(uint16_t kind)
 
 bool Npc41(uint16_t kind){return FindNativeNpc41Model(kind)&&FusionUsesSource41Zombie(kind);}
 
+bool Npc41ParticlesDeferred(uint16_t kind)
+{const auto* p=FindNativeNpc41Model(kind);return Npc41(kind)&&p->cosmeticParticlesDeferred;}
+std::vector<int64_t> ZombieParticleComponents41(const Json& package)
+{
+    std::set<int64_t> ids;std::vector<int64_t> result;
+    for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)
+    {
+        const auto id=c.at("fileId").get<int64_t>();
+        const auto serialized=c.at("serializedComponent").get<std::string>();
+        const char* type=c.at("typeId")==198?"ParticleSystem:":"ParticleSystemRenderer:";
+        if(id<=0||!ids.insert(id).second||serialized.find(type)==std::string::npos)
+            throw std::runtime_error("invalid source Zombie particle identity");
+        result.push_back(id);
+    }
+    return result;
+}
+
 bool SnowKind41(uint16_t kind){return kind==55||kind==84||kind==85;}
 const char* SnowPrefab41(uint16_t kind)
 {return kind==55?"Resources/zombies/_prefab/SnowConeZombie.prefab":kind==84?"Resources/zombies/_prefab/SnowNormalZombie.prefab":kind==85?"Resources/zombies/_prefab/SnowBucketZombie.prefab":nullptr;}
@@ -269,6 +287,8 @@ const char* DayPrefab273(uint16_t kind)
 {
     switch(kind)
     {
+    case 77:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperPolevaulter.prefab":nullptr;
+    case 91:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/PolFootballZombie.prefab":nullptr;
     case 217:return "Resources/zombies/_prefab/SuperDancePolZombie.prefab";
     case 3:return "Resources/zombies/_prefab/PolevaulterZombie.prefab";
     case 6:case 7:return BatchPrefab282(kind);
@@ -330,101 +350,103 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {0,"c0f9af807e8748b758f2d07e2119ff48892d695455d2f0424a296d14989cf4d7",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {1,"14d876f40dd0ca7f22c9edb1fbc02eb27b01fee1e5d9bf90863465664bda6898",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {2,"3e2ddf7d54232c0d828255d6d2fd5640712b46bbe983f646d1c97a7a05078c16",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {3,"5347e5d804e5f9133bde641c434e8fda9111278c0a40fe7665d03a02e2d9033c",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {3,"09fc2c5cec7a3bc0e545f0c28df7674b3a3ed0f9070e85812edd6ec5234981f6",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {4,"c069ad4c9a90008220a955ada4bfd0b81a95455c224ef3a1e7c6ac477a4afa07",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
-    {5,"b6d7638424c55e742586b279cb69ef4db6c70f078b33dcb4a047f542d66f14ea",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
-    {6,"6ed4b4f2e875590ff08f2df47eef34a63e76fa7a3ee90123fdc28e72dd3563f8",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {7,"efdc4d160574499cb2f8d19f7e63189c4902dd2a8b490d28f0357f7b62413224",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {8,"f27b0f5bfbe8d6c92f9d06d8d95a04f55a873a9ef81aa71f4a6aff2477ac53c0",{-0.27f,-2.45f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {5,"ad63134a2e9727e4c59c9a088b694459caab2ee2543346a3566c238740482edc",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
+    {6,"6b997d14dcd5f6704bafdf12897d8ca21f84b68ea4ae10ad48392b30bde47c89",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {7,"b61bbfbd73f77c0c9781e643a65764b9a2617e09798dd629346fdc9243befbe5",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {8,"e7daa0dbc7cb92bcf47d2fce5bfddbecab945ad422afd39f0fed656ab2fe6a27",{-0.27f,-2.45f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {9,"b5434c895647ba1d9f4f595a07898fa5f9292ffd8866a3a47045af1e80204329",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {10,"dd254a5cb7c2f492e3ffc9beb5f480bd1ffa25e1750869febea1e03a0cad660c",{1.436f,0.122f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {11,"7655d941b1e236fa29bcaa4416b4387ba062349371b627a4b3119758c450e3c3",{2.988027f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {12,"08f1aea1d41a4167c367278763698a27fd976aec381e5532f4dedf13831bd1b7",{1.385f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {13,"ab407bb3703e2116716335757bd59e2edc9a80cc1d48c01a19e7ef28c8b34790",{5.43f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {14,"d50d4a34113b3f15c054fe7945bae0fd13751d6c3d5554c248eef2bcbdab7fcd",{7.32f,-1.68f,0.0f,0.0f,0.0f,0.0f,1.0f,0.9f,0.9f,0.9f},1.0f},
-    {15,"2e6e410f5ef3e386206870b673afd369947a76fb6a3ddb80ac1f0e80778ced2e",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
-    {16,"02ff47bef879f843cb7385e61409b2924d1c19f0d40521f810b5e10e1df8a218",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
-    {17,"8e3524569ea5b4d6b54d13e430dab07ef066d1db3156cf21ea0221b59d183f5f",{4.493f,-0.049f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {18,"bb61e9fc58b5f06638f5741004f561a01fb82df20a57b603e21448c3347b24bd",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
-    {19,"e2a3f2e6e4b7c46ca6a118597583cd8f264964bcf6bd1e5955c3074788b5a428",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
-    {20,"f56999da376850d7baa7b273e7e77706db3e2a1c4887683674d8b73d152f474a",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {10,"c38879569913323582141cb68994fc06f9358e6f1cd3e30eee05f0e0c44ebe4e",{1.436f,0.122f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {11,"ca25b84e6dfbd7b8aa6c226cc3b298751adb93367d9f050ef678e2fa1b1b65d1",{2.988027f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {12,"19c297ff65c34a57a6f9369e192c40ad9f3750cacfc6627e4a378e98976eded8",{1.385f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {13,"f17b5405b54edfb05424b05c7c6e329509d7a15d7217feb507a1df94958c1ffb",{5.43f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {14,"dfc05ddaa428f669d690c0ba674da8358291078e90c17fe970358944240723c3",{7.32f,-1.68f,0.0f,0.0f,0.0f,0.0f,1.0f,0.9f,0.9f,0.9f},1.0f},
+    {15,"57d90b8ebb0243c9f618bb22f391202e67a36f64443173f0590efe7aeb2f06af",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
+    {16,"6d8d08368860f1a64ea48ddaa629a63b3c0229129d7a9ed23badb731e73b7cc7",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {17,"5478d3aea0da11570e6b9f34c0c1e39ef067388b9c5b099dcbd52421335dd89c",{4.493f,-0.049f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {18,"3f943f0c86045f44d28d38f8929629829ed3e56cf386dde4199dde0e82ac05d8",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {19,"8f32913010385788c5035f02c7c88a01cfe88a4b4efeedd80a58e418fdbbcf4b",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
+    {20,"469186f1872bee362894276b5803fd772a8e1c3a5314b7e9edb26fb9e4f9b5a5",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {21,"7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {22,"55710549ab928b007c09e8c0eceb5a25c62a0c87e6fe9df1edef432a62712d35",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {23,"3d25a6dbe5d8ea9efcc2e2adf79443a0d7077e2dbb8842cf4020d6c1773ac10e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {24,"275597ad75291065e54bb115607d05572d23920bbccebf401e57c68c29db6f5a",{0.366f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {25,"6edb23d7635b01da6550fcc90b7e241dacf5b3105604ed2879e9054dd27fb204",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {24,"ce86e38b7ab167354470d7c5ebd4e0c52a12afbd99540874bff308a7fc5915a5",{0.366f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {25,"c929ef69ecbd4dd7b33c8691eb59932d78cca2869b3af9fded79ef1c78404f4c",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {26,"ffb94947fdf0533fa1289e7a3ae419a0db7583929416e922592a0a4c192f7a3a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.55f,0.55f,0.55f},1.0f},
-    {27,"69889e98171d227d8cb8c4c493988fd6ba11f6fa767535b50811e971fd6510eb",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
+    {27,"2bad53b3af538d1849203c6b4583eb5c3e2cd01331e05b3c7d683332154cfe0a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
     {28,"763ba0f3a71857e4e5efc3c2612c6535858a270e16d289a24f5f8415cfb059f1",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {29,"6071e53eeba80f607ac91e9555d1bd11d92b77e1781f27eb7ce21fb32d63a5e7",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {30,"2e658fe600a767e35fb36ab50200604b15b62b06ab7edbc78fb27b7f3f3e5bac",{0.366f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {31,"1a6524824990eccb132724d3e32134a964eb60394e84dfb705682aaf41cbaebd",{4.531f,-2.228f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
+    {29,"d456ddd7a9c217c79c857751a71aba26d42ed565bee1058896dedf75a461d23e",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {30,"da256f9dde4d19e07157770c47b4c52c7a6aedad063b0c8eec4044f99c5d1aa2",{0.366f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {31,"08d9de09f41937b25a350850de1718b1b2d3536f23497c8a2e8304a88275f712",{4.531f,-2.228f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
     {32,"1df30c789b33990b1113cbef3d3628529da3ed77e1835cfccbe2a67ecf8dc259",{0.432f,-2.566f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {33,"2bef0a6b543b3ff13011c1938d8eb2877c7a10ef1f97c2099f1ee44823b5e8ac",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.77019f,0.77019f,0.77019f},1.0f},
+    {33,"4363ec9ec29a59f4d8f87fa22eb0f6c72dcc36901a9f46454d0ce385fed91d76",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.77019f,0.77019f,0.77019f},1.0f},
     {34,"322d0eed80ce5efca969ee4c9fa43ff0923b8093ac7537a8ed27799f9fc89c61",{0.432f,-2.566f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {35,"b581cb50314716e31c2e6918869b21b98581cf337dea50cbbf0840aa705ed750",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0555555555555556f},
-    {36,"022cd4cdc31728d6ec91278bf0bcfec6b47a50a5f8eaa0eefc4debfd4b4c3f55",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0555555555555556f},
-    {37,"bdd1219277c4a035b8dcc9f7dd6cf35851e41a7f6a04d815cdc20702c94ad728",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0555555555555556f},
+    {35,"3a985db560e408c3f189a17482e9bf51892a6cd4a514c97c103c12721b51a5ac",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {36,"c38e4434ee15d2c86b78b0a334e25c937c591a1febc143748ed8fe39f6eef680",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {37,"0209da0db0303709edf44d01961754026bcc9da69ddae3d50bbca89d170934b5",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
     {38,"965cfbc518bbba6700d5c8b9fdde8bfc6d8cbfee111a7ffbd5cde9415efd3148",{2.288f,-2.076f,0.0f,0.0f,0.0f,0.0f,1.0f,0.6f,0.6f,0.6f},1.0f},
     {39,"d6f41f0df2b3a74ebf18008c2abf2eedf5ba10bbe213f4d1c02edc160755c5d3",{2.288f,-2.076f,0.0f,0.0f,0.0f,0.0f,1.0f,0.6f,0.6f,0.6f},1.0f},
-    {40,"a9c3bee204636a6cac554a794c820275ffe451c21ac88b21e3bc95d0cda8ed51",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {40,"4a65b0d786e363ef58812c48ced682a91660a2215b7dab1bb860b05a7d56a2e6",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {41,"8ec40eaf95a6d38bdfc1f5ecf3ff6954de6ea05041fe176a4c77e8677fbfb6ae",{-0.1f,-1.669f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {42,"a6dcee7bab03beb312c7d43473a7ee48d62bf8739be2fc1003a478450ac21148",{-0.1f,-1.669f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {43,"8ec1d5752254e51b8b40cd896c25590aeeb33380c54691277308fa5ea82513ca",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {44,"8e8a968eeb084b40d88f4be25cdb3ba898ec2f65dcc0f2aee4921575503e0532",{-3.76f,-6.46f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3413376f,0.3413376f,0.3413376f},1.0f},
     {45,"a43211435d15302af2ea05414c051c7b89a956ae9a867897ae17b34ce1252334",{0.413f,-1.854f,0.0f,0.0f,0.0f,0.0f,1.0f,0.68f,0.68f,1.7435899f},1.0f},
     {46,"b8dffe2302fff1e22610e3dddd7b5b9748ebc3075c0fe2465f5cbb5556c460a3",{-3.76f,-6.46f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3413376f,0.3413376f,0.3413376f},1.0f},
-    {47,"efa5b9b90e01c6393196e1cb37c0975d5747eacc634785ee491050c61c7c196e",{2.386f,-1.34f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {47,"5c3e4b50927dbbc69eb5e91b5a6ba337c1c723072629f86a7031777624795bc7",{2.386f,-1.34f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {48,"78129d337c71bf6194a08a2b8b4ef807eb81062f0d98dcfaec152f9186eb9e87",{2.386f,-1.34f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {49,"19d3799af8f766a635516ed5cec8d7c61be8bbb03531486b22d152d6e22ea786",{5.31f,0.046f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {55,"900d0b954ca8380e4d8907d7a33da90af604d2f1555755ac625cf335c7621c09",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {84,"08d830774423ae7c9d4c9e399d5f1a2eb77e7705b2d6d0053b351a787785742a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {85,"3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {100,"6666f9f634a7b32442f2062735f46508d5d0991abcc7fef4966e84358cea5391",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {101,"4bfaa82d9d2ad152b4c19671fc022bd6434d0ea681b560d069a6c5bcf00486b8",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {102,"c4bc251d0fb9c19907207463ff8d23a0978a20d4555e15c79d88506c92995697",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {100,"c92b8f0e7777166efc71c306b0ecc1127f24d5ba25b221414262f696db5516be",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {101,"983eb3702d8a29967dda445661a6f45e0a426c4b66e2ac5d9e7f0b7d026edc9a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {102,"2bb689c7afb3f6adc39f181e98ef6fe0bb5c7d00e3b1a8126dc39f15ef058dad",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {103,"e642bb4ec8d34948182c31edd267329254e2bc518cddd181820b53f9f8353156",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {104,"7c6f7e865eb6b65b18867ef5984aaa11ad642edc4eef16fc672a3c98afc1c061",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
     {105,"9674a5743d9c3eb75667ce1732f53e1dfad037d5024c43af7d9a3e4f02ac09a5",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {106,"08e5d5b85c18fefbe390063bdca0daf06639e0f706b583627e6d0a768e4f36d7",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {107,"fc12b1bd9f8ca3b456da6bdd387a85c3462825e6a7eb59de835bc7a68ca72bd9",{0.903f,-0.395f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {108,"6a1dba8280d33cf820ed554527bd6ba663c5402fcd02c866e5adf4d6c48f8f90",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {108,"ee68d3c29ed88cfb9bfafaa7357dcc49a83a2e382877d769988916906fd2db5e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {109,"67ba3ec48a6b75bd297719f9d1d1119c315a363f16323e9a08c9771fdfaedc20",{2.28f,-1.87f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {110,"234a5f24d0e3cfe8d3ae473a3fe988837cf6ea28cf3b14f2b12a4a4c8cda3284",{0.81f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {111,"2bc66a468c651c183e53710e358537a69597a8619e538f13e3455ac4fa0fb02c",{0.903f,-0.395f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {112,"4765e46d09c156a412b0852c810847d59801edc5c8e6099961f1f81f98d41674",{4.411f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
-    {113,"3607f05ae6e2ab3d9e6c9f60add4161ec16d6444a7332c06d8c8c44d9e47caa8",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
-    {114,"0e28fd4eee921cf8853553a0431312ef3f28d76931ae24e8ec093da70366eab7",{1.243f,-2.545f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {115,"b0d150723111d0e7888a386ac362f41ac5a58d9b28896a2f23bc67aea666bb33",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {116,"3cfd4d206a8d0b1a376bbb2cee297b969ae928281173660a0759958fc576fae5",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {112,"6c184a6525b0e0c98f05a0614bea43c017d77cb92b66e94e728d5f81846b24b8",{4.411f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
+    {113,"9d10842108811cbc9b2530360363fce2af200b38df3c9a7748e3a627997bca06",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
+    {114,"d461d95158ac4c84834e4c86c94f684c3f20a22f1da3d46cd5ba41727da08ef6",{1.243f,-2.545f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {115,"d216dfa7dd0e488bd054fa36f778c057eab05eb870dc05457da67f87b6eb2faa",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {116,"614c956c7cdb94118920e963cee2c4c04a15a108e7a998a37065dcde86276e6b",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {117,"00565d4b45d13e7d6e47a107f1b924ff5334641eb4de22417c8a68915a74d803",{1.234f,-0.336f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {118,"89e6eee9e419c83eba5270efcce7c66487178c19feb58cbd54e4f6de46ae0b3e",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {119,"d92259046c12ad140c3a6c9e982846703a01e128e5432c7cac247689996e359b",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {200,"2c97d51c3243605386fd05e599aecc62a483c0f8a1c9861b8525b1db1995cc56",{-1.579f,1.639f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
-    {201,"9182c3a0ca6ac8b147bf334cdf108fefbe69d43781f8de18925b4402deae63e0",{4.89f,-1.24f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {118,"b3c9679bc4eb7d481ab41a4b2869a4cbc071594e22a5ea02ef0f6e08e0a2dec3",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {119,"025a3fc98b95e8b6dc8c2819ffb315d305e9705176913d30f9e76a5b55a01621",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {200,"7f0cd6f2bc39d34a8910a6bafa1870c3f731e8d34df85374444d21ba7c097346",{-1.579f,1.639f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
+    {201,"b6afdc014c62e5ba60601b6e913424e3c1e8cadc01237b7aa78e47c4486ef482",{4.89f,-1.24f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {202,"3fc405ca7cf90f03ad3df77c81e972d942a0651700c5b7cc0e0da96c3736a744",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {203,"2554211c8a21540f340b81fa4c5844e92152f02ee0bb31dc1cee178435e8f3c4",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
     {204,"daba6b4a22909450d7aa919ee04461304534e5d9712c56fa6555dac198e59489",{2.28f,-1.87f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {205,"b547184b6063a5a74de09a25cd990fb31740eb6647631a1257e97ef5d4e52efe",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.55f,0.55f,0.55f},1.0f},
+    {205,"c53db1478f7bf8b43532d5766a9809c42667fea10c9528a4b0e4b0834931a80d",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.55f,0.55f,0.55f},1.0f},
     {206,"221d8d6650e69067f54cc1e0cef0dc2f57772b5a93ca87cf12b416f93d245df5",{0.124f,0.39f,0.0f,0.0f,0.0f,0.0f,1.0f,0.55f,0.55f,0.55f},1.0f},
-    {207,"491bbc8b3aaa12e50d7e5f6a55d0fb0b1cd108ca8ff96e948c5a3de53801e59a",{1.436f,0.122f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {208,"5fc51b0d9a6e2508cfe6887cc837b03a7a505e40cd5a4c3690eb562242f0d295",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
+    {207,"4a1c1bff23a7d7dc63990f45cb17a380b083415b1d0c458ef836bf74f79f3938",{1.436f,0.122f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {208,"27c8456fc4ff7867b372d365f92dbf139dcc66e2cb31346e47542c3aecf7fce1",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
     {209,"c8247f2a6b954d0c55b36572e942f61ee01e052eb3980eb8428f0b34daf0a087",{0.432f,-2.566f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {210,"3ca4f0d78631653215b663b78055fc7e607db2d70a7be07e3b0816d9480ad91a",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
-    {211,"7be36b579abab2c0f219e24bc7d613a7ce31d18232553d640db1d5a329b67445",{-1.579f,1.639f,0.0f,0.0f,0.0f,0.0f,1.0f,0.7f,0.7f,0.7f},1.0f},
+    {210,"d53b61f4f98b00dc1d6a43e94855232c7d5043f196019f0186b4114fcf2772c0",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {211,"ba490786433acc04baf1ceee7857b1fe7e087041a0e9728d331c6ac88e96d831",{-1.579f,1.639f,0.0f,0.0f,0.0f,0.0f,1.0f,0.7f,0.7f,0.7f},1.0f},
     {212,"22e90227a3a08c8ab1e711f31adcef64fb32f9828eaf38f4481fbf9b3f013239",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
-    {213,"de52e8fb5ecba1b6d0f3f989a1c492c804a517bc5436714a11193545c6d7ec13",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.35f,0.35f,0.35f},1.0571428571428572f},
+    {213,"b579bfaea72c42bc24b296d79ebc61922c12bbc550706be1e7f8a0378c72cf6c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.37f,0.37f,0.37f},1.0f},
     {214,"6c02a4a6e1e45aa495cc4246dec537a0cf79089d3e70271e9a4148e732a067c3",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
     {215,"8ca996acc46de5b018d73929b2cecb4b9c395058e18ebbff6d803a00620086cd",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {216,"327881cf7499151b35cc1f78d525bde108c7553437413886702aa1acdc4078b5",{-0.19f,-3.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,1.0f},1.0f},
-    {217,"82ae34140d7ee6cee9827e3def3982d01b0a89a24eb935b6e1728de7819b1f14",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {218,"300175ec9d1d311aacaee4caa4c9911696b24990147f3c816b0de86256cf5d04",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
-    {219,"fd5dd284dd0b0e88f8035e6a08ad9e2daa74cea75800167be96318b55c49ff5b",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
-    {220,"d5ebd260c611acc93f168ec2921d304aba2bc9ab0984e4f4416bdfa652960d35",{2.04f,0.61f,0.0f,0.0f,0.0f,0.0f,1.0f,1.5f,1.5f,1.5f},1.0f},
-    {221,"3f096e4a6bdd547453c2b6d920aba2a8797146e0b1d02e291466e76c098bb1cc",{7.61f,-3.82f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
-    {222,"6507a3b963c012e277d6e6c4a936f32871c913d5ab6367c6c0fc9664ee696f8f",{2.439f,-0.691f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
+    {216,"59cb67e3466f57f74f5065a72d2478a8ec22e7b911e18c409fb7f6a517a13f9e",{-0.19f,-3.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,1.0f},1.0f},
+    {217,"ffc848650e8075f08df9cfe07afe8377d07196356354d0578c28f869faef29b2",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {218,"1e2564b2bf9cd3b020b24a26c3c43c3ced49b648c7d2388903f1be3cbe0b5db3",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
+    {219,"1f3f3ff5a44cdeca9865cd79c20b5f1e643b2ffb8554e9ed2cdf9bc22c9bdf47",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
+    {220,"3abb8aa72bac1510cceaf1a153bcb0afb46be8baadf395eeb210562bd06dd773",{2.04f,0.61f,0.0f,0.0f,0.0f,0.0f,1.0f,1.5f,1.5f,1.5f},1.0f},
+    {221,"2a6376053428da371961f828aa1b88e702a4dfaf0a59a7fe21584b1527b9cef1",{7.61f,-3.82f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {222,"229f99acf6dcf22cc5a75af26015d12d454b07aa5a72e575a693811e941fb3d3",{2.439f,-0.691f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
     {223,"0abb6b81165dee1599eed9a972bd612b86846d3b9242322e69e7c017dcfa739e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2827066f,0.2827066f,0.2827066f},1.0f},
-    {224,"63fc2cd047034310e6960b039b76d0f8c55165944ca584340f6e8bfbbefde1ae",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
+    {224,"bdf62d5e7f7d3605fd5d384e4f430bed73d228711eaa8388a37798d03f812809",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
+    {77,"0dbce191a53e95a080c3fe5270e6edf2f09ffefcb56c1380cb3977d8d251821f",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {91,"e63fef1f5505e2e6ccca022109aba28caf5bf95ba5ec328b91c1ee5944b5fc2a",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -758,11 +780,10 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
         model->rootBox313=box.at("fileId").get<int64_t>();
     }
     if((kind==26||kind==205)!=(!model->rootBox313))throw std::runtime_error("source313 root BoxCollider2D identity missing");
-    std::vector<int64_t> particles;
-    for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particles.push_back(c.at("fileId").get<int64_t>());
+    const auto particles=ZombieParticleComponents41(package);
     std::string error;
     stages377.Mark("source-validation");
-    if(!particles.empty()&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
+    if(!particles.empty()&&!Npc41ParticlesDeferred(kind)&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
     stages377.Mark("embedded-preflight");
     if(!model->animation.LoadParsed(board->mApp,path.string(),package,error,particles))throw std::runtime_error(error);
     stages377.Mark("animation-load");
@@ -850,7 +871,6 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     if(kind==111||kind==109)
     {
         const auto& missing=package.at(kind==111?"source111MissingTargetProof":"source109MissingTargetProof");
-        const auto& dormant=package.at(kind==111?"source111DormantParticleProof":"source109DormantParticleProof");
         const char* missingPath=kind==111?"Zombie_tie":"Zombie_jaw";
         std::vector<std::string> actualPaths;for(const auto& node:package.at("nodes"))actualPaths.push_back(node.at("path").get<std::string>());
         std::sort(actualPaths.begin(),actualPaths.end());
@@ -865,9 +885,12 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
         if(package.at("sourcePrefab")!=(kind==111?"Resources/zombies/_prefab/TallIceNutZombie.prefab":"Resources/zombies/_prefab/TallNutFootballZombie.prefab")||
            missing.at("path")!=missingPath||missing.at("reason")!="absent-from-complete-flat-source-transform-tree"||
            actualPaths.size()!=(kind==111?18U:22U)||std::find(actualPaths.begin(),actualPaths.end(),missingPath)!=actualPaths.end()||
-           missing.at("nodePaths")!=Json(actualPaths)||!missing.at("allOriginalCurveKeysRetained").get<bool>()||retained.empty()||retained!=expected||!prefabHash||
-           dormant.at("runtimeBound")!=(kind==111?"born-withEffect-false-and-intact-head-arm":"born-and-intact-head-arm")||!package.at("deferredComponents").empty())
+           missing.at("nodePaths")!=Json(actualPaths)||!missing.at("allOriginalCurveKeysRetained").get<bool>()||retained.empty()||retained!=expected||!prefabHash)
             throw std::runtime_error("source111 missing-target/dormant-particle proof differs");
+        if(!Npc41ParticlesDeferred(kind))
+        {
+        const auto& dormant=package.at(kind==111?"source111DormantParticleProof":"source109DormantParticleProof");
+        if(dormant.at("runtimeBound")!=(kind==111?"born-withEffect-false-and-intact-head-arm":"born-and-intact-head-arm")||!package.at("deferredComponents").empty())throw std::runtime_error("source111 dormant-particle bound differs");
         size_t systems=0,renderers=0;for(const auto& component:package.at("nonRenderingComponents"))
         {
             if(component.at("typeId")==199)++renderers;
@@ -883,6 +906,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
                 throw std::runtime_error("source111 clip activates unsupported LoseArm particle");
         if(systems!=1||renderers!=1||dormant.at("proofs").size()!=1)
             throw std::runtime_error("source111 incomplete particle proof");
+        }
     }
     auto model = std::make_unique<ZombieModel>();
     for(const auto& box:package.at("colliders"))if(box.at("type")=="box"&&box.at("node")==0)
@@ -1054,9 +1078,8 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     stages377.Mark("source-validation");
     if(core||snow||FindSpecialZombie269Profile(kind)||day||BatchPrefab282(kind)||jackbox)
     {
-        for(const auto& component:package.at("nonRenderingComponents"))
-            if(component.at("typeId")==198||component.at("typeId")==199)particleComponents.push_back(component.at("fileId").get<int64_t>());
-        if(!particleComponents.empty()&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
+        particleComponents=ZombieParticleComponents41(package);
+        if(!particleComponents.empty()&&!Npc41ParticlesDeferred(kind)&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
     }
     stages377.Mark("embedded-preflight");
     if (!model->animation.LoadParsed(app,path.string(),package,error,particleComponents)) throw std::runtime_error(error);
@@ -1408,6 +1431,12 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
     const auto* data=GetNativeSourceZombieData(zombie);
     if(data&&Npc41(data->kind)&&!FusionDayZombie273Doll(data->kind)&&!FusionDayZombie273NutArmor(data->kind))
     {
+        if(FusionDayZombie273Pole(data->kind))
+        {
+            const auto* state=GetNativeDayZombie273(zombie);if(!state)return false;
+            options.nodeActivityOverrides.push_back({"Shadow",state->shadowEnabled});
+            if(data->kind==91&&!data->sourceFirstArmorPresent41)options.hiddenNodePaths.push_back("Zombie_football_helmet");
+        }
         options.nodeActivityOverrides.push_back({"LoseHead",!zombie->mHasHead});
         options.nodeActivityOverrides.push_back({"LoseArm",!zombie->mHasArm});
         if(!zombie->mHasHead)options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
@@ -2554,7 +2583,7 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
         found->second->animation.DrawPose(graphics,pose.rootX-zombie->mX,pose.rootY-zombie->mY,pose.pixels/100,
             pose.state,pose.seconds,nullptr,-1,1,&pose.options);return true;
     }
-    if((data->kind==111||data->kind==109)&&(!zombie->mHasArm||!zombie->mHasHead))
+    if((data->kind==111||data->kind==109)&&!Npc41ParticlesDeferred(data->kind)&&(!zombie->mHasArm||!zombie->mHasHead))
     {
         if(zombie->mZombieAge%100==0)LawnNet::NetTrace("Fusion source nutZombie visual bounded refusal id=%u kind=%u arm=%d head=%d reason=activeLoseArmParticleNotCompiled",zombie->mNetId,data->kind,zombie->mHasArm?1:0,zombie->mHasHead?1:0);
         return true; // Explicit unsupported active-FX state; never draw a Pail alias.
@@ -2594,7 +2623,7 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
         options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
         for (const auto& path : model.upperArmPaths) ReplaceSprite(options,path,model.damagedArm);
     }
-    if (!Npc41(data->kind)&&(data->kind == 2||data->kind==4||data->kind==12||data->kind==13))
+    if ((!Npc41(data->kind)||data->kind==12||data->kind==13)&&(data->kind == 2||data->kind==4||data->kind==12||data->kind==13))
     {
         const auto expected=data->kind==2||data->kind==12?HELMTYPE_TRAFFIC_CONE:HELMTYPE_BUCKET;
         if (zombie->mHelmType != HELMTYPE_NONE && zombie->mHelmType != expected) return false;
@@ -2914,7 +2943,8 @@ bool QueryNativeMiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint
 {
     points={};count=0;active=false;
     const auto* context=zombie?GetNativeContext(zombie->mBoard):nullptr;
-    return context&&context->zombieVisuals&&context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active);
+    const bool result=context&&context->zombieVisuals&&context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active);
+    if(result&&NativeWater268ZombieCaptured(zombie))active=false;return result;
 }
 bool GetNativeSourceZombieMatrix313(const Zombie* zombie,const char* path,std::array<float,6>& result)
 {

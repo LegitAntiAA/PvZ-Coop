@@ -1,4 +1,6 @@
 #include "FusionFireActionBatchRules.h"
+#include "FusionCatalog.h"
+#include "FusionSourceBlow41Rules.h"
 #include "../../ConstEnums.h"
 #include <algorithm>
 #include <cmath>
@@ -32,6 +34,8 @@ constexpr FusionFireActionProfile kProfiles[] = {
 }
 const FusionFireActionProfile* FindFusionFireActionProfile(uint16_t kind)
 {
+    static constexpr FusionFireActionProfile pulse[]={{363,FusionFireActionFamily::Blover,300,true},{1275,FusionFireActionFamily::Blover,300,true},{1276,FusionFireActionFamily::Blover,300,true}};
+    if(FusionUsesSource41Plant(kind))for(const auto& p:pulse)if(p.kind==kind)return &p;
     for (const auto& p:kProfiles) if (p.kind==kind) return &p;
     return nullptr;
 }

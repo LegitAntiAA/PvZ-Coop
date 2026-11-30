@@ -1,0 +1,34 @@
+{
+  "domain": "zombie",
+  "kind": 13,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/BucketZombieDuck.prefab",
+  "output": "models/58a11496434d597da004efb7",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 29,
+    "4": 29,
+    "95": 1,
+    "61": 1,
+    "50": 1,
+    "114": 1,
+    "331": 1,
+    "212": 24,
+    "199": 3,
+    "198": 3
+  },
+  "status": "DeferredPS",
+  "modelSha256": "f17b5405b54edfb05424b05c7c6e329509d7a15d7217feb507a1df94958c1ffb",
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "nodes": 29,
+  "sprites": 24,
+  "clips": 9,
+  "sourceInputs": 103,
+  "textureLinks": 10,
+  "seconds": 0.36686740000732243
+}

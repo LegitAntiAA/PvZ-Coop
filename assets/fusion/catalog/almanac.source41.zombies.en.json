@@ -29,6 +29,14 @@
       "sourceFieldsSha256": "4cf5c1a2d7f211b4779944a307038e37bf834d20a6e86557cdf50e32f95218b5"
     },
     {
+      "id": 3,
+      "name": "Pole Vaulting Zombie",
+      "info": "Pole Vaulting Zombie vaults with a pole.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Jumps over the first plant he runs into. Can be blocked by tall plants.</color>",
+      "introduce": "<align=left><color=black>Once the best high jumper in his town, Pole Vaulting Zombie's career took a turn the day he forgot to set up the cushions behind the high jump stand.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b09d33439bd25231a1416481025be76cdca17a8ae25b8c1023746302802cea96"
+    },
+    {
       "id": 4,
       "name": "Buckethead Zombie",
       "info": "His bucket hat makes him extremely resistant to damage.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Bucket can be removed by Magnet-shrooms.</color>",
@@ -37,12 +45,132 @@
       "sourceFieldsSha256": "a7937aa00a657a6f27b97a97b1a4c1e4b929aee47d144d6ddea3051972676c6f"
     },
     {
+      "id": 5,
+      "name": "Newspaper Zombie",
+      "info": "His newspaper provides limited defense.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Travels normally at first, but speeds up after losing his newspaper (movement speed ×2.5, attack speed ×1.5).</color>",
+      "introduce": "<align=left><color=black>\"You can't fault him for being frustrated; he was just about to finish the crossword puzzle (vertical word number 23 is 'Brains'), which explains why he was holding the paper upside down.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b51c8e5cfa0d3e71fc10baed8c399feabf40be2a2eeb2bae9ec3da438da80aa1"
+    },
+    {
+      "id": 6,
+      "name": "Dancing Pole Vaulter",
+      "info": "After vaulting over, summons his Backup Pole Vaulters.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Summons 4 Backup Pole Vaulters after jumping. Does not summon if the jumping is blocked.</color>",
+      "introduce": "<align=left><color=black>Dancing Pole Vaulter's athletic skills are average by zombie standards. On the advice of the Backup Pole Vaulters, he decided to pursue the idol path. Now, his pop song \"Just Brains,\" a collaboration with Michael Jackson, is becoming a hit.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "03764ac607b939112e25438760387ec880213af5c270eac13c71f38d98fd641f"
+    },
+    {
+      "id": 7,
+      "name": "Backup Pole Vaulter",
+      "info": "Climb over a plant.\n\n<color=black>Toughness: </color><color=#4B0082>270</color>\n<color=black>Traits: </color><color=#4B0082>Jumps over the first plant he runs into. Can be blocked by tall plants.</color>",
+      "introduce": "<align=left><color=black>The four brothers, once troubled orphans, developed twisted personalities and bullied others at the Zombie Academy. One day, they saw Dancing Pole Vaulter performing joyfully on stage, and it changed them. From that moment, they joined him in performing on stage together.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9f5e304e1170a2f008ff149c329199b04c37ce2230bc40185df186d29d9d1c5b"
+    },
+    {
+      "id": 8,
+      "name": "Screen Door Zombie",
+      "info": "Can block bullets coming from the front.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Screen Door can be removed by Magnet-shrooms.</color>",
+      "introduce": "<align=left><color=black>Screen Door Zombie, once an FBI task force member with a bad temper but a righteous heart, never negotiated with robbers—he'd just break down doors to save hostages. After becoming a zombie, his kind heart stayed the same. When he saw zombies kidnapping a little ghost zombie, he tried to break in, but they coated the door with glue, trapping his hand.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5e7252db1807dc5fe2b52d8ba5b0f944d864b435ba031c38151d5a951a8cd504"
+    },
+    {
       "id": 9,
       "name": "Football Zombie",
       "info": "Runs super fast.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1400  (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Football Helmet can be removed by Magnet-shrooms.",
       "introduce": "<align=left><color=black>Football Zombie is a sports star among zombies, admired by many for his heroic presence on the field. Many companies want to hire him, but his salary demands are steep—an annual pay of 10,000 brains.</color>",
       "cost": "",
       "sourceFieldsSha256": "82387f0d3e524953e196febd9dd0d4c535b3f902f36ce4dde865d9d97e134e81"
+    },
+    {
+      "id": 10,
+      "name": "Michael Zombie",
+      "info": "Leads the charge with his ultimate dance moves.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Summons 4 Dancing Pole Vaulters at a time, keeps summoning if a Dancing Pole Vaulter dies. Does not summon while eating.</color>",
+      "introduce": "<align=left><color=black>Black suit, black hat—he's not here for a funeral. He's just a dancer, and you can call him Michael Zombie.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "8e62dca1c11eec3059ad272e2b65ec90f9a977015dabf4d65f7b850f7aed911c"
+    },
+    {
+      "id": 11,
+      "name": "Ducky Tube Zombie",
+      "info": "Can swim in water lanes.\n\n<color=black>Toughness: </color><color=#4B0082>270</color>",
+      "introduce": "<align=left><color=black>It takes a certain kind of zombie to be a Ducky Tuber. Not every zombie can handle it. Some crack. They can't take it. They walk away and give up on brains forever.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "19525915efbeb0b223d593db63468fa2f845e8f5b2efe78e1c86d03f74cd9f68"
+    },
+    {
+      "id": 12,
+      "name": "Ducky Tube Conehead",
+      "info": "Can swim in water lanes.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 370 (Type 1)</color>",
+      "introduce": "<align=left><color=black>They say bad students always have fancy stationery, but Ducky Tube Conehead doesn't agree. After all, he refuses to admit he's one of them.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0a3a3c66e6cdb8bf0c4904d4efb5b251f08e88aa294a2f397900b1c5f1343879"
+    },
+    {
+      "id": 13,
+      "name": "Ducky Tube Buckethead",
+      "info": "Can swim in water lanes.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>",
+      "introduce": "<align=left><color=black>Ducky Tube Buckethead never wanted to wear that leaky float ring… but what can he do? That rusty bucket on his head isn't exactly waterproof.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6b7d86963755716bd283765e5523dbc85a1e0a5f6fb470c00a36dac9e81d5f2a"
+    },
+    {
+      "id": 14,
+      "name": "Zombarine",
+      "info": "The zombies' premier vehicle against water plants.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>Moves fast and sinks any plant it comes to contact with, dealing 500 Damage to anti-crush plants.",
+      "introduce": "<align=left><color=black>The formidable Zombarine, designed based on bionic principles, is both majestic and intimidating—a coveted war weapon for zombies. \"Now we just need to tackle the issue of seaweed getting tangled in the propeller,\" said Dr. Edgar.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ab4664683a88a7afad5a4462284f7657d0425f7bcb966074f659695c526216ca"
+    },
+    {
+      "id": 15,
+      "name": "Scholar Zombie",
+      "info": "Deals huge damage alongside his sturdy books.\n\n<color=black>Damage: </color><color=#4B0082>400</color>\n<color=black>Toughness: </color><color=#4B0082>720 +1100 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Short-term invincibility and increased speed (movement speed ×10, attack speed ×3) after his book is broken.</color>",
+      "introduce": "<align=left><color=black>As a leading authority in the academic realm, Scholar Zombie is frequently seen in the library. His passion for reading runs deep, and disturbing him while he reads can spark his fury. This old gentleman will make sure you understand the true meaning of \"knowledge is power.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4672a5c51e6dc8120757ca39e19d213e3b12c38002ad09138e7bd6abc8b31325"
+    },
+    {
+      "id": 16,
+      "name": "Zomboni",
+      "info": "The Zomboni applies ice, steam and pressure to your plants.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Deep Chill.",
+      "introduce": "<align=left><color=black>The zombie driving is an excellent driver, especially considering that few zombies can navigate from the ice rink to the grass field. Now, he must go pay the fine. The ice machine he operates isn't a Zamboni; it's a Zomboni produced by Company B.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4fbafdf8aaa1323b3732215e698c9dd399e74e6bf1782e88864b23436c0e7977"
+    },
+    {
+      "id": 17,
+      "name": "Snorkel Zombie",
+      "info": "Snorkel Zombie can swim underwater.\n\n<color=black>Toughness: </color><color=#4B0082>270</color>\n<color=black>Traits: </color><color=#4B0082>Submerges to avoid straight-firing projectile attacks.</color>",
+      "introduce": "<align=left><color=black>Snorkel Zombie may have a broken mask, but that doesn't hinder his ability to dive and float in the water. His so-called \"sinking\" isn't due to his diving skills; he simply doesn't require air to breathe.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ad78ef934abbb06531235ba96f30ac839f3f1e0172613a00c27b6f46501dbb4e"
+    },
+    {
+      "id": 18,
+      "name": "Bobsled Zomboni",
+      "info": "Only appears when there's ice on the field.\n\n<color=black>Toughness: </color><color=#4B0082>2700</color>\n<color=black>Traits: </color><color=#4B0082>Moves very fast when on top of ice. Immune to Chill and Deep Chill.</color>",
+      "introduce": "<align=left><color=black>This car, designed by ski enthusiasts, drives smoothly on snow and ice, even achieving higher speeds than on grass. Unfortunately, it has a flaw: it can only be started on icy surfaces.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "adbcc19e3b86b98fff8f0d7ad221e857b65088f05967b9c7cb42986839290602"
+    },
+    {
+      "id": 19,
+      "name": "Dolphin Rider Zombie",
+      "info": "Dolphin Rider Zombies use dolphins to bypass your defense.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Jumps over the first plant he runs into. Can be blocked by tall plants.</color>",
+      "introduce": "<align=left><color=black>Dolphin Rider Zombie is a part-time performer and dolphin keeper at an aquarium. The dolphin he rides is a zombie, but unlike typical zombies, this \"zombie dolphin\" has no desire for brains.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b96cb2f2c061d7ae74de7b2dbf54fa2e25032c631bef239abc979326e0ee4583"
+    },
+    {
+      "id": 20,
+      "name": "Trident Zombie",
+      "info": "Throws a trident to attack your plants.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>6-9s after entering or when blocked, throws a trident, causing damage to plants equal to 20% (minimum of 60) of their current HP.</color>\n<color=black>Minimum Search Range: </color><color=#4B0082>4 Tiles in Front</color>",
+      "introduce": "<align=left><color=black>Trident Zombie was originally just a regular javelin thrower who became a fisherman after retiring. However, when he went to the river to fish, he sank because he couldn't swim. When he came ashore, he realized he had become what he is now.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9ae9b244938a36bb3e76b9513360cb2c3ca545c6226336f594902e8999dacc1a"
     },
     {
       "id": 21,
@@ -69,6 +197,118 @@
       "sourceFieldsSha256": "dae7f6f6ccda1f38b40fb5ca8bd6e273888b89c8425a6abd697a5c40a6e4df4c"
     },
     {
+      "id": 24,
+      "name": "Jack-in-the-Box Zombie",
+      "info": "This zombie carries an explosive surprise.\n\n<color=black>Explosion Damage: </color><color=#4B0082>1 Million</color>\n<color=black>Explosion Radius: </color><color=#4B0082>1.375 Tiles (≈ 3×3)</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Will sometimes explode and insta-kill surrounding plants.</color>",
+      "introduce": "<align=left><color=black>Although Jack-in-the-Box Zombie is a mental patient, the circus welcomed his application. Be wary of what's in his toy box; it's sure to scare you.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "361191a7da40ed8af4a4e72a5e75b72badccf8a173aef1cc5995e400e2fce561"
+    },
+    {
+      "id": 25,
+      "name": "Balloon Zombie",
+      "info": "Balloon Zombie floats above the fray, immune to most attacks.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 20 (Type 1)</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium Fast</color>\n<color=black>Traits: </color><color=#4B0082>Cannot be damaged by most plants while flying.</color>",
+      "introduce": "<align=left><color=black>Balloon Zombie, one of the Zomppelin creators, frequently gets asked why he's tied balloons to himself. His usual reply is, \"That was my conclusion.\" However, the truth is that the balloons simply got tangled by chance.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "8fc54280c1d39292f8b352f26a8f3a89cffe33971bb26f7197f736067cb36f47"
+    },
+    {
+      "id": 26,
+      "name": "Zomppelin",
+      "info": "Drops deadly bombs as it flies over your plants.\n\n<color=black>Bomb Damage: </color><color=#4B0082>500</color>\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>Drops Jack-in-the-Box Bombs every 3s to the plant directly below. Can be pushed back half a tile by Blovers. Crashes if hit 10 times with Magnet Cactus or Magnetar projectiles.</color>",
+      "introduce": "<align=left><color=black>The Zomppelin, Dr. Edgar's latest creation, is quickly becoming the zombies' trusted ally. Speculation abounds about who will pilot this powerful weapon—perhaps the imp or even the airship itself? \"It's just a balloon,\" Dr. Edgar remarked. \"Zombies need to keep up with the times. I'm even considering turning it into a drone to avoid embarrassment when defeated by plants.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "34f3e51854b914888213bb37c7b2fff1a6f3b4fd08751a5859a08058b28c22ee"
+    },
+    {
+      "id": 27,
+      "name": "Beluga Rider Yeti",
+      "info": "Jumps forward three tiles and turns back, attacking your plants from behind.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Cannot be blocked by tall plants.</color>",
+      "introduce": "<align=left><color=black>The white whale that Yeti Zombie rides has impressive jumping skills. Dolphin Rider Zombie is quite envious and has always wanted to borrow it for a ride, but Yeti Zombie refuses each time. \"Yeti Zombie has no control over his white whale,\" Dr. Edgar said. \"He always wants to hide behind me, but the white whale ends up going the other way.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "fd3e62212678ed8c5c9c517db4c2306dd6280ee084f2b39dd22c9fb0cb38d1f0"
+    },
+    {
+      "id": 28,
+      "name": "Digger Zombie",
+      "info": "This zombie digs to bypass your defenses.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Tunnels underground and appears on the left side of the lawn. Vulnerable to Magnet-shrooms and fully-armed Potato Mines.</color>",
+      "introduce": "<align=left><color=black>A long time ago, Digger Zombies despised Magnet-shrooms for constantly confiscating their tools. Now, they hate Miner Pumpkins even more. \"My head keeps getting hit, which makes me feel even worse,\" he laments.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a6e0a8e89a352a06fc225d18736e85dfc5aece396851ce9941af1ed5a0349bff"
+    },
+    {
+      "id": 29,
+      "name": "Bucknut-copter Zombie",
+      "info": "Bucknut-copter Zombie is immune to Blovers!\n\n<color=black>Toughness: </color><color=#4B0082>270 + 500 (Type 1)</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium Fast</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Blovers. Gains a Type 1 Bucknut Helmet with 2200 Toughness upon touching ground.</color>",
+      "introduce": "<align=left><color=black>\"Friends, did you know about the Berlin airship? It inspired my design...\" All the zombies want to hide from Bucknut-copter Zombie, not only because he talks too much about the airship, but also because the noise from his balloon's propeller is unbearable.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9d0ea3262ddda54e68c4799be19c124f6bf35094dfcae4b589944aecf5599ed1"
+    },
+    {
+      "id": 30,
+      "name": "Clown-in-the-Box Zombie",
+      "info": "Clown-in-the-Box Zombie may also explode after his death!\n\n<color=black>Toughness: </color><color=#4B0082>720 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Becomes violent after exploding, doubling his speed. Upon defeat, has a chance to explode and transform into a Jack-in-the-Box Zombie. The longer it is on the lawn, the higher the chance.</color>",
+      "introduce": "<align=left><color=black>For every clown zombie, self-destruction is the highest form of art, and Clown-in-the-Box Zombie excels above all. \"Clown-in-the-Box Zombie will never take off his mask or let go of the gift box in his hand!\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "da2845d863ea25ffaebce3f0ed23963968f8e0af1c0d658e92b6ca18812cc893"
+    },
+    {
+      "id": 31,
+      "name": "Catapult Zombie",
+      "info": "Catapults basketballs to attack your plants.\n\n<color=black>Damage: </color><color=#4B0082>60/3s</color>\n<color=black>Toughness: </color><color=#4B0082>850</color>\n<color=black>Traits: </color><color=#4B0082>Throws basketballs at the leftmost plant in its lane. When all 25 basketballs are used, moves forward and crushes plants.</color>",
+      "introduce": "<align=left><color=black>Nobody knows how Catapult Zombie manages to throw with such precision, but one thing's for sure—if you see him, cover your head quickly!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "bf753909ffd99694a420ed419e7e84176047a317d1791ab325badf16c616200f"
+    },
+    {
+      "id": 32,
+      "name": "Pogo Zombie",
+      "info": "A zombie that can leap over your defenses.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Can jump over plants. The Pogo Stick can be removed by Magnet-shrooms.</color>",
+      "introduce": "<align=left><color=black>Sproing! Sproing! Sproing! That's the sound of a powerful and effective zombie doing what he does best.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "dd194d893e8e58d15ac1b04fed929ed47605090251444e07d4cfbfedba8b9bc6"
+    },
+    {
+      "id": 33,
+      "name": "Ladder Zombie",
+      "info": "This zombie uses a ladder to bypass obstacles.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 720 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Can use the ladder to ignore plant defenses. Laddered plants cannot be moved by the Glove. Ladders can be destroyed by Cremators. Ladder can be removed by Magnet-shrooms.</color>",
+      "introduce": "<align=left><color=black>Ladder Zombie heard online that with a ladder and some work clothes, he could sneak past any defenses. Armed with a ladder and dressed like a worker, he sets out to conquer the plant defenses.\nPeashooter's comment: \"Didn't anyone tell him that his zombie skin is way too noticeable...?\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0705f4aacdae8c2b3fea3ac70c2c4f7cfc3b637ccbd0c997ce9bc3c39b83ccbf"
+    },
+    {
+      "id": 34,
+      "name": "Melon Pogo Zombie",
+      "info": "This zombie charges up and leaps into your defenses!\n\n<color=black>Toughness: </color><color=#4B0082>270 + 2200 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>If in the right side of the lawn, charges up for 5s, then performs a big jump (about 4 Tiles long). Only does this once.\n<color=black>Weakness: </color><color=#4B0082>Umbrella Fusions</color>",
+      "introduce": "<align=left><color=black>Quote: \"It's highly unlikely for shells to explode in the same crater twice! This is what 'Crater Theory' states.\" Melon Pogo Zombie says while adjusting his melon peel hat. However, no one told him that his red-and-green color scheme stands out a bit too much in a crowd of zombies.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "7dbc22e989ac17583a4bbb1abbb36337ea456e5a8099b5f5240c2dd92b6331bc"
+    },
+    {
+      "id": 35,
+      "name": "Gargantuar",
+      "info": "A massive, slow-moving zombie that crushes everything in its way with its enormous size.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. Throws an Imp upon reaching half health. Deals 500 Damage to anti-crush plants, 50 Damage to Spike Rocks and 1800 Damage to hypnotized zombies each slam.</color>",
+      "introduce": "<align=left><color=black>The Gargantuar is like a massive, clumsy beast, its size an advantage at the cost of intelligence. It doesn't understand plants or brains; it only knows how to move forward, relentlessly. </color>",
+      "cost": "",
+      "sourceFieldsSha256": "53abe30954307774a58810c1f06c9aac31381d90dca28c8e24712b11aeee50b5"
+    },
+    {
+      "id": 36,
+      "name": "Giga Gargantuar",
+      "info": "The enraged Gargantuar crushes everything in its path with terrifying strength.\n\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all traits from regular Gargantuars.</color>",
+      "introduce": "<align=left><color=black>Although the Giga Gargantuar wreaks havoc on the battlefield, its blood-red eyes instilling fear in all who face it, there's a little-known secret: the monster is perpetually irritable due to chronic sleep deprivation.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "25152b923124b704b11a80671f59a5ee7e2710a641ae3ab65e2ee00697138200"
+    },
+    {
+      "id": 37,
+      "name": "Imp",
+      "info": "Small and sneaky, Imp loves to squeeze into tight spaces, making him agile and harder to target.\n\n<color=black>Toughness: </color><color=#4B0082>270</color>\n<color=black>Traits: </color><color=#4B0082>While in the air, can be flung out of the screen by the Ultimate moves from some Umbrella fusions.</color>",
+      "introduce": "<align=left><color=black>Imps enjoy sneaking through tight spaces, often causing mischief. Don't be surprised if you see one bouncing around unexpectedly!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9a75177ac0921c468b94212452727cc9dc3599133d6d529e649190404ef9a5d2"
+    },
+    {
       "id": 38,
       "name": "Mecha Gargantuar",
       "info": "Another invention by Dr. Gargantuar, full-metal and will stomp on your defenses without hesitation.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Immune to most status effects.\n<color=black>•</color> Crushes plants, deals 500 Damage to anti-crush plants and 150 Damage to Spike Rocks. Deals 1000 Damage to hypnotized zombies every second.\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom</color>",
@@ -83,6 +323,14 @@
       "introduce": "<align=left><color=black>A zombie from the popular Plant Girls vs Zombies.</color>",
       "cost": "",
       "sourceFieldsSha256": "092fabe5878951c7b2cfc14e1a8f3452e61dc7ef90a3205486db91baf3ae09fd"
+    },
+    {
+      "id": 40,
+      "name": "Mecha-nut Zombie",
+      "info": "A rolling bowling ball on the zombies' side.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Switches lanes when hitting plants, speeds up on slopes. Slows down after switching lanes.\n<color=black>•</color>Crushes plants that has less than or equal to 1000 Toughness, and deals 1000 damage to tougher plants.\n<color=black>•</color> When the Mecha-nut Zombie has red or blue eyes, spawns a fireball or ice ball respectively, and 5 Imps upon death.\n<color=black>•</color> When its eyes are yellow, spawns a Mecha-nut Fragment instead.\n<color=black>•</color> The balls can crush plants, block up to 30 bullets, and last 30 seconds. Can be countered by Ice-/Fire-based plant fusions.\n<color=black>Weakness: </color><color=#4B0082>Umbrella Fusions</color>",
+      "introduce": "<align=left><color=black>Mecha-nut Zombie doesn’t have time for small talk—literally. With every turn, crash, and slope-assisted sprint, it’s all about momentum. \"Gotta keep rolling, gotta keep crushing,\" it mutters in a tinny, robotic voice, steam hissing from its joints. Plants unlucky enough to be in its path? Flattened. But even machines have limits—when it finally grinds to a halt, the Imps inside spill out, ready to pick up where their rolling fortress left off.",
+      "cost": "",
+      "sourceFieldsSha256": "e1dd9669fae3bce0d11b6381bad7bc15cd0704ba9e11bbb04716db3090703800"
     },
     {
       "id": 41,
@@ -101,6 +349,46 @@
       "sourceFieldsSha256": "525b8e76f1a056290fa53867e8117b47b12310cf322d0ffdd4dfd4b8354b428b"
     },
     {
+      "id": 43,
+      "name": "Armored Gargantuar",
+      "info": "Spawns Imps every time he smashes with his mace!\n\n<color=black>Toughness: </color><color=#4B0082>8000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Boss & giant zombie. Moves at half the speed of regular Gargantuars.\n<color=black>•</color> Takes a maximum of 5000 damage per hit before damage reduction calculations.\n<color=black>•</color> Immune to being hypnotized, devoured and knocked back, other status effects only last half as long.\n<color=black>•</color> Throws a Mecha-nut ball when its Toughness is at half, spawning 5 Imps when it breaks.\n<color=black>•</color> Spawns 1-3 Imps every time he slams the ground with his mace.\n<color=black>•</color> Always appears in the last wave of stages that has 4 Flags or higher on Difficulty 5 in the first playthrough.</color>",
+      "introduce": "<align=left><color=black>The Armored Gargantuar is a big fan of a skin called 'Cavalier' from his favorite game. So, he spent a fortune custom-ordering a set of medieval armor tailored just for him. However, when he tried to take it off, he found it was stuck for good... And that's how he ended up with a permanent 'Cadavelier' skin.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1b386c3863a0fda955ef01545bc69707ff49878398f81dd6fa6d00ba7393dd13"
+    },
+    {
+      "id": 44,
+      "name": "Dr. Zomboss",
+      "info": "Dr. Zomboss rules them all.\n\n<color=black>Toughness: </color><color=#4B0082>60000</color>\n<color=black>Traits: </color><color=#4B0082>Drops a trophy upon defeat. Incoming damage is capped at 5000 before reduction. Immune to most status effects, except Chill, Freeze, and Enflamed. Has multiple attack modes:\n<color=black>•</color> Deploys regular zombies on the right half of the lawn.\n<color=black>•</color> Stomps on plants in the rightmost 4 columns.\n<color=black>•</color> Releases rolling ice and fireballs that crush plants in a lane.\n<color=black>•</color> Drops 3 Bungee Zombies on the left half of the lawn.\n<color=black>•</color> At half health, starts to throw campers that crush all plants in a 2x3 area.</color>",
+      "introduce": "<align=left><color=black>Edgar George Zomboss achieved his Doctorate in Thanatology in only two years. Quickly mastering thanatological technology, he built his fearsome Zombot and set about establishing absolute dominance of his local subdivision.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f4dead8298eca8b7f30fadbaee118f3aa4f53d7b61f409d2d20192b94a36fb5a"
+    },
+    {
+      "id": 45,
+      "name": "Bungee Zombie",
+      "info": "Descends from the sky and steals a plant. Prioritizes Pumpkins.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Weakness: </color><color=#4B0082>Umbrellas</color>\n<color=black>Odyssey Modifier:\n</color><color=#4B0082>Gains a 90% damage reduction, and can now drop Ultimate zombies as close as column 4 (excluding Diamond Mystery-boxes and Mini-bosses).</color>",
+      "introduce": "<align=left><color=black>Bungee Zombie loves to take risks. After all, what's the point of being dead if you don't live a little?</color>",
+      "cost": "",
+      "sourceFieldsSha256": "edfc63abd5afaafddb6955bfabe28a9a05e4af7b142af5b78a00e1ca4176084f"
+    },
+    {
+      "id": 46,
+      "name": "Dr. Zomboss Auric Prime",
+      "info": "I'm watching you every step of the way.\n\n<color=black>Toughness: </color><color=#4B0082>60000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all traits from Dr. Zomboss. Additionally, disables player's gloves and mallet on appearance. Mallet is unlocked at 2/3 health. Gloves are unlocked at 1/3 health. Thrown campers also clears the conveyor belt.</color>\nFusion Recipe: <color=#4B0082>Dr. Zomboss + Trophy</color>",
+      "introduce": "<align=left><color=black>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In non consectetur odio, ac consectetur dui.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "855083b31997f3275b1f89422583d344fa9f2c5f64a64401009912f24f84f709"
+    },
+    {
+      "id": 47,
+      "name": "Yeti Zombie",
+      "info": "Yeti Zombies can sometimes run away.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>Freezes plants in a 3x3 area around it. Jalapenos, Torchwoods and Ice-shrooms are immune to this effect. May carry Puzzle pieces in Odyssey: Evolved.</color>",
+      "introduce": "<align=left><color=black>Many details about Yeti Zombie remain shrouded in mystery. His past? Classified. His motives? Unknown. The only things on record? His name, birth date, social security number, education, work history… and an unwavering passion for roast beef sandwich sandwiches.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6ff25917da3d3a6e0d4347ae80dcf0e098a62527bc2e162f547007c5e5e5772e"
+    },
+    {
       "id": 48,
       "name": "Nian Zombie",
       "info": "Nian Zombies have very strong armor.\n\n<color=black>Toughness: </color><color=#4B0082>8888 + 8888 (Type 1)</color>\n<color=black>Weakness: </color><color=#4B0082>Pepper Popper deals 15× Damage to Nian Zombies.</color>",
@@ -109,12 +397,28 @@
       "sourceFieldsSha256": "8d5611fe7bc282b59334663b8eb189d1d835f39aef1dc221d549863e2ae0626b"
     },
     {
+      "id": 49,
+      "name": "Frost Legion Snowball Launcher",
+      "info": "Snowball Launcher Zombie can attack your plants with snowballs and freeze them.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Damage: </color><color=#4B0082>20/5s</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Chill and Freeze. Vulnerable to Deep Chill.\n<color=black>•</color> After appearing, it will continually launch snowballs at plants, which will deal 20 damage and explode upon impact, freezing plants for 5s in a 3×3 range. Snowballs inflict 20 Cryo points to hypnotized zombies affected.</color>\n<color=black>Weakness: </color><color=#4B0082>Umbrella Rind</color>",
+      "introduce": "<align=left><color=black>\"Snowball fight!\" Snowball Launcher Zombie wakes up from his icy slumber, flinging snowballs wildly in every direction.\n\n\"Should we tell him?\"\n\"Nah, let's see how long it takes him to figure it out.\"\n\nSMACK!—Another snowball lands.\n\n\"That makes fourteen.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "d7f34ac28c98991dbe25b4e58bd1e2b7037013651637750863b53962031dfed9"
+    },
+    {
       "id": 55,
       "name": "Frost Legion Blockhead",
       "info": "A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>500 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
       "introduce": "<align=left><color=black>\"In the freezing Snowy Plains, keeping warm is essential. In fact, ice makes a great insulator,\" Blockhead Zombie proudly tells the others—but no one takes his advice. He doesn't seem to notice that ice is also a great soundproofing material.</color>",
       "cost": "",
       "sourceFieldsSha256": "3919abdbcb940ba97f0f1515593b56ecdc763726ebda848d877114205f51bf14"
+    },
+    {
+      "id": 77,
+      "name": "Olympic Pole Vaulting",
+      "info": "Excels at long-distance jumps, and with sufficient run-up can flawlessly clear obstacles.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>When encountering the first plant, vaults forward 3 tiles and then loses the pole. Begins accelerating for a run-up upon entering the field. If the run-up lasts more than 8s, the jump becomes unblockable by tall plants.</color>",
+      "introduce": "<align=left><color=black>Powerful burst strength is Olympic Pole Vaulting Zombie's secret to victory. As long as he runs faster during his approach, he can leap farther when taking off - though he seems to have forgotten that pole vaulting is about jumping high, not jumping far.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "3e7f8af34137288f03965a4a717d90fddbbc8d72e96878dbc891f4526bc92c3b"
     },
     {
       "id": 84,
@@ -133,12 +437,52 @@
       "sourceFieldsSha256": "249fc15542028d0355e8d64611498ae2379e3af8bc8c65812c00bb0f27434e52"
     },
     {
+      "id": 91,
+      "name": "Pole Vaulting Football",
+      "info": "A Football zombie that also pole-vaults.\n\n<color=black>Toughness: </color>720+1400 (Type 1)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color><color=#4B0082>Vaults over the first Plant he encounters (blocked by Tall Plants), then loses his pole.</color>",
+      "introduce": "<align=left><color=black>No one knows why Pole-Vaulting Football Zombie brings a pole to a football game, but according to him, it's because he wants to use it to jump over that horse wearing a jersey.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "fe7c867a04e97de289a44de5f4c1a4aabfb65da7e63f1ad09aab809cb1f4a3d3"
+    },
+    {
+      "id": 100,
+      "name": "Peashooter Zombie",
+      "info": "Shoots peas to attack your plants.\n\n<color=black>Damage: </color><color=#4B0082>20/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>270</color>",
+      "introduce": "<align=left><color=black>The ability of Peashooter Zombie to engage from a distance often frightens the plants. However, the real panic lies with the zombies, who fear that those fighting in front of him will be targeted from behind.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "602769eeb5fdb583b3be44240b2f14386edec1537ae0f50062d23ade046014bc"
+    },
+    {
+      "id": 101,
+      "name": "Cherryshooter Zombie",
+      "info": "Shoots cherry bullets to attack your plants.\n\n<color=black>Damage: </color><color=#4B0082>40/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>500</color>",
+      "introduce": "<align=left><color=black>Cherryshooter Zombie is a 17-year-old high school student with a plant head growing from his neck. His favorite fruit is cherries, and due to his papal family background, the zombies affectionately refer to him as the \"Leaf King.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0355640dd117b22ef23d2b35fcd70e66d548791adb57ed656a077415f74747e3"
+    },
+    {
+      "id": 102,
+      "name": "Explode-o-shooter Zombie",
+      "info": "Shoots explosive cherries to attack your plants.\n\n<color=black>Damage: </color><color=#4B0082>1000/6s</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>",
+      "introduce": "<align=left><color=black>Explode-o-shooter Zombie loves listening to \"Cherry Bomb\" by The Runaways, which might explain his fiery passion. However, no one knows how he learned to ignite fireworks with his mouth.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f40eacb2486ca5aea187a15d41d01aabc2820465ceae80c242e790c451b6f28b"
+    },
+    {
       "id": 103,
       "name": "Wall-nut Zombie",
       "info": "It's a moving nut.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>",
       "introduce": "<align=left><color=black>Following an assault by the plants, Wall-nut Zombie displayed bite marks on his head instead of bullet holes. When interviewed, he said, \"Perhaps my comrades were simply hungry.\"</color>",
       "cost": "",
       "sourceFieldsSha256": "26b14c09355af16c3f36f15cd3057f28471260a496123b20b47135d3f2807a2a"
+    },
+    {
+      "id": 104,
+      "name": "Cherryshooter Newspaper",
+      "info": "Goes into an explosive cherry barrage when his newspaper is broken.\n\n<color=black>Damage: </color><color=#4B0082>1000 (explosive cherries)</color>\n<color=black>Toughness: </color><color=#4B0082>1500 + 200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Becomes temporarily invincible after its newspaper's broken, then proceeds to shoot explosive cherries every 0.75s.</color>\n<color=black>Explosion Range: </color><color=#4B0082>Cross Splash, can be absorbed by Wall-nuts and Pumpkins at Difficulty 4 or lower.</color>",
+      "introduce": "<align=left><color=black>This zombie's favorite fruit is cherries, and even his newspaper is cherry-flavored. The newspaper he holds is the only thing that can temper his rage.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9566146d98d7d4deb09b15dedb86f4544bc63526d9c90635a15b340ac0b9cd94"
     },
     {
       "id": 106,
@@ -155,6 +499,278 @@
       "introduce": "<align=left><color=black>Real men never turn around to watch explosions, and Cherry-nut Zombie certainly fits the bill, as he often catches bombs with his face.</color>",
       "cost": "",
       "sourceFieldsSha256": "b26e4eee58700af1a6f334459f299d0b6202affe3b303a31d2468515c9f287f3"
+    },
+    {
+      "id": 108,
+      "name": "Buckshooter Zombie",
+      "info": "Fires high-damaging bullets.\n\n<color=black>Damage: </color><color=#4B0082>80/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>Fires iron peas at your defense, which can knock back hypnotized zombies. Drops a Bucket when killed by projectiles.</color>",
+      "introduce": "<align=left><color=black>Last year, Buckshooter Zombie drew a tarot card that read \"The Emperor.\" Since then, he has been able to shoot iron peas at will.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "d6ab75395837dee8234c56e648b9e7b856386da472b2adcc7ce7f5cb6a27b0f4"
+    },
+    {
+      "id": 109,
+      "name": "Football-nut Zombie",
+      "info": "High-armor zombie that can also run very fast.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 4400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Drops a Football Helmet when killed by projectiles.</color>",
+      "introduce": "<align=left><color=black>Football-nut Zombie was once just an ordinary Football Zombie, until one day he collided with a nut that was spreading fertilizer. \"I don't know how this guy ended up on my head; it's suffocating me!\" lamented Football-nut Zombie.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "e0b86f75167edec104434d02aba052e178525a2c63afd120857b77c198136814"
+    },
+    {
+      "id": 111,
+      "name": "Frost Tall-nut Zombie",
+      "info": "A sturdy zombie that can also nullify the Chill effect from ice projectiles.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 2200 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to chill and freeze. Receives true damage equal to 1/3 of his max HP when affected by a Jalapeno.</color>",
+      "introduce": "<align=left><color=black>Frost-nut Zombie's head has sparked numerous opinions in the zombie world. Some say he aims to distance himself from the cold world, while others suspect it relates to Dr. Edgar's wild experiments. Yet, only he knows that this headgear appeared after he ate a specific blue mushroom.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "bfa3ec5b6c38685c31f85c22403568e9b711fa4dea451fd9e4681e6eb29ae721"
+    },
+    {
+      "id": 112,
+      "name": "Explode-o-pult Zombie",
+      "info": "Throws explosive basketballs to destroy your defenses!\n\n<color=black>Damage: </color><color=#4B0082>60/3s (basketballs), 1000/3s (explosive cherry basketballs)</color>\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>Throws 5 basketballs, then launches explosive cherry basketballs (has 20 in total). Explosions deal 100 damage to Umbrella plants.</color>",
+      "introduce": "<align=left><color=black>Warning: If you see him running low on basketballs, it's already too late! His explosive shots aren’t just for scoring points—they’re for total chaos! Better start running!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b1bdff01f47b151c886023c3d8920180d0f235aa76174350d5cb236821953743"
+    },
+    {
+      "id": 113,
+      "name": "Pea Rider Yeti",
+      "info": "A variant of the Beluga Rider Yeti!\n\n<color=black>Damage: </color><color=#4B0082>20/0.75s</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Shoots peas at your plants before and after jumping.</color>",
+      "introduce": "<align=left><color=black>When asked what sets him apart from the Beluga Rider Yeti, Pea Rider simply shrugs and grins. \"Oh, nothing much. I just really, really love playing Boomerang.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "566799cb42c6ee286f5a370c92f378aea47f38173b3fb382536f26b42f595f75"
+    },
+    {
+      "id": 114,
+      "name": "Screen Door Buckshooter",
+      "info": "Buckshooter Zombie has acquired some new equipment: a bucket and a screen door!\n\n<color=black>Damage: </color><color=#4B0082>80/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>1350 + 1100 (Type 1) + 1100 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Constantly shoots iron peas at your plants whilst having decent defense. These can knock back hypnotized zombies.</color>",
+      "introduce": "<align=left><color=black>Screen Door Buckshooter Zombie loves piling on layers of iron gear, much to the confusion of his fellow zombies. \"If Magnet-shrooms can yank off our helmets, why not just wear MORE metal?\" he reasoned. His logic seemed sound—until he met the Magnet Blover and learned that sometimes, less is more.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "8b9dde4181e251c3b8805965a9fd9dfb3ea327ad20262ce8996d1d8f1435bf60"
+    },
+    {
+      "id": 115,
+      "name": "Squash Zombie",
+      "info": "Crushes the first plant nearby and dies.\n\n<color=black>Toughness: </color><color=#4B0082>500</color>\n<color=black>Traits: </color><color=#4B0082>Crushes the first non-flying plants it encounters. Converts to a Spicy Squash Zombie when affected by the explosion of a Jalapeno Zombie.</color>",
+      "introduce": "<align=left><color=black>\"Hmm? Hmm!\" That’s all the warning you get before the Squash Zombies charge forward, flattening everything in their path. Other zombies admire their dedication, mistaking it for selfless bravery. In truth, they’re just die-hard fans of Nyan Squash—and after watching her crush the Endoflame, they couldn’t resist copying their idol.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "15151e8da8a60080d53f2cdf86d1ad46e320fffb7c36117ba738c45ea1b057a2"
+    },
+    {
+      "id": 116,
+      "name": "Spicy Squash Zombie",
+      "info": "Leaps and destroys a whole lane of plants!\n\n<color=black>Toughness: </color><color=#4B0082>1500</color>\n<color=black>Traits: </color><color=#4B0082>Crushes the non-flying first plants it encounters and sets the whole lane on fire, destroying all plants affected. Does not set fire if chilled. Does not damage hypnotized zombies or clear ice trails.</color>",
+      "introduce": "<align=left><color=black>No zombie is as hot-headed as Spicy Squash Zombie—literally. The second he stomps onto the scene, he shoves others aside, ready to stand tall and declare, \"Ashes to ashes!\" Unfortunately, his head had other plans… and launched itself off before he could finish.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1d5ed84475bb580c8e40edab471c0f2ae45ec7b6a18cb6258f1b47bd35a15eec"
+    },
+    {
+      "id": 117,
+      "name": "Jalapeno Zombie",
+      "info": "This zombie explodes and destroys a whole lane of plants after a while.\n\n<color=black>Toughness: </color><color=#4B0082>500</color>\n<color=black>Traits: </color><color=#4B0082>Explodes and destroys a whole lane of plants after a while (1M Damage). Does not damage hypnotized zombies or clear ice trails.</color>",
+      "introduce": "<align=left><color=black>With a fiery leap, Jalapeno Zombie cannonballs into the pool, sizzling on impact. The other zombies groan. \"Fantastic. Now we're marinating in spicy broth.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5b7307165ca4605ae29e6fefd53a7410e00d1a5ab6ecbc020e7a297db02339ce"
+    },
+    {
+      "id": 118,
+      "name": "Pea Commando Zombie",
+      "info": "Unleashes a relentless barrage of peas at your defenses!\n\n<color=black>Damage: </color><color=#4B0082>20/0.1s</color>\n<color=black>Toughness: </color><color=#4B0082>270 + 1400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Constantly shoots volleys of peas at your plants.</color>",
+      "introduce": "<align=left><color=black>They say fate is unpredictable, and Pea Commando Zombie would have to agree. One second, he's in a vegetarian batting cage. The next? He's accidentally ingested a high-powered pitching machine. Now, his new un-life is just one endless round of rapid-fire peas.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5a6a8252c521865525572ab96449ce9569ef71d852ec1980a262383e2af6cac7"
+    },
+    {
+      "id": 119,
+      "name": "Buckshoot-copter Zombie",
+      "info": "Buckshooter Zombie hanging from a rotor.\n\n<color=black>Damage: </color><color=#4B0082>80/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>1350 + 500 (Type 1)</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium Fast</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Blover. Fires iron peas at your defense, these can knock back hypnotized zombies. </color>",
+      "introduce": "<align=left><color=black>Faced with doubts from fellow zombies, Buckshoot-copter tried to prove his veteran status with an old group photo. \"But… where are you in this?\" they asked. He stared at the black-and-white film, just as puzzled.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "40294f55e27d67a0c62bf369db61af44f26c2d0cd061c5d6f040d12e03535b0a"
+    },
+    {
+      "id": 200,
+      "name": "Sharkmarine",
+      "info": "Gfishtus Corps proudly presents...\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Charges at a fast speed through your pool defenses, instantly crushing plants that are not immune to it, dealing 500 Damage to anti-crush plants.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Zombarines and Sharkmarines now have double the movement speed\n2.  Zombarines and Sharkmarines now gain a 50% Damage reduction</color>",
+      "introduce": "<align=left><color=black>\"An excellent diver should not only be able to dive but also drive a super submarine!\" declared Sharkmarine Zombie as he increased the submarine's horsepower by one gear.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "134494fe7b71beaac00c07be78fac45459e27045b7690d4804a82e731f01ccb5"
+    },
+    {
+      "id": 201,
+      "name": "Michael Zomboni",
+      "info": "Extremely high defense and immunity to slow.\n\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>Upon death, automatically spawns a Michael Zombie, Zomboni, and Bobsled Zomboni.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Michael Zomboni now appears in every wave and spawns an extra Superstar Zombie on death\n2.  Michael Zombonis and Jackson Worldwides have their movement speed ×5</color>",
+      "introduce": "<align=left><color=black>Michael Zomboni isn't just a one-zombie act—it takes a whole team to put on the show! Zomboni preps the stage, Bobsled Zombie brings the flashy visuals, and Michael Zombie? Well, he had to step out of the car since he technically didn't have a driver's license. He wanted to greet his adoring plant fans, but... the peas looked a little too enthusiastic.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b7bd0f00b930f3a6fa9e0c2c2620d2ebfd9a31c93a3853ce14f4988c4f303fc7"
+    },
+    {
+      "id": 202,
+      "name": "Giga Trident-nut Zombie",
+      "info": "Throws a large number of tridents at your plants at once.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 7500 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>6-9s after entering or when blocked, throws 4 tridents at one target, each causing damage to plants equal to 20% (minimum of 60) of their current HP.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Additionally throws tridents at the nearest plants 3 and 5 tiles ahead | Pozeidon throws 3 giant tridents\n2. Now targets random plants outside of minimum range</color>",
+      "introduce": "<align=left><color=black>Giga Trident-nut Zombie is a skilled fisherman known for his exceptional accuracy with the four tridents he throws, earning him the title of the king of fishermen. \"In fact, I used to be a part-time javelin thrower...\" Giga Trident-nut Zombie admitted.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "2c42fcb0432642cd00726db485ad1d3071290d76999e9b6454998812f1a5b5cb"
+    },
+    {
+      "id": 203,
+      "name": "Gatling Cherry Newspaper",
+      "info": "Deals immense damage.\n\n<color=black>Damage:</color><color=#4B0082>400 (biting) 1000 (cherries)</color>\n<color=black>Toughness: </color><color=#4B0082>1500 + 1500 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Invulnerable until his newspaper is destroyed. Becomes temporarily invincible after its newspaper's broken, and proceeds to shoot 4 explosive cherries every 0.5s.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now ignores plants when enraged\n2. Now immune to status effects</color>",
+      "introduce": "<align=left><color=black>\"I'm getting old...\" Gatling Cherry Newspaper Zombie lamented while walking through the street. Despite containing his pressure, it was enough to keep both plants and zombies down. \"Only that guy can still inspire me to fight...\" he muttered as he put away the newspaper and ambled on.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "39beba3345644496f31d769aa821e4837de85cb8f0f52c610a244e217e419668"
+    },
+    {
+      "id": 204,
+      "name": "Giga Football-nut Zombie",
+      "info": "An old friend? Maybe, perhaps we have met him before.\n\n<color=black>Damage: </color><color=#4B0082>100</color>\n<color=black>Toughness: </color><color=#4B0082>3000 + 12000 (Type 1)</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Plants bitten by Giga Football-nut Zombies and Giga Football Strikers cannot regenerate HP for 1 second\n2. Plants bitten by Giga Football-nut Zombies and Giga Football Strikers receive triple the damage for 1 second</color>",
+      "introduce": "<align=left><color=black>Stepping out of the shadows, the Giga Football-nut Zombie radiates power, coldness, and a sinister vibe. He adamantly keeps the secret of his strength to himself, asserting that only the darkest darkness can create a being as formidable as he. \"Where is my paint?\" Dr. Edgar asked, looking perplexed in his laboratory.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "d0d78f02892febf02ba2ed7ca273273021f73f236263da5d1929446c3c83c029"
+    },
+    {
+      "id": 205,
+      "name": "Kirov Zomppelin",
+      "info": "An aircraft carrier being developed by Gfishtus Corps.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Summons a Kirov Drone into action every 3s. Crashes if hit 20 times with Magnet Cactus or Magnetar projectiles.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Zomppelins and Kirov Zomppelins now have their movement speed ×5 and become immune to Blovers\n2. Each Kirov Drone Toughness increased to 25k</color>",
+      "introduce": "<align=left><color=black>Was that a huge flying object? No, it was actually a gigantic airship, featuring a sturdy shell and the ability to release a squadron of fighters. Even when destroyed, the airship could still wreak havoc on surrounding creatures, causing other zombies to keep their distance, fearing that a crash might send them to their demise.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0a192f09dfc6690e1e2907e333329954fb5e09281741bf17cf4d26ec46fb8318"
+    },
+    {
+      "id": 206,
+      "name": "Kirov Drone",
+      "info": "Kirov drones fly faster, releasing bombs over the plants they fly over.\n\n<color=black>Bomb Damage: </color><color=#4B0082>500</color>\n<color=black>Toughness: </color><color=#4B0082>500</color>\n<color=black>Traits: </color><color=#4B0082>Immune to chill and Blovers. Drops Jack-in-the-Box Bombs to the plants directly below every 3s. Crashes if hit 3 times with Magnet Cactus or Magnetar projectiles.</color>",
+      "introduce": "<align=left><color=black>This is no ordinary aircraft; it is a special plane that has been compressed through water pressure. While the exact method of compression remains a mystery, its battlefield strength rivals that of conventional bombers.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1f40c7344a2bb3c4b8fec67902b960be8bde4ee866ec8204c82429a7e63c4ca8"
+    },
+    {
+      "id": 207,
+      "name": "Superstar Zombie",
+      "info": "A fast-moving zombie that slides into your defense, a tough opponent to face.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Slips into the battlefield, reduces damage by 90% while sliding, then summons 4 Dancing Pole Vaulters.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Michael Zombies and Superstar Zombies now ignore plants when entering the lawn\n2. Now summons 4 Super Dancing Pole Vaulters instead</color>",
+      "introduce": "<align=left><color=black>Superstar Zombie, a legendary idol in the zombie world, has extremely high standards for himself. After completing his studies at Edgar's Dance Academy, he mastered the Super Moonwalk, which was named \"The Sixth Wonder of the Zombie World,\" earning him a large fanbase.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "8fef2aa1cc3bba008b67e87b809dcd8b529000ea5adeee0c5cb2d6e028a39eea"
+    },
+    {
+      "id": 208,
+      "name": "Undying Wraith",
+      "info": "A wraith from a thousand years ago, with immense strength.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Damage: </color><color=#4B0082>500</color>\n<color=black>Traits: </color><color=#4B0082>Every 8~14s, dashes forward 2 tiles, dealing 500 damage to plants in its path (first dash is ×2 faster). Upon death, deals 500 Jack-in-the-Box explosion damage to plants in a 3×3 area, excluding Pumpkin-protected plants.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. On-death explosion now deals physical damage (cannot be immunitized against)\n2. Dash CD reduced to 1/3, base attack damage x3</color>",
+      "introduce": "<align=left><color=black>This monster survived the harshest conditions and possesses enormous strength. It avoids brains and roams the world in search of a secluded place.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6bcc5c0ea74e2c3c54017d6a821ab968bd613100b38dd24a0c7bf2f22a9643fd"
+    },
+    {
+      "id": 209,
+      "name": "Clown-on-the-Pogo Zombie",
+      "info": "The bomb is hidden in his pogo stick.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 4400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Melon Pogo Zombie. If he dies while holding his pogo stick, he'll explode and transform into a King Jack-in-the-Box Zombie.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. On-death explosion is now guaranteed | Melon Pogo Zombies and Clown-on-the-Pogo Zombies have their charge time reduced to 0.5s\n2. Jack-in-the-Box Zombies affected by the explosion will turn into Clown-on-the-Pogo Zombies\n<color=black>Weakness: </color>Umbrella fusions</color>",
+      "introduce": "<align=left><color=black>\"What, this? Just fashion, my friend,\" Clown-on-the-Pogo Zombie smirks whenever his appearance is brought up. But those who've known him long enough don't buy it. His look isn't just about style—it's a quiet, unspoken tribute to a love that once meant everything. Some trends fade, but some memories never do.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ab829842d8fe01d620eba535540d2a52a67ae4d71d9d338982b9653a63d2dabd"
+    },
+    {
+      "id": 210,
+      "name": "Giga Mecha-nut Zombie",
+      "info": "The new electric steam roller robot designed by Gfishtus Corps.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Movement Speed: </color><color=#4B0082>Extremely Fast</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Mecha-nut Zombies. Drops a Giga Mecha-nut Fragment upon defeat.\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. For the first 50 hits, all zombies take only 1 damage\n2. All zombies gain 0.2s of damage immunity after each hit to any damage that does not exceed the previous one; this triggers up to 100 times\n<color=black>Weakness: </color>Umbrella fusions.</color>",
+      "introduce": "<align=left><color=black>\"Fish balls? Mecha armor? That's all that matters,\" says Giga Mecha-nut. Sporting an impressive mechanical suit, he feels that's all he really needs.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "24843e94d19c12c410701b0c39ce7672a327ea2a4c15fa783d654cbdc5531025"
+    },
+    {
+      "id": 211,
+      "name": "Grounded Sharkmarine",
+      "info": "A failed example of a Sharkmarine test.\n\n<color=black>Damage: </color><color=#4B0082>20/0.02s</color>\n<color=black>Toughness: </color><color=#4B0082>1% of Giga Mecha-nut's HP</color>\n<color=black>Traits: </color><color=#4B0082>Sharkmarine, but on land and immobile. Has 900 innate DR value. Using a Wall-nut seedpacket on a Giga Mecha-nut summons a hypnotized Sharkmarine. The Grounded Sharkmarine dies instantly if the Giga Mecha-nut summons again or is destroyed.</color>",
+      "introduce": "<align=left><color=black>Why is it here? Did it emerge from the ground? Or did it fall from the sky? No one really knows. What is certain is that those displaced dirt looking thingies are definitely camouflage.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6b3ffe6920c34d460b92d583c82b9837ae25c15cd0dbf0d13195643a466eaa01"
+    },
+    {
+      "id": 212,
+      "name": "Abyssal Gargantuar",
+      "info": "An ancient, eldritch and insidious threat.\n\n<color=black>Toughness: </color><color=#4B0082>32000 + 32000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Mini-boss, giant zombie. . While present, provides +500 DR value to all zombies on screen, spawns 1-3 Abyssal Imps when he smashes the ground, and throws a Mecha-nut Zombie at half health. His smashing range is 2.5 tiles in front of him and deals 7200 damage to hypnotized zombies.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Summons Dr. Zomboss on death</color>",
+      "introduce": "<align=left><color=black>By ancient writ, it is recorded that the abyssal obsidian armor may only be borne by a body tempered through trials of bitter frost and searing flame. When the kin of zombies art plunged into utmost peril, his visage may yet appear at the heart of the dreadest battlefield. 'Stir not great commotion, lest ye rouse the giant that slumbereth beneath the earth.' A warning to the plants.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6283ab8e852faf24d705149f1e01caf05415d43caaaa512ae5f2b0180c928180"
+    },
+    {
+      "id": 213,
+      "name": "Abyssal Imp",
+      "info": "Abyssal Imp can easily infiltrate your defense.\n\n<color=black>Damage: </color><color=#4B0082>200</color>\n<color=black>Toughness: </color><color=#4B0082>1500</color>\n<color=black>Traits: </color><color=#4B0082>Charges forward 2.7 tiles on appearing, cannot be targeted during the charge but can be flung away by Ultimate moves from Umbrellas.</color>",
+      "introduce": "<align=left><color=black>Blades whirling, wings flaring, Abyssal Imp delivered a death-defying stunt straight out of Hollytomb's next big hit, Jurassic Zombies. Critics called it \"a masterpiece of aerial choreography.\" The truth? He had been flung out by mistake and was just rolling with it. Literally.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "c54baec43b3d462b6fbe336da3f119c5d4c5e8af406733dc63eb5f7e41dd100f"
+    },
+    {
+      "id": 214,
+      "name": "Gatling Explode-o-rider",
+      "info": "Jumps into and demolishes from behind your defense by shooting explosive cherries!\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>1500</color>\n<color=black>Traits: </color><color=#4B0082>Starts to shoot 4 explosive cherries every 1.5s, 3s after entering your lawn.</color>",
+      "introduce": "<align=left><color=black>Gatling Explode-o-rider Zombie always wakes up in a terrible mood — especially when a whale riding colleague drags him to work. Fueled by rage, he's ready to blow away any plants in his path before heading back for a nap.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a12d8e68a56b11f312df99a948bf74a90c3893746ffa2a20240da406d10faad6"
+    },
+    {
+      "id": 216,
+      "name": "Trident Hwacha",
+      "info": "Launches a salvo of tridents at your defense each volley!\n\n<color=black>Toughness: </color><color=#4B0082>1350 + 4400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Each attack launches 4 tridents in quick succession, then after a brief pause, he fires another 4 tridents, for a total of two volleys. The tridents don't target plants directly; instead, they are launched at a fixed angle and speed, dealing damage to any plants they hit.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Immune to status effects, now fires ×5 the amount of Tridents\n2. Can now launch Tridents from off-screen</color>",
+      "introduce": "<align=left><color=black>The Trident Hwacha Zombie is a \"perfectionist\" of the undead. He thinks his vehicle is a bit shabby, so he starts loading it up with tridents. But true to his perfectionist nature, he won't stop until every slot is filled.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "769d3f7331dd5d0da61346d8b5e4e6e9c5b429c089ec554030fd96b9d89f3969"
+    },
+    {
+      "id": 217,
+      "name": "Super Dancing Pole Vaulter",
+      "info": "Can jump over two tiles. Blockable by tall plants.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all other traits from Michael Zombie.</color>",
+      "introduce": "<align=left><color=black>The zombies cheer as Super Dancing Pole Vaulter defies gravity yet again. \"Oh, you know, just talent,\" he winks. But behind that effortless showmanship? He's clocking in two shifts a day, training until even his undead legs ache. The secret to greatness? \"Twice the grind, twice the air time!\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "8c9024398f2b2d34ea786e9ae3433fe212c58440f6f9457f8bbfe5f0a0df1583"
+    },
+    {
+      "id": 218,
+      "name": "Pozeidon",
+      "info": "King of the drowned.\n\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Summons Giga Trident-nut Zombies on all lanes upon its appearance. These zombies are replenished every 1.5s.\n<color=black>•</color> While present, all Odyssey Trident Zombies will continuously attack. Buffs all tridents to deal 5 times more damage than normal.\n<color=black>•</color> His tridents are thrown at a fixed angle and deal 1m damage to any plants they pass through. Upon landing, they self-destruct after 30s, triggering a Jack-in-the-Box explosion that deals physical damage.</color>",
+      "introduce": "<align=left><color=black>The sea splits apart as Pozeidon ascends, water cascading from his mighty form. His trident, crackling with the fury of the deep, is already poised to strike. \"The tides are mine to command,\" he roars, his voice carrying over the howling winds. With a swift motion, the weapon hurtles forward, crashing into enemy lines like a tidal wave. \"Run if you wish—but no one outruns the sea.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6e18ec3c30c57e763602222fa34e3e61321a46383578ad4590967d2aa5c60b52"
+    },
+    {
+      "id": 219,
+      "name": "Ultra Mecha-nut Zombie",
+      "info": "Secret artifact of the Gfishtus Corps.\n\n<color=black>Toughness: </color><color=#4B0082>300000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Extremely Fast</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss.\n<color=black>•</color> Inherits traits from Giga Mecha-nut.\n<color=black>•</color> Takes a maximum of 300 damage per hit after damage reduction calculations.\n<color=black>•</color> The Ultra Mecha-nut Zombie Zombie reduces the damage taken by all other zombies (except Mystery-box Zombies) to 1, but redirects the original damage to itself.</color>",
+      "introduce": "<align=left><color=black>The Ultra Mecha-nut Zombie was meant to be a smaller, precise Giga Mecha-nut, but a blueprint mix-up made it much bigger. The engineers noticed too late—so they just <i>rolled</i> with it.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "519da3b9f2a94cb1f84438d2a1f3223362a1cb02ce19e3dae14a69529dd0cc10"
+    },
+    {
+      "id": 220,
+      "name": "Giga Football Striker",
+      "info": "Giga Football Striker can tear down your defense with ease!\n\n<color=black>Damage: </color><color=#4B0082>200</color>\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knock-backs.\n<color=black>•</color> Disables plant healing, converting it to 0.1× damage against himself, capped at 1% of his max HP.\n<color=black>•</color> Instantly kills non-defensive plants when he bites them, turning them into Giga Football-nut Zombies.\n<color=black>•</color> Every 3s, damage ×2 (stackable, max 1M), restores 6000 armor HP, and increases speed by 30% (max 3 times the original speed).</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now gains buffs 2× faster</color>",
+      "introduce": "<align=left><color=black>A general forged through countless bloody battles, the God of War of the zombie horde. When his army was defeated, he managed to lead the remnants in a desperate last stand, fighting their way out through the encirclement. The banners behind him bear the names of the enemies slain in that battle, their souls forever shackled within.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b475d839c6023a6766b05239d6a581ba07e38ea4bae9c8963ca5f1bb3a9dc501"
+    },
+    {
+      "id": 221,
+      "name": "Skystrider Mecha",
+      "info": "Lift off! We have a lift off!\n\n<color=black>Toughness: </color><color=#4B0082>15000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knock-backs and being downed by Magnet Cactus's special traits.\n<color=black>•</color> Very fast on land, crushes plants.\n<color=black>•</color> At 2/3 Toughness, it briefly becomes invincible then takes off, summoning a fleet of Kirov Zomppelins every 3s and dropping Jack-in-the-Box bombs.</color>",
+      "introduce": "<align=left><color=black>The battlefield trembled as Skystrider Mecha rolled in, its mechanical frame gleaming under the dim light. \"Engaging ground assault,\" it announced, crushing plants like twigs. But the true horror began when it took to the skies. \"Aerial dominance achieved,\" it declared, summoning Kirov Zomppelins and dropping bombs with surgical precision. \"Your defenses are obsolete.\"</color>",
+      "cost": "",
+      "sourceFieldsSha256": "dcf0ab14ed2d95df1c232b650e27d7149b81c64355db3758b94d9c4b6d177e61"
+    },
+    {
+      "id": 222,
+      "name": "Jackson Worldwide",
+      "info": "Jackson Worldwide has dedicated his entire life to the passion of stage performance and touring.\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to all status effects.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Takes a maximum damage of 480 when affected by spikeweed-like attacks.\n<color=black>•</color> Grants cryo-immunity to zombies nearby and summons 4 Superstar Zombies and 4 Super Dancing Pole Vaulters every 10 dance movements.\n<color=black>•</color> Spawns 2 Michael Zombonis and a Superstar Zombie upon death.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now gains a 50% incoming Damage Reduction</color>",
+      "introduce": "<align=left><color=black>The spotlight flickered as Jackson Worldwide stepped forward, his grin sharp and his voice low. \"You think this is a game?\" he said, snapping his fingers. Superstar Zombies materialized, their instruments screeching. \"This garden's my stage now. Let's see how long you last.\"",
+      "cost": "",
+      "sourceFieldsSha256": "e22f461ab39ac3d76057a650e67fcc79412aba2e52525564e330c04c7ce3b17d"
+    },
+    {
+      "id": 224,
+      "name": "Queen Jill-in-the-Box",
+      "info": "Queen Jill-in-the-Box is very keen on creating \"explosive scenes.\"\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to being hypnotized or devoured.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Explodes on death, dealing physical damage.\n<color=black>•</color> Emerges from her box at regular intervals, causing one of the following effects at random:\n1. Summons Clown-in-the-Box zombies on every tile of the fifth column and each column to its right.\n2. Same but summons Clown-on-the-Pogo Zombies instead.\n3. Releases an explosion in her column, dealing physical damage.</color>",
+      "introduce": "<align=left><color=black>The Queen's gaze alone is enough to make her servants tremble. None dare defy her. But power is not her only delight—she loves to give. Within her ornate gift box, toys and trinkets await young hands... along with bombs primed to surprise. And oh, how she loves surprises.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "2e929aca5de2300cd1ff38f227c35aab736f324fe388286d5ec12d0c478a10bc"
     }
   ]
 }

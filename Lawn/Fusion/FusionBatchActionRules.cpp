@@ -14,7 +14,7 @@ namespace
 constexpr FusionBatchActionProfile profiles[] = {
     {8,FusionBatchActionFamily::Hypno,0,false}, {1022,FusionBatchActionFamily::Hypno,0,false},
     {11,FusionBatchActionFamily::Doom,1800,false}, {16,FusionBatchActionFamily::Jalapeno,1800,false},
-    {1040,FusionBatchActionFamily::Doom,1800,false}, {1045,FusionBatchActionFamily::Hypno,0,false},
+    {1336,FusionBatchActionFamily::Jalapeno,1800,false}, {1040,FusionBatchActionFamily::Doom,1800,false}, {1045,FusionBatchActionFamily::Hypno,0,false},
     {13,FusionBatchActionFamily::Squash,1800,false}, {1057,FusionBatchActionFamily::Squash,1800,true},
     {1054,FusionBatchActionFamily::Squash,1800,true},
     {17,FusionBatchActionFamily::Caltrop,20,false}, {1155,FusionBatchActionFamily::Caltrop,20,true},
@@ -131,9 +131,9 @@ const FusionShooterTimingProfile* FindFusionBatchTimingProfile(uint16_t kind, bo
 }
 bool TryGetFusionBatchInstantTicks(uint16_t kind, float speed, int& ticks)
 {
-    if (!std::isfinite(speed) || speed < .9f || speed > 1.1f || (kind != 11 && kind != 1040 && kind != 16)) return false;
+    if (!std::isfinite(speed) || speed < .9f || speed > 1.1f || (kind != 11 && kind != 1040 && kind != 16 && kind != 1336)) return false;
     // Controller speed is serialized single precision; Jalapeno has no Speed parameter.
-    const double rate = kind == 16 ? static_cast<double>(.8f) : static_cast<double>(.7f)*speed;
+    const double rate = kind == 16 || kind == 1336 ? static_cast<double>(.8f) : static_cast<double>(.7f)*speed;
     ticks = static_cast<int>(std::ceil(static_cast<double>(.6666667f)/rate*100));
     return true;
 }

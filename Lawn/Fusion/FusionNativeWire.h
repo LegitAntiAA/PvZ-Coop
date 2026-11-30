@@ -15,7 +15,7 @@ namespace LawnNet { class NetBuffer; }
 
 namespace LawnFusion
 {
-constexpr uint16_t kNativeFusionSnapshotVersion=37;
+constexpr uint16_t kNativeFusionSnapshotVersion=38;
 constexpr size_t kNativeFusionSnapshotHeaderBytes=24;
 constexpr size_t kNativeFusionSnapshotMaximumDecodedBytes=2*1024*1024;
 
@@ -98,6 +98,7 @@ struct NativeSnapshotFrame
     FusionTravelBuff360Ledger travelBuff369;
     float travelBuffCooldown369=0;
     FusionAdventureSession273 adventure;
+    float sourceIceDoomFreezeTime41=0;
     uint32_t epoch = 0;
     uint8_t background = BACKGROUND_1_DAY;
     bool selectionCommitted = false;

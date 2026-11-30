@@ -1,0 +1,72 @@
+{
+  "id": 3,
+  "enumName": "Bullet_superCherry",
+  "binding": {
+    "id": 3,
+    "enumName": "Bullet_superCherry",
+    "resourceKey": "Bullet/Prefabs/Bullet_superCherry",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_superCherry.prefab",
+    "prefabSha256": "74029a08930000002d0d7b4f49e0b11419721d2797b597d1bfd9962c29a85483",
+    "prefabGuid": "8c5c13032ca64ce458cfde0ff4fb76cd",
+    "rootBindings": [
+      {
+        "className": "Bullet_superCherry",
+        "parentClass": "Bullet",
+        "scriptGuid": "1b2b82e9a596469aa282c3fb22306393",
+        "script": "Scripts/Assembly-CSharp/Bullet_superCherry.cs",
+        "scriptSha256": "c3cb3ca054ec6e3b89821e987ab26c956837cd284865fe4b6ecd63ebecd39e0f",
+        "scriptMetaSha256": "c99972c130f2411fe24d3a09991554c5c37880a0ebe5a101d2b4efc5be32c177",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_superCherry",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/3",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "9ecde6a4a5662a300e89ae645e985a292bb411a0efaa8e90046b41b3fb64b755",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_superCherry",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.03417981
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.07048380002379417
+}

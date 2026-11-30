@@ -664,6 +664,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     if(FusionUsesSource41Plant(result)&&SourceReactive41MainKind(result)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&SourceUmbrella41MainKind(result)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&FusionShulkCore41Kind(result)&&!NativeShulk41WorldSupported(board))return nullptr;
+    if(FusionUsesSource41Plant(result)&&SourceDoomShooter41MainKind(result)&&!NativeSourceDoomShooter41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&SourceSniper41Kind(result)&&!NativeSourceSniper41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&FindSourceStar41(result)&&!NativeSourceStar41WorldSupported(board))return nullptr;
     if(FusionUsesSource41Plant(result)&&SourceBlover41Kind(result)&&!NativeSourceBlover41WorldSupported(board))return nullptr;

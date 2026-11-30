@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1069,
+  "role": "runtime",
+  "prefab": "Resources/Plants/CattailPlant/FireCattailprefab.prefab",
+  "output": "models/dcdbbe1ea82de4b10c1dd56e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 20,
+    "4": 20,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 17
+  },
+  "status": "StrictArt",
+  "modelSha256": "218cd591c712faae0cd8bfedb257e654995cc64d8229e326cd9e0338322d09b9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 20,
+  "sprites": 17,
+  "clips": 3,
+  "sourceInputs": 47,
+  "textureLinks": 0,
+  "seconds": 12.586529399966821
+}
