@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionSourcePlantGraph41.h"
+#include "FusionSourceShield43_1470_41Rules.h"
 namespace LawnFusion {
 namespace SourceShooterTail5_41 {
 inline constexpr FusionSourceGraph313Condition g43shoot[]={{FusionSourceGraph313Param::Shoot,1,0}};
@@ -32,13 +33,13 @@ inline constexpr FusionSourceGraph313 g1420={1420,g1420states,2,g1420layers,1};
 inline constexpr SourceAttackPhase41 g1420phases[]={SourceAttackPhase41::ShooterEmpty,SourceAttackPhase41::ShooterShoot};
 inline constexpr SourcePlantGraph41Profile g1420profile={&g1420,g1420phases};
 }
-inline bool SourceShooterTail5Kind41(uint16_t kind){return kind==43||kind==1420;}
+inline bool SourceShooterTail5Kind41(uint16_t kind){return SourceShield43Family41(kind)||kind==1420;}
 inline const SourcePlantGraph41Profile*FindSourceShooterTail5Profile41(uint16_t kind)
-{using namespace SourceShooterTail5_41;return kind==43?&g43profile:kind==1420?&g1420profile:nullptr;}
+{using namespace SourceShooterTail5_41;return SourceShield43Family41(kind)?&g43profile:kind==1420?&g1420profile:nullptr;}
 inline bool SourceShooterTail5AttackValid41(uint16_t kind,const SourcePlantAttack41State&s,uint32_t events)
 {
  const auto*p=FindSourceShooterTail5Profile41(kind);return p&&s.policy==SourcePlantAttack41Policy::Shooter&&
- s.interval==(kind==43?1.5f:3.f)&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&
+ s.interval==(SourceShield43Family41(kind)?1.5f:3.f)&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&
  (s.timeline.ready?SourcePlantGraph41TimelineValid(*p,s.timeline,events,false):!events);
 }
 inline int SourceShield43IncomingDamage41(int raw){return int((float(raw)*5.f)*.01f);}

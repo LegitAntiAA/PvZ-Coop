@@ -19,9 +19,9 @@ inline bool SourceDirectShooterTail8Fresh41(const SourceDirectShooterTail8_41Sta
 {return !s.shieldAwarded43&&SourceDirectShooterTail8SecondaryFresh41(s);}
 inline bool SourceDirectShooterTail8FieldsValid41(uint16_t kind,bool source,const SourceDirectShooterTail8_41State&s)
 {
- if(!source||(kind!=43&&kind!=1175&&kind!=1347))return SourceDirectShooterTail8Fresh41(s);
- if(kind!=43&&s.shieldAwarded43)return false;
- if(kind==43)return SourceDirectShooterTail8SecondaryFresh41(s);
+ if(!source||(kind!=43&&kind!=1470&&kind!=1175&&kind!=1347))return SourceDirectShooterTail8Fresh41(s);
+ if(kind!=43&&kind!=1470&&s.shieldAwarded43)return false;
+ if(kind==43||kind==1470)return SourceDirectShooterTail8SecondaryFresh41(s);
  return !s.secondary.shootQueued&&!s.secondary.shoot2Queued&&!s.secondary.nearZombie&&!s.secondary.shotConsumed;
 }
 }

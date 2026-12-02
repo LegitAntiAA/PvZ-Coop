@@ -376,8 +376,8 @@ bool CanSpawnNativeGrassZombie284(Board* b,uint16_t kind,std::string* error)
             FusionDayZombie273Shot sourceShot;if(!TryMakeFusionDayZombie273Shot(dependency,0,false,false,0,false,sourceShot))return false;
             NativeProjectileData shot;shot.kind=sourceShot.kind;shot.damage=sourceShot.damage;shot.specialType=sourceShot.way;shot.isZombieBullet=sourceShot.hostile;
             if(FusionSourceRapidFootball41Kind(dependency)&&!PrepareNativeProjectileSource41(shot,268,sourceShot.way==9?6:0))return false;
-            if(dependency==131){if(!PrepareNativeProjectileSource41(shot,-1,sourceShot.way==9?6:0))return false;shot.sourceShootByZombie41=true;}
-            if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_BACKWARDS)||!EnsureNativeProjectileVisuals(b,shot.kind))
+            if(FusionUsesSource41Zombie(dependency)&&!FusionSourceRapidFootball41Kind(dependency)){if(!PrepareNativeProjectileSource41(shot,-1,sourceShot.way==9?6:0))return false;shot.sourceShootByZombie41=true;if(shot.kind==1||shot.kind==3)shot.specialType=0;}
+            if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,shot.sourceRevision41&&shot.kind==3?MOTION_STRAIGHT:MOTION_BACKWARDS)||!EnsureNativeProjectileVisuals(b,shot.kind))
                 return reject("Source hostile projectile family is not ready.");
         }
     }

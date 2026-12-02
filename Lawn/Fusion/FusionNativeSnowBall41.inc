@@ -31,6 +31,7 @@ bool SnowBall41CheckPlant(Projectile*p,Plant*target)
  const auto*td=GetNativePlantData(target);const auto*shot=GetNativeProjectileData(p);
  if(!td||!shot||target->mDead||!target->mIsOnBoard||td->kind==254||
   (target->mRow!=p->mRow&&shot->sourceMovingWay41!=5)||!NativeSourcePlantColliderEnabled(target))return true;
+ if(TryReflectNativeSourceShieldProjectile41(p,target))return true;
  const ShotKey key(p);const PlantKey victim(target);const uint16_t kind=td->kind;
  const bool running=td->animationSpeed!=0&&!NativePlantDisabled363(target);
  if(running&&(kind==923||kind==1131||kind==43||kind==1470||kind==1467)){

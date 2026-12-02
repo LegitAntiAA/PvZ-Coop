@@ -45,10 +45,13 @@ bool Allowed(const Zombie* z)
     !(garlic&&garlic->phase==GarlicActionPhase::Moving);}
 NativeProjectileData Shot(const Zombie* z)
 {NativeProjectileData p;const auto* s=GetNativeWaterZombie313State(z);p.kind=Kind(z)==214?3:0;p.damage=Kind(z)==214?300:20;
- p.specialType=s&&s->facingRight?0:9;p.isZombieBullet=!z->mMindControlled;return p;}
+ p.specialType=s&&s->facingRight?0:9;p.isZombieBullet=!z->mMindControlled;
+ if(FusionUsesSource41Zombie(Kind(z))){if(!PrepareNativeProjectileSource41(p,-1,s&&s->facingRight?0:6))return {};
+  if(p.kind==3)p.specialType=0;}
+ return p;}
 bool ShotReady(Zombie* z,std::string* error)
 {
- if(!Allowed(z))return true;float x=0,y=0;const auto d=Shot(z);const auto motion=d.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT;
+ if(!Allowed(z))return true;float x=0,y=0;const auto d=Shot(z);if(FusionUsesSource41Zombie(Kind(z))&&!d.sourceRevision41)return Reject("Source water projectile fields unavailable",error);const auto motion=d.sourceRevision41&&d.kind==3?MOTION_STRAIGHT:d.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT;
  if(!GetNativeSourceZombie269NodePoint(z,"Shoot",x,y)||!std::isfinite(x+y)||
     !NativeProjectileMetadataValid(d,PROJECTILE_PEA,motion)||!EnsureNativeProjectileVisuals(z->mBoard,d.kind)||
     !z->mBoard->mProjectiles.mBlock||z->mBoard->mProjectiles.mSize>=z->mBoard->mProjectiles.mMaxSize)
@@ -60,8 +63,8 @@ bool Shoot(Zombie* z)
  if(!Allowed(z))return true;if(!ShotReady(z,nullptr))return false;float x=0,y=0;
  if(!GetNativeSourceZombie269NodePoint(z,"Shoot",x,y))return false;
  const auto d=Shot(z);auto* p=z->mBoard->AddProjectile(int(x-20),int(y-20),z->mRenderOrder-1,z->mRow,PROJECTILE_PEA);if(!p)return false;
- p->mMotionType=d.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT;p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mShadowY=y;
- p->mVelX=float((d.specialType==9?-1:1)*.06*kFusionBasePixelsX);p->mVelY=p->mVelZ=p->mAccZ=0;
+ p->mMotionType=d.sourceRevision41&&d.kind==3?MOTION_STRAIGHT:d.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT;p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mShadowY=y;
+ p->mVelX=float(((d.sourceRevision41?d.sourceMovingWay41==6:d.specialType==9)?-1:1)*.06*kFusionBasePixelsX);p->mVelY=p->mVelZ=p->mAccZ=0;
  p->mRotation=p->mRotationSpeed=0;p->mX=int(p->mPosX);p->mY=int(p->mPosY);
  if(!AttachNativeProjectile(z->mBoard,p,d)){p->Die();return false;}
  return LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(RandRangeInt(3,4)),.5f);

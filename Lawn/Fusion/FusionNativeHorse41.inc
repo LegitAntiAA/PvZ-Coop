@@ -89,7 +89,7 @@ bool ApplyNativeSourceBaseCrashContact41(Zombie*z,const NativeEternal41Contact&r
  if(z->mMindControlled)return true;auto*p=HorsePlant41(owner,ref);if(!p)return true;
  bool spike=false,nut=false;int defense=0;if(!GetNativeSpecialZombie269PlantTraits(p,spike,nut,defense))return false;if(spike||p->mRow!=z->mRow)return true;
  const auto*d=GetNativePlantData(p);const uint16_t uncrashable[]={39,234,308,309,310,903,913,921,925,945,951,960,980,997,1151,1258,1259,1264,1266,1402,5002};
- const bool hard=std::find(std::begin(uncrashable),std::end(uncrashable),d->kind)!=std::end(uncrashable)||
+ const bool hard=NativeSourceShield43Guarding41(p)||std::find(std::begin(uncrashable),std::end(uncrashable),d->kind)!=std::end(uncrashable)||
   (d->sourceDamage41.jigsawMask&(1u<<7))||NativeSource41PotBlocksCrush(p);
  returnedPlant=true;
  if(hard)return HorseCrashHard41(z,ref,knockback,true,true);

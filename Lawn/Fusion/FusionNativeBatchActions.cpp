@@ -771,6 +771,7 @@ bool SnowBasic41Host(const Plant*p)
 bool ChargeNativeSnowBasic41(Plant*p)
 {
     if(ChargeNativeSourceShulk41(p))return true;
+    if(ChargeNativeSourceWaterShield1470_41(p))return true;
     if(ChargeNativeSourceSword1469_41(p))return true;
     if(ChargeNativeLichen41(p))return true;
     if(!SnowBasic41Host(p))return false;auto*d=GetNativePlantData(p);

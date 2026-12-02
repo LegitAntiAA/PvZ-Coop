@@ -1,4 +1,7 @@
 #include "FusionNativeAnimatorRoot41.h"
+#include "FusionAnimation.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionSourceMine41Geometry.generated.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeNextZombie343State.h"
@@ -22,6 +25,8 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativePortalPea114.h"
+#include "FusionNativeNpcCherry41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeBatchActions.h"
@@ -91,6 +96,27 @@ bool PlantLive(const Plant* p)
 {return p&&!p->mDead&&p->mIsOnBoard&&!p->mSquished&&p->mPlantHealth>0&&GetNativePlantData(p);}
 bool Touches(float left,float top,float width,float height,const Sexy::Rect& b)
 {return left<=b.mX+b.mWidth&&left+width>=b.mX&&top<=b.mY+b.mHeight&&top+height>=b.mY;}
+bool SourceDayQuad41(Projectile*p,std::array<MiasmaPoint41,4>&quad)
+{
+ FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box)||!box.enabled||!box.nodeActive)return false;
+ const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));
+ for(size_t i=0;i<4;++i)quad[i]={p->mPosX+20+box.corners[i][0]*px,p->mPosY+p->mPosZ+20-box.corners[i][1]*py};
+ return true;
+}
+bool SourceDayTouchesPlant41(Projectile*p,Plant*target)
+{
+ std::array<MiasmaPoint41,4>shot;if(!SourceDayQuad41(p,shot))return false;
+ std::vector<FusionAnimationBoxCollider303>boxes;if(!GetNativeSourcePlantRootBoxes41(target,boxes))return false;
+ for(const auto&box:boxes){if(!box.enabled||!box.nodeActive)continue;std::array<MiasmaPoint41,4>body;
+  for(size_t i=0;i<4;++i)body[i]={box.corners[i][0],box.corners[i][1]};if(SourceMine41PolygonsTouch(shot,body))return true;}
+ return false;
+}
+bool SourceDayTouchesZombie41(Projectile*p,Zombie*z)
+{
+ std::array<MiasmaPoint41,4>shot;std::array<MiasmaPoint41,8>body;uint8_t count=0;bool enabled=false;
+ return SourceDayQuad41(p,shot)&&QueryNativeSourceRawRootCollider41(z,body,count,enabled)&&enabled&&
+  SourceMine41PolygonsTouch(shot,{body.data(),count});
+}
 bool Head(Zombie* z)
 {
     if(auto* head=z->mApp->ReanimationTryToGet(z->mSpecialHeadReanimID))return head->mReanimationType==REANIM_PEASHOOTER;
@@ -521,10 +547,10 @@ Projectile* CreateNativeDayZombie273Shot(Zombie* z)
         Kind(z)==100&&FusionUsesSource41Zombie(100)?"Zombie_head/NormalHead/Shoot":"Zombie_head/Shoot";
     if(!GetNativeSourceZombie269NodePoint(z,muzzle,x,y))return nullptr;
     NativeProjectileData d;d.kind=shot.kind;d.damage=shot.damage;d.specialType=shot.way;d.isZombieBullet=shot.hostile;
-    if(Kind(z)==131||s->sourceHypnoPea41)
-    {if(!PrepareNativeProjectileSource41(d,-1,shot.way==9?6:0))return nullptr;d.sourceShootByZombie41=true;}
+    if((FusionUsesSource41Zombie(Kind(z))&&!FusionSourceRapidFootball41Kind(Kind(z)))||s->sourceHypnoPea41)
+    {if(!PrepareNativeProjectileSource41(d,-1,shot.way==9?6:0))return nullptr;d.sourceShootByZombie41=true;if(d.kind==1||d.kind==3)d.specialType=0;}
     if(FusionSourceRapidFootball41Kind(Kind(z))&&!PrepareNativeProjectileSource41(d,268,shot.way==9?6:0))return nullptr;
-    const auto motion=shot.way==9?MOTION_BACKWARDS:MOTION_STRAIGHT;
+    const auto motion=d.sourceRevision41&&d.kind==3?MOTION_STRAIGHT:shot.way==9?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(!NativeProjectileMetadataValid(d,PROJECTILE_PEA,motion)||!EnsureNativeProjectileVisuals(z->mBoard,d.kind)||
         z->mBoard->mProjectiles.mSize>=z->mBoard->mProjectiles.mMaxSize)return nullptr;
     x+=shot.offsetX*float(kFusionBasePixelsX);
@@ -538,7 +564,7 @@ Projectile* CreateNativeDayZombie273Shot(Zombie* z)
 bool IsNativeDayZombie273HostileProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
-    return d&&(d->isZombieBullet||((d->kind==15&&d->sourceRevision41&&d->sourceShootByZombie41)||(d->kind==11&&d->sourceRevision41&&d->sourceFromType41==268&&!d->sourceShootByZombie41)))&&NativeDayZombie273ProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+    return d&&(d->isZombieBullet||(((d->kind==0||d->kind==1||d->kind==11||d->kind==15)&&d->sourceRevision41&&(d->sourceShootByZombie41||NativeSourceWaterPea343Tuple41(*d))&&d->sourceFromType41==-1)||(d->kind==11&&d->sourceRevision41&&d->sourceFromType41==268&&!d->sourceShootByZombie41)))&&NativeDayZombie273ProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool UpdateNativeDayZombie273HostileProjectile(Projectile* p,const NativeDayZombie273Hooks& hooks)
 {
@@ -561,7 +587,8 @@ bool UpdateNativeDayZombie273HostileProjectile(Projectile* p,const NativeDayZomb
     {
         const auto* pd=GetNativePlantData(plant);
         if(!PlantLive(plant)||!pd||!FusionSuperCherryPlantCollides(pd->kind,p->mRow,plant->mRow,NativeSourcePlantColliderEnabled(plant))||
-            GetRectOverlap(rect,plant->GetPlantRect())<=0)continue;
+            (d->sourceRevision41?!SourceDayTouchesPlant41(p,plant):GetRectOverlap(rect,plant->GetPlantRect())<=0))continue;
+        if(TryReflectNativeSourceShieldProjectile41(p,plant))return true;
         // Source CheckPlant latches even when the target's Animator speed is0.
         d->hitLatched=true;
         int ignored=0;
@@ -604,9 +631,14 @@ bool UpdateNativeDayZombie273HostileProjectile(Projectile* p,const NativeDayZomb
     Zombie* z=nullptr;
     while(b->mZombies.IterateNext(z))
     {
-        if(z->mMindControlled!=d->isZombieBullet||z->mDead||z->IsDeadOrDying()||GetNativeFusionZombieHealth(z)<=0||z->mRow!=p->mRow||
-            !FusionDayZombie273ProjectileCanHit(GetNativeFusionZombieStatus(z))||
-            NativeWater268ZombieCaptured(z)||GetRectOverlap(rect,z->GetZombieRect())<=0)continue;
+        if(z->mMindControlled!=d->isZombieBullet||z->mDead||z->IsDeadOrDying()||GetNativeFusionZombieHealth(z)<=0||(z->mRow!=p->mRow&&(!d->sourceRevision41||(GetNativeFusionZombieKind(z)!=44&&GetNativeFusionZombieKind(z)!=46)))||
+            (d->sourceRevision41?!GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z)):!FusionDayZombie273ProjectileCanHit(GetNativeFusionZombieStatus(z)))||
+            NativeWater268ZombieCaptured(z)||(d->sourceRevision41?!SourceDayTouchesZombie41(p,z):GetRectOverlap(rect,z->GetZombieRect())<=0))continue;
+        if(d->sourceRevision41&&(d->sourceShootByZombie41||NativeSourceWaterPea343Tuple41(*d))&&d->sourceFromType41==-1){
+            if(d->kind==0||d->kind==15)return ApplyNativeSourceDayPea41Impact(p,z);
+            if(d->kind==1)return ApplyNativeSourceNpcCherry1Hit41(p,z);
+            if(d->kind==11)return ApplyNativeSourceIronPea11Hit41(p,z);
+        }
         if(d->kind==15)
         {
             if(!EnsureNativeSourceEffect269(b,24)||!CanApplyNativeSourceTypedDamage41(z,2,d->damage,-1,false))return true;

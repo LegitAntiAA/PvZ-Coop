@@ -1,3 +1,4 @@
+#include "FusionNativeShooterBatch.h"
 #include "FusionNativeFinish363.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "../../Resources.h"
@@ -211,7 +212,7 @@ bool Machine(Projectile* p,NativeSourceObstacle313Data& d)
         {
             auto* q=b->mPlants.DataArrayTryToGet(hit.generation);if(!Live(q))continue;bool cal=false,nut=false;int level=0;
             if(!TryGetSpecialZombie269SourcePlantTraits(GetNativePlantData(q)->kind,cal,nut,level))return false;
-            if(nut){ApplyNativeSourcePlantDamage(q,500,0);if(app->mBoard!=b)return true;p=b->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;auto* current=EditNativeSourceObstacle313(p);if(!current||current->instanceToken!=token)return false;q=b->mPlants.DataArrayTryToGet(hit.generation);if(q&&!q->mDead)q->mEatenFlashCountdown=25;return DieBall(p,*current);}
+            if(nut||NativeSourceShield43Guarding41(q)){ApplyNativeSourcePlantDamage(q,500,0);if(app->mBoard!=b)return true;p=b->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;auto* current=EditNativeSourceObstacle313(p);if(!current||current->instanceToken!=token)return false;q=b->mPlants.DataArrayTryToGet(hit.generation);if(q&&!q->mDead)q->mEatenFlashCountdown=25;return DieBall(p,*current);}
             if(cal)continue;const int sound=RandRangeInt(8,9);LawnNet::NetPlaySourceSound284(app,uint16_t(sound),.5f);q->Die(0);
         }
         else if(hit.entity==2){if(auto* q=b->mZombies.DataArrayTryToGet(hit.generation);q&&!q->mDead&&!ApplyNativeSourceTypedDamage313(q,4,20))return false;}

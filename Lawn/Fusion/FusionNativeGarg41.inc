@@ -19,7 +19,7 @@ bool GargCrashable41(Plant*p)
  const auto*d=GetNativePlantData(p);if(!d)return false;
  bool nut=false,big=false,cal=false,umbrella=false,rock=false;int level=0;
  if(!GetNativeExtendedZombie313Hooks().plantTraits(p,nut,big,level,cal,umbrella,rock))return false;
- return !GargUncrashableCategory41(d->kind)&&!(d->sourceDamage41.jigsawMask&(1u<<7))&&
+ return !NativeSourceShield43Guarding41(p)&&!GargUncrashableCategory41(d->kind)&&!(d->sourceDamage41.jigsawMask&(1u<<7))&&
   !NativeSource41PotBlocksCrush(p)&&!NativeBatchPlantInvincible(p)&&
   !(nut&&level>=3)&&d->kind!=931&&d->kind!=976&&d->kind!=1095;
 }

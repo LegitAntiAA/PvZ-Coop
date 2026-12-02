@@ -39,7 +39,7 @@ inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
         action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.targetFullUid&&action.targetNetId&&action.targetKind==152&&!action.targetToken&&!action.index&&!action.capturedDamage&&!action.capturedX&&!action.capturedY&&!action.ordinal;
     if(action.kind==SourceDelayedAction41Kind::Shield43Intro||action.kind==SourceDelayedAction41Kind::AllPeater1347Extra)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=(action.kind==SourceDelayedAction41Kind::Shield43Intro?1.5f:.2f)&&action.lifetimeSerial&&
-        action.capturedX==0&&action.capturedY==0&&action.capturedReport==(action.kind==SourceDelayedAction41Kind::Shield43Intro?43:1347)&&
+        action.capturedX==0&&action.capturedY==0&&(action.kind==SourceDelayedAction41Kind::Shield43Intro?(action.capturedReport==43||action.capturedReport==1470):action.capturedReport==1347)&&
         action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&!action.index&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.ordinal;
     if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.1f&&action.lifetimeSerial&&

@@ -57,7 +57,7 @@ bool NativeSourcePlantDamage41WorldSupported(const Board* board)
     return NativeSourceDamage41WorldSupported(board);
 }
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind)
-{return (kind==1048||kind==931||kind==1349)&&FusionUsesSource41Plant(kind);}
+{return (kind==1048||kind==931||kind==1349||kind==1470)&&FusionUsesSource41Plant(kind);}
 namespace
 {
 bool BoundPlantDamage41(const Plant* p)
@@ -108,6 +108,7 @@ bool FinishPlantDamage41(Plant* p,int& damage)
         const float scaled=float(damage)*factor;
         damage=!std::isfinite(scaled)||double(scaled)<-2147483648.||double(scaled)>=2147483648.?(std::numeric_limits<int>::min)():int(scaled);
     }
+    if(data->kind==1470&&FusionUsesSource41Plant(1470))damage=SourceWaterShield1470Damage41(damage,data->sourceAttributeCount41);
     if(data->kind==1349&&FusionUsesSource41Plant(1349))damage=SourcePuffPumpkinDamage41(damage,p->mPlantHealth,p->mPlantMaxHealth);
     int resolved=0;size_t used=0;
     bool skipBase=false;(void)GetNativeSourceSea960DamageInput41(p,damage,skipBase);

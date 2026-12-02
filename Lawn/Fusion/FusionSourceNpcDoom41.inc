@@ -7,6 +7,7 @@ bool NpcDoom194HitPlant41(Projectile*p,Plant*target)
 {
  if(!SourceNpcDoom194(p)||!GetNativeProjectileData(p)->isZombieBullet)return false;
  if(!Host(p)||p->mDead||GetNativeProjectileData(p)->hitLatched||!target||target->mDead||!GetNativePlantData(target))return true;
+ if(TryReflectNativeSourceShieldProjectile41(p,target))return true;
  SourceDoomCall41 key(p,nullptr);auto*c=GetNativeContext(key.b);if(!c)return true;
  NativeDoomNpc41Parent parent;const auto found=c->sourceDoomNpc41Parents.find(key.uid);if(found!=c->sourceDoomNpc41Parents.end())parent=found->second;
  const auto plantUid=key.b->mPlants.DataArrayGetID(target);const auto token=GetNativePlantData(target)->instanceToken;const auto net=target->mNetId;

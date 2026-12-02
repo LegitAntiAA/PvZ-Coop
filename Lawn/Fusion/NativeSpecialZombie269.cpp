@@ -482,7 +482,9 @@ Projectile* CreateNativeSpecialZombie269PaperShot(Zombie* z,NativeSpecialZombie2
     if(!Host(z)||GetNativeSourceZombieData(z)->kind!=104||!query||z->IsDeadOrDying()||!z->mHasHead||z->mButteredCounter)return nullptr;
     float x=0,y=0;if(!query(z,"Zombie_head/Shoot",x,y)||!std::isfinite(x)||!std::isfinite(y))return nullptr;
     NativeProjectileData data;data.kind=3;data.damage=300;data.specialType=z->mMindControlled?0:9;data.isZombieBullet=!z->mMindControlled;
-    const auto motion=z->mMindControlled?MOTION_STRAIGHT:MOTION_BACKWARDS;
+    if(FusionUsesSource41Zombie(104)){if(!PrepareNativeProjectileSource41(data,-1,z->mMindControlled?0:6))return nullptr;
+      data.specialType=0;data.sourceShootByZombie41=true;}
+    const auto motion=data.sourceRevision41?MOTION_STRAIGHT:z->mMindControlled?MOTION_STRAIGHT:MOTION_BACKWARDS;
     if(!NativeProjectileMetadataValid(data,PROJECTILE_PEA,motion)||!EnsureNativeProjectileVisuals(z->mBoard,3)||
        z->mBoard->mProjectiles.mSize>=z->mBoard->mProjectiles.mMaxSize)return nullptr;
     x+=float(.1*kFusionBasePixelsX);y+=float(.1*GetNativeFusionPixelsY(z->mBoard));

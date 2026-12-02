@@ -48,6 +48,7 @@ bool NpcCherryCheckPlant41(Projectile*p,Plant*target)
  // Bullet.CheckPlant goes directly to virtual HitPlant for way8, before
  // disabled/umbrella/shield/pumpkin handling. That order is observable.
  if(key.data.sourceMovingWay41!=8){
+  if(TryReflectNativeSourceShieldProjectile41(p,target))return true;
   const uint16_t kind=td->kind;const bool active=td->animationSpeed!=0&&!NativePlantDisabled363(target);
   const bool umbrella=kind==923||kind==1131,shield=kind==43||kind==1470||kind==1467;
   if(active&&(umbrella||shield)){
@@ -73,7 +74,7 @@ bool NpcCherryCheckPlant41(Projectile*p,Plant*target)
 }
 bool NpcCherryFlatLand41(Projectile*p,bool&hit)
 {
- hit=false;auto*c=GetNativeContext(p->mBoard);auto i=c->sourceFlatShootingFloat41.find(p->mBoard->mProjectiles.DataArrayGetID(p));if(i==c->sourceFlatShootingFloat41.end())return false;
+ hit=false;auto*c=GetNativeContext(p->mBoard);auto i=c->sourceFlatShootingFloat41.try_emplace(p->mBoard->mProjectiles.DataArrayGetID(p),.3f).first; // Actual Bullet.InitData height for all current own factories.
  const float x=(p->mPosX+20-p->mBoard->GetCellCenterX(0,0))/float(kFusionBasePixelsX)-4.8f;
  if(p->mBoard->StageHasRoof()&&x<1.5f){i->second-=.02f*(p->mVelX/(float(kFusionBasePixelsX)*.01f)*.22f);
   if(i->second<0){hit=true;return NpcCherryLand41(p);}}
@@ -109,9 +110,10 @@ bool IsNativeSourceNpcCherryClass41(const Projectile*p)
  const auto*d=GetNativeProjectileData(p);const auto*c=p?GetNativeContext(p->mBoard):nullptr;
  const bool chomper=d&&d->kind==3&&d->sourceFromType41==903&&!d->sourceShootByZombie41&&!d->sourceCapturedAttack41&&c&&
   c->sourceChomperCherry135From41.contains(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)));
- if(!p||!d||!d->sourceRevision41||(!chomper&&(!d->sourceShootByZombie41||d->sourceFromType41!=-1))||
+ const bool water=d&&d->kind==3&&NativeSourceWaterPea343Tuple41(*d);
+ if(!p||!d||!d->sourceRevision41||(!chomper&&!water&&(!d->sourceShootByZombie41||d->sourceFromType41!=-1))||
   (d->kind!=1&&d->kind!=3)||d->specialType||d->sourceBulletStatus41||d->sourceParentId41||d->sourceParentToken41)return false;
- const bool ownWay=p->mMotionType==MOTION_BACKWARDS||p->mMotionType==MOTION_LOBBED||((chomper||!d->isZombieBullet)&&p->mMotionType==MOTION_STRAIGHT);
+ const bool ownWay=p->mMotionType==MOTION_BACKWARDS||p->mMotionType==MOTION_LOBBED||p->mMotionType==MOTION_STRAIGHT;
  return ownWay&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool CanCreateNativeSourceNpcCherry41(Board*b,int row,uint16_t kind,uint8_t way,int raw)
@@ -178,4 +180,11 @@ bool UpdateNativeSourceNpcCherryClass41(Projectile*p)
  for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){
   if(key.data.kind==3)QueueNativeSuperCherryStart(p,nullptr,false);else NpcCherry1Zombie41(p,z);return true;}}
  return true;
+}
+
+bool ApplyNativeSourceNpcCherry1Hit41(Projectile*p,Zombie*z)
+{
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=1||!d->sourceShootByZombie41||d->sourceFromType41!=-1||
+  !NpcCherry41Host(p)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType))return false;
+ return z?NpcCherry1Zombie41(p,z):NpcCherryLand41(p);
 }

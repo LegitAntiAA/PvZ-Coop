@@ -341,6 +341,14 @@
       "sourceFieldsSha256": "9ec67733ea4e4d2a6e1c0c33c4cd4de20a63e6b9e0de7b5793e315d93a7f7115"
     },
     {
+      "id": 43,
+      "name": "Shield-shroom",
+      "introduce": "<align=left><color=black>As the owner of a repair shop, Shield-shroom usually only needs one trick to repair stuff: give it a good whack. If one hit doesn't fix it, that's no problem. Just hit it a few more times.</color>",
+      "info": "Shield-shroom delivers a powerful bash to nearby enemies when it appears, highly effective against Lost Automata of the same color.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Bashes the nearest enemy within 1.5 tiles in front, knocking it back.\n<color=black>•</color> Reflects enemy projectiles, taking damage equal to 50% of the projectile's damage after successful reflection.\n<color=black>•</color> Releases a <u>Special Bash</u> when it appears. <u>Special Bash</u> makes the Shield-shroom anti-crush and gain a 95% Damage Resistance for 1.5s, knocks back all enemies in 1.5 tiles in front and counters Red Signals. Upon successful counters, returns 100 Sun and restores 90% of the recharge of the caster's main seed packet.</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "ccfe24fbce1b5f589d109562e1e55092df76b52dfd8e0ba3c176ff689e4e59a3"
+    },
+    {
       "id": 44,
       "name": "Lithops",
       "introduce": "<align=left><color=black>\"So many hidden insects in the tundra soil. They're so cute, I just can't bear to stab them…\" But when an enemy actually comes right up to her, there's no time to worry about that.</color>",
@@ -4587,6 +4595,14 @@
       "info": "Aqua Sword-shroom dishes out more powerful slashes when frozen.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Deals area damage to the 2 tiles in front. Releases a <u>Special Slash</u> when it appears.\n<color=black>•</color> Gains 1/15 charge when affected by a freezing attack or Ice-shroom effect. Can consume 1 charge to deal ×2 damage, inflict Deep Chill and 10 Cryo Points and make damage against frozen zombies ×4.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Sword-shroom</color>\n",
       "sourceFieldsSha256": "c239c6abdb4a50448ee024d18a52edae8e4de43bb538f0ea885c5d7530c34845"
+    },
+    {
+      "id": 1470,
+      "name": "Aqua Shield-shroom",
+      "introduce": "<align=left><color=black>\"Shapeless like water.\" Aqua Shield-shroom says this all the time. He loves the clear, icy water flowing down from the snowy mountains. He collects it to reinforce his shield, make his afternoon tea, and wash the snow off himself.</color>",
+      "info": "Aqua Shield-shroom dishes out more powerful bashes when frozen.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Releases a <u>Special Bash</u> when it appears.\n<color=black>•</color> Gains 1/15 charge when affected by a freezing attack or Ice-shroom effect. Can consume 1 charge to inflict Deep Chill and 10 Cryo Points. Gains 50% DR when charge is higher than 0.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Shield-shroom</color>\n",
+      "sourceFieldsSha256": "d5e5fb181c10b66484bc272dd625190ae07ab30792bf6f75e2388b13a206de9f"
     },
     {
       "id": 1471,

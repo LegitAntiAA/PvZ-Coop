@@ -335,6 +335,8 @@ PlantPackage{1207,"plant-source41-1207","portrait-source41-1207"},
 PlantPackage{975,"plant-source41-975","portrait-source41-975"},
 PlantPackage{361,"plant-source41-361","portrait-source41-361",true},
 PlantPackage{239,"plant-source41-239","portrait-source41-239",true},
+PlantPackage{43,"plant-source41-43","portrait-source41-43"},
+PlantPackage{1470,"plant-source41-1470","portrait-source41-1470"},
 PlantPackage{1420,"plant-source41-1420","portrait-source41-1420",true},
 PlantPackage{979,"plant-source41-979","portrait-source41-979",true},
 PlantPackage{312,"plant-source41-312","portrait-source41-312"},
@@ -2585,7 +2587,7 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&(SourceShooterTail5Kind41(kind)||kind==312||kind==979)){
             if(kind==979&&!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::FlyingDragon979_41,0))throw std::runtime_error("source979 FlyingDragon resource unavailable");
-            const std::initializer_list<uint16_t> sounds=kind==43?std::initializer_list<uint16_t>{64}:kind==1420?std::initializer_list<uint16_t>{87}:
+            const std::initializer_list<uint16_t> sounds=SourceShield43Family41(kind)?std::initializer_list<uint16_t>{64}:kind==1420?std::initializer_list<uint16_t>{87}:
                 kind==979?std::initializer_list<uint16_t>{0,1,2,3,4,40,42,61}:std::initializer_list<uint16_t>{3,4,40,59,60,156};
             for(uint16_t sound:sounds)if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source shooter tail resource unavailable");
         }
@@ -2976,6 +2978,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         batchOptions=*options;
         batchOptions.spriteEnabledOverrides.push_back({"SunFlower_head/flower/flower_2",data->sourceAttributeCount41<=0});
         batchOptions.nodeActivityOverrides.push_back({"SunFlower_head/flower/flower_2/iceleaf",data->sourceAttributeCount41>0});
+        options=&batchOptions;
+    }
+    if(data->kind==1470&&FusionUsesSource41Plant(1470))
+    {
+        batchOptions=*options;
+        batchOptions.spriteEnabledOverrides.push_back({"head",data->sourceAttributeCount41<=0});
+        batchOptions.spriteEnabledOverrides.push_back({"head/head_1",data->sourceAttributeCount41>0});
         options=&batchOptions;
     }
     if(data->kind==1469&&FusionUsesSource41Plant(1469))

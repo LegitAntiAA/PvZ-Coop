@@ -23,6 +23,7 @@ void NpcStraightPeaImpact41(const ShotKey&key)
 bool PortalPea114Plant(Projectile*p,Plant*target)
 {
  const auto*d=GetNativePlantData(target);if(!d||!NativeSourcePlantColliderEnabled(target)||target->mRow!=p->mRow||d->kind==254)return true;
+ if(TryReflectNativeSourceShieldProjectile41(p,target))return true;
  const ShotKey key(p);const PlantKey victim(target);const auto kind=d->kind;
  const bool running=d->animationSpeed!=0&&!NativePlantDisabled363(target);
  const bool umbrella=kind==923||kind==1131,shield=kind==43||kind==1470||kind==1467;
@@ -137,4 +138,11 @@ bool UpdateNativeSourceNpcStraightPea41(Projectile*p)
   if(QueryNativeMiasmaRootCollider41(z,body,n,active)&&active&&SourceMine41PolygonsTouch(shot,std::span<const MiasmaPoint41>(body.data(),n)))zombies.push_back(b->mZombies.DataArrayGetID(z));}
  for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){if(key.data.kind==229)ApplyNativeSourceCursePea229Zombie41(p,z);else if(key.data.kind==256)ApplyNativeSourceLostMachineRed256Impact(p,z);else if(key.data.kind==11)HorseIron11Zombie(p,z);else PortalPea114Zombie(p,z);return true;}}
  return true;
+}
+
+bool ApplyNativeSourceIronPea11Hit41(Projectile*p,Zombie*z)
+{
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=11||!PortalPea114Host(p)||
+  !NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType))return false;
+ return z&&HorseIron11Zombie(p,z);
 }

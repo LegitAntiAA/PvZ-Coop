@@ -160,7 +160,7 @@ bool UpdateNativeSquashItem363(Projectile* p)
  const auto current=[&](){return app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;};
  d->squashPhase=4;d->squashPhaseAge=uint32_t(p->mProjectileAge);
  for(auto uid:victims)
- {if(!current())return true;auto* plant=b->mPlants.DataArrayTryToGet(uid);if(!Live(plant))continue;const auto k=GetNativePlantData(plant)->kind;const bool five=(k==903||k==913||k==921||k==925||k==931||k==1151);bool cal=false,nut=false;int level=0;if(!GetNativeSpecialZombie269PlantTraits(plant,cal,nut,level))return false;if(five)ApplyNativeSourcePlantDamage(plant,500,0);else if(!nut||level<3)plant->Die(0);else ApplyNativeSourcePlantDamage(plant,1000,0);}
+ {if(!current())return true;auto* plant=b->mPlants.DataArrayTryToGet(uid);if(!Live(plant))continue;const auto k=GetNativePlantData(plant)->kind;const bool five=(k==903||k==913||k==921||k==925||k==931||k==1151);bool cal=false,nut=false;int level=0;if(!GetNativeSpecialZombie269PlantTraits(plant,cal,nut,level))return false;if(NativeSourceShield43Guarding41(plant))ApplyNativeSourcePlantDamage(plant,500,20);else if(five)ApplyNativeSourcePlantDamage(plant,500,0);else if(!nut||level<3)plant->Die(0);else ApplyNativeSourcePlantDamage(plant,1000,0);}
  if(!current())return true;LawnNet::NetPlaySourceSound284(app,74,.5f);b->ShakeBoard(3,3);
  if(fire&&!ApplyNativeSourceFireLine363(b,row,true))return false;
  if(gourmet)

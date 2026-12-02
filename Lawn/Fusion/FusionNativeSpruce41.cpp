@@ -469,6 +469,7 @@ bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
         if(!(key.data.kind==142&&key.w.b->ZombieTryToGet(p->mTargetZombieID))&&(sx< -12||sx>1.35*(key.w.b->GetColumnCount()-1)-4.8+3.85))p->Die();}
     return true;
 }
+#include "FusionSourceShieldReflection41.inc"
 #include "FusionNativeSnowBall41.inc"
 #include "FusionNativePortalPea114.inc"
 #include "FusionNativeNpcCherry41.inc"

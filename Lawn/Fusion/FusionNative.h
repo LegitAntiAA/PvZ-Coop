@@ -577,7 +577,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceReactive41ClockValid(d.kind,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&(SourceShooterTail5Kind41(d.kind)||d.kind==312||d.kind==979))return
         neutral&&!d.sourceAttribute41.ready&&!d.sourceAttribute41.remaining&&d.sourceAttribute41.maximum==-1&&!d.sourceAttribute41.last&&
-        !d.sourceAttribute41.completionPending&&!d.sourceAttribute41.revision&&((d.kind==312||d.kind==979)||!d.sourceAttributeCount41);
+        !d.sourceAttribute41.completionPending&&!d.sourceAttribute41.revision&&(d.kind==1470?d.sourceAttributeCount41>=0:(d.kind==312||d.kind==979)||!d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceDirectShooterTail8Kind41(d.kind)){
         const auto&c=d.sourceAttribute41;
         if(!neutral||d.sourceAttributeCount41||c.maximum!=-1||c.completionPending||c.revision)return false;

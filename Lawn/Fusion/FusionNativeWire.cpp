@@ -202,7 +202,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     }
     if(FusionUsesSource41Plant(v.kind)){
         auto&tail=v.sourceDirectShooterTail8_41;
-        if(v.kind==43)io.Bool(tail.shieldAwarded43);
+        if(SourceShield43Family41(v.kind))io.Bool(tail.shieldAwarded43);
         if(SourceDirectShooterTail8Kind41(v.kind)){
             auto&t=tail.secondary;io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
             io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(tail.secondaryEvents);

@@ -53,6 +53,8 @@ bool ShotReady(Board* board,uint16_t kind,bool controlled,std::string& error)
         FusionSourcePaper269Shot shot;
         if(!TryMakeFusionSourcePaper269Shot(kind,6,false,false,controlled?1:0,controlled,shot))return false;
         data.kind=shot.kind;data.damage=shot.damage;data.specialType=shot.way;data.isZombieBullet=shot.hostile;
+        if(FusionUsesSource41Zombie(kind)){if(!PrepareNativeProjectileSource41(data,-1,shot.way==9?6:0))return false;
+          data.specialType=0;data.sourceShootByZombie41=true;}
     }
     else
     {
@@ -60,9 +62,9 @@ bool ShotReady(Board* board,uint16_t kind,bool controlled,std::string& error)
         if(!TryMakeFusionDayZombie273Shot(kind,0,false,false,controlled?1:0,controlled,shot))return false;
         data.kind=shot.kind;data.damage=shot.damage;data.specialType=shot.way;data.isZombieBullet=shot.hostile;
         if(FusionSourceRapidFootball41Kind(kind)&&!PrepareNativeProjectileSource41(data,268,shot.way==9?6:0))return false;
-        if(kind==131){if(!PrepareNativeProjectileSource41(data,-1,shot.way==9?6:0))return false;data.sourceShootByZombie41=true;}
+        if(FusionUsesSource41Zombie(kind)&&!FusionSourceRapidFootball41Kind(kind)){if(!PrepareNativeProjectileSource41(data,-1,shot.way==9?6:0))return false;data.sourceShootByZombie41=true;if(data.kind==1||data.kind==3)data.specialType=0;}
     }
-    return NativeProjectileMetadataValid(data,PROJECTILE_PEA,data.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT)&&
+    return NativeProjectileMetadataValid(data,PROJECTILE_PEA,data.sourceRevision41?NativeProjectileMetadataMotion(data):data.specialType==9?MOTION_BACKWARDS:MOTION_STRAIGHT)&&
         EnsureNativeProjectileVisuals(board,data.kind,&error);
 }
 }

@@ -194,7 +194,7 @@ bool ApplyNativeColdBoardFreeze(Board* board, float x, float y)
         !IsNativeFusionBoard(board) || !NativeFusionBackgroundValid(static_cast<uint8_t>(board->mBackground)) || !std::isfinite(x) || !std::isfinite(y)) return false;
     // Also a continuation of an already-admitted death effect. Do not reject
     // the remaining callbacks merely because a previous kill awarded the level.
-    Plant* influenced=nullptr;while(board->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeSourceSwordByIce1469_41(influenced);InfluenceNativeSourceShulk1218ByIce41(influenced);}
+    Plant* influenced=nullptr;while(board->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeSourceSwordByIce1469_41(influenced);InfluenceNativeSourceWaterShield1470ByIce41(influenced);InfluenceNativeSourceShulk1218ByIce41(influenced);}
     NativeDefenderElementPulse(board,FusionDefenderElement::Freeze);
     NativeMachine268Element(board,-1,1);
     std::vector<ZombieID> targets;

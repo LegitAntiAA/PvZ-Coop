@@ -1913,6 +1913,7 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 }
 bool TryReflectNativeSuperCherryProjectile(Projectile* p,Plant* attacked)
 {
+    if(TryReflectNativeSourceShieldProjectile41(p,attacked))return true;
     const auto* d=GetNativeProjectileData(p);
     if(!d||!d->isZombieBullet||d->kind!=3||!Host(p)||p->mDead||!Live(attacked)||attacked->mBoard!=p->mBoard||attacked->mRow!=p->mRow||
         !NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType))return false;

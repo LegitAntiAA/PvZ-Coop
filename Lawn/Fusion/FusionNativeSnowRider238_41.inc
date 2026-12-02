@@ -63,7 +63,7 @@ bool Rider238Contact41(Zombie*z,const NativeEternal41Contact& ref)
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
  bool spike=false,nut=false;int level=0;if(!GetNativeSpecialZombie269PlantTraits(p,spike,nut,level))return false;if(spike)return true;
  const uint16_t hardKinds[]={39,234,308,309,310,903,913,921,925,945,951,960,980,997,1151,1258,1259,1264,1266,1402,5002};
- const bool hard=std::find(std::begin(hardKinds),std::end(hardKinds),pd->kind)!=std::end(hardKinds)||
+ const bool hard=NativeSourceShield43Guarding41(p)||std::find(std::begin(hardKinds),std::end(hardKinds),pd->kind)!=std::end(hardKinds)||
    (pd->sourceDamage41.jigsawMask&(1u<<7))||NativeSource41PotBlocksCrush(p);
  if(hard)return Rider238Hard41(z,key);
  if(pd->kind==931){if(!LawnNet::NetPlaySourceSound284(owner.app,77,.5f))return false;return Rider238Hard41(z,key);} // Base KillByCaltrop RET.

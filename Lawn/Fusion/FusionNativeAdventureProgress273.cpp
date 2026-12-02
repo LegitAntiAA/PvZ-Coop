@@ -275,7 +275,8 @@ bool MissionBatchReady278(Board* b,int level,std::string* error)
     if(kind==104)
     {
         NativeProjectileData shot;shot.kind=3;shot.damage=300;shot.specialType=9;shot.isZombieBullet=true;
-        if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_BACKWARDS))
+        if(FusionUsesSource41Zombie(104)){if(!PrepareNativeProjectileSource41(shot,-1,6))return false;shot.specialType=0;shot.sourceShootByZombie41=true;}
+        if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,shot.sourceRevision41?MOTION_STRAIGHT:MOTION_BACKWARDS))
             return reject("Source104 actual Cherry projectile tuple is unavailable.");
         if(!EnsureNativeProjectileVisuals(b,3,error))return false;
     }
