@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionJackbox300Rules.h"
 #include <algorithm>
 #include <cmath>
@@ -146,12 +147,12 @@ bool TryGetFusionJackbox300ArmorStage(uint16_t kind,int hp,int max,uint8_t previ
 }
 bool TryDoubleFusionJackbox300Speed(uint16_t kind,float before,float& after)
 {
-    if(kind!=30||!std::isfinite(before)||before<.9f||before>1.8f)return false;after=before+before;return true;
+    if(kind!=30||!std::isfinite(before)||before<.9f||(!FusionUsesSource41Zombie(kind)&&before>1.8f))return false;after=before+before;return std::isfinite(after);
 }
 bool FusionJackbox300RuntimeSpeedValid(uint16_t kind,const FusionJackbox300View& v,float speed)
 {
     if(!FusionJackbox300ViewValid(kind,v)||!std::isfinite(speed))return false;
-    return speed>=.9f&&speed<=(kind==30&&!v.boxPresent?3.6f:1.8f);
+    return speed>=.9f&&(FusionUsesSource41Zombie(kind)||speed<=(kind==30&&!v.boxPresent?3.6f:1.8f));
 }
 bool TryDisarmFusionJackbox300(uint16_t kind,const FusionJackbox300View& v,FusionJackbox300View& out)
 {

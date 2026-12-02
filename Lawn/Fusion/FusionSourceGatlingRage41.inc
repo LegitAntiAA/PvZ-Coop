@@ -1,6 +1,13 @@
 namespace {
 bool SourceGatlingRage41(const Plant*p)
-{const auto*d=GetNativePlantData(p);return d&&(d->kind==1165||d->kind==1168)&&FusionUsesSource41Plant(d->kind);}
+{const auto*d=GetNativePlantData(p);return d&&(d->kind==1165||d->kind==1168||d->kind==1292||d->kind==1331)&&FusionUsesSource41Plant(d->kind);}
+uint16_t SourceGatlingRage41Payload(const Plant*p)
+{
+ const auto*d=GetNativePlantData(p);
+ if(d->kind==1292)return 153; // SuperHypnoGatling.GetBulletType5DE020.
+ if(d->kind==1331)return p->mStateCountdown>0?179:178; // float shootTime280>0.
+ return d->kind==1168?0:NativeRemaining269SnowGatlingPayload(p);
+}
 bool SourceGatlingRage41Emit(Plant*p,uint16_t payload,int raw,float x,float y,float speed,float angle,uint8_t way)
 {
  if(!Live(p)||!EnsureNativeProjectileVisuals(p->mBoard,payload))return false;
@@ -17,7 +24,7 @@ bool SourceGatlingRage41Volley(Plant*p)
 {
  NativePlant41Key key;float x=0,y=0;int raw=0;
  if(!TryBindNativePlant41(p,key)||!GetNativeSourcePlantNodePoint(p,"GatlingPea_head/Shoot",x,y)||!GetNativeSourceAttackDamage41(p,raw))return false;
- const uint16_t payload=key.kind==1168?0:NativeRemaining269SnowGatlingPayload(p);
+ const uint16_t payload=SourceGatlingRage41Payload(p);
  for(int i=0;i<3;++i){
   const float angle=RandRangeFloat(-15,15),speed=RandRangeFloat(12,14),dx=RandRangeFloat(-.1f,.1f),dy=RandRangeFloat(-.1f,.1f);
   if(!(p=ResolveNativeAttributePlant41(key)))return true;
@@ -43,7 +50,7 @@ bool SourceGatlingRage41Shot(Plant*p)
  //627CA0 consumes the actual integer draw even for keepShooting.
  const int draw=RandRangeInt(0,99);if(draw<2||d->batchBagCount){(void)SourceGatlingRage41Start(p,5);return true;}
  float x=0,y=0;int raw=0;if(!GetNativeSourcePlantNodePoint(p,"GatlingPea_head/Shoot",x,y)||!GetNativeSourceAttackDamage41(p,raw))return true;
- const auto kind=d->kind;const uint16_t payload=kind==1168?0:NativeRemaining269SnowGatlingPayload(p);
+ const uint16_t payload=SourceGatlingRage41Payload(p);
  if(d->batchShotCount<uint32_t((std::numeric_limits<int>::max)()))++d->batchShotCount;
  (void)SourceGatlingRage41Emit(p,payload,raw,x+.1f*float(kFusionBasePixelsX),y,6,0,0);
  LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);return true;

@@ -19,6 +19,7 @@ const FusionRecipe kRecipes[] =
     {0, 9, 1425}, // Reviewed Fusion4.1 acquisition
     {0, 10, 1034}, // Peashooter + IceShroom -> SnowPeaShooter
     {0, 11, 1194}, // Fusion4.1 source acquisition
+    {0, 13, 1366}, // Fusion4.1 source acquisition
     {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
     {0, 29, 1385}, // Reviewed Fusion4.1 acquisition
@@ -52,6 +53,7 @@ const FusionRecipe kRecipes[] =
     {1, 9, 1246}, // Fusion4.1 source acquisition
     {1, 10, 1325}, // Fusion4.1 source acquisition
     {1, 11, 1248}, // Fusion4.1 source acquisition
+    {1, 13, 1351}, // Fusion4.1 source acquisition
     {1, 16, 1308}, // Fusion4.1 source acquisition
     {1, 17, 1419}, // Fusion4.1 source acquisition
     {1, 18, 1304}, // Fusion4.1 source acquisition
@@ -77,6 +79,7 @@ const FusionRecipe kRecipes[] =
     {2, 1030, 1008}, // CherryBomb + DoubleShooer -> DoubleCherry
     {2, 1032, 1017}, // CherryBomb + GatlingPea -> CherryGatling
     {2, 1090, 1108}, // CherryBomb + SplitPea -> CherrySplit
+    {2, 1168, 1331}, // Fusion4.1 source acquisition
     {3, 0, 1004}, // WallNut + Peashooter -> PeaNut
     {3, 1, 1006}, // WallNut + SunFlower -> SunNut
     {3, 2, 1003}, // WallNut + CherryBomb -> CherryNut
@@ -134,6 +137,7 @@ const FusionRecipe kRecipes[] =
     {6, 9, 6}, // SmallPuff + ScaredyShroom -> SmallPuff
     {6, 10, 1036}, // SmallPuff + IceShroom -> SmallIceShroom
     {6, 11, 1044}, // SmallPuff + DoomShroom -> PuffDoom
+    {6, 21, 1488}, // Fusion4.1 source acquisition
     {6, 23, 1183}, // SmallPuff + StarFruit -> StarPuff
     {6, 26, 1281}, // Fusion4.1 source acquisition
     {6, 28, 1203}, // Fusion4.1 source acquisition
@@ -159,6 +163,7 @@ const FusionRecipe kRecipes[] =
     {7, 18, 1389}, // Fusion4.1 source acquisition
     {7, 20, 1358}, // Fusion4.1 source acquisition
     {7, 21, 1393}, // Fusion4.1 source acquisition
+    {7, 23, 1356}, // Fusion4.1 source acquisition
     {7, 25, 1158}, // FumeShroom + Magnetshroom -> MagnetFume
     {7, 29, 1172}, // FumeShroom + Garlic -> GarlicFume
     {7, 31, 1447}, // Fusion4.1 source acquisition
@@ -187,6 +192,7 @@ const FusionRecipe kRecipes[] =
     {8, 1030, 1268}, // Fusion4.1 source acquisition
     {8, 1032, 1270}, // Fusion4.1 source acquisition
     {8, 1090, 1269}, // Fusion4.1 source acquisition
+    {8, 1168, 1292}, // Fusion4.1 source acquisition
     {9, 0, 1425}, // Reviewed Fusion4.1 acquisition
     {9, 1, 1246}, // Fusion4.1 source acquisition
     {9, 2, 1274}, // Fusion4.1 source acquisition
@@ -217,6 +223,7 @@ const FusionRecipe kRecipes[] =
     {10, 20, 1338}, // Fusion4.1 source acquisition
     {10, 21, 1427}, // Fusion4.1 source acquisition
     {10, 22, 1276}, // Fusion4.1 source acquisition
+    {10, 23, 1457}, // Fusion4.1 source acquisition
     {10, 28, 1376}, // Reviewed source4.1 normal-card acquisition
     {10, 31, 1367}, // Fusion4.1 source acquisition
     {10, 32, 1116}, // IceShroom + Melonpult -> WinterMelon
@@ -248,6 +255,8 @@ const FusionRecipe kRecipes[] =
     {11, 1037, 1046}, // DoomShroom + IceFumeShroom -> SuperFume
     {11, 1045, 928}, // DoomShroom + HypnoDoom -> SuperHypnoDoom
     {12, 1067, 1067}, // LilyPad + CattailPlant -> CattailPlant
+    {13, 0, 1366}, // Fusion4.1 source acquisition
+    {13, 1, 1351}, // Fusion4.1 source acquisition
     {13, 2, 1344}, // Reviewed Fusion4.1 CherrySquash acquisition
     {13, 8, 1229}, // Reviewed Fusion4.1 Squash acquisition
     {13, 10, 1228}, // Reviewed Fusion4.1 elementalSquash acquisition
@@ -256,6 +265,8 @@ const FusionRecipe kRecipes[] =
     {13, 16, 1054}, // Squash + Jalapeno -> JalaSquash
     {13, 17, 1063}, // Squash + Caltrop -> SquashSpike
     {13, 18, 1059}, // Squash + TorchWood -> SquashTorch
+    {13, 23, 1441}, // Fusion4.1 source acquisition
+    {13, 29, 1501}, // Fusion4.1 source acquisition
     {13, 224, 1253}, // Fusion4.1 source acquisition
     {14, 2, 1330}, // Fusion4.1 source acquisition
     {14, 7, 1472}, // Fusion4.1 source acquisition
@@ -372,10 +383,16 @@ const FusionRecipe kRecipes[] =
     {22, 21, 1082}, // Blower + Cactus -> CactusBlover
     {22, 23, 1084}, // Blower + StarFruit -> StarBlover
     {22, 25, 1102}, // Blower + Magnetshroom -> MagnetBlover
+    {22, 26, 1359}, // Fusion4.1 source acquisition
+    {22, 28, 1360}, // Fusion4.1 source acquisition
     {22, 29, 1181}, // Blower + Garlic -> GarlicBlover
+    {22, 32, 1361}, // Fusion4.1 source acquisition
     {23, 0, 1412}, // Reviewed Fusion4.1 acquisition
     {23, 3, 1257}, // Fusion4.1 source acquisition
+    {23, 7, 1356}, // Fusion4.1 source acquisition
     {23, 9, 1201}, // Fusion4.1 source acquisition
+    {23, 10, 1457}, // Fusion4.1 source acquisition
+    {23, 13, 1441}, // Fusion4.1 source acquisition
     {23, 18, 1197}, // Fusion4.1 source acquisition
     {23, 20, 1081}, // StarFruit + Plantern -> LanternStar
     {23, 21, 1085}, // StarFruit + Cactus -> CacstusStar
@@ -383,6 +400,7 @@ const FusionRecipe kRecipes[] =
     {23, 25, 1093}, // StarFruit + Magnetshroom -> MagnetStar
     {23, 29, 1461}, // Fusion4.1 source acquisition
     {23, 1100, 1104}, // StarFruit + LanternMagnet -> SuperStar
+    {23, 1109, 1429}, // Fusion4.1 source acquisition
     {24, 1, 1324}, // Fusion4.1 source acquisition
     {24, 2, 1164}, // Pumpkin + CherryBomb -> CherryPumpkin
     {24, 3, 1299}, // Fusion4.1 source acquisition
@@ -415,6 +433,7 @@ const FusionRecipe kRecipes[] =
     {26, 1, 1111}, // Cabbagepult + SunFlower -> SunCabbage
     {26, 11, 1399}, // Fusion4.1 source acquisition
     {26, 16, 1398}, // Fusion4.1 source acquisition
+    {26, 22, 1359}, // Fusion4.1 source acquisition
     {26, 25, 1489}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {26, 28, 1113}, // Cabbagepult + Cornpult -> CornCabbage
     {26, 29, 1118}, // Cabbagepult + Garlic -> GarlicCabbage
@@ -423,10 +442,14 @@ const FusionRecipe kRecipes[] =
     {26, 32, 1124}, // Cabbagepult + Melonpult -> CabbageMelon
     {26, 1121, 1126}, // Cabbagepult + CornMelon -> SuperMelon
     {27, 1, 1184}, // Pot + SunFlower -> SunPot
+    {27, 2, 1243}, // Fusion4.1 source acquisition
     {27, 3, 1311}, // Reviewed source4.1 shared passive-family acquisition
+    {27, 8, 1380}, // Fusion4.1 source acquisition
     {27, 9, 1357}, // Fusion4.1 source acquisition
+    {27, 10, 1287}, // Fusion4.1 source acquisition
     {27, 11, 1454}, // Fusion4.1 source acquisition
     {27, 20, 1195}, // Fusion4.1 source acquisition
+    {27, 22, 1437}, // Fusion4.1 source acquisition
     {27, 26, 1112}, // Pot + Cabbagepult -> CabbagePot
     {27, 28, 1114}, // Pot + Cornpult -> CornPot
     {27, 29, 1130}, // Pot + Garlic -> GarlicPot
@@ -437,6 +460,7 @@ const FusionRecipe kRecipes[] =
     {28, 10, 1376}, // Reviewed source4.1 normal-card acquisition
     {28, 14, 1434}, // Fusion4.1 source acquisition
     {28, 16, 1400}, // Fusion4.1 source acquisition
+    {28, 22, 1360}, // Fusion4.1 source acquisition
     {28, 25, 1209}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {28, 26, 1113}, // Cornpult + Cabbagepult -> CornCabbage
     {28, 29, 1117}, // Cornpult + Garlic -> GarlicCorn
@@ -449,6 +473,7 @@ const FusionRecipe kRecipes[] =
     {29, 3, 1278}, // Reviewed source4.1 shared passive-family acquisition
     {29, 7, 1172}, // Garlic + FumeShroom -> GarlicFume
     {29, 8, 1230}, // Fusion4.1 source acquisition
+    {29, 13, 1501}, // Fusion4.1 source acquisition
     {29, 14, 1328}, // Reviewed Fusion4.1 acquisition
     {29, 18, 1391}, // Fusion4.1 source acquisition
     {29, 22, 1181}, // Garlic + Blower -> GarlicBlover
@@ -489,6 +514,7 @@ const FusionRecipe kRecipes[] =
     {32, 14, 1433}, // Fusion4.1 source acquisition
     {32, 16, 1149}, // Melonpult + Jalapeno -> FireMelon
     {32, 17, 1418}, // Fusion4.1 source acquisition
+    {32, 22, 1361}, // Fusion4.1 source acquisition
     {32, 25, 1314}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {32, 26, 1124}, // Melonpult + Cabbagepult -> CabbageMelon
     {32, 28, 1121}, // Melonpult + Cornpult -> CornMelon
@@ -550,6 +576,7 @@ const FusionRecipe kRecipes[] =
     {938, 11, 928}, // GoldHypnoDoom + DoomShroom -> SuperHypnoDoom
     {944, 1, 974}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
+    {959, 13, 965}, // Fusion4.1 source acquisition
     {971, 9, 972}, // Fusion4.1 source acquisition
     {972, 0, 971}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
@@ -676,6 +703,7 @@ const FusionRecipe kRecipes[] =
     {1109, 0, 1168}, // SniperPea + Peashooter -> SuperGatling
     {1109, 5, 1424}, // Fusion4.1 source acquisition
     {1109, 16, 1167}, // SniperPea + Jalapeno -> FireSniper
+    {1109, 23, 1429}, // Fusion4.1 source acquisition
     {1110, 1102, 911}, // SuperPumpkin + MagnetBlover -> UltimatePumpkin
     {1111, 1135, 934}, // SunCabbage + GoldCabbage -> SolarCabbage
     {1113, 32, 1126}, // CornCabbage + Melonpult -> SuperMelon
@@ -700,6 +728,8 @@ const FusionRecipe kRecipes[] =
     {1159, 225, 1160}, // Fusion4.1 source acquisition
     {1161, 1173, 927}, // BigGatling + ObsidianJalapeno -> UltimateBigGatling
     {1168, 0, 1109}, // SuperGatling + Peashooter -> SniperPea
+    {1168, 2, 1331}, // Fusion4.1 source acquisition
+    {1168, 8, 1292}, // Fusion4.1 source acquisition
     {1168, 10, 1165}, // SuperGatling + IceShroom -> SuperSnowGatling
     {1180, 1060, 1074}, // IceCaltrop + SpikeRock -> IceSpikeRock
     {1185, 1079, 937}, // LanternUmbrella + LanternCactus -> LaserUmbrella
@@ -708,6 +738,8 @@ const FusionRecipe kRecipes[] =
     {1193, 1070, 1071}, // Fusion4.1 source acquisition
     {1194, 1090, 907}, // Fusion4.1 source acquisition
     {1209, 224, 1211}, // Fusion4.1 source acquisition
+    {1213, 212, 1242}, // Fusion4.1 source acquisition
+    {1213, 224, 1239}, // Fusion4.1 source acquisition
     {1217, 38, 1220}, // Fusion4.1 source acquisition
     {1218, 36, 1220}, // Fusion4.1 source acquisition
     {1219, 33, 1220}, // Fusion4.1 source acquisition

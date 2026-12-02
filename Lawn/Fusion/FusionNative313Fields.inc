@@ -40,7 +40,7 @@ template<class IO> void Fields(IO& io,FusionBungee313BView& v)
 {
     io.U8(v.status);io.I32(v.targetColumn);io.I32(v.targetRow);io.F32(v.targetX);io.F32(v.targetY);
     io.F32(v.cordScaleX);io.F32(v.cordScaleY);io.F32(v.cordScaleZ);io.F32(v.markerY);
-    io.Bool(v.setZombie);io.Bool(v.targetLanded);io.Bool(v.markerVisible);
+    io.Bool(v.setZombie);io.Bool(v.targetLanded);io.Bool(v.markerVisible);io.Bool(v.deliveryPlaced41);
 }
 template<class IO> void Fields(IO& io,FusionHeavyZombie313BView& v)
 {

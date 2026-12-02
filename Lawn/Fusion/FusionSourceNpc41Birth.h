@@ -6,6 +6,8 @@ namespace LawnFusion {
 struct SourceNpc41BirthFacts {uint16_t kind;int body,firstArmor,secondArmor,bite;};
 inline constexpr SourceNpc41BirthFacts kSourceNpc41BirthFacts[]={
     {0,270,0,0,50},
+    {75,1500,0,0,50},
+    {89,1350,0,0,100},{90,2700,0,0,200},{121,3000,1100,0,1800},
     {253,720,4400,0,50},
     {239,6000,0,0,50},
     {95,1350,0,0,100},{96,1350,0,0,50},
@@ -106,6 +108,7 @@ inline constexpr SourceNpc41BirthFacts kSourceNpc41BirthFacts[]={
     {43,8000,24000,0,3600},
     {44,45000,0,0,0},
     {45,720,0,0,0},
+    {63,1350,0,0,50},
     {46,45000,0,0,0},
     {47,1350,0,0,50},
     {49,720,0,0,50},

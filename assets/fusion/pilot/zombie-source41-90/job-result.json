@@ -1,0 +1,28 @@
+{
+  "domain": "zombie",
+  "kind": 90,
+  "role": "runtime",
+  "prefab": "Resources/zombies/_prefab/RedZombieLoonNut.prefab",
+  "output": "models/60a949e0f262f49c84519f16",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 6,
+    "4": 6,
+    "95": 1,
+    "50": 1,
+    "61": 1,
+    "114": 1,
+    "212": 4
+  },
+  "status": "StrictArt",
+  "modelSha256": "99c6ccdb14a9d396e42e202c98917db5dbfeaf57fe56bcf6f6b8af8380e2290a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 6,
+  "sprites": 4,
+  "clips": 2,
+  "sourceInputs": 21,
+  "textureLinks": 2,
+  "seconds": 0.1506391998846084
+}

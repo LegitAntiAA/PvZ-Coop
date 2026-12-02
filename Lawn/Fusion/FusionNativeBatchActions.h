@@ -28,6 +28,8 @@ bool TryActivateNativeDoomFume(Plant* plant);
 bool IsNativePlantActivationTarget(const Plant* plant);
 // First canonical removal, after mDead=true, with255 as silent rollback.
 void NativeBatchPlantRemoving(Plant* plant,int sourceReason);
+// SunSquash actual DieEvent, including water8 and fallback-only reason7.
+bool NativeSourceSquashLeafRemoving41(Plant*,int sourceReason);
 // First canonical native death entry; consumes the source tag before any blast.
 void NativeBatchZombieDying(Zombie* zombie);
 // Synchronous continuations may finish after their first kill awards the level.
@@ -37,7 +39,7 @@ void ApplyNativeBatchDoomAt(Board* board,float nativeShadowX,float nativeShadowY
 // Source41 synchronous ordinary-world continuation; callers preflight before
 // retiring their source actor. Explicit reportType is never inferred from UID.
 // Ephemeral source Action<Zombie> continuation. No world state/clock/VM.
-struct NativeSourceBlastAfter41 {bool (*ready)(Zombie*,void*)=nullptr;void (*apply)(Zombie*,void*)=nullptr;void* context=nullptr;};
+struct NativeSourceBlastAfter41 {bool (*ready)(Zombie*,void*)=nullptr;void (*apply)(Zombie*,void*)=nullptr;void* context=nullptr;bool receiveDestroyed=false;};
 bool CanApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 // BoardAction.SetSmallDoom48B270: opposite team, radius1.5, typed10/plant18, report-1.

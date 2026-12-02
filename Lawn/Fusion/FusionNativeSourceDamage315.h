@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <cstdint>
 class Zombie;class Projectile;class Board;
 namespace LawnFusion
 {
@@ -13,6 +14,11 @@ bool SetNativeSourceZombieLevel41(Zombie*,int level);
 bool SetNativeSourceTakeDamageMultiplier41(Zombie*,float);
 bool SetNativeSourceFragileValue41(Zombie*,float);
 bool SetNativeSourceArmor41(Zombie*,float);
+// Exact bound ArmorBonus3. Existing aggregate is the real Zombie.armorF4;
+// only previous key3 is added to canonical metadata, never a second total.
+bool ModifyNativeSourceZombieArmor41(Zombie*,uint8_t key,float value,bool add=false,float limit=0);
+bool CanRecoverNativeSourceZombie41(const Zombie*,float value);
+bool RecoverNativeSourceZombie41(Zombie*,float value);
 bool ApplyNativeSourceFlyArmor41(Zombie*);
 bool SetNativeSourceFragile41(Zombie*,bool);
 bool NativeSourceDamage41WorldSupported(const Board*);

@@ -7,6 +7,7 @@ namespace LawnFusion
 // All347 actors reuse extendedZombies313 + sourceGraphs313. No second owner,
 // native body clock, world container or client simulation is introduced.
 enum class NativeExtended347Operation:uint8_t {Initialize,Attribute,Throw,Pop,Death,Convert};
+bool DisarmNativeSourceHypnoPickaxe75(Zombie*);
 bool EnsureNativeExtended347Resources(Board*,uint16_t,std::string* error=nullptr);
 bool PreflightNativeExtended347(Zombie*,NativeExtended347Operation,std::string* error=nullptr);
 bool InitializeNativeExtended347Fields(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);

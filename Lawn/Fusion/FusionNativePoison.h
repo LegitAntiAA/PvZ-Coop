@@ -4,6 +4,7 @@
 #include "FusionPoisonRules.h"
 class Zombie;
 class Board;
+class LawnApp;
 namespace LawnFusion
 {
 int GetNativePoisonLevel(const Zombie* zombie);
@@ -24,6 +25,18 @@ bool QueryNativePoison41Inputs(const Zombie*,FusionPoison41Inputs&);
 bool NativePoison41WorldSupported(const Board*);
 bool AddNativePoisonLevel41(Zombie*);
 bool SetNativePoison41(Zombie*,float sourceSeconds=10);
+// Capture before a callback, then continue on that same allocated recipient.
+// Native mDead is allowed after base Type11; a recycled/disposed UID is not.
+struct NativePoisonRecipient41
+{
+    LawnApp* app=nullptr;Board* board=nullptr;
+    uint64_t lifetimeSerial=0;
+    uint32_t epoch=0,localUID=0,instanceToken=0;
+    uint16_t netId=0,kind=0xffff;
+};
+bool CaptureNativePoisonRecipient41(Zombie*,NativePoisonRecipient41&);
+bool CanSetNativePoison41(Zombie*,float sourceSeconds=10);
+bool SetNativePoisonAllocated41(const NativePoisonRecipient41&,float sourceSeconds=10);
 // Actual direct poisonLevel=max(old,minimum), then the separate virtual SetPoison.
 bool SetNativePoisonMinimum41(Zombie*,int minimum);
 void WarmNativePoison41(Zombie*); // Exact RemoveBuff4: only an existing timed effect is removed.

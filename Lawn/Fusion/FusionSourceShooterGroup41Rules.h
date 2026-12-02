@@ -7,7 +7,7 @@ namespace LawnFusion {
 inline bool SourceShooterGroup41Kind(uint16_t k)
 {return k==1298||k==1300||k==1306||k==1330||k==1358||k==1472||k==1485||k==1497;}
 inline bool SourceShooterGroup41Origin(int from,uint16_t k)
-{return (from==1300&&k==9)||(from==1306&&(k==11||k==168))||(from==1330&&k==178)||(from==1485&&(k==15||k==97))||(from==1497&&k==0);}
+{return (from==1366&&k==0)||(from==1300&&k==9)||(from==1306&&(k==11||k==168))||(from==1330&&k==178)||(from==1485&&(k==15||k==97))||(from==1497&&k==0);}
 struct SourceShooterGroup41State {
  bool ready=false,shooting=false,queued=false,fuming=false;
  uint8_t scaredHeads=0,burst=0;

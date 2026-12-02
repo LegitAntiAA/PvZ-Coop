@@ -38,7 +38,7 @@ bool MoveNativeDayLadder355(Zombie* z)
     {
         // Transform.Translate uses the real facing rotation, not Animator speed
         // or local scale. Board Y points down; source local Y points up.
-        const float x=z->mPosX+float((z->mMindControlled?1:-1)*.01*kFusionBasePixelsX);
+        const float x=z->mPosX+float((NativeSourceFacingRight41(z)?1:-1)*.01*kFusionBasePixelsX);
         const float y=z->mPosY-float(.01*GetNativeFusionPixelsY(z->mBoard));
         if(!std::isfinite(x)||!std::isfinite(y))return true;
         z->mPosX=x;z->mPosY=y;z->mX=int(x);z->mY=int(y);

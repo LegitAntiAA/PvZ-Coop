@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1243,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pot/CherryPot/CherryPotprefab.prefab",
+  "output": "models/e627ac04c696c16b6a9e58a9",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 6
+  },
+  "status": "StrictArt",
+  "modelSha256": "b1ab1ca67cad9d6307ab546641538b5d8b2b6e35be67535bc3997090bb4c2fd7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 7,
+  "sprites": 6,
+  "clips": 1,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 1.4822153998538852
+}

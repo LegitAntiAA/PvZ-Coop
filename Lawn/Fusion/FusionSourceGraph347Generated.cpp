@@ -1,6 +1,7 @@
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
 namespace LawnFusion { namespace {
+#include "FusionSourceHypnoPickaxe75.inc"
 #include "FusionSourceBlackJackbox253.inc"
 #include "FusionSourceWaterJackbox41.inc"
 #include "FusionSourceLostSnow41.inc"
@@ -124,7 +125,12 @@ static const FusionSourceGraph313Edge g224_edges5[]={{1,0.25f,0.f,0.75f,false,tr
 static const FusionSourceGraph313Layer g224_layers[]={{0,g224_layerStates0,5,g224_edges5,1,false}};
 static const FusionSourceGraph313 g224={224,g224_states,5,g224_layers,1};
 }
-const FusionSourceGraph313* FindFusionSourceGraph347(uint16_t kind){switch(kind){
+const FusionSourceGraph313* FindFusionSourceGraph347(uint16_t kind){
+ // Actual source controller identity:89/90 share MachineNut40;121 shares
+ // Gargantuar36, including state ordering/clip events and .25/.38 root scales.
+ if(kind==89||kind==90){const auto*p=FindFusionSourceGraph313(40);if(!p)return nullptr;static const FusionSourceGraph313 a{89,p->states,p->stateCount,p->layers,p->layerCount},b{90,p->states,p->stateCount,p->layers,p->layerCount};return kind==89?&a:&b;}
+ if(kind==121){const auto*p=FindFusionSourceGraph313(36);if(!p)return nullptr;static const FusionSourceGraph313 a{121,p->states,p->stateCount,p->layers,p->layerCount};return &a;}
+ switch(kind){
 case 262:return &snow262;
 case 259:return &endo259;
 case 56:return &snow56;case 57:return &snow57;case 62:return &snow62;case 83:return &snow83;case 86:return &snow86;
@@ -134,6 +140,7 @@ case 324:return &jumpbox324;case 325:return &jumpbox325;case 326:return &jumpbox
 case 95:return &lostsnow95;case 96:return &lostsnow96;
 case 239:return &waterbox239;
 case 253:return &blackbox253;
+case 75:return &hypick75;
 case 202:return &g202;
 case 204:return &g204;
 case 205:return &g205;

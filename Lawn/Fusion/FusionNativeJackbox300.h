@@ -32,6 +32,7 @@ struct NativeJackbox300Explosion
     int row=0,fromWave=0,targetRow=-1,renderOrder=0;
     float shadowX=0,shadowY=0,centerX=0,centerY=0;
     bool controlled=false;
+    bool sourceOwnerless41=false; // Ephemeral Lawnf.ZombieExplode call with no NPC owner; never an alias24.
     // Lawnf.ZombieExplode4017D0 source operands. Native bridge projects the
     // source circle accurately; it must not substitute a native pixel circle.
     int capturedZombieDamage41=1800,capturedPlantDamage41=1000000; // Actual Lawnf.ZombieExplode operands; defaults preserve legacy.

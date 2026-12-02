@@ -1,12 +1,15 @@
 namespace {
 bool SourceGatlingRage41Projectile(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->sourceFromType41==1165||d->sourceFromType41==1168)&&(d->kind==0||d->kind==15||d->kind==97)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==16);}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&((d->sourceFromType41==1165||d->sourceFromType41==1168)&&(d->kind==0||d->kind==15||d->kind==97)||d->sourceFromType41==1292&&d->kind==153||d->sourceFromType41==1331&&(d->kind==178||d->kind==179))&&(d->sourceMovingWay41==0||d->sourceMovingWay41==16);}
 bool SourceGatlingRage41Target(const Projectile*p,Zombie*z)
 {const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeSourceZombieData(z);return s&&z->mBoard==p->mBoard&&!z->mDead&&!z->mMindControlled&&(d->sourceMovingWay41==16||z->mRow==p->mRow)&&s->collisionLayer41==MiasmaSourceLayer41::Zombie&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));}
 bool SourceGatlingRage41Impact(Projectile*p,Zombie*z)
 {
  if(!SourceGatlingRage41Projectile(p))return false;if(!Host(p)||p->mDead)return true;
- if(z&&!SourceGatlingRage41Target(p,z))return true;SourcePuffShooter41Call call(p,z);const auto shot=*GetNativeProjectileData(p);
+ if(z&&!SourceGatlingRage41Target(p,z))return true;
+ if(GetNativeProjectileData(p)->kind==153)return ApplyNativeHypno269ProjectileImpact(p,z);
+ if(GetNativeProjectileData(p)->kind==178||GetNativeProjectileData(p)->kind==179)return SourceCherryGatling41Impact(p,z);
+ SourcePuffShooter41Call call(p,z);const auto shot=*GetNativeProjectileData(p);
  if(z){
   if(shot.fireState){(void)ApplyNativeSourceFireZombieDamage41(p,z,true);}
   else if(shot.kind==15||shot.kind==97){

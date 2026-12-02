@@ -107,10 +107,16 @@ bool ZombieRecipient(Zombie* z,const NativeJackbox300Explosion& e)
     z->mMindControlled!=e.controlled&&std::abs(z->mRow-e.row)<=1&&Circle(z->mBoard,e,z->GetZombieRect());}
 struct Recipient
 {uint32_t generation=0;uint16_t id=0;bool plant=false,heal224=false;};
+bool SourceExplosionOwner41Valid(const NativeJackbox300Explosion& e,bool common)
+{
+ if(e.sourceOwnerless41)return common&&!e.ownerId&&!e.ownerToken&&!e.sourceKind&&e.controlled&&
+  e.capturedZombieDamage41==1800&&e.capturedPlantDamage41==1000000&&!e.plantAfter41;
+ return e.ownerId&&e.ownerToken&&(common?FindFusionZombieProfile(e.sourceKind)!=nullptr:FusionJackbox300Kind(e.sourceKind));
+}
 bool Recipients(Board* b,const NativeJackbox300Explosion& e,std::vector<Recipient>& out,std::string* error,bool common=false)
 {
     if(!(common?IsNativeSourceWorld313(b):World(b))||!std::isfinite(e.centerX+e.centerY+e.shadowX+e.shadowY)||e.row<0||e.row>=GetNativeFusionRowCount(b)||
-        e.capturedZombieDamage41<0||e.capturedPlantDamage41<0||!e.ownerId||!e.ownerToken||(common?!FindFusionZombieProfile(e.sourceKind):!FusionJackbox300Kind(e.sourceKind)))return Reject("Invalid Jackbox source explosion/world.",error);
+        e.capturedZombieDamage41<0||e.capturedPlantDamage41<0||!SourceExplosionOwner41Valid(e,common))return Reject("Invalid Jackbox source explosion/world.",error);
     std::vector<Recipient> planned;
     if(!e.controlled)
     {
@@ -280,7 +286,7 @@ bool Motion(Zombie* z,double delta)
     }
     // Declared native source-world projection of the genuine1.2 prefab root.
     // Source delta, native scale and allegiance reflection are applied once.
-    const double dx=delta*1.2*kFusionBasePixelsX*z->mScaleZombie*(z->mMindControlled?-1:1);
+    const double dx=delta*1.2*kFusionBasePixelsX*z->mScaleZombie*(NativeSourceFacingRight41(z)?-1:1);
     if(!std::isfinite(z->mPosX+dx))return false;
     z->mPosX+=float(dx);z->mX=int(z->mPosX);return ReconcileNativeRoofZombie350(z);
 }
@@ -330,7 +336,7 @@ bool CanSpawnNativeJackbox309(Board* b,uint16_t kind,std::string* error)
 }
 bool CanEmitNativeSourceZombieExplosion343(Board* b,const NativeJackbox300Explosion& e,std::string* error,int sourcePlantDamageType)
 {
- std::vector<Recipient> targets;return (sourcePlantDamageType==0||sourcePlantDamageType==2||sourcePlantDamageType==16||sourcePlantDamageType==21)&&IsNativeSourceWorld313(b)&&!b->mApp->NetIsClient()&&
+ std::vector<Recipient> targets;return (!e.sourceOwnerless41||sourcePlantDamageType==16)&&(sourcePlantDamageType==0||sourcePlantDamageType==2||sourcePlantDamageType==16||sourcePlantDamageType==21)&&IsNativeSourceWorld313(b)&&!b->mApp->NetIsClient()&&
   LawnNet::NetSourceSound284Ready(b->mApp,43)&&EnsureNativeSourceEffect269(b,42,error)&&Recipients(b,e,targets,error,true);
 }
 bool EmitNativeSourceZombieExplosion343(Board* b,const NativeJackbox300Explosion& e,int sourcePlantDamageType)

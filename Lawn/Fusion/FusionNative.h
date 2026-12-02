@@ -1,3 +1,4 @@
+﻿#include "FusionSourcePotExtra41Rules.h"
 #include "FusionProducerRules.h"
 #include "FusionSourceSpruce41Rules.h"
 #include "FusionAction267Rules.h"
@@ -208,6 +209,7 @@ struct NativePlantData
     int32_t sourceCryo41=0; // Actual Plant.cryo, reset at the accepted100-point threshold.
     float sourceGoldSunflowerWait41=-1; // Actual ContinueProduce WaitForSeconds continuation, -1 stopped.
     float sourceMelonFumeTimer41=0; // Actual MelonFume.timer288, separate from attribute/attack countdowns.
+    SourcePotExtra41State sourcePotExtra41;
     float sourceNutGrowth41=0; // Actual NutPumpkin.nut Transform.localScale.x gameplay clock.
     uint8_t sourceSeedEffectPhase41=0; // Actual Chrysantheautumn lightout graph state.
     float sourceSkillRemaining41=0; // Actual Plant.theSkillCountdown.
@@ -237,6 +239,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourcePotExtra41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotExtra41))return false;
     if(!SourceSpruce41StateValid(d.kind,d.sourceSpruce41)||(d.sourceSpruce41.ready&&!FusionUsesSource41Plant(d.kind))||
        (d.sourceSpruce41.thornsFromType!=-1&&d.sourceSpruce41.thornsFromType!=0&&!FusionFindPlant(d.sourceSpruce41.thornsFromType)))return false;
     if(!std::isfinite(d.sourceNutFlashInterval41)||(d.sourceNutFlashInterval41!=1&&d.sourceNutFlashInterval41!=3&&d.sourceNutFlashInterval41!=5)||
@@ -276,6 +279,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(d.kind==1207)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==965){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=30&&c.last>=0&&c.last<=30&&c.maximum==-1&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1351)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0;
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1154||d.kind==974))
         return SourceSunMagnet41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1188){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=5&&c.last>=0&&c.last<=5&&c.maximum==-1&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=200;}

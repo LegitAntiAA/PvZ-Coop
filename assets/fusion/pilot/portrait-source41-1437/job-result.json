@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1437,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pot/BloverPot/BloverPotpreview.prefab",
+  "output": "models/44b00dc7de1650915dc28e03",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "38cab303f8d540fbe5b053d16adc0b9bb43b419e7b015df7476c0b9ae3849604",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.2215881000738591
+}

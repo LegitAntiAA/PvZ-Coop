@@ -23,6 +23,7 @@ struct NativeStar269ProjectileState
     uint32_t ownerToken=0;
     bool accelerated=false,colliderEnabled=true,movingToCircle=true;
     bool backwardShot41=false; // Source Bullet_star.backwardShot(0x168), retained through Blover release.
+    bool sourceIceSpiral41=false; // Actual IceStar.BulletUpdate continuation, stopped permanently when way leaves5.
     float elapsed=0,angularSpeed=-3,angle=0,trackSpeed=5;
     float targetX=0,targetY=0; // Source targetPosition, not another actor transform.
     uint16_t targetZombieId=0;
@@ -57,7 +58,8 @@ bool TryApplyNativeStar269UltimateRecipient(Zombie*,bool& objectBroken);
 inline bool NativeStar269ProjectileStateValid(uint16_t kind,uint8_t way,const NativeStar269ProjectileState& s)
 {
     if(!FusionStar269ProjectileClass(kind)||!s.instanceToken||((s.ownerId==0)!=(s.ownerToken==0))||
-       ((s.targetZombieId==0)!=(s.targetZombieToken==0))||!std::isfinite(s.elapsed)||s.elapsed<0||s.elapsed>6.02f||
+       ((s.targetZombieId==0)!=(s.targetZombieToken==0))||!std::isfinite(s.elapsed)||s.elapsed<0||s.elapsed>(kind==243?20.02f:6.02f)||
+       (s.sourceIceSpiral41&&kind!=243)||
        !std::isfinite(s.angularSpeed)||s.angularSpeed< -6||s.angularSpeed> -3||!std::isfinite(s.angle)||s.angle< -50||s.angle>6.283186f||
        !std::isfinite(s.trackSpeed)||(kind==49?(s.trackSpeed!=8&&s.trackSpeed!=16):(s.trackSpeed!=5&&s.trackSpeed!=10))||
        !std::isfinite(s.targetX)||!std::isfinite(s.targetY)||std::abs(s.targetX)>40||std::abs(s.targetY)>40)return false;
@@ -69,6 +71,8 @@ bool NativeSourceStar41WorldSupported(const Board*);
 Zombie* FindNativeSourceStarTarget41(Plant*);
 bool EmitNativeSourceScaredyStar41(Plant*);
 bool EmitNativeSourceNutStars41(Board*,int row,int order,float x,float y,int raw);
+bool EmitNativeSourceFumeStars41(Board*,int row,int order,float x,float y,int raw,int report);
+bool EmitNativeSourceSniperStars41(Plant*,int row,int order,float x,float y,int raw,uint32_t targetFullUid);
 bool IsNativeStar269Plant(const Plant*);
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant*);
 bool InitializeNativeStar269Plant(Plant*);

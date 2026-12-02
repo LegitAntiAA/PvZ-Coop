@@ -223,7 +223,7 @@ bool TransitionDue(const NativeNightZombie281State& s,FusionZombieClipPosition a
 bool ApplyMotion(Zombie* z,const NativeNightZombie281State& s,FusionZombieClipPosition ia,FusionZombieClipPosition ib,
  FusionZombieClipPosition oa,FusionZombieClipPosition ob,float elapsedAfter)
 {
- const bool flipped=z->mMindControlled!=s.lookBack;const double scale=.31*kFusionBasePixelsX*z->mScaleZombie;
+ const bool flipped=NativeSourceFacingRight41(z);const double scale=.31*kFusionBasePixelsX*z->mScaleZombie;
  if(!std::isfinite(scale)||scale<0)return false;
  double dx=0;
  const bool okay=s.transitionTotal>0?

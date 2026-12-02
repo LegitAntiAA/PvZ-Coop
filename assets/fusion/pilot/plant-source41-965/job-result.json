@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 965,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Squash/NuclearSquash/NuclearSquashprefab.prefab",
+  "output": "models/6597229cdce0b77a72ecdb09",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 21,
+    "4": 21,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 18
+  },
+  "status": "StrictArt",
+  "modelSha256": "f3b5488e221148e9b5dfa526dd36c9ab7827d0aed6b834841747ef06841f8b7c",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 21,
+  "sprites": 18,
+  "clips": 6,
+  "sourceInputs": 55,
+  "textureLinks": 1,
+  "seconds": 0.7056410000659525
+}

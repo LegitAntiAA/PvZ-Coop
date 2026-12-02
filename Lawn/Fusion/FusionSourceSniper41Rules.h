@@ -5,7 +5,7 @@
 #include <cmath>
 namespace LawnFusion {
 inline bool SourceSniper41RequestsExtraShot(bool critical,bool ultimate50){return critical&&ultimate50;}
-inline bool SourceSniper41Kind(uint16_t k){return k==1109||k==1424;}
+inline bool SourceSniper41Kind(uint16_t k){return k==1109||k==1424||k==1429;}
 struct SourceSniper41State {
     bool ready=false,crosshair=false;
     float countdown=0,angleDegrees=0,crosshairX=0,crosshairY=0;
@@ -30,6 +30,7 @@ inline bool SourceSniper41Boss(uint16_t k)
 inline constexpr double sourceSniper41Event1109[]={double(.25f)},sourceSniper41Event1424[]={double(.41666666f)};
 inline constexpr FusionShooterTimingProfile sourceSniper41Timings[]={
     {1109,3,sourceSniper41Event1109,double(1.3f),double(.33333334f),true,0xffff,"shoot"},
-    {1424,3,sourceSniper41Event1424,1,double(.98333335f),true,0xffff,"shoot"}};
+    {1424,3,sourceSniper41Event1424,1,double(.98333335f),true,0xffff,"shoot"},
+    {1429,3,sourceSniper41Event1109,double(1.3f),double(.33333334f),true,0xffff,"shoot"}};
 inline const FusionShooterTimingProfile* FindSourceSniper41Timing(uint16_t k){for(const auto&p:sourceSniper41Timings)if(p.kind==k)return &p;return nullptr;}
 }

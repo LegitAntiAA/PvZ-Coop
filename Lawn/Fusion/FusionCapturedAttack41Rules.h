@@ -10,22 +10,27 @@
 #include "FusionSourceDoomShooter41Rules.h"
 #include "FusionSourceCannon41Rules.h"
 #include "FusionSplitShooterRules.h"
+#include "FusionSourceWindLobber41Rules.h"
 namespace LawnFusion {
 inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
     if(SourceSpruce41Projectile(k))return true;
-    switch(k){case 51:case 4:case 5:case 6:case 168:case 178:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
+    switch(k){case 181:case 193:case 37:case 51:case 4:case 5:case 6:case 168:case 178:case 179:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
     return SourceCannon41Projectile(k)||SourceStar41CoreProjectile(k)||SourceDoomProjectile41Kind(k)||FindGeneratedKernel41(k)||FindGeneratedLobber41(k)||FusionSource41LobberProjectile(k);
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
+    if(SourceWindLobber41Payload(from,k))return true;
+    if(from==965&&k==181)return true;
+    if((from==1356&&(k==193||k==39))||(from==1488&&k==37))return true;
     if(from==1425&&k==0)return true;
     if((from==1168&&k==0)||(from==1165&&(k==15||k==97)))return true;
     if(from==1161&&k==0)return true;
+    if((from==1292&&k==153)||(from==1331&&(k==178||k==179)))return true;
     if(from==919&&k==87)return true;
     if(from==927&&k==93)return true;
     if(from==249&&k==51)return true;
@@ -48,7 +53,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 inline bool SourceCapturedAttack41FireKind(uint16_t k)
 {switch(k){case 110:case 104:case 153:case 154:case 177:case 206:case 0:case 1:case 8:case 10:case 11:case 15:case 97:case 105:case 108:case 109:return true;default:return false;}}
 inline bool SourceCapturedAttack41FireOrigin(int from)
-{for(uint16_t k:{0,1,8,10,11,15,97,105,108,109,153,177,39,43,44,45,46,246})if(SourceCapturedAttack41Origin(from,k))return true;return false;}
+{for(uint16_t k:{0,1,8,10,11,15,97,105,108,109,153,177,39,43,44,45,46,243,246})if(SourceCapturedAttack41Origin(from,k))return true;return false;}
 inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_t k)
 {
     if(!FusionUsesSource41Plant(actualEmitter))return false;

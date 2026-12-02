@@ -284,7 +284,7 @@ bool MoveNativeDayZombie273(Zombie* z)
     const bool moving=!z->mIsEating&&z->mZombieHeight==HEIGHT_ZOMBIE_NORMAL&&!z->mOnHighGround&&!NativeWater268ZombieCaptured(z);
     double delta=0;
     if(moving&&cursor->motionValid&&cursor->motionFrameStart==body->mFrameStart&&std::isfinite(z->mScaleZombie)&&z->mScaleZombie>0&&
-        TryGetFusionDayZombie273RootDelta(Kind(z),s->status,cursor->motion,now,z->mMindControlled,
+        TryGetFusionDayZombie273RootDelta(Kind(z),s->status,cursor->motion,now,NativeSourceFacingRight41(z),
             ((FusionDayZombie273Pole(Kind(z))||Kind(z)==125)?1.25:.31)*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
     cursor->motion=now;cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=moving;
     RecoverNativeDayLadder355(z);return true;
@@ -498,7 +498,7 @@ Projectile* CreateNativeDayZombie273Shot(Zombie* z)
     if(!IsNativeDayZombie273(z)||!Host(z))return nullptr;
     const auto* s=GetNativeDayZombie273(z);FusionDayZombie273Shot shot;
     if(!s||!TryMakeFusionDayZombie273Shot(Kind(z),z->IsDeadOrDying()?1:s->status,GetNativeSourceZombieData(z)->beforeDying||z->IsDeadOrDying(),ChangingRow(z),
-        z->mMindControlled?1:0,z->mMindControlled,shot))return nullptr;
+        NativeSourceFacingRight41(z)?1:0,z->mMindControlled,shot))return nullptr;
     if(s->sourceHypnoPea41)
     {if(!z->mMindControlled)return nullptr;shot.kind=153;shot.damage=20;shot.way=0;shot.hostile=false;}
     // Actual source100 serialized shoot Transform4397768327470545 remains

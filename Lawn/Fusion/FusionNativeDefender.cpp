@@ -1,4 +1,4 @@
-﻿#include "FusionPlantTags41.h"
+#include "FusionPlantTags41.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativePlacement.h"
 #include "FusionRecipe.h"
@@ -9,6 +9,9 @@
 #include "FusionMiasmaCollision41.h"
 #include "FusionGeneratedKernel41Rules.h"
 #include "FusionDefenderRules.h"
+#include "FusionSourcePotExtra41Rules.h"
+#include "FusionSourceCherryPot41Rules.h"
+#include "FusionNativeShooterTiming.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeEffects269.h"
 #include "../Net/NetPresentation.h"
@@ -240,12 +243,16 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
     return true;
 }
 #include "FusionNativePumpkinExtra41.inc"
+#include "FusionNativePotExtra41.inc"
+#include "FusionNativeCherryPot41.inc"
 
 bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
  auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ if(d->kind==1287){UpdateNativeIcePot41(p);return true;}
+ if(d->kind==1380){UpdateNativeHypnoPot41(p);return true;}
  if(d->kind==1091||d->kind==1371){AdvanceNativeAttributeClock41(p,.01f,PumpkinExtraAttribute41);d=GetNativePlantData(p);if(!d||p->mDead)return true;}
  if(d->kind==1299)UpdateNutPumpkin41(p);
  if(d->kind==1255&&!(p->mBoard->mMainCounter&1)&&d->sourceDamage41.lastTakeDamageTime>1.f&&p->mPlantHealth<p->mPlantMaxHealth){

@@ -1,6 +1,7 @@
 #pragma once
 #include "FusionNativeHeavyZombie313B.h"
 #include "FusionHeavyGold313BView.h"
+#include "FusionSourceDeathBudget319.h"
 namespace LawnFusion
 {
 bool GetNativeHeavyGold313BView(const Zombie*,FusionHeavyGold313BView&);
@@ -11,6 +12,8 @@ NativeHeavyZombie313BState* EditNativeHeavyZombie313B(Zombie*,bool create=false)
 const NativeHeavyZombie313BState* GetNativeHeavyZombie313B(const Zombie*);
 const NativeHeavyZombie313BHooks& GetNativeHeavyZombie313BHooks();
 const NativeSourceGraph313Hooks& GetNativeHeavyZombie313BGraphHooks();
+bool PlanNativeGoldBungee63Death41(Zombie*,FusionSourceDeathBudget319&,std::string* error=nullptr);
+bool PrepareNativeBungee63Delivery41(Zombie*,uint16_t,std::string* error=nullptr);
 bool EnsureNativeHeavyZombie313BResources(Board*,uint16_t,std::string* error=nullptr);
 bool CanSpawnNativeHeavyZombie313B(Board*,uint16_t,std::string* error=nullptr);
 bool InitializeNativeHeavyZombie313BActor(Zombie*);

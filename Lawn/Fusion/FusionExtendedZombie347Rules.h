@@ -6,6 +6,8 @@
 #include <span>
 namespace LawnFusion
 {
+constexpr bool FusionHypnoPickaxe75Kind(uint16_t k){return k==75;}
+constexpr bool FusionLoonNut41Kind(uint16_t k){return k==89||k==90;}
 constexpr bool FusionBlackJackbox41Kind(uint16_t k){return k==253;}
 constexpr bool FusionWaterJackbox41Kind(uint16_t k){return k==239;}
 constexpr bool FusionLostSnow41Kind(uint16_t k){return k==95||k==96;}
@@ -18,7 +20,7 @@ constexpr bool FusionFootballDrown41Kind(uint16_t k){return k==202||k==262;}
 const FusionZombieProfile* FindFusionExtendedZombie347Profile(uint16_t);
 bool FusionExtendedZombie347Kind(uint16_t);
 std::span<const uint16_t> FusionExtended347Dependencies(uint16_t);
-enum class FusionExtended347Family:uint8_t {Football,Airship,Machine,Spider,Jackbox,Endoflame,SnowBroad,JacksonA,PickaxeUnderground,LostSnow,WaterJackbox,BlackJackbox};
+enum class FusionExtended347Family:uint8_t {Football,Airship,Machine,Spider,Jackbox,Endoflame,SnowBroad,JacksonA,PickaxeUnderground,LostSnow,WaterJackbox,BlackJackbox,LoonNut,HypnoPickaxe};
 bool TryGetFusionExtended347Family(uint16_t,FusionExtended347Family&);
 bool FusionExtended347ViewValid(uint16_t,const FusionExtendedZombie313View&);
 bool FusionExtended347OwnBody(uint16_t);

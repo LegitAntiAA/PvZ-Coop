@@ -13,7 +13,15 @@ bool StarTargetCenter41(Zombie*z,float&x,float&y)
 }
 bool StarDerivedTarget41(Plant*p,Zombie*&target)
 {
- const auto kind=GetNativePlantData(p)->kind;if(kind!=1085&&(kind!=1081||StarLight41(p)==0))return false;
+ const auto kind=GetNativePlantData(p)->kind;
+ if(kind==1457){
+  std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return true;
+  // Actual5E1F40 uses InLandStatus and virtual Alive; no team or ray filter.
+  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+   if(d&&!z->mDead&&!d->beforeDying&&GetNativeFusionZombieStatus(z)!=1&&GetNativeFusionZombieHealth(z)>0&&StarGround41(GetNativeFusionZombieStatus(z))){target=z;break;}}
+  return true;
+ }
+ if(kind!=1085&&(kind!=1081||StarLight41(p)==0))return false;
  std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return true;
  const float vision=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)+1.85*kFusionBasePixelsX);
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);float x=0,y=0;if(!d||z->mDead||z->mMindControlled||!GetNativeSourceZombie269NodePoint(z,"",x,y)||x>=vision)continue;

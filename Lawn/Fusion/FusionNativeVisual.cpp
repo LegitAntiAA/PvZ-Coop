@@ -302,6 +302,27 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 }
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; bool cosmeticParticlesDeferred=false; };
 const PlantPackage plantPackages[] = {
+PlantPackage{965,"plant-source41-965","portrait-source41-965"},
+PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1501,"plant-source41-1501","portrait-source41-1501"},
+PlantPackage{1488,"plant-source41-1488","portrait-source41-1488"},
+PlantPackage{1356,"plant-source41-1356","portrait-source41-1356"},
+PlantPackage{1359,"plant-source41-1359","portrait-source41-1359"},
+PlantPackage{1360,"plant-source41-1360","portrait-source41-1360"},
+PlantPackage{1361,"plant-source41-1361","portrait-source41-1361"},
+
+PlantPackage{1239,"plant-source41-1239","portrait-source41-1239"},
+PlantPackage{1242,"plant-source41-1242","portrait-source41-1242"},
+
+PlantPackage{1380,"plant-source41-1380","portrait-source41-1380"},
+PlantPackage{1351,"plant-source41-1351","portrait-source41-1351"},
+PlantPackage{1441,"plant-source41-1441","portrait-source41-1441"},
+
+PlantPackage{1243,"plant-source41-1243","portrait-source41-1243"},
+PlantPackage{1437,"plant-source41-1437","portrait-source41-1437"},
+PlantPackage{1429,"plant-source41-1429","portrait-source41-1429"},
+PlantPackage{1457,"plant-source41-1457","portrait-source41-1457"},
+PlantPackage{1287,"plant-source41-1287","portrait-source41-1287"},
 PlantPackage{1472,"plant-source41-1472","portrait-source41-1472",true},
 PlantPackage{1298,"plant-source41-1298","portrait-source41-1298",true},
 PlantPackage{1379,"plant-source41-1379","portrait-source41-1379"},
@@ -591,6 +612,8 @@ PlantPackage{1161,"plant-source41-1161","portrait-source41-1161"},
 PlantPackage{1165,"plant-source41-1165","portrait-source41-1165"},
 PlantPackage{1167, "batch-1167", "portrait-batch-1167"},
 PlantPackage{1168,"plant-source41-1168","portrait-source41-1168"},
+PlantPackage{1292,"plant-source41-1292","portrait-source41-1292"},
+PlantPackage{1331,"plant-source41-1331","portrait-source41-1331"},
 PlantPackage{1171,"plant-source41-1171","portrait-source41-1171",false},
 PlantPackage{1173, "batch-1173", "portrait-batch-1173"},
 PlantPackage{1179, "batch-1179", "portrait-batch-1179"},
@@ -638,7 +661,7 @@ PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kDoubleSnow,"plant-source41-1105","portrait-source41-1105",false},
             PlantPackage{kSnowGatling,"plant-source41-1106","portrait-source41-1106"},
             PlantPackage{kIcePuff, "icepuff", "portrait-icepuff"},
-            PlantPackage{kSnowGatlingPuff, "snowgatlingpuff", "portrait-snowgatlingpuff"},
+            PlantPackage{kSnowGatlingPuff, "plant-source41-908", "portrait-source41-908"},
             PlantPackage{kCherryNut,"plant-source41-1003","portrait-source41-1003",true},
             PlantPackage{kPotatoNut,"plant-source41-1010","portrait-source41-1010",true},
             PlantPackage{kCherryMine,"plant-source41-1162","portrait-source41-1162",false},
@@ -782,13 +805,17 @@ PlantPackage{1419,"plant-source41-1419","portrait-source41-1419"},
 PlantPackage{1438,"plant-source41-1438","portrait-source41-1438"},
 PlantPackage{1334,"plant-source41-1334","portrait-source41-1334"},
 };
-struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; };
+struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; bool cosmeticParticlesDeferred=false; };
 const ProjectilePackage projectilePackages[] = {
+ProjectilePackage{181,"projectile-source41-181","idle",0.0f},
+ProjectilePackage{243,"projectile-source41-243","idle",0.0f,true},
 ProjectilePackage{263,"projectile-source41-263","idle",0.0f},
 ProjectilePackage{232,"projectile-source41-232","r",0.0f},
 ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
+ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{193,"projectile-source41-193","idle",0.0f},
 ProjectilePackage{168,"projectile-source41-168","idle",0.0f},
 ProjectilePackage{110,"projectile-source41-110","idle",0.0f},
 ProjectilePackage{104,"projectile-source41-104","idle",0.0f},
@@ -987,6 +1014,10 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1024) pending.push_back(9);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
+        if(FusionUsesSource41Plant(kind)&&kind==1366)AddProjectileNeed(needs,0);
+        if(FusionUsesSource41Plant(kind)){if(kind==1356){AddProjectileNeed(needs,193);AddProjectileNeed(needs,39);}if(kind==1488)AddProjectileNeed(needs,37);}
+        if(FusionUsesSource41Plant(kind)){if(kind==929)AddProjectileNeed(needs,95);if(kind==1359)AddProjectileNeed(needs,52);if(kind==1360){AddProjectileNeed(needs,54);AddProjectileNeed(needs,55);}if(kind==1361)AddProjectileNeed(needs,59);}
         if(FusionUsesSource41Plant(kind))if(const auto* star=FindSourceStar41(kind))AddProjectileNeed(needs,star->projectile);
         if (FusionUsesSource41Plant(kind)&&kind==1412) AddProjectileNeed(needs,39);
         if(FusionUsesSource41Plant(kind)&&(kind==1052||kind==902))
@@ -1477,6 +1508,20 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     if(const auto modelKey=EmbeddedProjectileModelKey(package.kind))
     {std::string error;if(!EnsureNativeEmbedded269ProjectileModel(app->mBoard,modelKey,path.string(),&error))throw std::runtime_error(error);
      for(const auto& c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particleProof.push_back(c.at("fileId").get<int64_t>());}
+    if(package.cosmeticParticlesDeferred)
+    {
+        // Source243's retained child PS is cosmetic. Its gameplay/root collider
+        // is owned by SourceStar; PS24 remains the actual native impact effect.
+        if(package.kind!=243||!FusionUsesSource41Plant(1457)||std::string(package.name)!="projectile-source41-243"||
+           source.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_star_ice.prefab"||
+           !source.at("ignoredBindings").empty()||!source.at("omittedInactiveNodes").empty()||!particleProof.empty())
+            throw std::runtime_error("invalid source243 cosmetic-particle policy");
+        for(const auto& c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)
+            particleProof.push_back(c.at("fileId").get<int64_t>());
+        if(std::set<int64_t>(particleProof.begin(),particleProof.end())!=std::set<int64_t>{198709867586078768LL,199044625135789424LL}||particleProof.size()!=2)
+            throw std::runtime_error("source243 cosmetic component identities differ");
+        for(const auto& c:source.at("deferredComponents"))if(c!=198&&c!=199)throw std::runtime_error("noncosmetic source243 deferred component");
+    }
     LoadAnimation(visual->animation, app, path,particleProof,&source);
     if(package.kind==127)
     {
@@ -1959,6 +2004,9 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
 bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
 {
  const auto* state=GetNativeWorldRemainder269AuxState(p);if(!state)return false;
+ // Source Radiation is a pure ParticleSystem, with no SpriteRenderer model.
+ // Its native AUX/damage/lifetime remain real while exact PS rendering is deferred.
+ if(state->family==NativeWorldRemainder269Family::Radiation41)return true;
  if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(WorldAuxVisualKey(state->family,state->type));
  if(found==mImpl->worldAux.end())return true;auto options=CompanionOptions(p);options.extraStates.clear();
  found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+p->mPosZ+20-p->mY,1,nullptr,0,nullptr,-1,1,&options);return true;
@@ -2132,7 +2180,7 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))if(const auto* star=FindSourceStar41(kind))
         {
-            const uint16_t effect=star->projectile==46?18:star->projectile==45?46:star->projectile==44?9045:star->projectile==43?9041:44;
+            const uint16_t effect=star->projectile==243?24:star->projectile==46?18:star->projectile==45?46:star->projectile==44?9045:star->projectile==43?9041:44;
             stage="source4.1 Star effect/audio: ";
             if(!(effect==18||effect==46?EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,effect,&error):EnsureNativeSourceEffect269(mImpl->app->mBoard,effect,&error)))throw std::runtime_error(error);
             for(uint16_t sound:{0,1,2,3,4,12,13,14,15,43})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source4.1 Star sound unavailable");
@@ -3670,4 +3718,5 @@ bool NativeVisuals::CollectCapturedPlantMasks314(Sexy::Graphics* g,uint16_t kind
  return found->second->animation.CollectMasks(g,matrix[4],matrix[5],1,pose.baseState.empty()?nullptr:pose.baseState.c_str(),pose.baseSeconds,
   pose.actionState.empty()?nullptr:pose.actionState.c_str(),pose.actionSeconds,pose.speed,&options,masks);
 }
+#include "FusionSourceNuclearPresentation41.inc"
 }

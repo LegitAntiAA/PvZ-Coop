@@ -8,6 +8,7 @@
 #include "FusionNativeCold.h"
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionSourceDamage315Rules.h"
+#include "FusionSourceHypnoPot41Rules.h"
 #include "FusionSourceDamage41InitialFacts.h"
 #include "FusionNativeTravelBuff369.h"
 #include "../Projectile.h"
@@ -113,7 +114,7 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     if(!Authority(z)||raw<0)return false;
     const auto* d=GetNativeSourceZombieData(z);const auto* c=GetNativeContext(z->mBoard);
     const auto* initial=FindSourceDamage41InitialFacts(d->kind);
-    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
+    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
        !NativeSourceDamage41WorldSupported(z->mBoard)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     // Source CheckExist234 reads Board.zombieTypeCount, not target.kind. The
@@ -180,6 +181,13 @@ bool SetNativeSourceFragileValue41(Zombie* z,float v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,v,d->sourceArmor41,d->sourceFragile41);}
 bool SetNativeSourceArmor41(Zombie* z,float v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,d->sourceFragileValue41,v,d->sourceFragile41);}
+bool ModifyNativeSourceZombieArmor41(Zombie*z,uint8_t key,float value,bool add,float limit)
+{
+ if(key!=3||!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard))return false;
+ auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;
+ float entry=0,total=0;if(!TrySourceZombieArmor3_41(d->sourceArmor41,d->sourceHypnoArmor41,value,add,limit,entry,total))return false;
+ if(!SetNativeSourceArmor41(z,total))return false;GetNativeSourceZombieData(z)->sourceHypnoArmor41=entry;return true;
+}
 bool ApplyNativeSourceFlyArmor41(Zombie*z){
  const auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;if(d->sourceFlyArmor41)return true;
  if(!SetNativeSourceArmor41(z,(std::max)(0.f,d->sourceArmor41-200.f)))return false;GetNativeSourceZombieData(z)->sourceFlyArmor41=true;return true;

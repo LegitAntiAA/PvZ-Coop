@@ -1,10 +1,11 @@
 #include "FusionLateZombie363Rules.h"
+#include "FusionCatalog.h"
 #include "FusionNativeHeavyZombie313B.h"
 #include "FusionNextZombie343Rules.h"
 #include <cmath>
 namespace LawnFusion
 {
-bool NativeHeavyZombie313BKind(uint16_t k){return k==28||FusionCatapult343Kind(k)||k==32||FusionLadder313BKind(k)||FusionBigPogoShared41Kind(k)||k==45||k==203||k==223;}
+bool NativeHeavyZombie313BKind(uint16_t k){return k==28||FusionCatapult343Kind(k)||k==32||FusionLadder313BKind(k)||FusionBigPogoShared41Kind(k)||FusionBungeeShared41Kind(k)||k==203||k==223;}
 bool ValidateFusionHeavyZombie313BView(uint16_t k,const FusionHeavyZombie313BView& s)
 {
  if(!NativeHeavyZombie313BKind(k)||s.ammo>25||s.armorStage>2||s.pogoWait>2||!std::isfinite(s.jumpSpeed)||s.catapultFlags343>7||(!FusionDrownCatapult343Kind(k)&&s.catapultFlags343))return false;
@@ -19,7 +20,12 @@ bool ValidateFusionHeavyZombie313BView(uint16_t k,const FusionHeavyZombie313BVie
   canonical.jumped=s.jumped;canonical.lostJumper=s.lostJumper;canonical.shadowEnabled=s.shadowEnabled;canonical.jumpSpeed=s.jumpSpeed;
   if(FusionBigPogoShared41Kind(k)||FusionJackboxJump41Kind(k))canonical.armorStage=s.armorStage;
  }
- else if(k==45){if(s.status!=s.bungee.status||!FusionBungee313BViewValid(s.bungee,10,6)||s.bungee.setZombie)return false;canonical.status=s.status;canonical.bungee=s.bungee;}
+ else if(FusionBungeeShared41Kind(k)){if(s.status!=s.bungee.status||!FusionBungee313BViewValid(s.bungee,10,6))return false;
+  if(s.bungee.setZombie){if(k!=63||s.deliveryKind!=121||s.bungee.markerVisible||s.bungee.bossId366)return false;}
+  else if(s.deliveryKind||s.bungee.deliveryPlaced41)return false;
+  canonical.status=s.status;canonical.bungee=s.bungee;canonical.deliveryKind=s.deliveryKind;}
+ // Actual Source41 Scared writes the existing facing receiver for every heavy kind.
+ if(FusionUsesSource41Zombie(k))canonical.lookBack=s.lookBack;
  // Gold source4/5/6/status/armor/award uses gold269, validated separately.
  return canonical==s;
 }

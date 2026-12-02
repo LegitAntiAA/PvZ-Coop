@@ -21,6 +21,7 @@
 #include "FusionNativeWater268.h"
 #include "FusionNative.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeDefender.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeUmbrellaBatch.h"
@@ -126,7 +127,8 @@ struct SourceCherry41
                    FusionEquipmentGraphAdjacent(component[n]->mPlantCol,component[n]->mRow,member->mPlantCol,member->mRow))component.push_back(member);}
             for(auto* member:component){const auto k=GetNativePlantData(member)->kind;if(k==935||k==1097)graph=true;}
         }
-        return TryPlanFusionSource41SuperCherryPlantHit(d->kind,caltrop,flying,protectedCell,graph,plan);
+        return TryPlanFusionSource41SuperCherryPlantHit(d->kind,caltrop,flying,protectedCell,graph,plan)&&
+            (plan.effect!=FusionSuperCherryPlantEffect::RecoverPot||CanApplyNativeSourceCherryPotRecovery41(p));
     }
     bool PlantHit(CherryTarget41 ref)
     {
@@ -137,7 +139,8 @@ struct SourceCherry41
         if(!early&&state.hasEffect101)
         {const float value=1000.f*state.effect101*.1f;if(!std::isfinite(value)||value<0||value>2147483520.f)return false;
          RecoverNativeCompanions269Plant(q,int(value));if(!Playing())return false;q=PlantAt(ref);if(!q)return true;}
-        if(plan.effect==FusionSuperCherryPlantEffect::Heal)RecoverNativeCompanions269Plant(q,plan.amount);
+        if(plan.effect==FusionSuperCherryPlantEffect::RecoverPot)(void)ApplyNativeSourceCherryPotRecovery41(q,false);
+        else if(plan.effect==FusionSuperCherryPlantEffect::Heal){if(FusionUsesSource41Plant(GetNativePlantData(q)->kind))(void)RecoverNativeSourcePlantTyped41(q,plan.amount,15);else RecoverNativeCompanions269Plant(q,plan.amount);}
         else if(plan.effect==FusionSuperCherryPlantEffect::Damage)ApplyNativeSourcePlantDamage(q,plan.amount,15);
         return Playing();
     }

@@ -16,6 +16,12 @@ void ClearMove(GarlicActionState& state)
     state.originRow = -1; state.targetRow = -1; state.startY = 0; state.targetY = 0;
 }
 }
+bool FusionSource41DriverKind(uint16_t kind)
+{
+    // Actual4.1 TypeConfiguration category13, independent of native carrier.
+    constexpr uint16_t ids[]={14,16,18,31,112,200,201,216,222,223,237,310,311,312,313,314,321,322,323,333,334,335};
+    for(auto id:ids)if(id==kind)return true;return false;
+}
 bool TryGetFusionGarlicNpcPolicy41(uint16_t kind,FusionGarlicNpcPolicy41& result)
 {
     static constexpr FusionGarlicNpcPolicy41 source[] = {
@@ -126,7 +132,19 @@ bool TryGetFusionGarlicNpcPolicy41(uint16_t kind,FusionGarlicNpcPolicy41& result
             p==FusionControlVirtual41::Empty?FusionGarlicVirtual41::Empty:FusionGarlicVirtual41::Unsupported;};
         next.eat66=convert(eat);next.garliced67=convert(garliced);result=next;return true;
     }
-    return false;
+    // The full actual4.1 virtual table is metadata, not actor admission.
+    // Preserve the established reference entries above; bind missing kinds by
+    // real source slot66/67 and slot31 identities from the complete inventory.
+    if(!FindFusionZombieControl41(kind))return false;
+    const auto convert=[](FusionControlVirtual41 p){return p==FusionControlVirtual41::Base?FusionGarlicVirtual41::Base:
+        p==FusionControlVirtual41::Empty?FusionGarlicVirtual41::Empty:FusionGarlicVirtual41::Unsupported;};
+    auto row=FusionGarlicVirtual41::Base;
+    if(kind==44||kind==46||kind==231||kind==244)row=FusionGarlicVirtual41::Empty; // Shared RET3ED8E0.
+    if(kind==32||kind==34||kind==209||(kind>=324&&kind<=326))row=FusionGarlicVirtual41::NormalStatusOnly; //699C40.
+    if(kind==246)row=FusionGarlicVirtual41::Unsupported; //6A3340 also clears real shooting/attributeCount; unadmitted.
+    result={kind,convert(FusionZombieControlPolicy41(kind,FusionControlOperation41::EatGarlic)),
+        convert(FusionZombieControlPolicy41(kind,FusionControlOperation41::Garliced)),row,FusionSource41DriverKind(kind)};
+    return true;
 }
 bool FusionSource41EatGarlicAllowed(const FusionGarlicNpcPolicy41& policy,int status,
     bool beforeDying,bool changingRow,bool busy)

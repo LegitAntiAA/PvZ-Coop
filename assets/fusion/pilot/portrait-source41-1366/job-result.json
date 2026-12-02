@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1366,
+  "role": "preview",
+  "prefab": "Resources/Plants/Squash/PeaSquash/PeaSquashpreview.prefab",
+  "output": "models/2e614a5d97ce4ab19e13d61c",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "8a81a4fe4ec893e4d35fb0c54c4287a83f0fa5278da33a9a17d047f9115753f6",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.11590860015712678
+}

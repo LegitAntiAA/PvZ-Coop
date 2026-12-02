@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1287,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pot/IcePot/IcePotprefab.prefab",
+  "output": "models/9203837fca10b146e32ac155",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 3
+  },
+  "status": "StrictArt",
+  "modelSha256": "21f279ed5f78bd0ae70acf776e57024f08e49ea4e363ff6361ed764fe59f72d9",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 7,
+  "sprites": 3,
+  "clips": 1,
+  "sourceInputs": 15,
+  "textureLinks": 1,
+  "seconds": 0.30831220000982285
+}

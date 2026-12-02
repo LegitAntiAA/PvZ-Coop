@@ -1,4 +1,4 @@
-#include "FusionNativeSpruce41.h"
+﻿#include "FusionNativeSpruce41.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeRoof350.h"
@@ -70,12 +70,12 @@ bool Attack41Current(const Plant* p,bool writing)
 }
 struct Attack41Key
 {
-    LawnApp* app;Board* board;uint64_t serial;uint32_t uid,token;uint16_t kind;
+    LawnApp* app;Board* board;uint64_t serial;uint32_t uid,token,epoch;uint16_t kind;
     explicit Attack41Key(Plant* p):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),
-        uid(board->mPlants.DataArrayGetID(p)),token(GetNativePlantData(p)->instanceToken),kind(GetNativePlantData(p)->kind){}
+        uid(board->mPlants.DataArrayGetID(p)),token(GetNativePlantData(p)->instanceToken),epoch(GetNativeContext(board)->epoch),kind(GetNativePlantData(p)->kind){}
     NativePlantData* Resolve()const
     {
-        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return nullptr;
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return nullptr;
         auto* p=board->mPlants.DataArrayTryToGet(uid);if(!p||!Attack41Current(p,true))return nullptr;
         auto* d=GetNativePlantData(p);return d&&d->kind==kind&&d->instanceToken==token?d:nullptr;
     }
@@ -132,6 +132,42 @@ bool SetNativeSourceAttackDamage41(Plant* p,int value)
     Attack41Key key(p);auto next=d->sourceAttack41;
     if(!TryAssignSourcePlantDamage41(next,value))return false;
     auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+}
+namespace {
+bool SourceModifierOwner41(Plant* p)
+{
+    if(!Attack41Current(p,true))return false;auto*d=GetNativePlantData(p);
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
+    return NativePlantSourceAttack41Valid(*GetNativePlantData(p));
+}
+bool CommitSourceModifier41(const Attack41Key& key,SourcePlantAttack41State&& state)
+{
+    auto*current=key.Resolve();if(!current)return false;auto candidate=*current;candidate.sourceAttack41=std::move(state);
+    if(!NativePlantSourceAttack41Valid(candidate))return false;current->sourceAttack41=std::move(candidate.sourceAttack41);return true;
+}
+}
+bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
+{
+    if((key!=0&&key!=15&&key!=55)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    return TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next));
+}
+bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)
+{
+    if((key!=0&&key!=15&&key!=55)||!std::isfinite(value)||!std::isfinite(seconds)||
+       (stack&&(seconds<0||double(seconds*1000.f)>=2147483648.))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    return TryModifyTempSourcePlantDamage41(next,key,value,seconds,stack,p->mBoard->mMainCounter)&&CommitSourceModifier41(owner,std::move(next));
+}
+void UpdateNativeSourcePlantDamageModifiers41(Board* board)
+{
+    if(!board||!board->mApp||board->mApp->mBoard!=board||board->mApp->NetIsClient()||!IsNativeFusionBoard(board)||board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING)return;
+    // The real DataArray contains live Glove originals as well as ordinary
+    // on-board plants. No per-controller/Animator eligibility gates a UniTask.
+    Plant* p=nullptr;while(board->IteratePlants(p)){
+        if(!Attack41Current(p,true))continue;auto*d=GetNativePlantData(p);
+        if(d->sourceAttack41.tempDamage41.empty()||!NativePlantSourceAttack41Valid(*d))continue;
+        Attack41Key owner(p);auto next=d->sourceAttack41;
+        if(TryStepSourceTempPlantDamage41(next,.01f,board->mMainCounter))(void)CommitSourceModifier41(owner,std::move(next));
+    }
 }
 bool SetNativeSourceImitateWheat18_41(Plant* p,int32_t count)
 {

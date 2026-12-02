@@ -14,6 +14,7 @@ bool EnsureNativeExtendedZombie313Resources(Board*,uint16_t,std::string* error=n
 bool CanSpawnNativeExtendedZombie313(Board*,uint16_t,std::string* error=nullptr);
 bool InitializeNativeExtendedZombie313Bridge(Zombie*);
 bool UpdateNativeExtendedZombie313Bridge(Zombie*);
+bool NativeSourceRandomGarg121FirstArmorFall41(Zombie*); // virtual70, shared by first-armor damage and any explicit armor-fall caller.
 // Called instead of stock NORMAL movement once AFTER the family/graph update.
 // Flight uses raw native velocity/pos/altitude; ground displacement is owned by
 // the segmented graph's genuine root curve, never a second animation clock.

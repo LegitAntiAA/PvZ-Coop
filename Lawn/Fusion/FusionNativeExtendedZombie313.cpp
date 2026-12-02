@@ -1,4 +1,5 @@
-﻿#include "FusionNativeSourceClock313.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeFinish363.h"
 #include "FusionNativeObstacle313.h"
@@ -107,7 +108,7 @@ bool Hammer(Run& r)
     NativeExtendedZombie313Input i;if(!Input(r,i))return false;if(i.beforeDying||r.s->sourceStatus==1)return true;
     if(!Preflight(r,NativeExtendedZombie313Operation::Hammer))return false;
     r.h.sound(r.z,74,.5f);r.h.shake(r.board,.05f);if(!Refresh(r))return true;
-    NativeExtendedZombie313Box box{i.sourceAxisX+(r.z->mMindControlled?1.f:-1.f),i.sourceAxisY+(r.z->mMindControlled?-1.f:1.f),1.3f,2};
+    NativeExtendedZombie313Box box{i.sourceAxisX+(NativeSourceFacingRight41(r.z)?1.f:-1.f),i.sourceAxisY+(NativeSourceFacingRight41(r.z)?-1.f:1.f),1.3f,2};
     std::vector<NativeExtendedZombie313Ref> hits;if(!r.h.contacts(r.z,box,hits))return false;std::set<int> columns;
     for(const auto& hit:hits)
     {
@@ -141,10 +142,10 @@ bool Hammer(Run& r)
 bool ProbeGarg(Run& r,const NativeExtendedZombie313Input& i)
 {
     r.z->mIsEating=false;
-    if(!r.z->mMindControlled&&i.sourceAxisX>=i.sourceRightBoundary)return true;
+    if(!NativeSourceFacingRight41(r.z)&&i.sourceAxisX>=i.sourceRightBoundary)return true;
     // Source checks actual Axis.x against board rightboundary before overlap.
     // The shared input/preflight world gate owns special GridItem/IZE branches.
-    NativeExtendedZombie313Box box{i.sourceShadowX+(r.z->mMindControlled?1.f:-1.f),i.sourceShadowY+1,1.3f,2};
+    NativeExtendedZombie313Box box{i.sourceShadowX+(NativeSourceFacingRight41(r.z)?1.f:-1.f),i.sourceShadowY+1,1.3f,2};
     std::vector<NativeExtendedZombie313Ref> hits;if(!r.h.contacts(r.z,box,hits))return false;
     for(const auto& hit:hits)
     {
@@ -250,6 +251,7 @@ bool NativeExtendedZombie313StateValid(uint16_t kind,const NativeExtendedZombie3
     const auto* g=FindFusionSourceGraph313(kind);if(!g||!FusionExtendedZombie313ViewValid(kind,s))return false;
     return true;
 }
+#include "FusionNativeRandomGarg121.inc"
 bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
     if(!Host(z)||!Ready(h))return false;auto r=Capture(z,s,h);if(s.initialized)return !s.failed&&h.graph.stateFor(z)&&h.graph.stateFor(z)->localUID==r.uid;
@@ -300,6 +302,7 @@ bool FallNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const
 }
 bool ApplyNativeExtendedZombie313ArmorDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,int& remaining,const NativeExtendedZombie313Hooks& h)
 {
+    if(ApplyRandomGarg121Armor41(z,damage,remaining,h))return true;
     if(ApplyNativePickaxeUndergroundArmor41(z,damage,remaining))return true;
     if(ApplyNativeSnow363FirstArmor(z,damage,remaining))return true;
     if(FusionGroundShooter343Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)&&ApplyNativeGround343FirstArmor(z,damage,remaining))return true;

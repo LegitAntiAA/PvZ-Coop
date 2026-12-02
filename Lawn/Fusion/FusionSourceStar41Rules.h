@@ -8,7 +8,7 @@
 namespace LawnFusion {
 struct SourceStar41Profile {uint16_t kind,projectile;};
 inline constexpr SourceStar41Profile sourceStar41Profiles[]={
-    {976,199},{1081,40},{1083,41},{1085,42},{1461,246},{1201,39},{23,39},{1093,45},{1094,43},{1095,44},{1096,46},{1183,39}
+    {1457,243},{976,199},{1081,40},{1083,41},{1085,42},{1461,246},{1201,39},{23,39},{1093,45},{1094,43},{1095,44},{1096,46},{1183,39}
 };
 inline const SourceStar41Profile* FindSourceStar41(uint16_t kind)
 {for(const auto& p:sourceStar41Profiles)if(p.kind==kind)return &p;return nullptr;}
@@ -22,6 +22,7 @@ inline constexpr double sourceStar41Events1183[]={double(0.25f)};
 inline constexpr double sourceSeaStar41MatureEvents[]={double(.41666666f),double(.6666667f)};
 inline constexpr FusionShooterTimingProfile sourceSeaStar41MatureTiming={1083,1.5f,sourceSeaStar41MatureEvents,1,double(.8333333f),true,41,"shoot2"};
 inline constexpr FusionShooterTimingProfile sourceStar41Timings[]={
+    {1457,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,243,"shoot"},
     {976,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,199,"shoot"},
     {1081,3.f,sourceStar41Events23,double(1.1f),double(.6666667f),true,40,"shoot"},
     {1083,1.5f,sourceStar41Events23,double(1.1f),double(.6666667f),true,41,"shoot"},
@@ -38,7 +39,7 @@ inline const FusionShooterTimingProfile* FindSourceStar41Timing(uint16_t kind)
 {for(const auto& p:sourceStar41Timings)if(p.kind==kind)return &p;return nullptr;}
 
 inline bool SourceStar41CoreProjectile(uint16_t kind)
-{return kind==199||kind==40||kind==41||kind==42||kind==104||kind==246||kind==39||kind==43||kind==44||kind==45||kind==46;}
+{return kind==243||kind==199||kind==40||kind==41||kind==42||kind==104||kind==246||kind==39||kind==43||kind==44||kind==45||kind==46;}
 inline bool SourceStar41CanHit(int status,bool controlled,int rowDelta,uint8_t sourceWay)
 {return !controlled&&GeneratedKernel41GroundStatus(status)&&(sourceWay!=6||!rowDelta);}
 inline int SourceStar41HitType(uint16_t kind,uint8_t sourceWay,bool backward)

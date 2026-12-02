@@ -517,6 +517,14 @@
       "sourceFieldsSha256": "2b71f7a9c03bbb2abec5860f4403cb34fb2c155430ce9fc019fd3d8eda3711d0"
     },
     {
+      "id": 908,
+      "name": "Гатлинг-сосульник",
+      "introduce": "<align=left><color=black>Малыши-грибы, когда-то кричавшие: «Мы идём в армию!», стали ветеранами с решительным взглядом. Где бы и когда бы ни потребовалось, рота гатлинг-сосульников выполнит свою задачу.</color>",
+      "info": "Гатлинг-сосульник выпускает 4 замораживающие сосульки. Разместите 3 таких гриба на одной клетке, чтобы получить 12 сосулек!\n\n<color=#4A2900>Условие использования: режим Одиссеи</color>\n<color=black>Урон: </color><color=#8B0000>20×4×3/1,5 с</color>\n<color=#0077b6>Криосистема: </color><color=#8B0000>Каждое попадание добавляет 5 единиц холода. По замороженным врагам сосульки наносят в 4 раза больше урона. Каждая сосулька пробивает 2 раза.</color>\n<color=black>Модификаторы Одиссеи:\n</color><color=#8B0000>1. Бесконечное пробивание; первые 5 попаданий горизонтальных выстрелов создают по 2 новых снаряда под углами ±15°, увеличивая урон на (20 × число разделений)%\n2. Урон по замороженным и невосприимчивым к замедлению зомби увеличен в 12 раз | Открывается солнечный подвид гатлинг-гриба</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Ледяной гатлинг > Дымогриб×3</color>\n",
+      "sourceFieldsSha256": "b15449f4bd148f825d73ff6c9d8a34633873dbb755fdc33341f690becd9220cb"
+    },
+    {
       "id": 911,
       "name": "Ультимативная лазерная Тыква",
       "info": "Создаёт Ультимативные лазерные дроны для атаки зомби.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Урон:</color><color=red>200/1 с (спутник), 200/1.5 с (Ультимативный лазерный дрон)</color>\n<color=#3D1400>Прочность:</color><color=red>16000</color>\n<color=#3D1400>Особенности:</color><color=red>Появляется с 1 спутником, атакующим по всему полю. Затем каждые 30 с создаёт Ультимативный лазерный дрон в области 3×3 и превращает одну Многофункциональную Тыкву из своей магнитной системы в Ультимативную Тыкву; последнюю не превращает. При связи с Многофункциональной Тыквой получает её эффекты. Созданный лазерный дрон заменяет имеющийся клеверный шар.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Супертыква+Магнитный Клевер-вентилятор</color>\n<color=#3D1400>Улучшение 1:</color><color=red>Триединство: число спутников повышается до 3.</color>\n<color=#3D1400>Улучшение 2:</color><color=red>Лазерные лучи: сила атаки спутников x3.</color>",
@@ -613,6 +621,14 @@
       "sourceFieldsSha256": "57cfa6a2546b5e7ac795379788dcb51a4bca8484000fc8ea87c72e8b1b3c7f1d"
     },
     {
+      "id": 929,
+      "name": "Солнечный гатлинг-гриб",
+      "introduce": "<align=left><color=black>«Производство — тоже часть боя!» — говорит солнечный гатлинг-гриб. Его взвод превратился в солнечную строительную роту, но боевой дух остался прежним.</color>",
+      "info": "Выпускает солнечные снаряды очередями по четыре. Попадания создают маленькие солнца.\n\nУрон: 20 за попадание. Интервал атаки: 1,5 с.\nУсловие оригинала: режим Одиссеи, подвид ледяного гатлинг-гриба.",
+      "cost": "Солнечный подвид ледяного гатлинг-гриба.",
+      "sourceFieldsSha256": "6a13d4022948d9204a869285f0c76ec3a03e60111389de7cca4031cc5bd87a76"
+    },
+    {
       "id": 930,
       "name": "Трусливый пулемёт судьбы",
       "info": "Непрерывно стреляет снарядами Гриба судьбы по зомби.\n\n<color=#3D1400>Условие использования:</color><color=red>Рецепт выпадает в режиме «Путешествие».</color>\n<color=#3D1400>Урон:</color><color=red>300/1.5 с; 300/0.25 с при максимальной скорострельности</color>\n<color=#3D1400>Особенности:</color><color=red>Разновидность Пулемёта судьбы; переключается с помощью Горохострела и Трусливого гриба. Каждый выстрел уменьшает интервал атаки на 0.1 с, минимум до 0.25 с. Без «Ядерного сдерживания» каждые 16 атак выпускает большой снаряд Гриба судьбы на 1800 урона; с этим улучшением — каждые 4 атаки. Если зомби подходит близко, взрывается независимо от достигнутой скорострельности.</color>\n<color=#3D1400>Рецепт скрещивания:</color><color=red>Пулемёт судьбы+Трусливый гриб",
@@ -651,6 +667,14 @@
       "introduce": "<align=left><color=black>Solarnova is princess of the Solaria Kingdom and a world-famous pop idol. Her hit single Dance of the Blazing Sun is so popular that even Dr. Edgar is rumored to own a copy. Despite her fame, she's approachable and loves meeting her subjects and fans, but just don't get too close, or her warmth might burn you.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchflower + Golden Sunflower</color>\n",
       "sourceFieldsSha256": "f9751d73cb11cd046c18088d73b18100ca86694bcf383a2727e6ab4cf9109e37"
+    },
+    {
+      "id": 965,
+      "name": "Ядерный кабачок",
+      "introduce": "<align=left><color=black>Он всегда сердито смотрит вперёд и сохраняет угрюмое выражение даже за едой и во сне. Хотя союзникам от этого не по себе, по сравнению с двумя его шумными братьями он вполне дружелюбен.</color>",
+      "info": "После прыжка создаёт ядерный взрыв и область радиации, а также выпускает 36 ядерных снарядов. Время жизни радиации зависит от оставшегося времени усиления кабачка. Снаряды пробивают до трёх раз и создают собственные взрывы.",
+      "cost": "Преобразование: вишнёвая бомба ↔ кабачок.",
+      "sourceFieldsSha256": "79158b943750bd704979feb44f0ab9d877aaa23393dc850ec45a54be2d3f35f0"
     },
     {
       "id": 971,
@@ -2285,12 +2309,36 @@
       "sourceFieldsSha256": "bc49c4f96d1303c7e9f1baf5e83663ba785c923d3f499f6ef70f944f463591e7"
     },
     {
+      "id": 1239,
+      "name": "Doomplate-shroom",
+      "info": "Doomplate-shroom creates a bucket for every zombie it kills.\n\n<color=black>Damage: </color><color=#8B0000>3240 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Every zombie he kills drops a Bucket.</color>",
+      "introduce": "<align=left><color=black>Boom! A reality-defying burst of high-speed nuclear fission tears zombies apart, breaking down their atoms and rearranging them into the most stable form known to plantkind: iron. \"Why iron buckets?\" Doomplate-shroom pauses, then replies, \"Because I was born that way.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bucket > Dormant-shroom</color>\n",
+      "sourceFieldsSha256": "9dfbdf8ae55b8c7873856295bc2b01e8dafff6efe7e3bba2016b543fa1bc4ad1"
+    },
+    {
       "id": 1241,
       "name": "Lumos Angler",
       "info": "Lumos Angler lures in zombies to snack on with his lophos.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000> Each Lumos level reduces digestion time by 10s to a minimum of 10s.</color>\n<color=black>Special: </color><color=#8B0000>Upon successful digestion, pulls a nearby zombie from adjacent lanes to its lane, if there are no zombies in its lane.</color>",
       "introduce": "<align=left><color=black>They say Lumos Angler has never gone hungry—not once. Every chomp lands a juicy zombie. He even published a book sharing his secrets: \"Wiggle... wiggle... zombies love a gentle glow.\" — From his work Lantern.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chomper + Plantern</color>\n",
       "sourceFieldsSha256": "499a1803340fe35cb660d67e479e419d2835b1011bfb0e7ce34bf1f54df7b4fe"
+    },
+    {
+      "id": 1242,
+      "name": "Doombox-shroom",
+      "info": "Doombox-shroom creates an extra explosion for each zombie it kills, causing chain reactions!\n\n<color=black>Damage: </color><color=#8B0000>3240 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>For every zombie eliminated, creates a Jack-in-the-Box explosion that deals 1800 damage at its position.</color>",
+      "introduce": "<align=left><color=black>\"Hey clowny!\" the zombies jeer. Doombox-shroom just glances their way in silence. He doesn’t need to argue: his masterpiece will speak for itself. Too bad none of them will be around to see how it ends.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jack-in-the-Box > Dormant-shroom</color>\n",
+      "sourceFieldsSha256": "59ffd0c1deca7cb54a33ba08da119a61d8d5f80d4a1b22c985038dacf427b958"
+    },
+    {
+      "id": 1243,
+      "name": "Cherry Pot",
+      "info": "Cherry Pot heals the plant on her tile when it's affected by cherry explosions, and empowers Cherry-type shooters.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to cherry explosions.\n<color=black>•</color> Heals the plant on herself by 20 HP when affected by cherry explosions.\n<color=black>•</color> While healing, also grants an attack speed boost (50%) for 5s to cherry shooting plants (unstackable).</color>",
+      "introduce": "<align=left><color=black>Cherry Pot would rather give up her pay at the Zen Garden than be mistaken for a plant.\"Those lunatics can't get real cherries, so they're out here trying to eat anything cherry-flavored!\" Just talking about it makes her shudder.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb > Flower Pot</color>\n",
+      "sourceFieldsSha256": "d39da57f20429a2cc427bbfa6e66095283ca2c400683b9632babd19403e8efe0"
     },
     {
       "id": 1245,
@@ -2557,6 +2605,14 @@
       "sourceFieldsSha256": "77737ae932ed0a2fcf4b2f14b8e835c998fc7549259d4b0752e1f369b3bdb1ff"
     },
     {
+      "id": 1287,
+      "name": "Ice Pot",
+      "info": "Ice Pot can turn roasted plants into their originals, taking the 'Roast' out of 'Roasted'.\n\n<color=black>Special: </color><color=#8B0000>Every 10s, transforms a specific Roasted plant on its tile into its base form usable for fusion.</color>",
+      "introduce": "<align=left><color=black>Summer is when Ice Pot is most active. \"Heehee, feeling hot? Want to come cool off here?\" he says. \"Just be careful not to slip on the ice. And if you're a watermelon seeking shade, watch out! Once you turn into a chilled watermelon, someone might just eat you!\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Flower Pot</color>\n",
+      "sourceFieldsSha256": "96fa08f5091884cc7153bd9458abdd40574307e8cdebf01d79bec0e100df98b3"
+    },
+    {
       "id": 1288,
       "name": "Pumpkin Brazier",
       "info": "Pumpkin Brazier can summon Roasted Pumpkins after igniting enough projectiles.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>For every 50 peas lit, a Roasted Pumpkin is spawned in front.</color>",
@@ -2579,6 +2635,14 @@
       "introduce": "<align=left><color=black>'I come from the vast ocean,' Shark-shroom boasts. \"With this shark mimicry, I can scare off any predator. It's an evolution only possible in the deep sea.\" He loves telling tales of his past to Sea-shrooms, but never reveals why he left the ocean: the disguise often attracts real sharks.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom > Sea-shroom</color>\n",
       "sourceFieldsSha256": "0bed5394f8975a4bf27619f9d4b962bc3eca15d001f5b45969c74414ae10f556"
+    },
+    {
+      "id": 1292,
+      "name": "Гипно-коммандос",
+      "introduce": "<align=left><color=black>Гипно-коммандос без памяти влюблена в зомби. Она старательно красит каждую горошину в розовый цвет и любуется яркой вспышкой при выстреле. «Это подарок для зомби», — говорит она, стараясь отправить их как можно больше.</color>",
+      "info": "Гипно-коммандос выпускает множество гипно-горошин и иногда обрушивает на врагов мощный шквал!\n\n<color=#4A2900>Условие использования: режим Одиссеи</color>\n<color=black>Урон: </color><color=#8B0000>30×6/1,5 с</color>\n<color=black>Суператака: </color><color=#8B0000>30×3/0,02 с</color>\n<color=black>Особенность: </color><color=#8B0000>При каждой атаке с вероятностью 2% начинает шквальный обстрел гипно-горошинами на 5 с.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Гороховый коммандос + Гипногриб</color>\n",
+      "sourceFieldsSha256": "3e006b2094914dca83fe1b078b3804cedb593550a8c60b75e691c990be8900ea"
     },
     {
       "id": 1294,
@@ -2789,6 +2853,14 @@
       "sourceFieldsSha256": "3463c7fb5951ede90a7c055e270b48e8ddf1428a5c97cfe05c505332312863bf"
     },
     {
+      "id": 1331,
+      "name": "Динамитный коммандос",
+      "introduce": "<align=left><color=black>На пятом садовом чемпионате по быстрой стрельбе Динамитный коммандос раскрыл секрет победы: «Я использую особые вишнёвые снаряды. Они малы, поэтому их можно запасти побольше, а липкость позволяет собирать их для быстрых очередей. Конечно, без хорошей смазки ствола тоже никуда».</color>",
+      "info": "Динамитный коммандос стреляет в зомби полузрелыми вишнями и иногда устраивает мощный обстрел!\n\n<color=#4A2900>Условие использования: режим Одиссеи</color>\n<color=black>Урон: </color><color=#8B0000>20×6/1,5 с</color>\n<color=black>Суператака: </color><color=#8B0000>20×3/0,02 с</color>\n<color=black>Особенность: </color><color=#8B0000>При каждой атаке с вероятностью 2% начинает шквальный обстрел полузрелыми вишнями на 5 с. Они мгновенно взрываются и прикрепляют полузрелую вишню ко всем зомби в радиусе поражения.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Вишнёвая бомба + Гороховый коммандос</color>\n",
+      "sourceFieldsSha256": "4f51bdd403a19c794b3c53604f1602e40bd657f3356d497c9ace80d8aaeccf73"
+    },
+    {
       "id": 1332,
       "name": "Black Cherry",
       "info": "Black Cherry unleashes a Cherry Bomb blast, then explodes as a Doom-shroom explosion, its damage increasing the more zombies it killed initially.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Triggers a Cherry Bomb explosion on fusion, and explodes like a Doom-shroom after 1.5s.\n<color=black>•</color> The Doom-shroom blast deals 1800 base Cremator damage, increasing by a factor of (# of zombies hit by the initial Cherry bomb explosion) × 1/6. (For reference, if one zombie is hit by the initial cherry explosion, the cremator damage will be 7/6 times the original damage).</color>",
@@ -2869,6 +2941,14 @@
       "sourceFieldsSha256": "df24edc3cc6ed351c8376403a2de56486b3fc8f067b00666db8f018eaa22b4a3"
     },
     {
+      "id": 1351,
+      "name": "Solar Squash",
+      "info": "Solar Squash can consume Sun to remain on the lawn after squashing.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing or dying, consumes 50 + 25 * (Number of previous revivals) Sun to remain on the tile of the landing spot/revive. If this fails, 50 Sun is refunded.</color>",
+      "introduce": "<align=left><color=black>Solar Squash's favorite thing to do is gently pat the petals on his head with his leaf, then boast proudly to other Squashes: \"This is what Sun-powered shampoo does. Just look how smooth my hair is.\" Luckily for him, the other Squashes are all very serious and never tease him, so he still doesn't know he's sporting a classic receding hairline.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Squash</color>\n",
+      "sourceFieldsSha256": "b6367d87a9f0099e5dbe53a05e2f3875cc5e058ceac70f4d109f2a94c2350811"
+    },
+    {
       "id": 1352,
       "name": "Melon Shell",
       "info": "Melon Shell throws bonus watermelons when protecting a catapult-type plant.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>80/?s</color>\n<color=black>Special: </color><color=#8B0000>Each time the catapult plant inside attacks, it simultaneously launches an additional watermelon.</color>",
@@ -2883,6 +2963,14 @@
       "introduce": "<align=left><color=black>Не судите по его размерам: амбиции у Картофельного кабачка совсем не маленькие. «Я не собираюсь вечно прятаться за защитой старшего. Я выпрыгну и найду собственную жизнь!» С этими словами он прыгает вперёд и раздавливает зомби на своём пути. Может быть, однажды и он найдёт свою яму.</color>",
       "cost": "",
       "sourceFieldsSha256": "cd60df4436931d2b9dd4c974d1d65ee0b3c87cb285e4c1b3b5a22ec853077d05"
+    },
+    {
+      "id": 1356,
+      "name": "Звёздный дымогриб",
+      "introduce": "<align=left><color=black>Когда звёздная шляпка попадает в зомби, из неё разлетаются звёзды. «Если бы ещё удалось улучшить ту, что летит назад, эффективность стала бы ещё выше», — заметил его товарищ, уворачиваясь от вернувшегося снаряда.</color>",
+      "info": "Выпускает пробивающий снаряд. При каждом попадании тот создаёт пять звёзд с тем же уроном.\n\nУрон: 20 за звезду. Интервал: 1,5 с. Снаряд пробивает три раза.",
+      "cost": "Рецепт: дымогриб + звёздное растение.",
+      "sourceFieldsSha256": "53c0806151f0cbd4b1659cadc303f55135e349b45d07148793db316d446877e9"
     },
     {
       "id": 1357,
@@ -2901,12 +2989,44 @@
       "sourceFieldsSha256": "6614686a61976b267ea7aa78e2de397cab4f2222791c3dee079e649df98f1c40"
     },
     {
+      "id": 1359,
+      "name": "Капустный сбрасыватель",
+      "introduce": "<align=left><color=black>Глядя на мир с высоты, он задумался: а вдруг у капустных кочанов тоже есть надежды, мечты и семьи?</color>",
+      "info": "Сбрасывает на зомби три кочана капусты.\n\nУрон: 40×3 каждые 3 с.\nРадиус: своя клетка и соседние клетки своего ряда.\nЛетающее растение.",
+      "cost": "Рецепт: клевер + капустопульта.",
+      "sourceFieldsSha256": "6af9e1d52f6ce228d11eb1a2b5e325a6d9b4f4d1f26a92786b364d7f5565ec70"
+    },
+    {
+      "id": 1360,
+      "name": "Кукурузный мотылёк",
+      "introduce": "<align=left><color=black>Он хотел сыграть НЛО в садовом представлении, но всё время ронял кукурузу и масло. Постановщикам это не понравилось, особенно после падения режиссёра.</color>",
+      "info": "Сбрасывает три кукурузных зерна. У каждого отдельно есть 25% шанс оказаться маслом.\n\nУрон: 20×3 каждые 3 с; масло наносит 40.\nРадиус: своя клетка и соседние клетки своего ряда.\nЛетающее растение.",
+      "cost": "Рецепт: клевер + кукурузопульта.",
+      "sourceFieldsSha256": "9447b61b3f65d60c9cebe6d6e862f3ebc51f997403eb189b892d5456506c180c"
+    },
+    {
+      "id": 1361,
+      "name": "Арбузный сбрасыватель",
+      "introduce": "<align=left><color=black>Другие арбузы считают его ленивым. «Пусть гравитация работает за меня!» — возражает он, не замечая, что из-за этого сократилась дальность стрельбы.</color>",
+      "info": "Сбрасывает три арбуза на зомби внизу.\n\nУрон: 80×3 каждые 3 с.\nРадиус: своя клетка и соседние клетки своего ряда.\nЛетающее растение.",
+      "cost": "Рецепт: клевер + арбузопульта.",
+      "sourceFieldsSha256": "cc7e79c56c0005f58ebbe84ba847e4dedb1ca0a1eaeb4944a34f769d23349849"
+    },
+    {
       "id": 1362,
       "name": "Starch-shroom",
       "info": "Starch-shroom sprays potato onto zombies ahead, and sometimes causes each zombie in range to explode!\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every 10th attack, triggers a Potato Mine explosion that deals 300 damage at the position of each zombie hit.</color>",
       "introduce": "<align=left><color=black>After accepting a brand partnership offer from Potato Mine, Starch-shroom quit his bakery job. \"Joining the explosive-making industry was the best decision I've ever made,\" says Starch-shroom. \"Spraying starch straight from your mouth is way more efficient than fermenting bread!\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Fume-shroom</color>\n",
       "sourceFieldsSha256": "f74988c7ecba8e021a69a337f88dab9ab333f7468711d72bb08b82a8238758e7"
+    },
+    {
+      "id": 1366,
+      "name": "Pea Squash",
+      "info": "Pea Squash bursts into a few rings of peas when it slams down.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>When it lands, releases 3 rings of pea projectiles (108 peas total).</color>",
+      "introduce": "<align=left><color=black>\"Should I jump up and smash zombies, or should I just be a proper shooter?\" That question haunted Pea Squash throughout his entire adolescence. In the end, he chose the more traditional Squash lifestyle, but every time he hits the ground, those little green bumps on his body reflexively fire peas anyway.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Squash</color>\n",
+      "sourceFieldsSha256": "6434f77058c372e8df4f29bd00e83b642b7d3e55255ac08c3e2e97355148d7f9"
     },
     {
       "id": 1367,
@@ -2947,6 +3067,14 @@
       "introduce": "<align=left><color=black>Triplantern's favorite number is three. Triple the light, triple the vision, even triple the salary. With savings that generous, he can afford triple the snacks, neatly stored in his triple lamp cases. The triple things that he hates are triple the zombies, triple the waves and triple the gacha levels.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Plantern</color>\n",
       "sourceFieldsSha256": "d1fc40f47f98904434a89ba9999dffedc172ef0c4a54988fc691c18f71de9e8f"
+    },
+    {
+      "id": 1380,
+      "name": "Hypno Pot",
+      "info": "Hypno Pot grants healing and damage reduction to hypnotized zombies on its tile.\n\n<color=black>Special: </color><color=#8B0000>Grants hypnotized zombies on its tile 33% permanent Damage Reduction and heals 1 HP every 0.04s. When bitten, hypnotizes the attacker and reverts back to a Flower Pot.</color>",
+      "introduce": "<align=left><color=black>Hypno Pot is well-liked by everyone. Plants, zombies, even mischievous little beetles are all her friends. She works at a mushroom nursery, and in her free time she's a proud member of the Zombuddies Club, often sharing her handmade rainbow clay during holidays.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom > Flower Pot</color>\n",
+      "sourceFieldsSha256": "c0b3e6bbacdbd8346744a96778a39b4166a24af3b3cc2667621e236681bc7c3f"
     },
     {
       "id": 1385,
@@ -3181,6 +3309,14 @@
       "sourceFieldsSha256": "88c847ffe7ea682392abd2bae96195da8d74951e7bd612884afa51426b68077e"
     },
     {
+      "id": 1429,
+      "name": "Starcaller Snipea",
+      "info": "Starcaller Snipea eliminates enemies while calling down shooting stars and falling meteors.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>500/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Targets enemies anywhere in front and can target flying zombies.\n<color=black>•</color> Normal attacks fire 5 star projectiles, each dealing 1× attack damage, prioritizing the targeted enemy.\n<color=black>•</color> Every 6th attack lands a headshot, dealing 1M damage and summoning a Meteor. Upon impact, it deals 18× attack damage. The split stars also deal 1× attack damage.</color>",
+      "introduce": "<align=left><color=black>Legend says that whenever a life fades away, a shooting star falls from the sky. For Starcaller Snipea, that legend is true. It just requires the order of cause and effect to be reversed. Every shooting star he snipes down takes a life with it.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Starfruit + Snipea</color>\n",
+      "sourceFieldsSha256": "ab4bfc2c636ae42c549afac83f52b68a882389d06d68d14948ebce7889bb6c79"
+    },
+    {
       "id": 1430,
       "name": "Torch Driftwood",
       "info": "Torch Driftwood ignites passing projectiles and can create Sea-shrooms from absorbing flame energy nearby.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Has Torchwood's projectile-enhancing ability, with additional effects on certain projectiles:\n ·  Pea: Ignited, +20 damage.\n ·  Kelp shot: Ignited, +20 damage, splash damage applies 1 Tangle point.\n<color=black>•</color> For every 100 projectiles ignited, spawns a Roasted Sea-shroom in front that cannot be used in fusions. If a Roasted Sea-shroom already exists, it gains 20 attack power and slightly increases in size, up to 11 times.</color>",
@@ -3213,6 +3349,14 @@
       "sourceFieldsSha256": "3828a6aa3e4f548f2e714b61c391868d3893607e288909fc7db84facab1a1fce"
     },
     {
+      "id": 1437,
+      "name": "Blover Pot",
+      "info": "Blover Pot sacrifices flying plants to nourish plants above it.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Every 1 second, removes the flying plant on his tile. After removal, restores 150 HP to the plant on the tile and grants a 20% attack power boost for 5s.</color>",
+      "introduce": "<align=left><color=black>The trainees of the plant flight academy have finally received their first day off. Until now, instructor Blover Pot always treated them with the strictest attitude: \"Your flying posture is wrong! Get down and calibrate again!\" However, he has recently been unable to show himself, as he accidentally disturbed the Starfruit's \"1437\" anniversary celebration and is now wanted by them.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover > Flower Pot</color>\n",
+      "sourceFieldsSha256": "123625824516ad559791df3955391f3021bebf44d5c5cb8aeef9468f073bf1b7"
+    },
+    {
       "id": 1438,
       "name": "Колючий дымогриб",
       "info": "Наносит 40 урона каждые 1.5 секунды. Низкое растение, не преграждает путь зомби. При контакте прокалывает шины машины и исчезает. Дополнительно наносит машинам 30% максимальной прочности, кроме машин мини-боссов.",
@@ -3227,6 +3371,14 @@
       "introduce": "<align=left><color=black>Three heads give Doom-spreader triple the thinking power, allowing him to achieve great accomplishments in nuclear physics research. Outside of academia, he also enjoys pondering other questions — such as why certain plants always try to stuff Jalapeno onto him.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Threepeater</color>\n",
       "sourceFieldsSha256": "b7d63c3711c317a7eb8af4b74f933f9cc2b488ada6277c79f7a521c69c193a8c"
+    },
+    {
+      "id": 1441,
+      "name": "Starry Squash",
+      "info": "Starry Squash falls like the Five Finger Mountain, crushing groups of zombies.\n\n<color=black>Damage: </color><color=#8B0000>900×5 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Lands simultaneously at center, upper-left, upper-right, farther-left, and farther-right positions, each dealing smaller area damage (area can overlap).</color>",
+      "introduce": "<align=left><color=black>\"The trick to playing tag is actually quite simple.\" Starry Squash explained his technique to his new friends. \"Just let your friends hide behind you, then when the chaser gets close, jump together and dodge.\" The technique was quickly accepted by everyone, but they soon faced a new problem: who would play the chaser?</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Starfruit</color>\n",
+      "sourceFieldsSha256": "15a09f6f665097e0e338f5860e812b3b2d6ef055afb14996d868724b278ea7b5"
     },
     {
       "id": 1444,
@@ -3275,6 +3427,14 @@
       "introduce": "<align=left><color=black>Gulper-shroom sits \"lower\" on the food chain than Shark-shroom and Orca-shroom, despite having a larger mouth. Well, that's mainly because he simply lives in much deeper waters.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chomper > Sea-shroom</color>\n",
       "sourceFieldsSha256": "cb694410f696263317bf49ca45c82719533473c7c9b8f301d1022781723a8693"
+    },
+    {
+      "id": 1457,
+      "name": "Winter Starfruit",
+      "info": "Winter Starfruit fires icy stars that spiral outward around itself.\n\n<color=black>Damage: </color><color=#8B0000>20×5/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>",
+      "introduce": "<align=left><color=black>Making countless stars spiral out along different trajectories doesn't sound like an easy trick. But as the creator of this magic, Winter Starfruit simply says, \"For a five-star magician, it's no big deal.\"</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Starfruit</color>\n",
+      "sourceFieldsSha256": "47c8e17d134c5e1ec53a29caef9c6220a97ddac72eee50a4b950c35fff5bda90"
     },
     {
       "id": 1461,
@@ -3349,6 +3509,14 @@
       "sourceFieldsSha256": "4768af52d34973bbaa0db5e1e51eef9288892af45511322098871b40f28e7f96"
     },
     {
+      "id": 1488,
+      "name": "Кактусовый шарик",
+      "introduce": "<align=left><color=black></color>",
+      "info": "Выпускает самонаводящуюся колючку, способную атаковать наземных и летающих зомби. Попадание по летающему зомби уменьшает его до 70% размера.\n\nУрон: 30. Интервал: 1 с.",
+      "cost": "Рецепт: кактус > пыхтящий гриб.",
+      "sourceFieldsSha256": "b91c442554bfb7b58384326fefb8b2de00978b257fedd499989c011fe6a9eb65"
+    },
+    {
       "id": 1489,
       "name": "Магнитная капустопульта",
       "info": "Капустопульта, способная сливаться с металлическим снаряжением.\n\n<color=black>Урон: </color><color=#8B0000>80/3с</color>\n<color=black>Совместимое снаряжение: </color><color=#8B0000>Вёдра, Ядра хроноса</color>\n<color=black>Формула слияния: </color><color=#8B0000>Капустопульта + Магнитогриб</color>",
@@ -3371,6 +3539,14 @@
       "introduce": "<align=left><color=black>Triple Scaredy-shroom won the Scaredy-shroom division champion in the 6th Courage Competition. Even though they couldn't pass a single test stage, at least they weren't afraid of the other two heads right beside them.</color>",
       "cost": "",
       "sourceFieldsSha256": "4260920f2653115da6f4a9bea69ddd84645c0b2b02b317e039adb7c8d83353e6"
+    },
+    {
+      "id": 1501,
+      "name": "Чесночный кабачок",
+      "introduce": "<align=left><color=black>Чесночный кабачок всегда в слезах. Одни думают, что она не выносит собственного запаха; другие — что снова промахнулась прыжком. Лишь она знает правду: месяцами ест чесночные диетические блюда, а похудеть всё никак не удаётся.</color>",
+      "info": "Раздавливает зомби и отравляет их на 10 секунд. Во время прыжка заставляет ближайших зомби прежнего ряда сменить полосу; слабые цели, кроме водителей и гигантов, пугаются и тоже получают отравление на 10 секунд.",
+      "cost": "",
+      "sourceFieldsSha256": "6a1c265785822edead59f265d902675523ff5af6764beb263247caaff9940fcb"
     }
   ]
 }

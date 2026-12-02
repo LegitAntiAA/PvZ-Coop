@@ -289,7 +289,7 @@ bool HandleNativeReturningPaper59BoardEdge(Zombie* z)
     {RetireNativeSourceZombie313(z,2);return true;}
     // Returning/MC branches use source deadRight, not stock backward x850.
     // Ordinary leftward reading retains the native house/lawnmower policy.
-    return d->sourcePaperReturning59||z->mMindControlled;
+    return NativeSourceFacingRight41(z);
 }
 bool UpdateNativeSpecialZombie269(Zombie* z)
 {
@@ -305,7 +305,7 @@ bool UpdateNativeSpecialZombie269(Zombie* z)
             if(kind==82&&FusionUsesSource41Zombie(82)&&!z->mMindControlled&&!ReinforceSourcePaper41(z,2,false))return true;
             if(kind==242&&FusionUsesSource41Zombie(242))
             {auto& clock=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];clock.attributeCountdown=.1f;z->mSummonCounter=10;}
-            if(kind==59&&FusionUsesSource41Zombie(59))GetNativeSourceZombieData(z)->sourcePaperReturning59=true;
+            if(kind==59&&FusionUsesSource41Zombie(59)){GetNativeSourceZombieData(z)->sourcePaperReturning59=true;(void)SetNativeSourceFacing41(z,true);}
             z->mZombiePhase=PHASE_NEWSPAPER_MAD;z->mApp->PlayFoley(FOLEY_NEWSPAPER_RARRGH);
             if(kind==82&&FusionUsesSource41Zombie(82)&&!z->mMindControlled)(void)ReinforceSourcePaper41(z,2,true);
             if(kind==81&&FusionUsesSource41Zombie(81))CoachSourceBirth41(z);

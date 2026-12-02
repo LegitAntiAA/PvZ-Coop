@@ -14,7 +14,7 @@ struct FusionHostilePlanarShot
 bool TryMakeFusionHostileBasketballShot(double shootX,double shootY,
     double targetX,double targetY,FusionHostilePlanarShot& shot,double pixelsY=100./1.67);
 
-enum class FusionSuperCherryPlantEffect { Ignore, Damage, Heal };
+enum class FusionSuperCherryPlantEffect { Ignore, Damage, Heal, RecoverPot };
 struct FusionSuperCherryPlantPlan
 {
     FusionSuperCherryPlantEffect effect=FusionSuperCherryPlantEffect::Ignore;

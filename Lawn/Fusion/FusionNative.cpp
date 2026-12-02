@@ -563,7 +563,8 @@ bool GarlicZombieSupported(Board* board, Zombie* zombie,const GarlicActionState*
         return GetNativeContext(board)&&zombie&&source&&zombie->mBoard==board&&zombie->mApp==board->mApp&&board->mApp->mBoard==board&&
             NativeFusionBackgroundValid(static_cast<uint8_t>(board->mBackground))&&!zombie->mDead&&!zombie->IsDeadOrDying()&&zombie->mBodyHealth>0&&
             zombie->mRow>=0&&zombie->mRow<GetNativeFusionRowCount(board)&&std::isfinite(zombie->mPosX)&&std::isfinite(zombie->mPosY)&&
-            TryGetFusionGarlicNpcPolicy41(source->kind,policy)&&policy.eat66==FusionGarlicVirtual41::Base&&!policy.driver13&&
+            TryGetFusionGarlicNpcPolicy41(source->kind,policy)&&
+            (policy.eat66==FusionGarlicVirtual41::Base||policy.garliced67==FusionGarlicVirtual41::Base)&&!policy.driver13&&
             (board->mPlantRow[zombie->mRow]==PLANTROW_NORMAL||board->mPlantRow[zombie->mRow]==PLANTROW_POOL);
     }
     if (!GetNativeContext(board) || !zombie || zombie->mBoard != board || zombie->mApp != board->mApp ||

@@ -41,7 +41,7 @@ bool UpdateNativeGarlicAction(Zombie* zombie, GarlicActionState& state, float ef
 bool RestoreNativeGarlicPresentation(Zombie* zombie, const GarlicActionState& state);
 bool BeginNativeSourceRowDuration313(Zombie*,float sourceSeconds);
 // Source70B280/75C930: adjacent compatible terrain, immediate SetTransform.
-bool MoveNativeSourceAdjacentRow41(Zombie*);
+bool MoveNativeSourceAdjacentRow41(Zombie*,bool logicalOnly=false); // virtual31: logical row/sorting, preserving source world axis.
 bool MoveNativeSourceZombieToRow41(Zombie*,int targetRow);
 void NativeGarlicHealthChanged(Plant* plant);
 }

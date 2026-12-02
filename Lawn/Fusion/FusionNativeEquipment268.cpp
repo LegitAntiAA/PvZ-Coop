@@ -1,8 +1,10 @@
-﻿#include "FusionNativeShooterTiming.h"
+#include "FusionNativeShooterTiming.h"
 #include "../Net/NetPresentation.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionSourceMine41Geometry.generated.h"
@@ -161,7 +163,7 @@ bool SourceMagnetPlan41(Zombie* z,FusionEquipmentCapturePlan& plan,int& slot,con
     }
     uint8_t unique=0;if(!QueryNativeUniqueItemType41(z,unique)||!unique||unique>3||!*anchor->uniquePath)return false;
     if(unique==1&&!CanDisarmNativeJackbox309(z))return false;
-    if((unique==2||unique==3)&&!GetNativeHeavyZombie313B(z))return false;
+    if((unique==2||unique==3)&&d->kind!=75&&!GetNativeHeavyZombie313B(z))return false;
     slot=2;path=anchor->uniquePath;return TryGetFusionEquipmentArmorCapture(2,unique,plan);
 }
 bool SourceMagnetCommit41(Zombie* z,int slot,FusionEquipmentType type)
@@ -172,6 +174,7 @@ bool SourceMagnetCommit41(Zombie* z,int slot,FusionEquipmentType type)
         z->ShowDoorArms(false);z->mShieldType=SHIELDTYPE_NONE;z->mShieldHealth=0;
         return CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::SecondRemoved);
     }
+    if(GetNativeSourceZombieData(z)->kind==75&&type==FusionEquipmentType::Pickaxe)return DisarmNativeSourceHypnoPickaxe75(z);
     return type==FusionEquipmentType::Jackbox?CommitNativeJackbox309Disarm(z):NativeHeavyZombie313BActorLoseObject(z);
 }
 bool SourceCaptureZombie41(Plant* p,Zombie* z,const FusionMagnetCaptureProfile& profile)
@@ -438,7 +441,7 @@ bool QueryNativeUniqueItemType41(const Zombie* z,uint8_t& out) {
  case 28:case 32:{const auto* state=GetNativeHeavyZombie313B(z);if(!state||!state->initialized||state->failed)return false;int first=0,second=0,unique=0;
   if(!GetNativeHeavyZombie313BEquipment(z,first,second,unique)||unique<0||unique>5)return false;out=uint8_t(unique);return true;}
  case 38:case 39:return false; // Pulse's independent source kind predicate already admits them; no invented mutable4/5 projection.
- case 75:return false; // HypnoJalapenoPickaxe: not admitted; no controller binding.
+ case 75:{const auto*s=GetNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed||(s->uniqueType!=0&&s->uniqueType!=3))return false;out=s->uniqueType;return true;}
  default:out=0;return true; // Remaining pinned239 prefab/default ordinary native paths have no unique item.
  }
 }

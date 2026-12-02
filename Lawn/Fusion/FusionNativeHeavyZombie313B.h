@@ -26,6 +26,8 @@ struct NativeHeavyZombie313BState: FusionHeavyZombie313BView
     uint32_t targetPlantUID=0,capturedPlantUID=0;
     int worldTick=-1;
     bool initialized=false,failed=false,bossStarted366=false;
+    // GoldBungi private death guards and copied source14E/153 flags, HOST ONLY.
+    bool bungeeBlocked41=false,bungeeSummoned41=false,bungeeSplited41=false,bungeeRevived41=false;
 };
 struct NativeHeavyZombie313BHooks
 {
@@ -53,6 +55,8 @@ struct NativeHeavyZombie313BHooks
     // Gold leaves must not invoke the obsolete269 body/head clock updater.
     bool (*goldEvent)(Zombie*,NativeHeavyZombie313BState&,FusionSourceGraph313Event)=nullptr;
     bool (*goldUpdate)(Zombie*,NativeHeavyZombie313BState&)=nullptr;
+    bool (*startDelivery41)(Zombie*,NativeHeavyZombie313BState&)=nullptr;
+    bool (*putZombie41)(Zombie*,NativeHeavyZombie313BState&)=nullptr;
 };
 bool ValidateFusionHeavyZombie313BView(uint16_t,const FusionHeavyZombie313BView&);
 bool NativeHeavyZombie313BKind(uint16_t);

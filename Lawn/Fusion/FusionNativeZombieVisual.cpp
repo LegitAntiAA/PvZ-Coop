@@ -138,6 +138,7 @@ const char* CohortPrefab316(uint16_t kind)
     case 40:return "Resources/zombies/_prefab/MachineNutZombie.prefab";
     case 43:return "Resources/zombies/_prefab/SuperGargantuar.prefab";
     case 45:return "Resources/zombies/_prefab/BungiZombie.prefab";
+    case 63:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/GoldBungiZombie.prefab":nullptr;
     case 203:return "Resources/zombies/_prefab/EliteCherryPaperZombie.prefab";
     case 212:return "Resources/zombies/_prefab/UltimateGargantuar.prefab";
     case 213:return "Resources/zombies/_prefab/ObsidianImpZombie.prefab";
@@ -547,6 +548,11 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {315,"d2967465f4b97061527ad6d7772100c2ae17266de799cc250b4ccfb568de537e",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {316,"ebba1a2b0712325b0c92cc3590c5a2504773bd4028295ae1a3cf32d0158ccf26",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {317,"aed71ee407e70e9560e3b736e3ea2558eb40337ab0b123ffb2e8e1fa062309e3",{6.7375116f,-0.119158745f,0.0f,0.0f,0.0f,-0.0006022072f,0.9999998f,1.25f,1.25f,1.25f},1.0f},
+    {89,"87cb5b8d31e17ccb96cc079914615e8e34ed750db3a5994b701cb0cea0c1bba5",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {90,"99c6ccdb14a9d396e42e202c98917db5dbfeaf57fe56bcf6f6b8af8380e2290a",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {121,"db029613b8960602ae049042383811a850abde9d859cea41857181c845da1ec1",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {75,"4dfb4ffea5492584b361ec73435517e252f46ca799d5de171585fadd6e834846",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {63,"d8d208b2d996b61e72d985c4f1ed1ef280cb27944bf94ecd577a824ca2b9ce27",{0.413f,-1.854f,0.0f,0.0f,0.0f,0.0f,1.0f,0.68f,0.68f,1.7435899f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -602,6 +608,57 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
     if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
         package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
         throw std::runtime_error("source41 NPC complete source model differs");
+    if(kind==63)
+    {
+        // Exact-SHA own GoldBungi body. Retain the source attack's all-zero
+        // m_IsActive curve; its CRC32 target is absent from all34 prefab nodes.
+        // This finite cosmetic binding remains unbound, never retargeted to45
+        // or to a dynamic preview/captured plant. Gameplay and collider stay63.
+        const auto& proof=package.at("sourceUnboundHierarchyProof");
+        const auto& binding=package.at("sourceUnboundBindings").at(0);
+        const auto& curve=package.at("clips").at("attack").at("curves").at(45);
+        if(profile->unbound!=1||proof.at("transformCount")!=34||
+           proof.at("sourcePrefabSha256")!="ed179a988d48ba506b9a2c9eac0e9a81689eba10bd1131564033ba1461e4c635"||
+           proof.at("scripts").at(0).at("class")!="GoldBungiZombie"||binding.at("rawPathHash")!="0x7B674C5E"||
+           binding.at("path")!="path_0x7B674C5E_sVrtqKN"||binding.at("clip")!="attack"||binding.at("curveIndex")!=45||
+           curve.at("kind")!="float"||curve.at("attribute")!="m_IsActive"||curve.at("classID")!=1)
+            throw std::runtime_error("GoldBungi63 retained cosmetic binding differs");
+        for(const auto& node:proof.at("hierarchy"))if(node.at("hash")=="0x7B674C5E")
+            throw std::runtime_error("GoldBungi63 retained target is no longer absent");
+        for(const auto& key:curve.at("keys"))if(key.at("value").get<float>()!=0)
+            throw std::runtime_error("GoldBungi63 retained inactive channel differs");
+        return;
+    }
+    if(kind==89||kind==90)
+    {
+        // Source ZombieLoonNut.InitType is RET. Its six-node prefab contains
+        // yuan1 only; the shared MachineNut controller's four absent Euler
+        // bindings do not create yuan2/yuan3 or change the actual root collider.
+        const auto& proof=package.at("sourceUnboundHierarchyProof");
+        if(profile->unbound!=4||proof.at("transformCount")!=6||proof.at("scripts").at(0).at("class")!="ZombieLoonNut")
+            throw std::runtime_error("Loon source hierarchy differs");
+        std::set<std::pair<std::string,std::string>> missing;
+        for(const auto& b:package.at("sourceUnboundBindings"))
+        {const auto p=b.at("path").get<std::string>(),clip=b.at("clip").get<std::string>();
+         if((p!="yuan2"&&p!="yuan3")||(clip!="idle"&&clip!="walk")||b.at("curveKind")!="euler")throw std::runtime_error("Loon absent controller target differs");missing.emplace(p,clip);}
+        if(missing.size()!=4)throw std::runtime_error("Loon absent controller pair duplicated");
+        return;
+    }
+    if(kind==75)
+    {
+        const auto& text=package.at("sourceCosmeticTextMesh41");
+        const auto& mask=package.at("externalSpriteMasks313").at(0);
+        if(text.at("schema")!=1||text.at("sourceKind")!=75||text.at("sourcePrefab")!=profile->prefab||
+           text.at("gameObjectName")!="Progress"||text.at("textMeshProScript")!="Plugins/Unity.TextMeshPro.dll"||
+           mask.at("sourceKind")!=75||mask.at("nodePath")!="Mask"||mask.at("builtinSprite").at("fileId")!=10905||
+           package.at("nodes").size()!=44||package.at("sprites").size()!=31||package.at("ignoredBindings").size()!=3)
+            throw std::runtime_error("Hypno Pickaxe75 finite visual adaptation differs");
+        const std::set<std::string> expected={"Zombie_digger_head/Jalapeno_1/Jalapeno_body/Jalapeno_cheek",
+            "Zombie_digger_head/Jalapeno_1/Jalapeno_body/Jalapeno_mouth","Zombie_digger_head/Jalapeno_1/Jalapeno_body/Jalapeno_stem"};
+        for(const auto& path:package.at("ignoredBindings"))if(!expected.contains(path.get<std::string>()))
+            throw std::runtime_error("Hypno Pickaxe75 absent child Animator target differs");
+        return; // Complete exact-SHA body; Unity ignores these absent child targets.
+    }
     // Explicit exact-hash models preserve the source curves; Unity ignores absent paths.
     if(profile->sourceBindingsDeferred)return;
     if(FusionSourcePickaxe41Kind(kind))
@@ -1483,7 +1540,7 @@ bool JacksonPose292(const Zombie* zombie,const ZombieModel& model,FusionAnimatio
     if(!GetNativeJackson281BlendPresentation(zombie,*state,outgoing,elapsed,weight))return false;
     if(outgoing)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{outgoing,elapsed,weight};
     else options.baseBlend.reset();
-    options.rootFlipX=zombie->mMindControlled!=state->lookBack;
+    options.rootFlipX=NativeSourceFacingRight41(zombie);
     if(data->kind==207)options.nodeActivityOverrides.push_back({"Trail_1/Trail_1",true}); // Genuine Quick.Start SetActive1; emission is separate canonical state.
     // The reliable part callback owns the detached PS. These flags describe
     // only the current source subtree, never a cosmetic birth inferred by polling.
@@ -1828,7 +1885,7 @@ void ExtendedMutations316(uint16_t kind,const FusionExtendedZombie313View& state
 {
     switch(kind)
     {
-    case 122:case 123:case 124:case 35:
+    case 121:case 122:case 123:case 124:case 35:
         if(state.bodyStage==1)
         {
             options.nodeActivityOverrides.push_back({"Zombie_gargantuar_body1/Zombie_gargantuar_body1_2",true});
@@ -1843,11 +1900,11 @@ void ExtendedMutations316(uint16_t kind,const FusionExtendedZombie313View& state
         {
             options.nodeActivityOverrides.push_back({"Zombie_gargantuar_body1/Zombie_gargantuar_body1_2",false});
             options.nodeActivityOverrides.push_back({"Zombie_gargantuar_body1/Zombie_gargantuar_body1_3",true});
-            options.nodeActivityOverrides.push_back({"Zombie_gargantuar_head/Zombie_gargantuar_head2",true});
+            if(kind!=121)options.nodeActivityOverrides.push_back({"Zombie_gargantuar_head/Zombie_gargantuar_head2",true});
             options.nodeActivityOverrides.push_back({"Zombie_gargantuar_outerarm_lower/Zombie_gargantuar_outerarm_lower2",true});
             options.nodeActivityOverrides.push_back({"Zombie_gargantuar_outerleg_foot/Zombie_gargantuar_foot2",true});
             options.spriteEnabledOverrides.push_back({"Zombie_gargantuar_body1",false});
-            options.spriteEnabledOverrides.push_back({"Zombie_gargantuar_head",false});
+            if(kind!=121)options.spriteEnabledOverrides.push_back({"Zombie_gargantuar_head",false});
             options.spriteEnabledOverrides.push_back({"Zombie_gargantuar_outerarm_lower",false});
             options.spriteEnabledOverrides.push_back({"Zombie_gargantuar_outerleg_foot",false});
         }
@@ -1995,6 +2052,12 @@ void ExtendedMutations316(uint16_t kind,const FusionExtendedZombie313View& state
         }
         break;
     case 37:
+        break;
+    case 75:options.nodeActivityOverrides.push_back({"Zombie_digger_pickaxe",state.uniqueType==3});break;
+    case 89:case 90:
+        options.spriteEnabledOverrides.push_back({"yuan1/Wallnut_body",state.bodyStage==0});
+        options.nodeActivityOverrides.push_back({"yuan1/Wallnut_body/Wallnut_cracked1_1",state.bodyStage==1});
+        options.nodeActivityOverrides.push_back({"yuan1/Wallnut_body/Wallnut_cracked2_1",state.bodyStage==2});
         break;
     case 40:
         if(state.bodyStage==1)
@@ -2273,7 +2336,7 @@ bool CatapultPose351(const ZombieModel& m,uint16_t kind,const NativeHeavyZombie3
 bool BossPose366(const Zombie* z,const ZombieModel& m,Pose316& pose)
 {
  const auto* s=GetNativeBoss361State(z);if(!s||!s->initialized||s->failed||!FusionBoss361ViewValid(s->view))return false;
- const auto& v=s->view;pose.collider=v.colliderEnabled;pose.options.rootFlipX=z->mMindControlled;
+ const auto& v=s->view;pose.collider=v.colliderEnabled;pose.options.rootFlipX=NativeSourceFacingRight41(z);
  const auto child=[&](const char* field,size_t n,bool active)
  {
   const auto f=m.fields351.find(field);if(f==m.fields351.end()||f->second.size()!=1)return false;
@@ -2500,7 +2563,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         else if(const auto* heavy=State316(z,context->heavyZombies313B))
         {
             // Same source-facing predicate as the heavy gameplay bridge.
-            pose.options.rootFlipX=z->mMindControlled!=heavy->lookBack;
+            pose.options.rootFlipX=NativeSourceFacingRight41(z);
             if(kind==28&&!heavy->axePresent)pose.options.hiddenNodePaths.push_back("Zombie_digger_pickaxe");
             if(kind==32&&(heavy->lostJumper||heavy->status==0))for(const char* node:{"Zombie_pogo_stick2","Zombie_pogo_stick3"})pose.options.hiddenNodePaths.push_back(node);
             if(FusionLadder313BKind(kind)&&!heavy->ladderVisible)pose.options.hiddenNodePaths.push_back("Zombie_ladder_1");
@@ -2575,7 +2638,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
                 else if(heavy->gold.secondStage&&!Extra316(model,pose.options,"Zombie_paper_paper1",heavy->gold.secondStage==1?
                     "Resources/Zombies/PlantZombie/Paper/CherryPaper1.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper2.asset"))return false;
             }
-            if(kind==45)
+            if(FusionBungeeShared41Kind(kind))
             {
                 const auto cord=model.sprite316.find("BungeeCord");if(cord==model.sprite316.end())return false;
                 ReplaceSprite(pose.options,"BungeeCord",cord->second);
@@ -2596,8 +2659,14 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         }
         else return false;
     }
+    if(kind==75)
+    {
+        bool mask=false;
+        if(!model.animation.TryGetNodeActivity("Mask",mask,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
+        if(mask)pose.options.nativeMaskClipBottom=sy-z->mY;
+    }
     const bool baseParts=kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
-        kind==28||kind==32||FusionLadder313BKind(kind)||kind==34||kind==45||kind==203||kind==223||
+        kind==28||kind==32||FusionLadder313BKind(kind)||kind==34||FusionBungeeShared41Kind(kind)||kind==203||kind==223||
         kind==202||kind==204||kind==218||kind==220;
     if(baseParts)
     {
@@ -2612,7 +2681,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
     pose.rootX=sx-(pose.options.rootFlipX?-model.shadowX:model.shadowX)*pose.pixels;
     pose.rootY=sy+model.shadowY*pose.pixels-z->mAltitude;
     if(kind==37)pose.options.nodeWorldPositions.push_back({"RealShadow",(sx-pose.rootX)/pose.pixels,(pose.rootY-sy)/pose.pixels});
-    if(kind==45)
+    if(FusionBungeeShared41Kind(kind))
     {
         const auto* state=State316(z,context->heavyZombies313B);float px=0,py=0;
         if(!state||!NativeSourcePointToBoard313(z->mBoard,state->bungee.targetRow,sy,state->bungee.targetX,state->bungee.markerY,px,py))return false;
@@ -2631,7 +2700,7 @@ bool SharedPose316(const Zombie* z,const ZombieModel& model,Pose316& out,bool al
         if(!graph||!graph->initialized)
         {
             float sx=0,sy=0;if(!NativeSourceGroundAnchor313(z,sx,sy))return false;
-            Pose316 rest;rest.options=model.options;rest.options.restPoseOnly=true;rest.options.rootFlipX=z->mMindControlled;
+            Pose316 rest;rest.options=model.options;rest.options.restPoseOnly=true;rest.options.rootFlipX=NativeSourceFacingRight41(z);
             rest.pixels=kPixelsPerSourceUnit*z->mScaleZombie;
             if(!std::isfinite(rest.pixels)||rest.pixels<=0||!std::isfinite(z->mAltitude))return false;
             rest.rootX=sx-(rest.options.rootFlipX?-model.shadowX:model.shadowX)*rest.pixels;
@@ -2869,7 +2938,26 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
     {
         Pose316 pose;if(!SharedPose316(zombie,*found->second,pose)||!pose.visible)return true;
         found->second->animation.DrawPose(graphics,pose.rootX-zombie->mX,pose.rootY-zombie->mY,pose.pixels/100,
-            pose.state,pose.seconds,nullptr,-1,1,&pose.options);return true;
+            pose.state,pose.seconds,nullptr,-1,1,&pose.options);
+        if(data->kind==63)
+        {
+            const auto* carrier=GetNativeHeavyZombie313B(zombie);
+            if(carrier&&carrier->bungee.setZombie&&!carrier->bungee.deliveryPlaced41)
+            {
+                const auto child=mImpl->models.find(carrier->deliveryKind);
+                if(child==mImpl->models.end())return true;
+                const auto& preview=*child->second;auto options=preview.options;options.rootFlipX=pose.options.rootFlipX;
+                options.hiddenNodePaths.push_back("Shadow");float sx=0,sy=0;
+                if(!GetNativeSourceZombie269NodePoint(zombie,"Shadow",sx,sy))return true;
+                // CreateZombiePreview: actual child idle at t0, no AI/clock/collider;
+                // its Shadow aligns to the carrier Shadow before parenting.
+                const float pixels=kPixelsPerSourceUnit*zombie->mScaleZombie;
+                const float x=sx-(options.rootFlipX?-preview.shadowX:preview.shadowX)*pixels;
+                const float y=sy+preview.shadowY*pixels;
+                preview.animation.DrawPose(graphics,x-zombie->mX,y-zombie->mY,pixels/100,"idle",0,nullptr,-1,1,&options);
+            }
+        }
+        return true;
     }
     if((data->kind==111||data->kind==109)&&!Npc41ParticlesDeferred(data->kind)&&(!zombie->mHasArm||!zombie->mHasHead))
     {

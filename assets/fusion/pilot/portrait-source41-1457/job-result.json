@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1457,
+  "role": "preview",
+  "prefab": "Resources/Plants/Starfruit/IceStar/IceStarpreview.prefab",
+  "output": "models/e12c5a9ccf324569a6990dec",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "5f49c075b18d89903b6f34983711ea960728b93a17f1f54fdfc24b7de27ad6ef",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.23653490003198385
+}

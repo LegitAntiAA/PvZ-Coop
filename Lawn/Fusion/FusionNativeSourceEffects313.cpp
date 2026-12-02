@@ -60,7 +60,8 @@ bool ApplyNativeSourceMindControl313(Zombie* z,int level)
     if(auto* action=GetOrCreateNativeZombieActionData(z))action->jalaedOnDeath=false;
     z->SetMindControlled(true);z->mLastPortalX=-1;
     if(auto* d=GetNativeSourceZombieData(z))d->collisionLayer41=MiasmaSourceLayer41::Plant;
-    if(auto it=context->extendedZombies313.find(uid);it!=context->extendedZombies313.end())it->second.rootFlip=true;
+    if(FusionUsesSource41Zombie(source->kind)){if(!SetNativeSourceFacing41(z,true))return false;}
+    else if(auto it=context->extendedZombies313.find(uid);it!=context->extendedZombies313.end())it->second.rootFlip=true;
     if(auto it=context->waterZombies313.find(uid);it!=context->waterZombies313.end())
         if(!NativeWaterZombie313ActorSetFacing(z,true))return false;
     float newX=0,newY=0;

@@ -7903,6 +7903,9 @@ void Board::UpdateEndlessWeather()
 
 void Board::UpdateGame()
 {
+    LawnFusion::UpdateNativeSourcePlantDamageModifiers41(this);
+    LawnFusion::UpdateNativeSourceCherryFastShoot41(this);
+    LawnFusion::UpdateNativeSourceBloverPots41(this);
 	UpdateEndlessWeather();
 	UpdatePvP();
 	UpdateGameObjects();

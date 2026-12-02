@@ -169,6 +169,42 @@ bool SetNativePoison41(Zombie* z,float seconds)
     FusionPoison41State before,after;bool effect=false;if(!ReadPoison41(*d,before)||!TrySetFusionPoison41(before,seconds,v,after,effect))return false;
     CommitPoison41(*d,after);if(FusionPoison41RunsOnStart(before,effect))d->jalaedOnDeath=false;return true;
 }
+bool CanSetNativePoison41(Zombie* z,float seconds)
+{
+    if(!HostPoison41(z))return false;
+    FusionPoison41Inputs input;if(!QueryNativePoison41Inputs(z,input))return false;if(!input.setAllowed)return true;
+    NativeZombieActionData fresh;const auto* d=GetNativeZombieActionData(z);
+    FusionPoison41State before,after;bool effect=false;
+    return ReadPoison41(d?*d:fresh,before)&&TrySetFusionPoison41(before,seconds,input,after,effect);
+}
+bool CaptureNativePoisonRecipient41(Zombie* z,NativePoisonRecipient41& out)
+{
+    if(!HostPoison41(z)||!NativePoison41WorldSupported(z->mBoard))return false;
+    auto* c=GetNativeContext(z->mBoard);const auto* d=GetNativeSourceZombieData(z);
+    const auto uid=z->mBoard->mZombies.DataArrayGetID(z);const auto serial=GetNativeContextLifetimeSerial41(z->mBoard);
+    if(!c||!c->epoch||c->epoch!=z->mApp->mNativeFusionEpoch||!serial||!uid||!d||d->instanceToken!=uid||
+       z->mBoard->mZombies.DataArrayTryToGet(uid)!=z)return false;
+    out={z->mApp,z->mBoard,serial,c->epoch,uid,d->instanceToken,z->mNetId,d->kind};return true;
+}
+bool SetNativePoisonAllocated41(const NativePoisonRecipient41& key,float seconds)
+{
+    if(!key.app||key.app->mBoard!=key.board||key.app->NetIsClient()||!key.localUID||
+       GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial)return false;
+    auto* c=GetNativeContext(key.board);
+    if(!c||c->adventureTeardown||c->epoch!=key.epoch||c->epoch!=key.app->mNativeFusionEpoch||!NativePoison41WorldSupported(key.board))return false;
+    auto* z=key.board->mZombies.DataArrayTryToGet(key.localUID);const auto* d=GetNativeSourceZombieData(z);
+    if(!z||z->mApp!=key.app||z->mBoard!=key.board||z->mNetGhost||z->mNetId!=key.netId||
+       !d||d->kind!=key.kind||d->instanceToken!=key.instanceToken)return false;
+    FusionPoison41Inputs input;if(!QueryNativePoison41Inputs(z,input))return false;if(!input.setAllowed)return true;
+    // The existing source data/actions remain allocated until Board's sweep.
+    // This tail changes only poison state; it cannot reanimate or retarget z.
+    auto it=c->zombieActions.find(key.localUID);NativeZombieActionData fresh;fresh.scale=z->mScaleZombie;
+    FusionPoison41State before,after;bool effect=false;
+    if(!ReadPoison41(it==c->zombieActions.end()?fresh:it->second,before)||
+       !TrySetFusionPoison41(before,seconds,input,after,effect))return false;
+    if(it==c->zombieActions.end())it=c->zombieActions.emplace(key.localUID,fresh).first;
+    CommitPoison41(it->second,after);if(FusionPoison41RunsOnStart(before,effect))it->second.jalaedOnDeath=false;return true;
+}
 bool SetNativePoisonMinimum41(Zombie* z,int minimum)
 {
     if(!HostPoison41(z)||minimum<0||minimum>5)return false;

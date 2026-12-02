@@ -52,6 +52,10 @@ constexpr FusionDefenderProfile profiles[] = {
 // Only this reviewed source4.1 cohort uses these profiles; legacy IDs retain
 // their existing table, public iteration indices and damage behavior.
 constexpr FusionDefenderProfile source41Profiles[] = {
+    {1380,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1243,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,175,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1437,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,125,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1287,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {310,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,64000,750,9000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
     {1324,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1129,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,100,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},

@@ -1,4 +1,4 @@
-#include "FusionPerf377.h"
+﻿#include "FusionPerf377.h"
 #include "../../include/zlib/zlib.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -202,7 +202,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!SourceUltimateGatling41StateValid(v.kind,FusionUsesSource41Plant(v.kind),ultimate))io.valid=false;
     auto& attribute=v.sourceAttribute41;
     io.Bool(attribute.ready);io.F32(attribute.remaining);io.F32(attribute.maximum);io.F32(attribute.last);
-    io.Bool(attribute.completionPending);io.U32(attribute.revision);io.I32(v.sourceAttributeCount41);io.I32(v.sourcePlantStage41);io.Bool(v.sourceStarUp41);io.F32(v.sourceGoldSunflowerWait41);if(!std::isfinite(v.sourceGoldSunflowerWait41)||v.sourceGoldSunflowerWait41< -1||v.sourceGoldSunflowerWait41>.1f)io.valid=false;io.F32(v.sourceMelonFumeTimer41);if(!std::isfinite(v.sourceMelonFumeTimer41)||v.sourceMelonFumeTimer41<0||v.sourceMelonFumeTimer41>30||((v.kind!=1196||!FusionUsesSource41Plant(v.kind))&&v.sourceMelonFumeTimer41!=0))io.valid=false;io.F32(v.sourceNutGrowth41);if(!std::isfinite(v.sourceNutGrowth41)||v.sourceNutGrowth41<0||v.sourceNutGrowth41>1.001f)io.valid=false;io.U8(v.sourceSeedEffectPhase41);if(v.sourceSeedEffectPhase41>1)io.valid=false;io.F32(v.sourceSkillRemaining41);if(!std::isfinite(v.sourceSkillRemaining41)||v.sourceSkillRemaining41<0)io.valid=false;io.I32(v.sourceCryo41);io.F32(v.sourceNutFlashInterval41);io.F32(v.sourceNutFlashElapsed41);
+    io.Bool(attribute.completionPending);io.U32(attribute.revision);io.I32(v.sourceAttributeCount41);io.I32(v.sourcePlantStage41);io.Bool(v.sourceStarUp41);io.F32(v.sourceGoldSunflowerWait41);if(!std::isfinite(v.sourceGoldSunflowerWait41)||v.sourceGoldSunflowerWait41< -1||v.sourceGoldSunflowerWait41>.1f)io.valid=false;io.F32(v.sourceMelonFumeTimer41);if(!std::isfinite(v.sourceMelonFumeTimer41)||v.sourceMelonFumeTimer41<0||v.sourceMelonFumeTimer41>30||((v.kind!=1196||!FusionUsesSource41Plant(v.kind))&&v.sourceMelonFumeTimer41!=0))io.valid=false;io.F32(v.sourceNutGrowth41);io.F32(v.sourcePotExtra41.iceElapsed);io.U16(v.sourcePotExtra41.bloverDelayTicks);io.Bool(v.sourcePotExtra41.hypnoAlternate);if(!SourcePotExtra41StateValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePotExtra41))io.valid=false;if(!std::isfinite(v.sourceNutGrowth41)||v.sourceNutGrowth41<0||v.sourceNutGrowth41>1.001f)io.valid=false;io.U8(v.sourceSeedEffectPhase41);if(v.sourceSeedEffectPhase41>1)io.valid=false;io.F32(v.sourceSkillRemaining41);if(!std::isfinite(v.sourceSkillRemaining41)||v.sourceSkillRemaining41<0)io.valid=false;io.I32(v.sourceCryo41);io.F32(v.sourceNutFlashInterval41);io.F32(v.sourceNutFlashElapsed41);
     auto& furnace=v.sourceFurnace41;
     io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);
     if(!NativePlantSourceAttribute41Valid(v))io.valid=false;
@@ -298,14 +298,14 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.F32(v.projectileVx60);io.F32(v.projectileVy60);io.F32(v.projectileAx60);io.F32(v.projectileAy60);io.F32(v.projectileAngle60);
     io.U8(v.submarinePhase313);io.F32(v.submarineShootSeconds313);io.Bool(v.submarineShooting313);
     io.F32(v.submarineShootSeconds311);io.Bool(v.submarineShooting311);
-    io.Bool(v.vehicleStopped);io.Bool(v.sourcePaperReturning59);io.Bool(v.sourceSpeedAura41);
+    io.Bool(v.vehicleStopped);io.Bool(v.sourcePaperReturning59);io.Bool(v.sourceSpeedAura41);io.U8(v.sourceTowards41);
     io.Bool(v.beforeDying);io.Bool(v.sourceLoveEffect41);io.U8(v.sourceFireFlyCount41);
     io.I32(v.sourceLevel41);io.I32(v.sourceStatusLevel);io.I32(v.sourceKelpTimes41);io.F32(v.sourceKelpRemaining41);io.F32(v.sourceAirCrashCount41);io.I32(v.sourceEndoflameBlocks41);
     uint8_t layer=static_cast<uint8_t>(v.collisionLayer41);io.U8(layer);v.collisionLayer41=static_cast<MiasmaSourceLayer41>(layer);if(!MiasmaSourceLayerValid41(v.collisionLayer41))io.valid=false;
     io.U8(v.sourceFirstArmorType41);io.U8(v.sourceSecondArmorType41);
     io.Bool(v.sourceFirstArmorPresent41);io.Bool(v.sourceSecondArmorPresent41);
     if(v.sourceFirstArmorType41>10||v.sourceSecondArmorType41>6)io.valid=false;
-    io.F32(v.sourceTakeDamageMultiplier41);io.F32(v.sourceFragileValue41);io.F32(v.sourceArmor41);io.Bool(v.sourceFragile41);io.Bool(v.sourceFlyArmor41);
+    io.F32(v.sourceTakeDamageMultiplier41);io.F32(v.sourceFragileValue41);io.F32(v.sourceArmor41);io.F32(v.sourceHypnoArmor41);if(!std::isfinite(v.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(v.kind)&&v.sourceHypnoArmor41!=0))io.valid=false;io.Bool(v.sourceFragile41);io.Bool(v.sourceFlyArmor41);
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({v.sourceTakeDamageMultiplier41,v.sourceFragileValue41,v.sourceArmor41,v.sourceFragile41}))io.valid=false;
 }
 
@@ -333,7 +333,7 @@ void Fields(Reader& io,NativeStar269PlantState& v)
 template <typename IO> void Fields(IO& io,NativeStar269ProjectileState& v)
 {
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U16(v.ownerSlot);io.U32(v.ownerToken);
-    io.Bool(v.accelerated);io.Bool(v.colliderEnabled);io.Bool(v.movingToCircle);io.Bool(v.backwardShot41);
+    io.Bool(v.accelerated);io.Bool(v.colliderEnabled);io.Bool(v.movingToCircle);io.Bool(v.backwardShot41);io.Bool(v.sourceIceSpiral41);
     io.F32(v.elapsed);io.F32(v.angularSpeed);io.F32(v.angle);io.F32(v.trackSpeed);
     io.F32(v.targetX);io.F32(v.targetY);io.U16(v.targetZombieId);io.U32(v.targetZombieToken);
 }
@@ -381,6 +381,8 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     if constexpr(std::is_same_v<IO,Reader>){if(size_t(refs)>io.b.Remaining()/6){io.valid=false;return;}v.jumpTargets41.resize(refs);}
     for(auto& ref:v.jumpTargets41)Fields(io,ref);
     io.U16(v.jumpCursor41);io.U8(v.jumpLive41);io.F32(v.jumpSpeed41);
+    io.Bool(v.sourceSniperMeteorite41);io.I32(v.sourceMeteoriteFromType41);
+    auto& radiation=v.radiation41;io.F32(radiation.timer);io.F32(radiation.lifeTimer);io.F32(radiation.particleLife);io.I32(radiation.fromType);io.I32(radiation.damage);
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269ShotState& v)
 {Fields(io,v.parent);io.I32(v.ageTicks);}
@@ -740,7 +742,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&(v.kind==1297||v.kind==1305)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchMode>1||v.batchBagCount>3||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>(v.kind==1297?1.78f:1.01f)):(v.batchBagCount||v.shootSeconds!=-1)))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceBlover41Kind(v.kind))
         {const float speed=v.kind==1086?1:v.animationSpeed;if(v.productionTicks||v.pendingProductionTicks||(v.kind==1348?v.batchMode>1:v.kind==1176?(v.batchMode!=0&&v.batchMode!=9):v.batchMode!=0)||v.batchBagCount||(v.kind==1348?v.batchShotCount>72:v.batchShotCount!=0)||v.batchRageTicks||v.shootSeconds<0||v.shootSeconds>(SourceBlover41PulseKind(v.kind)?11.f:v.kind==1176?5.f:2.f)+.48333332f/speed+.02f)return false;continue;}
-        if(FusionUsesSource41Plant(v.kind)&&(v.kind==1165||v.kind==1168)){if(v.batchShotCount>uint32_t((std::numeric_limits<int>::max)())||v.batchBagCount>1||v.batchRageTicks>500||v.batchMode>1||bool(v.batchMode)!=bool(v.batchRageTicks)||v.productionTicks||v.pendingProductionTicks)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&(v.kind==1165||v.kind==1168||v.kind==1292||v.kind==1331)){if(v.batchShotCount>uint32_t((std::numeric_limits<int>::max)())||v.batchBagCount>1||v.batchRageTicks>500||v.batchMode>1||bool(v.batchMode)!=bool(v.batchRageTicks)||v.productionTicks||v.pendingProductionTicks)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceDoomShooter41MainKind(v.kind))
         {if(!v.sourceDoomShooter41.ready||v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchBagCount||v.batchRageTicks||(v.kind==1194?v.batchShotCount>60:v.kind==1440?v.batchShotCount!=0:v.batchShotCount>=16)||(v.shootSeconds>=0&&v.shootSeconds>FusionShooterDuration(*FindSourceDoomShooter41Timing(v.kind),v.animationSpeed)+.02f))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceSpruce41Kind(v.kind)){if(!v.sourceSpruce41.ready)return false;continue;}
@@ -970,11 +972,14 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(frame.selection.phase!=FusionBankPhase::Playing||!NativeGarlicActionStateValid(record.data,NativeFusionRowsForBackground(frame.background)))return false;
         if(record.data.policy==FusionGarlicPolicy::Source41)
         {const auto* source=sourceOwner41(record.id);FusionGarlicNpcPolicy41 policy;
-         if(!source||!TryGetFusionGarlicNpcPolicy41(source->kind,policy)||policy.eat66!=FusionGarlicVirtual41::Base||policy.driver13)return false;}
+         if(!source||!TryGetFusionGarlicNpcPolicy41(source->kind,policy)||
+            (policy.eat66!=FusionGarlicVirtual41::Base&&policy.garliced67!=FusionGarlicVirtual41::Base)||policy.driver13)return false;}
     }
     std::set<uint32_t> sourceZombieTokens;
     for (const auto& record : frame.sourceZombies)
     {
+        if(record.data.sourceTowards41!=255&&(FindFusionExtendedZombie313Profile(record.data.kind)||
+            FusionWaterZombie313Kind(record.data.kind)||NativeHeavyZombie313BKind(record.data.kind)||FusionJacksonFamily367Kind(record.data.kind)))return false;
         if (!NativeSourceZombieDataValid(record.data,(std::numeric_limits<int>::max)()) ||
             !sourceZombieTokens.insert(record.data.instanceToken).second ||
             (record.data.targetEntity == NativeZombieTargetEntity::Zombie && record.data.targetId == record.id)) return false;
@@ -1086,9 +1091,11 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         // is live in this frame, only the original full generation may bind.
         return live==frame.plants.end()||(live->data.kind==926&&live->data.instanceToken==ref.token);
     };
+    unsigned radiationCount41=0;
     for(const auto& record:frame.worldRemainder269Aux)
     {
         const auto& d=record.data;
+        if(d.family==NativeWorldRemainder269Family::Radiation41&&++radiationCount41>1)return false;
         if(!NativeWorldRemainder269AuxStateValid(d)||starTokens.contains(d.instanceToken)||!companionTokens.insert(d.instanceToken).second||
             !validWorldRemainderOwner(d.parent)||
             std::any_of(frame.projectiles.begin(),frame.projectiles.end(),[&](const auto& p){return p.id==record.id;})||

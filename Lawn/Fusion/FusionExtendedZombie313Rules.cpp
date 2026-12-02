@@ -12,7 +12,7 @@
 namespace LawnFusion
 {
 bool FusionGargantuarOrdinary313Kind(uint16_t kind)
-{return kind==35||kind==36||((kind==122||kind==123||kind==124)&&FusionUsesSource41Zombie(kind));}
+{return kind==35||kind==36||(kind==121&&FusionUsesSource41Zombie(kind))||((kind==122||kind==123||kind==124)&&FusionUsesSource41Zombie(kind));}
 bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie313View& v)
 {
     if(kind!=115&&kind!=116&&kind!=133&&v.squashLaunched363)return false;
@@ -31,7 +31,7 @@ bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie31
     if(kind!=43&&kind!=212&&v.ballRemoved)return false;
     if(kind!=26&&v.bombPresent)return false;
     if(kind!=40&&(v.machineType||v.uniqueSpeed!=1))return false;
-    if(kind!=29&&kind!=43&&kind!=212&&kind!=114&&kind!=118&&kind!=48&&v.firstArmorStage)return false;
+    if(kind!=121&&kind!=29&&kind!=43&&kind!=212&&kind!=114&&kind!=118&&kind!=48&&v.firstArmorStage)return false;
     if(kind==38||kind==39){if(v.uniqueType!=0&&v.uniqueType!=(kind==38?4:5))return false;}else if(v.uniqueType)return false;
     if(!FusionBalloon343Kind(kind)&&v.fallen)return false;
     if(kind!=37&&(!v.visible||v.adjustingImp||v.impVerticalSpeed!=1||v.impMaximumVx!= -3))return false;
@@ -42,6 +42,7 @@ namespace
 {
 constexpr FusionZombieProfile profiles[]={
  {327,3000,0,0,500,true,false,true},{328,6000,0,0,5000,true,false,true},{329,12000,0,0,500,true,false,true},
+ {121,3000,1100,0,1800,true,false,true},
  {122,3000,0,0,1800,true,false,true},{123,3000,0,0,1800,true,false,true},{124,3000,0,0,1800,true,false,true},
  {35,3000,0,0,50,true,false,true},{36,6000,0,0,50,true,false,true},{38,3000,0,0,50,true,false,true},{39,6000,0,0,50,true,false,true},
  {43,8000,24000,0,50,true,false,true},{37,270,0,0,50,true},{40,1350,0,0,50,true,false,true},

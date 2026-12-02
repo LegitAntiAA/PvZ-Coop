@@ -36,6 +36,7 @@ struct FusionGarlicNpcPolicy41
     FusionGarlicVirtual41 changeRow31=FusionGarlicVirtual41::Unsupported;
     bool driver13=false;
 };
+bool FusionSource41DriverKind(uint16_t kind);
 bool TryGetFusionGarlicNpcPolicy41(uint16_t kind,FusionGarlicNpcPolicy41& result);
 bool FusionSource41EatGarlicAllowed(const FusionGarlicNpcPolicy41&,int status,
     bool beforeDying,bool changingRow,bool garlicBusy);

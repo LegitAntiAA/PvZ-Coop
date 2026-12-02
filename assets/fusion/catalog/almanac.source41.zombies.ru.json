@@ -469,6 +469,14 @@
       "sourceFieldsSha256": "e869f54a24cf47372d1ec9201a95e70d2a831730ac5322444a91aac00620bc7a"
     },
     {
+      "id": 63,
+      "name": "Зомби-вор на тарзанке",
+      "cost": "",
+      "info": "Носит ценности и таинственные ящики!\n\n<color=black>Прочность: </color><color=#4B0082>1350</color>\n<color=black>Особенности: </color><color=#4B0082>\n<color=black>•</color> Появляется только на больших волнах.\n<color=black>•</color> Если Зонтичный лист отбрасывает его, вскоре возвращается, чтобы сбросить Загадочного Гаргантюа в правой части газона. Его можно отбросить повторно; в третий раз он не вернётся.\n<color=black>•</color> После уничтожения оставляет 3 алмаза и 200 солнц.</color>",
+      "introduce": "<align=left><color=black>После недавнего ограбления Зомби-вор на тарзанке зажил на широкую ногу и купил новый костюм, чтобы похвастаться богатством. Но не каждое ограбление проходит удачно. Когда дело проваливается, он оставляет «подарок» беспечному газону, который надеется спастись одним Зонтичным листом.\n\n— Автор: Hazy</color>",
+      "sourceFieldsSha256": "b63f01b0d43d5d35a05bbcfb0be3d4049453e6a022eda675c38c28bdea429634"
+    },
+    {
       "id": 64,
       "name": "Beach Michael Zombie",
       "info": "Michael is on vacation with a newfound passion for uncovering stone statues from lost coastal civilizations!\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Summons 4 Dancing Statues with 500 HP. If not destroyed after 15s, each Statue breaks and spawns a Beach Michael with HP equal to the statue's remaining HP.\n<color=black>•</color> In non-TD modes, Statues appear in the same spots where a regular Michael would summon Dancing Pole Vaulters.</color>",
@@ -507,6 +515,14 @@
       "introduce": "<align=left><color=black>On her first appearance at the Hypnotized Zombie Beauty Pageant, Hypno Pepper Zombie won unanimous praise from all judges and took the first place with ease. Both plant and zombie judges called her 'hot' and 'spicy'. Aside from a few mysteriously missing contestants, it was a flawless event.</color>",
       "cost": "",
       "sourceFieldsSha256": "3392ec085e5d235a4d6f7dea505bd9e16bf1c27f477612634babec5449d64c8c"
+    },
+    {
+      "id": 75,
+      "name": "Hypno Pepper Digger",
+      "info": "Uses her pickaxe to convert plants into Hypnotized Zombies, then burns them with a self-destruct flame.\n\n<color=black>Toughness: </color><color=#4B0082>1500</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> If pickaxe hasn't been removed, attacks convert non-defensive plants into random hypnotized zombotanies, or apply 500 mining progress to defensive plants.\n<color=black>•</color>On reaching the backline and emerging, she will self-destruct like the Hypno Pepper Zombie after a short delay, releasing a row of flames that deals 1800 damage only to Hypnotized Zombies in her lane.</color>",
+      "introduce": "<align=left><color=black>Hypno Pepper Digger excels at sneaking behind defenses, using her magically infused pickaxe to convert plants into zombies. But those newly made zombies are righteous at heart: they dislike ambush tactics and will turn against her… unaware that they are also 'ambushing the ambusher'.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "67d5e6e9f64904d2242562ee7e3407135872088009f911a6e065c539b961ce0b"
     },
     {
       "id": 77,
@@ -603,6 +619,22 @@
       "introduce": "<align=left><color=black></color>",
       "cost": "",
       "sourceFieldsSha256": "0959374e572c5e56f3a3695528970ca0d15751fc38cd18589ba6da8f37f1b25c"
+    },
+    {
+      "id": 89,
+      "name": "Bowling Zomb-nut",
+      "info": "Rolls into the plant ranks, repeatedly bouncing and dealing damage.\n\n<color=black>Toughness: </color>1350\n<color=black>Damage: </color><color=#4B0082>100 (Non-bite)</color>\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color><color=#4B0082>Immune to poison and stuns. Gains speed on slopes. Damages plants on contact, then changes lanes.</color>",
+      "introduce": "<align=left><color=black>A rumor circulates among plants: on certain special days, nuts bitten by zombies will gradually transform into brain-hungry zombies. After investigating, the plants received two pieces of news. The bad news: the rumor is true. The worse news: they failed to destroy them, and instead sent these once-immobile zombies rolling all over the battlefield.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9aef1bcad5b0766d08fc850c216f1d68b2bd940b475f2485d3ddf05c3b55891b"
+    },
+    {
+      "id": 90,
+      "name": "Giga Bowling Zomb-nut",
+      "info": "A stronger Zombie Bowling Ball.\n\n<color=black>Toughness: </color>2700\n<color=black>Damage: </color><color=#4B0082>200 (Non-bite)</color>\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color><color=#4B0082>Immune to poison and stuns. Gains speed on slopes. Damages plants on contact, then changes lanes.</color>",
+      "introduce": "<align=left><color=black>If there is one zombie who hates Spikeweed, Red-Eyed Zombie Bowling Ball is definitely among them. Just look at his bloodshot eyes — you can tell he has been poked in the eyes countless times by spikes while rolling across the ground.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "b65f86ea0809f929e1b3469d22a9bb20fda52422b57cd31a2aed1715f7ab934d"
     },
     {
       "id": 91,
@@ -795,6 +827,14 @@
       "introduce": "<align=left><color=black>The zombies have had enough of being blown to ashes by Doom explosions. Now they've finally built a nuclear counterattack weapon to make the plants suffer for a change. Although a zombie's body can only carry a third of the Doom-shroom's full payload, it's still better than nothing, right?\n\n- Written by Mr. Etc.</color>",
       "cost": "",
       "sourceFieldsSha256": "bce2d69a930d5877aaed33ac0304a9ae25643a7272790ba0a02c4a6e2d1fb3e7"
+    },
+    {
+      "id": 121,
+      "name": "Mystery Gargantuar",
+      "info": "Who knows what's waiting for us under that paper mask?\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. Smashes plants and turns into a random Gargantuar when his mask is destroyed.</color>",
+      "introduce": "<align=left><color=black>Mystery Gargantuar stumbles with a box on his head, maybe to keep you guessing, or maybe to shield his rare, patchwork eyes from the world. Whatever's inside, it's a mystery wrapped in a smash waiting to happen.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1e60a568abd8128f151e3ad41656100626c8daf0c8377396589896ca60cc9471"
     },
     {
       "id": 122,

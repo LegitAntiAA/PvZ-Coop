@@ -40,6 +40,8 @@ constexpr FusionShooterTimingProfile profiles[] = {
     {1161,.5f,loop,1,static_cast<double>(.16666667f),false,0,"shoot_loop"},
     {1165,1.5f,gatling,1,static_cast<double>(1.3333334f),true,15},
     {1168,1.5f,gatling,1,static_cast<double>(1.3333334f),true,0},
+    {1292,1.5f,gatling,1,static_cast<double>(1.3333334f),true,153,"shoot","GatlingPea_head/Shoot",.1f},
+    {1331,1.5f,gatling,1,static_cast<double>(1.3333334f),true,178,"shoot","GatlingPea_head/Shoot",.1f},
     {1191,1.5f,cactus,1,.5,true,102,"shoot1"},
     {1191,1.5f,cactusAir,1,static_cast<double>(.51666665f),true,102,"shoot2"},
     {1079,1.5f,cactus,1,.5,true,38,"shoot1"},
@@ -79,7 +81,8 @@ bool IsFusionShooterBatchKind(uint16_t kind)
 }
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind)
 {
- if(FusionUsesSource41Plant(kind)&&(kind==929||kind==1107||kind==1152))return FindFusionSource41ShooterTimingProfile(kind);
+ if(FusionUsesSource41Plant(kind)&&(kind==929||kind==1107||kind==1152||kind==1359||kind==1360||kind==1361||kind==1356||kind==1488))return FindFusionSource41ShooterTimingProfile(kind);
+ if((kind==1292||kind==1331)&&!FusionUsesSource41Plant(kind))return nullptr;
  for(const auto& p:profiles)if(p.kind==kind)return &p;return FindFusionShooter267Timing(kind);
 }
 const FusionShooterTimingProfile* FindFusionShooterBatchTimingProfile(uint16_t kind,const char* state)
@@ -156,6 +159,7 @@ bool FusionShooterBatchStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uin
     // Native visual states:0 startup idle,1 elevating,2 shooting,3 loop,
     //4 rest,5 raised idle,6 armed. Body raises without an enemy condition.
     if(kind==1161)return shots<=static_cast<uint32_t>((std::numeric_limits<int>::max)())&&!rage&&!bag&&mode<=6;
+    if((kind==1292||kind==1331)&&FusionUsesSource41Plant(kind))return shots<=uint32_t((std::numeric_limits<int>::max)())&&bag<=1&&rage<=500&&mode<=1&&bool(rage)==bool(mode);
     if(kind==1165||kind==1168)return !shots&&!bag&&rage<=500&&mode<=1&&bool(rage)==bool(mode);
     // Mode1 is the source superskill clip, whose countdown remains native.
     if(kind==1191)return !shots&&!rage&&bag<=20&&mode<=1;
@@ -196,7 +200,7 @@ bool TryGetFusionGatlingMilestone(uint32_t callbacks,float& speed,float& rate,bo
     rate=source41?(callbacks>300?1.6875f:callbacks>100?1.125f:.75f):(callbacks>300?2.f:callbacks>100?1.5f:1.f);return true;
 }
 bool FusionShooterBatchInvulnerable(uint16_t kind,int remaining)
-{return (kind==1165||kind==1168)&&remaining>0&&remaining<=500;}
+{return (kind==1165||kind==1168||((kind==1292||kind==1331)&&FusionUsesSource41Plant(kind)))&&remaining>0&&remaining<=500;}
 bool FusionSniperCanAcquire(int status,bool controlled,bool dying,double px,double zx,double vision)
 {
     return !controlled&&!dying&&status!=1&&status!=7&&status!=12&&

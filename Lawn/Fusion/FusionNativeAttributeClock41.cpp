@@ -16,7 +16,7 @@ SourceAttributeClock41* EditNativeAttributeClock41(Plant* p)
     NativePlant41Key key;
     if(!TryBindNativePlant41(p,key))return nullptr;
     auto* d=GetNativePlantData(p);
-    return d&&(SourceSpruce41ClockKind(d->kind)||SourceProducer41Kind(d->kind)||d->kind==1154||d->kind==974||d->kind==1266||SourceLantern41ClockKind(d->kind)||SourceMagnetCapture41Kind(d->kind)||SourceObsidian41Kind(d->kind)||d->kind==1291||d->kind==1362||d->kind==924||d->kind==900||d->kind==917||d->kind==1147||d->kind==1199||d->kind==1171||d->kind==1294||d->kind==1452||d->kind==37||SourceMagnetPumpkin41Kind(d->kind)||SourceBamboo41ClockKind(d->kind)||FindSourceFurnace41Profile(d->kind)||SourceFreePeaTap41Kind(d->kind)||FusionShulkCore41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceUmbrella41MainKind(d->kind)||SourceChomper41SimpleKind(d->kind))?&d->sourceAttribute41:nullptr;
+    return d&&(SourceSpruce41ClockKind(d->kind)||SourceProducer41Kind(d->kind)||d->kind==965||d->kind==1154||d->kind==974||d->kind==1266||SourceLantern41ClockKind(d->kind)||SourceMagnetCapture41Kind(d->kind)||SourceObsidian41Kind(d->kind)||d->kind==1291||d->kind==1362||d->kind==924||d->kind==900||d->kind==917||d->kind==1147||d->kind==1199||d->kind==1171||d->kind==1294||d->kind==1452||d->kind==37||SourceMagnetPumpkin41Kind(d->kind)||SourceBamboo41ClockKind(d->kind)||FindSourceFurnace41Profile(d->kind)||SourceFreePeaTap41Kind(d->kind)||FusionShulkCore41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceUmbrella41MainKind(d->kind)||SourceChomper41SimpleKind(d->kind))?&d->sourceAttribute41:nullptr;
 }
 Plant* ResolveNativeAttributePlant41(const NativePlant41Key& key) {
     NativePlant41Facts facts;

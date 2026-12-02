@@ -1,4 +1,4 @@
-﻿#include "FusionNativeEffects269.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeWaterPlants267.h"
 #include "FusionPuffSpread377Rules.h"
 #include "FusionNativeReactive41.h"
@@ -16,6 +16,7 @@
 #include "../Coin.h"
 #include "FusionNativeVisual.h"
 #include "FusionSourceSquash41Rules.h"
+#include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePlantDamage.h"
@@ -31,6 +32,8 @@
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeEatEffect41.h"
 #include "FusionNativeGarlic.h"
+#include "FusionNativePoison.h"
+#include "FusionSourceBamboo41Rules.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeExtras268.h"
 #include "FusionNativeSummonPlants269.h"
@@ -533,6 +536,9 @@ bool SourceSquashIce41(const NativePlant41Key& key,float x,float y,int row,int r
  }
  return true;
 }
+#include "FusionSourceSquashLeaf41.inc"
+#include "FusionSourcePeaSquash41.inc"
+#include "FusionSourceGarlicSquash41.inc"
 bool SourceSquashHit41(Plant* p)
 {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
@@ -545,7 +551,7 @@ bool SourceSquashHit41(Plant* p)
    SourceSquash41HitStatus(GetNativeFusionZombieStatus(z),z->mMindControlled)&&SourceSquashTouches41(p,z,true))victims.push_back(p->mBoard->mZombies.DataArrayGetID(z));
  }
  // Whole actual victim set before callbacks. No alias or late row/category fallback.
- for(auto uid:victims){z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&!CanApplyNativeSourceTypedDamage41(z,11,currentDamage,key.kind,false))return false;}
+ for(auto uid:victims){z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&(!CanApplyNativeSourceTypedDamage41(z,11,currentDamage,key.kind,false)||(key.kind==1501&&!CanSetNativePoison41(z,10.f))))return false;}
  for(auto uid:victims)
  {
   p=ResolveNativeAttributePlant41(key);if(!p)return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
@@ -557,15 +563,23 @@ bool SourceSquashHit41(Plant* p)
    z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
    if(z->mMindControlled){z->StopEating();z->TrySpawnLevelAward();continue;}
   }
-  (void)ApplyNativeSourceTypedDamage41(z,11,currentDamage,key.kind,false);
+  NativePoisonRecipient41 recipient;
+  if(key.kind==1501&&!CaptureNativePoisonRecipient41(z,recipient))return false;
+  if(!ApplyNativeSourceTypedDamage41(z,11,currentDamage,key.kind,false))return false;
+  // Source1501 base Type11 may retire the victim. The managed SetPoison tail
+  // still targets that captured allocation, without resolving another zombie.
+  if(key.kind==1501&&SourceSquashBoardCurrent41(key)&&!SetNativePoisonAllocated41(recipient,10.f))return false;
  }
  return true;
 }
+// Actual inherited Plant.AttributeEvent is empty.
+bool SourceNuclearSquashAttribute41(const NativePlant41Key&key){return key.kind==965&&SourceSquashBoardCurrent41(key);}
 void Squash(Plant* plant)
 {
     NativePlant41Key sourceKey;const bool source41=SourceSquash41(plant);
     if(source41&&(!TryBindNativePlant41(plant,sourceKey)||!NativeSourcePlantDamage41WorldSupported(plant->mBoard)))return;
     auto* data=GetNativePlantData(plant); const float speed=data->animationSpeed;
+    if(source41&&sourceKey.kind==965){AdvanceNativeAttributeClock41(plant,.01f,SourceNuclearSquashAttribute41);plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return;data=GetNativePlantData(plant);}
     if (plant->mState==STATE_NOTREADY)
     {
         Zombie* z=nullptr; Zombie* closest=nullptr; double distance=0; float px=0,py=0;
@@ -597,10 +611,12 @@ void Squash(Plant* plant)
     }
     else if (plant->mState==STATE_SQUASH_PRE_LAUNCH && !plant->mStateCountdown)
     {
+        const int originalRow=plant->mRow;
         float x=static_cast<float>(plant->mTargetX),y=0;
         auto* target=plant->mBoard->ZombieTryToGet(plant->mTargetZombieID);
         if (source41?(target&&!target->mDead&&GetNativeSourceZombieData(target)&&GetNativeSourceZombie269NodePoint(target,"",x,y)):(Normal(target)&&target->GetShadowCenter(x,y)))
         {
+            if(source41)plant->mRow=target->mRow; // Actual base AnimMove adopts the captured target's current row.
             const float time=(plant->mBoard->mMainCounter-plant->mTargetY)*.01f;
             if (time>0) x+=(x-plant->mTargetX)/time*.5f; // Source average observed motion, not new aim prediction.
         }
@@ -610,6 +626,7 @@ void Squash(Plant* plant)
         plant->mState=STATE_SQUASH_RISING;
         plant->mStateCountdown=ScaledTicks(static_cast<double>(1.1666666f)*.875-static_cast<double>(.55f),speed);
         data->shootSeconds=0;
+        if(source41&&sourceKey.kind==1501&&!SourceGarlicSquashAnimMove41(plant,originalRow))return;
     }
     else if (plant->mState==STATE_SQUASH_RISING)
     {
@@ -635,16 +652,21 @@ void Squash(Plant* plant)
         {
             if(source41)
             {
-                const bool cherry=sourceKey.kind==1344,jala=sourceKey.kind==1054,ice=sourceKey.kind==1228,doom=sourceKey.kind==1345;
+                const bool cherry=sourceKey.kind==1344,jala=sourceKey.kind==1054,ice=sourceKey.kind==1228,doom=sourceKey.kind==1345,star=sourceKey.kind==1441,pea=sourceKey.kind==1366,nuclear=sourceKey.kind==965;
                 float derivedX=0,derivedY=0;const int derivedRow=plant->mRow;
                 const auto* definition=FusionFindPlant(sourceKey.kind);if(!definition||!GetNativeSourcePlantNodePoint(plant,"",derivedX,derivedY))return;
                 int derivedDamage=0;if(!GetNativeSourceAttackDamage41(plant,derivedDamage))return;
+                NativeSourceNuclearSquash41Birth nuclearBirth;
+                if(nuclear&&!CaptureNativeSourceNuclearSquash41(plant,sourceKey,derivedX,derivedY,derivedDamage,nuclearBirth))return;
+                SourcePeaSquashBirth41 peaBirth;
+                if(pea&&!CaptureSourcePeaSquashBirth41(plant,sourceKey,derivedX,derivedY,derivedDamage,peaBirth))return;
                 const int derivedCol=sourceKey.board->PixelToGridXKeepOnBoard(int(derivedX),int(derivedY));
                 if(cherry)derivedY+=float(.5*GetNativeFusionPixelsY(sourceKey.board));
                 if(ice)derivedY+=float(.7*GetNativeFusionPixelsY(sourceKey.board));
                 // Doom source passes Vector2.zero: its board routine computes
                 // the landing cell center, rather than the airborne plant root.
                 if(doom){derivedX=float(sourceKey.board->GetCellCenterX(derivedCol,derivedRow)-.3*kFusionBasePixelsX);derivedY=float(sourceKey.board->GetPosYBasedOnRow(derivedX,derivedRow)+50-.2*GetNativeFusionPixelsY(sourceKey.board));}
+                if(star&&!SourceStarSquashFour41(sourceKey,derivedX,derivedY,derivedRow,derivedDamage,false))return;
                 if(cherry&&!CanApplyNativeSourceCherry269ExplosionAt(sourceKey.board,derivedX,derivedY,derivedRow,0,sourceKey.kind,derivedDamage))return;
                 if(jala&&!CanApplyNativeSourceJala41(sourceKey.board,derivedRow,derivedDamage,sourceKey.kind))return;
                 if(ice&&!SourceSquashIce41(sourceKey,derivedX,derivedY,derivedRow,derivedDamage/3,false))return;
@@ -652,6 +674,9 @@ void Squash(Plant* plant)
                 const auto continuation=[&]()
                 {
                     if(!SourceSquashBoardCurrent41(sourceKey))return;
+                    if(nuclear)(void)EmitNativeSourceNuclearSquash41(sourceKey,nuclearBirth);
+                    if(pea)(void)EmitSourcePeaSquash41(sourceKey,peaBirth);
+                    if(star)(void)SourceStarSquashFour41(sourceKey,derivedX,derivedY,derivedRow,derivedDamage,true);
                     if(cherry)(void)ApplyNativeSourceCherry269ExplosionAt(sourceKey.board,derivedX,derivedY,derivedRow,0,sourceKey.kind,derivedDamage);
                     if(jala)(void)ApplyNativeSourceJala41(sourceKey.board,derivedRow,derivedDamage,sourceKey.kind);
                     if(ice)(void)SourceSquashIce41(sourceKey,derivedX,derivedY,derivedRow,derivedDamage/3,true);
@@ -899,6 +924,7 @@ bool FeedNativeSourceScaredySea41(Plant*p)
     *c=next;auto&s=d->sourceScaredy41;s.empowered=true;s.phase=5;s.seconds=0;s.shot=false;s.fade=.25f;return true;
 }
 #include "FusionSourceSeaFed41.inc"
+bool NativeSourceSquashLeafRemoving41(Plant*p,int reason){return SourceSunSquashDie41(p,reason);}
 bool IsNativeBatchAction(const Plant* plant) { return Profile(plant)!=nullptr; }
 const FusionShooterTimingProfile* GetNativeBatchTimingProfile(const Plant* plant) { return Timing(plant); }
 void InitializeNativeBatchAction(Plant* plant)
@@ -908,7 +934,9 @@ void InitializeNativeBatchAction(Plant* plant)
     auto* data=GetNativePlantData(plant);
     if(!InitializeNativeReactiveBlast41(plant)){plant->Die(255);return;}
     plant->mState=STATE_NOTREADY; plant->mDoSpecialCountdown=0; plant->mShootingCounter=0;
-    if(SourceSquash41(plant)){plant->SetSleeping(false);plant->mWakeUpCounter=0;}
+    if(SourceSquash41(plant)){plant->SetSleeping(false);plant->mWakeUpCounter=0;if(data->kind==1351)data->sourceAttributeCount41=1;
+        if(data->kind==965){data->sourceAttribute41={};data->sourceAttribute41.ready=true;SourceAttributeClock41 next;
+            if(!TryAssignSourceAttributeCountdown41(data->sourceAttribute41,30,next)){plant->Die(255);return;}data->sourceAttribute41=next;}}
     if(SourceScaredy41Plant(plant)){if(!InitializeSourceScaredy41(plant))plant->Die(255);return;}
     if (const auto* timing=Timing(plant))
     {
@@ -1241,13 +1269,13 @@ void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullpt
    if(!a.Same())return;
    // Unity's queued Destroy does not end this delegate continuation. Resolve
    // the same allocated full generation, including a genuinely retired victim.
-   if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.net)after->apply(z,after->context);if(!a.Same())return;}
+   if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId!=ref.net)z=nullptr;if(z||after->receiveDestroyed)after->apply(z,after->context);if(!a.Same())return;}
    continue;
   }
   if(a.ice){ApplyNativeColdFreeze(z,500);z=a.Live(ref);if(!a.Same())return;if(!z)continue;}
   ApplyNativeSourceCharred315(z,a.raw,a.report);
   if(!a.Same())return;
-  if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.net)after->apply(z,after->context);if(!a.Same())return;}
+  if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId!=ref.net)z=nullptr;if(z||after->receiveDestroyed)after->apply(z,after->context);if(!a.Same())return;}
  }
 }
 }

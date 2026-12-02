@@ -12,6 +12,11 @@ namespace LawnFusion
 bool IsNativeDefender(const Plant* plant);
 bool RecoverNativeDefender41(Plant*,int amount);
 bool RecoverNativeSourcePlant41(Plant*,int amount);
+bool RecoverNativeSourcePlantTyped41(Plant*,int amount,int sourceType);
+bool CanApplyNativeSourceCherryPotRecovery41(Plant*);
+bool ApplyNativeSourceCherryPotRecovery41(Plant*,bool real=false);
+bool SetNativeSourceCherryFastShoot41(Plant*);
+void UpdateNativeSourceCherryFastShoot41(Board*);
 bool AddNativeSourcePlantShield41(Plant*,float value);
 void ReceiveNativeSourceMachineRecovery41(Plant*,int value,bool donorNut);
 bool TryNativeSourceGoldNutSkill41(Plant*);
@@ -22,6 +27,8 @@ bool CanApplyNativeSource41Defender(Board*,uint16_t,std::string* error=nullptr);
 // Common health/cooldown projection never owns a derived ability phase.
 void MaintainNativeSource41Defender(Plant*);
 bool UpdateNativeSource41Defender(Plant*);
+// Source BloverPot.Start async continuation, independent of Active/disabled.
+void UpdateNativeSourceBloverPots41(Board*);
 bool UpdateNativeSourceScaredyNut41(Plant*);
 bool NativeSource41PotBlocksCrush(const Plant*);
 void NativeSource41DefenderTryDisabled(Plant*);

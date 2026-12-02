@@ -1,4 +1,5 @@
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionPlantTags41.h"
 #include "FusionAnimation.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNative.h"
@@ -110,9 +111,11 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeSnowBroad41.inc"
 #include "FusionNativeJacksonA41.inc"
 #include "FusionNativePickaxeUnderground41.inc"
+#include "FusionNativeHypnoPickaxe75.inc"
 #include "FusionNativeLostSnow41.inc"
 #include "FusionNativeWaterJackbox41.inc"
 #include "FusionNativeBlackJackbox253.inc"
+#include "FusionNativeLoonNut41.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -171,6 +174,8 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(kind==75){s.sourceStatus=12;s.uniqueType=3;auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;next.pickaxeRiseColumn41=h.randomInt(z->mBoard,2,9);return true;}
+ if(FusionLoonNut41Kind(kind)){h.sound(z,53,.5f);return true;}
  if(kind==253){const bool early=h.randomInt(z->mBoard,0,100)<5;s.attributeCountdown=h.randomFloat(z->mBoard,early?4.4f:13.22f,early?7.54f:22.68f);return true;}
  if(kind==239){z->mInPool=true;return true;}
  if(FusionLostSnow41Kind(kind)){s.sourceStatus=kind==95?43:0;auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;return true;}
@@ -204,6 +209,8 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==75)return UpdateHypnoPickaxe75(z,s,h);
+ if(FusionLoonNut41Kind(kind))return UpdateLoonNut41(z,s,h);
  if(kind==253)return UpdateBlackJackbox253(z,s,h);
  if(kind==239)return UpdateWaterJackbox41(z,s,h);
  if(FusionLostSnow41Kind(kind))return UpdateLostSnow41(z,s,h);
@@ -235,7 +242,7 @@ bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,con
   for(auto hit:hits)if(!hit.zombie){auto* p=z->mBoard->mPlants.DataArrayTryToGet(hit.localUID);if(!p||p->mDead||p->mRow!=z->mRow)continue;bool nut=false,big=false,cal=false,umbrella=false,bitten=false;int level=0;if(!h.plantTraits(p,nut,big,level,cal,umbrella,bitten))return false;if(!cal&&!z->mBoard->GetLadderAt(p->mPlantCol,p->mRow)){if(!PreflightNativeExtended347(z,NativeExtended347Operation::Throw))return false;current->isThrow=true;h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Throw);break;}}
  }
  if(kind==206)
- {NativeExtendedZombie313Input input;if(!h.input(z,input)||!h.setVelocity(z,(z->mMindControlled?.5f:-.5f)*input.sourceSpeed,0))return false;}
+ {NativeExtendedZombie313Input input;if(!h.input(z,input)||!h.setVelocity(z,(NativeSourceFacingRight41(z)?.5f:-.5f)*input.sourceSpeed,0))return false;}
  if(kind==221&&current->sourceStatus==0&&z->mBoard->mMainCounter%2==0)
  {
   std::vector<NativeExtendedZombie313Ref> contacts;if(!h.bodyContacts(z,contacts))return false;
@@ -368,6 +375,7 @@ bool BeforeRetireNativeExtended347(Zombie* z,int,const NativeExtendedZombie313Ho
 {
  if(!Host(z)||!PreflightNativeExtended347(z,NativeExtended347Operation::Death))return false;const auto kind=Kind(z);auto* s=EditNativeExtendedZombie313(z);if(!s)return false;
  float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return false;
+ if(FusionLoonNut41Kind(kind)){h.sound(z,43,.5f);return true;} // Actual DieEvent has no Machine items/Imps; source54 is cosmetic.
  if(kind==239)return WaterJackboxDeath41(z);
  if(FusionLostSnow41Kind(kind)){h.sound(z,7,.5f);return true;}
  if(kind==320)return ReleasePickaxeUnderground41(z);
@@ -383,6 +391,7 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
 {
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
+ if(kind==75)return HypnoPickaxe75Event(z,event,h);
  if(kind==253)return BlackJackbox253Event(z,event,h);
  if(FusionLostSnow41Kind(kind))return LostSnow41Event(z,event,h);
  if(FusionPickaxeUnderground41Kind(kind))return PickaxeUnderground41Event(z,event,h);

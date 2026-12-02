@@ -18,7 +18,7 @@ constexpr FusionZombieProfile profiles[]={
     {324,3000,3000,0,50},{325,6000,6000,0,50},{326,12000,12000,0,50},
     {333,3000,0,0,500},{334,3000,3000,0,500},{335,6000,6000,0,500},
     {72,720,0,1350,50},{28,720,0,0,50},{31,850,0,0,500},{32,720,0,0,50},{33,720,0,720,50},
-    {34,270,2200,0,50},{45,720,0,0,50},{203,1500,0,1500,400},{223,1500,12000,1500,50}};
+    {34,270,2200,0,50},{45,720,0,0,50},{63,1350,0,0,50},{203,1500,0,1500,400},{223,1500,12000,1500,50}};
 float Sample(std::span<const RootKey> keys,float t)
 {
     if(t<=keys.front().time)return keys.front().value;if(t>=keys.back().time)return keys.back().value;
@@ -136,8 +136,8 @@ bool BuildFusionBungee313BCandidates(std::span<const FusionHeavy313BPlant> plant
 }
 bool FusionBungee313BViewValid(const FusionBungee313BView& s,int columns,int rows)
 {
-    return bool(s.bossId366)==bool(s.bossToken366)&&(!s.bossId366||(s.targetColumn>=1&&s.targetColumn<=3))&&
-        (s.status==0||s.status==1||s.status==22||s.status==23||s.status==24)&&columns>0&&rows>0&&
+    return (!s.deliveryPlaced41||s.setZombie)&&bool(s.bossId366)==bool(s.bossToken366)&&(!s.bossId366||(s.targetColumn>=1&&s.targetColumn<=3))&&
+        (s.status==0||s.status==1||s.status==22||s.status==44||s.status==23||s.status==24)&&columns>0&&rows>0&&
         s.targetColumn>=0&&s.targetColumn<columns&&s.targetRow>=0&&s.targetRow<rows&&
         Finite(s.targetX)&&Finite(s.targetY)&&Finite(s.markerY)&&Finite(s.cordScaleX)&&Finite(s.cordScaleY)&&Finite(s.cordScaleZ)&&
         s.cordScaleX>=.1f&&s.cordScaleX<=1000&&std::abs(s.cordScaleY)<=1000&&std::abs(s.cordScaleZ)<=1000&&
@@ -145,7 +145,7 @@ bool FusionBungee313BViewValid(const FusionBungee313BView& s,int columns,int row
 }
 bool StepFusionBungee313BMotion(const FusionBungee313BView& s,float y,float dt,float maximum,FusionBungee313BMotion& out)
 {
-    if((s.status!=0&&s.status!=1&&s.status!=22&&s.status!=23&&s.status!=24)||!Finite(y)||!Finite(dt)||dt<0||!Finite(maximum)||
+    if((s.status!=0&&s.status!=1&&s.status!=22&&s.status!=44&&s.status!=23&&s.status!=24)||!Finite(y)||!Finite(dt)||dt<0||!Finite(maximum)||
         !Finite(s.targetY)||!Finite(s.cordScaleX)||!Finite(s.cordScaleY)||!Finite(s.cordScaleZ)||s.cordScaleX<.1f)return false;
     FusionBungee313BMotion next;next.after=s;next.rootY=y;
     if(s.status==23)
@@ -153,7 +153,7 @@ bool StepFusionBungee313BMotion(const FusionBungee313BView& s,float y,float dt,f
         next.rootY-=dt*12*(s.setZombie?1.2f:.9f);const float delta=dt*(s.setZombie?2.4f:1.8f);
         next.after.cordScaleX+=delta;next.after.cordScaleY+=delta;next.after.cordScaleZ+=delta;
         if(next.rootY<s.targetY+(s.setZombie?0.f:.5f))
-        {next.after.status=s.setZombie?24:0;next.putZombie=s.setZombie;next.land=!s.setZombie;}
+        {next.after.status=s.setZombie?24:0;next.putZombie=s.setZombie;next.land=!s.setZombie;next.checkUmbrella=true;}
         else if(next.rootY<s.targetY+2)next.checkUmbrella=true;
     }
     else if(s.status==24)

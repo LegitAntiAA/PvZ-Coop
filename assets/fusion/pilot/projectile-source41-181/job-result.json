@@ -1,0 +1,73 @@
+{
+  "id": 181,
+  "enumName": "Bullet_nuclear",
+  "binding": {
+    "id": 181,
+    "enumName": "Bullet_nuclear",
+    "resourceKey": "Bullet/Prefabs/Bullet_nuclear",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_nuclear.prefab",
+    "prefabSha256": "1929e2dc3e2b180e7065839490da6b64d789283e4572dc9444a100aa8943dff7",
+    "prefabGuid": "eebd911829eaea24191c0ebc0ed3271c",
+    "rootBindings": [
+      {
+        "className": "Bullet_nuclear",
+        "parentClass": "Bullet_pierce",
+        "scriptGuid": "392343d8abde0a1c11ceafc070761621",
+        "script": "Scripts/Assembly-CSharp/Bullet_nuclear.cs",
+        "scriptSha256": "53e382c2945bac6bbdd5eac8405bc741d478d43048ddbbb33e74faa7d98eb1d6",
+        "scriptMetaSha256": "dd9b06a92fda35512824e6a42b5991f2e322c112e356a43d56f6fa6299d64364",
+        "componentFileId": 114884547391421755,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_nuclear",
+          "Bullet_pierce",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/181",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "StrictArt",
+  "modelSha256": "a852e16029a80ee6b89e84bcdba927473f7b26893f58a3afb88194bd49e11c84",
+  "nodes": 3,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_nuclear",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.124992006,
+        "y": 0.124992006,
+        "z": 0.124992006
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.13184649986214936
+}

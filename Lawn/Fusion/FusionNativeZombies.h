@@ -50,6 +50,7 @@ struct NativeSourceZombieData
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
     float originSpeed=1.0f;
+    uint8_t sourceTowards41=255; // Actual Towards0/1 only for base/Day actors;255 retains the existing family policy.
     float submarineShootSeconds311=0;bool submarineShooting311=false;
     uint8_t submarinePhase313=0;float submarineShootSeconds313=0;bool submarineShooting313=false;
     float projectileVx60=0,projectileVy60=0,projectileAx60=0,projectileAy60=0,projectileAngle60=0;
@@ -77,6 +78,7 @@ struct NativeSourceZombieData
     int32_t sourceStatusLevel=0; // Source Zombie.statusLevel(E0), distinct from current status(2C).
     MiasmaSourceLayer41 collisionLayer41=MiasmaSourceLayer41::Zombie; // Actual source root layer, never inferred from MC.
     float sourceTakeDamageMultiplier41=1,sourceFragileValue41=1,sourceArmor41=0;
+    float sourceHypnoArmor41=0; // Actual previous ArmorBonus3 dictionary value.
     bool sourceFlyArmor41=false; // ArmorBonus4 previous value:0 or-200; overwrite, never stacked.
     bool sourceFragile41=false; // Actual mutable source fields; not native armor or HP deductions.
     uint8_t sourceFirstArmorType41=0,sourceSecondArmorType41=0; // Mutable source enums, independent of HP/native armor.
@@ -94,6 +96,8 @@ struct NativeSourceZombieCursor
 
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
+    if(data.sourceTowards41!=255&&(data.sourceTowards41>1||!FusionUsesSource41Zombie(data.kind)))return false;
+    if(!std::isfinite(data.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceHypnoArmor41!=0))return false;
     if(data.sourceLostBroken41&&data.kind!=95&&data.kind!=96)return false;
     if(!SourceTimeBomb41Valid(data.sourceTimeBomb41))return false;
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||
@@ -135,7 +139,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(snow41&&GetNativeSourceZombieCarrier(data.kind)<0)return false;
     if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:FusionSourcePickaxe41Kind(data.kind)?data.firstArmorStage>(data.kind==58?8:2):snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((SourceGatlingPaper41Kind(data.kind)||data.kind==242||data.kind==59||data.kind==78||FusionDayZombie273RollingFlag41(data.kind)||data.kind==125||data.kind==98||FusionSourceElephant41Kind(data.kind)||FusionSourceIceZombie41Kind(data.kind)||FusionSourceBlackFootball41Kind(data.kind)||data.kind==80||data.kind==82||data.kind==79||data.kind==87||data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
         !std::isfinite(data.originSpeed)||data.originSpeed<kFusionZombieMinimumOriginSpeed||
-        data.originSpeed>(data.sourceSpeedAura41?8.f:(flag41||FusionDayZombie273RollingFlag41(data.kind))?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==125?3*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed)||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
+        (!FusionUsesSource41Zombie(data.kind)&&data.originSpeed>(data.sourceSpeedAura41?8.f:(flag41||FusionDayZombie273RollingFlag41(data.kind))?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==125?3*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed))||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
         bool(data.sourceParentId)!=bool(data.sourceParentToken)||(data.dieWithParent&&!data.sourceParentId))return false;
     if(data.targetEntity==NativeZombieTargetEntity::None)return !data.targetId&&!data.targetGeneration;
     return (data.targetEntity==NativeZombieTargetEntity::Plant||data.targetEntity==NativeZombieTargetEntity::Zombie)&&data.targetId&&data.targetGeneration;
@@ -172,6 +176,14 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
 Zombie* TrySpawnNativeAdventureWaveVariant(Board* board, int nativeType, int row, int wave, bool allowVehicle);
 int GetNativeSourceZombieCarrier(uint16_t kind);
 bool IsNativeSourceZombie(const Zombie* zombie);
+// Facing is independent of allegiance. Existing family state remains the sole
+// receiver where it already owns the real source rotation/turn callbacks.
+bool TryGetNativeSourceFacing41(const Zombie*,bool& right);
+bool NativeSourceFacingRight41(const Zombie*);
+bool SetNativeSourceFacing41(Zombie*,bool right);
+bool SetNativeSourceScared41(Zombie*,float speeder=2.f);
+// Exact effective slot69 refresh only; never routes through armor damage/fall.
+bool RefreshNativeSourceFirstArmorBroken41(Zombie*);
 bool ApplyNativeSourceZombie111Armor(Zombie*,int damage,int& remaining);
 bool UpdateNativeSourceProjectile60(Zombie*);
 Zombie* SpawnNativeSourceProjectile60(Board*,int row,float x,float y,float vx,float vy,float ax,float ay);
@@ -186,6 +198,8 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie);
 // caller must not also execute the native mBodyHealth -= damage statement.
 bool ApplyNativeSourceZombieBodyDamage(Zombie* zombie,int damage);
 bool UpdateNativeSourcePickaxeProgress41(Zombie*,float sourceDigSpeed);
+bool UpdateNativeHypnoPickaxe75Progress41(Zombie*);
+bool RetireAndEmitNativeHypnoFireRow41(Zombie*);
 bool NativeSourcePickaxeBite41(Zombie*);
 bool ApplyNativeSourceNoLimbBody41(Zombie*,int damage);
 int GetNativeSourceZombieBiteDamage(const Zombie* zombie,int nativeDamage);

@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1429,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Travel/SniperPea/StarSniper/StarSniperprefab.prefab",
+  "output": "models/f7a4539d4293af331b633d33",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 35,
+    "4": 35,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 29
+  },
+  "status": "StrictArt",
+  "modelSha256": "50a0c1daa82c122264417e36768cb3b906bbb380be27b90e2ab19690abc5f6ee",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 35,
+  "sprites": 29,
+  "clips": 2,
+  "sourceInputs": 71,
+  "textureLinks": 1,
+  "seconds": 2.189175199950114
+}

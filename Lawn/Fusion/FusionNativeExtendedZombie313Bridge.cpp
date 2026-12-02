@@ -139,6 +139,7 @@ bool Resources(Board* b,uint16_t kind,std::string* e)
     std::vector<uint16_t> models{kind};if(FusionGargantuarOrdinary313Kind(kind)||kind==43||kind==40)models.push_back(37);if(kind==212){models.push_back(213);models.push_back(40);models.push_back(37);}if(kind==43)models.push_back(40);
     for(auto k:models)if(!EnsureNativeSourceZombieVisuals(b,k,e)||!CanQueryNativeSourceZombieRoot273(b,k))return false;
     std::vector<uint16_t> effects;std::vector<uint16_t> sounds;
+    if(kind==121){const uint16_t children[]={36,122,124,123};if(!EnsureNativeSourceZombieClosure280(b,children,e))return false;effects.push_back(11);}
     if(kind==123)effects.push_back(11);
     if(FusionGargantuarOrdinary313Kind(kind)){sounds={8,9,110,111,112,74};}
     if(kind==38||kind==39){if(FusionUsesSource41Zombie(kind)){if(!EnsureNativeNpc41Effect(b,54,e))return false;}else effects={54};sounds={8,9,43,62,63};if(!EnsureNativeSourceAnimatedEffect313(b,20,e))return false;}

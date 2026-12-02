@@ -1,4 +1,5 @@
 #include "FusionNativeZombies.h"
+#include "FusionNativeMoney.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNativeZombiePreflight280.h"
 #include "FusionLateZombie363Rules.h"
@@ -64,12 +65,13 @@ bool RowAllowed358(const Zombie* z,bool creating=false)
 {
  if(!z||!World(z->mBoard)||z->mRow<0||z->mRow>=GetNativeFusionRowCount(z->mBoard))return false;
  if(NativeSourceDryRow353(z->mBoard,z->mRow))return true;
- if(creating||Kind(z)!=45)return false;
+ if(creating)return FusionBungeeShared41Kind(Kind(z))&&FusionUsesSource41Zombie(Kind(z));
+  if(!FusionBungeeShared41Kind(Kind(z)))return false;
  const auto* c=GetNativeContext(z->mBoard);const auto uid=z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z));
  if(!c||!uid||z->mBoard->mZombies.DataArrayTryToGet(uid)!=z)return false;
  const auto found=c->heavyZombies313B.find(uid);
  return found!=c->heavyZombies313B.end()&&found->second.initialized&&
-  found->second.bungee.targetRow==z->mRow&&ValidateFusionHeavyZombie313BView(45,found->second);
+  found->second.bungee.targetRow==z->mRow&&ValidateFusionHeavyZombie313BView(Kind(z),found->second);
 }
 bool Host(const Zombie* z)
 {return z&&World(z->mBoard)&&RowAllowed358(z)&&z->mApp==z->mBoard->mApp&&!z->mNetGhost&&!z->mApp->NetIsClient()&&NativeHeavyZombie313BKind(Kind(z));}
@@ -107,12 +109,18 @@ bool PlantTraits(const Plant* p,FusionHeavy313BPlant& out)
  t.goldPot=t.kind==1137;t.doubleBox=FusionSourcePlantIsDoubleBox313(t.kind);
  t.ladder=p->mBoard->GetLadderAt(t.column,t.row)!=nullptr;out=t;return true;
 }
-bool Contact(Zombie* z,bool attack){if(FusionCatapult343Kind(Kind(z))||Kind(z)==223||Kind(z)==45)return false;return NativeClockOnlyZombieContact309(z,attack);}
+bool Contact(Zombie* z,bool attack){if(FusionCatapult343Kind(Kind(z))||Kind(z)==223||FusionBungeeShared41Kind(Kind(z)))return false;return NativeClockOnlyZombieContact309(z,attack);}
 void Bite(Zombie* z){NativeClockOnlyZombieBite313(z);}
 void Sound(Zombie* z,uint16_t k){if(Playing(z))LawnNet::NetPlaySourceSound284(z->mApp,k,.5f);}
 void FallSound(Zombie* z){if(Playing(z))z->mApp->PlayFoley(FOLEY_ZOMBIE_FALLING);}
 void SourceDie(Zombie* z,int reason)
-{std::string error;if(!CanRetireNativeSourceZombie313(z,reason,&error)||!RetireNativeSourceZombie313(z,reason))Failed(z->mBoard,error.c_str());}
+{auto*b=z->mBoard;auto*app=z->mApp;const auto uid=b->mZombies.DataArrayGetID(z),token=GetNativeSourceZombieData(z)->instanceToken;
+ const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;std::string error;
+ if(CanRetireNativeSourceZombie313(z,reason,&error)&&RetireNativeSourceZombie313(z,reason))return;
+ if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return;
+ z=b->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+ if(z&&!z->mDead&&d&&d->instanceToken==token)if(auto*s=EditNativeHeavyZombie313B(z))s->failed=true;
+ Failed(b,error.empty()?"Heavy313B accepted source death callback failed; no replay":error.c_str());}
 bool Effect(Zombie* z,uint16_t kind,float offset)
 {float x=0,y=0;const bool npc41=kind==54&&(Kind(z)==31||Kind(z)==112)&&FusionUsesSource41Zombie(Kind(z));
  if(!Node(z,"Shadow",x,y)||!(npc41?EnsureNativeNpc41Effect(z->mBoard,kind):EnsureNativeSourceEffect269(z->mBoard,kind)))return false;
@@ -145,9 +153,12 @@ bool Umbrella(Plant* p,Zombie* z)
  // Source checks the UmbrellaLeaf component and actual Animator.speed!=0.
  // Exact source umbrella family: ordinary and its source derived hybrids.
  auto* c=GetNativeContext(p->mBoard);auto* state=EditNativeHeavyZombie313B(z);if(!state||!c)return false;
- state->status=state->bungee.status=24;d->batchMode=0;d->shootSeconds=0;
- auto& pose=c->umbrellaPoses[p->mBoard->mPlants.DataArrayGetID(p)];pose.plantGeneration=p->mBoard->mPlants.DataArrayGetID(p);pose.blocking=true;
- return ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::BlockStart);
+ auto& pose=c->umbrellaPoses[p->mBoard->mPlants.DataArrayGetID(p)];const bool first=!pose.blocking;
+ if(first&&FusionUsesSource41Zombie(Kind(z))&&!LawnNet::NetSourceSound284Ready(z->mApp,106))return false;
+ if(first){if(FusionUsesSource41Zombie(Kind(z)))LawnNet::NetPlaySourceSound284(z->mApp,106,.5f);
+  d->batchMode=0;d->shootSeconds=0;pose.plantGeneration=p->mBoard->mPlants.DataArrayGetID(p);pose.blocking=true;
+  if(!ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::BlockStart))return false;}
+ state->status=state->bungee.status=24;if(Kind(z)==63)state->bungeeBlocked41=true;return true;
 }
 bool MagnetContents(const Plant* p,std::vector<uint16_t>& out)
 {
@@ -195,6 +206,7 @@ bool PrepareEvent(Zombie* z,Event e,std::string* error)
  if(e==Event::Catch){auto* s=EditNativeHeavyZombie313B(z);if(!s)return false;std::vector<FusionHeavy313BPlant> cell;Plant* p=nullptr;while(z->mBoard->mPlants.IterateNext(p))if(!p->mDead&&p->mRow==s->bungee.targetRow&&p->mPlantCol==s->bungee.targetColumn){FusionHeavy313BPlant t;if(!PlantTraits(p,t))return false;cell.push_back(t);}std::vector<uint32_t> candidates;for(const auto& t:cell)if(FusionBungee313BStealable(t,cell))candidates.push_back(t.uid);return PrepareCapture(z,candidates,error);}
  return true;
 }
+#include "FusionNativeGoldBungee63.inc"
 bool Parameters(Zombie* z,FusionSourceGraph313Parameters& p)
 {auto* s=EditNativeHeavyZombie313B(z);return s&&GetNativeHeavyZombie313BParameters(z,*s,GetNativeHeavyZombie313BHooks(),p);}
 bool GraphPreflight(Zombie* z,Event e,std::string* error)
@@ -241,10 +253,12 @@ NativeHeavyZombie313BState* EditNativeHeavyZombie313B(Zombie* z,bool create)
  auto it=c->heavyZombies313B.find(uid);if(it==c->heavyZombies313B.end()){if(!create)return nullptr;it=c->heavyZombies313B.emplace(uid,NativeHeavyZombie313BState{}).first;}return &it->second;
 }
 const NativeHeavyZombie313BState* GetNativeHeavyZombie313B(const Zombie* z){return EditNativeHeavyZombie313B(const_cast<Zombie*>(z));}
+bool PlanNativeGoldBungee63Death41(Zombie*z,FusionSourceDeathBudget319&out,std::string*error){return GoldBungee63Plan(z,out,error);}
+bool PrepareNativeBungee63Delivery41(Zombie*z,uint16_t child,std::string*error){return Bungee63DeliveryReady(z,child,error);}
 const NativeHeavyZombie313BHooks& GetNativeHeavyZombie313BHooks()
 {
  static const NativeHeavyZombie313BHooks h{GraphState,PlantTraits,Node,NativeSourcePoint313,SetNativeSourceAxis313,NativeSourceBounds313,NativeSourceRowLandY313,
-  Contact,Bite,Crash,PrepareEvent,ShotReady,PrepareCapture,Capture,Umbrella,MagnetContents,Sound,FallSound,SourceDie,Effect,LadderPlaced,GoldEvent,GoldUpdate};return h;
+  Contact,Bite,Crash,PrepareEvent,ShotReady,PrepareCapture,Capture,Umbrella,MagnetContents,Sound,FallSound,SourceDie,Effect,LadderPlaced,GoldEvent,GoldUpdate,Bungee63StartDelivery,Bungee63PutZombie};return h;
 }
 const NativeSourceGraph313Hooks& GetNativeHeavyZombie313BGraphHooks()
 {static const NativeSourceGraph313Hooks h{GraphState,Clock,Parameters,GraphPreflight,GraphEvent,RootDelta,MoveRoot,NullReady,Failed};return h;}
@@ -258,7 +272,9 @@ namespace {bool Resources(Board* b,uint16_t kind,std::string* error)
  if(FusionCatapult343Kind(kind)){for(uint16_t id:{43,72,73,77,101})if(!sound(id))return false;}
  if(kind==112&&!sound(40))return false;
  if(FusionPogoShared41Kind(kind)){for(uint16_t id:{64,109})if(!sound(id))return false;}
- if(kind==45){for(uint16_t id:{50,62,122,123,124})if(!sound(id))return false;}
+ if(FusionBungeeShared41Kind(kind)){if(!sound(50)||!sound(62)||(FusionUsesSource41Zombie(kind)&&!sound(106)))return false;
+  for(uint16_t offset=0;offset<3;++offset)if(!sound(uint16_t((FusionUsesSource41Zombie(kind)?146:122)+offset)))return false;}
+ if(kind==63){const uint16_t child[]={121};if(!EnsureNativeSourceZombieClosure280(b,child,error))return false;}
  if(kind==203||kind==223){for(uint16_t id:{3,4,44,66})if(!sound(id))return false;if(kind==203){if(!sound(45)||!sound(46))return false;}else for(uint16_t id:{0,1,2,43,72,73,77})if(!sound(id))return false;}
  if(kind==209){const uint16_t roots[]={30};if(!EnsureNativeSourceZombieClosure280(b,roots,error)||!EnsureNativeSourceEffect269(b,42,error))return false;}
  if(FusionCatapult343Kind(kind)&&!((kind==31||kind==112)&&FusionUsesSource41Zombie(kind)?EnsureNativeNpc41Effect(b,54,error):EnsureNativeSourceEffect269(b,54,error)))return false;
@@ -268,7 +284,7 @@ namespace {bool Resources(Board* b,uint16_t kind,std::string* error)
  if(kind==112&&FusionUsesSource41Zombie(kind)&&!PrepareNativeSourceSuperCherry41(b))return false;
  if((FusionPogoShared41Kind(kind))&&!EnsureNativeSourceEffect269(b,23,error))return false;
  if((kind==203||kind==223)&&!GoldResources(b,kind,error))return false;
- if(kind==45)
+ if(FusionBungeeShared41Kind(kind))
  {if(!GetNativeCapturedPlants314(b)){if(error)*error="Source45 retained-plant presentation cache unavailable";return false;}
   std::vector<FusionHeavy313BPlant> all;Plant* p=nullptr;while(b->mPlants.IterateNext(p)){FusionHeavy313BPlant t;if(!PlantTraits(p,t))return false;all.push_back(t);}
   std::vector<uint32_t> targets;if(!BuildFusionBungee313BCandidates(all,targets))return false;
@@ -294,8 +310,9 @@ bool UpdateNativeHeavyZombie313BActor(Zombie* z)
  if((Kind(z)==28||FusionLadder313BKind(Kind(z)))&&!(z->mBoard->mMainCounter&1))
  {Plant* p=nullptr;while(z->mBoard->mPlants.IterateNext(p))if(!p->mDead&&p->mRow==z->mRow&&NativeSourcePlantColliderEnabled(p)&&GetRectOverlap(z->GetZombieRect(),p->GetPlantRect())>0)
   NativeHeavyZombie313BContact(z,*s,p,GetNativeHeavyZombie313BHooks());}
- const bool handled=UpdateNativeHeavyZombie313B(z,*s,GetNativeHeavyZombie313BHooks(),GetNativeHeavyZombie313BGraphHooks());
- if(Kind(z)==45&&!z->mDead){CapturedMatrix314 matrix;if(CaptureMatrix(z,matrix))if(auto* captures=GetNativeCapturedPlants314(z->mBoard))captures->UpdateOwner(z,matrix);}
+ const Bungee63Ref lifetime(z);const bool handled=UpdateNativeHeavyZombie313B(z,*s,GetNativeHeavyZombie313BHooks(),GetNativeHeavyZombie313BGraphHooks());
+ z=lifetime.Get();if(!z)return handled;s=EditNativeHeavyZombie313B(z);if(!s)return handled;
+ if(FusionBungeeShared41Kind(Kind(z))&&!z->mDead){CapturedMatrix314 matrix;if(CaptureMatrix(z,matrix))if(auto* captures=GetNativeCapturedPlants314(z->mBoard))captures->UpdateOwner(z,matrix);}
  if(s->failed)Failed(z->mBoard,"Heavy313B source callback/preflight failed");return handled;
 }
 bool GetNativeHeavyGold313BView(const Zombie* z,FusionHeavyGold313BView& out)
@@ -311,7 +328,7 @@ bool AdoptNativeHeavyZombie313B(Zombie* z,const FusionHeavyZombie313BView& view,
  NativeHeavyZombie313BState next;static_cast<FusionHeavyZombie313BView&>(next)=view;next.gold.status=gold.status;next.gold.firstStage=gold.firstStage;next.gold.secondStage=gold.secondStage;next.initialized=true;c->heavyZombies313B[uid]=std::move(next);return true;
 }
 bool BeginNativeHeavyZombie313BActorDeath(Zombie* z)
-{if(Kind(z)==223)return RetireNativeSourceZombie313(z,2);if(Kind(z)==45)return RetireNativeSourceZombie313(z,1);auto* s=EditNativeHeavyZombie313B(z);return s&&BeginNativeHeavyZombie313BDeath(z,*s,GetNativeHeavyZombie313BHooks());}
+{if(Kind(z)==223)return RetireNativeSourceZombie313(z,2);if(FusionBungeeShared41Kind(Kind(z)))return RetireNativeSourceZombie313(z,1);auto* s=EditNativeHeavyZombie313B(z);return s&&BeginNativeHeavyZombie313BDeath(z,*s,GetNativeHeavyZombie313BHooks());}
 bool NativeHeavyZombie313BActorContact(Zombie* z,Plant* p)
 {auto* s=EditNativeHeavyZombie313B(z);return s&&NativeHeavyZombie313BContact(z,*s,p,GetNativeHeavyZombie313BHooks());}
 bool NativeHeavyZombie313BActorLoseObject(Zombie* z,int reason)
@@ -331,7 +348,7 @@ bool NativeHeavyZombie313BActorCaltrop(Zombie* z)
 bool NativeHeavyZombie313BActorHeadLost(Zombie* z)
 {if(FusionJackboxJump41Kind(Kind(z)))return NativeJackboxJumpHeadLost41(z);const auto k=Kind(z);if(!FusionPogoShared41Kind(k))return false;if(Playing(z)){float x=0,y=0,low=0,high=0,top=0;if(NativeSourcePoint313(z,"axis",x,y)&&NativeSourceBounds313(z->mBoard,low,high,top)){high-=2.2f;SetNativeSourceAxis313(z,x>high?x:(std::min)(x+1,high),y);}}return true;}
 bool NativeHeavyZombie313BRejectStatus(const Zombie* z,bool mc,bool knock,bool freeze)
-{const auto* s=GetNativeHeavyZombie313B(z);const auto k=Kind(z);if(!s)return false;if(k==223)return FusionGoldBoss269RejectStatus(s->gold.status,mc,knock,freeze);if(k==203)return freeze&&s->gold.status==5;if(k==45)return knock;return false;}
+{const auto* s=GetNativeHeavyZombie313B(z);const auto k=Kind(z);if(!s)return false;if(k==223)return FusionGoldBoss269RejectStatus(s->gold.status,mc,knock,freeze);if(k==203)return freeze&&s->gold.status==5;if(FusionBungeeShared41Kind(k))return knock;return false;}
 bool NativeHeavyZombie313BRejectCold(const Zombie* z)
 {const auto* s=GetNativeHeavyZombie313B(z);return s&&Kind(z)==28&&!FusionMiner313BCanCold(s->status);}
 bool ApplyNativeHeavyFreeze313B(Zombie* z,int ticks)
@@ -342,7 +359,14 @@ int ResolveNativeHeavyDamage313B(const Zombie* z,int damage){return Kind(z)==223
 bool ApplyNativeHeavyTakeDamage313B(Zombie* z,int damage,int type)
 {const auto k=Kind(z);if(k!=203&&k!=223)return false;if(Playing(z)&&!GoldDamage(z,damage,type,false,nullptr))Failed(z->mBoard,"Gold313B source damage callback refused");return true;}
 bool ApplyNativeHeavyBodyDamage313B(Zombie* z,int damage,unsigned)
-{const auto k=Kind(z);if(FusionDrownCatapult343Kind(k)){auto* s=EditNativeHeavyZombie313B(z);return !Playing(z)||!s||ApplyNativeDrownCatapult343Body(z,*s,damage,GetNativeHeavyZombie313BHooks());}if(FusionCatapult343Kind(k))return ApplyNativeCatapult313BBodyDamage(z,damage,GetNativeHeavyZombie313BHooks());if(k!=203&&k!=223)return false;const auto* s=GetNativeHeavyZombie313B(z);return !s||!Playing(z)||s->gold.status!=6;}
+{const auto k=Kind(z);if(FusionBungeeShared41Kind(k)){if(!Playing(z)||damage<0)return true;auto*d=GetNativeSourceZombieData(z);float after=0;int projected=0;
+  if(d&&TryApplyFusionZombieBodyDamage(k,d->health,damage,after,projected)){
+   if(k==63&&after<=0){const auto*s=GetNativeHeavyZombie313B(z);if(!s)return true;FusionSourceDeathBudget319 extra;
+    if(d->health>0&&!s->bungee.setZombie&&!s->bungeeSummoned41&&!s->bungeeBlocked41&&!z->mMindControlled)extra.coins=7;
+    const uint32_t ids[]={z->mBoard->mZombies.DataArrayGetID(z)};
+    if(!CanRetireNativeSourceZombieBatch313(z->mBoard,ids,0,extra,nullptr)){Failed(z->mBoard,"Source63 lethal body/death capacity unavailable before debit");return true;}}
+   d->health=after;z->mBodyHealth=NativeSourceZombieLivenessHealth(after);}return true;}
+ if(FusionDrownCatapult343Kind(k)){auto* s=EditNativeHeavyZombie313B(z);return !Playing(z)||!s||ApplyNativeDrownCatapult343Body(z,*s,damage,GetNativeHeavyZombie313BHooks());}if(FusionCatapult343Kind(k))return ApplyNativeCatapult313BBodyDamage(z,damage,GetNativeHeavyZombie313BHooks());if(k!=203&&k!=223)return false;const auto* s=GetNativeHeavyZombie313B(z);return !s||!Playing(z)||s->gold.status!=6;}
 bool ApplyNativeHeavyArmorDamage313B(Zombie* z,bool first,int damage,int& overflow)
 {
  const auto k=Kind(z);if(!NativeHeavyZombie313BKind(k))return false;if(!Playing(z)||damage<0){overflow=0;return true;}
@@ -366,11 +390,12 @@ bool CanApplyNativeHeavyCharred313B(Zombie* z,int raw,bool fix,std::string* erro
 bool ApplyNativeHeavyCharred313B(Zombie* z,int raw,bool fix)
 {int resolved=0;return UsesNativeHeavyCharred313B(z)&&Playing(z)&&ResolveNativeSourceBaseDamage315(z,raw,fix,resolved)&&GoldDamage(z,resolved,10,false,nullptr);}
 bool CanRetireNativeHeavyZombie313B(Zombie* z,int reason,std::string* error)
-{if(!Host(z))return false;const auto k=Kind(z);if(k==209)return CanRetireNativeLate363(z,reason,error);if(k==203||k==223)return GoldCanRetire(z,error);if(k==335&&!CanEmitNativeDrownpult335Death(z,error))return false;if(FusionCatapult343Kind(k))return (k==31||k==112)&&FusionUsesSource41Zombie(k)?EnsureNativeNpc41Effect(z->mBoard,54,error):EnsureNativeSourceEffect269(z->mBoard,54,error);return true;}
+{if(!Host(z))return false;const auto k=Kind(z);if(k==63){FusionSourceDeathBudget319 peak;return GoldBungee63Plan(z,peak,error)&&CanAllocateNativeSourceBudget319(z->mBoard,peak,error);}
+ if(k==209)return CanRetireNativeLate363(z,reason,error);if(k==203||k==223)return GoldCanRetire(z,error);if(k==335&&!CanEmitNativeDrownpult335Death(z,error))return false;if(FusionCatapult343Kind(k))return (k==31||k==112)&&FusionUsesSource41Zombie(k)?EnsureNativeNpc41Effect(z->mBoard,54,error):EnsureNativeSourceEffect269(z->mBoard,54,error);return true;}
 bool BeforeRetireNativeHeavyZombie313B(Zombie* z,int reason)
-{if(!CanRetireNativeHeavyZombie313B(z,reason))return false;const auto k=Kind(z);if(k==209&&!BeforeRetireNativeLate363(z,reason))return false;if((k==203||k==223)&&!GoldBeforeRetire(z))return false;if(FusionCatapult343Kind(k)&&!Effect(z,54,.6f))return false;if(k==335&&!EmitNativeDrownpult335Death(z))return false;return true;}
+{if(!CanRetireNativeHeavyZombie313B(z,reason))return false;const auto k=Kind(z);if(k==63&&!GoldBungee63Death(z))return false;if(k==209&&!BeforeRetireNativeLate363(z,reason))return false;if((k==203||k==223)&&!GoldBeforeRetire(z))return false;if(FusionCatapult343Kind(k)&&!Effect(z,54,.6f))return false;if(k==335&&!EmitNativeDrownpult335Death(z))return false;return true;}
 bool RetireNativeHeavyZombie313B(Zombie* z,int reason)
 {if(!BeforeRetireNativeHeavyZombie313B(z,reason))return false;z->mDroppedLoot=true;z->DieNoLoot();return true;}
 bool GetNativeHeavyZombie313BSemantics(const Zombie* z,int& status,bool& before,bool& collider,bool& flip)
-{const auto* s=GetNativeHeavyZombie313B(z);const auto* d=GetNativeSourceZombieData(z);if(!s||!d)return false;status=(d->kind==203||d->kind==223)?s->gold.status:s->status;before=d->beforeDying;collider=!s->caltropDying&&!(d->kind==45&&s->status==24);flip=z->mMindControlled!=s->lookBack;return true;}
+{const auto* s=GetNativeHeavyZombie313B(z);const auto* d=GetNativeSourceZombieData(z);if(!s||!d)return false;status=(d->kind==203||d->kind==223)?s->gold.status:s->status;before=d->beforeDying;collider=!s->caltropDying&&!(FusionBungeeShared41Kind(d->kind)&&s->status==24);flip=z->mMindControlled!=s->lookBack;return true;}
 }

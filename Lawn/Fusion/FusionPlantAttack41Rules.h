@@ -2,6 +2,7 @@
 #include <array>
 #include <cstdint>
 #include <vector>
+#include <optional>
 namespace LawnFusion
 {
 enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425 };
@@ -20,18 +21,27 @@ struct SourceShooterParent41State
 {
     float dreamTime=0;int32_t onShootTimes=0;float fastShootTimer=0;bool fastShoot=false;
 };
+// One real async waiter. Refresh retains its outstanding wait when its source
+// deadline is overwritten; a stack waiter subtracts its original value once.
+struct SourceTempDamage41Waiter
+{
+    uint8_t key=0;float value=0,remaining=0,refreshDeadline=0;
+    bool refresh=false;int32_t initialNativeTick=0,deadlineWrittenTick=0;
+};
 struct SourcePlantAttack41State
 {
     SourcePlantAttack41Policy policy=SourcePlantAttack41Policy::Unbound;
     int baseDamage=0,damage=0;
     float interval=0,speedAdder=0,attributeSpeed=0,countdown=0;
+    float cherryFastRemaining106=0; // Effect106: one +.5 attack-only contribution, refreshed5s lease.
     float externalSpeed=0; // Actual external AddSpeed contributions, independent of keySelf.
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,5> damageEntries{}; // Actual insertion order: keys54/48/27/18/31.
+    std::array<SourceAttackContribution41,8> damageEntries{}; // Actual insertion order; keys0/15/55 extend54/48/27/18/31.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
+    std::vector<SourceTempDamage41Waiter> tempDamage41; // Same canonical attack state; canceled with actual owner destruction.
     std::vector<float> jalaRemaining; // Each entry is one independent +.5 contribution.
     std::vector<float> sunRepairRemaining31; // Independent30s +.1 callbacks; preserve accumulated f32 residue.
 };
@@ -44,10 +54,16 @@ struct SourceAttackEmission41
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State&);
 bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy,int baseDamage,float interval,float countdown,SourcePlantAttack41State&);
 bool TryAddSourcePlantSpeed41(SourcePlantAttack41State&,float);
+bool TrySetSourceCherryFastShoot106_41(SourcePlantAttack41State&);
+bool TryStepSourceCherryFastShoot106_41(SourcePlantAttack41State&,float);
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
 bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State&);
 bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State&,int32_t effectCount);
 bool TryAssignSourcePlantDamage41(SourcePlantAttack41State&,int value);
+// Exact newly bound keys0/15/55; existing specialized key owners remain intact.
+bool TryModifySourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,bool add=false,std::optional<float> maximum={});
+bool TryModifyTempSourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,float seconds,bool stack,int32_t nativeTick);
+bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick);
 bool TrySource1425Shot41(SourcePlantAttack41State&,SourceAttackEmission41&);
 bool TrySource1425Scared41(SourcePlantAttack41State&);
 bool TrySourceMutableAttackReenabled41(SourcePlantAttack41State&); // ActualTryBeActive154->1E8, noRNG.

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1441,
+  "role": "preview",
+  "prefab": "Resources/Plants/Squash/StarSquash/StarSquashpreview.prefab",
+  "output": "models/4bfa01cfaeaa84cddd89fc47",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "34c3db7da6c9a042ca54d02c0d05d75cf45772b75cf7a9ac73c5c49685393dd8",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.16772920009680092
+}

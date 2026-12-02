@@ -5,6 +5,7 @@
 #define LAWN_FUSION_NATIVE_SHOOTER_TIMING_H
 
 #include "FusionShooterTiming.h"
+#include <optional>
 class Plant;
 class Board;
 
@@ -30,6 +31,11 @@ bool SetNativeSourceAttackModifier27_41(Plant*,float value);
 bool GrowNativeSourceSeaShroom41(Plant*);
 bool SetNativeSourceImitateWheat18_41(Plant*,int32_t count);
 bool SetNativeSourceAttackDamage41(Plant*,int value);
+bool ModifyNativeSourcePlantDamage41(Plant*,uint8_t key,float value,bool add=false,std::optional<float> maximum={});
+bool ModifyTempNativeSourcePlantDamage41(Plant*,uint8_t key,float value,float seconds,bool stack=true);
+// Once from canonical host Board phase BEFORE Plant.Update/held/disabled returns.
+// UniTask cancellation is owner destruction, not disabled Animator or Glove.
+void UpdateNativeSourcePlantDamageModifiers41(Board*);
 bool PrepareNativeSource930Shot41(Plant*,SourceAttackEmission41&);
 bool PrepareNativeSource1425Shot41(Plant*,SourceAttackEmission41&);
 bool ApplyNativeSource1425Scared41(Plant*);

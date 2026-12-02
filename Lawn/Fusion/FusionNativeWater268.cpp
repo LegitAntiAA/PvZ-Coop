@@ -1,5 +1,6 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeWater268.h"
+#include "FusionNativeLobber.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeZombieVisual.h"
@@ -156,6 +157,11 @@ bool SourceTrackImpact41(Projectile* p,Zombie* z)
  z=key.board->mZombies.DataArrayTryToGet(zuid);zd=z?GetNativeSourceZombieData(z):nullptr;
  if(z&&z->mNetId==zid&&zd&&zd->instanceToken==token&&QueryNativeSource41ArmorFacts(z,facts)&&TryPlanGarlic177ImpactSound41(zd->kind,facts,sound))
   for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(key.app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1.f);
+ if(key.Same()&&data.kind==37&&data.sourceFromType41==1488){
+  z=key.board->mZombies.DataArrayTryToGet(zuid);zd=GetNativeSourceZombieData(z);
+  if(z&&!z->mDead&&z->mNetId==zid&&zd&&zd->instanceToken==token&&GetNativeFusionZombieStatus(z)==10)
+   (void)ApplyNativeSource41ZombieBeSmall(z,.7f);
+ }
  // These finite roots have maxHitCount1. 34/35 explicitly Die,37 retires in base trigger.
  if((p=key.P()))p->Die();return true;
 }
@@ -202,7 +208,7 @@ bool UpdateSourceTrack41(Projectile* p)
    if(!SourceTrackSearch41(z)){z=SourceTrackNearest41(p);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;}
    if(z){float x=0,y=0,cx=0,cy=0;if(!SourceTrackRoot41(z,x,y,cx,cy))return true;
     p->mRotation=float(std::atan2(-(cy-p->mPosY-20)/py,(cx-p->mPosX-20)/kFusionBasePixelsX));}}
-  const double speed=d->sourceMovingWay41==3?5:6;
+  const double speed=d->sourceMovingWay41==3&&d->sourceFromType41!=1488?5:6;
   p->mVelX=float(std::cos(p->mRotation)*speed*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(p->mRotation)*speed*py*.01);
  }
  p->mShadowY=p->mPosY+20+float(.7*py); // Shared4468C0 -> SetShadowBelowBullet(-.7).
@@ -464,7 +470,7 @@ Projectile* SpawnSourceTrack41(Plant* source,uint16_t kind,int row,int raw,float
  if(!AttachNativeTravelProjectile369(source,p,data)){p->Die();return nullptr;}
  p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mVelZ=p->mAccZ=0;p->mRotation=angle;p->mShadowY=y;
  p->mTargetZombieID=ZOMBIEID_NULL;p->mRotationSpeed=0;
- const float speed=way==3?5.f:6.f;p->mVelX=float(std::cos(angle)*speed*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(angle)*speed*GetNativeFusionPixelsY(b)*.01);
+ const float speed=way==3&&pd->kind!=1488?5.f:6.f;p->mVelX=float(std::cos(angle)*speed*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(angle)*speed*GetNativeFusionPixelsY(b)*.01);
  p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
 }
 }

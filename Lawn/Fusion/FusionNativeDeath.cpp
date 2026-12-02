@@ -1,4 +1,4 @@
-﻿#include "FusionNativeEffects269.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeSummonPlants269.h"
@@ -198,6 +198,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     NativeStar269PlantRemoving(plant,FusionDeathReasonHasEffects(sourceReason)?sourceReason:255);
     NativeDoom269PlantRemoving(plant,sourceReason);
     if (plant) NativeEquipmentPlantRemoving(plant,sourceReason);
+    if(NativeSourceSquashLeafRemoving41(plant,sourceReason))return;
     if (!FusionDeathReasonHasEffects(sourceReason) || !plant || !HostGameplay(plant->mBoard)) return;
     NativeWater268PlantRemoving(plant,sourceReason);
     NativeExtras268PlantRemoving(plant,sourceReason);

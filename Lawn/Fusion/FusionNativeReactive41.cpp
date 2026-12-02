@@ -1,4 +1,4 @@
-﻿#include "FusionNativeEffects269.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativePortal41.h"
@@ -10,6 +10,8 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeEquipment.h"
+#include "FusionNativeJackbox309Bridge.h"
 #include "FusionReactiveContact41Geometry.generated.h"
 #include "FusionNative.h"
 #include "FusionNativeAttributeClock41.h"
@@ -314,6 +316,7 @@ bool InitializeNativeReactiveBlast41(Plant* p) {
  if(p->mNetGhost||p->mApp->NetIsClient())return true;
  return NativeSourceDamage41WorldSupported(p->mBoard)&&InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f);
 }
+#include "FusionSourceDoomLeaf41.inc"
 bool ApplyNativeReactiveBlast41(Plant* p) {
  const auto* d=GetNativePlantData(p);
  if(!d||!FusionUsesSource41Plant(d->kind)||!SourceReactive41BlastKind(d->kind))return false;
@@ -321,6 +324,7 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  SourceAttack41View attack;if(!QueryNativeSourceAttack41(p,attack))return true;
  auto* b=p->mBoard;World world(b);const int row=p->mRow,col=p->mPlantCol;
+ if(SourceDoomLeaf41Kind(key.kind))return ApplySourceDoomLeaf41(p,key,attack.damage);
  if(SourceBombExtra41Kind(key.kind)){ApplyBombExtra41(p);return true;}
  if(key.kind==2) {
   float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;y-=float(.5*GetNativeFusionPixelsY(b));

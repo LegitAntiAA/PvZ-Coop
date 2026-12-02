@@ -7,7 +7,7 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
 {
     uint8_t policy=uint8_t(s.policy);io.U8(policy);if constexpr(Reading)s.policy=SourcePlantAttack41Policy(policy);
     io.I32(s.baseDamage);io.I32(s.damage);
-    io.F32(s.interval);io.F32(s.speedAdder);io.F32(s.attributeSpeed);io.F32(s.countdown);io.F32(s.externalSpeed);
+    io.F32(s.interval);io.F32(s.speedAdder);io.F32(s.attributeSpeed);io.F32(s.countdown);io.F32(s.externalSpeed);io.F32(s.cherryFastRemaining106);
     io.Bool(s.shootSpeedWritten);io.F32(s.shootSpeed);
     io.Bool(s.selfSpeedPresent);io.F32(s.selfSpeed);io.U8(s.damageCount);
     for(auto& e:s.damageEntries){io.U8(e.key);io.F32(e.value);}
@@ -19,6 +19,10 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
     uint16_t repairCount=uint16_t(s.sunRepairRemaining31.size());io.U16(repairCount);if(!io.valid)return;
     if constexpr(Reading){if(size_t(repairCount)>io.b.Remaining()/4){io.valid=false;return;}s.sunRepairRemaining31.resize(repairCount);}
     for(auto& remaining:s.sunRepairRemaining31)io.F32(remaining);
+    if(s.tempDamage41.size()>65535){io.valid=false;return;}
+    uint16_t tempCount=uint16_t(s.tempDamage41.size());io.U16(tempCount);if(!io.valid)return;
+    if constexpr(Reading){if(size_t(tempCount)>io.b.Remaining()/22){io.valid=false;return;}s.tempDamage41.resize(tempCount);}
+    for(auto& w:s.tempDamage41){io.U8(w.key);io.F32(w.value);io.F32(w.remaining);io.F32(w.refreshDeadline);io.Bool(w.refresh);io.I32(w.initialNativeTick);io.I32(w.deadlineWrittenTick);}
     auto& t=s.timeline;io.Bool(t.ready);
     uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
     io.U8(phase);io.U32(t.loops);io.F32(t.seconds);

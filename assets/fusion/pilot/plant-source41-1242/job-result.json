@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1242,
+  "role": "runtime",
+  "prefab": "Resources/Plants/DoomShroom/JackboxDoom/JackboxDoomprefab.prefab",
+  "output": "models/446f7fff954703039949286e",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 6,
+    "4": 6,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 5
+  },
+  "status": "StrictArt",
+  "modelSha256": "de2c8bbaab21fc30c154b4fa653025443a8d83b57ab384ce5ac6532550ede5a7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 6,
+  "sprites": 5,
+  "clips": 2,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 0.5013115999754518
+}

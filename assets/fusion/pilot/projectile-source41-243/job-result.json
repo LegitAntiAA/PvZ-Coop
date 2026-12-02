@@ -1,0 +1,76 @@
+{
+  "id": 243,
+  "enumName": "Bullet_star_ice",
+  "binding": {
+    "id": 243,
+    "enumName": "Bullet_star_ice",
+    "resourceKey": "Bullet/Prefabs/Bullet_star_ice",
+    "sourceLoaderVA": "0x180746640",
+    "status": "Bound",
+    "artReady": false,
+    "behaviorReady": false,
+    "prefab": "Resources/bullet/prefabs/Bullet_star_ice.prefab",
+    "prefabSha256": "7c8b0eb0e770af20bfd46ef6173cbc161383cc475543dbf7312cf80e5d2c13c5",
+    "prefabGuid": "499e160de9a276448bdfbf7fe9555121",
+    "rootBindings": [
+      {
+        "className": "Bullet_star_ice",
+        "parentClass": "Bullet_star",
+        "scriptGuid": "93fc9c9b32ad26d8eeafee3c0451b07f",
+        "script": "Scripts/Assembly-CSharp/Bullet_star_ice.cs",
+        "scriptSha256": "e1615f3f4ce47e52d6aa44f159767ac3cb1f61b467903b136421589a4aaaaf8c",
+        "scriptMetaSha256": "12a0e30e4270636b9edb100e7851d83e4898ebecfc191b3ecbb550b9c66f9717",
+        "componentFileId": 114099118695303065,
+        "rootGameObjectFileId": 1709254077376921,
+        "lineage": [
+          "Bullet_star_ice",
+          "Bullet_star",
+          "Bullet"
+        ]
+      }
+    ]
+  },
+  "output": "models/243",
+  "nativeReady": false,
+  "initializerCoverage": "Not assessed",
+  "compiledShaderParity": "Not assessed",
+  "status": "DeferredPS",
+  "modelSha256": "469a52005c95fc40cdea4cdcc20bc7a9fc62cb9758fc4c3feaa9855cf08e7190",
+  "nodes": 4,
+  "sprites": 2,
+  "ignoredBindings": [],
+  "deferredComponents": [
+    198,
+    199
+  ],
+  "states": [],
+  "clips": [],
+  "rootNodes": [
+    {
+      "name": "Bullet_star_ice",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      }
+    }
+  ],
+  "embeddedParticleProof": null,
+  "sourceInputs": 9,
+  "seconds": 0.060731800040230155
+}

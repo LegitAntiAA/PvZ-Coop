@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1351,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Squash/SunSquash/SunSquashprefab.prefab",
+  "output": "models/240322a7bb5483e914191381",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 11,
+    "4": 11,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 10
+  },
+  "status": "StrictArt",
+  "modelSha256": "d45523c0e4945cf8b5a4ec499392f16030a2837c09f6926a215783c9b79ad19d",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 11,
+  "sprites": 10,
+  "clips": 6,
+  "sourceInputs": 39,
+  "textureLinks": 1,
+  "seconds": 1.8728459000121802
+}

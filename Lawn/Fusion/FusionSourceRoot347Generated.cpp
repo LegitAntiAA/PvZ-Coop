@@ -1,5 +1,6 @@
 #include "FusionExtendedZombie347Rules.h"
 #include "FusionSourceGraph313.h"
+#include "FusionSourceRoot313.h"
 #include <cmath>
 #include <limits>
 namespace LawnFusion { const FusionSourceGraph313* FindFusionSourceGraph347(uint16_t); namespace {
@@ -54,8 +55,13 @@ static const Key lostsnow96_root1[]={{0.0,0.0,0.0,0.59999996},{1.0,0.59999996,0.
 static const Key lostsnow96_root2[]={{0.0,0.0,0.0,-2.3999999},{1.0,-2.3999999,-2.4000008,0.0}};
 static const Key waterbox239_root1[]={{0.0,1.3935484,0.0,-5.9096775},{1.0,-4.516129,-5.9096775,0.0}};
 static const Key blackbox253_root1[]={{0.0,0.30499998,0.0,-std::numeric_limits<float>::infinity()},{0.083333336,0.30499998,0.0,0.0},{0.6666667,0.11666666,-8.1346165e-08,-std::numeric_limits<float>::infinity()},{0.75,0.11666666,0.0,0.0},{1.5,-0.0074999994,6.7055225e-08,0.0}};
+static const Key hypick75_root1[]={{0.0,0.0,0.0,-0.34142858},{0.5833333,-0.19916666,-0.19071427,-0.19071425},{0.6666667,-0.20249999,-0.117500015,-0.11749998},{1.0,-0.26749998,-0.29374996,-0.29374996},{1.3333334,-0.3983333,-0.43125007,-0.43125007},{1.6666666,-0.555,-0.38375014,-0.38375002},{2.0,-0.65416664,-0.21624987,-0.21624997},{2.3333333,-0.69916666,-0.18812495,-0.18812495},{3.0,-0.8599999,-0.24124981,0.0}};
+static const Key hypick75_root5[]={{0.0,0.0,0.0,-0.82379997},{1.3333334,-1.0984,-0.8237996,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 19201:c={hypick75_root1,9,1.25,3.0,true};return true;
+case 19205:c={hypick75_root5,2,1.25,1.35,true};return true;
+
 case 64769:c={blackbox253_root1,5,1.2,1.5,true};return true;
 
 case 61185:c={waterbox239_root1,2,0.31,1.0,true};return true;
@@ -116,5 +122,5 @@ case 56579: c={k221_3,2,0.3,4.1666665,true};return true;
 case 57346: c={k224_2,3,0.4,2.5166667,true};return true;
 default:return false;}}
 }
-bool SourceRootDelta347(uint16_t kind,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out){const auto* g=FindFusionSourceGraph347(kind);if(!g||state>=g->stateCount||!FusionSourceGraph313CursorValid(g->states[state],a)||!FusionSourceGraph313CursorValid(g->states[state],b)||b.loop<a.loop||(b.loop==a.loop&&b.seconds<a.seconds))return false;Curve c;if(!CurveFor(kind,state,c)){out=0;return true;}const double d=(double(b.loop-a.loop)*(Sample(c,c.duration)-Sample(c,0))+Sample(c,b.seconds)-Sample(c,a.seconds))*c.scale;if(!std::isfinite(d))return false;out=d;return true;}
+bool SourceRootDelta347(uint16_t kind,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out){if(kind==89||kind==90)return SourceRootDelta313(40,state,a,b,out);const auto* g=FindFusionSourceGraph347(kind);if(!g||state>=g->stateCount||!FusionSourceGraph313CursorValid(g->states[state],a)||!FusionSourceGraph313CursorValid(g->states[state],b)||b.loop<a.loop||(b.loop==a.loop&&b.seconds<a.seconds))return false;Curve c;if(!CurveFor(kind,state,c)){out=0;return true;}const double d=(double(b.loop-a.loop)*(Sample(c,c.duration)-Sample(c,0))+Sample(c,b.seconds)-Sample(c,a.seconds))*c.scale;if(!std::isfinite(d))return false;out=d;return true;}
 }

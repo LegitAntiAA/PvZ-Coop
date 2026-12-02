@@ -1,4 +1,4 @@
-#include "FusionTravelBuff360Rules.h"
+﻿#include "FusionTravelBuff360Rules.h"
 #ifndef LAWN_FUSION_NATIVE_WIRE_H
 #define LAWN_FUSION_NATIVE_WIRE_H
 
@@ -15,7 +15,7 @@ namespace LawnNet { class NetBuffer; }
 
 namespace LawnFusion
 {
-constexpr uint16_t kNativeFusionSnapshotVersion=41;
+constexpr uint16_t kNativeFusionSnapshotVersion=42;
 constexpr size_t kNativeFusionSnapshotHeaderBytes=24;
 constexpr size_t kNativeFusionSnapshotMaximumDecodedBytes=2*1024*1024;
 

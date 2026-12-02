@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1380,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Pot/HypnoPot/HypnoPotprefab.prefab",
+  "output": "models/a72154d627ae74fe7bba37cd",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 9,
+    "4": 9,
+    "95": 1,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "212": 6
+  },
+  "status": "StrictArt",
+  "modelSha256": "e085b4a8ce238b981f5b80e4990027920079e9c31e1352bbff718d8fcc781520",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 9,
+  "sprites": 6,
+  "clips": 1,
+  "sourceInputs": 21,
+  "textureLinks": 1,
+  "seconds": 0.17637260002084076
+}

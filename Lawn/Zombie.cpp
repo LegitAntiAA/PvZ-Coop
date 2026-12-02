@@ -90,7 +90,7 @@ bool IsNativeZombie313(const Zombie* z)
 bool GetNativeZombie313Semantics(const Zombie* z,NativeZombie313Semantics& out)
 {
  if(!z||!IsNativeZombie313(z))return false;const auto* d=GetNativeSourceZombieData(z);NativeZombie313Semantics v;v.kind=d->kind;v.beforeDying=d->beforeDying;
- if(FusionBoss361Kind(v.kind)){if(!GetNativeBoss361Semantics(z,v.status,v.colliderEnabled))return false;v.ownBodyDamage=true;v.rootFlip=z->mMindControlled;}
+ if(FusionBoss361Kind(v.kind)){if(!GetNativeBoss361Semantics(z,v.status,v.colliderEnabled))return false;v.ownBodyDamage=true;v.rootFlip=NativeSourceFacingRight41(z);}
  else if(FusionWaterZombie313Kind(v.kind))
  {if(!GetNativeWaterZombie313Semantics(z,v.status,v.beforeDying,v.colliderEnabled,v.inWater,v.rootFlip))return false;v.submerged=v.kind==17&&v.status==7;v.offGround=(v.kind==19||v.kind==27)&&v.status==9;v.ownBodyDamage=v.kind==16;}
  else if(NativeHeavyZombie313BKind(v.kind))
@@ -6455,6 +6455,7 @@ void Zombie::DrawZombie(Graphics* g, const ZombieDrawPosition& theDrawPos)
 //0x52BEE0
 bool Zombie::IsWalkingBackwards()
 {
+    bool sourceRight=false;if(LawnFusion::TryGetNativeSourceFacing41(this,sourceRight))return sourceRight;
     if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&d->kind==59&&LawnFusion::FusionUsesSource41Zombie(59)&&d->sourcePaperReturning59)return true;
     LawnFusion::NativeZombie313Semantics source313;if(LawnFusion::GetNativeZombie313Semantics(this,source313))return source313.rootFlip;
     if (mMindControlled)
@@ -8878,6 +8879,7 @@ void Zombie::StartMindControlled()
     if(!mMindControlled)LawnFusion::RetireNativeSourceAdventureEnemy273(this);
     mApp->PlaySample(SOUND_MINDCONTROLLED);
     SetMindControlled(true);
+    if(LawnFusion::HasNativeSource41Controls(this))(void)LawnFusion::SetNativeSourceFacing41(this,true);
     if(auto* source=LawnFusion::GetNativeSourceZombieData(this))source->collisionLayer41=LawnFusion::MiasmaSourceLayer41::Plant;
     mLastPortalX = -1;
 

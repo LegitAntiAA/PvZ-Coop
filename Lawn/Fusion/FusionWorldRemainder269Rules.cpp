@@ -42,6 +42,11 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
 {
     if(!s.instanceToken||s.ageTicks<0||s.nextShotAge<0||!std::isfinite(s.targetX)||!std::isfinite(s.targetY)||
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
+    if(s.sourceSniperMeteorite41){if(s.family!=NativeWorldRemainder269Family::Meteorite||s.type!=0||s.sun||s.sourceMeteoriteFromType41!=1429||s.parentDamage<0||s.parentDamage>(std::numeric_limits<int>::max)()/18)return false;}
+    else if(s.sourceMeteoriteFromType41!=-1)return false;
+    if(s.family==NativeWorldRemainder269Family::Radiation41)
+        return SourceRadiation41Valid(s.radiation41)&&!s.parent.id&&!s.parent.token&&!s.targetX&&!s.targetY&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&!s.type&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41;
+    if(!SourceRadiation41Fresh(s.radiation41))return false;
     if(s.family==NativeWorldRemainder269Family::JumpSun41)
     {
         if(s.parent.id||s.parent.token||s.parentDamage<0||s.nextShotAge||s.targetX||s.targetY||s.shots||s.type||s.ready||s.sun||
@@ -57,7 +62,7 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
             (s.ready||(!s.shots&&s.nextShotAge<=s.ageTicks));
     }
     if(s.family==NativeWorldRemainder269Family::Meteorite)
-        return !s.parent.id&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&!s.ready&&s.targetX==0&&
+        return !s.parent.id&&(!s.parentDamage||s.sourceSniperMeteorite41)&&!s.nextShotAge&&!s.shots&&!s.ready&&s.targetX==0&&
             (s.type==0||s.type==1||s.type==2||s.type==5);
     return false;
 }

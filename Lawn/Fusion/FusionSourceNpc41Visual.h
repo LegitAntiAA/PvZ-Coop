@@ -159,6 +159,11 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {315,"zombie-source41-315","Resources/zombies/_prefab/Drown_a.prefab","d2967465f4b97061527ad6d7772100c2ae17266de799cc250b4ccfb568de537e",0,true,true},
     {316,"zombie-source41-316","Resources/zombies/_prefab/Drown_b.prefab","ebba1a2b0712325b0c92cc3590c5a2504773bd4028295ae1a3cf32d0158ccf26",0,true,true},
     {317,"zombie-source41-317","Resources/zombies/_prefab/Drown_c.prefab","aed71ee407e70e9560e3b736e3ea2558eb40337ab0b123ffb2e8e1fa062309e3",0,true,true},
+    {89,"zombie-source41-89","Resources/zombies/_prefab/ZombieLoonNut.prefab","87cb5b8d31e17ccb96cc079914615e8e34ed750db3a5994b701cb0cea0c1bba5",4,false,false},
+    {90,"zombie-source41-90","Resources/zombies/_prefab/RedZombieLoonNut.prefab","99c6ccdb14a9d396e42e202c98917db5dbfeaf57fe56bcf6f6b8af8380e2290a",4,false,false},
+    {121,"zombie-source41-121","Resources/zombies/_prefab/RandomGargantuar.prefab","db029613b8960602ae049042383811a850abde9d859cea41857181c845da1ec1",0,false,false},
+    {75,"zombie-source41-75","Resources/zombies/_prefab/HypnoJalapenoPickaxeZombie.prefab","4dfb4ffea5492584b361ec73435517e252f46ca799d5de171585fadd6e834846",0,true,true},
+    {63,"zombie-source41-63","Resources/zombies/_prefab/GoldBungiZombie.prefab","d8d208b2d996b61e72d985c4f1ed1ef280cb27944bf94ecd577a824ca2b9ce27",1,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

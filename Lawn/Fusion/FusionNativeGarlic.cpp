@@ -1,5 +1,6 @@
 #include "FusionEatEffect41Rules.h"
 #include "FusionNativeGarlic.h"
+#include "FusionNativeProjection313.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNative.h"
@@ -42,7 +43,7 @@ bool Source41CurrentZombie(Zombie* zombie)
         zombie->mRow<0||zombie->mRow>=Rows(zombie->mBoard)||
         !std::isfinite(zombie->mPosX)||!std::isfinite(zombie->mPosY))return false;
     const auto* source=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
-    return source&&TryGetFusionGarlicNpcPolicy41(source->kind,policy)&&policy.eat66==FusionGarlicVirtual41::Base&&!policy.driver13;
+    return source&&TryGetFusionGarlicNpcPolicy41(source->kind,policy)&&!policy.driver13;
 }
 bool Source41HostZombie(Zombie* zombie)
 {return Source41CurrentZombie(zombie)&&!zombie->mNetGhost&&!zombie->mApp->NetIsClient()&&zombie->mApp->mGameScene==SCENE_PLAYING;}
@@ -94,7 +95,7 @@ bool StartRow(Zombie* zombie,GarlicActionState& state,bool playSound)
 bool Source41RowStart(Zombie* zombie,GarlicActionState& state)
 {
     const auto* data=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
-    if(!data||!TryGetFusionGarlicNpcPolicy41(data->kind,policy))return false;
+    if(!data||!TryGetFusionGarlicNpcPolicy41(data->kind,policy)||policy.changeRow31==FusionGarlicVirtual41::Unsupported)return false;
     const int from=zombie->mRow,status=GetNativeFusionZombieStatus(zombie);
     // DeLayGarliced clears eatGarlic before the separate virtual67 call.
     const bool garliced=FusionSource41GarlicedAllowed(policy,status,false,false);
@@ -355,7 +356,8 @@ bool BeginNativeSourceGarliced41(Zombie* zombie,bool certainRow)
     if(!zombie||!CurrentBoard(zombie->mBoard)||zombie->mDead||zombie->mNetGhost||
        zombie->mApp->NetIsClient()||zombie->mBoard->mPaused)return false;
     const auto*source=GetNativeSourceZombieData(zombie);FusionGarlicNpcPolicy41 policy;
-    if(!source||!TryGetFusionGarlicNpcPolicy41(source->kind,policy))return false;
+    if(!source||!TryGetFusionGarlicNpcPolicy41(source->kind,policy)||
+       (policy.garliced67==FusionGarlicVirtual41::Base&&policy.changeRow31==FusionGarlicVirtual41::Unsupported))return false;
     const auto*old=GetNativeZombieGarlicData(zombie);
     const bool changing=old&&(old->targetRow>=0||(old->policy==FusionGarlicPolicy::Reference231&&old->phase==GarlicActionPhase::Moving));
     if(!FusionSource41GarlicedAllowed(policy,GetNativeFusionZombieStatus(zombie),old&&old->waitTicks,changing))return true;
@@ -423,12 +425,13 @@ bool MoveNativeSourceZombieToRow41(Zombie*z,int target)
  const int from=z->mRow;if(from<0||from>=Rows(z->mBoard)||(z->mBoard->mPlantRow[target]==PLANTROW_POOL)!=(z->mBoard->mPlantRow[from]==PLANTROW_POOL))return false;
  const float dy=z->GetPosYBasedOnRow(target)-z->GetPosYBasedOnRow(from);if(!std::isfinite(z->mPosY+dy))return false;z->mPosY+=dy;z->mY=int(z->mPosY);z->SetRow(target);SortingRow(z,target);return true;
 }
-bool MoveNativeSourceAdjacentRow41(Zombie* z)
+bool MoveNativeSourceAdjacentRow41(Zombie* z,bool logicalOnly)
 {
     if(!z||!CurrentBoard(z->mBoard)||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||
        z->mBoard->mPaused||!CanApplyNativeFusionGameplay(z->mBoard)||!std::isfinite(z->mPosY))return false;
     const auto* source=GetNativeSourceZombieData(z);
     if(!source||!FusionUsesSource41Zombie(source->kind))return false;
+    float axisX=0,axisY=0;if(logicalOnly&&(z->mZombieType!=ZOMBIE_NORMAL||!NativeSourcePoint313(z,"axis",axisX,axisY)))return false;
     const auto* state=GetNativeZombieGarlicData(z);const int rows=Rows(z->mBoard),from=z->mRow;
     // The source instant move owns no Garlic timer/face. A previously accepted
     // row coroutine is an explicit unsupported overlapping operation.
@@ -438,6 +441,7 @@ bool MoveNativeSourceAdjacentRow41(Zombie* z)
     GarlicRowPlan plan;if(!TryPlanFusionGarlicRow(from,rows,compatible(from-1),compatible(from+1),false,plan))return false;
     const int target=plan.randomZeroRow==plan.randomOneRow?plan.randomZeroRow:
         (RandRangeInt(0,1)==0?plan.randomZeroRow:plan.randomOneRow);
+    if(logicalOnly){if(target==from)return true;z->SetRow(target);SortingRow(z,target);return SetNativeSourceAxis313(z,axisX,axisY);}
     const float dy=z->GetPosYBasedOnRow(target)-z->GetPosYBasedOnRow(from);
     if(!std::isfinite(z->mPosY+dy))return false;
     z->mPosY+=dy;z->mY=int(z->mPosY);z->SetRow(target);SortingRow(z,target);return true;

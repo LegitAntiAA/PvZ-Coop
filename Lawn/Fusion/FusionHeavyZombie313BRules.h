@@ -9,6 +9,7 @@ namespace LawnFusion
 constexpr bool FusionJackboxJump41Kind(uint16_t k){return k>=324&&k<=326;}
 constexpr bool FusionPogoShared41Kind(uint16_t k){return k==32||k==34||k==209||FusionJackboxJump41Kind(k);}
 constexpr bool FusionBigPogoShared41Kind(uint16_t k){return k==34||k==209||k==325||k==326;}
+constexpr bool FusionBungeeShared41Kind(uint16_t kind){return kind==45||kind==63;}
 constexpr bool FusionLadder313BKind(uint16_t kind){return kind==33||kind==72;}
 const FusionZombieProfile* FindFusionHeavyZombie313BProfile(uint16_t kind);
 // Source identities/tags are supplied by the existing native actors/TypeMgr.
@@ -83,7 +84,7 @@ struct FusionBungee313BView
     uint8_t status=23;
     int targetColumn=0,targetRow=0;
     float targetX=0,targetY=0,cordScaleX=1.4705882f,cordScaleY=20.f,cordScaleZ=.5735294f,markerY=0;
-    bool setZombie=false,targetLanded=false,markerVisible=true;
+    bool setZombie=false,targetLanded=false,markerVisible=true,deliveryPlaced41=false;
     uint16_t bossId366=0;uint32_t bossToken366=0; // Source ZombieBoss reference, NOT a plant-parent identity.
     bool operator==(const FusionBungee313BView&) const=default;
 };
@@ -95,9 +96,10 @@ struct FusionBungee313BMotion
     bool land=false,checkUmbrella=false,putZombie=false,retire=false;
 };
 // Actual source constructor moveSpeed12/startY14; boss Start overrides startY10.
-// Board maxY is supplied from native board geometry, not a hardcoded screen edge.
+// The exit threshold is the source startY14 (boss10), sampled at Shadow;
+// Board.boardMaxY6.5 is a different field and must not truncate the ascent.
 bool StepFusionBungee313BMotion(const FusionBungee313BView&,float rootY,float deltaSeconds,
-    float boardMaxY,FusionBungee313BMotion&);
+    float startY,FusionBungee313BMotion&);
 bool StepFusionBungee313BMarker(float currentY,float targetY,float deltaSeconds,float& after,bool& landed);
 // MoveToTarget changes the owner FIRST, then preserves the target child's Y.
 // Genuine prefab root.68 * (BungeeTarget.localY .9529412 - Shadow.localY2.11).

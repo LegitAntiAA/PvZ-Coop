@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1239,
+  "role": "runtime",
+  "prefab": "Resources/Plants/DoomShroom/BucketDoom/BucketDoomprefab.prefab",
+  "output": "models/81cb00afebb7e90408f7eca8",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 7,
+    "4": 7,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 6
+  },
+  "status": "StrictArt",
+  "modelSha256": "3dc22f33f13caa2e3ff2532a0dd5fffde5c86656e52bd8b0fa9e4b3942751341",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 7,
+  "sprites": 6,
+  "clips": 2,
+  "sourceInputs": 23,
+  "textureLinks": 1,
+  "seconds": 0.8211722001433372
+}

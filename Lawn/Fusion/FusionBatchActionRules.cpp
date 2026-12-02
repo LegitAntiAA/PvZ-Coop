@@ -1,6 +1,7 @@
 #include "FusionSourceCaltrop41Rules.h"
 #include "FusionCatalog.h"
 #include "FusionSourceSquash41Rules.h"
+#include "FusionSourceReactive41Rules.h"
 #include "FusionBatchActionRules.h"
 #include "FusionSourceLotus41Rules.h"
 #include "FusionBasePlantRules.h"
@@ -90,6 +91,8 @@ const FusionBatchActionProfile* FindFusionSource41PassiveBatchProfile(uint16_t k
 }
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 {
+    static constexpr FusionBatchActionProfile doomLeaves[]={{1239,FusionBatchActionFamily::Doom,3240,false},{1242,FusionBatchActionFamily::Doom,3240,false}};
+    if(FusionUsesSource41Plant(kind))for(const auto&p:doomLeaves)if(p.kind==kind)return &p;
     static constexpr FusionBatchActionProfile lotuses[]={{37,FusionBatchActionFamily::Passive,0,false},{1222,FusionBatchActionFamily::Passive,0,false},{1403,FusionBatchActionFamily::Passive,0,false}};if(FusionUsesSource41Plant(kind))for(const auto&p:lotuses)if(p.kind==kind)return &p;
     static constexpr FusionBatchActionProfile seaScaredy{1294,FusionBatchActionFamily::Scaredy,20,false};if(kind==1294&&FusionUsesSource41Plant(kind))return &seaScaredy;
     static constexpr FusionBatchActionProfile chomperScaredy{1452,FusionBatchActionFamily::Scaredy,20,false};if(kind==1452&&FusionUsesSource41Plant(kind))return &chomperScaredy;
@@ -140,7 +143,7 @@ const FusionShooterTimingProfile* FindFusionBatchTimingProfile(uint16_t kind, bo
 }
 bool TryGetFusionBatchInstantTicks(uint16_t kind, float speed, int& ticks)
 {
-    if (!std::isfinite(speed) || speed < .9f || speed > 1.1f || (kind != 11 && kind != 1040 && kind != 16 && kind != 1336)) return false;
+    if (!std::isfinite(speed) || speed < .9f || speed > 1.1f || (kind != 11 && kind != 1040 && kind != 16 && kind != 1336 && !(FusionUsesSource41Plant(kind)&&SourceDoomLeaf41Kind(kind)))) return false;
     // Controller speed is serialized single precision; Jalapeno has no Speed parameter.
     const double rate = kind == 16 || kind == 1336 ? static_cast<double>(.8f) : static_cast<double>(.7f)*speed;
     ticks = static_cast<int>(std::ceil(static_cast<double>(.6666667f)/rate*100));
