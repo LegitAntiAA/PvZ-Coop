@@ -60,6 +60,7 @@ struct NativeSourceZombieData
     float sourceAirCrashCount41=0; // Actual Kirov_a.CurrentCount, independent of statusLevel.
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
+    int32_t sourceBaseAttackDamage41=50; // Actual Zombie.theAttackDamage0xD0 fallback; five mutable controllers retain their own sole field.
     float originSpeed=1.0f;
     float sourceHoleSpeed41=1.f; // Actual Zombie.holeSpeed(+12C), independent of base speed and status.
     int32_t sourceVoodooType24741=0; // Actual VoodooZombie.get/setVoodooZombieType, including Nothing=-1.
@@ -147,6 +148,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if((data.kind!=261||!FusionUsesSource41Zombie(261))&&data.sourceJacksonHeadFlip26141)return false;
     if(data.sourceFireFlyCount41>20)return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
+    if((!FusionUsesSource41Zombie(data.kind)||data.kind==94||data.kind==132||data.kind==220||data.kind==241||data.kind==249)&&data.sourceBaseAttackDamage41!=50)return false;
     if(data.sourceLevel41<1||data.sourceLevel41>7158278)return false;
     if(data.sourceFirstArmorType41>10||data.sourceSecondArmorType41>6)return false;
     if(data.sourceBlows41.size()>65535||(!data.sourceBlows41.empty()&&!FusionUsesSource41Zombie(data.kind)))return false;

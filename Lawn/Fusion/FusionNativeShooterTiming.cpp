@@ -31,6 +31,7 @@
 #include "FusionNativePlantDisable363.h"
 #include "FusionSourceThrower41Rules.h"
 #include "FusionNative.h"
+#include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeAction267.h"
 #include "FusionSplitShooterRules.h"
 #include "FusionLobberRules.h"
@@ -169,7 +170,7 @@ bool SourceModifierOwner41(Plant* p)
 }
 bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=0&&key!=15&&key!=19&&key!=20&&key!=53&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    if((key!=0&&key!=15&&key!=19&&key!=20&&key!=28&&key!=29&&key!=53&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return PrepareSourceDictionaryWrite41(owner,next)&&TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next),true);
 }
 bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)

@@ -27,7 +27,7 @@ int Damage(const SourcePlantAttack41State& s)
 bool GenericModifier41Key(uint8_t key){return key==0||key==15||key==20||key==55||key==56||key==58||key==61;}
 bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add,std::optional<float> maximum={})
 {
-    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=48&&key!=54&&key!=27&&key!=18&&key!=19&&key!=31&&key!=52&&key!=51&&key!=53))return false;
+    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=28&&key!=29&&key!=48&&key!=54&&key!=27&&key!=18&&key!=19&&key!=31&&key!=52&&key!=51&&key!=53))return false;
     if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
     unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
     if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
@@ -68,7 +68,7 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
     if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
     bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false,seen52=false,seen51=false;
-    bool seen19=false,seen53=false;
+    bool seen19=false,seen53=false,seen28=false,seen29=false;
     bool seen0=false,seen15=false,seen20=false,seen55=false,seen56=false,seen58=false,seen61=false;
     for(unsigned i=0;i<s.damageEntries.size();++i)
     {
@@ -85,6 +85,8 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
         else if(e.key==0){if(seen0)return false;seen0=true;}
         else if(e.key==15){if(seen15)return false;seen15=true;}
         else if(e.key==19){if(seen19||(e.value!=0.f&&e.value!=.1f))return false;seen19=true;}
+        else if(e.key==28){if(seen28||(e.value!=0.f&&e.value!=1.f))return false;seen28=true;}
+        else if(e.key==29){if(seen29||e.value<0.f)return false;seen29=true;}
         else if(e.key==20){if(seen20)return false;seen20=true;}
         else if(e.key==55){if(seen55)return false;seen55=true;}
         else if(e.key==56){if(seen56)return false;seen56=true;}
@@ -184,7 +186,7 @@ bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State& s)
     float value=0;for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)value=s.damageEntries[i].value;
     auto next=s;return ModifyDamage(next,54,(std::min)(11.f,value+1.f),false)&&Finalize(next,s);
 }
-bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State& s,const std::array<SourceAttackContribution41,14>& entries,uint8_t count)
+bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State& s,const std::array<SourceAttackContribution41,16>& entries,uint8_t count)
 {
  if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!s.baseDamage||count>entries.size())return false;
  auto next=s;next.damageEntries=entries;next.damageCount=count;next.damage=Damage(next);return Finalize(next,s);
@@ -196,7 +198,7 @@ bool TryAssignSourcePlantDamage41(SourcePlantAttack41State& s,int value)
 }
 bool TryModifySourcePlantDamage41(SourcePlantAttack41State& s,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=19&&key!=53&&!GenericModifier41Key(key))||(key==53&&value!=0.f)||(key==19&&value!=0.f&&value!=.1f)||!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
+    if((key!=19&&key!=28&&key!=29&&key!=53&&!GenericModifier41Key(key))||(key==53&&value!=0.f)||(key==19&&value!=0.f&&value!=.1f)||!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
     auto next=s;return ModifyDamage(next,key,value,add,maximum)&&Finalize(next,s);
 }
 namespace {

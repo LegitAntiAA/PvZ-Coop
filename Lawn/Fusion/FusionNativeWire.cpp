@@ -469,6 +469,7 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.F32(v.submarineShootSeconds311);io.Bool(v.submarineShooting311);
     io.Bool(v.vehicleStopped);io.Bool(v.sourcePaperReturning59);io.Bool(v.sourceSpeedAura41);io.U8(v.sourceTowards41);
     io.Bool(v.beforeDying);io.Bool(v.sourceLoveEffect41);io.U8(v.sourceFireFlyCount41);
+    if(FusionUsesSource41Zombie(v.kind)&&v.kind!=94&&v.kind!=132&&v.kind!=220&&v.kind!=241&&v.kind!=249)io.I32(v.sourceBaseAttackDamage41);else if(v.sourceBaseAttackDamage41!=50)io.valid=false;
     io.I32(v.sourceLevel41);io.I32(v.sourceStatusLevel);io.I32(v.sourceKelpTimes41);io.F32(v.sourceKelpRemaining41);io.F32(v.sourceAirCrashCount41);io.I32(v.sourceEndoflameBlocks41);if(v.kind==261)io.Bool(v.sourceJacksonHeadFlip26141);if(v.kind==53)io.Bool(v.sourceDisablePlant53Stopped41);if(v.kind==339)Fields(io,v.sourceStorm33941);
     uint8_t layer=static_cast<uint8_t>(v.collisionLayer41);io.U8(layer);v.collisionLayer41=static_cast<MiasmaSourceLayer41>(layer);if(!MiasmaSourceLayerValid41(v.collisionLayer41))io.valid=false;
     io.U8(v.sourceFirstArmorType41);io.U8(v.sourceSecondArmorType41);

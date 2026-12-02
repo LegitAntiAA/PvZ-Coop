@@ -25,6 +25,7 @@
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNativeRandomTravel369.h"
 #include "FusionNative.h"
+#include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeSourceLaunch41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeAdventure273.h"
@@ -805,6 +806,7 @@ bool CanSpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     // no Amphibious mapping, WaterZombie or AirZombie category.234 has a
     // genuine self waterForm mapping, and the friendly factory bypasses this.
     if(FusionUsesSource41Zombie(kind)&&SourceRemaining6Kind41(kind)&&kind!=234&&!request.friendly&&board->mPlantRow[row]==PLANTROW_POOL)return false;
+    if(!CanApplyNativeSourceCampaignZombieData41(board,kind,request.friendly))return false;
     if(kind==313&&!FusionUsesSource41Zombie(60))return false;
     if(FusionUsesSource41Zombie(kind)&&IsFusionSummon269Money(kind)&&!EnsureNativeNpc41Effect(board,11))return false;
     if(request.parentId)
@@ -998,6 +1000,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     // Source friendly constructors already applied raw GetZombieData(true).
     // Enemy/legacy actors retain AddZombieInRow co-op/endless scaling.
     data.health=static_cast<float>(zombie->mBodyHealth);
+    if(!ApplyNativeSourceCampaignZombieData41(board,zombie,request.friendly,data)){zombie->DieNoLoot();return nullptr;}
     if (!AttachNativeSourceZombieData(board,zombie,data))
     { zombie->DieNoLoot(); return nullptr; }
     if(!InitializeNativeSource41ArmorFacts(zombie)||!InitializeNativeSource41DamageFacts(zombie)){zombie->DieNoLoot();return nullptr;}
@@ -1321,7 +1324,7 @@ int GetNativeSourceZombieBiteDamage(const Zombie* zombie,int nativeDamage)
 {
     const auto* data=GetNativeSourceZombieData(zombie);
     const auto* profile=IsNativeSourceZombie(zombie) ? FindFusionZombieProfile(data->kind) : nullptr;
-    return profile ? NativeExtended347AttackDamage(zombie,profile->biteDamage) : nativeDamage;
+    return profile ? NativeExtended347AttackDamage(zombie,FusionUsesSource41Zombie(data->kind)?data->sourceBaseAttackDamage41:profile->biteDamage) : nativeDamage;
 }
 
 bool ApplyNativeSourceZombieDeathClock284(Zombie* zombie)

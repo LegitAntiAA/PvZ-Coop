@@ -12,6 +12,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
+#include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeFurnace41.h"
 #include "FusionNativePlantDisable363.h"
@@ -292,6 +293,11 @@ void NativePlantInitialized(Plant* plant)
     // Source SetPlant invokes virtual OnCreate after its initial countdown RNG.
     // PotEffects writes actual interval/butterP/melonSputter, preserving clocks.
     if(!InitializeNativeSourcePotEffects41(p))LawnNet::NetTrace("Fusion source PotEffects OnCreate unavailable id=%u kind=%u",p->mNetId,d->kind);
+    const bool reinforced=ApplyNativeSourceCampaignReinforce41(p);
+    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return;
+    p=b->mPlants.DataArrayTryToGet(uid);d=GetNativePlantData(p);
+    if(!p||p->mDead||!d||d->instanceToken!=token)return;
+    if(!reinforced){p->Die(255);return;}
 }
 
 void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery41,bool real41)

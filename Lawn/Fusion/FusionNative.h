@@ -485,6 +485,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1478&&d.sourceSniper41.ready&&
        (d.sourceSniper41.shots<0||d.sourceSniper41.shots>5||d.sourceSniper41.angleDegrees!=0))return false;
+    for(unsigned i=0;i<s.damageCount;++i)if((s.damageEntries[i].key==28||s.damageEntries[i].key==29)&&!FusionUsesSource41Plant(d.kind))return false;
     for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==52&&(!FusionUsesSource41Plant(d.kind)||d.kind!=995))return false;
     for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==51&&!FusionUsesSource41Plant(d.kind))return false;
     for(unsigned i=0;i<s.damageCount;++i)if((s.damageEntries[i].key==20||s.damageEntries[i].key==53)&&!FusionUsesSource41Plant(d.kind))return false;
@@ -974,6 +975,7 @@ struct NativeContext
     int adventureTick = -1;
     int adventureEnemyCount = 0;
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
+    bool sourceCampaignStartRewards41=false; // Host-only one OnGameStart callback; not a timer or snapshot mirror.
     int64_t sourceStarDamage1004_41=0; // Host-only actual DamageReporter total for Star Day4; no parallel damage application.
     uint32_t adventureMissionPlantUID = 0; // Host-private full Plant generation for source Tutor4/7; never FNS.
     uint32_t adventureMissionZombieUID = 0; // Host-private full Zombie generation for source Tutor7/8; never FNS.

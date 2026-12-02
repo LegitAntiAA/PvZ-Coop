@@ -41,7 +41,7 @@ struct SourcePlantAttack41State
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,14> damageEntries{}; // Actual insertion order, including Pot keys56/58/61.
+    std::array<SourceAttackContribution41,16> damageEntries{}; // Actual insertion order, including Pot56/58/61 and Star28/29.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
     std::vector<SourceTempSpeed41Waiter> potSpeed41; // Independent actual Jala/Dragon AddSpeed async waiters.
@@ -68,7 +68,7 @@ bool TrySetSourceUltimateIce2Modifier52_41(SourcePlantAttack41State&,float value
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
 bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State&);
 bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State&,int32_t effectCount);
-bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State&,const std::array<SourceAttackContribution41,14>&,uint8_t count);
+bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State&,const std::array<SourceAttackContribution41,16>&,uint8_t count);
 bool TryAssignSourcePlantDamage41(SourcePlantAttack41State&,int value);
 // Generic actual ModifyDamage keys, including HypnoPumpkin key20; specialized owners remain intact.
 bool TryModifySourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,bool add=false,std::optional<float> maximum={});

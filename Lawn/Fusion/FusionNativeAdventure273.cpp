@@ -1,8 +1,16 @@
 #include "FusionAdventureLesson346Rules.h"
 #include "../ModText.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionNativeCampaignRewards41.h"
 #include "FusionStarMissionPlantFacts41.h"
 #include "../Plant.h"
+#include "FusionNativeProducer.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionSourceSetPlantMix41Data.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeBase41Bridge.h"
+#include "../../Sexy.TodLib/TodCommon.h"
 #include "../Widget/NetUi.h"
 #include "FusionNative.h"
 #include "FusionNativeRoof350.h"
@@ -114,6 +122,7 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
         GetNativeFusionRowCount(b)==source->rows&&b->GetColumnCount()==source->columns;
 }
 #include "FusionNativeStarMission41.inc"
+#include "FusionNativeCampaignRewards41.inc"
 bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&out)
 {
  const auto*c=GetNativeContext(b);
@@ -175,6 +184,9 @@ bool InitializeNativeSourceAdventure273(Board* b,const FusionAdventureSession273
     b->mNumWaves=boot.maximumWaves;b->mCurrentWave=boot.wave;
     b->mZombieCountDownStart=int(settings.firstWave*100);b->mZombieCountDown=b->mZombieCountDownStart;b->mHugeWaveCountDown=0;
     b->mSunCountDown=750;b->mNumSunsFallen=0;
+    auto*rewardApp=b->mApp;const auto rewardSerial=GetNativeContextLifetimeSerial41(b);
+    if(host&&!ApplyNativeSourceCampaignBoardStart41(b,error))return false;
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
     if(host)View(b);
     LawnNet::NetTrace("Fusion source Adventure273 initialized role=%s level=%u cycle=%u sourceDifficulty=%u rows=%u columns=10 sun=%d money=%d waves=%u classicProgressUsed=0",
         host?"host":"client",boot.run.level,boot.run.cycle,boot.sourceDifficulty,descriptor->rows,b->mSunMoney,c->money,c->adventure.maximumWaves);
@@ -187,6 +199,11 @@ bool UpdateNativeSourceAdventure273(Board* b)
     if(b->mApp->NetIsClient())
     {PresentNativeFusionAdventureTutorial273(b,view.run);return true;}
     if(!Playing(b)||view.schedulerFailed||c->adventureTick==b->mMainCounter)return true;
+    auto*rewardApp=b->mApp;const auto rewardSerial=GetNativeContextLifetimeSerial41(b);
+    const bool rewardOkay=ApplyNativeSourceCampaignGameStart41(b);
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
+    if(!rewardOkay){Failed(b,"source campaign OnGameStart rewards unavailable");return true;}
+    c=GetNativeContext(b);if(!c)return true;
     c->adventureTick=b->mMainCounter;
     if(!FusionAdventureSessionValid273(view))
     {Failed(b,"invalid authoritative source session");return true;}
