@@ -3,6 +3,11 @@
 class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
 struct NativePlantData;
+bool IsNativeSourceUltimateIceDoom41(const Plant*);
+bool CanSelectNativeSourceUltimateIceDoom41(const Plant*);
+bool CommitNativeSourceUltimateIceDoomTarget41(Plant*,int boardX,int boardY);
+bool CanFeedNativeSourceUltimateIceDoom41(const Plant*,uint16_t incoming);
+bool FeedNativeSourceUltimateIceDoom41(Plant*,uint16_t incoming);
 bool IsNativeSourceJalaPuff41(const Plant*);
 bool CanSelectNativeSourceJalaPuff41(const Plant*);
 bool CommitNativeSourceJalaPuffTarget41(Plant*,int boardX,int boardY);

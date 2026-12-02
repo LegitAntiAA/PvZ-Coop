@@ -175,6 +175,24 @@ bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float 
        (stack&&(seconds<0||double(seconds*1000.f)>=2147483648.))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return TryModifyTempSourcePlantDamage41(next,key,value,seconds,stack,p->mBoard->mMainCounter)&&CommitSourceModifier41(owner,std::move(next));
 }
+bool CanSetNativeSourcePortalBalloon102_41(Plant* p)
+{
+ if(!Attack41Current(p,true))return false;const auto*d=GetNativePlantData(p);auto next=d->sourceAttack41;
+ if(next.policy==SourcePlantAttack41Policy::Unbound){
+  const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats||
+   !TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,def->damage,0,0,next))return false;
+ }
+ if(!TrySetSourcePortalBalloon102_41(next))return false;auto candidate=*d;candidate.sourceAttack41=std::move(next);
+ return NativePlantSourceAttack41Valid(candidate);
+}
+bool SetNativeSourcePortalBalloon102_41(Plant* p)
+{
+ if(!CanSetNativeSourcePortalBalloon102_41(p)||!SourceModifierOwner41(p))return false;
+ Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+ return TrySetSourcePortalBalloon102_41(next)&&CommitSourceModifier41(owner,std::move(next));
+}
+bool HasNativeSourcePortalBalloon102_41(const Plant* p)
+{const auto*d=GetNativePlantData(p);return d&&d->sourceAttack41.portalBalloonRemaining102>0;}
 void UpdateNativeSourcePlantDamageModifiers41(Board* board)
 {
     if(!board||!board->mApp||board->mApp->mBoard!=board||board->mApp->NetIsClient()||!IsNativeFusionBoard(board)||board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING)return;
@@ -182,9 +200,9 @@ void UpdateNativeSourcePlantDamageModifiers41(Board* board)
     // on-board plants. No per-controller/Animator eligibility gates a UniTask.
     Plant* p=nullptr;while(board->IteratePlants(p)){
         if(!Attack41Current(p,true))continue;auto*d=GetNativePlantData(p);
-        if(d->sourceAttack41.tempDamage41.empty()||!NativePlantSourceAttack41Valid(*d))continue;
+        if((d->sourceAttack41.tempDamage41.empty()&&d->sourceAttack41.portalBalloonRemaining102==0)||!NativePlantSourceAttack41Valid(*d))continue;
         Attack41Key owner(p);auto next=d->sourceAttack41;
-        if(TryStepSourceTempPlantDamage41(next,.01f,board->mMainCounter))(void)CommitSourceModifier41(owner,std::move(next));
+        if(TryStepSourcePortalBalloon102_41(next,.01f)&&TryStepSourceTempPlantDamage41(next,.01f,board->mMainCounter))(void)CommitSourceModifier41(owner,std::move(next));
     }
 }
 bool SetNativeSourceImitateWheat18_41(Plant* p,int32_t count)

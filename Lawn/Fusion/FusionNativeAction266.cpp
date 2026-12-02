@@ -1,3 +1,4 @@
+#include "FusionNativePoison.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeShooterTiming.h"
@@ -142,12 +143,14 @@ void SourceGloomAttack41(Plant* p)
   if(!same())return;
   z=key.board->mZombies.DataArrayTryToGet(ref.uid);const auto*d=GetNativeSourceZombieData(z);
   if(!z||z->mDead||z->mNetId!=ref.id||!d||d->instanceToken!=ref.token)continue;
+  NativePoisonRecipient41 jalaRecipient;
+  if(key.kind==1071&&!CaptureNativePoisonRecipient41(z,jalaRecipient))continue;
   hit=true;(void)ApplyNativeSourceTypedDamage41(z,type,raw,key.kind,false);
   if(!same())return;
+  if(key.kind==1071){(void)SetNativeSourceJalaedAllocated41(jalaRecipient);continue;}
   z=key.board->mZombies.DataArrayTryToGet(ref.uid);d=GetNativeSourceZombieData(z);
   if(!z||z->mDead||z->mNetId!=ref.id||!d||d->instanceToken!=ref.token)continue;
-  if(key.kind==1071)ApplyNativeAction266Jalaed(z,true);
-  else if(key.kind==1072)AddNativeColdLevel(z,5);
+  if(key.kind==1072)AddNativeColdLevel(z,5);
  }
  if(hit&&same())
   LawnNet::NetPlaySourceSound284(key.app,uint16_t(Sexy::Rand(3)),.5f,1.f);
@@ -282,10 +285,11 @@ bool NativeAction266GloomAcquire(Plant* p,Zombie* z)
     return FusionAction266GloomTouches(GetNativePlantData(p)->kind,z->mRow-p->mRow,x,y,r.mX,r.mY,r.mWidth,r.mHeight);
 }
 bool CanApplyNativeSource41Jala(const Zombie* z)
-{bool allowed=false;const auto* d=GetNativeSourceZombieData(z);return d&&NativeSourcePlantDamage41WorldSupported(z->mBoard)&&TryGetFusionSource41JalaPolicy(d->kind,allowed);}
+{return CanSetNativeSourceJalaed41(z);}
+
 void ApplyNativeAction266Jalaed(Zombie* z,bool source41)
 {
-    if(source41){bool allowed=false;const auto* d=GetNativeSourceZombieData(z);if(!CanApplyNativeSource41Jala(z)||!d||!TryGetFusionSource41JalaPolicy(d->kind,allowed)||!allowed)return;}
+    if(source41){NativePoisonRecipient41 key;if(CanSetNativeSourceJalaed41(z)&&CaptureNativePoisonRecipient41(z,key))(void)SetNativeSourceJalaedAllocated41(key);return;}
 
     if(!z||z->mDead||z->mNetGhost||!z->mApp||z->mApp->NetIsClient())return;
     NativeWarmAfterDamage(z);

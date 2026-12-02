@@ -1,0 +1,25 @@
+// Actual source52 ProtalZombie primary controller and independent BlueProtal Animator.
+static const FusionSourceGraph313Marker portal52_marks1[]={{1.0f,FusionSourceGraph313Event::FallSound,0},{1.3333334f,FusionSourceGraph313Event::Destroy,0}};
+static const FusionSourceGraph313Condition portal52_cond0[]={{FusionSourceGraph313Param::Attacking,2,0.0f},{FusionSourceGraph313Param::Wait,2,0.0f},{FusionSourceGraph313Param::Speed,3,0.0f}};
+static const FusionSourceGraph313Condition portal52_cond1[]={{FusionSourceGraph313Param::Wait,1,0.0f},{FusionSourceGraph313Param::Speed,3,0.0f}};
+static const FusionSourceGraph313Edge portal52_edges2[]={{3,0.25f,0.0f,0.75f,false,true,true,portal52_cond0,3},{5,0.25f,0.0f,0.8148148f,true,true,true,portal52_cond1,2}};
+static const FusionSourceGraph313Marker portal52_marks2[]={{0.33333334f,FusionSourceGraph313Event::Bite,0},{1.1f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Condition portal52_cond3[]={{FusionSourceGraph313Param::Attacking,1,0.0f},{FusionSourceGraph313Param::Speed,3,0.0f}};
+static const FusionSourceGraph313Condition portal52_cond4[]={{FusionSourceGraph313Param::LosePaper,1,0.0f}};
+static const FusionSourceGraph313Edge portal52_edges5[]={{2,0.25f,0.0f,0.86956525f,false,true,true,portal52_cond3,2},{5,0.0f,0.06521747f,0.9347827f,false,true,true,portal52_cond4,1}};
+static const FusionSourceGraph313Condition portal52_cond6[]={{FusionSourceGraph313Param::Attacking,2,0.0f},{FusionSourceGraph313Param::Speed,3,0.0f}};
+static const FusionSourceGraph313Edge portal52_edges7[]={{5,0.25f,0.0f,0.75f,false,true,true,portal52_cond6,2}};
+static const FusionSourceGraph313Marker portal52_marks4[]={{0.33333334f,FusionSourceGraph313Event::Bite,0},{1.1f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Condition portal52_cond8[]={{FusionSourceGraph313Param::Attacking,1,0.0f},{FusionSourceGraph313Param::Speed,3,0.0f}};
+static const FusionSourceGraph313Edge portal52_edges9[]={{4,0.25f,0.0f,0.86956525f,false,true,true,portal52_cond8,2}};
+static const FusionSourceGraph313Marker portal52_marks7[]={{0.25f,FusionSourceGraph313Event::Shoot,0}};
+static const uint8_t portal52_layer0[]={0,1,2,3,4,5};
+static const FusionSourceGraph313Condition portal52_cond10[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge portal52_edges11[]={{1,0.25f,0.0f,0.75f,false,true,true,portal52_cond10,1}};
+static const uint8_t portal52_layer1[]={6,7};
+static const FusionSourceGraph313Condition portal52_cond12[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Shoot,1,0.0f}};
+static const FusionSourceGraph313Edge portal52_edges13[]={{7,0.25f,0.0f,0.75f,false,true,true,portal52_cond12,2}};
+static const uint8_t portal52_layer2[]={8};
+static const FusionSourceGraph313State portal52_states[]={{"idle","anim_walk",2.0f,0.7f,true,1,false,nullptr,0,nullptr,0,-1},{"die","anim_death",1.3333334f,1.0f,false,1,false,nullptr,0,portal52_marks1,2,-1},{"attack1","anim_eat",1.35f,1.0f,true,1,false,portal52_edges2,2,portal52_marks2,2,-1},{"walk","anim_walk",1.9166666f,0.5f,true,1,false,portal52_edges5,2,nullptr,0,-1},{"attack_1","anim_eat",1.35f,1.0f,true,1,false,portal52_edges7,1,portal52_marks4,2,-1},{"walk1_","anim_walk",1.9166666f,0.5f,true,1,false,portal52_edges9,1,nullptr,0,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shoot","anim_head1",0.41666666f,1.0f,false,1,false,nullptr,0,portal52_marks7,1,-1},{"Zombie_screendoor1/BlueProtal::idle_blue","anim_head1",2.0f,1.0f,false,0,false,nullptr,0,nullptr,0,-1}};
+static const FusionSourceGraph313Layer portal52_layers[]={{0,portal52_layer0,6,portal52_edges11,1,false},{6,portal52_layer1,2,portal52_edges13,1,true},{8,portal52_layer2,1,nullptr,0,false}};
+static const FusionSourceGraph313 portal52={52,portal52_states,9,portal52_layers,3};

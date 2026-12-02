@@ -16,13 +16,18 @@ const FusionSourceGraph313State* State(Phase p)
         {"shoot","shoot",.5f,1,false,1,false,nullptr,0,nullptr,0,-1},
         {"scared","scared",1,1,false,1,false,nullptr,0,nullptr,0,-1},
         {"scaredidle","scaredidle",1.5166667f,1,true,1,false,nullptr,0,nullptr,0,-1},
-        {"scaredgrow","scaredgrow",1.0166667f,1,false,1,false,nullptr,0,nullptr,0,-1}};
-    return unsigned(p)<5?&states[unsigned(p)]:nullptr;
+        {"scaredgrow","scaredgrow",1.0166667f,1,false,1,false,nullptr,0,nullptr,0,-1},
+        {"idle","idle",2.f,1,true,1,false,nullptr,0,nullptr,0,-1},
+        {"shoot","shoot",.5f,1,false,1,false,nullptr,0,nullptr,0,-1}};
+    return unsigned(p)<7?&states[unsigned(p)]:nullptr;
 }
-// A ready DamageOnly timeline is actual1448; the native per-kind validator owns
-// this binding. Other DamageOnly actors keep the existing fresh-neutral timeline.
+// Native per-kind validation binds ready DamageOnly timelines to actual1448
+// (phases0..4) or1478 (phases5/6). Other actors remain fresh-neutral.
 bool Scaredy(SourcePlantAttack41Policy p){return p==SourcePlantAttack41Policy::PeaScaredy1425||p==SourcePlantAttack41Policy::DamageOnly;}
-bool PhaseAllowed(SourcePlantAttack41Policy p,Phase q){return State(q)&&(Scaredy(p)||q==Phase::Idle||q==Phase::Shoot);}
+bool Cattail(Phase p){return p==Phase::CattailIdle||p==Phase::CattailShoot;}
+bool Shooting(Phase p){return p==Phase::Shoot||p==Phase::CattailShoot;}
+float ShotMarker(Phase p){return p==Phase::CattailShoot?.33333334f:.3f;}
+bool PhaseAllowed(SourcePlantAttack41Policy p,Phase q){return State(q)&&(Cattail(q)?p==SourcePlantAttack41Policy::DamageOnly:(Scaredy(p)||q==Phase::Idle||q==Phase::Shoot));}
 float ShootFade(SourcePlantAttack41Policy p){return p==SourcePlantAttack41Policy::DamageOnly?.25f:p==SourcePlantAttack41Policy::PeaScaredy1425?.05f:.1f;}
 float Rate(const SourcePlantAttack41State& s,Phase p,float speed){return p==Phase::Shoot&&s.policy!=SourcePlantAttack41Policy::DamageOnly?(s.shootSpeedWritten?s.shootSpeed:1.f):speed;}
 void ClearFade(SourceAttackTimeline41& t)
@@ -32,13 +37,15 @@ void Enter(SourceAttackTimeline41& t,Phase p,float fade)
     if(fade>0){t.blending=true;t.outgoing=t.phase;t.outgoingLoops=t.loops;t.outgoingSeconds=t.seconds;t.fadeElapsed=0;t.fadeDuration=fade;}
     else ClearFade(t);
     t.phase=p;t.loops=0;t.seconds=0;t.shotConsumed=false;
-    if(p==Phase::Shoot)t.shootQueued=false;
+    if(Shooting(p))t.shootQueued=false;
 }
 bool Immediate(SourcePlantAttack41State& s)
 {
     auto& t=s.timeline;if(t.blending)return false; // Actual InterruptionSource=0.
     switch(t.phase)
     {
+    case Phase::CattailIdle:if(t.shootQueued){Enter(t,Phase::CattailShoot,.25f);return true;}break;
+    case Phase::CattailShoot:if(t.seconds>=.375f){Enter(t,Phase::CattailIdle,.25f);return true;}break;
     case Phase::Idle:
         if(Scaredy(s.policy)&&t.nearZombie){Enter(t,Phase::Scared,.25f);return true;}
         if(t.shootQueued){Enter(t,Phase::Shoot,ShootFade(s.policy));return true;}break;
@@ -55,25 +62,29 @@ bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy p,const SourceAttackT
     if(!t.ready)return t.phase==Phase::Idle&&!t.loops&&t.seconds==0&&!t.shootQueued&&!t.nearZombie&&!t.shotConsumed&&
         !t.blending&&t.outgoing==Phase::Idle&&!t.outgoingLoops&&t.outgoingSeconds==0&&t.fadeElapsed==0&&t.fadeDuration==0;
     if(!Mutable(p)||!PhaseAllowed(p,t.phase)||!FusionSourceGraph313CursorValid(*State(t.phase),{t.loops,t.seconds})||
-       (t.phase!=Phase::Shoot&&t.shotConsumed)||(t.phase==Phase::Shoot&&((t.seconds>=.3f)!=t.shotConsumed)))return false;
+       (!Shooting(t.phase)&&t.shotConsumed)||(Shooting(t.phase)&&((t.seconds>=ShotMarker(t.phase))!=t.shotConsumed)))return false;
+    if(Cattail(t.phase)&&t.nearZombie)return false;
     if(!t.blending)return t.outgoing==Phase::Idle&&!t.outgoingLoops&&t.outgoingSeconds==0&&t.fadeElapsed==0&&t.fadeDuration==0;
     if(!PhaseAllowed(p,t.outgoing)||!FusionSourceGraph313CursorValid(*State(t.outgoing),{t.outgoingLoops,t.outgoingSeconds})||
        !std::isfinite(t.fadeElapsed)||t.fadeElapsed<0||t.fadeElapsed>=t.fadeDuration)return false;
+    if(Cattail(t.phase)!=Cattail(t.outgoing))return false;
     float expected=0;
+    if((t.outgoing==Phase::CattailIdle&&t.phase==Phase::CattailShoot)||(t.outgoing==Phase::CattailShoot&&t.phase==Phase::CattailIdle))expected=.25f;
     if(t.outgoing==Phase::Idle&&t.phase==Phase::Shoot)expected=ShootFade(p);
     if(Scaredy(p)&&
        ((t.outgoing==Phase::Idle&&t.phase==Phase::Scared)||(t.outgoing==Phase::Scared&&t.phase==Phase::ScaredIdle)||
         (t.outgoing==Phase::ScaredIdle&&t.phase==Phase::ScaredGrow)||(t.outgoing==Phase::ScaredGrow&&t.phase==Phase::Idle)))expected=.25f;
     return expected>0&&t.fadeDuration==expected;
 }
-bool TryInitializeSourceAttackTimeline41(SourcePlantAttack41State& s)
+bool TryInitializeSourceAttackTimeline41(SourcePlantAttack41State& s,Phase initial)
 {
-    if(!SourcePlantAttack41StateValid(s)||!Mutable(s.policy)||s.timeline.ready)return false;
-    auto next=s;next.timeline.ready=true;s=std::move(next);return true;
+    if(!SourcePlantAttack41StateValid(s)||!Mutable(s.policy)||s.timeline.ready||
+       (initial!=Phase::Idle&&(initial!=Phase::CattailIdle||s.policy!=SourcePlantAttack41Policy::DamageOnly)))return false;
+    auto next=s;next.timeline.ready=true;next.timeline.phase=initial;s=std::move(next);return true;
 }
 bool TrySetSourceAttackTimelineInputs41(SourcePlantAttack41State& s,bool shoot,bool nearZombie)
 {
-    if(!SourcePlantAttack41StateValid(s)||!s.timeline.ready)return false;
+    if(!SourcePlantAttack41StateValid(s)||!s.timeline.ready||(Cattail(s.timeline.phase)&&nearZombie))return false;
     s.timeline.shootQueued=s.timeline.shootQueued||shoot;s.timeline.nearZombie=nearZombie;return true;
 }
 bool TryStepSourceAttackTimeline41(SourcePlantAttack41State& s,float speed,float dt,float& advanced,bool& event)
@@ -87,10 +98,11 @@ bool TryStepSourceAttackTimeline41(SourcePlantAttack41State& s,float speed,float
     enum Boundary {None,Marker,Exit,Fade} boundary=None;float threshold=0;
     const float rate=Rate(next,t.phase,speed);
     const auto limit=[&](float seconds,Boundary which,float clip){if(seconds>=0&&seconds<=take){take=seconds;boundary=which;threshold=clip;}};
-    if(t.phase==Phase::Shoot&&!t.shotConsumed)limit((.3f-t.seconds)/rate,Marker,.3f);
+    if(Shooting(t.phase)&&!t.shotConsumed){const float mark=ShotMarker(t.phase);limit((mark-t.seconds)/rate,Marker,mark);}
     if(!t.blending)
     {
         if(t.phase==Phase::Shoot)limit((.5f-t.seconds)/rate,Exit,.5f);
+        if(t.phase==Phase::CattailShoot)limit((.375f-t.seconds)/rate,Exit,.375f);
         if(t.phase==Phase::Scared)limit((.75f-t.seconds)/rate,Exit,.75f);
         if(t.phase==Phase::ScaredGrow){const float edge=.75f*state->duration;limit((edge-t.seconds)/rate,Exit,edge);}
     }
@@ -107,7 +119,7 @@ bool TryStepSourceAttackTimeline41(SourcePlantAttack41State& s,float speed,float
         if(boundary==Fade||t.fadeElapsed>=t.fadeDuration)ClearFade(t);
     }
     // A simultaneous fade boundary must not swallow the source event.
-    const bool due=t.phase==Phase::Shoot&&!t.shotConsumed&&t.seconds>=.3f;
+    const bool due=Shooting(t.phase)&&!t.shotConsumed&&t.seconds>=ShotMarker(t.phase);
     if(due)t.shotConsumed=true;
     if(!SourcePlantAttack41StateValid(next))return false;
     s=std::move(next);advanced=take;event=due;return true;
@@ -116,7 +128,7 @@ bool TryProjectSourceAttackTimeline41(SourcePlantAttack41State& s,float speed,fl
 {
     if(!SourcePlantAttack41StateValid(s)||!s.timeline.ready||!std::isfinite(speed)||speed<=0||
        !std::isfinite(dt)||dt<0||dt>1)return false;
-    if(waiting)return s.timeline.phase==Phase::Shoot&&s.timeline.shotConsumed&&s.timeline.seconds==.3f;
+    if(waiting)return Shooting(s.timeline.phase)&&s.timeline.shotConsumed&&s.timeline.seconds==ShotMarker(s.timeline.phase);
     if(dt==0)return true;
     auto next=s;float remaining=dt;bool barrier=false;
     for(unsigned n=0;remaining>0&&n<256;++n)

@@ -15,6 +15,7 @@
 #include "FusionNativeLastPlants269.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativePlantDisable363.h"
@@ -58,7 +59,7 @@ bool Host(const Plant* p)
 bool Outside(const Projectile* p);
 bool SourceTrack41(const Projectile* p)
 {const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&
- (d->kind==34||d->kind==35||d->kind==37||d->kind==234)&&
+ (d->kind==34||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
  ((d->sourceMovingWay41==3&&d->specialType==6)||(d->kind==37&&d->sourceMovingWay41==5&&d->specialType==7)||
  ((d->kind==37||d->kind==234)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0));}
 bool SourceCattail41(const Plant* p)
@@ -105,12 +106,13 @@ bool SourceTrackTouches41(Projectile* p,Zombie* z)
 {
  const auto* d=GetNativeProjectileData(p);double ox=0,oy=0,w=0,h=0;
  switch(d->kind){
+ case253:w=.3075195;h=.16459064;break;
  case34:ox=-.19405252;oy=.005925268;w=.4993149;h=.15268683;break;
  case35:ox=-.19679368;w=.41355503;h=.16953081;break;
  case234:
  case37:ox=-.015957542;oy=-4.4703484e-8;w=.26838857;h=.16374153;break;
  default:return false;}
- // All three actual prefab roots have uniform1.7 scale and identity TRS.
+ // These actual prefab roots have uniform1.7 scale and identity TRS.
  const double c=std::cos(p->mRotation),s=std::sin(p->mRotation),py=GetNativeFusionPixelsY(p->mBoard);
  std::array<MiasmaPoint41,4> box{};int i=0;
  constexpr double signs[4][2]={{-1,-1},{1,-1},{1,1},{-1,1}};
@@ -208,7 +210,7 @@ bool UpdateSourceTrack41(Projectile* p)
    if(!SourceTrackSearch41(z)){z=SourceTrackNearest41(p);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;}
    if(z){float x=0,y=0,cx=0,cy=0;if(!SourceTrackRoot41(z,x,y,cx,cy))return true;
     p->mRotation=float(std::atan2(-(cy-p->mPosY-20)/py,(cx-p->mPosX-20)/kFusionBasePixelsX));}}
-  const double speed=d->sourceMovingWay41==3&&d->sourceFromType41!=1488?5:6;
+  const double speed=d->sourceMovingWay41==3?d->sourceTrackSpeed41:d->sourceNormalSpeed41;
   p->mVelX=float(std::cos(p->mRotation)*speed*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(p->mRotation)*speed*py*.01);
  }
  p->mShadowY=p->mPosY+20+float(.7*py); // Shared4468C0 -> SetShadowBelowBullet(-.7).
@@ -260,13 +262,7 @@ Zombie* PlantAim(Plant* p)
     Zombie* z=nullptr;Zombie* first=nullptr;const auto* d=GetNativePlantData(p);const auto k=d->kind;
     float px=0,py=0;p->GetShadowCenter(px,py);const double sceneY=GetNativeFusionPixelsY(p->mBoard);
     const double vision=p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,0)+1.85*kFusionBasePixelsX;
-    if(SourceCattail41(p)) {
-        while(p->mBoard->IterateZombies(z)) {
-            if(z->mDead||z->mMindControlled)continue;const int s=GetNativeFusionZombieStatus(z);
-            if(s==1||s==3||s==7||s==9||s==12||(s>=20&&s<=24)||s==44)continue;
-            float x=0,y=0;if(GetNativeSourceZombie269NodePoint(z,"",x,y)&&x<vision)return z;
-        }return nullptr;
-    }
+    if(SourceCattail41(p))return FindNativeSourceCattail41Target(p);
     if(FusionUsesSource41Plant(k)&&(k==1051||k==1066)){
         if(!GetNativeSourcePlantNodePoint(p,"",px,py))return nullptr;
         while(p->mBoard->IterateZombies(z)){
@@ -460,17 +456,20 @@ Projectile* SpawnSourceTrack41(Plant* source,uint16_t kind,int row,int raw,float
  if(!pd||!b||!source->mApp||source->mApp->mBoard!=b||source->mNetGhost||source->mApp->NetIsClient()||
   !CanApplyNativeFusionGameplay(b)||!NativeSourceDamage41WorldSupported(b)||!FusionUsesSource41Plant(pd->kind)||
   raw<0||!std::isfinite(x+y+angle)||row<0||row>=GetNativeFusionRowCount(b)||
-  !((way==3&&(kind==34||kind==35||kind==37))||(way==5&&kind==37)||((way==0||way==4)&&(kind==37||kind==234)))||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
+  !((way==3&&(kind==34||kind==35||kind==37||(kind==253&&pd->kind==1478)))||(way==5&&kind==37)||((way==0||way==4)&&(kind==37||kind==234)))||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
  for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(source->mApp,sound))return nullptr;
  if(!EnsureNativeProjectileVisuals(b,kind)||(kind==234&&!EnsureNativeSourceEffect269(b,24)))return nullptr;
  NativeProjectileData data;data.kind=kind;data.damage=raw;data.specialType=way==3?6:way==5?7:0;
  if(!PrepareNativeProjectileSource41(data,pd->kind,way))return nullptr;
+ // Actual ordinary mode0 has immutable bigMap=false. InitData gives5;
+ // 1488 writes trackSpeed=normalSpeed and1478 HeadShot halves the fresh5.
+ data.sourceTrackSpeed41=kind==253?2.5f:pd->kind==1488?data.sourceNormalSpeed41:5.f;
  auto* p=b->AddProjectile(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_SPIKE);
  if(!p)return nullptr;p->mMotionType=way==3?MOTION_HOMING:way==5?MOTION_STAR:MOTION_STRAIGHT;
  if(!AttachNativeTravelProjectile369(source,p,data)){p->Die();return nullptr;}
  p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mVelZ=p->mAccZ=0;p->mRotation=angle;p->mShadowY=y;
  p->mTargetZombieID=ZOMBIEID_NULL;p->mRotationSpeed=0;
- const float speed=way==3&&pd->kind!=1488?5.f:6.f;p->mVelX=float(std::cos(angle)*speed*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(angle)*speed*GetNativeFusionPixelsY(b)*.01);
+ const float speed=way==3?data.sourceTrackSpeed41:data.sourceNormalSpeed41;p->mVelX=float(std::cos(angle)*speed*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(angle)*speed*GetNativeFusionPixelsY(b)*.01);
  p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
 }
 }
@@ -483,6 +482,16 @@ Projectile* SpawnNativeSourceCactusFree41(Plant* source,float x,float y,float an
  return SpawnSourceTrack41(source,37,source->mRow,raw,x,y,angle,5);
 }
 
+Zombie* FindNativeSourceCattail41Target(Plant* p)
+{
+ if(!p||!p->mBoard||!GetNativePlantData(p)||!FusionUsesSource41Plant(GetNativePlantData(p)->kind))return nullptr;
+ std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return nullptr;
+ const double vision=p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,0)+1.85*kFusionBasePixelsX;
+ for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead||z->mMindControlled)continue;
+  const int s=GetNativeFusionZombieStatus(z);if(s==1||s==3||s==7||s==9||s==12||(s>=20&&s<=24)||s==44)continue;
+  float x=0,y=0;if(GetNativeSourceZombie269NodePoint(z,"",x,y)&&x<vision)return z;}
+ return nullptr;
+}
 Projectile* CreateNativeSourceTrack41(Plant*p,uint16_t kind,int row,int raw,float x,float y,float angle,uint8_t way){return SpawnSourceTrack41(p,kind,row,raw,x,y,angle,way);}
 Projectile* CreateNativeSourceGoldIce34_41(Board*b,int row,int raw,float x,float y,uint32_t targetUid)
 {
@@ -729,7 +738,8 @@ void NativeWater268PlantRemoving(Plant* p,int reason)
     if(KelpImplemented(k)&&k!=1049)KillCapture(p);
     // Jalakelp overrides DieEvent without calling Tanglekelp.DieEvent.
     if(k==1049)ApplyNativeBatchFireRow(p->mBoard,p->mRow,1800,false);
-    if(IsFusionWater268HomingPlant(k)&&(reason==0||(SourceCattail41(p)&&reason==7)))
+    if((IsFusionWater268HomingPlant(k)||(k==1478&&FusionUsesSource41Plant(k)))&&
+       (reason==0||((SourceCattail41(p)||k==1478)&&reason==7)))
     {
         PlantsOnLawn layers{};p->mBoard->GetPlantsOnLawn(p->mPlantCol,p->mRow,&layers);
         if(layers.mPumpkinPlant&&!layers.mPumpkinPlant->mDead)

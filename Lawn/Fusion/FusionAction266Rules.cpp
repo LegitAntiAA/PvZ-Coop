@@ -1,3 +1,4 @@
+#include "FusionSourceJala41Rules.h"
 #include "FusionCatalog.h"
 #include "FusionAction266Rules.h"
 #include "FusionFireActionBatchRules.h"
@@ -73,12 +74,6 @@ bool TryGetFusionAction266Ticks(double seconds,float speed,int& ticks)
     if(n>(std::numeric_limits<int>::max)())return false;ticks=static_cast<int>(n);return true;
 }
 bool TryGetFusionSource41JalaPolicy(uint16_t kind,bool& allowed)
-{
- if(kind==126||kind==127){allowed=false;return true;}if(kind==128||kind==129){allowed=true;return true;}
- if(kind==60){allowed=false;return true;} // Actual SetJalaed override is RET.
- static constexpr uint16_t admitted[]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,55,84,85,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224};
- bool known=false;for(auto id:admitted)if(id==kind)known=true;if(!known)return false;
- allowed=kind!=38&&kind!=39&&kind!=222;return true;
-}
+{return TrySourceJalaStatic41(kind,allowed);}
 
 }

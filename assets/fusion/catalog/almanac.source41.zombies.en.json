@@ -1587,6 +1587,22 @@
       "info": "A scholar who calmly reads the newspaper, but when provoked, he teaches you a lesson with a swarm of cherry-picked students.\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>6000 + 15000 (Type 1) + 3000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knock-backs.\n<color=black>•</color> Invulnerable until his newspaper is destroyed. Upon losing it, he briefly becomes invincible and converts up to 30 zombies (including hypnotized ones) into enraged Gatling Cherry Newspaper Zombie. During this process, he can convert up to 30 zombies that have left the battlefield, and Explosive Cherries that hit plants also trigger a cross-shaped explosion dealing 300 physical damage. He then fires a cherry barrage, catapulting cherries to the last column while accelerating forward. He cannot convert vehicles, flying zombies, aquatic zombies, giant zombies, mini-bosses, bosses or Gatling Doom Newspaper Zombies.\n<color=black>•</color> Stops only upon encountering Spikeweed, which instantly destroys his newspaper.\nProfessor Cherryz has the following 2 skills:</color>\n<color=#A86A44>Enlightenment: </color><color=#4B0082>Converts zombies into enraged Gatling Cherry Newspaper Zombies (in Evolved Modes, Gatling Cherry Doctor Zombies).</color>\n<color=#A86A44>Backup: </color><color=#4B0082>Carries 1 spare newspaper. When his HP falls below 50%, he takes out the newspaper and resets his state. In Purgatory or Cursed difficulty in Odyssey Survival Mode, he carries 1 additional spare newspaper for each of [Breakthrough] and [Absolute Immunity] modifiers that was not selected.</color>",
       "cost": "",
       "sourceFieldsSha256": "34c35e977ae0909a0d14f9f44794f08d64e0b7fe39b01366f83d87283ee9987d"
+    },
+    {
+      "id": 54,
+      "name": "Dummy Zombie",
+      "introduce": "<align=left><color=black>I cannot die.</color>",
+      "info": "Literally testing dummy.\n\n<color=black>Toughness: </color><color=#4B0082>10000 (Invincible)</color>\n<color=black>Traits: </color><color=#4B0082>Shows last received damage, received damage dps and total received damage.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ab287d807f5b178976deec8a053d4a772e59fbaf184a004d922da62b9a09e584"
+    },
+    {
+      "id": 52,
+      "name": "Chronoporter Zombie",
+      "introduce": "<align=left><color=black>What exactly is behind the portal held by the Chronoporter Zombie? No zombie really knows — nor do they care to find out. But when their old pals start crawling out one after another, they're more than happy to step up and ask if there's any fresh brains inside.</color>",
+      "info": "A force beyond time and space, drawn from the edges of reality itself.\n\n<color=black>Damage: </color><color=#4B0082>20/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>270 + 200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Fires chrono peas at your defense. Every 6s, randomly summons a regular, Conehead, Buckethead, or Screen Door zombie from the portal. Drops a Chrono Core upon death.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "63c5dcc93c23d85f160710b8ce8d570bba5f0110d96c8bdf30e92dc1c411a89d"
     }
   ]
 }

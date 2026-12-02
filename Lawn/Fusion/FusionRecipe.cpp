@@ -257,6 +257,7 @@ const FusionRecipe kRecipes[] =
     {11, 20, 1341}, // Fusion4.1 source acquisition
     {11, 21, 1191}, // DoomShroom + Cactus -> DoomCactus
     {11, 22, 1275}, // Fusion4.1 source acquisition
+    {11, 23, 1277}, // Fusion4.1 source acquisition
     {11, 25, 1213}, // Fusion4.1 source acquisition
     {11, 26, 1399}, // Fusion4.1 source acquisition
     {11, 29, 1355}, // Fusion4.1 source acquisition
@@ -405,6 +406,7 @@ const FusionRecipe kRecipes[] =
     {23, 8, 1365}, // Fusion4.1 source acquisition
     {23, 9, 1201}, // Fusion4.1 source acquisition
     {23, 10, 1457}, // Fusion4.1 source acquisition
+    {23, 11, 1277}, // Fusion4.1 source acquisition
     {23, 13, 1441}, // Fusion4.1 source acquisition
     {23, 18, 1197}, // Fusion4.1 source acquisition
     {23, 20, 1081}, // StarFruit + Plantern -> LanternStar
@@ -693,6 +695,7 @@ const FusionRecipe kRecipes[] =
     {1067, 10, 1068}, // CattailPlant + IceShroom -> IceCattail
     {1067, 16, 1069}, // CattailPlant + Jalapeno -> FireCattail
     {1067, 248, 926}, // CattailPlant + Squalour -> CattailLour
+    {1067, 1109, 1478}, // Fusion4.1 source acquisition
     {1070, 10, 1072}, // GloomShroom + IceShroom -> IceGloom
     {1070, 16, 1071}, // GloomShroom + Jalapeno -> FireGloom
     {1072, 1046, 910}, // IceGloom + SuperFume -> UltimateGloom

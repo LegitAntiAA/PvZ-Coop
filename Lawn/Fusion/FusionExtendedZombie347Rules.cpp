@@ -7,6 +7,8 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionZombieProfile profiles[]={
+ {52,270,0,200,50},
+ {54,10000,0,0,0},
  {132,160000,0,0,50},
  {332,12000,0,0,1000},
  {331,6000,0,0,500},
@@ -36,17 +38,17 @@ const FusionZombieProfile* FindFusionExtendedZombie347Profile(uint16_t k)
 {for(const auto& p:profiles)if(p.kind==k)return &p;return nullptr;}
 bool FusionExtendedZombie347Kind(uint16_t k){return FindFusionExtendedZombie347Profile(k)!=nullptr;}
 std::span<const uint16_t> FusionExtended347Dependencies(uint16_t k)
-{static constexpr uint16_t a[]={206},b[]={202},c[]={204},d[]={205},e[]={30,209},j[]={217},hp[]={104,114,102,118,109},chicken[]={37};if(k==68)return chicken;if(k==75)return hp;if(FusionJacksonA41Kind(k))return j;switch(k){case 205:return a;case 218:return b;case 220:return c;case 221:return d;case 224:return e;default:return {};}}
+{static constexpr uint16_t a[]={206},b[]={202},c[]={204},d[]={205},e[]={30,209},j[]={217},hp[]={104,114,102,118,109},chicken[]={37};if(k==52){static constexpr uint16_t portal[]={0,2,4,8};return portal;}if(k==68)return chicken;if(k==75)return hp;if(FusionJacksonA41Kind(k))return j;switch(k){case 205:return a;case 218:return b;case 220:return c;case 221:return d;case 224:return e;default:return {};}}
 bool TryGetFusionExtended347Family(uint16_t k,FusionExtended347Family& result)
 {
  FusionExtended347Family v;
- switch(k){case 132:v=FusionExtended347Family::BedRockSnow;break;case 332:case 331:case 330:v=FusionExtended347Family::Eternal;break;case 236:case 245:v=FusionExtended347Family::Levitation;break;case 50:v=FusionExtended347Family::SnowShield;break;case 61:case 134:v=FusionExtended347Family::PatrolDolphin;break;case 67:case 68:v=FusionExtended347Family::DirectBody;break;case 75:v=FusionExtended347Family::HypnoPickaxe;break;case 89:case 90:v=FusionExtended347Family::LoonNut;break;case 253:v=FusionExtended347Family::BlackJackbox;break;case 239:v=FusionExtended347Family::WaterJackbox;break;case 95:case 96:v=FusionExtended347Family::LostSnow;break;case 319:case 320:v=FusionExtended347Family::PickaxeUnderground;break;case 307:case 308:case 309:v=FusionExtended347Family::JacksonA;break;case 56:case 57:case 62:case 83:case 86:v=FusionExtended347Family::SnowBroad;break;case 259:v=FusionExtended347Family::Endoflame;break;case 262:case 202:case 204:case 218:case 220:v=FusionExtended347Family::Football;break;
+ switch(k){case 52:v=FusionExtended347Family::PortalDoor;break;case 54:v=FusionExtended347Family::TrainingDummy;break;case 132:v=FusionExtended347Family::BedRockSnow;break;case 332:case 331:case 330:v=FusionExtended347Family::Eternal;break;case 236:case 245:v=FusionExtended347Family::Levitation;break;case 50:v=FusionExtended347Family::SnowShield;break;case 61:case 134:v=FusionExtended347Family::PatrolDolphin;break;case 67:case 68:v=FusionExtended347Family::DirectBody;break;case 75:v=FusionExtended347Family::HypnoPickaxe;break;case 89:case 90:v=FusionExtended347Family::LoonNut;break;case 253:v=FusionExtended347Family::BlackJackbox;break;case 239:v=FusionExtended347Family::WaterJackbox;break;case 95:case 96:v=FusionExtended347Family::LostSnow;break;case 319:case 320:v=FusionExtended347Family::PickaxeUnderground;break;case 307:case 308:case 309:v=FusionExtended347Family::JacksonA;break;case 56:case 57:case 62:case 83:case 86:v=FusionExtended347Family::SnowBroad;break;case 259:v=FusionExtended347Family::Endoflame;break;case 262:case 202:case 204:case 218:case 220:v=FusionExtended347Family::Football;break;
  case 205:case 206:v=FusionExtended347Family::Airship;break;case 210:case 219:v=FusionExtended347Family::Machine;break;
  case 221:v=FusionExtended347Family::Spider;break;case 224:v=FusionExtended347Family::Jackbox;break;default:return false;}
  result=v;return true;
 }
 bool FusionExtended347OwnBody(uint16_t k){return FusionLevitationActive41Kind(k)||FusionDirectBodySmall41Kind(k)||FusionLoonNut41Kind(k)||k==239||FusionLostSnow41Kind(k)||FusionSnowBroad41Kind(k)||k==259||k==205||k==206||k==210||k==219||k==221||k==224;}
-bool FusionExtended347BaseLimbs(uint16_t k){return k==132||FusionEternal41Kind(k)||k==75||k==253||FusionPickaxeUnderground41Kind(k)||FusionJacksonA41Kind(k)||FusionFootballDrown41Kind(k)||k==204||k==218||k==220;}
+bool FusionExtended347BaseLimbs(uint16_t k){return k==52||k==132||FusionEternal41Kind(k)||k==75||k==253||FusionPickaxeUnderground41Kind(k)||FusionJacksonA41Kind(k)||FusionFootballDrown41Kind(k)||k==204||k==218||k==220;}
 bool FusionExtended347ViewValid(uint16_t k,const FusionExtendedZombie313View& v)
 {
  if(!FusionExtendedZombie347Kind(k)||v.bodyStage>2||v.firstArmorStage>2||v.weapon||v.machineType||(k==75?(v.uniqueType!=0&&v.uniqueType!=3):v.uniqueType!=0)||
@@ -58,7 +60,7 @@ bool FusionExtended347ViewValid(uint16_t k,const FusionExtendedZombie313View& v)
  if(FusionDirectBodySmall41Kind(k)&&v.bodyStage)return false;
  if(k!=205&&k!=206&&k!=218&&v.bombPresent)return false;
  if((k==332||k==331||k==236)?v.throwTime!=0:k==50?v.throwTime!=0:(!FusionFootballDrown41Kind(k)&&k!=218&&(v.throwTime||v.isThrow)))return false;
- if(k!=132&&k!=332&&k!=331&&!FusionLevitationActive41Kind(k)&&k!=75&&!FusionLoonNut41Kind(k)&&k!=253&&!FusionPickaxeUnderground41Kind(k)&&!FusionJacksonA41Kind(k)&&k!=259&&k!=218&&k!=219&&k!=220&&k!=221&&k!=224&&v.attributeCountdown)return false;
+ if(k!=52&&k!=132&&k!=332&&k!=331&&!FusionLevitationActive41Kind(k)&&k!=75&&!FusionLoonNut41Kind(k)&&k!=253&&!FusionPickaxeUnderground41Kind(k)&&!FusionJacksonA41Kind(k)&&k!=259&&k!=218&&k!=219&&k!=220&&k!=221&&k!=224&&v.attributeCountdown)return false;
  if(k!=132&&k!=220&&v.attackDamage)return false;
  if(k==220&&v.attackDamage<200)return false;
  if(!FusionLoonNut41Kind(k)&&k!=210&&k!=219&&v.uniqueSpeed!=1)return false;

@@ -274,16 +274,16 @@ int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
 {if(family==NativeWorldRemainder269Family::LourFly)return type==0?0:-1;
  if(family==NativeWorldRemainder269Family::ConnectPortal41)return type==0?48:type==1?49:-1;
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
- switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;default:return -1;}}
+ switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;case 6:return 50;default:return -1;}}
 const char* WorldAuxPackage(int key)
 {switch(key){case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
- case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";default:return nullptr;}}
+ case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";case 50:return "aux-source41-doomstar6";default:return nullptr;}}
 const char* WorldAuxSource(int key)
 {switch(key){case 0:return "Resources/plants/cattailplant/cattaillour/CattailLour_fly.prefab";
  case 10:return "Resources/items/BigStar.prefab";case 11:return "Resources/items/BigSuperStar.prefab";
  case 12:return "Resources/items/BigUltimateStar.prefab";case 47:return "Resources/items/SolarStar.prefab";
  case 48:return "Resources/plants/doomshroom/ultimateicedoom/portal/Portal.prefab";
- case 49:return "Resources/plants/doomshroom/ultimateicedoom/portal/PortalBall.prefab";default:return nullptr;}}
+ case 49:return "Resources/plants/doomshroom/ultimateicedoom/portal/PortalBall.prefab";case 50:return "Resources/items/DoomStar.prefab";default:return nullptr;}}
 int CompanionVisualKey(FusionCompanion269Family family,bool smallVariant)
 {
     if(family==FusionCompanion269Family::CherryLittleFly)return smallVariant?3:2;
@@ -308,6 +308,9 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1277,"plant-source41-1277","portrait-source41-1277"},
+PlantPackage{364,"plant-source41-364","portrait-source41-364"},
+PlantPackage{1478,"plant-source41-1478","portrait-source41-1478"},
 PlantPackage{305,"plant-source41-305","portrait-source41-305"},
 PlantPackage{1355,"plant-source41-1355","portrait-source41-1355"},
 PlantPackage{1384,"plant-source41-1384","portrait-source41-1384"},
@@ -644,7 +647,7 @@ PlantPackage{1424,"plant-source41-1424","portrait-source41-1424"},
 PlantPackage{1152,"plant-source41-1152","portrait-source41-1152",false},
 PlantPackage{1161,"plant-source41-1161","portrait-source41-1161"},
 PlantPackage{1165,"plant-source41-1165","portrait-source41-1165"},
-PlantPackage{1167, "batch-1167", "portrait-batch-1167"},
+PlantPackage{1167,"plant-source41-1167","portrait-source41-1167"},
 PlantPackage{1168,"plant-source41-1168","portrait-source41-1168"},
 PlantPackage{1292,"plant-source41-1292","portrait-source41-1292"},
 PlantPackage{1331,"plant-source41-1331","portrait-source41-1331"},
@@ -841,6 +844,7 @@ PlantPackage{1334,"plant-source41-1334","portrait-source41-1334"},
 };
 struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; bool cosmeticParticlesDeferred=false; };
 const ProjectilePackage projectilePackages[] = {
+ProjectilePackage{114,"projectile-source41-114","idle",0.0f},
 ProjectilePackage{181,"projectile-source41-181","idle",0.0f},
 ProjectilePackage{243,"projectile-source41-243","idle",0.0f,true},
 ProjectilePackage{263,"projectile-source41-263","idle",0.0f},
@@ -849,6 +853,8 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{176,"projectile-source41-176","idle",0.0f},
+ProjectilePackage{253,"projectile-source41-253","idle",0.0f},
 ProjectilePackage{158,"projectile-source41-158","idle",0.0f},
 ProjectilePackage{193,"projectile-source41-193","idle",0.0f},
 ProjectilePackage{168,"projectile-source41-168","idle",0.0f},
@@ -1050,6 +1056,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
+        if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
         if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
         if(FusionUsesSource41Plant(kind)&&kind==1366)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)){if(kind==1356){AddProjectileNeed(needs,193);AddProjectileNeed(needs,39);}if(kind==1488)AddProjectileNeed(needs,37);}
@@ -1559,6 +1566,17 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
         for(const auto& c:source.at("deferredComponents"))if(c!=198&&c!=199)throw std::runtime_error("noncosmetic source243 deferred component");
     }
     LoadAnimation(visual->animation, app, path,particleProof,&source);
+    if(package.kind==114)
+    {
+        const auto&n=source.at("nodes").at(source.at("root").get<int>());const auto&boxes=source.at("colliders");
+        if(source.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_portalPea.prefab"||!visual->animation.IsStatic()||
+           source.at("nodes").size()!=3||source.at("sprites").size()!=2||!source.at("ignoredBindings").empty()||!source.at("deferredComponents").empty()||
+           n.at("scale").at("x")!=.5||n.at("scale").at("y")!=.5||n.at("scale").at("z")!=.5||boxes.size()!=1||
+           boxes[0].at("fileId")!=61703437598541787LL||!boxes[0].at("enabled").get<bool>()||!boxes[0].at("trigger").get<bool>()||
+           std::abs(boxes[0].at("size").at("x").get<double>()-.7744342)>1e-8||std::abs(boxes[0].at("size").at("y").get<double>()-.79806614)>1e-8||
+           std::abs(boxes[0].at("offset").at("x").get<double>()-.0030723214)>1e-9||std::abs(boxes[0].at("offset").at("y").get<double>()+.010540485)>1e-9)
+            throw std::runtime_error("source114 exact static body/collider differs");
+    }
     if(package.kind==127)
     {
         const auto& n=source.at("nodes").at(source.at("root").get<int>());
@@ -2027,7 +2045,8 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
    if(c.at("typeId")==198||c.at("typeId")==199)proof.push_back(c.at("fileId").get<int64_t>());
   if((key==0||key==48)&&!proof.empty())throw std::runtime_error("unexpected source AUX particle component");
   if(key==49&&proof.size()!=4)throw std::runtime_error("source PortalBall particle component count differs");
-  if(key!=0&&key!=48&&key!=49)
+  if(key==50&&proof.size()!=2)throw std::runtime_error("source DoomStar particle component count differs");
+  if(key!=0&&key!=48&&key!=49&&key!=50)
   {
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
@@ -2047,6 +2066,7 @@ bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
  // Source Radiation is a pure ParticleSystem, with no SpriteRenderer model.
  // Its native AUX/damage/lifetime remain real while exact PS rendering is deferred.
  if(state->family==NativeWorldRemainder269Family::Radiation41)return true;
+ if(state->family==NativeWorldRemainder269Family::WinterCloud41)return true; // Actual pure PS198/199; gameplay remains a real AUX, no fallback sprite.
  if(state->family==NativeWorldRemainder269Family::ConnectPortal41){
   if(!mImpl||!g||p->mDead||state->impacted)return true;
   const auto portal=mImpl->worldAux.find(48),ball=mImpl->worldAux.find(49);if(portal==mImpl->worldAux.end()||ball==mImpl->worldAux.end())return true;
@@ -2085,7 +2105,7 @@ bool DrawNativeWorldRemainder269Aux(Sexy::Graphics* g,Projectile* p)
 bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetWorldRemainderNodePoint(p,node,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41)return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {
@@ -2249,6 +2269,10 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         {stage="source1355 death explosion: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,105,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,70))throw std::runtime_error(error.empty()?"source1355 effect/audio unavailable":error);}
         if(needs.plants.contains(305)&&FusionUsesSource41Plant(305))
         {stage="source305 summon closure: ";const uint16_t choices[]={212,223,220};if(!EnsureNativeSourceZombieClosure280(mImpl->app->mBoard,choices,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source305 summon resource unavailable":error);}
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))
+        {stage="source DoomStar6: ";if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::Meteorite,6)||!EnsureNativeSourceEffect269(mImpl->app->mBoard,11,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,95)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source DoomStar6 resources unavailable":error);}
+        if(needs.plants.contains(1478)&&FusionUsesSource41Plant(1478))
+        {for(uint16_t sound:{0,1,2,12,13,14,15,40})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source1478 spike sound unavailable");}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
         {
             uint16_t source=0;
@@ -2562,6 +2586,31 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     FusionAnimationDrawOptions layeredOptions;
     FusionAnimationDrawOptions batchOptions;
+    if(data->kind==981&&FusionUsesSource41Plant(981))
+    {
+        batchOptions=*options;
+        constexpr const char* bodies[][3]={
+            {"head","head/head2","head/head3"},{"body","body/body","body/body3"},
+            {"PortalOut/UltimateIceDoom/head_1","PortalOut/UltimateIceDoom/head_1/head2","PortalOut/UltimateIceDoom/head_1/head3"},
+            {"PortalOut/UltimateIceDoom/body_1","PortalOut/UltimateIceDoom/body_1/body","PortalOut/UltimateIceDoom/body_1/body3"},
+            {"H2","H2/H2_1","H2/H2_2"},{"H1","H1/H1_1","H1/H1_2"},
+            {"PortalOut/UltimateIceDoom/H2_1","PortalOut/UltimateIceDoom/H2_1/H2_2","PortalOut/UltimateIceDoom/H2_1/H2_3"},
+            {"PortalOut/UltimateIceDoom/H1_1","PortalOut/UltimateIceDoom/H1_1/H1_2","PortalOut/UltimateIceDoom/H1_1/H1_3"}};
+        // Actual UpdateSprite calls ChangeSprite(value3/2/1,full3) on
+        // precisely these eight GameObjects: renderer + its two children.
+        for(const auto& body:bodies){batchOptions.spriteEnabledOverrides.push_back({body[0],data->sourceAttributeCount41==0});
+            batchOptions.nodeActivityOverrides.push_back({body[1],data->sourceAttributeCount41==1});
+            batchOptions.nodeActivityOverrides.push_back({body[2],data->sourceAttributeCount41==2});}
+        if(data->batchMode==5){float rootX=0,rootY=0;if(SourcePlantVisualGround377(plant,rootX,rootY)){
+            rootX+=plant->mShakeOffsetX-visual.shadowX*kNativePixelsPerWorldUnit;rootY+=plant->mShakeOffsetY+visual.shadowY*kNativePixelsPerWorldUnit;
+            const float targetX=float(plant->mBoard->GetCellCenterX(0,0)+(int(data->batchBagCount)-1)*plant->mBoard->GetCellPitchX());
+            const float targetY=float(plant->mBoard->GetPosYBasedOnRow(targetX,data->batchRageTicks)+50-.3*GetNativeFusionPixelsY(plant->mBoard));
+            // Native grid adaptation of SetTarget's world PortalOut position.
+            // Its precise post-glove local Transform is a deferred visual tail.
+            batchOptions.nodeWorldPositions.push_back({"PortalOut",(targetX-rootX)/kNativePixelsPerWorldUnit,-(targetY-rootY)/kNativePixelsPerWorldUnit});
+        }}
+        options=&batchOptions;
+    }
     if(IsNativeRemainingLeaves269Plant(plant))
     {
         const int layer=visual.animation.GetStateLayer(baseState);
@@ -2779,11 +2828,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
     if(FusionUsesSource41Plant(data->kind)&&SourceSniper41Kind(data->kind)){
-        const auto&s=data->sourceSniper41;out.options.nodeActivityOverrides.push_back({"Accurate_Heart",s.ready&&s.crosshair});
+        const auto&s=data->sourceSniper41;const char* aim=data->kind==1478?"AC":"Accurate_Heart";out.options.nodeActivityOverrides.push_back({aim,s.ready&&s.crosshair});
         float x=0,y=0;if(s.ready&&s.crosshair&&SourcePlantVisualGround377(plant,x,y)){
-            out.options.nodeWorldPositions.push_back({"Accurate_Heart",(s.crosshairX-x+visual.shadowX*kNativePixelsPerWorldUnit)/kNativePixelsPerWorldUnit,-(s.crosshairY-y-visual.shadowY*kNativePixelsPerWorldUnit)/kNativePixelsPerWorldUnit});
-            out.options.nodeRotations.push_back({"Accurate_Heart",s.angleDegrees*float(3.14159265358979323846/180),false});
-            out.options.sortingGroupOverrides.push_back({"Accurate_Heart",0,s.crosshairOrder});
+            out.options.nodeWorldPositions.push_back({aim,(s.crosshairX-x+visual.shadowX*kNativePixelsPerWorldUnit)/kNativePixelsPerWorldUnit,-(s.crosshairY-y-visual.shadowY*kNativePixelsPerWorldUnit)/kNativePixelsPerWorldUnit});
+            if(data->kind!=1478)out.options.nodeRotations.push_back({aim,s.angleDegrees*float(3.14159265358979323846/180),false});
+            out.options.sortingGroupOverrides.push_back({aim,0,s.crosshairOrder});
         }}
     if(FusionUsesSource41Plant(data->kind)&&data->kind==1199){
         out.baseState=data->batchMode==18?"idle":"idle_dark";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
@@ -3112,8 +3161,10 @@ bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) 
     const auto& visual=*found->second;
     const float elapsed=data->kind==8?p->mProjectileAge*.01f:
         p->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846);
+    auto queryOptions=visual.options;
+    if(data->sourceRevision41&&data->kind==176){queryOptions.rootScaleMultiplier=data->sourceProjectileScale41/.4f;queryOptions.nodeActivityOverrides.push_back({"Sprite/Bullet_BlackHole_gold",false});}
     FusionAnimationBoxCollider303 box;
-    if(!visual.animation.TryGetBoxCollider303(visual.sourceBox41,box,visual.state,elapsed,nullptr,-1,1,&visual.options)||
+    if(!visual.animation.TryGetBoxCollider303(visual.sourceBox41,box,visual.state,elapsed,nullptr,-1,1,&queryOptions)||
         !box.enabled||!box.nodeActive)return false;
     // This source box already composes prefab TRS. The native phase rotation
     // belongs to Animator timing and must never rotate the physics root.
@@ -3174,6 +3225,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     const float elapsed = source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
         data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
     auto options = visual.options;
+    if(data->sourceRevision41&&data->kind==176){options.rootScaleMultiplier=data->sourceProjectileScale41/.4f;options.nodeActivityOverrides.push_back({"Sprite/Bullet_BlackHole_gold",false});}
     if(data->kind==127)
     {options.useBoardBasis=true;options.boardBasis={kFieldPixelsX,0,0,-float(GetNativeFusionPixelsY(projectile->mBoard))};}
     if(data->sourceRevision41&&data->kind==3&&data->lastTorchId&&data->lastTorchToken)options.rootScaleMultiplier=.8f; // SetCherry copies source1/105 localScale.2 over source3 default.25.

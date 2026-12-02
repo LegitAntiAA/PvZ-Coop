@@ -2,6 +2,7 @@
 #include "FusionNativeEffects269.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeLobber.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeProjectileMetadata.h"
@@ -37,6 +38,8 @@ namespace LawnFusion
 namespace
 {
 constexpr float pi=3.14159265358979323846f;
+bool Host(const Board* b)
+{return b&&b->mApp&&b->mApp->mBoard==b&&!b->mApp->NetIsClient()&&IsNativeFusionBoard(b)&&GetNativeContext(b)&&!GetNativeContext(b)->adventureTeardown;}
 bool Host(const GameObject* p)
 {return p&&p->mApp&&p->mBoard&&p->mApp->mBoard==p->mBoard&&!p->mNetGhost&&!p->mApp->NetIsClient()&&IsNativeFusionBoard(p->mBoard);}
 bool Playing(const GameObject* p)
@@ -157,8 +160,10 @@ bool ImpactSourceSniperMeteorite41(Projectile* p,NativeWorldRemainder269AuxState
  }
  if(auto*q=carrier())q->Die();return true;
 }
+bool ImpactSourceDoomMeteorite41(Projectile*,NativeWorldRemainder269AuxState&);
 void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 {
+    if(ImpactSourceDoomMeteorite41(p,s))return;
     if(ImpactSourceSniperMeteorite41(p,s))return;
     if(s.impacted)return;s.impacted=true; // Set before callbacks which can retire actors.
     const auto snapshot=s;const float x=p->mPosX+20,y=p->mPosY+20;
@@ -181,6 +186,7 @@ void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
     (void)Rings(p,snapshot);p->Die();
 }
 }
+#include "FusionSourceDoomMeteorite41.inc"
 bool IsNativeWorldRemainder269Plant(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&(d->kind==909||d->kind==926||d->kind==918);}
 bool InitializeNativeWorldRemainder269Plant(Plant* p)
@@ -396,12 +402,14 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 }
 #include "FusionSourceNuclear41.inc"
 #include "FusionSourceConnectPortal41.inc"
+#include "FusionSourceWinterCloud41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::JumpSun41)return UpdateJumpSun41(p);
     if(s->family==NativeWorldRemainder269Family::Radiation41)return UpdateSourceRadiation41(p);
     if(s->family==NativeWorldRemainder269Family::ConnectPortal41)return UpdateSourceConnectPortal41(p);
+    if(s->family==NativeWorldRemainder269Family::WinterCloud41)return UpdateSourceWinterCloud41(p);
     if(s->family==NativeWorldRemainder269Family::Meteorite)
     {
         if(s->impacted)return true;p->mVelY+=float(.00098*GetNativeFusionPixelsY(p->mBoard));Position(p,p->mPosX+20+p->mVelX,p->mPosY+20+p->mVelY);p->mRotation=std::fmod(p->mRotation-pi*.01f,2*pi);

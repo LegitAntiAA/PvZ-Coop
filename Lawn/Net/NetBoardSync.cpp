@@ -345,7 +345,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             {auto captured=*beam;captured.ageTicks=projectile->mProjectileAge;frame.worldBeams269.push_back({projectile->mNetId,captured});}
             if(const auto* aux=LawnFusion::GetNativeWorldRemainder269AuxState(projectile))
             {auto captured=*aux;captured.ageTicks=projectile->mProjectileAge;
-             if(captured.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41&&
+             if((captured.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||captured.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41)&&
                 (captured.instanceToken!=board->mProjectiles.DataArrayGetID(projectile)||projectile->mVelX!=0||projectile->mVelY!=0||projectile->mVelZ!=0||projectile->mAccZ!=0||projectile->mRotation!=0||projectile->mRotationSpeed!=0))return false;
              frame.worldRemainder269Aux.push_back({projectile->mNetId,captured});}
             if(const auto* shot=LawnFusion::GetNativeWorldRemainder269ShotState(projectile))
@@ -678,9 +678,10 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
                 if(beam!=frame.worldBeams269.end()&&(type!=PROJECTILE_PEA||scan.mData[start+28]!=MOTION_STAR))return false;
                 const auto aux=std::find_if(frame.worldRemainder269Aux.begin(),frame.worldRemainder269Aux.end(),[=](const auto& c){return c.id==id;});
                 if(aux!=frame.worldRemainder269Aux.end()&&(type!=PROJECTILE_PEA||scan.mData[start+28]!=MOTION_STAR))return false;
-                if(aux!=frame.worldRemainder269Aux.end()&&aux->data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41)
+                if(aux!=frame.worldRemainder269Aux.end()&&(aux->data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||aux->data.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41))
                 {NetBuffer r=scan;r.mReadPos=start+4;const float x=r.ReadF32Or(),y=r.ReadF32Or(),z=r.ReadF32Or(),shadow=r.ReadF32Or();const int order=r.ReadI32Or();const float rotation=r.ReadF32Or();const auto motion=r.ReadU8Or(),frameIndex=r.ReadU8Or(),flags=r.ReadU8Or();const float spin=r.ReadF32Or();const int row=scan.mData[start+3];
-                 // Both use the same stationary native AUX carrier constructor.
+                 // These source effects update their position explicitly;
+                 // their native AUX carrier has no inferred velocity.
                  if(!LawnFusion::NativeMiasma41RawValid(LawnFusion::NativeFusionRowsForBackground(frame.background),row,type,motion,x,y,z,shadow,rotation,spin,flags,order,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1))||!NetProjectileFrameIsSafe(type,frameIndex))return false;}
                 const auto obstacle=std::find_if(frame.sourceObstacles313.begin(),frame.sourceObstacles313.end(),[=](const auto& r){return r.id==id;});
                 if(obstacle!=frame.sourceObstacles313.end())
@@ -936,7 +937,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldBeams269[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;}
     for(const auto& record:frame.worldRemainder269Aux)
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldRemainder269Aux[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;
-     if(record.data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41)p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}
+     if(record.data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||record.data.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41)p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}
     for(const auto& record:frame.worldMiasmas41)
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldMiasmas41[board->mProjectiles.DataArrayGetID(p)]=record.data;
      p->mProjectileAge=record.data.ageTicks;p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}

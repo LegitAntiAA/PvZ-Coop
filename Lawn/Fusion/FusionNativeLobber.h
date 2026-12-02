@@ -22,6 +22,8 @@ int NativeSource41ZombieFirstArmorType(const Zombie* zombie);
 bool CanApplyNativeSource41ZombieBeSmall(const Zombie* zombie,float scale);
 bool ApplyNativeSource41ZombieBeSmall(Zombie* zombie,float scale);
 bool IsNativeLobber(const Plant* plant);
+void UpdateNativeSourceWinterMelonStage41(Plant*); // Actual Bullet176 parent continuation.
+Projectile* EmitNativeSourceWinterMelon176_41(Board*,int row,float baseline,const FusionLobberLaunch&,int damage,int fromType,float rootScale,bool melonSputter,const Plant* actualEmitter=nullptr);
 bool TryActivateNativeGoldCabbage(Plant* plant);
 void FireNativeGoldCabbageVolley(Plant* plant);
 const FusionShooterTimingProfile* GetNativeLobberTimingProfile(const Plant* plant);

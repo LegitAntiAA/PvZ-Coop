@@ -36,6 +36,9 @@ bool ModifyNativeSourcePlantDamage41(Plant*,uint8_t key,float value,bool add=fal
 bool ModifyTempNativeSourcePlantDamage41(Plant*,uint8_t key,float value,float seconds,bool stack=true);
 // Once from canonical host Board phase BEFORE Plant.Update/held/disabled returns.
 // UniTask cancellation is owner destruction, not disabled Animator or Glove.
+bool CanSetNativeSourcePortalBalloon102_41(Plant*);
+bool SetNativeSourcePortalBalloon102_41(Plant*);
+bool HasNativeSourcePortalBalloon102_41(const Plant*);
 void UpdateNativeSourcePlantDamageModifiers41(Board*);
 bool PrepareNativeSource930Shot41(Plant*,SourceAttackEmission41&);
 bool PrepareNativeSource1425Shot41(Plant*,SourceAttackEmission41&);

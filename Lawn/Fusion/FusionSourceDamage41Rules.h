@@ -42,7 +42,7 @@ inline bool SourceDamage41InputsValid(const SourceDamage41Inputs& s)
 // Source70B6B0 numeric pipeline. Query/event callbacks, exact virtual admission
 // and the authoritative RNG draw happen outside this pure function. Caller must
 // consume one float draw for every positive hostile ordinary hit even at crit0.
-inline bool TrySourceBaseDamage41(int raw,const SourceDamage41Inputs& s,int& out)
+template<class Integer> inline bool TrySourceBaseDamage41Value(int raw,const SourceDamage41Inputs& s,Integer& out)
 {
     if(raw<0||!SourceDamage41InputsValid(s))return false;
     if(raw==0){out=0;return true;}
@@ -80,9 +80,14 @@ inline bool TrySourceBaseDamage41(int raw,const SourceDamage41Inputs& s,int& out
         value*=armorMultiplier;
     }
     value=(std::max)(1.f,value);
-    if(!std::isfinite(value)||double(value)>double((std::numeric_limits<int>::max)()))return false;
-    out=int(value);return true;
+    if(!std::isfinite(value))return false;
+    if constexpr(sizeof(Integer)==8){if(double(value)>=9223372036854775808.)return false;}
+    else if(double(value)>double((std::numeric_limits<int>::max)()))return false;
+    out=Integer(value);return true;
 }
+inline bool TrySourceBaseDamage41(int raw,const SourceDamage41Inputs&s,int&out){return TrySourceBaseDamage41Value(raw,s,out);}
+inline bool TrySourceBaseDamageLong41(int raw,const SourceDamage41Inputs&s,int64_t&out){return TrySourceBaseDamage41Value(raw,s,out);}
+
 template<class Draw> bool TryResolveSourceBaseDamage41(int raw,SourceDamage41Inputs s,Draw&& draw,int& out)
 {
     if(raw<0||!SourceDamage41InputsValid(s))return false;

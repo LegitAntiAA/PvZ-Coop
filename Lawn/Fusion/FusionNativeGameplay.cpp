@@ -3,6 +3,7 @@
 #include "FusionProducerRules.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeReactive41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeChomper268.h"
@@ -281,6 +282,8 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         if(!TerrainAllows(board,column,row,incoming,cell,moving))return false;
         plan={nullptr,incoming,kFusionNoPlant};return true;
     }
+    if(!moving&&cell.mNormalPlant&&CanFeedNativeSourceUltimateIceDoom41(cell.mNormalPlant,incoming))
+    {plan={cell.mNormalPlant,981,981};plan.sourceFeed41=true;return true;}
     if(!moving&&incoming==19&&cell.mNormalPlant)
         if(const auto*recipient=GetNativePlantData(cell.mNormalPlant);recipient&&(recipient->kind==1294||recipient->kind==1291||recipient->kind==1297||recipient->kind==1305)&&FusionUsesSource41Plant(recipient->kind))
         {plan={cell.mNormalPlant,recipient->kind,recipient->kind};plan.sourceFeed41=true;return true;}
@@ -634,7 +637,7 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
-        if(plan.sourceFeed41)return (parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
+        if(plan.sourceFeed41)return (parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
     }

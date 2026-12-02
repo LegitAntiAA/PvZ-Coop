@@ -1,4 +1,7 @@
 #include "FusionNativeDefender.h"
+#include "FusionNativePortalPea114.h"
+#include "FusionNativePortal41.h"
+#include <bit>
 #include "FusionNativeSnowGun363.h"
 #include "FusionNativeGeneratedLobber41.h"
 #include "FusionPlantTags41.h"
@@ -455,4 +458,5 @@ bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
     return true;
 }
 #include "FusionNativeSnowBall41.inc"
+#include "FusionNativePortalPea114.inc"
 }

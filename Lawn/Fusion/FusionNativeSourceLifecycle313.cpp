@@ -1,3 +1,4 @@
+#include "FusionNativeFire.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeExtendedZombie347.h"
@@ -67,7 +68,7 @@ thread_local std::vector<Ref> active;
 struct Scope{explicit Scope(const Ref& r){active.push_back(r);}~Scope(){active.pop_back();}};
 bool Active(const Ref& r)
 {for(const auto& a:active)if(a.board==r.board&&a.uid==r.uid&&a.epoch==r.epoch&&a.token==r.token)return true;return false;}
-int Reason(uint16_t kind,int reason){if(kind==223&&FusionUsesSource41Zombie(kind))return reason==1?1:2;if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||FusionBungeeShared41Kind(kind)||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
+int Reason(uint16_t kind,int reason){if(kind==54&&FusionUsesSource41Zombie(kind))return 2;if(kind==223&&FusionUsesSource41Zombie(kind))return reason==1?1:2;if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||FusionBungeeShared41Kind(kind)||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
 bool Definition(ReanimationType type,std::string* error)
 {
  ReanimatorEnsureDefinitionLoaded(type,false);
@@ -89,6 +90,8 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
   p.reason=2; // The source prefix overwrites the normalized virtual reason.
   if(!CanConsumeNativeGarlicDoom41(z))return Reject(error,"Source garlicDoom prefix unavailable.");
  }
+ if(const auto* action=GetNativeZombieActionData(z);action&&action->jalaedOnDeath&&FusionUsesSource41Zombie(r.kind))
+  if(!CanApplyNativeSourceJalaedExplosion41(z,100,true))return Reject(error,"Source JalaedExplode continuation unavailable.");
  const double maximum=double(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth;
  if(maximum<0||!std::isfinite(c->sourcePoints+float(maximum/12000.0)))return Reject(error,"Source death points invalid before any callback/status mutation.");
  if(FusionBoss361Kind(r.kind))

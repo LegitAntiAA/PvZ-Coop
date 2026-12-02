@@ -24,8 +24,13 @@ bool ApplyNativeSourcePurple110Impact41(Projectile*,Zombie*);
 bool ApplyNativeSourceFireZombieDamage41(Projectile*,Zombie*,bool warm,int primarySourceType=0);
 bool ApplyNativeFireImpact(Projectile* projectile, Zombie* primary);
 void NativeWarmAfterDamage(Zombie* target);
-// Source Zombie.JalaedExplode: radius1 at source Shadow+Y.7, rows+/-1,
-// excludes the source, shieldless damage, optional Warm after each hit.
+// Actual ordinary Zombie.JalaedExplode: radius1 at Shadow+Y.7, rows+/-1,
+// typed4/report-1 and optional virtualSetJalaed after each secondary hit.
+struct NativePoisonRecipient41;
+bool CanSetNativeSourceJalaed41(const Zombie*);
+bool SetNativeSourceJalaedAllocated41(const NativePoisonRecipient41&);
+bool CanApplyNativeSourceJalaedExplosion41(Zombie*,int damage=100,bool jala=true);
+bool ApplyNativeSourceJalaedExplosion41(const NativePoisonRecipient41&,int damage=100,bool jala=true);
 void ApplyNativeFireSourceExplosion(Zombie* source,int damage = 100,bool warm = true);
 // Source BombCherry.Explode: one heal per overlapping CherryNut collider.
 void HealNativeCherryNutFromCircle(Board* board,double centerX,double centerY,int row,

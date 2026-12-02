@@ -1,4 +1,5 @@
 // Actual StarHypno/MoneyHypnoShroom callbacks. Included by NativeHypno269.cpp.
+void ResumeNativeSourceSniperCattail41(Board*,const SourceDelayedAction41&);
 namespace {
 struct HypnoBiteWorld41 {
     LawnApp* app=nullptr;Board* board=nullptr;uint64_t serial=0;uint32_t epoch=0;
@@ -202,6 +203,7 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        HypnoBiteRunDelayed41(world,action);
+        if(action.kind==SourceDelayedAction41Kind::SniperCattailStream)ResumeNativeSourceSniperCattail41(board,action);
+        else HypnoBiteRunDelayed41(world,action);
     }
 }

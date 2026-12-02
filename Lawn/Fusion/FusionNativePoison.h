@@ -39,6 +39,8 @@ struct NativePoisonRecipient41
 };
 bool CaptureNativePoisonRecipient41(Zombie*,NativePoisonRecipient41&);
 bool CanSetNativePoison41(Zombie*,float sourceSeconds=10);
+Zombie* ResolveNativePoisonRecipient41(const NativePoisonRecipient41&); // Same allocated generation, including a synchronous lethal tail.
+bool RemoveNativePoisonAllocated41(const NativePoisonRecipient41&); // Actual RemoveBuff4; no creation or untimed-stack removal.
 bool SetNativePoisonAllocated41(const NativePoisonRecipient41&,float sourceSeconds=10);
 // Actual direct poisonLevel=max(old,minimum), then the separate virtual SetPoison.
 bool SetNativePoisonMinimum41(Zombie*,int minimum);

@@ -1,5 +1,6 @@
 #include "FusionNativeReactive41.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionSourceWinterMelon41Rules.h"
 #include "../GridItem.h"
 #include "FusionNativePortal41.h"
 #include "FusionPlantKind41Rules.h"
@@ -46,6 +47,7 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==176)return EnsureNativeLobberEffect41(b,56);
  if(k==158)return true; // Source112 uses the explicit native visual adapter below.
  if(k==71)return EnsureNativeLobberEffect41(b,55)&&EnsureNativeLobberEffect41(b,60);
  if(k==174)return EnsureNativeSourceEffect269(b,125);
@@ -371,10 +373,12 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
     p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard)||!NativeSourceDamage41WorldSupported(p->mBoard))return false;
  LobberOps41 n(p,nullptr);n.Splash(4);return true; // Actual Bullet_melon.AttackOtherZombie's shared IceAll branch.
 }
+#include "FusionSourceWinterMelon176_41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
+ if(data->kind==176)return Winter176Impact41(p,z);
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard)||data->hitLatched)return true;
  if(!IsNativeGeneratedLobber41(p))return true;LobberOps41 n(p,z);
  if(!n.Preflight())return true;
@@ -401,6 +405,7 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 bool NativeGeneratedLobber41Contact(Projectile* p)
 {
  if(!IsNativeGeneratedLobber41(p))return false;
+ if(GetNativeProjectileData(p)->kind==176)return Winter176Contact41(p);
  const auto* data=GetNativeProjectileData(p);GeneratedKernel41Rect rect{};
  if(!TryGeneratedLobber41Rect(data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionLobberPixelsX,GetNativeFusionPixelsY(p->mBoard),rect))return true;
  const uint32_t uid=p->mBoard->mProjectiles.DataArrayGetID(p);auto* c=GetNativeContext(p->mBoard);

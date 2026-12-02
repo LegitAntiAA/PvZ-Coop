@@ -7,7 +7,7 @@ namespace LawnFusion
 {
 enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425 };
 struct SourceAttackContribution41 {uint8_t key=0;float value=0;};
-enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow};
+enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot};
 struct SourceAttackTimeline41
 {
     bool ready=false;
@@ -34,12 +34,13 @@ struct SourcePlantAttack41State
     SourcePlantAttack41Policy policy=SourcePlantAttack41Policy::Unbound;
     int baseDamage=0,damage=0;
     float interval=0,speedAdder=0,attributeSpeed=0,countdown=0;
+    float portalBalloonRemaining102=0; // Actual Effect102 membership: positive remaining, no refresh while present.
     float cherryFastRemaining106=0; // Effect106: one +.5 attack-only contribution, refreshed5s lease.
     float externalSpeed=0; // Actual external AddSpeed contributions, independent of keySelf.
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,11> damageEntries{}; // Actual insertion order, including Pot keys56/58/61.
+    std::array<SourceAttackContribution41,13> damageEntries{}; // Actual insertion order, including Pot keys56/58/61.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
     std::vector<SourceTempSpeed41Waiter> potSpeed41; // Independent actual Jala/Dragon AddSpeed async waiters.
@@ -58,6 +59,8 @@ bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy,int baseDamage,f
 bool TryAddSourcePlantSpeed41(SourcePlantAttack41State&,float);
 bool TryAddSourcePotSpeedLease41(SourcePlantAttack41State&,float value,int32_t nativeTick);
 bool TryStepSourcePotSpeedLeases41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick);
+bool TrySetSourcePortalBalloon102_41(SourcePlantAttack41State&);
+bool TryStepSourcePortalBalloon102_41(SourcePlantAttack41State&,float sourceDelta);
 bool TrySetSourceCherryFastShoot106_41(SourcePlantAttack41State&);
 bool TryStepSourceCherryFastShoot106_41(SourcePlantAttack41State&,float);
 bool TrySetSourceUltimateIce2Modifier52_41(SourcePlantAttack41State&,float value);

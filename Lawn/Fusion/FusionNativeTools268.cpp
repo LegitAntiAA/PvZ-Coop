@@ -25,7 +25,7 @@ namespace LawnFusion
 namespace
 {
 bool CanSelectSourceOrCannon268(const Plant*p)
-{return CanSelectNativeSourceJalaPuff41(p)||CanAimNativeCannon268(p);}
+{return CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeCannon268(p);}
 bool Current(Board* b){return b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b);}
 bool Host(Board* b){return Current(b)&&!b->mApp->NetIsClient();}
 int LocalSlot(Board* b){return b->mApp->NetActive()&&b->mApp->mNetManager?b->mApp->mNetManager->GetMySlot():0;}
@@ -184,7 +184,8 @@ bool HandleNativeTools268Command(Board* b,int slot,const FusionCommand& command)
         auto* p=ResolvePlant(b,command.sourceId,command.sourceToken);
         if(!Playing(b,slot)||GetNativeEquipmentClaimedBy(b,slot)||GetNativeFertilize269ClaimedBy(b,slot)||context->gloveHolds[slot].plantId||
             !AllowedPlant(b,p,slot)||!CanSelectSourceOrCannon268(p))return false;
-        if(IsNativeSourceJalaPuff41(p)){if(!CommitNativeSourceJalaPuffTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
+        if(IsNativeSourceUltimateIceDoom41(p)){if(!CommitNativeSourceUltimateIceDoomTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
+        else if(IsNativeSourceJalaPuff41(p)){if(!CommitNativeSourceJalaPuffTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
         else if(!CommitAimNativeCannon268(p,command.boardTargetX,command.boardTargetY))return false;
         Reset(Cursor(b,slot));return true;
     }

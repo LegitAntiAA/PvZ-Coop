@@ -107,20 +107,28 @@ bool UpdateSourceConnectPortal41(Projectile*p)
  return true;
 }
 }
-bool CanCreateNativeSourceConnectPortal41(Board*b,int count,int shots,int raw)
+namespace {
+bool ConnectPortalBirthReady41(Board*b,int count,int shots,int raw)
 {
- return b&&b->mApp&&b->mApp->mBoard==b&&!b->mApp->NetIsClient()&&CanApplyNativeFusionGameplay(b)&&NativeSourceDamage41WorldSupported(b)&&
+ return b&&b->mApp&&b->mApp->mBoard==b&&!b->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(b)&&
   count>=1&&count<=5&&shots>=1&&shots<=80&&raw>=0&&b->mProjectiles.mSize<b->mProjectiles.mMaxSize&&
   LawnNet::NetSourceSound284Ready(b->mApp,95)&&LawnNet::NetSourceSound284Ready(b->mApp,0)&&LawnNet::NetSourceSound284Ready(b->mApp,1)&&LawnNet::NetSourceSound284Ready(b->mApp,2)&&
   EnsureNativeWorldRemainder269AuxVisual(b,NativeWorldRemainder269Family::ConnectPortal41,0)&&EnsureNativeWorldRemainder269AuxVisual(b,NativeWorldRemainder269Family::ConnectPortal41,1);
 }
-Projectile* CreateNativeSourceConnectPortal41(Board*b,int count,int shots,float sourceX,int raw)
+}
+bool CanCreateNativeSourceConnectPortal41(Board*b,int count,int shots,int raw)
+{return CanApplyNativeFusionGameplay(b)&&ConnectPortalBirthReady41(b,count,shots,raw);}
+Projectile* CreateNativeSourceConnectPortal41(Board*b,int count,int shots,float sourceX,int raw,const NativePlant41Key* continuation)
 {
- if(!std::isfinite(sourceX)||!CanCreateNativeSourceConnectPortal41(b,count,shots,raw))return nullptr;
+ if(!std::isfinite(sourceX))return nullptr;
+ if(continuation){NativePlant41Facts owner;
+  if(continuation->board!=b||!continuation->app||continuation->app->mBoard!=b||continuation->app->NetIsClient()||!TryReadNativePlant41(*continuation,owner))return nullptr;
+  const auto*c=GetNativeContext(b);if(!c||c->adventureTeardown||!ConnectPortalBirthReady41(b,count,shots,raw))return nullptr;
+ }else if(!CanCreateNativeSourceConnectPortal41(b,count,shots,raw))return nullptr;
  const float top=ConnectPortalLandY41(b,sourceX,0),bottom=ConnectPortalLandY41(b,sourceX,GetNativeFusionRowCount(b));
  const float center=(top+bottom)*.5f+1.2f,half=std::abs(top-bottom)*5.f*.5f*.2f;
  const float x=BoardX(b,sourceX),y=BoardY(b,center);const ConnectPortalWorld41 world(b);
- auto*p=CreateNativeAuxiliary269Carrier(b,GetNativeFusionRowCount(b)/2,x,y);if(!p)return nullptr;
+ auto*p=continuation?CreateNativeAuxiliary269Continuation41(*continuation,GetNativeFusionRowCount(b)/2,x,y):CreateNativeAuxiliary269Carrier(b,GetNativeFusionRowCount(b)/2,x,y);if(!p)return nullptr;
  auto*s=EditNativeWorldRemainder269AuxState(p,true);if(!s){p->Die();return nullptr;}
  *s={};s->family=NativeWorldRemainder269Family::ConnectPortal41;s->instanceToken=b->mProjectiles.DataArrayGetID(p);
  auto&cp=s->connectPortal41;cp.ready=true;cp.damage=raw;cp.expireAge=400;cp.portalCount=uint8_t(count);cp.inY=BoardY(b,center-half);cp.outY=BoardY(b,center+half);

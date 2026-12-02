@@ -517,6 +517,14 @@
       "sourceFieldsSha256": "ba2a6a283b307e122ddb2e1d770be8bf58f54476269f885b5872e21ef11bd59f"
     },
     {
+      "id": 364,
+      "name": "Death Star (TD)",
+      "introduce": "<align=left><color=black>\"I could destroy almost the entire planet if I wanted to,\" boasts Death Star, \"and they'd all blame it on the biggest star in the sky...\"</color>",
+      "info": "Death Star transforms into a Doom Meteor and crashes into the ground.\n\n<color=black>Special: </color><color=#8B0000>Disappears after 3s and summons a Doom Meteor that deals 1800 area damage on impact and splits into 180 spore stars each dealing 20 damage.</color>",
+      "cost": "Cost: <color=#8B0000>175</color>\nRecharge: <color=#8B0000>90s</color>\n",
+      "sourceFieldsSha256": "98294fc0e608ceade6683eefd22ce1e0e0022e1a5ff1de4e9c33145c90033276"
+    },
+    {
       "id": 900,
       "name": "Empress-shroom",
       "info": "Empress-shroom summons zombies that will fight for you!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Hypnotizes biters up to 5 times.\n<color=black>•</color> Every 30 seconds, randomly selects 1 of the following zombies to summon:\nFootball-nut Zombie | Enraged Cherryshooter Newspaper Zombie | Pea Commando Football | Bobsled Zomboni | Scholar Zombie | Zombarine.\n<color=black>•</color> Instantly summons a zombie when an Enchantress-shroom dies within a 3×3 range.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Summon Interval → 10s | Enchantress-shroom Subspecies Unlocked\n2. Can now summon corresponding Odyssey Zombies</color>",
@@ -1981,6 +1989,14 @@
       "sourceFieldsSha256": "ea2fe9868bc1f5afc2c4bc3272d830dc30ec7a8e62c02379c9fb2666ebd14183"
     },
     {
+      "id": 1167,
+      "name": "Blazer Snipea",
+      "introduce": "<align=left><color=black>Other snipers envy Blazer Snipea for being a reliable assistant to the commander, even though she is still a little one. \"Talent is one thing, but... I have to thank the commander for cultivating me!~\"Blazer Snipea says, but in reality, it's because Blizzard Commando is naturally cold and always keeps Blazer Snipea as a warm-up buddy.</color>",
+      "info": "Blazer Snipea snipes and enflames up zombies anywhere on the map!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>300/3s</color>\n<color=black>Special: </color><color=#8B0000>Attacks inflict the Enflamed debuff and deal 100 damage to nearby zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snipea + Jalapeno</color>\n",
+      "sourceFieldsSha256": "6592251cfcbdeb7c6327526f1b442fb1b92f5bd7d8eb5753b00453b7660cf26d"
+    },
+    {
       "id": 1168,
       "name": "Pea-storm Commando",
       "info": "Pea-storm Commando shoots peas at zombies, with a small chance of shooting a massive mixed bag of peas!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>20×6/1.5s\n<color=black>Ultimate: </color><color=#8B0000>?×3/0.02s</color>\n<color=black>Special: </color><color=#8B0000>2% chance to shoot a barrage of random peas (regular peas, ignited peas, snow peas, hypno peas, but all flattened to 20 damage) each attack, lasting 5s. You can switch between Pea-storm Commando and Snipea with Peashooter.</color>",
@@ -2635,6 +2651,14 @@
       "introduce": "<align=left><color=black>Breeze Blover is a -4°C air conditioner. When his chilly breeze blows, it feels like stepping straight into winter. Even Snow Pea is frozen, the cold wind actually froze his own projectiles. What could possibly be colder than that? Answer: The atmosphere after Coldsnap Bean's told one of his totally tone deaf jokes.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Blover + Ice-shroom</color>\n",
       "sourceFieldsSha256": "401b07e12bc7546c05c01dafee837458258ea319b28789debf653913cb39cc42"
+    },
+    {
+      "id": 1277,
+      "name": "Death Star",
+      "introduce": "<align=left><color=black>\"I could destroy almost the entire planet if I wanted to,\" boasts Death Star, \"and they'd all blame it on the biggest star in the sky...\"</color>",
+      "info": "Death Star transforms into a Doom Meteor and crashes into the ground.\n\n<color=black>Special: </color><color=#8B0000>Disappears after 3s and summons a Doom Meteor that deals 1800 area damage on impact and splits into 180 spore stars each dealing 20 damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Starfruit + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "38581e61f369f475abef39b180c86cba468153857e0ed114929f22a556167346"
     },
     {
       "id": 1278,
@@ -3675,6 +3699,14 @@
       "info": "Hot Pot uses flames to ignite the fighting spirit of fire plants above it.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Once every 0.2s, when affected by a Jalapeno effect, restores 20 HP to fire-type catapults, shooters, etc. above it and grants them a 50% bonus Attack Speed for 5s. This bonus can stack.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Flower Pot</color>\n",
       "sourceFieldsSha256": "e7b449b45286d89c9f14b9f541abf34f82f54d92ad245ae5e7ff7fb83aaa624c"
+    },
+    {
+      "id": 1478,
+      "name": "Snipurr",
+      "introduce": "<align=left><color=black>\"Awoo! Awoo!\" Snipurr is the most refined member of the sniper corps. Her hairstyle, goggles, and barrel were all meticulously designed, and the barrel even makes a special sound when fired. Unfortunately, the craftsman who made it failed to understand her specifications. Every shot goes \"meow,\" so she has to howl even louder to drown it out.</color>",
+      "info": "Snipurr snipes with its cattail, then relentlessly pursues tough enemies after scoring a headshot.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>500/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Aquatic plant. Targeting range, attack range, and attack method are the same as Snipea.\n<color=black>•</color> If the target survives a headshot, spawns a tracking spike around it every 0.05s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snipea > Cattail</color>\n",
+      "sourceFieldsSha256": "03d9b0d3d7d94e13384e219e23e4554db455570bf70eb45fc6a31309edf20bba"
     },
     {
       "id": 1480,

@@ -3,11 +3,14 @@
 #include "FusionWorldRemainder269Rules.h"
 #include "FusionSourceNuclear41Rules.h"
 #include "FusionSourceConnectPortal41Rules.h"
+#include "FusionSourceWinterMelon41Rules.h"
 #include <vector>
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
 struct NativePlant41Key;
+bool CanCreateNativeSourceDoomMeteorite41(Board*);
+Projectile* CreateNativeSourceDoomMeteorite41(const NativePlant41Key&);
 struct NativeWorldRemainder269Reference {uint16_t id=0;uint32_t token=0;};
 struct NativeWorldRemainder269Pending {int deadline=0;uint8_t type=0;};
 struct NativeWorldRemainder269BoardState
@@ -16,7 +19,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -32,6 +35,7 @@ struct NativeWorldRemainder269AuxState
     float jumpSpeed41=0;
     SourceRadiation41State radiation41;
     SourceConnectPortal41State connectPortal41;
+    SourceWinterCloud41State winterCloud41;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};
@@ -78,7 +82,10 @@ Projectile* CreateNativeSourceRadiation41(Board*,float x,float y,int row,int raw
 // Source ConnectPortal.CreatePortalGroups: actual own Portal/PortalBall
 // objects, four-second lifetime, no BulletID or effect-kind substitution.
 bool CanCreateNativeSourceConnectPortal41(Board*,int portalCount,int shootCount,int raw);
-Projectile* CreateNativeSourceConnectPortal41(Board*,int portalCount,int shootCount,float sourceX,int raw);
+bool HasNativeSourceWinterCloud41(const Board*);
+bool CanSetNativeSourceWinterCloud41(Board*);
+Projectile* SetNativeSourceWinterCloud41(const NativePlant41Key&,bool melonSputter,uint8_t sourceStatus);
+Projectile* CreateNativeSourceConnectPortal41(Board*,int portalCount,int shootCount,float sourceX,int raw,const NativePlant41Key* continuation=nullptr);
 // Root binds the actual DoomType1/2 factory and source Particle27 separately.
 // Nuclear2 must honor GameConfig.distablexplodeFlash; Nuclear1 is unconditional.
 bool EnsureNativeSourceNuclearDoom41(Board*,uint8_t doomType);

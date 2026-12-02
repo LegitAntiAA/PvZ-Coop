@@ -2,7 +2,7 @@
 #include "FusionNativeExtendedZombie313.h"
 #include "FusionExtendedZombie347Rules.h"
 #include "FusionSourceDeathBudget319.h"
-class Projectile;class Board;class LawnApp;
+class Projectile;class Board;class LawnApp;class Coin;
 namespace LawnFusion
 {
 // All347 actors reuse extendedZombies313 + sourceGraphs313. No second owner,
@@ -16,6 +16,13 @@ bool FallNativeSnowShield50(Zombie*);
 bool DestroyNativeLevitation41(Zombie*);
 bool NativeEternal332OwnsRootMove41(const Zombie*);
 bool ApplyNativeBedRock132MindControl41(Zombie*,int level);
+bool CanShootNativePortalDoor52_41(Zombie*);
+bool ShootNativePortalDoor52_41(Zombie*);
+bool FallNativePortalDoor52_41(Zombie*);
+bool ApplyNativePortalDoor52Armor41(Zombie*,int damage,int&remaining);
+Coin* DropNativePortalDoor52Armor41(Zombie*);
+bool CanApplyNativeTrainingDummy54Damage(Zombie*,int type,int raw,int report,bool fix);
+bool ApplyNativeTrainingDummy54Damage(Zombie*,int type,int raw,int report,bool fix);
 bool CanShootNativeSuperLevitation236(Zombie*,std::string* error=nullptr);
 bool ShootNativeSuperLevitation236(Zombie*);
 bool ApplyNativeSnowShield50Armor(Zombie*,int damage,int&remaining);

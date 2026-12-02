@@ -26,6 +26,7 @@
 #include "FusionPlantDamage41Rules.h"
 #include "FusionPlantAttack41Rules.h"
 #include "FusionSourceSniper41Rules.h"
+#include "FusionSourceWinterMelon957Rules.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCapturedAttack41Rules.h"
 #include "FusionSourceTangle41Rules.h"
@@ -224,6 +225,7 @@ struct NativePlantData
     int32_t sourcePlantStage41=0; // Actual Plant.thePlantStage; distinct from crack appearance.
     SourceFurnace41State sourceFurnace41;
     SourceSniper41State sourceSniper41;
+    SourceWinterMelon957State sourceWinterMelon95741;
     SourceScaredyPot41State sourceScaredyPot41;
     bool sourceScaredyNutNear41=false;
     float sourceScaredyNutTime41=0,sourceScaredyNutCooldown41=0,sourceScaredyNutAction41=-1;
@@ -254,6 +256,8 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourceWinterMelon957Valid(d.sourceWinterMelon95741)||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=957)&&!SourceWinterMelon957Fresh(d.sourceWinterMelon95741)))return false;
     if(!SourcePotExtra41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotExtra41))return false;
     if(!SourceSpruce41StateValid(d.kind,d.sourceSpruce41)||(d.sourceSpruce41.ready&&!FusionUsesSource41Plant(d.kind))||
        (d.sourceSpruce41.thornsFromType!=-1&&d.sourceSpruce41.thornsFromType!=0&&!FusionFindPlant(d.sourceSpruce41.thornsFromType)))return false;
@@ -280,10 +284,20 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePlantAttack41StateValid(s))return false;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1448))return false;
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==1448&&d.sourceSniper41.ready&&
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready){
+        const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
+        const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
+        const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
+            (s.timeline.blending?(outgoing==5||outgoing==6):outgoing==0);
+        if(!scaredy&&!cattail)return false;
+    }
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1478&&d.sourceSniper41.ready&&
+       (d.sourceSniper41.shots<0||d.sourceSniper41.shots>5||d.sourceSniper41.angleDegrees!=0))return false;
     for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==52&&(!FusionUsesSource41Plant(d.kind)||d.kind!=995))return false;
+    for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==51&&!FusionUsesSource41Plant(d.kind))return false;
+    if(s.portalBalloonRemaining102!=0&&!FusionUsesSource41Plant(d.kind))return false;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&d.kind!=1431)for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     const auto* def=FusionFindPlant(d.kind);
@@ -301,6 +315,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==981)return neutral&&SourceReactive41ClockValid(981,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==990)return neutral&&SourceReactive41ClockValid(990,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==992)return neutral&&SourceReactive41ClockValid(992,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=50;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==977)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
@@ -433,6 +448,7 @@ struct NativeProjectileData
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
     float sourceTrackSpeed41=5.f; // Actual Bullet.trackSpeed128; separate from normalSpeed and Star269's own state.
+    float sourceProjectileScale41=1.f; // Actual176 root scale after InitData/cloud override.
     uint32_t sourceNativeAge41=0; // Host capture mirror of real native age.
     uint32_t sourceExistAnchorAge41=0;
     float sourceExistBaseSeconds41=0; // Value at anchor; never a separately ticking clock.
@@ -440,6 +456,8 @@ struct NativeProjectileData
 
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
+    if(!std::isfinite(d.sourceProjectileScale41)||
+       (d.sourceRevision41&&d.kind==176?(d.sourceProjectileScale41<.16f||d.sourceProjectileScale41>.4f):d.sourceProjectileScale41!=1.f))return false;
     if(!std::isfinite(d.sourceTrackSpeed41)||d.sourceTrackSpeed41<0||
        ((!d.sourceRevision41||(d.kind!=34&&d.kind!=35&&d.kind!=37&&d.kind!=234&&d.kind!=253))&&d.sourceTrackSpeed41!=5.f))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
@@ -734,6 +752,7 @@ bool AttachNativeProjectile(Board* board, Projectile* projectile, const NativePr
 // Allocation only. The caller publishes its typed auxiliary metadata before
 // returning; no BulletID, position container or independent clock is created.
 Projectile* CreateNativeAuxiliary269Carrier(Board* board,int row,float centerX,float centerY);
+Projectile* CreateNativeAuxiliary269Continuation41(const NativePlant41Key&,int row,float centerX,float centerY);
 bool AttachNativeCoinValue(Board* board, Coin* coin, int value, bool money = false);
 int GetNativeCoinValue(const Coin* coin, int fallback);
 bool IsNativeMoneyCoin(const Coin* coin);

@@ -27,7 +27,7 @@ int Damage(const SourcePlantAttack41State& s)
 bool GenericModifier41Key(uint8_t key){return key==0||key==15||key==55||key==56||key==58||key==61;}
 bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add,std::optional<float> maximum={})
 {
-    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=48&&key!=54&&key!=27&&key!=18&&key!=31&&key!=52))return false;
+    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=48&&key!=54&&key!=27&&key!=18&&key!=31&&key!=52&&key!=51))return false;
     if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
     unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
     if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
@@ -50,11 +50,12 @@ bool Finalize(SourcePlantAttack41State& next,SourcePlantAttack41State& out)
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
 {
     if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PeaScaredy1425)||s.baseDamage<0||s.damage<0||
+       !Finite(s.portalBalloonRemaining102)||s.portalBalloonRemaining102<0||s.portalBalloonRemaining102>1||
        !Finite(s.cherryFastRemaining106)||s.cherryFastRemaining106<0||s.cherryFastRemaining106>5||!Finite(s.externalSpeed)||s.externalSpeed<-.750001f||s.externalSpeed>.000001f||!Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
        s.damageCount>s.damageEntries.size()||s.potSpeed41.size()>65535||s.tempDamage41.size()>65535||s.jalaRemaining.size()>65535||s.sunRepairRemaining31.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
        !SourceShooterParent41StateValid(s.parent)||(s.policy==SourcePlantAttack41Policy::Unbound&&!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)
-        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.externalSpeed==0&&s.cherryFastRemaining106==0&&s.attributeSpeed==0&&s.countdown==0&&
+        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.externalSpeed==0&&s.portalBalloonRemaining102==0&&s.cherryFastRemaining106==0&&s.attributeSpeed==0&&s.countdown==0&&
             !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&
             std::all_of(s.damageEntries.begin(),s.damageEntries.end(),[](const auto& e){return !e.key&&e.value==0;})&&s.jalaRemaining.empty()&&s.sunRepairRemaining31.empty()&&s.tempDamage41.empty()&&s.potSpeed41.empty();
     if(Mutable(s)){if(s.interval<=0||!s.baseDamage)return false;}
@@ -66,7 +67,7 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
     for(const auto& w:s.potSpeed41)if((w.value!=.05f&&w.value!=.1f&&w.value!=.5f)||!Finite(w.remaining)||w.remaining<0||w.remaining>5||w.initialNativeTick<0)return false;
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
     if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
-    bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false,seen52=false;
+    bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false,seen52=false,seen51=false;
     bool seen0=false,seen15=false,seen55=false,seen56=false,seen58=false,seen61=false;
     for(unsigned i=0;i<s.damageEntries.size();++i)
     {
@@ -77,6 +78,7 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
         else if(e.key==27){if(seen27||e.value<0||e.value>.6000001f)return false;seen27=true;}
         else if(e.key==18){if(seen18||e.value<1.f||e.value>1.f+float((std::numeric_limits<int32_t>::max)())*.3f)return false;seen18=true;}
         else if(e.key==31){if(seen31)return false;seen31=true;}
+        else if(e.key==51){if(seen51||e.value!=(s.portalBalloonRemaining102>0?-.9f:0.f))return false;seen51=true;}
         else if(e.key==52){if(seen52||e.value<0)return false;seen52=true;}
         else if(e.key==0){if(seen0)return false;seen0=true;}
         else if(e.key==15){if(seen15)return false;seen15=true;}
@@ -94,6 +96,7 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
             bool* seen=w.key==0?&refresh0:w.key==15?&refresh15:w.key==55?&refresh55:w.key==56?&refresh56:w.key==58?&refresh58:&refresh61;if(*seen)return false;*seen=true;
         }else if(w.refreshDeadline!=0||w.deadlineWrittenTick!=0)return false;
     }
+    if(s.baseDamage&&s.portalBalloonRemaining102>0&&!seen51)return false;
     if(!seen31&&!s.sunRepairRemaining31.empty())return false;
     if(!seen48&&!s.jalaRemaining.empty())return false;
     if(!s.baseDamage&&(s.damageCount||!s.jalaRemaining.empty()||!s.sunRepairRemaining31.empty()||!s.tempDamage41.empty()))return false;
@@ -133,6 +136,23 @@ bool TryStepSourcePotSpeedLeases41(SourcePlantAttack41State& s,float delta,int32
   if(w.remaining>0)next.potSpeed41[kept++]=w;else next.speedAdder-=w.value;
  }
  next.potSpeed41.resize(kept);return Finalize(next,s);
+}
+bool TrySetSourcePortalBalloon102_41(SourcePlantAttack41State& s)
+{
+ if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
+ if(s.portalBalloonRemaining102>0)return true; // Actual caller HasBuff102; no deadline overwrite.
+ auto next=s;next.portalBalloonRemaining102=1.f;
+ // ModifyDamage returns before its dictionary write for baseDamage0. The
+ // effect still belongs to that real passive plant and still expires.
+ return ModifyDamage(next,51,-.9f,false)&&Finalize(next,s);
+}
+bool TryStepSourcePortalBalloon102_41(SourcePlantAttack41State& s,float delta)
+{
+ if(!SourcePlantAttack41StateValid(s)||!Finite(delta)||delta<0||delta>1)return false;
+ if(s.portalBalloonRemaining102==0||delta==0)return true;
+ auto next=s;next.portalBalloonRemaining102-=delta;
+ if(next.portalBalloonRemaining102<=0){next.portalBalloonRemaining102=0;if(!ModifyDamage(next,51,0.f,false))return false;}
+ return Finalize(next,s);
 }
 bool TrySetSourceCherryFastShoot106_41(SourcePlantAttack41State& s)
 {

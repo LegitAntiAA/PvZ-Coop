@@ -17,6 +17,8 @@ Projectile* EmitNativeSourceFloatingSpore41(Plant*,float x,float y,int capturedD
 bool NativeSourceDoomShooter41WorldSupported(const Board*);
 bool InitializeNativeSourceDoomShooter41Plant(Plant*);
 Projectile* LaunchNativeSourceDoom41(Plant*,uint16_t kind,int damage,int row,uint8_t way,uint8_t status,float x,float y,int report);
+struct SourceDelayedAction41;
+void ResumeNativeSourceSniperCattail41(Board*,const SourceDelayedAction41&);
 bool NativeSourceSniper41WorldSupported(const Board*);
 bool NativeSourceSniper41PublicShoot1(Plant*); // Real virtual73 only; no parent counter/Event5.
 bool InitializeNativeSourceSniper41Plant(Plant*);

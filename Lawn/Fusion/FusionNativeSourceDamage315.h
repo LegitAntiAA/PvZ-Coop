@@ -6,6 +6,7 @@ namespace LawnFusion
 {
 // Base GetDamage only; family virtual overrides/caps are applied by their
 // typed bridge after this result. Source212 protection respects fix/MC.
+bool ResolveNativeSourceBaseDamageLong41(Zombie*,int raw,bool fix,int64_t&resolved,int report,bool commit);
 bool ResolveNativeSourceBaseDamage315(Zombie*,int raw,bool fix,int& resolved,int sourceReportType=-1);
 bool ApplyNativeSourceTypedDamage313(Zombie*,int sourceType,int raw,bool fix=false,int sourceReportType=-1);
 bool InitializeNativeSource41DamageFacts(Zombie*);

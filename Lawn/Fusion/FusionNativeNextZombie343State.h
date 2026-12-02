@@ -12,6 +12,9 @@ struct NativeEternal41Contact
 };
 struct NativeNextZombie343State
 {
+    int32_t portalDoorShots52=0; // HOST ONLY actual unchecked shootCount, may pass4 while frozen.
+    int64_t dummySecond54=0;int dummyTakeTimes54=0;float dummyLastTake54=0,dummyUpdate54=0,dummyCurrentDps54=0;
+    std::vector<float>dummyQueue54; // HOST ONLY actual chronological Queue<float>, max10.
     std::vector<NativeEternal41Contact> eternalQueue41; // HOST ONLY actual332 Queue<Plant> generations, max4.
     float eternalStartX41=0,eternalStartY41=0,eternalTargetX41=0,eternalTargetY41=0,eternalTimer41=0;
     int eternalRemaining41=0,eternalMoveTick41=-1;bool eternalBetween41=false,eternalAlternate41=true;

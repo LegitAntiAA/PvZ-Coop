@@ -126,6 +126,7 @@ bool WaterBox(uint16_t k,double& ox,double& oy,double& hw,double& hh)
     case 32:scale=.061242823;ox=.04242277;oy=2.6244638;w=5.310795;h=17.018724;break;
     case 34:scale=1.7;ox=-.19405252;oy=.005925268;w=.4993149;h=.15268683;break;
     case 35:scale=1.7;ox=-.19679368;w=.41355503;h=.16953081;break;
+    case 253:scale=1.7;w=.3075195;h=.16459064;break;
     case 37:scale=1.7;ox=-.015957542;oy=-4.4703484e-8;w=.26838857;h=.16374153;break;
     case 42:
     case 41:scale=1.7;w=.32703882;h=.31575292;break;

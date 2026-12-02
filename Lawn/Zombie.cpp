@@ -4291,6 +4291,7 @@ void Zombie::DropHead(unsigned int theDamageFlags)
         LawnFusion::PlayNativeSourceZombieLimb276(this,true);
         if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
         {
+            if(source&&source->kind==52&&LawnFusion::FusionUsesSource41Zombie(52))LawnFusion::FallNativePortalDoor52_41(this);
             if(source&&source->kind==50&&LawnFusion::FusionUsesSource41Zombie(50))LawnFusion::FallNativeSnowShield50(this);
             LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::BodyHeadLossCompleted);
             // Source destroys these head-owned armor references. Keep C0 HP
@@ -7907,6 +7908,16 @@ void Zombie::Draw(Graphics* g)
     g->ClearClipRect();
 
     const auto* sourceHealth = LawnFusion::GetNativeSourceZombieData(this);
+    if(sourceHealth&&sourceHealth->kind==54&&LawnFusion::FusionUsesSource41Zombie(54)&&LawnFusion::IsNativeSourceWorld313(mBoard)&&!mDead)
+    {
+        float sx=0,sy=0;if(LawnFusion::GetNativeSourceZombie269NodePoint(this,"Shadow",sx,sy))
+        {
+            const auto&value=sourceHealth->sourceTrainingDummy54;g->PushState();g->SetFont(Sexy::FONT_DWARVENTODCRAFT12);g->SetColor(Color::Black);
+            g->DrawString(StrFormat(_S("Final Hit: %lld"),(long long)value.lastDamage),int(sx-55),int(sy-110));
+            g->DrawString(StrFormat(_S("DPS: %.7g"),double(value.average10SecDps)),int(sx-55),int(sy-95));
+            g->DrawString(StrFormat(_S("Cumulative Total Damage: %lld"),(long long)value.totalDamage),int(sx-55),int(sy-80));g->PopState();
+        }
+    }
     const auto* sourceContext=LawnFusion::GetNativeContext(mBoard);
     const bool sourceLessonHealth=sourceContext&&LawnFusion::FusionAdventureTutorialShowsZombieHealth284(sourceContext->adventure.run);
     if (mZombieType != ZombieType::ZOMBIE_BOSS && IsOnBoard() && (mApp->mShowHealthBar||sourceLessonHealth) && (mHasHead || sourceHealth) && !IsDeadOrDying() && !mApp->IsWhackAZombieLevel() &&
@@ -9868,7 +9879,8 @@ void Zombie::DropShield(unsigned int theDamageFlags)
 int Zombie::TakeShieldDamage(int theDamage, unsigned int theDamageFlags)
 {
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()||mDead))return 0;
-    int typed313=0;if(LawnFusion::ApplyNativeSnowShield50Armor(this,theDamage,typed313))return typed313;
+    int typed313=0;if(LawnFusion::ApplyNativePortalDoor52Armor41(this,theDamage,typed313))return typed313;
+    if(LawnFusion::ApplyNativeSnowShield50Armor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeGround343SecondArmor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeHeavyArmorDamage313B(this,false,theDamage,typed313))return typed313;
     if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);

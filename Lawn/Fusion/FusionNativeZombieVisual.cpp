@@ -90,6 +90,8 @@ const char* CohortPrefab316(uint16_t kind)
     case 331:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_b.prefab":nullptr;
     case 332:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_c.prefab":nullptr;
     case 132:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BedRockSnowZombie.prefab":nullptr;
+    case 52:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ProtalZombie.prefab":nullptr;
+    case 54:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TrainingDummy.prefab":nullptr;
     case 50:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowShieldZombie.prefab":nullptr;
     case 61:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballDolphin.prefab":nullptr;
     case 134:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TallNutFootballDolphin.prefab":nullptr;
@@ -576,6 +578,8 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {332,"13de7abfeee80c6a0a4344c4ceeba61a7863b4022714a0d08f82feca6f35eb7a",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
     {132,"7d43661d8dee83bd71f27584035670deb324c46b193025189cc94a5d83674fc6",{2.386f,-1.34f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {223,"0a9dfced4d3d43df3a72936c6256744a1b13df373f6e7e320db88536b541384a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2827066f,0.2827066f,0.2827066f},1.0f},
+    {52,"d4dbd526b00fa3183b1ea6d63448172ef3ca2e978a9273a73cbc9321486f1df0",{5.83f,-9.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {54,"27c939d7aa1e87b42238b00e12ba2447277067276820b2ab6a0a1e1fe22b4b1b",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
@@ -898,6 +902,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 223:model.fields351["changeSprites"]={"Head/Zombie_glasses","Head/GatlingPea_helmet"};model.fields351["theSecondArmor"]={"book1"};break;
     case 245:model.fields351["changeSprites"]={"Sprites/1"};break;
     case 236:model.fields351["changeSprites"]={"Sprites/top","Sprites/glass","Sprites/back"};model.fields351["shoot"]={"Sprites/Laser"};break;
+    case 52:model.fields351["theSecondArmor"]={"Zombie_screendoor1"};break;
     case 50:model.fields351["theSecondArmor"]={"Shield"};break; // Actual prefab-local GameObject1634108722742392.
     case 61:model.fields351["theFirstArmor"]={"Zombie_football_head/Zombie_football_helmet"};break;
     case 134:model.fields351["theFirstArmor"]={"Zombie_football_head/head"};break;
@@ -2342,6 +2347,22 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
         if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
         // Actual BedRockSnowZombie.ChangeArmSpirte RET: retain upper-arm renderer/child state.
+    }
+    if(kind==52)
+    {
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+        if(!d->sourceSecondArmorPresent41){
+            o.hiddenNodePaths.push_back(m.fields351.at("theSecondArmor").front());
+            for(const char*arm:{"Zombie_outerarm_screendoor","Zombie_innerarm_screendoor_hand","Zombie_innerarm_screendoor"})o.hiddenNodePaths.push_back(arm);
+        }
+        // Own SecondArmorBroken RET. Base upper-arm sprite swap is an explicit cosmetic defer.
+    }
+    if(kind==54)
+    {
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+        // Native head/hand projection; ordinary metrics-only hits never remove body parts.
     }
     if(FusionEternal41Kind(kind))
     {

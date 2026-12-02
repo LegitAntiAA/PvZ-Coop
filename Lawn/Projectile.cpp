@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeSpruce41.h"
+#include "Fusion/FusionNativePortalPea114.h"
 #include "Fusion/FusionNativePotTrajectory41.h"
 #include "Fusion/FusionNativeFrozenPlant41.h"
 #include "Fusion/FusionNativeExtendedZombie347.h"
@@ -1603,6 +1604,10 @@ void Projectile::DoImpact(Zombie* theZombie)
 void Projectile::Update()
 {
     if(LawnFusion::CheckNativeSourceEndoflame259Collision(this))return;
+    if(LawnFusion::IsNativeSourcePortalPea114(this)){
+        if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
+        LawnFusion::UpdateNativeSourcePortalPea114(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
+    }
     if(LawnFusion::IsNativeSourceSpruce41Projectile(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
         LawnFusion::UpdateNativeSourceSpruce41Projectile(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;

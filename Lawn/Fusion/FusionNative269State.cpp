@@ -1,4 +1,5 @@
 #include "FusionNative.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeVisual.h"
 #include "../Board.h"
 #include "../Plant.h"
@@ -92,10 +93,10 @@ NativeCompanions269PlantState* EditNativeCompanions269PlantState(Plant* plant,bo
 }
 const NativeCompanions269PlantState* GetNativeCompanions269PlantState(const Plant* plant)
 {return EditNativeCompanions269PlantState(const_cast<Plant*>(plant));}
-Projectile* CreateNativeAuxiliary269Carrier(Board* board,int row,float x,float y)
+namespace {
+Projectile* AllocateNativeAuxiliary269Carrier41(Board* board,int row,float x,float y)
 {
-    if(!CanApplyNativeFusionGameplay(board)||board->mApp->NetIsClient()||
-        row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096||
+    if(row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096||
         board->mProjectiles.mSize>=board->mProjectiles.mMaxSize)return nullptr;
     auto* projectile=board->AddProjectile(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1),row,PROJECTILE_PEA);
     if(!projectile)return nullptr;
@@ -104,6 +105,22 @@ Projectile* CreateNativeAuxiliary269Carrier(Board* board,int row,float x,float y
     projectile->mVelX=projectile->mVelY=projectile->mVelZ=projectile->mAccZ=0;
     projectile->mRotation=projectile->mRotationSpeed=0;projectile->mProjectileAge=0;
     return projectile;
+}
+}
+Projectile* CreateNativeAuxiliary269Carrier(Board* board,int row,float x,float y)
+{
+    if(!CanApplyNativeFusionGameplay(board)||board->mApp->NetIsClient())return nullptr;
+    return AllocateNativeAuxiliary269Carrier41(board,row,x,y);
+}
+Projectile* CreateNativeAuxiliary269Continuation41(const NativePlant41Key& key,int row,float x,float y)
+{
+    NativePlant41Facts facts;
+    if(!key.app||key.app->NetIsClient()||!TryReadNativePlant41(key,facts))return nullptr;
+    const auto* context=GetNativeContext(key.board);auto* owner=key.board->mPlants.DataArrayTryToGet(key.fullUid);
+    if(!context||context->adventureTeardown||!owner||owner->mNetGhost)return nullptr;
+    // Same allocated source owner, including its queued-death continuation.
+    // Award/gameplay eligibility was established before its synchronous call.
+    return AllocateNativeAuxiliary269Carrier41(key.board,row,x,y);
 }
 bool CanCreateNativeCompanion269Carrier(Board* board,FusionCompanion269Family family)
 {

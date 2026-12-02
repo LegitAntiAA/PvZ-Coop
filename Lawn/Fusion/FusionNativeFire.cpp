@@ -1,3 +1,6 @@
+#include "FusionSourceJala41Rules.h"
+#include "FusionNativeEffects269.h"
+#include "FusionMiasmaCollision41.h"
 #include "../../Sexy.TodLib/TodFoley.h"
 #include "FusionNativeTravelConsumers369.h"
 #include <limits>
@@ -645,8 +648,14 @@ bool ApplyNativeFireImpact(Projectile* projectile, Zombie* primary)
     projectile->Die();
     return true;
 }
+#include "FusionSourceJala41.inc"
 void ApplyNativeFireSourceExplosion(Zombie* source,int damage,bool warm)
 {
+    if(const auto*d=GetNativeSourceZombieData(source);d&&FusionUsesSource41Zombie(d->kind)){
+        NativePoisonRecipient41 key;
+        if(CaptureNativePoisonRecipient41(source,key))(void)ApplyNativeSourceJalaedExplosion41(key,damage,warm);
+        return;
+    }
     if(!AllocatedNormal(source)||source->mMindControlled||damage<0)return;
     float x=0,y=0;if(!GetNativeBaseZombieGroundAnchor(source,x,y))return;
     y-=static_cast<float>(.7*(100.0/1.67));

@@ -3,7 +3,7 @@
 namespace LawnFusion
 {
 bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy,const SourceAttackTimeline41&);
-bool TryInitializeSourceAttackTimeline41(SourcePlantAttack41State&);
+bool TryInitializeSourceAttackTimeline41(SourcePlantAttack41State&,SourceAttackPhase41 initial=SourceAttackPhase41::Idle);
 bool TrySetSourceAttackTimelineInputs41(SourcePlantAttack41State&,bool shootTrigger,bool nearZombie);
 // Advances only to the first event/transition/fade boundary. Caller commits this
 // state BEFORE its real synchronous AnimShoot callback, then re-reads parameters.

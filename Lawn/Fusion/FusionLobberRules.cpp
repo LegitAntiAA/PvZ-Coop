@@ -11,6 +11,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionLobberProfile source41Profiles[] = {
+    {957,176,PROJECTILE_WINTERMELON,300,0,0,false},
     {1286,158,PROJECTILE_MELON,80,0,0,false},
     {1398,211,PROJECTILE_CABBAGE,60,0,0,false},
     {1408,223,PROJECTILE_MELON,1800,0,0,false},

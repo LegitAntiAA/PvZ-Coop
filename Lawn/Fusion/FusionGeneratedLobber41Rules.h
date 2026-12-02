@@ -17,6 +17,7 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {176,56,56,3,255,false,false},
     {158,112,112,1,6,false,false},
     {157,0,0,4,255,true,true},
     {211,116,116,4,255,false,false},
@@ -127,6 +128,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {176,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_winterMelon_ultimate.prefab"},
     {158,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_melon_hypno.prefab"},
     {157,0.35f,1.0f,1.0f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_cabbage_small.prefab"},
     {211,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_fire.prefab"},
@@ -165,12 +167,13 @@ inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
 };
 inline const GeneratedLobber41Shape* FindGeneratedLobber41Shape(uint16_t kind)
 {for(const auto& s:generatedLobber41Shapes)if(s.kind==kind)return &s;return nullptr;}
-inline bool TryGeneratedLobber41Rect(uint16_t kind,double x,double y,double px,double py,GeneratedKernel41Rect& out)
+inline bool TryGeneratedLobber41Rect(uint16_t kind,double x,double y,double px,double py,GeneratedKernel41Rect& out,float rootScaleMultiplier=1.f)
 {
  const auto* s=FindGeneratedLobber41Shape(kind);
- if(!s||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(px)||!std::isfinite(py)||px<=0||py<=0)return false;
- const GeneratedKernel41Rect r{x+(s->offsetX-s->width*.5)*s->scale*px,y-(s->offsetY+s->height*.5)*s->scale*py,
-  x+(s->offsetX+s->width*.5)*s->scale*px,y-(s->offsetY-s->height*.5)*s->scale*py};
+ if(!s||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(px)||!std::isfinite(py)||px<=0||py<=0||!std::isfinite(rootScaleMultiplier)||rootScaleMultiplier<=0)return false;
+ const float scale=s->scale*rootScaleMultiplier;
+ const GeneratedKernel41Rect r{x+(s->offsetX-s->width*.5)*scale*px,y-(s->offsetY+s->height*.5)*scale*py,
+  x+(s->offsetX+s->width*.5)*scale*px,y-(s->offsetY-s->height*.5)*scale*py};
  if(!std::isfinite(r.left)||!std::isfinite(r.right)||!std::isfinite(r.top)||!std::isfinite(r.bottom))return false;
  out=r;return true;
 }
