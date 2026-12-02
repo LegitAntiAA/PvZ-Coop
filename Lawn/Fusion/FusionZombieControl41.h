@@ -257,6 +257,7 @@ inline const FusionZombieControl41* FindFusionZombieControl41(uint16_t kind)
 }
 inline FusionControlVirtual41 FusionZombieControlPolicy41(uint16_t kind,FusionControlOperation41 op)
 {
+    if(kind==223&&(op==FusionControlOperation41::SetFreeze||op==FusionControlOperation41::Buttered))return FusionControlVirtual41::Base; // Concrete status5 override gate lives in native Heavy receiver.
     if(kind==132&&op==FusionControlOperation41::SetMindControl)return FusionControlVirtual41::Base; // Concrete post-Base override receiver admitted.
     if(kind>=333&&kind<=335&&(op==FusionControlOperation41::SetCold||op==FusionControlOperation41::SetFreeze||op==FusionControlOperation41::Buttered))return FusionControlVirtual41::Base; // Ordinary world binds TravelDebuff16=false.
     const auto* row=FindFusionZombieControl41(kind);const auto index=static_cast<unsigned>(op);

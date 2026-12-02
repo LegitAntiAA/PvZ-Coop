@@ -1579,6 +1579,14 @@
       "info": "Wanders across the battlefield with absolute defense, leaving behind a gift when it departs.\n\n<color=black>Toughness: </color><color=#4B0082>160000</color>\n<color=black>Traits: </color><color=#4B0082>Immune to damage. Runs away after being on the field for a period of time, and immediately flees on reaching the left half of the lawn. When hypnotized, damage ×10, health is reduced to 1%, and loses invincibility. Upon death, has a 75% chance to drop a Plant Giftbox; otherwise drops an Imitater.</color>",
       "cost": "",
       "sourceFieldsSha256": "c4e9f7c7d8167ffdcff246e630dd9d5103b040618cde84e832471b9a4e959adf"
+    },
+    {
+      "id": 223,
+      "name": "Professor Cherryz",
+      "introduce": "<align=left><color=black>As Dr. Edgar's mentor, the esteemed Prof. Cherryz exudes an air of refined calm and grace in his speech. But he is obsessed with the studying of scientific artifacts, especially explosives; rumor has it that Cherrizilla was originally his creation...</color>",
+      "info": "A scholar who calmly reads the newspaper, but when provoked, he teaches you a lesson with a swarm of cherry-picked students.\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>6000 + 15000 (Type 1) + 3000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knock-backs.\n<color=black>•</color> Invulnerable until his newspaper is destroyed. Upon losing it, he briefly becomes invincible and converts up to 30 zombies (including hypnotized ones) into enraged Gatling Cherry Newspaper Zombie. During this process, he can convert up to 30 zombies that have left the battlefield, and Explosive Cherries that hit plants also trigger a cross-shaped explosion dealing 300 physical damage. He then fires a cherry barrage, catapulting cherries to the last column while accelerating forward. He cannot convert vehicles, flying zombies, aquatic zombies, giant zombies, mini-bosses, bosses or Gatling Doom Newspaper Zombies.\n<color=black>•</color> Stops only upon encountering Spikeweed, which instantly destroys his newspaper.\nProfessor Cherryz has the following 2 skills:</color>\n<color=#A86A44>Enlightenment: </color><color=#4B0082>Converts zombies into enraged Gatling Cherry Newspaper Zombies (in Evolved Modes, Gatling Cherry Doctor Zombies).</color>\n<color=#A86A44>Backup: </color><color=#4B0082>Carries 1 spare newspaper. When his HP falls below 50%, he takes out the newspaper and resets his state. In Purgatory or Cursed difficulty in Odyssey Survival Mode, he carries 1 additional spare newspaper for each of [Breakthrough] and [Absolute Immunity] modifiers that was not selected.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "34c35e977ae0909a0d14f9f44794f08d64e0b7fe39b01366f83d87283ee9987d"
     }
   ]
 }

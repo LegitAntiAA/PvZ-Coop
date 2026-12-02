@@ -223,7 +223,7 @@ bool TryBeginFusionGarlicTimedAction(int rows,uint16_t wait,bool certain,GarlicA
 bool TryGetFusionSource41GarlicBitePlan(uint16_t kind,uint16_t potKind,bool reduced,
     GarlicBitePlan& plan,bool source41)
 {
-    constexpr uint16_t reviewed[] = {29,914,916,921,923,952,1117,1118,1119,1127,1130,1148,1172,1181,1278,1323,1328,1329,1385,1386,1387,1388,1391,1461};
+    constexpr uint16_t reviewed[] = {29,914,916,921,923,952,1117,1118,1119,1127,1130,1148,1172,1181,1278,1323,1328,1329,1355,1385,1386,1387,1388,1391,1461};
     if (!source41 || std::find(std::begin(reviewed),std::end(reviewed),kind)==std::end(reviewed)) return false;
     const bool certain=kind==1181||potKind==1130;
     plan={ (reduced?10:15)-(certain?5:0),certain };

@@ -99,7 +99,7 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)
-{return kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==224;}
+{return kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
 bool SourceBossDamageGate41(Zombie* z,bool& immune)
 {
     immune=false;const auto* d=GetNativeSourceZombieData(z);
@@ -114,6 +114,7 @@ int SourceProtectedPaperType41(Zombie* z,int type)
     if(SourceGatlingPaper41Kind(d->kind)&&z->mZombiePhase!=PHASE_NEWSPAPER_MAD)return 0;
     if(d->kind==15&&z->mZombiePhase==PHASE_NEWSPAPER_READING)return 0;
     if(d->kind==203)if(const auto* s=GetNativeHeavyZombie313B(z);s&&s->gold.status==4)return 0;
+    if(d->kind==223)if(const auto* s=GetNativeHeavyZombie313B(z);s&&s->gold.status!=6)return 0;
     return type;
 }
 bool SourcePaperCharredRedirect41(Zombie* z)

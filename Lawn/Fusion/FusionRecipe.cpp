@@ -139,6 +139,7 @@ const FusionRecipe kRecipes[] =
     {6, 9, 6}, // SmallPuff + ScaredyShroom -> SmallPuff
     {6, 10, 1036}, // SmallPuff + IceShroom -> SmallIceShroom
     {6, 11, 1044}, // SmallPuff + DoomShroom -> PuffDoom
+    {6, 16, 1384}, // Fusion4.1 source acquisition
     {6, 21, 1488}, // Fusion4.1 source acquisition
     {6, 23, 1183}, // SmallPuff + StarFruit -> StarPuff
     {6, 26, 1281}, // Fusion4.1 source acquisition
@@ -258,6 +259,7 @@ const FusionRecipe kRecipes[] =
     {11, 22, 1275}, // Fusion4.1 source acquisition
     {11, 25, 1213}, // Fusion4.1 source acquisition
     {11, 26, 1399}, // Fusion4.1 source acquisition
+    {11, 29, 1355}, // Fusion4.1 source acquisition
     {11, 31, 1251}, // Fusion4.1 source acquisition
     {11, 32, 1408}, // Fusion4.1 source acquisition
     {11, 1032, 907}, // DoomShroom + GatlingPea -> DoomGatling
@@ -490,6 +492,7 @@ const FusionRecipe kRecipes[] =
     {29, 3, 1278}, // Reviewed source4.1 shared passive-family acquisition
     {29, 7, 1172}, // Garlic + FumeShroom -> GarlicFume
     {29, 8, 1230}, // Fusion4.1 source acquisition
+    {29, 11, 1355}, // Fusion4.1 source acquisition
     {29, 13, 1501}, // Fusion4.1 source acquisition
     {29, 14, 1328}, // Reviewed Fusion4.1 acquisition
     {29, 18, 1391}, // Fusion4.1 source acquisition

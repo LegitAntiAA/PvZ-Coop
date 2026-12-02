@@ -1,4 +1,16 @@
 #include "FusionNativeZombies.h"
+#include "FusionCatalog.h"
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionNativeZombiePreflight280.h"
+#include "FusionNativeRemainingPlants269.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionNativeHostileProjectile.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeBossRoom366.h"
+#include "FusionSourceZombieTypes313.h"
+#include <bit>
+#include <array>
+#include <limits>
 #include "FusionNativeHeavy313BInternal.h"
 #include "FusionGoldConversion313B.h"
 #include "FusionNative.h"
@@ -128,6 +140,7 @@ Plant* Target(Zombie* z)
 }
 bool Shot(Zombie* z,bool aimed)
 {
+ if(Kind(z)==223&&FusionUsesSource41Zombie(223))return Paper223Shot41(z,aimed);
  auto* s=EditNativeHeavyZombie313B(z);const auto* data=GetNativeSourceZombieData(z);if(!s||!data)return false;
  if(s->gold.status==1||data->beforeDying||GetNativeZombieGarlicData(z)&&GetNativeZombieGarlicData(z)->phase==GarlicActionPhase::Moving)return true;
  FusionGoldBoss269Shot plan;const bool right=z->mMindControlled!=s->lookBack;
@@ -162,12 +175,14 @@ bool PlanDamage(Zombie* z,int resolved,int type,DamagePlan& out,std::string* err
 }
 bool GoldResources(Board* b,uint16_t kind,std::string* error)
 {
+ if(kind==223&&FusionUsesSource41Zombie(223)){const uint16_t children[]={203};return NativeSourceDamage41WorldSupported(b)&&CoinClocksReady()&&PrepareNativeSourceSuperCherry41(b)&&EnsureNativeProjectileVisuals(b,3)&&EnsureNativeNpc41Effect(b,167,error)&&EnsureNativeSourceZombieClosure280(b,children,error);}
  return FindFusionGoldBoss269Profile(kind)&&CoinClocksReady()&&EnsureNativeProjectileVisuals(b,3)&&EnsureNativeSourceEffect269(b,62,error)&&
   GetNativeSeedForPlant(256)!=SEED_NONE&&EnsureNativePortraitVisuals(b,256)&&
   (b->mApp->NetIsClient()||CreditReady(b,1252.f));
 }
 bool GoldUpdate(Zombie* z,NativeHeavyZombie313BState& s)
 {
+ if(Kind(z)==223&&FusionUsesSource41Zombie(223))return Paper223Update41(z,s);
  if(!Playing(z)||z->IsDeadOrDying())return true;
  if(Kind(z)==223&&!CrashContacts(z))return false;
  if(s.gold.status!=6)return true;
@@ -210,6 +225,7 @@ bool GoldCanRetire(Zombie* z,std::string* error)
 }
 bool GoldBeforeRetire(Zombie* z)
 {
+ if(Kind(z)==223&&FusionUsesSource41Zombie(223))return Paper223BeforeDeath41(z);
  if(!GoldCanRetire(z,nullptr))return false;auto* s=EditNativeHeavyZombie313B(z);if(!s)return false;
  if(!s->gold.pointsCommitted){s->gold.pointsCommitted=true;if(!Credit(z->mBoard,float(int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth)/12000.f))return false;}
  if(Kind(z)==223&&!s->gold.deathVisualCommitted){float x=0,y=0;if(!Node(z,"Shadow",x,y))return false;s->gold.deathVisualCommitted=true;if(!EmitNativeMoneyItem(z->mBoard,x,y-.6f*float(GetNativeFusionPixelsY(z->mBoard)),34))return false;LawnNet::NetPlaySourceSound284(z->mApp,43,.5f);}
@@ -238,9 +254,10 @@ bool GoldDamage(Zombie* z,int resolved,int type,bool dryRun,std::string* error)
 }
 bool GoldArmorDamage(Zombie* z,bool first,int damage,int& overflow)
 {
+ if(Kind(z)==223&&FusionUsesSource41Zombie(223))return Paper223Armor41(z,first,damage,overflow);
  if(!Playing(z)||damage<0){overflow=0;return true;}auto* s=EditNativeHeavyZombie313B(z);if(!s){overflow=0;return true;}
  int& hp=first?z->mHelmHealth:z->mShieldHealth;const int maximum=first?z->mHelmMaxHealth:z->mShieldMaxHealth;
- if(!hp){overflow=damage;return true;}
+ if(!hp){if(!first&&Kind(z)==203&&FusionUsesSource41Zombie(203)){if(!BeginFall(z))return false;CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::SecondRemoved);}overflow=damage;return true;}
  const int after=(std::max)(0,hp-damage);NativeGoldConversion313BPlan plan;std::string error;
  if(!after&&!first&&Kind(z)==223&&!PrepareNativeGoldConversion313B(z,ConversionHooks(),plan,&error)){overflow=0;return true;}
  if(!after)
@@ -254,15 +271,21 @@ bool GoldArmorDamage(Zombie* z,bool first,int damage,int& overflow)
 }
 bool GoldDirectFall(Zombie* z)
 {
+ if(Kind(z)==223&&FusionUsesSource41Zombie(223))return Paper223Fall41(z);
  if(!Playing(z))return false;if(Kind(z)==203)return BeginFall(z);
  auto* s=EditNativeHeavyZombie313B(z);NativeGoldConversion313BPlan p;std::string error;
  return s&&PrepareNativeGoldConversion313B(z,ConversionHooks(),p,&error)&&CommitNativeGoldConversion313B(z,ConversionHooks(),p,s->failed,&error);
 }
+#include "FusionNativeUltimatePaper223.inc"
 }
 namespace LawnFusion
 {
+bool CanApplyNativeUltimatePaper223Caltrop41(Zombie*z){return Heavy313B::Paper223CanCaltrop41(z);}
+bool ApplyNativeUltimatePaper223Caltrop41(Zombie*z){return Heavy313B::Paper223Caltrop41(z);}
+void NativeSourceUltimatePaper223Death41(Zombie*z){Heavy313B::Paper223DeathObserver41(z);}
 bool ApplyNativeHeavyGold313BPost(Zombie* z,int award,int round,int difficulty)
 {
+ if(GetNativeFusionZombieKind(z)==223&&FusionUsesSource41Zombie(223))return false; // Source41 DieEvent has no legacy269 boss reward/post entry.
  if(!Heavy313B::Host(z)||z->mDead||(Heavy313B::Kind(z)!=203&&Heavy313B::Kind(z)!=223)||award<1||award>2)return false;
  auto* s=EditNativeHeavyZombie313B(z);auto* d=GetNativeSourceZombieData(z);FusionGoldBoss269Health next;
  if(!s||!d||!TryScaleFusionGoldBoss269Health(d->health,z->mHelmHealth,z->mShieldHealth,round,difficulty,next)||!Heavy313B::GoldResources(z->mBoard,d->kind,nullptr))return false;

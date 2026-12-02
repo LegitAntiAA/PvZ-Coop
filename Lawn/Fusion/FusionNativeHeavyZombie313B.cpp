@@ -216,7 +216,7 @@ bool UpdateNativeHeavyZombie313B(Zombie* z,NativeHeavyZombie313BState& s,const N
   if(move.putZombie&&!blocked){const bool delivered=h.putZombie41(z,s);if(!current())return true;if(!delivered){s.failed=true;return true;}}
   if(move.retire){h.sourceDie(z,2);return true;}
  }
- if(Gold(k)&&!h.goldUpdate(z,s)){s.failed=true;return true;}
+ if(Gold(k)){const bool okay=h.goldUpdate(z,s);if(!current())return true;if(!okay){s.failed=true;return true;}} // Real Gold callback may retire this generation (Source223 Revive).
  if(!s.failed&&!UpdateNativeSourceGraph313(z,*h.graphStateFor(z),graph))s.failed=true;
  return true;
 }

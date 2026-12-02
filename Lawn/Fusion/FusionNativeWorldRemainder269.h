@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_WORLD_REMAINDER269_H
 #include "FusionWorldRemainder269Rules.h"
 #include "FusionSourceNuclear41Rules.h"
+#include "FusionSourceConnectPortal41Rules.h"
 #include <vector>
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
@@ -15,7 +16,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -30,6 +31,7 @@ struct NativeWorldRemainder269AuxState
     uint8_t jumpLive41=0;
     float jumpSpeed41=0;
     SourceRadiation41State radiation41;
+    SourceConnectPortal41State connectPortal41;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};
@@ -73,6 +75,10 @@ bool CaptureNativeSourceNuclearCherry41(Plant*,const NativePlant41Key&,int raw,N
 bool EmitNativeSourceNuclear41(const NativePlant41Key&,const NativeSourceNuclearSquash41Birth&);
 bool CanCreateNativeSourceRadiation41(Board*,int raw,int report,float life);
 Projectile* CreateNativeSourceRadiation41(Board*,float x,float y,int row,int raw,int report,float life);
+// Source ConnectPortal.CreatePortalGroups: actual own Portal/PortalBall
+// objects, four-second lifetime, no BulletID or effect-kind substitution.
+bool CanCreateNativeSourceConnectPortal41(Board*,int portalCount,int shootCount,int raw);
+Projectile* CreateNativeSourceConnectPortal41(Board*,int portalCount,int shootCount,float sourceX,int raw);
 // Root binds the actual DoomType1/2 factory and source Particle27 separately.
 // Nuclear2 must honor GameConfig.distablexplodeFlash; Nuclear1 is unconditional.
 bool EnsureNativeSourceNuclearDoom41(Board*,uint8_t doomType);

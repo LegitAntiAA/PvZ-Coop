@@ -432,6 +432,7 @@ struct NativeProjectileData
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
+    float sourceTrackSpeed41=5.f; // Actual Bullet.trackSpeed128; separate from normalSpeed and Star269's own state.
     uint32_t sourceNativeAge41=0; // Host capture mirror of real native age.
     uint32_t sourceExistAnchorAge41=0;
     float sourceExistBaseSeconds41=0; // Value at anchor; never a separately ticking clock.
@@ -439,6 +440,8 @@ struct NativeProjectileData
 
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
+    if(!std::isfinite(d.sourceTrackSpeed41)||d.sourceTrackSpeed41<0||
+       ((!d.sourceRevision41||(d.kind!=34&&d.kind!=35&&d.kind!=37&&d.kind!=234&&d.kind!=253))&&d.sourceTrackSpeed41!=5.f))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;

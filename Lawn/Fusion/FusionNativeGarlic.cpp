@@ -11,6 +11,12 @@
 #include "FusionRecipe.h"
 #include "FusionNativePoison.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeEffects269.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionBasePlantRules.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeTools268.h"
 #include "../Board.h"
@@ -446,6 +452,7 @@ bool MoveNativeSourceAdjacentRow41(Zombie* z,bool logicalOnly)
     if(!std::isfinite(z->mPosY+dy))return false;
     z->mPosY+=dy;z->mY=int(z->mPosY);z->SetRow(target);SortingRow(z,target);return true;
 }
+#include "FusionSourceGarlicDoom41.inc"
 void NativeGarlicHealthChanged(Plant* plant)
 {
     if (!IsNativeGarlicPlant(plant) || plant->mDead || plant->mNetGhost || plant->mApp->NetIsClient()) return;

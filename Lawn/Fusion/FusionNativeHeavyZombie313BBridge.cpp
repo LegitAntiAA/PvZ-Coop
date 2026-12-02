@@ -65,6 +65,7 @@ bool RowAllowed358(const Zombie* z,bool creating=false)
 {
  if(!z||!World(z->mBoard)||z->mRow<0||z->mRow>=GetNativeFusionRowCount(z->mBoard))return false;
  if(NativeSourceDryRow353(z->mBoard,z->mRow))return true;
+ if(Kind(z)==223&&FusionUsesSource41Zombie(223)&&z->mMindControlled)return true; // Actual friendly factory sets inWater=false, even on a pool row.
  if(creating)return FusionBungeeShared41Kind(Kind(z))&&FusionUsesSource41Zombie(Kind(z));
   if(!FusionBungeeShared41Kind(Kind(z)))return false;
  const auto* c=GetNativeContext(z->mBoard);const auto uid=z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z));
@@ -355,9 +356,9 @@ bool ApplyNativeHeavyFreeze313B(Zombie* z,int ticks)
 {const auto k=Kind(z);const auto* s=GetNativeHeavyZombie313B(z);if(!s||!(k==28||FusionPogoShared41Kind(k)))return false;if(!Playing(z))return true;
  if(k==28)return s->status==12;
  if(FusionPogo313BFreezeBecomesCold(s->status,GetNativeSourceZombieData(z)->beforeDying)){z->mChilledCounter=(std::max)(z->mChilledCounter,1500);return true;}return false;}
-int ResolveNativeHeavyDamage313B(const Zombie* z,int damage){return Kind(z)==223?(std::min)(damage,5000):damage;}
+int ResolveNativeHeavyDamage313B(const Zombie* z,int damage){return Kind(z)==223&&!FusionUsesSource41Zombie(223)?(std::min)(damage,5000):damage;}
 bool ApplyNativeHeavyTakeDamage313B(Zombie* z,int damage,int type)
-{const auto k=Kind(z);if(k!=203&&k!=223)return false;if(Playing(z)&&!GoldDamage(z,damage,type,false,nullptr))Failed(z->mBoard,"Gold313B source damage callback refused");return true;}
+{const auto k=Kind(z);if(k==223&&FusionUsesSource41Zombie(k))return false;if(k!=203&&k!=223)return false;if(Playing(z)&&!GoldDamage(z,damage,type,false,nullptr))Failed(z->mBoard,"Gold313B source damage callback refused");return true;}
 bool ApplyNativeHeavyBodyDamage313B(Zombie* z,int damage,unsigned)
 {const auto k=Kind(z);if(FusionBungeeShared41Kind(k)){if(!Playing(z)||damage<0)return true;auto*d=GetNativeSourceZombieData(z);float after=0;int projected=0;
   if(d&&TryApplyFusionZombieBodyDamage(k,d->health,damage,after,projected)){
@@ -384,7 +385,7 @@ bool ApplyNativeHeavyArmorDamage313B(Zombie* z,bool first,int damage,int& overfl
  else s->armorStage=uint8_t(FusionGoldBoss269ArmorStage(hp,maximum,s->armorStage));return true;
 }
 bool UsesNativeHeavyCharred313B(const Zombie* z)
-{const auto k=Kind(z);const auto* s=GetNativeHeavyZombie313B(z);return k==223||k==203&&(!s||s->gold.status!=6);}
+{const auto k=Kind(z);const auto* s=GetNativeHeavyZombie313B(z);return k==223&&!FusionUsesSource41Zombie(k)||k==203&&(!s||s->gold.status!=6);}
 bool CanApplyNativeHeavyCharred313B(Zombie* z,int raw,bool fix,std::string* error)
 {int resolved=0;return UsesNativeHeavyCharred313B(z)&&Playing(z)&&ResolveNativeSourceBaseDamage315(z,raw,fix,resolved)&&GoldDamage(z,resolved,10,true,error);}
 bool ApplyNativeHeavyCharred313B(Zombie* z,int raw,bool fix)

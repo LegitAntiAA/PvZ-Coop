@@ -818,7 +818,7 @@ bool CanSpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     if(heavyFamily)
     {
         std::string error;
-        if((board->mPlantRow[row]==PLANTROW_POOL&&!(FusionUsesSource41Zombie(kind)&&FusionBungeeShared41Kind(kind)))||!CanSpawnNativeHeavyZombie313B(board,kind,&error))
+        if((board->mPlantRow[row]==PLANTROW_POOL&&!(FusionUsesSource41Zombie(kind)&&FusionBungeeShared41Kind(kind))&&!(sourceFriendly41&&kind==223))||!CanSpawnNativeHeavyZombie313B(board,kind,&error))
         {LawnNet::NetTrace("Fusion Heavy313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
     }
     if((FusionDriver363Kind(kind)&&board->mPlantRow[row]==PLANTROW_POOL)||(kind==222&&request.friendly))return false;
@@ -929,7 +929,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         // asset and bypasses hostile BoardData/level multipliers. This is a
         // constructor; MC of an existing actor keeps its acquired health.
         zombie->SetMindControlled(true);
-        if(!typed313){zombie->mInPool=false;zombie->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;}
+        if(!typed313||kind==223){zombie->mInPool=false;zombie->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;}
         zombie->mBodyHealth=zombie->mBodyMaxHealth=spawn.maxHealth;
         zombie->mHelmHealth=zombie->mHelmMaxHealth=spawn.firstArmor;
         zombie->mShieldHealth=zombie->mShieldMaxHealth=spawn.secondArmor;

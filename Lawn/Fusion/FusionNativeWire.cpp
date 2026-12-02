@@ -49,6 +49,7 @@
 #include "../Net/NetCommon.h"
 #include "../Net/NetGameplayPolicy.h"
 #include <algorithm>
+#include <bit>
 #include <cmath>
 #include <limits>
 #include <set>
@@ -242,6 +243,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.Bool(v.sourceRevision41);io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
     io.F32(v.sourceNormalSpeed41);
+    io.F32(v.sourceTrackSpeed41);
     if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
 }
 
@@ -285,6 +287,15 @@ template <typename IO> void Fields(IO& io,FusionJackbox300View& v)
     io.F32(v.transitionElapsed);io.F32(v.transitionTotal);
 }
 
+template <typename IO> void Fields(IO& io,FusionTrainingDummy54View& v)
+{
+    const auto signed64=[&](int64_t& value){
+        const auto bits=std::bit_cast<uint64_t>(value);uint32_t low=uint32_t(bits),high=uint32_t(bits>>32);
+        io.U32(low);io.U32(high);value=std::bit_cast<int64_t>((uint64_t(high)<<32)|low);
+    };
+    signed64(v.lastDamage);signed64(v.totalDamage);io.F32(v.average10SecDps);
+    if(!FusionTrainingDummy54ViewValid(v))io.valid=false;
+}
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
     io.U16(v.kind); io.U32(v.instanceToken); io.F32(v.originSpeed); io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
@@ -324,6 +335,7 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.F32(v.sourceTakeDamageMultiplier41);io.F32(v.sourceFragileValue41);io.F32(v.sourceArmor41);io.F32(v.sourceHypnoArmor41);if(!std::isfinite(v.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(v.kind)&&v.sourceHypnoArmor41!=0))io.valid=false;
     io.F32(v.sourceLevitationArmor41);if(!std::isfinite(v.sourceLevitationArmor41)||(!FusionUsesSource41Zombie(v.kind)&&v.sourceLevitationArmor41!=0))io.valid=false;
     io.Bool(v.sourceFragile41);io.Bool(v.sourceFlyArmor41);
+    if(v.kind==54)Fields(io,v.sourceTrainingDummy54);
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({v.sourceTakeDamageMultiplier41,v.sourceFragileValue41,v.sourceArmor41,v.sourceFragile41}))io.valid=false;
 }
 
@@ -390,6 +402,16 @@ void Fields(Reader& io,NativeWorldRemainder269BoardState& v)
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269Reference& v)
 {io.U16(v.id);io.U32(v.token);}
+template <typename IO> void Fields(IO& io,SourceConnectPortal41State& v)
+{
+    io.Bool(v.ready);io.I32(v.damage);io.I32(v.expireAge);io.U8(v.portalCount);io.F32(v.inY);io.F32(v.outY);
+    for(auto& node:v.nodes){io.F32(node.x);io.U8(node.shotsRemaining);io.I32(node.nextShotAge);}
+    if(v.balls.size()>400){io.valid=false;return;}
+    uint16_t count=uint16_t(v.balls.size());io.U16(count);if(!io.valid)return;
+    if constexpr(std::is_same_v<IO,Reader>){if(count>400||size_t(count)>io.b.Remaining()/22){io.valid=false;return;}v.balls.resize(count);}
+    for(auto& ball:v.balls){io.F32(ball.x);io.F32(ball.y);io.F32(ball.moveSpeed);io.F32(ball.rotateSpeed);io.F32(ball.angle);io.U8(ball.portal);io.U8(ball.direction);}
+    if(!SourceConnectPortal41StateValid(v))io.valid=false;
+}
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
 {
     uint8_t family=uint8_t(v.family);io.U8(family);v.family=NativeWorldRemainder269Family(family);
@@ -401,6 +423,7 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     io.U16(v.jumpCursor41);io.U8(v.jumpLive41);io.F32(v.jumpSpeed41);
     io.Bool(v.sourceSniperMeteorite41);io.I32(v.sourceMeteoriteFromType41);
     auto& radiation=v.radiation41;io.F32(radiation.timer);io.F32(radiation.lifeTimer);io.F32(radiation.particleLife);io.I32(radiation.fromType);io.I32(radiation.damage);
+    if(v.family==NativeWorldRemainder269Family::ConnectPortal41)Fields(io,v.connectPortal41);
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269ShotState& v)
 {Fields(io,v.parent);io.I32(v.ageTicks);}
@@ -745,12 +768,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1188){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1368){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.waterTargetId||v.waterTargetToken||!SourceGoldIce41PhaseValid(v.batchMode,v.batchShotCount,v.shootSeconds))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==990){if(v.productionTicks||v.pendingProductionTicks||v.batchMode>1||v.batchShotCount>=500||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||v.sourceJalaPuffShield41.row>=NativeFusionRowsForBackground(frame.background))return false;continue;}
-        if(FusionUsesSource41Plant(v.kind)&&v.kind==995){if(v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&(v.kind==305||v.kind==995)){if(v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==992){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||!SourceUltimateIce41PhaseValid(v.batchMode,v.batchShotCount,v.batchBagCount,v.shootSeconds,v.sourceIceShroomAttackSpeed41)||bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==977){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount>=500||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1212){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1196){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||(v.batchMode!=0&&v.batchMode!=17))return false;continue;}
-        if(FusionUsesSource41Plant(v.kind)&&v.kind==2){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&(v.kind==2||v.kind==40)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1384){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode>1||v.waterTargetId||v.waterTargetToken||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>1.02f):v.shootSeconds!=-1))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceLotus41Kind(v.kind)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks>1||v.batchBagCount>1||v.batchMode>1||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>2):(v.shootSeconds!=-1)))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceShooterGroup41Kind(v.kind)){if(v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==927){if(v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}

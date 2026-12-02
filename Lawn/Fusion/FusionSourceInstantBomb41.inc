@@ -69,8 +69,9 @@ bool ApplySourceInstantBomb41(Plant*p,const NativePlant41Key&key,int raw)
 }
 bool TryCrashedNativeSourceInstantBomb41(Plant*p)
 {
- const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=959&&d->kind!=1317&&d->kind!=5007))return false;
+ const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=40&&d->kind!=1384&&d->kind!=959&&d->kind!=1317&&d->kind!=5007))return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient())return true;
+ if(d->kind==40||d->kind==1384){(void)ApplyNativeReactiveBlast41(p);return true;} // Actual OnCrash -> AnimExplode -> Die0, without a generic crush latch.
  if(d->kind==5007){(void)ApplyNativeSourceGoldHypno41(p);return true;} // Actual GoldHypno.Crashed has no isCrashed write.
  // Root calls after its actual TravelRogue crush-protection predicate.
  auto*edit=GetNativePlantData(p);if(edit->crushFlags366&1)return true;edit->crushFlags366|=1;

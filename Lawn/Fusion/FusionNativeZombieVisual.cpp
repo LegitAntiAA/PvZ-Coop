@@ -575,6 +575,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {331,"38565124c7a8ab76e1913189866b7800524353248af5283a08d8c61d77d16464",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
     {332,"13de7abfeee80c6a0a4344c4ceeba61a7863b4022714a0d08f82feca6f35eb7a",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
     {132,"7d43661d8dee83bd71f27584035670deb324c46b193025189cc94a5d83674fc6",{2.386f,-1.34f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {223,"0a9dfced4d3d43df3a72936c6256744a1b13df373f6e7e320db88536b541384a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2827066f,0.2827066f,0.2827066f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
@@ -894,6 +895,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
         break;
 
 
+    case 223:model.fields351["changeSprites"]={"Head/Zombie_glasses","Head/GatlingPea_helmet"};model.fields351["theSecondArmor"]={"book1"};break;
     case 245:model.fields351["changeSprites"]={"Sprites/1"};break;
     case 236:model.fields351["changeSprites"]={"Sprites/top","Sprites/glass","Sprites/back"};model.fields351["shoot"]={"Sprites/Laser"};break;
     case 50:model.fields351["theSecondArmor"]={"Shield"};break; // Actual prefab-local GameObject1634108722742392.
@@ -2733,7 +2735,16 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
             {
                 if(heavy->ladderVisible&&!BrokenChildren316(model,pose.options,"Zombie_ladder_1",heavy->armorStage))return false;
             }
-            if(kind==223)
+            if(kind==223&&FusionUsesSource41Zombie(223))
+            {
+                if(!FieldChildren351(model,pose.options,"changeSprites",heavy->gold.firstStage))return false;
+                if(!data->sourceSecondArmorPresent41)pose.options.hiddenNodePaths.push_back("book1");
+                else if(!FieldChildren351(model,pose.options,"theSecondArmor",heavy->gold.secondStage))return false;
+                pose.options.nodeActivityOverrides.push_back({"LosePaper",heavy->gold.status!=4});
+                // FirstArmorTakeDamage clears only its reference/type on lethal
+                // damage. Its real helmet/glasses keep their last crack state.
+            }
+            else if(kind==223)
             {
                 if(z->mHelmType==HELMTYPE_NONE||z->mHelmHealth<=0)pose.options.hiddenNodePaths.push_back("Head/GatlingPea_helmet");
                 else if(heavy->gold.firstStage)

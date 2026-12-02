@@ -11,6 +11,7 @@
 #include "FusionNative.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeEffects269.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeBasePlants.h"
@@ -271,15 +272,18 @@ uint16_t EmbeddedProjectileModelKey(uint16_t kind)
 {return kind==9||kind==13||kind==15||kind==21||kind==22||kind==24||kind==30||kind==97?uint16_t(3000+kind):0;}
 int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
 {if(family==NativeWorldRemainder269Family::LourFly)return type==0?0:-1;
+ if(family==NativeWorldRemainder269Family::ConnectPortal41)return type==0?48:type==1?49:-1;
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
  switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;default:return -1;}}
 const char* WorldAuxPackage(int key)
 {switch(key){case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
- case 12:return "world269-item-12";case 47:return "world269-item-47";default:return nullptr;}}
+ case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";default:return nullptr;}}
 const char* WorldAuxSource(int key)
 {switch(key){case 0:return "Resources/plants/cattailplant/cattaillour/CattailLour_fly.prefab";
  case 10:return "Resources/items/BigStar.prefab";case 11:return "Resources/items/BigSuperStar.prefab";
- case 12:return "Resources/items/BigUltimateStar.prefab";case 47:return "Resources/items/SolarStar.prefab";default:return nullptr;}}
+ case 12:return "Resources/items/BigUltimateStar.prefab";case 47:return "Resources/items/SolarStar.prefab";
+ case 48:return "Resources/plants/doomshroom/ultimateicedoom/portal/Portal.prefab";
+ case 49:return "Resources/plants/doomshroom/ultimateicedoom/portal/PortalBall.prefab";default:return nullptr;}}
 int CompanionVisualKey(FusionCompanion269Family family,bool smallVariant)
 {
     if(family==FusionCompanion269Family::CherryLittleFly)return smallVariant?3:2;
@@ -304,6 +308,10 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{305,"plant-source41-305","portrait-source41-305"},
+PlantPackage{1355,"plant-source41-1355","portrait-source41-1355"},
+PlantPackage{1384,"plant-source41-1384","portrait-source41-1384"},
+PlantPackage{40,"plant-source41-40","portrait-source41-40"},
 PlantPackage{1329,"plant-source41-1329","portrait-source41-1329"},
 PlantPackage{990,"plant-source41-990","portrait-source41-990"},
 PlantPackage{1448,"plant-source41-1448","portrait-source41-1448"},
@@ -1041,6 +1049,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1024) pending.push_back(9);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
         if(FusionUsesSource41Plant(kind)&&kind==1366)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)){if(kind==1356){AddProjectileNeed(needs,193);AddProjectileNeed(needs,39);}if(kind==1488)AddProjectileNeed(needs,37);}
@@ -2016,15 +2025,19 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
   if(source.at("sourcePrefab")!=WorldAuxSource(key))throw std::runtime_error("source world AUX prefab differs");
   std::vector<int64_t> proof;for(const auto& c:source.at("nonRenderingComponents"))
    if(c.at("typeId")==198||c.at("typeId")==199)proof.push_back(c.at("fileId").get<int64_t>());
-  if(key==0&&!proof.empty())throw std::runtime_error("unexpected LourFly particle component");
-  if(key!=0)
+  if((key==0||key==48)&&!proof.empty())throw std::runtime_error("unexpected source AUX particle component");
+  if(key==49&&proof.size()!=4)throw std::runtime_error("source PortalBall particle component count differs");
+  if(key!=0&&key!=48&&key!=49)
   {
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
   }
   auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,proof,&source);
-  if(!model->IsStatic())throw std::runtime_error("source world AUX unexpectedly has an Animator");
+  if(key==48){if(model->IsStatic()||model->GetStateLayer("enter")<0||std::abs(model->GetStateDurationSeconds("enter",1)-.5f)>1e-5)throw std::runtime_error("source ConnectPortal enter state differs");}
+  else if(!model->IsStatic())throw std::runtime_error("source world AUX unexpectedly has an Animator");
   float x=0,y=0;if(key==0&&!model->TryGetNodeOffset("Pos",x,y,nullptr,0))throw std::runtime_error("LourFly sourcePos node missing");
+  if(key==48)for(const char* node:{"In","Out"})if(!model->TryGetNodeOffset(node,x,y,"enter",0))throw std::runtime_error("ConnectPortal endpoint missing");
+  if(key==49&&!model->TryGetNodeOffset("Sprite",x,y,nullptr,0))throw std::runtime_error("PortalBall Sprite node missing");
   mImpl->worldAux.emplace(key,std::move(model));error.clear();return true;
  }catch(const std::exception& ex){error=ex.what();return false;}
 }
@@ -2034,6 +2047,17 @@ bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
  // Source Radiation is a pure ParticleSystem, with no SpriteRenderer model.
  // Its native AUX/damage/lifetime remain real while exact PS rendering is deferred.
  if(state->family==NativeWorldRemainder269Family::Radiation41)return true;
+ if(state->family==NativeWorldRemainder269Family::ConnectPortal41){
+  if(!mImpl||!g||p->mDead||state->impacted)return true;
+  const auto portal=mImpl->worldAux.find(48),ball=mImpl->worldAux.find(49);if(portal==mImpl->worldAux.end()||ball==mImpl->worldAux.end())return true;
+  const auto& cp=state->connectPortal41;const float center=(cp.inY+cp.outY)*.5f,half=(cp.inY-cp.outY)*.5f/float(GetNativeFusionPixelsY(p->mBoard));
+  auto options=CompanionOptions(p);options.extraStates.clear();options.nodeRotations.push_back({"",1.5707963267948966f,true});
+  options.nodeWorldPositions={{"In",0,-half},{"Out",0,half}};
+  for(unsigned i=0;i<cp.portalCount;++i)portal->second->DrawPose(g,cp.nodes[i].x-p->mX,center-p->mY,1,"enter",state->ageTicks*.01f,nullptr,-1,1,&options);
+  options.nodeWorldPositions.clear();options.nodeRotations.clear();
+  for(const auto& item:cp.balls){options.nodeRotations={{"Sprite",item.angle,false}};ball->second->DrawPose(g,item.x-p->mX,item.y-p->mY,1,nullptr,0,nullptr,-1,1,&options);}
+  return true;
+ }
  if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(WorldAuxVisualKey(state->family,state->type));
  if(found==mImpl->worldAux.end())return true;auto options=CompanionOptions(p);options.extraStates.clear();
  found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+p->mPosZ+20-p->mY,1,nullptr,0,nullptr,-1,1,&options);return true;
@@ -2061,7 +2085,7 @@ bool DrawNativeWorldRemainder269Aux(Sexy::Graphics* g,Projectile* p)
 bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetWorldRemainderNodePoint(p,node,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41)return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {
@@ -2218,6 +2242,13 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         {stage="source177 impact/Miasma: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard))throw std::runtime_error(error.empty()?"source177 Miasma resource unavailable":error);}
         if(needs.plants.contains(1329)&&FusionUsesSource41Plant(1329))
         {stage="source1329 impact/Miasma2: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard,true))throw std::runtime_error(error.empty()?"source1329 Miasma2 resource unavailable":error);}
+        if(needs.plants.contains(40)&&FusionUsesSource41Plant(40))
+        {stage="source40 snow burst: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,85,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,3)||!LawnNet::NetSourceSound284Ready(mImpl->app,4))throw std::runtime_error(error.empty()?"source40 effect/audio unavailable":error);}
+        if(needs.plants.contains(1384)&&FusionUsesSource41Plant(1384)&&!LawnNet::NetSourceSound284Ready(mImpl->app,39))throw std::runtime_error("source1384 trigger sound unavailable");
+        if(needs.plants.contains(1355)&&FusionUsesSource41Plant(1355))
+        {stage="source1355 death explosion: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,105,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,70))throw std::runtime_error(error.empty()?"source1355 effect/audio unavailable":error);}
+        if(needs.plants.contains(305)&&FusionUsesSource41Plant(305))
+        {stage="source305 summon closure: ";const uint16_t choices[]={212,223,220};if(!EnsureNativeSourceZombieClosure280(mImpl->app->mBoard,choices,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source305 summon resource unavailable":error);}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
         {
             uint16_t source=0;

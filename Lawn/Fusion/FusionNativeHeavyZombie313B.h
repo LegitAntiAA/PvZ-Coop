@@ -21,6 +21,8 @@ struct FusionHeavyZombie313BView
 };
 struct NativeHeavyZombie313BState: FusionHeavyZombie313BView
 {
+    int paperCount41=1,paperRest41=0;float paperAttribute41=.125f;
+    bool paperStarted41=false,paperCountRestored41=false,paperTurned41=false,paperAwait41=false,paperRevived41=false; // HOST ONLY exact223 private fields/async continuation.
     NativeGoldBoss269State gold; // Pure269 arithmetic/award guards, never another actor.
     // HOST ONLY. Local generations are distinct from opaque host wire tokens.
     uint32_t targetPlantUID=0,capturedPlantUID=0;

@@ -9,6 +9,7 @@
 #include "FusionNativeGarlic.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativePoison.h"
+#include "FusionNativePortal41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativePlacement.h"
 #include "../Board.h"
@@ -45,6 +46,7 @@ struct Pair
     uint64_t serial=0;
     uint32_t zombieUID=0,plantUID=0,zombieToken=0,plantToken=0;
     uint16_t zombieKind=0,plantKind=0;
+    bool sourceGarlicDoomStore=false;
     bool sourceDoomStore=false; // Actual EatEffect708E73 Zombie.isDoom=true before MC/Die.
     bool Current()const
     {
@@ -123,6 +125,10 @@ bool Prepare(Zombie* z,Plant* p,Pair& pair,SourceEatReaction41& reaction)
     // unbound rather than substituting a tag or inventing a network field.
     if(!Capture(z,p,pair))return false;
     if(pair.plantKind==1181){reaction=SourceEatReaction41::Garlic;return Ready(pair,reaction);}
+    if(pair.plantKind==1355){
+        reaction=SourceEatReaction41::Garlic;pair.sourceGarlicDoomStore=true;
+        return Ready(pair,reaction)&&CanSetNativeSourceEmbered41(z)&&CanSetNativePoison41(z,10.f)&&GetOrCreateNativeZombieActionData(z)!=nullptr;
+    }
     if(pair.plantKind==1045){
         // Keep the generated symbolic classifier held. This native binding
         // explicitly implements the independently inventoried bool store.
@@ -154,7 +160,17 @@ NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& dam
         if(const auto* smoke=std::getenv("PVZ_COOP_SMOKE_FUSION_EAT41");smoke&&!std::strcmp(smoke,"1")&&(pair.plantKind==1024||pair.plantKind==1021))
             LawnNet::NetTrace("SMOKE_EAT41_APPLY role=host plant=%u token=%u biter=%u biterToken=%u reaction=NoEffect result=ContinueBite damage=%d mode=0 validation=0",p->mNetId,pair.plantToken,z->mNetId,pair.zombieToken,damage);
         return NativeSourceEatResult41::ContinueBite;
-    case SourceEatReaction41::Garlic:return Garlic(pair,damage,false);
+    case SourceEatReaction41::Garlic:
+    {
+        const auto result=Garlic(pair,damage,false);
+        if(!pair.sourceGarlicDoomStore||!pair.Current())return result;
+        auto* action=GetOrCreateNativeZombieActionData(z);if(!action)return NativeSourceEatResult41::SkipBite;
+        action->garlicDoom41=true; // Actual+14A, distinct from isDoom+149.
+        if(!SetNativeSourceEmbered41(z,false))return NativeSourceEatResult41::SkipBite; // false is ordinary Ember, not removal.
+        if(!pair.Current())return NativeSourceEatResult41::ActorsRetired;
+        if(!SetNativePoison41(z,10.f))return NativeSourceEatResult41::SkipBite;
+        return pair.Current()?result:NativeSourceEatResult41::ActorsRetired;
+    }
     case SourceEatReaction41::Reflect50:
     case SourceEatReaction41::Reflect100:
     case SourceEatReaction41::Fire20:

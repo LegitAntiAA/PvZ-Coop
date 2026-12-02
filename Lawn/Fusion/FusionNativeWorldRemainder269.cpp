@@ -2,6 +2,7 @@
 #include "FusionNativeEffects269.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativePortal41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeBatchActions.h"
@@ -394,11 +395,13 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
     Position(p,p->mPosX+20+p->mVelX,p->mPosY+p->mPosZ+20+p->mVelY);return true;
 }
 #include "FusionSourceNuclear41.inc"
+#include "FusionSourceConnectPortal41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::JumpSun41)return UpdateJumpSun41(p);
     if(s->family==NativeWorldRemainder269Family::Radiation41)return UpdateSourceRadiation41(p);
+    if(s->family==NativeWorldRemainder269Family::ConnectPortal41)return UpdateSourceConnectPortal41(p);
     if(s->family==NativeWorldRemainder269Family::Meteorite)
     {
         if(s->impacted)return true;p->mVelY+=float(.00098*GetNativeFusionPixelsY(p->mBoard));Position(p,p->mPosX+20+p->mVelX,p->mPosY+20+p->mVelY);p->mRotation=std::fmod(p->mRotation-pi*.01f,2*pi);

@@ -1,4 +1,5 @@
 #include "FusionNativeEffects269.h"
+#include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionSourceZombieDamageEvent41Rules.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeWorldRemainder269.h"
@@ -65,7 +66,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -336,6 +337,17 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  auto* b=p->mBoard;World world(b);const int row=p->mRow,col=p->mPlantCol;
  if(SourceDoomLeaf41Kind(key.kind))return ApplySourceDoomLeaf41(p,key,attack.damage);
  if(SourceBombExtra41Kind(key.kind)){ApplyBombExtra41(p);return true;}
+ if(key.kind==40) {
+  if(b->mProjectiles.mMaxSize-b->mProjectiles.mSize<12||!NativeSpruce41WorldSupported(b))return true;
+  const uint16_t parentId=p->mNetId;const uint32_t parentToken=d->instanceToken;const int order=p->mRenderOrder;
+  p->Die(0);if(!world.Same())return true;
+  p=b->mPlants.DataArrayTryToGet(key.fullUid);float x=0,y=0;
+  if(!p||!GetNativePlantData(p)||GetNativePlantData(p)->instanceToken!=parentToken||!GetNativeSourcePlantNodePoint(p,"",x,y))return true;
+  y-=.5f*float(GetNativeFusionPixelsY(b));
+  EmitNativeSourceThornsBurst41(b,attack.damage,key.kind,row,x,y,parentId,parentToken);
+  if(!world.Same())return true;SpawnNativeSourceEffect269(b,85,x,y,order,true);
+  LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);return true;
+ }
  if(key.kind==2) {
   float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;y-=float(.5*GetNativeFusionPixelsY(b));
   if(!CanApplyNativeSourceCherry269ExplosionAt(b,x,y,row,0,key.kind,attack.damage))return true;
@@ -347,7 +359,7 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
   if(!CanApplyNativeSourceJala41(b,row,0,key.kind,&after))return true;
   ApplyNativeSourceJala41(b,row,0,key.kind,&after);if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
  }
- if(key.kind==16) {
+ if(key.kind==16||key.kind==1384) {
   if(!CanApplyNativeSourceJala41(b,row,attack.damage,key.kind))return true;
   ApplyNativeSourceJala41(b,row,attack.damage,key.kind);
   if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
@@ -382,6 +394,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 }
 
 #include "FusionSourceSuperHypno41.inc"
+#include "FusionSourceUltimateHypnoDoom41.inc"
 #include "FusionSourceGoldIce41.inc"
 #include "FusionSourceUltimateJalaPuff41.inc"
 #include "FusionSourceUltimateJalapeno41.inc"
@@ -392,6 +405,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionNativeBombExtra41.inc"
 #include "FusionNativeSeedEffect41.inc"
 
+#include "FusionSourcePuffJala41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
@@ -403,10 +417,17 @@ bool InitializeNativeReactive41(Plant* p) {
  if(d->kind==977)return InitializeUltimateJalapeno41(p);
  if(SourceBombExtra41Kind(d->kind))return InitializeBombExtra41(p);
  if(SourceSeedEffect41Kind(d->kind))return InitializeSeedEffect41(p);
- if(d->kind==1212||d->kind==2||SourceContactReactive41Kind(d->kind)) {
+ if(d->kind==1212||d->kind==2||d->kind==40||d->kind==1384||SourceContactReactive41Kind(d->kind)) {
   if(d->kind==2){d->animationSpeed=1.f;LawnNet::NetPlaySourceSound284(p->mApp,39,.5f,1.f);} // Bomb state does not use the random Speed parameter.
   d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;
-  p->mState=STATE_NOTREADY;p->mDoSpecialCountdown=p->mStateCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
+  p->mState=STATE_NOTREADY;p->mDoSpecialCountdown=p->mStateCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;
+  if(d->kind==40){
+   // Start58A1B0: Get1x1Plants' actual cell order, PineFurnace kind35 only.
+   std::vector<NativePlant41Key> cell;if(!CaptureNativeSourcePlantGridCellOrder41(p->mBoard,p->mPlantCol,p->mRow,cell))return true;
+   for(const auto& other:cell)if(other.kind==35)if(auto* furnace=ResolveNativeAttributePlant41(other))if(auto* clock=EditNativeAttributeClock41(furnace)){
+    SourceAttributeClock41 next;if(TryAssignSourceAttributeCountdown41(*clock,.01f,next))*clock=next;}
+  }
+  return true;
  }
  if(SourceMine41ProducerKind(d->kind))InitializeNativeProducer(p);
  const float countdown=d->kind==1249?30.f:SourceMine41Kind(d->kind)?RandRangeFloat(14,16):1.5f;
@@ -441,9 +462,12 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==1384)return UpdateSourcePuffJala41(p);
+ if(d->kind==40){if(!NativePlantDisabled363(p)){d->idleSeconds+=.01f*d->animationSpeed;if(d->idleSeconds*3.f>=2.8333333f)ApplyNativeReactiveBlast41(p);}return true;}
  if(d->kind==990){if(!NativePlantDisabled363(p))d->idleSeconds+=.01f*d->animationSpeed;return UpdateJalaPuff41(p);}
  if(d->kind==1212){if(!NativePlantDisabled363(p))d->idleSeconds+=.01f*d->animationSpeed;return UpdateIceCherry41(p);}
  d->idleSeconds+=.01f*(d->kind==1368?1.f:d->animationSpeed);
+ if(d->kind==305){(void)AdvanceNativeAttributeClock41(p,.01f,UltimateHypno305Attribute41);return true;}
  if(d->kind==1368)return UpdateGoldIce41(p);
  if(d->kind==995)return UpdateUltimateIce2_41(p);
  if(d->kind==992)return UpdateUltimateIce41(p);
@@ -462,10 +486,12 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(d->kind==1384){state=d->batchMode?"explode":"idle";elapsed=(d->batchMode?d->shootSeconds:d->idleSeconds)/d->animationSpeed;return true;}
+ if(d->kind==40){state="explode";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==1368){state=d->batchMode?"super":"idle";elapsed=d->batchMode?d->shootSeconds:d->idleSeconds;return true;}
  if(SourceSeedEffect41Kind(d->kind)){state=d->kind==238&&d->sourceSeedEffectPhase41?"lightout":"idle";elapsed=d->kind==238&&d->sourceSeedEffectPhase41?d->shootSeconds:d->idleSeconds;return true;}
  if(SourceBombExtra41Kind(d->kind)){state=d->kind==1308||d->kind==1214||d->kind==1317||d->kind==5006?"explode":"idle";elapsed=d->kind==1214||d->kind==5006?d->idleSeconds*.7f:d->kind==1317?d->idleSeconds*.8f/d->animationSpeed:d->kind==1308?d->idleSeconds*.8f/d->animationSpeed:d->idleSeconds;return true;}
- state=d->kind==2?"Bomb":(d->kind==990||d->kind==995||d->kind==992||d->kind==977||d->kind==1212||SourceIceInstant41Kind(d->kind))?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
+ state=d->kind==2?"Bomb":(d->kind==305||d->kind==990||d->kind==995||d->kind==992||d->kind==977||d->kind==1212||SourceIceInstant41Kind(d->kind))?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;
 }
 void NativeReactive41Removing(Plant* p,int reason) {

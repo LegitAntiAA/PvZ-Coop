@@ -317,6 +317,14 @@
       "sourceFieldsSha256": "2bdcbd55449e5f3b2892f2c13ad9e861eb89327571c47734696390c508095849"
     },
     {
+      "id": 40,
+      "name": "Hoarfrost Lichen",
+      "introduce": "<align=left><color=black>To survive the frozen tundra, Hoarfrost Lichen evolved a coat of soft white fluff. But it's more trouble than it's worth - she sheds constantly, and other plants just can't resist patting her, like she's some wild dandelion.</color>",
+      "info": "Hoarfrost Lichen bursts into a ring of snowballs, freezing both plants and zombies nearby.\n\n<color=black>Damage: </color><color=#8B0000>600×7</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Snowballs fired to the left deal 1 damage to plants and freeze plants in a 3×3 area.\n<color=black>•</color> All other snowballs deal 600 damage to zombies and apply Deep Freeze for 1 second.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "272983884d24c45f8a6d98905bea21c11a56f5323e2fc7e4007ab104950bad2e"
+    },
+    {
       "id": 212,
       "name": "Jack-in-the-Box",
       "info": "The Jack-in-the-Box can fuse with certain plants, allowing them to generate or defend against Jack-in-the-Box explosions.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
@@ -475,6 +483,14 @@
       "introduce": "<align=left><color=black>Legend says she once served the Sun itself, carrying its fiercest light within her radiant bloom. When danger draws near, Enlightened Solarnova turns that blessing into judgment - every beam of sunlight she fires is a decree of holy fire.</color>",
       "cost": "",
       "sourceFieldsSha256": "b78b2f9cb19a95565d2ca806aea80caf22b4ea46711a38c7cc6235a2ae1af0f5"
+    },
+    {
+      "id": 305,
+      "name": "Supremacy-shroom",
+      "introduce": "<align=left><color=black>Supremacy-shroom hails from the deepest, most crowded abyss and commands the most elusive dreamscapes. In her, the balance of yin and yang is perfectly realized, and even powerful monsters have been tamed by her hand. In private, she is also a veteran collector of zombie figurines.</color>",
+      "info": "Supremacy-shroom summons a hypnotized Mini-boss to fight for you.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> 1.5s after appearance, randomly summons a hypnotized Mini-boss zombie that fights for you from the following. Summoned hypnotized Mini-boss cannot be pulled back by Mind-blovers or captured by Pumpkaptivator.\n<color=black>•</color> Abyssal Gargantuar: Also provides a 90% incoming damage reduction for all plants while present.\n<color=black>•</color> Giga Football Striker: Also heals all plants by HP equal to 0.2× their max HP every 3s while present.\n<color=black>•</color> Professor Cherryz: Immobile. Shoots one explosive cherry every 0.1s. Loses his newspaper on appearance and converts up to 30 non-miniboss, non-gargantuar zombies on the field from both sides into enraged hypnotized Gatling Cherry Newspaper Zombies.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6a12abbefb221388c40b69f05db2f9ac73814e2949c3389b4898fb8584b02df1"
     },
     {
       "id": 308,
@@ -3061,6 +3077,14 @@
       "sourceFieldsSha256": "cd60df4436931d2b9dd4c974d1d65ee0b3c87cb285e4c1b3b5a22ec853077d05"
     },
     {
+      "id": 1355,
+      "name": "Doom Garlic",
+      "introduce": "<align=left><color=black>At one Zombie Garlic-Eating Championship, Doom Garlic was served as the final course. The result: three of the ten contestants withdrew, five were rushed to the hospital, and the remaining two exploded on the spot. With no remaining competitors, Doom Garlic himself was declared the champion of that year's event.</color>",
+      "info": "Doom Garlic causes the zombies that bite it to explode upon death.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Inflicts Irradiated debuff on zombies that bite it and curses them. Cursed zombies explode on death in a 1.5-tile radius for 300 damage.\n<color=black>•</color> Inflicts Poison debuff and 1 Poison point on zombies that bite it.\n<color=black>•</color> When Irradiated debuff and Poison debuff are active simultaneously on a zombie, the Poison duration becomes infinite.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Garlic</color>\n",
+      "sourceFieldsSha256": "0a8e7945a39d729c8cbf6ad2dfc9b587ddc7945f4a7f94b1754842f3077aa0ea"
+    },
+    {
       "id": 1356,
       "name": "Starburst-shroom",
       "introduce": "<align=left><color=black>When Starburst-shroom's star-shaped cap hits a zombie, it releases star projectiles, greatly improving projectile efficiency. \"Actually, if the backward-fired star were optimized as well, the efficiency could be even higher.\" One of his comrades commented while dodging the returning projectile.</color>",
@@ -3187,6 +3211,14 @@
       "introduce": "<align=left><color=black>Hypno Pot is well-liked by everyone. Plants, zombies, even mischievous little beetles are all her friends. She works at a mushroom nursery, and in her free time she's a proud member of the Zombuddies Club, often sharing her handmade rainbow clay during holidays.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom > Flower Pot</color>\n",
       "sourceFieldsSha256": "c0b3e6bbacdbd8346744a96778a39b4166a24af3b3cc2667621e236681bc7c3f"
+    },
+    {
+      "id": 1384,
+      "name": "Bell Pepper",
+      "introduce": "<align=left><color=black>Each little Bell Pepper may be small and insignificant on its own, but together they pack serious heat. That's why they like to stick in groups. Other plants even rate them by size: mild, medium, and extra hot.</color>",
+      "info": "Bell Pepper explodes into small lane-wide damage when zombies get close to it.\n\n<color=black>Damage: </color><color=#8B0000>600 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Explodes when non-flying zombies get close, triggering a Jalapeno effect with less damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "9d98f13a6a320c9aa6cf068066c0700144359a7f038a23ad5b7f519d715fcc2b"
     },
     {
       "id": 1385,

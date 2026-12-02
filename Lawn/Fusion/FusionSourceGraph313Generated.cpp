@@ -1,4 +1,5 @@
 #include "FusionBoss361Rules.h"
+#include "FusionCatalog.h"
 #include "FusionLateZombie363Rules.h"
 #include "FusionDriver363Rules.h"
 #include "FusionNativeFinish363.h"
@@ -11,6 +12,7 @@
 #include "FusionSnowZombie363Rules.h"
 #include "FusionSnowGun363Rules.h"
 namespace LawnFusion { namespace {
+#include "FusionSourceUltimatePaper223.inc"
 static const FusionSourceGraph313Condition g25_conditions0[]={{FusionSourceGraph313Param::Fall,1,0.f}};
 static const FusionSourceGraph313Edge g25_edges1[]={{2,0.25f,0.f,0.75f,false,true,true,g25_conditions0,1}};
 static const FusionSourceGraph313Edge g25_edges2[]={{3,0.f,15.000014f,0.99590135f,true,true,true,nullptr,0}};
@@ -355,6 +357,6 @@ case 63:{static const FusionSourceGraph313 g63={63,g45_states,3,g45_layers,1};re
 case 203:return &g203;
 case 212:return &g212;
 case 213:return &g213;
-case 223:return &g223;
+case 223:return FusionUsesSource41Zombie(223)?&source223:&g223;
 default:if(kind>=333&&kind<=335)return FindFusionSourceGraph343(kind);if(FusionBoss361Kind(kind))return FindFusionBoss361Graph(kind);if(FusionFinish363Kind(kind))return FindFusionFinish363Graph(kind);if(FusionDriver363Kind(kind))return FindFusionDriver363Graph(kind);if(kind==209)return FindFusionLate363Graph(kind);if(kind==208)return FindFusionSourceGraph208(kind);if(kind==49)return FindFusionSnowGun363Graph(kind);if(FusionSnowZombie363Kind(kind))return FindFusionSnow363Graph(kind);if(FusionGroundShooter343Kind(kind))return FindFusionGround343Graph(kind);if(kind==112||kind==216||kind==113||kind==214)return FindFusionSourceGraph343(kind);return FindFusionSourceGraph347(kind);}}
 }

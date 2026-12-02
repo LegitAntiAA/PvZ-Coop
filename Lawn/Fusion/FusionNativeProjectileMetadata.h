@@ -265,9 +265,10 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
             !data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(data.sourceRevision41&&data.kind==3&&data.sourceShootByZombie41)return
         NativeProjectileSource41FieldsValid(data)&&data.sourceFromType41==-1&&!data.sourceCapturedAttack41&&
-        (data.damage==300||data.damage==1000||data.damage==1800)&&!data.specialType&&
-        (data.sourceMovingWay41==0||data.sourceMovingWay41==6)&&(data.sourceBulletStatus41==0||data.sourceBulletStatus41==6)&&
-        type==PROJECTILE_PEA&&motion==MOTION_STRAIGHT&&!data.sunOnHit&&!data.fireState&&!data.melonEnhanced&&
+        (((data.damage==300||data.damage==1000||data.damage==1800)&&!data.specialType&&
+          (data.sourceMovingWay41==0||data.sourceMovingWay41==6)&&(data.sourceBulletStatus41==0||data.sourceBulletStatus41==6)&&motion==MOTION_STRAIGHT)||
+         (data.damage==60&&data.sourceMovingWay41==8&&data.specialType==13&&!data.sourceBulletStatus41&&data.isZombieBullet&&motion==MOTION_LOBBED))&&
+        type==PROJECTILE_PEA&&!data.sunOnHit&&!data.fireState&&!data.melonEnhanced&&
         !data.effectVariant&&!data.lastTorchId&&!data.lastTorchToken&&!data.umbrellaed&&!data.goldAttracted;
     if(data.sourceRevision41&&data.kind==3&&data.lastTorchId&&data.lastTorchToken)return FusionUsesSource41Plant(1428)&&data.damage>=0&&data.sourceMovingWay41==0&&!data.specialType&&!data.sourceBulletStatus41&&type==PROJECTILE_PEA&&motion==MOTION_STRAIGHT&&!data.sunOnHit&&!data.fireState&&!data.melonEnhanced&&data.effectVariant<=1&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(data.sourceRevision41&&SourceDoomProjectile41Kind(data.kind))

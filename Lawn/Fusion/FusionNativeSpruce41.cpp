@@ -204,6 +204,14 @@ void EmitNativeSourceThornsRing41(Board*b,int raw,int report,int row,float x,flo
     for(int i=0;i<8;++i){if(!world.Same())return;const bool hostile=i>=3&&i<=5;
         (void)Birth(nullptr,b,hostile?101:224,hostile?0:raw,report,row,x,y,5,float(i*45)*pi/180,hostile,parentId,parentToken);}
 }
+void EmitNativeSourceThornsBurst41(Board*b,int raw,int report,int row,float x,float y,uint16_t parentId,uint32_t parentToken)
+{
+    World world(b);
+    // Thorns.AnimExplode589DB0: twelve shots in source angular order. The
+    // unsigned (index-4)<=4 branch creates zero-damage hostile snowballs.
+    for(unsigned i=0;i<12;++i){if(!world.Same())return;const bool hostile=i>=4&&i<=8;
+        (void)Birth(nullptr,b,hostile?101:224,hostile?0:raw,report,row,x,y,5,float(i*30)*.01745329238474369f,hostile,parentId,parentToken);}
+}
 bool IsNativeSourceSpruce41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceSpruce41Kind(d->kind);}
 SourceSpruce41State* EditNativeSourceSpruce41(Plant*p)

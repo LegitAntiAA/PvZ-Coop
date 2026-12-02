@@ -8,6 +8,7 @@
 #include "FusionDayZombie273Rules.h"
 #include "SpecialZombie269Rules.h"
 #include "FusionSourceBlow41Rules.h"
+#include "FusionTrainingDummy54Rules.h"
 #include <vector>
 #include "FusionCatalog.h"
 #include "FusionSourceDamage41Rules.h"
@@ -37,6 +38,7 @@ bool InitializeNativeSource41ArmorFacts(Zombie*);
 bool CommitNativeSource41ArmorEvent(Zombie*,FusionSource41ArmorEvent);
 struct NativeSourceZombieData
 {
+    FusionTrainingDummy54View sourceTrainingDummy54;
     SourceTimeBomb41State sourceTimeBomb41;
     std::vector<SourceBallistaBomb41State> sourceBallistaBombs41;
     SourceWaterSpray41State sourceWaterSpray41;
@@ -97,6 +99,8 @@ struct NativeSourceZombieCursor
 
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
+    if(!FusionTrainingDummy54ViewValid(data.sourceTrainingDummy54)||
+       ((!FusionUsesSource41Zombie(data.kind)||data.kind!=54)&&data.sourceTrainingDummy54!=FusionTrainingDummy54View{}))return false;
     if(data.sourceTowards41!=255&&(data.sourceTowards41>1||!FusionUsesSource41Zombie(data.kind)))return false;
     if(!std::isfinite(data.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceHypnoArmor41!=0))return false;
     if(!std::isfinite(data.sourceLevitationArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceLevitationArmor41!=0))return false;

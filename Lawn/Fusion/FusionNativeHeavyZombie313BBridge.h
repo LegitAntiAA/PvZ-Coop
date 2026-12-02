@@ -4,6 +4,9 @@
 #include "FusionSourceDeathBudget319.h"
 namespace LawnFusion
 {
+bool CanApplyNativeUltimatePaper223Caltrop41(Zombie*);
+bool ApplyNativeUltimatePaper223Caltrop41(Zombie*);
+void NativeSourceUltimatePaper223Death41(Zombie*);
 bool GetNativeHeavyGold313BView(const Zombie*,FusionHeavyGold313BView&);
 bool ApplyNativeHeavyGold313BPost(Zombie*,int awardLevel,int sourceRound,int sourceDifficulty);
 // Only full LOCAL DataArray generations index these maps. Host wire tokens

@@ -3,6 +3,8 @@
 #include "FusionNativeHostileProjectile.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionNativeZombies.h"
+#include "FusionNativeHeavyZombie313BBridge.h"
+#include "FusionNativeFireActionBatch.h"
 #include <climits>
 #include "FusionNativeSnowGun363.h"
 #include "FusionHostileProjectileRules.h"
@@ -161,7 +163,7 @@ struct SourceCherry41
             // These concrete source helpers are not replaced by a fake empty
             // query. Source249 is absent from the native catalog. Legacy223
             // has no equivalent PaperExplode adapter in the existing code.
-            if(d->kind==249||d->kind==237||(selected.uid&&d->kind==223))return false;
+            if(d->kind==249||d->kind==237||(selected.uid&&d->kind==223&&!FusionUsesSource41Zombie(223)))return false;
             if(!z->mMindControlled||std::abs(z->mRow-row)>1)continue;
             std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
             if(!QueryNativeMiasmaRootCollider41(z,points,count,active))return false;if(!active)continue;
@@ -171,11 +173,29 @@ struct SourceCherry41
         }
         return true;
     }
+    bool PaperBoost41(bool commit)const
+    {
+        auto*target=PlantAt(selected);if(!target)return true;bool active=false;Zombie*z=nullptr;
+        while(board->mZombies.IterateNext(z))if(!z->mDead&&GetNativeFusionZombieKind(z)==223&&!z->mMindControlled&&
+            FusionUsesSource41Zombie(223)&&GetNativeFusionZombieStatus(z)!=4){active=true;break;}
+        if(!active)return true;if(!EnsureNativeNpc41Effect(board,167))return false;
+        const int col=target->mPlantCol,row=target->mRow;std::vector<CherryTarget41>cross;Plant*q=nullptr;
+        while(board->mPlants.IterateNext(q))if(!q->mDead&&q->mIsOnBoard&&GetNativePlantData(q)&&NativeSourcePlantListed41(q)&&
+            ((q->mPlantCol==col&&std::abs(q->mRow-row)<=1)||(q->mRow==row&&std::abs(q->mPlantCol-col)<=1)))cross.push_back(PlantRef(q));
+        for(auto ref:cross)if(auto*p=PlantAt(ref);p&&!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
+        if(!commit)return true;float px=0,py=0;if(!target->GetShadowCenter(px,py))return false;
+        SpawnNativeNpc41Effect(board,167,px,py-.7f*float(GetNativeFusionPixelsY(board)),target->mRenderOrder+1,true);
+        // Actual BombCherry.PaperExplode precedes ordinary plant damage and
+        // independently captures all component identities in the cross.
+        for(auto ref:cross){if(!Playing())return false;if(auto*p=PlantAt(ref))ApplyNativeSourcePlantDamage(p,300,GetNativeProjectileData(P())->sourceShootByZombie41?22:15);}
+        return Playing();
+    }
     bool Preflight()const
     {
         if(!Playing()||!PrepareNativeSourceSuperCherry41(board)||!std::isfinite(x)||!std::isfinite(y))return false;
         const auto* d=GetNativeProjectileData(P());if(!d->isZombieBullet||report!=-1)return false;
         if(!(d->specialType==13&&raw==60)&&!(d->sourceShootByZombie41&&!d->specialType&&(raw==300||raw==1000||raw==1800)))return false;
+        if(!PaperBoost41(false))return false;
         std::vector<CherryTarget41> plants,zombies;if(!Gather(plants,zombies))return false;
         if(auto* target=PlantAt(selected)){plants.push_back(selected);Plant* q=nullptr;while(board->mPlants.IterateNext(q))
             if(q!=target&&!q->mDead&&q->mIsOnBoard&&GetNativePlantData(q)&&FusionSuperCherryCollateralCell(q->mPlantCol-target->mPlantCol,q->mRow-target->mRow))plants.push_back(PlantRef(q));}
@@ -188,6 +208,7 @@ struct SourceCherry41
         GetNativeProjectileData(P())->hitLatched=true;
         SpawnNativeNpc41Effect(board,14,x,y,int(RENDER_LAYER_TOP),true);if(!Playing())return;
         LawnNet::NetPlaySourceSound284(app,40,.2f,1.f);if(!Playing())return;
+        if(!PaperBoost41(true))return;
         if(auto* target=PlantAt(selected))
         {
             const bool single=Single(target);const int col=target->mPlantCol,targetRow=target->mRow;
@@ -220,7 +241,7 @@ bool SourceSuperCherryImpact41(Projectile* p,Plant* target,bool contact)
 Projectile* CreateNativeSourceNpcCherry41(Zombie* z,int row,float x,float y,int raw,uint8_t status)
 {
     const auto* parent=GetNativeSourceZombieData(z);
-    if(!z||!parent||!SourceGatlingPaper41Kind(parent->kind)||!FusionUsesSource41Zombie(parent->kind)||z->mDead||z->mNetGhost||
+    if(!z||!parent||(!SourceGatlingPaper41Kind(parent->kind)&&parent->kind!=223)||!FusionUsesSource41Zombie(parent->kind)||z->mDead||z->mNetGhost||
        !z->mBoard||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(z->mBoard)||
        row!=z->mRow||!std::isfinite(x)||!std::isfinite(y)||(raw!=300&&raw!=1000&&raw!=1800)||(status!=0&&status!=6))return nullptr;
     NativeProjectileData d;d.kind=3;d.damage=raw;d.isZombieBullet=!z->mMindControlled;
@@ -233,6 +254,7 @@ Projectile* CreateNativeSourceNpcCherry41(Zombie* z,int row,float x,float y,int 
     p->mVelX=float((d.sourceMovingWay41==0?1:-1)*.06*kFusionBasePixelsX);p->mVelY=p->mVelZ=p->mAccZ=0;
     p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mRotation=p->mRotationSpeed=0;
     if(!AttachNativeProjectile(z->mBoard,p,d)){p->Die();return nullptr;}
+    if(parent->kind==223)p->mVelX*=2; // Actual AnimShoot doubles source uniqueSpeed after setting raw300.
     LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(RandRangeInt(3,4)),.5f);return p;
 }
 bool PrepareNativeSourceSuperCherry41(Board* b)
@@ -417,8 +439,11 @@ bool UpdateNativeSourcePlanarProjectile(Projectile* p)
     if(UpdateNativeSuperCherryStart(p))return true;
     AdvanceNativeUmbrellaProjectiles(p);
     if(p->mDead)return true;
+    const auto*physical=GetNativeProjectileData(p);const bool paperPhysics=physical&&physical->sourceRevision41&&physical->kind==3&&physical->sourceShootByZombie41&&physical->sourceMovingWay41==8;
+    if(paperPhysics&&(b->mMainCounter&1))return true;
     FusionHostilePlanarShot shot{p->mPosX+20.,p->mPosY+20.,p->mVelX,p->mVelY,p->mAccZ};
-    if(!AdvanceFusionHostilePlanarShot(shot)){p->Die();return true;}
+    if(paperPhysics){shot.velocityY+=2*shot.gravityY;shot.x+=2*shot.velocityX;shot.y+=2*shot.velocityY;if(!FusionHostilePlanarShotValid(shot)){p->Die();return true;}}
+    else if(!AdvanceFusionHostilePlanarShot(shot)){p->Die();return true;}
     p->mPosX=float(shot.x-20);p->mPosY=float(shot.y-20);p->mVelX=float(shot.velocityX);p->mVelY=float(shot.velocityY);
     p->mX=int(p->mPosX);p->mY=int(p->mPosY);
     auto* data=GetNativeProjectileData(p);

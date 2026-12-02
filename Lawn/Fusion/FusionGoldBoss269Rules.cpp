@@ -1,4 +1,5 @@
 #include "FusionGoldBoss269Rules.h"
+#include "FusionCatalog.h"
 #include "FusionNativeGoldBoss269.h"
 #include <algorithm>
 #include <cmath>
@@ -6,7 +7,7 @@
 namespace LawnFusion
 {
 const FusionGoldBoss269Profile* FindFusionGoldBoss269Profile(uint16_t kind)
-{static constexpr FusionGoldBoss269Profile profiles[]={{203,1500,0,1500,400},{223,1500,12000,1500,50}};for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
+{if(kind==223&&FusionUsesSource41Zombie(kind)){static constexpr FusionGoldBoss269Profile source223{223,6000,15000,3000,500};return &source223;}static constexpr FusionGoldBoss269Profile profiles[]={{203,1500,0,1500,400},{223,1500,12000,1500,50}};for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 int FusionGoldBoss269ArmorStage(int value,int maximum,int previous)
 {return maximum>0&&value<maximum/3?2:maximum>0&&value>maximum/3&&value<=maximum*int64_t(2)/3?1:previous;}
 int FusionGoldPaper269ArmorStage(uint16_t kind,int value,int maximum,int previous)

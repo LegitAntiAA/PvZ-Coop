@@ -15,7 +15,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
-    if(FusionUsesSource41Plant(kind)&&(kind==1212||kind==977||kind==990||kind==992||kind==995))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&(kind==40||kind==305||kind==1384||kind==1212||kind==977||kind==990||kind==992||kind==995))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&(kind==1365||kind==1449||kind==1450))return SEED_HYPNOSHROOM;
     if(FusionUsesSource41Plant(kind)&&SourceCherryRunner41Kind(kind))return SEED_JALAPENO;
     if(kind==1286&&FusionUsesSource41Plant(kind))return SEED_MELONPULT;
@@ -28,7 +28,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(FusionUsesSource41Plant(kind)&&SourceBombExtra41Kind(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourcePlainPlant41Kind(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceSpruce41Kind(kind))return SEED_PEASHOOTER;
-    if(FusionUsesSource41Plant(kind)&&(kind==234||kind==1003||kind==1010||kind==1236||kind==1257))return SEED_WALLNUT;
+    if(FusionUsesSource41Plant(kind)&&(kind==234||kind==1003||kind==1010||kind==1236||kind==1257||kind==1355))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&(kind==1444||kind==1164||kind==1352||kind==1190))return SEED_PUMPKINSHELL;
     if(FusionUsesSource41Plant(kind)&&SourceShooterGroup41Kind(kind))return kind==1306?SEED_GATLINGPEA:kind==1330||kind==1485||kind==1497?SEED_THREEPEATER:SEED_FUMESHROOM;
     if(FusionUsesSource41Plant(kind)&&SourceProducer41Kind(kind))return SEED_SUNFLOWER;

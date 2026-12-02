@@ -475,7 +475,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
  if(after&&(!after->ready||!after->apply))return false;
  if(!a.Same()||a.app->NetIsClient()||!NativeSourceDamage41WorldSupported(a.board)||
     a.report< -1||a.report>=65535||(a.report!=-1&&(!FusionUsesSource41Plant(uint16_t(a.report))||!FusionFindPlant(a.report)))||
-    !std::isfinite(a.x)||!std::isfinite(a.y)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)||
+    !std::isfinite(a.x)||!std::isfinite(a.y)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)+(a.board->StageHasRoof()?1:0)||
     (a.variant!=0&&a.variant!=2&&a.variant!=3)||a.damage<0)return false;
  const double radius=a.variant==2?1.5:2.,px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(a.board);
  Zombie* z=nullptr;
@@ -534,7 +534,7 @@ bool CanApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,i
 bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int sourceFromType,int capturedDamage,bool sourceAnonymous,const NativeSourceBlastAfter41* after)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||
-       !std::isfinite(x)||!std::isfinite(y)||row<0||row>=GetNativeFusionRowCount(b)||(variant!=0&&variant!=2&&variant!=3))return false;
+       !std::isfinite(x)||!std::isfinite(y)||row<0||(variant!=0&&variant!=2&&variant!=3))return false;
     if(sourceAnonymous&&capturedDamage<0)return false;
     if(sourceFromType!=-1||sourceAnonymous) {
         if(capturedDamage<-1)return false;auto area=CherryAreaArgs41(b,x,y,row,variant,sourceFromType,capturedDamage);
@@ -576,7 +576,7 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
         b->mApp->PlayFoley(FOLEY_CHERRYBOMB);if(variant==0)b->ShakeBoard(3,-4);
         return true;
     }
-    if(capturedDamage!=-1||variant==3)return false; // Variant3 is an explicit Source41 call, never a Classic alias.
+    if(row>=GetNativeFusionRowCount(b)||capturedDamage!=-1||variant==3)return false; // Classic rows retain their existing board bound.
     const double ratio=kFusionBasePixelsY/GetNativeFusionPixelsY(b),radius=variant==2?1.5:2.;
     std::vector<ZombieID> hits;Zombie* z=nullptr;
     while(b->IterateZombies(z))if(!z->mDead&&!z->IsDeadOrDying()&&!z->mMindControlled&&!NativeWater268ZombieCaptured(z)&&std::abs(z->mRow-row)<2)

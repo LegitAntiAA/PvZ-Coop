@@ -1,0 +1,22 @@
+// Actual source223 UltimatePaperZombie serialized controller and root motion.
+static const FusionSourceGraph313Condition source223_cond0[]={{FusionSourceGraph313Param::LosePaper,1,0.0f}};
+static const FusionSourceGraph313Condition source223_cond1[]={{FusionSourceGraph313Param::Stop,1,0.0f}};
+static const FusionSourceGraph313Edge source223_edges2[]={{2,0.045823216f,0.0f,0.8520884f,false,true,true,source223_cond0,1},{2,0.06937885f,0.0f,0.875f,false,true,true,source223_cond1,1}};
+static const FusionSourceGraph313Edge source223_edges3[]={{3,0.0134631395f,0.013463157f,0.9860705f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Condition source223_cond4[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Stop,1,0.0f}};
+static const FusionSourceGraph313Edge source223_edges5[]={{4,0.018694222f,0.0f,0.9813058f,true,true,true,nullptr,0},{5,0.25f,0.0f,0.75f,true,true,true,source223_cond4,2}};
+static const FusionSourceGraph313Condition source223_cond6[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Stop,1,0.0f}};
+static const FusionSourceGraph313Edge source223_edges7[]={{5,0.0f,0.0098540215f,0.875f,false,true,true,source223_cond6,2}};
+static const FusionSourceGraph313Marker source223_markers7[]={{0.16666667f,FusionSourceGraph313Event::Shoot,0}};
+static const FusionSourceGraph313Edge source223_edges8[]={{8,0.25f,0.0f,0.75f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker source223_markers9[]={{0.16666667f,FusionSourceGraph313Event::Shoot2,0}};
+static const uint8_t source223_layer0[]={0,1,2,3,4,5};
+static const uint8_t source223_layer1[]={6,7};
+static const FusionSourceGraph313Condition source223_cond9[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Shoot,1,0.0f}};
+static const FusionSourceGraph313Edge source223_edges10[]={{7,0.03142737f,0.0f,0.85219f,false,true,true,source223_cond9,2}};
+static const uint8_t source223_layer2[]={8,9};
+static const FusionSourceGraph313Condition source223_cond11[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Shoot2,1,0.0f}};
+static const FusionSourceGraph313Edge source223_edges12[]={{9,0.048458993f,0.0f,0.8152879f,false,true,true,source223_cond11,2}};
+static const FusionSourceGraph313State source223_states[]={{"idle","anim_walk",2.0f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",2.0f,0.3f,true,1,false,source223_edges2,2,nullptr,0,-1},{"losePaper","anim_eat",2.0f,1.0f,false,1,false,source223_edges3,1,nullptr,0,-1},{"use","anim_eat",1.0f,1.0f,false,1,false,source223_edges5,2,nullptr,0,int16_t(FusionSourceGraph313Event::Status6)},{"walk2","anim_walk2",2.0f,4.0f,true,1,false,source223_edges7,1,nullptr,0,-1},{"stopwalking","anim_eat",2.0f,1.0f,true,0,false,nullptr,0,nullptr,0,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shoot","anim_head1",0.33333334f,3.0f,false,1,false,nullptr,0,source223_markers7,1,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shootback","anim_head1",0.33333334f,2.0f,false,1,false,source223_edges8,1,source223_markers9,1,-1}};
+static const FusionSourceGraph313Layer source223_layers[]={{0,source223_layer0,6,nullptr,0,false},{6,source223_layer1,2,source223_edges10,1,true},{8,source223_layer2,2,source223_edges12,1,true}};
+static const FusionSourceGraph313 source223={223,source223_states,10,source223_layers,3};

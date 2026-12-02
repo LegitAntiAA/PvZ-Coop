@@ -25,6 +25,7 @@
 #include "FusionNativeSummon269.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeGarlic.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionDayZombie273Rules.h"
 #include "NativeSpecialZombie269.h"
@@ -66,7 +67,7 @@ thread_local std::vector<Ref> active;
 struct Scope{explicit Scope(const Ref& r){active.push_back(r);}~Scope(){active.pop_back();}};
 bool Active(const Ref& r)
 {for(const auto& a:active)if(a.board==r.board&&a.uid==r.uid&&a.epoch==r.epoch&&a.token==r.token)return true;return false;}
-int Reason(uint16_t kind,int reason){if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||FusionBungeeShared41Kind(kind)||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
+int Reason(uint16_t kind,int reason){if(kind==223&&FusionUsesSource41Zombie(kind))return reason==1?1:2;if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||FusionBungeeShared41Kind(kind)||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
 bool Definition(ReanimationType type,std::string* error)
 {
  ReanimatorEnsureDefinitionLoaded(type,false);
@@ -84,6 +85,10 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
  Ref r;if(!Capture(z,r))return Reject(error,"Source retirement requires an authoritative full local generation.");
  auto* c=GetNativeContext(r.board);FusionSourceDeathPending319 p;p.kind=r.kind;p.reason=Reason(r.kind,reason);p.controlled=z->mMindControlled;
  if(c->sourceDeathPoints313.contains(r.uid)){out={};return true;} // Already in genuine BaseDie: no callback/resource replay.
+ if(const auto* action=GetNativeZombieActionData(z);action&&action->garlicDoom41){
+  p.reason=2; // The source prefix overwrites the normalized virtual reason.
+  if(!CanConsumeNativeGarlicDoom41(z))return Reject(error,"Source garlicDoom prefix unavailable.");
+ }
  const double maximum=double(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth;
  if(maximum<0||!std::isfinite(c->sourcePoints+float(maximum/12000.0)))return Reject(error,"Source death points invalid before any callback/status mutation.");
  if(FusionBoss361Kind(r.kind))
@@ -149,9 +154,10 @@ bool Points(const Ref& r)
 }
 // Source BaseDie381A20 before its virtual DieEvent. The native counters are
 // the existing projection of freeze/butter speed, not newly advanced clocks.
-bool ClearDeathStatus(const Ref& r)
+bool ClearDeathStatus(const Ref& r,int& reason)
 {
  auto* z=r.Get();if(!z)return true;
+ if(!ConsumeNativeGarlicDoom41(z,reason))return false;if(!(z=r.Get()))return true;
  NativeSourceFireFly41Dying(z);if(!(z=r.Get()))return true;
  // Release active capture ownership before retained native death
  // presentation. The hand keeps its existing grab/sink timers.
@@ -211,6 +217,7 @@ bool AfterDeathEvent(const Ref& r)
  // Zombie.Die Event2 follows virtual DieEvent/kill registration and precedes
  // the source linked/Jala death leaves. Points is its genuine once boundary.
  if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimateJalapenoZombieDeath41(z);
+ if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimatePaper223Death41(z);
  if(auto* z=r.Get())NativeBatchZombieDying(z); // Source points BEFORE JalaedExplode/drop callbacks.
  return true;
 }
@@ -303,7 +310,7 @@ bool RetireNativeSourceZombie313(Zombie* z,int reason)
  auto* c=GetNativeContext(r.board);const bool already=c->sourceDeathPoints313.contains(r.uid);
  if(already&&reason==0)return true; // Do not restart an actual source death clock on each HP update.
  if(already){z->DieNoLoot();return !r.Get();} // BaseDie status1: changed reason destroys without replaying DieEvent/FX/points.
- if(!ClearDeathStatus(r))return false;if(!(z=r.Get()))return true;
+ if(!ClearDeathStatus(r,reason))return false;if(!(z=r.Get()))return true;
  if(FusionBoss361Kind(r.kind)){if(!BeginNativeBoss361ActorDeath(z))return false;}
  else if(auto* s=EditNativeExtendedZombie313(z))
  {

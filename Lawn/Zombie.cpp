@@ -215,6 +215,7 @@ bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceCo
  if(!GetNativeZombie313Semantics(z,v)||!Source313Effect(v,freeze?FusionExtendedEffect313::Freeze:FusionExtendedEffect313::Cold,sourceTicks,action,ticks))return true;
  if(action==FusionExtendedEffectAction313::Suppress)return true;
  if(freeze&&NativeHeavyZombie313BKind(v.kind)&&ApplyNativeHeavyFreeze313B(z,sourceTicks))return true;
+ if(v.kind==223&&FusionUsesSource41Zombie(223)&&freeze)sourceControlLevel=0; // Actual override forwards Base SetFreeze(time,0).
  if(policy.simulation==FusionColdSimulation::Source41)
  {
   FusionColdState before{0,100,z->mChilledCounter,z->mIceTrapCounter},after;
@@ -230,7 +231,7 @@ bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceCo
  return true;
 }
 bool NativeZombie313Caltrop(Zombie* z)
-{if(const auto* d=GetNativeSourceZombieData(z);d&&FusionSourceDriverA41Kind(d->kind)){if(z->mNetGhost||z->mApp->NetIsClient())return true;return HandleNativeSpecialZombie269DriverCaltrop(z);}if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;const auto k=GetNativeSourceZombieData(z)->kind;if(FusionDriver363Kind(k))NativeDriver363Caltrop(z);else if(k==16)NativeWaterZombie313ActorCaltrop(z);else if(FusionCatapult343Kind(k))NativeHeavyZombie313BActorCaltrop(z);return true;}
+{if(const auto* d=GetNativeSourceZombieData(z);d&&FusionSourceDriverA41Kind(d->kind)){if(z->mNetGhost||z->mApp->NetIsClient())return true;return HandleNativeSpecialZombie269DriverCaltrop(z);}if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;const auto k=GetNativeSourceZombieData(z)->kind;if(k==223&&FusionUsesSource41Zombie(k)){ApplyNativeUltimatePaper223Caltrop41(z);return true;}if(FusionDriver363Kind(k))NativeDriver363Caltrop(z);else if(k==16)NativeWaterZombie313ActorCaltrop(z);else if(FusionCatapult343Kind(k))NativeHeavyZombie313BActorCaltrop(z);return true;}
 bool NativeZombie313LoseEquipment(Zombie* z,int reason)
 {
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;

@@ -43,6 +43,11 @@ bool BeginNativeSourceRowDuration313(Zombie*,float sourceSeconds);
 // Source70B280/75C930: adjacent compatible terrain, immediate SetTransform.
 bool MoveNativeSourceAdjacentRow41(Zombie*,bool logicalOnly=false); // virtual31: logical row/sorting, preserving source world axis.
 bool MoveNativeSourceZombieToRow41(Zombie*,int targetRow);
+// Actual inherited Garlic.AnimSuperShoot; separate from global1355 EatEffect.
+bool ApplyNativeSourceDoomGarlicSuper41(Plant*);
+// Exact Zombie.Die garlicDoom prefix; Root calls only at real BaseDie boundary.
+bool CanConsumeNativeGarlicDoom41(Zombie*);
+bool ConsumeNativeGarlicDoom41(Zombie*,int& sourceReason);
 void NativeGarlicHealthChanged(Plant* plant);
 }
 #endif

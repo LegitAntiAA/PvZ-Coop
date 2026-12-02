@@ -29,7 +29,7 @@ float Sample(std::span<const RootKey> keys,float t)
 }
 }
 const FusionZombieProfile* FindFusionHeavyZombie313BProfile(uint16_t kind)
-{if(kind==112||kind==216||kind==209)return FindFusionNextZombie343Profile(kind);for(const auto& profile:profiles)if(profile.kind==kind)return &profile;return nullptr;}
+{if(kind==223&&FusionUsesSource41Zombie(kind)){static constexpr FusionZombieProfile source223{223,6000,15000,3000,500};return &source223;}if(kind==112||kind==216||kind==209)return FindFusionNextZombie343Profile(kind);for(const auto& profile:profiles)if(profile.kind==kind)return &profile;return nullptr;}
 bool FusionCatapult313BPlantAllowed(const FusionHeavy313BPlant& p,int row,float axisX)
 {return p.uid&&p.alive&&p.row==row&&!p.flying&&!p.caltrop&&p.kind!=1095&&Finite(p.shadowX)&&p.shadowX<=axisX;}
 bool SelectFusionCatapult313BTarget(std::span<const FusionHeavy313BPlant> plants,int row,float axisX,float shadowX,uint32_t& uid)

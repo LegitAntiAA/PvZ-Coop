@@ -58,6 +58,7 @@ constexpr FusionDefenderProfile profiles[] = {
 // Only this reviewed source4.1 cohort uses these profiles; legacy IDs retain
 // their existing table, public iteration indices and damage behavior.
 constexpr FusionDefenderProfile source41Profiles[] = {
+    {1355,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,300,150,3000,FusionDefenderBite::None,{"Garlic_body1","Garlic_body2","Garlic_body3"},kDefenderPendingNone},
     {1380,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1243,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,175,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1437,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,125,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},

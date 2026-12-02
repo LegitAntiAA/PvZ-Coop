@@ -42,6 +42,8 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
     if(!BoardValid(b)||!EnsureNativeWorldRemainder269AuxVisual(b,family,type))return false;
     if(family==NativeWorldRemainder269Family::LourFly)
         return type==0&&EnsureNativeProjectileVisuals(b,91);
+    if(family==NativeWorldRemainder269Family::ConnectPortal41)
+        return type<=1&&EnsureNativeWorldRemainder269AuxVisual(b,NativeWorldRemainder269Family::ConnectPortal41,uint8_t(1-type));
     if(family!=NativeWorldRemainder269Family::Meteorite||(type!=0&&type!=1&&type!=2&&type!=5))return false;
     int value=0;
     if(!TryGetFusionSourceSunValue(0,value)||value!=25)return false; // Native SUN image/value, not projectile0.
