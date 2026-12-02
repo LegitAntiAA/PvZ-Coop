@@ -38,6 +38,7 @@ struct NativeSourceGraph313Hooks
     // Same curve evaluation, but movement may have a separate real motor gate.
     bool (*rootDeltaAndAnimatorX41)(Zombie*,uint8_t,FusionSourceGraph313Cursor,FusionSourceGraph313Cursor,
         double& movement,double& sourceWorldX,bool& animatorKnown)=nullptr;
+    bool (*usesLayerParameters41)(Zombie*,uint8_t)=nullptr; // Append-only provider ownership; null preserves existing all-layer providers.
 };
 bool InitializeNativeSourceGraph313(Zombie*,NativeSourceGraph313State&,const NativeSourceGraph313Hooks&);
 bool NativeSourceGraph313ClockTracksReady(Zombie*,const NativeSourceGraph313Hooks&,std::string* error=nullptr);

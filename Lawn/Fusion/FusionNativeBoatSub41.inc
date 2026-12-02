@@ -5,14 +5,14 @@ NativeNextZombie343State* BoatSubState41(Zombie*z)
 {auto*c=z?GetNativeContext(z->mBoard):nullptr;if(!c)return nullptr;auto i=c->nextZombies343.find(z->mBoard->mZombies.DataArrayGetID(z));return i==c->nextZombies343.end()?nullptr:&i->second;}
 bool BoatSubAuthority41(const Zombie*z)
 {return Host(z)&&FusionUsesSource41Zombie(Kind(z))&&FusionBoatSub41Kind(Kind(z));}
-std::vector<int> BoatRows71_41(const Zombie*z)
+std::vector<int> BoatRows71_41(const Zombie*z,bool*sourceFallback=nullptr)
 {
  std::vector<int>rows;
  // Exact cached BoatImp.GetZombieRow uses a row-valued counter starting at
  // own row, while its separate array pointer starts at rowType[0]. Retain it.
  const int n=GetNativeFusionRowCount(z->mBoard);
  for(int row=z->mRow,index=0;row<n;++row,++index)if(z->mBoard->mPlantRow[index]!=PLANTROW_POOL)rows.push_back(row);
- if(rows.empty())rows.push_back(z->mRow);return rows;
+ if(sourceFallback)*sourceFallback=rows.empty();if(rows.empty())rows.push_back(z->mRow);return rows;
 }
 bool BoatPop71_41(Zombie*z)
 {
@@ -20,7 +20,7 @@ bool BoatPop71_41(Zombie*z)
  if(z->mMindControlled)return RetireNativeSourceZombie313(z,2);
  SmallDirect41Lifetime owner(z);const auto&h=GetNativeExtendedZombie313Hooks();
  float shootX=0,shootY=0;if(!NativeSourcePoint313(z,BoatShoot71_41,shootX,shootY))return false;
- const auto rows=BoatRows71_41(z);const int pick=h.randomInt(owner.b,0,int(rows.size()));if(pick<0||pick>=int(rows.size()))return false;
+ bool fallback=false;const auto rows=BoatRows71_41(z,&fallback);const int pick=fallback?0:h.randomInt(owner.b,0,int(rows.size()));if(pick<0||pick>=int(rows.size()))return false;
  const int row=rows[pick],origin=z->mRow;float land=0;
  if(!NativeSourceRowLandY313(owner.b,9.9f,row,land))return false;
  auto*child=SpawnNativeExtendedZombieAtAxis313(owner.b,37,row,9.9f,land,false);if(!child)return false;
@@ -79,12 +79,12 @@ bool NativeBoatSub41Death(Zombie*z)
 {if(!BoatSubAuthority41(z))return false;GetNativeExtendedZombie313Hooks().sound(z,43,.5f);return true;} // Direct GameAPP.particles34 VFX explicitly deferred.
 bool SetNativeImpOriginalRow41(Zombie*z,int row)
 {
- const auto*d=GetNativeSourceZombieData(z);if(!Host(z)||!d||d->kind!=37||!FusionUsesSource41Zombie(37)||row<0||row>=GetNativeFusionRowCount(z->mBoard))return false;
+ const auto*d=GetNativeSourceZombieData(z);if(!Host(z)||!d||!FusionActualImpParent41Kind(d->kind)||!FusionUsesSource41Zombie(d->kind)||row<0||row>=GetNativeFusionRowCount(z->mBoard))return false;
  GetNativeContext(z->mBoard)->sourceImpOriginalRow41[z->mBoard->mZombies.DataArrayGetID(z)]=row;return true;
 }
 bool StartNativeImp37_41(Zombie*z)
 {
- const auto*d=GetNativeSourceZombieData(z);auto*s=EditNativeExtendedZombie313(z);if(!Host(z)||!d||d->kind!=37||!FusionUsesSource41Zombie(37)||!s)return false;
+ const auto*d=GetNativeSourceZombieData(z);auto*s=EditNativeExtendedZombie313(z);if(!Host(z)||!d||!FusionActualImpParent41Kind(d->kind)||!FusionUsesSource41Zombie(d->kind)||!s)return false;
  auto*c=GetNativeContext(z->mBoard);const auto uid=z->mBoard->mZombies.DataArrayGetID(z);auto&next=c->nextZombies343[uid];if(next.impStarted41)return true;
  if(z->mBoard->mMainCounter<=s->bornFrame)return true;next.impStarted41=true;
  NativeExtendedZombie313Input i;if(!GetNativeExtendedZombie313Hooks().input(z,i))return false;
@@ -99,7 +99,7 @@ bool StartNativeImp37_41(Zombie*z)
 int NativeImpGravityRowDelta41(const Zombie*z)
 {
  const auto*d=GetNativeSourceZombieData(z);const auto*c=z?GetNativeContext(z->mBoard):nullptr;
- if(!d||!c||d->kind!=37||!FusionUsesSource41Zombie(37))return 1;
+ if(!d||!c||!FusionActualImpParent41Kind(d->kind)||!FusionUsesSource41Zombie(d->kind))return 1;
  const auto it=c->sourceImpOriginalRow41.find(z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z)));const int origin=it==c->sourceImpOriginalRow41.end()?0:it->second;
  return origin==z->mRow?1:z->mRow-origin;
 }

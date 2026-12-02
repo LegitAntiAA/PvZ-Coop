@@ -1,4 +1,5 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativeUltimateHorse41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeLobber.h"
@@ -189,6 +190,7 @@ bool ClearDeathStatus(const Ref& r,int& reason)
 }
 bool AfterDeathEvent(const Ref& r)
 {
+ if(auto*z=r.Get();z&&SourceRemaining6Kind41(r.kind)&&FusionUsesSource41Zombie(r.kind))if(!NativeRemaining6Death41(z,0))return false;
  const auto* context=GetNativeContext(r.board);
  const bool first=context&&!context->sourceDeathPoints313.contains(r.uid);
  if(!Points(r))return false;

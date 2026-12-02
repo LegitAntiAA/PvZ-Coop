@@ -55,7 +55,7 @@ bool Sea960Attribute41(const NativePlant41Key&key)
   std::array<MiasmaPoint41,8> v{};uint8_t n=0;bool enabled=false;
   if(!c->zombieVisuals->MiasmaRootCollider41(z,v,n,enabled,true))return false;
   if(!enabled||n<3||!SourceMine41PolygonsTouch({box.data(),box.size()},{v.data(),n}))continue;
-  if(!GetNativeSourceZombie269NodePoint(z,"axis",x,y))return false;return Sea960SetStem41(p,x,y,z->mRow);
+  if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;return Sea960SetStem41(p,x,y,z->mRow);
  }return true;
 }
 bool Sea960Change41(Plant*p,uint16_t incoming,bool eat)

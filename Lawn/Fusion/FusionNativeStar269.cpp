@@ -302,26 +302,28 @@ bool NativeSourceStar41WorldSupported(const Board* b)
 Zombie* FindNativeSourceStarTarget41(Plant*p){return p&&Playing(p)&&NativeSourceStar41WorldSupported(p->mBoard)?SourceStarAcquire41(p):nullptr;}
 bool EmitNativeSourceScaredyStar41(Plant*p){const auto*d=GetNativePlantData(p);if(!d||d->kind!=1201||!SourceStarPlant41(p)||!Playing(p))return false;bool emitted=false;for(size_t i=0;i<5;++i)emitted=SourceStarEmit41(p,i,true)||emitted;LawnNet::NetPlaySourceSound284(p->mApp,57,.5f,1);return emitted;}
 namespace {
+bool CreateSourceStar39Body41(Board*b,int row,int order,float x,float y,int raw,int report,uint8_t way,float degrees,const NativePlant41Key*owner=nullptr)
+{
+ if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
+ auto*q=b->AddProjectile(int(x-20),int(y-20),order,row,PROJECTILE_STAR);if(!q)return false;
+ const float angle=degrees*.017453292f;
+ q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
+ q->mVelX=float(6*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-6*std::sin(angle)*GetNativeFusionPixelsY(b)*.01);
+ q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;q->mDamageRangeFlags=1;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+ NativeProjectileData shot;shot.kind=39;shot.damage=raw;shot.specialType=way==6?9:2;
+ if(!PrepareNativeProjectileSource41(shot,report,way,q->mProjectileAge)){q->Die();return false;}
+ if(owner){if(!MarkNativeSourceCapturedAttackAllocated41(shot,*owner)){q->Die();return false;}}
+ else shot.sourceCapturedAttack41=report!=-1; // Existing actual Fume/Hypno captured-report path.
+ if(!AttachNativeProjectile(b,q,shot)){q->Die();return false;}return true;
+}
 bool EmitSourceStarFan41(Board*b,int row,int order,float x,float y,int raw,int report,const float(&degrees)[5],unsigned backwardIndex)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceStar41WorldSupported(b)||raw<0||!EnsureNativeProjectileVisuals(b,39))return false;
  auto*app=b->mApp;const auto lifetime=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;bool result=false;
  for(unsigned i=0;i<5;++i){
-    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=lifetime||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return result;
-    if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return result;
-    auto*q=b->AddProjectile(int(x-20),int(y-20),order,row,PROJECTILE_STAR);if(!q)continue;
-    const float angle=degrees[i]*.017453292f;const uint8_t way=i==backwardIndex?6:5;
-    q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
-    q->mVelX=float(6*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-6*std::sin(angle)*GetNativeFusionPixelsY(b)*.01);
-    q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;q->mDamageRangeFlags=1;
-    q->mX=int(q->mPosX);q->mY=int(q->mPosY);
-    NativeProjectileData shot;shot.kind=39;shot.damage=raw;shot.specialType=way==6?9:2;
-    if(!PrepareNativeProjectileSource41(shot,report,way,q->mProjectileAge)){q->Die();continue;}
-    // Bullet_starFume.SetBullet copies the carrier's captured Damage/FromType.
-    // StarNut.SetBullet only sets Damage and keeps factory FromType=-1.
-    shot.sourceCapturedAttack41=report!=-1;
-    if(!AttachNativeProjectile(b,q,shot)){q->Die();continue;}
-    result=true;
+  if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=lifetime||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return result;
+  if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return result;
+  result=CreateSourceStar39Body41(b,row,order,x,y,raw,report,i==backwardIndex?6:5,degrees[i])||result;
  }return result;
 }
 }
@@ -330,6 +332,15 @@ bool EmitNativeSourceNutStars41(Board*b,int row,int order,float x,float y,int ra
  constexpr float degrees[]={30,-30,180,90,-90};
  return EmitSourceStarFan41(b,row,order,x,y,raw,-1,degrees,2);
 }
+bool EmitNativeSourceTowerNutStar39_41(const NativePlant41Key&key,int raw,float x,float y,uint8_t way,float degrees)
+{
+ NativePlant41Facts facts;if(key.kind!=353||!TryReadNativePlant41(key,facts)||key.app->NetIsClient()||
+  !NativeSourceStar41WorldSupported(key.board)||raw<0||(way!=5&&way!=6)||!std::isfinite(degrees)||
+  !EnsureNativeProjectileVisuals(key.board,39)||key.board->mProjectiles.mSize>=key.board->mProjectiles.mMaxSize)return false;
+ const auto*owner=key.board->mPlants.DataArrayTryToGet(key.fullUid);
+ return CreateSourceStar39Body41(key.board,facts.row,owner->mRenderOrder,x,y,raw,-1,way,degrees,&key);
+}
+
 bool EmitNativeSourceFumeStars41(Board*b,int row,int order,float x,float y,int raw,int report)
 {
  if(report!=1356||!FusionUsesSource41Plant(1356))return false;

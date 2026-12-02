@@ -580,6 +580,13 @@
       "sourceFieldsSha256": "81ab05a7e5f3b829d3149dd9de8008d7ccce8b834b40d2164bb59eb7296a34c0"
     },
     {
+      "id": 73,
+      "name": "Necroflame",
+      "introduce": "<align=left><color=black>No one knows why she appears among the undead, nor how she can summon endless waves of zombies. Some say she is the gravestone of Endoflame; others call her a traitor among plants. Whatever the truth, Necroflame keeps it buried deep within. Perhaps she once tried to explain, but no one could understand.</color>",
+      "info": "An evil flower that summons zombies and can replace plants like a gravestone.\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Appears only in the 5 rightmost columns of the lawn. Prefers empty tiles; otherwise replaces a random plant.\n<color=black>•</color> Cannot be shoveled or moved with gloves. Ignored by Zombies.\n<color=black>•</color> Absorbs plant-side projectiles that pass through it, taking 30 damage each time.\n<color=black>•</color> 10s after appearance, summons a random Zombotany; summons another every 15s thereafter, and once more upon death.\n<color=black>•</color> Also drops Zombie Fertilizer on death.\n<color=black>•</color> When fertilized, drops a Plant Giftbox and disappears.</color>",
+      "sourceFieldsSha256": "f15ffb37f73052e08cb1dc872467d553981943698fbd543d9bed48a375e66bab"
+    },
+    {
       "id": 74,
       "name": "Hypno Pepper Zombie",
       "info": "Burns Hypnotized Zombies in her lane.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Self-destructs after some time, releasing a row of flames that deals 1800 damage only to Hypnotized Zombies in her lane.</color>",
@@ -1047,6 +1054,13 @@
       "sourceFieldsSha256": "e9453c73f5f808146f09cca4a94c18c663e7b301ef3705f15437d99a23aafe77"
     },
     {
+      "id": 135,
+      "name": "Cherry War God Zombie",
+      "introduce": "<align=left><color=black>After being thwarted by Ultimate Cherry Warlord for so long, the zombies finally decided to cultivate their own God of War. Although the final product of this experiment wasn't entirely controllable, it was successful enough—after all, he really eats anything... oh goodness, who let him out?!\n</color>",
+      "info": "Grows stronger and tougher with each tearing bite.\n\n<color=black>Bite Damage: </color><color=#8B0000>50</color>\n<color=black>Tear Damage: </color><color=#8B0000>1000</color>\n<color=black>Toughness: </color><color=#8B0000>2200</color>\n<color=black>Speed: </color><color=#8B0000>Slow</color>\n<color=black>Special: </color><color=#8B0000>Immune to Knockback. While attacking, tears into targets 1.5 tiles ahead every 1.5s, restoring [10x Bite Damage] HP and spitting explosive cherries. For the first 132 tears, restores an additional [1x Bite Damage] toughness.</color>",
+      "sourceFieldsSha256": "12c31b59a02d0e15c3cacb02fab43993362a1734cc93ec34ac0f22cd2bae8178"
+    },
+    {
       "id": 200,
       "name": "Sharkmarine",
       "info": "Gfishtus Corps proudly presents...\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Charges at a fast speed through your pool defenses, instantly crushing plants that are not immune to it, dealing 500 Damage to anti-crush plants.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Zombarines and Sharkmarines now have double the movement speed\n2.  Zombarines and Sharkmarines now gain a 50% Damage reduction</color>",
@@ -1305,6 +1319,20 @@
       "sourceFieldsSha256": "98e61d71f2d46c4656a4376859aa2bca43ee3decee483bdb06a776f6320eee48"
     },
     {
+      "id": 234,
+      "name": "Imperor's Ark of the Duck",
+      "introduce": "<align=left><color=black>As the boss of all Imps, he reigns supreme in their world. No need to be as knowledgeable as Scholar Zombie, nor as elegant as Michael Zombie - he just does what delights him: riding his beloved golden speedboat nicknamed Ark of the Duck and causing major trouble for those pesky plants. There's no need for explanation: let's set sail and embrace the adventure!</color>",
+      "info": "Final Imp at the end of your Odyssey. Pilots the luxurious Ark of the Duck, leading the undead fleet.\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium; Extremely Fast on Land</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and tangle.\n<color=black>•</color> Crushes plants rapidly.\n<color=black>•</color> While present, grants +400 DR value to all zombies.\n<color=black>•</color> When present, all zombies gain a 20% movement speed boost and a 33% chance to reduce incoming damage to 1.\n<color=black>•</color> Upon death, ejects the Imperor onto nearby land.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now recovers 500 HP every time he dodges an attack</color>",
+      "sourceFieldsSha256": "4a19e53788ec54de7648459cba6b45bfe2e952be476fc14496344047305cbdbe"
+    },
+    {
+      "id": 235,
+      "name": "Imperor",
+      "introduce": "<align=left><color=black>Even amidst fierce battles, Imperor still wishes for some leisure time: no brains to chase, no plants to fight, just a quiet walk, pondering over what trick to perform on his subjects at Halloween. But the call of duty as a member of royalty always brings him back to the throne, ready to lead the next charge.</color>",
+      "info": "Imperor in retreat, but once he escapes, he'll surely return.\n\n<color=black>Damage: </color><color=#4B0082>80/0.1s; 100 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>18000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and knockback.\n<color=black>•</color> For every other mini-boss present, gains a 20% incoming damage reduction for himself.\n<color=black>•</color> Upon landing, turns around and retreats, ignoring plants.\n<color=black>•</color> Upon exiting the lawn, he re-enters on a new Ark of the Duck.</color>",
+      "sourceFieldsSha256": "914eaca94ad37b80e34842150c58b4392a783eff665bd1980b537c31ab4503e5"
+    },
+    {
       "id": 236,
       "name": "Frost Legion Frayer Disc",
       "introduce": "<align=left><color=black>This new model of the Freezer Disc is equipped with an advanced anti-gravity emitter and plant sensor that allows full autonomous flight and combat. Its pilot doesn't even need to operate it, or stay awake. So why keep a pilot at all? \"Some zombies are too stupid to do anything else,\" Dr. Edgar Zomboss said, as he welded the cockpit shut.</color>",
@@ -1471,6 +1499,20 @@
       "introduce": "<align=left><color=black>Deep within the jungle lies a century-old flower: its roots are connected to the Tree of Wisdom, its blazing azure flames can burn all things, and countless souls filled with burning desires are hidden within its body. At first, everyone dismissed it as nothing more than a legend, until the zombies truly discovered an endless black-and-yellow root that stretched beyond sight....</color>",
       "cost": "",
       "sourceFieldsSha256": "8be4ee1672ee7a847c48ff328b62cc04a6cec1ba438d195f0d09d7aa289fd44d"
+    },
+    {
+      "id": 260,
+      "name": "Last Striker",
+      "introduce": "<align=left><color=red>War is a grand drama with no final act. This is Last Striker's promise to return to the battlefield. He frees the vengeful spirits bound within his war banners and unleashes the power buried within him. Revenge after defeat? Or pursuit after victory? He cares not. It is the war itself that he enjoys.</color>",
+      "info": "<color=red>Your towering walls are nothing but fleeting illusions.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to chill, freeze, knockback, stuns, and lane-switching effects. Instantly kills any hypnotized zombies it touches. Enters in Charge Formation state when spawned, then changes state each time he re-enters.\n<color=black>• Charge Formation:</color> Enters from the right side of the field, planting 3 banners ahead of himself. Each banner spawns a Football-type zombie every 5s for 5 and lasts 5 summons. Attacks convert plants into Giga Football-nut Leader Zombies. Retreats and re-enters the field upon reaching the 2nd column.\n<color=black>• Acrobat Formation:</color> Rolls back and forth across the lawn, changing lanes whenever he reaches the 2nd or rightmost column and converts all plants encountered into Giga Football Strikers. Retreats and re-enters the lawn after 20s.</color>",
+      "sourceFieldsSha256": "101f247e491a6b09952b1a4e535a5fe767b078004e1172534c81f19797a28fba"
+    },
+    {
+      "id": 261,
+      "name": "Jackson Universe",
+      "introduce": "<align=left><color=red>This is the final frontier of his world tour, the swan song of a stage legend. Fans from around the galaxy have gathered for one last show of madness. The songs and dances go on again and again; no one wants it to end. Stage smoke rises, if only to hide the reluctant eyes of those who cannot bear to say goodbye.</color>",
+      "info": "<color=red>A flawless stage tour that never takes its final bow.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to chill, freeze, stuns, poison, enflamed and tire puncturing. While negating chill, poison, or enflamed effects, takes damage equal to 0.01%, 0.04% or 0.04% of its HP, respectively.\n<color=black>•</color> Instantly kills any plants or hypnotized zombies it touches and deals continuous damage to Spikeweeds and Spikerocks.\n<color=black>•</color> Moves back and forth across the right half of the lawn. Changes lanes every 5s. Approximately every 10s, summons 4 Superstar Zombies and 4 Super Dancing Pole Vaulters.</color>",
+      "sourceFieldsSha256": "11c3e8cf7cd51a5db031c448b7da0689b1d2996fb8b137b060d803108be7f1b9"
     },
     {
       "id": 262,

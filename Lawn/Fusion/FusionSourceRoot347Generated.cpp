@@ -114,8 +114,29 @@ static const Key ultimate230_root6[]={{0.0,6.73,0.0,-0.24000025},{2.0,6.2499995,
 static const Key ultimate231_root5[]={{1.5,19.166666,0.0,-13.530302},{3.3333333,-5.6388884,3.9720007e-06,0.0}};
 static const Key ultimate231_root6[]={{0.0,19.166666,0.0,-13.530302},{1.8333334,-5.6388884,7.491138e-06,0.0}};
 static const Key ultimate228_root1[]={{0.0,0.0,0.0,-0.5283333},{2.0,-1.0566666,-0.5283333,0.0}};
+static const Key remaining135_root3[]={{0.0,3.1064515,0.0,-1.9102385},{0.38333333,2.3741934,-1.7032251,-1.7032256},{0.6666667,1.9709678,-9.8540255e-08,0.0},{0.81666666,2.0225806,-2.9481981e-08,0.0},{0.96666664,1.9612902,-0.865276,-0.8652759},{1.1,1.6935483,-2.5161293,-2.5161285},{1.3333334,1.0387096,-2.1977112,-2.1977108},{1.6166667,0.55806446,-1.6963955,0.0}};
+static const Key remaining234_root1[]={{0.0,4.915,0.0,-3.5825},{2.0,-2.25,-3.582499,0.0}};
+static const Key remaining234_root3[]={{0.0,24.574999,0.0,0.0},{0.083333336,24.314999,-3.1200025,-3.1200027},{0.33333334,16.33,5.5253495e-06,0.0}};
+static const Key remaining235_root1[]={{0.0,18.757576,0.0,-1.5757599},{0.25,18.363636,-1.2363663,-1.2363663},{0.5,18.139393,-1.1939392,-1.1939392},{0.75,17.766666,-0.94999886,-0.94999886},{1.0833334,17.630302,-0.62878567,-0.6287861},{1.3333334,17.418182,-1.3393936,-1.3393936},{1.5833334,16.960606,-0.99697113,-0.99697113},{2.0833333,16.878788,-0.38181674,-0.3818169},{2.5833333,16.578789,-0.5999985,0.0}};
+static const Key remaining235_root5[]={{0.0,0.0,0.0,0.0},{0.9166667,-4.121212,1.4588734e-06,0.0}};
+static const Key remaining260_root4[]={{0.0,6.73,0.0,-0.24000025},{2.0,6.2499995,-0.24000025,0.0}};
+static const Key remaining260_root6[]={{0.0,1.36,0.0,-4.733333},{1.0,-3.3733332,-4.733331,0.0}};
+static const Key remaining261_root1[]={{0.0,2.439,0.0,-2.0449998},{1.0,0.394,-2.044999,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 66817:c={remaining261_root1,2,0.8,1.0,true};return true;
+
+case 66564:c={remaining260_root4,2,1.5,2.0,true};return true;
+case 66566:c={remaining260_root6,2,1.5,1.0,true};return true;
+
+case 60161:c={remaining235_root1,9,0.38,2.5833333,true};return true;
+case 60165:c={remaining235_root5,2,0.38,1.25,false};return true;
+
+case 59905:c={remaining234_root1,2,0.2,2.0,true};return true;
+case 59907:c={remaining234_root3,3,0.2,0.33333334,true};return true;
+
+case 34563:c={remaining135_root3,8,0.4,1.9166666,true};return true;
+
 case 58369:c={ultimate228_root1,2,0.5,2.0,true};return true;
 
 case 59141:c={ultimate231_root5,2,0.36,3.3333333,true};return true;

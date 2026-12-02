@@ -99,10 +99,10 @@ bool Biter(Zombie* zombie, Plant* victim)
 
 bool IsNativeDefender(const Plant* plant) { return Profile(plant) != nullptr; }
 bool RecoverNativeDefender41(Plant* plant,int amount){return IsNativeSource41Defender(plant)&&Recover(plant,amount);}
-bool RecoverNativeSourcePlant41(Plant*p,int amount)
+namespace {
+bool RecoverSourcePlantCore41(Plant*p,int amount)
 {
- const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||amount<0)return false;
- if(!NativeSourcePlantRecoveryAllowed41(p))return true;
+ auto*d=GetNativePlantData(p);if(d->sourceDamage41.timers[0]>0)return true;
  const bool threeNut=d->kind==1295;const uint8_t priorStage=d->damageStage;
  const int maximum=d->kind==310?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
@@ -113,6 +113,22 @@ bool RecoverNativeSourcePlant41(Plant*p,int amount)
   NativeSourceShooter33HealthChanged41(p);
  }
  NativePlantHealthChanged(p,amount,true,false);return true;
+}
+}
+bool RecoverNativeSourcePlant41(Plant*p,int amount)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||amount<0)return false;
+ if(!NativeSourcePlantRecoveryAllowed41(p))return true;
+ return RecoverSourcePlantCore41(p,amount);
+}
+bool RecoverNativeSourcePlantAllocated41(const NativePlant41Key&key,int amount)
+{
+ NativePlant41Facts facts;if(amount<0||!TryReadNativePlant41(key,facts)||key.app->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(key.board))return false;
+ auto*p=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto*d=GetNativePlantData(p);
+ if(!d||p->mNetGhost||!d->sourceDamage41.ready||!NativePlantSourceDamage41Valid(*d))return false;
+ // A retained managed callback may write HP after Die. Keep the existing
+ // native dead flag/removal state; this operation never revives an actor.
+ return RecoverSourcePlantCore41(p,amount);
 }
 bool AddNativeSourcePlantShield41(Plant*p,float value)
 {

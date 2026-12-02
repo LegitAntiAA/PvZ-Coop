@@ -85,7 +85,25 @@ inline const SourcePlantGraph41Profile* FindSourceTower41GraphProfile(uint16_t k
  static const FusionSourceGraph313 g362={362,s362,3,&l362,1};
  static const SourceAttackPhase41 p362[]={SourceAttackPhase41::TowerIdle41,SourceAttackPhase41::TowerShoot41,SourceAttackPhase41::TowerAction2_41};
  static const SourcePlantGraph41Profile v362=[](){SourcePlantGraph41Profile p{&g362,p362,true,"idle",1.f};p.readParameters=ReadNativeSourceTower41Parameters;p.consumeParameters=ConsumeNativeSourceTower41Parameters;return p;}();
- switch(kind){case 350:return &v350;case 351:return &v351;case 352:return &v352;case 355:return &v355;case 358:return &v358;case 359:return &v359;case 360:return &v360;case 362:return &v362;default:return nullptr;}
+ static const FusionSourceGraph313Condition e353_0c[]={{P::PlantUnderAttack41,1,0.f}};
+ static const FusionSourceGraph313Condition e353_1c[]={{P::PlantNotUnderAttack41,1,0.f}};
+ static const FusionSourceGraph313Edge e353_0[]={{1,.25f,0,.75f,true,true,true,e353_0c,1}};
+ static const FusionSourceGraph313Edge e353_1[]={{0,.25f,0,.75f,true,true,true,e353_1c,1}};
+ static const FusionSourceGraph313State s353[]={{"idle","idle",1,1,true,1,false,e353_0,1,nullptr,0,-1},{"New State","nothing",.33333334f,1,true,0,false,e353_1,1,nullptr,0,-1}};
+ static const uint8_t i353[]={0,1};static const FusionSourceGraph313Layer l353={0,i353,2,nullptr,0,false};
+ static const FusionSourceGraph313 g353={353,s353,2,&l353,1};
+ static const SourceAttackPhase41 p353[]={SourceAttackPhase41::TowerIdle41,SourceAttackPhase41::TowerShoot41};
+ static const SourcePlantGraph41Profile v353=[](){SourcePlantGraph41Profile p{&g353,p353,false,"idle",1};p.readParameters=ReadNativeSourceTower41Parameters;p.consumeParameters=ConsumeNativeSourceTower41Parameters;return p;}();
+ static const FusionSourceGraph313Condition e367_0c[]={{P::PlantJump41,1,0.f}};
+ static const FusionSourceGraph313Edge e367_0[]={{1,.25f,0,.75f,false,true,true,e367_0c,1}};
+ static const FusionSourceGraph313Edge e367_1[]={{0,0,0,1,true,true,true,nullptr,0}};
+ static const FusionSourceGraph313Marker m367_1[]={{.5f,E::PlantStartJump41,0},{1.1666666f,E::PlantAnimCrash41,0}};
+ static const FusionSourceGraph313State s367[]={{"idle","idle",1,1,true,1,false,e367_0,1,nullptr,0,-1},{"jump","jump",1.6666666f,1,false,1,false,e367_1,1,m367_1,2,int16_t(E::PlantDefaultStatus41)}};
+ static const uint8_t i367[]={0,1};static const FusionSourceGraph313Layer l367={0,i367,2,nullptr,0,false};
+ static const FusionSourceGraph313 g367={367,s367,2,&l367,1};
+ static const SourceAttackPhase41 p367[]={SourceAttackPhase41::TowerIdle41,SourceAttackPhase41::TowerShoot41};
+ static const SourcePlantGraph41Profile v367=[](){SourcePlantGraph41Profile p{&g367,p367,false,"idle",1};p.readParameters=ReadNativeSourceTower41Parameters;p.consumeParameters=ConsumeNativeSourceTower41Parameters;return p;}();
+ switch(kind){case 350:return &v350;case 351:return &v351;case 352:return &v352;case 353:return &v353;case 367:return &v367;case 355:return &v355;case 358:return &v358;case 359:return &v359;case 360:return &v360;case 362:return &v362;default:return nullptr;}
 }
 inline bool SourceTower41GraphValid(uint16_t kind,const SourcePlantAttack41State&s,uint32_t events)
 {const auto*p=FindSourceTower41GraphProfile(kind);return p&&s.policy==SourcePlantAttack41Policy::DamageOnly&&SourceShooterParent41Fresh(s.parent)&&(!s.timeline.ready?!events:SourcePlantGraph41TimelineValid(*p,s.timeline,events,kind==362));}

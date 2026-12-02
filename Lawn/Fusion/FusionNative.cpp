@@ -390,7 +390,7 @@ bool AttachNativePlant(Board* board, Plant* plant, const NativePlantData& data)
     if (!context || !plant || plant->mBoard != board ||
         GetNativeSeedForPlant(data.kind) == SEED_NONE || !FusionNativeAnimationSpeedValid(data.kind, data.animationSpeed) ||
         !NativePlantAbilityCooldown41Valid(data) || !NativePlantSourceTags41Valid(data) || !NativePlantSourceDamage41Valid(data) ||
-        (data.kind == 1012 || FindFusionStrongChomperProfile(data.kind) || FusionDefenderHasDamageStages(data.kind) || data.kind == 29 ? data.damageStage > 2 : data.damageStage != 0)) return false;
+        (data.kind == 1012 || FindFusionStrongChomperProfile(data.kind) || FusionDefenderHasDamageStages(data.kind) || data.kind == 29 || (FusionUsesSource41Plant(data.kind)&&(data.kind==353||data.kind==367)) ? data.damageStage > 2 : data.damageStage != 0)) return false;
     const uint32_t id = LiveId(board->mPlants, plant);
     if (!id) return false;
     NativePlantData attached = data;
@@ -468,14 +468,24 @@ bool PrepareNativeProjectileSource41(NativeProjectileData& data,int from,uint8_t
     next.sourceNativeAge41=next.sourceExistAnchorAge41=uint32_t(age);next.sourceExistBaseSeconds41=seconds;
     if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
 }
-bool MarkNativeSourceCapturedAttack41(NativeProjectileData& data,const Plant* p)
+namespace {
+ bool MarkSourceCapturedAttackCore41(NativeProjectileData&data,const Plant*p)
+ {
+  const auto*d=GetNativePlantData(p);
+  if(!p||!d||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||p->mNetGhost||p->mApp->NetIsClient()||
+     !data.sourceRevision41||data.isZombieBullet||(data.sourceFromType41!=d->kind&&!(data.sourceFromType41==-1&&SourceCapturedAttack41AnonymousOrigin(d->kind,data.kind)))||
+     d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||!SourceCapturedAttack41Origin(d->kind,data.kind))return false;
+  const auto uid=p->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(p));if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p)return false;
+  auto next=data;next.sourceCapturedAttack41=true;if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
+ }
+}
+bool MarkNativeSourceCapturedAttack41(NativeProjectileData&data,const Plant*p)
+{return p&&!p->mDead&&p->mIsOnBoard&&MarkSourceCapturedAttackCore41(data,p);}
+bool MarkNativeSourceCapturedAttackAllocated41(NativeProjectileData&data,const NativePlant41Key&key)
 {
-    const auto*d=GetNativePlantData(p);
-    if(!p||!d||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||p->mDead||!p->mIsOnBoard||p->mNetGhost||p->mApp->NetIsClient()||
-       !data.sourceRevision41||data.isZombieBullet||(data.sourceFromType41!=d->kind&&!(data.sourceFromType41==-1&&SourceCapturedAttack41AnonymousOrigin(d->kind,data.kind)))||d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||
-       !SourceCapturedAttack41Origin(d->kind,data.kind))return false;
-    const auto uid=p->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(p));if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p)return false;
-    auto next=data;next.sourceCapturedAttack41=true;if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
+ NativePlant41Facts facts;if(!TryReadNativePlant41(key,facts)||!NativeSourcePlantDamage41WorldSupported(key.board))return false;
+ const auto*p=key.board->mPlants.DataArrayTryToGet(key.fullUid);
+ return p&&GetNativePlantData(p)->instanceToken==key.instanceToken&&MarkSourceCapturedAttackCore41(data,p);
 }
 bool CaptureNativeProjectileSource41(const Projectile* p,NativeProjectileData& out)
 {

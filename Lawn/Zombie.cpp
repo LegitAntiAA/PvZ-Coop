@@ -28,6 +28,7 @@
 #include "Fusion/FusionNativeExtendedZombie313Bridge.h"
 #include "Fusion/FusionNativeSourceLifecycle313.h"
 #include "Fusion/FusionNativeFleet5_41.h"
+#include "Fusion/FusionNativeRemaining6_41.h"
 #include "Fusion/FusionNativeSourceClock313.h"
 #include "Fusion/FusionSourceZombieTypes313.h"
 #include "Fusion/FusionAnimation.h"
@@ -213,6 +214,10 @@ bool NativeZombie313MindControlAllowed(uint16_t kind,int status,int level)
 }
 bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceControlLevel)
 {
+ if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==261&&FusionUsesSource41Zombie(261)){
+  if(Source313Host(z)&&!freeze&&!NativeRemaining6Effect41(z,0))if(auto*s=EditNativeExtendedZombie313(z))s->failed=true;
+  return true;
+ }
  const auto policy=GetNativeColdPolicy(z);
  if(policy.simulation==FusionColdSimulation::Source41&&!FusionColdVirtualCallAllowed(policy,freeze,sourceControlLevel))return true;
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z)||sourceTicks<0)return true;
@@ -237,7 +242,7 @@ bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceCo
  return true;
 }
 bool NativeZombie313Caltrop(Zombie* z)
-{if(const auto* d=GetNativeSourceZombieData(z);d&&FusionSourceDriverA41Kind(d->kind)){if(z->mNetGhost||z->mApp->NetIsClient())return true;return HandleNativeSpecialZombie269DriverCaltrop(z);}if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;const auto k=GetNativeSourceZombieData(z)->kind;if(k==223&&FusionUsesSource41Zombie(k)){ApplyNativeUltimatePaper223Caltrop41(z);return true;}if(FusionDriver363Kind(k))NativeDriver363Caltrop(z);else if(k==16)NativeWaterZombie313ActorCaltrop(z);else if(FusionCatapult343Kind(k))NativeHeavyZombie313BActorCaltrop(z);return true;}
+{if(const auto* d=GetNativeSourceZombieData(z);d&&FusionSourceDriverA41Kind(d->kind)){if(z->mNetGhost||z->mApp->NetIsClient())return true;return HandleNativeSpecialZombie269DriverCaltrop(z);}if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;const auto k=GetNativeSourceZombieData(z)->kind;if(k==261&&FusionUsesSource41Zombie(k)){if(!NativeRemaining6Caltrop41(z))if(auto*s=EditNativeExtendedZombie313(z))s->failed=true;return true;}if(k==223&&FusionUsesSource41Zombie(k)){ApplyNativeUltimatePaper223Caltrop41(z);return true;}if(FusionDriver363Kind(k))NativeDriver363Caltrop(z);else if(k==16)NativeWaterZombie313ActorCaltrop(z);else if(FusionCatapult343Kind(k))NativeHeavyZombie313BActorCaltrop(z);return true;}
 bool NativeZombie313LoseEquipment(Zombie* z,int reason)
 {
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;
@@ -5731,6 +5736,7 @@ void Zombie::UpdateZombieDog() {
 //0x52B280
 void Zombie::CheckForBoardEdge()
 {
+    if(LawnFusion::NativeRemaining6OverRange41(this))return;
     if(LawnFusion::HandleNativeSourceSummonedHorse232Edge41(this))return;
     if(LawnFusion::HandleNativeReturningPaper59BoardEdge(this))return;
     if(LawnFusion::NativeSourceBlown41BlocksHorizontal(this))return; // Source OverRangeDie owns the actual right boundary/reason2.

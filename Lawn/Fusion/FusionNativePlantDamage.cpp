@@ -1,4 +1,5 @@
 #include "FusionNativeBamboo41.h"
+#include "FusionNativeTower41.h"
 #include "FusionSourceSwordShield1467_41Rules.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionMiasmaCollision41.h"
@@ -370,6 +371,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
     if(IsNativeRollingActor269(p))return p&&!p->mDead&&p->mIsOnBoard;
     const auto* data=GetNativePlantData(p);
     if(!data||p->mDead||p->mSquished||!p->mIsOnBoard||p->mPlantHealth<=0)return false;
+    if(data->kind==367&&FusionUsesSource41Plant(367)&&!NativeSourceTowerNut367ColliderEnabled41(p))return false;
     if(data->kind==12)return !NativeLily267Covered(p);
     if(data->kind==1473&&FusionUsesSource41Plant(1473)){bool enabled=false;return QueryNativeSourceSniperLilyCollider41(p,enabled)&&enabled;}
     const auto* profile=FindFusionDefenderProfile(data->kind);
@@ -448,6 +450,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(!sourceNutDamageBaseDepth41)if(auto*d=GetNativePlantData(p);d&&d->kind==1467&&FusionUsesSource41Plant(1467)&&BoundPlantDamage41(p)&&d->sourceAttributeCount41>0){
         --d->sourceAttributeCount41;damage=SourceSwordShield1467Damage41(damage);
     }
+    if(!sourceNutDamageBaseDepth41&&TryNativeSourceTowerNutDamage41(p,damage,sourceType))return true;
     // HypnoPumpkin's override runs before Plant.TakeDamage's IronCurtain/limit.
     if(PrefixNativeSourceHypnoPumpkinDamage41(p,damage))return true;
     if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==901||d->kind==1005||d->kind==3000)&&sourceType==15)return true;

@@ -1,0 +1,19 @@
+// Source4.1 own controller; raw clips/conditions/events retained.
+static const FusionSourceGraph313Condition remaining235_cond0[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,1,0.0f}};
+static const FusionSourceGraph313Edge remaining235_edges1[]={{2,0.25f,0.0f,0.75f,false,true,true,remaining235_cond0,2}};
+static const FusionSourceGraph313Condition remaining235_cond2[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,2,0.0f}};
+static const FusionSourceGraph313Edge remaining235_edges3[]={{1,0.25f,0.0f,0.75f,false,true,true,remaining235_cond2,2}};
+static const FusionSourceGraph313Marker remaining235_marks2[]={{0.9166667f,FusionSourceGraph313Event::Bite,0},{1.8333334f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Marker remaining235_marks3[]={{1.5833334f,FusionSourceGraph313Event::Destroy,0}};
+static const FusionSourceGraph313Edge remaining235_edges4[]={{1,0.05375728f,0.0f,0.86213887f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker remaining235_marks4[]={{0.0f,FusionSourceGraph313Event::StartLand,0},{0.33333334f,FusionSourceGraph313Event::Land,0}};
+static const FusionSourceGraph313Condition remaining235_cond5[]={{FusionSourceGraph313Param::Landing,1,0.0f}};
+static const FusionSourceGraph313Edge remaining235_edges6[]={{4,0.044605255f,0.0f,0.97387266f,true,true,true,nullptr,0},{6,0.08860767f,0.0f,0.9291138f,false,true,true,remaining235_cond5,1}};
+static const FusionSourceGraph313Edge remaining235_edges7[]={{1,0.08502117f,0.0f,0.8959492f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker remaining235_marks6[]={{0.0f,FusionSourceGraph313Event::StartLand,0},{0.33333334f,FusionSourceGraph313Event::Land,0}};
+static const uint8_t remaining235_layer0[]={0,1,2,3,4,5,6};
+static const FusionSourceGraph313Condition remaining235_cond8[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge remaining235_edges9[]={{3,0.25f,0.0f,0.75f,false,true,true,remaining235_cond8,1}};
+static const FusionSourceGraph313State remaining235_states[]={{"idle","anim_walk",2.5833333f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",2.5833333f,1.0f,true,1,false,remaining235_edges1,1,nullptr,0,-1},{"attack","anim_walk",2.1666667f,1.0f,true,1,false,remaining235_edges3,1,remaining235_marks2,2,-1},{"die","anim_death",1.5833334f,1.0f,false,1,false,nullptr,0,remaining235_marks3,1,-1},{"land","anim_walk",0.5f,1.2f,false,1,false,remaining235_edges4,1,remaining235_marks4,2,-1},{"thrown","anim_walk",1.25f,1.0f,false,0,false,remaining235_edges6,2,nullptr,0,-1},{"land 0","anim_walk",0.5f,1.2f,false,1,false,remaining235_edges7,1,remaining235_marks6,2,-1}};
+static const FusionSourceGraph313Layer remaining235_layers[]={{0,remaining235_layer0,7,remaining235_edges9,1,false}};
+static const FusionSourceGraph313 remaining235={235,remaining235_states,7,remaining235_layers,1};

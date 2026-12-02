@@ -31,6 +31,8 @@ bool TryNativeSourcePumpkinFreezeStorage41(Board*,float x,float y,bool commit,bo
 bool IsNativeDefender(const Plant* plant);
 bool RecoverNativeDefender41(Plant*,int amount);
 bool RecoverNativeSourcePlant41(Plant*,int amount);
+struct NativePlant41Key;
+bool RecoverNativeSourcePlantAllocated41(const NativePlant41Key&,int amount);
 bool RecoverNativeSourcePlantTyped41(Plant*,int amount,int sourceType);
 bool CanApplyNativeSourceCherryPotRecovery41(Plant*);
 bool ApplyNativeSourceCherryPotRecovery41(Plant*,bool real=false);

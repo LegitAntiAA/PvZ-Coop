@@ -12,6 +12,7 @@ struct NativeSourceObstacle313Contact {uint32_t generation=0;uint8_t entity=0;};
 struct NativeSwordQiContact41 {uint32_t uid=0,token=0;uint16_t net=0,kind=0;int64_t collider=0;bool operator==(const NativeSwordQiContact41&)const=default;};
 struct NativeSourceObstacle313Data:FusionSourceObstacle313View
 {
+    int footballFlagNextAge26041=500,footballFlagPulses26041=4; // HOST ONLY actual four remaining Delay5s continuations; raw age owns deadlines.
     int swordQiBornFrame41=-1;std::vector<NativeSwordQiContact41>swordQiContacts41; // HOST ONLY actual Start/Enter/Exit, full plant/collider generations.
     uint32_t bigSnowBallBornFrame22841=0; // HOST ONLY deferred MonoBehaviour Start.
     uint32_t clockUID=0; // LOCAL actual native R full generation, never hosttoken.

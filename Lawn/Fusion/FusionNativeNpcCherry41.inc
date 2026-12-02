@@ -80,11 +80,38 @@ bool NpcCherryFlatLand41(Projectile*p,bool&hit)
  return true;
 }
 }
+bool CanCreateNativeSourceChomperCherry13541(Zombie*z)
+{
+ const auto*d=GetNativeSourceZombieData(z);auto*b=z?z->mBoard:nullptr;
+ return z&&d&&d->kind==135&&FusionUsesSource41Zombie(135)&&!z->mDead&&!z->mNetGhost&&b&&b->mApp&&b->mApp->mBoard==b&&
+  !b->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(b)&&b->mProjectiles.mBlock&&b->mProjectiles.mSize<b->mProjectiles.mMaxSize&&
+  EnsureNativeProjectileVisuals(b,3)&&PrepareNativeSourceSuperCherry41(b);
+}
+Projectile* CreateNativeSourceChomperCherry13541(Zombie*z,float x,float y,int raw,uint8_t way)
+{
+ if(!CanCreateNativeSourceChomperCherry13541(z)||!std::isfinite(x)||!std::isfinite(y)||raw<0||(way!=0&&way!=6))return nullptr;
+ auto*b=z->mBoard;const auto*owner=GetNativeSourceZombieData(z);NativeProjectileData d;d.kind=3;d.damage=raw;d.isZombieBullet=!z->mMindControlled;
+ if(!PrepareNativeProjectileSource41(d,903,way))return nullptr;
+ const auto motion=way==0?MOTION_STRAIGHT:MOTION_BACKWARDS;
+ if(!NativeProjectileMetadataValid(d,PROJECTILE_PEA,motion))return nullptr;
+ auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
+ p->ProjectileInitialize(int(x-20),int(y-20),z->mRenderOrder-1,z->mRow,PROJECTILE_PEA);p->mMotionType=motion;
+ if(!AttachNativeProjectile(b,p,d)){p->Die();return nullptr;}
+ p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=p->mVelZ=p->mAccZ=0;
+ p->mVelX=(way==0?1.f:-1.f)*.06f*kFusionBasePixelsX;p->mVelY=p->mRotation=p->mRotationSpeed=0;
+ p->mProjectileAge=p->mNumPierced=0;p->mShadowY=y+.7f*GetNativeFusionPixelsY(b);p->mX=int(p->mPosX);p->mY=int(p->mPosY);
+ auto*c=GetNativeContext(b);c->sourceFlatShootingFloat41[b->mProjectiles.DataArrayGetID(p)]=.3f;
+ c->sourceChomperCherry135From41[b->mProjectiles.DataArrayGetID(p)]={b->mZombies.DataArrayGetID(z),owner->instanceToken};return p;
+}
+
 bool IsNativeSourceNpcCherryClass41(const Projectile*p)
 {
- const auto*d=GetNativeProjectileData(p);if(!p||!d||!d->sourceRevision41||!d->sourceShootByZombie41||d->sourceFromType41!=-1||
+ const auto*d=GetNativeProjectileData(p);const auto*c=p?GetNativeContext(p->mBoard):nullptr;
+ const bool chomper=d&&d->kind==3&&d->sourceFromType41==903&&!d->sourceShootByZombie41&&!d->sourceCapturedAttack41&&c&&
+  c->sourceChomperCherry135From41.contains(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)));
+ if(!p||!d||!d->sourceRevision41||(!chomper&&(!d->sourceShootByZombie41||d->sourceFromType41!=-1))||
   (d->kind!=1&&d->kind!=3)||d->specialType||d->sourceBulletStatus41||d->sourceParentId41||d->sourceParentToken41)return false;
- const bool ownWay=p->mMotionType==MOTION_BACKWARDS||p->mMotionType==MOTION_LOBBED||(!d->isZombieBullet&&p->mMotionType==MOTION_STRAIGHT);
+ const bool ownWay=p->mMotionType==MOTION_BACKWARDS||p->mMotionType==MOTION_LOBBED||((chomper||!d->isZombieBullet)&&p->mMotionType==MOTION_STRAIGHT);
  return ownWay&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool CanCreateNativeSourceNpcCherry41(Board*b,int row,uint16_t kind,uint8_t way,int raw)

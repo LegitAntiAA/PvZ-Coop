@@ -34,6 +34,7 @@ bool GatherSourceJalaBlast41(const NativePoisonRecipient41& owner,int raw,bool j
 }
 bool CanSetNativeSourceJalaed41(const Zombie* zombie)
 {
+    if(const auto*d=GetNativeSourceZombieData(zombie);d&&d->kind==261&&FusionUsesSource41Zombie(261))return CanNativeRemaining6Effect41(const_cast<Zombie*>(zombie),1);
     if(const auto*d=GetNativeSourceZombieData(zombie);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==233||d->kind==241)){NativePoisonRecipient41 key;return NativeSourceDamage41WorldSupported(zombie->mBoard)&&CaptureNativePoisonRecipient41(const_cast<Zombie*>(zombie),key);}
     NativePoisonRecipient41 key;bool allowed=false;
     return zombie&&NativeSourceDamage41WorldSupported(zombie->mBoard)&&
@@ -43,6 +44,7 @@ bool SetNativeSourceJalaedAllocated41(const NativePoisonRecipient41& key)
 {
     auto*z=ResolveNativePoisonRecipient41(key);bool allowed=false;
     if(!z||!NativeSourceDamage41WorldSupported(key.board))return false;
+    if(key.kind==261&&FusionUsesSource41Zombie(261))return NativeRemaining6Effect41(z,1);
     if(FusionUsesSource41Zombie(key.kind)&&(key.kind==233||key.kind==241))allowed=NativeGarg41JalaAllowed(z);
     else if(!TrySourceJalaStatic41(key.kind,allowed))return false;
     if(!allowed)return true; // Actual virtual RET does not warm any effect.

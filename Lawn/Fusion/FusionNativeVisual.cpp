@@ -320,6 +320,10 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1290,"plant-source41-1290","portrait-source41-1290",true},
+PlantPackage{1272,"plant-source41-1272","portrait-source41-1272"},
+PlantPackage{367,"plant-source41-367","portrait-source41-367",true},
+PlantPackage{353,"plant-source41-353","portrait-source41-353"},
 PlantPackage{362,"plant-source41-362","portrait-source41-362"},
 PlantPackage{360,"plant-source41-360","portrait-source41-360"},
 PlantPackage{359,"plant-source41-359","portrait-source41-359"},
@@ -2434,6 +2438,11 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))if(!LawnNet::NetSourceSound284Ready(mImpl->app,87))throw std::runtime_error("Source41 Blover sound87 unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&FindSourceSniperLeaves41Profile(kind)){
+            stage="source4.1 Sniper leaves: ";
+            if(!LawnNet::NetSourceSound284Ready(mImpl->app,140)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||
+               (kind==1272&&!EnsureNativeSourceNuclearDoom41(mImpl->app->mBoard,1)))throw std::runtime_error("Source41 Sniper leaves resource unavailable");
+        }
         if(needs.projectiles.contains(177))
         {stage="source177 impact/Miasma: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard))throw std::runtime_error(error.empty()?"source177 Miasma resource unavailable":error);}
         if(needs.plants.contains(1329)&&FusionUsesSource41Plant(1329))
@@ -3055,7 +3064,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3064,10 +3073,29 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
+    if(data->sourceAttack41.timeline.ready&&FindSourceSniperLeaves41Profile(data->kind)&&FusionUsesSource41Plant(data->kind)){
+        SourceAttackTimelinePose41 phase;const char*base=nullptr;float baseSeconds=0;bool additive=false;
+        if(!GetNativeSourceSniperLeaves41Pose(plant,phase,base,baseSeconds,additive))return false;
+        out.options.baseBlend.reset();out.actionState=nullptr;out.actionSeconds=-1;
+        if(additive){
+            out.baseState=base;out.baseSeconds=baseSeconds;
+            if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};
+                if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
+                else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+                else if(data->sourceAttack41.timeline.blending)layer.weight*=phase.incomingWeight;
+                out.options.extraStates.push_back(std::move(layer));}
+        }else{out.baseState=phase.state;out.baseSeconds=phase.seconds;
+            if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};}
+    }
     if(IsNativeSourceTower41(plant)){
         SourceAttackTimelinePose41 phase;bool additive=false;if(!GetNativeSourceTower41Pose(plant,phase,additive))return false;
         out.options.baseBlend.reset();out.actionState=nullptr;out.actionSeconds=-1;out.options.attackSpeed=data->sourceTower41.attackSpeed;
         out.options.rootFlipX=data->sourceTower41.towards==0;
+        if(data->kind==353||data->kind==367){
+            out.options.nodeActivityOverrides.push_back({"Wallnut_body",data->damageStage==0});
+            out.options.nodeActivityOverrides.push_back({"Wallnut_cracked1",data->damageStage==1});
+            out.options.nodeActivityOverrides.push_back({"Wallnut_cracked2",data->damageStage==2});
+        }
         if(additive){
             const auto*profile=FindSourceTower41GraphProfile(data->kind);out.baseState=profile->baseIdle;out.baseSeconds=data->idleSeconds/data->animationSpeed;
             if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};

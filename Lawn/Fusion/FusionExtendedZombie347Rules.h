@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionZombieRules.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionExtendedZombie313Rules.h"
 #include "FusionSourceGraph313.h"
 #include "FusionSourceLostMachine41Rules.h"
@@ -8,6 +9,7 @@
 #include <span>
 namespace LawnFusion
 {
+constexpr bool FusionActualImpParent41Kind(uint16_t k){return k==37||k==235;}
 constexpr bool FusionBoatSub41Kind(uint16_t k){return k==71||k==237;}
 constexpr bool FusionEternal41Kind(uint16_t k){return k>=330&&k<=332;}
 constexpr bool FusionLevitationActive41Kind(uint16_t k){return k==236||k==245;}
@@ -28,7 +30,7 @@ constexpr bool FusionFootballDrown41Kind(uint16_t k){return k==202||k==262;}
 const FusionZombieProfile* FindFusionExtendedZombie347Profile(uint16_t);
 bool FusionExtendedZombie347Kind(uint16_t);
 std::span<const uint16_t> FusionExtended347Dependencies(uint16_t);
-enum class FusionExtended347Family:uint8_t {Football,Airship,Machine,Spider,Jackbox,Endoflame,SnowBroad,JacksonA,PickaxeUnderground,LostSnow,WaterJackbox,BlackJackbox,LoonNut,HypnoPickaxe,DirectBody,PatrolDolphin,SnowShield,Levitation,Eternal,BedRockSnow,TrainingDummy,PortalDoor,PortalBalloon,Horse,LostMachine,Garg41,BoatSub41,Dolphin24941,Fleet5_41};
+enum class FusionExtended347Family:uint8_t {Football,Airship,Machine,Spider,Jackbox,Endoflame,SnowBroad,JacksonA,PickaxeUnderground,LostSnow,WaterJackbox,BlackJackbox,LoonNut,HypnoPickaxe,DirectBody,PatrolDolphin,SnowShield,Levitation,Eternal,BedRockSnow,TrainingDummy,PortalDoor,PortalBalloon,Horse,LostMachine,Garg41,BoatSub41,Dolphin24941,Fleet5_41,Remaining6_41};
 bool TryGetFusionExtended347Family(uint16_t,FusionExtended347Family&);
 bool FusionExtended347ViewValid(uint16_t,const FusionExtendedZombie313View&);
 bool FusionExtended347OwnBody(uint16_t);

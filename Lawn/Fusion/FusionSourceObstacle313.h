@@ -5,7 +5,7 @@
 class Board;class Projectile;class Zombie;class Plant;
 namespace LawnFusion
 {
-enum class FusionSourceObstacle313Kind:uint8_t {DrownWeapon=1,KirovBomb=2,SuperBall=3,MachineBall=4,SpiderWeapon=5,BossBall=6,ZombieSquash=7,JackboxBomb=8,SwordQi=9,BigSnowBall228=10};
+enum class FusionSourceObstacle313Kind:uint8_t {DrownWeapon=1,KirovBomb=2,SuperBall=3,MachineBall=4,SpiderWeapon=5,BossBall=6,ZombieSquash=7,JackboxBomb=8,SwordQi=9,BigSnowBall228=10,FootballFlag260=11};
 struct FusionSourceObstacle313View
 {
     FusionSourceObstacle313Kind kind=FusionSourceObstacle313Kind::DrownWeapon;
@@ -45,6 +45,8 @@ inline bool FusionSourceObstacle313ControllerValid(const FusionSourceObstacle313
     if(d.kind!=FusionSourceObstacle313Kind::ZombieSquash&&(d.squashPhase||d.squashColumn||d.squashPhaseAge||d.squashFire||d.squashGourmet41))return false;
     if(!d.instanceToken||((d.kind==FusionSourceObstacle313Kind::SwordQi||d.kind==FusionSourceObstacle313Kind::BigSnowBall228)?(d.ownerId||d.ownerToken):(!d.ownerId||!d.ownerToken))||bool(d.targetPlantId)!=bool(d.targetPlantToken)||
        (d.drownLongFlash&&(d.kind!=FusionSourceObstacle313Kind::DrownWeapon||!(d.variant&2))))return false;
+    if(d.kind==FusionSourceObstacle313Kind::FootballFlag260)return !d.targetPlantId&&!d.targetPlantToken&&!d.landed&&!d.hit&&!d.fromHypno&&!d.exploded&&
+        (d.variant&3)<3&&!(d.variant&~uint8_t(7))&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash;
     if(d.kind==FusionSourceObstacle313Kind::BigSnowBall228)return !d.targetPlantId&&!d.targetPlantToken&&!d.hit&&!d.fromHypno&&!d.exploded&&!d.variant&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash;
     if(d.kind==FusionSourceObstacle313Kind::SwordQi)return !d.targetPlantId&&!d.targetPlantToken&&!d.landed&&!d.hit&&!d.fromHypno&&!d.exploded&&d.variant<=1&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash;
     if(d.kind==FusionSourceObstacle313Kind::JackboxBomb)return !d.targetPlantId&&!d.targetPlantToken&&!d.landed&&!d.hit&&!d.variant&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash;

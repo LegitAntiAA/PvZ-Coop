@@ -1,4 +1,5 @@
 #include "FusionNativePoison.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativeGarg41.h"
 #include "FusionNativeLastPlants269.h"
 #include <algorithm>
@@ -168,6 +169,7 @@ bool AddNativePoisonLevel41(Zombie* z)
 }
 bool SetNativePoison41(Zombie* z,float seconds)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==261&&FusionUsesSource41Zombie(261))return NativeRemaining6Effect41(z,2);
     if(!HostPoison41(z))return false;FusionPoison41Inputs v;if(!QueryNativePoison41Inputs(z,v))return false;
     if(!v.setAllowed)return true;auto* d=GetOrCreateNativeZombieActionData(z);if(!d)return false;
     FusionPoison41State before,after;bool effect=false;if(!ReadPoison41(*d,before)||!TrySetFusionPoison41(before,seconds,v,after,effect))return false;
@@ -189,6 +191,7 @@ bool DamageNativeSourcePoison41(Zombie* z,float multiplier)
 }
 bool CanSetNativePoison41(Zombie* z,float seconds)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==261&&FusionUsesSource41Zombie(261))return CanNativeRemaining6Effect41(z,2);
     if(!HostPoison41(z))return false;
     FusionPoison41Inputs input;if(!QueryNativePoison41Inputs(z,input))return false;if(!input.setAllowed)return true;
     NativeZombieActionData fresh;const auto* d=GetNativeZombieActionData(z);
@@ -232,6 +235,7 @@ bool RemoveNativePoisonAllocated41(const NativePoisonRecipient41& key)
 bool SetNativePoisonAllocated41(const NativePoisonRecipient41& key,float seconds)
 {
     auto*z=ResolveNativePoisonRecipient41(key);if(!z)return false;
+    if(key.kind==261&&FusionUsesSource41Zombie(261))return NativeRemaining6Effect41(z,2);
     auto*c=GetNativeContext(key.board);
     FusionPoison41Inputs input;if(!QueryNativePoison41Inputs(z,input))return false;if(!input.setAllowed)return true;
     // The existing source data/actions remain allocated until Board's sweep.

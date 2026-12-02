@@ -114,14 +114,16 @@ bool Enter(Run& r,uint8_t layer,uint8_t phase,float offset,float fade,bool norma
     if(!Markers(r,layer,phase,p,p,offset==0))return false;
     return true;
 }
+bool LayerParameters41(const NativeSourceGraph313Hooks&h,Zombie*z,uint8_t layer)
+{return h.parametersForLayer361&&(!h.usesLayerParameters41||h.usesLayerParameters41(z,layer));}
 bool Input(Run& r,uint8_t layer,FusionSourceGraph313Parameters& p)
 {
-    if(r.h.parametersForLayer361)
+    if(LayerParameters41(r.h,r.z,layer))
     {if(!r.h.parametersForLayer361(r.z,layer,p)||!std::isfinite(p.speed)||p.speed<0)return false;p.triggers|=r.s->layerParameters361[layer].triggers;r.s->layerParameters361[layer]=p;return true;}
     if(!r.h.parameters(r.z,p)||!std::isfinite(p.speed)||p.speed<0)return false;p.triggers|=r.s->parameters.triggers;r.s->parameters=p;return true;
 }
 void Consume(Run& r,uint8_t layer,FusionSourceGraph313TriggerMask bits)
-{if(r.h.parametersForLayer361)r.s->layerParameters361[layer].triggers&=~bits;else r.s->parameters.triggers&=~bits;}
+{if(LayerParameters41(r.h,r.z,layer))r.s->layerParameters361[layer].triggers&=~bits;else r.s->parameters.triggers&=~bits;}
 bool Step(Run& r,uint8_t layer)
 {
     NativeAnimatorRoot41Update rootMirror(r.z,layer==0);
@@ -274,10 +276,10 @@ bool UpdateNativeSourceGraph313Rates(Zombie* z,const NativeSourceGraph313State& 
 {return UpdateNativeSourceGraph313RatesMasked(z,s,h,0x7);}
 bool UpdateNativeSourceGraph313RatesMasked(Zombie* z,const NativeSourceGraph313State& s,const NativeSourceGraph313Hooks& h,uint8_t layerMask)
 {
-    if(!Host(z)||!Ready(h))return false;const auto* g=Graph(z);FusionSourceGraph313Parameters shared;if(!h.parametersForLayer361&&(!h.parameters(z,shared)||!std::isfinite(shared.speed)||shared.speed<0))return false;
+    if(!Host(z)||!Ready(h))return false;const auto* g=Graph(z);FusionSourceGraph313Parameters shared;if(!h.parameters(z,shared)||!std::isfinite(shared.speed)||shared.speed<0)return false;
     layerMask&=uint8_t((1u<<g->layerCount)-1);if(!layerMask||(layerMask&~s.initializedLayerMask343))return false;
     for(uint8_t i=0;i<g->layerCount;++i)
-    {if(!(layerMask&(1u<<i)))continue;FusionSourceGraph313Parameters p=shared;if(h.parametersForLayer361&&(!h.parametersForLayer361(z,i,p)||!std::isfinite(p.speed)||p.speed<0))return false;const auto& state=g->states[s.layers[i].state];auto* r=h.clock(z,i);if(!Match(r,state))return false;if(h.layerActive366&&!h.layerActive366(z,i)){r->mAnimRate=0;continue;}r->mAnimRate=state.nullMotion&&state.duration==0?0:r->mFrameCount*FusionSourceGraph313Rate(state,FusionSourceGraph313Multiplier(state,p))/state.duration;if(i==0)z->mOriginalAnimRate=r->mAnimRate;}
+    {if(!(layerMask&(1u<<i)))continue;FusionSourceGraph313Parameters p=shared;if(LayerParameters41(h,z,i)&&(!h.parametersForLayer361(z,i,p)||!std::isfinite(p.speed)||p.speed<0))return false;const auto& state=g->states[s.layers[i].state];auto* r=h.clock(z,i);if(!Match(r,state))return false;if(h.layerActive366&&!h.layerActive366(z,i)){r->mAnimRate=0;continue;}r->mAnimRate=state.nullMotion&&state.duration==0?0:r->mFrameCount*FusionSourceGraph313Rate(state,FusionSourceGraph313Multiplier(state,p))/state.duration;if(i==0)z->mOriginalAnimRate=r->mAnimRate;}
     return true;
 }
 bool UpdateNativeSourceGraph313(Zombie* z,NativeSourceGraph313State& s,const NativeSourceGraph313Hooks& h)

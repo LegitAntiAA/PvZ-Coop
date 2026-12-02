@@ -46,8 +46,8 @@ bool KeptClock(Board* b,const Projectile* p,const FusionSourceObstacle313View& v
 }
 bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind kind,uint8_t variant,std::string* error,bool source41)
 {
-    if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>10||
-       (kind==FusionSourceObstacle313Kind::DrownWeapon?variant>3:kind==FusionSourceObstacle313Kind::SpiderWeapon?variant!=0:variant>1))
+    if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>11||
+       (kind==FusionSourceObstacle313Kind::FootballFlag260?((variant&3)>=3||bool(variant&~uint8_t(7))):kind==FusionSourceObstacle313Kind::DrownWeapon?variant>3:kind==FusionSourceObstacle313Kind::SpiderWeapon?variant!=0:variant>1))
         return Reject("Source obstacle resource identity invalid.",error);
     if(kind==FusionSourceObstacle313Kind::BigSnowBall228&&variant)return false;
     if(kind==FusionSourceObstacle313Kind::SwordQi&&variant>1)return false;
@@ -58,6 +58,7 @@ bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind
         ReanimatorEnsureDefinitionLoaded(REANIM_ZOMBIE,false);
         if(!gReanimatorDefArray||unsigned(REANIM_ZOMBIE)>=gReanimatorDefCount)return false;
     }
+    if(kind==FusionSourceObstacle313Kind::FootballFlag260)return true;
     if(kind==FusionSourceObstacle313Kind::BigSnowBall228)return true;
     if(kind==FusionSourceObstacle313Kind::SwordQi)return true;
     if(kind==FusionSourceObstacle313Kind::JackboxBomb)return EnsureNativeSourceEffect269(b,42,error)&&LawnNet::NetSourceSound284Ready(b->mApp,43);
@@ -108,6 +109,7 @@ bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn
     const auto* data=GetNativeSourceZombieData(owner);
     if(s.kind!=FusionSourceObstacle313Kind::JackboxBomb&&(!owner||owner->mDead||owner->mNetId!=s.ownerId||!data||data->instanceToken!=s.ownerToken))
         return Reject("Source obstacle factory owner generation changed.",error);
+    if(s.kind==FusionSourceObstacle313Kind::FootballFlag260){if(!data||data->kind!=260||!FusionUsesSource41Zombie(260))return Reject("260 flag actual owner differs",error);return CanCreateNativeExtendedObstacle313(b,s,error);}
     if(s.kind==FusionSourceObstacle313Kind::JackboxBomb){if(!FusionUsesSource41Zombie(239)||(data&&data->kind!=239))return Reject("JackboxBomb239 captured owner differs",error);return CanCreateNativeExtendedObstacle313(b,s,error);}
     if((s.kind==FusionSourceObstacle313Kind::KirovBomb&&(s.kirovDamage41?(data->kind<327||data->kind>329||s.variant||s.kirovDamage41!=(data->kind==329?300:500)||s.kirovPlantDamageType41!=(data->kind==329?0:16)):data->kind!=(s.variant?206:26)))||
        (s.kind==FusionSourceObstacle313Kind::SpiderWeapon&&data->kind!=(s.spiderSubmarine311?311:221))||

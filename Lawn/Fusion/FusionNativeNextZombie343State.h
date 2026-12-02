@@ -15,6 +15,7 @@ struct NativeLegionExplosionJob41 {uint32_t id=0;int column=0,index=-2,row=0;flo
 struct NativeSwordToolJob24441 {NativeEternal41Contact target;int damage=0;bool shovel=false;float seconds=0;};
 struct NativeNextZombie343State
 {
+    bool remainingStarted6_41=false,remainingDeath6_41=false;int32_t chomperBites13541=0,jacksonTurns26141=0;int impKingDieFrame23441=-1;
     bool insteadMachineNutStarted41=false,ultimateHorseStarted41=false,ultimateHorseBaseDie41=false,ultimateHorseShootable22941=false;
     float ultimateHorseRun22941=0;
     bool horseBossJumping23141=false,horseBossMoving23141=false;uint8_t horseBossSkill23141=0;int horseBossRest23141=3;

@@ -6,6 +6,7 @@
 #include <limits>
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeFire.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeGarg41.h"
 #include "FusionSourceTorch41Rules.h"

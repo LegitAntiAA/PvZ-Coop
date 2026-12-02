@@ -104,6 +104,12 @@ const char* CohortPrefab316(uint16_t kind)
     case 231:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/HorseBoss.prefab":nullptr;
     case 228:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateSnowZombie.prefab":nullptr;
     case 244:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateSwordZombie.prefab":nullptr;
+    case 73:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EndoFlameZombie.prefab":nullptr;
+    case 135:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateChomperZombie.prefab":nullptr;
+    case 234:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateImpKing.prefab":nullptr;
+    case 235:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ImpKing.prefab":nullptr;
+    case 260:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballBoss.prefab":nullptr;
+    case 261:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/JacksonDriverBoss.prefab":nullptr;
     case 249:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateDolphin.prefab":nullptr;
     case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
     case 237:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/CherrySubmarine.prefab":nullptr;
@@ -639,6 +645,12 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {231,"c4364a2bc1f575dbf5a50b73b058d7dacb3597181ce0b44770f323d574644726",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0f},
     {228,"9c7c3fea6ca948cf194091b785a3c21f7c630c2583ccfe875deb5c4dbd2eb944",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {244,"58914d933c1e3f1f240eafd62ef687ae8b94368de65830b528996cffc706630e",{3.06f,-1.4f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.2f},1.0f},
+    {73,"9a211df7daf917132eb21c0c538df30b8eefb204971c319d740253486fdfc3d0",{1.469f,0.609f,0.0f,0.0f,0.0f,0.0f,1.0f,0.24f,0.24f,0.24f},1.0f},
+    {135,"c2cf4789c0e3e589689f984d88885a7ee25f80aafb0869c7aadd262e63dfe288",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
+    {234,"ca51dcb28683278acfca7feee26b6617ad07e58756e55d079776b7ed555bd18f",{4.915f,4.283f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.2f},1.0f},
+    {235,"4923da491ac0c624f6511c6f813b6cc1e41f82db366e4e7c4e6786ce78dac664",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {260,"13583a4d67389879527e5a1c0292a092685c7d0f2fc6bc5ae5ec5c4d1ca36116",{2.04f,0.61f,0.0f,0.0f,0.0f,0.0f,1.0f,1.5f,1.5f,1.5f},1.0f},
+    {261,"1fdc056bc9fb4eaeb8edbee1b23e6aaab06be5e884de378bdddd1e919edaa39b",{2.439f,-0.691f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -774,6 +786,19 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
         {const auto p=b.at("path").get<std::string>(),clip=b.at("clip").get<std::string>();
          if((p!="yuan2"&&p!="yuan3")||(clip!="idle"&&clip!="walk")||b.at("curveKind")!="euler")throw std::runtime_error("Loon absent controller target differs");missing.emplace(p,clip);}
         if(missing.size()!=4)throw std::runtime_error("Loon absent controller pair duplicated");
+        return;
+    }
+    if(kind==260)
+    {
+        // Retain these six unresolved source hashes; do not retarget them to
+        // another bone. The own model SHA is checked before this finite scope.
+        const std::set<std::string> expected={"path_0x48D7FDE8_tvQRRwL","path_0x76877088_lvTqohH","path_0x847DFD76_mWUTpTN",
+            "path_0xAF2FA95_rhVVkML","path_0xD0F07B3C_HwKtvOJ","path_0xE11861A1_LIVNmwL"};
+        if(profile->unbound||!profile->sourceBindingsDeferred||!profile->cosmeticParticlesDeferred||
+           package.at("nodes").size()!=99||package.at("sprites").size()!=54||package.at("ignoredBindings").size()!=expected.size())
+            throw std::runtime_error("FootballBoss260 finite unresolved visual scope differs");
+        for(const auto& path:package.at("ignoredBindings"))if(!expected.contains(path.get<std::string>()))
+            throw std::runtime_error("FootballBoss260 unresolved source hash differs");
         return;
     }
     if(kind==231)
@@ -981,6 +1006,9 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 231:model.fields351["changeSprites"]={"Zombie/GatlingPea_head/t1","Zombie/GatlingPea_head/t2","Zombie/GatlingPea_head/GatlingPea_helmet","Zombie/Zombie_football_rightarm_hand/flagrod/Flag/flag","Horse/body/g","Horse/body/body/armed","Horse/head/head3","Horse/head/head2","Horse/head/head"};break;
     case 228:model.fields351["changeSprites"]={"hand2","handice2","hand1","handice1","Q","fur0","head","Fur3","hat2","body0","skirt","back"};model.fields351["shoots"]={"Weapons/Q_1","Weapons/Q_2","Weapons/Q_3","Weapons/Q_4"};break;
     case 244:model.fields351["changeSprites"]={"Sword/sword"};model.fields351["center1"]={"SwordCenter"};break;
+    case 234:model.fields351["changeSprites"]={"Imp/Zombie_imp_head/h_1","Machine/e1","Machine/h","Machine/e","Machine/e_1","Machine/b","Machine/c"};break;
+    case 260:model.fields351["changeSprites"]={"Zombie_football_head/head"};break;
+    case 261:model.fields351["changeSprites"]={"cartop1","back","HAT","Zombie_zamboni_2_damage1_2","hand","3_2","Credits_speaker \u62f7\u8d1d_2","Credits_speaker_1","4_2"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -2517,6 +2545,9 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         if(d->sourceFirstArmorPresent41&&z->mHasHead){if(!FieldChildren351(m,o,"theFirstArmor",v.firstArmorStage))return false;}
         else o.hiddenNodePaths.push_back(m.fields351.at("theFirstArmor").front());
     }
+    if(kind==261&&d->sourceJacksonHeadFlip26141)o.nodeLocalRotations.push_back({"QuickJacksonZombie",{0.0f,1.0f,-0.0f,0.0f}});
+    if(kind==135&&!z->mHasHead)o.hiddenNodePaths.push_back("Zombie_head");
+    if((kind==260||kind==261)&&!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;
     if(kind==249){
         for(const auto*name:{"angrySprites","normalSprites"}){
             auto i=m.fields351.find(name);if(i==m.fields351.end())return false;

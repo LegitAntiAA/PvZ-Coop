@@ -1,4 +1,5 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativeUltimateSword24441.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionSourceArmorBroken41Rules.h"
@@ -306,6 +307,14 @@ void BiteLockedTarget313(Zombie* zombie,bool legacy,unsigned phase,FusionZombieC
         if(data&&!LockedPlant(zombie,*data)&&!LockedZombie(zombie,*data))ClearTarget(zombie,*data,true);
     }
 }
+}
+bool GetNativeLockedTarget6_41(Zombie*z,Plant*&plant,Zombie*&target)
+{
+ plant=nullptr;target=nullptr;const auto*d=GetNativeSourceZombieData(z);
+ if(!d||!HostPlaying(z)||!FusionUsesSource41Zombie(d->kind))return false;
+ if(!z->mHasHead||z->IsDeadOrDying())return true;
+ if(auto*p=LockedPlant(z,*d);p&&SourceClockPlantAllowed(z,p))plant=p;
+ else target=LockedZombie(z,*d);return true;
 }
 void NativeClockOnlyZombieBite309(Zombie* zombie)
 {
@@ -792,6 +801,10 @@ bool CanSpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         (request.dieWithParent&&!request.parentId)||((IsFusionSummon269Money(kind)||kind==60)&&request.friendly&&!sourceFriendly41)||
         (profile->waterOnly&&board->mPlantRow[row]!=PLANTROW_POOL&&!UseNativeSourceDirect362(board)&&!request.friendly)||
         ((kind==8||IsFusionSummon269Money(kind))&&board->mPlantRow[row]==PLANTROW_POOL&&!sourceFriendly41)) return false;
+    // Actual CreateZombie.SetZombie(ignoreTerrain=false): these five have
+    // no Amphibious mapping, WaterZombie or AirZombie category.234 has a
+    // genuine self waterForm mapping, and the friendly factory bypasses this.
+    if(FusionUsesSource41Zombie(kind)&&SourceRemaining6Kind41(kind)&&kind!=234&&!request.friendly&&board->mPlantRow[row]==PLANTROW_POOL)return false;
     if(kind==313&&!FusionUsesSource41Zombie(60))return false;
     if(FusionUsesSource41Zombie(kind)&&IsFusionSummon269Money(kind)&&!EnsureNativeNpc41Effect(board,11))return false;
     if(request.parentId)

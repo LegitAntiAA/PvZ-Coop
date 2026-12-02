@@ -159,6 +159,7 @@ const FusionRecipe kRecipes[] =
     {6, 1034, 1035}, // SmallPuff + SnowPeaShooter -> IcePuff
     {6, 1090, 1153}, // SmallPuff + SplitPea -> SplitPuff
     {6, 1106, 908}, // SmallPuff + SnowGatling -> SnowGatlingPuff
+    {6, 1109, 1290}, // Fusion4.1 source acquisition
     {7, 0, 1298}, // Fusion4.1 source acquisition
     {7, 1, 1245}, // Fusion4.1 source acquisition
     {7, 2, 1428}, // Fusion4.1 source acquisition
@@ -276,6 +277,7 @@ const FusionRecipe kRecipes[] =
     {11, 1032, 907}, // DoomShroom + GatlingPea -> DoomGatling
     {11, 1037, 1046}, // DoomShroom + IceFumeShroom -> SuperFume
     {11, 1045, 928}, // DoomShroom + HypnoDoom -> SuperHypnoDoom
+    {11, 1109, 1272}, // Fusion4.1 source acquisition
     {12, 1067, 1067}, // LilyPad + CattailPlant -> CattailPlant
     {13, 0, 1366}, // Fusion4.1 source acquisition
     {13, 1, 1351}, // Fusion4.1 source acquisition
@@ -806,6 +808,7 @@ const FusionRecipe kRecipes[] =
     {1109, 0, 1168}, // SniperPea + Peashooter -> SuperGatling
     {1109, 5, 1424}, // Fusion4.1 source acquisition
     {1109, 9, 1448}, // Fusion4.1 source acquisition
+    {1109, 11, 1272}, // Fusion4.1 source acquisition
     {1109, 16, 1167}, // SniperPea + Jalapeno -> FireSniper
     {1109, 23, 1429}, // Fusion4.1 source acquisition
     {1109, 29, 1329}, // Fusion4.1 source acquisition

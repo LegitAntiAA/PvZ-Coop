@@ -14,6 +14,8 @@ bool IsNativeSourceTower41(const Plant*);
 bool InitializeNativeSourceTower41(Plant*);
 bool UpdateNativeSourceTower41(Plant*);
 bool SetNativeSourceTower41Towards(Plant*,uint8_t);
+bool TryNativeSourceTowerNutDamage41(Plant*,int damage,int sourceType);
+bool NativeSourceTowerNut367ColliderEnabled41(const Plant*);
 bool AddNativeSourceTower41Damage(Plant*,float);
 bool SetNativeSourceTower41Speed(Plant*,float);
 bool CanNativeSourceTower41Upgrade(const Plant*,uint8_t type,int&price);

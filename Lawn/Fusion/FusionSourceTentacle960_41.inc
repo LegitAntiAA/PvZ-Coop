@@ -43,7 +43,7 @@ float TentacleSourceX41(Board*b,float x){return float((x-b->GetCellCenterX(0,0))
 float TentacleSourceY41(Board*b,float y){return float(2.3-(y-b->GridToPixelY(0,0)-50)/GetNativeFusionPixelsY(b));}
 bool TentacleWater41(const TentacleWorld41&w,Zombie*z)
 {
- auto*p=w.P();if(!p)return false;float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"axis",x,y))return false;
+ auto*p=w.P();if(!p)return false;float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;
  const int col=w.b->PixelToGridX(int(x),int(y)),row=z->mRow;int best=(std::numeric_limits<int>::max)(),waterCol=-1,waterRow=-1;
  for(int c=0;c<w.b->GetColumnCount();++c)for(int r=0;r<GetNativeFusionRowCount(w.b);++r){
   if(w.b->mPlantRow[r]!=PLANTROW_POOL)continue;const int distance=std::abs(c-col)+std::abs(r-row);
@@ -69,7 +69,7 @@ bool TentacleGrab41(const TentacleWorld41&w,TentacleTarget41 target)
   const float value=float(total)*.05f;const int raw=std::isfinite(value)&&double(value)>=-2147483648.&&double(value)<2147483648.?int(value):(std::numeric_limits<int>::min)();
   if(!CanApplyNativeSourceTypedDamage41(z,4,raw,report,false))return false;(void)ApplyNativeSourceTypedDamage41(z,4,raw,report,false);
  }else {
-  float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"axis",x,y))return false;const int col=w.b->PixelToGridX(int(x),int(y)),row=z->mRow;
+  float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;const int col=w.b->PixelToGridX(int(x),int(y)),row=z->mRow;
   const float sx=1.35f*col-4.8f;float sy=0;if(!NativeSourceRowLandY313(w.b,sx,row,sy))return false;
   const float dx=BoardX(w.b,sx),dy=BoardY(w.b,sy);const int doomRaw=TentacleI32_41(int64_t(copy.parentDamage)*6);
   const int raw=TentacleI32_41(total/2);
@@ -108,7 +108,7 @@ bool UpdateNativeSourceTentacle960_41(Projectile*p)
   double best=s->type==3?-1.:(std::numeric_limits<double>::max)();FusionWorld269Reference selected;
   for(auto uid:order){auto*q=w.b->mZombies.DataArrayTryToGet(uid);if(!TentacleCheck41(q,s->type,s->type!=3))continue;
    double value=0;if(s->type==3)value=float(int64_t(q->mBodyMaxHealth)+q->mHelmMaxHealth);
-   else {float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(q,"axis",x,y))return false;value=std::hypot((x-p->mPosX-20)/kFusionBasePixelsX,(y-p->mPosY-20)/GetNativeFusionPixelsY(w.b));}
+   else {float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(q,"Shadow",x,y))return false;value=std::hypot((x-p->mPosX-20)/kFusionBasePixelsX,(y-p->mPosY-20)/GetNativeFusionPixelsY(w.b));}
    if(s->type==3?value>best:value<best){best=value;selected={q->mNetId,GetNativeSourceZombieData(q)->instanceToken};}
   }
   s->tentacle960_41.targetZombie=selected;s->tentacle960_41.timer+=.01f;if(s->tentacle960_41.timer>15.f)p->Die();return true;
@@ -117,7 +117,7 @@ bool UpdateNativeSourceTentacle960_41(Projectile*p)
  if(!TentacleCheck41(z,s->type,false)){TentacleSpeed41(z,1.f);if((p=w.P()))EditNativeWorldRemainder269AuxState(p)->tentacle960_41.targetZombie={};return true;}
  if(TentacleOtherOwner41(w,ref)){s->tentacle960_41.targetZombie={};return true;}
  float x=0,y=0;if(s->tentacle960_41.grab){x=s->targetX;y=s->targetY;p->mRotation=pi*.5f;}
- else {if(!GetNativeSourceZombie269NodePoint(z,"axis",x,y))return false;y-=1.5f*float(GetNativeFusionPixelsY(w.b));}
+ else {if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;y-=1.5f*float(GetNativeFusionPixelsY(w.b));}
  const double dx=(x-p->mPosX-20)/kFusionBasePixelsX,dy=(y-p->mPosY-20)/GetNativeFusionPixelsY(w.b),distance=std::hypot(dx,dy);
  const double factor=distance>0?(std::min)(1.,.06/distance):0.;
  if(!s->tentacle960_41.grab)p->mRotation=float(std::atan2(-dy,dx));

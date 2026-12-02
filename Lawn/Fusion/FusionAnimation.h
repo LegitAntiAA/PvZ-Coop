@@ -74,6 +74,7 @@ struct FusionAnimationDrawOptions
     std::optional<float> nativeMaskClipBottom; // Explicit Miner28 native ground-plane adaptation; interaction2 only.
     float shootSpeed = 1.0f; // Source ShootSpeed, independent of Speed/attackSpeed.
     float potShootSpeed = 1.0f; // Actual PortalCabbage PotShootSpeed parameter.
+    float rollSpeed = 1.0f; // Actual Plantwalker Animator parameter.
     float attackSpeed = 1.0f; // Verified source Animator parameter, distinct from Speed.
     // Optional source-parent attachment projection, in Board pixels per
     // source unit. Translation stays in the ordinary DrawPose x/y arguments.

@@ -207,6 +207,12 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {231,"zombie-source41-231","Resources/zombies/_prefab/HorseBoss.prefab","c4364a2bc1f575dbf5a50b73b058d7dacb3597181ce0b44770f323d574644726",0,true,true},
     {228,"zombie-source41-228","Resources/zombies/_prefab/UltimateSnowZombie.prefab","9c7c3fea6ca948cf194091b785a3c21f7c630c2583ccfe875deb5c4dbd2eb944",0,true,false},
     {244,"zombie-source41-244","Resources/zombies/_prefab/UltimateSwordZombie.prefab","58914d933c1e3f1f240eafd62ef687ae8b94368de65830b528996cffc706630e",0,false,false},
+    {73,"zombie-source41-73","Resources/zombies/_prefab/EndoFlameZombie.prefab","9a211df7daf917132eb21c0c538df30b8eefb204971c319d740253486fdfc3d0",0,false,false},
+    {135,"zombie-source41-135","Resources/zombies/_prefab/UltimateChomperZombie.prefab","c2cf4789c0e3e589689f984d88885a7ee25f80aafb0869c7aadd262e63dfe288",0,true,false},
+    {234,"zombie-source41-234","Resources/zombies/_prefab/UltimateImpKing.prefab","ca51dcb28683278acfca7feee26b6617ad07e58756e55d079776b7ed555bd18f",0,true,false},
+    {235,"zombie-source41-235","Resources/zombies/_prefab/ImpKing.prefab","4923da491ac0c624f6511c6f813b6cc1e41f82db366e4e7c4e6786ce78dac664",0,true,false},
+    {260,"zombie-source41-260","Resources/zombies/_prefab/FootballBoss.prefab","13583a4d67389879527e5a1c0292a092685c7d0f2fc6bc5ae5ec5c4d1ca36116",0,true,true},
+    {261,"zombie-source41-261","Resources/zombies/_prefab/JacksonDriverBoss.prefab","1fdc056bc9fb4eaeb8edbee1b23e6aaab06be5e884de378bdddd1e919edaa39b",0,false,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

@@ -1185,6 +1185,7 @@ void PruneNativeMetadata(Board* board)
     Prune(board->mZombies, context->waterZombies313);
     Prune(board->mZombies, context->extendedZombies313);
     Prune(board->mZombies, context->sourceImpOriginalRow41);
+    Prune(board->mProjectiles, context->sourceChomperCherry135From41);
     Prune(board->mZombies, context->heavyZombies313B);
     Prune(board->mZombies, context->nextZombies343);
     Prune(board->mProjectiles, context->sourceObstacles313);

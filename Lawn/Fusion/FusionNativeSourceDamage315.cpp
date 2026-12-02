@@ -1,4 +1,5 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativeInstead41.h"
 #include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeProducer.h"
@@ -104,7 +105,7 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)
-{return kind==228||kind==244||kind==231||kind==229||kind==230||kind==249||kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
+{return kind==234||kind==235||kind==260||kind==261||kind==228||kind==244||kind==231||kind==229||kind==230||kind==249||kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
 bool SourceBossDamageGate41(Zombie* z,bool& immune)
 {
     immune=false;const auto* d=GetNativeSourceZombieData(z);
@@ -359,7 +360,10 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     if((GetNativeSourceZombieData(z)->kind==62||GetNativeSourceZombieData(z)->kind==67)&&FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind)&&RandRangeInt(0,2)==0)return true; // Actual MiniSnowMonster/MiniSandMonster.TakeDamage one-in-three dodge.
     sourceType=SourceProtectedPaperType41(z,sourceType);
     if(sourceType==12&&!NativeSnowBroad41CharredNoPicture(z)&&!NativeNutExtra41CharredNoPicture(z)&&!CanApplyNativeSourceType12Picture315(z,raw,nullptr,sourceReportType,fix))return false;
-    int filtered=raw;if(FilterNativeJackbox309Damage(z,raw,filtered)&&filtered==0)return true;
+    if(GetNativeSourceZombieData(z)->kind==261&&FusionUsesSource41Zombie(261))fix=false;
+    int filtered=raw;
+    if(GetNativeSourceZombieData(z)->kind==235&&FusionUsesSource41Zombie(235)&&!NativeRemaining6RawDamage41(z,raw,filtered))return false;
+    if(FilterNativeJackbox309Damage(z,raw,filtered)&&filtered==0)return true;
     if(GetNativeSourceZombieData(z)->kind==222&&!FusionUsesSource41Zombie(222))filtered=(std::min)(5000,filtered);
     int remaining=0;
     const auto* typedSource=GetNativeSourceZombieData(z);

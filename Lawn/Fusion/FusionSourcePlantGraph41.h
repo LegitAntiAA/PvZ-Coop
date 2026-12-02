@@ -19,6 +19,8 @@ struct SourcePlantGraph41Profile {
  // Optional genuine independent Animator layers, each with its own cursor.
  bool(*readState)(const Plant*,SourceAttackTimeline41&,uint32_t&)=nullptr;
  bool(*writeState)(Plant*,const SourceAttackTimeline41&,uint32_t)=nullptr;
+ // Authoritative root motion is spent on the same segment before gameplay markers.
+ bool(*applyRootMotion)(Plant*,const SourceAttackTimeline41&,const SourceAttackTimeline41&,float)=nullptr;
 };
 inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
 {for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
@@ -27,7 +29,7 @@ inline uint32_t SourcePlantGraph41Reached(const FusionSourceGraph313State&s,floa
 inline bool SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy policy,const SourceAttackTimeline41&t)
 {
  const auto phase=unsigned(t.phase),outgoing=unsigned(t.outgoing);
- const auto valid=[](unsigned value){return value>=17&&value<=27;};
+ const auto valid=[](unsigned value){return value>=17&&value<=30;};
  if((policy!=SourcePlantAttack41Policy::Shooter&&policy!=SourcePlantAttack41Policy::DamageOnly)||!t.ready||!valid(phase)||t.nearZombie||t.shotConsumed||
     !std::isfinite(t.seconds)||t.seconds<0)return false;
  if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;

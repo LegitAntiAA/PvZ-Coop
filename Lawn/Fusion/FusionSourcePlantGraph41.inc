@@ -38,6 +38,7 @@ bool AdvanceNativeSourcePlantGraphLayer41(const NativePlant41Key&owner,const Sou
   if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
   if(triggerSnapshot){input.triggers=triggerSnapshot->triggers&~layerConsumed;input.shooting=triggerSnapshot->shooting;}
   const auto&g=*profile.graph;const auto state=view.state;const auto&s=g.states[state];
+  const auto rootBefore=t;
   const FusionSourceGraph313Cursor before{t.loops,t.seconds},outBefore{t.outgoingLoops,t.outgoingSeconds};
   const FusionSourceGraph313Edge*edge=nullptr;FusionSourceGraph313TriggerMask consumed=0;
   if(!SelectFusionSourceGraph313Edge(g,0,view,before,before,input,false,false,edge,consumed))return false;
@@ -69,9 +70,11 @@ bool AdvanceNativeSourcePlantGraphLayer41(const NativePlant41Key&owner,const Sou
   events=SourcePlantGraph41Reached(s,after.seconds)|(blending?SourcePlantGraph41Reached(g.states[view.outgoing],outAfter.seconds)<<8:0);
   // Fade completion is already consumed when a marker invokes factories. A
   // reentrant state validator must never observe elapsed==duration.
+  const auto rootAfter=t;
   if(t.blending&&t.fadeElapsed>=t.fadeDuration)SourcePlantGraph41ClearFade(t,events);
   // Time and both event cursors are consumed before reentrant factories/damage.
   if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
+  if(profile.applyRootMotion){if(!profile.applyRootMotion(p,rootBefore,rootAfter,dt))return false;p=ResolveNativeAttributePlant41(owner);if(!p)return true;}
   const auto sameProgress=[&](const Plant*q){SourceAttackTimeline41 now;uint32_t nowEvents=0;
    if(!ReadNativeSourcePlantGraph41State(q,profile,now,nowEvents))return false;
    return now.phase==t.phase&&now.loops==t.loops&&now.seconds==t.seconds&&now.blending==t.blending&&

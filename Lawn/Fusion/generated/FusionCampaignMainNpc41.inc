@@ -218,4 +218,6 @@ constexpr CampaignMainNpc41 campaignMainNpc41[]={
 {226,36},
 {246,36},
 {255,29},
+{73,5},
+{135,7},
 };

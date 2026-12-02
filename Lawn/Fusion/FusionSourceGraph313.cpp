@@ -16,8 +16,8 @@ bool Conditions(const FusionSourceGraph313Edge& e,const FusionSourceGraph313Para
         const auto& c=e.conditions[i];bool yes=false;
         if(c.parameter==FusionSourceGraph313Param::Speed||c.parameter==FusionSourceGraph313Param::JumpSpeed)
         {const float value=c.parameter==FusionSourceGraph313Param::Speed?p.speed:p.jumpSpeed;if(c.mode==3)yes=value>c.threshold;else if(c.mode==4)yes=value<c.threshold;else return false;}
-        else if(c.parameter==FusionSourceGraph313Param::Attacking||c.parameter==FusionSourceGraph313Param::Shooting||c.parameter==FusionSourceGraph313Param::Wait||c.parameter==FusionSourceGraph313Param::Moving41)
-        {const bool value=c.parameter==FusionSourceGraph313Param::Moving41?p.moving:c.parameter==FusionSourceGraph313Param::Attacking?p.attacking:c.parameter==FusionSourceGraph313Param::Shooting?p.shooting:p.wait;if(c.mode==1)yes=value;else if(c.mode==2)yes=!value;else return false;}
+        else if(c.parameter==FusionSourceGraph313Param::Attacking||c.parameter==FusionSourceGraph313Param::Shooting||c.parameter==FusionSourceGraph313Param::Wait||c.parameter==FusionSourceGraph313Param::Moving41||c.parameter==FusionSourceGraph313Param::PlantGather41)
+        {const bool value=c.parameter==FusionSourceGraph313Param::PlantGather41?p.plantGather41:c.parameter==FusionSourceGraph313Param::Moving41?p.moving:c.parameter==FusionSourceGraph313Param::Attacking?p.attacking:c.parameter==FusionSourceGraph313Param::Shooting?p.shooting:p.wait;if(c.mode==1)yes=value;else if(c.mode==2)yes=!value;else return false;}
         else
         {if(c.mode!=1)return false;const auto bit=FusionSourceGraph313Trigger(c.parameter);yes=(p.triggers&bit)!=0;triggers|=bit;}
         if(!yes)return false;
@@ -47,7 +47,7 @@ bool FusionSourceGraph313CursorValid(const FusionSourceGraph313State& s,FusionSo
 float FusionSourceGraph313Rate(const FusionSourceGraph313State& s,float p)
 {return s.speed*(s.speedParameter?p:1.f);}
 float FusionSourceGraph313Multiplier(const FusionSourceGraph313State& s,const FusionSourceGraph313Parameters& p)
-{return s.speedParameter==3?p.attackSpeed:s.speedParameter==2?p.jumpSpeed:s.speedParameter==1?p.speed:1.f;}
+{return s.speedParameter==5?p.rollSpeed:s.speedParameter==3?p.attackSpeed:s.speedParameter==2?p.jumpSpeed:s.speedParameter==1?p.speed:1.f;}
 bool AdvanceFusionSourceGraph313(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p,float speed,float dt,FusionSourceGraph313Cursor& out)
 {
     if(!FusionSourceGraph313CursorValid(s,p)||!std::isfinite(speed)||speed<0||!std::isfinite(dt)||dt<0||dt>1)return false;

@@ -3,6 +3,7 @@
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativeGarg41.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeSnowGun363.h"
@@ -286,6 +287,7 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
 {(void)ApplyNativeColdSlowFor41(target,kFusionColdSlowTicks,sourceControlLevel,false);}
 bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bool allowControlled)
 {
+    if(const auto*d=GetNativeSourceZombieData(target);d&&d->kind==261&&FusionUsesSource41Zombie(261))return NativeRemaining6Effect41(target,0);
     if(ticks<0||ticks>FusionColdSlowLimit(GetNativeColdPolicy(target).simulation)||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
     if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return false;

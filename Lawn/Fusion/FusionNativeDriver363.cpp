@@ -1,4 +1,5 @@
 #include "FusionNativeDriver363.h"
+#include "FusionNativeRemaining6_41.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeNextZombie343State.h"
@@ -25,9 +26,11 @@ bool Host(const Zombie* z){return z&&FusionDriver363Kind(Kind(z))&&!z->mDead&&!z
 bool Live(const Plant* p){return p&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0&&GetNativePlantData(p);}
 bool Same(LawnApp* app,Board* b,uint32_t epoch){return app->mBoard==b&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;}
 bool Failed(Zombie* z,const char* why){if(auto* s=EditNativeExtendedZombie313(z))s->failed=true;LawnNet::NetTrace("Driver363 stopped kind=%u reason=%s",Kind(z),why);return false;}
+bool JacksonTurnOwner41(Zombie*z)
+{const auto*d=GetNativeSourceZombieData(z);return Host(z)||(z&&d&&d->kind==261&&FusionUsesSource41Zombie(261)&&!z->mDead&&!z->mNetGhost&&!z->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(z->mBoard));}
 bool PrepareSummon(Zombie* z,std::vector<int>& rows,FusionSourceDeathBudget319& peak,std::string* error)
 {
- if(!Host(z)||Kind(z)!=222)return false;
+ if(!JacksonTurnOwner41(z))return false;
  rows.clear();const int count=GetNativeFusionRowCount(z->mBoard);if(z->mRow>0)rows.push_back(z->mRow-1);if(z->mRow+1<count)rows.push_back(z->mRow+1);rows.push_back(z->mRow);rows.push_back(z->mRow);
  std::vector<uint16_t> children;for(int row:rows)if(z->mBoard->mPlantRow[row]!=PLANTROW_POOL){children.push_back(207);children.push_back(217);}
  if(!GetNativeSourceZombieBirthBudget319(z->mBoard,children,peak,error)||!CanAllocateNativeSourceBudget319(z->mBoard,peak,error))return false;
@@ -114,6 +117,13 @@ bool Driver363GraphEvent(Zombie* z,FusionSourceGraph313Event e)
  if(e==FusionSourceGraph313Event::JacksonTurn363)
  {auto* d=GetNativeSourceZombieData(z);int32_t next=0;bool point=false,flip=false;StepFusionDriver363Turn(d->sourceStatusLevel,next,point,flip);d->sourceStatusLevel=next;auto* g=EditNativeSourceGraph313(z);if(!g)return false;if(point)g->layerParameters361[1].triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::JacksonPoint363);return true;}
  if(e!=FusionSourceGraph313Event::JacksonSummon363)return true;
+ return NativeUltimateJacksonTurnSummon41(z);
+}
+bool CanNativeUltimateJacksonTurnSummon41(Zombie*z,std::string*error)
+{if(!JacksonTurnOwner41(z))return false;if(z->mMindControlled)return true;std::vector<int>rows;FusionSourceDeathBudget319 peak;return PrepareSummon(z,rows,peak,error);}
+bool NativeUltimateJacksonTurnSummon41(Zombie*z)
+{
+ if(!CanNativeUltimateJacksonTurnSummon41(z))return false;
  if(z->mMindControlled)return true;
  std::vector<int> rows;FusionSourceDeathBudget319 peak;if(!PrepareSummon(z,rows,peak,nullptr))return false;
  auto* b=z->mBoard;auto* app=z->mApp;const uint32_t uid=b->mZombies.DataArrayGetID(z),epoch=GetNativeContext(b)->epoch;float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return false;
@@ -137,5 +147,5 @@ bool Driver363GraphParameters(Zombie* z,uint8_t layer,FusionSourceGraph313Parame
  if(!GetNativeExtendedZombie313Hooks().graph.parameters(z,p))return false;p.attacking=false;out=p;return true;
 }
 const NativeExtendedZombie313Hooks& GetNativeDriver363Hooks()
-{static const auto h=[](){auto value=GetNativeExtendedZombie313Hooks();value.graph.parametersForLayer361=Driver363GraphParameters;return value;}();return h;}
+{static const auto h=[](){auto value=GetNativeExtendedZombie313Hooks();value.graph.parametersForLayer361=Driver363GraphParameters;value.graph.usesLayerParameters41=nullptr;return value;}();return h;}
 }

@@ -278,7 +278,7 @@ bool PrepareNativeSourceSuperCherry41(Board* b)
 bool IsNativeSourceSuperCherryProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
-    if(d&&d->kind==3&&d->sourceRevision41&&d->sourceShootByZombie41)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+    if(d&&d->kind==3&&d->sourceRevision41&&(d->sourceShootByZombie41||(d->sourceFromType41==903&&!d->sourceShootByZombie41)))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(d&&d->kind==3&&NativeProjectileValidationDamage369(*d)==300&&d->isZombieBullet&&d->goldAttracted&&(d->specialType==4||d->specialType==5))
         return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     return d&&d->isZombieBullet&&(FusionSuperCherryProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),
