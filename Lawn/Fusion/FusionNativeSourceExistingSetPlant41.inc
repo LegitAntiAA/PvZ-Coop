@@ -71,7 +71,7 @@ NativeSourceExistingPlacement41Result ProbeNativeSourceExistingPlacement41(const
  if(!p->mBoard->IsValidGridCell(col,row))return SourceSetResult41::Rejected;
  const auto*d=GetNativePlantData(p);const auto check=SourceSetCheckBox41(p->mBoard,col,row,d->kind);
  if(check==SourceSetResult41::Unavailable)return check;
- if(check==SourceSetResult41::Rejected)return SourceSetNoMix41(p->mBoard,col,row,d->kind);
+ if(check==SourceSetResult41::Rejected){SourceSetMixPlan41 plan;return SourceSetPlanMix41(p->mBoard,col,row,d->kind,plan);}
  if(!SourceExistingOnMove41Supported(d->kind))return SourceSetResult41::Unavailable;
  NativePlant41Key cover;const auto probe=SourceExistingCover41(p,cover);if(probe!=SourceSetResult41::Ready)return probe;
  return cover.fullUid&&!SourceExistingResolve41(cover)?SourceSetResult41::Unavailable:SourceSetResult41::Ready;
@@ -80,6 +80,17 @@ NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*p
 {
  result=nullptr;const auto probe=ProbeNativeSourceExistingPlacement41(p,col,row);if(probe!=SourceSetResult41::Ready)return probe;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return SourceSetResult41::Unavailable;
+ if(SourceSetCheckBox41(key.board,col,row,key.kind)==SourceSetResult41::Rejected){
+  const auto placed=SourceSetCommitMix41(key.board,col,row,key.kind,result);
+  if(!SourceExistingWorldSame41(key)){result=nullptr;return placed;}
+  if(placed!=SourceSetResult41::Placed||!result)return placed;
+  NativePlant41Key made;if(!TryBindNativePlant41(result,made)){result=nullptr;return SourceSetResult41::Placed;}
+  // Source outer SetPlant consumes its existing target ONLY after a successful
+  // real CheckMix result; this is separate from recipient Die2 before birth.
+  if(auto*old=ResolveNativeAttributePlant41(key);old&&!old->mDead)old->Die(2);
+  result=SourceExistingWorldSame41(key)?ResolveNativeAttributePlant41(made):nullptr;
+  return SourceSetResult41::Placed;
+ }
  // Actual238 passes withEffect=false at BOTH source SetPlant call sites.
  return SourceExistingDirect41(key,col,row,false,result);
 }

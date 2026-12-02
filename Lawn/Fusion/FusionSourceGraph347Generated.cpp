@@ -3,6 +3,7 @@
 namespace LawnFusion { namespace {
 #include "FusionSourceStorm339Graph41.inc"
 #include "FusionSourceLevitation53_41.inc"
+#include "FusionSourceSnowRider238_41.inc"
 #include "FusionSourceRandom215_41.inc"
 #include "FusionSourceRandom110_41.inc"
 #include "FusionSourceRandom105_41.inc"
@@ -240,6 +241,7 @@ case 110:return FusionUsesSource41Zombie(kind)?&random110:nullptr;
 case 215:return FusionUsesSource41Zombie(kind)?&random215:nullptr;
 case 339:return FusionUsesSource41Zombie(339)?&storm339:nullptr;
 case 53:return FusionUsesSource41Zombie(53)?&rider53:nullptr;
+case 238:return FusionUsesSource41Zombie(238)?&rider238:nullptr;
 case 54:return &dummy54;
 case 202:return &g202;
 case 204:return &g204;

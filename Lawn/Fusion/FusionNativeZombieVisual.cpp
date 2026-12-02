@@ -116,6 +116,7 @@ const char* CohortPrefab316(uint16_t kind)
     case 215:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/DiamondRandomZombie.prefab":nullptr;
     case 339:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateFootballDrownBoss.prefab":nullptr;
     case 53:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LevatationZombie.prefab":nullptr;
+    case 238:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowMonsterRider.prefab":nullptr;
     case 249:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateDolphin.prefab":nullptr;
     case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
     case 237:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/CherrySubmarine.prefab":nullptr;
@@ -510,7 +511,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {212,"22e90227a3a08c8ab1e711f31adcef64fb32f9828eaf38f4481fbf9b3f013239",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {213,"b579bfaea72c42bc24b296d79ebc61922c12bbc550706be1e7f8a0378c72cf6c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.37f,0.37f,0.37f},1.0f},
     {214,"6c02a4a6e1e45aa495cc4246dec537a0cf79089d3e70271e9a4148e732a067c3",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
-    {215,"8ca996acc46de5b018d73929b2cecb4b9c395058e18ebbff6d803a00620086cd",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {215,"3e7131c152d883abaac427b4512b42e805edc6a679b26e01323793736ff75330",{2.957f,-1.072f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {216,"59cb67e3466f57f74f5065a72d2478a8ec22e7b911e18c409fb7f6a517a13f9e",{-0.19f,-3.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,1.0f},1.0f},
     {217,"ffc848650e8075f08df9cfe07afe8377d07196356354d0578c28f869faef29b2",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {218,"1e2564b2bf9cd3b020b24a26c3c43c3ced49b648c7d2388903f1be3cbe0b5db3",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
@@ -661,6 +662,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {261,"1fdc056bc9fb4eaeb8edbee1b23e6aaab06be5e884de378bdddd1e919edaa39b",{2.439f,-0.691f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
     {53,"a3f43eb45badf633b1ad89ee16fcfad092cb0e52ed1a323db85ed7e01e0f12e6",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {339,"3e9286a9a1163f58a6a6549bf37f4c6b02900ff42e759941bc57b1bdffa1fb47",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
+    {238,"fb71ba4d05f941b197d376b32abfe9c54a4bf1d7b863940b1769a66908d6a4db",{1.51f,-13.61f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,1.0f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -1024,6 +1026,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 215:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
     case 339:model.fields351["changeSprites"]={"Head","Zombie_polevaulter_body/Zombie_polevaulter_outerarm_upper/Zombie_polevaulter_outerarm_upper2"};break;
     case 53:model.fields351["changeSprites"]={"Sprites/top","Sprites/top","Sprites/back"};break;
+    case 238:model.fields351["changeSprites"]={"tophair/G2","tophair/1","tophair/G1"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -2527,6 +2530,7 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
     if(kind==339){if(!StormArmPose33941(m,o,state,seconds)||!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;o.nodeActivityOverrides.push_back({"Weapon",d->sourceStorm33941.weaponVisible});}
     if(kind==53){if(!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());}
+    if(kind==238){if(!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());}
     if(FusionRandomZombie360Kind(kind))
     {
         if(d->firstArmorStage||v.firstArmorStage)return false;

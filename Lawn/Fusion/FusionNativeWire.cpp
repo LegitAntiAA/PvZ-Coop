@@ -6,6 +6,7 @@
 #include "FusionDrown343Rules.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeWire.h"
+#include "FusionSourceSetPlantMix41Data.h"
 #include "FusionSourceTorch41Rules.h"
 #include "FusionPlantAttack41Wire.h"
 #include "FusionPlantDisable363Rules.h"
@@ -773,6 +774,7 @@ bool ValidNativeAncestry(const NativePlantData& data,bool magicUpgrade)
     if (!IsNativeBasePlantKind(data.kind) &&
         data.firstParent == kFusionNoPlant && data.secondParent == kFusionNoPlant &&
         (data.owner == LawnNet::NET_SHARED_OWNER||data.owner<kFusionBankPlayers) && !data.packetId && !data.randomOrigin) return true;
+    if(FusionUsesSource41Plant(data.kind)&&SourceSetMixAncestry41(data.firstParent,data.secondParent,data.kind))return true;
     const auto* recipe = FindFusionRecipe(data.firstParent, data.secondParent);
     return recipe&&(recipe->result==data.kind||(magicUpgrade&&FusionUsesSource41Plant(data.kind)&&data.kind==5001&&recipe->result==1443));
 }

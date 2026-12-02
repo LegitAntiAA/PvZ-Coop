@@ -4,6 +4,9 @@
 #include "FusionNativeDisablePlant53_41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionShulk268Rules.h"
+#include "FusionNativeSnowRider238_41.h"
+#include "FusionNativePlacement.h"
+#include "FusionSourceExistingPlacement41Contracts.h"
 #include "FusionNativeRemaining6_41.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeNpcCherry41.h"
@@ -198,6 +201,7 @@ static constexpr uint16_t FootballPool26041[]={9,78,79,66,109,256,257,204,61};
 #include "FusionNativeLevitation53_41.inc"
 #include "FusionNativeStorm339_41.inc"
 #include "FusionNativeDisablePlant53_41.inc"
+#include "FusionNativeSnowRider238_41.inc"
 #include "FusionNativeInstead41.inc"
 static constexpr const char*UltimateHorseMuzzle22941="Zombie/GatlingPea_head/paokou3_mid";
 static constexpr const char*UltimateHorseChild22941="Zombie";
@@ -338,6 +342,7 @@ bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s
  const auto kind=Kind(z);if(!Host(z))return false;
  if(kind==339)return true;
  if(kind==53){s.sourceStatus=10;s.uniqueSpeed=2;return true;}
+ if(kind==238){s.sourceStatus=43;return true;}
  if(FusionRandomZombie360Kind(kind))return true;
  if(SourceRemaining6Kind41(kind)){auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;if(kind==261)s.attributeCountdown=10.f;return true;}
  if(kind==228||kind==244){auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;s.attributeCountdown=kind==228?3.f:7.f;if(kind==244)s.sourceStatus=45;return true;}
@@ -419,6 +424,7 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==238)return UpdateRider238_41(z,s);
  if(kind==339)return UpdateNativeStorm339_41(z);
  if(kind==53||FusionRandomZombie360Kind(kind))return true;
  if(kind==219&&!StartNativeSourceInsteadMachineNut21941(z))return false;
@@ -637,7 +643,7 @@ bool BeforeRetireNativeExtended347(Zombie* z,int,const NativeExtendedZombie313Ho
 bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,int sourceInt,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
- const auto kind=Kind(z);Owner owner(z);
+ const auto kind=Kind(z);if(kind==238)return NativeSnowRider238Death41(z);Owner owner(z);
  if((kind==230||kind==226||kind==243||kind==246||kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
  if(kind==228&&(event==FusionSourceGraph313Event::SnowShoot1_22841||event==FusionSourceGraph313Event::SnowShoot2_22841||event==FusionSourceGraph313Event::SnowShoot3_22841||event==FusionSourceGraph313Event::SnowGetSword22841))return SnowEvent22841(z,event);
  if(kind==244&&event==FusionSourceGraph313Event::SwordHammer24441)return SwordHammer24441(z);

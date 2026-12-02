@@ -130,6 +130,7 @@ int GetNativeSourceZombieCarrier(uint16_t kind)
     if(kind==226||kind==243||kind==246||kind==247||kind==255)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==339)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==53)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
+    if(kind==238)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==249)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(FusionBoatSub41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(FusionSourceGargFamily41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;

@@ -148,31 +148,23 @@ SourceSetResult41 SourceSetCheckBox41(Board*b,int col,int row,uint16_t kind)
  }
  return SourceSetLayerCount41(cell,0)?reject:ready;
 }
-SourceSetResult41 SourceSetNoMix41(Board*b,int col,int row,uint16_t used)
-{
- SourceSetCell41 cell;if(!SourceSetCellRead41(b,col,row,cell))return SourceSetResult41::Unavailable;
- for(const auto&key:cell.plants)if(key.kind==256&&ResolveNativeAttributePlant41(key))return SourceSetResult41::Rejected;
- // Two source tools may inspect a recipient's real split-parent recipe even
- // when no ordinary ordered pair exists. That nonempty branch is not null.
- if((used==42||used==43)&&!cell.plants.empty())return SourceSetResult41::Unavailable;
- for(const auto&key:cell.plants)if(ResolveNativeAttributePlant41(key)&&FindSourceSetPlantRecipe41(key.kind,used))
-  return SourceSetResult41::Unavailable; // Real MixFail/consumption/post-mix branch is handled by the next receiver packet.
- return SourceSetResult41::Rejected;
+
 }
-}
+#include "FusionNativeSourceSetPlantMix41.inc"
 NativeSourceExistingPlacement41Result ProbeNativeSourceSetPlant41(Board*b,int col,int row,uint16_t kind)
 {
  const auto check=SourceSetCheckBox41(b,col,row,kind);
  if(check==SourceSetResult41::Unavailable)return check;
  if(check==SourceSetResult41::Rejected){
   if(!b||!b->IsValidGridCell(col,row)||kind==kFusionNoPlant)return SourceSetResult41::Rejected;
-  return SourceSetNoMix41(b,col,row,kind);
+  SourceSetMixPlan41 plan;return SourceSetPlanMix41(b,col,row,kind,plan);
  }
  return CanCreateNativeSourceFreeSet41(b,kind)?SourceSetResult41::Ready:SourceSetResult41::Unavailable;
 }
 NativeSourceExistingPlacement41Result TryCreateNativeSourceSetPlant41(Board*b,int col,int row,uint16_t kind,Plant*&result)
 {
  result=nullptr;const auto probe=ProbeNativeSourceSetPlant41(b,col,row,kind);if(probe!=SourceSetResult41::Ready)return probe;
+ if(SourceSetCheckBox41(b,col,row,kind)==SourceSetResult41::Rejected)return SourceSetCommitMix41(b,col,row,kind,result);
  auto*app=b->mApp;const auto epoch=GetNativeContext(b)->epoch;const auto serial=GetNativeContextLifetimeSerial41(b);
  // Real source SetPlant(default withEffect=true): planting sound precedes
  // the real fresh birth. Particle1/32/134 are explicit cosmetic resource tails.

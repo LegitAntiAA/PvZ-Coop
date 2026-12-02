@@ -17,6 +17,7 @@
 #include "FusionNativeExtendedZombie313.h"
 #include "FusionNativeLevitation53_41.h"
 #include "FusionNativeStorm339_41.h"
+#include "FusionNativeSnowRider238_41.h"
 #include "FusionNativeGroundShooter343.h"
 #include "FusionNativeSnowZombie363.h"
 #include "FusionNativeExtendedZombie347.h"
@@ -296,6 +297,7 @@ bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313Sta
 {
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==339&&FusionUsesSource41Zombie(339)){if(!ApplyNativeStorm339Body41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==53&&FusionUsesSource41Zombie(53)){if(!ApplyNativeLevitation53Body41(z,damage))s.failed=true;return true;}
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==238&&FusionUsesSource41Zombie(238)){if(!ApplyNativeSnowRider238Body41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==135||d->kind==260||d->kind==261)){if(!ApplyNativeRemaining6Body41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==226||d->kind==243||d->kind==255)){if(!ApplyNativeFleetBody41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==244&&FusionUsesSource41Zombie(244)){if(!ApplyNativeSword244Body41(z,damage))s.failed=true;return true;}
