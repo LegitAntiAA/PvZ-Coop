@@ -161,10 +161,10 @@ NativeSourceExistingPlacement41Result ProbeNativeSourceSetPlant41(Board*b,int co
  }
  return CanCreateNativeSourceFreeSet41(b,kind)?SourceSetResult41::Ready:SourceSetResult41::Unavailable;
 }
-NativeSourceExistingPlacement41Result TryCreateNativeSourceSetPlant41(Board*b,int col,int row,uint16_t kind,Plant*&result)
+NativeSourceExistingPlacement41Result TryCreateNativeSourceSetPlant41(Board*b,int col,int row,uint16_t kind,Plant*&result,bool isFreeSet)
 {
- result=nullptr;const auto probe=ProbeNativeSourceSetPlant41(b,col,row,kind);if(probe!=SourceSetResult41::Ready)return probe;
- if(SourceSetCheckBox41(b,col,row,kind)==SourceSetResult41::Rejected)return SourceSetCommitMix41(b,col,row,kind,result);
+ result=nullptr;const auto probe=isFreeSet?(CanCreateNativeSourceFreeSet41(b,kind)&&b->IsValidGridCell(col,row)?SourceSetResult41::Ready:SourceSetResult41::Unavailable):ProbeNativeSourceSetPlant41(b,col,row,kind);if(probe!=SourceSetResult41::Ready)return probe;
+ if(!isFreeSet&&SourceSetCheckBox41(b,col,row,kind)==SourceSetResult41::Rejected)return SourceSetCommitMix41(b,col,row,kind,result);
  auto*app=b->mApp;const auto epoch=GetNativeContext(b)->epoch;const auto serial=GetNativeContextLifetimeSerial41(b);
  // Real source SetPlant(default withEffect=true): planting sound precedes
  // the real fresh birth. Particle1/32/134 are explicit cosmetic resource tails.

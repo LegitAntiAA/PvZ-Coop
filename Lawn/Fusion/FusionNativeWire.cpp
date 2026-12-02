@@ -1035,6 +1035,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             if(!v.sourcePlantwalker41.startMove&&(v.sourceAttack41.timeline.phase!=SourceAttackPhase41::ShooterEmpty||v.waterTargetId))return false;
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1353){
+            if(!v.sourceAttack41.timeline.ready||!SourcePotatoSquashBody1353AttackValid41(v.sourceAttack41,v.batchShotCount)||
+               !SourceReactive41ClockValid(1353,v.sourceAttribute41)||(v.batchMode!=0&&v.batchMode!=29)||v.batchBagCount||v.batchRageTicks||v.damageStage||
+               v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.idleSeconds<0||v.idleSeconds>=2.0166667f||v.waterTargetId||v.waterTargetToken)return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1170){
             if(!v.sourceAttack41.timeline.ready||!SourcePotatoPuff1170AttackValid41(v.sourceAttack41,v.batchShotCount)||
                !SourcePotatoPuff1170ClockValid41(v.sourceAttribute41)||v.batchMode>1||v.batchBagCount||v.batchRageTicks||v.damageStage||

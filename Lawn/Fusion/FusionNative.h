@@ -8,6 +8,7 @@
 #include "FusionSourcePeaMine1007State41.h"
 #include "FusionSourceGrave41Rules.h"
 #include "FusionSourcePotatoPuff1170_41Rules.h"
+#include "FusionSourcePotatoSquashBody1353_41Rules.h"
 #include "FusionSourcePlantwalker41Rules.h"
 #include "FusionSourceSniperLeaves41State.h"
 #include "FusionSourceSniperLeaves41Rules.h"
@@ -476,8 +477,9 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
         const bool potathisom=FusionUsesSource41Plant(d.kind)&&d.kind==1364&&SourcePotathisom41AttackValid(s,d.batchShotCount);
         const bool zombiePresent=FusionUsesSource41Plant(d.kind)&&d.kind==250&&SourcePresentZombie250AttackValid41(s,d.batchShotCount);
+        const bool potatoSquashBody=FusionUsesSource41Plant(d.kind)&&d.kind==1353&&SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
         const bool doomFume=FusionUsesSource41Plant(d.kind)&&d.kind==1043&&SourceDoomFume1043AttackValid41(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!zombiePresent&&!doomFume)return false;
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!zombiePresent&&!doomFume&&!potatoSquashBody)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -549,6 +551,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         (d.kind==359?(d.batchMode==0||d.batchMode==34):d.kind==360?(d.batchMode==0||d.batchMode==15):d.kind==367?(d.batchMode==0||d.batchMode==32):d.kind==356?(d.batchMode==0||d.batchMode==22):d.kind==357?(d.batchMode==0||d.batchMode==11):d.kind==368?(d.batchMode>=29&&d.batchMode<=31):d.batchMode==0);
     if(s.policy==SourcePlantAttack41Policy::Thrower)return SourceThrower41TimelineExactValid(d.kind,s)&&
         !s.shootSpeedWritten&&!s.selfSpeedPresent&&!s.timeline.nearZombie;
+    if(d.kind==1353)return SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
     if(d.kind==250)return SourcePresentZombie250AttackValid41(s,d.batchShotCount);
     if(d.kind==1043)return SourceDoomFume1043AttackValid41(s,d.batchShotCount);
     if(SourceGrave41Kind(d.kind))return SourceGrave41AttackValid(s,d.batchShotCount);

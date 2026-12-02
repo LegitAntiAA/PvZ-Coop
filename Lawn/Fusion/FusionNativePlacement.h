@@ -86,11 +86,12 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
 // callback; it acquires no glove lease. Unavailable is distinct from a proven
 // source null result, so callers must never turn it into Crashed/Die fallback.
 enum class NativeSourceExistingPlacement41Result:uint8_t {Unavailable,Rejected,Ready,Placed};
-// Actual isFreeSet=false world factory: CheckBox, then real CheckMix/null.
+// Default isFreeSet=false: CheckBox, then real CheckMix/null. The explicit
+// true branch bypasses those checks while retaining source withEffect=true.
 // Unavailable never means source null. Ready direct birth shares the genuine
 // fresh UID/native initializer after its exact rules pass, without UI changes.
 NativeSourceExistingPlacement41Result ProbeNativeSourceSetPlant41(Board*,int column,int row,uint16_t kind);
-NativeSourceExistingPlacement41Result TryCreateNativeSourceSetPlant41(Board*,int column,int row,uint16_t kind,Plant*& result);
+NativeSourceExistingPlacement41Result TryCreateNativeSourceSetPlant41(Board*,int column,int row,uint16_t kind,Plant*& result,bool isFreeSet=false);
 NativeSourceExistingPlacement41Result ProbeNativeSourceExistingPlacement41(const Plant*,int column,int row);
 NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*,int column,int row,Plant*& result);
 

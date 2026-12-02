@@ -25,6 +25,7 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionSourceSquash41Rules.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionReactiveContact41Geometry.generated.h"
@@ -476,6 +477,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceDoomFume1043_41.inc"
 #include "FusionSourceGrave41.inc"
+#include "FusionSourcePotatoSquashBody1353_41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
@@ -486,6 +488,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==250)return InitializePresentZombie250_41(p);
  if(d->kind==1043)return InitializeDoomFume1043_41(p);
+ if(d->kind==1353)return InitializePotatoSquashBody1353_41(p);
  if(d->kind==1007)return PeaMine1007Initialize41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
@@ -548,6 +551,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==250)return UpdatePresentZombie250_41(p);
  if(d->kind==1043)return UpdateDoomFume1043_41(p);
+ if(d->kind==1353)return UpdatePotatoSquashBody1353_41(p);
  if(d->kind==1007)return PeaMine1007Update41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);

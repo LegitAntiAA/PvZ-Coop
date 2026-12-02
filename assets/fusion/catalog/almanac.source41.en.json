@@ -3829,6 +3829,14 @@
       "sourceFieldsSha256": "0254607041746ac9905f21770d8051727a6ea68d0cb9781642bc58ef436fb89e"
     },
     {
+      "id": 1353,
+      "name": "Potato Masher",
+      "introduce": "<align=left><color=black>You've seen Squashes growing on vines, but have you ever seen one sprouting from the ground itself? Don't be fooled, as Potato Masher is simply mashed potatoes shaped like a Squash. But don't you dare laugh at how short he is. If he hears you, he'll make you even shorter than he is.</color>",
+      "info": "Potato Masher produces Potato Mashes that can squash zombies when they approach.\n\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Starts out armed by default. Generates a Potato Mash on the spot when a zombie enters his targeting range, then burrows underground for 15s to arm again.\n<color=black>•</color> Potato Mash has the same effect and damage as Squash, but with a larger targeting range.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Squash</color>\n",
+      "sourceFieldsSha256": "56d6cfcdc4cad445f8b712153ad1f2d085b4c01729b04928b394f13b853c59d6"
+    },
+    {
       "id": 1354,
       "name": "Potato Mash",
       "info": "Potato Mash is similar to Squash, but much easier to trigger.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>1.5 tiles to the left; 2.5 tiles to the right</color>",

@@ -48,6 +48,8 @@ struct SourceDelayedAction41;
 struct SourceAttackTimelinePose41;
 void ResumeNativeSourcePeaMine1007Rise41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourcePotatoMineRise41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourcePotatoSquashBody1353_41(Board*,const SourceDelayedAction41&);
+bool GetNativeSourcePotatoSquashBody1353Pose41(const Plant*,SourceAttackTimelinePose41&);
 bool CrashedNativeSourcePotathisom41(Plant*);
 bool NativeSourcePotathisomInvincible41(const Plant*);
 bool GetNativeSourcePotathisomPose41(const Plant*,SourceAttackTimelinePose41&,bool flash);

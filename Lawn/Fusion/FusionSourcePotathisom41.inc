@@ -74,6 +74,7 @@ bool WriteNativeSourceMine1364Flash41(Plant*p,const SourceAttackTimeline41&t,uin
 {auto*d=GetNativePlantData(p);if(!d||d->kind!=1364)return false;d->sourcePotathisom41.flash=t;d->sourcePotathisom41.flashEvents=events;return true;}
 void ResumeNativeSourcePotatoMineRise41(Board*b,const SourceDelayedAction41&a)
 {
+ if(a.capturedReport==1353){ResumeNativeSourcePotatoSquashBody1353_41(b,a);return;}
  if(a.capturedReport==1007){ResumeNativeSourcePeaMine1007Rise41(b,a);return;}
  const auto*c=GetNativeContext(b);if(a.capturedReport!=1364||!c||c->epoch!=a.epoch||c->lifetimeSerial!=a.lifetimeSerial)return;
  auto*p=b->mPlants.DataArrayTryToGet(a.ownerFullUid);auto*d=GetNativePlantData(p);if(!p||!d||!Potathisom41Alive(p)||d->instanceToken!=a.ownerToken||p->mNetId!=a.ownerNetId)return;
