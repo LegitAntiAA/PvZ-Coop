@@ -3301,6 +3301,14 @@
       "sourceFieldsSha256": "e93cd88b8e2314c796669c3c20c6c0aea0ca28f721609e6ec78466400d8f4240"
     },
     {
+      "id": 1374,
+      "name": "Squash Drone",
+      "introduce": "<align=left><color=black>By harnessing gravitational potential energy, floating Squashes can unleash devastating slams with ease: making the exaggerated wind-up before attacking seem unnecessary. \"Not unnecessary at all,\" explains Squash Drone. \"I'm shooing away the ladybugs resting on my leaves, so I don't hit them by accident.\"</color>",
+      "info": "Squash Drone repeatedly slams down on zombies beneath him.\n\n<color=black>Damage: </color><color=#8B0000>100/2s (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>Current tile</color>\n<color=black>Special: </color><color=#8B0000> Flying plant. When a zombie is in range, smashes the zombie below repeatedly.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Blover</color>\n",
+      "sourceFieldsSha256": "7ce5c06c3bac0829ee86ecab06798f3b43039595d192ce1f7300d6674b031655"
+    },
+    {
       "id": 1375,
       "name": "Coldslaw",
       "introduce": "<align=left><color=black>\"You have no idea how terrifying that place was,\" Coldslaw says, still shaken. \"A land of extreme cold, where countless plants were frozen forever. If I hadn't risked my life to open the door back outside, we vegetables would've all died in there.\" Oh, he's talking about his adventure inside Dave's refrigerator again.</color>",
@@ -3523,6 +3531,14 @@
       "introduce": "<align=left><color=black>You can usually tell a watermelon's taste just by lightly tapping its surface. A crisp sound means a sweet melon, a dull sound means a fleshy one… and a deafening sound? That's a Doom Watermelon.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Melon-pult</color>\n",
       "sourceFieldsSha256": "60e7240c54c9fc9287e634073dce008dcd7b8535424e96679569a9f78ab6a6b2"
+    },
+    {
+      "id": 1411,
+      "name": "Debris-pult",
+      "introduce": "<align=left><color=black>Debris-pult is especially skilled at attaching other projectiles behind butter, launching surprise attacks against zombies who underestimate butter-based strikes. He also uses this technique to \"borrow\" teammates' lunches.</color>",
+      "info": "Debris-pult uses radiation energy to command adjacent catapult plants to fire in unison.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks apply Irradiated debuff.\n<color=black>•</color> Starts with 10 radiation energy. Gains 1 energy whenever a zombie affected by Irradiated dies in its lane.\n<color=black>•</color> 25% chance to fire a 60-damage butter. Can also consume 1 energy each to trigger left and right adjacent catapult plants to fire immediately (only one standard shot, fired by itself).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "e79750606b38a4a554b0f44693254eb3b986032664fb5e3fd8696651de0c4f8f"
     },
     {
       "id": 1412,

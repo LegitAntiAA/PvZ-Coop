@@ -8,6 +8,6 @@ bool DoomStarAttribute41(const NativePlant41Key& key)
  (void)CreateNativeSourceDoomMeteorite41(key);if(!world.Same())return true;
  p=key.board->mPlants.DataArrayTryToGet(key.fullUid);float x=0,y=0;
  if(p&&GetNativePlantData(p)&&GetNativePlantData(p)->instanceToken==key.instanceToken&&RootPoint(p,x,y))
-  SpawnNativeSourceEffect269(key.board,11,x,y-.5f*float(GetNativeFusionPixelsY(key.board)),order,true);
+  SpawnNativeNpc41Effect(key.board,11,x,y-.5f*float(GetNativeFusionPixelsY(key.board)),order,true);
  return true;
 }

@@ -1,6 +1,8 @@
 #ifndef LAWN_FUSION_NATIVE_ZOMBIES_H
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
 
+#include "FusionNativeAnimatorRoot41.h"
+
 #include "FusionZombieRules.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionSpruce41Rules.h"
@@ -40,6 +42,7 @@ bool InitializeNativeSource41ArmorFacts(Zombie*);
 bool CommitNativeSource41ArmorEvent(Zombie*,FusionSource41ArmorEvent);
 struct NativeSourceZombieData
 {
+    NativeAnimatorRoot41Mirror animatorRoot41; // Host-only last actual body delta; never encoded.
     FusionTrainingDummy54View sourceTrainingDummy54;
     SourceTimeBomb41State sourceTimeBomb41;
     std::vector<SourceBallistaBomb41State> sourceBallistaBombs41;
@@ -56,6 +59,7 @@ struct NativeSourceZombieData
     float originSpeed=1.0f;
     float sourceHoleSpeed41=1.f; // Actual Zombie.holeSpeed(+12C), independent of base speed and status.
     uint8_t sourceArmedEye23341=0,sourceGoldGarg241Flags=0;
+    uint8_t sourceDrownGargWeapons41=0; // Actual76/240 weapon renderer/count state, no separate clock.
     uint8_t sourceTowards41=255; // Actual Towards0/1 only for base/Day actors;255 retains the existing family policy.
     float submarineShootSeconds311=0;bool submarineShooting311=false;
     uint8_t submarinePhase313=0;float submarineShootSeconds313=0;bool submarineShooting313=false;
@@ -106,6 +110,8 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceHoleSpeed41))return false;
     if(!SourceArmedEye23341Valid(data.kind,data.sourceArmedEye23341)||!SourceGoldGarg241FlagsValid(data.kind,data.sourceGoldGarg241Flags)||
        (!FusionUsesSource41Zombie(data.kind)&&(data.sourceArmedEye23341||data.sourceGoldGarg241Flags)))return false;
+    if(data.sourceDrownGargWeapons41>7||((!FusionUsesSource41Zombie(data.kind)||(data.kind!=76&&data.kind!=240))&&data.sourceDrownGargWeapons41)||
+       (data.kind==76&&data.sourceDrownGargWeapons41!=0&&data.sourceDrownGargWeapons41!=7))return false;
     if(!FusionTrainingDummy54ViewValid(data.sourceTrainingDummy54)||
        ((!FusionUsesSource41Zombie(data.kind)||data.kind!=54)&&data.sourceTrainingDummy54!=FusionTrainingDummy54View{}))return false;
     if(data.sourceTowards41!=255&&(data.sourceTowards41>1||!FusionUsesSource41Zombie(data.kind)))return false;
@@ -152,7 +158,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(snow41&&GetNativeSourceZombieCarrier(data.kind)<0)return false;
     if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:FusionSourcePickaxe41Kind(data.kind)?data.firstArmorStage>(data.kind==58?8:2):snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((SourceGatlingPaper41Kind(data.kind)||data.kind==242||data.kind==59||data.kind==78||FusionDayZombie273RollingFlag41(data.kind)||data.kind==125||data.kind==98||FusionSourceElephant41Kind(data.kind)||FusionSourceIceZombie41Kind(data.kind)||FusionSourceBlackFootball41Kind(data.kind)||data.kind==80||data.kind==82||data.kind==79||data.kind==87||data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
         !std::isfinite(data.originSpeed)||data.originSpeed<((FusionUsesSource41Zombie(data.kind)&&data.kind==37)?0.f:kFusionZombieMinimumOriginSpeed)||
-        (!FusionUsesSource41Zombie(data.kind)&&data.originSpeed>(data.sourceSpeedAura41?8.f:(flag41||FusionDayZombie273RollingFlag41(data.kind))?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==125?3*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed))||!FusionZombieHealthFitsMaximum(data.health,maximumHealth)||
+        (!FusionUsesSource41Zombie(data.kind)&&data.originSpeed>(data.sourceSpeedAura41?8.f:(flag41||FusionDayZombie273RollingFlag41(data.kind))?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==125?3*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed))||!FusionZombieHealthFitsMaximum(data.health,maximumHealth,data.kind==241&&FusionUsesSource41Zombie(data.kind))||
         bool(data.sourceParentId)!=bool(data.sourceParentToken)||(data.dieWithParent&&!data.sourceParentId))return false;
     if(data.targetEntity==NativeZombieTargetEntity::None)return !data.targetId&&!data.targetGeneration;
     return (data.targetEntity==NativeZombieTargetEntity::Plant||data.targetEntity==NativeZombieTargetEntity::Zombie)&&data.targetId&&data.targetGeneration;

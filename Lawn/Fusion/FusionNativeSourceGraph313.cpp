@@ -1,4 +1,6 @@
+#include "FusionNativeZombieVisual.h"
 #include "FusionNativeSourceGraph313.h"
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "../Board.h"
@@ -122,6 +124,7 @@ void Consume(Run& r,uint8_t layer,uint64_t bits)
 {if(r.h.parametersForLayer361)r.s->layerParameters361[layer].triggers&=~bits;else r.s->parameters.triggers&=~bits;}
 bool Step(Run& r,uint8_t layer)
 {
+    NativeAnimatorRoot41Update rootMirror(r.z,layer==0);
     const auto* g=FindFusionSourceGraph313(r.kind);auto& initial=r.s->layers[layer];const auto& first=g->states[initial.state];
     FusionSourceGraph313Cursor observed;if(!ReadNativeSourceGraph313Clock(r.z,layer,initial.state,r.h,observed))return false;
     const double span=Absolute(first,observed)-Absolute(first,r.s->cursors[layer]);
@@ -163,10 +166,26 @@ bool Step(Run& r,uint8_t layer)
         FusionSourceGraph313Cursor nextMarker;FusionSourceGraph313Event markerEvent;
         if(incomingRate>0&&NextFusionSourceGraph313Marker(s,a,nextMarker,markerEvent)&&float((Absolute(s,nextMarker)-Absolute(s,a))/incomingRate)==dt)end=nextMarker;
         FusionSourceGraph313Cursor exit;if(incomingRate>0&&NextFusionSourceGraph313Exit(*g,layer,v,a,params,exit)&&float((Absolute(s,exit)-Absolute(s,a))/incomingRate)==dt)end=exit;
-        double delta=0,oldDelta=0;
-        if(layer==0&&!r.h.rootDelta(r.z,phase,a,end,delta))return false;
-        if(blending&&layer==0)
-        {if(!r.h.rootDelta(r.z,v.outgoing,oa,ob,oldDelta))return false;const double progress=v.fadeNormalized?Absolute(g->states[v.outgoing],ob)-Absolute(g->states[v.outgoing],oa):double(dt);const double w=(v.fadeElapsed+progress*.5)/v.fadeDuration;delta=oldDelta*(1-w)+delta*w;}
+        double delta=0,oldDelta=0,animatorX=0,oldAnimatorX=0;bool known=true,oldKnown=true;
+        const auto root=[&](uint8_t state,FusionSourceGraph313Cursor from,FusionSourceGraph313Cursor to,
+            double& movement,double& actual,bool& available){
+            if(r.h.rootDeltaAndAnimatorX41)return r.h.rootDeltaAndAnimatorX41(r.z,state,from,to,movement,actual,available);
+            if(!r.h.rootDelta(r.z,state,from,to,movement))return false;
+            available=r.h.projectAnimatorRootX41&&r.h.projectAnimatorRootX41(r.z,movement,actual);
+            if(!available&&movement==0&&ProvesZeroNativeSourceAnimatorRoot41(r.z)){actual=0;available=true;}
+            return true;
+        };
+        if(layer==0&&!root(phase,a,end,delta,animatorX,known))return false;
+        if(blending&&layer==0){
+            if(!root(v.outgoing,oa,ob,oldDelta,oldAnimatorX,oldKnown))return false;
+            const double progress=v.fadeNormalized?Absolute(g->states[v.outgoing],ob)-Absolute(g->states[v.outgoing],oa):double(dt);
+            const double weight=(v.fadeElapsed+progress*.5)/v.fadeDuration;
+            delta=oldDelta*(1-weight)+delta*weight;animatorX=oldAnimatorX*(1-weight)+animatorX*weight;
+        }
+        if(layer==0){
+            if(known&&(!blending||oldKnown))(void)rootMirror.AddSourceWorldX(animatorX);
+            else rootMirror.Invalidate();
+        }
         const uint8_t outgoing=v.outgoing;
         if(!Write(r.z,layer,phase,end,r.h))return false;r.s->cursors[layer]=end;
         if(blending){FusionSourceGraph313View next;if(!AdvanceFusionSourceGraph313Fade(*g,v,oa,ob,dt,next))return false;r.s->outgoingCursors[layer]=ob;v=next;}
@@ -181,6 +200,7 @@ bool Step(Run& r,uint8_t layer)
         if(edge){Consume(r,layer,consumed);const float fade=edge->fixedDuration?edge->duration:edge->duration*s.duration;if(!Enter(r,layer,edge->target,edge->offset,fade,!edge->fixedDuration))return false;if(!Refresh(r))return true;}
         if(dt==0&&!edge)return false;
     }
+    if(layer==0)(void)rootMirror.Finish();
     return true;
 }
 }

@@ -28,6 +28,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(FusionUsesSource41Plant(kind)&&SourceSeedEffect41Kind(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceBombExtra41Kind(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourcePlainPlant41Kind(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&kind==1374)return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceSpruce41Kind(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&(kind==234||kind==1003||kind==1010||kind==1236||kind==1257||kind==1355))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&(kind==1444||kind==1164||kind==1352||kind==1190||SourcePumpkin41Kind(kind)))return SEED_PUMPKINSHELL;

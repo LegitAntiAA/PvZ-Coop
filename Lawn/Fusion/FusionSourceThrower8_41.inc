@@ -1,5 +1,15 @@
 namespace {
 using ThrowPhase41=SourceAttackPhase41;
+Projectile* DoomCorn1411Shoot2_41(Plant*);
+struct SourceThrowerChild41Ref {
+ LawnApp*app;Board*b;uint64_t serial;uint32_t epoch,uid;uint16_t net,kind;
+ explicit SourceThrowerChild41Ref(Projectile*p):app(p->mApp),b(p->mBoard),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),net(p->mNetId),kind(GetNativeProjectileData(p)->kind){}
+ bool Same()const{const auto*c=app&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return serial&&c&&c->epoch==epoch&&!c->adventureTeardown;}
+ Projectile* Get()const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);
+  return p&&!p->mDead&&p->mNetId==net&&d&&d->kind==kind&&d->sourceRevision41?p:nullptr;}
+};
+bool Thrower41PublicOwner(Plant*p)
+{const auto*d=GetNativePlantData(p);return d&&Host(p)&&!p->mDead&&p->mIsOnBoard&&FusionUsesSource41Plant(d->kind)&&FindSourceThrowerEmission41(d->kind)&&Winter957World(p->mBoard);}
 bool SourceThrower8_41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&FindSourceThrower41(d->kind);}
 bool Thrower8Active41(Plant*p)
@@ -10,6 +20,7 @@ bool Thrower8Target41(Plant*p,Zombie*z,int row,float px,float vision)
  const auto*d=GetNativeSourceZombieData(z);if(!z||!d||z->mDead||z->mNetGhost||z->mMindControlled||d->beforeDying||
   !FusionSource41ThrowerStatusAllowed(GetNativeFusionZombieStatus(z))||(z->mRow!=row&&!FusionSource41ThrowerBossKind(d->kind)))return false;
  float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y)||x<=px||x>=vision)return false;
+ if(GetNativePlantData(p)->kind==1196&&x>=px+7.f*kFusionBasePixelsX)return false; // Actual MelonFume.CheckRange, PECE5C=7.
  const auto*c=GetNativeContext(p->mBoard);std::array<MiasmaPoint41,8> polygon{};uint8_t count=0;bool enabled=false;
  return c&&c->zombieVisuals&&c->zombieVisuals->MiasmaRootCollider41(z,polygon,count,enabled,true)&&enabled;
 }
@@ -18,15 +29,18 @@ Zombie* Thrower8Enemy41(Plant*p,int row,bool store=true)
  float px=0,py=0;if(!GetNativeSourcePlantNodePoint(p,"",px,py))return nullptr;
  const float vision=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,row)+1.85*kFusionBasePixelsX);
  std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return nullptr;
- Zombie*nearest=nullptr;float best=(std::numeric_limits<float>::max)();
+ const bool puff=GetNativePlantData(p)->kind==1203;
+ Zombie*nearest=nullptr,*large=nullptr;float best=(std::numeric_limits<float>::max)(),largeBest=best;
  for(uint32_t uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!Thrower8Target41(p,z,row,px,vision))continue;
   float x=0,y=0;GetNativeSourceZombie269NodePoint(z,"",x,y);const float distance=std::abs(x-px);
-  if(distance<best){nearest=z;best=distance;}}
+  if(distance<best){nearest=z;best=distance;}
+  if(puff&&!NativeSource41ZombieIsSmall(z)&&distance<largeBest){large=z;largeBest=distance;}}
+ if(puff&&large)nearest=large;
  Zombie*stored=nearest;
  if(!stored)for(uint32_t uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
   if(z&&d&&!z->mDead&&FusionSource41ThrowerBossKind(d->kind)&&GetNativeFusionZombieStatus(z)!=21){stored=z;break;}}
  if(store)p->mTargetZombieID=stored?p->mBoard->ZombieGetID(stored):ZombieID::ZOMBIEID_NULL;
- return nearest; // Source stores a fallback Boss but returns its original closest result.
+ return puff?stored:nearest; // CornPuff returns its selected field, including Boss; base returns the original closest.
 }
 bool Thrower8Detect41(Plant*p)
 {
@@ -44,7 +58,7 @@ bool Thrower8Relay41(Plant*p,int row,float mx,NativePlant41Key&out,bool&found)
    if(TryReadNativePlant41(key,f)&&!f.dead&&f.rootBoardPointAvailable&&f.rootBoardX>mx){out=key;found=true;return true;}}
  }return true;
 }
-bool Thrower8PumpkinMelon41(Plant*p,int row,float mx,float my,float baseline)
+bool Thrower8PumpkinMelon41(Plant*p,int row,float mx,float my,float baseline,const SourceThrowerEmission41Profile&profile,bool enhanced)
 {
  auto*pumpkin=p->mBoard->GetPumpkinAt(p->mPlantCol,row);auto*pd=GetNativePlantData(pumpkin);
  if(!pumpkin||!pd||pd->kind!=1352)return true;
@@ -60,19 +74,21 @@ bool Thrower8PumpkinMelon41(Plant*p,int row,float mx,float my,float baseline)
  if(pd->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(pumpkin,SourcePlantAttack41Policy::DamageOnly,0))return false;
  int damage=0;if(!GetNativeSourceAttackDamage41(pumpkin,damage))return false;
  NativePlant41Key relay;bool redirected=false;if(!Thrower8Relay41(p,row,mx,relay,redirected))return false;
- FusionLobberLaunch launch;const auto*d=GetNativePlantData(p);const auto&profile=*FindSourceThrower41(d->kind);
+ FusionLobberLaunch launch;const auto*d=GetNativePlantData(p);
  if(redirected){NativePlant41Facts f;if(!TryReadNativePlant41(relay,f)||!f.rootBoardPointAvailable||
-   !TryMakeFusionLobberVelocityLaunch({mx,my},{f.rootBoardX,f.rootBoardY-.75*GetNativeFusionPixelsY(p->mBoard)},{},profile.flightSeconds,nullptr,launch,GetNativeFusionPixelsY(p->mBoard)))return false;
- }else if(!MakeNativeSourceLobberThrowTo41(p->mBoard,mx,my,nearest,profile.flightSeconds,launch))return false;
- const bool enhanced=d->kind==1343&&GetNativeDefenderPotKind(p)==1125;
+   !TryMakeFusionLobberVelocityLaunch({mx,my},{f.rootBoardX,f.rootBoardY-.75*GetNativeFusionPixelsY(p->mBoard)},{},profile.flight,nullptr,launch,GetNativeFusionPixelsY(p->mBoard)))return false;
+ }else if(!MakeNativeSourceLobberThrowTo41(p->mBoard,mx,my,nearest,profile.flight,launch))return false;
  auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,59,damage,enhanced,0,true,d->kind,nullptr,.4f,true);
  if(q&&redirected)GetNativeContext(p->mBoard)->lobberPlantTargets[p->mBoard->mProjectiles.DataArrayGetID(q)]=relay.fullUid;
  return q!=nullptr;
 }
-Projectile* Thrower8One41(Plant*p,int row,float dx,bool alternate,uint8_t status)
+Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,bool publicCall)
 {
- if(!Thrower8Active41(p))return nullptr;const auto*d=GetNativePlantData(p);const auto*profile=FindSourceThrower41(d->kind);
- const uint16_t kind=alternate?profile->secondary:profile->primary;if(!kind)return nullptr;
+ if(publicCall ? !Thrower41PublicOwner(p) : !Thrower8Active41(p))return nullptr;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return nullptr;
+ const auto*d=GetNativePlantData(p);const auto*profile=FindSourceThrowerEmission41(d->kind);if(!profile)return nullptr;
+ const bool waterCharged=d->kind==38&&d->sourceAttributeCount41>0;
+ const uint16_t kind=alternate||waterCharged?profile->secondary:profile->primary;if(!kind)return nullptr;
  float mx=0,my=0,sx=0,sy=0;if(!GetNativeSourcePlantNodePoint(p,profile->muzzle,mx,my)||!p->GetShadowCenter(sx,sy))return nullptr;
  mx+=dx*float(kFusionBasePixelsX);auto*z=Thrower8Enemy41(p,row);NativePlant41Key relay;bool redirected=false;
  if(!Thrower8Relay41(p,row,mx,relay,redirected))return nullptr;
@@ -85,18 +101,30 @@ Projectile* Thrower8One41(Plant*p,int row,float dx,bool alternate,uint8_t status
   target={x,y};velocity={vx,vy};FusionAnimationBoxCollider303 collider;
   if(GetNativeSourceZombieBox313(z,collider)){rect={collider.aabb[0],collider.aabb[1],collider.aabb[2]-collider.aabb[0],collider.aabb[3]-collider.aabb[1]};box=&rect;}
  }
- FusionLobberLaunch launch;if(!TryMakeFusionLobberVelocityLaunch({mx,my},target,velocity,profile->flightSeconds,box,launch,GetNativeFusionPixelsY(p->mBoard)))return nullptr;
+ FusionLobberLaunch launch;if(!TryMakeFusionLobberVelocityLaunch({mx,my},target,velocity,profile->flight,box,launch,GetNativeFusionPixelsY(p->mBoard)))return nullptr;
  int damage=0;if(!GetNativeSourceAttackDamage41(p,damage))return nullptr;
  if(alternate){if(damage>(std::numeric_limits<int>::max)()-20)return nullptr;damage+=20;}
- const bool enhanced=d->kind==1343&&GetNativeDefenderPotKind(p)==1125;
+ if(d->kind==1196){const float extra=float(damage/2)*d->sourceMelonFumeTimer41;
+  if(!std::isfinite(extra)||extra<0||double(extra)>(std::numeric_limits<int>::max)()-damage)return nullptr;damage+=int(extra);}
+ const bool enhanced=!alternate&&profile->melonPot&&GetNativeDefenderPotKind(p)==1125;
  const int capacity=kind==200?(std::clamp)(p->mBoard->mSunMoney/200+1,2,6):kind==260?1:0;
- auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,0,true,d->kind,p,.4f,false,status,capacity);
+ const uint8_t variant=d->kind==1126&&GetNativeDefenderCornDenominator(p,4)==2?1:0;
+ if(waterCharged)--GetNativePlantData(p)->sourceAttributeCount41; // Actual WaterAloes.GetBulletType; mission65 is UI/global mission tail.
+ auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,variant,true,d->kind,p,.4f,false,status,capacity);
  if(!q)return nullptr;
+ const SourceThrowerChild41Ref child(q);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
  if(relayUid)GetNativeContext(p->mBoard)->lobberPlantTargets[p->mBoard->mProjectiles.DataArrayGetID(q)]=relayUid;
- (void)Thrower8PumpkinMelon41(p,row,mx,my,baseline);
  if(alternate&&d->kind==1363)GetNativePlantData(p)->batchBagCount=0; // Actual GetBulletType2 hides its butter object.
- LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);return q;
+ LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);
+ (void)Thrower8PumpkinMelon41(p,row,mx,my,baseline,*profile,enhanced);
+ p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
+ if(d->kind==1196){auto*live=GetNativePlantData(p);SourceAttributeClock41 next;
+  if(TryAssignSourceAttributeCountdown41(live->sourceAttribute41,1,next))live->sourceAttribute41=next;live->sourceMelonFumeTimer41=0;}
+ if(d->kind==1126&&RandRangeInt(0,99)<42)p->mLaunchCounter=10; // Its current native countdown receiver, not DamageOnly's neutral F32.
+ return child.Get();
 }
+Projectile* Thrower8One41(Plant*p,int row,float dx,bool alternate,uint8_t status)
+{return Thrower41One(p,row,dx,alternate,status,false);}
 bool Thrower8AnimShoot41(const NativePlant41Key&key,bool alternate)
 {
  auto*p=ResolveNativeAttributePlant41(key);if(!p||!Thrower8Active41(p))return false;
@@ -212,6 +240,7 @@ bool RefreshNativeSourceThrower8_41PotEffect(Plant*p)
 Projectile* ShootNativeSourceThrower8_41(Plant*p,bool alternate)
 {
  if(!Thrower8Active41(p))return nullptr;const auto*d=GetNativePlantData(p);
+ if(d->kind==1411&&alternate)return DoomCorn1411Shoot2_41(p);
  if(d->kind==1491&&!alternate){auto&count=GetNativePlantData(p)->sourceAttributeCount41;
   count=GeneratedLobber41Signed(uint32_t(count)+1U);
   if(count==15){count=0;GetNativePlantData(p)->sourceAttack41.countdown=GetNativePlantData(p)->sourceAttack41.interval*10.f;}}

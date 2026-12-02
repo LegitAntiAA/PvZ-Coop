@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionNativeUltimateGargantuar270.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -151,8 +152,10 @@ bool MoveNativeUltimateGarg270(Zombie* z)
     auto* c=Cursor(z);auto* body=Body(z);FusionZombieClipPosition current;
     if(!c||!Position(body,kFusionUltimateGarg270WalkDuration,current))return true;
     const bool moving=z->mZombiePhase==PHASE_ZOMBIE_NORMAL&&!z->IsDeadOrDying()&&!z->IsImmobilizied()&&!z->mIsEating;
-    double delta=0;if(moving&&c->motionValid&&c->motionFrameStart==body->mFrameStart&&
-        TryGetFusionUltimateGarg270RootDelta(c->motion,current,z->mMindControlled,.5*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+    double delta=0;const bool sampled=c->motionFrameStart==body->mFrameStart&&
+        TryGetFusionUltimateGarg270RootDelta(c->motion,current,z->mMindControlled,.5*kFusionBasePixelsX*z->mScaleZombie,delta);
+    if(moving&&c->motionValid&&sampled&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+    PublishNativeAnimatorRootPixels41(z,delta,sampled&&NativeAnimatorRoot41TrackMatches(z,"anim_walk"));
     c->motion=current;c->motionFrameStart=body->mFrameStart;c->motionValid=moving;return true;
 }
 bool UpdateNativeUltimateGarg270(Zombie* z,NativeUltimateGarg270NodeQuery node)

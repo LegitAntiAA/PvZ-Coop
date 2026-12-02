@@ -7,7 +7,7 @@ namespace LawnFusion
 {
 enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425,Thrower,PlainPlant };
 struct SourceAttackContribution41 {uint8_t key=0;float value=0;};
-enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction,PeaPumpkinEmpty,PeaPumpkinShoot};
+enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction,PeaPumpkinEmpty,PeaPumpkinShoot,DroneIdle,DroneShoot};
 struct SourceAttackTimeline41
 {
     bool ready=false;
@@ -41,7 +41,7 @@ struct SourcePlantAttack41State
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,13> damageEntries{}; // Actual insertion order, including Pot keys56/58/61.
+    std::array<SourceAttackContribution41,14> damageEntries{}; // Actual insertion order, including Pot keys56/58/61.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
     std::vector<SourceTempSpeed41Waiter> potSpeed41; // Independent actual Jala/Dragon AddSpeed async waiters.
@@ -69,7 +69,7 @@ bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value)
 bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State&);
 bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State&,int32_t effectCount);
 bool TryAssignSourcePlantDamage41(SourcePlantAttack41State&,int value);
-// Exact newly bound keys0/15/55; existing specialized key owners remain intact.
+// Generic actual ModifyDamage keys, including HypnoPumpkin key20; specialized owners remain intact.
 bool TryModifySourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,bool add=false,std::optional<float> maximum={});
 bool TryModifyTempSourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,float seconds,bool stack,int32_t nativeTick);
 bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick);

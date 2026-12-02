@@ -1729,7 +1729,7 @@ bool SourcePose273(const Zombie* zombie,const char*& state,float& phase)
     return GetNativeSourceZombiePresentation(zombie,state,phase);
 }
 
-bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
+bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase,bool trace=true)
 {
     const auto* data=GetNativeSourceZombieData(zombie);
     if(!data)return false;
@@ -1754,7 +1754,7 @@ bool SourceBodyPose276(const Zombie* zombie,const char*& state,float& phase)
         if(!body->TrackExists(track))return false;
         int first=0,count=0;body->GetFramesForLayer(track,first,count);
         if(first!=body->mFrameStart||count!=body->mFrameCount)return false;
-        LawnNet::NetTrace("Fusion Day limb276 birthpose kind=%u id=%u token=%u source=%s native=%s frame=%d/%d phase=%.9g bodyHP=%d",
+        if(trace)LawnNet::NetTrace("Fusion Day limb276 birthpose kind=%u id=%u token=%u source=%s native=%s frame=%d/%d phase=%.9g bodyHP=%d",
             data->kind,zombie->mNetId,data->instanceToken,source,track,first,count,body->mAnimTime,zombie->mBodyHealth);
         state=source;phase=body->mAnimTime;return true;
     };
@@ -3434,6 +3434,31 @@ bool NativeZombieVisuals::SupportsSmall41(uint16_t kind) const
 {const auto i=mImpl->models.find(kind);return i!=mImpl->models.end()&&i->second->smallProjection41;}
 bool CanProjectNativeSourceSmall41(Board* board,uint16_t kind)
 {const auto* c=GetNativeContext(board);return c&&c->zombieVisuals&&c->zombieVisuals->SupportsSmall41(kind);}
+bool NativeZombieVisuals::ProvesZeroAnimatorRoot41(const Zombie* zombie) const
+{
+    const auto* data=GetNativeSourceZombieData(zombie);
+    if(!data||zombie->mApp!=mImpl->app||!FusionUsesSource41Zombie(data->kind))return false;
+    const auto found=mImpl->models.find(data->kind);if(found==mImpl->models.end())return false;
+    const auto& model=*found->second;
+    if(model.animation.ProvesZeroAnimatorRootDelta41(nullptr))return true; // Actual applyRootMotion=false.
+    if(SharedKind316(data->kind)){
+        Pose316 pose;if(!SharedPose316(zombie,model,pose,true))return false;
+        return model.animation.ProvesZeroAnimatorRootDelta41(pose.state,nullptr,-1,&pose.options);
+    }
+    const char* state=nullptr;float phase=0;
+    if(!SourceBodyPose276(zombie,state,phase,false)||!state)return false;
+    state=PresentationState(model,state);if(!state)return false;
+    auto options=model.options;SpecialPose(zombie,model,options);
+    if(!DayPose273(zombie,model,options)||!JacksonPose292(zombie,model,options)||!JackboxPose300(zombie,model,options))return false;
+    return model.animation.ProvesZeroAnimatorRootDelta41(state,nullptr,-1,&options);
+}
+bool ProvesZeroNativeSourceAnimatorRoot41(const Zombie* zombie)
+{
+    if(!zombie||!zombie->mApp||zombie->mApp->NetIsClient()||zombie->mApp->mBoard!=zombie->mBoard)return false;
+    const auto* context=GetNativeContext(zombie->mBoard);
+    return context&&context->zombieVisuals&&context->zombieVisuals->ProvesZeroAnimatorRoot41(zombie);
+}
+
 bool NativeZombieVisuals::CanQueryRoot(uint16_t kind) const
 {
     const auto found=mImpl->models.find(kind);

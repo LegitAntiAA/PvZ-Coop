@@ -130,6 +130,7 @@ void NativePlantInitializedController41(Plant* plant)
     }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==935){InitializeNativeDefender(plant);return;}
     if(InitializeNativeSourceSpruce41(plant))return;
+    if(InitializeNativeSourceSquashDrone41(plant))return;
     if(InitializeNativeBamboo41(plant))return;
     if(InitializeNativeReactive41(plant))return;
     const bool sourceShulk41=FusionUsesSource41Plant(data->kind)&&FusionShulkCore41Kind(data->kind);
@@ -308,6 +309,7 @@ void UpdateNativePlant(Plant* plant)
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
     StepNativeSourceLichenYield41(plant); // UniTask.Yield survives a disabled main Animator.
+    if(UpdateNativeSourceSquashDrone41(plant))return;
     if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.

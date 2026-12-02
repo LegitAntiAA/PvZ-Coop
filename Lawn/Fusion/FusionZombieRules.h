@@ -99,7 +99,7 @@ bool TryGetFusionZombieLimbThresholds(uint16_t kind, int maximumHealth, float& a
 
 // BeSmall halves float HP while flooring the independent integer maximum.
 // Repeated admitted halves can therefore retain a fraction above that maximum.
-bool FusionZombieHealthFitsMaximum(float health, int maximumHealth);
+bool FusionZombieHealthFitsMaximum(float health, int maximumHealth, bool sourceOverheal=false);
 struct FusionZombieShrinkHealth
 {
     float health=0;

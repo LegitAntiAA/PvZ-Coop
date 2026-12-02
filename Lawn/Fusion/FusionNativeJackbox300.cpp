@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionNativeDryGround353.h"
 #include "FusionNativeJackbox300.h"
 #include "FusionNativeJackbox309Bridge.h"
@@ -152,6 +153,7 @@ float Wait(Phase phase,FusionZombieClipPosition at,float rate)
 }
 bool Step(Run& r,FusionZombieClipPosition observed,const NativeJackbox300Input& input)
 {
+    NativeAnimatorRoot41Update rootMirror(r.z);
     FusionJackbox300Clip c;if(!TryGetFusionJackbox300Clip(r.s->phase,c))return false;
     if(observed.loop<r.s->incomingPosition.loop)return false;
     const double span=Distance(r.s->incomingPosition,observed,c);
@@ -189,6 +191,10 @@ bool Step(Run& r,FusionZombieClipPosition observed,const NativeJackbox300Input& 
             const double weight=(r.s->transitionElapsed+dt*.5)/r.s->transitionTotal;
             delta=oldDelta*(1-weight)+delta*weight;
         }
+        double animatorX=0;
+        if(r.h.projectAnimatorRootX41&&r.h.projectAnimatorRootX41(r.z,delta,animatorX))
+            (void)rootMirror.AddSourceWorldX(animatorX);
+        else rootMirror.Invalidate();
         if(!Write(r.z,phase,ib))return false;
         r.s->incomingPosition=ib;
         const bool blending=r.s->transitionTotal>0;const Phase outgoing=r.s->outgoing;
@@ -206,7 +212,7 @@ bool Step(Run& r,FusionZombieClipPosition observed,const NativeJackbox300Input& 
         if(r.s->transitionTotal>0&&r.s->transitionElapsed>=r.s->transitionTotal)ClearBlend(*r.s);
         if(dt==0&&ib.loop==ia.loop&&ib.seconds==ia.seconds&&ob.loop==oa.loop&&ob.seconds==oa.seconds)return false;
     }
-    return true;
+    (void)rootMirror.Finish();return true;
 }
 }
 bool InitializeNativeJackbox300(Zombie* z,NativeJackbox300State& s,const NativeJackbox300Hooks& h)

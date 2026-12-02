@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeNextZombie343State.h"
@@ -268,9 +269,13 @@ bool MoveNativeDayZombie273(Zombie* z)
 {
     if(FusionSourceRapidFootball41Kind(Kind(z)))return false; // Existing Black body/root/attack clocks own this actor.
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
-    if(!Host(z)||z->IsDeadOrDying())return true;
+    if(!Host(z))return true;if(z->IsDeadOrDying()){PublishNativeAnimatorRootPixels41(z,0,false);return true;}
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);auto* cursor=Cursor(z);FusionDayZombie273Clip clip;FusionZombieClipPosition now;
     if(!s||!body||!cursor||!TryGetFusionDayZombie273Clip(Kind(z),s->status,false,clip)||!Read(body,clip.seconds,now))return true;
+    double animatorDelta=0;const bool curveSampled=cursor->motionFrameStart==body->mFrameStart&&
+        std::isfinite(z->mScaleZombie)&&z->mScaleZombie>0&&TryGetFusionDayZombie273RootDelta(Kind(z),s->status,cursor->motion,now,NativeSourceFacingRight41(z),
+            ((FusionDayZombie273Pole(Kind(z))||Kind(z)==125)?1.25:.31)*kFusionBasePixelsX*z->mScaleZombie,animatorDelta);
+    PublishNativeAnimatorRootPixels41(z,animatorDelta,curveSampled&&NativeAnimatorRoot41TrackMatches(z,clip.nativeTrack));
     if(MoveNativeDayLadder355(z))
     {
         cursor->motion=now;cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=false;return true;
@@ -283,10 +288,7 @@ bool MoveNativeDayZombie273(Zombie* z)
         {z->mPosX+=NativeSourceCoachPush41(z)*.02f*float(kFusionBasePixelsX);mutableState->coachLastNativeAge41=z->mZombieAge;}
     }
     const bool moving=!z->mIsEating&&z->mZombieHeight==HEIGHT_ZOMBIE_NORMAL&&!z->mOnHighGround&&!NativeWater268ZombieCaptured(z);
-    double delta=0;
-    if(moving&&cursor->motionValid&&cursor->motionFrameStart==body->mFrameStart&&std::isfinite(z->mScaleZombie)&&z->mScaleZombie>0&&
-        TryGetFusionDayZombie273RootDelta(Kind(z),s->status,cursor->motion,now,NativeSourceFacingRight41(z),
-            ((FusionDayZombie273Pole(Kind(z))||Kind(z)==125)?1.25:.31)*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+    if(moving&&cursor->motionValid&&curveSampled&&std::isfinite(z->mPosX+animatorDelta))z->mPosX+=float(animatorDelta);
     cursor->motion=now;cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=moving;
     RecoverNativeDayLadder355(z);return true;
 }

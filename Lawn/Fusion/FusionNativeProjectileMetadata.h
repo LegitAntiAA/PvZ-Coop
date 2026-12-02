@@ -226,7 +226,7 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
        ((data.kind==196||data.kind==197)&&data.sourceFromType41==1363)||
        (data.kind==200&&data.sourceFromType41==1375)||((data.kind==242||data.kind==52)&&data.sourceFromType41==1439)||
        (data.kind==203&&data.sourceFromType41==1378)||(data.kind==260&&data.sourceFromType41==1491)||(data.kind==120&&data.sourceFromType41==1210)||
-       (data.kind==59&&(data.sourceFromType41==1343||data.sourceFromType41==1363||data.sourceFromType41==1375||data.sourceFromType41==1439||data.sourceFromType41==1378||data.sourceFromType41==1491||data.sourceFromType41==1210)))){
+       (data.kind==59&&data.sourceFromType41>=0&&FindSourceThrowerEmission41(uint16_t(data.sourceFromType41))))){
         const auto*profile=FindFusionSource41LobberProjectileProfile(data.kind);
         return profile&&NativeProjectileSource41FieldsValid(data)&&data.sourceCapturedAttack41&&
             FusionUsesSource41Plant(uint16_t(data.sourceFromType41))&&data.damage>=0&&data.sourceMovingWay41==8&&

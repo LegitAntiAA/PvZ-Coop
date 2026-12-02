@@ -40,6 +40,7 @@ public:
     bool Draw(Sexy::Graphics* graphics, Zombie* zombie) const;
     bool Node(const Zombie*,const char* path,float& x,float& y,bool* active=nullptr,bool actualBodyPose=false) const;
     bool CanQueryRoot(uint16_t kind) const;
+    bool ProvesZeroAnimatorRoot41(const Zombie*) const;
     bool SupportsSmall41(uint16_t kind) const;
     bool Box313(const Zombie*,FusionAnimationBoxCollider303&,float* rootX=nullptr,float* rootY=nullptr) const;
     bool MiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>&,uint8_t&,bool&,bool sourceColOnly=false) const;
@@ -82,6 +83,8 @@ bool QueryNativeMiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>& 
 bool QueryNativeSourceZombieColCenter41(const Zombie*,float& x,float& y,bool& active);
 // Exact Zombie.ColliderCenter715120: raw bounds, or Shadow+Y.5 only when col was destroyed.
 bool QueryNativeSourceZombieColliderCenter41(const Zombie*,float& x,float& y);
+// Host-only bounded metadata fallback; false means unknown or authored root motion.
+bool ProvesZeroNativeSourceAnimatorRoot41(const Zombie*);
 bool GetNativeSourceZombieMatrix313(const Zombie*,const char* nodePath,std::array<float,6>&);
 }
 

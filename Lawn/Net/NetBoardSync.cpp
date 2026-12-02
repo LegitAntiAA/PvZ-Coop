@@ -299,6 +299,11 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             if(!LawnFusion::TryCaptureNativePlantAbilityCooldown41(*data,
                 board->mPlants.DataArrayGetID(plant),plant->mStateCountdown,captured))return false;
             LawnFusion::CaptureNativeSourceUltimateIceTarget41(plant,captured);
+            if(LawnFusion::FusionUsesSource41Plant(captured.kind)&&LawnFusion::FindSourceThrowerEmission41(captured.kind)){
+                captured.waterTargetId=0;captured.waterTargetToken=0;
+                auto* target=board->ZombieTryToGet(plant->mTargetZombieID);const auto* identity=LawnFusion::GetNativeSourceZombieData(target);
+                if(target&&!target->mDead&&target->mNetId&&identity){captured.waterTargetId=target->mNetId;captured.waterTargetToken=identity->instanceToken;}
+            }
             LawnFusion::CaptureNativeSourceJalaPuffReferences41(plant,captured);
             if(LawnFusion::FusionUsesSource41Plant(captured.kind)){
                 captured.sourceSnapshotHealth41=(std::max)(0,plant->mPlantHealth);captured.sourceSnapshotMaximum41=plant->mPlantMaxHealth;
@@ -588,7 +593,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
                     !NetDecodeZombieAnimState(rawZombie,animation)||!NetDecodeZombatar(rawZombie,appearance)||
                     (appearance.mPresent&&type!=ZOMBIE_NORMAL&&type!=ZOMBIE_FLAG)||!NetGetZombieTypeFrameCapacity(type,capacity)||!NetZombieAnimStateFitsFrames(animation,capacity))return false;
                 if(std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[=](const auto& r){return r.id==id;}))return false;
-                const auto capture=std::find_if(frame.plants.begin(),frame.plants.end(),[=](const auto& p){return p.data.kind!=1175&&p.data.waterTargetId==id&&(p.data.batchMode==1||p.data.batchMode==2);});
+                const auto capture=std::find_if(frame.plants.begin(),frame.plants.end(),[=](const auto& p){return p.data.kind!=1175&&!(LawnFusion::FusionUsesSource41Plant(p.data.kind)&&LawnFusion::FindSourceThrowerEmission41(p.data.kind))&&p.data.waterTargetId==id&&(p.data.batchMode==1||p.data.batchMode==2);});
                 NetBuffer capturedBody=scan;capturedBody.mReadPos=start+14;NetZombieHealthState capturedHealth;
                 if(!NetDecodeZombieHealthState(capturedBody,capturedHealth))return false;
                 capturedBody.ReadU8Or();const auto capturedHeight=capturedBody.ReadU8Or();
@@ -972,10 +977,10 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     for(const auto& record:frame.plants)
     {
         const auto kind=record.data.kind;
-        if(kind==15||kind==1049||kind==1050||kind==1051||kind==1066||kind==1156||kind==992)
+        if(kind==15||kind==1049||kind==1050||kind==1051||kind==1066||kind==1156||kind==992||(LawnFusion::FusionUsesSource41Plant(kind)&&LawnFusion::FindSourceThrowerEmission41(kind)))
         {
             auto* p=board->NetGetGhostPlant(record.id);auto* z=record.data.waterTargetId?board->NetGetGhostZombie(record.data.waterTargetId):nullptr;
-            if(kind==992){const auto* target=LawnFusion::GetNativeSourceZombieData(z);if(!target||target->instanceToken!=record.data.waterTargetToken)z=nullptr;}
+            if(kind==992||(LawnFusion::FusionUsesSource41Plant(kind)&&LawnFusion::FindSourceThrowerEmission41(kind))){const auto* target=LawnFusion::GetNativeSourceZombieData(z);if(!target||target->instanceToken!=record.data.waterTargetToken)z=nullptr;}
             p->mTargetZombieID=z?board->ZombieGetID(z):ZOMBIEID_NULL;
         }
     }

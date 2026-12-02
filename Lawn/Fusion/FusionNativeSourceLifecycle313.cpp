@@ -1,4 +1,5 @@
 #include "FusionNativeFire.h"
+#include "FusionNativeLobber.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeExtendedZombie347.h"
@@ -222,6 +223,7 @@ bool AfterDeathEvent(const Ref& r)
  // the source linked/Jala death leaves. Points is its genuine once boundary.
  if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimateJalapenoZombieDeath41(z);
  if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimatePaper223Death41(z);
+  if(first)if(auto* z=r.Get())NativeSourceDoomCorn1411ZombieEvent2(z);
  if(auto* z=r.Get())NativeBatchZombieDying(z); // Source points BEFORE JalaedExplode/drop callbacks.
  return true;
 }

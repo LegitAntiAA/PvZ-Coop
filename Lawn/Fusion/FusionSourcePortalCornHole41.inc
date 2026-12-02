@@ -144,7 +144,7 @@ bool UpdateNativeSourcePortalCornHole41(Projectile*p)
  PortalCornHoleWorld41 w(p);if(!w.P()||!SourcePortalCornHole41Valid(s->portalCornHole41)||!s->portalCornHole41.ready)return true;
  EditNativeWorldRemainder269AuxState(p)->ageTicks=p->mProjectileAge;
  if(!s->portalCornHole41.started){EditNativeWorldRemainder269AuxState(p)->portalCornHole41.started=true;
-  (void)SpawnNativeSourceEffect269(w.b,11,p->mPosX+20,p->mPosY+20,p->mRenderOrder,true);}
+  (void)SpawnNativeNpc41Effect(w.b,11,p->mPosX+20,p->mPosY+20,p->mRenderOrder,true);}
  if(!(w.b->mMainCounter&1)&&!PortalCornHoleContacts41(w))return true;
  p=w.P();if(p&&p->mProjectileAge>=kSourcePortalCornHole41DamageAge)(void)PortalCornHoleDetonate41(w);return true;
 }

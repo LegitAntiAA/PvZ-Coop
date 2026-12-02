@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionNativeUltimateDeps270.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -151,8 +152,11 @@ bool MoveNativeUltimateDeps270(Zombie* z)
     if(!IsNativeUltimateDeps270(z))return false;if(!Host(z))return true;auto* c=Cursor(z);auto* r=Body(z);FusionZombieClipPosition p;
     const auto kind=GetNativeSourceZombieData(z)->kind;const bool enter=Entering(z);if(!c||!Position(r,enter?.8666667f:kind==40?2.f:2.5833333f,p))return true;
     const bool moving=!z->IsDeadOrDying()&&!z->IsImmobilizied()&&!z->mIsEating;double delta=0;
-    if(moving&&c->motionValid&&c->motionFrameStart==r->mFrameStart&&TryGetFusionUltimateDeps270RootDelta(kind,enter,c->motion,p,z->mMindControlled,
-        (kind==40?.25:kind==213?.35:.36)*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+    const bool sampled=c->motionFrameStart==r->mFrameStart&&
+        TryGetFusionUltimateDeps270RootDelta(kind,enter,c->motion,p,z->mMindControlled,
+            (kind==40?.25:kind==213?.35:.36)*kFusionBasePixelsX*z->mScaleZombie,delta);
+    if(moving&&c->motionValid&&sampled&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+    PublishNativeAnimatorRootPixels41(z,delta,sampled&&NativeAnimatorRoot41TrackMatches(z,enter?"anim_land":"anim_walk"));
     c->motion=p;c->motionFrameStart=r->mFrameStart;c->motionValid=moving;return true;
 }
 bool UpdateNativeUltimateDeps270(Zombie* z)

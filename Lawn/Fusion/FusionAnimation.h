@@ -243,6 +243,10 @@ public:
         const char* baseState,float baseElapsedSeconds,const char* actionState=nullptr,
         float actionElapsedSeconds=-1,float animatorSpeed=1,
         const FusionAnimationDrawOptions* options=nullptr) const;
+    // Metadata proof only: the actual active pose has no extracted root-position
+    // curve, or this prefab explicitly disables root motion. No pose/clock sample.
+    bool ProvesZeroAnimatorRootDelta41(const char* baseState,const char* actionState=nullptr,
+        float actionElapsedSeconds=-1,const FusionAnimationDrawOptions* options=nullptr) const;
     int GetStateLayer(const char* state) const;
     float GetStateSpeed(const char* state) const;
     float GetStateSpeed(const char* state, int layer) const;

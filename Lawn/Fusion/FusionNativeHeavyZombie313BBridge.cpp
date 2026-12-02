@@ -262,7 +262,12 @@ const NativeHeavyZombie313BHooks& GetNativeHeavyZombie313BHooks()
   Contact,Bite,Crash,PrepareEvent,ShotReady,PrepareCapture,Capture,Umbrella,MagnetContents,Sound,FallSound,SourceDie,Effect,LadderPlaced,GoldEvent,GoldUpdate,Bungee63StartDelivery,Bungee63PutZombie};return h;
 }
 const NativeSourceGraph313Hooks& GetNativeHeavyZombie313BGraphHooks()
-{static const NativeSourceGraph313Hooks h{GraphState,Clock,Parameters,GraphPreflight,GraphEvent,RootDelta,MoveRoot,NullReady,Failed};return h;}
+{static const NativeSourceGraph313Hooks h{GraphState,Clock,Parameters,GraphPreflight,GraphEvent,RootDelta,MoveRoot,NullReady,Failed,nullptr,nullptr,nullptr,
+ [](Zombie*z,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& motion,double& actual,bool& known){
+  const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;
+  if(!FusionUsesSource41Zombie(Kind(z))){known=false;return RootDeltaNativeHeavyZombie313B(z,*s,state,a,b,motion);}
+  const bool okay=RootDeltaNativeHeavyZombie313B(z,*s,state,a,b,motion,&actual);known=std::isfinite(actual);return okay;
+ }};return h;}
 bool Heavy313B::CrashContacts(Zombie* z){return Crash(z);}
 namespace {bool Resources(Board* b,uint16_t kind,std::string* error)
 {

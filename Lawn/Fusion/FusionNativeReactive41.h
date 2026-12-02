@@ -4,6 +4,9 @@
 class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
 void StepNativeSourceLichenYield41(Plant*);
+bool IsNativeSourceSquashDrone41(const Plant*);
+bool InitializeNativeSourceSquashDrone41(Plant*);
+bool UpdateNativeSourceSquashDrone41(Plant*);
 struct NativePlantData;
 bool IsNativeSourceUltimateIceDoom41(const Plant*);
 bool CanSelectNativeSourceUltimateIceDoom41(const Plant*);

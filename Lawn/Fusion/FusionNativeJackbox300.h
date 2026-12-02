@@ -70,6 +70,7 @@ struct NativeJackbox300Hooks
     // to the existing source pipeline; source node name/PS snapshot is genuine.
     bool (*armorFall)(Zombie*)=nullptr;
     void (*failed)(Board*,const char*)=nullptr;
+    bool (*projectAnimatorRootX41)(Zombie*,double authoredDelta,double& sourceWorldX)=nullptr;
 };
 bool InitializeNativeJackbox300(Zombie*,NativeJackbox300State&,const NativeJackbox300Hooks&);
 bool UpdateNativeJackbox300(Zombie*,NativeJackbox300State&,const NativeJackbox300Hooks&);

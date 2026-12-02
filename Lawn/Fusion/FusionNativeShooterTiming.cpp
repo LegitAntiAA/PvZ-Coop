@@ -168,12 +168,12 @@ bool CommitSourceModifier41(const Attack41Key& key,SourcePlantAttack41State&& st
 }
 bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=0&&key!=15&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    if((key!=0&&key!=15&&key!=20&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next));
 }
 bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)
 {
-    if((key!=0&&key!=15&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||!std::isfinite(seconds)||
+    if((key!=0&&key!=15&&key!=20&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||!std::isfinite(seconds)||
        (stack&&(seconds<0||double(seconds*1000.f)>=2147483648.))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return TryModifyTempSourcePlantDamage41(next,key,value,seconds,stack,p->mBoard->mMainCounter)&&CommitSourceModifier41(owner,std::move(next));
 }

@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "NativeSpecialZombie269.h"
 #include "FusionNativeSourceDirect362.h"
@@ -407,15 +408,17 @@ bool StartNativeSpecialZombie269Walk(Zombie* z,int blend)
 }
 bool MoveNativeSpecialZombie269Paper(Zombie* z)
 {
-    if(!IsNativeSpecialZombie269(z)||!Paper(z))return false;if(!Host(z)||z->IsDeadOrDying())return true;
+    if(!IsNativeSpecialZombie269(z)||!Paper(z))return false;if(!Host(z))return true;
+    if(z->IsDeadOrDying()){PublishNativeAnimatorRootPixels41(z,0,false);return true;}
     auto* c=Cursor(z);auto* body=Body(z);const auto* d=GetNativeSourceZombieData(z);SpecialZombie269PaperClip clip;
     if(!c||!body||!TryGetSpecialZombie269PaperClip(d->kind,PaperStatus(z),z->mIsEating,clip))return true;
     FusionZombieClipPosition now;if(!ReadPhase(body,clip.duration,now))return true;
     const bool walking=!z->mIsEating&&PaperStatus(z)!=5&&z->mHasHead&&!NativeWater268ZombieCaptured(z);
-    double delta=0;
-    if(walking&&c->motionValid&&c->motionFrameStart==body->mFrameStart&&
+    double delta=0;const bool sampled=c->motionFrameStart==body->mFrameStart&&
        TryGetSpecialZombie269PaperRootDelta(d->kind,PaperStatus(z),c->motion,now,z->IsWalkingBackwards(),
-           .26*kFusionBasePixelsX*z->mScaleZombie,delta)&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+           .26*kFusionBasePixelsX*z->mScaleZombie,delta);
+    if(walking&&c->motionValid&&sampled&&std::isfinite(z->mPosX+delta))z->mPosX+=float(delta);
+    PublishNativeAnimatorRootPixels41(z,delta,sampled&&!z->mIsEating&&NativeAnimatorRoot41TrackMatches(z,PaperStatus(z)==6?"anim_walk_nopaper":"anim_walk"));
     c->motion=now;c->motionFrameStart=body->mFrameStart;c->motionValid=walking;return true;
 }
 bool UpdateNativeSpecialZombie269PaperAttack(Zombie* z)
@@ -716,7 +719,7 @@ bool MoveNativeSpecialZombie269Vehicle(Zombie* z,NativeSpecialZombie269NodeQuery
     if(!IsNativeSpecialZombie269Vehicle(z))return false;if(!Host(z)||!NativeSpecialZombie269VehicleTerrainValid(z))return true;
     const auto* d=GetNativeSourceZombieData(z);
     if(FusionSourceDriverA41Kind(d->kind)&&d->beforeDying){z->mVelX=0;if(auto* c=Cursor(z))c->motionValid=false;return true;}
-    if(d->kind==313&&d->submarinePhase313!=0){if(auto* c=Cursor(z))c->motionValid=false;return true;}
+    if(d->kind==313&&d->submarinePhase313!=0){PublishNativeAnimatorRootPixels41(z,0,false);if(auto* c=Cursor(z))c->motionValid=false;return true;}
     if(d->kind==18)
     {
         if(z->mFlatTires){z->mVelX=0;return true;}
@@ -731,9 +734,10 @@ bool MoveNativeSpecialZombie269Vehicle(Zombie* z,NativeSpecialZombie269NodeQuery
     SpecialZombie269PaperClip clip;if(!TryGetSpecialZombie269VehicleClip(d->kind,false,clip)||!ReadPhase(body,clip.duration,now))return true;
     double delta=0;
     if(d->kind==311)GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken].submarineVelocityX41=0;
-    if(c->motionValid&&c->motionFrameStart==body->mFrameStart&&!NativeWater268ZombieCaptured(z)&&
-        TryNativeSubmarine343Delta(d->kind,c->motion,now,z->mMindControlled,kFusionBasePixelsX*z->mScaleZombie,delta)&&
-        std::isfinite(z->mPosX+delta)){z->mPosX+=float(delta);if(d->kind==311)GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken].submarineVelocityX41=float(delta/(.01*kFusionBasePixelsX));}
+    const bool sampled=c->motionFrameStart==body->mFrameStart&&TryNativeSubmarine343Delta(d->kind,c->motion,now,z->mMindControlled,kFusionBasePixelsX*z->mScaleZombie,delta);
+    if(c->motionValid&&!NativeWater268ZombieCaptured(z)&&sampled&&std::isfinite(z->mPosX+delta))
+    {z->mPosX+=float(delta);if(d->kind==311)GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken].submarineVelocityX41=float(delta/(.01*kFusionBasePixelsX));}
+    PublishNativeAnimatorRootPixels41(z,delta,sampled&&NativeAnimatorRoot41TrackMatches(z,"anim_drive"));
     // Existing source-root native projection, not an unmeasured assertion of
     // Unity's builtin root-motion world-scale parity. No visual root translation.
     c->motion=now;c->motionFrameStart=body->mFrameStart;c->motionValid=true;z->mX=int(z->mPosX);return true;

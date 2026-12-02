@@ -313,6 +313,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1411,"plant-source41-1411","portrait-source41-1411"},
+PlantPackage{1374,"plant-source41-1374","portrait-source41-1374"},
 PlantPackage{1210,"plant-source41-1210","portrait-source41-1210"},
 PlantPackage{1318,"plant-source41-1318","portrait-source41-1318"},
 PlantPackage{1491,"plant-source41-1491","portrait-source41-1491"},
@@ -881,6 +883,8 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{226,"projectile-source41-226","idle",0.0f},
+ProjectilePackage{225,"projectile-source41-225","idle",0.0f},
 ProjectilePackage{120,"projectile-source41-120","idle",0.0f},
 ProjectilePackage{260,"projectile-source41-260","idle",0.0f},
 ProjectilePackage{203,"projectile-source41-203","idle",0.0f},
@@ -2352,6 +2356,7 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         if(needs.plants.contains(40)&&FusionUsesSource41Plant(40))
         {stage="source40 snow burst: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,85,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,3)||!LawnNet::NetSourceSound284Ready(mImpl->app,4))throw std::runtime_error(error.empty()?"source40 effect/audio unavailable":error);}
         if(needs.plants.contains(1384)&&FusionUsesSource41Plant(1384)&&!LawnNet::NetSourceSound284Ready(mImpl->app,39))throw std::runtime_error("source1384 trigger sound unavailable");
+        if(needs.plants.contains(1374)&&FusionUsesSource41Plant(1374)&&(!LawnNet::NetSourceSound284Ready(mImpl->app,74)||!LawnNet::NetSourceSound284Ready(mImpl->app,75)))throw std::runtime_error("source1374 landing sound unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceLichen41Kind(kind))
         {for(uint16_t sound:{0,1,2})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source Lichen sound unavailable");}
         if(needs.plants.contains(957)&&FusionUsesSource41Plant(957))
@@ -2365,7 +2370,7 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         if(needs.plants.contains(305)&&FusionUsesSource41Plant(305))
         {stage="source305 summon closure: ";const uint16_t choices[]={212,223,220};if(!EnsureNativeSourceZombieClosure280(mImpl->app->mBoard,choices,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source305 summon resource unavailable":error);}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))
-        {stage="source DoomStar6: ";if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::Meteorite,6)||!EnsureNativeSourceEffect269(mImpl->app->mBoard,11,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,95)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source DoomStar6 resources unavailable":error);}
+        {stage="source DoomStar6: ";if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::Meteorite,6)||!EnsureNativeNpc41Effect(mImpl->app->mBoard,11,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,95)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source DoomStar6 resources unavailable":error);}
         if(needs.plants.contains(1478)&&FusionUsesSource41Plant(1478))
         {for(uint16_t sound:{0,1,2,12,13,14,15,40})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source1478 spike sound unavailable");}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
@@ -2944,7 +2949,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1318&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1318&&data->kind!=1374&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -2966,6 +2971,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(t.blending)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{state(t.outgoing),t.outgoingSeconds/rate(t.outgoing),t.fadeElapsed/.25f};
         if(data->kind==1327)for(unsigned i=0;i<3;++i){const char*paths[]={"pumpkin_back/Chomper_stomach1","pumpkin_back/Chomper_stomach2","pumpkin_back/Chomper_stomach3"};
             out.options.nodeActivityOverrides.push_back({paths[i],SourcePumpkinStomachActive41(data->batchMode,data->sourceAttributeCount41,i)});}
+    }
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==1374){
+        const auto&t=data->sourceAttack41.timeline;
+        const auto name=[](SourceAttackPhase41 p){return p==SourceAttackPhase41::DroneShoot?"shoot":"idle";};
+        const auto rate=[&](SourceAttackPhase41 p){return p==SourceAttackPhase41::DroneShoot?1.f:data->animationSpeed;};
+        out.baseState=name(t.phase);out.baseSeconds=t.seconds/rate(t.phase);out.actionState=nullptr;out.actionSeconds=-1;
+        if(t.blending)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{name(t.outgoing),t.outgoingSeconds/rate(t.outgoing),t.fadeElapsed/.25f};
     }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==1318){
         const auto&t=data->sourceAttack41.timeline;out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;

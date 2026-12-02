@@ -1,3 +1,5 @@
+#include <limits>
+#include "FusionNativeZombieVisual.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeZombies.h"
@@ -246,7 +248,7 @@ bool DispatchNativeHeavyZombie313BEvent(Zombie* z,NativeHeavyZombie313BState& s,
  default:return false;
  }
 }
-bool RootDeltaNativeHeavyZombie313B(Zombie* z,const NativeHeavyZombie313BState& s,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out)
+bool RootDeltaNativeHeavyZombie313B(Zombie* z,const NativeHeavyZombie313BState& s,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out,double* actualAnimatorX41)
 {
  const auto* graph=FindFusionSourceGraph313(Kind(z));if(!graph||state>=graph->stateCount)return false;
  const char* name=graph->states[state].name;bool moving=false;
@@ -255,11 +257,19 @@ bool RootDeltaNativeHeavyZombie313B(Zombie* z,const NativeHeavyZombie313BState& 
  else if(FusionPogoShared41Kind(k))moving=s.status==0&&!std::strcmp(name,"walk2");
  else if(k==28)moving=!std::strcmp(name,"mine")||!std::strcmp(name,"walk1")||!std::strcmp(name,"landing");
  else if(Gold(k))moving=!std::strcmp(name,"walk")||!std::strcmp(name,"walk2");
- if(!moving||z->mIsEating||z->IsDeadOrDying()){out=0;return true;}
- if(k==112||FusionDrownCatapult343Kind(k)){double delta=0;if(!SourceRootDelta343(FusionDrownCatapultA41Kind(k)?216:k,state,a,b,delta))return false;out=NativeSourceFacingRight41(z)?-delta:delta;return true;}
- if(FusionJackboxJump41Kind(k)){double d=0;if(!SourceRootDelta347(k,state,a,b,d))return false;out=NativeSourceFacingRight41(z)?-d:d;return true;}
- if(k==209){double d=0;if(!SourceRootDeltaLate363(k,state,a,b,d))return false;out=NativeSourceFacingRight41(z)?-d:d;return true;}
- return TryGetFusionHeavy313BRootDelta(k,name,{a.loop,a.seconds},{b.loop,b.seconds},NativeSourceFacingRight41(z),out);
+ const auto authored=[&](double& value){
+  if(k==112||FusionDrownCatapult343Kind(k)){double delta=0;if(!SourceRootDelta343(FusionDrownCatapultA41Kind(k)?216:k,state,a,b,delta))return false;value=NativeSourceFacingRight41(z)?-delta:delta;return true;}
+  if(FusionJackboxJump41Kind(k)){double delta=0;if(!SourceRootDelta347(k,state,a,b,delta))return false;value=NativeSourceFacingRight41(z)?-delta:delta;return true;}
+  if(k==209){double delta=0;if(!SourceRootDeltaLate363(k,state,a,b,delta))return false;value=NativeSourceFacingRight41(z)?-delta:delta;return true;}
+  return TryGetFusionHeavy313BRootDelta(k,name,{a.loop,a.seconds},{b.loop,b.seconds},NativeSourceFacingRight41(z),value);
+ };
+ const bool motor=moving&&!z->mIsEating&&!z->IsDeadOrDying();
+ if(!actualAnimatorX41){if(!motor){out=0;return true;}return authored(out);}
+ double raw=0;const bool sampled=authored(raw);
+ *actualAnimatorX41=sampled?raw:ProvesZeroNativeSourceAnimatorRoot41(z)?0:(std::numeric_limits<double>::quiet_NaN)();
+ // The real motor policy remains separate from the observed Animator value.
+ if(!motor){out=0;return true;}
+ if(!sampled)return false;out=raw;return true;
 }
 bool NativeHeavyZombie313BContact(Zombie* z,NativeHeavyZombie313BState& s,Plant* p,const NativeHeavyZombie313BHooks& h)
 {

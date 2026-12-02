@@ -33,6 +33,11 @@ struct NativeSourceGraph313Hooks
     void (*failed)(Board*,const char*)=nullptr;
     bool (*parametersForLayer361)(Zombie*,uint8_t,FusionSourceGraph313Parameters&)=nullptr;
     bool (*layerActive366)(Zombie*,uint8_t)=nullptr; // Optional actual Animator GameObject activity. // Optional; old shared-parameter path unchanged.
+    // Optional real projection of the already evaluated root delta.
+    bool (*projectAnimatorRootX41)(Zombie*,double authoredDelta,double& sourceWorldX)=nullptr;
+    // Same curve evaluation, but movement may have a separate real motor gate.
+    bool (*rootDeltaAndAnimatorX41)(Zombie*,uint8_t,FusionSourceGraph313Cursor,FusionSourceGraph313Cursor,
+        double& movement,double& sourceWorldX,bool& animatorKnown)=nullptr;
 };
 bool InitializeNativeSourceGraph313(Zombie*,NativeSourceGraph313State&,const NativeSourceGraph313Hooks&);
 bool NativeSourceGraph313ClockTracksReady(Zombie*,const NativeSourceGraph313Hooks&,std::string* error=nullptr);

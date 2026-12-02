@@ -726,6 +726,31 @@ bool FusionAnimation::IsStatic() const { return mImpl && mImpl->isStatic; }
 bool FusionAnimation::HasMasks() const { return mImpl && !mImpl->masks.empty(); }
 const char* FusionAnimation::GetDefaultStateName() const { return mImpl ? mImpl->defaultState.c_str() : nullptr; }
 
+bool FusionAnimation::ProvesZeroAnimatorRootDelta41(const char* baseName,const char* actionName,
+    float actionElapsed,const FusionAnimationDrawOptions* options) const
+{
+    if(!mImpl||(options&&options->restPoseOnly))return false;
+    if(!mImpl->applyRootMotion)return true;
+    const auto absent=[&](const State* state){
+        if(!state)return false;
+        if(state->clip.empty())return true; // Actual null-motion controller state.
+        const auto clip=mImpl->clips.find(state->clip);if(clip==mImpl->clips.end())return false;
+        return std::none_of(clip->second.curves.begin(),clip->second.curves.end(),[&](const Curve& curve){
+            return curve.node==mImpl->root&&curve.kind==CurveKind::Position;
+        });
+    };
+    if(!mImpl->isStatic&&!absent(mImpl->FindState(baseName)))return false;
+    if(options&&options->baseBlend&&!absent(mImpl->FindState(options->baseBlend->outgoingState.c_str())))return false;
+    if(actionName&&actionElapsed>=0&&!absent(mImpl->FindState(actionName)))return false;
+    if(options)for(const auto& extra:options->extraStates){
+        if(!std::isfinite(extra.weight)||extra.weight<0||extra.weight>1)return false;
+        if(extra.weight==0)continue;
+        if(!std::isfinite(extra.elapsedSeconds)||extra.elapsedSeconds<0||!absent(mImpl->FindState(extra.stateName.c_str(),extra.layer)))return false;
+        if(extra.baseBlend&&!absent(mImpl->FindState(extra.baseBlend->outgoingState.c_str(),extra.layer)))return false;
+    }
+    return true;
+}
+
 bool FusionAnimation::Load(LawnApp* app, const std::string& path, std::string& error,
     std::span<const int64_t> validatedParticleComponents)
 {

@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeWaterZombie313.h"
@@ -153,6 +154,7 @@ bool Events(Run& r,Phase phase,FusionZombieClipPosition a,FusionZombieClipPositi
 }
 bool Step(Run& r,FusionZombieClipPosition observed,float speed,bool contact)
 {
+ NativeAnimatorRoot41Update rootMirror(r.z);
  FusionWaterZombie313Clip clip;if(!TryGetFusionWaterZombie313Clip(r.kind,r.s->phase,clip)||observed.loop<r.s->incoming.loop)return false;
  const double span=Span(r.s->incoming,observed,clip);if(!std::isfinite(span)||span<0)return false;
  float rate=float(span/.01),remaining=.01f;
@@ -195,6 +197,7 @@ bool Step(Run& r,FusionZombieClipPosition observed,float speed,bool contact)
   if(!Write(r.z,phase,ib))return false;r.s->incoming=ib;
   if(blending){r.s->previous=ob;r.s->outgoingSourceSeconds=ob.seconds;
    r.s->transitionElapsed=(std::min)(r.s->transitionTotal,r.s->transitionElapsed+dt);}
+  (void)rootMirror.AddSourceWorldX(delta*(r.kind==17||FusionDrown313Kind(r.kind)?1.25:1.35)*r.z->mScaleZombie*(r.s->facingRight?-1:1));
   if(!Motion(r,delta))return false;
   if(blending&&!Events(r,outgoing,oa,ob))return false;if(!Refresh(r))return true;
   if(r.s->phase==phase&&!Events(r,phase,ia,ib))return false;if(!Refresh(r))return true;
@@ -210,7 +213,7 @@ bool Step(Run& r,FusionZombieClipPosition observed,float speed,bool contact)
   if(blending&&r.s->transitionElapsed>=r.s->transitionTotal)ClearBlend(*r.s);
   if(dt==0&&ib.loop==ia.loop&&ib.seconds==ia.seconds&&ob.loop==oa.loop&&ob.seconds==oa.seconds)return false;
  }
- return true;
+ (void)rootMirror.Finish();return true;
 }
 }
 bool NativeWaterZombie313WorldValid(const Board* b,uint16_t kind,int row,std::string* error,bool controlled)

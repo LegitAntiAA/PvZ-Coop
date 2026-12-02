@@ -291,19 +291,20 @@ bool TryGetFusionZombieLimbThresholds(uint16_t kind, int maximumHealth, float& a
     return true;
 }
 
-bool FusionZombieHealthFitsMaximum(float health, int maximumHealth)
+bool FusionZombieHealthFitsMaximum(float health, int maximumHealth, bool sourceOverheal)
 {
     return maximumHealth>=0 && std::isfinite(health) &&
         static_cast<double>(health)>=(std::numeric_limits<int>::min)() &&
-        static_cast<double>(health)<static_cast<double>(maximumHealth)+1.0;
+        static_cast<double>(health)<(sourceOverheal?2147483648.0:static_cast<double>(maximumHealth)+1.0);
 }
 
 bool TryShrinkFusionZombieHealth(uint16_t kind, float health, int maximumHealth, FusionZombieShrinkHealth& output)
 {
-    if (!FindFusionZombieProfile(kind) || !FusionZombieHealthFitsMaximum(health,maximumHealth)) return false;
+    const bool sourceOverheal=kind==241&&FusionUsesSource41Zombie(kind);
+    if (!FindFusionZombieProfile(kind) || !FusionZombieHealthFitsMaximum(health,maximumHealth,sourceOverheal)) return false;
     const float remaining=health>0 ? health*.5f : health;
     const int maximum=health>0 ? maximumHealth/2 : maximumHealth;
-    if (!FusionZombieHealthFitsMaximum(remaining,maximum)) return false;
+    if (!FusionZombieHealthFitsMaximum(remaining,maximum,sourceOverheal)) return false;
     output={remaining,maximum,remaining<=1.f ? 1 : static_cast<int>(std::ceil(static_cast<double>(remaining)))};
     return true;
 }

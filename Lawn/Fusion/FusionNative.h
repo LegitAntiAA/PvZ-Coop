@@ -29,6 +29,7 @@
 #include "FusionSourceWinterMelon957Rules.h"
 #include "FusionSourcePortalPea41Rules.h"
 #include "FusionSourcePumpkin41Rules.h"
+#include "FusionSourceSquashDrone41Rules.h"
 #include "FusionSourceLichen41Rules.h"
 #include "FusionSourceThrower41Rules.h"
 #include "FusionSourceThrower41Validation.h"
@@ -216,6 +217,7 @@ struct NativePlantData
     SourceAttributeClock41 sourceAttribute41;
     int32_t sourceAttributeCount41=0;
     float sourcePumpkinSupplyTimer41=0; // Actual1327 supplyTimer; its own FIFO update owns the timer.
+    float sourceHypnoPumpkinTimer41=0; // Actual967 hypnoTimer, separate from AttributeCountdown.
     float sourceStarGrowWait41=-1;
     SourceChomperDerived41State sourceChomperDerived41;
     SourceUltimateGatling41State sourceUltimateGatling41;
@@ -316,9 +318,12 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
+    if(!std::isfinite(d.sourceHypnoPumpkinTimer41)||d.sourceHypnoPumpkinTimer41<0||d.sourceHypnoPumpkinTimer41>15||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=967)&&d.sourceHypnoPumpkinTimer41!=0))return false;
     if(!SourcePlantAttack41StateValid(s))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
@@ -327,7 +332,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool pumpkin=FusionUsesSource41Plant(d.kind)&&d.kind==1327&&SourcePumpkinTimeline41Valid(d.kind,s.timeline,d.batchShotCount)&&
             SourceShooterParent41Fresh(s.parent)&&!s.baseDamage&&!s.damage;
         const bool peaPumpkin=FusionUsesSource41Plant(d.kind)&&d.kind==1318&&SourcePeaPumpkinTimeline41Valid(s.timeline,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin)return false;
+        const bool drone=FusionUsesSource41Plant(d.kind)&&d.kind==1374&&SourceSquashDrone41TimelineValid(s.policy,s.timeline);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -335,6 +341,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (d.sourceSniper41.shots<0||d.sourceSniper41.shots>5||d.sourceSniper41.angleDegrees!=0))return false;
     for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==52&&(!FusionUsesSource41Plant(d.kind)||d.kind!=995))return false;
     for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==51&&!FusionUsesSource41Plant(d.kind))return false;
+    for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==20&&!FusionUsesSource41Plant(d.kind))return false;
     if(s.portalBalloonRemaining102!=0&&!FusionUsesSource41Plant(d.kind))return false;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&d.kind!=1431)for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
@@ -359,8 +366,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1327)return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318)return neutral&&SourcePeaPumpkinClock41Valid(d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=6;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1374){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1350||d.kind==935)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
-    if(FusionUsesSource41Plant(d.kind)&&FindSourceThrower41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&(d.kind==1491?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14):!d.sourceAttributeCount41);}
+    if(FusionUsesSource41Plant(d.kind)&&FindSourceThrower41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&(d.kind==1411||(d.kind==1491?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14):!d.sourceAttributeCount41));}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1349)return neutral&&SourcePumpkin41ClockValid(1349,d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1413){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1435||d.kind==1436))return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&

@@ -262,6 +262,7 @@ const FusionRecipe kRecipes[] =
     {11, 23, 1277}, // Fusion4.1 source acquisition
     {11, 25, 1213}, // Fusion4.1 source acquisition
     {11, 26, 1399}, // Fusion4.1 source acquisition
+    {11, 28, 1411}, // Fusion4.1 source acquisition
     {11, 29, 1355}, // Fusion4.1 source acquisition
     {11, 31, 1251}, // Fusion4.1 source acquisition
     {11, 32, 1408}, // Fusion4.1 source acquisition
@@ -279,6 +280,7 @@ const FusionRecipe kRecipes[] =
     {13, 16, 1054}, // Squash + Jalapeno -> JalaSquash
     {13, 17, 1063}, // Squash + Caltrop -> SquashSpike
     {13, 18, 1059}, // Squash + TorchWood -> SquashTorch
+    {13, 22, 1374}, // Fusion4.1 source acquisition
     {13, 23, 1441}, // Fusion4.1 source acquisition
     {13, 26, 1378}, // Fusion4.1 source acquisition
     {13, 28, 1363}, // Fusion4.1 source acquisition
@@ -399,6 +401,7 @@ const FusionRecipe kRecipes[] =
     {22, 9, 1273}, // Fusion4.1 source acquisition
     {22, 10, 1276}, // Fusion4.1 source acquisition
     {22, 11, 1275}, // Fusion4.1 source acquisition
+    {22, 13, 1374}, // Fusion4.1 source acquisition
     {22, 20, 1080}, // Blower + Plantern -> LanternBlover
     {22, 21, 1082}, // Blower + Cactus -> CactusBlover
     {22, 23, 1084}, // Blower + StarFruit -> StarBlover
@@ -498,6 +501,7 @@ const FusionRecipe kRecipes[] =
     {27, 1109, 1405}, // Fusion4.1 source acquisition
     {28, 3, 1263}, // Reviewed Fusion4.1 defender acquisition
     {28, 10, 1376}, // Reviewed source4.1 normal-card acquisition
+    {28, 11, 1411}, // Fusion4.1 source acquisition
     {28, 13, 1363}, // Fusion4.1 source acquisition
     {28, 14, 1434}, // Fusion4.1 source acquisition
     {28, 16, 1400}, // Fusion4.1 source acquisition

@@ -70,6 +70,7 @@
 
 namespace LawnFusion
 {
+#include "FusionNativeAnimatorRoot41.inc"
 bool FusionUsesSource41Zombie(int id); // Root-owned admission; never inferred from profile existence.
 namespace
 {
@@ -1476,33 +1477,29 @@ static bool UpdateNativeSourceZombieWalkingCore41(Zombie* zombie)
     FusionZombieClipPosition current;
     if (!cursor || !ReadPosition(body,WalkDuration(data->kind),current)) return true;
     const bool walking=FlatLive(zombie) && !zombie->mIsEating && !zombie->ZombieNotWalking();
-    if (walking && cursor->motionValid && cursor->motionFrameStart==body->mFrameStart &&
-        std::isfinite(zombie->mScaleZombie) && zombie->mScaleZombie>0)
+    const bool motor=walking&&cursor->motionValid;
+    const bool authoredTrack=NativeAnimatorRoot41TrackMatches(zombie,"anim_walk")||NativeAnimatorRoot41TrackMatches(zombie,"anim_walk2")||NativeAnimatorRoot41TrackMatches(zombie,"anim_run");
+    double delta=0;bool sampled=false;
+    if((motor||authoredTrack)&&cursor->motionFrameStart==body->mFrameStart&&std::isfinite(zombie->mScaleZombie)&&zombie->mScaleZombie>0)
     {
-        double delta=0;
         if(FusionSourceIceZombie41Kind(data->kind))
-        {
-            // Cached Ice walk has the exact Pole3 walk2 X keys/slopes, with
-            // root scale1.25, state speed1. Reuse its existing Hermite sampler.
-            if(TryGetFusionDayZombie273RootDelta(3,0,cursor->motion,current,NativeSourceFacingRight41(zombie),
-                (1.25*72.0/1.35)*zombie->mScaleZombie,delta)&&std::isfinite(zombie->mPosX+delta))zombie->mPosX+=float(delta);
-        }
+            sampled=TryGetFusionDayZombie273RootDelta(3,0,cursor->motion,current,NativeSourceFacingRight41(zombie),
+                (1.25*72.0/1.35)*zombie->mScaleZombie,delta);
         else if(FusionSourceFootballClock41(data->kind))
         {
-            // Actual TallNutFootball walk root:6.73->6.2499995 over2s,
-            // linear Hermite slope-.24000025, source root scale1.2.
             if(current.loop>=cursor->motion.loop)
             {
                 const double time=double(current.loop-cursor->motion.loop)*2+current.seconds-cursor->motion.seconds;
                 delta=time*double(6.2499995f-6.73f)/2*1.2*(72.0/1.35)*zombie->mScaleZombie;
                 if(NativeSourceFacingRight41(zombie))delta=-delta;
-                if(time>=0&&std::isfinite(zombie->mPosX+delta))zombie->mPosX+=static_cast<float>(delta);
+                sampled=time>=0&&std::isfinite(delta);
             }
         }
-        else if (TryGetFusionZombieRootDelta(MotionKind(*data),WalkCurve2(*data),
-            cursor->motion,current,NativeSourceFacingRight41(zombie),delta,(data->kind==98?.35*72.0/1.35:data->kind==258?.37*72.0/1.35:FusionSourceElephant41Kind(data->kind)?.25*72.0/1.35:FusionSourcePickaxe41Kind(data->kind)?1.25*72.0/1.35:(data->kind==4||data->kind==97)?.30*72.0/1.35:kRootPixels)*zombie->mScaleZombie) &&
-            std::isfinite(zombie->mPosX+delta)) zombie->mPosX+=static_cast<float>(delta);
+        else sampled=TryGetFusionZombieRootDelta(MotionKind(*data),WalkCurve2(*data),
+            cursor->motion,current,NativeSourceFacingRight41(zombie),delta,(data->kind==98?.35*72.0/1.35:data->kind==258?.37*72.0/1.35:FusionSourceElephant41Kind(data->kind)?.25*72.0/1.35:FusionSourcePickaxe41Kind(data->kind)?1.25*72.0/1.35:(data->kind==4||data->kind==97)?.30*72.0/1.35:kRootPixels)*zombie->mScaleZombie);
+        if(motor&&sampled&&std::isfinite(zombie->mPosX+delta))zombie->mPosX+=static_cast<float>(delta);
     }
+    PublishNativeAnimatorRootPixels41(zombie,delta,sampled);
     // Consume even stopped spans: restoring movement cannot replay frozen or
     // eating motion. UpdateZombiePosition retains native row/Y/edge handling.
     cursor->motion=current; cursor->motionFrameStart=body->mFrameStart; cursor->motionValid=walking;

@@ -1,5 +1,7 @@
 #include "FusionNativeEffects269.h"
 #include "FusionNativeSourceSignal41.h"
+#include "FusionSourceSquash41Rules.h"
+#include "FusionSourceSquashDrone41Rules.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionSourceZombieDamageEvent41Rules.h"
 #include "FusionNativeSpruce41.h"
@@ -582,5 +584,7 @@ void UpdateNativeSourceCrater41(GridItem*g){
  }
  for(auto ref:hits){if(!world.Same())return;if((z=world.Resolve(ref)))SetNativeSourceEmbered41(z,false);}
 }
+
+#include "FusionSourceSquashDrone41.inc"
 
 }

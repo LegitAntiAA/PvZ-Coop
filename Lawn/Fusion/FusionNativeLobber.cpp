@@ -2,6 +2,7 @@
 #include "FusionNativeAttributeClock41.h"
 #include "FusionSourceWinterMelon41Rules.h"
 #include "FusionSourceThrower41Rules.h"
+#include "FusionSourceThrowerEmission41Rules.h"
 #include "FusionPlantAttack41Timeline.h"
 #include "FusionNativeKinematics41.h"
 #include "FusionNativeBase41Bridge.h"
@@ -185,7 +186,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     const bool kernel41=source41&&FindGeneratedKernel41(kind);
     const bool generated41=source41&&FindGeneratedLobber41(kind);
     const bool ordinary41=source41&&FusionSource41LobberProjectile(kind);
-    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=176&&kind!=186&&kind!=59)||variant||damage<0||!NativeSourceDamage41WorldSupported(board)||
+    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
         !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||(launch.accelerationY<0||(launch.accelerationY==0&&!(kind==59&&(fromType==-1||fromType==1343))))||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
@@ -251,6 +252,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 }
 #include "FusionSourceWinterMelon957_41.inc"
 #include "FusionSourceThrower8_41.inc"
+#include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,int fromType)
 {
@@ -625,7 +627,7 @@ bool FireNativeLobberProjectile(Plant* plant)
             // UniqueEffect627060 captures live butterP (2 or4 from actual Pot)
             // in the existing child chance projection; no Source/legacy alias.
             born->effectVariant=GetNativeDefenderCornDenominator(plant,4)==2?1:0;
-            if(RandRangeInt(0,99)<42){GetNativePlantData(plant)->sourceAttack41.countdown=.1f;plant->mLaunchCounter=10;}
+            if(RandRangeInt(0,99)<42)plant->mLaunchCounter=10;
         }
         bullet=*born;
         if(aim.targetPlant)context->lobberPlantTargets[board->mProjectiles.DataArrayGetID(projectile)]=aim.targetGeneration;

@@ -11,6 +11,7 @@
 #include "FusionSourceCannon41Rules.h"
 #include "FusionSplitShooterRules.h"
 #include "FusionSourceWindLobber41Rules.h"
+#include "FusionSourceThrowerEmission41Rules.h"
 namespace LawnFusion {
 inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
@@ -26,7 +27,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
     if(from==1208&&k==114)return true;
-    if((from==1343||from==1363||from==1375||from==1439||from==1378||from==1491||from==1210)&&k==59)return true;
+    if(k==59&&FindSourceThrowerEmission41(uint16_t(from)))return true;
     if(from==1439&&k==52)return true;
     if(SourceWindLobber41Payload(from,k))return true;
     if((from==965||from==959)&&k==181)return true;

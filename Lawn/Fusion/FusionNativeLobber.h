@@ -31,6 +31,8 @@ bool UpdateNativeSourceThrower8_41(Plant*);
 bool RestoreNativeSourceThrower8_41AttackClock(Plant*);
 bool RefreshNativeSourceThrower8_41PotEffect(Plant*);
 Projectile* ShootNativeSourceThrower8_41(Plant*,bool alternate=false);
+Projectile* PublicShootNativeSourceThrower41(Plant*); // Actual virtual Shoot1 only; no parent/Event5/Active gate.
+void NativeSourceDoomCorn1411ZombieEvent2(Zombie*); // Once at genuine Event2, before effects/actions disappear.
 void FastShootNativeSourceIceCabbage1375_41(Plant*);
 bool CanEmitNativeSourceLobberCopy41(Board*,uint16_t kind,int report,int damage,bool enhanced=false,uint8_t status=0);
 Projectile* EmitNativeSourceLobberCopy41(Board*,int row,float baseline,const FusionLobberLaunch&,uint16_t kind,int damage,int report,bool enhanced=false,uint8_t status=0);

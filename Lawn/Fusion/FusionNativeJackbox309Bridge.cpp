@@ -349,6 +349,10 @@ const NativeJackbox300Hooks& GetNativeJackbox309Hooks()
         NativeJackbox300Hooks h;h.stateFor=[](Zombie* z){return EditNativeJackbox309(z);};h.input=Input;
         h.randomInt=RandomInt;h.randomFloat=RandomFloat;h.preflight=Prepare;h.canPlayLoop=LoopAllowed;
         h.audio=Audio;h.sound=Sound;h.bite=NativeClockOnlyZombieBite309;h.moveRootDelta=Motion;
+        h.projectAnimatorRootX41=[](Zombie*z,double delta,double& out){
+            out=delta*1.2*z->mScaleZombie*(NativeSourceFacingRight41(z)?-1:1);
+            return std::isfinite(out);
+        };
         h.explode=[](Board* b,const NativeJackbox300Explosion& e){return Explode(b,e);};h.retire=Retire;h.moveChildToTargetRow=MoveChild;h.armorFall=Armor;h.failed=Failed;return h;
     }();return hooks;
 }

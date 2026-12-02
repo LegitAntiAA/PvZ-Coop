@@ -1,3 +1,4 @@
+#include "FusionNativeAnimatorRoot41.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeDryGround353.h"
 #include "FusionNativeNightZombie281.h"
@@ -222,7 +223,7 @@ bool TransitionDue(const NativeNightZombie281State& s,FusionZombieClipPosition a
  return true; // wait is the fraction of the forecast span, converted by caller.
 }
 bool ApplyMotion(Zombie* z,const NativeNightZombie281State& s,FusionZombieClipPosition ia,FusionZombieClipPosition ib,
- FusionZombieClipPosition oa,FusionZombieClipPosition ob,float elapsedAfter)
+ FusionZombieClipPosition oa,FusionZombieClipPosition ob,float elapsedAfter,NativeAnimatorRoot41Update& rootMirror)
 {
  const bool flipped=NativeSourceFacingRight41(z);const double scale=.31*kFusionBasePixelsX*z->mScaleZombie;
  if(!std::isfinite(scale)||scale<0)return false;
@@ -232,11 +233,13 @@ bool ApplyMotion(Zombie* z,const NativeNightZombie281State& s,FusionZombieClipPo
     elapsedAfter/s.transitionTotal,flipped,scale,dx):
   TryGetFusionNightZombie281RootDelta(s.phase,ia,ib,flipped,scale,dx);
  if(!okay||!std::isfinite(z->mPosX+dx))return false;
+ (void)rootMirror.AddNativePixelsX(dx);
  z->mPosX+=float(dx);z->mX=int(z->mPosX);return true;
 }
 bool Step(Zombie* z,NativeNightZombie281State& s,FusionZombieClipPosition observed,float animatorSpeed,
  const NativeNightZombie281Hooks& h)
 {
+ NativeAnimatorRoot41Update rootMirror(z);
  // Existing native fixed gameplay update is .01s, not a new wall clock. Read
  // the actual body span first. Callback-boundary sampling temporarily projects
  // that same span onto the real body; a phase change rebases only its remainder.
@@ -289,7 +292,7 @@ bool Step(Zombie* z,NativeNightZombie281State& s,FusionZombieClipPosition observ
   if(s.transitionTotal>0&&dt==outgoingEventWait&&!TryGetFusionJackson281NextEvent(s.outgoing,oa,ob))return false;
   if(due&&dt==transitionWait)ib=transitionAt;
   const float nextElapsed=s.transitionTotal>0?(std::min)(s.transitionTotal,s.transitionElapsed+dt):0;
-  if(!WriteClock(z,s.phase,ib)||!ApplyMotion(z,s,ia,ib,oa,ob,nextElapsed))return false;
+  if(!WriteClock(z,s.phase,ib)||!ApplyMotion(z,s,ia,ib,oa,ob,nextElapsed,rootMirror))return false;
   s.eventPosition=ib;
   if(s.transitionTotal>0)
   {
@@ -332,7 +335,7 @@ bool Step(Zombie* z,NativeNightZombie281State& s,FusionZombieClipPosition observ
  {
   if(!WriteClock(z,s.phase,s.eventPosition))return false;
  }
- return true;
+ (void)rootMirror.Finish();return true;
 }
 }
 bool NativeNightZombie281StateValid(const NativeNightZombie281State& s)

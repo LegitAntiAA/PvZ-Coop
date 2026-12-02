@@ -68,7 +68,7 @@ bool UpdateNativeHeavyZombie313B(Zombie*,NativeHeavyZombie313BState&,const Nativ
 bool GetNativeHeavyZombie313BParameters(Zombie*,NativeHeavyZombie313BState&,const NativeHeavyZombie313BHooks&,FusionSourceGraph313Parameters&);
 bool DispatchNativeHeavyZombie313BEvent(Zombie*,NativeHeavyZombie313BState&,FusionSourceGraph313Event,int32_t,const NativeHeavyZombie313BHooks&);
 bool PreflightNativeHeavyZombie313BEvent(Zombie*,const NativeHeavyZombie313BState&,FusionSourceGraph313Event,const NativeHeavyZombie313BHooks&,std::string* error=nullptr);
-bool RootDeltaNativeHeavyZombie313B(Zombie*,const NativeHeavyZombie313BState&,uint8_t sourceState,FusionSourceGraph313Cursor,FusionSourceGraph313Cursor,double&);
+bool RootDeltaNativeHeavyZombie313B(Zombie*,const NativeHeavyZombie313BState&,uint8_t sourceState,FusionSourceGraph313Cursor,FusionSourceGraph313Cursor,double&,double* actualAnimatorX41=nullptr);
 bool BeginNativeHeavyZombie313BDeath(Zombie*,NativeHeavyZombie313BState&,const NativeHeavyZombie313BHooks&);
 bool NativeHeavyZombie313BContact(Zombie*,NativeHeavyZombie313BState&,Plant*,const NativeHeavyZombie313BHooks&);
 bool NativeHeavyZombie313BLoseLadder(Zombie*,NativeHeavyZombie313BState&,const NativeHeavyZombie313BHooks&);

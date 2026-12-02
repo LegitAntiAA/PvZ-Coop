@@ -2,6 +2,7 @@
 #include "FusionSourceGraph313.h"
 #include "FusionSourcePumpkinAttack41Rules.h"
 #include "FusionSourcePeaPumpkin41Rules.h"
+#include "FusionSourceSquashDrone41Rules.h"
 #include <algorithm>
 #include <cmath>
 namespace LawnFusion
@@ -73,6 +74,7 @@ bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy p,const SourceAttackT
     }
     if(t.shoot2Queued)return false;
     if(t.ready&&SourcePeaPumpkinPhase41(t.phase))return SourcePeaPumpkinTimeline41Structural(p,t);
+    if(t.ready&&SourceSquashDrone41Phase(t.phase))return SourceSquashDrone41TimelineValid(p,t);
     if(t.ready&&SourcePumpkinPhase41(t.phase))return SourcePumpkinTimeline41Structural(p,t);
     if(!t.ready)return t.phase==Phase::Idle&&!t.loops&&t.seconds==0&&!t.shootQueued&&!t.nearZombie&&!t.shotConsumed&&
         !t.blending&&t.outgoing==Phase::Idle&&!t.outgoingLoops&&t.outgoingSeconds==0&&t.fadeElapsed==0&&t.fadeDuration==0;
