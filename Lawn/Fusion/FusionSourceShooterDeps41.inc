@@ -8,7 +8,7 @@ bool SourceRay41(std::span<const MiasmaPoint41> points,float x,float y,double li
 }
 bool LaserNpcRay41(Zombie*z,float x,float y,float length,float& hitX)
 {
- std::array<MiasmaPoint41,8> points{};uint8_t n=0;bool active=false;if(!QueryNativeMiasmaRootCollider41(z,points,n,active)||!active)return false;double distance=0;
+ std::array<MiasmaPoint41,8> points{};uint8_t n=0;bool active=false;if(!QueryNativeSourceRawRootCollider41(z,points,n,active)||!active)return false;double distance=0;
  if(!SourceRay41({points.data(),n},x,y,length*float(kFusionBasePixelsX),distance))return false;hitX=x+float(distance);return true;
 }
 bool LaserLens41(Plant*p,float x,float y,float length,double& distance)

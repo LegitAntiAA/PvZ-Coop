@@ -220,7 +220,8 @@ bool UpdateShooter33_41(Plant*p)
 }
 bool IsNativeSourceShooter33Plant41(const Plant*p){return Shooter33Plant41(p);}
 bool InvokeNativeSourceShooter33AnimShoot2_41(Plant*p,Projectile*&returned)
-{returned=nullptr;return Shooter33Plant41(p)&&Shooter33AnimShoot41(p,returned,true);}
+{
+ if(IsNativeSourceCactus4_41Plant(p))return InvokeNativeSourceCactus4AnimShoot2_41(p,returned);returned=nullptr;return Shooter33Plant41(p)&&Shooter33AnimShoot41(p,returned,true);}
 bool SetNativeSourceMagicSnowUpgrade1021_41(Board*b)
 {
  if(!b||!b->mApp||b->mApp->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(b))return false;

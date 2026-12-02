@@ -3,6 +3,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeWater268.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
+#include "FusionSourceCactus4_41Rules.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeLobber.h"
 #include "FusionNativeProjectileMetadata.h"
@@ -62,7 +63,8 @@ bool Host(const Plant* p)
 // Kept in Water268 so legacy homing/star callers retain their existing path.
 bool Outside(const Projectile* p);
 bool SourceTrack41(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&
+{const auto* d=GetNativeProjectileData(p);if(d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
+  (d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0)return true;return d&&d->sourceRevision41&&
  (d->kind==34||d->kind==198||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
  ((d->sourceMovingWay41==3&&d->specialType==6)||(d->kind==37&&d->sourceMovingWay41==5&&d->specialType==7)||
  ((d->kind==37||d->kind==234)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0));}
@@ -114,6 +116,8 @@ bool SourceTrackTouches41(Projectile* p,Zombie* z)
  case198:ox=-.19405252;oy=.005925268;w=.85175836;h=.1974452;break;
  case34:ox=-.19405252;oy=.005925268;w=.4993149;h=.15268683;break;
  case35:ox=-.19679368;w=.41355503;h=.16953081;break;
+ case38:case106:ox=-.114749774;oy=-4.4703484e-8;w=.28635082;h=.16374153;break;
+ case47:
  case234:
  case37:ox=-.015957542;oy=-4.4703484e-8;w=.26838857;h=.16374153;break;
  default:return false;}
@@ -125,7 +129,7 @@ bool SourceTrackTouches41(Projectile* p,Zombie* z)
   const double x=(ox+q[0]*w*.5)*1.7,y=(oy+q[1]*h*.5)*1.7;
   box[i++]={float(p->mPosX+20+(c*x-s*y)*kFusionBasePixelsX),float(p->mPosY+20-(s*x+c*y)*py)};}
  std::array<MiasmaPoint41,8> polygon;uint8_t n=0;bool enabled=false;
- if(!QueryNativeMiasmaRootCollider41(z,polygon,n,enabled)||!enabled||n<3)return false;
+ if(!(SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)?QueryNativeSourceRawRootCollider41(z,polygon,n,enabled):QueryNativeMiasmaRootCollider41(z,polygon,n,enabled))||!enabled||n<3)return false;
  // Convex source root Polygon/Box SAT, in actual native anisotropic axes.
  const auto separated=[](std::span<const MiasmaPoint41> a,std::span<const MiasmaPoint41> b){
   for(size_t j=0;j<a.size();++j){const auto p=a[j],q=a[(j+1)%a.size()];const double nx=q.y-p.y,ny=p.x-q.x;
@@ -141,9 +145,11 @@ struct SourceTrackKey41 {
  bool Same()const{return app&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;}
  Projectile* P()const{if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&!p->mDead&&p->mNetId==id?p:nullptr;}
 };
+#include "FusionSourceCactus4Projectiles41.inc"
 bool SourceTrackImpact41(Projectile* p,Zombie* z)
 {
  if(!SourceTrack41(p))return false;
+ if(Cactus4ProjectileHit41(p,z))return true;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  if(z&&!SourceTrackCanHit41(p,z))return true;
  const auto data=*GetNativeProjectileData(p);if(data.hitLatched)return true;
@@ -226,6 +232,11 @@ bool UpdateSourceTrack41(Projectile* p)
    const auto zid=key.board->mZombies.DataArrayGetID(z);
    if(RememberFusionRollingHit(GetNativeContext(key.board)->rollingHits,key.uid,zid))entered.push_back(zid);}
   for(auto zid:entered){if(!(p=key.P()))return true;z=key.board->mZombies.DataArrayTryToGet(zid);if(z)SourceIceCactusImpact41(p,z);}
+ }else if(Cactus4Projectile41(p)){
+  SourceTrackKey41 key(p);std::vector<std::pair<uint32_t,uint32_t>> contacts;Zombie*z=nullptr;
+  while(key.board->IterateZombies(z))if(SourceTrackCanHit41(p,z)&&SourceTrackTouches41(p,z))contacts.emplace_back(key.board->mZombies.DataArrayGetID(z),GetNativeSourceZombieData(z)->instanceToken);
+  for(auto[uid,token]:contacts){if(!(p=key.P()))return true;z=key.board->mZombies.DataArrayTryToGet(uid);const auto*zd=GetNativeSourceZombieData(z);
+   if(z&&zd&&zd->instanceToken==token)(void)Cactus4ProjectileHit41(p,z);}
  }else{Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))if(SourceTrackCanHit41(p,z)&&SourceTrackTouches41(p,z))return SourceTrackImpact41(p,z);}
  return true;
 }
@@ -512,6 +523,20 @@ Projectile* CreateNativeSourceGoldIce34_41(Board*b,int row,int raw,float x,float
  // Source SetBullet then explicit Damage/fromType/target setters. Generic34
  // already accepts actual raw values; this continuation owns no live Plant.
  if(!AttachNativeProjectile(b,p,data)){p->Die();return nullptr;}return p;
+}
+Projectile* CreateNativeSourceCactus4Projectile41(Plant*p,uint16_t kind,int raw,float x,float y,uint8_t way,int maxHits)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!Host(p)||!SourceCactus4ProjectileOrigin41(d->kind,kind)||
+  !NativeSourcePlantDamage41WorldSupported(p->mBoard)||(way!=0&&way!=4)||raw<0||!std::isfinite(x+y)||
+  maxHits!=(kind==38?3:1)||!EnsureNativeProjectileVisuals(p->mBoard,kind)||p->mBoard->mProjectiles.mSize>=p->mBoard->mProjectiles.mMaxSize)return nullptr;
+ NativeProjectileData shot;shot.kind=kind;shot.damage=raw;
+ if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
+ shot.sourcePierceMaxHits41=maxHits;if(!NativeProjectileMetadataValid(shot,PROJECTILE_SPIKE,MOTION_STRAIGHT))return nullptr;
+ auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_SPIKE);if(!q)return nullptr;
+ q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;
+ q->mVelX=float(shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);q->mVelY=0;q->mRotation=q->mRotationSpeed=0;
+ q->mShadowY=y+float(.7*GetNativeFusionPixelsY(p->mBoard));q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+ if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
 }
 Projectile* SpawnNativeSourceCactus41(Plant* p,float x,float y,int raw,bool high)
 {
@@ -983,6 +1008,15 @@ bool IsNativeWater268Projectile(const Projectile* p)
 bool GetNativeWater268ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {
     if(!IsNativeWater268Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
+    if(Cactus4Projectile41(p)){
+        const bool lantern=d->kind==38||d->kind==106;const double ox=lantern?-.114749774:-.015957542,oy=-4.4703484e-8;
+        const double w=lantern?.28635082:.26838857,h=.16374153,py=GetNativeFusionPixelsY(p->mBoard),c=std::cos(p->mRotation),s=std::sin(p->mRotation);
+        double l=1e30,t=1e30,right=-1e30,bottom=-1e30;constexpr double signs[][2]={{-1,-1},{1,-1},{1,1},{-1,1}};
+        for(auto&q:signs){const double x=(ox+q[0]*w*.5)*1.7,y=(oy+q[1]*h*.5)*1.7;
+            const double px=p->mPosX+20+(c*x-s*y)*kFusionBasePixelsX,yy=p->mPosY+20-(s*x+c*y)*py;
+            l=(std::min)(l,px);right=(std::max)(right,px);t=(std::min)(t,yy);bottom=(std::max)(bottom,yy);}
+        out=Sexy::Rect(int(std::floor(l)),int(std::floor(t)),int(std::ceil(right-l)),int(std::ceil(bottom-t)));return true;
+    }
     if(!TryMakeFusionWater268ProjectileRect(d->kind==234?37:d->kind==115?32:d->kind,p->mPosX+20,p->mPosY+20,p->mRotation,GetNativeFusionPixelsY(p->mBoard),r))return false;
     out=Sexy::Rect(int(std::floor(r.x)),int(std::floor(r.y)),int(std::ceil(r.width)),int(std::ceil(r.height)));return true;
 }

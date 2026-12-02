@@ -894,14 +894,14 @@ PlantPackage{1483,"plant-source41-1483","portrait-source41-1483"},
             PlantPackage{9,"batch-9","portrait-batch-9"},
             PlantPackage{1024,"batch-1024","portrait-batch-1024"},
             PlantPackage{1025,"batch-1025","portrait-batch-1025"},
-            PlantPackage{21,"plant-source41-21","portrait-source41-21",false},
+            PlantPackage{21,"plant-source41-21","portrait-source41-21"},
             PlantPackage{23,"plant-source41-23","portrait-source41-23"},
 PlantPackage{1117,"plant-source41-1117","portrait-source41-1117"},
 PlantPackage{1118,"plant-source41-1118","portrait-source41-1118"},
 PlantPackage{1119,"plant-source41-1119","portrait-source41-1119"},
 PlantPackage{1149,"plant-source41-1149","portrait-source41-1149"},
 PlantPackage{1126,"plant-source41-1126","portrait-source41-1126"},
-PlantPackage{1079,"batch-1079","portrait-batch-1079"},
+PlantPackage{1079,"plant-source41-1079","portrait-source41-1079",true},
 PlantPackage{1081,"plant-source41-1081","portrait-source41-1081",true},
 PlantPackage{1159,"plant-source41-1159","portrait-source41-1159"},
 PlantPackage{1160,"plant-source41-1160","portrait-source41-1160"},
@@ -935,7 +935,7 @@ PlantPackage{1158,"plant-source41-1158","portrait-source41-1158"},
 PlantPackage{1007,"plant-source41-1007","portrait-source41-1007"},
 PlantPackage{919,"plant-source41-919","portrait-source41-919"},
 PlantPackage{902,"batch-902","portrait-batch-902"},
-PlantPackage{1103,"batch-1103","portrait-batch-1103"},
+PlantPackage{1103,"plant-source41-1103","portrait-source41-1103"},
 PlantPackage{927,"batch-927","portrait-batch-927"},
 PlantPackage{904,"batch-904","portrait-batch-904"},
 PlantPackage{1047,"batch-1047","portrait-batch-1047"},
@@ -991,6 +991,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{106,"projectile-source41-106","idle",0.0f},
 ProjectilePackage{198,"projectile-source41-198","idle",0.0f},
 ProjectilePackage{152,"projectile-source41-152","idle",0.0f},
 ProjectilePackage{262,"projectile-source41-262","idle",0.0f},
@@ -1102,7 +1103,7 @@ ProjectilePackage{3,"projectile-source41-3","idle",0.0f},
 ProjectilePackage{4,"projectile-source41-4","r",0.0f},
 ProjectilePackage{5,"projectile-source41-5","r",0.0f},
 ProjectilePackage{23,"projectile-source41-23","idle",0.0f},
-ProjectilePackage{38,"projectile-batch-38","idle",0.0f},
+ProjectilePackage{38,"projectile-source41-38","idle",0.0f},
 ProjectilePackage{40,"projectile-source41-40","idle",0.0f},
 ProjectilePackage{61,"projectile-source41-61","idle",0.0f},
 ProjectilePackage{62,"projectile-source41-62","idle",0.0f},
@@ -1114,7 +1115,7 @@ ProjectilePackage{86,"projectile-source41-86","idle",0.0f},
 ProjectilePackage{100,"projectile-batch-100","idle",0.0f},
 ProjectilePackage{7,"projectile-source41-7","idle",0.0f},
 ProjectilePackage{36,"projectile-batch-36","idle",0.0f},
-ProjectilePackage{47,"projectile-batch-47","idle",0.0f},
+ProjectilePackage{47,"projectile-source41-47","idle",0.0f},
 ProjectilePackage{101,"projectile-source41-101","idle",0.0f},
 ProjectilePackage{58,"projectile-source41-58","idle",0.0f},
 ProjectilePackage{59,"projectile-source41-59","idle",0.0f},
@@ -2612,6 +2613,11 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))if(!LawnNet::NetSourceSound284Ready(mImpl->app,87))throw std::runtime_error("Source41 Blover sound87 unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceCactus4Kind41(kind)){
+            for(uint16_t payload:kind==1079?std::initializer_list<uint16_t>{38,106}:kind==1103?std::initializer_list<uint16_t>{47}:std::initializer_list<uint16_t>{37})
+                if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,payload))throw std::runtime_error("Source Cactus projectile resource unavailable");
+            for(uint16_t sound:{0,1,2,3,4,12,13,14,15,80,83})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source Cactus sound unavailable");
+        }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&kind==243){
             for(uint16_t payload:{0,9,15,21,24,28,37,39,55,59,60,86,25,26,27})
                 if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,payload))throw std::runtime_error("source243 complete projectile closure unavailable");
@@ -3285,7 +3291,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3518,6 +3524,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             out.baseState=phase.state;out.baseSeconds=phase.seconds;
             if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         }
+    }
+    if(IsNativeSourceCactus4_41Plant(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceCactus4_41Pose(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        // LanternShine is a real ParticleSystem emission module. Its pure PS
+        // renderer is deferred; the captured active bit never draws another FX.
     }
     if(IsNativeSourceShooterGrowth3_41Plant(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;bool additive=false;float weight=1;

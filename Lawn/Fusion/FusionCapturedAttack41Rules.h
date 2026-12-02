@@ -22,6 +22,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
+    if(k==38||k==47||k==106)return true;
     if(SourceHamburger243Payload41(k))return true;
     if(SourceSpruce41Projectile(k))return true;
     if(k==261||k==262||k==240||k==164||k==50||k==182||k==130||k==131||k==20||k==180||k==114||k==129||k==171||k==207||k==208||k==210)return true;
@@ -31,6 +32,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
+    if(SourceCactus4ProjectileOrigin41(from,k))return true;
     if(from==1170&&k==92)return true;
     if(from==243)return SourceHamburger243Payload41(k);
     if((from==365&&k==164)||(from==368&&k==7)||(from==353&&k==39)||(from==362&&k==9)||(from==350&&k==8)||(from==352&&k==3)||(from==358&&(k==10||k==50)))return true;

@@ -161,6 +161,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.U32(v.instanceToken);
     io.U32(v.batchShotCount); io.U16(v.batchRageTicks); io.U16(v.batchBagCount); io.U8(v.batchMode);
     if(v.kind==1064){io.F32(v.sourceThreeSpikeShootTimer41);io.F32(v.sourceThreeSpikeExtraTimer41);}
+    if(FusionUsesSource41Plant(v.kind)&&SourceCactus4Kind41(v.kind)){io.Bool(v.sourceCactus4_41.rise);if(v.kind==1079)io.Bool(v.sourceCactus4_41.lanternGlow);}
+    if(!SourceCactus4_41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourceCactus4_41))io.valid=false;
     if(v.kind==1076){io.I32(v.sourceShooterGrowLevel1076_41);io.Bool(v.sourceShooterGrowQueued1076_41);}
     if(v.kind==996){io.I32(v.sourceThisCount996_41);io.I32(v.sourceCurrentCount996_41);io.I32(v.sourceRestCount996_41);}
     if(v.kind==42||v.kind==1467||v.kind==1469)io.F32(v.sourceSwordAttackRange41);
@@ -252,7 +254,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
       if(layer.events>65535)io.valid=false;
@@ -613,6 +615,7 @@ template <typename IO> void Fields(IO& io,NativeWorld269BeamState& v)
 {
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U32(v.ownerToken);
     io.F32(v.startX);io.F32(v.startY);io.F32(v.endX);io.F32(v.endY);io.F32(v.width);io.I32(v.sortingRow);io.I32(v.ageTicks);
+    io.U8(v.sourceLaserStyle41);if(v.sourceLaserStyle41>1)io.F32(v.sourceLaserFraction41);else if(v.sourceLaserFraction41!=1)io.valid=false;
 }
 template<class IO> void Fields(IO& io,NativeWorld269Miasma41State& v)
 {io.U32(v.instanceToken);io.I32(v.ageTicks);io.F32(v.pulseRemaining);io.F32(v.lifeSeconds);io.U8(v.mode);io.F32(v.range);io.F32(v.damageMultiplier);io.F32(v.directionX);io.F32(v.directionY);}
@@ -1093,6 +1096,11 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                 if(!SourceSniperLeaves309SecondaryValid41(v.sourceSniperLeaves41.secondary,v.sourceSniperLeaves41.secondaryEvents))return false;
                 if(v.waterTargetId&&!std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&z){return z.id==v.waterTargetId&&z.data==v.waterTargetToken;}))return false;
             }
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&SourceCactus4Kind41(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!SourceCactus4Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount)||
+               !SourceCactus4_41FieldsValid(v.kind,true,v.sourceCactus4_41)||v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&SourceLanternPea41Kind(v.kind)){

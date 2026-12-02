@@ -218,15 +218,18 @@ bool GetNativeLaser269Segment(const Plant* p,unsigned index,float& x,float& y,fl
 }
 bool IsNativeWorld269Beam(const Projectile* p){return p&&IsNativeFusionBoard(p->mBoard)&&GetNativeWorld269BeamState(p);}
 bool UpdateNativeWorld269Beam(Projectile* p)
-{if(!IsNativeWorld269Beam(p))return false;if(Host(p)&&FusionPrism269Expired(p->mProjectileAge))p->Die();return true;}
+{if(!IsNativeWorld269Beam(p))return false;const auto*s=GetNativeWorld269BeamState(p);if(Host(p)&&(s->sourceLaserStyle41?p->mProjectileAge>=30:FusionPrism269Expired(p->mProjectileAge)))p->Die();return true;}
 bool DrawNativeWorld269Beam(Sexy::Graphics* g,Projectile* p)
 {
-    const auto* s=GetNativeWorld269BeamState(p);if(!g||!s)return false;const float alpha=FusionPrism269Alpha(p->mProjectileAge);if(alpha<=0)return true;
+    const auto* s=GetNativeWorld269BeamState(p);if(!g||!s)return false;const float alpha=s->sourceLaserStyle41?(std::max)(0.f,1.f-float(p->mProjectileAge)/30.f):FusionPrism269Alpha(p->mProjectileAge);if(alpha<=0)return true;
     // Serialized PrismLine width=.2, two RGBA gradient keys. CPU ribbon keeps
     // source geometry/color; URP material bloom/MSAA remain a visual limit.
     const double dx=s->endX-s->startX,dy=s->endY-s->startY,py=GetNativeFusionPixelsY(p->mBoard),len=std::hypot(dx/kFusionBasePixelsX,dy/py);if(len<=1e-6)return true;
     const double half=s->width*.5,nx=-(dy/py)/len*half*kFusionBasePixelsX,ny=(dx/kFusionBasePixelsX)/len*half*py;
-    g->PushState();for(int i=0;i<16;++i){const double t0=i/16.,t1=(i+1)/16.;Sexy::Point pts[4]={{int(s->startX+dx*t0+nx),int(s->startY+dy*t0+ny)},{int(s->startX+dx*t1+nx),int(s->startY+dy*t1+ny)},{int(s->startX+dx*t1-nx),int(s->startY+dy*t1-ny)},{int(s->startX+dx*t0-nx),int(s->startY+dy*t0-ny)}};const double t=(t0+t1)*.5;g->SetColor(Sexy::Color(255,int(255*(.9701796+(.96862745-.9701796)*t)),int(255*(.6650944+(.6666667-.6650944)*t)),int(alpha*255)));g->PolyFillAA(pts,4,true);}g->PopState();return true;
+    g->PushState();for(int i=0;i<16;++i){const double t0=i/16.,t1=(i+1)/16.;Sexy::Point pts[4]={{int(s->startX+dx*t0+nx),int(s->startY+dy*t0+ny)},{int(s->startX+dx*t1+nx),int(s->startY+dy*t1+ny)},{int(s->startX+dx*t1-nx),int(s->startY+dy*t1-ny)},{int(s->startX+dx*t0-nx),int(s->startY+dy*t0-ny)}};const double t=(t0+t1)*.5;if(s->sourceLaserStyle41){
+        const double mix=s->sourceLaserStyle41==1?0.:std::clamp((t-(s->sourceLaserFraction41-.1))/.2,0.,1.);
+        const double red=s->sourceLaserStyle41==3?.5:0.;g->SetColor(Sexy::Color(int(255*(1.-mix+red*mix)),int(255*(1.-mix)),255,int(alpha*255)));
+    }else g->SetColor(Sexy::Color(255,int(255*(.9701796+(.96862745-.9701796)*t)),int(255*(.6650944+(.6666667-.6650944)*t)),int(alpha*255)));g->PolyFillAA(pts,4,true);}g->PopState();return true;
 }
 
 const NativeWorld269Miasma41State* GetNativeWorld269Miasma41(const Projectile* p)

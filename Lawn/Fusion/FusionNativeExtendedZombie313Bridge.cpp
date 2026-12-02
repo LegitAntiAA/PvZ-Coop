@@ -158,7 +158,7 @@ bool Resources(Board* b,uint16_t kind,std::string* e)
     if(kind==213)effects={11};
     if(kind==25||kind==29)sounds={77,86};
     if(FusionSourceKirovA41Kind(kind)){effects={34,41};sounds={3,4,43,83};if(kind==328){const uint16_t children[]={206};if(!EnsureNativeSourceZombieClosure280(b,children,e))return false;}}
-    if(kind==26){effects={34,41};sounds={3,4,43,76,92};}
+    if(kind==26){effects={34,41};sounds={3,4,43,76,83,92};}
     for(auto k:effects)if(!FxReady(b,k,e))return false;for(auto k:sounds)if(!LawnNet::NetSourceSound284Ready(b->mApp,k))return Reject("Extended313 genuine source sound unavailable.",e);
     Zombie* z=nullptr;while(b->IterateZombies(z))if(!z->mDead&&!GetNativeSourceZombieData(z))return Reject("Extended313 source world contains an untyped NPC.",e);
     Plant* p=nullptr;while(b->IteratePlants(p))if(!p->mDead&&p->mIsOnBoard&&!GetNativePlantData(p))return Reject("Extended313 source world contains an untyped plant.",e);

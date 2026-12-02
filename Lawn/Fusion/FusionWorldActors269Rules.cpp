@@ -57,6 +57,9 @@ bool NativeWorld269PlantStateValid(uint16_t kind,const NativeWorld269PlantState&
 }
 bool NativeWorld269BeamStateValid(const NativeWorld269BeamState& s)
 {
+    if(s.sourceLaserStyle41>3||!std::isfinite(s.sourceLaserFraction41)||s.sourceLaserFraction41<0||s.sourceLaserFraction41>1||
+       (s.sourceLaserStyle41<=1&&s.sourceLaserFraction41!=1)||
+       (s.sourceLaserStyle41&&(s.width!=.3f||s.ageTicks>30)))return false;
     return s.instanceToken&&s.ownerId&&s.ownerToken&&s.sortingRow>=0&&s.sortingRow<6&&s.ageTicks>=0&&s.ageTicks<=50&&std::isfinite(s.startX)&&std::isfinite(s.startY)&&std::isfinite(s.endX)&&std::isfinite(s.endY)&&std::abs(s.startX)<=4096&&std::abs(s.startY)<=4096&&std::abs(s.endX)<=4096&&std::abs(s.endY)<=4096&&std::isfinite(s.width)&&s.width>=.2f&&s.width<=.450001f;
 }
 

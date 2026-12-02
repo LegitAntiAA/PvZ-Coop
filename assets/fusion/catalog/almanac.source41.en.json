@@ -175,8 +175,8 @@
     {
       "id": 21,
       "name": "Cactus",
-      "info": "Cacti shoot spikes that can hit both ground and air targets.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Prioritizes flying zombies.</color>",
       "introduce": "<align=left><color=black>She's prickly, sure, but Cactus' spikes belie a spongy heart filled with love and goodwill. She just wants to hug and be hugged. Most folks can't hang with that, but Cactus doesn't mind. She's been seeing an armadillo for a while and it really seems to be working out.</color>",
+      "info": "Cacti shoot spikes that can hit both ground and air targets.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Prioritizes flying zombies.</color>",
       "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
       "sourceFieldsSha256": "4d0b325e2e41de1484adf34d081d260e6322eef0537d0c135095168aa5e04971"
     },
@@ -1877,6 +1877,14 @@
       "sourceFieldsSha256": "4dc244aea71f97de4ea813d5ea193d8df979d47a42fd9a06f1d9a4c1f6b1ed36"
     },
     {
+      "id": 1079,
+      "name": "Lumos Cactus",
+      "introduce": "<align=left><color=black>\"My adventures in the desert have made me remarkably brilliant,\" Lumos Cactus boasted, but he never forgot to replenish his lamp oil each day to ensure he continued to shine.</color>",
+      "info": "Lumos Cactus fires piercing spikes or lasers, depending on the Lumos level.\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000>Gets the following buffs depending on the Lumos Level:\n<color=black>•</color> Level 1 = Pierce 2 Times\n<color=black>•</color> Level 2 = Infinite Pierce Laser, Air Damage ×3\n<color=black>•</color> Level 3 = Base Laser Damage → 40</color>\n<color=black>Special: </color><color=#8B0000>Shoots 2 times at once when attacking flying zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Plantern + Cactus</color>\n",
+      "sourceFieldsSha256": "fa363d80e57aa193ac17aa5af9f3028602a47df34e263eb878f61f6b9eae198f"
+    },
+    {
       "id": 1080,
       "name": "Glowver",
       "info": "Glowver dispels fog and increases the Lumos level of Lumos plants present.\n\n<color=#99582a>Lumos System: </color><color=#8B0000>Gives 1 Lumos Level for Lumos plants in the entire field for 30 seconds.</color>",
@@ -2051,6 +2059,14 @@
       "introduce": "<align=left><color=black>The plants often call Magnet Blover \"Magneto.\" He confidently casts his favorite spell, \"Disarmament!\" at the zombies, even though he has no idea how the conversion of wind energy to magnetic energy works behind the scenes.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Blover + Magnet-shroom</color>\n",
       "sourceFieldsSha256": "8eeca114ff95edd1c7960915104907f032568e320a8a98a1899cd3f207daa2ea"
+    },
+    {
+      "id": 1103,
+      "name": "Magnet Cactus",
+      "introduce": "<align=left><color=black>Magnet Cactus spent some time studying communications jamming at the Air Force Academy, often bragging to his friends about his stellar grades. What he doesn't realize is that his success was mostly thanks to his father, a high-ranking Air Force commander pulling strings behind the scenes.</color>",
+      "info": "Magnet Cactus deals extra damage to metallic objects, even being able to crash zomppelins!\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Deals double the damage to metallic armor.\n<color=black>•</color> Deals 500 damage to Bucknut-copter Zombies.\n<color=black>•</color> Dealing a certain amount of damage to Airships can cause it to crash, dealing 1000 damage to zombies near the crash site. Zomppelin = 10 Hits | Kirov Drone = 3 Hits | Kirov Zomppelin = 20 Hits</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cactus + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "db84e9d9994ee70d08c5d4bcbacfd9c1b3758347fdad8fcb68bd8d992ef72c27"
     },
     {
       "id": 1105,

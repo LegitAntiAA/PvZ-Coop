@@ -24,6 +24,8 @@ struct NativeWorld269BeamState
     float startX=0,startY=0,endX=0,endY=0,width=.2f;
     int sortingRow=0;
     int ageTicks=0; // Snapshot mirror of actual Projectile.mProjectileAge.
+    uint8_t sourceLaserStyle41=0; // 0=Prism;1=Laser white;2=ice;3=doom.
+    float sourceLaserFraction41=1; // Actual lens distance/laser length gradient key.
 };
 NativeWorld269PlantState* EditNativeWorld269PlantState(Plant*,bool create=false);
 const NativeWorld269PlantState* GetNativeWorld269PlantState(const Plant*);

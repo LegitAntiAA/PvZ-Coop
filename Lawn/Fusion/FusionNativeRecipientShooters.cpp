@@ -36,7 +36,7 @@ bool Normal(Zombie* z)
 { return Host(z)&&!z->mDead&&!z->IsDeadOrDying()&&IsNativeFusionGroundZombie(z)&&!z->mMindControlled&&!z->IsFlying()&&(!GetNativeSourceZombieData(z)||(!z->mInPool&&!z->mOnHighGround)); }
 bool SourceCactus41(const Plant* p){const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==21||d->kind==1427);}
 const FusionShooterTimingProfile* Timing(const Plant* p)
-{ const auto* d=GetNativePlantData(p);return d?FindFusionRecipientTimingProfile(d->kind,SourceCactus41(p)&&p->mState==STATE_CACTUS_HIGH):nullptr; }
+{ const auto* d=GetNativePlantData(p);return d&&!(FusionUsesSource41Plant(d->kind)&&SourceCactus4Kind41(d->kind))?FindFusionRecipientTimingProfile(d->kind,SourceCactus41(p)&&p->mState==STATE_CACTUS_HIGH):nullptr; }
 void Play(Plant* plant)
 {
     auto* body=plant->mApp->ReanimationTryToGet(plant->mBodyReanimID);

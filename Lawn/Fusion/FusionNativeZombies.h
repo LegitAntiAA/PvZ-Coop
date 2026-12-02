@@ -57,7 +57,7 @@ struct NativeSourceZombieData
     float sourceKelpRemaining41=0;
     int32_t sourceEndoflameBlocks41=0; // Actual259 blockCount.
     bool sourceJacksonHeadFlip26141=false; // Actual UltimateJacksonTurn linked head Transform.Rotate Y180.
-    float sourceAirCrashCount41=0; // Actual Kirov_a.CurrentCount, independent of statusLevel.
+    float sourceAirCrashCount41=0; // Actual KirovAirship/Kirov_a.CurrentCount, independent of statusLevel.
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
     int32_t sourceBaseAttackDamage41=50; // Actual Zombie.theAttackDamage0xD0 fallback; five mutable controllers retain their own sole field.
@@ -138,7 +138,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||
         (!FusionUsesSource41Zombie(data.kind)&&(data.sourceFlyArmor41||data.sourceTakeDamageMultiplier41!=1||data.sourceFragileValue41!=1||data.sourceArmor41!=0||data.sourceFragile41)))return false;
     if(!std::isfinite(data.sourceKelpRemaining41)||data.sourceKelpRemaining41<0||(!FusionUsesSource41Zombie(data.kind)&&(data.sourceKelpTimes41||data.sourceKelpRemaining41!=0)))return false;
-    if(!std::isfinite(data.sourceAirCrashCount41)||(!(data.kind>=327&&data.kind<=329)&&data.sourceAirCrashCount41))return false;
+    if(!std::isfinite(data.sourceAirCrashCount41)||((!FusionUsesSource41Zombie(data.kind)||(data.kind!=26&&!(data.kind>=327&&data.kind<=329)))&&data.sourceAirCrashCount41))return false;
     if(data.sourceBallistaBombs41.size()>65535||!SourceWaterSpray41Valid(data.sourceWaterSpray41)||!SourcePortalEffect41Valid(data.sourcePortal41))return false;
     for(const auto&bomb:data.sourceBallistaBombs41)if(!SourceBallistaBomb41Valid(bomb)||(bomb.report!=-1&&!FusionFindPlant(bomb.report)))return false;
     if(data.sourceEndoflameBlocks41<0||(data.kind!=259&&data.sourceEndoflameBlocks41))return false;

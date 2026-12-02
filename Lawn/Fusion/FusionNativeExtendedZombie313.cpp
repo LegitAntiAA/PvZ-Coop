@@ -253,10 +253,10 @@ bool UpdateNativeSourceKirovA41(Zombie* z,const NativeExtendedZombie313Hooks& h)
 }
 bool ApplyNativeSourceAirCrash41(Zombie* z,float value)
 {
- auto* d=GetNativeSourceZombieData(z);if(!Host(z)||!d||!FusionSourceKirovA41Kind(d->kind)||!std::isfinite(value))return false;
+ auto* d=GetNativeSourceZombieData(z);if(!Host(z)||!d||(d->kind!=26&&!FusionSourceKirovA41Kind(d->kind))||!std::isfinite(value))return false;
  const float next=d->sourceAirCrashCount41+value;if(!std::isfinite(next))return false;auto* s=EditNativeExtendedZombie313(z);auto* g=EditNativeSourceGraph313(z);if(!s||!g)return false;
- d->sourceAirCrashCount41=next;if(next<float((d->kind-327)*10+20))return true;
- s->beforeDying=true;d->beforeDying=true;g->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Crash);GetNativeExtendedZombie313Hooks().sound(z,83,1.f);return true;
+ d->sourceAirCrashCount41=next;if(next<(d->kind==26?10.f:float((d->kind-327)*10+20)))return true;
+ s->beforeDying=true;d->beforeDying=true;if(d->kind==26)d->sourceColliderEnabled41=false;g->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Crash);GetNativeExtendedZombie313Hooks().sound(z,83,1.f);return true;
 }
 bool NativeExtendedZombie313StateValid(uint16_t kind,const NativeExtendedZombie313State& s)
 {

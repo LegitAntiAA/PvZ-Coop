@@ -35,6 +35,7 @@ void RestoreIntervals(Plant* p)
  }
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
   if(IsNativeSourceHamburger243Plant41(p))(void)RestoreNativeSourceHamburger243Clock41(p);
+  else if(IsNativeSourceCactus4_41Plant(p))(void)RestoreNativeSourceCactus4_41Clock(p);
   else if(IsNativeSourceShooterGrowth3_41Plant(p))(void)RestoreNativeSourceShooterGrowth3_41Clock(p);
   else if(IsNativeSourceShooterTail5_41(p))(void)RestoreNativeSourceShooterTail5Clock41(p);
   else if(IsNativeSourceJalaGatling312_41(p))(void)RestoreNativeSourceJalaGatling312Clock41(p);
