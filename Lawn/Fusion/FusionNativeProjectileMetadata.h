@@ -91,7 +91,7 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& d
     {const auto* p=FindFusionSource41LobberProjectileProfile(data.kind);return p?p->nativeType:PROJECTILE_PEA;}
     if(data.sourceRevision41)if(const auto* p=FindGeneratedKernel41(data.kind))return p->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL;
     if(const auto* p=FindFusionSource41LobberProjectileProfile(data.kind))return p->nativeType;
-    if(data.sourceRevision41&&data.kind==92)return PROJECTILE_PEA;
+    if(data.sourceRevision41&&data.kind==92)return data.sourceFromType41==1170?PROJECTILE_PUFF:PROJECTILE_PEA;
     if(data.sourceRevision41&&data.kind==155)return PROJECTILE_PUFF;
     if(data.kind==91)return PROJECTILE_SPIKE;
     if(data.kind==30)return PROJECTILE_PEA;
@@ -164,7 +164,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if(data.sourceRevision41&&(data.kind==246||data.kind==104||data.kind==243))return data.specialType==6?MOTION_HOMING:MOTION_STAR;
     if(data.sourceRevision41&&(data.kind==256||data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==101&&data.sourceMovingWay41==6)return MOTION_BACKWARDS;
-    if(data.sourceRevision41&&data.kind==92)return MOTION_STRAIGHT;
+    if(data.sourceRevision41&&data.kind==92)return data.sourceFromType41==1170?MOTION_PUFF:MOTION_STRAIGHT;
     if(data.sourceRevision41&&SourceShooterGroup41Origin(data.sourceFromType41,data.kind))return data.sourceMovingWay41==5?MOTION_STAR:data.sourceMovingWay41==2?MOTION_THREEPEATER:MOTION_STRAIGHT;
     if(data.sourceRevision41&&SourceDoomProjectile41Kind(data.kind))return MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==257)return MOTION_STAR;
@@ -507,6 +507,9 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
           (FusionUsesSource41Plant(368)&&((data.sourceMovingWay41==2&&motion==MOTION_THREEPEATER)||(data.sourceMovingWay41==6&&motion==MOTION_BACKWARDS))))))&&
         type==PROJECTILE_PEA&&!data.specialType&&!data.sourceBulletStatus41&&NativeNew268ProjectileExtrasClear(data)&&
         !data.isZombieBullet&&!data.sourceShootByZombie41&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&!data.sourceParentId41&&!data.sourceParentToken41;
+    if(data.sourceRevision41&&data.kind==92&&data.sourceFromType41==1170)return FusionUsesSource41Plant(1170)&&NativeProjectileSource41FieldsValid(data)&&data.sourceCapturedAttack41&&data.damage>=0&&
+        data.sourceMovingWay41==1&&type==PROJECTILE_PUFF&&motion==MOTION_PUFF&&!data.specialType&&!data.sourceBulletStatus41&&NativeNew268ProjectileExtrasClear(data)&&
+        !data.isZombieBullet&&!data.sourceShootByZombie41&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&!data.sourceParentId41&&!data.sourceParentToken41;
     if(data.sourceCapturedAttack41){NativeProjectileData shape;return NormalizeNativeCapturedAttack41(data,shape)&&NativeProjectileMetadataValidCore(shape,type,motion);}
     // PeaSquash captures actual currentAttack/90 before the parent can Die8.
     // Keep the real way5 trajectory through ordinary Pea heating as well.
@@ -752,6 +755,7 @@ inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
     if(NativeSourceHamburger243ProjectileTuple41(data))return NativeProjectileMetadataValidCore(data,type,motion)&&(!star||(data.kind==39&&NativeStar269ProjectileStateValid(data.kind,data.specialType,*star)));
     if(!star&&NativeSourceWaterPea343Tuple41(data))return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return NativeProjectileMetadataValidCore(data,type,motion);
+    if(!star&&data.sourceRevision41&&data.kind==92&&data.sourceFromType41==1170)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.sourceFromType41==312&&(data.kind==261||data.kind==262))return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==240&&data.sourceFromType41==309)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&NativeSourceTowerFlat41Tuple(data))return NativeProjectileMetadataValidCore(data,type,motion);

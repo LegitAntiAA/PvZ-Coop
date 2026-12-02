@@ -1,4 +1,4 @@
-﻿#include "../Board.h"
+#include "../Board.h"
 #include "../ModText.h"
 #include "../Fusion/FusionNativeMenu.h"
 #include "GameButton.h"
@@ -2354,6 +2354,15 @@ void GameSelector::ButtonDepress(int theId)
 		}
 	}
 
+    if(theId==GameSelector::GameSelector_Minigame&&mApp->GetContentMode()==LawnFusion::ContentMode::Fusion)
+    {
+        const int choice=mApp->LawnMessageBox(Dialogs::DIALOG_MESSAGE,
+            LawnModText::Text("fusion.campaign_pick_title").c_str(),LawnModText::Text("fusion.campaign_pick_body").c_str(),
+            LawnModText::Text("fusion.campaign_star").c_str(),LawnModText::Text("fusion.campaign_snow").c_str(),Dialog::BUTTONS_YES_NO);
+        if(choice==Dialog::ID_YES)mApp->StartFusionSourceAdventure(0,false,10);
+        else if(choice==Dialog::ID_NO)mApp->StartFusionSourceAdventure(0,false,8);
+        return;
+    }
 	if (theId == GameSelector::GameSelector_Minigame && mMinigamesLocked)
 	{
 		mApp->LawnMessageBox(Dialogs::DIALOG_MESSAGE, _S("[MODE_LOCKED]"), _S("[MINIGAME_LOCKED_MESSAGE]"), _S("[DIALOG_BUTTON_OK]"), _S(""), Dialog::BUTTONS_FOOTER);

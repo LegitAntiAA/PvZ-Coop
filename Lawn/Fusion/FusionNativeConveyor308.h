@@ -18,8 +18,11 @@ namespace LawnFusion
 inline FusionBankPolicy FusionAdventureBankPolicy308(const FusionAdventureSession273& adventure)
 {
     if (adventure.enabled && FusionAdventureSessionValid273(adventure))
-        if (const auto* source=FindFusionSourceAdventure272(adventure.run.level);source&&source->conveyor)
-            return FusionBankPolicy::SourceConveyor;
+    {
+        FusionCampaign41Settings settings;
+        if(FusionCampaign41InitialSettings({adventure.sourceMode41,adventure.run.level},settings)&&
+           FusionCampaign41HasTag(settings,FusionCampaign41Field::isConvey))return FusionBankPolicy::SourceConveyor;
+    }
     return FusionBankPolicy::Selected;
 }
 struct NativeConveyor308Geometry

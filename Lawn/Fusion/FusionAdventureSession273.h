@@ -17,6 +17,8 @@ struct FusionAdventureSession273
     uint16_t wave=0,maximumWaves=0;
     float countdown=0,hugeElapsed=0;
     bool hugeWarning=false,schedulerFailed=false;
+    uint8_t sourceMode41=0; // Actual source0/8/10 key; mode0 native/classic progress is not reused.
+    SourceStarMission41View sourceStarMission41;
 };
 bool FusionAdventureSessionValid273(const FusionAdventureSession273&);
 bool EncodeFusionAdventureSession273(const FusionAdventureSession273&,LawnNet::NetBuffer&);

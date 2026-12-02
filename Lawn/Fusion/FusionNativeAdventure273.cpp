@@ -1,8 +1,12 @@
 #include "FusionAdventureLesson346Rules.h"
 #include "../ModText.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionStarMissionPlantFacts41.h"
+#include "../Plant.h"
+#include "../Widget/NetUi.h"
 #include "FusionNative.h"
 #include "FusionNativeRoof350.h"
+#include "FusionNativeConveyor308.h"
 #include "FusionNativeAdventureScheduler273.h"
 #include "FusionNativeAdventureProgress273.h"
 #include "FusionNativeZombieVisual.h"
@@ -88,7 +92,7 @@ bool IsNativeSourceAdventure273(const Board* board)
 bool IsNativeSourceAdventureGrassWorld281(const Board* b)
 {
     const auto* c=GetNativeContext(b);
-    const auto* source=c?FindFusionSourceAdventure272(c->adventure.run.level):nullptr;
+    const auto* source=c?FindFusionCampaign41({c->adventure.sourceMode41,c->adventure.run.level}):nullptr;
     if(!Current(b)||!c||!c->adventure.enabled||!b->mApp->IsFusionSourceAdventure()||
         !c->epoch||c->epoch!=b->mApp->mNativeFusionEpoch||
         !source||(source->scene!=0&&source->scene!=1)||source->rows!=5||source->columns!=10||
@@ -104,19 +108,30 @@ bool IsNativeSourceAdventureGrassWorld281(const Board* b)
 bool IsNativeSourceAdventureWorld342(const Board* b)
 {
     const auto* c=GetNativeContext(b);
-    const auto* source=c?FindFusionSourceAdventure272(c->adventure.run.level):nullptr;
+    const auto* source=c?FindFusionCampaign41({c->adventure.sourceMode41,c->adventure.run.level}):nullptr;
     return IsNativeSourceAdventure273(b)&&b->mApp->IsFusionSourceAdventure()&&source&&
         IsNativeSourceWorld313(b)&&int(b->mBackground)==source->scene&&
         GetNativeFusionRowCount(b)==source->rows&&b->GetColumnCount()==source->columns;
+}
+#include "FusionNativeStarMission41.inc"
+bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&out)
+{
+ const auto*c=GetNativeContext(b);
+ return b&&b->mApp&&b->mApp->mBoard==b&&c&&c->adventure.enabled&&!c->adventureTeardown&&
+  c->sourceCampaign41Enabled&&c->sourceCampaign41Key==FusionCampaign41Key{c->adventure.sourceMode41,c->adventure.run.level}&&
+  FusionCampaign41InitialSettings(c->sourceCampaign41Key,out);
 }
 bool InitializeNativeSourceAdventure273(Board* b,const FusionAdventureSession273& boot,std::string* error)
 {
     if(error)error->clear();
     FusionCampaign342Plan plan;
-    const auto* level=FindFusionSourceAdventure272(boot.run.level);auto* c=GetNativeContext(b);
-    if(!Current(b)||!c||!boot.enabled||!FusionAdventureSessionValid273(boot)||!level||
-        !NativeSourceAdventureLevelReady273(boot.run.level,boot.run.cycle)||
-        !BuildFusionCampaign342Plan(boot.run.level,boot.run.cycle,plan,error,boot.coopDifficulty))
+    const FusionCampaign41Key key{boot.sourceMode41,boot.run.level};
+    const auto* level=boot.sourceMode41==0?FindFusionSourceAdventure272(boot.run.level):nullptr;
+    const auto* descriptor=FindFusionCampaign41(key);auto* c=GetNativeContext(b);
+    FusionCampaign41Settings settings;
+    if(!Current(b)||!c||!boot.enabled||!FusionAdventureSessionValid273(boot)||!descriptor||!FusionCampaign41InitialSettings(key,settings)||
+        !NativeSourceCampaignLevelReady41(key,boot.run.cycle,error,boot.coopDifficulty)||
+        !BuildFusionCampaign41SpawnPlan(key,boot.run.cycle,plan,error,boot.coopDifficulty))
     {if(error)*error="Source Adventure boot is invalid or outside supported scene/controller capabilities.";return false;}
     const bool host=!b->mApp->NetIsClient();
     if(host&&(boot.wave||boot.run.over||boot.run.rewardCollected||boot.schedulerFailed||
@@ -132,37 +147,37 @@ bool InitializeNativeSourceAdventure273(Board* b,const FusionAdventureSession273
             existing.mData!=incoming.mData)
         {if(error)*error="Source Adventure preinstalled boot/profile/epoch differs from the requested run.";return false;}
     }
-    if(!ConfigureNativeFusionBackground(b,level->scene))
+    if(!ConfigureNativeFusionBackground(b,descriptor->scene))
     {if(error)*error="Source Adventure native background configuration failed.";return false;}
     // ConfigureNativeFusionBackground deliberately no-ops for an equal scene;
     // stock Adventure1 may still have a one-row lawn, so always set full rows.
     for(int row=0;row<MAX_GRID_SIZE_Y;++row)
     {
         const bool water=(plan.waterRows&(1<<row))!=0;
-        b->mPlantRow[row]=row<level->rows?(water?PLANTROW_POOL:PLANTROW_NORMAL):PLANTROW_DIRT;
+        b->mPlantRow[row]=row<descriptor->rows?(water?PLANTROW_POOL:PLANTROW_NORMAL):PLANTROW_DIRT;
         for(int col=0;col<b->GetColumnCount();++col)
-            b->GetGridSquareTypeAt(col,row)=row<level->rows?(water?GRIDSQUARE_POOL:GRIDSQUARE_GRASS):GRIDSQUARE_NONE;
+            b->GetGridSquareTypeAt(col,row)=row<descriptor->rows?(water?GRIDSQUARE_POOL:GRIDSQUARE_GRASS):GRIDSQUARE_NONE;
     }
     if(!IsNativeSourceAdventureWorld342(b))
     {if(error)*error="Source Adventure requires its exact imported scene/row/grid world without foreign initializers.";return false;}
-    if(host&&level->roofPreplantColumns&&!PreflightNativeRoofPreplants350(b,*level,error))return false;
+    if(host&&level&&level->roofPreplantColumns&&!PreflightNativeRoofPreplants350(b,*level,error))return false;
     FusionAdventureScheduler273State scheduler;
-    if(host&&boot.run.cycle==1&&(level->tutorialId==7||level->tutorialId==8||level->tutorialId==10||level->tutorialId==13||level->tutorialId==15||FusionAdventureLesson346Supported(boot.run.level))&&
+    if(host&&level&&boot.run.cycle==1&&(level->tutorialId==7||level->tutorialId==8||level->tutorialId==10||level->tutorialId==13||level->tutorialId==15||FusionAdventureLesson346Supported(boot.run.level))&&
         !PreflightNativeFusionAdventureLesson278(b,boot.run.level,error))return false;
     if(host&&InitializeNativeAdventureScheduler273(b,scheduler,boot.run.level,int(boot.run.cycle),
-        boot.sourceDifficulty,BoardRandom(b),error,boot.coopDifficulty)!=Result::Okay)return false;
-    if(host&&level->roofPreplantColumns&&!InitializeNativeRoofPreplants350(b,*level,error))return false;
+        boot.sourceDifficulty,BoardRandom(b),error,boot.coopDifficulty,boot.sourceMode41)!=Result::Okay)return false;
+    if(host&&level&&level->roofPreplantColumns&&!InitializeNativeRoofPreplants350(b,*level,error))return false;
     c->adventure=boot;c->adventureScheduler=std::move(scheduler);c->adventureTick=-1;
     c->adventureEnemies.clear();c->adventureEnemyCount=0;c->adventureSkySunTicks=750;
-    c->validation=false;c->money=level->initialMoney;c->level=boot.run.level;
-    b->mLevel=boot.run.level;b->mSunMoney=level->initialSun;
+    c->validation=false;c->money=settings.money;c->level=boot.run.level;
+    b->mLevel=boot.run.level;b->mSunMoney=settings.sun;
     b->mTutorialState=TUTORIAL_OFF;b->mTutorialTimer=0;b->mSodPosition=1000;
     b->mNumWaves=boot.maximumWaves;b->mCurrentWave=boot.wave;
-    b->mZombieCountDownStart=1500;b->mZombieCountDown=1500;b->mHugeWaveCountDown=0;
+    b->mZombieCountDownStart=int(settings.firstWave*100);b->mZombieCountDown=b->mZombieCountDownStart;b->mHugeWaveCountDown=0;
     b->mSunCountDown=750;b->mNumSunsFallen=0;
     if(host)View(b);
     LawnNet::NetTrace("Fusion source Adventure273 initialized role=%s level=%u cycle=%u sourceDifficulty=%u rows=%u columns=10 sun=%d money=%d waves=%u classicProgressUsed=0",
-        host?"host":"client",boot.run.level,boot.run.cycle,boot.sourceDifficulty,level->rows,b->mSunMoney,c->money,c->adventure.maximumWaves);
+        host?"host":"client",boot.run.level,boot.run.cycle,boot.sourceDifficulty,descriptor->rows,b->mSunMoney,c->money,c->adventure.maximumWaves);
     return true;
 }
 bool UpdateNativeSourceAdventure273(Board* b)
@@ -175,12 +190,13 @@ bool UpdateNativeSourceAdventure273(Board* b)
     c->adventureTick=b->mMainCounter;
     if(!FusionAdventureSessionValid273(view))
     {Failed(b,"invalid authoritative source session");return true;}
+    UpdateSourceStarMission41(b,false);
     if(view.run.over)
     {UpdateNativeFusionAdventureReward273(b,view.run);return true;}
     FusionAdventureTutorialEffects273 tutorial;
     // A full mission-card pool retries its tutorial stage. Wave cache still
     // updates, but the active source tutorial keeps normal spawning paused.
-    UpdateNativeFusionAdventureTutorial273(b,view.run,tutorial);
+    if(view.sourceMode41==0)UpdateNativeFusionAdventureTutorial273(b,view.run,tutorial);
     if(tutorial.completed&&!FusionAdventureScheduler273TutorOver(c->adventureScheduler))
     {Failed(b,"source TutorOver could not set the five-second wave countdown");return true;}
     FusionAdventureScheduler273Input input;input.host=true;input.deltaSeconds=.01f;
@@ -198,11 +214,11 @@ bool UpdateNativeSourceAdventureSun273(Board* b)
     if(!IsNativeSourceAdventure273(b))return false;
     auto* c=GetNativeContext(b);
     if(b->mApp->NetIsClient()||!Playing(b)||c->adventure.run.over||c->adventure.schedulerFailed)return true;
-    const auto* source=FindFusionSourceAdventure272(c->adventure.run.level);
+    const auto* source=FindFusionCampaign41({c->adventure.sourceMode41,c->adventure.run.level});
     // Source LevelUpdate1803189F0 requires !isNight/!isConvey and fallSun.
     // This ordinary world excludes Tower/Indestructible/SeedRain controllers;
     // they must provide their own source policy before native admission.
-    if(!source||!IsNativeSourceAdventureWorld342(b)||source->scene==1||source->scene==3||source->conveyor)return true;
+    if(!source||!IsNativeSourceAdventureWorld342(b)||source->scene==1||source->scene==3||GetNativeBankPolicy308(b)==FusionBankPolicy::SourceConveyor)return true;
     if(c->adventureSkySunTicks>0)--c->adventureSkySunTicks;
     b->mSunCountDown=c->adventureSkySunTicks;
     if(c->adventureSkySunTicks>0)return true;
@@ -247,6 +263,7 @@ bool RetireNativeSourceAdventureEnemy273(Zombie* z)
     {Failed(b,"source enemy death root must be captured before native body cleanup");return true;}
     NativeFusionAdventureEnemyDied273(b,c->adventure.run,c->adventure.wave,c->adventure.maximumWaves,
         c->adventureEnemyCount,false,rootX,rootY);
+    if(c->adventure.run.over)UpdateSourceStarMission41(b,true);
     return true;
 }
 bool HandleNativeSourceAdventureRewardCommand273(Board* b,int slot,const FusionCommand& command)
@@ -261,9 +278,10 @@ bool HandleNativeSourceAdventureRewardCommand273(Board* b,int slot,const FusionC
         if(coin->mNetId!=command.sourceId||b->mCoins.DataArrayGetID(coin)!=command.sourceToken)continue;
         bool committed=false;
         if(!CollectNativeFusionAdventureTrophy273(coin,slot,session.profile,session.run,committed)||!committed)return false;
+        if(session.sourceMode41==10&&SourceStarMission41HasTarget(session.run.level))SetSourceStarMissionResult41(session.profile.sourceStarMissionResults41,session.run.level,session.sourceStarMission41.result);
         if(auto* net=b->mApp->mNetManager)
         {
-            net->mConfig.mFusionSourceProfile=session.profile;
+            if(auto*p=net->mConfig.GetFusionSourceProfile41(session.sourceMode41))*p=session.profile;
             if(!LawnNet::NetSaveConfig(net->mConfig))
                 LawnNet::NetTrace("Fusion source Adventure273 profile save failed after trophy click");
         }

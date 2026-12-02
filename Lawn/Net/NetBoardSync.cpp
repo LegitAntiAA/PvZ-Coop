@@ -705,6 +705,12 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
                 if(beam!=frame.worldBeams269.end()&&(type!=PROJECTILE_PEA||scan.mData[start+28]!=MOTION_STAR))return false;
                 const auto aux=std::find_if(frame.worldRemainder269Aux.begin(),frame.worldRemainder269Aux.end(),[=](const auto& c){return c.id==id;});
                 if(aux!=frame.worldRemainder269Aux.end()&&(type!=PROJECTILE_PEA||scan.mData[start+28]!=MOTION_STAR))return false;
+                if(aux!=frame.worldRemainder269Aux.end()&&aux->data.family==LawnFusion::NativeWorldRemainder269Family::LoonNut41){
+                 NetBuffer r=scan;r.mReadPos=start+4;const float x=r.ReadF32Or(),y=r.ReadF32Or(),z=r.ReadF32Or(),shadow=r.ReadF32Or();const int order=r.ReadI32Or();const float rotation=r.ReadF32Or();const auto motion=r.ReadU8Or(),frameIndex=r.ReadU8Or(),flags=r.ReadU8Or();const float spin=r.ReadF32Or();const int row=scan.mData[start+3];
+                 const bool sorted=order==Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0)||
+                   (aux->data.loonNut41.direction==1&&row>0&&order==Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row-1,0));
+                 if(!sorted||!LawnFusion::NativeMiasma41RawValid(LawnFusion::NativeFusionRowsForBackground(frame.background),row,type,motion,x,y,z,shadow,rotation,spin,flags,order,order)||!NetProjectileFrameIsSafe(type,frameIndex))return false;
+                }
                 if(aux!=frame.worldRemainder269Aux.end()&&(aux->data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||aux->data.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41||aux->data.family==LawnFusion::NativeWorldRemainder269Family::SquashResidue41||aux->data.family==LawnFusion::NativeWorldRemainder269Family::LittleCabbageSquash41||(aux->data.family==LawnFusion::NativeWorldRemainder269Family::FlyingDragon979_41||aux->data.family==LawnFusion::NativeWorldRemainder269Family::PortalCornBlackHole41||aux->data.family==LawnFusion::NativeWorldRemainder269Family::Tentacle960_41)))
                 {NetBuffer r=scan;r.mReadPos=start+4;const float x=r.ReadF32Or(),y=r.ReadF32Or(),z=r.ReadF32Or(),shadow=r.ReadF32Or();const int order=r.ReadI32Or();const float rotation=r.ReadF32Or();const auto motion=r.ReadU8Or(),frameIndex=r.ReadU8Or(),flags=r.ReadU8Or();const float spin=r.ReadF32Or();const int row=scan.mData[start+3];
                  // These source effects update their position explicitly;

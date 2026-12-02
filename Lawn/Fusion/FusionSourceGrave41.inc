@@ -9,7 +9,7 @@ bool Grave41Finish(Plant*p)
  auto*grave=p->mBoard->GetGraveStoneAt(p->mPlantCol,p->mRow);
  if(!grave){float x=0,y=0;if(!CanCreateNativeDroppedCard269(key.board,key.kind,0)||!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;
   if(!CreateNativeDroppedCard269(key.board,key.kind,0,x,y-float(GetNativeFusionPixelsY(key.board))))return false;
- }else grave->GridItemDie(); // GridItem.Die ordinary-world branch, source kind7.
+ }else{grave->GridItemDie();AddNativeSourceStarMissionCount41(key.board,14);} // Actual Busting.TryAddCount14 follows real GridItem.Die.
  World world(key.board);if(world.Same())p->Die(8);return true;
 }
 bool Grave41BustStep(Plant*p)

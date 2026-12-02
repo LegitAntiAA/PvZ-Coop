@@ -103,7 +103,7 @@ bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,fl
         policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
         policy==SourcePlantAttack41Policy::PlainPlant?(d->kind!=1007&&d->kind!=975):
         policy==SourcePlantAttack41Policy::Thrower?!FindSourceThrower41(d->kind):
-        policy==SourcePlantAttack41Policy::Shooter?d->kind!=243&&!SourceShooterTail5Kind41(d->kind)&&d->kind!=312&&d->kind!=979&&!SourceLanternPea41Kind(d->kind)&&!FindSourceDirectShooterTail8Profile41(d->kind)&&!FindSourceSniperLeaves41Profile(d->kind)&&!FindSourceSeaMelee5_41Profile(d->kind)&&!FindSourceShooter33Profile41(d->kind)&&!FindSourceShooterGraphLeaf41Profile(d->kind)&&!FindSourceShooterGrowth3_41Profile(d->kind):
+        policy==SourcePlantAttack41Policy::Shooter?d->kind!=1170&&d->kind!=243&&!SourceShooterTail5Kind41(d->kind)&&d->kind!=312&&d->kind!=979&&!SourceLanternPea41Kind(d->kind)&&!FindSourceDirectShooterTail8Profile41(d->kind)&&!FindSourceSniperLeaves41Profile(d->kind)&&!FindSourceSeaMelee5_41Profile(d->kind)&&!FindSourceShooter33Profile41(d->kind)&&!FindSourceShooterGraphLeaf41Profile(d->kind)&&!FindSourceShooterGrowth3_41Profile(d->kind):
         policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;
     const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
     SourcePlantAttack41State next;
@@ -582,7 +582,7 @@ bool Source1425Ordinary41(const Plant* p)
     if(!p||!p->mBoard||!p->mApp||p->mApp->mBoard!=p->mBoard||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
     const auto* c=GetNativeContext(p->mBoard);
     return c&&c->lifetimeSerial&&c->adventure.enabled&&!c->adventureTeardown&&c->sourceCampaign41Enabled&&
-        c->sourceCampaign41Key.mode==0&&FindFusionCampaign41(c->sourceCampaign41Key)!=nullptr;
+        FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&FindFusionCampaign41(c->sourceCampaign41Key)!=nullptr;
 }
 bool Source1425Event5BoardBindings41(Board* board)
 {return NativeSourcePlantShootEvent5Bindings41(board);}
@@ -703,7 +703,7 @@ bool TryQueryNativeSourceScaredyDream41(const Board* board,bool& out)
 {
     if(!board||!board->mApp||board->mApp->mBoard!=board||!NativeSourcePlantDamage41WorldSupported(board))return false;
     const auto* c=GetNativeContext(board);if(!c||!c->lifetimeSerial||!c->adventure.enabled||c->adventureTeardown||
-        !c->sourceCampaign41Enabled||c->sourceCampaign41Key.mode!=0||c->sourceCampaign41Key.level<1)return false;
+        !c->sourceCampaign41Enabled||!FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)||c->sourceCampaign41Key.level<1)return false;
     const auto* level=FindFusionCampaign41(c->sourceCampaign41Key);
     if(!level||level->registeredLevelData||level->scene>4)return false;
     // Exact ordinary scenes0..4 path, pinned in primary/world-proof.json and

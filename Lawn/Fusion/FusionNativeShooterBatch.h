@@ -19,8 +19,14 @@ class Zombie;
 namespace LawnFusion
 {
 struct NativePlant41Key;
+struct SourceAttackTimelinePose41;
 Projectile* EmitNativeSourcePeaMine1007Shot41(const NativePlant41Key&,int raw,float x,float y,float angle,uint8_t way,bool allocated=false);
 bool NativeSourcePeaMine1007Shootable41(Plant*);
+bool IsNativeSourcePotatoPuff1170_41(const Plant*);
+bool InitializeNativeSourcePotatoPuff1170_41(Plant*);
+bool UpdateNativeSourcePotatoPuff1170_41(Plant*);
+void NativeSourcePotatoPuff1170Removing41(Plant*,int reason);
+bool GetNativeSourcePotatoPuff1170Pose41(const Plant*,SourceAttackTimelinePose41&);
 Projectile* CreateNativeSourceThreeSpikeShot41(Plant*,float x,float y,int row,uint8_t way);
 struct SourceAttackTimelinePose41;
 bool IsNativeSourceShooter33Plant41(const Plant*);

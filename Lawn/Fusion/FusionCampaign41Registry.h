@@ -18,7 +18,7 @@ enum class FusionCampaign41Field : uint8_t
     ZombieCount,ZombieDamage,ZombieHealth,ZombieSpeed,
     bungiBattle,disableInInterlude,disableSelectCard,disableSummonZombie,isColumn,
     isConvey,isHammerZombie,isIndestructible,isLoonGame,isSeedRain,lessMoney,
-    lessSun,plantingZombie,smallZombie,snowBoss,ConveyorInterval
+    lessSun,plantingZombie,smallZombie,snowBoss,ConveyorInterval,RedLineColumn
 };
 enum class FusionCampaign41Operation : uint8_t { Assign,Add,Half };
 struct FusionCampaign41SetupOp
@@ -47,11 +47,16 @@ struct FusionCampaign41Settings
     float conveyorInterval=6,firstWave=15,waveInterval=30;
     float zombieHealth=1,zombieDamage=1,zombieSpeed=1,zombieCount=1;
     bool cardBank=true,seedRainPool=false;
+    int redLineColumn=5;bool redLineVisible=false; // Actual BoardConfig.ctor98BF10; SetRedLine creates visibility.
     uint32_t tags=0;
 };
 uint32_t FusionCampaign41TagBit(FusionCampaign41Field);
 bool FusionCampaign41HasTag(const FusionCampaign41Settings&,FusionCampaign41Field);
 // Transactional, including invalid enum/nonfinite/overflow input.
+bool FusionCampaign41InitialSettings(FusionCampaign41Key,FusionCampaign41Settings&);
+// Existing source actor rules for ordinary native story and Star strategy
+// boards. Mode8 has a separate registered-LevelData/weather contract.
+constexpr bool FusionCampaign41OrdinaryActorMode(uint8_t mode){return mode==0||mode==10;}
 bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor&,
     const FusionCampaign41Settings& before,FusionCampaign41Settings& after);
 bool TryGetFusionCampaign41Waves(FusionCampaign41Key,int cycle,int coopDifficulty,int&);

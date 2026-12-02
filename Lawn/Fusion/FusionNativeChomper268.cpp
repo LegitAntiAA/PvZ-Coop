@@ -297,7 +297,7 @@ void InfluenceNativeSourceShulk1218ByIce41(Plant*p)
  DisableNativePlant363(p,100);
 }
 bool NativeShulk41WorldSupported(const Board* board)
-{const auto* c=GetNativeContext(board);return NativeSourcePlantDamage41WorldSupported(board)&&c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;}
+{const auto* c=GetNativeContext(board);return NativeSourcePlantDamage41WorldSupported(board)&&c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;}
 bool IsNativeChomper268Kind(uint16_t k){return FindFusionStrongChomperProfile(k)||IsFusionShulk268Kind(k);}
 bool TryCapNativeChomper268IncomingDamage(const Plant* p,int incoming,int& damage)
 {if(Current(p)&&StrongSource41(p)){damage=(std::min)(incoming,p->mPlantMaxHealth/3);return incoming>=0;}return Current(p)&&TryCapFusionStrongChomperDamage(GetNativePlantData(p)->kind,NativeTravelUltimate370ChomperCap(p,incoming),damage);}

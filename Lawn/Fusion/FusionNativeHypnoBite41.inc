@@ -21,7 +21,7 @@ bool HypnoBitePlaying41(const Board* board)
     return board&&board->mApp&&board->mApp->mBoard==board&&!board->mApp->NetIsClient()&&
         !board->mPaused&&board->mApp->mGameScene==SCENE_PLAYING&&
         NativeSourcePlantDamage41WorldSupported(board)&&context&&context->lifetimeSerial&&
-        context->sourceCampaign41Enabled&&context->sourceCampaign41Key.mode==0&&
+        context->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(context->sourceCampaign41Key.mode)&&
         context->adventure.enabled&&!context->adventureTeardown;
 }
 Plant* HypnoBiteAllocatedPlant41(const NativePlant41Key& key)

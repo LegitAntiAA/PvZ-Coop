@@ -7,7 +7,7 @@ bool Winter957World(const Board*b)
 {
  const auto*c=GetNativeContext(b);
  return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&
-  c->sourceCampaign41Key.mode==0&&!c->adventureTeardown;
+  FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&!c->adventureTeardown;
 }
 bool Winter957Active(Plant*p)
 {return Winter957(p)&&Host(p)&&!p->mDead&&p->mIsOnBoard&&!p->mIsAsleep&&!p->mSquished&&

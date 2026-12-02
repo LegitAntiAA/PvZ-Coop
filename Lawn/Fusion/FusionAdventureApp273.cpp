@@ -37,26 +37,32 @@ bool LawnApp::IsFusionSourceAdventure() const
         mGameMode==GAMEMODE_ADVENTURE&&!mFusionRuntime;
 }
 
-bool LawnApp::StartFusionSourceAdventure(int level,bool disableTutorial)
+bool LawnApp::StartFusionSourceAdventure(int level,bool disableTutorial,uint8_t sourceMode41)
 {
     using namespace LawnFusion;
     if(NetIsClient()||GetContentMode()!=ContentMode::Fusion||mStartingSourceAdventure)return false;
-    const auto profile=mNetManager?mNetManager->mConfig.mFusionSourceProfile:FusionAdventureProfile273{};
+    const auto* stored=mNetManager?mNetManager->mConfig.GetFusionSourceProfile41(sourceMode41):nullptr;
+    const auto profile=stored?*stored:DefaultFusionCampaignProfile41(sourceMode41);
     if(!level)level=profile.frontierLevel;
-    if((!kSourceAdventurePublicReady273&&!SourceFixture(this))||!NativeSourceAdventureLevelReady273(level,profile.cycle)||
-        !CanEnterFusionAdventureLevel273(profile,level))
+    if((!kSourceAdventurePublicReady273&&!SourceFixture(this))||!NativeSourceCampaignLevelReady41({sourceMode41,uint16_t(level)},profile.cycle)||
+        !CanEnterFusionAdventureLevel273(profile,level,sourceMode41))
     {
         if(!mGameSelector&&!mBoard)ShowGameSelector();
         DoDialog(DIALOG_INFO,true,_S("Fusion"),LawnModText::Text("fusion.level_unavailable"),_S("[OK_LABEL]"),Sexy::Dialog::BUTTONS_FOOTER);
         return false;
     }
-    FusionAdventureSession273 session;session.enabled=true;session.profile=profile;
+    FusionAdventureSession273 session;session.enabled=true;session.sourceMode41=sourceMode41;session.profile=profile;
     session.coopDifficulty=uint8_t(mNetManager?std::clamp(mNetManager->GetDifficulty(),1,10):1);
     FusionSourceNativeProjection272 projection;int waves=0;
-    if(!BeginFusionAdventureRun273(profile,level,disableTutorial,session.run)||
-        !TryProjectFusionSourceAdventure272(level,projection)||
-        !TryGetFusionCoopAdventureWaves272(level,int(session.run.cycle),session.coopDifficulty,waves))return false;
-    if(IsFusionSourceAdventure())session.sourceDifficulty=FusionAdventureRuntimeDifficulty346(mSourceAdventure);
+    if(!BeginFusionAdventureRun273(profile,level,disableTutorial,session.run,sourceMode41))return false;
+    if(sourceMode41==0){if(!TryProjectFusionSourceAdventure272(level,projection))return false;}
+    else {
+        const auto*d=FindFusionCampaign41({sourceMode41,uint16_t(level)});if(!d||d->scene>4)return false;
+        constexpr int layout[]={1,11,21,31,41};projection={layout[d->scene],d->scene}; // Native geometry only; source identity stays in boot.
+    }
+    if(!TryGetFusionCampaign41Waves({sourceMode41,uint16_t(level)},int(session.run.cycle),session.coopDifficulty,waves))return false;
+    if(IsFusionSourceAdventure()&&mSourceAdventure.sourceMode41==sourceMode41)session.sourceDifficulty=FusionAdventureRuntimeDifficulty346(mSourceAdventure);
+    session.sourceStarMission41=FreshSourceStarMission41(sourceMode41,uint16_t(level));
     session.maximumWaves=uint16_t(waves);session.countdown=15;
     if(!FusionAdventureSessionValid273(session))return false;
     KillGameSelector();
@@ -77,12 +83,12 @@ void LawnApp::ProcessFusionSourceAdventureTransition()
     auto* context=GetNativeContext(mBoard);
     if(!context||!context->adventure.enabled||!context->adventure.run.transitionReady)return;
     FusionAdventureTransition273 transition;
-    if(!TakeFusionAdventureTransition273(context->adventure.profile,context->adventure.run,transition))return;
+    if(!TakeFusionAdventureTransition273(context->adventure.profile,context->adventure.run,transition,context->adventure.sourceMode41))return;
     LawnNet::NetTrace("Fusion source Adventure273 transition old=%u next=%u cycle=%u replay=%d",
         context->adventure.run.level,transition.nextLevel,transition.nextCycle,transition.returnToSelector?1:0);
-    if(transition.returnToSelector||!NativeSourceAdventureLevelReady273(transition.nextLevel,transition.nextCycle))
+    if(transition.returnToSelector||!NativeSourceCampaignLevelReady41({context->adventure.sourceMode41,transition.nextLevel},transition.nextCycle))
     {
         DoBackToMain();return;
     }
-    StartFusionSourceAdventure(transition.nextLevel,false);
+    StartFusionSourceAdventure(transition.nextLevel,false,context->adventure.sourceMode41);
 }

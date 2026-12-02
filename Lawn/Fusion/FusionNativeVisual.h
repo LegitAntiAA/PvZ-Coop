@@ -61,6 +61,7 @@ public:
     bool DrawWorldRemainderAux(Sexy::Graphics*,Projectile*) const;
     bool GetWorldRemainderNodePoint(const Projectile*,const char*,float&,float&) const;
     bool GetWorldRemainderNodeActivity(const Projectile*,const char*,bool&) const;
+    bool LoonNutRootBoxes41(const Projectile*,std::vector<FusionAnimationBoxCollider303>&) const;
     bool GetSourceLittleCabbage41NodePoint(const Projectile*,const char*,float clipSeconds,float&,float&) const;
     bool EnsureLaser269(std::string& error);
     bool DrawLaser269(Sexy::Graphics*,Plant*,int sortingRow=-1) const;
@@ -140,6 +141,7 @@ bool DrawNativeFusionPlantOverlay(Sexy::Graphics*,Plant*);
 // Board coordinates from the actual current source pose, shared with Draw.
 // Native world-pixel corners from the actual root Collider2D components.
 bool GetNativeSourcePlantRootBoxes41(const Plant*,std::vector<FusionAnimationBoxCollider303>&);
+bool QueryNativeSourceLoonNutRootBoxes41(const Projectile*,std::vector<FusionAnimationBoxCollider303>&);
 bool GetNativeSourcePlantNodePoint(const Plant* plant,const char* path,float& x,float& y);
 bool GetNativeSourcePlantNodeActivity(const Plant*,const char* path,bool& active);
 // Board=(a*x+c*y+tx,b*x+d*y+ty), input is parent-local source units.

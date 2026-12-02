@@ -304,7 +304,7 @@ void StartBigPhase(Plant* p,uint8_t mode)
 bool SourceDoomPlant41(const Plant* p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceDoomShooter41MainKind(d->kind);}
 bool SourceDoomWorld41(const Board* b)
-{const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;}
+{const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;}
 const char* SourceDoomMuzzle41(uint16_t k){return k==1194?"Shoot":k==1440?"headPos2/Shoot":"GatlingPea_head/Shoot";}
 Zombie* SourceDoomAcquire41(Plant* p)
 {
@@ -405,7 +405,7 @@ bool UpdateSourceDoomShooter41(Plant* p)
 bool SourceSniperPlant41(const Plant* p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceSniper41Kind(d->kind);}
 bool SourceSniperWorld41(const Board* b)
-{const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;}
+{const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;}
 bool SourceSniperEligible41(Zombie* z)
 {
     const auto*d=GetNativeSourceZombieData(z);if(!z||!d||z->mDead||!FusionUsesSource41Zombie(d->kind))return false;
@@ -1144,6 +1144,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceBambooDragon979_41.inc"
 #include "FusionSourceThreeSpikeProjectiles41.inc"
 #include "FusionSourcePotatoPea7_41.inc"
+#include "FusionSourcePotatoPuff1170_41.inc"
 #include "FusionSourcePortalPeaPlant41.inc"
 #include "FusionSourceShooterDeps41.inc"
 #include "FusionSourceGatling41.inc"

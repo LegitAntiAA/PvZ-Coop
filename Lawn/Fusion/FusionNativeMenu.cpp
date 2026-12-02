@@ -50,7 +50,7 @@ Sexy::Rect SourceRect(const std::vector<float>& r,const LawnApp* app,float width
 struct NativeFusionMenu::Impl
 {
     struct Binding {std::string name;std::vector<float> source;};
-    struct Saved {NewLawnButton* button;Sexy::Rect rect;bool polygon,mouse,visible,noDraw;};
+    struct Saved {NewLawnButton* button;Sexy::Rect rect;bool polygon,mouse,visible,noDraw,disabled;};
     struct Scene {Sexy::SharedImageRef background;Sexy::Image* raster=nullptr;std::vector<Binding> bindings;std::vector<float> playerName;float width=1920;};
     LawnApp* app=nullptr;
     Scene wide,narrow;
@@ -117,7 +117,7 @@ void NativeFusionMenu::Detach(GameSelector* selector)
 {
     if(mImpl->selector!=selector)return;
     for(const auto& saved:mImpl->saved)
-    {saved.button->Resize(saved.rect.mX,saved.rect.mY,saved.rect.mWidth,saved.rect.mHeight);saved.button->mUsePolygonShape=saved.polygon;saved.button->mMouseVisible=saved.mouse;saved.button->mVisible=saved.visible;saved.button->mBtnNoDraw=saved.noDraw;}
+    {saved.button->Resize(saved.rect.mX,saved.rect.mY,saved.rect.mWidth,saved.rect.mHeight);saved.button->mUsePolygonShape=saved.polygon;saved.button->mMouseVisible=saved.mouse;saved.button->mVisible=saved.visible;saved.button->mBtnNoDraw=saved.noDraw;saved.button->SetDisabled(saved.disabled);}
     mImpl->saved.clear();mImpl->selector=nullptr;mImpl->active=false;
 }
 bool NativeFusionMenu::Sync(GameSelector* selector)
@@ -132,7 +132,7 @@ bool NativeFusionMenu::Sync(GameSelector* selector)
         for(const auto& binding:mImpl->Current().bindings)
         {
             auto* button=Button(selector,binding.name);if(!button)continue;
-            mImpl->saved.push_back({button,Sexy::Rect(button->mX,button->mY,button->mWidth,button->mHeight),button->mUsePolygonShape,button->mMouseVisible,button->mVisible,button->mBtnNoDraw});
+            mImpl->saved.push_back({button,Sexy::Rect(button->mX,button->mY,button->mWidth,button->mHeight),button->mUsePolygonShape,button->mMouseVisible,button->mVisible,button->mBtnNoDraw,button->mDisabled});
         }
         std::vector<NewLawnButton*> extras;
 #ifdef _HAS_ZOMBATAR
@@ -149,7 +149,7 @@ bool NativeFusionMenu::Sync(GameSelector* selector)
         extras.push_back(selector->mUnlockButton);
 #endif
         for(auto* button:extras)if(button)
-            mImpl->saved.push_back({button,Sexy::Rect(button->mX,button->mY,button->mWidth,button->mHeight),button->mUsePolygonShape,button->mMouseVisible,button->mVisible,button->mBtnNoDraw});
+            mImpl->saved.push_back({button,Sexy::Rect(button->mX,button->mY,button->mWidth,button->mHeight),button->mUsePolygonShape,button->mMouseVisible,button->mVisible,button->mBtnNoDraw,button->mDisabled});
     }
     const auto& scene=mImpl->Current();
     for(const auto& binding:scene.bindings)
@@ -157,6 +157,7 @@ bool NativeFusionMenu::Sync(GameSelector* selector)
         auto* button=Button(selector,binding.name);if(!button)continue;
         const auto rect=SourceRect(binding.source,mImpl->app,scene.width);
         button->Resize(rect.mX,rect.mY,rect.mWidth,rect.mHeight);button->mUsePolygonShape=false;button->mBtnNoDraw=true;
+        if(binding.name=="minigame")button->SetDisabled(false); // Source side campaigns have their own progress.
     }
     for(size_t i=scene.bindings.size();i<mImpl->saved.size();++i)
     {mImpl->saved[i].button->mVisible=false;mImpl->saved[i].button->mMouseVisible=false;mImpl->saved[i].button->mBtnNoDraw=true;}

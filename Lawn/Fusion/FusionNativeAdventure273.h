@@ -1,12 +1,20 @@
 #pragma once
 #include "FusionAdventureSession273.h"
 #include "FusionCampaign272Rules.h"
+#include "FusionCampaign41Registry.h"
 #include <string>
 class Board;class Zombie;class Coin;
+namespace Sexy {class Graphics;}
 namespace LawnFusion
 {
 // One bounded readiness policy for host entry, remote entry and live scheduler.
 // Public exposure and profile unlocks remain separate requirements.
+bool NativeSourceCampaignLevelReady41(FusionCampaign41Key,uint32_t cycle,std::string* error=nullptr,int coopDifficulty=1);
+void DrawNativeSourceStarMission41(Board*,Sexy::Graphics*);
+void AddNativeSourceStarMissionCount41(Board*,int level,int32_t value=1);
+void ReportNativeSourceStarMissionDamage41(Board*,int report,int64_t damage,int sourceDamageType);
+bool GetNativeSourceStarMissionResult41(const Board*,int level,uint8_t result);
+bool QueryNativeSourceCampaignSettings41(const Board*,FusionCampaign41Settings&);
 bool NativeSourceAdventureLevelReady41(int level,uint32_t cycle,std::string* error=nullptr);
 inline bool NativeSourceAdventureLevelReady273(int level,uint32_t cycle)
 {return NativeSourceAdventureLevelReady280(level,cycle);}

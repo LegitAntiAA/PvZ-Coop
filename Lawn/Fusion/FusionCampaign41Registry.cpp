@@ -13,7 +13,7 @@ using Operation=FusionCampaign41Operation;
 #include "FusionCampaign41Data.inc"
 bool Valid(const FusionCampaign41Settings& s)
 {
-    return s.sun>=0&&s.money>=0&&s.seedCount>=-1&&s.seedCount<=13&&s.adventureBuff>=-1&&
+    return s.redLineColumn>=0&&s.redLineColumn<=10&&s.sun>=0&&s.money>=0&&s.seedCount>=-1&&s.seedCount<=13&&s.adventureBuff>=-1&&
         std::isfinite(s.conveyorInterval)&&s.conveyorInterval>0&&std::isfinite(s.firstWave)&&s.firstWave>=0&&
         std::isfinite(s.waveInterval)&&s.waveInterval>0&&std::isfinite(s.zombieHealth)&&s.zombieHealth>0&&
         std::isfinite(s.zombieDamage)&&s.zombieDamage>0&&std::isfinite(s.zombieSpeed)&&s.zombieSpeed>0&&
@@ -65,7 +65,8 @@ bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor& d,
         switch(op.field)
         {
         case Field::Sun:integer=&next.sun;break;case Field::Money:integer=&next.money;break;
-        case Field::SeedCount:integer=&next.seedCount;break;case Field::AdventureBuff:integer=&next.adventureBuff;break;
+        case Field::SeedCount:integer=&next.seedCount;break;
+        case Field::RedLineColumn:integer=&next.redLineColumn;next.redLineVisible=true;break;case Field::AdventureBuff:integer=&next.adventureBuff;break;
         case Field::ConveyorInterval:real=&next.conveyorInterval;break;
         case Field::FirstWave:real=&next.firstWave;break;case Field::WaveInterval:real=&next.waveInterval;break;
         case Field::ZombieCount:real=&next.zombieCount;break;case Field::ZombieHealth:real=&next.zombieHealth;break;
@@ -79,6 +80,13 @@ bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor& d,
     }
     if(!Valid(next))return false;
     after=next;return true;
+}
+bool FusionCampaign41InitialSettings(FusionCampaign41Key key,FusionCampaign41Settings&output)
+{
+ const auto*d=FindFusionCampaign41(key);if(!d||d->scene>4)return false;
+ FusionCampaign41Settings before;
+ constexpr int initialSun[]={500,150,300,150,300};before.sun=initialSun[d->scene];
+ return ApplyFusionCampaign41Setup(*d,before,output);
 }
 bool TryGetFusionCampaign41Waves(FusionCampaign41Key key,int cycle,int coop,int& output)
 {

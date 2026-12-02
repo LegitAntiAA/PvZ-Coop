@@ -40,7 +40,13 @@ bool Current(Board* b)
 {return IsNativeSourceAdventureWorld342(b);}
 bool Input41(const FusionCampaign342Plan& plan,int cycle,int difficulty,int coop,FusionCampaign41WaveInput& output,std::string* error)
 {
-    const auto* source=plan.source;const auto* d=source?FindFusionCampaign41({0,source->level}):nullptr;
+    const auto* source=plan.source;
+    if(plan.campaign41){
+        const auto*d=plan.campaign41;FusionCampaign41WaveInput next;next.key=d->key;next.cycle=cycle;next.sourceDifficulty=difficulty;next.coopDifficulty=coop;
+        if(!FusionCampaign41InitialSettings(d->key,next.settings)){if(error)*error="Source strategy initial settings unavailable.";return false;}
+        output=next;return true;
+    }
+    const auto* d=source?FindFusionCampaign41({0,source->level}):nullptr;
     const auto fail=[&](const char* why){if(error)*error=why;return false;};
     if(!source||!d||d->registeredLevelData||d->scene!=source->scene||d->rows!=source->rows||
        d->columns!=source->columns||d->firstCycleWaves!=source->firstCycleWaves)
@@ -104,7 +110,7 @@ bool CanSpawn(void* user,std::span<const uint16_t> kinds)
     auto& a=*static_cast<Adapter*>(user);auto* b=a.board;
     if(!Current(b)||b->mApp->NetIsClient()||b->mPaused||b->mApp->mGameScene!=SCENE_PLAYING)
         return Reject(a,"Source scheduler cannot spawn outside its active host Board.");
-    if(a.plan.source->rows==5)return CanAllocateNativeSourceZombieBatch280(b,kinds,a.error);
+    if(FusionCampaign342Rows(a.plan)==5)return CanAllocateNativeSourceZombieBatch280(b,kinds,a.error);
     FusionSourceDeathBudget319 peak;
     for(auto kind:kinds)
     {
@@ -132,7 +138,7 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
     const float sourceRootX=float(b->GetCellCenterX(b->GetColumnCount()-1,0))+
         2.6f*(float(b->GetCellPitchX())/1.35f);
     if(!std::isfinite(sourceRootX))return Reject(a,"Source scheduler spawn projection is invalid.");
-    std::vector<uint8_t> ice(size_t(a.plan.source->rows));
+    std::vector<uint8_t> ice(size_t(FusionCampaign342Rows(a.plan)));
     // Native projection of source iceRoadX==35 (no road), not a new ice clock.
     for(size_t row=0;row<ice.size();++row)ice[row]=b->mIceTimer[row]>0?1:0;
     std::vector<FusionAdventureScheduler273Spawn> projected;projected.reserve(batch.size());
@@ -160,7 +166,7 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
     }
     if(!TrySumFusionAdventureBirthHealth273(health,output))return Reject(a,"Source scheduler actual birth health is invalid.");
     LawnNet::NetTrace("Fusion source Adventure273 wave=%d count=%zu birthHP=%.9g rootX=%.9g sourceRows=%u nativeSlotAdaptation=0",
-        wave,batch.size(),output,sourceRootX,a.plan.source->rows);
+        wave,batch.size(),output,sourceRootX,FusionCampaign342Rows(a.plan));
     return true;
 }
 }
@@ -172,18 +178,31 @@ bool NativeSourceAdventureLevelReady41(int level,uint32_t cycle,std::string* err
     return BuildFusionCampaign342Plan(level,cycle,plan,error)&&Input41(plan,int(cycle),2,1,input,error)&&
         Dependencies41(plan,input,dependencies,error,true);
 }
+bool NativeSourceCampaignLevelReady41(FusionCampaign41Key key,uint32_t cycle,std::string*error,int coop)
+{
+ if(key.mode==0)return NativeSourceAdventureLevelReady41(key.level,cycle,error);
+ const auto*d=FindFusionCampaign41(key);
+ // First complete strategy batch. Later source rows remain in the registry
+ // without being presented as playable by an earlier shared engine patch.
+ if(!d||key.mode!=10||key.level<1||key.level>18){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t>deps;
+ if(!BuildFusionCampaign41SpawnPlan(key,cycle,plan,error,coop)||!Input41(plan,int(cycle),2,coop,input,error)||
+    !Dependencies41(plan,input,deps,error,true))return false;
+ for(auto kind:d->conveyor)if(!FusionUsesSource41Plant(kind)||GetNativeSeedForPlant(kind)==SEED_NONE){if(error)*error="Source strategy conveyor factory is not admitted.";return false;}
+ if(error)error->clear();return true;
+}
 Result InitializeNativeAdventureScheduler273(Board* board,FusionAdventureScheduler273State& state,
-    int level,int cycle,int difficulty,const FusionAdventureScheduler273Random& random,std::string* error,int coopDifficulty)
+    int level,int cycle,int difficulty,const FusionAdventureScheduler273Random& random,std::string* error,int coopDifficulty,uint8_t sourceMode41)
 {
     if(error)error->clear();
     if(!board||!board->mApp||board->mApp->NetIsClient())return Result::NotHost;
     Adapter adapter{board,error};adapter.random=random;
-    if(!Current(board)||!NativeSourceAdventureLevelReady273(level,uint32_t(cycle)))
+    const FusionCampaign41Key key{sourceMode41,uint16_t(level)};
+    if(!Current(board)||!NativeSourceCampaignLevelReady41(key,uint32_t(cycle),error,coopDifficulty))
     {Reject(adapter,"Source scheduler requires the shared admitted source scene/controller policy.");return Result::NotReady;}
-    const auto* config=FindFusionSourceAdventure272(level);
-    if(!config||!BuildFusionCampaign342Plan(level,uint32_t(cycle),adapter.plan,error,coopDifficulty)){Reject(adapter,"Source scheduler descriptor is unavailable.");return Result::NotReady;}
+    if(!BuildFusionCampaign41SpawnPlan(key,uint32_t(cycle),adapter.plan,error,coopDifficulty)){Reject(adapter,"Source scheduler descriptor is unavailable.");return Result::NotReady;}
     const auto* context=GetNativeContext(board);
-    if(!context||!context->sourceCampaign41Enabled||context->sourceCampaign41Key!=FusionCampaign41Key{0,uint16_t(level)}||
+    if(!context||!context->sourceCampaign41Enabled||context->sourceCampaign41Key!=key||
        !NativeSourceDamage41WorldSupported(board))
     {Reject(adapter,"Source4.1 campaign requires its canonical ordinary host world.");return Result::NotReady;}
     FusionCampaign41WaveInput input;
@@ -204,9 +223,10 @@ Result UpdateNativeAdventureScheduler273(Board* board,FusionAdventureScheduler27
     events={};if(error)error->clear();
     if(!board||!board->mApp||board->mApp->NetIsClient())return Result::NotHost;
     Adapter adapter{board,error};adapter.random=random;
-    if(!Current(board)||!NativeSourceAdventureLevelReady273(state.level,uint32_t(state.cycle)))
+    const FusionCampaign41Key key{state.sourceMode41,uint16_t(state.level)};
+    if(!Current(board)||!NativeSourceCampaignLevelReady41(key,uint32_t(state.cycle),error,state.coopDifficulty))
     {Reject(adapter,"Source scheduler lost its admitted native source Board.");return Result::NotReady;}
-    if(!BuildFusionCampaign342Plan(state.level,uint32_t(state.cycle),adapter.plan,error,state.coopDifficulty))return Result::NotReady;
+    if(!BuildFusionCampaign41SpawnPlan(key,uint32_t(state.cycle),adapter.plan,error,state.coopDifficulty))return Result::NotReady;
     auto effective=input;effective.host=input.host&&!board->mApp->NetIsClient();
     effective.paused=input.paused||board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING;
     FusionAdventureScheduler273Callbacks callbacks;

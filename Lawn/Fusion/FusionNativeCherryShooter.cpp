@@ -395,8 +395,9 @@ bool NativeSpruce41WorldSupported(const Board* board)
     const auto* c=GetNativeContext(board);bool reward=true;
     // Native immutable mode identity is the exact source LevelType projection.
     return c&&!c->adventureTeardown&&c->adventure.enabled&&c->sourceCampaign41Enabled&&
-        c->sourceCampaign41Key.mode==0&&FindFusionCampaign41(c->sourceCampaign41Key)&&
-        TryFusionAdventureResult41Default(c->sourceCampaign41Key.mode,reward)&&!reward;
+        FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&FindFusionCampaign41(c->sourceCampaign41Key)&&
+        (c->sourceCampaign41Key.mode==10?!(reward=GetNativeSourceStarMissionResult41(board,62,2)):
+         TryFusionAdventureResult41Default(c->sourceCampaign41Key.mode,reward)&&!reward);
 }
 
 bool IsNativeSpruce41Projectile(const Projectile* p)

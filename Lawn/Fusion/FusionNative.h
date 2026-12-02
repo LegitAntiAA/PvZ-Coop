@@ -7,6 +7,7 @@
 #include "FusionSourceSea960_41Rules.h"
 #include "FusionSourcePeaMine1007State41.h"
 #include "FusionSourceGrave41Rules.h"
+#include "FusionSourcePotatoPuff1170_41Rules.h"
 #include "FusionSourcePlantwalker41Rules.h"
 #include "FusionSourceSniperLeaves41State.h"
 #include "FusionSourceSniperLeaves41Rules.h"
@@ -484,6 +485,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
+        if(d.kind==1170)return d.batchMode<=1&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&
+            !d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourcePotatoPuff1170AttackValid41(s,d.batchShotCount);
         if(d.kind==243)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&
             !d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&
             SourceHamburger243AttackValid41(s,d.batchShotCount,d.sourcePlantStage41);
@@ -695,6 +698,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==38)return neutral&&!d.sourceAttribute41.ready;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1294){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1452){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=40&&c.last>=0&&c.last<=40&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1170)return neutral&&!d.sourceAttributeCount41&&SourcePotatoPuff1170ClockValid41(d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1171){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=20&&c.last>=0&&c.last<=20&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&SourceSeedEffect41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceAttributeClock41Valid(d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==959){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=1.5f&&c.last>=0&&c.last<=1.5f&&c.maximum==-1&&!d.sourceAttributeCount41;}
@@ -957,6 +961,7 @@ struct NativeContext
     int adventureTick = -1;
     int adventureEnemyCount = 0;
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
+    int64_t sourceStarDamage1004_41=0; // Host-only actual DamageReporter total for Star Day4; no parallel damage application.
     uint32_t adventureMissionPlantUID = 0; // Host-private full Plant generation for source Tutor4/7; never FNS.
     uint32_t adventureMissionZombieUID = 0; // Host-private full Zombie generation for source Tutor7/8; never FNS.
     int adventureSkySunTicks = 750;

@@ -1,5 +1,6 @@
 #include "FusionAdventureProgress273.h"
 #include "FusionCampaign272Rules.h"
+#include "FusionCampaign41Registry.h"
 #include "FusionAdventureLesson346Rules.h"
 #include <cmath>
 #include <limits>
@@ -9,7 +10,11 @@ namespace LawnFusion
 namespace
 {
 constexpr uint64_t mask=(uint64_t{1}<<kFusionAdventureLevels273)-1;
-bool Level(int level){return level>=1&&level<=kFusionAdventureLevels273;}
+bool Mode41(uint8_t mode){return mode==0||mode==8||mode==10;}
+bool Level(int level,uint8_t mode=0)
+{return Mode41(mode)&&level>=FirstFusionCampaignLevel41(mode)&&level<=LastFusionCampaignLevel41(mode)&&FindFusionCampaign41({mode,uint16_t(level)});}
+uint64_t LowMask41(uint8_t mode)
+{return mode==10?~uint64_t{}:mode==8?((uint64_t{1}<<18)-1)^((uint64_t{1}<<9)-1):mask;}
 bool Cycle(uint32_t cycle){return cycle>0&&cycle<=uint32_t((std::numeric_limits<int32_t>::max)());}
 uint16_t Minus(uint16_t value,uint32_t ticks){return ticks>=value?0:uint16_t(value-ticks);}
 bool TutorialLevel(int level){return level==1||level==4||level==7||level==8||level==10||level==13||level==15||FusionAdventureLesson346Supported(level);}
@@ -67,17 +72,23 @@ bool TutorialValid(const FusionAdventureTutorial273& t,int level)
     return expected!=M::None&&t.message==expected&&t.timerTicks<=maximumTimer;
 }
 }
-bool FusionAdventureProfileValid273(const FusionAdventureProfile273& p)
-{return !(p.completedLevels&~mask)&&Level(p.frontierLevel)&&Cycle(p.cycle);}
-bool FusionAdventureRunValid273(const FusionAdventureRun273& r)
+uint16_t FirstFusionCampaignLevel41(uint8_t mode){return mode==8?10:Mode41(mode)?1:0;}
+uint16_t LastFusionCampaignLevel41(uint8_t mode){return mode==0?45:mode==8?18:mode==10?72:0;}
+FusionAdventureProfile273 DefaultFusionCampaignProfile41(uint8_t mode)
+{FusionAdventureProfile273 p;p.frontierLevel=FirstFusionCampaignLevel41(mode);return p;}
+bool FusionAdventureProfileValid273(const FusionAdventureProfile273& p,uint8_t sourceMode41)
+{return Mode41(sourceMode41)&&SourceStarMissionResults41Valid(sourceMode41,p.sourceStarMissionResults41)&&!(p.completedLevels&~LowMask41(sourceMode41))&&
+ (sourceMode41==10?!(p.completedLevelsHigh41&~uint64_t{255}):!p.completedLevelsHigh41)&&Level(p.frontierLevel,sourceMode41)&&Cycle(p.cycle);}
+bool FusionAdventureRunValid273(const FusionAdventureRun273& r,uint8_t sourceMode41)
 {
-    if(!TutorialValid(r.tutorial,r.level))return false;
+    if(!Mode41(sourceMode41))return false;
+    if(sourceMode41==0?!TutorialValid(r.tutorial,r.level):(r.tutorial.active||r.tutorial.stage||r.tutorial.timerTicks||r.tutorial.messageTicks||r.tutorial.message!=FusionAdventureMessage273::None))return false;
     if(!std::isfinite(r.trophySpawnX)||!std::isfinite(r.trophySpawnY)||
         std::abs(r.trophySpawnX)>8192||std::abs(r.trophySpawnY)>8192)return false;
     if(!r.level)return !r.cycle&&!r.tutorial.active&&!r.over&&!r.rewardCollected&&!r.trophyNetId&&
         !r.trophyToken&&!r.rewardTicks&&!r.replay&&!r.transitionReady&&!r.transitionTaken&&r.tutorial.stage==0&&
         r.trophySpawnX==0&&r.trophySpawnY==0;
-    if(!Level(r.level)||!Cycle(r.cycle)||((!TutorialLevel(r.level)||r.cycle!=1)&&r.tutorial.stage))return false;
+    if(!Level(r.level,sourceMode41)||!Cycle(r.cycle)||((!TutorialLevel(r.level)||r.cycle!=1)&&r.tutorial.stage))return false;
     if((!TutorialLevel(r.level)||r.cycle!=1)&&r.tutorial.active)return false;
     if(bool(r.trophyNetId)!=bool(r.trophyToken)||r.rewardTicks>kFusionAdventureRewardTicks273)return false;
     if(!r.over)return !r.trophyNetId&&!r.rewardCollected&&!r.rewardTicks&&!r.transitionReady&&!r.transitionTaken&&
@@ -86,21 +97,22 @@ bool FusionAdventureRunValid273(const FusionAdventureRun273& r)
     if(!r.rewardCollected)return !r.rewardTicks&&!r.transitionReady&&!r.transitionTaken;
     return r.trophyNetId&&((r.rewardTicks==0)==r.transitionReady)&&(!r.transitionTaken||r.transitionReady);
 }
-bool FusionAdventureLevelCompleted273(const FusionAdventureProfile273& p,int level)
-{return FusionAdventureProfileValid273(p)&&Level(level)&&(p.completedLevels&(uint64_t{1}<<(level-1)));}
-bool CanEnterFusionAdventureLevel273(const FusionAdventureProfile273& p,int level)
-{return FusionAdventureProfileValid273(p)&&Level(level)&&(level==p.frontierLevel||FusionAdventureLevelCompleted273(p,level));}
+bool FusionAdventureLevelCompleted273(const FusionAdventureProfile273& p,int level,uint8_t sourceMode41)
+{if(!FusionAdventureProfileValid273(p,sourceMode41)||!Level(level,sourceMode41))return false;
+ return level<=64?(p.completedLevels&(uint64_t{1}<<(level-1))):(p.completedLevelsHigh41&(uint64_t{1}<<(level-65)));}
+bool CanEnterFusionAdventureLevel273(const FusionAdventureProfile273& p,int level,uint8_t sourceMode41)
+{return FusionAdventureProfileValid273(p,sourceMode41)&&Level(level,sourceMode41)&&(level==p.frontierLevel||FusionAdventureLevelCompleted273(p,level,sourceMode41));}
 bool FusionAdventureBaseUnlocked273(const FusionAdventureProfile273& p,uint16_t kind)
 {
     int completed=0;
     return FusionAdventureProfileValid273(p)&&TryGetFusionSourceBaseUnlock272(kind,completed)&&
         (!completed||FusionAdventureLevelCompleted273(p,completed));
 }
-bool BeginFusionAdventureRun273(const FusionAdventureProfile273& p,int level,bool disabled,FusionAdventureRun273& out)
+bool BeginFusionAdventureRun273(const FusionAdventureProfile273& p,int level,bool disabled,FusionAdventureRun273& out,uint8_t sourceMode41)
 {
-    if(!CanEnterFusionAdventureLevel273(p,level))return false;
+    if(!CanEnterFusionAdventureLevel273(p,level,sourceMode41))return false;
     FusionAdventureRun273 r;r.level=uint16_t(level);r.cycle=p.cycle;r.replay=level!=p.frontierLevel;
-    r.tutorial.active=TutorialLevel(level)&&p.cycle==1&&!disabled;out=r;return true;
+    r.tutorial.active=sourceMode41==0&&TutorialLevel(level)&&p.cycle==1&&!disabled;out=r;return true;
 }
 uint16_t FusionAdventureMessageDuration273(FusionAdventureMessage273 message)
 {
@@ -254,45 +266,46 @@ bool FusionAdventureCardsIgnoreExpiry273(const FusionAdventureRun273& r)
 bool FusionAdventureTutorialShowsZombieHealth284(const FusionAdventureRun273& r)
 {return FusionAdventureRunValid273(r)&&r.tutorial.active&&r.tutorial.stage==2&&
     (r.level==15||r.level==22||r.level==24);}
-bool TryArmFusionAdventureReward273(FusionAdventureRun273& r,int wave,int maximum,int enemies,bool iz)
+bool TryArmFusionAdventureReward273(FusionAdventureRun273& r,int wave,int maximum,int enemies,bool iz,uint8_t sourceMode41)
 {
-    if(!FusionAdventureRunValid273(r)||!r.level||r.over||r.tutorial.active||iz||maximum<=0||wave<maximum||enemies>0)return false;
+    if(!FusionAdventureRunValid273(r,sourceMode41)||!r.level||r.over||r.tutorial.active||iz||maximum<=0||wave<maximum||enemies>0)return false;
     r.over=true;return true;
 }
-bool BindFusionAdventureTrophy273(FusionAdventureRun273& r,uint16_t id,uint32_t token)
+bool BindFusionAdventureTrophy273(FusionAdventureRun273& r,uint16_t id,uint32_t token,uint8_t sourceMode41)
 {
-    if(!FusionAdventureRunValid273(r)||!r.over||r.trophyNetId||!id||!token)return false;
+    if(!FusionAdventureRunValid273(r,sourceMode41)||!r.over||r.trophyNetId||!id||!token)return false;
     r.trophyNetId=id;r.trophyToken=token;return true;
 }
-bool IsFusionAdventureTrophy273(const FusionAdventureRun273& r,uint16_t id,uint32_t token)
-{return FusionAdventureRunValid273(r)&&r.over&&id&&token&&r.trophyNetId==id&&r.trophyToken==token;}
-bool TryCollectFusionAdventureReward273(FusionAdventureProfile273& p,FusionAdventureRun273& r,uint16_t id,uint32_t token)
+bool IsFusionAdventureTrophy273(const FusionAdventureRun273& r,uint16_t id,uint32_t token,uint8_t sourceMode41)
+{return FusionAdventureRunValid273(r,sourceMode41)&&r.over&&id&&token&&r.trophyNetId==id&&r.trophyToken==token;}
+bool TryCollectFusionAdventureReward273(FusionAdventureProfile273& p,FusionAdventureRun273& r,uint16_t id,uint32_t token,uint8_t sourceMode41)
 {
-    if(!FusionAdventureProfileValid273(p)||!IsFusionAdventureTrophy273(r,id,token)||r.rewardCollected||
-        r.cycle!=p.cycle||!CanEnterFusionAdventureLevel273(p,r.level)||r.replay!=(r.level!=p.frontierLevel))return false;
+    if(!FusionAdventureProfileValid273(p,sourceMode41)||!IsFusionAdventureTrophy273(r,id,token,sourceMode41)||r.rewardCollected||
+        r.cycle!=p.cycle||!CanEnterFusionAdventureLevel273(p,r.level,sourceMode41)||r.replay!=(r.level!=p.frontierLevel))return false;
     auto profile=p;
-    profile.completedLevels|=uint64_t{1}<<(r.level-1);
+    if(r.level<=64)profile.completedLevels|=uint64_t{1}<<(r.level-1);
+    else profile.completedLevelsHigh41|=uint64_t{1}<<(r.level-65);
     if(!r.replay)
     {
-        if(profile.frontierLevel==45)
+        if(profile.frontierLevel==LastFusionCampaignLevel41(sourceMode41))
         {
             if(profile.cycle==uint32_t((std::numeric_limits<int32_t>::max)()))return false;
-            profile.frontierLevel=1;++profile.cycle;
+            profile.frontierLevel=FirstFusionCampaignLevel41(sourceMode41);++profile.cycle;
         }
         else ++profile.frontierLevel;
     }
     r.rewardCollected=true;r.rewardTicks=kFusionAdventureRewardTicks273;p=profile;return true;
 }
-bool StepFusionAdventureReward273(FusionAdventureRun273& r,uint32_t ticks)
+bool StepFusionAdventureReward273(FusionAdventureRun273& r,uint32_t ticks,uint8_t sourceMode41)
 {
-    if(!FusionAdventureRunValid273(r)||!r.rewardCollected||r.transitionReady)return false;
+    if(!FusionAdventureRunValid273(r,sourceMode41)||!r.rewardCollected||r.transitionReady)return false;
     r.rewardTicks=Minus(r.rewardTicks,ticks);
     if(r.rewardTicks)return false;
     r.transitionReady=true;return true;
 }
-bool TakeFusionAdventureTransition273(const FusionAdventureProfile273& p,FusionAdventureRun273& r,FusionAdventureTransition273& out)
+bool TakeFusionAdventureTransition273(const FusionAdventureProfile273& p,FusionAdventureRun273& r,FusionAdventureTransition273& out,uint8_t sourceMode41)
 {
-    if(!FusionAdventureProfileValid273(p)||!FusionAdventureRunValid273(r)||!r.transitionReady||r.transitionTaken)return false;
+    if(!FusionAdventureProfileValid273(p,sourceMode41)||!FusionAdventureRunValid273(r,sourceMode41)||!r.transitionReady||r.transitionTaken)return false;
     FusionAdventureTransition273 transition;transition.returnToSelector=r.replay;
     transition.nextCycle=p.cycle;transition.nextLevel=r.replay?0:p.frontierLevel;
     r.transitionTaken=true;out=transition;return true;

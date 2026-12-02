@@ -6,7 +6,7 @@ bool PotBuffWorld41(Board*b)
  const auto*c=GetNativeContext(b);const auto*t=GetNativeTravelBuff369(b);
  // The admitted ordinary raw0 branch has boardTag.isTravel=false and no
  // TravelAdvanced37; DragonPot.Start's optional PierdUpdate is not started.
- return c&&!c->adventureTeardown&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&t&&!t->advanced&&!t->ultimate;
+ return c&&!c->adventureTeardown&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&t&&!t->advanced&&!t->ultimate;
 }
 Plant* PotBuffOwner41(const NativePlant41Key& key)
 {

@@ -1,4 +1,4 @@
-﻿#include "NetCommon.h"
+#include "NetCommon.h"
 #include "NetTraceLog.h"
 #include "../Fusion/FusionCampaign272Rules.h"
 #include "../../ConstEnums.h"
@@ -1345,7 +1345,18 @@ bool NetLoadConfig(NetConfig& theConfig)
 			else if(aKey=="fusion_source_cycle")theConfig.mFusionSourceProfile.cycle=valid&&number<=INT32_MAX?uint32_t(number):0;
 			else theConfig.mFusionSourceProfile.frontierLevel=valid&&number<=UINT16_MAX?uint16_t(number):0;
 		}
-		else if (aKey == "base_snapshot_rate")
+        else if(aKey=="fusion_star_mission0"||aKey=="fusion_star_mission1"||aKey=="fusion_star_mission2"||aKey=="fusion_star_completed"||aKey=="fusion_star_high"||aKey=="fusion_star_cycle"||aKey=="fusion_star_frontier"||
+                aKey=="fusion_snow_completed"||aKey=="fusion_snow_cycle"||aKey=="fusion_snow_frontier")
+        {
+            char* end=nullptr;const auto number=strtoull(aValue.c_str(),&end,10);const bool valid=!aValue.empty()&&end&&!*end;
+            auto& profile=aKey.find("fusion_star_")==0?theConfig.mFusionStarProfile41:theConfig.mFusionSnowProfile41;
+            if(aKey.find("fusion_star_mission")==0)profile.sourceStarMissionResults41[size_t(aKey.back()-'0')]=valid?number:UINT64_MAX;
+            else if(aKey.ends_with("_completed"))profile.completedLevels=valid?number:UINT64_MAX;
+            else if(aKey.ends_with("_high"))profile.completedLevelsHigh41=valid?number:UINT64_MAX;
+            else if(aKey.ends_with("_cycle"))profile.cycle=valid&&number<=INT32_MAX?uint32_t(number):0;
+            else profile.frontierLevel=valid&&number<=UINT16_MAX?uint16_t(number):0;
+        }
+        else if (aKey == "base_snapshot_rate")
 			theConfig.mBaseSnapshotHz = atoi(aValue.c_str());
 		else if (aKey == "window_width")
 			theConfig.mWindowWidth = atoi(aValue.c_str());
@@ -1368,6 +1379,8 @@ bool NetLoadConfig(NetConfig& theConfig)
 	if (theConfig.mBaseSnapshotHz > NET_SNAPSHOT_HZ_MAX) theConfig.mBaseSnapshotHz = NET_SNAPSHOT_HZ_MAX;
 	theConfig.mFusionAdventureLevel = max(1, min(50, theConfig.mFusionAdventureLevel));
 	if(!LawnFusion::FusionAdventureProfileValid273(theConfig.mFusionSourceProfile))theConfig.mFusionSourceProfile={};
+    if(!LawnFusion::FusionAdventureProfileValid273(theConfig.mFusionStarProfile41,10))theConfig.mFusionStarProfile41=LawnFusion::DefaultFusionCampaignProfile41(10);
+    if(!LawnFusion::FusionAdventureProfileValid273(theConfig.mFusionSnowProfile41,8))theConfig.mFusionSnowProfile41=LawnFusion::DefaultFusionCampaignProfile41(8);
 	theConfig.mHeldPlantTintAlpha = max(0, min(255, theConfig.mHeldPlantTintAlpha));
 	theConfig.mHotbarTintAlpha = max(0, min(255, theConfig.mHotbarTintAlpha));
 	theConfig.mHeldPlantOutlineAlpha = max(0, min(255, theConfig.mHeldPlantOutlineAlpha));
@@ -1397,6 +1410,15 @@ bool NetSaveConfig(const NetConfig& theConfig)
 	fprintf(aFile,"fusion_source_completed=%llu\n",static_cast<unsigned long long>(sourceProfile.completedLevels));
 	fprintf(aFile,"fusion_source_cycle=%u\n",sourceProfile.cycle);
 	fprintf(aFile,"fusion_source_frontier=%u\n",unsigned(sourceProfile.frontierLevel));
+    for(uint8_t mode:{uint8_t(10),uint8_t(8)}){
+        const auto* stored=theConfig.GetFusionSourceProfile41(mode);
+        const auto profile=stored&&LawnFusion::FusionAdventureProfileValid273(*stored,mode)?*stored:LawnFusion::DefaultFusionCampaignProfile41(mode);
+        const char* prefix=mode==10?"fusion_star":"fusion_snow";
+        fprintf(aFile,"%s_completed=%llu\n",prefix,static_cast<unsigned long long>(profile.completedLevels));
+        if(mode==10){fprintf(aFile,"%s_high=%llu\n",prefix,static_cast<unsigned long long>(profile.completedLevelsHigh41));
+            for(size_t i=0;i<profile.sourceStarMissionResults41.size();++i)fprintf(aFile,"fusion_star_mission%u=%llu\n",unsigned(i),static_cast<unsigned long long>(profile.sourceStarMissionResults41[i]));}
+        fprintf(aFile,"%s_cycle=%u\n%s_frontier=%u\n",prefix,profile.cycle,prefix,unsigned(profile.frontierLevel));
+    }
 	fprintf(aFile, "base_snapshot_rate=%d\n", theConfig.mBaseSnapshotHz);
 	fprintf(aFile, "window_width=%d\n", theConfig.mWindowWidth);
 	fprintf(aFile, "window_height=%d\n", theConfig.mWindowHeight);

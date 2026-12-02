@@ -40,7 +40,7 @@ bool OrdinaryWorld317(const Board* b)
     if(scene<0||scene>3||rows!=(scene<2?5:6))return false;
     if(c->adventure.enabled)
     {
-        const auto* level=FindFusionSourceAdventure272(c->adventure.run.level);
+        const auto* level=FindFusionCampaign41({c->adventure.sourceMode41,c->adventure.run.level});
         if(!b->mApp->IsFusionSourceAdventure()||c->adventure.run.cycle!=1||!level||level->scene!=scene||
            level->rows!=rows||level->columns!=10)return false;
     }

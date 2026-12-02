@@ -10679,6 +10679,7 @@ void Board::DrawUITop(Graphics* g)
 {
     LawnFusion::DrawNativeBossTools366(this,g);
     LawnFusion::DrawNativeTower41Menu(this,g);
+    LawnFusion::DrawNativeSourceStarMission41(this,g);
 	/*{
 		__m256i value = _mm256_set1_epi32(0xFF000000);
 		__m256i trans_value = _mm256_set1_epi32(0);

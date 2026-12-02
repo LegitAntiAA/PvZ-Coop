@@ -17,7 +17,7 @@ namespace LawnFusion
 bool IsNativeSourceCellItem313(uint8_t type, uint8_t state, int counter)
 {
     return state == GRIDITEM_STATE_NORMAL &&
-        (type == GRIDITEM_LADDER || type == GRIDITEM_FUSION_FREEZED || (type == GRIDITEM_CRATER && counter > 0 && counter <= 18000));
+        (type == GRIDITEM_GRAVESTONE || type == GRIDITEM_LADDER || type == GRIDITEM_FUSION_FREEZED || (type == GRIDITEM_CRATER && counter > 0 && counter <= 18000));
 }
 namespace
 {

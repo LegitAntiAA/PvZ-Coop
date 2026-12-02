@@ -170,7 +170,7 @@ bool NativeSourceFreePeaTap41WorldSupported(const Board* board)
 {
     if(!NativeSourcePlantDamage41WorldSupported(board))return false;
     const auto* c=GetNativeContext(board);
-    return c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&
+    return c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&
         c->adventure.enabled&&!c->adventureTeardown&&FindFusionCampaign41(c->sourceCampaign41Key);
 }
 bool IsNativeSource41FreePeaTapPlant(const Plant* p)

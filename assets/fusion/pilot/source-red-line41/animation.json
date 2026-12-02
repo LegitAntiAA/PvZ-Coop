@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/background/mapitem/RedLine.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": true,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "RedLine",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -5.535601,
+        "y": -0.55000067,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/34c24ac87f4b.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Wallnut_bowlingstripe\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 22\n    height: 502\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34a5e78db5cae6245b3e6f0ebd568a51: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 94f50849806837749b5b6788d334e88b, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1bdd7a3204000000000ae47e13dd7a3204000000000ae47e1bdd7a320c000000000ae47e13dd7a320c0000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 22\n      height: 502\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 11, z: 100, w: 251}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.089999996, y: -2.24}\n    - {x: 0.089999996, y: -2.22}\n    - {x: 0.11, y: -2.1299999}\n    - {x: 0.07, y: -2.08}\n    - {x: 0.11, y: -2.01}\n    - {x: 0.11, y: -1.9399999}\n    - {x: 0.089999996, y: -1.9}\n    - {x: 0.099999994, y: -1.81}\n    - {x: 0.06, y: -1.8}\n    - {x: 0.08, y: -1.7199999}\n    - {x: 0.07, y: -1.63}\n    - {x: 0.049999997, y: -1.52}\n    - {x: 0.08, y: -1.4399999}\n    - {x: 0.07, y: -1.35}\n    - {x: 0.07, y: -1.2099999}\n    - {x: 0.099999994, y: -1.09}\n    - {x: 0.099999994, y: -1.0699999}\n    - {x: 0.06, y: -0.97999996}\n    - {x: 0.07, y: -0.83}\n    - {x: 0.06, y: -0.77}\n    - {x: 0.08, y: -0.69}\n    - {x: 0.049999997, y: -0.66999996}\n    - {x: 0.089999996, y: -0.58}\n    - {x: 0.089999996, y: -0.48999998}\n    - {x: 0.08, y: -0.42}\n    - {x: 0.08, y: -0.31}\n    - {x: 0.07, y: -0.22}\n    - {x: 0.08, y: -0.049999997}\n    - {x: 0.06, y: 0.089999996}\n    - {x: 0.11, y: 0.26999998}\n    - {x: 0.089999996, y: 0.32}\n    - {x: 0.11, y: 0.37}\n    - {x: 0.11, y: 0.45}\n    - {x: 0.06, y: 0.51}\n    - {x: 0.099999994, y: 0.56}\n    - {x: 0.08, y: 0.7}\n    - {x: 0.06, y: 0.81}\n    - {x: 0.11, y: 0.90999997}\n    - {x: 0.11, y: 1.0799999}\n    - {x: 0.07, y: 1.1999999}\n    - {x: 0.08, y: 1.24}\n    - {x: 0.07, y: 1.38}\n    - {x: 0.08, y: 1.4699999}\n    - {x: 0.08, y: 1.49}\n    - {x: 0.089999996, y: 1.5899999}\n    - {x: 0.099999994, y: 1.68}\n    - {x: 0.099999994, y: 1.77}\n    - {x: 0.11, y: 1.8299999}\n    - {x: 0.11, y: 1.87}\n    - {x: 0.07, y: 1.89}\n    - {x: 0.089999996, y: 2.02}\n    - {x: 0.08, y: 2.1499999}\n    - {x: 0.11, y: 2.19}\n    - {x: 0.11, y: 2.25}\n    - {x: 0.089999996, y: 2.33}\n    - {x: 0.049999997, y: 2.3999999}\n    - {x: 0.01, y: 2.48}\n    - {x: -0.01, y: 2.48}\n    - {x: -0.049999997, y: 2.45}\n    - {x: -0.08, y: 2.34}\n    - {x: -0.089999996, y: 2.23}\n    - {x: -0.08, y: 2.12}\n    - {x: -0.089999996, y: 2.04}\n    - {x: -0.11, y: 1.9599999}\n    - {x: -0.11, y: 1.9399999}\n    - {x: -0.06, y: 1.86}\n    - {x: -0.08, y: 1.8499999}\n    - {x: -0.089999996, y: 1.79}\n    - {x: -0.08, y: 1.7199999}\n    - {x: -0.049999997, y: 1.67}\n    - {x: -0.089999996, y: 1.55}\n    - {x: -0.099999994, y: 1.4499999}\n    - {x: -0.089999996, y: 1.31}\n    - {x: -0.08, y: 1.12}\n    - {x: -0.11, y: 1.09}\n    - {x: -0.11, y: 0.94}\n    - {x: -0.099999994, y: 0.89}\n    - {x: -0.089999996, y: 0.85999995}\n    - {x: -0.089999996, y: 0.65}\n    - {x: -0.08, y: 0.55}\n    - {x: -0.099999994, y: 0.48999998}\n    - {x: -0.099999994, y: 0.24}\n    - {x: -0.08, y: 0.17}\n    - {x: -0.08, y: 0.08}\n    - {x: -0.07, y: -0.01}\n    - {x: -0.08, y: -0.089999996}\n    - {x: -0.08, y: -0.28}\n    - {x: -0.11, y: -0.35}\n    - {x: -0.11, y: -0.39999998}\n    - {x: -0.06, y: -0.47}\n    - {x: -0.08, y: -0.5}\n    - {x: -0.089999996, y: -0.55}\n    - {x: -0.07, y: -0.71}\n    - {x: -0.07, y: -0.84}\n    - {x: -0.099999994, y: -0.95}\n    - {x: -0.089999996, y: -1.11}\n    - {x: -0.089999996, y: -1.1999999}\n    - {x: -0.07, y: -1.35}\n    - {x: -0.08, y: -1.53}\n    - {x: -0.08, y: -1.61}\n    - {x: -0.06, y: -1.8299999}\n    - {x: -0.099999994, y: -1.9499999}\n    - {x: -0.089999996, y: -2.05}\n    - {x: -0.07, y: -2.09}\n    - {x: -0.089999996, y: -2.22}\n    - {x: -0.08, y: -2.33}\n    - {x: -0.049999997, y: -2.45}\n    - {x: 0, y: -2.49}\n    - {x: 0.03, y: -2.49}\n    - {x: 0.089999996, y: -2.4299998}\n    - {x: 0.089999996, y: -2.4199998}\n    - {x: 0.08, y: -2.35}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.10999999940395355,
+            "y": 2.509999990463257,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.899749579870047e-09
+          },
+          {
+            "x": 0.10999999940395355,
+            "y": 2.509999990463257,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.899749579870047e-09
+          },
+          {
+            "x": -0.10999999940395355,
+            "y": -2.509999990463257,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 0.9999999981002504
+          },
+          {
+            "x": 0.10999999940395355,
+            "y": -2.509999990463257,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 0.9999999981002504
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/image/Wallnut_bowlingstripe.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 502.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 22.0,
+        "height": 502.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "effc1bc392ab537479f618f0dc45ca52",
+      "node": 0,
+      "sortingOrder": 10,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false
+    }
+  ],
+  "spriteVariants": {
+    "effc1bc392ab537479f618f0dc45ca52": {
+      "texture": "textures/34c24ac87f4b.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Wallnut_bowlingstripe\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 22\n    height: 502\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    34a5e78db5cae6245b3e6f0ebd568a51: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 94f50849806837749b5b6788d334e88b, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1bdd7a3204000000000ae47e13dd7a3204000000000ae47e1bdd7a320c000000000ae47e13dd7a320c0000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 22\n      height: 502\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 11, z: 100, w: 251}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.089999996, y: -2.24}\n    - {x: 0.089999996, y: -2.22}\n    - {x: 0.11, y: -2.1299999}\n    - {x: 0.07, y: -2.08}\n    - {x: 0.11, y: -2.01}\n    - {x: 0.11, y: -1.9399999}\n    - {x: 0.089999996, y: -1.9}\n    - {x: 0.099999994, y: -1.81}\n    - {x: 0.06, y: -1.8}\n    - {x: 0.08, y: -1.7199999}\n    - {x: 0.07, y: -1.63}\n    - {x: 0.049999997, y: -1.52}\n    - {x: 0.08, y: -1.4399999}\n    - {x: 0.07, y: -1.35}\n    - {x: 0.07, y: -1.2099999}\n    - {x: 0.099999994, y: -1.09}\n    - {x: 0.099999994, y: -1.0699999}\n    - {x: 0.06, y: -0.97999996}\n    - {x: 0.07, y: -0.83}\n    - {x: 0.06, y: -0.77}\n    - {x: 0.08, y: -0.69}\n    - {x: 0.049999997, y: -0.66999996}\n    - {x: 0.089999996, y: -0.58}\n    - {x: 0.089999996, y: -0.48999998}\n    - {x: 0.08, y: -0.42}\n    - {x: 0.08, y: -0.31}\n    - {x: 0.07, y: -0.22}\n    - {x: 0.08, y: -0.049999997}\n    - {x: 0.06, y: 0.089999996}\n    - {x: 0.11, y: 0.26999998}\n    - {x: 0.089999996, y: 0.32}\n    - {x: 0.11, y: 0.37}\n    - {x: 0.11, y: 0.45}\n    - {x: 0.06, y: 0.51}\n    - {x: 0.099999994, y: 0.56}\n    - {x: 0.08, y: 0.7}\n    - {x: 0.06, y: 0.81}\n    - {x: 0.11, y: 0.90999997}\n    - {x: 0.11, y: 1.0799999}\n    - {x: 0.07, y: 1.1999999}\n    - {x: 0.08, y: 1.24}\n    - {x: 0.07, y: 1.38}\n    - {x: 0.08, y: 1.4699999}\n    - {x: 0.08, y: 1.49}\n    - {x: 0.089999996, y: 1.5899999}\n    - {x: 0.099999994, y: 1.68}\n    - {x: 0.099999994, y: 1.77}\n    - {x: 0.11, y: 1.8299999}\n    - {x: 0.11, y: 1.87}\n    - {x: 0.07, y: 1.89}\n    - {x: 0.089999996, y: 2.02}\n    - {x: 0.08, y: 2.1499999}\n    - {x: 0.11, y: 2.19}\n    - {x: 0.11, y: 2.25}\n    - {x: 0.089999996, y: 2.33}\n    - {x: 0.049999997, y: 2.3999999}\n    - {x: 0.01, y: 2.48}\n    - {x: -0.01, y: 2.48}\n    - {x: -0.049999997, y: 2.45}\n    - {x: -0.08, y: 2.34}\n    - {x: -0.089999996, y: 2.23}\n    - {x: -0.08, y: 2.12}\n    - {x: -0.089999996, y: 2.04}\n    - {x: -0.11, y: 1.9599999}\n    - {x: -0.11, y: 1.9399999}\n    - {x: -0.06, y: 1.86}\n    - {x: -0.08, y: 1.8499999}\n    - {x: -0.089999996, y: 1.79}\n    - {x: -0.08, y: 1.7199999}\n    - {x: -0.049999997, y: 1.67}\n    - {x: -0.089999996, y: 1.55}\n    - {x: -0.099999994, y: 1.4499999}\n    - {x: -0.089999996, y: 1.31}\n    - {x: -0.08, y: 1.12}\n    - {x: -0.11, y: 1.09}\n    - {x: -0.11, y: 0.94}\n    - {x: -0.099999994, y: 0.89}\n    - {x: -0.089999996, y: 0.85999995}\n    - {x: -0.089999996, y: 0.65}\n    - {x: -0.08, y: 0.55}\n    - {x: -0.099999994, y: 0.48999998}\n    - {x: -0.099999994, y: 0.24}\n    - {x: -0.08, y: 0.17}\n    - {x: -0.08, y: 0.08}\n    - {x: -0.07, y: -0.01}\n    - {x: -0.08, y: -0.089999996}\n    - {x: -0.08, y: -0.28}\n    - {x: -0.11, y: -0.35}\n    - {x: -0.11, y: -0.39999998}\n    - {x: -0.06, y: -0.47}\n    - {x: -0.08, y: -0.5}\n    - {x: -0.089999996, y: -0.55}\n    - {x: -0.07, y: -0.71}\n    - {x: -0.07, y: -0.84}\n    - {x: -0.099999994, y: -0.95}\n    - {x: -0.089999996, y: -1.11}\n    - {x: -0.089999996, y: -1.1999999}\n    - {x: -0.07, y: -1.35}\n    - {x: -0.08, y: -1.53}\n    - {x: -0.08, y: -1.61}\n    - {x: -0.06, y: -1.8299999}\n    - {x: -0.099999994, y: -1.9499999}\n    - {x: -0.089999996, y: -2.05}\n    - {x: -0.07, y: -2.09}\n    - {x: -0.089999996, y: -2.22}\n    - {x: -0.08, y: -2.33}\n    - {x: -0.049999997, y: -2.45}\n    - {x: 0, y: -2.49}\n    - {x: 0.03, y: -2.49}\n    - {x: 0.089999996, y: -2.4299998}\n    - {x: 0.089999996, y: -2.4199998}\n    - {x: 0.08, y: -2.35}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.10999999940395355,
+            "y": 2.509999990463257,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.899749579870047e-09
+          },
+          {
+            "x": 0.10999999940395355,
+            "y": 2.509999990463257,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.899749579870047e-09
+          },
+          {
+            "x": -0.10999999940395355,
+            "y": -2.509999990463257,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 0.9999999981002504
+          },
+          {
+            "x": 0.10999999940395355,
+            "y": -2.509999990463257,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 0.9999999981002504
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/image/Wallnut_bowlingstripe.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 502.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 22.0,
+        "height": 502.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {},
+  "visualBounds": {
+    "minX": -0.1979999989271164,
+    "maxX": 0.1979999989271164,
+    "minY": -4.517999982833863,
+    "maxY": 4.517999982833863
+  },
+  "clips": {},
+  "controller": {
+    "states": [],
+    "layers": [],
+    "serializedController": ""
+  },
+  "nonRenderingComponents": [],
+  "colliders": [],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/background/mapitem/RedLine.prefab",
+      "sha256": "cf34bbe3e92f2135d1e8091fa558eeb2ad59c47a971bbd642a4bbb4d7c11f4a9"
+    },
+    {
+      "path": "Resources/image/Wallnut_bowlingstripe.asset",
+      "sha256": "d077e788bf0c6775323ae9463fe717bb7d37c8a2b41307fbd6270715acb018db"
+    },
+    {
+      "path": "Resources/image/Wallnut_bowlingstripe.asset.meta",
+      "sha256": "bdefb1db82bf89f69609d17ce0009cf228fd9eb67a2992169668c2c4f86c999f"
+    },
+    {
+      "path": "Resources/image/Wallnut_bowlingstripe.png",
+      "sha256": "34c24ac87f4bb26cc136b7455616c6c783471b034751e1cb6a7b22d3a3a92312"
+    },
+    {
+      "path": "Resources/image/Wallnut_bowlingstripe.png.meta",
+      "sha256": "cf2d91efe1192d45c804ed7ccdf030995d9ef80dbbe067868b8b4885eef71bf1"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps."
+}

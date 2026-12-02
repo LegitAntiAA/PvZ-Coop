@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionCampaign272Rules.h"
+#include "FusionCampaign41Registry.h"
 #include "FusionAdventureScheduler273.h"
 #include <vector>
 
@@ -14,7 +15,12 @@ struct FusionCampaign342Plan
     uint8_t waterRows=0;
     bool night=false;
     std::vector<uint16_t> possibleKinds; // Includes Normal0 budget fallback and row variants.
+    const FusionCampaign41Descriptor* campaign41=nullptr; // Actual non-main descriptor; no fabricated Adventure45 row.
 };
+uint8_t FusionCampaign342Rows(const FusionCampaign342Plan&);
+uint8_t FusionCampaign342Scene(const FusionCampaign342Plan&);
+bool BuildFusionCampaign41SpawnPlan(FusionCampaign41Key,uint32_t cycle,FusionCampaign342Plan&,
+    std::string* error=nullptr,int coopDifficulty=1);
 bool BuildFusionCampaign342Plan(int level,uint32_t cycle,FusionCampaign342Plan&,
     std::string* error=nullptr,int coopDifficulty=1);
 // Actual factory/world capability gate, separate from imported data and profile unlocks.

@@ -41,7 +41,7 @@ bool NativeFurnace41EmptyFrozenSetSupported(const Board* board)
     if(!NativeSourcePlantDamage41WorldSupported(board))return false;
     const auto* context=GetNativeContext(board);
     if(!context||!context->adventure.enabled||!context->sourceCampaign41Enabled||
-       context->sourceCampaign41Key.mode!=0)return false;
+       !FusionCampaign41OrdinaryActorMode(context->sourceCampaign41Key.mode))return false;
     const auto* descriptor=FindFusionCampaign41(context->sourceCampaign41Key);
     if(!descriptor||descriptor->registeredLevelData||descriptor->scene>4)return false;
     // Actual FrozenPlant8 actors now share the real native GridItem pool.

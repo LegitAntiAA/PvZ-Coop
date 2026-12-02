@@ -40,6 +40,8 @@ namespace LawnFusion
 {
 namespace
 {
+uint8_t NativeCampaignMode41(const Board*b)
+{const auto*c=GetNativeContext(b);return c&&c->adventure.enabled?c->adventure.sourceMode41:0;}
 bool Current(const Board* b)
 {return b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b);}
 bool Host(const Board* b){return Current(b)&&!b->mApp->NetIsClient();}
@@ -756,7 +758,7 @@ bool UpdateNativeFusionAdventureTutorial273(Board* b,FusionAdventureRun273& r,Fu
 bool NativeFusionAdventureEnemyDied273(Board* b,FusionAdventureRun273& r,int wave,int maximum,int enemies,bool iz,float x,float y)
 {
     if(!Host(b)||!std::isfinite(x)||!std::isfinite(y)||
-        !TryArmFusionAdventureReward273(r,wave,maximum,enemies,iz))return false;
+        !TryArmFusionAdventureReward273(r,wave,maximum,enemies,iz,NativeCampaignMode41(b)))return false;
     // Unity clamps the root+(0,1) anchor to viewport[.2,.8]. Use the actual
     // native viewport and the established source vertical-unit projection.
     r.trophySpawnX=std::clamp(x,float(b->mWidth)*.2f,float(b->mWidth)*.8f);
@@ -765,7 +767,7 @@ bool NativeFusionAdventureEnemyDied273(Board* b,FusionAdventureRun273& r,int wav
 }
 bool EnsureNativeFusionAdventureTrophy273(Board* b,FusionAdventureRun273& r)
 {
-    if(!Host(b)||!FusionAdventureRunValid273(r)||!r.over||r.trophyNetId||r.rewardCollected||
+    if(!Host(b)||!FusionAdventureRunValid273(r,NativeCampaignMode41(b))||!r.over||r.trophyNetId||r.rewardCollected||
         !b->mCoins.mBlock||b->mCoins.mSize>=b->mCoins.mMaxSize)return false;
     auto* coin=b->mCoins.DataArrayAlloc();coin->mApp=b->mApp;coin->mBoard=b;
     // The real Coin owns drawing, native drop physics and hit testing. Create
@@ -775,14 +777,14 @@ bool EnsureNativeFusionAdventureTrophy273(Board* b,FusionAdventureRun273& r)
     if(!coin->mNetId){coin->Die();return false;}
     coin->mPosX=r.trophySpawnX-coin->mWidth*.5f;coin->mPosY=r.trophySpawnY-coin->mHeight*.5f;
     coin->mGroundY=int(coin->mPosY+float(GetNativeFusionPixelsY(b))*.5f);
-    if(!BindFusionAdventureTrophy273(r,coin->mNetId,b->mCoins.DataArrayGetID(coin)))
+    if(!BindFusionAdventureTrophy273(r,coin->mNetId,b->mCoins.DataArrayGetID(coin),NativeCampaignMode41(b)))
     {coin->Die();return false;}
     LawnNet::NetTrace("Fusion source Adventure trophy spawned level=%u id=%u token=%u over=1 progressCommitted=0",
         r.level,r.trophyNetId,r.trophyToken);return true;
 }
 bool IsNativeFusionAdventureTrophy273(const Coin* coin,const FusionAdventureRun273& r)
 {
-    if(!coin||!Current(coin->mBoard)||!FusionAdventureRunValid273(r)||!r.over||!r.trophyToken||
+    if(!coin||!Current(coin->mBoard)||!FusionAdventureRunValid273(r,NativeCampaignMode41(coin?coin->mBoard:nullptr))||!r.over||!r.trophyToken||
         coin->mType!=COIN_TROPHY||!coin->mNetId||coin->mNetId!=r.trophyNetId)return false;
     // Client Coin array generations are local; only the host compares its
     // canonical generation. Commands carry the replicated host token explicitly.
@@ -794,7 +796,7 @@ bool CollectNativeFusionAdventureTrophy273(Coin* coin,int slot,FusionAdventurePr
     committed=false;if(!IsNativeFusionAdventureTrophy273(coin,r))return false;
     auto* b=coin->mBoard;
     if(!Playing(b)||coin->mDead||coin->mNetGhost||!Active(b,slot)||
-        !TryCollectFusionAdventureReward273(profile,r,coin->mNetId,b->mCoins.DataArrayGetID(coin)))return true;
+        !TryCollectFusionAdventureReward273(profile,r,coin->mNetId,b->mCoins.DataArrayGetID(coin),NativeCampaignMode41(b)))return true;
     coin->mCollectX=coin->mPosX;coin->mCollectY=coin->mPosY;
     coin->mIsBeingCollected=true;coin->mHitGround=true;coin->mVelX=coin->mVelY=0;
     coin->mNetCollectionFxStarted=true;
@@ -822,8 +824,8 @@ bool UpdateNativeFusionAdventureTrophy273(Coin* coin,const FusionAdventureRun273
 }
 bool UpdateNativeFusionAdventureReward273(Board* b,FusionAdventureRun273& r)
 {
-    if(!Playing(b)||!FusionAdventureRunValid273(r)||!r.level)return false;
+    if(!Playing(b)||!FusionAdventureRunValid273(r,NativeCampaignMode41(b))||!r.level)return false;
     if(r.over&&!r.trophyNetId)EnsureNativeFusionAdventureTrophy273(b,r);
-    return StepFusionAdventureReward273(r,1);
+    return StepFusionAdventureReward273(r,1,NativeCampaignMode41(b));
 }
 }

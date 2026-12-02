@@ -287,7 +287,7 @@ bool IsNativeSourceBlover41Plant(const Plant* p)
 bool NativeSourceBlover41WorldSupported(const Board* b)
 {
     const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&NativeFusionBackgroundValid(static_cast<uint8_t>(b->mBackground))&&c&&c->sourceCampaign41Enabled&&
-        c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;
+        FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;
 }
 bool NativeSourceBlown41BlocksHorizontal(const Zombie* z)
 {

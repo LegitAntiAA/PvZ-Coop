@@ -25,6 +25,7 @@
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeDisablePlant53_41.h"
+#include "FusionNativeLoonNut41.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionSourceSetPlant41Data.h"
@@ -537,6 +538,13 @@ bool SyncPackets(Board* board, NativeContext& context)
     return true;
 }
 
+bool SourceCampaignCardPlacement41(const Board*b,int col,int row,uint16_t kind,bool&loon)
+{
+ loon=false;FusionCampaign41Settings settings;
+ if(!QueryNativeSourceCampaignSettings41(b,settings)||!FusionCampaign41HasTag(settings,FusionCampaign41Field::isLoonGame))return true;
+ if(!b->IsValidGridCell(col,row)||col>=settings.redLineColumn)return false;
+ loon=kind!=255;return true; // Actual255 goes through regular source SetPlant.
+}
 bool PlantPacket(Board* board, NativeContext& context, int slot, const FusionCommand& command)
 {
     if (context.selection.State().phase != FusionBankPhase::Playing ||
@@ -555,6 +563,11 @@ bool PlantPacket(Board* board, NativeContext& context, int slot, const FusionCom
         GetNativeSeedForPlant(data->kind) == SEED_NONE || packet->mPacketType != GetNativeSeedForPlant(data->kind) ||
         (!conveyor&&!board->CanTakeSunMoney(board->GetSeedPacketCost(*packet)))) return false;
 
+    bool loon=false;if(!SourceCampaignCardPlacement41(board,command.column,command.row,data->kind,loon))return false;
+    const uint16_t packetId=packet->mNetId,kind=data->kind,selectionId=data->selectionId;const auto plantedType=packet->mPacketType;
+    const auto selectionRevision=context.selection.State().revision;
+    auto* app=board->mApp;const auto epoch=context.epoch;const auto serial=GetNativeContextLifetimeSerial41(board);
+    const auto same=[&](){return app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;};
     NativeConveyor308Use conveyorUse;
     if(conveyor&&!PrepareNativeConveyorUse308(board,slot,packet->mNetId,conveyorUse))return false;
 
@@ -563,11 +576,26 @@ bool PlantPacket(Board* board, NativeContext& context, int slot, const FusionCom
     incoming.packetId = packet->mNetId;
     incoming.owner = conveyor?static_cast<uint8_t>(slot):data->owner;
     incoming.randomOrigin = data->randomOrigin;
-    if (!TryPlaceNativeFusionPlant(board, command.column, command.row, incoming,
-        static_cast<uint16_t>(command.targetId), slot, command.targetToken)) return false;
+    if(loon){
+        const auto probe=ProbeNativeSourceLoonNut41(board,command.column,command.row,kind);
+        if(probe==NativeSourceLoonNut41Probe::Unavailable)return false;
+        if(probe==NativeSourceLoonNut41Probe::Ready&&!CreateNativeSourceLoonNut41(board,command.column,command.row,kind)){
+            if(!same())return true;return false;
+        }
+        // A genuine dictionary SourceNull still consumes CardUI.UseOnce.
+    }else if(!TryPlaceNativeFusionPlant(board,command.column,command.row,incoming,
+        static_cast<uint16_t>(command.targetId),slot,command.targetToken))return false;
+    if(!same())return true;
+    if(!board->mSeedBank)return true;
+    packet=nullptr;
+    for(int i=0;i<board->mSeedBank->mNumPackets&&i<SEEDBANK_CAPACITY;++i)
+        if(board->mSeedBank->mSeedPackets[i].mNetId==packetId){packet=&board->mSeedBank->mSeedPackets[i];break;}
+    data=GetNativePacketData(packet);
+    if(!packet||!data||data->kind!=kind||data->selectionId!=selectionId)return true; // Never debit another generation.
+    if(conveyor&&context.selection.State().revision!=selectionRevision&&
+       !PrepareNativeConveyorUse308(board,slot,packetId,conveyorUse))return true;
     if(conveyor)
     {
-        const auto plantedType=packet->mPacketType;
         CommitNativeConveyorUse308(board,conveyorUse);
         board->OnSeedPacketPlanted(plantedType);
         return true;
@@ -598,6 +626,8 @@ bool NativeSourceFlyCellInteraction41Allowed(const Plant* flying)
 
 bool ResolveNativeFusionPlacementTarget(Board* board, int column, int row, uint16_t incoming, Plant*& target, bool worldSpawn)
 {
+    if(!worldSpawn){bool loon=false;if(!SourceCampaignCardPlacement41(board,column,row,incoming,loon))return false;
+        if(loon){target=nullptr;return true;}}
     if(!worldSpawn&&IsNativeSourceConveyor308(board)&&board->mCursorObject&&board->mSeedBank&&
         board->mCursorObject->mCursorType==CURSOR_TYPE_PLANT_FROM_BANK)
     {
@@ -917,7 +947,7 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
     context->adventure = board->mApp->mSourceAdventure;
     if(context->adventure.enabled)
     {
-        const FusionCampaign41Key key{0,context->adventure.run.level};
+        const FusionCampaign41Key key{context->adventure.sourceMode41,context->adventure.run.level};
         if(!FindFusionCampaign41(key))return false;
         context->sourceCampaign41Key=key;context->sourceCampaign41Enabled=true;
     }
@@ -926,8 +956,8 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
     // A future nondefault source mode must bind its own profile before actor admission.
     if(context->adventure.enabled||context->validation)
         context->sourceDamageProfile41=LawnFusionGenerated41::SourceDamage41WorldProfile::OrdinaryAdventureDefault;
-    const auto* sourceLevel=context->adventure.enabled?FindFusionSourceAdventure272(context->adventure.run.level):nullptr;
-    if(context->adventure.enabled&&!sourceLevel)return false;
+    const auto*sourceDescriptor=context->adventure.enabled?FindFusionCampaign41(context->sourceCampaign41Key):nullptr;
+    if(context->adventure.enabled&&!sourceDescriptor)return false;
     const bool conveyor=GetNativeBankPolicy308(board)==FusionBankPolicy::SourceConveyor;
     for (size_t index = 0; !conveyor&&index < FusionPlantCount(); ++index)
     {
@@ -936,7 +966,7 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
         const FusionPlantId kind = plant->id;
         if(context->adventure.enabled)
         {
-            if(!FusionAdventureBaseUnlocked273(context->adventure.profile,kind))continue;
+            if(context->adventure.sourceMode41==0&&!FusionAdventureBaseUnlocked273(context->adventure.profile,kind))continue;
         }
         else if(!context->validation)
         {
@@ -959,16 +989,15 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
             FusionBankEligibleCard card;
             // Use the source scene before the borrowed native layout is configured.
             // Ordinary Adventure has no shooting-board tag.
-            if(sourceLevel ? !TryMakeFusionEnvironmentEligibleCard280(kind,extra,sourceLevel->scene==1||sourceLevel->scene==3,false,card) :
+            if(sourceDescriptor ? !TryMakeFusionEnvironmentEligibleCard280(kind,extra,sourceDescriptor->scene==1||sourceDescriptor->scene==3,false,card) :
                 !TryMakeFusionEligibleCard(kind,extra,card))return false;
             context->eligible.push_back(card);
         }
     }
     if(conveyor)
     {
-        const auto* profile=sourceLevel?FindFusionConveyor305Profile(sourceLevel->level):nullptr;
-        if(!profile)return false;
-        for(const auto kind:profile->orderedPool)
+        if(!sourceDescriptor||sourceDescriptor->conveyor.empty())return false;
+        for(const auto kind:sourceDescriptor->conveyor)
             if(std::none_of(context->eligible.begin(),context->eligible.end(),[&](const auto& card){return card.kind==kind;}))
                 context->eligible.push_back({kind,false,0,0});
         if(!context->selection.OpenConveyor(epoch,difficulty,context->eligible,activeMask))return false;

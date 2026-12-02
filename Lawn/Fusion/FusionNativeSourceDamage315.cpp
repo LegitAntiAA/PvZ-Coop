@@ -46,13 +46,13 @@ namespace
 // Zombie.TakeDamage712250 emits DamageInfo after virtual ApplyDamage.
 // Keep the full allocation through native death callbacks; never rebind a slot.
 struct SourceZombieDamageEvent315Scope {
- LawnApp* app;Board* board;uint32_t uid,token,epoch;uint64_t lifetime;int report;int64_t resolvedDamage;
- SourceZombieDamageEvent315Scope(Zombie*z,int from,int64_t resolved):app(z->mApp),board(z->mBoard),uid(board->mZombies.DataArrayGetID(z)),
-  token(GetNativeSourceZombieData(z)->instanceToken),epoch(GetNativeContext(board)->epoch),lifetime(GetNativeContextLifetimeSerial41(board)),report(from),resolvedDamage(resolved){}
+ LawnApp* app;Board* board;uint32_t uid,token,epoch;uint64_t lifetime;int report;int64_t resolvedDamage;int damageType;
+ SourceZombieDamageEvent315Scope(Zombie*z,int from,int64_t resolved,int type):app(z->mApp),board(z->mBoard),uid(board->mZombies.DataArrayGetID(z)),
+  token(GetNativeSourceZombieData(z)->instanceToken),epoch(GetNativeContext(board)->epoch),lifetime(GetNativeContextLifetimeSerial41(board)),report(from),resolvedDamage(resolved),damageType(type){}
  ~SourceZombieDamageEvent315Scope(){
   if(!SourceZombieDamageEvent41Report(report)||app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=lifetime)return;
   const auto*c=GetNativeContext(board);if(!c||c->epoch!=epoch)return;auto*z=board->mZombies.DataArrayTryToGet(uid);
-  const auto*d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token&&!z->mMindControlled)NativeSourceUltimateIce2Damage41(z,report,resolvedDamage);
+  const auto*d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token&&!z->mMindControlled){NativeSourceUltimateIce2Damage41(z,report,resolvedDamage);if(app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==lifetime)ReportNativeSourceStarMissionDamage41(board,report,resolvedDamage,damageType);}
  }
 };
 bool Authority(Zombie* z)
@@ -80,7 +80,9 @@ bool Terminal(Zombie* z)
     auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
     // DieEvent may explode and retire other real actors. Consume its source
     // reason2 before native teardown, then re-resolve this exact generation.
+    const auto missionSerial=GetNativeContextLifetimeSerial41(board);const auto missionEpoch=GetNativeContext(board)->epoch;
     if(!RetireNativeSourceZombie313(z,2))return false;
+    if(app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==missionSerial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==missionEpoch)AddNativeSourceStarMissionCount41(board,18);
     if(app->mBoard!=board)return true;
     // Commit the immutable cosmetic birth after the recursive gameplay callback
     // succeeds. Its captured identity/pose remain valid if that callback already
@@ -411,7 +413,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
      if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return true;
      const auto*c=GetNativeContext(board);if(!c||c->epoch!=epoch)return true;
      z=board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)return true;}
-    SourceZombieDamageEvent315Scope damageEvent(z,sourceReportType,int64_t(remaining));
+    SourceZombieDamageEvent315Scope damageEvent(z,sourceReportType,int64_t(remaining),sourceType);
     if(!sourcePaper203&&ApplyNativeHeavyTakeDamage313B(z,remaining,sourceType))return true;
     auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
     const uint64_t lifetime=GetNativeContextLifetimeSerial41(board);const uint32_t epoch=GetNativeContext(board)->epoch;

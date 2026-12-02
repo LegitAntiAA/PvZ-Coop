@@ -20,6 +20,13 @@ namespace
 {
 bool Fail(std::string* error,const char* reason){if(error)*error=reason;return false;}
 bool Host(const Board* b){return b&&b->mApp&&!b->mApp->NetIsClient();}
+bool StrategyConveyor308(const Board*b,FusionConveyor305Profile&out)
+{
+ const auto*c=GetNativeContext(b);FusionCampaign41Settings settings;
+ const auto*d=c?FindFusionCampaign41({c->adventure.sourceMode41,c->adventure.run.level}):nullptr;
+ if(!d||!FusionCampaign41InitialSettings(d->key,settings)||!FusionCampaign41HasTag(settings,FusionCampaign41Field::isConvey))return false;
+ out={0,settings.conveyorInterval,d->conveyor};return true;
+}
 bool BirthBudget(const Board* b)
 {
     const auto& state=GetNativeContext(b)->selection.State();
@@ -230,7 +237,7 @@ bool SyncNativeConveyor308(Board* b,std::string* error)
 bool PreflightNativeSourceConveyor308(Board* b,std::string* error)
 {
     if(!IsNativeSourceConveyor308(b))return Fail(error,"source conveyor descriptor/context policy differs");
-    const auto* profile=FindFusionConveyor305Profile(GetNativeContext(b)->adventure.run.level);
+    FusionConveyor305Profile strategy;const auto*profile=StrategyConveyor308(b,strategy)?&strategy:nullptr;
     if(!profile)return Fail(error,"source conveyor feed profile unavailable");
     std::vector<uint16_t> kinds(profile->orderedPool.begin(),profile->orderedPool.end());
     std::sort(kinds.begin(),kinds.end());kinds.erase(std::unique(kinds.begin(),kinds.end()),kinds.end());
@@ -275,7 +282,7 @@ bool UpdateNativeSourceConveyor308(Board* b)
     {live.failed=true;LawnNet::NetTrace("Fusion source conveyor308 invalid canonical view epoch=%u reason=%s",c->epoch,error.c_str());return true;}
     auto feed=live.feed;auto random=live.random;auto bank=c->selection;
     std::array<uint16_t,13> kinds{};size_t count=0;for(const auto& packet:bank.State().packets)kinds[count++]=packet.kind;
-    const auto* profile=FindFusionConveyor305Profile(c->adventure.run.level);
+    FusionConveyor305Profile strategy;const auto*profile=StrategyConveyor308(b,strategy)?&strategy:nullptr;
     if(!profile){error="source conveyor profile unavailable";live.failed=true;}
     else if(count<13&&feed.elapsedSeconds+.01f>profile->intervalSeconds)
     {
@@ -285,7 +292,7 @@ bool UpdateNativeSourceConveyor308(Board* b)
     if(!live.failed)
     {
         FusionConveyor305Step step;
-        if(!StepFusionConveyor305(profile->sourceLevel,feed,std::span<const uint16_t>(kinds.data(),count),.01f,false,
+        if(!StepFusionConveyor305(*profile,feed,std::span<const uint16_t>(kinds.data(),count),.01f,false,
             [&](size_t maximum,size_t& index){if(!maximum||maximum>(std::numeric_limits<unsigned long>::max)())return false;index=random.Next(static_cast<unsigned long>(maximum));return true;},step))
         {error="source conveyor feed transaction rejected";live.failed=true;}
         else if(!step.birth){live.feed=feed;live.random=random;return true;}

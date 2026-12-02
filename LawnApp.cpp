@@ -6642,7 +6642,7 @@ void LawnApp::NetOnStartGame(LawnNet::NetBuffer& thePayload)
 	const uint8_t aMode = aStart.mGameMode;
 	if (aStart.mContentMode==LawnFusion::ContentMode::Fusion &&
 		(!aStart.mSourceAdventure.enabled&&!CanStartFusionClassicCampaign() ||
-		 aStart.mSourceAdventure.enabled&&!LawnFusion::NativeSourceAdventureLevelReady273(aStart.mSourceAdventure.run.level,aStart.mSourceAdventure.run.cycle)))
+		 aStart.mSourceAdventure.enabled&&!LawnFusion::NativeSourceCampaignLevelReady41({aStart.mSourceAdventure.sourceMode41,aStart.mSourceAdventure.run.level},aStart.mSourceAdventure.run.cycle)))
 	{
 		LawnNet::NetTrace("START_GAME rejected before app mutation: Fusion campaign unavailable source=%d level=%u cycle=%u",
             aStart.mSourceAdventure.enabled?1:0,aStart.mSourceAdventure.run.level,aStart.mSourceAdventure.run.cycle);

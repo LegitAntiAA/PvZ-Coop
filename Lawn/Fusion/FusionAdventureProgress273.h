@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include "FusionStarMission41Rules.h"
 
 namespace LawnFusion
 {
@@ -42,6 +43,8 @@ struct FusionAdventureProfile273
     uint64_t completedLevels=0;
     uint32_t cycle=1;
     uint16_t frontierLevel=1;
+    uint64_t completedLevelsHigh41=0; // Only sourceMode10 Star levels65..72; mode0/8 require0.
+    std::array<uint64_t,3> sourceStarMissionResults41{}; // Latest result, two bits per actual level; not accumulated reward history.
 };
 struct FusionAdventureTutorial273
 {
@@ -75,12 +78,16 @@ struct FusionAdventureTransition273
     uint32_t nextCycle=0;
 };
 
-bool FusionAdventureProfileValid273(const FusionAdventureProfile273&);
-bool FusionAdventureRunValid273(const FusionAdventureRun273&);
-bool FusionAdventureLevelCompleted273(const FusionAdventureProfile273&,int level);
-bool CanEnterFusionAdventureLevel273(const FusionAdventureProfile273&,int level);
+// Mode is part of source identity: main0=1..45, Snow8=10..18, Star10=1..72.
+uint16_t FirstFusionCampaignLevel41(uint8_t sourceMode41);
+uint16_t LastFusionCampaignLevel41(uint8_t sourceMode41);
+FusionAdventureProfile273 DefaultFusionCampaignProfile41(uint8_t sourceMode41);
+bool FusionAdventureProfileValid273(const FusionAdventureProfile273&,uint8_t sourceMode41=0);
+bool FusionAdventureRunValid273(const FusionAdventureRun273&,uint8_t sourceMode41=0);
+bool FusionAdventureLevelCompleted273(const FusionAdventureProfile273&,int level,uint8_t sourceMode41=0);
+bool CanEnterFusionAdventureLevel273(const FusionAdventureProfile273&,int level,uint8_t sourceMode41=0);
 bool FusionAdventureBaseUnlocked273(const FusionAdventureProfile273&,uint16_t kind);
-bool BeginFusionAdventureRun273(const FusionAdventureProfile273&,int level,bool disableTutorial,FusionAdventureRun273&);
+bool BeginFusionAdventureRun273(const FusionAdventureProfile273&,int level,bool disableTutorial,FusionAdventureRun273&,uint8_t sourceMode41=0);
 // One source switch case per call, including a large dt. Inputs describe the
 // actual living native plants, independent of owner/cell/carrier SeedType.
 bool StepFusionAdventureTutorial273(FusionAdventureRun273&,uint32_t dtTicks,
@@ -97,12 +104,12 @@ uint16_t FusionAdventureMessageDuration273(FusionAdventureMessage273);
 bool FusionAdventureTutorialShowsZombieHealth284(const FusionAdventureRun273&);
 // Call AFTER a non-mindcontrolled enemy death decrements the source enemy count.
 // Sets over before allocation; no progress or WIN is committed by this event.
-bool TryArmFusionAdventureReward273(FusionAdventureRun273&,int wave,int maximumWave,int enemyCount,bool isIZ);
-bool BindFusionAdventureTrophy273(FusionAdventureRun273&,uint16_t netId,uint32_t hostToken);
-bool IsFusionAdventureTrophy273(const FusionAdventureRun273&,uint16_t netId,uint32_t hostToken);
+bool TryArmFusionAdventureReward273(FusionAdventureRun273&,int wave,int maximumWave,int enemyCount,bool isIZ,uint8_t sourceMode41=0);
+bool BindFusionAdventureTrophy273(FusionAdventureRun273&,uint16_t netId,uint32_t hostToken,uint8_t sourceMode41=0);
+bool IsFusionAdventureTrophy273(const FusionAdventureRun273&,uint16_t netId,uint32_t hostToken,uint8_t sourceMode41=0);
 // Host only at the adapter. Pure rule changes flags/frontier exactly once on a
 // matching trophy CLICK, never on spawn, last kill, animation or next-level load.
-bool TryCollectFusionAdventureReward273(FusionAdventureProfile273&,FusionAdventureRun273&,uint16_t netId,uint32_t hostToken);
-bool StepFusionAdventureReward273(FusionAdventureRun273&,uint32_t dtTicks);
-bool TakeFusionAdventureTransition273(const FusionAdventureProfile273&,FusionAdventureRun273&,FusionAdventureTransition273&);
+bool TryCollectFusionAdventureReward273(FusionAdventureProfile273&,FusionAdventureRun273&,uint16_t netId,uint32_t hostToken,uint8_t sourceMode41=0);
+bool StepFusionAdventureReward273(FusionAdventureRun273&,uint32_t dtTicks,uint8_t sourceMode41=0);
+bool TakeFusionAdventureTransition273(const FusionAdventureProfile273&,FusionAdventureRun273&,FusionAdventureTransition273&,uint8_t sourceMode41=0);
 }

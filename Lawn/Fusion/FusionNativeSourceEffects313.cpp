@@ -72,7 +72,7 @@ bool ApplyNativeSourceBaseMindControl313(Zombie* z,int level)
     {d->targetEntity=NativeZombieTargetEntity::None;d->targetId=0;d->targetGeneration=0;}
     z->mIsEating=false;
     if(auto* graph=EditNativeSourceGraph313(z))graph->parameters.attacking=false;
-    return true;
+    AddNativeSourceStarMissionCount41(b,15);return true;
 }
 bool ApplyNativeSourceMindControl313(Zombie*z,int level)
 {

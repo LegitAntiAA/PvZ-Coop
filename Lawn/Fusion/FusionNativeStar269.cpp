@@ -298,7 +298,7 @@ bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
 }
 
 bool NativeSourceStar41WorldSupported(const Board* b)
-{const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;}
+{const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;}
 Zombie* FindNativeSourceStarTarget41(Plant*p){return p&&Playing(p)&&NativeSourceStar41WorldSupported(p->mBoard)?SourceStarAcquire41(p):nullptr;}
 bool EmitNativeSourceScaredyStar41(Plant*p){const auto*d=GetNativePlantData(p);if(!d||d->kind!=1201||!SourceStarPlant41(p)||!Playing(p))return false;bool emitted=false;for(size_t i=0;i<5;++i)emitted=SourceStarEmit41(p,i,true)||emitted;LawnNet::NetPlaySourceSound284(p->mApp,57,.5f,1);return emitted;}
 namespace {

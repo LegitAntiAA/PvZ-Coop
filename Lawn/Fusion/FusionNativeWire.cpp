@@ -573,6 +573,10 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
     {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::LoonNut41){
+        auto&s=v.loonNut41;io.I32(s.damage);io.I32(s.hitCount);io.U8(s.direction);io.Bool(s.hit);
+        if(!SourceLoonNut41Valid(s))io.valid=false;
+    }else if(!SourceLoonNut41Fresh(v.loonNut41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::PotatoSeed41){io.U8(v.potatoSeed41.column);io.U8(v.potatoSeed41.row);
         if(!SourcePotatoSeed41Valid(v.potatoSeed41))io.valid=false;
     }else if(!SourcePotatoSeed41Fresh(v.potatoSeed41))io.valid=false;
@@ -877,8 +881,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     }
     if(frame.adventure.enabled)
     {
-        const int sourceBackground=(frame.adventure.run.level-1)/9;
-        if(frame.background!=sourceBackground)return false;
+        const auto*d=FindFusionCampaign41({frame.adventure.sourceMode41,frame.adventure.run.level});
+        if(!d||frame.background!=d->scene)return false;
     }
     for(const auto& record:frame.jackboxZombies300)
     {
@@ -1028,6 +1032,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                !SourceReactive41ClockValid(v.kind,v.sourceAttribute41)||v.sourceAttributeCount41||v.batchMode||v.batchBagCount||v.batchRageTicks||
                v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||((v.waterTargetId==0)!=(v.waterTargetToken==0)))return false;
             if(!v.sourcePlantwalker41.startMove&&(v.sourceAttack41.timeline.phase!=SourceAttackPhase41::ShooterEmpty||v.waterTargetId))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1170){
+            if(!v.sourceAttack41.timeline.ready||!SourcePotatoPuff1170AttackValid41(v.sourceAttack41,v.batchShotCount)||
+               !SourcePotatoPuff1170ClockValid41(v.sourceAttribute41)||v.batchMode>1||v.batchBagCount||v.batchRageTicks||v.damageStage||
+               v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.idleSeconds||v.waterTargetId||v.waterTargetToken)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1043){

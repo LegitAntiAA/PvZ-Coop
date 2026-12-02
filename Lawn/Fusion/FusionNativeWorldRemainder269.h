@@ -10,6 +10,7 @@
 #include "FusionSourceTentacle960_41Rules.h"
 #include "FusionSourceFlyingDragon979_41Rules.h"
 #include "FusionSourcePotatoSeed41Rules.h"
+#include "FusionSourceLoonNut41Rules.h"
 #include <vector>
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
@@ -27,7 +28,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41,PotatoSeed41};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41,PotatoSeed41,LoonNut41};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -50,6 +51,7 @@ struct NativeWorldRemainder269AuxState
     SourceTentacle960_41State tentacle960_41;
     SourceFlyingDragon979_41State flyingDragon979_41;
     SourcePotatoSeed41State potatoSeed41;
+    SourceLoonNut41State loonNut41;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};

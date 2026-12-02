@@ -1,4 +1,4 @@
-﻿#include "FusionNativeFire.h"
+#include "FusionNativeFire.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeGarlic.h"
 #include "FusionNativeSeaLantern267.h"
@@ -42,6 +42,7 @@
 #include "FusionNativeAction266.h"
 #include "FusionCherryShooterRules.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionNativeDayZombie273Bridge.h"
@@ -94,7 +95,7 @@ bool SourceChomper41(const Plant* p)
 const FusionChomperProfile* LiveChomperProfile41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return !d?nullptr:SourceChomper41(p)?FindSourceChomper41Profile(d->kind):FindFusionChomperProfile(d->kind);}
 bool SourceChomperAttribute41(const NativePlant41Key& key)
-{auto* p=ResolveNativeAttributePlant41(key);if(!p||!SourceChomper41(p))return false;p->mLaunchCounter=0;if(key.kind==1011)p->mTargetX=0;return true;}
+{auto* p=ResolveNativeAttributePlant41(key);if(!p||!SourceChomper41(p))return false;p->mLaunchCounter=0;if(key.kind==1011)p->mTargetX=0;AddNativeSourceStarMissionCount41(key.board,6);return true;}
 float ChomperRange41(const Plant*);
 bool ChomperCheck41(const Plant*,Zombie*);
 Zombie* SourceChomperTarget41(Plant* p)

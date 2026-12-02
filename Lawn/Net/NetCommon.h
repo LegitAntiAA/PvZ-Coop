@@ -689,6 +689,11 @@ struct NetConfig
 	bool mFusionClassicField;	// local presentation only; both skins use the same native10x5 board
 	int  mFusionAdventureLevel;	// separate Fusion campaign progress1..50; Classic profile is unchanged
 	LawnFusion::FusionAdventureProfile273 mFusionSourceProfile;
+    LawnFusion::FusionAdventureProfile273 mFusionStarProfile41,mFusionSnowProfile41;
+    LawnFusion::FusionAdventureProfile273* GetFusionSourceProfile41(uint8_t mode)
+    {return mode==0?&mFusionSourceProfile:mode==10?&mFusionStarProfile41:mode==8?&mFusionSnowProfile41:nullptr;}
+    const LawnFusion::FusionAdventureProfile273* GetFusionSourceProfile41(uint8_t mode) const
+    {return mode==0?&mFusionSourceProfile:mode==10?&mFusionStarProfile41:mode==8?&mFusionSnowProfile41:nullptr;}
 	int  mBaseSnapshotHz;
 	int  mWindowWidth;			// 0 = default 1066
 	int  mWindowHeight;			// 0 = default 600
@@ -710,6 +715,8 @@ struct NetConfig
 		mFusionClassicField = false;
 		mFusionAdventureLevel = 1;
 		mFusionSourceProfile = {};
+        mFusionStarProfile41=LawnFusion::DefaultFusionCampaignProfile41(10);
+        mFusionSnowProfile41=LawnFusion::DefaultFusionCampaignProfile41(8);
 		mBaseSnapshotHz = NET_SNAPSHOT_HZ_DEFAULT;
 		mWindowWidth = 0;
 		mWindowHeight = 0;

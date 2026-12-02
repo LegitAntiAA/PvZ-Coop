@@ -1,4 +1,11 @@
 #include "FusionNativeGeneratedLobber41.h"
+#include "FusionNativeLoonNut41.h"
+#include "FusionGeneratedKernel41Rules.h"
+#include "FusionNativeProducer.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionAnimation.h"
 #include "FusionNativeIceSword14341.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeAttributeClock41.h"
@@ -417,9 +424,11 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceTentacle960_41.inc"
 #include "FusionSourceFlyingDragon979_41.inc"
 #include "FusionSourcePotatoSeed41.inc"
+#include "FusionSourceLoonNut41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
+    if(s->family==NativeWorldRemainder269Family::LoonNut41)return UpdateNativeSourceLoonNut41(p);
     if(s->family==NativeWorldRemainder269Family::PotatoSeed41)return UpdateNativeSourcePotatoSeed41(p);
     if(s->family==NativeWorldRemainder269Family::JumpSun41)return UpdateJumpSun41(p);
     if(s->family==NativeWorldRemainder269Family::Radiation41)return UpdateSourceRadiation41(p);

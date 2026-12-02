@@ -2509,6 +2509,14 @@
       "sourceFieldsSha256": "f60f8cd7d601a89c217735205c64ca659065d8326c967b7fa94811e116cc2e88"
     },
     {
+      "id": 1170,
+      "name": "Nugget-shroom",
+      "introduce": "<align=left><color=black>Some plants asked: \"Why is the top of Nugget-shroom red?\", to which he replied, \"Well, let me ask you first...\"</color>",
+      "info": "Nugget-shroom can reproduce itself onto the same tile!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Spawns a new Nugget-shroom in the same tile after 20 Seconds. Each Nugget-shroom can only reproduce once. Upon death, it deals 300 damage to nearby zombies</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "81d8afbdfe091ba6ec3e5e977073953410e518f72fa075afb15288b34f1775ff"
+    },
+    {
       "id": 1171,
       "name": "Spuddy-shroom",
       "info": "Spuddy-shroom consumes his own Toughness to fire high-damage spores!\n\n<color=black>Damage: </color><color=#8B0000>600/3s</color>\n<color=black>Special: </color><color=#8B0000>Each attack costs 75 Toughness. If kept alive for 20 seconds after being planted, his red light will turn off with attack power reduced by 90%, but attacks will no longer cost Toughness. Upon death, it deals 600 damage to nearby zombies.</color>",

@@ -34,7 +34,7 @@ bool OrdinaryCampaign(Board* board)
        !NativeSourcePlantDamage41WorldSupported(board))return false;
     const auto* c=GetNativeContext(board);
     return c&&c->lifetimeSerial&&c->adventure.enabled&&!c->adventureTeardown&&
-        c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&
+        c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&
         FindFusionCampaign41(c->sourceCampaign41Key)!=nullptr;
 }
 struct Pair

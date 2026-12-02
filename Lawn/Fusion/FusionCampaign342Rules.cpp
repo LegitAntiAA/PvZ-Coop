@@ -32,10 +32,28 @@ bool Pick(const FusionAdventureScheduler273Random& random,std::span<const uint8_
 }
 bool PlanValid(const FusionCampaign342Plan& p)
 {
-    if(!p.source||FindFusionSourceAdventure272(p.source->level)!=p.source)return false;
-    const uint8_t water=p.source->scene==2||p.source->scene==3?uint8_t((1<<2)|(1<<3)):0;
-    return p.waterRows==water&&p.night==(p.source->scene==1||p.source->scene==3)&&p.maximumWaves>0;
+    if(p.campaign41){if(p.source||FindFusionCampaign41(p.campaign41->key)!=p.campaign41||p.campaign41->key.mode==0)return false;}
+    else if(!p.source||FindFusionSourceAdventure272(p.source->level)!=p.source)return false;
+    const uint8_t scene=FusionCampaign342Scene(p);
+    const uint8_t water=scene==2||scene==3?uint8_t((1<<2)|(1<<3)):0;
+    return p.waterRows==water&&p.night==(scene==1||scene==3)&&p.maximumWaves>0;
 }
+}
+uint8_t FusionCampaign342Rows(const FusionCampaign342Plan&p){return p.campaign41?p.campaign41->rows:p.source?p.source->rows:0;}
+uint8_t FusionCampaign342Scene(const FusionCampaign342Plan&p){return p.campaign41?p.campaign41->scene:p.source?p.source->scene:255;}
+bool BuildFusionCampaign41SpawnPlan(FusionCampaign41Key key,uint32_t cycle,FusionCampaign342Plan&out,std::string*error,int coop)
+{
+ if(key.mode==0)return BuildFusionCampaign342Plan(key.level,cycle,out,error,coop);
+ const auto*d=FindFusionCampaign41(key);int waves=0;
+ if(!d||d->registeredLevelData||d->scene>4||d->columns!=10||
+    d->rows!=((d->scene==2||d->scene==3)?6:5)||!cycle||cycle>uint32_t((std::numeric_limits<int>::max)())||
+    !TryGetFusionCampaign41Waves(key,int(cycle),coop,waves)){
+  if(error)*error="Source campaign actual scene/spawn descriptor unavailable.";return false;
+ }
+ FusionCampaign342Plan next;next.campaign41=d;next.maximumWaves=waves;
+ next.waterRows=d->scene==2||d->scene==3?uint8_t((1<<2)|(1<<3)):0;next.night=d->scene==1||d->scene==3;
+ for(auto kind:d->roster){std::vector<uint16_t> variants;if(!FusionCampaign342SpawnKinds(next,kind,variants))return false;for(auto v:variants)Add(next.possibleKinds,v);}
+ out=std::move(next);if(error)error->clear();return true;
 }
 bool FusionCampaign342SpawnKinds(const FusionCampaign342Plan& p,uint16_t kind,std::vector<uint16_t>& out)
 {
@@ -81,10 +99,10 @@ bool NativeSourceAdventureLevelReady342(int level,uint32_t cycle,std::string* er
 bool ResolveFusionCampaign342Spawn(const FusionCampaign342Plan& p,uint16_t kind,int initialRow,
     std::span<const uint8_t> ice,const FusionAdventureScheduler273Random& random,FusionAdventureScheduler273Spawn& out)
 {
-    if(!PlanValid(p)||initialRow<0||initialRow>=p.source->rows||ice.size()!=p.source->rows||
+    if(!PlanValid(p)||initialRow<0||initialRow>=FusionCampaign342Rows(p)||ice.size()!=FusionCampaign342Rows(p)||
        std::any_of(ice.begin(),ice.end(),[](uint8_t v){return v>1;}))return false;
     std::vector<uint8_t> land,water;
-    for(uint8_t r=0;r<p.source->rows;++r)((p.waterRows&(1<<r))?water:land).push_back(r);
+    for(uint8_t r=0;r<FusionCampaign342Rows(p);++r)((p.waterRows&(1<<r))?water:land).push_back(r);
     uint8_t row=uint8_t(initialRow);const bool wet=(p.waterRows&(1<<row))!=0;
     if(wet&&!WaterAllowed(kind)){if(!Pick(random,land,row))return false;}
     else if(!wet&&WaterOnly(kind)){if(!Pick(random,water,row))return false;}
@@ -95,7 +113,7 @@ bool ResolveFusionCampaign342Spawn(const FusionCampaign342Plan& p,uint16_t kind,
         unsigned attempts=0;while(!row){if(++attempts>1024||!Pick(random,land,row))return false;}
     }
     else if((kind==26||kind==205)&&!row)
-    {if(!random.integer)return false;const int draw=random.integer(random.user,1,p.source->rows);if(draw<1||draw>=p.source->rows)return false;row=uint8_t(draw);}
+    {if(!random.integer)return false;const int draw=random.integer(random.user,1,FusionCampaign342Rows(p));if(draw<1||draw>=FusionCampaign342Rows(p))return false;row=uint8_t(draw);}
     uint16_t emitted=kind;
     if((p.waterRows&(1<<row))&&(kind==0||kind==2||kind==4))emitted=kind==0?11:kind==2?12:13;
     if(kind==18&&!ice[row])emitted=16;

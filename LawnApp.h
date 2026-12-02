@@ -252,7 +252,7 @@ public:
 	bool IsFusionAdventure() const;
 	bool CanStartFusionClassicCampaign() const;
 	bool IsFusionSourceAdventure() const;
-	bool StartFusionSourceAdventure(int level = 0, bool disableTutorial = false);
+	bool StartFusionSourceAdventure(int level = 0, bool disableTutorial = false, uint8_t sourceMode41 = 0);
 	void ProcessFusionSourceAdventureTransition();
 	bool CanSelectContentMode() const;
 	bool IsContentModeAvailable(LawnFusion::ContentMode theMode, std::string* theError = nullptr) const;

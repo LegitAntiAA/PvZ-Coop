@@ -183,6 +183,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
     ApplyNativeSourcePotEffectsRemoving41(plant); // Actual unconditional Pot.Must54, including existing relocation/Mix removal.
+    NativeSourcePotatoPuff1170Removing41(plant,sourceReason);
     NativeSourcePeaMine1007Removing41(plant,sourceReason);
     NativeSourceGraveRemoving41(plant,sourceReason);
     NativeSourceCornUmbrellaRemoving41(plant);
@@ -231,7 +232,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     const auto* data = HostPlant(plant,true);
     // Source ContactMine only invokes its concrete continuation after a
     // real contact Die0. Ordinary death must not inherit legacy spawn/blast.
-    if(data&&FusionUsesSource41Plant(data->kind)&&SourceContactMine41Kind(data->kind))return;
+    if(data&&FusionUsesSource41Plant(data->kind)&&(data->kind==1170||SourceContactMine41Kind(data->kind)))return;
     if(data&&FusionUsesSource41Plant(data->kind)&&(data->kind==1003||data->kind==1010||data->kind==1190||data->kind==1236||data->kind==234)){
         float x=0,y=0;if(!GetNativeSourcePlantNodePoint(plant,"",x,y))return;
         const auto kind=data->kind;const int row=plant->mRow,col=plant->mPlantCol,order=plant->mRenderOrder;

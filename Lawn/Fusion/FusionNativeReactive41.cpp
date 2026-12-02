@@ -29,6 +29,7 @@
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionReactiveContact41Geometry.generated.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeWire.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeBase41Bridge.h"

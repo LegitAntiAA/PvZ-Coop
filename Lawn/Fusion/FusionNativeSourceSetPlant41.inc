@@ -11,7 +11,7 @@ bool SourceSetWorld41(Board*b)
 {
  const auto*c=GetNativeContext(b);
  return b&&b->mApp&&b->mApp->mBoard==b&&Host(b)&&c&&!c->adventureTeardown&&
-  (!c->sourceCampaign41Enabled||c->sourceCampaign41Key.mode==0)&&
+  (!c->sourceCampaign41Enabled||FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode))&&
   !b->mPaused&&b->mApp->mGameScene==SCENE_PLAYING&&c->selection.State().phase==FusionBankPhase::Playing&&
   NativeSourceDamage41WorldSupported(b);
 }

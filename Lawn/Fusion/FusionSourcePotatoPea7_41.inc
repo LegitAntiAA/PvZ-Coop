@@ -1,7 +1,7 @@
 // Genuine Bullet_puffPotato (source Bullet7), shared by normal/rage factories.
 namespace {
 bool PotatoPea7_41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==7&&!d->isZombieBullet&&!d->sourceShootByZombie41&&
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==7||(d->kind==92&&d->sourceFromType41==1170))&&!d->isZombieBullet&&!d->sourceShootByZombie41&&
  NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 bool PotatoPea7Target41(const Projectile*p,Zombie*z)
 {
@@ -56,22 +56,24 @@ bool CollidePotatoPea7_41(Projectile*p)
   if(PotatoPea7Target41(p,z)&&Shooter33Touches41(p,z)){PotatoPea7Hit41(p,z);return true;}}
  return true;
 }
-Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous,int row=-1,float speed=6.f,const NativePlant41Key*allocatedOwner=nullptr)
+Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous,int row=-1,float speed=6.f,const NativePlant41Key*allocatedOwner=nullptr,uint16_t bulletKind=7)
 {
- const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368&&d->kind!=1007)||!Host(p)||
+ const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368&&d->kind!=1007&&d->kind!=1170)||!Host(p)||
   ((!allocatedOwner)&&(p->mDead||!p->mIsOnBoard))||raw<0||
-  (d->kind==368?(way!=0&&way!=2&&way!=5&&way!=6):(way!=0&&way!=5))||!std::isfinite(speed)||
-  !EnsureNativeProjectileVisuals(p->mBoard,7))return nullptr;
+  (d->kind==1170?(way!=1||bulletKind!=92||anonymous||allocatedOwner):bulletKind!=7||
+   (d->kind==368?(way!=0&&way!=2&&way!=5&&way!=6):(way!=0&&way!=5)))||!std::isfinite(speed)||
+  !EnsureNativeProjectileVisuals(p->mBoard,bulletKind))return nullptr;
  if(allocatedOwner){NativePlant41Facts facts;if(d->kind!=1007||allocatedOwner->kind!=1007||
    !TryReadNativePlant41(*allocatedOwner,facts)||allocatedOwner->board!=p->mBoard||
    allocatedOwner->fullUid!=p->mBoard->mPlants.DataArrayGetID(p)||allocatedOwner->instanceToken!=d->instanceToken)return nullptr;}
  if(row<0)row=p->mRow;if(row>=GetNativeFusionRowCount(p->mBoard))return nullptr;
- NativeProjectileData shot;shot.kind=7;shot.damage=raw;
+ NativeProjectileData shot;shot.kind=bulletKind;shot.damage=raw;
  if(!PrepareNativeProjectileSource41(shot,anonymous?-1:int(d->kind),way)||
   !(allocatedOwner?MarkNativeSourceCapturedAttackAllocated41(shot,*allocatedOwner):MarkNativeSourceCapturedAttack41(shot,p)))return nullptr;
  shot.sourceNormalSpeed41=speed;
- const auto motion=way==5?MOTION_STAR:way==2?MOTION_THREEPEATER:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
- auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_PEA);if(!q)return nullptr;
+ const auto type=bulletKind==92?PROJECTILE_PUFF:PROJECTILE_PEA;
+ const auto motion=way==1?MOTION_PUFF:way==5?MOTION_STAR:way==2?MOTION_THREEPEATER:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!NativeProjectileMetadataValid(shot,type,motion))return nullptr;
+ auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,type);if(!q)return nullptr;
  q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mRotation=float(double(angle)*pi/180.);q->mRotationSpeed=0;
  q->mVelX=float((way==5?std::cos(q->mRotation):way==6?-1.:1.)*shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);
  q->mVelY=way==5?float(-std::sin(q->mRotation)*shot.sourceNormalSpeed41*GetNativeFusionPixelsY(p->mBoard)*.01):0.f;

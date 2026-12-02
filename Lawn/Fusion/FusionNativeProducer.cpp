@@ -1,5 +1,5 @@
 #include "FusionNativeTower41.h"
-п»ї#include "../Net/NetPresentation.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeSourceDamage315.h"
@@ -73,6 +73,10 @@ bool EmitNativeSourceSun(Plant* plant, uint16_t sourceItem, bool sound)
     const CoinType type=value<25?COIN_SMALLSUN:value<50?COIN_SUN:COIN_LARGESUN;
     auto* coin=plant->mBoard->AddCoin(plant->mX,plant->mY,type,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
     if (!coin || !AttachNativeCoinValue(plant->mBoard,coin,value)) return false;
+    if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)){
+        auto*c=GetNativeContext(plant->mBoard);const auto i=c->coinValues.find(plant->mBoard->mCoins.DataArrayGetID(coin));
+        if(i!=c->coinValues.end())i->second.sourceSunItem41=sourceItem;
+    }
     NativeSourceProducerSunBorn41(coin);
     if (sound) plant->mApp->PlayFoley(FOLEY_SPAWN_SUN);
     LawnNet::NetTrace("Fusion native Producer sourceSun plant=%u kind=%u coin=%u item=%u value=%d tick=%d",
@@ -423,6 +427,17 @@ bool InitializeNativeSourceProducer41(Plant* p)
 namespace {thread_local uint8_t sourceSunBirthMove41=0;}
 NativeSourceSunBirth41Scope::NativeSourceSunBirth41Scope(uint8_t value):previous(sourceSunBirthMove41){sourceSunBirthMove41=value;}
 NativeSourceSunBirth41Scope::~NativeSourceSunBirth41Scope(){sourceSunBirthMove41=previous;}
+Coin* CreateNativeSourceSunItemAt41(Board*b,uint16_t item,float x,float y,uint8_t move)
+{
+ int value=0;if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
+    !std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096||(move!=0&&move!=2)||
+    !TryGetFusionSourceSunValue(item,value)||!FusionProducerCanFitCallback(b->mCoins.mSize,b->mCoins.mMaxSize,1))return nullptr;
+ const ProducerWorld41 world(b);NativeSourceSunBirth41Scope birth(move);
+ const CoinType type=value<25?COIN_SMALLSUN:value<50?COIN_SUN:COIN_LARGESUN;
+ auto*c=b->AddCoin(int(x-20),int(y-20),type,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
+ if(!world.Same()||!c||!AttachNativeCoinValue(b,c,value))return nullptr;
+ auto*d=SourceCoin41(c);if(!d)return nullptr;d->sourceSunItem41=item;return c;
+}
 bool BindNativeSourceProducerSun41(Coin* coin,Plant* p)
 {
     const auto*d=GetNativePlantData(p);auto*c=SourceCoin41(coin);

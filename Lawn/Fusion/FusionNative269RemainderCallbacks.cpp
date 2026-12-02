@@ -40,6 +40,11 @@ bool Point(float x,float y)
 }
 bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family family,uint8_t type)
 {
+    if(family==NativeWorldRemainder269Family::LoonNut41){
+        if(!BoardValid(b)||type>=sourceLoonNut41Profiles.size()||!EnsureNativeWorldRemainder269AuxVisual(b,family,type))return false;
+        for(uint16_t sound:{22,53,54,55})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+        return sourceLoonNut41Profiles[type].kind!=1012||LawnNet::NetSourceSound284Ready(b->mApp,49);
+    }
     if(family==NativeWorldRemainder269Family::FlyingDragon979_41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,40);
     if(family==NativeWorldRemainder269Family::Tentacle960_41)return BoardValid(b)&&type<=3&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&LawnNet::NetSourceSound284Ready(b->mApp,62)&&LawnNet::NetSourceSound284Ready(b->mApp,75);
     if(family==NativeWorldRemainder269Family::SquashResidue41)return BoardValid(b)&&type==0&&EnsureNativeProjectileVisuals(b,59)&&EnsureNativeGeneratedLobber41Effects(b,59);
