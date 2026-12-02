@@ -3,6 +3,7 @@
 
 #include "FusionShooterBatchRules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourceGatlingLeaves41Rules.h"
 #include "../../SexyAppFramework/Rect.h"
 class Board;
 class Plant;
@@ -11,12 +12,16 @@ class Zombie;
 
 namespace LawnFusion
 {
+Projectile* CreateNativeSourceThreeSpikeShot41(Plant*,float x,float y,int row,uint8_t way);
 struct SourceAttackTimelinePose41;
 bool IsNativeSourceShooter33Plant41(const Plant*);
 bool SetNativeSourceMagicSnowUpgrade1021_41(Board*);
 bool RestoreNativeSourceShooter33Clock41(Plant*);
 void NativeSourceShooter33HealthChanged41(Plant*);
 bool GetNativeSourceShooter33Pose41(const Plant*,SourceAttackTimelinePose41&,bool& additive,float& layerWeight);
+bool IsNativeSourceGatlingLeaf41(const Plant*);
+bool UpdateNativeSourceGatlingLeaf41(Plant*);
+bool GetNativeSourceGatlingLeaf41Pose(const Plant*,SourceAttackTimelinePose41&);
 bool IsNativeSourceGatling41(const Plant*);
 bool InitializeNativeSourceGatling41(Plant*);
 bool UpdateNativeSourceGatling41(Plant*);

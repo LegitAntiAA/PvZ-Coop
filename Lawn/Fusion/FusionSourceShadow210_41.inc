@@ -37,7 +37,7 @@ bool Shadow210FixedDamage41(const Shooter33ProjectileKey41&key)
   NativePoisonRecipient41 recipient;if(!CaptureNativePoisonRecipient41(z,recipient))continue;
   const auto shot=*GetNativeProjectileData(p);if(!CanApplyNativeSourceProjectileDamage41(p,z,4,shot.damage,shot.sourceFromType41,false))continue;
   (void)ApplyNativeSourceProjectileDamage41(p,z,4,shot.damage,shot.sourceFromType41,false);
-  if(!key.World())return true;(void)SetNativePoisonAllocated41(recipient);++hits; // Actual virtual SetPoison, including lethal retained recipient.
+  if(!key.World())return true;(void)AddNativePoisonLevelAllocated41(recipient);++hits; // Actual Slot61 AddPoisonLevel, including lethal retained recipient.
  }
  if(hits&&key.World())LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);return true;
 }

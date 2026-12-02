@@ -22,6 +22,7 @@
 #include "Fusion/FusionNativeBossRoom366.h"
 #include "Fusion/FusionRuntime.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativePlantDamage.h"
 #include "Fusion/FusionNativePlantDisable363.h"
 #include "Fusion/FusionNativeConveyor308.h"
 #include "Fusion/FusionNativeAdventure273.h"
@@ -14037,9 +14038,20 @@ int Board::GetKilledlZombiesInRadius(int theRow, int theX, int theY, int theRadi
 	return aKilledZombies;
 }
 
-void Board::MovePlant(Plant* thePlant, int theGridX, int theGridY)
+void Board::MovePlant(Plant*thePlant,int column,int row)
+{MovePlantInternal41(thePlant,column,row,false);}
+bool Board::MoveSourcePlant41(Plant*p,int column,int row)
 {
-	if (!thePlant || thePlant && thePlant->mBurnedCounter > 0)
+ const auto*d=LawnFusion::GetNativePlantData(p);if(!p||!d||p->mBoard!=this||mApp->mBoard!=this||mApp->NetIsClient()||p->mNetGhost||p->mDead||
+  !p->mIsOnBoard||!LawnFusion::FusionUsesSource41Plant(d->kind)||!LawnFusion::NativeSourcePlantDamage41WorldSupported(this)||!IsValidGridCell(column,row))return false;
+ const auto uid=mPlants.DataArrayGetID(p),token=d->instanceToken;const auto net=p->mNetId;
+ MovePlantInternal41(p,column,row,true);
+ p=mPlants.DataArrayTryToGet(uid);d=LawnFusion::GetNativePlantData(p);
+ return p&&!p->mDead&&p->mNetId==net&&d&&d->instanceToken==token&&p->mPlantCol==column&&p->mRow==row;
+}
+void Board::MovePlantInternal41(Plant* thePlant,int theGridX,int theGridY,bool sourceExisting41)
+{
+	if (!thePlant || (!sourceExisting41&&thePlant->mBurnedCounter > 0))
 		return;
 
     const int sourceOriginalColumn41=thePlant->mPlantCol,sourceOriginalRow41=thePlant->mRow;
@@ -14085,7 +14097,7 @@ void Board::MovePlant(Plant* thePlant, int theGridX, int theGridY)
 		aParticle->SystemMove(aEmitter->mSystemCenter.x + aDeltaX, aEmitter->mSystemCenter.y + aDeltaY);
 	}
 
-	DoPlantingEffects(theGridX, theGridY, thePlant);
+    if(!sourceExisting41)DoPlantingEffects(theGridX,theGridY,thePlant); // Source238 passes withEffect=false.
 }
 
 void Board::AddedToManager(WidgetManager* theWidgetManager)

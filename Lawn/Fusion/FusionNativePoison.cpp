@@ -243,6 +243,18 @@ bool SetNativePoisonAllocated41(const NativePoisonRecipient41& key,float seconds
     if(it==c->zombieActions.end())it=c->zombieActions.emplace(key.localUID,fresh).first;
     CommitPoison41(it->second,after);if(FusionPoison41RunsOnStart(before,effect))it->second.jalaedOnDeath=false;return true;
 }
+bool AddNativePoisonLevelAllocated41(const NativePoisonRecipient41& key)
+{
+    auto*z=ResolveNativePoisonRecipient41(key);if(!z)return false;
+    FusionPoison41Inputs input;if(!QueryNativePoison41Inputs(z,input))return false;if(!input.addAllowed)return true;
+    auto*c=GetNativeContext(key.board);auto it=c->zombieActions.find(key.localUID);
+    NativeZombieActionData fresh;fresh.scale=z->mScaleZombie;
+    FusionPoison41State before,after;bool effect=false;
+    if(!ReadPoison41(it==c->zombieActions.end()?fresh:it->second,before)||
+       !TryAddFusionPoison41(before,input,after,effect))return false;
+    if(it==c->zombieActions.end())it=c->zombieActions.emplace(key.localUID,fresh).first;
+    CommitPoison41(it->second,after);if(FusionPoison41RunsOnStart(before,effect))it->second.jalaedOnDeath=false;return true;
+}
 bool SetNativePoisonMinimum41(Zombie* z,int minimum)
 {
     if(!HostPoison41(z)||minimum<0||minimum>5)return false;

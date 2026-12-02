@@ -1,6 +1,8 @@
 #include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionSourceShooter33Rules.h"
+#include "FusionSourceThreeSpike41Rules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourceGatlingLeaves41Rules.h"
 #include "FusionSourceCherryRunner41Rules.h"
 #include "FusionSourcePotExtra41Rules.h"
 #include "FusionSourceDelayedAction41Rules.h"
@@ -220,6 +222,7 @@ struct NativePlantData
     int32_t sourceAttributeCount41=0;
     float sourcePumpkinSupplyTimer41=0; // Actual1327 supplyTimer; its own FIFO update owns the timer.
     float sourceHypnoPumpkinTimer41=0; // Actual967 hypnoTimer, separate from AttributeCountdown.
+    float sourceThreeSpikeShootTimer41=0,sourceThreeSpikeExtraTimer41=-1; // Actual1064 timer and Invoke delay.
     float sourceWaterSpeed4_41=0; // Actual Plant.ModifySpeed key4, the land kelp's water contribution.
     float sourceGatlingTimer41=0; // Actual SuperSnowGatling.timer(+280), separate from rage count.
     float sourceStarGrowWait41=-1;
@@ -325,6 +328,9 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
     if(!std::isfinite(d.sourceHypnoPumpkinTimer41)||d.sourceHypnoPumpkinTimer41<0||d.sourceHypnoPumpkinTimer41>15||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=967)&&d.sourceHypnoPumpkinTimer41!=0))return false;
+    if(!std::isfinite(d.sourceThreeSpikeShootTimer41)||d.sourceThreeSpikeShootTimer41<0||d.sourceThreeSpikeShootTimer41>1.61f||
+       !std::isfinite(d.sourceThreeSpikeExtraTimer41)||d.sourceThreeSpikeExtraTimer41< -1||d.sourceThreeSpikeExtraTimer41>.2f||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=1064)&&(d.sourceThreeSpikeShootTimer41!=0||d.sourceThreeSpikeExtraTimer41!=-1)))return false;
     if(!SourcePlantAttack41StateValid(s))return false;
     if(!std::isfinite(d.sourceGatlingTimer41)||d.sourceGatlingTimer41<0||d.sourceGatlingTimer41>5||
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=985&&d.kind!=1407&&d.kind!=1423&&d.kind!=1432&&d.kind!=1471))&&d.sourceGatlingTimer41!=0))return false;
@@ -344,7 +350,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
             SourceShooterParent41Fresh(s.parent)&&!s.baseDamage&&!s.damage;
         const bool peaPumpkin=FusionUsesSource41Plant(d.kind)&&d.kind==1318&&SourcePeaPumpkinTimeline41Valid(s.timeline,d.batchShotCount);
         const bool drone=FusionUsesSource41Plant(d.kind)&&d.kind==1374&&SourceSquashDrone41TimelineValid(s.policy,s.timeline);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone)return false;
+        const bool threeSpike=FusionUsesSource41Plant(d.kind)&&d.kind==1064&&SourceThreeSpikeAttack41Valid(s,d.batchShotCount);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -359,6 +366,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
+        if(SourceGatlingLeaf41Kind(d.kind))return s.interval==1.5f&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&
+            SourceGatlingLeaf41AttackValid(d.kind,s,d.batchShotCount,d.batchMode,d.batchBagCount);
         if(SourceGatling41Kind(d.kind))return !s.timeline.ready?d.batchShotCount==0:SourceGatling41AttackValid(d.kind,s,d.batchShotCount);
         const auto*p=FindSourceShooter33Profile41(d.kind);if(!p)return false;
         if(d.kind==1216?(s.interval<=0||s.interval>1.5f):s.interval!=p->interval)return false;
@@ -526,7 +535,7 @@ struct NativeProjectileData
     uint8_t sourceSteelHits370 = 0;
     bool sourceShootByZombie41=false; // Actual Bullet.shootByZombie+C4; independent of fromEnemy/team.
     bool sourceRevision41=false;
-    int32_t sourcePeaFumeBaseDamage41=0;uint32_t sourcePeaFumeBoosts41=0; // Actual PeaFume +1 payload ledger; native velocity is canonical.
+    int32_t sourcePeaFumeBaseDamage41=0;uint32_t sourcePeaFumeBoosts41=0; // Actual PeaFume additive damage ledger; native velocity is canonical.
     bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
     int32_t sourcePierceMaxHits41=0; // Actual Bullet.maxHitCount; Nut InitData sets INT_MAX.
     int32_t sourceAttributeCount41=0; // Actual Bullet.attributeCount, owned by ricochet97.
@@ -553,8 +562,8 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(bool(d.sourceTargetId41)!=bool(d.sourceTargetToken41)||((!d.sourceRevision41||(d.kind!=97&&d.kind!=210))&&(d.sourceTargetId41||d.sourceTargetToken41)))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
-    if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
-    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=18&&d.kind!=129&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=260))&&d.sourcePierceMaxHits41))return false;
+    if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
+    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=260))&&d.sourcePierceMaxHits41))return false;
     if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;
     return (d.sourceRevision41&&(SourceDoomProjectile41Kind(d.kind)||(d.kind==3&&d.sourceShootByZombie41))?SourceDoomProjectile41Status(d.sourceBulletStatus41):(d.sourceRevision41&&d.kind==8&&d.sourceFromType41==1348&&d.sourceMovingWay41==5?d.sourceBulletStatus41==3:d.sourceRevision41&&d.kind==97?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==203?d.sourceBulletStatus41<=2:d.sourceRevision41&&(d.kind==211||d.kind==242)?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==40&&d.sourceFromType41==1081?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==4):d.sourceBulletStatus41==0))&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
         {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,

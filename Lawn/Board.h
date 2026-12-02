@@ -587,6 +587,8 @@ public:
 	int								GetKilledlZombiesInRadius(int theRow, int theX, int theY, int theRadius, int theRowRange, bool theBurn, int theDamageRangeFlags, const Plant* theSourcePlant = nullptr);
 
 	void							MovePlant(Plant* thePlant, int theGridX, int theGridY);
+    bool MoveSourcePlant41(Plant*,int column,int row);
+    void MovePlantInternal41(Plant*,int column,int row,bool sourceExisting41);
 	void							DrawCover(Graphics* g);
 	void							DrawForeGround(Graphics* g);
 

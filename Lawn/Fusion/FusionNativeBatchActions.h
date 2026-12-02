@@ -8,6 +8,11 @@ class Projectile;
 class Zombie;
 namespace LawnFusion
 {
+struct SourceAttackTimelinePose41;
+bool IsNativeSourceThreeSpike41(const Plant*);
+void InitializeNativeSourceThreeSpike41(Plant*);
+bool UpdateNativeSourceThreeSpike41(Plant*);
+bool GetNativeSourceThreeSpikePose41(const Plant*,SourceAttackTimelinePose41&);
 bool FeedNativeSourceScaredySea41(Plant*);
 bool FeedNativeSourceSeaFed41(Plant*);
 bool IsNativeBatchAction(const Plant* plant);

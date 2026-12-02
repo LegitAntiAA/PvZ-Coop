@@ -1333,6 +1333,14 @@
       "sourceFieldsSha256": "8b4cf0e61839a089bb0bc29e3072be470a78948a56a45b9adaa21260dbb6e7b2"
     },
     {
+      "id": 1064,
+      "name": "Weed-spreader",
+      "introduce": "<align=left><color=black>Weed-spreader rose to fame on Tumbler with his viral posts on weeding techniques, but when fans tried them near their lawnmowers, jammed engines and smoking hoods ensued. \"Effective, not vehicle-safe,\" he shrugged.</color>",
+      "info": "Weed-spreader fire 3 low damage saws across lanes, but deal greatly enhanced damage to vehicles.\n\n<color=black>Damage: </color><color=#8B0000>5×3/1.5s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Weeds deal 30% max HP damage to vehicles (excluding mini-boss vehicles) at the cost of themselves.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Spikeweed</color>\n",
+      "sourceFieldsSha256": "ef534823d98d3eb62ecb785469d597ba49325ca1381bb26436040cde9088c545"
+    },
+    {
       "id": 1065,
       "sourceFieldsSha256": "2670e85b9e126dc87c65082cbd0aa4a0707b48f1ec94a11f2bc3180315ab868b",
       "name": "Gatling Pea-shroom",
@@ -3867,6 +3875,14 @@
       "introduce": "<align=left><color=black>Ender Pumpkins never have to worry about going hungry. As long as one of their companions is well fed, none of them will feel hungry. When it comes to food, there's only one thing they need to worry about: whether one of their prank-loving companions has been drinking expired milk.</color>",
       "cost": "",
       "sourceFieldsSha256": "4ca1923db0cfd999c969c9b74aaf89208bbbc3562524355687fbec90a4c4d119"
+    },
+    {
+      "id": 1445,
+      "name": "Flurry Commando",
+      "introduce": "<align=left><color=black>Flurry Commando has always been troubled by one thing: he wants to look cool wearing a helmet with goggles, but even the largest helmet can't get his eyes to line up with the goggles.</color>",
+      "info": "Flurry Commando fires a flurry of peas and fume across the entire row, energizing the kinetic force of straight-flying projectiles.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>20+(20×6)/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Range is the entire row ahead.\n<color=black>•</color> While attacking, accelerates straight-flying projectiles traveling to the right and increases their damage by 1% every 0.02s.\n<color=black>•</color> Each attack has a 2% chance to trigger its Ultimate: restores HP to max, grants 1s Invincibility, multiplies its damage boost by 4, and scatters 3 peas every 0.02s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Pea-storm Commando</color>\n",
+      "sourceFieldsSha256": "e131e3c47ffc2d06547a420eb468274079e080e90223b1df75ead36efc1d8e55"
     },
     {
       "id": 1446,

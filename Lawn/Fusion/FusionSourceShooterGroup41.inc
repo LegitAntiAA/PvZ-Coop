@@ -118,15 +118,7 @@ void InitializeShooterGroup41(Plant*p)
  p->mLaunchCounter=p->mStateCountdown=p->mShootingCounter=p->mDoSpecialCountdown=0;p->mState=STATE_READY;
 }
 void ShooterGroup41PeaAura(Plant*p)
-{
- if(p->mBoard->mMainCounter&1)return;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;Projectile*q=nullptr;
- while(p->mBoard->IterateProjectiles(q)){auto*d=GetNativeProjectileData(q);if(q->mDead||!d||!d->sourceRevision41||d->kind!=0||d->sourceMovingWay41!=0||q->mRow!=p->mRow||q->mPosX+20<=x||d->damage==(std::numeric_limits<int>::max)()||d->sourcePeaFumeBoosts41==uint32_t((std::numeric_limits<int>::max)()))continue;
-  if(!d->sourcePeaFumeBoosts41)d->sourcePeaFumeBaseDamage41=d->damage;++d->sourcePeaFumeBoosts41;++d->damage;d->sourceNormalSpeed41+=.2f;
-  const double vx=q->mVelX/(kFusionBasePixelsX*.01),vy=q->mVelY/(GetNativeFusionPixelsY(q->mBoard)*.01)*(d->sourceMovingWay41==16?2.5:1);
-  const double speed=std::hypot(vx,vy),ratio=speed>0?(speed+.2)/speed:1;
-  q->mVelX=float(q->mVelX*ratio);q->mVelY=float(q->mVelY*ratio);
- }
-}
+{if(!(p->mBoard->mMainCounter&1))(void)ApplySourcePeaFumeAura41(p,SourcePeaFume41Growth::FlatOne);}
 bool UpdateShooterGroup41(Plant*p)
 {
  if(!ShooterGroup41(p))return false;if(!ShooterGroup41Active(p))return true;

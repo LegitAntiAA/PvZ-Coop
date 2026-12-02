@@ -81,6 +81,13 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     const NativePlantData& incomingProvenance, uint16_t expectedTargetId, int requestingSlot,
     uint32_t expectedTargetToken = 0, Plant* movingSource = nullptr);
 
+// Source SetPlant(targetPlant=existing). Authority is an actual host world
+// callback; it acquires no glove lease. Unavailable is distinct from a proven
+// source null result, so callers must never turn it into Crashed/Die fallback.
+enum class NativeSourceExistingPlacement41Result:uint8_t {Unavailable,Rejected,Ready,Placed};
+NativeSourceExistingPlacement41Result ProbeNativeSourceExistingPlacement41(const Plant*,int column,int row);
+NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*,int column,int row,Plant*& result);
+
 // Observe the current cell, then use the same placement policy with slot=-1.
 // nullptr rejects only this attempt; a caller's surrounding cell loop continues.
 Plant* TrySpawnNativeFusionPlant(Board* board, int column, int row,

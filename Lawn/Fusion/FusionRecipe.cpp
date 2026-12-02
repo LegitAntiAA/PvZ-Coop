@@ -180,6 +180,7 @@ const FusionRecipe kRecipes[] =
     {7, 1024, 1026}, // FumeShroom + ScaredyHypno -> SuperHypno
     {7, 1040, 1046}, // FumeShroom + IceDoom -> SuperFume
     {7, 1070, 1070}, // FumeShroom + GloomShroom -> GloomShroom
+    {7, 1168, 1445}, // Fusion4.1 source acquisition
     {8, 0, 1267}, // Fusion4.1 source acquisition
     {8, 1, 1326}, // Fusion4.1 source acquisition
     {8, 2, 1333}, // Fusion4.1 source acquisition
@@ -815,6 +816,7 @@ const FusionRecipe kRecipes[] =
     {1161, 1173, 927}, // BigGatling + ObsidianJalapeno -> UltimateBigGatling
     {1168, 0, 1109}, // SuperGatling + Peashooter -> SniperPea
     {1168, 2, 1331}, // Fusion4.1 source acquisition
+    {1168, 7, 1445}, // Fusion4.1 source acquisition
     {1168, 8, 1292}, // Fusion4.1 source acquisition
     {1168, 10, 1165}, // SuperGatling + IceShroom -> SuperSnowGatling
     {1173, 1173, 977}, // Fusion4.1 source acquisition

@@ -12,6 +12,8 @@
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeSourceLaunch41.h"
 #include "FusionSourceCaltrop41Rules.h"
+#include "FusionSourceThreeSpike41Rules.h"
+#include "FusionNativeShooterBatch.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeMoney.h"
 #include "../Coin.h"
@@ -959,6 +961,7 @@ bool FeedNativeSourceScaredySea41(Plant*p)
     *c=next;auto&s=d->sourceScaredy41;s.empowered=true;s.phase=5;s.seconds=0;s.shot=false;s.fade=.25f;return true;
 }
 #include "FusionSourceSeaFed41.inc"
+#include "FusionSourceThreeSpike41.inc"
 bool NativeSourceSquashLeafRemoving41(Plant*p,int reason){return SourceSunSquashDie41(p,reason);}
 void UpdateNativeSourceCaltropWaterSpeed41(Plant* p)
 {
