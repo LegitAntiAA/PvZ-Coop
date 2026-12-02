@@ -26,7 +26,7 @@ void SourceBigGatling41Shot(Plant*p)
   auto*q=p->mBoard->AddProjectile(int(x-20),int(at-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)continue;
   q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=at-20;q->mPosZ=0;q->mShadowY=at;
   q->mVelX=speed*float(kFusionBasePixelsX)*.01f;q->mVelY=q->mVelZ=q->mAccZ=0;q->mRotation=q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
-  NativeProjectileData shot;shot.kind=0;shot.damage=raw;shot.specialType=speed==12?18:speed==9?17:16;
+  NativeProjectileData shot;shot.kind=0;shot.damage=raw;shot.sourceNormalSpeed41=speed;shot.specialType=speed==12?18:speed==9?17:16;
   if(!PrepareNativeProjectileSource41(shot,1161,0)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot))q->Die();
  }
  LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);

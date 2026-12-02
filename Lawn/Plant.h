@@ -6,6 +6,7 @@
 #include "../GameConstants.h"
 #define MAX_MAGNET_ITEMS 5
 
+class Projectile;
 namespace LawnFusion { struct FusionSplitEmissionSpec; }
 
 enum PlantSubClass
@@ -219,7 +220,8 @@ public:
     void                    MouseDown(int x, int y, int theClickCount);
     void                    DoSpecial();
     void                    Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon = PlantWeapon::WEAPON_PRIMARY,
-                                 const LawnFusion::FusionSplitEmissionSpec* fusionEmission = nullptr);
+                                 const LawnFusion::FusionSplitEmissionSpec* fusionEmission = nullptr,
+                                 Projectile** sourceReturnedBullet = nullptr);
     Zombie*                 FindTargetZombie(int theRow, PlantWeapon thePlantWeapon = PlantWeapon::WEAPON_PRIMARY);
     void                    Die(int theFusionRemovalReason = 0);
     void                    UpdateProductionPlant();

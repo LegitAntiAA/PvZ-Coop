@@ -1,4 +1,6 @@
 #include "FusionNativeProducer.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionProducerRules.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionSourceSquash41Rules.h"
@@ -618,6 +620,8 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
 
     Plant* parent = plan.parent;
     const FusionPlantId result = plan.kind;
+    const bool threePotSun41=parent&&result==1442&&FusionUsesSource41Plant(result);
+    if(threePotSun41&&!FusionProducerCanFitCallback(board->mCoins.mSize,board->mCoins.mMaxSize,4))return nullptr;
     if (parent)
     {
         const NativePlantData* parentData = GetNativePlantData(parent);
@@ -774,6 +778,12 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     if (movingSource) movingSource->Die(2);
     NativeBatchPlantPlaced(plant);
     RebuildNativeEquipmentGraph(board);
+    if(threePotSun41){
+        // CreatePlant.CheckMix44F2C0 emits four actual item0 collectibles.
+        NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return nullptr;
+        for(int i=0;i<4;++i){plant=ResolveNativeAttributePlant41(key);if(!plant)return nullptr;(void)EmitNativeSourceSun(plant,0,false);}
+        plant=ResolveNativeAttributePlant41(key);if(!plant)return nullptr;
+    }
     LawnNet::NetTrace("Fusion native placement committed incoming=%u result=%u child=%u token=%u parent=%u first=%u second=%u column=%d row=%d slot=%d",
         incoming.kind,result,plant->mNetId,token,expectedTargetId,fresh.firstParent,fresh.secondParent,column,row,requestingSlot);
     return plant;

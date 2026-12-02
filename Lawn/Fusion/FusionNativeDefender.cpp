@@ -114,13 +114,13 @@ void ReceiveNativeSourceMachineRecovery41(Plant*p,int value,bool donorNut)
 }
 bool TryNativeSourceGoldNutSkill41(Plant* p)
 {
-    auto*d=GetNativePlantData(p);if(!d||d->kind!=1285||!FusionUsesSource41Plant(1285)||!Host(p)||p->mBoard->mPaused||p->mEatenFlashCountdown>0)return false;
+    auto*d=GetNativePlantData(p);if(!d||d->kind!=1285||!FusionUsesSource41Plant(1285)||!Host(p)||p->mBoard->mPaused||!NativeSourcePlantFlashSkillReady41(p))return false;
     NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
     if(p->mPlantMaxHealth<1000000000){p->mPlantMaxHealth+=1000;d->sourceAttributeCount41+=1000;}
     float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"",x,y))SpawnNativeSourceEffect269(key.board,69,x,float(y-.3*GetNativeFusionPixelsY(key.board)),p->mRenderOrder,true);
     if(!(p=ResolveNativeAttributePlant41(key)))return true;
     (void)Recover(p,p->mPlantMaxHealth);if(!(p=ResolveNativeAttributePlant41(key)))return true;
-    LawnNet::NetPlaySourceSound284(key.app,42,.5f,1.f);p->mEatenFlashCountdown=500;return true;
+    LawnNet::NetPlaySourceSound284(key.app,42,.5f,1.f);(void)SetNativeSourcePlantFlashCountDown41(p,5.f);return true;
 }
 bool TryGetNativeSourceLimitDamage41(const Plant* p,int& limit)
 {

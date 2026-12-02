@@ -36,7 +36,7 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel=0);
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel=0);
 // Explicit source SetCold duration; existing default slow API stays unchanged.
 bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel=0,bool allowControlled=false);
-bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce=0);
+bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce=0,bool allowControlled=false);
 void NativeColdFreezeExpired(Zombie* target);
 bool HandleNativeColdPiercingCollision(Projectile* projectile);
 bool ApplyNativeColdPiercingImpact(Projectile* projectile, Zombie* target);

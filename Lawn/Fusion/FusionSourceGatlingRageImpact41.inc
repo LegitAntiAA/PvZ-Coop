@@ -1,6 +1,6 @@
 namespace {
 bool SourceGatlingRage41Projectile(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&((d->sourceFromType41==1165||d->sourceFromType41==1168)&&(d->kind==0||d->kind==15||d->kind==97)||d->sourceFromType41==1292&&d->kind==153||d->sourceFromType41==1331&&(d->kind==178||d->kind==179))&&(d->sourceMovingWay41==0||d->sourceMovingWay41==16);}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&((d->sourceFromType41==1165||d->sourceFromType41==1168)&&(d->kind==0||d->kind==15||d->kind==97)||d->sourceFromType41==1292&&d->kind==153||d->sourceFromType41==1331&&(d->kind==178||d->kind==179))&&(d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==16);}
 bool SourceGatlingRage41Target(const Projectile*p,Zombie*z)
 {const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeSourceZombieData(z);return s&&z->mBoard==p->mBoard&&!z->mDead&&!z->mMindControlled&&(d->sourceMovingWay41==16||z->mRow==p->mRow)&&s->collisionLayer41==MiasmaSourceLayer41::Zombie&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));}
 bool SourceGatlingRage41Impact(Projectile*p,Zombie*z)

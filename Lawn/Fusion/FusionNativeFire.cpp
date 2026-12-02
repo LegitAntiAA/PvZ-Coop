@@ -96,6 +96,8 @@ bool SourceFirePeasCore41(Board* board,uint16_t torchId,uint32_t torchToken,Proj
     if(!incoming.sourceRevision41)return false;
     NativeProjectileData data;
     if(!CaptureNativeProjectileSource41(original,data))return false;
+    // Actual FirePeas copies normalSpeed, replacing only an exact0 by6.
+    data.sourceNormalSpeed41=incoming.sourceNormalSpeed41==0.f?6.f:incoming.sourceNormalSpeed41;
     const int64_t actual=int64_t(incoming.damage)*plan.sourceDamageMultiplier+plan.sourceDamageAddition;
     if (actual<0 || actual>(std::numeric_limits<int>::max)()) return false;
     data.kind=plan.kind;if(data.kind==124||data.kind==125)data.sourceBulletStatus41=6; data.damage=int(actual);data.sourceCapturedAttack41=incoming.sourceCapturedAttack41&&plan.sourceDamageMultiplier!=0; data.sunOnHit=plan.sunOnHit; data.fireState=plan.fireState;

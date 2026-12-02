@@ -183,10 +183,12 @@ bool SetNativeSourceArmor41(Zombie* z,float v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,d->sourceFragileValue41,v,d->sourceFragile41);}
 bool ModifyNativeSourceZombieArmor41(Zombie*z,uint8_t key,float value,bool add,float limit)
 {
- if(key!=3||!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard))return false;
+ if((key!=2&&key!=3)||!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard))return false;
  auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;
- float entry=0,total=0;if(!TrySourceZombieArmor3_41(d->sourceArmor41,d->sourceHypnoArmor41,value,add,limit,entry,total))return false;
- if(!SetNativeSourceArmor41(z,total))return false;GetNativeSourceZombieData(z)->sourceHypnoArmor41=entry;return true;
+ const float previous=key==2?d->sourceLevitationArmor41:d->sourceHypnoArmor41;
+ float entry=0,total=0;if(!TrySourceZombieArmorEntry41(d->sourceArmor41,previous,value,add,limit,entry,total))return false;
+ if(!SetNativeSourceArmor41(z,total))return false;
+ d=GetNativeSourceZombieData(z);if(key==2)d->sourceLevitationArmor41=entry;else d->sourceHypnoArmor41=entry;return true;
 }
 bool ApplyNativeSourceFlyArmor41(Zombie*z){
  const auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;if(d->sourceFlyArmor41)return true;

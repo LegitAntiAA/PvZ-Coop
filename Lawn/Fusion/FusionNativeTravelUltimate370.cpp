@@ -86,7 +86,7 @@ int NativeTravelUltimate370ElementRecovery(const Plant* p,bool fire,int ordinary
 bool RedirectNativeTravelUltimate370Damage(Plant* p,int damage,int sourceType)
 {
  const auto*d=GetNativePlantData(p);
- if(!d||damage<=0||sourceType==3||d->kind==913||d->kind==925||!Has(p,17))return false;
+ if(!d||damage<=0||sourceType==3||d->kind==913||d->kind==925||!Has(p,17)||!NativeSourcePlantInsteadAllowed41(p))return false;
  auto*b=p->mBoard;
  // 4655D0's source cell traversal includes the recipient's own column.
  for(int col=p->mPlantCol-1;col<=p->mPlantCol+1;++col)
@@ -97,9 +97,12 @@ bool RedirectNativeTravelUltimate370Damage(Plant* p,int damage,int sourceType)
    const auto*t=GetNativePlantData(target);
    if(target==p||!t||target->mDead||!target->mIsOnBoard||target->mPlantHealth<=0||target->mRow!=p->mRow||
       target->mPlantCol!=col||(t->kind!=913&&t->kind!=925))continue;
-   const auto uid=b->mPlants.DataArrayGetID(target);
+   auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b),epoch=uint64_t(GetNativeContext(b)->epoch);
+   const auto uid=b->mPlants.DataArrayGetID(target),token=t->instanceToken;const auto id=target->mNetId;
    ApplyNativeSourcePlantDamage(target,damage,0);
-   if(auto*current=b->mPlants.DataArrayTryToGet(uid))current->mEatenFlashCountdown=20;
+   if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+   auto*current=b->mPlants.DataArrayTryToGet(uid);const auto*identity=GetNativePlantData(current);
+   if(current&&!current->mDead&&current->mNetId==id&&identity&&identity->instanceToken==token)current->mEatenFlashCountdown=20;
    return true;
   }
  }

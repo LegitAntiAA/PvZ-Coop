@@ -13,6 +13,7 @@ struct SourcePlantDamage41State {
     float defence=1;
     int shield=0;
     bool undead=false;
+    float flashCountDown=0; // Actual Plant+208; independent of GetDamage readiness/flashTime+204.
     float lastTakeDamageTime=0; // Actual Plant+210, advanced by base PlantUpdate.
     std::array<float,8> timers{};
     uint8_t jigsawMask=0;
@@ -22,10 +23,20 @@ struct SourcePlantDamage41State {
 };
 inline bool SourcePlantDamage41StateValid(const SourcePlantDamage41State& s)
 {
-    if(!s.ready)return s==SourcePlantDamage41State{};
+    if(!std::isfinite(s.flashCountDown)||s.flashCountDown<0)return false;
+    if(!s.ready){auto neutral=s;neutral.flashCountDown=0;return neutral==SourcePlantDamage41State{};}
     if(!std::isfinite(s.defence)||!std::isfinite(s.lastTakeDamageTime)||s.lastTakeDamageTime<0||s.shield<0||!std::isfinite(s.effect101)||(!s.hasEffect101&&s.effect101!=0))return false;
     for(float timer:s.timers)if(!std::isfinite(timer)||timer<0)return false;
     return true;
+}
+inline bool TryStepSourcePlantFlash41(const SourcePlantDamage41State& before,float fixedDelta,SourcePlantDamage41State& after)
+{
+ if(!SourcePlantDamage41StateValid(before)||!std::isfinite(fixedDelta)||fixedDelta<0)return false;
+ auto next=before;
+ // Exact Plant.FlashUpdate: IronCurtain returns before this independent
+ // countdown, including actors whose GetDamage implementation is overridden.
+ if(next.timers[3]<=0&&next.flashCountDown>0){next.flashCountDown-=fixedDelta;if(next.flashCountDown<=0)next.flashCountDown=0;}
+ after=next;return true;
 }
 inline bool TryStepSourcePlantTimers41(const SourcePlantDamage41State& before,float elapsed,
     SourcePlantDamage41State& after,bool& ironCurtainExpired)

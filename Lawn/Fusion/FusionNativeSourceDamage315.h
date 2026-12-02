@@ -14,8 +14,8 @@ bool SetNativeSourceZombieLevel41(Zombie*,int level);
 bool SetNativeSourceTakeDamageMultiplier41(Zombie*,float);
 bool SetNativeSourceFragileValue41(Zombie*,float);
 bool SetNativeSourceArmor41(Zombie*,float);
-// Exact bound ArmorBonus3. Existing aggregate is the real Zombie.armorF4;
-// only previous key3 is added to canonical metadata, never a second total.
+// Exact bound ArmorBonus2/3 dictionary entries. Existing aggregate is the
+// real Zombie.armorF4; each previous key is canonical, never a second total.
 bool ModifyNativeSourceZombieArmor41(Zombie*,uint8_t key,float value,bool add=false,float limit=0);
 bool CanRecoverNativeSourceZombie41(const Zombie*,float value);
 bool RecoverNativeSourceZombie41(Zombie*,float value);

@@ -34,6 +34,32 @@ bool PlantShootListener41(Plant* listener,Plant* emitter)
  const auto*shot=GetNativePlantData(emitter);auto*d=GetNativePlantData(listener);
  if(!shot||!d||listener->mPlantCol!=emitter->mPlantCol||listener->mRow!=emitter->mRow)return true;
  if(d->kind==1493)return FumePotEvent41(emitter);
+ if(d->kind==1404&&SourcePot41PeaWhitelist(shot->kind)){
+  const PlantShootEventWorld41 world(emitter->mBoard);const auto source=PlantShootRef41(emitter);
+  d->sourceAttributeCount41=std::bit_cast<int32_t>(std::bit_cast<uint32_t>(d->sourceAttributeCount41)+1u);
+  if(d->sourceAttributeCount41!=30)return true;d->sourceAttributeCount41=0;
+  for(int i=0;i<5;++i){
+   emitter=world.Allocated(source);if(!emitter)return true;Projectile* bullet=nullptr;
+   if(!ShootNativeSourcePotBonus41(emitter,true,bullet))return false;
+   if(!bullet||bullet->mDead)continue;
+   // Actual serialized constants: lower=-.3, upperX=.5, upperY=.3.
+   const float dx=RandRangeFloat(-.3f,.5f),dy=RandRangeFloat(-.3f,.3f);
+   bullet->mPosX+=dx*float(kFusionBasePixelsX);bullet->mPosY-=dy*float(GetNativeFusionPixelsY(bullet->mBoard));
+   bullet->mX=int(bullet->mPosX);bullet->mY=int(bullet->mPosY+bullet->mPosZ);
+  }
+  return true;
+ }
+ if(d->kind==1442&&SourcePot41PeaWhitelist(shot->kind)){
+  const PlantShootEventWorld41 world(emitter->mBoard);const auto source=PlantShootRef41(emitter);
+  d->sourceAttributeCount41=std::bit_cast<int32_t>(std::bit_cast<uint32_t>(d->sourceAttributeCount41)+1u);
+  if(d->sourceAttributeCount41<6)return true;d->sourceAttributeCount41=0;
+  for(int direction:{-1,1}){
+   emitter=world.Allocated(source);if(!emitter)return true;Projectile* bullet=nullptr;
+   if(!ShootNativeSourcePotBonus41(emitter,false,bullet))return false;
+   if(bullet&&!bullet->mDead&&!SetNativeSourceThreePotReturned41(bullet,direction))return false;
+  }
+  return true;
+ }
  if((d->kind==1405||d->kind==1473)&&SourcePot41SniperKind(shot->kind)){
   // Actual unchecked I32 increment and ==6, then PublicShoot1's real virtual73.
   d->sourceAttributeCount41=std::bit_cast<int32_t>(std::bit_cast<uint32_t>(d->sourceAttributeCount41)+1u);
@@ -55,6 +81,7 @@ void RemoveNativeSourcePlantShootListener41(Plant*p,int reason)
 {
  const auto*d=GetNativePlantData(p);if(!d||!SourcePot41EventListenerKind(d->kind)||!FusionUsesSource41Plant(d->kind)||!PlantShootWorld41(p->mBoard))return;
  const auto ref=PlantShootRef41(p);auto& listeners=GetNativeContext(p->mBoard)->sourcePlantShootSubscribers41;
+ if(ref.kind==1442)RemoveNativeSourceThreePot41(p);
  std::erase_if(listeners,[&](const auto& entry){return entry.uid==ref.uid&&entry.token==ref.token;});
  if(reason==7&&(ref.kind==1405||ref.kind==1473)){
   float x=0,y=0;const uint16_t kind=ref.kind==1405?1473:1405;
@@ -67,13 +94,19 @@ bool NativeSourcePlantShootEvent5Bindings41(Board*b)
  if(!PlantShootWorld41(b))return false;Plant*p=nullptr;
  while(b->IteratePlants(p)){
   const auto*d=GetNativePlantData(p);if(p->mDead||!d)continue;
-  switch(d->kind){case 908:case 986:case 987:case 1404:case 1442:case 1150:return false;default:break;}
+  switch(d->kind){case 908:case 986:case 987:case 1150:return false;default:break;}
   if((d->kind==1056||d->kind==1178||d->kind==1059)&&!FusionUsesSource41Plant(d->kind))return false;
   if(!SourcePot41EventListenerKind(d->kind))continue;if(!FusionUsesSource41Plant(d->kind))return false;
   const auto ref=PlantShootRef41(p);bool subscribed=false;
   for(const auto& entry:GetNativeContext(b)->sourcePlantShootSubscribers41)
    if(entry.uid==ref.uid&&entry.token==ref.token){subscribed=true;break;}
   if(!subscribed)return false;
+  if(d->kind==1404||d->kind==1442){
+   Plant*q=nullptr;while(b->IteratePlants(q)){
+    const auto*other=GetNativePlantData(q);if(!other||q->mDead||q->mPlantCol!=p->mPlantCol||q->mRow!=p->mRow||!SourcePot41PeaWhitelist(other->kind))continue;
+    if(!CanShootNativeSourcePotBonus41(q))return false;
+   }
+  }
   if(d->kind==1405||d->kind==1473){
    Plant*q=nullptr;while(b->IteratePlants(q)){
     const auto*other=GetNativePlantData(q);if(!other||q->mDead||q->mPlantCol!=p->mPlantCol||q->mRow!=p->mRow||!SourcePot41SniperKind(other->kind))continue;

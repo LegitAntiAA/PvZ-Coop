@@ -8,17 +8,17 @@ uint16_t SourceGatlingRage41Payload(const Plant*p)
  if(d->kind==1331)return p->mStateCountdown>0?179:178; // float shootTime280>0.
  return d->kind==1168?0:NativeRemaining269SnowGatlingPayload(p);
 }
-bool SourceGatlingRage41Emit(Plant*p,uint16_t payload,int raw,float x,float y,float speed,float angle,uint8_t way)
+Projectile* SourceGatlingRage41Emit(Plant*p,uint16_t payload,int raw,float x,float y,float speed,float angle,uint8_t way)
 {
- if(!Live(p)||!EnsureNativeProjectileVisuals(p->mBoard,payload))return false;
- const auto*d=GetNativePlantData(p);auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return false;
+ if(!Live(p)||!EnsureNativeProjectileVisuals(p->mBoard,payload))return nullptr;
+ const auto*d=GetNativePlantData(p);auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=way==16?MOTION_STAR:MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
  const double radians=double(angle)*3.14159265358979323846/180.;
  q->mVelX=float(speed*std::cos(radians)*kFusionBasePixelsX*.01);q->mVelY=float(-speed*std::sin(radians)*(way==16?.4:1)*GetNativeFusionPixelsY(p->mBoard)*.01);
  if(way==16)q->mShadowY=y+.7f*float(GetNativeFusionPixelsY(p->mBoard));
  q->mVelZ=q->mAccZ=0;q->mRotation=float(radians);q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
- NativeProjectileData shot;shot.kind=payload;shot.damage=raw;shot.specialType=way==16?15:0;
- if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return false;}return true;
+ NativeProjectileData shot;shot.kind=payload;shot.damage=raw;shot.sourceNormalSpeed41=speed;shot.specialType=way==16?15:0;
+ if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
 }
 bool SourceGatlingRage41Volley(Plant*p)
 {
@@ -44,15 +44,17 @@ bool SourceGatlingRage41Start(Plant*p,float seconds)
  if(!d->batchBagCount&&NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=p->mPlantMaxHealth;NativePlantHealthChanged(p);}
  return true;
 }
-bool SourceGatlingRage41Shot(Plant*p)
+bool SourceGatlingRage41Shot(Plant*p,Projectile** returned=nullptr)
 {
+ if(returned)*returned=nullptr;
  if(!SourceGatlingRage41(p))return false;auto*d=GetNativePlantData(p);
  //627CA0 consumes the actual integer draw even for keepShooting.
  const int draw=RandRangeInt(0,99);if(draw<2||d->batchBagCount){(void)SourceGatlingRage41Start(p,5);return true;}
  float x=0,y=0;int raw=0;if(!GetNativeSourcePlantNodePoint(p,"GatlingPea_head/Shoot",x,y)||!GetNativeSourceAttackDamage41(p,raw))return true;
  const uint16_t payload=SourceGatlingRage41Payload(p);
  if(d->batchShotCount<uint32_t((std::numeric_limits<int>::max)()))++d->batchShotCount;
- (void)SourceGatlingRage41Emit(p,payload,raw,x+.1f*float(kFusionBasePixelsX),y,6,0,0);
+ auto* bullet=SourceGatlingRage41Emit(p,payload,raw,x+.1f*float(kFusionBasePixelsX),y,6,0,0);
+ if(returned)*returned=bullet;
  LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);return true;
 }
 }

@@ -6193,8 +6193,9 @@ void Plant::CobCannonFire(int theTargetX, int theTargetY)
 }
 
 //0x466E00
-void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon, const LawnFusion::FusionSplitEmissionSpec* fusionEmission)
+void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon, const LawnFusion::FusionSplitEmissionSpec* fusionEmission, Projectile** sourceReturnedBullet)
 {
+    if(sourceReturnedBullet)*sourceReturnedBullet=nullptr;
     // These real source events emit through their family controller only.
     if(LawnFusion::IsNativeLastPlants269(this)||LawnFusion::IsNativeWorldRemainder269Plant(this))return;
     if (LawnFusion::IsNativeStar269Plant(this) || LawnFusion::IsNativeDoom269Plant(this) ||
@@ -6592,6 +6593,7 @@ void Plant::Fire(Zombie* theTargetZombie, int theRow, PlantWeapon thePlantWeapon
         aProjectile->mTargetZombieID = mBoard->ZombieGetID(theTargetZombie);
     }
 #endif
+    if(sourceReturnedBullet&&!aProjectile->mDead)*sourceReturnedBullet=aProjectile;
 }
 
 //0x4675C0

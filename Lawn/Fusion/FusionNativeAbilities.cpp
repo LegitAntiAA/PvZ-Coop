@@ -281,6 +281,7 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
 
 void UpdateNativePlant(Plant* plant)
 {
+    UpdateNativeSourcePlantFlash41(plant);
     if(UpdateNativeSourceSpread41(plant))return;
     if(ApplyNativeSource41BaseFixedBlood41(plant))return;
     if(UpdateNativeSourcePlantCurse41(plant))return;
@@ -293,6 +294,8 @@ void UpdateNativePlant(Plant* plant)
 
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    // Physics2D Enter continues when only the source Animator is disabled.
+    if(const auto*d=GetNativePlantData(plant);d&&d->kind==1212&&FusionUsesSource41Plant(1212)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

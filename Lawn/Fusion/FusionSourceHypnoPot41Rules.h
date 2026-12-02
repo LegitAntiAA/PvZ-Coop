@@ -3,7 +3,7 @@
 #include <cmath>
 #include <cstdint>
 namespace LawnFusion {
-inline bool TrySourceZombieArmor3_41(float aggregate,float previous,float value,bool add,float limit,float& nextEntry,float& nextAggregate)
+inline bool TrySourceZombieArmorEntry41(float aggregate,float previous,float value,bool add,float limit,float& nextEntry,float& nextAggregate)
 {
  if(!std::isfinite(aggregate)||!std::isfinite(previous)||!std::isfinite(value)||!std::isfinite(limit))return false;
  float entry=add?value+previous:value;if(limit>0)entry=(std::min)(limit,entry);
@@ -11,6 +11,10 @@ inline bool TrySourceZombieArmor3_41(float aggregate,float previous,float value,
  const float delta=entry-previous;const float total=(std::max)(0.f,delta+aggregate);
  if(!std::isfinite(entry)||!std::isfinite(total))return false;nextEntry=entry;nextAggregate=total;return true;
 }
+// Existing callers retain the original key3 helper name; the arithmetic is
+// actual ModifyArmor dictionary replacement for every independently stored key.
+inline bool TrySourceZombieArmor3_41(float aggregate,float previous,float value,bool add,float limit,float& nextEntry,float& nextAggregate)
+{return TrySourceZombieArmorEntry41(aggregate,previous,value,add,limit,nextEntry,nextAggregate);}
 // Actual effective virtual slot69 from source239 inventory. RET is proven by
 // shared body3ED8E0, not by absence of a native per-actor implementation.
 inline bool SourceRecoveryFirstArmorRet41(uint16_t kind)

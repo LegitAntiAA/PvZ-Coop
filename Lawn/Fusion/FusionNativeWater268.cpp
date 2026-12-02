@@ -484,6 +484,21 @@ Projectile* SpawnNativeSourceCactusFree41(Plant* source,float x,float y,float an
 }
 
 Projectile* CreateNativeSourceTrack41(Plant*p,uint16_t kind,int row,int raw,float x,float y,float angle,uint8_t way){return SpawnSourceTrack41(p,kind,row,raw,x,y,angle,way);}
+Projectile* CreateNativeSourceGoldIce34_41(Board*b,int row,int raw,float x,float y,uint32_t targetUid)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!FusionUsesSource41Plant(1368)||
+    !NativeSourceDamage41WorldSupported(b)||!CanApplyNativeFusionGameplay(b)||raw<0||!std::isfinite(x+y)||
+    row<0||row>=GetNativeFusionRowCount(b)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,34))return nullptr;
+ NativeProjectileData data;data.kind=34;data.damage=raw;data.specialType=6;
+ if(!PrepareNativeProjectileSource41(data,1368,3)||!NativeProjectileMetadataValid(data,PROJECTILE_SPIKE,MOTION_HOMING))return nullptr;
+ auto*p=b->AddProjectile(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_SPIKE);if(!p)return nullptr;
+ p->mMotionType=MOTION_HOMING;p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=p->mVelZ=p->mAccZ=0;
+ p->mRotation=p->mRotationSpeed=0;p->mVelX=float(5*kFusionBasePixelsX*.01);p->mVelY=0;p->mShadowY=y;
+ p->mTargetZombieID=static_cast<ZombieID>(targetUid);p->mX=int(p->mPosX);p->mY=int(p->mPosY);
+ // Source SetBullet then explicit Damage/fromType/target setters. Generic34
+ // already accepts actual raw values; this continuation owns no live Plant.
+ if(!AttachNativeProjectile(b,p,data)){p->Die();return nullptr;}return p;
+}
 Projectile* SpawnNativeSourceCactus41(Plant* p,float x,float y,int raw,bool high)
 {
  const auto* d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=21&&d->kind!=1427))return nullptr;

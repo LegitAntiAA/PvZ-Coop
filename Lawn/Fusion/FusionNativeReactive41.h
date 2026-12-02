@@ -18,6 +18,7 @@ bool UpdateNativeReactive41(Plant*);
 bool InitializeNativeReactiveBlast41(Plant*);
 bool ApplyNativeReactiveBlast41(Plant*);
 bool TryActivateNativeSourceBombSkill41(Plant*);
+bool TryActivateNativeSourceGoldIce41(Plant*);
 void UpdateNativeSourceSuperHypnoTransform41(Zombie*);
 bool TryCrashedNativeSourceInstantBomb41(Plant*); // Root: after crush protection, before setting generic latch.
 bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);

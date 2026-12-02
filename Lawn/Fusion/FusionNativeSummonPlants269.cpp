@@ -1,4 +1,9 @@
 #include "FusionNativeTravelPlantActions369.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeFrozenPlant41.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionAnimation.h"
+#include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -447,9 +452,18 @@ void NativeSummonPlants269HealthChanged(Plant* p)
 }
 namespace {
 struct CherryRef41 {uint32_t uid;uint16_t id;};
+bool CherryPlantKind41(uint16_t k){return k==903||k==922||k==1003||k==1164||k==1169||k==1243||k==5005;}
+bool CherryPlantCircle41(Plant*p,float x,float y,double radius,bool& hit) {
+ std::vector<FusionAnimationBoxCollider303> boxes;if(!GetNativeSourcePlantRootBoxes41(p,boxes))return false;
+ hit=false;for(const auto&box:boxes)if(box.enabled&&box.nodeActive){std::array<MiasmaPoint41,4> points;
+  for(unsigned i=0;i<4;++i)points[i]={float((box.corners[i][0]-x)/kFusionBasePixelsX),float((box.corners[i][1]-y)/GetNativeFusionPixelsY(p->mBoard))};
+  bool touching=false;if(!TryMiasmaCirclePolygon41(0,0,radius,points,touching))return false;hit|=touching;
+ }return true;
+}
 struct CherryArea41 {
  Board* board;LawnApp* app;uint64_t serial;uint32_t epoch;int variant,report,damage,row;float x,y;
  std::vector<CherryRef41> zombies;std::vector<NativePlant41Key> plants;
+ std::vector<CherryRef41> grids;
  bool Same()const {return app&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;}
  Zombie* Resolve(CherryRef41 ref)const {if(!Same())return nullptr;auto* z=board->mZombies.DataArrayTryToGet(ref.uid);return z&&!z->mDead&&z->mNetId==ref.id?z:nullptr;}
 };
@@ -462,7 +476,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
  if(!a.Same()||a.app->NetIsClient()||!NativeSourceDamage41WorldSupported(a.board)||
     a.report< -1||a.report>=65535||(a.report!=-1&&(!FusionUsesSource41Plant(uint16_t(a.report))||!FusionFindPlant(a.report)))||
     !std::isfinite(a.x)||!std::isfinite(a.y)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)||
-    (a.variant!=0&&a.variant!=2)||a.damage<0)return false;
+    (a.variant!=0&&a.variant!=2&&a.variant!=3)||a.damage<0)return false;
  const double radius=a.variant==2?1.5:2.,px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(a.board);
  Zombie* z=nullptr;
  while(a.board->IterateZombies(z)) {
@@ -475,26 +489,43 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
   for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-a.x)/px);points[i].y=float((points[i].y-a.y)/py);}
   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},hit))return false;if(!hit)continue;
   const int amount=half?a.damage/2:a.damage;
-  if(a.variant==0){if(!CanApplyNativeSourceCharred315(z,amount,nullptr,a.report))return false;}
+  if(a.variant==3&&!GetNativeColdPolicy(z).freezeImplemented)return false;
+  if(d->sourceTimeBomb41.present&&int64_t(d->sourceTimeBomb41.damage)+amount/4>(std::numeric_limits<int>::max)())return false;
+  if(a.variant==0||a.variant==3){if(!CanApplyNativeSourceCharred315(z,amount,nullptr,a.report))return false;}
   else if(!CanApplyNativeSourceTypedDamage41(z,10,amount,a.report,false))return false;
   if(after&&!after->ready(z,after->context))return false;
   a.zombies.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
  }
  // Capture existing recipients before damage callbacks can create new plants.
- // Existing shared Cherry-recipient presentation/healing policy is retained.
+ // Source HandlePlants uses the exact root colliders and typed Recover200.
  Plant* p=nullptr;while(a.board->IteratePlants(p))if(const auto* d=GetNativePlantData(p))
   if(!p->mDead&&NativeSourcePlantColliderEnabled(p)&&std::abs(p->mRow-a.row)<2&&
-     (d->kind==903||d->kind==922||d->kind==1003||d->kind==1164||d->kind==1169)) {
-   const auto r=p->GetPlantRect();const double ratio=kFusionBasePixelsY/py;
-   if(FusionFireCircleTouchesRect(a.x,a.y,radius,r.mX,a.y+(r.mY-a.y)*ratio,r.mWidth,r.mHeight*ratio)) {
+     CherryPlantKind41(d->kind)) {
+   bool hit=false;
+   if(FusionUsesSource41Plant(d->kind)){if(!CherryPlantCircle41(p,a.x,a.y,radius,hit))return false;}
+   else {const auto r=p->GetPlantRect();const double ratio=kFusionBasePixelsY/py;hit=FusionFireCircleTouchesRect(a.x,a.y,radius,r.mX,a.y+(r.mY-a.y)*ratio,r.mWidth,r.mHeight*ratio);}
+   if(hit){
+    if(d->kind==1243&&!CanApplyNativeSourceCherryPotRecovery41(p))return false;
+    if(d->kind==5005&&!CanApplyNativeSourcePotFire41(p))return false;
     NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;a.plants.push_back(key);
    }
   }
+ if(a.variant==0||a.variant==3){GridItem*g=nullptr;while(a.board->IterateGridItems(g))
+  if(!g->mDead&&std::abs(g->mGridY-a.row)<=1&&(g->mGridItemType==GRIDITEM_LADDER||g->mGridItemType==GRIDITEM_FUSION_FREEZED)){
+   bool hit=false;
+   if(g->mGridItemType==GRIDITEM_FUSION_FREEZED){if(!NativeSourceFrozenPlant41CircleHit(g,a.x,a.y,2.f,hit))return false;}
+   else {
+    const float cx=float(a.board->GetCellCenterX(g->mGridX,g->mGridY)+.3*px),cy=float(a.board->GridToPixelY(g->mGridX,g->mGridY)+50-.6*py);
+    const double ratio=kFusionBasePixelsY/py;hit=FusionFireCircleTouchesRect(a.x,a.y,2,cx-.98*.7*px*.5,a.y+(cy-a.y)*ratio-2.09*.7*kFusionBasePixelsY*.5,.98*.7*px,2.09*.7*kFusionBasePixelsY);
+   }
+   if(hit)a.grids.push_back({a.board->mGridItems.DataArrayGetID(g),g->mNetId});
+  }
+ }
  return true;
 }
 CherryArea41 CherryAreaArgs41(Board* b,float x,float y,int row,int variant,int report,int raw) {
  return {b,b?b->mApp:nullptr,b?GetNativeContextLifetimeSerial41(b):0,
-  b&&GetNativeContext(b)?GetNativeContext(b)->epoch:0,variant,report,raw<0?(variant==2?300:1800):raw,row,x,y,{},{}};
+  b&&GetNativeContext(b)?GetNativeContext(b)->epoch:0,variant,report,raw<0?(variant==2?300:1800):raw,row,x,y,{},{},{}};
 }
 }
 bool CanApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int report,int raw,bool sourceAnonymous,const NativeSourceBlastAfter41* after) {
@@ -503,7 +534,7 @@ bool CanApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,i
 bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int sourceFromType,int capturedDamage,bool sourceAnonymous,const NativeSourceBlastAfter41* after)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||
-       !std::isfinite(x)||!std::isfinite(y)||row<0||row>=GetNativeFusionRowCount(b)||(variant!=0&&variant!=2))return false;
+       !std::isfinite(x)||!std::isfinite(y)||row<0||row>=GetNativeFusionRowCount(b)||(variant!=0&&variant!=2&&variant!=3))return false;
     if(sourceAnonymous&&capturedDamage<0)return false;
     if(sourceFromType!=-1||sourceAnonymous) {
         if(capturedDamage<-1)return false;auto area=CherryAreaArgs41(b,x,y,row,variant,sourceFromType,capturedDamage);
@@ -512,25 +543,40 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
             auto* z=area.Resolve(ref);if(!area.Same())return true;if(!z)continue;
             const auto* source=GetNativeSourceZombieData(z);if(!source)continue;
             const int damage=source->kind==107?area.damage/2:area.damage;
-            if(variant==0)ApplyNativeSourceCharred315(z,damage,sourceFromType);
+            // Exact BombCherry: onZombie callback, then TimeBomb.Charge,
+            // then damage dispatch. IceCherry's callback is virtual SetFreeze10.
+            if(variant==3){(void)ApplyNativeColdFreeze(z,1000,0);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
+            if(GetNativeSourceZombieData(z)->sourceTimeBomb41.present){(void)ChargeNativeSourceTimeBomb41(z,damage);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
+            if(variant==0||variant==3)ApplyNativeSourceCharred315(z,damage,sourceFromType);
             else ApplyNativeSourceTypedDamage41(z,10,damage,sourceFromType,false);
             if(!area.Same())return true;
             if(after){z=b->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.id)after->apply(z,after->context);if(!area.Same())return true;}
         }
         if(!area.Same())return true;
-        for(auto key:area.plants){if(!area.Same())return true;if(auto* p=ResolveNativeAttributePlant41(key))Heal(p,variant==0?1000:100);}
+        for(auto key:area.plants){
+            if(!area.Same())return true;auto*p=ResolveNativeAttributePlant41(key);if(!p)continue;
+            if(key.kind==1243)(void)ApplyNativeSourceCherryPotRecovery41(p,false);
+            else if(key.kind==5005)(void)ApplyNativeSourceDragonPotRecovery41(p,false);
+            else {
+                // HandlePlants: virtual Recover200/type15;1164's
+                // ChargeByCherry200 calls precisely that same virtual receiver.
+                (void)RecoverNativeSourcePlantTyped41(p,200,15);if(!area.Same())return true;
+                if(key.kind!=1164)if((p=ResolveNativeAttributePlant41(key)))p->mRecentlyEatenCountdown=20; // Cosmetic FlashOnce(.2).
+            }
+        }
         if(!area.Same())return true;
-        if(variant==0){GridItem* item=nullptr;while(b->IterateGridItems(item))if(!item->mDead&&item->mGridItemType==GRIDITEM_LADDER&&std::abs(item->mGridY-row)<2){
-            const float cx=float(b->GetCellCenterX(item->mGridX,item->mGridY)+.3*kFusionBasePixelsX),cy=float(b->GridToPixelY(item->mGridX,item->mGridY)+50-.6*GetNativeFusionPixelsY(b));
-            const double ratio=kFusionBasePixelsY/GetNativeFusionPixelsY(b);
-            if(FusionFireCircleTouchesRect(x,y,2,cx-.98*.7*kFusionBasePixelsX*.5,y+(cy-y)*ratio-2.09*.7*kFusionBasePixelsY*.5,.98*.7*kFusionBasePixelsX,2.09*.7*kFusionBasePixelsY))item->GridItemDie();}}
+        for(auto ref:area.grids){
+            if(!area.Same())return true;auto*g=b->mGridItems.DataArrayTryToGet(ref.uid);if(!g||g->mDead||g->mNetId!=ref.id)continue;
+            if(g->mGridItemType==GRIDITEM_LADDER)g->GridItemDie();
+            else if(g->mGridItemType==GRIDITEM_FUSION_FREEZED)(void)DamageNativeFrozenPlant41(g,area.damage,false);
+        }
         // Keep the existing shared Cherry-area presentation; no new PS proof is claimed.
         b->mApp->AddTodParticle(x,y,static_cast<int>(RENDER_LAYER_TOP),PARTICLE_POWIE);
         LawnNet::NetBroadcastParticle(b->mApp,x,y,static_cast<int>(RENDER_LAYER_TOP),PARTICLE_POWIE);
         b->mApp->PlayFoley(FOLEY_CHERRYBOMB);if(variant==0)b->ShakeBoard(3,-4);
         return true;
     }
-    if(capturedDamage!=-1)return false; // No anonymous source revision inferred from a legacy call.
+    if(capturedDamage!=-1||variant==3)return false; // Variant3 is an explicit Source41 call, never a Classic alias.
     const double ratio=kFusionBasePixelsY/GetNativeFusionPixelsY(b),radius=variant==2?1.5:2.;
     std::vector<ZombieID> hits;Zombie* z=nullptr;
     while(b->IterateZombies(z))if(!z->mDead&&!z->IsDeadOrDying()&&!z->mMindControlled&&!NativeWater268ZombieCaptured(z)&&std::abs(z->mRow-row)<2)

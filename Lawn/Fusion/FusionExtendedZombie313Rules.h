@@ -17,7 +17,7 @@ struct FusionExtendedZombie313View
 {
     int8_t sourceStatus=0;
     uint8_t bodyStage=0,weapon=0,machineType=0,uniqueType=0,firstArmorStage=0;
-    uint8_t secondArmorStage343=0; // Source114 Door.SecondArmorBroken; other kinds zero.
+    uint8_t secondArmorStage343=0; // Actual source50 Shield /114 Door crack stage; other kinds zero.
     bool carriedImpRemoved=false,ballRemoved=false,bombPresent=false,fallen=false,visible=true,adjustingImp=false;
     bool beforeDying=false,rootFlip=false;
     float impVerticalSpeed=1,impMaximumVx=-3,uniqueSpeed=1;

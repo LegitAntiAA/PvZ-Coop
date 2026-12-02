@@ -1,4 +1,7 @@
 #include "FusionNativeDefender.h"
+#include "FusionNativeSnowGun363.h"
+#include "FusionNativeGeneratedLobber41.h"
+#include "FusionPlantTags41.h"
 #include "FusionAnimation.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeSpruce41.h"
@@ -95,11 +98,12 @@ bool Touches(Projectile*p,Zombie*z)
     const GeneratedKernel41Rect r{(box->x-box->w*.5)*box->sx,(box->y-box->h*.5)*box->sy,(box->x+box->w*.5)*box->sx,(box->y+box->h*.5)*box->sy};
     return GeneratedKernel41Touches(r,std::span<const MiasmaPoint41>(poly.data(),n));
 }
-Projectile* Birth(Plant*source,Board*b,uint16_t kind,int raw,int report,int row,float x,float y,uint8_t way=0,float angle=0,bool enemy=false)
+Projectile* Birth(Plant*source,Board*b,uint16_t kind,int raw,int report,int row,float x,float y,uint8_t way=0,float angle=0,bool enemy=false,uint16_t parentId=0,uint32_t parentToken=0)
 {
     if(!b||!b->mApp||b->mApp->NetIsClient()||!NativeSpruce41WorldSupported(b)||raw<0||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
-    NativeProjectileData d;d.kind=kind;d.damage=raw;d.isZombieBullet=enemy;
+    NativeProjectileData d;d.kind=kind;d.damage=raw;d.isZombieBullet=enemy;d.sourceNormalSpeed41=kind==101?6.f:12.f;
     if(source&&(kind==142||kind==151||kind==101||kind==224)){const auto*parent=GetNativePlantData(source);if(!parent)return nullptr;d.sourceParentId41=source->mNetId;d.sourceParentToken41=parent->instanceToken;}
+    if(!source&&(kind==101||kind==224)){d.sourceParentId41=parentId;d.sourceParentToken41=parentToken;}
     if(!PrepareNativeProjectileSource41(d,report,way))return nullptr;
     d.specialType=way==12?16:way==5||way==14?2:0;
     auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
@@ -107,7 +111,7 @@ Projectile* Birth(Plant*source,Board*b,uint16_t kind,int raw,int report,int row,
     p->mMotionType=way==12?MOTION_HOMING:way==5||way==14?MOTION_STAR:MOTION_STRAIGHT;
     if(!(source?AttachNativeTravelProjectile369(source,p,d):AttachNativeProjectile(b,p,d))){p->Die();return nullptr;}
     p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=p->mVelZ=p->mAccZ=0;p->mProjectileAge=0;p->mNumPierced=0;p->mRotation=angle;p->mRotationSpeed=0;
-    const float speed=way==12?8.f:12.f;
+    const float speed=kind==101?6.f:way==12?8.f:12.f;
     p->mVelX=way==14?0:way==12?-2.f*float(kFusionBasePixelsX)*.01f:std::cos(angle)*speed*float(kFusionBasePixelsX)*.01f;
     p->mVelY=way==14?0:way==12?RandRangeFloat(.5f,1.f)*float(GetNativeFusionPixelsY(b))*.01f:-std::sin(angle)*speed*float(GetNativeFusionPixelsY(b))*.01f;
     p->mShadowY=y+float(.7*GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
@@ -198,9 +202,7 @@ void EmitNativeSourceThornsRing41(Board*b,int raw,int report,int row,float x,flo
 {
     World world(b);
     for(int i=0;i<8;++i){if(!world.Same())return;const bool hostile=i>=3&&i<=5;
-        if(auto*q=Birth(nullptr,b,hostile?101:224,hostile?0:raw,report,row,x,y,5,float(i*45)*pi/180,hostile)){
-            auto*d=GetNativeProjectileData(q);d->sourceParentId41=parentId;d->sourceParentToken41=parentToken;
-        }}
+        (void)Birth(nullptr,b,hostile?101:224,hostile?0:raw,report,row,x,y,5,float(i*45)*pi/180,hostile,parentId,parentToken);}
 }
 bool IsNativeSourceSpruce41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceSpruce41Kind(d->kind);}
@@ -238,7 +240,7 @@ bool CreateNativeSourceSpruce41Shot(Plant*p,Projectile*provided)
         // The caller's allocated object is reused by the normal generic route;
         // Birth otherwise allocates exactly one real native projectile.
         if(provided){
-            NativeProjectileData shot;shot.kind=payload;shot.damage=raw;if(payload==142||payload==151){shot.sourceParentId41=p->mNetId;shot.sourceParentToken41=d->instanceToken;}
+            NativeProjectileData shot;shot.kind=payload;shot.damage=raw;shot.sourceNormalSpeed41=12.f;if(payload==142||payload==151){shot.sourceParentId41=p->mNetId;shot.sourceParentToken41=d->instanceToken;}
             shot.specialType=way==12?16:0;
             if(!PrepareNativeProjectileSource41(shot,report,way)){provided->Die();return true;}
             provided->mMotionType=way==12?MOTION_HOMING:MOTION_STRAIGHT;
@@ -314,12 +316,13 @@ void NativeSourceSpruce41ColdStarting(Zombie*z,bool fromFreeze,int sourceControl
 }
 bool IsNativeSourceSpruce41Projectile(const Projectile*p)
 {
-    const auto*d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&
+    const auto*d=GetNativeProjectileData(p);return IsNativeSourceSnowBall41Projectile(p)||(p&&d&&d->sourceRevision41&&
         (SourceSpruce41Projectile(d->kind)||(d->kind==94&&d->sourceMovingWay41==14&&d->sourceFromType41==1217)||
-         (d->kind==101&&d->sourceParentId41&&d->sourceMovingWay41==5))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+         (d->kind==101&&d->sourceParentId41&&d->sourceMovingWay41==5))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType));
 }
 bool ApplyNativeSourceSpruce41Impact(Projectile*p,Zombie*z)
 {
+    if(IsNativeSourceSnowBall41Projectile(p))return ApplyNativeSourceSnowBall41Impact(p,z);
     if(!IsNativeSourceSpruce41Projectile(p))return false;if(!ShotHost(p))return true;
     ShotKey k(p,z);const auto kind=k.data.kind;const int prior=p->mNumPierced;const int targetRow=z?z->mRow:p->mRow;
     if(!z){if(kind==139)LotusArea(k);else if(kind==134)Fx(k,32);else if(kind==135)Fx(k,24);ImpactSound(k);if((p=k.P()))p->Die();return true;}
@@ -365,6 +368,7 @@ bool ApplyNativeSourceSpruce41Impact(Projectile*p,Zombie*z)
 }
 bool ApplyNativeSourceSpruce41PlantImpact(Projectile*p,Plant*target)
 {
+    if(IsNativeSourceSnowBall41Projectile(p))return ApplyNativeSourceSnowBall41PlantImpact(p,target);
     if(!IsNativeSourceSpruce41Projectile(p))return false;if(!ShotHost(p)||!target||target->mDead||target->mBoard!=p->mBoard)return true;
     const auto shot=*GetNativeProjectileData(p);if(shot.kind!=101&&shot.kind!=224)return true;
     const auto*td=GetNativePlantData(target);if(!td)return true;
@@ -393,6 +397,7 @@ bool ApplyNativeSourceSpruce41KeepHit(Projectile*p,Zombie*z)
 }
 bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
 {
+    if(IsNativeSourceSnowBall41Projectile(p))return UpdateNativeSourceSnowBall41Projectile(p);
     if(!IsNativeSourceSpruce41Projectile(p))return false;if(!ShotHost(p)||p->mBoard->mPaused||p->mBoard->mTimeStopCounter)return true;
     const auto*d=GetNativeProjectileData(p);const uint8_t way=d->sourceMovingWay41;float age=0;
     if(!SampleNativeProjectileSourceExist41(p,age))return true;
@@ -441,4 +446,5 @@ bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
         if(!(key.data.kind==142&&key.w.b->ZombieTryToGet(p->mTargetZombieID))&&(sx< -12||sx>1.35*(key.w.b->GetColumnCount()-1)-4.8+3.85))p->Die();}
     return true;
 }
+#include "FusionNativeSnowBall41.inc"
 }

@@ -37,16 +37,22 @@ bool CapNativeMachine268Damage(Plant* p,int& damage)
 {return Live(p)&&IsNativeMachine268(p)&&TryGetFusionMachine268Damage(damage,damage);}
 bool TryRedirectNativeMachine268Damage(Plant* p,int damage)
 {
-    if(!Live(p)||IsNativeMachine268(p)||damage<=0||!CanApplyNativeFusionGameplay(p->mBoard))return false;
+    if(!Live(p)||IsNativeMachine268(p)||damage<=0||!CanApplyNativeFusionGameplay(p->mBoard)||!NativeSourcePlantInsteadAllowed41(p))return false;
     Plant* receiver=nullptr;while(p->mBoard->IteratePlants(receiver))
     {
-        if(!Live(receiver)||!IsNativeMachine268(receiver)||std::abs(receiver->mPlantCol-p->mPlantCol)>1||std::abs(receiver->mRow-p->mRow)>1)continue;
+        if(receiver==p||!Live(receiver)||!IsNativeMachine268(receiver)||std::abs(receiver->mPlantCol-p->mPlantCol)>1||std::abs(receiver->mRow-p->mRow)>1)continue;
         int applied=0;if(!TryGetFusionMachine268ProtectionDamage(damage,applied))return false;
         // Its explicit false Instead override terminates recursion. Cap is
         // applied before the real source base damage continuation.
+        auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);
+        const auto epoch=GetNativeContext(b)->epoch,uid=b->mPlants.DataArrayGetID(receiver),token=GetNativePlantData(receiver)->instanceToken;
+        const auto sourceId=p->mNetId,targetId=receiver->mNetId;const int tick=b->mMainCounter;
         ApplyNativeSourcePlantDamage(receiver,applied,0);
-        receiver->mEatenFlashCountdown=(std::max)(receiver->mEatenFlashCountdown,20);
-        LawnNet::NetTrace("Fusion extras268 protect target=%u machine=%u incoming=%d applied=%d tick=%d",p->mNetId,receiver->mNetId,damage,applied,p->mBoard->mMainCounter);
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+        receiver=b->mPlants.DataArrayTryToGet(uid);const auto*current=GetNativePlantData(receiver);
+        if(receiver&&!receiver->mDead&&receiver->mNetId==targetId&&current&&current->instanceToken==token)
+            receiver->mEatenFlashCountdown=(std::max)(receiver->mEatenFlashCountdown,20);
+        LawnNet::NetTrace("Fusion extras268 protect target=%u machine=%u incoming=%d applied=%d tick=%d",sourceId,targetId,damage,applied,tick);
         return true;
     }
     return false;

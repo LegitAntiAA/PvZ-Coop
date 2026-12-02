@@ -322,7 +322,7 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     if(!s.initialized||s.failed)return true;if(s.logicTick==z->mBoard->mMainCounter)return true;s.logicTick=z->mBoard->mMainCounter;
     auto r=Capture(z,s,h);NativeExtendedZombie313Input i;if(!Input(r,i))return Fail(r,"Source313 actual world input unavailable.");
     if(r.kind==37&&!s.visible&&i.frame>s.bornFrame)s.visible=true;
-    if(!FusionPatrolDolphin41Kind(r.kind)&&!FusionFinish363Kind(r.kind)&&r.kind!=49&&(r.kind==68||FusionExtendedZombie313BaseLimbCallbacks(r.kind))&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
+    if(r.kind!=50&&!FusionPatrolDolphin41Kind(r.kind)&&!FusionFinish363Kind(r.kind)&&r.kind!=49&&(r.kind==68||FusionExtendedZombie313BaseLimbCallbacks(r.kind))&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
     {bool attacking=false;if(!h.baseContact(z,attacking))return Fail(r,"Source313 shared base contact unavailable.");if(!Refresh(r))return true;r.z->mIsEating=attacking;}
     if(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212){if(!ProbeGarg(r,i))return Fail(r,"Source313 Garg contact failed.");}
     if(FusionExtendedZombie347Kind(r.kind))

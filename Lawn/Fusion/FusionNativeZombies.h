@@ -79,6 +79,7 @@ struct NativeSourceZombieData
     MiasmaSourceLayer41 collisionLayer41=MiasmaSourceLayer41::Zombie; // Actual source root layer, never inferred from MC.
     float sourceTakeDamageMultiplier41=1,sourceFragileValue41=1,sourceArmor41=0;
     float sourceHypnoArmor41=0; // Actual previous ArmorBonus3 dictionary value.
+    float sourceLevitationArmor41=0; // Actual previous ArmorBonus2 dictionary value.
     bool sourceFlyArmor41=false; // ArmorBonus4 previous value:0 or-200; overwrite, never stacked.
     bool sourceFragile41=false; // Actual mutable source fields; not native armor or HP deductions.
     uint8_t sourceFirstArmorType41=0,sourceSecondArmorType41=0; // Mutable source enums, independent of HP/native armor.
@@ -98,6 +99,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
 {
     if(data.sourceTowards41!=255&&(data.sourceTowards41>1||!FusionUsesSource41Zombie(data.kind)))return false;
     if(!std::isfinite(data.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceHypnoArmor41!=0))return false;
+    if(!std::isfinite(data.sourceLevitationArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceLevitationArmor41!=0))return false;
     if(data.sourceLostBroken41&&data.kind!=95&&data.kind!=96)return false;
     if(!SourceTimeBomb41Valid(data.sourceTimeBomb41))return false;
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||

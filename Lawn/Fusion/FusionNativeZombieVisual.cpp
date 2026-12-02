@@ -83,6 +83,7 @@ const char* CohortPrefab316(uint16_t kind)
 {
     switch(kind)
     {
+    case 50:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowShieldZombie.prefab":nullptr;
     case 61:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballDolphin.prefab":nullptr;
     case 134:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TallNutFootballDolphin.prefab":nullptr;
     case 67:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MiniSandMonster.prefab":nullptr;
@@ -561,6 +562,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {68,"c6ceeb64b5d3c5c94559b30faff15faf51ce93b12c4fd229b088e1b5609e73b0",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.6666666f},1.0f},
     {61,"b50f800f505bbe93bfc751782c571b508f7d0a6e1f28f2f872bbd038c1ba6639",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {134,"ff4f47bf63530fc9cf76d11083821384517d83f40ecf2f0a62338e94a4a20ba0",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -616,6 +618,20 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
     if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
         package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
         throw std::runtime_error("source41 NPC complete source model differs");
+    if(kind==50)
+    {
+        // Own exact-SHA body. Its shared walk clip retains six constant
+        // TRS/alpha0 curves for two absent Pole transforms. Neither target
+        // is retargeted to this actor's actual Shield or gameplay collider.
+        const std::set<std::string> expected={"Zombie_polevaulter_pole","Zombie_polevaulter_pole2"};
+        if(!profile->sourceBindingsDeferred||profile->unbound||package.at("nodes").size()!=29||package.at("ignoredBindings").size()!=2)
+            throw std::runtime_error("SnowShield50 retained cosmetic scope differs");
+        for(const auto& path:package.at("ignoredBindings"))if(!expected.contains(path.get<std::string>()))
+            throw std::runtime_error("SnowShield50 absent cosmetic target differs");
+        for(const auto& node:package.at("nodes"))if(expected.contains(node.at("path").get<std::string>()))
+            throw std::runtime_error("SnowShield50 retained target is no longer absent");
+        return;
+    }
     if(kind==63)
     {
         // Exact-SHA own GoldBungi body. Retain the source attack's all-zero
@@ -833,6 +849,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
         break;
 
 
+    case 50:model.fields351["theSecondArmor"]={"Shield"};break; // Actual prefab-local GameObject1634108722742392.
     case 61:model.fields351["theFirstArmor"]={"Zombie_football_head/Zombie_football_helmet"};break;
     case 134:model.fields351["theFirstArmor"]={"Zombie_football_head/head"};break;
     case 202:
@@ -2271,6 +2288,18 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(kind==50)
+    {
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm){o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+            for(const auto&arm:m.upperArmPaths){
+                if(std::any_of(m.upperArmPaths.begin(),m.upperArmPaths.end(),[&](const auto&parent){return parent!=arm&&arm.starts_with(parent+"/");}))continue;
+                const auto child=m.child316.find(arm);if(child==m.child316.end())return false;
+                o.spriteEnabledOverrides.push_back({arm,false});o.nodeActivityOverrides.push_back({child->second,true});}}
+        if(d->sourceSecondArmorPresent41){if(!FieldChildren351(m,o,"theSecondArmor",v.secondArmorStage343))return false;}
+        else o.hiddenNodePaths.push_back(m.fields351.at("theSecondArmor").front());
+        if(m.nodePaths316.contains("LoseDoor"))o.nodeActivityOverrides.push_back({"LoseDoor",!d->sourceSecondArmorPresent41});
+    }
     if(FusionPatrolDolphin41Kind(kind))
     {
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
@@ -2683,7 +2712,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         if(!model.animation.TryGetNodeActivity("Mask",mask,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
         if(mask)pose.options.nativeMaskClipBottom=sy-z->mY;
     }
-    const bool baseParts=FusionPatrolDolphin41Kind(kind)||kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
+    const bool baseParts=kind==50||FusionPatrolDolphin41Kind(kind)||kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
         kind==28||kind==32||FusionLadder313BKind(kind)||kind==34||FusionBungeeShared41Kind(kind)||kind==203||kind==223||
         kind==202||kind==204||kind==218||kind==220;
     if(baseParts)

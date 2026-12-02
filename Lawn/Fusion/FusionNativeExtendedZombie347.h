@@ -10,6 +10,10 @@ namespace LawnFusion
 enum class NativeExtended347Operation:uint8_t {Initialize,Attribute,Throw,Pop,Death,Convert};
 bool PlanNativeChickenImp68Death41(Zombie*,FusionSourceDeathBudget319&,std::string* error=nullptr);
 bool DisarmNativeSourceHypnoPickaxe75(Zombie*);
+bool CanReboundNativeSnowShield50(Zombie*,std::string*error=nullptr);
+bool ReboundNativeSnowShield50(Zombie*);
+bool FallNativeSnowShield50(Zombie*);
+bool ApplyNativeSnowShield50Armor(Zombie*,int damage,int&remaining);
 bool EnsureNativeExtended347Resources(Board*,uint16_t,std::string* error=nullptr);
 bool PreflightNativeExtended347(Zombie*,NativeExtended347Operation,std::string* error=nullptr);
 bool InitializeNativeExtended347Fields(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);

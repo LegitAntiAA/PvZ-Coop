@@ -63,5 +63,8 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* projectile,Zombie* zomb
 bool TryReflectNativeSuperCherryProjectile(Projectile*,Plant* attacked);
 Plant* SelectNativeSuperCherryPlantTarget(Projectile*,Plant* attacked);
 bool ApplyNativeSuperCherryProjectileImpact(Projectile*,Plant* selectedTarget,bool plantContact=true);
+bool CanShootNativeSourcePotBonus41(const Plant*);
+bool ShootNativeSourcePotBonus41(Plant*,bool animShoot,Projectile*& returned);
+
 }
 #endif

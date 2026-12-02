@@ -277,7 +277,7 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
 {(void)ApplyNativeColdSlowFor41(target,kFusionColdSlowTicks,sourceControlLevel,false);}
 bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bool allowControlled)
 {
-    if(ticks<0||ticks>kFusionColdMaximumSlowTicks||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
+    if(ticks<0||ticks>FusionColdSlowLimit(GetNativeColdPolicy(target).simulation)||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
     if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return false;
     if(NativeSourceWaterSpray41Pending(target)){
@@ -334,13 +334,13 @@ bool UpdateNativeColdContact(Plant* plant)
     }
     return true;
 }
-bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce)
+bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce,bool allowControlled)
 {
     if (LegacyColdRejected(target)) return false;
     // Continuation of an admitted collision, also after lethal damage. The
     // metadata factory checks the allocated full generation, not its old HP.
     if (!HostObject(target) || target->mApp->mBoard != target->mBoard ||
-        (!IsNativeFusionGroundZombie(target)&&target->mZombieType!=ZOMBIE_BALLOON) || target->mMindControlled) return false;
+        (!IsNativeFusionGroundZombie(target)&&target->mZombieType!=ZOMBIE_BALLOON) || (!allowControlled&&target->mMindControlled)) return false;
     auto* data = GetOrCreateNativeZombieColdData(target,true);
     FusionColdState next;
     if (!data || !TryAddFusionColdLevels(ReadState(target,*data),amount,next,GetNativeColdPolicy(target),sourceForce)) return false;

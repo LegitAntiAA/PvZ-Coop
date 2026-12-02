@@ -237,6 +237,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
     if(data.sourceCryo41<0||data.sourceCryo41>=100)return false;
     if(!std::isfinite(data.sourceCurseValue41)||data.sourceCurseValue41<0)return false;
+    if(!FusionUsesSource41Plant(data.kind)&&data.sourceDamage41.flashCountDown!=0)return false;
     return SourcePlantDamage41StateValid(data.sourceDamage41)&&(!data.sourceDamage41.ready||FusionUsesSource41Plant(data.kind));
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
@@ -283,6 +284,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(d.kind==1207)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100;
     if(FusionUsesSource41Plant(d.kind)&&SourceCherryRunner41Kind(d.kind))return neutral&&SourceCherryRunner41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1404)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=29;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1442)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=5;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1212)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=99;
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1405||d.kind==1473))return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=5;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==965){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=30&&c.last>=0&&c.last<=30&&c.maximum==-1&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1351)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0;
@@ -405,6 +409,7 @@ struct NativeProjectileData
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
+    float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
     uint32_t sourceNativeAge41=0; // Host capture mirror of real native age.
     uint32_t sourceExistAnchorAge41=0;
     float sourceExistBaseSeconds41=0; // Value at anchor; never a separately ticking clock.
@@ -412,6 +417,7 @@ struct NativeProjectileData
 
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
+    if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
     if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=232))&&d.sourcePierceMaxHits41))return false;

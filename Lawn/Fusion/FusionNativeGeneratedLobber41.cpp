@@ -364,6 +364,13 @@ struct LobberOps41 {
  void Retire(){if(auto* p=P())p->Die();}
 };
 }
+bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
+{
+ const auto*d=GetNativeProjectileData(p);
+ if(!p||!d||!d->sourceRevision41||d->kind!=101||d->sourceMovingWay41!=8||d->isZombieBullet||
+    p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard)||!NativeSourceDamage41WorldSupported(p->mBoard))return false;
+ LobberOps41 n(p,nullptr);n.Splash(4);return true; // Actual Bullet_melon.AttackOtherZombie's shared IceAll branch.
+}
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
  const auto* data=GetNativeProjectileData(p);

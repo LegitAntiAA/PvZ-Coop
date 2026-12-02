@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeSpruce41.h"
+#include "Fusion/FusionNativePotTrajectory41.h"
 #include "Fusion/FusionNativeFrozenPlant41.h"
 #include "Fusion/FusionNativeExtendedZombie347.h"
 #include "Fusion/FusionNativeProducer.h"
@@ -1181,6 +1182,9 @@ void Projectile::UpdateNormalMotion()
 //0x46DC70
 void Projectile::UpdateMotion()
 {
+    if(LawnFusion::MoveNativeSourceWay2_41(this)){
+        if(!mDead)CheckForCollision();return;
+    }
     if(LawnFusion::UpdateNativeDayZombie273HostileProjectile(this,LawnFusion::GetNativeDayZombie273Hooks()))return;
     if(LawnFusion::UpdateNativeSourceSuperCherryProjectile(this,LawnFusion::QueueNativeSuperCherryStart))return;
     if(LawnFusion::UpdateNativeWorld269Miasma41(this)||LawnFusion::UpdateNativeWorldRemainder269Aux(this)||LawnFusion::MoveNativeLastPlants269KelpProjectile(this))return;

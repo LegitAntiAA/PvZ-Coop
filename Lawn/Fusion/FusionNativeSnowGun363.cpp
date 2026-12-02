@@ -1,4 +1,5 @@
 #include "FusionNativeSnowGun363.h"
+#include "FusionNativeSpruce41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeNextZombie343State.h"
@@ -113,6 +114,13 @@ bool ShootNativeSnowGun363(Zombie* z)
 {
  if(!CanShootNativeSnowGun363(z))return false;if(GetNativeSourceZombieData(z)->beforeDying)return true;FusionHostilePlanarShot shot;if(!Shot(z,shot))return false;
  float gx=0,gy=0;if(!NativeSourceGroundAnchor313(z,gx,gy))return false;
+ if(FusionUsesSource41Zombie(49)){
+  const auto*stats=FusionFindZombieStats(49);if(!stats||stats->damage<0)return false;
+  const int raw=int(float(stats->damage)*.4f); // Actual AnimShoot6B9F80 and PE literal182A9CB38.
+  auto*p=CreateNativeSourceSnowBall41(z->mBoard,z->mRow,float(shot.x),float(shot.y),raw,8,!z->mMindControlled);if(!p)return false;
+  p->mVelX=float(shot.velocityX);p->mVelY=0;p->mAccZ=float(shot.gravityY);p->mShadowY=gy;
+  LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(RandRangeInt(3,4)),.5f);return LawnNet::NetPlaySourceSound284(z->mApp,68,.5f);
+ }
  auto* p=z->mBoard->AddProjectile(int(shot.x-20),int(shot.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,z->mRow,0),z->mRow,PROJECTILE_PEA);if(!p)return false;
  NativeProjectileData d;d.kind=101;d.damage=75;d.specialType=17;d.isZombieBullet=!z->mMindControlled;p->mMotionType=MOTION_LOBBED;
  if(!AttachNativeProjectile(z->mBoard,p,d)){p->Die();return false;}p->mPosX=float(shot.x-20);p->mPosY=float(shot.y-20);p->mPosZ=0;p->mVelX=float(shot.velocityX);p->mVelY=p->mVelZ=0;p->mAccZ=float(shot.gravityY);p->mShadowY=gy;p->mRotation=p->mRotationSpeed=0;p->mX=int(p->mPosX);p->mY=int(p->mPosY);

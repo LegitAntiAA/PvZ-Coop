@@ -36,7 +36,8 @@ bool MoveNativeGoldMagnet269Projectile(Projectile*);
 // colliders: Cherry covers heal200 and protect same-cell inner recipients.
 void ApplyNativeSummonPlants269CherryArea(Board*,float x,float y,int row);
 // Board.CreateCherryExplode: friendly BombCherry, variant0 Charred/radius2;
-// variant2 Explode300/radius1.5. Source particle slots2/14 use native FX here.
+// variant2 Explode300/radius1.5; actual IceCherry variant3 Charred/radius2
+// with its SetFreeze10 callback before damage. Source particles use native FX.
 // sourceFromType=-1 retains the legacy branch. Source callbacks pass their
 // actual parent kind and captured raw damage; preflight is query-only.
 bool CanApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr);

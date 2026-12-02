@@ -8,5 +8,6 @@ bool PrepareNativeGeneratedLobber41(Board*,uint16_t kind);
 bool EnsureNativeGeneratedLobber41Effects(Board*,uint16_t kind);
 bool NativeGeneratedLobber41Contact(Projectile*);
 bool ApplyNativeGeneratedLobber41Impact(Projectile*,Zombie*);
+bool ApplyNativeSourceSnowBall41LandingSplash(Projectile*);
 Projectile* EmitNativeSource41LobberChild(Board*,int row,float baseline,const FusionLobberLaunch&,uint16_t kind,int damage,int fromType);
 }

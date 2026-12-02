@@ -62,12 +62,12 @@ bool FusionColdStateValid(int level,int threshold,int chilled,int frozen,FusionC
     // Source4.1 AddfreezeLevel advances100 at a time, including rejected virtual
     // Freeze calls; a frozen actor continues accumulating level without reset.
     return level>=0&&threshold>=100&&threshold<=cap&&threshold%100==0&&
-        chilled>=0&&chilled<=kFusionColdMaximumSlowTicks&&frozen>=0&&frozen<=kFusionColdMaximumFreezeTicks;
+        chilled>=0&&chilled<=FusionColdSlowLimit(simulation)&&frozen>=0&&frozen<=FusionColdFreezeLimit(simulation);
 }
 bool TrySetFusionColdSlow(const FusionColdState& before,FusionColdState& after,
     const FusionColdPolicy& policy,int sourceControlLevel,int ticks)
 {
-    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumSlowTicks||
+    if(!Valid(before,policy.simulation)||ticks<=0||ticks>FusionColdSlowLimit(policy.simulation)||
         (policy.simulation==FusionColdSimulation::Source41&&!policy.coldImplemented))return false;
     auto next=before;
     if(FusionColdVirtualCallAllowed(policy,false,sourceControlLevel))
@@ -78,7 +78,7 @@ bool TrySetFusionColdSlow(const FusionColdState& before,FusionColdState& after,
 bool TrySetFusionColdFreeze(const FusionColdState& before,int ticks,FusionColdState& after,
     const FusionColdPolicy& policy,int sourceControlLevel)
 {
-    if(!Valid(before,policy.simulation)||ticks<=0||ticks>kFusionColdMaximumFreezeTicks||
+    if(!Valid(before,policy.simulation)||ticks<=0||ticks>FusionColdFreezeLimit(policy.simulation)||
         (policy.simulation==FusionColdSimulation::Source41&&!policy.freezeImplemented))return false;
     auto next=before;
     if(FusionColdVirtualCallAllowed(policy,true,sourceControlLevel))

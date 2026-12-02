@@ -12,6 +12,8 @@ namespace
 constexpr FusionDefenderProfile profiles[] = {
     {5005,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,550,9000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1474,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1442,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,275,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1404,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,125,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1405,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,625,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1493,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1454,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},

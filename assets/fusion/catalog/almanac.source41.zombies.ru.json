@@ -405,6 +405,14 @@
       "sourceFieldsSha256": "d7f34ac28c98991dbe25b4e58bd1e2b7037013651637750863b53962031dfed9"
     },
     {
+      "id": 50,
+      "name": "Щитоносец Ледяного легиона",
+      "cost": "",
+      "info": "Щитоносец из снежных равнин. Отражает прямо летящие снаряды, возвращая их в виде снежков.\n\n<color=black>Прочность: </color><color=#4B0082>720 + 2200 (броня типа 2)</color>\n<color=black>Особенности: </color><color=#4B0082>\n<color=black>•</color> Невосприимчив к охлаждению и заморозке. Уязвим к глубокому охлаждению.\n<color=black>•</color> Каждые 1,35 секунды поднимает щит, чтобы отражать прямо летящие снаряды снежками. При отражении получает 20 урона и не блокирует исходный снаряд. Со щитом бьёт им вместо укуса, нанося 50 урона.</color>",
+      "introduce": "<align=left><color=black>Щитоносец Ледяного легиона когда-то был элитным солдатом. Теперь он в отставке и носит титул чемпиона кладбищенского турнира по игре в снежки. Он бережёт щит, принёсший ему столько славы, и постоянно проверяет, не появились ли царапины. Поговаривают, что именно эта привычка когда-то привела к ранению и отставке.</color>",
+      "sourceFieldsSha256": "e30ed0cda7559368c339308f2d0e52b37d37dfd6357d8393f4e61613e2aea190"
+    },
+    {
       "id": 51,
       "name": "Frost Legion Harpooneer",
       "info": "Throws snow harpoons that glaciate your plants.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Chill and Freeze. Vulnerable to Deep Chill.\n<color=black>•</color> Inherits traits from Trident Zombie. Snow harpoons are not attracted by Umbrellas and glaciate plants.</color>",

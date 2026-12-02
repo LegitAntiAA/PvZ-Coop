@@ -9,6 +9,8 @@ struct SourcePotExtra41State {
  float iceElapsed=0;uint16_t bloverDelayTicks=0;bool hypnoAlternate=false;
  float fireCooldown=0,dragonRecoveryCooldown=0,dragonDamageCountdown=0;
  std::vector<SourcePotAuraRecipient41> dragonRecipients;
+ float threeDamageCountdown=0;
+ std::vector<SourcePotAuraRecipient41> threeRecipients;
 };
 inline bool SourcePotExtra41Kind(uint16_t kind){return kind==1287||kind==1437||kind==1380;}
 inline bool SourcePotExtra41StateValid(uint16_t kind,bool source,const SourcePotExtra41State& s)
@@ -19,6 +21,9 @@ inline bool SourcePotExtra41StateValid(uint16_t kind,bool source,const SourcePot
  if((!source||(kind!=1474&&kind!=5005))&&s.fireCooldown!=0)return false;
  if((!source||kind!=5005)&&(s.dragonRecoveryCooldown!=0||s.dragonDamageCountdown!=0||!s.dragonRecipients.empty()))return false;
  for(const auto& ref:s.dragonRecipients)if(!ref.uid||!ref.token||ref.kind==0xffff)return false;
+ if(!std::isfinite(s.threeDamageCountdown)||s.threeDamageCountdown<0||s.threeDamageCountdown>1||s.threeRecipients.size()>65535||
+    ((!source||kind!=1442)&&(s.threeDamageCountdown!=0||!s.threeRecipients.empty())))return false;
+ for(const auto& ref:s.threeRecipients)if(!ref.uid||!ref.token||ref.kind==0xffff)return false;
  return std::isfinite(s.iceElapsed)&&s.iceElapsed>=0&&s.iceElapsed<=10&&
   ((source&&kind==1287)||s.iceElapsed==0)&&s.bloverDelayTicks<=100&&
   ((source&&kind==1437)||s.bloverDelayTicks==0)&&((source&&kind==1380)||!s.hypnoAlternate);

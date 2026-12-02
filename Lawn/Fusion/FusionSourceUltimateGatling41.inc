@@ -34,7 +34,7 @@ void UltimateGatling41Shoot(Plant*p)
   auto*q=b->AddProjectile(int(x-20),int(at-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)continue;
   q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=at-20;q->mPosZ=0;q->mShadowY=at;
   q->mVelX=speed*float(PX)*.01f;q->mVelY=q->mVelZ=q->mAccZ=0;q->mRotation=q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
-  NativeProjectileData shot;shot.kind=93;shot.damage=damage;
+  NativeProjectileData shot;shot.kind=93;shot.damage=damage;shot.sourceNormalSpeed41=speed;
   if(!PrepareNativeProjectileSource41(shot,927,0)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot))q->Die();
  }
  if(!(p=ResolveNativeAttributePlant41(key)))return;LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);

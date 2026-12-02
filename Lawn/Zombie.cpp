@@ -1,4 +1,4 @@
-﻿#include "Fusion/FusionNextZombie343Rules.h"
+#include "Fusion/FusionNextZombie343Rules.h"
 #include "Fusion/FusionNativePortal41.h"
 #include "Fusion/FusionNativeCherryShooter.h"
 #include "Fusion/FusionNativeProducer.h"
@@ -4290,6 +4290,7 @@ void Zombie::DropHead(unsigned int theDamageFlags)
         LawnFusion::PlayNativeSourceZombieLimb276(this,true);
         if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
         {
+            if(source&&source->kind==50&&LawnFusion::FusionUsesSource41Zombie(50))LawnFusion::FallNativeSnowShield50(this);
             LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::BodyHeadLossCompleted);
             // Source destroys these head-owned armor references. Keep C0 HP
             // (case11 reads it), but remove the real native armor target.
@@ -9863,7 +9864,8 @@ void Zombie::DropShield(unsigned int theDamageFlags)
 int Zombie::TakeShieldDamage(int theDamage, unsigned int theDamageFlags)
 {
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()||mDead))return 0;
-    int typed313=0;if(LawnFusion::ApplyNativeGround343SecondArmor(this,theDamage,typed313))return typed313;
+    int typed313=0;if(LawnFusion::ApplyNativeSnowShield50Armor(this,theDamage,typed313))return typed313;
+    if(LawnFusion::ApplyNativeGround343SecondArmor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeHeavyArmorDamage313B(this,false,theDamage,typed313))return typed313;
     if(const auto* source=LawnFusion::GetNativeSourceZombieData(this);
         source&&source->kind==5&&!mNetGhost&&!mApp->NetIsClient()&&mShieldHealth>0&&theDamage>=mShieldHealth&&

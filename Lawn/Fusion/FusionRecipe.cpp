@@ -69,6 +69,7 @@ const FusionRecipe kRecipes[] =
     {2, 7, 1428}, // Fusion4.1 source acquisition
     {2, 8, 1333}, // Fusion4.1 source acquisition
     {2, 9, 1274}, // Fusion4.1 source acquisition
+    {2, 10, 1212}, // Fusion4.1 source acquisition
     {2, 11, 1332}, // Fusion4.1 source acquisition
     {2, 13, 1344}, // Reviewed Fusion4.1 CherrySquash acquisition
     {2, 14, 1330}, // Fusion4.1 source acquisition
@@ -211,6 +212,7 @@ const FusionRecipe kRecipes[] =
     {9, 1023, 1026}, // ScaredyShroom + HypnoFume -> SuperHypno
     {10, 0, 1034}, // IceShroom + Peashooter -> SnowPeaShooter
     {10, 1, 1325}, // Fusion4.1 source acquisition
+    {10, 2, 1212}, // Fusion4.1 source acquisition
     {10, 3, 1189}, // IceShroom + WallNut -> IceNut
     {10, 5, 1462}, // Fusion4.1 source acquisition
     {10, 7, 1037}, // IceShroom + FumeShroom -> IceFumeShroom
@@ -445,6 +447,7 @@ const FusionRecipe kRecipes[] =
     {26, 31, 1134}, // Cabbagepult + Marigold -> SilverCabbage
     {26, 32, 1124}, // Cabbagepult + Melonpult -> CabbageMelon
     {26, 1121, 1126}, // Cabbagepult + CornMelon -> SuperMelon
+    {27, 0, 1404}, // Fusion4.1 source acquisition
     {27, 1, 1184}, // Pot + SunFlower -> SunPot
     {27, 2, 1243}, // Fusion4.1 source acquisition
     {27, 3, 1311}, // Reviewed source4.1 shared passive-family acquisition
@@ -453,6 +456,7 @@ const FusionRecipe kRecipes[] =
     {27, 9, 1357}, // Fusion4.1 source acquisition
     {27, 10, 1287}, // Fusion4.1 source acquisition
     {27, 11, 1454}, // Fusion4.1 source acquisition
+    {27, 14, 1442}, // Fusion4.1 source acquisition
     {27, 16, 1474}, // Fusion4.1 source acquisition
     {27, 20, 1195}, // Fusion4.1 source acquisition
     {27, 22, 1437}, // Fusion4.1 source acquisition
@@ -540,6 +544,7 @@ const FusionRecipe kRecipes[] =
     {36, 37, 1221}, // Fusion4.1 source acquisition
     {36, 38, 1219}, // Fusion4.1 source acquisition
     {36, 39, 1260}, // Fusion4.1 source acquisition
+    {36, 40, 1406}, // Fusion4.1 source acquisition
     {36, 1218, 1220}, // Fusion4.1 source acquisition
     {36, 1247, 1247}, // Fusion4.1 source acquisition
     {37, 33, 1222}, // Fusion4.1 source acquisition
@@ -554,6 +559,7 @@ const FusionRecipe kRecipes[] =
     {39, 37, 1258}, // Fusion4.1 source acquisition
     {39, 38, 1259}, // Fusion4.1 source acquisition
     {39, 40, 1402}, // Fusion4.1 source acquisition
+    {40, 36, 1406}, // Fusion4.1 source acquisition
     {40, 37, 1403}, // Fusion4.1 source acquisition
     {40, 39, 1402}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour

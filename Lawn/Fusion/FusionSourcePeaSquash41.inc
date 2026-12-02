@@ -29,7 +29,8 @@ bool EmitSourcePeaSquash41(const NativePlant41Key&key,const SourcePeaSquashBirth
   q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
   // Existing Source way5 lifetime/collider/Type0 impact, not a star alias.
   // This ordinary source continuation does not dereference a dead parent.
-  if(!AttachNativeProjectile(key.board,q,birth.shot)){q->Die();return false;}
+  auto shot=birth.shot;shot.sourceNormalSpeed41=speed;
+  if(!AttachNativeProjectile(key.board,q,shot)){q->Die();return false;}
  }
  return true;
 }

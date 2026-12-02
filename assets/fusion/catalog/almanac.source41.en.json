@@ -2197,6 +2197,14 @@
       "sourceFieldsSha256": "719b0d0928e74b62c4684a363f82ca24247caf642f664d62f7f8f3794f997b05"
     },
     {
+      "id": 1212,
+      "name": "Frozen Cherry",
+      "introduce": "<align=left><color=black>The plants all say that Frozen Cherry is calm, introverted, and taciturn. \"I occasionally confide in the other cherries,\" Frozen Cherry said, \"they call it 'explosive news.'\"</color>",
+      "info": "Frozen Cherry absorbs cherry projectiles from plants to generate Cherry Bomb seed packets.\n\n<color=black>Special: </color><color=#8B0000>Absorbing cherries, ignited cherries, and explosive cherries grants 1, 2, and 10 energy points respectively. For every 100 energy points collected, a Cherry Bomb seed packet is generated. Upon death, unleashes a Cherry Bomb explosion and freezes all zombies in its range for 10 seconds.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "5bf76813c84870214437c419caf4268e16348dc53947b960edcd3ccfcbd282ca"
+    },
+    {
       "id": 1213,
       "name": "Dormant-shroom",
       "info": "Dormant-shroom does not explode, but can be fused with metal to transform into a corresponding form.\n\n<color=black>Special: </color><color=#8B0000>Does not explode until further fusion.</color>",
@@ -3085,6 +3093,14 @@
       "sourceFieldsSha256": "7e81551ea05943fd4391ff658a96a0a7704a90e181a35af6498715949946365e"
     },
     {
+      "id": 1368,
+      "name": "Golden Ice-shroom",
+      "introduce": "<align=left><color=black>A monopolist of the cold-chain logistics industry, Golden Ice-shroom can sway the temperature of the market with just a light sprinkle of coins. After years in the business, his wealth and fame are beyond counting, and his life is complete… except for the fact that he still can't cure his facial paralysis.</color>",
+      "info": "Golden Ice-shroom freezes the screen on appearence, but remains afterwards, it can use its ultimate to chill and damage zombies in range multiple times!\n\n<color=black>Special: </color><color=#8B0000>Triggers an Ice-shroom effect once on appearance (does not disappear afterwards).</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 3000 Coins, Cooldown: 2s; repeats the following effects 4 times on targets within a 2.2-tile radius:\n-Deals 200 damage, applies Chill and 25 Cryo point, and reduces the target's Cryo cap by 100.\n-Fires an icicle at each target dealing 20 damage. Icicles deal 2× damage to Chilled zombies and 4× damage to frozen zombies.</color>",
+      "cost": "Upgrade Cost: <color=#8B0000>3000 Coins</color>\n",
+      "sourceFieldsSha256": "590cc069b2bb25ef0d87db3521ea90db4276339199695ce054b2dff4ca287999"
+    },
+    {
       "id": 1371,
       "name": "Doom Pumpkin",
       "info": "Doom Pumpkin can use 100% of its charge to fuse the plant inside with a Doom-shroom! No explosions included.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gains 1% charge every 0.5s; enters the field with a starting charge between 80%-95% randomly.\n<color=black>•</color> When charge meter is full (100%), can consume all charge to transform one plant on his tile into a fusion of that plant and Doom-shroom (the resulting plant must not be an Odyssey fusion).</color>",
@@ -3261,12 +3277,28 @@
       "sourceFieldsSha256": "65dc9226cdaaff19f93022c1a6cd7d700829df2d9453ad7c66bb494225dffc3f"
     },
     {
+      "id": 1404,
+      "name": "Pea Pot",
+      "introduce": "<align=left><color=black>Pea Pot is a devoted fan of the Peashooter. It dyed itself green, made leaf decorations out of paper pulp, and even modified an old vase into a pea cannon barrel. All that’s missing is an autograph.</color>",
+      "info": "Pea Pot makes certain Peashooter type plants on top shoot a burst 5 of their projectile once they've fired normally enough.\n\n<color=black>Special: </color><color=#8B0000>Peashooter-type plants on this tile trigger an extra rapid-fired 5 shots every time they fire 30 shots.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter > Flower Pot</color>\n",
+      "sourceFieldsSha256": "7005a95c8bfa4e45a01301cce2314836c1ee1322266b867fee6003ec2519475a"
+    },
+    {
       "id": 1405,
       "name": "Snipot",
       "introduce": "<align=left><color=black>From the perspective of the Snipot, using a sniper rifle is actually not difficult at all. You just need to know how to reload, how to chamber a round, and how to hand the reloaded rifle to a teammate who knows how to use it.</color>",
       "info": "Snipot causes Snipea type plants on top to perform an extra attack after every 6th shot!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>Lock-on Snipea-type plants on this tile perform 1 immediate extra attack every 6 attacks.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Snipea > Flower Pot</color>\n",
       "sourceFieldsSha256": "64a92d2aac3363d89383093a856e1269dca6ba67f60bb686f8e1a19c1ed0470d"
+    },
+    {
+      "id": 1406,
+      "name": "Spruce Snowshooter",
+      "introduce": "<align=left><color=black>\"Wanna snowball fight?\" Spruce Snowshooter always appears alongside that question. Snowball fights are his favorite and strongest snow sport, where he once achieved a legendary 1 vs 13 victory. \"Dare to ambush me? Hah! Take this!\"</color>",
+      "info": "When hit by snowballs, Spruce Snowshooter counterattacks by throwing snowballs forward and backward.\n\n<color=black>Damage: </color><color=#8B0000>200×3 (black snowballs)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Does not target enemies directly. When hit by white snowballs, it scatters 3 black snowballs forward to attack zombies, and 3 white snowballs backward to freeze plants.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Hoarfrost Lichen</color>\n",
+      "sourceFieldsSha256": "eb74665db1e79e6048d94e32caf67e08fff4cb98b7bb1c9344361d2894147384"
     },
     {
       "id": 1408,
@@ -3435,6 +3467,14 @@
       "introduce": "<align=left><color=black>\"The trick to playing tag is actually quite simple.\" Starry Squash explained his technique to his new friends. \"Just let your friends hide behind you, then when the chaser gets close, jump together and dodge.\" The technique was quickly accepted by everyone, but they soon faced a new problem: who would play the chaser?</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Squash + Starfruit</color>\n",
       "sourceFieldsSha256": "15a09f6f665097e0e338f5860e812b3b2d6ef055afb14996d868724b278ea7b5"
+    },
+    {
+      "id": 1442,
+      "name": "Tri-pot",
+      "introduce": "<align=left><color=black>Tri-pot's shop has always received glowing reviews. Ever since he first sold pea projectiles, he has held a \"buy one, get two free\" promotion. The peas happily placed their orders, only to discover during firing that the freebies were all made of paper. However, considering the affordable price, nobody really minded.</color>",
+      "info": "Tri-pot boosts the attack of Threepeater-type plants and expands the lane coverage of Peashooter-type plants.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Returns an extra 100 Sun on fusion.\n<color=black>•</color> Threepeater-type plants placed above gain 20% attack power bonus.\n<color=black>•</color> Peashooter-type plants placed above attack once in each adjacent lane after every 6 attacks, dealing 50% of their attack power. This attack benefits from edge lane compensation.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater > Flower Pot</color>\n",
+      "sourceFieldsSha256": "ae66af9f63c7532aeec087fa7f9a3261e28110161e005fd07cf08d253636e0a8"
     },
     {
       "id": 1444,

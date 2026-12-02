@@ -90,12 +90,16 @@ void ShooterGroup41Three(Plant*p,bool extra=false)
  if(p->mRow+1<GetNativeFusionRowCount(p->mBoard))emit(178,p->mRow+1);if(p->mRow>0)emit(178,p->mRow-1);
  if(p->mRow==0||p->mRow+1==GetNativeFusionRowCount(p->mBoard))GetNativePlantData(p)->sourceShooterGroup41.edgeWait=.2f;
 }
-void ShooterGroup41Shot(Plant*p)
+void ShooterGroup41Shot(Plant*p,bool parentAnimShoot=true,Projectile** returned=nullptr)
 {
- if(!ShooterGroup41Active(p))return;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
- auto&parent=GetNativePlantData(p)->sourceShooterGroup41.parent;auto next=parent;SourceShooterParent41Plan plan;
- if(!TrySourceShooterParent41(next,false,false,false,true,plan)||(plan.event5&&!NativeSourcePlantShootEvent5Bindings41(p->mBoard)))return;parent=next;
- if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;p=ResolveNativeAttributePlant41(key);if(!p)return;
+ if(returned)*returned=nullptr;
+ if(!Live(p)||!NativeSourcePlantDamage41WorldSupported(p->mBoard)||(parentAnimShoot&&!ShooterGroup41Active(p)))return;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+ if(parentAnimShoot){
+  auto&parent=GetNativePlantData(p)->sourceShooterGroup41.parent;auto next=parent;SourceShooterParent41Plan plan;
+  if(!TrySourceShooterParent41(next,false,false,false,true,plan)||(plan.event5&&!NativeSourcePlantShootEvent5Bindings41(p->mBoard)))return;parent=next;
+  if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;p=ResolveNativeAttributePlant41(key);if(!p)return;
+ }
  const uint16_t kind=key.kind;
  if(kind==1298){GetNativePlantData(p)->sourceShooterGroup41.fuming=true;ShooterGroup41Damage(p,1);if((p=ResolveNativeAttributePlant41(key)))LawnNet::NetPlaySourceSound284(p->mApp,58,.5f,1.f);return;}
  if(kind==1472){GetNativePlantData(p)->sourceShooterGroup41.delayedFumes.push_back(.2f);LawnNet::NetPlaySourceSound284(p->mApp,58,.5f,1.f);return;}
@@ -104,7 +108,7 @@ void ShooterGroup41Shot(Plant*p)
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,ShooterGroup41Muzzle(kind),x,y))return;
  if(kind==1300){for(int degrees=0;degrees<360;degrees+=45)ShooterGroup41Emit(p,9,p->mRow,x,y,5,float(degrees)*float(pi)/180);LawnNet::NetPlaySourceSound284(p->mApp,57,.5f,1.f);return;}
  auto*d=GetNativePlantData(p);const uint16_t payload=++d->sourceAttributeCount41==12?168:11;if(payload==168)d->sourceAttributeCount41=0;
- (void)ShooterGroup41Emit(p,payload,p->mRow,x,y);ShooterGroup41Sound(p);
+ auto*bullet=ShooterGroup41Emit(p,payload,p->mRow,x,y);if(returned)*returned=bullet;ShooterGroup41Sound(p);
 }
 void InitializeShooterGroup41(Plant*p)
 {
@@ -116,8 +120,8 @@ void InitializeShooterGroup41(Plant*p)
 void ShooterGroup41PeaAura(Plant*p)
 {
  if(p->mBoard->mMainCounter&1)return;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;Projectile*q=nullptr;
- while(p->mBoard->IterateProjectiles(q)){auto*d=GetNativeProjectileData(q);if(q->mDead||!d||!d->sourceRevision41||d->kind!=0||q->mRow!=p->mRow||q->mPosX+20<=x||d->damage==(std::numeric_limits<int>::max)()||d->sourcePeaFumeBoosts41==uint32_t((std::numeric_limits<int>::max)()))continue;
-  if(!d->sourcePeaFumeBoosts41)d->sourcePeaFumeBaseDamage41=d->damage;++d->sourcePeaFumeBoosts41;++d->damage;
+ while(p->mBoard->IterateProjectiles(q)){auto*d=GetNativeProjectileData(q);if(q->mDead||!d||!d->sourceRevision41||d->kind!=0||d->sourceMovingWay41!=0||q->mRow!=p->mRow||q->mPosX+20<=x||d->damage==(std::numeric_limits<int>::max)()||d->sourcePeaFumeBoosts41==uint32_t((std::numeric_limits<int>::max)()))continue;
+  if(!d->sourcePeaFumeBoosts41)d->sourcePeaFumeBaseDamage41=d->damage;++d->sourcePeaFumeBoosts41;++d->damage;d->sourceNormalSpeed41+=.2f;
   const double vx=q->mVelX/(kFusionBasePixelsX*.01),vy=q->mVelY/(GetNativeFusionPixelsY(q->mBoard)*.01)*(d->sourceMovingWay41==16?2.5:1);
   const double speed=std::hypot(vx,vy),ratio=speed>0?(speed+.2)/speed:1;
   q->mVelX=float(q->mVelX*ratio);q->mVelY=float(q->mVelY*ratio);
@@ -163,7 +167,7 @@ bool MoveShooterGroup41Projectile(Projectile*p)
  if(!ShooterGroup41Projectile(p))return false;if(!Host(p)||p->mDead)return true;const auto*d=GetNativeProjectileData(p);
  float age=0;bool expired=false;if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(d->sourceMovingWay41,age,expired)||expired){Retire(p);return true;}
  if(d->sourceMovingWay41==2){const float py=float(GetNativeFusionPixelsY(p->mBoard)),land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,p->mPosX+20,p->mRow):float(p->mBoard->GridToPixelY(0,p->mRow));float dy=0;
-  const float speed=6.f+.2f*float(d->sourcePeaFumeBoosts41);if(!TryGetFusionSource41ThreeStep(land+50-py,p->mPosY+p->mPosZ+20,speed,dy)){Retire(p);return true;}p->mVelX=speed*float(kFusionBasePixelsX)*.01f;p->mVelY=dy;p->mShadowY=p->mPosY+p->mPosZ+20+.7f*py;}
+  const float speed=d->sourceNormalSpeed41;if(!TryGetFusionSource41ThreeStep(land+50-py,p->mPosY+p->mPosZ+20,speed,dy)){Retire(p);return true;}p->mVelX=speed*float(kFusionBasePixelsX)*.01f;p->mVelY=dy;p->mShadowY=p->mPosY+p->mPosZ+20+.7f*py;}
  p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY+=p->mVelY;return true;
 }
 bool ShooterGroup41Impact(Projectile*p,Zombie*z)

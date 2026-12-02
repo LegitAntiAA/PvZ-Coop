@@ -1,4 +1,6 @@
 #include "FusionNativeSpruce41.h"
+#include "FusionNativePotTrajectory41.h"
+#include "FusionNativeDefender.h"
 #include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionNativeDroppedCards269.h"
 #include "FusionPlantTags41.h"
@@ -17,6 +19,8 @@
 #include "../Net/NetCommon.h"
 #include "FusionNativePlantDamage.h"
 #include <cmath>
+#include <algorithm>
+#include "FusionBatchActionRules.h"
 #include <map>
 #include <string_view>
 #include "../Board.h"
@@ -762,5 +766,6 @@ bool UpdateNativeSource1425Plant41(Plant* p)
     return true;
 }
 #include "FusionNativePlantShootEvent41.inc"
+#include "FusionNativePotTrajectory41.inc"
 
 }

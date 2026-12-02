@@ -23,6 +23,7 @@ bool ApplyNativeSourceDragonPotRecovery41(Plant*,bool real=false);
 bool InitializeNativeSourcePotBuff41(Plant*);
 void UpdateNativeSourcePotBuffs41(Board*);
 void NativeSourceDragonPotDeath41(Plant*,int reason);
+void RemoveNativeSourceThreePot41(Plant*);
 bool SetNativeSourceCherryFastShoot41(Plant*);
 void UpdateNativeSourceCherryFastShoot41(Board*);
 bool AddNativeSourcePlantShield41(Plant*,float value);

@@ -1,4 +1,5 @@
 #include "FusionNativeBamboo41.h"
+#include "FusionMiasmaCollision41.h"
 #include "FusionSourceCherryRunner41Rules.h"
 #include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeVisual.h"
@@ -173,6 +174,15 @@ bool ThawNativeFrozenPlant41(GridItem* g,uint8_t team) {
  if(saved.saved){p->mPlantHealth=saved.savedHealth;if(auto*d=GetNativePlantData(p)){d->sourceDamage41.shield=saved.savedShield;d->sourceAttributeCount41=saved.savedCount;d->sourcePlantStage41=saved.savedStage;d->sourceStarUp41=saved.savedStarUp;d->firstParent=saved.firstParent;d->secondParent=saved.secondParent;}NativePlantHealthChanged(p);}
  return true;
 }
+bool NativeSourceFrozenPlant41CircleHit(const GridItem*g,float x,float y,float radius,bool&hit) {
+ if(!Frozen41Host(g)||!std::isfinite(x+y+radius)||radius<0)return false;
+ // Same actual FreezedPlant root BoxCollider used by the projectile receiver.
+ const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(g->mBoard));
+ const float cx=(g->mPosX-x)/px+.0006259203f,cy=(g->mPosY-y)/py-.51460497f;
+ const float w=1.0536288f,h=1.2320547f;
+ const std::array<MiasmaPoint41,4> box={{{cx-w*.5f,cy-h*.5f},{cx+w*.5f,cy-h*.5f},{cx+w*.5f,cy+h*.5f},{cx-w*.5f,cy+h*.5f}}};
+ return TryMiasmaCirclePolygon41(0,0,radius,box,hit);
+}
 bool DamageNativeFrozenPlant41(GridItem* g,int raw,bool hostile) {
  if(!Frozen41Host(g)||(g->mFusionFrozen41.fired&&!hostile))return false;
  auto&f=g->mFusionFrozen41;f.deathTeam=hostile?1:0;f.flash=.2f;f.health-=float(raw);
@@ -212,14 +222,21 @@ bool GrantNativeSourceIronCurtain41(Plant*p,float seconds)
 {if(!BoundPlantDamage41(p)||!std::isfinite(seconds)||seconds<0)return false;auto&timer=GetNativePlantData(p)->sourceDamage41.timers[3];timer=(std::max)(timer,seconds);return true;}
 
 bool CanSetNativeSourcePlantTimer41(const Plant* p,uint8_t slot)
-{return slot<2&&BoundPlantDamage41(p);}
+{return (slot<2||slot==7)&&BoundPlantDamage41(p);}
 bool SetNativeSourcePlantTimer41(Plant* p,uint8_t slot,float seconds)
 {
-    if(slot>=2||!std::isfinite(seconds)||seconds<0||!p||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||
+    if((slot>=2&&slot!=7)||!std::isfinite(seconds)||seconds<0||!p||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||
        p->mApp->NetIsClient()||p->mNetGhost||p->mDead||!p->mIsOnBoard||!IsNativeFusionBoard(p->mBoard))return false;
     auto* d=GetNativePlantData(p);
     if(!d||d->instanceToken!=p->mBoard->mPlants.DataArrayGetID(p)||!d->sourceDamage41.ready||!NativePlantSourceDamage41Valid(*d))return false;
     d->sourceDamage41.timers[slot]=seconds;return true;
+}
+bool NativeSourcePlantInsteadAllowed41(const Plant* p)
+{
+    const auto*d=GetNativePlantData(p);
+    // Plant.Instead's first operation returns false while its real timer7 is
+    // positive. Derived GetDamage/TakeDamage callbacks remain independent.
+    return !d||!d->sourceDamage41.ready||d->sourceDamage41.timers[7]<=0;
 }
 bool NativeSourcePlantRecoveryAllowed41(const Plant* p)
 {
@@ -266,6 +283,34 @@ bool UpdateNativeSourcePlantCurse41(Plant* p)
     if(p->mPlantHealth==p->mPlantMaxHealth)
     {--p->mPlantHealth;NativePlantHealthChanged(p,1,false,true);} // Real HP write, not tint.
     return false;
+}
+bool NativeSourcePlantFlashSkillReady41(const Plant*p)
+{
+ const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourcePlantDamage41StateValid(d->sourceDamage41)&&d->sourceDamage41.flashCountDown<=0;
+}
+bool SetNativeSourcePlantFlashCountDown41(Plant*p,float seconds)
+{
+ const auto*d=GetNativePlantData(p);
+ if(!p||!d||!FusionUsesSource41Plant(d->kind)||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient()||p->mNetGhost||p->mDead||
+    !NativeSourcePlantDamage41WorldSupported(p->mBoard)||!std::isfinite(seconds)||seconds<0||!SourcePlantDamage41StateValid(d->sourceDamage41))return false;
+ GetNativePlantData(p)->sourceDamage41.flashCountDown=seconds;
+ // The native integer is a presentation projection only. Never read it for
+ // the source FlashCountDown gate or overwrite the separate flashTime state.
+ const double ticks=std::ceil(double(seconds)*100.);
+ const int visual=ticks>double((std::numeric_limits<int>::max)())?(std::numeric_limits<int>::max)():int(ticks);
+ p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,visual);return true;
+}
+void UpdateNativeSourcePlantFlash41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);
+ if(!p||!d||!FusionUsesSource41Plant(d->kind)||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient()||p->mNetGhost||p->mDead||
+    !p->mIsOnBoard||p->mPlantHealth<=0||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||(p->mBoard->mMainCounter&1)||
+    !NativeSourcePlantDamage41WorldSupported(p->mBoard))return;
+ SourcePlantDamage41State next;if(!TryStepSourcePlantFlash41(d->sourceDamage41,.02f,next))return;
+ GetNativePlantData(p)->sourceDamage41=next;
+ if(next.flashCountDown>0){const double ticks=std::ceil(double(next.flashCountDown)*100.);
+  const int visual=ticks>double((std::numeric_limits<int>::max)())?(std::numeric_limits<int>::max)():int(ticks);
+  p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,visual);}
 }
 void UpdateNativePlantDamage41Timers(Plant* p)
 {

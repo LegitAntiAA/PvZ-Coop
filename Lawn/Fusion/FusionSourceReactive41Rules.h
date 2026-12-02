@@ -5,7 +5,10 @@
 namespace LawnFusion {
 inline bool SourceMine41Kind(uint16_t k) {return k==4||k==1009||k==1231||k==1422;}
 inline bool SourceMine41ProducerKind(uint16_t k) {return k==1009;}
-inline bool SourceIceInstant41Kind(uint16_t k) {return k==10||k==1367;}
+inline bool SourceIceInstant41Kind(uint16_t k) {return k==10||k==1367||k==1368;}
+inline bool SourceGoldIce41PhaseValid(uint8_t mode,uint32_t shots,float seconds) {
+ return mode<=1&&(mode?(shots<=4&&std::isfinite(seconds)&&seconds>=0.f&&seconds<=1.01f):(shots==0&&seconds==-1.f));
+}
 inline bool SourceSeedEffect41Kind(uint16_t k){return k==238||k==241||k==1230;}
 inline bool SourceDoomLeaf41Kind(uint16_t k){return k==1239||k==1242;}
 inline bool SourceInstantBomb41Kind(uint16_t k){return k==959||k==1214||k==1317;}
@@ -19,7 +22,7 @@ inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||So
 inline bool SourceContactMine41FuturePotato(uint16_t k) {
  switch(k){case 4:case 983:case 1007:case 1009:case 1231:case 1232:case 1339:case 1340:case 1364:case 1401:case 1422:return true;default:return false;}
 }
-inline bool SourceReactive41MainKind(uint16_t k) {return SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
+inline bool SourceReactive41MainKind(uint16_t k) {return k==1212||SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
 inline bool SourceReactive41ClockValid(uint16_t k,const SourceAttributeClock41& c) {
  const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:k==1249?30.f:-1.f;
  return max>0&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=max&&

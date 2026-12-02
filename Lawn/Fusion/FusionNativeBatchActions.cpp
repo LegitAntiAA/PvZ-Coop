@@ -1554,7 +1554,7 @@ bool MoveNativeSource41Projectile(Projectile* p)
     const float pixelsY=float(GetNativeFusionPixelsY(board));
     const float landY=board->StageHasRoof()?GetNativeFusionRoofRowY350(board,p->mPosX+20,p->mRow):float(board->GridToPixelY(0,p->mRow));
     float step=0;
-    const float sourceSpeed=6.f+.2f*float(GetNativeProjectileData(p)->sourcePeaFumeBoosts41);
+    const float sourceSpeed=GetNativeProjectileData(p)->sourceNormalSpeed41;
     if (!TryGetFusionSource41ThreeStep(landY+50-pixelsY,centerY,sourceSpeed,step)) { p->Die(); return true; }
     // MoveWay_right2.ShadowUpdate uses the old body position-.7, before this
     // FixedUpdate velocity is integrated. The native shadow keeps its actor.

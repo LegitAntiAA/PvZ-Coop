@@ -172,6 +172,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(v.sourceCurseValue41);
     auto& damage=v.sourceDamage41;
     io.Bool(damage.ready);io.F32(damage.defence);io.I32(damage.shield);io.Bool(damage.undead);io.F32(damage.lastTakeDamageTime);
+    io.F32(damage.flashCountDown);
     for(auto& timer:damage.timers)io.F32(timer);
     io.U8(damage.jigsawMask);io.Bool(damage.hasEffect101);io.F32(damage.effect101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
@@ -208,6 +209,11 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     uint16_t dragonCount=uint16_t(v.sourcePotExtra41.dragonRecipients.size());io.U16(dragonCount);if(!io.valid)return;
     if constexpr(std::is_same_v<IO,Reader>){if(size_t(dragonCount)>io.b.Remaining()/12){io.valid=false;return;}v.sourcePotExtra41.dragonRecipients.resize(dragonCount);}
     for(auto& ref:v.sourcePotExtra41.dragonRecipients){io.U32(ref.uid);io.U32(ref.token);io.U16(ref.kind);io.U16(ref.netId);}
+    io.F32(v.sourcePotExtra41.threeDamageCountdown);
+    if(v.sourcePotExtra41.threeRecipients.size()>65535){io.valid=false;return;}
+    uint16_t threeCount=uint16_t(v.sourcePotExtra41.threeRecipients.size());io.U16(threeCount);if(!io.valid)return;
+    if constexpr(std::is_same_v<IO,Reader>){if(size_t(threeCount)>io.b.Remaining()/12){io.valid=false;return;}v.sourcePotExtra41.threeRecipients.resize(threeCount);}
+    for(auto& ref:v.sourcePotExtra41.threeRecipients){io.U32(ref.uid);io.U32(ref.token);io.U16(ref.kind);io.U16(ref.netId);}
     if(!SourcePotExtra41StateValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePotExtra41))io.valid=false;if(!std::isfinite(v.sourceNutGrowth41)||v.sourceNutGrowth41<0||v.sourceNutGrowth41>1.001f)io.valid=false;io.U8(v.sourceSeedEffectPhase41);if(v.sourceSeedEffectPhase41>1)io.valid=false;io.F32(v.sourceSkillRemaining41);if(!std::isfinite(v.sourceSkillRemaining41)||v.sourceSkillRemaining41<0)io.valid=false;io.I32(v.sourceCryo41);io.F32(v.sourceNutFlashInterval41);io.F32(v.sourceNutFlashElapsed41);
     auto& furnace=v.sourceFurnace41;
     io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);
@@ -232,6 +238,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.I32(v.sourcePeaFumeBaseDamage41);io.U32(v.sourcePeaFumeBoosts41);
     io.Bool(v.sourceRevision41);io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
+    io.F32(v.sourceNormalSpeed41);
     if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
 }
 
@@ -311,7 +318,9 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.U8(v.sourceFirstArmorType41);io.U8(v.sourceSecondArmorType41);
     io.Bool(v.sourceFirstArmorPresent41);io.Bool(v.sourceSecondArmorPresent41);
     if(v.sourceFirstArmorType41>10||v.sourceSecondArmorType41>6)io.valid=false;
-    io.F32(v.sourceTakeDamageMultiplier41);io.F32(v.sourceFragileValue41);io.F32(v.sourceArmor41);io.F32(v.sourceHypnoArmor41);if(!std::isfinite(v.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(v.kind)&&v.sourceHypnoArmor41!=0))io.valid=false;io.Bool(v.sourceFragile41);io.Bool(v.sourceFlyArmor41);
+    io.F32(v.sourceTakeDamageMultiplier41);io.F32(v.sourceFragileValue41);io.F32(v.sourceArmor41);io.F32(v.sourceHypnoArmor41);if(!std::isfinite(v.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(v.kind)&&v.sourceHypnoArmor41!=0))io.valid=false;
+    io.F32(v.sourceLevitationArmor41);if(!std::isfinite(v.sourceLevitationArmor41)||(!FusionUsesSource41Zombie(v.kind)&&v.sourceLevitationArmor41!=0))io.valid=false;
+    io.Bool(v.sourceFragile41);io.Bool(v.sourceFlyArmor41);
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({v.sourceTakeDamageMultiplier41,v.sourceFragileValue41,v.sourceArmor41,v.sourceFragile41}))io.valid=false;
 }
 
@@ -731,6 +740,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if (!FusionDeathFlagsValid(v.kind, v.deathEventFlags,FusionUsesSource41Plant(v.kind))) return false;
         if (v.kind == 1012 || v.kind==1129 || v.kind==1147 || v.kind==1164 || FindFusionStrongChomperProfile(v.kind) || FusionDefenderHasDamageStages(v.kind) || IsFusionAction266Rock(v.kind) || v.kind == 29 ? v.damageStage > 2 : v.damageStage != 0) return false;
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1188){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1368){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.waterTargetId||v.waterTargetToken||!SourceGoldIce41PhaseValid(v.batchMode,v.batchShotCount,v.shootSeconds))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1212){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1196){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||(v.batchMode!=0&&v.batchMode!=17))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==2){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceLotus41Kind(v.kind)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks>1||v.batchBagCount>1||v.batchMode>1||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>2):(v.shootSeconds!=-1)))return false;continue;}

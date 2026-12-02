@@ -48,12 +48,29 @@ void DragonPotDamage41(const NativePlant41Key& owner)
    recipients.push_back(PotAuraRef41(ref));
  }
 }
+void ThreePotDamage41(const NativePlant41Key& owner)
+{
+ auto*p=PotBuffOwner41(owner);if(!p)return;
+ const auto previous=GetNativePlantData(p)->sourcePotExtra41.threeRecipients;
+ for(const auto& ref:previous){auto*q=PotAuraResolve41(owner,ref);if(q)(void)ModifyNativeSourcePlantDamage41(q,56,0.f,false);}
+ p=PotBuffOwner41(owner);if(!p)return;GetNativePlantData(p)->sourcePotExtra41.threeRecipients.clear();
+ // Actual Combined14 includes descendants plus base14 (it has no ancestors).
+ for(const auto& ref:PotBuffCell41(owner)){
+  if(ref.kind!=14&&!SourcePotBuff41CanMix14(ref.kind))continue;
+  if(!PotBuffOwner41(owner))return;auto*q=ResolveNativeAttributePlant41(ref);if(!q)continue;
+  if(!ModifyNativeSourcePlantDamage41(q,56,.2f,false))continue;
+  p=PotBuffOwner41(owner);if(!p)return;
+  GetNativePlantData(p)->sourcePotExtra41.threeRecipients.push_back(PotAuraRef41(ref));
+ }
+}
+
 }
 bool InitializeNativeSourcePotBuff41(Plant*p)
 {
- const auto*d=GetNativePlantData(p);if(!d||(d->kind!=1474&&d->kind!=5005)||!FusionUsesSource41Plant(d->kind)||!Host(p)||!PotBuffWorld41(p->mBoard))return false;
+ const auto*d=GetNativePlantData(p);if(!d||(d->kind!=1442&&d->kind!=1474&&d->kind!=5005)||!FusionUsesSource41Plant(d->kind)||!Host(p)||!PotBuffWorld41(p->mBoard))return false;
  auto& state=GetNativePlantData(p)->sourcePotExtra41;state.fireCooldown=state.dragonRecoveryCooldown=0;
- state.dragonDamageCountdown=d->kind==5005?1.f:0.f;state.dragonRecipients.clear();return true;
+ state.dragonDamageCountdown=d->kind==5005?1.f:0.f;state.dragonRecipients.clear();
+ state.threeDamageCountdown=0;state.threeRecipients.clear();return true;
 }
 bool CanApplyNativeSourcePotFire41(Plant*p)
 {
@@ -118,7 +135,13 @@ void UpdateNativeSourcePotBuffs41(Board*b)
    auto next=d->sourceAttack41;if(TryStepSourcePotSpeedLeases41(next,sourceDelta,b->mMainCounter))d->sourceAttack41=std::move(next);
   }
   auto& state=d->sourcePotExtra41;
-  if(ref.kind==1474){if(state.fireCooldown>0)state.fireCooldown-=sourceDelta;}
+  if(ref.kind==1442){
+   if(!(b->mMainCounter&1)&&!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE){
+    state.threeDamageCountdown-=.02f;
+    if(state.threeDamageCountdown<=0){state.threeDamageCountdown=1.f;ThreePotDamage41(ref);}
+   }
+  }
+  else if(ref.kind==1474){if(state.fireCooldown>0)state.fireCooldown-=sourceDelta;}
   else if(ref.kind==5005){
    // OnUpdate is independent of Plant.Active; unscaled aura runs before scaled cooldowns.
    state.dragonDamageCountdown-=unscaledDelta;
@@ -157,4 +180,13 @@ void ApplyNativeSourcePotFireRow41(Board*b,int row)
   }
   for(const auto& ref:refs){p=PotBuffOwner41(ref);if(p)(void)ApplyNativeSourcePotFire41(p);}
  }
+}
+
+void RemoveNativeSourceThreePot41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=1442||!FusionUsesSource41Plant(1442)||!PotBuffWorld41(p->mBoard))return;
+ NativePlant41Key owner;if(!TryBindNativePlant41(p,owner))return;
+ const auto previous=d->sourcePotExtra41.threeRecipients;
+ for(const auto& ref:previous){auto*q=PotAuraResolve41(owner,ref);if(q)(void)ModifyNativeSourcePlantDamage41(q,56,0.f,false);}
+ p=PotBuffOwner41(owner);if(p)GetNativePlantData(p)->sourcePotExtra41.threeRecipients.clear();
 }
