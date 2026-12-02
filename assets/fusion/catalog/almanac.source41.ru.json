@@ -509,6 +509,14 @@
       "sourceFieldsSha256": "d327c5b68023d804dd81c6546c9a09eb33a8fb8b088768e4aff759f7c1f00589"
     },
     {
+      "id": 255,
+      "name": "Гигантский орех",
+      "introduce": "<align=left><color=black>«На поле боя я непобедим, а товарищи не могут оторвать глаз от моей величественной фигуры!» — хвастается Гигантский орех. «Через год после исключения из клуба орехов-неваляшек я наконец нашёл работу, которая мне подходит».</color>",
+      "info": "Гигантский орех катится вперёд и сбивает всех зомби на своём пути.\n\n<color=black>Урон: </color><color=#8B0000>600 / 0,02 с</color>\n<color=black>Особенность: </color><color=#8B0000>Катится по ряду, уничтожая встречных зомби.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Стенорех + Стенорех</color>\n",
+      "sourceFieldsSha256": "2bb0aaf1023c7362adda8dd0f89a5bcec5cfb04df3a2eb8d2e910204fb5c8128"
+    },
+    {
       "id": 301,
       "name": "Разогнанный вишнёвый бомбардир",
       "introduce": "Другие растения завидуют его взрывной мощи. Он лишь пожимает плечами: «Я не гений. Всё это — упорный труд и пот». Разумеется, он имеет в виду, как тайком стащил чужое оборудование и навесил его на себя.",
@@ -2845,6 +2853,14 @@
       "sourceFieldsSha256": "79e3ca7989b2ac40966100362869325003c66c9fd446194ce800a82814e8a474"
     },
     {
+      "id": 1271,
+      "name": "Тройной коммандос",
+      "introduce": "<align=left><color=black>Эта троица особенно старательно тренировалась в учебном лагере Горохового отряда: всегда стреляла слаженно и разрешала споры в рекордные сроки. Они первыми заслужили звание Тройного коммандос и поделили три звезды между своими шлемами.\n\n— Автор: мистер И так далее.</color>",
+      "info": "Тройной коммандос выпускает множество горошин по трём рядам и иногда переходит к усиленному обстрелу!\n\n<color=#4A2900>Условие использования: режим «Одиссея»</color>\n<color=black>Урон: </color><color=#8B0000>(20×6)×3 / 1,5 с</color>\n<color=black>Усиленный обстрел: </color><color=#8B0000>60×3 / 0,02 с</color>\n<color=black>Особенность: </color><color=#8B0000>С вероятностью 6% при каждой атаке выпускает шквал горошин в течение 5 с.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Тройной горохострел + Гороховый коммандос</color>\n",
+      "sourceFieldsSha256": "6787884f9d101abf3c95611573273a8c52362a382b1ed98bd968202e3e52476b"
+    },
+    {
       "id": 1273,
       "name": "Camo-shroom",
       "info": "Camo-shroom provides camouflage to nearby Scaredy-shrooms hiding from zombies.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant.\n<color=black>•</color> Zombies won't eat hiding Scaredy-type plants in a 3×3 area around the Camo-shroom.</color>",
@@ -3803,6 +3819,14 @@
       "introduce": "<align=left><color=black>Freshly pulled from an oven, Roasted Potato couldn't help but shout, \"Which careless fool tossed me in there without preparing me first?\" He's so furious that the first thing to bump into him is going to regret it.</color>",
       "cost": "",
       "sourceFieldsSha256": "5a83834fb001fa8317afb43f69c0c87c35d3300b3299f8eb2a8f210e69c1ac73"
+    },
+    {
+      "id": 1423,
+      "name": "Ореховый коммандос",
+      "introduce": "<align=left><color=black>Ореховый коммандос согласился сняться в рекламе. Его попросили надеть особый костюм стенореха для продвижения добавки для зомби-мозгов «Орехомикс». Пока что на эту рекламу не поступило ни одной жалобы.</color>",
+      "info": "Ореховый коммандос стреляет маленькими катящимися орехами, а при усиленной атаке выпускает 6 гигантских орехов.\n\n<color=#4A2900>Условие использования: режим «Одиссея»</color>\n<color=black>Прочность: </color><color=#8B0000>8000</color>\n<color=black>Урон: </color><color=#8B0000>30×6 / 1,5 с</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Урон от одного попадания ограничен четвертью прочности.\n<color=black>•</color> С вероятностью 2% при каждой атаке выпускает 6 гигантских орехов с двадцатикратным уроном и получает щит, равный четверти своей прочности.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Гороховый коммандос + Стенорех</color>\n",
+      "sourceFieldsSha256": "f548132726c4c29907ed9bb2158fec61a91f62d7e3ac346092d84890cf44e8a2"
     },
     {
       "id": 1424,

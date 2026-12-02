@@ -200,12 +200,16 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         auto action=context->sourceDelayedActions41[index];
         if(action.initialNativeTick==board->mMainCounter)continue;
         if(action.epoch!=world.epoch||!SourceDelayedAction41Valid(action)){context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);continue;}
-        action.remaining-=.01f;
+        if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra){
+            if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<20)continue;
+            action.remaining=0; // Native100Hz projection of actual Invoke(.2), no extra ticking clock.
+        }else action.remaining-=.01f;
         if(action.remaining>0){context->sourceDelayedActions41[index]=action;continue;}
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        if(action.kind==SourceDelayedAction41Kind::CherryGatling901Burst)ResumeNativeSourceCherryUltimate901_41(board,action);
+        if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra)ResumeNativeSourceThreeGatling1271_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::CherryGatling901Burst)ResumeNativeSourceCherryUltimate901_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::SniperCattailStream)ResumeNativeSourceSniperCattail41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::SPThreeIntro||action.kind==SourceDelayedAction41Kind::SPThreeDeathVolley)ResumeNativeSourceSPThree41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::GloomKeepOne)ResumeNativeSourceGloomGatling41(board,action);

@@ -27,7 +27,7 @@ int Damage(const SourcePlantAttack41State& s)
 bool GenericModifier41Key(uint8_t key){return key==0||key==15||key==20||key==55||key==56||key==58||key==61;}
 bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add,std::optional<float> maximum={})
 {
-    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=48&&key!=54&&key!=27&&key!=18&&key!=19&&key!=31&&key!=52&&key!=51))return false;
+    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=48&&key!=54&&key!=27&&key!=18&&key!=19&&key!=31&&key!=52&&key!=51&&key!=53))return false;
     if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
     unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
     if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
@@ -68,7 +68,7 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
     if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
     bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false,seen52=false,seen51=false;
-    bool seen19=false;
+    bool seen19=false,seen53=false;
     bool seen0=false,seen15=false,seen20=false,seen55=false,seen56=false,seen58=false,seen61=false;
     for(unsigned i=0;i<s.damageEntries.size();++i)
     {
@@ -79,7 +79,8 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
         else if(e.key==27){if(seen27||e.value<0||e.value>.6000001f)return false;seen27=true;}
         else if(e.key==18){if(seen18||e.value<1.f||e.value>1.f+float((std::numeric_limits<int32_t>::max)())*.3f)return false;seen18=true;}
         else if(e.key==31){if(seen31)return false;seen31=true;}
-        else if(e.key==51){if(seen51||e.value!=(s.portalBalloonRemaining102>0?-.9f:0.f))return false;seen51=true;}
+        else if(e.key==51){if(seen51||(e.value!=-.9f&&e.value!=0.f))return false;seen51=true;}
+        else if(e.key==53){if(seen53||e.value!=0)return false;seen53=true;}
         else if(e.key==52){if(seen52||e.value<0)return false;seen52=true;}
         else if(e.key==0){if(seen0)return false;seen0=true;}
         else if(e.key==15){if(seen15)return false;seen15=true;}
@@ -183,6 +184,11 @@ bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State& s)
     float value=0;for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)value=s.damageEntries[i].value;
     auto next=s;return ModifyDamage(next,54,(std::min)(11.f,value+1.f),false)&&Finalize(next,s);
 }
+bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State& s,const std::array<SourceAttackContribution41,14>& entries,uint8_t count)
+{
+ if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!s.baseDamage||count>entries.size())return false;
+ auto next=s;next.damageEntries=entries;next.damageCount=count;next.damage=Damage(next);return Finalize(next,s);
+}
 bool TryAssignSourcePlantDamage41(SourcePlantAttack41State& s,int value)
 {
     if(value<0||s.policy==SourcePlantAttack41Policy::Unbound||!SourcePlantAttack41StateValid(s))return false;
@@ -190,7 +196,7 @@ bool TryAssignSourcePlantDamage41(SourcePlantAttack41State& s,int value)
 }
 bool TryModifySourcePlantDamage41(SourcePlantAttack41State& s,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=19&&!GenericModifier41Key(key))||(key==19&&value!=0.f&&value!=.1f)||!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
+    if((key!=19&&key!=53&&!GenericModifier41Key(key))||(key==53&&value!=0.f)||(key==19&&value!=0.f&&value!=.1f)||!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
     auto next=s;return ModifyDamage(next,key,value,add,maximum)&&Finalize(next,s);
 }
 namespace {
@@ -226,8 +232,9 @@ bool TryModifyTempSourcePlantDamage41(SourcePlantAttack41State& s,uint8_t key,fl
     }
     return Finalize(next,s);
 }
-bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State& s,float delta,int32_t tick)
+bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State& s,float delta,int32_t tick,bool* dictionaryWritten)
 {
+    if(dictionaryWritten)*dictionaryWritten=false;bool wrote=false;
     if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!Finite(delta)||delta<0||tick<0)return false;
     if(delta==0||s.tempDamage41.empty())return true;
     auto next=s;size_t kept=0;std::vector<float> hypnoReversals20;
@@ -240,11 +247,11 @@ bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State& s,float delta,int3
         // Actual HypnoZombie DelayAction.Update walks its captured clips from
         // the end. Preserve this order for simultaneous key20 stack reversals.
         if(w.key==20&&!w.refresh)hypnoReversals20.push_back(w.value);
-        else if(!ModifyDamage(next,w.key,w.refresh?0.f:-w.value,!w.refresh))return false;
+        else {if(!ModifyDamage(next,w.key,w.refresh?0.f:-w.value,!w.refresh))return false;wrote=next.baseDamage!=0;}
     }
     for(auto i=hypnoReversals20.rbegin();i!=hypnoReversals20.rend();++i)
-        if(!ModifyDamage(next,20,-*i,true))return false;
-    next.tempDamage41.resize(kept);return Finalize(next,s);
+        {if(!ModifyDamage(next,20,-*i,true))return false;wrote=next.baseDamage!=0;}
+    next.tempDamage41.resize(kept);if(!Finalize(next,s))return false;if(dictionaryWritten)*dictionaryWritten=wrote;return true;
 }
 bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State& s,int32_t count)
 {
@@ -302,8 +309,9 @@ bool TryAddSourceSunRepairLease31_41(SourcePlantAttack41State& s)
     auto next=s;next.sunRepairRemaining31.push_back(30.f);
     return ModifyDamage(next,31,.1f,true)&&Finalize(next,s);
 }
-bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float workSpeed,bool advance)
+bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float workSpeed,bool advance,bool* dictionaryWritten)
 {
+    if(dictionaryWritten)*dictionaryWritten=false;bool wrote=false;
     if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!Finite(delta)||delta<0||
        !Finite(workSpeed)||workSpeed<0||(advance&&!Mutable(s)))return false;
     if(delta==0)return true;auto next=s;
@@ -312,7 +320,7 @@ bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float wo
     for(float remaining:next.jalaRemaining)
     {
         const float after=remaining-delta;
-        if(after<=0){if(!ModifyDamage(next,48,-.5f,true))return false;}
+        if(after<=0){if(!ModifyDamage(next,48,-.5f,true))return false;wrote=next.baseDamage!=0;}
         else next.jalaRemaining[kept++]=after;
     }
     next.jalaRemaining.resize(kept);
@@ -320,11 +328,11 @@ bool TryStepSourcePlantAttack41(SourcePlantAttack41State& s,float delta,float wo
     for(float remaining:next.sunRepairRemaining31)
     {
         const float after=remaining-delta;
-        if(after<=0){if(!ModifyDamage(next,31,-.1f,true))return false;}
+        if(after<=0){if(!ModifyDamage(next,31,-.1f,true))return false;wrote=next.baseDamage!=0;}
         else next.sunRepairRemaining31[kept++]=after;
     }
     next.sunRepairRemaining31.resize(kept);
-    return Finalize(next,s);
+    if(!Finalize(next,s))return false;if(dictionaryWritten)*dictionaryWritten=wrote;return true;
 }
 
 bool Source1425CapturedDamage41(uint16_t kind,int damage,uint8_t fire,int report,bool stamped)

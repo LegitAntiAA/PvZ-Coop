@@ -271,7 +271,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!SourcePumpkinSupplyTimer41Valid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePumpkinSupplyTimer41))io.valid=false;
     if(v.kind==967)io.F32(v.sourceHypnoPumpkinTimer41);
     if(v.kind==1238)io.F32(v.sourceWaterSpeed4_41);
-    if(v.kind==985||v.kind==1407||v.kind==1423||v.kind==1432||v.kind==1471)io.F32(v.sourceGatlingTimer41);
+    if(v.kind==985||v.kind==1407||v.kind==1271||v.kind==1423||v.kind==1432||v.kind==1471)io.F32(v.sourceGatlingTimer41);
+    if(v.kind==1271){io.F32(v.sourceSideOutgoing1271_41);io.F32(v.sourceSideFade1271_41);}
     if(!std::isfinite(v.sourceHypnoPumpkinTimer41)||v.sourceHypnoPumpkinTimer41<0||v.sourceHypnoPumpkinTimer41>15||
        ((!FusionUsesSource41Plant(v.kind)||v.kind!=967)&&v.sourceHypnoPumpkinTimer41!=0))io.valid=false;
     if(v.kind==1375)
@@ -848,6 +849,16 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceGatlingLeaf41Kind(v.kind)){
             if(v.damageStage||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
                !SourceGatlingLeaf41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount,v.batchMode,v.batchBagCount))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1423){
+            if(v.damageStage>2||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
+               v.shootSeconds!=-1||!v.sourceAttack41.timeline.ready||!SourceNutGatling1423AttackValid41(v.sourceAttack41,v.batchShotCount,v.batchMode,v.batchBagCount))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1271){
+            if(v.damageStage||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
+               !SourceThreeGatling1271AttackValid41(v.sourceAttack41,v.batchShotCount,v.batchMode,v.batchBagCount,v.shootSeconds,v.sourceSideOutgoing1271_41,v.sourceSideFade1271_41))return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){

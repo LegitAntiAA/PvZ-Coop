@@ -509,6 +509,14 @@
       "sourceFieldsSha256": "d327c5b68023d804dd81c6546c9a09eb33a8fb8b088768e4aff759f7c1f00589"
     },
     {
+      "id": 255,
+      "name": "Giant Wall-nut",
+      "introduce": "<align=left><color=black>\"I am invincible on the battlefield, and my partners can't take their eyes off my majestic figure!\" the Giant Wall-nut boasted. \"One year after getting kicked out of the Wall-nut Tumbler Club, I finally found a job that truly suits me.\"</color>",
+      "info": "Giant Wall-nut rolls forward, knocking down all zombies in its path.\n\n<color=black>Damage: </color><color=#8B0000>600/0.02s</color>\n<color=black>Special: </color><color=#8B0000>Rolls down the lane, killing all the zombies on its path.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Wall-nut</color>\n",
+      "sourceFieldsSha256": "2bb0aaf1023c7362adda8dd0f89a5bcec5cfb04df3a2eb8d2e910204fb5c8128"
+    },
+    {
       "id": 301,
       "name": "Overclocked Cherrybomber",
       "introduce": "<align=left><color=black>Other plants can't stop envying his explosive firepower. He just shrugs it off: \"I'm no genius here. It's all just hard work and sweat.\" Of course, he is referring to how he secretly stole everyone else's equipment and strapped it onto himself.</color>",
@@ -2845,6 +2853,14 @@
       "sourceFieldsSha256": "79e3ca7989b2ac40966100362869325003c66c9fd446194ce800a82814e8a474"
     },
     {
+      "id": 1271,
+      "name": "Tri-phoon Commando",
+      "introduce": "<align=left><color=black>This trio in particular showed serious dedication at the Pea Squad Bootcamp, always firing in unison, and settling arguments with each other in record time. They earned the title of First Tri-phoon Commando, and had the 3 stars split across each of their helmets.\n\n-Written by Mr. Etc.</color>",
+      "info": "Tri-phoon Commando fires a copious amounts of peas in three lanes, and has a chance to trigger an ultimate that fires even more peas!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>(20×6)×3/1.5s</color>\n<color=black>Ultimate: </color><color=#8B0000>60×3/0.02s</color>\n<color=black>Special: </color><color=#8B0000>6% chance to shoot a barrage of peas each attack, lasting 5s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Pea-storm Commando</color>\n",
+      "sourceFieldsSha256": "6787884f9d101abf3c95611573273a8c52362a382b1ed98bd968202e3e52476b"
+    },
+    {
       "id": 1273,
       "name": "Camo-shroom",
       "info": "Camo-shroom provides camouflage to nearby Scaredy-shrooms hiding from zombies.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant.\n<color=black>•</color> Zombies won't eat hiding Scaredy-type plants in a 3×3 area around the Camo-shroom.</color>",
@@ -3803,6 +3819,14 @@
       "introduce": "<align=left><color=black>Freshly pulled from an oven, Roasted Potato couldn't help but shout, \"Which careless fool tossed me in there without preparing me first?\" He's so furious that the first thing to bump into him is going to regret it.</color>",
       "cost": "",
       "sourceFieldsSha256": "5a83834fb001fa8317afb43f69c0c87c35d3300b3299f8eb2a8f210e69c1ac73"
+    },
+    {
+      "id": 1423,
+      "name": "Pea-nut Commando",
+      "introduce": "<align=left><color=black>Pea-nut Commando accepted an advertising deal. He was asked to wear a special Wall-nut outfit to promote the zombie brain supplement brand 'Nut-o-mix.' So far, the campaign has received zero complaints.</color>",
+      "info": "Pea-nut Commando fires mini rolling Wall-nuts, with its ultimate firing 6 Giant-nuts.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Damage: </color><color=#8B0000>30×6/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Damage received is capped at 1/4 Toughness per hit.\n<color=black>•</color> 2% chance to shoot 6 giant Wall-nuts dealing 20× damage, and gain a Shield equal to 1/4 of its Toughness each attack.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pea-storm Commando + Wall-nut</color>\n",
+      "sourceFieldsSha256": "f548132726c4c29907ed9bb2158fec61a91f62d7e3ac346092d84890cf44e8a2"
     },
     {
       "id": 1424,

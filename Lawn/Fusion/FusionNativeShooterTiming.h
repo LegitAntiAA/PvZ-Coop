@@ -3,6 +3,7 @@
 #include "FusionShooterParent41Rules.h"
 #ifndef LAWN_FUSION_NATIVE_SHOOTER_TIMING_H
 #define LAWN_FUSION_NATIVE_SHOOTER_TIMING_H
+#include "FusionSourcePlantDamageAlias41.h"
 
 #include "FusionShooterTiming.h"
 #include <optional>

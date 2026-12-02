@@ -6,7 +6,7 @@
 namespace LawnFusion {
 inline bool SourceGatling41Kind(uint16_t kind){return kind==985||kind==1407;}
 inline bool SourceGatling41TimerOwner(uint16_t kind)
-{return kind==985||kind==1407||kind==1423||kind==1432||kind==1471;}
+{return kind==985||kind==1407||kind==1271||kind==1423||kind==1432||kind==1471;}
 inline constexpr SourceAttackPhase41 kSourceGatlingShooting41=static_cast<SourceAttackPhase41>(19);
 inline constexpr SourceShooter33Profile41 kSourceGatlingPumpkin41Profile={
  1407,0,3.f,2.f,1.f,.8333333f,1.f,1,6,true,false,0,.8333333f,1.f,

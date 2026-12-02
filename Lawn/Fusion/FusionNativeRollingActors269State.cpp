@@ -93,13 +93,13 @@ bool CanCreateNativeRollingActor269(Board* b,uint16_t factory)
     // Only the existing native Day/Pool/Fog foundation is admitted. Source
     // RoofEntity cannot be approximated by a terrain offset on a flat board.
     if(!NativeFusionBackgroundValid(static_cast<uint8_t>(b->mBackground)))return false;
-    return EnsureNativePlantVisuals(b,factory)&&EnsureNativePlantVisuals(b,255);
+    return (!FusionUsesSource41Plant(255)||factory!=255||CanCreateNativeSourceBigWallNut255_41(b))&&EnsureNativePlantVisuals(b,factory)&&EnsureNativePlantVisuals(b,255);
 }
 Plant* CreateNativeRollingActor269Plant(Board* b,uint16_t factory,int column,int row)
 {
     if(!CanCreateNativeRollingActor269(b,factory)||column<0||column>=b->GetColumnCount()||row<0||row>=GetNativeFusionRowCount(b))return nullptr;
     Plant* target=nullptr;
-    if(!ResolveNativeFusionPlacementTarget(b,column,row,255,target,true)||target)return nullptr;
+    if(!(factory==255&&FusionUsesSource41Plant(255))&&(!ResolveNativeFusionPlacementTarget(b,column,row,255,target,true)||target))return nullptr; // Actual SetPlant(...,isFreeSet:true) may share1423 cell.
     NativePlantData fresh;fresh.kind=255;fresh.owner=LawnNet::NET_SHARED_OWNER;
     // One real native body, with authoritative NetID/typed data installed by
     // Board.AddPlant before OnCreate. No fake parents or copied packet lease.

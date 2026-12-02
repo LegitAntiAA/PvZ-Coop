@@ -68,18 +68,19 @@ bool TrySetSourceUltimateIce2Modifier52_41(SourcePlantAttack41State&,float value
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
 bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State&);
 bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State&,int32_t effectCount);
+bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State&,const std::array<SourceAttackContribution41,14>&,uint8_t count);
 bool TryAssignSourcePlantDamage41(SourcePlantAttack41State&,int value);
 // Generic actual ModifyDamage keys, including HypnoPumpkin key20; specialized owners remain intact.
 bool TryModifySourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,bool add=false,std::optional<float> maximum={});
 bool TryModifyTempSourcePlantDamage41(SourcePlantAttack41State&,uint8_t key,float value,float seconds,bool stack,int32_t nativeTick);
-bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick);
+bool TryStepSourceTempPlantDamage41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick,bool* dictionaryWritten=nullptr);
 bool TrySource1425Shot41(SourcePlantAttack41State&,SourceAttackEmission41&);
 bool TrySource1425Scared41(SourcePlantAttack41State&);
 bool TrySourceMutableAttackReenabled41(SourcePlantAttack41State&); // ActualTryBeActive154->1E8, noRNG.
 bool TrySource930Shot41(SourcePlantAttack41State&,uint32_t& doomTimes,SourceAttackEmission41&); // Ordinary world: no Travel2/3.
 bool TryAddSourceJalaCornLease41(SourcePlantAttack41State&,float sourceSeconds); // Exactly3 or6; value+.5, key48.
 bool TryAddSourceSunRepairLease31_41(SourcePlantAttack41State&);
-bool TryStepSourcePlantAttack41(SourcePlantAttack41State&,float sourceDelta,float workSpeed,bool advanceAttackCountdown);
+bool TryStepSourcePlantAttack41(SourcePlantAttack41State&,float sourceDelta,float workSpeed,bool advanceAttackCountdown,bool* dictionaryWritten=nullptr);
 
 // Source1425's immutable captured damage domain. The complete reachable f32
 // ledger is20..655412; transforms preserve exact finite source arithmetic.

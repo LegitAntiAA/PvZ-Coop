@@ -2,6 +2,14 @@
 #include "FusionNative.h"
 #include "FusionNativeWater268.h"
 #include "FusionBasePlantRules.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeVisual.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionAnimation.h"
+#include "FusionSourceMine41Geometry.generated.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -52,6 +60,8 @@ void Contact(Plant* p,NativeRollingActor269State& s)
     s.touching=std::move(current);
 }
 }
+#include "FusionSourceBigWallNut255_41.inc"
+bool CanCreateNativeSourceBigWallNut255_41(Board*b){return SourceBigWallNut255Ready41(b);}
 Plant* SpawnNativeRollingActor269(Board* b,uint16_t kind,int column,int row)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||
@@ -79,13 +89,14 @@ bool InitializeNativeRollingActor269(Plant* p,uint16_t factory)
     data->productionTicks=data->pendingProductionTicks=0;data->batchShotCount=data->batchRageTicks=data->batchBagCount=data->batchMode=0;
     p->mPlantMaxHealth=p->mPlantHealth=4000;p->mState=STATE_READY;p->mIsAsleep=false;p->mSquished=false;
     p->mLaunchCounter=p->mDoSpecialCountdown=p->mStateCountdown=p->mShootingCounter=0;p->mRenderOrder=p->CalcRenderOrder();
-    NativeRollingActor269Started(p);NativeRollingActor269Achievement(p->mBoard,6); // Actual physical kind255, also factory251.
+    if(SourceBigWallNut255_41(p)){if(!InitializeSourceBigWallNut255_41(p))return false;}
+    else {NativeRollingActor269Started(p);NativeRollingActor269Achievement(p->mBoard,6);} // Actual physical kind255, also factory251.
     LawnNet::NetTrace("Fusion RollingActor269 birth factory=%u physical=%u id=%u token=%u row=%d col=%d born=%d",factory,state.kind,p->mNetId,state.instanceToken,p->mRow,p->mPlantCol,state.bornTick);return true;
 }
 bool IsNativeRollingActor269(const Plant* p){return GetNativeRollingActor269State(p)!=nullptr;}
 bool UpdateNativeRollingActor269(Plant* p)
 {
-    auto* s=EditNativeRollingActor269State(p);if(!s)return false;if(!Playing(p)||p->mDead||!p->mIsOnBoard)return true;
+    auto* s=EditNativeRollingActor269State(p);if(!s)return false;if(SourceBigWallNut255_41(p))return UpdateSourceBigWallNut255_41(p,*s);if(!Playing(p)||p->mDead||!p->mIsOnBoard)return true;
     const int now=p->mBoard->mMainCounter;if(now<s->bornTick||s->lastTick==now)return true;
     s->lastTick=now;const int age=now-s->bornTick;
     // Round is an accumulating root-motion clip, not a periodically reset X.
@@ -106,10 +117,11 @@ bool UpdateNativeRollingActor269(Plant* p)
     Contact(p,*s);return true;
 }
 bool NativeRollingActor269SuppressSourceDie(const Plant* p,int reason)
-{const auto* s=GetNativeRollingActor269State(p);return s&&!s->directDestroy&&reason!=255;} // Source Die/Crashed are empty, including shovel.
+{const auto* s=GetNativeRollingActor269State(p);return s&&!SourceBigWallNut255_41(p)&&!s->directDestroy&&reason!=255;} // Source Die/Crashed are empty, including shovel.
+bool NativeRollingActor269SuppressSourceCrush(const Plant*p){return GetNativeRollingActor269State(p)!=nullptr;}
 bool ApplyNativeRollingActor269Damage(Plant* p,int input,int sourceType)
 {
-    if(!IsNativeRollingActor269(p))return false;if(!Playing(p)||p->mDead||!p->mIsOnBoard)return true;
+    if(!IsNativeRollingActor269(p))return false;if(SourceBigWallNut255_41(p))return true;if(!Playing(p)||p->mDead||!p->mIsOnBoard)return true;
     int actual=0;if(!ResolveNativeRollingActor269IncomingDamage(p,input,sourceType,actual)||actual<=0)return true;
     const int before=p->mPlantHealth;
     p->mPlantHealth=FusionRollingActor269DamageSum(before,-actual);p->mRecentlyEatenCountdown=50;

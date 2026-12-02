@@ -87,6 +87,7 @@ struct NativeSourceZombieData
     bool sourceCurse13=false; // Actual EffectType.ZombieCurse13 presence, shared by the GoldCurse component.
     bool sourceLoveEffect41=false; // Actual permanent EffectType.Love11 membership, independent of MC.
     bool sourceLostBroken41=false; // Actual IBreakableZombie.IsBroken95/96.
+    bool sourceColliderEnabled41=true; // Actual Zombie.col.enabled, independent of temporary capture ownership.
     bool beforeDying=false; // Source base BodyTakeDamage latch, independent of deferred limb presentation.
     int32_t sourceStatusLevel=0; // Source Zombie.statusLevel(E0), distinct from current status(2C).
     MiasmaSourceLayer41 collisionLayer41=MiasmaSourceLayer41::Zombie; // Actual source root layer, never inferred from MC.
@@ -111,6 +112,7 @@ struct NativeSourceZombieCursor
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
     if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceHoleSpeed41))return false;
+    if(!FusionUsesSource41Zombie(data.kind)&&!data.sourceColliderEnabled41)return false;
     if(data.sourceRead41<0||(!FusionUsesSource41Zombie(data.kind)&&data.sourceRead41))return false;
     if(!SourceVoodooZombieType24741Valid(data.sourceVoodooType24741)||
        ((!FusionUsesSource41Zombie(data.kind)||data.kind!=247)&&data.sourceVoodooType24741))return false;

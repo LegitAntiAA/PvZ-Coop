@@ -143,6 +143,7 @@ bool Source41ThreeProjectile(const Projectile* p)
     // complete producer closure, rather than change an unreviewed producer
     // which happens to share its payload. No caster field or wire is invented.
     if (Source41ReplacementProjectile(p)||Source41SharedSplitProjectile(p)) return true;
+    if(data->sourceRevision41&&data->kind==0&&data->sourceFromType41==1271&&data->sourceMovingWay41==2)return true;
     if ((data->kind==0 || data->kind==15 || data->kind==97) &&
         (data->specialType==kFusionThreeUpper || data->specialType==kFusionThreeLower))
         return FusionUsesSource41Plant(14) && FusionUsesSource41Plant(1058) &&
@@ -768,6 +769,7 @@ bool SnowBasic41Host(const Plant*p)
 {const auto*d=GetNativePlantData(p);return p&&d&&FusionUsesSource41Plant(d->kind)&&(SourceLotus41Kind(d->kind)||d->kind==38)&&!p->mDead&&p->mIsOnBoard&&!p->mNetGhost&&!p->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(p->mBoard);}
 bool ChargeNativeSnowBasic41(Plant*p)
 {
+    if(ChargeNativeSourceSword1469_41(p))return true;
     if(ChargeNativeLichen41(p))return true;
     if(!SnowBasic41Host(p))return false;auto*d=GetNativePlantData(p);
     d->sourceAttributeCount41=int32_t(uint32_t(d->sourceAttributeCount41)+1u);

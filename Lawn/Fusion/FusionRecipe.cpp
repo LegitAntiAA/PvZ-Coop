@@ -111,6 +111,7 @@ const FusionRecipe kRecipes[] =
     {3, 1006, 905}, // WallNut + SunNut -> SuperSunNut
     {3, 1011, 1013}, // WallNut + PeaChomper -> SuperChomper
     {3, 1027, 1027}, // WallNut + TallNut -> TallNut
+    {3, 1168, 1423}, // Fusion4.1 source acquisition
     {4, 0, 1007}, // PotatoMine + Peashooter -> PeaMine
     {4, 1, 1009}, // PotatoMine + SunFlower -> SunMine
     {4, 2, 1162}, // PotatoMine + CherryBomb -> CherryMine
@@ -308,6 +309,7 @@ const FusionRecipe kRecipes[] =
     {14, 28, 1434}, // Fusion4.1 source acquisition
     {14, 29, 1328}, // Reviewed Fusion4.1 acquisition
     {14, 32, 1433}, // Fusion4.1 source acquisition
+    {14, 1168, 1271}, // Fusion4.1 source acquisition
     {15, 3, 1313}, // Fusion4.1 source acquisition
     {15, 4, 1233}, // Fusion4.1 source acquisition
     {15, 6, 1377}, // Fusion4.1 source acquisition
@@ -823,10 +825,12 @@ const FusionRecipe kRecipes[] =
     {1161, 1173, 927}, // BigGatling + ObsidianJalapeno -> UltimateBigGatling
     {1168, 0, 1109}, // SuperGatling + Peashooter -> SniperPea
     {1168, 2, 1331}, // Fusion4.1 source acquisition
+    {1168, 3, 1423}, // Fusion4.1 source acquisition
     {1168, 4, 1432}, // Fusion4.1 source acquisition
     {1168, 7, 1445}, // Fusion4.1 source acquisition
     {1168, 8, 1292}, // Fusion4.1 source acquisition
     {1168, 10, 1165}, // SuperGatling + IceShroom -> SuperSnowGatling
+    {1168, 14, 1271}, // Fusion4.1 source acquisition
     {1168, 22, 1471}, // Fusion4.1 source acquisition
     {1168, 1070, 1484}, // Fusion4.1 source acquisition
     {1173, 1173, 977}, // Fusion4.1 source acquisition

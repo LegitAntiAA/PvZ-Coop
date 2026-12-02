@@ -3,7 +3,7 @@ namespace {
 bool Shooter33Projectile41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&!d->fireState&&
-  ((d->kind==2&&d->sourceMovingWay41==10&&(d->sourceFromType41==1004||d->sourceFromType41==1295))||
+  ((d->kind==2&&((d->sourceMovingWay41==10&&(d->sourceFromType41==1004||d->sourceFromType41==1295||d->sourceFromType41==1423))||(d->sourceMovingWay41==16&&d->sourceFromType41==1423)))||
    (d->kind==171&&d->sourceFromType41==1312&&d->sourceMovingWay41==0)||
    (d->kind==97&&(d->sourceMovingWay41==0||d->sourceMovingWay41==3)));
 }
@@ -54,6 +54,7 @@ bool Shooter33Target41(const Projectile*p,Zombie*z)
  if(!d||!z||z->mDead||!zd||z->mBoard!=p->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0)return false;
  const int status=GetNativeFusionZombieStatus(z);
  if(d->sourceMovingWay41==3)return p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z&&(ShooterGroup41Land(status)||status==10);
+ if(d->kind==2&&d->sourceMovingWay41==16)return GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));
  if(z->mRow!=p->mRow&&zd->kind!=44&&zd->kind!=46)return false; // Actual SameRowOnly permits ZombieBoss subclasses.
  return ShooterGroup41Land(status)||(d->kind==2&&status==7); // PeaNut adds UnderWater, omits LifeOnly.
 }
@@ -152,7 +153,12 @@ bool MoveShooter33Projectile41(Projectile*p)
  const double sy=2.3-(p->mPosY+p->mPosZ+20-(p->mBoard->GridToPixelY(0,0)+50))/pyDomain;
  if(expired||sx< -12||sx>1.35*(p->mBoard->GetColumnCount()-1)-4.8+3.85||sy<2.3-pitch/pyDomain*(GetNativeFusionRowCount(p->mBoard)-1)-.6||sy>6.5){p->Die();return true;}
  const float py=float(GetNativeFusionPixelsY(p->mBoard));
- if(d->kind==2){
+ if(d->kind==2&&d->sourceMovingWay41==16){
+  p->mVelX=float(std::cos(p->mRotation)*d->sourceNormalSpeed41*kFusionBasePixelsX*.01);
+  p->mVelY=float(-std::sin(p->mRotation)*d->sourceNormalSpeed41*.4f*py*.01);p->mShadowY=p->mPosY+20+.7f*py;
+  if(!(p->mBoard->mMainCounter&1)){bool land=false;if(!StepNativeSourceFlatBulletRoof41(p,.02f,land))return true;
+   if(land){LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(0,2)),.5f,1.f);p->Die();return true;}}
+ }else if(d->kind==2){
   // Native100Hz kinematics adapter for the source RollingUpdate/physics step.
   // mAccZ==0 is the existing physical landing latch, with no second timer.
   p->mShadowY=Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.1f*py;p->mVelX=2.4f*float(kFusionBasePixelsX)*.01f;

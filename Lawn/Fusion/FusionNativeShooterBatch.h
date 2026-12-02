@@ -3,6 +3,8 @@
 
 #include "FusionShooterBatchRules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourceThreeGatling1271_41Rules.h"
+#include "FusionSourceNutGatling1423_41Rules.h"
 #include "FusionSourceBloverGatling41Rules.h"
 #include "FusionSourcePeaMineGatling41Rules.h"
 #include "FusionSourceGloomGatling41Rules.h"
@@ -44,6 +46,11 @@ bool UpdateNativeSourceBloverGatling41(Plant*);
 bool BindNativeSourceBloverGatling41(Plant*,Plant*host);
 void NativeSourceBloverGatling41Removing(Plant*);
 bool GetNativeSourceBloverGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
+bool IsNativeSourceNutGatling1423_41(const Plant*);
+bool GetNativeSourceNutGatling1423Pose41(const Plant*,SourceAttackTimelinePose41&);
+bool IsNativeSourceThreeGatling1271_41(const Plant*);
+bool UpdateNativeSourceThreeGatling1271_41(Plant*);
+bool GetNativeSourceThreeGatling1271Pose41(const Plant*,int layer,SourceAttackTimelinePose41&);
 bool IsNativeSourceGatling41(const Plant*);
 bool InitializeNativeSourceGatling41(Plant*);
 bool UpdateNativeSourceGatling41(Plant*);
@@ -63,6 +70,7 @@ void ResumeNativeSourceSniperCattail41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceGloomGatling41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceSPThree41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceCherryUltimate901_41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourceThreeGatling1271_41(Board*,const SourceDelayedAction41&);
 bool NativeSourceSniper41WorldSupported(const Board*);
 bool NativeSourceSniper41PublicShoot1(Plant*); // Real virtual73 only; no parent counter/Event5.
 bool InitializeNativeSourceSniper41Plant(Plant*);
@@ -74,6 +82,11 @@ bool ApplyNativeSourceLaserModifiers41(Plant*,int row,float x,float y,float leng
 bool SetNativeSourceTimeBomb41(Zombie*,int raw,int report);
 bool ChargeNativeSourceTimeBomb41(Zombie*,int raw);
 bool UpdateNativeSourceTimeBomb41(Zombie*);
+bool TryNativeSourceSwordShieldHit1467_41(Plant*,Zombie*);
+bool TryNativeSourceSwordHit1469_41(Plant*,Zombie*,bool big);
+void NativeSourceSwordAfterShoot1_1469_41(Plant*);
+bool ChargeNativeSourceSword1469_41(Plant*);
+void InfluenceNativeSourceSwordByIce1469_41(Plant*);
 bool IsNativeSourceShooterController41(const Plant*);
 bool IsNativeShooterBatch(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* plant);

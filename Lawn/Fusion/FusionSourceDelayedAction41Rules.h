@@ -4,7 +4,7 @@
 namespace LawnFusion {
 // Host Board owns actual async continuations. Full generations or captured
 // scalars replace managed references; no raw actor pointer survives a callback.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6};
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -23,6 +23,11 @@ struct SourceDelayedAction41 {
 };
 inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
+    if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.2f&&action.lifetimeSerial&&
+        action.capturedX==0&&action.capturedY==0&&action.capturedReport==1271&&
+        action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&!action.index&&
+        !action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.ordinal;
     if(action.kind==SourceDelayedAction41Kind::CherryGatling901Burst)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.02f&&action.lifetimeSerial&&
         std::isfinite(action.capturedX)&&std::isfinite(action.capturedY)&&action.capturedReport==901&&

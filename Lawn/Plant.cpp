@@ -2986,7 +2986,7 @@ void Plant::RemoveEffects()
 void Plant::Squish(Zombie* theFusionCrusher)
 {
     if(LawnFusion::NativeSource41PotBlocksCrush(this))return;
-    if(LawnFusion::NativeRollingActor269SuppressSourceDie(this))return;
+    if(LawnFusion::NativeRollingActor269SuppressSourceCrush(this))return;
     if (LawnFusion::NativeStar269Invulnerable(this)) return;
     if(LawnFusion::GetNativePlantData(this)){LawnFusion::ApplyNativeSourcePlantCrashed366(this,theFusionCrusher);return;}
     if (LawnFusion::HandleNativeAction267Crush(this) || LawnFusion::HandleNativeAction266Crush(this)) return;

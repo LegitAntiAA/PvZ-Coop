@@ -179,6 +179,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourcePlantDamageDictionary41(plant);
     RemoveNativeSourcePlantListOrder41(plant);
     RemoveNativeSourcePlantShootListener41(plant,sourceReason);
     NativeSourceSPThree41Removing(plant,sourceReason); // Actual virtual53 then virtual54; Board-lifetime tails survive owner retirement.

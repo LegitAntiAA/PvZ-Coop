@@ -8,17 +8,19 @@ uint16_t SourceGatlingRage41Payload(const Plant*p)
  if(d->kind==1331)return p->mStateCountdown>0?179:178; // float shootTime280>0.
  return d->kind==1168?0:NativeRemaining269SnowGatlingPayload(p);
 }
-Projectile* SourceGatlingRage41Emit(Plant*p,uint16_t payload,int raw,float x,float y,float speed,float angle,uint8_t way)
+Projectile* SourceGatlingRage41Emit(Plant*p,uint16_t payload,int raw,float x,float y,float speed,float angle,uint8_t way,int row=-1)
 {
  if(!Live(p)||!EnsureNativeProjectileVisuals(p->mBoard,payload))return nullptr;
- const auto*d=GetNativePlantData(p);auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
- q->mMotionType=way==16?MOTION_STAR:MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
+ const auto*d=GetNativePlantData(p);if(row<0)row=p->mRow;if(row>=GetNativeFusionRowCount(p->mBoard))return nullptr;
+ auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_PEA);if(!q)return nullptr;
+ q->mMotionType=way==16?MOTION_STAR:way==2?MOTION_THREEPEATER:MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
  const double radians=double(angle)*3.14159265358979323846/180.;
- q->mVelX=float(speed*std::cos(radians)*kFusionBasePixelsX*.01);q->mVelY=float(-speed*std::sin(radians)*(way==16?.4:1)*GetNativeFusionPixelsY(p->mBoard)*.01);
- if(way==16)q->mShadowY=y+.7f*float(GetNativeFusionPixelsY(p->mBoard));
+ q->mVelX=float(speed*(way==16?std::cos(radians):1.)*kFusionBasePixelsX*.01);q->mVelY=way==16?float(-speed*std::sin(radians)*.4*GetNativeFusionPixelsY(p->mBoard)*.01):0.f;
+ if(way==16||way==2)q->mShadowY=y+.7f*float(GetNativeFusionPixelsY(p->mBoard));
  q->mVelZ=q->mAccZ=0;q->mRotation=float(radians);q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
- NativeProjectileData shot;shot.kind=payload;shot.damage=raw;shot.sourceNormalSpeed41=speed;shot.specialType=way==16?15:0;
- if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
+ NativeProjectileData shot;shot.kind=payload;shot.damage=raw;shot.sourceNormalSpeed41=speed;shot.specialType=way==16?15:0;if(payload==2)shot.sourcePierceMaxHits41=(std::numeric_limits<int>::max)();
+ if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p)||!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}
+ if(payload==2&&way==16)GetNativeContext(p->mBoard)->sourceFlatShootingFloat41[p->mBoard->mProjectiles.DataArrayGetID(q)]=.3f;return q;
 }
 bool SourceGatlingRage41Volley(Plant*p)
 {

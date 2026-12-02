@@ -123,7 +123,9 @@ bool NativeSourceGatling41PublicShoot1(Plant*p,Projectile*&returned)
 {returned=nullptr;if(!Gatling41Bindings(p))return false;returned=Gatling41Shoot1(p);return true;}
 bool NativeSourceGatling41AnimShoot(Plant*p,Projectile*&returned){return Gatling41AnimShoot(p,returned);}
 void NativeSourceGatling41HealthChanged(Plant*p)
-{if(Gatling41Plant(p)&&GetNativePlantData(p)->kind==1407){auto*d=GetNativePlantData(p);d->damageStage=SourceGatlingPumpkin41Crack(p->mPlantHealth,p->mPlantMaxHealth,d->damageStage);}}
+{if(!p)return;auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind))return;
+ if(d->kind==1407&&Gatling41Plant(p))d->damageStage=SourceGatlingPumpkin41Crack(p->mPlantHealth,p->mPlantMaxHealth,d->damageStage);
+ else if(d->kind==1423)d->damageStage=uint8_t(SourceShooter33Crack41(p->mPlantHealth,p->mPlantMaxHealth));}
 bool GetNativeSourceGatling41Pose(const Plant*p,SourceAttackTimelinePose41&out)
 {
  if(!Gatling41Plant(p))return false;const auto*d=GetNativePlantData(p);const auto&t=d->sourceAttack41.timeline;

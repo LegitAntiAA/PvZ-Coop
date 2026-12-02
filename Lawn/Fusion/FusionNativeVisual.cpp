@@ -313,6 +313,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1423,"plant-source41-1423","portrait-source41-1423"},
+PlantPackage{1271,"plant-source41-1271","portrait-source41-1271"},
 PlantPackage{996,"plant-source41-996","portrait-source41-996"},
 PlantPackage{1432,"plant-source41-1432","portrait-source41-1432"},
 PlantPackage{1471,"plant-source41-1471","portrait-source41-1471"},
@@ -588,7 +590,7 @@ PlantPackage{250,"batch269-250","portrait269-250"},
 PlantPackage{251,"batch269-251","portrait269-251"},
 PlantPackage{253,"plant-source41-253","portrait-source41-253"},
 PlantPackage{254,"plant-source41-254","portrait-source41-254"},
-PlantPackage{255,"batch269-255","portrait269-255"},
+PlantPackage{255,"plant-source41-255","portrait-source41-255"},
 PlantPackage{256,"batch269-256","portrait269-256"},
 PlantPackage{900,"plant-source41-900","portrait-source41-900"},
 PlantPackage{905,"batch269-905","portrait269-905"},
@@ -1132,6 +1134,8 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
          if(FusionUsesSource41Plant(kind)&&kind==967)pending.push_back(924);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if(FusionUsesSource41Plant(kind)&&kind==1423){pending.push_back(255);AddProjectileNeed(needs,2);}
+        if(FusionUsesSource41Plant(kind)&&kind==1271)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
         if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
@@ -2726,6 +2730,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     FusionAnimationDrawOptions layeredOptions;
     FusionAnimationDrawOptions batchOptions;
+    if(data->kind==1469&&FusionUsesSource41Plant(1469))
+    {
+        batchOptions=*options;
+        batchOptions.spriteEnabledOverrides.push_back({"head/head_2",data->sourceAttributeCount41<=0});
+        batchOptions.spriteEnabledOverrides.push_back({"head/head_1",data->sourceAttributeCount41>0});
+        options=&batchOptions;
+    }
     if(data->kind==981&&FusionUsesSource41Plant(981))
     {
         batchOptions=*options;
@@ -2984,7 +2995,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3063,6 +3074,21 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGloomGatling41Pose(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceNutGatling1423_41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceNutGatling1423Pose41(plant,phase))return false;
+        out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.state)out.options.extraStates.push_back({phase.state,phase.seconds,1,1.f});
+        out.options.spriteEnabledOverrides.push_back({"Wallnut_body1",data->damageStage==0});
+        out.options.nodeActivityOverrides.push_back({"Wallnut_body1/Wallnut_body2",data->damageStage==1});
+        out.options.nodeActivityOverrides.push_back({"Wallnut_body1/Wallnut_body3",data->damageStage==2});
+    }
+    if(IsNativeSourceThreeGatling1271_41(plant)){
+        out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        for(int layer=1;layer<=3;++layer){SourceAttackTimelinePose41 phase;if(!GetNativeSourceThreeGatling1271Pose41(plant,layer,phase))return false;
+            FusionAnimationDrawOptions::ExtraState state{phase.state,phase.seconds,layer,1.f};
+            if(phase.outgoing)state.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+            out.options.extraStates.push_back(std::move(state));}
     }
     if(IsNativeSourcePeaMineGatling41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourcePeaMineGatling41Pose(plant,phase))return false;

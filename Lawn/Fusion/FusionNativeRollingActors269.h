@@ -42,6 +42,8 @@ const NativeWheat269State* GetNativeWheat269State(const Plant*);
 // BigSunNut art but the source ctor's physical kind is255 for BOTH requests.
 // Attach metadata/NetID before OnCreate; retain factoryKind as provenance/art.
 bool CanCreateNativeRollingActor269(Board*,uint16_t kind);
+bool CanCreateNativeSourceBigWallNut255_41(Board*);
+bool NativeRollingActor269SuppressSourceCrush(const Plant*);
 Plant* CreateNativeRollingActor269Plant(Board*,uint16_t factoryKind,int column,int row);
 void NativeRollingActor269Started(Plant*); // Actual sound53(.5,1), optional RoofEntity.
 void NativeRollingActor269Entered(Plant*); // Sound54/55(.5,1), shake.02.

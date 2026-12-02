@@ -41,7 +41,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if((from==1425||from==1407)&&k==0)return true;
     if(from==1445&&k==0)return true;
     if(from==1484&&k==257)return true;
-    if(from==1471&&k==0)return true;
+    if((from==1271||from==1471)&&k==0)return true;
     if(from==1432&&k==7)return true;
     if(from==985&&k==204)return true;
     if((from==1168&&k==0)||(from==1165&&(k==15||k==97)))return true;

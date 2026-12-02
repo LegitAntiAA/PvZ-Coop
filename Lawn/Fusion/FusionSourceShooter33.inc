@@ -78,6 +78,17 @@ bool Shooter33BloverInterval41(Plant*p)
  return std::isfinite(s.shootSpeed)&&s.shootSpeed>0;
 }
 #include "FusionSourceCherryUltimate901_41.inc"
+Projectile* CreateNativeSourcePeaNut2_41(Plant*p,int raw,float x,float y,int maxHits)
+{
+ const auto*d=GetNativePlantData(p);if(!Live(p)||!d||!EnsureNativeProjectileVisuals(p->mBoard,2))return nullptr;
+ NativeProjectileData shot;shot.kind=2;shot.damage=raw;shot.sourcePierceMaxHits41=maxHits;
+ if(!PrepareNativeProjectileSource41(shot,d->kind,10)||!MarkNativeSourceCapturedAttack41(shot,p)||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_STRAIGHT))return nullptr;
+ auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
+ q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mVelZ=0;
+ q->mAccZ=float(9.8*GetNativeFusionPixelsY(p->mBoard)*.0001);q->mVelX=float(2.4*kFusionBasePixelsX*.01);q->mVelY=0;
+ q->mShadowY=y+float(.7*GetNativeFusionPixelsY(p->mBoard));q->mRotation=q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+ if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
+}
 Projectile* Shooter33Shoot1_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
@@ -105,16 +116,15 @@ Projectile* Shooter33Shoot1_41(Plant*p)
  if(kind==1443||kind==5001){const auto*c=GetNativeContext(p->mBoard);const bool weak=c&&c->sourceMagicSnowUpgrade41;
   const int multiplier=weak?6:1;if(raw>(std::numeric_limits<int>::max)()/multiplier)return nullptr;raw*=multiplier;shot.sourceAttributeCount41=weak?6:4;
   shot.sourceParentId41=p->mNetId;shot.sourceParentToken41=d->instanceToken;}
+ if(way==10){auto*q=CreateNativeSourcePeaNut2_41(p,raw,x,y,maxHits);
+  if(owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);return q;}
  shot.damage=raw;
  if(!PrepareNativeProjectileSource41(shot,kind,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
  if(maxHits)shot.sourcePierceMaxHits41=maxHits;
  if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_STRAIGHT))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mVelZ=q->mAccZ=0;
- q->mVelX=float((way==10?2.4:6)*kFusionBasePixelsX*.01);q->mVelY=0;q->mShadowY=y+float(.7*GetNativeFusionPixelsY(p->mBoard));q->mRotation=q->mRotationSpeed=0;
- if(way==10){
-  // Source RollingUpdate's landing plane is sampled from its real Shadow.
-  q->mAccZ=float(9.8*GetNativeFusionPixelsY(p->mBoard)*.0001);}
+ q->mVelX=float(6*kFusionBasePixelsX*.01);q->mVelY=0;q->mShadowY=y+float(.7*GetNativeFusionPixelsY(p->mBoard));q->mRotation=q->mRotationSpeed=0;
  q->mX=int(q->mPosX);q->mY=int(q->mPosY+q->mPosZ);
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}
  if(kind==1443||kind==5001)(void)RandRangeFloat(0.f,1.f); // Actual RNG call; ordinary shootingLevel remains source CLR zero.

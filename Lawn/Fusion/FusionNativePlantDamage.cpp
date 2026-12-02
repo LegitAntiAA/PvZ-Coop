@@ -1,4 +1,5 @@
 #include "FusionNativeBamboo41.h"
+#include "FusionSourceSwordShield1467_41Rules.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionSourceCherryRunner41Rules.h"
@@ -434,6 +435,9 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41)if(auto*d=GetNativePlantData(p);d&&d->kind==1467&&FusionUsesSource41Plant(1467)&&BoundPlantDamage41(p)&&d->sourceAttributeCount41>0){
+        --d->sourceAttributeCount41;damage=SourceSwordShield1467Damage41(damage);
+    }
     // HypnoPumpkin's override runs before Plant.TakeDamage's IronCurtain/limit.
     if(PrefixNativeSourceHypnoPumpkinDamage41(p,damage))return true;
     if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==901||d->kind==1005||d->kind==3000)&&sourceType==15)return true;

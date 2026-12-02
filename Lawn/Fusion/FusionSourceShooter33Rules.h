@@ -121,7 +121,7 @@ inline bool StepSourceShooter33Timeline41(uint16_t kind,SourceAttackTimeline41&t
  float speed,float shootSpeed,float dt,float&advanced,unsigned&emissions)
 {return StepSourceShooter33Timeline41(kind,t,events,speed,shootSpeed,dt,advanced,emissions,nullptr);}
 inline bool SourceShooter33ProjectileOrigin41(int from,uint16_t kind)
-{const auto*p=from>=0?FindSourceShooter33Profile41(uint16_t(from)):nullptr;return p&&(p->payload==kind||from==987&&kind==208);}
+{if(from==1423&&kind==2)return true;const auto*p=from>=0?FindSourceShooter33Profile41(uint16_t(from)):nullptr;return p&&(p->payload==kind||from==987&&kind==208);}
 inline int SourceShooter33Crack41(int hp,int maximum)
 {
  const float health=float(hp),max=float(maximum),upper=(max+max)/3.f,lower=max/3.f;

@@ -148,6 +148,7 @@ bool TryGetNativeSourceLimitDamage41(const Plant* p,int& limit)
  case 931:case 310:limit=1000;return true;
  case 1129:case 1151:limit=p->mPlantMaxHealth;return true;
  case 1266:case 1013:limit=p->mPlantMaxHealth/3;return true;
+ case 1423:limit=p->mPlantMaxHealth/4;return true;
  default:return false; // Actual base Plant.get_LimDamage is INT_MAX.
  }
 }

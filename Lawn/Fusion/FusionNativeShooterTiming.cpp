@@ -94,6 +94,7 @@ struct Attack41Key
     }
 };
 }
+#include "FusionSourcePlantDamageAlias41.inc"
 bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,float actualInitialCountdown)
 {
     if(!Attack41Current(p,true))return false;auto* d=GetNativePlantData(p);
@@ -137,7 +138,7 @@ bool SetNativeSourceAttackModifier27_41(Plant* p,float value)
     if(!Attack41Current(p,true))return false;auto*d=GetNativePlantData(p);
     if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
     d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;Attack41Key key(p);auto next=d->sourceAttack41;
-    if(!TrySetSourcePlantAttackModifier27_41(next,value))return false;auto*current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+    return PrepareSourceDictionaryWrite41(key,next)&&TrySetSourcePlantAttackModifier27_41(next,value)&&CommitSourceModifier41(key,std::move(next),true);
 }
 bool GrowNativeSourceSeaShroom41(Plant* p)
 {
@@ -164,22 +165,17 @@ bool SourceModifierOwner41(Plant* p)
     if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
     return NativePlantSourceAttack41Valid(*GetNativePlantData(p));
 }
-bool CommitSourceModifier41(const Attack41Key& key,SourcePlantAttack41State&& state)
-{
-    auto*current=key.Resolve();if(!current)return false;auto candidate=*current;candidate.sourceAttack41=std::move(state);
-    if(!NativePlantSourceAttack41Valid(candidate))return false;current->sourceAttack41=std::move(candidate.sourceAttack41);return true;
-}
 }
 bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=0&&key!=15&&key!=19&&key!=20&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
-    return TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next));
+    if((key!=0&&key!=15&&key!=19&&key!=20&&key!=53&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    return PrepareSourceDictionaryWrite41(owner,next)&&TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next),true);
 }
 bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)
 {
     if((key!=0&&key!=15&&key!=20&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||!std::isfinite(seconds)||
        (stack&&(seconds<0||double(seconds*1000.f)>=2147483648.))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
-    return TryModifyTempSourcePlantDamage41(next,key,value,seconds,stack,p->mBoard->mMainCounter)&&CommitSourceModifier41(owner,std::move(next));
+    return PrepareSourceDictionaryWrite41(owner,next)&&TryModifyTempSourcePlantDamage41(next,key,value,seconds,stack,p->mBoard->mMainCounter)&&CommitSourceModifier41(owner,std::move(next),true);
 }
 bool CanSetNativeSourcePortalBalloon102_41(Plant* p)
 {
@@ -188,6 +184,7 @@ bool CanSetNativeSourcePortalBalloon102_41(Plant* p)
   const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats||
    !TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,def->damage,0,0,next))return false;
  }
+ if(next.portalBalloonRemaining102==0&&next.baseDamage&&!PrepareSourceDictionaryWrite41(Attack41Key(p),next))return false;
  if(!TrySetSourcePortalBalloon102_41(next))return false;auto candidate=*d;candidate.sourceAttack41=std::move(next);
  return NativePlantSourceAttack41Valid(candidate);
 }
@@ -195,7 +192,8 @@ bool SetNativeSourcePortalBalloon102_41(Plant* p)
 {
  if(!CanSetNativeSourcePortalBalloon102_41(p)||!SourceModifierOwner41(p))return false;
  Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
- return TrySetSourcePortalBalloon102_41(next)&&CommitSourceModifier41(owner,std::move(next));
+ const bool write=next.portalBalloonRemaining102==0&&next.baseDamage!=0;
+ return (!write||PrepareSourceDictionaryWrite41(owner,next))&&TrySetSourcePortalBalloon102_41(next)&&CommitSourceModifier41(owner,std::move(next),write);
 }
 bool HasNativeSourcePortalBalloon102_41(const Plant* p)
 {const auto*d=GetNativePlantData(p);return d&&d->sourceAttack41.portalBalloonRemaining102>0;}
@@ -204,11 +202,13 @@ void UpdateNativeSourcePlantDamageModifiers41(Board* board)
     if(!board||!board->mApp||board->mApp->mBoard!=board||board->mApp->NetIsClient()||!IsNativeFusionBoard(board)||board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING)return;
     // The real DataArray contains live Glove originals as well as ordinary
     // on-board plants. No per-controller/Animator eligibility gates a UniTask.
-    Plant* p=nullptr;while(board->IteratePlants(p)){
+    Plant* p=nullptr;while(board->mPlants.IterateNext(p)){
         if(!Attack41Current(p,true))continue;auto*d=GetNativePlantData(p);
         if((d->sourceAttack41.tempDamage41.empty()&&d->sourceAttack41.portalBalloonRemaining102==0)||!NativePlantSourceAttack41Valid(*d))continue;
-        Attack41Key owner(p);auto next=d->sourceAttack41;
-        if(TryStepSourcePortalBalloon102_41(next,.01f)&&TryStepSourceTempPlantDamage41(next,.01f,board->mMainCounter))(void)CommitSourceModifier41(owner,std::move(next));
+        Attack41Key owner(p);auto next=d->sourceAttack41;if(!PrepareSourceDictionaryWrite41(owner,next))continue;
+        bool tempWrite=false;const bool portalWrite=next.baseDamage!=0&&next.portalBalloonRemaining102>0&&next.portalBalloonRemaining102<=.01f;
+        if(TryStepSourcePortalBalloon102_41(next,.01f)&&TryStepSourceTempPlantDamage41(next,.01f,board->mMainCounter,&tempWrite))
+            (void)CommitSourceModifier41(owner,std::move(next),portalWrite||tempWrite);
     }
 }
 bool SetNativeSourceImitateWheat18_41(Plant* p,int32_t count)
@@ -218,8 +218,7 @@ bool SetNativeSourceImitateWheat18_41(Plant* p,int32_t count)
        !InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
     d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
     Attack41Key key(p);auto next=d->sourceAttack41;
-    if(!TrySetSourceImitateWheat18_41(next,count))return false;
-    auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(next);return true;
+    return PrepareSourceDictionaryWrite41(key,next)&&TrySetSourceImitateWheat18_41(next,count)&&CommitSourceModifier41(key,std::move(next),true);
 }
 bool PrepareNativeSource930Shot41(Plant* p,SourceAttackEmission41& out)
 {
@@ -261,8 +260,7 @@ bool AddNativeSourceJalaCornLease41(Plant* p,float sourceSeconds)
     auto* d=GetNativePlantData(p);uint32_t tags=0;
     if(!NativePlantSourceAttack41Valid(*d)||!TryGetNativeSourcePlantTags41(p,tags)||(tags&(1u<<18))==0)return false;
     Attack41Key key(p);auto state=d->sourceAttack41;
-    if(!TryAddSourceJalaCornLease41(state,sourceSeconds))return false;auto* current=key.Resolve();if(!current)return false;
-    current->sourceAttack41=std::move(state);return true;
+    return PrepareSourceDictionaryWrite41(key,state)&&TryAddSourceJalaCornLease41(state,sourceSeconds)&&CommitSourceModifier41(key,std::move(state),true);
 }
 bool AddNativeSourceSunRepairLease31_41(Plant* p)
 {
@@ -271,16 +269,15 @@ bool AddNativeSourceSunRepairLease31_41(Plant* p)
        !InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
     d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
     Attack41Key key(p);auto state=d->sourceAttack41;
-    if(!TryAddSourceSunRepairLease31_41(state))return false;auto* current=key.Resolve();if(!current)return false;
-    current->sourceAttack41=std::move(state);return true;
+    return PrepareSourceDictionaryWrite41(key,state)&&TryAddSourceSunRepairLease31_41(state)&&CommitSourceModifier41(key,std::move(state),true);
 }
 bool StepNativeSourceAttack41(Plant* p,float sourceDelta,float resolvedWorkSpeed,bool advanceCountdown)
 {
     if(!Attack41Current(p,true))return false;
     auto* d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;
     Attack41Key key(p);auto state=d->sourceAttack41;
-    if(!TryStepSourcePlantAttack41(state,sourceDelta,resolvedWorkSpeed,advanceCountdown))return false;
-    auto* current=key.Resolve();if(!current)return false;current->sourceAttack41=std::move(state);return true;
+    if(!PrepareSourceDictionaryWrite41(key,state))return false;bool write=false;
+    return TryStepSourcePlantAttack41(state,sourceDelta,resolvedWorkSpeed,advanceCountdown,&write)&&CommitSourceModifier41(key,std::move(state),write);
 }
 
 
