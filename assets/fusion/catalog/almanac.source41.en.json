@@ -1205,6 +1205,14 @@
       "sourceFieldsSha256": "94204ff49afdf573cf7fc064a7fa11daea6a147787855178dfb084bbf8932a75"
     },
     {
+      "id": 1007,
+      "name": "Peatato Mine",
+      "introduce": "<align=left><color=black>Peatato Mine may not have eyes, but he has his own special way of sensing zombies. \"I feel it…\" he murmured, \"The zombies are getting closer… closer… closer…\" Peatato Mine's heartbeat quickened, and so did his firing speed. Faster, faster… until, with a \"bang,\" Peatato Mine exploded into a burst of potato-flavored fireworks.</color>",
+      "info": "Peatato Mine speeds up his attack rate when zombies get near, and can even fire before being armed!\n\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Fusion returns 50 Sun.\n<color=black>•</color> Attacks faster as zombies get closer, with a minimum attack interval of 0.5s. Upon exploding, deals 1800 damage to zombies in a small radius and releases 36 projectiles in all directions.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Potato Mine</color>\n",
+      "sourceFieldsSha256": "4c1982d0f7a222be2d150ba4fea9571a8fa707b2796bf3a64d497f2839716ba8"
+    },
+    {
       "id": 1008,
       "name": "Cherrypeater",
       "info": "Cherrypeater can fire two cherries at a time.\n\n<color=black>Damage: </color><color=#8B0000>40×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Tap to auto-fuse with a free Peashooter 15s after planting.</color>",

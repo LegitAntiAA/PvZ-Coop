@@ -44,6 +44,12 @@ bool ApplyNativeReactiveBlast41(Plant*);
 bool TryActivateNativeSourceBombSkill41(Plant*);
 bool TryActivateNativeSourceGoldIce41(Plant*);
 void UpdateNativeSourceSuperHypnoTransform41(Zombie*);
+struct SourceDelayedAction41;
+struct SourceAttackTimelinePose41;
+void ResumeNativeSourcePeaMine1007Rise41(Board*,const SourceDelayedAction41&);
+bool CrashedNativeSourcePeaMine1007_41(Plant*);
+void NativeSourcePeaMine1007Removing41(Plant*,int reason);
+bool GetNativeSourcePeaMine1007Pose41(const Plant*,SourceAttackTimelinePose41&,bool secondary);
 bool CrashedNativeSourceSeaMine41(Plant*);
 bool TryCrashedNativeSourceInstantBomb41(Plant*); // Root: after crush protection, before setting generic latch.
 bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);

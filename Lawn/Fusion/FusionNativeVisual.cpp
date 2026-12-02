@@ -905,7 +905,7 @@ PlantPackage{1137,"plant-source41-1137","portrait-source41-1137"},
 PlantPackage{1188,"plant-source41-1188","portrait-source41-1188"},
 PlantPackage{1172,"plant-source41-1172","portrait-source41-1172"},
 PlantPackage{1158,"plant-source41-1158","portrait-source41-1158"},
-PlantPackage{1007,"batch-1007","portrait-batch-1007"},
+PlantPackage{1007,"plant-source41-1007","portrait-source41-1007"},
 PlantPackage{919,"plant-source41-919","portrait-source41-919"},
 PlantPackage{902,"batch-902","portrait-batch-902"},
 PlantPackage{1103,"batch-1103","portrait-batch-1103"},
@@ -1153,7 +1153,11 @@ bool SourcePlantVisualGround377(Plant* plant,float& x,float& y)
     if(NativeSourcePlantwalker41Ground(plant,x,y))return true;
     if (!plant->GetShadowCenter(x,y)) return false;
     y -= SourceUnderlayerCarrierHeight377(plant);
-    if(NativeSource41PotRaisesPlant(plant))
+    if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)){
+        if(plant->mSeedType!=SEED_FLOWERPOT&&plant->mSeedType!=SEED_LILYPAD&&!plant->mSquished)
+            if(auto*pot=plant->mBoard->GetFlowerPotAt(plant->mPlantCol,plant->mRow);pot&&!pot->mSquished)y-=PlantFlowerPotHeightOffset(plant->mSeedType,1.f);
+        y-=d->sourcePotRootLift41*float(GetNativeFusionPixelsY(plant->mBoard));
+    }else if(NativeSource41PotRaisesPlant(plant))
     {y-=PlantFlowerPotHeightOffset(plant->mSeedType,1.f);y-=.1f*float(GetNativeFusionPixelsY(plant->mBoard));}
     return true;
 }
@@ -1202,6 +1206,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if(FusionUsesSource41Plant(kind)&&kind==939){pending.push_back(901);AddProjectileNeed(needs,3);}
         if(FusionUsesSource41Plant(kind)&&kind==1302)AddProjectileNeed(needs,9);
         if(FusionUsesSource41Plant(kind)&&SourceDirectShooterTail8Kind41(kind))AddProjectileNeed(needs,kind==1175?9:0);
+        if(FusionUsesSource41Plant(kind)&&kind==1007)AddProjectileNeed(needs,7);
         if(FusionUsesSource41Plant(kind)&&kind==235){AddProjectileNeed(needs,130);AddProjectileNeed(needs,131);}
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
@@ -2530,6 +2535,8 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
             if(!LawnNet::NetSourceSound284Ready(mImpl->app,140)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||
                (kind==1272&&!EnsureNativeSourceNuclearDoom41(mImpl->app->mBoard,1)))throw std::runtime_error("Source41 Sniper leaves resource unavailable");
         }
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&kind==1007)
+            for(uint16_t sound:{uint16_t(3),uint16_t(4),uint16_t(47),uint16_t(48)})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source PeaMine sound unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSeaMine41Kind(kind))
             if(!LawnNet::NetSourceSound284Ready(mImpl->app,56))throw std::runtime_error("Source SeaMine growth sound unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceTumble41Kind(kind)){
@@ -3158,7 +3165,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1007&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3166,6 +3173,16 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.shootSpeed=1; // Cursor already integrated actual last-written ShootSpeed.
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(data->kind==1007&&FusionUsesSource41Plant(1007)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourcePeaMine1007Pose41(plant,phase,false))return false;
+        out.options.baseBlend.reset();out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        if(!GetNativeSourcePeaMine1007Pose41(plant,phase,true))return false;
+        if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};
+            if(phase.outgoing&&phase.state)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+            else if(data->sourcePeaMine1007_41.secondary.blending)layer.weight*=phase.state?phase.incomingWeight:1.f-phase.incomingWeight;
+            out.options.extraStates.push_back(std::move(layer));}
     }
     if(data->sourceAttack41.timeline.ready&&SourceDirectShooterTail8Kind41(data->kind)&&FusionUsesSource41Plant(data->kind)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceDirectTail8Pose41(plant,phase,false))return false;

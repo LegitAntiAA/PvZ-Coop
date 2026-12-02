@@ -18,6 +18,9 @@ class Zombie;
 
 namespace LawnFusion
 {
+struct NativePlant41Key;
+Projectile* EmitNativeSourcePeaMine1007Shot41(const NativePlant41Key&,int raw,float x,float y,float angle,uint8_t way,bool allocated=false);
+bool NativeSourcePeaMine1007Shootable41(Plant*);
 Projectile* CreateNativeSourceThreeSpikeShot41(Plant*,float x,float y,int row,uint8_t way);
 struct SourceAttackTimelinePose41;
 bool IsNativeSourceShooter33Plant41(const Plant*);

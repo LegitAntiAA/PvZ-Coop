@@ -56,14 +56,19 @@ bool CollidePotatoPea7_41(Projectile*p)
   if(PotatoPea7Target41(p,z)&&Shooter33Touches41(p,z)){PotatoPea7Hit41(p,z);return true;}}
  return true;
 }
-Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous,int row=-1,float speed=6.f)
+Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous,int row=-1,float speed=6.f,const NativePlant41Key*allocatedOwner=nullptr)
 {
- const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368)||!Host(p)||p->mDead||!p->mIsOnBoard||raw<0||
-  (d->kind==1432?(way!=0&&way!=5):(way!=0&&way!=2&&way!=5&&way!=6))||!std::isfinite(speed)||
+ const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368&&d->kind!=1007)||!Host(p)||
+  ((!allocatedOwner)&&(p->mDead||!p->mIsOnBoard))||raw<0||
+  (d->kind==368?(way!=0&&way!=2&&way!=5&&way!=6):(way!=0&&way!=5))||!std::isfinite(speed)||
   !EnsureNativeProjectileVisuals(p->mBoard,7))return nullptr;
+ if(allocatedOwner){NativePlant41Facts facts;if(d->kind!=1007||allocatedOwner->kind!=1007||
+   !TryReadNativePlant41(*allocatedOwner,facts)||allocatedOwner->board!=p->mBoard||
+   allocatedOwner->fullUid!=p->mBoard->mPlants.DataArrayGetID(p)||allocatedOwner->instanceToken!=d->instanceToken)return nullptr;}
  if(row<0)row=p->mRow;if(row>=GetNativeFusionRowCount(p->mBoard))return nullptr;
  NativeProjectileData shot;shot.kind=7;shot.damage=raw;
- if(!PrepareNativeProjectileSource41(shot,anonymous?-1:int(d->kind),way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
+ if(!PrepareNativeProjectileSource41(shot,anonymous?-1:int(d->kind),way)||
+  !(allocatedOwner?MarkNativeSourceCapturedAttackAllocated41(shot,*allocatedOwner):MarkNativeSourceCapturedAttack41(shot,p)))return nullptr;
  shot.sourceNormalSpeed41=speed;
  const auto motion=way==5?MOTION_STAR:way==2?MOTION_THREEPEATER:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_PEA);if(!q)return nullptr;
@@ -76,3 +81,12 @@ Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_
  GetNativeContext(p->mBoard)->sourceFlatShootingFloat41[p->mBoard->mProjectiles.DataArrayGetID(q)]=.3f;return q;
 }
 }
+Projectile* EmitNativeSourcePeaMine1007Shot41(const NativePlant41Key&key,int raw,float x,float y,float angle,uint8_t way,bool allocated)
+{
+ NativePlant41Facts facts;if(key.kind!=1007||!FusionUsesSource41Plant(1007)||!TryReadNativePlant41(key,facts)||
+  !NativeSourcePlantDamage41WorldSupported(key.board))return nullptr;
+ auto*p=key.board->mPlants.DataArrayTryToGet(key.fullUid);
+ return EmitPotatoPea7_41(p,raw,x,y,angle,way,false,-1,6.f,allocated?&key:nullptr);
+}
+bool NativeSourcePeaMine1007Shootable41(Plant*p)
+{const auto*d=GetNativePlantData(p);return p&&d&&d->kind==1007&&FusionUsesSource41Plant(1007)&&Host(p)&&!p->mDead&&Shooter33BaseShootable41(p);}

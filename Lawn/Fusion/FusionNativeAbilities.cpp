@@ -1,3 +1,4 @@
+#include "FusionNativePotMove41.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeSpruce41.h"
@@ -277,9 +278,14 @@ void NativePlantInitialized(Plant* plant)
     NativePlantInitializedController41(plant);
     if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return;auto*p=b->mPlants.DataArrayTryToGet(uid);auto*d=GetNativePlantData(p);
     if(!p||p->mDead||p->mNetGhost||app->NetIsClient()||!d||d->instanceToken!=token||!FusionUsesSource41Plant(d->kind)||
-       d->sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound)return;
-    if(d->kind==1199)(void)InitializeNativeSourceDoomTorch41(p);
-    (void)InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0);
+       !p->mIsOnBoard)return;
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound){
+        if(d->kind==1199)(void)InitializeNativeSourceDoomTorch41(p);
+        (void)InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0);
+    }
+    // Source SetPlant invokes virtual OnCreate after its initial countdown RNG.
+    // PotEffects writes actual interval/butterP/melonSputter, preserving clocks.
+    if(!InitializeNativeSourcePotEffects41(p))LawnNet::NetTrace("Fusion source PotEffects OnCreate unavailable id=%u kind=%u",p->mNetId,d->kind);
 }
 
 void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery41,bool real41)
@@ -331,7 +337,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.
-    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
+    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

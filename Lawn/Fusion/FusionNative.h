@@ -1,8 +1,10 @@
 #include "FusionSourcePlantShootEvent41Rules.h"
+#include "FusionSourcePotMove41Rules.h"
 #include "FusionSourceShooter33Rules.h"
 #include "FusionSourceLanternPea41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceSea960_41Rules.h"
+#include "FusionSourcePeaMine1007State41.h"
 #include "FusionSourcePlantwalker41Rules.h"
 #include "FusionSourceSniperLeaves41State.h"
 #include "FusionSourceSniperLeaves41Rules.h"
@@ -231,6 +233,8 @@ struct NativePlantData
     FusionWorld269Reference sourceTargetPlant41,sourceJalapuff41; // Actual independent990 owner/victim Unity references.
     SourceJalaPuff41Shield sourceJalaPuffShield41; // Actual persistent50Hz shield transform, distinct from current target pose.
     std::vector<uint16_t> disable363; // Source timed TryBeDisable/Active refcount stack, tail preserves aggregate order.
+    int32_t sourceButterP41=4;bool sourceMelonSputter41=false; // Actual Plant+140/+21B, including Pot.UniqueEffect writes.
+    float sourcePotRootLift41=0; // Actual f32 Transform.y pot displacement; independent from authored model TRS.
     bool ultimateMelonPot370 = false; //914 source UniqueEffect latches WithMelonPot after ExtraShoot.
     int32_t sourceSnapshotHealth41=0,sourceSnapshotMaximum41=0; // Wire-only capture of actual Plant Int32 HP; zero before capture.
     uint16_t sourceAbilityCooldown41=0; // Snapshot mirror of actual native activation cooldown, never a second clock.
@@ -283,6 +287,7 @@ struct NativePlantData
     SourceDirectShooterTail8_41State sourceDirectShooterTail8_41;
     SourcePlantwalker41State sourcePlantwalker41;
     SourceSeaMine41State sourceSeaMine41;
+    SourcePeaMine1007State41 sourcePeaMine1007_41;
     SourceWinterMelon957State sourceWinterMelon95741;
     SourcePortalPea41State sourcePortalPea41;
     SourceLichen41State sourceLichen41;
@@ -388,6 +393,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (d.sourceAttack41.timeline.ready?!SourceDirectShooterTail8SideValid41(d.kind,d.sourceDirectShooterTail8_41):!SourceDirectShooterTail8SecondaryFresh41(d.sourceDirectShooterTail8_41)))return false;
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(!SourceSeaMine41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaMine41))return false;
+    if(!SourcePeaMine1007FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaMine1007_41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==309&&
        (d.sourceAttack41.timeline.ready?!SourceSniperLeaves309SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==946&&
@@ -412,6 +418,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!std::isfinite(d.sourceSideOutgoing1271_41)||d.sourceSideOutgoing1271_41<0||d.sourceSideOutgoing1271_41>2||
        !std::isfinite(d.sourceSideFade1271_41)||d.sourceSideFade1271_41<0||d.sourceSideFade1271_41>=.25f||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=1271)&&(d.sourceSideOutgoing1271_41||d.sourceSideFade1271_41)))return false;
+    if(!std::isfinite(d.sourcePotRootLift41)||(d.sourceButterP41!=2&&d.sourceButterP41!=4)||
+       (!FusionUsesSource41Plant(d.kind)&&(d.sourceButterP41!=4||d.sourceMelonSputter41||d.sourcePotRootLift41!=0)))return false;
     if(!SourcePlantAttack41StateValid(s))return false;
     if(!std::isfinite(d.sourceGatlingTimer41)||d.sourceGatlingTimer41<0||d.sourceGatlingTimer41>5||
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=985&&d.kind!=1407&&d.kind!=1271&&d.kind!=1423&&d.kind!=1432&&d.kind!=1471))&&d.sourceGatlingTimer41!=0))return false;
@@ -496,6 +504,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         (d.kind==359?(d.batchMode==0||d.batchMode==34):d.kind==360?(d.batchMode==0||d.batchMode==15):d.kind==367?(d.batchMode==0||d.batchMode==32):d.kind==356?(d.batchMode==0||d.batchMode==22):d.kind==357?(d.batchMode==0||d.batchMode==11):d.kind==368?(d.batchMode>=29&&d.batchMode<=31):d.batchMode==0);
     if(s.policy==SourcePlantAttack41Policy::Thrower)return SourceThrower41TimelineExactValid(d.kind,s)&&
         !s.shootSpeedWritten&&!s.selfSpeedPresent&&!s.timeline.nearZombie;
+    if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);
+    if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
+        SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&
+        !s.selfSpeed&&!s.countdown&&!s.timeline.ready&&SourceAttackTimeline41Valid(SourcePlantAttack41Policy::Unbound,s.timeline);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant)return d.kind==1350&&SourceShooterParent41Fresh(s.parent)&&
         !s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&(s.timeline.ready?SourcePumpkinTimeline41Valid(d.kind,s.timeline,d.batchShotCount):true);
     if(SourceDoomShooter41MainKind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&(d.kind==1194?d.batchShotCount<=60:d.kind==1440?d.batchShotCount==0:d.batchShotCount<16);

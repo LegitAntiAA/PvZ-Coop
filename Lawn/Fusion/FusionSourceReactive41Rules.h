@@ -5,7 +5,7 @@
 #include <cmath>
 #include <cstdint>
 namespace LawnFusion {
-inline bool SourceMine41Kind(uint16_t k) {return k==4||k==1009||k==1231||k==1422||SourceSeaMine41Kind(k);}
+inline bool SourceMine41Kind(uint16_t k) {return k==4||k==1007||k==1009||k==1231||k==1422||SourceSeaMine41Kind(k);}
 inline bool SourceMine41ProducerKind(uint16_t k) {return k==1009;}
 inline bool SourceUltimateIceDoom41PhaseValid(int stage,uint8_t mode,uint32_t events,uint16_t column,uint16_t row,float seconds,int columns,int rows) {
  return stage>=0&&stage<=2&&(mode==0||mode==5)&&events<2&&column<columns&&row<rows&&

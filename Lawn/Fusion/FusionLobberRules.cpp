@@ -286,11 +286,12 @@ bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pi
 float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode)
 {if(shootingMode||pot!=1112)return original;if(kind==1375||kind==1378)return 2.f;if(kind==1439)return 1.5f;if(kind==1491)return .67f;
  if(kind==1126)return 3.33f;if(kind==1399)return 10.f;if(kind==1398)return 2.f;
- return kind==26||kind==1111||kind==1118||kind==1281||kind==1489||kind==1490?2.f:original;}
+ if(kind==1111)return 3.3f;
+ return kind==26||kind==1113||kind==1118||kind==1124||kind==1134||kind==1135||kind==1281||kind==1489||kind==1490?2.f:original;}
 int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)
-{return kind==28||kind==1376||kind==1117||kind==1121||kind==1209||kind==1211||kind==1400||kind==1434||kind==1203||kind==1210||kind==1363||kind==1411?(pot==1114?2:4):0;}
+{return kind==28||kind==1376||kind==1113||kind==1117||kind==1121||kind==1126||kind==1138||kind==1139||kind==1209||kind==1211||kind==1400||kind==1434||kind==1203||kind==1210||kind==1363||kind==1411?(pot==1114?2:4):0;}
 bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot)
-{return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1149||kind==1314||kind==1315||kind==1316||kind==1433||kind==1126||kind==1196||kind==1408||kind==957);}
+{return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1124||kind==1141||kind==1142||kind==1343||kind==1149||kind==1314||kind==1315||kind==1316||kind==1433||kind==1126||kind==1196||kind==1408||kind==957);}
 const FusionShooterTimingProfile* FindFusionExtendedLobberTimingProfile(uint16_t kind,const char* state)
 {if(kind==934)return FindFusionSolar269Timing(state);if(state)for(const auto& row:extendedTiming)if(row.kind==kind&&!std::strcmp(state,row.visualState))return &row;return nullptr;}
 const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind)

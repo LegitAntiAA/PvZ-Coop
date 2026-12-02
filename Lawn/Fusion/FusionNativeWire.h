@@ -25,7 +25,10 @@ inline bool NativeSnapshotPlantSourceAttack41Valid(const NativePlantData& data)
     // record must already support client adoption before the raw body changes.
     return NativePlantSourceAttack41Valid(data)&&
         (data.sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||
-            ((data.sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly||data.sourceAttack41.timeline.ready)&&data.sourceDamage41.ready&&data.sourceTagsReady41));
+            ((data.sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly||
+                (FusionUsesSource41Plant(data.kind)&&SourcePotPlainLobber41Kind(data.kind)&&
+                 data.sourceAttack41.policy==SourcePlantAttack41Policy::PlainPlant&&!data.sourceAttack41.timeline.ready)||
+                data.sourceAttack41.timeline.ready)&&data.sourceDamage41.ready&&data.sourceTagsReady41));
 }
 
 // Capture the real host native clock only after its full-generation identity

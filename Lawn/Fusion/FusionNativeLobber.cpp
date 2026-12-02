@@ -1,3 +1,4 @@
+#include "FusionNativePotMove41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionSourceWinterMelon41Rules.h"
@@ -85,7 +86,7 @@ float LobberInterval(Plant* plant,float original)
 {
     const auto kind=GetNativePlantData(plant)->kind;
     return FusionUsesSource41Plant(kind)&&FusionSource41LobberPlant(kind)?
-        FusionSource41LobberInterval(kind,GetNativeDefenderPotKind(plant),original):GetNativeDefenderLobberInterval(plant,original);
+        GetNativeSourceLobberInterval41(plant,original):GetNativeDefenderLobberInterval(plant,original);
 }
 bool LivePlant(Plant* plant)
 { return IsNativeLobber(plant) && Host(plant) && !plant->mDead && plant->mIsOnBoard && plant->mPlantHealth > 0; }
@@ -387,7 +388,7 @@ void BeginNativeLobberShot(Plant* plant, Zombie* target)
     const auto rect = TargetRect(target);
     if (!timing || rect.width <= 0 || rect.height <= 0) return;
     const int denominator=FusionUsesSource41Plant(data->kind)&&FusionSource41LobberPlant(data->kind)?
-        FusionSource41LobberCornDenominator(data->kind,GetNativeDefenderPotKind(plant)):
+        GetNativeSourceCornDenominator41(plant,FusionSource41LobberCornDenominator(data->kind,0xffff)):
         GetNativeDefenderCornDenominator(plant,CornDenominator(data->kind));
     if (denominator)
     {
@@ -623,7 +624,7 @@ bool FireNativeLobberProjectile(Plant* plant)
             live->sourceMelonFumeTimer41=0;
         }
         auto* born=GetNativeProjectileData(projectile);if(!born)return true;
-        born->melonEnhanced=!profile->alternate&&FusionSource41LobberMelonEnhanced(plantKind,GetNativeDefenderPotKind(plant));
+        born->melonEnhanced=!profile->alternate&&GetNativeSourceMelonSputter41(plant);
         if(plantKind==1126){
             // UniqueEffect627060 captures live butterP (2 or4 from actual Pot)
             // in the existing child chance projection; no Source/legacy alias.
@@ -647,7 +648,7 @@ bool FireNativeLobberProjectile(Plant* plant)
         if(RandRangeInt(0,99)<42)plant->mLaunchCounter=11;
     }
     bullet.melonEnhanced = traits->splash && (source41?
-        FusionSource41LobberMelonEnhanced(data->kind,GetNativeDefenderPotKind(plant)):GetNativeDefenderMelonEnhanced(plant)); // Source trait captured on emission, not impact.
+        GetNativeSourceMelonSputter41(plant):GetNativeDefenderMelonEnhanced(plant)); // Source trait captured on emission, not impact.
     projectile->mMotionType = MOTION_LOBBED;
     if (!AttachNativeTravelProjectile369(plant,projectile,bullet)) { projectile->Die(); return true; }
     if(aim.targetPlant)context->lobberPlantTargets[plant->mBoard->mProjectiles.DataArrayGetID(projectile)]=aim.targetGeneration;

@@ -469,11 +469,13 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourcePuffJala41.inc"
 #include "FusionSourcePlantwalker41.inc"
 #include "FusionSourceSeaMine41.inc"
+#include "FusionSourcePeaMine1007_41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
- if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
+ if(!InitializeNativeSourceAttack41(p,GetNativePlantData(p)->kind==1007?SourcePlantAttack41Policy::PlainPlant:SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(d->kind==1007)return PeaMine1007Initialize41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
  if(d->kind==228)return InitializeNecroflame228_41(p);
@@ -530,6 +532,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==1007)return PeaMine1007Update41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);
  if(d->kind==1384)return UpdateSourcePuffJala41(p);

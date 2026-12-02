@@ -451,8 +451,9 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
          (data.sourceMovingWay41==5&&!data.specialType&&motion==MOTION_STAR)||(data.sourceMovingWay41==16&&data.specialType==15&&motion==MOTION_STAR))&&
         type==PROJECTILE_PEA&&!data.sourceBulletStatus41&&NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.sourceShootByZombie41&&
         !data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&!data.sourceParentId41&&!data.sourceParentToken41;
-    if(data.sourceRevision41&&data.kind==7)return (FusionUsesSource41Plant(1432)||FusionUsesSource41Plant(368))&&NativeProjectileSource41FieldsValid(data)&&data.sourceCapturedAttack41&&data.damage>=0&&
+    if(data.sourceRevision41&&data.kind==7)return (FusionUsesSource41Plant(1432)||FusionUsesSource41Plant(368)||FusionUsesSource41Plant(1007))&&NativeProjectileSource41FieldsValid(data)&&data.sourceCapturedAttack41&&data.damage>=0&&
         ((data.sourceFromType41==1432&&data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||
+         (data.sourceFromType41==1007&&FusionUsesSource41Plant(1007)&&((data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||(data.sourceMovingWay41==5&&motion==MOTION_STAR)))||
          (data.sourceFromType41==-1&&((data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||(data.sourceMovingWay41==5&&motion==MOTION_STAR)||
           (FusionUsesSource41Plant(368)&&((data.sourceMovingWay41==2&&motion==MOTION_THREEPEATER)||(data.sourceMovingWay41==6&&motion==MOTION_BACKWARDS))))))&&
         type==PROJECTILE_PEA&&!data.specialType&&!data.sourceBulletStatus41&&NativeNew268ProjectileExtrasClear(data)&&

@@ -1,3 +1,4 @@
+#include "FusionNativePotMove41.h"
 #include "FusionNativeAnimatorRoot41.h"
 #include "FusionNativeEquipment268.h"
 #include "FusionSourceBamboo41Rules.h"
@@ -291,6 +292,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 #include "FusionNativeCherryPot41.inc"
 #include "FusionNativePotBuff41.inc"
 #include "FusionNativeXXSPot22641.inc"
+#include "FusionNativePotMove41.inc"
 
 bool UpdateNativeSource41Defender(Plant* p)
 {
@@ -404,12 +406,14 @@ float GetNativeDefenderLobberInterval(Plant* plant, float original)
 int GetNativeDefenderCornDenominator(Plant* plant, int original)
 {
     const auto* data = GetNativePlantData(plant);
-    return data ? FusionDefenderCornDenominator(data->kind,GetNativeDefenderPotKind(plant),original) : original;
+    return data&&FusionUsesSource41Plant(data->kind)?GetNativeSourceCornDenominator41(plant,original):
+        data?FusionDefenderCornDenominator(data->kind,GetNativeDefenderPotKind(plant),original):original;
 }
 bool GetNativeDefenderMelonEnhanced(Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return data && (FusionDefenderMelonEnhanced(data->kind,GetNativeDefenderPotKind(plant))||NativeTravelUltimate370MelonEnhanced(plant));
+    return data&&(FusionUsesSource41Plant(data->kind)?GetNativeSourceMelonSputter41(plant):
+        FusionDefenderMelonEnhanced(data->kind,GetNativeDefenderPotKind(plant))||NativeTravelUltimate370MelonEnhanced(plant));
 }
 void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
 {

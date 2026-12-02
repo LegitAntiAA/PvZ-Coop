@@ -1,3 +1,4 @@
+#include "FusionNativePotMove41.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeLantern41.h"
 #include "FusionNativeDefender.h"
@@ -111,7 +112,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p->mBoard);if(!d||!c||!FusionUsesSource41Plant(d->kind))return;
  const auto uid=p->mBoard->mPlants.DataArrayGetID(p);if(!uid)return;
  std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
- (void)RefreshNativeSourceThrower8_41PotEffect(p);
+ (void)ApplyNativeSourcePotEffectsMoved41(p,originalColumn,originalRow);
  NativeSourceXXSPotMoved41(p,originalColumn,originalRow);
  (void)NativeSourceLantern41GridMoved(p,originalColumn,originalRow);
  NativeSourcePlantwalker41Moved(p);

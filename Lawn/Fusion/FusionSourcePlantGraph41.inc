@@ -171,9 +171,9 @@ bool AdvanceNativeSourcePlantGraphs41(const NativePlant41Key&owner,const SourceP
  FusionSourceGraph313TriggerMask all=0;for(unsigned i=0;i<count;++i)all|=consumed[i];
  auto*p=ResolveNativeAttributePlant41(owner);if(!p)return true;
  auto&main=GetNativePlantData(p)->sourceAttack41.timeline;
- if(all&FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot))main.shootQueued=false;
- for(unsigned i=0;i<count;++i){if(all&FusionSourceGraph313Trigger(profiles[i]->secondaryParameter)){
-   if(profiles[i]->secondaryParameter==FusionSourceGraph313Param::Shoot2)main.shoot2Queued=false;}
+ for(unsigned i=0;i<count;++i){
+  if(!profiles[i]->shootIsBool&&(all&FusionSourceGraph313Trigger(profiles[i]->primaryParameter)))main.shootQueued=false;
+  if(all&FusionSourceGraph313Trigger(profiles[i]->secondaryParameter))main.shoot2Queued=false;
   if(profiles[i]->consumeParameters&&!profiles[i]->consumeParameters(p,all))return false;}
  return true;
 }

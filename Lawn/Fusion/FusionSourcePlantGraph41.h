@@ -23,6 +23,7 @@ struct SourcePlantGraph41Profile {
  bool(*applyRootMotion)(Plant*,const SourceAttackTimeline41&,const SourceAttackTimeline41&,float)=nullptr;
  // Actual direct Animator.CrossFade pairs absent from serialized controller edges.
  bool(*externalFade)(SourceAttackPhase41 from,SourceAttackPhase41 to,float seconds)=nullptr;
+ FusionSourceGraph313Param primaryParameter=FusionSourceGraph313Param::Shoot; // Tail: real Block/Attack/etc queue without changing existing aggregates.
 };
 inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
 {for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
@@ -32,7 +33,7 @@ inline bool SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy polic
 {
  const auto phase=unsigned(t.phase),outgoing=unsigned(t.outgoing);
  const auto valid=[](unsigned value){return value>=17&&value<=30;};
- if((policy!=SourcePlantAttack41Policy::Shooter&&policy!=SourcePlantAttack41Policy::DamageOnly)||!t.ready||!valid(phase)||t.nearZombie||t.shotConsumed||
+ if((policy!=SourcePlantAttack41Policy::Shooter&&policy!=SourcePlantAttack41Policy::DamageOnly&&policy!=SourcePlantAttack41Policy::PlainPlant)||!t.ready||!valid(phase)||t.nearZombie||t.shotConsumed||
     !std::isfinite(t.seconds)||t.seconds<0)return false;
  if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;
  return valid(outgoing)&&std::isfinite(t.outgoingSeconds)&&t.outgoingSeconds>=0&&
@@ -68,7 +69,7 @@ inline FusionSourceGraph313Parameters SourcePlantGraph41Input(const SourcePlantG
 {
  FusionSourceGraph313Parameters input;input.speed=speed;
  if(p.shootIsBool)input.shooting=t.shootQueued;
- else if(t.shootQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
+ else if(t.shootQueued)input.triggers|=FusionSourceGraph313Trigger(p.primaryParameter);
  if(t.shoot2Queued)input.triggers|=FusionSourceGraph313Trigger(p.secondaryParameter);
  return input;
 }
@@ -89,7 +90,7 @@ inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAtta
   t.fadeElapsed=0;t.fadeDuration=edge.duration;events=old<<8;}
  else {SourcePlantGraph41ClearFade(t,events);events=0;}
  t.phase=p.phases[edge.target];t.loops=0;t.seconds=0;
- if(!p.shootIsBool&&(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot)))t.shootQueued=false;
+ if(!p.shootIsBool&&(consumed&FusionSourceGraph313Trigger(p.primaryParameter)))t.shootQueued=false;
  if(consumed&FusionSourceGraph313Trigger(p.secondaryParameter))t.shoot2Queued=false;
  return true;
 }
