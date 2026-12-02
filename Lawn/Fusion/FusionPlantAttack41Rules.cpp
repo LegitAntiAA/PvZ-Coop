@@ -9,7 +9,7 @@ namespace LawnFusion
 namespace
 {
 bool Mutable(const SourcePlantAttack41State& s)
-{return s.policy==SourcePlantAttack41Policy::GatlingDoom930||s.policy==SourcePlantAttack41Policy::PeaScaredy1425||s.policy==SourcePlantAttack41Policy::Thrower||s.policy==SourcePlantAttack41Policy::PlainPlant;}
+{return s.policy==SourcePlantAttack41Policy::GatlingDoom930||s.policy==SourcePlantAttack41Policy::PeaScaredy1425||s.policy==SourcePlantAttack41Policy::Thrower||s.policy==SourcePlantAttack41Policy::PlainPlant||s.policy==SourcePlantAttack41Policy::Shooter;}
 bool Finite(float x){return std::isfinite(x);}
 int SourceTruncate(float v)
 {
@@ -49,7 +49,7 @@ bool Finalize(SourcePlantAttack41State& next,SourcePlantAttack41State& out)
 }
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
 {
-    if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PlainPlant)||s.baseDamage<0||s.damage<0||
+    if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::Shooter)||s.baseDamage<0||s.damage<0||
        !Finite(s.portalBalloonRemaining102)||s.portalBalloonRemaining102<0||s.portalBalloonRemaining102>1||
        !Finite(s.cherryFastRemaining106)||s.cherryFastRemaining106<0||s.cherryFastRemaining106>5||!Finite(s.externalSpeed)||s.externalSpeed<-.750001f||s.externalSpeed>.000001f||!Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
        s.damageCount>s.damageEntries.size()||s.potSpeed41.size()>65535||s.tempDamage41.size()>65535||s.jalaRemaining.size()>65535||s.sunRepairRemaining31.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
@@ -60,7 +60,7 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
             std::all_of(s.damageEntries.begin(),s.damageEntries.end(),[](const auto& e){return !e.key&&e.value==0;})&&s.jalaRemaining.empty()&&s.sunRepairRemaining31.empty()&&s.tempDamage41.empty()&&s.potSpeed41.empty();
     if(Mutable(s)){if(s.interval<=0||(!s.baseDamage&&s.policy!=SourcePlantAttack41Policy::Thrower))return false;}
     else if(s.interval!=0||s.countdown!=0||s.selfSpeedPresent||s.selfSpeed!=0||s.shootSpeedWritten||s.shootSpeed!=0)return false;
-    if(s.shootSpeedWritten?s.shootSpeed<1:s.shootSpeed!=0)return false;
+    if(s.shootSpeedWritten?(s.policy==SourcePlantAttack41Policy::Shooter?s.shootSpeed<=0:s.shootSpeed<1):s.shootSpeed!=0)return false;
     // Actual speedAdder retains f32 residue after independent async AddSpeed
     // reversals. It cannot be reconstructed from current waiter counts.
     if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.selfSpeedPresent||s.selfSpeed!=0))return false;

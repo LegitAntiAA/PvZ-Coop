@@ -3,6 +3,8 @@
 #include "FusionSourcePumpkinAttack41Rules.h"
 #include "FusionSourcePeaPumpkin41Rules.h"
 #include "FusionSourceSquashDrone41Rules.h"
+#include "FusionSourceShooter33Rules.h"
+#include "FusionSourceGatling41Rules.h"
 #include <algorithm>
 #include <cmath>
 namespace LawnFusion
@@ -62,6 +64,8 @@ bool Immediate(SourcePlantAttack41State& s)
 }
 bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy p,const SourceAttackTimeline41& t)
 {
+    if(SourceGatling41TimelineStructural(p,t))return true;
+    if(p==SourcePlantAttack41Policy::Shooter&&t.ready)return SourceShooter33TimelineStructural41(p,t);
     if(p==SourcePlantAttack41Policy::Thrower&&t.ready){
         // Structural bounds only. Exact8 kind/duration/marker/fade domains are
         // bound by the native outer validator to FusionSourceThrower41Rules.

@@ -8,6 +8,7 @@
 #include "FusionShooterTiming.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeLobber.h"
+#include "FusionNativeShooterBatch.h"
 #include "../Net/NetCommon.h"
 #include "FusionCatalog.h"
 #include "../Plant.h"
@@ -24,6 +25,11 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 {return {uint32_t(p->mBodyReanimID),uint32_t(p->mHeadReanimID),uint32_t(p->mHeadReanimID2),uint32_t(p->mHeadReanimID3),uint32_t(p->mBlinkReanimID),uint32_t(p->mLightReanimID),uint32_t(p->mSleepingReanimID),uint32_t(p->mSpecialReanimID)};}
 void RestoreIntervals(Plant* p)
 {
+ if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
+  if(IsNativeSourceShooter33Plant41(p))(void)RestoreNativeSourceShooter33Clock41(p);
+  else{auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);}
+  return;
+ }
  if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&FindSourceThrower41(d->kind)){
   if(!RestoreNativeSourceThrower8_41AttackClock(p))LawnNet::NetTrace("Fusion source Thrower re-enable clock binding failed id=%u",p->mNetId);
   return;

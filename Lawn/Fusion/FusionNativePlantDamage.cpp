@@ -404,6 +404,13 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
     // HypnoPumpkin's override runs before Plant.TakeDamage's IronCurtain/limit.
     if(PrefixNativeSourceHypnoPumpkinDamage41(p,damage))return true;
+    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1005||d->kind==3000)&&sourceType==15)return true;
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1004||d->kind==1295||d->kind==1312)){
+        NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+        ApplyNativeSourcePlantBaseDamage41(p,damage,sourceType);
+        if((p=ResolveNativeAttributePlant41(key)))NativeSourceShooter33HealthChanged41(p);
+        return true;
+    }
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==970&&FusionUsesSource41Plant(970))return true; // Actual virtual TakeDamage RET; explicit base calls remain real.
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==1257&&FusionUsesSource41Plant(1257)){
         ApplyNativeSourcePlantDamage(p,damage,sourceType);return true;
@@ -482,6 +489,17 @@ void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ // Own1407 TakeDamage calls ReplaceSprite after its inherited call, even
+ // when invulnerability/IronCurtain returns early. Retain the full allocation.
+ if(IsNativeSourceGatling41(p)&&GetNativePlantData(p)->kind==1407){
+  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+  ApplyNativeSourcePlantDamageCore41(p,damage,sourceType);
+  const auto*c=key.app->mBoard==key.board?GetNativeContext(key.board):nullptr;
+  if(c&&c->epoch==key.epoch&&c->lifetimeSerial==key.lifetimeSerial){
+   auto*retained=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto*d=GetNativePlantData(retained);
+   if(retained&&d&&d->kind==key.kind&&d->instanceToken==key.instanceToken)NativeSourceGatling41HealthChanged(retained);
+  }return;
+ }
  const auto*d=GetNativePlantData(p);
  if(!d||d->kind!=1257||!FusionUsesSource41Plant(1257)||!BoundPlantDamage41(p)){
     ApplyNativeSourcePlantDamageCore41(p,damage,sourceType);return;

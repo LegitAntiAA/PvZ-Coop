@@ -21,6 +21,7 @@ const FusionRecipe kRecipes[] =
     {0, 11, 1194}, // Fusion4.1 source acquisition
     {0, 13, 1366}, // Fusion4.1 source acquisition
     {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
+    {0, 22, 1216}, // Fusion4.1 source acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
     {0, 29, 1385}, // Reviewed Fusion4.1 acquisition
     {0, 214, 1208}, // Fusion4.1 source acquisition
@@ -89,10 +90,12 @@ const FusionRecipe kRecipes[] =
     {3, 3, 255}, // WallNut + WallNut -> BigWallNut
     {3, 4, 1010}, // WallNut + PotatoMine -> PotatoNut
     {3, 5, 1012}, // WallNut + Chomper -> NutChomper
+    {3, 7, 1312}, // Fusion4.1 source acquisition
     {3, 8, 1147}, // WallNut + HypnoShroom -> HypnoNut
     {3, 9, 1310}, // Fusion4.1 source acquisition
     {3, 10, 1189}, // WallNut + IceShroom -> IceNut
     {3, 11, 1236}, // Fusion4.1 source acquisition
+    {3, 14, 1295}, // Fusion4.1 source acquisition
     {3, 16, 1235}, // Reviewed source4.1 shared passive-family acquisition
     {3, 17, 1048}, // WallNut + Caltrop -> CaltropNut
     {3, 18, 1282}, // Fusion4.1 source acquisition
@@ -157,6 +160,7 @@ const FusionRecipe kRecipes[] =
     {7, 0, 1298}, // Fusion4.1 source acquisition
     {7, 1, 1245}, // Fusion4.1 source acquisition
     {7, 2, 1428}, // Fusion4.1 source acquisition
+    {7, 3, 1312}, // Fusion4.1 source acquisition
     {7, 4, 1362}, // Fusion4.1 source acquisition
     {7, 8, 1023}, // FumeShroom + HypnoShroom -> HypnoFume
     {7, 9, 1025}, // FumeShroom + ScaredyShroom -> ScaredFume
@@ -288,6 +292,7 @@ const FusionRecipe kRecipes[] =
     {13, 32, 1343}, // Fusion4.1 source acquisition
     {13, 224, 1253}, // Fusion4.1 source acquisition
     {14, 2, 1330}, // Fusion4.1 source acquisition
+    {14, 3, 1295}, // Fusion4.1 source acquisition
     {14, 7, 1472}, // Fusion4.1 source acquisition
     {14, 9, 1497}, // Fusion4.1 source acquisition
     {14, 10, 1485}, // Fusion4.1 source acquisition
@@ -395,6 +400,7 @@ const FusionRecipe kRecipes[] =
     {21, 23, 1085}, // Cactus + StarFruit -> CacstusStar
     {21, 25, 1103}, // Cactus + Magnetshroom -> MagnetCactus
     {21, 30, 1186}, // Cactus + Umbrellaleaf -> CactusUmbrella
+    {22, 0, 1216}, // Fusion4.1 source acquisition
     {22, 1, 1348}, // Fusion4.1 source acquisition
     {22, 3, 1255}, // Fusion4.1 source acquisition
     {22, 5, 1486}, // Fusion4.1 source acquisition
@@ -453,6 +459,7 @@ const FusionRecipe kRecipes[] =
     {24, 32, 1352}, // Fusion4.1 source acquisition
     {24, 924, 967}, // Fusion4.1 source acquisition
     {24, 976, 935}, // Fusion4.1 source acquisition
+    {24, 1168, 1407}, // Fusion4.1 source acquisition
     {25, 1, 1154}, // Magnetshroom + SunFlower -> SunMagnet
     {25, 2, 1166}, // Magnetshroom + CherryBomb -> CherryMagnet
     {25, 7, 1158}, // Magnetshroom + FumeShroom -> MagnetFume

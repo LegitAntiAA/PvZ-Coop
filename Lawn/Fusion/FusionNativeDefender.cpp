@@ -103,9 +103,15 @@ bool RecoverNativeSourcePlant41(Plant*p,int amount)
 {
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||amount<0)return false;
  if(!NativeSourcePlantRecoveryAllowed41(p))return true;
+ const bool threeNut=d->kind==1295;const uint8_t priorStage=d->damageStage;
  const int maximum=d->kind==310?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
  if(p->mPlantHealth>maximum)p->mPlantHealth=maximum;
+ if(threeNut){
+  if(priorStage==1)p->mPlantHealth=(std::min)(p->mPlantHealth,int(int64_t(p->mPlantMaxHealth)*2/3));
+  else if(priorStage==2)p->mPlantHealth=(std::min)(p->mPlantHealth,p->mPlantMaxHealth/3);
+  NativeSourceShooter33HealthChanged41(p);
+ }
  NativePlantHealthChanged(p,amount,true,false);return true;
 }
 bool AddNativeSourcePlantShield41(Plant*p,float value)

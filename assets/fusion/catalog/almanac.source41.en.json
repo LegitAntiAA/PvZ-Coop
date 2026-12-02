@@ -853,6 +853,22 @@
       "sourceFieldsSha256": "0973f981fbfa9e26c45cf6b4ed6285b3d9725da5c8bac1b807855db3133faa4a"
     },
     {
+      "id": 1004,
+      "name": "Pea-nut",
+      "introduce": "<align=left><color=black>\"No... don't call me ugly, or else... wait... I'll spray you.\" Pea-nut has always struggled with his \"unique\" appearance. But he firmly believes that what's inside a plant matters more than how it looks. Seeking guidance, he humbly asked senior Bowling Nut for advice and eventually mastered the technique of rolling nuts like bowling balls.</color>",
+      "info": "Pea-nut fires mini-nuts that can pierce an infinite number of zombies!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s (Piercing) </color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Wall-nut</color>\n",
+      "sourceFieldsSha256": "8df8973f6da3bfda6e6d2de443b2045b7c47422980ca4070f4d96aa655724d8c"
+    },
+    {
+      "id": 1005,
+      "name": "Explode-o-shooter",
+      "introduce": "<align=left><color=black>Meet Explode-o-shooter, the ultimate plant killer. He's more irritable than ever—who would've thought the warm and friendly Cherryshooter would swallow another special cherry? Don't push your luck with him. That cherry stuck in his throat might just be his next shot—his face is already turning red!</color>",
+      "info": "Explode-o-shooter shoots out cherries that explode in an area on impact!\n\n<color=black>Damage: </color><color=#8B0000>300/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Its projectiles will deal area explosion damage.\n<color=black>•</color> Has immunity to cherry explosions.\n<color=black>•</color> Reduces the Recharge of the last Cherry Bomb seed packet used for its fusion by 85%.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Cherry Bomb + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "cd57ff31513399be8f9d5d280fabd720016ff30f9d8bdb9f655bda47b2689045"
+    },
+    {
       "id": 1006,
       "name": "Solar-nut",
       "info": "Solar-nut produces Sun while protecting your plants, and produces a little burst when cracking.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage Phases: </color><color=#8B0000>1333/2666</color>\n<color=black>Sun Output: </color><color=#8B0000>25/15s</color>\n<color=black>Special: </color><color=#8B0000>Produces 25 Sun on damage phase transitions. Drops 50 Sun on death.</color>",
@@ -2357,6 +2373,14 @@
       "sourceFieldsSha256": "7c049fc7ceb3a49958ad657583a4dfa332bd9607b13a12949e4884b7fabdfca3"
     },
     {
+      "id": 1216,
+      "name": "Pea Drone",
+      "introduce": "<align=left><color=black>Pea Drone sees himself as the future of garden warfare. \"Support-type aerial drones — a weapon of a new era.\" Unfortunately, he has little time to promote his ideas — he works three jobs to pay off his soilless cultivation loan.</color>",
+      "info": "Pea Drone is a peashooter drone that enhances its firepower when coordinating with fast straight-shooting plants below.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Flying plant. If the shooter directly beneath it attacks faster than once every 1.5s, Pea Drone syncs its attack rate to match.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Blover</color>\n",
+      "sourceFieldsSha256": "ae8e561ba1dcff3c134ee344f45bb65802df6f19fb036e123ee80e22c179bc2f"
+    },
+    {
       "id": 1217,
       "name": "Spruce Sawshooter",
       "info": "Spruce Sawshooter fires piercing saws that latch onto zombies.\n\n<color=black>Damage: </color><color=#8B0000>80/3s; 1×75/1.5s (Spinning spruce needle)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles pierce once (including ice blocks) and leave spinning spruce needles on the first zombie hit.\n<color=black>•</color> Spinning needles deal 1 damage every 0.02s for 1.5s.</color>",
@@ -2853,6 +2877,14 @@
       "sourceFieldsSha256": "32ad6e6641c035c11cc75f3cc6261523485751643728de3a01800a43b396d3fd"
     },
     {
+      "id": 1295,
+      "name": "Three-nuts",
+      "introduce": "<align=left><color=black>\"Three ordinary nuts together are smarter than Zhuge Liang!\" Three-nuts joined forces, becoming inseparable companions and unleashing unimaginable potential. These three have a knack for physics, and apparently fluid dynamics is their strongsuit.</color>",
+      "info": "Three-nuts attack with a high damage nut bullet, but when one is lost, it cannot be healed back.\n\n<color=black>Damage: </color><color=#8B0000>\n<color=black>•</color> (12-8k HP) 80, pierces twice;\n<color=black>•</color> (8-4k HP) 60, pierces 4 times;\n<color=black>•</color> (4k-0 HP) 40, pierces 6 times</color>\n<color=black>Special: </color><color=#8B0000>Tall plant. Has 12k HP in total. Each Small-nut has 4k HP. Losing one Small-nut permanently reduces max HP by 4k.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Wall-nut</color>\n",
+      "sourceFieldsSha256": "7bb9add28c4bbe01302432ac582cbaad0d5a9d6832b2c8267f419d7796dd51d6"
+    },
+    {
       "id": 1297,
       "name": "Swell-shroom",
       "info": "Swell-shroom inflates after consuming Sea-shrooms, emitting cold air around himself.\n\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles). Loses the ability to attack. Using a Sea-shroom seed packet on him makes him swell up and freeze all zombies in a 3×3 area, applying chill and dealing 20 damage.</color>",
@@ -2939,6 +2971,14 @@
       "introduce": "<align=left><color=black>Everyone speculated about Nut Pot's appearance: some said he was a broken nut, others that he was a damaged daruma doll. Whatever others guessed, Nut Pot didn't answer. Those boring past events were buried by lava. \"At least now, I am a Pot,\" he said.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut > Flower Pot</color>\n",
       "sourceFieldsSha256": "85b9c0f45e2967940d15b631874c93b9309f3121a2c76f47a4cc01ad635b25d7"
+    },
+    {
+      "id": 1312,
+      "name": "Wallop-shroom",
+      "introduce": "<align=left><color=black>Wallop-shroom trained a batch of Nut-shrooms but didn't teach them combat. When asked, \"How do we defend against zombies?\" he replied: \"With a hard shell and do-or-die determination!\" Then he launched them at the zombies. \"This is a technique I learned from baseball,\" he announced proudly.</color>",
+      "info": "Wallop-shroom picks up nearby Nut-shrooms to attack with.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000> Picks up Nut-shrooms within a 3×3 area and bats them forward as projectiles, CD 3s. Projectile damage equals (20 + the Nut-shroom's HP) and ignores Type 2 armor. If the projectile hits a zombie and deals enough damage to kill it, the shot pierces through, with its damage reduced by the amount dealt.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Fume-shroom</color>\n",
+      "sourceFieldsSha256": "d95a523f581679318b3818ef8070e5714c059d718632ca99365b2ab4dbe11779"
     },
     {
       "id": 1313,
@@ -3557,6 +3597,14 @@
       "sourceFieldsSha256": "eb74665db1e79e6048d94e32caf67e08fff4cb98b7bb1c9344361d2894147384"
     },
     {
+      "id": 1407,
+      "name": "Pumpkommando",
+      "introduce": "<align=left><color=black>\"I'm already at full capacity!\" Pumpkommando shouts. \"Packed with pea bullets!\" Even though he always says this, he still tries to squeeze in a bit more space at the end, letting plants hide inside him to block zombie attacks.</color>",
+      "info": "Pumpkommando fires regular Peas in bursts of 6, and has a chance to trigger an Ultimate Attack each time!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>20×6/3s</color>\n<color=black>Special: </color><color=#8B0000>2% chance to shoot a barrage of regular peas each attack, lasting 5s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pea-storm Commando > Pumpkin</color>\n",
+      "sourceFieldsSha256": "afdc0cd8ee3ac15c78a70f19aee82414e5f64e41c11d011f69fa7cf4728bd7bb"
+    },
+    {
       "id": 1408,
       "name": "Doom-pult",
       "info": "Doom-pult throws radiation-infused watermelons that explode on impact, releasing powerful blasts when craters form.\n\n<color=black>Damage: </color><color=#8B0000>1800/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles do not hit zombies directly; instead they trigger Doom-shroom explosions on landing (same damage, leaving Irradiated Craters).\n<color=black>•</color> If the landing tile already has a crater or is in water, it deals reduced damage (1/18) in a small area instead; this area's range increases if buffed by Melon Pot.\nIrradiated Crater applies Irradiated debuff to zombies on the same tile.</color>",
@@ -3771,6 +3819,14 @@
       "info": "Tri-pot boosts the attack of Threepeater-type plants and expands the lane coverage of Peashooter-type plants.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Returns an extra 100 Sun on fusion.\n<color=black>•</color> Threepeater-type plants placed above gain 20% attack power bonus.\n<color=black>•</color> Peashooter-type plants placed above attack once in each adjacent lane after every 6 attacks, dealing 50% of their attack power. This attack benefits from edge lane compensation.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Threepeater > Flower Pot</color>\n",
       "sourceFieldsSha256": "ae66af9f63c7532aeec087fa7f9a3261e28110161e005fd07cf08d253636e0a8"
+    },
+    {
+      "id": 1443,
+      "name": "Cryomancer Pea",
+      "introduce": "<align=left><color=black>\"Magic hat? Check! Anti-frost goggles? Check! Toothbrush and an arm to hold it? Umm... Clean teeth? Check!\" Even amidst the tense preparations for battle, Cryomancer Pea still finds a way to be happy and remain chill in every situation.</color>",
+      "info": "Fires polar ice peas that can ricochet between zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fires polar ice peas that can ricochet up to 4 times towards nearby zombies (may also target the same zombie) after first hitting a zombie.\n<color=blue>Odyssey Upgrade: </color> Obtaining the <color=#2B2B2B>\"Coldsnap Blessing I\"</color> modifier will upgrade Cryomancer Pea to its Odyssey variant, SP Cryomancer Pea.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Coldsnap Bean + Snow Pea</color>\n",
+      "sourceFieldsSha256": "884094c1da7d897dc93d16ec6ec659b6b5b4b8d9ee658af6934387397cb43d7b"
     },
     {
       "id": 1444,
@@ -4035,6 +4091,22 @@
       "info": "A garlic-flavored Squash that startles zombies just by rising... though prone to missing because of it.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Crush)</color>\n<color=black>Special: </color><color=#8B0000>When leaping, forces zombies to change lanes. If the target is non-Gargantuar and HP is below attack power, grants 1 Garlic value and inflicts severe poison, causing them to turn and flee rapidly.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Squash + Garlic</color>",
       "cost": "",
       "sourceFieldsSha256": "6a1c265785822edead59f265d902675523ff5af6764beb263247caaff9940fcb"
+    },
+    {
+      "id": 3000,
+      "name": "Placeholder Plant",
+      "introduce": "<align=left><color=black></color>",
+      "info": "Information about this plant will be revealed in a future update.",
+      "cost": "",
+      "sourceFieldsSha256": "9005292fcf85f4fcc0108e9d31be0fe0946e7d72cfff351d1404f0e92b43db0b"
+    },
+    {
+      "id": 5001,
+      "name": "SP Cryomancer Pea",
+      "introduce": "<align=left><color=black>We know very little about the Cryomancer Pea, other than the fact that she is a great mage with a vast following. Similarly, little is known about the projectiles she uses; only a few zombie scholars have studied them in depth, and they have concluded that the ricochet ability they possess defy all known laws of physics.</color>",
+      "info": "Fires even stronger polar ice peas that ricochet.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | <color=blue>Replaces Cryomancer Pea when the <color=#001355>\"Coldsnap Blessing I\"</color> Modifier is active</color></color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Uses a Magic Leveling system based on the <color=#2B2B2B>\"Coldsnap Blessing\"</color> modifiers you have.\n<color=black>  •</color> Level 1: Active when the <color=#2B2B2B>\"Coldsnap Blessing I\"</color> modifier is enabled. Damage ×6, 6 Ricochets\n<color=black>  •</color> Level 2: Active when the <color=#2B2B2B>\"Coldsnap Blessing II\"</color> modifier is enabled. Damage ×10, 8 Ricochets\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. SP Cryomancer Pea: Everytime Cryomancer Pea's projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3\n2. SP Cryomancer Pea: Cryomancer Pea's projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a307d20dff61f133552e8283373f8fb875af7d23669d43188859e1f16ebbe609"
     },
     {
       "id": 5005,

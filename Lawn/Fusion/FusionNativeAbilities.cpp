@@ -92,6 +92,10 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(IsNativeSourceShooter33Plant41(plant)||IsNativeSourceGatling41(plant)){
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient())InitializeNativeShooterBatch(plant);
+        return;
+    }
     if(FusionUsesSource41Plant(data->kind)&&FindSourceThrower41(data->kind)){
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceThrower8_41(plant))plant->Die(255);
         return;
@@ -289,6 +293,7 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
     NativeProducerHealthChanged(plant);
     NativePlantHealthChangedForDeath(plant);
     NativeAction267HealthChanged(plant);
+    NativeSourceGatling41HealthChanged(plant);
 }
 
 void UpdateNativePlant(Plant* plant)
@@ -332,6 +337,7 @@ void UpdateNativePlant(Plant* plant)
     }
     if(UpdateNativeSourceScaredyNut41(plant))return;
     if(UpdateNativeSource930Plant41(plant)||UpdateNativeSource1425Plant41(plant))return;
+    if(UpdateNativeSourceGatling41(plant))return;
     if(UpdateNativeSourceThrower8_41(plant))return;
     if(UpdateNativeSourceWinterMelon95741(plant))return;
     if(const auto* d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceMine41ProducerKind(d->kind))UpdateNativeProducer(plant);

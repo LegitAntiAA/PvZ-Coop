@@ -19,6 +19,7 @@ struct SourcePlantDamage41State {
     uint8_t jigsawMask=0;
     bool hasEffect101=false;
     float effect101=0;
+    float fragileRemaining101=0; // Actual Fragile_plant lifetime; independent of curse103.
     bool operator==(const SourcePlantDamage41State&) const=default;
 };
 inline bool SourcePlantDamage41StateValid(const SourcePlantDamage41State& s)
@@ -26,6 +27,7 @@ inline bool SourcePlantDamage41StateValid(const SourcePlantDamage41State& s)
     if(!std::isfinite(s.flashCountDown)||s.flashCountDown<0)return false;
     if(!s.ready){auto neutral=s;neutral.flashCountDown=0;return neutral==SourcePlantDamage41State{};}
     if(!std::isfinite(s.defence)||!std::isfinite(s.lastTakeDamageTime)||s.lastTakeDamageTime<0||s.shield<0||!std::isfinite(s.effect101)||(!s.hasEffect101&&s.effect101!=0))return false;
+    if(!std::isfinite(s.fragileRemaining101)||s.fragileRemaining101<0||s.fragileRemaining101>15||(!s.hasEffect101&&s.fragileRemaining101!=0))return false;
     for(float timer:s.timers)if(!std::isfinite(timer)||timer<0)return false;
     return true;
 }

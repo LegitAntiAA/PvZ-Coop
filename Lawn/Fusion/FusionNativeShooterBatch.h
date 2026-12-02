@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_SHOOTER_BATCH_H
 
 #include "FusionShooterBatchRules.h"
+#include "FusionSourceGatling41Rules.h"
 #include "../../SexyAppFramework/Rect.h"
 class Board;
 class Plant;
@@ -10,6 +11,19 @@ class Zombie;
 
 namespace LawnFusion
 {
+struct SourceAttackTimelinePose41;
+bool IsNativeSourceShooter33Plant41(const Plant*);
+bool SetNativeSourceMagicSnowUpgrade1021_41(Board*);
+bool RestoreNativeSourceShooter33Clock41(Plant*);
+void NativeSourceShooter33HealthChanged41(Plant*);
+bool GetNativeSourceShooter33Pose41(const Plant*,SourceAttackTimelinePose41&,bool& additive,float& layerWeight);
+bool IsNativeSourceGatling41(const Plant*);
+bool InitializeNativeSourceGatling41(Plant*);
+bool UpdateNativeSourceGatling41(Plant*);
+bool NativeSourceGatling41PublicShoot1(Plant*,Projectile*&);
+bool NativeSourceGatling41AnimShoot(Plant*,Projectile*&);
+void NativeSourceGatling41HealthChanged(Plant*);
+bool GetNativeSourceGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
 Projectile* CreateNativeSourceNpcDoom41(Zombie*,uint16_t kind,int row,float x,float y,int raw);
 void UpdateNativeSourceNpcDoom41(Board*);
 bool EmitNativeSourceBloverSun41(Plant*,int shot);

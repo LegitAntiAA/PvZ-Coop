@@ -15,6 +15,8 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&FindSourceShooter33Profile41(kind))return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&SourceGatling41Kind(kind))return SEED_PUMPKINSHELL;
     if(FusionUsesSource41Plant(kind)&&SourceLichen41Kind(kind))return SEED_SPIKEWEED;
     if(FusionUsesSource41Plant(kind)&&(kind==40||kind==305||kind==364||kind==957||kind==981||kind==1277||kind==1384||kind==1212||kind==977||kind==990||kind==992||kind==995))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&(kind==1365||kind==1449||kind==1450))return SEED_HYPNOSHROOM;

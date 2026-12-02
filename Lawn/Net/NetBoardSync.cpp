@@ -337,6 +337,15 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             {
                 LawnFusion::NativeProjectileData captured;
                 if(!LawnFusion::CaptureNativeProjectileSource41(projectile,captured))return false;
+                if(captured.sourceRevision41&&captured.kind==97){
+                    captured.sourceTargetId41=0;captured.sourceTargetToken41=0;
+                    auto*z=board->ZombieTryToGet(projectile->mTargetZombieID);const auto*identity=LawnFusion::GetNativeSourceZombieData(z);
+                    if(z&&!z->mDead&&z->mNetId&&identity){captured.sourceTargetId41=z->mNetId;captured.sourceTargetToken41=identity->instanceToken;}
+                    if(captured.sourceParentId41){bool present=false;
+                        for(const auto& item:context->plants)if(item.second.instanceToken==captured.sourceParentToken41){
+                            auto*p=board->mPlants.DataArrayTryToGet(item.first);if(p&&!p->mDead&&p->mNetId==captured.sourceParentId41){present=true;break;}}
+                        if(!present){captured.sourceParentId41=0;captured.sourceParentToken41=0;}}
+                }
                 frame.projectiles.push_back({projectile->mNetId,captured});
                 if(const auto* star=LawnFusion::GetNativeStar269ProjectileState(projectile))frame.star269Projectiles.push_back({projectile->mNetId,*star});
             }
@@ -994,6 +1003,10 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {
         auto* p=board->NetGetGhostProjectile(record.id);
         if(!LawnFusion::AttachNativeProjectile(board,p,record.data)||!LawnFusion::AdoptNativeProjectileSource41(p,record.data))return false;
+        if(record.data.sourceRevision41&&record.data.kind==97){
+            auto*z=record.data.sourceTargetId41?board->NetGetGhostZombie(record.data.sourceTargetId41):nullptr;
+            p->mTargetZombieID=z?board->ZombieGetID(z):ZOMBIEID_NULL;
+        }
     }
 	for (const auto& record : frame.sourceZombies)
     {

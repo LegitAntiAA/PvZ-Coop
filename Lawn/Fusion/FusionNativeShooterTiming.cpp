@@ -1,4 +1,5 @@
 #include "FusionNativeSpruce41.h"
+#include "FusionSourceShooter33Rules.h"
 #include "FusionNativePotTrajectory41.h"
 #include "FusionNativeDefender.h"
 #include "FusionSourcePlantShootEvent41Rules.h"
@@ -98,6 +99,7 @@ bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,fl
        (policy==SourcePlantAttack41Policy::GatlingDoom930?(d->kind!=930&&d->kind!=972):
         policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
         policy==SourcePlantAttack41Policy::Thrower?!FindSourceThrower41(d->kind):
+        policy==SourcePlantAttack41Policy::Shooter?!FindSourceShooter33Profile41(d->kind):
         policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;
     const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
     SourcePlantAttack41State next;

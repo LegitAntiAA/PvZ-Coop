@@ -5,9 +5,9 @@
 #include <optional>
 namespace LawnFusion
 {
-enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425,Thrower,PlainPlant };
+enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425,Thrower,PlainPlant,Shooter };
 struct SourceAttackContribution41 {uint8_t key=0;float value=0;};
-enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction,PeaPumpkinEmpty,PeaPumpkinShoot,DroneIdle,DroneShoot};
+enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction,PeaPumpkinEmpty,PeaPumpkinShoot,DroneIdle,DroneShoot,ShooterEmpty,ShooterShoot,GatlingShooting};
 struct SourceAttackTimeline41
 {
     bool ready=false;
