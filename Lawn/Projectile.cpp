@@ -1661,7 +1661,7 @@ void Projectile::Update()
 	{
 		mClickBackoffCounter--;
 	}
-    if (!LawnFusion::IsNativeSourceShadow210_41(this) && !LawnFusion::IsNativeWorldRemainder269Aux(this) && !LawnFusion::IsNativeRemainingLeaves269Projectile(this) && !LawnFusion::IsNativeStar269Projectile(this) && !LawnFusion::IsNativeWater268Projectile(this) && !LawnFusion::IsNativeChomper268Projectile(this))
+    if (!LawnFusion::IsNativeSourceSmoothTrack12Projectile41(this) && !LawnFusion::IsNativeWorldRemainder269Aux(this) && !LawnFusion::IsNativeRemainingLeaves269Projectile(this) && !LawnFusion::IsNativeStar269Projectile(this) && !LawnFusion::IsNativeWater268Projectile(this) && !LawnFusion::IsNativeChomper268Projectile(this))
 	    mRotation += mRotationSpeed;
 
 	if (mIsPlayingImpactAnimation) 

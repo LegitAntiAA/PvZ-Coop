@@ -93,7 +93,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
     if(IsNativeSourceThreeSpike41(plant)){InitializeNativeSourceThreeSpike41(plant);return;}
-    if(IsNativeSourceShooter33Plant41(plant)||IsNativeSourceGatling41(plant)||IsNativeSourceGatlingLeaf41(plant)){
+    if(IsNativeSourceGloomGatling41(plant)||IsNativeSourceShooter33Plant41(plant)||IsNativeSourceGatling41(plant)||IsNativeSourceGatlingLeaf41(plant)||IsNativeSourceSPThree41(plant)||IsNativeSourceShooterGraphLeaf41Plant(plant)){
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient())InitializeNativeShooterBatch(plant);
         return;
     }
@@ -340,6 +340,8 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceScaredyNut41(plant))return;
     if(UpdateNativeSource930Plant41(plant)||UpdateNativeSource1425Plant41(plant))return;
     if(UpdateNativeSourceGatlingLeaf41(plant))return;
+    if(UpdateNativeSourceSPThree41(plant))return;
+    if(UpdateNativeSourceGloomGatling41(plant))return;
     if(UpdateNativeSourceGatling41(plant))return;
     if(UpdateNativeSourceThrower8_41(plant))return;
     if(UpdateNativeSourceWinterMelon95741(plant))return;

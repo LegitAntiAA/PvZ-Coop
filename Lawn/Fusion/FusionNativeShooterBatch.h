@@ -3,6 +3,8 @@
 
 #include "FusionShooterBatchRules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourceGloomGatling41Rules.h"
+#include "FusionSourceSPThree41Rules.h"
 #include "FusionSourceGatlingLeaves41Rules.h"
 #include "../../SexyAppFramework/Rect.h"
 class Board;
@@ -22,6 +24,15 @@ bool GetNativeSourceShooter33Pose41(const Plant*,SourceAttackTimelinePose41&,boo
 bool IsNativeSourceGatlingLeaf41(const Plant*);
 bool UpdateNativeSourceGatlingLeaf41(Plant*);
 bool GetNativeSourceGatlingLeaf41Pose(const Plant*,SourceAttackTimelinePose41&);
+bool IsNativeSourceSPThree41(const Plant*);
+bool UpdateNativeSourceSPThree41(Plant*);
+bool GetNativeSourceSPThree41Pose(const Plant*,SourceAttackTimelinePose41&);
+void NativeSourceSPThree41Removing(Plant*,int reason);
+bool IsNativeSourceGloomGatling41(const Plant*);
+bool UpdateNativeSourceGloomGatling41(Plant*);
+bool GetNativeSourceGloomGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
+// Actual Bullet.shootingfloat316 on ordinary Roof; caller owns real fixed phase and virtual HitLand.
+bool StepNativeSourceFlatBulletRoof41(Projectile*,float fixedDelta,bool& landed);
 bool IsNativeSourceGatling41(const Plant*);
 bool InitializeNativeSourceGatling41(Plant*);
 bool UpdateNativeSourceGatling41(Plant*);
@@ -38,6 +49,8 @@ bool InitializeNativeSourceDoomShooter41Plant(Plant*);
 Projectile* LaunchNativeSourceDoom41(Plant*,uint16_t kind,int damage,int row,uint8_t way,uint8_t status,float x,float y,int report);
 struct SourceDelayedAction41;
 void ResumeNativeSourceSniperCattail41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourceGloomGatling41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourceSPThree41(Board*,const SourceDelayedAction41&);
 bool NativeSourceSniper41WorldSupported(const Board*);
 bool NativeSourceSniper41PublicShoot1(Plant*); // Real virtual73 only; no parent counter/Event5.
 bool InitializeNativeSourceSniper41Plant(Plant*);
@@ -72,6 +85,10 @@ void NativeShooterBatchChomperSwallowed(Plant* plant);
 bool LaunchNativePotatoPuff(Plant* plant,int damage);
 bool IsNativeShooterBatchProjectile(const Projectile* projectile);
 bool IsNativeSourceShadow210_41(const Projectile*); // Own SmoothTrack12 angular velocity; skip stock spin.
+bool IsNativeSourceSmoothTrack12Projectile41(const Projectile*); // Genuine210 and242's actual smallSun8.
+bool IsNativeSourceShooterGraphLeaf41Plant(const Plant*);
+bool RestoreNativeSourceShooterGraphLeaf41Clock(Plant*);
+bool GetNativeSourceShooterGraphLeaf41Pose(const Plant*,SourceAttackTimelinePose41&,bool& additive,float& weight);
 Projectile* CreateNativeSourceShadow210_41(Plant*,float x,float y,float angle,float vx,float vy,float trackSpeed);
 Projectile* CreateNativeSourceColdSplit3_41(Plant*,uint16_t kind,int raw,float x,float y,float angle,uint8_t way);
 bool InvokeNativeSourceShooter33AnimShoot2_41(Plant*,Projectile*& returned);

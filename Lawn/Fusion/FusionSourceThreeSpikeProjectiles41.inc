@@ -49,6 +49,8 @@ bool MoveThreeSpike41(Projectile*p)
  const double sy=2.3-(p->mPosY+20-(p->mBoard->GridToPixelY(0,0)+50))/py,pitch=p->mBoard->StageHasRoof()||GetNativeFusionRowCount(p->mBoard)==6?85.:100.;
  if(expired||sx< -12||sx>1.35*(p->mBoard->GetColumnCount()-1)-4.8+3.85||sy<2.3-pitch/py*(GetNativeFusionRowCount(p->mBoard)-1)-.6||sy>6.5){p->Die();return true;}
  if(!(p->mBoard->mMainCounter&1)){
+  bool land=false;if(!StepNativeSourceFlatBulletRoof41(p,.02f,land))return true;
+  if(land){LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(0,2)),.5f,1.f);p->Die();return true;}
   p->mVelX=float(d->sourceNormalSpeed41*kFusionBasePixelsX*.01);p->mVelY=0;
   if(d->sourceMovingWay41==2){float step=0;
    if(!TryGetFusionSource41ThreeStep(Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-float(py),p->mPosY+20,d->sourceNormalSpeed41,step))return true;
@@ -77,5 +79,6 @@ Projectile* CreateNativeSourceThreeSpikeShot41(Plant*p,float x,float y,int row,u
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mShadowY=y;
  q->mVelX=float(shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);q->mVelY=0;q->mRotation=q->mRotationSpeed=0;
- q->mX=int(q->mPosX);q->mY=int(q->mPosY);if(!AttachNativeProjectile(p->mBoard,q,shot)){q->Die();return nullptr;}return q;
+ q->mX=int(q->mPosX);q->mY=int(q->mPosY);if(!AttachNativeProjectile(p->mBoard,q,shot)){q->Die();return nullptr;}
+ GetNativeContext(p->mBoard)->sourceFlatShootingFloat41[p->mBoard->mProjectiles.DataArrayGetID(q)]=.3f;return q;
 }

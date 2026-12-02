@@ -765,6 +765,7 @@ void Plant::PlantInitialize(int theGridX, int theGridY, SeedType theSeedType, Se
         }
     }
     LawnFusion::NativePlantInitialized(this);
+    LawnFusion::NativeSourceXXSPotCreated41(this);
     (void)LawnFusion::InitializeNativeSourcePotBuff41(this);
     (void)LawnFusion::RegisterNativeSourcePlantShootListener41(this);
     LawnFusion::NativeLaserConnections269PlantPlaced(this);
@@ -3224,7 +3225,7 @@ void Plant::UpdateAbilities()
         return;
     }
     if(LawnFusion::IsNativeSourceThreeSpike41(this)){LawnFusion::UpdateNativePlant(this);return;}
-    if(LawnFusion::IsNativeSourceShooter33Plant41(this)||LawnFusion::IsNativeSourceGatling41(this)||LawnFusion::IsNativeSourceGatlingLeaf41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceGloomGatling41(this)||LawnFusion::IsNativeSourceShooter33Plant41(this)||LawnFusion::IsNativeSourceGatling41(this)||LawnFusion::IsNativeSourceGatlingLeaf41(this)||LawnFusion::IsNativeSourceSPThree41(this)||LawnFusion::IsNativeSourceShooterGraphLeaf41Plant(this)){LawnFusion::UpdateNativePlant(this);return;}
     const auto* sourceWheat=LawnFusion::GetNativePlantData(this);
     if((sourceWheat&&LawnFusion::FusionUsesSource41Plant(sourceWheat->kind)&&LawnFusion::SourcePlainPlant41Kind(sourceWheat->kind))||LawnFusion::IsNativeSourceSpruce41(this)||(sourceWheat&&LawnFusion::FusionUsesSource41Plant(sourceWheat->kind)&&(LawnFusion::SourceProducer41Kind(sourceWheat->kind)||LawnFusion::SourceWheat41Kind(sourceWheat->kind)||LawnFusion::SourceSniper41Kind(sourceWheat->kind)||LawnFusion::SourceShooterGroup41Kind(sourceWheat->kind)||LawnFusion::FindSourceThrower41(sourceWheat->kind)||LawnFusion::SourcePumpkin41Kind(sourceWheat->kind)||sourceWheat->kind==1208||sourceWheat->kind==957||sourceWheat->kind==1396||sourceWheat->kind==1397||sourceWheat->kind==1188))||LawnFusion::IsNativeBamboo41(this)||LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSourceSquashDrone41(this)||LawnFusion::IsNativeSource930Plant41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
     {

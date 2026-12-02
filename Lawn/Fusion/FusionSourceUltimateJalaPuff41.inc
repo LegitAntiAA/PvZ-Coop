@@ -128,5 +128,5 @@ void CaptureNativeSourceJalaPuffReferences41(const Plant*p,NativePlantData&captu
   // Keep the host Unity reference until its real source writer changes it.
   if(!q||!q->mIsOnBoard)ref={};
  };
- project(captured.sourceTargetPlant41);project(captured.sourceJalapuff41);
+ project(captured.sourceTargetPlant41);project(captured.sourceJalapuff41);project(captured.sourceFollowPlant41);
 }

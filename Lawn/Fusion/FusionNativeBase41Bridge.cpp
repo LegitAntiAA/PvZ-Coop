@@ -110,6 +110,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  const auto uid=p->mBoard->mPlants.DataArrayGetID(p);if(!uid)return;
  std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
  (void)RefreshNativeSourceThrower8_41PotEffect(p);
+ NativeSourceXXSPotMoved41(p,originalColumn,originalRow);
  NativeSourceHypnoPumpkinMoved41(p); // Own OnMove clears the real captured Zombie reference.
  if(d->kind==990)d->batchMode=1; // Actual OnMove -> one PlayerLoop yield -> UpdateShield.
 }

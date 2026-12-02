@@ -397,6 +397,14 @@
       "sourceFieldsSha256": "b182f12bd6c59f9733adfc7a0dcf0ad95ff8a14bab477ccc17cd8766cd7f0883"
     },
     {
+      "id": 226,
+      "name": "XXS Pot",
+      "introduce": "<align=left><color=black>On second thought, it is rather unsettling: what makes the plants here grow so vigorously?</color>",
+      "info": "The XXS Pot is a Flower Pot with rich soil that boosts the damage of the plant growing on it.\n\n<color=blue>Xiaoxiaosu Collab Plant, exclusive to Vasebreaker and Gacha Modes</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enables plants to be planted on bare ground/roof.\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Boosts the attack damage of the plants in its tile by +10%.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4bfc110b542e3acb1581cddd83d253d9c03e2eda0075cd3c5ce9883dd665beae"
+    },
+    {
       "id": 230,
       "name": "Lumo-shroom: Lumo-sun",
       "info": "Lumo-sun is a Sun-shroom living in symbiosis with lumoflies, its sun drops are worth a little more.\n\n<color=blue>PvZ: Symbiosis Collab Plant</color>\n<color=black>Sun Output: </color><color=#8B0000>20→35/25s\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Sun-shrooms convert into Lumo-shrooms, gaining the <u>Lumo-sun</u> ability after 150s if their tile's Lumos Level is 1 or higher. Each additional Lumos Level accelerates the conversion by 100%.\n<color=black>•</color> Lumo-sun: Produces Lumo-sun, which is worth 20 each (35 when grown up).</color>",
@@ -461,6 +469,14 @@
       "sourceFieldsSha256": "c67a1d1d24c573fb2cf3028cd8450006f362ee97fdca5fb5748e635d073dddf1"
     },
     {
+      "id": 242,
+      "name": "Queen Endoflame",
+      "introduce": "<align=left><color=black>The once-fiery little flower has grown into a master of sunlight production after enduring hardships. Queen Endoflame no longer needs to get hurt to shine. The torch on her head has become her power, blazing like the sun. The shining flames keep passing on, creating one Endoflame after another.</color>",
+      "info": "Queen Endoflame blasts zombies to dust with homing solar flares.\n\n<color=blue>PvZ: Barley Edition S6 Collab Plant</color>\n<color=#4A2900>Usage Conditions: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>50×8/3s</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Increases damage by 50% for each unique type of Odyssey Plant on the field.\n<color=black>•</color> Targets zombies across the screen.\n<color=black>•</color> Projectiles return 5 sun on hit and can be upgraded by passing through Infernowoods/Infernal Squashwood for x4 damage and the ability to return 15 sun each (with the increased sun value Odyssey Modifier, return 15 and 25 sun instead).<color=#8B0000></color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "f2517810d5834cf3db1777f2432750d64cf22ad4b07bb5b34de99fa12663fd0b"
+    },
+    {
       "id": 249,
       "name": "Swordmaster Starfruit",
       "info": "A guest from afar, I think you will want to become friends.\n\n<color=black>Damage: </color><color=#8B0000>(200×5+30×20)/6s</color>\n<color=black>Special: </color><color=#8B0000>Each attack unleashes 5 swords that pierce infinitely, dealing 200 damage each. Additionally, it inflicts 30 damage to all zombies within the surrounding area, repeating this 20 times.</color>",
@@ -485,6 +501,14 @@
       "sourceFieldsSha256": "d327c5b68023d804dd81c6546c9a09eb33a8fb8b088768e4aff759f7c1f00589"
     },
     {
+      "id": 301,
+      "name": "Overclocked Cherrybomber",
+      "introduce": "<align=left><color=black>Other plants can't stop envying his explosive firepower. He just shrugs it off: \"I'm no genius here. It's all just hard work and sweat.\" Of course, he is referring to how he secretly stole everyone else's equipment and strapped it onto himself.</color>",
+      "info": "Overclocked Cherrybomber is stronger than the former 'strongest' damage-dealer.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Damage: </color><color=#8B0000>300×6/0.5s</color>\n<color=black>Special: </color><color=#8B0000> Shoots explosive cherries at a horrifying rate after charging up for a 1.5s.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "53102ec68084fdbc56fa376c19c8bfe3708ab3d0cafc6a3c7589b7813fb2ace0"
+    },
+    {
       "id": 303,
       "name": "Mimic-rye",
       "info": "Mimic-rye regularly transforms into nearby offensive or defensive plants, growing stronger through mimic-ry'e'.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Every 30s, transforms into a random plant within a 3×3 area.\n<color=black>•</color> Gains +100% attack and +50% max HP on the first successful transformation; each subsequent transformation grants an additional +30% attack and +20% max HP.\n<color=black>•</color> Can transform into: non-flying plants whose damage is not 0 or toughness exceeds 300, excluding pumpkins, lily pads, pots, and other barley-type plants (and their transformations).</color>",
@@ -507,6 +531,14 @@
       "info": "Supremacy-shroom summons a hypnotized Mini-boss to fight for you.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> 1.5s after appearance, randomly summons a hypnotized Mini-boss zombie that fights for you from the following. Summoned hypnotized Mini-boss cannot be pulled back by Mind-blovers or captured by Pumpkaptivator.\n<color=black>•</color> Abyssal Gargantuar: Also provides a 90% incoming damage reduction for all plants while present.\n<color=black>•</color> Giga Football Striker: Also heals all plants by HP equal to 0.2× their max HP every 3s while present.\n<color=black>•</color> Professor Cherryz: Immobile. Shoots one explosive cherry every 0.1s. Loses his newspaper on appearance and converts up to 30 non-miniboss, non-gargantuar zombies on the field from both sides into enraged hypnotized Gatling Cherry Newspaper Zombies.</color>",
       "cost": "",
       "sourceFieldsSha256": "6a12abbefb221388c40b69f05db2f9ac73814e2949c3389b4898fb8584b02df1"
+    },
+    {
+      "id": 306,
+      "name": "Eclipse Fumigator",
+      "introduce": "<align=left><color=black>Born from the scattered ashes of the universe's dawn, he sleeps wrapped in darkness, with shadows as his pillow. Ages of slumber have done nothing to dull his power. No matter the foe, he meets them with nothing but disdain. In his spare time, however, he takes great care of his luxuriant hair.</color>",
+      "info": "Eclipse Fumigator spews toxic mist and venom spikes that rapidly corrode zombies, growing stronger the longer it attacks.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Damage: </color><color=#8B0000>20×2/0.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> While attacking, sprays poison fume across the entire lane and fires 2 projectiles from a vortex.\n<color=black>•</color> Poison Fume: Infinite pierce; applies 1 Poison point and inflicts Toxic Effect; deals 3% max HP damage to zombies below half HP.\n<color=black>•</color> Projectiles: Pierce up to 2 times; on hit, inflict Toxic Effect in a small area with damage raised by [number of Poison points, min. 5] times, then apply 1 Poison point.\n<color=black>•</color> Attacks faster after 15 consecutive attacks, and even faster after 45.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "21ac338f6a4d3e3c20bfbf82c9f54bb7be24cabab27602030bf7e20cefbf49ac"
     },
     {
       "id": 308,
@@ -859,6 +891,14 @@
       "info": "Works in coordination with cryo attacks, frequently triggering cryo explosions.\n\n<color=#4A2900>Usage Conditions: Odyssey Mode | Unlockable with Avalanche-shroom's Modifier</color>\n<color=black>Damage: </color><color=#8B0000>300</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Avalanche-shroom.\n<color=black>•</color> Avalanche-shroom does not trigger on-death effects when turning into Oblivion-shrooms.\n<color=black>•</color> Does not target enemies directly. When cryo-type plants hit zombies, it triggers a coordinated cryo explosion in a 1.5-tile radius, applies Chill, then enters a 0.1s cooldown.\n<color=black>•</color> After coordinated attacks, gains (total stacks of Arctic power/number of Oblivion-shroom) % attack bonus; this bonus does not stack.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Oblivion-shroom Subspecies Unlocked | Damage ×2\n2. Attack Interval halved</color>",
       "cost": "Conversion Recipe: <color=#8B0000>Ice-shroom <-> Doom-shroom</color>\n",
       "sourceFieldsSha256": "b99a0b5a0fb164f9b0c9d98ba1b0f56f1164f93c5da486efa544a0bba4520393"
+    },
+    {
+      "id": 999,
+      "name": "SP Phoenix Threepeater",
+      "introduce": "<align=left><color=black>Most plants no longer remember the age when heavenly flames rained from above and the world burned with dazzling brilliance. Even those who do dismiss it as nothing more than a myth. But today, SP Phoenix Drone spreads his wings after enduring an eternity of fire. Gale winds scatter the ashes of his rebirth, while blazing flames burn away the shell that once confined him. \"I shall bless all plants with the courage to rise. Let the flames herald a new era.\"</color>",
+      "info": "The phoenix spreads its wings, reborn in flame.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Phoenix Threepeater's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>180×n/1.5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Phoenix Threepeater, inherits its other traits.\n<color=black>•</color> Each cycle of attack fires a Phoenix Pea down every lane. Phoenix Peas pierce up to 2 targets and inflict Enflamed on hit.\n<color=black>•</color> Upon appearance and upon death, unleashes the Jalapeno effect 6 times in every lane and fires 6 Phoenix Peas.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Phoenix Drone Subspecies Unlocked | Phoenix Threepeater & Phoenix Drone: Shots can now pierce infinitely and cause Enflamed explosions upon impact | Effects also apply to SP variants\n2. Phoenix Threepeater & Phoenix Drone: Global enflamed damage bonus 50% → 150%, and regular ignited projectiles can now inflict the debuff  | Effects also apply to SP variants</color>\n\n<color=black>Infernal Sparkwood Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Phoenix Threepeater and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Infernal Sparkwood now ignites the lawn instead of a single lane on spawning Spicy plant. SP Phoenix Threepeater and Drone projectiles splits into all lanes on passing through Infernal Sparkwood</color>",
+      "cost": "Promotion Recipe: <color=#8B0000>Jalapeno > Phoenix Threepeater</color>\n",
+      "sourceFieldsSha256": "edea82f3dc67e95d1b441df7b90b3a5755fd0689c3c0fc9825dd68321480006d"
     },
     {
       "id": 1000,
@@ -4069,6 +4109,14 @@
       "sourceFieldsSha256": "9c17babead2059c378d8a88c3b008db3a75637625d770754e80beb086106abe1"
     },
     {
+      "id": 1484,
+      "name": "Gatling Gloom-shroom",
+      "introduce": "<align=left><color=black>Gatling Gloom-shroom charges fearlessly into battle, and after the fighting is over, she eagerly helps other Commandos maintain their overheated barrels. She's quite experienced at it. She can even whip up a delicious bowl of Spore Soup while she's at it... perhaps eight bowls.</color>",
+      "info": "Gatling Gloom-shroom sprays a large number of piercing spore projectiles in all directions.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>20×2×8×4/1.9s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Targets across the whole lawn and attacks pierce 9 times.\n<color=black>•</color> Each attack has a 2% chance to trigger its Ultimate: restores HP to max, grants 1s Invincibility, and sprays 14 volleys of spore projectiles in 8 directions.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pea-storm Commando + Gloom-shroom</color>\n",
+      "sourceFieldsSha256": "fddb39bb071f4e4256293992a347c911adc9942434fe6df27c889f5c3fc08dd6"
+    },
+    {
       "id": 1485,
       "name": "Snow Threepeater",
       "info": "Snow Threepeater fires Snow Peas at any three rows on the field.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1s</color>\n<color=black>Special: </color><color=#8B0000>Fires one Ice Pea at each of up to 3 rows with the leftmost zombies; attacks inflict Chill, 10 Cryo Points and deal ×4 damage to frozen zombies.</color>",
@@ -4147,6 +4195,14 @@
       "info": "Information about this plant will be revealed in a future update.",
       "cost": "",
       "sourceFieldsSha256": "9005292fcf85f4fcc0108e9d31be0fe0946e7d72cfff351d1404f0e92b43db0b"
+    },
+    {
+      "id": 5000,
+      "name": "SP Phoenix Drone",
+      "introduce": "<align=left><color=black>Perhaps... conquering the skies was never the limit. After becoming a legend, could there still be another transformation waiting? Once again, the phoenix passes through the flames. Its new feathers shimmer brilliantly, carrying a piercing gaze within. \"It is time... to find the paulownia that belongs to me.\"</color>",
+      "info": "The phoenix raises its crown, its feathers glowing with vermilion radiance.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Phoenix Threepeater's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>180/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Phoenix Drone, inherits its other traits; Subspecies of SP Phoenix Threepeater.\n<color=black>•</color> Flying plant. Each cycle of attack fires a Phoenix Pea down every lane. Phoenix Peas pierce up to 2 targets and inflict Enflamed on hit.\n<color=black>•</color> Upon appearance and upon death, unleashes the Jalapeno effect 4 times in every lane and fires 6 Phoenix Peas.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Phoenix Drone Subspecies Unlocked | Phoenix Threepeater & Phoenix Drone: Shots can now pierce infinitely and cause Enflamed explosions upon impact | Effects also apply to SP variants\n2. Phoenix Threepeater & Phoenix Drone: Global enflamed damage bonus 50% → 150%, and regular ignited projectiles can now inflict the debuff  | Effects also apply to SP variants</color>\n\n<color=black>Infernal Sparkwood Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Phoenix Threepeater and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Infernal Sparkwood now ignites the lawn instead of a single lane on spawning Spicy plant. SP Phoenix Threepeater and Drone projectiles splits into all lanes on passing through Infernal Sparkwood</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Blover</color>\n",
+      "sourceFieldsSha256": "bf3e8ab03db000a78d88bf43690bdc434b11a9c703673017d9b8b31868c19645"
     },
     {
       "id": 5001,

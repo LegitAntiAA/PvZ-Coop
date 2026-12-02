@@ -10,6 +10,8 @@ class Zombie;
 
 namespace LawnFusion
 {
+void NativeSourceXXSPotCreated41(Plant*);
+void NativeSourceXXSPotMoved41(Plant*,int originalColumn,int originalRow);
 bool UpdateNativeSourceHypnoPumpkin41(Plant*);
 bool PrefixNativeSourceHypnoPumpkinDamage41(Plant*,int raw); // True consumes/refuses the native continuation.
 bool InsteadNativeSourceHypnoPumpkinDamage41(Plant*,int raw); // Call only after genuine base Instead failed.

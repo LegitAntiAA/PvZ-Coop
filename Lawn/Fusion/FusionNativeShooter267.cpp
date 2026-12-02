@@ -434,8 +434,8 @@ bool MoveNativeShooter267Projectile(Projectile* p)
     if(!IsNativeShooter267Projectile(p))return false;if(!Playing(p)||p->mDead)return true;
     if(SourceSuperFirePea41(p)&&GetNativeProjectileData(p)->sourceMovingWay41==2){
         const float py=float(GetNativeFusionPixelsY(p->mBoard)),land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,p->mPosX+20,p->mRow):float(p->mBoard->GridToPixelY(0,p->mRow));float step=0;
-        if(!TryGetFusionSource41ThreeStep(land+50-py,p->mPosY+p->mPosZ+20,6,step)){Retire(p);return true;}
-        p->mShadowY=p->mPosY+p->mPosZ+20+.7f*py;p->mVelX=float(6*PX*.01);p->mVelY=step;p->mPosX+=p->mVelX;p->mPosY+=step;return true;
+        if(!TryGetFusionSource41ThreeStep(land+50-py,p->mPosY+p->mPosZ+20,GetNativeProjectileData(p)->sourceNormalSpeed41,step)){Retire(p);return true;}
+        p->mShadowY=p->mPosY+p->mPosZ+20+.7f*py;p->mVelX=float(GetNativeProjectileData(p)->sourceNormalSpeed41*PX*.01);p->mVelY=step;p->mPosX+=p->mVelX;p->mPosY+=step;return true;
     }
     auto* b=p->mBoard;auto* d=GetNativeProjectileData(p);
     if(p->mProjectileAge>2000||p->mPosX< -250||p->mPosX>b->GetCellCenterX(b->GetColumnCount()-1,p->mRow)+400||p->mPosY< -250||p->mPosY>900){Retire(p);return true;}

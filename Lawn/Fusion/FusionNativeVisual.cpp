@@ -313,6 +313,12 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1484,"plant-source41-1484","portrait-source41-1484"},
+PlantPackage{306,"plant-source41-306","portrait-source41-306"},
+PlantPackage{301,"plant-source41-301","portrait-source41-301"},
+PlantPackage{226,"plant-source41-226","portrait-source41-226"},
+PlantPackage{5000,"plant-source41-5000","portrait-source41-5000"},
+PlantPackage{999,"plant-source41-999","portrait-source41-999"},
 PlantPackage{1445,"plant-source41-1445","portrait-source41-1445"},
 PlantPackage{989,"plant-source41-989","portrait-source41-989"},
 PlantPackage{987,"plant-source41-987","portrait-source41-987"},
@@ -612,7 +618,7 @@ PlantPackage{924,"plant-source41-924","portrait-source41-924"},
 PlantPackage{934,"batch-934","portrait-batch-934"},
 
 PlantPackage{1056,"plant-source41-1056","portrait-source41-1056",false},
-PlantPackage{242,"batch-242","portrait-batch-242"},
+PlantPackage{242,"plant-source41-242","portrait-source41-242"},
 PlantPackage{1174,"plant-source41-1174","portrait-source41-1174"},
 PlantPackage{1175,"batch269-1175","portrait269-1175"},
 PlantPackage{1082,"plant-source41-1082","portrait-source41-1082",false},
@@ -900,6 +906,8 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{257,"projectile-source41-257","idle",0.0f},
+ProjectilePackage{207,"projectile-source41-207","idle",0.0f},
 ProjectilePackage{210,"projectile-source41-210","idle",0.0f},
 ProjectilePackage{208,"projectile-source41-208","idle",0.0f},
 ProjectilePackage{129,"projectile-source41-129","idle",0.0f},
@@ -957,7 +965,7 @@ ProjectilePackage{173,"projectile-source41-173","idle",0.0f},
 ProjectilePackage{258,"projectile-source41-258","idle",0.0f},
 ProjectilePackage{259,"projectile-source41-259","idle",0.0f},
 ProjectilePackage{227,"projectile-source41-227","idle",0.0f},
-ProjectilePackage{8,"projectile-source41-8","Solar",0.0f},
+ProjectilePackage{8,"projectile-source41-8","idle",0.0f},
 ProjectilePackage{51,"projectile-source41-51","idle",0.0f},
 ProjectilePackage{14,"projectile-source41-14","idle",0.0f},
 
@@ -2972,7 +2980,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -2985,6 +2993,23 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceThreeSpikePose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceShooterGraphLeaf41Plant(plant)){
+        SourceAttackTimelinePose41 phase;bool additive=false;float weight=1;
+        if(!GetNativeSourceShooterGraphLeaf41Pose(plant,phase,additive,weight))return false;
+        out.options.baseBlend.reset();out.actionState=nullptr;out.actionSeconds=-1;
+        if(additive){
+            const bool shooting=data->kind==301&&data->sourceAttack41.timeline.shootQueued;
+            out.baseState=shooting?"idle2":"idle";out.baseSeconds=shooting?data->idleSeconds:data->idleSeconds/data->animationSpeed;
+            if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,weight};
+                if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
+                else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+                else if(data->sourceAttack41.timeline.blending)layer.weight*=phase.incomingWeight;
+                out.options.extraStates.push_back(std::move(layer));}
+        }else{
+            out.baseState=phase.state;out.baseSeconds=phase.seconds;
+            if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        }
     }
     if(IsNativeSourceShooter33Plant41(plant)){
         SourceAttackTimelinePose41 phase;bool additive=false;float weight=1;
@@ -3009,6 +3034,20 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     if(IsNativeSourceGatlingLeaf41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGatlingLeaf41Pose(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceSPThree41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceSPThree41Pose(plant,phase))return false;
+        out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};
+            if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
+            else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+            else if(data->sourceAttack41.timeline.blending)layer.weight*=phase.incomingWeight;
+            out.options.extraStates.push_back(std::move(layer));}
+    }
+    if(IsNativeSourceGloomGatling41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceGloomGatling41Pose(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }

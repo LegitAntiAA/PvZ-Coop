@@ -5,19 +5,34 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
  float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41 callback)
 {
  if(!callback||!std::isfinite(elapsed)||elapsed<0||elapsed>1)return false;
+ const auto enter=[&](Plant*p,SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,uint64_t consumed){
+  if(!SourcePlantGraph41Enter(profile,t,events,edge,consumed))return false;
+  const auto&state=profile.graph->states[edge.target];const auto zero=SourcePlantGraph41Reached(state,0.f);
+  events=(events&0xff00)|zero;auto*d=GetNativePlantData(p);d->sourceAttack41.timeline=t;d->batchShotCount=events;
+  if(profile.consumeParameters&&!profile.consumeParameters(p,consumed))return false;
+  // A real time0 marker belongs to this entry. Consume its complete group
+  // before factories/damage can reenter a frame or actor validator.
+  for(unsigned i=0;i<zero;++i){p=ResolveNativeAttributePlant41(owner);if(!p)return true;
+   if(!callback(p,state.markers[i].event,state.markers[i].sourceInt))return false;
+   p=ResolveNativeAttributePlant41(owner);if(!p)return true;d=GetNativePlantData(p);const auto&now=d->sourceAttack41.timeline;
+   if(now.phase!=t.phase||now.loops!=t.loops||now.seconds!=t.seconds||now.blending!=t.blending||
+      now.outgoing!=t.outgoing||now.outgoingLoops!=t.outgoingLoops||now.outgoingSeconds!=t.outgoingSeconds||
+      now.fadeElapsed!=t.fadeElapsed||now.fadeDuration!=t.fadeDuration||d->batchShotCount!=events)return true;
+  }return true;
+ };
  float remaining=elapsed;
  for(unsigned split=0;remaining>0&&split<128;++split){
   auto*p=ResolveNativeAttributePlant41(owner);if(!p)return true;auto*d=GetNativePlantData(p);
   auto t=d->sourceAttack41.timeline;auto events=d->batchShotCount;
   if(!SourcePlantGraph41TimelineValid(profile,t,events,secondTrigger))return false;
-  auto view=SourcePlantGraph41View(profile,t);auto input=SourcePlantGraph41Input(profile,t,d->animationSpeed);
+  auto view=SourcePlantGraph41View(profile,t);FusionSourceGraph313Parameters input;
+  if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
   const auto&g=*profile.graph;const auto state=view.state;const auto&s=g.states[state];
   const FusionSourceGraph313Cursor before{t.loops,t.seconds},outBefore{t.outgoingLoops,t.outgoingSeconds};
   const FusionSourceGraph313Edge*edge=nullptr;uint64_t consumed=0;
   if(!SelectFusionSourceGraph313Edge(g,0,view,before,before,input,false,false,edge,consumed))return false;
   if(edge){
-   if(!SourcePlantGraph41Enter(profile,t,events,*edge,consumed))return false;
-   d->sourceAttack41.timeline=t;d->batchShotCount=events;continue;
+   if(!enter(p,t,events,*edge,consumed))return false;continue;
   }
   float boundary=0;if(!NextFusionSourceGraph313Boundary(g,0,view,before,input,boundary))return false;
   float dt=(std::min)(remaining,boundary);const bool blending=t.blending;auto outAfter=outBefore;
@@ -74,11 +89,10 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
   // pre-callback copy over it; continue the unspent delta on the fresh state.
   if(replaced||!sameProgress(*d))continue;
   view=SourcePlantGraph41View(profile,d->sourceAttack41.timeline);
-  input=SourcePlantGraph41Input(profile,d->sourceAttack41.timeline,d->animationSpeed);
+  if(!ReadNativeSourcePlantGraph41Input(p,profile,d->sourceAttack41.timeline,d->animationSpeed,input))return false;
   if(!SelectFusionSourceGraph313Edge(g,0,view,before,after,input,false,false,edge,consumed))return false;
   if(edge){t=d->sourceAttack41.timeline;events=d->batchShotCount;
-   if(!SourcePlantGraph41Enter(profile,t,events,*edge,consumed))return false;
-   d->sourceAttack41.timeline=t;d->batchShotCount=events;}
+   if(!enter(p,t,events,*edge,consumed))return false;}
   if(dt==0&&!edge)return false;
  }return remaining<=0;
 }

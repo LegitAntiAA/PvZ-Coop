@@ -272,6 +272,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 #include "FusionNativePotExtra41.inc"
 #include "FusionNativeCherryPot41.inc"
 #include "FusionNativePotBuff41.inc"
+#include "FusionNativeXXSPot22641.inc"
 
 bool UpdateNativeSource41Defender(Plant* p)
 {

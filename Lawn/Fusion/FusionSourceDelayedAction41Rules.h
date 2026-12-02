@@ -2,9 +2,9 @@
 #include <cmath>
 #include <cstdint>
 namespace LawnFusion {
-// Host Board owns active DelayAction clips. No Plant pointer or lifetime is
-// retained: StarHypno.OnEat appends these AFTER its own Die0.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2};
+// Host Board owns actual async continuations. Full generations or captured
+// scalars replace managed references; no raw actor pointer survives a callback.
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -16,9 +16,29 @@ struct SourceDelayedAction41 {
     uint32_t ownerFullUid=0,ownerToken=0;
     uint16_t ownerNetId=0;
     int32_t ordinal=0;
+    uint64_t lifetimeSerial=0;
+    float capturedX=0;
+    int32_t capturedReport=-1;
+    float capturedY=0;
 };
 inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
+    if(action.kind==SourceDelayedAction41Kind::GloomKeepOne)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.1f&&action.lifetimeSerial&&
+        std::isfinite(action.capturedX)&&std::isfinite(action.capturedY)&&action.capturedReport==1484&&
+        action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.index>=1&&action.index<=9&&
+        !action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.ordinal;
+    if(action.capturedY!=0)return false;
+    if(action.kind==SourceDelayedAction41Kind::SPThreeIntro||action.kind==SourceDelayedAction41Kind::SPThreeDeathVolley){
+        if(!std::isfinite(action.remaining)||action.remaining<0||action.remaining>.167f||!action.lifetimeSerial||
+           !std::isfinite(action.capturedX)||action.capturedDamage<0||action.index<1||action.index>5||
+           (action.capturedReport!=999&&action.capturedReport!=5000)||action.targetFullUid||action.targetToken||
+           action.targetNetId||action.targetKind||action.ordinal)return false;
+        return action.kind==SourceDelayedAction41Kind::SPThreeIntro?
+            action.capturedReport==999&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.capturedX==0:
+            !action.ownerFullUid&&!action.ownerToken&&!action.ownerNetId;
+    }
+    if(action.lifetimeSerial||action.capturedX!=0||action.capturedReport!=-1)return false;
     if(action.kind==SourceDelayedAction41Kind::SniperCattailStream)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.05f&&
         action.targetFullUid&&action.targetToken&&action.targetNetId&&

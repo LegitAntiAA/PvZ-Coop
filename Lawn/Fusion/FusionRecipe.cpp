@@ -418,6 +418,7 @@ const FusionRecipe kRecipes[] =
     {22, 28, 1360}, // Fusion4.1 source acquisition
     {22, 29, 1181}, // Blower + Garlic -> GarlicBlover
     {22, 32, 1361}, // Fusion4.1 source acquisition
+    {22, 999, 5000}, // Fusion4.1 source acquisition
     {23, 0, 1412}, // Reviewed Fusion4.1 acquisition
     {23, 3, 1257}, // Fusion4.1 source acquisition
     {23, 7, 1356}, // Fusion4.1 source acquisition
@@ -631,6 +632,7 @@ const FusionRecipe kRecipes[] =
     {916, 32, 923}, // EmeraldUmbrella + Melonpult -> RedEmeraldUmbrella
     {917, 8, 900}, // HypnoQueen + HypnoShroom -> HypnoEmperor
     {918, 16, 919}, // AshThreePeater + Jalapeno -> SuperThreePeater
+    {919, 16, 999}, // Fusion4.1 source acquisition
     {920, 23, 909}, // UltimateBlover + StarFruit -> UltimateStar
     {921, 2, 903}, // GarlicUltimateChomper + CherryBomb -> UltimateChomper
     {922, 21, 911}, // CherryUltimatePumpkin + Cactus -> UltimatePumpkin
@@ -660,6 +662,7 @@ const FusionRecipe kRecipes[] =
     {988, 10, 987}, // Fusion4.1 source acquisition
     {992, 11, 995}, // Fusion4.1 source acquisition
     {995, 10, 992}, // Fusion4.1 source acquisition
+    {999, 22, 5000}, // Fusion4.1 source acquisition
     {1001, 0, 1008}, // Cherryshooter + Peashooter -> DoubleCherry
     {1001, 2, 1005}, // Cherryshooter + CherryBomb -> SuperCherryShooter
     {1001, 1030, 1108}, // Cherryshooter + DoubleShooer -> CherrySplit
@@ -749,6 +752,7 @@ const FusionRecipe kRecipes[] =
     {1067, 1109, 1478}, // Fusion4.1 source acquisition
     {1070, 10, 1072}, // GloomShroom + IceShroom -> IceGloom
     {1070, 16, 1071}, // GloomShroom + Jalapeno -> FireGloom
+    {1070, 1168, 1484}, // Fusion4.1 source acquisition
     {1072, 1046, 910}, // IceGloom + SuperFume -> UltimateGloom
     {1073, 1039, 913}, // TallFireNut + TallIceNut -> UltimateTallNut
     {1074, 1075, 906}, // IceSpikeRock + FireSpikeRock -> ObsidianSpike
@@ -819,6 +823,7 @@ const FusionRecipe kRecipes[] =
     {1168, 7, 1445}, // Fusion4.1 source acquisition
     {1168, 8, 1292}, // Fusion4.1 source acquisition
     {1168, 10, 1165}, // SuperGatling + IceShroom -> SuperSnowGatling
+    {1168, 1070, 1484}, // Fusion4.1 source acquisition
     {1173, 1173, 977}, // Fusion4.1 source acquisition
     {1180, 1060, 1074}, // IceCaltrop + SpikeRock -> IceSpikeRock
     {1185, 1079, 937}, // LanternUmbrella + LanternCactus -> LaserUmbrella

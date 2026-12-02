@@ -13,6 +13,9 @@ struct SourcePlantGraph41Profile {
  bool additive=false;const char* baseIdle="idle";float baseIdleSpeed=1;
  bool shootIsBool=false; // Actual persistent Animator.Shooting, e.g. Source301.
  FusionSourceGraph313Param secondaryParameter=FusionSourceGraph313Param::Shoot2;
+ bool(*readParameters)(const Plant*,FusionSourceGraph313Parameters&)=nullptr;
+ // Canonical parameter flags only, no factories or gameplay callbacks.
+ bool(*consumeParameters)(Plant*,uint64_t consumed)=nullptr;
 };
 inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
 {for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
@@ -21,7 +24,7 @@ inline uint32_t SourcePlantGraph41Reached(const FusionSourceGraph313State&s,floa
 inline bool SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy policy,const SourceAttackTimeline41&t)
 {
  const auto phase=unsigned(t.phase),outgoing=unsigned(t.outgoing);
- const auto valid=[](unsigned value){return value>=17&&value<=20;};
+ const auto valid=[](unsigned value){return value>=17&&value<=23;};
  if((policy!=SourcePlantAttack41Policy::Shooter&&policy!=SourcePlantAttack41Policy::DamageOnly)||!t.ready||!valid(phase)||t.nearZombie||t.shotConsumed||
     !std::isfinite(t.seconds)||t.seconds<0)return false;
  if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;
@@ -63,6 +66,12 @@ inline FusionSourceGraph313Parameters SourcePlantGraph41Input(const SourcePlantG
 }
 inline void SourcePlantGraph41ClearFade(SourceAttackTimeline41&t,uint32_t&events)
 {t.blending=false;t.outgoing=SourceAttackPhase41::Idle;t.outgoingLoops=0;t.outgoingSeconds=t.fadeElapsed=t.fadeDuration=0;events&=255;}
+inline bool ReadNativeSourcePlantGraph41Input(const Plant*p,const SourcePlantGraph41Profile&profile,
+ const SourceAttackTimeline41&t,float speed,FusionSourceGraph313Parameters&out)
+{
+ out=SourcePlantGraph41Input(profile,t,speed);
+ return !profile.readParameters||profile.readParameters(p,out);
+}
 inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAttackTimeline41&t,uint32_t&events,
  const FusionSourceGraph313Edge&edge,uint64_t consumed)
 {

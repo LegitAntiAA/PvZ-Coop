@@ -1,5 +1,6 @@
 #include "FusionNativeSpruce41.h"
 #include "FusionSourceShooter33Rules.h"
+#include "FusionSourceShooterGraphLeaf41Rules.h"
 #include "FusionNativePotTrajectory41.h"
 #include "FusionNativeDefender.h"
 #include "FusionSourcePlantShootEvent41Rules.h"
@@ -99,7 +100,7 @@ bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,fl
        (policy==SourcePlantAttack41Policy::GatlingDoom930?(d->kind!=930&&d->kind!=972):
         policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
         policy==SourcePlantAttack41Policy::Thrower?!FindSourceThrower41(d->kind):
-        policy==SourcePlantAttack41Policy::Shooter?!FindSourceShooter33Profile41(d->kind):
+        policy==SourcePlantAttack41Policy::Shooter?!FindSourceShooter33Profile41(d->kind)&&!FindSourceShooterGraphLeaf41Profile(d->kind):
         policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;
     const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
     SourcePlantAttack41State next;
@@ -170,7 +171,7 @@ bool CommitSourceModifier41(const Attack41Key& key,SourcePlantAttack41State&& st
 }
 bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=0&&key!=15&&key!=20&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    if((key!=0&&key!=15&&key!=19&&key!=20&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next));
 }
 bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)

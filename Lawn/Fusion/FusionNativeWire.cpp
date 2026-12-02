@@ -157,7 +157,11 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.U32(v.instanceToken);
     io.U32(v.batchShotCount); io.U16(v.batchRageTicks); io.U16(v.batchBagCount); io.U8(v.batchMode);
     if(v.kind==1064){io.F32(v.sourceThreeSpikeShootTimer41);io.F32(v.sourceThreeSpikeExtraTimer41);}
+    if(v.kind==1076){io.I32(v.sourceShooterGrowLevel1076_41);io.Bool(v.sourceShooterGrowQueued1076_41);}
+    if(v.kind==996){io.I32(v.sourceThisCount996_41);io.I32(v.sourceCurrentCount996_41);io.I32(v.sourceRestCount996_41);}
+    if(v.kind==1471)io.F32(v.sourceHostSearch1471_41);
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
+    io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);
     io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
     io.F32(v.sourceJalaPuffShield41.x);io.F32(v.sourceJalaPuffShield41.y);io.U8(v.sourceJalaPuffShield41.row);io.Bool(v.sourceJalaPuffShield41.bound);
     if(v.disable363.size()>65535){io.valid=false;return;}
@@ -290,7 +294,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.F32(v.sourceNormalSpeed41);
     io.F32(v.sourceTrackSpeed41);
     io.I32(v.sourceAttributeCount41);
-    if(v.kind==97||v.kind==210){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
+    if(v.kind==8||v.kind==97||v.kind==210){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
     io.F32(v.sourceProjectileScale41);
     if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
 }
@@ -346,7 +350,7 @@ template <typename IO> void Fields(IO& io,FusionTrainingDummy54View& v)
 }
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
-    io.U16(v.kind); io.U32(v.instanceToken);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
+    io.U16(v.kind); io.U32(v.instanceToken);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
     auto&timeBomb=v.sourceTimeBomb41;io.Bool(timeBomb.present);io.F32(timeBomb.seconds);io.F32(timeBomb.offsetX);io.F32(timeBomb.offsetY);io.I32(timeBomb.damage);io.I32(timeBomb.report);if(!SourceTimeBomb41Valid(timeBomb)||(timeBomb.report!=-1&&!FusionFindPlant(timeBomb.report)))io.valid=false;
     if(v.sourceBallistaBombs41.size()>65535){io.valid=false;return;}
     uint16_t bombs=uint16_t(v.sourceBallistaBombs41.size());io.U16(bombs);if(!io.valid)return;
@@ -825,6 +829,21 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                !SourceThreeSpikeAttack41Valid(v.sourceAttack41,v.batchShotCount))return false;
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1484){
+            if(v.damageStage||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
+               !SourceGloomGatling41AttackValid(v.sourceAttack41,v.batchShotCount))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&FindSourceShooterGraphLeaf41Profile(v.kind)){
+            if(v.damageStage||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
+               !SourcePlantGraph41TimelineValid(*FindSourceShooterGraphLeaf41Profile(v.kind),v.sourceAttack41.timeline,v.batchShotCount,false))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&SourceSPThree41Kind(v.kind)){
+            if(v.damageStage||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
+               !SourceSPThree41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount))return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&SourceGatlingLeaf41Kind(v.kind)){
             if(v.damageStage||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
                !SourceGatlingLeaf41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount,v.batchMode,v.batchBagCount))return false;
@@ -1071,6 +1090,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     {
         const auto& data=record.data;
         if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind);}))return false;
+        if(data.sourceFollowPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceFollowPlant41.id&&target.data.instanceToken==data.sourceFollowPlant41.token&&FusionUsesSource41Plant(target.data.kind);}))return false;
         if(data.sourceJalapuff41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& owner){return owner.id==data.sourceJalapuff41.id&&owner.data.instanceToken==data.sourceJalapuff41.token&&owner.data.kind==990&&FusionUsesSource41Plant(990);}))return false;
     }
     std::set<uint32_t> equipmentTokens;std::set<uint8_t> equipmentClaims;std::set<std::pair<uint16_t,uint32_t>> equipmentSources;
