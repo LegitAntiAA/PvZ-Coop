@@ -299,6 +299,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePlantCurse41(plant))return;
     UpdateNativePlantDamage41Timers(plant);
     UpdateNativeSourcePlantWet41(plant);
+    UpdateNativeSourceCaltropWaterSpeed41(plant);
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind)){
         if(!plant->mDead&&!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!plant->mBoard->mPaused&&plant->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(plant)->idleSeconds+=.01f;
         return;

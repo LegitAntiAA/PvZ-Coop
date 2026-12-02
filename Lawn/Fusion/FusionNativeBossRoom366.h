@@ -52,5 +52,5 @@ bool NativeSourcePlantInvincible366(const Plant*);
 bool PreflightNativeBossCrush366(Zombie*,const FusionBoss361View&,bool rv,std::string* error=nullptr);
 bool ApplyNativeBossCrush366(Zombie*,const FusionBoss361View&,bool rv);
 // Actual source Plant.Crashed, also usable by other source crushing callers.
-bool ApplyNativeSourcePlantCrashed366(Plant*,Zombie* sourceBoss=nullptr);
+bool ApplyNativeSourcePlantCrashed366(Plant*,Zombie* sourceBoss=nullptr,int sourceSound=-1);
 }

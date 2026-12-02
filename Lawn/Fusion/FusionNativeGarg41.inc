@@ -19,7 +19,8 @@ bool GargCrashable41(Plant*p)
  const auto*d=GetNativePlantData(p);if(!d)return false;
  bool nut=false,big=false,cal=false,umbrella=false,rock=false;int level=0;
  if(!GetNativeExtendedZombie313Hooks().plantTraits(p,nut,big,level,cal,umbrella,rock))return false;
- return !GargUncrashableCategory41(d->kind)&&!NativeBatchPlantInvincible(p)&&
+ return !GargUncrashableCategory41(d->kind)&&!(d->sourceDamage41.jigsawMask&(1u<<7))&&
+  !NativeSource41PotBlocksCrush(p)&&!NativeBatchPlantInvincible(p)&&
   !(nut&&level>=3)&&d->kind!=931&&d->kind!=976&&d->kind!=1095;
 }
 bool GargProtect41(Zombie*z,Plant*p,bool&protectedPlant)
@@ -27,7 +28,7 @@ bool GargProtect41(Zombie*z,Plant*p,bool&protectedPlant)
  protectedPlant=!p||p->mDead;if(protectedPlant)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
  const auto kind=key.kind;
- if(kind==938){protectedPlant=true;return ApplyNativeSourcePlantCrashed366(p,z);} // Actual GoldHypnoDoom.Crashed(false,0,z).
+ if(kind==938){protectedPlant=true;return ApplyNativeSourcePlantCrashed366(p,z,0);} // Actual GoldHypnoDoom.Crashed(false,0,z).
  // 5007 inherits GoldHypnoDoom but is not an admitted ordinary plant factory.
  if(kind==5007)return false;
  if(!GargCaltropProtectLineage41(kind))return true;
@@ -56,7 +57,7 @@ bool GargCrashPlant41(Zombie*z,const NativePlant41Key&key,bool crash)
  // same virtual Crashed(true,Random.Range(8,10),damageMaker).
  if(Kind(z)==76||Kind(z)==240)h.sound(z,75,.5f);
  const int sound=h.randomInt(z->mBoard,8,10);if(sound<8||sound>=10)return false;
- h.sound(z,uint16_t(sound),.5f);return ApplyNativeSourcePlantCrashed366(p,z);
+ return ApplyNativeSourcePlantCrashed366(p,z,sound);
 }
 // Physics overlap uses the actual imported plant/root colliders, including
 // every collider identity. sharedCols is the real source32-element buffer.

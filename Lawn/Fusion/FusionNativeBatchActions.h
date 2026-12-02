@@ -20,6 +20,7 @@ void NativeBatchPlantPlaced(Plant* plant);
 // UpdateShooter. true suppresses those family branches, not common DoSpecial.
 bool UpdateNativeBatchAction(Plant* plant);
 bool UpdateNativeSourceSpread41(Plant*);
+void UpdateNativeSourceCaltropWaterSpeed41(Plant*);
 void UpdateNativeBatchActionPhase(Plant* plant);
 bool DispatchNativeBatchShot(Plant* plant);
 bool ApplyNativeBatchSpecial(Plant* plant);

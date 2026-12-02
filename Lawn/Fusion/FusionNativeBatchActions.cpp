@@ -47,6 +47,7 @@
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeButter.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeFireActionBatch.h"
@@ -293,7 +294,7 @@ bool SourceCaltropCurrent41(const NativePlant41Key& key)
 {const auto* c=key.app&&key.app->mBoard==key.board&&GetNativeContextLifetimeSerial41(key.board)==key.lifetimeSerial?GetNativeContext(key.board):nullptr;return c&&c->epoch==key.epoch&&!c->adventureTeardown;}
 bool SourceCaltropTouches41(const NativePlant41Key& key,float x,float y,Zombie* z,bool attack,bool car=false)
 {
- const bool direct=attack&&(key.kind==1062||key.kind==1063||key.kind==1180);
+ const bool direct=attack&&(key.kind==970||key.kind==1238||key.kind==1062||key.kind==1063||key.kind==1180);
  const bool fume=key.kind==1438&&!car;
  const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(key.board),cx=x+(fume?3.5*px:direct?0:.5*px),halfX=fume?3.5*px:.5*px,halfY=direct?.5*py:py;
  std::array<MiasmaPoint41,8> points;uint8_t n=0;bool enabled=false,touches=false;
@@ -307,8 +308,37 @@ bool SourceCaltropReady41(Plant* p)
  Zombie* z=nullptr;while(key.board->IterateZombies(z))if(const auto* d=GetNativeSourceZombieData(z);d&&!z->mDead&&!z->mNetGhost&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&z->mRow==p->mRow&&(key.kind==1438?SourceCaltrop41FumeTarget(GetNativeFusionZombieStatus(z),z->mMindControlled):((key.kind==1415&&GetNativeFusionZombieStatus(z)==10)||SourceCaltrop41Target(GetNativeFusionZombieStatus(z),z->mMindControlled)))&&SourceCaltropTouches41(key,x,y,z,false))return true;
  return false;
 }
+bool SourceSuperCaltropStrike41(Plant* p)
+{
+ NativePlant41Key key;float x=0,y=0;
+ if(!TryBindNativePlant41(p,key)||!SourceCaltropCurrent41(key)||!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ std::vector<uint32_t> targets,order;if(!GetNativeSourceZombieBirthOrder313(key.board,order))return false;
+ for(auto uid:order){auto*z=key.board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+  if(z&&d&&!z->mDead&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&z->mRow==p->mRow&&
+     SourceBamboo41LandStatus(GetNativeFusionZombieStatus(z))&&SourceCaltropTouches41(key,x,y,z,true))targets.push_back(uid);
+ }
+ bool hit=false;
+ for(auto uid:targets){
+  if(!SourceCaltropCurrent41(key))return true;
+  p=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto*owner=GetNativePlantData(p);
+  if(!p||!owner||owner->kind!=970||owner->instanceToken!=key.instanceToken)return true;
+  auto*z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw)||!ApplyNativeSourceTypedDamage41(z,4,raw,970,false))return false;
+  hit=true;if(!SourceCaltropCurrent41(key))return true;
+  z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead)ApplyNativeSourceCaltropKnockBack41(z,.2f);
+  p=key.board->mPlants.DataArrayTryToGet(key.fullUid);auto*d=GetNativePlantData(p);
+  if(!p||!d||d->kind!=970||d->instanceToken!=key.instanceToken)return true;
+  // The actual field counts recipients, including lethal hits, not attack cycles.
+  if(++d->sourceAttributeCount41>=3){d->sourceAttributeCount41=0;
+   z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead)(void)ApplyNativeFusionButter(z,100,true);
+  }
+ }
+ if(hit&&SourceCaltropCurrent41(key))LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
+ return true;
+}
 bool SourceCaltropStrike41(Plant* p)
 {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==970&&FusionUsesSource41Plant(970))return SourceSuperCaltropStrike41(p);
  NativePlant41Key key;float x=0,y=0;
  if(!SourceCaltrop41(p)||!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(key.board)||!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return false;const int row=p->mRow,type=key.kind==1180?5:key.kind==1438?1:4;
@@ -358,6 +388,7 @@ bool SourceCaltropStrike41(Plant* p)
     ApplyNativeSourceTypedDamage41(z,4,extra,key.kind,false);
    }
   }
+  else if(key.kind==1238)(void)SetNativeSourceKelped41(z,2.f,true);
   else if(key.kind==1063)ApplyNativeSourceCaltropKnockBack41(z,.2f);
   else if(key.kind==1062||key.kind==1075)NativeWarmAfterDamage(z);
   else if(key.kind==1180)AddNativeColdLevel(z,10,0);
@@ -928,6 +959,17 @@ bool FeedNativeSourceScaredySea41(Plant*p)
 }
 #include "FusionSourceSeaFed41.inc"
 bool NativeSourceSquashLeafRemoving41(Plant*p,int reason){return SourceSunSquashDie41(p,reason);}
+void UpdateNativeSourceCaltropWaterSpeed41(Plant* p)
+{
+ auto*d=GetNativePlantData(p);if(!d||d->kind!=1238||!FusionUsesSource41Plant(1238)||!Host(p)||p->mDead||
+    p->mBoard->mPaused||p->mBoard->mMainCounter%2||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return;
+ // Ordinary Adventure has the actual dry0/water1 grid levels. OnFixedUpdate
+ // sets index4 to min(WaterLevel,1)*.5; repeated sets must not stack.
+ const float value=p->mBoard->IsPoolSquare(p->mPlantCol,p->mRow)?.5f:0.f;
+ const float delta=value-d->sourceWaterSpeed4_41;if(!delta)return;
+ auto next=d->sourceAttack41;next.speedAdder+=delta;next.attributeSpeed+=delta;
+ if(SourcePlantAttack41StateValid(next)){d->sourceAttack41=std::move(next);d->sourceWaterSpeed4_41=value;}
+}
 bool IsNativeBatchAction(const Plant* plant) { return Profile(plant)!=nullptr; }
 const FusionShooterTimingProfile* GetNativeBatchTimingProfile(const Plant* plant) { return Timing(plant); }
 void InitializeNativeBatchAction(Plant* plant)
@@ -1043,7 +1085,7 @@ bool UpdateNativeBatchAction(Plant* plant)
         else if (plant->mState==STATE_SCAREDYSHROOM_SCARED)
         { plant->mState=STATE_NOTREADY; plant->PlayIdleAnim(15); }
     }
-    if (--plant->mLaunchCounter>0) return true;
+    if ((SourceCaltrop41(plant)?AdvanceNativeSourceAttackCounter41(plant):--plant->mLaunchCounter)>0) return true;
     if (family==FusionBatchActionFamily::Caltrop)
     {
         TryGetFusionCaltropCycleTicks(data->kind,RandRangeFloat(-.1f,.1f),plant->mLaunchCounter);

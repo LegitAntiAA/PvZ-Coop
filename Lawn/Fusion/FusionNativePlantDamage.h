@@ -7,6 +7,7 @@ namespace LawnFusion
 {
 // Source damage types stay distinct from native weapon flags and removal reasons.
 void ApplyNativeSourcePlantDamage(Plant* plant,int damage,int sourceType);
+void ApplyNativeSourcePlantBaseDamage41(Plant* plant,int damage,int sourceType);
 bool AdjustNativeSourcePlantDamage(Plant* plant,int& damage,int sourceType);
 // Only the HP-death continuation; explicit virtual Die/OnEat remain separate.
 bool TryNativeSourcePlantFatalHealthRescue41(Plant*);

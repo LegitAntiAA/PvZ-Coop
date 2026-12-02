@@ -218,6 +218,8 @@ struct NativePlantData
     int32_t sourceAttributeCount41=0;
     float sourcePumpkinSupplyTimer41=0; // Actual1327 supplyTimer; its own FIFO update owns the timer.
     float sourceHypnoPumpkinTimer41=0; // Actual967 hypnoTimer, separate from AttributeCountdown.
+    float sourceWaterSpeed4_41=0; // Actual Plant.ModifySpeed key4, the land kelp's water contribution.
+    float sourceGatlingTimer41=0; // Actual SuperSnowGatling.timer(+280), separate from rage count.
     float sourceStarGrowWait41=-1;
     SourceChomperDerived41State sourceChomperDerived41;
     SourceUltimateGatling41State sourceUltimateGatling41;
@@ -321,6 +323,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!std::isfinite(d.sourceHypnoPumpkinTimer41)||d.sourceHypnoPumpkinTimer41<0||d.sourceHypnoPumpkinTimer41>15||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=967)&&d.sourceHypnoPumpkinTimer41!=0))return false;
     if(!SourcePlantAttack41StateValid(s))return false;
+    if(!std::isfinite(d.sourceGatlingTimer41)||d.sourceGatlingTimer41<0||d.sourceGatlingTimer41>5||
+       ((!FusionUsesSource41Plant(d.kind)||(d.kind!=985&&d.kind!=1407&&d.kind!=1423&&d.kind!=1432&&d.kind!=1471))&&d.sourceGatlingTimer41!=0))return false;
+    if((d.sourceWaterSpeed4_41!=0&&d.sourceWaterSpeed4_41!=.5f)||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=1238)&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
@@ -366,6 +372,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==970||d.kind==1238)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
+        (d.kind==970?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2):d.sourceAttributeCount41==0);}
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind))return neutral&&SourceHypnoPumpkin41ClockValid(d.sourceAttribute41)&&
         (d.kind==1205?d.sourceAttributeCount41==0:d.sourceAttributeCount41>=0);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1327)return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3;
@@ -726,6 +734,7 @@ struct NativeContext
     std::unordered_map<uint32_t, uint32_t> zombieInstanceTokens; // Local full generation -> opaque host generation.
     std::unordered_map<uint32_t, GarlicActionState> garlicZombies;
     std::unordered_map<uint32_t, NativeSourceZombieData> sourceZombies;
+    std::unordered_map<uint32_t,int> sourceImpOriginalRow41; // Host-only actual Imp37.originalRow(+680).
     std::unordered_map<uint32_t, uint64_t> sourceZombieBirthOrdinals; // HOST actual birth order, not sparse IDs.
     uint64_t sourceZombieBirthSequence=0;
     std::unordered_map<uint32_t, NativeSourceZombieKinematics41> sourceZombieKinematics41; // Host measured native motion; never sent as a second clock.

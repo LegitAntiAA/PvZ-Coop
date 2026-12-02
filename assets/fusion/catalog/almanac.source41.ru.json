@@ -749,6 +749,14 @@
       "sourceFieldsSha256": "cbee9aaef3f85ffe4a3edf977d5476b068060766806df049fdd22efffab2b71b"
     },
     {
+      "id": 970,
+      "name": "Маслоконвейер",
+      "introduce": "<align=left><color=black>Маслоконвейер работает на огромном маслозаводе. Тяжёлый однообразный труд так его утомляет, что он каждый день высовывает язык. После смены хочется лишь полежать дома, но зомби слетаются словно мухи и снова заставляют браться за дело. Увы, битва ничем не лучше работы: всё тот же бесконечный масляный конвейер.</color>",
+      "info": "Маслоконвейер — липкая и скользкая «дорога Зомзифа».\n\n<color=#4A2900>Условие использования: режим «Одиссея»</color>\n<color=black>Урон: </color><color=#8B0000>40/1,5 с</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Машины его игнорируют. Невосприимчив к большинству видов урона; удары гаргантюа наносят 10 урона.\n<color=black>•</color> Атаки отталкивают зомби, но больше не прокалывают шины.\n<color=black>•</color> Каждое третье попадание обездвиживает одного зомби маслом на 1 секунду.</color>\n<color=black>Модификаторы «Одиссеи»:</color>\n<color=#8B0000>1. Масляное оглушение длится втрое дольше | Открывается подвид Кукурузного горшка\n2. Зомби на нём непрерывно скользят вправо</color>",
+      "cost": "Рецепт скрещивания: <color=#8B0000>Кабачковый шип + Масляный шип</color>\n",
+      "sourceFieldsSha256": "366c9ab971b278d9e62e28a7f6384b1bf5f74ddffe5f5fe11d5d54187c6fb0c6"
+    },
+    {
       "id": 971,
       "name": "Улучшенный пулемётный думогриб",
       "info": "SP Gatling Doom fires Irradiated Shells that inflict extra effects based on status debuffs.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Doom Gatling's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Doom Gatling, inherits its other traits.\n<color=black>•</color> Fires Irradiated Shells that ignore Type 2 armor in rounds of 4 and applies Irradiated debuff. Fires an Ultimate Irradiated Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Irradiated Shell is shot. Ultimate Irradiated Shells deal splash damage over a large area twice.\n<color=black>•</color> Depending on the target's debuffs, gains the following effects:\n- Chilled: Freezes the target for 1s and multiplies the damage of this hit by 4.\n- Enflamed: Triggers an Enflamed explosion dealing the same damage as this hit.\n - Poisoned: Deals extra damage equal to (hit damage × 0.5 × [Poison value]).\n<color=black>•</color> Only Ultimate Irradiated Shell's second explosion triggers the effects above. See Doomwood's entry for extra interactions between Irradiated and other debuffs.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
@@ -2475,6 +2483,14 @@
       "introduce": "<align=left><color=black>Doom-nut is a huge fan of Batman. He rarely speaks, preferring to lurk in shadows, and only shows up at the occasional Comic-cons. One time, he startled Cosmo-pult in a hallway. \"When did Doom-shroom get... this bulky?\" the old corn muttered.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Doom-shroom</color>\n",
       "sourceFieldsSha256": "bc49c4f96d1303c7e9f1baf5e83663ba785c923d3f499f6ef70f944f463591e7"
+    },
+    {
+      "id": 1238,
+      "name": "Шиповодоросль",
+      "introduce": "<align=left><color=black>Основав знаменитую сеть подводных массажных салонов для ног, Шиповодоросль перевернула представления о спа-процедурах. Филиалы открылись во всех биомах, а новые полосы массажа для автомобилей только подстегнули бизнес. При таких пробках клиентов особенно много.</color>",
+      "info": "Шиповодоросль накладывает опутывание на зомби даже на суше.\n\n<color=black>Урон: </color><color=#8B0000>20/1 с</color>\n<color=black>Особенности: </color><color=#8B0000>Атаки добавляют одну единицу сухопутного опутывания, которое втрое слабее подводного.</color>",
+      "cost": "Рецепт скрещивания: <color=#8B0000>Водоросль > Шип</color>\n",
+      "sourceFieldsSha256": "ba334f33e282e292c0393a58647cf959c810971cdfcdfce470d6ef2d6307182b"
     },
     {
       "id": 1239,

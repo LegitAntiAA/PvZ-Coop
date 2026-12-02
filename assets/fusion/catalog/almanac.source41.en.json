@@ -749,6 +749,14 @@
       "sourceFieldsSha256": "cbee9aaef3f85ffe4a3edf977d5476b068060766806df049fdd22efffab2b71b"
     },
     {
+      "id": 970,
+      "name": "Cornveyor Weed",
+      "introduce": "<align=left><color=black>Cornveyor Weed works at a large butter-processing factory, where the heavy, monotonous labor leaves him so exhausted that he sticks out his tongue every day. After work, all he wants is to lie down at home and rest, but zombies keep coming like flies, forcing him back into battle. Unfortunately, the fighting is just as dull as his day job: a never-ending butter conveyor line.</color>",
+      "info": "Corneyor Weed is a sticky, slippery \"road of Zomzomphus.\"\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Ignored by vehicles and immune to most types of damage; takes 10 damage when smashed by Gargantuars.\n<color=black>•</color> Attacks knock back but no longer pops tires.\n<color=black>•</color> Every 3 total hits, applies 1 second of Butter stun to one zombie.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Cornveyor Weed's Butter stun duration ×3 | Cornposter Pot Subspecies Unlocked\n2. Now makes zombies on it to continuously slide to the right</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squashweed + Butterweed</color>\n",
+      "sourceFieldsSha256": "366c9ab971b278d9e62e28a7f6384b1bf5f74ddffe5f5fe11d5d54187c6fb0c6"
+    },
+    {
       "id": 971,
       "name": "SP Gatling Doom",
       "info": "SP Gatling Doom fires Irradiated Shells that inflict extra effects based on status debuffs.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Doom Gatling's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Doom Gatling, inherits its other traits.\n<color=black>•</color> Fires Irradiated Shells that ignore Type 2 armor in rounds of 4 and applies Irradiated debuff. Fires an Ultimate Irradiated Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Irradiated Shell is shot. Ultimate Irradiated Shells deal splash damage over a large area twice.\n<color=black>•</color> Depending on the target's debuffs, gains the following effects:\n- Chilled: Freezes the target for 1s and multiplies the damage of this hit by 4.\n- Enflamed: Triggers an Enflamed explosion dealing the same damage as this hit.\n - Poisoned: Deals extra damage equal to (hit damage × 0.5 × [Poison value]).\n<color=black>•</color> Only Ultimate Irradiated Shell's second explosion triggers the effects above. See Doomwood's entry for extra interactions between Irradiated and other debuffs.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
@@ -2475,6 +2483,14 @@
       "introduce": "<align=left><color=black>Doom-nut is a huge fan of Batman. He rarely speaks, preferring to lurk in shadows, and only shows up at the occasional Comic-cons. One time, he startled Cosmo-pult in a hallway. \"When did Doom-shroom get... this bulky?\" the old corn muttered.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Doom-shroom</color>\n",
       "sourceFieldsSha256": "bc49c4f96d1303c7e9f1baf5e83663ba785c923d3f499f6ef70f944f463591e7"
+    },
+    {
+      "id": 1238,
+      "name": "Tangle Weed",
+      "introduce": "<align=left><color=black>Founder of the now-famous aquatic foot massage empire, Tangle Weed has redefined spa therapy. With branches in every biome and a new line of vehicular massage lanes, business is booming—especially with traffic this bad.</color>",
+      "info": "Tangle Weed applies Tangle Value to zombies, even though it is on land.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>Attacks add 1 land Tangle Value (1/3 the efficacy of aquatic Tangle Value).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Tangle Kelp > Spikeweed</color>\n",
+      "sourceFieldsSha256": "ba334f33e282e292c0393a58647cf959c810971cdfcdfce470d6ef2d6307182b"
     },
     {
       "id": 1239,

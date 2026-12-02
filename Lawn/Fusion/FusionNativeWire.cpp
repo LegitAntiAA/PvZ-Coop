@@ -263,6 +263,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.kind==1327)io.F32(v.sourcePumpkinSupplyTimer41);
     if(!SourcePumpkinSupplyTimer41Valid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePumpkinSupplyTimer41))io.valid=false;
     if(v.kind==967)io.F32(v.sourceHypnoPumpkinTimer41);
+    if(v.kind==1238)io.F32(v.sourceWaterSpeed4_41);
+    if(v.kind==985||v.kind==1407||v.kind==1423||v.kind==1432||v.kind==1471)io.F32(v.sourceGatlingTimer41);
     if(!std::isfinite(v.sourceHypnoPumpkinTimer41)||v.sourceHypnoPumpkinTimer41<0||v.sourceHypnoPumpkinTimer41>15||
        ((!FusionUsesSource41Plant(v.kind)||v.kind!=967)&&v.sourceHypnoPumpkinTimer41!=0))io.valid=false;
     if(v.kind==1375)
@@ -815,6 +817,11 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             !FusionNativeAnimationSpeedValid(v.kind, v.animationSpeed) || !ValidNativeAncestry(v)) return false;
         if(FusionUsesSource41Plant(v.kind)?(v.sourceSnapshotMaximum41<=0||v.sourceSnapshotHealth41<0):(v.sourceSnapshotHealth41!=0||v.sourceSnapshotMaximum41!=0))return false;
         if(FusionUsesSource41Plant(v.kind)&&FindSourceThrowerEmission41(v.kind)&&bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;
+        if(FusionUsesSource41Plant(v.kind)&&(v.kind==970||v.kind==1238)){
+            if(v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||
+               v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken)return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&SourceHypnoPumpkin41Kind(v.kind)){
             if(!SourceHypnoPumpkin41StateValid(v.kind,v.sourceAttributeCount41,v.batchMode,v.sourceHypnoPumpkinTimer41)||
                v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||!SourceShooterParent41Fresh(v.sourceAttack41.parent)||

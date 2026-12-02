@@ -16,6 +16,7 @@
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeCold.h"
@@ -210,11 +211,18 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
  if(rv&&view.kind==46&&!CanFallNativeConveyorCards366(boss->mBoard,error))return false;
  return true; // Existing arbitrary recursive plant callback budget boundary.
 }
-bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss)
+bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
 {
  if(NativeSourcePumpkinCrashed41(p))return true;
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
  const auto kind=d->kind;
+ if(kind==970&&FusionUsesSource41Plant(970)){
+   if(NativeSource41PotBlocksCrush(p))return true;
+   NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+   ApplyNativeSourcePlantBaseDamage41(p,10,0);
+   if((p=ResolveNativeAttributePlant41(key)))p->mEatenFlashCountdown=25;
+   return true;
+ }
  if(kind==1377&&FusionUsesSource41Plant(kind))return ExplodeNativeKelpPuff41(p);
  if(kind==1313&&FusionUsesSource41Plant(kind)){
    if(boss&&!boss->mDead&&!boss->mMindControlled)(void)SetNativeSourceKelped41(boss,1.f,false);
@@ -236,6 +244,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss)
  // GameObject. Native's existing squished Plant is that render-only tail.
  // Real Die(0) runs all current source/native removal callbacks at this point.
  float shadowX=0,shadowY=0;if(!p->GetShadowCenter(shadowX,shadowY))return false;
+ if(sourceSound>=0)LawnNet::NetPlaySourceSound284(app,uint16_t(sourceSound),.3f,1.f);
  p->Die(0);
  if(!Same(app,b,epoch))return true;p=b->mPlants.DataArrayTryToGet(uid);d=GetNativePlantData(p);if(!p||!d)return true;
  d->crushFlags366|=2;d->crushShadowX366=shadowX;d->crushShadowY366=shadowY;p->mDead=false;p->mSquished=true;p->mDisappearCountdown=300;

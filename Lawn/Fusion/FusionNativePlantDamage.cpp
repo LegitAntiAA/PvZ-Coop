@@ -404,6 +404,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
     // HypnoPumpkin's override runs before Plant.TakeDamage's IronCurtain/limit.
     if(PrefixNativeSourceHypnoPumpkinDamage41(p,damage))return true;
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==970&&FusionUsesSource41Plant(970))return true; // Actual virtual TakeDamage RET; explicit base calls remain real.
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==1257&&FusionUsesSource41Plant(1257)){
         ApplyNativeSourcePlantDamage(p,damage,sourceType);return true;
     }
@@ -474,6 +475,10 @@ static void ApplyNativeSourcePlantDamageCore41(Plant* p,int damage,int sourceTyp
     LawnNet::NetTrace("Fusion native source Plant damage id=%u type=%d input=%d hp=%d->%d tick=%d",
         p->mNetId,sourceType,damage,before,p->mPlantHealth,p->mBoard->mMainCounter);
     if(!p->mDead&&p->mPlantHealth<=0)p->Die();
+}
+void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
+{
+ ++sourceNutDamageBaseDepth41;ApplyNativeSourcePlantDamageCore41(p,damage,sourceType);--sourceNutDamageBaseDepth41;
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {

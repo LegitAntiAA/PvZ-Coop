@@ -340,6 +340,7 @@ const FusionRecipe kRecipes[] =
     {17, 10, 1180}, // Caltrop + IceShroom -> IceCaltrop
     {17, 13, 1063}, // Caltrop + Squash -> SquashSpike
     {17, 14, 1064}, // Caltrop + ThreePeater -> ThreeSpike
+    {17, 15, 1238}, // Fusion4.1 source acquisition
     {17, 16, 1062}, // Caltrop + Jalapeno -> JalaSpike
     {17, 18, 1061}, // Caltrop + TorchWood -> TorchSpike
     {17, 21, 1415}, // Fusion4.1 source acquisition
@@ -727,6 +728,7 @@ const FusionRecipe kRecipes[] =
     {1060, 10, 1074}, // SpikeRock + IceShroom -> IceSpikeRock
     {1060, 16, 1075}, // SpikeRock + Jalapeno -> FireSpikeRock
     {1062, 1060, 1075}, // JalaSpike + SpikeRock -> FireSpikeRock
+    {1063, 1337, 970}, // Fusion4.1 source acquisition
     {1065, 10, 908}, // GatlingPuff + IceShroom -> SnowGatlingPuff
     {1067, 10, 1068}, // CattailPlant + IceShroom -> IceCattail
     {1067, 16, 1069}, // CattailPlant + Jalapeno -> FireCattail
@@ -839,6 +841,7 @@ const FusionRecipe kRecipes[] =
     {1320, 1030, 1322}, // Reviewed Fusion4.1 now-admitted tap4 parents
     {1321, 0, 1322}, // Reviewed Fusion4.1 tap4 acquisition
     {1332, 2, 959}, // Fusion4.1 source acquisition
+    {1337, 1063, 970}, // Fusion4.1 source acquisition
     {1385, 0, 1386}, // Reviewed Fusion4.1 acquisition
     {1385, 1030, 1387}, // Reviewed Fusion4.1 acquisition
     {1385, 1090, 1388}, // Reviewed Fusion4.1 acquisition
