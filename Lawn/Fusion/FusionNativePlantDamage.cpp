@@ -436,7 +436,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
     // HypnoPumpkin's override runs before Plant.TakeDamage's IronCurtain/limit.
     if(PrefixNativeSourceHypnoPumpkinDamage41(p,damage))return true;
-    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1005||d->kind==3000)&&sourceType==15)return true;
+    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==901||d->kind==1005||d->kind==3000)&&sourceType==15)return true;
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1004||d->kind==1295||d->kind==1312)){
         NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
         ApplyNativeSourcePlantBaseDamage41(p,damage,sourceType);

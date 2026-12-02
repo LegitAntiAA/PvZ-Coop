@@ -62,6 +62,7 @@ struct SourceDelayedAction41;
 void ResumeNativeSourceSniperCattail41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceGloomGatling41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceSPThree41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourceCherryUltimate901_41(Board*,const SourceDelayedAction41&);
 bool NativeSourceSniper41WorldSupported(const Board*);
 bool NativeSourceSniper41PublicShoot1(Plant*); // Real virtual73 only; no parent counter/Event5.
 bool InitializeNativeSourceSniper41Plant(Plant*);
@@ -73,6 +74,7 @@ bool ApplyNativeSourceLaserModifiers41(Plant*,int row,float x,float y,float leng
 bool SetNativeSourceTimeBomb41(Zombie*,int raw,int report);
 bool ChargeNativeSourceTimeBomb41(Zombie*,int raw);
 bool UpdateNativeSourceTimeBomb41(Zombie*);
+bool IsNativeSourceShooterController41(const Plant*);
 bool IsNativeShooterBatch(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* plant);
 void InitializeNativeShooterBatch(Plant* plant);
@@ -97,6 +99,13 @@ bool LaunchNativePotatoPuff(Plant* plant,int damage);
 bool IsNativeShooterBatchProjectile(const Projectile* projectile);
 bool IsNativeSourceShadow210_41(const Projectile*); // Own SmoothTrack12 angular velocity; skip stock spin.
 bool IsNativeSourceSmoothTrack12Projectile41(const Projectile*); // Genuine210 and242's actual smallSun8.
+bool IsNativeSourceShooterGrowth3_41Plant(const Plant*);
+bool IsNativeSourceShooterGrowth3Projectile41(const Projectile*);
+bool RestoreNativeSourceShooterGrowth3_41Clock(Plant*);
+bool GetNativeSourceShooterGrowth3_41Pose(const Plant*,SourceAttackTimelinePose41&,bool& additive,float& weight);
+bool GrowNativeSourceSeaCactus1076_41(Plant*);
+bool ChargeNativeSourceFireSea996_41(Plant*,int count);
+void NativeSourceCattailGirl252DieEvent41(Plant*,int reason);
 bool IsNativeSourceShooterGraphLeaf41Plant(const Plant*);
 bool RestoreNativeSourceShooterGraphLeaf41Clock(Plant*);
 bool GetNativeSourceShooterGraphLeaf41Pose(const Plant*,SourceAttackTimelinePose41&,bool& additive,float& weight);

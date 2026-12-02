@@ -176,9 +176,9 @@ void ApplyNativeSourcePotFireRow41(Board*b,int row)
   std::vector<NativePlant41Key> refs;Plant*p=nullptr;
   while(b->IteratePlants(p)){
    const auto*d=GetNativePlantData(p);NativePlant41Key ref;
-   if(d&&!p->mDead&&p->mRow==row&&p->mPlantCol==col&&(d->kind==1474||d->kind==5005)&&TryBindNativePlant41(p,ref))refs.push_back(ref);
+   if(d&&!p->mDead&&p->mRow==row&&p->mPlantCol==col&&(d->kind==1474||d->kind==5005||(d->kind==996&&FusionUsesSource41Plant(996)))&&TryBindNativePlant41(p,ref))refs.push_back(ref);
   }
-  for(const auto& ref:refs){p=PotBuffOwner41(ref);if(p)(void)ApplyNativeSourcePotFire41(p);}
+  for(const auto& ref:refs){p=PotBuffOwner41(ref);if(p){if(ref.kind==996)(void)ChargeNativeSourceFireSea996_41(p,60);else (void)ApplyNativeSourcePotFire41(p);}}
  }
 }
 

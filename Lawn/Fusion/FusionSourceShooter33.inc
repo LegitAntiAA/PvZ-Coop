@@ -77,9 +77,11 @@ bool Shooter33BloverInterval41(Plant*p)
  s.shootSpeed=.5f/(interval<.1f?.2f:interval); // Actual .1 comparison then .2 replacement; do not clamp the base interval.
  return std::isfinite(s.shootSpeed)&&s.shootSpeed>0;
 }
+#include "FusionSourceCherryUltimate901_41.inc"
 Projectile* Shooter33Shoot1_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
+ if(kind==901)return CherryUltimate901Shoot1_41(p);
  if(kind==1216&&!Shooter33BloverInterval41(p))return nullptr;
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;if(kind==1004)x+=.1f*float(kFusionBasePixelsX);
  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return nullptr;

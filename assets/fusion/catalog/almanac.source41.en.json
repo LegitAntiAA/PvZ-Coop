@@ -485,6 +485,14 @@
       "sourceFieldsSha256": "1eb6b85b15f2e15b0d77b40a78433a4aca7552345105d75daf851da668461cd5"
     },
     {
+      "id": 252,
+      "name": "Cattail Girl",
+      "introduce": "<align=left><color=black>\"Cats are usually afraid of water, but I'm a magical cat girl, so I'm not afraid,\" she said enthusiastically, and the other cats looked at her with admiration. Actually, she absolutely loves water, and she said this to make herself stand out.</color>",
+      "info": "The Cattail Girl will automatically attack all zombies that appear on the map. Prioritizes flying zombies.\n\n<color=blue>Plant Girls vs Zombies Collab Plant</color>\n<color=black>Damage: </color><color=#8B0000>40×2/1.5s</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "f43dd6308e583a91714b637ff521a5847f35ca5b1927e82b8beac17360eedccc"
+    },
+    {
       "id": 253,
       "name": "Barley",
       "info": "Barley regularly transforms into other plants.\n\n<color=black>Special: </color><color=#8B0000>Transforms into a random non-Odyssey fusion (or upgrade) plant every 30s. Transformation stops after further manual fusion.</color>",
@@ -579,6 +587,14 @@
       "introduce": "<align=left><color=black>Empress-shroom holds great affection for her zombie subordinates. \"They contributed significantly to my rise as an Empress,\" she expressed. Unfortunately, these powerful zombies instill fear in other plants, something Empress-shroom is completely unaware of.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom + Hypno-shroom</color>\n",
       "sourceFieldsSha256": "5938db8252ed5970a77a10fdfc19f5186b5348194f05d13388469d3948ecdc8b"
+    },
+    {
+      "id": 901,
+      "name": "Gatling Cherrybomber",
+      "introduce": "<align=left><color=black>\"I'm not sure why the Gatling Pea has so many fans. My brother and I can fire four bullets too,\" Gatling Cherrybomber remarked enviously. However, the truth is that everyone appreciates Gatling Pea for his kindness and outstanding culinary talents.</color>",
+      "info": "Gatling Cherrybomber is the strongest damage-dealer on land!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. Explosive cherries from plants ×3 damage\n2. Attack Interval halved</color>\n\n<color=black>Infernal Squashwood Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Cherrybomber and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Gatling Cherrybomber now fires equal amounts of projectiles across three lanes when attacking, with the upper and lower projectiles following sine and cosine trajectories. Jalapeno blasts from Infernal Squashwoods now also triggers Cherry Bomb effect on certain Cherry Bomb fusions. Explosive Cherry projectile count for Infernal Squashwood to spawn Spicy plants ×2, and gain [(number of Gatling Cherrybombers) * 0.2] bonus damage</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Gatling Cherry + Explode-o-shooter</color>\n",
+      "sourceFieldsSha256": "917ab99b92d148413e0135efd339d5f7dcc898f4e19e6a0b1e07b7163b018749"
     },
     {
       "id": 902,
@@ -899,6 +915,14 @@
       "info": "Works in coordination with cryo attacks, frequently triggering cryo explosions.\n\n<color=#4A2900>Usage Conditions: Odyssey Mode | Unlockable with Avalanche-shroom's Modifier</color>\n<color=black>Damage: </color><color=#8B0000>300</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Avalanche-shroom.\n<color=black>•</color> Avalanche-shroom does not trigger on-death effects when turning into Oblivion-shrooms.\n<color=black>•</color> Does not target enemies directly. When cryo-type plants hit zombies, it triggers a coordinated cryo explosion in a 1.5-tile radius, applies Chill, then enters a 0.1s cooldown.\n<color=black>•</color> After coordinated attacks, gains (total stacks of Arctic power/number of Oblivion-shroom) % attack bonus; this bonus does not stack.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Oblivion-shroom Subspecies Unlocked | Damage ×2\n2. Attack Interval halved</color>",
       "cost": "Conversion Recipe: <color=#8B0000>Ice-shroom <-> Doom-shroom</color>\n",
       "sourceFieldsSha256": "b99a0b5a0fb164f9b0c9d98ba1b0f56f1164f93c5da486efa544a0bba4520393"
+    },
+    {
+      "id": 996,
+      "name": "Deucalion-shroom",
+      "introduce": "<align=left><color=black>Deucalion-shroom loves scorching temperatures, cheerful afternoon tea, and the rhythm of a lively beat. He loves gathering with friends and sharing joyful moments. Throughout he life, Deucalion-shroom has searched for the ocean that can fulfill he wishes, believing that he will be his final destination.</color>",
+      "info": "Deucalion-shroom can absorb the power of Cherry and Jalapeño, growing more powerful with each stage of growth.\n\n<color=#4A2900>Usage Conditions: Odyssey Mode | Unlockable with Prometheus Liontail</color>\n<color=black>Damage: </color><color=#8B0000>100×2/0.5s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Prometheus Liontail. Short plant.\n<color=black>•</color> Targets any lane in front. On hit, applies Enflamed, then deals single-target knockback and triggers an explosive cherry explosion that can hit air zombies.\n<color=black>•</color> Gains 1 Energy each attack cycle. Gains 60 Energy when affected by Jalapeno or Cherry Bomb effects. When Energy exceeds 480, consumes all Energy and gains 1 Growth stage. Can gain up to 100 Growth stages per Odyssey round.\n<color=black>•</color> Each Growth stage gained in the current round increases damage by 8%, plus each Growth stage gained overall increases damage by 0.4%. Every 5 Growth stages gained in the current round also slightly increases his size.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Damage bonus provided by Total Growth Stages ×3\n2. Regular shots' damage ×3</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Cattail <-> Sea-shroom</color>\n",
+      "sourceFieldsSha256": "620909ccaf874bb19a37c5979b14a539c812301c09a409f9d249758e46eae324"
     },
     {
       "id": 999,
@@ -1475,6 +1499,14 @@
       "introduce": "<align=left><color=black>Not long ago, Hearthrock traveled to Mexico and was swept away by the vibrant enthusiasm of the locals, quickly falling in love with tacos. Now, he's pouring all his energy into a taco museum alongside Icerock, though Icerock doesn't seem to share his enthusiasm.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Spikerock</color>\n",
       "sourceFieldsSha256": "e6bbf20d39eebd5b6f4d6943256be14fc947b41b6fba13a76ddbb37be1980c2c"
+    },
+    {
+      "id": 1076,
+      "name": "Urchin-shroom",
+      "introduce": "<align=left><color=black>\"People often ask about my appearance, so let me clarify: I'm from the Namib Desert,\" Urchin-shroom said to anyone who inquired. \"If you're familiar with geography, you'll know that a desert can be found right next to the ocean!\"</color>",
+      "info": "Urchin-shroom attacks flying zombies and airships from the water, growing in size after a while.\n\n<color=black>Damage: </color><color=#8B0000>20 → 20×4/1.5s</color>\n<color=black>Growth Time: </color><color=#8B0000>120s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cactus > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "d0176c245ab059994c4bdd261328511208d2aae15b34f67724289f2c22c02607"
     },
     {
       "id": 1077,

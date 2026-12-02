@@ -1,5 +1,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeWater268.h"
+#include "FusionSourceShooterGrowth3_41Rules.h"
+#include "FusionNativeShooterBatch.h"
 #include "FusionNativeLobber.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeSourceDamage315.h"
@@ -514,9 +516,9 @@ Projectile* SpawnNativeSourceCactus41(Plant* p,float x,float y,int raw,bool high
  return SpawnSourceTrack41(p,d->kind==1427?234:37,p->mRow,raw,x,y,0,high?4:0);
 }
 bool IsNativeWater268ImplementedKind(uint16_t k)
-{return !((k==1083||k==1085)&&FusionUsesSource41Plant(k))&&((k==1377&&FusionUsesSource41Plant(k))||KelpImplemented(k)||IsFusionWater268HomingPlant(k)||Sea(k)||k==1085);}
+{return !(FusionUsesSource41Plant(k)&&SourceShooterGrowth3_41Kind(k))&&!((k==1083||k==1085)&&FusionUsesSource41Plant(k))&&((k==1377&&FusionUsesSource41Plant(k))||KelpImplemented(k)||IsFusionWater268HomingPlant(k)||Sea(k)||k==1085);}
 const FusionShooterTimingProfile* GetNativeWater268Timing(const Plant* p)
-{if(!Current(p))return nullptr;const auto* d=GetNativePlantData(p);return FindFusionWater268Timing(d->kind,Sea(d->kind)&&d->batchBagCount>0,d->batchMode==1);}
+{if(!Current(p))return nullptr;const auto* d=GetNativePlantData(p);if(FusionUsesSource41Plant(d->kind)&&SourceShooterGrowth3_41Kind(d->kind))return nullptr;return FindFusionWater268Timing(d->kind,Sea(d->kind)&&d->batchBagCount>0,d->batchMode==1);}
 bool InitializeNativeWater268Plant(Plant* p)
 {
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
@@ -733,6 +735,7 @@ void NativeSourceTangle41Removing(Plant*p)
 {if(SourceTangle41Plant(p)&&!p->mNetGhost&&!p->mApp->NetIsClient())KillSourceTangleCapture41(p);}
 void NativeWater268PlantRemoving(Plant* p,int reason)
 {
+    if(const auto*d=GetNativePlantData(p);d&&d->kind==252&&FusionUsesSource41Plant(252)){NativeSourceCattailGirl252DieEvent41(p,reason);return;}
     if(SourceTangle41Plant(p)){if(!p->mNetGhost&&!p->mApp->NetIsClient())SourceTangleDeath41(p);return;}
     if(!Current(p)||p->mNetGhost||p->mApp->NetIsClient())return;const auto k=GetNativePlantData(p)->kind;
     if(KelpImplemented(k)&&k!=1049)KillCapture(p);

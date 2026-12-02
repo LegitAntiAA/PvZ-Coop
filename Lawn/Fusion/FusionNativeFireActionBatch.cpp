@@ -785,9 +785,9 @@ bool EmitNativeSourceCaltropSquash41(Plant* p,float x,float y,int currentAttack)
 }
 void ApplyNativeSourceCaltropKnockBack41(Zombie* z,float distance){if(z&&!z->mDead)KnockBack(z,distance);}
 namespace {
-bool SourceKnockBackReason1Noop41(const NativePoisonRecipient41&key,Zombie*z)
+bool SourceKnockBackNonzeroReasonNoop41(const NativePoisonRecipient41&key,Zombie*z)
 {
- // Complete239 actualvirtual79 grouping: RET table; Legion status27 RET;
+ // Actual virtual79 reason1/2 share every override: RET table; Legion status27 RET;
  // Armed state1 RET. MachineNut/Loon reason1 forwards base without the
  // separate reason0 originSpeed write. BlackFlag's /5 is in the shared core.
  return FusionSourceKnockBackEmpty41(key.kind)||NativeGarg41KnockBackNoop(z)||
@@ -795,15 +795,21 @@ bool SourceKnockBackReason1Noop41(const NativePoisonRecipient41&key,Zombie*z)
 }
 }
 bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key)
+{return CanApplyNativeSourceKnockBackAllocated41(key,1);}
+bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,uint8_t reason)
 {
+ if(reason!=1&&reason!=2)return false;
  auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind))return false;
- if(SourceKnockBackReason1Noop41(key,z))return true;
+ if(SourceKnockBackNonzeroReasonNoop41(key,z))return true;
  float x=0,y=0;return QueryNativeSourceZombieShadowAllocated41(key,x,y);
 }
 bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,float distance)
+{return ApplyNativeSourceKnockBackAllocated41(key,distance,1);}
+bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,float distance,uint8_t reason)
 {
+ if(reason!=1&&reason!=2)return false;
  if(!std::isfinite(distance))return false;auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind))return false;
- if(SourceKnockBackReason1Noop41(key,z))return true;
+ if(SourceKnockBackNonzeroReasonNoop41(key,z))return true;
  float x=0,y=0;if(!QueryNativeSourceZombieShadowAllocated41(key,x,y)||(z=ResolveNativePoisonRecipient41(key))==nullptr)return false;
  MoveKnockBackCore41(z,distance,x,true);return true;
 }

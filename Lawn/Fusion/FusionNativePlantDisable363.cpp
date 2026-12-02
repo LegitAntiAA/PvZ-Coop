@@ -26,7 +26,8 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 void RestoreIntervals(Plant* p)
 {
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
-  if(IsNativeSourceShooter33Plant41(p))(void)RestoreNativeSourceShooter33Clock41(p);
+  if(IsNativeSourceShooterGrowth3_41Plant(p))(void)RestoreNativeSourceShooterGrowth3_41Clock(p);
+  elseif(IsNativeSourceShooter33Plant41(p))(void)RestoreNativeSourceShooter33Clock41(p);
   else{auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);}
   return;
  }

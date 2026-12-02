@@ -13,6 +13,7 @@ struct SourceShooter33Profile41 {
  uint16_t secondaryMask=0; // Actual AnimShoot2 markers; no extra persistent state.
 };
 inline constexpr SourceShooter33Profile41 kSourceShooter33Profiles41[]={
+ {901,3,1.5f,2,1.4f,1.9166666f,2.4f,1,4,true,false,0,1.9166666f,1,{.5833333f,.9166667f,1.25f,1.5833334f}},
  {237,129,1.5f,2,1,1,1,1,1,false,false,.25f,1,1,{.75f},0},
  {987,18,1.5f,2,1,1.9166666f,1.7f,1,4,false,false,.07769823f,1.9166666f*.8393982f,1,{.5f,.7f,.9f,1.6666666f},.16404015f,8},
  {989,210,1.5f,2,1.3f,.41666666f,1,0,3,true,false,0,.41666666f,1,{.25f,.25f,.25f},0,6},

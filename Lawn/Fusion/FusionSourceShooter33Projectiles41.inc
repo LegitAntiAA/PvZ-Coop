@@ -130,6 +130,19 @@ bool Shooter33Impact41(Projectile*p,Zombie*z)
  ++p->mNumPierced;const auto*now=GetNativeProjectileData(p);if(now&&p->mNumPierced>=now->sourcePierceMaxHits41)p->Die();
  return true; // Genuine2/171 PS7 is deferred independently of material sound/damage.
 }
+// Actual Bullet.TrackUpdate, shared by97, magicTrack20 and cactus37. Extra
+// hit filters alter the target predicate; they never replace the base mover.
+bool Shooter33Track3Velocity41(Projectile*p,bool(*search)(Projectile*,Zombie*)=nullptr,Zombie*(*nearest)(Projectile*)=nullptr)
+{
+ if(p->mBoard->mMainCounter&1)return true;const auto*d=GetNativeProjectileData(p);const double py=GetNativeFusionPixelsY(p->mBoard);
+ auto*z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);
+ if(!(search?search(p,z):Shooter33TrackSearch41(z))){z=nearest?nearest(p):Shooter33TrackNearest41(p);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;}
+ double dx=std::cos(p->mRotation),dy=std::sin(p->mRotation);
+ if(z){float x=0,y=0;if(!Shooter33ZombieCenter41(z,x,y))return false;dx=(x-p->mPosX-20)/kFusionBasePixelsX;dy=-(y-p->mPosY-20)/py;
+  const double length=std::sqrt(dx*dx+dy*dy);if(length>1.e-5){dx/=length;dy/=length;}else dx=dy=0;
+  p->mRotation=float(std::atan2(dy,dx));}
+ p->mVelX=float(dx*d->sourceTrackSpeed41*kFusionBasePixelsX*.01);p->mVelY=float(-dy*d->sourceTrackSpeed41*py*.01);return true;
+}
 bool MoveShooter33Projectile41(Projectile*p)
 {
  if(!Shooter33Projectile41(p))return false;if(!Host(p)||p->mDead||!NativeSourceDamage41WorldSupported(p->mBoard))return true;auto*d=GetNativeProjectileData(p);
@@ -146,10 +159,7 @@ bool MoveShooter33Projectile41(Projectile*p)
   if(p->mAccZ>0){p->mVelZ+=p->mAccZ;p->mPosZ+=p->mVelZ;
    const float plane=p->mShadowY-.1f*py;if(p->mPosY+p->mPosZ+20>plane){p->mPosY=plane-20;p->mPosZ=p->mVelZ=p->mAccZ=0;}}
  }else if(d->sourceMovingWay41==3){
-  if(!(p->mBoard->mMainCounter&1)){auto*z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);
-   if(!Shooter33TrackSearch41(z)){z=Shooter33TrackNearest41(p);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;}
-   if(z){float x=0,y=0;if(!Shooter33ZombieCenter41(z,x,y))return true;p->mRotation=float(std::atan2(-(y-p->mPosY-20)/py,(x-p->mPosX-20)/kFusionBasePixelsX));}
-   p->mVelX=float(std::cos(p->mRotation)*d->sourceTrackSpeed41*kFusionBasePixelsX*.01);p->mVelY=float(-std::sin(p->mRotation)*d->sourceTrackSpeed41*py*.01);}
+  if(!Shooter33Track3Velocity41(p))return true;
   p->mShadowY=p->mPosY+20+.7f*py;
  }else{p->mVelX=d->sourceNormalSpeed41*float(kFusionBasePixelsX)*.01f;p->mVelY=0;p->mShadowY=Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.1f*py;}
  p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mX=int(p->mPosX);p->mY=int(p->mPosY+p->mPosZ);return true;

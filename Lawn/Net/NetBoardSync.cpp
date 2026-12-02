@@ -337,7 +337,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             {
                 LawnFusion::NativeProjectileData captured;
                 if(!LawnFusion::CaptureNativeProjectileSource41(projectile,captured))return false;
-                if(captured.sourceRevision41&&(captured.kind==8||captured.kind==97||captured.kind==210)){
+                if(captured.sourceRevision41&&LawnFusion::NativeProjectileHasSourceTarget41Fields(captured)){
                     captured.sourceTargetId41=0;captured.sourceTargetToken41=0;
                     auto*z=board->ZombieTryToGet(projectile->mTargetZombieID);const auto*identity=LawnFusion::GetNativeSourceZombieData(z);
                     if(z&&!z->mDead&&z->mNetId&&identity){captured.sourceTargetId41=z->mNetId;captured.sourceTargetToken41=identity->instanceToken;}
@@ -1003,7 +1003,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {
         auto* p=board->NetGetGhostProjectile(record.id);
         if(!LawnFusion::AttachNativeProjectile(board,p,record.data)||!LawnFusion::AdoptNativeProjectileSource41(p,record.data))return false;
-        if(record.data.sourceRevision41&&(record.data.kind==8||record.data.kind==97||record.data.kind==210)){
+        if(record.data.sourceRevision41&&LawnFusion::NativeProjectileHasSourceTarget41Fields(record.data)){
             auto*z=record.data.sourceTargetId41?board->NetGetGhostZombie(record.data.sourceTargetId41):nullptr;
             p->mTargetZombieID=z?board->ZombieGetID(z):ZOMBIEID_NULL;
         }

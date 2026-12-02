@@ -47,7 +47,9 @@ void ApplyNativeSourceCaltropKnockBack41(Zombie*,float sourceDistance);
 struct NativePoisonRecipient41;
 // Actual virtual79 with reason1; continuation may retain a lethal recipient.
 bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&);
+bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&,uint8_t sourceReason);
 bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&,float sourceDistance);
+bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&,float sourceDistance,uint8_t sourceReason);
 // Actual slot78 RealKnockBack accepts signed distance and bypasses slot79 RET.
 bool ApplyNativeSourceRealKnockBack41(Zombie*,float sourceDistance);
 bool EmitNativeFireThree(Plant* plant, const NativeProjectileData* inherited = nullptr);
