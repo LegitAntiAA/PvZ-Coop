@@ -217,9 +217,9 @@ bool LanternPea41AnimShoot(Plant*p,Projectile*&returned)
 bool InitializeLanternPea41(Plant*p)
 {
  if(!LanternPea41Bindings(p))return false;auto*d=GetNativePlantData(p);const float interval=d->kind==984?.5f:1.5f;
- const float speed=RandRangeFloat(.9f,1.1f);
- // Plant.TryBeActive writes current attackCountdown=the current base interval.
- if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,interval)||!InitializeNativeSourcePlantLight31641(p))return false;
+ const float speed=RandRangeFloat(.9f,1.1f),countdown=interval*RandRangeFloat(.2f,.8f);
+ // CreatePlant.SetPlant final write follows Awake/TryBeActive (ISIL777-795).
+ if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,countdown)||!InitializeNativeSourcePlantLight31641(p))return false;
  d=GetNativePlantData(p);d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->sourceAttribute41={true,.5f,-1,0,false,0};d->sourceAttributeCount41=0;d->sourceTargetPlant41={};
  d->animationSpeed=speed;d->idleSeconds=0;d->shootSeconds=-1;d->batchShotCount=d->batchMode=d->batchBagCount=d->batchRageTicks=0;d->damageStage=0;
