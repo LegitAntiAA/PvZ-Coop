@@ -1,3 +1,4 @@
+#include "FusionNativeTower41.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSpruce41.h"
@@ -319,6 +320,14 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{362,"plant-source41-362","portrait-source41-362"},
+PlantPackage{360,"plant-source41-360","portrait-source41-360"},
+PlantPackage{359,"plant-source41-359","portrait-source41-359"},
+PlantPackage{358,"plant-source41-358","portrait-source41-358"},
+PlantPackage{355,"plant-source41-355","portrait-source41-355"},
+PlantPackage{352,"plant-source41-352","portrait-source41-352"},
+PlantPackage{351,"plant-source41-351","portrait-source41-351"},
+PlantPackage{350,"plant-source41-350","portrait-source41-350"},
 PlantPackage{960,"plant-source41-960","portrait-source41-960"},
 PlantPackage{228,"plant-source41-228","portrait-source41-228"},
 PlantPackage{1469,"plant-source41-1469","portrait-source41-1469",true},
@@ -927,6 +936,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{50,"projectile-source41-50","idle",0.0f},
 ProjectilePackage{182,"projectile-source41-182","idle",0.0f},
 ProjectilePackage{131,"projectile-source41-131","idle",0.0f},
 ProjectilePackage{130,"projectile-source41-130","idle",0.0f},
@@ -1067,7 +1077,7 @@ ProjectilePackage{12,"projectile-source41-12","rotate",0.0f},
 ProjectilePackage{28, "projectile-batch-28", "idle", 0.0f},
 ProjectilePackage{1, "projectile-source41-1", "idle", 0.0f},
             ProjectilePackage{2,"projectile-source41-2","r",0.0f},
-            ProjectilePackage{10, "projectile-puffpea", "idle", 0.0f},
+            ProjectilePackage{10,"projectile-source41-10","idle",0.0f},
             ProjectilePackage{15, "projectile-source41-15", "idle", 0.0f},
             ProjectilePackage{18,"projectile-source41-18","idle",0.0f},
             ProjectilePackage{53,"projectile-source41-53","idle",0.0f},
@@ -3045,7 +3055,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3053,6 +3063,20 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.shootSpeed=1; // Cursor already integrated actual last-written ShootSpeed.
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceTower41(plant)){
+        SourceAttackTimelinePose41 phase;bool additive=false;if(!GetNativeSourceTower41Pose(plant,phase,additive))return false;
+        out.options.baseBlend.reset();out.actionState=nullptr;out.actionSeconds=-1;out.options.attackSpeed=data->sourceTower41.attackSpeed;
+        out.options.rootFlipX=data->sourceTower41.towards==0;
+        if(additive){
+            const auto*profile=FindSourceTower41GraphProfile(data->kind);out.baseState=profile->baseIdle;out.baseSeconds=data->idleSeconds/data->animationSpeed;
+            if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};
+                if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
+                else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+                else if(data->sourceAttack41.timeline.blending)layer.weight*=phase.incomingWeight;
+                out.options.extraStates.push_back(std::move(layer));}
+        }else{out.baseState=phase.state;out.baseSeconds=phase.seconds;
+            if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};}
     }
     if(data->kind==1002&&FusionUsesSource41Plant(1002))out.options.extraStates.push_back({"shake",data->idleSeconds/data->animationSpeed,1,1.f});
     if(data->kind==228&&data->sourceAttack41.timeline.ready&&FusionUsesSource41Plant(228)){
@@ -3126,8 +3150,8 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         }
         if(data->kind==1443||data->kind==5001){const auto*c=GetNativeContext(plant->mBoard);
-            out.options.nodeActivityOverrides.push_back({"弱究Sign",c&&c->sourceMagicSnowUpgrade41});
-            out.options.nodeActivityOverrides.push_back({"强究sign",false});}
+            out.options.nodeActivityOverrides.push_back({"еј±з©¶Sign",c&&c->sourceMagicSnowUpgrade41});
+            out.options.nodeActivityOverrides.push_back({"ејєз©¶sign",false});}
     }
     if(IsNativeSourceGatlingLeaf41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGatlingLeaf41Pose(plant,phase))return false;
@@ -3670,6 +3694,8 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
      options.nodeRotations.push_back({"",projectile->mRotation,true});}
     if(data->kind==11&&data->effectVariant==1)
         options.spriteReplacements.push_back({"",visual.heatedSprite,1,1,1,false});
+    if(data->sourceRevision41&&data->kind==50&&data->sourceFromType41==-1)
+        options.nodeRotations.push_back({"Center",data->sourceMovingWay41==6?float(3.14159265358979323846):0.f,true});
     if(data->kind==51)options.nodeRotations.push_back({"",projectile->mRotation,true});
     if(data->kind==8&&data->specialType==16){options.nodeRotations.push_back({"",projectile->mRotation,true});for(const char* node:{"Sun1","Sun2","Sun3"})options.nodeRotations.push_back({node,projectile->mRotationSpeed,false});}
     if(data->kind==38&&!data->effectVariant)options.colorMultiplierRGBA={69,26,0,255}; // Source(.27,.1,0,1).

@@ -41,8 +41,13 @@ inline bool NativeCannon268Metadata(const NativeProjectileData& d)
 {return IsFusionCannon268Way14(d.kind)||FindFusionCannon268ProjectileProfile(d.kind)||d.kind==85;}
 inline bool NativeNew268ProjectileExtrasClear(const NativeProjectileData& d)
 {return !d.sunOnHit&&!d.fireState&&!d.lastTorchId&&!d.lastTorchToken&&!d.melonEnhanced&&!d.effectVariant;}
+inline bool NativeSourceTowerFlat41Tuple(const NativeProjectileData&d)
+{return d.sourceRevision41&&d.sourceFromType41==-1&&d.sourceCapturedAttack41&&
+ (d.kind==3||d.kind==8||d.kind==9||d.kind==10||d.kind==50)&&(d.sourceMovingWay41==0||d.sourceMovingWay41==6)&&
+ SourceCapturedAttack41Report(-1,d.kind,d.lastTorchId,d.lastTorchToken);}
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& data)
 {
+    if(NativeSourceTowerFlat41Tuple(data))return data.kind==50?PROJECTILE_FIREBALL:data.kind==9?PROJECTILE_PUFF:PROJECTILE_PEA;
     if(data.sourceRevision41&&data.sourceFromType41==235&&(data.kind==130||data.kind==131))return PROJECTILE_PEA;
     if(data.sourceRevision41&&data.kind==143&&data.sourceFromType41==-1)return PROJECTILE_PEA;
     if(data.sourceRevision41&&data.kind==229)return PROJECTILE_PEA;
@@ -93,6 +98,7 @@ inline bool NativeSourcePotWay2Shape41(const NativeProjectileData& d)
 }
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(NativeSourceTowerFlat41Tuple(data))return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.sourceFromType41==235&&(data.kind==130||data.kind==131))return MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==143&&data.sourceFromType41==-1)return MOTION_LOBBED;
     if(data.sourceRevision41&&data.kind==229)return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
@@ -256,6 +262,11 @@ inline bool NormalizeNativeCapturedAttack41(const NativeProjectileData& in,Nativ
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(NativeSourceTowerFlat41Tuple(data))return NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&
+        NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.sourceShootByZombie41&&!data.specialType&&
+        !data.sourceParentId41&&!data.sourceParentToken41&&!data.sourceAttributeCount41&&!data.sourcePierceMaxHits41&&
+        !data.umbrellaed&&!data.goldAttracted&&type==NativeProjectileMetadataType(data)&&motion==NativeProjectileMetadataMotion(data)&&
+        (data.kind==8?(data.sourceBulletStatus41==0||data.sourceBulletStatus41==3):!data.sourceBulletStatus41);
     if(data.sourceRevision41&&data.sourceFromType41==960&&data.kind==182)return FusionUsesSource41Plant(960)&&
         NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&data.sourceCapturedAttack41&&!data.isZombieBullet&&!data.sourceShootByZombie41&&
         ((data.sourceParentId41==0)==(data.sourceParentToken41==0))&&!data.specialType&&!data.sourceBulletStatus41&&data.sourceNormalSpeed41==6.f&&
@@ -654,6 +665,7 @@ inline bool NativeDay273ProjectileMetadataValid(const NativeProjectileData& data
 inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
     ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState* star=nullptr)
 {
+    if(!star&&NativeSourceTowerFlat41Tuple(data))return NativeProjectileMetadataValidCore(data,type,motion);
     if(!NativeProjectileSource41FieldsValid(data))return false;
     if(data.sourcePeaFumeBoosts41){if(!NativeProjectileSource41FieldsValid(data))return false;auto base=data;base.damage=data.sourcePeaFumeBaseDamage41;base.sourcePeaFumeBoosts41=0;base.sourcePeaFumeBaseDamage41=0;return NativeProjectileMetadataValid(base,type,motion,star);}
     if(!star&&data.sourceRevision41&&(data.kind==256||data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return !data.sourceCapturedAttack41&&!data.sourceUnmodifiedDamage369&&!data.sourceSteelAttack370&&!data.sourceSteelFactor370&&!data.sourceSteelHits370&&NativeProjectileMetadataValidCore(data,type,motion);

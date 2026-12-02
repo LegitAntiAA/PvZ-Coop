@@ -5,6 +5,16 @@
 class Plant;class Board;class Coin;class Projectile;class Zombie;
 namespace LawnFusion
 {
+// Source CoinSun.Start consults collectors only for MoveType0. MoveType2
+// immediately becomes0 without that scan; this is a birth call frame, no clock.
+class NativeSourceSunBirth41Scope {
+ uint8_t previous=0;
+public:
+ explicit NativeSourceSunBirth41Scope(uint8_t actualMoveType);
+ ~NativeSourceSunBirth41Scope();
+ NativeSourceSunBirth41Scope(const NativeSourceSunBirth41Scope&)=delete;
+ NativeSourceSunBirth41Scope&operator=(const NativeSourceSunBirth41Scope&)=delete;
+};
 bool IsNativeProducer(const Plant* plant);
 SourceProducer41State* EditNativeSourceProducer41(Plant*);
 const SourceProducer41State* GetNativeSourceProducer41(const Plant*);

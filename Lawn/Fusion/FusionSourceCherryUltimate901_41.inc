@@ -2,22 +2,23 @@
 float Shooter33LandY41(Board*,float,int);
 bool Shooter33Touches41(Projectile*,Zombie*);
 bool SourceFriendlyCherry3Impact41(Projectile*,Zombie*);
-Projectile* EmitNativeSourceFlatCherry3_41(Plant*p,int raw,float x,float y,float angle,float speed,uint8_t way)
+Projectile* EmitNativeSourceFlatCherry3_41(Plant*p,int raw,float x,float y,float angle,float speed,uint8_t way,uint8_t rogue=0)
 {
- if(!Shooter33Bindings41(p)||raw<0||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(angle)||!std::isfinite(speed)||
-  (way!=0&&way!=5&&way!=16))return nullptr;
- const auto*d=GetNativePlantData(p);if(FindSourceShooter33Profile41(d->kind)->payload!=3)return nullptr;
+ const auto*pd=GetNativePlantData(p);const bool tower=pd&&pd->kind==352&&FusionUsesSource41Plant(352);
+ if((tower?!Live(p):!Shooter33Bindings41(p))||raw<0||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(angle)||!std::isfinite(speed)||
+  (tower?(way!=0&&way!=6||rogue!=0&&rogue!=3):(way!=0&&way!=5&&way!=16||rogue!=0)))return nullptr;
+ const auto*d=GetNativePlantData(p);if(!tower&&FindSourceShooter33Profile41(d->kind)->payload!=3)return nullptr;
  NativeProjectileData shot;shot.kind=3;shot.damage=raw;shot.sourceNormalSpeed41=speed;shot.specialType=way==16?15:0;
- if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
- const auto motion=way==0?MOTION_STRAIGHT:MOTION_STAR;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
+ if(!PrepareNativeProjectileSource41(shot,tower?-1:d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
+ shot.sourceRogueStatus41=rogue;const auto motion=way==6?MOTION_BACKWARDS:way==0?MOTION_STRAIGHT:MOTION_STAR;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
  if(way==16){angle=RandRangeFloat(-15,15)*float(pi/180.);
   if(!GetNativeSourceAttackDamage41(p,shot.damage)){q->Die();return nullptr;}
   speed=RandRangeFloat(12,14);shot.sourceNormalSpeed41=speed;}
  q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;
- q->mVelX=float((way==0?1.:std::cos(angle))*speed*kFusionBasePixelsX*.01);
- q->mVelY=way==0?0.f:float(-std::sin(angle)*(way==16?.4:1)*speed*GetNativeFusionPixelsY(p->mBoard)*.01);
- q->mShadowY=way==0?Shooter33LandY41(p->mBoard,x,p->mRow)-.2f*float(GetNativeFusionPixelsY(p->mBoard)):y+.7f*float(GetNativeFusionPixelsY(p->mBoard));
+ q->mVelX=float((way==6?-1.:way==0?1.:std::cos(angle))*speed*kFusionBasePixelsX*.01);
+ q->mVelY=way==0||way==6?0.f:float(-std::sin(angle)*(way==16?.4:1)*speed*GetNativeFusionPixelsY(p->mBoard)*.01);
+ q->mShadowY=way==0||way==6?Shooter33LandY41(p->mBoard,x,p->mRow)-.2f*float(GetNativeFusionPixelsY(p->mBoard)):y+.7f*float(GetNativeFusionPixelsY(p->mBoard));
  q->mX=int(q->mPosX);q->mY=int(q->mPosY);if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}
  GetNativeContext(p->mBoard)->sourceFlatShootingFloat41[p->mBoard->mProjectiles.DataArrayGetID(q)]=.3f;return q;
 }
@@ -26,7 +27,7 @@ bool FlatSourceCherry3_41(const Projectile*p)
  const auto*d=GetNativeProjectileData(p);const auto*c=p?GetNativeContext(p->mBoard):nullptr;
  return d&&c&&d->sourceRevision41&&d->kind==3&&!d->isZombieBullet&&!d->sourceShootByZombie41&&
   c->sourceFlatShootingFloat41.contains(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)))&&
-  (d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==16)&&
+  (d->sourceMovingWay41==0||d->sourceMovingWay41==6||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==16)&&
   NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool FlatSourceCherry3Target41(const Projectile*p,Zombie*z)
@@ -48,11 +49,11 @@ bool MoveFlatSourceCherry3_41(Projectile*p)
  if(!(p->mBoard->mMainCounter&1)){
   bool land=false;if(!StepNativeSourceFlatBulletRoof41(p,.02f,land))return true;if(land){SourceFriendlyCherry3Impact41(p,nullptr);return true;}
   const bool free=d->sourceMovingWay41==5||d->sourceMovingWay41==16;
-  p->mVelX=float((free?std::cos(p->mRotation):1.)*d->sourceNormalSpeed41*kFusionBasePixelsX*.01);
+  p->mVelX=float((free?std::cos(p->mRotation):d->sourceMovingWay41==6?-1.:1.)*d->sourceNormalSpeed41*kFusionBasePixelsX*.01);
   p->mVelY=free?float(-std::sin(p->mRotation)*(d->sourceMovingWay41==16?.4:1)*d->sourceNormalSpeed41*py*.01):0.f;
   if(d->sourceMovingWay41==2){float step=0;if(!TryGetFusionSource41ThreeStep(Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-float(py),p->mPosY+20,d->sourceNormalSpeed41,step))return true;p->mVelY=step;}
  }
- p->mShadowY=d->sourceMovingWay41==0?Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.2f*float(py):p->mPosY+20+.7f*float(py);
+ p->mShadowY=d->sourceMovingWay41==0||d->sourceMovingWay41==6?Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.2f*float(py):p->mPosY+20+.7f*float(py);
  p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mX=int(p->mPosX);p->mY=int(p->mPosY);return true;
 }
 bool CollideFlatSourceCherry3_41(Projectile*p)

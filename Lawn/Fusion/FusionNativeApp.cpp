@@ -1,3 +1,21 @@
+#include "FusionNativeGlove.h"
+#include "../Net/NetPresentation.h"
+#include "FusionNativeTower41.h"
+#include "../Widget/LawnDialog.h"
+#include "../../SexyAppFramework/Graphics.h"
+#include "../../Sexy.TodLib/TodCommon.h"
+#include "../../Resources.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativePlacement.h"
+#include <algorithm>
+#include "FusionNativeTower41.h"
+#include "../Widget/LawnDialog.h"
+#include "../../SexyAppFramework/Graphics.h"
+#include "../../Sexy.TodLib/TodCommon.h"
+#include "../../Resources.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativePlacement.h"
+#include <algorithm>
 #include "../../LawnApp.h"
 #include "../ModText.h"
 #include "FusionNative.h"
@@ -18,6 +36,8 @@
 
 namespace LawnFusion
 {
+#include "FusionSourceTowerMenu41.inc"
+#include "FusionSourceTowerMenu41.inc"
 bool NativeFieldToggleAvailable277(const Board* board)
 {return IsNativeFusionBoard(board)&&board->mBackground==BACKGROUND_1_DAY;}
 void UpdateNativeFieldButton(Board* board)
@@ -111,6 +131,8 @@ bool LawnApp::NativeFusionPointerDown(int button, int x, int y)
     y -= mBoard->mY + mDDInterface->mWideScreenOffsetY;
     if (LawnFusion::HandleNativeTools268Pointer(mBoard,button,x,y)) return true;
     if (LawnFusion::HandleNativeSourceAdventurePointer273(mBoard,button,x,y)) return true;
+    if(LawnFusion::HandleNativeTower41Pointer(mBoard,button,x,y))return true;
+    if(LawnFusion::HandleNativeTower41Pointer(mBoard,button,x,y))return true;
     // Host Money/Glove retain their existing Board::MouseDown routing.
     if (!NetIsClient()) return false;
     if (LawnFusion::HandleNativeMoneyPointer(mBoard, button, x, y) ||
@@ -137,6 +159,8 @@ void LawnApp::NativeFusionTickNetwork()
     if (!LawnFusion::IsNativeFusionBoard(mBoard)) return;
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NativeNetworkTick);
     LawnFusion::UpdateNativeFieldButton(mBoard);
+    LawnFusion::UpdateNativeTower41Menu(mBoard);
+    LawnFusion::UpdateNativeTower41Menu(mBoard);
     LawnFusion::SyncNativeGloveCursors(mBoard);
     LawnFusion::SyncNativeTools268Cursors(mBoard);
     LawnFusion::UpdateNativeVisualPrewarm(mBoard);

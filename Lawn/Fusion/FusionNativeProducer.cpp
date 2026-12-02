@@ -1,4 +1,5 @@
-﻿#include "../Net/NetPresentation.h"
+#include "FusionNativeTower41.h"
+п»ї#include "../Net/NetPresentation.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeSourceDamage315.h"
@@ -230,10 +231,11 @@ Coin* SourceProducerSun41(Plant* plant,uint16_t item,int count=1,bool bind=false
     {
         plant=key.Resolve();if(!plant)return nullptr;
         const CoinType type=value<25?COIN_SMALLSUN:value<50?COIN_SUN:COIN_LARGESUN;
+        NativeSourceSunBirth41Scope birth41(key.kind==1245?2:0);
         auto* coin=plant->mBoard->AddCoin(plant->mX,plant->mY,type,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
         if(!key.world.Same()||!coin||!AttachNativeCoinValue(key.world.board,coin,value))return nullptr;
         auto* data=SourceCoin41(coin);if(!data)return nullptr;data->sourceSunItem41=item;
-        if(bind){plant=key.Resolve();if(!plant||!BindNativeSourceProducerSun41(coin,plant))return nullptr;}
+        if(bind&&key.kind!=1245){plant=key.Resolve();if(!plant||!BindNativeSourceProducerSun41(coin,plant))return nullptr;}
         last=coin;
     }
     return last;
@@ -418,27 +420,35 @@ bool InitializeNativeSourceProducer41(Plant* p)
     else if(d->kind==210)edit->sourceAttribute41={true,5,-1,0,false,0};
     edit->shootSeconds=-1;return true;
 }
+namespace {thread_local uint8_t sourceSunBirthMove41=0;}
+NativeSourceSunBirth41Scope::NativeSourceSunBirth41Scope(uint8_t value):previous(sourceSunBirthMove41){sourceSunBirthMove41=value;}
+NativeSourceSunBirth41Scope::~NativeSourceSunBirth41Scope(){sourceSunBirthMove41=previous;}
 bool BindNativeSourceProducerSun41(Coin* coin,Plant* p)
 {
     const auto*d=GetNativePlantData(p);auto*c=SourceCoin41(coin);
     if(!coin||!p||!c||!d||coin->mBoard!=p->mBoard||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||
-       !FusionUsesSource41Plant(d->kind)||(d->kind!=1245&&d->kind!=954)||!d->instanceToken||!p->mNetId)return false;
-    c->sourceSunAction41=d->kind==1245?1:2;c->sourceSunTargetId41=p->mNetId;c->sourceSunTargetToken41=d->instanceToken;return true;
+       !FusionUsesSource41Plant(d->kind)||(d->kind!=1245&&d->kind!=351&&d->kind!=954)||!d->instanceToken||!p->mNetId)return false;
+    c->sourceSunAction41=d->kind==1245||d->kind==351?1:2;c->sourceSunTargetId41=p->mNetId;c->sourceSunTargetToken41=d->instanceToken;return true;
 }
 void NativeSourceProducerSunBorn41(Coin* coin)
 {
-    if(!coin||!coin->IsSun()||coin->mNetGhost||!coin->mApp||coin->mApp->NetIsClient()||
+    if(!coin||sourceSunBirthMove41!=0||!coin->IsSun()||coin->mNetGhost||!coin->mApp||coin->mApp->NetIsClient()||
        !coin->mBoard||coin->mApp->mBoard!=coin->mBoard||!NativeSourceProducer41WorldSupported(coin->mBoard))return;
     auto*b=coin->mBoard;const int col=b->PixelToGridX(int(coin->mPosX+20),int(coin->mPosY+20));
-    const int row=b->PixelToGridY(int(coin->mPosX+20),int(coin->mPosY+20));Plant*p=nullptr;
-    while(b->IteratePlants(p))
-    {
-        const auto*d=GetNativePlantData(p);
-        if(p->mDead||!d||d->kind!=1245||!FusionUsesSource41Plant(1245)||p->mPlantCol!=col||p->mRow!=row)continue;
+    const int row=b->PixelToGridY(int(coin->mPosX+20),int(coin->mPosY+20));const auto*c=GetNativeContext(b);if(!c)return;
+    const auto order=c->sourceGridPlantOrder41;
+    // Actual Lawnf.GetRangePlants: ascending column, ascending row, existing
+    // BoardGrid insertion order inside each cell. CoinSun.Start invokes every
+    // real ISunCollector; each direct delegate assignment replaces the last.
+    for(int x=(std::max)(0,col-2);x<=(std::min)(b->GetColumnCount()-1,col+2);++x)
+     for(int y=(std::max)(0,row-2);y<=(std::min)(GetNativeFusionRowCount(b)-1,row+2);++y)
+      for(auto uid:order){auto*p=b->mPlants.DataArrayTryToGet(uid);const auto*d=GetNativePlantData(p);
+        if(!p||p->mDead||!d||(d->kind!=1245&&d->kind!=351)||!FusionUsesSource41Plant(d->kind)||p->mPlantCol!=x||p->mRow!=y)continue;
         if(!SourceCoin41(coin)&&!AttachNativeCoinValue(b,coin,coin->GetSunValue()))return;
-        (void)BindNativeSourceProducerSun41(coin,p);return;
-    }
+        (void)BindNativeSourceProducerSun41(coin,p);
+      }
 }
+
 bool UpdateNativeSourceProducerSun41(Coin* coin)
 {
     auto*c=SourceCoin41(coin);if(!c||!c->sourceSunAction41)return false;
@@ -447,7 +457,7 @@ bool UpdateNativeSourceProducerSun41(Coin* coin)
     if(!c->sourceSunTargetId41){coin->Die();return true;}
     Plant*target=nullptr,*p=nullptr;while(b->IteratePlants(p))if(const auto*d=GetNativePlantData(p);d&&
         !p->mDead&&p->mNetId==c->sourceSunTargetId41&&d->instanceToken==c->sourceSunTargetToken41&&
-        d->kind==(c->sourceSunAction41==1?1245:954)){target=p;break;}
+        (c->sourceSunAction41==1?(d->kind==1245||d->kind==351):d->kind==954)){target=p;break;}
     if(!target){coin->Die();return true;}
     float x=0,y=0;
     // Actual1245 Plant.shoot+B0 -> FumeShroom_head/Shoot.954 target path is
@@ -475,8 +485,8 @@ bool DispatchNativeSourceProducerSun41(Coin* coin,int value)
     while(coin->mBoard->IteratePlants(p))
     {
         const auto*d=GetNativePlantData(p);
-        if(d&&p->mNetId==saved.sourceSunTargetId41&&d->instanceToken==saved.sourceSunTargetToken41&&d->kind==(saved.sourceSunAction41==1?1245:954)&&!p->mDead)
-        {const int actual=saved.sourceSunFollowValue41== -1?value:saved.sourceSunFollowValue41;(void)ChargeNativeSourceProducer41(p,actual);break;}
+        if(d&&p->mNetId==saved.sourceSunTargetId41&&d->instanceToken==saved.sourceSunTargetToken41&&(saved.sourceSunAction41==1?(d->kind==1245||d->kind==351):d->kind==954)&&!p->mDead)
+        {const int actual=saved.sourceSunFollowValue41== -1?value:saved.sourceSunFollowValue41;if(d->kind==351)(void)ChargeNativeSourceTower351_41(p,actual);else (void)ChargeNativeSourceProducer41(p,actual);break;}
     }
     return true; // Actual action replaces Board.AddSun; no dead-owner redirect.
 }
@@ -540,7 +550,7 @@ bool ApplyNativeSourceProducerCallback41(Plant* p)
     if(kind==1446)return EmitNativeMoneyItem(p->mBoard,float(p->mX+20),float(p->mY+20),s->stage?35:34);
     if(kind==1245)
     {
-        if(!SourceProducerSun41(p,0,1,true)||!(p=key.Resolve())||!SourceProducerSun41(p,0,1,true))return false;
+        if(!SourceProducerSun41(p,0,1,true)||!(p=key.Resolve()))return false;
         p=key.Resolve();if(!p)return true;d=GetNativePlantData(p);
         if(d->sourceAttributeCount41>25)do
         {

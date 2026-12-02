@@ -1,3 +1,4 @@
+#include "FusionNativeTower41.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionProducerRules.h"
@@ -857,6 +858,32 @@ NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*p
  return NativeSourceExistingPlacement41Result::Placed;
 }
 
+bool CanCreateNativeSourceFreeSet41(Board*board,uint16_t kind,std::size_t count)
+{
+ auto*c=GetNativeContext(board);
+ if(!c||!Host(board)||!board->mApp||board->mApp->mBoard!=board||
+  c->selection.State().phase!=FusionBankPhase::Playing||board->mApp->mGameScene!=SCENE_PLAYING||board->mPaused||
+  !NativeSourceDamage41WorldSupported(board)||!FusionUsesSource41Plant(kind)||GetNativeSeedForPlant(kind)==SEED_NONE||
+  !board->mPlants.mBlock||board->mPlants.mSize>board->mPlants.mMaxSize||count>std::size_t(board->mPlants.mMaxSize-board->mPlants.mSize))return false;
+ return EnsureNativePlantVisuals(board,kind);
+}
+Plant* TryCreateNativeSourceFreeSet41(Board*board,int column,int row,uint16_t kind)
+{
+ if(!CanCreateNativeSourceFreeSet41(board,kind)||!board->IsValidGridCell(column,row))return nullptr;
+ auto*app=board->mApp;const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=GetNativeContext(board)->epoch;
+ const auto same=[&](){return app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;};
+ NativePlantData fresh;fresh.kind=kind;fresh.owner=LawnNet::NET_SHARED_OWNER;
+ auto*p=board->AddPlant(column,row,GetNativeSeedForPlant(kind),SEED_NONE,&fresh);if(!same()||!p)return nullptr;
+ const auto*d=GetNativePlantData(p);
+ if(p->mDead||!p->mNetId||!d||!d->instanceToken||board->mPlants.DataArrayTryToGet(d->instanceToken)!=p||
+  d->kind!=kind||d->firstParent!=kFusionNoPlant||d->secondParent!=kFusionNoPlant||d->packetId||d->randomOrigin||d->owner!=LawnNet::NET_SHARED_OWNER){
+  if(!p->mDead)p->Die(255);return nullptr;}
+ const auto token=d->instanceToken;const auto id=p->mNetId;
+ NativeBatchPlantPlaced(p);if(!same())return nullptr;RebuildNativeEquipmentGraph(board);if(!same())return nullptr;
+ p=board->mPlants.DataArrayTryToGet(token);d=GetNativePlantData(p);
+ return p&&!p->mDead&&p->mNetId==id&&d&&d->kind==kind&&d->instanceToken==token?p:nullptr;
+}
+
 Plant* TrySpawnNativeFusionPlant(Board* board, int column, int row,
     const NativePlantData& incomingProvenance)
 {
@@ -980,7 +1007,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
         command.action==FusionCommandKind::EquipmentCancel||command.action==FusionCommandKind::CannonAim)
         return HandleNativeTools268Command(board,slot,command);
     if (command.action == FusionCommandKind::Plant) return PlantPacket(board, *context, slot, command);
-    if (command.action == FusionCommandKind::ActivatePlant || command.action == FusionCommandKind::MoneyPlant)
+    if (command.action == FusionCommandKind::ActivatePlant || command.action == FusionCommandKind::MoneyPlant || IsNativeSourceTowerCommand41(command.action))
     {
         if (board->mPaused || context->selection.State().phase != FusionBankPhase::Playing ||
             board->mApp->mGameScene != SCENE_PLAYING) return false;
@@ -992,6 +1019,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
             if (plant->mDead || plant->mNetGhost || !plant->mIsOnBoard ||
                 !NativePlantInteractionSlotActive(board,slot) ||
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
+            if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
                 FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):
                 data->kind==957&&FusionUsesSource41Plant(957)?TryActivateNativeSourceWinterMelon95741(plant):

@@ -5,9 +5,9 @@ namespace LawnFusion
 {
 // Bounded source phase tables, not a Unity object/controller interpreter.
 // Indices are local to the genuine source kind; no source paths on the wire.
-enum class FusionSourceGraph313Param:uint8_t {Speed,Attacking,JumpSpeed,Shooting,Wait,Die,Throw,Fall,Landing,Crash,Walk2,Shake,Walk,Ladder,LoseLadder,LadderOver,Back,Jump,JumpOver,Steal,IdleToWalk,LosePaper,Shoot,Shoot2,Stop,Rise,Surprise,Pop,Fly,BossSpawn1,BossSpawn2,BossSpawn3,BossSpawn4,BossSpawn5,BossStomp1,BossStomp2,BossStomp3,BossStomp4,BossAttack1,BossAttack2,BossAttack3,BossAttack4,BossAttack5,BossHeadEnter,BossHeadLeave,BossRv,BossBungi,BossDrive,BossDriverDie,QuickMove,JacksonPoint363,Rebound,LoseShield,Moving41,GargSkill41,PlantAttack41,PlantGrow41,FakeDie41,HorseRun41,HorseFlag41,HorseSummon41,HorseCharge41,HorseFlag3_41,HorseBigSummon41,SnowShoot3_41,SwordSkill41,SwordTo2_41,SwordTo3_41,SwordDragon41,PlantSuper41,PlantKnockback41,Count};
+enum class FusionSourceGraph313Param:uint8_t {Speed,Attacking,JumpSpeed,Shooting,Wait,Die,Throw,Fall,Landing,Crash,Walk2,Shake,Walk,Ladder,LoseLadder,LadderOver,Back,Jump,JumpOver,Steal,IdleToWalk,LosePaper,Shoot,Shoot2,Stop,Rise,Surprise,Pop,Fly,BossSpawn1,BossSpawn2,BossSpawn3,BossSpawn4,BossSpawn5,BossStomp1,BossStomp2,BossStomp3,BossStomp4,BossAttack1,BossAttack2,BossAttack3,BossAttack4,BossAttack5,BossHeadEnter,BossHeadLeave,BossRv,BossBungi,BossDrive,BossDriverDie,QuickMove,JacksonPoint363,Rebound,LoseShield,Moving41,GargSkill41,PlantAttack41,PlantGrow41,FakeDie41,HorseRun41,HorseFlag41,HorseSummon41,HorseCharge41,HorseFlag3_41,HorseBigSummon41,SnowShoot3_41,SwordSkill41,SwordTo2_41,SwordTo3_41,SwordDragon41,PlantSuper41,PlantKnockback41,PlantBackToIdle41,Count};
 enum class FusionSourceGraph313Event:uint8_t {Throw,Crash,DieSound,FallSound,Destroy,Bite,StartLand,Land,FallComplete,Particle,Bomb,ReplaceBomb,Shoot,JumpFail,LandSound,SetLadder,BigJump,Catch,Angry,AngrySound,Shoot2,Status6,ChangeStatus=FallComplete,Pop=22,FootballThrowExit=23,SpiderRaised=24,BossSpawn=25,BossBungi,BossCrash,BossRv,BossPutBall,BossFootSound,BossDriverDie,BossDieOver,BossDieExplode,BossRemoveDebuff,BossMachineSound2,BossIdleEnter,BossHeadEnterExit,BossHeadAttackExit,BossHeadLeaveEnter,BossHeadLeaveExit,BossRvEnter,BossRvExit,StartQuickMove,QuickMoveOver,JacksonTurn363,JacksonSummon363,AnimRebound,EternalEnterMoving41,HorseFlagUp41,HorseMountGone41,HorseRevive41,GargCrash2_41,GargInWater41,GargRise41,GargStartBigger41,GargEndBigger41,BoatPopOver41,PlantAnimShoot41,PlantAnimShoot2_41,PlantShoot2_41,PlantStartShooting41,PlantEndShooting41,
-    PlantEnableParticle41,PlantAttackZombie41,PlantAttack2_41,PlantAttack3_41,PlantDisableParticle41,DolphinLanding24941,PlantAnimAttack41,LegionExplode41,LegionDefaultExit41,HorseDefault41,HorseBigSummon41,HorseCharge1_41,HorseCharge2_41,HorseChargeSound41,HorseFlag3_41,HorseJumpStart41,HorseJumpEnd41,SnowGetSword22841,SnowShoot1_22841,SnowShoot2_22841,SnowShoot3_22841,SwordHammer24441,HorseEndAction41,SwordDefault24441,PlantShoot1_41,PlantAnimSuperShoot41,PlantAnimKnockBack41};
+    PlantEnableParticle41,PlantAttackZombie41,PlantAttack2_41,PlantAttack3_41,PlantDisableParticle41,DolphinLanding24941,PlantAnimAttack41,LegionExplode41,LegionDefaultExit41,HorseDefault41,HorseBigSummon41,HorseCharge1_41,HorseCharge2_41,HorseChargeSound41,HorseFlag3_41,HorseJumpStart41,HorseJumpEnd41,SnowGetSword22841,SnowShoot1_22841,SnowShoot2_22841,SnowShoot3_22841,SwordHammer24441,HorseEndAction41,SwordDefault24441,PlantShoot1_41,PlantAnimSuperShoot41,PlantAnimKnockBack41,PlantDefaultStatus41};
 struct FusionSourceGraph313Condition {FusionSourceGraph313Param parameter;uint8_t mode;float threshold;};
 struct FusionSourceGraph313Edge
 {
@@ -18,7 +18,7 @@ struct FusionSourceGraph313Marker {float seconds;FusionSourceGraph313Event event
 struct FusionSourceGraph313State
 {
     const char* name;const char* nativeTrack;float duration,speed;
-    bool loop;uint8_t speedParameter;bool nullMotion; //0 none,1 Speed,2 jumpSpeed.
+    bool loop;uint8_t speedParameter;bool nullMotion; //0 none,1 Speed,2 jumpSpeed,3 attackSpeed.
     const FusionSourceGraph313Edge* edges;uint8_t edgeCount;
     const FusionSourceGraph313Marker* markers;uint8_t markerCount;
     int16_t exitEvent; // -1 none; source-proven OnStateExit at outgoing fade completion.
@@ -51,7 +51,7 @@ struct FusionSourceGraph313TriggerMask
 };
 constexpr FusionSourceGraph313TriggerMask FusionSourceGraph313TriggerPrefix(unsigned n)
 {return {n>=64?~uint64_t(0):n?(uint64_t(1)<<n)-1:0,n<=64?0:n>=128?~uint64_t(0):(uint64_t(1)<<(n-64))-1};}
-struct FusionSourceGraph313Parameters {float speed=1,jumpSpeed=1;bool attacking=false,shooting=false,wait=false,moving=false;FusionSourceGraph313TriggerMask triggers=0;};
+struct FusionSourceGraph313Parameters {float speed=1,jumpSpeed=1;bool attacking=false,shooting=false,wait=false,moving=false;FusionSourceGraph313TriggerMask triggers=0;float attackSpeed=1;};
 constexpr FusionSourceGraph313TriggerMask FusionSourceGraph313Trigger(FusionSourceGraph313Param p)
 {
     constexpr unsigned count=uint8_t(FusionSourceGraph313Param::Count)-uint8_t(FusionSourceGraph313Param::Die);static_assert(count<=128);

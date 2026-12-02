@@ -7,7 +7,7 @@ namespace LawnFusion
 namespace
 {
 double Absolute(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p){return double(p.loop)*s.duration+p.seconds;}
-bool Parameters(const FusionSourceGraph313Parameters& p){return std::isfinite(p.speed)&&p.speed>=0&&std::isfinite(p.jumpSpeed)&&p.jumpSpeed>=0&&(p.triggers&~FusionSourceGraph313TriggerPrefix(uint8_t(FusionSourceGraph313Param::Count)-uint8_t(FusionSourceGraph313Param::Die)))==0;}
+bool Parameters(const FusionSourceGraph313Parameters& p){return std::isfinite(p.speed)&&p.speed>=0&&std::isfinite(p.jumpSpeed)&&p.jumpSpeed>=0&&std::isfinite(p.attackSpeed)&&p.attackSpeed>=0&&(p.triggers&~FusionSourceGraph313TriggerPrefix(uint8_t(FusionSourceGraph313Param::Count)-uint8_t(FusionSourceGraph313Param::Die)))==0;}
 bool Conditions(const FusionSourceGraph313Edge& e,const FusionSourceGraph313Parameters& p,FusionSourceGraph313TriggerMask& consumed)
 {
     FusionSourceGraph313TriggerMask triggers=0;
@@ -47,7 +47,7 @@ bool FusionSourceGraph313CursorValid(const FusionSourceGraph313State& s,FusionSo
 float FusionSourceGraph313Rate(const FusionSourceGraph313State& s,float p)
 {return s.speed*(s.speedParameter?p:1.f);}
 float FusionSourceGraph313Multiplier(const FusionSourceGraph313State& s,const FusionSourceGraph313Parameters& p)
-{return s.speedParameter==2?p.jumpSpeed:s.speedParameter==1?p.speed:1.f;}
+{return s.speedParameter==3?p.attackSpeed:s.speedParameter==2?p.jumpSpeed:s.speedParameter==1?p.speed:1.f;}
 bool AdvanceFusionSourceGraph313(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p,float speed,float dt,FusionSourceGraph313Cursor& out)
 {
     if(!FusionSourceGraph313CursorValid(s,p)||!std::isfinite(speed)||speed<0||!std::isfinite(dt)||dt<0||dt>1)return false;

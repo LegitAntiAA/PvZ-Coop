@@ -195,7 +195,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362);
+    if(SourceTower41Kind(v.kind)){auto&t=v.sourceTower41;io.U8(t.towards);io.U8(t.upgradeType);io.F32(t.basicDamage);io.F32(t.attackSpeed);io.F32(t.attackTimer);}
     if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
     auto& producer=v.sourceProducer41;io.Bool(producer.ready);io.F32(producer.remaining);io.F32(producer.interval);io.F32(producer.pending);io.F32(producer.changeRemaining);io.U8(producer.stage);
     if(producer.repairJobs.size()>65535){io.valid=false;return;}
@@ -301,6 +302,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.Bool(v.sourceRevision41);io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
     io.F32(v.sourceNormalSpeed41);
+    if(v.kind==3)io.U8(v.sourceRogueStatus41);
     io.F32(v.sourceTrackSpeed41);
     io.I32(v.sourceAttributeCount41);
     if(NativeProjectileHasSourceTarget41Fields(v)){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
@@ -836,6 +838,10 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             !FusionNativeAnimationSpeedValid(v.kind, v.animationSpeed) || !ValidNativeAncestry(v,frame.sourceMagicSnowUpgrade41)) return false;
         if(FusionUsesSource41Plant(v.kind)?(v.sourceSnapshotMaximum41<=0||(v.kind!=228&&v.sourceSnapshotHealth41<0)):(v.sourceSnapshotHealth41!=0||v.sourceSnapshotMaximum41!=0))return false;
         if(FusionUsesSource41Plant(v.kind)&&FindSourceThrowerEmission41(v.kind)&&bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;
+        if(FusionUsesSource41Plant(v.kind)&&SourceTower41Kind(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!SourceTower41GraphValid(v.kind,v.sourceAttack41,v.batchShotCount)||
+               v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken)return false;continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1064){
             if(v.damageStage||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
                !SourceThreeSpikeAttack41Valid(v.sourceAttack41,v.batchShotCount))return false;
@@ -1365,7 +1371,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(!SourceProducerSun41FieldsValid(coin.sourceSunItem41,coin.sourceSunAction41,coin.sourceSunTargetId41,coin.sourceSunTargetToken41,coin.sourceSunFollowValue41))return false;
         if(coin.sourceSunAction41){
             const auto target=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto&r){return r.id==coin.sourceSunTargetId41;});
-            if(target!=frame.plants.end()&&(target->data.instanceToken!=coin.sourceSunTargetToken41||target->data.kind!=(coin.sourceSunAction41==1?1245:954)))return false;
+            if(target!=frame.plants.end()&&(target->data.instanceToken!=coin.sourceSunTargetToken41||(coin.sourceSunAction41==1?(target->data.kind!=1245&&target->data.kind!=351):target->data.kind!=954)))return false;
         }
         if (coin.money ? (coin.value != 25 && coin.value != 100 && coin.value != 300 && coin.value != 1000) :
             (coin.value != 5 && coin.value != 15 && coin.value != 20 && coin.value != 25 && coin.value != 35 && coin.value != 50)) return false;

@@ -322,6 +322,25 @@
     "help.alt_lmb": "ALT + LMB",
     "almanac.no_portrait": "Portrait unavailable",
     "almanac.font_unavailable": "Fusion text font unavailable",
-    "almanac.language_fallback": "The English Almanac could not be loaded. Using Russian."
+    "almanac.language_fallback": "The English Almanac could not be loaded. Using Russian.",
+    "fusion.tower.title": "Tower Upgrades",
+    "fusion.tower.basic": "Basic: %d sun",
+    "fusion.tower.branch_a": "Branch A: %d sun",
+    "fusion.tower.branch_b": "Branch B: %d sun",
+    "fusion.tower.owned": "(owned)",
+    "fusion.tower.shoot": "Shoot",
+    "fusion.tower.close": "Close",
+    "fusion.tower.already_owned": "Already owned!",
+    "fusion.tower.basic_first": "Buy the basic upgrade first!",
+    "fusion.tower.other_branch": "The other branch was chosen.",
+    "fusion.tower.funds": "Insufficient sun!",
+    "fusion.tower.info.350": "Basic: damage and speed +20%.\nA: damage +200%.\nB: attack speed +100%.",
+    "fusion.tower.info.351": "Basic: production speed +50%.\nA: production speed +200%.\nB: deposits earn 60% interest.",
+    "fusion.tower.info.352": "Basic: damage +50%.\nA: damage +100%, wider blast.\nB: attack speed +200%.",
+    "fusion.tower.info.355": "Basic: attack speed +50%.\nA: hits add 10 ice levels.\nB: slow lasts 2 seconds.",
+    "fusion.tower.info.358": "Basic: damage +50%.\nA: fire peas, damage +100%.\nB: damage +200%.",
+    "fusion.tower.info.359": "Basic: production speed +50%.\nA: grow and produce sun now.\nB: produce twice as much sun.",
+    "fusion.tower.info.360": "Basic: damage +50%.\nA: damage +200%.\nB: recharge speed +100%.",
+    "fusion.tower.info.362": "Basic: damage and speed +20%.\nA: only puff shots, damage +200%.\nB: double fume reach, damage +100%."
   }
 }

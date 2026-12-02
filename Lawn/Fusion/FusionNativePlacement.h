@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_PLACEMENT_H
 
 #include <cstdint>
+#include <cstddef>
 #include "FusionCatalog.h"
 #include "FusionFurnace41Rules.h"
 
@@ -87,6 +88,12 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
 enum class NativeSourceExistingPlacement41Result:uint8_t {Unavailable,Rejected,Ready,Placed};
 NativeSourceExistingPlacement41Result ProbeNativeSourceExistingPlacement41(const Plant*,int column,int row);
 NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*,int column,int row,Plant*& result);
+
+// Actual CreatePlant.SetPlant(isFreeSet=true,target=null,withEffect=false).
+// It bypasses CheckBox/CheckMix, allocates a fresh real Source actor, and can
+// coexist with old actors in the same source cell. No normal card/mix policy.
+bool CanCreateNativeSourceFreeSet41(Board*,uint16_t kind,std::size_t count=1);
+Plant* TryCreateNativeSourceFreeSet41(Board*,int column,int row,uint16_t kind);
 
 // Observe the current cell, then use the same placement policy with slot=-1.
 // nullptr rejects only this attempt; a caller's surrounding cell loop continues.

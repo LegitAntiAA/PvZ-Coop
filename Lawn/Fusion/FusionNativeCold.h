@@ -10,6 +10,8 @@ class Zombie;
 
 namespace LawnFusion
 {
+struct NativePoisonRecipient41;
+bool ApplyNativeColdSlowAllocated41(const NativePoisonRecipient41&,int ticks,int sourceControlLevel=0);
 struct FusionColdDamageContext
 {
     uint16_t projectileKind = 0;

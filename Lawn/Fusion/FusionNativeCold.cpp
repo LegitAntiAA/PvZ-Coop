@@ -1,3 +1,4 @@
+#include "FusionNativePoison.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeTravelConsumers369.h"
@@ -300,6 +301,18 @@ bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bo
         if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return true;
     }
     Commit(target,*data,next,1,ticks,sourceControlLevel);return true;
+}
+bool ApplyNativeColdSlowAllocated41(const NativePoisonRecipient41&recipient,int ticks,int controlLevel)
+{
+ auto*z=ResolveNativePoisonRecipient41(recipient);if(!z||!HasNativeSource41Controls(z)||!HostObject(z)||
+  ticks<0||ticks>FusionColdSlowLimit(GetNativeColdPolicy(z).simulation))return false;
+ if(!z->mDead&&!z->IsDeadOrDying()&&z->mBodyHealth>0)return ApplyNativeColdSlowFor41(z,ticks,controlLevel,true);
+ // The admitted virtual call continues on the same retained source object.
+ // Commit already implements Source status1 nested-freeze early return and
+ // the retiring counter mirror; this never restores a native actor to life.
+ auto*d=GetOrCreateNativeZombieColdData(z,true);FusionColdState next;
+ if(!d||!TrySetFusionColdSlow(ReadState(z,*d),next,GetNativeColdPolicy(z),controlLevel,ticks))return false;
+ Commit(z,*d,next,1,ticks,controlLevel);return true;
 }
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {

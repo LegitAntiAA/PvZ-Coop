@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeTower41.h"
 #include "Fusion/FusionNativeUltimateSword24441.h"
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
@@ -5984,6 +5985,7 @@ void Board::MouseDown(int x, int y, int theClickCount)
 		return;
 	const bool aRemoteInput = mApp->NetIsHost() && mApp->mNetManager &&
 		mApp->mNetManager->GetRawActingPlayerSlot() > 0;
+	if(!aRemoteInput&&LawnFusion::HandleNativeTower41Pointer(this,theClickCount,x,y))return;
 	if(!aRemoteInput&&LawnFusion::HandleNativeBossRoom366Pointer(this,theClickCount,x,y))return;
 	if (!aRemoteInput && (LawnFusion::HandleNativeMoneyPointer(this,theClickCount,x,y) ||
 		LawnFusion::HandleNativeGlovePointer(this, theClickCount, x, y))) return;
@@ -10675,6 +10677,7 @@ bool Board::IsScaryPotterDaveTalking()
 void Board::DrawUITop(Graphics* g)
 {
     LawnFusion::DrawNativeBossTools366(this,g);
+    LawnFusion::DrawNativeTower41Menu(this,g);
 	/*{
 		__m256i value = _mm256_set1_epi32(0xFF000000);
 		__m256i trans_value = _mm256_set1_epi32(0);
@@ -11537,6 +11540,7 @@ bool Board::HandleHotbarKey(KeyCode theKey, bool theRepeat)
 //0x41B820
 void Board::KeyDown(KeyCode theKey)
 {
+    if(theKey==KEYCODE_ESCAPE&&LawnFusion::CloseNativeTower41MenuFromKey(this))return;
 	if (mApp->mFusionRuntime) { mApp->mFusionRuntime->OnKeyDown(theKey); return; }
 	if (LawnFusion::IsNativeFusionBoard(this))
 	{

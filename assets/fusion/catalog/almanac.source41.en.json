@@ -597,6 +597,70 @@
       "sourceFieldsSha256": "e08bcd6545540b5ed49819c52899dbcb0ce31d6ae5cb8bcf888d2d67875ac2ed"
     },
     {
+      "id": 350,
+      "name": "Solar-shooter (TD)",
+      "introduce": "<align=left><color=black>\"Actually, the Sunflower behind me is my sister,\" Solar-shooter explained to everyone. \"We've been inseparable since birth. She loves producing Sun, and I destroy zombies on her behalf.\" But everyone knows the truth: the cheerful Pea brother is a total siscon. After all, every zombie that gets near his sister mysteriously ends up vaporized by sunlight.</color>",
+      "info": "Solar-shooter can fire Sun shots that occasionally produce Sun.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every third shot drops 5 Sun when hitting targets.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Attack Speed +100%</color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "097f1f7ffd90705c8ca230f64f05e27158ea30a9e5f87e7cd9692f17eedc0545"
+    },
+    {
+      "id": 351,
+      "name": "Sunrise-shroom (TD)",
+      "introduce": "<align=left><color=black>A seasoned sunlight banker, Sunrise-shroom offers high interest on your deposits.\"You chose a time deposit,\" he says sternly to a frustrated Twin Solar-nut. \"Withdrawals aren't allowed just yet.\"</color>",
+      "info": "Sunrise-shroom takes in sun from around itself and gives it back later with some extra interest!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Absorbs dropped Sun within a 5×5 area, multiplies their value by ×1.3, and stores them.\n<color=black>•</color> Releases as much Sun as possible in batches of 25 along with the next production.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(60 Sun) Sun Production Speed +50%\n<color=black>• Elite Upgrade Path 1: </color>(150 Sun) Sun Production Speed +200%\n<color=black>• Elite Upgrade Path 2: </color>(150 Sun) Sun Value Multiplier ×2</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "e7ad1f16662d5c10c16fd3b6c5db9a64dcd2e5560be9ac8613a0bb86198702bb"
+    },
+    {
+      "id": 352,
+      "name": "Explode-o-shooter (TD)",
+      "introduce": "<align=left><color=black>Meet Explode-o-shooter, the ultimate plant killer. He's more irritable than ever—who would've thought the warm and friendly Cherryshooter would swallow another special cherry? Don't push your luck with him. That cherry stuck in his throat might just be his next shot—his face is already turning red!</color>",
+      "info": "Shoots out cherries that explode in an area on impact.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Special: </color><color=#8B0000>Immune to explosive cherries and deals AoE damage.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(160 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(400 Sun) Attack Damage +100%, Explosion Radius +50%\n<color=black>• Elite Upgrade Path 2: </color>(400 Sun) Attack Speed +200%</color>",
+      "cost": "Cost: <color=#8B0000>400</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "56a14ca072aa0cb39c10a08f332de46ee2358ef453fd43204e5bd8ab15edcaef"
+    },
+    {
+      "id": 355,
+      "name": "Frost Gloom-shroom (TD)",
+      "introduce": "<align=left><color=black>Dreaming of a career as a physicist, the Frost Gloom-shroom dedicates his days to unraveling the complexities of the world, avoiding contact with other plants. \"Why do I have multiple strings of icicles sprouting from my head?\" he muses, the latest question occupying his thoughts. He's oddly adamant about calling them \"strings.\"</color>",
+      "info": "Frost Gloom-shroom releases chilling fumes around that can freeze zombies.\n\n<color=black>Damage: </color><color=#8B0000>5/3.8s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Attacks apply Chill.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Speed +50%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attacks add 10 Cryo points\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Chill Duration ×2</color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "34b872d4d38155419ccbadccda6ba609c80079e9ee2f1aa6d941bca685943855"
+    },
+    {
+      "id": 358,
+      "name": "Pea-shroom (TD)",
+      "introduce": "<align=left><color=black>\"Don't let my size fool you; even a small body can contain a lot of energy,\" Pea-shroom cautions those who underestimate him. \"We all began as tiny mushrooms, making progress a little at a time. With dedication to a sunny breakfast, you can become just like me.\"</color>",
+      "info": "Pea-shroom shoots further than Puff-shroom.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>10/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant, stackable.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(20 Sun) Attack Damage + 50%\n<color=black>• Elite Upgrade Path 1: </color>(50 Sun) Attack Damage +100%, now fires ignited small peas\n<color=black>• Elite Upgrade Path 2: </color>(50 Sun) Attack Damage +200%</color>",
+      "cost": "Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "ca9337c2cb340a55e4def7a85042dd09d22fcf3397e74f17954eed65288858ba"
+    },
+    {
+      "id": 359,
+      "name": "Sun-shroom (TD)",
+      "introduce": "<align=left><color=black>Sun-shroom hates sun. He hates it so much that when it builds up in his system, he spits it out as fast as he can. He just won't abide it. To him, sun is crass.</color>",
+      "info": "Sun-shrooms give small sun at first and normal sun later.\n\n<color=black>Sun Output: </color><color=#8B0000>5→15/25s</color>\n<color=black>Growth Time: </color><color=#8B0000>120s</color>\n<color=black>Special: </color><color=#8B0000>Short plant, stackable.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(10 Sun) Sun Production Time → 16.67s\n<color=black>• Elite Upgrade Path 1: </color>(25 Sun) Grows immediately and produces Sun\n<color=black>• Elite Upgrade Path 2: </color>(25 Sun) Now produces 2 Suns at once</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "2c6718f729135a082477dc917d2c3f88245da6795fd1e4dd5c2afae070be574f"
+    },
+    {
+      "id": 360,
+      "name": "Soot-shroom (TD)",
+      "introduce": "<align=left><color=black>Soot-shroom, the misanthropic workaholic, can't stand the sight of zombies—too much of a distraction. He's got a small stash of bullets, but they're more than lethal enough. \"Don't bother me unless it's urgent. If you want them dead, just shoot them yourself.\" Still, his sharp efficiency keeps everyone looking up to him.</color>",
+      "info": "Soot-shroom sends a high damaging fume accross the entire lane on click.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>1000/60s</color>\n<color=black>Special: </color><color=#8B0000>Click manually in the Upgrade Menu to attack all zombies in the row in front.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(200 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(500 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(500 Sun) Attack CD -50%</color>",
+      "cost": "Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "becfd023aff2be96c417b8eab10e85a26cf50f983b75a081cb301550fa3ab328"
+    },
+    {
+      "id": 362,
+      "name": "Gutsy-shroom (TD)",
+      "introduce": "<align=left><color=black>\"Courage fills me, no fear remains~ Whether it's spring, fall, winter, or summer~\" Gutsy-shroom no longer shrinks in the face of zombies. \"I used to tremble, but Senior Fume-shroom told me, 'If a zombie gets near, spray your spores. Hiding won't solve anything.'\"</color>",
+      "info": "Gutsy-shroom can switch between a double spore shot or a quick short range fume based on its situation!\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s (Long range); 20/1.5s (Short range, piercing)</color>\n<color=black>Special: </color><color=#8B0000>Shoots 2 spores at once. When zombies get within 4 tiles in range, sprays piercing fumes instead.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attack Damage +200%, now permanently shoots spores\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Attack Damage +100%, range for spraying fumes ×2</color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "cb35b292a28647f0f98b58e620eb54a95e53764007437ad7d202fc49307e966f"
+    },
+    {
       "id": 363,
       "name": "Breeze Blover (TD)",
       "info": "Breeze Blover chills zombies accross the entire lawn for a limited time, and converts Snow Peas to Polar Peas!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Deals 1 damage and applies 20 Cryo points to all zombies on the lawn. Can target air.\n<color=black>•</color> Converts all snow peas on screen to polar ice peas.</color>",

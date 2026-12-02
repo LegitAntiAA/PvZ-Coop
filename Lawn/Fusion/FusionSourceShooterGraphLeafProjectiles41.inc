@@ -32,21 +32,13 @@ bool GraphLeafPoison207Area41(const Shooter33ProjectileKey41&key,int row)
   if(!key.World())return true;(void)SetNativePoisonAllocated41(recipient,10.f); // Actual Slot60 SetPoison, distinct from210 Slot61 Add.
  }return true;
 }
+#include "FusionSourceSmallSun8_41.inc"
 bool GraphLeafSmallSun8Hit41(Projectile*p,Zombie*z,bool contact=true)
 {
  if(!GraphLeafSmallSun8_41(p))return false;if(!Host(p)||p->mDead||!GraphLeafProjectileTarget41(p,z)||contact&&!Shooter33Touches41(p,z))return true;
- Shooter33ProjectileKey41 key(p);Shooter33ZombieKey41 victim(z);const auto shot=*GetNativeProjectileData(p);
- if(!CanApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false)||key.board->mCoins.mSize>=key.board->mCoins.mMaxSize)return true;
- if(!RememberFusionRollingHit(GetNativeContext(key.board)->rollingHits,key.uid,victim.uid))return true;
- // BulletStatus3 creates the real LittleSun13 BEFORE damage. Its canonical
- // value5/item13 then enters the existing native producer/collection paths.
- auto*coin=key.board->AddCoin(int(p->mPosX+20),int(p->mPosY+20),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,5);
- if(!coin||!AttachNativeCoinValue(key.board,coin,5))return true;
- auto*c=GetNativeContext(key.board);const auto it=c->coinValues.find(key.board->mCoins.DataArrayGetID(coin));
- if(it==c->coinValues.end())return true;it->second.sourceSunItem41=13;NativeSourceProducerSunBorn41(coin);
- if(!(p=key.P())||!(z=victim.Z(false)))return true;
- (void)ApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false);Shooter33ImpactSound41(key,victim);
- if((p=key.P()))p->Die();return true; // Actual CreateParticle96 deferred; no fire/other-payload alias.
+ const auto uid=p->mBoard->mProjectiles.DataArrayGetID(p),victim=p->mBoard->mZombies.DataArrayGetID(z);
+ if(!RememberFusionRollingHit(GetNativeContext(p->mBoard)->rollingHits,uid,victim))return true;
+ return SourceSmallSun8Impact41(p,z);
 }
 bool GraphLeafProjectileHit41(Projectile*p,Zombie*z)
 {

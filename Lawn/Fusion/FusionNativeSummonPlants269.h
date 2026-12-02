@@ -40,7 +40,7 @@ void ApplyNativeSummonPlants269CherryArea(Board*,float x,float y,int row);
 // with its SetFreeze10 callback before damage. Source particles use native FX.
 // sourceFromType=-1 retains the legacy branch. Source callbacks pass their
 // actual parent kind and captured raw damage; preflight is query-only.
-bool CanApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr);
-bool ApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType=-1,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr);
+bool CanApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr,float sourceRadius=-1,int sourceRowRange=-1);
+bool ApplyNativeSourceCherry269ExplosionAt(Board*,float x,float y,int row,int variant,int sourceFromType=-1,int capturedDamage=-1,bool sourceAnonymous=false,const NativeSourceBlastAfter41* after=nullptr,float sourceRadius=-1,int sourceRowRange=-1);
 }
 #endif
