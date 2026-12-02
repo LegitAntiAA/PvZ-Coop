@@ -14,6 +14,7 @@
 #include "FusionNativeGroundShooter343.h"
 #include "FusionNativeSnowZombie363.h"
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionNativeHorse41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -271,7 +272,7 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     if(r.kind==212&&!h.sourceBoard212(z,true))return Fail(r,"Source212 Board lifetime initialization failed after preflight.");
     if(!InitializeNativeSourceGraph313(z,*h.graph.stateFor(z),h.graph))return Fail(r,"Source313 native graph initialization failed.");if(!Refresh(r))return true;
     if(r.kind==328||r.kind==329)h.graph.stateFor(r.z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
-    return PlayNativeSourceGraph313(r.z,*h.graph.stateFor(r.z),0,r.kind==95?"skating":r.kind==259?"buded":FusionDriver363Kind(r.kind)?"idle":"walk",0,h.graph);
+    return PlayNativeSourceGraph313(r.z,*h.graph.stateFor(r.z),0,r.kind==251?"run":r.kind==95?"skating":r.kind==259?"buded":FusionDriver363Kind(r.kind)?"idle":"walk",0,h.graph);
 }
 bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
@@ -281,6 +282,8 @@ bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const N
 }
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,const NativeExtendedZombie313Hooks& h)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&(d->kind==70||d->kind==251||d->kind==252)&&FusionUsesSource41Zombie(d->kind))
+    {if(!ApplyNativeSourceHorseRiderBody41(z,damage))s.failed=true;return true;}
     if(FusionDriver363Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff))return ApplyNativeDriver363Body(z,damage);
     if(!Host(z)||!Ready(h)||!FusionExtendedZombie313OwnBodyDamage(GetNativeSourceZombieData(z)->kind))return false;
     auto r=Capture(z,s,h);NativeExtendedZombie313Input input;if(!Input(r,input)||s.failed||!s.initialized)return true;auto* data=GetNativeSourceZombieData(z);FusionExtendedBody313Plan plan;

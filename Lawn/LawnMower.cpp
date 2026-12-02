@@ -2,6 +2,7 @@
 #include "Cutscene.h"
 #include "LawnMower.h"
 #include "Fusion/FusionNativeHorse41.h"
+#include "Fusion/FusionNativeSourceLifecycle313.h"
 #include "../LawnApp.h"
 #include "System/ReanimationLawn.h"
 #include "../Sexy.TodLib/TodFoley.h"
@@ -216,6 +217,7 @@ void LawnMower::Update()
     Zombie* aZombie = nullptr;
     while (mBoard->IterateZombies(aZombie))
     {
+        if(LawnFusion::NativeSourceHorseRiderDefersBase41(aZombie)&&mMowerState==LawnMowerState::MOWER_READY)continue; // Actual idle Mower ignores status1.
         if(LawnFusion::NativeSourceSummonedHorse232WorldContact41(aZombie))continue; // Actual4.1 Mower ignores232, moving or idle.
         if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS)
             continue;
@@ -236,7 +238,8 @@ void LawnMower::Update()
                 // 蹦极僵尸或已死亡的僵尸不能主动触发小推车
                 if (mMowerState != LawnMowerState::MOWER_READY || (aZombie->mZombieType != ZombieType::ZOMBIE_BUNGEE && aZombie->mHasHead))
                 {
-                    MowZombie(aZombie);
+                    if(LawnFusion::NativeSourceHorseRiderDefersBase41(aZombie)){if(!mApp->NetIsClient())LawnFusion::RetireNativeSourceZombie313(aZombie,1);} // Actual moving Mower virtual Die1.
+                    else MowZombie(aZombie);
                 }
             }
         }

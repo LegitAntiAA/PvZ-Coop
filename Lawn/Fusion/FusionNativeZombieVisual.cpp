@@ -94,6 +94,9 @@ const char* CohortPrefab316(uint16_t kind)
     case 250:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/PortalBalloonZombie.prefab":nullptr;
     case 69:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/HorseZombie.prefab":nullptr;
     case 232:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SummonedHorse.prefab":nullptr;
+    case 70:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperHorse.prefab":nullptr;
+    case 251:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BlackHorse.prefab":nullptr;
+    case 252:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperBlackHorse.prefab":nullptr;
     case 52:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ProtalZombie.prefab":nullptr;
     case 54:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TrainingDummy.prefab":nullptr;
     case 50:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowShieldZombie.prefab":nullptr;
@@ -585,6 +588,9 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {250,"26b01229c7a324b2968d91f976f1dc1fe388048657c6d2703d7009fbd592185e",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {69,"9211f74e1d018136382901de2df2bed9296ed56a2b4c4e120ba8899182e1d2dc",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,1.0f},1.0f},
     {232,"86dade5785e8d40c10652e7619d4c50f8eb1c02afad714171b2611e6c4535765",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0f},
+    {70,"707f4d80c1e5e54261ea12e73f01419a1941f9e2ad462a641644c33c3e6d3332",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {251,"9c03c93b590c26eab6302edd3f29bb7517ffb9cc8e5fa1c70fd5e4b3d76c1638",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {252,"cdd7c82b3b18203d327d6e6554a41cbff22fe59a3bdb0734322c41b54f27be0b",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {52,"d4dbd526b00fa3183b1ea6d63448172ef3ca2e978a9273a73cbc9321486f1df0",{5.83f,-9.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {54,"27c939d7aa1e87b42238b00e12ba2447277067276820b2ab6a0a1e1fe22b4b1b",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
@@ -909,6 +915,9 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 223:model.fields351["changeSprites"]={"Head/Zombie_glasses","Head/GatlingPea_helmet"};model.fields351["theSecondArmor"]={"book1"};break;
     case 245:model.fields351["changeSprites"]={"Sprites/1"};break;
     case 236:model.fields351["changeSprites"]={"Sprites/top","Sprites/glass","Sprites/back"};model.fields351["shoot"]={"Sprites/Laser"};break;
+    case 70:model.fields351["theSecondArmor"]={"Horse/head/Armor"};model.fields351["changeSprites"]={"Zombie/GatlingPea_head/s","Zombie/GatlingPea_head/GatlingPea_helmet"};break;
+    case 251:model.fields351["theSecondArmor"]={"Horse/head/Armor"};break;
+    case 252:model.fields351["theSecondArmor"]={"Horse/head/Armor"};break;
     case 250:model.fields351["theFirstArmor"]={"Zombie_balloon_head/head/UltimatePortalNut_body"};break;
     case 52:model.fields351["theSecondArmor"]={"Zombie_screendoor1"};break;
     case 50:model.fields351["theSecondArmor"]={"Shield"};break; // Actual prefab-local GameObject1634108722742392.
@@ -2356,6 +2365,13 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
         // Actual BedRockSnowZombie.ChangeArmSpirte RET: retain upper-arm renderer/child state.
     }
+    if(kind==70||kind==251||kind==252)
+    {
+        if(kind==70&&!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;
+        if(!FieldChildren351(m,o,"theSecondArmor",v.secondArmorStage343))return false;
+        // Clearing the source armor reference does not destroy this actual
+        // GameObject. Retain its own hit-clip activity and last crack stage.
+    }
     if(kind==69&&!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
     if(kind==250)
     {
@@ -3487,7 +3503,7 @@ bool QueryNativeMiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint
 {
     points={};count=0;active=false;
     const auto* context=zombie?GetNativeContext(zombie->mBoard):nullptr;
-    const bool result=context&&context->zombieVisuals&&context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active);
+    const bool result=context&&context->zombieVisuals&&context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active,NativeSourceHorseRiderDefersBase41(zombie));
     if(result&&NativeWater268ZombieCaptured(zombie))active=false;return result;
 }
 bool QueryNativeSourceZombieColCenter41(const Zombie* zombie,float& x,float& y,bool& active)

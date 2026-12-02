@@ -49,6 +49,7 @@ bool NativeSource41ControlAllowed(const Zombie* target,FusionControlOperation41 
     if(!data||!FusionUsesSource41Zombie(data->kind)||
         !FusionZombieControlAllowed41(FusionZombieControlPolicy41(data->kind,operation),level))return false;
     const int status=GetNativeFusionZombieStatus(target);
+    if(operation==FusionControlOperation41::Buttered&&data->kind==251&&data->health<=1)return false;
     if(operation==FusionControlOperation41::Buttered)
         return FusionZombieBaseButterTarget41(data->kind,status,data->beforeDying);
     if(operation==FusionControlOperation41::SetMindControl)return !target->mMindControlled&&status!=1;

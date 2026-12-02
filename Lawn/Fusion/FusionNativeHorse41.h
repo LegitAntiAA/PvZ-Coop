@@ -6,6 +6,10 @@ namespace LawnFusion {
 // receivers and the inherited UltimatePaper.CrashEntity entry.
 bool CaptureNativeSourceCrashContacts41(Zombie*,std::vector<NativeEternal41Contact>&);
 bool ApplyNativeSourceBaseCrashContact41(Zombie*,const NativeEternal41Contact&,float localKnockback,bool& returnedPlant);
+bool ApplyNativeSourceHorseRiderBody41(Zombie*,int damage);
+bool ApplyNativeSourceHorseRiderArmor41(Zombie*,int damage,int& remaining);
+bool ApplyNativeSourceHorseRiderDie41(Zombie*,int& reason,bool& consumed);
+bool NativeSourceHorseRiderDefersBase41(const Zombie*);
 bool BindNativeSourceHorse69Captain41(Zombie* horse,Zombie* captain);
 bool ResolveNativeSourceHorse69Raw41(Zombie*,int raw,int& result);
 bool BeginNativeSourceHorseFade41(Zombie*);

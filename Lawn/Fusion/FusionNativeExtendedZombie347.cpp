@@ -144,6 +144,7 @@ bool Births(Zombie* z,int level)
 #include "FusionNativePortalDoor52.inc"
 #include "FusionNativePortalBalloon250.inc"
 #include "FusionNativeHorse41.inc"
+#include "FusionNativeHorseRiders41.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -157,6 +158,8 @@ bool CommitNativeExtended347Factory(Zombie* z)
 bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
+ if(HorseRider41Kind(kind)&&(!NativeSourceDamage41WorldSupported(b)||!EnsureNativeProjectileVisuals(b,11)||!EnsureNativeNpc41Effect(b,11,e)))return false;
+ if(HorseRider41Kind(kind))for(uint16_t sound:{3,4,40,72,73,77,142})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
  if((kind==69||kind==232)&&!NativeSourceDamage41WorldSupported(b))return false;
  if(kind==69||kind==232)for(uint16_t sound:{5,6,7,8,9,72,73,77,141,142})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
  if(kind==250&&(!NativeSourceDamage41WorldSupported(b)||!EnsureNativeNpc41Effect(b,11,e)||!LawnNet::NetSourceSound284Ready(b->mApp,77)||!LawnNet::NetSourceSound284Ready(b->mApp,86)))return false;
@@ -221,6 +224,7 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(HorseRider41Kind(kind)){s.attributeCountdown=1.5f;if(kind==251)s.sourceStatus=43;auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;return true;}
  if(kind==69||kind==232){auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;return true;}
  if(kind==250){auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;return true;}
  if(kind==52){s.attributeCountdown=h.randomFloat(z->mBoard,.5f,1.5f);auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;return true;}
@@ -268,6 +272,7 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(HorseRider41Kind(kind))return UpdateHorseRider41(z,s);
  if(kind==69||kind==232)return UpdateHorseReceiver41(z,s);
  if(kind==250)return UpdatePortalBalloon250_41(z,s);
  if(kind==52)return UpdatePortalDoor52_41(z,s,h);
@@ -469,6 +474,7 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
  if((kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(HorseRider41Kind(kind))return HorseRiderEvent41(z,event);
  if(kind==232&&event==FusionSourceGraph313Event::Destroy)return BeginNativeSourceHorseFade41(z);
  if(kind==69&&event==FusionSourceGraph313Event::FallComplete){s->sourceStatus=0;return true;}
  if(kind==332&&event==FusionSourceGraph313Event::EternalEnterMoving41)return Eternal332Enter41(z);

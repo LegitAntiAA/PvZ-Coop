@@ -1627,6 +1627,30 @@
       "info": "An army of holograms that tear through defenses despite being mere projections.\n\n<color=black>Toughness: </color><color=#4B0082>15000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to chill, freeze, stun, and knockback. Ignores plants while charging left, dealing 1000 damage to all plants it passes through and instantly defeating all hypnotized zombies.\n<color=black>•</color> Does not trigger Lawn-mowers or game overs.</color>",
       "cost": "",
       "sourceFieldsSha256": "c89f856d17898eac434ebd3ad0f110f8a916b40164d0b421705f23a76d19532a"
+    },
+    {
+      "id": 70,
+      "name": "Knight Captain Zombie",
+      "introduce": "<align=left><color=black>Jed and his horse Spiky are superstars in the Seven Undercontinents Zombie Football League. With Spiky's speed and Football launchers he bought at high prices from plants, they sweep through the field. Even though this is a serious foul, and the projectiles aren't even footballs, no one cares as long as he targets the few referees who actually understand football first.</color>",
+      "info": "Calls reinforcements and goes berserk when his horse dies. \n\n<color=black>Damage: </color><color=#4B0082>80×4/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>1800 (self) + 1400 (horse, Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Only appears in flag waves, immune to knockback.\n<color=black>•</color> Summons a Zombie Horseman in every lane when body HP drops to 50%.\n<color=black>•</color> While alive, provides a 66% damage reduction to the summoned Horsemen.\n<color=black>•</color> The horse can trample plants and protects the rider like Type 2 Armor.\n<color=black>•</color> If the horse dies first, the Captain dismounts as a Giga Buckshot Commando, and starts to fire Iron peas every 0.1s. If the Knight Captain dies while mounted, drops a Football Helmet.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "78214ec1c393a2751f42d49d25746d90376a3558df5ecd3ed02da8a0a8eb63ef"
+    },
+    {
+      "id": 251,
+      "name": "Black Knight Zombie",
+      "introduce": "<align=left><color=black>\"This is unfair! Football is a contact sport! Am I really being penalized just for tackling too hard?\" Black Knight Zombie grumbled indignantly. \"Oh, certainly not. It was your horse that committed the foul; you may continue to participate in the match.\"</color>",
+      "info": "Charges at plants riding a cursed steed in iron armor.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 6000 (Type 2)\n<color=black>Movement Speed: </color>Medium Fast; Extremely Fast when Charging\n<color=black>Traits:</color>\n<color=black>•</color> Immune to knockback.\n<color=black>•</color> Rides a steed that crushes plants.\n<color=black>•</color> Enters by charging; upon hitting a plant, applies [0.05 × (Plant HP + Toughness) / 2] curse stacks to that plant. Then advances steadily, applying [0.01 × (Plant HP + Toughness) / 2] curse stacks when crushing.\n<color=black>•</color> When the steed is defeated, dismounts, fully restores HP, and transforms into a Giga Football Zombie.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Charging now applies curse stacks to plants in a 3×3 area\n2. All crushing zombies now receive only half the knockback from anti-crush plants</color>",
+      "cost": "",
+      "sourceFieldsSha256": "bd246f779a9dab04b9d09153e100e2cde986e82a5ed0892ed7b8166730a6c484"
+    },
+    {
+      "id": 252,
+      "name": "Buckshot Knight Captain",
+      "introduce": "<align=left><color=black>Equipped with a powerful, long-range Gatling gun, and clad in tough football gear for himself and his mount, Buckshot Knight Captain Zombie bought his knighthood with three brain combo meals. Using his flag to command and coordinate with his comrades, he is fully armed from body to name. \"Perhaps we should give him a simpler name, like Tank,\" Dr. Zomboss remarked.</color>",
+      "info": "Advances steadily riding a cursed steed in iron armor, summoning his subordinates to attack when the situation turns unfavorable.\n\n<color=black>Damage: </color><color=#4B0082>80x6/1.5s\n<color=black>Toughness: </color>4500 + 9000 (Type 2)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits:</color>\n<color=black>•</color> Immune to knockback.\n<color=black>•</color> Rides a steed that crushes plants.\n<color=black>•</color> When crushing, applies [0.01 × (Plant HP + Toughness) / 2] curse stacks. When base HP falls below 50%, summons a column of Black Knight Zombies. When the steed is defeated, dismounts, fully restores HP, and transforms into a Buckshot Commando Zombie.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f9985b229a71320eaaef7abb133a30d2ca4edf082482fe44ba92c5ffb69046e2"
     }
   ]
 }

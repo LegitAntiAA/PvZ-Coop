@@ -5,7 +5,7 @@ bool HorseAuthority41(const Zombie*z)
  IsNativeSourceWorld313(z->mBoard)&&!z->mNetGhost&&!z->mApp->NetIsClient()&&!z->mDead;}
 Plant* HorsePlant41(const SmallDirect41Lifetime&owner,const NativeEternal41Contact&ref)
 {auto*p=owner.Same()?owner.b->mPlants.DataArrayTryToGet(ref.uid):nullptr;const auto*d=GetNativePlantData(p);
- return p&&!p->mDead&&p->mIsOnBoard&&d&&d->kind==ref.kind&&d->instanceToken==ref.token&&p->mNetId==ref.net?p:nullptr;}
+ return p&&!p->mDead&&p->mIsOnBoard&&d&&!(d->crushFlags366&2)&&d->kind==ref.kind&&d->instanceToken==ref.token&&p->mNetId==ref.net?p:nullptr;}
 Zombie* HorseZombie41(const SmallDirect41Lifetime&owner,const NativeEternal41Contact&ref)
 {auto*q=owner.Same()?owner.b->mZombies.DataArrayTryToGet(ref.uid):nullptr;const auto*d=GetNativeSourceZombieData(q);
  return q&&!q->mDead&&d&&d->kind==ref.kind&&d->instanceToken==ref.token&&q->mNetId==ref.net?q:nullptr;}
@@ -68,7 +68,7 @@ bool CaptureNativeSourceCrashContacts41(Zombie*z,std::vector<NativeEternal41Cont
  if(!QueryNativeMiasmaRootCollider41(z,self,n,active))return false;if(!active){out.clear();return true;}
  const std::span<const MiasmaPoint41>root{self.data(),n};std::vector<NativeEternal41Contact>current;Plant*p=nullptr;
  while(z->mBoard->IteratePlants(p)){
-  const auto*d=GetNativePlantData(p);if(!d||p->mDead||!p->mIsOnBoard)continue;
+  const auto*d=GetNativePlantData(p);if(!d||p->mDead||!p->mIsOnBoard||(d->crushFlags366&2))continue; // Actual Plant component removed; this native tail renders only.
   std::vector<FusionAnimationBoxCollider303>boxes;if(!GetNativeSourcePlantRootBoxes41(p,boxes))return false;
   for(const auto&box:boxes){if(!box.enabled||!box.nodeActive)continue;std::array<MiasmaPoint41,4>poly;
    for(unsigned i=0;i<4;++i)poly[i]={box.corners[i][0],box.corners[i][1]};

@@ -16,6 +16,7 @@
 #include "FusionNextZombie343Rules.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionNativeHorse41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNativeRandomTravel369.h"
@@ -1138,7 +1139,7 @@ bool UpdateNativeSourceZombieHealth(Zombie* zombie)
         // Source30's real death callback can recursively retire this exact
         // actor before PlayDeathAnim returns. Never use the old pointer/token.
         if(app->mBoard==board)
-            if(auto* live=board->mZombies.DataArrayTryToGet(uid);live&&!live->mDead)live->DropLoot();
+            if(auto* live=board->mZombies.DataArrayTryToGet(uid);live&&!live->mDead&&!NativeSourceHorseRiderDefersBase41(live))live->DropLoot();
         LawnNet::NetTrace("Fusion source Zombie death id=%u kind=%u health=%.9g tick=%d",
             id,kind,health,tick);
         return true;

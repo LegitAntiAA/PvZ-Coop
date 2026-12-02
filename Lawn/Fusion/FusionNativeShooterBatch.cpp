@@ -1413,7 +1413,6 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 }
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
-    if(SourcePlainPeaHit41(p,z))return true;
     if(ApplyNativeSourceNuclear181Impact(p,z))return true;
     if(ShooterGroup41Impact(p,z))return true;
     if(SourceGatlingRage41Impact(p,z))return true;
@@ -1423,6 +1422,7 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
     if(SourceFriendlyCherry3Impact41(p,z))return true;
     if(SourcePuffShooter41Impact(p,z))return true;
     if(SourceDoomImpact41(p,z))return true;
+    if(SourcePlainPeaHit41(p,z))return true;
     if(IsNativeShooter267Projectile(p))return ApplyNativeShooter267ProjectileImpact(p,z);
     if(!IsNativeShooterBatchProjectile(p))return false;if(!Host(p)||p->mDead)return true;
     if(FusionSource41SharedProjectile(GetNativeProjectileData(p)->kind))

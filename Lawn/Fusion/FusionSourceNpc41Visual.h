@@ -3,6 +3,9 @@
 namespace LawnFusion {
 struct NativeNpc41Model {uint16_t kind;const char* package;const char* prefab;const char* modelSha;unsigned unbound;bool cosmeticParticlesDeferred=false;bool sourceBindingsDeferred=false;};
 inline constexpr NativeNpc41Model kNativeNpc41Models[]={
+    {252,"zombie-source41-252","Resources/zombies/_prefab/SuperBlackHorse.prefab","cdd7c82b3b18203d327d6e6554a41cbff22fe59a3bdb0734322c41b54f27be0b",0,true,false},
+    {251,"zombie-source41-251","Resources/zombies/_prefab/BlackHorse.prefab","9c03c93b590c26eab6302edd3f29bb7517ffb9cc8e5fa1c70fd5e4b3d76c1638",0,true,true},
+    {70,"zombie-source41-70","Resources/zombies/_prefab/SuperHorse.prefab","707f4d80c1e5e54261ea12e73f01419a1941f9e2ad462a641644c33c3e6d3332",0,true,false},
     {232,"zombie-source41-232","Resources/zombies/_prefab/SummonedHorse.prefab","86dade5785e8d40c10652e7619d4c50f8eb1c02afad714171b2611e6c4535765",0,false},
     {69,"zombie-source41-69","Resources/zombies/_prefab/HorseZombie.prefab","9211f74e1d018136382901de2df2bed9296ed56a2b4c4e120ba8899182e1d2dc",0,true},
     {250,"zombie-source41-250","Resources/zombies/_prefab/PortalBalloonZombie.prefab","26b01229c7a324b2968d91f976f1dc1fe388048657c6d2703d7009fbd592185e",0,true,true},

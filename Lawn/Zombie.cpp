@@ -109,7 +109,7 @@ bool GetNativeZombie313Semantics(const Zombie* z,NativeZombie313Semantics& out)
   v.colliderEnabled=v.kind!=26&&v.kind!=205&&((v.kind!=37&&v.kind!=57)||s->visible)&&(!FusionSourceKirovA41Kind(v.kind)||!s->beforeDying);
   v.ownBodyDamage=FusionExtendedZombie313OwnBodyDamage(v.kind);if(FusionDriver363Kind(v.kind))v.colliderEnabled=NativeDriver363ColliderEnabled(z);
  }
- if(v.status==1||z->mDead)v.colliderEnabled=false;out=v;return true;
+ if((v.status==1&&!NativeSourceHorseRiderDefersBase41(z))||z->mDead)v.colliderEnabled=false;out=v;return true;
 }
 namespace
 {
@@ -162,7 +162,7 @@ bool Source313BodyRect(Zombie* z,Sexy::Rect& out)
  if(!GetNativeSourceZombieData(z))return false;NativeZombie313Semantics v;FusionAnimationBoxCollider303 box;float x=0,y=0;
  if(IsNativeZombie313(z))
  {if(!GetNativeZombie313Semantics(z,v))return false;if(!v.colliderEnabled){out={0,0,0,0};return true;}}
- if(GetNativeFusionZombieStatus(z)==1){out={0,0,0,0};return true;}
+ if(GetNativeFusionZombieStatus(z)==1&&!NativeSourceHorseRiderDefersBase41(z)){out={0,0,0,0};return true;}
  // Missing source geometry is unavailable, not an intentionally disabled body.
  // Preserve the existing native carrier rectangle until a complete source pose exists.
  if(!GetNativeSourceZombieBody313(z,box,x,y))return false;
@@ -9885,7 +9885,10 @@ void Zombie::DropShield(unsigned int theDamageFlags)
 int Zombie::TakeShieldDamage(int theDamage, unsigned int theDamageFlags)
 {
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()||mDead))return 0;
-    int typed313=0;if(LawnFusion::ApplyNativePortalDoor52Armor41(this,theDamage,typed313))return typed313;
+    int typed313=0;
+    if(const auto*d=LawnFusion::GetNativeSourceZombieData(this);d&&(d->kind==70||d->kind==251||d->kind==252)&&LawnFusion::FusionUsesSource41Zombie(d->kind))
+    {if(!LawnFusion::ApplyNativeSourceHorseRiderArmor41(this,theDamage,typed313))if(auto*s=LawnFusion::EditNativeExtendedZombie313(this))s->failed=true;return typed313;}
+    if(LawnFusion::ApplyNativePortalDoor52Armor41(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeSnowShield50Armor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeGround343SecondArmor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeHeavyArmorDamage313B(this,false,theDamage,typed313))return typed313;
@@ -10291,7 +10294,7 @@ void Zombie::TakeBodyDamage(int theDamage, unsigned int theDamageFlags)
 {
     if(LawnFusion::IsNativeZombie313(this))
     {
-        if(mNetGhost||mApp->NetIsClient()||mDead||IsDeadOrDying())return;
+        if(mNetGhost||mApp->NetIsClient()||mDead||(IsDeadOrDying()&&!LawnFusion::NativeSourceHorseRiderDefersBase41(this)))return;
         if(!TestBit(theDamageFlags,DamageFlags::DAMAGE_DOESNT_CAUSE_FLASH))mJustGotShotCounter=25;
         if(LawnFusion::FusionBoss361Kind(LawnFusion::GetNativeSourceZombieData(this)->kind)){LawnFusion::ApplyNativeBoss361ActorBodyDamage(this,theDamage);return;}
         if(LawnFusion::ApplyNativeWaterZombie313BodyDamage(this,theDamage)||LawnFusion::ApplyNativeHeavyBodyDamage313B(this,theDamage,theDamageFlags))return;

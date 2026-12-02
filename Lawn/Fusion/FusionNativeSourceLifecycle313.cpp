@@ -2,6 +2,7 @@
 #include "FusionNativeProducer.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionNativeHorse41.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNextZombie343Rules.h"
 #include "FusionNativeQuickJackson367.h"
@@ -307,7 +308,10 @@ bool CanRetireNativeSourceZombie313(Zombie* z,int reason,std::string* error)
 {Ref r;if(!Capture(z,r))return false;const std::array<uint32_t,1> ids={r.uid};return CanRetireNativeSourceZombieBatch313(r.board,ids,reason,error);}
 bool RetireNativeSourceZombie313(Zombie* z,int reason)
 {
- Ref r;if(!Capture(z,r)||reason<0||reason>2)return false;reason=Reason(r.kind,reason);
+ Ref r;if(!Capture(z,r)||reason<0||reason>2)return false;
+ // Real SuperHorse.Die0 does not enter BaseDie/ClearDeathStatus/Event2.
+ bool horseConsumed=false;if(!ApplyNativeSourceHorseRiderDie41(z,reason,horseConsumed))return false;if(horseConsumed)return true;
+ reason=Reason(r.kind,reason);
  if(Active(r))return Finish(r,reason); // A real source virtual Die leaf reentered after its own callback.
  if(!CanRetireNativeSourceZombie313(z,reason))return false;Scope scope(r);
  auto* c=GetNativeContext(r.board);const bool already=c->sourceDeathPoints313.contains(r.uid);
