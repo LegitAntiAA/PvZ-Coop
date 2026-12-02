@@ -66,7 +66,7 @@ inline bool StepSourceThreeGatling1271Sides41(uint8_t&mode,float&seconds,float&o
  float left=elapsed;
  for(unsigned split=0;left>0&&split<128;++split){
   auto view=SourcePlantGraph41View(p,t);const auto&s=g.states[view.state];const FusionSourceGraph313Cursor before{0,t.seconds},outBefore{0,t.outgoingSeconds};
-  const FusionSourceGraph313Edge*edge=nullptr;uint64_t consumed=0;
+  const FusionSourceGraph313Edge*edge=nullptr;FusionSourceGraph313TriggerMask consumed=0;
   const auto enter=[&](){if(!SourcePlantGraph41Enter(p,t,events,*edge,consumed))return false;input.triggers&=~consumed;return true;};
   if(!SelectFusionSourceGraph313Edge(g,0,view,before,before,input,false,false,edge,consumed))return false;
   if(edge){if(!enter())return false;continue;}

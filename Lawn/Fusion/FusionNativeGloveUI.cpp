@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeGloveUI.h"
 #include "FusionWire.h"
 #include "FusionNativePlacement.h"
@@ -78,7 +79,7 @@ bool CanInteract(Board* board, const NativeContext& context, int slot)
         context.selection.State().phase != FusionBankPhase::Playing ||
         board->mApp->mGameScene != SCENE_PLAYING || board->mPaused ||
         board->mApp->GetDialogCount() || board->mApp->mNetChatTyping ||
-        !board->CanUsePlantTools(slot)) return false;
+        !board->CanUsePlantTools(slot)||!NativeSourceSwordTool24441Allowed(board,SourceGlove24441)) return false;
     auto* net = board->mApp->mNetManager;
     return !board->mApp->NetActive() || (net && !net->IsSpectator() &&
         net->GetPlayer(slot).mActive && !net->GetPlayer(slot).mSpectator &&
@@ -225,6 +226,7 @@ void SyncNativeGloveCursors(Board* board)
         // On a client array[0] is also its local cursor. The remote draw path
         // resolves that slot's canonical tuple temporarily, without clobbering it.
         if (!cursor || (slot != local && cursor == localCursor)) continue;
+        if(!NativeSourceSwordTool24441Allowed(board,SourceGlove24441)){if(GloveCursor(cursor))ClearPreview(cursor);continue;}
         Plant* plant = GetNativeGloveHeldPlant(board, slot);
         if (slot != local)
         {

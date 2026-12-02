@@ -1024,9 +1024,9 @@ void NativeLobberPlantRemoved(Plant* plant)
 namespace {
 constexpr uint16_t smallScope41[]={0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,55,84,85,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224};
 bool SmallScope41(uint16_t kind)
-{return (FusionUsesSource41Zombie(kind)&&(kind==226||kind==243||kind==246||kind==247||kind==255))||kind==249||FusionSourceGargFamily41Kind(kind)||std::binary_search(std::begin(smallScope41),std::end(smallScope41),kind);}
+{return FusionUsesSource41Zombie(kind)||kind==249||FusionSourceGargFamily41Kind(kind)||std::binary_search(std::begin(smallScope41),std::end(smallScope41),kind);}
 bool SmallBoss41(uint16_t kind)
-{switch(kind){case 243:case 249:case 43:case 44:case 46:case 212:case 218:case 219:case 220:case 221:case 222:case 223:case 224:return true;default:return false;}}
+{if(FusionUsesSource41Zombie(kind))return SourceSniper41Boss(kind);switch(kind){case 229:case 230:case 231:case 228:case 244:case 243:case 249:case 43:case 44:case 46:case 212:case 218:case 219:case 220:case 221:case 222:case 223:case 224:return true;default:return false;}}
 struct SmallHealth41
 {float health=0;int maximum=0,body=0,first=0,firstMax=0,second=0,secondMax=0;};
 bool SmallNumber41(float value,float factor,int& out)
@@ -1058,31 +1058,34 @@ bool CanApplyNativeSource41ZombieBeSmall(const Zombie* z,float factor)
  if(!z||!z->mBoard||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||
   !IsNativeFusionBoard(z->mBoard)||z->mBoard->mPaused||!std::isfinite(factor)||factor<=0||factor>1)return false;
  const auto*d=GetNativeSourceZombieData(z);if(!d||!SmallScope41(d->kind))return false;
- if(d->kind==37||d->kind==213)return CanRetireNativeSourceZombie313(const_cast<Zombie*>(z),2);
+ if(FusionUsesSource41Zombie(d->kind)&&d->kind==60)return true;
+ if(d->kind==37||d->kind==213||FusionUsesSource41Zombie(d->kind)&&d->kind==258)return CanRetireNativeSourceZombie313(const_cast<Zombie*>(z),2);
  const auto*a=GetNativeZombieActionData(z);if(a&&!SmallFields41(*a))return false;
  if((a&&a->sourceIsSmall41)||SmallBoss41(d->kind))return true;
  SmallHealth41 next;return CanProjectNativeSourceSmall41(z->mBoard,d->kind)&&
   PrepareSmallHealth41(d->kind,d->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,z->mShieldHealth,z->mShieldMaxHealth,factor,next);
 }
-bool ApplyNativeSource41ZombieBeSmall(Zombie* z,float factor)
+bool ApplyNativeSource41ZombieBeSmallImpl41(Zombie* z,float factor,bool allocated)
 {
     if(!z||!z->mBoard||!z->mApp||z->mApp->mBoard!=z->mBoard||!IsNativeFusionBoard(z->mBoard)||
-       z->mApp->NetIsClient()||z->mNetGhost||z->mDead||z->mApp->mGameScene!=SCENE_PLAYING||z->mBoard->mPaused||
+       z->mApp->NetIsClient()||z->mNetGhost||(z->mDead&&!allocated)||z->mApp->mGameScene!=SCENE_PLAYING||z->mBoard->mPaused||
        !std::isfinite(factor)||factor<=0||factor>1)return false;
     auto* board=z->mBoard;const auto uid=board->mZombies.DataArrayGetID(z);
     auto* source=GetNativeSourceZombieData(z);
     if(!uid||board->mZombies.DataArrayTryToGet(uid)!=z||!source||!SmallScope41(source->kind)||
        !NativeSourceZombieDataValid(*source,z->mBodyMaxHealth))return false;
     // Genuine slot77 overrides execute before the base guard and do not set isSmall.
-    if(source->kind==37||source->kind==213)
-        return CanRetireNativeSourceZombie313(z,2)&&RetireNativeSourceZombie313(z,2);
+    if(FusionUsesSource41Zombie(source->kind)&&source->kind==60)return true;
+    if(source->kind==37||source->kind==213||FusionUsesSource41Zombie(source->kind)&&source->kind==258)
+        return allocated&&z->mDead||CanRetireNativeSourceZombie313(z,2)&&RetireNativeSourceZombie313(z,2);
     const auto* current=GetNativeZombieActionData(z);
     if(current&&!SmallFields41(*current))return false;
     if((current&&current->sourceIsSmall41)||SmallBoss41(source->kind))return true;
     if(!CanProjectNativeSourceSmall41(board,source->kind))return false;
     SmallHealth41 next;
-    if(!PrepareSmallHealth41(source->kind,source->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,
+    if(!PrepareSmallHealth41(source->kind,allocated&&source->health<0?0:source->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,
         z->mShieldHealth,z->mShieldMaxHealth,factor,next))return false;
+    if(allocated&&source->health<0){const float hp=std::trunc(source->health*factor);if(!std::isfinite(hp))return false;next.health=hp;next.body=NativeSourceZombieLivenessHealth(hp);}
     const float scale=z->mScaleZombie*factor;
     if(!std::isfinite(scale)||scale<=0||scale>8)return false;
     float oldX=0,oldY=0,newX=0,newY=0;
@@ -1097,7 +1100,7 @@ bool ApplyNativeSource41ZombieBeSmall(Zombie* z,float factor)
     const float x=z->mPosX+oldX-newX,y=z->mPosY+oldY-newY;
     if(!projected||!std::isfinite(x)||!std::isfinite(y)||double(x)<(std::numeric_limits<int>::min)()||
        double(x)>(std::numeric_limits<int>::max)()||double(y)<(std::numeric_limits<int>::min)()||double(y)>(std::numeric_limits<int>::max)())return false;
-    auto* action=GetOrCreateNativeZombieActionData(z);
+    auto* action=allocated&&z->mDead?&GetNativeContext(board)->zombieActions.try_emplace(uid).first->second:GetOrCreateNativeZombieActionData(z);
     if(!action||board->mZombies.DataArrayTryToGet(uid)!=z)return false;
     source=GetNativeSourceZombieData(z);if(!source)return false;
     source->health=next.health;z->mBodyMaxHealth=next.maximum;z->mBodyHealth=next.body;
@@ -1107,4 +1110,8 @@ bool ApplyNativeSource41ZombieBeSmall(Zombie* z,float factor)
     // Armor enum/presence/stage, originspeed, clocks, RNG and other action fields remain unchanged.
     return true;
 }
+bool ApplyNativeSource41ZombieBeSmall(Zombie*z,float factor)
+{return ApplyNativeSource41ZombieBeSmallImpl41(z,factor,false);}
+bool ApplyNativeSource41ZombieBeSmallAllocated41(const NativePoisonRecipient41&recipient,float factor)
+{auto*z=ResolveNativePoisonRecipient41(recipient);return z&&ApplyNativeSource41ZombieBeSmallImpl41(z,factor,true);}
 }

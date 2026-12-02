@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeUltimateSword24441.h"
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
 #include "Fusion/FusionNativeReactive41.h"
@@ -5497,6 +5498,7 @@ void Board::TutorialArrowRemove()
 //0x411060
 void Board::MouseDownWithTool(int x, int y, int theClickCount, CursorType theCursorType)
 {
+    if(theCursorType==CURSOR_TYPE_SHOVEL&&!LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceShovel24441)){ClearCursor();return;}
 	const int anActingSlot = mApp->mNetManager ? mApp->mNetManager->GetActingPlayerSlot() : 0;
 	if (!CanUsePlantTools(anActingSlot))
 	{
@@ -5713,7 +5715,7 @@ bool Board::MouseHitTest(int x, int y, HitResult* theHitResult)
 			return true;
 	}
 	const int aToolSlot = mApp->mNetManager ? mApp->mNetManager->GetActingPlayerSlot() : 0;
-	if (mShowShovel && CanUsePlantTools(aToolSlot) && aShovelButtonRect.Contains(x, y) && CanInteractWithBoardButtons() &&
+	if (mShowShovel && LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceShovel24441) && CanUsePlantTools(aToolSlot) && aShovelButtonRect.Contains(x, y) && CanInteractWithBoardButtons() &&
 		mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN && mApp->mGameMode != GameMode::GAMEMODE_TREE_OF_WISDOM)
 	{
 		theHitResult->mObjectType = GameObjectType::OBJECT_TYPE_SHOVEL;
@@ -5843,6 +5845,8 @@ bool Board::MouseHitTest(int x, int y, HitResult* theHitResult)
 //0x411C10
 void Board::PickUpTool(GameObjectType theObjectType)
 {
+    if((theObjectType==OBJECT_TYPE_SHOVEL&&!LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceShovel24441))||
+       (theObjectType==OBJECT_TYPE_GLOVE&&!LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceGlove24441)))return;
 	const int anActingSlot = mApp->mNetManager ? mApp->mNetManager->GetActingPlayerSlot() : 0;
 	if (!CanUsePlantTools(anActingSlot))
 		return;
@@ -9815,7 +9819,7 @@ void Board::DrawShovel(Graphics* g)
 		return;
 	if (mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN && mApp->mGameMode != GameMode::GAMEMODE_TREE_OF_WISDOM)
 	{
-		if (mShowShovel)
+		if (mShowShovel && LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceShovel24441))
 		{
 			Rect aShovelRect = GetShovelButtonRect();
 			g->DrawImage(Sexy::IMAGE_SHOVELBANK, aShovelRect.mX, aShovelRect.mY);
@@ -11440,7 +11444,7 @@ bool Board::HandleHotbarKey(KeyCode theKey, bool theRepeat)
 	if (mApp->NetActive() && (aNet->IsSpectator() || aNet->GetInputPhase() != NETINPUT_PLAYING ||
 		(mApp->NetIsClient() && aNet->mRemotePaused))) return true;
 	// Q remains available for speed controls and Heat Wave's native shout.
-	if (aShovel && (!mShowShovel || !CanUsePlantTools(aSlot))) return false;
+	if (aShovel && (!mShowShovel || !CanUsePlantTools(aSlot) || !LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceShovel24441))) return false;
 	if (theRepeat) return true;
 	if (aFusionTool) return (int)theKey == 'V' ? LawnFusion::ToggleNativeGloveFromKeyboard(this) : LawnFusion::ToggleNativeMoneyFromKeyboard(this);
 
@@ -13805,7 +13809,7 @@ bool Board::CanUseGameObject(GameObjectType theGameObject)
 {
 	if (const auto* context = LawnFusion::GetNativeContext(this))
 		return (theGameObject == OBJECT_TYPE_GLOVE || theGameObject == OBJECT_TYPE_MONEY_SIGN) &&
-            (theGameObject!=OBJECT_TYPE_GLOVE||LawnFusion::NativeBossRoomGloveAllowed366(this))&&mApp->mGameScene == SCENE_PLAYING &&
+            (theGameObject!=OBJECT_TYPE_GLOVE||(LawnFusion::NativeBossRoomGloveAllowed366(this)&&LawnFusion::NativeSourceSwordTool24441Allowed(this,LawnFusion::SourceGlove24441)))&&mApp->mGameScene == SCENE_PLAYING &&
 			context->selection.State().phase == LawnFusion::FusionBankPhase::Playing;
 	if (mApp->mGameMode == GameMode::GAMEMODE_TREE_OF_WISDOM)
 	{

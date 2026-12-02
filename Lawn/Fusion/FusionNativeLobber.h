@@ -21,6 +21,8 @@ bool NativeSource41ZombieHasFirstArmor(const Zombie* zombie);
 int NativeSource41ZombieFirstArmorType(const Zombie* zombie);
 bool CanApplyNativeSource41ZombieBeSmall(const Zombie* zombie,float scale);
 bool ApplyNativeSource41ZombieBeSmall(Zombie* zombie,float scale);
+struct NativePoisonRecipient41;
+bool ApplyNativeSource41ZombieBeSmallAllocated41(const NativePoisonRecipient41&,float scale);
 bool IsNativeLobber(const Plant* plant);
 void UpdateNativeSourceWinterMelonStage41(Plant*); // Actual Bullet176 parent continuation.
 bool InitializeNativeSourceWinterMelon95741(Plant*);

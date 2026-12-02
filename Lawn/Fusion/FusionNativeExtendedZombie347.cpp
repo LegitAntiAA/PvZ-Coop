@@ -1,4 +1,15 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeInstead41.h"
+#include "FusionSourceInstead41Rules.h"
+#include "FusionNativeUltimateHorse41.h"
+#include "FusionNativeUltimateSword24441.h"
+#include "FusionNativeUltimateSnow22841.h"
+#include "FusionSourceSwordSnow41Rules.h"
+#include "FusionNativeIceSword14341.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeObstacle313.h"
+#include "FusionNativeBossRoom366.h"
+#include "FusionNativeCursePea22941.h"
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionPlantTags41.h"
 #include "FusionAnimation.h"
@@ -170,6 +181,18 @@ static constexpr const char*Dolphin249Shoot41="front/tailA/body/Head/GatlingPea_
 #include "FusionNativeDolphin24941.inc"
 static constexpr const char*TrainPositions25541[]={"GatlingBlackFootball","GatlingBlackFootball_1","GatlingBlackFootball_2","GatlingBlackFootball_3"};
 #include "FusionNativeFleet5_41.inc"
+#include "FusionNativeInstead41.inc"
+static constexpr const char*UltimateHorseMuzzle22941="Zombie/GatlingPea_head/paokou3_mid";
+static constexpr const char*UltimateHorseChild22941="Zombie";
+static constexpr const char*UltimateHorseMuzzle23041="Zombie_football_head/HeadPos/GatlingPea_head/paokou3_mid/Shoot";
+static constexpr const char*UltimateHorseMuzzle23141="Zombie/Zombie_football_rightarm_hand/flagrod/Flag";
+static constexpr const char*UltimateHorseChild23141="Zombie";
+static constexpr const char*UltimateSnowShoots22841[]={"Weapons/Q_1","Weapons/Q_2","Weapons/Q_3","Weapons/Q_4"};
+static constexpr const char*UltimateSwordCenter24441="SwordCenter";
+#include "FusionNativeUltimateHorse41.inc"
+#include "FusionNativeHorseBoss23141.inc"
+#include "FusionNativeUltimateSword24441.inc"
+#include "FusionNativeUltimateSnow22841.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -183,6 +206,19 @@ bool CommitNativeExtended347Factory(Zombie* z)
 bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
+ if(kind==228||kind==244){
+  if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel())return false;
+  for(uint16_t sound:{0,1,2,23,64,68,74,133,138})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+  if(kind==228&&(!CanCreateNativeIceSword14341(b,0,1000,true)||!CanCreateNativeSourceSnowBall41(b,0,50,8,true)||!EnsureNativeSourceObstacle313Resources(b,FusionSourceObstacle313Kind::BigSnowBall228,0,e)))return false;
+ }
+ if(kind==231){
+  if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel()||!EnsureNativeSourceObstacle313Resources(b,FusionSourceObstacle313Kind::SwordQi,0,e)||!EnsureNativeSourceObstacle313Resources(b,FusionSourceObstacle313Kind::SwordQi,1,e))return false;
+  for(uint16_t sound:{40,42,74,141})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+ }
+ if(kind==229||kind==230){
+  if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel()||!EnsureNativeProjectileVisuals(b,229))return false;
+  for(uint16_t sound:{0,1,2,3,4,5,6,40,141,142})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+ }
  if(SourceFleet5Kind41(kind)){
   if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel())return false;
   for(uint16_t sound:{5,6,42,43})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
@@ -270,6 +306,10 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(kind==228||kind==244){auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;s.attributeCountdown=kind==228?3.f:7.f;if(kind==244)s.sourceStatus=45;return true;}
+ if(kind==231){auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;s.sourceStatus=38;s.attributeCountdown=5;return true;}
+ if(kind==229||kind==230){auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
+  s.attributeCountdown=.1f;if(kind==229)s.sourceStatus=36;return true;}
  if(SourceFleet5Kind41(kind)){
   auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
   if(SourceLegionKind41(kind))s.sourceStatus=28; // Actual Awake isSplited=true; prefab attributeCountDown=0.
@@ -344,6 +384,11 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==219&&!StartNativeSourceInsteadMachineNut21941(z))return false;
+ if(kind==229||kind==230)return UpdateUltimateHorsePair41(z,s);
+ if(kind==228)return UpdateSnow22841(z,s);
+ if(kind==244)return UpdateSword24441(z,s);
+ if(kind==231)return UpdateHorseBoss23141(z,s);
  if(SourceFleet5Kind41(kind))return UpdateFleet5_41(z,s);
  if(kind==249)return UpdateDolphin24941(z,s);
  if(FusionBoatSub41Kind(kind))return UpdateBoatSub41(z,s);
@@ -529,6 +574,8 @@ bool BeforeRetireNativeExtended347(Zombie* z,int,const NativeExtendedZombie313Ho
 {
  if(!Host(z)||!PreflightNativeExtended347(z,NativeExtended347Operation::Death))return false;const auto kind=Kind(z);auto* s=EditNativeExtendedZombie313(z);if(!s)return false;
  float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return false;
+ if(kind==244)return NativeSword244DieEvent41(z);
+ if(kind==229){h.sound(z,142,.5f);return true;}
  if(kind==255)return TrainDeath25541(z);
  if(FusionBoatSub41Kind(kind))return NativeBoatSub41Death(z);
  if(FusionLoonNut41Kind(kind)){h.sound(z,43,.5f);return true;} // Actual DieEvent has no Machine items/Imps; source54 is cosmetic.
@@ -553,7 +600,12 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
 {
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
- if((kind==226||kind==243||kind==246||kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if((kind==230||kind==226||kind==243||kind==246||kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(kind==228&&(event==FusionSourceGraph313Event::SnowShoot1_22841||event==FusionSourceGraph313Event::SnowShoot2_22841||event==FusionSourceGraph313Event::SnowShoot3_22841||event==FusionSourceGraph313Event::SnowGetSword22841))return SnowEvent22841(z,event);
+ if(kind==244&&event==FusionSourceGraph313Event::SwordHammer24441)return SwordHammer24441(z);
+ if(kind==244&&event==FusionSourceGraph313Event::SwordDefault24441)return SwordDefault24441(z);
+ if(kind==231)return HorseBossEvent23141(z,event);
+ if((kind==229&&(event==FusionSourceGraph313Event::Shoot||event==FusionSourceGraph313Event::HorseDefault41||event==FusionSourceGraph313Event::HorseRevive41||event==FusionSourceGraph313Event::HorseMountGone41||event==FusionSourceGraph313Event::HorseEndAction41))||(kind==230&&event==FusionSourceGraph313Event::Shoot))return UltimateHorseEventPair41(z,event);
  if(SourceLegionKind41(kind)&&event==FusionSourceGraph313Event::LegionDefaultExit41)return NativeFleetGraphExit41(z);
  if((SourceLegionKind41(kind)&&(event==FusionSourceGraph313Event::StartQuickMove||event==FusionSourceGraph313Event::QuickMoveOver||event==FusionSourceGraph313Event::LegionExplode41))||(kind==246&&event==FusionSourceGraph313Event::Shoot))return FleetEvent41(z,event);
  if(kind==249&&(event==FusionSourceGraph313Event::Shoot||event==FusionSourceGraph313Event::DolphinLanding24941))return Dolphin249Event41(z,event);

@@ -90,7 +90,7 @@ bool UpdateNutGatling1423_41(Plant*p)
 }
 bool ReadNativeSourceNutGatling1423Parameters41(const Plant*p,FusionSourceGraph313Parameters&params)
 {const auto*d=GetNativePlantData(p);if(!NutGatling1423Plant41(p))return false;if(d->batchMode)params.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot2);return true;}
-bool ConsumeNativeSourceNutGatling1423Parameters41(Plant*p,uint64_t consumed)
+bool ConsumeNativeSourceNutGatling1423Parameters41(Plant*p,FusionSourceGraph313TriggerMask consumed)
 {if(!NutGatling1423Plant41(p))return false;if(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot2))GetNativePlantData(p)->batchMode=0;return true;}
 bool IsNativeSourceNutGatling1423_41(const Plant*p){return NutGatling1423Plant41(p);}
 bool GetNativeSourceNutGatling1423Pose41(const Plant*p,SourceAttackTimelinePose41&out)

@@ -325,6 +325,14 @@
       "sourceFieldsSha256": "272983884d24c45f8a6d98905bea21c11a56f5323e2fc7e4007ab104950bad2e"
     },
     {
+      "id": 42,
+      "name": "Sword-shroom",
+      "introduce": "<align=left><color=black>No mushroom has ever had such a hard cap that it can slash like a sword. In truth, Sword-shroom's cap isn't anything special. He just keeps a local specialty from a distant friend tucked inside it. What was it called again... Oh, a baguette.</color>",
+      "info": "Sword-shroom delivers a powerful slash to nearby enemies when it appears, highly effective against Lost Automata of the same color.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Deals area damage to the 2 tiles in front, piercing Type 2 armor and 200 DR.\n<color=black>•</color> Releases a <u>Special Slash</u> when it appears. <u>Special Slash</u> deals damage equal to 15× damage to the 3 tiles in front and counters Green Signals. Upon successful counters, returns 100 Sun and restores 90% of the recharge of the caster's main seed packet.</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "9ec67733ea4e4d2a6e1c0c33c4cd4de20a63e6b9e0de7b5793e315d93a7f7115"
+    },
+    {
       "id": 44,
       "name": "Lithops",
       "introduce": "<align=left><color=black>\"So many hidden insects in the tundra soil. They're so cute, I just can't bear to stab them…\" But when an enemy actually comes right up to her, there's no time to worry about that.</color>",
@@ -435,6 +443,14 @@
       "introduce": "<align=left><color=black>\"I was always a weakling growing up, no match for zombies, and nobody wanted to play with me,\" said Diamond Mine. \"But now, wrapped in diamond, I'm strong—and ready to fight back.\" He really needs to, though—he's already racked up quite the tab with Marigold.</color>",
       "cost": "",
       "sourceFieldsSha256": "1f933e7b578e68f4c8c1b4164bfc552aee28d0e93d3014dc29d93820a5f1f277"
+    },
+    {
+      "id": 235,
+      "name": "Doubleblast Passionfruit",
+      "introduce": "<align=left><color=black>Doubleblast Passionfruit only fires one shot at a time, so what’s the \"double blast\"? Ah, it’s the sound of zombie bones cracking.</color>",
+      "info": "Doubleblast Passionfruit is a floating passionfruit that fires seeds at enemies.\n\n<color=blue>SHUTTLE Collab Plant</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant.\n<color=black>•</color> Each hit deals an extra damage equal to 10% of the zombie's max Toughness to the zombie's headgear armor (Type 1).\n<color=black>Ultimate: </color>Costs 3000 Coins, Cooldown: 2s; launches a giant passionfruit seed that deals damage to armor equivalent to 20% of current HP.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "42a035d221515d41051af373f17264911eb4c85c7698bdc03266fcf3ae70986e"
     },
     {
       "id": 237,
@@ -771,6 +787,14 @@
       "introduce": "<align=left><color=black>\"They told her not to open it. Naturally, she opened it.\" Avarice-shroom ran a finger along the ornate lid, gilded and humming faintly with temptation. Whispers spilled from within—hunger, envy, ambition—all begging to be set free. With a smile too knowing to be innocent, she lifted the seal. What emerged wasn't hope. It was profit. \"Welcome, little monster,\" she whispered, as the abyss stirred and a new fortune clawed its way out.</color>",
       "cost": "Conversion Recipe: <color=#8B0000>Doom-shroom <-> Marigold</color>\n",
       "sourceFieldsSha256": "c44911760394ea35ff4d9fd0c70ce8aef8ec6004522be68dd5a55f246f62cdcf"
+    },
+    {
+      "id": 939,
+      "name": "Cherrybomber Drone",
+      "introduce": "<align=left><color=black>Originally developed as a rapid-fire prototype for the Gatling Cherrybomber, Cherrybomber Drone was recently upgraded to fire real cherry rounds to combat the zombie surge—earning explosive acclaim.</color>",
+      "info": "Provides enhanced explosive firepower when coordinated with fast shooting plants directly below!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Gatling Cherrybomber</color>\n<color=black>Damage: </color><color=#8B0000>300/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant and Subspecies of Gatling Cherrybomber.\n<color=black>•</color> If the plant directly below attacks faster than every 1.5s, its attack synchronizes with that plant's.\n<color=black>•</color> Maximum number of Cherrybomber Drones on the lawn: (number of lanes×2)</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Explosive cherries from plants ×3 damage\n2. Attack Interval halved</color>\n\n<color=black>SP Gatling Frenzy-shroom Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Cherrybomber and Gatling Doom's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> When Cherrybomber Drone and SP Gatling Frenzy-shroom are on the same tile, they perform coordinated attacks, and the former gains 0.05 energy while the latter gains 0.1 energy. Energy drains at 0.3 per second. For the first 7 whole points of energy, each increases the number of shots fired during coordinated attacks by 1. Energy above 7 increases the 8th bullet’s damage by ×(1 + excess point).</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Blover</color>\n",
+      "sourceFieldsSha256": "64a632b208a938b342fb6e3032e12089d17f0f6b51e98444036bdffa9c839c15"
     },
     {
       "id": 947,
@@ -3061,6 +3085,14 @@
       "sourceFieldsSha256": "de46c72d42d6308f42461d1235a57d4500f47e2926c8bca5ec39ffb9ed765f33"
     },
     {
+      "id": 1302,
+      "name": "Minnow-shroom",
+      "introduce": "<align=left><color=black>Reproduction and proliferation are life's instincts. Under certain conditions, Minnow-shrooms grow together, resisting waves, and swim in schools to confuse predators. In recent years, technology enabling compact breeding has finally been developed and immediately applied in aquariums.</color>",
+      "info": "Minnow-shroom constantly creates copies of itself, if one does not fit on the tile, it will be turned into a Sea-shroom for others to use!\n\n<color=black>Damage: </color><color=#8B0000>20×2 (later ×3)/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Does not return Sun on fusion.\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Starts out as a school of 2.\n<color=black>•</color> Grows into a school of 3 after 15s.\n<color=black>•</color> Afterwards, feeds the plant directly in front with a Sea-shroom every 15s. If unsuccessful, drops a Sea-shroom seed packet.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "51b877feed2d9c15dd6f6835d092ea1c27fe14a62ddc33e2959db9fcc42baaad"
+    },
+    {
       "id": 1304,
       "name": "Torchflower",
       "info": "Torchflower periodically turns nearby projectiles into Sun!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>Each time she produces Sun, converts all plant (and hypnotized zombie) projectiles in a 1.5 tile radius into Sun at a rate of 5 Sun per projectile.</color>",
@@ -4107,6 +4139,22 @@
       "info": "Spiky Pumpkin strengthens Spikeweeds and shields them from attacks.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Low plant. Anti-crush. Does not block zombies.\n<color=black>•</color> Can take crushing attacks in place of Spikeweeds and Spike-nuts on the same tile. Can also take 500 damage to prevent them from disappearing after popping a tire.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spikeweed > Pumpkin</color>\n",
       "sourceFieldsSha256": "969466816e0143e62aa9e7ffad3b28dca276a5f7956110af043d1ce3f6ea5ee5"
+    },
+    {
+      "id": 1467,
+      "name": "Clash-shroom",
+      "introduce": "<align=left><color=black>After every command, Clash-shroom waves a hand to straighten his cape. He has neither a cape nor hands, but he still has his lieutenant give him a pat on the shoulder. They both think it looks very commanding.</color>",
+      "info": "Clash-shroom balances offense and defense, and allows nearby Sword-shroom and Shield-shroom fusions to change stances.\n\n<color=black>Damage: </color><color=#8B0000>20/0.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Within a 3×3 area, certain Sword-shroom and Shield-shroom fusions can be converted into each other by fusing with the two plants.\n<color=black>•</color> Plants within a 3×3 area now return 200 Sun on countering a Signal.\n<color=black>•</color> Deals area damage and single-target knockback to the 2 tiles in front.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sword-shroom + Shield-shroom</color>\n",
+      "sourceFieldsSha256": "34a26feea920c218ac47d9afea974a1a10405ae0abdde0b4582561e9d85e8839"
+    },
+    {
+      "id": 1469,
+      "name": "Aqua Sword-shroom",
+      "introduce": "<align=left><color=black>Aqua Sword-shroom loves his wig and wears it everywhere, even on the battlefield. He has no choice but to hack away at enemies to protect his precious wig, since he always forgets to take it off while fighting zombies.</color>",
+      "info": "Aqua Sword-shroom dishes out more powerful slashes when frozen.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Deals area damage to the 2 tiles in front. Releases a <u>Special Slash</u> when it appears.\n<color=black>•</color> Gains 1/15 charge when affected by a freezing attack or Ice-shroom effect. Can consume 1 charge to deal ×2 damage, inflict Deep Chill and 10 Cryo Points and make damage against frozen zombies ×4.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Sword-shroom</color>\n",
+      "sourceFieldsSha256": "c239c6abdb4a50448ee024d18a52edae8e4de43bb538f0ea885c5d7530c34845"
     },
     {
       "id": 1471,

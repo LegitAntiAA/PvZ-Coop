@@ -1,5 +1,8 @@
 #include "FusionNativeDefender.h"
 #include "FusionNativePortalPea114.h"
+#include "FusionNativeCursePea22941.h"
+#include "FusionNativeIceSword14341.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeNpcCherry41.h"
 #include "FusionNativeHostileProjectile.h"
 #include "FusionNativeShooterBatch.h"
@@ -469,5 +472,8 @@ bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
 #include "FusionNativeSnowBall41.inc"
 #include "FusionNativePortalPea114.inc"
 #include "FusionNativeNpcCherry41.inc"
+static constexpr float CursePeaShadow22941=.68f;
+#include "FusionNativeCursePea22941.inc"
+#include "FusionNativeIceSword14341.inc"
 #include "FusionNativeLostMachineRed256.inc"
 }

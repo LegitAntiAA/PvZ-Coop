@@ -16,6 +16,7 @@ void NpcStraightPeaImpact41(const ShotKey&key)
  // CreateParticle109 is retained as an explicit cosmetic dependency. Until
  // that actual resource is admitted, no different particle is substituted.
  if(key.data.kind==256){Fx(key,116);return;} // Actual ParticleManager116 LightRedSplat.
+ if(key.data.kind==229)return; // Actual PM152 deferred, no old-number substitution.
  if(key.data.kind==11)return; // Actual ParticleManager18 explicitly cosmetic-deferred; no unrelated splat.
  if(key.P()&&NativeSourceEffectParticle269(109)>=0&&EnsureNativeSourceEffect269(key.w.b,109))Fx(key,109);
 }
@@ -39,7 +40,7 @@ bool PortalPea114Plant(Projectile*p,Plant*target)
  Plant*selected=target;Plant*q=nullptr;
  while(key.w.b->IteratePlants(q)){uint32_t tags=0;if(!q->mDead&&q->mIsOnBoard&&GetNativePlantData(q)&&q->mRow==target->mRow&&q->mPlantCol==target->mPlantCol&&
   TryGetNativeSourcePlantTags41(q,tags)&&(tags&Source41Generated::Tag41_pumpkinPlant))selected=q;}
- const PlantKey chosen(selected);ApplyNativeSourcePlantDamage(selected,key.data.damage,0);
+ const PlantKey chosen(selected);if(key.data.kind==229){if(!ApplyNativeSourceCursePea229Plant41(p,selected))return false;}else ApplyNativeSourcePlantDamage(selected,key.data.damage,0);
  if((selected=chosen.Get()))selected->mEatenFlashCountdown=20;
  NpcStraightPeaImpact41(key);if(key.w.Same())LawnNet::NetPlaySourceSound284(key.w.app,uint16_t(Sexy::Rand(3)),.5f,1);
  if((p=key.P()))p->Die();return true;
@@ -108,7 +109,7 @@ Projectile* CreateNativeSourceHorseIron11(Board*b,int row,float x,float y,int ra
 
 bool UpdateNativeSourceNpcStraightPea41(Projectile*p)
 {
- if(!IsNativeSourcePortalPea114(p)&&!IsNativeSourceHorseIron11(p)&&!IsNativeSourceLostMachineRed256(p))return false;if(!PortalPea114Host(p)||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||p->mApp->mGameScene!=SCENE_PLAYING)return true;
+ if(!IsNativeSourcePortalPea114(p)&&!IsNativeSourceHorseIron11(p)&&!IsNativeSourceLostMachineRed256(p)&&!IsNativeSourceCursePea22941(p))return false;if(!PortalPea114Host(p)||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  const ShotKey key(p);float age=0;bool expired=false;
  if(key.data.kind==256)p->mRotation=std::atan2(p->mVelY/float(GetNativeFusionPixelsY(p->mBoard)),-p->mVelX/float(kFusionBasePixelsX)); // Actual child0 rotation from NEGATED source velocity.
  if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(key.data.sourceMovingWay41,age,expired))return true;
@@ -118,8 +119,9 @@ bool UpdateNativeSourceNpcStraightPea41(Projectile*p)
  const float minY=2.3f-(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)-b->GridToPixelY(0,0))/py-.6f;
  if(sx< -12||sx>1.35f*(b->GetColumnCount()-1)-4.8f+2.85f||sy<minY||sy>6.5f){p->Die();return true;}
  if(b->mMainCounter&1)return true; // Actual Rigidbody/trigger physics50Hz.
+ if(key.data.kind==229){bool landed=false;if(!StepNativeSourceCursePea229Land41(p,landed)||landed)return true;}
  if(key.data.kind==256){bool landed=false;if(!StepNativeSourceLostMachineRed256Land41(p,landed)||landed)return true;}
- p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mShadowY=p->mPosY+20+(key.data.kind==11?.68f:key.data.kind==256?.5f:.515f)*py;
+ p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mShadowY=p->mPosY+20+(key.data.kind==229?.68f:key.data.kind==11?.68f:key.data.kind==256?.5f:.515f)*py;
  std::array<MiasmaPoint41,4>shot;if(!PortalPea114Quad(p,shot))return true;
  if(key.data.isZombieBullet){
   std::vector<PlantKey>plants;Plant*target=nullptr;while(b->IteratePlants(target))if(!target->mDead&&GetNativePlantData(target))plants.emplace_back(target);
@@ -133,6 +135,6 @@ bool UpdateNativeSourceNpcStraightPea41(Projectile*p)
  std::vector<uint32_t>zombies;Zombie*z=nullptr;while(b->IterateZombies(z))if(Target(p,z)){
   std::array<MiasmaPoint41,8>body;uint8_t n=0;bool active=false;
   if(QueryNativeMiasmaRootCollider41(z,body,n,active)&&active&&SourceMine41PolygonsTouch(shot,std::span<const MiasmaPoint41>(body.data(),n)))zombies.push_back(b->mZombies.DataArrayGetID(z));}
- for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){if(key.data.kind==256)ApplyNativeSourceLostMachineRed256Impact(p,z);else if(key.data.kind==11)HorseIron11Zombie(p,z);else PortalPea114Zombie(p,z);return true;}}
+ for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){if(key.data.kind==229)ApplyNativeSourceCursePea229Zombie41(p,z);else if(key.data.kind==256)ApplyNativeSourceLostMachineRed256Impact(p,z);else if(key.data.kind==11)HorseIron11Zombie(p,z);else PortalPea114Zombie(p,z);return true;}}
  return true;
 }

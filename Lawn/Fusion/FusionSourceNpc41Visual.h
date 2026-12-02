@@ -202,6 +202,11 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {255,"zombie-source41-255","Resources/zombies/_prefab/BlackTrainZombie.prefab","0b600e758ab926499d8d653b667dc854bd39baf0e1aa830af115a60a4d4d1dd6",0,false,false},
     {319,"zombie-source41-319","Resources/zombies/_prefab/Pickaxe_b.prefab","5cf9342d7a0bfd702c4fee531429fd606807b7b982db1614c85799090ba5d788",0,true,false},
     {320,"zombie-source41-320","Resources/zombies/_prefab/Pickaxe_c.prefab","d79ef5156fbf60796a876ec97931ab0e9e326c24f6e2162e760e435f1f7b54e6",0,true,false},
+    {229,"zombie-source41-229","Resources/zombies/_prefab/UltimateHorse.prefab","744be27f5b34abf2f794a173b3d2b12ebfb6506ee7668cfb1fff1cbd37ca1d78",0,true,false},
+    {230,"zombie-source41-230","Resources/zombies/_prefab/UltimateHorse2.prefab","a781dc2467a52a86b633863bcfad04965c8a3b9a7bd9348c35dd5260f9767668",0,true,false},
+    {231,"zombie-source41-231","Resources/zombies/_prefab/HorseBoss.prefab","c4364a2bc1f575dbf5a50b73b058d7dacb3597181ce0b44770f323d574644726",0,true,true},
+    {228,"zombie-source41-228","Resources/zombies/_prefab/UltimateSnowZombie.prefab","9c7c3fea6ca948cf194091b785a3c21f7c630c2583ccfe875deb5c4dbd2eb944",0,true,false},
+    {244,"zombie-source41-244","Resources/zombies/_prefab/UltimateSwordZombie.prefab","58914d933c1e3f1f240eafd62ef687ae8b94368de65830b528996cffc706630e",0,false,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

@@ -93,7 +93,7 @@ template<class IO>void Fields(IO& io,FusionBoss361View& v){FieldsBoss361(io,v);}
 
 template<class IO>void Fields(IO& io,FusionSourceObstacle313View& v)
 {
-    io.I32(v.jackboxPlantDamage41);io.I32(v.jackboxZombieDamage41);io.I32(v.kirovDamage41);io.I32(v.kirovPlantDamageType41);io.Bool(v.drownSource41);io.Bool(v.drownFree41);io.Bool(v.drownCold41);io.I32(v.drownDamageAdder41);
+    io.I32(v.jackboxPlantDamage41);io.I32(v.jackboxZombieDamage41);io.I32(v.kirovDamage41);io.I32(v.kirovPlantDamageType41);io.I32(v.bigSnowBallDamage22841);io.I32(v.swordQiDamage41);io.F32(v.swordQiRemaining41);io.Bool(v.swordQiFree41);io.Bool(v.drownSource41);io.Bool(v.drownFree41);io.Bool(v.drownCold41);io.I32(v.drownDamageAdder41);
     uint8_t kind=uint8_t(v.kind);io.U8(kind);v.kind=FusionSourceObstacle313Kind(kind);
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U16(v.targetPlantId);io.U32(v.ownerToken);io.U32(v.targetPlantToken);
     io.Bool(v.landed);io.Bool(v.hit);io.Bool(v.fromHypno);io.Bool(v.exploded);
@@ -159,7 +159,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.kind==1064){io.F32(v.sourceThreeSpikeShootTimer41);io.F32(v.sourceThreeSpikeExtraTimer41);}
     if(v.kind==1076){io.I32(v.sourceShooterGrowLevel1076_41);io.Bool(v.sourceShooterGrowQueued1076_41);}
     if(v.kind==996){io.I32(v.sourceThisCount996_41);io.I32(v.sourceCurrentCount996_41);io.I32(v.sourceRestCount996_41);}
-    if(v.kind==42)io.F32(v.sourceSwordAttackRange41);
+    if(v.kind==42||v.kind==1467||v.kind==1469)io.F32(v.sourceSwordAttackRange41);
     if(v.kind==1416)io.F32(v.sourceThornsShulkAngle1416_41);
     if(v.kind==1471)io.F32(v.sourceHostSearch1471_41);
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
@@ -189,7 +189,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469);
     if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
     auto& producer=v.sourceProducer41;io.Bool(producer.ready);io.F32(producer.remaining);io.F32(producer.interval);io.F32(producer.pending);io.F32(producer.changeRemaining);io.U8(producer.stage);
     if(producer.repairJobs.size()>65535){io.valid=false;return;}
@@ -695,7 +695,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         !UniqueIds(frame.worldRemainder269Aux,1024)||!UniqueIds(frame.worldRemainder269Shots,1024)||!UniqueIds(frame.wheatPlants269,1024)||
         !UniqueIds(frame.dayZombies273,1024)||!UniqueIds(frame.nightZombies281,1024)||!UniqueIds(frame.jackboxZombies300,1024)||!NativeWorldRemainder269BoardStateValid(frame.worldRemainder269Board)||
         !FusionTravelBuff360LedgerValid(frame.travelBuff369)||!std::isfinite(frame.travelBuffCooldown369)||frame.travelBuffCooldown369<0||frame.travelBuffCooldown369>60||
-        !std::isfinite(frame.sourceIceDoomFreezeTime41)||frame.sourceIceDoomFreezeTime41<0||frame.sourceIceDoomFreezeTime41>10||
+        frame.sourceSwordTools24441>7||!std::isfinite(frame.sourceIceDoomFreezeTime41)||frame.sourceIceDoomFreezeTime41<0||frame.sourceIceDoomFreezeTime41>10||
         !FusionAdventureSessionValid273(frame.adventure)||frame.money < 0 || frame.money > 99999||
         !UniqueIds(frame.sourceGraphs313,1024)||!UniqueIds(frame.waterZombies313,1024)||
         !UniqueIds(frame.heavyZombies313,1024)||!UniqueIds(frame.extendedZombies313,1024)||!UniqueIds(frame.bossZombies361,1024)||!NativeBossRoom366Valid(frame.bossRoom366)||
@@ -860,6 +860,16 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1271){
             if(v.damageStage||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
                !SourceThreeGatling1271AttackValid41(v.sourceAttack41,v.batchShotCount,v.batchMode,v.batchBagCount,v.shootSeconds,v.sourceSideOutgoing1271_41,v.sourceSideFade1271_41))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&FindSourceSeaMelee5_41Profile(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!SourceSeaMelee5Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount)||
+               v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1302){
+            if(v.sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter||!v.sourceAttack41.timeline.ready||!SourceShooter33TimelineValid41(v.kind,v.sourceAttack41.timeline,v.batchShotCount)||
+               v.batchMode>1||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
@@ -1394,7 +1404,7 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer, copy.packets); Vector(writer, copy.plants); Vector(writer, copy.projectiles); Vector(writer, copy.coldZombies); Vector(writer, copy.butterZombies); Vector(writer, copy.zombieActions); Vector(writer, copy.coins);
     GloveFields(writer, copy);
     writer.I32(copy.money);
-    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.Bool(copy.sourceMagicSnowUpgrade41);
+    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);
     if(!EncodeFusionAdventureSession273(copy.adventure,metadata))return false;
     Vector(writer, copy.garlicZombies);
     Vector(writer, copy.sourceZombies);
@@ -1475,7 +1485,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Vector(reader, decoded.packets, 32); Vector(reader, decoded.plants, 1024); Vector(reader, decoded.projectiles, 1024); Vector(reader, decoded.coldZombies, 1024); Vector(reader, decoded.butterZombies, 1024); Vector(reader, decoded.zombieActions, 1024); Vector(reader, decoded.coins, 1024);
     GloveFields(reader, decoded);
     reader.I32(decoded.money);
-    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.Bool(decoded.sourceMagicSnowUpgrade41);
+    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);
     if(reader.valid)reader.valid=DecodeFusionAdventureSession273(metadata,decoded.adventure);
     Vector(reader, decoded.garlicZombies, 1024);
     Vector(reader, decoded.sourceZombies, 1024);

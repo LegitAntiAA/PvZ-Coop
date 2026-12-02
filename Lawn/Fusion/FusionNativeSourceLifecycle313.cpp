@@ -1,4 +1,5 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeUltimateHorse41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeLobber.h"
 #include "FusionNativeProducer.h"
@@ -320,6 +321,7 @@ bool RetireNativeSourceZombie313(Zombie* z,int reason)
  if(SourceLegionKind41(r.kind)&&FusionUsesSource41Zombie(r.kind)&&!NativeSourceDeathIgnoresGarlic313(z)){
   if(!CanRetireNativeSourceZombie313(z,reason))return false;bool proceed=false;if(!BeforeNativeLegionDeath41(z,reason,proceed))return false;if(!proceed)return true;
  }
+ bool ultimateHorseConsumed=false;if(!ApplyNativeUltimateHorseDie41(z,reason,ultimateHorseConsumed))return false;if(ultimateHorseConsumed)return true;
  // Real SuperHorse.Die0 does not enter BaseDie/ClearDeathStatus/Event2.
  bool horseConsumed=false;if(!ApplyNativeSourceHorseRiderDie41(z,reason,horseConsumed))return false;if(horseConsumed)return true;
  reason=Reason(r.kind,reason);

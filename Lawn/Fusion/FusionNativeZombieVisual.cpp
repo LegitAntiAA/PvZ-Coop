@@ -99,6 +99,11 @@ const char* CohortPrefab316(uint16_t kind)
     case 246:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LegionSniperZombie.prefab":nullptr;
     case 247:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/VoodooDollZombie.prefab":nullptr;
     case 255:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BlackTrainZombie.prefab":nullptr;
+    case 229:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateHorse.prefab":nullptr;
+    case 230:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateHorse2.prefab":nullptr;
+    case 231:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/HorseBoss.prefab":nullptr;
+    case 228:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateSnowZombie.prefab":nullptr;
+    case 244:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateSwordZombie.prefab":nullptr;
     case 249:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateDolphin.prefab":nullptr;
     case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
     case 237:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/CherrySubmarine.prefab":nullptr;
@@ -629,6 +634,11 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {255,"0b600e758ab926499d8d653b667dc854bd39baf0e1aa830af115a60a4d4d1dd6",{2.81f,-0.21f,0.0f,0.0f,0.0f,0.0f,1.0f,0.48f,0.48f,0.48f},1.0f},
     {319,"5cf9342d7a0bfd702c4fee531429fd606807b7b982db1614c85799090ba5d788",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {320,"d79ef5156fbf60796a876ec97931ab0e9e326c24f6e2162e760e435f1f7b54e6",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {229,"744be27f5b34abf2f794a173b3d2b12ebfb6506ee7668cfb1fff1cbd37ca1d78",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0f},
+    {230,"a781dc2467a52a86b633863bcfad04965c8a3b9a7bd9348c35dd5260f9767668",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.44f,1.44f,1.44f},1.0f},
+    {231,"c4364a2bc1f575dbf5a50b73b058d7dacb3597181ce0b44770f323d574644726",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0f},
+    {228,"9c7c3fea6ca948cf194091b785a3c21f7c630c2583ccfe875deb5c4dbd2eb944",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
+    {244,"58914d933c1e3f1f240eafd62ef687ae8b94368de65830b528996cffc706630e",{3.06f,-1.4f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.2f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -764,6 +774,17 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
         {const auto p=b.at("path").get<std::string>(),clip=b.at("clip").get<std::string>();
          if((p!="yuan2"&&p!="yuan3")||(clip!="idle"&&clip!="walk")||b.at("curveKind")!="euler")throw std::runtime_error("Loon absent controller target differs");missing.emplace(p,clip);}
         if(missing.size()!=4)throw std::runtime_error("Loon absent controller pair duplicated");
+        return;
+    }
+    if(kind==231)
+    {
+        // Exact own SHA was checked above. This chargeBack SetActive binding
+        // targets no source Transform, including after the audited startup.
+        if(profile->unbound||!profile->sourceBindingsDeferred||package.at("nodes").size()!=96||package.at("sprites").size()!=86||
+           package.at("ignoredBindings")!=Json::array({"path_0x8AF0465B_LisTuTL"}))
+            throw std::runtime_error("HorseBoss231 finite absent binding differs");
+        for(const auto& node:package.at("nodes"))if(node.at("path")=="path_0x8AF0465B_LisTuTL")
+            throw std::runtime_error("HorseBoss231 retained target is no longer absent");
         return;
     }
     if(kind==75)
@@ -955,6 +976,11 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 246:model.fields351["theFirstArmor"]={"head"};break;
     case 247:break;
     case 255:model.fields351["changeSprites"]={"Zombie_bobsled1"};model.fields351["pos"]={"GatlingBlackFootball","GatlingBlackFootball_1","GatlingBlackFootball_2","GatlingBlackFootball_3"};break;
+    case 229:model.fields351["changeSprites"]={"Zombie/GatlingPea_head/t1","Zombie/GatlingPea_head/t2","Zombie/GatlingPea_head/GatlingPea_helmet","Zombie/Zombie_football_rightarm_hand/flagrod/flag","Horse/head/head3","Horse/head/head2","Horse/head/head"};break;
+    case 230:model.fields351["theFirstArmor"]={"Zombie_football_head/HeadPos/GatlingPea_head/GatlingPea_helmet"};break;
+    case 231:model.fields351["changeSprites"]={"Zombie/GatlingPea_head/t1","Zombie/GatlingPea_head/t2","Zombie/GatlingPea_head/GatlingPea_helmet","Zombie/Zombie_football_rightarm_hand/flagrod/Flag/flag","Horse/body/g","Horse/body/body/armed","Horse/head/head3","Horse/head/head2","Horse/head/head"};break;
+    case 228:model.fields351["changeSprites"]={"hand2","handice2","hand1","handice1","Q","fur0","head","Fur3","hat2","body0","skirt","back"};model.fields351["shoots"]={"Weapons/Q_1","Weapons/Q_2","Weapons/Q_3","Weapons/Q_4"};break;
+    case 244:model.fields351["changeSprites"]={"Sword/sword"};model.fields351["center1"]={"SwordCenter"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -1066,7 +1092,10 @@ void SmallMetadata41(const Json& package,ZombieModel& model,uint16_t kind)
         package.at("ignoredBindings").empty()&&package.at("deferredComponents")==Json::array({198,199})&&
         std::count_if(package.at("nonRenderingComponents").begin(),package.at("nonRenderingComponents").end(),[](const Json&c){return c.at("typeId")==198;})==1&&
         std::count_if(package.at("nonRenderingComponents").begin(),package.at("nonRenderingComponents").end(),[](const Json&c){return c.at("typeId")==199;})==1;
-    for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198&&!gargCosmetic&&!fleetCosmetic)return;
+    const bool horseCosmetic=(kind==228||kind==229||kind==230||kind==231)&&Npc41(kind)&&profile->cosmeticParticlesDeferred&&profile->unbound==0&&
+        std::string(profile->modelSha)==(kind==228?"9c7c3fea6ca948cf194091b785a3c21f7c630c2583ccfe875deb5c4dbd2eb944":kind==230?"a781dc2467a52a86b633863bcfad04965c8a3b9a7bd9348c35dd5260f9767668":kind==229?"744be27f5b34abf2f794a173b3d2b12ebfb6506ee7668cfb1fff1cbd37ca1d78":"c4364a2bc1f575dbf5a50b73b058d7dacb3597181ce0b44770f323d574644726")&&
+        package.at("deferredComponents")==Json::array({198,199});
+    for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198&&!gargCosmetic&&!fleetCosmetic&&!horseCosmetic)return;
     const auto shadow=package.at("anchors").at("shadow").at("path").get<std::string>();
     bool direct=false;
     for(const auto& node:package.at("nodes"))if(node.at("path")==shadow)direct=node.at("parent")==package.at("root");
@@ -2476,6 +2505,13 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         }
     }
     if(kind==246){
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+        if(d->sourceFirstArmorPresent41&&z->mHasHead){if(!FieldChildren351(m,o,"theFirstArmor",v.firstArmorStage))return false;}
+        else o.hiddenNodePaths.push_back(m.fields351.at("theFirstArmor").front());
+    }
+    if(kind==229||kind==231||kind==228||kind==244){if(!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;}
+    if(kind==230){
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
         if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
         if(d->sourceFirstArmorPresent41&&z->mHasHead){if(!FieldChildren351(m,o,"theFirstArmor",v.firstArmorStage))return false;}

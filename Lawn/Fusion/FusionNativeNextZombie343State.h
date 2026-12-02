@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <vector>
+#include <utility>
 namespace LawnFusion
 {
 // HOST AI only. Context key is LOCAL full generation; context owns epoch.
@@ -11,8 +12,19 @@ struct NativeEternal41Contact
  bool operator==(const NativeEternal41Contact&)const=default;
 };
 struct NativeLegionExplosionJob41 {uint32_t id=0;int column=0,index=-2,row=0;float seconds=0;};
+struct NativeSwordToolJob24441 {NativeEternal41Contact target;int damage=0;bool shovel=false;float seconds=0;};
 struct NativeNextZombie343State
 {
+    bool insteadMachineNutStarted41=false,ultimateHorseStarted41=false,ultimateHorseBaseDie41=false,ultimateHorseShootable22941=false;
+    float ultimateHorseRun22941=0;
+    bool horseBossJumping23141=false,horseBossMoving23141=false;uint8_t horseBossSkill23141=0;int horseBossRest23141=3;
+    std::vector<std::pair<int,int>>horseBossTargets23141;
+    float horseBossStartX23141=0,horseBossStartY23141=0,horseBossMoveElapsed23141=0;
+    float horseBossMoveX23141=0,horseBossMoveY23141=0,horseBossTargetX23141=0,horseBossTargetY23141=0;
+    bool swordInvulnerable24441=false,swordDied24441=false;
+    std::vector<NativeSwordToolJob24441>swordTools24441;std::vector<uint16_t>swordShovelled24441;
+    std::vector<NativeEternal41Contact>swordEnter24441;std::vector<std::pair<int,float>>swordExplosions24441;
+    int32_t snowAttribute22841=100;std::vector<float>snowVolleys22841;
     bool fleetStarted41=false,legionSuppressStart41=false,legionRetired41=false,legionBodyRemoved41=false;
     NativeEternal41Contact legionPair41{},legionNext41{}; // Actual nullable Legion references, full generations.
     int32_t legionRevives41=0,sniperShots24641=0;

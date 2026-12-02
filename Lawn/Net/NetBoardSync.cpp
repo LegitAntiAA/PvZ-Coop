@@ -468,7 +468,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
     frame.travelBuff369=board->mApp->mFusionTravelBuff369;frame.travelBuffCooldown369=context->travelBuffCooldown369;
 	frame.money = context->money;
 	frame.adventure = context->adventure;
-    frame.sourceIceDoomFreezeTime41=context->sourceIceDoomFreezeTime41;
+    frame.sourceIceDoomFreezeTime41=context->sourceIceDoomFreezeTime41;frame.sourceSwordTools24441=context->sourceSwordTools24441;
     frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;
 	frame.temporaryLightLevel = context->temporaryLightLevel;
     LawnFusion::ProjectNativeStar269LiveTargets(frame);
@@ -1129,7 +1129,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     board->mApp->mFusionTravelBuff369=frame.travelBuff369;context->travelBuffCooldown369=frame.travelBuffCooldown369;
 	context->money = frame.money;
 	context->adventure = frame.adventure;
-    context->sourceIceDoomFreezeTime41=frame.sourceIceDoomFreezeTime41;
+    context->sourceIceDoomFreezeTime41=frame.sourceIceDoomFreezeTime41;context->sourceSwordTools24441=frame.sourceSwordTools24441;
     context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;
 	context->temporaryLightLevel = frame.temporaryLightLevel;
 	context->selection = selection;

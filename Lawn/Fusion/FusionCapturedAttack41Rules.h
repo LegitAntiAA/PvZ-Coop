@@ -21,7 +21,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
     if(SourceSpruce41Projectile(k))return true;
-    if(k==20||k==180||k==114||k==129||k==171||k==207||k==208||k==210)return true;
+    if(k==130||k==131||k==20||k==180||k==114||k==129||k==171||k==207||k==208||k==210)return true;
     switch(k){case 7:case 257:case 204:case 253:case 181:case 193:case 37:case 51:case 4:case 5:case 6:case 168:case 178:case 179:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
     return SourceCannon41Projectile(k)||SourceStar41CoreProjectile(k)||SourceDoomProjectile41Kind(k)||FindGeneratedKernel41(k)||FindGeneratedLobber41(k)||FusionSource41LobberProjectile(k);
 }
@@ -31,6 +31,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
     if(SourceShooter33ProjectileOrigin41(from,k)||from==1407&&k==0)return true;
     if(SourceShooterGraphLeafProjectileOrigin41(from,k)||SourceShooterGrowth3ProjectileOrigin41(from,k))return true;
+    if(from==235&&(k==130||k==131))return true;
     if(from==1208&&k==114)return true;
     if(k==59&&FindSourceThrowerEmission41(uint16_t(from)))return true;
     if(from==1439&&k==52)return true;

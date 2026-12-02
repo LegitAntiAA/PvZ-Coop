@@ -9,8 +9,11 @@ namespace LawnFusion
 {
 struct FusionAnimationBoxCollider303;
 struct NativeSourceObstacle313Contact {uint32_t generation=0;uint8_t entity=0;}; //1plant,2zombie,3projectile.
+struct NativeSwordQiContact41 {uint32_t uid=0,token=0;uint16_t net=0,kind=0;int64_t collider=0;bool operator==(const NativeSwordQiContact41&)const=default;};
 struct NativeSourceObstacle313Data:FusionSourceObstacle313View
 {
+    int swordQiBornFrame41=-1;std::vector<NativeSwordQiContact41>swordQiContacts41; // HOST ONLY actual Start/Enter/Exit, full plant/collider generations.
+    uint32_t bigSnowBallBornFrame22841=0; // HOST ONLY deferred MonoBehaviour Start.
     uint32_t clockUID=0; // LOCAL actual native R full generation, never hosttoken.
     std::vector<NativeSourceObstacle313Contact> entered; // HOST ONLY Unity enter-contact memory.
     int growthRenderOrder366=0; // HOST ONLY future row-layer assignment; raw current order is canonical.

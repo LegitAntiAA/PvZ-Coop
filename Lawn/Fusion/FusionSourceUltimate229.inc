@@ -1,0 +1,22 @@
+// Actual source229 own controller/clip/transition data.
+static const FusionSourceGraph313Condition ultimate229_cond0[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::HorseRun41,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate229_edges1[]={{4,0.25f,0.0f,0.8125f,false,true,true,ultimate229_cond0,2}};
+static const FusionSourceGraph313Marker ultimate229_marks2[]={{4.0f,FusionSourceGraph313Event::HorseMountGone41,0},{4.5f,FusionSourceGraph313Event::HorseRevive41,0}};
+static const FusionSourceGraph313Edge ultimate229_edges2[]={{4,0.09722853f,0.0f,0.98695165f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Condition ultimate229_cond3[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Crash,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate229_edges4[]={{5,0.25f,0.0f,0.625f,false,true,true,ultimate229_cond3,2}};
+static const FusionSourceGraph313Edge ultimate229_edges5[]={{1,0.25f,0.0f,0.8101266f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker ultimate229_marks7[]={{0.16666667f,FusionSourceGraph313Event::Shoot,0}};
+static const FusionSourceGraph313Marker ultimate229_marks9[]={{0.5833333f,FusionSourceGraph313Event::HorseFlagUp41,0}};
+static const uint8_t ultimate229_layer0[]={0,1,2,3,4,5};
+static const FusionSourceGraph313Condition ultimate229_cond6[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate229_edges7[]={{2,0.25f,0.0f,0.75f,false,true,true,ultimate229_cond6,1}};
+static const uint8_t ultimate229_layer1[]={6,7};
+static const FusionSourceGraph313Condition ultimate229_cond8[]={{FusionSourceGraph313Param::Shoot,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate229_edges9[]={{7,0.02f,0.0f,0.75f,false,true,true,ultimate229_cond8,1}};
+static const uint8_t ultimate229_layer2[]={8,9};
+static const FusionSourceGraph313Condition ultimate229_cond10[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::HorseFlag41,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate229_edges11[]={{9,0.25f,0.0f,0.75f,false,true,true,ultimate229_cond10,2}};
+static const FusionSourceGraph313State ultimate229_states[]={{"idle","anim_walk",2.0f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",1.3333334f,0.5f,true,1,false,ultimate229_edges1,1,nullptr,0,-1},{"die","anim_death",4.5f,1.0f,false,0,false,nullptr,0,ultimate229_marks2,2,-1},{"tohorse","anim_walk",5.5f,0.9f,false,1,false,ultimate229_edges2,1,nullptr,0,int16_t(FusionSourceGraph313Event::HorseEndAction41)},{"run","anim_walk",0.6666667f,0.9f,true,1,false,ultimate229_edges4,1,nullptr,0,-1},{"hit2","anim_walk",2.0f,1.0f,false,1,false,ultimate229_edges5,1,nullptr,0,int16_t(FusionSourceGraph313Event::HorseDefault41)},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shoot","anim_head1",0.25f,2.0f,false,1,false,nullptr,0,ultimate229_marks7,1,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"flagup","anim_head1",1.6666666f,1.0f,false,1,false,nullptr,0,ultimate229_marks9,1,-1}};
+static const FusionSourceGraph313Layer ultimate229_layers[]={{0,ultimate229_layer0,6,ultimate229_edges7,1,false},{6,ultimate229_layer1,2,ultimate229_edges9,1,true},{8,ultimate229_layer2,2,ultimate229_edges11,1,true}};
+static const FusionSourceGraph313 ultimate229={229,ultimate229_states,10,ultimate229_layers,3};

@@ -1,4 +1,6 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeInstead41.h"
+#include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeReactive41.h"
 #include "FusionSourceZombieDamageEvent41Rules.h"
@@ -102,7 +104,7 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)
-{return kind==249||kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
+{return kind==228||kind==244||kind==231||kind==229||kind==230||kind==249||kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
 bool SourceBossDamageGate41(Zombie* z,bool& immune)
 {
     immune=false;const auto* d=GetNativeSourceZombieData(z);
@@ -232,10 +234,13 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     if(d->kind==247&&FusionUsesSource41Zombie(247))return CanApplyNativeVoodoo24741(z,type,raw,report,fix);
     if(NativeLegionFake41(z))return CanRetireNativeSourceZombie313(z,0);
     if(SourceLegionKind41(d->kind)&&FusionUsesSource41Zombie(d->kind))fix=false;
-    if(d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     if(d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(d->kind==54&&FusionUsesSource41Zombie(54))return CanApplyNativeTrainingDummy54Damage(z,type,raw,report,fix);
     if(d->kind==132&&FusionUsesSource41Zombie(132)&&!z->mMindControlled)return true;
+    bool swordImmune=false;if(!NativeSword244DamageInput41(z,sourceType,fix,swordImmune))return false;if(swordImmune)return true;
+    if(d->kind==230&&FusionUsesSource41Zombie(230)){if(GetNativeFusionZombieStatus(z)==43)return true;fix=false;}
+    int ownRaw=raw;if(FusionUsesSource41Zombie(d->kind)&&!CanApplyNativeSourceInstead41(z,raw,ownRaw))return false;raw=ownRaw;
+    if(d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     bool bossImmune=false;if(!SourceBossDamageGate41(z,bossImmune))return false;if(bossImmune)return true;
     // ElitePaper.TakeDamage6891B0 changes only damageMaker=self and type0 in4;
     // actual disassembly preserves incoming reportType and fix stack arguments.
@@ -340,10 +345,15 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     if(SourceLegionKind41(GetNativeSourceZombieData(z)->kind)&&FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind))fix=false;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==54&&FusionUsesSource41Zombie(54))return ApplyNativeTrainingDummy54Damage(z,sourceType,raw,sourceReportType,fix);
-    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==132&&FusionUsesSource41Zombie(132)){
         if(!z->mMindControlled){z->mJustGotShotCounter=20;return true;}
     }
+    bool swordImmune=false;if(!NativeSword244DamageInput41(z,sourceType,fix,swordImmune))return false;if(swordImmune)return true;
+    if(GetNativeSourceZombieData(z)->kind==230&&FusionUsesSource41Zombie(230)){if(GetNativeFusionZombieStatus(z)==43)return true;fix=false;}
+    int ownRaw=raw;bool insteadOwnerRetired=false;
+    if(FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind)&&!ApplyNativeSourceInstead41(z,raw,ownRaw,insteadOwnerRetired))return false;
+    if(insteadOwnerRetired)return true;raw=ownRaw;
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     bool bossImmune=false;if(!SourceBossDamageGate41(z,bossImmune))return false;if(bossImmune)return true;
     if(GetNativeSourceZombieData(z)->kind==259&&!ApplyNativeSourceEndoflame259Recoil(z,raw))return false;
     if((GetNativeSourceZombieData(z)->kind==62||GetNativeSourceZombieData(z)->kind==67)&&FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind)&&RandRangeInt(0,2)==0)return true; // Actual MiniSnowMonster/MiniSandMonster.TakeDamage one-in-three dodge.

@@ -15,6 +15,8 @@ struct Shooter33Owner41 {
 };
 const char*Shooter33Muzzle41(uint16_t kind,bool secondary=false)
 {
+ if(kind==939)return "PeaShooter_Head/Shoot";
+ if(kind==1302)return "SeaShroom_body/SeaShroom_mouth";
  if(kind==237)return "upper arm leaf/hand/bullet";
  if(kind==987)return "PuffShroom_body/outmouth";
  if(kind==989)return secondary?"Splitpea_head/PeaShooter_mouth \xe6\x8b\xb7\xe8\xb4\x9d":"PeaShooter_Head/PeaShooter_mouth";
@@ -29,7 +31,8 @@ bool Shooter33Bindings41(Plant*p)
   GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(d->kind),x,y)&&
   (d->kind!=989||GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(d->kind,true),x,y))&&
   EnsureNativeProjectileVisuals(p->mBoard,FindSourceShooter33Profile41(d->kind)->payload)&&
-  (d->kind!=987||EnsureNativeProjectileVisuals(p->mBoard,208));
+  (d->kind!=987||EnsureNativeProjectileVisuals(p->mBoard,208))&&
+  (d->kind!=1302||PrepareNativeSourcePuff41Resources(p->mBoard));
 }
 bool Shooter33Active41(Plant*p)
 {return Shooter33Bindings41(p)&&!p->mIsAsleep&&!p->mSquished&&!NativePlantDisabled363(p);}
@@ -54,8 +57,9 @@ bool Shooter33NutFumeVictim41(Plant*p,NativePlant41Key&victim)
   for(auto key:cell)if(key.kind==1021&&ResolveNativeAttributePlant41(key)){victim=key;return true;}
  }return false;
 }
+bool PuffSea1302Search41(Plant*);
 bool Shooter33Shootable41(Plant*p)
-{if(!Shooter33BaseShootable41(p))return false;NativePlant41Key victim;return GetNativePlantData(p)->kind!=1312||Shooter33NutFumeVictim41(p,victim);}
+{if(GetNativePlantData(p)->kind==1302)return PuffSea1302Search41(p);if(!Shooter33BaseShootable41(p))return false;NativePlant41Key victim;return GetNativePlantData(p)->kind!=1312||Shooter33NutFumeVictim41(p,victim);}
 bool Shooter33PlantInterval41(const Plant*p,float&interval)
 {
  const auto*d=GetNativePlantData(p);if(!d||p->mDead||!FusionUsesSource41Plant(d->kind))return false;
@@ -81,17 +85,23 @@ bool Shooter33BloverInterval41(Plant*p)
 Projectile* CreateNativeSourcePeaNut2_41(Plant*p,int raw,float x,float y,int maxHits)
 {
  const auto*d=GetNativePlantData(p);if(!Live(p)||!d||!EnsureNativeProjectileVisuals(p->mBoard,2))return nullptr;
- NativeProjectileData shot;shot.kind=2;shot.damage=raw;shot.sourcePierceMaxHits41=maxHits;
- if(!PrepareNativeProjectileSource41(shot,d->kind,10)||!MarkNativeSourceCapturedAttack41(shot,p)||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_STRAIGHT))return nullptr;
+ NativeProjectileData shot;shot.kind=2;shot.damage=raw;
+ if(!PrepareNativeProjectileSource41(shot,d->kind,10)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
+ shot.sourcePierceMaxHits41=maxHits;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_STRAIGHT))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mVelZ=0;
  q->mAccZ=float(9.8*GetNativeFusionPixelsY(p->mBoard)*.0001);q->mVelX=float(2.4*kFusionBasePixelsX*.01);q->mVelY=0;
  q->mShadowY=y+float(.7*GetNativeFusionPixelsY(p->mBoard));q->mRotation=q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
 }
+
+#include "FusionSourceDrone939_41.inc"
+#include "FusionSourcePuffSea1302_41.inc"
 Projectile* Shooter33Shoot1_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
+ if(kind==939)return nullptr;
+ if(kind==1302)return PuffSea1302Shoot41(p);
  if(kind==901)return CherryUltimate901Shoot1_41(p);
  if(kind==1216&&!Shooter33BloverInterval41(p))return nullptr;
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;if(kind==1004)x+=.1f*float(kFusionBasePixelsX);
@@ -176,6 +186,8 @@ bool InitializeShooter33_41(Plant*p)
  d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->animationSpeed=speed;d->idleSeconds=0;d->shootSeconds=-1;d->batchShotCount=d->batchMode=d->batchBagCount=d->batchRageTicks=0;
  d->sourceAttributeCount41=d->kind==989?1:0;d->damageStage=0;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;
+ if(d->kind==939)return Drone939Init41(p);
+ if(d->kind==1302)return PuffSea1302Init41(p);
  if(d->kind==5001)return SetNativeSourceMagicSnowUpgrade1021_41(p->mBoard);
  if(d->kind==1443&&GetNativeContext(p->mBoard)->sourceMagicSnowUpgrade41){
   Shooter33Owner41 owner(p);const int col=p->mPlantCol,row=p->mRow;const auto player=d->owner;
@@ -185,7 +197,8 @@ bool InitializeShooter33_41(Plant*p)
 }
 bool UpdateShooter33_41(Plant*p)
 {
- if(!Shooter33Plant41(p))return false;if(!Host(p)||p->mDead)return true;auto*d=GetNativePlantData(p);
+ if(!Shooter33Plant41(p))return false;if(GetNativePlantData(p)->kind==939)return Drone939Update41(p);
+ if(!Host(p)||p->mDead)return true;auto*d=GetNativePlantData(p);
  if(d->sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter)return true;
  const bool active=Shooter33Active41(p);if(!StepNativeSourceAttack41(p,.01f,1.f,false)||!active)return true;Shooter33Owner41 owner(p);
  if(!(p->mBoard->mMainCounter&1)){auto parent=d->sourceAttack41.parent;bool direct=false;
@@ -201,6 +214,7 @@ bool UpdateShooter33_41(Plant*p)
    d->sourceAttack41.timeline.shootQueued=true;
   }
  }
+ if(d->kind==1302){(void)AdvanceNativeAttributeClock41(p,.01f,PuffSea1302Attribute41);p=owner.P();if(!p)return true;d=GetNativePlantData(p);}
  d->idleSeconds+=.01f*d->animationSpeed;(void)Shooter33Animator41(owner);return true;
 }
 }
@@ -240,3 +254,5 @@ bool GetNativeSourceShooter33Pose41(const Plant*p,SourceAttackTimelinePose41&out
   if(out.outgoing)out.outgoingSeconds=t.outgoingSeconds/rate(t.outgoing);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}
  return true;
 }
+
+void NativeSourceDrone939DieEvent41(Plant*p,int reason){Drone939Die41(p,reason);}

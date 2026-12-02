@@ -120,6 +120,7 @@ bool ApplyNativeSourceHorseRiderDie41(Zombie*z,int&reason,bool&consumed)
 }
 bool NativeSourceHorseRiderDefersBase41(const Zombie*z)
 {
+ if(NativeUltimateHorseDefersBase41(z))return true;
  const auto*d=GetNativeSourceZombieData(z);if(!d||!HorseRider41Kind(d->kind)||!FusionUsesSource41Zombie(d->kind)||!IsNativeSourceWorld313(z->mBoard))return false;
  const auto*s=GetNativeExtendedZombie313(z);const auto*c=GetNativeContext(z->mBoard);
  return s&&c&&s->sourceStatus==1&&!c->sourceDeathPoints313.contains(z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z)));

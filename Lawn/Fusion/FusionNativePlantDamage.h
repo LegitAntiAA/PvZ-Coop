@@ -35,6 +35,7 @@ void UpdateNativeSourcePlantFlash41(Plant*);
 // added to an existing effect. Runtime update owns lethal virtual Plant.Die0.
 bool SetNativeSourcePlantCurse41(Plant*,float value,bool fixedValue=false);
 bool HasNativeSourcePlantCurse41(const Plant*);
+bool ExplodeNativeSourcePlantCurse41(Plant*);
 bool SetNativeSourcePlantWet41(Plant*,float seconds);
 bool AddNativeSourcePlantCryo41(Plant*,int amount);
 void UpdateNativeSourcePlantWet41(Plant*);

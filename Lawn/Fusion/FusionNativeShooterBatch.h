@@ -144,5 +144,15 @@ bool QueryNativeSourceShooterInterval41(const Plant*,float& interval); // Actual
 bool CanShootNativeSourcePotBonus41(const Plant*);
 bool ShootNativeSourcePotBonus41(Plant*,bool animShoot,Projectile*& returned);
 
+// Actual Source41 finite Sword/PassionFruit family; shared Shooter parent only
+// for genuine AnimShoot/fastShoot, direct Sword clip markers bypass Event5.
+bool IsNativeSourceSeaMelee5Plant41(const Plant*);
+bool RestoreNativeSourceSeaMelee5Clock41(Plant*);
+bool GetNativeSourceSeaMelee5Pose41(const Plant*,unsigned layer,SourceAttackTimelinePose41&,bool& additive,float& weight);
+bool InvokeNativeSourcePassionFruit235Super41(Plant*,Projectile*& returned);
+void NativeSourceDrone939DieEvent41(Plant*,int reason);
+enum class NativeSourceSeaFeed41Result:uint8_t {None,Matched,Refused};
+NativeSourceSeaFeed41Result FeedNativeSourceSeaCell41(Board*,int col,int row);
+
 }
 #endif

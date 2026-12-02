@@ -29,9 +29,10 @@ bool SourceBigNutEligible41(const Plant*p,const Zombie*z)
  const auto*d=GetNativeSourceZombieData(z);if(!d||p->mRow!=z->mRow||z->mMindControlled)return false;
  const int status=GetNativeFusionZombieStatus(z),kind=d->kind;
  if(status==10||status==12||(status>=20&&status<=24)||status==44||kind==44||kind==46||kind==231||kind==260||kind==261||kind==339)return false;
- // UltimateSnowZombie228 is not an admitted body. Its actual +2B8 boss field
- // must be bound by that constructor before this special predicate is usable.
- return kind!=228;
+ // Read the genuine boss field through the ordinary-world constructor binding;
+ // shooting-mode boss writers remain outside that binding.
+ bool boss=false;if(kind==228&&(!TryGetNativeSourceSnowBoss22841(z,boss)||boss))return false;
+ return true;
 }
 bool SourceBigNutTouches41(const Plant*p,const Zombie*z,bool&hit)
 {

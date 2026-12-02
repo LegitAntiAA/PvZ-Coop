@@ -1,0 +1,25 @@
+// Actual source244 own controller/clip/transition data.
+static const FusionSourceGraph313Edge ultimate244_edges0[]={{1,0.0f,0.0f,1.0f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker ultimate244_marks0[]={{3.9833333f,FusionSourceGraph313Event::SwordHammer24441,0}};
+static const FusionSourceGraph313Condition ultimate244_cond1[]={{FusionSourceGraph313Param::SwordTo2_41,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate244_edges2[]={{2,0.0f,0.0f,1.0f,false,true,true,ultimate244_cond1,1}};
+static const FusionSourceGraph313Edge ultimate244_edges3[]={{3,0.0f,0.0f,1.0f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Condition ultimate244_cond4[]={{FusionSourceGraph313Param::SwordTo3_41,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate244_edges5[]={{4,0.0f,0.0f,1.0f,false,true,true,ultimate244_cond4,1}};
+static const FusionSourceGraph313Edge ultimate244_edges6[]={{5,0.0f,0.0f,1.0f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Condition ultimate244_cond7[]={{FusionSourceGraph313Param::SwordDragon41,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate244_edges8[]={{6,0.0f,0.0f,1.0f,false,true,true,ultimate244_cond7,1}};
+static const FusionSourceGraph313Edge ultimate244_edges9[]={{7,0.0f,0.0f,1.0f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker ultimate244_marks8[]={{2.0f,FusionSourceGraph313Event::Destroy,0}};
+static const FusionSourceGraph313Condition ultimate244_cond10[]={{FusionSourceGraph313Param::SwordSkill41,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate244_edges11[]={{10,0.0f,0.0f,1.0f,false,true,true,ultimate244_cond10,1}};
+static const FusionSourceGraph313Edge ultimate244_edges12[]={{9,0.0f,0.0f,1.0f,true,true,true,nullptr,0}};
+static const uint8_t ultimate244_layer0[]={0,1,2,3,4,5,6,7,8};
+static const FusionSourceGraph313Condition ultimate244_cond13[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate244_edges14[]={{8,0.25f,0.0f,0.75f,false,true,true,ultimate244_cond13,1}};
+static const uint8_t ultimate244_layer1[]={9,10,11};
+static const FusionSourceGraph313Condition ultimate244_cond15[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate244_edges16[]={{11,0.0f,0.0f,1.0f,true,true,true,ultimate244_cond15,1}};
+static const FusionSourceGraph313State ultimate244_states[]={{"enter","anim_walk",5.65f,1.0f,false,1,false,ultimate244_edges0,1,ultimate244_marks0,1,-1},{"idle","anim_walk",2.0f,1.0f,true,1,false,ultimate244_edges2,1,nullptr,0,-1},{"idle1to2","anim_walk",2.0f,1.0f,true,0,false,ultimate244_edges3,1,nullptr,0,int16_t(FusionSourceGraph313Event::SwordDefault24441)},{"idle2","anim_walk",2.0f,1.0f,true,1,false,ultimate244_edges5,1,nullptr,0,-1},{"idle2to3","anim_walk",2.0f,1.0f,true,0,false,ultimate244_edges6,1,nullptr,0,int16_t(FusionSourceGraph313Event::SwordDefault24441)},{"idle3","anim_walk",2.0f,1.0f,true,1,false,ultimate244_edges8,1,nullptr,0,-1},{"idle3toDragon","anim_walk",2.0f,1.0f,false,0,false,ultimate244_edges9,1,nullptr,0,int16_t(FusionSourceGraph313Event::SwordDefault24441)},{"idle_dragon","anim_walk",2.0f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"die","anim_death",2.0f,1.5f,false,1,false,nullptr,0,ultimate244_marks8,1,-1},{"idle","anim_head1",0.0f,1.0f,false,0,true,ultimate244_edges11,1,nullptr,0,-1},{"skill","anim_head1",0.5f,0.68f,false,0,false,ultimate244_edges12,1,nullptr,0,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1}};
+static const FusionSourceGraph313Layer ultimate244_layers[]={{0,ultimate244_layer0,9,ultimate244_edges14,1,false},{9,ultimate244_layer1,3,ultimate244_edges16,1,true}};
+static const FusionSourceGraph313 ultimate244={244,ultimate244_states,12,ultimate244_layers,2};

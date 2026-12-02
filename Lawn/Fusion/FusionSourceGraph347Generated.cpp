@@ -1,6 +1,11 @@
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
 namespace LawnFusion { namespace {
+#include "FusionSourceUltimate244.inc"
+#include "FusionSourceUltimate228.inc"
+#include "FusionSourceUltimate231.inc"
+#include "FusionSourceUltimate230.inc"
+#include "FusionSourceUltimate229.inc"
 #include "FusionSourceFleet255.inc"
 #include "FusionSourceFleet247.inc"
 #include "FusionSourceFleet246.inc"
@@ -208,6 +213,11 @@ case 243:return &fleet243;
 case 246:return &fleet246;
 case 247:return &fleet247;
 case 255:return &fleet255;
+case 229:return &ultimate229;
+case 230:return &ultimate230;
+case 231:return &ultimate231;
+case 228:return &ultimate228;
+case 244:return &ultimate244;
 case 54:return &dummy54;
 case 202:return &g202;
 case 204:return &g204;

@@ -46,9 +46,11 @@ bool KeptClock(Board* b,const Projectile* p,const FusionSourceObstacle313View& v
 }
 bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind kind,uint8_t variant,std::string* error,bool source41)
 {
-    if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>8||
+    if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>10||
        (kind==FusionSourceObstacle313Kind::DrownWeapon?variant>3:kind==FusionSourceObstacle313Kind::SpiderWeapon?variant!=0:variant>1))
         return Reject("Source obstacle resource identity invalid.",error);
+    if(kind==FusionSourceObstacle313Kind::BigSnowBall228&&variant)return false;
+    if(kind==FusionSourceObstacle313Kind::SwordQi&&variant>1)return false;
     if(kind==FusionSourceObstacle313Kind::JackboxBomb&&variant)return false;
     auto* v=Visuals(b);std::string why;if(!v||!v->Ensure(kind,variant,why,source41)){if(error)*error=why;return false;}
     if((kind==FusionSourceObstacle313Kind::ZombieSquash||kind==FusionSourceObstacle313Kind::MachineBall||kind==FusionSourceObstacle313Kind::BossBall))
@@ -56,6 +58,8 @@ bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind
         ReanimatorEnsureDefinitionLoaded(REANIM_ZOMBIE,false);
         if(!gReanimatorDefArray||unsigned(REANIM_ZOMBIE)>=gReanimatorDefCount)return false;
     }
+    if(kind==FusionSourceObstacle313Kind::BigSnowBall228)return true;
+    if(kind==FusionSourceObstacle313Kind::SwordQi)return true;
     if(kind==FusionSourceObstacle313Kind::JackboxBomb)return EnsureNativeSourceEffect269(b,42,error)&&LawnNet::NetSourceSound284Ready(b->mApp,43);
     if(kind==FusionSourceObstacle313Kind::ZombieSquash)return LawnNet::NetSourceSound284Ready(b->mApp,74)&&LawnNet::NetSourceSound284Ready(b->mApp,42);
     for(uint16_t fx:kind==FusionSourceObstacle313Kind::DrownWeapon?std::initializer_list<uint16_t>{}:
@@ -92,13 +96,14 @@ bool AdoptNativeSourceObstacle313(Projectile* p,const FusionSourceObstacle313Vie
 bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn& s,std::string* error)
 {
     if(!IsNativeSourceWorld313(b)||b->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(b)||
-       s.row<0||s.row>=GetNativeFusionRowCount(b)||!s.ownerId||!s.ownerToken||
+       s.row<0||s.row>=GetNativeFusionRowCount(b)||((s.kind==FusionSourceObstacle313Kind::SwordQi||s.kind==FusionSourceObstacle313Kind::BigSnowBall228)?(s.ownerId||s.ownerToken):(!s.ownerId||!s.ownerToken))||
        !std::isfinite(s.centerX)||!std::isfinite(s.centerY)||!std::isfinite(s.groundY)||
        std::abs(s.centerX)>4096||std::abs(s.centerY)>4096||std::abs(s.groundY)>4096||
        !b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)
         return Reject("Source obstacle factory requires the live host world and one actual projectile slot.",error);
     if(s.spiderSubmarine311&&(s.kind!=FusionSourceObstacle313Kind::SpiderWeapon||s.fromHypno))return Reject("Source311 SpiderWeapon birth policy differs.",error);
     if(s.kind!=FusionSourceObstacle313Kind::BossBall&&(s.sourceBirthVelocityX366||s.growthRenderOrder366))return Reject("BossBall birth-only fields on another source obstacle.",error);
+    if(s.kind==FusionSourceObstacle313Kind::SwordQi||s.kind==FusionSourceObstacle313Kind::BigSnowBall228)return CanCreateNativeExtendedObstacle313(b,s,error);
     const auto* owner=b->mZombies.DataArrayTryToGet(s.ownerToken);
     const auto* data=GetNativeSourceZombieData(owner);
     if(s.kind!=FusionSourceObstacle313Kind::JackboxBomb&&(!owner||owner->mDead||owner->mNetId!=s.ownerId||!data||data->instanceToken!=s.ownerToken))

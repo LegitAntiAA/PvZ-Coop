@@ -122,7 +122,10 @@ bool UpdateNativeSourceSnowBall41Projectile(Projectile*p)
  auto*b=key.w.b;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
  const float sx=(p->mPosX+20-b->GetCellCenterX(0,0))/px-4.8f,sy=2.3f-(p->mPosY+p->mPosZ+20-(b->GridToPixelY(0,0)+50))/py;
  const float minY=2.3f-(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)-b->GridToPixelY(0,0))/py-.6f;
- if(sx< -12||sx>1.35f*(b->GetColumnCount()-1)-4.8f+2.85f||sy<minY||sy>6.5f){p->Die();return true;}
+ const float lastX=1.35f*(b->GetColumnCount()-1)-4.8f;
+ const bool outside=key.data.sourceMovingWay41==8?(sx< -10||sx>lastX+3.35f):
+     (sx< -12||sx>lastX+4.35f||sy<minY-2.f||sy>6.5f);
+ if(outside){p->Die();return true;}
  // Real source Rigidbody and trigger callbacks advance at50Hz. The raw
  // velocity remains expressed per native100Hz tick for snapshot carriers.
  if(b->mMainCounter&1)return true;

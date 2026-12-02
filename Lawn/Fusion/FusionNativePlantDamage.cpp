@@ -296,6 +296,13 @@ bool SetNativeSourcePlantCurse41(Plant* p,float value,bool fixedValue)
     const float next=d->sourceCurseValue41+amount;if(!std::isfinite(next))return false;
     d->sourceCurseValue41=next;return true;
 }
+bool ExplodeNativeSourcePlantCurse41(Plant*p)
+{
+ if(!BoundPlantDamage41(p))return false;const auto*d=GetNativePlantData(p);if(!d||d->sourceCurseValue41<=0)return true;
+ const float value=d->sourceCurseValue41;if(!std::isfinite(value)||double(value)>INT_MAX||double(value)<INT_MIN)return false;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!ApplyNativeSourcePlantRealDamage41(p,int(value)))return false;
+ if((p=ResolveNativeAttributePlant41(key)))GetNativePlantData(p)->sourceCurseValue41=0;return true;
+}
 bool UpdateNativeSourcePlantCurse41(Plant* p)
 {
     if(!p||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient()||p->mNetGhost||p->mDead||

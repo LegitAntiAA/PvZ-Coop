@@ -15,7 +15,7 @@ struct SourcePlantGraph41Profile {
  FusionSourceGraph313Param secondaryParameter=FusionSourceGraph313Param::Shoot2;
  bool(*readParameters)(const Plant*,FusionSourceGraph313Parameters&)=nullptr;
  // Canonical parameter flags only, no factories or gameplay callbacks.
- bool(*consumeParameters)(Plant*,uint64_t consumed)=nullptr;
+ bool(*consumeParameters)(Plant*,FusionSourceGraph313TriggerMask consumed)=nullptr;
 };
 inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
 {for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
@@ -73,7 +73,7 @@ inline bool ReadNativeSourcePlantGraph41Input(const Plant*p,const SourcePlantGra
  return !profile.readParameters||profile.readParameters(p,out);
 }
 inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAttackTimeline41&t,uint32_t&events,
- const FusionSourceGraph313Edge&edge,uint64_t consumed)
+ const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed)
 {
  if(edge.target>=p.graph->stateCount||!edge.fixedDuration||edge.offset!=0)return false;
  const auto old=events&255;

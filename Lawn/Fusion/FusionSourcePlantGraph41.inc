@@ -5,7 +5,7 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
  float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41 callback)
 {
  if(!callback||!std::isfinite(elapsed)||elapsed<0||elapsed>1)return false;
- const auto enter=[&](Plant*p,SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,uint64_t consumed){
+ const auto enter=[&](Plant*p,SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed){
   if(!SourcePlantGraph41Enter(profile,t,events,edge,consumed))return false;
   const auto&state=profile.graph->states[edge.target];const auto zero=SourcePlantGraph41Reached(state,0.f);
   events=(events&0xff00)|zero;auto*d=GetNativePlantData(p);d->sourceAttack41.timeline=t;d->batchShotCount=events;
@@ -29,7 +29,7 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
   if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
   const auto&g=*profile.graph;const auto state=view.state;const auto&s=g.states[state];
   const FusionSourceGraph313Cursor before{t.loops,t.seconds},outBefore{t.outgoingLoops,t.outgoingSeconds};
-  const FusionSourceGraph313Edge*edge=nullptr;uint64_t consumed=0;
+  const FusionSourceGraph313Edge*edge=nullptr;FusionSourceGraph313TriggerMask consumed=0;
   if(!SelectFusionSourceGraph313Edge(g,0,view,before,before,input,false,false,edge,consumed))return false;
   if(edge){
    if(!enter(p,t,events,*edge,consumed))return false;continue;

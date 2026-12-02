@@ -1,4 +1,4 @@
-﻿#include "FusionTravelBuff360Rules.h"
+#include "FusionTravelBuff360Rules.h"
 #ifndef LAWN_FUSION_NATIVE_WIRE_H
 #define LAWN_FUSION_NATIVE_WIRE_H
 
@@ -99,6 +99,7 @@ struct NativeSnapshotFrame
     FusionTravelBuff360Ledger travelBuff369;
     float travelBuffCooldown369=0;
     FusionAdventureSession273 adventure;
+    uint8_t sourceSwordTools24441=7;
     float sourceIceDoomFreezeTime41=0;
     bool sourceMagicSnowUpgrade41=false;
     uint32_t epoch = 0;

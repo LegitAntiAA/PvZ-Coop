@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeWaterPlants267.h"
 #include "FusionNativeGlove.h"
 #include "FusionNativeTravelConsumers369.h"
@@ -153,7 +154,7 @@ void UpdateNativeGloveState(Board* board)
     for (int slot = 0; slot < static_cast<int>(kFusionBankPlayers); ++slot)
     {
         const auto identity = Identity(context->gloveHolds[slot]);
-        if (!Active(board, *context, slot) || context->selection.State().phase != FusionBankPhase::Playing ||
+        if (!NativeSourceSwordTool24441Allowed(board,SourceGlove24441) || !Active(board, *context, slot) || context->selection.State().phase != FusionBankPhase::Playing ||
             !FusionGloveIdentityValid(identity, true) ||
             (identity.plantId && !Live(Resolve(board, identity)))) CancelNativeGlove(board, slot);
     }
@@ -176,6 +177,7 @@ bool HandleNativeGloveCommand(Board* board, int slot, const FusionCommand& comma
     }
     if (context->selection.State().phase != FusionBankPhase::Playing ||
         board->mApp->mGameScene != SCENE_PLAYING || board->mPaused || board->mApp->GetDialogCount()) return false;
+    if(!NativeSourceSwordTool24441Allowed(board,SourceGlove24441))return false;
     Plant* moving = Resolve(board, source);
     if (!SupportedPlantCell(board, moving) || !Cursor(board, slot)) return false;
     if (command.action == FusionCommandKind::GlovePickup)

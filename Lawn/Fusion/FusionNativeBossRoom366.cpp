@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativePoison.h"
@@ -173,7 +174,7 @@ bool HandleNativeBossRoom366Command(Board* b,int slot,const FusionCommand& comma
   if(r->trophyFake&&!CanSpawnNativeBoss361Actor(b,46))return false;r->trophyClaimed=true;r->trophyAnimationBaseAge=uint32_t(coin->mCoinAge);coin->mCollectX=coin->mPosX;coin->mCollectY=coin->mPosY;coin->mCoinAge=0;coin->mHitGround=true;coin->mVelX=coin->mVelY=0;if(!r->trophyFake)Sound(b,84);
   // Source ClearTheBoard uses real source removals; no Classic completion/profile hook.
   const auto ids=Plants(b);auto* app=b->mApp;const auto epoch=GetNativeContext(b)->epoch;for(auto uid:ids){if(!Same(app,b,epoch))return true;if(auto* p=b->mPlants.DataArrayTryToGet(uid))if(!p->mDead)p->Die(0);}return true;}
- if(command.action!=FusionCommandKind::BossHammer366||!r->hammerGranted||r->hammerCooldownTicks<6000||command.boardTargetX<0||command.boardTargetX>b->mWidth||command.boardTargetY<0||command.boardTargetY>b->mHeight)return false;
+ if(command.action!=FusionCommandKind::BossHammer366||!NativeSourceSwordTool24441Allowed(b,SourceHammer24441)||!r->hammerGranted||r->hammerCooldownTicks<6000||command.boardTargetX<0||command.boardTargetX>b->mWidth||command.boardTargetY<0||command.boardTargetY>b->mHeight)return false;
  std::vector<uint32_t> targets;Zombie* z=nullptr;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
  while(b->mZombies.IterateNext(z))if(!z->mDead&&GetNativeSourceZombieData(z)&&GetNativeFusionZombieStatus(z)!=1){float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;const float dx=(x-command.boardTargetX)/px,dy=(y-command.boardTargetY)/py;if(dx*dx+dy*dy<=.25f)targets.push_back(b->mZombies.DataArrayGetID(z));}
  // All callback leaves preflight as one batch before the million-damage hits.
@@ -185,7 +186,7 @@ bool ToggleNativeBossHammer366(Board* b)
 {
  auto* r=EditNativeBossRoom366(b);if(!r||!r->enabled||!r->hammerGranted||r->hammerCooldownTicks<6000||!b->mCursorObject)return false;auto* cursor=b->mCursorObject;
  if(cursor->mCursorType==CURSOR_TYPE_HAMMER){cursor->mCursorType=CURSOR_TYPE_NORMAL;return true;}
- if(cursor->mCursorType!=CURSOR_TYPE_NORMAL)return false;
+ if(!NativeSourceSwordTool24441Allowed(b,SourceHammer24441)||cursor->mCursorType!=CURSOR_TYPE_NORMAL)return false;
  if(!b->mApp->ReanimationTryToGet(cursor->mReanimCursorID)){ReanimatorEnsureDefinitionLoaded(REANIM_HAMMER,false);FusionSourceDeathBudget319 peak;peak.reanimations=1;if(!CanAllocateNativeSourceBudget319(b,peak))return false;
   auto* hammer=b->mApp->AddReanimation(-25,16,0,REANIM_HAMMER);if(!hammer)return false;hammer->mIsAttachment=true;hammer->PlayReanim("anim_whack_zombie",REANIM_PLAY_ONCE_AND_HOLD,0,24);hammer->mAnimTime=1;cursor->mReanimCursorID=b->mApp->ReanimationGetID(hammer);}
  cursor->mCursorType=CURSOR_TYPE_HAMMER;return true;
@@ -200,7 +201,7 @@ bool HandleNativeBossRoom366Pointer(Board* b,int button,int x,int y)
  {c.action=FusionCommandKind::BossTrophy366;c.sourceId=r->trophyId;c.sourceToken=r->trophyToken;return b->mApp->SubmitNativeFusionCommand(c);}return false;
 }
 void DrawNativeBossTools366(Board* b,Sexy::Graphics* g)
-{const auto* r=GetNativeBossRoom366(b);if(!r||!r->enabled||!r->hammerGranted||!g)return;g->SetColor(Sexy::Color(75,50,25,220));g->FillRect(10,95,68,32);g->SetColor(Sexy::Color(220,190,80));g->FillRect(14,119,int(60u*r->hammerCooldownTicks/6000u),4);
+{const auto* r=GetNativeBossRoom366(b);if(!r||!r->enabled||!r->hammerGranted||!g||!NativeSourceSwordTool24441Allowed(b,SourceHammer24441))return;g->SetColor(Sexy::Color(75,50,25,220));g->FillRect(10,95,68,32);g->SetColor(Sexy::Color(220,190,80));g->FillRect(14,119,int(60u*r->hammerCooldownTicks/6000u),4);
  // Existing real native hammer art; its body clock is the cursor's real R.
  auto* cursor=b->mCursorObject;if(cursor)if(auto* hammer=b->mApp->ReanimationTryToGet(cursor->mReanimCursorID)){Sexy::Graphics local(*g);local.Translate(40,99);hammer->Draw(&local);}}
 

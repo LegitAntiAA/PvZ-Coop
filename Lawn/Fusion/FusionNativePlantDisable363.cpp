@@ -27,7 +27,8 @@ void RestoreIntervals(Plant* p)
 {
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
   if(IsNativeSourceShooterGrowth3_41Plant(p))(void)RestoreNativeSourceShooterGrowth3_41Clock(p);
-  elseif(IsNativeSourceShooter33Plant41(p))(void)RestoreNativeSourceShooter33Clock41(p);
+  else if(IsNativeSourceSeaMelee5Plant41(p))(void)RestoreNativeSourceSeaMelee5Clock41(p);
+  else if(IsNativeSourceShooter33Plant41(p))(void)RestoreNativeSourceShooter33Clock41(p);
   else{auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);}
   return;
  }

@@ -122,7 +122,7 @@ bool RestoreNativeSourceShooterGrowth3_41Clock(Plant*p)
 {if(!ShooterGrowth3Plant41(p)||!Host(p)||p->mDead)return false;auto&s=GetNativePlantData(p)->sourceAttack41;s.countdown=s.interval;return true;}
 bool ReadNativeSourceSeaCactus1076Graph41(const Plant*p,FusionSourceGraph313Parameters&input)
 {const auto*d=GetNativePlantData(p);if(!d||d->kind!=1076)return false;if(d->sourceShooterGrowQueued1076_41)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantGrow41);return true;}
-bool ConsumeNativeSourceSeaCactus1076Graph41(Plant*p,uint64_t consumed)
+bool ConsumeNativeSourceSeaCactus1076Graph41(Plant*p,FusionSourceGraph313TriggerMask consumed)
 {auto*d=GetNativePlantData(p);if(!d||d->kind!=1076)return false;if(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantGrow41))d->sourceShooterGrowQueued1076_41=false;return true;}
 bool GrowNativeSourceSeaCactus1076_41(Plant*p){return ShooterGrowth3Grow1076_41(p);}
 bool ChargeNativeSourceFireSea996_41(Plant*p,int count){return ShooterGrowth3Charge996_41(p,count);}

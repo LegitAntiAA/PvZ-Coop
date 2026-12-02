@@ -1,0 +1,24 @@
+// Actual source230 own controller/clip/transition data.
+static const FusionSourceGraph313Marker ultimate230_marks1[]={{1.0833334f,FusionSourceGraph313Event::FallSound,0},{1.4166666f,FusionSourceGraph313Event::Destroy,0}};
+static const FusionSourceGraph313Condition ultimate230_cond0[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Jump,1,0.0f}};
+static const FusionSourceGraph313Condition ultimate230_cond1[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate230_edges2[]={{3,0.25f,0.0f,0.875f,false,true,true,ultimate230_cond0,2},{4,0.25f,0.0f,0.875f,false,true,true,ultimate230_cond1,2}};
+static const FusionSourceGraph313Condition ultimate230_cond3[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,2,0.0f}};
+static const FusionSourceGraph313Condition ultimate230_cond4[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Jump,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate230_edges5[]={{2,0.25f,0.0f,0.9142857f,true,true,true,ultimate230_cond3,2},{3,0.25f,0.0f,0.8148148f,false,true,true,ultimate230_cond4,2}};
+static const FusionSourceGraph313Marker ultimate230_marks4[]={{0.6666667f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Condition ultimate230_cond6[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,2,0.0f}};
+static const FusionSourceGraph313Edge ultimate230_edges7[]={{6,0.25f,0.0f,0.9142857f,false,true,true,ultimate230_cond6,2}};
+static const FusionSourceGraph313Marker ultimate230_marks5[]={{1.0166667f,FusionSourceGraph313Event::Bite,0},{2.4833333f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Condition ultimate230_cond8[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate230_edges9[]={{5,0.25f,0.0f,0.875f,false,true,true,ultimate230_cond8,2}};
+static const FusionSourceGraph313Marker ultimate230_marks8[]={{0.13333334f,FusionSourceGraph313Event::Shoot,0}};
+static const uint8_t ultimate230_layer0[]={0,1,2,3,4,5,6};
+static const FusionSourceGraph313Condition ultimate230_cond10[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate230_edges11[]={{1,0.25f,0.0f,0.75f,false,true,true,ultimate230_cond10,1}};
+static const uint8_t ultimate230_layer1[]={7,8};
+static const FusionSourceGraph313Condition ultimate230_cond12[]={{FusionSourceGraph313Param::Shoot,1,0.0f}};
+static const FusionSourceGraph313Edge ultimate230_edges13[]={{8,0.037580803f,0.0f,0.7871652f,false,true,true,ultimate230_cond12,1}};
+static const FusionSourceGraph313State ultimate230_states[]={{"idle","anim_walk",1.8333334f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"die","anim_death",1.4166666f,1.2f,false,1,false,nullptr,0,ultimate230_marks1,2,-1},{"walk","anim_walk",2.0f,1.7f,true,1,false,ultimate230_edges2,2,nullptr,0,-1},{"jump","anim_walk",1.6666666f,1.0f,false,0,false,nullptr,0,nullptr,0,-1},{"attack","anim_walk",1.35f,1.0f,true,0,false,ultimate230_edges5,2,ultimate230_marks4,1,-1},{"eat","anim_walk",2.9166667f,2.0f,true,1,false,ultimate230_edges7,1,ultimate230_marks5,2,-1},{"walk2","anim_walk",2.0f,1.7f,true,1,false,ultimate230_edges9,1,nullptr,0,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shoot","anim_head1",0.2f,2.0f,false,1,false,nullptr,0,ultimate230_marks8,1,-1}};
+static const FusionSourceGraph313Layer ultimate230_layers[]={{0,ultimate230_layer0,7,ultimate230_edges11,1,false},{7,ultimate230_layer1,2,ultimate230_edges13,1,true}};
+static const FusionSourceGraph313 ultimate230={230,ultimate230_states,9,ultimate230_layers,2};

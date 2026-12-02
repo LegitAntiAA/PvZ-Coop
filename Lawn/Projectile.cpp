@@ -1,5 +1,7 @@
 #include "Fusion/FusionNativeSpruce41.h"
 #include "Fusion/FusionNativePortalPea114.h"
+#include "Fusion/FusionNativeCursePea22941.h"
+#include "Fusion/FusionNativeIceSword14341.h"
 #include "Fusion/FusionNativeNpcCherry41.h"
 #include "Fusion/FusionNativePotTrajectory41.h"
 #include "Fusion/FusionNativeFrozenPlant41.h"
@@ -1619,7 +1621,8 @@ void Projectile::Update()
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
         LawnFusion::UpdateNativeSourceNpcCherryClass41(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
     }
-    if(LawnFusion::IsNativeSourcePortalPea114(this)||LawnFusion::IsNativeSourceHorseIron11(this)||LawnFusion::IsNativeSourceLostMachineRed256(this)){
+    if(LawnFusion::IsNativeIceSword14341(this)){if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;LawnFusion::UpdateNativeIceSword14341(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;}
+    if(LawnFusion::IsNativeSourceCursePea22941(this)||LawnFusion::IsNativeSourcePortalPea114(this)||LawnFusion::IsNativeSourceHorseIron11(this)||LawnFusion::IsNativeSourceLostMachineRed256(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
         LawnFusion::UpdateNativeSourceNpcStraightPea41(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
     }

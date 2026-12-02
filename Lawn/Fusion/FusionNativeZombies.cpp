@@ -1,4 +1,5 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeUltimateSword24441.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionSourceArmorBroken41Rules.h"
 #include "FusionNativePortal41.h"
@@ -430,7 +431,7 @@ bool IsNativeSourceZombie(const Zombie* zombie)
 bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
 {
     auto* data=GetNativeSourceZombieData(zombie);if(!data)return false;
-    if((data->kind==246||FusionPatrolDolphin41Kind(data->kind))&&FusionUsesSource41Zombie(data->kind))
+    if((data->kind==230||data->kind==246||FusionPatrolDolphin41Kind(data->kind))&&FusionUsesSource41Zombie(data->kind))
     {
         overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying()||damage<0||zombie->mHelmHealth<=0)return true;
         const int before=zombie->mHelmHealth;
@@ -581,7 +582,7 @@ uint8_t* RecoveryArmorStage41(Zombie* z)
  {auto*s=EditNativeDayZombie273(z);return s?&s->armorStage:nullptr;}
  if(k==34||k==209||FusionDrownCatapult343Kind(k)||FusionJackboxJump41Kind(k))
  {auto*s=EditNativeHeavyZombie313B(z);return s?&s->armorStage:nullptr;}
- if(k==246||k==250||k==61||k==134||k==29||k==119||k==43||k==48||k==114||k==118||k==202||k==204||k==212||k==218||
+ if(k==230||k==246||k==250||k==61||k==134||k==29||k==119||k==43||k==48||k==114||k==118||k==202||k==204||k==212||k==218||
     k==220||k==253||k==262||k==319||k==320||k==121)
  {auto*s=EditNativeExtendedZombie313(z);return s?&s->firstArmorStage:nullptr;}
  if(k==2||k==4||k==9||k==30||k==109||k==111||IsFusionSnowZombie41Kind(k)||
@@ -1117,6 +1118,8 @@ bool RetireAndEmitNativeHypnoFireRow41(Zombie*z)
 bool UpdateNativeSourceZombieHealth(Zombie* zombie)
 {
     if (!IsNativeSourceZombie(zombie) || !HostPlaying(zombie) || zombie->IsDeadOrDying()) return false;
+    if(!PrepareNativeSword244BeforeHealth41(zombie)){if(auto*s=EditNativeExtendedZombie313(zombie))s->failed=true;return true;}
+    if(const auto*d=GetNativeSourceZombieData(zombie);d&&(d->kind==229||d->kind==231)&&FusionUsesSource41Zombie(d->kind))return false; // Actual Zombie.Update checks HP after the attribute-heal timer; own owner does that tail.
     if(UpdateNativeDayZombie273PendingHeadLoss(zombie))return true;
     auto* data=GetNativeSourceZombieData(zombie);
     // UpdateGameObjects runs before Board::UpdateGame increments mMainCounter.

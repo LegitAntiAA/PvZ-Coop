@@ -12,6 +12,11 @@
 #include "FusionNativePortal41.h"
 #include "FusionSourcePotReturn41Rules.h"
 #include "FusionSourceShooter33Rules.h"
+#include "FusionSourceSeaMelee5_41Rules.h"
+#include "FusionNativeBasePlants.h"
+#include "FusionNativeDroppedCards269.h"
+#include "FusionNativeSourceSignal41.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionSourcePlantGraph41.h"
 #include "FusionSourceShooterGraphLeaf41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
@@ -1095,6 +1100,9 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceShooterGroup41.inc"
 #include "FusionSourceShooter33.inc"
 #include "FusionSourceShooter33Projectiles41.inc"
+#include "FusionSourceSeaMelee5Projectiles41.inc"
+#include "FusionSourceSword42_41.inc"
+#include "FusionSourceSeaMelee5_41.inc"
 #include "FusionSourceShadow210_41.inc"
 #include "FusionSourceColdSplit3Projectiles41.inc"
 #include "FusionSourceShooterGraphLeafProjectiles41.inc"
@@ -1168,6 +1176,7 @@ bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
 }
 bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 {
+ if(SeaMelee5Plant41(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&SeaMelee5Bindings41(const_cast<Plant*>(p));
  if(NutGatling1423Plant41(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&NutGatling1423Bindings41(const_cast<Plant*>(p));
  if(ThreeGatling1271Plant41(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&ThreeGatling1271Bindings41(const_cast<Plant*>(p));
  if(PeaMineGatling41Plant(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&PeaMineGatling41Bindings(const_cast<Plant*>(p));
@@ -1184,7 +1193,7 @@ bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 }
 bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
 {
- if(NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||ShooterGraphLeaf41Plant(p)||GatlingLeaf41Plant(p)||Shooter33Plant41(p)){interval=GetNativePlantData(p)->sourceAttack41.interval;return std::isfinite(interval)&&interval>0;}
+ if(SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||ShooterGraphLeaf41Plant(p)||GatlingLeaf41Plant(p)||Shooter33Plant41(p)){interval=GetNativePlantData(p)->sourceAttack41.interval;return std::isfinite(interval)&&interval>0;}
  if(!CanInvokeNativeSourceShooterAnimShoot41(p))return false;
  const auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
  // These true Shoot1 owners retain their actual mutable base field apart
@@ -1202,6 +1211,7 @@ bool InvokeNativeSourceShooterAnimShoot41(Plant*p,Projectile*&returned)
  if(GloomGatling41Plant(p))return GloomGatling41AnimShoot(p,returned);
  if(SPThree41Plant(p))return SPThree41AnimShoot(p,returned);
  if(ShooterGrowth3Plant41(p))return ShooterGrowth3AnimShoot41(p,returned);
+ if(SeaMelee5Plant41(p))return SeaMelee5AnimShoot41(p,returned);
  if(ShooterGraphLeaf41Plant(p))return ShooterGraphLeaf41AnimShoot(p,returned);
  if(GatlingLeaf41Plant(p))return GatlingLeaf41AnimShoot(p,returned);
  if(Shooter33Plant41(p))return Shooter33AnimShoot41(p,returned);
@@ -1228,8 +1238,8 @@ bool TryNativeSourceSwordShieldHit1467_41(Plant* p,Zombie* z)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1467||!FusionUsesSource41Plant(1467))return false;
  if(!Host(p)||!z||z->mDead)return true;Shooter33Owner41 owner(p);NativePoisonRecipient41 victim;int raw=0;
- if(!owner.World()||!CaptureNativePoisonRecipient41(z,victim)||!GetNativeSourceAttackDamage41(p,raw)||
-    !CanApplyNativeSourceTypedDamage41(z,1,raw,1467,false))return true;
+ if(!owner.World()||!CaptureNativePoisonRecipient41(z,victim)||!NativePlantSourceAttack41Valid(*d))return true;
+ raw=d->sourceAttack41.damage;if(!CanApplyNativeSourceTypedDamage41(z,1,raw,1467,false))return true;
  if(!ApplyNativeSourceTypedDamage41(z,1,raw,1467,false)||!owner.World())return true;
  auto*c=GetNativeContext(owner.key.board);const int tick=owner.key.board->mMainCounter;
  const auto previous=c->sourceSwordShieldKnockbackTick1467_41.find(owner.key.fullUid);
@@ -1261,8 +1271,8 @@ bool TryNativeSourceSwordHit1469_41(Plant*p,Zombie*z,bool big)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1469||!FusionUsesSource41Plant(1469))return false;
  if(!Host(p)||!z||z->mDead)return true;Shooter33Owner41 owner(p);NativePoisonRecipient41 victim;int raw=0;
- if(!owner.World()||!CaptureNativePoisonRecipient41(z,victim)||!GetNativeSourceAttackDamage41(p,raw))return true;
- const bool charged=d->sourceAttributeCount41>0;
+ if(!owner.World()||!CaptureNativePoisonRecipient41(z,victim)||!NativePlantSourceAttack41Valid(*d))return true;
+ raw=d->sourceAttack41.damage;const bool charged=d->sourceAttributeCount41>0;
  if(charged){
   if(big)(void)ApplyNativeColdFreeze(z,400,1);
   else {(void)AddNativeColdLevel(z,10,1,true);
@@ -1281,12 +1291,13 @@ bool TryNativeSourceSwordHit1469_41(Plant*p,Zombie*z,bool big)
 bool IsNativeSourceShooterController41(const Plant* p)
 {
  const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&
-  (NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)||Shooter33Plant41(p)||PeaMineGatling41Plant(p)||
+  (SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)||Shooter33Plant41(p)||PeaMineGatling41Plant(p)||
    BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||GatlingLeaf41Plant(p)||Gatling41Plant(p)||
    SourcePortalPeaPlant41(p)||ShooterGroup41(p)||SourceDoomPlant41(p)||SourceSniperPlant41(p));
 }
 bool IsNativeShooterBatch(const Plant* p)
 {
+    if(SeaMelee5Plant41(p))return true;
     if(ShooterGrowth3Plant41(p))return true;
     if(ShooterGraphLeaf41Plant(p))return true;
     if(Shooter33Plant41(p))return true;
@@ -1297,9 +1308,10 @@ bool IsNativeShooterBatch(const Plant* p)
     {FusionFumeHitPolicy41 policy;if(TryGetFusionFumeHitPolicy41(d->kind,policy,true))return false;}
     return NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||GatlingLeaf41Plant(p)||Gatling41Plant(p)||SourcePortalPeaPlant41(p)||ShooterGroup41(p)||SourceDoomPlant41(p)||SourceSniperPlant41(p)||(d&&IsFusionShooterBatchKind(d->kind)&&d->kind!=1192);
 }
-const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* p){return ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)?nullptr:Timing(p);}
+const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* p){return SeaMelee5Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)?nullptr:Timing(p);}
 void InitializeNativeShooterBatch(Plant* p)
 {
+    if(SeaMelee5Plant41(p)){if(!InitializeSeaMelee5_41(p))p->Die(255);return;}
     if(ShooterGrowth3Plant41(p)){if(!InitializeShooterGrowth3_41(p))p->Die(255);return;}
     if(ShooterGraphLeaf41Plant(p)){if(!InitializeShooterGraphLeaf41(p))p->Die(255);return;}
     if(Shooter33Plant41(p)){if(!InitializeShooter33_41(p))p->Die(255);return;}
@@ -1327,6 +1339,7 @@ void InitializeNativeShooterBatch(Plant* p)
 }
 bool UpdateNativeShooterBatch(Plant* p)
 {
+    if(UpdateSeaMelee5_41(p))return true;
     if(UpdateShooterGrowth3_41(p))return true;
     if(UpdateShooterGraphLeaf41(p))return true;
     if(UpdateShooter33_41(p))return true;
@@ -1391,6 +1404,7 @@ bool UpdateNativeShooterBatch(Plant* p)
 }
 void UpdateNativeShooterBatchPhase(Plant* p)
 {
+    if(SeaMelee5Plant41(p))return;
     if(ShooterGrowth3Plant41(p))return;
     if(Shooter33Plant41(p))return;
     if(NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||GatlingLeaf41Plant(p)||Gatling41Plant(p))return;
@@ -1410,6 +1424,7 @@ void UpdateNativeShooterBatchPhase(Plant* p)
 }
 bool DispatchNativeShooterBatchShot(Plant* p)
 {
+    if(SeaMelee5Plant41(p))return true;
     if(ShooterGrowth3Plant41(p))return true;
     if(ShooterGraphLeaf41Plant(p))return true;
     if(Shooter33Plant41(p))return true;
@@ -1435,6 +1450,7 @@ bool DispatchNativeShooterBatchShot(Plant* p)
 bool ApplyNativeShooterBatchSpecial(Plant* p)
 {
     if(NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||GatlingLeaf41Plant(p)||Gatling41Plant(p))return true;
+    if(SeaMelee5Plant41(p))return true;
     if(ShooterGrowth3Plant41(p))return true;
     if(ShooterGraphLeaf41Plant(p))return true;
     // PeaMine keeps the canonical native Potato trigger/explosion/death path.
@@ -1514,6 +1530,7 @@ bool LaunchNativePotatoPuff(Plant* p,int damage)
 }
 bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
+    if(SeaMelee5Projectile41(p))return true;
     if(ShooterGrowth3Projectile41(p))return true;
     if(GraphLeafProjectile41(p))return true;
     if(FlatSourceCherry3_41(p))return true;
@@ -1539,6 +1556,7 @@ bool GetNativeShooterBatchProjectileCenter(const Projectile* p,float& x,float& y
 {if(!IsNativeShooterBatchProjectile(p))return false;x=p->mPosX+20;y=p->mPosY+p->mPosZ+20;return std::isfinite(x)&&std::isfinite(y);}
 bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
+    if(SeaMelee5ProjectileRect41(p,rect))return true;
     if(ShooterGrowth3ProjectileRect41(p,rect))return true;
     if(GraphLeafProjectileRect41(p,rect))return true;
     if(FlatSourceCherry3_41(p))return GetNativeSource41ProjectileRect(p,rect);
@@ -1593,6 +1611,7 @@ bool NativeShooterBatchProjectileExpired(const Projectile* p)
 }
 bool MoveNativeShooterBatchProjectile(Projectile* p)
 {
+    if(MoveSeaMelee5Projectile41(p))return true;
     if(MoveShooterGrowth3Projectile41(p))return true;
     if(MoveGraphLeafProjectile41(p))return true;
     if(MoveFlatSourceCherry3_41(p))return true;
@@ -1621,6 +1640,7 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
 }
 bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 {
+    if(SeaMelee5Projectile41(p))return SeaMelee5ProjectileTarget41(p,z);
     if(ShooterGrowth3Projectile41(p))return ShooterGrowth3ProjectileTarget41(p,z);
     if(GraphLeafProjectile41(p))return GraphLeafProjectileTarget41(p,z);
     if(FlatSourceCherry3_41(p))return FlatSourceCherry3Target41(p,z);
@@ -1649,6 +1669,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 }
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(SeaMelee5ProjectileHit41(p,z))return true;
     if(ShooterGrowth3ProjectileHit41(p,z))return true;
     if(GraphLeafProjectileHit41(p,z))return true;
     if(PotatoPea7Hit41(p,z))return true;
@@ -1891,6 +1912,7 @@ bool ApplyNativeSuperCherryProjectileImpact(Projectile* p,Plant* attacked,bool p
 
 bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
 {
+    if(CollideSeaMelee5Projectile41(p))return true;
     if(CollideShooterGrowth3Projectile41(p))return true;
     if(CollideGraphLeafProjectile41(p))return true;
     if(CollideFlatSourceCherry3_41(p))return true;

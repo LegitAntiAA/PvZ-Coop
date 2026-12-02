@@ -120,7 +120,7 @@ bool Input(Run& r,uint8_t layer,FusionSourceGraph313Parameters& p)
     {if(!r.h.parametersForLayer361(r.z,layer,p)||!std::isfinite(p.speed)||p.speed<0)return false;p.triggers|=r.s->layerParameters361[layer].triggers;r.s->layerParameters361[layer]=p;return true;}
     if(!r.h.parameters(r.z,p)||!std::isfinite(p.speed)||p.speed<0)return false;p.triggers|=r.s->parameters.triggers;r.s->parameters=p;return true;
 }
-void Consume(Run& r,uint8_t layer,uint64_t bits)
+void Consume(Run& r,uint8_t layer,FusionSourceGraph313TriggerMask bits)
 {if(r.h.parametersForLayer361)r.s->layerParameters361[layer].triggers&=~bits;else r.s->parameters.triggers&=~bits;}
 bool Step(Run& r,uint8_t layer)
 {
@@ -138,7 +138,7 @@ bool Step(Run& r,uint8_t layer)
         if(splits>=64)return false;FusionSourceGraph313Parameters params;if(!Input(r,layer,params))return false;
         auto& v=r.s->layers[layer];const uint8_t phase=v.state;const auto& s=g->states[phase];const uint32_t revision=r.s->revisions[layer];
         const auto a=r.s->cursors[layer];const auto oa=r.s->outgoingCursors[layer];
-        const FusionSourceGraph313Edge* edge=nullptr;uint64_t consumed=0;
+        const FusionSourceGraph313Edge* edge=nullptr;FusionSourceGraph313TriggerMask consumed=0;
         if(!SelectFusionSourceGraph313Edge(*g,layer,v,a,a,params,true,r.h.nullExitReady(r.z,layer,phase),edge,consumed))return false;
         if(edge)
         {
