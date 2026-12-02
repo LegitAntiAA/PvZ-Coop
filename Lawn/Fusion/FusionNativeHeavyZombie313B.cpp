@@ -262,7 +262,8 @@ bool RootDeltaNativeHeavyZombie313B(Zombie* z,const NativeHeavyZombie313BState& 
   if(k==112||FusionDrownCatapult343Kind(k)){double delta=0;if(!SourceRootDelta343(FusionDrownCatapultA41Kind(k)?216:k,state,a,b,delta))return false;value=NativeSourceFacingRight41(z)?-delta:delta;return true;}
   if(FusionJackboxJump41Kind(k)){double delta=0;if(!SourceRootDelta347(k,state,a,b,delta))return false;value=NativeSourceFacingRight41(z)?-delta:delta;return true;}
   if(k==209){double delta=0;if(!SourceRootDeltaLate363(k,state,a,b,delta))return false;value=NativeSourceFacingRight41(z)?-delta:delta;return true;}
-  return TryGetFusionHeavy313BRootDelta(k,name,{a.loop,a.seconds},{b.loop,b.seconds},NativeSourceFacingRight41(z),value);
+  if(a.loop<0||b.loop<0||a.loop>UINT32_MAX||b.loop>UINT32_MAX)return false;
+  return TryGetFusionHeavy313BRootDelta(k,name,{uint32_t(a.loop),a.seconds},{uint32_t(b.loop),b.seconds},NativeSourceFacingRight41(z),value);
  };
  const bool motor=moving&&!z->mIsEating&&!z->IsDeadOrDying();
  if(!actualAnimatorX41){if(!motor){out=0;return true;}return authored(out);}

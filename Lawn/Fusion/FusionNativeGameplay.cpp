@@ -23,6 +23,7 @@
 #include "FusionNativePoison.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionNativeDisablePlant53_41.h"
 #include "FusionNativePlacement.h"
 #include "FusionSourceExistingPlacement41Contracts.h"
 #include "FusionNativePlantDamage.h"
@@ -1162,6 +1163,7 @@ void PruneNativeMetadata(Board* board)
     if(context->capturedPlants314)context->capturedPlants314->Prune();
     if(auto* effects=GetNativeSourceEffects269(board,false))effects->UpdateEmbedded(board);
     Prune(board->mPlants, context->plants);
+    Prune(board->mPlants, context->sourcePlantLight316_41); // Destroy/free only; held/dead allocated references keep their actual property.
     Prune(board->mPlants, context->lobberAims);
     Prune(board->mProjectiles, context->projectiles);
     Prune(board->mProjectiles, context->superCherryStarts);
@@ -1185,6 +1187,7 @@ void PruneNativeMetadata(Board* board)
     Prune(board->mZombies, context->waterZombies313);
     Prune(board->mZombies, context->extendedZombies313);
     Prune(board->mZombies, context->sourceImpOriginalRow41);
+    PruneNativeDisablePlant53_41(board);
     Prune(board->mZombies, context->sourceRandom41);
     Prune(board->mProjectiles, context->sourceChomperCherry135From41);
     Prune(board->mZombies, context->heavyZombies313B);

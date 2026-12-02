@@ -321,6 +321,9 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{946,"plant-source41-946","portrait-source41-946",true},
+PlantPackage{949,"plant-source41-949","portrait-source41-949"},
+PlantPackage{982,"plant-source41-982","portrait-source41-982"},
 PlantPackage{368,"plant-source41-368","portrait-source41-368"},
 PlantPackage{365,"plant-source41-365","portrait-source41-365"},
 PlantPackage{357,"plant-source41-357","portrait-source41-357"},
@@ -2477,6 +2480,10 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&FindSourceSniperLeaves41Profile(kind)){
             stage="source4.1 Sniper leaves: ";
+            if(kind==946){
+                if(!EnsureNativePlantVisuals(mImpl->app->mBoard,949,&error)||!EnsureNativePlantVisuals(mImpl->app->mBoard,982,&error))throw std::runtime_error(error);
+                for(uint16_t sound:{0,1,2,40,95,135})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source946 resource unavailable");
+            }
             if(kind==309){
                 if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,240)||!EnsureNativePlantVisuals(mImpl->app->mBoard,255,&error))throw std::runtime_error(error);
                 for(uint16_t sound:{3,4,40,49,53,54,55})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source309 resource unavailable");
@@ -3141,12 +3148,18 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(previous)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{previous,outSeconds,weight};
         if(data->kind==1468&&data->sourcePlantwalker41.iceFrozen)out.options.spriteReplacements.push_back({"body","511bb45c54978054f8f166637ddb1772",1,1,1,false});
     }
-    if(FusionUsesSource41Plant(data->kind)&&data->kind==309&&data->sourceAttack41.timeline.ready){
+    if(FusionUsesSource41Plant(data->kind)&&(data->kind==309||data->kind==946)&&data->sourceAttack41.timeline.ready){
+        if(data->kind==946){
+            const float rate=data->animationSpeed;
+            out.options.extraStates.push_back({"fire",rate>0?data->idleSeconds/rate:0,1,1.f});
+            out.options.nodeRotations.push_back({"HeadPos",data->sourceSniperLeaves41.angle946*float(3.14159265358979323846/180),false});
+        }
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceSniperLeaves41SecondaryPose(plant,phase))return false;
         if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};
             if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
             else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
             else if(data->sourceSniperLeaves41.secondary.blending)layer.weight*=phase.incomingWeight;
+            if(data->kind==946)layer.layer=2;
             out.options.extraStates.push_back(std::move(layer));}
     }
     if(IsNativeSourceTower41(plant)){

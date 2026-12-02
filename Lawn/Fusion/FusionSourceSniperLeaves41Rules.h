@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionSourcePlantGraph41.h"
+#include "FusionSourceBigSniper946_41Rules.h"
 namespace LawnFusion {
 bool ReadNativeSourcePuff1290Graph41(const Plant*,FusionSourceGraph313Parameters&);
 bool ReadNativeSourceSniperSideInput41(const Plant*,FusionSourceGraph313Parameters&);
@@ -72,13 +73,15 @@ inline constexpr SourceAttackPhase41 g1290phases[]={SourceAttackPhase41::Shooter
 inline constexpr SourcePlantGraph41Profile g1290profile={&g1290,g1290phases,false,"idle",1.f,false,FusionSourceGraph313Param::PlantGather41,ReadNativeSourcePuff1290Graph41};
 }
 inline const SourcePlantGraph41Profile*FindSourceSniperLeaves41Profile(uint16_t kind)
-{using namespace SourceSniperLeaves41;return kind==309?&g309profile:kind==1272?&g1272profile:kind==1290?&g1290profile:nullptr;}
+{using namespace SourceSniperLeaves41;return kind==946?&g946profile:kind==309?&g309profile:kind==1272?&g1272profile:kind==1290?&g1290profile:nullptr;}
 inline bool SourceSniperLeaves309SecondaryValid41(const SourceAttackTimeline41&t,uint32_t events)
 {return t.ready&&SourcePlantGraph41TimelineValid(SourceSniperLeaves41::g309sprofile,t,events,false);}
+inline bool SourceSniperLeaves946SecondaryValid41(const SourceAttackTimeline41&t,uint32_t events)
+{return t.ready&&SourcePlantGraph41TimelineValid(SourceSniperLeaves41::g946sprofile,t,events,false);}
 inline bool SourceSniperLeaves41AttackValid(uint16_t kind,const SourcePlantAttack41State&s,uint32_t events)
 {
  const auto*p=FindSourceSniperLeaves41Profile(kind);
  return p&&s.policy==SourcePlantAttack41Policy::Shooter&&s.interval==(kind==1272?.3f:kind==309?1.5f:3.f)&&!s.selfSpeedPresent&&!s.selfSpeed&&
-  !s.shootSpeedWritten&&!s.shootSpeed&&(s.timeline.ready?SourcePlantGraph41TimelineValid(*p,s.timeline,events,kind==1290||kind==309):!events);
+  !s.shootSpeedWritten&&!s.shootSpeed&&(s.timeline.ready?SourcePlantGraph41TimelineValid(*p,s.timeline,events,kind==1290||kind==309||kind==946):!events);
 }
 }

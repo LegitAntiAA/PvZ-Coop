@@ -651,6 +651,7 @@ const FusionRecipe kRecipes[] =
     {908, 0, 987}, // Fusion4.1 source acquisition
     {908, 1, 929}, // SnowGatlingPuff + SunFlower -> SunGatlingPuff
     {909, 22, 920}, // UltimateStar + Blower -> UltimateBlover
+    {910, 20, 949}, // Fusion4.1 source acquisition
     {911, 2, 922}, // UltimatePumpkin + CherryBomb -> CherryUltimatePumpkin
     {913, 4, 925}, // UltimateTallNut + PotatoMine -> UltimatePotatoNut
     {916, 32, 923}, // EmeraldUmbrella + Melonpult -> RedEmeraldUmbrella
@@ -662,12 +663,14 @@ const FusionRecipe kRecipes[] =
     {922, 21, 911}, // CherryUltimatePumpkin + Cactus -> UltimatePumpkin
     {923, 26, 916}, // RedEmeraldUmbrella + Cabbagepult -> EmeraldUmbrella
     {925, 1027, 913}, // UltimatePotatoNut + TallNut -> UltimateTallNut
+    {927, 1109, 946}, // Fusion4.1 source acquisition
     {928, 11, 5006}, // Fusion4.1 source acquisition
     {928, 31, 938}, // SuperHypnoDoom + Marigold -> GoldHypnoDoom
     {929, 10, 908}, // SunGatlingPuff + IceShroom -> SnowGatlingPuff
     {930, 0, 907}, // GatlingDoomScaredy + Peashooter -> DoomGatling
     {930, 11, 972}, // Fusion4.1 source acquisition
     {931, 1060, 906}, // ObsidianWallNut + SpikeRock -> ObsidianSpike
+    {932, 20, 982}, // Fusion4.1 source acquisition
     {933, 7, 904}, // UltimateCactus + FumeShroom -> UltimateFume
     {935, 23, 935}, // Fusion4.1 source acquisition
     {938, 8, 928}, // Fusion4.1 source acquisition

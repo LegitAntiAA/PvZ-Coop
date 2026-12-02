@@ -11,6 +11,7 @@ namespace LawnFusion
 struct NativeSourceGraph313Snapshot
 {
     uint8_t layerCount=0;
+    int32_t sourceSignedBodyLoop53=0; // Actual signed body R loop, Source53-only.
     std::array<FusionSourceGraph313View,3> layers{};
     std::array<LawnNet::NetZombieAnimState,2> auxiliary{};
 };
@@ -26,6 +27,7 @@ inline bool Native313GraphLayerZero(const FusionSourceGraph313View& v)
 inline bool Native313GraphViewValid(uint16_t kind,const NativeSourceGraph313Snapshot& v)
 {
     const auto* graph=FindFusionSourceGraph313(kind);
+    if(kind!=53&&v.sourceSignedBodyLoop53)return false;
     if(kind==1) return graph&&v.layerCount==2&&Native313GraphLayerZero(v.layers[0])&&
         FusionSourceGraph313ViewValid(*graph,1,v.layers[1])&&v.layers[1].state==graph->layers[1].defaultState&&
         v.layers[1].outgoing==v.layers[1].state&&v.layers[1].fadeDuration==0&&
@@ -35,6 +37,10 @@ inline bool Native313GraphViewValid(uint16_t kind,const NativeSourceGraph313Snap
         if(layer<v.layerCount?!FusionSourceGraph313ViewValid(*graph,layer,v.layers[layer]):!Native313GraphLayerZero(v.layers[layer]))return false;
     for(uint8_t aux=0;aux<2;++aux)
         if(aux+1<v.layerCount?!Native313AnimationViewValid(v.auxiliary[aux]):!Native313AnimationZero(v.auxiliary[aux]))return false;
+    if(kind==53){
+        if(!FusionUsesSource41Zombie(53)||!graph->signedPlayback41||v.layerCount!=1||v.layers[0].fadeNormalized)return false;
+        if(!graph->states[v.layers[0].state].signedLoop41&&v.sourceSignedBodyLoop53)return false;
+    }
     return true;
 }
 inline bool Native313WaterViewValid(uint16_t kind,const FusionWaterZombie313View& v)

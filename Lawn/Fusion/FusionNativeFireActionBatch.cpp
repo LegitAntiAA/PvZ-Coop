@@ -787,7 +787,7 @@ void ApplyNativeSourceCaltropKnockBack41(Zombie* z,float distance){if(z&&!z->mDe
 namespace {
 bool SourceKnockBackNonzeroReasonNoop41(const NativePoisonRecipient41&key,Zombie*z)
 {
- // Actual virtual79 reason1/2 share every override: RET table; Legion status27 RET;
+ // Actual virtual79 reasons1/2/3 share every override: RET table; Legion status27 RET;
  // Armed state1 RET. MachineNut/Loon reason1 forwards base without the
  // separate reason0 originSpeed write. BlackFlag's /5 is in the shared core.
  return FusionSourceKnockBackEmpty41(key.kind)||NativeGarg41KnockBackNoop(z)||
@@ -798,7 +798,7 @@ bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key)
 {return CanApplyNativeSourceKnockBackAllocated41(key,1);}
 bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,uint8_t reason)
 {
- if(reason!=1&&reason!=2)return false;
+ if(reason!=1&&reason!=2&&reason!=3)return false;
  auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind))return false;
  if(SourceKnockBackNonzeroReasonNoop41(key,z))return true;
  float x=0,y=0;return QueryNativeSourceZombieShadowAllocated41(key,x,y);
@@ -807,7 +807,7 @@ bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,flo
 {return ApplyNativeSourceKnockBackAllocated41(key,distance,1);}
 bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,float distance,uint8_t reason)
 {
- if(reason!=1&&reason!=2)return false;
+ if(reason!=1&&reason!=2&&reason!=3)return false;
  if(!std::isfinite(distance))return false;auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind))return false;
  if(SourceKnockBackNonzeroReasonNoop41(key,z))return true;
  float x=0,y=0;if(!QueryNativeSourceZombieShadowAllocated41(key,x,y)||(z=ResolveNativePoisonRecipient41(key))==nullptr)return false;

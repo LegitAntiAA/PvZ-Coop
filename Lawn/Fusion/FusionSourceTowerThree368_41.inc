@@ -38,7 +38,7 @@ Zombie* TowerThree368DetectFirst41(Plant*p)
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*zd=GetNativeSourceZombieData(z);
   if(!z||!zd||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||!Tower41CheckZombie(p,z))continue;
   std::array<MiasmaPoint41,8> shape;uint8_t count=0;bool enabled=false;
-  if(!QueryNativeMiasmaRootCollider41(z,shape,count,enabled)||!enabled||count<3)continue;
+  if(!QueryNativeSourceRawRootCollider41(z,shape,count,enabled)||!enabled||count<3)continue;
   for(unsigned i=0;i<count;++i){shape[i].x=(shape[i].x-x)/float(kFusionBasePixelsX);shape[i].y=-(shape[i].y-y)/float(GetNativeFusionPixelsY(p->mBoard));}
   // DetectFirstZombie's actual ray direction is Vector2.right, including a
   // left-facing plant. The virtual CheckZombie still uses actual towards.

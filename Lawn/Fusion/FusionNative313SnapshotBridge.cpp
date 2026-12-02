@@ -162,6 +162,7 @@ bool CaptureNative313(const Zombie* z,Native313Snapshot& out,std::string* error)
         const auto* g=GetNativeSourceGraph313(z);const auto* def=FindFusionSourceGraph313(d->kind);
         if(!g||!def||!g->initialized||g->failed||g->localUID!=uid)return Reject("313 graph capture state unavailable",error);
         v.graph.emplace();v.graph->layerCount=def->layerCount;
+        if(d->kind==53){const auto* body=LiveClock(z->mBoard,uint32_t(z->mBodyReanimID));if(!body)return Reject("Source53 actual signed body clock unavailable",error);v.graph->sourceSignedBodyLoop53=body->mLoopCount;}
         for(uint8_t n=0;n<def->layerCount;++n){v.graph->layers[n]=g->layers[n];if(n&&!CaptureClock(LiveClock(z->mBoard,g->auxiliaryUIDs[n-1]),v.graph->auxiliary[n-1]))return Reject("313 graph capture auxiliary unavailable",error);}
     }
     LawnNet::NetZombieAnimState body;
@@ -258,6 +259,9 @@ bool AdoptNative313(Zombie* z,const Native313Snapshot& v,std::string* error)
         }
         else {NativeExtendedZombie313State state;static_cast<FusionExtendedZombie313View&>(state)=*v.extended;state.initialized=true;c->extendedZombies313[uid]=std::move(state);}
     }
+    // The ordinary U8 loop counter remains its legacy presentation projection.
+    // Source53 adopts the full signed canonical value after that body state.
+    if(kind==53&&v.graph)body->mLoopCount=v.graph->sourceSignedBodyLoop53;
     if(error)error->clear();return true;
 }
 }

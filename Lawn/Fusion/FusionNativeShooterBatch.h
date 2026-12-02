@@ -171,3 +171,9 @@ namespace LawnFusion {void ResumeNativeSourceSniperGatling309_41(Board*,const So
 bool GetNativeSourceSniperLeaves41SecondaryPose(const Plant*,SourceAttackTimelinePose41&);}
 
 namespace LawnFusion {struct NativePlantData;void CaptureNativeSourceSniperLeaves41Target(const Plant*,NativePlantData&);}
+
+namespace LawnFusion {
+void RemoveNativeSourceBigSniper946Lines41(Plant*);
+bool CanAimNativeSourceBigSniper946_41(const Plant*);
+bool AimNativeSourceBigSniper946_41(Plant*,int column,int row);
+}

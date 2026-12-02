@@ -29,6 +29,7 @@
 #include "Fusion/FusionNativeSourceLifecycle313.h"
 #include "Fusion/FusionNativeFleet5_41.h"
 #include "Fusion/FusionNativeRemaining6_41.h"
+#include "Fusion/FusionNativeLevitation53_41.h"
 #include "Fusion/FusionNativeSourceClock313.h"
 #include "Fusion/FusionSourceZombieTypes313.h"
 #include "Fusion/FusionAnimation.h"
@@ -5737,6 +5738,7 @@ void Zombie::UpdateZombieDog() {
 //0x52B280
 void Zombie::CheckForBoardEdge()
 {
+    if(LawnFusion::HandleNativeLevitation53Edge41(this))return;
     if(LawnFusion::NativeRemaining6OverRange41(this))return;
     if(LawnFusion::HandleNativeSourceSummonedHorse232Edge41(this))return;
     if(LawnFusion::HandleNativeReturningPaper59BoardEdge(this))return;

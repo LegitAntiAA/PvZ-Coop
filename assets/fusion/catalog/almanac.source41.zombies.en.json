@@ -429,6 +429,13 @@
       "sourceFieldsSha256": "63c5dcc93c23d85f160710b8ce8d570bba5f0110d96c8bdf30e92dc1c411a89d"
     },
     {
+      "id": 53,
+      "name": "Frost Legion Freezer Disc",
+      "introduce": "<align=left><color=black>Before every liftoff, the crew of the Freezer Disc spends half an hour clearing snow and ice — and dragging out the Snowfurs hiding in the corners. \"Getting this frozen lump off the ground eats up a ridiculous amount of fuel,\" the pilot grumbles.</color>",
+      "info": "It's snowing! This chilly guest drifts in with flurries, freezes plants, and leaves with backup.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Blover. Creates snowflakes while moving, freezing plants below. Slows down over time — when speed reaches zero, reverses direction. Upon exit, summons a Frost Legion Squad: one each of Shieldbearer, Snowball Launcher, and Trident Thrower Zombies.</color>",
+      "sourceFieldsSha256": "8ae8fc3d0f97648b8d433db53543934163b7419f65e6219dcdf8fd478e4720c0"
+    },
+    {
       "id": 54,
       "name": "Dummy Zombie",
       "introduce": "<align=left><color=black>I cannot die.</color>",

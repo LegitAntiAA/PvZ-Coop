@@ -7,7 +7,7 @@ namespace LawnFusion
 // Indices are local to the genuine source kind; no source paths on the wire.
 enum class FusionSourceGraph313Param:uint8_t {Speed,Attacking,JumpSpeed,Shooting,Wait,Die,Throw,Fall,Landing,Crash,Walk2,Shake,Walk,Ladder,LoseLadder,LadderOver,Back,Jump,JumpOver,Steal,IdleToWalk,LosePaper,Shoot,Shoot2,Stop,Rise,Surprise,Pop,Fly,BossSpawn1,BossSpawn2,BossSpawn3,BossSpawn4,BossSpawn5,BossStomp1,BossStomp2,BossStomp3,BossStomp4,BossAttack1,BossAttack2,BossAttack3,BossAttack4,BossAttack5,BossHeadEnter,BossHeadLeave,BossRv,BossBungi,BossDrive,BossDriverDie,QuickMove,JacksonPoint363,Rebound,LoseShield,Moving41,GargSkill41,PlantAttack41,PlantGrow41,FakeDie41,HorseRun41,HorseFlag41,HorseSummon41,HorseCharge41,HorseFlag3_41,HorseBigSummon41,SnowShoot3_41,SwordSkill41,SwordTo2_41,SwordTo3_41,SwordDragon41,PlantSuper41,PlantKnockback41,PlantBackToIdle41,ChomperBite13541,PlantGather41,PlantJump41,PlantUnderAttack41,PlantNotUnderAttack41,RandomInWater41,PlantRise41,PlantDown41,PlantBite41,PlantChompBack41,PlantSwallow41,PlantThreeShooting41,Count};
 enum class FusionSourceGraph313Event:uint8_t {Throw,Crash,DieSound,FallSound,Destroy,Bite,StartLand,Land,FallComplete,Particle,Bomb,ReplaceBomb,Shoot,JumpFail,LandSound,SetLadder,BigJump,Catch,Angry,AngrySound,Shoot2,Status6,ChangeStatus=FallComplete,Pop=22,FootballThrowExit=23,SpiderRaised=24,BossSpawn=25,BossBungi,BossCrash,BossRv,BossPutBall,BossFootSound,BossDriverDie,BossDieOver,BossDieExplode,BossRemoveDebuff,BossMachineSound2,BossIdleEnter,BossHeadEnterExit,BossHeadAttackExit,BossHeadLeaveEnter,BossHeadLeaveExit,BossRvEnter,BossRvExit,StartQuickMove,QuickMoveOver,JacksonTurn363,JacksonSummon363,AnimRebound,EternalEnterMoving41,HorseFlagUp41,HorseMountGone41,HorseRevive41,GargCrash2_41,GargInWater41,GargRise41,GargStartBigger41,GargEndBigger41,BoatPopOver41,PlantAnimShoot41,PlantAnimShoot2_41,PlantShoot2_41,PlantStartShooting41,PlantEndShooting41,
-    PlantEnableParticle41,PlantAttackZombie41,PlantAttack2_41,PlantAttack3_41,PlantDisableParticle41,DolphinLanding24941,PlantAnimAttack41,LegionExplode41,LegionDefaultExit41,HorseDefault41,HorseBigSummon41,HorseCharge1_41,HorseCharge2_41,HorseChargeSound41,HorseFlag3_41,HorseJumpStart41,HorseJumpEnd41,SnowGetSword22841,SnowShoot1_22841,SnowShoot2_22841,SnowShoot3_22841,SwordHammer24441,HorseEndAction41,SwordDefault24441,PlantShoot1_41,PlantAnimSuperShoot41,PlantAnimKnockBack41,PlantDefaultStatus41,ChomperBite13541,FootballCloud26041,FootballFlag26041,FootballJump26041,RemainingDefault6_41,PlantStartJump41,PlantAnimCrash41,PlantStartRise41,PlantRiseOver41,PlantChompBite41,PlantToChew41,PlantPotatoRaised41,PlantPotatoRising41};
+    PlantEnableParticle41,PlantAttackZombie41,PlantAttack2_41,PlantAttack3_41,PlantDisableParticle41,DolphinLanding24941,PlantAnimAttack41,LegionExplode41,LegionDefaultExit41,HorseDefault41,HorseBigSummon41,HorseCharge1_41,HorseCharge2_41,HorseChargeSound41,HorseFlag3_41,HorseJumpStart41,HorseJumpEnd41,SnowGetSword22841,SnowShoot1_22841,SnowShoot2_22841,SnowShoot3_22841,SwordHammer24441,HorseEndAction41,SwordDefault24441,PlantShoot1_41,PlantAnimSuperShoot41,PlantAnimKnockBack41,PlantDefaultStatus41,ChomperBite13541,FootballCloud26041,FootballFlag26041,FootballJump26041,RemainingDefault6_41,PlantStartJump41,PlantAnimCrash41,PlantStartRise41,PlantRiseOver41,PlantChompBite41,PlantToChew41,PlantPotatoRaised41,PlantPotatoRising41,PlantRestShoots946_41,PlantFadeLine946_41,PlantAnimShoot2Start946_41,PlantAnimShoot2ing946_41};
 struct FusionSourceGraph313Condition {FusionSourceGraph313Param parameter;uint8_t mode;float threshold;};
 struct FusionSourceGraph313Edge
 {
@@ -23,12 +23,14 @@ struct FusionSourceGraph313State
     const FusionSourceGraph313Marker* markers;uint8_t markerCount;
     int16_t exitEvent; // -1 none; source-proven OnStateExit at outgoing fade completion.
     int16_t entryEvent=-1; // Tail default preserves every existing aggregate/table.
+    bool signedLoop41=false; // Exact markerless/edgeless source loop; default false.
 };
 struct FusionSourceGraph313Layer {uint8_t defaultState;const uint8_t* states;uint8_t stateCount;const FusionSourceGraph313Edge* any;uint8_t anyCount;bool additive;};
 struct FusionSourceGraph313
 {
     uint16_t kind;const FusionSourceGraph313State* states;uint8_t stateCount;
     const FusionSourceGraph313Layer* layers;uint8_t layerCount;
+    bool signedPlayback41=false; // Source53-only immutable graph capability.
 };
 const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind);
 bool FusionSourceGraph313OwnsState(const FusionSourceGraph313&,uint8_t layer,uint8_t state);
@@ -68,7 +70,7 @@ struct FusionSourceGraph313View
     bool fadeNormalized=false; // Normalized: elapsed/duration are outgoing clip seconds.
 };
 bool FusionSourceGraph313ViewValid(const FusionSourceGraph313&,uint8_t layer,const FusionSourceGraph313View&);
-struct FusionSourceGraph313Cursor {uint32_t loop=0;float seconds=0;};
+struct FusionSourceGraph313Cursor {int64_t loop=0;float seconds=0;}; // HOST actual signed native loop, not wire.
 bool FusionSourceGraph313CursorValid(const FusionSourceGraph313State&,FusionSourceGraph313Cursor);
 bool AdvanceFusionSourceGraph313(const FusionSourceGraph313State&,FusionSourceGraph313Cursor,float speedParameter,float dt,FusionSourceGraph313Cursor&);
 // Selection preserves ordered AnyState then ordered outgoing state edges.

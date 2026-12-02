@@ -53,6 +53,7 @@
 #include <cmath>
 #include <limits>
 #include <set>
+#include <utility>
 #include "type_traits"
 
 namespace LawnFusion
@@ -188,6 +189,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);
     io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
     io.F32(v.sourceJalaPuffShield41.x);io.F32(v.sourceJalaPuffShield41.y);io.U8(v.sourceJalaPuffShield41.row);io.Bool(v.sourceJalaPuffShield41.bound);
+    io.I32(v.sourceManualDisableCount41);if(v.sourceManualDisableCount41<0){io.valid=false;return;}
     if(v.disable363.size()>65535){io.valid=false;return;}
     uint16_t disableCount363=uint16_t(v.disable363.size());io.U16(disableCount363);
     if(!io.valid)return;
@@ -412,7 +414,7 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.F32(v.submarineShootSeconds311);io.Bool(v.submarineShooting311);
     io.Bool(v.vehicleStopped);io.Bool(v.sourcePaperReturning59);io.Bool(v.sourceSpeedAura41);io.U8(v.sourceTowards41);
     io.Bool(v.beforeDying);io.Bool(v.sourceLoveEffect41);io.U8(v.sourceFireFlyCount41);
-    io.I32(v.sourceLevel41);io.I32(v.sourceStatusLevel);io.I32(v.sourceKelpTimes41);io.F32(v.sourceKelpRemaining41);io.F32(v.sourceAirCrashCount41);io.I32(v.sourceEndoflameBlocks41);if(v.kind==261)io.Bool(v.sourceJacksonHeadFlip26141);
+    io.I32(v.sourceLevel41);io.I32(v.sourceStatusLevel);io.I32(v.sourceKelpTimes41);io.F32(v.sourceKelpRemaining41);io.F32(v.sourceAirCrashCount41);io.I32(v.sourceEndoflameBlocks41);if(v.kind==261)io.Bool(v.sourceJacksonHeadFlip26141);if(v.kind==53)io.Bool(v.sourceDisablePlant53Stopped41);
     uint8_t layer=static_cast<uint8_t>(v.collisionLayer41);io.U8(layer);v.collisionLayer41=static_cast<MiasmaSourceLayer41>(layer);if(!MiasmaSourceLayerValid41(v.collisionLayer41))io.valid=false;
     io.U8(v.sourceFirstArmorType41);io.U8(v.sourceSecondArmorType41);
     io.Bool(v.sourceFirstArmorPresent41);io.Bool(v.sourceSecondArmorPresent41);
@@ -613,6 +615,25 @@ template <typename T> void Vector(Reader& io, std::vector<T>& v, size_t maximum)
     if (!io.valid || count > maximum) { io.valid = false; return; }
     v.resize(count); for (auto& item : v) Fields(io, item);
 }
+template<class IO>void SourceGraphVector53(IO& io,std::vector<NativeSnapshotRecord<NativeSourceGraph313Snapshot>>& records,
+    const std::vector<NativeSnapshotRecord<NativeSourceZombieData>>& sources)
+{
+    std::vector<std::pair<uint16_t,uint16_t>> kinds;kinds.reserve(sources.size());
+    for(const auto& source:sources)kinds.emplace_back(source.id,source.data.kind);
+    std::sort(kinds.begin(),kinds.end());
+    for(size_t n=1;n<kinds.size();++n)if(kinds[n-1].first==kinds[n].first){io.valid=false;return;}
+    uint16_t count=0;
+    if constexpr(std::is_same_v<IO,Writer>){if(records.size()>1024){io.valid=false;return;}count=uint16_t(records.size());}
+    io.U16(count);if(!io.valid||count>1024){io.valid=false;return;}
+    if constexpr(std::is_same_v<IO,Reader>)records.resize(count);
+    for(auto& record:records){
+        io.U16(record.id);Fields(io,record.data);if(!io.valid)return;
+        const auto kind=std::lower_bound(kinds.begin(),kinds.end(),std::pair<uint16_t,uint16_t>{record.id,0});
+        if(kind==kinds.end()||kind->first!=record.id){io.valid=false;return;}
+        if(kind->second==53)io.I32(record.data.sourceSignedBodyLoop53);
+        else if(record.data.sourceSignedBodyLoop53){io.valid=false;return;}
+    }
+}
 template <typename T> bool UniqueIds(const std::vector<NativeSnapshotRecord<T>>& v, size_t maximum)
 {
     if (v.size() > maximum) return false;
@@ -690,6 +711,7 @@ bool ValidNativeAncestry(const NativePlantData& data,bool magicUpgrade)
 {
     if(data.crushFlags366>3||!std::isfinite(data.crushShadowX366)||!std::isfinite(data.crushShadowY366)||std::abs(data.crushShadowX366)>4096||std::abs(data.crushShadowY366)>4096||(!(data.crushFlags366&2)&&(data.crushShadowX366||data.crushShadowY366)))return false;
     if(FusionUsesSource41Plant(data.kind)&&data.kind==1464&&(data.crushFlags366>1||data.crushShadowX366||data.crushShadowY366))return false;
+    if(data.sourceManualDisableCount41<0)return false;
     if(!FusionPlantDisable363ViewValid(data.disable363)||(!data.disable363.empty()&&FusionSourcePlantDisable363Immune(data.kind)))return false;
     if(data.ultimateMelonPot370&&data.kind!=914)return false;
     // A recipe can produce a base kind (e.g. Puff + Scaredy produces Puff).
@@ -920,7 +942,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&FindSourceSniperLeaves41Profile(v.kind)){
             if(!v.sourceAttack41.timeline.ready||!SourceSniperLeaves41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
                !SourceSniperLeaves41FieldsValid(v.kind,true,v.sourceSniperLeaves41)||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||(v.kind==309?bool(v.waterTargetId)!=bool(v.waterTargetToken):v.waterTargetId||v.waterTargetToken)||
-               (v.kind==1290?(v.batchMode!=0&&v.batchMode!=25):v.batchMode!=0))return false;
+               (v.kind==946?(v.batchMode!=8&&v.batchMode!=28):v.kind==1290?(v.batchMode!=0&&v.batchMode!=25):v.batchMode!=0))return false;
+            if(v.kind==946&&!SourceSniperLeaves946SecondaryValid41(v.sourceSniperLeaves41.secondary,v.sourceSniperLeaves41.secondaryEvents))return false;
             if(v.kind==309){
                 if(!SourceSniperLeaves309SecondaryValid41(v.sourceSniperLeaves41.secondary,v.sourceSniperLeaves41.secondaryEvents))return false;
                 if(v.waterTargetId&&!std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&z){return z.id==v.waterTargetId&&z.data==v.waterTargetToken;}))return false;
@@ -1168,7 +1191,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.plants)
     {
         const auto& data=record.data;
-        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind))&&(data.kind!=357||target.data.kind==357);}))return false;
+        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind))&&(data.kind!=357||target.data.kind==357)&&(data.kind!=946||target.data.kind==949||target.data.kind==982);}))return false;
         if(data.sourceFollowPlant41.id&&(!SourceGatlingBaby1471HostKind41(data.kind)||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceFollowPlant41.id&&target.data.instanceToken==data.sourceFollowPlant41.token&&target.data.kind==1471&&FusionUsesSource41Plant(1471); })))return false;
         if(data.sourceJalapuff41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& owner){return owner.id==data.sourceJalapuff41.id&&owner.data.instanceToken==data.sourceJalapuff41.token&&owner.data.kind==990&&FusionUsesSource41Plant(990);}))return false;
     }
@@ -1480,7 +1503,7 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer,copy.worldRemainder269Aux);Vector(writer,copy.worldRemainder269Shots);
     Vector(writer,copy.wheatPlants269);
     Vector(writer,copy.dayZombies273);Vector(writer,copy.nightZombies281);Vector(writer,copy.jackboxZombies300);
-    Vector(writer,copy.sourceGraphs313);Vector(writer,copy.waterZombies313);Vector(writer,copy.heavyZombies313);Vector(writer,copy.extendedZombies313);
+    SourceGraphVector53(writer,copy.sourceGraphs313,copy.sourceZombies);Vector(writer,copy.waterZombies313);Vector(writer,copy.heavyZombies313);Vector(writer,copy.extendedZombies313);
     Vector(writer,copy.sourceObstacles313);Vector(writer,copy.capturedPlants314);
     writer.F32(copy.sourceGoldDropPoints41);writer.I32(copy.sourceGoldCurseDueWave41);writer.I32(copy.sourceGoldCurseLeaderWave41);writer.I32(copy.sourceGoldCurseRewardWave41);writer.I32(copy.sourceGoldSpCurseDueWave41);writer.I32(copy.sourceGoldSpCurseRewardWave41);
     writer.F32(copy.sourcePoints);writer.I32(copy.extendedBoard313.ultimateCount);writer.I32(copy.extendedBoard313.ultimateFootballDrownCount);writer.F32(copy.extendedBoard313.punishTime);
@@ -1561,7 +1584,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Vector(reader,decoded.worldRemainder269Aux,1024);Vector(reader,decoded.worldRemainder269Shots,1024);
     Vector(reader,decoded.wheatPlants269,1024);
     Vector(reader,decoded.dayZombies273,1024);Vector(reader,decoded.nightZombies281,1024);Vector(reader,decoded.jackboxZombies300,1024);
-    Vector(reader,decoded.sourceGraphs313,1024);Vector(reader,decoded.waterZombies313,1024);Vector(reader,decoded.heavyZombies313,1024);Vector(reader,decoded.extendedZombies313,1024);
+    SourceGraphVector53(reader,decoded.sourceGraphs313,decoded.sourceZombies);Vector(reader,decoded.waterZombies313,1024);Vector(reader,decoded.heavyZombies313,1024);Vector(reader,decoded.extendedZombies313,1024);
     Vector(reader,decoded.sourceObstacles313,1024);Vector(reader,decoded.capturedPlants314,1024);
     reader.F32(decoded.sourceGoldDropPoints41);reader.I32(decoded.sourceGoldCurseDueWave41);reader.I32(decoded.sourceGoldCurseLeaderWave41);reader.I32(decoded.sourceGoldCurseRewardWave41);reader.I32(decoded.sourceGoldSpCurseDueWave41);reader.I32(decoded.sourceGoldSpCurseRewardWave41);
     reader.F32(decoded.sourcePoints);reader.I32(decoded.extendedBoard313.ultimateCount);reader.I32(decoded.extendedBoard313.ultimateFootballDrownCount);reader.F32(decoded.extendedBoard313.punishTime);

@@ -12,7 +12,7 @@ Plant* TowerFivePlant41(Plant*p,FusionWorld269Reference ref)
 bool TowerFiveBox41(Zombie*z,float x,float y,float width,float height)
 {
  std::array<MiasmaPoint41,8> v;uint8_t count=0;bool on=false;
- if(!QueryNativeMiasmaRootCollider41(z,v,count,on)||!on)return false;
+ if(!QueryNativeSourceRawRootCollider41(z,v,count,on)||!on)return false;
  const float hx=width*.5f*float(kFusionBasePixelsX),hy=height*.5f*float(GetNativeFusionPixelsY(z->mBoard));
  const MiasmaPoint41 box[]={{x-hx,y-hy},{x+hx,y-hy},{x+hx,y+hy},{x-hx,y+hy}};
  return SourceMine41PolygonsTouch(box,{v.data(),count});

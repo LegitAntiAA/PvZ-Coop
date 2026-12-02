@@ -15,6 +15,7 @@
 #include "FusionNativeDriver363.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNativeExtendedZombie313.h"
+#include "FusionNativeLevitation53_41.h"
 #include "FusionNativeGroundShooter343.h"
 #include "FusionNativeSnowZombie363.h"
 #include "FusionNativeExtendedZombie347.h"
@@ -52,7 +53,7 @@ bool Refresh(Run& r)
 bool Fail(Run& r,const char* why)
 {if(Refresh(r))r.s->failed=true;if(r.app->mBoard==r.board)r.h.failed(r.board,why);return false;}
 bool Input(Run& r,NativeExtendedZombie313Input& i)
-{return r.h.input(r.z,i)&&std::isfinite(i.sourceSpeed)&&i.sourceSpeed>=0&&std::isfinite(i.sourceRootX)&&std::isfinite(i.sourceRootY)&&std::isfinite(i.sourceAxisX)&&std::isfinite(i.sourceAxisY)&&std::isfinite(i.sourceShadowX)&&std::isfinite(i.sourceShadowY)&&std::isfinite(i.landY);}
+{return r.h.input(r.z,i)&&std::isfinite(i.sourceSpeed)&&(i.sourceSpeed>=0||(r.kind==53&&FusionUsesSource41Zombie(53)))&&std::isfinite(i.sourceRootX)&&std::isfinite(i.sourceRootY)&&std::isfinite(i.sourceAxisX)&&std::isfinite(i.sourceAxisY)&&std::isfinite(i.sourceShadowX)&&std::isfinite(i.sourceShadowY)&&std::isfinite(i.landY);}
 bool Preflight(Run& r,NativeExtendedZombie313Operation op)
 {std::string error;return r.h.preflight(r.z,op,&error);}
 bool PlantLive(Plant* p){return p&&!p->mDead&&!p->mSquished&&p->mIsOnBoard&&p->mPlantHealth>0&&GetNativePlantData(p);}
@@ -292,6 +293,7 @@ bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const N
 }
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,const NativeExtendedZombie313Hooks& h)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==53&&FusionUsesSource41Zombie(53)){if(!ApplyNativeLevitation53Body41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==135||d->kind==260||d->kind==261)){if(!ApplyNativeRemaining6Body41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==226||d->kind==243||d->kind==255)){if(!ApplyNativeFleetBody41(z,damage))s.failed=true;return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==244&&FusionUsesSource41Zombie(244)){if(!ApplyNativeSword244Body41(z,damage))s.failed=true;return true;}

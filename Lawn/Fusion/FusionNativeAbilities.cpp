@@ -40,6 +40,7 @@
 #include "FusionNativeUmbrellaBatch.h"
 #include "FusionNativeWaterPlants267.h"
 #include "FusionNativeSeaLantern267.h"
+#include "FusionNativeLantern41.h"
 #include "FusionNativeCannon268.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeChomper268.h"
@@ -94,6 +95,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
     if(IsNativeSourceThreeSpike41(plant)){InitializeNativeSourceThreeSpike41(plant);return;}
+    if(IsNativeSourceLanternController41(plant)){(void)UpdateNativeSourceLanternController41(plant);return;}
     if(IsNativeSourceShooterController41(plant)){
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient())InitializeNativeShooterBatch(plant);
         return;
@@ -306,6 +308,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePlantCurse41(plant))return;
     UpdateNativePlantDamage41Timers(plant);
     UpdateNativeSourcePlantWet41(plant);
+    (void)UpdateNativeSourcePlantLight31641(plant); // Actual Plant.Update cache, before derived Active gates.
     UpdateNativeSourceCaltropWaterSpeed41(plant);
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind)){
         if(!plant->mDead&&!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!plant->mBoard->mPaused&&plant->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(plant)->idleSeconds+=.01f;

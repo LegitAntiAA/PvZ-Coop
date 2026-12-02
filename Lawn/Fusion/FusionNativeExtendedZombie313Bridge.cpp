@@ -1,4 +1,5 @@
 #include "FusionNativeFleet5_41.h"
+#include "FusionNativeLevitation53_41.h"
 #include "FusionNativeRemaining6_41.h"
 #include "FusionNativeUltimateHorse41.h"
 #include "FusionSourcePortalCornHole41Rules.h"
@@ -181,7 +182,7 @@ bool Input(Zombie* z,NativeExtendedZombie313Input& out)
     // Ordinary source worlds: no IZE/Eve/Travel/script variants are admitted.
     i.playMachineSound=true;i.alternateMachineSound=false;
     if((d->kind==26||FusionExtendedZombie347Kind(d->kind))&&!ReadNativeSourceStatusLevel313(z,i.sourceStatusLevel))return false;
-    out=i;return std::isfinite(i.sourceSpeed)&&i.sourceSpeed>=0;
+    out=i;return std::isfinite(i.sourceSpeed)&&(i.sourceSpeed>=0||(d->kind==53&&FusionUsesSource41Zombie(53)));
 }
 bool NativeBox(Zombie* z,const FusionAnimationBoxCollider303& source,Sexy::Rect& out)
 {
@@ -354,7 +355,7 @@ NativeExtendedZombie313State* EditNativeExtendedZombie313(Zombie* z,bool create)
 const NativeExtendedZombie313State* GetNativeExtendedZombie313(const Zombie* z){return EditNativeExtendedZombie313(const_cast<Zombie*>(z));}
 const NativeExtendedZombie313Hooks& GetNativeExtendedZombie313Hooks()
 {
-    static const NativeExtendedZombie313Hooks h=[](){NativeExtendedZombie313Hooks h;h.stateFor=[](Zombie* z){return EditNativeExtendedZombie313(z);};h.graph.stateFor=Graph;h.graph.clock=Clock;h.graph.parameters=GraphParameters;h.graph.parametersForLayer361=NativeRemaining6Parameters41;h.graph.usesLayerParameters41=NativeRemaining6OwnLayerParameters41;h.graph.layerActive366=NativeRemaining6LayerActive41;h.graph.preflightEvent=EventPreflight;h.graph.event=GraphEvent;h.graph.rootDelta=RootDelta;h.graph.moveRootDelta=MoveRoot;h.graph.nullExitReady=NullExit;h.graph.failed=Failed;h.graph.projectAnimatorRootX41=[](Zombie*z,double authored,double&worldX){const auto*s=GetNativeExtendedZombie313(z);if(!s||!std::isfinite(authored)||!std::isfinite(z->mScaleZombie))return false;worldX=authored*z->mScaleZombie*(s->rootFlip?-1:1);return std::isfinite(worldX);};h.input=Input;h.randomInt=[](Board*,int a,int b){return RandRangeInt(a,b-1);};h.randomFloat=[](Board*,float a,float b){return RandRangeFloat(a,b);};h.preflight=Preflight;h.contacts=Contacts;h.bodyContacts=BodyContacts;h.eatContact=EatContact;h.baseContact=BaseContact;h.baseBite=Bite;h.plantTraits=Traits;h.setVelocity=Velocity;h.translateRoot=Translate;h.sourceNode=SourceNode;
+    static const NativeExtendedZombie313Hooks h=[](){NativeExtendedZombie313Hooks h;h.stateFor=[](Zombie* z){return EditNativeExtendedZombie313(z);};h.graph.stateFor=Graph;h.graph.clock=Clock;h.graph.parameters=GraphParameters;h.graph.parametersForLayer361=NativeRemaining6Parameters41;h.graph.usesLayerParameters41=NativeRemaining6OwnLayerParameters41;h.graph.animatorMoveCompleted41=NativeLevitation53AnimatorMove41;h.graph.layerActive366=NativeRemaining6LayerActive41;h.graph.preflightEvent=EventPreflight;h.graph.event=GraphEvent;h.graph.rootDelta=RootDelta;h.graph.moveRootDelta=MoveRoot;h.graph.nullExitReady=NullExit;h.graph.failed=Failed;h.graph.projectAnimatorRootX41=[](Zombie*z,double authored,double&worldX){const auto*s=GetNativeExtendedZombie313(z);if(!s||!std::isfinite(authored)||!std::isfinite(z->mScaleZombie))return false;worldX=authored*z->mScaleZombie*(s->rootFlip?-1:1);return std::isfinite(worldX);};h.input=Input;h.randomInt=[](Board*,int a,int b){return RandRangeInt(a,b-1);};h.randomFloat=[](Board*,float a,float b){return RandRangeFloat(a,b);};h.preflight=Preflight;h.contacts=Contacts;h.bodyContacts=BodyContacts;h.eatContact=EatContact;h.baseContact=BaseContact;h.baseBite=Bite;h.plantTraits=Traits;h.setVelocity=Velocity;h.translateRoot=Translate;h.sourceNode=SourceNode;
     h.spawn=[](Zombie* z,uint16_t kind,float x,bool mc){float land=0;if(!NativeSourceRowLandY313(z->mBoard,x,z->mRow,land))return static_cast<Zombie*>(nullptr);return SpawnNativeExtendedZombieAtAxis313(z->mBoard,kind,z->mRow,x,land,mc);};h.placeRoot=RootPlace;h.transferThrowStatus=Transfer;h.alignShadow=Align;h.adjustImpFlyNode=ImpNode;h.changeRow=BeginNativeSourceRowDuration313;h.crush=Crush;h.plantDamage=PlantDamage;h.zombieDamage=[](Zombie* z,int t,int n){return ApplyNativeSourceTypedDamage313(z,t,n,false);};h.projectile=Ball;h.kirovBomb=Bomb;h.kirovCrash=KirovCrash;h.machineDeath=MachineDeath;h.ironMindControl=IronMC;h.ironHead=IronHead;h.armorFall=Armor;h.sourceBoard212=Board212;h.effect=Effect;h.sound=Sound;h.flash=Flash;h.shake=Shake;h.retire=Retire;h.failed=Failed;return h;}();return h;
 }
 bool EnsureNativeExtendedZombie313Resources(Board* b,uint16_t kind,std::string* e)

@@ -60,6 +60,7 @@
 #include "Fusion/FusionNativeUmbrellaBatch.h"
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSeaLantern267.h"
+#include "Fusion/FusionNativeLantern41.h"
 #include "Fusion/FusionNativeCannon268.h"
 #include "Fusion/FusionNativeWater268.h"
 #include "Fusion/FusionNativeChomper268.h"
@@ -3224,6 +3225,7 @@ void Plant::UpdateAbilities()
         LawnFusion::UpdateNativePlant(this);
         return;
     }
+    if(LawnFusion::IsNativeSourceLanternController41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceThreeSpike41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceShooterController41(this)){LawnFusion::UpdateNativePlant(this);return;}
     const auto* sourceWheat=LawnFusion::GetNativePlantData(this);

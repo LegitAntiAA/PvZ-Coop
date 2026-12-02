@@ -23,7 +23,7 @@ bool Tumble41Contact(Plant*p,Zombie*z,bool&hit)
 {
  hit=false;std::vector<FusionAnimationBoxCollider303>boxes;
  std::array<MiasmaPoint41,8>shape{};uint8_t count=0;bool enabled=false;
- if(!GetNativeSourcePlantRootBoxes41(p,boxes)||!QueryNativeMiasmaRootCollider41(z,shape,count,enabled))return false;
+ if(!GetNativeSourcePlantRootBoxes41(p,boxes)||!QueryNativeSourceRawRootCollider41(z,shape,count,enabled))return false;
  if(!enabled)return true;
  for(const auto&box:boxes){std::array<MiasmaPoint41,4>corners;
   for(unsigned i=0;i<4;++i)corners[i]={box.corners[i][0],box.corners[i][1]};
@@ -38,7 +38,7 @@ bool Tumble41SearchSide(Plant*p,float x,float y,int sign,bool&found)
  std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!Tumble41Enemy(p,z)||GetNativeSourceZombieData(z)->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
   std::array<MiasmaPoint41,8>shape{};uint8_t n=0;bool enabled=false;
-  if(!QueryNativeMiasmaRootCollider41(z,shape,n,enabled))return false;
+  if(!QueryNativeSourceRawRootCollider41(z,shape,n,enabled))return false;
   if(enabled&&SourceMine41PolygonsTouch(rect,{shape.data(),n})){found=true;break;}}
  return true;
 }
@@ -67,6 +67,13 @@ bool Tumble41Fixed(Plant*p)
 bool Tumble41Effect(Plant*p,uint16_t effect)
 {float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;
  (void)SpawnNativeSourceEffect269(p->mBoard,effect,x,y,p->mRenderOrder+1,true);LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(0,2)),.5f,1.f);return true;}
+bool Tumble41CircleRaw(Zombie*z,float x,float y,float radius,bool&hit)
+{
+ std::array<MiasmaPoint41,8>shape{};uint8_t n=0;bool enabled=false;hit=false;
+ if(!QueryNativeSourceRawRootCollider41(z,shape,n,enabled))return false;if(!enabled)return true;
+ for(unsigned i=0;i<n;++i){shape[i].x=float((shape[i].x-x)/kFusionBasePixelsX);shape[i].y=float((shape[i].y-y)/GetNativeFusionPixelsY(z->mBoard));}
+ return TryMiasmaCirclePolygon41(0,0,radius,{shape.data(),n},hit);
+}
 bool Tumble41ParentAttack(const NativePlant41Key&key,const NativePoisonRecipient41&recipient)
 {
  auto*p=Tumble41Resolve(key,false);auto*z=ResolveNativePoisonRecipient41(recipient);if(!p||!z)return true;
@@ -99,7 +106,7 @@ bool Tumble41Attack(Plant*p,Zombie*z)
  const int initialRow=z->mRow;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;
  std::vector<NativePoisonRecipient41>area;std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(key.board,order))return false;
  for(auto uid:order){auto*q=key.board->mZombies.DataArrayTryToGet(uid);if(!q||q->mDead||q==z||!GetNativeSourceZombieData(q)||GetNativeSourceZombieData(q)->collisionLayer41!=MiasmaSourceLayer41::Zombie||!Tumble41Land(GetNativeFusionZombieStatus(q))||std::abs(q->mRow-initialRow)>=2)continue;
-  bool hit=false;if(!CircleHit(q,x,y,2,hit))return false;if(!hit)continue;
+  bool hit=false;if(!Tumble41CircleRaw(q,x,y,2,hit))return false;if(!hit)continue;
   NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(q,ref))return false;area.push_back(ref);}
  for(const auto&ref:area){p=Tumble41Resolve(key,false);auto*q=ResolveNativePoisonRecipient41(ref);if(!p)return true;if(!q)continue;
   if(!Tumble41ParentAttack(key,ref))return false;p=Tumble41Resolve(key,false);q=ResolveNativePoisonRecipient41(ref);if(!p)return true;if(!q)continue;

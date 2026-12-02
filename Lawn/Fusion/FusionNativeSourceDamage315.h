@@ -32,4 +32,8 @@ bool ApplyNativeSourceProjectileDamage41(Projectile*,Zombie*,int sourceType,int 
 // fallback. No native18U/burn substitution and no native integer-HP threshold.
 bool CanApplyNativeSourceCharred315(Zombie*,int,std::string* error=nullptr,int sourceReportType=-1,bool fix=false);
 bool ApplyNativeSourceCharred315(Zombie*,int,int sourceReportType=-1,bool fix=false);
+// Zombie.ForceCarred bypasses virtual Charred/TakeDamage, and clears both
+// armor current-health fields before the genuine SetCarred/Die2 continuation.
+bool CanForceNativeSourceCarred41(Zombie*,int sourceReportType);
+bool ForceNativeSourceCarred41(Zombie*,int sourceReportType);
 }

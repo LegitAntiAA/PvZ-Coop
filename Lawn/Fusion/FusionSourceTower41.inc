@@ -17,7 +17,7 @@ bool Tower41CheckZombie(Plant*p,Zombie*z)
  return GetNativePlantData(p)->sourceTower41.towards==1?zx>x:zx<x;
 }
 bool Tower41Circle(Zombie*z,float x,float y,double radius)
-{std::array<MiasmaPoint41,8> v;uint8_t n=0;bool on=false,hit=false;if(!QueryNativeMiasmaRootCollider41(z,v,n,on)||!on)return false;
+{std::array<MiasmaPoint41,8> v;uint8_t n=0;bool on=false,hit=false;if(!QueryNativeSourceRawRootCollider41(z,v,n,on)||!on)return false;
  for(unsigned i=0;i<n;++i){v[i].x=(v[i].x-x)/float(kFusionBasePixelsX);v[i].y=(v[i].y-y)/float(GetNativeFusionPixelsY(z->mBoard));}
  return TryMiasmaCirclePolygon41(0,0,radius,{v.data(),n},hit)&&hit;}
 bool Tower41FumeTarget(Plant*p,Zombie*z)

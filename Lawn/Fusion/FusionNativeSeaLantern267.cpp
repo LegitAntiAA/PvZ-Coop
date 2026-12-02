@@ -1,5 +1,12 @@
-﻿#include "../Net/NetPresentation.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativeSeaLantern267.h"
+#include "FusionNativeLantern41.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativePoison.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionSeaLantern267Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeAttributeClock41.h"
@@ -37,6 +44,9 @@ bool Host(const Plant* p){return Current(p)&&!p->mNetGhost&&!p->mApp->NetIsClien
 }
 bool IsNativeSourceLantern41Plant(const Plant* p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceLantern41Kind(d->kind);}
+
+#include "FusionSourceLanternLight316_41.inc"
+#include "FusionSourceUltimatePlantern949_41.inc"
 namespace {
 bool SourceLanternWorld41(const Plant* p)
 {return p&&p->mBoard&&p->mApp&&p->mApp->mBoard==p->mBoard&&NativeSourcePlantDamage41WorldSupported(p->mBoard);}
@@ -106,10 +116,12 @@ bool InitializeSourceLantern41(Plant* p)
 {
  if(!IsNativeSourceLantern41Plant(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!SourceLanternWorld41(p))return true;auto*d=GetNativePlantData(p);
+ if((d->kind==982||d->kind==949)&&!InitializeNativeSourcePlantLight31641(p))return false;
+ if(d->kind==949&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f))return false;
  if(d->kind==1195||d->kind==1309)InitializeNativeDefender(p);else d->animationSpeed=RandRangeFloat(.9f,1.1f);d->idleSeconds=0;d->shootSeconds=-1;
  d->batchMode=2;d->batchShotCount=0;d->batchRageTicks=d->batchBagCount=0;
  d->productionTicks=d->pendingProductionTicks=0;d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};
- if(SourceLantern41ClockKind(d->kind))d->sourceAttribute41={true,d->kind==1078?30.f:d->kind==1309?15.f:1.f,-1.f,0.f,false,0};
+ if(SourceLantern41ClockKind(d->kind))d->sourceAttribute41={true,d->kind==1078?30.f:d->kind==1309?15.f:d->kind==949?3.f:1.f,-1.f,0.f,false,0};
  p->mStateCountdown=d->kind==1195?50:0;p->mDoSpecialCountdown=p->mShootingCounter=p->mDisappearCountdown=0;p->mState=STATE_READY;
  p->SetSleeping(false);p->mWakeUpCounter=0;
  LawnNet::NetPlaySourceSound284(p->mApp,85,.5f,1);
@@ -124,7 +136,7 @@ bool QueryNativeSourceTerrainLight41(const Board* b,int col,int row,int& out)
   const auto*d=GetNativePlantData(p);if(!d)continue;
   int radius=0,weight=0;
   if(FusionUsesSource41Plant(d->kind)&&SourceLantern41Kind(d->kind)){
-   if(!(d->batchMode&2))continue;radius=d->kind==1195?0:d->kind==1078&&(d->batchMode&1)?2:1;weight=d->kind==1379?3:1;
+   if(!(d->batchMode&2))continue;radius=d->kind==1195?0:d->kind==982||d->kind==1078&&(d->batchMode&1)?2:1;weight=d->kind==1379||d->kind==982?3:1;
   }else if(!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0){
    if(d->kind==20){radius=1;weight=1;}
    else if(d->kind==1078){radius=FusionSeaLantern267LightRadius(d->batchMode);weight=radius?1:0;}

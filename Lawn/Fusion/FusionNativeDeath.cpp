@@ -8,6 +8,7 @@
 #include "FusionNativeDeath.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeSeaLantern267.h"
+#include "FusionNativeLantern41.h"
 #include "FusionNativeFurnace41.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNative.h"
@@ -179,6 +180,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourceBigSniper946Lines41(plant);
     RemoveNativeSourceBigNutFixedKnockBack41(plant);
     RemoveNativeSourcePlantDamageDictionary41(plant);
     RemoveNativeSourcePlantListOrder41(plant);
@@ -192,6 +194,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     NativeSourceHypnoPumpkinDeathMust41(plant,sourceReason);
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind))return;
 
+    NativeSourceUltimatePlantern949Removing41(plant,sourceReason); // Actual virtual53 before Plantern.Must54 removes its footprint.
     RemoveNativeSourceLantern41(plant);
     NativeReactive41Removing(plant,sourceReason);
     NativeSourceChomper41Removing(plant,sourceReason);

@@ -101,6 +101,7 @@ struct NativeSourceZombieData
     bool sourceFragile41=false; // Actual mutable source fields; not native armor or HP deductions.
     uint8_t sourceFirstArmorType41=0,sourceSecondArmorType41=0; // Mutable source enums, independent of HP/native armor.
     bool sourceFirstArmorPresent41=false,sourceSecondArmorPresent41=false; // Actual source GameObject reference presence.
+    bool sourceDisablePlant53Stopped41=false; // Actual child Collider2D.enabled=false latch.
 };
 
 // Host-only consumed positions of the existing body Reanimation. No timer,
@@ -138,6 +139,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(data.sourceBallistaBombs41.size()>65535||!SourceWaterSpray41Valid(data.sourceWaterSpray41)||!SourcePortalEffect41Valid(data.sourcePortal41))return false;
     for(const auto&bomb:data.sourceBallistaBombs41)if(!SourceBallistaBomb41Valid(bomb)||(bomb.report!=-1&&!FusionFindPlant(bomb.report)))return false;
     if(data.sourceEndoflameBlocks41<0||(data.kind!=259&&data.sourceEndoflameBlocks41))return false;
+    if((data.kind!=53||!FusionUsesSource41Zombie(53))&&data.sourceDisablePlant53Stopped41)return false;
     if((data.kind!=261||!FusionUsesSource41Zombie(261))&&data.sourceJacksonHeadFlip26141)return false;
     if(data.sourceFireFlyCount41>20)return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;

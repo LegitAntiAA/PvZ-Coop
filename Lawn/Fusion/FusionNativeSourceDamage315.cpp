@@ -102,6 +102,21 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
         (c->adventure.enabled||c->validation)&&(!c->adventure.enabled||c->adventure.sourceDifficulty<=5)&&
         travel&&!travel->advanced&&!travel->ultimate&&IsNativeSourceWorld313(board);
 }
+bool CanForceNativeSourceCarred41(Zombie*z,int report)
+{
+ if(!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard)||report<0||!FusionUsesSource41Plant(report))return false;
+ SourceCharred311Birth birth;bool visual=false;
+ return CanRetireNativeSourceZombie313(z,2)&&Capture(z,birth,visual,nullptr)&&
+  (!visual||EnsureNativeSourceAnimated317(z->mBoard,birth.variant));
+}
+bool ForceNativeSourceCarred41(Zombie*z,int report)
+{
+ if(!CanForceNativeSourceCarred41(z,report))return false;
+ GetNativeSourceZombieData(z)->health=0;z->mBodyHealth=0;z->mHelmHealth=0;z->mShieldHealth=0;
+ // No TakeDamage/event995 is synthesized. Source's post-SetCarred damage-report
+ // text is a cosmetic statistics tail; real death callbacks/points run in Die2.
+ return Terminal(z);
+}
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)

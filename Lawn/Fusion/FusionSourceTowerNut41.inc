@@ -15,7 +15,7 @@ bool TowerNut41Contact(Plant*p,Zombie*z)
 {
  std::vector<FusionAnimationBoxCollider303> boxes;
  std::array<MiasmaPoint41,8> polygon;uint8_t count=0;bool enabled=false;
- if(!GetNativeSourcePlantRootBoxes41(p,boxes)||!QueryNativeMiasmaRootCollider41(z,polygon,count,enabled)||!enabled)return false;
+ if(!GetNativeSourcePlantRootBoxes41(p,boxes)||!QueryNativeSourceRawRootCollider41(z,polygon,count,enabled)||!enabled)return false;
  for(const auto&box:boxes)if(box.enabled&&box.nodeActive){
   std::array<MiasmaPoint41,4> plant;
   for(unsigned i=0;i<4;++i)plant[i]={box.corners[i][0],box.corners[i][1]};

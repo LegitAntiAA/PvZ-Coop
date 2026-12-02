@@ -21,6 +21,7 @@ bool FumeAttack41(Plant*p)
  std::vector<uint32_t> victims;if(!GetNativeSourceZombieBirthOrder313(key.board,victims))return false;
  if(key.kind==1193)std::reverse(victims.begin(),victims.end());
  bool attacked=false;for(auto uid:victims){p=ResolveNativeAttributePlant41(key);if(!p)return true;auto*z=key.board->mZombies.DataArrayTryToGet(uid);if(!FumeTarget41(p,z,false))continue;
+  NativePoisonRecipient41 seaTarget;if(key.kind==1291&&!CaptureNativePoisonRecipient41(z,seaTarget))return false;
   const auto net=z->mNetId;auto*d=GetNativePlantData(p);int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return false;
   if(key.kind==1362&&d->batchMode==25){float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y)||int64_t(raw)*10>(std::numeric_limits<int>::max)())return false;
    y-=float(.5*GetNativeFusionPixelsY(key.board));if(!CanApplyNativeSourcePotatoArea41(key.board,x,y,z->mRow,raw*10,key.kind))return false;
@@ -30,14 +31,16 @@ bool FumeAttack41(Plant*p)
   const uint16_t kelpPhase=d->batchBagCount;
   if(key.kind==1395){SetNativeSourceKelped41(z,10,false);p=ResolveNativeAttributePlant41(key);if(!p)return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead||z->mNetId!=net)continue;}
   if(!ApplyNativeSourceTypedDamage41(z,1,raw,key.kind,false))continue;attacked=true;
-  p=ResolveNativeAttributePlant41(key);if(!p)return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead||z->mNetId!=net)continue;
+  p=ResolveNativeAttributePlant41(key);if(!p)return true;z=key.kind==1291?ResolveNativePoisonRecipient41(seaTarget):key.board->mZombies.DataArrayTryToGet(uid);
+  if(!z||z->mNetId!=net||(z->mDead&&key.kind!=1291))continue;
   if(key.kind==1395){
    if(kelpPhase==0)SetNativeSourceKelped41(z,10,false);
    else if(kelpPhase==1){const auto*zd=GetNativeSourceZombieData(z);if(zd&&int64_t(zd->sourceKelpTimes41)*5<=(std::numeric_limits<int>::max)())ApplyNativeSourceTypedDamage41(z,1,zd->sourceKelpTimes41*5,-1,false);}
    else if(kelpPhase==2)ApplyNativeSourceCaltropKnockBack41(z,.1f);
   }
   if(key.kind==1193)NativeWarmAfterDamage(z);
-  if(key.kind==1291)if(const auto*a=GetNativeZombieActionData(z);a&&a->sourceSeaMarkRemaining41>0)ApplyNativeSourceCaltropKnockBack41(z,1);
+  if(key.kind==1291)if(const auto*a=GetNativeZombieActionData(z);a&&a->sourceSeaMarkRemaining41>0){
+   if(!CanApplyNativeSourceKnockBackAllocated41(seaTarget,3))return false;(void)ApplyNativeSourceKnockBackAllocated41(seaTarget,1.f,3);}
  }
  if(attacked&&key.kind!=1193&&ResolveNativeAttributePlant41(key))LawnNet::NetPlaySourceSound284(key.app,uint16_t(Sexy::Rand(3)),.5f,1);return attacked;
 }

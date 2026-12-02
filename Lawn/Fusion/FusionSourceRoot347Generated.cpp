@@ -131,8 +131,13 @@ static const Key random110_root6[]={{0.0,-0.81666666,0.0,-0.36363617},{0.3666666
 static const Key random215_root3[]={{0.0,-0.81666666,0.0,-0.7999996},{0.16666667,-0.9499999,-1.5999992,-1.5999992},{0.33333334,-1.39,-2.3400002,-2.3400002},{0.5,-1.7299999,-1.57,-1.5699999},{0.6666667,-1.9133333,-0.3599997,-0.35999972},{0.8333333,-1.9433333,4.0829256e-08,-Infinity},{1.0,-1.9433333,0.0,0.0},{1.1666666,-2.4266665,-2.9500003,-2.95},{1.3333334,-2.9266667,-2.1599998,-2.1599998},{1.5,-3.1466665,-1.5299997,-1.5299996},{1.6666666,-3.4366665,2.6702745e-07,0.0}};
 static const Key random215_root5[]={{0.0,3.1064515,0.0,-1.9102385},{0.38333333,2.3741934,-1.7032251,-1.7032256},{0.6666667,1.9709678,-9.8540255e-08,0.0},{0.81666666,2.0225806,-2.9481981e-08,0.0},{0.96666664,1.9612902,-0.865276,-0.8652759},{1.1,1.6935483,-2.5161293,-2.5161285},{1.3333334,1.0387096,-2.1977112,-2.1977108},{1.6166667,0.55806446,-1.6963955,0.0}};
 static const Key random215_root6[]={{0.0,-0.81666666,0.0,-0.36363617},{0.36666667,-0.9499999,-0.81038964,-0.81038964},{0.71666664,-1.39,-1.1142857,-1.1142856},{1.0666667,-1.7299999,-0.7357139,-0.7357142},{1.4333333,-1.9133333,-0.29090923,-0.2909092},{1.8,-1.9433333,-0.30619335,-0.30619338},{2.15,-2.1290324,-0.81827974,-0.81827974},{2.5,-2.516129,-1.1128198,-1.1128197},{2.8666666,-2.9266667,-0.8598244,-0.85982394},{3.2333333,-3.1466665,-0.7142854,-0.7142854},{3.5833333,-3.4366665,-0.82857156,0.0}};
+static const Key rider53root1[]={{0.0,0.074,0.0,-0.642},{1.0,-0.568,-0.64200026,0.0}};
+static const Key rider53root2[]={{0.0,0.148,0.0,0.0},{1.0,-1.778,2.3841858e-07,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 13569:c={rider53root1,2,0.5,1.0,true};return true;
+case 13570:c={rider53root2,2,0.5,1.0,false};return true;
+
 case 55043:c={random215_root3,11,0.31,1.9166666,true};return true;
 case 55045:c={random215_root5,8,0.31,1.9166666,true};return true;
 case 55046:c={random215_root6,11,0.31,3.6,true};return true;
@@ -313,5 +318,5 @@ case 56579: c={k221_3,2,0.3,4.1666665,true};return true;
 case 57346: c={k224_2,3,0.4,2.5166667,true};return true;
 default:return false;}}
 }
-bool SourceRootDelta347(uint16_t kind,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out){if(kind==89||kind==90)return SourceRootDelta313(40,state,a,b,out);const auto* g=FindFusionSourceGraph347(kind);if(!g||state>=g->stateCount||!FusionSourceGraph313CursorValid(g->states[state],a)||!FusionSourceGraph313CursorValid(g->states[state],b)||b.loop<a.loop||(b.loop==a.loop&&b.seconds<a.seconds))return false;Curve c;if(!CurveFor(kind,state,c)){out=0;return true;}const double d=(double(b.loop-a.loop)*(Sample(c,c.duration)-Sample(c,0))+Sample(c,b.seconds)-Sample(c,a.seconds))*c.scale;if(!std::isfinite(d))return false;out=d;return true;}
+bool SourceRootDelta347(uint16_t kind,uint8_t state,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b,double& out){if(kind==89||kind==90)return SourceRootDelta313(40,state,a,b,out);const auto* g=FindFusionSourceGraph347(kind);if(!g||state>=g->stateCount||!FusionSourceGraph313CursorValid(g->states[state],a)||!FusionSourceGraph313CursorValid(g->states[state],b)||((b.loop<a.loop||(b.loop==a.loop&&b.seconds<a.seconds))&&!(kind==53&&g->states[state].signedLoop41)))return false;Curve c;if(!CurveFor(kind,state,c)){out=0;return true;}const double d=(double(b.loop-a.loop)*(Sample(c,c.duration)-Sample(c,0))+Sample(c,b.seconds)-Sample(c,a.seconds))*c.scale;if(!std::isfinite(d))return false;out=d;return true;}
 }

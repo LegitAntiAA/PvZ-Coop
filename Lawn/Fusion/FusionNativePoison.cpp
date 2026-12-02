@@ -285,3 +285,15 @@ bool UpdateNativePoison41(Zombie* z)
 }
 
 }
+
+namespace LawnFusion {
+bool AddNativeSourceSeaTimerAllocated41(const NativePoisonRecipient41&key,float seconds)
+{
+ if(!std::isfinite(seconds)||seconds<0)return false;auto*z=ResolveNativePoisonRecipient41(key);if(!z)return true;
+ if(!FusionUsesSource41Zombie(key.kind)||!NativeSourceDamage41WorldSupported(key.board))return false;
+ auto*a=GetNativeZombieActionData(z);if(!a)a=GetOrCreateNativeZombieActionData(z);
+ if(!a)return z->mDead; // Native destruction has already retired this receiver's storage.
+ const float next=a->sourceSeaMarkRemaining41+seconds;if(!std::isfinite(next))return false;
+ a->sourceSeaMarkRemaining41=next;return true; // Actual Zombie.AddTimer0 +=, never assignment/max3.
+}
+}

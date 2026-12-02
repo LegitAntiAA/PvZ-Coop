@@ -98,6 +98,7 @@
 #include "FusionSourceBoard313.h"
 #include "FusionNativeNextZombie343State.h"
 #include "FusionNativePlantDisable363.h"
+#include "FusionNativeDisablePlant53_41.h"
 #include "FusionNativeObstacle313.h"
 #include "../../ConstEnums.h"
 #include <cstdint>
@@ -290,6 +291,7 @@ struct NativePlantData
     SourceTorchFume41State sourceTorchFume41;
     SourceBloverPulse41State sourceBloverPulse41;
     std::vector<SourceFumeRain41State> sourceFumeRain41;
+    int32_t sourceManualDisableCount41=0; // Actual TryBeDisable(timer0) leases; no timer alias.
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 {
@@ -303,7 +305,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=990)&&!SourceJalaPuff41ShieldNeutral(data.sourceJalaPuffShield41)))return false;
     if(!FusionWorld269ReferenceValid(data.sourceFollowPlant41)||(!FusionUsesSource41Plant(data.kind)&&data.sourceFollowPlant41.id))return false;
     if(!FusionWorld269ReferenceValid(data.sourceTargetPlant41)||!FusionWorld269ReferenceValid(data.sourceJalapuff41)||
-       ((!FusionUsesSource41Plant(data.kind)||(data.kind!=990&&data.kind!=1471&&data.kind!=357))&&data.sourceTargetPlant41.id)||
+       ((!FusionUsesSource41Plant(data.kind)||(data.kind!=990&&data.kind!=1471&&data.kind!=357&&data.kind!=946))&&data.sourceTargetPlant41.id)||
        (!FusionUsesSource41Plant(data.kind)&&data.sourceJalapuff41.id))return false;
     if(!std::isfinite(data.sourceIceShroomAttackSpeed41)||data.sourceIceShroomAttackSpeed41<1.f||data.sourceIceShroomAttackSpeed41>3.f||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=992)&&data.sourceIceShroomAttackSpeed41!=1.f))return false;
@@ -379,6 +381,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==309&&
        (d.sourceAttack41.timeline.ready?!SourceSniperLeaves309SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==946&&
+       (d.sourceAttack41.timeline.ready?!SourceSniperLeaves946SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
     if(!FusionUsesSource41Plant(d.kind)&&d.sourceShootingLevel41)return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
@@ -438,7 +442,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
         if(FindSourceSniperLeaves41Profile(d.kind))return !d.batchBagCount&&!d.batchRageTicks&&d.damageStage==0&&d.shootSeconds==-1&&
-            !d.productionTicks&&!d.pendingProductionTicks&&(d.kind==1290?(d.batchMode==0||d.batchMode==25):d.batchMode==0)&&
+            !d.productionTicks&&!d.pendingProductionTicks&&(d.kind==946?(s.timeline.ready?(d.batchMode==8||d.batchMode==28):d.batchMode==0):d.kind==1290?(d.batchMode==0||d.batchMode==25):d.batchMode==0)&&
             SourceSniperLeaves41AttackValid(d.kind,s,d.batchShotCount);
         if(FindSourceSeaMelee5_41Profile(d.kind))return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&d.damageStage==0&&d.shootSeconds==-1&&
             SourceSeaMelee5Attack41Valid(d.kind,s,d.batchShotCount);
@@ -495,6 +499,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&FindSourceSniperLeaves41Profile(d.kind)){
         const auto&c=d.sourceAttribute41;
         if(!neutral||c.maximum!=-1||c.completionPending||c.revision)return false;
+        if(d.kind==946)return !c.ready&&!c.remaining&&!c.last&&!d.sourceAttributeCount41;
         if(d.kind==1272||d.kind==309)return !c.ready&&!c.remaining&&!c.last&&d.sourceAttributeCount41>=0;
         return c.ready&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14;
     }
@@ -826,6 +831,7 @@ struct NativeContext
     std::unordered_map<uint32_t,std::pair<uint32_t,int>> sourcePlantwalkerMoveYield41; // Host-only actual OnMove PlayerLoop yield: token and starting tick.
     std::vector<uint32_t> sourceGridPlantOrder41; // Host BoardGrid insertion order, updated at committed cell moves.
     std::vector<uint32_t> sourcePlantListOrder41; // Actual host source-list insertion order; opaque UIDs are never sorted.
+    std::unordered_map<uint32_t,SourceBigSniper946LineList41> sourceBigSniper946Lines41; // Host-only actual live LineRenderer list.
     std::unordered_map<uint32_t,NativeBigNutFixedCrash41Ref> sourceBigNutFixedCrash41; // Host delegate refs; no client simulation/wire.
     std::unordered_map<uint32_t,SourcePlantDamageAlias41> sourcePlantDamageAliases41; // Host-only actual Dictionary references.
     std::vector<SourceDelayedAction41> sourceDelayedActions41; // Host-only actual callbacks; Context lifetime, never snapshot/adoption.
@@ -922,6 +928,7 @@ struct NativeContext
     std::unordered_map<uint32_t, GarlicActionState> garlicZombies;
     std::unordered_map<uint32_t, NativeSourceZombieData> sourceZombies;
     struct {uint32_t uid=0,token=0;uint16_t net=0;} sourceInsteadMachineNut41; // HOST ONLY exact last219 Start registration; no fallback/no wire.
+    std::unordered_map<uint32_t,NativeDisablePlant53State41> sourceDisablePlant53_41; // Host-only actual HashSet generations.
     std::unordered_map<uint32_t,int> sourceImpOriginalRow41; // Host-only actual Imp37.originalRow(+680).
     std::unordered_map<uint32_t, uint64_t> sourceZombieBirthOrdinals; // HOST actual birth order, not sparse IDs.
     uint64_t sourceZombieBirthSequence=0;
@@ -956,6 +963,8 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeSourceZombieCursor> sourceZombieCursors; // Host-only consumed native animation spans.
     FusionRollingHitHistory rollingHits; // Host-only full-generation impact history.
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> fireContacts; // Current native contact episodes only.
+    struct SourcePlantLight31641 {uint32_t token=0,epoch=0;uint64_t lifetime=0;int32_t value=0;};
+    std::unordered_map<uint32_t,SourcePlantLight31641> sourcePlantLight316_41; // Host-only actual Plant.Update cache, not a live query.
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> sourceIceLanternTargets41; // Host-only full generation histories.
     std::array<NativeGloveHold, kFusionBankPlayers> gloveHolds{};
     int gloveCooldownTicks = 0;

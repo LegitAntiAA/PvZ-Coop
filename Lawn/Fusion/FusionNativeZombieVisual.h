@@ -81,6 +81,8 @@ bool GetNativeSourceZombieBody313(const Zombie*,FusionAnimationBoxCollider303&,f
 // Complete source node transform composed once into Board pixels, [a,b,c,d,x,y].
 // Local UID and opaque host token remain outside presentation calculations.
 bool QueryNativeMiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>& boardPoints,uint8_t& count,bool& active);
+// Actual source col/pose flags only, without Miasma HP/team/status policies.
+bool QueryNativeSourceRawRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>& boardPoints,uint8_t& count,bool& active);
 // Host read of the actual source Zombie.col bounds: no HP/team/status filter.
 // Active follows sampled collider/node state and genuine BaseDie destruction.
 bool QueryNativeSourceZombieColCenter41(const Zombie*,float& x,float& y,bool& active);

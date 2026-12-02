@@ -156,6 +156,7 @@ inline constexpr SourceFixed41Binding kSourceFixed41Bindings[] = {
     {946,SourceFixed41Certificate::Shooter},
     {947,SourceFixed41Certificate::Shooter},
     {948,SourceFixed41Certificate::Plant},
+    {949,SourceFixed41Certificate::Plant},
     {952,SourceFixed41Certificate::Shooter},
     {953,SourceFixed41Certificate::Plant},
     {954,SourceFixed41Certificate::Plant},

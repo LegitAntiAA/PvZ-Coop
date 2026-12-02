@@ -271,7 +271,7 @@ bool NativeSourcePlantInsteadAllowed41(const Plant* p)
     const auto*d=GetNativePlantData(p);
     // Plant.Instead's first operation returns false while its real timer7 is
     // positive. Derived GetDamage/TakeDamage callbacks remain independent.
-    return !d||!d->sourceDamage41.ready||d->sourceDamage41.timers[7]<=0;
+    return !(d&&d->kind==946&&FusionUsesSource41Plant(946))&&(!d||!d->sourceDamage41.ready||d->sourceDamage41.timers[7]<=0);
 }
 bool NativeSourcePlantRecoveryAllowed41(const Plant* p)
 {
@@ -489,7 +489,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
         }
         return true;
     }
-    if(const auto*d=GetNativePlantData(p);d&&d->kind==1349&&FusionUsesSource41Plant(1349))return FinishPlantDamage41(p,damage); // Own Instead405280 is false.
+    if(const auto*d=GetNativePlantData(p);d&&(d->kind==1349||d->kind==946)&&FusionUsesSource41Plant(d->kind))return FinishPlantDamage41(p,damage); // Own Instead405280 is false.
     if(NativeStar269Invulnerable(p)||TryHandleNativeDoom269Damage(p,damage,sourceType))return true;
     if(AdjustNativeCompanions269Damage(p,damage,sourceType))return true;
     AdjustNativeLaser269Damage(p,damage);if(damage<=0&&!BoundPlantDamage41(p))return true;

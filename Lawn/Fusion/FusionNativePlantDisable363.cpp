@@ -56,7 +56,40 @@ void RestoreIntervals(Plant* p)
 }
 }
 bool NativePlantDisabled363(const Plant* p)
-{const auto* d=World(p)?GetNativePlantData(p):nullptr;return d&&!d->disable363.empty();}
+{const auto* d=World(p)?GetNativePlantData(p):nullptr;return d&&(d->sourceManualDisableCount41>0||!d->disable363.empty());}
+namespace {
+bool ManualImmune363(const Plant*p)
+{
+ const auto*d=GetNativePlantData(p);uint32_t tags=0;
+ if(!d||!TryGetNativeSourcePlantTags41(p,tags))return true;
+ // Actual Plant.CheckOrActive: flying, ice, fire or these five source IDs.
+ return (tags&((1u<<0)|(1u<<17)|(1u<<18)))||d->kind==222||d->kind==251||d->kind==255||d->kind==1179||d->kind==1459;
+}
+}
+bool CanDisableNativeManualPlant363(const Plant*p)
+{
+ if(!World(p)||p->mNetGhost||p->mApp->NetIsClient())return false;
+ const auto*d=GetNativePlantData(p);uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(p,tags))return false;
+ return ManualImmune363(p)||(d->sourceManualDisableCount41>=0&&int64_t(d->sourceManualDisableCount41)+d->disable363.size()<INT32_MAX&&p->mApp->ReanimationTryToGet(p->mBodyReanimID));
+}
+bool DisableNativeManualPlant363(Plant*p)
+{
+ if(!CanDisableNativeManualPlant363(p))return false;
+ if(ManualImmune363(p)){NativeSource41DefenderTryDisabled(p);return true;}auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p->mBoard);if(!d||!c)return false;
+ auto&state=c->plantDisables363[UID(p)];state.epoch=c->epoch;state.lastTick=p->mBoard->mMainCounter;state.clocks=Clocks(p);
+ ++d->sourceManualDisableCount41;ApplyNativePlantDisable363Color(p);NativeSource41DefenderTryDisabled(p);return true;
+}
+bool ActivateNativeManualPlant363(Plant*p)
+{
+ // TriggerExit also reaches the still-allocated Plant after SetActive(false).
+ // Preserve its actual counter while held, without requiring on-board render.
+ if(!p||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!GetNativePlantData(p)||!IsNativeSourceWorld313(p->mBoard))return false;
+ uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(p,tags))return false;
+ // Actual TryBeActive first returns for CheckOrActive or Animator.speed1.
+ if(ManualImmune363(p))return true;auto*d=GetNativePlantData(p);if(!d||d->sourceManualDisableCount41<=0)return true;
+ --d->sourceManualDisableCount41;
+ if(!d->sourceManualDisableCount41&&d->disable363.empty()){RestoreIntervals(p);ApplyNativePlantDisable363Color(p);}return true;
+}
 bool CanDisableNativePlant363(const Plant* p)
 {
  if(!World(p)||p->mNetGhost||p->mApp->NetIsClient())return false;const auto* d=GetNativePlantData(p);
@@ -85,7 +118,7 @@ void UpdateNativePlantDisables363(Board* b)
  for(auto& [uid,state]:c->plantDisables363)
  {if(state.lastTick==b->mMainCounter)continue;state.lastTick=b->mMainCounter;auto* p=b->mPlants.DataArrayTryToGet(uid);auto* d=GetNativePlantData(p);if(!d||!NativePlantDisabled363(p))continue;
   bool active=false;if(!TickFusionPlantDisable363(d->disable363,active))continue;
-  if(active){RestoreIntervals(p);ApplyNativePlantDisable363Color(p);}}
+  if(active&&!d->sourceManualDisableCount41){RestoreIntervals(p);ApplyNativePlantDisable363Color(p);}}
  ReconcileNativePlantDisables363(b);
 }
 bool NativePlantDisable363HoldsClock(const Reanimation* r)

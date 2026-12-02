@@ -113,6 +113,7 @@ const char* CohortPrefab316(uint16_t kind)
     case 105:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomZombie.prefab":nullptr;
     case 110:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomPlusZombie.prefab":nullptr;
     case 215:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/DiamondRandomZombie.prefab":nullptr;
+    case 53:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LevatationZombie.prefab":nullptr;
     case 249:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateDolphin.prefab":nullptr;
     case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
     case 237:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/CherrySubmarine.prefab":nullptr;
@@ -654,6 +655,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {235,"4923da491ac0c624f6511c6f813b6cc1e41f82db366e4e7c4e6786ce78dac664",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
     {260,"13583a4d67389879527e5a1c0292a092685c7d0f2fc6bc5ae5ec5c4d1ca36116",{2.04f,0.61f,0.0f,0.0f,0.0f,0.0f,1.0f,1.5f,1.5f,1.5f},1.0f},
     {261,"1fdc056bc9fb4eaeb8edbee1b23e6aaab06be5e884de378bdddd1e919edaa39b",{2.439f,-0.691f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
+    {53,"a3f43eb45badf633b1ad89ee16fcfad092cb0e52ed1a323db85ed7e01e0f12e6",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -1015,6 +1017,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 105:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
     case 110:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
     case 215:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
+    case 53:model.fields351["changeSprites"]={"Sprites/top","Sprites/top","Sprites/back"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -2514,6 +2517,7 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(kind==53){if(!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());}
     if(FusionRandomZombie360Kind(kind))
     {
         if(d->firstArmorStage||v.firstArmorStage)return false;
@@ -3759,6 +3763,18 @@ bool GetNativeSourceZombieBody313(const Zombie* zombie,FusionAnimationBoxCollide
 {
     const auto* context=GetNativeContext(zombie?zombie->mBoard:nullptr);
     return context&&context->zombieVisuals&&context->zombieVisuals->Box313(zombie,result,&rootX,&rootY);
+}
+bool QueryNativeSourceRawRootCollider41(const Zombie*z,std::array<MiasmaPoint41,8>&points,uint8_t&count,bool&active)
+{
+ points={};count=0;active=false;if(!z||!z->mApp||z->mApp->mBoard!=z->mBoard||!z->mBoard||z->mBoard->mApp!=z->mApp)return false;
+ auto*app=z->mApp;auto*b=z->mBoard;const auto*d=GetNativeSourceZombieData(z);const auto*c=GetNativeContext(b);
+ const auto lifetime=GetNativeContextLifetimeSerial41(b);
+ if(!d||!d->instanceToken||!FusionUsesSource41Zombie(d->kind)||!c||!c->zombieVisuals||!lifetime||!IsNativeFusionBoard(b))return false;
+ const auto token=d->instanceToken,epoch=c->epoch,uid=b->mZombies.DataArrayGetID(const_cast<Zombie*>(z));if(!uid||b->mZombies.DataArrayTryToGet(uid)!=z)return false;
+ const bool result=c->zombieVisuals->MiasmaRootCollider41(z,points,count,active,true);
+ if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=lifetime){points={};count=0;active=false;return false;}
+ c=GetNativeContext(b);auto*current=b->mZombies.DataArrayTryToGet(uid);const auto*data=GetNativeSourceZombieData(current);
+ if(!c||c->epoch!=epoch||current!=z||!data||data->instanceToken!=token){points={};count=0;active=false;return false;}return result;
 }
 bool QueryNativeMiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint41,8>& points,uint8_t& count,bool& active)
 {
