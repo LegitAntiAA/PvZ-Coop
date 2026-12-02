@@ -11,6 +11,9 @@
 #include "FusionDefenderRules.h"
 #include "FusionSourcePotExtra41Rules.h"
 #include "FusionSourceCherryPot41Rules.h"
+#include "FusionSourcePotBuff41Rules.h"
+#include "FusionNativeDroppedCards269.h"
+#include "FusionNativeTravelBuff369.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeEffects269.h"
@@ -245,6 +248,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 #include "FusionNativePumpkinExtra41.inc"
 #include "FusionNativePotExtra41.inc"
 #include "FusionNativeCherryPot41.inc"
+#include "FusionNativePotBuff41.inc"
 
 bool UpdateNativeSource41Defender(Plant* p)
 {

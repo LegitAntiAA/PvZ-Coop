@@ -357,6 +357,14 @@
       "sourceFieldsSha256": "989416f4bc1f4909e7292b5cf366ff45ca529dfcb03a4d87d15ff84335a21bd7"
     },
     {
+      "id": 222,
+      "name": "Bamboom",
+      "introduce": "<align=left><color=black>As the New Year approaches, Bamboom hit the streets for some holiday shopping. \"I used to be swamped every year, setting off fireworks at every house during the festival,\" he said. \"But now, with these new firecrackers made from cherry-chilli infused gunpowder, I can finally relax and enjoy my retirement.\" It must be said that the new firecrackers are remarkably effective—he plans to buy a bundle this year too.</color>",
+      "info": "Bamboom can scare off both zombies and demons, with a body as slender as a bundle of silk but breath as powerful as thunder.\n\n<color=black>Damage: </color><color=#8B0000>300</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> After being planted, waits for 1s before flying forward in his lane, knocking back zombies it encounters and causing 300 area damage each impact.\n<color=black>•</color> Deals ×15 damage to Nian zombies.</color>",
+      "cost": "Cost: <color=#8B0000>275</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "a1173ed5b3eb65ccbc03ecdd1df786f0a974469e3406c63ae585c05fcbe8e79d"
+    },
+    {
       "id": 224,
       "name": "Bucket",
       "info": "The Bucket can fuse with certain plants, making them hard as iron.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.\n<color=black>•</color> Plants with Bucket in their recipe have higher toughness and take half damage from explosive cherries.</color>",
@@ -667,6 +675,14 @@
       "introduce": "<align=left><color=black>Solarnova is princess of the Solaria Kingdom and a world-famous pop idol. Her hit single Dance of the Blazing Sun is so popular that even Dr. Edgar is rumored to own a copy. Despite her fame, she's approachable and loves meeting her subjects and fans, but just don't get too close, or her warmth might burn you.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchflower + Golden Sunflower</color>\n",
       "sourceFieldsSha256": "f9751d73cb11cd046c18088d73b18100ca86694bcf383a2727e6ab4cf9109e37"
+    },
+    {
+      "id": 959,
+      "name": "Big Bang Cherry",
+      "introduce": "<align=left><color=black>The quarrel between two hot-tempered cherries finally ended with theoretical advancements. The brothers agreed that \"annihilation\" was the most fitting term. \"What an explosive annihilation…\" \"No, it's not supposed to be an explosion but an expansion!\" Oh well, the argument started again.</color>",
+      "info": "Big Bang Cherry unleashes a massive big bang, spawning debris that deal piercing damage and leaving behind nuclear radiation.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>3600 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Explodes into 36 Cosmic Debris of equal damage and creates a Particle Soup of the same size as a Doom-shroom explosion.\n<color=black>•</color> Only one Particle Soup can exist at a time. Lasts 7s, dealing (attack × remaining duration) damage every 0.5s; damage ×3 against unarmored zombies.\n<color=black>•</color> Cosmic Debris pierce twice. On hit, they cause a Doom-shroom explosion (no crater) and Cherry Bomb explosion of equal damage.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Particle Soup initial duration increased from 7s to 10s\n2. Explosive Cherries, Explosive Squashes, and Explosive Stars each have a 1% chance, and Doom Peas and Ultimate Doom Shells each have a 2% chance of transforming into Cosmic Debris when they hit zombies | Big Crunch Squash Subspecies Unlocked</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb > Black Cherry</color>\n",
+      "sourceFieldsSha256": "d1076d9cacc1ac213c3b3f9ab6956fa81ecc1cded8cb9e53a84859c0c71fb68e"
     },
     {
       "id": 965,
@@ -1981,6 +1997,14 @@
       "sourceFieldsSha256": "6f42fecfbebce35334b3340173f7d890c804fa488467343c2e9f8a01e5bea669"
     },
     {
+      "id": 1179,
+      "name": "Pepper Popper",
+      "introduce": "<align=left><color=black>Business is booming for Pepper Popper, but the zombies aren't celebrating. Every time a firecracker goes off, they end up singed, dazed, and fuming—literally. \"Oh, lighten up,\" Pepper Popper teases. \"You look great in charcoal black.",
+      "info": "Pepper Popper propels himself towards the zombies, causing massive damage and knocking them back.\n\n<color=black>Damage: </color><color=#8B0000>300</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> After being planted, waits for 1s before flying forward in his lane, knocking back zombies it encounters and causing 300 area damage each impact.\n<color=black>•</color> Deals ×15 damage to Nian zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Jalapeno</color>\n",
+      "sourceFieldsSha256": "671cb602b9446ae55e8724f6aacf2a751368319ec1d546e2fd8cf100db2f9fc8"
+    },
+    {
       "id": 1180,
       "name": "Iceweed",
       "info": "Iceweed can slow down zombies that walk on it.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Iceweeds can be upgraded to Icerocks using a Fertilizer.</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each hit inflicts Chill and adds 10 Cryo points.</color>",
@@ -2179,6 +2203,14 @@
       "introduce": "<align=left><color=black>Using magnetism to confine nuclear energy is a topic that Dormant-shroom has been researching for a long time. This is a difficult task, and timing is crucial; numerous laboratories of his are now in ruins. However, it seems that the zombies are more eager for him to succeed than the plants.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Magnet-shroom</color>\n",
       "sourceFieldsSha256": "c6390bbf61afc2d872a0241dc7e838f29d9e319ec09fee7b0a9df3a14965e3e5"
+    },
+    {
+      "id": 1214,
+      "name": "Doomwarp-shroom",
+      "introduce": "<align=left><color=black>\"Time travel personnel have passed through, complete. The time tunnel has exited the target world, complete. Observed impact is within the expected range, complete. Proceed to the next step, destroy the tunnel to prevent use by others or organizations.\" — \"Time Planning Bureau\"</color>",
+      "info": "Doomwarp-shroom's explosion inflicts chronoshift to any foe unfortunate enough to be caught in its effects. Explodes extremely fast.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator) </color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Doom-shroom. Explosion applies the Chronoshift effect for 4s, or adds 108s to the elapsed time if the zombie is already in Chronoshift.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Dormant-shroom</color>\n",
+      "sourceFieldsSha256": "7c049fc7ceb3a49958ad657583a4dfa332bd9607b13a12949e4884b7fabdfca3"
     },
     {
       "id": 1217,
@@ -2605,6 +2637,14 @@
       "sourceFieldsSha256": "77737ae932ed0a2fcf4b2f14b8e835c998fc7549259d4b0752e1f369b3bdb1ff"
     },
     {
+      "id": 1286,
+      "name": "Hypno Melon",
+      "introduce": "<align=left><color=black>Hypno Melon loves making friends, painting, and mixing drinks. She's the star bartender at a bar, and her iced hypno melon juice is even more popular than classic cocktails. Some of her more eccentric fans have even dressed up as zombies just to get a taste.</color>",
+      "info": "Hypno Melon lobs melons capable of hypnotizing hordes of zombies.\n\n<color=black>Damage: </color><color=#8B0000>120/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Both direct hits and splash damage have a 25% chance to hypnotize zombies with less than 50% max HP.\n<color=black>•</color> When bitten, hypnotizes the attacker, then reverts to a Melon-pult.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Hypno-shroom</color>\n",
+      "sourceFieldsSha256": "e54121df0a7d899e9b0739ab6dd5bd018a1b21b2c0a41ee038199e4cf42a5fa4"
+    },
+    {
       "id": 1287,
       "name": "Ice Pot",
       "info": "Ice Pot can turn roasted plants into their originals, taking the 'Roast' out of 'Roasted'.\n\n<color=black>Special: </color><color=#8B0000>Every 10s, transforms a specific Roasted plant on its tile into its base form usable for fusion.</color>",
@@ -2771,6 +2811,14 @@
       "introduce": "<align=left><color=black>\"I'm just standing on the shoulders of giants!\" Chrono Melon humbly says. \"I never had the power to reverse time; I only spread temporal chaos.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Melon Morph</color>\n",
       "sourceFieldsSha256": "d59ba3e12635de4aab5c41337c6425b90f688238f899a767806e4056735d5d2d"
+    },
+    {
+      "id": 1317,
+      "name": "M.A.D. Pepper",
+      "introduce": "<align=left><color=black>\"I'm about to explode! Everyone in front of me better watch out, plant or zombie alike! This is mutual destruction, assured!\" said M.A.D. Pepper. His slightly trembling body indicates a massive energy build-up, or maybe it's just from standing on tiptoes with an unstable stance.</color>",
+      "info": "M.A.D. Pepper can be activated with a click, it sacrifices all plant in its lane to deal devastating damage.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Does not explode automatically; click manually to trigger a Jalapeno blast and a Doom-shroom explosion.\n<color=black>•</color> In every other tile in the same lane that has a plant, releases a Doom-shroom explosion without leaving craters and destroys all plants in that tile; the destroyed plants have a 25% chance to drop as a Seed packet.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "fe0b3b22dd5843c29ee8faef0c4eb2054826c5ccb6e4c2a80808e37f9979319b"
     },
     {
       "id": 1319,
@@ -3213,6 +3261,14 @@
       "sourceFieldsSha256": "65dc9226cdaaff19f93022c1a6cd7d700829df2d9453ad7c66bb494225dffc3f"
     },
     {
+      "id": 1405,
+      "name": "Snipot",
+      "introduce": "<align=left><color=black>From the perspective of the Snipot, using a sniper rifle is actually not difficult at all. You just need to know how to reload, how to chamber a round, and how to hand the reloaded rifle to a teammate who knows how to use it.</color>",
+      "info": "Snipot causes Snipea type plants on top to perform an extra attack after every 6th shot!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>Lock-on Snipea-type plants on this tile perform 1 immediate extra attack every 6 attacks.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Snipea > Flower Pot</color>\n",
+      "sourceFieldsSha256": "64a92d2aac3363d89383093a856e1269dca6ba67f60bb686f8e1a19c1ed0470d"
+    },
+    {
       "id": 1408,
       "name": "Doom-pult",
       "info": "Doom-pult throws radiation-infused watermelons that explode on impact, releasing powerful blasts when craters form.\n\n<color=black>Damage: </color><color=#8B0000>1800/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Projectiles do not hit zombies directly; instead they trigger Doom-shroom explosions on landing (same damage, leaving Irradiated Craters).\n<color=black>•</color> If the landing tile already has a crater or is in water, it deals reduced damage (1/18) in a small area instead; this area's range increases if buffed by Melon Pot.\nIrradiated Crater applies Irradiated debuff to zombies on the same tile.</color>",
@@ -3461,6 +3517,22 @@
       "sourceFieldsSha256": "ccb6c101991339f6ce7bbb2e74fb2382b7a5bc400a7e13d809f10108f37aeb5f"
     },
     {
+      "id": 1473,
+      "name": "Snipad",
+      "introduce": "<align=left><color=black>\"My sniper rifle fell into the pool!\" Snipad shouted. \"Luckily, I marked the spot before it fell in. Just like that story about marking a boat to find a lost sword! Only this time, I'll actually be able to find it.\"</color>",
+      "info": "A firing platform for the Sniper family that uses recoil to unleash additional firepower.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>30×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000> Short plant. Lock-on Snipea-type plants on this tile perform 1 immediate extra attack every 6 attacks.</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Shovel</color>\n",
+      "sourceFieldsSha256": "4a8a05d9dda99ca6a0054e28f75c23058163b54eadd1ef0550453986f92048c6"
+    },
+    {
+      "id": 1474,
+      "name": "Hot Pot",
+      "introduce": "<align=left><color=black>Hot Pot loves growing plants on his head. There's only one problem: everything he grows comes out spicy. Tomatoes taste like chili peppers, peas make your mouth burn, and even the most innocent-looking sunflowers come with a serious kick. He insists they're only mildly hot. Nobody has had the courage to tell him otherwise.</color>",
+      "info": "Hot Pot uses flames to ignite the fighting spirit of fire plants above it.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Once every 0.2s, when affected by a Jalapeno effect, restores 20 HP to fire-type catapults, shooters, etc. above it and grants them a 50% bonus Attack Speed for 5s. This bonus can stack.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Flower Pot</color>\n",
+      "sourceFieldsSha256": "e7b449b45286d89c9f14b9f541abf34f82f54d92ad245ae5e7ff7fb83aaa624c"
+    },
+    {
       "id": 1480,
       "name": "Lichen Firnace",
       "info": "Lichen Firnace covers a larger area than Firnace, but only for a limited time.\n\n<color=black>Sun Output: </color><color=#8B0000>5/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Firnace but with range expanded to 3×3. Reverts to regular Firnace after 100s.</color>",
@@ -3533,6 +3605,14 @@
       "sourceFieldsSha256": "b4202f68495642e266a1989f34afa560631fb96d727c36e87736e5b752cb8860"
     },
     {
+      "id": 1493,
+      "name": "Potted Fume-shroom",
+      "introduce": "<align=left><color=black>Potted Fume-shroom is actually not a flower pot. \"Originally I was just an ordinary Fume-shroom...\" Potted Fume-shroom said earnestly. \"Never rashly poke your head out while they're playing Whack-a-Zombie. Don't ask me why...\"</color>",
+      "info": "Allows mushrooms above to release beneficial particles upon attacking, boosting plants of the same type.\n\n<color=black>Attributes: </color><color=#8B0000>Low profile, Carrier, Plantable on bare ground</color>\n<color=black>Special: </color><color=#8B0000>For each round of attacks from designated plants above, all plants of that type on the field gain an attack boost (stackable, lasts 10s):\n• Super Fume-shroom: 4%\n• Mega-shroom: 8%\n• Other Fume-shrooms: 1%\n• Gloom-shrooms: 4%</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Flower Pot (Base) + Fume-shroom</color>",
+      "cost": "",
+      "sourceFieldsSha256": "947a93be145c017aec872bca0b71410e89a39e6e87aa8da5e37c0570c77b7017"
+    },
+    {
       "id": 1497,
       "name": "Triple Scaredy-shroom",
       "info": "Shoots across 3 lanes with rapidly rising attack speed; makes a desperate stand when overwhelmed.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: ① </color><color=#8B0000>Gains 5% attack speed boost per attack round (up to 150%).</color>\n<color=black>② </color><color=#8B0000>For each zombie within a 3×3 area, ducks the bottom, top, and middle head in order; when all are ducked, fires 20 peas into each of the 3 lanes, then resets the attack speed boost.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Scaredy-shroom + Threepeater</color>",
@@ -3547,6 +3627,30 @@
       "info": "A garlic-flavored Squash that startles zombies just by rising... though prone to missing because of it.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Crush)</color>\n<color=black>Special: </color><color=#8B0000>When leaping, forces zombies to change lanes. If the target is non-Gargantuar and HP is below attack power, grants 1 Garlic value and inflicts severe poison, causing them to turn and flee rapidly.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Squash + Garlic</color>",
       "cost": "",
       "sourceFieldsSha256": "6a1c265785822edead59f265d902675523ff5af6764beb263247caaff9940fcb"
+    },
+    {
+      "id": 5005,
+      "name": "Pyroboros Pot",
+      "introduce": "<align=left><color=black>\"When I was little, I really looked forward to the New Year.\" Pyroboros Pot said slowly. He used to be notoriously mischievous, and New Year was the only time he wouldn't get scolded for causing trouble. Now that he's old, all he wants is to rest comfortably, chewing over memories of the past while watching the children happily play, as if every day were New Year.</color>",
+      "info": "Pyroboros Pot helps plants eliminate zombies in a festive environment.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Dragonbreath Torcher</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Dragonbreath Torcher.\n<color=black>•</color> Cherry Bomb fusions and Jalapeno fusions on it gain 30% bonus attack damage.\n<color=black>•</color> When affected by Cherry Bomb/Jalapeno explosions, heals fusions above by 100 HP and grants straight-firing plants above a 10%/5% attack speed buff for 5s (stackable). This effect can trigger at most once every 0.2s.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack Speed Buff duration  ×2\n2. Releases a Cherry Bomb and a Jalapeno effect every 4s</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Flower Pot</color>\n",
+      "sourceFieldsSha256": "d4f7703ba30d9a996e6c26884bcdd6fe1f31ab68d07db5577fed671b98ff2811"
+    },
+    {
+      "id": 5006,
+      "name": "Ultimate Shatter-shroom",
+      "introduce": "<align=left><color=black>Legend tells that when sanity nears collapse, a warm voice echoes by one's ear. Those who hold fast to themselves can shine with their own radiance; those who drown in desire twist into runaway monsters. She is both an invitation to salvation and bait toward disillusionment—the choice has always lain in the listener's own hands, but very few have survived.</color>",
+      "info": "Explosion hypnotizes damaged zombies and summons a Gargantuar to temporarily protect the lawn, turning the tide of battle.\n<color=blue>Advanced Form of Disillusion-shroom</color>\n\n<color=black>Requirement: </color><color=#8B0000>Purchase modifier in Odyssey Mode\n*Requires both basic form modifiers first</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Disillusion-shroom + Doom-shroom</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Ash)</color>\n<color=black>Special: </color><color=#8B0000>After triggering Doom-shroom effect:\n• Hypnotizes zombies in range with ≤75% HP\n• Hypnotizes zombies in range under Disillusionment\n• Regardless of hypnosis success, inflicts Disillusionment (triggers craterless Doom-shroom explosion upon death)\n• Summons a hypnotized Ultimate Obsidian Gargantuar, granting all plants 90% damage reduction for 6s before reverting to an Armed Gargantuar</color>\n<color=black>Perk 1: </color><color=#8B0000>Controlled Fusion: All Doom-shroom explosions leave no craters</color>\n<color=black>Perk 2: </color><color=#8B0000>Explosive Arsenal: Summoned slams spawn Imps with matching toughness; Imps self-destruct with Doom-shroom explosions based on current HP upon attacking; Obsidian Imp self-destruct ignores damage reduction. Gargantuar loses 10% toughness HP per slam, Imps lose 10% per second.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4a1a3e34cb388178c9b55cc1f1bff7fa4dc857705a52dfc1bf2c949383aadf45"
+    },
+    {
+      "id": 5007,
+      "name": "Ultimate Greed-shroom",
+      "introduce": "<align=left><color=black>For those who once placed material wealth above all else, Ultimate Greed-shroom is the physical embodiment of that cold desire. If you crave wealth, Ultimate Greed-shroom will return it tenfold; yet every debt comes with a price, and Ultimate Greed-shroom will always collect the recompense she is due...</color>",
+      "info": "Explosions turn damaged zombies into gold and raises the stakes of impending crises to reap massive rewards.\n<color=blue>Advanced Subspecies of Disillusion-shroom</color>\n\n<color=black>Requirement: </color><color=#8B0000>Purchase modifier in Odyssey Mode\n*Requires both basic form modifiers first</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Greed-shroom + Doom-shroom</color>\n<color=black>Conversion Formula: </color><color=#8B0000>Hypno-shroom ↔ Marigold</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Ash)</color>\n<color=black>Special: </color><color=#8B0000>After triggering Doom-shroom effect:\n• Turns zombies in range with ≤75% HP into silver statues\n• Turns zombies in range with Bounty status into gold statues\n• Inflicts Bounty status on zombies in range\n• Once per round: Inflicts 'Frenzied Curse' on the next spawning Leader Zombie (worth 1000 points on kill), accompanied by an Ultimate Obsidian Gargantuar with 'Frenzied Curse' (worth 2000 points on kill)</color>\n<color=black>Perk 1: </color><color=#8B0000>Controlled Fusion: All Doom-shroom explosions leave no craters</color>\n<color=black>Perk 2: </color><color=#8B0000>Explosive Arsenal: Total score gained from defeating 'Frenzied Curse' leaders increases by 1000</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a653d5d42b4c82b1e30cdbbfdf6cee8ec1099b29e310e7f89dc0ec77bc4ac601"
     }
   ]
 }

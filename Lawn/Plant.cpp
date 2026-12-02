@@ -764,6 +764,8 @@ void Plant::PlantInitialize(int theGridX, int theGridY, SeedType theSeedType, Se
         }
     }
     LawnFusion::NativePlantInitialized(this);
+    (void)LawnFusion::InitializeNativeSourcePotBuff41(this);
+    (void)LawnFusion::RegisterNativeSourcePlantShootListener41(this);
     LawnFusion::NativeLaserConnections269PlantPlaced(this);
 }
 
@@ -3209,6 +3211,11 @@ void Plant::UpdateAbilities()
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
 
+    if (LawnFusion::IsNativeSourceCherryRunner41(this))
+    {
+        LawnFusion::UpdateNativePlant(this);
+        return;
+    }
     const auto* sourceWheat=LawnFusion::GetNativePlantData(this);
     if((sourceWheat&&LawnFusion::FusionUsesSource41Plant(sourceWheat->kind)&&LawnFusion::SourcePlainPlant41Kind(sourceWheat->kind))||LawnFusion::IsNativeSourceSpruce41(this)||(sourceWheat&&LawnFusion::FusionUsesSource41Plant(sourceWheat->kind)&&(LawnFusion::SourceProducer41Kind(sourceWheat->kind)||LawnFusion::SourceWheat41Kind(sourceWheat->kind)||sourceWheat->kind==1396||sourceWheat->kind==1397||sourceWheat->kind==1188))||LawnFusion::IsNativeBamboo41(this)||LawnFusion::IsNativeReactive41(this)||LawnFusion::IsNativeSource930Plant41(this)||LawnFusion::IsNativeSource1425Plant41(this)||LawnFusion::IsNativeSourceFurnace41Plant(this))
     {

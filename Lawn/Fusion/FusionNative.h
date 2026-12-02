@@ -1,4 +1,6 @@
-﻿#include "FusionSourcePotExtra41Rules.h"
+#include "FusionSourcePlantShootEvent41Rules.h"
+#include "FusionSourceCherryRunner41Rules.h"
+#include "FusionSourcePotExtra41Rules.h"
 #include "FusionProducerRules.h"
 #include "FusionSourceSpruce41Rules.h"
 #include "FusionAction267Rules.h"
@@ -280,6 +282,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(d.kind==1207)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100;
+    if(FusionUsesSource41Plant(d.kind)&&SourceCherryRunner41Kind(d.kind))return neutral&&SourceCherryRunner41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1405||d.kind==1473))return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=5;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==965){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=30&&c.last>=0&&c.last<=30&&c.maximum==-1&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1351)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0;
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1154||d.kind==974))
@@ -321,6 +325,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1452){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=40&&c.last>=0&&c.last<=40&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1171){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=20&&c.last>=0&&c.last<=20&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&SourceSeedEffect41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceAttributeClock41Valid(d.sourceAttribute41);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==959){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=1.5f&&c.last>=0&&c.last<=1.5f&&c.maximum==-1&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==5007){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=1.5f&&c.last>=0&&c.last<=1.5f&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&SourceBombExtra41Kind(d.kind))return neutral&&d.sourceAttributeCount41>=0&&(d.kind==1332?SourceAttributeClock41Valid(d.sourceAttribute41):!d.sourceAttribute41.ready);
     if(FusionUsesSource41Plant(d.kind)&&SourceReactive41ClockKind(d.kind))
         return SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
@@ -454,6 +460,7 @@ struct NativeZombieActionData
     float scale = 1.0f; // Mirror of the native mScaleZombie property, not a second transform.
     bool sourceGold41=false,sourceGoldDropCommitted41=false;
     float sourceGoldCurseRemaining41=0;int sourceGoldCurseReward41=0;
+    int32_t sourceSuperHypnoTransformAnchorAge41=-1;
     bool doomOnDeath = false; // Source isDoom tag, consumed once by the real death path.
     bool jalaedOnDeath = false; // Source fire tag; poison may clear it before death.
     int poisonLevel = 0;
@@ -470,7 +477,8 @@ struct NativeZombieActionData
 };
 inline bool NativeZombieAction41FieldsValid(const NativeZombieActionData& d)
 {
-    if(!std::isfinite(d.sourceGoldCurseRemaining41)||d.sourceGoldCurseRemaining41<0||d.sourceGoldCurseRemaining41>1||(d.sourceGoldCurseReward41!=0&&d.sourceGoldCurseReward41!=1000&&d.sourceGoldCurseReward41!=2000)||(d.sourceGoldDropCommitted41&&!d.sourceGold41))return false;
+    if(d.sourceSuperHypnoTransformAnchorAge41< -1||d.sourceSuperHypnoTransformAnchorAge41>2147483047)return false;
+    if(!std::isfinite(d.sourceGoldCurseRemaining41)||d.sourceGoldCurseRemaining41<0||d.sourceGoldCurseRemaining41>1||(d.sourceGoldCurseReward41!=0&&d.sourceGoldCurseReward41!=1000&&d.sourceGoldCurseReward41!=2000&&d.sourceGoldCurseReward41!=4000)||(d.sourceGoldDropCommitted41&&!d.sourceGold41))return false;
     if(!std::isfinite(d.sourceSeaMarkRemaining41)||d.sourceSeaMarkRemaining41<0)return false;
     if(!std::isfinite(d.sourceEmberRemaining41)||d.sourceEmberRemaining41<0||d.sourceEmberRemaining41>1||d.sourceEmberActive41!=(d.sourceEmberRemaining41>0))return false;
     if(!SourceLaunch41StateValid(d.launch41))return false;
@@ -514,6 +522,7 @@ struct NativeDoomNpc41Parent {uint32_t uid=0,token=0;};
 struct NativeDoomNpc41Pulse {uint32_t plantUid=0,plantToken=0,parentUid=0,parentToken=0;uint16_t plantId=0;int deadline=0,raw=0;};
 struct NativeContext
 {
+    std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
     NativeContext();
     ~NativeContext();
     const uint64_t lifetimeSerial = 0; // Local Board lifetime; never FNS, save data or a simulation clock.
@@ -609,6 +618,7 @@ struct NativeContext
     int travelBuffTick369=-1;
     std::unordered_map<uint32_t, NativeHeavyZombie313BState> heavyZombies313B;
     float sourceGoldDropPoints41=0;int sourceGoldCurseDueWave41=0,sourceGoldCurseLeaderWave41=-1,sourceGoldCurseRewardWave41=-1;
+    int32_t sourceGoldSpCurseDueWave41=0,sourceGoldSpCurseRewardWave41=-1;
     float sourcePoints=500.f; // Source Board.thePoints124, distinct from native sun and Fusion money.
     FusionExtendedBoard313State extendedBoard313;
     std::unordered_map<uint32_t,NativeNextZombie343State> nextZombies343;

@@ -71,7 +71,7 @@ struct NativeSourceZombieData
     bool sourceSpeedAura41=false; // Source314 permanent origin-speed write, independent of uniqueSpeed.
     bool sourcePaperReturning59=false; // Actual DolphinPaper.Angry direction/uniqueSpeed4, persistent through death.
     bool vehicleStopped=false; // Actual source18 beforeDying/collider-off presentation.
-    bool sourceCurse13=false; // Actual EffectType.ZombieCurse13 presence, not PlantCurse/GoldCurse or beforeDying.
+    bool sourceCurse13=false; // Actual EffectType.ZombieCurse13 presence, shared by the GoldCurse component.
     bool sourceLoveEffect41=false; // Actual permanent EffectType.Love11 membership, independent of MC.
     bool sourceLostBroken41=false; // Actual IBreakableZombie.IsBroken95/96.
     bool beforeDying=false; // Source base BodyTakeDamage latch, independent of deferred limb presentation.

@@ -286,6 +286,7 @@ bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313Sta
     auto r=Capture(z,s,h);NativeExtendedZombie313Input input;if(!Input(r,input)||s.failed||!s.initialized)return true;auto* data=GetNativeSourceZombieData(z);FusionExtendedBody313Plan plan;
     if(!TryPlanFusionExtendedBody313(data->kind,data->health,z->mBodyMaxHealth,damage,s.bodyStage,s.uniqueType,s.sourceStatus,z->mMindControlled,input.sourceShadowX,plan))return Fail(r,"Invalid source313 body subtraction plan.");
     if((plan.triggerThrow||plan.removeIronHead)&&!Preflight(r,NativeExtendedZombie313Operation::BodyChange))return Fail(r,"Source313 body callback unavailable before subtraction.");
+    if(r.kind==68&&plan.health<=0&&!CanRetireNativeSourceZombie313(z,2))return Fail(r,"Source68 mandatory death child unavailable before body debit.");
     data->health=plan.health;z->mBodyHealth=NativeSourceZombieLivenessHealth(plan.health);s.bodyStage=plan.bodyStage;s.sourceStatus=int8_t(plan.sourceStatus);s.uniqueType=plan.uniqueType;
     if(plan.triggerThrow)h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(data->kind==221?FusionSourceGraph313Param::Fly:FusionSourceGraph313Param::Throw);
     if(plan.removeIronHead&&!h.ironHead(z))return Fail(r,"Source313 prepared LoseIronHead failed after source subtraction.");return true;
@@ -321,7 +322,7 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     if(!s.initialized||s.failed)return true;if(s.logicTick==z->mBoard->mMainCounter)return true;s.logicTick=z->mBoard->mMainCounter;
     auto r=Capture(z,s,h);NativeExtendedZombie313Input i;if(!Input(r,i))return Fail(r,"Source313 actual world input unavailable.");
     if(r.kind==37&&!s.visible&&i.frame>s.bornFrame)s.visible=true;
-    if(!FusionFinish363Kind(r.kind)&&r.kind!=49&&FusionExtendedZombie313BaseLimbCallbacks(r.kind)&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
+    if(!FusionPatrolDolphin41Kind(r.kind)&&!FusionFinish363Kind(r.kind)&&r.kind!=49&&(r.kind==68||FusionExtendedZombie313BaseLimbCallbacks(r.kind))&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
     {bool attacking=false;if(!h.baseContact(z,attacking))return Fail(r,"Source313 shared base contact unavailable.");if(!Refresh(r))return true;r.z->mIsEating=attacking;}
     if(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212){if(!ProbeGarg(r,i))return Fail(r,"Source313 Garg contact failed.");}
     if(FusionExtendedZombie347Kind(r.kind))
@@ -425,7 +426,13 @@ NativeExtendedZombie313Death BeginNativeExtendedZombie313Death(Zombie* z,NativeE
     const auto operation=r.kind==40?NativeExtendedZombie313Operation::MachineDeath:r.kind==26?NativeExtendedZombie313Operation::KirovDeath:NativeExtendedZombie313Operation::IronDeath;
     if(!Preflight(r,operation))return NativeExtendedZombie313Death::Refused;
     s.deathConsumed=true;reason=normalized;s.sourceStatus=1;
-    if(FusionExtendedZombie347Kind(r.kind))return BeforeRetireNativeExtended347(z,reason,h)?(Refresh(r)?NativeExtendedZombie313Death::Proceed:NativeExtendedZombie313Death::OwnerRetired):NativeExtendedZombie313Death::Refused;
+    if(FusionExtendedZombie347Kind(r.kind))
+    {
+        if(!BeforeRetireNativeExtended347(z,reason,h))return NativeExtendedZombie313Death::Refused;
+        if(!Refresh(r))return NativeExtendedZombie313Death::OwnerRetired;
+        if(reason==0)h.graph.stateFor(r.z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Die);
+        return NativeExtendedZombie313Death::Proceed;
+    }
     if(r.kind==212&&!h.sourceBoard212(z,false))return NativeExtendedZombie313Death::Refused;
     if(!Refresh(r))return NativeExtendedZombie313Death::OwnerRetired;
     if(r.kind==40)

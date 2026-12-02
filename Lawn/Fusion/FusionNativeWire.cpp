@@ -1,4 +1,4 @@
-﻿#include "FusionPerf377.h"
+#include "FusionPerf377.h"
 #include "../../include/zlib/zlib.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -202,7 +202,13 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!SourceUltimateGatling41StateValid(v.kind,FusionUsesSource41Plant(v.kind),ultimate))io.valid=false;
     auto& attribute=v.sourceAttribute41;
     io.Bool(attribute.ready);io.F32(attribute.remaining);io.F32(attribute.maximum);io.F32(attribute.last);
-    io.Bool(attribute.completionPending);io.U32(attribute.revision);io.I32(v.sourceAttributeCount41);io.I32(v.sourcePlantStage41);io.Bool(v.sourceStarUp41);io.F32(v.sourceGoldSunflowerWait41);if(!std::isfinite(v.sourceGoldSunflowerWait41)||v.sourceGoldSunflowerWait41< -1||v.sourceGoldSunflowerWait41>.1f)io.valid=false;io.F32(v.sourceMelonFumeTimer41);if(!std::isfinite(v.sourceMelonFumeTimer41)||v.sourceMelonFumeTimer41<0||v.sourceMelonFumeTimer41>30||((v.kind!=1196||!FusionUsesSource41Plant(v.kind))&&v.sourceMelonFumeTimer41!=0))io.valid=false;io.F32(v.sourceNutGrowth41);io.F32(v.sourcePotExtra41.iceElapsed);io.U16(v.sourcePotExtra41.bloverDelayTicks);io.Bool(v.sourcePotExtra41.hypnoAlternate);if(!SourcePotExtra41StateValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePotExtra41))io.valid=false;if(!std::isfinite(v.sourceNutGrowth41)||v.sourceNutGrowth41<0||v.sourceNutGrowth41>1.001f)io.valid=false;io.U8(v.sourceSeedEffectPhase41);if(v.sourceSeedEffectPhase41>1)io.valid=false;io.F32(v.sourceSkillRemaining41);if(!std::isfinite(v.sourceSkillRemaining41)||v.sourceSkillRemaining41<0)io.valid=false;io.I32(v.sourceCryo41);io.F32(v.sourceNutFlashInterval41);io.F32(v.sourceNutFlashElapsed41);
+    io.Bool(attribute.completionPending);io.U32(attribute.revision);io.I32(v.sourceAttributeCount41);io.I32(v.sourcePlantStage41);io.Bool(v.sourceStarUp41);io.F32(v.sourceGoldSunflowerWait41);if(!std::isfinite(v.sourceGoldSunflowerWait41)||v.sourceGoldSunflowerWait41< -1||v.sourceGoldSunflowerWait41>.1f)io.valid=false;io.F32(v.sourceMelonFumeTimer41);if(!std::isfinite(v.sourceMelonFumeTimer41)||v.sourceMelonFumeTimer41<0||v.sourceMelonFumeTimer41>30||((v.kind!=1196||!FusionUsesSource41Plant(v.kind))&&v.sourceMelonFumeTimer41!=0))io.valid=false;io.F32(v.sourceNutGrowth41);io.F32(v.sourcePotExtra41.iceElapsed);io.U16(v.sourcePotExtra41.bloverDelayTicks);io.Bool(v.sourcePotExtra41.hypnoAlternate);
+    io.F32(v.sourcePotExtra41.fireCooldown);io.F32(v.sourcePotExtra41.dragonRecoveryCooldown);io.F32(v.sourcePotExtra41.dragonDamageCountdown);
+    if(v.sourcePotExtra41.dragonRecipients.size()>65535){io.valid=false;return;}
+    uint16_t dragonCount=uint16_t(v.sourcePotExtra41.dragonRecipients.size());io.U16(dragonCount);if(!io.valid)return;
+    if constexpr(std::is_same_v<IO,Reader>){if(size_t(dragonCount)>io.b.Remaining()/12){io.valid=false;return;}v.sourcePotExtra41.dragonRecipients.resize(dragonCount);}
+    for(auto& ref:v.sourcePotExtra41.dragonRecipients){io.U32(ref.uid);io.U32(ref.token);io.U16(ref.kind);io.U16(ref.netId);}
+    if(!SourcePotExtra41StateValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePotExtra41))io.valid=false;if(!std::isfinite(v.sourceNutGrowth41)||v.sourceNutGrowth41<0||v.sourceNutGrowth41>1.001f)io.valid=false;io.U8(v.sourceSeedEffectPhase41);if(v.sourceSeedEffectPhase41>1)io.valid=false;io.F32(v.sourceSkillRemaining41);if(!std::isfinite(v.sourceSkillRemaining41)||v.sourceSkillRemaining41<0)io.valid=false;io.I32(v.sourceCryo41);io.F32(v.sourceNutFlashInterval41);io.F32(v.sourceNutFlashElapsed41);
     auto& furnace=v.sourceFurnace41;
     io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);
     if(!NativePlantSourceAttribute41Valid(v))io.valid=false;
@@ -235,7 +241,7 @@ template <typename IO> void Fields(IO& io, NativeZombieButterData& v)
 { io.I32(v.ticks); io.Bool(v.visible); }
 template <typename IO> void Fields(IO& io, NativeZombieActionData& v)
 {
-    io.Bool(v.sourceGold41);io.Bool(v.sourceGoldDropCommitted41);io.F32(v.sourceGoldCurseRemaining41);io.I32(v.sourceGoldCurseReward41);
+    io.Bool(v.sourceGold41);io.Bool(v.sourceGoldDropCommitted41);io.F32(v.sourceGoldCurseRemaining41);io.I32(v.sourceGoldCurseReward41);io.I32(v.sourceSuperHypnoTransformAnchorAge41);
     io.F32(v.sourceSeaMarkRemaining41);
     io.U8(v.colorMask); io.F32(v.scale); io.Bool(v.doomOnDeath); io.Bool(v.jalaedOnDeath);
     io.I32(v.poisonLevel); io.I32(v.poisonTicks); io.I32(v.poisonDamageTicks);
@@ -595,7 +601,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         !UniqueIds(frame.sourceGraphs313,1024)||!UniqueIds(frame.waterZombies313,1024)||
         !UniqueIds(frame.heavyZombies313,1024)||!UniqueIds(frame.extendedZombies313,1024)||!UniqueIds(frame.bossZombies361,1024)||!NativeBossRoom366Valid(frame.bossRoom366)||
         !UniqueIds(frame.sourceObstacles313,1024)||!UniqueIds(frame.capturedPlants314,1024)||
-        !std::isfinite(frame.sourceGoldDropPoints41)||frame.sourceGoldDropPoints41<0||frame.sourceGoldCurseDueWave41< -1||frame.sourceGoldCurseLeaderWave41< -1||frame.sourceGoldCurseRewardWave41< -1||
+        !std::isfinite(frame.sourceGoldDropPoints41)||frame.sourceGoldDropPoints41<0||frame.sourceGoldCurseDueWave41< -1||frame.sourceGoldCurseLeaderWave41< -1||frame.sourceGoldCurseRewardWave41< -1||frame.sourceGoldSpCurseDueWave41< -1||frame.sourceGoldSpCurseRewardWave41< -1||
         !std::isfinite(frame.sourcePoints)||frame.sourcePoints<0||frame.extendedBoard313.ultimateCount<0||frame.extendedBoard313.ultimateFootballDrownCount<0||
         !std::isfinite(frame.extendedBoard313.punishTime)||frame.extendedBoard313.punishTime<0) return false;
     const auto family313=[&](const auto& records,const auto& owns,const auto& valid)
@@ -967,6 +973,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         return std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==id&&z.data==source->data.instanceToken;})?&source->data:nullptr;
     };
     for(const auto& record:frame.zombieActions)if((record.data.sourceGold41||record.data.sourceGoldCurseRemaining41>0||record.data.sourceGoldCurseReward41||record.data.sourceSeaMarkRemaining41>0||record.data.poisonSource41||record.data.sourceUltiEmbered41||record.data.sourceEmberActive41||record.data.sourceIsSmall41)&&!sourceOwner41(record.id))return false;
+    for(const auto& record:frame.zombieActions)if(record.data.sourceSuperHypnoTransformAnchorAge41>=0){const auto* owner=sourceOwner41(record.id);if(!owner||owner->kind!=212)return false;}
     for (const auto& record : frame.garlicZombies)
     {
         if(frame.selection.phase!=FusionBankPhase::Playing||!NativeGarlicActionStateValid(record.data,NativeFusionRowsForBackground(frame.background)))return false;
@@ -1193,7 +1200,7 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer,copy.dayZombies273);Vector(writer,copy.nightZombies281);Vector(writer,copy.jackboxZombies300);
     Vector(writer,copy.sourceGraphs313);Vector(writer,copy.waterZombies313);Vector(writer,copy.heavyZombies313);Vector(writer,copy.extendedZombies313);
     Vector(writer,copy.sourceObstacles313);Vector(writer,copy.capturedPlants314);
-    writer.F32(copy.sourceGoldDropPoints41);writer.I32(copy.sourceGoldCurseDueWave41);writer.I32(copy.sourceGoldCurseLeaderWave41);writer.I32(copy.sourceGoldCurseRewardWave41);
+    writer.F32(copy.sourceGoldDropPoints41);writer.I32(copy.sourceGoldCurseDueWave41);writer.I32(copy.sourceGoldCurseLeaderWave41);writer.I32(copy.sourceGoldCurseRewardWave41);writer.I32(copy.sourceGoldSpCurseDueWave41);writer.I32(copy.sourceGoldSpCurseRewardWave41);
     writer.F32(copy.sourcePoints);writer.I32(copy.extendedBoard313.ultimateCount);writer.I32(copy.extendedBoard313.ultimateFootballDrownCount);writer.F32(copy.extendedBoard313.punishTime);
     Vector(writer,copy.bossZombies361);FieldsBossRoom366(writer,copy.bossRoom366);
     TravelFields369(writer,copy.travelBuff369,copy.travelBuffCooldown369);
@@ -1274,7 +1281,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Vector(reader,decoded.dayZombies273,1024);Vector(reader,decoded.nightZombies281,1024);Vector(reader,decoded.jackboxZombies300,1024);
     Vector(reader,decoded.sourceGraphs313,1024);Vector(reader,decoded.waterZombies313,1024);Vector(reader,decoded.heavyZombies313,1024);Vector(reader,decoded.extendedZombies313,1024);
     Vector(reader,decoded.sourceObstacles313,1024);Vector(reader,decoded.capturedPlants314,1024);
-    reader.F32(decoded.sourceGoldDropPoints41);reader.I32(decoded.sourceGoldCurseDueWave41);reader.I32(decoded.sourceGoldCurseLeaderWave41);reader.I32(decoded.sourceGoldCurseRewardWave41);
+    reader.F32(decoded.sourceGoldDropPoints41);reader.I32(decoded.sourceGoldCurseDueWave41);reader.I32(decoded.sourceGoldCurseLeaderWave41);reader.I32(decoded.sourceGoldCurseRewardWave41);reader.I32(decoded.sourceGoldSpCurseDueWave41);reader.I32(decoded.sourceGoldSpCurseRewardWave41);
     reader.F32(decoded.sourcePoints);reader.I32(decoded.extendedBoard313.ultimateCount);reader.I32(decoded.extendedBoard313.ultimateFootballDrownCount);reader.F32(decoded.extendedBoard313.punishTime);
     Vector(reader,decoded.bossZombies361,1024);FieldsBossRoom366(reader,decoded.bossRoom366);
     TravelFields369(reader,decoded.travelBuff369,decoded.travelBuffCooldown369);

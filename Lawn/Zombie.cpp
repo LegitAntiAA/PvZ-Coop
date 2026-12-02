@@ -3,6 +3,7 @@
 #include "Fusion/FusionNativeCherryShooter.h"
 #include "Fusion/FusionNativeProducer.h"
 #include "Fusion/FusionSourceKnockBack41.h"
+#include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeFlag41.h"
 #include "Fusion/FusionNativeDriver363.h"
@@ -5397,6 +5398,9 @@ void Zombie::Update()
     TOD_ASSERT(!mDead);
 
     mZombieAge++;
+    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+     LawnFusion::UpdateNativeSourceSuperHypnoTransform41(this);
+     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
     {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
      LawnFusion::UpdateNativeSourcePortalEffect41(this);
      if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}

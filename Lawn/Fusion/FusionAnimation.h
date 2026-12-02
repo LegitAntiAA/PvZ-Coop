@@ -40,7 +40,7 @@ struct FusionAnimationMask
 // contract as TryGetNodeOffset. Full 3D TRS is composed before XY projection.
 // Sprite flips/skin do not affect a physics box. Native callers apply their
 // boardBasis/placement exactly once to corners before constructing native AABB.
-// Original enabled and nodeActive are separate; runtime script enable is NOT
+// Exact sampled Box61 enabled and nodeActive are separate; runtime script enable is NOT
 // inferred here. Geometry remains queryable when either flag is false.
 struct FusionAnimationBoxCollider303
 {

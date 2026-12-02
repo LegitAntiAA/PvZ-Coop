@@ -17,6 +17,7 @@ struct NativeNextZombie343State
     float endoflameBud41=15,endoflameBloom41=30,endoflameMorph41=0;
     uint16_t endoflameFireDelay41=0; // Actual destroy-cancelled100ms delayed damage callback.
     float paperGunSeconds41=0;uint8_t paperGunEvent41=0; //302 independent gun event, host-only gameplay clock.
+    uint8_t sandDodgeCount41=3;std::vector<uint32_t> sandIgnoredPlants41; // Exact67 Physics2D.IgnoreCollision full target generations, HOST ONLY.
     uint8_t elephantBites41=0;
     bool elephantAttack241=false;
     int pickaxeRiseColumn41=2;bool pickaxeReleased41=false;std::vector<uint16_t> pickaxeCaptured41;

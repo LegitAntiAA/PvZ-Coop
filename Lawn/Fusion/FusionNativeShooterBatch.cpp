@@ -314,8 +314,10 @@ bool InitializeSourceDoomShooter41(Plant* p)
 void ShootSourceDoom41(Plant* p)
 {
     if(!Live(p)||!SourceDoomBindings41(p))return;auto*d=GetNativePlantData(p);if(!d->sourceDoomShooter41.ready)return;
+    NativePlant41Key parentKey;if(!TryBindNativePlant41(p,parentKey))return;
     SourceShooterParent41Plan parent;if(!TrySourceShooterParent41(d->sourceDoomShooter41.parent,false,false,false,true,parent))return;
-    if(parent.event5&&!NativeSourcePlantShootEvent5Bindings41(p->mBoard))return;
+    if(parent.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;
+    p=ResolveNativeAttributePlant41(parentKey);if(!p)return;d=GetNativePlantData(p);
     SourceAttack41View attack;float x=0,y=0;if(!GetNativeSourceAttackDamage41(p,attack.damage)||!GetNativeSourcePlantNodePoint(p,SourceDoomMuzzle41(d->kind),x,y))return;
     if(d->kind==1194){
         if(d->batchShotCount<60)++d->batchShotCount;
@@ -409,17 +411,19 @@ bool InitializeSourceSniper41(Plant* p)
     d->batchShotCount=d->batchRageTicks=d->batchBagCount=d->batchMode=0;d->idleSeconds=0;d->shootSeconds=-1;
     p->mShootingCounter=p->mLaunchCounter=p->mDoSpecialCountdown=0;p->mTargetZombieID=ZOMBIEID_NULL;p->mState=STATE_READY;return true;
 }
-void SourceSniperShoot41(Plant* p)
+void SourceSniperShoot41(Plant* p,bool parentAnimShoot=true)
 {
     if(!Live(p)||!SourceSniperBindings41(p))return;auto*d=GetNativePlantData(p);auto& s=d->sourceSniper41;if(!s.ready)return;
-    SourceShooterParent41Plan parent;if(!TrySourceShooterParent41(s.parent,false,false,false,true,parent))return;
-    // Raw0 talent43/Travel2004 are actually false; Event5 is the same finite
-    // recipient guard used by source1425, never an unconditional empty sink.
-    if(parent.event5&&!NativeSourcePlantShootEvent5Bindings41(p->mBoard))return;
+    if(parentAnimShoot){
+        NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+        SourceShooterParent41Plan parent;if(!TrySourceShooterParent41(s.parent,false,false,false,true,parent))return;
+        if(parent.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;
+        p=ResolveNativeAttributePlant41(key);if(!p)return;d=GetNativePlantData(p);
+    }
     if(d->kind==1424)LawnNet::NetPlaySourceSound284(p->mApp,49,.5f,1.f);
     LawnNet::NetPlaySourceSound284(p->mApp,40,.2f,1.f);
     auto*z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);if(!z)return;if(!SourceSniperEligible41(z)){auto*previous=z;z=SourceSniperAcquire41(p);if(!z){if(GetNativeFusionZombieStatus(previous)==1||GetNativeSourceZombieData(previous)->beforeDying)p->mTargetZombieID=ZOMBIEID_NULL;return;}}
-    int raw=0,type=0;int32_t next=0;SourceAttack41View attack;if(!GetNativeSourceAttackDamage41(p,attack.damage)||!TrySourceSniper41Shot(s.shots,attack.damage,next,raw,type))return;
+    int raw=0,type=0;int32_t next=0;SourceAttack41View attack;if(!GetNativeSourceAttackDamage41(p,attack.damage)||!TrySourceSniper41Shot(GetNativePlantData(p)->sourceSniper41.shots,attack.damage,next,raw,type))return;
     const auto*zd=GetNativeSourceZombieData(z);if(!zd)return;const uint16_t kind=d->kind,zid=z->mNetId;const uint32_t token=zd->instanceToken,uid=p->mBoard->mZombies.DataArrayGetID(z),puid=p->mBoard->mPlants.DataArrayGetID(p),ptoken=d->instanceToken;
     auto*app=p->mApp;auto*b=p->mBoard;const uint64_t serial=GetNativeContextLifetimeSerial41(b);const uint32_t epoch=GetNativeContext(b)->epoch;
     const auto same=[&](){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch;};
@@ -427,7 +431,7 @@ void SourceSniperShoot41(Plant* p)
     const auto target=[&]()->Zombie*{if(!same())return nullptr;auto*q=b->mZombies.DataArrayTryToGet(uid);const auto*x=GetNativeSourceZombieData(q);return q&&!q->mDead&&q->mNetId==zid&&x&&x->instanceToken==token?q:nullptr;};
     const bool kill=kind==1424&&!(type==14?SourceSniper41Boss(zd->kind):SourceChomper41Gargantuar(zd->kind));
     if(!CanApplyNativeSourceTypedDamage41(z,type,raw,kind,false)||(kill&&!CanRetireNativeSourceZombie313(z,2)))return;
-    s.shots=next;const float x=s.crosshairX,y=s.crosshairY;const int order=s.crosshairOrder;
+    auto& currentSniper=GetNativePlantData(p)->sourceSniper41;currentSniper.shots=next;const float x=currentSniper.crosshairX,y=currentSniper.crosshairY;const int order=currentSniper.crosshairOrder;
     if(kind==1429){
         const int targetRow=z->mRow;(void)ApplyNativeSourceTypedDamage41(z,type,raw,kind,false);
         if(!(p=owner()))return;
@@ -499,6 +503,8 @@ bool SourcePuffShooter41Shot(Plant* p,std::size_t event)
 {
  if(!SourcePuffShooter41Actor(p))return false;
  if(!Live(p)||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
+ NativePlant41Key parentKey;if(!TryBindNativePlant41(p,parentKey)||!DispatchNativeSourcePlantOnShoot41(p))return true;
+ p=ResolveNativeAttributePlant41(parentKey);if(!p)return true;
  auto*d=GetNativePlantData(p);const auto kind=d->kind;
  if(kind==1107){
   for(const auto& e:GetFusionSource41SplitEmissionSpecs(kind))if(e.eventIndex==event)p->Fire(nullptr,p->mRow,WEAPON_PRIMARY,&e);
@@ -1018,6 +1024,11 @@ bool NativeSourceDoomShooter41WorldSupported(const Board*b){return SourceDoomWor
 bool InitializeNativeSourceDoomShooter41Plant(Plant*p){return SourceDoomPlant41(p)&&InitializeSourceDoomShooter41(p);}
 Projectile* LaunchNativeSourceDoom41(Plant*p,uint16_t k,int raw,int row,uint8_t way,uint8_t status,float x,float y,int report){return EmitSourceDoom41(p,k,raw,row,way,status,x,y,report);}
 bool NativeSourceSniper41WorldSupported(const Board*b){return SourceSniperWorld41(b)&&NativeSourcePlantShootEvent5Bindings41(const_cast<Board*>(b));}
+bool NativeSourceSniper41PublicShoot1(Plant*p)
+{
+    const auto*d=GetNativePlantData(p);if(!d||!SourceSniper41Kind(d->kind)||!FusionUsesSource41Plant(d->kind)||!d->sourceSniper41.ready)return false;
+    SourceSniperShoot41(p,false);return true;
+}
 bool InitializeNativeSourceSniper41Plant(Plant*p){return SourceSniperPlant41(p)&&InitializeSourceSniper41(p);}
 bool IsNativeShooterBatch(const Plant* p)
 {

@@ -1,4 +1,8 @@
-﻿#include "FusionNativeSpruce41.h"
+#include "FusionNativeSpruce41.h"
+#include "FusionSourcePlantShootEvent41Rules.h"
+#include "FusionNativeDroppedCards269.h"
+#include "FusionPlantTags41.h"
+#include <bit>
 #include "FusionNativeVisual.h"
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeRoof350.h"
@@ -14,6 +18,7 @@
 #include "FusionNativePlantDamage.h"
 #include <cmath>
 #include <map>
+#include <string_view>
 #include "../Board.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativePlantDisable363.h"
@@ -148,12 +153,12 @@ bool CommitSourceModifier41(const Attack41Key& key,SourcePlantAttack41State&& st
 }
 bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=0&&key!=15&&key!=55)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    if((key!=0&&key!=15&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next));
 }
 bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)
 {
-    if((key!=0&&key!=15&&key!=55)||!std::isfinite(value)||!std::isfinite(seconds)||
+    if((key!=0&&key!=15&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||!std::isfinite(seconds)||
        (stack&&(seconds<0||double(seconds*1000.f)>=2147483648.))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return TryModifyTempSourcePlantDamage41(next,key,value,seconds,stack,p->mBoard->mMainCounter)&&CommitSourceModifier41(owner,std::move(next));
 }
@@ -203,6 +208,15 @@ bool ApplyNativeSource1425Scared41(Plant* p)
     Attack41Key key(p);auto state=d->sourceAttack41;
     if(!TrySource1425Scared41(state))return false;auto* current=key.Resolve();if(!current)return false;
     current->sourceAttack41=std::move(state);return true;
+}
+bool AddNativeSourcePotSpeedLease41(Plant*p,float value)
+{
+ if(!Attack41Current(p,true))return false;auto*d=GetNativePlantData(p);
+ if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&
+    !InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
+ d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d))return false;Attack41Key key(p);auto next=d->sourceAttack41;
+ if(!TryAddSourcePotSpeedLease41(next,value,p->mBoard->mMainCounter))return false;
+ d=key.Resolve();if(!d)return false;d->sourceAttack41=std::move(next);return true;
 }
 bool AddNativeSourceJalaCornLease41(Plant* p,float sourceSeconds)
 {
@@ -515,6 +529,11 @@ bool DispatchNativeShooterEvents(Plant* plant)
     {
         bool due = false;
         if (!TryGetFusionShooterEventAtCounter(*profile, data->animationSpeed, plant->mShootingCounter, event, due) || !due) continue;
+        // Thrower.AnimShoot2 calls virtual Shoot2 directly; only AnimShoot owns Event5.
+        if(FusionUsesSource41Plant(data->kind)&&(!lobber||std::string_view(profile->visualState)!="shoot2")){
+            NativePlant41Key key;if(!TryBindNativePlant41(plant,key)||!DispatchNativeSourcePlantOnShoot41(plant,lobber))return true;
+            plant=ResolveNativeAttributePlant41(key);if(!plant)return true;data=GetNativePlantData(plant);
+        }
         if (emissions.empty()) plant->Fire(nullptr, plant->mRow, WEAPON_PRIMARY);
         else for (const auto& emission : emissions)
             if (emission.eventIndex == event) plant->Fire(nullptr, plant->mRow, WEAPON_PRIMARY, &emission);
@@ -530,20 +549,8 @@ bool Source1425Ordinary41(const Plant* p)
         c->sourceCampaign41Key.mode==0&&FindFusionCampaign41(c->sourceCampaign41Key)!=nullptr;
 }
 bool Source1425Event5BoardBindings41(Board* board)
-{
-    // These actual source listeners cannot be replaced by an empty event sink.
-    // The ordinary native facade has no managed plugin/rogue subscriptions.
-    // Until their native Event5 adapters exist, a live recipient refuses this route.
-    Plant* q=nullptr;while(board->IteratePlants(q))
-    {
-        const auto* d=GetNativePlantData(q);if(q->mDead||!d)continue;
-        switch(d->kind){case 908:case 986:case 987:case 1404:case 1405:case 1442:case 1473:case 1493:return false;default:break;}
-        // Existing legacy Kelp/Yellower receiver identities need their own
-        // captured-damage+way closure, never an arbitrary20 fallback.
-        switch(d->kind){case 1056:if(!FusionUsesSource41Plant(1056))return false;break;case 1178:if(!FusionUsesSource41Plant(1178))return false;break;case 1059:if(!FusionUsesSource41Plant(1059))return false;break;case 1150:return false;default:break;}
-    }
-    return true;
-}
+{return NativeSourcePlantShootEvent5Bindings41(board);}
+
 bool Source1425Bindings41(Plant* p)
 {
     bool dream=false;float x=0,y=0;
@@ -566,11 +573,8 @@ bool Source1425Travel2004_41(Plant* p,bool& value)
     if(!t||t->advanced||t->ultimate)return false;value=false;return true;
 }
 void Source1425Event5_41(Plant* p)
-{
-    // Conditional empty recipient set, rechecked at exact actual event dispatch.
-    // It is not a global no-op for future source or legacy listeners.
-    if(!Source1425Event5BoardBindings41(p->mBoard))LawnNet::NetTrace("Source1425 Event5 bindings changed id=%u",p->mNetId);
-}
+{(void)DispatchNativeSourcePlantShootEvent5_41(p);}
+
 void EmitSource1425Shot41(Plant* p,const SourceAttackEmission41& emission)
 {
     if(!Attack41Current(p,true)||!Source1425Bindings41(p)||emission.projectile!=0||
@@ -673,7 +677,7 @@ bool TryQueryNativeSourceScaredyDream41(const Board* board,bool& out)
     // Registered/custom/serialized/Star/IZ/Eve/plugin worlds are unbound.
     out=false;return true;
 }
-bool NativeSourcePlantShootEvent5Bindings41(Board* b){return b&&Source1425Event5BoardBindings41(b);}
+
 bool IsNativeSource1425Plant41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&d->kind==1425&&FusionUsesSource41Plant(1425);}
 bool QueryNativeSource1425Near41(Plant* p,bool& answer)
@@ -757,4 +761,6 @@ bool UpdateNativeSource1425Plant41(Plant* p)
     if(active)AdvanceNativeSourceAttackTimeline41(p,.01f,ops);
     return true;
 }
+#include "FusionNativePlantShootEvent41.inc"
+
 }

@@ -48,7 +48,7 @@ void UpdateNativeSourceCherryFastShoot41(Board*b)
 }
 bool CanApplyNativeSourceCherryPotRecovery41(Plant*p)
 {
- const auto*d=GetNativePlantData(p);return d&&d->kind==1243&&FusionUsesSource41Plant(1243)&&Host(p)&&NativeSourcePlantDamage41WorldSupported(p->mBoard);
+ const auto*d=GetNativePlantData(p);return d&&(d->kind==1243||d->kind==1474)&&FusionUsesSource41Plant(d->kind)&&Host(p)&&NativeSourcePlantDamage41WorldSupported(p->mBoard);
 }
 bool ApplyNativeSourceCherryPotRecovery41(Plant*p,bool /*real*/)
 {

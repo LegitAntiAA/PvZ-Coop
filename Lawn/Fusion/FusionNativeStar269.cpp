@@ -412,7 +412,17 @@ bool DispatchNativeStar269Shot(Plant* p)
     const auto* d=GetNativePlantData(p);const auto* clock=GetNativeStar269Timing(p);if(!clock)return true;
     int events=0;if(!TryGetFusionShooterEventsAtCounter(*clock,d->animationSpeed,p->mShootingCounter,events)||!events)return true;
     if(Storage(d->kind)){if(auto* s=EditNativeStar269PlantState(p)){s->attracting=true;GetNativePlantData(p)->batchMode=1;Blow(p);}return true;}
-    for(int e=0;e<events;++e){const std::size_t count=d->kind==1082?1:5;for(std::size_t i=0;i<count;++i)Emit(p,i);if(SourceStarPlant41(p))LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(3+Sexy::Rand(2)),.5f,1.f);else{(void)RandRangeInt(3,4);p->mApp->PlayFoley(FOLEY_THROW);}++GetNativePlantData(p)->batchShotCount;}return true;
+    for(int e=0;e<events;++e){
+        // One actual Shooter.AnimShoot publishes once, before its virtual73 fan.
+        if(SourceStarPlant41(p)){
+            NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!DispatchNativeSourcePlantOnShoot41(p))return true;
+            p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
+        }
+        const std::size_t count=d->kind==1082?1:5;for(std::size_t i=0;i<count;++i)Emit(p,i);
+        if(SourceStarPlant41(p))LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(3+Sexy::Rand(2)),.5f,1.f);
+        else{(void)RandRangeInt(3,4);p->mApp->PlayFoley(FOLEY_THROW);}
+        ++GetNativePlantData(p)->batchShotCount;
+    }return true;
 }
 bool GetNativeStar269VisualPose(const Plant* p,const char*& state,float& seconds)
 {

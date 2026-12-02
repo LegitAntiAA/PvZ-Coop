@@ -1,12 +1,14 @@
 #pragma once
 #include "FusionNativeExtendedZombie313.h"
 #include "FusionExtendedZombie347Rules.h"
+#include "FusionSourceDeathBudget319.h"
 class Projectile;class Board;class LawnApp;
 namespace LawnFusion
 {
 // All347 actors reuse extendedZombies313 + sourceGraphs313. No second owner,
 // native body clock, world container or client simulation is introduced.
 enum class NativeExtended347Operation:uint8_t {Initialize,Attribute,Throw,Pop,Death,Convert};
+bool PlanNativeChickenImp68Death41(Zombie*,FusionSourceDeathBudget319&,std::string* error=nullptr);
 bool DisarmNativeSourceHypnoPickaxe75(Zombie*);
 bool EnsureNativeExtended347Resources(Board*,uint16_t,std::string* error=nullptr);
 bool PreflightNativeExtended347(Zombie*,NativeExtended347Operation,std::string* error=nullptr);

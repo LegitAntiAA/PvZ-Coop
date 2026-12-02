@@ -68,10 +68,10 @@ bool StartSquash(Zombie* z,Plant* p)
 }
 }
 bool CanApplyNativeSourceFireLine363(Board* b,int row,bool hostile,std::string* error,int sourceReport,int capturedRaw,bool fix)
-{if(capturedRaw<0)return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra)){if(error)*error="Source FireLine whole target/death/conversion closure unavailable";return false;}return LawnNet::NetSourceSound284Ready(b->mApp,42);}
+{if(capturedRaw<0||!CanApplyNativeSourcePotFireRow41(b,row))return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra)){if(error)*error="Source FireLine whole target/death/conversion closure unavailable";return false;}return LawnNet::NetSourceSound284Ready(b->mApp,42);}
 bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport,int capturedRaw,bool fix)
 {
- if(capturedRaw<0)return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra))return false;
+ if(capturedRaw<0||!CanApplyNativeSourcePotFireRow41(b,row))return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra))return false;
  auto* app=b->mApp;const uint32_t epoch=GetNativeContext(b)->epoch;
  for(auto uid:targets)
  {
@@ -90,6 +90,12 @@ bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport
   if(k==1038){if(!NativeSourcePlantRecoveryAllowed41(p))continue;p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+3000);NativePlantHealthChanged(p);continue;}
   if(k==1129){NativeMachine268Element(b,row,2);continue;}
   if(hostile)ApplyNativeSourcePlantDamage(p,1000000,0);
+  if(k==1474||k==5005){
+   if(!Same(app,b,epoch))return true;
+   // CreateFireLine virtual62 continues on the same allocated generation,
+   // including a Pot retired by its preceding hostile damage callback.
+   p=b->mPlants.DataArrayTryToGet(uid);if(p)(void)ApplyNativeSourcePotFire41(p);
+  }
  }
  if(!Same(app,b,epoch))return true;
  GridItem* grid=nullptr;while(b->IterateGridItems(grid))if(!grid->mDead&&grid->mGridItemType==GRIDITEM_LADDER&&grid->mGridY==row)grid->GridItemDie();

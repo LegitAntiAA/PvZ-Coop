@@ -6709,12 +6709,13 @@ void Board::UpdateGameObjects()
     };
     LawnFusion::UpdateNativePlantDisables363(this);
     LawnFusion::UpdateNativeFurnaceAwards41(this,.01f);
+    LawnFusion::UpdateNativeSourcePotBuffs41(this);
     LawnFusion::UpdateNativeTravelBuffCooldown369(this);
     mark377(0);
 	Plant* aPlant = nullptr;
-	while (IteratePlants(aPlant))
+	while (mPlants.IterateNext(aPlant))
 	{
-		aPlant->Update();
+		if (!aPlant->mDead) aPlant->Update();
 	}
 
     mark377(1);
@@ -8743,8 +8744,9 @@ void Board::DrawGameObjects(Graphics* g)
 
 	{
 		Plant* aPlant = nullptr;
-		while (IteratePlants(aPlant))
+		while (mPlants.IterateNext(aPlant))
 		{
+			if (aPlant->mDead) continue;
 			if (aPlant->mOnBungeeState == PlantOnBungeeState::NOT_ON_BUNGEE)
 			{
 				AddGameObjectRenderItemPlant(aRenderList, aRenderItemCount, RenderObjectType::RENDER_ITEM_PLANT, aPlant);
@@ -13152,7 +13154,7 @@ bool Board::IteratePlants(Plant*& thePlant)
 {
 	while (mPlants.IterateNext(thePlant))
 	{
-		if (!thePlant->mDead)
+		if (!thePlant->mDead && LawnFusion::NativeSourcePlantListed41(thePlant))
 		{
 			return true;
 		}

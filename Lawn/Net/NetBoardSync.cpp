@@ -260,7 +260,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
 	if (!context || !board->mSeedBank) return false;
     NetPruneNativeFusionBridgeMetadata(board,*context);
 	frame.epoch = context->epoch;
-    frame.sourceGoldDropPoints41=context->sourceGoldDropPoints41;frame.sourceGoldCurseDueWave41=context->sourceGoldCurseDueWave41;frame.sourceGoldCurseLeaderWave41=context->sourceGoldCurseLeaderWave41;frame.sourceGoldCurseRewardWave41=context->sourceGoldCurseRewardWave41;
+    frame.sourceGoldDropPoints41=context->sourceGoldDropPoints41;frame.sourceGoldCurseDueWave41=context->sourceGoldCurseDueWave41;frame.sourceGoldCurseLeaderWave41=context->sourceGoldCurseLeaderWave41;frame.sourceGoldCurseRewardWave41=context->sourceGoldCurseRewardWave41;frame.sourceGoldSpCurseDueWave41=context->sourceGoldSpCurseDueWave41;frame.sourceGoldSpCurseRewardWave41=context->sourceGoldSpCurseRewardWave41;
     frame.sourcePoints=context->sourcePoints;frame.extendedBoard313=context->extendedBoard313;
     frame.bossRoom366=context->bossRoom366;frame.bossRoom366.lastTick=-1;
     if(frame.bossRoom366.trophyId&&!(frame.bossRoom366.won&&frame.bossRoom366.trophyClaimed))
@@ -1016,7 +1016,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
         captures->Prune();
     }
     else if(!frame.capturedPlants314.empty())return false;
-    context->sourceGoldDropPoints41=frame.sourceGoldDropPoints41;context->sourceGoldCurseDueWave41=frame.sourceGoldCurseDueWave41;context->sourceGoldCurseLeaderWave41=frame.sourceGoldCurseLeaderWave41;context->sourceGoldCurseRewardWave41=frame.sourceGoldCurseRewardWave41;
+    context->sourceGoldDropPoints41=frame.sourceGoldDropPoints41;context->sourceGoldCurseDueWave41=frame.sourceGoldCurseDueWave41;context->sourceGoldCurseLeaderWave41=frame.sourceGoldCurseLeaderWave41;context->sourceGoldCurseRewardWave41=frame.sourceGoldCurseRewardWave41;context->sourceGoldSpCurseDueWave41=frame.sourceGoldSpCurseDueWave41;context->sourceGoldSpCurseRewardWave41=frame.sourceGoldSpCurseRewardWave41;
     context->sourcePoints=frame.sourcePoints;context->extendedBoard313=frame.extendedBoard313;
     context->jackboxZombies300.clear();
     for(const auto& record:frame.jackboxZombies300)

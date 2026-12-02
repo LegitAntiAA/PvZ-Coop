@@ -66,9 +66,11 @@ void UpdateNativeWorldRemainder269Board(Board*);
 bool ActivateNativeWorldRemainder269Meteorite(Board*);
 Projectile* CreateNativeWorldRemainder269Meteorite(Board*,uint8_t type);
 // Exact source965 continuation operands; survive its water Die8.
-struct NativeSourceNuclearSquash41Birth {float x=0,y=0,life=0;int row=0,order=0,damage=0;};
+struct NativeSourceNuclearSquash41Birth {float x=0,y=0,life=0;int row=0,order=0,damage=0,column=-1;};
 bool CaptureNativeSourceNuclearSquash41(Plant*,const NativePlant41Key&,float x,float y,int raw,NativeSourceNuclearSquash41Birth&);
 bool EmitNativeSourceNuclearSquash41(const NativePlant41Key&,const NativeSourceNuclearSquash41Birth&);
+bool CaptureNativeSourceNuclearCherry41(Plant*,const NativePlant41Key&,int raw,NativeSourceNuclearSquash41Birth&);
+bool EmitNativeSourceNuclear41(const NativePlant41Key&,const NativeSourceNuclearSquash41Birth&);
 bool CanCreateNativeSourceRadiation41(Board*,int raw,int report,float life);
 Projectile* CreateNativeSourceRadiation41(Board*,float x,float y,int row,int raw,int report,float life);
 // Root binds the actual DoomType1/2 factory and source Particle27 separately.

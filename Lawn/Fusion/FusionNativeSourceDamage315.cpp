@@ -295,7 +295,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     if(!Authority(z)||raw<0||!SourceTypedDamage315Supported(sourceType))return false;
     bool bossImmune=false;if(!SourceBossDamageGate41(z,bossImmune))return false;if(bossImmune)return true;
     if(GetNativeSourceZombieData(z)->kind==259&&!ApplyNativeSourceEndoflame259Recoil(z,raw))return false;
-    if(GetNativeSourceZombieData(z)->kind==62&&FusionUsesSource41Zombie(62)&&RandRangeInt(0,2)==0)return true; // Actual MiniSnowMonster.TakeDamage one-in-three dodge.
+    if((GetNativeSourceZombieData(z)->kind==62||GetNativeSourceZombieData(z)->kind==67)&&FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind)&&RandRangeInt(0,2)==0)return true; // Actual MiniSnowMonster/MiniSandMonster.TakeDamage one-in-three dodge.
     sourceType=SourceProtectedPaperType41(z,sourceType);
     if(sourceType==12&&!NativeSnowBroad41CharredNoPicture(z)&&!NativeNutExtra41CharredNoPicture(z)&&!CanApplyNativeSourceType12Picture315(z,raw,nullptr,sourceReportType,fix))return false;
     int filtered=raw;if(FilterNativeJackbox309Damage(z,raw,filtered)&&filtered==0)return true;

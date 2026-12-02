@@ -71,7 +71,7 @@ bool TryGetFusionExtendedZombie313Family(uint16_t k,FusionExtendedZombie313Famil
     output=family;return true;
 }
 bool FusionExtendedZombie313OwnBodyDamage(uint16_t k){return FusionSourceKirovA41Kind(k)||FusionDriver363Kind(k)||Garg(k)||Iron(k)||k==40||k==26||FusionExtended347OwnBody(k);}
-bool FusionExtendedZombie313BaseLimbCallbacks(uint16_t k){return k==208||FusionFinish363Kind(k)||k==37||k==213||FusionBalloon343Kind(k)||FusionGroundShooter343Kind(k)||k==49||FusionSnowZombie363Kind(k)||FusionExtended347BaseLimbs(k);}
+bool FusionExtendedZombie313BaseLimbCallbacks(uint16_t k){return FusionPatrolDolphin41Kind(k)||k==208||FusionFinish363Kind(k)||k==37||k==213||FusionBalloon343Kind(k)||FusionGroundShooter343Kind(k)||k==49||FusionSnowZombie363Kind(k)||FusionExtended347BaseLimbs(k);}
 bool TryPlanFusionExtendedEffect313(uint16_t k,int status,FusionExtendedEffect313 effect,float seconds,FusionExtendedEffectAction313& output,float& resulting)
 {
     if(FusionExtendedZombie347Kind(k))return TryPlanFusionExtended347Effect(k,status,effect,seconds,output,resulting);

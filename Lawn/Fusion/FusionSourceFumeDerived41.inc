@@ -57,6 +57,7 @@ void UpdateDerivedFume41(Plant*p)
 bool FireDerivedFume41(Plant*p)
 {
  if(!DerivedFume41(p))return false;auto*d=GetNativePlantData(p);NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+ if(!DispatchNativeSourcePlantOnShoot41(p,false))return true;p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
  if(key.kind==1395){if(!d->batchBagCount)LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(3,4)),.5f,1);FumeAttack41(p);if((p=ResolveNativeAttributePlant41(key))){d=GetNativePlantData(p);d->batchBagCount=uint16_t((d->batchBagCount+1)%3);}return true;}
  if(key.kind==1193){d->batchMode=16;LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(59,60)),.5f,1);return true;}
  LawnNet::NetPlaySourceSound284(key.app,58,.5f,1);FumeAttack41(p);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);

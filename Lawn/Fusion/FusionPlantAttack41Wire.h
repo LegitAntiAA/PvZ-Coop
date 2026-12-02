@@ -23,6 +23,10 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
     uint16_t tempCount=uint16_t(s.tempDamage41.size());io.U16(tempCount);if(!io.valid)return;
     if constexpr(Reading){if(size_t(tempCount)>io.b.Remaining()/22){io.valid=false;return;}s.tempDamage41.resize(tempCount);}
     for(auto& w:s.tempDamage41){io.U8(w.key);io.F32(w.value);io.F32(w.remaining);io.F32(w.refreshDeadline);io.Bool(w.refresh);io.I32(w.initialNativeTick);io.I32(w.deadlineWrittenTick);}
+    if(s.potSpeed41.size()>65535){io.valid=false;return;}
+    uint16_t speedCount=uint16_t(s.potSpeed41.size());io.U16(speedCount);if(!io.valid)return;
+    if constexpr(Reading){if(size_t(speedCount)>io.b.Remaining()/12){io.valid=false;return;}s.potSpeed41.resize(speedCount);}
+    for(auto& w:s.potSpeed41){io.F32(w.value);io.F32(w.remaining);io.I32(w.initialNativeTick);}
     auto& t=s.timeline;io.Bool(t.ready);
     uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
     io.U8(phase);io.U32(t.loops);io.F32(t.seconds);

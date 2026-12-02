@@ -461,6 +461,14 @@
       "sourceFieldsSha256": "040b5b8b838f328d4bcbf27f4b2234ebbd3774743a84607144c4711c526d1121"
     },
     {
+      "id": 61,
+      "name": "Dolphinhead Football",
+      "info": "Moves across the field with nimble strides, eager to show off his stylish helmet.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Ignores plant collision while wearing his helmet. Upon reaching the first column or the edge of the lawn, he restores all HP, equips a new helmet, and reverses direction.</color>",
+      "introduce": "<align=left><color=black>This guy moves like a fish in water on the football field. Wait! It's supposed to be a metaphor! Who said you could flood the lawn!?</color>",
+      "cost": "",
+      "sourceFieldsSha256": "4cd981ebabbcd0b01736582595178115e2aed27054c566088a878239680abcde"
+    },
+    {
       "id": 62,
       "name": "Furling",
       "info": "A baby Snowfur that loves to tumble, but rarely survives it.\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Chill. Rolls forward. Upon hitting a plant, deals damage equal to its current HP, then dies.\n<color=black>•</color> Has a 1/3 chance to evade any damage.</color>",
@@ -499,6 +507,22 @@
       "introduce": "<align=left><color=black>\"We both wear football uniforms and carry banners. But I can roll, and he can't.\" Acrobat Football Zombie compared himself seriously to the Giga Football-nut Zombie and confidently concluded he was stronger. This confidence helps - now he runs faster to escape the Giga Football-nut Zombie's pursuit.</color>",
       "cost": "",
       "sourceFieldsSha256": "5b452823bd4b39c123495698bb57051f0ec08b636b4eb6aab37c05d58681bccf"
+    },
+    {
+      "id": 67,
+      "name": "Tumbling",
+      "info": "Moves like a tumbleweed; its small size makes it harder to hit.\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>Rolls forward, ignoring plants 2/3 of the time (each can ignore a maximum of 3 plants). When colliding with a plant, deals damage equal to its own health and dies. Has a 1/3 chance to evade any damage.</color>",
+      "introduce": "<align=left><color=black>Tumbling used to be a Furling. One day, it went out to play and got covered in sand at the beach, transforming it into the Tumbling. \"Sometimes plants ignore me because I use sand as camouflage!\" it thought to itself.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "d25b83a94f15f169e99d6cf50e75cc1d8d1757d7ecc6c6816320e202bfba868c"
+    },
+    {
+      "id": 68,
+      "name": "Chicken Jockey Zombie",
+      "info": "Rides a chicken that dashes forward to peck plants.\n\n<color=black>Toughness: </color><color=#4B0082>500</color>\n<color=black>Traits: </color><color=#4B0082>Moves and pecks extremely fast. When the chicken dies, an Imp falls from its back onto the field.</color>",
+      "introduce": "<align=left><color=black>What would you rather fight? 10 Zombie-sized Chicken or 100 Chicken-sized Zombies? Well, fret not if you don't know, they are now coming at you together!</color>",
+      "cost": "",
+      "sourceFieldsSha256": "6a6af33f2d8753e7aee4497d248fab86bc3b600aaeef6fdb190fb79600f6296b"
     },
     {
       "id": 72,
@@ -923,6 +947,14 @@
       "introduce": "<align=left><color=black>Zombotanies and their corresponding plants often have a rather strained relationship, but Nyan Squash Zombie and Nyan Squash get along remarkably well. They often chat, sing, and shop for new outfits together. Sometimes, she even helps Nyan Squash with hunting for Endoflames to squash on the lawn.</color>",
       "cost": "",
       "sourceFieldsSha256": "877369dd1693bebb258afebbc7e6980af23b52265a1eafd762041972eca715b1"
+    },
+    {
+      "id": 134,
+      "name": "Football Dolphin Tall-nut Zombie",
+      "info": "Weaves back and forth across the lawn to disrupt defense, moving with greater finesse when in good health.\n\n<color=black>Bite Damage: </color><color=#8B0000>100</color>\n<color=black>Toughness: </color><color=#8B0000>3000 + 12000 (Type 1)</color>\n<color=black>Speed: </color><color=#8B0000>Fast</color>\n<color=black>Special: </color><color=#8B0000>Immune to Immobilize and Knockback. Moves back and forth to the right of column 1. Inflicts Wet status on contact with plants. Ignores plants while Type 1 armor HP is above 2/3.</color>",
+      "introduce": "<align=left><color=black>Hard workouts gave Football Dolphin Tall-nut Zombie a robust physique, but also gave him a pointed head. Though he insists it's to reduce wind drag, the zombies unanimously believe he simply hasn't finished evolving since crawling out of the sea.\n</color>",
+      "cost": "",
+      "sourceFieldsSha256": "e9453c73f5f808146f09cca4a94c18c663e7b301ef3705f15437d99a23aafe77"
     },
     {
       "id": 200,

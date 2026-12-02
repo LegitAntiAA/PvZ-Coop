@@ -28,6 +28,7 @@ struct SourceTempDamage41Waiter
     uint8_t key=0;float value=0,remaining=0,refreshDeadline=0;
     bool refresh=false;int32_t initialNativeTick=0,deadlineWrittenTick=0;
 };
+struct SourceTempSpeed41Waiter {float value=0,remaining=0;int32_t initialNativeTick=0;};
 struct SourcePlantAttack41State
 {
     SourcePlantAttack41Policy policy=SourcePlantAttack41Policy::Unbound;
@@ -38,9 +39,10 @@ struct SourcePlantAttack41State
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
     uint8_t damageCount=0;
-    std::array<SourceAttackContribution41,8> damageEntries{}; // Actual insertion order; keys0/15/55 extend54/48/27/18/31.
+    std::array<SourceAttackContribution41,11> damageEntries{}; // Actual insertion order, including Pot keys56/58/61.
     SourceAttackTimeline41 timeline;
     SourceShooterParent41State parent; // Exact source Shooter +270/+274/+278/+27C.
+    std::vector<SourceTempSpeed41Waiter> potSpeed41; // Independent actual Jala/Dragon AddSpeed async waiters.
     std::vector<SourceTempDamage41Waiter> tempDamage41; // Same canonical attack state; canceled with actual owner destruction.
     std::vector<float> jalaRemaining; // Each entry is one independent +.5 contribution.
     std::vector<float> sunRepairRemaining31; // Independent30s +.1 callbacks; preserve accumulated f32 residue.
@@ -54,6 +56,8 @@ struct SourceAttackEmission41
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State&);
 bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy,int baseDamage,float interval,float countdown,SourcePlantAttack41State&);
 bool TryAddSourcePlantSpeed41(SourcePlantAttack41State&,float);
+bool TryAddSourcePotSpeedLease41(SourcePlantAttack41State&,float value,int32_t nativeTick);
+bool TryStepSourcePotSpeedLeases41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick);
 bool TrySetSourceCherryFastShoot106_41(SourcePlantAttack41State&);
 bool TryStepSourceCherryFastShoot106_41(SourcePlantAttack41State&,float);
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);

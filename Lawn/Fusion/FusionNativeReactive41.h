@@ -18,6 +18,8 @@ bool UpdateNativeReactive41(Plant*);
 bool InitializeNativeReactiveBlast41(Plant*);
 bool ApplyNativeReactiveBlast41(Plant*);
 bool TryActivateNativeSourceBombSkill41(Plant*);
+void UpdateNativeSourceSuperHypnoTransform41(Zombie*);
+bool TryCrashedNativeSourceInstantBomb41(Plant*); // Root: after crush protection, before setting generic latch.
 bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);
 // Source CreateFreeze488C50 ordinary-world branch, with source duration and
 // source null damage maker/report(-1). No caller plant is required or retired.

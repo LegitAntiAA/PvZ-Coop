@@ -304,6 +304,18 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{5007,"plant-source41-5007","portrait-source41-5007"},
+PlantPackage{5006,"plant-source41-5006","portrait-source41-5006"},
+PlantPackage{5005,"plant-source41-5005","portrait-source41-5005"},
+PlantPackage{1474,"plant-source41-1474","portrait-source41-1474"},
+PlantPackage{222,"plant-source41-222","portrait-source41-222"},
+PlantPackage{1493,"plant-source41-1493","portrait-source41-1493"},
+PlantPackage{1473,"plant-source41-1473","portrait-source41-1473"},
+PlantPackage{1405,"plant-source41-1405","portrait-source41-1405"},
+PlantPackage{1286,"plant-source41-1286","portrait-source41-1286"},
+PlantPackage{1317,"plant-source41-1317","portrait-source41-1317"},
+PlantPackage{1214,"plant-source41-1214","portrait-source41-1214"},
+PlantPackage{959,"plant-source41-959","portrait-source41-959"},
 PlantPackage{1501,"plant-source41-1501","portrait-source41-1501"},
 PlantPackage{1488,"plant-source41-1488","portrait-source41-1488"},
 PlantPackage{1356,"plant-source41-1356","portrait-source41-1356"},
@@ -616,7 +628,7 @@ PlantPackage{1292,"plant-source41-1292","portrait-source41-1292"},
 PlantPackage{1331,"plant-source41-1331","portrait-source41-1331"},
 PlantPackage{1171,"plant-source41-1171","portrait-source41-1171",false},
 PlantPackage{1173, "batch-1173", "portrait-batch-1173"},
-PlantPackage{1179, "batch-1179", "portrait-batch-1179"},
+PlantPackage{1179,"plant-source41-1179","portrait-source41-1179"},
 PlantPackage{1182, "batch-1182", "portrait-batch-1182"},
 PlantPackage{1183,"plant-source41-1183","portrait-source41-1183"},
 PlantPackage{1191, "batch-1191", "portrait-batch-1191"},
@@ -815,6 +827,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{158,"projectile-source41-158","idle",0.0f},
 ProjectilePackage{193,"projectile-source41-193","idle",0.0f},
 ProjectilePackage{168,"projectile-source41-168","idle",0.0f},
 ProjectilePackage{110,"projectile-source41-110","idle",0.0f},
@@ -2573,7 +2586,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         }
         options = &layeredOptions;
     }
-    if(IsNativeWater268ImplementedKind(data->kind)||data->kind==915||data->kind==1177||data->kind==1122)
+    if(IsNativeWater268ImplementedKind(data->kind)||data->kind==915||data->kind==1177||data->kind==1122||IsNativeSourceCherryRunner41(plant))
     {
         batchOptions=*options;
         const char* state=nullptr;float seconds=0;
@@ -2587,6 +2600,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1066)batchOptions.extraStates.push_back({"water",loopSeconds("water"),3});
         if(data->kind==252)batchOptions.extraStates.push_back({"water",loopSeconds("water"),1});
         if(data->kind==1069||data->kind==1122)batchOptions.extraStates.push_back({"fire",loopSeconds("fire"),1});
+        if(IsNativeSourceCherryRunner41(plant)){baseState="idle";baseSeconds=data->idleSeconds;actionState=nullptr;actionSeconds=-1;batchOptions.extraStates.push_back({"fire",loopSeconds("fire"),1,1.f});}
         if(data->kind==1177)batchOptions.extraStates.push_back({"leaves",loopSeconds("leaves"),2});
         if(GetNativeCannon268SubVisualPose(plant,state,seconds))batchOptions.extraStates.push_back({state,seconds,1});
         if(GetNativeShulk268HeadVisualPose(plant,state,seconds))
@@ -2732,6 +2746,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             out.options.rootScaleMultiplier=1.f+s.damageEntries[i].value*.04f;
     }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==1357)out.options.nodeActivityOverrides.push_back({"Pot_bottom/eye",data->sourceScaredyPot41.recipients.empty()});
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==5005)out.options.sortingGroupOverrides.push_back({"head",0,30000});
     if(FusionUsesSource41Plant(data->kind)&&FusionSource41BucketPlant(data->kind))
     {
         // Actual BucketPlant.ReplaceSprite -> ChangeSprite8847D0: disable

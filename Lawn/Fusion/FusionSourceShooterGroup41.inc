@@ -95,6 +95,7 @@ void ShooterGroup41Shot(Plant*p)
  if(!ShooterGroup41Active(p))return;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
  auto&parent=GetNativePlantData(p)->sourceShooterGroup41.parent;auto next=parent;SourceShooterParent41Plan plan;
  if(!TrySourceShooterParent41(next,false,false,false,true,plan)||(plan.event5&&!NativeSourcePlantShootEvent5Bindings41(p->mBoard)))return;parent=next;
+ if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;p=ResolveNativeAttributePlant41(key);if(!p)return;
  const uint16_t kind=key.kind;
  if(kind==1298){GetNativePlantData(p)->sourceShooterGroup41.fuming=true;ShooterGroup41Damage(p,1);if((p=ResolveNativeAttributePlant41(key)))LawnNet::NetPlaySourceSound284(p->mApp,58,.5f,1.f);return;}
  if(kind==1472){GetNativePlantData(p)->sourceShooterGroup41.delayedFumes.push_back(.2f);LawnNet::NetPlaySourceSound284(p->mApp,58,.5f,1.f);return;}

@@ -1,5 +1,8 @@
 #include "FusionNativeEffects269.h"
 #include "FusionNativeSpruce41.h"
+#include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeLastPlants269.h"
+#include "FusionNativeDroppedCards269.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativePortal41.h"
 #include "../GridItem.h"
@@ -21,6 +24,7 @@
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeSummon269.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeProducer.h"
@@ -41,6 +45,7 @@
 #include "../../Sexy.TodLib/TodFoley.h"
 #include <vector>
 #include <array>
+#include <limits>
 namespace LawnFusion {
 bool SetNativeSourceIceDoomFreeze41(Board* b,float seconds)
 {
@@ -371,6 +376,8 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
     for(auto ref:refs){if(!world.Same())return true;if((z=world.Resolve(ref))){ApplyNativeSourceTypedDamage41(z,10,raw,report,false);if(!world.Same())return true;if(callback&&(z=world.Resolve(ref)))callback(z);}}return true;
 }
 
+#include "FusionSourceSuperHypno41.inc"
+#include "FusionSourceInstantBomb41.inc"
 #include "FusionNativeBombExtra41.inc"
 #include "FusionNativeSeedEffect41.inc"
 
@@ -434,7 +441,7 @@ bool UpdateNativeReactive41(Plant* p) {
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
  if(SourceSeedEffect41Kind(d->kind)){state=d->kind==238&&d->sourceSeedEffectPhase41?"lightout":"idle";elapsed=d->kind==238&&d->sourceSeedEffectPhase41?d->shootSeconds:d->idleSeconds;return true;}
- if(SourceBombExtra41Kind(d->kind)){state=d->kind==1308?"explode":"idle";elapsed=d->kind==1308?d->idleSeconds*.8f/d->animationSpeed:d->idleSeconds;return true;}
+ if(SourceBombExtra41Kind(d->kind)){state=d->kind==1308||d->kind==1214||d->kind==1317||d->kind==5006?"explode":"idle";elapsed=d->kind==1214||d->kind==5006?d->idleSeconds*.7f:d->kind==1317?d->idleSeconds*.8f/d->animationSpeed:d->kind==1308?d->idleSeconds*.8f/d->animationSpeed:d->idleSeconds;return true;}
  state=d->kind==2?"Bomb":SourceIceInstant41Kind(d->kind)?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;
 }

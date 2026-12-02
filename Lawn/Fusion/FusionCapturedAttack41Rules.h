@@ -25,7 +25,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
     if(SourceWindLobber41Payload(from,k))return true;
-    if(from==965&&k==181)return true;
+    if((from==965||from==959)&&k==181)return true;
     if((from==1356&&(k==193||k==39))||(from==1488&&k==37))return true;
     if(from==1425&&k==0)return true;
     if((from==1168&&k==0)||(from==1165&&(k==15||k==97)))return true;

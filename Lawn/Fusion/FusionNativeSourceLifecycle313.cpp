@@ -1,4 +1,5 @@
 #include "FusionNativeProducer.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNextZombie343Rules.h"
 #include "FusionNativeQuickJackson367.h"
@@ -129,6 +130,7 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
  if(FusionSourceDriverA41Kind(r.kind)&&!z->mMindControlled)
  {const uint16_t children[]={r.kind==321?uint16_t(10):uint16_t(r.kind-1)};FusionSourceDeathBudget319 extra;
   if(!EnsureNativeSourceZombieClosure280(r.board,children,error)||!GetNativeSourceZombieBirthBudget319(r.board,children,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
+ if(r.kind==68){FusionSourceDeathBudget319 extra;if(!PlanNativeChickenImp68Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==335&&!z->mMindControlled){const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;FusionSourceDeathBudget319 extra;extra.projectiles=int(s->ammo)*14;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==63){FusionSourceDeathBudget319 extra;if(!PlanNativeGoldBungee63Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
   if(r.kind==98&&FusionUsesSource41Zombie(98)){FusionSourceDeathBudget319 extra;extra.coins=1;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}

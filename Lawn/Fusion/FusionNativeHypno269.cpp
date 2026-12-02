@@ -137,7 +137,13 @@ bool DispatchNativeHypno269Shot(Plant* p)
     if(!IsNativeHypno269Plant(p))return false;if(!Playing(p)||p->mDead)return true;
     const auto* d=GetNativePlantData(p);const auto* profile=GetNativeHypno269Timing(p);int count=0;
     if(d->shootSeconds>=0&&profile&&TryGetFusionShooterEventsAtCounter(*profile,d->animationSpeed,p->mShootingCounter,count))
-        for(int i=0;i<count;++i)Emit(p);
+        for(int i=0;i<count;++i){
+            if(FusionUsesSource41Plant(GetNativePlantData(p)->kind)){
+                NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!DispatchNativeSourcePlantOnShoot41(p))return true;
+                p=ResolveNativeAttributePlant41(key);if(!p)return true;
+            }
+            Emit(p);
+        }
     return true;
 }
 bool CanUseNativeHypno269Item(const Plant* p)

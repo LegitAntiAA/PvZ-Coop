@@ -17,6 +17,7 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {158,112,112,1,6,false,false},
     {157,0,0,4,255,true,true},
     {211,116,116,4,255,false,false},
     {223,27,27,10,255,false,false},
@@ -126,6 +127,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {158,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_melon_hypno.prefab"},
     {157,0.35f,1.0f,1.0f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_cabbage_small.prefab"},
     {211,0.4f,2.0175073f,1.3134866f,-0.012087107f,-0.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_fire.prefab"},
     {223,0.4f,2.2239718f,1.7006075f,-0.003484249f,-0.07547948f,"Resources/bullet/prefabs/Bullet_doomMelon.prefab"},
@@ -211,6 +213,7 @@ template<class Native> bool RunGeneratedLobber41Hit(uint16_t kind,Native& n)
  case 221:n.Jala();n.JalaRow();n.Butter(4.f,true);n.Sound(100,1);n.Effect(44);n.Retire();break;
  case 52:n.Damage(4,n.Base());n.Effect(0);n.MaterialSound();n.Retire();break;
  case 53:n.Damage(4,n.Base());n.MaterialSound();n.Bounce();n.Sun();n.Effect(84);break;
+ case 158:n.Effect(112);n.Damage(1,n.Base());n.Hypno(n.target);n.Splash(6);n.Sound(104,2);n.Retire();break;
  case 59:n.Effect(55);n.Damage(1,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
  case 60:{const int raw=n.FrozenDamage();n.Effect(56);n.Damage(3,raw);n.Cold(50);n.Splash(4);n.Sound(104,2);n.Retire();break;}
  case 61:n.Sound(98,2);n.Damage(4,n.PoisonDamage(20));n.PoisonAdd();n.Retire();break;
@@ -248,6 +251,7 @@ template<class Native> bool RunGeneratedLobber41Land(uint16_t kind,Native& n)
  case 61:n.Sound(98,2);break;
  case 62:n.Sound(100,1);n.Effect(57);break;
  case 63:n.Sound(0,3);n.Effect(57);break;
+ case 158:n.Effect(112);n.Splash(6);n.Sound(104,2);break;
  case 59:n.Effect(55);n.Splash(0);n.Sound(104,2);break;
  case 60:n.Effect(56);n.Splash(4);n.Sound(104,2);break;
  case 64:n.Effect(58);n.Splash(2);n.Sound(104,2);break;

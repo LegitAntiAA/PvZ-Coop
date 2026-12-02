@@ -844,6 +844,7 @@ void SourceScaredy41Shoot(Plant*p)
     auto*d=GetNativePlantData(p);auto parent=d->sourceScaredy41.parent;SourceShooterParent41Plan plan;
     if(!TrySourceShooterParent41(parent,false,false,false,true,plan)||(plan.event5&&!NativeSourcePlantShootEvent5Bindings41(p->mBoard)))return;
     d->sourceScaredy41.parent=parent;
+    if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;p=ResolveNativeAttributePlant41(key);if(!p)return;d=GetNativePlantData(p);
     if(d->kind==1042){
         auto&s=d->sourceScaredy41;s.interval=s.interval<=.2f?.2f:s.interval-.1f;
         float modifier=0;for(unsigned i=0;i<d->sourceAttack41.damageCount;++i)if(d->sourceAttack41.damageEntries[i].key==27)modifier=d->sourceAttack41.damageEntries[i].value;
@@ -1101,7 +1102,13 @@ bool DispatchNativeBatchShot(Plant* plant)
         bool due=false; if (!TryGetFusionShooterEventAtCounter(*timing,data->animationSpeed,plant->mShootingCounter,i,due) || !due) continue;
         if (profile->family==FusionBatchActionFamily::Caltrop)
         { if(SourceCaltrop41(plant)){(void)SourceCaltropStrike41(plant);}else if (!ApplyNativeFireCaltropStrike(plant)) HitArea(plant,false); }
-        else if (profile->family==FusionBatchActionFamily::Gloom) ApplyNativeAction266GloomAttack(plant);
+        else if (profile->family==FusionBatchActionFamily::Gloom) {
+            if(FusionUsesSource41Plant(data->kind)){
+                NativePlant41Key key;if(!TryBindNativePlant41(plant,key)||!DispatchNativeSourcePlantOnShoot41(plant))return true;
+                plant=ResolveNativeAttributePlant41(key);if(!plant)return true;data=GetNativePlantData(plant);
+            }
+            ApplyNativeAction266GloomAttack(plant);
+        }
         else if (profile->family==FusionBatchActionFamily::ManualFume) HitFume(plant,true,profile->damage);
         else if (profile->family==FusionBatchActionFamily::AdaptiveFume && plant->mState==STATE_KERNELPULT_BUTTER) HitFume(plant);
         else if (profile->family==FusionBatchActionFamily::Threepeater)
@@ -1281,13 +1288,14 @@ void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullpt
 }
 #include "FusionSourceSmallDoom41.inc"
 bool CanApplyNativeSourceJala41(Board* b,int row,int raw,int report,const NativeSourceBlastAfter41* after) {
- auto a=BlastArgs41(b,0,0,row,raw,report,true,false);return GatherBlast41(a,after);
+ auto a=BlastArgs41(b,0,0,row,raw,report,true,false);return CanApplyNativeSourcePotFireRow41(b,row)&&GatherBlast41(a,after);
 }
 bool ApplyNativeSourceJala41(Board* b,int row,int raw,int report,const NativeSourceBlastAfter41* after) {
- auto a=BlastArgs41(b,0,0,row,raw,report,true,false);if(!GatherBlast41(a,after))return false;
+ auto a=BlastArgs41(b,0,0,row,raw,report,true,false);if(!CanApplyNativeSourcePotFireRow41(b,row)||!GatherBlast41(a,after))return false;
  // Source sound/visual birth precedes the ordinary coroutine's first pass.
  b->DoFwoosh(row);LawnNet::NetBroadcastFwoosh(b->mApp,row);b->mApp->PlayFoley(FOLEY_JALAPENO_IGNITE);b->ShakeBoard(3,-4);
  ApplyBlastVictims41(a,after);if(!a.Same())return true;
+ ApplyNativeSourcePotFireRow41(b,row);if(!a.Same())return true;
  GridItem* item=nullptr;while(b->IterateGridItems(item))if(!item->mDead&&item->mGridItemType==GRIDITEM_LADDER&&item->mGridY==row)item->GridItemDie();
  b->mIceTimer[row]=(std::min)(b->mIceTimer[row],20);return true;
 }

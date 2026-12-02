@@ -102,7 +102,7 @@ def read_clip(path, source_skin=False):
             if kind == "float":
                 curve["attribute"] = required(block, "attribute")
                 curve["classID"] = int(required(block, "classID"))
-                supported = {(61, "m_Offset.y"), (61, "m_Size.y"), (1, "m_IsActive"), (212, "m_Color.r"), (212, "m_Color.g"), (212, "m_Color.b"),
+                supported = {(61, "m_Offset.y"), (61, "m_Size.y"), (61, "m_Enabled"), (1, "m_IsActive"), (212, "m_Color.r"), (212, "m_Color.g"), (212, "m_Color.b"),
                              (212, "m_Color.a"), (212, "m_Enabled"), (212, "m_FlipX"), (212, "m_FlipY"), (212, "m_SortingOrder")}
                 if source_skin and curve["classID"]==114 and curve["attribute"]=="m_AutoRebind":
                     script=required(block,"script")
@@ -114,8 +114,13 @@ def read_clip(path, source_skin=False):
                 if curve["classID"]==61:
                     curve["scriptFileId"]=reference(block,"script")
                     if curve["scriptFileId"]!=0 or any(not math.isfinite(k["time"]) or k["time"]<0 or not math.isfinite(k["value"]) or math.isnan(float(k["inSlope"])) or math.isnan(float(k["outSlope"])) for k in keys):
-                        raise ValueError("invalid BoxCollider2D Y binding")
+                        raise ValueError("invalid BoxCollider2D binding")
                     if curve["attribute"]=="m_Size.y" and any(k["value"]<=0 for k in keys):raise ValueError("nonpositive BoxCollider2D Y size")
+                    if curve["attribute"]=="m_Enabled":
+                        if any(k["value"] not in (0,1) for k in keys):raise ValueError("nonbinary BoxCollider2D enabled curve")
+                        for a,b in zip(keys,keys[1:]):
+                            if a["value"]!=b["value"] and math.isfinite(float(a["outSlope"])) and math.isfinite(float(b["inSlope"])):
+                                raise ValueError("interpolated BoxCollider2D enabled curve is unsupported")
                 if curve["classID"] == 212:
                     curve["scriptFileId"] = reference(block, "script")
                     if curve["scriptFileId"] != 0 or any(not math.isfinite(key["value"]) for key in keys):

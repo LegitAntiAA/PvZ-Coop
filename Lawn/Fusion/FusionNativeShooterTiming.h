@@ -87,10 +87,18 @@ bool IsNativeSource1425Plant41(const Plant*);
 bool CanCreateNativeSource1425Plant41(Board*);
 bool InitializeNativeSource1425Plant41(Plant*);
 bool NativeSourcePlantShootEvent5Bindings41(Board*);
+// Exact EventManager subscription lifetime; call only from real Source Start/Die.
+bool RegisterNativeSourcePlantShootListener41(Plant*);
+void RemoveNativeSourcePlantShootListener41(Plant*,int reason);
+bool DispatchNativeSourcePlantShootEvent5_41(Plant*);
+bool DispatchNativeSourcePlantOnShoot41(Plant*,bool thrower=false);
+bool QueryNativeSourceSniperLilyCollider41(const Plant*,bool& enabled);
 bool RestoreNativeSource1425AttackClock41(Plant*); // Last realDisable363 lease removed only.
 bool UpdateNativeSource1425Plant41(Plant*); // true owns route, including refused bindings/client/pause.
 bool QueryNativeSource1425Near41(Plant*,bool&);
 bool QueryNativeSource1425Shootable41(Plant*,bool&);
 bool QueryNativeSourceScaredyShootable41(Plant*,bool&);
+bool AddNativeSourcePotSpeedLease41(Plant*,float value);
+
 }
 #endif

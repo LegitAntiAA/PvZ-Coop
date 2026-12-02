@@ -140,6 +140,7 @@ struct NativeSnapshotFrame
     std::vector<NativeSnapshotRecord<FusionSourceObstacle313View>> sourceObstacles313;
     std::vector<NativeSnapshotRecord<CapturedSourcePlant314View>> capturedPlants314;
     float sourceGoldDropPoints41=0;int sourceGoldCurseDueWave41=0,sourceGoldCurseLeaderWave41=-1,sourceGoldCurseRewardWave41=-1;
+    int32_t sourceGoldSpCurseDueWave41=0,sourceGoldSpCurseRewardWave41=-1;
     float sourcePoints=500;
     FusionExtendedBoard313State extendedBoard313;
     std::vector<NativeSnapshotRecord<NativeStar269PlantState>> star269Plants;

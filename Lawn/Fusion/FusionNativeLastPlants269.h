@@ -6,11 +6,12 @@ class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
 bool SetNativeSourceGold41(Zombie*);
-bool QueueNativeSourceGoldCurse41(Board*);
+bool QueueNativeSourceGoldCurse41(Board*,bool sp=false);
 void NativeSourceNaturalGoldLeader41(Zombie*,int actualSourceWave);
 void UpdateNativeSourceGoldCurse41(Zombie*);
 void NativeSourceGoldDeath41(Zombie*);
 bool ApplyNativeSourceGoldHypno938(Plant*);
+bool ApplyNativeSourceGoldHypno41(Plant*); // Actual938/5007 operation; false means preflight refused.
 // Root binds real source mode/Travel state; unavailable factories remain gates.
 bool NativeLastPlants269Advanced(const Plant*,unsigned trait);
 bool NativeLastPlants269Shooting(const Board*);

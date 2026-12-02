@@ -461,6 +461,14 @@
       "sourceFieldsSha256": "040b5b8b838f328d4bcbf27f4b2234ebbd3774743a84607144c4711c526d1121"
     },
     {
+      "id": 61,
+      "name": "Дельфиноголовый зомби-футболист",
+      "cost": "",
+      "info": "Ловко носится по газону, щеголяя своим необычным шлемом.\n\n<color=black>Прочность: </color><color=#4B0082>720 + 1400 (броня типа 1)</color>\n<color=black>Особенности: </color><color=#4B0082>В шлеме проходит сквозь растения. У первого столбца и правого края газона восстанавливает здоровье, обновляет шлем и меняет направление.</color>",
+      "introduce": "<align=left><color=black>На футбольном поле он чувствует себя как рыба в воде. Стоп! Это же метафора! Кто разрешил затопить газон!?</color>",
+      "sourceFieldsSha256": "4cd981ebabbcd0b01736582595178115e2aed27054c566088a878239680abcde"
+    },
+    {
       "id": 62,
       "name": "Furling",
       "info": "A baby Snowfur that loves to tumble, but rarely survives it.\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Chill. Rolls forward. Upon hitting a plant, deals damage equal to its current HP, then dies.\n<color=black>•</color> Has a 1/3 chance to evade any damage.</color>",
@@ -499,6 +507,22 @@
       "introduce": "<align=left><color=black>\"We both wear football uniforms and carry banners. But I can roll, and he can't.\" Acrobat Football Zombie compared himself seriously to the Giga Football-nut Zombie and confidently concluded he was stronger. This confidence helps - now he runs faster to escape the Giga Football-nut Zombie's pursuit.</color>",
       "cost": "",
       "sourceFieldsSha256": "5b452823bd4b39c123495698bb57051f0ec08b636b4eb6aab37c05d58681bccf"
+    },
+    {
+      "id": 67,
+      "name": "Перекатыш",
+      "cost": "",
+      "info": "Катится, как перекати-поле; из-за небольшого размера в него трудно попасть.\n\n<color=black>Прочность: </color><color=#4B0082>300</color>\n<color=black>Особенности: </color><color=#4B0082>Катится вперёд и с вероятностью 2/3 проходит сквозь растение; каждый Перекатыш может пропустить не больше 3 растений. При столкновении наносит растению урон, равный своему текущему здоровью, и погибает. С вероятностью 1/3 уклоняется от любого урона.</color>",
+      "introduce": "<align=left><color=black>Раньше Перекатыш был Пушистиком. Однажды он пошёл играть на пляж, вымазался в песке и превратился в Перекатыша. «Иногда растения меня не замечают, ведь песок — отличный камуфляж!» — подумал он.</color>",
+      "sourceFieldsSha256": "d25b83a94f15f169e99d6cf50e75cc1d8d1757d7ecc6c6816320e202bfba868c"
+    },
+    {
+      "id": 68,
+      "name": "Зомби-наездник на курице",
+      "cost": "",
+      "info": "Мчится верхом на курице и клюёт растения.\n\n<color=black>Прочность: </color><color=#4B0082>500</color>\n<color=black>Особенности: </color><color=#4B0082>Очень быстро двигается и клюёт растения. После гибели курицы с её спины на газон падает Бесёнок.</color>",
+      "introduce": "<align=left><color=black>С кем вы предпочли бы сразиться: с 10 курицами размером с зомби или со 100 зомби размером с курицу? Если не можете решить, не волнуйтесь: теперь они нападают вместе!</color>",
+      "sourceFieldsSha256": "6a6af33f2d8753e7aee4497d248fab86bc3b600aaeef6fdb190fb79600f6296b"
     },
     {
       "id": 72,
@@ -923,6 +947,14 @@
       "introduce": "<align=left><color=black>Zombotanies and their corresponding plants often have a rather strained relationship, but Nyan Squash Zombie and Nyan Squash get along remarkably well. They often chat, sing, and shop for new outfits together. Sometimes, she even helps Nyan Squash with hunting for Endoflames to squash on the lawn.</color>",
       "cost": "",
       "sourceFieldsSha256": "877369dd1693bebb258afebbc7e6980af23b52265a1eafd762041972eca715b1"
+    },
+    {
+      "id": 134,
+      "name": "Футбольный дельфин-Высокий орех",
+      "cost": "",
+      "info": "Снует по газону туда и обратно, расстраивая оборону. Пока здоров, двигается особенно ловко.\n\n<color=black>Урон укуса: </color><color=#8B0000>100</color>\n<color=black>Прочность: </color><color=#8B0000>3000 + 12000 (броня типа 1)</color>\n<color=black>Скорость: </color><color=#8B0000>Быстрая</color>\n<color=black>Особенности: </color><color=#8B0000>Невосприимчив к обездвиживанию и отбрасыванию. Патрулирует справа от первого столбца. При касании накладывает на растения Намокание. Проходит сквозь растения, пока здоровье брони типа 1 выше 2/3.</color>",
+      "introduce": "<align=left><color=black>Упорные тренировки дали Футбольному дельфину-Высокому ореху крепкое тело и острую голову. Он уверяет, что такая форма уменьшает сопротивление воздуха. Остальные зомби единодушны: он просто не закончил эволюционировать, когда выбрался из моря.</color>",
+      "sourceFieldsSha256": "e9453c73f5f808146f09cca4a94c18c663e7b301ef3705f15437d99a23aafe77"
     },
     {
       "id": 200,

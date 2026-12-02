@@ -83,6 +83,10 @@ const char* CohortPrefab316(uint16_t kind)
 {
     switch(kind)
     {
+    case 61:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballDolphin.prefab":nullptr;
+    case 134:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TallNutFootballDolphin.prefab":nullptr;
+    case 67:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MiniSandMonster.prefab":nullptr;
+    case 68:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ChickenImp.prefab":nullptr;
     case 133:return FusionUsesSource41Zombie(133)?"Resources/zombies/_prefab/SqualourZombie.prefab":nullptr;
     case 115:return "Resources/zombies/_prefab/SquashZombie.prefab";
     case 116:return "Resources/zombies/_prefab/JalaSquashZombie.prefab";
@@ -553,6 +557,10 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {121,"db029613b8960602ae049042383811a850abde9d859cea41857181c845da1ec1",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
     {75,"4dfb4ffea5492584b361ec73435517e252f46ca799d5de171585fadd6e834846",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {63,"d8d208b2d996b61e72d985c4f1ed1ef280cb27944bf94ecd577a824ca2b9ce27",{0.413f,-1.854f,0.0f,0.0f,0.0f,0.0f,1.0f,0.68f,0.68f,1.7435899f},1.0f},
+    {67,"34709adef75c65fc8d5b9693220696b55185c2f83b48f2c4f20d2f9f5f70d153",{-2.387f,2.438f,0.0f,0.0f,0.0f,0.0f,1.0f,0.29289f,0.29289f,0.29289f},1.0f},
+    {68,"c6ceeb64b5d3c5c94559b30faff15faf51ce93b12c4fd229b088e1b5609e73b0",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.6666666f},1.0f},
+    {61,"b50f800f505bbe93bfc751782c571b508f7d0a6e1f28f2f872bbd038c1ba6639",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {134,"ff4f47bf63530fc9cf76d11083821384517d83f40ecf2f0a62338e94a4a20ba0",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -825,6 +833,8 @@ void Fields351(uint16_t kind,ZombieModel& model)
         break;
 
 
+    case 61:model.fields351["theFirstArmor"]={"Zombie_football_head/Zombie_football_helmet"};break;
+    case 134:model.fields351["theFirstArmor"]={"Zombie_football_head/head"};break;
     case 202:
         model.fields351["theFirstArmor"]={"Zombie_head/head1"};
         break;
@@ -2261,6 +2271,14 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(FusionPatrolDolphin41Kind(kind))
+    {
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+        if(kind==61&&!NativeSource41ZombieHasFirstArmor(z))
+            o.hiddenNodePaths.push_back(m.fields351.at("theFirstArmor").front());
+        else if(!FieldChildren351(m,o,"theFirstArmor",v.firstArmorStage))return false;
+    }
     if(kind==205||kind==210||kind==219)
     {
         const char* a=kind==205?"11":"yuan1";const char* b=kind==205?"21":"yuan2";const char* c=kind==205?"31":"yuan3";
@@ -2665,7 +2683,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         if(!model.animation.TryGetNodeActivity("Mask",mask,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
         if(mask)pose.options.nativeMaskClipBottom=sy-z->mY;
     }
-    const bool baseParts=kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
+    const bool baseParts=FusionPatrolDolphin41Kind(kind)||kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
         kind==28||kind==32||FusionLadder313BKind(kind)||kind==34||FusionBungeeShared41Kind(kind)||kind==203||kind==223||
         kind==202||kind==204||kind==218||kind==220;
     if(baseParts)

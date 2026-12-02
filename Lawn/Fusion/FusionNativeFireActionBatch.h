@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_FIRE_ACTION_BATCH_H
 #include "FusionFireActionBatchRules.h"
 #include "FusionSourceBlow41Rules.h"
+#include "FusionSourceCherryRunner41Rules.h"
 #include "../../SexyAppFramework/Rect.h"
 class Board;
 class Plant;
@@ -17,6 +18,8 @@ bool CanAttachNativeSourceBlow41(const Zombie*);
 bool AttachNativeSourceBlow41(Zombie*);
 bool SetNativeSourceLoveEffect41(Zombie*,bool active);
 void UpdateNativeSourceBlows41(Zombie*);
+bool IsNativeSourceCherryRunner41(const Plant*);
+bool NativeSourcePlantListed41(const Plant*); // Real source list membership, independent of native allocation.
 bool IsNativeFireAction(const Plant* plant);
 void InitializeNativeFireAction(Plant* plant);
 // Host only, after common stateCountdown decrement; false lets the shared

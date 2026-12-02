@@ -83,8 +83,8 @@ bool TryPlanFusionSource41SuperCherryPlantHit(uint16_t kind,bool caltrop,bool fl
     if(caltrop||flying||kind==12||kind==301||kind==366||kind==921||kind==1095){out=result;return true;}
     if(kind==903||kind==922||kind==1003||kind==1164||kind==1169)
         result={FusionSuperCherryPlantEffect::Heal,200}; // ChargeByCherry5229F0 is virtual Recover(200,15,true,false).
-    else if(kind==1243&&FusionUsesSource41Plant(1243))result={FusionSuperCherryPlantEffect::RecoverPot,0};
-    else if(kind==1243||kind==5005)return false; // DragonPot remains an explicit separate receiver.
+    else if((kind==1243||kind==5005)&&FusionUsesSource41Plant(kind))result={FusionSuperCherryPlantEffect::RecoverPot,0};
+    else if(kind==1243||kind==5005)return false;
     else if(cover)result={};
     else
     {

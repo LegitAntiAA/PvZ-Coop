@@ -164,6 +164,10 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {121,"zombie-source41-121","Resources/zombies/_prefab/RandomGargantuar.prefab","db029613b8960602ae049042383811a850abde9d859cea41857181c845da1ec1",0,false,false},
     {75,"zombie-source41-75","Resources/zombies/_prefab/HypnoJalapenoPickaxeZombie.prefab","4dfb4ffea5492584b361ec73435517e252f46ca799d5de171585fadd6e834846",0,true,true},
     {63,"zombie-source41-63","Resources/zombies/_prefab/GoldBungiZombie.prefab","d8d208b2d996b61e72d985c4f1ed1ef280cb27944bf94ecd577a824ca2b9ce27",1,false},
+    {67,"zombie-source41-67","Resources/zombies/_prefab/MiniSandMonster.prefab","34709adef75c65fc8d5b9693220696b55185c2f83b48f2c4f20d2f9f5f70d153",0,false},
+    {68,"zombie-source41-68","Resources/zombies/_prefab/ChickenImp.prefab","c6ceeb64b5d3c5c94559b30faff15faf51ce93b12c4fd229b088e1b5609e73b0",0,false},
+    {61,"zombie-source41-61","Resources/zombies/_prefab/FootballDolphin.prefab","b50f800f505bbe93bfc751782c571b508f7d0a6e1f28f2f872bbd038c1ba6639",0,true},
+    {134,"zombie-source41-134","Resources/zombies/_prefab/TallNutFootballDolphin.prefab","ff4f47bf63530fc9cf76d11083821384517d83f40ecf2f0a62338e94a4a20ba0",0,true},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

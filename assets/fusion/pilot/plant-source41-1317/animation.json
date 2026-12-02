@@ -1,0 +1,2912 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/Jalapeno/DoomJalapeno/DoomJalapenoprefab.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": false,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "DoomJalapenoPrefab",
+      "active": true,
+      "tag": "Plant",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.55,
+        "y": 0.969,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.33,
+        "y": 0.33,
+        "z": 0.33
+      }
+    },
+    {
+      "name": "Jalapeno_body",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Jalapeno_body",
+      "position": {
+        "x": -1.192093e-07,
+        "y": 1.8,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Jalapeno_stem",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "Jalapeno_body/Jalapeno_stem",
+      "position": {
+        "x": 0.15,
+        "y": 2.07,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Jalapeno_stem_1",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 2,
+      "path": "Jalapeno_body/Jalapeno_stem/Jalapeno_stem_1",
+      "position": {
+        "x": -0.11,
+        "y": 0.18,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "DoomShroom_sleepinghead2",
+      "active": false,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "Jalapeno_body/DoomShroom_sleepinghead2",
+      "position": {
+        "x": -0.305,
+        "y": 1.1950008,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "DoomShroom_sleepinghead",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 1,
+      "path": "Jalapeno_body/DoomShroom_sleepinghead",
+      "position": {
+        "x": -0.305,
+        "y": 1.1950008,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "Shadow",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "Shadow",
+      "position": {
+        "x": 0.1,
+        "y": 0.33,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 5.3666663,
+        "y": 5.3666663,
+        "z": 0.7666666
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/61db4d594b32.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: plantshadow\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 88\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    b79a0977f249dd948866a2f5a914ba3a: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f4457149938bde4bafd1595cd7cde33, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1beec51383e00000000ae47e13eec51383e00000000ae47e1beec5138be00000000ae47e13eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 88\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 44, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/board/plantshadow.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 88.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 88.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "54d8646a7af89cc468f402b56be3d3ab",
+      "node": 6,
+      "sortingOrder": 0,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Jalapeno_body\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 238\n    height: 358\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: -2842037421138745842\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 66\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 16\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060004000b0003000b0004000a000b00030001000a00030009000a0001000200090001000f000e000c000d000c000e0005000c000d0007000c0005000600070005000b00070006000a0007000b00090007000a00020007000900000007000200080007000000000003000500040005000300060005000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 16\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 320\n      _typelessdata: 7b148e3fd7a3b03f000000006666263f7b14ae3f000000001f852b3f1f85ab3f000000009a99193f7b14ae3f00000000e17a143f1f85ab3f000000003333b33eb81ee53f00000000e17a143fb81ea53f00000000ec51983fb81ee5bf00000000ec51983f7b146e3f000000001f852b3fb81ea53f000000006666263f5c8fa23f000000009a99193f5c8fa23f000000008fc2f5beb81ee5bf000000000ad783bfb81ee53f00000000ec5198bf0000e03f00000000ec5198bfa4707dbf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 238\n      height: 358\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 123, z: 100, w: 183}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.1100000143051147,
+            "y": 1.3799999952316284,
+            "z": 0.0,
+            "u": 0.4570312527939677,
+            "v": 0.6865234379656613
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": 1.3600000143051147,
+            "z": 0.0,
+            "u": 0.3671874953433871,
+            "v": 0.6884765611030161
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": 1.340000033378601,
+            "z": 0.0,
+            "u": 0.371093753259629,
+            "v": 0.690429684240371
+          },
+          {
+            "x": 0.6000000238418579,
+            "y": 1.3600000143051147,
+            "z": 0.0,
+            "u": 0.3574218796566129,
+            "v": 0.6884765611030161
+          },
+          {
+            "x": 0.5799999833106995,
+            "y": 1.340000033378601,
+            "z": 0.0,
+            "u": 0.353515621740371,
+            "v": 0.690429684240371
+          },
+          {
+            "x": 0.3499999940395355,
+            "y": 1.7899999618530273,
+            "z": 0.0,
+            "u": 0.3085937488358468,
+            "v": 0.6464843787252903
+          },
+          {
+            "x": 0.5799999833106995,
+            "y": 1.2899999618530273,
+            "z": 0.0,
+            "u": 0.353515621740371,
+            "v": 0.6953125037252903
+          },
+          {
+            "x": 1.190000057220459,
+            "y": -1.7899999618530273,
+            "z": 0.0,
+            "u": 0.4726562611758709,
+            "v": 0.9960937462747097
+          },
+          {
+            "x": 1.190000057220459,
+            "y": 0.9300000071525574,
+            "z": 0.0,
+            "u": 0.4726562611758709,
+            "v": 0.7304687493015081
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": 1.2899999618530273,
+            "z": 0.0,
+            "u": 0.371093753259629,
+            "v": 0.6953125037252903
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": 1.2699999809265137,
+            "z": 0.0,
+            "u": 0.3671874953433871,
+            "v": 0.6972656268626451
+          },
+          {
+            "x": 0.6000000238418579,
+            "y": 1.2699999809265137,
+            "z": 0.0,
+            "u": 0.3574218796566129,
+            "v": 0.6972656268626451
+          },
+          {
+            "x": -0.47999998927116394,
+            "y": -1.7899999618530273,
+            "z": 0.0,
+            "u": 0.1464843770954758,
+            "v": 0.9960937462747097
+          },
+          {
+            "x": -1.0299999713897705,
+            "y": 1.7899999618530273,
+            "z": 0.0,
+            "u": 0.03906250558793545,
+            "v": 0.6464843787252903
+          },
+          {
+            "x": -1.190000057220459,
+            "y": 1.75,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.650390625
+          },
+          {
+            "x": -1.190000057220459,
+            "y": -0.9900000095367432,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.9179687509313226
+          }
+        ],
+        "indices": [
+          6,
+          4,
+          11,
+          3,
+          11,
+          4,
+          10,
+          11,
+          3,
+          1,
+          10,
+          3,
+          9,
+          10,
+          1,
+          2,
+          9,
+          1,
+          15,
+          14,
+          12,
+          13,
+          12,
+          14,
+          5,
+          12,
+          13,
+          7,
+          12,
+          5,
+          6,
+          7,
+          5,
+          11,
+          7,
+          6,
+          10,
+          7,
+          11,
+          9,
+          7,
+          10,
+          2,
+          7,
+          9,
+          0,
+          7,
+          2,
+          8,
+          7,
+          0,
+          0,
+          3,
+          5,
+          4,
+          5,
+          3,
+          6,
+          5,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_body.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 238.0,
+        "height": 358.0,
+        "yTop": 662.0
+      },
+      "logicalSize": {
+        "width": 238.0,
+        "height": 358.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "43a15ccc709fef94e8830f687cf616c9",
+      "node": 1,
+      "sortingOrder": 2,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomShroom_sleepinghead\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 544\n    width: 282\n    height: 166\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: 7016532767001278084\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 15\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 7\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060005000400030004000500010004000300000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 7\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 152\n      _typelessdata: 85eb913fe17a543f00000000e17ab43fe17a54bf00000000e17ab43f295c0f3e00000000c3f568bfe17a543f00000000e17a94bfe17a54bf00000000e17ab4bf3d0a573e00000000e17ab4bf14ae47bf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 544\n      width: 282\n      height: 166\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 145, z: 100, w: 627}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.1399999856948853,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.5058593722060323,
+            "v": 0.3066406266298145
+          },
+          {
+            "x": 1.409999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.4687499983701855
+          },
+          {
+            "x": 1.409999966621399,
+            "y": 0.14000000059604645,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.37402343744179234
+          },
+          {
+            "x": -0.9100000262260437,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.10546874487772584,
+            "v": 0.3066406266298145
+          },
+          {
+            "x": -1.159999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.05664063151925802,
+            "v": 0.4687499983701855
+          },
+          {
+            "x": -1.409999966621399,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.36718750064028427
+          },
+          {
+            "x": -1.409999966621399,
+            "y": -0.7799999713897705,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.4638671847060323
+          }
+        ],
+        "indices": [
+          6,
+          5,
+          4,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 544.0,
+        "width": 282.0,
+        "height": 166.0,
+        "yTop": 314.0
+      },
+      "logicalSize": {
+        "width": 282.0,
+        "height": 166.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "31457343540432b47bb688ce12e2c6b5",
+      "node": 5,
+      "sortingOrder": 3,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Jalapeno_stem\n  m_Rect:\n    serializedVersion: 2\n    x: 294\n    y: 370\n    width: 113\n    height: 63\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: 8212842085712034143\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 15\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 7\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060005000100040001000500030001000400000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 7\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 152\n      _typelessdata: d7a3103fae47a13e000000005c8f823eae47a1be00000000d7a3103f5c8f82be00000000a4703dbeae47a13e000000000ad7e3be5c8fc23d00000000d7a310bf8fc275bc00000000d7a310bfae47a1be000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 294\n      y: 370\n      width: 113\n      height: 63\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 350.5, z: 100, w: 401.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.5649999976158142,
+            "y": 0.3149999976158142,
+            "z": 0.0,
+            "u": 0.7949218745343387,
+            "v": 0.5771484377328306
+          },
+          {
+            "x": 0.2549999952316284,
+            "y": -0.3149999976158142,
+            "z": 0.0,
+            "u": 0.7343749990686774,
+            "v": 0.6386718747671694
+          },
+          {
+            "x": 0.5649999976158142,
+            "y": -0.2549999952316284,
+            "z": 0.0,
+            "u": 0.7949218745343387,
+            "v": 0.6328124995343387
+          },
+          {
+            "x": -0.1850000023841858,
+            "y": 0.3149999976158142,
+            "z": 0.0,
+            "u": 0.6484374995343387,
+            "v": 0.5771484377328306
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 0.0949999988079071,
+            "z": 0.0,
+            "u": 0.5976562513969839,
+            "v": 0.5986328126164153
+          },
+          {
+            "x": -0.5649999976158142,
+            "y": -0.014999999664723873,
+            "z": 0.0,
+            "u": 0.5742187504656613,
+            "v": 0.6093749999672582
+          },
+          {
+            "x": -0.5649999976158142,
+            "y": -0.3149999976158142,
+            "z": 0.0,
+            "u": 0.5742187504656613,
+            "v": 0.6386718747671694
+          }
+        ],
+        "indices": [
+          6,
+          5,
+          1,
+          4,
+          1,
+          5,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_stem.asset",
+      "textureRect": {
+        "x": 294.0,
+        "y": 370.0,
+        "width": 113.0,
+        "height": 63.0,
+        "yTop": 591.0
+      },
+      "logicalSize": {
+        "width": 113.0,
+        "height": 63.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "59df6c96c86ee334d9ad4ff4c9b66311",
+      "node": 3,
+      "sortingOrder": 4,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    },
+    {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomShroom_sleepinghead2\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 370\n    width: 282\n    height: 166\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: -5559149754708519087\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 45\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 12\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0400030007000600070003000100060003000b000a000900080009000a00070009000800020009000700040007000800050004000800060002000700010002000600050000000400030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 12\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 240\n      _typelessdata: e17ab43f295c0f3e000000000ad7a33fd7a330bf00000000e17ab43fe17a54bf000000000000a03f7b142ebf00000000a4709d3f333333bf0000000085eb913fe17a543f000000000ad7a33fec5138bf000000000000a03f48e13abf00000000c3f568bfe17a543f00000000e17a94bfe17a54bf00000000e17ab4bf3d0a573e00000000e17ab4bf14ae47bf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 370\n      width: 282\n      height: 166\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 145, z: 100, w: 453}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.409999966621399,
+            "y": 0.14000000059604645,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.5439453124417923
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.6899999976158142,
+            "z": 0.0,
+            "u": 0.5332031194120646,
+            "v": 0.6249999997671694
+          },
+          {
+            "x": 1.409999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.6386718733701855
+          },
+          {
+            "x": 1.25,
+            "y": -0.6800000071525574,
+            "z": 0.0,
+            "u": 0.52734375,
+            "v": 0.6240234381984919
+          },
+          {
+            "x": 1.2300000190734863,
+            "y": -0.699999988079071,
+            "z": 0.0,
+            "u": 0.5234375037252903,
+            "v": 0.6259765613358468
+          },
+          {
+            "x": 1.1399999856948853,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.5058593722060323,
+            "v": 0.4765625016298145
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.7200000286102295,
+            "z": 0.0,
+            "u": 0.5332031194120646,
+            "v": 0.6279296902939677
+          },
+          {
+            "x": 1.25,
+            "y": -0.7300000190734863,
+            "z": 0.0,
+            "u": 0.52734375,
+            "v": 0.6289062518626451
+          },
+          {
+            "x": -0.9100000262260437,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.10546874487772584,
+            "v": 0.4765625016298145
+          },
+          {
+            "x": -1.159999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.05664063151925802,
+            "v": 0.6386718733701855
+          },
+          {
+            "x": -1.409999966621399,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.5371093756402843
+          },
+          {
+            "x": -1.409999966621399,
+            "y": -0.7799999713897705,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.6337890597060323
+          }
+        ],
+        "indices": [
+          4,
+          3,
+          7,
+          6,
+          7,
+          3,
+          1,
+          6,
+          3,
+          11,
+          10,
+          9,
+          8,
+          9,
+          10,
+          7,
+          9,
+          8,
+          2,
+          9,
+          7,
+          4,
+          7,
+          8,
+          5,
+          4,
+          8,
+          6,
+          2,
+          7,
+          1,
+          2,
+          6,
+          5,
+          0,
+          4,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead2.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 370.0,
+        "width": 282.0,
+        "height": 166.0,
+        "yTop": 488.0
+      },
+      "logicalSize": {
+        "width": 282.0,
+        "height": 166.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "41097e107c21d8247926cd270e06936c",
+      "node": 4,
+      "sortingOrder": 4,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "43a15ccc709fef94e8830f687cf616c9": {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Jalapeno_body\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 4\n    width: 238\n    height: 358\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: -2842037421138745842\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 66\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 16\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060004000b0003000b0004000a000b00030001000a00030009000a0001000200090001000f000e000c000d000c000e0005000c000d0007000c0005000600070005000b00070006000a0007000b00090007000a00020007000900000007000200080007000000000003000500040005000300060005000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 16\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 320\n      _typelessdata: 7b148e3fd7a3b03f000000006666263f7b14ae3f000000001f852b3f1f85ab3f000000009a99193f7b14ae3f00000000e17a143f1f85ab3f000000003333b33eb81ee53f00000000e17a143fb81ea53f00000000ec51983fb81ee5bf00000000ec51983f7b146e3f000000001f852b3fb81ea53f000000006666263f5c8fa23f000000009a99193f5c8fa23f000000008fc2f5beb81ee5bf000000000ad783bfb81ee53f00000000ec5198bf0000e03f00000000ec5198bfa4707dbf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 4\n      width: 238\n      height: 358\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 123, z: 100, w: 183}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.1100000143051147,
+            "y": 1.3799999952316284,
+            "z": 0.0,
+            "u": 0.4570312527939677,
+            "v": 0.6865234379656613
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": 1.3600000143051147,
+            "z": 0.0,
+            "u": 0.3671874953433871,
+            "v": 0.6884765611030161
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": 1.340000033378601,
+            "z": 0.0,
+            "u": 0.371093753259629,
+            "v": 0.690429684240371
+          },
+          {
+            "x": 0.6000000238418579,
+            "y": 1.3600000143051147,
+            "z": 0.0,
+            "u": 0.3574218796566129,
+            "v": 0.6884765611030161
+          },
+          {
+            "x": 0.5799999833106995,
+            "y": 1.340000033378601,
+            "z": 0.0,
+            "u": 0.353515621740371,
+            "v": 0.690429684240371
+          },
+          {
+            "x": 0.3499999940395355,
+            "y": 1.7899999618530273,
+            "z": 0.0,
+            "u": 0.3085937488358468,
+            "v": 0.6464843787252903
+          },
+          {
+            "x": 0.5799999833106995,
+            "y": 1.2899999618530273,
+            "z": 0.0,
+            "u": 0.353515621740371,
+            "v": 0.6953125037252903
+          },
+          {
+            "x": 1.190000057220459,
+            "y": -1.7899999618530273,
+            "z": 0.0,
+            "u": 0.4726562611758709,
+            "v": 0.9960937462747097
+          },
+          {
+            "x": 1.190000057220459,
+            "y": 0.9300000071525574,
+            "z": 0.0,
+            "u": 0.4726562611758709,
+            "v": 0.7304687493015081
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": 1.2899999618530273,
+            "z": 0.0,
+            "u": 0.371093753259629,
+            "v": 0.6953125037252903
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": 1.2699999809265137,
+            "z": 0.0,
+            "u": 0.3671874953433871,
+            "v": 0.6972656268626451
+          },
+          {
+            "x": 0.6000000238418579,
+            "y": 1.2699999809265137,
+            "z": 0.0,
+            "u": 0.3574218796566129,
+            "v": 0.6972656268626451
+          },
+          {
+            "x": -0.47999998927116394,
+            "y": -1.7899999618530273,
+            "z": 0.0,
+            "u": 0.1464843770954758,
+            "v": 0.9960937462747097
+          },
+          {
+            "x": -1.0299999713897705,
+            "y": 1.7899999618530273,
+            "z": 0.0,
+            "u": 0.03906250558793545,
+            "v": 0.6464843787252903
+          },
+          {
+            "x": -1.190000057220459,
+            "y": 1.75,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.650390625
+          },
+          {
+            "x": -1.190000057220459,
+            "y": -0.9900000095367432,
+            "z": 0.0,
+            "u": 0.007812488824129105,
+            "v": 0.9179687509313226
+          }
+        ],
+        "indices": [
+          6,
+          4,
+          11,
+          3,
+          11,
+          4,
+          10,
+          11,
+          3,
+          1,
+          10,
+          3,
+          9,
+          10,
+          1,
+          2,
+          9,
+          1,
+          15,
+          14,
+          12,
+          13,
+          12,
+          14,
+          5,
+          12,
+          13,
+          7,
+          12,
+          5,
+          6,
+          7,
+          5,
+          11,
+          7,
+          6,
+          10,
+          7,
+          11,
+          9,
+          7,
+          10,
+          2,
+          7,
+          9,
+          0,
+          7,
+          2,
+          8,
+          7,
+          0,
+          0,
+          3,
+          5,
+          4,
+          5,
+          3,
+          6,
+          5,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_body.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 4.0,
+        "width": 238.0,
+        "height": 358.0,
+        "yTop": 662.0
+      },
+      "logicalSize": {
+        "width": 238.0,
+        "height": 358.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "59df6c96c86ee334d9ad4ff4c9b66311": {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Jalapeno_stem\n  m_Rect:\n    serializedVersion: 2\n    x: 294\n    y: 370\n    width: 113\n    height: 63\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: 8212842085712034143\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 15\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 7\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060005000100040001000500030001000400000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 7\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 152\n      _typelessdata: d7a3103fae47a13e000000005c8f823eae47a1be00000000d7a3103f5c8f82be00000000a4703dbeae47a13e000000000ad7e3be5c8fc23d00000000d7a310bf8fc275bc00000000d7a310bfae47a1be000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 294\n      y: 370\n      width: 113\n      height: 63\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 350.5, z: 100, w: 401.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 0.5649999976158142,
+            "y": 0.3149999976158142,
+            "z": 0.0,
+            "u": 0.7949218745343387,
+            "v": 0.5771484377328306
+          },
+          {
+            "x": 0.2549999952316284,
+            "y": -0.3149999976158142,
+            "z": 0.0,
+            "u": 0.7343749990686774,
+            "v": 0.6386718747671694
+          },
+          {
+            "x": 0.5649999976158142,
+            "y": -0.2549999952316284,
+            "z": 0.0,
+            "u": 0.7949218745343387,
+            "v": 0.6328124995343387
+          },
+          {
+            "x": -0.1850000023841858,
+            "y": 0.3149999976158142,
+            "z": 0.0,
+            "u": 0.6484374995343387,
+            "v": 0.5771484377328306
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 0.0949999988079071,
+            "z": 0.0,
+            "u": 0.5976562513969839,
+            "v": 0.5986328126164153
+          },
+          {
+            "x": -0.5649999976158142,
+            "y": -0.014999999664723873,
+            "z": 0.0,
+            "u": 0.5742187504656613,
+            "v": 0.6093749999672582
+          },
+          {
+            "x": -0.5649999976158142,
+            "y": -0.3149999976158142,
+            "z": 0.0,
+            "u": 0.5742187504656613,
+            "v": 0.6386718747671694
+          }
+        ],
+        "indices": [
+          6,
+          5,
+          1,
+          4,
+          1,
+          5,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_stem.asset",
+      "textureRect": {
+        "x": 294.0,
+        "y": 370.0,
+        "width": 113.0,
+        "height": 63.0,
+        "yTop": 591.0
+      },
+      "logicalSize": {
+        "width": 113.0,
+        "height": 63.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "41097e107c21d8247926cd270e06936c": {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomShroom_sleepinghead2\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 370\n    width: 282\n    height: 166\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: -5559149754708519087\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 45\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 12\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0400030007000600070003000100060003000b000a000900080009000a00070009000800020009000700040007000800050004000800060002000700010002000600050000000400030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 12\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 240\n      _typelessdata: e17ab43f295c0f3e000000000ad7a33fd7a330bf00000000e17ab43fe17a54bf000000000000a03f7b142ebf00000000a4709d3f333333bf0000000085eb913fe17a543f000000000ad7a33fec5138bf000000000000a03f48e13abf00000000c3f568bfe17a543f00000000e17a94bfe17a54bf00000000e17ab4bf3d0a573e00000000e17ab4bf14ae47bf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 370\n      width: 282\n      height: 166\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 145, z: 100, w: 453}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.409999966621399,
+            "y": 0.14000000059604645,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.5439453124417923
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.6899999976158142,
+            "z": 0.0,
+            "u": 0.5332031194120646,
+            "v": 0.6249999997671694
+          },
+          {
+            "x": 1.409999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.6386718733701855
+          },
+          {
+            "x": 1.25,
+            "y": -0.6800000071525574,
+            "z": 0.0,
+            "u": 0.52734375,
+            "v": 0.6240234381984919
+          },
+          {
+            "x": 1.2300000190734863,
+            "y": -0.699999988079071,
+            "z": 0.0,
+            "u": 0.5234375037252903,
+            "v": 0.6259765613358468
+          },
+          {
+            "x": 1.1399999856948853,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.5058593722060323,
+            "v": 0.4765625016298145
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.7200000286102295,
+            "z": 0.0,
+            "u": 0.5332031194120646,
+            "v": 0.6279296902939677
+          },
+          {
+            "x": 1.25,
+            "y": -0.7300000190734863,
+            "z": 0.0,
+            "u": 0.52734375,
+            "v": 0.6289062518626451
+          },
+          {
+            "x": -0.9100000262260437,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.10546874487772584,
+            "v": 0.4765625016298145
+          },
+          {
+            "x": -1.159999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.05664063151925802,
+            "v": 0.6386718733701855
+          },
+          {
+            "x": -1.409999966621399,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.5371093756402843
+          },
+          {
+            "x": -1.409999966621399,
+            "y": -0.7799999713897705,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.6337890597060323
+          }
+        ],
+        "indices": [
+          4,
+          3,
+          7,
+          6,
+          7,
+          3,
+          1,
+          6,
+          3,
+          11,
+          10,
+          9,
+          8,
+          9,
+          10,
+          7,
+          9,
+          8,
+          2,
+          9,
+          7,
+          4,
+          7,
+          8,
+          5,
+          4,
+          8,
+          6,
+          2,
+          7,
+          1,
+          2,
+          6,
+          5,
+          0,
+          4,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead2.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 370.0,
+        "width": 282.0,
+        "height": 166.0,
+        "yTop": 488.0
+      },
+      "logicalSize": {
+        "width": 282.0,
+        "height": 166.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "31457343540432b47bb688ce12e2c6b5": {
+      "texture": "textures/4123cdc900f4.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomShroom_sleepinghead\n  m_Rect:\n    serializedVersion: 2\n    x: 4\n    y: 544\n    width: 282\n    height: 166\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e38c51b8d93ba2409dc9f190e28f653: 7016532767001278084\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: b4b00ad0044fad0448e40186ba20aae2, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 15\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 7\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 060005000400030004000500010004000300000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 7\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 152\n      _typelessdata: 85eb913fe17a543f00000000e17ab43fe17a54bf00000000e17ab43f295c0f3e00000000c3f568bfe17a543f00000000e17a94bfe17a54bf00000000e17ab4bf3d0a573e00000000e17ab4bf14ae47bf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 4\n      y: 544\n      width: 282\n      height: 166\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 145, z: 100, w: 627}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.1399999856948853,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.5058593722060323,
+            "v": 0.3066406266298145
+          },
+          {
+            "x": 1.409999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.4687499983701855
+          },
+          {
+            "x": 1.409999966621399,
+            "y": 0.14000000059604645,
+            "z": 0.0,
+            "u": 0.558593743480742,
+            "v": 0.37402343744179234
+          },
+          {
+            "x": -0.9100000262260437,
+            "y": 0.8299999833106995,
+            "z": 0.0,
+            "u": 0.10546874487772584,
+            "v": 0.3066406266298145
+          },
+          {
+            "x": -1.159999966621399,
+            "y": -0.8299999833106995,
+            "z": 0.0,
+            "u": 0.05664063151925802,
+            "v": 0.4687499983701855
+          },
+          {
+            "x": -1.409999966621399,
+            "y": 0.20999999344348907,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.36718750064028427
+          },
+          {
+            "x": -1.409999966621399,
+            "y": -0.7799999713897705,
+            "z": 0.0,
+            "u": 0.007812506519258022,
+            "v": 0.4638671847060323
+          }
+        ],
+        "indices": [
+          6,
+          5,
+          4,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead.asset",
+      "textureRect": {
+        "x": 4.0,
+        "y": 544.0,
+        "width": 282.0,
+        "height": 166.0,
+        "yTop": 314.0
+      },
+      "logicalSize": {
+        "width": 282.0,
+        "height": 166.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "54d8646a7af89cc468f402b56be3d3ab": {
+      "texture": "textures/61db4d594b32.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: plantshadow\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 88\n    height: 36\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    b79a0977f249dd948866a2f5a914ba3a: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 0f4457149938bde4bafd1595cd7cde33, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: ae47e1beec51383e00000000ae47e13eec51383e00000000ae47e1beec5138be00000000ae47e13eec5138be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 88\n      height: 36\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 44, z: 100, w: 18}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape: []\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": 0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": -1.986821485111534e-08
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 2.7093020352450285e-09,
+            "v": 1.0000000198682149
+          },
+          {
+            "x": 0.4399999976158142,
+            "y": -0.18000000715255737,
+            "z": 0.0,
+            "u": 0.999999997290698,
+            "v": 1.0000000198682149
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/board/plantshadow.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 88.0,
+        "height": 36.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 88.0,
+        "height": 36.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {
+    "shadow": {
+      "path": "Shadow",
+      "x": 0.033,
+      "y": 0.10890000000000001,
+      "relativeToRuntimeRoot": true
+    }
+  },
+  "visualBounds": {
+    "minX": -0.7462399425376073,
+    "maxX": 0.8122399425376073,
+    "minY": -0.2098799908871783,
+    "maxY": 1.4404499992132185
+  },
+  "clips": {
+    "idle": {
+      "name": "idle",
+      "duration": 1.0,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": true,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "euler",
+          "path": "Jalapeno_body/Jalapeno_stem",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -15.334
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body/Jalapeno_stem"
+        },
+        {
+          "kind": "position",
+          "path": "Jalapeno_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -1.192093e-07,
+                "y": 1.8,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": -1.1920929e-07,
+                "y": 1.812,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": -1.192093e-07,
+                "y": 1.8,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body"
+        },
+        {
+          "kind": "position",
+          "path": "Jalapeno_body/Jalapeno_stem",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.19700001,
+                "y": 1.875,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 0.189,
+                "y": 1.755,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 0.19700001,
+                "y": 1.875,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body/Jalapeno_stem"
+        },
+        {
+          "kind": "scale",
+          "path": "Jalapeno_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 1.0177,
+                "y": 0.9402594,
+                "z": 1.0177
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body"
+        },
+        {
+          "kind": "scale",
+          "path": "Jalapeno_body/Jalapeno_stem",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": "-Infinity",
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.5,
+              "value": {
+                "x": 0.93972,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": "-Infinity",
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 1.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body/Jalapeno_stem"
+        },
+        {
+          "kind": "float",
+          "path": "Jalapeno_body/DoomShroom_sleepinghead2",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "attribute": "m_IsActive",
+          "classID": 1,
+          "sourceBindingPath": "Jalapeno_body/DoomShroom_sleepinghead2"
+        }
+      ],
+      "events": []
+    },
+    "explode": {
+      "name": "explode",
+      "duration": 0.6666667,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": false,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "Jalapeno_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -1.192093e-07,
+                "y": 1.8,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": 0.06,
+                "y": 2.078,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.6093285e-08,
+                "y": -7.456545e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body"
+        },
+        {
+          "kind": "scale",
+          "path": "Jalapeno_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": 1.5875,
+                "y": 1.2748958,
+                "z": 1.0
+              },
+              "inSlope": {
+                "x": -1.5757978e-07,
+                "y": 8.521293e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body"
+        },
+        {
+          "kind": "float",
+          "path": "Jalapeno_body/DoomShroom_sleepinghead2",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "weightedMode": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "attribute": "m_IsActive",
+          "classID": 1,
+          "sourceBindingPath": "Jalapeno_body/DoomShroom_sleepinghead2"
+        }
+      ],
+      "events": [
+        {
+          "time": 0.6666667,
+          "functionName": "AnimExplode",
+          "intParameter": 0,
+          "floatParameter": 0.0,
+          "stringParameter": ""
+        }
+      ]
+    },
+    "shake": {
+      "name": "shake",
+      "duration": 0.25,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": true,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "Jalapeno_body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": -0.02,
+                "y": 1.76,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": "-Infinity",
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.016666668,
+              "value": {
+                "x": 0.05,
+                "y": 1.76,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 1.2000002,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 1.1999997,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.033333335,
+              "value": {
+                "x": 0.06,
+                "y": 1.79,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 8.940717e-09,
+                "y": 1.8000021,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 1.800002,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.05,
+              "value": {
+                "x": -0.02,
+                "y": 1.82,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.2000006,
+                "y": 1.7485826e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -1.1999996,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.06666667,
+              "value": {
+                "x": -0.03,
+                "y": 1.71,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -1.2000004,
+                "y": -8.3327626e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -1.1999999,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.083333336,
+              "value": {
+                "x": -0.1,
+                "y": 1.73,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -4.736585e-07,
+                "y": 2.3999977,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 2.399998,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.1,
+              "value": {
+                "x": 0.01,
+                "y": 1.8,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 3.599997,
+                "y": 5.896876e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 3.6000009,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.11666667,
+              "value": {
+                "x": 0.04,
+                "y": 1.72,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -2.2153006e-07,
+                "y": -8.900824e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.13333334,
+              "value": {
+                "x": -0.02,
+                "y": 1.75,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 2.3046192e-07,
+                "y": 2.9167433e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.15,
+              "value": {
+                "x": -0.02,
+                "y": 1.68,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 5.324667e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": "-Infinity",
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.16666667,
+              "value": {
+                "x": 0.06,
+                "y": 1.68,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 3.5999997,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 3.6000004,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.18333334,
+              "value": {
+                "x": 0.1,
+                "y": 1.74,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -4.1007982e-07,
+                "y": -1.9677461e-06,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.2,
+              "value": {
+                "x": 0.0,
+                "y": 1.7,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": -5.1,
+                "y": -4.450412e-08,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": -5.1000004,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.21666667,
+              "value": {
+                "x": -0.07,
+                "y": 1.74,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 6.572403e-07,
+                "y": 4.2,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 4.2,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.23333333,
+              "value": {
+                "x": -0.05,
+                "y": 1.84,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 2.4,
+                "y": -9.87052e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 2.4,
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.25,
+              "value": {
+                "x": 0.05,
+                "y": 1.77,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 1.5481316e-06,
+                "y": 5.324667e-07,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "Jalapeno_body"
+        }
+      ],
+      "events": []
+    }
+  },
+  "controller": {
+    "states": [
+      {
+        "id": 1102730242686860875,
+        "name": "idle",
+        "clip": "idle",
+        "speed": 1.0,
+        "speedParameterActive": false,
+        "speedParameter": ""
+      },
+      {
+        "id": 1102724804207875695,
+        "name": "explode",
+        "clip": "explode",
+        "speed": 0.8,
+        "speedParameterActive": false,
+        "speedParameter": ""
+      },
+      {
+        "id": 1102703437598541787,
+        "name": "shake",
+        "clip": "shake",
+        "speed": 1.0,
+        "speedParameterActive": false,
+        "speedParameter": ""
+      }
+    ],
+    "layers": [
+      {
+        "name": "Base Layer",
+        "blendingMode": 0,
+        "defaultState": 1102730242686860875,
+        "states": [
+          1102730242686860875,
+          1102724804207875695
+        ],
+        "defaultWeight": 0.0
+      },
+      {
+        "name": "Shake",
+        "blendingMode": 1,
+        "defaultState": 1102703437598541787,
+        "states": [
+          1102703437598541787
+        ],
+        "defaultWeight": 1.0
+      }
+    ],
+    "serializedController": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!91 &9100000\nAnimatorController:\n  serializedVersion: 5\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: DoomJalapeno\n  m_AnimatorParameters:\n  - m_Name: Speed\n    m_Type: 1\n    m_DefaultFloat: 1\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  m_AnimatorLayers:\n  - serializedVersion: 5\n    m_Name: Base Layer\n    m_StateMachine: {fileID: 1107709254077376921}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 0\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 0\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n  - serializedVersion: 5\n    m_Name: Shake\n    m_StateMachine: {fileID: 1107618682377417806}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 1\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 1\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n--- !u!1107 &1107709254077376921\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Base Layer\n  m_ChildStates:\n  - m_State: {fileID: 1102730242686860875}\n    m_Position: {x: 0, y: 0, z: 0}\n  - m_State: {fileID: 1102724804207875695}\n    m_Position: {x: 250, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions: []\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102730242686860875}\n--- !u!1102 &1102730242686860875\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: idle\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 0\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: ce9faa5986cf0f1449fa3d375a8973ba, type: 2}\n  m_Tag:\n  m_SpeedParameter:\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1102 &1102724804207875695\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: explode\n  m_Speed: 0.8\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 250, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 0\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: 95acf9d96a6c4b44d9271e585accba1f, type: 2}\n  m_Tag:\n  m_SpeedParameter:\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1107 &1107618682377417806\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Shake\n  m_ChildStates:\n  - m_State: {fileID: 1102703437598541787}\n    m_Position: {x: 0, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions: []\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102703437598541787}\n--- !u!1102 &1102703437598541787\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: shake\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 0\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: 62bfad91301155542906b9b5f1b89b68, type: 2}\n  m_Tag:\n  m_SpeedParameter:\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n"
+  },
+  "nonRenderingComponents": [
+    {
+      "typeId": 61,
+      "fileId": 61061268324235159,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0.011111021, y: 1.8999509}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 2.2221909, y: 4.022144}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 61,
+      "fileId": 61587765826080250,
+      "serializedComponent": "BoxCollider2D:\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0.011110634, y: 1.6777341}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 1.7555361, y: 3.2888288}\n  m_EdgeRadius: 0\n"
+    },
+    {
+      "typeId": 50,
+      "fileId": 50709867586078768,
+      "serializedComponent": "Rigidbody2D:\n  serializedVersion: 4\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_BodyType: 1\n  m_Simulated: 1\n  m_UseFullKinematicContacts: 0\n  m_UseAutoMass: 0\n  m_Mass: 1\n  m_LinearDrag: 0\n  m_AngularDrag: 0.05\n  m_GravityScale: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_Interpolate: 0\n  m_SleepingMode: 1\n  m_CollisionDetection: 0\n  m_Constraints: 0\n"
+    },
+    {
+      "typeId": 114,
+      "fileId": 114589667821646929,
+      "serializedComponent": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8e4ea6462fe4cc9e985dc9e95928ebb5, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  anim: {fileID: 0}\n  board: {fileID: 0}\n  axis: {fileID: 0}\n  plantLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  zombieLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  jigsawType:\n  sortingGroup: {fileID: 0}\n  healthSlider: {fileID: 0}\n  levelIcon: {fileID: 0}\n  cheatIcon: {fileID: 0}\n  targetPlant: {fileID: 0}\n  followed: {fileID: 0}\n  targetZombie: {fileID: 0}\n  shoot: {fileID: 0}\n  shoot2: {fileID: 0}\n  next: {fileID: 0}\n  pre: {fileID: 0}\n  snakeNext: {fileID: 0}\n  snakePre: {fileID: 0}\n  rb: {fileID: 0}\n  connectPlant: {fileID: 0}\n  jalapuff: {fileID: 0}\n  skinType: 0\n  thePlantMaxHealth: 300\n  thePlantHealth: 300\n  theShieldHealth: 0\n  attackDamage: 20\n  thePlantColumn: 0\n  thePlantRow: 0\n  magnetCount: 0\n  theLevel: 0\n  wheatType: 0\n  disableCount: 0\n  attributeCount: 0\n  shootingLevel: 0\n  shootingCurse: 0\n  killCount: 0\n  puffPlace: 0\n  baseLayer: 0\n  currentLightLevel: 0\n  butterP: 4\n  thePlantStage: 0\n  freezeLevel: 0\n  defence: 1\n  moveSpeed: 8\n  thePlantAttackInterval: 0\n  thePlantProduceInterval: 0\n  thePlantSpeed: 1\n  brightness: 1\n  moveTime: 0\n  attackSpeedAdder: 0\n  attributeSpeed: 1\n  attributeFloat: 0\n  startPos: {x: 0, y: 0, z: 0}\n  cannonTarget: {x: 0, y: 0, z: 0}\n  plantTag:\n    flyingPlant: 0\n    hardLandPlant: 0\n    waterPlant: 0\n    snowPlant: 0\n    pumpkinPlant: 0\n    lanternPlant: 0\n    smallLanternPlant: 0\n    puffPlant: 0\n    nutPlant: 0\n    tallNutPlant: 0\n    potatoPlant: 0\n    caltropPlant: 0\n    tanglekelpPlant: 0\n    magnetPlant: 0\n    potPlant: 0\n    doubleBoxPlant: 0\n    spickRockPlant: 0\n    icePlant: 0\n    firePlant: 0\n  theStatus: 0\n  thePlantType: 0\n  theLilyType: -1\n  firstParent: -1\n  secondParent: -1\n  size: {x: 1, y: 1}\n  dieReason: 0\n  bulletLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  potLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  airLayer:\n    serializedVersion: 2\n    m_Bits: 0\n  thePlantAttackCountDown: 0\n  thePlantProduceCountDown: 0\n  attributeCountdown: 0\n  lightCountDown: 0\n  flashCountDown: 0\n  wheatTime: 0\n  lastTakeDamgeTime: 0\n  isLily: 0\n  imitatless: 0\n  invincible: 0\n  isShort: 0\n  dying: 0\n  alwaysLightUp: 0\n  isCrashed: 0\n  melonSputter: 0\n  dieMeansLose: 0\n  isConnected: 0\n  keepShooting: 0\n  waitingDestory: 0\n  hid: 0\n  uncrashable: 0\n  isFlashing: 0\n  undead: 0\n  garlic: 0\n  freeMoving: 1\n  starUp: 0\n  hoverGardenPlant: {fileID: 0}\n"
+    }
+  ],
+  "colliders": [
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61061268324235159,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 0.011111021,
+        "y": 1.8999509
+      },
+      "size": {
+        "x": 2.2221909,
+        "y": 4.022144
+      }
+    },
+    {
+      "type": "box",
+      "node": 0,
+      "fileId": 61587765826080250,
+      "enabled": true,
+      "trigger": true,
+      "offset": {
+        "x": 0.011110634,
+        "y": 1.6777341
+      },
+      "size": {
+        "x": 1.7555361,
+        "y": 3.2888288
+      }
+    }
+  ],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/board/plantshadow.asset",
+      "sha256": "91df4d53cbbff726a1f7e5ff1810c72f870524148074a1a038a939b27e2af074"
+    },
+    {
+      "path": "Resources/board/plantshadow.asset.meta",
+      "sha256": "f396c2a653d9cd05e401f9d7f83ff56dfe9903aa3ced5bdcfe14583638e2e113"
+    },
+    {
+      "path": "Resources/board/plantshadow.png",
+      "sha256": "61db4d594b321ce6bea6ed26a4a616c4abde67ac535e70542d94647f0f5ea025"
+    },
+    {
+      "path": "Resources/board/plantshadow.png.meta",
+      "sha256": "56b6283afadf1e38b059bd482a3f58f4a8db289998a8df2a4b621e0caad3b5b4"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomJalapeno.controller",
+      "sha256": "399e1321130429441c07bbd673fd2ca54b8e237bc55c82a8e3d4704261615c03"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomJalapeno.controller.meta",
+      "sha256": "406789f8c57b54eafa822c23dd0ca31b8362ff49b8d5ca082acc799424113999"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomJalapeno.png",
+      "sha256": "4123cdc900f490b6dccc9085d705d9d2975abc9cfad0e359e86a6a8b4aab1dad"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomJalapeno.png.meta",
+      "sha256": "95e4dec2275f051d5fb4e59e24d500a9692a17eec1983628a389e9f36ee73234"
+    },
+    {
+      "path": "Resources/Plants/Jalapeno/DoomJalapeno/DoomJalapenoprefab.prefab",
+      "sha256": "d6d036eeb17c20fd19c3037a58ce042fec1f8d858f51b20355bb78300fa50604"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead.asset",
+      "sha256": "d2d2c2a808aa587db5382f22c3142e5b74c1ef5f0bc968025dfb94650d5b0807"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead.asset.meta",
+      "sha256": "14a3188ed1484d09a2e54e64c0b2f88c0c45b13355a33afd46236e3dd7da2189"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead2.asset",
+      "sha256": "c56a3697358c13aa2bd68e159161072e60322565dde00ffae724519805cbbede"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/DoomShroom_sleepinghead2.asset.meta",
+      "sha256": "d0f001c2b0bb99c2ad77e340bfcdff9ffe84531b1a2a2b122fd141bbe968bf98"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/explode.anim",
+      "sha256": "08567cda1f848a1dc40dc04a8e79f2c4e28ec429777c4ebc852762ef53d662f2"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/explode.anim.meta",
+      "sha256": "a8ee8d5779330fb5954d14c1bfc21b61e52ce54013c67b46a226518c66d528b6"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/idle.anim",
+      "sha256": "c00a281c32954e91f9d11bf357aed83863f16048f415f8e32a3abf46bfbcbb47"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/idle.anim.meta",
+      "sha256": "757fc24f1429e6179d3d3c8afe208f3f49331d9a35ca28c58848750873681d8d"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_body.asset",
+      "sha256": "d824a47b72d711c68f084a0c068c442c02fa6884a9d566400d9f0fa5b92d109d"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_body.asset.meta",
+      "sha256": "40ab75490db388e61e2a91fdf2324956bf3f6fe69a84de96cd454a9fec9c8614"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_stem.asset",
+      "sha256": "da8d3b089bbbba3dc8a83a29a129df9ca5aebb72878294a5f325a18e3554d48d"
+    },
+    {
+      "path": "Resources/plants/jalapeno/doomjalapeno/Jalapeno_stem.asset.meta",
+      "sha256": "f55cfd0981bb9cbf0e347c4e2b158abc2c0b7a3d41cccb2c53da6452e9ce1a97"
+    },
+    {
+      "path": "Resources/plants/jalapeno/shake.anim",
+      "sha256": "4f9a521352a025a9233a5d8cf501c6567cc626870a6f597b33942e5a0294da9f"
+    },
+    {
+      "path": "Resources/plants/jalapeno/shake.anim.meta",
+      "sha256": "b3a9bdd8f90aef8309bfbbc8218b1b19fe1c23fc0b69f145316b538971edd79a"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "physicsFeatures": [
+    "boxY303"
+  ],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

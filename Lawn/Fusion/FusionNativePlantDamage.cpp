@@ -1,4 +1,5 @@
 #include "FusionNativeBamboo41.h"
+#include "FusionSourceCherryRunner41Rules.h"
 #include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeVisual.h"
 #include "FusionSourceMine41Geometry.generated.h"
@@ -281,6 +282,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
     const auto* data=GetNativePlantData(p);
     if(!data||p->mDead||p->mSquished||!p->mIsOnBoard||p->mPlantHealth<=0)return false;
     if(data->kind==12)return !NativeLily267Covered(p);
+    if(data->kind==1473&&FusionUsesSource41Plant(1473)){bool enabled=false;return QueryNativeSourceSniperLilyCollider41(p,enabled)&&enabled;}
     const auto* profile=FindFusionDefenderProfile(data->kind);
     if(!profile||profile->layer!=FusionDefenderLayer::Under)return true;
     Plant* other=nullptr;
@@ -357,6 +359,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     }
     if(const auto*d=GetNativePlantData(p);d&&d->kind==1236&&FusionUsesSource41Plant(1236)&&(sourceType==15||sourceType==16||sourceType==18))return true;
     if(const auto*d=GetNativePlantData(p);d&&d->kind==308&&FusionUsesSource41Plant(308))return true; // Source BedRockTallNut.TakeDamage is RET, including fix=true.
+    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourceCherryRunner41Kind(d->kind))return true; // Actual CherryJalapeno.TakeDamage RET.
     if(SourceIronCurtain41(p))return true;
     if(IsNativeSourceGatlingRage41(p)&&NativeShooterBatchInvulnerable(p))return true;
     if(const auto*d=GetNativePlantData(p);d&&d->kind==1310&&FusionUsesSource41Plant(1310)&&d->sourceScaredyNutNear41)damage/=2;

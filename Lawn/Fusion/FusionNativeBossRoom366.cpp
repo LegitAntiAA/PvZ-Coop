@@ -1,3 +1,4 @@
+#include "FusionNativeReactive41.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeBossRoom366.h"
@@ -217,7 +218,9 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss)
    if(boss&&!boss->mDead&&!boss->mMindControlled)(void)SetNativeSourceKelped41(boss,1.f,false);
    ApplyNativeSourcePlantDamage(p,50,0);return true;
  }
- if(kind==938&&FusionUsesSource41Plant(938))return ApplyNativeSourceGoldHypno938(p);d->crushFlags366|=1;
+ if(kind==938&&FusionUsesSource41Plant(938))return ApplyNativeSourceGoldHypno938(p);
+ if(TryCrashedNativeSourceInstantBomb41(p))return true;
+ d->crushFlags366|=1;
  const auto* bossData=GetNativeSourceZombieData(boss);const bool isBoss=bossData&&FusionBoss361Kind(bossData->kind);
  const bool immune=kind==13||kind==15||kind==1049||kind==1050||kind==1051||kind==1054||kind==1057||kind==1066;
  const bool rock=kind==906||kind==1060||kind==1074||kind==1075;

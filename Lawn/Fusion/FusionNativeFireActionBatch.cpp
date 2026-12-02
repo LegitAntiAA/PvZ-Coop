@@ -13,6 +13,12 @@
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeSummonPlants269.h"
+#include "FusionAction266Rules.h"
+#include "FusionAnimation.h"
+#include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeZombie313Dispatch.h"
@@ -402,6 +408,7 @@ bool ApplyNativeSourceBlover41Special(Plant* p)
     LawnNet::NetTrace("Fusion sourceBlover41 event plant=%u kind=%u components=%zu delay=2 tick=%d",p->mNetId,kind,targets.size(),p->mBoard->mMainCounter);return true;
 }
 
+#include "FusionSourceCherryRunner41.inc"
 bool IsNativeFireAction(const Plant* p){return Profile(p)!=nullptr;}
 void InitializeNativeFireAction(Plant* p)
 {
@@ -416,6 +423,7 @@ void InitializeNativeFireAction(Plant* p)
     d->animationSpeed=RandRangeFloat(.9f,1.1f);
     if(IsNativeSourceBlover41Plant(p)&&SourceBlover41PulseKind(d->kind))d->sourceBloverPulse41={1,0,false};
     p->mLaunchCounter=0;p->mStateCountdown=0;p->mState=STATE_NOTREADY;d->shootSeconds=-1;
+    if(IsNativeSourceCherryRunner41(p)){if(!InitializeSourceCherryRunner41(p))p->Die(255);return;}
     if(profile->family==FusionFireActionFamily::Blover)
     {p->mDoSpecialCountdown=Ticks(static_cast<double>(.48333332f),d->kind==1086?1:d->animationSpeed);d->shootSeconds=0;}
     else if(profile->family==FusionFireActionFamily::FireGround)
@@ -520,6 +528,7 @@ bool UpdateNativeFireAction(Plant* p)
         return true;
     }
     if(UpdateSourceBloverPulse41(p))return true;
+    if(UpdateSourceCherryRunner41(p))return true;
     if(IsNativeShooter267(p))return UpdateNativeShooter267(p);
     const auto* profile=Profile(p);if(!profile)return false;
     const bool caltrop=profile->family==FusionFireActionFamily::Caltrop;
@@ -687,17 +696,17 @@ void NativeFireActionPlantRemoving(Plant* p,int reason)
 bool NativeFireActionUntargetable(const Plant* p)
 {
     const auto* d=GetNativePlantData(p);
-    return Profile(p)&&d->kind==1179&&p->mState==STATE_DOINGSPECIAL;
+    return Profile(p)&&(d->kind==1179||IsNativeSourceCherryRunner41(p))&&p->mState==STATE_DOINGSPECIAL;
 }
 bool NativeFireActionInvincible(const Plant* p)
-{ const auto* d=GetNativePlantData(p);return Profile(p)&&FusionFireActionInvincible(d->kind); }
+{ const auto* d=GetNativePlantData(p);return Profile(p)&&(IsNativeSourceCherryRunner41(p)||FusionFireActionInvincible(d->kind)); }
 void RestoreNativeFireActionPresentation(Plant* p)
 {
     const auto* d=GetNativePlantData(p);
     // RemoveFromList means no source grid occupancy. The native actor must
     // remain on board to receive UpdateAbilities and authoritative snapshots;
     // NativeFireActionUntargetable excludes it from grid/target queries.
-    if(Profile(p)&&d->kind==1179)p->mIsOnBoard=true;
+    if(Profile(p)&&(d->kind==1179||IsNativeSourceCherryRunner41(p)))p->mIsOnBoard=true;
 }
 void NativeFireActionHealthChanged(Plant* p)
 {
@@ -725,7 +734,7 @@ bool GetNativeFireActionVisualPose(const Plant* p,const char*& state,float& elap
     else if(d->kind==1053)state="idle_advanced";
     else if(d->kind==1059)state="idle_squash";
     else if(d->kind==1173&&p->mState==STATE_DOINGSPECIAL){state="explode";elapsed=(std::max)(d->shootSeconds,0.0f);}
-    else if(d->kind==1179&&p->mState==STATE_DOINGSPECIAL){state="fire";elapsed=(std::max)(d->shootSeconds,0.0f);}
+    else if(d->kind==1179&&!IsNativeSourceCherryRunner41(p)&&p->mState==STATE_DOINGSPECIAL){state="fire";elapsed=(std::max)(d->shootSeconds,0.0f);}
     return std::isfinite(elapsed)&&elapsed>=0;
 }
 bool ApplyNativeFireCaltropStrike(Plant* p)

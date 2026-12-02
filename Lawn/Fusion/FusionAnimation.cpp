@@ -314,6 +314,7 @@ struct Pose
     bool flipX = false, flipXChanged = false, flipY = false, flipYChanged = false; // Renderer-only; never a Transform/child reflection.
     float boxOffsetY=0,boxSizeY=1;
     bool boxOffsetYChanged=false,boxSizeYChanged=false;
+    bool boxEnabled=true,boxEnabledChanged=false;
     Vector colorRGB{1, 1, 1};
     std::array<bool,3> colorRGBChanged{};
     float sortingOrder = 0;
@@ -390,10 +391,10 @@ void BindBoxDefaults303(std::span<Node> nodes,const std::vector<BoxCollider303>&
 {
         for(const auto& box:boxes)
             if(std::count_if(boxes.begin(),boxes.end(),[&](const auto& other){return other.node==box.node;})==1)
-            {nodes[box.node].rest.boxOffsetY=box.offset[1];nodes[box.node].rest.boxSizeY=box.size[1];}
+            {nodes[box.node].rest.boxOffsetY=box.offset[1];nodes[box.node].rest.boxSizeY=box.size[1];nodes[box.node].rest.boxEnabled=box.enabled;}
 }
 struct Sprite { int node; const Variant* variant; Sexy::Color color; bool flipX, flipY, enabled; int sortingLayerRank, sortingOrder;uint8_t maskInteraction=0; };
-enum class CurveKind { Position, Scale, Euler, Active, Sprite, Alpha, Red, Green, Blue, Enabled, FlipX, FlipY, BoxOffsetY, BoxSizeY, SortingOrder };
+enum class CurveKind { Position, Scale, Euler, Active, Sprite, Alpha, Red, Green, Blue, Enabled, FlipX, FlipY, BoxOffsetY, BoxSizeY, BoxEnabled, SortingOrder };
 bool IsColorCurve(CurveKind kind)
 { return kind == CurveKind::Alpha || kind == CurveKind::Red || kind == CurveKind::Green || kind == CurveKind::Blue; }
 struct Key { float time = 0; Vector value{}, inSlope{}, outSlope{}; const Variant* sprite = nullptr; };
@@ -658,6 +659,8 @@ struct FusionAnimation::Impl
                 target.sortingOrder = additive ? target.sortingOrder+value[0]-reference[0] : value[0];
                 target.sortingOrderChanged = true;
             }
+            else if(curve.kind == CurveKind::BoxEnabled)
+            {target.boxEnabled=(additive?float(target.boxEnabled)+value[0]-reference[0]:value[0])>=.5f;target.boxEnabledChanged=true;}
             else if(curve.kind == CurveKind::BoxOffsetY)
             {target.boxOffsetY=additive?target.boxOffsetY+value[0]-reference[0]:value[0];target.boxOffsetYChanged=true;}
             else if(curve.kind == CurveKind::BoxSizeY)
@@ -1033,6 +1036,7 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
                     else if (type == 212 && item.value("scriptFileId", int64_t(0)) == 0 && attribute == "m_Enabled") curve.kind = CurveKind::Enabled;
                     else if(type==61&&item.value("scriptFileId",int64_t(-1))==0&&attribute=="m_Offset.y")curve.kind=CurveKind::BoxOffsetY;
                     else if(type==61&&item.value("scriptFileId",int64_t(-1))==0&&attribute=="m_Size.y")curve.kind=CurveKind::BoxSizeY;
+                    else if(type==61&&item.value("scriptFileId",int64_t(-1))==0&&attribute=="m_Enabled")curve.kind=CurveKind::BoxEnabled;
                     else if (type == 212 && item.value("scriptFileId", int64_t(0)) == 0 && attribute == "m_FlipY") curve.kind = CurveKind::FlipY;
                     else if (type == 212 && item.value("scriptFileId", int64_t(0)) == 0 && attribute == "m_FlipX") curve.kind = CurveKind::FlipX;
                     else if (type == 212 && item.value("scriptFileId", int64_t(0)) == 0 && attribute == "m_SortingOrder") curve.kind = CurveKind::SortingOrder;
@@ -1054,13 +1058,18 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
                     curve.keys.push_back(key);
                 }
                 if (curve.keys.empty()) throw std::runtime_error("empty animation curve");
-                if(curve.kind==CurveKind::BoxOffsetY||curve.kind==CurveKind::BoxSizeY)
+                if(curve.kind==CurveKind::BoxOffsetY||curve.kind==CurveKind::BoxSizeY||curve.kind==CurveKind::BoxEnabled)
                 {
                     if(curve.node<0||std::count_if(result->boxes.begin(),result->boxes.end(),[&](const auto& box){return box.node==curve.node;})!=1)
                         throw std::runtime_error("BoxCollider2D animation requires one exact component: "+path);
                     for(const auto& key:curve.keys)
                         if(!std::isfinite(key.time)||key.time<0||!std::isfinite(key.value[0])||std::isnan(key.inSlope[0])||std::isnan(key.outSlope[0])||
-                            (curve.kind==CurveKind::BoxSizeY&&key.value[0]<=0))throw std::runtime_error("invalid source BoxCollider2D Y curve");
+                            (curve.kind==CurveKind::BoxSizeY&&key.value[0]<=0)||
+                            (curve.kind==CurveKind::BoxEnabled&&key.value[0]!=0&&key.value[0]!=1))throw std::runtime_error("invalid source BoxCollider2D curve");
+                    if(curve.kind==CurveKind::BoxEnabled)
+                        for(size_t i=1;i<curve.keys.size();++i)
+                            if(curve.keys[i-1].value[0]!=curve.keys[i].value[0]&&std::isfinite(curve.keys[i-1].outSlope[0])&&std::isfinite(curve.keys[i].inSlope[0]))
+                                throw std::runtime_error("interpolated BoxCollider2D enabled curve is unsupported");
                 }
                 if (IsColorCurve(curve.kind) || curve.kind == CurveKind::Enabled || curve.kind == CurveKind::FlipX || curve.kind == CurveKind::FlipY || curve.kind == CurveKind::SortingOrder)
                 {
@@ -1461,7 +1470,7 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
             else{pending.aabb[0]=(std::min)(pending.aabb[0],px);pending.aabb[1]=(std::min)(pending.aabb[1],py);
                  pending.aabb[2]=(std::max)(pending.aabb[2],px);pending.aabb[3]=(std::max)(pending.aabb[3],py);}
         }
-        pending.enabled=found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
+        pending.enabled=local.boxEnabledChanged?local.boxEnabled:found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
         pendingResult.collider=pending;
     }
     result=pendingResult;return true;

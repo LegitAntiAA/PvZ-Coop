@@ -1,4 +1,5 @@
-﻿#include "FusionNativeReactive41.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
 #include "../GridItem.h"
 #include "FusionNativePortal41.h"
 #include "FusionPlantKind41Rules.h"
@@ -45,6 +46,7 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==158)return true; // Source112 uses the explicit native visual adapter below.
  if(k==71)return EnsureNativeLobberEffect41(b,55)&&EnsureNativeLobberEffect41(b,60);
  if(k==174)return EnsureNativeSourceEffect269(b,125);
  if(k==223)return EnsureNativeSourceEffect269(b,27);
@@ -63,6 +65,8 @@ bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 void SpawnWideLobberEffect41(Board* b,uint16_t source,float x,float y,int order,bool broadcast)
 {
  if(source==116||source==27||source==125||source==44){(void)SpawnNativeSourceEffect269(b,source,x,y,order,broadcast);return;}
+ // Source112 retains an explicit native visual adapter; gameplay identity remains158.
+ if(source==112){b->mApp->AddTodParticle(x,y,order,PARTICLE_MIND_CONTROL);if(broadcast)LawnNet::NetBroadcastParticle(b->mApp,x,y,order,PARTICLE_MIND_CONTROL);return;}
  if(source==67||source==70||source==71){
   const auto native=source==67?PARTICLE_CABBAGE_SPLAT:PARTICLE_MELONSPLASH;
   b->mApp->AddTodParticle(x,y,order,native);if(broadcast)LawnNet::NetBroadcastParticle(b->mApp,x,y,order,native);return;
@@ -131,6 +135,7 @@ struct LobberOps41 {
   if(!Playing()||!IsNativeGeneratedLobber41(P())||!NativeSourceDamage41WorldSupported(board)||
    !std::isfinite(x)||!std::isfinite(y)||base<0||!EnsureWideLobberEffects41(board,kind))return false;
   const auto* profile=FindGeneratedLobber41(kind);
+  if(kind==158){FusionSourceDeathBudget319 peak;if(!PrepareNativeSourceMindControl313(board,peak)||!CanAllocateNativeSourceBudget319(board,peak))return false;}
   if(hasTarget)
   {
    auto* z=Z();if(!z)return false;int raw=base;
@@ -214,6 +219,14 @@ struct LobberOps41 {
  void Bounce(){if(auto* p=P())TryGeneratedLobber41NativeBounce(prior,p->mVelX,p->mVelZ);}
  void ExtendForPoison()
  {if(P()&&GetNativePoisonLevel(Z(true))>0){auto& limit=GetNativeContext(board)->lobberPierceLimits[uid];if(limit<(std::numeric_limits<int>::max)())++limit;}}
+ void Hypno(Ref41 ref)
+ {
+  if(!Playing())return;auto*z=Z(ref,true);const auto*d=GetNativeSourceZombieData(z);if(!z||!d)return;
+  // Actual CurrentFirstHealth = body+armor1, TotalFirstHealth = maxBody+maxArmor1.
+  const int64_t current=int64_t(d->health)+int64_t(z->mHelmHealth);
+  const int64_t maximum=int64_t(z->mBodyMaxHealth)+int64_t(z->mHelmMaxHealth);
+  if(current<maximum/2&&RandRangeInt(0,3)==0)z->StartMindControlled();
+ }
  void Splash(int mode)
  {
   if(!Playing())return;std::vector<Ref41> all;if(!Gather(all)||all.empty())return;
@@ -235,6 +248,7 @@ struct LobberOps41 {
    if(mode==1)ApplyNativeFusionButter(z,int(butter*100),true);
    else if(mode==2)(void)AddNativePoisonLevel41(z);
    else if(mode==3&&Playing())ApplyNativeAction266Jalaed(z,true);
+   else if(mode==6)Hypno(ref);
   }
  }
  bool BigBombTarget(const Zombie*z)const

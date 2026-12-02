@@ -34,6 +34,8 @@ constexpr FusionFireActionProfile kProfiles[] = {
 }
 const FusionFireActionProfile* FindFusionFireActionProfile(uint16_t kind)
 {
+    static constexpr FusionFireActionProfile runner{222,FusionFireActionFamily::CherryRunner,300,true};
+    if(FusionUsesSource41Plant(kind)&&kind==222)return &runner;
     static constexpr FusionFireActionProfile pulse[]={{363,FusionFireActionFamily::Blover,300,true},{1275,FusionFireActionFamily::Blover,300,true},{1276,FusionFireActionFamily::Blover,300,true}};
     if(FusionUsesSource41Plant(kind))for(const auto& p:pulse)if(p.kind==kind)return &p;
     for (const auto& p:kProfiles) if (p.kind==kind) return &p;
@@ -61,7 +63,7 @@ float FusionFireActionMaximumDuration(uint16_t kind,float speed)
     if(kind==22||kind==1080)return 2.0f+.48333332f/speed+.02f;
     if(kind==1064)return 1.0f/speed+.02f;
     if(kind==1173)return .6666667f/(.8f*speed)+.02f;
-    if(kind==1179)return 20.0f;
+    if(kind==1179||(kind==222&&FusionUsesSource41Plant(kind)))return 20.0f;
     return 0;
 }
 bool TryGetFusionFireActionTicks(double seconds,float speed,int& ticks)

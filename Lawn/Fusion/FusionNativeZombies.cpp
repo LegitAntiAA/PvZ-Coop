@@ -426,6 +426,21 @@ bool IsNativeSourceZombie(const Zombie* zombie)
 bool ApplyNativeSourceZombie111Armor(Zombie* zombie,int damage,int& overkill)
 {
     auto* data=GetNativeSourceZombieData(zombie);if(!data)return false;
+    if(FusionPatrolDolphin41Kind(data->kind)&&FusionUsesSource41Zombie(data->kind))
+    {
+        overkill=0;if(!HostPlaying(zombie)||zombie->IsDeadOrDying()||damage<0||zombie->mHelmHealth<=0)return true;
+        const int before=zombie->mHelmHealth;
+        if(damage>=before)
+        {
+            //61 inherits base destroy+FAF;134 clears its reference/type/HP
+            // without destroying the retained first-armor GameObject.
+            zombie->mHelmHealth=0;zombie->mHelmType=HELMTYPE_NONE;
+            CommitNativeSource41ArmorEvent(zombie,FusionSource41ArmorEvent::FirstRemoved);overkill=damage-before;
+        }
+        else
+        {zombie->mHelmHealth=before-damage;if(!RefreshNativeSourceFirstArmorBroken41(zombie))return true;}
+        return true;
+    }
     if(IsFusionSnowZombie41Kind(data->kind))
     {
         if(!FusionUsesSource41Zombie(data->kind))return false;
@@ -562,7 +577,7 @@ uint8_t* RecoveryArmorStage41(Zombie* z)
  {auto*s=EditNativeDayZombie273(z);return s?&s->armorStage:nullptr;}
  if(k==34||k==209||FusionDrownCatapult343Kind(k)||FusionJackboxJump41Kind(k))
  {auto*s=EditNativeHeavyZombie313B(z);return s?&s->armorStage:nullptr;}
- if(k==29||k==119||k==43||k==48||k==114||k==118||k==202||k==204||k==212||k==218||
+ if(k==61||k==134||k==29||k==119||k==43||k==48||k==114||k==118||k==202||k==204||k==212||k==218||
     k==220||k==253||k==262||k==319||k==320||k==121)
  {auto*s=EditNativeExtendedZombie313(z);return s?&s->firstArmorStage:nullptr;}
  if(k==2||k==4||k==9||k==30||k==109||k==111||IsFusionSnowZombie41Kind(k)||

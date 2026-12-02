@@ -10,6 +10,10 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionDefenderProfile profiles[] = {
+    {5005,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,550,9000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1474,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1405,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,625,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1493,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1454,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1091,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1299,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,8000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},

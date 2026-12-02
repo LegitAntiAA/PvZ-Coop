@@ -153,21 +153,33 @@ bool CaptureNativeSourceNuclearSquash41(Plant*p,const NativePlant41Key&key,float
  const int col=key.board->PixelToGridXKeepOnBoard(int(x),int(y));float dx=0,dy=0;NuclearCell41(key.board,col,p->mRow,dx,dy);
  return key.board->mProjectiles.mMaxSize-key.board->mProjectiles.mSize>=37&&EnsureNativeProjectileVisuals(key.board,181)&&CanCreateNativeSourceRadiation41(key.board,raw,965,life)&&EnsureNativeSourceNuclearDoom41(key.board,1)&&CanApplyNativeSourceDoom41(key.board,dx,dy,col,p->mRow,true,false,raw,965);
 }
-bool EmitNativeSourceNuclearSquash41(const NativePlant41Key&key,const NativeSourceNuclearSquash41Birth&birth)
+bool CaptureNativeSourceNuclearCherry41(Plant*p,const NativePlant41Key&key,int raw,NativeSourceNuclearSquash41Birth&birth)
 {
- if(!key.app||key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial||!GetNativeContext(key.board))return false;
+ if(key.kind!=959||!p||raw<0||!NativeSourcePlantDamage41WorldSupported(key.board))return false;float x=0,y=0;
+ if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ NativeProjectileData shot;shot.kind=181;shot.damage=raw;
+ if(!PrepareNativeProjectileSource41(shot,959,5)||!MarkNativeSourceCapturedAttack41(shot,p)||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_STAR))return false;
+ const float life=HasNativeTravelAdvanced369(key.board,30)?10.f:7.f;birth={x,y,life,p->mRow,p->mRenderOrder-1,raw,p->mPlantCol};
+ float dx=0,dy=0;NuclearCell41(key.board,birth.column,birth.row,dx,dy);
+ return key.board->mProjectiles.mMaxSize-key.board->mProjectiles.mSize>=37&&EnsureNativeProjectileVisuals(key.board,181)&&CanCreateNativeSourceRadiation41(key.board,raw,959,life)&&EnsureNativeSourceNuclearDoom41(key.board,1)&&CanApplyNativeSourceDoom41(key.board,dx,dy,birth.column,birth.row,true,false,raw,959);
+}
+bool EmitNativeSourceNuclearSquash41(const NativePlant41Key&key,const NativeSourceNuclearSquash41Birth&birth)
+{return key.kind==965&&EmitNativeSourceNuclear41(key,birth);}
+bool EmitNativeSourceNuclear41(const NativePlant41Key&key,const NativeSourceNuclearSquash41Birth&birth)
+{
+ if((key.kind!=959&&key.kind!=965)||!key.app||key.app->mBoard!=key.board||GetNativeContextLifetimeSerial41(key.board)!=key.lifetimeSerial||!GetNativeContext(key.board))return false;
  NuclearWorld41 world(key.board);if(!world.Same()||world.serial!=key.lifetimeSerial||world.epoch!=key.epoch)return false;
- const int col=world.b->PixelToGridXKeepOnBoard(int(birth.x),int(birth.y));float x=0,y=0;NuclearCell41(world.b,col,birth.row,x,y);
- (void)ApplyNativeSourceDoom41(world.b,x,y,col,birth.row,true,false,birth.damage,965);if(!world.Same())return true;
+ const int col=key.kind==959?birth.column:world.b->PixelToGridXKeepOnBoard(int(birth.x),int(birth.y));float x=0,y=0;NuclearCell41(world.b,col,birth.row,x,y);
+ (void)ApplyNativeSourceDoom41(world.b,x,y,col,birth.row,true,false,birth.damage,key.kind);if(!world.Same())return true;
  // Source static Doom.SetDoom(Nuclear1, null, sprit:true), root y-.5.
- (void)EmitNativeSourceNuclearDoom41(world.b,1,birth.x,birth.y+.5f*float(GetNativeFusionPixelsY(world.b)),birth.row);if(!world.Same())return true;
- if(!CreateNativeSourceRadiation41(world.b,birth.x,birth.y,birth.row,birth.damage,965,birth.life))return false;
+ (void)EmitNativeSourceNuclearDoom41(world.b,1,birth.x,birth.y+(key.kind==965?.5f:0.f)*float(GetNativeFusionPixelsY(world.b)),birth.row);if(!world.Same())return true;
+ if(!CreateNativeSourceRadiation41(world.b,birth.x,birth.y,birth.row,birth.damage,key.kind,birth.life))return false;
  for(int degrees=0;degrees<360;degrees+=10){
   if(!world.Same())return true;const float angle=float(degrees)*.01745329238474369f,sx=birth.x,sy=birth.y-.5f*float(GetNativeFusionPixelsY(world.b));
   auto*q=world.b->AddProjectile(int(sx-20),int(sy-20),birth.order,birth.row,PROJECTILE_PEA);if(!q)return false;
   q->mMotionType=MOTION_STAR;Position(q,sx,sy);q->mShadowY=sy+.7f*float(GetNativeFusionPixelsY(world.b));q->mVelX=float(std::cos(angle)*.1*kFusionBasePixelsX);q->mVelY=float(-std::sin(angle)*.1*GetNativeFusionPixelsY(world.b));q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;
   NativeProjectileData shot;shot.kind=181;shot.damage=birth.damage;
-  if(!PrepareNativeProjectileSource41(shot,965,5,q->mProjectileAge)){q->Die();return false;}shot.sourceCapturedAttack41=true;
+  if(!PrepareNativeProjectileSource41(shot,key.kind,5,q->mProjectileAge)){q->Die();return false;}shot.sourceCapturedAttack41=true;
   if(!AttachNativeProjectile(world.b,q,shot)){q->Die();return false;}
  }
  return true;

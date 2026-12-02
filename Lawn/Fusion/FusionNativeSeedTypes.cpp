@@ -15,6 +15,8 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&SourceCherryRunner41Kind(kind))return SEED_JALAPENO;
+    if(kind==1286&&FusionUsesSource41Plant(kind))return SEED_MELONPULT;
     if(FusionUsesSource41Plant(kind)&&(kind==1359||kind==1360||kind==1361||kind==1356||kind==1488))return SEED_PEASHOOTER;
     if(kind==1292||kind==1331)return FusionUsesSource41Plant(kind)?SEED_PEASHOOTER:SEED_NONE;
     if(FusionUsesSource41Plant(kind)&&(kind==976||kind==311||kind==1457))return SEED_STARFRUIT;
@@ -126,7 +128,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1129:case 1162:return SEED_WALLNUT;
     default:break;
     }
-    if(kind==12)return SEED_LILYPAD;
+    if(kind==12||(kind==1473&&FusionUsesSource41Plant(1473)))return SEED_LILYPAD;
     if (const auto* defender = FindFusionDefenderProfile(kind))
     {
         switch (defender->family)

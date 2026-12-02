@@ -8,7 +8,8 @@ inline bool SourceMine41ProducerKind(uint16_t k) {return k==1009;}
 inline bool SourceIceInstant41Kind(uint16_t k) {return k==10||k==1367;}
 inline bool SourceSeedEffect41Kind(uint16_t k){return k==238||k==241||k==1230;}
 inline bool SourceDoomLeaf41Kind(uint16_t k){return k==1239||k==1242;}
-inline bool SourceBombExtra41Kind(uint16_t k){return k==1252||k==1308||k==1332;}
+inline bool SourceInstantBomb41Kind(uint16_t k){return k==959||k==1214||k==1317;}
+inline bool SourceBombExtra41Kind(uint16_t k){return k==1252||k==1308||k==1332||k==5007||k==5006||SourceInstantBomb41Kind(k);}
 inline bool SourceReactive41ClockKind(uint16_t k) {return k==1249||SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
 inline bool SourceReactive41BlastKind(uint16_t k) {return SourceDoomLeaf41Kind(k)||k==2||k==11||k==16||k==1040||k==1336||SourceBombExtra41Kind(k)||SourceSeedEffect41Kind(k);}
 inline bool SourceContactMine41Kind(uint16_t k) {return k==1162||k==1163;}

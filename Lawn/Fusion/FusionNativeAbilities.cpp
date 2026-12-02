@@ -293,6 +293,12 @@ void UpdateNativePlant(Plant* plant)
 
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(IsNativeSourceCherryRunner41(plant)){
+        NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
+        (void)UpdateNativeFireAction(plant);
+        if((plant=ResolveNativeAttributePlant41(key))&&!NativePlantDisabled363(plant))UpdateNativeFireActionPhase(plant);
+        return;
+    }
     if(UpdateNativeSourceSpruce41(plant))return;
     if(UpdateNativeSourceGoldSunflower41(plant))return;
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceProducer41Kind(d->kind)){
