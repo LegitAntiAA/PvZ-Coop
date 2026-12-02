@@ -22,6 +22,7 @@ bool InitializeSourceBigWallNut255_41(Plant*p)
  (void)RandRangeFloat(.9f,1.1f); // Actual Plant.Awake originSpeed draw; this own Update never copies it into Animator.Speed.
  auto*d=GetNativePlantData(p);d->sourceAttribute41={true,0,-1,0,false,0};d->sourceAttributeCount41=0;
  d->animationSpeed=1;d->idleSeconds=0;d->shootSeconds=-1;
+ (void)RandRangeFloat(.9f,1.1f); // Separate factory current348 write; the own Animator rate below stays authoritative.
  if(d->kind==251){d->sourceAttribute41={true,1,-1,1,false,0};d->animationSpeed=2;d->batchMode=0;}
  else LawnNet::NetPlaySourceSound284(p->mApp,53,.5f,1.f);return true;
 }

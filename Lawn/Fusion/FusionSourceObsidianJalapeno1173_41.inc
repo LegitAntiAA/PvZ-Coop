@@ -12,6 +12,7 @@ bool ObsidianJala1173Attribute41(const NativePlant41Key&key)
 }
 bool InitializeObsidianJala1173_41(Plant*p)
 {
+ (void)RandRangeFloat(.9f,1.1f); // Separate factory current348 draw after Awake's origin372 draw.
  auto*d=GetNativePlantData(p);d->sourceAttribute41={true,1.f,-1.f,0.f,false,0};
  d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;
  d->batchMode=d->batchBagCount=d->batchRageTicks=d->damageStage=0;d->batchShotCount=0;

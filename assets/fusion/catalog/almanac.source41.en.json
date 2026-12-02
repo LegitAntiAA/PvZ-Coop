@@ -1557,6 +1557,14 @@
       "sourceFieldsSha256": "35de8afbae394baa4c5418e2abe63f1c73fccd4728d2a62243404a2e11ba5c41"
     },
     {
+      "id": 1043,
+      "name": "Soot-shroom",
+      "introduce": "<align=left><color=black>Soot-shroom, the misanthropic workaholic, can't stand the sight of zombies—too much of a distraction. He's got a small stash of bullets, but they're more than lethal enough. \"Don't bother me unless it's urgent. If you want them dead, just shoot them yourself.\" Still, his sharp efficiency keeps everyone looking up to him.</color>",
+      "info": "Soot-shroom sends a high damaging fume across the entire lane on click.\n\n<color=black>Damage: </color><color=#8B0000>1800/30s</color>\n<color=black>Special: </color><color=#8B0000>Click manually to attack all zombies in the row in front.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "909ebd0f771a378aac210381ccddcd0d00bd3a3506a23f778c2b3c156dc23873"
+    },
+    {
       "id": 1044,
       "name": "Boom-shroom",
       "info": "Boom-shroom will explode when it comes into contact with a zombie.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Will explode when zombies get close.</color>",

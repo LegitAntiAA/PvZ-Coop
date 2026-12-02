@@ -468,7 +468,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
         const bool potathisom=FusionUsesSource41Plant(d.kind)&&d.kind==1364&&SourcePotathisom41AttackValid(s,d.batchShotCount);
         const bool zombiePresent=FusionUsesSource41Plant(d.kind)&&d.kind==250&&SourcePresentZombie250AttackValid41(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!zombiePresent)return false;
+        const bool doomFume=FusionUsesSource41Plant(d.kind)&&d.kind==1043&&SourceDoomFume1043AttackValid41(s,d.batchShotCount);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!zombiePresent&&!doomFume)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -539,6 +540,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(s.policy==SourcePlantAttack41Policy::Thrower)return SourceThrower41TimelineExactValid(d.kind,s)&&
         !s.shootSpeedWritten&&!s.selfSpeedPresent&&!s.timeline.nearZombie;
     if(d.kind==250)return SourcePresentZombie250AttackValid41(s,d.batchShotCount);
+    if(d.kind==1043)return SourceDoomFume1043AttackValid41(s,d.batchShotCount);
     if(SourceGrave41Kind(d.kind))return SourceGrave41AttackValid(s,d.batchShotCount);
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);

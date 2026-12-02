@@ -57,6 +57,8 @@ void NativeSourcePeaMine1007Removing41(Plant*,int reason);
 bool GetNativeSourcePeaMine1007Pose41(const Plant*,SourceAttackTimelinePose41&,bool secondary);
 bool CrashedNativeSourceSeaMine41(Plant*);
 void ResetNativeSourceGraveRoot41(Plant*);
+bool ActivateNativeSourceDoomFume1043_41(Plant*);
+bool GetNativeSourceDoomFume1043Pose41(const Plant*,SourceAttackTimelinePose41&);
 bool GetNativeSourcePresentZombie250Pose41(const Plant*,SourceAttackTimelinePose41&);
 bool GetNativeSourceGravePose41(const Plant*,SourceAttackTimelinePose41&);
 void NativeSourceGraveRemoving41(Plant*,int reason);

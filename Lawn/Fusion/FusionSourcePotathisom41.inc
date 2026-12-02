@@ -14,7 +14,7 @@ bool Potathisom41Attribute(const NativePlant41Key&key)
 bool Potathisom41Initialize(Plant*p)
 {
  auto*d=GetNativePlantData(p);d->sourceAttribute41={true,RandRangeFloat(14,16),-1.f,0.f,false,0};
- (void)RandRangeFloat(.2f,.8f); // Real final CreatePlant attackCountdown draw, interval0.
+ (void)RandRangeFloat(.9f,1.1f); // Factory writes current348; FixedUpdate restores origin372. Interval0 has no countdown draw.
  d->sourceAttributeCount41=0;d->sourceFurnace41={};d->sourcePotathisom41={};
  auto&s=d->sourcePotathisom41;s.ready=true;s.flashInterval=s.flashTime=2;s.flash.ready=true;s.flash.phase=SourceAttackPhase41::ShooterEmpty;
  auto&t=d->sourceAttack41.timeline;t.ready=true;t.phase=SourceAttackPhase41::GatlingShooting; // Start.Play("unrised").

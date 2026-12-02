@@ -22,6 +22,7 @@ bool PresentZombie250Event41(Plant*p,FusionSourceGraph313Event event,int32_t)
 }
 bool InitializePresentZombie250_41(Plant*p)
 {
+ (void)RandRangeFloat(.9f,1.1f); // Actual factory current348 draw; interval0 has no countdown draw.
  auto*d=GetNativePlantData(p);d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};
  d->idleSeconds=0;d->shootSeconds=-1;d->batchMode=d->batchBagCount=d->batchRageTicks=d->damageStage=0;
  d->batchShotCount=0;d->productionTicks=d->pendingProductionTicks=0;

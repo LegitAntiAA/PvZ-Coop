@@ -1226,6 +1226,7 @@ bool IsNativePlantActivationTarget(const Plant* plant)
 
 bool TryActivateNativeDoomFume(Plant* plant)
 {
+    if(ActivateNativeSourceDoomFume1043_41(plant))return true;
     if(TryActivateNativeDerivedFume41(plant))return true;
     const auto* data=GetNativePlantData(plant);
     if (!data || data->kind!=1043) return false;

@@ -91,6 +91,7 @@ const FusionBatchActionProfile* FindFusionSource41PassiveBatchProfile(uint16_t k
 }
 const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 {
+    if(kind==1043&&FusionUsesSource41Plant(kind))return nullptr;
     static constexpr FusionBatchActionProfile doomLeaves[]={{1239,FusionBatchActionFamily::Doom,3240,false},{1242,FusionBatchActionFamily::Doom,3240,false}};
     if(FusionUsesSource41Plant(kind))for(const auto&p:doomLeaves)if(p.kind==kind)return &p;
     static constexpr FusionBatchActionProfile lotuses[]={{37,FusionBatchActionFamily::Passive,0,false},{1222,FusionBatchActionFamily::Passive,0,false},{1403,FusionBatchActionFamily::Passive,0,false}};if(FusionUsesSource41Plant(kind))for(const auto&p:lotuses)if(p.kind==kind)return &p;
