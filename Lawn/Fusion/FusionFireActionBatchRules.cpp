@@ -34,6 +34,7 @@ constexpr FusionFireActionProfile kProfiles[] = {
 }
 const FusionFireActionProfile* FindFusionFireActionProfile(uint16_t kind)
 {
+    if(kind==1173&&FusionUsesSource41Plant(kind))return nullptr;
     static constexpr FusionFireActionProfile runner{222,FusionFireActionFamily::CherryRunner,300,true};
     if(FusionUsesSource41Plant(kind)&&kind==222)return &runner;
     static constexpr FusionFireActionProfile pulse[]={{363,FusionFireActionFamily::Blover,300,true},{1275,FusionFireActionFamily::Blover,300,true},{1276,FusionFireActionFamily::Blover,300,true}};

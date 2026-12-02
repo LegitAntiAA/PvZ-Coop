@@ -2501,6 +2501,14 @@
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Garlic</color>\n"
     },
     {
+      "id": 1173,
+      "name": "Spicicle",
+      "introduce": "<align=left><color=black>Cold on the outside, fiery on the inside. This is how other plants describe Spicicle. \"Don't be fooled by my calm appearance, my explosive energy is beyond your imagination,\" murmurs Spicicle. Oh, by the way, he's also quite skilled at making ice-cream.</color>",
+      "info": "Spicicle can take damage on the behalf of any plant on the lawn, and explodes in a burning cold explosion on death!\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Toughness: </color><color=#8B0000>32000</color>\n<color=black>Special: </color><color=#8B0000>Loses 20% Toughness every 3 seconds. While present, absorbs damage for all plants. Upon death, triggers Jalapeno in his row (ignores damage reduction) and fullscreen Ice-shroom.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "e9563e1bde8ae0d4206dd13c9821e47d07ec12e93e78aed5da9e73419d7f959a"
+    },
+    {
       "id": 1174,
       "name": "Chomper Maw",
       "info": "Chomper Maw can swallow many zombies at once!\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>\n<color=black>•</color> [8 + 3 × ln(Sum Toughness of Zombies)]s</color>\n<color=black>•</color><color=#8B0000> For reference: Zombie - 24.s | Buckethead - 29.9s | Giga Gargantuar - 34s | 10 Giga Gargantuars - 41s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can swallow all zombies in a 1.5 tile range, including giant zombies. Unable to swallow other zombies that have immunity to Chompers. </color>",

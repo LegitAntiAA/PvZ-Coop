@@ -1,4 +1,5 @@
 #include "FusionNativeCornUmbrella41.h"
+#include "FusionSourceSetPlant41Data.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeTower41.h"
@@ -272,7 +273,28 @@ bool NativeSourcePlantInsteadAllowed41(const Plant* p)
     const auto*d=GetNativePlantData(p);
     // Plant.Instead's first operation returns false while its real timer7 is
     // positive. Derived GetDamage/TakeDamage callbacks remain independent.
-    return !(d&&d->kind==946&&FusionUsesSource41Plant(946))&&(!d||!d->sourceDamage41.ready||d->sourceDamage41.timers[7]<=0);
+    return !(d&&(d->kind==946||d->kind==1173)&&FusionUsesSource41Plant(d->kind))&&(!d||!d->sourceDamage41.ready||d->sourceDamage41.timers[7]<=0);
+}
+namespace {
+bool RedirectNativeSourceGlobalProtector41(Plant*p,int raw)
+{
+ if(!BoundPlantDamage41(p)||!NativeSourcePlantInsteadAllowed41(p))return false;
+ const auto*d=GetNativePlantData(p);const auto*profile=FindSourceSetPlantProfile41(d->kind);
+ // Plant.Instead's actual early TorchPlants return precedes all protectors.
+ // No Travel26 upgrade is enabled by the ordinary source world profile.
+ if(!profile||(profile->categories&(1u<<6)))return false;
+ std::vector<NativePlant41Key> order;
+ if(!CaptureNativeSourcePlantListOrder41(p->mBoard,order,false))return true;
+ // Actual <Instead>b__134_0 selects the first1173 OR310 in Board.PlantList.
+ // It does not filter by proximity, current HP, animator speed, or team.
+ for(const auto&key:order)if(key.kind==1173||key.kind==310){
+  auto*target=ResolveNativeAttributePlant41(key);if(!target)return true;
+  ApplyNativeSourcePlantDamage(target,raw,0);
+  if((target=ResolveNativeAttributePlant41(key)))target->mEatenFlashCountdown=20;
+  return true;
+ }
+ return false;
+}
 }
 bool NativeSourcePlantRecoveryAllowed41(const Plant* p)
 {
@@ -492,7 +514,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
         }
         return true;
     }
-    if(const auto*d=GetNativePlantData(p);d&&(d->kind==1349||d->kind==946)&&FusionUsesSource41Plant(d->kind))return FinishPlantDamage41(p,damage); // Own Instead405280 is false.
+    if(const auto*d=GetNativePlantData(p);d&&(d->kind==1349||d->kind==946||d->kind==1173)&&FusionUsesSource41Plant(d->kind))return FinishPlantDamage41(p,damage); // Own Instead405280 is false.
     if(NativeStar269Invulnerable(p)||TryHandleNativeDoom269Damage(p,damage,sourceType))return true;
     if(AdjustNativeCompanions269Damage(p,damage,sourceType))return true;
     AdjustNativeLaser269Damage(p,damage);if(damage<=0&&!BoundPlantDamage41(p))return true;
@@ -511,6 +533,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
       return FinishPlantDamage41(p,damage);
     if(TryHandleNativeUmbrella267Damage(p,damage,sourceType))return true;
     if(TryRedirectNativeMachine268Damage(p,damage))return true;
+    if(RedirectNativeSourceGlobalProtector41(p,damage))return true;
     if(InsteadNativeSourceHypnoPumpkinDamage41(p,damage))return true;
     damage=NativeTravelUltimate370TurretIncoming(p,damage);
     return FinishPlantDamage41(p,damage);

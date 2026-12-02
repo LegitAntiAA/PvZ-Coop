@@ -60,6 +60,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(FusionUsesSource41Plant(kind)&&SourceBamboo41Kind(kind))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))return SEED_BLOVER;
     if(FusionUsesSource41Plant(kind)&&SourceContactMine41Kind(kind))return SEED_POTATOMINE;
+    if(kind==1173&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;

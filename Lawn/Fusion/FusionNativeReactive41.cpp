@@ -471,6 +471,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceSeaMine41.inc"
 #include "FusionSourcePeaMine1007_41.inc"
 #include "FusionSourcePotathisom41.inc"
+#include "FusionSourceObsidianJalapeno1173_41.inc"
 #include "FusionSourceGrave41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
@@ -479,6 +480,7 @@ bool InitializeNativeReactive41(Plant* p) {
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
  if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
  if(d->kind==1364)return Potathisom41Initialize(p);
+ if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==1007)return PeaMine1007Initialize41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
@@ -538,6 +540,7 @@ bool UpdateNativeReactive41(Plant* p) {
  auto* d=GetNativePlantData(p);
  if(SourceGrave41Kind(d->kind))return Grave41Update(p);
  if(d->kind==1364)return Potathisom41Update(p);
+ if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==1007)return PeaMine1007Update41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);
@@ -567,6 +570,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(d->kind==1173){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(SourceSeaMine41Kind(d->kind)){state="idle";elapsed=d->animationSpeed>0?d->idleSeconds/d->animationSpeed:0;return true;}
  if(SourceTumble41Kind(d->kind)){state="idle";elapsed=0;return true;}
  if(SourceLichen41Kind(d->kind)){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
@@ -584,6 +588,7 @@ bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elap
 void NativeReactive41Removing(Plant* p,int reason) {
  const auto* d=GetNativePlantData(p);
  if(!p||!d||!FusionUsesSource41Plant(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
+ if(d->kind==1173){ObsidianJala1173Death41(p);return;}
  if(d->kind==228){Necroflame228Death41(p);return;}
  if(d->kind==990){JalaPuffDeath41(p);return;}
  if(d->kind==992){UltimateIceDeath41(p,reason);return;}
