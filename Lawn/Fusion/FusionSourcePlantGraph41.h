@@ -32,7 +32,7 @@ inline uint32_t SourcePlantGraph41Reached(const FusionSourceGraph313State&s,floa
 inline bool SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy policy,const SourceAttackTimeline41&t)
 {
  const auto phase=unsigned(t.phase),outgoing=unsigned(t.outgoing);
- const auto valid=[](unsigned value){return value>=17&&value<=30;};
+ const auto valid=[](unsigned value){return value>=17&&value<=38;};
  if((policy!=SourcePlantAttack41Policy::Shooter&&policy!=SourcePlantAttack41Policy::DamageOnly&&policy!=SourcePlantAttack41Policy::PlainPlant)||!t.ready||!valid(phase)||t.nearZombie||t.shotConsumed||
     !std::isfinite(t.seconds)||t.seconds<0)return false;
  if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;

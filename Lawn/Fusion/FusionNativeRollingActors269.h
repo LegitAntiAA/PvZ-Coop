@@ -17,6 +17,10 @@ struct NativeRollingActor269State
     uint16_t kind=255,factoryKind=255;uint32_t instanceToken=0;
     int bornTick=0; // Age is Board.mainCounter-bornTick, never another clock.
     float originX=0,originY=0,rootOffsetX=0,rootOffsetY=0;
+    // Actual BigSunNut root.localScale and BigWallNut ulti/jala fields.
+    // Only genuine Source251 serializes these six bytes; other bodies retain defaults.
+    float sourceScale251_41=.3f;
+    bool ulti251_41=false,jala251_41=false;
     int lastTick=-1; // Host-only callback guard; never adopted from the wire.
     bool directDestroy=false; // Host-only reentrancy guard, never wire-authored.
     // Actual source list/contact history, host-only. Never decoded as actors.
@@ -43,11 +47,13 @@ NativeRollingActor269State* EditNativeRollingActor269State(Plant*,bool create=fa
 const NativeRollingActor269State* GetNativeRollingActor269State(const Plant*);
 NativeWheat269State* EditNativeWheat269State(Plant*,bool create=false);
 const NativeWheat269State* GetNativeWheat269State(const Plant*);
-// Root supplies ONE real Board.Plant with fresh identity. Factory251 selects
-// BigSunNut art but the source ctor's physical kind is255 for BOTH requests.
-// Attach metadata/NetID before OnCreate; retain factoryKind as provenance/art.
+// Source SetPlant assigns the requested251 before Awake. Legacy251 retains
+// its existing physical255 compatibility body.
 bool CanCreateNativeRollingActor269(Board*,uint16_t kind);
 bool CanCreateNativeSourceBigWallNut255_41(Board*);
+bool GrowNativeSourceBigSunNut251_41(Plant*);
+bool ScaleNativeSourceBigSunNut251_41(Plant*,float multiplier);
+bool SetNativeSourceBigSunNut251Flags41(Plant*,bool ulti,bool jala);
 bool NativeRollingActor269SuppressSourceCrush(const Plant*);
 Plant* CreateNativeRollingActor269Plant(Board*,uint16_t factoryKind,int column,int row);
 void NativeRollingActor269Started(Plant*); // Actual sound53(.5,1), optional RoofEntity.

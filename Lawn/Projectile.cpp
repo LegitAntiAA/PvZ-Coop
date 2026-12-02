@@ -488,6 +488,7 @@ bool HandleNativeWorldSource91Collision(Projectile* p)
 //0x46CE80
 void Projectile::CheckForCollision()
 {
+    if(LawnFusion::IsNativeSourceHamburger243Projectile41(this)){LawnFusion::HandleNativeShooterBatchProjectileCollision(this);return;}
     if(LawnFusion::IsNativeSourceShooterGrowth3Projectile41(this)){
         LawnFusion::HandleNativeShooterBatchProjectileCollision(this);return;
     }
@@ -1189,6 +1190,11 @@ void Projectile::UpdateNormalMotion()
 //0x46DC70
 void Projectile::UpdateMotion()
 {
+    if(LawnFusion::IsNativeSourceHamburger243Projectile41(this)){
+        LawnFusion::MoveNativeShooterBatchProjectile(this);
+        if(!mDead)LawnFusion::HandleNativeShooterBatchProjectileCollision(this);return;
+    }
+
     if(LawnFusion::IsNativeSourceShooterGrowth3Projectile41(this)){
         LawnFusion::MoveNativeShooterBatchProjectile(this);
         if(!mDead)LawnFusion::HandleNativeShooterBatchProjectileCollision(this);return;
@@ -1309,6 +1315,7 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 //0x46E000
 void Projectile::DoImpact(Zombie* theZombie)
 {
+    if(LawnFusion::IsNativeSourceHamburger243Projectile41(this)){LawnFusion::ApplyNativeShooterBatchProjectileImpact(this,theZombie);return;}
     if(LawnFusion::IsNativeSourceShooterGrowth3Projectile41(this)){
         LawnFusion::ApplyNativeShooterBatchProjectileImpact(this,theZombie);return;
     }

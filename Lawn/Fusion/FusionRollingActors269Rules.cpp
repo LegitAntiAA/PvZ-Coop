@@ -20,7 +20,7 @@ constexpr FusionRollingActor269Profile profiles[]={
 const FusionRollingActor269Profile* FindFusionRollingActor269Profile(uint16_t kind)
 {for(const auto& v:profiles)if(v.kind==kind)return &v;return nullptr;}
 uint16_t FusionRollingActor269PhysicalKind(uint16_t factory)
-{return factory==251||factory==255?255:65535;}
+{return factory==251&&FusionUsesSource41Plant(251)?251:factory==251||factory==255?255:65535;}
 bool FusionRollingActor269Contact(int row,int targetRow,int status,bool controlled)
 {return row>=0&&row==targetRow&&!controlled&&status>=0&&status<=25&&status!=10&&status!=12&&(status<20||status>24);}
 bool FusionRollingActor269Enter(int row,int targetRow,int status,bool controlled,int kind)
@@ -50,9 +50,12 @@ bool TryStepFusionWheat269(float before,float delta,bool enemies,bool active,flo
     after=before;transform=false;if(enemies&&active){after+=delta;transform=after>31.f;}return true;
 }
 bool NativeRollingActor269StateValid(const NativeRollingActor269State& v)
-{return FindFusionRollingActor269Profile(v.factoryKind)&&v.kind==FusionRollingActor269PhysicalKind(v.factoryKind)&&v.instanceToken&&v.bornTick>=0&&
+{return FindFusionRollingActor269Profile(v.factoryKind)&&
+    (v.kind==FusionRollingActor269PhysicalKind(v.factoryKind)||(v.factoryKind==251&&v.kind==255))&&v.instanceToken&&v.bornTick>=0&&
     std::isfinite(v.originX)&&std::isfinite(v.originY)&&std::isfinite(v.rootOffsetX)&&std::isfinite(v.rootOffsetY)&&
-    std::abs(v.originX)<=4096&&std::abs(v.originY)<=4096&&std::abs(v.rootOffsetX)<=1024&&std::abs(v.rootOffsetY)<=1024;}
+    std::abs(v.originX)<=4096&&std::abs(v.originY)<=4096&&std::abs(v.rootOffsetX)<=1024&&std::abs(v.rootOffsetY)<=1024&&
+    std::isfinite(v.sourceScale251_41)&&(v.kind==251&&FusionUsesSource41Plant(251)?v.sourceScale251_41>=.3f:
+        v.sourceScale251_41==.3f&&!v.ulti251_41&&!v.jala251_41);}
 bool NativeWheat269StateValid(const NativeWheat269State& v)
 {
     if(!std::isfinite(v.wheatTime)||v.wheatTime<0||v.wheatTime>32)return false;

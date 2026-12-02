@@ -131,7 +131,7 @@ bool GetNativeMorePlants269VisualPose(const Plant* p,const char*& state,float& s
 {if(!IsNativeMorePlants269(p)||GetNativePlantData(p)->kind==248)return false;const auto* d=GetNativePlantData(p);if(d->batchBagCount>3)return false;const auto* t=Timing(p);
  constexpr const char* idle[]={"idle","idle2","idle3","idle4"};state=d->shootSeconds>=0&&t?t->visualState:idle[d->kind==243?d->batchBagCount:0];seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;return true;}
 bool GetNativeHamburger269NodeActive(const Plant* p,const char* path,bool& active)
-{if(!Current(p)||GetNativePlantData(p)->kind!=243||!path)return false;const auto stage=GetNativePlantData(p)->batchBagCount;
+{if(!Current(p)||GetNativePlantData(p)->kind!=243||!path)return false;const auto stage=FusionUsesSource41Plant(243)?GetNativePlantData(p)->sourcePlantStage41:GetNativePlantData(p)->batchBagCount;
  constexpr const char* paths[]={"hamburger_0011_1/R1","hamburger_0011_1/R2","hamburger_0011_1/R3"};
  for(unsigned i=0;i<3;++i)if(!std::strcmp(path,paths[i])){active=stage==i;return true;}return false;}
 bool ApplyNativeSqualour269Attack(Plant* p,bool pop)

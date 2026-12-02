@@ -26,6 +26,7 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeDisablePlant53_41.h"
 #include "FusionNativePlacement.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionSourceSetPlant41Data.h"
 #include "FusionSourceSetPlantMix41Data.h"
 #include "FusionNativeSpruce41.h"
@@ -251,7 +252,7 @@ bool CellHasPresent(Board* board,int column,int row)
     return false;
 }
 bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, PlacementPlan& plan,
-    const Plant* moving = nullptr, bool worldSpawn = false,bool sourceExisting41=false)
+    const Plant* moving = nullptr, bool worldSpawn = false,bool sourceExisting41=false,bool mouseFeed24341=true)
 {
     PlacementLayer incomingLayer;
     if (!board || !board->mApp || board->mApp->mBoard != board || !IsNativeFusionBoard(board) ||
@@ -291,8 +292,24 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
     // Source CheckMix445B60 refuses a body mix while a live Present owns its
     // pending same-cell event. Other native support/layer policies stay intact.
     if(incomingLayer==PlacementLayer::Body&&CellHasPresent(board,column,row))return false;
+    // Mouse.TryHamburgerPlant762760 walks the actual BoardGrid insertion
+    // order and keeps searching after an incompatible Hamburger stage.
+    if(mouseFeed24341&&!sourceExisting41&&FusionUsesSource41Plant(243)){
+        if(board->mApp->NetIsClient()){
+            // Preview only. The command carries the clicked cell/food; its host
+            // receiver independently selects the actual BoardGrid-first actor.
+            Plant*recipient=nullptr;while(board->IteratePlants(recipient))
+                if(recipient!=moving&&recipient->mPlantCol==column&&recipient->mRow==row&&CanFeedNativeSourceHamburger243_41(recipient,incoming)){
+                    plan={recipient,243,243};plan.sourceFeed41=true;return true;}
+        }else{
+            std::vector<NativePlant41Key> order;if(!CaptureNativeSourcePlantGridCellOrder41(board,column,row,order))return false;
+            for(const auto&key:order){auto*recipient=ResolveNativeAttributePlant41(key);
+                if(recipient!=moving&&CanFeedNativeSourceHamburger243_41(recipient,incoming)){
+                    plan={recipient,243,243};plan.sourceFeed41=true;return true;}}
+        }
+    }
     if(!moving&&cell.mNormalPlant)
-        if(const auto* d=GetNativePlantData(cell.mNormalPlant);d&&d->kind==243)
+        if(const auto* d=GetNativePlantData(cell.mNormalPlant);d&&d->kind==243&&!FusionUsesSource41Plant(243))
         {
             uint8_t next=0;int health=0;float interval=0;
             if(TryAdvanceFusionHamburger269(uint8_t(d->batchBagCount),incoming,next,health,interval))
@@ -641,7 +658,7 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
     const bool conveyorCard=requestingSlot>=0&&incoming.owner==requestingSlot&&!incoming.randomOrigin&&
         sourcePacket!=context->packets.end()&&sourcePacket->second.kind==incoming.kind&&
         CanUseNativeConveyorPacket308(board,incoming.packetId,requestingSlot);
-    if (!MakePlacementPlan(board,column,row,incoming.kind,plan,movingSource,requestingSlot == -1||sourceCard||conveyorCard,sourceExisting41)) return nullptr;
+    if (!MakePlacementPlan(board,column,row,incoming.kind,plan,movingSource,requestingSlot == -1||sourceCard||conveyorCard,sourceExisting41,requestingSlot>=0)) return nullptr;
     if (!plan.sourceFeed41 && (!movingSource || plan.parent) && board->mPlants.mSize >= board->mPlants.mMaxSize)
     {
         LawnNet::NetTrace("Fusion native placement rejected reason=capacity kind=%u column=%d row=%d slot=%d",
@@ -651,6 +668,11 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
 
     Plant* parent = plan.parent;
     const FusionPlantId result = plan.kind;
+    if(parent&&plan.sourceFeed41&&result==243&&FusionUsesSource41Plant(243)){
+        // Actual Mouse.TryHamburgerPlant looks up the current cell at execution,
+        // not an old client pointer. Keep the chosen host generation throughout.
+        expectedTargetId=parent->mNetId;expectedTargetToken=GetNativePlantData(parent)->instanceToken;
+    }
     const bool threePotSun41=parent&&result==1442&&FusionUsesSource41Plant(result);
     if(threePotSun41&&!FusionProducerCanFitCallback(board->mCoins.mSize,board->mCoins.mMaxSize,4))return nullptr;
     if (parent)
@@ -665,6 +687,15 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
+        if(plan.sourceFeed41&&parentData->kind==243){
+            NativePlant41Key target;if(!TryBindNativePlant41(parent,target))return nullptr;
+            NativePlant41Key donor;if(movingSource&&!TryBindNativePlant41(movingSource,donor))return nullptr;
+            if(!FeedNativeSourceHamburger243_41(parent,incoming.kind))return nullptr;
+            // Mouse.LeftClickWithSomeThing75B470 uses virtual Die0 on the
+            // actual held source after successful AddStage; no fresh factory.
+            if(movingSource)if(auto*held=ResolveNativeAttributePlant41(donor))held->Die(0);
+            return ResolveNativeAttributePlant41(target);
+        }
         if(plan.sourceFeed41)return (parentData->kind==960?FeedNativeSourceSea960_41(parent,incoming.kind):parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
@@ -861,7 +892,7 @@ Plant* TrySpawnNativeFusionPlant(Board* board, int column, int row,
 {
     if (!board || !board->mApp || !board->IsValidGridCell(column, row)) return nullptr;
     PlacementPlan plan;
-    if (!MakePlacementPlan(board,column,row,incomingProvenance.kind,plan,nullptr,true)) return nullptr;
+    if (!MakePlacementPlan(board,column,row,incomingProvenance.kind,plan,nullptr,true,false,false)) return nullptr;
     Plant* parent=plan.parent;
     const auto* data = GetNativePlantData(parent);
     return TryPlaceNativeFusionPlant(board,column,row,incomingProvenance,parent ? parent->mNetId : 0,-1,

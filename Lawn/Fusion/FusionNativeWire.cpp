@@ -208,6 +208,9 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
             io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(tail.secondaryEvents);
         }
     }
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==243){io.F32(v.sourceHamburger243_41.produceRemaining);io.F32(v.sourceHamburger243_41.producePending);}
+    else if(!SourceHamburger243StateFresh41(v.sourceHamburger243_41))io.valid=false;
+    if(!SourceHamburger243StateValid41(v.sourceHamburger243_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==312){
         auto&jala=v.sourceJalaGatling312_41;io.Bool(jala.dragon);io.F32(jala.backAlpha);auto&t=jala.secondary;
         io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
@@ -591,6 +594,7 @@ template <typename IO> void Fields(IO& io,NativeRollingActor269Snapshot& v)
 {
     io.U16(v.kind);io.U16(v.factoryKind);io.U32(v.instanceToken);io.I32(v.bornTick);
     io.F32(v.originX);io.F32(v.originY);io.F32(v.rootOffsetX);io.F32(v.rootOffsetY);io.I32(v.health);
+    if(v.kind==251&&FusionUsesSource41Plant(251)){io.F32(v.sourceScale251_41);io.Bool(v.ulti251_41);io.Bool(v.jala251_41);}
 }
 template <typename IO> void Fields(IO& io,NativeWorld269PlantState& v)
 {
@@ -1026,6 +1030,11 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             if(!v.sourcePlantwalker41.startMove&&(v.sourceAttack41.timeline.phase!=SourceAttackPhase41::ShooterEmpty||v.waterTargetId))return false;
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==243){
+            if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v)||
+               !SourceHamburger243Stage41(v.sourcePlantStage41))return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&(SourceShooterTail5Kind41(v.kind)||v.kind==312||v.kind==979)){
             if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;
             if(v.kind==312&&!SourceJalaGatling312SideValid41(v.sourceJalaGatling312_41))return false;
@@ -1164,6 +1173,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(v.kind==909||v.kind==926||v.kind==918)
         {if(!FusionWorldRemainder269PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,v.damageStage)||
             !FusionWorldRemainder269ClockValid(v.kind,v.productionTicks,v.pendingProductionTicks,v.animationSpeed,v.shootSeconds))return false;continue;}
+        if(v.kind==251&&FusionUsesSource41Plant(251)){
+            if((v.batchMode!=0&&v.batchMode!=27)||v.batchBagCount||v.batchShotCount||v.batchRageTicks||v.damageStage||
+               v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
+               v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||
+               !v.sourceAttribute41.ready||v.animationSpeed!=(std::max)(1.f,2.f-float(v.sourceAttributeCount41)*.1f))return false;
+            continue;
+        }
         if(v.kind==255)
         {if(v.batchMode||v.batchBagCount||v.batchShotCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1.f)return false;continue;}
         if(v.kind==243||v.kind==248||v.kind==256)
@@ -1467,8 +1483,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     }
     for(const auto& record:frame.rollingPlants269)
         if(!NativeRollingActor269StateValid(record.data)||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& p)
-            {return p.id==record.id&&p.data.kind==255&&p.data.instanceToken==record.data.instanceToken;}))return false;
-    for(const auto& record:frame.plants)if(record.data.kind==255&&std::none_of(frame.rollingPlants269.begin(),frame.rollingPlants269.end(),[&](const auto& p){return p.id==record.id;}))return false;
+            {return p.id==record.id&&p.data.kind==record.data.kind&&p.data.instanceToken==record.data.instanceToken;}))return false;
+    for(const auto& record:frame.plants)if((record.data.kind==255||(record.data.kind==251&&FusionUsesSource41Plant(251)))&&std::none_of(frame.rollingPlants269.begin(),frame.rollingPlants269.end(),[&](const auto& p){return p.id==record.id;}))return false;
     for(const auto& record:frame.worldPlants269)
     {
         const auto plant=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==record.id;});

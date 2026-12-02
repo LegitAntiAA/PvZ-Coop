@@ -517,12 +517,28 @@
       "sourceFieldsSha256": "f2517810d5834cf3db1777f2432750d64cf22ad4b07bb5b34de99fa12663fd0b"
     },
     {
+      "id": 243,
+      "name": "Burger Blaster",
+      "introduce": "<align=left><color=black>Plants often wonder about Burger Blaster's origins, especially when they see him stacking other plants on him to enhance his power. In truth, he's just a byproduct of Dave's attempt to make a taco out of plants. \"Actual product may vary. Additional fillings are self-provided.\"</color>",
+      "info": "Assemble the burger as instructed by the labels!\n\n<color=blue>PvZ: Hybrid Edition Collab Plant</color>\n<color=black>Damage: </color><color=#8B0000>20×2/3s</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000> Tall plant. Fires random projectiles. Upgrade by fusing with Cactus, Melon-pult, and Winter Melon (in order) to reach the highest level.</color><color=black>\n\n|</color> Cactus Upgrade <color=black>|</color> Level: 0 → 1\n<color=black>•</color> Toughness: 1000 → 2000\n<color=black>•</color> Attack Interval: 3 → 2.5\n<color=black>•</color> Num. of Shots: 2 → 4\n<color=black>•</color> New Projectiles: Spike, Butter, Squash\n\n<color=black>|</color> Melon-pult Upgrade <color=black>|</color> Level: 1 → 2\n<color=black>•</color> Toughness: 2000 → 3000\n<color=black>•</color> Attack Damage: 30 → 40\n<color=black>•</color> Num. of Shots: 4 → 6\n<color=black>•</color> New Projectiles: Hot Melon, Melon\n\n<color=black>|</color> Winter Melon Upgrade <color=black>|</color> Level: 2 → 3\n<color=black>•</color> Toughness: 3000 → 4000\n<color=black>•</color> Attack Interval: 2.5 → 2\n<color=black>•</color> Num. of Shots: 6 → 8\n<color=black>•</color> New Projectiles: Winter Melon, Snow Pea, Snow Spore, Doomspike",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "9d311a399e530c782ce04c89213a6f3ace8d4f513173db5755198804db58abfa"
+    },
+    {
       "id": 249,
       "name": "Swordmaster Starfruit",
       "info": "A guest from afar, I think you will want to become friends.\n\n<color=black>Damage: </color><color=#8B0000>(200×5+30×20)/6s</color>\n<color=black>Special: </color><color=#8B0000>Each attack unleashes 5 swords that pierce infinitely, dealing 200 damage each. Additionally, it inflicts 30 damage to all zombies within the surrounding area, repeating this 20 times.</color>",
       "introduce": "<align=left><color=black>\"I have fought across 3,000 miles of battlefield, my blade halting millions in their tracks.\" The Swordmaster Starfruit, a lover of fine drinks and poetry, takes great pride in his impeccable cosplaying skills. With a sly smile, he adds, \"My sword never bleeds, for it is merely a decoration.\"</color>",
       "cost": "Cost: <color=#8B0000>325</color>\nRecharge: <color=#8B0000>30s</color>\n",
       "sourceFieldsSha256": "1eb6b85b15f2e15b0d77b40a78433a4aca7552345105d75daf851da668461cd5"
+    },
+    {
+      "id": 251,
+      "name": "Giant Solar-nut",
+      "introduce": "<align=left><color=black>\"Twin Solar-nut asked me to do him a favor for 500 Sun, so I came. How difficult can it be? It can't be rushing into a pile of zombies... right...? It's not, right!?\"</color>",
+      "info": "Giant Solar-nut is the summoned reinforcement for Twin Solar-nut and their fusions, he crushes zombies by rolling on them like a bowling ball.\n\n<color=black>Damage: </color><color=#8B0000>600/0.02s</color>",
+      "cost": "Spawned when Twin Solar-nut is clicked when there's sufficient Sun.\n",
+      "sourceFieldsSha256": "e023732a623941a5e1059cd95cb52a2af3e25da4c499ac2946100628bad05d5a"
     },
     {
       "id": 252,

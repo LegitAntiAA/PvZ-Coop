@@ -93,26 +93,26 @@ bool CanCreateNativeRollingActor269(Board* b,uint16_t factory)
     // Only the existing native Day/Pool/Fog foundation is admitted. Source
     // RoofEntity cannot be approximated by a terrain offset on a flat board.
     if(!NativeFusionBackgroundValid(static_cast<uint8_t>(b->mBackground)))return false;
-    return (!FusionUsesSource41Plant(255)||factory!=255||CanCreateNativeSourceBigWallNut255_41(b))&&EnsureNativePlantVisuals(b,factory)&&EnsureNativePlantVisuals(b,255);
+    return (!(factory==255||factory==251)||!FusionUsesSource41Plant(factory)||CanCreateNativeSourceBigWallNut255_41(b))&&EnsureNativePlantVisuals(b,factory)&&EnsureNativePlantVisuals(b,255);
 }
 Plant* CreateNativeRollingActor269Plant(Board* b,uint16_t factory,int column,int row)
 {
     if(!CanCreateNativeRollingActor269(b,factory)||column<0||column>=b->GetColumnCount()||row<0||row>=GetNativeFusionRowCount(b))return nullptr;
     Plant* target=nullptr;
-    if(!(factory==255&&FusionUsesSource41Plant(255))&&(!ResolveNativeFusionPlacementTarget(b,column,row,255,target,true)||target))return nullptr; // Actual SetPlant(...,isFreeSet:true) may share1423 cell.
-    NativePlantData fresh;fresh.kind=255;fresh.owner=LawnNet::NET_SHARED_OWNER;
+    if(!((factory==255||factory==251)&&FusionUsesSource41Plant(factory))&&(!ResolveNativeFusionPlacementTarget(b,column,row,255,target,true)||target))return nullptr; // Actual SetPlant(...,isFreeSet:true) may share1423 cell.
+    NativePlantData fresh;fresh.kind=FusionRollingActor269PhysicalKind(factory);fresh.owner=LawnNet::NET_SHARED_OWNER;
     // One real native body, with authoritative NetID/typed data installed by
     // Board.AddPlant before OnCreate. No fake parents or copied packet lease.
     auto* p=b->AddPlant(column,row,SEED_WALLNUT,SEED_NONE,&fresh);if(!p)return nullptr;
     auto* data=GetNativePlantData(p);
-    if(!data||data->kind!=255||!data->instanceToken||!p->mNetId||
-       (!IsNativeRollingActor269(p)&&!InitializeNativeRollingActor269(p,255)))
+    if(!data||data->kind!=fresh.kind||!data->instanceToken||!p->mNetId||
+       (!IsNativeRollingActor269(p)&&!InitializeNativeRollingActor269(p,factory)))
     {p->Die(255);return nullptr;}
-    // Source prefab251 is BigSunNut but its constructor promotes type255.
-    // Its actor already initialized once; selecting its artwork consumes no RNG.
+    // Source251 keeps its actual requested kind. Legacy factory251 retains255.
+    // Board.AddPlant has already run this body's genuine Awake/Start once.
     auto* state=EditNativeRollingActor269State(p);if(!state){p->Die(255);return nullptr;}
     state->factoryKind=factory;
-    LawnNet::NetTrace("Fusion RollingActor269 factory requested=%u physical=255 id=%u token=%u worldShared=1",factory,p->mNetId,data->instanceToken);
+    LawnNet::NetTrace("Fusion RollingActor269 factory requested=%u physical=%u id=%u token=%u worldShared=1",factory,data->kind,p->mNetId,data->instanceToken);
     return p;
 }
 void NativeRollingActor269Started(Plant* p)

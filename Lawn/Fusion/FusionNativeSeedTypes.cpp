@@ -110,6 +110,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 244:case 250:return SEED_CHERRYBOMB;
     case 245:return SEED_IMITATER;
     case 1175:return SEED_SEASHROOM;
+    case 251:if(FusionUsesSource41Plant(251))return SEED_WALLNUT;break;
     case 255:return SEED_WALLNUT;
     case 917:case 1041:return SEED_HYPNOSHROOM;
     case 928:return SEED_DOOMSHROOM;

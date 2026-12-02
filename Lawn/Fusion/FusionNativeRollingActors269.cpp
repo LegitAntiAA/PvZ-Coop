@@ -64,6 +64,7 @@ void Contact(Plant* p,NativeRollingActor269State& s)
 }
 }
 #include "FusionSourceBigWallNut255_41.inc"
+#include "FusionSourceBigSunNut251_41.inc"
 bool BindNativeSourceBigNutFixedKnockBack41(Plant*p)
 {
  const auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p?p->mBoard:nullptr);
@@ -111,7 +112,7 @@ bool InitializeNativeRollingActor269(Plant* p,uint16_t factory)
     state.originX=float(p->mX);state.originY=float(p->mY);state.rootOffsetX=x-p->mX;
     state.rootOffsetY=y-float(.88*GetNativeFusionPixelsY(p->mBoard))-p->mY;
     auto* s=EditNativeRollingActor269State(p,true);if(!s)return false;*s=state;
-    data=GetNativePlantData(p);data->kind=255;data->damageStage=0;data->idleSeconds=0;data->shootSeconds=-1;
+    data=GetNativePlantData(p);data->kind=state.kind;data->damageStage=0;data->idleSeconds=0;data->shootSeconds=-1;
     data->animationSpeed=1; // BigWallNut.Update never copies randomized Plant.Speed into its Animator.
     data->productionTicks=data->pendingProductionTicks=0;data->batchShotCount=data->batchRageTicks=data->batchBagCount=data->batchMode=0;
     p->mPlantMaxHealth=p->mPlantHealth=4000;p->mState=STATE_READY;p->mIsAsleep=false;p->mSquished=false;
@@ -159,12 +160,20 @@ bool ApplyNativeRollingActor269Damage(Plant* p,int input,int sourceType)
 bool GetNativeRollingActor269Rect(const Plant* p,Sexy::Rect& rect)
 {
     const auto* s=GetNativeRollingActor269State(p);if(!s||!p->mBoard||p->mDead)return false;
+    if(s->kind==251&&FusionUsesSource41Plant(251)){
+        std::vector<FusionAnimationBoxCollider303> boxes;if(!GetNativeSourcePlantRootBoxes41(p,boxes)||boxes.empty())return false;
+        float left=boxes[0].corners[0][0],right=left,top=boxes[0].corners[0][1],bottom=top;
+        for(const auto&box:boxes)for(const auto&v:box.corners){left=(std::min)(left,v[0]);right=(std::max)(right,v[0]);top=(std::min)(top,v[1]);bottom=(std::max)(bottom,v[1]);}
+        rect=Sexy::Rect(int(std::floor(left)),int(std::floor(top)),int(std::ceil(right))-int(std::floor(left)),int(std::ceil(bottom))-int(std::floor(top)));return true;
+    }
     const auto* profile=FindFusionRollingActor269Profile(s->kind);const double x=p->mX+s->rootOffsetX,y=p->mY+s->rootOffsetY;
     const double hw=profile->colliderWidth*kFusionBasePixelsX*.5,hh=profile->colliderHeight*GetNativeFusionPixelsY(p->mBoard)*.5;
     const int left=int(std::floor(x-hw)),top=int(std::floor(y-hh));rect=Sexy::Rect(left,top,int(std::ceil(x+hw))-left,int(std::ceil(y+hh))-top);return true;
 }
 bool GetNativeRollingActor269VisualPose(const Plant* p,const char*& state,float& seconds)
-{const auto* s=GetNativeRollingActor269State(p);if(!s||!p->mBoard||p->mBoard->mMainCounter<s->bornTick)return false;state="Round";seconds=float(p->mBoard->mMainCounter-s->bornTick)*.01f;return std::isfinite(seconds);}
+{const auto*s=GetNativeRollingActor269State(p);if(!s||!p->mBoard||p->mBoard->mMainCounter<s->bornTick)return false;
+ const auto*d=GetNativePlantData(p);const bool sun=s->kind==251&&FusionUsesSource41Plant(251);
+ state=sun&&d->batchMode==0?"idle":"Round";seconds=sun?d->idleSeconds/d->animationSpeed:float(p->mBoard->mMainCounter-s->bornTick)*.01f;return std::isfinite(seconds);}
 bool GetNativeRollingActor269ShadowCenter(const Plant* p,float& x,float& y)
 {const auto* s=GetNativeRollingActor269State(p);if(!s||!p->mBoard)return false;x=p->mX+s->rootOffsetX;y=p->mY+s->rootOffsetY+float(.88*GetNativeFusionPixelsY(p->mBoard));return true;}
 uint16_t GetNativeRollingActor269ArtworkKind(const Plant* p)

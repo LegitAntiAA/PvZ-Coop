@@ -164,6 +164,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(FusionUsesSource41Plant(data->kind)&&SourceWheat41Kind(data->kind))
     {if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWheat41(plant))plant->Die(255);return;}
     if(data->kind==255){InitializeNativeRollingActor269(plant,255);return;}
+    if(data->kind==251&&FusionUsesSource41Plant(251)){if(!InitializeNativeRollingActor269(plant,251))plant->Die(255);return;}
     if(IsNativeLastPlants269(plant))
     {
         const bool emperor=data->kind==900;

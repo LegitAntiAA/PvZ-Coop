@@ -45,7 +45,7 @@ namespace LawnFusion {
 bool IsNativeGeneratedLobber41(const Projectile* p)
 {
  const auto* d=GetNativeProjectileData(p);
- return p&&d&&d->sourceRevision41&&d->sourceMovingWay41==8&&FindGeneratedLobber41(d->kind)&&
+ return p&&d&&d->sourceRevision41&&(d->sourceMovingWay41==8||(NativeSourceHamburger243ProjectileTuple41(*d)&&d->sourceMovingWay41==0&&SourceHamburger243MelonPayload41(d->kind)))&&FindGeneratedLobber41(d->kind)&&
   NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 namespace {
@@ -98,12 +98,12 @@ struct Ref41 {uint32_t uid=0;uint16_t id=0;};
 struct LobberOps41 {
  LawnApp* app;Board* board;uint64_t serial;uint32_t epoch,uid;uint16_t id,kind;
  Ref41 target;bool hasTarget,ready=false;int base,report,prior=0;
- float x,y;int row,targetRow;bool enhanced;
+ float x,y;int row,targetRow;bool enhanced;uint8_t capturedWay;
  LobberOps41(Projectile* p,Zombie* z):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),
   epoch(GetNativeContext(board)->epoch),uid(board->mProjectiles.DataArrayGetID(p)),id(p->mNetId),kind(GetNativeProjectileData(p)->kind),
   target{z?board->mZombies.DataArrayGetID(z):0,z?z->mNetId:uint16_t(0)},hasTarget(z!=nullptr),
   base(GetNativeProjectileData(p)->damage),report(GetNativeProjectileData(p)->sourceFromType41),
-  x(p->mPosX+20),y(p->mPosY+p->mPosZ+20),row(p->mRow),targetRow(z?z->mRow:p->mRow),enhanced(GetNativeProjectileData(p)->melonEnhanced){}
+  x(p->mPosX+20),y(p->mPosY+p->mPosZ+20),row(p->mRow),targetRow(z?z->mRow:p->mRow),enhanced(GetNativeProjectileData(p)->melonEnhanced),capturedWay(GetNativeProjectileData(p)->sourceMovingWay41){}
  bool Same()const
  {if(!app||app->mBoard!=board||!serial||GetNativeContextLifetimeSerial41(board)!=serial)return false;
   const auto* c=GetNativeContext(board);return c&&c->epoch==epoch;}
@@ -127,7 +127,7 @@ struct LobberOps41 {
    if(!source||!MiasmaSourceLayerValid41(source->collisionLayer41))return false;
    if(source->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
    std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
-   if(!QueryNativeMiasmaRootCollider41(z,points,count,active))return false;
+   if(!QueryNativeSourceRawRootCollider41(z,points,count,active))return false;
    if(!active)continue;
    for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-x)/px);points[i].y=float((points[i].y-cy)/py);}
    bool touches=false;if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},touches))return false;
@@ -162,7 +162,7 @@ struct LobberOps41 {
    if((kind==86||kind==211)&&!CanApplyNativeSource41Jala(z))return false;
    if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==211||kind==157){FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
     const auto* source=GetNativeSourceZombieData(z);if(!source||!QueryNativeSource41ArmorFacts(z,facts))return false;
-    facts.secondType=0;if(!TryPlanGarlic177ImpactSound41(source->kind,facts,sound))return false;}
+    if(GetNativeProjectileData(P())->sourceMovingWay41==8)facts.secondType=0;if(!TryPlanGarlic177ImpactSound41(source->kind,facts,sound))return false;}
   }
   if(kind==223&&!DoomMelonReady())return false;
   if(kind==174||kind==219){std::vector<Ref41> all;if(!Gather(all))return false;
@@ -195,7 +195,7 @@ struct LobberOps41 {
   if(!Same()||!ready)return;auto* z=Z(true);FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan plan;
   const auto* source=GetNativeSourceZombieData(z);
   if(!source||!QueryNativeSource41ArmorFacts(z,facts))return;
-  facts.secondType=0; // Source PlaySound skips second armor for source way8.
+  const auto*live=GetNativeProjectileData(P());if((live?live->sourceMovingWay41:capturedWay)==8)facts.secondType=0; // Actual way0 preserves second armor.
   if(TryPlanGarlic177ImpactSound41(source->kind,facts,plan))for(unsigned i=0;i<plan.groups;++i)Sound(plan.first[i],plan.count[i]);
  }
  void Effect(uint16_t source)
@@ -436,7 +436,7 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
   const uint32_t zuid=p->mBoard->mZombies.DataArrayGetID(z);
   const auto prior=c->rollingHits.find(uid);if(prior!=c->rollingHits.end()&&prior->second.count(zuid))continue;
   std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
-  if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active||!GeneratedKernel41Touches(rect,std::span<const MiasmaPoint41>(points.data(),count)))continue;
+  if(!QueryNativeSourceRawRootCollider41(z,points,count,active)||!active||!GeneratedKernel41Touches(rect,std::span<const MiasmaPoint41>(points.data(),count)))continue;
   targets.push_back({z->mPosX,{zuid,z->mNetId}});
  }
  std::sort(targets.begin(),targets.end(),[](const auto& a,const auto& b){return a.first<b.first||(a.first==b.first&&a.second.uid<b.second.uid);});

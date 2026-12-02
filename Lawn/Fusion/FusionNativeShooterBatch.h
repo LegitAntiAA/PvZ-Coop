@@ -201,3 +201,13 @@ void RemoveNativeSourceBigSniper946Lines41(Plant*);
 bool CanAimNativeSourceBigSniper946_41(const Plant*);
 bool AimNativeSourceBigSniper946_41(Plant*,int column,int row);
 }
+
+namespace LawnFusion { bool IsNativeSourceHamburger243Projectile41(const Projectile*); }
+
+namespace LawnFusion {
+bool IsNativeSourceHamburger243Plant41(const Plant*);
+bool CanFeedNativeSourceHamburger243_41(const Plant*,uint16_t actualFood);
+bool FeedNativeSourceHamburger243_41(Plant*,uint16_t actualFood);
+bool GetNativeSourceHamburger243Pose41(const Plant*,SourceAttackTimelinePose41&);
+bool RestoreNativeSourceHamburger243Clock41(Plant*);
+}

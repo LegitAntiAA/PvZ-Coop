@@ -16,11 +16,13 @@
 #include "FusionSourceLanternPea41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceShooterGraphLeaf41Rules.h"
+#include "FusionSourceHamburger243_41Rules.h"
 namespace LawnFusion {
 inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
+    if(SourceHamburger243Payload41(k))return true;
     if(SourceSpruce41Projectile(k))return true;
     if(k==261||k==262||k==240||k==164||k==50||k==182||k==130||k==131||k==20||k==180||k==114||k==129||k==171||k==207||k==208||k==210)return true;
     switch(k){case 7:case 257:case 204:case 253:case 181:case 193:case 37:case 51:case 4:case 5:case 6:case 168:case 178:case 179:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
@@ -29,6 +31,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
+    if(from==243)return SourceHamburger243Payload41(k);
     if((from==365&&k==164)||(from==368&&k==7)||(from==353&&k==39)||(from==362&&k==9)||(from==350&&k==8)||(from==352&&k==3)||(from==358&&(k==10||k==50)))return true;
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
     if(SourceLanternPea41Kind(uint16_t(from))&&k==0)return true;

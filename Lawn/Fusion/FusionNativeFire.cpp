@@ -561,22 +561,24 @@ bool ApplyNativeSourceFireZombieDamage41(Projectile*p,Zombie*z,bool warm,int pri
     const auto*d=GetNativeProjectileData(p);if(!p||!z||!d||!d->sourceRevision41||!HostObject(p)||p->mDead||
         !CanApplyNativeSourceProjectileDamage41(p,z,primarySourceType,d->damage,d->sourceFromType41,false))return false;
     const auto shot=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b),epoch=uint64_t(GetNativeContext(b)->epoch);
+    NativePoisonRecipient41 warmTarget;if(warm&&!CaptureNativePoisonRecipient41(z,warmTarget))return false;
     const auto uid=b->mProjectiles.DataArrayGetID(p),zuid=b->mZombies.DataArrayGetID(z);const auto*zd=GetNativeSourceZombieData(z);if(!zd)return false;const auto token=zd->instanceToken;
     const auto same=[&](){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch;};
     const auto projectile=[&](){auto*q=same()?b->mProjectiles.DataArrayTryToGet(uid):nullptr;return q&&!q->mDead?q:nullptr;};
     const auto target=[&](){auto*q=same()?b->mZombies.DataArrayTryToGet(zuid):nullptr;const auto*a=GetNativeSourceZombieData(q);return q&&a&&a->instanceToken==token?q:nullptr;};
     (void)ApplyNativeSourceProjectileDamage41(p,z,primarySourceType,shot.damage,shot.sourceFromType41,false);
     if(!(p=projectile())||!(z=target()))return true;
-    if(warm){NativeWarmAfterDamage(z);if(!(p=projectile())||!(z=target()))return true;}
+    if(warm){(void)WarmNativeSourceZombieAllocated41(warmTarget);if(!(p=projectile())||!(z=target()))return true;}
     if(!NativeSourceFireSputter41Allowed(z)){if(warm){FusionSource41ImpactSoundPlan sound;FusionSource41ArmorFacts facts;const auto*a=GetNativeSourceZombieData(z);if(a&&QueryNativeSource41ArmorFacts(z,facts)&&TryPlanGarlic177ImpactSound41(a->kind,facts,sound))for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1);}return true;}
     if(warm){LawnNet::NetPlaySourceSound284(app,uint16_t(59+Sexy::Rand(2)),.5f,1);
         const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;app->AddTodParticle(x,y,p->mRenderOrder+1,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(app,x,y,p->mRenderOrder+1,PARTICLE_FIREBALL_DEATH);}
     std::vector<uint32_t> ids;Zombie*q=nullptr;const int row=p->mRow;
     while(b->IterateZombies(q))if(q!=z&&!q->mDead&&!q->mMindControlled&&q->mRow==row&&NativeSourceFireSputter41Allowed(q)&&NativeSourceProjectileCircle41Touches(p,q,1))ids.push_back(b->mZombies.DataArrayGetID(q));
-    if(!ids.empty()){int raw=shot.damage/int(ids.size());if(!raw)raw=1;raw=(std::min)(raw,int(float(shot.damage)*.33333334f));
+    if(!ids.empty()){int raw=shot.damage/int(ids.size());if(!raw)raw=1;raw=(std::min)(raw,int(float(shot.damage)*.33f));
         for(auto id:ids){if(!(p=projectile()))return true;q=b->mZombies.DataArrayTryToGet(id);const auto*a=GetNativeSourceZombieData(q);if(!q||q->mDead||!a)continue;const auto qt=a->instanceToken;
+            NativePoisonRecipient41 warmOther;if(warm&&!CaptureNativePoisonRecipient41(q,warmOther))continue;
             if(!ApplyNativeSourceProjectileDamage41(p,q,0,raw,shot.sourceFromType41,false))continue;
-            if(!same())return true;q=b->mZombies.DataArrayTryToGet(id);a=GetNativeSourceZombieData(q);if(warm&&q&&a&&a->instanceToken==qt)NativeWarmAfterDamage(q);}}
+            if(!same())return true;q=b->mZombies.DataArrayTryToGet(id);a=GetNativeSourceZombieData(q);if(warm&&q&&a&&a->instanceToken==qt)(void)WarmNativeSourceZombieAllocated41(warmOther);}}
     return true;
 }
 

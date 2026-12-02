@@ -7,7 +7,7 @@ namespace LawnFusion
 {
 enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425,Thrower,PlainPlant,Shooter };
 struct SourceAttackContribution41 {uint8_t key=0;float value=0;};
-enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction,PeaPumpkinEmpty,PeaPumpkinShoot,DroneIdle,DroneShoot,ShooterEmpty,ShooterShoot,GatlingShooting,GatlingShoot2,ShooterGrowIdle,ShooterGrowShoot,ShooterGrowShoot2,TowerIdle41,TowerShoot41,TowerAction2_41,TowerAction3_41,PuffGather=28,PuffGatherIdle=29,PuffDisgather=30};
+enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction,PeaPumpkinEmpty,PeaPumpkinShoot,DroneIdle,DroneShoot,ShooterEmpty,ShooterShoot,GatlingShooting,GatlingShoot2,ShooterGrowIdle,ShooterGrowShoot,ShooterGrowShoot2,TowerIdle41,TowerShoot41,TowerAction2_41,TowerAction3_41,PuffGather=28,PuffGatherIdle=29,PuffDisgather=30,HamburgerIdle4_41=31,HamburgerIdle2_41,HamburgerIdle3_41,HamburgerIdle41,HamburgerShoot41,HamburgerShoot4_41,HamburgerShoot2_41,HamburgerShoot3_41};
 struct SourceAttackTimeline41
 {
     bool ready=false;
