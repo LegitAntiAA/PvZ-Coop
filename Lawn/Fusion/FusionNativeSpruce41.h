@@ -12,8 +12,8 @@ bool CreateNativeSourceSpruce41Shot(Plant*,Projectile*);
 bool GetNativeSourceSpruce41Pose(const Plant*,const char*&,float&);
 bool IsNativeSourceSpruce41Projectile(const Projectile*);
 // Real source101 factory, used by SnowShield50 and later source NPC callers.
-bool CanCreateNativeSourceSnowBall41(Board*,int row,int raw,uint8_t way,bool enemy,std::string*error=nullptr);
-Projectile* CreateNativeSourceSnowBall41(Board*,int row,float x,float y,int raw,uint8_t way,bool enemy);
+bool CanCreateNativeSourceSnowBall41(Board*,int row,int raw,uint8_t way,bool enemy,std::string*error=nullptr,bool shootByZombie=false);
+Projectile* CreateNativeSourceSnowBall41(Board*,int row,float x,float y,int raw,uint8_t way,bool enemy,bool shootByZombie=false);
 bool IsNativeSourceSnowBall41Projectile(const Projectile*);
 bool ApplyNativeSourceSnowBall41Impact(Projectile*,Zombie*);
 bool ApplyNativeSourceSnowBall41PlantImpact(Projectile*,Plant*);

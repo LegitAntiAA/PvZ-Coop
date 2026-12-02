@@ -61,6 +61,7 @@ public:
     bool DrawWorldRemainderAux(Sexy::Graphics*,Projectile*) const;
     bool GetWorldRemainderNodePoint(const Projectile*,const char*,float&,float&) const;
     bool GetWorldRemainderNodeActivity(const Projectile*,const char*,bool&) const;
+    bool GetSourceLittleCabbage41NodePoint(const Projectile*,const char*,float clipSeconds,float&,float&) const;
     bool EnsureLaser269(std::string& error);
     bool DrawLaser269(Sexy::Graphics*,Plant*,int sortingRow=-1) const;
     bool GetLaser269NodePoint(const Plant*,const char*,float&,float&) const;

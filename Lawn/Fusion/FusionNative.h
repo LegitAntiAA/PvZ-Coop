@@ -317,6 +317,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto& s=d.sourceAttack41;
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
     if(!SourcePlantAttack41StateValid(s))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
@@ -355,8 +356,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1327)return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3;
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==1350){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
-    if(FusionUsesSource41Plant(d.kind)&&FindSourceThrower41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1350||d.kind==935)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&FindSourceThrower41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&(d.kind==1491?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14):!d.sourceAttributeCount41);}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1349)return neutral&&SourcePumpkin41ClockValid(1349,d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1413){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1435||d.kind==1436))return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&
@@ -513,7 +514,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
     if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=232&&d.kind!=200&&d.kind!=260))&&d.sourcePierceMaxHits41))return false;
     if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;
-    return (d.sourceRevision41&&(SourceDoomProjectile41Kind(d.kind)||(d.kind==3&&d.sourceShootByZombie41))?SourceDoomProjectile41Status(d.sourceBulletStatus41):(d.sourceRevision41&&d.kind==8&&d.sourceFromType41==1348&&d.sourceMovingWay41==5?d.sourceBulletStatus41==3:d.sourceRevision41&&(d.kind==211||d.kind==242)?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==40&&d.sourceFromType41==1081?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==4):d.sourceBulletStatus41==0))&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
+    return (d.sourceRevision41&&(SourceDoomProjectile41Kind(d.kind)||(d.kind==3&&d.sourceShootByZombie41))?SourceDoomProjectile41Status(d.sourceBulletStatus41):(d.sourceRevision41&&d.kind==8&&d.sourceFromType41==1348&&d.sourceMovingWay41==5?d.sourceBulletStatus41==3:d.sourceRevision41&&d.kind==203?d.sourceBulletStatus41<=2:d.sourceRevision41&&(d.kind==211||d.kind==242)?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==40&&d.sourceFromType41==1081?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==4):d.sourceBulletStatus41==0))&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
         {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,
         [](int id){return id==-1||FusionFindPlant(id)!=nullptr;},[](unsigned id){return FusionFindBullet(id)!=nullptr;});
 }

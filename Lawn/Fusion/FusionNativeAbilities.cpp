@@ -128,6 +128,7 @@ void NativePlantInitializedController41(Plant* plant)
         if(!InitializeNativeSourceHypnoBite41(plant)&&!plant->mNetGhost&&!plant->mApp->NetIsClient())plant->Die(255);
         return;
     }
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==935){InitializeNativeDefender(plant);return;}
     if(InitializeNativeSourceSpruce41(plant))return;
     if(InitializeNativeBamboo41(plant))return;
     if(InitializeNativeReactive41(plant))return;

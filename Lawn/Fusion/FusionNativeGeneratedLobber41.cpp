@@ -2,6 +2,7 @@
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionSourceWinterMelon41Rules.h"
 #include "FusionSourceSquashResidue41Rules.h"
+#include "FusionSourceLittleCabbage41Rules.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeSourceClock313.h"
 #include "../GridItem.h"
@@ -50,6 +51,8 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==203)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::LittleCabbageSquash41,0);
+ if(k==260)return EnsureNativeSourceEffect269(b,97);
  if(k==186)return PrepareNativeGeneratedLobber41(b,59);
  if(k==196||k==197)return true; // Actual flatten/corpse-only tail; no butter gameplay callback.
  if(k==200)return EnsureNativeSourceEffect269(b,24);
@@ -73,7 +76,7 @@ bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 }
 void SpawnWideLobberEffect41(Board* b,uint16_t source,float x,float y,int order,bool broadcast)
 {
- if(source==24||source==116||source==27||source==125||source==44){(void)SpawnNativeSourceEffect269(b,source,x,y,order,broadcast);return;}
+ if(source==24||source==97||source==116||source==27||source==125||source==44){(void)SpawnNativeSourceEffect269(b,source,x,y,order,broadcast);return;}
  // Source112 retains an explicit native visual adapter; gameplay identity remains158.
  if(source==112){b->mApp->AddTodParticle(x,y,order,PARTICLE_MIND_CONTROL);if(broadcast)LawnNet::NetBroadcastParticle(b->mApp,x,y,order,PARTICLE_MIND_CONTROL);return;}
  if(source==67||source==70||source==71){
@@ -382,6 +385,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 }
 #include "FusionSourceWinterMelon176_41.inc"
 #include "FusionSourceSquashResidue41.inc"
+#include "FusionSourceLittleCabbage41.inc"
 #include "FusionSourceLobber8Leaf41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {

@@ -87,6 +87,7 @@ Projectile* Thrower8One41(Plant*p,int row,float dx,bool alternate,uint8_t status
  }
  FusionLobberLaunch launch;if(!TryMakeFusionLobberVelocityLaunch({mx,my},target,velocity,profile->flightSeconds,box,launch,GetNativeFusionPixelsY(p->mBoard)))return nullptr;
  int damage=0;if(!GetNativeSourceAttackDamage41(p,damage))return nullptr;
+ if(alternate){if(damage>(std::numeric_limits<int>::max)()-20)return nullptr;damage+=20;}
  const bool enhanced=d->kind==1343&&GetNativeDefenderPotKind(p)==1125;
  const int capacity=kind==200?(std::clamp)(p->mBoard->mSunMoney/200+1,2,6):kind==260?1:0;
  auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,0,true,d->kind,p,.4f,false,status,capacity);
@@ -211,6 +212,9 @@ bool RefreshNativeSourceThrower8_41PotEffect(Plant*p)
 Projectile* ShootNativeSourceThrower8_41(Plant*p,bool alternate)
 {
  if(!Thrower8Active41(p))return nullptr;const auto*d=GetNativePlantData(p);
+ if(d->kind==1491&&!alternate){auto&count=GetNativePlantData(p)->sourceAttributeCount41;
+  count=GeneratedLobber41Signed(uint32_t(count)+1U);
+  if(count==15){count=0;GetNativePlantData(p)->sourceAttack41.countdown=GetNativePlantData(p)->sourceAttack41.interval*10.f;}}
  if(d->kind==1439&&!alternate){NativePlant41Key key;if(!TryBindNativePlant41(p,key))return nullptr;const int row=p->mRow,rows=GetNativeFusionRowCount(p->mBoard);
   (void)Thrower8One41(p,row?row-1:row,row?0:.5f,false,0);p=ResolveNativeAttributePlant41(key);if(!p)return nullptr;
   (void)Thrower8One41(p,row<rows-1?row+1:row,row<rows-1?0:.5f,false,0);p=ResolveNativeAttributePlant41(key);if(!p)return nullptr;
@@ -224,15 +228,16 @@ void FastShootNativeSourceIceCabbage1375_41(Plant*p)
  s.phase=1;s.elapsed=.01f;s.restoreSpeed=d->animationSpeed;s.remaining=0;s.startedNativeTick=p->mBoard->mMainCounter;
  d->batchMode=25;d->animationSpeed*=3;d->sourceAttack41.countdown=.2f;d->sourceAttack41.interval=.2f;
 }
-bool CanEmitNativeSourceLobberCopy41(Board*b,uint16_t kind,int report,int damage,bool enhanced)
+bool CanEmitNativeSourceLobberCopy41(Board*b,uint16_t kind,int report,int damage,bool enhanced,uint8_t status)
 {
- return Winter957World(b)&&damage>=0&&((report==1343&&kind==59)||(report==1439&&(kind==242||kind==52)&&!enhanced))&&
+ return Winter957World(b)&&damage>=0&&((report==1343&&kind==59&&!status)||(report==1439&&(kind==242||kind==52)&&!enhanced&&!status)||
+  (report==1378&&kind==203&&!enhanced&&status<=2))&&
   FusionUsesSource41Plant(uint16_t(report))&&PrepareNativeGeneratedLobber41(b,kind);
 }
-Projectile* EmitNativeSourceLobberCopy41(Board*b,int row,float baseline,const FusionLobberLaunch&launch,uint16_t kind,int damage,int report,bool enhanced)
+Projectile* EmitNativeSourceLobberCopy41(Board*b,int row,float baseline,const FusionLobberLaunch&launch,uint16_t kind,int damage,int report,bool enhanced,uint8_t status)
 {
- if(!CanEmitNativeSourceLobberCopy41(b,kind,report,damage,enhanced))return nullptr;
- return EmitLobberChild(b,row,baseline,launch,kind,damage,enhanced,0,true,report,nullptr,.4f,true);
+ if(!CanEmitNativeSourceLobberCopy41(b,kind,report,damage,enhanced,status))return nullptr;
+ return EmitLobberChild(b,row,baseline,launch,kind,damage,enhanced,0,true,report,nullptr,.4f,true,status);
 }
 bool MakeNativeSourceLobberThrowTo41(Board*b,float x,float y,Zombie*z,float flight,FusionLobberLaunch&out)
 {

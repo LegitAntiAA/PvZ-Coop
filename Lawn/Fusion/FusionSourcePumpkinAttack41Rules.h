@@ -97,8 +97,8 @@ inline bool SourcePumpkinChomperClass41(uint16_t k)
 inline bool SourcePumpkinFumeTarget41(int status,bool controlled)
 {
  if(status<0||controlled)return false;
- // Plant.SearchUniqueZombie4D2790 default1350 branch; it permits7/10,
- // does not test beforeDying/HP, and rejects44. No ShooterStatus alias.
- switch(status){case 1:case 3:case 9:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}
+ // Plant.SearchUniqueZombie4D2790 default1350 branch rejects7/10
+ // after TypeMgr.IsTangkelp=false. It does not test beforeDying/HP.
+ switch(status){case 1:case 3:case 7:case 9:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}
 }
 }

@@ -284,7 +284,7 @@ bool TryGetFusionSource41LobberSplashDamage(int base,int colliderCount,bool enha
 bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pixelsY)
 {return std::isfinite(height)&&std::isfinite(downwardVelocity)&&std::isfinite(pixelsY)&&pixelsY>0&&height>float(-.5*pixelsY)&&downwardVelocity>0;}
 float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode)
-{if(shootingMode||pot!=1112)return original;if(kind==1375||kind==1378)return 2.f;if(kind==1439)return 1.5f;
+{if(shootingMode||pot!=1112)return original;if(kind==1375||kind==1378)return 2.f;if(kind==1439)return 1.5f;if(kind==1491)return .67f;
  if(kind==1126)return 3.33f;if(kind==1399)return 10.f;if(kind==1398)return 2.f;
  return kind==26||kind==1111||kind==1118||kind==1281||kind==1489||kind==1490?2.f:original;}
 int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)

@@ -1,6 +1,6 @@
 namespace {
 bool Lobber8Leaf41Kind(uint16_t kind)
-{return kind==186||kind==196||kind==197||kind==200||kind==242;}
+{return kind==186||kind==196||kind==197||kind==200||kind==203||kind==242||kind==260;}
 bool Lobber8LeafReady41(LobberOps41&n)
 {
  if(!n.Playing()||!NativeSourceDamage41WorldSupported(n.board)||!EnsureWideLobberEffects41(n.board,n.kind))return false;
@@ -95,12 +95,45 @@ bool Lobber8Three242_41(LobberOps41&n)
   }}
  n.Effect(0);n.Retire();return true;
 }
+bool Lobber8Portal260_41(LobberOps41&n)
+{
+ if(!Lobber8LeafReady41(n))return true;
+ if(!n.hasTarget){n.Effect(97);n.Sound(0,3);n.Retire();return true;}
+ auto*p=n.P();auto*z=n.Z();auto*d=GetNativeProjectileData(p);
+ if(!z||!d||d->sourcePierceMaxHits41<1||d->sourcePierceMaxHits41>3||!CanSetNativeSourcePortaled41(z,1.5f)||
+  !CanApplyNativeSourceProjectileDamage41(p,z,4,n.base,n.report,false))return true;
+ auto*c=GetNativeContext(n.board);const auto prior=FusionProjectileHitCount(c->rollingHits,n.uid);
+ if(int64_t(prior)>=d->sourcePierceMaxHits41){p->Die();return true;}
+ if(!RememberFusionRollingHit(c->rollingHits,n.uid,n.target.uid))return true;
+ d->hitLatched=true;
+ if(NativeSourcePortaled41(z)&&d->sourcePierceMaxHits41<3&&p->mVelZ>0){
+  if(d->sourcePierceMaxHits41<2){p->mVelX*=.5f;p->mVelZ*= -.5f;}else p->mVelZ*= -1;
+  ++d->sourcePierceMaxHits41;}
+ (void)SetNativeSourcePortaled41(z,1.5f);if(!n.P()||!(z=n.Z(true)))return true;
+ (void)ApplyNativeSourceTypedDamage41(z,4,n.base,n.report,false);n.Effect(97);n.MaterialSound();
+ if(auto*live=n.P()){auto*now=GetNativeProjectileData(live);now->hitLatched=false;if(int64_t(prior)+1>=now->sourcePierceMaxHits41)live->Die();}return true;
+}
+bool Lobber8SquashCabbage203_41(LobberOps41&n)
+{
+ if(!Lobber8LeafReady41(n))return true;
+ if(n.hasTarget){auto*p=n.P();auto*c=GetNativeContext(n.board);
+  if(!RememberFusionRollingHit(c->rollingHits,n.uid,n.target.uid))return true;
+  // Actual203 decrements hitCount before BulletHelper increments it: total0.
+  if(p->mVelZ>=0)p->mVelX*=.5f;return true;}
+ const bool water=n.board->IsPoolSquare(LittleCabbageColumn41(n.board,n.x),n.row);
+ if(!water&&!CanSourceLittleCabbage41(n))return true;
+ GetNativeProjectileData(n.P())->hitLatched=true;
+ if(!water&&!CreateSourceLittleCabbage41(n)){if(n.P())GetNativeProjectileData(n.P())->hitLatched=false;return true;}
+ if(water&&n.Same())LawnNet::NetPlaySourceSound284(n.app,75,.5f,1.f);
+ n.Retire();return true;
+}
 bool Lobber8Leaf41Impact(Projectile*p,Zombie*z)
 {
  if(!p||p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!IsNativeGeneratedLobber41(p)||GetNativeProjectileData(p)->hitLatched)return true;
  LobberOps41 n(p,z);
  struct Rearm {const LobberOps41&n;~Rearm(){if(auto*p=n.P())if(auto*d=GetNativeProjectileData(p))d->hitLatched=false;}} rearm{n};
- if(n.kind==200)return Lobber8Ice200_41(n);if(n.kind==242)return Lobber8Three242_41(n);return Lobber8Squash41(n);
+ if(n.kind==200)return Lobber8Ice200_41(n);if(n.kind==242)return Lobber8Three242_41(n);
+ if(n.kind==260)return Lobber8Portal260_41(n);if(n.kind==203)return Lobber8SquashCabbage203_41(n);return Lobber8Squash41(n);
 }
 bool Lobber8Leaf41Contact(Projectile*p)
 {

@@ -280,6 +280,7 @@ const FusionRecipe kRecipes[] =
     {13, 17, 1063}, // Squash + Caltrop -> SquashSpike
     {13, 18, 1059}, // Squash + TorchWood -> SquashTorch
     {13, 23, 1441}, // Fusion4.1 source acquisition
+    {13, 26, 1378}, // Fusion4.1 source acquisition
     {13, 28, 1363}, // Fusion4.1 source acquisition
     {13, 29, 1501}, // Fusion4.1 source acquisition
     {13, 32, 1343}, // Fusion4.1 source acquisition
@@ -444,6 +445,7 @@ const FusionRecipe kRecipes[] =
     {24, 25, 1092}, // Pumpkin + Magnetshroom -> MagnetPumpkin
     {24, 29, 1323}, // Reviewed source4.1 shared passive-family acquisition
     {24, 32, 1352}, // Fusion4.1 source acquisition
+    {24, 976, 935}, // Fusion4.1 source acquisition
     {25, 1, 1154}, // Magnetshroom + SunFlower -> SunMagnet
     {25, 2, 1166}, // Magnetshroom + CherryBomb -> CherryMagnet
     {25, 7, 1158}, // Magnetshroom + FumeShroom -> MagnetFume
@@ -461,6 +463,7 @@ const FusionRecipe kRecipes[] =
     {26, 1, 1111}, // Cabbagepult + SunFlower -> SunCabbage
     {26, 10, 1375}, // Fusion4.1 source acquisition
     {26, 11, 1399}, // Fusion4.1 source acquisition
+    {26, 13, 1378}, // Fusion4.1 source acquisition
     {26, 14, 1439}, // Fusion4.1 source acquisition
     {26, 16, 1398}, // Fusion4.1 source acquisition
     {26, 22, 1359}, // Fusion4.1 source acquisition
@@ -623,6 +626,7 @@ const FusionRecipe kRecipes[] =
     {930, 11, 972}, // Fusion4.1 source acquisition
     {931, 1060, 906}, // ObsidianWallNut + SpikeRock -> ObsidianSpike
     {933, 7, 904}, // UltimateCactus + FumeShroom -> UltimateFume
+    {935, 23, 935}, // Fusion4.1 source acquisition
     {938, 8, 928}, // Fusion4.1 source acquisition
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
     {944, 1, 974}, // Fusion4.1 source acquisition
@@ -833,6 +837,7 @@ const FusionRecipe kRecipes[] =
     {1386, 0, 1387}, // Reviewed Fusion4.1 acquisition
     {1386, 1030, 1388}, // Reviewed Fusion4.1 acquisition
     {1387, 0, 1388}, // Reviewed Fusion4.1 acquisition
+    {1489, 214, 1491}, // Fusion4.1 source acquisition
     {1489, 224, 1490}, // Fusion4.1 source acquisition    {5006, 31, 5007}, // Fusion4.1 source acquisition
     {5007, 8, 5006}, // Fusion4.1 source acquisition
 

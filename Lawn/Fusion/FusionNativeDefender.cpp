@@ -264,6 +264,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
+ if(UpdateSourceIfvPumpkinPrefix41(p))return true;
  if(GetNativePlantData(p)->kind==1464&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->crushFlags366=0; // Own OnUpdate runs while inactive too.
  // The independent fire layer has no Speed parameter and survives inactive Update.
  if(GetNativePlantData(p)->kind==1413&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING&&!NativePlantDisabled363(p))GetNativePlantData(p)->shootSeconds+=.01f;
@@ -304,7 +305,7 @@ void InitializeNativeDefender(Plant* plant)
     {
         // Equipment's existing initializer already sampled this same source
         // Awake origin speed. Never sample twice for1027/1028/1029.
-        if(!FindFusionEquipmentProfile(profile->kind))data->animationSpeed=RandRangeFloat(.9f,1.1f);
+        if(!FindFusionEquipmentProfile(profile->kind)||profile->kind==935)data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
         if(SourcePumpkinAttack41Kind(profile->kind)&&!InitializePumpkinAttack41(plant)){plant->Die(255);return;}

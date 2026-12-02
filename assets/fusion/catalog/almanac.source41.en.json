@@ -685,6 +685,14 @@
       "sourceFieldsSha256": "7a2d9832fab81c4fc18436875bdc74c56839c5d1eac86e48b7c46bf22be993f3"
     },
     {
+      "id": 935,
+      "name": "Omni Pumpkin",
+      "introduce": "<align=left><color=black>After a full-scale mechanical overhaul, Omni Pumpkin was a fortress on wheels. Composite armor? Check. Iron reinforcements? Double check. Tactical interface? You bet. Everything was perfect... until he caught a glimpse of his reflection. A crab. They turned him into a crab. \"Guys, seriously?! A little heads-up would've been nice!\"</color>",
+      "info": "Omni Pumpkin is a pumpkin with many traits of its magnetic siblings.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color>\n<color=#8B0000>Metal Plant. Has a multitude of traits.\n<color=black>•</color> Immune to Jack-in-the-Box explosions and protects the plants inside as well.\n<color=black>•</color> Forces Digger Zombies to come out of the ground early.\n<color=black>•</color> Halves damage from Cherry explosions.\n<color=black>•</color> You can use metal objects on it to heal it by 500.</color>\n<color=black>Odyssey Modifiers: </color>\n<color=#8B0000>1. On entry, grants all connected Magnetic Plants a Shield equal to 30 × number of Magnetic Plants\n2. Now counts twice towards the number of Magnetic Plants</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Magnet-shroom > Pumpkin Morph</color>\n",
+      "sourceFieldsSha256": "6e2a61e744f329db5425925e6d3692e89009da3a55a38e1017f214d7e2711eec"
+    },
+    {
       "id": 938,
       "name": "Avarice-shroom",
       "info": "Avarice-shroom summons Mini-bosses, which give you extra points if defeated!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Calamity-shroom's Modifier</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Calamity-shroom.\n<color=black>•</color> Summons a Mini-boss Zombie depending on the scene:\nDay: Professor Cherryz | Night: Giga Football Striker | Pool: Jackson Worldwide | Fog: Skystrider Mecha | Roof Day: Pozeidon | Roof Dusk: Clown Jill-in-the-Box | Roof Night: Ultra Mecha-nut\n<color=black>•</color> At the same time, summons its ordinary Odyssey variant on all rows.\n<color=black>•</color> Defeating the Mini-boss Zombie gives you a ton of Sun, Coins, and points.\n<color=black>•</color> Defeating an ordinary Odyssey variant gives you 1 Plant Giftbox.\n<color=black>•</color> It can only be summoned once per round. This plant will not spawn from a Plant Giftbox.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. Avarice-shroom Subspecies Unlocked</color>",
@@ -3301,6 +3309,14 @@
       "sourceFieldsSha256": "40e75fb73abcf62696c7bfa456a1711d636b5f205949af42a27d9f8a5089f739"
     },
     {
+      "id": 1378,
+      "name": "Lettuce-pult",
+      "introduce": "<align=left><color=black>\"Smart robots are so handy! I customized one to my exact specifications, and it's massively boosted my throwing efficiency!\" Lettuce-pult exclaimed excitedly. \"Oh, the battle is about to begin.\" With that, he leaped into a larger version of himself. Moments later, he heard the opponent say, \"Smart robots are so handy! I customized one to...\"</color>",
+      "info": "Lettuce-pult can launch tinier versions of itself, unmasking its layers to attack more zombies.\n\n<color=black>Damage: </color><color=#8B0000>60/3s (Squash)</color>\n<color=black>Special: </color><color=#8B0000>Lobs a mini Lettuce-pult that deals AOE crushing damage upon landing, then lobs 2 smaller Lettuce-pults that deal 50% of the original damage before disappearing. The smaller Lettuce-pults lob 2 even smaller Lettuce-pults that deal 25% of the original damage and disappear immediately before disappearing itself.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "39fc4ebad682168796ec1537c26ee52b07de2b92ac42a58ff37582437102aa8b"
+    },
+    {
       "id": 1379,
       "name": "Triplantern",
       "info": "Triplantern provides triple the Lumos of a normal Plantern and splits lasers into three.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Provides 3 Lumos levels in a 3×3 area.\n<color=black>•</color> Lumos Cactus and Ray-shroom anti-ground lasers that pass through will create two additional lasers in the same lane, each dealing 30 damage.</color>",
@@ -3923,6 +3939,14 @@
       "introduce": "<align=left><color=black>Bucket Cabbage-pult is obsessed with the glockenspiel; even on the battlefield, he still appreciates this art. For this, he wrapped his keys into cabbages, performing magnificent melodies with metallic clatter. The zombies lucky enough to enjoy it declared that the tune struck right through their skulls.</color>",
       "cost": "",
       "sourceFieldsSha256": "b4202f68495642e266a1989f34afa560631fb96d727c36e87736e5b752cb8860"
+    },
+    {
+      "id": 1491,
+      "name": "Chrono Cabbage-pult",
+      "introduce": "<align=left><color=black>\"To comprehend the overlapping nature of spacetime, one must first study the structure of a cabbage—they share many similarities,\" Chrono Cabbage-pult explained. \"'Interstellar'? You'd better discuss that with Chrono Kernel-pult; I'm not very fond of wormholes.\"</color>",
+      "info": "Quickly lobs cabbages to spread teleportation status, but briefly overloads when chained too much.\n\n<color=black>Damage: </color><color=#8B0000>0/1s</color>\n<color=black>Special: ① </color><color=#8B0000>The first 2 hits on teleporting zombies can ricochet 1 time. On hit, behaves like Chrono Pea.</color>\n<color=black>② </color><color=#8B0000>After attacking continuously for 16 times, rests for the duration of 10 attack intervals.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Magnetic Cabbage-pult (Base) + Chrono Core</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a18d5ffa8bf793d63fd0abd75c11677f0ef5bdaf2afd415b9e57636690b32bab"
     },
     {
       "id": 1493,

@@ -57,17 +57,18 @@ bool SnowBall41CheckPlant(Projectile*p,Plant*target)
 }
 bool IsNativeSourceSnowBall41Projectile(const Projectile*p)
 {const auto*d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&(d->kind==101||d->kind==224)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
-bool CanCreateNativeSourceSnowBall41(Board*b,int row,int raw,uint8_t way,bool enemy,std::string*error)
+bool CanCreateNativeSourceSnowBall41(Board*b,int row,int raw,uint8_t way,bool enemy,std::string*error,bool shootByZombie)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
   row<0||row>=GetNativeFusionRowCount(b)||raw<0||(way!=0&&way!=6&&way!=8)||!b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
  NativeProjectileData d;d.kind=101;d.damage=raw;d.isZombieBullet=enemy;
- return PrepareNativeProjectileSource41(d,-1,way)&&NativeSourceSnowBall41Metadata(d,PROJECTILE_PEA,way==8?MOTION_LOBBED:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT)&&EnsureNativeSnowBall363Resources(b,error);
+ if(!PrepareNativeProjectileSource41(d,-1,way))return false;d.sourceShootByZombie41=shootByZombie;
+ return NativeSourceSnowBall41Metadata(d,PROJECTILE_PEA,way==8?MOTION_LOBBED:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT)&&EnsureNativeSnowBall363Resources(b,error);
 }
-Projectile* CreateNativeSourceSnowBall41(Board*b,int row,float x,float y,int raw,uint8_t way,bool enemy)
+Projectile* CreateNativeSourceSnowBall41(Board*b,int row,float x,float y,int raw,uint8_t way,bool enemy,bool shootByZombie)
 {
- if(!std::isfinite(x)||!std::isfinite(y)||!CanCreateNativeSourceSnowBall41(b,row,raw,way,enemy))return nullptr;
- NativeProjectileData d;d.kind=101;d.damage=raw;d.isZombieBullet=enemy;if(!PrepareNativeProjectileSource41(d,-1,way))return nullptr;
+ if(!std::isfinite(x)||!std::isfinite(y)||!CanCreateNativeSourceSnowBall41(b,row,raw,way,enemy,nullptr,shootByZombie))return nullptr;
+ NativeProjectileData d;d.kind=101;d.damage=raw;d.isZombieBullet=enemy;if(!PrepareNativeProjectileSource41(d,-1,way))return nullptr;d.sourceShootByZombie41=shootByZombie;
  auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
  p->ProjectileInitialize(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_PEA);
  p->mMotionType=way==8?MOTION_LOBBED:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!AttachNativeProjectile(b,p,d)){p->Die();return nullptr;}

@@ -782,8 +782,8 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
     if (parent) parent->Die(2); // Source ByMix; child exists before effects.
     if (movingSource) movingSource->Die(2);
     NativeBatchPlantPlaced(plant);
-    // Actual CheckMix result1327 overrides Awake40 only after a real mix.
-    if(parent&&result==1327&&FusionUsesSource41Plant(1327))GetNativePlantData(plant)->sourcePumpkinSupplyTimer41=5.f;
+    // Actual post-SetPlant CheckMix writes use NEW result and OLD parent kinds.
+    if(parent)NativeSourcePumpkinAfterMix41(plant,fresh.firstParent);
     RebuildNativeEquipmentGraph(board);
     if(threePotSun41){
         // CreatePlant.CheckMix44F2C0 emits four actual item0 collectibles.

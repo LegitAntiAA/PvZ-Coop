@@ -467,6 +467,8 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& cloud=v.winterCloud41;io.Bool(cloud.ready);io.Bool(cloud.melonSputter);io.U8(cloud.status);io.F32(cloud.shootTimer);if(!SourceWinterCloud41Valid(cloud))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::SquashResidue41)
     {auto& residue=v.squashResidue41;io.Bool(residue.ready);io.I32(residue.damage);io.I32(residue.report);io.Bool(residue.melonSputter);if(!SourceSquashResidue41Valid(residue))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::LittleCabbageSquash41)
+    {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269ShotState& v)
 {Fields(io,v.parent);io.I32(v.ageTicks);}
@@ -829,7 +831,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                (v.kind==1375?(v.batchMode!=(v.sourceIceCabbage41.phase?25:0)):v.batchMode!=0))return false;
             const float interval=v.sourceAttack41.interval;
             if(v.kind==1375?(v.sourceIceCabbage41.phase==1?(interval!=.2f&&interval!=2.f&&interval!=3.f):(interval!=2.f&&interval!=3.f)):
-               v.kind==1439?(interval!=1.5f&&interval!=2.25f):interval!=3.f)return false;
+                v.kind==1439?(interval!=1.5f&&interval!=2.25f):v.kind==1378?(interval!=2.f&&interval!=3.f):
+                v.kind==1491?(interval!=1.f&&interval!=.67f):interval!=3.f)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&SourceLichen41Kind(v.kind)){if(!v.sourceLichen41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
@@ -939,6 +942,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(IsFusionShulk268Kind(v.kind))
         {if(!FusionShulk268StateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode)||
             !FusionShulk268ClockStateValid(v.kind,v.productionTicks,v.pendingProductionTicks,v.animationSpeed,v.shootSeconds,v.batchMode))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==935){if(v.batchMode>1||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FindFusionEquipmentProfile(v.kind)){if(!Equipment268PlantValid(v))return false;continue;}
         if(v.kind==1377&&FusionUsesSource41Plant(1377)){if(v.batchMode>1||v.batchBagCount>1||v.batchShotCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>.68f):v.shootSeconds!=-1))return false;continue;}
         if(IsFusionWater268Kind(v.kind)){if(!Water268PlantValid(v))return false;continue;}

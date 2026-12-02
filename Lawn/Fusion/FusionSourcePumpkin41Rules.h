@@ -4,7 +4,7 @@
 #include "FusionSourcePotBuff41Rules.h"
 #include "FusionPlantDamage41Rules.h"
 namespace LawnFusion {
-inline bool SourcePumpkin41Kind(uint16_t k){return k==1327||k==1349||k==1350||k==1413||k==1435||k==1436||k==1464;}
+inline bool SourcePumpkin41Kind(uint16_t k){return k==935||k==1327||k==1349||k==1350||k==1413||k==1435||k==1436||k==1464;}
 inline bool SourcePumpkin41ClockKind(uint16_t k){return k==1327||k==1349||k==1435||k==1436;}
 inline bool SourcePumpkin41ClickKind(uint16_t k){return k==1413||k==1436;}
 inline bool SourcePumpkin41ClockValid(uint16_t kind,const SourceAttributeClock41& c)

@@ -5,6 +5,7 @@
 #include "FusionSourceConnectPortal41Rules.h"
 #include "FusionSourceWinterMelon41Rules.h"
 #include "FusionSourceSquashResidue41Rules.h"
+#include "FusionSourceLittleCabbage41Rules.h"
 #include <vector>
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
@@ -20,7 +21,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -38,6 +39,7 @@ struct NativeWorldRemainder269AuxState
     SourceConnectPortal41State connectPortal41;
     SourceWinterCloud41State winterCloud41;
     SourceSquashResidue41State squashResidue41;
+    SourceLittleCabbage41State littleCabbage41;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};

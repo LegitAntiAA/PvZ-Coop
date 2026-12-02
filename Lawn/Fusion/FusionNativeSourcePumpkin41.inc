@@ -11,6 +11,13 @@ bool SourcePumpkinAuthority41(Plant*p,NativePlant41Key& key)
  return p&&d&&FusionUsesSource41Plant(d->kind)&&SourcePumpkin41Kind(d->kind)&&TryBindNativePlant41(p,key)&&
   !key.app->NetIsClient()&&!p->mNetGhost&&!p->mDead&&NativeSourcePlantDamage41WorldSupported(key.board);
 }
+bool UpdateSourceIfvPumpkinPrefix41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=935)return false;
+ NativePlant41Key key;
+ if(!d->batchMode||!SourcePumpkinAuthority41(p,key)||key.board->mPaused||key.app->mGameScene!=SCENE_PLAYING)return false;
+ p->Die(0);return true; // Own Update invokes virtual Die BEFORE Plant.Update, regardless of Active/held.
+}
 bool SourcePumpkinBeforeBite41(Plant*p,Zombie*z)
 {
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=1413&&d->kind!=1436))return false;
@@ -141,4 +148,23 @@ bool NativeSourcePumpkinCrashed41(Plant* p)
  // the existing native20-tick visual mirror is separate from FlashCountDown.
  if((p=ResolveNativeAttributePlant41(key)))p->mEatenFlashCountdown=20;
  return true;
+}
+
+void NativeSourcePumpkinAfterMix41(Plant*p,uint16_t oldParent)
+{
+ NativePlant41Key key;if(!SourcePumpkinAuthority41(p,key))return;
+ auto*d=GetNativePlantData(p);
+ if(key.kind==1327)d->sourcePumpkinSupplyTimer41=5.f; // CheckMix overrides Awake40 on the NEW result only.
+ if(key.kind==935&&oldParent==935)d->batchMode=1; // Actual IFVPumpkin.temp=true; OLD935 + used23 -> NEW935.
+}
+void NativeSourceIfvPumpkinDeathMust41(Plant*p,int reason)
+{
+ const auto*d=GetNativePlantData(p);NativePlant41Key key;
+ if(reason==255||!p||!d||d->kind!=935||!FusionUsesSource41Plant(935)||!d->batchMode||
+    p->mNetGhost||!TryBindNativePlant41(p,key)||key.app->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(key.board))return;
+ // Called once after native firstRemoval/mDead and source list removal. The
+ // genuine source slot54 runs for every reason, including9/10/13. Keep temp
+ // unchanged; it is an actual source field, not a consumed callback marker.
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y)||!SourcePumpkinAllocated41(key))return;
+ (void)CreateNativeDroppedCard269(key.board,976,0,x,y,true); // Actual Lawnf.SetDroppedCard(Shadow,976,cost0).
 }

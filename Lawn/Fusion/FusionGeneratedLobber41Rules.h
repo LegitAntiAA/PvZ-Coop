@@ -17,6 +17,8 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {203,65535,65535,11,255,true,false},
+    {260,97,97,4,255,true,false},
     {186,65535,65535,11,255,false,false},
     {196,65535,65535,11,255,false,false},
     {197,65535,65535,11,255,false,false},
@@ -122,10 +124,11 @@ inline bool TryGeneratedLobber41AfterCallback(int prior,int currentCapacity,bool
 template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready ready)
 {
  if(!FindGeneratedLobber41(kind))return false;
+ if(kind==186||kind==196||kind==197||kind==203)return ready(74)&&ready(75);
  if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==219)return ready(70);
  if(kind==221)return ready(100);
- if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==61||kind==76||kind==77)return ready(98)&&ready(99);
  if(kind==62||kind==78||kind==79)return ready(100);
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
@@ -133,6 +136,8 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {203,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_squashCabbage.prefab"},
+    {260,.4f,2.0175073f,1.3134866f,-.012087107f,-.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_portal.prefab"},
     {186,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_squashMelon.prefab"},
     {196,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_kernal_squash.prefab"},
     {197,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_butter_squash.prefab"},
@@ -198,7 +203,7 @@ inline bool TryGeneratedLobber41NativeBounce(int priorHits,float& vx,float& nati
 inline float GeneratedLobber41RotationStep(uint16_t kind,int boardTick,float vx,unsigned sourceWay)
 {
  if(boardTick<0||boardTick%2)return 0;
- if(kind==186||kind==196||kind==197)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
+ if(kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
  if(const auto* p=FindGeneratedLobber41(kind);p&&p->sunRotation)return -500.f*.02f*float(3.14159265358979323846/180.);
  return GeneratedKernel41RotationStep(boardTick,vx,sourceWay);
 }
