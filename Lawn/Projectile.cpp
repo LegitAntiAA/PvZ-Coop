@@ -1,5 +1,6 @@
 #include "Fusion/FusionNativeSpruce41.h"
 #include "Fusion/FusionNativePortalPea114.h"
+#include "Fusion/FusionNativeNpcCherry41.h"
 #include "Fusion/FusionNativePotTrajectory41.h"
 #include "Fusion/FusionNativeFrozenPlant41.h"
 #include "Fusion/FusionNativeExtendedZombie347.h"
@@ -1604,6 +1605,10 @@ void Projectile::DoImpact(Zombie* theZombie)
 void Projectile::Update()
 {
     if(LawnFusion::CheckNativeSourceEndoflame259Collision(this))return;
+    if(LawnFusion::IsNativeSourceNpcCherryClass41(this)){
+        if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
+        LawnFusion::UpdateNativeSourceNpcCherryClass41(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
+    }
     if(LawnFusion::IsNativeSourcePortalPea114(this)||LawnFusion::IsNativeSourceHorseIron11(this)||LawnFusion::IsNativeSourceLostMachineRed256(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
         LawnFusion::UpdateNativeSourceNpcStraightPea41(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
@@ -1656,7 +1661,7 @@ void Projectile::Update()
 	{
 		mClickBackoffCounter--;
 	}
-    if (!LawnFusion::IsNativeWorldRemainder269Aux(this) && !LawnFusion::IsNativeRemainingLeaves269Projectile(this) && !LawnFusion::IsNativeStar269Projectile(this) && !LawnFusion::IsNativeWater268Projectile(this) && !LawnFusion::IsNativeChomper268Projectile(this))
+    if (!LawnFusion::IsNativeSourceShadow210_41(this) && !LawnFusion::IsNativeWorldRemainder269Aux(this) && !LawnFusion::IsNativeRemainingLeaves269Projectile(this) && !LawnFusion::IsNativeStar269Projectile(this) && !LawnFusion::IsNativeWater268Projectile(this) && !LawnFusion::IsNativeChomper268Projectile(this))
 	    mRotation += mRotationSpeed;
 
 	if (mIsPlayingImpactAnimation) 

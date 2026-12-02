@@ -3,6 +3,7 @@
 #include "FusionNativeHostileProjectile.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionNativeZombies.h"
+#include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionNativeFireActionBatch.h"
 #include <climits>
@@ -82,14 +83,16 @@ struct CherryTarget41 {uint32_t uid=0,token=0;uint16_t id=0;};
 struct SourceCherry41
 {
     LawnApp* app;Board* board;uint64_t serial;uint32_t epoch,uid;uint16_t id;
-    int raw,report,row;float x,y;CherryTarget41 selected;
+    int raw,report,row;float x,y;CherryTarget41 selected;bool fragile101=false;
     SourceCherry41(Projectile* p,Plant* target,bool contact):app(p->mApp),board(p->mBoard),
         serial(GetNativeContextLifetimeSerial41(board)),epoch(GetNativeContext(board)->epoch),
         uid(board->mProjectiles.DataArrayGetID(p)),id(p->mNetId),raw(GetNativeProjectileData(p)->damage),
         report(GetNativeProjectileData(p)->sourceFromType41),row(target?target->mRow:p->mRow),
         x(p->mPosX+20-(contact?float(.5*kFusionBasePixelsX):0)),
         y(p->mPosY+p->mPosZ+20+(contact?float(.2*GetNativeFusionPixelsY(board)):0))
-    {if(target)selected=PlantRef(target);}
+    {if(target)selected=PlantRef(target);
+     Zombie*z=nullptr;while(board->IterateZombies(z))if(!z->mDead&&!NativeSourceDeathIgnoresGarlic313(z)&&
+      GetNativeFusionZombieKind(z)==249&&FusionUsesSource41Zombie(249)&&GetNativeFusionZombieStatus(z)==43){fragile101=true;break;}}
     bool Same()const {const auto* c=app&&app->mBoard==board&&serial&&GetNativeContextLifetimeSerial41(board)==serial?GetNativeContext(board):nullptr;return c&&c->epoch==epoch;}
     Projectile* P()const {if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);const auto* d=GetNativeProjectileData(p);
         return p&&p->mNetId==id&&!p->mDead&&d&&d->kind==3&&d->sourceRevision41&&(d->sourceMovingWay41==8||(d->sourceShootByZombie41&&(d->sourceMovingWay41==0||d->sourceMovingWay41==6)))? p:nullptr;}
@@ -117,6 +120,7 @@ struct SourceCherry41
         const bool caltrop=(traits->categoryMask&Source41Generated::Tag41_caltropPlant)!=0;
         const bool flying=(traits->categoryMask&Source41Generated::Tag41_flyingPlant)!=0;
         earlyIgnore=caltrop||flying;
+        if(fragile101&&!earlyIgnore&&!CanAddNativeSourcePlantFragile101_41(p))return false;
         bool protectedCell=false,graph=false;Plant* cover=nullptr;
         while(board->mPlants.IterateNext(cover))if(!cover->mDead&&cover->mIsOnBoard&&cover->mPlantCol==p->mPlantCol&&cover->mRow==p->mRow)
             if(const auto* c=GetNativePlantData(cover);c&&(c->kind==922||c->kind==1164||c->kind==1169))protectedCell=true;
@@ -135,12 +139,14 @@ struct SourceCherry41
     bool PlantHit(CherryTarget41 ref)
     {
         auto* q=PlantAt(ref);if(!q)return true;FusionSuperCherryPlantPlan plan;bool early=false;if(!Plan(q,plan,early))return false;
-        // Source44A810 recovers damageToPlant * effect101 * .1 before its ID
-        // dispatch, but after TypeMgr's caltrop/flying early returns.
+        // Actual PlantTakeDamage debits RealTakeDamage before ID dispatch,
+        // after TypeMgr's caltrop/flying early returns. It bypasses GetDamage.
+        if(fragile101&&!early&&!AddNativeSourcePlantFragile101_41(q))return false;
         const auto state=GetNativePlantData(q)->sourceDamage41;
         if(!early&&state.hasEffect101)
         {const float value=1000.f*state.effect101*.1f;if(!std::isfinite(value)||value<0||value>2147483520.f)return false;
-         RecoverNativeCompanions269Plant(q,int(value));if(!Playing())return false;q=PlantAt(ref);if(!q)return true;}
+         if(!ApplyNativeSourcePlantRealDamage41(q,int(value)))return false;
+         if(!Playing())return false;q=PlantAt(ref);if(!q)return true;}
         if(plan.effect==FusionSuperCherryPlantEffect::RecoverPot){
             if(GetNativePlantData(q)->kind==5005)(void)ApplyNativeSourceDragonPotRecovery41(q,false);
             else (void)ApplyNativeSourceCherryPotRecovery41(q,false);
@@ -160,16 +166,16 @@ struct SourceCherry41
         Zombie* z=nullptr;while(board->mZombies.IterateNext(z))
         {
             if(z->mDead)continue;const auto* d=GetNativeSourceZombieData(z);if(!d)return false;
-            // These concrete source helpers are not replaced by a fake empty
-            // query. Source249 is absent from the native catalog. Legacy223
-            // has no equivalent PaperExplode adapter in the existing code.
-            if(d->kind==249||d->kind==237||(selected.uid&&d->kind==223&&!FusionUsesSource41Zombie(223)))return false;
-            if(!z->mMindControlled||std::abs(z->mRow-row)>1)continue;
+            // The actual249 Fragile101 writer and actual237 receiver are
+            // admitted explicitly below; old actors still require source code.
+            if((d->kind==249&&!FusionUsesSource41Zombie(249))||(d->kind==237&&!FusionUsesSource41Zombie(237))||(selected.uid&&d->kind==223&&!FusionUsesSource41Zombie(223)))return false;
+            const bool submarine=d->kind==237&&FusionUsesSource41Zombie(237)&&!z->mMindControlled;
+            if(NativeSourceDeathIgnoresGarlic313(z)||(!z->mMindControlled&&!submarine)||std::abs(z->mRow-row)>1)continue;
             std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
             if(!QueryNativeMiasmaRootCollider41(z,points,count,active))return false;if(!active)continue;
             for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-x)/kFusionBasePixelsX);points[i].y=float((points[i].y-y)/py);}
             bool touches=false;if(!TryMiasmaCirclePolygon41(0,0,1.5,{points.data(),count},touches))return false;
-            if(touches&&(d->kind==107||FusionPuffLove269CanSplash(GetNativeFusionZombieStatus(z),z->mRow-row,false,false)))zombies.push_back(ZombieRef(z));
+            if(touches&&(submarine||d->kind==107||FusionPuffLove269CanSplash(GetNativeFusionZombieStatus(z),z->mRow-row,false,false)))zombies.push_back(ZombieRef(z));
         }
         return true;
     }
@@ -193,14 +199,14 @@ struct SourceCherry41
     bool Preflight()const
     {
         if(!Playing()||!PrepareNativeSourceSuperCherry41(board)||!std::isfinite(x)||!std::isfinite(y))return false;
-        const auto* d=GetNativeProjectileData(P());if(!d->isZombieBullet||report!=-1)return false;
-        if(!(d->specialType==13&&raw==60)&&!(d->sourceShootByZombie41&&!d->specialType&&(raw==300||raw==1000||raw==1800)))return false;
+        const auto* d=GetNativeProjectileData(P());if(report!=-1)return false;
+        if(!(d->specialType==13&&raw==60)&&!(d->sourceShootByZombie41&&!d->specialType&&raw>=0))return false;
         if(!PaperBoost41(false))return false;
         std::vector<CherryTarget41> plants,zombies;if(!Gather(plants,zombies))return false;
         if(auto* target=PlantAt(selected)){plants.push_back(selected);Plant* q=nullptr;while(board->mPlants.IterateNext(q))
             if(q!=target&&!q->mDead&&q->mIsOnBoard&&GetNativePlantData(q)&&FusionSuperCherryCollateralCell(q->mPlantCol-target->mPlantCol,q->mRow-target->mRow))plants.push_back(PlantRef(q));}
         for(auto r:plants)if(auto* q=PlantAt(r)){FusionSuperCherryPlantPlan plan;bool early=false;if(!Plan(q,plan,early))return false;}
-        for(auto r:zombies)if(auto* z=ZombieAt(r);z&&!CanApplyNativeSourceTypedDamage41(z,10,GetNativeFusionZombieKind(z)==107?raw/2:raw,report,false))return false;
+        for(auto r:zombies)if(auto* z=ZombieAt(r);z&&!(GetNativeFusionZombieKind(z)==237&&!z->mMindControlled)&&!CanApplyNativeSourceTypedDamage41(z,10,GetNativeFusionZombieKind(z)==107?raw/2:raw,report,false))return false;
         return true;
     }
     void Commit()
@@ -223,7 +229,16 @@ struct SourceCherry41
         for(auto ref:plants)if(!PlantHit(ref))return;
         for(auto ref:zombies)
         {
-            if(!Playing())return;auto* z=ZombieAt(ref);if(!z)continue;const int amount=GetNativeFusionZombieKind(z)==107?raw/2:raw;
+            if(!Playing())return;auto* z=ZombieAt(ref);if(!z)continue;
+            if(GetNativeFusionZombieKind(z)==237&&!z->mMindControlled){
+                auto*d=GetNativeSourceZombieData(z);if(d->originSpeed<4.f)d->originSpeed+=.1f;
+                const int64_t hp=int64_t(d->health)+int64_t(raw/2);d->health=float((std::min)(hp,int64_t(z->mBodyMaxHealth)));
+                z->mBodyHealth=NativeSourceZombieLivenessHealth(d->health);
+                // Exact following virtual KillByCaltrop dispatch is base RET
+                // for CherrySubmarine; it is not a damage/flash substitute.
+                continue;
+            }
+            const int amount=GetNativeFusionZombieKind(z)==107?raw/2:raw;
             if(!CanApplyNativeSourceTypedDamage41(z,10,amount,report,false)||!ApplyNativeSourceTypedDamage41(z,10,amount,report,false))return;
         }
         if(auto* p=P()){LawnNet::NetTrace("Fusion source41 CatapultCherry immediate projectile=%u rawNpc=%d rawPlant=1000 npcType=10 plantType=15 report=%d tick=%d",id,raw,report,board->mMainCounter);p->Die();}
@@ -263,7 +278,7 @@ bool PrepareNativeSourceSuperCherry41(Board* b)
 bool IsNativeSourceSuperCherryProjectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
-    if(d&&d->kind==3&&d->sourceRevision41&&d->sourceShootByZombie41&&d->isZombieBullet)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+    if(d&&d->kind==3&&d->sourceRevision41&&d->sourceShootByZombie41)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(d&&d->kind==3&&NativeProjectileValidationDamage369(*d)==300&&d->isZombieBullet&&d->goldAttracted&&(d->specialType==4||d->specialType==5))
         return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     return d&&d->isZombieBullet&&(FusionSuperCherryProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),

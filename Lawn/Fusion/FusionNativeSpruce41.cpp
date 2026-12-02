@@ -1,5 +1,8 @@
 #include "FusionNativeDefender.h"
 #include "FusionNativePortalPea114.h"
+#include "FusionNativeNpcCherry41.h"
+#include "FusionNativeHostileProjectile.h"
+#include "FusionNativeShooterBatch.h"
 #include "FusionNativePortal41.h"
 #include <bit>
 #include "FusionNativeSnowGun363.h"
@@ -459,5 +462,6 @@ bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
 }
 #include "FusionNativeSnowBall41.inc"
 #include "FusionNativePortalPea114.inc"
+#include "FusionNativeNpcCherry41.inc"
 #include "FusionNativeLostMachineRed256.inc"
 }

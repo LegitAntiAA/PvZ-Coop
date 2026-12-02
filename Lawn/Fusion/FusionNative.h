@@ -385,7 +385,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&SourceGatling41Kind(d.kind))return neutral&&SourceGatling41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&FindSourceShooter33Profile41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
-        (d.kind==1312?d.sourceAttributeCount41>=0:d.sourceAttributeCount41==0);}
+        (d.kind==1312?d.sourceAttributeCount41>=0:d.kind==989?(d.sourceAttributeCount41==-1||d.sourceAttributeCount41==1||!d.sourceAttack41.timeline.ready&&d.sourceAttributeCount41==0):d.sourceAttributeCount41==0);}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==970||d.kind==1238)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
         (d.kind==970?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2):d.sourceAttributeCount41==0);}
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind))return neutral&&SourceHypnoPumpkin41ClockValid(d.sourceAttribute41)&&
@@ -530,7 +530,7 @@ struct NativeProjectileData
     bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
     int32_t sourcePierceMaxHits41=0; // Actual Bullet.maxHitCount; Nut InitData sets INT_MAX.
     int32_t sourceAttributeCount41=0; // Actual Bullet.attributeCount, owned by ricochet97.
-    uint16_t sourceTargetId41=0;uint32_t sourceTargetToken41=0; // Snapshot projection of97's actual native target.
+    uint16_t sourceTargetId41=0;uint32_t sourceTargetToken41=0; // Snapshot projection of97/210's actual native target.
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
@@ -550,11 +550,11 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
        ((!d.sourceRevision41||(d.kind!=34&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=210&&d.kind!=234&&d.kind!=253))&&d.sourceTrackSpeed41!=5.f))return false;
     if(d.sourceRevision41&&d.kind==210&&d.sourceTrackSpeed41>8)return false;
     if(d.sourceAttributeCount41<0||((!d.sourceRevision41||d.kind!=97)&&d.sourceAttributeCount41))return false;
-    if(bool(d.sourceTargetId41)!=bool(d.sourceTargetToken41)||((!d.sourceRevision41||d.kind!=97)&&(d.sourceTargetId41||d.sourceTargetToken41)))return false;
+    if(bool(d.sourceTargetId41)!=bool(d.sourceTargetToken41)||((!d.sourceRevision41||(d.kind!=97&&d.kind!=210))&&(d.sourceTargetId41||d.sourceTargetToken41)))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
-    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=260))&&d.sourcePierceMaxHits41))return false;
+    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=18&&d.kind!=129&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=260))&&d.sourcePierceMaxHits41))return false;
     if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;
     return (d.sourceRevision41&&(SourceDoomProjectile41Kind(d.kind)||(d.kind==3&&d.sourceShootByZombie41))?SourceDoomProjectile41Status(d.sourceBulletStatus41):(d.sourceRevision41&&d.kind==8&&d.sourceFromType41==1348&&d.sourceMovingWay41==5?d.sourceBulletStatus41==3:d.sourceRevision41&&d.kind==97?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==203?d.sourceBulletStatus41<=2:d.sourceRevision41&&(d.kind==211||d.kind==242)?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==9):d.sourceRevision41&&d.kind==40&&d.sourceFromType41==1081?(d.sourceBulletStatus41==0||d.sourceBulletStatus41==4):d.sourceBulletStatus41==0))&&(!d.sourceShootByZombie41||d.sourceRevision41)&&LawnFusionGenerated41::SourceProjectileCore41Domain(
         {d.sourceRevision41,d.sourceFromType41,d.sourceMovingWay41,d.sourceNativeAge41,d.sourceExistAnchorAge41,d.sourceExistBaseSeconds41},d.kind,

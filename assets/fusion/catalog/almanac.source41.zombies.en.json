@@ -1331,6 +1331,13 @@
       "sourceFieldsSha256": "0d00b0883ec645bd81b77f26a763886254b51e643b2974b94d4994defdd556a9"
     },
     {
+      "id": 249,
+      "name": "Cerasocetus Rider",
+      "introduce": "<align=left><color=black>Few know the exact location of the raging Cherry Volcano, but Dr. Zomboss eventually found it and brought forth an ancient Cerasocetus. A brave knight took on the task of taming it, and since then, deafening explosions have constantly echoed through the doctor's ranks.</color>",
+      "info": "Harnessing the fury of the ancient giant whale, it leaps into the frontline, infusing Explosive Cherries with devastating power.\n\n<color=black>Projectile Damage: </color><color=#4B0082>300 (Cherry)\n1000 (Explosive Cherry)\n<color=black>Damage: </color>300 (Non-bite)\n<color=black>Toughness: </color>48000\n<color=black>Movement Speed: </color>Medium; Fast when Enraged\n<color=black>Traits:</color>\n<color=black>•</color> Mini-boss. Immune to freeze and stuns.\n<color=black>•</color> Starts in a Calm state upon entering the field, and thereafter switches between this state and the Enraged state every 10s.\n<color=black>•</color> When entering the Enraged state, it ignores plants and leaps forward 3 tiles.\n<color=black>•</color> Every 0.5s, depending on its current state, it receives 1 corresponding projectile as fire support in a random lane.\n<color=black>Calm State: </color>Fires 4 Cherries every 2s.\n<color=black>Enraged State: </color>Movement speed is doubled. Fires 4 Explosive Cherries every 1s. Furthermore, before the zombie's Explosive Cherry deals direct or splash damage, it applies the \"weakened\" effect. Each stack of \"weakened\" lasts 15s, stacking up to 100 times. Each stack increases damage taken by 3%, and causes plants to lose HP equal to 0.3% of the projectile's attack power when hit by explosive cherry explosions.</color>",
+      "sourceFieldsSha256": "351dc23356e12b4f8c55bd150fa15b1b705487e7059afd4c93f39410f331fe5b"
+    },
+    {
       "id": 250,
       "name": "Astronut-copter Zombie",
       "introduce": "<align=left><color=black>After being flattened and blown round countless times by spacetime turbulence, Astro Bucknut-copter Zombie finally brought back another version of himself from an alternate dimension. \"Excuse me, why would you rather bring your alternate self here instead of going to the alternate dimension to eat brains?\" Well now, this parallel version of him is helping by drawing fire away from him. He can eat more brains this way!</color>",

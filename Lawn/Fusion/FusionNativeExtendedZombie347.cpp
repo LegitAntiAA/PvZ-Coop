@@ -55,6 +55,8 @@
 #include "FusionNativeHorse41.h"
 #include "FusionNativeGarg41.h"
 #include "FusionNativeBoatSub41.h"
+#include "FusionNativeDolphin24941.h"
+#include "FusionNativeNpcCherry41.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativePoison.h"
@@ -163,6 +165,8 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeGarg41.inc"
 static constexpr const char*BoatShoot71_41="body2_inwater/Imp";
 #include "FusionNativeBoatSub41.inc"
+static constexpr const char*Dolphin249Shoot41="front/tailA/body/Head/GatlingPea_mouth";
+#include "FusionNativeDolphin24941.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -176,6 +180,10 @@ bool CommitNativeExtended347Factory(Zombie* z)
 bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
+ if(kind==249){
+  if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel()||!EnsureNativeProjectileVisuals(b,1)||!EnsureNativeProjectileVisuals(b,3)||!PrepareNativeSourceSuperCherry41(b))return false;
+  for(uint16_t sound:{0,1,2,74})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+ }
  if(FusionBoatSub41Kind(kind)){
   if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel())return false;
   for(uint16_t sound:{8,9,43,75,77,110,111})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
@@ -254,6 +262,10 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(kind==249){
+  auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
+  s.attributeCountdown=.5f;s.attackDamage=300;return true;
+ }
  if(FusionBoatSub41Kind(kind)){
   auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
   if(kind==71)z->mInPool=true;return true;
@@ -313,10 +325,11 @@ bool ApplyNativeExtended347Charred(Zombie* z,int raw,bool fix)
  return !Host(z)||ApplyNativeSourceTypedDamage313(z,10,raw,fix);
 }
 int NativeExtended347AttackDamage(const Zombie* z,int fallback)
-{const auto* s=GetNativeExtendedZombie313(z);if((Kind(z)==241||Kind(z)==94||Kind(z)==132)&&s)return s->attackDamage;return Kind(z)==220&&s&&s->attackDamage>=200?s->attackDamage:fallback;}
+{const auto* s=GetNativeExtendedZombie313(z);if((Kind(z)==249||Kind(z)==241||Kind(z)==94||Kind(z)==132)&&s)return s->attackDamage;return Kind(z)==220&&s&&s->attackDamage>=200?s->attackDamage:fallback;}
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==249)return UpdateDolphin24941(z,s);
  if(FusionBoatSub41Kind(kind))return UpdateBoatSub41(z,s);
  if(FusionSourceGargFamily41Kind(kind))return UpdateGarg41(z,s);
  if(FusionLostMachine41Kind(kind))return UpdateLostMachine41(z,s);
@@ -524,6 +537,8 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
  if((kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(kind==249&&(event==FusionSourceGraph313Event::Shoot||event==FusionSourceGraph313Event::DolphinLanding24941))return Dolphin249Event41(z,event);
+ if(kind==249&&event==FusionSourceGraph313Event::Bite&&NativeDolphin24941Jumping(z))return true;
  if(FusionBoatSub41Kind(kind))return BoatSubEvent41(z,event);
  if(FusionSourceGargFamily41Kind(kind))return GargEvent41(z,event);
  if(FusionLostMachine41Kind(kind)&&event==FusionSourceGraph313Event::Destroy)return LostMachineDestroy41(z);

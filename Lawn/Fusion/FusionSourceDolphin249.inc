@@ -1,0 +1,23 @@
+// Actual source249 own controller/clip/transition data.
+static const FusionSourceGraph313Condition dolphin249_cond0[]={{FusionSourceGraph313Param::Attacking,1,0.0f}};
+static const FusionSourceGraph313Condition dolphin249_cond1[]={{FusionSourceGraph313Param::Jump,1,0.0f}};
+static const FusionSourceGraph313Edge dolphin249_edges2[]={{3,0.25f,0.0f,0.75f,false,true,true,dolphin249_cond0,1},{4,0.25f,0.0f,0.9166667f,false,true,true,dolphin249_cond1,1}};
+static const FusionSourceGraph313Marker dolphin249_marks2[]={{1.5833334f,FusionSourceGraph313Event::Destroy,0}};
+static const FusionSourceGraph313Condition dolphin249_cond3[]={{FusionSourceGraph313Param::Attacking,2,0.0f}};
+static const FusionSourceGraph313Condition dolphin249_cond4[]={{FusionSourceGraph313Param::Jump,1,0.0f}};
+static const FusionSourceGraph313Edge dolphin249_edges5[]={{1,0.25f,0.0f,0.75f,false,true,true,dolphin249_cond3,1},{4,0.25f,0.0f,0.53125f,false,true,true,dolphin249_cond4,1}};
+static const FusionSourceGraph313Marker dolphin249_marks3[]={{0.38333333f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Edge dolphin249_edges6[]={{1,0.25f,0.0f,0.9166667f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker dolphin249_marks4[]={{1.9833333f,FusionSourceGraph313Event::DolphinLanding24941,0}};
+static const FusionSourceGraph313Condition dolphin249_cond7[]={{FusionSourceGraph313Param::Shoot,1,0.0f}};
+static const FusionSourceGraph313Edge dolphin249_edges8[]={{6,0.02f,0.0f,1.0f,false,true,true,dolphin249_cond7,1}};
+static const FusionSourceGraph313Condition dolphin249_cond9[]={{FusionSourceGraph313Param::Shoot,1,0.0f}};
+static const FusionSourceGraph313Edge dolphin249_edges10[]={{5,0.0f,0.0f,1.0f,true,true,true,dolphin249_cond9,1}};
+static const FusionSourceGraph313Marker dolphin249_marks6[]={{0.25f,FusionSourceGraph313Event::Shoot,0},{0.41666666f,FusionSourceGraph313Event::Shoot,0},{0.5833333f,FusionSourceGraph313Event::Shoot,0},{0.75f,FusionSourceGraph313Event::Shoot,0}};
+static const uint8_t dolphin249_layer0[]={0,1,2,3,4};
+static const FusionSourceGraph313Condition dolphin249_cond11[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge dolphin249_edges12[]={{2,0.25f,0.0f,0.75f,false,true,true,dolphin249_cond11,1}};
+static const uint8_t dolphin249_layer1[]={5,6};
+static const FusionSourceGraph313State dolphin249_states[]={{"idle","anim_walk",1.5f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",3.0f,1.0f,true,1,false,dolphin249_edges2,2,nullptr,0,-1},{"die","anim_death",1.5833334f,1.0f,false,1,false,nullptr,0,dolphin249_marks2,1,-1},{"attack","anim_walk",0.38333333f,0.3f,true,1,false,dolphin249_edges5,2,dolphin249_marks3,1,-1},{"Jump","anim_walk",3.0f,1.0f,false,1,false,dolphin249_edges6,1,dolphin249_marks4,1,-1},{"New State","anim_head1",0.0f,1.0f,false,0,true,dolphin249_edges8,1,nullptr,0,-1},{"shoot","anim_head1",0.8333333f,1.2f,false,1,false,dolphin249_edges10,1,dolphin249_marks6,4,-1}};
+static const FusionSourceGraph313Layer dolphin249_layers[]={{0,dolphin249_layer0,5,dolphin249_edges12,1,false},{5,dolphin249_layer1,2,nullptr,0,true}};
+static const FusionSourceGraph313 dolphin249={249,dolphin249_states,7,dolphin249_layers,2};

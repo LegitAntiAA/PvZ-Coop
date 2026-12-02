@@ -101,7 +101,7 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)
-{return kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
+{return kind==249||kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
 bool SourceBossDamageGate41(Zombie* z,bool& immune)
 {
     immune=false;const auto* d=GetNativeSourceZombieData(z);

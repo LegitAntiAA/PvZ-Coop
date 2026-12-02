@@ -13,14 +13,23 @@ struct Shooter33Owner41 {
   return p&&sameKind&&d->instanceToken==key.instanceToken&&p->mNetId==net&&(!alive||!p->mDead)?p:nullptr;
  }
 };
+const char*Shooter33Muzzle41(uint16_t kind,bool secondary=false)
+{
+ if(kind==237)return "upper arm leaf/hand/bullet";
+ if(kind==987)return "PuffShroom_body/outmouth";
+ if(kind==989)return secondary?"Splitpea_head/PeaShooter_mouth \xe6\x8b\xb7\xe8\xb4\x9d":"PeaShooter_Head/PeaShooter_mouth";
+ return "Shoot";
+}
 bool Shooter33Bindings41(Plant*p)
 {
  const auto*d=GetNativePlantData(p);float x=0,y=0;
  return d&&Shooter33Plant41(p)&&Host(p)&&!p->mDead&&p->mIsOnBoard&&
   NativeSourcePlantDamage41WorldSupported(p->mBoard)&&NativeSourcePlantShootEvent5Bindings41(p->mBoard)&&
   GetNativeSourcePlantNodePoint(p,d->kind==1004?"Shoot":"",x,y)&&
-  GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&GetNativeSourcePlantNodePoint(p,"Shoot",x,y)&&
-  EnsureNativeProjectileVisuals(p->mBoard,FindSourceShooter33Profile41(d->kind)->payload);
+  GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(d->kind),x,y)&&
+  (d->kind!=989||GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(d->kind,true),x,y))&&
+  EnsureNativeProjectileVisuals(p->mBoard,FindSourceShooter33Profile41(d->kind)->payload)&&
+  (d->kind!=987||EnsureNativeProjectileVisuals(p->mBoard,208));
 }
 bool Shooter33Active41(Plant*p)
 {return Shooter33Bindings41(p)&&!p->mIsAsleep&&!p->mSquished&&!NativePlantDisabled363(p);}
@@ -32,7 +41,7 @@ bool Shooter33BaseShootable41(Plant*p)
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(!z||z->mDead||!d)continue;
   if((d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return true; // Actual SearchBoss, independent of MC/row/HP.
   float zx=0,zy=0;if(z->mRow==p->mRow&&FusionPlantSearchUniqueZombieAllowed(GetNativeFusionZombieStatus(z),z->mMindControlled,false)&&
-    z->GetShadowCenter(zx,zy)&&zx>x&&zx<vision)return true;
+    z->GetShadowCenter(zx,zy)&&(GetNativePlantData(p)->kind==989||zx>x)&&zx<vision)return true;
  }
  return NativeGoldMagnet269CanTrigger(p);
 }
@@ -72,8 +81,19 @@ Projectile* Shooter33Shoot1_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
  if(kind==1216&&!Shooter33BloverInterval41(p))return nullptr;
- float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return nullptr;if(kind==1004)x+=.1f*float(kFusionBasePixelsX);
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;if(kind==1004)x+=.1f*float(kFusionBasePixelsX);
  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return nullptr;
+ if(kind==989){auto*q=CreateNativeSourceShadow210_41(p,x,y,0,6,0,5);if(q&&owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,3,.5f,1.f);return q;}
+ if(kind==237){
+  x+=.1f*float(kFusionBasePixelsX);auto*q=CreateNativeSourceColdSplit3_41(p,129,raw,x,y,0,0);
+  if(!q)return nullptr;if(owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,68,.5f,1.f);
+  constexpr float angles[]={15,30,-15,-30};for(float degrees:angles){p=owner.P();if(!p)break;
+   if(GetNativeSourceAttackDamage41(p,raw)&&GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))
+    (void)CreateNativeSourceColdSplit3_41(p,129,raw,x+.1f*float(kFusionBasePixelsX),y,degrees*float(pi/180),5);}
+  return q;
+ }
+ if(kind==987){auto*q=CreateNativeSourceColdSplit3_41(p,18,raw,x,y,0,0);
+  if(q&&owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);return q;}
  NativeProjectileData shot;shot.kind=FindSourceShooter33Profile41(kind)->payload;uint8_t way=0;
  int maxHits=0;
  if(kind==1004||kind==1295){way=10;maxHits=(std::numeric_limits<int>::max)();
@@ -100,21 +120,39 @@ Projectile* Shooter33Shoot1_41(Plant*p)
  if(owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);
  return q;
 }
-bool Shooter33AnimShoot41(Plant*p,Projectile*&returned)
+Projectile*Shooter33Shoot2_41(Plant*p)
+{
+ if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
+ float x=0,y=0;int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return nullptr;
+ if(kind==987){
+  if(raw>(std::numeric_limits<int>::max)()/12||!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;
+  auto*q=CreateNativeSourceColdSplit3_41(p,208,raw*12,x,y,0,0);
+  if(q&&owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);return q;
+ }
+ if(kind==989){
+  d->sourceAttributeCount41=-d->sourceAttributeCount41;const int sign=d->sourceAttributeCount41;
+  if(!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind,true),x,y))return nullptr;
+  const float angle=float(sign*150)*RandRangeFloat(.9f,1.1f)*float(pi/180),vy=float(sign)*RandRangeFloat(.5f,1.f);
+  auto*q=CreateNativeSourceShadow210_41(p,x,y,angle,-3,vy,8);
+  if(q&&owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,4,.5f,1.f);return q;
+ }
+ return nullptr; // Actual inherited Shooter.Shoot2 is a no-op for the other leaves.
+}
+bool Shooter33AnimShoot41(Plant*p,Projectile*&returned,bool secondary=false)
 {
  returned=nullptr;if(!Shooter33Bindings41(p))return false;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);auto parent=d->sourceAttack41.parent;
  SourceShooterParent41Plan plan;if(!TrySourceShooterParent41(parent,false,false,false,true,plan))return false;d->sourceAttack41.parent=parent;
  if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return false;
- if((p=owner.P()))returned=Shooter33Shoot1_41(p);return true;
+ if((p=owner.P()))returned=secondary?Shooter33Shoot2_41(p):Shooter33Shoot1_41(p);return true;
 }
 bool Shooter33Animator41(const Shooter33Owner41&owner)
 {
  float left=.01f;
  for(unsigned n=0;left>0&&n<256;++n){auto*p=owner.P();if(!p)return true;auto*d=GetNativePlantData(p);
-  auto next=d->sourceAttack41.timeline;auto events=d->batchShotCount;float used=0;unsigned emissions=0;
-  if(!StepSourceShooter33Timeline41(d->kind,next,events,d->animationSpeed,d->sourceAttack41.shootSpeedWritten?d->sourceAttack41.shootSpeed:1.f,left,used,emissions)||used<0||used>left)return false;
+  auto next=d->sourceAttack41.timeline;auto events=d->batchShotCount;float used=0;unsigned emissions=0;uint32_t kinds=0;
+  if(!StepSourceShooter33Timeline41(d->kind,next,events,d->animationSpeed,d->sourceAttack41.shootSpeedWritten?d->sourceAttack41.shootSpeed:1.f,left,used,emissions,&kinds)||used<0||used>left)return false;
   d->sourceAttack41.timeline=next;d->batchShotCount=events;left-=used;
-  for(unsigned i=0;i<emissions;++i){p=owner.P();if(!p)return true;Projectile*q=nullptr;if(!Shooter33AnimShoot41(p,q))return false;}
+  for(unsigned i=0;i<emissions;++i){p=owner.P();if(!p)return true;Projectile*q=nullptr;if(!Shooter33AnimShoot41(p,q,((kinds>>i)&1)!=0))return false;}
   if(used==0&&emissions==0)return false;
  }return left<=0;
 }
@@ -125,7 +163,7 @@ bool InitializeShooter33_41(Plant*p)
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,countdown))return false;d=GetNativePlantData(p);
  d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->animationSpeed=speed;d->idleSeconds=0;d->shootSeconds=-1;d->batchShotCount=d->batchMode=d->batchBagCount=d->batchRageTicks=0;
- d->sourceAttributeCount41=0;d->damageStage=0;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;
+ d->sourceAttributeCount41=d->kind==989?1:0;d->damageStage=0;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;
  if(d->kind==5001)return SetNativeSourceMagicSnowUpgrade1021_41(p->mBoard);
  if(d->kind==1443&&GetNativeContext(p->mBoard)->sourceMagicSnowUpgrade41){
   Shooter33Owner41 owner(p);const int col=p->mPlantCol,row=p->mRow;const auto player=d->owner;
@@ -155,6 +193,8 @@ bool UpdateShooter33_41(Plant*p)
 }
 }
 bool IsNativeSourceShooter33Plant41(const Plant*p){return Shooter33Plant41(p);}
+bool InvokeNativeSourceShooter33AnimShoot2_41(Plant*p,Projectile*&returned)
+{returned=nullptr;return Shooter33Plant41(p)&&Shooter33AnimShoot41(p,returned,true);}
 bool SetNativeSourceMagicSnowUpgrade1021_41(Board*b)
 {
  if(!b||!b->mApp||b->mApp->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(b))return false;

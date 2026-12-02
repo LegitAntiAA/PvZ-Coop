@@ -12,6 +12,7 @@ struct NativeEternal41Contact
 };
 struct NativeNextZombie343State
 {
+    float dolphinModeSeconds24941=10;int32_t dolphinShots24941=0;bool dolphinJumping24941=false; // Actual HOST clocks.
     bool boatSubStarted41=false,impStarted41=false; // HOST ONLY actual deferred Start, keyed by full local generation.
     bool gargStarted41=false,goldGrowing241_41=false; // HOST ONLY actual Start / stopped Bigger coroutine.
     std::vector<NativeEternal41Contact>goldChildren241_41; // Actual List<Zombie>, full generations; not an alive scan.

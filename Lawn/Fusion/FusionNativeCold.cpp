@@ -357,6 +357,15 @@ bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce,bool allowCont
         target->mDead || target->IsDeadOrDying() || target->mBodyHealth <= 0 ? 1 : 0,target->mBodyHealth);
     return true;
 }
+bool UnfreezeNativeSource41(Zombie* target)
+{
+    if(!HostObject(target)||target->mDead||!HasNativeSource41Controls(target))return false;
+    // FreezeEffect.OnRemove restores freezeSpeed and its timer only. In
+    // particular this is not the natural-thaw accumulation reset.
+    if(target->mIceTrapCounter>0)target->SetColdCounters(target->mChilledCounter,0);
+    if(auto* data=GetNativeZombieColdData(target))data->frozenTicks=0;
+    return true; // RemoveIceTrap already resumes genuine Jackbox audio.
+}
 void NativeColdFreezeExpired(Zombie* target)
 {
     if (!HostObject(target)) return;

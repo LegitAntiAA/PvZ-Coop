@@ -14,6 +14,9 @@ bool TryNativeSourcePlantFatalHealthRescue41(Plant*);
 bool NativeSourcePlantColliderEnabled(const Plant* plant);
 bool NativeSourcePlantDamage41WorldSupported(const Board*);
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind);
+bool ApplyNativeSourcePlantRealDamage41(Plant*,int raw);
+bool CanAddNativeSourcePlantFragile101_41(const Plant*);
+bool AddNativeSourcePlantFragile101_41(Plant*);
 inline int SourceCaltropNutDamageInput41(int damage,bool sameCell1372)
 {return sameCell1372?damage/2:damage;}
 // Actual PlantTimer RecoverLess0/MoreDamage1/InsteadLess7 are admitted writers.

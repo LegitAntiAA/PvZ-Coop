@@ -1,0 +1,84 @@
+#pragma once
+#include "FusionPlantAttack41Rules.h"
+#include "FusionSourceGraph313.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+class Plant;
+namespace LawnFusion {
+struct NativePlant41Key;
+struct SourcePlantGraph41Profile {
+ const FusionSourceGraph313* graph=nullptr;
+ const SourceAttackPhase41* phases=nullptr;
+ bool additive=false;const char* baseIdle="idle";float baseIdleSpeed=1;
+ bool shootIsBool=false; // Actual persistent Animator.Shooting, e.g. Source301.
+};
+inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
+{for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
+inline uint32_t SourcePlantGraph41Reached(const FusionSourceGraph313State&s,float seconds)
+{uint32_t count=0;while(count<s.markerCount&&seconds>=s.markers[count].seconds)++count;return count;}
+inline bool SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy policy,const SourceAttackTimeline41&t)
+{
+ const auto phase=unsigned(t.phase),outgoing=unsigned(t.outgoing);
+ const auto valid=[](unsigned value){return value>=17&&value<=20;};
+ if(policy!=SourcePlantAttack41Policy::Shooter||!t.ready||!valid(phase)||t.nearZombie||t.shotConsumed||
+    !std::isfinite(t.seconds)||t.seconds<0)return false;
+ if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;
+ return valid(outgoing)&&std::isfinite(t.outgoingSeconds)&&t.outgoingSeconds>=0&&
+  std::isfinite(t.fadeElapsed)&&std::isfinite(t.fadeDuration)&&t.fadeElapsed>=0&&t.fadeElapsed<t.fadeDuration&&
+  t.fadeDuration>0&&t.fadeDuration<=.25f;
+}
+inline bool SourcePlantGraph41TimelineValid(const SourcePlantGraph41Profile&p,const SourceAttackTimeline41&t,uint32_t events,bool secondTrigger)
+{
+ if(!p.graph||!p.phases||!SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy::Shooter,t)||
+    events>0xffff||(!secondTrigger&&t.shoot2Queued))return false;
+ const int state=SourcePlantGraph41Index(p,t.phase);if(state<0)return false;
+ const auto&current=p.graph->states[state];
+ if(!FusionSourceGraph313CursorValid(current,{t.loops,t.seconds})||(events&255)!=SourcePlantGraph41Reached(current,t.seconds))return false;
+ if(!t.blending)return !(events>>8);
+ const int outgoing=SourcePlantGraph41Index(p,t.outgoing);if(outgoing<0)return false;
+ const auto&previous=p.graph->states[outgoing];
+ if(!FusionSourceGraph313CursorValid(previous,{t.outgoingLoops,t.outgoingSeconds})||
+    (events>>8)!=SourcePlantGraph41Reached(previous,t.outgoingSeconds))return false;
+ const auto matches=[&](const FusionSourceGraph313Edge*edges,unsigned count){
+  for(unsigned i=0;i<count;++i)if(edges[i].target==state&&edges[i].fixedDuration&&edges[i].duration==t.fadeDuration)return true;
+  return false;
+ };
+ return matches(previous.edges,previous.edgeCount)||matches(p.graph->layers[0].any,p.graph->layers[0].anyCount);
+}
+inline FusionSourceGraph313View SourcePlantGraph41View(const SourcePlantGraph41Profile&p,const SourceAttackTimeline41&t)
+{
+ const auto state=uint8_t(SourcePlantGraph41Index(p,t.phase));
+ return {state,t.blending?uint8_t(SourcePlantGraph41Index(p,t.outgoing)):state,
+  t.outgoingSeconds,t.fadeElapsed,t.fadeDuration,false};
+}
+inline FusionSourceGraph313Parameters SourcePlantGraph41Input(const SourcePlantGraph41Profile&p,const SourceAttackTimeline41&t,float speed)
+{
+ FusionSourceGraph313Parameters input;input.speed=speed;
+ if(p.shootIsBool)input.shooting=t.shootQueued;
+ else if(t.shootQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
+ if(t.shoot2Queued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot2);
+ return input;
+}
+inline void SourcePlantGraph41ClearFade(SourceAttackTimeline41&t,uint32_t&events)
+{t.blending=false;t.outgoing=SourceAttackPhase41::Idle;t.outgoingLoops=0;t.outgoingSeconds=t.fadeElapsed=t.fadeDuration=0;events&=255;}
+inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAttackTimeline41&t,uint32_t&events,
+ const FusionSourceGraph313Edge&edge,uint64_t consumed)
+{
+ if(edge.target>=p.graph->stateCount||!edge.fixedDuration||edge.offset!=0)return false;
+ const auto old=events&255;
+ if(edge.duration>0){t.blending=true;t.outgoing=t.phase;t.outgoingLoops=t.loops;t.outgoingSeconds=t.seconds;
+  t.fadeElapsed=0;t.fadeDuration=edge.duration;events=old<<8;}
+ else {SourcePlantGraph41ClearFade(t,events);events=0;}
+ t.phase=p.phases[edge.target];t.loops=0;t.seconds=0;
+ if(!p.shootIsBool&&(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot)))t.shootQueued=false;
+ if(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot2))t.shoot2Queued=false;
+ return true;
+}
+using SourcePlantGraphEventCallback41=bool(*)(Plant*,FusionSourceGraph313Event,int32_t);
+// Commits clocks/fades/event cursors before callbacks, then rebinds the full
+// owner key. No Plant pointer, metadata/vector reference or trigger copy spans
+// gameplay. Source callbacks may append new triggers without losing them.
+bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&,const SourcePlantGraph41Profile&,
+ float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41);
+}

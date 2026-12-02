@@ -5,6 +5,7 @@
 #include "FusionSourceSquashDrone41Rules.h"
 #include "FusionSourceShooter33Rules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourcePlantGraph41.h"
 #include <algorithm>
 #include <cmath>
 namespace LawnFusion
@@ -64,6 +65,7 @@ bool Immediate(SourcePlantAttack41State& s)
 }
 bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy p,const SourceAttackTimeline41& t)
 {
+    if(SourcePlantGraph41TimelineStructural(p,t))return true;
     if(SourceGatling41TimelineStructural(p,t))return true;
     if(p==SourcePlantAttack41Policy::Shooter&&t.ready)return SourceShooter33TimelineStructural41(p,t);
     if(p==SourcePlantAttack41Policy::Thrower&&t.ready){

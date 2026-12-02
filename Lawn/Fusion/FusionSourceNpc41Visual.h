@@ -194,6 +194,7 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {241,"zombie-source41-241","Resources/zombies/_prefab/UltimateGoldGargantuar.prefab","0c23e736b255c4f8e5752a267cd8816dbe773a35fb10ea8a0c0d60fed77cfe2c",0,true,false},
     {71,"zombie-source41-71","Resources/zombies/_prefab/BoatImp.prefab","56c9b6ac70532617a58ba20ffa9b511c53daed1ce6e001ce716d9c3da19a820b",0,true,false},
     {237,"zombie-source41-237","Resources/zombies/_prefab/CherrySubmarine.prefab","dd99a2e50364178f7620cbef690ac7372cbc1717f99d9442147c06480d09eb8d",0,false,false},
+    {249,"zombie-source41-249","Resources/zombies/_prefab/UltimateDolphin.prefab","9a0222a5a3ee683c9ccc2c5d763ebd674772935f1c230423fc037d8afc4504fd",0,false,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

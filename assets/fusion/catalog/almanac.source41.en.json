@@ -429,6 +429,14 @@
       "sourceFieldsSha256": "1f933e7b578e68f4c8c1b4164bfc552aee28d0e93d3014dc29d93820a5f1f277"
     },
     {
+      "id": 237,
+      "name": "Icetip Lily",
+      "introduce": "<align=left><color=black>Though he often shouts \"Off with their heads!\", Icetip Lily isn't a warmonger. As the master of Snowy Mountain martial arts, his ice-morphs-to-blade technique can deter any impure intruder.</color>",
+      "info": "Every time Icetip Lily attacks, he releases 5 ice blades in a fan shape!\n\n<color=blue>SHUTTLE Collab Plant</color>\n<color=black>Damage: </color><color=#8B0000>20×5/1.5s</color>\n<color=#0077b6>Cryo System: </color>Blades pierce twice, apply Chill, add 5 Cryo points, and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Attacks only when there are zombies in its own row.",
+      "cost": "Cost: <color=#8B0000>325</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "18cbce83d5195ffb49e113a4dbcd573325bebb0a30ea664b194ee50d6846cd78"
+    },
+    {
       "id": 238,
       "name": "Chrysanctum",
       "info": "Chrysanctum grants nearby plants temporary invincibility!\n\n<color=blue>PvZ: Ultimate Collab Plant</color>\n<color=black>Special: </color><color=#8B0000>\nDisappears 2s after planting. Grants all plants in a 3×3 area 6s of immunity to all damage and crushing.</color>",
@@ -811,6 +819,22 @@
       "info": "Buckshot Commando fires six Iron Peas per attack, with a chance to unleash a steel storm of bullets.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>80×6/1.5s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Metal Plant. Each attack has a 2% chance to trigger its Ultimate: restores 100% Toughness, then for 5s becomes temporarily immune to damage and crushing and fires 3 scattered Football Peas every 0.02s.\n<color=black>•</color> Projectiles combine Iron Pea and Football Pea effects (knockback and deal bonus damage equal to the target's Type 2 armor HP; hitting red football-type zombies causes them to turn around and flee).</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. All Commandos Ultimate Trigger chances ×3, Peatato Commando now shoots explosive potatoes\n2. All Commandos Ultimate Damage ×2 and no longer spread, Gatling Gloom-shroom's projectiles now seek zombies</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Football Gatling + Buckshooter</color>\n",
       "sourceFieldsSha256": "50c2993a8d1cafdc789831314a5c7e647f969925da37e179f5c2f228fbace97d"
+    },
+    {
+      "id": 987,
+      "name": "SP Gatling Icicle-shroom",
+      "introduce": "<align=left><color=black>After years of military service, the SP Gatling Icicle-shroom unit has risen to officer rank within a massive army. \"We must look pretty imposing to the troops now,\" they say. In reality, they're still just as tiny as ever.</color>",
+      "info": "SP Gatling Icicle-shroom now fires a powered up icicle, which deals insane damage to chillled and frozen zombies!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Gatling Icicle-shroom's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>40×4/1.5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Gatling Icicle-shroom, inherits its other traits.\n<color=black>•</color> Short plant. Projectiles pierce up to 2 times, apply Chill, and inflict 5 Cryo points. Deals ×4 damage to Frozen zombies or those immune to Chill/Freeze.\n<color=black>•</color> Every 4th shot becomes a Glacial Icicle with infinite pierce. Against Chilled zombies, applies Freeze for 4s and deals 12× damage; if the target is already Frozen, removes Freeze and instead deals 48× damage.\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. Increased penetration to infinite times, the first 5 hits of horizontal shots each split into 2 new bullets at ±15°, dealing (20 × split count)% more damage | Effects also apply to SP variants\n2. Increased damage to Frozen and chill-immune zombies by 12× | Effects also apply to SP variants</color>\n\n<color=black>Litter-pult Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Gatling Icicle-shroom and Wither-pult's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> When Litter-pult and SP Gatling Icicle-shroom are planted on the same tile, the former's projectiles split one extra time, apply Chill, and inflict 5 Cryo points; while the latter's projectiles apply Toxic Effect; gain mini-garlic-butter properties.</color>",
+      "cost": "Promotion Recipe: <color=#8B0000>Peashooter > Gatling Icicle-shroom</color>\n",
+      "sourceFieldsSha256": "fddc150379eb87518fdabdd73928ba3575da7d6878cd9a924067bef57e981f41"
+    },
+    {
+      "id": 989,
+      "name": "Axion Orbiter",
+      "introduce": "<align=left><color=black>\"The power of spacetime curvature makes us strong. It lets us harness dark matter and freely bend trajectories, even to the point of orbiting a black hole.\" said the front head. The one behind added, \"And thanks to spatial folding, we can read the same paper at once, pondering the mysteries of the universe together. That's how we became some of the lawn's most learned physicists.\"</color>",
+      "info": "Axion Orbiter fires corrosive projectiles that continuously affect nearby targets, black holes included.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable with Photon Splitter</color>\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Photon Splitter. Fires homing corrosive shots across the entire lane with infinite pierce.\n<color=black>•</color> Corrosive shots travel in a straight line after hitting a target, dealing damage every 0.02s and applying 1 Poison point.\n<color=black>•</color> If captured by an Ultimate Black Hole, it is not absorbed but instead orbits it; upon detonation, applies Toxic Effect and 30 Poison points to targets.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Projectile damage radius +50%\n2. Now fires 2 extra projectiles each attack</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Plantern <-> Garlic</color>\n",
+      "sourceFieldsSha256": "ef58c5ebe2effd38ae2cf784c98e48112732bdad11a187c7b143d17ab3fbb306"
     },
     {
       "id": 990,

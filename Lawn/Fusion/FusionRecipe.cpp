@@ -622,6 +622,7 @@ const FusionRecipe kRecipes[] =
     {906, 3, 931}, // ObsidianSpike + WallNut -> ObsidianWallNut
     {907, 9, 930}, // DoomGatling + ScaredyShroom -> GatlingDoomScaredy
     {907, 11, 971}, // Fusion4.1 source acquisition
+    {908, 0, 987}, // Fusion4.1 source acquisition
     {908, 1, 929}, // SnowGatlingPuff + SunFlower -> SunGatlingPuff
     {909, 22, 920}, // UltimateStar + Blower -> UltimateBlover
     {911, 2, 922}, // UltimatePumpkin + CherryBomb -> CherryUltimatePumpkin
@@ -653,7 +654,9 @@ const FusionRecipe kRecipes[] =
     {972, 0, 971}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
     {981, 32, 957}, // Fusion4.1 source acquisition
+    {984, 29, 989}, // Fusion4.1 source acquisition
     {986, 225, 985}, // Fusion4.1 source acquisition
+    {988, 10, 987}, // Fusion4.1 source acquisition
     {992, 11, 995}, // Fusion4.1 source acquisition
     {995, 10, 992}, // Fusion4.1 source acquisition
     {1001, 0, 1008}, // Cherryshooter + Peashooter -> DoubleCherry

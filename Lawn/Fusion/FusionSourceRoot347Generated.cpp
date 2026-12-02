@@ -99,8 +99,13 @@ static const Key garg41_241_root1[]={{0.0,0.0,0.0,-2.3666666},{0.16666667,-0.394
 static const Key boatsub71_root1[]={{0.0,5.76,0.0,-5.9925003},{2.0,-6.225,-5.9925003,0.0}};
 static const Key boatsub237_root0[]={{0.0,-1.97375,0.0,-Infinity},{0.5,-1.97375,0.0,-Infinity},{1.0,-1.97375,0.0,0.0}};
 static const Key boatsub237_root1[]={{0.0,-0.18,0.0,-2.4575},{0.5,-1.40875,-2.4575005,-2.4574997},{1.0,-2.6374998,-2.4574993,0.0}};
+static const Key dolphin249_root1[]={{0.0,9.28,0.0,0.0},{0.55,8.566,-2.2456673e-07,-Infinity},{0.93333334,8.566,0.0,0.0},{1.9166666,7.554,-3.6825867e-07,0.0}};
+static const Key dolphin249_root4[]={{0.0,9.28,0.0,-Infinity},{0.81666666,9.28,0.0,0.0},{2.1,2.194,-1.3802322e-06,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 63745:c={dolphin249_root1,4,0.5,3.0,true};return true;
+case 63748:c={dolphin249_root4,3,0.5,3.0,false};return true;
+
 case 60672:c={boatsub237_root0,3,0.8,1.0,true};return true;
 case 60673:c={boatsub237_root1,3,0.8,1.0,true};return true;
 

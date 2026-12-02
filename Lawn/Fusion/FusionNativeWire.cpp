@@ -182,7 +182,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999);
     if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
     auto& producer=v.sourceProducer41;io.Bool(producer.ready);io.F32(producer.remaining);io.F32(producer.interval);io.F32(producer.pending);io.F32(producer.changeRemaining);io.U8(producer.stage);
     if(producer.repairJobs.size()>65535){io.valid=false;return;}
@@ -289,7 +289,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.F32(v.sourceNormalSpeed41);
     io.F32(v.sourceTrackSpeed41);
     io.I32(v.sourceAttributeCount41);
-    if(v.kind==97){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
+    if(v.kind==97||v.kind==210){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
     io.F32(v.sourceProjectileScale41);
     if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
 }

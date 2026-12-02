@@ -1024,9 +1024,9 @@ void NativeLobberPlantRemoved(Plant* plant)
 namespace {
 constexpr uint16_t smallScope41[]={0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,55,84,85,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224};
 bool SmallScope41(uint16_t kind)
-{return FusionSourceGargFamily41Kind(kind)||std::binary_search(std::begin(smallScope41),std::end(smallScope41),kind);}
+{return kind==249||FusionSourceGargFamily41Kind(kind)||std::binary_search(std::begin(smallScope41),std::end(smallScope41),kind);}
 bool SmallBoss41(uint16_t kind)
-{switch(kind){case 43:case 44:case 46:case 212:case 218:case 219:case 220:case 221:case 222:case 223:case 224:return true;default:return false;}}
+{switch(kind){case 249:case 43:case 44:case 46:case 212:case 218:case 219:case 220:case 221:case 222:case 223:case 224:return true;default:return false;}}
 struct SmallHealth41
 {float health=0;int maximum=0,body=0,first=0,firstMax=0,second=0,secondMax=0;};
 bool SmallNumber41(float value,float factor,int& out)

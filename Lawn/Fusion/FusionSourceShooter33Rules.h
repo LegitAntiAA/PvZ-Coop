@@ -8,9 +8,14 @@ struct SourceShooter33Profile41 {
  uint16_t kind,payload;float interval,idleDuration,idleSpeed,shootDuration,shootSpeed;
  uint8_t shootParameter,markers; // 0=fixed,1=Speed,2=shootSpeed.
  bool additive,anyShoot;float fade,exit,layerWeight;
- float marker[6];
+ float marker[8];
+ float exitFade=-1; // Negative inherits the original entry fade.
+ uint16_t secondaryMask=0; // Actual AnimShoot2 markers; no extra persistent state.
 };
 inline constexpr SourceShooter33Profile41 kSourceShooter33Profiles41[]={
+ {237,129,1.5f,2,1,1,1,1,1,false,false,.25f,1,1,{.75f},0},
+ {987,18,1.5f,2,1,1.9166666f,1.7f,1,4,false,false,.07769823f,1.9166666f*.8393982f,1,{.5f,.7f,.9f,1.6666666f},.16404015f,8},
+ {989,210,1.5f,2,1.3f,.41666666f,1,0,3,true,false,0,.41666666f,1,{.25f,.25f,.25f},0,6},
  {1004,2,1.5f,2,1,1,1,0,1,true,true,.25f,-1,1,{.75f}},
  {1005,3,3,2,1.4f,1,2,1,1,true,true,.25f,-1,1,{.6666667f}},
  {1216,0,1.5f,1,1,.5f,1,2,1,true,false,0,.5f,.97f,{.33333334f}},
@@ -30,7 +35,7 @@ inline bool SourceShooter33TimelineStructural41(SourcePlantAttack41Policy policy
     t.nearZombie||t.shotConsumed||t.shoot2Queued||!std::isfinite(t.seconds)||t.seconds<0||t.seconds>2)return false;
  if(!t.blending)return t.outgoing==SourceAttackPhase41::Idle&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;
  return SourceShooter33Phase41(t.outgoing)&&std::isfinite(t.outgoingSeconds)&&t.outgoingSeconds>=0&&t.outgoingSeconds<=2&&
-  std::isfinite(t.fadeElapsed)&&t.fadeElapsed>=0&&t.fadeElapsed<.25f&&t.fadeDuration==.25f;
+  std::isfinite(t.fadeElapsed)&&std::isfinite(t.fadeDuration)&&t.fadeDuration>0&&t.fadeDuration<=.25f&&t.fadeElapsed>=0&&t.fadeElapsed<t.fadeDuration;
 }
 inline unsigned SourceShooter33Reached41(const SourceShooter33Profile41&p,float seconds)
 {unsigned n=0;while(n<p.markers&&seconds>=p.marker[n])++n;return n;}
@@ -38,7 +43,7 @@ inline unsigned SourceShooter33Reached41(const SourceShooter33Profile41&p,float 
 // Self-transitions may retain an unconsumed event on the outgoing shoot clip.
 inline bool SourceShooter33TimelineValid41(const SourceShooter33Profile41&profile,const SourceAttackTimeline41&t,uint32_t events)
 {
- const auto*p=&profile;if(!SourceShooter33TimelineStructural41(SourcePlantAttack41Policy::Shooter,t)||events>0xffff)return false;
+ const auto*p=&profile;if(!SourceShooter33TimelineStructural41(SourcePlantAttack41Policy::Shooter,t)||events>0xffff||p->markers>8)return false;
  const auto cursor=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds){
   if(phase==SourceAttackPhase41::ShooterShoot)return !loops&&seconds<=p->shootDuration;
   return p->additive?!loops&&seconds==0:seconds<p->idleDuration;
@@ -46,7 +51,8 @@ inline bool SourceShooter33TimelineValid41(const SourceShooter33Profile41&profil
  if(!cursor(t.phase,t.loops,t.seconds)||t.blending&&!cursor(t.outgoing,t.outgoingLoops,t.outgoingSeconds))return false;
  const unsigned current=t.phase==SourceAttackPhase41::ShooterShoot?SourceShooter33Reached41(*p,t.seconds):0;
  const unsigned outgoing=t.blending&&t.outgoing==SourceAttackPhase41::ShooterShoot?SourceShooter33Reached41(*p,t.outgoingSeconds):0;
- return (events&255)==current&&(events>>8)==outgoing&&(!t.blending||p->fade==.25f);
+ const float fade=t.phase==SourceAttackPhase41::ShooterShoot?p->fade:p->exitFade<0?p->fade:p->exitFade;
+ return (events&255)==current&&(events>>8)==outgoing&&(!t.blending||t.fadeDuration==fade);
 }
 inline bool SourceShooter33TimelineValid41(uint16_t kind,const SourceAttackTimeline41&t,uint32_t events)
 {const auto*p=FindSourceShooter33Profile41(kind);return p&&SourceShooter33TimelineValid41(*p,t,events);}
@@ -60,17 +66,18 @@ inline void SourceShooter33ClearFade41(SourceAttackTimeline41&t,uint32_t&events)
 inline void SourceShooter33Enter41(const SourceShooter33Profile41&p,SourceAttackTimeline41&t,uint32_t&events,SourceAttackPhase41 phase)
 {
  const unsigned old=events&255;
- if(p.fade>0){t.blending=true;t.outgoing=t.phase;t.outgoingLoops=t.loops;t.outgoingSeconds=t.seconds;t.fadeElapsed=0;t.fadeDuration=p.fade;}
+ const float fade=phase==SourceAttackPhase41::ShooterShoot?p.fade:p.exitFade<0?p.fade:p.exitFade;
+ if(fade>0){t.blending=true;t.outgoing=t.phase;t.outgoingLoops=t.loops;t.outgoingSeconds=t.seconds;t.fadeElapsed=0;t.fadeDuration=fade;}
  else SourceShooter33ClearFade41(t,events);
- t.phase=phase;t.loops=0;t.seconds=0;events=p.fade>0?old<<8:0;
+ t.phase=phase;t.loops=0;t.seconds=0;events=fade>0?old<<8:0;
  if(phase==SourceAttackPhase41::ShooterShoot)t.shootQueued=false;
 }
 // Commit a single event/fade/exit boundary before invoking managed callbacks.
 // In particular NutFume emits at .9 on the outgoing .825->idle transition.
 inline bool StepSourceShooter33Timeline41(const SourceShooter33Profile41&profile,SourceAttackTimeline41&t,uint32_t&events,
- float speed,float shootSpeed,float dt,float&advanced,unsigned&emissions)
+ float speed,float shootSpeed,float dt,float&advanced,unsigned&emissions,uint32_t*eventKinds)
 {
- advanced=0;emissions=0;const auto*p=&profile;
+ advanced=0;emissions=0;if(eventKinds)*eventKinds=0;const auto*p=&profile;
  if(!SourceShooter33TimelineValid41(profile,t,events)||!std::isfinite(speed)||speed<=0||
     !std::isfinite(shootSpeed)||shootSpeed<=0||!std::isfinite(dt)||dt<0||dt>1)return false;
  if(!t.blending){
@@ -83,7 +90,7 @@ inline bool StepSourceShooter33Timeline41(const SourceShooter33Profile41&profile
  const unsigned current=events&255,outgoing=events>>8;
  if(t.phase==SourceAttackPhase41::ShooterShoot&&current<p->markers)limit((p->marker[current]-t.seconds)/rate(t.phase),CurrentMarker,p->marker[current]);
  if(t.blending&&t.outgoing==SourceAttackPhase41::ShooterShoot&&outgoing<p->markers)limit((p->marker[outgoing]-t.outgoingSeconds)/rate(t.outgoing),OutgoingMarker,p->marker[outgoing]);
- if(t.blending)limit(p->fade-t.fadeElapsed,Fade,0);
+ if(t.blending)limit(t.fadeDuration-t.fadeElapsed,Fade,0);
  else if(t.phase==SourceAttackPhase41::ShooterShoot&&p->exit>=0)limit((p->exit-t.seconds)/rate(t.phase),Exit,p->exit);
  const auto advance=[&](SourceAttackPhase41 phase,uint32_t&loops,float&seconds){
   seconds+=take*rate(phase);
@@ -94,17 +101,26 @@ inline bool StepSourceShooter33Timeline41(const SourceShooter33Profile41&profile
  advance(t.phase,t.loops,t.seconds);if(t.blending){advance(t.outgoing,t.outgoingLoops,t.outgoingSeconds);t.fadeElapsed+=take;}
  if(edge==CurrentMarker||edge==Exit)t.seconds=mark;else if(edge==OutgoingMarker)t.outgoingSeconds=mark;
  unsigned nextCurrent=current,nextOutgoing=outgoing;
- if(t.phase==SourceAttackPhase41::ShooterShoot&&current<p->markers&&t.seconds>=p->marker[current]){++nextCurrent;++emissions;}
- if(t.blending&&t.outgoing==SourceAttackPhase41::ShooterShoot&&outgoing<p->markers&&t.outgoingSeconds>=p->marker[outgoing]){++nextOutgoing;++emissions;}
+ const auto emit=[&](unsigned cursor){if(eventKinds)*eventKinds|=uint32_t((p->secondaryMask>>cursor)&1)<<emissions;++emissions;};
+ // Unity clips may have several distinct callbacks at exactly the same time.
+ // Consume the complete ordered group before validating the canonical cursor.
+ while(t.phase==SourceAttackPhase41::ShooterShoot&&nextCurrent<p->markers&&t.seconds>=p->marker[nextCurrent]){emit(nextCurrent);++nextCurrent;}
+ while(t.blending&&t.outgoing==SourceAttackPhase41::ShooterShoot&&nextOutgoing<p->markers&&t.outgoingSeconds>=p->marker[nextOutgoing]){emit(nextOutgoing);++nextOutgoing;}
  events=nextCurrent|(nextOutgoing<<8);
- if(edge==Fade||t.blending&&t.fadeElapsed>=p->fade)SourceShooter33ClearFade41(t,events);
+ if(edge==Fade||t.blending&&t.fadeElapsed>=t.fadeDuration)SourceShooter33ClearFade41(t,events);
  advanced=take;return SourceShooter33TimelineValid41(profile,t,events);
 }
+inline bool StepSourceShooter33Timeline41(const SourceShooter33Profile41&profile,SourceAttackTimeline41&t,uint32_t&events,
+ float speed,float shootSpeed,float dt,float&advanced,unsigned&emissions)
+{return StepSourceShooter33Timeline41(profile,t,events,speed,shootSpeed,dt,advanced,emissions,nullptr);}
+inline bool StepSourceShooter33Timeline41(uint16_t kind,SourceAttackTimeline41&t,uint32_t&events,
+ float speed,float shootSpeed,float dt,float&advanced,unsigned&emissions,uint32_t*eventKinds)
+{const auto*p=FindSourceShooter33Profile41(kind);return p&&StepSourceShooter33Timeline41(*p,t,events,speed,shootSpeed,dt,advanced,emissions,eventKinds);}
 inline bool StepSourceShooter33Timeline41(uint16_t kind,SourceAttackTimeline41&t,uint32_t&events,
  float speed,float shootSpeed,float dt,float&advanced,unsigned&emissions)
-{const auto*p=FindSourceShooter33Profile41(kind);return p&&StepSourceShooter33Timeline41(*p,t,events,speed,shootSpeed,dt,advanced,emissions);}
+{return StepSourceShooter33Timeline41(kind,t,events,speed,shootSpeed,dt,advanced,emissions,nullptr);}
 inline bool SourceShooter33ProjectileOrigin41(int from,uint16_t kind)
-{const auto*p=from>=0?FindSourceShooter33Profile41(uint16_t(from)):nullptr;return p&&p->payload==kind;}
+{const auto*p=from>=0?FindSourceShooter33Profile41(uint16_t(from)):nullptr;return p&&(p->payload==kind||from==987&&kind==208);}
 inline int SourceShooter33Crack41(int hp,int maximum)
 {
  const float health=float(hp),max=float(maximum),upper=(max+max)/3.f,lower=max/3.f;

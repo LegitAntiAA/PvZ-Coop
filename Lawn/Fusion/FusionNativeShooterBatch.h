@@ -66,6 +66,10 @@ void NativeShooterBatchChomperSwallowed(Plant* plant);
 // this creates exactly one real projectile and never damages its source plant.
 bool LaunchNativePotatoPuff(Plant* plant,int damage);
 bool IsNativeShooterBatchProjectile(const Projectile* projectile);
+bool IsNativeSourceShadow210_41(const Projectile*); // Own SmoothTrack12 angular velocity; skip stock spin.
+Projectile* CreateNativeSourceShadow210_41(Plant*,float x,float y,float angle,float vx,float vy,float trackSpeed);
+Projectile* CreateNativeSourceColdSplit3_41(Plant*,uint16_t kind,int raw,float x,float y,float angle,uint8_t way);
+bool InvokeNativeSourceShooter33AnimShoot2_41(Plant*,Projectile*& returned);
 bool GetNativeShooterBatchProjectileCenter(const Projectile*,float& x,float& y);
 bool GetNativeShooterBatchProjectileRect(const Projectile*,Sexy::Rect& rect);
 bool MoveNativeShooterBatchProjectile(Projectile* projectile);

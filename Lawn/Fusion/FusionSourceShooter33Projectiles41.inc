@@ -51,9 +51,9 @@ Zombie*Shooter33TrackNearest41(Projectile*p)
 bool Shooter33Target41(const Projectile*p,Zombie*z)
 {
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
- if(!d||!z||z->mDead||!zd||z->mBoard!=p->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie)return false;
+ if(!d||!z||z->mDead||!zd||z->mBoard!=p->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0)return false;
  const int status=GetNativeFusionZombieStatus(z);
- if(d->sourceMovingWay41==3)return p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z&&Shooter33TrackSearch41(z);
+ if(d->sourceMovingWay41==3)return p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z&&(ShooterGroup41Land(status)||status==10);
  if(z->mRow!=p->mRow&&zd->kind!=44&&zd->kind!=46)return false; // Actual SameRowOnly permits ZombieBoss subclasses.
  return ShooterGroup41Land(status)||(d->kind==2&&status==7); // PeaNut adds UnderWater, omits LifeOnly.
 }

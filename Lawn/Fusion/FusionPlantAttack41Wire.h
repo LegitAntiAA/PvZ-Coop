@@ -3,7 +3,7 @@
 namespace LawnFusion
 {
 // Finite append for the existing FNS Fields(IO,NativePlantData) codec.
-template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlantAttack41State& s)
+template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlantAttack41State& s,bool sourceShoot2=false)
 {
     uint8_t policy=uint8_t(s.policy);io.U8(policy);if constexpr(Reading)s.policy=SourcePlantAttack41Policy(policy);
     io.I32(s.baseDamage);io.I32(s.damage);
@@ -31,7 +31,7 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
     uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
     io.U8(phase);io.U32(t.loops);io.F32(t.seconds);
     io.Bool(t.shootQueued);io.Bool(t.nearZombie);io.Bool(t.shotConsumed);
-    if(s.policy==SourcePlantAttack41Policy::Thrower)io.Bool(t.shoot2Queued);
+    if(s.policy==SourcePlantAttack41Policy::Thrower||sourceShoot2)io.Bool(t.shoot2Queued);
     io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);
     if constexpr(Reading){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}
     io.F32(s.parent.dreamTime);io.I32(s.parent.onShootTimes);io.F32(s.parent.fastShootTimer);io.Bool(s.parent.fastShoot);

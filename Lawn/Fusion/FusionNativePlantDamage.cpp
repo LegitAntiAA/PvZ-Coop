@@ -3,6 +3,7 @@
 #include "FusionMiasmaCollision41.h"
 #include "FusionSourceCherryRunner41Rules.h"
 #include "FusionNativeFrozenPlant41.h"
+#include "FusionNativeNpcCherry41.h"
 #include "FusionNativeVisual.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionAnimation.h"
@@ -12,6 +13,7 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeShooterTiming.h"
+#include "FusionNativeShooter267.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeObstacle313.h"
 #include "FusionDrown343Rules.h"
@@ -204,12 +206,13 @@ bool CheckNativeFrozenPlant41Collision(Projectile* p) {
  const auto*d=GetNativeProjectileData(p);if(!p||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!d||!d->sourceRevision41)return false;
  const auto way=d->sourceMovingWay41;
  const bool sameRow=way==0||way==1||way==2||way==6||way==7||way==10||way==15;
- if(!sameRow&&way!=5&&way!=16)return false;
+ const bool npcCherryThrow=way==8&&IsNativeSourceNpcCherryClass41(p);
+ if(!sameRow&&!npcCherryThrow&&way!=5&&way!=16)return false;
  FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box)||!box.enabled||!box.nodeActive)return false;
  const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));
  std::array<MiasmaPoint41,4> bullet;
  for(unsigned i=0;i<4;++i)bullet[i]={p->mPosX+20+box.corners[i][0]*px,p->mPosY+p->mPosZ+20-box.corners[i][1]*py};
- GridItem*g=nullptr;while(p->mBoard->IterateGridItems(g))if(!g->mDead&&g->mGridItemType==GRIDITEM_FUSION_FREEZED&&(!sameRow||g->mGridY==p->mRow)){
+ GridItem*g=nullptr;while(p->mBoard->IterateGridItems(g))if(!g->mDead&&g->mGridItemType==GRIDITEM_FUSION_FREEZED&&(!(sameRow||npcCherryThrow)||g->mGridY==p->mRow)){
   const float x=g->mPosX+.0006259203f*px,y=g->mPosY-.51460497f*py,w=1.0536288f*px,h=1.2320547f*py;
   const std::array<MiasmaPoint41,4> ice={{{x-w*.5f,y-h*.5f},{x+w*.5f,y-h*.5f},{x+w*.5f,y+h*.5f},{x-w*.5f,y+h*.5f}}};
   if(SourceMine41PolygonsTouch(bullet,ice))return HitNativeFrozenPlant41(g,p);
@@ -221,6 +224,31 @@ void UpdateNativeFrozenPlant41(GridItem* g) {
  g->mFusionFrozen41.flash=(std::max)(0.f,g->mFusionFrozen41.flash-.02f);
 }
 
+bool ApplyNativeSourcePlantRealDamage41(Plant*p,int raw)
+{
+ if(!BoundPlantDamage41(p))return false;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+ // RealTakeDamage's Event14(real=true) precedes its HP subtraction. A
+ // subscriber may synchronously retire this object or replace the Board.
+ NativeSourcePlantHealthEvent41(p,raw,false,true);p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,raw);
+ NativePlantHealthChanged(p);p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ GetNativePlantData(p)->sourceDamage41.lastTakeDamageTime=0;
+ if(p->mPlantHealth<=0&&!TryNativeSourcePlantFatalHealthRescue41(p))p->Die(0);return true;
+}
+bool CanAddNativeSourcePlantFragile101_41(const Plant*p)
+{
+ const auto*d=GetNativePlantData(p);return BoundPlantDamage41(p)&&d&&FusionUsesSource41Plant(d->kind)&&
+  std::isfinite(d->sourceDamage41.effect101)&&std::isfinite(d->sourceDamage41.effect101+.03f);
+}
+bool AddNativeSourcePlantFragile101_41(Plant*p)
+{
+ if(!CanAddNativeSourcePlantFragile101_41(p))return false;auto&s=GetNativePlantData(p)->sourceDamage41;
+ // BombCherry's threshold chooses the increment; the effect constructor
+ // itself adds values and preserves max(new duration, prior duration).
+ const float increment=s.hasEffect101&&s.effect101>=3.f?0.f:.03f;
+ s.effect101=(s.hasEffect101?s.effect101:0.f)+increment;s.hasEffect101=true;
+ s.fragileRemaining101=(std::max)(15.f,s.fragileRemaining101);return true;
+}
 bool GrantNativeSourceIronCurtain41(Plant*p,float seconds)
 {if(!BoundPlantDamage41(p)||!std::isfinite(seconds)||seconds<0)return false;auto&timer=GetNativePlantData(p)->sourceDamage41.timers[3];timer=(std::max)(timer,seconds);return true;}
 
@@ -321,6 +349,10 @@ void UpdateNativePlantDamage41Timers(Plant* p)
     auto* data=GetNativePlantData(p);SourcePlantDamage41State next;bool expired=false;
     if(TryStepSourcePlantTimers41(data->sourceDamage41,.01f,next,expired))
         data->sourceDamage41=next;
+    if(data->sourceDamage41.hasEffect101&&data->sourceDamage41.fragileRemaining101>0){
+        auto&s=data->sourceDamage41;s.fragileRemaining101-=.01f;
+        if(s.fragileRemaining101<=0){s.fragileRemaining101=0;s.effect101=0;s.hasEffect101=false;}
+    }
     // A timed-effect writer also binds its renderer. Ordinary source births
     // have all eight timers zero, including IronCurtain's tint timer.
 }
