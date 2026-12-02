@@ -1,3 +1,4 @@
+#include "FusionNativeHypnoBite41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeReactive41.h"
@@ -57,7 +58,7 @@ Availability Preview(const Plant* p,int slot,FusionMoneyActionQuote& quote)
     if(!quote.upgrade){
         const bool source=FusionUsesSource41Plant(d->kind);
         const bool cooldown=source&&(d->kind==1188||d->kind==1252)?d->sourceSkillRemaining41>0:
-            source&&(d->kind==1285||d->kind==1368)?!NativeSourcePlantFlashSkillReady41(p):p->mEatenFlashCountdown>0;
+            source&&(d->kind==1285||d->kind==1368||d->kind==1450)?!NativeSourcePlantFlashSkillReady41(p):p->mEatenFlashCountdown>0;
         if(cooldown)return Availability::Cooldown;
     }
     if(c->money<quote.fee)return Availability::Funds;
@@ -89,6 +90,7 @@ bool Skill(Plant* p)
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1252)return TryActivateNativeSourceBombSkill41(p);
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1368)return TryActivateNativeSourceGoldIce41(p);
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1285)return TryNativeSourceGoldNutSkill41(p);
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1450)return TryNativeSourceMoneyHypnoSkill41(p);
     if(p->mEatenFlashCountdown>0)return false;
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1447)return TryActivateNativeSourceProducer41(p);
     if(d->kind==1188||d->kind==1137)return TryActivateNativeEconomySkill(p);
@@ -126,6 +128,14 @@ void OtherSkill(Plant* original,bool upgradedPot)
         if(p==original||!Living(p))continue;
         const auto* d=GetNativePlantData(p);if(!d)continue;
         const bool sameCell=p->mPlantCol==original->mPlantCol&&p->mRow==original->mRow;
+        if(!sunflower&&!upgradedPot&&FusionUsesSource41Plant(1450)&&(source->kind==1450||d->kind==1450))
+        {
+            int originalFee=0,recipientFee=0;
+            if(GoldPot(p)&&TryGetFusionMoneySkillFee(source->kind,originalFee)&&
+                TryGetFusionMoneySkillFee(d->kind,recipientFee)&&recipientFee<=originalFee)
+                ids.push_back(p->mBoard->mPlants.DataArrayGetID(p));
+            continue;
+        }
         if(sunflower?sameCell:upgradedPot?(sameCell&&(d->kind==1135||d->kind==1139||d->kind==1142)):
             (GoldPot(p)&&(d->kind==1135||d->kind==1146))) ids.push_back(p->mBoard->mPlants.DataArrayGetID(p));
     }
@@ -167,7 +177,9 @@ bool TryNativeMoneyPlantAction(Plant* p,int slot)
         const bool emitted=EmitNativeSunBatch(result,sunCount,false);
         TOD_ASSERT(emitted); // Same admitted gameplay gate and whole callback capacity were reserved above.
     }
-    OtherSkill(result,upgrade&&next==1137);
+    // Source Money upgrade invokes the fresh1450 SuperSkill and UsedEvent,
+    // then returns; only its later paid skill enters OtherSuperSkill.
+    if(!(upgrade&&next==1450&&FusionUsesSource41Plant(1450)))OtherSkill(result,upgrade&&next==1137);
     LawnNet::NetTrace("Fusion native Money action old=%u result=%u plant=%u fee=%d before=%d after=%d sunItems=%d upgrade=%d slot=%d tick=%d",
         beforeKind,GetNativePlantData(result)->kind,result->mNetId,fee,before,context->money,sunCount,upgrade?1:0,slot,p->mBoard->mMainCounter);
     return true;

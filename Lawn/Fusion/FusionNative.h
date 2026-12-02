@@ -1,6 +1,7 @@
 #include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionSourceCherryRunner41Rules.h"
 #include "FusionSourcePotExtra41Rules.h"
+#include "FusionSourceDelayedAction41Rules.h"
 #include "FusionProducerRules.h"
 #include "FusionSourceSpruce41Rules.h"
 #include "FusionAction267Rules.h"
@@ -182,6 +183,7 @@ struct NativePlantData
     float idleSeconds = 0.0f;
     float shootSeconds = -1.0f;
     float animationSpeed = 1.0f;
+    float sourceIceShroomAttackSpeed41=1.f; // Actual992 Animator attackSpeed, distinct from origin Speed.
     uint32_t instanceToken = 0; // Opaque host DataArray generation, not a local slot.
     uint32_t batchShotCount = 0; // Source successful-shot sequence, not an animation clock.
     uint16_t batchRageTicks = 0; // Snapshot mirror of the real Plant rage counter.
@@ -236,6 +238,8 @@ inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
     if(data.sourceCryo41<0||data.sourceCryo41>=100)return false;
+    if(!std::isfinite(data.sourceIceShroomAttackSpeed41)||data.sourceIceShroomAttackSpeed41<1.f||data.sourceIceShroomAttackSpeed41>3.f||
+       ((!FusionUsesSource41Plant(data.kind)||data.kind!=992)&&data.sourceIceShroomAttackSpeed41!=1.f))return false;
     if(!std::isfinite(data.sourceCurseValue41)||data.sourceCurseValue41<0)return false;
     if(!FusionUsesSource41Plant(data.kind)&&data.sourceDamage41.flashCountDown!=0)return false;
     return SourcePlantDamage41StateValid(data.sourceDamage41)&&(!data.sourceDamage41.ready||FusionUsesSource41Plant(data.kind));
@@ -282,6 +286,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==992)return neutral&&SourceReactive41ClockValid(992,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=50;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==977)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
     if(d.kind==1207)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100;
     if(FusionUsesSource41Plant(d.kind)&&SourceCherryRunner41Kind(d.kind))return neutral&&SourceCherryRunner41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
@@ -531,6 +536,7 @@ struct NativeContext
 {
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
     std::vector<uint32_t> sourcePlantListOrder41; // Actual host source-list insertion order; opaque UIDs are never sorted.
+    std::vector<SourceDelayedAction41> sourceDelayedActions41; // Host-only actual callbacks; Context lifetime, never snapshot/adoption.
     NativeContext();
     ~NativeContext();
     const uint64_t lifetimeSerial = 0; // Local Board lifetime; never FNS, save data or a simulation clock.

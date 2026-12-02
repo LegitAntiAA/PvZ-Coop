@@ -5,8 +5,17 @@ namespace LawnFusion
 {
 // HOST AI only. Context key is LOCAL full generation; context owns epoch.
 // No fields belong in FNS, animation sampling, or client simulation.
+struct NativeEternal41Contact
+{
+ uint32_t uid=0,token=0;uint16_t net=0,kind=0;int64_t collider=0;bool zombie=false;
+ bool operator==(const NativeEternal41Contact&)const=default;
+};
 struct NativeNextZombie343State
 {
+    std::vector<NativeEternal41Contact> eternalQueue41; // HOST ONLY actual332 Queue<Plant> generations, max4.
+    float eternalStartX41=0,eternalStartY41=0,eternalTargetX41=0,eternalTargetY41=0,eternalTimer41=0;
+    int eternalRemaining41=0,eternalMoveTick41=-1;bool eternalBetween41=false,eternalAlternate41=true;
+    std::vector<NativeEternal41Contact> eternalContacts41; // HOST ONLY actual component Enter/Exit generations.
     float projectileHeldVx60=0,projectileHeldVy60=0;int projectileTick60=-1;
     float submarineVelocityX41=0;
     uint32_t jacksonChildren41[8]{};bool jacksonMoonWalkFinished41=false;

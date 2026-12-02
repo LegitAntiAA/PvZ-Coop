@@ -1,0 +1,22 @@
+// Actual source332 EternalZombie_c controller and genuine EnterMoving/Moving bool contract.
+static const FusionSourceGraph313Condition eternal332_cond0[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,1,0.0f}};
+static const FusionSourceGraph313Condition eternal332_cond1[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::QuickMove,1,0.0f}};
+static const FusionSourceGraph313Edge eternal332_edges2[]={{2,0.25f,0.0f,0.75f,false,true,true,eternal332_cond0,2},{4,0.25f,0.0f,0.875f,false,true,true,eternal332_cond1,2}};
+static const FusionSourceGraph313Condition eternal332_cond3[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,2,0.0f}};
+static const FusionSourceGraph313Condition eternal332_cond4[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::QuickMove,1,0.0f}};
+static const FusionSourceGraph313Edge eternal332_edges5[]={{1,0.25f,0.0f,0.75f,false,true,true,eternal332_cond3,2},{4,0.25f,0.0f,0.75f,false,true,true,eternal332_cond4,2}};
+static const FusionSourceGraph313Marker eternal332_markers2[]={{0.65f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Marker eternal332_markers3[]={{1.5f,FusionSourceGraph313Event::Destroy,0}};
+static const FusionSourceGraph313Edge eternal332_edges6[]={{5,0.0f,0.0f,1.0f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker eternal332_markers4[]={{0.7f,FusionSourceGraph313Event::EternalEnterMoving41,0}};
+static const FusionSourceGraph313Condition eternal332_cond7[]={{FusionSourceGraph313Param::Moving41,2,0.0f}};
+static const FusionSourceGraph313Edge eternal332_edges8[]={{1,0.0f,0.0f,0.78571427f,false,true,true,eternal332_cond7,1}};
+static const uint8_t eternal332_layer0[]={0,1,2,3,4,5};
+static const FusionSourceGraph313Condition eternal332_cond9[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge eternal332_edges10[]={{3,0.25f,0.0f,0.75f,false,true,true,eternal332_cond9,1}};
+static const uint8_t eternal332_layer1[]={6,7};
+static const FusionSourceGraph313Condition eternal332_cond11[]={{FusionSourceGraph313Param::Shake,1,0.0f}};
+static const FusionSourceGraph313Edge eternal332_edges12[]={{7,0.024108723f,0.0f,0.7500002f,false,true,true,eternal332_cond11,1}};
+static const FusionSourceGraph313State eternal332_states[]={{"idle","anim_walk",2.0f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",2.0f,1.0f,true,1,false,eternal332_edges2,2,nullptr,0,-1},{"attack","anim_eat",1.0f,0.5f,true,1,false,eternal332_edges5,2,eternal332_markers2,1,-1},{"die","anim_death",1.5f,2.2f,false,1,false,nullptr,0,eternal332_markers3,1,-1},{"skill","anim_walk",0.8333333f,1.0f,false,1,false,eternal332_edges6,1,eternal332_markers4,1,-1},{"skilling","anim_walk",0.5f,1.0f,true,0,false,eternal332_edges8,1,nullptr,0,-1},{"New State","anim_walk",1.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shake","anim_walk",0.18333334f,1.0f,true,1,false,nullptr,0,nullptr,0,-1}};
+static const FusionSourceGraph313Layer eternal332_layers[]={{0,eternal332_layer0,6,eternal332_edges10,1,false},{6,eternal332_layer1,2,eternal332_edges12,1,true}};
+static const FusionSourceGraph313 eternal332={332,eternal332_states,8,eternal332_layers,2};

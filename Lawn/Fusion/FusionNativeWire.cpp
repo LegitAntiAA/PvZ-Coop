@@ -151,7 +151,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.Bool(sniper.ready);io.Bool(sniper.crosshair);io.F32(sniper.countdown);io.F32(sniper.angleDegrees);io.F32(sniper.crosshairX);io.F32(sniper.crosshairY);io.I32(sniper.shots);io.I32(sniper.crosshairOrder);
     io.F32(sniper.parent.dreamTime);io.I32(sniper.parent.onShootTimes);io.F32(sniper.parent.fastShootTimer);io.Bool(sniper.parent.fastShoot);
     if(!SourceSniper41StateValid(sniper))io.valid=false;
-    io.F32(v.idleSeconds); io.F32(v.shootSeconds); io.F32(v.animationSpeed);
+    io.F32(v.idleSeconds); io.F32(v.shootSeconds); io.F32(v.animationSpeed);io.F32(v.sourceIceShroomAttackSpeed41);
     io.U32(v.instanceToken);
     io.U32(v.batchShotCount); io.U16(v.batchRageTicks); io.U16(v.batchBagCount); io.U8(v.batchMode);
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
@@ -741,6 +741,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if (v.kind == 1012 || v.kind==1129 || v.kind==1147 || v.kind==1164 || FindFusionStrongChomperProfile(v.kind) || FusionDefenderHasDamageStages(v.kind) || IsFusionAction266Rock(v.kind) || v.kind == 29 ? v.damageStage > 2 : v.damageStage != 0) return false;
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1188){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1368){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.waterTargetId||v.waterTargetToken||!SourceGoldIce41PhaseValid(v.batchMode,v.batchShotCount,v.shootSeconds))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==992){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||!SourceUltimateIce41PhaseValid(v.batchMode,v.batchShotCount,v.batchBagCount,v.shootSeconds,v.sourceIceShroomAttackSpeed41)||bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==977){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount>=500||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1212){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1196){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||(v.batchMode!=0&&v.batchMode!=17))return false;continue;}

@@ -1,6 +1,7 @@
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
 #include "Fusion/FusionNativeReactive41.h"
+#include "Fusion/FusionNativeHypnoBite41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeDefender.h"
 #include "Fusion/FusionNativeShooterTiming.h"
@@ -6710,6 +6711,7 @@ void Board::UpdateGameObjects()
     LawnFusion::UpdateNativePlantDisables363(this);
     LawnFusion::UpdateNativeFurnaceAwards41(this,.01f);
     LawnFusion::UpdateNativeSourcePotBuffs41(this);
+    LawnFusion::UpdateNativeSourceDelayedActions41(this);
     LawnFusion::UpdateNativeTravelBuffCooldown369(this);
     mark377(0);
 	Plant* aPlant = nullptr;

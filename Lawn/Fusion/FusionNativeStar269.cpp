@@ -336,6 +336,12 @@ bool EmitNativeSourceFumeStars41(Board*b,int row,int order,float x,float y,int r
  constexpr float degrees[]={30,-30,90,-90,180};
  return EmitSourceStarFan41(b,row,order,x,y,raw,report,degrees,4);
 }
+bool EmitNativeSourceHypnoStars41(Board*b,int row,int order,float x,float y,int raw,uint8_t volley)
+{
+ if(volley>=60||!FusionUsesSource41Plant(1365)||!b||b->mProjectiles.mMaxSize-b->mProjectiles.mSize<5)return false;
+ const float degrees[]={20.f*float(volley),20.f*float(volley+3),20.f*float(volley+6),20.f*float(volley+9),20.f*float(volley+12)};
+ return EmitSourceStarFan41(b,row,order,x,y,raw,1365,degrees,5); // All five actual MoveWay5.
+}
 // StarSniper.AttackZombie6228F0: Internal_FromEulerRad receives
 // angle*pi/180 once, followed by local Translate(3,0,0).
 bool EmitNativeSourceSniperStars41(Plant* p,int row,int order,float x,float y,int raw,uint32_t targetUid)

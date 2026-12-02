@@ -14,6 +14,7 @@ bool CanReboundNativeSnowShield50(Zombie*,std::string*error=nullptr);
 bool ReboundNativeSnowShield50(Zombie*);
 bool FallNativeSnowShield50(Zombie*);
 bool DestroyNativeLevitation41(Zombie*);
+bool NativeEternal332OwnsRootMove41(const Zombie*);
 bool CanShootNativeSuperLevitation236(Zombie*,std::string* error=nullptr);
 bool ShootNativeSuperLevitation236(Zombie*);
 bool ApplyNativeSnowShield50Armor(Zombie*,int damage,int&remaining);

@@ -36,6 +36,7 @@
 #include "Net/NetCommon.h"
 #include "Fusion/FusionPotatoRules.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativeHypnoBite41.h"
 #include "Fusion/FusionNativeGarlic.h"
 #include "Fusion/FusionNativePlantDisable363.h"
 #include "Fusion/FusionNativeVisual.h"
@@ -3210,6 +3211,12 @@ void Plant::UpdateAbilities()
 {
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
+
+    if (LawnFusion::NativeSourceHypnoBite41OwnsReaction(this))
+    {
+        LawnFusion::UpdateNativePlant(this);
+        return;
+    }
 
     if (LawnFusion::IsNativeSourceCherryRunner41(this))
     {

@@ -304,6 +304,10 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1450,"plant-source41-1450","portrait-source41-1450"},
+PlantPackage{1449,"plant-source41-1449","portrait-source41-1449"},
+PlantPackage{1365,"plant-source41-1365","portrait-source41-1365"},
+PlantPackage{992,"plant-source41-992","portrait-source41-992"},
 PlantPackage{977,"plant-source41-977","portrait-source41-977"},
 PlantPackage{1212,"plant-source41-1212","portrait-source41-1212"},
 PlantPackage{1406,"plant-source41-1406","portrait-source41-1406"},
@@ -2592,7 +2596,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         }
         options = &layeredOptions;
     }
-    if(IsNativeWater268ImplementedKind(data->kind)||data->kind==915||data->kind==1177||data->kind==1122||IsNativeSourceCherryRunner41(plant))
+    if(IsNativeWater268ImplementedKind(data->kind)||data->kind==915||data->kind==1177||data->kind==1122||IsNativeSourceCherryRunner41(plant)||(data->kind==992&&FusionUsesSource41Plant(992)))
     {
         batchOptions=*options;
         const char* state=nullptr;float seconds=0;
@@ -2607,6 +2611,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==252)batchOptions.extraStates.push_back({"water",loopSeconds("water"),1});
         if(data->kind==1069||data->kind==1122)batchOptions.extraStates.push_back({"fire",loopSeconds("fire"),1});
         if(IsNativeSourceCherryRunner41(plant)){baseState="idle";baseSeconds=data->idleSeconds;actionState=nullptr;actionSeconds=-1;batchOptions.extraStates.push_back({"fire",loopSeconds("fire"),1,1.f});}
+        if(data->kind==992&&FusionUsesSource41Plant(992)){baseState="idle";baseSeconds=data->idleSeconds;actionState=nullptr;actionSeconds=-1;if(data->batchMode)batchOptions.extraStates.push_back({"attack",data->shootSeconds,1,1.f});}
         if(data->kind==1177)batchOptions.extraStates.push_back({"leaves",loopSeconds("leaves"),2});
         if(GetNativeCannon268SubVisualPose(plant,state,seconds))batchOptions.extraStates.push_back({state,seconds,1});
         if(GetNativeShulk268HeadVisualPose(plant,state,seconds))

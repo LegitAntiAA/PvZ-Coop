@@ -1,6 +1,7 @@
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
 #include "FusionNativeZombieVisual.h"
+#include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeWater268.h"
 #include "FusionSourceNpc41Visual.h"
 #include "FusionNativeFlag41.h"
@@ -86,6 +87,8 @@ const char* CohortPrefab316(uint16_t kind)
     case 245:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MachineLevatation.prefab":nullptr;
     case 236:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperLevatation.prefab":nullptr;
     case 330:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_a.prefab":nullptr;
+    case 331:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_b.prefab":nullptr;
+    case 332:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_c.prefab":nullptr;
     case 50:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowShieldZombie.prefab":nullptr;
     case 61:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballDolphin.prefab":nullptr;
     case 134:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TallNutFootballDolphin.prefab":nullptr;
@@ -568,6 +571,8 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {245,"3f81cc2bbbaad4410ac50d8362a4be1f50613146d6d31ea68d3ba5af4f890847",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {236,"cdfcb7b6fd7f0b978e1e735ea0702b77cf51300d6bae428d2b958b7ea6c41380",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
     {330,"2578513e2b8dbbd872c4aaa5c81e48af7362399fec8c7d6f20fa7ea2f5b016c7",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
+    {331,"38565124c7a8ab76e1913189866b7800524353248af5283a08d8c61d77d16464",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
+    {332,"13de7abfeee80c6a0a4344c4ceeba61a7863b4022714a0d08f82feca6f35eb7a",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
@@ -637,6 +642,13 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
     if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
         package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
         throw std::runtime_error("source41 NPC complete source model differs");
+    if(kind==332)
+    {
+        size_t trails=0;for(const auto& item:package.at("nonRenderingComponents"))if(item.at("typeId")==96)++trails;
+        if(profile->unbound||!profile->cosmeticParticlesDeferred||trails!=1||package.at("nodes").size()!=29||package.at("sprites").size()!=22)
+            throw std::runtime_error("Eternal332 exact source TrailRenderer cosmetic scope differs");
+        return; // Own raw TrailRenderer96 retained; SpriteRenderer body and physics are sampled normally.
+    }
     if(kind==236)
     {
         if(profile->unbound||!profile->sourceBindingsDeferred||!profile->cosmeticParticlesDeferred||package.at("nodes").size()!=30||package.at("sprites").size()!=23)
@@ -3242,7 +3254,7 @@ bool NativeZombieVisuals::Box313(const Zombie* zombie,FusionAnimationBoxCollider
     if(root&&pending.enabled&&pending.nodeActive&&(!std::isfinite(zombie->mScaleZombie)||zombie->mScaleZombie<=0||!std::isfinite(x)||!std::isfinite(y)))return false;
     result=pending;if(root){*rootX=x;*rootY=y;}return true;
 }
-bool NativeZombieVisuals::MiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint41,8>& points,uint8_t& count,bool& active) const
+bool NativeZombieVisuals::MiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint41,8>& points,uint8_t& count,bool& active,bool sourceColOnly) const
 {
     points={};count=0;active=false;
     const auto* data=GetNativeSourceZombieData(zombie);
@@ -3290,7 +3302,7 @@ bool NativeZombieVisuals::MiasmaRootCollider41(const Zombie* zombie,std::array<M
         if(!std::isfinite(pending[i].x)||!std::isfinite(pending[i].y))return false;
     }
     points=pending;count=uint8_t(shape.size());
-    active=query.nodeActive&&pose.collider&&GetNativeFusionZombieStatus(zombie)!=1&&
+    active=query.nodeActive&&pose.collider&&(sourceColOnly?!NativeSourceDeathIgnoresGarlic313(zombie):GetNativeFusionZombieStatus(zombie)!=1)&&
         (!model.miasmaAnimatedBox41||(query.collider.enabled&&query.collider.nodeActive));
     return true;
 }
@@ -3412,6 +3424,17 @@ bool QueryNativeMiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint
     const auto* context=zombie?GetNativeContext(zombie->mBoard):nullptr;
     const bool result=context&&context->zombieVisuals&&context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active);
     if(result&&NativeWater268ZombieCaptured(zombie))active=false;return result;
+}
+bool QueryNativeSourceZombieColCenter41(const Zombie* zombie,float& x,float& y,bool& active)
+{
+    x=y=0;active=false;
+    if(!zombie||!zombie->mApp||zombie->mApp->NetIsClient())return false;
+    const auto* context=GetNativeContext(zombie->mBoard);
+    std::array<MiasmaPoint41,8> points{};uint8_t count=0;
+    if(!context||!context->zombieVisuals||!context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active,true)||!count)return false;
+    float left=points[0].x,right=left,top=points[0].y,bottom=top;
+    for(uint8_t i=1;i<count;++i){left=(std::min)(left,points[i].x);right=(std::max)(right,points[i].x);top=(std::min)(top,points[i].y);bottom=(std::max)(bottom,points[i].y);}
+    x=(left+right)*.5f;y=(top+bottom)*.5f;return std::isfinite(x)&&std::isfinite(y);
 }
 bool GetNativeSourceZombieMatrix313(const Zombie* zombie,const char* path,std::array<float,6>& result)
 {

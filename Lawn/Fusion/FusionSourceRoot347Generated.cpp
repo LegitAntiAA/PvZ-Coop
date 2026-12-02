@@ -69,8 +69,20 @@ static const Key levitation236_root1[]={{0.0,0.074,0.0,-0.816},{1.0,-0.742,-0.81
 static const Key levitation236_root2[]={{0.0,0.148,0.0,0.0},{1.0,-1.778,2.3841858e-07,0.0}};
 static const Key eternal330_root1[]={{0.0,3.988604,0.0,-1.4871169},{2.0,1.0143702,-1.4871174,0.0}};
 static const Key eternal330_root2[]={{0.5833333,-13.399707,0.0,0.0},{1.0,-21.664946,-6.8254093e-07,0.0}};
+static const Key eternal331_root1[]={{0.0,3.988604,0.0,-1.4871169},{2.0,1.0143702,-1.4871174,0.0}};
+static const Key eternal331_root2[]={{0.5833333,-13.399707,0.0,0.0},{1.0,-21.664946,-6.8254093e-07,0.0}};
+static const Key eternal332_root1[]={{0.0,3.988604,0.0,-1.4871169},{2.0,1.0143702,-1.4871174,0.0}};
+static const Key eternal332_root4[]={{0.0,4.6585894,0.0,0.0},{0.8333333,4.6585894,0.0,0.0}};
+static const Key eternal332_root5[]={{0.0,4.6585894,0.0,0.0},{0.5,4.6585894,0.0,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 84993:c={eternal332_root1,2,0.31941,2.0,true};return true;
+case 84996:c={eternal332_root4,2,0.31941,0.8333333,false};return true;
+case 84997:c={eternal332_root5,2,0.31941,0.5,true};return true;
+
+case 84737:c={eternal331_root1,2,0.31941,2.0,true};return true;
+case 84738:c={eternal331_root2,2,0.31941,1.1666666,false};return true;
+
 case 84481:c={eternal330_root1,2,0.31941,2.0,true};return true;
 case 84482:c={eternal330_root2,2,0.31941,1.1666666,false};return true;
 

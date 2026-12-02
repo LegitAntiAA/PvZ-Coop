@@ -42,7 +42,7 @@ public:
     bool CanQueryRoot(uint16_t kind) const;
     bool SupportsSmall41(uint16_t kind) const;
     bool Box313(const Zombie*,FusionAnimationBoxCollider303&,float* rootX=nullptr,float* rootY=nullptr) const;
-    bool MiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>&,uint8_t&,bool&) const;
+    bool MiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>&,uint8_t&,bool&,bool sourceColOnly=false) const;
     bool Matrix313(const Zombie*,const char*,std::array<float,6>&) const;
 
 private:
@@ -75,6 +75,9 @@ bool GetNativeSourceZombieBody313(const Zombie*,FusionAnimationBoxCollider303&,f
 // Complete source node transform composed once into Board pixels, [a,b,c,d,x,y].
 // Local UID and opaque host token remain outside presentation calculations.
 bool QueryNativeMiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>& boardPoints,uint8_t& count,bool& active);
+// Host read of the actual source Zombie.col bounds: no HP/team/status filter.
+// Active follows sampled collider/node state and genuine BaseDie destruction.
+bool QueryNativeSourceZombieColCenter41(const Zombie*,float& x,float& y,bool& active);
 bool GetNativeSourceZombieMatrix313(const Zombie*,const char* nodePath,std::array<float,6>&);
 }
 

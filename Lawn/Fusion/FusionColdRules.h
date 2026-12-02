@@ -20,10 +20,10 @@ struct FusionColdState
     int level = 0, threshold = 100, chilledTicks = 0, frozenTicks = 0;
 };
 enum class FusionColdSimulation : uint8_t { Reference231=0, Source41=1 };
-// IceCherry invokes actual SetFreeze(10), which invokes SetCold(time+10).
+// UltimateIceShroom invokes SetFreeze(10*a), a capped3; SetCold(time+10).
 // Reference231 retains its established500/1500 validation domain.
-constexpr int FusionColdFreezeLimit(FusionColdSimulation s){return s==FusionColdSimulation::Source41?1000:kFusionColdMaximumFreezeTicks;}
-constexpr int FusionColdSlowLimit(FusionColdSimulation s){return s==FusionColdSimulation::Source41?2000:kFusionColdMaximumSlowTicks;}
+constexpr int FusionColdFreezeLimit(FusionColdSimulation s){return s==FusionColdSimulation::Source41?3000:kFusionColdMaximumFreezeTicks;}
+constexpr int FusionColdSlowLimit(FusionColdSimulation s){return s==FusionColdSimulation::Source41?4000:kFusionColdMaximumSlowTicks;}
 // Per-target virtual callback policy. Levels/force are transient call arguments,
 // distinct from the accumulated FusionColdState.level serialized on the actor.
 struct FusionColdPolicy

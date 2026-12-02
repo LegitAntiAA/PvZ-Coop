@@ -1,5 +1,6 @@
 #include "FusionNativeZombies.h"
 #include "FusionNativeEatEffect41.h"
+#include "FusionNativeHypnoBite41.h"
 #include "FusionEatEffect41Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeAction266.h"
@@ -140,9 +141,11 @@ NativeSourceEatResult41 Garlic(const Pair& p,int& damage,bool poisonApplied)
 }
 }
 bool NativeSourceEatEffect41OwnsReaction(Zombie* z,Plant* p)
-{Pair pair;SourceEatReaction41 reaction;return Prepare(z,p,pair,reaction);}
+{if(NativeSourceHypnoBite41OwnsReaction(p))return true;Pair pair;SourceEatReaction41 reaction;return Prepare(z,p,pair,reaction);}
 NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& damage)
 {
+    const auto custom=ApplyNativeSourceHypnoBite41(z,p);
+    if(custom!=NativeSourceEatResult41::Unbound)return custom;
     Pair pair;SourceEatReaction41 reaction;
     if(!Prepare(z,p,pair,reaction))return NativeSourceEatResult41::Unbound;
     switch(reaction)

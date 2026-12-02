@@ -16,8 +16,8 @@ bool Conditions(const FusionSourceGraph313Edge& e,const FusionSourceGraph313Para
         const auto& c=e.conditions[i];bool yes=false;
         if(c.parameter==FusionSourceGraph313Param::Speed||c.parameter==FusionSourceGraph313Param::JumpSpeed)
         {const float value=c.parameter==FusionSourceGraph313Param::Speed?p.speed:p.jumpSpeed;if(c.mode==3)yes=value>c.threshold;else if(c.mode==4)yes=value<c.threshold;else return false;}
-        else if(c.parameter==FusionSourceGraph313Param::Attacking||c.parameter==FusionSourceGraph313Param::Shooting||c.parameter==FusionSourceGraph313Param::Wait)
-        {const bool value=c.parameter==FusionSourceGraph313Param::Attacking?p.attacking:c.parameter==FusionSourceGraph313Param::Shooting?p.shooting:p.wait;if(c.mode==1)yes=value;else if(c.mode==2)yes=!value;else return false;}
+        else if(c.parameter==FusionSourceGraph313Param::Attacking||c.parameter==FusionSourceGraph313Param::Shooting||c.parameter==FusionSourceGraph313Param::Wait||c.parameter==FusionSourceGraph313Param::Moving41)
+        {const bool value=c.parameter==FusionSourceGraph313Param::Moving41?p.moving:c.parameter==FusionSourceGraph313Param::Attacking?p.attacking:c.parameter==FusionSourceGraph313Param::Shooting?p.shooting:p.wait;if(c.mode==1)yes=value;else if(c.mode==2)yes=!value;else return false;}
         else
         {if(c.mode!=1)return false;const uint64_t bit=FusionSourceGraph313Trigger(c.parameter);yes=(p.triggers&bit)!=0;triggers|=bit;}
         if(!yes)return false;

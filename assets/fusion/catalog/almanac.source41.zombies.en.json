@@ -1555,6 +1555,22 @@
       "info": "A reanimated spirit that explodes upon death, harming all green life in its wake.\n\n<color=black>Damage: </color><color=#4B0082>250 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> When killed by damage, deals 125 damage to all plants in a 3×3 area.</color>",
       "cost": "",
       "sourceFieldsSha256": "1da166bbddf9f020cee745d70c843c78c0370a3e39166ffa3c08772ac95a5d6a"
+    },
+    {
+      "id": 331,
+      "name": "Immortal Wraith",
+      "introduce": "<align=left><color=black>The night wraith soared, scattering all allies. Two plants stood in its path. Enraged, it struck — one fell, and the other tried to resist. The wraith burst forward, piercing both, and finished them off with brutal strikes. Brave they were, but both perished in an instant. What more could they do? Laughable.</color>",
+      "info": "A phantasmal spectre that cuts through barriers with ghostly force.\n\n<color=black>Damage: </color><color=#4B0082>500 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 2 Evolved Zombie.\n<color=black>•</color> Every 4-8 seconds, dashes forward for up to 2 tiles, ignoring plants and dealing damage.\n<color=black>•</color> When killed by damage, deals 250 damage to all plants in a 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5dad38fcd3ce0ea47a258a44ad7ec72ff43bb504a544de8bc5d025ff1eaf6e63"
+    },
+    {
+      "id": 332,
+      "name": "Eternal Wraith",
+      "introduce": "<align=left><color=black>Li Chi-hsing, a native of Fengdu, once said as a boy, \"I can see a jade seal there — it belongs to my family.\" Everyone laughed. At 24, amid famine, he rose in rebellion and declared himself king of Fengdu. When he received the jade seal, it scorched his face. The next year brought another famine. He was ousted, barely escaping with his life. His tongue wounded by the seal, when asked his name, he could only mumble: \"I'm Li..ch..\"</color>",
+      "info": "A wraith that phases through plants and strikes with imperial wrath.\n\n<color=black>Damage: </color><color=#4B0082>300/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> On the right side of the lawn, every 4-8 seconds, phases through up to 4 tiles ignoring plants, reaching as far into the row as possible and dealing damage along the way. If no bypassable plants are present, dashes forward 1 tile instead.\n<color=black>•</color> On the left side, attempting to phase disables this skill.\n<color=black>•</color> When killed by damage, deals 500 damage to all plants in a 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ebf2adc0716d777e2ae1d1f52159bfcf2aed48e7cf8a803abed77e8d5b0f85c5"
     }
   ]
 }

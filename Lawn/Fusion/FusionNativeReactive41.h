@@ -2,6 +2,8 @@
 #include "FusionSourceReactive41Rules.h"
 class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
+struct NativePlantData;
+void CaptureNativeSourceUltimateIceTarget41(const Plant*,NativePlantData&);
 void InitializeNativeSourceCrater41(GridItem*,float x,float y);
 bool SetNativeSourceCraterEmbered41(Board*,int column,int row,bool value=true);
 void UpdateNativeSourceCrater41(GridItem*);

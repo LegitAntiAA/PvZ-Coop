@@ -52,6 +52,7 @@
 #include "FusionNativeSnowGun363.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionMiasmaCollision41.h"
+#include "FusionGeneratedKernel41Rules.h"
 #include <string_view>
 namespace LawnFusion
 {
@@ -126,6 +127,8 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeLevitation41.inc"
 #include "FusionNativeSuperLevitation236.inc"
 #include "FusionNativeEternal41.inc"
+#include "FusionNativeEternal331.inc"
+#include "FusionNativeEternal332.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -140,6 +143,8 @@ bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
  if(kind==50&&(!EnsureNativeSnowBall363Resources(b,e)||!LawnNet::NetSourceSound284Ready(b->mApp,131)||!LawnNet::NetSourceSound284Ready(b->mApp,5)||!LawnNet::NetSourceSound284Ready(b->mApp,6)))return false;
+ if(kind==332&&(!EnsureNativeNpc41Effect(b,11,e)||!LawnNet::NetSourceSound284Ready(b->mApp,42)||!LawnNet::NetSourceSound284Ready(b->mApp,129)||!LawnNet::NetSourceSound284Ready(b->mApp,130)))return false;
+ if(kind==331&&!LawnNet::NetSourceSound284Ready(b->mApp,42))return false;
  if(FusionEternal41Kind(kind)&&(!EnsureNativeSourceEffect269(b,36,e)||!LawnNet::NetSourceSound284Ready(b->mApp,40)))return false;
  if(kind==236)for(uint16_t sound:{127,128})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
  if(FusionLevitationActive41Kind(kind)&&!EnsureNativeSourceEffect269(b,34,e))return false;
@@ -192,6 +197,8 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(kind==332){s.attributeCountdown=h.randomFloat(z->mBoard,4.4f,7.54f);auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;return true;}
+ if(kind==331){s.attributeCountdown=h.randomFloat(z->mBoard,4.4f,7.54f);auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;return true;}
  if(kind==330)return true;
  if(kind==236){s.sourceStatus=10;s.attributeCountdown=2.f;return true;}
  if(kind==245){s.sourceStatus=10;s.attributeCountdown=1.f;return true;}
@@ -232,6 +239,8 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==332)return UpdateEternal33241(z,s,h);
+ if(kind==331)return UpdateEternal33141(z,s,h);
  if(kind==330)return true; // Base Zombie update, contact, graph and body are the source contract.
  if(kind==236)return UpdateLevitation236(z,s,h);
  if(kind==245)return UpdateLevitation245(z,s);
@@ -423,6 +432,8 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
  if((kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(kind==332&&event==FusionSourceGraph313Event::EternalEnterMoving41)return Eternal332Enter41(z);
+ if(kind==331&&(event==FusionSourceGraph313Event::StartQuickMove||event==FusionSourceGraph313Event::QuickMoveOver))return Eternal331Event41(z,event);
  if(FusionEternal41Kind(kind)&&event==FusionSourceGraph313Event::Destroy)return DestroyEternal41(z);
  if(kind==236&&event==FusionSourceGraph313Event::Shoot)return ShootNativeSuperLevitation236(z);
  if(kind==50&&event==FusionSourceGraph313Event::AnimRebound)return ReboundNativeSnowShield50(z);

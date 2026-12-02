@@ -16,6 +16,7 @@ bool TryGetFusionMoneyUpgrade(uint16_t source,int goldCount,uint16_t& result,int
     uint16_t next=0xffff; int base=0;
     switch(source)
     {
+    case 1449: if(!FusionUsesSource41Plant(1450))return false;next=1450;base=1000;break; // Money.ctor/4C3D70.
     case 1284: if(!FusionUsesSource41Plant(1285))return false;next=1285;base=1000;break; // Source4C3D70; baseEBX1000.
     case 1134: next=1135; base=1000; break;
     case 1138: next=1139; base=2000; break;
@@ -38,7 +39,7 @@ bool TryGetFusionMoneyUpgrade(uint16_t source,int goldCount,uint16_t& result,int
 bool TryGetFusionMoneySkillFee(uint16_t kind,int& fee)
 {
     if((kind==1252||kind==1368)&&FusionUsesSource41Plant(kind)){fee=3000;return true;} // Actual Money.GetSuperSkillCost4C3D37.
-    if((kind==1285||kind==1447)&&FusionUsesSource41Plant(kind)){fee=1000;return true;} // Actual4C3C10→4C3D45.
+    if((kind==1285||kind==1447||kind==1450)&&FusionUsesSource41Plant(kind)){fee=1000;return true;} // Actual4C3C10→4C3D45.
     switch(kind)
     {
     case 916: case 923: case 934: case 1135: case 1146: case 1188: fee=1000; return true;

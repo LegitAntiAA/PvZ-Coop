@@ -174,6 +174,9 @@ struct NativeSourceZombieSpawnRequest
     uint16_t parentId=0;
     uint32_t parentToken=0;
 };
+// Same complete per-request resource/terrain/capacity guard as the factory,
+// before origin-speed RNG or allocation; does not reserve a future slot.
+bool CanSpawnNativeSourceZombie(Board*,const NativeSourceZombieSpawnRequest&);
 Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnRequest& request);
 Zombie* TrySpawnNativeAdventureWaveVariant(Board* board, int nativeType, int row, int wave, bool allowVehicle);
 int GetNativeSourceZombieCarrier(uint16_t kind);

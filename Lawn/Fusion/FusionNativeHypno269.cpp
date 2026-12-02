@@ -1,3 +1,11 @@
+#include "FusionNativeHypnoBite41.h"
+#include "FusionNativeCold.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeMoney.h"
+#include "FusionNativeStar269.h"
+#include "FusionNativeEffects269.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeHypno269.h"
@@ -296,4 +304,6 @@ bool HandleNativeHypno269ProjectileCollision(Projectile* p)
         if(NativeHypno269ProjectileCanHit(p,z)&&rect.Intersects(z->GetZombieRect())){ApplyNativeHypno269ProjectileImpact(p,z);break;}
     return true;
 }
+#include "FusionNativeHypnoBite41.inc"
+
 }

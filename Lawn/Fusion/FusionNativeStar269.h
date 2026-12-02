@@ -72,6 +72,7 @@ Zombie* FindNativeSourceStarTarget41(Plant*);
 bool EmitNativeSourceScaredyStar41(Plant*);
 bool EmitNativeSourceNutStars41(Board*,int row,int order,float x,float y,int raw);
 bool EmitNativeSourceFumeStars41(Board*,int row,int order,float x,float y,int raw,int report);
+bool EmitNativeSourceHypnoStars41(Board*,int row,int order,float x,float y,int raw,uint8_t volley);
 bool EmitNativeSourceSniperStars41(Plant*,int row,int order,float x,float y,int raw,uint32_t targetFullUid);
 bool IsNativeStar269Plant(const Plant*);
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant*);

@@ -1,3 +1,4 @@
+#include "FusionNativeHypnoBite41.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeReactive41.h"
@@ -116,6 +117,10 @@ void NativePlantInitializedController41(Plant* plant)
         else if(data->kind==974)InitializeNativeEquipmentPlant(plant);
         else if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(!InitializeNativeSourceProducer41(plant)&&!plant->mNetGhost&&!plant->mApp->NetIsClient())plant->Die(255);
+        return;
+    }
+    if(NativeSourceHypnoBite41OwnsReaction(plant)){
+        if(!InitializeNativeSourceHypnoBite41(plant)&&!plant->mNetGhost&&!plant->mApp->NetIsClient())plant->Die(255);
         return;
     }
     if(InitializeNativeSourceSpruce41(plant))return;
@@ -294,6 +299,7 @@ void UpdateNativePlant(Plant* plant)
 
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(UpdateNativeSourceHypnoBite41(plant))return;
     // Physics2D Enter continues when only the source Animator is disabled.
     if(const auto*d=GetNativePlantData(plant);d&&d->kind==1212&&FusionUsesSource41Plant(1212)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){

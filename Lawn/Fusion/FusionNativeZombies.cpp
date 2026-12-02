@@ -766,14 +766,15 @@ Zombie* TrySpawnNativeAdventureWaveVariant(Board* board, int nativeType, int row
     return zombie;
 }
 
-Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnRequest& request)
+bool CanSpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnRequest& request)
 {
     const auto kind=request.kind;const int row=request.row,fromWave=request.fromWave,preset=request.sourcePreset;
-    if(FusionUsesSource41Zombie(kind)&&!NativeSourceDamage41WorldSupported(board))return nullptr;
+    const bool sourceFriendly41=request.friendly&&FusionUsesSource41Zombie(kind);
+    if(FusionUsesSource41Zombie(kind)&&!NativeSourceDamage41WorldSupported(board))return false;
     // Snow data declares waterForm=Nothing. Preserve the bounded dry/roof
     // carrier route; source/model/PS/part capability activation is Root-owned.
     if(IsFusionSnowZombie41Kind(kind)&&(!FusionUsesSource41Zombie(kind)||!CurrentBoard(board)||
-        row<0||row>=GetNativeFusionRowCount(board)||board->mPlantRow[row]==PLANTROW_POOL))return nullptr;
+        row<0||row>=GetNativeFusionRowCount(board)||board->mPlantRow[row]==PLANTROW_POOL))return false;
     const bool waterFamily=FusionWaterZombie313Kind(kind),heavyFamily=NativeHeavyZombie313BKind(kind);
     const bool extendedFamily=FindFusionExtendedZombie313Profile(kind)!=nullptr;
     const bool bossFamily=FusionBoss361Kind(kind);
@@ -783,69 +784,69 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         board->mApp->mGameScene != SCENE_PLAYING || board->mPaused || row<0 || row>=GetNativeFusionRowCount(board) ||
         fromWave<0 || !board->RowCanHaveZombies(row) || board->mZombies.mSize>=board->mZombies.mMaxSize-1||
         (request.positioned&&!std::isfinite(request.shadowX))||bool(request.parentId)!=bool(request.parentToken)||
-        (request.dieWithParent&&!request.parentId)||((IsFusionSummon269Money(kind)||kind==60)&&request.friendly)||
+        (request.dieWithParent&&!request.parentId)||((IsFusionSummon269Money(kind)||kind==60)&&request.friendly&&!sourceFriendly41)||
         (profile->waterOnly&&board->mPlantRow[row]!=PLANTROW_POOL&&!UseNativeSourceDirect362(board)&&!request.friendly)||
-        ((kind==8||IsFusionSummon269Money(kind))&&board->mPlantRow[row]==PLANTROW_POOL)) return nullptr;
-    if(kind==313&&!FusionUsesSource41Zombie(60))return nullptr;
-    if(FusionUsesSource41Zombie(kind)&&IsFusionSummon269Money(kind)&&!EnsureNativeNpc41Effect(board,11))return nullptr;
+        ((kind==8||IsFusionSummon269Money(kind))&&board->mPlantRow[row]==PLANTROW_POOL&&!sourceFriendly41)) return false;
+    if(kind==313&&!FusionUsesSource41Zombie(60))return false;
+    if(FusionUsesSource41Zombie(kind)&&IsFusionSummon269Money(kind)&&!EnsureNativeNpc41Effect(board,11))return false;
     if(request.parentId)
     {
         auto* parent=board->mPlants.DataArrayTryToGet(request.parentToken);const auto* identity=GetNativePlantData(parent);
-        if(!parent||parent->mDead||parent->mNetId!=request.parentId||!identity||identity->instanceToken!=request.parentToken)return nullptr;
+        if(!parent||parent->mDead||parent->mNetId!=request.parentId||!identity||identity->instanceToken!=request.parentToken)return false;
     }
-    if(kind==111&&(request.withEffect||board->mPlantRow[row]==PLANTROW_POOL))
+    if(kind==111&&((request.withEffect&&!sourceFriendly41)||board->mPlantRow[row]==PLANTROW_POOL))
     {
         LawnNet::NetTrace("Fusion source111 spawn bounded refusal row=%d effect=%d reason=onlyGroundWithEffectFalseAdmitted",row,request.withEffect?1:0);
-        return nullptr;
+        return false;
     }
     if(FusionRandomZombie360Kind(kind))
     {
         const uint16_t one[]={kind};FusionSourceDeathBudget319 peak;std::string error;
         if(!IsNativeSourceWorld313(board)||board->mPlantRow[row]==PLANTROW_POOL||
            !EnsureNativeRandom360Resources(board,kind,&error)||!GetNativeSourceZombieBirthBudget319(board,one,peak,&error)||
-           !CanAllocateNativeSourceBudget319(board,peak,&error))return nullptr;
+           !CanAllocateNativeSourceBudget319(board,peak,&error))return false;
     }
     if(waterFamily)
     {
         std::string error;
         if(!CanSpawnNativeWaterZombie313(board,kind,row,request.friendly,&error))
-        {LawnNet::NetTrace("Fusion Water313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Water313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
         // Controlled dry-row creation is an admitted no-effect constructor;
         // effectful MC uses the initialized live actor's source transaction.
-        if(request.friendly&&request.withEffect&&FusionWaterZombie313SourceInWater(kind)&&board->mPlantRow[row]!=PLANTROW_POOL)return nullptr;
+        if(!sourceFriendly41&&request.friendly&&request.withEffect&&FusionWaterZombie313SourceInWater(kind)&&board->mPlantRow[row]!=PLANTROW_POOL)return false;
     }
     if(heavyFamily)
     {
         std::string error;
         if((board->mPlantRow[row]==PLANTROW_POOL&&!(FusionUsesSource41Zombie(kind)&&FusionBungeeShared41Kind(kind)))||!CanSpawnNativeHeavyZombie313B(board,kind,&error))
-        {LawnNet::NetTrace("Fusion Heavy313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Heavy313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
     }
-    if((FusionDriver363Kind(kind)&&board->mPlantRow[row]==PLANTROW_POOL)||(kind==222&&request.friendly))return nullptr;
+    if((FusionDriver363Kind(kind)&&board->mPlantRow[row]==PLANTROW_POOL)||(kind==222&&request.friendly))return false;
     if(extendedFamily)
     {
         std::string error;
         if(!CanSpawnNativeExtendedZombie313(board,kind,&error))
-        {LawnNet::NetTrace("Fusion Extended313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Extended313 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
     }
-    if(bossFamily){std::string why;if(!CanSpawnNativeBoss361Actor(board,kind,&why))return nullptr;}
+    if(bossFamily){std::string why;if(!CanSpawnNativeBoss361Actor(board,kind,&why))return false;}
     if(FusionJackbox300Kind(kind))
     {
         std::string error;
         if(!CanSpawnNativeJackbox309(board,kind,&error))
-        {LawnNet::NetTrace("Fusion Jackbox309 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Jackbox309 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
     }
     if(FusionJacksonFamily367Kind(kind))
     {
         std::string error;
         if(!CanSpawnNativeJackson291(board,kind,&error))
-        {LawnNet::NetTrace("Fusion Jackson291 spawn gated row=%d reason=%s",row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Jackson291 spawn gated row=%d reason=%s",row,error.c_str());return false;}
     }
-    if((kind==5||kind==9||FusionJacksonFamily367Kind(kind)||kind==109||kind==18||FusionSourceDriverA41Kind(kind)||kind==211||FusionJackbox300Kind(kind))&&!NativeSourceDryRow353(board,row))return nullptr;
+    if((kind==5||kind==9||FusionJacksonFamily367Kind(kind)||kind==109||kind==18||FusionSourceDriverA41Kind(kind)||kind==211||FusionJackbox300Kind(kind))&&!NativeSourceDryRow353(board,row))return false;
     if(kind==5||kind==9||((kind==242||SourceGatlingPaper41Kind(kind))&&FusionUsesSource41Zombie(kind)))
     {
         std::string error;
         if(!CanSpawnNativeGrassZombie284(board,kind,&error))
-        {LawnNet::NetTrace("Fusion source284 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion source284 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
     }
     if(FindFusionDayZombie273Profile(kind))
     {
@@ -853,30 +854,30 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         // authorize a spawn, a new terrain or an incomplete transitive child.
         std::string error;
         if(board->mPlantRow[row]==PLANTROW_POOL||!CanSpawnNativeDayZombie273(board,kind,&error))
-        {LawnNet::NetTrace("Fusion Day273 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Day273 spawn gated kind=%u row=%d reason=%s",kind,row,error.c_str());return false;}
     }
-    if((FusionSubmarine343Kind(kind)||FusionSourceDriverA41Kind(kind)||kind==18)&&!EnsureNativeSourceEffect269(board,FusionSubmarineA41Kind(kind)?34:FusionSubmarine343Kind(kind)?35:36))return nullptr;
+    if((FusionSubmarine343Kind(kind)||FusionSourceDriverA41Kind(kind)||kind==18)&&!EnsureNativeSourceEffect269(board,FusionSubmarineA41Kind(kind)?34:FusionSubmarine343Kind(kind)?35:36))return false;
     std::string resourceError;
-    if(kind==1&&!EnsureNativeFlag41Resources(board,&resourceError))return nullptr;
+    if(kind==1&&!EnsureNativeFlag41Resources(board,&resourceError))return false;
     if (!EnsureNativeSourceZombieVisuals(board,kind,&resourceError))
     {
         LawnNet::NetTrace("Fusion source Zombie resource rejected kind=%u reason=%s",kind,resourceError.c_str());
-        return nullptr;
+        return false;
     }
     const int nativeCarrier=GetNativeSourceZombieCarrier(kind);
     if(typed313||kind==1||kind==200||kind==211||FusionSubmarineA41Kind(kind)||FusionSourceDriverA41Kind(kind))
     {
         FusionSourceDeathBudget319 peak;const uint16_t batch[]={kind};
-        if(!GetNativeSourceZombieBirthBudget319(board,batch,peak,&resourceError))return nullptr;
-        if(typed313&&request.friendly&&request.withEffect)
+        if(!GetNativeSourceZombieBirthBudget319(board,batch,peak,&resourceError))return false;
+        if(typed313&&request.friendly&&request.withEffect&&!sourceFriendly41)
         {
             FusionSourceDeathBudget319 mc,combined;
             if(!NativeZombie313MindControlAllowed(kind,0,0)||!PrepareNativeSourceMindControl313(board,mc,&resourceError)||
-               !AddFusionSourceDeathBudget319(peak,mc,combined))return nullptr;
+               !AddFusionSourceDeathBudget319(peak,mc,combined))return false;
             peak=combined;
         }
         if(!CanAllocateNativeSourceBudget319(board,peak,&resourceError))
-        {LawnNet::NetTrace("Fusion Source313 allocation deferred kind=%u reason=%s",kind,resourceError.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion Source313 allocation deferred kind=%u reason=%s",kind,resourceError.c_str());return false;}
     }
     else if(IsNativeSourceWorld313(board)&&
         (nativeCarrier==ZOMBIE_NORMAL||nativeCarrier==ZOMBIE_TRAFFIC_CONE||nativeCarrier==ZOMBIE_PAIL||
@@ -887,8 +888,30 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         // covered factory must guard its peak before that initializer can run.
         const uint16_t batch[]={kind};
         if(!CanAllocateNativeSourceDayBatch274(board,batch,&resourceError))
-        {LawnNet::NetTrace("Fusion source Day allocation deferred kind=%u reason=%s",kind,resourceError.c_str());return nullptr;}
+        {LawnNet::NetTrace("Fusion source Day allocation deferred kind=%u reason=%s",kind,resourceError.c_str());return false;}
     }
+    if(sourceFriendly41&&request.withEffect)
+    {
+        // Actual constructor effect is cosmetic: no existing-victim MC,
+        // DropItem, status policy, count retirement or additional loot Coin.
+        FusionSourceDeathBudget319 birth,effect,combined;const uint16_t one[]={kind};
+        effect.reanimations=1;
+        if(!LawnNet::NetSourceSound284Ready(board->mApp,62)||!LawnNet::NetSourceSound284Ready(board->mApp,63)||
+            !EnsureNativeSourceAnimatedEffect313(board,20,&resourceError)||
+            !GetNativeSourceZombieBirthBudget319(board,one,birth,&resourceError)||
+            !AddFusionSourceDeathBudget319(birth,effect,combined)||!CanAllocateNativeSourceBudget319(board,combined,&resourceError))return false;
+    }
+    return true;
+}
+Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnRequest& request)
+{
+    if(!CanSpawnNativeSourceZombie(board,request))return nullptr;
+    const auto kind=request.kind;const int row=request.row,fromWave=request.fromWave,preset=request.sourcePreset;
+    const bool sourceFriendly41=request.friendly&&FusionUsesSource41Zombie(kind);
+    const bool waterFamily=FusionWaterZombie313Kind(kind),heavyFamily=NativeHeavyZombie313BKind(kind);
+    const bool extendedFamily=FindFusionExtendedZombie313Profile(kind)!=nullptr,bossFamily=FusionBoss361Kind(kind);
+    const bool typed313=waterFamily||heavyFamily||extendedFamily||bossFamily;
+    const auto* profile=FindFusionZombieProfile(kind);
     FusionZombieSpawn spawn;
     if (!TryPrepareFusionZombieSpawn(kind,preset,RandRangeFloat(kFusionZombieMinimumOriginSpeed,
         kFusionZombieMaximumOriginSpeed),spawn)) return nullptr;
@@ -900,11 +923,22 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
         zombie=board->AddZombieInRow(static_cast<ZombieType>(GetNativeSourceZombieCarrier(kind)),row,fromWave);
     }
     if (!zombie) return nullptr;
+    if(sourceFriendly41)
+    {
+        // CreateZombie.GetZombieData458C50(...,true) applies the source data
+        // asset and bypasses hostile BoardData/level multipliers. This is a
+        // constructor; MC of an existing actor keeps its acquired health.
+        zombie->SetMindControlled(true);
+        if(!typed313){zombie->mInPool=false;zombie->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;}
+        zombie->mBodyHealth=zombie->mBodyMaxHealth=spawn.maxHealth;
+        zombie->mHelmHealth=zombie->mHelmMaxHealth=spawn.firstArmor;
+        zombie->mShieldHealth=zombie->mShieldMaxHealth=spawn.secondArmor;
+    }
     // Typed source factories need stable identities offline as well: source
     // targets and standalone loss events outlive the raw native allocation.
     if(!zombie->mNetId)zombie->mNetId=board->NetAllocId();
     if(!zombie->mNetId){zombie->DieNoLoot();return nullptr;}
-    if(kind!=0&&kind!=2)
+    if(!sourceFriendly41&&kind!=0&&kind!=2)
     {
         // Allocation already applied native co-op/endless health scaling.
         // Zamboni's base body is1350; dividing every carrier by270 would
@@ -939,11 +973,12 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     NativeSourceZombieData data;
     data.kind=kind; data.instanceToken=board->mZombies.DataArrayGetID(zombie);
     data.collisionLayer41=request.friendly?MiasmaSourceLayer41::Plant:MiasmaSourceLayer41::Zombie;
+    if(sourceFriendly41)data.sourceLevel41=1;
     data.originSpeed=spawn.originSpeed;
     if(kind==58&&FusionUsesSource41Zombie(kind))data.firstArmorStage=uint8_t(RandRangeInt(0,2)*3);
     data.sourceParentId=request.parentId;data.sourceParentToken=request.parentToken;data.dieWithParent=request.dieWithParent;
-    // Preserve AddZombieInRow's existing co-op/endless health scaling. The native
-    // base aliases already have source270 body / source2 cone370 before scaling.
+    // Source friendly constructors already applied raw GetZombieData(true).
+    // Enemy/legacy actors retain AddZombieInRow co-op/endless scaling.
     data.health=static_cast<float>(zombie->mBodyHealth);
     if (!AttachNativeSourceZombieData(board,zombie,data))
     { zombie->DieNoLoot(); return nullptr; }
@@ -990,11 +1025,12 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     {
         float x=0,y=0;if(!zombie->GetShadowCenter(x,y)){zombie->DieNoLoot();return nullptr;}
         zombie->mPosX+=request.shadowX-x;zombie->mX=int(zombie->mPosX);
-        if(FusionSubmarine343Kind(kind)){zombie->mInPool=board->mPlantRow[row]==PLANTROW_POOL;zombie->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;}
+        if(sourceFriendly41){zombie->mInPool=false;zombie->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;}
+        else if(FusionSubmarine343Kind(kind)){zombie->mInPool=board->mPlantRow[row]==PLANTROW_POOL;zombie->mZombieHeight=HEIGHT_ZOMBIE_NORMAL;}
         else {zombie->CheckForPool();zombie->CompletePoolEntry();}
         if(profile->waterOnly&&!zombie->mInPool&&!UseNativeSourceDirect362(board)&&!request.friendly){zombie->DieNoLoot();return nullptr;}
     }
-    if(request.friendly&&(!typed313||!request.withEffect))
+    if(request.friendly&&!sourceFriendly41&&(!typed313||!request.withEffect))
     {if(request.withEffect)zombie->StartMindControlled();else{zombie->SetMindControlled(true);zombie->mLastPortalX=-1;}}
     if(typed313&&request.positioned)
     {
@@ -1006,7 +1042,7 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     if(waterFamily&&!InitializeNativeWaterZombie313Actor(zombie))return nullptr;
     if(heavyFamily&&!InitializeNativeHeavyZombie313BActor(zombie))return nullptr;
     if(extendedFamily&&!InitializeNativeExtendedZombie313Bridge(zombie)){LawnNet::NetTrace("Fusion source factory initialization rejected kind=%u stage=extended-init",kind);return nullptr;}
-    if(typed313&&request.friendly&&request.withEffect)
+    if(typed313&&request.friendly&&request.withEffect&&!sourceFriendly41)
     {
         auto* app=board->mApp;zombie->StartMindControlled();
         if(app->mBoard!=board||board->mZombies.DataArrayTryToGet(data.instanceToken)!=zombie||
@@ -1016,6 +1052,17 @@ Zombie* SpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     {zombie->DieNoLoot();return nullptr;}
     if(FusionJacksonFamily367Kind(kind)&&!InitializeNativeJackson291(zombie))
     {zombie->DieNoLoot();return nullptr;}
+    if(sourceFriendly41)
+    {
+        if(!SetNativeSourceFacing41(zombie,true)){zombie->DieNoLoot();return nullptr;}
+        zombie->mLastPortalX=-1;
+        if(request.withEffect)
+        {
+            float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(zombie,"Shadow",x,y)){zombie->DieNoLoot();return nullptr;}
+            LawnNet::NetPlaySourceSound284(board->mApp,62,.5f,1.f);LawnNet::NetPlaySourceSound284(board->mApp,63,.5f,1.f);
+            if(!PlayNativeSourceAnimatedEffect313(zombie,20,x,y-1.5f*float(GetNativeFusionPixelsY(board)))){zombie->DieNoLoot();return nullptr;}
+        }
+    }
     if(!typed313){if(profile->nativeLocomotion)zombie->StartWalkAnim(0);else StartNativeSourceZombieWalk(zombie,0);}
     if(extendedFamily&&!CommitNativeExtended347Factory(zombie)){LawnNet::NetTrace("Fusion source factory initialization rejected kind=%u stage=family-commit",kind);return nullptr;}
     sourceInitialization.Commit();

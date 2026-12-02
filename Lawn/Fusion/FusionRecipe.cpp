@@ -188,8 +188,10 @@ const FusionRecipe kRecipes[] =
     {8, 16, 1336}, // Fusion4.1 source acquisition
     {8, 18, 1394}, // Fusion4.1 source acquisition
     {8, 22, 1176}, // HypnoShroom + Blower -> HypnoBlover
+    {8, 23, 1365}, // Fusion4.1 source acquisition
     {8, 25, 1157}, // HypnoShroom + Magnetshroom -> HypnoMagnet
     {8, 29, 1230}, // Fusion4.1 source acquisition
+    {8, 31, 1449}, // Fusion4.1 source acquisition
     {8, 32, 1286}, // Fusion4.1 source acquisition
     {8, 1025, 1026}, // HypnoShroom + ScaredFume -> SuperHypno
     {8, 1030, 1268}, // Fusion4.1 source acquisition
@@ -396,6 +398,7 @@ const FusionRecipe kRecipes[] =
     {23, 0, 1412}, // Reviewed Fusion4.1 acquisition
     {23, 3, 1257}, // Fusion4.1 source acquisition
     {23, 7, 1356}, // Fusion4.1 source acquisition
+    {23, 8, 1365}, // Fusion4.1 source acquisition
     {23, 9, 1201}, // Fusion4.1 source acquisition
     {23, 10, 1457}, // Fusion4.1 source acquisition
     {23, 13, 1441}, // Fusion4.1 source acquisition
@@ -511,6 +514,7 @@ const FusionRecipe kRecipes[] =
     {31, 1, 1187}, // Marigold + SunFlower -> SilverSunflower
     {31, 3, 1284}, // Reviewed Fusion4.1 defender acquisition
     {31, 7, 1447}, // Fusion4.1 source acquisition
+    {31, 8, 1449}, // Fusion4.1 source acquisition
     {31, 10, 1367}, // Fusion4.1 source acquisition
     {31, 11, 1251}, // Fusion4.1 source acquisition
     {31, 25, 1150}, // Marigold + Magnetshroom -> GoldMagnet
@@ -597,6 +601,7 @@ const FusionRecipe kRecipes[] =
     {971, 9, 972}, // Fusion4.1 source acquisition
     {972, 0, 971}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
+    {995, 10, 992}, // Fusion4.1 source acquisition
     {1001, 0, 1008}, // Cherryshooter + Peashooter -> DoubleCherry
     {1001, 2, 1005}, // Cherryshooter + CherryBomb -> SuperCherryShooter
     {1001, 1030, 1108}, // Cherryshooter + DoubleShooer -> CherrySplit
@@ -661,6 +666,7 @@ const FusionRecipe kRecipes[] =
     {1037, 1070, 1072}, // IceFumeShroom + GloomShroom -> IceGloom
     {1039, 1073, 913}, // TallIceNut + TallFireNut -> UltimateTallNut
     {1040, 7, 1046}, // IceDoom + FumeShroom -> SuperFume
+    {1040, 10, 992}, // Fusion4.1 source acquisition
     {1041, 1046, 904}, // IceHypno + SuperFume -> UltimateFume
     {1043, 10, 1046}, // DoomFume + IceShroom -> SuperFume
     {1045, 11, 928}, // HypnoDoom + DoomShroom -> SuperHypnoDoom
