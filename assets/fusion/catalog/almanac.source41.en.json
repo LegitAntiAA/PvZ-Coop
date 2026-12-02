@@ -989,6 +989,14 @@
       "sourceFieldsSha256": "1c5638020e223b2da4a96d2912564967d9f08d400cb8be1b0f1669b51b23cbb0"
     },
     {
+      "id": 1002,
+      "name": "Solar Bomb",
+      "introduce": "<align=left><color=black>\"So… it's obvious… we are Pretty Cures, aren't we?\" The two Sunflower sisters tried to suppress their excitement. \"The world needs us to save it!\" Their passion bubbled over as they shouted together, \"Flash!\"</color>",
+      "info": "Solar Bomb can produce extra Sun after exploding zombies!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Produces 25 Sun for each zombie killed in the explosion.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Cherry Bomb</color>\n",
+      "sourceFieldsSha256": "50024117e2aaf3cec7c32b91198fd82d6a5329a34d3fda69db27549e4f19e956"
+    },
+    {
       "id": 1003,
       "name": "Cherry-nut",
       "info": "Cherry-nut can absorb explosion damage to restore his Toughness.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Absorbs Cherry explosion damage to restore 200 Toughness.</color>",

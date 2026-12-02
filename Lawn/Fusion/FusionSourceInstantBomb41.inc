@@ -69,8 +69,9 @@ bool ApplySourceInstantBomb41(Plant*p,const NativePlant41Key&key,int raw)
 }
 bool TryCrashedNativeSourceInstantBomb41(Plant*p)
 {
- const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=981&&d->kind!=40&&d->kind!=1384&&d->kind!=959&&d->kind!=1317&&d->kind!=5007))return false;
+ const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||(d->kind!=1002&&d->kind!=981&&d->kind!=40&&d->kind!=1384&&d->kind!=959&&d->kind!=1317&&d->kind!=5007))return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient())return true;
+ if(d->kind==1002){(void)ApplyBombExtra41(p);return true;}
  if(d->kind==981){(void)ExplodeUltimateIceDoom41(p,p->mPlantCol,p->mRow);return true;} // Actual OnCrash -> Explode, without a generic isCrashed write.
  if(d->kind==40||d->kind==1384){(void)ApplyNativeReactiveBlast41(p);return true;} // Actual OnCrash -> AnimExplode -> Die0, without a generic crush latch.
  if(d->kind==5007){(void)ApplyNativeSourceGoldHypno41(p);return true;} // Actual GoldHypno.Crashed has no isCrashed write.

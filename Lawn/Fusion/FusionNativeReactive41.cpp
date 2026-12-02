@@ -544,6 +544,7 @@ bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elap
  if(d->kind==40){state="explode";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==1368){state=d->batchMode?"super":"idle";elapsed=d->batchMode?d->shootSeconds:d->idleSeconds;return true;}
  if(SourceSeedEffect41Kind(d->kind)){state=d->kind==238&&d->sourceSeedEffectPhase41?"lightout":"idle";elapsed=d->kind==238&&d->sourceSeedEffectPhase41?d->shootSeconds:d->idleSeconds;return true;}
+ if(d->kind==1002){state="Bomb";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(SourceBombExtra41Kind(d->kind)){state=d->kind==1308||d->kind==1214||d->kind==1317||d->kind==5006?"explode":"idle";elapsed=d->kind==1214||d->kind==5006?d->idleSeconds*.7f:d->kind==1317?d->idleSeconds*.8f/d->animationSpeed:d->kind==1308?d->idleSeconds*.8f/d->animationSpeed:d->idleSeconds;return true;}
  state=d->kind==2?"Bomb":(d->kind==305||d->kind==990||d->kind==995||d->kind==992||d->kind==977||d->kind==1212||SourceIceInstant41Kind(d->kind))?"idle":p->mState==STATE_POTATO_RISING?"rise":p->mState==STATE_POTATO_ARMED?"armed":"idle";
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;

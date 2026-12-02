@@ -326,7 +326,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.
-    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212)&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
+    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228)&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

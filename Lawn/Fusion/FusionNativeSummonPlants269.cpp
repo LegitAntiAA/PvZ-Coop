@@ -5,6 +5,7 @@
 #include "FusionAnimation.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeSummonPlants269.h"
+#include "FusionNativeProducer.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeZombiePreflight280.h"
@@ -476,7 +477,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
  if(!a.Same()||a.app->NetIsClient()||!NativeSourceDamage41WorldSupported(a.board)||
     a.report< -1||a.report>=65535||(a.report!=-1&&(!FusionUsesSource41Plant(uint16_t(a.report))||!FusionFindPlant(a.report)))||
     !std::isfinite(a.x)||!std::isfinite(a.y)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)+(a.board->StageHasRoof()?1:0)||
-    (a.variant!=0&&a.variant!=2&&a.variant!=3&&a.variant!=5)||a.damage<0)return false;
+    (a.variant!=0&&a.variant!=1&&a.variant!=2&&a.variant!=3&&a.variant!=5)||a.damage<0)return false;
  const double radius=(a.variant==2||a.variant==5)?1.5:2.,px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(a.board);
  Zombie* z=nullptr;
  while(a.board->IterateZombies(z)) {
@@ -492,7 +493,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
   const int amount=half?a.damage/2:a.damage;
   if(a.variant==3&&!GetNativeColdPolicy(z).freezeImplemented)return false;
   if(d->sourceTimeBomb41.present&&int64_t(d->sourceTimeBomb41.damage)+amount/4>(std::numeric_limits<int>::max)())return false;
-  if(a.variant==0||a.variant==3){if(!CanApplyNativeSourceCharred315(z,amount,nullptr,a.report))return false;}
+  if(a.variant==0||a.variant==1||a.variant==3){if(!CanApplyNativeSourceCharred315(z,amount,nullptr,a.report))return false;}
   else if(!CanApplyNativeSourceTypedDamage41(z,10,amount,a.report,false))return false;
   if(after&&!after->ready(z,after->context))return false;
   a.zombies.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
@@ -511,7 +512,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
     NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;a.plants.push_back(key);
    }
   }
- if(a.variant==0||a.variant==3){GridItem*g=nullptr;while(a.board->IterateGridItems(g))
+ if(a.variant==0||a.variant==1||a.variant==3){GridItem*g=nullptr;while(a.board->IterateGridItems(g))
   if(!g->mDead&&std::abs(g->mGridY-a.row)<=1&&(g->mGridItemType==GRIDITEM_LADDER||g->mGridItemType==GRIDITEM_FUSION_FREEZED)){
    bool hit=false;
    if(g->mGridItemType==GRIDITEM_FUSION_FREEZED){if(!NativeSourceFrozenPlant41CircleHit(g,a.x,a.y,2.f,hit))return false;}
@@ -535,7 +536,7 @@ bool CanApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,i
 bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int variant,int sourceFromType,int capturedDamage,bool sourceAnonymous,const NativeSourceBlastAfter41* after)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||
-       !std::isfinite(x)||!std::isfinite(y)||row<0||(variant!=0&&variant!=2&&variant!=3&&variant!=5))return false;
+       !std::isfinite(x)||!std::isfinite(y)||row<0||(variant!=0&&variant!=1&&variant!=2&&variant!=3&&variant!=5))return false;
     if(sourceAnonymous&&capturedDamage<0)return false;
     if(sourceFromType!=-1||sourceAnonymous) {
         if(capturedDamage<-1)return false;auto area=CherryAreaArgs41(b,x,y,row,variant,sourceFromType,capturedDamage);
@@ -548,7 +549,13 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
             // then damage dispatch. IceCherry's callback is virtual SetFreeze10.
             if(variant==3){(void)ApplyNativeColdFreeze(z,1000,0);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
             if(GetNativeSourceZombieData(z)->sourceTimeBomb41.present){(void)ChargeNativeSourceTimeBomb41(z,damage);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
-            if(variant==0||variant==3)ApplyNativeSourceCharred315(z,damage,sourceFromType);
+            if(variant==1){
+                // Actual449D3D creates one ordinary Sun at the blast position BEFORE Charred, even when the target survives.
+                auto*c=b->AddCoin(int(x-20),int(y-20),COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,25);
+                if(c&&AttachNativeCoinValue(b,c,25)){auto*ctx=GetNativeContext(b);auto i=ctx->coinValues.find(b->mCoins.DataArrayGetID(c));if(i!=ctx->coinValues.end())i->second.sourceSunItem41=0;NativeSourceProducerSunBorn41(c);}
+                if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;
+            }
+            if(variant==0||variant==1||variant==3)ApplyNativeSourceCharred315(z,damage,sourceFromType);
             else ApplyNativeSourceTypedDamage41(z,10,damage,sourceFromType,false);
             if(!area.Same())return true;
             if(after){z=b->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.id)after->apply(z,after->context);if(!area.Same())return true;}

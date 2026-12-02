@@ -15,6 +15,12 @@ void BombSunHit41(Zombie*z,void* opaque){
 bool ApplyBombExtra41(Plant*p){
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;auto*b=key.board;World world(b);auto*d=GetNativePlantData(p);
  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return false;const int row=p->mRow,col=p->mPlantCol;
+ if(key.kind==1002){
+  float x=0,y=0;if(!RootPoint(p,x,y))return false;y-=.5f*float(GetNativeFusionPixelsY(b));
+  if(!CanApplyNativeSourceCherry269ExplosionAt(b,x,y,row,1,key.kind,raw))return false;
+  (void)ApplyNativeSourceCherry269ExplosionAt(b,x,y,row,1,key.kind,raw);
+  if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
+ }
  if(key.kind==5007)return ApplyNativeSourceGoldHypno41(p);
  if(key.kind==5006)return ApplySourceSuperHypno41(p,key,raw);
  if(SourceInstantBomb41Kind(key.kind))return ApplySourceInstantBomb41(p,key,raw);
@@ -41,7 +47,7 @@ bool InitializeBombExtra41(Plant*p){
  p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;p->mState=STATE_NOTREADY;
  if(d->kind==5007)d->sourceAttribute41={true,1.5f,-1.f,0.f,false,0}; // GoldHypnoDoom.Awake writes backing field directly.
  if(d->kind==959){SourceAttributeClock41 initial;initial.ready=true;SourceAttributeClock41 next;if(!TryAssignSourceAttributeCountdown41(initial,1.5f,next))return false;d->sourceAttribute41=next;}
- if(d->kind==1308||d->kind==5006)LawnNet::NetPlaySourceSound284(p->mApp,39,.5f,1);
+ if(d->kind==1002||d->kind==1308||d->kind==5006)LawnNet::NetPlaySourceSound284(p->mApp,39,.5f,1);
  if(d->kind==1332){
   d->sourceAttribute41={true,1.5f,-1.f,0,false,0};NativePlant41Key key;float x=0,y=0;if(!TryBindNativePlant41(p,key)||!GetNativeSourcePlantNodePoint(p,"",x,y))return true;
   BombCount41 counter{key};const NativeSourceBlastAfter41 after{BombAfterReady41,BombCountHit41,&counter};
@@ -52,7 +58,8 @@ bool InitializeBombExtra41(Plant*p){
 bool BombAttribute41(const NativePlant41Key&key){if(auto*p=ResolveNativeAttributePlant41(key))return ApplyBombExtra41(p);return true;}
 bool UpdateBombExtra41(Plant*p){
  auto*d=GetNativePlantData(p);if(d->sourceSkillRemaining41>0)d->sourceSkillRemaining41=(std::max)(0.f,d->sourceSkillRemaining41-.01f);
- if(d->kind==1332||d->kind==959||d->kind==5007)AdvanceNativeAttributeClock41(p,.01f,BombAttribute41);
+ if(d->kind==1002){if(d->idleSeconds>=1.f)ApplyBombExtra41(p);}
+ else if(d->kind==1332||d->kind==959||d->kind==5007)AdvanceNativeAttributeClock41(p,.01f,BombAttribute41);
  else if(d->kind==1214&&d->idleSeconds>=.25f/.7f)ApplyBombExtra41(p);
  else if(d->kind==5006&&d->idleSeconds>=.6666667f/.7f)ApplyBombExtra41(p);
  else if(d->kind==1317&&d->idleSeconds/d->animationSpeed>=.6666667f/.8f)ApplyBombExtra41(p);

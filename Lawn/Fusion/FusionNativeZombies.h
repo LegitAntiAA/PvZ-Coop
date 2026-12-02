@@ -55,6 +55,7 @@ struct NativeSourceZombieData
     int32_t sourceKelpTimes41=0;
     float sourceKelpRemaining41=0;
     int32_t sourceEndoflameBlocks41=0; // Actual259 blockCount.
+    bool sourceJacksonHeadFlip26141=false; // Actual UltimateJacksonTurn linked head Transform.Rotate Y180.
     float sourceAirCrashCount41=0; // Actual Kirov_a.CurrentCount, independent of statusLevel.
     uint16_t kind=0xffff;
     uint32_t instanceToken=0;
@@ -136,6 +137,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(data.sourceBallistaBombs41.size()>65535||!SourceWaterSpray41Valid(data.sourceWaterSpray41)||!SourcePortalEffect41Valid(data.sourcePortal41))return false;
     for(const auto&bomb:data.sourceBallistaBombs41)if(!SourceBallistaBomb41Valid(bomb)||(bomb.report!=-1&&!FusionFindPlant(bomb.report)))return false;
     if(data.sourceEndoflameBlocks41<0||(data.kind!=259&&data.sourceEndoflameBlocks41))return false;
+    if((data.kind!=261||!FusionUsesSource41Zombie(261))&&data.sourceJacksonHeadFlip26141)return false;
     if(data.sourceFireFlyCount41>20)return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
     if(data.sourceLevel41<1||data.sourceLevel41>7158278)return false;

@@ -839,7 +839,7 @@ PlantPackage{1005,"plant-source41-1005","portrait-source41-1005"},
 PlantPackage{901,"plant-source41-901","portrait-source41-901"},
 PlantPackage{907,"plant-source41-907","portrait-source41-907",false},
 PlantPackage{933,"batch-933","portrait-batch-933"},
-PlantPackage{1002,"batch-1002","portrait-batch-1002"},
+PlantPackage{1002,"plant-source41-1002","portrait-source41-1002"},
 PlantPackage{1009,"plant-source41-1009","portrait-source41-1009"},
 PlantPackage{1015,"plant-source41-1015","portrait-source41-1015"},
 PlantPackage{1060,"plant-source41-1060","portrait-source41-1060"},
@@ -3031,6 +3031,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
+    if(data->kind==1002&&FusionUsesSource41Plant(1002))out.options.extraStates.push_back({"shake",data->idleSeconds/data->animationSpeed,1,1.f});
     if(data->kind==228&&FusionUsesSource41Plant(228)){
         const auto&t=data->sourceAttack41.timeline;const auto&g=SourceNecroflame228Profile41();
         if(!SourceNecroflame228AttackValid41(data->sourceAttack41,data->batchShotCount))return false;
