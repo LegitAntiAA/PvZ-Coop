@@ -15,7 +15,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
-    if(FusionUsesSource41Plant(kind)&&kind==1212)return SEED_PEASHOOTER;
+    if(FusionUsesSource41Plant(kind)&&(kind==1212||kind==977))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceCherryRunner41Kind(kind))return SEED_JALAPENO;
     if(kind==1286&&FusionUsesSource41Plant(kind))return SEED_MELONPULT;
     if(FusionUsesSource41Plant(kind)&&(kind==1359||kind==1360||kind==1361||kind==1356||kind==1488))return SEED_PEASHOOTER;

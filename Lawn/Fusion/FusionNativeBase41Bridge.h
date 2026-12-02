@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <vector>
 class Board;
 class LawnApp;
 class Plant;
@@ -29,6 +30,8 @@ struct NativePlant41Facts
 };
 bool TryBindNativePlant41(const Plant*,NativePlant41Key&);
 bool TryReadNativePlant41(const NativePlant41Key&,NativePlant41Facts&);
+bool CaptureNativeSourcePlantListOrder41(Board*,std::vector<NativePlant41Key>&);
+void RemoveNativeSourcePlantListOrder41(Plant*);
 // Source Team is int32 Player0/AI1; owner/packet IDs have no role here.
 // Current normal Adventure supports friendly plants. AI-team mutation is held.
 bool TrySetNativePlantTeam41(const NativePlant41Key&,int sourceTeam);

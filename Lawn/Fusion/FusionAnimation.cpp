@@ -349,6 +349,7 @@ struct BoxCollider303
     int64_t fileId=0;int node=-1;
     std::array<float,2> offset{},size{};
     bool enabled=false,trigger=false;
+    uint32_t contactCaptureLayers=0;bool contactCaptureKnown=false;
 };
 std::vector<BoxCollider303> ReadBoxes303(const Json& data,size_t nodeCount)
 {
@@ -374,6 +375,22 @@ std::vector<BoxCollider303> ReadBoxes303(const Json& data,size_t nodeCount)
             if(!box.fileId||!colliderIds303.insert(box.fileId).second||box.node<0||box.node>=int(nodeCount))
                 throw std::runtime_error("invalid/duplicate BoxCollider2D identity/node");
             box.enabled=item.at("enabled").get<bool>();box.trigger=item.at("trigger").get<bool>();
+            // Existing complete packages retain the actual serialized Box61.
+            // Read its mask without regenerating or guessing any model field.
+            for(const auto& raw:data.value("nonRenderingComponents",Json::array()))
+            {
+                if(raw.at("typeId")!=61||raw.at("fileId")!=box.fileId)continue;
+                const auto text=raw.at("serializedComponent").get<std::string>();
+                const auto field=text.find("\n  m_ContactCaptureLayers:");if(field==std::string::npos)continue;
+                const auto end=text.find("\n  m_",field+1),bits=text.find("m_Bits:",field);
+                if(bits==std::string::npos||(end!=std::string::npos&&bits>=end))throw std::runtime_error("invalid source contact capture mask");
+                size_t start=bits+7;while(start<text.size()&&text[start]==' ')++start;
+                const auto stop=text.find_first_of("\r\n",start);const auto* first=text.data()+start;
+                const auto* last=text.data()+(stop==std::string::npos?text.size():stop);
+                uint32_t value=0;const auto parsed=std::from_chars(first,last,value);
+                if(parsed.ec!=std::errc()||parsed.ptr!=last||box.contactCaptureKnown)throw std::runtime_error("invalid/duplicate source contact capture mask");
+                box.contactCaptureLayers=value;box.contactCaptureKnown=true;
+            }
             const auto readXY=[](const Json& value)
             {
                 if(!value.is_object()||value.size()!=2||!value.contains("x")||!value.contains("y"))throw std::runtime_error("invalid box vector");
@@ -1448,6 +1465,7 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
     {
         if(found->node<0||found->node>=int(pose.size()))return false;
         FusionAnimationBoxCollider303 pending;pending.localOffset=found->offset;pending.localSize=found->size;
+        pending.fileId=found->fileId;pending.contactCaptureLayers=found->contactCaptureLayers;pending.contactCaptureKnown=found->contactCaptureKnown;
         const auto& local=pose[found->node];
         if(local.boxOffsetYChanged)pending.localOffset[1]=local.boxOffsetY;
         if(local.boxSizeYChanged)pending.localSize[1]=local.boxSizeY;

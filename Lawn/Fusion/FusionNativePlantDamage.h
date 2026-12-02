@@ -8,6 +8,8 @@ namespace LawnFusion
 // Source damage types stay distinct from native weapon flags and removal reasons.
 void ApplyNativeSourcePlantDamage(Plant* plant,int damage,int sourceType);
 bool AdjustNativeSourcePlantDamage(Plant* plant,int& damage,int sourceType);
+// Only the HP-death continuation; explicit virtual Die/OnEat remain separate.
+bool TryNativeSourcePlantFatalHealthRescue41(Plant*);
 bool NativeSourcePlantColliderEnabled(const Plant* plant);
 bool NativeSourcePlantDamage41WorldSupported(const Board*);
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind);

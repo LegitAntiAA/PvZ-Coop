@@ -50,6 +50,8 @@
 #include "FusionNativeHostileProjectile.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeSnowGun363.h"
+#include "FusionSourceSquash41Rules.h"
+#include "FusionMiasmaCollision41.h"
 #include <string_view>
 namespace LawnFusion
 {
@@ -121,6 +123,9 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeChickenImp68.inc"
 #include "FusionNativePatrolDolphin41.inc"
 #include "FusionNativeSnowShield50.inc"
+#include "FusionNativeLevitation41.inc"
+#include "FusionNativeSuperLevitation236.inc"
+#include "FusionNativeEternal41.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -135,6 +140,9 @@ bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
  if(kind==50&&(!EnsureNativeSnowBall363Resources(b,e)||!LawnNet::NetSourceSound284Ready(b->mApp,131)||!LawnNet::NetSourceSound284Ready(b->mApp,5)||!LawnNet::NetSourceSound284Ready(b->mApp,6)))return false;
+ if(FusionEternal41Kind(kind)&&(!EnsureNativeSourceEffect269(b,36,e)||!LawnNet::NetSourceSound284Ready(b->mApp,40)))return false;
+ if(kind==236)for(uint16_t sound:{127,128})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+ if(FusionLevitationActive41Kind(kind)&&!EnsureNativeSourceEffect269(b,34,e))return false;
  if(kind==68&&!EnsureNativeNpc41Effect(b,11,e))return false;
  if(FusionPatrolDolphin41Kind(kind))for(uint16_t sound:{5,6})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
  if(FusionDirectBodySmall41Kind(kind))for(uint16_t sound:{5,6,7})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
@@ -184,6 +192,9 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(kind==330)return true;
+ if(kind==236){s.sourceStatus=10;s.attributeCountdown=2.f;return true;}
+ if(kind==245){s.sourceStatus=10;s.attributeCountdown=1.f;return true;}
  if(kind==50){s.sourceStatus=26;return true;}
  if(kind==67){auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;return true;}
  if(kind==75){s.sourceStatus=12;s.uniqueType=3;auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;next.pickaxeRiseColumn41=h.randomInt(z->mBoard,2,9);return true;}
@@ -221,6 +232,9 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==330)return true; // Base Zombie update, contact, graph and body are the source contract.
+ if(kind==236)return UpdateLevitation236(z,s,h);
+ if(kind==245)return UpdateLevitation245(z,s);
  if(kind==50)return UpdateSnowShield50(z,s,h);
  if(FusionPatrolDolphin41Kind(kind))return UpdatePatrolDolphin41(z,s,h);
  if(kind==67)return UpdateMiniSand67Contacts41(z,s,h);
@@ -391,6 +405,7 @@ bool BeforeRetireNativeExtended347(Zombie* z,int,const NativeExtendedZombie313Ho
  if(!Host(z)||!PreflightNativeExtended347(z,NativeExtended347Operation::Death))return false;const auto kind=Kind(z);auto* s=EditNativeExtendedZombie313(z);if(!s)return false;
  float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return false;
  if(FusionLoonNut41Kind(kind)){h.sound(z,43,.5f);return true;} // Actual DieEvent has no Machine items/Imps; source54 is cosmetic.
+ if(FusionEternal41Kind(kind)){h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shake);return true;}
  if(kind==68)return ChickenImp68Death41(z);
  if(kind==239)return WaterJackboxDeath41(z);
  if(FusionLostSnow41Kind(kind)){h.sound(z,7,.5f);return true;}
@@ -408,6 +423,8 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
  if((kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(FusionEternal41Kind(kind)&&event==FusionSourceGraph313Event::Destroy)return DestroyEternal41(z);
+ if(kind==236&&event==FusionSourceGraph313Event::Shoot)return ShootNativeSuperLevitation236(z);
  if(kind==50&&event==FusionSourceGraph313Event::AnimRebound)return ReboundNativeSnowShield50(z);
  if(kind==75)return HypnoPickaxe75Event(z,event,h);
  if(kind==253)return BlackJackbox253Event(z,event,h);
@@ -464,7 +481,11 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  }
  case FusionSourceGraph313Event::Bite:return h.baseBite(z);
  case FusionSourceGraph313Event::FallSound:h.sound(z,74,.5f);h.shake(z->mBoard,.05f);return true;
- case FusionSourceGraph313Event::Destroy:h.retire(z,2);return true;
+ case FusionSourceGraph313Event::Destroy:
+  // Only the actual animation callback invokes subclass DestoryZombie.
+  // Source BaseDie reason1/2 directly Object.Destroy and skip this virtual.
+  if(FusionLevitationActive41Kind(kind)){if(!DestroyNativeLevitation41(z))return false;if(!(z=owner.Get()))return true;}
+  h.retire(z,2);return true;
  default:return false;
  }
 }

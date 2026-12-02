@@ -748,6 +748,7 @@ const FusionRecipe kRecipes[] =
     {1168, 2, 1331}, // Fusion4.1 source acquisition
     {1168, 8, 1292}, // Fusion4.1 source acquisition
     {1168, 10, 1165}, // SuperGatling + IceShroom -> SuperSnowGatling
+    {1173, 1173, 977}, // Fusion4.1 source acquisition
     {1180, 1060, 1074}, // IceCaltrop + SpikeRock -> IceSpikeRock
     {1185, 1079, 937}, // LanternUmbrella + LanternCactus -> LaserUmbrella
     {1188, 1304, 954}, // Fusion4.1 source acquisition

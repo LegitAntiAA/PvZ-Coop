@@ -3,12 +3,14 @@
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionBaseFixed41.generated.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
 #include "../../LawnApp.h"
 #include <cmath>
+#include <algorithm>
 
 namespace LawnFusion
 {
@@ -66,6 +68,29 @@ bool TryReadNativePlant41(const NativePlant41Key& key,NativePlant41Facts& out)
     // Pose/resource queries must not make a stale generation look current.
     if(Resolve(key)!=plant)return false;
     out=value;return true;
+}
+bool CaptureNativeSourcePlantListOrder41(Board* board,std::vector<NativePlant41Key>& out)
+{
+ if(!board||!Scope(board->mApp,board)||board->mApp->NetIsClient())return false;
+ auto*context=GetNativeContext(board);if(!context||context->adventureTeardown)return false;
+ const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=context->epoch;
+ std::erase_if(context->sourcePlantListOrder41,[&](uint32_t uid){
+  auto*p=board->mPlants.DataArrayTryToGet(uid);return !p||p->mDead||!GetNativePlantData(p);
+ });
+ std::vector<NativePlant41Key> captured;
+ for(auto uid:context->sourcePlantListOrder41){
+  auto*p=board->mPlants.DataArrayTryToGet(uid);
+  if(!p||p->mDead||!p->mIsOnBoard||!NativeSourcePlantListed41(p))continue;
+  NativePlant41Key key;if(!TryBindNativePlant41(p,key)||key.fullUid!=uid||key.epoch!=epoch||key.lifetimeSerial!=serial)return false;
+  captured.push_back(key);
+ }
+ out=std::move(captured);return true;
+}
+void RemoveNativeSourcePlantListOrder41(Plant* p)
+{
+ if(!p||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient())return;
+ auto*context=GetNativeContext(p->mBoard);if(!context)return;
+ const uint32_t uid=p->mBoard->mPlants.DataArrayGetID(p);std::erase(context->sourcePlantListOrder41,uid);
 }
 bool TrySetNativePlantTeam41(const NativePlant41Key& key,int sourceTeam)
 {

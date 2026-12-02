@@ -9073,6 +9073,7 @@ void Zombie::EatPlant(Plant* thePlant)
     LawnFusion::NativePlantHealthChanged(thePlant);
     if (thePlant->mPlantHealth <= 0)
     {
+        if(LawnFusion::TryNativeSourcePlantFatalHealthRescue41(thePlant))return;
         if (thePlant->mSeedType == SeedType::SEED_EXPLODE_O_NUT)
         {
             thePlant->DoSpecial();

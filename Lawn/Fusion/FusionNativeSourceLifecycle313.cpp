@@ -1,4 +1,5 @@
 #include "FusionNativeProducer.h"
+#include "FusionNativeReactive41.h"
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeLateZombie363.h"
 #include "FusionNextZombie343Rules.h"
@@ -171,6 +172,8 @@ bool ClearDeathStatus(const Ref& r)
 }
 bool AfterDeathEvent(const Ref& r)
 {
+ const auto* context=GetNativeContext(r.board);
+ const bool first=context&&!context->sourceDeathPoints313.contains(r.uid);
  if(!Points(r))return false;
  if(auto* z=r.Get();z&&r.kind==208&&!NativeQing208DieEvent369(z))return false;
  if(auto* z=r.Get();z&&r.kind==98&&FusionUsesSource41Zombie(98))
@@ -205,6 +208,9 @@ bool AfterDeathEvent(const Ref& r)
  }
  if(auto* z=r.Get())NativeSourceGoldDeath41(z);
  if(auto* z=r.Get();z&&r.kind==65&&FusionUsesSource41Zombie(65))NativeSummon269MoneyDied(z);
+ // Zombie.Die Event2 follows virtual DieEvent/kill registration and precedes
+ // the source linked/Jala death leaves. Points is its genuine once boundary.
+ if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimateJalapenoZombieDeath41(z);
  if(auto* z=r.Get())NativeBatchZombieDying(z); // Source points BEFORE JalaedExplode/drop callbacks.
  return true;
 }

@@ -9,6 +9,7 @@
 #include "../Net/NetPresentation.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeReactive41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeObstacle313.h"
@@ -446,16 +447,24 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     damage=NativeTravelUltimate370TurretIncoming(p,damage);
     return FinishPlantDamage41(p,damage);
 }
+bool TryNativeSourcePlantFatalHealthRescue41(Plant* p)
+{
+ const auto* d=GetNativePlantData(p);
+ return p&&!p->mDead&&p->mPlantHealth<=0&&d&&FusionUsesSource41Plant(d->kind)&&TryNativeSourceUltimateJalapenoRescue41(p);
+}
 static void ApplyNativeSourcePlantDamageCore41(Plant* p,int damage,int sourceType)
 {
     if(ApplyNativeRollingActor269Damage(p,damage,sourceType)||NativeRemaining269Invulnerable(p))return;
     if(!p||p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||p->mNetGhost||
         !GetNativePlantData(p)||!CanApplyNativeFusionGameplay(p->mBoard)||(damage<=0&&!BoundPlantDamage41(p)))return;
     if(AdjustNativeSourcePlantDamage(p,damage,sourceType)||damage<=0)return;
+    NativePlant41Key key;const bool bound=TryBindNativePlant41(p,key);
     const int before=p->mPlantHealth;
     p->mPlantHealth=BoundPlantDamage41(p)?SourcePlantDamage41Subtract(before,damage):(damage>=before?0:before-damage);
     p->mRecentlyEatenCountdown=50;
     NativePlantHealthChanged(p,damage,false,false);
+    if(bound&&!(p=ResolveNativeAttributePlant41(key)))return;
+    if(TryNativeSourcePlantFatalHealthRescue41(p))return;
     LawnNet::NetTrace("Fusion native source Plant damage id=%u type=%d input=%d hp=%d->%d tick=%d",
         p->mNetId,sourceType,damage,before,p->mPlantHealth,p->mBoard->mMainCounter);
     if(!p->mDead&&p->mPlantHealth<=0)p->Die();

@@ -8,6 +8,10 @@ void UpdateNativeSourceCrater41(GridItem*);
 bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report);
 using NativeSourcePotatoCallback41=void(*)(Zombie*);
 bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr);
+void NativeSourceUltimateJalapenoZombieDeath41(Zombie*);
+// Only the common native HP-death paths, before Die; true consumes handling.
+// Rescue callbacks can retire actors/replace Board, so callers must rebind.
+bool TryNativeSourceUltimateJalapenoRescue41(Plant*);
 bool IsNativeReactive41(const Plant*);
 void NativeReactive41Removing(Plant*,int sourceReason);
 // Root binds the one real Board+180 canonical field, not the old raw U8.

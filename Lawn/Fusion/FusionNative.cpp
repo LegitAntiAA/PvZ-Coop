@@ -412,7 +412,9 @@ bool AttachNativePlant(Board* board, Plant* plant, const NativePlantData& data)
             }
         }
     }
+    const bool freshSource41=!plant->mNetGhost&&plant->mApp&&!plant->mApp->NetIsClient()&&FusionUsesSource41Plant(attached.kind)&&!context->plants.contains(id);
     context->plants[id] = attached;
+    if(freshSource41)context->sourcePlantListOrder41.push_back(id);
     if (plant->mNetGhost || (plant->mApp && plant->mApp->NetIsClient()))
         RestoreNativeFireActionPresentation(plant);
     return true;

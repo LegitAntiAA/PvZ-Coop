@@ -68,6 +68,7 @@ void Gold41Reward(Zombie*z,int points)
  }
 }
 }
+bool NativeSourceIsLeaderZombie41(int kind){return Gold41Leader(kind);}
 void NativeSourceNaturalGoldLeader41(Zombie*z,int wave)
 {
  if(!z||z->mDead||!Gold41Authority(z->mBoard)||z->mMindControlled||GetNativeFusionZombieHealth(z)<=0||wave<=0||wave%10||!Gold41Leader(GetNativeFusionZombieKind(z)))return;

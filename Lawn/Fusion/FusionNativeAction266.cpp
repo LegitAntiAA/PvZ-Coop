@@ -313,6 +313,6 @@ bool HandleNativeAction266Crush(Plant* p)
     // Source calls Plant.Crashed then clears isCrashed. Persistent squished
     // retirement belongs to the ordinary native path, so rocks consume it here.
     p->mSquished=false;p->mPlantHealth-=50;p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,25);
-    NativePlantHealthChanged(p);if(p->mPlantHealth<=0)p->Die();return true;
+    NativePlantHealthChanged(p);if(p->mPlantHealth<=0&&!TryNativeSourcePlantFatalHealthRescue41(p))p->Die();return true;
 }
 }

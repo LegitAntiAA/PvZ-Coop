@@ -8,6 +8,7 @@ namespace LawnFusion
 bool SetNativeSourceGold41(Zombie*);
 bool QueueNativeSourceGoldCurse41(Board*,bool sp=false);
 void NativeSourceNaturalGoldLeader41(Zombie*,int actualSourceWave);
+bool NativeSourceIsLeaderZombie41(int sourceKind);
 void UpdateNativeSourceGoldCurse41(Zombie*);
 void NativeSourceGoldDeath41(Zombie*);
 bool ApplyNativeSourceGoldHypno938(Plant*);

@@ -48,6 +48,7 @@ struct FusionAnimationBoxCollider303
     std::array<std::array<float,2>,4> corners{};
     std::array<float,4> aabb{}; // minX,minY,maxX,maxY.
     bool enabled=false,trigger=false,nodeActive=false;
+    int64_t fileId=0;uint32_t contactCaptureLayers=0;bool contactCaptureKnown=false; // Actual retained Box61 component; no wire state.
 };
 // Results from one synchronous sample; no retained actor, pose or clock.
 // A null node path requests only the collider; boxFileId0 requests only a node.

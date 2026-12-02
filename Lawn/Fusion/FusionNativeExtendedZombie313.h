@@ -11,6 +11,8 @@ struct NativeExtendedZombie313State:FusionExtendedZombie313View
     int bornFrame=-1,logicTick=-1;
     bool initialized=false,failed=false,deathConsumed=false;
     bool randomGargReplacement41=false; // HOST ONLY source121 summon latch; synchronous replacement/retirement, no wire timer.
+    bool eternalDestroyed41=false; // HOST ONLY actual DestoryZombie consumption.
+    bool levitationDestroyed41=false; // HOST ONLY actual custom DestoryZombie presentation consumption.
     bool boardCounted347=false; // HOST ONLY successful hostile218 factory commit.
     std::vector<uint32_t> ironEnterContacts;
 };

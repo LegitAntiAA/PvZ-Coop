@@ -274,6 +274,6 @@ bool HandleNativeAction267Crush(Plant* p)
 {
     if(!Host(p)||p->mDead||GetNativePlantData(p)->kind!=906)return false;
     p->mSquished=false;p->mPlantHealth-=50;p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,25);
-    NativePlantHealthChanged(p);NativeAction267HealthChanged(p);if(p->mPlantHealth<=0)p->Die();return true;
+    NativePlantHealthChanged(p);NativeAction267HealthChanged(p);if(p->mPlantHealth<=0&&!TryNativeSourcePlantFatalHealthRescue41(p))p->Die();return true;
 }
 }

@@ -83,6 +83,9 @@ const char* CohortPrefab316(uint16_t kind)
 {
     switch(kind)
     {
+    case 245:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MachineLevatation.prefab":nullptr;
+    case 236:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperLevatation.prefab":nullptr;
+    case 330:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_a.prefab":nullptr;
     case 50:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowShieldZombie.prefab":nullptr;
     case 61:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballDolphin.prefab":nullptr;
     case 134:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TallNutFootballDolphin.prefab":nullptr;
@@ -562,6 +565,9 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {68,"c6ceeb64b5d3c5c94559b30faff15faf51ce93b12c4fd229b088e1b5609e73b0",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.6666666f},1.0f},
     {61,"b50f800f505bbe93bfc751782c571b508f7d0a6e1f28f2f872bbd038c1ba6639",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {134,"ff4f47bf63530fc9cf76d11083821384517d83f40ecf2f0a62338e94a4a20ba0",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
+    {245,"3f81cc2bbbaad4410ac50d8362a4be1f50613146d6d31ea68d3ba5af4f890847",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
+    {236,"cdfcb7b6fd7f0b978e1e735ea0702b77cf51300d6bae428d2b958b7ea6c41380",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
+    {330,"2578513e2b8dbbd872c4aaa5c81e48af7362399fec8c7d6f20fa7ea2f5b016c7",{1.274f,0.887f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31941f,0.31941f,0.31941f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
@@ -611,6 +617,19 @@ void AdmitMiasmaRoot41(uint16_t kind,const std::filesystem::path& path,const Jso
 bool NativeSourceNpcBindingsDeferred41(uint16_t kind)
 {const auto*p=FindNativeNpc41Model(kind);return Npc41(kind)&&p&&p->sourceBindingsDeferred;}
 
+Json LevitationRenderPackage41(uint16_t kind,const Json& source)
+{
+    Json render=source;if(kind!=245&&kind!=236)return render;
+    auto& curves=render.at("clips").at("shoot").at("curves");size_t removed=0;
+    for(auto it=curves.begin();it!=curves.end();)
+    {
+        if(it->value("kind",std::string())=="float"&&it->value("path",std::string())=="Sprites/Laser"&&
+           it->value("classID",0)==212&&it->value("attribute",std::string())=="m_SortingOrder")
+        {it=curves.erase(it);++removed;}else ++it;
+    }
+    if(removed!=1)throw std::runtime_error("Levitation exact-SHA cosmetic sorting scope differs");
+    return render;
+}
 void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const Json& package)
 {
     const auto* profile=FindNativeNpc41Model(kind);if(!profile)return;
@@ -618,6 +637,18 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
     if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
         package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
         throw std::runtime_error("source41 NPC complete source model differs");
+    if(kind==236)
+    {
+        if(profile->unbound||!profile->sourceBindingsDeferred||!profile->cosmeticParticlesDeferred||package.at("nodes").size()!=30||package.at("sprites").size()!=23)
+            throw std::runtime_error("SuperLevatation236 own source body differs");
+        return; // Own model; exact fractional sorting cosmetic adapter and PS deferred.
+    }
+    if(kind==245)
+    {
+        if(profile->unbound!=19||!profile->sourceBindingsDeferred||package.at("nodes").size()!=8||package.at("sprites").size()!=6)
+            throw std::runtime_error("MachineLevatation245 own source body differs");
+        return; // Exact package retains shared-controller bindings absent from its own hierarchy.
+    }
     if(kind==50)
     {
         // Own exact-SHA body. Its shared walk clip retains six constant
@@ -849,6 +880,8 @@ void Fields351(uint16_t kind,ZombieModel& model)
         break;
 
 
+    case 245:model.fields351["changeSprites"]={"Sprites/1"};break;
+    case 236:model.fields351["changeSprites"]={"Sprites/top","Sprites/glass","Sprites/back"};model.fields351["shoot"]={"Sprites/Laser"};break;
     case 50:model.fields351["theSecondArmor"]={"Shield"};break; // Actual prefab-local GameObject1634108722742392.
     case 61:model.fields351["theFirstArmor"]={"Zombie_football_head/Zombie_football_helmet"};break;
     case 134:model.fields351["theFirstArmor"]={"Zombie_football_head/head"};break;
@@ -1021,7 +1054,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     stages377.Mark("source-validation");
     if(!particles.empty()&&!Npc41ParticlesDeferred(kind)&&!EnsureNativeEmbedded269ZombieModel(board,kind,path.string(),&error))throw std::runtime_error(error);
     stages377.Mark("embedded-preflight");
-    if(!model->animation.LoadParsed(board->mApp,path.string(),package,error,particles))throw std::runtime_error(error);
+    if(!model->animation.LoadParsed(board->mApp,path.string(),(kind==245||kind==236)?LevitationRenderPackage41(kind,package):package,error,particles))throw std::runtime_error(error);
     stages377.Mark("animation-load");
     const auto* graph=FindFusionSourceGraph313(kind);
     const auto& states=package.at("controller").at("states");
@@ -2288,6 +2321,15 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(FusionEternal41Kind(kind))
+    {
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm){o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+            for(const auto&arm:m.upperArmPaths){
+                if(std::any_of(m.upperArmPaths.begin(),m.upperArmPaths.end(),[&](const auto&parent){return parent!=arm&&arm.starts_with(parent+"/");}))continue;
+                const auto child=m.child316.find(arm);if(child==m.child316.end())return false;
+                o.spriteEnabledOverrides.push_back({arm,false});o.nodeActivityOverrides.push_back({child->second,true});}}
+    }
     if(kind==50)
     {
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
@@ -2315,6 +2357,8 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         if(v.bodyStage){o.nodeActivityOverrides.push_back({a,false});o.nodeActivityOverrides.push_back({b,v.bodyStage==1});o.nodeActivityOverrides.push_back({c,v.bodyStage==2});}
     }
     if(kind==221&&v.bodyStage&&!FieldChildren351(m,o,"changeSprites",v.bodyStage,true))return false;
+    if(kind==236)o.nodeActivityOverrides.push_back({m.fields351.at("shoot").front(),v.isThrow});
+    if(FusionLevitationActive41Kind(kind)&&!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;
     if(kind==224&&!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;
     if(kind==218)
     {
@@ -2868,7 +2912,7 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
             }
         // These exact serialized IDs are ignored by this presentation-only
         // sampler. Runtime Ensure retains its full native particle preflight.
-        if(!model->animation.LoadParsed(app,path.string(),package,error,particles))throw std::runtime_error(error);
+        if(!model->animation.LoadParsed(app,path.string(),(kind==245||kind==236)?LevitationRenderPackage41(kind,package):package,error,particles))throw std::runtime_error(error);
         model->options.hiddenNodePaths.push_back(package.at("anchors").at("shadow").at("path").get<std::string>());
         for(const auto& state:package.at("controller").at("states"))
             if(state.at("name")=="idle"){model->state="idle";break;}

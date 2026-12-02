@@ -1,5 +1,6 @@
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeDefender.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeReactive41.h"
@@ -178,6 +179,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourcePlantListOrder41(plant);
     RemoveNativeSourcePlantShootListener41(plant,sourceReason);
     NativeSourceDragonPotDeath41(plant,sourceReason);
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind))return;

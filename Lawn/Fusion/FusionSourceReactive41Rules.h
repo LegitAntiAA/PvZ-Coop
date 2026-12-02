@@ -22,7 +22,7 @@ inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||So
 inline bool SourceContactMine41FuturePotato(uint16_t k) {
  switch(k){case 4:case 983:case 1007:case 1009:case 1231:case 1232:case 1339:case 1340:case 1364:case 1401:case 1422:return true;default:return false;}
 }
-inline bool SourceReactive41MainKind(uint16_t k) {return k==1212||SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
+inline bool SourceReactive41MainKind(uint16_t k) {return k==977||k==1212||SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
 inline bool SourceReactive41ClockValid(uint16_t k,const SourceAttributeClock41& c) {
  const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:k==1249?30.f:-1.f;
  return max>0&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=max&&

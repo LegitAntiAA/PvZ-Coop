@@ -1,0 +1,20 @@
+// Actual source330 EternalZombie_a controller, base Zombie clocks and inherited descendant quickMove states.
+static const FusionSourceGraph313Condition eternal330_cond0[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,1,0.0f}};
+static const FusionSourceGraph313Condition eternal330_cond1[]={{FusionSourceGraph313Param::QuickMove,1,0.0f},{FusionSourceGraph313Param::Speed,3,0.0f}};
+static const FusionSourceGraph313Edge eternal330_edges2[]={{3,0.25f,0.0f,0.75f,false,true,true,eternal330_cond0,2},{2,0.25f,0.0f,0.875f,true,true,true,eternal330_cond1,2}};
+static const FusionSourceGraph313Edge eternal330_edges3[]={{1,0.25f,0.0f,0.75f,true,true,true,nullptr,0}};
+static const FusionSourceGraph313Marker eternal330_markers2[]={{0.5833333f,FusionSourceGraph313Event::StartQuickMove,0},{1.0f,FusionSourceGraph313Event::QuickMoveOver,0}};
+static const FusionSourceGraph313Condition eternal330_cond4[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::Attacking,2,0.0f}};
+static const FusionSourceGraph313Condition eternal330_cond5[]={{FusionSourceGraph313Param::Speed,3,0.0f},{FusionSourceGraph313Param::QuickMove,1,0.0f}};
+static const FusionSourceGraph313Edge eternal330_edges6[]={{1,0.25f,0.0f,0.75f,false,true,true,eternal330_cond4,2},{2,0.25f,0.0f,0.75f,true,true,true,eternal330_cond5,2}};
+static const FusionSourceGraph313Marker eternal330_markers3[]={{0.65f,FusionSourceGraph313Event::Bite,0}};
+static const FusionSourceGraph313Marker eternal330_markers4[]={{1.5f,FusionSourceGraph313Event::Destroy,0}};
+static const uint8_t eternal330_layer0[]={0,1,2,3,4};
+static const FusionSourceGraph313Condition eternal330_cond7[]={{FusionSourceGraph313Param::Die,1,0.0f}};
+static const FusionSourceGraph313Edge eternal330_edges8[]={{4,0.25f,0.0f,0.75f,false,true,true,eternal330_cond7,1}};
+static const uint8_t eternal330_layer1[]={5,6};
+static const FusionSourceGraph313Condition eternal330_cond9[]={{FusionSourceGraph313Param::Shake,1,0.0f}};
+static const FusionSourceGraph313Edge eternal330_edges10[]={{6,0.024108723f,0.0f,0.7500002f,false,true,true,eternal330_cond9,1}};
+static const FusionSourceGraph313State eternal330_states[]={{"idle","anim_walk",2.0f,1.0f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",2.0f,1.0f,true,1,false,eternal330_edges2,2,nullptr,0,-1},{"attack2","anim_eat",1.1666666f,1.0f,false,1,false,eternal330_edges3,1,eternal330_markers2,2,-1},{"attack","anim_eat",1.0f,0.5f,true,1,false,eternal330_edges6,2,eternal330_markers3,1,-1},{"die","anim_death",1.5f,2.2f,false,1,false,nullptr,0,eternal330_markers4,1,-1},{"New State","anim_walk",1.0f,1.0f,false,0,true,nullptr,0,nullptr,0,-1},{"shake","anim_walk",0.18333334f,1.0f,true,1,false,nullptr,0,nullptr,0,-1}};
+static const FusionSourceGraph313Layer eternal330_layers[]={{0,eternal330_layer0,5,eternal330_edges8,1,false},{5,eternal330_layer1,2,eternal330_edges10,1,true}};
+static const FusionSourceGraph313 eternal330={330,eternal330_states,7,eternal330_layers,2};

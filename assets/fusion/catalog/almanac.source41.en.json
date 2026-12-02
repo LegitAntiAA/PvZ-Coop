@@ -725,6 +725,14 @@
       "sourceFieldsSha256": "dc3489b10c421b0c011557f7d2eb02a7ce307947957f08acc9471396c2d970b7"
     },
     {
+      "id": 977,
+      "name": "Cryolina Reaper",
+      "introduce": "<align=left><color=black>He burns with a violet, icy chill. Some plants say he is constantly crying; Cryolina Reaper simply calls it \"breathing.\"</color>",
+      "info": "Cryolina Reaper gains charges through the death of zombie armies, using the charges to give saving grace to dying plants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color><color=black>\nToughness: </color><color=#8B0000>64k</color><color=black>\nDamage: </color><color=#8B0000>3600 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enters the field with 1 soul charge. Can hold a max of 3 soul charges. Gains 1 charge for every 500 zombies that die on either side.\n<color=black>•</color> When a plant takes fatal damage, consumes 1 charge to leave it at 1 HP, then:\n- Restores 50% of max HP to all plants on the field\n- Triggers a Jalapeno effect once in every lane (not affected by damage reduction)\n- Triggers an Ice-shroom effect once\n<color=black>•</color> Upon death, triggers a Jalapeno effect once in every lane (not affected by damage reduction), then triggers an Ice-shroom effect once.</color>\n<color=black>•</color> The maximum number of Cryolina Reapers that can be on the lawn at once is [(number of map rows) + 2].\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Soul charge cap increased to 10, now gains 1 soul charge whenever a Mini-boss dies\n2. When using a soul charge, also grants 1s of invincibility to all plants</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spicicle + Spicicle</color>\n",
+      "sourceFieldsSha256": "4d6dbbe1443e2fc84807e2f433fbb61b96f4711ea1779ce927743e6e239194d6"
+    },
+    {
       "id": 1000,
       "name": "Solar-shooter",
       "info": "Solar-shooter can fire Sun shots that occasionally produce Sun.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every third shot drops 5 Sun when hitting targets.",

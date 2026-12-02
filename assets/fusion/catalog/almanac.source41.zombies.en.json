@@ -1531,6 +1531,30 @@
       "introduce": "<align=left><color=black>Crimson Elephant lets out an enraged roar and stomps the ground with all four feet, shaking the earth itself. After escaping the laboratory years ago, it not only rejoined the Giga Football forces, but grew into an elite war elephant and was equipped with specialized heavy armor. Yet the cactus spine it stepped on during that chaotic escape is still stuck in its foot to this day.</color>",
       "cost": "",
       "sourceFieldsSha256": "66025e137e9d0c7b23e068b6faef13ed980967d915edb55cc72ed29569c6e39d"
+    },
+    {
+      "id": 245,
+      "name": "D.A.M.P. Disc",
+      "introduce": "<align=left><color=black>This modified Frost Legion Frayer Disc; titled the \"Damage Absorption Mitigation Platform\" Disc (or D.A.M.P. Disc for short), has been significantly improved in terms of its toughness, strength, durability, and eco-friendliness. Dr. Edgar Zomboss has called it his greatest technological advancement of the past week. 'I've eliminated all the flaws of the old model,' he said, 'including the pilot.'</color>",
+      "info": "Emits a magnetic field to block plant damage absorption and bolden the resilience of zombies underneath it.\n\n<color=black>Toughness: </color><color=#4B0082>4500</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Plants beneath it cannot have their damage absorbed for 1 second.\n<color=black>•</color> Zombies that were previously under the D.A.M.P. Disc gain +100 DR value (unstackable).</color>",
+      "cost": "",
+      "sourceFieldsSha256": "60314a5e2859dfea37273cc0364faa87832a084745038c06388e11819d66130e"
+    },
+    {
+      "id": 236,
+      "name": "Frost Legion Frayer Disc",
+      "introduce": "<align=left><color=black>This new model of the Freezer Disc is equipped with an advanced anti-gravity emitter and plant sensor that allows full autonomous flight and combat. Its pilot doesn't even need to operate it, or stay awake. So why keep a pilot at all? \"Some zombies are too stupid to do anything else,\" Dr. Edgar Zomboss said, as he welded the cockpit shut.</color>",
+      "info": "Equipped with two classic sci-fi weapons.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Every 2s, locks onto the nearest plant within a 2.5-tile radius and fires a Dissolver Beam, dealing 300 damage, prioritizing non-pumpkin, non-pot, non-flying plants.\n<color=black>•</color> When close to a plant, hovers directly above it and unleashes a Siphon Drainer that deals 10 damage every 0.02s to all plants on that tile. If hypnotized, the damage becomes healing instead with equal the amount.\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Dissolver Beams now target the farthest plant within range\n2. Siphon Drainer's range: 1 Tile → 3×3 Area</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0a2bc31b08f2fd6e7649eaa132cfccc70077aedb861872baee57c85a987cb87d"
+    },
+    {
+      "id": 330,
+      "name": "Restless Wraith",
+      "introduce": "<align=left><color=black>Born into poverty, I was fortunate to be sponsored by a wealthy patron and gained an education. I later served as an upright official, speaking frankly at court. People said the Emperor was a tyrant, yet though he ignored my counsel, he never punished me. Only later did I learn: the Emperor was deaf.</color>",
+      "info": "A reanimated spirit that explodes upon death, harming all green life in its wake.\n\n<color=black>Damage: </color><color=#4B0082>250 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> When killed by damage, deals 125 damage to all plants in a 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1da166bbddf9f020cee745d70c843c78c0370a3e39166ffa3c08772ac95a5d6a"
     }
   ]
 }

@@ -3681,8 +3681,12 @@ void Plant::Update()
         UpdateAbilities();
         Animate();
 
-        if (mPlantHealth < 0)
+        const auto* sourceHealth41=LawnFusion::GetNativePlantData(this);
+        if (mPlantHealth < 0 || (mPlantHealth==0 && sourceHealth41 && LawnFusion::FusionUsesSource41Plant(sourceHealth41->kind)))
+        {
+            if(LawnFusion::TryNativeSourcePlantFatalHealthRescue41(this))return;
             Die();
+        }
 
 #ifdef _HAS_BLOOM_AND_DOOM_CONTENTS
         if (mBoard && mSeedType == SeedType::SEED_TIMESTOPPER && mDoSpecialCountdown == -1 && mBoard->mTimeStopCounter == 0)

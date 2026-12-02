@@ -282,6 +282,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==977)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
     if(d.kind==1207)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100;
     if(FusionUsesSource41Plant(d.kind)&&SourceCherryRunner41Kind(d.kind))return neutral&&SourceCherryRunner41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1404)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=29;
@@ -529,6 +530,7 @@ struct NativeDoomNpc41Pulse {uint32_t plantUid=0,plantToken=0,parentUid=0,parent
 struct NativeContext
 {
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
+    std::vector<uint32_t> sourcePlantListOrder41; // Actual host source-list insertion order; opaque UIDs are never sorted.
     NativeContext();
     ~NativeContext();
     const uint64_t lifetimeSerial = 0; // Local Board lifetime; never FNS, save data or a simulation clock.

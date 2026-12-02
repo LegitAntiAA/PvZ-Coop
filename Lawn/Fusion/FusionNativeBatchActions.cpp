@@ -1125,7 +1125,7 @@ bool DispatchNativeBatchShot(Plant* plant)
         {
             const bool prepared=plant->mDoSpecialCountdown>0;
             if (LaunchNativePotatoPuff(plant,prepared?600:60) && prepared)
-            { plant->mPlantHealth-=75; plant->mEatenFlashCountdown=25; NativePlantHealthChanged(plant); if (plant->mPlantHealth<=0) plant->Die(); }
+            { plant->mPlantHealth-=75; plant->mEatenFlashCountdown=25; NativePlantHealthChanged(plant); if (plant->mPlantHealth<=0&&!TryNativeSourcePlantFatalHealthRescue41(plant)) plant->Die(); }
         }
         else if (Emit(plant,timing->projectileKind,plant->mRow) && data->kind==1042)
         {
@@ -1224,7 +1224,7 @@ namespace {
 struct BlastRef41 {uint32_t uid;uint16_t net;};
 struct Blast41 {
  Board* board;LawnApp* app;uint64_t serial;uint32_t epoch;int row,raw,report;
- float x,y;bool jala,ice;std::vector<BlastRef41> refs;
+ float x,y;bool jala,ice,fix;std::vector<BlastRef41> refs;
  bool Same()const {if(!app||app->mBoard!=board||!serial||GetNativeContextLifetimeSerial41(board)!=serial)return false;const auto* c=GetNativeContext(board);return c&&c->epoch==epoch;}
  Zombie* Live(BlastRef41 r)const {if(!Same())return nullptr;auto* z=board->mZombies.DataArrayTryToGet(r.uid);return z&&!z->mDead&&z->mNetId==r.net?z:nullptr;}
 };
@@ -1256,13 +1256,13 @@ bool GatherBlast41(Blast41& a,const NativeSourceBlastAfter41* after=nullptr) {
   else if(a.jala&&d->kind==126) {} // exact source no-damage branch
   else if(a.jala&&(d->kind==111||d->kind==127)) {
    if(!CanApplyNativeSourceTypedDamage41(z,1,int((int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth)/3),a.report,true))return false;
-  } else if(!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report))return false;
+  } else if(!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report,a.jala&&a.fix))return false;
   a.refs.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
  }
  return true;
 }
-Blast41 BlastArgs41(Board* b,float x,float y,int row,int raw,int report,bool jala,bool ice) {
- return {b,b?b->mApp:nullptr,b?GetNativeContextLifetimeSerial41(b):0,b&&GetNativeContext(b)?GetNativeContext(b)->epoch:0,row,raw,report,x,y,jala,ice,{}};
+Blast41 BlastArgs41(Board* b,float x,float y,int row,int raw,int report,bool jala,bool ice,bool fix=false) {
+ return {b,b?b->mApp:nullptr,b?GetNativeContextLifetimeSerial41(b):0,b&&GetNativeContext(b)?GetNativeContext(b)->epoch:0,row,raw,report,x,y,jala,ice,fix,{}};
 }
 void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullptr) {
  for(auto ref:a.refs) {
@@ -1272,7 +1272,7 @@ void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullpt
    if(kind==16||kind==18||kind==201)RetireNativeSourceZombie313(z,2);
    else if(kind==126){} // Source still invokes Action after this deliberate no-damage branch.
    else if(kind==111||kind==127)ApplyNativeSourceTypedDamage41(z,1,int((int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth)/3),a.report,true);
-   else {NativeWarmAfterDamage(z);z=a.Live(ref);if(!a.Same())return;if(z)ApplyNativeSourceCharred315(z,a.raw,a.report);}
+   else {NativeWarmAfterDamage(z);z=a.Live(ref);if(!a.Same())return;if(z)ApplyNativeSourceCharred315(z,a.raw,a.report,a.fix);}
    if(!a.Same())return;
    // Unity's queued Destroy does not end this delegate continuation. Resolve
    // the same allocated full generation, including a genuinely retired victim.
@@ -1287,11 +1287,11 @@ void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullpt
 }
 }
 #include "FusionSourceSmallDoom41.inc"
-bool CanApplyNativeSourceJala41(Board* b,int row,int raw,int report,const NativeSourceBlastAfter41* after) {
- auto a=BlastArgs41(b,0,0,row,raw,report,true,false);return CanApplyNativeSourcePotFireRow41(b,row)&&GatherBlast41(a,after);
+bool CanApplyNativeSourceJala41(Board* b,int row,int raw,int report,const NativeSourceBlastAfter41* after,bool fix) {
+ auto a=BlastArgs41(b,0,0,row,raw,report,true,false,fix);return CanApplyNativeSourcePotFireRow41(b,row)&&GatherBlast41(a,after);
 }
-bool ApplyNativeSourceJala41(Board* b,int row,int raw,int report,const NativeSourceBlastAfter41* after) {
- auto a=BlastArgs41(b,0,0,row,raw,report,true,false);if(!CanApplyNativeSourcePotFireRow41(b,row)||!GatherBlast41(a,after))return false;
+bool ApplyNativeSourceJala41(Board* b,int row,int raw,int report,const NativeSourceBlastAfter41* after,bool fix) {
+ auto a=BlastArgs41(b,0,0,row,raw,report,true,false,fix);if(!CanApplyNativeSourcePotFireRow41(b,row)||!GatherBlast41(a,after))return false;
  // Source sound/visual birth precedes the ordinary coroutine's first pass.
  b->DoFwoosh(row);LawnNet::NetBroadcastFwoosh(b->mApp,row);b->mApp->PlayFoley(FOLEY_JALAPENO_IGNITE);b->ShakeBoard(3,-4);
  ApplyBlastVictims41(a,after);if(!a.Same())return true;

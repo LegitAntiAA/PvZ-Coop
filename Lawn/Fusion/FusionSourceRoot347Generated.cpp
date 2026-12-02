@@ -63,8 +63,23 @@ static const Key patroldolphin61_root3[]={{0.0,6.73,0.0,-0.24000025},{2.0,6.2499
 static const Key patroldolphin134_root3[]={{0.0,6.73,0.0,-0.24000025},{2.0,6.2499995,-0.24000025,0.0}};
 static const Key snowshield50_root3[]={{0.0,5.131,0.0,0.0},{0.35,5.0848,-0.23107746,-0.23107749},{0.65,4.9807997,-0.3419996,-0.34199956},{1.0166667,4.8568,3.7498587e-08,0.0},{1.3,4.9272,-1.02942316e-07,0.0},{1.6833333,4.8287997,-0.2923634,-0.29236338},{2.0333333,4.7128,-0.33726257,-0.33726266},{2.3166666,4.6152,-0.28676912,-0.2867691},{2.6833334,4.5264,4.0772832e-08,0.0},{2.8333333,4.5344,0.10666531,0.106665306},{2.9833333,4.5592,0.0064011076,0.0064010634},{3.3333333,4.56,4.191303e-10,0.0}};
 static const Key snowshield50_root4[]={{0.0,5.131,0.0,0.0},{0.35,5.0848,-0.23107746,-0.23107749},{0.65,4.9807997,-0.3419996,-0.34199956},{1.0166667,4.8568,3.7498587e-08,0.0},{1.3,4.9272,-1.02942316e-07,0.0},{1.6833333,4.8287997,-0.2923634,-0.29236338},{2.0333333,4.7128,-0.33726257,-0.33726266},{2.3166666,4.6152,-0.28676912,-0.2867691},{2.6833334,4.5264,4.0772832e-08,0.0},{2.8333333,4.5344,0.10666531,0.106665306},{2.9833333,4.5592,0.0064011076,0.0064010634},{3.3333333,4.56,4.191303e-10,0.0}};
+static const Key levitation245_root1[]={{0.0,0.074,0.0,-0.816},{1.0,-0.742,-0.816,0.0}};
+static const Key levitation245_root2[]={{0.0,0.148,0.0,0.0},{1.0,-1.778,2.3841858e-07,0.0}};
+static const Key levitation236_root1[]={{0.0,0.074,0.0,-0.816},{1.0,-0.742,-0.816,0.0}};
+static const Key levitation236_root2[]={{0.0,0.148,0.0,0.0},{1.0,-1.778,2.3841858e-07,0.0}};
+static const Key eternal330_root1[]={{0.0,3.988604,0.0,-1.4871169},{2.0,1.0143702,-1.4871174,0.0}};
+static const Key eternal330_root2[]={{0.5833333,-13.399707,0.0,0.0},{1.0,-21.664946,-6.8254093e-07,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 84481:c={eternal330_root1,2,0.31941,2.0,true};return true;
+case 84482:c={eternal330_root2,2,0.31941,1.1666666,false};return true;
+
+case 60417:c={levitation236_root1,2,0.5,1.0,true};return true;
+case 60418:c={levitation236_root2,2,0.5,1.0,false};return true;
+
+case 62721:c={levitation245_root1,2,0.5,1.0,true};return true;
+case 62722:c={levitation245_root2,2,0.5,1.0,false};return true;
+
 case 12803:c={snowshield50_root3,12,1.25,3.3333333,true};return true;
 case 12804:c={snowshield50_root4,12,1.25,3.3333333,true};return true;
 
