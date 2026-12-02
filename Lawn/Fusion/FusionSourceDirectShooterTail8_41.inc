@@ -201,7 +201,8 @@ void ResumeNativeSourceDirectTail8_41(Board*b,const SourceDelayedAction41&a)
  const auto*c=GetNativeContext(b);if(!b||!b->mApp||b->mApp->mBoard!=b||!c||c->adventureTeardown||c->epoch!=a.epoch||c->lifetimeSerial!=a.lifetimeSerial||!SourceDelayedAction41Valid(a))return;
  auto*p=b->mPlants.DataArrayTryToGet(a.ownerFullUid);const auto*d=GetNativePlantData(p);
  if(!p||p->mDead||!d||d->kind!=uint16_t(a.capturedReport)||d->instanceToken!=a.ownerToken||p->mNetId!=a.ownerNetId)return;
- if(a.kind==SourceDelayedAction41Kind::AllPeater1347Extra)(void)AllPeater1347Extra41(p);
+ if(a.kind==SourceDelayedAction41Kind::Shield43Intro)NativeSourceShield43IntroOver41(p);
+ else if(a.kind==SourceDelayedAction41Kind::AllPeater1347Extra)(void)AllPeater1347Extra41(p);
 }
 bool GetNativeSourceDirectTail8Pose41(const Plant*p,SourceAttackTimelinePose41&out,bool secondary)
 {

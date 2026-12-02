@@ -430,6 +430,7 @@ const FusionRecipe kRecipes[] =
     {22, 13, 1374}, // Fusion4.1 source acquisition
     {22, 20, 1080}, // Blower + Plantern -> LanternBlover
     {22, 21, 1082}, // Blower + Cactus -> CactusBlover
+    {22, 22, 1420}, // Fusion4.1 source acquisition
     {22, 23, 1084}, // Blower + StarFruit -> StarBlover
     {22, 25, 1102}, // Blower + Magnetshroom -> MagnetBlover
     {22, 26, 1359}, // Fusion4.1 source acquisition
@@ -652,6 +653,7 @@ const FusionRecipe kRecipes[] =
     {44, 41, 1475}, // Fusion4.1 source acquisition
     {44, 42, 1476}, // Fusion4.1 source acquisition
     {44, 43, 1477}, // Fusion4.1 source acquisition
+    {222, 1179, 979}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {901, 22, 939}, // Fusion4.1 source acquisition
@@ -878,6 +880,7 @@ const FusionRecipe kRecipes[] =
     {1168, 1070, 1484}, // Fusion4.1 source acquisition
     {1173, 1173, 977}, // Fusion4.1 source acquisition
     {1175, 1302, 960}, // Fusion4.1 source acquisition
+    {1179, 222, 979}, // Fusion4.1 source acquisition
     {1180, 1060, 1074}, // IceCaltrop + SpikeRock -> IceSpikeRock
     {1185, 1079, 937}, // LanternUmbrella + LanternCactus -> LaserUmbrella
     {1188, 1304, 954}, // Fusion4.1 source acquisition

@@ -1,4 +1,5 @@
 #include "FusionNativeGeneratedLobber41.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeProjection313.h"
@@ -412,6 +413,7 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceConnectPortal41.inc"
 #include "FusionSourceWinterCloud41.inc"
 #include "FusionSourceTentacle960_41.inc"
+#include "FusionSourceFlyingDragon979_41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
@@ -422,6 +424,7 @@ bool UpdateNativeWorldRemainder269Aux(Projectile* p)
     if(s->family==NativeWorldRemainder269Family::SquashResidue41)return UpdateNativeSourceSquashResidue41(p);
     if(s->family==NativeWorldRemainder269Family::LittleCabbageSquash41)return UpdateNativeSourceLittleCabbage41(p);
     if(s->family==NativeWorldRemainder269Family::PortalCornBlackHole41)return UpdateNativeSourcePortalCornHole41(p);
+    if(s->family==NativeWorldRemainder269Family::FlyingDragon979_41)return UpdateNativeSourceFlyingDragon979_41(p);
     if(s->family==NativeWorldRemainder269Family::Tentacle960_41)return UpdateNativeSourceTentacle960_41(p);
     if(s->family==NativeWorldRemainder269Family::Meteorite)
     {

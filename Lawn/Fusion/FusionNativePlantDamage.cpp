@@ -446,6 +446,7 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41&&NativeSourceShield43Guarding41(p))damage=SourceShield43IncomingDamage41(damage);
     // ZombieEndoFlame.TakeDamage5D17F0 directly subtracts unchecked I32 raw.
     if(const auto*d=GetNativePlantData(p);d&&d->kind==228&&FusionUsesSource41Plant(228)&&BoundPlantDamage41(p)){p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,damage);return true;}
     if(!sourceNutDamageBaseDepth41)if(auto*d=GetNativePlantData(p);d&&d->kind==1467&&FusionUsesSource41Plant(1467)&&BoundPlantDamage41(p)&&d->sourceAttributeCount41>0){
@@ -541,6 +542,12 @@ void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker)
 {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;}
+ if(NativeSourceShield43Guarding41(p)){
+  damage=SourceShield43IncomingDamage41(damage);
+  if(!NativeSourceShield43Counter41(p,maker))return;
+  if((p=ResolveNativeAttributePlant41(key)))ApplyNativeSourcePlantBaseDamage41(p,damage,sourceType);
+  return;
+ }
  if(!NativeSourcePlantwalker41DamageMaker(p,maker))return;
  if((p=ResolveNativeAttributePlant41(key)))ApplyNativeSourcePlantDamage(p,damage,sourceType);
 }

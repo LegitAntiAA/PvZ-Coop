@@ -489,7 +489,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
   if(a.variant==2&&!half&&!CherryLand41(GetNativeFusionZombieStatus(z)))continue;
   if(a.variant==5&&!CherryLand41(GetNativeFusionZombieStatus(z))&&GetNativeFusionZombieStatus(z)!=10)continue;
   std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
-  if(!QueryNativeMiasmaRootCollider41(z,points,count,active))return false;if(!active)continue;
+  if(!QueryNativeSourceRawRootCollider41(z,points,count,active))return false;if(!active)continue;
   for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-a.x)/px);points[i].y=float((points[i].y-a.y)/py);}
   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},hit))return false;if(!hit)continue;
   const int amount=half?a.damage/2:a.damage;

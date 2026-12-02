@@ -613,6 +613,14 @@
       "sourceFieldsSha256": "e08bcd6545540b5ed49819c52899dbcb0ce31d6ae5cb8bcf888d2d67875ac2ed"
     },
     {
+      "id": 312,
+      "name": "Hurricane Dragon",
+      "introduce": "<align=left><color=black>Long ago, an aged craftsman entered the deep mountains to fell bamboo for New Year's firecrackers. Knowing his illness had lingered long and this might be his life's final masterpiece, he chose a thousand-year-old bamboo and filled it with cinnabar using master craftsmanship. On New Year's Eve, he lit the fuse; the powder burned away in silence. As the craftsman closed his eyes in melancholy, the bamboo suddenly soared into the sky, engulfed in blazing flames and roaring into the distance—its cry like a phoenix and roar like a dragon. The villagers were awestruck, and the craftsman rejoiced in delight; his illness was thus cured.</color>",
+      "info": "Scattered bullets gather dragon souls; in the awakened state, spits piercing Dragon Flame projectiles.\n\n<color=black>Requirement: </color><color=#8B0000>Harvest Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×10/0.33s\n1500×5/0.66s (Dragon Flame)</color>\n<color=black>Special: </color><color=#8B0000>Click to switch attack modes. Projectiles spread within ±15°.</color>\n<color=black>Spread Mode: </color><color=#8B0000>Gain 1 energy per round.</color>\n<color=black>Dragon Flame Mode: </color><color=#8B0000>Consumes 3 energy per round. Projectiles have infinite piercing and fly up to 5 tiles.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "9715624a05db15f21691e9ebc296b1efb2e3d64819b3a9823d5f64a441a99143"
+    },
+    {
       "id": 350,
       "name": "Solar-shooter (TD)",
       "introduce": "<align=left><color=black>\"Actually, the Sunflower behind me is my sister,\" Solar-shooter explained to everyone. \"We've been inseparable since birth. She loves producing Sun, and I destroy zombies on her behalf.\" But everyone knows the truth: the cheerful Pea brother is a total siscon. After all, every zombie that gets near his sister mysteriously ends up vaporized by sunlight.</color>",
@@ -1059,6 +1067,14 @@
       "info": "Cryolina Reaper gains charges through the death of zombie armies, using the charges to give saving grace to dying plants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color><color=black>\nToughness: </color><color=#8B0000>64k</color><color=black>\nDamage: </color><color=#8B0000>3600 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enters the field with 1 soul charge. Can hold a max of 3 soul charges. Gains 1 charge for every 500 zombies that die on either side.\n<color=black>•</color> When a plant takes fatal damage, consumes 1 charge to leave it at 1 HP, then:\n- Restores 50% of max HP to all plants on the field\n- Triggers a Jalapeno effect once in every lane (not affected by damage reduction)\n- Triggers an Ice-shroom effect once\n<color=black>•</color> Upon death, triggers a Jalapeno effect once in every lane (not affected by damage reduction), then triggers an Ice-shroom effect once.</color>\n<color=black>•</color> The maximum number of Cryolina Reapers that can be on the lawn at once is [(number of map rows) + 2].\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Soul charge cap increased to 10, now gains 1 soul charge whenever a Mini-boss dies\n2. When using a soul charge, also grants 1s of invincibility to all plants</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spicicle + Spicicle</color>\n",
       "sourceFieldsSha256": "4d6dbbe1443e2fc84807e2f433fbb61b96f4711ea1779ce927743e6e239194d6"
+    },
+    {
+      "id": 979,
+      "name": "Dragonbreath Torcher",
+      "introduce": "<align=left><color=black>Amidst the crackling of fireworks, the old year departs, and the warm spring breeze brings new life. The Spring Festival is the happiest time for all plants. The only minor incident involved the Dragonbreath Torcher; while setting off fireworks, he accidentally ignited the stage of Sunflowers that were performing \"Gong Xi Fa Cai\".</color>",
+      "info": "Dragonbreath Torcher breathes fire, summons dragons, and blasts zombies away in a lively spectacle!\n\n<color=#4A2900>Usage Conditions: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>200</color>\n<color=black>Range: </color><color=#8B0000>5 Tiles Forward</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Breathes fire every 4s that covers a 5 tile range, dealing fire damage every 0.02s to all zombies it hits (including flying enemies) and triggering knockback and a small cherry explosion every 0.2s.\n<color=black>•</color> When they stop breathing, Dragonbreath Torcher will summon a mini flying Bamboom that knocks zombies back and triggers a small cherry explosion to every zombie it hits every 0.02s. Can also target flying enemies.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Explosion frequency ×2  | Pyroboros Pot Subspecies Unlocked\n2. Each zombie hit by Dragonbreath Torcher's fire breath increases the damage of the next hit of that same attack by 1%, stacking up to 400%</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Bamboom + Pepper Popper</color>\n",
+      "sourceFieldsSha256": "14523172e38a318aa204606106b2d37bb79505beab4bb0b7ee6c22c29937fe33"
     },
     {
       "id": 981,
@@ -4131,6 +4147,14 @@
       "introduce": "<align=left><color=black>Solarweed clings tightly to the ground, a reflection of her love for Mother Earth. The buzzing vibrations underground are the finest rhythm of Earth's jazz, though the stomping of zombies passing over is her most hated noise.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Sunflower + Spikeweed</color>\n",
       "sourceFieldsSha256": "bada9774104f2413340c7c408a287d9c4384ef572cf5242b5d1274b859497c23"
+    },
+    {
+      "id": 1420,
+      "name": "Cyclover",
+      "introduce": "<align=left><color=black>\"High fan power, do not touch.\" Cyclover warns anyone who tries to get close. \"And also, that's my face, not a fan brand logo.\"</color>",
+      "info": "Cyclover blows back approaching zombies, especially effective against zombies in the air.\n\n<color=black>Special: </color><color=#8B0000>Every 3s, if there are ground zombies ahead, slowly pushes back up to 3 nearest zombies. Effect is doubled on flying zombies, tripled on zombies knocked into the air, and reduced to 1/3 against vehicles and giant zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover + Blover</color>\n",
+      "sourceFieldsSha256": "30d8fa6dc18e7c50de76beac2e7256c445d7e4d87dd62a1dafbd2bb3fcf868de"
     },
     {
       "id": 1421,

@@ -307,3 +307,16 @@ bool AddNativeSourceSeaTimerAllocated41(const NativePoisonRecipient41&key,float 
  a->sourceSeaMarkRemaining41=next;return true; // Actual Zombie.AddTimer0 +=, never assignment/max3.
 }
 }
+
+namespace LawnFusion {
+bool WarmNativeSourceZombieAllocated41(const NativePoisonRecipient41&key)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind)||!NativeSourceDamage41WorldSupported(key.board))return false;
+ // RemoveBuff2 is the real Unfreezing removal, preserving accumulated levels
+ // and threshold. RemoveBuff10 has no ordinary-world timed-effect writer.
+ if(auto*cold=GetNativeZombieColdData(z))cold->frozenTicks=cold->chilledTicks=0;
+ z->SetColdCounters(0,0);
+ if(!ResolveNativePoisonRecipient41(key))return true;
+ return RemoveNativePoisonAllocated41(key); // Only timed PoisonEffect; no stack reset.
+}
+}

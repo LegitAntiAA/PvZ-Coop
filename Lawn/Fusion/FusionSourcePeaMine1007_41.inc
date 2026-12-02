@@ -16,6 +16,7 @@ bool PeaMine1007Event41(Plant*p,FusionSourceGraph313Event event,int32_t)
  auto*d=GetNativePlantData(p);
  switch(event){
  case FusionSourceGraph313Event::PlantStartRise41:
+  d->sourcePeaMine1007_41.invincible=true; // Actual inherited Plant.invincible(+0x216), distinct from readiness.
   LawnNet::NetPlaySourceSound284(p->mApp,48,.5f,1.f);
   // The actual rise clip has floatParameter=0, overriding the method's default1.
   return PeaMine1007InvokeRise41(p,0.f);
@@ -113,6 +114,8 @@ bool CrashedNativeSourcePeaMine1007_41(Plant*p)
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1007||!FusionUsesSource41Plant(1007)||!d->sourcePeaMine1007_41.isAready)return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient())return true;(void)PeaMine1007Explode41(p);return true;
 }
+bool NativeSourcePeaMine1007Invincible41(const Plant*p)
+{const auto*d=GetNativePlantData(p);return d&&d->kind==1007&&FusionUsesSource41Plant(1007)&&d->sourcePeaMine1007_41.invincible;}
 void NativeSourcePeaMine1007Removing41(Plant*p,int reason)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1007||!FusionUsesSource41Plant(1007)||reason==9||reason==10||reason==13||reason==255||p->mNetGhost||p->mApp->NetIsClient()||!d->sourcePeaMine1007_41.ready)return;

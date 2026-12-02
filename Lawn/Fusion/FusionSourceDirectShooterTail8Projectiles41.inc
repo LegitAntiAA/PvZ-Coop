@@ -2,7 +2,7 @@
 // remain shared. This leaf only binds its real origin, geometry and factory.
 namespace {
 bool DirectTail8Pea41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==0&&d->sourceFromType41==1347&&
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==0&&(d->sourceFromType41==1347||d->sourceFromType41==979)&&
  !d->fireState&&!d->sourceShootByZombie41&&!d->isZombieBullet&&(d->sourceMovingWay41==0||d->sourceMovingWay41==2);}
 bool DirectTail8PeaTarget41(const Projectile*p,Zombie*z)
 {
@@ -37,16 +37,16 @@ bool CollideDirectTail8Pea41(Projectile*p)
 }
 Projectile*CreateDirectTail8Pea41(Plant*p,float x,float y,int row,uint8_t way,int raw)
 {
- Shooter33Owner41 owner(p);if(!owner.World()||!p||p->mDead||GetNativePlantData(p)->kind!=1347||raw<0||
-  row<0||row>=GetNativeFusionRowCount(p->mBoard)||(way!=0&&way!=2)||!EnsureNativeProjectileVisuals(p->mBoard,0))return nullptr;
+ Shooter33Owner41 owner(p);if(!owner.World()||!p||p->mDead||(GetNativePlantData(p)->kind!=1347&&GetNativePlantData(p)->kind!=979)||raw<0||
+  row<0||row>=GetNativeFusionRowCount(p->mBoard)||(way!=0&&(way!=2||GetNativePlantData(p)->kind!=1347))||!EnsureNativeProjectileVisuals(p->mBoard,0))return nullptr;
  NativeProjectileData shot;shot.kind=0;shot.damage=raw;
- if(!PrepareNativeProjectileSource41(shot,1347,way)||!MarkNativeSourceCapturedAttackAllocated41(shot,owner.key))return nullptr;
+ if(!PrepareNativeProjectileSource41(shot,GetNativePlantData(p)->kind,way)||!MarkNativeSourceCapturedAttackAllocated41(shot,owner.key))return nullptr;
  const auto motion=way==2?MOTION_THREEPEATER:MOTION_STRAIGHT;
  if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;q->mShadowY=y;
  q->mVelX=q->mVelY=q->mVelZ=q->mAccZ=0;q->mRotation=q->mRotationSpeed=0;q->mTargetZombieID=ZOMBIEID_NULL;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
- // SetBullet receives no Plant/fromPlant argument. The report alone is1347.
+ // SetBullet receives no Plant/fromPlant argument; actual report is its caller.
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
 }
 }

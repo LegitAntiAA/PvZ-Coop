@@ -48,9 +48,13 @@ struct SourceDelayedAction41;
 struct SourceAttackTimelinePose41;
 void ResumeNativeSourcePeaMine1007Rise41(Board*,const SourceDelayedAction41&);
 bool CrashedNativeSourcePeaMine1007_41(Plant*);
+bool NativeSourcePeaMine1007Invincible41(const Plant*);
 void NativeSourcePeaMine1007Removing41(Plant*,int reason);
 bool GetNativeSourcePeaMine1007Pose41(const Plant*,SourceAttackTimelinePose41&,bool secondary);
 bool CrashedNativeSourceSeaMine41(Plant*);
+void ResetNativeSourceGraveRoot41(Plant*);
+bool GetNativeSourceGravePose41(const Plant*,SourceAttackTimelinePose41&);
+void NativeSourceGraveRemoving41(Plant*,int reason);
 bool TryCrashedNativeSourceInstantBomb41(Plant*); // Root: after crush protection, before setting generic latch.
 bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);
 // Source CreateFreeze488C50 ordinary-world branch, with source duration and

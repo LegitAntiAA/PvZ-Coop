@@ -106,7 +106,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -470,11 +470,13 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourcePlantwalker41.inc"
 #include "FusionSourceSeaMine41.inc"
 #include "FusionSourcePeaMine1007_41.inc"
+#include "FusionSourceGrave41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,GetNativePlantData(p)->kind==1007?SourcePlantAttack41Policy::PlainPlant:SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
  if(d->kind==1007)return PeaMine1007Initialize41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
@@ -532,6 +534,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(SourceGrave41Kind(d->kind))return Grave41Update(p);
  if(d->kind==1007)return PeaMine1007Update41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);

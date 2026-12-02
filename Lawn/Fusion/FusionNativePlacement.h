@@ -51,7 +51,7 @@ inline bool IsFusionSourcePresentOverlayKind(uint16_t kind){return kind==256;}
 // same-cell Puff actors to three before trying a source recipe.
 inline bool IsFusionSourcePuffKind(uint16_t kind)
 {
-    if((kind==1280||kind==990||kind==1384)&&FusionUsesSource41Plant(kind))return true; // Source PuffPlants category14.
+    if((kind==1280||kind==990||kind==1384||kind==1301)&&FusionUsesSource41Plant(kind))return true; // Source PuffPlants category14.
     switch(kind)
     {
     case 6:case 908:case 929:case 1018:case 1019:case 1021:case 1022:case 1031:
@@ -86,6 +86,11 @@ Plant* TryPlaceNativeFusionPlant(Board* board, int column, int row,
 // callback; it acquires no glove lease. Unavailable is distinct from a proven
 // source null result, so callers must never turn it into Crashed/Die fallback.
 enum class NativeSourceExistingPlacement41Result:uint8_t {Unavailable,Rejected,Ready,Placed};
+// Actual isFreeSet=false world factory: CheckBox, then real CheckMix/null.
+// Unavailable never means source null. Ready direct birth shares the genuine
+// fresh UID/native initializer after its exact rules pass, without UI changes.
+NativeSourceExistingPlacement41Result ProbeNativeSourceSetPlant41(Board*,int column,int row,uint16_t kind);
+NativeSourceExistingPlacement41Result TryCreateNativeSourceSetPlant41(Board*,int column,int row,uint16_t kind,Plant*& result);
 NativeSourceExistingPlacement41Result ProbeNativeSourceExistingPlacement41(const Plant*,int column,int row);
 NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*,int column,int row,Plant*& result);
 

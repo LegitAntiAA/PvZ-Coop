@@ -8,6 +8,7 @@
 #include "FusionSourceLittleCabbage41Rules.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionSourceTentacle960_41Rules.h"
+#include "FusionSourceFlyingDragon979_41Rules.h"
 #include <vector>
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
@@ -23,7 +24,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -44,6 +45,7 @@ struct NativeWorldRemainder269AuxState
     SourceLittleCabbage41State littleCabbage41;
     SourcePortalCornHole41State portalCornHole41;
     SourceTentacle960_41State tentacle960_41;
+    SourceFlyingDragon979_41State flyingDragon979_41;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};
@@ -95,6 +97,9 @@ bool IsNativeSourceTentacle960Holding41(const Zombie*);
 Projectile* CreateNativeSourceTentacle960_41(const NativePlant41Key&,uint8_t mode,int damage,float x,float y,float homeX,float homeY,int row);
 struct NativeSnapshotFrame;
 void ProjectNativeSourceTentacle960Frame41(NativeSnapshotFrame&);
+void NativeSourceFlyingDragon979Removing41(Projectile*);
+bool CanCreateNativeSourceFlyingDragon979_41(const NativePlant41Key&);
+Projectile* CreateNativeSourceFlyingDragon979_41(const NativePlant41Key&);
 bool HasNativeSourceWinterCloud41(const Board*);
 bool CanSetNativeSourceWinterCloud41(Board*);
 Projectile* SetNativeSourceWinterCloud41(const NativePlant41Key&,bool melonSputter,uint8_t sourceStatus);

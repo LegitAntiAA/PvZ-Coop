@@ -222,6 +222,7 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         else if(action.kind==SourceDelayedAction41Kind::TowerMineRiseOver41||action.kind==SourceDelayedAction41Kind::TowerMineDelayDie41)ResumeNativeSourceTowerMine41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::TowerProduceSun41)ResumeNativeSourceTowerSun41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra)ResumeNativeSourceThreeGatling1271_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::BambooDragon979Summon)ResumeNativeSourceBambooDragon979_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::CherryGatling901Burst)ResumeNativeSourceCherryUltimate901_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::SniperCattailStream)ResumeNativeSourceSniperCattail41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::SPThreeIntro||action.kind==SourceDelayedAction41Kind::SPThreeDeathVolley)ResumeNativeSourceSPThree41(board,action);

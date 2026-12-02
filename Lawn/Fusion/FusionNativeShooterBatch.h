@@ -97,6 +97,20 @@ void ResumeNativeSourceDirectTail8_41(Board*,const SourceDelayedAction41&);
 bool GetNativeSourceDirectTail8Pose41(const Plant*,SourceAttackTimelinePose41&,bool secondary=false);
 bool CaptureNativeSourceDirectTail8Target41(Plant*,NativePlantData&);
 bool IsNativeSourceShooterController41(const Plant*);
+bool IsNativeSourceShooterTail5_41(const Plant*);
+bool IsNativeSourceJalaGatling312_41(const Plant*);
+bool IsNativeSourceBambooDragon979_41(const Plant*);
+bool NativeSourceShield43Guarding41(const Plant*);
+bool NativeSourceShield43Counter41(Plant*,Zombie*);
+void NativeSourceShield43IntroOver41(Plant*);
+void ResumeNativeSourceBambooDragon979_41(Board*,const SourceDelayedAction41&);
+bool RestoreNativeSourceShooterTail5Clock41(Plant*);
+bool RestoreNativeSourceJalaGatling312Clock41(Plant*);
+bool RestoreNativeSourceBambooDragon979Clock41(Plant*);
+bool GetNativeSourceShooterTail5Pose41(const Plant*,SourceAttackTimelinePose41&);
+bool GetNativeSourceJalaGatling312Pose41(const Plant*,SourceAttackTimelinePose41&,bool secondary);
+bool GetNativeSourceBambooDragon979Pose41(const Plant*,SourceAttackTimelinePose41&);
+bool TryActivateNativeSourceJalaGatling312_41(Plant*);
 bool IsNativeShooterBatch(const Plant* plant);
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* plant);
 void InitializeNativeShooterBatch(Plant* plant);
@@ -119,6 +133,7 @@ void NativeShooterBatchChomperSwallowed(Plant* plant);
 // this creates exactly one real projectile and never damages its source plant.
 bool LaunchNativePotatoPuff(Plant* plant,int damage);
 bool IsNativeShooterBatchProjectile(const Projectile* projectile);
+bool IsNativeSourceJalaGatling312Projectile41(const Projectile*);
 bool IsNativeSourceShadow210_41(const Projectile*); // Own SmoothTrack12 angular velocity; skip stock spin.
 bool IsNativeSourceSmoothTrack12Projectile41(const Projectile*); // Genuine210 and242's actual smallSun8.
 bool IsNativeSourceShooterGrowth3_41Plant(const Plant*);

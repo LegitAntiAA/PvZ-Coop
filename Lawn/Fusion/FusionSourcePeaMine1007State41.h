@@ -1,10 +1,11 @@
 #pragma once
 #include "FusionSourcePeaMine1007Graph41.h"
+#include "FusionShooterParent41Rules.h"
 #include <cmath>
 namespace LawnFusion {
 // Actual PotatoMine readiness/flash fields and PeaMine's independent shoot layer.
 struct SourcePeaMine1007State41 {
- bool ready=false,isAready=false;
+ bool ready=false,isAready=false,invincible=false;
  float flashInterval=0,flashTime=0;
  SourceAttackTimeline41 secondary;
  uint32_t secondaryEvents=0;
@@ -12,7 +13,7 @@ struct SourcePeaMine1007State41 {
 inline bool SourcePeaMine1007Fresh41(const SourcePeaMine1007State41&s)
 {
  const auto&t=s.secondary;
- return !s.ready&&!s.isAready&&!s.flashInterval&&!s.flashTime&&!t.ready&&t.phase==SourceAttackPhase41::Idle&&
+ return !s.ready&&!s.isAready&&!s.invincible&&!s.flashInterval&&!s.flashTime&&!t.ready&&t.phase==SourceAttackPhase41::Idle&&
   !t.loops&&!t.seconds&&!t.shootQueued&&!t.shoot2Queued&&!t.nearZombie&&!t.shotConsumed&&!t.blending&&
   t.outgoing==SourceAttackPhase41::Idle&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration&&!s.secondaryEvents;
 }

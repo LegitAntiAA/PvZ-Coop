@@ -42,6 +42,7 @@ bool CanSetNativePoison41(Zombie*,float sourceSeconds=10);
 bool SetNativeSourceKelpedAllocated41(const NativePoisonRecipient41&,float seconds,bool land);
 bool AddNativeSourceSeaTimerAllocated41(const NativePoisonRecipient41&,float seconds);
 Zombie* ResolveNativePoisonRecipient41(const NativePoisonRecipient41&); // Same allocated generation, including a synchronous lethal tail.
+bool WarmNativeSourceZombieAllocated41(const NativePoisonRecipient41&); // Actual Zombie.Warm: RemoveBuff2/10/0/4, after lethal damage too.
 bool RemoveNativePoisonAllocated41(const NativePoisonRecipient41&); // Actual RemoveBuff4; no creation or untimed-stack removal.
 bool SetNativePoisonAllocated41(const NativePoisonRecipient41&,float sourceSeconds=10);
 bool AddNativePoisonLevelAllocated41(const NativePoisonRecipient41&); // Actual virtual AddPoisonLevel61 on the same retained generation.

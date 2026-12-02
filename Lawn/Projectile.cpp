@@ -1674,7 +1674,7 @@ void Projectile::Update()
 	{
 		mClickBackoffCounter--;
 	}
-    if (!LawnFusion::IsNativeSourceSmoothTrack12Projectile41(this) && !LawnFusion::IsNativeWorldRemainder269Aux(this) && !LawnFusion::IsNativeRemainingLeaves269Projectile(this) && !LawnFusion::IsNativeStar269Projectile(this) && !LawnFusion::IsNativeWater268Projectile(this) && !LawnFusion::IsNativeChomper268Projectile(this))
+    if (!LawnFusion::IsNativeSourceJalaGatling312Projectile41(this) && !LawnFusion::IsNativeSourceSmoothTrack12Projectile41(this) && !LawnFusion::IsNativeWorldRemainder269Aux(this) && !LawnFusion::IsNativeRemainingLeaves269Projectile(this) && !LawnFusion::IsNativeStar269Projectile(this) && !LawnFusion::IsNativeWater268Projectile(this) && !LawnFusion::IsNativeChomper268Projectile(this))
 	    mRotation += mRotationSpeed;
 
 	if (mIsPlayingImpactAnimation) 
@@ -1991,6 +1991,7 @@ void Projectile::DrawShadow(Graphics* g)
 //0x46EB20
 void Projectile::Die()
 {
+    LawnFusion::NativeSourceFlyingDragon979Removing41(this);
     LawnFusion::NativeSourcePortalCornHoleRemoving41(this);
     LawnFusion::NativeSourceObstacle313Removing(this);
 	LawnFusion::NativeCompanion269Removing(this,true);

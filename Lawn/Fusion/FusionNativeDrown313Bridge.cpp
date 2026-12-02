@@ -1,4 +1,5 @@
 #include "FusionNativeTower41.h"
+#include "FusionNativeReactive41.h"
 #include "FusionNativeDrown313Bridge.h"
 #include "FusionDrown343Rules.h"
 #include "FusionNativeJackbox309Bridge.h"
@@ -30,7 +31,7 @@ bool Traits(const Plant* p,bool& invincible,bool& pumpkin,bool& flying,bool& pot
 {
     if(!p||!GetNativePlantData(p))return false;bool lily=false;
     if(!GetNativeRemaining269PlantTags(p,flying,pumpkin,pot,lily))return false;
-    invincible=NativeSourceTowerMineInvincible41(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||
+    invincible=NativeSourcePeaMine1007Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||
         NativeShooterBatchInvulnerable(p)||NativeStar269Invulnerable(p)||NativeRemaining269Invulnerable(p);
     return true;
 }

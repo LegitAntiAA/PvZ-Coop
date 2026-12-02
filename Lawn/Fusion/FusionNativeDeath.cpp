@@ -183,6 +183,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
 {
     ApplyNativeSourcePotEffectsRemoving41(plant); // Actual unconditional Pot.Must54, including existing relocation/Mix removal.
     NativeSourcePeaMine1007Removing41(plant,sourceReason);
+    NativeSourceGraveRemoving41(plant,sourceReason);
     NativeSourceLanternPea41Removing(plant);
     RemoveNativeSourceBigSniper946Lines41(plant);
     RemoveNativeSourceBigNutFixedKnockBack41(plant);

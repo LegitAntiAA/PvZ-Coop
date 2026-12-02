@@ -26,6 +26,10 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeDisablePlant53_41.h"
 #include "FusionNativePlacement.h"
+#include "FusionSourceSetPlant41Data.h"
+#include "FusionNativeFrozenPlant41.h"
+#include "../Net/NetPresentation.h"
+#include "../../Sexy.TodLib/TodCommon.h"
 #include "FusionSourceExistingPlacement41Contracts.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeCompanions269.h"
@@ -886,6 +890,8 @@ Plant* TryCreateNativeSourceFreeSet41(Board*board,int column,int row,uint16_t ki
  return p&&!p->mDead&&p->mNetId==id&&d&&d->kind==kind&&d->instanceToken==token?p:nullptr;
 }
 
+#include "FusionNativeSourceSetPlant41.inc"
+
 Plant* TrySpawnNativeFusionPlant(Board* board, int column, int row,
     const NativePlantData& incomingProvenance)
 {
@@ -1023,6 +1029,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                data->kind==312&&FusionUsesSource41Plant(312)?TryActivateNativeSourceJalaGatling312_41(plant):
                 data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):
                 CanActivateNativeSourceLanternPea41(plant)?ClickNativeSourceLanternPea41(plant):
                 FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):
