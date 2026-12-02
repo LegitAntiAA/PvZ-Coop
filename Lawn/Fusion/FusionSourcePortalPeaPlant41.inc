@@ -41,7 +41,6 @@ bool UpdatePortalPeaPlant41(Plant*p)
   if(direct){PortalPeaPlant41Shoot(p);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}
   if(!TryFinishSourceShooterFixed41(d->sourcePortalPea41.parent,.02f,active))return true;
  }
- if(!StepNativeSourceAttack41(p,.01f,1.f,false))return true;
  d=GetNativePlantData(p);auto&s=d->sourcePortalPea41;d->idleSeconds+=.01f;
  if(active){s.countdown-=.01f*GetNativeSourceAttackSpeedFactor41(p);
   if(s.countdown<0){s.countdown=RandRangeFloat(.95f,1.05f);

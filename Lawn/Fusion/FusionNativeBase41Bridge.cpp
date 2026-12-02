@@ -1,4 +1,5 @@
 #include "FusionNativeBase41Bridge.h"
+#include "FusionNativeLobber.h"
 #include "FusionNative.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeVisual.h"
@@ -107,6 +108,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p->mBoard);if(!d||!c||!FusionUsesSource41Plant(d->kind))return;
  const auto uid=p->mBoard->mPlants.DataArrayGetID(p);if(!uid)return;
  std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
+ (void)RefreshNativeSourceThrower8_41PotEffect(p);
  if(d->kind==990)d->batchMode=1; // Actual OnMove -> one PlayerLoop yield -> UpdateShield.
 }
 void RemoveNativeSourcePlantListOrder41(Plant* p)

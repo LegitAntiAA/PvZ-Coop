@@ -11,6 +11,14 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionLobberProfile source41Profiles[] = {
+    {1210,119,PROJECTILE_KERNEL,80,0,0,false},{1210,120,PROJECTILE_BUTTER,80,0,0,true},
+    {1343,186,PROJECTILE_MELON,120,0,0,false},
+    {1363,196,PROJECTILE_KERNEL,60,0,0,false},{1363,197,PROJECTILE_BUTTER,60,0,0,true},
+    {1375,200,PROJECTILE_CABBAGE,40,0,0,false},
+    {1378,203,PROJECTILE_CABBAGE,60,0,0,false},
+    {1411,225,PROJECTILE_KERNEL,40,0,0,false},{1411,226,PROJECTILE_BUTTER,40,0,0,true},
+    {1439,242,PROJECTILE_CABBAGE,40,0,0,false},
+    {1491,260,PROJECTILE_CABBAGE,0,0,0,false},
     {957,176,PROJECTILE_WINTERMELON,300,0,0,false},
     {1286,158,PROJECTILE_MELON,80,0,0,false},
     {1398,211,PROJECTILE_CABBAGE,60,0,0,false},
@@ -276,10 +284,11 @@ bool TryGetFusionSource41LobberSplashDamage(int base,int colliderCount,bool enha
 bool FusionSource41LobberGroundHit(float height,float downwardVelocity,double pixelsY)
 {return std::isfinite(height)&&std::isfinite(downwardVelocity)&&std::isfinite(pixelsY)&&pixelsY>0&&height>float(-.5*pixelsY)&&downwardVelocity>0;}
 float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,bool shootingMode)
-{if(shootingMode||pot!=1112)return original;if(kind==1126)return 3.33f;if(kind==1399)return 10.f;if(kind==1398)return 2.f;
+{if(shootingMode||pot!=1112)return original;if(kind==1375||kind==1378)return 2.f;if(kind==1439)return 1.5f;
+ if(kind==1126)return 3.33f;if(kind==1399)return 10.f;if(kind==1398)return 2.f;
  return kind==26||kind==1111||kind==1118||kind==1281||kind==1489||kind==1490?2.f:original;}
 int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)
-{return kind==28||kind==1376||kind==1117||kind==1121||kind==1209||kind==1211||kind==1400||kind==1434||kind==1203?(pot==1114?2:4):0;}
+{return kind==28||kind==1376||kind==1117||kind==1121||kind==1209||kind==1211||kind==1400||kind==1434||kind==1203||kind==1210||kind==1363||kind==1411?(pot==1114?2:4):0;}
 bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot)
 {return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1149||kind==1314||kind==1315||kind==1316||kind==1433||kind==1126||kind==1196||kind==1408||kind==957);}
 const FusionShooterTimingProfile* FindFusionExtendedLobberTimingProfile(uint16_t kind,const char* state)

@@ -1,5 +1,6 @@
 #include "FusionPlantAttack41Timeline.h"
 #include "FusionSourceGraph313.h"
+#include "FusionSourcePumpkinAttack41Rules.h"
 #include <algorithm>
 #include <cmath>
 namespace LawnFusion
@@ -59,6 +60,18 @@ bool Immediate(SourcePlantAttack41State& s)
 }
 bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy p,const SourceAttackTimeline41& t)
 {
+    if(p==SourcePlantAttack41Policy::Thrower&&t.ready){
+        // Structural bounds only. Exact8 kind/duration/marker/fade domains are
+        // bound by the native outer validator to FusionSourceThrower41Rules.
+        const auto phase=unsigned(t.phase),outgoing=unsigned(t.outgoing);
+        if(phase<7||phase>10||!std::isfinite(t.seconds)||t.seconds<0||t.seconds>2||t.nearZombie||
+           (phase!=7&&t.loops)||!std::isfinite(t.outgoingSeconds)||!std::isfinite(t.fadeElapsed)||!std::isfinite(t.fadeDuration))return false;
+        if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;
+        return outgoing>=7&&outgoing<=10&&(outgoing==7||!t.outgoingLoops)&&t.outgoingSeconds>=0&&t.outgoingSeconds<=2&&
+            t.fadeElapsed>=0&&t.fadeElapsed<t.fadeDuration&&t.fadeDuration>0&&t.fadeDuration<=.25f;
+    }
+    if(t.shoot2Queued)return false;
+    if(t.ready&&SourcePumpkinPhase41(t.phase))return SourcePumpkinTimeline41Structural(p,t);
     if(!t.ready)return t.phase==Phase::Idle&&!t.loops&&t.seconds==0&&!t.shootQueued&&!t.nearZombie&&!t.shotConsumed&&
         !t.blending&&t.outgoing==Phase::Idle&&!t.outgoingLoops&&t.outgoingSeconds==0&&t.fadeElapsed==0&&t.fadeDuration==0;
     if(!Mutable(p)||!PhaseAllowed(p,t.phase)||!FusionSourceGraph313CursorValid(*State(t.phase),{t.loops,t.seconds})||

@@ -260,6 +260,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     }
     if(!SourceLichen41KindStateValid(v.kind,v.sourceLichen41)||
        ((!FusionUsesSource41Plant(v.kind)||!SourceLichen41Kind(v.kind))&&v.sourceLichen41.ready))io.valid=false;
+    if(v.kind==1327)io.F32(v.sourcePumpkinSupplyTimer41);
+    if(!SourcePumpkinSupplyTimer41Valid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePumpkinSupplyTimer41))io.valid=false;
     if(v.kind==1375)
     {auto& ice=v.sourceIceCabbage41;io.U8(ice.phase);io.F32(ice.elapsed);io.F32(ice.restoreSpeed);io.F32(ice.remaining);io.I32(ice.startedNativeTick);}
     if(!SourceIceCabbage41Valid(v.sourceIceCabbage41)||
@@ -820,7 +822,24 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1384){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode>1||v.waterTargetId||v.waterTargetToken||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>1.02f):v.shootSeconds!=-1))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceLotus41Kind(v.kind)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks>1||v.batchBagCount>1||v.batchMode>1||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>2):(v.shootSeconds!=-1)))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==957){if(!v.sourceWinterMelon95741.ready||v.animationSpeed<.9f||v.animationSpeed>1.1f)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&FindSourceThrower41(v.kind)){
+            if(v.sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower||!v.sourceAttack41.timeline.ready||
+               !SourceThrower41TimelineExactValid(v.kind,v.sourceAttack41)||v.batchShotCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||
+               (v.kind==1363?v.batchBagCount>1:v.batchBagCount!=0)||
+               (v.kind==1375?(v.batchMode!=(v.sourceIceCabbage41.phase?25:0)):v.batchMode!=0))return false;
+            const float interval=v.sourceAttack41.interval;
+            if(v.kind==1375?(v.sourceIceCabbage41.phase==1?(interval!=.2f&&interval!=2.f&&interval!=3.f):(interval!=2.f&&interval!=3.f)):
+               v.kind==1439?(interval!=1.5f&&interval!=2.25f):interval!=3.f)return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&SourceLichen41Kind(v.kind)){if(!v.sourceLichen41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourcePumpkinAttack41Kind(v.kind)){
+            if(!SourcePumpkinTimeline41Valid(v.kind,v.sourceAttack41.timeline,v.batchShotCount)||!SourceShooterParent41Fresh(v.sourceAttack41.parent)||
+               v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1||v.idleSeconds!=0||
+               (v.kind==1327?(v.batchMode>2||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly):
+                (v.batchMode||v.sourceAttack41.policy!=SourcePlantAttack41Policy::PlainPlant)))return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&(v.kind==1413||v.kind==1435||v.kind==1436)){
             if(v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
                (v.kind==1413?(v.batchMode>2||v.shootSeconds<0||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly):

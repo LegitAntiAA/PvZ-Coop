@@ -26,6 +26,7 @@
 #include "../Board.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativePlantDisable363.h"
+#include "FusionSourceThrower41Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeAction267.h"
 #include "FusionSplitShooterRules.h"
@@ -96,6 +97,7 @@ bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,fl
     if(d->sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound||
        (policy==SourcePlantAttack41Policy::GatlingDoom930?(d->kind!=930&&d->kind!=972):
         policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
+        policy==SourcePlantAttack41Policy::Thrower?!FindSourceThrower41(d->kind):
         policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;
     const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
     SourcePlantAttack41State next;
@@ -357,7 +359,8 @@ bool AdoptNativeSourceAttackPresentation41(Plant* p)
     if(!p||!p->mBoard)return false;auto* cache=ClientPresentation41(p->mBoard);if(!cache)return false;
     const auto uid=p->mBoard->mPlants.DataArrayGetID(p);const auto* d=GetNativePlantData(p);
     if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p||!d)return false;
-    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly)
+    if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly||
+       d->sourceAttack41.policy==SourcePlantAttack41Policy::PlainPlant||d->sourceAttack41.policy==SourcePlantAttack41Policy::Thrower)
     {cache->plants.erase(uid);return true;}
     if(!Attack41Current(p,false)||!p->mNetGhost||!d->sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(*d))return false;
     cache->plants[uid]={d->instanceToken,d->kind,p->mNetId,d->sourceAttack41,false};return true;

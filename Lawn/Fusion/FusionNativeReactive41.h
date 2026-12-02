@@ -3,6 +3,7 @@
 #include <cstdint>
 class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
+void StepNativeSourceLichenYield41(Plant*);
 struct NativePlantData;
 bool IsNativeSourceUltimateIceDoom41(const Plant*);
 bool CanSelectNativeSourceUltimateIceDoom41(const Plant*);

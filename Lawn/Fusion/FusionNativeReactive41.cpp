@@ -58,6 +58,17 @@
 #include <limits>
 #include <bit>
 namespace LawnFusion {
+void StepNativeSourceLichenYield41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);NativePlant41Key key;
+ if(!d||!SourceLichen41BladeKind(d->kind)||!FusionUsesSource41Plant(d->kind)||!TryBindNativePlant41(p,key)||
+    p->mDead||p->mNetGhost||key.app->NetIsClient()||key.board->mPaused||key.app->mGameScene!=SCENE_PLAYING)return;
+ auto&s=GetNativePlantData(p)->sourceLichen41;
+ if(s.drawYieldPending&&s.drawYieldStarted!=key.board->mMainCounter){
+  s.bladeDrawn=true;s.drawYieldPending=false;s.drawYieldStarted=-1;
+  LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
+ }
+}
 bool ChargeNativeLichen41(Plant*p)
 {
  const auto*d=GetNativePlantData(p);NativePlant41Key key;

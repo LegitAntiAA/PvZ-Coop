@@ -17,6 +17,11 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {186,65535,65535,11,255,false,false},
+    {196,65535,65535,11,255,false,false},
+    {197,65535,65535,11,255,false,false},
+    {200,24,24,5,255,true,true},
+    {242,0,0,4,255,false,false},
     {176,56,56,3,255,false,false},
     {158,112,112,1,6,false,false},
     {157,0,0,4,255,true,true},
@@ -128,6 +133,11 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {186,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_squashMelon.prefab"},
+    {196,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_kernal_squash.prefab"},
+    {197,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_butter_squash.prefab"},
+    {200,.4f,2.0175073f,1.3134866f,-.012087107f,-.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_ice.prefab"},
+    {242,.4f,2.0175073f,1.3134866f,-.012087107f,-.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_three.prefab"},
     {176,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_winterMelon_ultimate.prefab"},
     {158,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_melon_hypno.prefab"},
     {157,0.35f,1.0f,1.0f,0.0f,0.0f,"Resources/bullet/prefabs/Bullet_cabbage_small.prefab"},
@@ -188,6 +198,7 @@ inline bool TryGeneratedLobber41NativeBounce(int priorHits,float& vx,float& nati
 inline float GeneratedLobber41RotationStep(uint16_t kind,int boardTick,float vx,unsigned sourceWay)
 {
  if(boardTick<0||boardTick%2)return 0;
+ if(kind==186||kind==196||kind==197)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
  if(const auto* p=FindGeneratedLobber41(kind);p&&p->sunRotation)return -500.f*.02f*float(3.14159265358979323846/180.);
  return GeneratedKernel41RotationStep(boardTick,vx,sourceWay);
 }

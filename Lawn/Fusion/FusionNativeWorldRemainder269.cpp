@@ -1,3 +1,4 @@
+#include "FusionNativeGeneratedLobber41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeZombieVisual.h"
@@ -410,6 +411,7 @@ bool UpdateNativeWorldRemainder269Aux(Projectile* p)
     if(s->family==NativeWorldRemainder269Family::Radiation41)return UpdateSourceRadiation41(p);
     if(s->family==NativeWorldRemainder269Family::ConnectPortal41)return UpdateSourceConnectPortal41(p);
     if(s->family==NativeWorldRemainder269Family::WinterCloud41)return UpdateSourceWinterCloud41(p);
+    if(s->family==NativeWorldRemainder269Family::SquashResidue41)return UpdateNativeSourceSquashResidue41(p);
     if(s->family==NativeWorldRemainder269Family::Meteorite)
     {
         if(s->impacted)return true;p->mVelY+=float(.00098*GetNativeFusionPixelsY(p->mBoard));Position(p,p->mPosX+20+p->mVelX,p->mPosY+20+p->mVelY);p->mRotation=std::fmod(p->mRotation-pi*.01f,2*pi);

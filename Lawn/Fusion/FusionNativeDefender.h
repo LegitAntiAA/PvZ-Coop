@@ -11,6 +11,7 @@ class Zombie;
 namespace LawnFusion
 {
 bool NativeSourcePumpkinCrashed41(Plant*);
+bool UpdateNativeSourcePumpkin41(Plant*); // Own Update before disabled/held returns.
 // Actual callbacks share the existing DamageInfo/Event2 publishers.
 void NativeSourceThreePumpkinDamage41(Plant*,Zombie*,int report,int64_t resolvedDamage);
 void NativeSourceJalaPumpkinDeath41(Plant*,Zombie*);

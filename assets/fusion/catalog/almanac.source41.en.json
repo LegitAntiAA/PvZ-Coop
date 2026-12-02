@@ -2997,6 +2997,14 @@
       "sourceFieldsSha256": "5c028afd9db7ffc63eb40f450d97f69227ae98a80ff93aaea1dcce0b92400fed"
     },
     {
+      "id": 1327,
+      "name": "Chompkin",
+      "introduce": "<align=left><color=black>Chompkin opened a gym for Chompers, meant to help them digest better, burn fat, and stay in shape. It became wildly popular, but he's not happy. \"They're not training, they're eating! My gym’s become a buffet!\" he vents.</color>",
+      "info": "Chompkin can instantly end the disgestion time of chompers inside if it has the Stomach Sac to do so.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Periodically uses a reserve Digestive Sac to help the Chomper plant in the same tile to instantly finish digesting (or to instantly recharge the Devour abilities of Chompzillas and its fusions).\n<color=black>•</color> Generates 1 Digestive Sac every 40s, up to a maximum of 3 at the same time. First Digestive Sac takes 7.5s to generate.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper > Pumpkin</color>\n",
+      "sourceFieldsSha256": "543c15aa65af8a705917d26ae73466722fe586ac4a1756d2f77f1434856eafc9"
+    },
+    {
       "id": 1328,
       "name": "Stench-spreader",
       "info": "Stench-spreader shoots peas in 3 lanes that can create gas clouds if they hit a poisoned zombie!\n\n<color=black>Damage: </color><color=#8B0000>30×3/1.5s</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>\n<color=black>•</color> Projectiles add 1 Poison value to zombies on hit.\n<color=black>•</color> If the zombie hit is already in a Poisoned state, creates a Toxic Cloud at the zombie's feet that lasts for 6s, applying 1 Poison value and dealing damage equal to 20× the total projectiles fired in one volley by all Poison-system straight-shooting plants in this lane per second to all zombies caught within. There can be up to 1 active Toxic Cloud per lane.</color>",
@@ -3085,6 +3093,14 @@
       "sourceFieldsSha256": "4cbf4f663c07decc86c16234fc9eec711ad2e39dedbe82875cf753bd2ec665b2"
     },
     {
+      "id": 1343,
+      "name": "Gourd-pult",
+      "introduce": "<align=left><color=black>Squash is heavy, but too soft. Melons are heavy too, but too fragile. Now those problems are solved. Or possibly combined.</color>",
+      "info": "Gourd-pults projectiles crush zombies like a Squash, then shatter like a Melon, dealing splash damage.\n\n<color=black>Damage: </color><color=#8B0000>120 (Squash)/3s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles deal area crush damage on landing, then break shortly after, dealing splash damage with fall-off similar to Melon-pult.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Melon-pult</color>\n",
+      "sourceFieldsSha256": "7e5509d13ebed8926b33d05494a29e6119d2da4e5629a121f2827ea13e6b70c2"
+    },
+    {
       "id": 1344,
       "name": "Cherry Squash",
       "info": "Cherry Squash unleashes a Cherry Bomb explosion upon squashing a zombie.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash) + 1800 (3×3, Cremator)</color>\n<color=black>Detection Range: </color><color=#8B0000>2 tiles to the left; 3 tiles to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing, triggers a Cherry Bomb explosion.</color>",
@@ -3115,6 +3131,14 @@
       "info": "Puff-kin starts out very weak, but has constant healing and gains extra abilities as it gains health!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Restores 50 HP every 3s. Starts out at 1/4 max HP.\n<color=black>•</color> At 1/3 max HP or more, gains a 50% incoming damage reduction.\n<color=black>•</color> At 2/3 max HP or more, absorbs damage for the plant inside.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom > Pumpkin</color>\n",
       "sourceFieldsSha256": "5312bd1335752fc1559f7820f9ccfd44fe81d994d26d4391f519051a6d6d1fb4"
+    },
+    {
+      "id": 1350,
+      "name": "Fumy Pumpkin",
+      "introduce": "<align=left><color=black>\"I can attack in both forward and backward directions,\" says Fumy Pumpkin confidently. \"I'm a bidirectional Fume-shroom.\" However, he doesn't appear to have noticed that he's facing a different direction from everyone else.</color>",
+      "info": "Fumy Pumpkin can attack like a Fume-shroom… though the direction seems a little off.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000> Targets from his own tile, up to 3 tiles both above and below</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom > Pumpkin</color>\n",
+      "sourceFieldsSha256": "663e78cfbe27b5897efb4a31523f7e57276bfb108e037e2fedcf296a947f4121"
     },
     {
       "id": 1351,
@@ -3205,6 +3229,14 @@
       "sourceFieldsSha256": "f74988c7ecba8e021a69a337f88dab9ab333f7468711d72bb08b82a8238758e7"
     },
     {
+      "id": 1363,
+      "name": "Butternut-pult",
+      "introduce": "<align=left><color=black>Butternut-pult was never good at biology. He's always believed that the idea of \"apical dominance\" is wrong, but he's learned to keep that opinion to himself, not because he's embarrassed about his grades, but because he doesn’t want anyone to realize he's a corn with an underdeveloped tip.</color>",
+      "info": "Butternut-pults projectiles slam zombies like a Squash, and have a chance to butter the ones that get crushed.\n\n<color=black>Damage: </color><color=#8B0000>60/3s (Squash)</color>\n<color=black>Special: </color><color=#8B0000>Projectiles deal area squash damage when they land. Has a 25% chance to throw a Butter Squash, dealing 60 damage and applying 4s of Butter stun to up to 3 damaged targets.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "90a4f385668a9a82d5b11e3b5f0e95b462c6044d2ef113088f521675428540f2"
+    },
+    {
       "id": 1365,
       "name": "Zodiac-shroom",
       "introduce": "<align=left><color=black>Zodiac-shroom worries that the loose tuft of fuzz on top of his cap makes him look silly, though most zombies would never understand why that bothers him.</color>",
@@ -3243,6 +3275,14 @@
       "introduce": "<align=left><color=black>Doom Pumpkin is always advertising his services as being great for healthier-looking skin, but plant inspectors often complain that his treatments are dangerously radioactive.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Pumpkin</color>\n",
       "sourceFieldsSha256": "e93cd88b8e2314c796669c3c20c6c0aea0ca28f721609e6ec78466400d8f4240"
+    },
+    {
+      "id": 1375,
+      "name": "Coldslaw",
+      "introduce": "<align=left><color=black>\"You have no idea how terrifying that place was,\" Coldslaw says, still shaken. \"A land of extreme cold, where countless plants were frozen forever. If I hadn't risked my life to open the door back outside, we vegetables would've all died in there.\" Oh, he's talking about his adventure inside Dave's refrigerator again.</color>",
+      "info": "Coldslaw lobs frozen cabbages and attacks faster when hitting frozen enemies.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>On hitting a Frozen zombie, the projectile can bounce once, and Coldslaw's attack speed is greatly increased for 3s. This effect can only trigger again 1.5s after it ends.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "5eab9b5e3fd7a9dc70de844dfb0b13a65f912f9d3eaba6687243d6703e43e282"
     },
     {
       "id": 1376,
@@ -3619,6 +3659,14 @@
       "introduce": "<align=left><color=black>What we know about Caltrop-shroom is that he was once a police officer who resigned due to injury. Beyond that, we know nothing about his previous work. A recent discovery may help uncover his past: a plant spotted him frantically searching for a race game where players control Spikeweed.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Spikeweed</color>\n",
       "sourceFieldsSha256": "846e3e31e6fed53c4e0247a386ce285d6993cdc51f9305530bb878e668875f5c"
+    },
+    {
+      "id": 1439,
+      "name": "Cabbage Tri-pult",
+      "introduce": "<align=left><color=black>\"The basket shots? I made those myself. My basketball career depends on them.\" Cabbage Tri-pult laughed during an interview. \"My secret to winning championships lies in these shots. I've never met an opponent who could block three balls at once.\"</color>",
+      "info": "Cabbage Tri-pult rapidly throws layered cabbages across three lanes.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Each attack cycle targets his own lane and the two lanes above and below. Attacks benefit from edge lane compensation.\n<color=black>•</color> After hitting a target, projectiles split into a regular cabbage targeting the nearest zombie in the adjacent upper and lower lanes. Projectiles originally fired in its own lane can split one additional time.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "9a57aca9e051bb84ec11f07e97cadbfa420b814833be96ee214008880cdf7edc"
     },
     {
       "id": 1440,

@@ -11,6 +11,7 @@
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeFurnace41.h"
 #include "FusionNativePlantDisable363.h"
+#include "FusionSourceThrower41Rules.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeBase41Bridge.h"
@@ -91,6 +92,10 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(FusionUsesSource41Plant(data->kind)&&FindSourceThrower41(data->kind)){
+        if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceThrower8_41(plant))plant->Die(255);
+        return;
+    }
     if(FusionUsesSource41Plant(data->kind)&&SourcePlainPlant41Kind(data->kind)){
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
         plant->mLaunchCounter=plant->mShootingCounter=plant->mDoSpecialCountdown=plant->mStateCountdown=0;
@@ -297,8 +302,12 @@ void UpdateNativePlant(Plant* plant)
         return;
     }
 
+    // One base modifier tick for DamageOnly actors, including disabled ones.
+    // Their derived animation/attack callbacks never spend the same delta again.
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    StepNativeSourceLichenYield41(plant); // UniTask.Yield survives a disabled main Animator.
+    if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.
     if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212)&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
@@ -319,6 +328,7 @@ void UpdateNativePlant(Plant* plant)
     }
     if(UpdateNativeSourceScaredyNut41(plant))return;
     if(UpdateNativeSource930Plant41(plant)||UpdateNativeSource1425Plant41(plant))return;
+    if(UpdateNativeSourceThrower8_41(plant))return;
     if(UpdateNativeSourceWinterMelon95741(plant))return;
     if(const auto* d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceMine41ProducerKind(d->kind))UpdateNativeProducer(plant);
     if(UpdateNativeBamboo41(plant))return;

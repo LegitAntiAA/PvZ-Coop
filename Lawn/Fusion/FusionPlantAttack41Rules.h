@@ -5,15 +5,16 @@
 #include <optional>
 namespace LawnFusion
 {
-enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425 };
+enum class SourcePlantAttack41Policy:uint8_t { Unbound,DamageOnly,GatlingDoom930,PeaScaredy1425,Thrower,PlainPlant };
 struct SourceAttackContribution41 {uint8_t key=0;float value=0;};
-enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot};
+enum class SourceAttackPhase41:uint8_t {Idle,Shoot,Scared,ScaredIdle,ScaredGrow,CattailIdle,CattailShoot,ThrowerIdle,ThrowerShoot,ThrowerShoot2,ThrowerGrow,PumpkinIdle,PumpkinAction};
 struct SourceAttackTimeline41
 {
     bool ready=false;
     SourceAttackPhase41 phase=SourceAttackPhase41::Idle;
     uint32_t loops=0;float seconds=0; // Integrated CLIP seconds, never wall age * latest parameter.
     bool shootQueued=false,nearZombie=false,shotConsumed=false;
+    bool shoot2Queued=false; // Actual independent Corn Animator trigger; policyThrower only.
     bool blending=false;SourceAttackPhase41 outgoing=SourceAttackPhase41::Idle;
     uint32_t outgoingLoops=0;float outgoingSeconds=0,fadeElapsed=0,fadeDuration=0;
 };

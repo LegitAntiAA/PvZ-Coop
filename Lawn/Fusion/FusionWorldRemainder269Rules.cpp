@@ -46,7 +46,7 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
     else if(s.sourceMeteoriteFromType41!=-1)return false;
     if(!SourceSquashResidue41Valid(s.squashResidue41))return false;
     if(s.family==NativeWorldRemainder269Family::SquashResidue41)
-        return s.squashResidue41.ready&&!s.parent.id&&!s.parent.token&&!s.targetX&&!s.targetY&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&!s.type&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41);
+        return s.ageTicks<100&&s.squashResidue41.ready&&!s.parent.id&&!s.parent.token&&!s.targetX&&!s.targetY&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&!s.type&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41);
     if(s.squashResidue41.ready)return false;
     if(!SourceWinterCloud41Valid(s.winterCloud41))return false;
     if(s.family==NativeWorldRemainder269Family::WinterCloud41)

@@ -4,6 +4,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNative.h"
 #include "FusionNativeEffects269.h"
+#include "FusionNativeGeneratedLobber41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeSolar269.h"
 #include "FusionNativeVisual.h"
@@ -39,6 +40,7 @@ bool Point(float x,float y)
 }
 bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family family,uint8_t type)
 {
+    if(family==NativeWorldRemainder269Family::SquashResidue41)return BoardValid(b)&&type==0&&EnsureNativeProjectileVisuals(b,59)&&EnsureNativeGeneratedLobber41Effects(b,59);
     if(family==NativeWorldRemainder269Family::WinterCloud41)return BoardValid(b)&&type==0&&EnsureNativeProjectileVisuals(b,176)&&EnsureNativeLobberEffect41(b,56);
     if(!BoardValid(b)||!EnsureNativeWorldRemainder269AuxVisual(b,family,type))return false;
     if(family==NativeWorldRemainder269Family::LourFly)

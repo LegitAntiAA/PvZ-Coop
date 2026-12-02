@@ -1,6 +1,9 @@
 #include "FusionNativeReactive41.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionSourceWinterMelon41Rules.h"
+#include "FusionSourceSquashResidue41Rules.h"
+#include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeSourceClock313.h"
 #include "../GridItem.h"
 #include "FusionNativePortal41.h"
 #include "FusionPlantKind41Rules.h"
@@ -47,6 +50,10 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==186)return PrepareNativeGeneratedLobber41(b,59);
+ if(k==196||k==197)return true; // Actual flatten/corpse-only tail; no butter gameplay callback.
+ if(k==200)return EnsureNativeSourceEffect269(b,24);
+ if(k==242)return PrepareNativeGeneratedLobber41(b,52)&&EnsureNativeLobberEffect41(b,0);
  if(k==176)return EnsureNativeLobberEffect41(b,56);
  if(k==158)return true; // Source112 uses the explicit native visual adapter below.
  if(k==71)return EnsureNativeLobberEffect41(b,55)&&EnsureNativeLobberEffect41(b,60);
@@ -66,7 +73,7 @@ bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 }
 void SpawnWideLobberEffect41(Board* b,uint16_t source,float x,float y,int order,bool broadcast)
 {
- if(source==116||source==27||source==125||source==44){(void)SpawnNativeSourceEffect269(b,source,x,y,order,broadcast);return;}
+ if(source==24||source==116||source==27||source==125||source==44){(void)SpawnNativeSourceEffect269(b,source,x,y,order,broadcast);return;}
  // Source112 retains an explicit native visual adapter; gameplay identity remains158.
  if(source==112){b->mApp->AddTodParticle(x,y,order,PARTICLE_MIND_CONTROL);if(broadcast)LawnNet::NetBroadcastParticle(b->mApp,x,y,order,PARTICLE_MIND_CONTROL);return;}
  if(source==67||source==70||source==71){
@@ -374,11 +381,14 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
  LobberOps41 n(p,nullptr);n.Splash(4);return true; // Actual Bullet_melon.AttackOtherZombie's shared IceAll branch.
 }
 #include "FusionSourceWinterMelon176_41.inc"
+#include "FusionSourceSquashResidue41.inc"
+#include "FusionSourceLobber8Leaf41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
  if(data->kind==176)return Winter176Impact41(p,z);
+ if(Lobber8Leaf41Kind(data->kind))return Lobber8Leaf41Impact(p,z);
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard)||data->hitLatched)return true;
  if(!IsNativeGeneratedLobber41(p))return true;LobberOps41 n(p,z);
  if(!n.Preflight())return true;
@@ -406,6 +416,7 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
 {
  if(!IsNativeGeneratedLobber41(p))return false;
  if(GetNativeProjectileData(p)->kind==176)return Winter176Contact41(p);
+ if(Lobber8Leaf41Kind(GetNativeProjectileData(p)->kind))return Lobber8Leaf41Contact(p);
  const auto* data=GetNativeProjectileData(p);GeneratedKernel41Rect rect{};
  if(!TryGeneratedLobber41Rect(data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionLobberPixelsX,GetNativeFusionPixelsY(p->mBoard),rect))return true;
  const uint32_t uid=p->mBoard->mProjectiles.DataArrayGetID(p);auto* c=GetNativeContext(p->mBoard);

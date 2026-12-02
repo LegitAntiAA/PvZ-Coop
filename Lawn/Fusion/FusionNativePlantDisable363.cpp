@@ -7,6 +7,7 @@
 #include "FusionNativeDefender.h"
 #include "FusionShooterTiming.h"
 #include "FusionNativeShooterTiming.h"
+#include "FusionNativeLobber.h"
 #include "../Net/NetCommon.h"
 #include "FusionCatalog.h"
 #include "../Plant.h"
@@ -15,6 +16,7 @@
 #include "../../Sexy.TodLib/Reanimator.h"
 #include <algorithm>
 #include <cmath>
+#include <utility>
 namespace LawnFusion {namespace {
 uint32_t UID(const Plant* p){return p&&p->mBoard?p->mBoard->mPlants.DataArrayGetID(const_cast<Plant*>(p)):0;}
 bool World(const Plant* p){return p&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mDead&&p->mIsOnBoard&&GetNativePlantData(p)&&IsNativeSourceWorld313(p->mBoard);}
@@ -22,6 +24,14 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 {return {uint32_t(p->mBodyReanimID),uint32_t(p->mHeadReanimID),uint32_t(p->mHeadReanimID2),uint32_t(p->mHeadReanimID3),uint32_t(p->mBlinkReanimID),uint32_t(p->mLightReanimID),uint32_t(p->mSleepingReanimID),uint32_t(p->mSpecialReanimID)};}
 void RestoreIntervals(Plant* p)
 {
+ if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&FindSourceThrower41(d->kind)){
+  if(!RestoreNativeSourceThrower8_41AttackClock(p))LawnNet::NetTrace("Fusion source Thrower re-enable clock binding failed id=%u",p->mNetId);
+  return;
+ }
+ if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->kind==1350){
+  auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);
+  return; // Actual plain Plant.TryBeActive copies interval to countdown.
+ }
  if(IsNativeSource1425Plant41(p)||IsNativeSource930Plant41(p))
  {
   if(!RestoreNativeSource1425AttackClock41(p))LawnNet::NetTrace("Fusion source1425 re-enable clock binding failed id=%u",p->mNetId);

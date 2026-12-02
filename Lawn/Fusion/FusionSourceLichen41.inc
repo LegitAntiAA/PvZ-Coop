@@ -127,12 +127,6 @@ bool InitializeLichen41(Plant*p)
 bool UpdateLichen41(Plant*p)
 {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
- if(!StepNativeSourceAttack41(p,.01f,1.f,false))return true;
- auto&draw=GetNativePlantData(p)->sourceLichen41;
- if(draw.drawYieldPending&&draw.drawYieldStarted!=key.board->mMainCounter){
-  draw.bladeDrawn=true;draw.drawYieldPending=false;draw.drawYieldStarted=-1;
-  LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
- }
  auto*d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;
  if(!NativePlantDisabled363(p))(void)AdvanceNativeAttributeClock41(p,.01f,LichenAttribute41);
  p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);

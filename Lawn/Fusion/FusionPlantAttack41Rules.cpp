@@ -9,7 +9,7 @@ namespace LawnFusion
 namespace
 {
 bool Mutable(const SourcePlantAttack41State& s)
-{return s.policy==SourcePlantAttack41Policy::GatlingDoom930||s.policy==SourcePlantAttack41Policy::PeaScaredy1425;}
+{return s.policy==SourcePlantAttack41Policy::GatlingDoom930||s.policy==SourcePlantAttack41Policy::PeaScaredy1425||s.policy==SourcePlantAttack41Policy::Thrower||s.policy==SourcePlantAttack41Policy::PlainPlant;}
 bool Finite(float x){return std::isfinite(x);}
 int SourceTruncate(float v)
 {
@@ -49,16 +49,16 @@ bool Finalize(SourcePlantAttack41State& next,SourcePlantAttack41State& out)
 }
 bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
 {
-    if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PeaScaredy1425)||s.baseDamage<0||s.damage<0||
+    if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::PlainPlant)||s.baseDamage<0||s.damage<0||
        !Finite(s.portalBalloonRemaining102)||s.portalBalloonRemaining102<0||s.portalBalloonRemaining102>1||
        !Finite(s.cherryFastRemaining106)||s.cherryFastRemaining106<0||s.cherryFastRemaining106>5||!Finite(s.externalSpeed)||s.externalSpeed<-.750001f||s.externalSpeed>.000001f||!Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
        s.damageCount>s.damageEntries.size()||s.potSpeed41.size()>65535||s.tempDamage41.size()>65535||s.jalaRemaining.size()>65535||s.sunRepairRemaining31.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
-       !SourceShooterParent41StateValid(s.parent)||(s.policy==SourcePlantAttack41Policy::Unbound&&!SourceShooterParent41Fresh(s.parent)))return false;
+       !SourceShooterParent41StateValid(s.parent)||((s.policy==SourcePlantAttack41Policy::Unbound||s.policy==SourcePlantAttack41Policy::PlainPlant)&&!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)
         return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.externalSpeed==0&&s.portalBalloonRemaining102==0&&s.cherryFastRemaining106==0&&s.attributeSpeed==0&&s.countdown==0&&
             !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&
             std::all_of(s.damageEntries.begin(),s.damageEntries.end(),[](const auto& e){return !e.key&&e.value==0;})&&s.jalaRemaining.empty()&&s.sunRepairRemaining31.empty()&&s.tempDamage41.empty()&&s.potSpeed41.empty();
-    if(Mutable(s)){if(s.interval<=0||!s.baseDamage)return false;}
+    if(Mutable(s)){if(s.interval<=0||(!s.baseDamage&&s.policy!=SourcePlantAttack41Policy::Thrower))return false;}
     else if(s.interval!=0||s.countdown!=0||s.selfSpeedPresent||s.selfSpeed!=0||s.shootSpeedWritten||s.shootSpeed!=0)return false;
     if(s.shootSpeedWritten?s.shootSpeed<1:s.shootSpeed!=0)return false;
     // Actual speedAdder retains f32 residue after independent async AddSpeed
@@ -110,7 +110,7 @@ bool TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy policy,int damag
 {
     if(policy==SourcePlantAttack41Policy::Unbound)return false;
     SourcePlantAttack41State s;s.policy=policy;s.baseDamage=s.damage=damage;s.attributeSpeed=1.f;
-    if(Mutable(s)){s.attributeSpeed=1.f;s.interval=interval;s.countdown=countdown;if(!TryInitializeSourceShooterParent41(s.parent))return false;}
+    if(Mutable(s)){s.attributeSpeed=1.f;s.interval=interval;s.countdown=countdown;if(policy!=SourcePlantAttack41Policy::PlainPlant&&!TryInitializeSourceShooterParent41(s.parent))return false;}
     else if(interval!=0||countdown!=0)return false;
     return Finalize(s,out);
 }

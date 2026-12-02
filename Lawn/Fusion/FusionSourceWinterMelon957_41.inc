@@ -194,7 +194,7 @@ bool UpdateNativeSourceWinterMelon95741(Plant*p)
  if(!Winter957(p))return false;
  if(!Host(p)||p->mDead||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  auto*d=GetNativePlantData(p);if(!d->sourceWinterMelon95741.ready)return true;
- if(!StepNativeSourceAttack41(p,.01f,1.f,false)||!Winter957Active(p))return true;
+ if(!Winter957Active(p))return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!(p->mBoard->mMainCounter&1)){
   auto next=d->sourceWinterMelon95741.parent;bool direct=false;

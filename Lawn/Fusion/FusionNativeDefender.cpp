@@ -27,6 +27,8 @@
 #include "FusionNativeFire.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeSummonPlants269.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "../Projectile.h"
@@ -254,6 +256,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 }
 #include "FusionNativePumpkinExtra41.inc"
 #include "FusionNativeSourcePumpkin41.inc"
+#include "FusionSourcePumpkinAttack41.inc"
 #include "FusionNativePotExtra41.inc"
 #include "FusionNativeCherryPot41.inc"
 #include "FusionNativePotBuff41.inc"
@@ -263,7 +266,7 @@ bool UpdateNativeSource41Defender(Plant* p)
  if(!IsNativeSource41Defender(p))return false;
  if(GetNativePlantData(p)->kind==1464&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->crushFlags366=0; // Own OnUpdate runs while inactive too.
  // The independent fire layer has no Speed parameter and survives inactive Update.
- if(GetNativePlantData(p)->kind==1413&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->shootSeconds+=.01f;
+ if(GetNativePlantData(p)->kind==1413&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING&&!NativePlantDisabled363(p))GetNativePlantData(p)->shootSeconds+=.01f;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
  auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
  if(SourcePumpkin41ClockKind(d->kind)){
@@ -304,6 +307,7 @@ void InitializeNativeDefender(Plant* plant)
         if(!FindFusionEquipmentProfile(profile->kind))data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
+        if(SourcePumpkinAttack41Kind(profile->kind)&&!InitializePumpkinAttack41(plant)){plant->Die(255);return;}
         if(profile->kind==1349){data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};plant->mPlantHealth=plant->mPlantMaxHealth/4;} // Own Awake setter then Start quarter-HP prefix.
         if(profile->kind==1413){data->sourceAttributeCount41=0;data->batchMode=0;data->shootSeconds=0;
             if(!InitializeNativeSourceAttack41(plant,SourcePlantAttack41Policy::DamageOnly,0.f)){plant->Die(255);return;}}

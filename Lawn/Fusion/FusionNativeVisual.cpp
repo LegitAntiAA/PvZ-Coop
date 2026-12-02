@@ -309,6 +309,12 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1350,"plant-source41-1350","portrait-source41-1350"},
+PlantPackage{1327,"plant-source41-1327","portrait-source41-1327"},
+PlantPackage{1439,"plant-source41-1439","portrait-source41-1439"},
+PlantPackage{1375,"plant-source41-1375","portrait-source41-1375"},
+PlantPackage{1363,"plant-source41-1363","portrait-source41-1363"},
+PlantPackage{1343,"plant-source41-1343","portrait-source41-1343"},
 PlantPackage{1477,"plant-source41-1477","portrait-source41-1477"},
 PlantPackage{1436,"plant-source41-1436","portrait-source41-1436"},
 PlantPackage{1435,"plant-source41-1435","portrait-source41-1435"},
@@ -866,6 +872,11 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{242,"projectile-source41-242","idle",0.0f},
+ProjectilePackage{200,"projectile-source41-200","idle",0.0f},
+ProjectilePackage{197,"projectile-source41-197","idle",0.0f},
+ProjectilePackage{196,"projectile-source41-196","idle",0.0f},
+ProjectilePackage{186,"projectile-source41-186","idle",0.0f},
 ProjectilePackage{176,"projectile-source41-176","idle",0.0f},
 ProjectilePackage{253,"projectile-source41-253","idle",0.0f},
 ProjectilePackage{158,"projectile-source41-158","idle",0.0f},
@@ -1073,6 +1084,10 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
         if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
         if(FusionUsesSource41Plant(kind)&&kind==1435)AddProjectileNeed(needs,0);
+        if(FusionUsesSource41Plant(kind))if(const auto*p=FindSourceThrower41(kind)){
+            AddProjectileNeed(needs,p->primary);if(p->secondary)AddProjectileNeed(needs,p->secondary);
+            AddProjectileNeed(needs,59);if(kind==1439)AddProjectileNeed(needs,52);
+        }
         if(FusionUsesSource41Plant(kind)&&kind==1366)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)){if(kind==1356){AddProjectileNeed(needs,193);AddProjectileNeed(needs,39);}if(kind==1488)AddProjectileNeed(needs,37);}
         if(FusionUsesSource41Plant(kind)){if(kind==929)AddProjectileNeed(needs,95);if(kind==1359)AddProjectileNeed(needs,52);if(kind==1360){AddProjectileNeed(needs,54);AddProjectileNeed(needs,55);}if(kind==1361)AddProjectileNeed(needs,59);}
@@ -2050,6 +2065,7 @@ bool GetNativeSourceDerivedPlant269NodeActivity(const Plant* p,const char* path,
 // adapter verifies every actual198/199 component before allowing LoadAnimation.
 bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family,uint8_t type,std::string& error)
 {
+ if(family==NativeWorldRemainder269Family::SquashResidue41){error.clear();return mImpl&&type==0;}
  const int key=WorldAuxVisualKey(family,type);if(!mImpl||key<0){error="unsupported source world AUX model";return false;}
  if(mImpl->worldAux.contains(key)){error.clear();return true;}
  try
@@ -2082,6 +2098,7 @@ bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
  // Its native AUX/damage/lifetime remain real while exact PS rendering is deferred.
  if(state->family==NativeWorldRemainder269Family::Radiation41)return true;
  if(state->family==NativeWorldRemainder269Family::WinterCloud41)return true; // Actual pure PS198/199; gameplay remains a real AUX, no fallback sprite.
+ if(state->family==NativeWorldRemainder269Family::SquashResidue41)return true; // Flattened own186 Sprite clone deferred; retain its real timed59 callback.
  if(state->family==NativeWorldRemainder269Family::ConnectPortal41){
   if(!mImpl||!g||p->mDead||state->impacted)return true;
   const auto portal=mImpl->worldAux.find(48),ball=mImpl->worldAux.find(49);if(portal==mImpl->worldAux.end()||ball==mImpl->worldAux.end())return true;
@@ -2120,7 +2137,7 @@ bool DrawNativeWorldRemainder269Aux(Sexy::Graphics* g,Projectile* p)
 bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetWorldRemainderNodePoint(p,node,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {
@@ -2863,7 +2880,16 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.nodeActivityOverrides.push_back({"WinterMelon_melon/3_1",stage==37});
         out.options.nodeActivityOverrides.push_back({"WinterMelon_melon/3_2",stage==37});
     }
-    if(data->sourceAttack41.timeline.ready)
+    if(data->sourceAttack41.policy==SourcePlantAttack41Policy::Thrower){
+        SourceAttackTimelinePose41 phase;float potSpeed=1,fireSeconds=0;
+        if(!GetNativeSourceThrower8_41Pose(plant,phase,potSpeed,fireSeconds))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;
+        out.options.potShootSpeed=potSpeed;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
+        if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
+    }
+    if(data->sourceAttack41.timeline.ready&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -2876,6 +2902,15 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         const auto stage=SourcePumpkinCrack41(plant->mPlantHealth,plant->mPlantMaxHealth);
         out.options.nodeActivityOverrides.push_back({"B2",stage==0});
         out.options.nodeActivityOverrides.push_back({"pumpkin_back/C1",stage<=1});
+    }
+    if(FusionUsesSource41Plant(data->kind)&&SourcePumpkinAttack41Kind(data->kind)){
+        const auto&t=data->sourceAttack41.timeline;
+        const auto state=[&](SourceAttackPhase41 phase){return phase==kSourcePumpkinAction41?(data->kind==1327?"chomp":"shoot"):"idle";};
+        const auto rate=[&](SourceAttackPhase41 phase){return data->kind==1327&&phase==kSourcePumpkinAction41?1.f:data->animationSpeed;};
+        out.baseState=state(t.phase);out.baseSeconds=t.seconds/rate(t.phase);out.actionState=nullptr;out.actionSeconds=-1;out.options.shootSpeed=1;out.options.baseBlend.reset();
+        if(t.blending)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{state(t.outgoing),t.outgoingSeconds/rate(t.outgoing),t.fadeElapsed/.25f};
+        if(data->kind==1327)for(unsigned i=0;i<3;++i){const char*paths[]={"pumpkin_back/Chomper_stomach1","pumpkin_back/Chomper_stomach2","pumpkin_back/Chomper_stomach3"};
+            out.options.nodeActivityOverrides.push_back({paths[i],SourcePumpkinStomachActive41(data->batchMode,data->sourceAttributeCount41,i)});}
     }
     if(FusionUsesSource41Plant(data->kind)&&SourceSniper41Kind(data->kind)){
         const auto&s=data->sourceSniper41;const char* aim=data->kind==1478?"AC":"Accurate_Heart";out.options.nodeActivityOverrides.push_back({aim,s.ready&&s.crosshair});

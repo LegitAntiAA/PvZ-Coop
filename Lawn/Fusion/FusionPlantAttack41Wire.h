@@ -31,6 +31,7 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
     uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
     io.U8(phase);io.U32(t.loops);io.F32(t.seconds);
     io.Bool(t.shootQueued);io.Bool(t.nearZombie);io.Bool(t.shotConsumed);
+    if(s.policy==SourcePlantAttack41Policy::Thrower)io.Bool(t.shoot2Queued);
     io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);
     if constexpr(Reading){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}
     io.F32(s.parent.dreamTime);io.I32(s.parent.onShootTimes);io.F32(s.parent.fastShootTimer);io.Bool(s.parent.fastShoot);
