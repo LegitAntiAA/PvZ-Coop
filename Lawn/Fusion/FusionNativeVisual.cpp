@@ -1,3 +1,4 @@
+#include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeGeneratedLobber41.h"
@@ -308,6 +309,13 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{981,"plant-source41-981","portrait-source41-981"},
+PlantPackage{957,"plant-source41-957","portrait-source41-957"},
+PlantPackage{1479,"plant-source41-1479","portrait-source41-1479"},
+PlantPackage{44,"plant-source41-44","portrait-source41-44"},
+PlantPackage{1464,"plant-source41-1464","portrait-source41-1464"},
+PlantPackage{1349,"plant-source41-1349","portrait-source41-1349"},
+PlantPackage{1208,"plant-source41-1208","portrait-source41-1208"},
 PlantPackage{1277,"plant-source41-1277","portrait-source41-1277"},
 PlantPackage{364,"plant-source41-364","portrait-source41-364"},
 PlantPackage{1478,"plant-source41-1478","portrait-source41-1478"},
@@ -1053,6 +1061,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
             throw std::runtime_error("unregistered native Fusion plant visual kind="+std::to_string(kind));
         // Only actual natural callbacks, never all outgoing fusion recipes.
         if (kind == 1024) pending.push_back(9);
+        if(FusionUsesSource41Plant(kind)&&kind==981)pending.push_back(957);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
@@ -2265,6 +2274,14 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         if(needs.plants.contains(40)&&FusionUsesSource41Plant(40))
         {stage="source40 snow burst: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,85,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,3)||!LawnNet::NetSourceSound284Ready(mImpl->app,4))throw std::runtime_error(error.empty()?"source40 effect/audio unavailable":error);}
         if(needs.plants.contains(1384)&&FusionUsesSource41Plant(1384)&&!LawnNet::NetSourceSound284Ready(mImpl->app,39))throw std::runtime_error("source1384 trigger sound unavailable");
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceLichen41Kind(kind))
+        {for(uint16_t sound:{0,1,2})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source Lichen sound unavailable");}
+        if(needs.plants.contains(957)&&FusionUsesSource41Plant(957))
+        {if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::WinterCloud41,0))throw std::runtime_error("source957 cloud/rain resource unavailable");for(uint16_t sound:{0,1,2,3,4,104,105})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source957 projectile sound unavailable");}
+        if(needs.plants.contains(981)&&FusionUsesSource41Plant(981))
+        {if(!EnsureNativeWorldRemainder269AuxVisual(mImpl->app->mBoard,NativeWorldRemainder269Family::ConnectPortal41,0)||!EnsureNativeWorldRemainder269AuxVisual(mImpl->app->mBoard,NativeWorldRemainder269Family::ConnectPortal41,1))throw std::runtime_error("source981 portal resource unavailable");for(uint16_t sound:{0,1,2,95})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source981 portal sound unavailable");}
+        if(needs.plants.contains(1208)&&FusionUsesSource41Plant(1208))
+        {for(uint16_t sound:{0,1,2,3,4,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source1208 portal shot sound unavailable");}
         if(needs.plants.contains(1355)&&FusionUsesSource41Plant(1355))
         {stage="source1355 death explosion: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,105,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,70))throw std::runtime_error(error.empty()?"source1355 effect/audio unavailable":error);}
         if(needs.plants.contains(305)&&FusionUsesSource41Plant(305))
@@ -2818,6 +2835,23 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     else grabAnchors.erase(generation);
     out={baseState,actionState,baseSeconds,actionSeconds,*options};
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==957){
+        const auto&s=data->sourceWinterMelon95741;
+        const auto state=[](SourceWinterMelon957Phase phase){switch(phase){
+            case SourceWinterMelon957Phase::Preshoot:return "shoot";
+            case SourceWinterMelon957Phase::Shooting:return "shooting";
+            case SourceWinterMelon957Phase::Summon:return "summon";
+            default:return "idle";}};
+        if(s.ready){out.baseState=state(s.phase);out.baseSeconds=s.seconds/data->animationSpeed;}
+        else{out.baseState="idle";out.baseSeconds=0;}
+        out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(s.ready&&s.blending)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{
+            state(s.outgoing),s.outgoingSeconds/data->animationSpeed,s.fadeElapsed/s.fadeDuration};
+        const int stage=data->batchBagCount;
+        out.options.nodeActivityOverrides.push_back({"WinterMelon/2",stage==36||stage==37});
+        out.options.nodeActivityOverrides.push_back({"WinterMelon_melon/3_1",stage==37});
+        out.options.nodeActivityOverrides.push_back({"WinterMelon_melon/3_2",stage==37});
+    }
     if(data->sourceAttack41.timeline.ready)
     {
         SourceAttackTimelinePose41 phase;
@@ -2827,6 +2861,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==1349){
+        const auto stage=SourcePumpkinCrack41(plant->mPlantHealth,plant->mPlantMaxHealth);
+        out.options.nodeActivityOverrides.push_back({"B2",stage==0});
+        out.options.nodeActivityOverrides.push_back({"pumpkin_back/C1",stage<=1});
+    }
     if(FusionUsesSource41Plant(data->kind)&&SourceSniper41Kind(data->kind)){
         const auto&s=data->sourceSniper41;const char* aim=data->kind==1478?"AC":"Accurate_Heart";out.options.nodeActivityOverrides.push_back({aim,s.ready&&s.crosshair});
         float x=0,y=0;if(s.ready&&s.crosshair&&SourcePlantVisualGround377(plant,x,y)){
@@ -2834,6 +2873,23 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             if(data->kind!=1478)out.options.nodeRotations.push_back({aim,s.angleDegrees*float(3.14159265358979323846/180),false});
             out.options.sortingGroupOverrides.push_back({aim,0,s.crosshairOrder});
         }}
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==1208){
+        const auto&s=data->sourcePortalPea41;out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
+        if(s.ready&&s.shooting){
+            FusionAnimationDrawOptions::ExtraState shot{"shoot",s.seconds/(2.f*data->animationSpeed),1};
+            if(s.fadeRemaining>0)shot.baseBlend=FusionAnimationDrawOptions::BaseBlend{s.outgoingShooting?"shoot":"Nothing",s.outgoingSeconds/(2.f*data->animationSpeed),1.f-s.fadeRemaining/.25f};
+            out.options.extraStates.push_back(std::move(shot));
+        }
+    }
+    if(FusionUsesSource41Plant(data->kind)&&SourceLichen41Kind(data->kind)){
+        const auto&s=data->sourceLichen41;out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;
+        if(s.ready&&s.shooting)out.options.extraStates.push_back({"shoot",s.seconds/data->animationSpeed,1});
+        if(data->kind==1479&&data->sourceAttributeCount41>0){
+            const char* paths[]={"body1","body1/blink1","body1/blink2","Weapon/spike"};
+            const char* sprites[]={"6d13f27773a8cf447b7aaf43fa276d31","96fcd6bc6b1d550468cd2784f52a2a40","53a17384c25f74f4b8f1060ec0758696","e528a3dd9eb8cf1458f52b902817e841"};
+            for(unsigned i=0;i<4;++i)out.options.spriteReplacements.push_back({paths[i],sprites[i],1,1,1,false});
+        }
+    }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==1199){
         out.baseState=data->batchMode==18?"idle":"idle_dark";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
         if(data->productionTicks>0){const int full=int(std::ceil(.8333333/data->animationSpeed*100));out.options.extraStates.push_back({"charge",float(full-data->productionTicks)*.01f,1});}

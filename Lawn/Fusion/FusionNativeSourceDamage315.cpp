@@ -129,7 +129,7 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     if(!Authority(z)||raw<0)return false;
     const auto* d=GetNativeSourceZombieData(z);const auto* c=GetNativeContext(z->mBoard);
     const auto* initial=FindSourceDamage41InitialFacts(d->kind);
-    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=54&&d->kind!=132&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
+    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=250&&d->kind!=54&&d->kind!=132&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
        !NativeSourceDamage41WorldSupported(z->mBoard)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     // Source CheckExist234 reads Board.zombieTypeCount, not target.kind. The
@@ -225,6 +225,7 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     if(!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard)||raw<0||!SourceTypedDamage315Supported(type)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     const auto* d=GetNativeSourceZombieData(z);
+    if(d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(d->kind==54&&FusionUsesSource41Zombie(54))return CanApplyNativeTrainingDummy54Damage(z,type,raw,report,fix);
     if(d->kind==132&&FusionUsesSource41Zombie(132)&&!z->mMindControlled)return true;
     bool bossImmune=false;if(!SourceBossDamageGate41(z,bossImmune))return false;if(bossImmune)return true;
@@ -293,6 +294,7 @@ static bool CanApplyNativeSourceType12Picture315(Zombie* z,int damage,std::strin
 }
 bool CanApplyNativeSourceCharred315(Zombie* z,int damage,std::string* error,int report,bool fix)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==54&&FusionUsesSource41Zombie(54))return CanApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     if(NativeSnowBroad41CharredNoPicture(z)||NativeNutExtra41CharredNoPicture(z))return CanApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     const auto* d=GetNativeSourceZombieData(z);
@@ -303,6 +305,7 @@ bool CanApplyNativeSourceCharred315(Zombie* z,int damage,std::string* error,int 
 }
 bool ApplyNativeSourceCharred315(Zombie* z,int damage,int report,bool fix)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==54&&FusionUsesSource41Zombie(54))return ApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     if(NativeSnowBroad41CharredNoPicture(z)||NativeNutExtra41CharredNoPicture(z))return ApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     const auto* maxSource=GetNativeSourceZombieData(z);
@@ -323,6 +326,7 @@ bool ApplyNativeSourceCharred315(Zombie* z,int damage,int report,bool fix)
 bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,int sourceReportType)
 {
     if(!Authority(z)||raw<0||!SourceTypedDamage315Supported(sourceType))return false;
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==54&&FusionUsesSource41Zombie(54))return ApplyNativeTrainingDummy54Damage(z,sourceType,raw,sourceReportType,fix);
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==132&&FusionUsesSource41Zombie(132)){
         if(!z->mMindControlled){z->mJustGotShotCounter=20;return true;}

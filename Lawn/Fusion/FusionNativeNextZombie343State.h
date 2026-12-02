@@ -12,6 +12,8 @@ struct NativeEternal41Contact
 };
 struct NativeNextZombie343State
 {
+    uint32_t portalBalloonChild250=0,portalBalloonChildToken250=0;uint16_t portalBalloonChildNet250=0;
+    bool portalBalloonStarted250=false,portalBalloonFake250=false; // HOST ONLY actual Start/fake/fakeTarget; fake implies source isSplited+revived.
     int32_t portalDoorShots52=0; // HOST ONLY actual unchecked shootCount, may pass4 while frozen.
     int64_t dummySecond54=0;int dummyTakeTimes54=0;float dummyLastTake54=0,dummyUpdate54=0,dummyCurrentDps54=0;
     std::vector<float>dummyQueue54; // HOST ONLY actual chronological Queue<float>, max10.

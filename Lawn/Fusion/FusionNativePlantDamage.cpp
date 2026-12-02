@@ -1,4 +1,5 @@
 #include "FusionNativeBamboo41.h"
+#include "FusionSourcePumpkin41Rules.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionSourceCherryRunner41Rules.h"
 #include "FusionNativeFrozenPlant41.h"
@@ -49,7 +50,7 @@ bool NativeSourcePlantDamage41WorldSupported(const Board* board)
     return NativeSourceDamage41WorldSupported(board);
 }
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind)
-{return (kind==1048||kind==931)&&FusionUsesSource41Plant(kind);}
+{return (kind==1048||kind==931||kind==1349)&&FusionUsesSource41Plant(kind);}
 namespace
 {
 bool BoundPlantDamage41(const Plant* p)
@@ -83,7 +84,7 @@ bool FinishPlantDamage41(Plant* p,int& damage)
             {facts.aura212=true;break;}
     // CaltropNut.GetDamage first halves for exactsamecell kind1372, then
     // delegates to Plant.GetDamage. No HP/team/layer/disabled filter isadded.
-    if(NativeSourcePlantHasGetDamageOverride41(data->kind))
+    if(FusionUsesSource41Plant(data->kind)&&(data->kind==1048||data->kind==931))
     {
         bool present=false;Plant* otherPlant=nullptr;
         while(p->mBoard->IteratePlants(otherPlant))
@@ -100,6 +101,7 @@ bool FinishPlantDamage41(Plant* p,int& damage)
         const float scaled=float(damage)*factor;
         damage=!std::isfinite(scaled)||double(scaled)<-2147483648.||double(scaled)>=2147483648.?(std::numeric_limits<int>::min)():int(scaled);
     }
+    if(data->kind==1349&&FusionUsesSource41Plant(1349))damage=SourcePuffPumpkinDamage41(damage,p->mPlantHealth,p->mPlantMaxHealth);
     int resolved=0;size_t used=0;
     if(!TrySourcePlantGetDamage41(damage,facts,{},resolved,used))return false;
     // Overflow-indefinite is represented by the pure arithmetic contract;
@@ -427,6 +429,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
         }
         return true;
     }
+    if(const auto*d=GetNativePlantData(p);d&&d->kind==1349&&FusionUsesSource41Plant(1349))return FinishPlantDamage41(p,damage); // Own Instead405280 is false.
     if(NativeStar269Invulnerable(p)||TryHandleNativeDoom269Damage(p,damage,sourceType))return true;
     if(AdjustNativeCompanions269Damage(p,damage,sourceType))return true;
     AdjustNativeLaser269Damage(p,damage);if(damage<=0&&!BoundPlantDamage41(p))return true;

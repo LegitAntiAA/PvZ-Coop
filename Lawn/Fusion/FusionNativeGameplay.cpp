@@ -17,6 +17,7 @@
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeCapturedSourcePlant314.h"
 #include "FusionNativeGarlic.h"
+#include "FusionNativeLobber.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeZombieVisual.h"
@@ -928,6 +929,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 !NativePlantInteractionSlotActive(board,slot) ||
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                data->kind==957&&FusionUsesSource41Plant(957)?TryActivateNativeSourceWinterMelon95741(plant):
                 IsNativeSource41FreePeaTapPlant(plant)?TryActivateNativeSource41FreePea(plant,slot):TryActivateNativeDoomFume(plant);
         }
         return false;

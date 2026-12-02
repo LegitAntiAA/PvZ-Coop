@@ -43,4 +43,6 @@ bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);
 // source null damage maker/report(-1). No caller plant is required or retired.
 bool CanApplyNativeSourceGlobalFreeze41(Board*,int ticks);
 bool ApplyNativeSourceGlobalFreeze41(Board*,float x,float y,int ticks);
+bool ChargeNativeLichen41(Plant*); // Actual WaterLichen.Charge (+1).
+void InfluenceNativeLichen41ByIce(Plant*); // Actual Ice-shroom/Bigsnow override (+15).
 }

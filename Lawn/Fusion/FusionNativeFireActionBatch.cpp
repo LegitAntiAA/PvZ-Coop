@@ -1,5 +1,6 @@
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeBase41Bridge.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
@@ -296,6 +297,7 @@ bool AttachNativeSourceBlow41(Zombie* z)
 {
     if(!CanAttachNativeSourceBlow41(z))return false;
     auto*d=GetNativeSourceZombieData(z);uint8_t mode=2;
+    if(d->kind==250&&!IsNativeSourcePortalBalloon250Fake41(z))return true; // Actual Blow.Start destroys only this component.
     if(!TryGetSourceBlow41Mode(d->kind,GetNativeFusionZombieStatus(z),NativeSourceBlown41BlocksHorizontal(z),mode))return false;
     const float vision=1.35f*float(z->mBoard->GetColumnCount()-1)-4.8f+4.f;
     // Source AdvantureData.GetResult(40,1) returns false before list access

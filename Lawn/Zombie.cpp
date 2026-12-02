@@ -215,6 +215,7 @@ bool NativeZombie313ApplyCold(Zombie* z,bool freeze,int sourceTicks,int sourceCo
  if(!GetNativeZombie313Semantics(z,v)||!Source313Effect(v,freeze?FusionExtendedEffect313::Freeze:FusionExtendedEffect313::Cold,sourceTicks,action,ticks))return true;
  if(action==FusionExtendedEffectAction313::Suppress)return true;
  if(freeze&&NativeHeavyZombie313BKind(v.kind)&&ApplyNativeHeavyFreeze313B(z,sourceTicks))return true;
+ if(v.kind==250&&FusionUsesSource41Zombie(250)&&freeze)sourceControlLevel=v.status==10?1:0; // Actual Balloon.SetFreeze(time,0); flying forwards SetCold(time+10,1,true).
  if(v.kind==223&&FusionUsesSource41Zombie(223)&&freeze)sourceControlLevel=0; // Actual override forwards Base SetFreeze(time,0).
  if(policy.simulation==FusionColdSimulation::Source41)
  {
@@ -236,7 +237,7 @@ bool NativeZombie313LoseEquipment(Zombie* z,int reason)
 {
  if(!IsNativeZombie313(z))return false;if(!Source313Host(z))return true;
  const auto k=GetNativeSourceZombieData(z)->kind;if(NativeHeavyZombie313BKind(k))NativeHeavyZombie313BActorLoseObject(z,reason);
- else if(auto* s=EditNativeExtendedZombie313(z);s&&(k==25||k==29))FallNativeExtendedZombie313(z,*s,GetNativeExtendedZombie313Hooks());
+ else if(auto* s=EditNativeExtendedZombie313(z);s&&(k==25||k==29||k==250))FallNativeExtendedZombie313(z,*s,GetNativeExtendedZombie313Hooks());
  return true;
 }
 }
@@ -5395,6 +5396,7 @@ void Zombie::UpdateBurn()
 //0x52AE60
 void Zombie::Update()
 {
+    LawnFusion::NativeSourceZombieKinematicsScope41 sourceKinematics41(this);
     LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSampleUpdate,SampleZombiePerf377(this));
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::ZombieUpdate, LawnFusion::Perf377::Enabled() && LawnFusion::GetNativeSourceZombieData(this));
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()))return; // Ghosts adopt actual host state/clocks only.
@@ -9526,6 +9528,7 @@ void Zombie::DieNoLoot()
     LawnFusion::NativeSummon269ZombieRemoving(this);
     LawnFusion::NativeRemaining269ZombieRemoving(this);
     LawnFusion::NativeWater268ZombieRemoving(this);
+    LawnFusion::RemoveNativeSourceZombieKinematics41(this);
     LawnFusion::NativeBatchZombieDying(this);
     if (mBoard)
         mBoard->NetPvPZombieKilled(this);

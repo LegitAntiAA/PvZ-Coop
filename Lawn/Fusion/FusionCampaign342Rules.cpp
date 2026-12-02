@@ -18,7 +18,7 @@ bool WaterAllowed(uint16_t k)
     switch(k)
     {
     case 0:case 2:case 4:case 11:case 12:case 13:case 14:case 17:case 19:
-    case 25:case 26:case 27:case 29:case 113:case 119:case 200:case 205:case 206:case 214:case 221:return true;
+    case 25:case 26:case 27:case 29:case 113:case 119:case 200:case 205:case 206:case 214:case 221:case 250:return true;
     default:return false;
     }
 }

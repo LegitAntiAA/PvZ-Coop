@@ -725,6 +725,7 @@ bool SnowBasic41Host(const Plant*p)
 {const auto*d=GetNativePlantData(p);return p&&d&&FusionUsesSource41Plant(d->kind)&&(SourceLotus41Kind(d->kind)||d->kind==38)&&!p->mDead&&p->mIsOnBoard&&!p->mNetGhost&&!p->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(p->mBoard);}
 bool ChargeNativeSnowBasic41(Plant*p)
 {
+    if(ChargeNativeLichen41(p))return true;
     if(!SnowBasic41Host(p))return false;auto*d=GetNativePlantData(p);
     d->sourceAttributeCount41=int32_t(uint32_t(d->sourceAttributeCount41)+1u);
     if(SourceLotus41Kind(d->kind)&&d->sourceAttributeCount41>=5){d->sourceAttributeCount41-=5;d->batchBagCount=1;}
@@ -1152,7 +1153,7 @@ bool ApplyNativeBatchSpecial(Plant* plant)
 bool IsNativePlantActivationTarget(const Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
-    return data&&(data->kind==1043||(data->kind==1393&&FusionUsesSource41Plant(1393))||IsNativeSource41FreePeaTapPlant(plant));
+    return data&&(data->kind==1043||(data->kind==957&&FusionUsesSource41Plant(957))||(data->kind==1393&&FusionUsesSource41Plant(1393))||IsNativeSource41FreePeaTapPlant(plant));
 }
 
 bool TryActivateNativeDoomFume(Plant* plant)

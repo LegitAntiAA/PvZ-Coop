@@ -240,6 +240,25 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     }
     if(!SourceWinterMelon957Valid(v.sourceWinterMelon95741)||
        ((!FusionUsesSource41Plant(v.kind)||v.kind!=957)&&!SourceWinterMelon957Fresh(v.sourceWinterMelon95741)))io.valid=false;
+    if(v.kind==1208)
+    {
+        auto& portal=v.sourcePortalPea41;
+        io.Bool(portal.ready);io.Bool(portal.queued);io.Bool(portal.shooting);io.Bool(portal.outgoingShooting);
+        io.F32(portal.seconds);io.F32(portal.outgoingSeconds);io.F32(portal.fadeRemaining);io.F32(portal.countdown);
+        io.F32(portal.parent.dreamTime);io.I32(portal.parent.onShootTimes);io.F32(portal.parent.fastShootTimer);io.Bool(portal.parent.fastShoot);
+    }
+    if(!SourcePortalPea41Valid(v.sourcePortalPea41)||
+       ((!FusionUsesSource41Plant(v.kind)||v.kind!=1208)&&v.sourcePortalPea41.ready))io.valid=false;
+    if(SourceLichen41Kind(v.kind))
+    {
+        auto& lichen=v.sourceLichen41;io.Bool(lichen.ready);io.Bool(lichen.shooting);io.F32(lichen.seconds);
+        if(lichen.targets.size()>1024){io.valid=false;return;}
+        uint16_t targets=uint16_t(lichen.targets.size());io.U16(targets);if(!io.valid)return;
+        if constexpr(std::is_same_v<IO,Reader>){if(targets>1024||size_t(targets)>io.b.Remaining()/6){io.valid=false;return;}lichen.targets.resize(targets);}
+        for(auto&target:lichen.targets){io.U16(target.id);io.U32(target.token);}
+    }
+    if(!SourceLichen41StateValid(v.sourceLichen41)||
+       ((!FusionUsesSource41Plant(v.kind)||!SourceLichen41Kind(v.kind))&&v.sourceLichen41.ready))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeProjectileData& v)
 {
@@ -608,6 +627,7 @@ bool SupportedPlant(uint16_t kind) { return GetNativeSeedForPlant(kind) != SEED_
 bool ValidNativeAncestry(const NativePlantData& data)
 {
     if(data.crushFlags366>3||!std::isfinite(data.crushShadowX366)||!std::isfinite(data.crushShadowY366)||std::abs(data.crushShadowX366)>4096||std::abs(data.crushShadowY366)>4096||(!(data.crushFlags366&2)&&(data.crushShadowX366||data.crushShadowY366)))return false;
+    if(FusionUsesSource41Plant(data.kind)&&data.kind==1464&&(data.crushFlags366>1||data.crushShadowX366||data.crushShadowY366))return false;
     if(!FusionPlantDisable363ViewValid(data.disable363)||(!data.disable363.empty()&&FusionSourcePlantDisable363Immune(data.kind)))return false;
     if(data.ultimateMelonPot370&&data.kind!=914)return false;
     // A recipe can produce a base kind (e.g. Puff + Scaredy produces Puff).
@@ -792,6 +812,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&(v.kind==2||v.kind==40)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1384){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode>1||v.waterTargetId||v.waterTargetToken||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>1.02f):v.shootSeconds!=-1))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceLotus41Kind(v.kind)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks>1||v.batchBagCount>1||v.batchMode>1||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>2):(v.shootSeconds!=-1)))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==957){if(!v.sourceWinterMelon95741.ready||v.animationSpeed<.9f||v.animationSpeed>1.1f)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceLichen41Kind(v.kind)){if(!v.sourceLichen41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1208){if(!v.sourcePortalPea41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceShooterGroup41Kind(v.kind)){if(v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==927){if(v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==924){if(!FusionHypno269PlantStateValid(v.kind,v.batchMode,v.batchBagCount,0,v.idleSeconds,v.shootSeconds,v.animationSpeed,v.batchShotCount)||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks)return false;continue;}

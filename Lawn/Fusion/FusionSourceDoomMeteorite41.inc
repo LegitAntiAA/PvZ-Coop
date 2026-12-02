@@ -9,11 +9,12 @@ bool ImpactSourceDoomMeteorite41(Projectile*p,NativeWorldRemainder269AuxState& s
 {
  if(state.family!=NativeWorldRemainder269Family::Meteorite||state.type!=6)return false;
  if(state.impacted)return true;
- const DoomMeteoriteWorld41 w(p);auto*c=GetNativeContext(w.b);if(!c||!c->zombieVisuals)return true;
+ const DoomMeteoriteWorld41 w(p);auto*c=GetNativeContext(w.b);if(!c)return true;
  const float x=p->mPosX+20,y=p->mPosY+20;
  struct Victim{uint32_t uid,token;uint16_t net;};std::vector<Victim> victims;Zombie*z=nullptr;
  while(w.b->IterateZombies(z)){
   const auto*d=GetNativeSourceZombieData(z);if(z->mDead||z->mMindControlled||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieStatus(z)==1)continue;
+  if(!c->zombieVisuals)return true;
   std::array<MiasmaPoint41,8> shape{};uint8_t count=0;bool enabled=false,hit=false;
   if(!c->zombieVisuals->MiasmaRootCollider41(z,shape,count,enabled,true))return true;if(!enabled)continue;
   for(unsigned i=0;i<count;++i){shape[i].x=(shape[i].x-x)/float(kFusionBasePixelsX);shape[i].y=(shape[i].y-y)/float(GetNativeFusionPixelsY(w.b));}

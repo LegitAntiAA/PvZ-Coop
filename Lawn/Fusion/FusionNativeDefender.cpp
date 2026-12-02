@@ -1,4 +1,5 @@
 #include "FusionPlantTags41.h"
+#include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativePlacement.h"
 #include "FusionRecipe.h"
@@ -246,6 +247,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
     return true;
 }
 #include "FusionNativePumpkinExtra41.inc"
+#include "FusionNativeSourcePumpkin41.inc"
 #include "FusionNativePotExtra41.inc"
 #include "FusionNativeCherryPot41.inc"
 #include "FusionNativePotBuff41.inc"
@@ -253,8 +255,14 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
+ if(GetNativePlantData(p)->kind==1464&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->crushFlags366=0; // Own OnUpdate runs while inactive too.
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
  auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ if(d->kind==1349){
+  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
+  AdvanceNativeAttributeClock41(p,.01f,SourcePumpkinAttribute41);
+  p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
+ }
  if(d->kind==1287){UpdateNativeIcePot41(p);return true;}
  if(d->kind==1380){UpdateNativeHypnoPot41(p);return true;}
  if(d->kind==1091||d->kind==1371){AdvanceNativeAttributeClock41(p,.01f,PumpkinExtraAttribute41);d=GetNativePlantData(p);if(!d||p->mDead)return true;}
@@ -288,6 +296,8 @@ void InitializeNativeDefender(Plant* plant)
         if(!FindFusionEquipmentProfile(profile->kind))data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
+        if(profile->kind==1349){data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};plant->mPlantHealth=plant->mPlantMaxHealth/4;} // Own Awake setter then Start quarter-HP prefix.
+        if(profile->kind==1464){data->crushFlags366=0;data->crushShadowX366=data->crushShadowY366=0;}
         if(profile->kind==1091)data->sourceAttribute41={true,30.f,-1.f,0,false,0};
         if(profile->kind==1371){data->sourceAttribute41={true,RandRangeFloat(.1f,.5f),-1.f,0,false,0};data->sourceAttributeCount41=RandRangeInt(80,95);}
         if(profile->kind==1299){data->sourceAttributeCount41=3;data->sourceNutGrowth41=.01f;}

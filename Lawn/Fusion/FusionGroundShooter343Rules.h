@@ -4,7 +4,7 @@
 namespace LawnFusion
 {
 constexpr bool FusionGroundShooter343Kind(uint16_t k){return k==114||k==118||k==119;}
-constexpr bool FusionBalloon343Kind(uint16_t k){return k==25||k==29||k==119;}
+constexpr bool FusionBalloon343Kind(uint16_t k){return k==25||k==29||k==119||k==250;}
 struct FusionGround343Shot
 {uint16_t bullet=0;int damage=0;uint8_t way=0;bool hostile=false,emit=false;float sourceOffsetX=0;};
 bool TryPlanFusionGround343Shot(uint16_t kind,int status,bool beforeDying,bool changingRow,

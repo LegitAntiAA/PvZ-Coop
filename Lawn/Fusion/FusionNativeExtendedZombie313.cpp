@@ -259,7 +259,7 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     if(!h.graph.stateFor(z))return false;
     s={};s.initialized=true;s.bornFrame=input.frame;
     if(r.kind==122){auto* d=GetNativeSourceZombieData(z);d->originSpeed*=2.f;}
-    s.sourceStatus=(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212)?15:r.kind==213?16:(FusionBalloon343Kind(r.kind)||r.kind==26||FusionSourceKirovA41Kind(r.kind))?10:0;
+    s.sourceStatus=(FusionGargantuarOrdinary313Kind(r.kind)||r.kind==43||r.kind==212)?15:r.kind==213?16:((FusionBalloon343Kind(r.kind)&&r.kind!=250)||r.kind==26||FusionSourceKirovA41Kind(r.kind))?10:0;
     s.uniqueType=r.kind==38?4:r.kind==39?5:0;s.visible=r.kind!=37;s.rootFlip=z->mMindControlled;s.bombPresent=r.kind==26;
     if(FusionExtendedZombie347Kind(r.kind)&&!InitializeNativeExtended347Fields(z,s,h))return Fail(r,"Source347 genuine initialization failed after preflight.");
     if(FusionSourceKirovA41Kind(r.kind)){auto& p=GetNativeContext(r.board)->nextZombies343[r.uid];p={};p.initialized=true;p.attributeCountdown=r.kind==327?1.5f:3.f;}
@@ -267,7 +267,7 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     if(FusionGargantuarOrdinary313Kind(r.kind)){const int weapon=h.randomInt(r.board,0,3);if(weapon<0||weapon>2)return Fail(r,"Source313 weapon RNG invalid after preflight.");s.weapon=uint8_t(weapon);}
     if(r.kind==40){const int first=h.randomInt(r.board,0,3);if(first<0||first>2)return Fail(r,"Source313 Machine RNG invalid.");int type=first;if(input.eveWorld)type=h.randomInt(r.board,1,3);if(type<0||type>2)return Fail(r,"Source313 Machine alternate RNG invalid.");s.machineType=uint8_t(type);h.sound(z,53,.5f);}
     if(r.kind==26&&input.playMachineSound)h.sound(z,input.alternateMachineSound?92:76,1.f);
-    if(FusionBalloon343Kind(r.kind)&&input.playMachineSound)h.sound(z,86,.5f);
+    if(r.kind!=250&&FusionBalloon343Kind(r.kind)&&input.playMachineSound)h.sound(z,86,.5f);
     if(r.kind==212&&!h.sourceBoard212(z,true))return Fail(r,"Source212 Board lifetime initialization failed after preflight.");
     if(!InitializeNativeSourceGraph313(z,*h.graph.stateFor(z),h.graph))return Fail(r,"Source313 native graph initialization failed.");if(!Refresh(r))return true;
     if(r.kind==328||r.kind==329)h.graph.stateFor(r.z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
@@ -293,6 +293,7 @@ bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313Sta
 }
 bool FallNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
+    if(GetNativeSourceZombieData(z)&&GetNativeSourceZombieData(z)->kind==250)return FallNativePortalBalloon250_41(z);
     if(!Host(z)||!Ready(h))return false;auto r=Capture(z,s,h);NativeExtendedZombie313Input input;FusionFlightArmor313Plan plan;
     if(!Input(r,input)||!TryPlanFusionFlightFall313(r.kind,s.fallen,input.inWater,z->mHelmMaxHealth,plan))return false;if(!plan.fallTriggered)return true;
     if(!Preflight(r,NativeExtendedZombie313Operation::Fall))return false;
@@ -303,6 +304,7 @@ bool FallNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const
 }
 bool ApplyNativeExtendedZombie313ArmorDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,int& remaining,const NativeExtendedZombie313Hooks& h)
 {
+    if(ApplyNativePortalBalloon250Armor41(z,damage,remaining))return true;
     if(ApplyRandomGarg121Armor41(z,damage,remaining,h))return true;
     if(ApplyNativePickaxeUndergroundArmor41(z,damage,remaining))return true;
     if(ApplyNativeSnow363FirstArmor(z,damage,remaining))return true;
@@ -321,6 +323,12 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     if(!Host(z)||!Ready(h))return false;if(z->mDead||z->mBoard->mPaused||z->mApp->mGameScene!=SCENE_PLAYING)return true;
     if(!s.initialized||s.failed)return true;if(s.logicTick==z->mBoard->mMainCounter)return true;s.logicTick=z->mBoard->mMainCounter;
     auto r=Capture(z,s,h);NativeExtendedZombie313Input i;if(!Input(r,i))return Fail(r,"Source313 actual world input unavailable.");
+    if(r.kind==250&&!NativePortalBalloon250Started41(z))
+    {
+        if(i.frame<=s.bornFrame)return true; // Real child fake is written before its next-frame Start.
+        if(!StartNativePortalBalloon250_41(z))return Fail(r,"Source250 genuine deferred Start failed.");
+        if(!Refresh(r))return true;if(!Input(r,i))return false;
+    }
     if(r.kind==37&&!s.visible&&i.frame>s.bornFrame)s.visible=true;
     if(r.kind!=50&&!FusionPatrolDolphin41Kind(r.kind)&&!FusionFinish363Kind(r.kind)&&r.kind!=49&&(r.kind==68||FusionExtendedZombie313BaseLimbCallbacks(r.kind))&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
     {bool attacking=false;if(!h.baseContact(z,attacking))return Fail(r,"Source313 shared base contact unavailable.");if(!Refresh(r))return true;r.z->mIsEating=attacking;}

@@ -319,6 +319,7 @@ void UpdateNativePlant(Plant* plant)
     }
     if(UpdateNativeSourceScaredyNut41(plant))return;
     if(UpdateNativeSource930Plant41(plant)||UpdateNativeSource1425Plant41(plant))return;
+    if(UpdateNativeSourceWinterMelon95741(plant))return;
     if(const auto* d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourceMine41ProducerKind(d->kind))UpdateNativeProducer(plant);
     if(UpdateNativeBamboo41(plant))return;
     if(NativePlantDisabled363(plant))return; // Main Animator/phase only; health hooks run separately.

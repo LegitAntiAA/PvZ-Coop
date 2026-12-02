@@ -61,10 +61,11 @@ bool CanCreateNativeSourcePortalPea114(Board*b,int row,int raw,uint8_t way,bool 
  NativeProjectileData d;d.kind=114;d.damage=raw;d.isZombieBullet=enemy;
  return PrepareNativeProjectileSource41(d,report,way)&&NativeProjectileMetadataValid(d,PROJECTILE_PEA,way==6?MOTION_BACKWARDS:MOTION_STRAIGHT)&&EnsureNativeProjectileVisuals(b,114);
 }
-Projectile* CreateNativeSourcePortalPea114(Board*b,int row,float x,float y,int raw,uint8_t way,bool enemy,int report)
+Projectile* CreateNativeSourcePortalPea114(Board*b,int row,float x,float y,int raw,uint8_t way,bool enemy,int report,const Plant* actualEmitter)
 {
  if(!std::isfinite(x)||!std::isfinite(y)||!CanCreateNativeSourcePortalPea114(b,row,raw,way,enemy,report))return nullptr;
  NativeProjectileData d;d.kind=114;d.damage=raw;d.isZombieBullet=enemy;if(!PrepareNativeProjectileSource41(d,report,way))return nullptr;
+ if(actualEmitter&&(enemy||actualEmitter->mBoard!=b||!MarkNativeSourceCapturedAttack41(d,actualEmitter)))return nullptr;
  auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
  p->ProjectileInitialize(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_PEA);
  p->mMotionType=way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!AttachNativeProjectile(b,p,d)){p->Die();return nullptr;}

@@ -52,6 +52,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionCherryShooterRules.h"
 #include "FusionNativeProjectileMetadata.h"
+#include "FusionNativePortalPea114.h"
 #include "FusionHostileProjectileRules.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeDefender.h"
@@ -100,6 +101,7 @@ bool Sniper(uint16_t k){return k==1109||k==1167;}
 bool Rage(uint16_t k){return k==1165||k==1168||((k==1292||k==1331)&&FusionUsesSource41Plant(k));}
 const FusionShooterTimingProfile* Timing(const Plant* p)
 {
+    if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->kind==1208)return FindFusionSource41ShooterTimingProfile(1208);
     if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourceDoomShooter41MainKind(d->kind))return FindSourceDoomShooter41Timing(d->kind);
     if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourceSniper41Kind(d->kind))return FindSourceSniper41Timing(d->kind);
     const auto* d=GetNativePlantData(p);if(!d)return nullptr;
@@ -1075,6 +1077,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceBloverSun41.inc"
 #include "FusionSourceFloatingSpore41.inc"
 #include "FusionSourceShooterGroup41.inc"
+#include "FusionSourcePortalPeaPlant41.inc"
 #include "FusionSourceShooterDeps41.inc"
 bool IsNativeSourceGatlingRage41(const Plant*p){return SourceGatlingRage41(p);}
 bool StartNativeSourceGatlingSuper41(Plant*p,float seconds){return SourceGatlingRage41Start(p,seconds);}
@@ -1134,11 +1137,12 @@ bool IsNativeShooterBatch(const Plant* p)
     // legacy timing fallback intercepts Base init/update/phase/dispatch.
     if(d&&FusionUsesSource41Plant(d->kind))
     {FusionFumeHitPolicy41 policy;if(TryGetFusionFumeHitPolicy41(d->kind,policy,true))return false;}
-    return ShooterGroup41(p)||SourceDoomPlant41(p)||SourceSniperPlant41(p)||(d&&IsFusionShooterBatchKind(d->kind)&&d->kind!=1192);
+    return SourcePortalPeaPlant41(p)||ShooterGroup41(p)||SourceDoomPlant41(p)||SourceSniperPlant41(p)||(d&&IsFusionShooterBatchKind(d->kind)&&d->kind!=1192);
 }
 const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* p){return Timing(p);}
 void InitializeNativeShooterBatch(Plant* p)
 {
+    if(SourcePortalPeaPlant41(p)){(void)InitializePortalPeaPlant41(p);return;}
     if(ShooterGroup41(p)){InitializeShooterGroup41(p);return;}
     if(SourceDoomPlant41(p)){(void)InitializeSourceDoomShooter41(p);return;}
     if(SourceSniperPlant41(p)){(void)InitializeSourceSniper41(p);return;}
@@ -1154,6 +1158,7 @@ void InitializeNativeShooterBatch(Plant* p)
 }
 bool UpdateNativeShooterBatch(Plant* p)
 {
+    if(UpdatePortalPeaPlant41(p))return true;
     if(UpdateShooterGroup41(p))return true;
     if(UpdateSourceDoomShooter41(p))return true;
     if(UpdateSourceSniper41(p))return true;
@@ -1206,6 +1211,7 @@ bool UpdateNativeShooterBatch(Plant* p)
 }
 void UpdateNativeShooterBatchPhase(Plant* p)
 {
+    if(SourcePortalPeaPlant41(p))return;
     if(ShooterGroup41(p))return;
     if(IsNativeShooter267(p)){UpdateNativeShooter267Phase(p);return;}
     if(!IsNativeShooterBatch(p)||!Live(p))return;
@@ -1221,6 +1227,7 @@ void UpdateNativeShooterBatchPhase(Plant* p)
 }
 bool DispatchNativeShooterBatchShot(Plant* p)
 {
+    if(SourcePortalPeaPlant41(p))return true;
     if(ShooterGroup41(p))return true;
     if(IsNativeShooter267(p))return DispatchNativeShooter267Shot(p);
     if(!IsNativeShooterBatch(p))return false;if(!Live(p))return true;
@@ -1263,6 +1270,7 @@ bool ApplyNativeShooterBatchSpecial(Plant* p)
 }
 bool GetNativeShooterBatchVisualPose(const Plant* p,const char*& state,float& elapsed)
 {
+    if(SourcePortalPeaPlant41(p)){state="idle";elapsed=GetNativePlantData(p)->idleSeconds;return true;}
     if(ShooterGroup41(p)){const auto&d=*GetNativePlantData(p);const auto&s=d.sourceShooterGroup41;state=s.shooting?"shoot":s.scaredHeads==3?"scaredidle":"idle";elapsed=s.shooting?s.seconds:d.idleSeconds;return true;}
     if(IsNativeShooter267(p))return GetNativeShooter267VisualPose(p,state,elapsed);
     if(!IsNativeShooterBatch(p))return false;const auto* d=GetNativePlantData(p);

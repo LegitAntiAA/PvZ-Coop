@@ -27,6 +27,10 @@
 #include "FusionPlantAttack41Rules.h"
 #include "FusionSourceSniper41Rules.h"
 #include "FusionSourceWinterMelon957Rules.h"
+#include "FusionSourcePortalPea41Rules.h"
+#include "FusionSourcePumpkin41Rules.h"
+#include "FusionSourceLichen41Rules.h"
+#include "FusionNativeKinematics41.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCapturedAttack41Rules.h"
 #include "FusionSourceTangle41Rules.h"
@@ -226,6 +230,8 @@ struct NativePlantData
     SourceFurnace41State sourceFurnace41;
     SourceSniper41State sourceSniper41;
     SourceWinterMelon957State sourceWinterMelon95741;
+    SourcePortalPea41State sourcePortalPea41;
+    SourceLichen41State sourceLichen41;
     SourceScaredyPot41State sourceScaredyPot41;
     bool sourceScaredyNutNear41=false;
     float sourceScaredyNutTime41=0,sourceScaredyNutCooldown41=0,sourceScaredyNutAction41=-1;
@@ -256,8 +262,25 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourceLichen41StateValid(d.sourceLichen41)||
+       ((!FusionUsesSource41Plant(d.kind)||!SourceLichen41Kind(d.kind))&&d.sourceLichen41.ready))return false;
+    if(!SourcePortalPea41Valid(d.sourcePortalPea41)||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=1208)&&d.sourcePortalPea41.ready))return false;
     if(!SourceWinterMelon957Valid(d.sourceWinterMelon95741)||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=957)&&!SourceWinterMelon957Fresh(d.sourceWinterMelon95741)))return false;
+    if(d.sourceWinterMelon95741.ready){
+        const auto&w=d.sourceWinterMelon95741;using Phase=SourceWinterMelon957Phase;
+        if(d.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(d.sourceAttack41.parent)||d.sourceAttack41.timeline.ready||
+           d.batchBagCount!=SourceWinterMelon41Status(d.sourceAttributeCount41)||d.batchMode||d.batchShotCount||d.batchRageTicks||d.productionTicks||d.pendingProductionTicks||d.shootSeconds!=-1||d.idleSeconds!=0||
+           w.summoning!=(w.summonQueued||w.phase==Phase::Summon||(w.blending&&w.outgoing==Phase::Summon)))return false;
+        if(w.blending){
+            const bool preshoot=w.outgoing==Phase::Idle&&w.phase==Phase::Preshoot;
+            const bool shooting=w.outgoing==Phase::Preshoot&&w.phase==Phase::Shooting;
+            const bool idle=w.phase==Phase::Idle&&w.outgoing!=Phase::Idle;
+            const bool summon=w.phase==Phase::Summon&&w.outgoing!=Phase::Summon;
+            if(!(preshoot||shooting||idle||summon)||w.fadeDuration!=(shooting?.02f:.25f))return false;
+        }
+    }
     if(!SourcePotExtra41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotExtra41))return false;
     if(!SourceSpruce41StateValid(d.kind,d.sourceSpruce41)||(d.sourceSpruce41.ready&&!FusionUsesSource41Plant(d.kind))||
        (d.sourceSpruce41.thornsFromType!=-1&&d.sourceSpruce41.thornsFromType!=0&&!FusionFindPlant(d.sourceSpruce41.thornsFromType)))return false;
@@ -315,6 +338,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1349)return neutral&&SourcePumpkin41ClockValid(1349,d.sourceAttribute41)&&!d.sourceAttributeCount41;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==957){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
+    if(FusionUsesSource41Plant(d.kind)&&SourceLichen41Kind(d.kind))return neutral&&SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&(d.kind==1479||!d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==981)return neutral&&SourceReactive41ClockValid(981,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==990)return neutral&&SourceReactive41ClockValid(990,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==992)return neutral&&SourceReactive41ClockValid(992,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=50;
@@ -658,6 +684,7 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeSourceZombieData> sourceZombies;
     std::unordered_map<uint32_t, uint64_t> sourceZombieBirthOrdinals; // HOST actual birth order, not sparse IDs.
     uint64_t sourceZombieBirthSequence=0;
+    std::unordered_map<uint32_t, NativeSourceZombieKinematics41> sourceZombieKinematics41; // Host measured native motion; never sent as a second clock.
     std::unordered_set<uint32_t> sourceGraphClocks313; // LOCAL full R generations; no source clock is duplicated.
     std::unordered_set<uint32_t> sourceZombieInitializations313; // HOST synchronous factory scope only.
     std::unordered_set<uint32_t> sourceDeathPoints313; // HOST once-only source Die points per LOCAL generation.

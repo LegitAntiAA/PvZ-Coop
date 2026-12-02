@@ -9,7 +9,7 @@ namespace LawnFusion
 struct SourceBlow41State {float elapsed=0,vision=0,force=1;uint8_t mode=2;};
 inline bool TryGetSourceBlow41Mode(uint16_t kind,int status,bool alreadyBlown,uint8_t& mode)
 {
-    if(kind==250)return false; // IceCar250 requires its real derived +2C8 latch.
+    // Actual250 parent/fake dispatch is owned by the native receiver; the surviving fake uses this real initial mode.
     mode=alreadyBlown||status==10||status==16||status==17?0:2;
     switch(kind){
     case 26:case 205:case 221:case 327:case 328:case 329:if(status==10)mode=1;break;
@@ -21,7 +21,7 @@ inline bool TryGetSourceBlow41Mode(uint16_t kind,int status,bool alreadyBlown,ui
 }
 inline bool SourceBlow41KindSupportsMode(uint16_t kind,uint8_t mode)
 {
-    if(kind==250)return false;
+    if(kind==250)return mode==0||mode==2;
     if(kind==29||kind==119)return mode==3;
     if(kind==206)return mode==4;
     if(mode==0||mode==2)return true;

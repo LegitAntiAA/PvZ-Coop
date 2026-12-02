@@ -431,19 +431,21 @@ bool MoveNativeSourceZombieToRow41(Zombie*z,int target)
  const int from=z->mRow;if(from<0||from>=Rows(z->mBoard)||(z->mBoard->mPlantRow[target]==PLANTROW_POOL)!=(z->mBoard->mPlantRow[from]==PLANTROW_POOL))return false;
  const float dy=z->GetPosYBasedOnRow(target)-z->GetPosYBasedOnRow(from);if(!std::isfinite(z->mPosY+dy))return false;z->mPosY+=dy;z->mY=int(z->mPosY);z->SetRow(target);SortingRow(z,target);return true;
 }
-bool MoveNativeSourceAdjacentRow41(Zombie* z,bool logicalOnly)
+bool MoveNativeSourceAdjacentRow41(Zombie* z,bool logicalOnly,bool terrainAtSourceColumn)
 {
     if(!z||!CurrentBoard(z->mBoard)||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||
        z->mBoard->mPaused||!CanApplyNativeFusionGameplay(z->mBoard)||!std::isfinite(z->mPosY))return false;
     const auto* source=GetNativeSourceZombieData(z);
     if(!source||!FusionUsesSource41Zombie(source->kind))return false;
-    float axisX=0,axisY=0;if(logicalOnly&&(z->mZombieType!=ZOMBIE_NORMAL||!NativeSourcePoint313(z,"axis",axisX,axisY)))return false;
+    float axisX=0,axisY=0,shadowX=0,shadowY=0;if(terrainAtSourceColumn&&!NativeSourcePoint313(z,"Shadow",shadowX,shadowY))return false;
+    const int column=terrainAtSourceColumn?int((shadowX+5.6f)/1.35f):0;
+    if(logicalOnly&&(z->mZombieType!=ZOMBIE_NORMAL||!NativeSourcePoint313(z,"axis",axisX,axisY)))return false;
     const auto* state=GetNativeZombieGarlicData(z);const int rows=Rows(z->mBoard),from=z->mRow;
     // The source instant move owns no Garlic timer/face. A previously accepted
     // row coroutine is an explicit unsupported overlapping operation.
     if(from<0||from>=rows||(state&&(!ValidateFusionGarlicAction(*state,rows)||state->phase!=GarlicActionPhase::Idle)))return false;
-    const auto compatible=[&](int row){return row>=0&&row<rows&&
-        (z->mBoard->mPlantRow[row]==PLANTROW_POOL)==(z->mBoard->mPlantRow[from]==PLANTROW_POOL);};
+    const auto water=[&](int row){return terrainAtSourceColumn?(column>=0&&column<z->mBoard->GetColumnCount()&&z->mBoard->IsPoolSquare(column,row)):z->mBoard->mPlantRow[row]==PLANTROW_POOL;};
+    const auto compatible=[&](int row){return row>=0&&row<rows&&water(row)==water(from);};
     GarlicRowPlan plan;if(!TryPlanFusionGarlicRow(from,rows,compatible(from-1),compatible(from+1),false,plan))return false;
     const int target=plan.randomZeroRow==plan.randomOneRow?plan.randomZeroRow:
         (RandRangeInt(0,1)==0?plan.randomZeroRow:plan.randomOneRow);

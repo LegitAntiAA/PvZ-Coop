@@ -1,4 +1,5 @@
 #include "FusionNativeReactive41.h"
+#include "FusionNativeDefender.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeBossRoom366.h"
@@ -211,6 +212,7 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 }
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss)
 {
+ if(NativeSourcePumpkinCrashed41(p))return true;
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
  const auto kind=d->kind;
  if(kind==1377&&FusionUsesSource41Plant(kind))return ExplodeNativeKelpPuff41(p);

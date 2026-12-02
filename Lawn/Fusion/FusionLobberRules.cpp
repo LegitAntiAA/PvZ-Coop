@@ -281,7 +281,7 @@ float FusionSource41LobberInterval(uint16_t kind,uint16_t pot,float original,boo
 int FusionSource41LobberCornDenominator(uint16_t kind,uint16_t pot)
 {return kind==28||kind==1376||kind==1117||kind==1121||kind==1209||kind==1211||kind==1400||kind==1434||kind==1203?(pot==1114?2:4):0;}
 bool FusionSource41LobberMelonEnhanced(uint16_t kind,uint16_t pot)
-{return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1149||kind==1314||kind==1315||kind==1316||kind==1433||kind==1126||kind==1196||kind==1408);}
+{return pot==1125&&(kind==32||kind==1116||kind==1119||kind==1121||kind==1149||kind==1314||kind==1315||kind==1316||kind==1433||kind==1126||kind==1196||kind==1408||kind==957);}
 const FusionShooterTimingProfile* FindFusionExtendedLobberTimingProfile(uint16_t kind,const char* state)
 {if(kind==934)return FindFusionSolar269Timing(state);if(state)for(const auto& row:extendedTiming)if(row.kind==kind&&!std::strcmp(state,row.visualState))return &row;return nullptr;}
 const FusionLobberProfile* FindFusionLobberProfile(uint16_t kind)

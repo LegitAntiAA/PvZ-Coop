@@ -53,7 +53,20 @@
 #include <vector>
 #include <array>
 #include <limits>
+#include <bit>
 namespace LawnFusion {
+bool ChargeNativeLichen41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);NativePlant41Key key;
+ if(!d||d->kind!=1479||!FusionUsesSource41Plant(1479)||!d->sourceLichen41.ready||!TryBindNativePlant41(p,key)||key.app->NetIsClient())return false;
+ GetNativePlantData(p)->sourceAttributeCount41=std::bit_cast<int32_t>(uint32_t(d->sourceAttributeCount41)+1u);return true;
+}
+void InfluenceNativeLichen41ByIce(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);NativePlant41Key key;
+ if(!d||d->kind!=1479||!FusionUsesSource41Plant(1479)||!d->sourceLichen41.ready||!TryBindNativePlant41(p,key)||key.app->NetIsClient())return;
+ GetNativePlantData(p)->sourceAttributeCount41=std::bit_cast<int32_t>(uint32_t(d->sourceAttributeCount41)+15u);
+}
 bool SetNativeSourceIceDoomFreeze41(Board* b,float seconds)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||!std::isfinite(seconds)||seconds<0||seconds>10)return false;
@@ -279,6 +292,7 @@ bool UpdateContactReactive41(Plant* p) {
 }
 
 #include "FusionSourceDoomStar41.inc"
+#include "FusionSourceLichen41.inc"
 bool Attribute(const NativePlant41Key& key) {
  if(key.kind==364||key.kind==1277)return DoomStarAttribute41(key);
  auto* p=ResolveNativeAttributePlant41(key);if(!p)return true;
@@ -310,7 +324,7 @@ bool GatherFreeze(Board* b,int ticks,std::vector<Ref>& refs) {
 bool CanApplyNativeSourceGlobalFreeze41(Board* b,int ticks) {std::vector<Ref> refs;return GatherFreeze(b,ticks,refs);}
 bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
  if(!std::isfinite(x)||!std::isfinite(y))return false;std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
- Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);}
+ Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeLichen41ByIce(influenced);}
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {
   const auto* d=GetNativeSourceZombieData(z);const int kind=d->kind,status=GetNativeFusionZombieStatus(z);
@@ -415,6 +429,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(SourceLichen41Kind(d->kind))return InitializeLichen41(p);
  if(d->kind==981)return InitializeUltimateIceDoom41(p);
  if(d->kind==990)return InitializeJalaPuff41(p);
  if(d->kind==995)return InitializeUltimateIce2_41(p);
@@ -471,6 +486,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(d->kind==40){if(!NativePlantDisabled363(p)){d->idleSeconds+=.01f*d->animationSpeed;if(d->idleSeconds*3.f>=2.8333333f)ApplyNativeReactiveBlast41(p);}return true;}
  if(d->kind==990){if(!NativePlantDisabled363(p))d->idleSeconds+=.01f*d->animationSpeed;return UpdateJalaPuff41(p);}
  if(d->kind==1212){if(!NativePlantDisabled363(p))d->idleSeconds+=.01f*d->animationSpeed;return UpdateIceCherry41(p);}
+ if(SourceLichen41Kind(d->kind))return UpdateLichen41(p);
  d->idleSeconds+=.01f*(d->kind==1368?1.f:d->animationSpeed);
  if(d->kind==981)return UpdateUltimateIceDoom41(p);
  if(d->kind==305){(void)AdvanceNativeAttributeClock41(p,.01f,UltimateHypno305Attribute41);return true;}
@@ -492,6 +508,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(SourceLichen41Kind(d->kind)){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==364||d->kind==1277){state="shake";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==981){state=d->batchMode==5?"portal":"idle";elapsed=(d->batchMode==5?d->shootSeconds:d->idleSeconds)/d->animationSpeed;return true;}
  if(d->kind==1384){state=d->batchMode?"explode":"idle";elapsed=(d->batchMode?d->shootSeconds:d->idleSeconds)/d->animationSpeed;return true;}

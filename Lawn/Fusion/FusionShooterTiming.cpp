@@ -56,6 +56,8 @@ constexpr double puffShooter41Events1153[]={double(0.38333333f),double(0.3833333
 constexpr FusionShooterTimingProfile puffShooter41Profile1153{1153,2.25f,puffShooter41Events1153,double(1.0f),double(0.71666664f),true,10,"shoot","Shoot",0.0f};
 constexpr double puffShooter41Events1431[]={double(0.3f)};
 constexpr FusionShooterTimingProfile puffShooter41Profile1431{1431,1.5f,puffShooter41Events1431,double(1.0f),double(0.5f),true,9,"shoot","SeaShroom_body/SeaShroom_mouth",0.1f};
+constexpr double portalPea41Events[]={double(.6666667f)};
+constexpr FusionShooterTimingProfile portalPea41Timing{1208,1.f,portalPea41Events,2,1,true,114,"shoot","Shoot",0};
 bool InRange(float value, float minimum, float maximum)
 {
     return std::isfinite(value) && value >= minimum && value <= maximum;
@@ -92,6 +94,7 @@ bool TryGetFusionStandardShooter41Sound(uint16_t kind,unsigned draw,uint16_t& so
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind)
 {
     if(FusionUsesSource41Plant(kind)){
+        if(kind==1208)return &portalPea41Timing;
         if(kind==908)return &puffShooter41Profile908;
         if(kind==929)return &puffShooter41Profile929;
         if(const auto* profile=FindSourceWindLobber41Timing(kind))return profile;
@@ -111,6 +114,7 @@ const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
+    if(kind==1208&&std::strcmp(state,"shoot")==0)return &portalPea41Timing;
     if(const auto* profile=FindSourceWindLobber41Timing(kind))return std::strcmp(state,profile->visualState)==0?profile:nullptr;
     if(const auto* profile=FindSourcePierceShooter41Timing(kind))return std::strcmp(state,profile->visualState)==0?profile:nullptr;
     if(SourceSpruce41Kind(kind)){const auto*p=FindSourceSpruce41Timing(kind,std::strcmp(state,"shoot2")==0);return p&&std::strcmp(p->visualState,state)==0?p:nullptr;}

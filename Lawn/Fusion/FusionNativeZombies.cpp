@@ -577,7 +577,7 @@ uint8_t* RecoveryArmorStage41(Zombie* z)
  {auto*s=EditNativeDayZombie273(z);return s?&s->armorStage:nullptr;}
  if(k==34||k==209||FusionDrownCatapult343Kind(k)||FusionJackboxJump41Kind(k))
  {auto*s=EditNativeHeavyZombie313B(z);return s?&s->armorStage:nullptr;}
- if(k==61||k==134||k==29||k==119||k==43||k==48||k==114||k==118||k==202||k==204||k==212||k==218||
+ if(k==250||k==61||k==134||k==29||k==119||k==43||k==48||k==114||k==118||k==202||k==204||k==212||k==218||
     k==220||k==253||k==262||k==319||k==320||k==121)
  {auto*s=EditNativeExtendedZombie313(z);return s?&s->firstArmorStage:nullptr;}
  if(k==2||k==4||k==9||k==30||k==109||k==111||IsFusionSnowZombie41Kind(k)||

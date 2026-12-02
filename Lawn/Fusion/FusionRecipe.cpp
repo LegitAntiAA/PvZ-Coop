@@ -23,6 +23,7 @@ const FusionRecipe kRecipes[] =
     {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
     {0, 29, 1385}, // Reviewed Fusion4.1 acquisition
+    {0, 214, 1208}, // Fusion4.1 source acquisition
     {0, 224, 1020}, // Fusion4.1 source acquisition
     {0, 1001, 1008}, // Peashooter + Cherryshooter -> DoubleCherry
     {0, 1008, 1108}, // Peashooter + DoubleCherry -> CherrySplit
@@ -335,6 +336,7 @@ const FusionRecipe kRecipes[] =
     {17, 16, 1062}, // Caltrop + Jalapeno -> JalaSpike
     {17, 18, 1061}, // Caltrop + TorchWood -> TorchSpike
     {17, 21, 1415}, // Fusion4.1 source acquisition
+    {17, 24, 1464}, // Fusion4.1 source acquisition
     {17, 32, 1418}, // Fusion4.1 source acquisition
     {17, 1060, 1060}, // Caltrop + SpikeRock -> SpikeRock
     {18, 1, 1304}, // Fusion4.1 source acquisition
@@ -420,8 +422,10 @@ const FusionRecipe kRecipes[] =
     {24, 2, 1164}, // Pumpkin + CherryBomb -> CherryPumpkin
     {24, 3, 1299}, // Fusion4.1 source acquisition
     {24, 4, 1190}, // Pumpkin + PotatoMine -> PotatoPumpkin
+    {24, 6, 1349}, // Fusion4.1 source acquisition
     {24, 9, 1200}, // Reviewed source4.1 shared passive-family acquisition
     {24, 11, 1371}, // Fusion4.1 source acquisition
+    {24, 17, 1464}, // Fusion4.1 source acquisition
     {24, 18, 1288}, // Fusion4.1 source acquisition
     {24, 19, 1334}, // Reviewed source4.1 shared passive-family acquisition
     {24, 20, 1087}, // Pumpkin + Plantern -> LanternPumpkin
@@ -565,6 +569,7 @@ const FusionRecipe kRecipes[] =
     {37, 40, 1403}, // Fusion4.1 source acquisition
     {38, 36, 1219}, // Fusion4.1 source acquisition
     {38, 39, 1259}, // Fusion4.1 source acquisition
+    {38, 44, 1479}, // Fusion4.1 source acquisition
     {38, 1217, 1220}, // Fusion4.1 source acquisition
     {39, 33, 1264}, // Fusion4.1 source acquisition
     {39, 36, 1260}, // Fusion4.1 source acquisition
@@ -574,6 +579,7 @@ const FusionRecipe kRecipes[] =
     {40, 36, 1406}, // Fusion4.1 source acquisition
     {40, 37, 1403}, // Fusion4.1 source acquisition
     {40, 39, 1402}, // Fusion4.1 source acquisition
+    {44, 38, 1479}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {903, 29, 921}, // UltimateChomper + Garlic -> GarlicUltimateChomper
@@ -604,11 +610,13 @@ const FusionRecipe kRecipes[] =
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
     {944, 1, 974}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
+    {957, 11, 981}, // Fusion4.1 source acquisition
     {959, 13, 965}, // Fusion4.1 source acquisition
     {965, 2, 959}, // Fusion4.1 source acquisition
     {971, 9, 972}, // Fusion4.1 source acquisition
     {972, 0, 971}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
+    {981, 32, 957}, // Fusion4.1 source acquisition
     {992, 11, 995}, // Fusion4.1 source acquisition
     {995, 10, 992}, // Fusion4.1 source acquisition
     {1001, 0, 1008}, // Cherryshooter + Peashooter -> DoubleCherry
@@ -742,6 +750,7 @@ const FusionRecipe kRecipes[] =
     {1110, 1102, 911}, // SuperPumpkin + MagnetBlover -> UltimatePumpkin
     {1111, 1135, 934}, // SunCabbage + GoldCabbage -> SolarCabbage
     {1113, 32, 1126}, // CornCabbage + Melonpult -> SuperMelon
+    {1116, 1316, 957}, // Fusion4.1 source acquisition
     {1119, 1126, 914}, // GarlicMelon + SuperMelon -> UltimateMelon
     {1120, 10, 1123}, // CobCannon + IceShroom -> IceCannon
     {1120, 16, 1122}, // CobCannon + Jalapeno -> FireCannon
@@ -793,6 +802,7 @@ const FusionRecipe kRecipes[] =
     {1304, 1188, 954}, // Fusion4.1 source acquisition
     {1314, 214, 1316}, // Fusion4.1 source acquisition
     {1314, 224, 1315}, // Fusion4.1 source acquisition
+    {1316, 1116, 957}, // Fusion4.1 source acquisition
     {1319, 0, 1320}, // Reviewed Fusion4.1 tap4 acquisition
     {1319, 1030, 1321}, // Reviewed Fusion4.1 tap4 acquisition
     {1319, 1090, 1322}, // Reviewed Fusion4.1 now-admitted tap4 parents

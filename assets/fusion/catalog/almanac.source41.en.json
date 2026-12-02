@@ -325,6 +325,14 @@
       "sourceFieldsSha256": "272983884d24c45f8a6d98905bea21c11a56f5323e2fc7e4007ab104950bad2e"
     },
     {
+      "id": 44,
+      "name": "Lithops",
+      "introduce": "<align=left><color=black>\"So many hidden insects in the tundra soil. They're so cute, I just can't bear to stab them…\" But when an enemy actually comes right up to her, there's no time to worry about that.</color>",
+      "info": "Lithops lies hidden and quietly sends out roots to attack nearby zombies.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Ignored by zombies.\n<color=black>•</color> Attacks zombies in a 3×3 area.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "712067771ce227fa4ce46cb1abbe173bddf896e9da9edbfe8a859afe9bd160d3"
+    },
+    {
       "id": 212,
       "name": "Jack-in-the-Box",
       "info": "The Jack-in-the-Box can fuse with certain plants, allowing them to generate or defend against Jack-in-the-Box explosions.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
@@ -701,6 +709,14 @@
       "sourceFieldsSha256": "f9751d73cb11cd046c18088d73b18100ca86694bcf383a2727e6ab4cf9109e37"
     },
     {
+      "id": 957,
+      "name": "Maelonstorm",
+      "introduce": "<align=left><color=black>Maelonstrom is obsessed with recreating cosmic nebulae in the garden. So if you ever see one forming out there, run. That's not a nebula, it's a massive cumulonimbus of melons waiting to fall.</color>",
+      "info": "Maelonstorm rapidly hurls cryo-melons ahead, and when charged, can summon a nebula rift that rains down countless more.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>300/0.35s (no falloff splash damage)</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Attacks apply Chill, add 20 Cryo Points and deal 4× damage to frozen zombies.\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> No longer a catapult plant.\n<color=black>•</color> Each direct base attack hit grants 1 energy stack.\n<color=black>•</color> When energy meter exceeds 50, manually click to consume 30 energy and summon a nebula rift; if energy meter exceeds 100, the nebula rift doubles its projectile output.\n<color=black>•</color> There can only be 1 nebula rift active at once. Each lasts 10s, drifting across the screen from left to right and raining down hail-melons.\n<color=black>•</color> If the cryo-melon hits a zombie already in chronoshift, applies chronoshift to up to 2 other zombies in the splash area (3 if buffed by Melon Pot), prioritizing non-chronoshifted targets.</color>\n<color=black>Main Odyssey Modifiers:</color>\n<color=#8B0000>1. For the first 5s, the nebula rift focuses on the zombie with the lowest HP, narrowing its attack range to 3 columns around the target\n2. Lobbed Cryo-melons Damage ×6, but Splash Radius -50%; Zombies immune to Chronoshift will still take damage equal to (Elapsed Time)% of their HP</color>\n<color=black>Cosmo-pult Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Cosmo-pult and Maelonstrom's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Hail melons from Maelonstrom's Nebula Rifts now deal 6× damage and create Singularities, and Cosmo-pult always lob Ultimate Black Holes.\n<color=black>•</color> Singularity: Lasts for 3.5s and deals 1800 Cremator damage in a 1.5-tile radius when it collapses.\n<color=black>•</color> When an Ultimate Black Hole collapses, it also detonates all Singularities to further increase its own damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Winter Melon + Chrono Melon</color>\n",
+      "sourceFieldsSha256": "b89d4dc6b50cf9c16f34e739a4bab0a796ec23cdd01431138013efd0faa42267"
+    },
+    {
       "id": 959,
       "name": "Big Bang Cherry",
       "introduce": "<align=left><color=black>The quarrel between two hot-tempered cherries finally ended with theoretical advancements. The brothers agreed that \"annihilation\" was the most fitting term. \"What an explosive annihilation…\" \"No, it's not supposed to be an explosion but an expansion!\" Oh well, the argument started again.</color>",
@@ -755,6 +771,14 @@
       "info": "Cryolina Reaper gains charges through the death of zombie armies, using the charges to give saving grace to dying plants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color><color=black>\nToughness: </color><color=#8B0000>64k</color><color=black>\nDamage: </color><color=#8B0000>3600 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enters the field with 1 soul charge. Can hold a max of 3 soul charges. Gains 1 charge for every 500 zombies that die on either side.\n<color=black>•</color> When a plant takes fatal damage, consumes 1 charge to leave it at 1 HP, then:\n- Restores 50% of max HP to all plants on the field\n- Triggers a Jalapeno effect once in every lane (not affected by damage reduction)\n- Triggers an Ice-shroom effect once\n<color=black>•</color> Upon death, triggers a Jalapeno effect once in every lane (not affected by damage reduction), then triggers an Ice-shroom effect once.</color>\n<color=black>•</color> The maximum number of Cryolina Reapers that can be on the lawn at once is [(number of map rows) + 2].\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Soul charge cap increased to 10, now gains 1 soul charge whenever a Mini-boss dies\n2. When using a soul charge, also grants 1s of invincibility to all plants</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spicicle + Spicicle</color>\n",
       "sourceFieldsSha256": "4d6dbbe1443e2fc84807e2f433fbb61b96f4711ea1779ce927743e6e239194d6"
+    },
+    {
+      "id": 981,
+      "name": "Fungularity",
+      "introduce": "<align=left><color=black>Fungularity perfectly embodies the meaning of \"paradox.\" Despite being mostly ice, it loves summer, especially strolling on the beach and soaking up the sun. It's very frustrated that it can't get a tan.</color>",
+      "info": "Fungularity creates looping lines of destruction using portals, gaining more power and abilities when fed Doom-shrooms.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable With Maelonstrom</color>\n<color=black>Damage: </color><color=#8B0000>3600 (Cremator)</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Maelonstrom's Subspecies. Does not explode automatically.\n<color=black>•</color> Click on it once to select a detonation spot. Click again to select. Explosion releases Doom-shroom effect at the target spot, applies 4s of Chronoshift (or add elapsed time equal to explosion damage to zombies already in Chronoshift), temporarily freezes the level (delaying the next zombie wave), and spawns 5 sets of vertical portals lasting 4s each. Some effects scale with energy level.\n<color=black>•</color> Starts out at 1 energy level. Using a Doom-shroom on it increases the level by 1, up to 3.\n-At energy level 1: 1 ice particle stream per portal, freezes the level for 1s;\n-At energy level 2: Explosion damage ×3, 2 ice particle stream per portal, freezes the level for 3s;\n-At energy level 3: Explosion damage ×3, 5 ice particle stream per portal, freezes the level for 10s, deals 10× attack to the zombie with the highest HP at the detonation epicenter tile, returns 1 Maelonstrom seed packet, and is extremely unstable: if not manually detonated 10s after appearance, explodes in place.\n<color=black>•</color> Ice particle streams deal 10 damage every 0.02s to zombies on contact, apply Chill and 1s of Chronoshift, and increase elapsed Chronoshift time by 1s. Can target air. When they disappear with the portals, deal cremator damage in a 1.5-tile radius and apply 10s Freeze.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Now only creates one set of portals, but they spawn ×10 ice particle streams\n2. Zombies immune to Chronoshift will still take damage equal to (Elapsed Time)% of their HP</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Melon-pult <-> Doom-shroom</color>\n",
+      "sourceFieldsSha256": "31cc7488cdc486a6f33b4a8929f9bf23a935df7a7d92ce4deb0f9fdc8bf88ed3"
     },
     {
       "id": 990,
@@ -2245,6 +2269,14 @@
       "sourceFieldsSha256": "f27b61cd372bd1fb9e7efad7437577a157bd6a59169afb58b6f427202399de30"
     },
     {
+      "id": 1208,
+      "name": "Chrono Pea",
+      "introduce": "<align=left><color=black>\"Nothing has been born earlier than the universe, and nothing will perish slower than the universe. But for life, his/her body is not as enduring as the death of a star; his/her spirit is even more eternal than the universe. Cherish the present, seize the future, even if it's just for a day or two, that is still a mayfly's life.\" — \"Chronicles\"</color>",
+      "info": "Chrono Pea shoots peas that inflict the Chronoshift effect, stopping the zombie in its tracks and eventually erasing them.\n\n<color=black>Special: </color><color=#8B0000>Attacks deal no damage but apply Chronoshift for 1.5s, or extend the duration by 1 second if the target is already affected. Deals only 100 damage to Mini-bosses.</color>\n<color=#00008B>Chronoshift: </color><color=#8B0000>Zombies under this effect receive a countdown of (HP / 30) seconds, after which they are instantly erased. If the effect ends early, they take 30 × (elapsed seconds) points worth of damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Peashooter</color>\n",
+      "sourceFieldsSha256": "ac53b5a3df0bf3788efd38ae415664f009426018ecd7ba69c3e6c6a64819a028"
+    },
+    {
       "id": 1209,
       "name": "Kernel Morph",
       "info": "Kernel Morph can fuse with metal objects and changes into the corresponding form based on the type of object.\n\n<color=black>Damage: </color><color=#8B0000>60/3s</color>\n<color=black>Special: </color><color=#8B0000>Has a 25% chance to throw a magnetic butter with 80 damage, and stuns the target for 4s. Can fuse with Bucket and Chrono Core.</color>",
@@ -3077,6 +3109,14 @@
       "sourceFieldsSha256": "df24edc3cc6ed351c8376403a2de56486b3fc8f067b00666db8f018eaa22b4a3"
     },
     {
+      "id": 1349,
+      "name": "Puff-kin",
+      "introduce": "<align=left><color=black>The three Puff-shroom Pumpkin brothers are well-loved, well-behaved kids: quiet, orderly, and never quarrelsome. Their only hobby is trying to piece together the pumpkin puzzle on top of their heads, though unfortunately, they have never quite succeeded.</color>",
+      "info": "Puff-kin starts out very weak, but has constant healing and gains extra abilities as it gains health!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Restores 50 HP every 3s. Starts out at 1/4 max HP.\n<color=black>•</color> At 1/3 max HP or more, gains a 50% incoming damage reduction.\n<color=black>•</color> At 2/3 max HP or more, absorbs damage for the plant inside.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom > Pumpkin</color>\n",
+      "sourceFieldsSha256": "5312bd1335752fc1559f7820f9ccfd44fe81d994d26d4391f519051a6d6d1fb4"
+    },
+    {
       "id": 1351,
       "name": "Solar Squash",
       "info": "Solar Squash can consume Sun to remain on the lawn after squashing.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing or dying, consumes 50 + 25 * (Number of previous revivals) Sun to remain on the tile of the landing spot/revive. If this fails, 50 Sun is refunded.</color>",
@@ -3677,6 +3717,14 @@
       "sourceFieldsSha256": "b70207ba10ca8f4d7ea1de9f53bd752484c9395c3c254679576984ba45da93ad"
     },
     {
+      "id": 1464,
+      "name": "Spiky Pumpkin",
+      "introduce": "<align=left><color=black>piky Pumpkin isn't very fond of talking to other plants. Partly because it's difficult to open his mouth when it's underground, and partly because he's always being asked why his body is buried in the soil and why he keeps that peculiar hairstyle. Both questions have the same answer: Cactus Squash falling from the sky.</color>",
+      "info": "Spiky Pumpkin strengthens Spikeweeds and shields them from attacks.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Low plant. Anti-crush. Does not block zombies.\n<color=black>•</color> Can take crushing attacks in place of Spikeweeds and Spike-nuts on the same tile. Can also take 500 damage to prevent them from disappearing after popping a tire.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed > Pumpkin</color>\n",
+      "sourceFieldsSha256": "969466816e0143e62aa9e7ffad3b28dca276a5f7956110af043d1ce3f6ea5ee5"
+    },
+    {
       "id": 1472,
       "name": "Fume-spreader",
       "info": "Fume-spreader fires fumes down 3 lanes.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>When planted in an edge lane, its damage in its own lane is doubled.</color>",
@@ -3707,6 +3755,14 @@
       "info": "Snipurr snipes with its cattail, then relentlessly pursues tough enemies after scoring a headshot.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>500/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Aquatic plant. Targeting range, attack range, and attack method are the same as Snipea.\n<color=black>•</color> If the target survives a headshot, spawns a tracking spike around it every 0.05s.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Snipea > Cattail</color>\n",
       "sourceFieldsSha256": "03d9b0d3d7d94e13384e219e23e4554db455570bf70eb45fc6a31309edf20bba"
+    },
+    {
+      "id": 1479,
+      "name": "Aqua Lithops",
+      "introduce": "<align=left><color=black>Lithops are easy to overlook on the tundra, and Aqua Lithops is practically invisible even among the Lithops family. He doesn't want wandering zombies to mistake him for a free public footbath, which is also why he settled permanently on the tundra. \"At least I'm safe when I'm frozen.\"</color>",
+      "info": "Aqua Lithops becomes stronger when frozen.\n\n<color=black>Damage: </color><color=#8B0000>30/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits Lithops' traits. Gains 1/15 charge when affected by a freezing attack or Ice-shroom effect. Can consume 1 charge to deal ×2 damage and inflict Deep Chill and 10 Cryo Points.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Lithops</color>\n",
+      "sourceFieldsSha256": "35106bd1637dce74c4e98c672edc1cb1b2b7a8010599c7bf301c59460e783f76"
     },
     {
       "id": 1480,

@@ -1603,6 +1603,14 @@
       "info": "A force beyond time and space, drawn from the edges of reality itself.\n\n<color=black>Damage: </color><color=#4B0082>20/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>270 + 200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Fires chrono peas at your defense. Every 6s, randomly summons a regular, Conehead, Buckethead, or Screen Door zombie from the portal. Drops a Chrono Core upon death.</color>",
       "cost": "",
       "sourceFieldsSha256": "63c5dcc93c23d85f160710b8ce8d570bba5f0110d96c8bdf30e92dc1c411a89d"
+    },
+    {
+      "id": 250,
+      "name": "Astronut-copter Zombie",
+      "introduce": "<align=left><color=black>After being flattened and blown round countless times by spacetime turbulence, Astro Bucknut-copter Zombie finally brought back another version of himself from an alternate dimension. \"Excuse me, why would you rather bring your alternate self here instead of going to the alternate dimension to eat brains?\" Well now, this parallel version of him is helping by drawing fire away from him. He can eat more brains this way!</color>",
+      "info": "Summons an alternate self to step forward and draw fire, while he himself sneaks in the air to wreak havoc.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 6000 (Type 1)\n<color=black>Movement Speed: </color>Slow; Alternate Self is Fast\n<color=black>Traits: </color>Spawns a spacetime alternate self in its lane upon entering the field\n<color=black>Main Body: </color>\n<color=black>•</color> Immune to Blover effects.\n<color=black>•</color> While in the air, reduces the attack power of plants in a 3x3 area by 90%.\n<color=black>•</color> When shot down, randomly teleports within a 3x3 area and gains a Type 1 armor with 2000 Toughness.\n<color=black>Alternate Self: </color>\n<color=black>•</color> Immune to damage, movement speed ×3.\n<color=black>•</color> Disappears immediately when shot down, blown away, or moved to the second column from the left of the map.\n<color=black>Weakness: </color>Thorn-nut, Umbrella Thorn, Obsidian Tall-nut</color>",
+      "cost": "",
+      "sourceFieldsSha256": "db0a00ce5d2fd968ad1d9bf33ca114454f93c3391f7dff8bc42974542ad28747"
     }
   ]
 }

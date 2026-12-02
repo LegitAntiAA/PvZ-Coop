@@ -9,6 +9,7 @@ class Zombie;
 
 namespace LawnFusion
 {
+bool NativeSourcePumpkinCrashed41(Plant*);
 bool IsNativeDefender(const Plant* plant);
 bool RecoverNativeDefender41(Plant*,int amount);
 bool RecoverNativeSourcePlant41(Plant*,int amount);

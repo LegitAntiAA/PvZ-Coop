@@ -23,6 +23,9 @@ bool CanApplyNativeSource41ZombieBeSmall(const Zombie* zombie,float scale);
 bool ApplyNativeSource41ZombieBeSmall(Zombie* zombie,float scale);
 bool IsNativeLobber(const Plant* plant);
 void UpdateNativeSourceWinterMelonStage41(Plant*); // Actual Bullet176 parent continuation.
+bool InitializeNativeSourceWinterMelon95741(Plant*);
+bool UpdateNativeSourceWinterMelon95741(Plant*); // Owns Shooter/Animator, including inactive frames.
+bool TryActivateNativeSourceWinterMelon95741(Plant*); // Actual free Mouse.TrySummon.
 Projectile* EmitNativeSourceWinterMelon176_41(Board*,int row,float baseline,const FusionLobberLaunch&,int damage,int fromType,float rootScale,bool melonSputter,const Plant* actualEmitter=nullptr);
 bool TryActivateNativeGoldCabbage(Plant* plant);
 void FireNativeGoldCabbageVolley(Plant* plant);

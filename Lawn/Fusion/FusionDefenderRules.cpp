@@ -118,6 +118,10 @@ constexpr FusionDefenderProfile source41Profiles[] = {
 }
 const FusionDefenderProfile* FindFusionDefenderProfile(uint16_t kind)
 {
+    static const FusionDefenderProfile sourcePumpkins[]={
+        {1349,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+        {1464,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone}};
+    if(FusionUsesSource41Plant(kind))for(const auto& row:sourcePumpkins)if(row.kind==kind)return &row;
     static const FusionDefenderProfile torchPumpkin={1288,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,300,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone};
     if(kind==1288&&FusionUsesSource41Plant(1288))return &torchPumpkin;
     // Keep the native policy and source-root child names; refresh numeric

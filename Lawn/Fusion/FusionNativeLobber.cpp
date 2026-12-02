@@ -1,6 +1,12 @@
 ﻿#include "FusionNativePlantDisable363.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionSourceWinterMelon41Rules.h"
+#include "FusionNativeKinematics41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeSummonPlants269.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionLobberRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeLobber.h"
@@ -44,6 +50,7 @@
 #include "../../Sexy.TodLib/TodFoley.h"
 #include "../../Sexy.TodLib/TodCommon.h"
 #include <algorithm>
+#include <array>
 #include <iterator>
 #include <cmath>
 #include <vector>
@@ -236,6 +243,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
     if((fromType!=957&&fromType!=-1)||(emitter&&fromType!=957)||!SourceWinterMelon176Scale41Valid(scale))return nullptr;
     return EmitLobberChild(b,row,baseline,launch,176,damage,melonSputter,0,true,fromType,emitter,scale);
 }
+#include "FusionSourceWinterMelon957_41.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,int fromType)
 {
@@ -288,6 +296,7 @@ const FusionShooterTimingProfile* GetNativeLobberTimingProfile(const Plant* plan
 void InitializeNativeLobber(Plant* plant)
 {
     if (!LivePlant(plant)) return;
+    if(Winter957(plant)){if(!InitializeNativeSourceWinterMelon95741(plant))plant->Die(255);return;}
     const auto* data = GetNativePlantData(plant);
     const auto* timing = FindFusionShooterTimingProfile(data->kind);
     if (!timing) return;
@@ -357,6 +366,7 @@ bool UpdateNativeSourceMelonFume1196(Plant* p)
 }
 void BeginNativeLobberShot(Plant* plant, Zombie* target)
 {
+    if(Winter957(plant))return; // Own actual Shooter Animator, never legacy launch state.
     if (!LivePlant(plant) || !SourcePlantTarget(plant,target) || target->mBoard != plant->mBoard) return;
     if(GetNativePlantData(plant)->batchMode&&(GetNativePlantData(plant)->kind==1135||
         GetNativePlantData(plant)->kind==1139||GetNativePlantData(plant)->kind==1142))return;
@@ -488,6 +498,7 @@ bool FireNativeThreeMelon41(Plant* parent)
 bool FireNativeLobberProjectile(Plant* plant)
 {
     if (!IsNativeLobber(plant)) return false;
+    if(Winter957(plant))return Winter957Shoot1(plant);
     if (!LivePlant(plant)) return true;
     if(FireNativeThreeMelon41(plant))return true;
     if(HandleNativeSolar269LobberEvent(plant))return true;
