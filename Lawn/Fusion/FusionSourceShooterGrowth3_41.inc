@@ -65,7 +65,7 @@ Projectile*ShooterGrowth3Shoot41(Plant*p,bool secondary)
 }
 bool ShooterGrowth3AnimShoot41(Plant*p,Projectile*&returned,bool secondary)
 {
- returned=nullptr;if(!ShooterGrowth3Bindings41(p))return false;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);auto parent=d->sourceAttack41.parent;
+ returned=nullptr;if(!ShooterGrowth3Bindings41(p))return false;if(secondary){returned=ShooterGrowth3Shoot41(p,true);return true;}Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);auto parent=d->sourceAttack41.parent;
  SourceShooterParent41Plan plan;if(!TrySourceShooterParent41(parent,false,false,false,true,plan))return false;d->sourceAttack41.parent=parent;
  if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return false;
  if((p=owner.P()))returned=ShooterGrowth3Shoot41(p,secondary);return true;

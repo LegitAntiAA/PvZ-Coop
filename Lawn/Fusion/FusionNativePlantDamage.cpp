@@ -1,3 +1,4 @@
+#include "FusionNativePlantwalker41.h"
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeTower41.h"
 #include "FusionSourceSwordShield1467_41Rules.h"
@@ -536,6 +537,12 @@ static void ApplyNativeSourcePlantDamageCore41(Plant* p,int damage,int sourceTyp
 void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 {
  ++sourceNutDamageBaseDepth41;ApplyNativeSourcePlantDamageCore41(p,damage,sourceType);--sourceNutDamageBaseDepth41;
+}
+void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker)
+{
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;}
+ if(!NativeSourcePlantwalker41DamageMaker(p,maker))return;
+ if((p=ResolveNativeAttributePlant41(key)))ApplyNativeSourcePlantDamage(p,damage,sourceType);
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {

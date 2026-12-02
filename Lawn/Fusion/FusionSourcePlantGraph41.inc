@@ -5,29 +5,65 @@ bool ReadNativeSourcePlantGraph41State(const Plant*p,const SourcePlantGraph41Pro
 {if(profile.readState)return profile.readState(p,t,events);const auto*d=GetNativePlantData(p);if(!d)return false;t=d->sourceAttack41.timeline;events=d->batchShotCount;return true;}
 bool WriteNativeSourcePlantGraph41State(Plant*p,const SourcePlantGraph41Profile&profile,const SourceAttackTimeline41&t,uint32_t events)
 {if(profile.writeState)return profile.writeState(p,t,events);auto*d=GetNativePlantData(p);if(!d)return false;d->sourceAttack41.timeline=t;d->batchShotCount=events;return true;}
+namespace {
+bool SourcePlantGraph41SameProgress(const SourceAttackTimeline41&a,uint32_t ae,const SourceAttackTimeline41&b,uint32_t be)
+{return a.phase==b.phase&&a.loops==b.loops&&a.seconds==b.seconds&&a.blending==b.blending&&
+ a.outgoing==b.outgoing&&a.outgoingLoops==b.outgoingLoops&&a.outgoingSeconds==b.outgoingSeconds&&
+ a.fadeElapsed==b.fadeElapsed&&a.fadeDuration==b.fadeDuration&&ae==be;}
+bool EnterNativeSourcePlantGraphState41(const NativePlant41Key&owner,const SourcePlantGraph41Profile&profile,
+ SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed,
+ bool retainSharedTriggers,FusionSourceGraph313TriggerMask&layerConsumed,SourcePlantGraphEventCallback41 callback)
+{
+ auto*p=ResolveNativeAttributePlant41(owner);if(!p||!callback)return !p;
+ const auto current=[&](SourceAttackTimeline41&now,uint32_t&ne){p=ResolveNativeAttributePlant41(owner);return p&&ReadNativeSourcePlantGraph41State(p,profile,now,ne);};
+ const auto call=[&](int16_t event){p=ResolveNativeAttributePlant41(owner);return !p||event<0||callback(p,FusionSourceGraph313Event(event),0);};
+ // Actual Animator.Play/CrossFade can abandon an existing fade. Consume that
+ // outgoing state before its exit callback, then rebind/read fresh canonical flags.
+ if(t.blending){const int old=SourcePlantGraph41Index(profile,t.outgoing);if(old<0)return false;
+  SourcePlantGraph41ClearFade(t,events);if(!WriteNativeSourcePlantGraph41State(p,profile,t,events)||!call(profile.graph->states[old].exitEvent))return false;
+  SourceAttackTimeline41 now;uint32_t ne=0;if(!current(now,ne))return true;
+  if(!SourcePlantGraph41SameProgress(now,ne,t,events))return true;t=now;events=ne;
+ }
+ const int previous=SourcePlantGraph41Index(profile,t.phase);if(previous<0)return false;
+ const bool shoot=t.shootQueued,shoot2=t.shoot2Queued;
+ if(!SourcePlantGraph41Enter(profile,t,events,edge,consumed))return false;
+ if(retainSharedTriggers){t.shootQueued=shoot;t.shoot2Queued=shoot2;}layerConsumed|=consumed;
+ const auto&state=profile.graph->states[edge.target];const auto zero=SourcePlantGraph41Reached(state,0.f);
+ events=(events&0xff00)|zero;if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
+ if(!retainSharedTriggers&&profile.consumeParameters&&!profile.consumeParameters(p,consumed))return false;
+ const auto still=[&](){SourceAttackTimeline41 now;uint32_t ne=0;return current(now,ne)&&SourcePlantGraph41SameProgress(now,ne,t,events);};
+ // Same established ordering as NativeSourceGraph313: immediate old exit,
+ // incoming entry, then time-zero animation markers. A fade exits the old
+ // state when that fade finishes, while entry belongs to its beginning.
+ if(edge.duration==0&&previous!=edge.target){if(!call(profile.graph->states[previous].exitEvent))return false;if(!still())return true;}
+ if(state.entryEvent>=0){if(!call(state.entryEvent))return false;if(!still())return true;}
+ for(unsigned i=0;i<zero;++i){p=ResolveNativeAttributePlant41(owner);if(!p)return true;
+  if(!callback(p,state.markers[i].event,state.markers[i].sourceInt))return false;if(!still())return true;}
+ return true;
+}
+}
+bool CrossFadeNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePlantGraph41Profile&profile,
+ SourceAttackPhase41 target,float duration,SourcePlantGraphEventCallback41 callback)
+{
+ auto*p=ResolveNativeAttributePlant41(owner);const int index=SourcePlantGraph41Index(profile,target);
+ if(!p||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(owner.board)||
+  !callback||index<0||!std::isfinite(duration)||duration<0)return false;
+ SourceAttackTimeline41 t;uint32_t events=0;if(!ReadNativeSourcePlantGraph41State(p,profile,t,events))return false;
+ if(!SourcePlantGraph41TimelineValid(profile,t,events,t.shoot2Queued))return false;
+ const int from=SourcePlantGraph41Index(profile,t.phase);if(from<0)return false;
+ if(duration>0){const auto&source=profile.graph->states[from];bool known=profile.externalFade&&profile.externalFade(t.phase,target,duration);
+  for(unsigned i=0;i<source.edgeCount;++i)known|=source.edges[i].target==index&&source.edges[i].fixedDuration&&source.edges[i].duration==duration;
+  for(unsigned i=0;i<profile.graph->layers[0].anyCount;++i){const auto&e=profile.graph->layers[0].any[i];known|=e.target==index&&e.fixedDuration&&e.duration==duration;}if(!known)return false;}
+ FusionSourceGraph313Edge edge{uint8_t(index),duration,0,0,false,true,true,nullptr,0};FusionSourceGraph313TriggerMask consumed=0;
+ return EnterNativeSourcePlantGraphState41(owner,profile,t,events,edge,0,false,consumed,callback);
+}
 bool AdvanceNativeSourcePlantGraphLayer41(const NativePlant41Key&owner,const SourcePlantGraph41Profile&profile,
  float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41 callback,
  const FusionSourceGraph313Parameters*triggerSnapshot,FusionSourceGraph313TriggerMask&layerConsumed)
 {
  if(!callback||!std::isfinite(elapsed)||elapsed<0||elapsed>1)return false;
- const auto enter=[&](Plant*p,SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed){
-  const bool shoot=t.shootQueued,shoot2=t.shoot2Queued;
-  if(!SourcePlantGraph41Enter(profile,t,events,edge,consumed))return false;
-  if(triggerSnapshot){t.shootQueued=shoot;t.shoot2Queued=shoot2;}
-  layerConsumed|=consumed;
-  const auto&state=profile.graph->states[edge.target];const auto zero=SourcePlantGraph41Reached(state,0.f);
-  events=(events&0xff00)|zero;if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
-  if(!triggerSnapshot&&profile.consumeParameters&&!profile.consumeParameters(p,consumed))return false;
-  // A real time0 marker belongs to this entry. Consume its complete group
-  // before factories/damage can reenter a frame or actor validator.
-  for(unsigned i=0;i<zero;++i){p=ResolveNativeAttributePlant41(owner);if(!p)return true;
-   if(!callback(p,state.markers[i].event,state.markers[i].sourceInt))return false;
-   p=ResolveNativeAttributePlant41(owner);if(!p)return true;SourceAttackTimeline41 now;uint32_t nowEvents=0;
-   if(!ReadNativeSourcePlantGraph41State(p,profile,now,nowEvents))return false;
-   if(now.phase!=t.phase||now.loops!=t.loops||now.seconds!=t.seconds||now.blending!=t.blending||
-      now.outgoing!=t.outgoing||now.outgoingLoops!=t.outgoingLoops||now.outgoingSeconds!=t.outgoingSeconds||
-      now.fadeElapsed!=t.fadeElapsed||now.fadeDuration!=t.fadeDuration||nowEvents!=events)return true;
-  }return true;
+ const auto enter=[&](Plant*,SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed){
+  return EnterNativeSourcePlantGraphState41(owner,profile,t,events,edge,consumed,triggerSnapshot!=nullptr,layerConsumed,callback);
  };
  float remaining=elapsed;
  for(unsigned split=0;remaining>0&&split<128;++split){
@@ -71,6 +107,7 @@ bool AdvanceNativeSourcePlantGraphLayer41(const NativePlant41Key&owner,const Sou
   // Fade completion is already consumed when a marker invokes factories. A
   // reentrant state validator must never observe elapsed==duration.
   const auto rootAfter=t;
+  const int16_t completedExit=t.blending&&t.fadeElapsed>=t.fadeDuration?g.states[view.outgoing].exitEvent:-1;
   if(t.blending&&t.fadeElapsed>=t.fadeDuration)SourcePlantGraph41ClearFade(t,events);
   // Time and both event cursors are consumed before reentrant factories/damage.
   if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
@@ -97,6 +134,11 @@ bool AdvanceNativeSourcePlantGraphLayer41(const NativePlant41Key&owner,const Sou
   };
   if(blending&&!emit(view.outgoing,outBefore,outAfter))return false;
   if(!replaced&&!emit(state,before,after))return false;
+  // The completed fade was consumed before markers could reenter. Its exit
+  // remains due even if a marker starts another state; never target another owner.
+  if(completedExit>=0){auto*q=ResolveNativeAttributePlant41(owner);if(!q)return true;
+   if(!callback(q,FusionSourceGraph313Event(completedExit),0))return false;
+   q=ResolveNativeAttributePlant41(owner);if(!q)return true;if(!sameProgress(q))replaced=true;}
   remaining=(std::max)(0.f,remaining-dt);
   if(!(p=ResolveNativeAttributePlant41(owner)))return true;d=GetNativePlantData(p);
   // An actual callback may replace/reset this controller. Never restore the

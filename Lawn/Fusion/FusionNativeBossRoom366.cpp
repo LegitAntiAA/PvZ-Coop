@@ -1,3 +1,4 @@
+#include "FusionNativePlantwalker41.h"
 #include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeDefender.h"
@@ -214,6 +215,7 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 }
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
 {
+ if(NativeSourcePlantwalker41Crashed(p,boss))return true;
  if(NativeSourcePumpkinCrashed41(p))return true;
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
  const auto kind=d->kind;

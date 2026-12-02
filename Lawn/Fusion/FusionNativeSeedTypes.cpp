@@ -287,7 +287,17 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1116: return SEED_WINTERMELON;
     case 31:
     case 1140: return SEED_MARIGOLD;
-    default: return SEED_NONE;
+    default:
+    // Source receivers own all gameplay and art; this seed allocates the
+    // existing native Plant/seed-bank carrier for each admitted family.
+    if(FusionUsesSource41Plant(kind)){
+        if(SourceTower41Kind(kind))return kind==353||kind==367?SEED_WALLNUT:SEED_PEASHOOTER;
+        if(kind==228||SourceTumble41Kind(kind)||FindSourceSniperLeaves41Profile(kind)||
+           FindSourceSeaMelee5_41Profile(kind)||FindSourceShooterGrowth3_41Profile(kind)||FindSourceShooterGraphLeaf41Profile(kind)||
+           SourceGatlingLeaf41Kind(kind)||SourceSPThree41Kind(kind)||kind==1484||kind==1423||kind==1271||kind==1432||kind==1471)
+            return SEED_PEASHOOTER;
+    }
+        return SEED_NONE;
     }
 }
 

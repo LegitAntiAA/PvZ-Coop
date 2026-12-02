@@ -1,3 +1,4 @@
+#include "FusionNativePlantwalker41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeBamboo41.h"
@@ -321,6 +322,7 @@ void UpdateNativePlant(Plant* plant)
         if(auto*current=ResolveNativeAttributePlant41(key))UpdateNativeShooterBatchPhase(current);
         return;
     }
+    if(UpdateNativeSourcePlantwalker41(plant))return;
     StepNativeSourceLichenYield41(plant); // UniTask.Yield survives a disabled main Animator.
     if(UpdateNativeSourceSquashDrone41(plant))return;
     if(UpdateNativeSourcePumpkin41(plant))return;

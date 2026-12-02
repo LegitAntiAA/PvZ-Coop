@@ -24,6 +24,7 @@
 #include "Fusion/FusionNativeBossRoom366.h"
 #include "Fusion/FusionRuntime.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativePlantwalker41.h"
 #include "Fusion/FusionNativePlantDamage.h"
 #include "Fusion/FusionNativePlantDisable363.h"
 #include "Fusion/FusionNativeConveyor308.h"
@@ -3324,7 +3325,7 @@ void Board::GetPlantsOnLawn(int theGridX, int theGridY, PlantsOnLawn* thePlantOn
 	while (IteratePlants(aPlant))
 	{
 		if (aPlant->mBurnedCounter != -1) continue;
-		if (LawnFusion::NativeFireActionUntargetable(aPlant)) continue;
+		if (LawnFusion::NativeFireActionUntargetable(aPlant)||LawnFusion::NativeSourcePlantwalker41Moving(aPlant)) continue;
 		if (const auto* fusion=LawnFusion::GetNativePlantData(aPlant);fusion&&LawnFusion::IsNativeFusionBoard(this)&&
 			LawnFusion::IsFusionSourcePresentOverlayKind(fusion->kind)) continue;
 

@@ -325,6 +325,14 @@
       "sourceFieldsSha256": "272983884d24c45f8a6d98905bea21c11a56f5323e2fc7e4007ab104950bad2e"
     },
     {
+      "id": 41,
+      "name": "Tundraweed",
+      "introduce": "<align=left><color=black>Tundraweed's proudest achievement is that he once rolled all the way up a snowy peak. He says it was the highest he'd ever rolled. He immediately rolled back down after reaching the top, but for that brief moment at the summit, he got to see the scenery beyond the snowy plains. Ever since, he's wanted to roll up there again every day. He falls just short every time, but time is on his side.</color>",
+      "info": "Tundraweed rolls towards enemies and deals single-target damage.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>50/0.25s</color>\n<color=black>Special: </color><color=#8B0000>Leaves its tile 1 second after appearing and rolls toward the leftmost zombie in its row, dealing 50 damage to every 0.25s. If there is no target, slowly rolls away to the right.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "0fd006f25ca9b6a4986769079408dc2b659e5824b3beb922b5b3bff1b80554ec"
+    },
+    {
       "id": 42,
       "name": "Sword-shroom",
       "introduce": "<align=left><color=black>No mushroom has ever had such a hard cap that it can slash like a sword. In truth, Sword-shroom's cap isn't anything special. He just keeps a local specialty from a distant friend tucked inside it. What was it called again... Oh, a baguette.</color>",
@@ -4261,12 +4269,36 @@
       "sourceFieldsSha256": "969466816e0143e62aa9e7ffad3b28dca276a5f7956110af043d1ce3f6ea5ee5"
     },
     {
+      "id": 1465,
+      "name": "Sword Tundraweed",
+      "introduce": "<align=left><color=black>Many rumors claim that Sword Tundraweed is responsible for crop circles. He scoffs at the idea. \"Wheat gets harvested sooner or later. Why not use the frozen ground of the tundra as a canvas instead? A drawing like that could last for thousands of years.\"</color>",
+      "info": "Sword Tundraweed deals much more damage.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>150/0.25s</color>\n<color=black>Special: </color><color=#8B0000>Inherits Tundraweed traits. Attack counters Green Signals (single-use).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Tundraweed + Sword-shroom</color>\n",
+      "sourceFieldsSha256": "6f8faada38eac1882571f09def68f93c09234fbadfa16cef2f4696534d5de502"
+    },
+    {
+      "id": 1466,
+      "name": "Shield Tundraweed",
+      "introduce": "<align=left><color=black>If you want to know why Shield Tundraweed is so calm, remember this: once he charges into everything in his path, he has no idea when to stop... unless you put a wall in front of him.</color>",
+      "info": "Sword Tundraweed is much more durable.\n\n<color=black>Toughness: </color><color=#8B0000>1500</color>\n<color=black>Damage: </color><color=#8B0000>50/0.25s</color>\n<color=black>Special: </color><color=#8B0000>Inherits Tundraweed traits. Cannot be insta-killed by crushing damage. Attack counters Red Signals (single-use).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Tundraweed + Shield-shroom</color>\n",
+      "sourceFieldsSha256": "35e1ec3890029015b2d2bac50492a65b0e778a75562a01e4ed85810a52a24632"
+    },
+    {
       "id": 1467,
       "name": "Clash-shroom",
       "introduce": "<align=left><color=black>After every command, Clash-shroom waves a hand to straighten his cape. He has neither a cape nor hands, but he still has his lieutenant give him a pat on the shoulder. They both think it looks very commanding.</color>",
       "info": "Clash-shroom balances offense and defense, and allows nearby Sword-shroom and Shield-shroom fusions to change stances.\n\n<color=black>Damage: </color><color=#8B0000>20/0.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Within a 3×3 area, certain Sword-shroom and Shield-shroom fusions can be converted into each other by fusing with the two plants.\n<color=black>•</color> Plants within a 3×3 area now return 200 Sun on countering a Signal.\n<color=black>•</color> Deals area damage and single-target knockback to the 2 tiles in front.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Sword-shroom + Shield-shroom</color>\n",
       "sourceFieldsSha256": "34a26feea920c218ac47d9afea974a1a10405ae0abdde0b4582561e9d85e8839"
+    },
+    {
+      "id": 1468,
+      "name": "Aqua Tundraweed",
+      "introduce": "<align=left><color=black>Aqua Tundraweed has never been able to adapt to the frequent blizzards, despite his family having lived on the tundra for generations. The blizzards have caused him endless trouble. He even lost his job at the bathhouse.</color>",
+      "info": "Aqua Tundraweed becomes more powerful when frozen.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>80/0.25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Tundraweed traits.\n<color=black>•</color> Becomes frozen when affected by blizzards or Ice-shroom effects: When frozen, Damage & max HP×2, attack also inflicts Deep Chill, 10 Cryo Points and deals ×4 damage to frozen zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Tundraweed</color>\n",
+      "sourceFieldsSha256": "cb9bde9f0cd4c1d03f3a33087ef776c2af37e765f9d1550d0ebcb9ac876b27d7"
     },
     {
       "id": 1469,
@@ -4307,6 +4339,14 @@
       "info": "Hot Pot uses flames to ignite the fighting spirit of fire plants above it.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Once every 0.2s, when affected by a Jalapeno effect, restores 20 HP to fire-type catapults, shooters, etc. above it and grants them a 50% bonus Attack Speed for 5s. This bonus can stack.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Flower Pot</color>\n",
       "sourceFieldsSha256": "e7b449b45286d89c9f14b9f541abf34f82f54d92ad245ae5e7ff7fb83aaa624c"
+    },
+    {
+      "id": 1475,
+      "name": "Lithops Tundraweed",
+      "introduce": "<align=left><color=black>Lithops Tundraweed is the busiest plant on the tundra. \"I have to keep rolling…\" she says. Otherwise, the frost on her body would stick to the snow. She's so busy rolling that she never has time to explain this to passersby.</color>",
+      "info": "Lithops Tundraweed deals small area damage.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>50/0.25s</color>\n<color=black>Special: </color><color=#8B0000>Inherits Tundraweed traits. When attacking, deals equal damage to other zombies within a radius of 1.5 tiles.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Tundraweed + Lithops</color>\n",
+      "sourceFieldsSha256": "5825d48d46bea9a60ca16ea027ba110c1a26d9a738e535126fddbfacda1171bc"
     },
     {
       "id": 1476,

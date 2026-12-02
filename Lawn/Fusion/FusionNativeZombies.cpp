@@ -1577,7 +1577,7 @@ bool UpdateNativeSourceZombieAttack(Zombie* zombie)
             const int raw=GetNativeSourceZombieBiteDamage(zombie,50);
             uint32_t plantUID=0;uint16_t plantId=0;
             if(auto* p=LockedPlant(zombie,*data))
-            {plantUID=b->mPlants.DataArrayGetID(p);plantId=p->mNetId;ApplyNativeSourcePlantDamage(p,raw,4);}
+            {plantUID=b->mPlants.DataArrayGetID(p);plantId=p->mNetId;ApplyNativeSourcePlantDamage(p,raw,4,z);}
             else if(auto* target=LockedZombie(zombie,*data))
             {if(!CanApplyNativeSourceTypedDamage41(target,4,raw,-1,false)||!ApplyNativeSourceTypedDamage41(target,4,raw,-1,false))return true;}
             else{ClearTarget(zombie,*data);break;}

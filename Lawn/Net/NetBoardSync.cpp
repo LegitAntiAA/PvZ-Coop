@@ -49,6 +49,7 @@
 #include "../Fusion/FusionNativeHeavyZombie313BBridge.h"
 #include "NetZombatar.h"
 #include "../Fusion/FusionNative.h"
+#include "../Fusion/FusionNativePlantwalker41.h"
 #include "../Fusion/FusionNativePlantDisable363.h"
 #include "../Fusion/FusionNativeWire.h"
 #include "../Fusion/FusionNativeEffects269.h"
@@ -473,6 +474,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
 	frame.temporaryLightLevel = context->temporaryLightLevel;
     LawnFusion::ProjectNativeStar269LiveTargets(frame);
     LawnFusion::ProjectNativeSourceTentacle960Frame41(frame);
+    LawnFusion::ProjectNativeSourcePlantwalker41Frame(frame);
 	return true;
 }
 
@@ -977,6 +979,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	{
 		Plant* plant = board->NetGetGhostPlant(record.id);
         if(!LawnFusion::AttachNativePlant(board, plant, record.data))return false;
+        LawnFusion::AdoptNativeSourcePlantwalker41Position(plant);
         if(record.data.sourceAttack41.policy!=LawnFusion::SourcePlantAttack41Policy::Unbound&&
            !LawnFusion::AdoptNativeSourceAttackPresentation41(plant))return false;
         if(LawnFusion::NativePlantHasSourceAbilityCooldown41(record.data.kind))

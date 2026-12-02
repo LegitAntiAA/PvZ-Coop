@@ -1,3 +1,4 @@
+#include "FusionNativePlantwalker41.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeEffects269.h"
@@ -27,6 +28,9 @@
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionReactiveContact41Geometry.generated.h"
 #include "FusionNative.h"
+#include "FusionNativeWire.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeCold.h"
@@ -350,7 +354,7 @@ bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
  if(ticks<0||ticks>1500||!std::isfinite(x)||!std::isfinite(y))return false;bool stored=false;
  if(!TryNativeSourcePumpkinFreezeStorage41(b,x,y,true,stored))return false;if(stored)return true;
  std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
- Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeLichen41ByIce(influenced);InfluenceNativeSourceSwordByIce1469_41(influenced);InfluenceNativeSourceShulk1218ByIce41(influenced);}
+ Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeLichen41ByIce(influenced);InfluenceNativeSourcePlantwalker41ByIce(influenced);InfluenceNativeSourceSwordByIce1469_41(influenced);InfluenceNativeSourceShulk1218ByIce41(influenced);}
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {
   const auto* d=GetNativeSourceZombieData(z);const int kind=d->kind,status=GetNativeFusionZombieStatus(z);
@@ -451,11 +455,13 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceNecroflame228_41.inc"
 
 #include "FusionSourcePuffJala41.inc"
+#include "FusionSourcePlantwalker41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
  if(d->kind==228)return InitializeNecroflame228_41(p);
  if(SourceLichen41Kind(d->kind))return InitializeLichen41(p);
  if(d->kind==981)return InitializeUltimateIceDoom41(p);
@@ -537,6 +543,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(SourceTumble41Kind(d->kind)){state="idle";elapsed=0;return true;}
  if(SourceLichen41Kind(d->kind)){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==364||d->kind==1277){state="shake";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==981){state=d->batchMode==5?"portal":"idle";elapsed=(d->batchMode==5?d->shootSeconds:d->idleSeconds)/d->animationSpeed;return true;}

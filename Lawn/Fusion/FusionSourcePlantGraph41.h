@@ -21,6 +21,8 @@ struct SourcePlantGraph41Profile {
  bool(*writeState)(Plant*,const SourceAttackTimeline41&,uint32_t)=nullptr;
  // Authoritative root motion is spent on the same segment before gameplay markers.
  bool(*applyRootMotion)(Plant*,const SourceAttackTimeline41&,const SourceAttackTimeline41&,float)=nullptr;
+ // Actual direct Animator.CrossFade pairs absent from serialized controller edges.
+ bool(*externalFade)(SourceAttackPhase41 from,SourceAttackPhase41 to,float seconds)=nullptr;
 };
 inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
 {for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
@@ -53,7 +55,8 @@ inline bool SourcePlantGraph41TimelineValid(const SourcePlantGraph41Profile&p,co
   for(unsigned i=0;i<count;++i)if(edges[i].target==state&&edges[i].fixedDuration&&edges[i].duration==t.fadeDuration)return true;
   return false;
  };
- return matches(previous.edges,previous.edgeCount)||matches(p.graph->layers[0].any,p.graph->layers[0].anyCount);
+ return matches(previous.edges,previous.edgeCount)||matches(p.graph->layers[0].any,p.graph->layers[0].anyCount)||
+  (p.externalFade&&p.externalFade(t.outgoing,t.phase,t.fadeDuration));
 }
 inline FusionSourceGraph313View SourcePlantGraph41View(const SourcePlantGraph41Profile&p,const SourceAttackTimeline41&t)
 {
@@ -93,6 +96,14 @@ inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAtta
 bool ReadNativeSourcePlantGraph41State(const Plant*,const SourcePlantGraph41Profile&,SourceAttackTimeline41&,uint32_t&);
 bool WriteNativeSourcePlantGraph41State(Plant*,const SourcePlantGraph41Profile&,const SourceAttackTimeline41&,uint32_t);
 using SourcePlantGraphEventCallback41=bool(*)(Plant*,FusionSourceGraph313Event,int32_t);
+// The caller converts an actual normalized CrossFade to source seconds using
+// its actual outgoing duration. Direct Play uses zero fade through this core.
+bool CrossFadeNativeSourcePlantGraph41(const NativePlant41Key&,const SourcePlantGraph41Profile&,
+ SourceAttackPhase41 target,float durationSeconds,SourcePlantGraphEventCallback41);
+inline bool PlayNativeSourcePlantGraph41(const NativePlant41Key&key,const SourcePlantGraph41Profile&p,
+ SourceAttackPhase41 target,SourcePlantGraphEventCallback41 callback)
+{return CrossFadeNativeSourcePlantGraph41(key,p,target,0.f,callback);}
+
 // Commits clocks/fades/event cursors before callbacks, then rebinds the full
 // owner key. No Plant pointer, metadata/vector reference or trigger copy spans
 // gameplay. Source callbacks may append new triggers without losing them.

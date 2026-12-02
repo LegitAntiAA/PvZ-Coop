@@ -27,16 +27,28 @@ bool CommitSourceModifier41(const Attack41Key& key,SourcePlantAttack41State&& ne
 }
 bool ShareNativeSourcePlantDamageDictionary41(Plant* parent,Plant* child)
 {
- if(parent==child||!Attack41Current(parent,true)||!Attack41Current(child,true)||parent->mBoard!=child->mBoard||
-    !parent->mNetId||!child->mNetId)return false;
+ // A real UniTask may assign the Dictionary while its live parent is held by
+ // Glove. Only actual Destroy cancels it; assignment is not a plant-list query.
+ if(!parent||!parent->mApp||!parent->mBoard||parent==child||parent->mApp->mBoard!=parent->mBoard||parent->mDead||parent->mNetGhost||
+    parent->mApp->NetIsClient()||parent->mBoard->mPaused||!NativeSourcePlantDamage41WorldSupported(parent->mBoard)||!Attack41Current(child,true)||
+    parent->mBoard!=child->mBoard||!parent->mNetId||!child->mNetId)return false;
  const auto*pd=GetNativePlantData(parent);const auto*cd=GetNativePlantData(child);
- if(!NativePlantSourceAttack41Valid(*pd)||!NativePlantSourceAttack41Valid(*cd)||!pd->sourceAttack41.baseDamage||!cd->sourceAttack41.baseDamage)return false;
- Attack41Key pk(parent),ck(child);auto shared=SourceDamageDictionary41(pk);
+ if(!pd||!FusionUsesSource41Plant(pd->kind)||!pd->sourceDamage41.ready||!pd->sourceTagsReady41||!NativePlantSourceTags41Valid(*pd)||
+    !NativePlantSourceDamage41Valid(*pd)||!NativePlantSourceAttack41Valid(*pd)||!NativePlantSourceAttack41Valid(*cd)||!pd->sourceAttack41.baseDamage||!cd->sourceAttack41.baseDamage)return false;
+ Attack41Key pk(parent),ck(child);auto*c=GetNativeContext(pk.board);
+ if(!c||c->adventureTeardown||!pk.uid||pk.board->mPlants.DataArrayTryToGet(pk.uid)!=parent||!pk.serial)return false;
+ std::shared_ptr<SourcePlantDamageDictionary41> shared;
+ auto at=c->sourcePlantDamageAliases41.find(pk.uid);
+ if(at!=c->sourcePlantDamageAliases41.end()){
+  const auto&a=at->second;
+  if(a.token==pk.token&&a.kind==pk.kind&&a.netId==parent->mNetId&&a.dictionary&&a.dictionary->epoch==pk.epoch&&a.dictionary->lifetimeSerial==pk.serial)shared=a.dictionary;
+  else c->sourcePlantDamageAliases41.erase(at);
+ }
  if(!shared){
   shared=std::make_shared<SourcePlantDamageDictionary41>();shared->entries=pd->sourceAttack41.damageEntries;shared->count=pd->sourceAttack41.damageCount;
   shared->epoch=pk.epoch;shared->lifetimeSerial=pk.serial;
  }
- auto*c=GetNativeContext(pk.board);c->sourcePlantDamageAliases41[pk.uid]={pk.token,parent->mNetId,pk.kind,shared};
+ c->sourcePlantDamageAliases41[pk.uid]={pk.token,parent->mNetId,pk.kind,shared};
  c->sourcePlantDamageAliases41[ck.uid]={ck.token,child->mNetId,ck.kind,shared};
  return true; // Assignment itself does not call ModifyDamage on either owner.
 }

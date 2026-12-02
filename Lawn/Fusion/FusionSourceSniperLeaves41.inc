@@ -120,7 +120,7 @@ bool SniperLeaves41Shoot(Plant*p,bool secondary=false)
 {return GetNativePlantData(p)->kind==1272?(!secondary&&DoomSniper1272Shoot41(p)):SniperPuff1290Shoot41(p,secondary);}
 bool SniperLeaves41AnimShoot(Plant*p,Projectile*&returned,bool secondary=false)
 {
- returned=nullptr;if(!SniperLeaves41Bindings(p))return false;Shooter33Owner41 owner(p);auto parent=GetNativePlantData(p)->sourceAttack41.parent;SourceShooterParent41Plan plan;
+ returned=nullptr;if(!SniperLeaves41Bindings(p))return false;if(secondary)return SniperLeaves41Shoot(p,true);Shooter33Owner41 owner(p);auto parent=GetNativePlantData(p)->sourceAttack41.parent;SourceShooterParent41Plan plan;
  if(!TrySourceShooterParent41(parent,false,false,false,true,plan))return false;GetNativePlantData(p)->sourceAttack41.parent=parent;
  if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return false;p=owner.P();return !p||SniperLeaves41Shoot(p,secondary);
 }

@@ -1,3 +1,5 @@
+#include "FusionNativePoison.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionNativeUltimateSnow22841.h"
 #include "FusionNativeRollingActors269.h"
 #include "FusionNative.h"
@@ -62,6 +64,30 @@ void Contact(Plant* p,NativeRollingActor269State& s)
 }
 }
 #include "FusionSourceBigWallNut255_41.inc"
+bool BindNativeSourceBigNutFixedKnockBack41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p?p->mBoard:nullptr);
+ if(!d||!c||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||c->adventureTeardown||d->kind!=255||!FusionUsesSource41Plant(255)||!IsNativeRollingActor269(p))return false;
+ const auto uid=p->mBoard->mPlants.DataArrayGetID(p);const auto serial=GetNativeContextLifetimeSerial41(p->mBoard);
+ if(!uid||!serial||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p)return false;
+ c->sourceBigNutFixedCrash41[uid]={d->instanceToken,c->epoch,serial,p->mNetId};return true;
+}
+bool ApplyNativeSourceBigNutFixedKnockBack41(Plant*p,Zombie*z)
+{
+ auto*c=GetNativeContext(p?p->mBoard:nullptr);const auto*d=GetNativePlantData(p);if(!c||!d)return false;
+ const auto uid=p->mBoard->mPlants.DataArrayGetID(p);auto i=c->sourceBigNutFixedCrash41.find(uid);if(i==c->sourceBigNutFixedCrash41.end())return true;
+ const auto ref=i->second;
+ if(ref.token!=d->instanceToken||ref.netId!=p->mNetId||ref.epoch!=c->epoch||ref.lifetimeSerial!=GetNativeContextLifetimeSerial41(p->mBoard)||d->kind!=255){c->sourceBigNutFixedCrash41.erase(i);return true;}
+ if(p->mNetGhost||p->mApp->NetIsClient()||c->adventureTeardown)return false;
+ NativePoisonRecipient41 target;if(!CaptureNativePoisonRecipient41(z,target)||!CanApplyNativeSourceKnockBackAllocated41(target,1))return false;
+ return ApplyNativeSourceKnockBackAllocated41(target,.02f,1); // Actual Time.fixedDeltaTime in native50Hz Fixed adapter.
+}
+void RemoveNativeSourceBigNutFixedKnockBack41(Plant*p)
+{
+ auto*c=GetNativeContext(p?p->mBoard:nullptr);const auto*d=GetNativePlantData(p);if(!c||!d)return;
+ const auto uid=p->mBoard->mPlants.DataArrayGetID(p);auto i=c->sourceBigNutFixedCrash41.find(uid);
+ if(i!=c->sourceBigNutFixedCrash41.end()&&i->second.token==d->instanceToken&&i->second.netId==p->mNetId)c->sourceBigNutFixedCrash41.erase(i);
+}
 bool CanCreateNativeSourceBigWallNut255_41(Board*b){return SourceBigWallNut255Ready41(b);}
 Plant* SpawnNativeRollingActor269(Board* b,uint16_t kind,int column,int row)
 {

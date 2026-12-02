@@ -85,7 +85,7 @@ Projectile*SeaMelee5Shoot41(Plant*p,bool secondary,bool super=false)
 }
 bool SeaMelee5AnimShoot41(Plant*p,Projectile*&returned,bool secondary=false)
 {
- returned=nullptr;if(!SeaMelee5Bindings41(p))return false;Shooter33Owner41 owner(p);auto parent=GetNativePlantData(p)->sourceAttack41.parent;SourceShooterParent41Plan plan;
+ returned=nullptr;if(!SeaMelee5Bindings41(p))return false;if(secondary){returned=SeaMelee5Shoot41(p,true);return true;}Shooter33Owner41 owner(p);auto parent=GetNativePlantData(p)->sourceAttack41.parent;SourceShooterParent41Plan plan;
  if(!TrySourceShooterParent41(parent,false,false,false,true,plan))return false;GetNativePlantData(p)->sourceAttack41.parent=parent;
  if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return false;if((p=owner.P()))returned=SeaMelee5Shoot41(p,secondary);return true;
 }

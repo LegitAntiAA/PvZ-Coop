@@ -57,6 +57,7 @@
 #include "Net/NetPresentation.h"
 #include "Net/NetManager.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativePlantwalker41.h"
 #include "Fusion/FusionNativeShooter267.h"
 #include "Fusion/FusionNativeSourceLaunch41.h"
 #include "Fusion/FusionNativeRandomTravel369.h"
@@ -9088,6 +9089,7 @@ void Zombie::EatPlant(Plant* thePlant)
         UpdateAnimSpeed();
     }
     if(!sourceEat41Handled&&!source41GarlicHandled)LawnFusion::NativeDefenderBeforeBite(this,thePlant,aBiteDamage);
+    if(!LawnFusion::NativeSourcePlantwalker41DamageMaker(thePlant,this))return;
     if (!LawnFusion::AdjustNativeSourcePlantDamage(thePlant,aBiteDamage,0))
     {thePlant->mPlantHealth -= aBiteDamage;LawnFusion::NativeSourcePlantHealthEvent41(thePlant,aBiteDamage,false,false);}
     thePlant->mRecentlyEatenCountdown = 50;

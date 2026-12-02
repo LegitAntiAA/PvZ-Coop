@@ -1183,7 +1183,7 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
             state.speedParameterName = item.at("speedParameter").get<std::string>();
             // Keep unrequested source states without pretending that a custom
             // gameplay parameter is the shared animator Speed value.
-            state.supported = !state.speedParameter || state.speedParameterName == "Speed" || state.speedParameterName == "attackSpeed" || state.speedParameterName == "jumpSpeed" || state.speedParameterName == "ShootSpeed" || state.speedParameterName == "PotShootSpeed";
+            state.supported = !state.speedParameter || state.speedParameterName == "Speed" || state.speedParameterName == "attackSpeed" || state.speedParameterName == "jumpSpeed" || state.speedParameterName == "ShootSpeed" || state.speedParameterName == "PotShootSpeed" || state.speedParameterName == "rollSpeed";
             const auto id = item.at("id").get<int64_t>();
             if (const auto found = writeDefaults.find(id); found != writeDefaults.end())
             { state.writeDefaultsKnown = true; state.writeDefaults = found->second; }
@@ -1285,7 +1285,7 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
     const bool restOnly=options&&options->restPoseOnly;
     const State* base = restOnly?nullptr:FindState(baseName);
     if (!base && !isStatic&&!restOnly) return false;
-    if (options && (!std::isfinite(options->attackSpeed) || options->attackSpeed <= 0 ||
+    if (options && (!std::isfinite(options->rollSpeed) || options->rollSpeed <= 0 || !std::isfinite(options->attackSpeed) || options->attackSpeed <= 0 ||
         !std::isfinite(options->shootSpeed) || options->shootSpeed <= 0 || !std::isfinite(options->potShootSpeed) || options->potShootSpeed <= 0)) return false;
     if(options && (!std::isfinite(options->brightnessGain) || options->brightnessGain<1 || options->brightnessGain>4 ||
        (options->nativeMaskClipBottom && !std::isfinite(*options->nativeMaskClipBottom))))return false;
@@ -1314,6 +1314,7 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
         // elapsed already contains it, so sampling must not apply it twice.
         if(state.speedParameterName=="jumpSpeed")return 1.0f;
         if(state.speedParameterName=="ShootSpeed")return options?options->shootSpeed:1.0f;
+        if(state.speedParameterName=="rollSpeed")return options?options->rollSpeed:1.0f;
         if(state.speedParameterName=="PotShootSpeed")return options?options->potShootSpeed:1.0f;
         return state.speedParameterName == "attackSpeed" ? (options ? options->attackSpeed : 1.0f) : speed;
     };

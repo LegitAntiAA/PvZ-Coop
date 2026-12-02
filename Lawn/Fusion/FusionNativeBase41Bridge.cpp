@@ -1,3 +1,4 @@
+#include "FusionNativePlantwalker41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeLobber.h"
@@ -97,7 +98,7 @@ bool CaptureNativeSourcePlantGridCellOrder41(Board* board,int column,int row,std
  std::vector<NativePlant41Key> keys;
  for(auto uid:c->sourceGridPlantOrder41){
   auto*p=board->mPlants.DataArrayTryToGet(uid);
-  if(!p||p->mDead||!p->mIsOnBoard||!NativeSourcePlantListed41(p)||p->mPlantCol!=column||p->mRow!=row)continue;
+  if(!p||p->mDead||!p->mIsOnBoard||NativeSourcePlantwalker41Moving(p)||!NativeSourcePlantListed41(p)||p->mPlantCol!=column||p->mRow!=row)continue;
   NativePlant41Key key;if(!TryBindNativePlant41(p,key)||key.fullUid!=uid||key.epoch!=epoch||key.lifetimeSerial!=serial)return false;keys.push_back(key);
  }
  out=std::move(keys);return true;
@@ -111,6 +112,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
  (void)RefreshNativeSourceThrower8_41PotEffect(p);
  NativeSourceXXSPotMoved41(p,originalColumn,originalRow);
+ NativeSourcePlantwalker41Moved(p);
  NativeSourceHypnoPumpkinMoved41(p); // Own OnMove clears the real captured Zombie reference.
  if(d->kind==990)d->batchMode=1; // Actual OnMove -> one PlayerLoop yield -> UpdateShield.
 }

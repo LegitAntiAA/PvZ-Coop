@@ -612,6 +612,7 @@ const FusionRecipe kRecipes[] =
     {38, 33, 1218}, // Fusion4.1 source acquisition
     {38, 36, 1219}, // Fusion4.1 source acquisition
     {38, 39, 1259}, // Fusion4.1 source acquisition
+    {38, 41, 1468}, // Fusion4.1 source acquisition
     {38, 42, 1469}, // Fusion4.1 source acquisition
     {38, 44, 1479}, // Fusion4.1 source acquisition
     {38, 1217, 1220}, // Fusion4.1 source acquisition
@@ -624,12 +625,19 @@ const FusionRecipe kRecipes[] =
     {40, 36, 1406}, // Fusion4.1 source acquisition
     {40, 37, 1403}, // Fusion4.1 source acquisition
     {40, 39, 1402}, // Fusion4.1 source acquisition
+    {41, 38, 1468}, // Fusion4.1 source acquisition
+    {41, 42, 1465}, // Fusion4.1 source acquisition
+    {41, 43, 1466}, // Fusion4.1 source acquisition
+    {41, 44, 1475}, // Fusion4.1 source acquisition
     {42, 38, 1469}, // Fusion4.1 source acquisition
+    {42, 41, 1465}, // Fusion4.1 source acquisition
     {42, 43, 1467}, // Fusion4.1 source acquisition
     {42, 44, 1476}, // Fusion4.1 source acquisition
+    {43, 41, 1466}, // Fusion4.1 source acquisition
     {43, 42, 1467}, // Fusion4.1 source acquisition
     {43, 44, 1477}, // Fusion4.1 source acquisition
     {44, 38, 1479}, // Fusion4.1 source acquisition
+    {44, 41, 1475}, // Fusion4.1 source acquisition
     {44, 42, 1476}, // Fusion4.1 source acquisition
     {44, 43, 1477}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour

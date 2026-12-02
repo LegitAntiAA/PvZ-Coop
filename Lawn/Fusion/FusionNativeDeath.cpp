@@ -179,6 +179,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourceBigNutFixedKnockBack41(plant);
     RemoveNativeSourcePlantDamageDictionary41(plant);
     RemoveNativeSourcePlantListOrder41(plant);
     RemoveNativeSourcePlantShootListener41(plant,sourceReason);

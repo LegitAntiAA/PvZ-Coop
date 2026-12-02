@@ -225,7 +225,7 @@ bool EatContact(Zombie* z,const NativeExtendedZombie313Ref& ref,bool& reacted)
     if(!GetNativeSpecialZombie269PlantTraits(p,cal,nut,level)||!TryPlanSpecialZombie269Crash(40,GetNativePlantData(p)->kind,cal,nut,level,plan))return false;
     if(plan.action==SpecialZombie269CrashAction::Ignore)return true;
     if(plan.action==SpecialZombie269CrashAction::Crush){const int sound=RandRangeInt(8,9);LawnNet::NetPlaySourceSound284(z->mApp,uint16_t(sound),.5f);p->Die(0);reacted=true;return true;}
-    auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);if(plan.killByCaltrop)LawnNet::NetPlaySourceSound284(app,77,.5f);Flash(p);ApplyNativeSourcePlantDamage(p,plan.damage,0);
+    auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);if(plan.killByCaltrop)LawnNet::NetPlaySourceSound284(app,77,.5f);Flash(p);ApplyNativeSourcePlantDamage(p,plan.damage,0,z);
     if(app->mBoard!=board)return true;z=board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)return true;
     if(plan.knockRight&&!Translate(z,1,0))return false;LawnNet::NetPlaySourceSound284(app,uint16_t(RandRangeInt(72,73)),.5f);reacted=true;return true;
 }

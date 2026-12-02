@@ -2,10 +2,15 @@
 #define LAWN_FUSION_NATIVE_ROLLING_ACTORS269_H
 #include "FusionRollingActors269Rules.h"
 #include <vector>
-class Board;class Plant;
+class Board;class Plant;class Zombie;
 namespace Sexy {template<class T>class TRect;typedef TRect<int> Rect;}
 namespace LawnFusion
 {
+// Host-only actual static Action<Zombie> installed by309.SuperShoot.
+struct NativeBigNutFixedCrash41Ref {uint32_t token=0,epoch=0;uint64_t lifetimeSerial=0;uint16_t netId=0;};
+bool BindNativeSourceBigNutFixedKnockBack41(Plant*);
+bool ApplyNativeSourceBigNutFixedKnockBack41(Plant*,Zombie*);
+void RemoveNativeSourceBigNutFixedKnockBack41(Plant*);
 struct NativeRollingActor269Damage {uint32_t zombieGeneration=0;int damage=0;};
 struct NativeRollingActor269State
 {

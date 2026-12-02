@@ -179,6 +179,11 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         }
     }
     if(!SourceSniperLeaves41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourceSniperLeaves41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&SourceTumble41Kind(v.kind)){
+        auto&s=v.sourcePlantwalker41;io.Bool(s.ready);io.Bool(s.startMove);io.Bool(s.signalUsed);io.Bool(s.iceFrozen);
+        io.U8(s.towards);io.F32(s.rollSpeed);io.F32(s.worldX);io.F32(s.worldY);
+        if(!SourcePlantwalker41Valid(v.kind,s))io.valid=false;
+    }else if(!SourcePlantwalker41Fresh(v.sourcePlantwalker41))io.valid=false;
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
     io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);
     io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
@@ -898,6 +903,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1302){
             if(v.sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter||!v.sourceAttack41.timeline.ready||!SourceShooter33TimelineValid41(v.kind,v.sourceAttack41.timeline,v.batchShotCount)||
                v.batchMode>1||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&SourceTumble41Kind(v.kind)){
+            if(!SourcePlantwalker41Valid(v.kind,v.sourcePlantwalker41)||!SourcePlantwalker41AttackValid(v.sourceAttack41,v.batchShotCount)||
+               !SourceReactive41ClockValid(v.kind,v.sourceAttribute41)||v.sourceAttributeCount41||v.batchMode||v.batchBagCount||v.batchRageTicks||
+               v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||((v.waterTargetId==0)!=(v.waterTargetToken==0)))return false;
+            if(!v.sourcePlantwalker41.startMove&&(v.sourceAttack41.timeline.phase!=SourceAttackPhase41::ShooterEmpty||v.waterTargetId))return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&FindSourceSniperLeaves41Profile(v.kind)){

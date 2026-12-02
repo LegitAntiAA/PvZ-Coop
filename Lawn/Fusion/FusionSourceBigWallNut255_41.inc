@@ -78,9 +78,11 @@ bool UpdateSourceBigWallNut255_41(Plant*p,NativeRollingActor269State&state)
   const bool enter=std::find(previous.begin(),previous.end(),v.uid)==previous.end();
   if(enter){LawnNet::NetPlaySourceSound284(owner.app,uint16_t(RandRangeInt(54,55)),.5f,1.f);owner.board->ShakeBoard(1,1);continue;}
   int raw=0;if(!GetNativeSourceAttackDamage41(p,raw)||!CanApplyNativeSourceTypedDamage41(z,4,raw,255,false))continue;
-  // ulti/jala/onCrash remain this actual prefab's false/false/null.1423 assigns
-  // only damageAdder and never writes those independent optional fields.
+  // ulti/jala remain false. Actual309 may install its static onCrash delegate;
+  //1423 assigns only damageAdder and keeps this optional field null.
   (void)ApplyNativeSourceTypedDamage41(z,4,raw,255,false);
+  if(!(p=ResolveNativeAttributePlant41(owner)))return true;z=v.Resolve(owner);if(!z)continue;
+  if(!ApplyNativeSourceBigNutFixedKnockBack41(p,z))return true;
   if(!(p=ResolveNativeAttributePlant41(owner)))return true;z=v.Resolve(owner);if(!z)continue;
   s=EditNativeRollingActor269State(p);if(!s)return true;
   auto i=std::find_if(s->damageHistory.begin(),s->damageHistory.end(),[&](const auto&h){return h.zombieGeneration==v.uid;});

@@ -2,6 +2,7 @@
 #include "FusionSourceShooter33Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceSea960_41Rules.h"
+#include "FusionSourcePlantwalker41Rules.h"
 #include "FusionSourceSniperLeaves41State.h"
 #include "FusionSourceSniperLeaves41Rules.h"
 #include "FusionSourceSeaMelee5_41Rules.h"
@@ -270,6 +271,7 @@ struct NativePlantData
     SourceFurnace41State sourceFurnace41;
     SourceSniper41State sourceSniper41;
     SourceSniperLeaves41State sourceSniperLeaves41;
+    SourcePlantwalker41State sourcePlantwalker41;
     SourceWinterMelon957State sourceWinterMelon95741;
     SourcePortalPea41State sourcePortalPea41;
     SourceLichen41State sourceLichen41;
@@ -360,6 +362,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
     if(!SourceSea960_41Fresh(d.sourceSea960_41)&&
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=960)||!SourceSea960_41ExactValid(d.sourceSea960_41)))return false;
+    if(!SourcePlantwalker41Fresh(d.sourcePlantwalker41)&&(!FusionUsesSource41Plant(d.kind)||!SourcePlantwalker41Valid(d.kind,d.sourcePlantwalker41)))return false;
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(!FusionUsesSource41Plant(d.kind)&&d.sourceShootingLevel41)return false;
     const auto& s=d.sourceAttack41;
@@ -403,7 +406,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool threeSpike=FusionUsesSource41Plant(d.kind)&&d.kind==1064&&SourceThreeSpikeAttack41Valid(s,d.batchShotCount);
         const bool tower=FusionUsesSource41Plant(d.kind)&&SourceTower41Kind(d.kind)&&SourceTower41GraphValid(d.kind,s,d.batchShotCount);
         const bool necro=FusionUsesSource41Plant(d.kind)&&d.kind==228&&SourceNecroflame228AttackValid41(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower)return false;
+        const bool walker=FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind)&&SourcePlantwalker41AttackValid(s,d.batchShotCount);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -470,6 +474,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceReactive41ClockValid(d.kind,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&FindSourceSniperLeaves41Profile(d.kind)){
         const auto&c=d.sourceAttribute41;
         if(!neutral||c.maximum!=-1||c.completionPending||c.revision)return false;
@@ -797,8 +802,10 @@ struct NativeContext
     std::unordered_map<uint32_t,int> sourceSwordShieldKnockbackTick1467_41; // Host-only actual Time.time gate by full generation.
     int sourceSwordShieldSoundTick1467_41=-1;
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
+    std::unordered_map<uint32_t,std::pair<uint32_t,int>> sourcePlantwalkerMoveYield41; // Host-only actual OnMove PlayerLoop yield: token and starting tick.
     std::vector<uint32_t> sourceGridPlantOrder41; // Host BoardGrid insertion order, updated at committed cell moves.
     std::vector<uint32_t> sourcePlantListOrder41; // Actual host source-list insertion order; opaque UIDs are never sorted.
+    std::unordered_map<uint32_t,NativeBigNutFixedCrash41Ref> sourceBigNutFixedCrash41; // Host delegate refs; no client simulation/wire.
     std::unordered_map<uint32_t,SourcePlantDamageAlias41> sourcePlantDamageAliases41; // Host-only actual Dictionary references.
     std::vector<SourceDelayedAction41> sourceDelayedActions41; // Host-only actual callbacks; Context lifetime, never snapshot/adoption.
     NativeContext();
