@@ -62,6 +62,17 @@ NativeSourceZombieCursor* Cursor(Zombie* z)
     const auto generation=context?z->mBoard->mZombies.DataArrayGetID(z):0;
     return generation?&context->sourceZombieCursors[generation]:nullptr;
 }
+// External ChangeStatus2 changes the real field, not the current Animator
+// state. Read the already serialized native body span to retain that state.
+int DayPresentationStatus41(const Zombie*z,int logical)
+{
+ if(logical!=2||!FusionUsesSource41Zombie(Kind(z)))return logical;const auto*body=Body(z);
+ for(int status:{2,3,34,0}){FusionDayZombie273Clip clip;if(!body||!TryGetFusionDayZombie273Clip(Kind(z),status,z->mIsEating,clip)||!const_cast<Reanimation*>(body)->TrackExists(clip.nativeTrack))continue;
+  int first=0,count=0;const_cast<Reanimation*>(body)->GetFramesForLayer(clip.nativeTrack,first,count);if(count>0&&body->mFrameStart==first&&body->mFrameCount==count)return status;}
+ // The remaining non-Pole/non-Rolling families had only active status0; their
+ // body may be between native eating tracks during this synchronous boundary.
+ return FusionDayZombie273Pole(Kind(z))||FusionDayZombie273RollingFlag41(Kind(z))?logical:0;
+}
 bool Read(const Reanimation* r,float duration,FusionZombieClipPosition& out)
 {
     if(!r||r->mDead||r->mFrameCount<=0||r->mLoopCount<0||!std::isfinite(r->mAnimTime)||r->mAnimTime<0||r->mAnimTime>1)return false;
@@ -245,7 +256,7 @@ bool UpdateNativeDayZombie273Animation(Zombie* z)
     if(!Host(z)||z->mDead)return true;
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);FusionDayZombie273Clip clip;float factor=1;
     const bool dying=z->IsDeadOrDying();
-    if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),dying?1:s->status,z->mIsEating,clip)||(!dying&&!Factor(z,factor)))return true;
+    if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),DayPresentationStatus41(z,dying?1:s->status),z->mIsEating,clip)||(!dying&&!Factor(z,factor)))return true;
     // Pole jump disables Animator's Speed parameter; origin/chill/freeze only
     // affect the run/walk/eat states. Native Board pause still stops its clock.
     const float speed=(FusionDayZombie273Pole(Kind(z))||FusionDayZombie273RollingFlag41(Kind(z)))&&s->status==3&&!dying?1.f:
@@ -260,7 +271,7 @@ bool StartNativeDayZombie273Walk(Zombie* z,int blend)
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     if(!Host(z)||z->IsDeadOrDying())return true;
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);FusionDayZombie273Clip clip;
-    if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),s->status,false,clip)||!body->TrackExists(clip.nativeTrack))return true;
+    if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),DayPresentationStatus41(z,s->status),false,clip)||!body->TrackExists(clip.nativeTrack))return true;
     z->PlayZombieReanim(clip.nativeTrack,clip.loop?REANIM_LOOP:REANIM_PLAY_ONCE_AND_HOLD,blend,0);
     if(auto* cursor=Cursor(z)){cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=Read(body,clip.seconds,cursor->motion);cursor->attackValid=false;}
     z->mVelX=0;UpdateNativeDayZombie273Animation(z);return true;
@@ -271,9 +282,9 @@ bool MoveNativeDayZombie273(Zombie* z)
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     if(!Host(z))return true;if(z->IsDeadOrDying()){PublishNativeAnimatorRootPixels41(z,0,false);return true;}
     const auto* s=GetNativeDayZombie273(z);auto* body=Body(z);auto* cursor=Cursor(z);FusionDayZombie273Clip clip;FusionZombieClipPosition now;
-    if(!s||!body||!cursor||!TryGetFusionDayZombie273Clip(Kind(z),s->status,false,clip)||!Read(body,clip.seconds,now))return true;
+    if(!s||!body||!cursor||!TryGetFusionDayZombie273Clip(Kind(z),DayPresentationStatus41(z,s->status),false,clip)||!Read(body,clip.seconds,now))return true;
     double animatorDelta=0;const bool curveSampled=cursor->motionFrameStart==body->mFrameStart&&
-        std::isfinite(z->mScaleZombie)&&z->mScaleZombie>0&&TryGetFusionDayZombie273RootDelta(Kind(z),s->status,cursor->motion,now,NativeSourceFacingRight41(z),
+        std::isfinite(z->mScaleZombie)&&z->mScaleZombie>0&&TryGetFusionDayZombie273RootDelta(Kind(z),DayPresentationStatus41(z,s->status),cursor->motion,now,NativeSourceFacingRight41(z),
             ((FusionDayZombie273Pole(Kind(z))||Kind(z)==125)?1.25:.31)*kFusionBasePixelsX*z->mScaleZombie,animatorDelta);
     PublishNativeAnimatorRootPixels41(z,animatorDelta,curveSampled&&NativeAnimatorRoot41TrackMatches(z,clip.nativeTrack));
     if(MoveNativeDayLadder355(z))
@@ -337,7 +348,7 @@ bool GetNativeDayZombie273Presentation(const Zombie* z,const char*& clip,float& 
     if(FusionSourceRapidFootball41Kind(Kind(z)))return false; // Existing Black body/root/attack clocks own this actor.
     if(!IsNativeDayZombie273(z)||FusionDayZombie273Doll(Kind(z)))return false;
     const auto* s=GetNativeDayZombie273(z);const auto* body=Body(z);FusionDayZombie273Clip c;
-    if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),const_cast<Zombie*>(z)->IsDeadOrDying()?1:s->status,z->mIsEating,c)||
+    if(!s||!body||!TryGetFusionDayZombie273Clip(Kind(z),DayPresentationStatus41(z,const_cast<Zombie*>(z)->IsDeadOrDying()?1:s->status),z->mIsEating,c)||
         !std::isfinite(body->mAnimTime)||body->mAnimTime<0||body->mAnimTime>1)return false;
     clip=c.sourceName;phase=body->mAnimTime;return true;
 }

@@ -1,5 +1,6 @@
 #ifndef LAWN_FUSION_NATIVE_ZOMBIES_H
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
+#include "FusionSourceZombieBaseStatus41.h"
 
 #include "FusionNativeAnimatorRoot41.h"
 
@@ -113,7 +114,7 @@ struct NativeSourceZombieCursor
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
     if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceHoleSpeed41))return false;
-    if(!FusionUsesSource41Zombie(data.kind)&&(!data.sourceColliderEnabled41||data.sourceBaseStatus41))return false;
+    if((!FusionUsesSource41Zombie(data.kind)&&!data.sourceColliderEnabled41)||!SourceBaseStatus41FieldsValid(data.kind,data.sourceBaseStatus41))return false;
     if(data.sourceRead41<0||(!FusionUsesSource41Zombie(data.kind)&&data.sourceRead41))return false;
     if(!SourceVoodooZombieType24741Valid(data.sourceVoodooType24741)||
        ((!FusionUsesSource41Zombie(data.kind)||data.kind!=247)&&data.sourceVoodooType24741))return false;
@@ -166,7 +167,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     const bool snow41=IsFusionSnowZombie41Kind(data.kind);
     if(snow41&&GetNativeSourceZombieCarrier(data.kind)<0)return false;
     if((flag41?data.firstArmorStage>1:cone41?data.firstArmorStage>2:FusionSourcePickaxe41Kind(data.kind)?data.firstArmorStage>(data.kind==58?8:2):snow41?!FusionSnowZombie41AppearanceValid(data.kind,data.firstArmorStage):((SourceGatlingPaper41Kind(data.kind)||data.kind==242||data.kind==59||data.kind==78||FusionDayZombie273RollingFlag41(data.kind)||data.kind==125||data.kind==98||FusionSourceElephant41Kind(data.kind)||FusionSourceIceZombie41Kind(data.kind)||FusionSourceBlackFootball41Kind(data.kind)||data.kind==80||data.kind==82||data.kind==79||data.kind==87||data.kind==9||data.kind==111||data.kind==109||data.kind==5||data.kind==15||data.kind==104||data.kind==30||data.kind==105||data.kind==110||data.kind==215)?data.firstArmorStage>2:data.firstArmorStage!=0))||!FindFusionZombieProfile(data.kind)||!data.instanceToken||
-        !std::isfinite(data.originSpeed)||data.originSpeed<((FusionUsesSource41Zombie(data.kind)&&data.kind==37)?0.f:kFusionZombieMinimumOriginSpeed)||
+        !std::isfinite(data.originSpeed)||data.originSpeed<(FusionUsesSource41Zombie(data.kind)?0.f:kFusionZombieMinimumOriginSpeed)||
         (!FusionUsesSource41Zombie(data.kind)&&data.originSpeed>(data.sourceSpeedAura41?8.f:(flag41||FusionDayZombie273RollingFlag41(data.kind))?kFusionZombieMaximumOriginSpeed*1.3f:(data.kind==3||data.kind==122)&&FusionUsesSource41Zombie(data.kind)?2*kFusionZombieMaximumOriginSpeed:data.kind==125?3*kFusionZombieMaximumOriginSpeed:data.kind==220?3.3f:data.kind==30?2*kFusionZombieMaximumOriginSpeed:kFusionZombieMaximumOriginSpeed))||!FusionZombieHealthFitsMaximum(data.health,maximumHealth,data.kind==241&&FusionUsesSource41Zombie(data.kind))||
         bool(data.sourceParentId)!=bool(data.sourceParentToken)||(data.dieWithParent&&!data.sourceParentId))return false;
     if(data.targetEntity==NativeZombieTargetEntity::None)return !data.targetId&&!data.targetGeneration;

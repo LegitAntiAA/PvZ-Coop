@@ -1501,6 +1501,7 @@ bool HandleNativeBatchPlantEaten(Zombie* zombie,Plant* plant)
     LawnNet::NetTrace("Fusion native Batch hypnotize kind=%u zombie=%u shrink=%d replacement=%d",before.kind,zombie->mNetId,before.kind==1022?1:0,before.kind==1024?9:-1);
     return true;
 }
+bool NativeNecroflame228_41(const Plant*p) {const auto*d=GetNativePlantData(p);return d&&d->kind==228&&FusionUsesSource41Plant(228);}
 bool NativeBatchPlantUntargetable(const Plant* plant)
 {
     const auto* p=Profile(plant);

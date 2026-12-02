@@ -313,6 +313,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{228,"plant-source41-228","portrait-source41-228"},
 PlantPackage{1469,"plant-source41-1469","portrait-source41-1469",true},
 PlantPackage{1467,"plant-source41-1467","portrait-source41-1467",true},
 PlantPackage{42,"plant-source41-42","portrait-source41-42",true},
@@ -3021,7 +3022,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3029,6 +3030,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.shootSpeed=1; // Cursor already integrated actual last-written ShootSpeed.
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(data->kind==228&&FusionUsesSource41Plant(228)){
+        const auto&t=data->sourceAttack41.timeline;const auto&g=SourceNecroflame228Profile41();
+        if(!SourceNecroflame228AttackValid41(data->sourceAttack41,data->batchShotCount))return false;
+        const auto i=SourcePlantGraph41Index(g,t.phase);out.baseState=g.graph->states[i].nativeTrack;out.baseSeconds=t.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(t.blending){const auto j=SourcePlantGraph41Index(g,t.outgoing);out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{g.graph->states[j].nativeTrack,t.outgoingSeconds,t.fadeElapsed/t.fadeDuration};}
     }
     if(FindSourceSeaMelee5_41Profile(data->kind)&&FusionUsesSource41Plant(data->kind)){
         SourceAttackTimelinePose41 phase;bool additive=false;float weight=1;

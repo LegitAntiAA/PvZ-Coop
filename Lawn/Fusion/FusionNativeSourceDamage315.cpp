@@ -237,7 +237,7 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     if(d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(d->kind==54&&FusionUsesSource41Zombie(54))return CanApplyNativeTrainingDummy54Damage(z,type,raw,report,fix);
     if(d->kind==132&&FusionUsesSource41Zombie(132)&&!z->mMindControlled)return true;
-    bool swordImmune=false;if(!NativeSword244DamageInput41(z,sourceType,fix,swordImmune))return false;if(swordImmune)return true;
+    bool swordImmune=false;if(!NativeSword244DamageInput41(z,type,fix,swordImmune))return false;if(swordImmune)return true;
     if(d->kind==230&&FusionUsesSource41Zombie(230)){if(GetNativeFusionZombieStatus(z)==43)return true;fix=false;}
     int ownRaw=raw;if(FusionUsesSource41Zombie(d->kind)&&!CanApplyNativeSourceInstead41(z,raw,ownRaw))return false;raw=ownRaw;
     if(d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}

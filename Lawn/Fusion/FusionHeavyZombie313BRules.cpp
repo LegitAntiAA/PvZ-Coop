@@ -87,9 +87,10 @@ void FusionPogo313BLoseJumper(FusionPogo313BView& s,uint16_t kind,bool dying,int
     s.shadowEnabled=true;
     if(FusionBigPogoShared41Kind(kind)&&reason==0)s.lostJumper=true;
 }
-bool StepFusionSuperPogo313B(const FusionPogo313BView& s,float wait,float dt,float x,float jumpX,float maximum,bool controlled,FusionSuperPogo313BStep& out)
+bool StepFusionSuperPogo313B(const FusionPogo313BView& s,float wait,float dt,float x,float jumpX,float maximum,bool controlled,FusionSuperPogo313BStep& out,bool sourceStatus2)
 {
-    if(!FusionPogo313BViewValid(34,s)||!Finite(wait)||wait<0||!Finite(dt)||dt<0||!Finite(x)||!Finite(jumpX)||!Finite(maximum))return false;
+    auto checked=s;if(sourceStatus2&&s.status==2){checked.status=0;checked.shadowEnabled=true;}
+    if(!FusionPogo313BViewValid(34,checked)||!Finite(wait)||wait<0||!Finite(dt)||dt<0||!Finite(x)||!Finite(jumpX)||!Finite(maximum))return false;
     FusionSuperPogo313BStep next;next.after=s;next.waitSeconds=wait;
     if(!controlled&&x<jumpX&&x>1.5f&&wait<5&&!s.jumped)
     {

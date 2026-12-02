@@ -37,6 +37,8 @@
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSummon269.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeRemainingLeaves269.h"
 #include "FusionNativeWater268.h"
 #include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeVisual.h"
@@ -446,6 +448,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceInstantBomb41.inc"
 #include "FusionNativeBombExtra41.inc"
 #include "FusionNativeSeedEffect41.inc"
+#include "FusionSourceNecroflame228_41.inc"
 
 #include "FusionSourcePuffJala41.inc"
 bool InitializeNativeReactive41(Plant* p) {
@@ -453,6 +456,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(d->kind==228)return InitializeNecroflame228_41(p);
  if(SourceLichen41Kind(d->kind))return InitializeLichen41(p);
  if(d->kind==981)return InitializeUltimateIceDoom41(p);
  if(d->kind==990)return InitializeJalaPuff41(p);
@@ -506,6 +510,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==228)return UpdateNecroflame228_41(p);
  if(d->kind==1384)return UpdateSourcePuffJala41(p);
  if(d->kind==40){if(!NativePlantDisabled363(p)){d->idleSeconds+=.01f*d->animationSpeed;if(d->idleSeconds*3.f>=2.8333333f)ApplyNativeReactiveBlast41(p);}return true;}
  if(d->kind==990){if(!NativePlantDisabled363(p))d->idleSeconds+=.01f*d->animationSpeed;return UpdateJalaPuff41(p);}
@@ -546,6 +551,7 @@ bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elap
 void NativeReactive41Removing(Plant* p,int reason) {
  const auto* d=GetNativePlantData(p);
  if(!p||!d||!FusionUsesSource41Plant(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
+ if(d->kind==228){Necroflame228Death41(p);return;}
  if(d->kind==990){JalaPuffDeath41(p);return;}
  if(d->kind==992){UltimateIceDeath41(p,reason);return;}
  if(d->kind==1212){IceCherryDeath41(p);return;}

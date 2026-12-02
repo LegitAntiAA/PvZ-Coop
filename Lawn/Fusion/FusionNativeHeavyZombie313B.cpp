@@ -184,7 +184,7 @@ bool UpdateNativeHeavyZombie313B(Zombie* z,NativeHeavyZombie313BState& s,const N
   {
    FusionSuperPogo313BStep step;
    const bool revived=FusionJackboxJump41Kind(k)&&GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken].jackboxRevived41;
-   if(!StepFusionSuperPogo313B(Pogo(s),z->mPhaseCounter*.01f,.01f,axisX,max-(k==326?.5f:2.5f),max,z->mMindControlled||revived,step)){s.failed=true;return true;}
+   if(!StepFusionSuperPogo313B(Pogo(s),z->mPhaseCounter*.01f,.01f,axisX,max-(k==326?.5f:2.5f),max,z->mMindControlled||revived,step,FusionUsesSource41Zombie(k))){s.failed=true;return true;}
    Pogo(s,step.after);z->mPhaseCounter=int(std::lround(step.waitSeconds*100));
    if(step.startJump){Trigger(z,s,h,Param::Jump);z->mVelX=float(-4.25*kFusionBasePixelsX*.01);z->mVelZ=float(6*GetNativeFusionPixelsY(z->mBoard)*.01);}
    if(s.status==20)
@@ -209,7 +209,8 @@ bool UpdateNativeHeavyZombie313B(Zombie* z,NativeHeavyZombie313BState& s,const N
   if((s.status==22||s.status==44)&&z->mPhaseCounter>0&&!--z->mPhaseCounter)s.status=s.bungee.status=23;
   if(s.status==0&&z->mPhaseCounter>0&&!--z->mPhaseCounter)Trigger(z,s,h,Param::Steal);
   FusionBungee313BMotion move;
-  if(!StepFusionBungee313BMotion(s.bungee,axisY,.01f,s.bungee.bossId366?10.f:14.f,move)){s.failed=true;return true;}
+  move.after=s.bungee;move.rootY=axisY;
+  if(!(FusionUsesSource41Zombie(k)&&s.status==2)&&!StepFusionBungee313BMotion(s.bungee,axisY,.01f,s.bungee.bossId366?10.f:14.f,move)){s.failed=true;return true;}
   s.bungee=move.after;s.status=s.bungee.status;
   if(!h.setAxis(z,axisX,move.rootY)){s.failed=true;return true;}
   bool blocked=false;

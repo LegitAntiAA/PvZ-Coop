@@ -43,7 +43,8 @@ inline bool NativeDayZombie273ControllerValid(uint16_t kind,const NativeDayZombi
         (kind!=77&&s.sourcePoleAcceleration41!=0))return false;
     if(!FindFusionDayZombie273Profile(kind)||s.armorStage>2||s.shootEvent>((kind==130||kind==131)?5:2)||!std::isfinite(s.shootCountdown)||
         s.shootCountdown<-.01f||s.shootCountdown>(kind==102?3.1f:1.6f))return false;
-    if(FusionDayZombie273RollingFlag41(kind)){if((s.status!=0&&s.status!=3&&s.status!=34)||!s.shadowEnabled)return false;}
+    if(FusionUsesSource41Zombie(kind)&&s.status==2){} // Actual external ChangeStatus2 leaves Animator/shadow independent.
+    else if(FusionDayZombie273RollingFlag41(kind)){if((s.status!=0&&s.status!=3&&s.status!=34)||!s.shadowEnabled)return false;}
     else if(FusionDayZombie273Pole(kind)){if(s.status!=0&&s.status!=2&&s.status!=3)return false;if(s.shadowEnabled!=(s.status!=3))return false;}
     else if(s.status||!s.shadowEnabled)return false;
     if(!FusionDayZombie273Doll(kind)&&!FusionDayZombie273NutArmor(kind)&&s.armorStage)return false;

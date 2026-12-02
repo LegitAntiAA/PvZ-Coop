@@ -117,6 +117,7 @@ bool RecoverNativeSourcePlant41(Plant*p,int amount)
 bool AddNativeSourcePlantShield41(Plant*p,float value)
 {
  auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||!std::isfinite(value))return false;
+ if(d->kind==228)return true; // ZombieEndoFlame.GetShield is RET.
  const int amount=PlantDamageSourceInt32(value);const int64_t shield=int64_t(d->sourceDamage41.shield)+amount;
  if(shield<0||shield>(std::numeric_limits<int>::max)())return false;
  d->sourceDamage41.shield=int(shield);

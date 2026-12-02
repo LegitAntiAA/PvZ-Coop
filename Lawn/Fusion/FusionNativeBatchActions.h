@@ -55,6 +55,7 @@ bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setP
 bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool HandleNativeBatchPlantEaten(Zombie* zombie, Plant* plant);
 bool NativeBatchPlantUntargetable(const Plant* plant);
+bool NativeNecroflame228_41(const Plant*);
 bool NativeBatchPlantInvincible(const Plant* plant);
 // Contact actors use their actual source collider envelope for native chewing.
 bool GetNativeBatchContactPlantRect(const Plant* plant,Sexy::Rect& rect);

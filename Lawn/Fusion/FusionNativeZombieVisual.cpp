@@ -3570,7 +3570,7 @@ bool NativeZombieVisuals::MiasmaRootCore41(const Zombie* zombie,std::array<Miasm
         if(!std::isfinite(pending[i].x)||!std::isfinite(pending[i].y))return false;
     }
     points=pending;count=uint8_t(shape.size());
-    active=query.nodeActive&&pose.collider&&(sourceColOnly?!NativeSourceDeathIgnoresGarlic313(zombie):GetNativeFusionZombieStatus(zombie)!=1)&&
+    active=data->sourceColliderEnabled41&&query.nodeActive&&pose.collider&&(sourceColOnly?!NativeSourceDeathIgnoresGarlic313(zombie):GetNativeFusionZombieStatus(zombie)!=1)&&
         (!model.miasmaAnimatedBox41||(query.collider.enabled&&query.collider.nodeActive));
     return true;
 }

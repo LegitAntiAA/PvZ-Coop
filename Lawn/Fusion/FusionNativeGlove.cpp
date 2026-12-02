@@ -59,7 +59,7 @@ Plant* Resolve(Board* board, FusionGloveIdentity identity)
 bool Live(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return plant && data && !NativeBrownLily41(plant) && plant->mIsOnBoard && !plant->mDead && !plant->mNetGhost &&
+    return plant && data && !NativeNecroflame228_41(plant) && !NativeBrownLily41(plant) && plant->mIsOnBoard && !plant->mDead && !plant->mNetGhost &&
         !NativeBatchPlantUntargetable(plant) &&
         !plant->mSquished && plant->mBurnedCounter == -1 && plant->mPlantHealth > 0 &&
         plant->mOnBungeeState == PlantOnBungeeState::NOT_ON_BUNGEE &&

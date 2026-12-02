@@ -112,7 +112,7 @@ bool GetNativeZombie313Semantics(const Zombie* z,NativeZombie313Semantics& out)
   v.colliderEnabled=v.kind!=26&&v.kind!=205&&((v.kind!=37&&v.kind!=57)||s->visible)&&(!FusionSourceKirovA41Kind(v.kind)||!s->beforeDying);
   v.ownBodyDamage=FusionExtendedZombie313OwnBodyDamage(v.kind);if(FusionDriver363Kind(v.kind))v.colliderEnabled=NativeDriver363ColliderEnabled(z);
  }
- if((v.status==1&&!NativeSourceHorseRiderDefersBase41(z))||z->mDead)v.colliderEnabled=false;out=v;return true;
+ if((v.status==1&&!NativeSourceHorseRiderDefersBase41(z))||z->mDead||!d->sourceColliderEnabled41)v.colliderEnabled=false;out=v;return true;
 }
 namespace
 {
@@ -8042,7 +8042,7 @@ void Zombie::Draw(Graphics* g)
 //0x52E4C0
 bool Zombie::CanTargetPlant(Plant* thePlant, ZombieAttackType theAttackType)
 {
-    if (LawnFusion::NativeBatchPlantUntargetable(thePlant) || LawnFusion::NativeFireActionUntargetable(thePlant)) return false;
+    if (LawnFusion::NativeNecroflame228_41(thePlant) || LawnFusion::NativeBatchPlantUntargetable(thePlant) || LawnFusion::NativeFireActionUntargetable(thePlant)) return false;
     if (mApp->IsWallnutBowlingLevel() && theAttackType != ZombieAttackType::ATTACKTYPE_VAULT)
         return false;
 

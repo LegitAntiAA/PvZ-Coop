@@ -51,6 +51,15 @@ bool Host(Zombie* z)
     z->mApp->mBoard==z->mBoard&&!z->mBoard->mPaused&&CanApplyNativeFusionGameplay(z->mBoard);}
 bool Paper(const Zombie* z)
 {const auto* d=GetNativeSourceZombieData(z);return d&&SpecialZombie269PaperKind(d->kind);}
+int SubmarineStatus31341(const NativeSourceZombieData*d)
+{return FusionUsesSource41Zombie(d->kind)?d->sourceBaseStatus41:d->sourceStatusLevel;}
+void SetSubmarineStatus31341(NativeSourceZombieData*d,int status)
+{if(FusionUsesSource41Zombie(d->kind))d->sourceBaseStatus41=uint8_t(status);else d->sourceStatusLevel=status;}
+void StoreSpecialBaseStatus41(Zombie*z,int status)
+{
+ auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind)||z->mNetGhost||z->mApp->NetIsClient())return;
+ d->sourceBaseStatus41=uint8_t(d->kind==242&&status==4?0:d->kind==104&&status!=6?0:status);
+}
 int PaperStatus(const Zombie* z)
 {return z->mZombiePhase==PHASE_NEWSPAPER_MADDENING?5:z->mZombiePhase==PHASE_NEWSPAPER_MAD?6:4;}
 Reanimation* Body(const Zombie* z)
@@ -95,7 +104,7 @@ Plant* LockedPlant(Zombie* z,const NativeSourceZombieData& d)
     if(d.targetEntity!=NativeZombieTargetEntity::Plant||z->mMindControlled)return nullptr;
     auto* p=z->mBoard->mPlants.DataArrayTryToGet(d.targetGeneration);
     return p&&p->mNetId==d.targetId&&!p->mDead&&p->mIsOnBoard&&!p->mSquished&&p->mPlantHealth>0&&p->mRow==z->mRow&&
-        !NativeBatchPlantUntargetable(p)&&!NativeFireActionUntargetable(p)&&GetRectOverlap(z->GetZombieAttackRect(),p->GetPlantRect())>0?p:nullptr;
+        !NativeNecroflame228_41(p)&&!NativeBatchPlantUntargetable(p)&&!NativeFireActionUntargetable(p)&&GetRectOverlap(z->GetZombieAttackRect(),p->GetPlantRect())>0?p:nullptr;
 }
 Zombie* LockedZombie(Zombie* z,const NativeSourceZombieData& d)
 {
@@ -166,7 +175,7 @@ Plant* Submarine313Target(Zombie* owner)
     // Reuse current native visibility projection; no plant/collider enable gate.
     for(int col=0;col<owner->mBoard->GetColumnCount();++col)
     {Plant* p=nullptr;while(owner->mBoard->IteratePlants(p))
-     {if(p->mDead||!p->mIsOnBoard||p->mRow!=owner->mRow||p->mPlantCol!=col||!GetNativePlantData(p)||NativeBatchPlantUntargetable(p)||NativeFireActionUntargetable(p))continue;
+     {if(p->mDead||!p->mIsOnBoard||p->mRow!=owner->mRow||p->mPlantCol!=col||!GetNativePlantData(p)||NativeNecroflame228_41(p)||NativeBatchPlantUntargetable(p)||NativeFireActionUntargetable(p))continue;
       float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&x<ox)return p;}}
     return nullptr;
 }
@@ -178,7 +187,7 @@ void Submarine313Phase(Zombie* z,uint8_t phase)
 }
 void Submarine313Shoot(Zombie* z)
 {
-    auto* d=GetNativeSourceZombieData(z);if(z->mMindControlled||d->sourceStatusLevel!=0)return;
+    auto* d=GetNativeSourceZombieData(z);if(z->mMindControlled||SubmarineStatus31341(d)!=0)return;
     auto* target=Submarine313Target(z);if(!target)return;
     float tx=0,ty=0;if(!GetNativeSourcePlantNodePoint(target,"Shadow",tx,ty))return;
     const uint16_t pair[]={60,60};if(!CanAllocateNativeSourceZombieBatch280(z->mBoard,pair))return;
@@ -206,7 +215,7 @@ void UpdateSubmarine313(Zombie* z)
     if(!(z->mBoard->mMainCounter%2))
     {float x=0,y=0;if(GetNativeSourceZombie269NodePoint(z,"Shadow",x,y)&&x<z->mBoard->GetCellCenterX(z->mBoard->GetColumnCount()-1,z->mRow))
      {const int status=!z->mMindControlled&&Submarine313Target(z)?0:7;
-      if(status!=d->sourceStatusLevel){d->sourceStatusLevel=status;Submarine313Phase(z,status==0?1:3);}}}
+      if(status!=SubmarineStatus31341(d)){SetSubmarineStatus31341(d,status);Submarine313Phase(z,status==0?1:3);}}}
     if((d->submarinePhase313==1||d->submarinePhase313==3))
         if(auto* body=Body(z);body&&body->mLoopCount>0)Submarine313Phase(z,d->submarinePhase313==1?2:0);
     const bool was=d->submarineShooting313;
@@ -219,7 +228,7 @@ void UpdateSubmarine313(Zombie* z)
     }
     if(c.attributeCountdown>0)
     {c.attributeCountdown-=.01f;if(c.attributeCountdown<=0)
-     {c.attributeCountdown=1.5f;if(d->sourceStatusLevel==0){d->submarineShooting313=true;d->submarineShootSeconds313=0;}}}
+     {c.attributeCountdown=1.5f;if(SubmarineStatus31341(d)==0){d->submarineShooting313=true;d->submarineShootSeconds313=0;}}}
     UpdateNativeSpecialZombie269VehicleAnimation(z);
 }
 }
@@ -228,8 +237,8 @@ bool InitializeNativeSpecialZombie269(Zombie* z)
     if(!IsNativeSpecialZombie269(z))return false;if(!Host(z))return true;
     const auto kind=GetNativeSourceZombieData(z)->kind;
     if(kind==311){auto& c=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];c={};c.initialized=true;c.attributeCountdown=1.5f;}
-    if(kind==313){auto* d=GetNativeSourceZombieData(z);d->sourceStatusLevel=7;auto& c=GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken];c={};c.initialized=true;c.attributeCountdown=1.5f;}
-    if(Paper(z)){z->mZombiePhase=PHASE_NEWSPAPER_READING;z->mSummonCounter=0;z->mBossHeadCounter=0;StartNativeSpecialZombie269Walk(z,0);}
+    if(kind==313){auto* d=GetNativeSourceZombieData(z);SetSubmarineStatus31341(d,7);auto& c=GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken];c={};c.initialized=true;c.attributeCountdown=1.5f;}
+    if(Paper(z)){z->mZombiePhase=PHASE_NEWSPAPER_READING;StoreSpecialBaseStatus41(z,4);z->mSummonCounter=0;z->mBossHeadCounter=0;StartNativeSpecialZombie269Walk(z,0);}
     if(SourceGatlingPaper41Kind(kind)&&FusionUsesSource41Zombie(kind))
     {auto& c=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];c={};c.initialized=true;c.attributeCountdown=kind==300?1.f:1.5f;}
     if(kind==242&&FusionUsesSource41Zombie(242))
@@ -247,7 +256,7 @@ bool BeginNativeSpecialZombie269PaperFall(Zombie* z)
     if(GetNativeSourceZombieData(z)->kind==5&&!PlayNativeSourceZombieArmor284(z,false))return true;
     z->StopEating();z->mShieldType=SHIELDTYPE_NONE;z->mShieldHealth=0;z->mHasObject=false;
     z->mApp->PlayFoley(FOLEY_NEWSPAPER_RIP);
-    z->mZombiePhase=PHASE_NEWSPAPER_MADDENING;
+    z->mZombiePhase=PHASE_NEWSPAPER_MADDENING;StoreSpecialBaseStatus41(z,5);
     z->PlayZombieReanim("anim_gasp",REANIM_PLAY_ONCE_AND_HOLD,0,0);
     UpdateNativeSpecialZombie269Animation(z);
     return true; // Suppress stock DropShield particles and its end-of-clip Angry.
@@ -308,7 +317,7 @@ bool UpdateNativeSpecialZombie269(Zombie* z)
             if(kind==242&&FusionUsesSource41Zombie(242))
             {auto& clock=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];clock.attributeCountdown=.1f;z->mSummonCounter=10;}
             if(kind==59&&FusionUsesSource41Zombie(59)){GetNativeSourceZombieData(z)->sourcePaperReturning59=true;(void)SetNativeSourceFacing41(z,true);}
-            z->mZombiePhase=PHASE_NEWSPAPER_MAD;z->mApp->PlayFoley(FOLEY_NEWSPAPER_RARRGH);
+            z->mZombiePhase=PHASE_NEWSPAPER_MAD;StoreSpecialBaseStatus41(z,6);z->mApp->PlayFoley(FOLEY_NEWSPAPER_RARRGH);
             if(kind==82&&FusionUsesSource41Zombie(82)&&!z->mMindControlled)(void)ReinforceSourcePaper41(z,2,true);
             if(kind==81&&FusionUsesSource41Zombie(81))CoachSourceBirth41(z);
             StartNativeSpecialZombie269Walk(z,0);UpdateNativeSpecialZombie269Animation(z);
@@ -388,7 +397,9 @@ bool GetNativeSpecialZombie269Presentation(const Zombie* z,const char*& clip,flo
 bool GetNativeSpecialZombie269BodyStage(const Zombie* z,uint8_t& stage)
 {const auto* d=GetNativeSourceZombieData(z);return d&&TryGetSpecialZombie269BodyStage(d->kind,d->health,z->mBodyMaxHealth,stage);}
 bool GetNativeSpecialZombie269Status(const Zombie* z,int& status)
-{if(!IsNativeSpecialZombie269(z))return false;if(IsNativeSpecialZombie269Vehicle(z)){const auto* d=GetNativeSourceZombieData(z);status=z->mDead?1:d->kind==313?d->sourceStatusLevel:0;return true;}
+{if(!IsNativeSpecialZombie269(z))return false;
+ if(const auto*d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)){status=z->mDead||const_cast<Zombie*>(z)->IsDeadOrDying()?1:d->sourceBaseStatus41;return true;}
+ if(IsNativeSpecialZombie269Vehicle(z)){const auto* d=GetNativeSourceZombieData(z);status=z->mDead?1:d->kind==313?SubmarineStatus31341(d):0;return true;}
  if(!Paper(z))return false;
  status=const_cast<Zombie*>(z)->IsDeadOrDying()?1:
     GetNativeSourceZombieData(z)->kind==242?(PaperStatus(z)==4?0:PaperStatus(z)):

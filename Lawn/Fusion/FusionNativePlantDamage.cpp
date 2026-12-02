@@ -273,7 +273,7 @@ bool NativeSourcePlantInsteadAllowed41(const Plant* p)
 bool NativeSourcePlantRecoveryAllowed41(const Plant* p)
 {
     const auto* d=GetNativePlantData(p);
-    return !d||!d->sourceDamage41.ready||d->sourceDamage41.timers[0]<=0;
+    return !(d&&d->kind==228&&FusionUsesSource41Plant(228))&&(!d||!d->sourceDamage41.ready||d->sourceDamage41.timers[0]<=0);
 }
 bool HasNativeSourcePlantCurse41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&d->sourceCurseValue41>0;}
@@ -442,6 +442,8 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    // ZombieEndoFlame.TakeDamage5D17F0 directly subtracts unchecked I32 raw.
+    if(const auto*d=GetNativePlantData(p);d&&d->kind==228&&FusionUsesSource41Plant(228)&&BoundPlantDamage41(p)){p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,damage);return true;}
     if(!sourceNutDamageBaseDepth41)if(auto*d=GetNativePlantData(p);d&&d->kind==1467&&FusionUsesSource41Plant(1467)&&BoundPlantDamage41(p)&&d->sourceAttributeCount41>0){
         --d->sourceAttributeCount41;damage=SourceSwordShield1467Damage41(damage);
     }

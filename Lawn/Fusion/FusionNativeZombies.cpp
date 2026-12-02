@@ -156,7 +156,7 @@ Plant* LockedPlant(Zombie* zombie,const NativeSourceZombieData& data)
     auto* plant=zombie->mBoard->mPlants.DataArrayTryToGet(data.targetGeneration);
     if (!plant || plant->mNetId != data.targetId || plant->mBoard != zombie->mBoard || plant->mDead ||
         !plant->mIsOnBoard || plant->mSquished || plant->mPlantHealth<=0 || plant->mRow != zombie->mRow ||
-        NativeBatchPlantUntargetable(plant) || NativeFireActionUntargetable(plant)) return nullptr;
+        NativeNecroflame228_41(plant) || NativeBatchPlantUntargetable(plant) || NativeFireActionUntargetable(plant)) return nullptr;
     // Acquisition uses native layer priority. Continuation tests this original
     // collider, rather than letting a new cover layer steal a locked target.
     return GetRectOverlap(zombie->GetZombieAttackRect(),plant->GetPlantRect())>0 ? plant : nullptr;

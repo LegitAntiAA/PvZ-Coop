@@ -81,6 +81,11 @@ bool Enter(Run& r,Phase phase,bool blend)
     if(blend){r.s->outgoing=old;r.s->outgoingPosition=cursor;r.s->outgoingSeconds=cursor.seconds;r.s->transitionElapsed=0;r.s->transitionTotal=.25f;}
     else ClearBlend(*r.s);
     r.s->phase=phase;r.s->incomingPosition={};r.z->mVelX=0;
+    if(auto*d=GetNativeSourceZombieData(r.z);d&&FusionUsesSource41Zombie(d->kind)){
+        if(phase==Phase::Pop)d->sourceBaseStatus41=11;
+        else if(phase==Phase::Death)d->sourceBaseStatus41=1;
+        else if(old==Phase::Pop&&phase==Phase::Walk)d->sourceBaseStatus41=0;
+    }
     r.z->PlayZombieReanim(c.nativeTrack,c.loop?REANIM_LOOP:REANIM_PLAY_ONCE_AND_HOLD,0,0);
     // Phases can intentionally share a NORMAL clock track; reset it explicitly.
     return Write(r.z,phase,{})&&UpdateNativeJackbox300Animation(r.z,*r.s,r.h);

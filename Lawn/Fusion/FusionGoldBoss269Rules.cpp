@@ -18,7 +18,7 @@ int FusionGoldPaper269ArmorStage(uint16_t kind,int value,int maximum,int previou
 }
 bool TryPlanFusionGoldPaper269Damage(uint16_t kind,const FusionGoldBoss269Armor& a,int resolved,int type,FusionGoldBoss269Damage& output)
 {
-    if((kind!=203&&kind!=223)||resolved<0||(a.status!=4&&a.status!=5&&a.status!=6)||a.first<0||a.firstMaximum<0||a.first>a.firstMaximum||
+    if((kind!=203&&kind!=223)||resolved<0||(a.status!=4&&a.status!=5&&a.status!=6&&!(FusionUsesSource41Zombie(kind)&&a.status==2))||a.first<0||a.firstMaximum<0||a.first>a.firstMaximum||
        a.second<0||a.secondMaximum<=0||a.second>a.secondMaximum||!std::isfinite(a.body)||a.body<0||(kind==203&&(a.first||a.firstMaximum)))return false;
     FusionGoldBoss269Damage p;p.after=a;p.damage=kind==223?(std::min)(resolved,5000):resolved;p.sourceType=(kind==223?a.status!=6:a.status==4)?0:type;
     int damage=p.damage;
@@ -103,6 +103,7 @@ bool TryMakeFusionGoldPaper269Collider(uint16_t kind,double x,double y,double sc
     return std::isfinite(out.x)&&std::isfinite(out.y)&&std::isfinite(out.width)&&std::isfinite(out.height);
 }
 bool NativeGoldPaper269StateValid(uint16_t kind,const NativeGoldBoss269State& s)
-{return (kind==203||kind==223)&&NativeGoldBoss269StateValid(s)&&
+{auto checked=s;if(FusionUsesSource41Zombie(kind)&&checked.status==2)checked.status=4;
+ return (kind==203||kind==223)&&NativeGoldBoss269StateValid(checked)&&
     (kind==223||(!s.attributeCount&&!s.firstStage&&!s.aimedEvent&&!s.aimedHead.mPresent));}
 }

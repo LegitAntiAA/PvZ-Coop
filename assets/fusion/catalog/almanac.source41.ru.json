@@ -413,6 +413,14 @@
       "sourceFieldsSha256": "4bfc110b542e3acb1581cddd83d253d9c03e2eda0075cd3c5ce9883dd665beae"
     },
     {
+      "id": 228,
+      "name": "Некропламя",
+      "introduce": "<align=left><color=black>«Хватит этих вычурных правил сада. Растения должны расти как им хочется», — однажды сказала Некропламя своим товарищам. Но остальные её не слушали. Возможно, пора забыть о тревогах и жить свободно, как сорняк. «Я не растение и не зомби, и не средство производства. Я просто я».</color>",
+      "info": "Истощённое Энлопламя, потерявшее жизненные силы. Призывает зомботаников против вас; избавиться от него непросто.\n\n<color=black>Прочность: </color><color=#8B0000>300</color>\n<color=black>Особенности: </color><color=#8B0000>\n• Нельзя выкопать лопатой или переместить перчаткой. Зомби его игнорируют. Его урон нельзя перенаправить другим растениям.\n• Поглощает снаряды растений, получая по 30 урона за каждый.\n• Через 10 секунд после появления призывает случайного зомботаника, затем повторяет призыв каждые 15 секунд и ещё раз при гибели.\n• После удобрения исчезает, оставляя подарок с растением.\n• При гибели оставляет зомби-удобрение. Подробнее — в разделе механик альманаха.</color>",
+      "cost": "Цена: <color=#8B0000>-125</color>\nПерезарядка: <color=#8B0000>50 с</color>\n",
+      "sourceFieldsSha256": "0550573ab48ce7a1fe7848bb229661a2e483b03bed3b59d5479c8e41f2639988"
+    },
+    {
       "id": 230,
       "name": "Lumo-shroom: Lumo-sun",
       "info": "Lumo-sun is a Sun-shroom living in symbiosis with lumoflies, its sun drops are worth a little more.\n\n<color=blue>PvZ: Symbiosis Collab Plant</color>\n<color=black>Sun Output: </color><color=#8B0000>20→35/25s\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Sun-shrooms convert into Lumo-shrooms, gaining the <u>Lumo-sun</u> ability after 150s if their tile's Lumos Level is 1 or higher. Each additional Lumos Level accelerates the conversion by 100%.\n<color=black>•</color> Lumo-sun: Produces Lumo-sun, which is worth 20 each (35 when grown up).</color>",

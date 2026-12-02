@@ -353,7 +353,7 @@ template <typename IO> void Fields(IO& io,FusionTrainingDummy54View& v)
 }
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
-    io.U16(v.kind); io.U32(v.instanceToken);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
+    io.U16(v.kind); io.U32(v.instanceToken);io.U8(v.sourceBaseStatus41);io.Bool(v.sourceColliderEnabled41);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
     auto&timeBomb=v.sourceTimeBomb41;io.Bool(timeBomb.present);io.F32(timeBomb.seconds);io.F32(timeBomb.offsetX);io.F32(timeBomb.offsetY);io.I32(timeBomb.damage);io.I32(timeBomb.report);if(!SourceTimeBomb41Valid(timeBomb)||(timeBomb.report!=-1&&!FusionFindPlant(timeBomb.report)))io.valid=false;
     if(v.sourceBallistaBombs41.size()>65535){io.valid=false;return;}
     uint16_t bombs=uint16_t(v.sourceBallistaBombs41.size());io.U16(bombs);if(!io.valid)return;
@@ -825,7 +825,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             !std::isfinite(v.idleSeconds) || v.idleSeconds < 0 || v.idleSeconds > 10000000 ||
             !std::isfinite(v.shootSeconds) || v.shootSeconds < -1 || v.shootSeconds > 10000000 ||
             !FusionNativeAnimationSpeedValid(v.kind, v.animationSpeed) || !ValidNativeAncestry(v,frame.sourceMagicSnowUpgrade41)) return false;
-        if(FusionUsesSource41Plant(v.kind)?(v.sourceSnapshotMaximum41<=0||v.sourceSnapshotHealth41<0):(v.sourceSnapshotHealth41!=0||v.sourceSnapshotMaximum41!=0))return false;
+        if(FusionUsesSource41Plant(v.kind)?(v.sourceSnapshotMaximum41<=0||(v.kind!=228&&v.sourceSnapshotHealth41<0)):(v.sourceSnapshotHealth41!=0||v.sourceSnapshotMaximum41!=0))return false;
         if(FusionUsesSource41Plant(v.kind)&&FindSourceThrowerEmission41(v.kind)&&bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1064){
             if(v.damageStage||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
@@ -948,6 +948,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&(v.kind==900||v.kind==917)){if(v.batchMode||v.batchBagCount>5||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.shootSeconds>FusionSummonPlants269MaximumDuration(v.kind,v.animationSpeed)+.02f)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1199){if(v.batchMode!=0&&v.batchMode!=18)return false;if(v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.pendingProductionTicks||v.productionTicks>100||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceTorch41MainKind(v.kind)){if(v.batchRageTicks||v.batchBagCount||v.batchMode||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==228){if((v.batchMode!=0&&v.batchMode!=25)||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||!v.sourceAttack41.timeline.ready||!SourceNecroflame228AttackValid41(v.sourceAttack41,v.batchShotCount))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceProducer41Kind(v.kind)){
             if(!v.sourceProducer41.ready||v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;
         }

@@ -24,7 +24,7 @@ bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie31
     if(!FindFusionExtendedZombie313Profile(kind)||v.bodyStage>2||v.weapon>2||v.machineType>2||v.firstArmorStage>2||
         !std::isfinite(v.impVerticalSpeed)||std::abs(v.impVerticalSpeed)>4096||!std::isfinite(v.impMaximumVx)||(v.impMaximumVx!= -3&&v.impMaximumVx!= -2)||
         !std::isfinite(v.uniqueSpeed)||v.uniqueSpeed<=0||v.uniqueSpeed>4096)return false;
-    if(v.sourceStatus!=0&&v.sourceStatus!=1)
+    if(v.sourceStatus!=0&&v.sourceStatus!=1&&!(FusionUsesSource41Zombie(kind)&&v.sourceStatus==2))
     {if((FusionGargantuarOrdinary313Kind(kind)||kind==43||kind==212)?v.sourceStatus!=15:
         kind==37?v.sourceStatus!=16&&v.sourceStatus!=17:kind==213?v.sourceStatus!=16:(FusionBalloon343Kind(kind)||kind==26||FusionSourceKirovA41Kind(kind))?v.sourceStatus!=10:true)return false;}
     if(!FusionGargantuarOrdinary313Kind(kind)&&(v.weapon||v.carriedImpRemoved))return false;

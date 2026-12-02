@@ -3,6 +3,7 @@
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceSea960_41Rules.h"
 #include "FusionSourceSeaMelee5_41Rules.h"
+#include "FusionSourceNecroflame228_41Rules.h"
 #include "FusionSourceShooterGraphLeaf41Rules.h"
 #include "FusionSourceThreeSpike41Rules.h"
 #include "FusionSourceGatling41Rules.h"
@@ -383,7 +384,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool peaPumpkin=FusionUsesSource41Plant(d.kind)&&d.kind==1318&&SourcePeaPumpkinTimeline41Valid(s.timeline,d.batchShotCount);
         const bool drone=FusionUsesSource41Plant(d.kind)&&d.kind==1374&&SourceSquashDrone41TimelineValid(s.policy,s.timeline);
         const bool threeSpike=FusionUsesSource41Plant(d.kind)&&d.kind==1064&&SourceThreeSpikeAttack41Valid(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike)return false;
+        const bool necro=FusionUsesSource41Plant(d.kind)&&d.kind==228&&SourceNecroflame228AttackValid41(s,d.batchShotCount);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;

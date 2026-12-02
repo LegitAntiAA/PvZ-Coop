@@ -1,8 +1,13 @@
-﻿#include "FusionPerf377.h"
+#include "FusionPerf377.h"
 #include <cstdlib>
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
+#include "FusionSourceZombieBaseStatus41.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeWaterZombie313Bridge.h"
+#include "FusionNativeHeavyZombie313BBridge.h"
+#include "FusionNativeDayZombie273.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeCharred311.h"
 #include "FusionNativeObstacle313.h"
@@ -239,12 +244,14 @@ bool AttachNativeSourceZombieData(Board* board, Zombie* zombie, const NativeSour
         zombie->mZombieType != GetNativeSourceZombieCarrier(data.kind)) return false;
     const uint32_t id = LiveId(board->mZombies,zombie);
     if (!id) return false;
-    if(!board->mApp->NetIsClient()&&!zombie->mNetGhost&&!context->sourceZombieBirthOrdinals.contains(id))
+    const bool sourceFresh=!board->mApp->NetIsClient()&&!zombie->mNetGhost&&!context->sourceZombieBirthOrdinals.contains(id);
+    if(sourceFresh)
     {
         if(context->sourceZombieBirthSequence==UINT64_MAX)return false;
         context->sourceZombieBirthOrdinals.emplace(id,++context->sourceZombieBirthSequence);
     }
     context->sourceZombies[id] = data;
+    if(sourceFresh&&FusionUsesSource41Zombie(data.kind)&&data.kind==60)context->sourceZombies[id].sourceBaseStatus41=10;
     return true;
 }
 
@@ -275,10 +282,12 @@ bool IsNativeFusionGroundZombie(const Zombie* zombie)
     return const_cast<Zombie*>(zombie)->EffectedByDamage(flags);
 }
 
+#include "FusionSourceZombieBaseStatus41.inc"
 int GetNativeFusionZombieStatus(const Zombie* zombie)
 {
     if (!zombie) return -1;
-    if(const auto* d=GetNativeSourceZombieData(zombie);d&&d->kind==60&&FusionUsesSource41Zombie(60))return zombie->mDead?1:10;
+    if(const auto*d=GetNativeSourceZombieData(zombie);d&&FusionUsesSource41Zombie(d->kind)&&SourceBaseStatus41Owner(d->kind))
+        return zombie->mDead||const_cast<Zombie*>(zombie)->IsDeadOrDying()?1:d->sourceBaseStatus41;
     NativeZombie313Semantics semantic;
     if(GetNativeZombie313Semantics(zombie,semantic))return semantic.status;
     if (!GetNativeSourceZombieData(zombie))

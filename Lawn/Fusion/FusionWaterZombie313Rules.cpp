@@ -87,11 +87,12 @@ bool FusionWaterZombie313ViewValid(uint16_t k,const FusionWaterZombie313View& v)
         v.outgoingSourceSeconds<0||v.transitionElapsed<0||v.transitionTotal<0||v.transitionElapsed>v.transitionTotal||v.transitionTotal>1||
         !std::isfinite(v.auxiliaryTransitionElapsed)||!std::isfinite(v.auxiliaryTransitionTotal)||v.auxiliaryTransitionElapsed<0||
         v.auxiliaryTransitionTotal<0||v.auxiliaryTransitionElapsed>v.auxiliaryTransitionTotal||v.auxiliaryTransitionTotal>.25f)return false;
-    if(k==16){if(v.driverSpeed<0||v.driverSpeed>.8f||v.driverStage>2||v.sourceStatus>1)return false;}
+    const bool external2=FusionUsesSource41Zombie(k)&&v.sourceStatus==2;
+    if(k==16){if(v.driverSpeed<0||v.driverSpeed>.8f||v.driverStage>2||(v.sourceStatus>1&&!external2))return false;}
     else if(v.driverSpeed||v.driverStage||!v.colliderEnabled)return false;
-    if(k==17&&v.sourceStatus!=0&&v.sourceStatus!=1&&v.sourceStatus!=7)return false;
-    if((FusionDolphin343Kind(k))&&v.sourceStatus!=0&&v.sourceStatus!=1&&v.sourceStatus!=8&&v.sourceStatus!=9)return false;
-    if(FusionDrown313Kind(k)&&v.sourceStatus>1&&!((FusionDrownA41Kind(k)||k==51)&&v.sourceStatus==30))return false;
+    if(!external2&&k==17&&v.sourceStatus!=0&&v.sourceStatus!=1&&v.sourceStatus!=7)return false;
+    if(!external2&&(FusionDolphin343Kind(k))&&v.sourceStatus!=0&&v.sourceStatus!=1&&v.sourceStatus!=8&&v.sourceStatus!=9)return false;
+    if(!external2&&FusionDrown313Kind(k)&&v.sourceStatus>1&&!((FusionDrownA41Kind(k)||k==51)&&v.sourceStatus==30))return false;
     if(!v.transitionTotal&&(v.transitionElapsed||v.outgoingSourceSeconds||v.outgoing!=v.phase))return false;
 
     const auto zeroAnim=[](const LawnNet::NetZombieAnimState& a){return !a.mPresent&&!a.mDead&&!a.mFrameStart&&!a.mFrameCount&&a.mAnimTime==0&&a.mAnimRate==0&&!a.mLoopType&&!a.mLoopCount;};

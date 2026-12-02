@@ -18,6 +18,7 @@
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
+#include "FusionSourceZombieBaseStatus41.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
@@ -167,6 +168,8 @@ bool ClearDeathStatus(const Ref& r,int& reason)
  auto* z=r.Get();if(!z)return true;
  if(!ConsumeNativeGarlicDoom41(z,reason))return false;if(!(z=r.Get()))return true;
  NativeSourceFireFly41Dying(z);if(!(z=r.Get()))return true;
+ // Base Zombie.Die stores its real status1 before buff/DieEvent callbacks.
+ if(auto* d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&SourceBaseStatus41Owner(d->kind))d->sourceBaseStatus41=1;
  // Release active capture ownership before retained native death
  // presentation. The hand keeps its existing grab/sink timers.
  NativeWater268ZombieRemoving(z);

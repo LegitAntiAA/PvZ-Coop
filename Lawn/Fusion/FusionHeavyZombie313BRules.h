@@ -59,7 +59,7 @@ struct FusionSuperPogo313BStep
 // waitSeconds is the source authoritative waitTime; a native adapter stores it
 // in its existing phase counter. Ghosts adopt the canonical view/body clock.
 bool StepFusionSuperPogo313B(const FusionPogo313BView&,float waitSeconds,float deltaSeconds,
-    float axisX,float jumpX,float boardMaxX,bool controlled,FusionSuperPogo313BStep&);
+    float axisX,float jumpX,float boardMaxX,bool controlled,FusionSuperPogo313BStep&,bool sourceStatus2=false);
 struct FusionSuperPogo313BMotion
 {
     float x=0,y=0,velocityY=0;
