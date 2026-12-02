@@ -1108,6 +1108,7 @@ void Retire(Projectile* p)
 }
 }
 
+bool ApplyNativeSourceDayPea41Impact(Projectile*p,Zombie*z){return SourceDayPea41Impact(p,z);}
 bool IsNativeSourceScaredyPot41(const Plant*p){return SourceScaredyPot41Plant(p);}
 void InitializeNativeSourceScaredyPot41(Plant*p){InitializeSourceScaredyPot41(p);}
 void UpdateNativeSourceScaredyPot41(Plant*p){UpdateSourceScaredyPot41(p);}

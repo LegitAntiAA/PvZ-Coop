@@ -40,7 +40,7 @@ bool SourcePlainPeaHit41(Projectile*p,Zombie*z)
  if(auto*q=call.P())Retire(q);return true;
 }
 
-bool ApplyNativeSourceDayPea41Impact(Projectile*p,Zombie*z)
+bool SourceDayPea41Impact(Projectile*p,Zombie*z)
 {
  const auto*d=GetNativeProjectileData(p);
  if(!d||!d->sourceRevision41||(!d->sourceShootByZombie41&&!NativeSourceWaterPea343Tuple41(*d))||d->sourceFromType41!=-1||(d->kind!=0&&d->kind!=15)||
