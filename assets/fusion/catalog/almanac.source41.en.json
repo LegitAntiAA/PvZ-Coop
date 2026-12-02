@@ -485,6 +485,14 @@
       "sourceFieldsSha256": "883bb3152b3bc4a1e659d5b6d547f0cacf2257955778f126997f5ec396f92958"
     },
     {
+      "id": 239,
+      "name": "Grave Buster",
+      "introduce": "<align=left><color=black>Despite Grave Buster's fearsome appearance, he wants everyone to know that he loves kittens and spends his off hours volunteering at a local zombie rehabilitation center. \"It's just the right thing to do,\" he says.</color>",
+      "info": "Plant Grave Busters on graves to remove the graves.\n\n<color=black>Special: </color><color=#8B0000>Plant Grave Buster on a gravestone to remove it, taking 5s. Drops itself as a seed packet if not planted on a grave.</color>",
+      "cost": "Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "1ef3a95013ced89648315d98ad2da3a76d54fc9e3c3c44ec0ad9a1ccf47a4ca6"
+    },
+    {
       "id": 240,
       "name": "Obsidian Barley",
       "info": "Obsidian Barley is a sleek, obsidian-like version of Barley that periodically transforms into a random Odyssey plant.\n\n<color=#4A2900>Usage Conditions: Replaces Barley in Odyssey: Adventure</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Transforms into a random Ultimate plant every 30s (excluding Avarice-shroom)</color>",
@@ -707,6 +715,14 @@
       "info": "Soot-shroom sends a high damaging fume accross the entire lane on click.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>1000/60s</color>\n<color=black>Special: </color><color=#8B0000>Click manually in the Upgrade Menu to attack all zombies in the row in front.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(200 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(500 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(500 Sun) Attack CD -50%</color>",
       "cost": "Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>50s</color>\n",
       "sourceFieldsSha256": "becfd023aff2be96c417b8eab10e85a26cf50f983b75a081cb301550fa3ab328"
+    },
+    {
+      "id": 361,
+      "name": "Grave Buster (TD)",
+      "introduce": "<align=left><color=black>Despite Grave Buster's fearsome appearance, he wants everyone to know that he loves kittens and spends his off hours volunteering at a local zombie rehabilitation center. \"It's just the right thing to do,\" he says.</color>",
+      "info": "Plant Grave Busters on statues to remove the statues.\n\n<color=black>Special: </color><color=#8B0000>Can bust Statues.</color>\n<color=black>Sun Statue Mechanic: </color><color=#8B0000>\n<color=black>•</color> Statues block straight-shooting projectiles from plants and have 1000 HP each.\n<color=black>•</color> Statues can only be damaged by projectiles or Grave Busters.\n<color=black>•</color> Sunflower Statues drop 100 Sun when destroyed, Sun-shroom Statues drop 50.</color>",
+      "cost": "Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "3b6f3bf7a83bb53ab5fe6d43a68f980e9143742fa3604f1f896c548c917da935"
     },
     {
       "id": 362,

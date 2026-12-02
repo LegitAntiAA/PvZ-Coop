@@ -215,9 +215,11 @@ bool CurrentMovingActor(Board* board, const Plant* moving)
 }
 bool CurrentSourceExistingPlant41(Board*board,const Plant*p)
 {
- const auto*d=GetNativePlantData(p);PlacementLayer layer;
- return board&&p&&d&&Host(board)&&board->mApp->mBoard==board&&FusionUsesSource41Plant(d->kind)&&
-  NativeSourcePlantDamage41WorldSupported(board)&&LayerForKind(d->kind,layer)&&CurrentLayerActor(board,p,layer);
+ const auto*d=GetNativePlantData(p);NativePlant41Key key;
+ return board&&p&&d&&board->mApp&&Host(board)&&board->mApp->mBoard==board&&
+  p->mBoard==board&&p->mApp==board->mApp&&!p->mDead&&!p->mNetGhost&&p->mIsOnBoard&&
+  FusionUsesSource41Plant(d->kind)&&NativeSourcePlantDamage41WorldSupported(board)&&
+  NativeSourcePlantListed41(p)&&TryBindNativePlant41(p,key)&&ResolveNativeAttributePlant41(key)==p;
 }
 bool PresentAllowsCell(Board* board,int column,int row,const Plant* moving)
 {
@@ -253,7 +255,7 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         (board->mPlantRow[row]!=PLANTROW_NORMAL&&board->mPlantRow[row]!=PLANTROW_POOL) ||
         (board->GetGridSquareTypeAt(column,row) != GRIDSQUARE_GRASS && board->GetGridSquareTypeAt(column,row) != GRIDSQUARE_POOL) ||
         (!IsFusionSource41FlyingKind(incoming)&&
-            (board->GetGraveStoneAt(column,row) || board->GetCraterAt(column,row) || board->GetScaryPotAt(column,row))) ||
+            ((board->GetGraveStoneAt(column,row)&&!(FusionUsesSource41Plant(incoming)&&SourceGrave41Kind(incoming))) || board->GetCraterAt(column,row) || board->GetScaryPotAt(column,row))) ||
         board->IsIceAt(column,row) || !LayerForKind(incoming,incomingLayer) ||
         (moving && ((!IsFusionSource41FlyingKind(incoming)&&board->GetLadderAt(column,row)) || (sourceExisting41?!CurrentSourceExistingPlant41(board,moving):!CurrentMovingActor(board,moving)) || GetNativePlantData(moving)->kind != incoming ||
             (moving->mPlantCol == column && moving->mRow == row)))) return false;
@@ -821,49 +823,6 @@ Plant* TryPlaceNativeFusionPlant(Board* board,int column,int row,const NativePla
     uint16_t expectedTargetId,int requestingSlot,uint32_t expectedTargetToken,Plant*movingSource)
 {return PlaceNativeFusionPlantInternal41(board,column,row,incoming,expectedTargetId,requestingSlot,expectedTargetToken,movingSource,false);}
 
-NativeSourceExistingPlacement41Result ProbeNativeSourceExistingPlacement41(const Plant*p,int column,int row)
-{
- if(!p||!CurrentSourceExistingPlant41(p->mBoard,p))return NativeSourceExistingPlacement41Result::Unavailable;
- auto*b=p->mBoard;auto*c=GetNativeContext(b);
- if(!SourceExistingOnMove41Supported(GetNativePlantData(p)->kind))return NativeSourceExistingPlacement41Result::Unavailable;
- bool flying=false,pumpkin=false,pot=false,lily=false;
- if(!GetNativeRemaining269PlantTags(p,flying,pumpkin,pot,lily))return NativeSourceExistingPlacement41Result::Unavailable;
- // SetPlant's existing-lily/1169 cover recursion passes isFreeSet=true,
- // withEffect=true. It requires a separate exact recursive admission.
- if(lily&&GetNativePlantData(p)->kind!=1169){PlantsOnLawn cell;b->GetPlantsOnLawn(p->mPlantCol,p->mRow,&cell);
-  if(const auto*d=GetNativePlantData(cell.mPumpkinPlant);d&&d->kind==1169)return NativeSourceExistingPlacement41Result::Unavailable;}
- if(!c||b->mPaused||b->mApp->mGameScene!=SCENE_PLAYING||c->selection.State().phase!=FusionBankPhase::Playing)return NativeSourceExistingPlacement41Result::Unavailable;
- // Source SetPlant rejects coordinate bounds before grid/recipe callbacks.
- if(column<0||column>=b->GetColumnCount()||row<0||row>=GetNativeFusionRowCount(b))return NativeSourceExistingPlacement41Result::Rejected;
- PlacementPlan plan;
- // A missing/unadmitted terrain, layer, recipe or callback is NOT proof that
- // source CheckBox/CheckMix returned null. Preserve that boundary explicitly.
- if(!MakePlacementPlan(b,column,row,GetNativePlantData(p)->kind,plan,p,true,true))return NativeSourceExistingPlacement41Result::Unavailable;
- if(plan.parent){
-  if(!FusionUsesSource41Plant(plan.kind)||!EnsureNativePlantVisuals(b,plan.kind)||b->mPlants.mSize>=b->mPlants.mMaxSize)return NativeSourceExistingPlacement41Result::Unavailable;
- }
- return NativeSourceExistingPlacement41Result::Ready;
-}
-NativeSourceExistingPlacement41Result SetNativeSourceExistingPlacement41(Plant*p,int column,int row,Plant*&result)
-{
- result=nullptr;const auto state=ProbeNativeSourceExistingPlacement41(p,column,row);if(state!=NativeSourceExistingPlacement41Result::Ready)return state;
- NativePlant41Key key;if(!TryBindNativePlant41(p,key))return NativeSourceExistingPlacement41Result::Unavailable;
- auto*b=p->mBoard;const int oldColumn=p->mPlantCol;const auto incoming=*GetNativePlantData(p);PlacementPlan plan;
- if(!MakePlacementPlan(b,column,row,incoming.kind,plan,p,true,true))return NativeSourceExistingPlacement41Result::Unavailable;
- const auto*parent=GetNativePlantData(plan.parent);const uint16_t target=parent?plan.parent->mNetId:0;const uint32_t token=parent?parent->instanceToken:0;
- result=PlaceNativeFusionPlantInternal41(b,column,row,incoming,target,-1,token,p,true);
- if(!result)return NativeSourceExistingPlacement41Result::Unavailable;
- const auto sameWorld=[&](){const auto*c=key.app->mBoard==key.board?GetNativeContext(key.board):nullptr;return c&&c->epoch==key.epoch&&c->lifetimeSerial==key.lifetimeSerial;};
- if(!sameWorld()){result=nullptr;return NativeSourceExistingPlacement41Result::Placed;}
- NativePlant41Key resultKey;if(!TryBindNativePlant41(result,resultKey)){result=nullptr;return NativeSourceExistingPlacement41Result::Placed;}
- if(auto*retained=ResolveNativeAttributePlant41(key)){
-  if(retained!=result)retained->Die(2); // Source successful CheckMix consumes existing targetPlant.
-  else{NativeCompanions269PlantMoved(retained);if((retained=ResolveNativeAttributePlant41(key)))NativeLaserConnections269PlantMoved(retained,oldColumn);}
- }
- result=sameWorld()?ResolveNativeAttributePlant41(resultKey):nullptr;
- return NativeSourceExistingPlacement41Result::Placed;
-}
-
 bool CanCreateNativeSourceFreeSet41(Board*board,uint16_t kind,std::size_t count)
 {
  auto*c=GetNativeContext(board);
@@ -891,6 +850,7 @@ Plant* TryCreateNativeSourceFreeSet41(Board*board,int column,int row,uint16_t ki
 }
 
 #include "FusionNativeSourceSetPlant41.inc"
+#include "FusionNativeSourceExistingSetPlant41.inc"
 
 Plant* TrySpawnNativeFusionPlant(Board* board, int column, int row,
     const NativePlantData& incomingProvenance)

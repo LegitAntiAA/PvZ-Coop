@@ -485,6 +485,14 @@
       "sourceFieldsSha256": "883bb3152b3bc4a1e659d5b6d547f0cacf2257955778f126997f5ec396f92958"
     },
     {
+      "id": 239,
+      "name": "Могилоед",
+      "introduce": "Несмотря на устрашающую внешность, Могилоед хочет, чтобы все знали: он любит котят, а в свободное время помогает местному центру реабилитации зомби. «Так и надо поступать», — говорит он.",
+      "info": "Посадите Могилоеда на могилу, чтобы убрать её.\n\nУничтожает надгробие примерно за 5 с. Если могилы под ним нет, возвращается в виде пакетика семян.",
+      "cost": "Стоимость: 75.\nПерезарядка: 7,5 с.",
+      "sourceFieldsSha256": "1ef3a95013ced89648315d98ad2da3a76d54fc9e3c3c44ec0ad9a1ccf47a4ca6"
+    },
+    {
       "id": 240,
       "name": "Obsidian Barley",
       "info": "Obsidian Barley is a sleek, obsidian-like version of Barley that periodically transforms into a random Odyssey plant.\n\n<color=#4A2900>Usage Conditions: Replaces Barley in Odyssey: Adventure</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Transforms into a random Ultimate plant every 30s (excluding Avarice-shroom)</color>",
@@ -707,6 +715,14 @@
       "info": "По команде из меню улучшений выпускает мощный пробивающий дым вдоль ряда. После выстрела отдыхает 60 секунд.\n\n<color=black>Прочность: </color><color=#8B0000>300</color>\n<color=black>Урон / интервал: </color><color=#8B0000>1000 / 60,0 с</color>\n<color=black>Улучшения:</color>\nБазовое: урон +50%.\nA: урон +200%.\nB: восстановление быстрее на 100%.",
       "cost": "Цена: <color=#8B0000>500</color>\nПерезарядка: <color=#8B0000>50,0 с</color>\n",
       "sourceFieldsSha256": "becfd023aff2be96c417b8eab10e85a26cf50f983b75a081cb301550fa3ab328"
+    },
+    {
+      "id": 361,
+      "name": "Могилоед (TD)",
+      "introduce": "Несмотря на устрашающую внешность, Могилоед хочет, чтобы все знали: он любит котят, а в свободное время помогает местному центру реабилитации зомби. «Так и надо поступать», — говорит он.",
+      "info": "В исходном режиме TD убирает статуи.\n\n• Статуи блокируют прямые снаряды растений и имеют по 1000 прочности.\n• Получают урон только от снарядов и Могилоедов.\n• Статуя подсолнуха при уничтожении даёт 100 солнц, статуя солнцегриба — 50.",
+      "cost": "Стоимость: 0.\nПерезарядка: 50 с.",
+      "sourceFieldsSha256": "3b6f3bf7a83bb53ab5fe6d43a68f980e9143742fa3604f1f896c548c917da935"
     },
     {
       "id": 362,

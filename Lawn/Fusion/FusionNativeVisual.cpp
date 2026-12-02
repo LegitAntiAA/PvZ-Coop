@@ -324,6 +324,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{361,"plant-source41-361","portrait-source41-361",true},
+PlantPackage{239,"plant-source41-239","portrait-source41-239",true},
 PlantPackage{1420,"plant-source41-1420","portrait-source41-1420",true},
 PlantPackage{979,"plant-source41-979","portrait-source41-979",true},
 PlantPackage{312,"plant-source41-312","portrait-source41-312"},
