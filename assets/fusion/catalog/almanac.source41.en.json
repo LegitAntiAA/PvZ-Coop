@@ -2293,6 +2293,14 @@
       "sourceFieldsSha256": "d6f070bd3ce97e848077c0d17b35b57b1f5c8699f326a4379b7d0bd4a492014b"
     },
     {
+      "id": 1210,
+      "name": "Portal-pult",
+      "introduce": "<align=left><color=black>\"You've seen Interstellar, right?\" Portal-pult often brings up his favorite sci-fi movie. \"The male protagonist drives into a cornfield at the beginning and then pilots a spaceship into a black hole at the end. There must be some connection between the two!\" Portal-pult insists.</color>",
+      "info": "Portal-pult has a chance to throw a special projectile that generates a mini black hole.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Has a 25% chance to throw a neutron butter with 100 damage, which generates a mini black hole when it hits. The mini black hole massively slows zombies down and explodes after 2 seconds, causing 100 damage and reducing the countdown of zombies with the chronoshift effect by 30s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Kernel Morph</color>\n",
+      "sourceFieldsSha256": "6a627647dff7fe1914cf2beb5e65e0d0a4da8ff4376df584d29fba276ab700a4"
+    },
+    {
       "id": 1211,
       "name": "Bolt-pult",
       "info": "Bolt-pult throws Iron kernels or Iron butter that is miraculously effective against Type 1 armor.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Has a 25% chance to throw an Iron butter with 100 damage, which stuns the target for 4 seconds and removes their Type 1 armor instantly.</color>",

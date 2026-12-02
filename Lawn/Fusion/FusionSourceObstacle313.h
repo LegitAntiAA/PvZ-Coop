@@ -16,6 +16,7 @@ struct FusionSourceObstacle313View
     int jackboxPlantDamage41=0,jackboxZombieDamage41=0;
     int kirovDamage41=0,kirovPlantDamageType41=0; //0damage=legacy; new real KirovBomb captures source fields.
     bool drownSource41=false,drownFree41=false,drownCold41=false;int drownDamageAdder41=0;
+    bool drownHorizontal41=false; // Actual DrownProjectile.horizontal+0x70, independent of free/big/cold.
     bool spiderSubmarine311=false;
     uint8_t variant=0;uint16_t hitCount=0;
     bool drownLongFlash=false; // Big Drown:5s warning vs .3s bullet flash, origin below.
@@ -31,6 +32,7 @@ inline bool FusionSourceObstacle313ControllerValid(const FusionSourceObstacle313
     if(d.kind==FusionSourceObstacle313Kind::JackboxBomb){if(d.jackboxPlantDamage41!=500||d.jackboxZombieDamage41!=1800)return false;}else if(d.jackboxPlantDamage41||d.jackboxZombieDamage41)return false;
     if(d.kirovDamage41&&(d.kind!=FusionSourceObstacle313Kind::KirovBomb||d.variant||(d.kirovDamage41!=300&&d.kirovDamage41!=500)||(d.kirovPlantDamageType41!=0&&d.kirovPlantDamageType41!=16)))return false;
     if(!d.kirovDamage41&&d.kirovPlantDamageType41)return false;
+    if(d.drownHorizontal41&&d.kind!=FusionSourceObstacle313Kind::DrownWeapon)return false;
     if(d.spiderSubmarine311&&(d.kind!=FusionSourceObstacle313Kind::SpiderWeapon||d.fromHypno))return false;
     if((d.drownSource41||d.drownDamageAdder41)&&(d.kind!=FusionSourceObstacle313Kind::DrownWeapon||d.variant>1||!d.drownSource41))return false;
     if(d.drownCold41&&(!d.drownSource41||d.kind!=FusionSourceObstacle313Kind::DrownWeapon||d.variant||d.drownFree41||d.drownDamageAdder41))return false;
@@ -73,6 +75,7 @@ struct FusionSourceObstacle313Spawn
     int jackboxPlantDamage41=0,jackboxZombieDamage41=0;float jackboxVelocityX41=0,jackboxVelocityY41=0;
     int kirovDamage41=0,kirovPlantDamageType41=0;
     bool drownSource41=false,drownFree41=false,drownCold41=false;int drownDamageAdder41=0;
+    bool drownHorizontal41=false; // Actual DrownProjectile.horizontal+0x70, independent of free/big/cold.
     bool spiderSubmarine311=false;
     uint8_t variant=0; // SuperBall0=43/1=212; Machine/BossBall0=fire/1=ice.
     uint8_t squashColumn=0;bool squashFire=false; // Genuine selected cell + prefab/cold birth input.

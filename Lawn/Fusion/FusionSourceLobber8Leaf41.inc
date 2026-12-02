@@ -1,6 +1,6 @@
 namespace {
 bool Lobber8Leaf41Kind(uint16_t kind)
-{return kind==186||kind==196||kind==197||kind==200||kind==203||kind==242||kind==260;}
+{return kind==120||kind==186||kind==196||kind==197||kind==200||kind==203||kind==242||kind==260;}
 bool Lobber8LeafReady41(LobberOps41&n)
 {
  if(!n.Playing()||!NativeSourceDamage41WorldSupported(n.board)||!EnsureWideLobberEffects41(n.board,n.kind))return false;
@@ -132,6 +132,7 @@ bool Lobber8Leaf41Impact(Projectile*p,Zombie*z)
  if(!p||p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!IsNativeGeneratedLobber41(p)||GetNativeProjectileData(p)->hitLatched)return true;
  LobberOps41 n(p,z);
  struct Rearm {const LobberOps41&n;~Rearm(){if(auto*p=n.P())if(auto*d=GetNativeProjectileData(p))d->hitLatched=false;}} rearm{n};
+ if(n.kind==120)return PortalCorn120Impact41(n);
  if(n.kind==200)return Lobber8Ice200_41(n);if(n.kind==242)return Lobber8Three242_41(n);
  if(n.kind==260)return Lobber8Portal260_41(n);if(n.kind==203)return Lobber8SquashCabbage203_41(n);return Lobber8Squash41(n);
 }

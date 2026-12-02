@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "NativeSpecialZombie269.h"
 #include "FusionNativeSourceDirect362.h"
 #include "FusionMiasmaCollision41.h"
@@ -82,7 +83,7 @@ bool Factor(Zombie* z,float& factor)
 {
     const auto* garlic=GetNativeZombieGarlicData(z);
     // Both paper classes inherit ordinary Zombie.MoveUpdate status factors.
-    if(!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
+    if(!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
         garlic&&FusionGarlicStopsWalking(*garlic),factor))return false;
     factor*=GetNativeWater268GrapSpeedFactor(z);return true;
 }
@@ -690,7 +691,7 @@ bool UpdateNativeSpecialZombie269VehicleAnimation(Zombie* z)
     auto* body=Body(z);const auto* d=GetNativeSourceZombieData(z);SpecialZombie269PaperClip clip;float factor=0;
     if(!body||body->mFrameCount<=0||!TryGetSpecialZombie269VehicleClip(d->kind,z->mFlatTires,clip,d->health<float(z->mBodyMaxHealth)/3))return true;
     if(d->kind==313){const auto p=d->submarinePhase313;clip={p==1?"rise":p==2?"raised":p==3?"sub":"move",p==0?1.0166667f:2.f,p==1||p==3?2.f:p==2?1.f:.5f};}
-    if(!TryGetFusionZombieStatusSpeedFactor(0,FusionSubmarine343Kind(d->kind)&&z->mChilledCounter>0,FusionSubmarine343Kind(d->kind)&&z->mIceTrapCounter>0,
+    if(!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,FusionSubmarine343Kind(d->kind)&&z->mChilledCounter>0,FusionSubmarine343Kind(d->kind)&&z->mIceTrapCounter>0,
         z->mButteredCounter>0,false,factor))return true;
     factor*=GetNativeWater268GrapSpeedFactor(z);
     z->mOriginalAnimRate=body->mFrameCount*clip.speed*d->originSpeed*factor*((d->kind==312||d->kind==314)?2.f:1.f)/clip.duration;body->mAnimRate=z->mOriginalAnimRate;

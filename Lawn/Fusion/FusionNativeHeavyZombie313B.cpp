@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeBossBungee366.h"
@@ -45,7 +46,7 @@ void Pogo(NativeHeavyZombie313BState& s,const FusionPogo313BView& p){s.status=p.
 bool Speed(Zombie* z,float& speed)
 {
  const auto* d=GetNativeSourceZombieData(z);const auto* g=GetNativeZombieGarlicData(z);
- if(!d||!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,g&&FusionGarlicStopsWalking(*g)&&!NativeSourceDeathIgnoresGarlic313(z),speed))return false;
+ if(!d||!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,g&&FusionGarlicStopsWalking(*g)&&!NativeSourceDeathIgnoresGarlic313(z),speed))return false;
  speed=NativeSourcePortaled41(z)?0:speed*d->originSpeed*GetNativeWater268GrapSpeedFactor(z);return std::isfinite(speed);
 }
 bool Touches(const Plant* p,float x,float y,float w,float height)

@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeQuickJackson367.h"
 #include "FusionNativeNightZombie291Bridge.h"
 #include "FusionNativeZombies.h"
@@ -25,7 +26,7 @@ bool InitializeNativeQuickJackson367Presentation(Zombie* z){return !Typed(z)||(H
 bool FinishNativeQuickJackson367MoonWalk(Zombie* z){if(!Typed(z))return true;if(!Host(z)||(!FusionUsesSource41Zombie(207)&&!SetNativeSourceZombieEmission360(z,"Trail_1/Trail_1",false)))return false;z->mVelX=0;return true;}
 bool StepNativeQuickJackson367Position(Zombie* z,bool& stop){stop=false;if(!Typed(z))return true;if(!Host(z))return false;
  const auto* d=GetNativeSourceZombieData(z);const auto* row=GetNativeZombieGarlicData(z);float factor=0,delta=0,x=0,y=0;
- if(!d||!TryGetFusionZombieStatusSpeedFactor(d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,row&&FusionGarlicStopsWalking(*row),factor)||
+ if(!d||!TryGetNativeSourceZombieStatusSpeedFactor41(z,d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,row&&FusionGarlicStopsWalking(*row),factor)||
   !FusionQuickJackson367Motion(d->originSpeed*factor*GetNativeWater268GrapSpeedFactor(z),.01f,delta)||!NativeSourcePoint313(z,"axis",x,y)||!SetNativeSourceAxis313(z,x+delta,y))return false;
  // Source PositionUpdate tests the ACTUAL Shadow after its extra root move.
  if(!NativeSourcePoint313(z,"Shadow",x,y))return false;stop=x<0;return true;}

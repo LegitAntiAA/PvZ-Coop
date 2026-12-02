@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeDryGround353.h"
@@ -294,7 +295,7 @@ bool Input(Zombie* z,NativeJackbox300Input& out)
 {
     const auto* d=GetNativeSourceZombieData(z);auto* s=EditNativeJackbox309(z);const auto* garlic=GetNativeZombieGarlicData(z);
     float factor=0;
-    if(!Authority(z)||!d||!s||!TryGetFusionZombieStatusSpeedFactor(d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,
+    if(!Authority(z)||!d||!s||!TryGetNativeSourceZombieStatusSpeedFactor41(z,d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,
         z->mButteredCounter>0,garlic&&FusionGarlicStopsWalking(*garlic),factor))return false;
     NativeJackbox300Input value;value.sourceSpeed=value.animatorSpeed=d->originSpeed*factor*GetNativeWater268GrapSpeedFactor(z);
     value.sourcePlaying=Playing(z);value.beforeDying=d->beforeDying;

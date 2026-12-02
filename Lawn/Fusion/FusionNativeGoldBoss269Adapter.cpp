@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "../ModText.h"
 #include "FusionNativeGoldBoss269Adapter.h"
@@ -45,7 +46,7 @@ bool Live(const Zombie* z){return z&&Host(z->mBoard)&&!z->mNetGhost&&!z->mDead&&
 Reanimation* Body(const Zombie* z){return z?z->mApp->ReanimationTryToGet(z->mBodyReanimID):nullptr;}
 Reanimation* Head(const Zombie* z,bool aimed){return z?z->mApp->ReanimationTryToGet(aimed?z->mBossFireBallReanimID:z->mSpecialHeadReanimID):nullptr;}
 float Factor(Zombie* z)
-{float factor=1;const auto* garlic=GetNativeZombieGarlicData(z);TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,garlic&&FusionGarlicStopsWalking(*garlic),factor);return factor*GetNativeWater268GrapSpeedFactor(z);}
+{float factor=1;const auto* garlic=GetNativeZombieGarlicData(z);TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,garlic&&FusionGarlicStopsWalking(*garlic),factor);return factor*GetNativeWater268GrapSpeedFactor(z);}
 bool AddClock(Zombie* z,bool aimed)
 {
  if(Head(z,aimed))return true;auto* body=Body(z);if(!body||!body->TrackExists("anim_head1"))return false;

@@ -275,18 +275,20 @@ int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
 {if(family==NativeWorldRemainder269Family::LourFly)return type==0?0:-1;
  if(family==NativeWorldRemainder269Family::ConnectPortal41)return type==0?48:type==1?49:-1;
  if(family==NativeWorldRemainder269Family::LittleCabbageSquash41)return type==0?51:-1;
+ if(family==NativeWorldRemainder269Family::PortalCornBlackHole41)return type==0?52:-1;
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
  switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;case 6:return 50;default:return -1;}}
 const char* WorldAuxPackage(int key)
 {switch(key){case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
-  case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";case 50:return "aux-source41-doomstar6";case 51:return "aux-source41-little-cabbage-squash";default:return nullptr;}}
+  case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";case 50:return "aux-source41-doomstar6";case 51:return "aux-source41-little-cabbage-squash";case 52:return "aux-source41-portal-corn-black-hole";default:return nullptr;}}
 const char* WorldAuxSource(int key)
 {switch(key){case 0:return "Resources/plants/cattailplant/cattaillour/CattailLour_fly.prefab";
  case 10:return "Resources/items/BigStar.prefab";case 11:return "Resources/items/BigSuperStar.prefab";
  case 12:return "Resources/items/BigUltimateStar.prefab";case 47:return "Resources/items/SolarStar.prefab";
  case 48:return "Resources/plants/doomshroom/ultimateicedoom/portal/Portal.prefab";
   case 49:return "Resources/plants/doomshroom/ultimateicedoom/portal/PortalBall.prefab";case 50:return "Resources/items/DoomStar.prefab";
-  case 51:return "Resources/plants/melonpult/squashmelon/squashcabbage/littlesquash/LittleCabbageSquash.prefab";default:return nullptr;}}
+  case 51:return "Resources/plants/melonpult/squashmelon/squashcabbage/littlesquash/LittleCabbageSquash.prefab";
+  case 52:return "Resources/particle/anim/blackhole/BlackHole.prefab";default:return nullptr;}}
 int CompanionVisualKey(FusionCompanion269Family family,bool smallVariant)
 {
     if(family==FusionCompanion269Family::CherryLittleFly)return smallVariant?3:2;
@@ -311,6 +313,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1210,"plant-source41-1210","portrait-source41-1210"},
 PlantPackage{1318,"plant-source41-1318","portrait-source41-1318"},
 PlantPackage{1491,"plant-source41-1491","portrait-source41-1491"},
 PlantPackage{1378,"plant-source41-1378","portrait-source41-1378"},
@@ -878,6 +881,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{120,"projectile-source41-120","idle",0.0f},
 ProjectilePackage{260,"projectile-source41-260","idle",0.0f},
 ProjectilePackage{203,"projectile-source41-203","idle",0.0f},
 ProjectilePackage{242,"projectile-source41-242","idle",0.0f},
@@ -2086,7 +2090,8 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
    if((key==0||key==48||key==51)&&!proof.empty())throw std::runtime_error("unexpected source AUX particle component");
   if(key==49&&proof.size()!=4)throw std::runtime_error("source PortalBall particle component count differs");
   if(key==50&&proof.size()!=2)throw std::runtime_error("source DoomStar particle component count differs");
-   if(key!=0&&key!=48&&key!=49&&key!=50&&key!=51)
+   if(key==52&&proof.size()!=2)throw std::runtime_error("source BlackHole particle component count differs");
+    if(key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52)
   {
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
@@ -2100,7 +2105,15 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
        layers.size()!=2||layers.at(1).at("blendingMode")!=1||layers.at(1).at("defaultWeight")!=1.f)throw std::runtime_error("source LittleCabbage controller differs");
     for(const auto& state:controller.at("states"))if(!state.at("speedParameterActive").get<bool>()||state.at("speedParameter")!="Speed")throw std::runtime_error("source LittleCabbage Speed parameter differs");
    }
-   else if(!model->IsStatic())throw std::runtime_error("source world AUX unexpectedly has an Animator");
+   else if(key==52){
+    const auto& layers=source.at("controller").at("layers");
+    if(model->IsStatic()||model->GetStateLayer("larger")!=0||model->GetStateLayer("die")!=0||model->GetStateLayer("rotate")!=1||
+       model->GetStateSpeed("larger",0)!=1.f||model->GetStateSpeed("die",0)!=1.f||model->GetStateSpeed("rotate",1)!=1.f||
+       std::abs(model->GetStateDurationSeconds("larger",1)-2.f)>1e-5f||std::abs(model->GetStateDurationSeconds("die",1)-.5f)>1e-5f||
+       std::abs(model->GetStateDurationSeconds("rotate",1)-1.f)>1e-5f||layers.size()!=2||layers.at(1).at("blendingMode")!=1||layers.at(1).at("defaultWeight")!=1.f)
+       throw std::runtime_error("source BlackHole controller differs");
+   }
+    else if(!model->IsStatic())throw std::runtime_error("source world AUX unexpectedly has an Animator");
   float x=0,y=0;if(key==0&&!model->TryGetNodeOffset("Pos",x,y,nullptr,0))throw std::runtime_error("LourFly sourcePos node missing");
   if(key==48)for(const char* node:{"In","Out"})if(!model->TryGetNodeOffset(node,x,y,"enter",0))throw std::runtime_error("ConnectPortal endpoint missing");
   if(key==49&&!model->TryGetNodeOffset("Sprite",x,y,nullptr,0))throw std::runtime_error("PortalBall Sprite node missing");
@@ -2116,6 +2129,14 @@ bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
  if(state->family==NativeWorldRemainder269Family::Radiation41)return true;
  if(state->family==NativeWorldRemainder269Family::WinterCloud41)return true; // Actual pure PS198/199; gameplay remains a real AUX, no fallback sprite.
  if(state->family==NativeWorldRemainder269Family::SquashResidue41)return true; // Flattened own186 Sprite clone deferred; retain its real timed59 callback.
+  if(state->family==NativeWorldRemainder269Family::PortalCornBlackHole41){
+   if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(52);if(found==mImpl->worldAux.end())return true;
+   auto options=CompanionOptions(p);const float age=p->mProjectileAge*.01f;
+   options.extraStates={{"rotate",age,1,1.f}};
+   const bool dying=p->mProjectileAge>kSourcePortalCornHole41DieAfterAge;const float elapsed=dying?(p->mProjectileAge-kSourcePortalCornHole41DieAfterAge)*.01f:age;
+   if(dying&&elapsed<.25f)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{"larger",age,elapsed/.25f};
+   found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+p->mPosZ+20-p->mY,1,dying?"die":"larger",elapsed,nullptr,-1,1,&options);return true;
+  }
   if(state->family==NativeWorldRemainder269Family::LittleCabbageSquash41){
    if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(51);if(found==mImpl->worldAux.end())return true;
    auto options=CompanionOptions(p);const float speed=state->littleCabbage41.speed,elapsed=p->mProjectileAge*.01f;
@@ -2171,7 +2192,7 @@ bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node
 bool GetNativeSourceLittleCabbage41NodePoint(const Projectile* p,const char* node,float clipSeconds,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetSourceLittleCabbage41NodePoint(p,node,clipSeconds,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {

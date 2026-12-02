@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeWaterZombie313.h"
 #include "FusionNativeSourceDirect362.h"
@@ -53,8 +54,8 @@ bool Factor(Zombie* z,float& out)
  const auto* d=GetNativeSourceZombieData(z);const auto* g=GetNativeZombieGarlicData(z);
  if(!d)return false;
  if(NativeSourcePortaled41(z)){out=0;return true;}
- if(d->kind==16)return TryGetFusionZombieStatusSpeedFactor(0,false,false,z->mButteredCounter>0,false,out);
- if(!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
+ if(d->kind==16)return TryGetNativeSourceZombieStatusSpeedFactor41(z,0,false,false,z->mButteredCounter>0,false,out);
+ if(!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
     g&&FusionGarlicStopsWalking(*g)&&!NativeSourceDeathIgnoresGarlic313(z),out))return false;
  out*=GetNativeWater268GrapSpeedFactor(z);return std::isfinite(out);
 }

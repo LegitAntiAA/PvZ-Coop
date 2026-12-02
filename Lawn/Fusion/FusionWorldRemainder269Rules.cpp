@@ -44,6 +44,10 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
     if(s.sourceSniperMeteorite41){if(s.family!=NativeWorldRemainder269Family::Meteorite||s.type!=0||s.sun||s.sourceMeteoriteFromType41!=1429||s.parentDamage<0||s.parentDamage>(std::numeric_limits<int>::max)()/18)return false;}
     else if(s.sourceMeteoriteFromType41!=-1)return false;
+    if(!SourcePortalCornHole41Valid(s.portalCornHole41))return false;
+    if(s.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
+        return s.portalCornHole41.ready&&s.ageTicks<=kSourcePortalCornHole41DamageAge&&!s.parent.id&&!s.parent.token&&!s.targetX&&!s.targetY&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&!s.type&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41)&&!s.squashResidue41.ready&&SourceSquashResidue41Valid(s.squashResidue41)&&SourceLittleCabbage41Fresh(s.littleCabbage41);
+    if(!SourcePortalCornHole41Fresh(s.portalCornHole41))return false;
     if(!SourceLittleCabbage41Valid(s.littleCabbage41))return false;
     if(s.family==NativeWorldRemainder269Family::LittleCabbageSquash41)
         return s.ageTicks<=kSourceLittleCabbage41MaxAge&&s.littleCabbage41.ready&&!s.parent.id&&!s.parent.token&&!s.targetX&&!s.targetY&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&!s.type&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41)&&!s.squashResidue41.ready&&SourceSquashResidue41Valid(s.squashResidue41);

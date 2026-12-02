@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeShooterTiming.h"
 #include "../Net/NetPresentation.h"
 #include "FusionNativePlantDamage.h"
@@ -315,7 +316,7 @@ float SourceSpeed(Zombie* z)
     if(const auto* source=GetNativeSourceZombieData(z))
     {
         float factor=1;const auto* garlic=GetNativeZombieGarlicData(z);
-        if(TryGetFusionZombieStatusSpeedFactor(source->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,garlic&&FusionGarlicStopsWalking(*garlic),factor))return source->originSpeed*factor;
+        if(TryGetNativeSourceZombieStatusSpeedFactor41(z,source->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,garlic&&FusionGarlicStopsWalking(*garlic),factor))return source->originSpeed*factor;
         return 0;
     }
     // Classic controls have no Unity originSpeed; their native status factor is

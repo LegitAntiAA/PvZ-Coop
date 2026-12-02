@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeWaterShoot343.h"
 #include "FusionNativeNextZombie343State.h"
 #include "FusionNativeSourceGraph313.h"
@@ -34,7 +35,7 @@ void Failed(Board* b,const char* why)
 bool Params(Zombie* z,FusionSourceGraph313Parameters& p)
 {
  const auto* d=GetNativeSourceZombieData(z);const auto* garlic=GetNativeZombieGarlicData(z);float factor=0;
- if(!d||!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
+ if(!d||!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
     garlic&&FusionGarlicStopsWalking(*garlic),factor))return false;
  p.speed=d->originSpeed*factor*GetNativeWater268GrapSpeedFactor(z);return std::isfinite(p.speed)&&p.speed>=0;
 }

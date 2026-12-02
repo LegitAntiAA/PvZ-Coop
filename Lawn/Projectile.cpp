@@ -1973,6 +1973,7 @@ void Projectile::DrawShadow(Graphics* g)
 //0x46EB20
 void Projectile::Die()
 {
+    LawnFusion::NativeSourcePortalCornHoleRemoving41(this);
     LawnFusion::NativeSourceObstacle313Removing(this);
 	LawnFusion::NativeCompanion269Removing(this,true);
     LawnFusion::NativeRemainingLeaves269ProjectileRemoving(this);

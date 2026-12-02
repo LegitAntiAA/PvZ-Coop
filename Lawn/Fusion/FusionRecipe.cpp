@@ -804,6 +804,7 @@ const FusionRecipe kRecipes[] =
     {1189, 1027, 1039}, // IceNut + TallNut -> TallIceNut
     {1193, 1070, 1071}, // Fusion4.1 source acquisition
     {1194, 1090, 907}, // Fusion4.1 source acquisition
+    {1209, 214, 1210}, // Fusion4.1 source acquisition
     {1209, 224, 1211}, // Fusion4.1 source acquisition
     {1213, 212, 1242}, // Fusion4.1 source acquisition
     {1213, 214, 1214}, // Fusion4.1 source acquisition

@@ -3,6 +3,7 @@
 #include "FusionSourceWinterMelon41Rules.h"
 #include "FusionSourceSquashResidue41Rules.h"
 #include "FusionSourceLittleCabbage41Rules.h"
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeSourceClock313.h"
 #include "../GridItem.h"
@@ -51,6 +52,7 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==120)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::PortalCornBlackHole41,0);
  if(k==203)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::LittleCabbageSquash41,0);
  if(k==260)return EnsureNativeSourceEffect269(b,97);
  if(k==186)return PrepareNativeGeneratedLobber41(b,59);
@@ -386,6 +388,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourceWinterMelon176_41.inc"
 #include "FusionSourceSquashResidue41.inc"
 #include "FusionSourceLittleCabbage41.inc"
+#include "FusionSourcePortalCornHole41.inc"
 #include "FusionSourceLobber8Leaf41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {

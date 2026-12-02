@@ -93,7 +93,7 @@ template<class IO>void Fields(IO& io,FusionBoss361View& v){FieldsBoss361(io,v);}
 
 template<class IO>void Fields(IO& io,FusionSourceObstacle313View& v)
 {
-    io.I32(v.jackboxPlantDamage41);io.I32(v.jackboxZombieDamage41);io.I32(v.kirovDamage41);io.I32(v.kirovPlantDamageType41);io.Bool(v.drownSource41);io.Bool(v.drownFree41);io.Bool(v.drownCold41);io.I32(v.drownDamageAdder41);
+    io.I32(v.jackboxPlantDamage41);io.I32(v.jackboxZombieDamage41);io.I32(v.kirovDamage41);io.I32(v.kirovPlantDamageType41);io.Bool(v.drownSource41);io.Bool(v.drownFree41);io.Bool(v.drownCold41);io.Bool(v.drownHorizontal41);io.I32(v.drownDamageAdder41);
     uint8_t kind=uint8_t(v.kind);io.U8(kind);v.kind=FusionSourceObstacle313Kind(kind);
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U16(v.targetPlantId);io.U32(v.ownerToken);io.U32(v.targetPlantToken);
     io.Bool(v.landed);io.Bool(v.hit);io.Bool(v.fromHypno);io.Bool(v.exploded);
@@ -337,7 +337,7 @@ template <typename IO> void Fields(IO& io,FusionTrainingDummy54View& v)
 }
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
-    io.U16(v.kind); io.U32(v.instanceToken); io.F32(v.originSpeed); io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
+    io.U16(v.kind); io.U32(v.instanceToken);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
     auto&timeBomb=v.sourceTimeBomb41;io.Bool(timeBomb.present);io.F32(timeBomb.seconds);io.F32(timeBomb.offsetX);io.F32(timeBomb.offsetY);io.I32(timeBomb.damage);io.I32(timeBomb.report);if(!SourceTimeBomb41Valid(timeBomb)||(timeBomb.report!=-1&&!FusionFindPlant(timeBomb.report)))io.valid=false;
     if(v.sourceBallistaBombs41.size()>65535){io.valid=false;return;}
     uint16_t bombs=uint16_t(v.sourceBallistaBombs41.size());io.U16(bombs);if(!io.valid)return;
@@ -469,6 +469,8 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& residue=v.squashResidue41;io.Bool(residue.ready);io.I32(residue.damage);io.I32(residue.report);io.Bool(residue.melonSputter);if(!SourceSquashResidue41Valid(residue))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::LittleCabbageSquash41)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
+    {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269ShotState& v)
 {Fields(io,v.parent);io.I32(v.ageTicks);}

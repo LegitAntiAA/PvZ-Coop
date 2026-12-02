@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionSourceArmorBroken41Rules.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativePlantDamage.h"
@@ -122,7 +123,7 @@ bool ReadPosition(const Reanimation* body,float duration,FusionZombieClipPositio
 bool SpeedFactor(Zombie* zombie,const NativeSourceZombieData& data,float& factor)
 {
     const auto* garlic=GetNativeZombieGarlicData(zombie);
-    const bool valid=TryGetFusionZombieStatusSpeedFactor(data.kind,zombie->mChilledCounter>0,
+    const bool valid=TryGetNativeSourceZombieStatusSpeedFactor41(zombie,data.kind,zombie->mChilledCounter>0,
         zombie->mIceTrapCounter>0,zombie->mButteredCounter>0,
         garlic && !NativeSourceDeathIgnoresGarlic313(zombie) && FusionGarlicStopsWalking(*garlic),factor);
     if(valid)factor*=NativeSourcePortaled41(zombie)||NativeWater268ZombieCaptured(zombie)?0:GetNativeSourceKelpedSpeed41(zombie);return valid;

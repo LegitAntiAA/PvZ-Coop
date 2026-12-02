@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeNextZombie343State.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
@@ -68,7 +69,7 @@ bool Read(const Reanimation* r,float duration,FusionZombieClipPosition& out)
 bool Factor(Zombie* z,float& factor)
 {
     const auto* garlic=GetNativeZombieGarlicData(z);
-    if(!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
+    if(!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
         garlic&&FusionGarlicStopsWalking(*garlic),factor))return false;
     factor*=GetNativeWater268GrapSpeedFactor(z);return true;
 }

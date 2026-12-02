@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeDryGround353.h"
 #include "FusionNativeNightZombie281.h"
 #include "FusionQuickJackson367Rules.h"
@@ -32,7 +33,7 @@ Reanimation* Body(const Zombie* z)
 bool Factor(Zombie* z,float& value)
 {
  const auto* d=GetNativeSourceZombieData(z);const auto* g=GetNativeZombieGarlicData(z);
- if(!d||!TryGetFusionZombieStatusSpeedFactor(d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
+ if(!d||!TryGetNativeSourceZombieStatusSpeedFactor41(z,d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
    g&&FusionGarlicStopsWalking(*g),value))return false;
  value*=GetNativeWater268GrapSpeedFactor(z);return true;
 }

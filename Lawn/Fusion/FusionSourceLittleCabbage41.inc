@@ -27,7 +27,7 @@ bool LittleCabbageGather41(const LittleCabbageWorld41&w,std::vector<LittleCabbag
 }
 int LittleCabbageColumn41(Board*b,float x)
 {const float sx=float((x-b->GetCellCenterX(0,0))/kFusionBasePixelsX)-4.8f;return sx< -5.6f?0:(std::min)(int((sx+5.6f)/1.35f),b->GetColumnCount()-1);}
-float LittleCabbageBaseline41(Board*b,float x,int row)
+float SourceLobberLandBaseline41(Board*b,float x,int row)
 {
  const float sx=float((x-b->GetCellCenterX(0,0))/kFusionBasePixelsX)-4.8f;
  // Actual Mouse.GetLandY; the native thrower retains its existing planar
@@ -73,7 +73,7 @@ bool LittleCabbageShoot41(const LittleCabbageWorld41&w,unsigned event)
  FusionLobberLaunch launch;launch.spawn={x,y};launch.velocityX=(2.f+RandRangeFloat(-.3f,.3f))*kFusionBasePixelsX*.01;
  launch.velocityY=-(7.f+RandRangeFloat(-.3f,.3f))*GetNativeFusionPixelsY(w.b)*.01;
  launch.accelerationY=state.dy*GetNativeFusionPixelsY(w.b)*.0001;
- (void)EmitNativeSourceLobberCopy41(w.b,p->mRow,LittleCabbageBaseline41(w.b,x,p->mRow),launch,203,state.damage/2,state.report,false,uint8_t(state.small+1));return true;
+ (void)EmitNativeSourceLobberCopy41(w.b,p->mRow,SourceLobberLandBaseline41(w.b,x,p->mRow),launch,203,state.damage/2,state.report,false,uint8_t(state.small+1));return true;
 }
 }
 bool UpdateNativeSourceLittleCabbage41(Projectile*p)

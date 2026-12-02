@@ -44,6 +44,7 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
     // Source203's own visual admission calls this closure. Child203 factories
     // admit their own model separately; recursing into203 here repeats Ensure.
     if(family==NativeWorldRemainder269Family::LittleCabbageSquash41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&LawnNet::NetSourceSound284Ready(b->mApp,74)&&LawnNet::NetSourceSound284Ready(b->mApp,75);
+    if(family==NativeWorldRemainder269Family::PortalCornBlackHole41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&EnsureNativeSourceEffect269(b,11)&&LawnNet::NetSourceSound284Ready(b->mApp,95)&&LawnNet::NetSourceSound284Ready(b->mApp,100)&&LawnNet::NetSourceSound284Ready(b->mApp,40);
     if(family==NativeWorldRemainder269Family::WinterCloud41)return BoardValid(b)&&type==0&&EnsureNativeProjectileVisuals(b,176)&&EnsureNativeLobberEffect41(b,56);
     if(!BoardValid(b)||!EnsureNativeWorldRemainder269AuxVisual(b,family,type))return false;
     if(family==NativeWorldRemainder269Family::LourFly)

@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -102,7 +103,7 @@ bool Facts(Zombie* z,NativeBoss361Facts& f)
  f.input.gameActive=!z->mBoard->mPaused&&CanApplyNativeFusionGameplay(z->mBoard);
  f.input.freezeSpeed=z->mIceTrapCounter?0.f:1.f;
  const auto* garlic=GetNativeZombieGarlicData(z);
- if(!TryGetFusionZombieStatusSpeedFactor(0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
+ if(!TryGetNativeSourceZombieStatusSpeedFactor41(z,0,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,
  garlic&&FusionGarlicStopsWalking(*garlic)&&!NativeSourceDeathIgnoresGarlic313(z),f.mainAnimatorSpeed))return false;
  f.mainAnimatorSpeed*=GetNativeWater268GrapSpeedFactor(z);
  Plant* p=nullptr;while(z->mBoard->mPlants.IterateNext(p))if(!p->mDead&&p->mIsOnBoard&&!p->mSquished&&p->mPlantCol>=6&&GetNativePlantData(p)&&!NativeSourcePlantInvincible366(p))

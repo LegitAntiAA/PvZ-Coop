@@ -1,3 +1,4 @@
+#include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeQuickJackson367.h"
 #include "FusionSourceRootQing369.h"
@@ -167,7 +168,7 @@ bool Input(Zombie* z,NativeExtendedZombie313Input& out)
     if(!NativeSourceRowLandY313(z->mBoard,i.sourceShadowX,z->mRow,i.landY))return poseRefused("landY");
     float low=0,top=0;if(!NativeSourceBounds313(z->mBoard,low,i.sourceRightBoundary,top))return false;
     const auto* row=GetNativeZombieGarlicData(z);i.changingRow=row&&row->phase==GarlicActionPhase::Moving;
-    float factor=0;if(!TryGetFusionZombieStatusSpeedFactor(d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,row&&FusionGarlicStopsWalking(*row)&&!NativeSourceDeathIgnoresGarlic313(z),factor))return false;
+    float factor=0;if(!TryGetNativeSourceZombieStatusSpeedFactor41(z,d->kind,z->mChilledCounter>0,z->mIceTrapCounter>0,z->mButteredCounter>0,row&&FusionGarlicStopsWalking(*row)&&!NativeSourceDeathIgnoresGarlic313(z),factor))return false;
     i.sourceSpeed=NativeSourcePortaled41(z)?0:d->originSpeed*factor*s->uniqueSpeed*GetNativeWater268GrapSpeedFactor(z);
     i.inWater=z->mBoard->mPlantRow[z->mRow]==PLANTROW_POOL;i.slope=z->mBoard->StageHasRoof();
     i.factoryAxisColumn=z->mBoard->PixelToGridX(int(z->mPosX+40),int(z->mPosY));
