@@ -1,3 +1,5 @@
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeChomper268.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeSourceSignal41.h"
 #include "FusionSourceSquash41Rules.h"
@@ -346,7 +348,7 @@ bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
  if(ticks<0||ticks>1500||!std::isfinite(x)||!std::isfinite(y))return false;bool stored=false;
  if(!TryNativeSourcePumpkinFreezeStorage41(b,x,y,true,stored))return false;if(stored)return true;
  std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
- Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeLichen41ByIce(influenced);InfluenceNativeSourceSwordByIce1469_41(influenced);}
+ Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeLichen41ByIce(influenced);InfluenceNativeSourceSwordByIce1469_41(influenced);InfluenceNativeSourceShulk1218ByIce41(influenced);}
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {
   const auto* d=GetNativeSourceZombieData(z);const int kind=d->kind,status=GetNativeFusionZombieStatus(z);

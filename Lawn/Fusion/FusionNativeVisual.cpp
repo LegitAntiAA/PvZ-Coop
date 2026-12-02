@@ -313,6 +313,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1416,"plant-source41-1416","portrait-source41-1416"},
+PlantPackage{1218,"plant-source41-1218","portrait-source41-1218"},
 PlantPackage{1423,"plant-source41-1423","portrait-source41-1423"},
 PlantPackage{1271,"plant-source41-1271","portrait-source41-1271"},
 PlantPackage{996,"plant-source41-996","portrait-source41-996"},
@@ -1136,6 +1138,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1000) AddProjectileNeed(needs,8);
         if(FusionUsesSource41Plant(kind)&&kind==1423){pending.push_back(255);AddProjectileNeed(needs,2);}
         if(FusionUsesSource41Plant(kind)&&kind==1271)AddProjectileNeed(needs,0);
+        if(FusionUsesSource41Plant(kind)&&kind==1416){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
         if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
@@ -2730,6 +2733,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     FusionAnimationDrawOptions layeredOptions;
     FusionAnimationDrawOptions batchOptions;
+    if(data->kind==1218&&FusionUsesSource41Plant(1218))
+    {
+        batchOptions=*options;
+        batchOptions.spriteEnabledOverrides.push_back({"SunFlower_head/flower/flower_2",data->sourceAttributeCount41<=0});
+        batchOptions.nodeActivityOverrides.push_back({"SunFlower_head/flower/flower_2/iceleaf",data->sourceAttributeCount41>0});
+        options=&batchOptions;
+    }
     if(data->kind==1469&&FusionUsesSource41Plant(1469))
     {
         batchOptions=*options;

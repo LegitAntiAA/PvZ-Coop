@@ -160,6 +160,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.kind==1076){io.I32(v.sourceShooterGrowLevel1076_41);io.Bool(v.sourceShooterGrowQueued1076_41);}
     if(v.kind==996){io.I32(v.sourceThisCount996_41);io.I32(v.sourceCurrentCount996_41);io.I32(v.sourceRestCount996_41);}
     if(v.kind==42)io.F32(v.sourceSwordAttackRange41);
+    if(v.kind==1416)io.F32(v.sourceThornsShulkAngle1416_41);
     if(v.kind==1471)io.F32(v.sourceHostSearch1471_41);
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
     io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);

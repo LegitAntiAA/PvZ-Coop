@@ -2517,6 +2517,14 @@
       "sourceFieldsSha256": "6d586104cbeeb6a32d44c4df3f7f0e1f6f7f61599c2f1aa34e2794fc8f77a28a"
     },
     {
+      "id": 1218,
+      "name": "Водяной стальнолист",
+      "introduce": "<align=left><color=black>Оснастившись водяной струёй высокого давления, Водяной стальнолист заметно повысил эффективность резки. Есть лишь один недостаток: на заснеженных равнинах трудно найти проточную воду.</color>",
+      "info": "Водяной стальнолист устойчив к холоду; накопив ледяной заряд, наносит больше урона и охлаждает врагов.\n\n<color=black>Урон: </color><color=#8B0000>8 / 0,02 с</color>\n<color=#0077b6>Криосистема: </color><color=#8B0000>\n<color=black>•</color> Получает 1/1/15 ледяных зарядов от снежка, снежного трезубца и Ледогриба соответственно.\n<color=black>•</color> Пока есть заряды, атаки наносят двойной урон, вызывают глубокое охлаждение и добавляют 1 криоочко; шанс израсходовать заряд — 1/9.</color>\n<color=black>Особенность: </color><color=#8B0000>Невосприимчив к заморозке и оледенению.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Стальнолист + Водяное алоэ</color>\n",
+      "sourceFieldsSha256": "f1900e54834f104e11ae4dbd974d48e7708fc46e0077e35e17875441d278b425"
+    },
+    {
       "id": 1219,
       "name": "Spruce Sprayshooter",
       "info": "Spruce Sprayshooter shoots water orbs or consumes ice charges to launch ice blocks instead.\n\n<color=black>Damage: </color><color=#8B0000>50/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1/1/15 ice charges when affected by snowball/snow trident/Ice-shroom respectively.\n<color=black>•</color> Uses 1 ice charge to shoot an ice block with double the damage that inflicts Deep Chill and adds 40 Cryo points, dealing ×4 damage to Frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
@@ -3787,6 +3795,14 @@
       "introduce": "<align=left><color=black>She used to be a simple Cactus working at the Elephant research institute, addressing the elephants.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Cactus</color>\n",
       "sourceFieldsSha256": "fa94da9ea733bbc63be1395698e4985ee82bf76274edd2e45fde26e8ea08e18e"
+    },
+    {
+      "id": 1416,
+      "name": "Колючий стальнолист",
+      "introduce": "<align=left><color=black>«Не волнуйтесь, я не поднесу к вам свою пилу», — успокаивает остальные растения Колючий стальнолист. Хотя он крепко держит дисковую пилу, снег с быстро вращающегося лезвия постоянно разлетается во все стороны.</color>",
+      "info": "Колючий стальнолист разбрасывает снежки быстро вращающимися лезвиями; скорость обстрела растёт вместе с его щитом.\n\n<color=black>Урон: </color><color=#8B0000>5 / 0,02 с</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Наследует свойства Стальнолиста.\n<color=black>•</color> Каждые 10 атак выпускает дополнительный снежок. Снежки разлетаются по спирали: направленные влево — белые, остальные — чёрные с четырёхкратным уроном.\n<color=black>•</color> Скорость выпуска снежков увеличивается пропорционально отношению щита к прочности, максимум на 100%.</color>",
+      "cost": "Рецепт слияния: <color=#8B0000>Стальнолист + Морозный лишайник</color>\n",
+      "sourceFieldsSha256": "2a505015302a67523459ddb525c71311d4bd32f95d0dbc33a40ec5697d768a01"
     },
     {
       "id": 1418,

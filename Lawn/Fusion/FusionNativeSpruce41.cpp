@@ -218,6 +218,12 @@ void EmitNativeSourceThornsBurst41(Board*b,int raw,int report,int row,float x,fl
     for(unsigned i=0;i<12;++i){if(!world.Same())return;const bool hostile=i>=4&&i<=8;
         (void)Birth(nullptr,b,hostile?101:224,hostile?0:raw,report,row,x,y,5,float(i*30)*.01745329238474369f,hostile,parentId,parentToken);}
 }
+Projectile* EmitNativeSourceThornsShulk1416_41(Plant*p,bool hostile,float angle,int raw)
+{
+ const auto*d=GetNativePlantData(p);float x=0,y=0;
+ if(!d||d->kind!=1416||!FusionUsesSource41Plant(1416)||!Host(p)||!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return nullptr;
+ return Birth(p,p->mBoard,hostile?101:224,raw,1416,p->mRow,x,y,5,angle,hostile);
+}
 bool IsNativeSourceSpruce41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceSpruce41Kind(d->kind);}
 SourceSpruce41State* EditNativeSourceSpruce41(Plant*p)

@@ -7,6 +7,8 @@ namespace LawnFusion
 {
 bool IsNativeChomper268Kind(uint16_t kind);
 bool NativeShulk41WorldSupported(const Board*);
+bool ChargeNativeSourceShulk41(Plant*);
+void InfluenceNativeSourceShulk1218ByIce41(Plant*);
 bool InitializeNativeChomper268Plant(Plant* plant);
 bool UpdateNativeChomper268Plant(Plant* plant);
 bool UpdateNativeChomper268Phase(Plant* plant);

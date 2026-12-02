@@ -2517,6 +2517,14 @@
       "sourceFieldsSha256": "6d586104cbeeb6a32d44c4df3f7f0e1f6f7f61599c2f1aa34e2794fc8f77a28a"
     },
     {
+      "id": 1218,
+      "name": "Soak-me-not",
+      "introduce": "<align=left><color=black>After equipping a high-pressure water jet, Soak-me-not greatly improved her cutting efficiency. But there's one downside — flowing water is hard to come by on the snowy plains.</color>",
+      "info": "Soak-me-not is cold-resistant, and deals more damage when it's sufficiently cold along with applying chill.\n\n<color=black>Damage: </color><color=#8B0000>8/0.02s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1/1/15 ice charge when affected by snowball/snow trident/Ice-shroom respectively.\n<color=black>•</color> With ice charges, attacks deal double damage, inflict Deep Chill and add 1 Cryo Point, but have an 1/9 chance to use up a charge. </color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Saw-me-not + Aloe Aqua</color>\n",
+      "sourceFieldsSha256": "f1900e54834f104e11ae4dbd974d48e7708fc46e0077e35e17875441d278b425"
+    },
+    {
       "id": 1219,
       "name": "Spruce Sprayshooter",
       "info": "Spruce Sprayshooter shoots water orbs or consumes ice charges to launch ice blocks instead.\n\n<color=black>Damage: </color><color=#8B0000>50/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1/1/15 ice charges when affected by snowball/snow trident/Ice-shroom respectively.\n<color=black>•</color> Uses 1 ice charge to shoot an ice block with double the damage that inflicts Deep Chill and adds 40 Cryo points, dealing ×4 damage to Frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
@@ -3787,6 +3795,14 @@
       "introduce": "<align=left><color=black>She used to be a simple Cactus working at the Elephant research institute, addressing the elephants.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Cactus</color>\n",
       "sourceFieldsSha256": "fa94da9ea733bbc63be1395698e4985ee82bf76274edd2e45fde26e8ea08e18e"
+    },
+    {
+      "id": 1416,
+      "name": "Snow-me-not",
+      "introduce": "<align=left><color=black>\"Don't worry, I won't hold my saw near you.\" Snow-me-not reassured the other plants. Although he does keep a firm grip on his circular saw, snow accumulating on the spinning blade is constantly flung everywhere by its high-speed rotation.</color>",
+      "info": "Snow-me-not uses its rapidly spinning blades to fling snowballs; attack speed increases with more shields.\n\n<color=black>Damage: </color><color=#8B0000>5/0.02s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Saw-me-not traits.\n<color=black>•</color> Every 10 attacks, fires an additional snowball. Snowballs spiral outward: those heading towards the left are white snowballs; others are black snowballs that deal 4× damage.\n<color=black>•</color> Snowball attack speed increases by (Shield/Toughness)×, up to +100%</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Saw-me-not + Hoarfrost Lichen</color>\n",
+      "sourceFieldsSha256": "2a505015302a67523459ddb525c71311d4bd32f95d0dbc33a40ec5697d768a01"
     },
     {
       "id": 1418,

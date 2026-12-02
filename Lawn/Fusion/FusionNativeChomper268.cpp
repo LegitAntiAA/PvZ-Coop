@@ -1,3 +1,5 @@
+#include "FusionNativeCold.h"
+#include "FusionNativeEffects269.h"
 #include "FusionNativeDefender.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeSourceClock313.h"
@@ -21,6 +23,8 @@
 #include "FusionWater268Rules.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativePoison.h"
+#include "FusionNativeSpruce41.h"
+#include <bit>
 #include "FusionBasePlantRules.h"
 #include "FusionRollingProjectileRules.h"
 #include "FusionNativeRollingProjectile.h"
@@ -246,10 +250,51 @@ void SourceShulkAttack41(Plant* p)
         if(!z||z->mDead||!FusionFumeOrdinaryTarget41(GetNativeFusionZombieStatus(z),true,z->mMindControlled,0,1))continue;
         bool hit=false;if(!SourceShulkTouches41(p,z,.6,1.1,hit))return;if(hit)hits.push_back(p->mBoard->ZombieGetID(z));}
     if(hits.empty())return;int currentDamage=0,damage=0;
-    if(!GetNativeSourceAttackDamage41(p,currentDamage)||!TryFusionShulkMelee41(currentDamage,int(hits.size()),false,damage))return;
+    if(!GetNativeSourceAttackDamage41(p,currentDamage))return;
+    const bool water=key.kind==1218,charged=water&&GetNativePlantData(p)->sourceAttributeCount41>0;
+    if(charged)currentDamage=std::bit_cast<int32_t>(uint32_t(currentDamage)*2u);
+    if(!TryFusionShulkMelee41(currentDamage,int(hits.size()),false,damage))return;
     for(auto id:hits){p=ResolveNativeAttributePlant41(key);if(!p)return;z=key.board->ZombieTryToGet(id);if(z&&!z->mDead&&!CanApplyNativeSourceTypedDamage41(z,0,damage,key.kind,false))return;}
-    for(auto id:hits){p=ResolveNativeAttributePlant41(key);if(!p)return;z=key.board->ZombieTryToGet(id);if(z&&!z->mDead)(void)ApplyNativeSourceTypedDamage41(z,0,damage,key.kind,false);}
+    for(auto id:hits){p=ResolveNativeAttributePlant41(key);if(!p)return;z=key.board->ZombieTryToGet(id);if(!z||z->mDead)continue;
+        NativePoisonRecipient41 victim;if(!CaptureNativePoisonRecipient41(z,victim))continue;
+        (void)ApplyNativeSourceTypedDamage41(z,0,damage,key.kind,false);
+        if(!ResolveNativeAttributePlant41(key))return;
+        if(charged){if((z=ResolveNativePoisonRecipient41(victim)))(void)ApplyNativeColdSlowFor41(z,1500,1,true);
+            if(!ResolveNativeAttributePlant41(key))return;
+            if((z=ResolveNativePoisonRecipient41(victim)))(void)AddNativeColdLevel(z,1,0,true);}
+    }
+    p=ResolveNativeAttributePlant41(key);if(!p||!water||Sexy::Rand(3)!=0)return;
+    float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return;
+    const bool ice=GetNativePlantData(p)->sourceAttributeCount41>0;
+    SpawnNativeSourceEffect269(key.board,ice?24:32,x,y,p->mRenderOrder+1,true);
+    if(!(p=ResolveNativeAttributePlant41(key)))return;
+    if(ice&&Sexy::Rand(3)==0)--GetNativePlantData(p)->sourceAttributeCount41;
 }
+void SourceThornsShulkAfterAttack41(Plant*p)
+{
+ auto*d=GetNativePlantData(p);if(!d||d->kind!=1416||!SourceShulk41(p))return;
+ d->sourceAttributeCount41=std::bit_cast<int32_t>(uint32_t(d->sourceAttributeCount41)+1u);
+ if(d->sourceAttributeCount41<10)return;
+ const float ratio=(std::clamp)(float(d->sourceDamage41.shield)/float(p->mPlantMaxHealth),0.f,1.f);
+ d->sourceAttributeCount41=int(float(ratio*5.f));
+ const float old=d->sourceThornsShulkAngle1416_41;
+ const bool hostile=!((old>=0&&old<90)||(old>270&&old<360));
+ float next=old+15.f;if(next>=360)next-=360;d->sourceThornsShulkAngle1416_41=next;
+ int raw=0;if(!hostile&&!GetNativeSourceAttackDamage41(p,raw))return;
+ if(!hostile)raw=std::bit_cast<int32_t>(uint32_t(raw)*4u);
+ (void)EmitNativeSourceThornsShulk1416_41(p,hostile,next*.01745329238474369f,raw);
+}
+}
+bool ChargeNativeSourceShulk41(Plant*p)
+{
+ if(!Host(p)||!SourceShulk41(p))return false;auto*d=GetNativePlantData(p);
+ d->sourceAttributeCount41=std::bit_cast<int32_t>(uint32_t(d->sourceAttributeCount41)+1u);return true;
+}
+void InfluenceNativeSourceShulk1218ByIce41(Plant*p)
+{
+ if(!Host(p)||!SourceShulk41(p)||GetNativePlantData(p)->kind!=1218)return;
+ auto*d=GetNativePlantData(p);d->sourceAttributeCount41=std::bit_cast<int32_t>(uint32_t(d->sourceAttributeCount41)+14u);
+ DisableNativePlant363(p,100);
 }
 bool NativeShulk41WorldSupported(const Board* board)
 {const auto* c=GetNativeContext(board);return NativeSourcePlantDamage41WorldSupported(board)&&c&&c->sourceCampaign41Enabled&&c->sourceCampaign41Key.mode==0&&c->adventure.enabled&&!c->adventureTeardown;}
@@ -317,6 +362,7 @@ bool UpdateNativeChomper268Plant(Plant* p)
         if((d->batchMode==2||d->batchMode==3)&&!(p->mBoard->mMainCounter&1))
         {if(SourceShulk41(p)){
             NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;SourceShulkAttack41(p);
+            p=ResolveNativeAttributePlant41(key);if(!p)return true;SourceThornsShulkAfterAttack41(p);
             p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
         }else {std::vector<ZombieID> ids;Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))if(ShulkTarget(p,z)&&Box(p,z,.6,.5,1.1,2))ids.push_back(p->mBoard->ZombieGetID(z));for(auto id:ids)if((z=p->mBoard->ZombieTryToGet(id)))z->TakeDamage(5,0U);}}
         if(d->kind==1177&&--p->mLaunchCounter<=0)
@@ -362,8 +408,8 @@ bool GetNativeChomper268VisualPose(const Plant* p,const char*& state,float& seco
 {
     if(!Current(p)||!IsNativeChomper268Kind(GetNativePlantData(p)->kind))return false;const auto* d=GetNativePlantData(p);state="idle";seconds=d->idleSeconds;
     if(FindFusionStrongChomperProfile(d->kind)){if(d->batchMode){state="bite";seconds=d->shootSeconds;}return true;}
-    if(d->batchMode==1){int total=0;TryGetFusionShulk268PhaseTicks(d->kind,1,total);state=d->kind==33?"shoot":"shoot1";seconds=float(total-d->pendingProductionTicks)*.01f;}
-    else if(d->batchMode==2||d->batchMode==3){state=d->kind==33?"shoot_loop":"shoot1_loop";seconds=d->idleSeconds;}
+    if(d->batchMode==1){int total=0;TryGetFusionShulk268PhaseTicks(d->kind,1,total);state=d->kind!=1177?"shoot":"shoot1";seconds=float(total-d->pendingProductionTicks)*.01f;}
+    else if(d->batchMode==2||d->batchMode==3){state=d->kind!=1177?"shoot_loop":"shoot1_loop";seconds=d->idleSeconds;}
     return true;
 }
 bool GetNativeShulk268HeadVisualPose(const Plant* p,const char*& state,float& seconds)

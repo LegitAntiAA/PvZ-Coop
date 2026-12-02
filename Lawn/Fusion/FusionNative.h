@@ -237,6 +237,7 @@ struct NativePlantData
     float sourceThreeSpikeShootTimer41=0,sourceThreeSpikeExtraTimer41=-1; // Actual1064 timer and Invoke delay.
     float sourceWaterSpeed4_41=0; // Actual Plant.ModifySpeed key4, the land kelp's water contribution.
     int32_t sourceThisCount996_41=0,sourceCurrentCount996_41=0,sourceRestCount996_41=100; // Actual independent996 growth counters.
+    float sourceThornsShulkAngle1416_41=0; // Actual ThronsShulk.Angle280, updated after each emitted snowball.
     float sourceSwordAttackRange41=2.f; // Actual Swordshroom42 AttackRange290, writable finite source float.
     float sourceHostSearch1471_41=0; // Actual1471 searchTimer648.
     int32_t sourceShooterGrowLevel1076_41=0;bool sourceShooterGrowQueued1076_41=false; // Actual1076 growLevel and independent Animator.grow.
@@ -353,6 +354,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.sourceThisCount996_41<0||d.sourceThisCount996_41>100||d.sourceRestCount996_41<0||d.sourceRestCount996_41>100||
        d.sourceThisCount996_41+d.sourceRestCount996_41!=100||d.sourceCurrentCount996_41<0||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=996)&&(d.sourceThisCount996_41||d.sourceCurrentCount996_41||d.sourceRestCount996_41!=100)))return false;
+    if(!std::isfinite(d.sourceThornsShulkAngle1416_41)||d.sourceThornsShulkAngle1416_41<0||d.sourceThornsShulkAngle1416_41>=360||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=1416)&&d.sourceThornsShulkAngle1416_41))return false;
     if(!std::isfinite(d.sourceSwordAttackRange41)||((!FusionUsesSource41Plant(d.kind)||d.kind!=42)&&d.sourceSwordAttackRange41!=2.f))return false;
     if(!std::isfinite(d.sourceHostSearch1471_41)||d.sourceHostSearch1471_41<0||d.sourceHostSearch1471_41>3||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=1471)&&d.sourceHostSearch1471_41))return false;
@@ -538,7 +541,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&FusionShulkCore41Kind(d.kind)){
         const auto& c=d.sourceAttribute41;
         return c.ready&&c.remaining>=0.f&&c.remaining<=.5f&&c.last>=0.f&&c.last<=.5f&&c.maximum==-1.f&&
-            !c.completionPending&&!c.revision&&!d.sourceAttributeCount41&&neutral;
+            !c.completionPending&&!c.revision&&neutral;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1291||d.kind==1362)){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==924){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.last>=0&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}

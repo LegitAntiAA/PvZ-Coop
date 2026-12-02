@@ -27,6 +27,7 @@ bool ChargeNativeSourceLotus41(Plant*);
 void EmitNativeSourceThornsRing41(Board*,int raw,int report,int row,float x,float y,uint16_t parentId,uint32_t parentToken);
 void EmitNativeSourceThornsBurst41(Board*,int raw,int report,int row,float x,float y,uint16_t parentId,uint32_t parentToken);
 bool TriggerNativeSourceThornsSpruce41(Plant*,const Projectile*);
+Projectile* EmitNativeSourceThornsShulk1416_41(Plant*,bool hostile,float angle,int raw);
 // Called from accepted source SetCold entry; bool is source fromFreeze,
 // NOT the unrelated allowControlled argument of ApplyNativeColdSlowFor41.
 void NativeSourceSpruce41ColdStarting(Zombie*,bool fromFreeze,int sourceControlLevel=0);

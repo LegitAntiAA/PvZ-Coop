@@ -16,7 +16,7 @@ bool Box(uint16_t k,double& ox,double& oy,double& hw,double& hh)
 {if(k==89){ox=-.003484249*.276256;oy=-.07547948*.276256;hw=2.2239718*.276256*.5;hh=1.7006075*.276256*.5;return true;}
 if(k==94){ox=oy=0;hw=.7768318*.5;hh=.7768319*.5;return true;}return false;}
 }
-bool FusionShulkCore41Kind(uint16_t kind){return kind==33||kind==1177;}
+bool FusionShulkCore41Kind(uint16_t kind){return kind==33||kind==1177||kind==1218||kind==1416;}
 bool TryFusionShulkMelee41(int attack,int count,bool completeDamage,int& damage)
 {if(attack<0||count<=0)return false;damage=completeDamage?attack:(std::max)(1,attack/count);return true;}
 bool TryFusionShulkShield41(int shield,int maximum,bool doubled,int& result)
@@ -85,14 +85,14 @@ bool FusionShulkLeaf41Touches(double x,double y,double a,double py,std::span<con
     return FusionShulkBoxPolygon41(leafOx-leafHw,leafOy-leafHh,leafOx+leafHw,leafOy+leafHh,{local.data(),polygon.size()},touches);
 }
 
-bool IsFusionShulk268Kind(uint16_t k){return k==33||k==1177;}
+bool IsFusionShulk268Kind(uint16_t k){return k==33||k==1177||k==1218||k==1416;}
 bool FusionShulk268Target(int s,int row,bool mc,bool collider,bool alive)
 {return !row&&!mc&&collider&&alive&&s>=0&&s<=24&&s!=1&&s!=3&&s!=7&&s!=9&&s!=10&&s!=12&&s!=16&&s<20;}
 const FusionShooterTimingProfile* FindFusionShulk268Timing(uint16_t k){return k==1177?&twin:nullptr;}
 bool TryGetFusionShulk268PhaseTicks(uint16_t k,uint8_t mode,int& ticks)
 {
     if(!IsFusionShulk268Kind(k)||mode>4)return false;
-    const double seconds=mode==1?double(.6666667f)*double(k==33?.93912727f:.9516668f):mode==3?double(k==33?.25f:.23648873f):mode==4?.25:0;
+    const double seconds=mode==1?double(.6666667f)*double(k!=1177?.93912727f:.9516668f):mode==3?double(k!=1177?.25f:.23648873f):mode==4?.25:0;
     ticks=int(std::ceil(seconds*100));return true;
 }
 bool TryStepFusionShulk268Steering(double cx,double cy,double tx,double ty,bool target,float& vx,float& vy)
@@ -107,7 +107,7 @@ bool FusionShulk268StateValid(uint16_t k,uint32_t shots,uint16_t rage,uint16_t b
 bool FusionShulk268ClockStateValid(uint16_t k,int search,int phase,float speed,float seconds,uint8_t mode)
 {
     int maximum=0;if(!TryGetFusionShulk268PhaseTicks(k,mode,maximum)||search<0||search>51||phase<0||phase>maximum||!std::isfinite(speed)||speed<.9f||speed>1.1f||!std::isfinite(seconds))return false;
-    return k==33?seconds==-1:seconds==-1||(seconds>=0&&seconds<=1.f);
+    return k!=1177?seconds==-1:seconds==-1||(seconds>=0&&seconds<=1.f);
 }
 bool FusionChomper268ProjectileMetadataValid(uint16_t k,int damage,uint8_t way)
 {return k==89?damage==300&&way==0:k==94&&damage==10&&(way==16||way==2);}

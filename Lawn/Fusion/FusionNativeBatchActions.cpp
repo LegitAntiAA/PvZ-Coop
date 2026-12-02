@@ -769,6 +769,7 @@ bool SnowBasic41Host(const Plant*p)
 {const auto*d=GetNativePlantData(p);return p&&d&&FusionUsesSource41Plant(d->kind)&&(SourceLotus41Kind(d->kind)||d->kind==38)&&!p->mDead&&p->mIsOnBoard&&!p->mNetGhost&&!p->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(p->mBoard);}
 bool ChargeNativeSnowBasic41(Plant*p)
 {
+    if(ChargeNativeSourceShulk41(p))return true;
     if(ChargeNativeSourceSword1469_41(p))return true;
     if(ChargeNativeLichen41(p))return true;
     if(!SnowBasic41Host(p))return false;auto*d=GetNativePlantData(p);

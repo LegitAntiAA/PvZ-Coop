@@ -591,7 +591,9 @@ const FusionRecipe kRecipes[] =
     {33, 33, 1177}, // Shulkflower + Shulkflower -> Twinshulk
     {33, 36, 1217}, // Fusion4.1 source acquisition
     {33, 37, 1222}, // Fusion4.1 source acquisition
+    {33, 38, 1218}, // Fusion4.1 source acquisition
     {33, 39, 1264}, // Fusion4.1 source acquisition
+    {33, 40, 1416}, // Fusion4.1 source acquisition
     {33, 1219, 1220}, // Fusion4.1 source acquisition
     {36, 33, 1217}, // Fusion4.1 source acquisition
     {36, 37, 1221}, // Fusion4.1 source acquisition
@@ -604,6 +606,7 @@ const FusionRecipe kRecipes[] =
     {37, 36, 1221}, // Fusion4.1 source acquisition
     {37, 39, 1258}, // Fusion4.1 source acquisition
     {37, 40, 1403}, // Fusion4.1 source acquisition
+    {38, 33, 1218}, // Fusion4.1 source acquisition
     {38, 36, 1219}, // Fusion4.1 source acquisition
     {38, 39, 1259}, // Fusion4.1 source acquisition
     {38, 44, 1479}, // Fusion4.1 source acquisition
@@ -613,6 +616,7 @@ const FusionRecipe kRecipes[] =
     {39, 37, 1258}, // Fusion4.1 source acquisition
     {39, 38, 1259}, // Fusion4.1 source acquisition
     {39, 40, 1402}, // Fusion4.1 source acquisition
+    {40, 33, 1416}, // Fusion4.1 source acquisition
     {40, 36, 1406}, // Fusion4.1 source acquisition
     {40, 37, 1403}, // Fusion4.1 source acquisition
     {40, 39, 1402}, // Fusion4.1 source acquisition
