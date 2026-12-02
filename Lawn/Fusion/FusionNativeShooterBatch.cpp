@@ -27,6 +27,7 @@
 #include "FusionSourceShooterGraphLeaf41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionNativePlacement.h"
+#include "FusionNativeRollingActors269.h"
 #include "FusionPlantKind41Rules.h"
 #include "FusionSourceSmoothTrack12_41Rules.h"
 #include "FusionSourceCaltrop41Rules.h"
@@ -1114,6 +1115,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceSeaMelee5Projectiles41.inc"
 #include "FusionSourceSword42_41.inc"
 #include "FusionSourceSeaMelee5_41.inc"
+#include "FusionSourceSniperGatling309_41.inc"
 #include "FusionSourceSniperLeaves41.inc"
 #include "FusionSourceShadow210_41.inc"
 #include "FusionSourceColdSplit3Projectiles41.inc"
@@ -1571,6 +1573,7 @@ bool IsNativeShooterBatchProjectile(const Projectile* p)
     if(ColdSplit3Projectile41(p))return true;
     if(SourceHelmetPea204_41(p))return true;
     if(Shadow210Projectile41(p))return true;
+    if(SniperChomper240_41(p))return true;
     if(Shooter33Projectile41(p))return true;
     if(IsNativeSourceNuclear181(p))return true;
     if(SourcePuffShooter41Projectile(p))return true;
@@ -1598,6 +1601,7 @@ bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
     if(ColdSplit3Rect41(p,rect))return true;
     if(SourceHelmetPea204_41(p))return GetNativeSource41ProjectileRect(p,rect);
     if(Shadow210Rect41(p,rect))return true;
+    if(SniperChomper240Rect41(p,rect))return true;
     if(Shooter33ProjectileRect41(p,rect))return true;
     if(SourceFloatingSpore41(p)){const float hx=.1f*float(kFusionBasePixelsX),hy=.1f*float(GetNativeFusionPixelsY(p->mBoard));rect=Sexy::Rect(int(p->mPosX+20-hx),int(p->mPosY+20-hy),int(2*hx)+1,int(2*hy)+1);return true;}
     if(SourceBloverSun41Projectile(p)){const double span=.4*(std::abs(std::cos(p->mRotation))+std::abs(std::sin(p->mRotation)));const double w=span*kFusionBasePixelsX,h=span*GetNativeFusionPixelsY(p->mBoard);rect=Sexy::Rect(int(std::floor(p->mPosX+20-w*.5)),int(std::floor(p->mPosY+p->mPosZ+20-h*.5)),int(std::ceil(w))+1,int(std::ceil(h))+1);return true;}
@@ -1653,6 +1657,7 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
     if(MoveThreeSpike41(p))return true;
     if(MoveColdSplit3_41(p))return true;
     if(MoveShadow210_41(p))return true;
+    if(MoveSniperChomper240_41(p))return true;
     if(MoveShooter33Projectile41(p))return true;
     if(MoveNativeSourceNuclear181(p))return true;
     if(MoveShooterGroup41Projectile(p))return true;
@@ -1684,6 +1689,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
     if(ColdSplit3Projectile41(p))return ColdSplit3Target41(p,z);
     if(SourceHelmetPea204_41(p))return SourceHelmetPea204Target41(p,z);
     if(Shadow210Projectile41(p))return Shadow210Target41(p,z);
+    if(SniperChomper240_41(p))return SniperChomper240Target41(p,z);
     if(Shooter33Projectile41(p))return Shooter33Target41(p,z);
     if(ShooterGroup41Projectile(p))return ShooterGroup41ProjectileTarget(p,z);
     if(SourceGatlingRage41Projectile(p))return SourceGatlingRage41Target(p,z);
@@ -1713,6 +1719,7 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
     if(ColdSplit3Impact41(p,z))return true;
     if(SourceHelmetPea204Hit41(p,z))return true;
     if(Shadow210Hit41(p,z))return true;
+    if(SniperChomper240Hit41(p,z))return true;
     if(Shooter33Impact41(p,z))return true;
     if(ApplyNativeSourceNuclear181Impact(p,z))return true;
     if(ShooterGroup41Impact(p,z))return true;
@@ -1957,6 +1964,7 @@ bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
     if(CollideThreeSpike41(p))return true;
     if(CollideColdSplit3_41(p))return true;
     if(CollideShadow210_41(p))return true;
+    if(CollideSniperChomper240_41(p))return true;
     if(CollideShooter33Projectile41(p))return true;
     if(HandleNativeSourceNuclear181Collision(p))return true;
     if(ShooterGroup41Collision(p))return true;
@@ -1984,3 +1992,5 @@ bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
     return true;
 }
 }
+
+namespace LawnFusion {void ResumeNativeSourceSniperGatling309_41(Board*b,const SourceDelayedAction41&a){ResumeSniper309_41(b,a);}}

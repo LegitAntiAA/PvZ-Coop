@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionRandomZombie360Rules.h"
+#include "FusionSourceRandom41Rules.h"
 #include <string>
 class Board;class Zombie;
 namespace LawnFusion
@@ -19,6 +20,10 @@ struct NativeRandom360Hooks
  // SpawnNativeSourceZombie request, same row/actualShadowX, withEffectfalse.
  Zombie* (*spawnOutcome)(Zombie*,uint16_t emitted,float boardShadowX)=nullptr;
 };
+// Host-only actual GameConfig fields and DiamondRandomZombie.leader setter.
+// Default config and every new actor start false; no renderer/client clock.
+bool SetNativeSourceRandomConfig41(Board*,const SourceRandom41Config&);
+bool SetNativeSourceDiamondRandomLeader41(Zombie*,bool);
 bool IsNativeRandom360(const Zombie*);
 bool EnsureNativeRandom360Resources(Board*,uint16_t,std::string* error=nullptr);
 bool PreflightNativeRandom360Fall(Zombie*,const NativeRandom360Hooks&,std::string* error=nullptr);

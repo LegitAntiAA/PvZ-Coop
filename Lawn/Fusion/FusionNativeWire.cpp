@@ -914,8 +914,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         }
         if(FusionUsesSource41Plant(v.kind)&&FindSourceSniperLeaves41Profile(v.kind)){
             if(!v.sourceAttack41.timeline.ready||!SourceSniperLeaves41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
-               !SourceSniperLeaves41FieldsValid(v.kind,true,v.sourceSniperLeaves41)||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
+               !SourceSniperLeaves41FieldsValid(v.kind,true,v.sourceSniperLeaves41)||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||(v.kind==309?bool(v.waterTargetId)!=bool(v.waterTargetToken):v.waterTargetId||v.waterTargetToken)||
                (v.kind==1290?(v.batchMode!=0&&v.batchMode!=25):v.batchMode!=0))return false;
+            if(v.kind==309){
+                if(!SourceSniperLeaves309SecondaryValid41(v.sourceSniperLeaves41.secondary,v.sourceSniperLeaves41.secondaryEvents))return false;
+                if(v.waterTargetId&&!std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&z){return z.id==v.waterTargetId&&z.data==v.waterTargetToken;}))return false;
+            }
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){

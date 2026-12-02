@@ -1,5 +1,6 @@
 #include "FusionRandomZombie360Rules.h"
 #include "FusionSourceRandomRoster41.h"
+#include "FusionSourceRandom41Rules.h"
 #include "FusionCatalog.h"
 #include <algorithm>
 #include <cmath>
@@ -21,14 +22,9 @@ bool BuildFusionRandom360Pool(uint16_t parent,bool controlled,std::vector<uint16
  std::vector<uint16_t> next;
  if(FusionUsesSource41Zombie(parent))
  {
-  // Source215 additionally depends on live Leader/UltiLevel rules; no old-pool alias.
-  if(parent==215){if(error)*error="Source215 live leader/level policy not implemented";return false;}
-  // ActualTypeMgr8DC1A0 ordinary nonsnowmap: Air6 || SnowOnly7 || Boss0 || Banned8.
-  // SourceRandom6B8250 additionally excludes Ultimate and (whenMC) UselessHypno.
-  for(const auto& f:kSourceRandomNpc41Facts)
-   if(!(f.flags&31)&&(!controlled||!(f.flags&32)))next.push_back(f.kind);
-  if(next.empty()){if(error)*error="Source41 ordinary random pool empty";return false;}
-  out.swap(next);return true;
+  // Ordinary default GameConfig: all three flags false, fresh leader false.
+  // The actual host controller adds terrain/config/leader at the call site.
+  return BuildSourceRandom41Closure(parent,controlled,-1,{},false,out,error);
  }
  for(uint16_t k:sourcePrefabs)if((parent==215?k>=200:k<150)&&!FusionRandom360NotRandom(k)&&(!controlled||!FusionRandom360UselessHypno(k)))next.push_back(k);
  if(next.empty()){if(error)*error="Source random pool empty";return false;}
@@ -37,7 +33,7 @@ bool BuildFusionRandom360Pool(uint16_t parent,bool controlled,std::vector<uint16
 bool ResolveFusionSourceRandom41DirectKind(uint16_t kind,bool water,uint16_t& emitted)
 {
  const auto* f=FindSourceRandomNpc41Fact(kind);if(!f)return false;
- if(!water){emitted=kind;return true;}
+ if(!water){if(f->flags&64)return false;emitted=kind;return true;}
  if(f->waterForm>=0){emitted=uint16_t(f->waterForm);return true;}
  if(f->flags&(1|64)){emitted=kind;return true;} // ActualAir/Water tags; never class-name guessing.
  return false; // Genuine source-null remains an RNG outcome.
@@ -72,6 +68,9 @@ bool FusionRandom360ScaleFromDraw(uint16_t parent,int draw,float& factor)
 bool FusionRandom360ArmorStage(uint16_t k,int hp,int maximum,uint8_t before,uint8_t& out)
 {
  if(!FusionRandomZombie360Kind(k)||hp<0||maximum<=0||maximum>(std::numeric_limits<int>::max)()/2||before>2)return false;
+ // Source4.1 inherits Zombie.FirstArmorBroken RET for all three classes.
+ // Its changeSprites arrays are empty; old2.3 cone/diamond cracks do not run.
+ if(FusionUsesSource41Zombie(k)){if(before)return false;out=0;return true;}
  const int twoThirds=maximum*2/3,third=maximum/3;
  uint8_t next=before;
  if(k==215)next=hp>twoThirds?0:hp<third?2:1;

@@ -597,6 +597,14 @@
       "sourceFieldsSha256": "39f1e26b3ecb805f81408318897f58532bde1773073046c3e4d1b45e2ebfe1ac"
     },
     {
+      "id": 309,
+      "name": "A.L.E.C.",
+      "introduce": "<align=left><color=black>As a rising mainstream celebrity in the midst of a career transition, A.L.E.C.'s finances have long been a hot topic of discussion. His income mainly comes from fighting, appearing on variety shows and interviews, and selling Chomp-nut merchandise. His expenses include image management, volunteering to clean up community trash, and paying Chomper Wall-nut for the royalty fee.</color>",
+      "info": "Short for Arsenalized Long-range Elite Chompzilla, he is a perfectly armed powerhouse equipped with a heavy machine gun and sniper rifle.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Damage: </color><color=#8B0000>Sniper: 1800/1.5s\nMachine Gun: 450×12/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Incoming damage is capped at 1/3 Toughness, anti-crush.\n<color=black>•</color> Targets enemies in front across the entire lawn. Fires a single-target laser at the nearest zombie that can target air, then fires bullets that track the same target. Bullets have a 1/8 chance to swallow targets. Can swallow giant zombies.\n<color=black>•</color> Every 6th attack performs a headshot, dealing 1M damage and activating his Ultimate: \n- Restores health equal to 1× Toughness\n- Summons 12 Giant Zomb-nuts that damage and knock back enemies on contact.\n- Fires bullets continuously along fixed trajectories for 1s. These do not track targets.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "bfba57f620d6a4131bc5fd34f9853f26f691b4a8efbe84726af95c2eb06ebc73"
+    },
+    {
       "id": 310,
       "name": "Ultra Mecha-nut",
       "info": "Possesses a massive body that absorbs damage for all plants on the lawn, and heals itself when other plants are healed.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Toughness: </color><color=#8B0000>64000</color>\n<color=black>Damage Cap: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Titan and tall plant, anti-crush.\n<color=black>•</color> Max HP can exceed toughness.\n<color=black>•</color> Absorbs damage for all plants across the field. Heals itself by the same amount whenever other plants on the field heal, and heals ×10 the amount from metal objects compared to Giga Mecha-nut.</color>",

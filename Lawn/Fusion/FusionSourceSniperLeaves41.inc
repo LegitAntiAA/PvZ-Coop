@@ -19,12 +19,19 @@ bool SniperLeavesDoomCheck41(Plant*p,Zombie*z)
  float x=0,y=0,zx=0,zy=0;if(!GetNativeSourcePlantNodePoint(p,SniperLeavesMuzzle41(1272),x,y)||!GetNativeSourceZombie269NodePoint(z,"Shadow",zx,zy)||zx<=x)return false;
  std::array<MiasmaPoint41,8>shape{};uint8_t n=0;bool enabled=false;return SniperLeavesCollider41(z,shape,n,enabled)&&enabled;
 }
+bool SniperLeaves309Check41(Plant*p,Zombie*z)
+{
+ if(!Shooter33Alive41(z)||z->mMindControlled)return false;const int status=GetNativeFusionZombieStatus(z);
+ if(!ShooterGroup41Land(status)&&status!=10)return false;
+ float x=0,y=0,zx=0,zy=0;if(!GetNativeSourcePlantNodePoint(p,SniperLeavesMuzzle41(309),x,y)||!GetNativeSourceZombie269NodePoint(z,"Shadow",zx,zy)||zx<=x)return false;
+ std::array<MiasmaPoint41,8>shape{};uint8_t n=0;bool enabled=false;return SniperLeavesCollider41(z,shape,n,enabled)&&enabled;
+}
 Zombie*SniperLeavesAcquire41(Plant*p,uint16_t kind)
 {
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,SniperLeavesMuzzle41(kind),x,y))return nullptr;
  std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return nullptr;
  Zombie*best=nullptr;double closest=(std::numeric_limits<double>::max)();
- for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!(kind==1272?SniperLeavesDoomCheck41(p,z):SniperLeavesPuffCheck41(z)))continue;
+ for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!(kind==1272?SniperLeavesDoomCheck41(p,z):kind==309?SniperLeaves309Check41(p,z):SniperLeavesPuffCheck41(z)))continue;
   float zx=0,zy=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",zx,zy))continue;const double dx=(zx-x)/kFusionBasePixelsX,dy=(zy-y)/GetNativeFusionPixelsY(p->mBoard),distance=dx*dx+dy*dy;
   if(distance<closest){closest=distance;best=z;}}
  return best;
@@ -98,6 +105,28 @@ bool DoomSniper1272Shoot41(Plant*p)
  if(d->sourceSniperLeaves41.craze1272>=100){d->sourceSniperLeaves41.crazeTimer1272=8;d->sourceSniperLeaves41.craze1272=0;}
  return true;
 }
+bool SniperGatling309Shoot41(Plant*p,bool secondary)
+{
+ Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);
+ if(secondary){
+  if(d->sourceSniperLeaves41.superShoot309)return Sniper309SuperShoot41(p);
+  if(!CreateSniperChomper240_41(p,"leftWeapon/paokou3_mid",3,false))return false;
+  if(!(p=owner.P()))return true;if(!CreateSniperChomper240_41(p,"rightWeapon/paokou3_mid2",3,false))return false;
+  if(owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);return true;
+ }
+ auto*z=SniperLeavesAcquire41(p,309);if(!z)return true;NativePoisonRecipient41 victim;if(!CaptureNativePoisonRecipient41(z,victim))return false;
+ p->mTargetZombieID=owner.key.board->ZombieGetID(z);
+ d->sourceAttributeCount41=SniperLeavesI32_41(uint32_t(d->sourceAttributeCount41)+1u);
+ const int threshold=SniperLeavesI32_41(6u-uint32_t(d->sourceShootingLevel41));const bool critical=d->sourceAttributeCount41>=threshold;
+ const int raw=critical?1000000:d->sourceAttack41.damage;
+ if(!CanApplyNativeSourceTypedDamage41(z,critical?14:4,raw,309,false))return false;
+ (void)ApplyNativeSourceTypedDamage41(z,critical?14:4,raw,309,false);if(!(p=owner.P(false)))return true;d=GetNativePlantData(p);
+ d->sourceSniperLeaves41.superShoot309=critical;
+ if(critical){d->sourceAttributeCount41=0;(void)RecoverNativeSourcePlantTyped41(p,p->mPlantMaxHealth,0);if(!(p=owner.P(false)))return true;}
+ if(owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,40,.2f,1.f);
+ if((p=owner.P(false)))GetNativePlantData(p)->sourceAttack41.timeline.shoot2Queued=true;
+ return true; // Actual DrawLine and ReplaceSprite are deferred cosmetic tails.
+}
 }
 bool ReadNativeSourcePuff1290Graph41(const Plant*p,FusionSourceGraph313Parameters&input)
 {const auto*d=GetNativePlantData(p);if(!d||d->kind!=1290)return false;input.plantGather41=d->sourceAttack41.timeline.shoot2Queued;return true;}
@@ -114,10 +143,13 @@ bool SniperLeaves41Bindings(Plant*p)
 {
  if(!SniperLeaves41Plant(p)||!Host(p)||p->mDead||!p->mIsOnBoard||!NativeSourcePlantDamage41WorldSupported(p->mBoard)||!NativeSourcePlantShootEvent5Bindings41(p->mBoard))return false;
  float x=0,y=0;return GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&GetNativeSourcePlantNodePoint(p,SniperLeavesMuzzle41(GetNativePlantData(p)->kind),x,y)&&
-  LawnNet::NetSourceSound284Ready(p->mApp,40)&&(GetNativePlantData(p)->kind!=1272||LawnNet::NetSourceSound284Ready(p->mApp,140));
+  LawnNet::NetSourceSound284Ready(p->mApp,40)&&(GetNativePlantData(p)->kind!=1272||LawnNet::NetSourceSound284Ready(p->mApp,140))&&
+  (GetNativePlantData(p)->kind!=309||(GetNativeSourcePlantNodePoint(p,"leftWeapon/paokou3_mid",x,y)&&GetNativeSourcePlantNodePoint(p,"rightWeapon/paokou3_mid2",x,y)&&
+   EnsureNativeProjectileVisuals(p->mBoard,240)&&CanCreateNativeSourceBigWallNut255_41(p->mBoard)&&
+   LawnNet::NetSourceSound284Ready(p->mApp,3)&&LawnNet::NetSourceSound284Ready(p->mApp,4)&&LawnNet::NetSourceSound284Ready(p->mApp,49)));
 }
 bool SniperLeaves41Shoot(Plant*p,bool secondary=false)
-{return GetNativePlantData(p)->kind==1272?(!secondary&&DoomSniper1272Shoot41(p)):SniperPuff1290Shoot41(p,secondary);}
+{return GetNativePlantData(p)->kind==309?SniperGatling309Shoot41(p,secondary):GetNativePlantData(p)->kind==1272?(!secondary&&DoomSniper1272Shoot41(p)):SniperPuff1290Shoot41(p,secondary);}
 bool SniperLeaves41AnimShoot(Plant*p,Projectile*&returned,bool secondary=false)
 {
  returned=nullptr;if(!SniperLeaves41Bindings(p))return false;if(secondary)return SniperLeaves41Shoot(p,true);Shooter33Owner41 owner(p);auto parent=GetNativePlantData(p)->sourceAttack41.parent;SourceShooterParent41Plan plan;
@@ -131,10 +163,11 @@ bool SniperLeavesBossShootable41(Plant*p)
 {std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(z&&!z->mDead&&d&&(d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return true;}return false;}
 bool InitializeSniperLeaves41(Plant*p)
 {
- if(!SniperLeaves41Bindings(p))return false;auto*d=GetNativePlantData(p);const auto kind=d->kind;const float speed=RandRangeFloat(.9f,1.1f),interval=kind==1272?.3f:3.f;
+ if(!SniperLeaves41Bindings(p))return false;auto*d=GetNativePlantData(p);const auto kind=d->kind;const float speed=RandRangeFloat(.9f,1.1f),interval=kind==1272?.3f:kind==309?1.5f:3.f;
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,interval*RandRangeFloat(.95f,1.05f)))return false;
  d=GetNativePlantData(p);d->animationSpeed=speed;d->idleSeconds=0;d->shootSeconds=-1;d->batchShotCount=d->batchMode=d->batchRageTicks=d->batchBagCount=0;d->sourceAttributeCount41=0;d->sourceSniperLeaves41={};
  auto&t=d->sourceAttack41.timeline;t.ready=true;t.phase=SourceAttackPhase41::ShooterEmpty;
+ if(kind==309){auto&side=d->sourceSniperLeaves41.secondary;side.ready=true;side.phase=SourceAttackPhase41::ShooterEmpty;}
  d->sourceAttribute41={};d->sourceAttribute41.ready=kind==1290;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;return true;
 }
 bool UpdateSniperLeaves41(Plant*p)
@@ -154,7 +187,9 @@ bool UpdateSniperLeaves41(Plant*p)
   if(SniperLeavesAcquire41(p,kind)||SniperLeavesBossShootable41(p)||NativeGoldMagnet269CanTrigger(p))d->sourceAttack41.timeline.shootQueued=true;}
  if(kind==1290){(void)AdvanceNativeAttributeClock41(p,.01f,SniperPuff1290Attribute41);p=owner.P();if(!p)return true;d=GetNativePlantData(p);}
  if(kind==1272)d->idleSeconds+=.01f*d->animationSpeed*1.3f;
- (void)AdvanceNativeSourcePlantGraph41(owner.key,*FindSourceSniperLeaves41Profile(kind),.01f,kind==1290,SniperLeaves41Event);return true;
+ if(kind==309){const SourcePlantGraph41Profile*layers[]={FindSourceSniperLeaves41Profile(309),&SourceSniperLeaves41::g309sprofile};const bool secondary[]={true,false};
+  (void)AdvanceNativeSourcePlantGraphs41(owner.key,layers,2,.01f,secondary,SniperLeaves41Event);}
+ else (void)AdvanceNativeSourcePlantGraph41(owner.key,*FindSourceSniperLeaves41Profile(kind),.01f,kind==1290,SniperLeaves41Event);return true;
 }
 }
 bool IsNativeSourceSniperLeaves41Plant(const Plant*p){return SniperLeaves41Plant(p);}
@@ -166,10 +201,28 @@ bool GetNativeSourceSniperLeaves41Pose(const Plant*p,SourceAttackTimelinePose41&
 {
  const auto*d=GetNativePlantData(p);if(!d||!SniperLeaves41Plant(p)||!d->sourceAttack41.timeline.ready)return false;
  const auto&profile=*FindSourceSniperLeaves41Profile(d->kind);const auto&t=d->sourceAttack41.timeline;
- if(!SourcePlantGraph41TimelineValid(profile,t,d->batchShotCount,d->kind==1290))return false;
+ if(!SourcePlantGraph41TimelineValid(profile,t,d->batchShotCount,d->kind==1290||d->kind==309))return false;
  FusionSourceGraph313Parameters input;if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
  const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&time){const auto&s=profile.graph->states[SourcePlantGraph41Index(profile,phase)];name=s.nullMotion?nullptr:s.nativeTrack;
   const float rate=FusionSourceGraph313Rate(s,FusionSourceGraph313Multiplier(s,input));time=name&&rate>0?float((double(loops)*s.duration+seconds)/rate):0;};
  out={};sample(t.phase,t.loops,t.seconds,out.state,out.seconds);if(t.blending){sample(t.outgoing,t.outgoingLoops,t.outgoingSeconds,out.outgoing,out.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}
  additive=profile.additive;base=additive?profile.baseIdle:nullptr;const float rate=profile.baseIdleSpeed*d->animationSpeed;baseSeconds=additive&&rate>0?d->idleSeconds/rate:0;return true;
+}
+
+bool GetNativeSourceSniperLeaves41SecondaryPose(const Plant*p,SourceAttackTimelinePose41&out)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!SniperLeaves41Plant(p)||d->kind!=309)return false;
+ const auto&profile=SourceSniperLeaves41::g309sprofile;const auto&t=d->sourceSniperLeaves41.secondary;
+ if(!SourcePlantGraph41TimelineValid(profile,t,d->sourceSniperLeaves41.secondaryEvents,false))return false;
+ FusionSourceGraph313Parameters input;if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
+ const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&time){const auto&clip=profile.graph->states[SourcePlantGraph41Index(profile,phase)];name=clip.nullMotion?nullptr:clip.nativeTrack;
+  const float rate=FusionSourceGraph313Rate(clip,FusionSourceGraph313Multiplier(clip,input));time=name&&rate>0?float((double(loops)*clip.duration+seconds)/rate):0;};
+ out={};sample(t.phase,t.loops,t.seconds,out.state,out.seconds);if(t.blending){sample(t.outgoing,t.outgoingLoops,t.outgoingSeconds,out.outgoing,out.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}return true;
+}
+
+void CaptureNativeSourceSniperLeaves41Target(const Plant*p,NativePlantData&out)
+{
+ if(!p||out.kind!=309||!FusionUsesSource41Plant(309))return;out.waterTargetId=0;out.waterTargetToken=0;
+ const auto*z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);const auto*d=GetNativeSourceZombieData(z);
+ if(z&&!z->mDead&&z->mNetId&&d){out.waterTargetId=z->mNetId;out.waterTargetToken=d->instanceToken;}
 }

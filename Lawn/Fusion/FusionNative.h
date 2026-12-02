@@ -71,6 +71,7 @@
 #include "FusionGarlicRules.h"
 #include "FusionPoisonRules.h"
 #include "FusionNativeZombies.h"
+#include "FusionSourceRandom41Rules.h"
 #include "FusionUmbrellaRules.h"
 #include "FusionUmbrellaBatchRules.h"
 #include "FusionNativeEquipment.h"
@@ -364,6 +365,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=960)||!SourceSea960_41ExactValid(d.sourceSea960_41)))return false;
     if(!SourcePlantwalker41Fresh(d.sourcePlantwalker41)&&(!FusionUsesSource41Plant(d.kind)||!SourcePlantwalker41Valid(d.kind,d.sourcePlantwalker41)))return false;
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==309&&
+       (d.sourceAttack41.timeline.ready?!SourceSniperLeaves309SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
     if(!FusionUsesSource41Plant(d.kind)&&d.sourceShootingLevel41)return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
@@ -478,7 +481,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&FindSourceSniperLeaves41Profile(d.kind)){
         const auto&c=d.sourceAttribute41;
         if(!neutral||c.maximum!=-1||c.completionPending||c.revision)return false;
-        if(d.kind==1272)return !c.ready&&!c.remaining&&!c.last&&d.sourceAttributeCount41>=0;
+        if(d.kind==1272||d.kind==309)return !c.ready&&!c.remaining&&!c.last&&d.sourceAttributeCount41>=0;
         return c.ready&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14;
     }
     if(FusionUsesSource41Plant(d.kind)&&SourceTower41Kind(d.kind)){
@@ -674,7 +677,7 @@ struct NativeProjectileData
 
 inline bool NativeProjectileHasSourceTarget41Fields(const NativeProjectileData& d)
 {return d.kind==8||d.kind==97||d.kind==210||d.sourceRevision41&&
-    ((d.kind==20&&d.sourceFromType41==252)||(d.kind==37&&d.sourceFromType41==1076));}
+    ((d.kind==20&&d.sourceFromType41==252)||(d.kind==37&&d.sourceFromType41==1076)||(d.kind==240&&d.sourceFromType41==309));}
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
     if(d.sourceRogueStatus41!=0&&(!d.sourceRevision41||d.kind!=3||d.sourceRogueStatus41!=3||!FusionUsesSource41Plant(352)))return false;
@@ -833,6 +836,8 @@ struct NativeContext
     int sourceSignalRewardTicks41[2]={-1,-1}; // Source per-interface Time.time gate; native host update boundary.
     bool sourceCampaign41Enabled=false;
     FusionCampaign41Key sourceCampaign41Key{}; // Immutable for this Board; derived from canonical boot.
+    SourceRandom41Config sourceRandomConfig41; // Actual three GameConfig booleans; default false, host-only.
+    std::unordered_map<uint32_t,SourceRandom41Actor> sourceRandom41; // Full generation, actual summoned/leader fields; no wire.
     FusionAdventureScheduler273State adventureScheduler; // Host-private; never serialized.
     int adventureTick = -1;
     int adventureEnemyCount = 0;

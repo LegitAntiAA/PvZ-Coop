@@ -128,6 +128,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(data.sourceTowards41!=255&&(data.sourceTowards41>1||!FusionUsesSource41Zombie(data.kind)))return false;
     if(!std::isfinite(data.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceHypnoArmor41!=0))return false;
     if(!std::isfinite(data.sourceLevitationArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceLevitationArmor41!=0))return false;
+    if(FusionUsesSource41Zombie(data.kind)&&(data.kind==105||data.kind==110||data.kind==215)&&data.firstArmorStage)return false;
     if(data.sourceLostBroken41&&data.kind!=93&&data.kind!=94&&data.kind!=95&&data.kind!=96&&data.kind!=99)return false;
     if(!SourceTimeBomb41Valid(data.sourceTimeBomb41))return false;
     if(!LawnFusionGenerated41::SourceDamage41MutableFactsValid({data.sourceTakeDamageMultiplier41,data.sourceFragileValue41,data.sourceArmor41,data.sourceFragile41})||

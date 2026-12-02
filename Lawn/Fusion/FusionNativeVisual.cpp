@@ -321,6 +321,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{309,"plant-source41-309","portrait-source41-309"},
 PlantPackage{1475,"plant-source41-1475","portrait-source41-1475"},
 PlantPackage{1468,"plant-source41-1468","portrait-source41-1468"},
 PlantPackage{1466,"plant-source41-1466","portrait-source41-1466"},
@@ -946,6 +947,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{240,"projectile-source41-240","idle",0.0f},
 ProjectilePackage{50,"projectile-source41-50","idle",0.0f},
 ProjectilePackage{182,"projectile-source41-182","idle",0.0f},
 ProjectilePackage{131,"projectile-source41-131","idle",0.0f},
@@ -2447,6 +2449,10 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&FindSourceSniperLeaves41Profile(kind)){
             stage="source4.1 Sniper leaves: ";
+            if(kind==309){
+                if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,240)||!EnsureNativePlantVisuals(mImpl->app->mBoard,255,&error))throw std::runtime_error(error);
+                for(uint16_t sound:{3,4,40,49,53,54,55})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source309 resource unavailable");
+            }
             if(!LawnNet::NetSourceSound284Ready(mImpl->app,140)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||
                (kind==1272&&!EnsureNativeSourceNuclearDoom41(mImpl->app->mBoard,1)))throw std::runtime_error("Source41 Sniper leaves resource unavailable");
         }
@@ -3106,6 +3112,14 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.rootFlipX=data->sourcePlantwalker41.towards==0;out.options.rollSpeed=data->sourcePlantwalker41.rollSpeed;
         if(previous)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{previous,outSeconds,weight};
         if(data->kind==1468&&data->sourcePlantwalker41.iceFrozen)out.options.spriteReplacements.push_back({"body","511bb45c54978054f8f166637ddb1772",1,1,1,false});
+    }
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==309&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceSniperLeaves41SecondaryPose(plant,phase))return false;
+        if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,1,1.f};
+            if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
+            else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+            else if(data->sourceSniperLeaves41.secondary.blending)layer.weight*=phase.incomingWeight;
+            out.options.extraStates.push_back(std::move(layer));}
     }
     if(IsNativeSourceTower41(plant)){
         SourceAttackTimelinePose41 phase;bool additive=false;if(!GetNativeSourceTower41Pose(plant,phase,additive))return false;

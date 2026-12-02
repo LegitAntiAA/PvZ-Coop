@@ -110,6 +110,9 @@ const char* CohortPrefab316(uint16_t kind)
     case 235:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ImpKing.prefab":nullptr;
     case 260:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/FootballBoss.prefab":nullptr;
     case 261:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/JacksonDriverBoss.prefab":nullptr;
+    case 105:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomZombie.prefab":nullptr;
+    case 110:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomPlusZombie.prefab":nullptr;
+    case 215:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/DiamondRandomZombie.prefab":nullptr;
     case 249:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateDolphin.prefab":nullptr;
     case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
     case 237:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/CherrySubmarine.prefab":nullptr;
@@ -472,12 +475,12 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {102,"2bb689c7afb3f6adc39f181e98ef6fe0bb5c7d00e3b1a8126dc39f15ef058dad",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {103,"e642bb4ec8d34948182c31edd267329254e2bc518cddd181820b53f9f8353156",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {104,"7c6f7e865eb6b65b18867ef5984aaa11ad642edc4eef16fc672a3c98afc1c061",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
-    {105,"9674a5743d9c3eb75667ce1732f53e1dfad037d5024c43af7d9a3e4f02ac09a5",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {105,"c2294bfda7be4ad94e276bcd1ecc523da882ae337bcdce9508bcdc388f845859",{2.957f,-1.072f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {106,"08e5d5b85c18fefbe390063bdca0daf06639e0f706b583627e6d0a768e4f36d7",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {107,"fc12b1bd9f8ca3b456da6bdd387a85c3462825e6a7eb59de835bc7a68ca72bd9",{0.903f,-0.395f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {108,"ee68d3c29ed88cfb9bfafaa7357dcc49a83a2e382877d769988916906fd2db5e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {109,"67ba3ec48a6b75bd297719f9d1d1119c315a363f16323e9a08c9771fdfaedc20",{2.28f,-1.87f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {110,"234a5f24d0e3cfe8d3ae473a3fe988837cf6ea28cf3b14f2b12a4a4c8cda3284",{0.81f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {110,"f9def0d9294bde0df4107cde95379a8bf4c59fecbe5a0249019013a6446d5625",{2.957f,-1.072f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {111,"2bc66a468c651c183e53710e358537a69597a8619e538f13e3455ac4fa0fb02c",{0.903f,-0.395f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {112,"6c184a6525b0e0c98f05a0614bea43c017d77cb92b66e94e728d5f81846b24b8",{4.411f,-1.343f,0.0f,0.0f,0.0f,0.0f,1.0f,0.33f,0.33f,0.33f},1.0f},
     {113,"c6e32b0f5ab57fd2a79acdd502b1ef81add3c67629310614827b662b2ee9be21",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
@@ -1009,6 +1012,9 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 234:model.fields351["changeSprites"]={"Imp/Zombie_imp_head/h_1","Machine/e1","Machine/h","Machine/e","Machine/e_1","Machine/b","Machine/c"};break;
     case 260:model.fields351["changeSprites"]={"Zombie_football_head/head"};break;
     case 261:model.fields351["changeSprites"]={"cartop1","back","HAT","Zombie_zamboni_2_damage1_2","hand","3_2","Credits_speaker \u62f7\u8d1d_2","Credits_speaker_1","4_2"};break;
+    case 105:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
+    case 110:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
+    case 215:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -1201,6 +1207,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     switch(kind)
     {
     case 201:requireExtra("Resources/Zombies/InTravel/JacksonDriver/damage1.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/Zombie_zamboni_2_damage1.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/damage2.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/Zombie_zamboni_2_damage2.asset");requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
+    case 105:case 110:case 215:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 133:case 115:case 116:case 117:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 49:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 114:
@@ -1491,7 +1498,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
         model->damagedCone[0]=ExtraSprite(package,first);model->damagedCone[1]=ExtraSprite(package,second);
         }
     }
-    if(kind==105||kind==110)
+    if((kind==105||kind==110)&&!core)
     {
         model->damagedCone[0]=ExtraSprite(package,kind==105?"Resources/zombies/zombie/Zombie_cone2.asset":"Resources/zombies/zombie/Gold2.asset");
         model->damagedCone[1]=ExtraSprite(package,kind==105?"Resources/zombies/zombie/Zombie_cone3.asset":"Resources/zombies/zombie/Gold3.asset");
@@ -1553,6 +1560,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     if(kind==18)required={"idle","die","shake"};
     if(SpecialZombie269PaperKind(kind))required={"idle","walk","walk2","attack","attack2","losePaper","die"};
     if(kind==104||kind==242||SourceGatlingPaper41Kind(kind))required.push_back("shoot");
+    if(core&&FusionRandomZombie360Kind(kind))required.insert(required.end(),{"attack2","swim","attack_water","water","drowning"});
     if(kind==11||kind==12||kind==13)required.insert(required.end(),{"swim","attackinwater","drowning"});
     if(kind==8)required.insert(required.end(),{"walk_","walk1_","attack_"});
     if(kind==0||kind==2||kind==4||snow)required.push_back("attack2");
@@ -2059,7 +2067,7 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
     if(data&&SnowKind41(data->kind))return SnowPose41(zombie,model,options);
     if(data&&FusionRandomZombie360Kind(data->kind))
     {
-        if(data->firstArmorStage>2)return false;
+        if(data->firstArmorStage>2||(FusionUsesSource41Zombie(data->kind)&&data->firstArmorStage))return false;
         if(!zombie->mHasHead)options.hiddenNodePaths.insert(options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
         if(!zombie->mHasArm)
         {
@@ -2068,7 +2076,7 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
         }
         options.nodeActivityOverrides.push_back({"LoseArm",!zombie->mHasArm});
         if(zombie->mHelmHealth<=0||zombie->mHelmType==HELMTYPE_NONE)options.hiddenNodePaths.push_back(model.conePath);
-        else if(data->kind==215)
+        else if(data->kind==215&&!FusionUsesSource41Zombie(215))
         {
             options.nodeActivityOverrides.push_back({"Zombie_head/Cone/Cone_1",data->firstArmorStage==1});
             options.nodeActivityOverrides.push_back({"Zombie_head/Cone/Cone_2",data->firstArmorStage==2});
@@ -2506,6 +2514,16 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(FusionRandomZombie360Kind(kind))
+    {
+        if(d->firstArmorStage||v.firstArmorStage)return false;
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm){
+            o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+            for(const auto& arm:m.upperArmPaths)if(!Extra316(m,o,arm,"Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset",4.f))return false;
+        }
+        if(!d->sourceFirstArmorPresent41)o.hiddenNodePaths.push_back(m.fields351.at("theFirstArmor").front());
+    }
     if(FusionLostMachine41Kind(kind))
     {
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());

@@ -1,5 +1,6 @@
 #include "FusionNativeZombies.h"
 #include "FusionNativeRandom360.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNative.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -19,7 +20,7 @@ namespace LawnFusion
 {
 namespace
 {
-struct Ref {Board* board=nullptr;uint32_t epoch=0,uid=0;bool operator==(const Ref&)const=default;};
+struct Ref {LawnApp* app=nullptr;Board* board=nullptr;uint64_t serial=0;uint32_t epoch=0,uid=0,token=0,id=0;uint16_t kind=0;bool operator==(const Ref&)const=default;};
 thread_local std::vector<Ref> active;
 bool Reject(std::string* error,const char* why){if(error)*error=why;return false;}
 bool World(Board* b)
@@ -35,7 +36,15 @@ bool Playing(const Zombie* z)
 Ref Identity(const Zombie* z)
 {
  const auto* c=z?GetNativeContext(z->mBoard):nullptr;
- return c?Ref{z->mBoard,c->epoch,z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z))}:Ref{};
+ const auto*d=GetNativeSourceZombieData(z);
+ return c&&d?Ref{z->mApp,z->mBoard,c->lifetimeSerial,c->epoch,z->mBoard->mZombies.DataArrayGetID(const_cast<Zombie*>(z)),d->instanceToken,z->mNetId,d->kind}:Ref{};
+}
+Zombie* Resolve(const Ref& ref)
+{
+ if(!ref.app||ref.app->mBoard!=ref.board)return nullptr;const auto*c=GetNativeContext(ref.board);
+ if(!c||c->lifetimeSerial!=ref.serial||c->epoch!=ref.epoch)return nullptr;
+ auto*z=ref.board->mZombies.DataArrayTryToGet(ref.uid);const auto*d=GetNativeSourceZombieData(z);
+ return z&&!z->mDead&&z->mApp==ref.app&&z->mBoard==ref.board&&z->mNetId==ref.id&&d&&d->kind==ref.kind&&d->instanceToken==ref.token?z:nullptr;
 }
 struct Scope {explicit Scope(Ref r){active.push_back(r);}~Scope(){active.pop_back();}};
 void MaxPeak(FusionSourceDeathBudget319& a,const FusionSourceDeathBudget319& b)
@@ -45,9 +54,11 @@ void MaxPeak(FusionSourceDeathBudget319& a,const FusionSourceDeathBudget319& b)
  a.coins=(std::max)(a.coins,b.coins);a.droppedCards=(std::max)(a.droppedCards,b.droppedCards);
  a.particleSystems=(std::max)(a.particleSystems,b.particleSystems);a.emitters=(std::max)(a.emitters,b.emitters);
 }
+#include "FusionNativeRandom41.inc"
 struct Plan {std::vector<uint16_t> pool;float shadowX=0,shadowY=0,rootX=0;bool buffCooldown=false;};
 bool Prepare(Zombie* z,const NativeRandom360Hooks& h,Plan& out,std::string* error)
 {
+ if(Source41Random(z)){Plan41 plan;return Prepare41(z,h,plan,error);}
  if(!Playing(z))return Reject(error,"Random360 requires current authoritative ordinary source Board");
  const auto* d=GetNativeSourceZombieData(z);Plan p;
  if(!d||!BuildFusionRandom360Pool(d->kind,z->mMindControlled,p.pool,error)||
@@ -98,6 +109,7 @@ Zombie* Spawn(Zombie* parent,uint16_t kind,float x,const NativeRandom360Hooks& h
 }
 bool Fall(Zombie* z,const NativeRandom360Hooks& h,std::string* error)
 {
+ if(Source41Random(z))return Fall41(z,h,error);
  if(!Authority(z))return Reject(error,"Random360 fall is authority-only");
  if(z->mDead||z->IsDeadOrDying()||NativeRandom360FallInProgress(z))return true;
  Plan p;if(!Prepare(z,h,p,error))return false;
@@ -142,9 +154,16 @@ bool IsNativeRandom360(const Zombie* z)
 bool NativeRandom360FallInProgress(const Zombie* z)
 {const auto ref=Identity(z);return ref.uid&&std::find(active.begin(),active.end(),ref)!=active.end();}
 bool EnsureNativeRandom360Resources(Board* b,uint16_t k,std::string* error)
-{return World(b)&&FusionRandomZombie360Kind(k)&&EnsureNativeSourceZombieVisuals(b,k,error)&&CanQueryNativeSourceZombieRoot273(b,k)&&EnsureNativeSourceEffect269(b,11,error);}
+{return World(b)&&FusionRandomZombie360Kind(k)&&(!FusionUsesSource41Zombie(k)||World41(b))&&EnsureNativeSourceZombieVisuals(b,k,error)&&CanQueryNativeSourceZombieRoot273(b,k)&&
+ (FusionUsesSource41Zombie(k)?EnsureNativeNpc41Effect(b,11,error):EnsureNativeSourceEffect269(b,11,error));}
+bool SetNativeSourceRandomConfig41(Board* b,const SourceRandom41Config& config)
+{auto*c=GetNativeContext(b);if(!c||!b||!b->mApp||b->mApp->NetIsClient()||!World41(b))return false;c->sourceRandomConfig41=config;return true;}
+bool SetNativeSourceDiamondRandomLeader41(Zombie* z,bool value)
+{const auto*d=GetNativeSourceZombieData(z);if(!d||d->kind!=215||!World41(z->mBoard))return false;auto*s=Actor41(z);if(!s)return false;s->leader=value;return true;}
 bool PreflightNativeRandom360Fall(Zombie* z,const NativeRandom360Hooks& h,std::string* error)
-{if(!Authority(z))return false;if(z->mDead||z->IsDeadOrDying()||NativeRandom360FallInProgress(z))return true;Plan p;return Prepare(z,h,p,error);}
+{if(!Authority(z))return false;
+ if(Source41Random(z)){if(z->mDead||GetNativeFusionZombieStatus(z)==1||NativeRandom360FallInProgress(z))return true;auto*s=Actor41(z);if(s&&s->summoned)return true;Plan41 p;return Prepare41(z,h,p,error);}
+ if(z->mDead||z->IsDeadOrDying()||NativeRandom360FallInProgress(z))return true;Plan p;return Prepare(z,h,p,error);}
 bool ApplyNativeRandom360FirstArmorDamage(Zombie* z,int damage,int& overflow,const NativeRandom360Hooks& h,std::string* error)
 {
  if(!IsNativeRandom360(z)||damage<0)return false;if(z->mNetGhost||z->mApp->NetIsClient()){overflow=0;return true;}

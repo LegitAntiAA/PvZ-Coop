@@ -830,6 +830,13 @@
       "sourceFieldsSha256": "9566146d98d7d4deb09b15dedb86f4544bc63526d9c90635a15b340ac0b9cd94"
     },
     {
+      "id": 105,
+      "name": "Mystery-box Zombie",
+      "introduce": "<align=left><color=black>Mystery-box Zombie came to be when an unassuming zombie put on a tattered cardboard box. It quickly realized there was a set of clothes waiting to be used, but couldn't quite put them on because the box didn't have eyeholes.\n\n- Written by Hazy</color>",
+      "info": "No one knows what's hiding inside the box.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After the box falls off, spawns a random non-Odyssey zombie with 20/40/60/80/100/120% of the original zombie's Toughness.\n<color=black>•</color> There is a 1% chance that a random Odyssey Modifier will drop when its box is dropped, up to 1 per minute.</color>",
+      "sourceFieldsSha256": "57bd409fdc826d89f08ab26c62179c3e70ac46e0a79f048ad35e748b5ed30b95"
+    },
+    {
       "id": 106,
       "name": "Buck-nut Zombie",
       "info": "It's a moving Buck-nut.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 2200 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Drops a Bucket when killed by projectiles.</color>",
@@ -860,6 +867,13 @@
       "introduce": "<align=left><color=black>Football-nut Zombie was once just an ordinary Football Zombie, until one day he collided with a nut that was spreading fertilizer. \"I don't know how this guy ended up on my head; it's suffocating me!\" lamented Football-nut Zombie.</color>",
       "cost": "",
       "sourceFieldsSha256": "e0b86f75167edec104434d02aba052e178525a2c63afd120857b77c198136814"
+    },
+    {
+      "id": 110,
+      "name": "Golden Mystery-box",
+      "introduce": "<align=left><color=black>Golden Mystery-box Zombie just can't make up his mind. One moment, he wants to dress up as a Buck-nut Zombie. The next, he's invested in reading like Scholar Zombie. Perhaps swatting that box off his head will help him make a decision...\n\n-Written by Hazy</color>",
+      "info": "A golden one!? I wonder what's inside this Mystery-box...\n\n<color=black>Toughness: </color><color=#4B0082>270 + 720 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>After the box falls off, spawns a random non-Odyssey zombie with full Toughness. Also has a chance to unlock an Odyssey Modifier when defeated, up to 1 per minute.</color>",
+      "sourceFieldsSha256": "7d40b1316cb345e8cbbe37e5eff7dd9320e5b6852b2b430a757fb42eee596e3d"
     },
     {
       "id": 111,

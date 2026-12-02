@@ -166,3 +166,8 @@ NativeSourceSeaFeed41Result FeedNativeSourceSeaCell41(Board*,int col,int row);
 
 }
 #endif
+
+namespace LawnFusion {void ResumeNativeSourceSniperGatling309_41(Board*,const SourceDelayedAction41&);
+bool GetNativeSourceSniperLeaves41SecondaryPose(const Plant*,SourceAttackTimelinePose41&);}
+
+namespace LawnFusion {struct NativePlantData;void CaptureNativeSourceSniperLeaves41Target(const Plant*,NativePlantData&);}

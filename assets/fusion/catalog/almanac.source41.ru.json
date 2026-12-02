@@ -597,6 +597,14 @@
       "sourceFieldsSha256": "39f1e26b3ecb805f81408318897f58532bde1773073046c3e4d1b45e2ebfe1ac"
     },
     {
+      "id": 309,
+      "name": "А.Л.Е.К.",
+      "introduce": "Доходы новой знаменитости давно обсуждают все. Он зарабатывает боями, интервью, участием в телешоу и продажей сувениров с орехом-зомби. Деньги уходят на имидж, добровольную уборку мусора в округе и лицензионные отчисления Ореху-чомперу.",
+      "info": "Вооружённая до зубов боевая машина с тяжёлым пулемётом и снайперской винтовкой.\n\nПрочность: 8000.\nСнайпер: 1800 урона каждые 1,5 секунды.\nПулемёт: 450 × 12 каждые 1,5 секунды.\n• Получаемый урон ограничен третью максимального здоровья. Защищён от раздавливания.\n• Выбирает ближайших зомби перед собой по всему газону, в том числе воздушные цели. После снайперского выстрела выпускает самонаводящиеся снаряды по той же цели. Снаряды могут проглотить даже гигантского зомби.\n• Каждый шестой выстрел наносит 1000000 урона, полностью восстанавливает здоровье и запускает особую атаку: поток снарядов по фиксированным направлениям и призыв гигантских орехов-зомби, которые наносят урон и отталкивают противников.",
+      "cost": "",
+      "sourceFieldsSha256": "bfba57f620d6a4131bc5fd34f9853f26f691b4a8efbe84726af95c2eb06ebc73"
+    },
+    {
       "id": 310,
       "name": "Ultra Mecha-nut",
       "info": "Possesses a massive body that absorbs damage for all plants on the lawn, and heals itself when other plants are healed.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Toughness: </color><color=#8B0000>64000</color>\n<color=black>Damage Cap: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Titan and tall plant, anti-crush.\n<color=black>•</color> Max HP can exceed toughness.\n<color=black>•</color> Absorbs damage for all plants across the field. Heals itself by the same amount whenever other plants on the field heal, and heals ×10 the amount from metal objects compared to Giga Mecha-nut.</color>",

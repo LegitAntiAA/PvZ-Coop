@@ -820,7 +820,7 @@ bool CanSpawnNativeSourceZombie(Board* board,const NativeSourceZombieSpawnReques
     if(FusionRandomZombie360Kind(kind))
     {
         const uint16_t one[]={kind};FusionSourceDeathBudget319 peak;std::string error;
-        if(!IsNativeSourceWorld313(board)||board->mPlantRow[row]==PLANTROW_POOL||
+        if(!IsNativeSourceWorld313(board)||(!FusionUsesSource41Zombie(kind)&&board->mPlantRow[row]==PLANTROW_POOL)||
            !EnsureNativeRandom360Resources(board,kind,&error)||!GetNativeSourceZombieBirthBudget319(board,one,peak,&error)||
            !CanAllocateNativeSourceBudget319(board,peak,&error))return false;
     }
