@@ -1,4 +1,5 @@
 #include "FusionNativeTower41.h"
+#include "FusionNativeKinematics41.h"
 #include "FusionSourceTower41GraphRules.h"
 #include "../GridItem.h"
 #include "FusionMiasmaCollision41.h"
@@ -1545,7 +1546,7 @@ bool GetNativeShooterBatchBaseVisualPose(const Plant* p,const char*& state,float
     return std::isfinite(elapsed)&&elapsed>=0;
 }
 bool NativeShooterBatchInvulnerable(const Plant* p)
-{const auto* d=GetNativePlantData(p);if(ThreeGatling1271Plant41(p))return d->sourceGatlingTimer41>0;if(NutGatling1423Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||Gatling41Plant(p))return !d->batchBagCount&&d->sourceGatlingTimer41>0;return d&&(SourceGatlingRage41(p)?(!d->batchBagCount&&p->mStateCountdown>0):FusionShooterBatchInvulnerable(d->kind,p->mStateCountdown));}
+{const auto* d=GetNativePlantData(p);if(IsNativeSourceTower41(p))return NativeSourceTowerMineInvincible41(p)&&!NativePlantDisabled363(p);if(ThreeGatling1271Plant41(p))return d->sourceGatlingTimer41>0;if(NutGatling1423Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||Gatling41Plant(p))return !d->batchBagCount&&d->sourceGatlingTimer41>0;return d&&(SourceGatlingRage41(p)?(!d->batchBagCount&&p->mStateCountdown>0):FusionShooterBatchInvulnerable(d->kind,p->mStateCountdown));}
 void NativeShooterBatchChomperSwallowed(Plant* p)
 {
     const auto* d=GetNativePlantData(p);if(!d||d->kind!=1192||!Live(p))return;
@@ -1562,6 +1563,7 @@ bool LaunchNativePotatoPuff(Plant* p,int damage)
 }
 bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
+    if(Watercan16441(p))return true;
     if(SourceFlat8_10_50_41(p))return true;
     if(SeaMelee5Projectile41(p))return true;
     if(ShooterGrowth3Projectile41(p))return true;
@@ -1590,6 +1592,7 @@ bool GetNativeShooterBatchProjectileCenter(const Projectile* p,float& x,float& y
 {if(!IsNativeShooterBatchProjectile(p))return false;x=p->mPosX+20;y=p->mPosY+p->mPosZ+20;return std::isfinite(x)&&std::isfinite(y);}
 bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
+    if(Watercan16441(p))return GetNativeSource41ProjectileRect(p,rect);
     if(SourceFlat8_10_50Rect41(p,rect))return true;
     if(SeaMelee5ProjectileRect41(p,rect))return true;
     if(ShooterGrowth3ProjectileRect41(p,rect))return true;
@@ -1647,6 +1650,7 @@ bool NativeShooterBatchProjectileExpired(const Projectile* p)
 }
 bool MoveNativeShooterBatchProjectile(Projectile* p)
 {
+    if(MoveWatercan16441(p))return true;
     if(MoveSourceFlat8_10_50_41(p))return true;
     if(MoveSeaMelee5Projectile41(p))return true;
     if(MoveShooterGrowth3Projectile41(p))return true;
@@ -1678,6 +1682,7 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
 }
 bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 {
+    if(Watercan16441(p))return Watercan164Target41(p,z);
     if(SourceFlat8_10_50_41(p))return SourceFlat8_10_50Target41(p,z);
     if(SeaMelee5Projectile41(p))return SeaMelee5ProjectileTarget41(p,z);
     if(ShooterGrowth3Projectile41(p))return ShooterGrowth3ProjectileTarget41(p,z);
@@ -1709,6 +1714,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 }
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(Watercan164Hit41(p,z))return true;
     if(SourceFlat8_10_50Hit41(p,z))return true;
     if(SeaMelee5ProjectileHit41(p,z))return true;
     if(ShooterGrowth3ProjectileHit41(p,z))return true;
@@ -1954,6 +1960,7 @@ bool ApplyNativeSuperCherryProjectileImpact(Projectile* p,Plant* attacked,bool p
 
 bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
 {
+    if(CollideWatercan16441(p))return true;
     if(CollideSourceFlat8_10_50_41(p))return true;
     if(CollideSeaMelee5Projectile41(p))return true;
     if(CollideShooterGrowth3Projectile41(p))return true;

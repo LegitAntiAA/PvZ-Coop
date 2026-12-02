@@ -1,5 +1,6 @@
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeSourceSignal41.h"
@@ -423,21 +424,26 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  if(ice&&!SetNativeSourceIceDoomFreeze41(b,10.f))return true;
  ApplyNativeSourceDoom41(b,x,y,col,row,true,ice,attack.damage,key.kind);return true;
 }
-bool CanApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report)
+bool CanApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,float sourceRadius)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
-       !std::isfinite(x)||!std::isfinite(y)||row<0||row>=GetNativeFusionRowCount(b)||raw<0)return false;
+       !std::isfinite(x)||!std::isfinite(y)||!std::isfinite(sourceRadius)||sourceRadius<=0||row<0||row>=GetNativeFusionRowCount(b)||raw<0)return false;
     Zombie*z=nullptr;while(b->IterateZombies(z)){
         const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
-        bool hit=false;if(!CircleHit(z,x,y,1,hit))return false;if(hit&&!CanApplyNativeSourceTypedDamage41(z,10,raw,report,false))return false;
+        bool hit=false;if(!CircleHit(z,x,y,sourceRadius,hit))return false;if(hit&&!CanApplyNativeSourceTypedDamage41(z,10,raw,report,false))return false;
     }return true;
 }
-bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback)
+bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback,float sourceRadius,NativeSourcePotatoAllocatedCallback41 allocatedCallback)
 {
-    if(!CanApplyNativeSourcePotatoArea41(b,x,y,row,raw,report))return false;World world(b);std::vector<Ref> refs;Zombie*z=nullptr;
-    while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
-        bool hit=false;if(CircleHit(z,x,y,1,hit)&&hit)refs.push_back({b->mZombies.DataArrayGetID(z),z->mNetId});}
-    for(auto ref:refs){if(!world.Same())return true;if((z=world.Resolve(ref))){ApplyNativeSourceTypedDamage41(z,10,raw,report,false);if(!world.Same())return true;if(callback&&(z=world.Resolve(ref)))callback(z);}}return true;
+ if(!CanApplyNativeSourcePotatoArea41(b,x,y,row,raw,report,sourceRadius))return false;
+ World world(b);std::vector<NativePoisonRecipient41> refs;Zombie*z=nullptr;
+ while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
+  bool hit=false;if(CircleHit(z,x,y,sourceRadius,hit)&&hit){NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return false;refs.push_back(ref);}}
+ for(const auto&ref:refs){if(!world.Same())return true;if((z=ResolveNativePoisonRecipient41(ref))){
+  (void)ApplyNativeSourceTypedDamage41(z,10,raw,report,false);if(!world.Same())return true;
+  if(callback&&(z=ResolveNativePoisonRecipient41(ref)))callback(z);
+  if(!world.Same())return true;if(allocatedCallback)allocatedCallback(ref);}}
+ return true;
 }
 
 #include "FusionSourceSuperHypno41.inc"

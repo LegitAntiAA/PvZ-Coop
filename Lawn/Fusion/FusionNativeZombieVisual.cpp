@@ -3785,7 +3785,8 @@ bool QueryNativeSourceZombieColCenter41(const Zombie* zombie,float& x,float& y,b
     for(uint8_t i=1;i<count;++i){left=(std::min)(left,points[i].x);right=(std::max)(right,points[i].x);top=(std::min)(top,points[i].y);bottom=(std::max)(bottom,points[i].y);}
     x=(left+right)*.5f;y=(top+bottom)*.5f;return std::isfinite(x)&&std::isfinite(y);
 }
-bool QueryNativeSourceZombieColliderCenter41(const Zombie* zombie,float& x,float& y)
+namespace {
+bool QuerySourceZombieBoundsPoint41(const Zombie* zombie,float& x,float& y,bool upper)
 {
     x=y=0;
     if(!zombie||!zombie->mApp||!zombie->mBoard||zombie->mApp->NetIsClient()||zombie->mNetGhost||zombie->mApp->mBoard!=zombie->mBoard)return false;
@@ -3809,8 +3810,13 @@ bool QueryNativeSourceZombieColliderCenter41(const Zombie* zombie,float& x,float
     if(!context->zombieVisuals->MiasmaRootCore41(zombie,points,count,enabled,true,true)||!count||!same())return false;
     float left=points[0].x,right=left,top=points[0].y,bottom=top;
     for(uint8_t i=1;i<count;++i){left=(std::min)(left,points[i].x);right=(std::max)(right,points[i].x);top=(std::min)(top,points[i].y);bottom=(std::max)(bottom,points[i].y);}
-    x=(left+right)*.5f;y=(top+bottom)*.5f;return std::isfinite(x)&&std::isfinite(y);
+    x=(left+right)*.5f;y=upper?top:(top+bottom)*.5f;return std::isfinite(x)&&std::isfinite(y);
 }
+}
+bool QueryNativeSourceZombieColliderCenter41(const Zombie*z,float&x,float&y)
+{return QuerySourceZombieBoundsPoint41(z,x,y,false);}
+bool QueryNativeSourceZombieColliderPosition41(const Zombie*z,float&x,float&y)
+{return QuerySourceZombieBoundsPoint41(z,x,y,true);}
 bool GetNativeSourceZombieMatrix313(const Zombie* zombie,const char* path,std::array<float,6>& result)
 {
     const auto* context=GetNativeContext(zombie?zombie->mBoard:nullptr);

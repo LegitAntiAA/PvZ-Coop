@@ -213,6 +213,7 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
         if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst)ResumeNativeSourceSniperGatling309_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::TowerMineRiseOver41||action.kind==SourceDelayedAction41Kind::TowerMineDelayDie41)ResumeNativeSourceTowerMine41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::TowerProduceSun41)ResumeNativeSourceTowerSun41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra)ResumeNativeSourceThreeGatling1271_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::CherryGatling901Burst)ResumeNativeSourceCherryUltimate901_41(board,action);

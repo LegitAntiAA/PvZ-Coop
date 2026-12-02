@@ -321,6 +321,11 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{368,"plant-source41-368","portrait-source41-368"},
+PlantPackage{365,"plant-source41-365","portrait-source41-365"},
+PlantPackage{357,"plant-source41-357","portrait-source41-357"},
+PlantPackage{356,"plant-source41-356","portrait-source41-356"},
+PlantPackage{354,"plant-source41-354","portrait-source41-354"},
 PlantPackage{309,"plant-source41-309","portrait-source41-309"},
 PlantPackage{1475,"plant-source41-1475","portrait-source41-1475"},
 PlantPackage{1468,"plant-source41-1468","portrait-source41-1468"},
@@ -947,6 +952,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{164,"projectile-source41-164","idle",0.0f},
 ProjectilePackage{240,"projectile-source41-240","idle",0.0f},
 ProjectilePackage{50,"projectile-source41-50","idle",0.0f},
 ProjectilePackage{182,"projectile-source41-182","idle",0.0f},
@@ -1394,6 +1400,28 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
     auto visual = std::make_unique<PlantVisual>();
     const auto plantPath = root/package.name/"animation.json";
     const Json plant = ReadPackage(plantPath);
+    if(FusionUsesSource41Plant(package.kind)&&(package.kind==357||package.kind==982))
+    {
+        // These own prefabs inherit two visual curves for one absent child.
+        // Keep the source curves: Unity and ApplyClip ignore that missing path.
+        const bool prism=package.kind==357;
+        const std::string absent=prism?"body/I2":"UltimateLight";
+        const std::string prefab=prism?"Resources/Plants/_TowerPlant/ElectricOnion/ElectricOnionprefab.prefab":
+            "Resources/Plants/Plantern/ThreeGoldPlantern/GoldThreePlanternprefab.prefab";
+        if(plant.at("sourcePrefab")!=prefab||plant.at("ignoredBindings")!=Json::array({absent})||
+           !plant.at("deferredComponents").empty()||plant.at("nodes").size()!=(prism?11:21)||plant.at("sprites").size()!=(prism?10:13))
+            throw std::runtime_error("source retained orphan visual scope differs");
+        for(const auto&node:plant.at("nodes"))if(node.at("path")==absent)
+            throw std::runtime_error("source orphan target is no longer absent");
+        unsigned retained=0;
+        for(const auto&clip:plant.at("clips"))for(const auto&curve:clip.at("curves"))if(curve.at("path")==absent){
+            const auto type=curve.at("kind").get<std::string>();
+            if(type!="scale"&&!(type=="float"&&((curve.at("classID")==212&&curve.at("attribute")=="m_Color.a")||
+               (prism&&curve.at("classID")==1&&curve.at("attribute")=="m_IsActive"))))throw std::runtime_error("foreign orphan source curve");
+            ++retained;
+        }
+        if(retained!=2)throw std::runtime_error("source orphan curve count differs");
+    }
     std::vector<int64_t> particleProof;
     for(const auto& component:plant.value("nonRenderingComponents",Json::array()))
         if(component.at("typeId")==198||component.at("typeId")==199)particleProof.push_back(component.at("fileId").get<int64_t>());
@@ -3125,6 +3153,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;bool additive=false;if(!GetNativeSourceTower41Pose(plant,phase,additive))return false;
         out.options.baseBlend.reset();out.actionState=nullptr;out.actionSeconds=-1;out.options.attackSpeed=data->sourceTower41.attackSpeed;
         out.options.rootFlipX=data->sourceTower41.towards==0;
+        if(data->kind==368){SourceAttackTimelinePose41 shot;if(!GetNativeSourceTower368ShootPose41(plant,shot))return false;
+            if(shot.state||shot.outgoing){FusionAnimationDrawOptions::ExtraState layer{shot.state?shot.state:shot.outgoing,shot.state?shot.seconds:shot.outgoingSeconds,1,1.f};
+                if(!shot.state)layer.weight*=1.f-shot.incomingWeight;
+                else if(shot.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{shot.outgoing,shot.outgoingSeconds,shot.incomingWeight};
+                else if(data->batchBagCount&16)layer.weight*=shot.incomingWeight;
+                out.options.extraStates.push_back(std::move(layer));}}
+        if(data->kind==357)out.options.extraStates.push_back({"electric",data->idleSeconds/data->animationSpeed,1,1.f});
         if(data->kind==353||data->kind==367){
             out.options.nodeActivityOverrides.push_back({"Wallnut_body",data->damageStage==0});
             out.options.nodeActivityOverrides.push_back({"Wallnut_cracked1",data->damageStage==1});

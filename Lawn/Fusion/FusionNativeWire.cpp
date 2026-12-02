@@ -211,9 +211,14 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356);
     if(SourceTower41Kind(v.kind)){auto&t=v.sourceTower41;io.U8(t.towards);io.U8(t.upgradeType);io.F32(t.basicDamage);io.F32(t.attackSpeed);io.F32(t.attackTimer);}
     if(v.kind==353)io.F32(v.sourceTowerNutSpeed41);
+    if(v.kind==354){io.Bool(v.sourceTowerMineReady41);io.Bool(v.sourceTowerMineExploded41);}
+    if(v.kind==354||v.kind==368)io.Bool(v.sourceTowerMineInvincible41);
+    if(v.kind==356)io.Bool(v.sourceTowerChompCanChew41);
+    if(v.kind==357)io.I32(v.sourceTowerPrismStage41);
+    if(v.kind==368){io.F32(v.sourceTowerThreeTimer41);io.F32(v.sourceTowerThreeCooldown41);io.F32(v.sourceTowerThreeFade41);}
     if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
     auto& producer=v.sourceProducer41;io.Bool(producer.ready);io.F32(producer.remaining);io.F32(producer.interval);io.F32(producer.pending);io.F32(producer.changeRemaining);io.U8(producer.stage);
     if(producer.repairJobs.size()>65535){io.valid=false;return;}
@@ -858,7 +863,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&FindSourceThrowerEmission41(v.kind)&&bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;
         if(FusionUsesSource41Plant(v.kind)&&SourceTower41Kind(v.kind)){
             if(!v.sourceAttack41.timeline.ready||!SourceTower41GraphValid(v.kind,v.sourceAttack41,v.batchShotCount)||
-               v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken)return false;continue;
+               v.productionTicks||v.pendingProductionTicks||((v.kind==356||v.kind==357)?bool(v.waterTargetId)!=bool(v.waterTargetToken):v.waterTargetId||v.waterTargetToken))return false;continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1064){
             if(v.damageStage||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
@@ -1163,7 +1168,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.plants)
     {
         const auto& data=record.data;
-        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind));}))return false;
+        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind))&&(data.kind!=357||target.data.kind==357);}))return false;
         if(data.sourceFollowPlant41.id&&(!SourceGatlingBaby1471HostKind41(data.kind)||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceFollowPlant41.id&&target.data.instanceToken==data.sourceFollowPlant41.token&&target.data.kind==1471&&FusionUsesSource41Plant(1471); })))return false;
         if(data.sourceJalapuff41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& owner){return owner.id==data.sourceJalapuff41.id&&owner.data.instanceToken==data.sourceJalapuff41.token&&owner.data.kind==990&&FusionUsesSource41Plant(990);}))return false;
     }
@@ -1210,8 +1215,10 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     {
         const auto& v = record.data;
         const auto state=std::find_if(frame.star269Projectiles.begin(),frame.star269Projectiles.end(),[&](const auto& s){return s.id==record.id;});
-        if(v.sourceTargetId41){const auto target=std::find_if(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& r){return r.id==v.sourceTargetId41;});
-            if(target==frame.zombieIdentities.end()||target->data!=v.sourceTargetToken41)return false;}
+        if(v.sourceTargetId41){
+            if(v.kind==164){const auto target=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto&r){return r.id==v.sourceTargetId41&&r.data.instanceToken==v.sourceTargetToken41&&r.data.kind==365&&FusionUsesSource41Plant(365);});if(target==frame.plants.end())return false;}
+            else {const auto target=std::find_if(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&r){return r.id==v.sourceTargetId41;});if(target==frame.zombieIdentities.end()||target->data!=v.sourceTargetToken41)return false;}}
+        if(v.kind==164&&v.sourceParentId41&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto&r){return r.id==v.sourceParentId41&&r.data.instanceToken==v.sourceParentToken41&&r.data.kind==365&&FusionUsesSource41Plant(365);}))return false;
         const auto* star=state==frame.star269Projectiles.end()?nullptr:&state->data;
         const auto motion=v.goldAttracted&&(v.specialType==4||v.specialType==5)?MOTION_THREEPEATER:
             star?(v.specialType==6?MOTION_HOMING:MOTION_STAR):NativeProjectileMetadataMotion(v);

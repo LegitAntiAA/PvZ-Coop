@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativeTower41.h"
 #include "../Fusion/FusionPerf377.h"
 #include "../Fusion/FusionNativeReactive41.h"
 #include "../Fusion/FusionNativeShooterTiming.h"
@@ -307,6 +308,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
                 if(target&&!target->mDead&&target->mNetId&&identity){captured.waterTargetId=target->mNetId;captured.waterTargetToken=identity->instanceToken;}
             }
             LawnFusion::CaptureNativeSourceJalaPuffReferences41(plant,captured);
+            LawnFusion::CaptureNativeSourceTowerReferences41(plant,captured);
             if(LawnFusion::FusionUsesSource41Plant(captured.kind)){
                 captured.sourceSnapshotHealth41=(std::max)(0,plant->mPlantHealth);captured.sourceSnapshotMaximum41=plant->mPlantMaxHealth;
             }else captured.sourceSnapshotHealth41=captured.sourceSnapshotMaximum41=0;
@@ -340,9 +342,13 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
                 LawnFusion::NativeProjectileData captured;
                 if(!LawnFusion::CaptureNativeProjectileSource41(projectile,captured))return false;
                 if(captured.sourceRevision41&&LawnFusion::NativeProjectileHasSourceTarget41Fields(captured)){
+                    if(captured.kind==164){auto*target=board->mPlants.DataArrayTryToGet(captured.sourceTargetToken41);const auto*identity=LawnFusion::GetNativePlantData(target);
+                        if(!target||target->mDead||!identity||identity->kind!=365||target->mNetId!=captured.sourceTargetId41||identity->instanceToken!=captured.sourceTargetToken41){captured.sourceTargetId41=0;captured.sourceTargetToken41=0;}}
+                    else {
                     captured.sourceTargetId41=0;captured.sourceTargetToken41=0;
                     auto*z=board->ZombieTryToGet(projectile->mTargetZombieID);const auto*identity=LawnFusion::GetNativeSourceZombieData(z);
                     if(z&&!z->mDead&&z->mNetId&&identity){captured.sourceTargetId41=z->mNetId;captured.sourceTargetToken41=identity->instanceToken;}
+                    }
                     if(captured.sourceParentId41){bool present=false;
                         for(const auto& item:context->plants)if(item.second.instanceToken==captured.sourceParentToken41){
                             auto*p=board->mPlants.DataArrayTryToGet(item.first);if(p&&!p->mDead&&p->mNetId==captured.sourceParentId41){present=true;break;}}
@@ -1008,7 +1014,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {
         auto* p=board->NetGetGhostProjectile(record.id);
         if(!LawnFusion::AttachNativeProjectile(board,p,record.data)||!LawnFusion::AdoptNativeProjectileSource41(p,record.data))return false;
-        if(record.data.sourceRevision41&&LawnFusion::NativeProjectileHasSourceTarget41Fields(record.data)){
+        if(record.data.sourceRevision41&&record.data.kind!=164&&LawnFusion::NativeProjectileHasSourceTarget41Fields(record.data)){
             auto*z=record.data.sourceTargetId41?board->NetGetGhostZombie(record.data.sourceTargetId41):nullptr;
             p->mTargetZombieID=z?board->ZombieGetID(z):ZOMBIEID_NULL;
         }

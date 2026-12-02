@@ -343,6 +343,11 @@
     "fusion.tower.info.360": "Basic: damage +50%.\nA: damage +200%.\nB: recharge speed +100%.",
     "fusion.tower.info.362": "Basic: damage and speed +20%.\nA: only puff shots, damage +200%.\nB: double fume reach, damage +100%.",
     "FUSION_TOWER_353_INFO": "Basic: +2000 health and maximum health.\nBranch A: triple health and maximum health.\nBranch B: recover 100 health every 3 seconds.",
-    "FUSION_TOWER_367_INFO": "Basic: +0.5 damage multiplier.\nBranch A: recover half of current damage after landing.\nBranch B: +50% landing damage per captured target."
+    "FUSION_TOWER_367_INFO": "Basic: +0.5 damage multiplier.\nBranch A: recover half of current damage after landing.\nBranch B: +50% landing damage per captured target.",
+    "fusion.tower.info.354": "Basic: damage +50%. A: blast radius +50%. B: damage +100%.",
+    "fusion.tower.info.356": "Basic: damage +20%, digestion 30s. A: damage +100%. B: digestion 15s.",
+    "fusion.tower.info.357": "Basic: damage +50%. A: full secondary damage. B: damage +300%, no secondary lightning.",
+    "fusion.tower.info.365": "Basic: damage and attack speed +20%. A: damage +200%. B: attack speed +100%, returning balls may choose the emitter.",
+    "fusion.tower.info.368": "Basic: damage +50%. A: damage +200%. B: five-second barrage on the independent sixty-second cooldown."
   }
 }

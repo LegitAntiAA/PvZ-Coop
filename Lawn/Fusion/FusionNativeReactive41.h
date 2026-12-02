@@ -23,9 +23,11 @@ void CaptureNativeSourceUltimateIceTarget41(const Plant*,NativePlantData&);
 void InitializeNativeSourceCrater41(GridItem*,float x,float y);
 bool SetNativeSourceCraterEmbered41(Board*,int column,int row,bool value=true);
 void UpdateNativeSourceCrater41(GridItem*);
-bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report);
+bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,float sourceRadius=1.f);
 using NativeSourcePotatoCallback41=void(*)(Zombie*);
-bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr);
+struct NativePoisonRecipient41;
+using NativeSourcePotatoAllocatedCallback41=void(*)(const NativePoisonRecipient41&);
+bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr,float sourceRadius=1.f,NativeSourcePotatoAllocatedCallback41 allocatedCallback=nullptr);
 void NativeSourceUltimateJalapenoZombieDeath41(Zombie*);
 // Only the common native HP-death paths, before Die; true consumes handling.
 // Rescue callbacks can retire actors/replace Board, so callers must rebind.

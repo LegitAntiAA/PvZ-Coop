@@ -7,9 +7,11 @@ const char* Tower41Muzzle(uint16_t kind)
 {return kind==350||kind==352||kind==355||kind==358||kind==360||kind==362?"Shoot":kind==351?"FumeShroom_head/Shoot":kind==353?"Shoot":kind==357?"body/C1":kind==365?"ball":kind==368?"headwhite/headred":nullptr;}
 bool Tower41Damage(Plant*p,int&raw)
 {const auto*d=GetNativePlantData(p);return d&&NativePlantSourceAttack41Valid(*d)&&SourceTower41Damage(d->sourceTower41,d->sourceAttack41.damage,raw);}
+bool TowerWater365Check41(Plant*,Zombie*);
 bool Tower41CheckZombie(Plant*p,Zombie*z)
 {
- const auto*d=GetNativeSourceZombieData(z);if(!d||z->mDead||z->mRow!=p->mRow||
+ if(GetNativePlantData(p)->kind==365)return TowerWater365Check41(p,z);
+ const auto*d=GetNativeSourceZombieData(z);if(!d||z->mDead||(GetNativePlantData(p)->kind==368?std::abs(z->mRow-p->mRow)>1:z->mRow!=p->mRow)||
   !FusionPlantSearchUniqueZombieAllowed(GetNativeFusionZombieStatus(z),z->mMindControlled,d->beforeDying))return false;
  float x=0,y=0,zx=0,zy=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y)||!GetNativeSourceZombie269NodePoint(z,"Shadow",zx,zy))return false;
  return GetNativePlantData(p)->sourceTower41.towards==1?zx>x:zx<x;
@@ -27,13 +29,15 @@ bool Tower41FumeTarget(Plant*p,Zombie*z)
 }
 bool Tower41CheckGrave(Plant*p)
 {
- GridItem*g=nullptr;while(p->mBoard->mGridItems.IterateNext(g))if(!g->mDead&&g->mGridItemType==GRIDITEM_GRAVESTONE&&g->mGridY==p->mRow&&
+ if(GetNativePlantData(p)->kind==365)return false;
+ GridItem*g=nullptr;while(p->mBoard->mGridItems.IterateNext(g))if(!g->mDead&&g->mGridItemType==GRIDITEM_GRAVESTONE&&(GetNativePlantData(p)->kind==368?std::abs(g->mGridY-p->mRow)<=1:g->mGridY==p->mRow)&&
   (GetNativePlantData(p)->sourceTower41.towards==1?g->mGridX>=p->mPlantCol:g->mGridX<=p->mPlantCol))return true;
  return false;
 }
+bool Tower41Event(Plant*,FusionSourceGraph313Event,int32_t);
 bool Tower41Shootable(Plant*p)
 {
- const auto kind=GetNativePlantData(p)->kind;if(kind==353||kind==367)return false;if(kind==351||kind==359)return true;
+ const auto kind=GetNativePlantData(p)->kind;if(kind==368&&(GetNativePlantData(p)->batchMode!=31||GetNativePlantData(p)->sourceTowerThreeTimer41>0))return false;if(kind==353||kind==354||kind==356||kind==357||kind==367)return false;if(kind==351||kind==359)return true;
  std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!Tower41CheckZombie(p,z))continue;
   if(kind==355){float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y)||!Tower41Circle(z,x,y,2))continue;}
@@ -46,12 +50,14 @@ bool Tower41Shootable(Plant*p)
 bool Tower41ProjectileBindings(Plant*p)
 {
  const auto kind=GetNativePlantData(p)->kind;
+ if(kind==368)return EnsureNativeProjectileVisuals(p->mBoard,7);
+ if(kind==365)return EnsureNativeProjectileVisuals(p->mBoard,164);
  if(kind==353)return EnsureNativeProjectileVisuals(p->mBoard,39);
   if(kind==350)return EnsureNativeProjectileVisuals(p->mBoard,8);
  if(kind==352)return EnsureNativeProjectileVisuals(p->mBoard,3);
  if(kind==358)return EnsureNativeProjectileVisuals(p->mBoard,10)&&EnsureNativeProjectileVisuals(p->mBoard,50);
  if(kind==362)return EnsureNativeProjectileVisuals(p->mBoard,9);
- return kind==351||kind==355||kind==359||kind==360||kind==367;
+ return kind==351||kind==354||kind==355||kind==356||kind==357||kind==359||kind==360||kind==367;
 }
 bool Tower41Bindings(Plant*p)
 {
@@ -59,6 +65,7 @@ bool Tower41Bindings(Plant*p)
   !FindSourceTower41GraphProfile(d->kind)||!GetNativeSourcePlantNodePoint(p,"Shadow",x,y)||!Tower41ProjectileBindings(p))return false;
  const auto*m=Tower41Muzzle(d->kind);return !m||GetNativeSourcePlantNodePoint(p,m,x,y);
 }
+bool TowerPrism357Search41(Plant*);
 bool Tower41Grow(Plant*p)
 {if(!p||GetNativePlantData(p)->kind!=359)return false;auto*d=GetNativePlantData(p);d->batchMode=0;d->sourceAttack41.timeline.shootQueued=true;
  LawnNet::NetPlaySourceSound284(p->mApp,56,.5f,1.f);return true;}
@@ -68,7 +75,12 @@ bool Tower41Attribute(const NativePlant41Key&key)
   (void)RecoverNativeSourcePlantTyped41(p,100,0);if(!(p=ResolveNativeAttributePlant41(key)))return true;
   SourceAttributeClock41 next;if(!TryAssignSourceAttributeCountdown41(GetNativePlantData(p)->sourceAttribute41,3,next))return false;
   GetNativePlantData(p)->sourceAttribute41=next;return true;
- }return key.kind!=359||GetNativePlantData(p)->batchMode!=34||Tower41Grow(p);}
+ }
+ if(key.kind==368){auto*d=GetNativePlantData(p);d->batchRageTicks|=1;d->batchMode=30;d->sourceTowerMineInvincible41=true;LawnNet::NetPlaySourceSound284(p->mApp,48,.5f,1.f);return true;}
+ if(key.kind==356){GetNativePlantData(p)->sourceAttack41.timeline.shoot2Queued=true;return true;}
+ if(key.kind==357){if(!GetNativePlantData(p)->batchMode&&!TowerPrism357Search41(p))return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;
+  SourceAttributeClock41 c;if(!TryAssignSourceAttributeCountdown41(GetNativePlantData(p)->sourceAttribute41,1.5f,c))return false;GetNativePlantData(p)->sourceAttribute41=c;return true;}
+ return key.kind!=359||GetNativePlantData(p)->batchMode!=34||Tower41Grow(p);}
 bool Tower41Area(Plant*p,uint16_t kind)
 {
  NativePlant41Key owner;if(!TryBindNativePlant41(p,owner))return false;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;
@@ -89,9 +101,15 @@ bool Tower41Area(Plant*p,uint16_t kind)
 }
 
 #include "FusionSourceTowerNut41.inc"
+#include "FusionSourceTowerFive41.inc"
+#include "FusionSourceWatercan164_41.inc"
+#include "FusionSourceTowerThree368_41.inc"
 bool Tower41AnimShoot(Plant*p)
 {
  if(!Tower41Bindings(p))return false;const auto*d=GetNativePlantData(p);const auto kind=d->kind;
+ if(kind==368)return TowerThree368AnimShoot41(p);
+ if(kind==365)return TowerWater365AnimShoot41(p);
+ if(kind==357)return TowerPrism357AnimShoot41(p);
  if(kind==355||kind==360){
   // Own39 (355) / GameAPP.particles31 (360) are pure presentation tails.
   // Preserve genuine typed14/SetCold/Addfreeze semantics without an FX alias.
@@ -139,6 +157,13 @@ bool Tower41Shoot(Plant*p)
 }
 bool Tower41Event(Plant*p,FusionSourceGraph313Event e,int32_t)
 {
+ if(e==FusionSourceGraph313Event::PlantPotatoRaised41){GetNativePlantData(p)->batchMode=31;return true;}
+ if(e==FusionSourceGraph313Event::PlantPotatoRising41){GetNativePlantData(p)->batchMode=30;return true;}
+ if(e==FusionSourceGraph313Event::PlantStartRise41){GetNativePlantData(p)->sourceTowerMineInvincible41=true;LawnNet::NetPlaySourceSound284(p->mApp,48,.5f,1.f);return TowerMine354Invoke41(p,SourceDelayedAction41Kind::TowerMineRiseOver41,1.f);}
+ if(e==FusionSourceGraph313Event::PlantRiseOver41){GetNativePlantData(p)->sourceTowerMineReady41=true;return true;}
+ if(e==FusionSourceGraph313Event::PlantChompBite41)return TowerChomp356Bite41(p);
+ if(e==FusionSourceGraph313Event::PlantToChew41){auto*d=GetNativePlantData(p);if(!d->sourceTowerChompCanChew41)return true;d->sourceTowerChompCanChew41=false;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+  return PlayNativeSourcePlantGraph41(key,*FindSourceTower41GraphProfile(356),SourceAttackPhase41::TowerAction2_41,Tower41Event);}
  if(e==FusionSourceGraph313Event::PlantStartJump41)return true; // Collider gate reads the already committed first marker.
  if(e==FusionSourceGraph313Event::PlantAnimCrash41)return TowerNut41Crash(p);
  if(e==FusionSourceGraph313Event::PlantDefaultStatus41){GetNativePlantData(p)->batchMode=0;return true;}
@@ -152,7 +177,10 @@ bool InitializeTower41(Plant*p)
  s.timeline.ready=true;s.timeline.phase=SourceAttackPhase41::TowerIdle41;
  auto next=*d;next.sourceAttack41=std::move(s);next.sourceTower41={};next.sourceAttribute41={true,d->kind==359?120.f:0.f,-1,0,false,0};
  next.animationSpeed=RandRangeFloat(.9f,1.1f);next.sourceTowerNutSpeed41=d->kind==353?next.animationSpeed:0;next.idleSeconds=0;next.shootSeconds=-1;next.damageStage=0;
- next.batchMode=d->kind==359?34:0;next.batchShotCount=next.batchBagCount=next.batchRageTicks=next.sourceAttributeCount41=0;
+ if(d->kind==368){next.sourceAttribute41.remaining=15.f;next.shootSeconds=0;next.sourceTowerThreeTimer41=next.sourceTowerThreeCooldown41=next.sourceTowerThreeFade41=0;}
+ if(d->kind==354)next.sourceAttribute41.remaining=RandRangeFloat(14.f,16.f);
+ if(d->kind==357)next.sourceAttribute41.remaining=1.5f;
+ next.batchMode=d->kind==359?34:d->kind==368?29:0;next.batchShotCount=next.batchBagCount=next.batchRageTicks=next.sourceAttributeCount41=0;
  if(!NativePlantSourceAttack41Valid(next)||!NativePlantSourceAttribute41Valid(next))return false;*d=std::move(next);
  p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;return true;
 }
@@ -160,20 +188,45 @@ bool UpdateTower41(Plant*p)
 {
  if(!Tower41Plant(p))return false;if(!Host(p)||p->mDead||!Tower41Bindings(p))return true;NativePlant41Key owner;
  if(!TryBindNativePlant41(p,owner))return true;
+ // Source354.Update tests its old countdown BEFORE Plant.Update decrements it.
+ if(owner.kind==354&&GetNativePlantData(p)->sourceAttribute41.remaining<=0)GetNativePlantData(p)->sourceAttack41.timeline.shootQueued=true;
  // Shared NativeAbilities already spends exactly one DamageOnly lease delta.
  if(AdvanceNativeAttributeClock41(p,.01f,Tower41Attribute)==NativeAttributeStep41Result::Refused||!(p=ResolveNativeAttributePlant41(owner)))return true;
  const bool active=!p->mIsAsleep&&!p->mSquished&&!NativePlantDisabled363(p)&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;
  if(!UpdateTowerNut41Fixed(p,active))return true;
+ if(owner.kind==354&&!TowerMine354Fixed41(p))return true;
+ if(owner.kind==368&&!TowerThree368Fixed41(p))return true;
+ if(!(p=ResolveNativeAttributePlant41(owner)))return true;
+ if(owner.kind==356&&active&&!TowerChomp356Search41(p))return true;
  auto*d=GetNativePlantData(p);bool due=false;
  if(active&&d->kind==360){if(d->sourceTower41.attackTimer>0)d->sourceTower41.attackTimer=(std::max)(0.f,d->sourceTower41.attackTimer-.01f*d->sourceTower41.attackSpeed);}
  else if(!StepSourceTower41Timer(d->sourceTower41,.01f,active,due))return true;
  if(due){const auto*def=FusionFindPlant(d->kind);if(!def||!ResetSourceTower41Timer(d->sourceTower41,def->attackIntervalSeconds,RandRangeFloat(.95f,1.05f)))return true;
   if(Tower41Shootable(p))(void)Tower41Shoot(p);}
- if((p=ResolveNativeAttributePlant41(owner))&&active){d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;const auto*profile=FindSourceTower41GraphProfile(d->kind);
-  if(profile)(void)AdvanceNativeSourcePlantGraph41(owner,*profile,.01f,d->kind==362,Tower41Event);}return true;
+ if((p=ResolveNativeAttributePlant41(owner))&&active){d=GetNativePlantData(p);
+  if(d->kind==368){TowerThree368SuperUpdate41(p);const SourcePlantGraph41Profile*profiles[]={FindSourceTower41GraphProfile(368),FindSourceTower368ShootProfile41()};const bool secondary[]={false,false};
+   (void)AdvanceNativeSourcePlantGraphs41(owner,profiles,2,.01f,secondary,Tower41Event);return true;}
+  d->idleSeconds+=.01f*d->animationSpeed;const auto*profile=FindSourceTower41GraphProfile(d->kind);
+  if(profile)(void)AdvanceNativeSourcePlantGraph41(owner,*profile,.01f,d->kind==362||d->kind==356,Tower41Event);}return true;
 }
 }
 bool IsNativeSourceTower41(const Plant*p){return Tower41Plant(p);}
+bool NativeSourceTowerMineInvincible41(const Plant*p)
+{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==354||d->kind==368)&&d->sourceTowerMineInvincible41;}
+void CaptureNativeSourceTowerReferences41(const Plant*p,NativePlantData&captured)
+{
+ if(!p||!Tower41Plant(p)||(captured.kind!=356&&captured.kind!=357))return;
+ if(captured.waterTargetId){auto*z=p->mBoard->mZombies.DataArrayTryToGet(captured.waterTargetToken);const auto*d=GetNativeSourceZombieData(z);
+  if(!z||z->mDead||!d||d->instanceToken!=captured.waterTargetToken||z->mNetId!=captured.waterTargetId){captured.waterTargetId=0;captured.waterTargetToken=0;}}
+}
+void ResumeNativeSourceTowerMine41(Board*b,const SourceDelayedAction41&a)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!SourceDelayedAction41Valid(a)||
+  (a.kind!=SourceDelayedAction41Kind::TowerMineRiseOver41&&a.kind!=SourceDelayedAction41Kind::TowerMineDelayDie41)||
+  !GetNativeContext(b)||GetNativeContext(b)->epoch!=a.epoch||GetNativeContextLifetimeSerial41(b)!=a.lifetimeSerial)return;
+ NativePlant41Key key{b->mApp,b,a.ownerFullUid,a.ownerToken,a.epoch,a.lifetimeSerial,354};auto*p=ResolveNativeAttributePlant41(key);if(!p||p->mNetId!=a.ownerNetId)return;
+ if(a.kind==SourceDelayedAction41Kind::TowerMineRiseOver41)GetNativePlantData(p)->sourceTowerMineReady41=true;else p->Die(0);
+}
 bool NativeSourceTowerNut367ColliderEnabled41(const Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=367||!FusionUsesSource41Plant(367))return true;
@@ -195,16 +248,52 @@ bool TryNativeSourceTowerNutDamage41(Plant*p,int damage,int sourceType)
 }
 bool InitializeNativeSourceTower41(Plant*p){return Tower41Plant(p)&&InitializeTower41(p);}
 bool UpdateNativeSourceTower41(Plant*p){return UpdateTower41(p);}
+bool CrashedNativeSourceTower368_41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);if(!p||!d||d->kind!=368||!FusionUsesSource41Plant(368))return false;
+ if(!Host(p)||p->mDead||NativeSource41PotBlocksCrush(p)||d->crushFlags366&1)return true;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;GetNativePlantData(p)->crushFlags366|=1;
+ (void)TowerThree368Explode41(p);if((p=Tower41Allocated(key)))p->Die(0);return true;
+}
+bool ReadNativeSourceTower368Base41(const Plant*p,SourceAttackTimeline41&t,uint32_t&events)
+{const auto*d=GetNativePlantData(p);if(!d||d->kind!=368)return false;t=d->sourceAttack41.timeline;events=0;return true;}
+bool WriteNativeSourceTower368Base41(Plant*p,const SourceAttackTimeline41&t,uint32_t events)
+{auto*d=GetNativePlantData(p);if(!d||d->kind!=368||events)return false;d->sourceAttack41.timeline=t;return true;}
+bool ReadNativeSourceTower368Shoot41(const Plant*p,SourceAttackTimeline41&t,uint32_t&events)
+{const auto*d=GetNativePlantData(p);if(!d||d->kind!=368)return false;events=d->batchShotCount;
+ return SourceTower368ShootTimeline41(d->shootSeconds,d->idleSeconds,d->sourceTowerThreeFade41,d->batchBagCount,d->sourceAttack41.timeline.shootQueued,t);}
+bool WriteNativeSourceTower368Shoot41(Plant*p,const SourceAttackTimeline41&t,uint32_t events)
+{
+ auto*d=GetNativePlantData(p);const auto*profile=FindSourceTower368ShootProfile41();
+ if(!d||d->kind!=368||!SourcePlantGraph41TimelineValid(*profile,t,events,false))return false;
+ const int state=SourcePlantGraph41Index(*profile,t.phase),outgoing=t.blending?SourcePlantGraph41Index(*profile,t.outgoing):0;
+ d->shootSeconds=t.seconds;d->idleSeconds=t.outgoingSeconds;d->sourceTowerThreeFade41=t.fadeElapsed;
+ d->batchBagCount=uint16_t(state|(outgoing<<2)|(t.blending?16:0));d->batchShotCount=events;
+ d->sourceAttack41.timeline.shootQueued=t.shootQueued;return true;
+}
+bool ReadNativeSourceTower368Parameters41(const Plant*p,FusionSourceGraph313Parameters&input)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=368||!ReadNativeSourceTower41Parameters(p,input))return false;
+ input.triggers&=~FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
+ if(d->batchRageTicks&1)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantRise41);
+ if(d->batchRageTicks&2)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantDown41);return true;
+}
 bool ReadNativeSourceTower41Parameters(const Plant*p,FusionSourceGraph313Parameters&input)
 {
  const auto*d=GetNativePlantData(p);if(!Tower41Plant(p)||!SourceTower41StateValid(d->sourceTower41))return false;input.attackSpeed=d->sourceTower41.attackSpeed;
  if(d->kind==353)input.speed=d->sourceTowerNutSpeed41;
+ if(d->kind==354){input.triggers&=~FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);if(d->sourceAttack41.timeline.shootQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantRise41);}
+ if(d->kind==356){input.triggers&=~FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);if(d->sourceAttack41.timeline.shootQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantBite41);
+  if(d->sourceAttack41.timeline.phase==SourceAttackPhase41::TowerShoot41&&(d->batchShotCount&255)>=1&&!d->sourceTowerChompCanChew41&&!d->waterTargetId)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantChompBack41);}
+
  if(d->kind==367){input.triggers&=~FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);if(d->sourceAttack41.timeline.shootQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantJump41);}
  if(d->kind==359){input.triggers&=~FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);if(d->sourceAttack41.timeline.shootQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantGrow41);}
  if(d->kind==360&&d->batchMode==15&&d->sourceTower41.attackTimer==0)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantBackToIdle41);return true;
 }
 bool ConsumeNativeSourceTower41Parameters(Plant*p,FusionSourceGraph313TriggerMask consumed)
-{auto*d=GetNativePlantData(p);if(!Tower41Plant(p))return false;if(d->kind==367&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantJump41)))d->sourceAttack41.timeline.shootQueued=false;if(d->kind==359&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantGrow41)))d->sourceAttack41.timeline.shootQueued=false;return true;}
+{auto*d=GetNativePlantData(p);if(!Tower41Plant(p))return false;
+ if(d->kind==368){if(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantRise41))d->batchRageTicks&=~uint16_t(1);if(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantDown41))d->batchRageTicks&=~uint16_t(2);}
+ if((d->kind==354&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantRise41)))||(d->kind==356&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantBite41))))d->sourceAttack41.timeline.shootQueued=false;if(d->kind==356&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantSwallow41)))d->sourceAttack41.timeline.shoot2Queued=false;if(d->kind==367&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantJump41)))d->sourceAttack41.timeline.shootQueued=false;if(d->kind==359&&bool(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantGrow41)))d->sourceAttack41.timeline.shootQueued=false;return true;}
 bool SetNativeSourceTower41Towards(Plant*p,uint8_t towards)
 {if(!Tower41Plant(p)||!Live(p)||towards>1)return false;GetNativePlantData(p)->sourceTower41.towards=towards;return true;}
 bool AddNativeSourceTower41Damage(Plant*p,float value)
@@ -253,6 +342,18 @@ bool GetNativeSourceTower41Pose(const Plant*p,SourceAttackTimelinePose41&out,boo
  const auto name=[&](SourceAttackPhase41 phase){const auto i=SourcePlantGraph41Index(*profile,phase);return i<0?nullptr:profile->graph->states[i].nullMotion?nullptr:profile->graph->states[i].name;};
  const auto time=[&](SourceAttackPhase41 phase,float seconds){const auto i=SourcePlantGraph41Index(*profile,phase);if(i<0)return 0.f;
   const auto&s=profile->graph->states[i];const float rate=FusionSourceGraph313Rate(s,FusionSourceGraph313Multiplier(s,params));return rate>0?seconds/rate:0.f;};
+ out.state=name(t.phase);out.seconds=time(t.phase,t.seconds);
+ if(t.blending){out.outgoing=name(t.outgoing);out.outgoingSeconds=time(t.outgoing,t.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}return true;
+}
+
+bool GetNativeSourceTower368ShootPose41(const Plant*p,SourceAttackTimelinePose41&out)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=368||!Tower41Plant(p))return false;
+ SourceAttackTimeline41 t;uint32_t events=0;if(!ReadNativeSourceTower368Shoot41(p,t,events)||
+  !SourcePlantGraph41TimelineValid(*FindSourceTower368ShootProfile41(),t,events,false))return false;
+ const auto*profile=FindSourceTower368ShootProfile41();FusionSourceGraph313Parameters params;params.speed=d->animationSpeed;out={};
+ const auto name=[&](SourceAttackPhase41 phase){const auto&state=profile->graph->states[SourcePlantGraph41Index(*profile,phase)];return state.nullMotion?nullptr:state.name;};
+ const auto time=[&](SourceAttackPhase41 phase,float seconds){const auto&state=profile->graph->states[SourcePlantGraph41Index(*profile,phase)];const float rate=FusionSourceGraph313Rate(state,FusionSourceGraph313Multiplier(state,params));return rate>0?seconds/rate:0.f;};
  out.state=name(t.phase);out.seconds=time(t.phase,t.seconds);
  if(t.blending){out.outgoing=name(t.outgoing);out.outgoingSeconds=time(t.outgoing,t.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}return true;
 }

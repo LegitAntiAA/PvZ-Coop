@@ -62,6 +62,10 @@ inline bool UpgradeSourceTower41Simple(uint16_t kind,uint8_t type,SourceTower41S
  else if(kind==360){if(type==1)next.basicDamage+=.5f;else if(type==2)next.basicDamage+=2.f;else if(type==3)next.attackSpeed+=1.f;}
  else if(kind==353){/* Health/clock writes are the actual leaf Upgrade, below. */}
  else if(kind==367){if(type==1)next.basicDamage+=.5f;}
+ else if(kind==354){if(type==1)next.basicDamage+=.5f;else if(type==3)next.basicDamage+=1.f;}
+ else if(kind==356){if(type==1)next.basicDamage+=.2f;else if(type==2)next.basicDamage+=1.f;}
+ else if(kind==357){if(type==1)next.basicDamage+=.5f;else if(type==3)next.basicDamage+=3.f;}
+ else if(kind==368){if(type==1)next.basicDamage+=.5f;else if(type==2)next.basicDamage+=2.f;}
  else if(kind==362){if(type==1){next.basicDamage+=.2f;next.attackSpeed+=.2f;}else if(type==2)next.basicDamage+=2.f;else if(type==3)next.basicDamage+=1.f;}
  else return false;
  next.upgradeType=type;if(!SourceTower41StateValid(next))return false;s=next;return true;

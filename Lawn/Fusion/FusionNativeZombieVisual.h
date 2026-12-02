@@ -86,6 +86,8 @@ bool QueryNativeMiasmaRootCollider41(const Zombie*,std::array<MiasmaPoint41,8>& 
 bool QueryNativeSourceZombieColCenter41(const Zombie*,float& x,float& y,bool& active);
 // Exact Zombie.ColliderCenter715120: raw bounds, or Shadow+Y.5 only when col was destroyed.
 bool QueryNativeSourceZombieColliderCenter41(const Zombie*,float& x,float& y);
+// Actual ColliderPosition715200: bounds.center.x and source bounds.max.y.
+bool QueryNativeSourceZombieColliderPosition41(const Zombie*,float& x,float& y);
 // Host-only bounded metadata fallback; false means unknown or authored root motion.
 bool ProvesZeroNativeSourceAnimatorRoot41(const Zombie*);
 bool GetNativeSourceZombieMatrix313(const Zombie*,const char* nodePath,std::array<float,6>&);

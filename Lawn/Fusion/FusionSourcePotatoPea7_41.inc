@@ -37,11 +37,15 @@ bool MovePotatoPea7_41(Projectile*p)
  if(expired||sx< -12||sx>1.35*(p->mBoard->GetColumnCount()-1)-4.8+3.85||sy<2.3-pitch/py*(GetNativeFusionRowCount(p->mBoard)-1)-.6||sy>6.5){Retire(p);return true;}
  if(!(p->mBoard->mMainCounter&1)){
   bool land=false;if(!StepNativeSourceFlatBulletRoof41(p,.02f,land))return true;if(land){PotatoPea7Hit41(p,nullptr);return true;}
-  p->mVelX=float((d->sourceMovingWay41==5?std::cos(p->mRotation):1.)*d->sourceNormalSpeed41*kFusionBasePixelsX*.01);
+  p->mVelX=float((d->sourceMovingWay41==5?std::cos(p->mRotation):d->sourceMovingWay41==6?-1.:1.)*d->sourceNormalSpeed41*kFusionBasePixelsX*.01);
   p->mVelY=d->sourceMovingWay41==5?float(-std::sin(p->mRotation)*d->sourceNormalSpeed41*py*.01):0.f;
-  if(d->sourceMovingWay41==2){float step=0;if(!TryGetFusionSource41ThreeStep(Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-float(py),p->mPosY+20,d->sourceNormalSpeed41,step))return true;p->mVelY=step;}
+  if(d->sourceMovingWay41==2){
+   // MoveWay_right2 writes signed normalSpeed into both components. The actual
+   // left-facing ThreeMine writer negates it, including its vertical response.
+   const float target=Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-float(py);
+   p->mVelY=((target-(p->mPosY+20))*d->sourceNormalSpeed41)*.01f;}
  }
- p->mShadowY=d->sourceMovingWay41==0?Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.2f*float(py):p->mPosY+20+.7f*float(py);
+ p->mShadowY=(d->sourceMovingWay41==0||d->sourceMovingWay41==6)?Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.2f*float(py):p->mPosY+20+.7f*float(py);
  p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mX=int(p->mPosX);p->mY=int(p->mPosY);return true;
 }
 bool CollidePotatoPea7_41(Projectile*p)
@@ -52,18 +56,22 @@ bool CollidePotatoPea7_41(Projectile*p)
   if(PotatoPea7Target41(p,z)&&Shooter33Touches41(p,z)){PotatoPea7Hit41(p,z);return true;}}
  return true;
 }
-Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous)
+Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous,int row=-1,float speed=6.f)
 {
- const auto*d=GetNativePlantData(p);if(!p||!d||d->kind!=1432||!Host(p)||p->mDead||!p->mIsOnBoard||raw<0||
-  (way!=0&&way!=5)||!EnsureNativeProjectileVisuals(p->mBoard,7))return nullptr;
+ const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368)||!Host(p)||p->mDead||!p->mIsOnBoard||raw<0||
+  (d->kind==1432?(way!=0&&way!=5):(way!=0&&way!=2&&way!=5&&way!=6))||!std::isfinite(speed)||
+  !EnsureNativeProjectileVisuals(p->mBoard,7))return nullptr;
+ if(row<0)row=p->mRow;if(row>=GetNativeFusionRowCount(p->mBoard))return nullptr;
  NativeProjectileData shot;shot.kind=7;shot.damage=raw;
- if(!PrepareNativeProjectileSource41(shot,anonymous?-1:1432,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
- const auto motion=way==5?MOTION_STAR:MOTION_STRAIGHT;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
- auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
+ if(!PrepareNativeProjectileSource41(shot,anonymous?-1:int(d->kind),way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
+ shot.sourceNormalSpeed41=speed;
+ const auto motion=way==5?MOTION_STAR:way==2?MOTION_THREEPEATER:way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,motion))return nullptr;
+ auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mRotation=float(double(angle)*pi/180.);q->mRotationSpeed=0;
- q->mVelX=float((way==5?std::cos(q->mRotation):1.)*shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);
+ q->mVelX=float((way==5?std::cos(q->mRotation):way==6?-1.:1.)*shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);
  q->mVelY=way==5?float(-std::sin(q->mRotation)*shot.sourceNormalSpeed41*GetNativeFusionPixelsY(p->mBoard)*.01):0.f;
- q->mShadowY=way==5?y+.7f*float(GetNativeFusionPixelsY(p->mBoard)):Shooter33LandY41(p->mBoard,x,p->mRow)-.2f*float(GetNativeFusionPixelsY(p->mBoard));
+ if(way==2)q->mVelY=((Shooter33LandY41(p->mBoard,x,row)-float(GetNativeFusionPixelsY(p->mBoard))-y)*speed)*.01f;
+ q->mShadowY=way==5||way==2?y+.7f*float(GetNativeFusionPixelsY(p->mBoard)):Shooter33LandY41(p->mBoard,x,row)-.2f*float(GetNativeFusionPixelsY(p->mBoard));
  q->mX=int(q->mPosX);q->mY=int(q->mPosY);if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}
  GetNativeContext(p->mBoard)->sourceFlatShootingFloat41[p->mBoard->mProjectiles.DataArrayGetID(q)]=.3f;return q;
 }
