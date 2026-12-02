@@ -192,6 +192,8 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {240,"zombie-source41-240","Resources/zombies/_prefab/UltiWaterGargantuar.prefab","26c4aaa898f9dda095c799bebc46eaceac3206eff781dff2fa04b51333aca4a9",0,false,false},
     {233,"zombie-source41-233","Resources/zombies/_prefab/ArmedGargantuar.prefab","d7e2e7f3678160bff79c6ca66228a3dfedac0e07b0ed1dd7de71d5f8eea04f74",0,true,false},
     {241,"zombie-source41-241","Resources/zombies/_prefab/UltimateGoldGargantuar.prefab","0c23e736b255c4f8e5752a267cd8816dbe773a35fb10ea8a0c0d60fed77cfe2c",0,true,false},
+    {71,"zombie-source41-71","Resources/zombies/_prefab/BoatImp.prefab","56c9b6ac70532617a58ba20ffa9b511c53daed1ce6e001ce716d9c3da19a820b",0,true,false},
+    {237,"zombie-source41-237","Resources/zombies/_prefab/CherrySubmarine.prefab","dd99a2e50364178f7620cbef690ac7372cbc1717f99d9442147c06480d09eb8d",0,false,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

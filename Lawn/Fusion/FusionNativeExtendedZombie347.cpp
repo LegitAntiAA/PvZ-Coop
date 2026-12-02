@@ -54,6 +54,7 @@
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeHorse41.h"
 #include "FusionNativeGarg41.h"
+#include "FusionNativeBoatSub41.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativePoison.h"
@@ -160,6 +161,8 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeLostMachine41.inc"
 #include "FusionNativeSourceSignal41.inc"
 #include "FusionNativeGarg41.inc"
+static constexpr const char*BoatShoot71_41="body2_inwater/Imp";
+#include "FusionNativeBoatSub41.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -173,6 +176,10 @@ bool CommitNativeExtended347Factory(Zombie* z)
 bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
+ if(FusionBoatSub41Kind(kind)){
+  if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel())return false;
+  for(uint16_t sound:{8,9,43,75,77,110,111})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+ }
  if(FusionSourceGargFamily41Kind(kind)){
   if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel())return false;
   for(uint16_t sound:{8,9,41,74,75,112})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
@@ -247,6 +254,10 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(FusionBoatSub41Kind(kind)){
+  auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
+  if(kind==71)z->mInPool=true;return true;
+ }
  if(FusionSourceGargFamily41Kind(kind)){
   auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
   s.sourceStatus=0;auto*d=GetNativeSourceZombieData(z);
@@ -306,6 +317,7 @@ int NativeExtended347AttackDamage(const Zombie* z,int fallback)
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(FusionBoatSub41Kind(kind))return UpdateBoatSub41(z,s);
  if(FusionSourceGargFamily41Kind(kind))return UpdateGarg41(z,s);
  if(FusionLostMachine41Kind(kind))return UpdateLostMachine41(z,s);
  if(HorseRider41Kind(kind))return UpdateHorseRider41(z,s);
@@ -488,6 +500,7 @@ bool BeforeRetireNativeExtended347(Zombie* z,int,const NativeExtendedZombie313Ho
 {
  if(!Host(z)||!PreflightNativeExtended347(z,NativeExtended347Operation::Death))return false;const auto kind=Kind(z);auto* s=EditNativeExtendedZombie313(z);if(!s)return false;
  float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return false;
+ if(FusionBoatSub41Kind(kind))return NativeBoatSub41Death(z);
  if(FusionLoonNut41Kind(kind)){h.sound(z,43,.5f);return true;} // Actual DieEvent has no Machine items/Imps; source54 is cosmetic.
  if(FusionLostMachine41Kind(kind)){if(auto*next=LostMachineState41(z))next->machineListening41=false;return true;} // Actual DieEvent removes20 only.
  if(kind==69){h.sound(z,142,.5f);return true;}
@@ -511,6 +524,7 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
  if((kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(FusionBoatSub41Kind(kind))return BoatSubEvent41(z,event);
  if(FusionSourceGargFamily41Kind(kind))return GargEvent41(z,event);
  if(FusionLostMachine41Kind(kind)&&event==FusionSourceGraph313Event::Destroy)return LostMachineDestroy41(z);
  if(kind==99&&event==FusionSourceGraph313Event::Shoot)return LostMachineShoot99_41(z);

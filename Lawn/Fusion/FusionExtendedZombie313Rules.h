@@ -69,5 +69,5 @@ bool FusionKirov313Target313(int sourceStatus,bool sameRow,bool hostile);
 // Source scripted Rigidbody velocity; source mode extras are explicit inputs.
 bool TryGetFusionKirov313Velocity(float sourceSpeed,bool right,bool travelDebuff6,bool slopeMode,float sourceRootX,float& vx,float& vy);
 struct FusionImp313FlightStep {float vx=0,vy=0;bool triggerLand=false;};
-bool TryStepFusionImp313Flight(float currentVx,float currentVy,float sourceMaximumVx,float shadowY,float landY,bool beforeDying,float dt,FusionImp313FlightStep&);
+bool TryStepFusionImp313Flight(float currentVx,float currentVy,float sourceMaximumVx,float shadowY,float landY,bool beforeDying,float dt,FusionImp313FlightStep&,int signedRowDelta=1);
 }

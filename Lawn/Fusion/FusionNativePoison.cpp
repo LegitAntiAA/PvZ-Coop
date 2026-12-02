@@ -125,6 +125,7 @@ bool SetNativeSourceKelped41(Zombie* z,float seconds,bool land)
     if(before>5){(void)ApplyNativeSourceTypedDamage41(z,1,percent,-1,false);if(!(z=owner()))return true;}
     if(before>29){(void)ApplyNativeSourceTypedDamage41(z,1,maximum,-1,false);if(!(z=owner()))return true;}
     d=GetNativeSourceZombieData(z);d->sourceKelpTimes41=std::bit_cast<int32_t>(std::bit_cast<uint32_t>(d->sourceKelpTimes41)+1u);
+    if(d->kind==237)d->sourceKelpTimes41=(std::min)(15,d->sourceKelpTimes41); // Actual CherrySubmarine override after Base.
     if(!land&&d->health<1){float x=0,y=0;if(GetNativeSourceZombie269NodePoint(z,"",x,y)){
         NativePlantData fresh;fresh.kind=1357;fresh.owner=LawnNet::NET_SHARED_OWNER;
         (void)TrySpawnNativeFusionPlant(b,b->PixelToGridX(int(x),int(y)),z->mRow,fresh);}}

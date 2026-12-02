@@ -79,7 +79,7 @@ bool CaptureNativeSourceCrashContacts41(Zombie*z,std::vector<NativeEternal41Cont
   if(enabled&&SourceMine41PolygonsTouch(root,{poly.data(),count}))current.push_back({z->mBoard->mZombies.DataArrayGetID(q),d->instanceToken,q->mNetId,d->kind,0,true});}
  out.swap(current);return true;
 }
-bool ApplyNativeSourceBaseCrashContact41(Zombie*z,const NativeEternal41Contact&ref,float knockback,bool&returnedPlant)
+bool ApplyNativeSourceBaseCrashContact41(Zombie*z,const NativeEternal41Contact&ref,float knockback,bool&returnedPlant,bool inWater)
 {
  returnedPlant=false;if(!HorseAuthority41(z)||!std::isfinite(knockback)||!NativeSourceDamage41WorldSupported(z->mBoard))return false;
  SmallDirect41Lifetime owner(z);const auto*data=GetNativeSourceZombieData(z);
@@ -107,7 +107,8 @@ bool ApplyNativeSourceBaseCrashContact41(Zombie*z,const NativeEternal41Contact&r
  if(nut&&defense>=3)return HorseCrashHard41(z,ref,knockback,true,true);
  // Actual Crashed(level0, random sound8/9, damageMaker=this). The shared
  // native366 receiver owns real callbacks and the retained flattened tail.
- (void)RandRangeInt(8,9);return ApplyNativeSourcePlantCrashed366(p,z);
+ if(inWater&&!LawnNet::NetPlaySourceSound284(owner.app,75,.5f))return false;
+ const int sound=RandRangeInt(8,9);return ApplyNativeSourcePlantCrashed366(p,z,sound);
 }
 bool BindNativeSourceHorse69Captain41(Zombie*horse,Zombie*captain)
 {

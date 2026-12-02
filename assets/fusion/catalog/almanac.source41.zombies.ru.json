@@ -565,6 +565,13 @@
       "sourceFieldsSha256": "78214ec1c393a2751f42d49d25746d90376a3558df5ecd3ed02da8a0a8eb63ef"
     },
     {
+      "id": 71,
+      "name": "Зомби на глиссере",
+      "introduce": "<align=left><color=black>Трудно поверить, что такая маленькая лодка способна так сильно протекать. А чего ещё ждать от заказа не в корпорации Gfish? Впрочем, производитель предложил отличное решение: переделать её в судно на воздушной подушке! Расход топлива вырос, зато теперь можно покупать и премиальный бензин.</color>",
+      "info": "Быстро скользит по воде. Столкнувшись с растением, выбрасывает водителя и самоуничтожается.\n\n<color=black>Прочность: </color><color=#4B0082>1350</color>\n<color=black>Скорость: </color><color=#4B0082>Высокая</color>\n<color=black>Особенности: </color><color=#4B0082>Давит первое растение на пути, выбрасывает импа на ближайшую сушу и самоуничтожается.</color>",
+      "sourceFieldsSha256": "34fad8bf4a58fd3a50416879f14b4f2e77876a434ea10cca7ab6c120358f268a"
+    },
+    {
       "id": 72,
       "name": "Lifelink Ladder Zombie",
       "info": "Wields a wooden ladder imbued with a lifelink curse that will silently destroy plants.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1350 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After placing the Lifelink Ladder, apply [0.1 × (Plant HP + Toughness)/2] curse stacks. The ladder applies 100 curse stacks to plants whose curse stacks are zero.\n<color=black>•</color> The Lifelink Ladder can only be attracted by a Tesla Magnet that has its 2nd Modifier unlocked.\n\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 0.1 seconds. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.</color>",
@@ -1269,6 +1276,13 @@
       "info": "Оснащён двумя классическими видами фантастического оружия.\n\nПрочность: 3000\nОсобенности:\n• Раз в 2 секунды выбирает ближайшее растение в радиусе 2,5 клетки и выпускает растворяющий луч, наносящий 300 урона. Приоритет получают растения без тыквы, горшка и полёта.\n• Приблизившись к растению, зависает над ним и наносит всем растениям в клетке 10 урона каждые 0,02 секунды. После гипноза вместо урона восстанавливает столько же здоровья.\nМодификаторы Одиссеи:\n1. Луч выбирает самое дальнее растение в радиусе.\n2. Область высасывания расширяется с одной клетки до 3×3.",
       "cost": "",
       "sourceFieldsSha256": "0a2bc31b08f2fd6e7649eaa132cfccc70077aedb861872baee57c85a987cb87d"
+    },
+    {
+      "id": 237,
+      "name": "Вишнёвая субмарина",
+      "introduce": "<align=left><color=black>Этот огромный корабль покрасили в розовый, чтобы он затерялся среди акульих субмарин. Но зомби приняли краску за мозговой сок и всю её выпили. До последней капли.</color>",
+      "info": "Использует вишнёвые взрывы союзников для усиления.\n\n<color=black>Прочность: </color><color=#4B0082>9000</color>\n<color=black>Особенности: </color><color=#4B0082>\n<color=black>•</color> Топит растения.\n<color=black>•</color> Когда вишнёвый взрыв со стороны зомби наносит растениям урон по площади, затронутая субмарина восстанавливает 150 здоровья и получает +0,3× скорости. Усиление складывается до 8×.\n<color=black>•</color> Опутывание этого зомби не превышает 10 единиц.</color>",
+      "sourceFieldsSha256": "2f0b8896cc34f951cfe248181b235295faf73ae34e452c3ac23fa75a14d2b334"
     },
     {
       "id": 239,

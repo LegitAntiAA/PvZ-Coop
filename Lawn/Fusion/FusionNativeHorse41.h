@@ -5,7 +5,7 @@ namespace LawnFusion {
 // Source root colliders and actual component generations, shared by horse
 // receivers and the inherited UltimatePaper.CrashEntity entry.
 bool CaptureNativeSourceCrashContacts41(Zombie*,std::vector<NativeEternal41Contact>&);
-bool ApplyNativeSourceBaseCrashContact41(Zombie*,const NativeEternal41Contact&,float localKnockback,bool& returnedPlant);
+bool ApplyNativeSourceBaseCrashContact41(Zombie*,const NativeEternal41Contact&,float localKnockback,bool& returnedPlant,bool inWater=false);
 bool ApplyNativeSourceHorseRiderBody41(Zombie*,int damage);
 bool ApplyNativeSourceHorseRiderArmor41(Zombie*,int damage,int& remaining);
 bool ApplyNativeSourceHorseRiderDie41(Zombie*,int& reason,bool& consumed);

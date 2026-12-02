@@ -194,12 +194,12 @@ bool TryGetFusionKirov313Velocity(float speed,bool right,bool travel,bool slope,
     const float vx=direction*factor*speed,vy=slope&&rootX<1.5f?direction*factor*.22f*speed:0;
     if(!std::isfinite(vx)||!std::isfinite(vy))return false;x=vx;y=vy;return true;
 }
-bool TryStepFusionImp313Flight(float currentVx,float currentVy,float maximumVx,float y,float land,bool beforeDying,float dt,FusionImp313FlightStep& output)
+bool TryStepFusionImp313Flight(float currentVx,float currentVy,float maximumVx,float y,float land,bool beforeDying,float dt,FusionImp313FlightStep& output,int rowDelta)
 {
     if(!std::isfinite(currentVx)||!std::isfinite(currentVy)||!std::isfinite(maximumVx)||!std::isfinite(y)||!std::isfinite(land)||!std::isfinite(dt)||dt<0)return false;
     FusionImp313FlightStep next{currentVx,currentVy,false};
     if(!beforeDying)
-    {if(y>land){next.vx=maximumVx;next.vy=currentVy-dt*4.5f;}else next.triggerLand=true;}
+    {if(y>land){next.vx=maximumVx;next.vy=currentVy-dt*4.5f*float(rowDelta);}else next.triggerLand=true;}
     if(!std::isfinite(next.vy))return false;output=next;return true;
 }
 }

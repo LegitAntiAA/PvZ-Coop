@@ -96,8 +96,16 @@ static const Key garg41_233_root1[]={{0.0,0.0,0.0,-2.3666666},{0.16666667,-0.394
 static const Key garg41_233_root4[]={{0.0,1.1,0.0,-Infinity},{0.5,1.1,0.0,0.0},{1.1666666,0.078947365,8.8047415e-08,0.0}};
 static const Key garg41_240_root1[]={{0.0,0.0,0.0,-2.3666666},{0.16666667,-0.39444444,-2.3035352,-2.3035355},{0.41666666,-0.95454544,-1.9020201,-1.9020202},{0.8333333,-1.6060605,-1.4409097,-1.4409091},{1.1666666,-2.0454545,-0.6590909,-0.65909106},{1.5833334,-2.0454545,-0.88279337,-0.8827935},{3.0333333,-4.6055555,1.3912455e-07,0.0}};
 static const Key garg41_241_root1[]={{0.0,0.0,0.0,-2.3666666},{0.16666667,-0.39444444,-2.3035352,-2.3035355},{0.41666666,-0.95454544,-1.9020201,-1.9020202},{0.8333333,-1.6060605,-1.4409097,-1.4409091},{1.1666666,-2.0454545,-0.6590909,-0.65909106},{1.5833334,-2.0454545,-0.5454545,-0.5454546},{2.0,-2.5,-1.6230544,-1.6230544},{2.4166667,-3.398,-2.0566983,-2.056699},{3.0333333,-4.6055555,2.0859076e-07,0.0}};
+static const Key boatsub71_root1[]={{0.0,5.76,0.0,-5.9925003},{2.0,-6.225,-5.9925003,0.0}};
+static const Key boatsub237_root0[]={{0.0,-1.97375,0.0,-Infinity},{0.5,-1.97375,0.0,-Infinity},{1.0,-1.97375,0.0,0.0}};
+static const Key boatsub237_root1[]={{0.0,-0.18,0.0,-2.4575},{0.5,-1.40875,-2.4575005,-2.4574997},{1.0,-2.6374998,-2.4574993,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 60672:c={boatsub237_root0,3,0.8,1.0,true};return true;
+case 60673:c={boatsub237_root1,3,0.8,1.0,true};return true;
+
+case 18177:c={boatsub71_root1,2,0.2,2.0,true};return true;
+
 case 61697:c={garg41_241_root1,9,0.41,3.7166667,true};return true;
 
 case 61441:c={garg41_240_root1,7,0.38,3.7166667,true};return true;

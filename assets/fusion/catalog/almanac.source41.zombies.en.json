@@ -565,6 +565,13 @@
       "sourceFieldsSha256": "78214ec1c393a2751f42d49d25746d90376a3558df5ecd3ed02da8a0a8eb63ef"
     },
     {
+      "id": 71,
+      "name": "Hydrofowl Zombie",
+      "introduce": "<align=left><color=black>Hard to believe such a small speedboat could have serious leaks. What else do you expect when you don't commission Gfish Corps? But no worries — the manufacturer has an excellent fix: convert it into a hovercraft! Fuel consumption is higher, but premium fuel is also available.</color>",
+      "info": "Skims across water at high speed; collides with plants and ejects the driver before self-destruction.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Movement Speed: </color><color=#4B0082>Fast</color>\n<color=black>Traits: </color><color=#4B0082>Crushes the first plant on collision, ejects an Imp onto the nearby land and self-destructs.</color>",
+      "sourceFieldsSha256": "34fad8bf4a58fd3a50416879f14b4f2e77876a434ea10cca7ab6c120358f268a"
+    },
+    {
       "id": 72,
       "name": "Lifelink Ladder Zombie",
       "info": "Wields a wooden ladder imbued with a lifelink curse that will silently destroy plants.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1350 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After placing the Lifelink Ladder, apply [0.1 × (Plant HP + Toughness)/2] curse stacks. The ladder applies 100 curse stacks to plants whose curse stacks are zero.\n<color=black>•</color> The Lifelink Ladder can only be attracted by a Tesla Magnet that has its 2nd Modifier unlocked.\n\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 0.1 seconds. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.</color>",
@@ -1269,6 +1276,13 @@
       "info": "Equipped with two classic sci-fi weapons.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Every 2s, locks onto the nearest plant within a 2.5-tile radius and fires a Dissolver Beam, dealing 300 damage, prioritizing non-pumpkin, non-pot, non-flying plants.\n<color=black>•</color> When close to a plant, hovers directly above it and unleashes a Siphon Drainer that deals 10 damage every 0.02s to all plants on that tile. If hypnotized, the damage becomes healing instead with equal the amount.\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Dissolver Beams now target the farthest plant within range\n2. Siphon Drainer's range: 1 Tile → 3×3 Area</color>",
       "cost": "",
       "sourceFieldsSha256": "0a2bc31b08f2fd6e7649eaa132cfccc70077aedb861872baee57c85a987cb87d"
+    },
+    {
+      "id": 237,
+      "name": "Bombeluga Sub",
+      "introduce": "<align=left><color=black>Painted pink, this massive vessel was meant to be hidden among the Sharkmarines, but all the pink paint was mistaken for brain juice and eaten by zombies. Not a single drop left.</color>",
+      "info": "Harnesses allied cherry explosions to boost its own power.\n\n<color=black>Toughness: </color><color=#4B0082>9000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Sinks plants.\n<color=black>•</color> When a zombie-side cherry explosion hits plants and causes splash damage, any affected Bombeluga Sub restores 150 HP and gains 0.3× movement speed, stacking up to 8×.\n<color=black>•</color> Tangle value on this zombie will not exceed 10.</color>",
+      "sourceFieldsSha256": "2f0b8896cc34f951cfe248181b235295faf73ae34e452c3ac23fa75a14d2b334"
     },
     {
       "id": 239,

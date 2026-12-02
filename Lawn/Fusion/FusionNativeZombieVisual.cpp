@@ -93,6 +93,8 @@ const char* CohortPrefab316(uint16_t kind)
     case 233:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ArmedGargantuar.prefab":nullptr;
     case 240:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltiWaterGargantuar.prefab":nullptr;
     case 241:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateGoldGargantuar.prefab":nullptr;
+    case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
+    case 237:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/CherrySubmarine.prefab":nullptr;
     case 245:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MachineLevatation.prefab":nullptr;
     case 236:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperLevatation.prefab":nullptr;
     case 330:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_a.prefab":nullptr;
@@ -610,6 +612,8 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {240,"26c4aaa898f9dda095c799bebc46eaceac3206eff781dff2fa04b51333aca4a9",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
     {233,"d7e2e7f3678160bff79c6ca66228a3dfedac0e07b0ed1dd7de71d5f8eea04f74",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
     {241,"0c23e736b255c4f8e5752a267cd8816dbe773a35fb10ea8a0c0d60fed77cfe2c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.41f,0.41f,0.41f},1.0f},
+    {71,"56c9b6ac70532617a58ba20ffa9b511c53daed1ce6e001ce716d9c3da19a820b",{5.76f,3.92f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.2f},1.0f},
+    {237,"dd99a2e50364178f7620cbef690ac7372cbc1717f99d9442147c06480d09eb8d",{-1.579f,1.639f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -916,6 +920,8 @@ void Fields351(uint16_t kind,ZombieModel& model)
         model.fields351["changeSprites"]={"Zombie_gargantuar_outerarm_lower","Zombie_gargantuar_outerleg_foot","Zombie_gargantuar_outerarm_upper/Zombie_gargantuar_outerarm_upper_1","Zombie_gargantuar_body1"};
         model.fields351["theFirstArmor"]={"Zombie_gargantuar_head/SuperGargantuar_helmet"};
         break;
+    case 71:model.fields351["changeSprites"]={"body2_inwater/head"};break;
+    case 237:model.fields351["changeSprites"]={"body/1_1"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -2421,6 +2427,7 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         if(kind==94&&d->sourceLostBroken41){o.nodeActivityOverrides.push_back({"shieldhand/innter0",false});o.nodeActivityOverrides.push_back({"shieldhand2/outter0",false});}
         if(kind==99&&d->sourceLostBroken41)o.spriteEnabledOverrides.push_back({"head/redhead",false});
     }
+    if(FusionBoatSub41Kind(kind)&&!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;
     if(FusionSourceGargFamily41Kind(kind))
     {
         if(kind==233){

@@ -17,6 +17,7 @@
 #include "FusionNativeHorse41.h"
 #include "FusionNativeLostMachine41.h"
 #include "FusionNativeGarg41.h"
+#include "FusionNativeBoatSub41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -280,10 +281,12 @@ bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const N
 {
     if(!Host(z)||GetNativeSourceZombieData(z)->kind!=37||!Ready(h)||!s.initialized||s.failed)return false;
     auto r=Capture(z,s,h);if(!h.translateRoot(z,0,1.5f)||!Refresh(r))return false;s.sourceStatus=16;
+    if(FusionUsesSource41Zombie(37)&&!SetNativeImpOriginalRow41(r.z,r.z->mRow))return false;
     return PlayNativeSourceGraph313(r.z,*h.graph.stateFor(r.z),0,"thrown",0,h.graph);
 }
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,const NativeExtendedZombie313Hooks& h)
 {
+    if(FusionBoatSub41Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)){if(!ApplyNativeBoatSub41Body(z,damage))s.failed=true;return true;}
     if(FusionSourceGargFamily41Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)){if(!ApplyNativeGarg41Body(z,damage))s.failed=true;return true;}
     if(NativeSourceLostMachineBodyImmune41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&(d->kind==70||d->kind==251||d->kind==252)&&FusionUsesSource41Zombie(d->kind))
@@ -342,6 +345,7 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
         if(!StartNativePortalBalloon250_41(z))return Fail(r,"Source250 genuine deferred Start failed.");
         if(!Refresh(r))return true;if(!Input(r,i))return false;
     }
+    if(r.kind==37&&FusionUsesSource41Zombie(37)&&!StartNativeImp37_41(z))return Fail(r,"Actual Imp37 deferred Start failed.");
     if(r.kind==37&&!s.visible&&i.frame>s.bornFrame)s.visible=true;
     if(r.kind!=50&&!FusionPatrolDolphin41Kind(r.kind)&&!FusionFinish363Kind(r.kind)&&r.kind!=49&&(r.kind==68||FusionExtendedZombie313BaseLimbCallbacks(r.kind))&&s.sourceStatus==0&&!i.beforeDying&&((!FusionFootballDrown41Kind(r.kind)&&r.kind!=218)||s.isThrow))
     {bool attacking=false;if(!h.baseContact(z,attacking))return Fail(r,"Source313 shared base contact unavailable.");if(!Refresh(r))return true;r.z->mIsEating=attacking;}
@@ -369,7 +373,7 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
         // A Launch-created Blow starts on the floor with zero Rigidbody
         // velocity; its private Vy remains1 and must not trigger landing.
         if(s.sourceStatus==16&&!i.beforeDying&&(!FusionUsesSource41Zombie(37)||i.sourceShadowY>i.landY||z->mVelZ<0))
-        {FusionImp313FlightStep flight;if(!TryStepFusionImp313Flight(0,s.impVerticalSpeed,s.impMaximumVx,i.sourceShadowY,i.landY,false,.01f,flight))return false;
+        {FusionImp313FlightStep flight;if(!TryStepFusionImp313Flight(0,s.impVerticalSpeed,s.impMaximumVx,i.sourceShadowY,i.landY,false,.01f,flight,NativeImpGravityRowDelta41(z)))return false;
          if(flight.triggerLand)h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Landing);
          else{s.impVerticalSpeed=flight.vy;if(!h.setVelocity(z,flight.vx,flight.vy))return Fail(r,"Source313 Imp native flight velocity failed.");}}
         if(s.adjustingImp)
