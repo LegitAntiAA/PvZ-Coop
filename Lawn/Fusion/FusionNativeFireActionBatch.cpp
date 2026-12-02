@@ -5,6 +5,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeFireActionBatch.h"
+#include "FusionNativeGarg41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionSourceTorch41Rules.h"
 #include "FusionNativeCompanions269.h"
@@ -114,6 +115,7 @@ bool Area(Plant* p,Zombie* z,double width)
 }
 void KnockBack(Zombie* z,double distance,bool real=false)
 {
+    if(!real){const auto*d=GetNativeSourceZombieData(z);if(d&&d->kind==233&&FusionUsesSource41Zombie(233)){if(NativeGarg41KnockBackNoop(z))return;real=true;}}
     bool source313=false;if(!real&&NativeZombie313StatusTarget(z,FusionExtendedEffect313::Knockback,source313)&&!source313)return;
     float x=0,y=0;if(!GetNativeBaseZombieGroundAnchor(z,x,y))return;
     auto* b=z->mBoard;

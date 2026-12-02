@@ -7,7 +7,7 @@ class Projectile;
 namespace Sexy {class Graphics;}
 namespace LawnFusion
 {
-bool EnsureNativeSourceObstacle313Resources(Board*,FusionSourceObstacle313Kind,uint8_t variant,std::string* error=nullptr);
+bool EnsureNativeSourceObstacle313Resources(Board*,FusionSourceObstacle313Kind,uint8_t variant,std::string* error=nullptr,bool source41=false);
 bool PreflightNativeSourceObstacle313(Board*,const FusionSourceObstacle313View&,Projectile* existing,FusionSourceDeathBudget319& additional,std::string* error=nullptr);
 bool AdoptNativeSourceObstacle313(Projectile*,const FusionSourceObstacle313View&,std::string* error=nullptr);
 bool UpdateNativeSourceObstacle313(Projectile*);

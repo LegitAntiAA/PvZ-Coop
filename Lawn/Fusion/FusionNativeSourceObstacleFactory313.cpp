@@ -44,13 +44,13 @@ bool KeptClock(Board* b,const Projectile* p,const FusionSourceObstacle313View& v
     return false;
 }
 }
-bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind kind,uint8_t variant,std::string* error)
+bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind kind,uint8_t variant,std::string* error,bool source41)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||!GetNativeContext(b)||unsigned(kind)<1||unsigned(kind)>8||
        (kind==FusionSourceObstacle313Kind::DrownWeapon?variant>3:kind==FusionSourceObstacle313Kind::SpiderWeapon?variant!=0:variant>1))
         return Reject("Source obstacle resource identity invalid.",error);
     if(kind==FusionSourceObstacle313Kind::JackboxBomb&&variant)return false;
-    auto* v=Visuals(b);std::string why;if(!v||!v->Ensure(kind,variant,why)){if(error)*error=why;return false;}
+    auto* v=Visuals(b);std::string why;if(!v||!v->Ensure(kind,variant,why,source41)){if(error)*error=why;return false;}
     if((kind==FusionSourceObstacle313Kind::ZombieSquash||kind==FusionSourceObstacle313Kind::MachineBall||kind==FusionSourceObstacle313Kind::BossBall))
     {
         ReanimatorEnsureDefinitionLoaded(REANIM_ZOMBIE,false);
@@ -65,7 +65,7 @@ bool EnsureNativeSourceObstacle313Resources(Board* b,FusionSourceObstacle313Kind
 }
 bool PreflightNativeSourceObstacle313(Board* b,const FusionSourceObstacle313View& v,Projectile* old,FusionSourceDeathBudget319& additional,std::string* error)
 {
-    if(!FusionSourceObstacle313ViewValid(v)||!EnsureNativeSourceObstacle313Resources(b,v.kind,v.variant,error))return false;
+    if(!FusionSourceObstacle313ViewValid(v)||!EnsureNativeSourceObstacle313Resources(b,v.kind,v.variant,error,v.drownSource41))return false;
     FusionSourceDeathBudget319 peak;
     if(v.kind==FusionSourceObstacle313Kind::ZombieSquash||v.kind==FusionSourceObstacle313Kind::MachineBall||v.kind==FusionSourceObstacle313Kind::BossBall)
     {
@@ -78,7 +78,7 @@ bool PreflightNativeSourceObstacle313(Board* b,const FusionSourceObstacle313View
 bool AdoptNativeSourceObstacle313(Projectile* p,const FusionSourceObstacle313View& v,std::string* error)
 {
     if(!p||!p->mNetGhost||!p->mApp->NetIsClient()||!IsNativeSourceWorld313(p->mBoard)||
-       !FusionSourceObstacle313ViewValid(v)||!EnsureNativeSourceObstacle313Resources(p->mBoard,v.kind,v.variant,error))return false;
+       !FusionSourceObstacle313ViewValid(v)||!EnsureNativeSourceObstacle313Resources(p->mBoard,v.kind,v.variant,error,v.drownSource41))return false;
     auto* d=EditNativeSourceObstacle313(p,true);if(!d)return false;
     if((v.kind!=FusionSourceObstacle313Kind::ZombieSquash&&v.kind!=FusionSourceObstacle313Kind::MachineBall&&v.kind!=FusionSourceObstacle313Kind::BossBall)||!KeptClock(p->mBoard,p,v))
     {
@@ -118,7 +118,7 @@ bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn
         if(!target||!plant||plant->instanceToken!=s.targetPlantToken||target->mNetId!=s.targetPlantId)
             return Reject("Source DrownWeapon target generation changed.",error);
     }
-    auto* v=Visuals(b);std::string failure;const bool ready=v&&v->Ensure(s.kind,s.variant,failure);
+    auto* v=Visuals(b);std::string failure;const bool ready=v&&v->Ensure(s.kind,s.variant,failure,s.drownSource41);
     if(error)*error=failure;return ready;
 }
 Projectile* SpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn& s)

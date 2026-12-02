@@ -6,6 +6,8 @@
 #include <limits>
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeFire.h"
+#include "FusionNativePortal41.h"
+#include "FusionNativeGarg41.h"
 #include "FusionSourceTorch41Rules.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeAttributeClock41.h"
@@ -535,7 +537,7 @@ namespace {
 void SourcePurpleEmber41(Zombie*z)
 {
     const auto*d=GetNativeSourceZombieData(z);if(!d||z->mDead||d->kind==38||d->kind==39||d->kind==60)return;
-    if(auto*a=GetOrCreateNativeZombieActionData(z)){a->sourceEmberActive41=true;a->sourceEmberRemaining41=1;}
+    (void)SetNativeSourceEmbered41(z,false);
 }
 }
 bool ApplyNativeSourcePurple110Impact41(Projectile*p,Zombie*z)

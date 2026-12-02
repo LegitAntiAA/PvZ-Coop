@@ -589,6 +589,13 @@
       "sourceFieldsSha256": "67d5e6e9f64904d2242562ee7e3407135872088009f911a6e065c539b961ce0b"
     },
     {
+      "id": 76,
+      "name": "Trident Gargantuar",
+      "introduce": "<align=left><color=black>Zombies with higher body fat float more easily, but the Trident Gargantuar Zombie, convinced he is a descendant of the legendary Pozeidon, claims in his case it is divine favor. That said, with his size, walking straight along the bottom of the water would not be difficult either…</color>",
+      "info": "An aquatic Gargantuar zombie that throws tridents instead of Imp zombies.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Immune to Drowning.\n<color=black>•</color> Throws 4 Tridents upon reaching half health, each causing damage to plants equal to 20% (minimum of 60) of their current HP. Smashing deals 500 Damage to anti-crush plants, 50 Damage to Spike Rocks and 1800 Damage to hypnotized zombies each slam.</color>",
+      "sourceFieldsSha256": "c965367f579e316d2b4323abe37cde591e079e641e256aae4adee4fab51b4a9f"
+    },
+    {
       "id": 77,
       "name": "Olympic Pole Vaulting",
       "info": "Excels at long-distance jumps, and with sufficient run-up can flawlessly clear obstacles.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>When encountering the first plant, vaults forward 3 tiles and then loses the pole. Begins accelerating for a run-up upon entering the field. If the run-up lasts more than 8s, the jump becomes unblockable by tall plants.</color>",
@@ -1249,6 +1256,13 @@
       "sourceFieldsSha256": "c89f856d17898eac434ebd3ad0f110f8a916b40164d0b421705f23a76d19532a"
     },
     {
+      "id": 233,
+      "name": "Element-infused Gargantuar",
+      "introduce": "<align=left><color=black>Long ago, Master Zomboss sought to train more versatile soldiers by infusing his Gargantuars with the powers of the four elements - fire, water, air, and earth. The experiment was a success… mostly. While the Fire-forged, Wind-charged and Soil-bound Gargs quickly bonded over their newfound strength, the Tide-tempered Garg found himself left out. \"We already make a perfect set of signal colors without you,\" the other three grumbled. \"Red, yellow, green - you're just… extra blue.\"</color>",
+      "info": "A fully armed Gargantuar zombie with eye color indicating their elemental affinity.\n\n<color=black>Toughness: </color><color=#4B0082>16000 + 16000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Does not throw Imps. Smashing deals 3600 damage to hypnotized zombies. Gains one of four appearances (eye colors) at spawn, each with unique elemental affinity:\n<color=red>• Flame-forged Gargantuar:</color> Immune to Enflamed; has inherent +200 DR value.\n<color=blue>• Tide-tempered Gargantuar:</color> Immune to chill, freeze, and knockback; has double speed; each smash counts as 5 attacks.\n<color=yellow>• Wind-charged Gargantuar:</color> Immune to stun; jumps a short distance forward after each smash and does an additional smash.\n<color=green>• Soil-bound Gargantuar:</color> Immune to poison; recovers 10% max HP after smashing.\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Appearance no longer matters, now has the extra abilities of all four affinities at once\n2. Smashing now causes corresponding Element-infused Imps to appear</color>",
+      "sourceFieldsSha256": "98e61d71f2d46c4656a4376859aa2bca43ee3decee483bdb06a776f6320eee48"
+    },
+    {
       "id": 236,
       "name": "Frost Legion Frayer Disc",
       "introduce": "<align=left><color=black>This new model of the Freezer Disc is equipped with an advanced anti-gravity emitter and plant sensor that allows full autonomous flight and combat. Its pilot doesn't even need to operate it, or stay awake. So why keep a pilot at all? \"Some zombies are too stupid to do anything else,\" Dr. Edgar Zomboss said, as he welded the cockpit shut.</color>",
@@ -1263,6 +1277,20 @@
       "introduce": "<align=left><color=black>The first zombie to use pogo sticks and Jack-in-the-Boxes on water. How did he do it? \"Science! Newton's third law, nitroglycerin, and springs! Oh yeah!\" Is he a genius or a maniac? Who knows!</color>",
       "cost": "",
       "sourceFieldsSha256": "9d7c0723820f2a72bbeaffd5e9cdc5f9b1e54cf2bf8f466e0fc8d2f8013922c8"
+    },
+    {
+      "id": 240,
+      "name": "Trident Jugger-nut Gargantuar",
+      "introduce": "<align=left><color=black>When Gargantuars of different lineages meet on the battlefield, they exchange pleasantries with deep roars, and the Trident Jugger-nut Gargantuar always straightens his back at such moments. The Jugger-nut atop his head is like a badge filled with glory - proof of honor earned only after smashing three hundred Wall-nuts.</color>",
+      "info": "Has increased defense as different types of Gargantuars are present on the field.\n\n<color=black>Toughness: </color><color=#4B0082>18000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Slow</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. For each type of Giant or Mini-boss zombie present on the field, damage taken is additionally reduced by 10%.\n<color=black>•</color> His basket can hold up to 7 tridents. When HP falls below 50% and the basket is full, throws all his tridents are thrown at fixed angles on taking damage. The basket is refilled with 1 trident per second.</color>\n<color=black>Odyssey Modifier:\n</color><color=#4B0082>1. Trident Reload Speed ×3\n2. Now recovers 10% max HP when throwing tridents</color>",
+      "sourceFieldsSha256": "88f034d399dffb33c6a991ce4b29e1331b393929a7809f3560c6bce4c61419b7"
+    },
+    {
+      "id": 241,
+      "name": "Celestial Gargantuar",
+      "introduce": "<align=left><color=black>When the old Master Zomboss refined the Elemental Gargantuars, he believed their training incomplete - he felt something invisible behind their powers he could not fully grasp. That unseen medium was Aether, the fifth element whispered of in forgotten notes, the substance that carries force, binds matter, and fills the space between. By anchoring the element into a Gargantuar's body, Dr. Zomboss created a titan that does not merely wield the elements, but moves through them as though the world itself were obliged to make way.</color>",
+      "info": "When heavily wounded, becomes impervious to all effects, summons clones, and gains sky-crumbling power under their cover.\n\n<color=black>Damage: </color><color=#4B0082>4800 (smash)</color>\n<color=black>Toughness: </color><color=#4B0082>18000 +18000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Immune to hypnotization and knockback. When the main body's HP first drops below 50% max, Enflamed, Irradiated, Poison, Chill, and Freeze debuffs are removed; for each debuff removed, recovers HP equal to 5% of its maximum toughness, then permanently gains immunity to all five and butter. At the same time, summon one Element-infused Gargantuar clone in each row of this column, each with 1/3 of the main body's toughness. While any clone exists, the main body is immune to damage. If any clones remain after 15s, Celestial Gargantuar absorbs them all, enters gigantified state with double Toughness and Attack Power, and afterward each of his attack additionally deals damage equal to (20% of Attack Power × [number of absorbed clones]) to all plants on the field.\n<color=black>•</color> When the main body's HP first drops below 1% max, recover HP equal to 5% of its max toughness.</color>",
+      "sourceFieldsSha256": "d961fb0abf5f026ab58a41e5d88335e40d121c5b85fc3b8af378d8689d06eca8"
     },
     {
       "id": 242,

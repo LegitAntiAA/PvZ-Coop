@@ -58,6 +58,7 @@ struct NativeSourceZombieData
     uint32_t instanceToken=0;
     float originSpeed=1.0f;
     float sourceHoleSpeed41=1.f; // Actual Zombie.holeSpeed(+12C), independent of base speed and status.
+    int32_t sourceRead41=0; // Actual Zombie.read(+100); ricochet state, separate from HP.
     uint8_t sourceArmedEye23341=0,sourceGoldGarg241Flags=0;
     uint8_t sourceDrownGargWeapons41=0; // Actual76/240 weapon renderer/count state, no separate clock.
     uint8_t sourceTowards41=255; // Actual Towards0/1 only for base/Day actors;255 retains the existing family policy.
@@ -108,6 +109,7 @@ struct NativeSourceZombieCursor
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
     if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceHoleSpeed41))return false;
+    if(data.sourceRead41<0||(!FusionUsesSource41Zombie(data.kind)&&data.sourceRead41))return false;
     if(!SourceArmedEye23341Valid(data.kind,data.sourceArmedEye23341)||!SourceGoldGarg241FlagsValid(data.kind,data.sourceGoldGarg241Flags)||
        (!FusionUsesSource41Zombie(data.kind)&&(data.sourceArmedEye23341||data.sourceGoldGarg241Flags)))return false;
     if(data.sourceDrownGargWeapons41>7||((!FusionUsesSource41Zombie(data.kind)||(data.kind!=76&&data.kind!=240))&&data.sourceDrownGargWeapons41)||

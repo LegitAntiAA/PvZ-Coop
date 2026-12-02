@@ -313,6 +313,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1205,"plant-source41-1205","portrait-source41-1205"},
+PlantPackage{967,"plant-source41-967","portrait-source41-967"},
 PlantPackage{1411,"plant-source41-1411","portrait-source41-1411"},
 PlantPackage{1374,"plant-source41-1374","portrait-source41-1374"},
 PlantPackage{1210,"plant-source41-1210","portrait-source41-1210"},
@@ -1095,6 +1097,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if (kind == 1024) pending.push_back(9);
         if(FusionUsesSource41Plant(kind)&&kind==981)pending.push_back(957);
          if(FusionUsesSource41Plant(kind)&&kind==935)pending.push_back(976);
+         if(FusionUsesSource41Plant(kind)&&kind==967)pending.push_back(924);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
@@ -2985,6 +2988,19 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             FusionAnimationDrawOptions::ExtraState layer{"shoot",t.seconds/(2.f*data->animationSpeed),1};
             if(t.blending)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{t.outgoing==kSourcePeaPumpkinShoot41?"shoot":"New State",t.outgoingSeconds/(2.f*data->animationSpeed),t.fadeElapsed/.03813559f};
             out.options.extraStates.push_back(std::move(layer));
+        }
+    }
+    if(FusionUsesSource41Plant(data->kind)&&SourceHypnoPumpkin41Kind(data->kind)){
+        out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
+        if(data->kind==967){
+            out.options.extraStates.push_back({"electric",data->idleSeconds,1});
+            // Actual c1 field is GameObject1724804207875695 (B1), not the node named c1.
+            out.options.nodeActivityOverrides.push_back({"pumpkin_damage0/B1",data->batchMode==5});
+            out.options.nodeActivityOverrides.push_back({"pumpkin_back/c1",false}); // Actual c2; status6 is outside this world.
+        }else{
+            out.options.nodeActivityOverrides.push_back({"pumpkin_back/1_1",data->damageStage==0});
+            out.options.nodeActivityOverrides.push_back({"pumpkin_back/2_1",data->damageStage<=1});
+            out.options.nodeActivityOverrides.push_back({"pumpkin_back/3_1",true});
         }
     }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==935){

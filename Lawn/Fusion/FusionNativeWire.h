@@ -100,6 +100,7 @@ struct NativeSnapshotFrame
     float travelBuffCooldown369=0;
     FusionAdventureSession273 adventure;
     float sourceIceDoomFreezeTime41=0;
+    bool sourceMagicSnowUpgrade41=false;
     uint32_t epoch = 0;
     uint8_t background = BACKGROUND_1_DAY;
     bool selectionCommitted = false;

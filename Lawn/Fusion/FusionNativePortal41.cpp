@@ -1,4 +1,5 @@
 #include "FusionNativePortal41.h"
+#include "FusionNativeGarg41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeSourceDamage315.h"
@@ -64,12 +65,12 @@ void UpdateNativeSourcePortalEffect41(Zombie* z)
  *s={};if(auto* q=live())ApplyNativeSourceTypedDamage41(q,4,raw,-1,false);
 }
 bool CanSetNativeSourceEmbered41(const Zombie* z)
-{if(!Host(z))return false;return GetNativeSourceZombieData(z)->kind!=241;}
+{if(!Host(z))return false;return true;}
 bool SetNativeSourceEmbered41(Zombie* z,bool ultimate)
 {
  if(!CanSetNativeSourceEmbered41(z))return false;const auto k=GetNativeSourceZombieData(z)->kind;
  // Actual Iron38/39 and Projectile60 effective override is RET. Gold241 held.
- if(k==38||k==39||k==60)return true;
+ if(k==38||k==39||k==60||!NativeGarg41EmberAllowed(z))return true;
  auto* a=GetOrCreateNativeZombieActionData(z);if(!a)return false;
  a->sourceEmberActive41=true;a->sourceEmberRemaining41=1;
  if(ultimate)a->sourceUltiEmbered41=true;return true;

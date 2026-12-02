@@ -20,7 +20,7 @@ class NativeSourceObstacle313Visuals
 {
 public:
     explicit NativeSourceObstacle313Visuals(Board*);~NativeSourceObstacle313Visuals();
-    bool Ensure(FusionSourceObstacle313Kind,uint8_t variant,std::string& error);
+    bool Ensure(FusionSourceObstacle313Kind,uint8_t variant,std::string& error,bool source41=false);
     bool Draw(Sexy::Graphics*,Projectile*,const NativeSourceObstacle313Data&) const;
     bool Rect(const Projectile*,const NativeSourceObstacle313Data&,Sexy::Rect&) const;
     bool Box313(const Projectile*,const NativeSourceObstacle313Data&,FusionAnimationBoxCollider303&) const;

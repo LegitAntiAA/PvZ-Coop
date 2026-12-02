@@ -183,6 +183,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     RemoveNativeSourcePlantShootListener41(plant,sourceReason);
     NativeSourceDragonPotDeath41(plant,sourceReason);
     NativeSourceIfvPumpkinDeathMust41(plant,sourceReason); // Actual unconditional slot54, before reason-dependent effects.
+    NativeSourceHypnoPumpkinDeathMust41(plant,sourceReason);
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind))return;
 
     RemoveNativeSourceLantern41(plant);

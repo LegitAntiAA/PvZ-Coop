@@ -13,6 +13,7 @@
 #include "FusionNativeStar269.h"
 #include "FusionWaterBridge321Rules.h"
 #include "FusionAnimation.h"
+#include "FusionNativeVisual.h"
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
@@ -36,7 +37,7 @@ bool Shadow(Plant* p,float& x,float& y)
 {return p&&!p->mDead&&p->mIsOnBoard&&p->GetShadowCenter(x,y)&&std::isfinite(x)&&std::isfinite(y);}
 bool Prepare(Board* b,const FusionSourceObstacle313Spawn& s,std::string* error)
 {
-    return IsNativeSourceWorld313(b)&&EnsureNativeDrownWeapon313Visuals(b,error,s.variant)&&
+    return IsNativeSourceWorld313(b)&&EnsureNativeDrownWeapon313Visuals(b,error,s.variant,s.drownSource41)&&
         LawnNet::NetSourceSound284Ready(b->mApp,3)&&LawnNet::NetSourceSound284Ready(b->mApp,4)&&
         CanSpawnNativeSourceObstacle313(b,s,error);
 }
@@ -45,6 +46,12 @@ bool Touches(Projectile* p,Plant* target)
     if(!p||!target||target->mRow!=p->mRow||!NativeSourcePlantColliderEnabled(target))return false;
     FusionAnimationBoxCollider303 box;if(!GetNativeSourceObstacle313Box(p,box)||!box.enabled||!box.nodeActive)return false;
     FusionContactQuad321 q;for(size_t i=0;i<4;++i)q[i]={p->mPosX+20+60*box.corners[i][0],p->mPosY+20-60*box.corners[i][1]};
+    if(const auto*d=GetNativeSourceObstacle313(p);d&&d->drownSource41){
+        std::vector<FusionAnimationBoxCollider303>boxes;if(!GetNativeSourcePlantRootBoxes41(target,boxes))return false;
+        for(const auto&col:boxes){if(!col.enabled||!col.nodeActive)continue;FusionContactQuad321 actual;
+            for(size_t i=0;i<4;++i)actual[i]={col.corners[i][0],col.corners[i][1]};
+            if(FusionContactQuads321(q,actual))return true;}return false;
+    }
     const auto r=target->GetPlantRect();if(r.mWidth<=0||r.mHeight<=0)return false;
     const float l=float(r.mX),t=float(r.mY),rr=float(r.mX+r.mWidth),bb=float(r.mY+r.mHeight);
     return FusionContactQuads321(q,{{{l,t},{rr,t},{rr,bb},{l,bb}}});
@@ -68,11 +75,11 @@ bool TouchesBullet(Projectile* p,Projectile* shot)
 }
 const NativeDrownWeapon313Hooks& GetNativeDrownWeapon313Hooks()
 {static const NativeDrownWeapon313Hooks hooks{Traits,Shadow,Prepare,SpawnNativeSourceObstacle313,Touches,Ground,Sound,Random,RandomFloat,TouchesBullet,Stronger,[](Board* b,const NativeJackbox300Explosion& e,std::string* why){return CanEmitNativeSourceZombieExplosion343(b,e,why,0);},[](Board* b,const NativeJackbox300Explosion& e){return EmitNativeSourceZombieExplosion343(b,e,0);}};return hooks;}
-bool EnsureNativeDrownWeapon313Visuals(Board* b,std::string* error,uint8_t variant)
+bool EnsureNativeDrownWeapon313Visuals(Board* b,std::string* error,uint8_t variant,bool source41)
 {
     auto* c=GetNativeContext(b);if(!c||!IsNativeSourceWorld313(b))return false;
     if(!c->sourceObstacleVisuals313)c->sourceObstacleVisuals313=std::make_unique<NativeSourceObstacle313Visuals>(b);
-    std::string why;if(!c->sourceObstacleVisuals313->Ensure(FusionSourceObstacle313Kind::DrownWeapon,variant,why))
+    std::string why;if(!c->sourceObstacleVisuals313->Ensure(FusionSourceObstacle313Kind::DrownWeapon,variant,why,source41))
     {if(error)*error=why;return false;}return true;
 }
 bool DrawNativeDrownWeapon313(Sexy::Graphics* g,Projectile* p)

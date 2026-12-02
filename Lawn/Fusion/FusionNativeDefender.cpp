@@ -1,3 +1,6 @@
+#include "FusionNativeAnimatorRoot41.h"
+#include "FusionNativeEquipment268.h"
+#include "FusionSourceBamboo41Rules.h"
 #include "FusionPlantTags41.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativeVisual.h"
@@ -194,8 +197,8 @@ void NativeSource41DefenderTryDisabled(Plant* p)
 void MaintainNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p)||!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return;
- // Own1413 ReplaceSprite is event-owned; do not re-run it from this maintenance projection.
- if(GetNativePlantData(p)->kind!=1413)NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ // Own1413/1205 ReplaceSprite is event-owned; do not re-run it from maintenance.
+ if(GetNativePlantData(p)->kind!=1413&&GetNativePlantData(p)->kind!=1205)NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
  if(d->kind==1010){
     const int hp=p->mPlantHealth;
     if(hp>3000||(hp>2000&&hp<=2667)||(hp>500&&hp<1333))d->sourceNutFlashInterval41=5;
@@ -257,6 +260,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 }
 #include "FusionNativePumpkinExtra41.inc"
 #include "FusionNativeSourcePumpkin41.inc"
+#include "FusionNativeHypnoPumpkin41.inc"
 #include "FusionSourcePeaPumpkin41.inc"
 #include "FusionSourcePumpkinAttack41.inc"
 #include "FusionNativePotExtra41.inc"
@@ -310,6 +314,7 @@ void InitializeNativeDefender(Plant* plant)
         if(!FindFusionEquipmentProfile(profile->kind)||profile->kind==935)data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
+        if(SourceHypnoPumpkin41Kind(profile->kind)&&!InitializeHypnoPumpkin41(plant)){plant->Die(255);return;}
         if(profile->kind==1318&&!InitializeSourcePeaPumpkin41(plant)){plant->Die(255);return;}
         if(SourcePumpkinAttack41Kind(profile->kind)&&!InitializePumpkinAttack41(plant)){plant->Die(255);return;}
         if(profile->kind==1349){data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};plant->mPlantHealth=plant->mPlantMaxHealth/4;} // Own Awake setter then Start quarter-HP prefix.
@@ -338,6 +343,9 @@ void NativeDefenderHealthChanged(Plant* plant)
     // Own1413 ReplaceSprite stores GetCrackStatus separately from WallNut
     // front-stage history; exact boundaries must not overwrite damageStage.
     if(FusionUsesSource41Plant(data->kind)&&data->kind==1413)data->batchMode=SourcePumpkinCrack41(plant->mPlantHealth,plant->mPlantMaxHealth);
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==1205){
+        data->damageStage=SourceHypnoPumpkin41Crack(plant->mPlantHealth,plant->mPlantMaxHealth,data->damageStage);return;
+    }
     uint8_t stage = data->damageStage;
     if(FusionUsesSource41Plant(data->kind)&&data->kind==234){
         const int lower=plant->mPlantMaxHealth/3,upper=int(int64_t(plant->mPlantMaxHealth)*2/3);

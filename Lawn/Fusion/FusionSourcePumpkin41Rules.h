@@ -1,15 +1,17 @@
 #pragma once
 #include "FusionAttributeClock41Rules.h"
+#include "FusionSourceHypnoPumpkin41Rules.h"
 #include "FusionSourcePumpkinAttack41Rules.h"
 #include "FusionSourcePeaPumpkin41Rules.h"
 #include "FusionSourcePotBuff41Rules.h"
 #include "FusionPlantDamage41Rules.h"
 namespace LawnFusion {
-inline bool SourcePumpkin41Kind(uint16_t k){return k==935||k==1318||k==1327||k==1349||k==1350||k==1413||k==1435||k==1436||k==1464;}
-inline bool SourcePumpkin41ClockKind(uint16_t k){return k==1318||k==1327||k==1349||k==1435||k==1436;}
+inline bool SourcePumpkin41Kind(uint16_t k){return SourceHypnoPumpkin41Kind(k)||k==935||k==1318||k==1327||k==1349||k==1350||k==1413||k==1435||k==1436||k==1464;}
+inline bool SourcePumpkin41ClockKind(uint16_t k){return SourceHypnoPumpkin41Kind(k)||k==1318||k==1327||k==1349||k==1435||k==1436;}
 inline bool SourcePumpkin41ClickKind(uint16_t k){return k==1413||k==1436;}
 inline bool SourcePumpkin41ClockValid(uint16_t kind,const SourceAttributeClock41& c)
 {
+ if(SourceHypnoPumpkin41Kind(kind))return SourceHypnoPumpkin41ClockValid(c);
  if(kind==1318)return SourcePeaPumpkinClock41Valid(c);
  const float maximum=kind==1327?1.f:kind==1349?3.f:kind==1435?.02f:kind==1436?5.f:-1.f;
  return maximum>=0&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=maximum&&

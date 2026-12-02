@@ -12,6 +12,9 @@ struct NativeEternal41Contact
 };
 struct NativeNextZombie343State
 {
+    bool gargStarted41=false,goldGrowing241_41=false; // HOST ONLY actual Start / stopped Bigger coroutine.
+    std::vector<NativeEternal41Contact>goldChildren241_41; // Actual List<Zombie>, full generations; not an alive scan.
+    float goldCheckSeconds241_41=0;int goldCheckSteps241_41=0,goldAttributeCount241_41=0;
     bool machineStarted41=false,machineListening41=false; // HOST ONLY actual Start and Event20 registration.
     float machineArmor12_41=0,machineBreakSeconds41=0; // HOST ONLY prior key12 and UniTask elapsed seconds.
     int machineArmorResetFrame41=-1,machineBreakFrame41=-1;uint8_t machineBreakPhase41=0;

@@ -1,4 +1,4 @@
-﻿#include "FusionNativePlantDisable363.h"
+#include "FusionNativePlantDisable363.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionSourceWinterMelon41Rules.h"
 #include "FusionSourceThrower41Rules.h"
@@ -13,6 +13,7 @@
 #include "FusionLobberRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeLobber.h"
+#include "FusionSourceGarg41Rules.h"
 #include "FusionNativeGeneratedKernel41.h"
 #include "FusionNativeGeneratedLobber41.h"
 #include "FusionGeneratedLobber41Rules.h"
@@ -1023,7 +1024,7 @@ void NativeLobberPlantRemoved(Plant* plant)
 namespace {
 constexpr uint16_t smallScope41[]={0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,55,84,85,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224};
 bool SmallScope41(uint16_t kind)
-{return std::binary_search(std::begin(smallScope41),std::end(smallScope41),kind);}
+{return FusionSourceGargFamily41Kind(kind)||std::binary_search(std::begin(smallScope41),std::end(smallScope41),kind);}
 bool SmallBoss41(uint16_t kind)
 {switch(kind){case 43:case 44:case 46:case 212:case 218:case 219:case 220:case 221:case 222:case 223:case 224:return true;default:return false;}}
 struct SmallHealth41
@@ -1034,14 +1035,14 @@ bool SmallNumber41(float value,float factor,int& out)
     if(!std::isfinite(value)||value<0||!std::isfinite(result)||result<0||double(result)>(std::numeric_limits<int>::max)())return false;
     out=static_cast<int>(result);return true;
 }
-bool PrepareSmallHealth41(float health,int maximum,int first,int firstMax,int second,int secondMax,float factor,SmallHealth41& out)
+bool PrepareSmallHealth41(uint16_t kind,float health,int maximum,int first,int firstMax,int second,int secondMax,float factor,SmallHealth41& out)
 {
     if(!std::isfinite(factor)||factor<=0||factor>1)return false;
     SmallHealth41 next;int value=0;
     if(!SmallNumber41(health,factor,value)||!SmallNumber41(float(maximum),factor,next.maximum)||next.maximum<=0||
        !SmallNumber41(float(first),factor,next.first)||!SmallNumber41(float(firstMax),factor,next.firstMax)||
        !SmallNumber41(float(second),factor,next.second)||!SmallNumber41(float(secondMax),factor,next.secondMax))return false;
-    next.health=float(value);if(next.health>next.maximum)return false;
+    next.health=float(value);if(kind!=241&&next.health>next.maximum)return false;
     next.body=NativeSourceZombieLivenessHealth(next.health);out=next;return true;
 }
 bool SmallFields41(const NativeZombieActionData& d)
@@ -1061,7 +1062,7 @@ bool CanApplyNativeSource41ZombieBeSmall(const Zombie* z,float factor)
  const auto*a=GetNativeZombieActionData(z);if(a&&!SmallFields41(*a))return false;
  if((a&&a->sourceIsSmall41)||SmallBoss41(d->kind))return true;
  SmallHealth41 next;return CanProjectNativeSourceSmall41(z->mBoard,d->kind)&&
-  PrepareSmallHealth41(d->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,z->mShieldHealth,z->mShieldMaxHealth,factor,next);
+  PrepareSmallHealth41(d->kind,d->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,z->mShieldHealth,z->mShieldMaxHealth,factor,next);
 }
 bool ApplyNativeSource41ZombieBeSmall(Zombie* z,float factor)
 {
@@ -1080,7 +1081,7 @@ bool ApplyNativeSource41ZombieBeSmall(Zombie* z,float factor)
     if((current&&current->sourceIsSmall41)||SmallBoss41(source->kind))return true;
     if(!CanProjectNativeSourceSmall41(board,source->kind))return false;
     SmallHealth41 next;
-    if(!PrepareSmallHealth41(source->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,
+    if(!PrepareSmallHealth41(source->kind,source->health,z->mBodyMaxHealth,z->mHelmHealth,z->mHelmMaxHealth,
         z->mShieldHealth,z->mShieldMaxHealth,factor,next))return false;
     const float scale=z->mScaleZombie*factor;
     if(!std::isfinite(scale)||scale<=0||scale>8)return false;

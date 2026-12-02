@@ -321,6 +321,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!std::isfinite(d.sourceHypnoPumpkinTimer41)||d.sourceHypnoPumpkinTimer41<0||d.sourceHypnoPumpkinTimer41>15||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=967)&&d.sourceHypnoPumpkinTimer41!=0))return false;
     if(!SourcePlantAttack41StateValid(s))return false;
+    if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
+       (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
@@ -364,6 +366,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind))return neutral&&SourceHypnoPumpkin41ClockValid(d.sourceAttribute41)&&
+        (d.kind==1205?d.sourceAttributeCount41==0:d.sourceAttributeCount41>=0);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1327)return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318)return neutral&&SourcePeaPumpkinClock41Valid(d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=6;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
@@ -503,6 +507,7 @@ struct NativeProjectileData
     int32_t sourcePeaFumeBaseDamage41=0;uint32_t sourcePeaFumeBoosts41=0; // Actual PeaFume +1 payload ledger; native velocity is canonical.
     bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
     int32_t sourcePierceMaxHits41=0; // Actual Bullet.maxHitCount; Nut InitData sets INT_MAX.
+    int32_t sourceAttributeCount41=0; // Actual Bullet.attributeCount, owned by ricochet97.
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
@@ -519,7 +524,8 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(!std::isfinite(d.sourceProjectileScale41)||
        (d.sourceRevision41&&d.kind==176?(d.sourceProjectileScale41<.16f||d.sourceProjectileScale41>.4f):d.sourceProjectileScale41!=1.f))return false;
     if(!std::isfinite(d.sourceTrackSpeed41)||d.sourceTrackSpeed41<0||
-       ((!d.sourceRevision41||(d.kind!=34&&d.kind!=35&&d.kind!=37&&d.kind!=234&&d.kind!=253))&&d.sourceTrackSpeed41!=5.f))return false;
+       ((!d.sourceRevision41||(d.kind!=34&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=234&&d.kind!=253))&&d.sourceTrackSpeed41!=5.f))return false;
+    if(d.sourceAttributeCount41<0||((!d.sourceRevision41||d.kind!=97)&&d.sourceAttributeCount41))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.kind!=0||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
@@ -656,6 +662,7 @@ struct NativeContext
     bool sourcePlantDamageWorldRefused41=false; // Host diagnostic latch; never FNS/save.
     FusionAdventureSession273 adventure;
     float sourceIceDoomFreezeTime41=0; // Source Board.iceDoomFreezeTime; host ticks, clients adopt.
+    bool sourceMagicSnowUpgrade41=false; // Actual TravelData.advBuff1021 presence.
     int sourceSignalRewardTicks41[2]={-1,-1}; // Source per-interface Time.time gate; native host update boundary.
     bool sourceCampaign41Enabled=false;
     FusionCampaign41Key sourceCampaign41Key{}; // Immutable for this Board; derived from canonical boot.

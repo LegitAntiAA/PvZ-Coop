@@ -10,6 +10,11 @@ class Zombie;
 
 namespace LawnFusion
 {
+bool UpdateNativeSourceHypnoPumpkin41(Plant*);
+bool PrefixNativeSourceHypnoPumpkinDamage41(Plant*,int raw); // True consumes/refuses the native continuation.
+bool InsteadNativeSourceHypnoPumpkinDamage41(Plant*,int raw); // Call only after genuine base Instead failed.
+void NativeSourceHypnoPumpkinMoved41(Plant*);
+void NativeSourceHypnoPumpkinDeathMust41(Plant*,int reason);
 bool NativeSourcePumpkinCrashed41(Plant*);
 bool UpdateNativeSourcePumpkin41(Plant*); // Own Update before disabled/held returns.
 void NativeSourcePumpkinAfterMix41(Plant*,uint16_t oldParent);

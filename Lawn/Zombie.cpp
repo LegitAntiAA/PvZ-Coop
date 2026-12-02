@@ -5,6 +5,7 @@
 #include "Fusion/FusionSourceKnockBack41.h"
 #include "Fusion/FusionNativeHorse41.h"
 #include "Fusion/FusionNativeLostMachine41.h"
+#include "Fusion/FusionNativeGarg41.h"
 #include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeFlag41.h"
@@ -193,6 +194,7 @@ bool Source313FirstArmor(Zombie* z,int damage,int& overflow)
 }
 bool NativeZombie313StatusTarget(const Zombie* z,FusionExtendedEffect313 effect,bool& eligible)
 {
+ if(effect==FusionExtendedEffect313::Knockback&&NativeGarg41KnockBackNoop(z)){eligible=false;return true;}
  if(effect==FusionExtendedEffect313::Knockback)
   if(const auto* d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&FusionSourceKnockBackEmpty41(d->kind))
   {eligible=false;return true;} // Exact virtual RET, shared by every manual knockback caller.
@@ -10126,6 +10128,7 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()||mDead))return 0;
     int typed313=0;
     if(LawnFusion::ApplyNativeSourceLostMachineArmor41(this,true,theDamage,typed313))return typed313;
+    if(LawnFusion::ApplyNativeGarg41FirstArmor(this,theDamage,typed313))return typed313;
     if(LawnFusion::Source313FirstArmor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeHeavyArmorDamage313B(this,true,theDamage,typed313))return typed313;
     if(auto* state=LawnFusion::EditNativeExtendedZombie313(this);state&&LawnFusion::ApplyNativeExtendedZombie313ArmorDamage(this,*state,theDamage,typed313,LawnFusion::GetNativeExtendedZombie313Hooks()))return typed313;

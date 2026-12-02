@@ -9,6 +9,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativePortal41.h"
 #include "FusionSourcePotReturn41Rules.h"
 #include "FusionGeneratedProjectile41Callbacks.h"
 #include "FusionNativeSourceDamage315.h"
@@ -794,7 +795,7 @@ void SourceUltimateDoomAction41(Projectile* p,Zombie* z,int raw,int report)
     SourceDoomCall41 key(p,z);const auto*source=GetNativeSourceZombieData(z);if(!source)return;
     // Actual virtual58 SetEmbered is empty for current Iron38/39. Base adds
     // Effect3 for1s; the ultimate latch persists after that effect expires.
-    if(source->kind!=38&&source->kind!=39&&source->kind!=60){auto*a=GetOrCreateNativeZombieActionData(z);if(!a)return;a->sourceEmberActive41=true;a->sourceEmberRemaining41=1;if(report==972)a->sourceUltiEmbered41=true;}
+    if(!SetNativeSourceEmbered41(z,report==972))return;
     int damage=raw;
     if(report!=972){
         if(z->mChilledCounter>0){if(z->mIceTrapCounter<=0)(void)ApplyNativeColdFreeze(z,100);damage=int(uint32_t(raw)*4u);}

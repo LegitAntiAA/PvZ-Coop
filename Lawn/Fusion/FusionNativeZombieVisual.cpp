@@ -89,6 +89,10 @@ const char* CohortPrefab316(uint16_t kind)
     case 93:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineII.prefab":nullptr;
     case 94:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineIII.prefab":nullptr;
     case 99:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineIV.prefab":nullptr;
+    case 76:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/DrownGargantuar.prefab":nullptr;
+    case 233:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ArmedGargantuar.prefab":nullptr;
+    case 240:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltiWaterGargantuar.prefab":nullptr;
+    case 241:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateGoldGargantuar.prefab":nullptr;
     case 245:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MachineLevatation.prefab":nullptr;
     case 236:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperLevatation.prefab":nullptr;
     case 330:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_a.prefab":nullptr;
@@ -602,6 +606,10 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {93,"6ba206a902787b430dcc8296b490e47053db9f27bf5eab85ee125c891acbb14e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {94,"f08c6f9d8c0e6b1dceefcb14f689277e303851ac49437f6c75891bf3fce59147",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
     {99,"3be5412a33e3576de523af6444c1d6c42111d588762601fa112597ce61d439f4",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {76,"5b88dde0f09a3bd072216f14554cd31da035af47fb254a1704ea5f22f9c8b42a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {240,"26c4aaa898f9dda095c799bebc46eaceac3206eff781dff2fa04b51333aca4a9",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {233,"d7e2e7f3678160bff79c6ca66228a3dfedac0e07b0ed1dd7de71d5f8eea04f74",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
+    {241,"0c23e736b255c4f8e5752a267cd8816dbe773a35fb10ea8a0c0d60fed77cfe2c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.41f,0.41f,0.41f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -890,6 +898,24 @@ void Fields351(uint16_t kind,ZombieModel& model)
 {
     switch(kind)
     {
+    case 76:
+        model.fields351["changeSprites"]={"Zombie_gargantuar_body1/Zombie_gargantuar_body1_1","Zombie_gargantuar_head/Zombie_gargantuar_head_1","Zombie_gargantuar_outerarm_lower"};
+        model.fields351["weapons"]={"Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/1_1","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/2_1","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/3_1","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/4","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/5","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/6","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/7"};
+        break;
+    case 233:
+        model.fields351["armedBodyFirst"]={"Zombie_gargantuar_body1"};
+        model.fields351["theFirstArmor"]={"Zombie_gargantuar_head/SuperGargantuar_helmet"};
+        model.fields351["head"]={"Zombie_gargantuar_head"};
+        model.fields351["helmet"]={"Zombie_gargantuar_head/SuperGargantuar_helmet"};
+        break;
+    case 240:
+        model.fields351["changeSprites"]={"Zombie_gargantuar_body1/Zombie_gargantuar_body1_1","Zombie_gargantuar_head/head","Zombie_gargantuar_outerarm_lower"};
+        model.fields351["weapons"]={"Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/1_1","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/2_1","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/3_1","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/4","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/5","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/6","Zombie_gargantuar_body1/Zombie_gargantuar_body1_1/Weapons/7"};
+        break;
+    case 241:
+        model.fields351["changeSprites"]={"Zombie_gargantuar_outerarm_lower","Zombie_gargantuar_outerleg_foot","Zombie_gargantuar_outerarm_upper/Zombie_gargantuar_outerarm_upper_1","Zombie_gargantuar_body1"};
+        model.fields351["theFirstArmor"]={"Zombie_gargantuar_head/SuperGargantuar_helmet"};
+        break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
     case 44:
@@ -985,11 +1011,17 @@ void Fields351(uint16_t kind,ZombieModel& model)
     {if(armor->second.size()!=1)throw std::runtime_error("source351 first armor identity differs");model.conePath=armor->second.front();}
 }
 
-void SmallMetadata41(const Json& package,ZombieModel& model)
+void SmallMetadata41(const Json& package,ZombieModel& model,uint16_t kind)
 {
     // Native PS leases have static baked size/shape. Refuse before changing
     // health/facts until their real dynamic scaling-mode adapter is admitted.
-    for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198)return;
+    const auto* profile=FindNativeNpc41Model(kind);
+    const bool gargCosmetic=(kind==233||kind==241)&&Npc41(kind)&&profile->cosmeticParticlesDeferred&&profile->unbound==0&&
+        std::string(profile->modelSha)==(kind==233?"d7e2e7f3678160bff79c6ca66228a3dfedac0e07b0ed1dd7de71d5f8eea04f74":"0c23e736b255c4f8e5752a267cd8816dbe773a35fb10ea8a0c0d60fed77cfe2c")&&
+        package.at("ignoredBindings").empty()&&package.at("deferredComponents")==Json::array({198,199})&&
+        std::count_if(package.at("nonRenderingComponents").begin(),package.at("nonRenderingComponents").end(),[](const Json&c){return c.at("typeId")==198;})==1&&
+        std::count_if(package.at("nonRenderingComponents").begin(),package.at("nonRenderingComponents").end(),[](const Json&c){return c.at("typeId")==199;})==1;
+    for(const auto& c:package.at("nonRenderingComponents"))if(c.at("typeId")==198&&!gargCosmetic)return;
     const auto shadow=package.at("anchors").at("shadow").at("path").get<std::string>();
     bool direct=false;
     for(const auto& node:package.at("nodes"))if(node.at("path")==shadow)direct=node.at("parent")==package.at("root");
@@ -1165,7 +1197,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
             throw std::runtime_error("source313 water clip differs");
     }
     AdmitMiasmaRoot41(kind,path,package,*model);
-    SmallMetadata41(package,*model);
+    SmallMetadata41(package,*model,kind);
     return model;
 }
 
@@ -1552,7 +1584,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
         }
     }
     AdmitMiasmaRoot41(kind,path,package,*model);
-    SmallMetadata41(package,*model);
+    SmallMetadata41(package,*model,kind);
     return model;
 }
 
@@ -2388,6 +2420,27 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
             if(!FieldChildren351(m,o,"theSecondArmor",v.secondArmorStage343))return false;}
         if(kind==94&&d->sourceLostBroken41){o.nodeActivityOverrides.push_back({"shieldhand/innter0",false});o.nodeActivityOverrides.push_back({"shieldhand2/outter0",false});}
         if(kind==99&&d->sourceLostBroken41)o.spriteEnabledOverrides.push_back({"head/redhead",false});
+    }
+    if(FusionSourceGargFamily41Kind(kind))
+    {
+        if(kind==233){
+            // SetEyeType assigns these two actual SpriteRenderer.sprite refs.
+            static constexpr const char* heads[]={"23737db2ee8beee498f43c5e3e7649c5","9561dc1ef4b980a47ae5c19a374b41dc","d9e3b27fcaff28242b6d62c083834743","6f51867754a4e434b908151759e7f5e3"};
+            static constexpr const char* helmets[]={"0763636b4904d9849b40335e7ebe4e81","171aefdeffe5c504c8266742b7457640","7026f6939062047448bd8e010e563d8c","fb81b8d0ded7d634b870663d7d5c0bd1"};
+            if(d->sourceArmedEye23341>3)return false;
+            o.spriteReplacements.push_back({m.fields351.at("head").front(),heads[d->sourceArmedEye23341],1,1,1,false});
+            o.spriteReplacements.push_back({m.fields351.at("helmet").front(),helmets[d->sourceArmedEye23341],1,1,1,false});
+            // The source SR overload stores lastCraskStatus after EACH item;
+            // only the first body renderer changes when a new stage is reached.
+            if(!FieldChildren351(m,o,"armedBodyFirst",v.bodyStage))return false;
+        }else if(!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;
+        if(kind==233||kind==241){
+            if(!d->sourceFirstArmorPresent41)o.hiddenNodePaths.push_back(m.fields351.at("theFirstArmor").front());
+            else if(!FieldChildren351(m,o,"theFirstArmor",v.firstArmorStage))return false;
+        }
+        if(kind==76||kind==240){const auto&weapons=m.fields351.at("weapons");
+            if(weapons.size()!=7||d->sourceDrownGargWeapons41>7)return false;
+            for(size_t n=0;n<weapons.size();++n)o.spriteEnabledOverrides.push_back({weapons[n],n<d->sourceDrownGargWeapons41});}
     }
     if(kind==132)
     {

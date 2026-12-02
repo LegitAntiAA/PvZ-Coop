@@ -19,6 +19,8 @@
 #include "FusionUltimateDeps270Rules.h"
 #include "FusionBasePlantRules.h"
 #include "FusionAnimation.h"
+#include <Windows.h>
+#include <wincrypt.h>
 #include "SpecialZombie269Rules.h"
 #include "../Board.h"
 #include "../Plant.h"
@@ -48,8 +50,21 @@ bool Live(const Plant* p){return p&&!p->mDead&&!p->mSquished&&p->mIsOnBoard&&p->
 bool Touch(const Sexy::Rect& a,const Sexy::Rect& b){return a.mX<=b.mX+b.mWidth&&a.mX+a.mWidth>=b.mX&&a.mY<=b.mY+b.mHeight&&a.mY+a.mHeight>=b.mY;}
 NativeSourceObstacle313Visuals* Visuals(Board* b,bool create)
 {auto* c=GetNativeContext(b);if(!c)return nullptr;if(!c->sourceObstacleVisuals313&&create)c->sourceObstacleVisuals313=std::make_unique<NativeSourceObstacle313Visuals>(b);return c->sourceObstacleVisuals313.get();}
-std::filesystem::path Path(FusionSourceObstacle313Kind kind,uint8_t variant)
-{if(kind==FusionSourceObstacle313Kind::ZombieSquash){wchar_t exe[MAX_PATH]{};GetModuleFileNameW(nullptr,exe,MAX_PATH);return std::filesystem::path(exe).parent_path()/"fusion"/"pilot"/("obstacle363-7-"+std::to_string(variant))/"animation.json";}wchar_t exe[MAX_PATH]{};GetModuleFileNameW(nullptr,exe,MAX_PATH);return std::filesystem::path(exe).parent_path()/"fusion"/"pilot"/(kind==FusionSourceObstacle313Kind::DrownWeapon?(variant&2?"source-obstacle343-1-big":"source-obstacle313-1"):("obstacle313-"+std::to_string(unsigned(kind==FusionSourceObstacle313Kind::BossBall?FusionSourceObstacle313Kind::MachineBall:kind))+"-"+std::to_string(variant)))/"animation.json";}
+unsigned ObstacleModelKey41(FusionSourceObstacle313Kind kind,uint8_t variant,bool source41)
+{return unsigned(kind)*256+variant+(source41&&kind==FusionSourceObstacle313Kind::DrownWeapon?65536:0);}
+std::string DrownModelHash41(const std::filesystem::path&path)
+{
+ std::ifstream in(path,std::ios::binary);if(!in)return {};
+ std::vector<unsigned char>bytes((std::istreambuf_iterator<char>(in)),{});HCRYPTPROV provider=0;HCRYPTHASH hash=0;
+ if(!CryptAcquireContextW(&provider,nullptr,nullptr,PROV_RSA_AES,CRYPT_VERIFYCONTEXT))return {};
+ bool okay=CryptCreateHash(provider,CALG_SHA_256,0,0,&hash)!=0;
+ for(size_t i=0;okay&&i<bytes.size();i+=65536)okay=CryptHashData(hash,bytes.data()+i,DWORD((std::min)(size_t(65536),bytes.size()-i)),0)!=0;
+ BYTE digest[32]{};DWORD size=32;if(okay)okay=CryptGetHashParam(hash,HP_HASHVAL,digest,&size,0)!=0&&size==32;
+ if(hash)CryptDestroyHash(hash);CryptReleaseContext(provider,0);if(!okay)return {};
+ std::string out;for(BYTE v:digest){out+="0123456789abcdef"[v>>4];out+="0123456789abcdef"[v&15];}return out;
+}
+std::filesystem::path Path(FusionSourceObstacle313Kind kind,uint8_t variant,bool source41=false)
+{if(kind==FusionSourceObstacle313Kind::ZombieSquash){wchar_t exe[MAX_PATH]{};GetModuleFileNameW(nullptr,exe,MAX_PATH);return std::filesystem::path(exe).parent_path()/"fusion"/"pilot"/("obstacle363-7-"+std::to_string(variant))/"animation.json";}wchar_t exe[MAX_PATH]{};GetModuleFileNameW(nullptr,exe,MAX_PATH);return std::filesystem::path(exe).parent_path()/"fusion"/"pilot"/(kind==FusionSourceObstacle313Kind::DrownWeapon?(source41?"source-obstacle41-1":variant&2?"source-obstacle343-1-big":"source-obstacle313-1"):("obstacle313-"+std::to_string(unsigned(kind==FusionSourceObstacle313Kind::BossBall?FusionSourceObstacle313Kind::MachineBall:kind))+"-"+std::to_string(variant)))/"animation.json";}
 Reanimation* Clock(const Projectile* p,const NativeSourceObstacle313Data& d){return p&&d.clockUID?p->mApp->ReanimationTryToGet(ReanimationID(d.clockUID)):nullptr;}
 bool ClockReady(Board* b,const Projectile* p=nullptr)
 {
@@ -204,13 +219,14 @@ struct NativeSourceObstacle313Visuals::Impl
 {
     Board* board;std::map<unsigned,std::unique_ptr<FusionAnimation>> models;std::map<unsigned,int64_t> drownBoxes;
     explicit Impl(Board* b):board(b){}
-    const FusionAnimation* Find(FusionSourceObstacle313Kind k,uint8_t v)const{auto i=models.find(unsigned(k)*256+v);return i==models.end()?nullptr:i->second.get();}
+    const FusionAnimation* Find(FusionSourceObstacle313Kind k,uint8_t v,bool source41=false)const{auto i=models.find(ObstacleModelKey41(k,v,source41));return i==models.end()?nullptr:i->second.get();}
 };
 NativeSourceObstacle313Visuals::NativeSourceObstacle313Visuals(Board* b):mImpl(std::make_unique<Impl>(b)){}
 NativeSourceObstacle313Visuals::~NativeSourceObstacle313Visuals()=default;
-bool NativeSourceObstacle313Visuals::Ensure(FusionSourceObstacle313Kind k,uint8_t v,std::string& error)
-{if(k==FusionSourceObstacle313Kind::JackboxBomb){ReanimatorEnsureDefinitionLoaded(REANIM_JACKINTHEBOX,false);return v==0&&Sexy::IMAGE_REANIM_ZOMBIE_JACKBOX_BOX;}if(unsigned(k)<1||unsigned(k)>7||(k==FusionSourceObstacle313Kind::DrownWeapon?v>3:k==FusionSourceObstacle313Kind::SpiderWeapon?v!=0:v>1))return false;if(mImpl->Find(k,v))return true;auto a=std::make_unique<FusionAnimation>();if(!a->Load(mImpl->board->mApp,Path(k,v).string(),error))return false;if(k==FusionSourceObstacle313Kind::DrownWeapon){
- try{std::ifstream file(Path(k,v));nlohmann::json j;file>>j;
+bool NativeSourceObstacle313Visuals::Ensure(FusionSourceObstacle313Kind k,uint8_t v,std::string& error,bool source41)
+{if(k==FusionSourceObstacle313Kind::JackboxBomb){ReanimatorEnsureDefinitionLoaded(REANIM_JACKINTHEBOX,false);return v==0&&Sexy::IMAGE_REANIM_ZOMBIE_JACKBOX_BOX;}if(unsigned(k)<1||unsigned(k)>7||(k==FusionSourceObstacle313Kind::DrownWeapon?v>3:k==FusionSourceObstacle313Kind::SpiderWeapon?v!=0:v>1))return false;if(source41&&(k!=FusionSourceObstacle313Kind::DrownWeapon||v>1))return false;if(mImpl->Find(k,v,source41))return true;auto a=std::make_unique<FusionAnimation>();if(!a->Load(mImpl->board->mApp,Path(k,v,source41).string(),error))return false;if(k==FusionSourceObstacle313Kind::DrownWeapon){
+ try{std::ifstream file(Path(k,v,source41));nlohmann::json j;file>>j;
+  if(source41&&(DrownModelHash41(Path(k,v,source41))!="442d1a2a3b567a34ad72797bce907cf9280ae9d82cd909a682a2bda386c2e096"||j.at("nodes").size()!=2||j.at("sprites").size()!=1||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty())){error="Source4.1 DrownWeapon exact model/root scope differs";return false;}
   if(!j.value("static",false)||j.value("sourcePrefab",std::string{})!=((v&2)?"Resources/zombies/zombie_poseidon/weapon.prefab":"Resources/zombies/zombie_drown/weapon.prefab")||j.at("colliders").size()!=1){error="Drown genuine static prefab/collider contract differs";return false;}
   const auto& box=j.at("colliders").at(0);if(box.value("type",std::string{})!="box"||box.value("node",-1)!=0||!box.value("enabled",false)||!box.value("trigger",false)){error="Drown genuine root BoxCollider2D differs";return false;}
   const int64_t id=box.at("fileId").get<int64_t>();if(id<=0)return false;
@@ -219,20 +235,20 @@ bool NativeSourceObstacle313Visuals::Ensure(FusionSourceObstacle313Kind k,uint8_
 
   FusionAnimationBoxCollider303 test;FusionAnimationDrawOptions options;options.nodeRotations.push_back({"",0,true});
   if(!a->TryGetBoxCollider303(id,test,"",0,nullptr,-1,1,&options)||!test.enabled||!test.nodeActive){error="Drown actual root collider cannot be sampled";return false;}
-  mImpl->drownBoxes[unsigned(k)*256+v]=id;
+  mImpl->drownBoxes[ObstacleModelKey41(k,v,source41)]=id;
  }catch(const std::exception& ex){error=ex.what();return false;}}
-if((k==FusionSourceObstacle313Kind::MachineBall||k==FusionSourceObstacle313Kind::BossBall)&&(!a->GetDefaultStateName()||std::string(a->GetDefaultStateName())!="move"||std::abs(a->GetStateDurationSeconds("move")-1.f/.3f)>.0001f)){error="MachineBall genuine move Animator duration/speed differs.";return false;}mImpl->models.emplace(unsigned(k)*256+v,std::move(a));return true;}
+if((k==FusionSourceObstacle313Kind::MachineBall||k==FusionSourceObstacle313Kind::BossBall)&&(!a->GetDefaultStateName()||std::string(a->GetDefaultStateName())!="move"||std::abs(a->GetStateDurationSeconds("move")-1.f/.3f)>.0001f)){error="MachineBall genuine move Animator duration/speed differs.";return false;}mImpl->models.emplace(ObstacleModelKey41(k,v,source41),std::move(a));return true;}
 float NativeObstacle313Brightness(const Projectile* p,const FusionSourceObstacle313View& d)
 {if(p&&d.kind==FusionSourceObstacle313Kind::DrownWeapon)return (d.variant&2)?FusionDrown343Brightness(p->mProjectileAge,d.lastHitAge,d.drownLongFlash):1;
  if(!p||d.kind!=FusionSourceObstacle313Kind::MachineBall||!d.hitCount||p->mProjectileAge<int(d.lastHitAge))return 1;float t=.3f;const int steps=(p->mProjectileAge-int(d.lastHitAge))/2;if(steps>16)return 1;for(int i=0;i<steps;++i)t-=.02f;if(t<=0)return 1;return std::clamp(t>.2f?10-30*t:1+15*t,1.f,4.f);}
 namespace {bool Pose(const Projectile* p,const NativeSourceObstacle313Data& d,const char*& state,float& seconds,FusionAnimationDrawOptions& options)
 {if(d.kind==FusionSourceObstacle313Kind::ZombieSquash)return NativeSquashItem363Pose(p,d,state,seconds);state=(d.kind==FusionSourceObstacle313Kind::MachineBall||d.kind==FusionSourceObstacle313Kind::BossBall)?"move":"";seconds=0;options.brightnessGain=NativeObstacle313Brightness(p,d);if(d.kind==FusionSourceObstacle313Kind::DrownWeapon){if(!std::isfinite(p->mRotation))return false;options.nodeRotations.push_back({"",p->mRotation,true});if(d.variant&2){options.nodeActivityOverrides.push_back({"dirt",d.landed});if(d.landed)options.nodeRotations.push_back({"dirt",-p->mRotation,true});}}if(d.kind!=FusionSourceObstacle313Kind::ZombieSquash&&d.kind!=FusionSourceObstacle313Kind::MachineBall&&d.kind!=FusionSourceObstacle313Kind::BossBall)return true;auto* r=Clock(p,d);if(!r||r->mDead||r->mFrameCount<=0)return false;seconds=(float(r->mLoopCount)+r->mAnimTime)/.3f;return std::isfinite(seconds);}}
 bool NativeSourceObstacle313Visuals::Draw(Sexy::Graphics* g,Projectile* p,const NativeSourceObstacle313Data& d)const
-{if(d.kind==FusionSourceObstacle313Kind::JackboxBomb){auto*image=Sexy::IMAGE_REANIM_ZOMBIE_JACKBOX_BOX;if(!image)return false;g->DrawImage(image,int(p->mPosX+20-p->mX-image->GetWidth()/2),int(p->mPosY+20-p->mY-image->GetHeight()/2));return true;}const auto* a=mImpl->Find(d.kind,d.variant);if(!a)return false;const char* state=nullptr;float t=0;FusionAnimationDrawOptions o;if(!Pose(p,d,state,t,o))return false;a->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+20-p->mY,.6f*(d.kind==FusionSourceObstacle313Kind::BossBall?FusionBossBall366Scale(p->mProjectileAge):1.f),state,t,nullptr,-1,1,&o);return true;}
+{if(d.kind==FusionSourceObstacle313Kind::JackboxBomb){auto*image=Sexy::IMAGE_REANIM_ZOMBIE_JACKBOX_BOX;if(!image)return false;g->DrawImage(image,int(p->mPosX+20-p->mX-image->GetWidth()/2),int(p->mPosY+20-p->mY-image->GetHeight()/2));return true;}const auto* a=mImpl->Find(d.kind,d.variant,d.drownSource41);if(!a)return false;const char* state=nullptr;float t=0;FusionAnimationDrawOptions o;if(!Pose(p,d,state,t,o))return false;a->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+20-p->mY,.6f*(d.kind==FusionSourceObstacle313Kind::BossBall?FusionBossBall366Scale(p->mProjectileAge):1.f),state,t,nullptr,-1,1,&o);return true;}
 bool NativeSourceObstacle313Visuals::Box313(const Projectile* p,const NativeSourceObstacle313Data& d,FusionAnimationBoxCollider303& out)const
-{const auto* a=mImpl->Find(d.kind,d.variant);if(!a||(d.kind!=FusionSourceObstacle313Kind::MachineBall&&d.kind!=FusionSourceObstacle313Kind::BossBall&&d.kind!=FusionSourceObstacle313Kind::DrownWeapon))return false;const char* state=nullptr;float t=0;FusionAnimationDrawOptions o;
+{const auto* a=mImpl->Find(d.kind,d.variant,d.drownSource41);if(!a||(d.kind!=FusionSourceObstacle313Kind::MachineBall&&d.kind!=FusionSourceObstacle313Kind::BossBall&&d.kind!=FusionSourceObstacle313Kind::DrownWeapon))return false;const char* state=nullptr;float t=0;FusionAnimationDrawOptions o;
  if(!Pose(p,d,state,t,o))return false;FusionAnimationBoxCollider303 box;
- if(!a->TryGetBoxCollider303(d.kind==FusionSourceObstacle313Kind::DrownWeapon?mImpl->drownBoxes.at(unsigned(d.kind)*256+d.variant):61025901758691103LL,box,state,t,nullptr,-1,1,&o))return false;
+ if(!a->TryGetBoxCollider303(d.kind==FusionSourceObstacle313Kind::DrownWeapon?mImpl->drownBoxes.at(ObstacleModelKey41(d.kind,d.variant,d.drownSource41)):61025901758691103LL,box,state,t,nullptr,-1,1,&o))return false;
  if(d.kind==FusionSourceObstacle313Kind::BossBall){const float scale=FusionBossBall366Scale(p->mProjectileAge);for(auto& c:box.corners){c[0]*=scale;c[1]*=scale;}for(auto& x:box.aabb)x*=scale;}
  out=box;return true;}
 bool NativeSourceObstacle313Visuals::Rect(const Projectile* p,const NativeSourceObstacle313Data& d,Sexy::Rect& out)const

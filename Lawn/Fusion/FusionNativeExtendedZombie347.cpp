@@ -53,6 +53,13 @@
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeHorse41.h"
+#include "FusionNativeGarg41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeCold.h"
+#include "FusionSourceZombieTypes313.h"
+#include <bit>
 #include "FusionNativeLostMachine41.h"
 #include "FusionNativeSourceSignal41.h"
 #include "FusionSourceHypnoPot41Rules.h"
@@ -152,6 +159,7 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeHorseRiders41.inc"
 #include "FusionNativeLostMachine41.inc"
 #include "FusionNativeSourceSignal41.inc"
+#include "FusionNativeGarg41.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -165,6 +173,12 @@ bool CommitNativeExtended347Factory(Zombie* z)
 bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
+ if(FusionSourceGargFamily41Kind(kind)){
+  if(!NativeSourceDamage41WorldSupported(b)||b->mApp->IsIZombieLevel())return false;
+  for(uint16_t sound:{8,9,41,74,75,112})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+  if((kind==76||kind==240)&&!EnsureNativeDrownWeapon313Visuals(b,e,1,true))return false;
+  if(kind==241&&!EnsureNativeNpc41Effect(b,11,e))return false;
+ }
  if(FusionLostMachine41Kind(kind))for(uint16_t sound:{0,1,2,3,4,5,6,7,64})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
  if(kind==99&&(!EnsureNativeSnowBall363Resources(b,e)||!EnsureNativeProjectileVisuals(b,256)||!EnsureNativeSourceEffect269(b,116,e)))return false;
  if(HorseRider41Kind(kind)&&(!NativeSourceDamage41WorldSupported(b)||!EnsureNativeProjectileVisuals(b,11)||!EnsureNativeNpc41Effect(b,11,e)))return false;
@@ -233,6 +247,13 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(FusionSourceGargFamily41Kind(kind)){
+  auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;
+  s.sourceStatus=0;auto*d=GetNativeSourceZombieData(z);
+  if(kind==233){const int eye=h.randomInt(z->mBoard,0,4);if(eye<0||eye>=4)return false;d->sourceArmedEye23341=uint8_t(eye);}
+  if(kind==76||kind==240){z->mInPool=true;d->sourceDrownGargWeapons41=7;if(kind==240)s.attributeCountdown=1.f;}
+  if(kind==241)s.attackDamage=4800;return true;
+ }
  if(FusionLostMachine41Kind(kind)){auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;
   if(kind==94)s.attackDamage=400;if(kind==99)s.attributeCountdown=1.f;return true;}
  if(HorseRider41Kind(kind)){s.attributeCountdown=1.5f;if(kind==251)s.sourceStatus=43;auto&next=GetNativeContext(z->mBoard)->nextZombies343[z->mBoard->mZombies.DataArrayGetID(z)];next={};next.initialized=true;return true;}
@@ -265,9 +286,11 @@ bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s
  if(kind==210||kind==219)h.sound(z,53,.5f);if(kind==205)h.sound(z,76,1);
  return true;
 }
-bool ResolveNativeExtended347Damage(Zombie* z,int raw,bool fix,int& resolved)
+bool ResolveNativeExtended347Damage(Zombie* z,int raw,bool fix,int& resolved,int sourceReportType)
 {
  auto* s=EditNativeExtendedZombie313(z);if(!Host(z)||!s)return false;FusionExtended347DamagePlan p;
+ if(FusionSourceGargFamily41Kind(Kind(z))){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;
+  if(immune){resolved=0;return true;}return ResolveNativeSourceBaseDamage315(z,transformed,fix,resolved,sourceReportType);}
  if(!TryPlanFusionExtended347Damage(Kind(z),s->sourceStatus,z->mMindControlled,raw,s->attributeCountdown,p))return false;
  if(p.ignored){resolved=0;return true;}
  if(!ResolveNativeSourceBaseDamage315(z,p.raw,fix,resolved))return false;
@@ -279,10 +302,11 @@ bool ApplyNativeExtended347Charred(Zombie* z,int raw,bool fix)
  return !Host(z)||ApplyNativeSourceTypedDamage313(z,10,raw,fix);
 }
 int NativeExtended347AttackDamage(const Zombie* z,int fallback)
-{const auto* s=GetNativeExtendedZombie313(z);if((Kind(z)==94||Kind(z)==132)&&s)return s->attackDamage;return Kind(z)==220&&s&&s->attackDamage>=200?s->attackDamage:fallback;}
+{const auto* s=GetNativeExtendedZombie313(z);if((Kind(z)==241||Kind(z)==94||Kind(z)==132)&&s)return s->attackDamage;return Kind(z)==220&&s&&s->attackDamage>=200?s->attackDamage:fallback;}
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(FusionSourceGargFamily41Kind(kind))return UpdateGarg41(z,s);
  if(FusionLostMachine41Kind(kind))return UpdateLostMachine41(z,s);
  if(HorseRider41Kind(kind))return UpdateHorseRider41(z,s);
  if(kind==69||kind==232)return UpdateHorseReceiver41(z,s);
@@ -487,6 +511,7 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
  if((kind==69||kind==52||kind==54||kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if(FusionSourceGargFamily41Kind(kind))return GargEvent41(z,event);
  if(FusionLostMachine41Kind(kind)&&event==FusionSourceGraph313Event::Destroy)return LostMachineDestroy41(z);
  if(kind==99&&event==FusionSourceGraph313Event::Shoot)return LostMachineShoot99_41(z);
  if(HorseRider41Kind(kind))return HorseRiderEvent41(z,event);

@@ -127,6 +127,7 @@ bool UpdatePumpkinAttack41(Plant*p)
 bool UpdateNativeSourcePumpkin41(Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!SourcePumpkin41Kind(d->kind))return false;
+ if(SourceHypnoPumpkin41Kind(d->kind))return UpdateNativeSourceHypnoPumpkin41(p);
  if(d->kind==1318)return UpdateSourcePeaPumpkin41(p);
  if(SourcePumpkinAttack41Kind(d->kind))return UpdatePumpkinAttack41(p);
  return UpdateNativeSource41Defender(p);

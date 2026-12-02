@@ -6,6 +6,7 @@
 #include "FusionNativeQuickJackson367.h"
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeHorse41.h"
+#include "FusionNativeGarg41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSummon269.h"
 #include "FusionNativeCold.h"
@@ -130,7 +131,7 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     if(!Authority(z)||raw<0)return false;
     const auto* d=GetNativeSourceZombieData(z);const auto* c=GetNativeContext(z->mBoard);
     const auto* initial=FindSourceDamage41InitialFacts(d->kind);
-    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=69&&d->kind!=250&&d->kind!=54&&d->kind!=132&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
+    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=240&&d->kind!=241&&d->kind!=69&&d->kind!=250&&d->kind!=54&&d->kind!=132&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
        !NativeSourceDamage41WorldSupported(z->mBoard)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     // Source CheckExist234 reads Board.zombieTypeCount, not target.kind. The
@@ -227,6 +228,7 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     if(!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard)||raw<0||!SourceTypedDamage315Supported(type)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     const auto* d=GetNativeSourceZombieData(z);
+    if(d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     if(d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(d->kind==54&&FusionUsesSource41Zombie(54))return CanApplyNativeTrainingDummy54Damage(z,type,raw,report,fix);
     if(d->kind==132&&FusionUsesSource41Zombie(132)&&!z->mMindControlled)return true;
@@ -244,6 +246,7 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     // Money.TakeDamage6A9D70 overrides the complete pipeline: INT32 subtraction,
     // brightness=.3, virtual UpdateHealthText; no calculator, armor or crit RNG.
     if(IsFusionSummon269Money(d->kind))return NativeSourceDamage41WorldSupported(z->mBoard);
+    if(FusionSourceGargFamily41Kind(d->kind)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;raw=transformed;}
     if(d->kind==129){int preview=0;return ResolveNativeSourceNut129Damage41(z,false,preview);}
     SourceDamage41Inputs inputs;return QueryDamage41(z,raw,fix,report,inputs);
 }
@@ -330,6 +333,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
     if(!Authority(z)||raw<0||!SourceTypedDamage315Supported(sourceType))return false;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==54&&FusionUsesSource41Zombie(54))return ApplyNativeTrainingDummy54Damage(z,sourceType,raw,sourceReportType,fix);
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==132&&FusionUsesSource41Zombie(132)){
         if(!z->mMindControlled){z->mJustGotShotCounter=20;return true;}
     }
@@ -353,7 +357,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
         if(sourceType==14&&typedSource->kind!=219)remaining=(std::min)(remaining,5000);
     }
     else if(typedSource&&FusionExtendedZombie347Kind(typedSource->kind))
-    {if(!ResolveNativeExtended347Damage(z,filtered,fix,remaining))return false;}
+    {if(!ResolveNativeExtended347Damage(z,filtered,fix,remaining,sourceReportType))return false;}
     else if(!ResolveNativeSourceBaseDamage315(z,filtered,fix,remaining,sourceReportType))return false;
     remaining=ResolveNativeHeavyDamage313B(z,remaining);
     if(const auto* d=GetNativeSourceZombieData(z);d&&!sourceMax&&FindFusionExtendedZombie313Profile(d->kind))
@@ -390,7 +394,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
         {FusionSource41ArmorFacts f;if(!QueryNativeSource41ArmorFacts(z,f))return false;second=f.secondPresent;}
         ice2Cold=!second; // Source702FB0 case2 tests the object BEFORE damage, not shield overflow.
     }
-    if(ice2Cold||(SourceTypedDamage315ColdBeforeArmor(sourceType)&&(raw!=0||sourceType==5)))
+    if(ice2Cold||(SourceTypedDamage315ColdBeforeArmor(sourceType)&&((typedSource->kind==240&&FusionUsesSource41Zombie(240)?remaining:raw)!=0||sourceType==5)))
     {
         if(FusionUsesSource41Zombie(typedSource->kind))
         {if(!ApplyNativeColdSlowFor41(z,kFusionColdSlowTicks,0,true))return false;}

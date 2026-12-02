@@ -402,6 +402,8 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    // HypnoPumpkin's override runs before Plant.TakeDamage's IronCurtain/limit.
+    if(PrefixNativeSourceHypnoPumpkinDamage41(p,damage))return true;
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==1257&&FusionUsesSource41Plant(1257)){
         ApplyNativeSourcePlantDamage(p,damage,sourceType);return true;
     }
@@ -447,6 +449,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
       return FinishPlantDamage41(p,damage);
     if(TryHandleNativeUmbrella267Damage(p,damage,sourceType))return true;
     if(TryRedirectNativeMachine268Damage(p,damage))return true;
+    if(InsteadNativeSourceHypnoPumpkinDamage41(p,damage))return true;
     damage=NativeTravelUltimate370TurretIncoming(p,damage);
     return FinishPlantDamage41(p,damage);
 }

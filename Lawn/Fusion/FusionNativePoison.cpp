@@ -1,4 +1,5 @@
 #include "FusionNativePoison.h"
+#include "FusionNativeGarg41.h"
 #include "FusionNativeLastPlants269.h"
 #include <algorithm>
 #include <cmath>
@@ -152,7 +153,9 @@ bool QueryNativePoison41Inputs(const Zombie* z,FusionPoison41Inputs& out)
     env.ultimate13Active=HasNativeTravelUltimate369(z->mBoard,13);
     if(const auto* a=GetNativeZombieActionData(z))
     {env.ultiEmbered=a->sourceUltiEmbered41;env.embered=a->sourceEmberActive41;}
-    return TryResolveFusionPoison41Inputs(source->kind,env,out);
+    if(!TryResolveFusionPoison41Inputs(source->kind,env,out))return false;
+    out.addAllowed=out.addAllowed&&NativeGarg41ControlAllowed(z,FusionControlOperation41::AddPoisonLevel);
+    out.setAllowed=out.setAllowed&&NativeGarg41ControlAllowed(z,FusionControlOperation41::SetPoison);return true;
 }
 bool AddNativePoisonLevel41(Zombie* z)
 {

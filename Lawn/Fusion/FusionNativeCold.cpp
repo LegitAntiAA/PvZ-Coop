@@ -1,5 +1,6 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeGarg41.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeSnowGun363.h"
 #include "FusionHeavyZombie313BRules.h"
@@ -36,7 +37,10 @@ FusionColdPolicy GetNativeColdPolicy(const Zombie* target)
 {
     const auto* data=GetNativeSourceZombieData(target);
     if(!data||!FusionUsesSource41Zombie(data->kind))return {};
-    return GetFusionColdPolicy41(data->kind);
+    auto policy=GetFusionColdPolicy41(data->kind);
+    if(!NativeGarg41ControlAllowed(target,FusionControlOperation41::SetCold))policy.coldNoop=true;
+    if(!NativeGarg41ControlAllowed(target,FusionControlOperation41::SetFreeze))policy.freezeNoop=true;
+    return policy;
 }
 bool HasNativeSource41Controls(const Zombie* target)
 {
@@ -49,6 +53,7 @@ bool NativeSource41ControlAllowed(const Zombie* target,FusionControlOperation41 
     if(!data||!FusionUsesSource41Zombie(data->kind)||
         !FusionZombieControlAllowed41(FusionZombieControlPolicy41(data->kind,operation),level))return false;
     const int status=GetNativeFusionZombieStatus(target);
+    if(!NativeGarg41ControlAllowed(target,operation))return false;
     if(operation==FusionControlOperation41::Buttered&&data->kind==251&&data->health<=1)return false;
     if(operation==FusionControlOperation41::Buttered)
         return FusionZombieBaseButterTarget41(data->kind,status,data->beforeDying);
@@ -296,6 +301,7 @@ bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bo
 }
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {
+    if(const auto*d=GetNativeSourceZombieData(target);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==233||d->kind==241))sourceControlLevel=0; // Actual override forwards base with freezeLevel0.
     if(const auto*d=GetNativeSourceZombieData(target);d&&d->kind==253&&FusionUsesSource41Zombie(253))sourceControlLevel=0; // Jackbox override forwards base with level0.
     if(const auto*d=GetNativeSourceZombieData(target);d&&FusionJackboxJump41Kind(d->kind)&&FusionUsesSource41Zombie(d->kind)&&(GetNativeFusionZombieStatus(target)!=0||d->beforeDying))return ApplyNativeColdSlowFor41(target,1500,0,false);
     if (!HostTarget(target) || LegacyColdRejected(target)) return false;

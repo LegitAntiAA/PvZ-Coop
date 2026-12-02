@@ -257,6 +257,7 @@ inline const FusionZombieControl41* FindFusionZombieControl41(uint16_t kind)
 }
 inline FusionControlVirtual41 FusionZombieControlPolicy41(uint16_t kind,FusionControlOperation41 op)
 {
+    if((kind==233||kind==241)&&(op==FusionControlOperation41::SetCold||op==FusionControlOperation41::SetFreeze||op==FusionControlOperation41::Buttered||op==FusionControlOperation41::SetPoison||op==FusionControlOperation41::AddPoisonLevel))return FusionControlVirtual41::Base;
     if(kind==251&&op==FusionControlOperation41::Buttered)return FusionControlVirtual41::Base; // Real BodyHP>1 gate in native control receiver.
     if(kind==250&&op==FusionControlOperation41::SetFreeze)return FusionControlVirtual41::Base; // Real inherited Balloon override lives in native313 receiver.
     if(kind==223&&(op==FusionControlOperation41::SetFreeze||op==FusionControlOperation41::Buttered))return FusionControlVirtual41::Base; // Concrete status5 override gate lives in native Heavy receiver.

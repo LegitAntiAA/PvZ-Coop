@@ -434,6 +434,7 @@ const FusionRecipe kRecipes[] =
     {24, 5, 1327}, // Fusion4.1 source acquisition
     {24, 6, 1349}, // Fusion4.1 source acquisition
     {24, 7, 1350}, // Fusion4.1 source acquisition
+    {24, 8, 1205}, // Fusion4.1 source acquisition
     {24, 9, 1200}, // Reviewed source4.1 shared passive-family acquisition
     {24, 10, 1436}, // Fusion4.1 source acquisition
     {24, 11, 1371}, // Fusion4.1 source acquisition
@@ -449,6 +450,7 @@ const FusionRecipe kRecipes[] =
     {24, 25, 1092}, // Pumpkin + Magnetshroom -> MagnetPumpkin
     {24, 29, 1323}, // Reviewed source4.1 shared passive-family acquisition
     {24, 32, 1352}, // Fusion4.1 source acquisition
+    {24, 924, 967}, // Fusion4.1 source acquisition
     {24, 976, 935}, // Fusion4.1 source acquisition
     {25, 1, 1154}, // Magnetshroom + SunFlower -> SunMagnet
     {25, 2, 1166}, // Magnetshroom + CherryBomb -> CherryMagnet

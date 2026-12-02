@@ -37,7 +37,7 @@ bool PreflightNativeExtended347(Zombie*,NativeExtended347Operation,std::string* 
 bool InitializeNativeExtended347Fields(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);
 bool UpdateNativeExtended347Fields(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);
 bool DispatchNativeExtended347Event(Zombie*,FusionSourceGraph313Event,int,const NativeExtendedZombie313Hooks&);
-bool ResolveNativeExtended347Damage(Zombie*,int raw,bool fix,int& resolved);
+bool ResolveNativeExtended347Damage(Zombie*,int raw,bool fix,int& resolved,int sourceReportType=-1);
 bool ApplyNativeExtended347Charred(Zombie*,int raw,bool fix=false);
 // HOST stack-only immutable source220 AttackEffect input. Actor pointers are
 // re-resolved by full local generation around every common gameplay callback.

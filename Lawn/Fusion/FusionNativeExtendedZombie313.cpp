@@ -16,6 +16,7 @@
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeHorse41.h"
 #include "FusionNativeLostMachine41.h"
+#include "FusionNativeGarg41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -283,6 +284,7 @@ bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const N
 }
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,const NativeExtendedZombie313Hooks& h)
 {
+    if(FusionSourceGargFamily41Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)){if(!ApplyNativeGarg41Body(z,damage))s.failed=true;return true;}
     if(NativeSourceLostMachineBodyImmune41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&(d->kind==70||d->kind==251||d->kind==252)&&FusionUsesSource41Zombie(d->kind))
     {if(!ApplyNativeSourceHorseRiderBody41(z,damage))s.failed=true;return true;}

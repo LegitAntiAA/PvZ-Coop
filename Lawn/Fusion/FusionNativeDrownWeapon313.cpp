@@ -250,10 +250,11 @@ bool UpdateNativeDrownWeapon313(Projectile* p,FusionSourceObstacle313View& d,con
  {
   bool hold=false;float tx=0,ty=0;
   if(target&&target->mRow==p->mRow){if(!h.plantShadow(target,tx,ty)){p->Die();return true;}hold=p->mPosY+20>=ty;}
-  if(!hold)
+  if(!hold&&(!d.drownSource41||!(b->mMainCounter&1)))
   {
    if(!std::isfinite(p->mPosX+p->mVelX)||!std::isfinite(p->mPosY+p->mVelY)){p->Die();return true;}
-   p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mVelY+=p->mAccZ;
+   if(d.drownSource41){p->mVelY+=p->mAccZ*2;p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;}
+   else{p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mVelY+=p->mAccZ;}
    const double vx=p->mVelX/(kFusionBasePixelsX*.01),vy=-p->mVelY/(py*.01);
    p->mRotation=float(-std::atan2(vy,-vx));p->mX=int(p->mPosX);p->mY=int(p->mPosY);
   }

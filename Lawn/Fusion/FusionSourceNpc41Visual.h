@@ -188,6 +188,10 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {93,"zombie-source41-93","Resources/zombies/_prefab/LostMachineII.prefab","6ba206a902787b430dcc8296b490e47053db9f27bf5eab85ee125c891acbb14e",0,true,false},
     {94,"zombie-source41-94","Resources/zombies/_prefab/LostMachineIII.prefab","f08c6f9d8c0e6b1dceefcb14f689277e303851ac49437f6c75891bf3fce59147",0,true,false},
     {99,"zombie-source41-99","Resources/zombies/_prefab/LostMachineIV.prefab","3be5412a33e3576de523af6444c1d6c42111d588762601fa112597ce61d439f4",0,true,false},
+    {76,"zombie-source41-76","Resources/zombies/_prefab/DrownGargantuar.prefab","5b88dde0f09a3bd072216f14554cd31da035af47fb254a1704ea5f22f9c8b42a",0,false,false},
+    {240,"zombie-source41-240","Resources/zombies/_prefab/UltiWaterGargantuar.prefab","26c4aaa898f9dda095c799bebc46eaceac3206eff781dff2fa04b51333aca4a9",0,false,false},
+    {233,"zombie-source41-233","Resources/zombies/_prefab/ArmedGargantuar.prefab","d7e2e7f3678160bff79c6ca66228a3dfedac0e07b0ed1dd7de71d5f8eea04f74",0,true,false},
+    {241,"zombie-source41-241","Resources/zombies/_prefab/UltimateGoldGargantuar.prefab","0c23e736b255c4f8e5752a267cd8816dbe773a35fb10ea8a0c0d60fed77cfe2c",0,true,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

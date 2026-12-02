@@ -741,6 +741,14 @@
       "sourceFieldsSha256": "79158b943750bd704979feb44f0ab9d877aaa23393dc850ec45a54be2d3f35f0"
     },
     {
+      "id": 967,
+      "name": "Тыква-гипнозвезда",
+      "introduce": "<align=left><color=black>Зомби становилось всё больше, и растения обсуждали, как сохранить среди них популярность. «Привычного общения уже недостаточно, — говорит Тыква-гипнозвезда. — С новым радиомикрофоном я донесу музыку и чувства до ещё большего числа зомби». Так она задала новую моду в зомби-культуре.</color>",
+      "info": "Charisma aeterna.\n\n<color=#4A2900>Условие использования: режим «Одиссея» | Открывается с помощью Гипнозвезды</color>\n<color=black>Прочность: </color><color=#8B0000>4000</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Подвид Гипнозвезды.\n<color=black>•</color> Гипнотизирует зомби, которые пытаются её укусить.\n<color=black>•</color> Удерживает одного проходящего загипнотизированного зомби, кроме летающих и мини-боссов; тот остаётся на клетке и принимает урон за тыкву.\n<color=black>•</color> Каждую секунду наносит пленнику урон в размере 0,1× максимального здоровья и получает 4 единицы энергии.\n<color=black>•</color> При энергии ≥0/50/100 имеет уровень заряда 1/2/3 и теряет 1/2/2 единицы энергии в секунду. Третий уровень открывается модификатором.\n<color=black>•</color> На уровнях заряда 1/2/3 каждые 15/10/6 секунд гипнотизирует одного подходящего зомби в радиусе 1,5 клетки. При успехе растение внутри получает бонус урона 60% × уровень заряда на 1 секунду. Лазерные и взрывные тыквы в той же магнитной системе повторяют эффект.\n<color=black>•</color> Гипнозвезда внутри постоянно получает такой же бонус урона.</color>\n<color=black>Модификаторы «Одиссеи»:</color>\n<color=#8B0000>1. Урон пленнику уменьшен вдвое</color>\n<color=#8B0000>2. Открывается третий уровень заряда</color>",
+      "cost": "Рецепт превращения: <color=#8B0000>Лопата <-> Перчатка: переместите Гипнозвезду на Тыкву</color>\n",
+      "sourceFieldsSha256": "cbee9aaef3f85ffe4a3edf977d5476b068060766806df049fdd22efffab2b71b"
+    },
+    {
       "id": 971,
       "name": "Улучшенный пулемётный думогриб",
       "info": "SP Gatling Doom fires Irradiated Shells that inflict extra effects based on status debuffs.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Doom Gatling's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Doom Gatling, inherits its other traits.\n<color=black>•</color> Fires Irradiated Shells that ignore Type 2 armor in rounds of 4 and applies Irradiated debuff. Fires an Ultimate Irradiated Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Irradiated Shell is shot. Ultimate Irradiated Shells deal splash damage over a large area twice.\n<color=black>•</color> Depending on the target's debuffs, gains the following effects:\n- Chilled: Freezes the target for 1s and multiplies the damage of this hit by 4.\n- Enflamed: Triggers an Enflamed explosion dealing the same damage as this hit.\n - Poisoned: Deals extra damage equal to (hit damage × 0.5 × [Poison value]).\n<color=black>•</color> Only Ultimate Irradiated Shell's second explosion triggers the effects above. See Doomwood's entry for extra interactions between Irradiated and other debuffs.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
@@ -2267,6 +2275,14 @@
       "introduce": "<align=left><color=black>\"The results of this experiment: dense planting is not conducive to plant growth, and the corn ears have obviously shrunk.\" Dave bent down, took out a magnifying glass, and looked at the Baby Corn, \"Not suitable for making corn rolls anymore.\" Baby Corn said angrily, \"The results of this experiment show that the concentrated ones are all the essence!\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Kernel-pult > Puff-shroom</color>\n",
       "sourceFieldsSha256": "adb758df7a173deb0147fc06bb5595ea83bbc74b9d3d4c0a8160dfd4b9354e66"
+    },
+    {
+      "id": 1205,
+      "name": "Гипнотыква",
+      "introduce": "<align=left><color=black>Многие растения удивлялись, почему Гипнотыква подчинила себе всего одного зомби. «Я преданная натура, поэтому и зомби мне нужен такой же», — сказала Гипнотыква, почесав голову.</color>",
+      "info": "Гипнотыква удерживает загипнотизированного зомби рядом с собой.\n\n<color=black>Прочность: </color><color=#8B0000>4000</color>\n<color=black>Особенности: </color><color=#8B0000>С вероятностью 4% гипнотизирует кусающего её зомби. Удерживает на своей клетке одного загипнотизированного зомби и использует его как щит, передавая ему получаемый урон.</color>",
+      "cost": "Рецепт скрещивания: <color=#8B0000>Гипногриб > Тыква</color>\n",
+      "sourceFieldsSha256": "bd99d66d3bc1033f8c8a19453b02fd9d64887f29c6b1470ee8a03949b887b97d"
     },
     {
       "id": 1206,
