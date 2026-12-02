@@ -670,6 +670,8 @@ const FusionRecipe kRecipes[] =
     {901, 22, 939}, // Fusion4.1 source acquisition
     {903, 29, 921}, // UltimateChomper + Garlic -> GarlicUltimateChomper
     {904, 21, 933}, // UltimateFume + Cactus -> UltimateCactus
+    {905, 3, 963}, // Fusion4.1 source acquisition
+    {905, 16, 968}, // Fusion4.1 source acquisition
     {906, 3, 931}, // ObsidianSpike + WallNut -> ObsidianWallNut
     {907, 9, 930}, // DoomGatling + ScaredyShroom -> GatlingDoomScaredy
     {907, 11, 971}, // Fusion4.1 source acquisition
@@ -706,7 +708,11 @@ const FusionRecipe kRecipes[] =
     {957, 11, 981}, // Fusion4.1 source acquisition
     {958, 19, 996}, // Fusion4.1 source acquisition
     {959, 13, 965}, // Fusion4.1 source acquisition
+    {963, 16, 969}, // Fusion4.1 source acquisition
     {965, 2, 959}, // Fusion4.1 source acquisition
+    {968, 1, 905}, // Fusion4.1 source acquisition
+    {968, 3, 969}, // Fusion4.1 source acquisition
+    {969, 1, 963}, // Fusion4.1 source acquisition
     {971, 9, 972}, // Fusion4.1 source acquisition
     {972, 0, 971}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition

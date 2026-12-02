@@ -260,7 +260,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);layer.events=events;}
     }
     if(SourceTower41Kind(v.kind)){auto&t=v.sourceTower41;io.U8(t.towards);io.U8(t.upgradeType);io.F32(t.basicDamage);io.F32(t.attackSpeed);io.F32(t.attackTimer);}
-    if(v.kind==353)io.F32(v.sourceTowerNutSpeed41);
+    if(v.kind==353||(FusionUsesSource41Plant(v.kind)&&SourceWallNut41Kind(v.kind)))io.F32(v.sourceTowerNutSpeed41);
+    if(v.kind==969&&FusionUsesSource41Plant(969))io.F32(v.sourceNutCooldown969_41);
     if(v.kind==354){io.Bool(v.sourceTowerMineReady41);io.Bool(v.sourceTowerMineExploded41);}
     if(v.kind==354||v.kind==368)io.Bool(v.sourceTowerMineInvincible41);
     if(v.kind==356)io.Bool(v.sourceTowerChompCanChew41);
@@ -1195,6 +1196,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(v.kind==909||v.kind==926||v.kind==918)
         {if(!FusionWorldRemainder269PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,v.damageStage)||
             !FusionWorldRemainder269ClockValid(v.kind,v.productionTicks,v.pendingProductionTicks,v.animationSpeed,v.shootSeconds))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceWallNut41Kind(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!SourceWallNut41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
+               v.productionTicks||v.pendingProductionTicks||v.batchBagCount||v.batchRageTicks||v.waterTargetId||v.waterTargetToken||
+               v.shootSeconds!=-1||v.animationSpeed<.9f||v.animationSpeed>1.1f||v.damageStage>2||
+               (v.kind==307?(v.batchMode!=(v.sourceAttack41.timeline.phase==SourceAttackPhase41::GatlingShooting?25:0)):v.batchMode!=0))return false;
+            continue;
+        }
         if(v.kind==251&&FusionUsesSource41Plant(251)){
             if((v.batchMode!=0&&v.batchMode!=27)||v.batchBagCount||v.batchShotCount||v.batchRageTicks||v.damageStage||
                v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||
@@ -1341,7 +1349,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.plants)
     {
         const auto& data=record.data;
-        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind))&&(data.kind!=357||target.data.kind==357)&&(data.kind!=946||target.data.kind==949||target.data.kind==982)&&(!SourceLanternPea41Kind(data.kind)||SourceLanternPea41TargetKind(data.kind,target.data.kind));}))return false;
+        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind))&&(data.kind!=357||target.data.kind==357)&&(data.kind!=946||target.data.kind==949||target.data.kind==982)&&(!SourceLanternPea41Kind(data.kind)||SourceLanternPea41TargetKind(data.kind,target.data.kind))&&(!SourceWallNut41TargetKind(data.kind)||target.data.kind==251);}))return false;
         if(data.sourceFollowPlant41.id&&(!SourceGatlingBaby1471HostKind41(data.kind)||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceFollowPlant41.id&&target.data.instanceToken==data.sourceFollowPlant41.token&&target.data.kind==1471&&FusionUsesSource41Plant(1471); })))return false;
         if(data.sourceJalapuff41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& owner){return owner.id==data.sourceJalapuff41.id&&owner.data.instanceToken==data.sourceJalapuff41.token&&owner.data.kind==990&&FusionUsesSource41Plant(990);}))return false;
     }

@@ -1,3 +1,4 @@
+#include "FusionNativeWallNut41.h"
 #include "FusionNativeLantern41.h"
 #include "FusionNativeEffects269.h"
 #include "FusionSourcePumpkin41Rules.h"
@@ -1034,6 +1035,9 @@ void NativeBatchPlantPlaced(Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
     if (!data || !Host(plant) || plant->mDead || plant->mApp->IsIZombieLevel()) return;
+    if(FusionUsesSource41Plant(data->kind)&&SourceWallNut41JalaKind(data->kind)&&data->secondParent==16){
+        (void)ApplyNativeSourceJala41(plant->mBoard,plant->mRow,1800,16);return; // Actual MixEvent incoming Jalapeno16.
+    }
     std::array<int,3> rows{}; size_t count=0;
     if (!TryGetFusionBatchEntryRows(data->kind,plant->mRow,GetNativeFusionRowCount(plant->mBoard),rows,count)) return;
     for (size_t i=0;i<count;++i) FireRow(plant->mBoard,rows[i]);
@@ -1222,7 +1226,7 @@ bool ApplyNativeBatchSpecial(Plant* plant)
 bool IsNativePlantActivationTarget(const Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
-    return data&&(CanActivateNativeSourceLanternPea41(plant)||(data->kind==312&&FusionUsesSource41Plant(312))||(data->kind==1347&&FusionUsesSource41Plant(1347))||(FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind))||data->kind==1043||(data->kind==957&&FusionUsesSource41Plant(957))||(data->kind==1393&&FusionUsesSource41Plant(1393))||IsNativeSource41FreePeaTapPlant(plant));
+    return data&&(CanActivateNativeSourceWallNut41(plant)||CanActivateNativeSourceLanternPea41(plant)||(data->kind==312&&FusionUsesSource41Plant(312))||(data->kind==1347&&FusionUsesSource41Plant(1347))||(FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind))||data->kind==1043||(data->kind==957&&FusionUsesSource41Plant(957))||(data->kind==1393&&FusionUsesSource41Plant(1393))||IsNativeSource41FreePeaTapPlant(plant));
 }
 
 bool TryActivateNativeDoomFume(Plant* plant)

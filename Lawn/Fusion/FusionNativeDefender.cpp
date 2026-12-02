@@ -1,3 +1,9 @@
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionAnimation.h"
+#include "FusionNativeProducer.h"
+#include "FusionNativeWallNut41.h"
+#include "FusionNativeLoonNut41.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativePotMove41.h"
 #include "FusionNativeAnimatorRoot41.h"
 #include "FusionNativeEquipment268.h"
@@ -105,7 +111,7 @@ bool RecoverSourcePlantCore41(Plant*p,int amount)
 {
  auto*d=GetNativePlantData(p);if(d->sourceDamage41.timers[0]>0)return true;
  const bool threeNut=d->kind==1295;const uint8_t priorStage=d->damageStage;
- const int maximum=d->kind==310?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ const int maximum=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
  if(p->mPlantHealth>maximum)p->mPlantHealth=maximum;
  if(threeNut){
@@ -139,7 +145,7 @@ bool AddNativeSourcePlantShield41(Plant*p,float value)
  if(shield<0||shield>(std::numeric_limits<int>::max)())return false;
  d->sourceDamage41.shield=int(shield);
  // Actual GetShield invokes virtual LimHealth after the shield addition.
- const int limit=d->kind==310?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ const int limit=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  p->mPlantHealth=(std::min)(p->mPlantHealth,limit);NativeDefenderHealthChanged(p);return true;
 }
 void ReceiveNativeSourceMachineRecovery41(Plant*p,int value,bool donorNut)
@@ -544,4 +550,5 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
  p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);return true;
 }
 
+#include "FusionSourceWallNut41.inc"
 }

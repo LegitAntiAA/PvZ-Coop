@@ -1,4 +1,5 @@
 #include "FusionNativeFinish363.h"
+#include "FusionNativeWallNut41.h"
 #include "FusionNative.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
@@ -88,6 +89,7 @@ bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport
   if(!Same(app,b,epoch))return true;auto* p=b->mPlants.DataArrayTryToGet(uid);if(!Live(p))continue;const auto k=GetNativePlantData(p)->kind;
   if(k==913||k==925){const int recovery=NativeTravelUltimate370ElementRecovery(p,true,0);if(recovery&&NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=(std::min)(p->mPlantMaxHealth,int((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+recovery)));NativePlantHealthChanged(p);}continue;}
   if(k==996&&FusionUsesSource41Plant(996)){(void)ChargeNativeSourceFireSea996_41(p,60);continue;}
+  if(SourceWallNut41JalaKind(k)&&FusionUsesSource41Plant(k)){(void)InfluenceNativeSourceWallNutByFire41(p);continue;}
   if(k==919)continue;
   if(k==1038){if(!NativeSourcePlantRecoveryAllowed41(p))continue;p->mPlantHealth=(std::min)(p->mPlantMaxHealth,p->mPlantHealth+3000);NativePlantHealthChanged(p);continue;}
   if(k==1129){NativeMachine268Element(b,row,2);continue;}

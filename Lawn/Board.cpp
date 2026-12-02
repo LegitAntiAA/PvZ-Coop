@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeTower41.h"
+#include "Fusion/FusionNativeWallNut41.h"
 #include "Fusion/FusionNativeUltimateSword24441.h"
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
@@ -12414,6 +12415,7 @@ void Board::AddSunMoney(int theAmount)
 	if (mSunMoney >= 8000)
 		// if ( !*(mApp->mPlayerInfo + 48) ) todo @Patoke: figure this out
 		ReportAchievement::GiveAchievement(mApp, AchievementId::SunnyDays, true);
+	LawnFusion::NativeSourceWallNutOnGetSun41(this);
 }
 
 //0x41B980

@@ -1,4 +1,5 @@
-﻿#include "FusionNativeFireActionBatch.h"
+#include "FusionNativeWallNut41.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeZombieVisual.h"
@@ -207,7 +208,7 @@ void Shoot(Projectile* p,NativeCompanion269State& s)
 }
 }
 bool IsNativeCompanions269Plant(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&FindFusionCompanions269Profile(d->kind);}
+{const auto* d=GetNativePlantData(p);return d&&!(FusionUsesSource41Plant(d->kind)&&SourceWallNut41Kind(d->kind))&&FindFusionCompanions269Profile(d->kind);}
 bool InitializeNativeCompanions269Plant(Plant* p)
 {
     if(!IsNativeCompanions269Plant(p))return false;if(!Host(p))return true;const auto kind=GetNativePlantData(p)->kind;
@@ -305,7 +306,7 @@ bool AdjustNativeCompanions269Damage(Plant* p,int& damage,int sourceType)
 {
     if(!Playing(p)||!Live(p)||!IsNativeCompanions269Plant(p)||damage<=0)return false;
     const auto kind=GetNativePlantData(p)->kind;
-    if(kind==905){EmitNativeSourceSun(p,2,false);damage=FusionSuperSun269IncomingDamage(HasNativeCompanions269Trait(p,NativeCompanions269Trait::Common5));}
+    if(kind==905&&!FusionUsesSource41Plant(905)){EmitNativeSourceSun(p,2,false);damage=FusionSuperSun269IncomingDamage(HasNativeCompanions269Trait(p,NativeCompanions269Trait::Common5));}
     if(kind==1169&&(FusionUsesSource41Plant(kind)?sourceType==16:sourceType==2)){
       RecoverNativeCompanions269Plant(p,FusionUsesSource41Plant(kind)?p->mPlantMaxHealth:damage);return true;
     }
@@ -313,6 +314,7 @@ bool AdjustNativeCompanions269Damage(Plant* p,int& damage,int sourceType)
 }
 bool TryActivateNativeSuperSun269(Plant* p)
 {
+    if(IsNativeSourceWallNut41(p))return ActivateNativeSourceWallNut41(p);
     if(!Playing(p)||!Live(p)||!GetNativePlantData(p)||GetNativePlantData(p)->kind!=905||!CanCreateNativeRollingActor269(p->mBoard,251))return false;
     const int cost=FusionSuperSun269SummonCost(HasNativeCompanions269Trait(p,NativeCompanions269Trait::Advanced4));
     if(!TrySpendNativeSuperSun269Sun(p,cost))return false;RecoverNativeCompanions269Plant(p,p->mPlantMaxHealth);

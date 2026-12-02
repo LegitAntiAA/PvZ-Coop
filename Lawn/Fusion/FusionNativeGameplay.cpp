@@ -1,3 +1,4 @@
+#include "FusionNativeWallNut41.h"
 #include "FusionNativeLantern41.h"
 #include "FusionNativeTower41.h"
 #include "FusionNativeProducer.h"
@@ -1055,6 +1056,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
                 data->kind==312&&FusionUsesSource41Plant(312)?TryActivateNativeSourceJalaGatling312_41(plant):
                 data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):
+                CanActivateNativeSourceWallNut41(plant)?ActivateNativeSourceWallNut41(plant):
                 CanActivateNativeSourceLanternPea41(plant)?ClickNativeSourceLanternPea41(plant):
                 FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):
                 data->kind==957&&FusionUsesSource41Plant(957)?TryActivateNativeSourceWinterMelon95741(plant):

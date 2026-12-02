@@ -1,3 +1,4 @@
+#include "FusionNativeWallNut41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionSourceSetPlant41Data.h"
 #include "FusionNativePlantwalker41.h"
@@ -580,6 +581,7 @@ void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ if(TryNativeSourceWallNutDamage41(p,damage,sourceType))return;
  // Own1407 TakeDamage calls ReplaceSprite after its inherited call, even
  // when invulnerability/IronCurtain returns early. Retain the full allocation.
  if(IsNativeSourceGatling41(p)&&GetNativePlantData(p)->kind==1407){

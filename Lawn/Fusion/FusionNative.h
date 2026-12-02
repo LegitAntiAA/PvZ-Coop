@@ -40,6 +40,7 @@
 #include "FusionSourceLaunch41Rules.h"
 #include "FusionSourceReactive41Rules.h"
 #include "FusionSourceJalaPuff41Rules.h"
+#include "FusionSourceWallNut41Rules.h"
 #include "FusionSourceLotus41Rules.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
@@ -255,7 +256,8 @@ struct NativePlantData
     SourcePlantAttack41State sourceAttack41;
     SourceCornUmbrellaLayer41State sourceCornUmbrellaLayer41;
     SourceTower41State sourceTower41; // Actual TowerPlant own fields; conditional14B.
-    float sourceTowerNutSpeed41=0; // Actual353 Plant.thePlantSpeed348, independent from origin animationSpeed372.
+    float sourceNutCooldown969_41=0; // Actual UltimateJalaNut.coolTime624, ctor.1, active Fixed only.
+    float sourceTowerNutSpeed41=0; // Actual WallNut Plant.thePlantSpeed348, independent from origin animationSpeed372.
     bool sourceTowerMineReady41=false,sourceTowerMineExploded41=false,sourceTowerMineInvincible41=false;
     bool sourceTowerChompCanChew41=false; // Actual356 canToChew660.
     int32_t sourceTowerPrismStage41=0; // Actual357 Plant.thePlantStage324.
@@ -332,7 +334,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=990)&&!SourceJalaPuff41ShieldNeutral(data.sourceJalaPuffShield41)))return false;
     if(!FusionWorld269ReferenceValid(data.sourceFollowPlant41)||(!FusionUsesSource41Plant(data.kind)&&data.sourceFollowPlant41.id))return false;
     if(!FusionWorld269ReferenceValid(data.sourceTargetPlant41)||!FusionWorld269ReferenceValid(data.sourceJalapuff41)||
-       ((!FusionUsesSource41Plant(data.kind)||(data.kind!=990&&data.kind!=1471&&data.kind!=357&&data.kind!=946&&!SourceLanternPea41Kind(data.kind)))&&data.sourceTargetPlant41.id)||
+       ((!FusionUsesSource41Plant(data.kind)||(data.kind!=990&&data.kind!=1471&&data.kind!=357&&data.kind!=946&&!SourceLanternPea41Kind(data.kind)&&!SourceWallNut41TargetKind(data.kind)))&&data.sourceTargetPlant41.id)||
        (!FusionUsesSource41Plant(data.kind)&&data.sourceJalapuff41.id))return false;
     if(!std::isfinite(data.sourceIceShroomAttackSpeed41)||data.sourceIceShroomAttackSpeed41<1.f||data.sourceIceShroomAttackSpeed41>3.f||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=992)&&data.sourceIceShroomAttackSpeed41!=1.f))return false;
@@ -352,8 +354,13 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        !std::isfinite(d.sourceTowerThreeCooldown41)||d.sourceTowerThreeCooldown41<0||d.sourceTowerThreeCooldown41>60||
        !std::isfinite(d.sourceTowerThreeFade41)||d.sourceTowerThreeFade41<0||d.sourceTowerThreeFade41>=.25f||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=368)&&(d.sourceTowerThreeTimer41||d.sourceTowerThreeCooldown41||d.sourceTowerThreeFade41)))return false;
-    if(!std::isfinite(d.sourceTowerNutSpeed41)||(FusionUsesSource41Plant(d.kind)&&d.kind==353?
-        (d.sourceTowerNutSpeed41!=0&&d.sourceTowerNutSpeed41!=d.animationSpeed):d.sourceTowerNutSpeed41!=0))return false;
+    if(!std::isfinite(d.sourceNutCooldown969_41)||d.sourceNutCooldown969_41<0||d.sourceNutCooldown969_41>.1f||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=969)&&d.sourceNutCooldown969_41!=0))return false;
+    if(!std::isfinite(d.sourceTowerNutSpeed41))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==353){if(d.sourceTowerNutSpeed41!=0&&d.sourceTowerNutSpeed41!=d.animationSpeed)return false;}
+    else if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind)){
+        if(d.sourceTowerNutSpeed41!=0&&(d.sourceTowerNutSpeed41<.9f||d.sourceTowerNutSpeed41>1.1f))return false;
+    }else if(d.sourceTowerNutSpeed41!=0)return false;
     if(!SourceTower41StateValid(d.sourceTower41)||
        ((!FusionUsesSource41Plant(d.kind)||!SourceTower41Kind(d.kind))&&!SourceTower41Fresh(d.sourceTower41)))return false;
     if(!SourceIceCabbage41Valid(d.sourceIceCabbage41)||
@@ -453,7 +460,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -557,6 +564,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(SourceSniper41Kind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&d.batchShotCount==0;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&(SourceReactive41MainKind(d.kind)||SourceLotus41Kind(d.kind)||d.kind==1402))return true;
     if(s.policy==SourcePlantAttack41Policy::GatlingDoom930)return (d.kind==930||d.kind==972)&&d.batchShotCount<16;
+    if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return SourceWallNut41AttackValid(d.kind,s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
     // Only the real1425 timeline route is admitted here. Source930 remains held.
     return s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&d.kind==1425&&d.batchShotCount==0;
@@ -573,6 +581,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return neutral&&SourceWallNut41ClockValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==251){const auto&c=d.sourceAttribute41;
         return neutral&&d.sourceAttributeCount41>=0&&c.maximum==-1&&!c.completionPending&&
             c.remaining>=0&&c.remaining<=1&&c.last>=0&&c.last<=1&&
