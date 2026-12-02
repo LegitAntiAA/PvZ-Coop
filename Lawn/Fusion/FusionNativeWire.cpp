@@ -1089,8 +1089,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.plants)
     {
         const auto& data=record.data;
-        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind);}))return false;
-        if(data.sourceFollowPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceFollowPlant41.id&&target.data.instanceToken==data.sourceFollowPlant41.token&&FusionUsesSource41Plant(target.data.kind);}))return false;
+        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind)&&(data.kind!=1471||SourceGatlingBaby1471HostKind41(target.data.kind));}))return false;
+        if(data.sourceFollowPlant41.id&&(!SourceGatlingBaby1471HostKind41(data.kind)||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceFollowPlant41.id&&target.data.instanceToken==data.sourceFollowPlant41.token&&target.data.kind==1471&&FusionUsesSource41Plant(1471); })))return false;
         if(data.sourceJalapuff41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& owner){return owner.id==data.sourceJalapuff41.id&&owner.data.instanceToken==data.sourceJalapuff41.token&&owner.data.kind==990&&FusionUsesSource41Plant(990);}))return false;
     }
     std::set<uint32_t> equipmentTokens;std::set<uint8_t> equipmentClaims;std::set<std::pair<uint16_t,uint32_t>> equipmentSources;

@@ -3,6 +3,8 @@
 
 #include "FusionShooterBatchRules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourceBloverGatling41Rules.h"
+#include "FusionSourcePeaMineGatling41Rules.h"
 #include "FusionSourceGloomGatling41Rules.h"
 #include "FusionSourceSPThree41Rules.h"
 #include "FusionSourceGatlingLeaves41Rules.h"
@@ -33,6 +35,15 @@ bool UpdateNativeSourceGloomGatling41(Plant*);
 bool GetNativeSourceGloomGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
 // Actual Bullet.shootingfloat316 on ordinary Roof; caller owns real fixed phase and virtual HitLand.
 bool StepNativeSourceFlatBulletRoof41(Projectile*,float fixedDelta,bool& landed);
+bool IsNativeSourcePeaMineGatling41(const Plant*);
+bool UpdateNativeSourcePeaMineGatling41(Plant*);
+void NativeSourcePeaMineGatling41Removing(Plant*,int reason);
+bool GetNativeSourcePeaMineGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
+bool IsNativeSourceBloverGatling41(const Plant*);
+bool UpdateNativeSourceBloverGatling41(Plant*);
+bool BindNativeSourceBloverGatling41(Plant*,Plant*host);
+void NativeSourceBloverGatling41Removing(Plant*);
+bool GetNativeSourceBloverGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
 bool IsNativeSourceGatling41(const Plant*);
 bool InitializeNativeSourceGatling41(Plant*);
 bool UpdateNativeSourceGatling41(Plant*);

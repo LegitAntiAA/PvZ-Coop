@@ -4,6 +4,7 @@ bool IsNativeSourceCherryRunner41(const Plant* p)
 bool NativeSourcePlantListed41(const Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!p||!d||!FusionUsesSource41Plant(d->kind))return true;
+ if(d->kind==1471)return d->batchMode==0; // Actual BindHost removes this allocation from source lists/grid once.
  if(IsNativeSourceCherryRunner41(p))return p->mState!=STATE_DOINGSPECIAL;
  // Actual base Squash.AnimMove removes itself before adopting target.row.
  if(FindSourceSquash41Profile(d->kind))return p->mState!=STATE_SQUASH_RISING&&p->mState!=STATE_SQUASH_FALLING&&p->mState!=STATE_SQUASH_DONE_FALLING;

@@ -37,19 +37,22 @@ bool Gatling41Attribute(const NativePlant41Key&key)
  const float value=d->sourceGatlingTimer41==0&&!d->batchBagCount?0.f:.02f;
  if(!TryAssignSourceAttributeCountdown41(d->sourceAttribute41,value,next))return false;d->sourceAttribute41=next;return true;
 }
-bool Gatling41Start(Plant*p,float timer)
+bool StartSourceGatling41Core(Plant*p,float timer,NativeAttributeCallback41 attribute)
 {
- if(!Gatling41Bindings(p)||!std::isfinite(timer)||timer<=0||timer>5)return false;Gatling41Owner owner(p);auto*d=GetNativePlantData(p);
+ if(!attribute||!std::isfinite(timer)||timer<=0||timer>5)return false;Gatling41Owner owner(p);if(!owner.bound)return false;auto*d=GetNativePlantData(p);
  d->sourceGatlingTimer41=timer;
- if(!SetNativeSourcePlantFlashCountDown41(p,timer)||!Gatling41Attribute(owner.key))return false;
+ if(!SetNativeSourcePlantFlashCountDown41(p,timer)||!attribute(owner.key))return false;
  if(!(p=owner.P()))return true;d=GetNativePlantData(p);
  // The graph observes the real bool write after virtual AttributeEvent. Its
  // canonical value is timer>0; it is consumed only by the next Animator step.
  if(!d->batchBagCount&&NativeSourcePlantRecoveryAllowed41(p)){
   p->mPlantHealth=p->mPlantMaxHealth;NativePlantHealthChanged(p);
  }
+ if((p=owner.P()))GetNativePlantData(p)->sourceAttributeCount41=0; // Actual SuperShoot/SuperShoot2 final +292 write.
  return true;
 }
+bool Gatling41Start(Plant*p,float timer)
+{return Gatling41Bindings(p)&&StartSourceGatling41Core(p,timer,Gatling41Attribute);}
 Projectile* Gatling41Shoot1(Plant*p)
 {
  if(!Gatling41Bindings(p))return nullptr;Gatling41Owner owner(p);auto*d=GetNativePlantData(p);

@@ -339,6 +339,14 @@ bool SourceSuperCaltropStrike41(Plant* p)
  if(hit&&SourceCaltropCurrent41(key))LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
  return true;
 }
+bool SourceObsidianSpike906Attribute41(const NativePlant41Key& key)
+{
+ auto*p=ResolveNativeAttributePlant41(key);if(!p||key.kind!=906||!SourceCaltrop41(p))return false;
+ auto*c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;
+ if(!c||!TryAssignSourceAttributeCountdown41(*c,15.f,next))return false;*c=next;
+ // Actual ObsidianSpike.AttributeEvent: countdown15, virtual Recover500.
+ return RecoverNativeSourcePlant41(p,500);
+}
 bool SourceCaltropStrike41(Plant* p)
 {
  if(const auto*d=GetNativePlantData(p);d&&d->kind==970&&FusionUsesSource41Plant(970))return SourceSuperCaltropStrike41(p);
@@ -986,6 +994,10 @@ void InitializeNativeBatchAction(Plant* plant)
     if(SourceSquash41(plant)){plant->SetSleeping(false);plant->mWakeUpCounter=0;if(data->kind==1351)data->sourceAttributeCount41=1;
         if(data->kind==965){data->sourceAttribute41={};data->sourceAttribute41.ready=true;SourceAttributeClock41 next;
             if(!TryAssignSourceAttributeCountdown41(data->sourceAttribute41,30,next)){plant->Die(255);return;}data->sourceAttribute41=next;}}
+    if(data->kind==906&&FusionUsesSource41Plant(906)){
+        data->sourceAttribute41={};data->sourceAttribute41.ready=true;SourceAttributeClock41 next;
+        if(!TryAssignSourceAttributeCountdown41(data->sourceAttribute41,15.f,next)){plant->Die(255);return;}data->sourceAttribute41=next;
+    }
     if(SourceScaredy41Plant(plant)){if(!InitializeSourceScaredy41(plant))plant->Die(255);return;}
     if (const auto* timing=Timing(plant))
     {
@@ -1029,6 +1041,11 @@ bool UpdateNativeBatchAction(Plant* plant)
     if(UpdateSourceScaredy41(plant))return true;
     const auto* profile=Profile(plant); if (!profile) return false;
     if (!Host(plant) || plant->mDead) return true;
+    if(GetNativePlantData(plant)->kind==906&&FusionUsesSource41Plant(906)&&!NativePlantDisabled363(plant)){
+        NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return true;
+        AdvanceNativeAttributeClock41(plant,.01f,SourceObsidianSpike906Attribute41);
+        plant=ResolveNativeAttributePlant41(key);if(!plant)return true;
+    }
     const auto family=profile->family;
     if (family==FusionBatchActionFamily::Contact)
     {

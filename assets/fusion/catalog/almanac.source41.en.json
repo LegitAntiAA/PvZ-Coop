@@ -589,6 +589,14 @@
       "sourceFieldsSha256": "9aa1e85d6fcb2b4ba870d1ab3c3d1293aaebfe806491e93ebcdb71909d81e90c"
     },
     {
+      "id": 906,
+      "name": "Obsidian Spikerock",
+      "introduce": "<align=left><color=black>After being baptized by fire and ice, Obsidian Spikerock became as hard as steel, but its temperament also became erratic. This change is likely due to the steel that condensed in its mouth, making it reluctant to speak.</color>",
+      "info": "Obsidian Spikerock can deal immense damage while also tanking multiple tires!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Damage: </color><color=#8B0000>300×2/1s</color>\n<color=black>Special: </color><color=#8B0000>Possesses the characteristics of Spikerock. Recovers 500 Toughness every 15s.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Damage ×5 | Obsidian Spike-nut Subspecies Unlocked\n2. Gains a 95% Damage Reduction</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Icerock + Hearthrock</color>\n",
+      "sourceFieldsSha256": "0a8c09f557cefc36a79480522d262ed911231ad5bf591d6080235e02d62c13c8"
+    },
+    {
       "id": 907,
       "name": "Gatling Doom",
       "info": "Gatling Doom is destruction incarnate. Fires rounds of destruction to decimate those unlucky enough to face its wrath.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fires Doom Shells that ignore Type 2 armor in rounds of 4. Fires an Ultimate Doom Shell that deals 1800 damage once every 4 rounds of bullets and then rests for 4.5s after the Ultimate Doom Shell is shot. Ultimate Doom Shells deal splash damage over a large area after dealing the initial single-target damage.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. No more rest after firing an Ultimate Doom Shell | Gatling Frenzy-shroom Subspecies Unlocked | Effects also apply to SP variants\n2. Now fires an Ultimate Doom Shell every round instead of every 4th round | Effects also apply to SP variants</color>",
@@ -3821,6 +3829,14 @@
       "sourceFieldsSha256": "b63d5f5391df9e79941d9eea14dcab2469361269fb339cb56ed17c1e9c0c60af"
     },
     {
+      "id": 1432,
+      "name": "Peatato Commando",
+      "introduce": "<align=left><color=black>Whether through precise rhythm control or explosive improvisation, Peatato Commando is an indispensable member of the band. Yet the passionate audience always seems to overlook him — perhaps because of his height, or perhaps because he's the bassist.</color>",
+      "info": "Peatato Command fires potato peas, communicating with its kin through underground networks to unleash coordinated attacks.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>30×6/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Each shot fired has a 2% chance to trigger its Ultimate ability. When triggered, all other Peatato Commando also activate their Ultimates.\n<color=black>•</color> Ultimate restores HP equal to 1× Toughness, grants invincibility and anti-crush for 5s, and fires 1 straight bullet while scattering 2 shots in a ±45° fan every 0.02s.\n<color=black>•</color> Upon death, releases a Potato Mine explosion dealing 1800 damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Pea-storm Commando</color>\n",
+      "sourceFieldsSha256": "f7a9768c49606474c727acda1d41226350b032c3cac680fe6ebe6d9bfa7e0788"
+    },
+    {
       "id": 1433,
       "name": "Melon Tri-pult",
       "info": "Rapidly throws watermelons across three lanes.\n\n<color=black>Damage: </color><color=#8B0000>80×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Each attack cycle targets his own lane and the two lanes above and below. Attacks benefit from edge lane compensation.</color>",
@@ -4019,6 +4035,14 @@
       "info": "Spiky Pumpkin strengthens Spikeweeds and shields them from attacks.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Low plant. Anti-crush. Does not block zombies.\n<color=black>•</color> Can take crushing attacks in place of Spikeweeds and Spike-nuts on the same tile. Can also take 500 damage to prevent them from disappearing after popping a tire.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spikeweed > Pumpkin</color>\n",
       "sourceFieldsSha256": "969466816e0143e62aa9e7ffad3b28dca276a5f7956110af043d1ce3f6ea5ee5"
+    },
+    {
+      "id": 1471,
+      "name": "Drone Commando",
+      "introduce": "<align=left><color=black>With the high mobility afforded by flight, Drone Commando has a natural advantage when it comes to shooting. That's why most shooting contests between plants end with Drone Commando taking the win, including his favourite shooting video game.</color>",
+      "info": "Drone Commando can become a wingman for certain plants of the same type, fighting alongside them against incoming enemies.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>20×6/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Each projectile has a 2% chance to trigger its ultimate when attacking normally: restores HP equal to 1× Toughness, becomes immune to damage for 5s, and fires 3 projectiles every 0.02s.\n<color=black>•</color> Flies to an Buckshot Commando or certain other Commando plants on the field that does not already have a wingman, becoming its wingman without occupying position.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pea-storm Commando + Blover</color>\n",
+      "sourceFieldsSha256": "d80d3a0449a1d0878138e462652256fae89dc0402258a7f259fc4e7ad78165f8"
     },
     {
       "id": 1472,

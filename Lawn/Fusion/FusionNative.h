@@ -3,6 +3,8 @@
 #include "FusionSourceShooterGraphLeaf41Rules.h"
 #include "FusionSourceThreeSpike41Rules.h"
 #include "FusionSourceGatling41Rules.h"
+#include "FusionSourceBloverGatling41Rules.h"
+#include "FusionSourcePeaMineGatling41Rules.h"
 #include "FusionSourceGatlingLeaves41Rules.h"
 #include "FusionSourceSPThree41Rules.h"
 #include "FusionSourceGloomGatling41Rules.h"
@@ -380,6 +382,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
+        if(d.kind==1471)return !d.batchRageTicks&&d.damageStage==0&&d.shootSeconds==-1&&
+            SourceBloverGatling41AttackValid(s,d.batchShotCount,d.batchMode,d.batchBagCount);
+        if(d.kind==1432)return !d.batchMode&&!d.batchRageTicks&&d.damageStage==0&&d.shootSeconds==-1&&
+            SourcePeaMineGatling41AttackValid(s,d.batchShotCount,d.batchBagCount);
         if(d.kind==1484)return s.interval==1.9f&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&
             SourceGloomGatling41AttackValid(s,d.batchShotCount);
         if(const auto*p=FindSourceShooterGraphLeaf41Profile(d.kind))return s.interval==(d.kind==242?3.f:.5f)&&
@@ -420,7 +426,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
         return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
             (d.kind==306||!d.sourceAttributeCount41);
     }
-    if(FusionUsesSource41Plant(d.kind)&&SourceGatling41Kind(d.kind))return neutral&&SourceGatling41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
+    if(FusionUsesSource41Plant(d.kind)&&(SourceGatling41Kind(d.kind)||d.kind==1471||d.kind==1432))return neutral&&SourceGatling41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&FindSourceShooter33Profile41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
         (d.kind==1312?d.sourceAttributeCount41>=0:d.kind==989?(d.sourceAttributeCount41==-1||d.sourceAttributeCount41==1||!d.sourceAttack41.timeline.ready&&d.sourceAttributeCount41==0):d.sourceAttributeCount41==0);}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==970||d.kind==1238)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
@@ -448,6 +454,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1442)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=5;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1212)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=99;
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1405||d.kind==1473))return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=5;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==906){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==965){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=30&&c.last>=0&&c.last<=30&&c.maximum==-1&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1351)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0;
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1154||d.kind==974))

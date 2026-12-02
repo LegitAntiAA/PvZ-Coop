@@ -313,6 +313,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1432,"plant-source41-1432","portrait-source41-1432"},
+PlantPackage{1471,"plant-source41-1471","portrait-source41-1471"},
 PlantPackage{1484,"plant-source41-1484","portrait-source41-1484"},
 PlantPackage{306,"plant-source41-306","portrait-source41-306"},
 PlantPackage{301,"plant-source41-301","portrait-source41-301"},
@@ -856,7 +858,7 @@ PlantPackage{904,"batch-904","portrait-batch-904"},
 PlantPackage{1047,"batch-1047","portrait-batch-1047"},
 PlantPackage{932,"batch-932","portrait-batch-932"},
 PlantPackage{931,"batch-931","portrait-source41-931"},
-PlantPackage{906,"batch-906","portrait-batch-906"},
+PlantPackage{906,"plant-source41-906","portrait-source41-906"},
 PlantPackage{913,"batch-913","portrait-source41-913"},
 PlantPackage{925,"batch-925","portrait-source41-925"},
 PlantPackage{1181,"plant-source41-1181","portrait-source41-1181"},
@@ -1014,7 +1016,7 @@ ProjectilePackage{71,"projectile-source41-71","idle",0.0f},
 ProjectilePackage{75,"projectile-source41-75","idle",0.0f},
 ProjectilePackage{86,"projectile-source41-86","idle",0.0f},
 ProjectilePackage{100,"projectile-batch-100","idle",0.0f},
-ProjectilePackage{7,"projectile-batch-7","idle",0.0f},
+ProjectilePackage{7,"projectile-source41-7","idle",0.0f},
 ProjectilePackage{36,"projectile-batch-36","idle",0.0f},
 ProjectilePackage{47,"projectile-batch-47","idle",0.0f},
 ProjectilePackage{101,"projectile-source41-101","idle",0.0f},
@@ -2980,7 +2982,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3050,6 +3052,16 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGloomGatling41Pose(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourcePeaMineGatling41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourcePeaMineGatling41Pose(plant,phase))return false;
+        out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.state)out.options.extraStates.push_back({phase.state,phase.seconds,1,1.f});
+    }
+    if(IsNativeSourceBloverGatling41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceBloverGatling41Pose(plant,phase))return false;
+        out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.state)out.options.extraStates.push_back({phase.state,phase.seconds,1,1.f});
     }
     if(IsNativeSourceGatling41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGatling41Pose(plant,phase))return false;
