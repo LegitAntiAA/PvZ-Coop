@@ -844,7 +844,7 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
             {const auto kind=curve.at("kind").get<std::string>();if(kind!="position"&&kind!="scale"&&kind!="euler")legacyUnmaskedBackground=false;}
         }
         const auto declaredFeatures=data.value("rendererFeatures",Json::array());
-        // Genuine Miner28 and HypnoPickaxe75 reference Unity's unavailable builtin sprite10905.
+        // The source diggers reference Unity's unavailable builtin sprite10905.
         // Only this audited complete package may use the explicit native
         // Digger ground clip. No source alpha pixels are invented or omitted.
         bool nativeTunnel313=false;
@@ -856,7 +856,9 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
             const auto prefab=data.value("sourcePrefab",std::string());const auto digest=hash.Digest(bytes);
             const bool miner=prefab=="Resources/zombies/_prefab/MinerZombie.prefab"&&digest=="763ba0f3a71857e4e5efc3c2612c6535858a270e16d289a24f5f8415cfb059f1";
             const bool hypnoPickaxe=prefab=="Resources/zombies/_prefab/HypnoJalapenoPickaxeZombie.prefab"&&digest=="4dfb4ffea5492584b361ec73435517e252f46ca799d5de171585fadd6e834846";
-            if(!original||(!miner&&!hypnoPickaxe)||data.at("externalSpriteMasks313").size()!=1||!data.at("sourceMasks").empty())
+            const bool diggerB=prefab=="Resources/zombies/_prefab/Pickaxe_b.prefab"&&digest=="5cf9342d7a0bfd702c4fee531429fd606807b7b982db1614c85799090ba5d788";
+            const bool diggerC=prefab=="Resources/zombies/_prefab/Pickaxe_c.prefab"&&digest=="d79ef5156fbf60796a876ec97931ab0e9e326c24f6e2162e760e435f1f7b54e6";
+            if(!original||(!miner&&!hypnoPickaxe&&!diggerB&&!diggerC)||data.at("externalSpriteMasks313").size()!=1||!data.at("sourceMasks").empty())
                 throw std::runtime_error("native Miner tunnel projection proof differs");
             nativeTunnel313=true;
         }

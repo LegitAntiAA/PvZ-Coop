@@ -38,9 +38,6 @@ bool BuildFusionCoopAdventureRoster272(int level,int difficulty,std::vector<uint
  const auto* source=FindFusionSourceAdventure272(level);if(!source||difficulty<1||difficulty>10)return false;
  std::vector<uint16_t> next;
  const auto main=[](uint16_t k){
-  // Temporary runtime-artifact hold only; the181 main-code table stays intact.
-  constexpr uint16_t notSupportedArtifacts[]={319,320};
-  for(auto held:notSupportedArtifacts)if(k==held)return false;
   for(const auto& r:campaignMainNpc41)if(r.kind==k)return true;return false;
  };
  for(auto k:source->allowedZombieKinds)if(main(k))next.push_back(k);

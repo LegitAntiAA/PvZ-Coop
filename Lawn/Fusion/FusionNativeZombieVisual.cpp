@@ -627,6 +627,8 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {246,"b6e4ea41a1e24a3ffe321067a1ebdad2cb0c2fae63c41682a02eddb74a301304",{-0.04f,-0.064f,0.0f,0.0f,0.0f,0.0f,1.0f,0.7f,0.7f,0.7f},1.0f},
     {247,"7b64c8b251f587cfd5ea6bafe87a12bbc06b29ed01703336867175d21877f609",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {255,"0b600e758ab926499d8d653b667dc854bd39baf0e1aa830af115a60a4d4d1dd6",{2.81f,-0.21f,0.0f,0.0f,0.0f,0.0f,1.0f,0.48f,0.48f,0.48f},1.0f},
+    {319,"5cf9342d7a0bfd702c4fee531429fd606807b7b982db1614c85799090ba5d788",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {320,"d79ef5156fbf60796a876ec97931ab0e9e326c24f6e2162e760e435f1f7b54e6",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -778,6 +780,18 @@ void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const 
         for(const auto& path:package.at("ignoredBindings"))if(!expected.contains(path.get<std::string>()))
             throw std::runtime_error("Hypno Pickaxe75 absent child Animator target differs");
         return; // Complete exact-SHA body; Unity ignores these absent child targets.
+    }
+    if(FusionPickaxeUnderground41Kind(kind))
+    {
+        const auto& text=package.at("sourceCosmeticTextMesh41");
+        const auto& mask=package.at("externalSpriteMasks313").at(0);
+        if(text.at("schema")!=1||text.at("sourceKind")!=kind||text.at("sourcePrefab")!=profile->prefab||
+           text.at("gameObjectName")!="Progress"||text.at("textMeshProScript")!="Plugins/Unity.TextMeshPro.dll"||
+           mask.at("sourceKind")!=kind||mask.at("nodePath")!="Mask"||mask.at("builtinSprite").at("fileId")!=10905||
+           package.at("nodes").size()!=(kind==319?34:35)||package.at("sprites").size()!=(kind==319?25:26)||
+           !package.at("ignoredBindings").empty()||profile->unbound)
+            throw std::runtime_error("Underground Pickaxe complete source body differs");
+        return;
     }
     // Explicit exact-hash models preserve the source curves; Unity ignores absent paths.
     if(profile->sourceBindingsDeferred)return;
@@ -1390,7 +1404,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     // The real native shadow remains in Board's separate shadow render pass.
     model->options.hiddenNodePaths.push_back(shadowPath);
     // Football.ChangeArmSpirte is a no-op and has no ZombieArmUpper tag.
-    if(!snow&&!money&&kind!=78&&!FusionDayZombie273RollingFlag41(kind)&&kind!=125&&kind!=98&&kind!=258&&kind!=80&&kind!=9&&kind!=79&&kind!=97&&!FusionSourceBlackFootball41Kind(kind)&&!FusionSourceIceZombie41Kind(kind)&&!FusionSourcePickaxe41Kind(kind)&&!FusionSourceElephant41Kind(kind)&&kind!=131&&kind!=81&&kind!=82&&kind!=200&&kind!=211&&kind!=207)model->damagedArm = ExtraSprite(package,jackbox?
+    if(!snow&&!money&&kind!=78&&!FusionDayZombie273RollingFlag41(kind)&&kind!=125&&kind!=98&&kind!=258&&kind!=80&&kind!=9&&kind!=79&&kind!=97&&!FusionSourceBlackFootball41Kind(kind)&&!FusionSourceIceZombie41Kind(kind)&&!FusionSourcePickaxe41Kind(kind)&&!FusionPickaxeUnderground41Kind(kind)&&!FusionSourceElephant41Kind(kind)&&kind!=131&&kind!=81&&kind!=82&&kind!=200&&kind!=211&&kind!=207)model->damagedArm = ExtraSprite(package,jackbox?
         "Resources/zombies/jackbox/Zombie_jackbox_outerarm_lower2.asset":FusionDayZombie273Pole(kind)?
         "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset":
         kind==5?"Resources/zombies/paperzombie/paper_bone.asset":
@@ -1874,7 +1888,7 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
         if(data->kind==98)
         {const int stage=data->firstArmorStage;if(stage>2)return false;options.spriteEnabledOverrides.push_back({"tail",stage==0});options.nodeActivityOverrides.push_back({"tail/tail_2",stage==1});options.nodeActivityOverrides.push_back({"tail/tail_3",stage==2});return true;}
         if(data->kind==97)return true; // Source Crab has no head/hand/arm-tagged children.
-        if(FusionSourcePickaxe41Kind(data->kind))
+        if(FusionSourcePickaxe41Kind(data->kind)||FusionPickaxeUnderground41Kind(data->kind))
         {
             const int tool=data->kind==58?data->firstArmorStage/3:0,stage=data->firstArmorStage%3;
             if(data->kind==58)
@@ -1885,9 +1899,9 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
                 {options.nodeActivityOverrides.push_back({std::string("Zombie_digger_hardhat/")+hats[n],n==tool});
                  options.nodeActivityOverrides.push_back({std::string("Zombie_digger_pickaxe/")+picks[n],n==tool});}
             }
-            const std::string armor=data->kind==318?"Zombie_digger_hardhat/helmet":tool==0?"Zombie_digger_hardhat/iron":tool==1?"Zombie_digger_hardhat/gold":"Zombie_digger_hardhat/diamond";
-            const char* second=data->kind==318?"Zombie_digger_hardhat2_1":tool==0?"Zombie_digger_hardhat2_2":tool==1?"Zombie_digger_hardhat2":"Zombie_digger_hardhat2_1";
-            const char* third=data->kind==318?"Zombie_digger_hardhat3_1":tool==0?"Zombie_digger_hardhat3_2":tool==1?"Zombie_digger_hardhat3":"Zombie_digger_hardhat3_1";
+            const std::string armor=data->kind>=318?"Zombie_digger_hardhat/helmet":tool==0?"Zombie_digger_hardhat/iron":tool==1?"Zombie_digger_hardhat/gold":"Zombie_digger_hardhat/diamond";
+            const char* second=data->kind>=318?"Zombie_digger_hardhat2_1":tool==0?"Zombie_digger_hardhat2_2":tool==1?"Zombie_digger_hardhat2":"Zombie_digger_hardhat2_1";
+            const char* third=data->kind>=318?"Zombie_digger_hardhat3_1":tool==0?"Zombie_digger_hardhat3_2":tool==1?"Zombie_digger_hardhat3":"Zombie_digger_hardhat3_1";
             if(!data->sourceFirstArmorPresent41)options.hiddenNodePaths.push_back(armor);
             else{options.spriteEnabledOverrides.push_back({armor,stage==0});options.nodeActivityOverrides.push_back({armor+"/"+second,stage==1});options.nodeActivityOverrides.push_back({armor+"/"+third,stage==2});}
         }
@@ -1951,7 +1965,7 @@ bool DayPose273(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
             // The arm sprite persists, while source Animator curves and Write
             // Defaults own its rendered scale. Do not replay the earlier script
             // scale write after sampling that pose. Football's override is RET.
-            if(FusionSourcePickaxe41Kind(data->kind))
+            if(FusionSourcePickaxe41Kind(data->kind)||FusionPickaxeUnderground41Kind(data->kind))
             {options.spriteEnabledOverrides.push_back({"Zombie_digger_outerarm_upper",false});options.nodeActivityOverrides.push_back({"Zombie_digger_outerarm_upper/Zombie_digger_outerarm_upper_1",true});}
             else if(FusionSourceIceZombie41Kind(data->kind)||data->kind==80||data->kind==125)
             {options.spriteEnabledOverrides.push_back({"Zombie_polevaulter_outerarm_upper",false});options.nodeActivityOverrides.push_back({"Zombie_polevaulter_outerarm_upper/Zombie_polevaulter_outerarm_upper_1",true});}
@@ -2976,7 +2990,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         }
         else return false;
     }
-    if(kind==75)
+    if(kind==75||FusionPickaxeUnderground41Kind(kind))
     {
         bool mask=false;
         if(!model.animation.TryGetNodeActivity("Mask",mask,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;

@@ -200,6 +200,8 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {246,"zombie-source41-246","Resources/zombies/_prefab/LegionSniperZombie.prefab","b6e4ea41a1e24a3ffe321067a1ebdad2cb0c2fae63c41682a02eddb74a301304",0,true,false},
     {247,"zombie-source41-247","Resources/zombies/_prefab/VoodooDollZombie.prefab","7b64c8b251f587cfd5ea6bafe87a12bbc06b29ed01703336867175d21877f609",0,false,false},
     {255,"zombie-source41-255","Resources/zombies/_prefab/BlackTrainZombie.prefab","0b600e758ab926499d8d653b667dc854bd39baf0e1aa830af115a60a4d4d1dd6",0,false,false},
+    {319,"zombie-source41-319","Resources/zombies/_prefab/Pickaxe_b.prefab","5cf9342d7a0bfd702c4fee531429fd606807b7b982db1614c85799090ba5d788",0,true,false},
+    {320,"zombie-source41-320","Resources/zombies/_prefab/Pickaxe_c.prefab","d79ef5156fbf60796a876ec97931ab0e9e326c24f6e2162e760e435f1f7b54e6",0,true,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}
