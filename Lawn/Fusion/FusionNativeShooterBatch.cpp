@@ -1125,6 +1125,37 @@ bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
  }
  return true;
 }
+bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind))return false;
+ if(d->kind==1208)return d->sourcePortalPea41.ready&&PortalPeaPlant41Bindings(const_cast<Plant*>(p));
+ return CanShootNativeSourcePotBonus41(p);
+}
+bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
+{
+ if(!CanInvokeNativeSourceShooterAnimShoot41(p))return false;
+ const auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
+ // These true Shoot1 owners retain their actual mutable base field apart
+ // from DamageOnly's intentionally neutral timing. Other bound recipients
+ // have no interval writer in this ordinary source world.
+ const float value=d->kind==907||d->kind==971||d->kind==1194?d->sourceDoomShooter41.interval:def->attackIntervalSeconds;
+ if(!std::isfinite(value)||value<0)return false;interval=value;return true;
+}
+bool InvokeNativeSourceShooterAnimShoot41(Plant*p,Projectile*&returned)
+{
+ returned=nullptr;if(!CanInvokeNativeSourceShooterAnimShoot41(p)||!Live(p)||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
+ const auto kind=GetNativePlantData(p)->kind;
+ if(kind==1208){PortalPeaPlant41Shoot(p,&returned);return true;}
+ if(kind!=1306)return ShootNativeSourcePotBonus41(p,true,returned);
+ // The protected base method itself has no Plant.Active gate. Use this
+ // recipient's real parent, then its genuine virtual Shoot1-only receiver.
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourcePlantShootEvent5Bindings41(p->mBoard))return false;
+ auto next=GetNativePlantData(p)->sourceShooterGroup41.parent;SourceShooterParent41Plan plan;
+ if(!TrySourceShooterParent41(next,false,false,false,true,plan))return false;
+ GetNativePlantData(p)->sourceShooterGroup41.parent=next;
+ if(plan.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return false;
+ if((p=ResolveNativeAttributePlant41(key)))ShooterGroup41Shot(p,false,&returned);return true;
+}
 bool NativeSourceSniper41PublicShoot1(Plant*p)
 {
     const auto*d=GetNativePlantData(p);if(!d||!SourceSniper41Kind(d->kind)||!FusionUsesSource41Plant(d->kind)||!d->sourceSniper41.ready)return false;

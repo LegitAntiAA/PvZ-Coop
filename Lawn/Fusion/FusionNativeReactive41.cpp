@@ -1,4 +1,5 @@
 #include "FusionNativeEffects269.h"
+#include "FusionNativeSourceSignal41.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionSourceZombieDamageEvent41Rules.h"
 #include "FusionNativeSpruce41.h"

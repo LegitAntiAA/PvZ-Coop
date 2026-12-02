@@ -1604,7 +1604,7 @@ void Projectile::DoImpact(Zombie* theZombie)
 void Projectile::Update()
 {
     if(LawnFusion::CheckNativeSourceEndoflame259Collision(this))return;
-    if(LawnFusion::IsNativeSourcePortalPea114(this)||LawnFusion::IsNativeSourceHorseIron11(this)){
+    if(LawnFusion::IsNativeSourcePortalPea114(this)||LawnFusion::IsNativeSourceHorseIron11(this)||LawnFusion::IsNativeSourceLostMachineRed256(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
         LawnFusion::UpdateNativeSourceNpcStraightPea41(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
     }

@@ -459,4 +459,5 @@ bool UpdateNativeSourceSpruce41Projectile(Projectile*p)
 }
 #include "FusionNativeSnowBall41.inc"
 #include "FusionNativePortalPea114.inc"
+#include "FusionNativeLostMachineRed256.inc"
 }

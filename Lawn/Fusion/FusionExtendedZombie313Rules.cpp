@@ -16,7 +16,7 @@ bool FusionGargantuarOrdinary313Kind(uint16_t kind)
 bool FusionExtendedZombie313ViewValid(uint16_t kind,const FusionExtendedZombie313View& v)
 {
     if(kind!=115&&kind!=116&&kind!=133&&v.squashLaunched363)return false;
-    if(v.secondArmorStage343>2||(kind!=70&&kind!=251&&kind!=252&&kind!=50&&kind!=114&&v.secondArmorStage343))return false;
+    if(v.secondArmorStage343>2||(kind!=93&&kind!=70&&kind!=251&&kind!=252&&kind!=50&&kind!=114&&v.secondArmorStage343))return false;
     if(kind!=208&&v.quickMove208)return false;
     if(FusionExtendedZombie347Kind(kind))return FusionExtended347ViewValid(kind,v);
     if(kind==208){if(!std::isfinite(v.attributeCountdown)||v.attributeCountdown<0||v.attributeCountdown>15.45f||v.throwTime||v.isThrow||v.attackDamage)return false;}

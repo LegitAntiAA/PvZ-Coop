@@ -15,6 +15,7 @@
 #include "FusionNativeSnowZombie363.h"
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeHorse41.h"
+#include "FusionNativeLostMachine41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -282,6 +283,7 @@ bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const N
 }
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,const NativeExtendedZombie313Hooks& h)
 {
+    if(NativeSourceLostMachineBodyImmune41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&(d->kind==70||d->kind==251||d->kind==252)&&FusionUsesSource41Zombie(d->kind))
     {if(!ApplyNativeSourceHorseRiderBody41(z,damage))s.failed=true;return true;}
     if(FusionDriver363Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff))return ApplyNativeDriver363Body(z,damage);
@@ -326,6 +328,12 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     if(!Host(z)||!Ready(h))return false;if(z->mDead||z->mBoard->mPaused||z->mApp->mGameScene!=SCENE_PLAYING)return true;
     if(!s.initialized||s.failed)return true;if(s.logicTick==z->mBoard->mMainCounter)return true;s.logicTick=z->mBoard->mMainCounter;
     auto r=Capture(z,s,h);NativeExtendedZombie313Input i;if(!Input(r,i))return Fail(r,"Source313 actual world input unavailable.");
+    if(FusionLostMachine41Kind(r.kind)&&!NativeSourceLostMachineStarted41(z))
+    {
+        if(i.frame<=s.bornFrame)return true;
+        if(!StartNativeSourceLostMachine41(z))return Fail(r,"Actual LostMachine deferred Start failed.");
+        if(!Refresh(r))return true;if(!Input(r,i))return false;
+    }
     if(r.kind==250&&!NativePortalBalloon250Started41(z))
     {
         if(i.frame<=s.bornFrame)return true; // Real child fake is written before its next-frame Start.

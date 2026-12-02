@@ -421,6 +421,22 @@
       "sourceFieldsSha256": "62e7a1c8c78aa31ba983ff76f4729c10b713290260ab93768e8c4ca1637e44a9"
     },
     {
+      "id": 52,
+      "name": "Chronoporter Zombie",
+      "introduce": "<align=left><color=black>What exactly is behind the portal held by the Chronoporter Zombie? No zombie really knows — nor do they care to find out. But when their old pals start crawling out one after another, they're more than happy to step up and ask if there's any fresh brains inside.</color>",
+      "info": "A force beyond time and space, drawn from the edges of reality itself.\n\n<color=black>Damage: </color><color=#4B0082>20/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>270 + 200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Fires chrono peas at your defense. Every 6s, randomly summons a regular, Conehead, Buckethead, or Screen Door zombie from the portal. Drops a Chrono Core upon death.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "63c5dcc93c23d85f160710b8ce8d570bba5f0110d96c8bdf30e92dc1c411a89d"
+    },
+    {
+      "id": 54,
+      "name": "Dummy Zombie",
+      "introduce": "<align=left><color=black>I cannot die.</color>",
+      "info": "Literally testing dummy.\n\n<color=black>Toughness: </color><color=#4B0082>10000 (Invincible)</color>\n<color=black>Traits: </color><color=#4B0082>Shows last received damage, received damage dps and total received damage.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ab287d807f5b178976deec8a053d4a772e59fbaf184a004d922da62b9a09e584"
+    },
+    {
       "id": 55,
       "name": "Frost Legion Blockhead",
       "info": "A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>500 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
@@ -531,6 +547,22 @@
       "introduce": "<align=left><color=black>What would you rather fight? 10 Zombie-sized Chicken or 100 Chicken-sized Zombies? Well, fret not if you don't know, they are now coming at you together!</color>",
       "cost": "",
       "sourceFieldsSha256": "6a6af33f2d8753e7aee4497d248fab86bc3b600aaeef6fdb190fb79600f6296b"
+    },
+    {
+      "id": 69,
+      "name": "Zombie Horseman",
+      "introduce": "<align=left><color=black>Peter loved reading knight stories as a child. When he grew up, he joined Dr. Edgar's cavalry, bravely charging across the battlefield. Nothing could stop him — not lacking armor, not fearing pain, not even carrying a burden on his back. Yes, Peter is a Zombie Horse.</color>",
+      "info": "Rides a warhorse to charge at plants.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Movement Speed: </color><color=#4B0082>Extremely Fast</color>\n<color=black>Traits: </color><color=#4B0082>Immune to knockback. Tramples and crushes the first plant on collision. Pauses for about 3s to recover afterwards before charging again.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0c44949fd400bbfc74a15d02169e6418e3372a4b8a66366a51358d2c150fa212"
+    },
+    {
+      "id": 70,
+      "name": "Knight Captain Zombie",
+      "introduce": "<align=left><color=black>Jed and his horse Spiky are superstars in the Seven Undercontinents Zombie Football League. With Spiky's speed and Football launchers he bought at high prices from plants, they sweep through the field. Even though this is a serious foul, and the projectiles aren't even footballs, no one cares as long as he targets the few referees who actually understand football first.</color>",
+      "info": "Calls reinforcements and goes berserk when his horse dies. \n\n<color=black>Damage: </color><color=#4B0082>80×4/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>1800 (self) + 1400 (horse, Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Only appears in flag waves, immune to knockback.\n<color=black>•</color> Summons a Zombie Horseman in every lane when body HP drops to 50%.\n<color=black>•</color> While alive, provides a 66% damage reduction to the summoned Horsemen.\n<color=black>•</color> The horse can trample plants and protects the rider like Type 2 Armor.\n<color=black>•</color> If the horse dies first, the Captain dismounts as a Giga Buckshot Commando, and starts to fire Iron peas every 0.1s. If the Knight Captain dies while mounted, drops a Football Helmet.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "78214ec1c393a2751f42d49d25746d90376a3558df5ecd3ed02da8a0a8eb63ef"
     },
     {
       "id": 72,
@@ -677,6 +709,27 @@
       "sourceFieldsSha256": "fe7c867a04e97de289a44de5f4c1a4aabfb65da7e63f1ad09aab809cb1f4a3d3"
     },
     {
+      "id": 92,
+      "name": "Lost Automaton",
+      "introduce": "<align=left><color=black>\"Beep beep... boop... beep beep.\" The lost machines of an ancient civilization still patrol this land, guarding the slumber of a long-forgotten age. Look, here they come.</color>",
+      "info": "An automaton designed to explore during blizzards.\n\n<color=black>Toughness: </color>500\n<color=black>Damage: </color><color=#4B0082>50 (Non-bite)</color>\n<color=black>Movement Speed: </color>Slow\n<color=black>Traits: </color><color=#4B0082> Immune to Chill. When affected by a Blizzard effect, fully restores its HP and gains a block of ice with 370 HP, or upgrades the existing ice into Packed Ice with 1100 HP. Both Ice and Packed Ice are Type I armor.</color>",
+      "sourceFieldsSha256": "db1e44b6214fd4062dc7532964148115d6ec140725082b6248941f311201db3a"
+    },
+    {
+      "id": 93,
+      "name": "Force Shield Automaton",
+      "introduce": "<align=left><color=black>Maintaining a force shield requires more power than most other automatons, so the Force Shield Automaton has a slightly larger charging chamber. Furlings can often be found playing and tumbling around inside.</color>",
+      "info": "The green signal marks its sturdy barrier.\n\n<color=black>Toughness: </color>500 + 500 (Type 2)\n<color=black>Damage: </color><color=#4B0082>50 (Non-bite)</color>\n<color=black>Movement Speed: </color>Slow\n<color=black>Traits: </color><color=#4B0082> Inherits the traits of Lost Automaton. Its force shield provides 400 DR Value and makes the Automaton itself immune to damage. It has a green signal. When the signal is countered, it is stunned for 4s and loses its force shield.</color>",
+      "sourceFieldsSha256": "9690cbf4159928637b538eb1c0ed509ceb3479b3055034e79dfc6f118249497e"
+    },
+    {
+      "id": 94,
+      "name": "Vibroblade Automaton",
+      "introduce": "<align=left><color=black>It detected an unusual sound in the distance. A red glow lit up within its remaining programs, and slashing was the only instinct it had left.</color>",
+      "info": "The red signal marks its powerful vibroblade.\n\n<color=black>Toughness: </color>500 + 500 (Type 2)\n<color=black>Damage: </color><color=#4B0082>400 (Non-bite)</color>\n<color=black>Movement Speed: </color>Slow\n<color=black>Traits: </color><color=#4B0082> Inherits the traits of Lost Automaton. Its force shield provides 400 DR Value and makes the Automaton itself immune to damage. It has a red signal. When the signal is countered, it is stunned for 4s and loses its vibroblade.</color>",
+      "sourceFieldsSha256": "198376f828c88a5438e7d318f3c24167abf7417d72fee8daea47450edf5bf82d"
+    },
+    {
       "id": 95,
       "name": "Penguin Automaton",
       "info": "The red signal marks its ability to glide across terrain without obstruction.\n\n<color=black>Toughness: </color>1350\n<color=black>Damage: </color><color=#4B0082>100 (Non-bite)</color>\n<color=black>Movement Speed: </color>Medium, fast when sliding\n<color=black>Traits: </color><color=#4B0082> Immune to Chill. Enters the field while gliding. Successfully crushing a plant immediately causes a Blizzard effect to appear on the field. It has a red signal. When the signal is countered, it stops gliding and is stunned for 4s.</color>",
@@ -707,6 +760,13 @@
       "introduce": "<align=left><color=black>Snowbeaks were once thought to be extinct, until a population was discovered living in the tundra. The discovery baffled researchers, who had no idea how the dodo's descendants had survived in such an inhospitable environment. It was eventually found that this unusual branch of dodo bird had somehow evolved the ability to photosynthesise, using its tail to absorb and store sunlight. Professor Cherryz was particularly fascinated by the discovery, though he still hasn't quite gotten over being fooled by their supposed extinction.</color>",
       "cost": "",
       "sourceFieldsSha256": "e79da7cded546caf469974ead3b9ac23abc0b53b766073194dad43bcf09c2784"
+    },
+    {
+      "id": 99,
+      "name": "Turrethead Automaton",
+      "introduce": "<align=left><color=black>Once a supervisor of ancient intelligent machines, it was commonly used to identify and eliminate other automata that had malfunctioned. This mark-and-clear procedure was highly reliable hundreds of years ago, and it remains remarkably effective when used against other targets today.</color>",
+      "info": "A red signal marks its shooting ability.\n\n<color=black>Toughness: </color>500\n<color=black>Damage: </color><color=#4B0082>50 (Non-bite)</color>\n<color=black>Movement Speed: </color>Slow\n<color=black>Traits: </color><color=#4B0082> Inherits the traits of Lost Automaton. Fires Snowballs at plants that freeze plants. Every third projectile becomes a Red Signal Projectile with 2× Attack that cannot be reflected by Umbrella Rind/Aegis Umbrella (can be reflected by Shield-shrooms), but does not freeze plants. It has a red signal. When the signal is countered, it is stunned for 4s and loses its shooting ability.</color>\n<color=red>*Reflected Signal Projectiles can counter signals of the same color in a 3×3 area.</color>",
+      "sourceFieldsSha256": "f08723968907ff0fc7cca315eb553728f9cc9959c618dc280c35780cf5e9c59d"
     },
     {
       "id": 100,
@@ -949,6 +1009,14 @@
       "sourceFieldsSha256": "cc73546ac26b8e85b4e914dfd3aa00772ab70aa84a42172ec94fc7668f462ed3"
     },
     {
+      "id": 132,
+      "name": "Bedrock Tall-nut Yeti",
+      "introduce": "<align=left><color=black>Bedrock Tall-nut Yeti deeply regrets his curiosity back then. He only put this Tall-Nut on his head for fun, but it became impossible to remove. Now he can only see the world through the Tall-Nut forever. As if that wasn't bad enough, this Tall-Nut's eyes are closed.</color>",
+      "info": "Wanders across the battlefield with absolute defense, leaving behind a gift when it departs.\n\n<color=black>Toughness: </color><color=#4B0082>160000</color>\n<color=black>Traits: </color><color=#4B0082>Immune to damage. Runs away after being on the field for a period of time, and immediately flees on reaching the left half of the lawn. When hypnotized, damage ×10, health is reduced to 1%, and loses invincibility. Upon death, has a 75% chance to drop a Plant Giftbox; otherwise drops an Imitater.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "c4e9f7c7d8167ffdcff246e630dd9d5103b040618cde84e832471b9a4e959adf"
+    },
+    {
       "id": 133,
       "name": "Nyan Squash Zombie",
       "info": "Summons Squash Zombies based on the number of plants crushed.\n\n<color=black>Toughness: </color><color=#4B0082>1500</color>\n<color=black>Traits: </color><color=#4B0082>When she encounters a plant, her head detaches from her body and crushes all non-flying plants in the tile. She then summons Squash Zombies in that tile equal to the number of Plants there (up to 3) and dies. If there are 3 or more Plants, she also summons one Spicy Squash Zombie. If she fails to squash any plant, she revives at full HP.</color>",
@@ -1141,6 +1209,14 @@
       "sourceFieldsSha256": "e22f461ab39ac3d76057a650e67fcc79412aba2e52525564e330c04c7ce3b17d"
     },
     {
+      "id": 223,
+      "name": "Professor Cherryz",
+      "introduce": "<align=left><color=black>As Dr. Edgar's mentor, the esteemed Prof. Cherryz exudes an air of refined calm and grace in his speech. But he is obsessed with the studying of scientific artifacts, especially explosives; rumor has it that Cherrizilla was originally his creation...</color>",
+      "info": "A scholar who calmly reads the newspaper, but when provoked, he teaches you a lesson with a swarm of cherry-picked students.\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>6000 + 15000 (Type 1) + 3000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knock-backs.\n<color=black>•</color> Invulnerable until his newspaper is destroyed. Upon losing it, he briefly becomes invincible and converts up to 30 zombies (including hypnotized ones) into enraged Gatling Cherry Newspaper Zombie. During this process, he can convert up to 30 zombies that have left the battlefield, and Explosive Cherries that hit plants also trigger a cross-shaped explosion dealing 300 physical damage. He then fires a cherry barrage, catapulting cherries to the last column while accelerating forward. He cannot convert vehicles, flying zombies, aquatic zombies, giant zombies, mini-bosses, bosses or Gatling Doom Newspaper Zombies.\n<color=black>•</color> Stops only upon encountering Spikeweed, which instantly destroys his newspaper.\nProfessor Cherryz has the following 2 skills:</color>\n<color=#A86A44>Enlightenment: </color><color=#4B0082>Converts zombies into enraged Gatling Cherry Newspaper Zombies (in Evolved Modes, Gatling Cherry Doctor Zombies).</color>\n<color=#A86A44>Backup: </color><color=#4B0082>Carries 1 spare newspaper. When his HP falls below 50%, he takes out the newspaper and resets his state. In Purgatory or Cursed difficulty in Odyssey Survival Mode, he carries 1 additional spare newspaper for each of [Breakthrough] and [Absolute Immunity] modifiers that was not selected.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "34c35e977ae0909a0d14f9f44794f08d64e0b7fe39b01366f83d87283ee9987d"
+    },
+    {
       "id": 224,
       "name": "Queen Jill-in-the-Box",
       "info": "Queen Jill-in-the-Box is very keen on creating \"explosive scenes.\"\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to being hypnotized or devoured.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Explodes on death, dealing physical damage.\n<color=black>•</color> Emerges from her box at regular intervals, causing one of the following effects at random:\n1. Summons Clown-in-the-Box zombies on every tile of the fifth column and each column to its right.\n2. Same but summons Clown-on-the-Pogo Zombies instead.\n3. Releases an explosion in her column, dealing physical damage.</color>",
@@ -1165,6 +1241,22 @@
       "sourceFieldsSha256": "92a151135881675e05dd15e1a67c2dd2f48581859814fbc76da0dfb98d60a95e"
     },
     {
+      "id": 232,
+      "name": "Phantom Archduke",
+      "introduce": "<align=left><color=black>\"He has returned!\" cry the zombies in awe. \"He has returned!\" panic the plants. Meanwhile, Dr. Zomboss tinkers proudly with his hologram projector, confident it will shine in the zombie war of vengeance.</color>",
+      "info": "An army of holograms that tear through defenses despite being mere projections.\n\n<color=black>Toughness: </color><color=#4B0082>15000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to chill, freeze, stun, and knockback. Ignores plants while charging left, dealing 1000 damage to all plants it passes through and instantly defeating all hypnotized zombies.\n<color=black>•</color> Does not trigger Lawn-mowers or game overs.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "c89f856d17898eac434ebd3ad0f110f8a916b40164d0b421705f23a76d19532a"
+    },
+    {
+      "id": 236,
+      "name": "Frost Legion Frayer Disc",
+      "introduce": "<align=left><color=black>This new model of the Freezer Disc is equipped with an advanced anti-gravity emitter and plant sensor that allows full autonomous flight and combat. Its pilot doesn't even need to operate it, or stay awake. So why keep a pilot at all? \"Some zombies are too stupid to do anything else,\" Dr. Edgar Zomboss said, as he welded the cockpit shut.</color>",
+      "info": "Equipped with two classic sci-fi weapons.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Every 2s, locks onto the nearest plant within a 2.5-tile radius and fires a Dissolver Beam, dealing 300 damage, prioritizing non-pumpkin, non-pot, non-flying plants.\n<color=black>•</color> When close to a plant, hovers directly above it and unleashes a Siphon Drainer that deals 10 damage every 0.02s to all plants on that tile. If hypnotized, the damage becomes healing instead with equal the amount.\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Dissolver Beams now target the farthest plant within range\n2. Siphon Drainer's range: 1 Tile → 3×3 Area</color>",
+      "cost": "",
+      "sourceFieldsSha256": "0a2bc31b08f2fd6e7649eaa132cfccc70077aedb861872baee57c85a987cb87d"
+    },
+    {
       "id": 239,
       "name": "Clown-on-the-Jetski",
       "info": "Uses a modified pogo stick to jetski across water lanes, rushing at plants and littering a cluster of Jack-in-the-Boxes.\n\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Very fast. When stopped by a plant, dies instantly and litters bombs that detonate like Jack-in-the-Boxes within a 3.5-tile radius, for a total of (plants hit × map lanes) bombs, each dealing 500 damage.\n<color=black>•</color> Always triggers a Jack-in-the-Box explosion on death.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Bomb damage +500\n2. Bomb damage +500</color>",
@@ -1181,12 +1273,44 @@
       "sourceFieldsSha256": "00e01576ec5506c16b6a6b97d1847808e095f170e1572ce051a861ec94d87863"
     },
     {
+      "id": 245,
+      "name": "D.A.M.P. Disc",
+      "introduce": "<align=left><color=black>This modified Frost Legion Frayer Disc; titled the \"Damage Absorption Mitigation Platform\" Disc (or D.A.M.P. Disc for short), has been significantly improved in terms of its toughness, strength, durability, and eco-friendliness. Dr. Edgar Zomboss has called it his greatest technological advancement of the past week. 'I've eliminated all the flaws of the old model,' he said, 'including the pilot.'</color>",
+      "info": "Emits a magnetic field to block plant damage absorption and bolden the resilience of zombies underneath it.\n\n<color=black>Toughness: </color><color=#4B0082>4500</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Plants beneath it cannot have their damage absorbed for 1 second.\n<color=black>•</color> Zombies that were previously under the D.A.M.P. Disc gain +100 DR value (unstackable).</color>",
+      "cost": "",
+      "sourceFieldsSha256": "60314a5e2859dfea37273cc0364faa87832a084745038c06388e11819d66130e"
+    },
+    {
       "id": 248,
       "name": "Obsidian Tall-nut Iceclaw",
       "info": "Possesses sharp obsidian iceclaws that deal tremendous damage.\n\n<color=black>Damage: </color><color=#4B0082>1000\n<color=black>Toughness: </color>720 + 4400 (Type 1)\n<color=black>Movement Speed: </color>Medium\n<color=black>Traits: </color>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
       "introduce": "<align=left><color=black>Obsidian Tall-nut Iceclaw Zombie loves to meditate. He likes to find a quiet place to sit down, gently stroking his weathered obsidian head with his claws, producing a pleasing rustling sound. He lets his thoughts drift with time, only to gather again at some moment, pulling him back to reality. Looking at the obsidian powder he scraped off, he can't help but exclaim: \"Wow, I'm so cool I'm literally flaking!\"</color>",
       "cost": "",
       "sourceFieldsSha256": "0d00b0883ec645bd81b77f26a763886254b51e643b2974b94d4994defdd556a9"
+    },
+    {
+      "id": 250,
+      "name": "Astronut-copter Zombie",
+      "introduce": "<align=left><color=black>After being flattened and blown round countless times by spacetime turbulence, Astro Bucknut-copter Zombie finally brought back another version of himself from an alternate dimension. \"Excuse me, why would you rather bring your alternate self here instead of going to the alternate dimension to eat brains?\" Well now, this parallel version of him is helping by drawing fire away from him. He can eat more brains this way!</color>",
+      "info": "Summons an alternate self to step forward and draw fire, while he himself sneaks in the air to wreak havoc.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 6000 (Type 1)\n<color=black>Movement Speed: </color>Slow; Alternate Self is Fast\n<color=black>Traits: </color>Spawns a spacetime alternate self in its lane upon entering the field\n<color=black>Main Body: </color>\n<color=black>•</color> Immune to Blover effects.\n<color=black>•</color> While in the air, reduces the attack power of plants in a 3x3 area by 90%.\n<color=black>•</color> When shot down, randomly teleports within a 3x3 area and gains a Type 1 armor with 2000 Toughness.\n<color=black>Alternate Self: </color>\n<color=black>•</color> Immune to damage, movement speed ×3.\n<color=black>•</color> Disappears immediately when shot down, blown away, or moved to the second column from the left of the map.\n<color=black>Weakness: </color>Thorn-nut, Umbrella Thorn, Obsidian Tall-nut</color>",
+      "cost": "",
+      "sourceFieldsSha256": "db0a00ce5d2fd968ad1d9bf33ca114454f93c3391f7dff8bc42974542ad28747"
+    },
+    {
+      "id": 251,
+      "name": "Black Knight Zombie",
+      "introduce": "<align=left><color=black>\"This is unfair! Football is a contact sport! Am I really being penalized just for tackling too hard?\" Black Knight Zombie grumbled indignantly. \"Oh, certainly not. It was your horse that committed the foul; you may continue to participate in the match.\"</color>",
+      "info": "Charges at plants riding a cursed steed in iron armor.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 6000 (Type 2)\n<color=black>Movement Speed: </color>Medium Fast; Extremely Fast when Charging\n<color=black>Traits:</color>\n<color=black>•</color> Immune to knockback.\n<color=black>•</color> Rides a steed that crushes plants.\n<color=black>•</color> Enters by charging; upon hitting a plant, applies [0.05 × (Plant HP + Toughness) / 2] curse stacks to that plant. Then advances steadily, applying [0.01 × (Plant HP + Toughness) / 2] curse stacks when crushing.\n<color=black>•</color> When the steed is defeated, dismounts, fully restores HP, and transforms into a Giga Football Zombie.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Charging now applies curse stacks to plants in a 3×3 area\n2. All crushing zombies now receive only half the knockback from anti-crush plants</color>",
+      "cost": "",
+      "sourceFieldsSha256": "bd246f779a9dab04b9d09153e100e2cde986e82a5ed0892ed7b8166730a6c484"
+    },
+    {
+      "id": 252,
+      "name": "Buckshot Knight Captain",
+      "introduce": "<align=left><color=black>Equipped with a powerful, long-range Gatling gun, and clad in tough football gear for himself and his mount, Buckshot Knight Captain Zombie bought his knighthood with three brain combo meals. Using his flag to command and coordinate with his comrades, he is fully armed from body to name. \"Perhaps we should give him a simpler name, like Tank,\" Dr. Zomboss remarked.</color>",
+      "info": "Advances steadily riding a cursed steed in iron armor, summoning his subordinates to attack when the situation turns unfavorable.\n\n<color=black>Damage: </color><color=#4B0082>80x6/1.5s\n<color=black>Toughness: </color>4500 + 9000 (Type 2)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits:</color>\n<color=black>•</color> Immune to knockback.\n<color=black>•</color> Rides a steed that crushes plants.\n<color=black>•</color> When crushing, applies [0.01 × (Plant HP + Toughness) / 2] curse stacks. When base HP falls below 50%, summons a column of Black Knight Zombies. When the steed is defeated, dismounts, fully restores HP, and transforms into a Buckshot Commando Zombie.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f9985b229a71320eaaef7abb133a30d2ca4edf082482fe44ba92c5ffb69046e2"
     },
     {
       "id": 253,
@@ -1485,6 +1609,30 @@
       "sourceFieldsSha256": "126db9985d4cad50c75cbe50cea3495405a23e12f57309b9390036de8132b5a6"
     },
     {
+      "id": 330,
+      "name": "Restless Wraith",
+      "introduce": "<align=left><color=black>Born into poverty, I was fortunate to be sponsored by a wealthy patron and gained an education. I later served as an upright official, speaking frankly at court. People said the Emperor was a tyrant, yet though he ignored my counsel, he never punished me. Only later did I learn: the Emperor was deaf.</color>",
+      "info": "A reanimated spirit that explodes upon death, harming all green life in its wake.\n\n<color=black>Damage: </color><color=#4B0082>250 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> When killed by damage, deals 125 damage to all plants in a 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "1da166bbddf9f020cee745d70c843c78c0370a3e39166ffa3c08772ac95a5d6a"
+    },
+    {
+      "id": 331,
+      "name": "Immortal Wraith",
+      "introduce": "<align=left><color=black>The night wraith soared, scattering all allies. Two plants stood in its path. Enraged, it struck — one fell, and the other tried to resist. The wraith burst forward, piercing both, and finished them off with brutal strikes. Brave they were, but both perished in an instant. What more could they do? Laughable.</color>",
+      "info": "A phantasmal spectre that cuts through barriers with ghostly force.\n\n<color=black>Damage: </color><color=#4B0082>500 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 2 Evolved Zombie.\n<color=black>•</color> Every 4-8 seconds, dashes forward for up to 2 tiles, ignoring plants and dealing damage.\n<color=black>•</color> When killed by damage, deals 250 damage to all plants in a 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5dad38fcd3ce0ea47a258a44ad7ec72ff43bb504a544de8bc5d025ff1eaf6e63"
+    },
+    {
+      "id": 332,
+      "name": "Eternal Wraith",
+      "introduce": "<align=left><color=black>Li Chi-hsing, a native of Fengdu, once said as a boy, \"I can see a jade seal there — it belongs to my family.\" Everyone laughed. At 24, amid famine, he rose in rebellion and declared himself king of Fengdu. When he received the jade seal, it scorched his face. The next year brought another famine. He was ousted, barely escaping with his life. His tongue wounded by the seal, when asked his name, he could only mumble: \"I'm Li..ch..\"</color>",
+      "info": "A wraith that phases through plants and strikes with imperial wrath.\n\n<color=black>Damage: </color><color=#4B0082>300/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> On the right side of the lawn, every 4-8 seconds, phases through up to 4 tiles ignoring plants, reaching as far into the row as possible and dealing damage along the way. If no bypassable plants are present, dashes forward 1 tile instead.\n<color=black>•</color> On the left side, attempting to phase disables this skill.\n<color=black>•</color> When killed by damage, deals 500 damage to all plants in a 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ebf2adc0716d777e2ae1d1f52159bfcf2aed48e7cf8a803abed77e8d5b0f85c5"
+    },
+    {
       "id": 333,
       "name": "Trident Light Hwacha",
       "info": "Unleashes a small wave of tridents.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> Attacks by firing 4 tridents at once, can reload and fire again once, then resumes moving forward and crushing plants. Tridents land 5-7 tiles ahead.</color>",
@@ -1531,126 +1679,6 @@
       "introduce": "<align=left><color=black>Crimson Elephant lets out an enraged roar and stomps the ground with all four feet, shaking the earth itself. After escaping the laboratory years ago, it not only rejoined the Giga Football forces, but grew into an elite war elephant and was equipped with specialized heavy armor. Yet the cactus spine it stepped on during that chaotic escape is still stuck in its foot to this day.</color>",
       "cost": "",
       "sourceFieldsSha256": "66025e137e9d0c7b23e068b6faef13ed980967d915edb55cc72ed29569c6e39d"
-    },
-    {
-      "id": 245,
-      "name": "D.A.M.P. Disc",
-      "introduce": "<align=left><color=black>This modified Frost Legion Frayer Disc; titled the \"Damage Absorption Mitigation Platform\" Disc (or D.A.M.P. Disc for short), has been significantly improved in terms of its toughness, strength, durability, and eco-friendliness. Dr. Edgar Zomboss has called it his greatest technological advancement of the past week. 'I've eliminated all the flaws of the old model,' he said, 'including the pilot.'</color>",
-      "info": "Emits a magnetic field to block plant damage absorption and bolden the resilience of zombies underneath it.\n\n<color=black>Toughness: </color><color=#4B0082>4500</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Plants beneath it cannot have their damage absorbed for 1 second.\n<color=black>•</color> Zombies that were previously under the D.A.M.P. Disc gain +100 DR value (unstackable).</color>",
-      "cost": "",
-      "sourceFieldsSha256": "60314a5e2859dfea37273cc0364faa87832a084745038c06388e11819d66130e"
-    },
-    {
-      "id": 236,
-      "name": "Frost Legion Frayer Disc",
-      "introduce": "<align=left><color=black>This new model of the Freezer Disc is equipped with an advanced anti-gravity emitter and plant sensor that allows full autonomous flight and combat. Its pilot doesn't even need to operate it, or stay awake. So why keep a pilot at all? \"Some zombies are too stupid to do anything else,\" Dr. Edgar Zomboss said, as he welded the cockpit shut.</color>",
-      "info": "Equipped with two classic sci-fi weapons.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Every 2s, locks onto the nearest plant within a 2.5-tile radius and fires a Dissolver Beam, dealing 300 damage, prioritizing non-pumpkin, non-pot, non-flying plants.\n<color=black>•</color> When close to a plant, hovers directly above it and unleashes a Siphon Drainer that deals 10 damage every 0.02s to all plants on that tile. If hypnotized, the damage becomes healing instead with equal the amount.\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Dissolver Beams now target the farthest plant within range\n2. Siphon Drainer's range: 1 Tile → 3×3 Area</color>",
-      "cost": "",
-      "sourceFieldsSha256": "0a2bc31b08f2fd6e7649eaa132cfccc70077aedb861872baee57c85a987cb87d"
-    },
-    {
-      "id": 330,
-      "name": "Restless Wraith",
-      "introduce": "<align=left><color=black>Born into poverty, I was fortunate to be sponsored by a wealthy patron and gained an education. I later served as an upright official, speaking frankly at court. People said the Emperor was a tyrant, yet though he ignored my counsel, he never punished me. Only later did I learn: the Emperor was deaf.</color>",
-      "info": "A reanimated spirit that explodes upon death, harming all green life in its wake.\n\n<color=black>Damage: </color><color=#4B0082>250 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> When killed by damage, deals 125 damage to all plants in a 3×3 area.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "1da166bbddf9f020cee745d70c843c78c0370a3e39166ffa3c08772ac95a5d6a"
-    },
-    {
-      "id": 331,
-      "name": "Immortal Wraith",
-      "introduce": "<align=left><color=black>The night wraith soared, scattering all allies. Two plants stood in its path. Enraged, it struck — one fell, and the other tried to resist. The wraith burst forward, piercing both, and finished them off with brutal strikes. Brave they were, but both perished in an instant. What more could they do? Laughable.</color>",
-      "info": "A phantasmal spectre that cuts through barriers with ghostly force.\n\n<color=black>Damage: </color><color=#4B0082>500 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 2 Evolved Zombie.\n<color=black>•</color> Every 4-8 seconds, dashes forward for up to 2 tiles, ignoring plants and dealing damage.\n<color=black>•</color> When killed by damage, deals 250 damage to all plants in a 3×3 area.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "5dad38fcd3ce0ea47a258a44ad7ec72ff43bb504a544de8bc5d025ff1eaf6e63"
-    },
-    {
-      "id": 332,
-      "name": "Eternal Wraith",
-      "introduce": "<align=left><color=black>Li Chi-hsing, a native of Fengdu, once said as a boy, \"I can see a jade seal there — it belongs to my family.\" Everyone laughed. At 24, amid famine, he rose in rebellion and declared himself king of Fengdu. When he received the jade seal, it scorched his face. The next year brought another famine. He was ousted, barely escaping with his life. His tongue wounded by the seal, when asked his name, he could only mumble: \"I'm Li..ch..\"</color>",
-      "info": "A wraith that phases through plants and strikes with imperial wrath.\n\n<color=black>Damage: </color><color=#4B0082>300/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> On the right side of the lawn, every 4-8 seconds, phases through up to 4 tiles ignoring plants, reaching as far into the row as possible and dealing damage along the way. If no bypassable plants are present, dashes forward 1 tile instead.\n<color=black>•</color> On the left side, attempting to phase disables this skill.\n<color=black>•</color> When killed by damage, deals 500 damage to all plants in a 3×3 area.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "ebf2adc0716d777e2ae1d1f52159bfcf2aed48e7cf8a803abed77e8d5b0f85c5"
-    },
-    {
-      "id": 132,
-      "name": "Bedrock Tall-nut Yeti",
-      "introduce": "<align=left><color=black>Bedrock Tall-nut Yeti deeply regrets his curiosity back then. He only put this Tall-Nut on his head for fun, but it became impossible to remove. Now he can only see the world through the Tall-Nut forever. As if that wasn't bad enough, this Tall-Nut's eyes are closed.</color>",
-      "info": "Wanders across the battlefield with absolute defense, leaving behind a gift when it departs.\n\n<color=black>Toughness: </color><color=#4B0082>160000</color>\n<color=black>Traits: </color><color=#4B0082>Immune to damage. Runs away after being on the field for a period of time, and immediately flees on reaching the left half of the lawn. When hypnotized, damage ×10, health is reduced to 1%, and loses invincibility. Upon death, has a 75% chance to drop a Plant Giftbox; otherwise drops an Imitater.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "c4e9f7c7d8167ffdcff246e630dd9d5103b040618cde84e832471b9a4e959adf"
-    },
-    {
-      "id": 223,
-      "name": "Professor Cherryz",
-      "introduce": "<align=left><color=black>As Dr. Edgar's mentor, the esteemed Prof. Cherryz exudes an air of refined calm and grace in his speech. But he is obsessed with the studying of scientific artifacts, especially explosives; rumor has it that Cherrizilla was originally his creation...</color>",
-      "info": "A scholar who calmly reads the newspaper, but when provoked, he teaches you a lesson with a swarm of cherry-picked students.\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>6000 + 15000 (Type 1) + 3000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knock-backs.\n<color=black>•</color> Invulnerable until his newspaper is destroyed. Upon losing it, he briefly becomes invincible and converts up to 30 zombies (including hypnotized ones) into enraged Gatling Cherry Newspaper Zombie. During this process, he can convert up to 30 zombies that have left the battlefield, and Explosive Cherries that hit plants also trigger a cross-shaped explosion dealing 300 physical damage. He then fires a cherry barrage, catapulting cherries to the last column while accelerating forward. He cannot convert vehicles, flying zombies, aquatic zombies, giant zombies, mini-bosses, bosses or Gatling Doom Newspaper Zombies.\n<color=black>•</color> Stops only upon encountering Spikeweed, which instantly destroys his newspaper.\nProfessor Cherryz has the following 2 skills:</color>\n<color=#A86A44>Enlightenment: </color><color=#4B0082>Converts zombies into enraged Gatling Cherry Newspaper Zombies (in Evolved Modes, Gatling Cherry Doctor Zombies).</color>\n<color=#A86A44>Backup: </color><color=#4B0082>Carries 1 spare newspaper. When his HP falls below 50%, he takes out the newspaper and resets his state. In Purgatory or Cursed difficulty in Odyssey Survival Mode, he carries 1 additional spare newspaper for each of [Breakthrough] and [Absolute Immunity] modifiers that was not selected.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "34c35e977ae0909a0d14f9f44794f08d64e0b7fe39b01366f83d87283ee9987d"
-    },
-    {
-      "id": 54,
-      "name": "Dummy Zombie",
-      "introduce": "<align=left><color=black>I cannot die.</color>",
-      "info": "Literally testing dummy.\n\n<color=black>Toughness: </color><color=#4B0082>10000 (Invincible)</color>\n<color=black>Traits: </color><color=#4B0082>Shows last received damage, received damage dps and total received damage.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "ab287d807f5b178976deec8a053d4a772e59fbaf184a004d922da62b9a09e584"
-    },
-    {
-      "id": 52,
-      "name": "Chronoporter Zombie",
-      "introduce": "<align=left><color=black>What exactly is behind the portal held by the Chronoporter Zombie? No zombie really knows — nor do they care to find out. But when their old pals start crawling out one after another, they're more than happy to step up and ask if there's any fresh brains inside.</color>",
-      "info": "A force beyond time and space, drawn from the edges of reality itself.\n\n<color=black>Damage: </color><color=#4B0082>20/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>270 + 200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>Fires chrono peas at your defense. Every 6s, randomly summons a regular, Conehead, Buckethead, or Screen Door zombie from the portal. Drops a Chrono Core upon death.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "63c5dcc93c23d85f160710b8ce8d570bba5f0110d96c8bdf30e92dc1c411a89d"
-    },
-    {
-      "id": 250,
-      "name": "Astronut-copter Zombie",
-      "introduce": "<align=left><color=black>After being flattened and blown round countless times by spacetime turbulence, Astro Bucknut-copter Zombie finally brought back another version of himself from an alternate dimension. \"Excuse me, why would you rather bring your alternate self here instead of going to the alternate dimension to eat brains?\" Well now, this parallel version of him is helping by drawing fire away from him. He can eat more brains this way!</color>",
-      "info": "Summons an alternate self to step forward and draw fire, while he himself sneaks in the air to wreak havoc.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 6000 (Type 1)\n<color=black>Movement Speed: </color>Slow; Alternate Self is Fast\n<color=black>Traits: </color>Spawns a spacetime alternate self in its lane upon entering the field\n<color=black>Main Body: </color>\n<color=black>•</color> Immune to Blover effects.\n<color=black>•</color> While in the air, reduces the attack power of plants in a 3x3 area by 90%.\n<color=black>•</color> When shot down, randomly teleports within a 3x3 area and gains a Type 1 armor with 2000 Toughness.\n<color=black>Alternate Self: </color>\n<color=black>•</color> Immune to damage, movement speed ×3.\n<color=black>•</color> Disappears immediately when shot down, blown away, or moved to the second column from the left of the map.\n<color=black>Weakness: </color>Thorn-nut, Umbrella Thorn, Obsidian Tall-nut</color>",
-      "cost": "",
-      "sourceFieldsSha256": "db0a00ce5d2fd968ad1d9bf33ca114454f93c3391f7dff8bc42974542ad28747"
-    },
-    {
-      "id": 69,
-      "name": "Zombie Horseman",
-      "introduce": "<align=left><color=black>Peter loved reading knight stories as a child. When he grew up, he joined Dr. Edgar's cavalry, bravely charging across the battlefield. Nothing could stop him — not lacking armor, not fearing pain, not even carrying a burden on his back. Yes, Peter is a Zombie Horse.</color>",
-      "info": "Rides a warhorse to charge at plants.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Movement Speed: </color><color=#4B0082>Extremely Fast</color>\n<color=black>Traits: </color><color=#4B0082>Immune to knockback. Tramples and crushes the first plant on collision. Pauses for about 3s to recover afterwards before charging again.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "0c44949fd400bbfc74a15d02169e6418e3372a4b8a66366a51358d2c150fa212"
-    },
-    {
-      "id": 232,
-      "name": "Phantom Archduke",
-      "introduce": "<align=left><color=black>\"He has returned!\" cry the zombies in awe. \"He has returned!\" panic the plants. Meanwhile, Dr. Zomboss tinkers proudly with his hologram projector, confident it will shine in the zombie war of vengeance.</color>",
-      "info": "An army of holograms that tear through defenses despite being mere projections.\n\n<color=black>Toughness: </color><color=#4B0082>15000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to chill, freeze, stun, and knockback. Ignores plants while charging left, dealing 1000 damage to all plants it passes through and instantly defeating all hypnotized zombies.\n<color=black>•</color> Does not trigger Lawn-mowers or game overs.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "c89f856d17898eac434ebd3ad0f110f8a916b40164d0b421705f23a76d19532a"
-    },
-    {
-      "id": 70,
-      "name": "Knight Captain Zombie",
-      "introduce": "<align=left><color=black>Jed and his horse Spiky are superstars in the Seven Undercontinents Zombie Football League. With Spiky's speed and Football launchers he bought at high prices from plants, they sweep through the field. Even though this is a serious foul, and the projectiles aren't even footballs, no one cares as long as he targets the few referees who actually understand football first.</color>",
-      "info": "Calls reinforcements and goes berserk when his horse dies. \n\n<color=black>Damage: </color><color=#4B0082>80×4/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>1800 (self) + 1400 (horse, Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Only appears in flag waves, immune to knockback.\n<color=black>•</color> Summons a Zombie Horseman in every lane when body HP drops to 50%.\n<color=black>•</color> While alive, provides a 66% damage reduction to the summoned Horsemen.\n<color=black>•</color> The horse can trample plants and protects the rider like Type 2 Armor.\n<color=black>•</color> If the horse dies first, the Captain dismounts as a Giga Buckshot Commando, and starts to fire Iron peas every 0.1s. If the Knight Captain dies while mounted, drops a Football Helmet.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "78214ec1c393a2751f42d49d25746d90376a3558df5ecd3ed02da8a0a8eb63ef"
-    },
-    {
-      "id": 251,
-      "name": "Black Knight Zombie",
-      "introduce": "<align=left><color=black>\"This is unfair! Football is a contact sport! Am I really being penalized just for tackling too hard?\" Black Knight Zombie grumbled indignantly. \"Oh, certainly not. It was your horse that committed the foul; you may continue to participate in the match.\"</color>",
-      "info": "Charges at plants riding a cursed steed in iron armor.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 6000 (Type 2)\n<color=black>Movement Speed: </color>Medium Fast; Extremely Fast when Charging\n<color=black>Traits:</color>\n<color=black>•</color> Immune to knockback.\n<color=black>•</color> Rides a steed that crushes plants.\n<color=black>•</color> Enters by charging; upon hitting a plant, applies [0.05 × (Plant HP + Toughness) / 2] curse stacks to that plant. Then advances steadily, applying [0.01 × (Plant HP + Toughness) / 2] curse stacks when crushing.\n<color=black>•</color> When the steed is defeated, dismounts, fully restores HP, and transforms into a Giga Football Zombie.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Charging now applies curse stacks to plants in a 3×3 area\n2. All crushing zombies now receive only half the knockback from anti-crush plants</color>",
-      "cost": "",
-      "sourceFieldsSha256": "bd246f779a9dab04b9d09153e100e2cde986e82a5ed0892ed7b8166730a6c484"
-    },
-    {
-      "id": 252,
-      "name": "Buckshot Knight Captain",
-      "introduce": "<align=left><color=black>Equipped with a powerful, long-range Gatling gun, and clad in tough football gear for himself and his mount, Buckshot Knight Captain Zombie bought his knighthood with three brain combo meals. Using his flag to command and coordinate with his comrades, he is fully armed from body to name. \"Perhaps we should give him a simpler name, like Tank,\" Dr. Zomboss remarked.</color>",
-      "info": "Advances steadily riding a cursed steed in iron armor, summoning his subordinates to attack when the situation turns unfavorable.\n\n<color=black>Damage: </color><color=#4B0082>80x6/1.5s\n<color=black>Toughness: </color>4500 + 9000 (Type 2)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits:</color>\n<color=black>•</color> Immune to knockback.\n<color=black>•</color> Rides a steed that crushes plants.\n<color=black>•</color> When crushing, applies [0.01 × (Plant HP + Toughness) / 2] curse stacks. When base HP falls below 50%, summons a column of Black Knight Zombies. When the steed is defeated, dismounts, fully restores HP, and transforms into a Buckshot Commando Zombie.</color>",
-      "cost": "",
-      "sourceFieldsSha256": "f9985b229a71320eaaef7abb133a30d2ca4edf082482fe44ba92c5ffb69046e2"
     }
   ]
 }

@@ -184,6 +184,10 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {61,"zombie-source41-61","Resources/zombies/_prefab/FootballDolphin.prefab","b50f800f505bbe93bfc751782c571b508f7d0a6e1f28f2f872bbd038c1ba6639",0,true},
     {134,"zombie-source41-134","Resources/zombies/_prefab/TallNutFootballDolphin.prefab","ff4f47bf63530fc9cf76d11083821384517d83f40ecf2f0a62338e94a4a20ba0",0,true},
     {50,"zombie-source41-50","Resources/zombies/_prefab/SnowShieldZombie.prefab","d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",0,true,true},
+    {92,"zombie-source41-92","Resources/zombies/_prefab/LostMachine.prefab","ad34160463baa94d41dd7923060a441386f4e6016e732f7d659c95c7d6aac143",0,true,false},
+    {93,"zombie-source41-93","Resources/zombies/_prefab/LostMachineII.prefab","6ba206a902787b430dcc8296b490e47053db9f27bf5eab85ee125c891acbb14e",0,true,false},
+    {94,"zombie-source41-94","Resources/zombies/_prefab/LostMachineIII.prefab","f08c6f9d8c0e6b1dceefcb14f689277e303851ac49437f6c75891bf3fce59147",0,true,false},
+    {99,"zombie-source41-99","Resources/zombies/_prefab/LostMachineIV.prefab","3be5412a33e3576de523af6444c1d6c42111d588762601fa112597ce61d439f4",0,true,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

@@ -91,7 +91,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if(data.sourceRevision41&&(SourceSpruce41Projectile(data.kind)||(data.kind==94&&data.sourceMovingWay41==14)||(data.kind==101&&data.sourceParentId41)))return data.sourceMovingWay41==12?MOTION_HOMING:(data.sourceMovingWay41==5||data.sourceMovingWay41==14)?MOTION_STAR:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==206)return data.specialType==1?MOTION_BACKWARDS:(data.specialType==3||data.specialType==4)?MOTION_THREEPEATER:MOTION_STRAIGHT;
     if(data.sourceRevision41&&(data.kind==246||data.kind==104||data.kind==243))return data.specialType==6?MOTION_HOMING:MOTION_STAR;
-    if(data.sourceRevision41&&(data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
+    if(data.sourceRevision41&&(data.kind==256||data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==101&&data.sourceMovingWay41==6)return MOTION_BACKWARDS;
     if(data.sourceRevision41&&data.kind==92)return MOTION_STRAIGHT;
     if(data.sourceRevision41&&SourceShooterGroup41Origin(data.sourceFromType41,data.kind))return data.sourceMovingWay41==5?MOTION_STAR:data.sourceMovingWay41==2?MOTION_THREEPEATER:MOTION_STRAIGHT;
@@ -252,6 +252,12 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
         auto shape=data;shape.sourceMovingWay41=0;
         return NativeProjectileMetadataValidCore(shape,type,NativeProjectileMetadataMotion(shape));
     }
+    if(data.sourceRevision41&&data.kind==256)return
+        FusionUsesSource41Zombie(99)&&NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&data.sourceFromType41==-1&&
+        !data.specialType&&!data.sourceBulletStatus41&&type==PROJECTILE_PEA&&
+        ((data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||(data.sourceMovingWay41==6&&motion==MOTION_BACKWARDS))&&
+        !data.sunOnHit&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&!data.effectVariant&&
+        data.sourceShootByZombie41&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&!data.sourceParentId41&&!data.sourceParentToken41;
     if(data.sourceRevision41&&data.kind==11&&data.sourceFromType41==-1)return
         (FusionUsesSource41Zombie(70)||FusionUsesSource41Zombie(251)||FusionUsesSource41Zombie(252))&&NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&
         !data.specialType&&!data.sourceBulletStatus41&&type==PROJECTILE_PEA&&
@@ -509,7 +515,7 @@ inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
     ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState* star=nullptr)
 {
     if(!NativeProjectileSource41FieldsValid(data))return false;
-    if(!star&&data.sourceRevision41&&(data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return !data.sourceCapturedAttack41&&!data.sourceUnmodifiedDamage369&&!data.sourceSteelAttack370&&!data.sourceSteelFactor370&&!data.sourceSteelHits370&&NativeProjectileMetadataValidCore(data,type,motion);
+    if(!star&&data.sourceRevision41&&(data.kind==256||data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return !data.sourceCapturedAttack41&&!data.sourceUnmodifiedDamage369&&!data.sourceSteelAttack370&&!data.sourceSteelFactor370&&!data.sourceSteelHits370&&NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==233)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&NativeSourceSnowBall41Metadata(data,type,motion))return true;
     if(!star&&NativeSourceSpruce41Metadata(data,type,motion))return true;

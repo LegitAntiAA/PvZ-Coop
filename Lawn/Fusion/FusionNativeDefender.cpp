@@ -16,6 +16,7 @@
 #include "FusionNativeDroppedCards269.h"
 #include "FusionNativeTravelBuff369.h"
 #include "FusionNativeShooterTiming.h"
+#include "FusionNativeShooterBatch.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeEffects269.h"
 #include "../Net/NetPresentation.h"
@@ -256,6 +257,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 }
 #include "FusionNativePumpkinExtra41.inc"
 #include "FusionNativeSourcePumpkin41.inc"
+#include "FusionSourcePeaPumpkin41.inc"
 #include "FusionSourcePumpkinAttack41.inc"
 #include "FusionNativePotExtra41.inc"
 #include "FusionNativeCherryPot41.inc"
@@ -308,6 +310,7 @@ void InitializeNativeDefender(Plant* plant)
         if(!FindFusionEquipmentProfile(profile->kind)||profile->kind==935)data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
+        if(profile->kind==1318&&!InitializeSourcePeaPumpkin41(plant)){plant->Die(255);return;}
         if(SourcePumpkinAttack41Kind(profile->kind)&&!InitializePumpkinAttack41(plant)){plant->Die(255);return;}
         if(profile->kind==1349){data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};plant->mPlantHealth=plant->mPlantMaxHealth/4;} // Own Awake setter then Start quarter-HP prefix.
         if(profile->kind==1413){data->sourceAttributeCount41=0;data->batchMode=0;data->shootSeconds=0;

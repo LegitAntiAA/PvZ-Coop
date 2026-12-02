@@ -12,6 +12,10 @@ struct NativeEternal41Contact
 };
 struct NativeNextZombie343State
 {
+    bool machineStarted41=false,machineListening41=false; // HOST ONLY actual Start and Event20 registration.
+    float machineArmor12_41=0,machineBreakSeconds41=0; // HOST ONLY prior key12 and UniTask elapsed seconds.
+    int machineArmorResetFrame41=-1,machineBreakFrame41=-1;uint8_t machineBreakPhase41=0;
+    int32_t machineShots99_41=0; // HOST ONLY actual unchecked attributeCount.
     bool horseSummoned41=false; // HOST ONLY actual SuperHorse.summoned one-shot (bodyHP<max/2).
     uint32_t horseCaptain69=0,horseCaptainToken69=0;uint16_t horseCaptainNet69=0; // HOST ONLY actual nullable SuperHorse object generation.
     uint32_t portalBalloonChild250=0,portalBalloonChildToken250=0;uint16_t portalBalloonChildNet250=0;

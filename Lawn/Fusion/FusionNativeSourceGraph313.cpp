@@ -242,6 +242,14 @@ bool PlayNativeSourceGraph313(Zombie* z,NativeSourceGraph313State& s,uint8_t lay
         return Enter(r,layer,i,offset,0)&&(!Refresh(r)||UpdateNativeSourceGraph313RatesMasked(r.z,*r.s,h,r.s->initializedLayerMask343));
     return false;
 }
+bool CrossFadeNativeSourceGraph313(Zombie*z,NativeSourceGraph313State&s,uint8_t layer,const char*name,float duration,const NativeSourceGraph313Hooks&h)
+{
+ if(!Host(z)||!Ready(h)||!s.initialized||s.failed||!name||layer>=3||!(s.initializedLayerMask343&(1u<<layer))||!std::isfinite(duration)||duration<0)return false;
+ const auto*g=Graph(z);if(!g)return false;auto r=Capture(z,s,h);
+ for(uint8_t i=0;i<g->stateCount;++i)if(FusionSourceGraph313OwnsState(*g,layer,i)&&std::strcmp(g->states[i].name,name)==0)
+  return Enter(r,layer,i,0,duration,true)&&(!Refresh(r)||UpdateNativeSourceGraph313RatesMasked(r.z,*r.s,h,r.s->initializedLayerMask343));
+ return false;
+}
 bool UpdateNativeSourceGraph313Rates(Zombie* z,const NativeSourceGraph313State& s,const NativeSourceGraph313Hooks& h)
 {return UpdateNativeSourceGraph313RatesMasked(z,s,h,0x7);}
 bool UpdateNativeSourceGraph313RatesMasked(Zombie* z,const NativeSourceGraph313State& s,const NativeSourceGraph313Hooks& h,uint8_t layerMask)

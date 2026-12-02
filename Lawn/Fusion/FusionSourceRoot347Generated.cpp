@@ -87,8 +87,20 @@ static const Key horse70_root1[]={{0.0,6.2666664,0.0,-2.4000006},{0.16666667,5.8
 static const Key horse251_root1[]={{0.0,6.2666664,0.0,-2.4000006},{0.16666667,5.8666663,-3.5999997,-3.5999994},{0.33333334,5.0666666,-4.2699995,-4.2699995},{0.5,4.443333,-4.1299996,-4.13},{0.6666667,3.6899998,-4.1099987,-4.1099997},{0.8333333,3.0733333,-3.8799999,-3.88},{1.0,2.3966665,-3.8399994,-3.8400006},{1.1666666,1.7933332,-2.9199996,-2.9199996},{1.3333334,1.4233333,-2.2199986,0.0}};
 static const Key horse251_root3[]={{0.0,19.166666,0.0,-7.996666},{1.0,11.17,-13.530298,0.0}};
 static const Key horse252_root1[]={{0.0,6.2666664,0.0,-2.4000006},{0.16666667,5.8666663,-3.5999997,-3.5999994},{0.33333334,5.0666666,-4.2699995,-4.2699995},{0.5,4.443333,-4.1299996,-4.13},{0.6666667,3.6899998,-4.1099987,-4.1099997},{0.8333333,3.0733333,-3.8799999,-3.88},{1.0,2.3966665,-3.8399994,-3.8400006},{1.1666666,1.7933332,-2.9199996,-2.9199996},{1.3333334,1.4233333,-2.2199986,0.0}};
+static const Key lostmachine92_root1[]={{0.0,0.0,0.0,-1.3333333},{2.0,-2.6666665,-1.3333333,0.0}};
+static const Key lostmachine93_root1[]={{0.0,0.0,0.0,-1.3333333},{2.0,-2.6666665,-1.3333333,0.0}};
+static const Key lostmachine94_root1[]={{0.0,0.0,0.0,-1.3333333},{2.0,-2.6666665,-1.3333333,0.0}};
+static const Key lostmachine99_root1[]={{0.0,0.0,0.0,-1.3333333},{2.0,-2.6666665,-1.3333333,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 25345:c={lostmachine99_root1,2,0.3,2.0,true};return true;
+
+case 24065:c={lostmachine94_root1,2,0.3,2.0,true};return true;
+
+case 23809:c={lostmachine93_root1,2,0.3,2.0,true};return true;
+
+case 23553:c={lostmachine92_root1,2,0.3,2.0,true};return true;
+
 case 64513:c={horse252_root1,9,0.3,1.3333334,true};return true;
 
 case 64257:c={horse251_root1,9,0.3,1.3333334,true};return true;

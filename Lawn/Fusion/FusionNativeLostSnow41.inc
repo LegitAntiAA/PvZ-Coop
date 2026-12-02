@@ -19,9 +19,10 @@ bool UpdateLostSnow41(Zombie*z,NativeExtendedZombie313State&s,const NativeExtend
 }
 }
 bool HasNativeSourceBreakdown41(const Zombie*z)
-{const auto*d=GetNativeSourceZombieData(z);return d&&FusionLostSnow41Kind(d->kind)&&d->sourceLostBroken41;}
+{const auto*d=GetNativeSourceZombieData(z);return d&&(FusionLostSnow41Kind(d->kind)||FusionLostMachine41SignalKind(d->kind))&&d->sourceLostBroken41;}
 bool SetNativeSourceBreakdown41(Zombie*z)
 {
+ if(FusionLostMachine41SignalKind(Kind(z)))return BreakDownNativeSourceLostMachine41(z);
  if(!Host(z)||!FusionLostSnow41Kind(Kind(z)))return false;auto*d=GetNativeSourceZombieData(z);if(d->sourceLostBroken41||!LostSnow41Alive(z))return true;
  auto*c=GetNativeContext(z->mBoard);auto i=c->nextZombies343.find(d->instanceToken);if(i==c->nextZombies343.end())return false;const auto&h=GetNativeExtendedZombie313Hooks();auto*s=EditNativeExtendedZombie313(z);if(!s)return false;
  d->sourceLostBroken41=true;if(Kind(z)==95)s->sourceStatus=0;i->second.lostBreakTicks41=401;i->second.lostBreakPhase41=1;h.sound(z,64,.5f);

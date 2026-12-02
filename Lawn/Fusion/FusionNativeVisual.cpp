@@ -311,6 +311,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1318,"plant-source41-1318","portrait-source41-1318"},
 PlantPackage{1491,"plant-source41-1491","portrait-source41-1491"},
 PlantPackage{1378,"plant-source41-1378","portrait-source41-1378"},
 PlantPackage{1350,"plant-source41-1350","portrait-source41-1350"},
@@ -867,6 +868,7 @@ PlantPackage{1334,"plant-source41-1334","portrait-source41-1334"},
 };
 struct ProjectilePackage { uint16_t kind; const char* name; const char* state; float radiansPerSecond; bool cosmeticParticlesDeferred=false; };
 const ProjectilePackage projectilePackages[] = {
+ProjectilePackage{256,"projectile-source41-256","idle",0.0f},
 ProjectilePackage{114,"projectile-source41-114","idle",0.0f},
 ProjectilePackage{181,"projectile-source41-181","idle",0.0f},
 ProjectilePackage{243,"projectile-source41-243","idle",0.0f,true},
@@ -2184,7 +2186,7 @@ bool NativeVisuals::SourceProjectileBox41(const Projectile* p,FusionAnimationBox
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto&v=*found->second;auto ids=v.animation.RootBoxColliderIds303();const auto id=v.sourceBox41?v.sourceBox41:ids.size()==1?ids[0]:0;if(!id)return false;auto options=v.options;
- options.nodeRotations.push_back({"",p->mRotation,true});
+ options.nodeRotations.push_back({d->kind==256?"Sprite":"",p->mRotation,true});
  return v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
 }
 bool GetNativeSourceProjectileBox41(const Projectile* p,FusionAnimationBoxCollider303& out)
@@ -2196,7 +2198,7 @@ bool NativeVisuals::GetSourceProjectileNodePoint(const Projectile* p,const char*
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto& visual=*found->second;auto options=visual.options;
  options.useBoardBasis=true;options.boardBasis={kFieldPixelsX,0,0,-float(GetNativeFusionPixelsY(p->mBoard))};
- options.nodeRotations.push_back({"",p->mRotation,true});float sx=0,sy=0;
+ options.nodeRotations.push_back({d->kind==256?"Sprite":"",p->mRotation,true});float sx=0,sy=0;
  if(!visual.animation.TryGetNodeOffset(node,sx,sy,visual.state,0,nullptr,-1,1,&options))return false;
  const auto& basis=options.boardBasis;x=p->mPosX+20+basis[0]*sx+basis[2]*sy;
  y=p->mPosY+p->mPosZ+20+basis[1]*sx+basis[3]*sy;return std::isfinite(x)&&std::isfinite(y);
@@ -2921,7 +2923,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=1318&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -2943,6 +2945,14 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(t.blending)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{state(t.outgoing),t.outgoingSeconds/rate(t.outgoing),t.fadeElapsed/.25f};
         if(data->kind==1327)for(unsigned i=0;i<3;++i){const char*paths[]={"pumpkin_back/Chomper_stomach1","pumpkin_back/Chomper_stomach2","pumpkin_back/Chomper_stomach3"};
             out.options.nodeActivityOverrides.push_back({paths[i],SourcePumpkinStomachActive41(data->batchMode,data->sourceAttributeCount41,i)});}
+    }
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==1318){
+        const auto&t=data->sourceAttack41.timeline;out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
+        if(t.phase==kSourcePeaPumpkinShoot41){
+            FusionAnimationDrawOptions::ExtraState layer{"shoot",t.seconds/(2.f*data->animationSpeed),1};
+            if(t.blending)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{t.outgoing==kSourcePeaPumpkinShoot41?"shoot":"New State",t.outgoingSeconds/(2.f*data->animationSpeed),t.fadeElapsed/.03813559f};
+            out.options.extraStates.push_back(std::move(layer));
+        }
     }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==935){
         out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
@@ -3402,6 +3412,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
             options.nodeActivityOverrides.push_back({"Shadow",true});
         }
     }
+    if(data->kind==256)options.nodeRotations.push_back({"Sprite",projectile->mRotation,true});
     if(data->kind==80) options.nodeRotations.push_back({"Sprite",projectile->mRotation,true});
     if(data->kind==94)
     {

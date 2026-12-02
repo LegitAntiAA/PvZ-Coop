@@ -85,6 +85,10 @@ const char* CohortPrefab316(uint16_t kind)
 {
     switch(kind)
     {
+    case 92:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachine.prefab":nullptr;
+    case 93:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineII.prefab":nullptr;
+    case 94:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineIII.prefab":nullptr;
+    case 99:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineIV.prefab":nullptr;
     case 245:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/MachineLevatation.prefab":nullptr;
     case 236:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperLevatation.prefab":nullptr;
     case 330:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_a.prefab":nullptr;
@@ -594,6 +598,10 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {52,"d4dbd526b00fa3183b1ea6d63448172ef3ca2e978a9273a73cbc9321486f1df0",{5.83f,-9.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {54,"27c939d7aa1e87b42238b00e12ba2447277067276820b2ab6a0a1e1fe22b4b1b",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {92,"ad34160463baa94d41dd7923060a441386f4e6016e732f7d659c95c7d6aac143",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {93,"6ba206a902787b430dcc8296b490e47053db9f27bf5eab85ee125c891acbb14e",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {94,"f08c6f9d8c0e6b1dceefcb14f689277e303851ac49437f6c75891bf3fce59147",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
+    {99,"3be5412a33e3576de523af6444c1d6c42111d588762601fa112597ce61d439f4",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -912,6 +920,11 @@ void Fields351(uint16_t kind,ZombieModel& model)
         break;
 
 
+    case 92:case 93:case 94:case 99:
+        model.fields351["iceInner"]={"head/Ice"};model.fields351["iceUpper"]={"head/Ice_upper"};
+        if(kind==93)model.fields351["theSecondArmor"]={"shield"};
+        if(kind==94){model.fields351["h1"]={"shieldhand/innter0"};model.fields351["h2"]={"shieldhand2/outter0"};}
+        if(kind==99)model.fields351["red"]={"head/redhead"};break;
     case 223:model.fields351["changeSprites"]={"Head/Zombie_glasses","Head/GatlingPea_helmet"};model.fields351["theSecondArmor"]={"book1"};break;
     case 245:model.fields351["changeSprites"]={"Sprites/1"};break;
     case 236:model.fields351["changeSprites"]={"Sprites/top","Sprites/glass","Sprites/back"};model.fields351["shoot"]={"Sprites/Laser"};break;
@@ -2359,6 +2372,23 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
 bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(FusionLostMachine41Kind(kind))
+    {
+        if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
+        if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
+        // Base upper-arm sprite replacement/SAF and renderer-only cloned ice
+        // orphan identities are explicitly deferred cosmetics.94's override RET.
+        const bool present=d->sourceFirstArmorPresent41&&z->mHasHead;
+        const int third=z->mHelmMaxHealth/3;
+        const bool stacked=z->mHelmMaxHealth==SourceLostMachineIceHealth41(z->mBodyMaxHealth,true);
+        const bool outer=present&&stacked&&z->mHelmHealth>third;
+        o.nodeActivityOverrides.push_back({"head/Ice",present});o.nodeActivityOverrides.push_back({"head/Ice_upper",outer});
+        if(!FieldChildren351(m,o,"iceInner",outer?0:v.firstArmorStage)||!FieldChildren351(m,o,"iceUpper",v.firstArmorStage))return false;
+        if(kind==93){if(!d->sourceSecondArmorPresent41)o.hiddenNodePaths.push_back("shield");
+            if(!FieldChildren351(m,o,"theSecondArmor",v.secondArmorStage343))return false;}
+        if(kind==94&&d->sourceLostBroken41){o.nodeActivityOverrides.push_back({"shieldhand/innter0",false});o.nodeActivityOverrides.push_back({"shieldhand2/outter0",false});}
+        if(kind==99&&d->sourceLostBroken41)o.spriteEnabledOverrides.push_back({"head/redhead",false});
+    }
     if(kind==132)
     {
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());

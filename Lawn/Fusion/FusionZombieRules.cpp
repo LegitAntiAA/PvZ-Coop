@@ -126,6 +126,7 @@ const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
 }
 int GetNativeSourceZombieCarrier(uint16_t kind)
 {
+    if(FusionLostMachine41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==70||kind==251||kind==252||kind==69||kind==232)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==250)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==52)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;

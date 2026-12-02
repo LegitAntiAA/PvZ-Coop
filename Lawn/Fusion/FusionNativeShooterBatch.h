@@ -65,6 +65,9 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* projectile,Zombie* zomb
 bool TryReflectNativeSuperCherryProjectile(Projectile*,Plant* attacked);
 Plant* SelectNativeSuperCherryPlantTarget(Projectile*,Plant* attacked);
 bool ApplyNativeSuperCherryProjectileImpact(Projectile*,Plant* selectedTarget,bool plantContact=true);
+bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*);
+bool InvokeNativeSourceShooterAnimShoot41(Plant*,Projectile*& returned); // Actual protected Shooter.AnimShoot and virtual Shoot1.
+bool QueryNativeSourceShooterInterval41(const Plant*,float& interval); // Actual current field of supported recipients.
 bool CanShootNativeSourcePotBonus41(const Plant*);
 bool ShootNativeSourcePotBonus41(Plant*,bool animShoot,Projectile*& returned);
 

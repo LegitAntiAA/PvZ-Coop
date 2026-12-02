@@ -4,6 +4,7 @@
 #include "Fusion/FusionNativeProducer.h"
 #include "Fusion/FusionSourceKnockBack41.h"
 #include "Fusion/FusionNativeHorse41.h"
+#include "Fusion/FusionNativeLostMachine41.h"
 #include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeFlag41.h"
@@ -4293,6 +4294,7 @@ void Zombie::DropHead(unsigned int theDamageFlags)
         LawnFusion::PlayNativeSourceZombieLimb276(this,true);
         if(!mNetGhost&&!mApp->NetIsClient()&&LawnFusion::GetNativeSourceZombieData(this))
         {
+            if(source&&LawnFusion::FusionLostMachine41Kind(source->kind)&&LawnFusion::FusionUsesSource41Zombie(source->kind)){LawnFusion::FallNativeSourceLostMachine41(this);mHelmType=HELMTYPE_NONE;}
             if(source&&source->kind==52&&LawnFusion::FusionUsesSource41Zombie(52))LawnFusion::FallNativePortalDoor52_41(this);
             if(source&&source->kind==50&&LawnFusion::FusionUsesSource41Zombie(50))LawnFusion::FallNativeSnowShield50(this);
             LawnFusion::CommitNativeSource41ArmorEvent(this,LawnFusion::FusionSource41ArmorEvent::BodyHeadLossCompleted);
@@ -9888,6 +9890,7 @@ int Zombie::TakeShieldDamage(int theDamage, unsigned int theDamageFlags)
     int typed313=0;
     if(const auto*d=LawnFusion::GetNativeSourceZombieData(this);d&&(d->kind==70||d->kind==251||d->kind==252)&&LawnFusion::FusionUsesSource41Zombie(d->kind))
     {if(!LawnFusion::ApplyNativeSourceHorseRiderArmor41(this,theDamage,typed313))if(auto*s=LawnFusion::EditNativeExtendedZombie313(this))s->failed=true;return typed313;}
+    if(LawnFusion::ApplyNativeSourceLostMachineArmor41(this,false,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativePortalDoor52Armor41(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeSnowShield50Armor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeGround343SecondArmor(this,theDamage,typed313))return typed313;
@@ -10122,6 +10125,7 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
     {int remaining=0;return LawnFusion::ApplyNativeRandom360FirstArmorDamage(this,theDamage,remaining,LawnFusion::GetNativeRandomTravel369Hooks())?remaining:0;}
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()||mDead))return 0;
     int typed313=0;
+    if(LawnFusion::ApplyNativeSourceLostMachineArmor41(this,true,theDamage,typed313))return typed313;
     if(LawnFusion::Source313FirstArmor(this,theDamage,typed313))return typed313;
     if(LawnFusion::ApplyNativeHeavyArmorDamage313B(this,true,theDamage,typed313))return typed313;
     if(auto* state=LawnFusion::EditNativeExtendedZombie313(this);state&&LawnFusion::ApplyNativeExtendedZombie313ArmorDamage(this,*state,theDamage,typed313,LawnFusion::GetNativeExtendedZombie313Hooks()))return typed313;

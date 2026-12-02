@@ -49,6 +49,8 @@ void ReleaseNativeSourceGraph313Clocks(Zombie*,const NativeSourceGraph313Hooks&)
 // Direct source Animator.Play, including source Start walk / Imp Thrown.
 // Captures genuine normalized offset and never replays historical markers.
 bool PlayNativeSourceGraph313(Zombie*,NativeSourceGraph313State&,uint8_t layer,const char* sourceState,float normalizedOffset,const NativeSourceGraph313Hooks&);
+// Animator.CrossFade: normalized duration over the outgoing source clip.
+bool CrossFadeNativeSourceGraph313(Zombie*,NativeSourceGraph313State&,uint8_t layer,const char* sourceState,float normalizedDuration,const NativeSourceGraph313Hooks&);
 bool UpdateNativeSourceGraph313(Zombie*,NativeSourceGraph313State&,const NativeSourceGraph313Hooks&);
 bool UpdateNativeSourceGraph313Rates(Zombie*,const NativeSourceGraph313State&,const NativeSourceGraph313Hooks&);
 bool ReadNativeSourceGraph313Clock(Zombie*,uint8_t layer,uint8_t sourceState,const NativeSourceGraph313Hooks&,FusionSourceGraph313Cursor&);

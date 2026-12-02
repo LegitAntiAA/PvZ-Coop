@@ -423,6 +423,7 @@ const FusionRecipe kRecipes[] =
     {23, 29, 1461}, // Fusion4.1 source acquisition
     {23, 1100, 1104}, // StarFruit + LanternMagnet -> SuperStar
     {23, 1109, 1429}, // Fusion4.1 source acquisition
+    {24, 0, 1318}, // Fusion4.1 source acquisition
     {24, 1, 1324}, // Fusion4.1 source acquisition
     {24, 2, 1164}, // Pumpkin + CherryBomb -> CherryPumpkin
     {24, 3, 1299}, // Fusion4.1 source acquisition

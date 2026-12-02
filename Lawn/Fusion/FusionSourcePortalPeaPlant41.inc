@@ -17,8 +17,9 @@ bool InitializePortalPeaPlant41(Plant*p)
  d->idleSeconds=0;d->shootSeconds=-1;d->batchMode=d->batchShotCount=d->batchBagCount=d->batchRageTicks=d->productionTicks=d->pendingProductionTicks=0;
  p->mShootingCounter=p->mLaunchCounter=p->mDoSpecialCountdown=0;p->mState=STATE_READY;return true;
 }
-void PortalPeaPlant41Shoot(Plant*p)
+void PortalPeaPlant41Shoot(Plant*p,Projectile** returned=nullptr)
 {
+ if(returned)*returned=nullptr;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!PortalPeaPlant41Bindings(p))return;
  auto parent=GetNativePlantData(p)->sourcePortalPea41.parent;SourceShooterParent41Plan plan;
  if(!TrySourceShooterParent41(parent,false,false,false,true,plan))return;
@@ -27,7 +28,7 @@ void PortalPeaPlant41Shoot(Plant*p)
  p=ResolveNativeAttributePlant41(key);float x=0,y=0;int raw=0;
  if(!p||!GetNativeSourcePlantNodePoint(p,"Shoot",x,y)||!GetNativeSourceAttackDamage41(p,raw))return;
  if(!CanCreateNativeSourcePortalPea114(key.board,p->mRow,raw,0,false,1208))return;
- (void)CreateNativeSourcePortalPea114(key.board,p->mRow,x,y,raw,0,false,1208,p);
+ auto*bullet=CreateNativeSourcePortalPea114(key.board,p->mRow,x,y,raw,0,false,1208,p);if(returned)*returned=bullet;
  if(ResolveNativeAttributePlant41(key))LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);
 }
 bool UpdatePortalPeaPlant41(Plant*p)
