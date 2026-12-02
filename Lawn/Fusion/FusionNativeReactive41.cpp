@@ -156,6 +156,12 @@ bool CircleHit(Zombie* z,float x,float y,float radius,bool& hit) {
  for(unsigned i=0;i<n;++i){v[i].x=float((v[i].x-x)/kFusionBasePixelsX);v[i].y=float((v[i].y-y)/GetNativeFusionPixelsY(z->mBoard));}
  return TryMiasmaCirclePolygon41(0,0,radius,{v.data(),n},hit);
 }
+bool PotatoCircleHit41(Zombie*z,float x,float y,float radius,bool&hit) {
+ std::array<MiasmaPoint41,8>v{};uint8_t n=0;bool enabled=false;hit=false;
+ if(!QueryNativeSourceRawRootCollider41(z,v,n,enabled))return false;if(!enabled||n<3)return true;
+ for(unsigned i=0;i<n;++i){v[i].x=(v[i].x-x)/float(kFusionBasePixelsX);v[i].y=(v[i].y-y)/float(GetNativeFusionPixelsY(z->mBoard));}
+ return TryMiasmaCirclePolygon41(0,0,radius,{v.data(),n},hit);
+}
 bool Trigger(Plant* p) {
  std::array<float,6> m{};if(!GetNativeSourcePlantNodeTransform(p,"",m))return false;
  const auto kind=GetNativePlantData(p)->kind;Zombie* z=nullptr;
@@ -424,21 +430,21 @@ bool ApplyNativeReactiveBlast41(Plant* p) {
  if(ice&&!SetNativeSourceIceDoomFreeze41(b,10.f))return true;
  ApplyNativeSourceDoom41(b,x,y,col,row,true,ice,attack.damage,key.kind);return true;
 }
-bool CanApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,float sourceRadius)
+bool CanApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,float sourceRadius,int sourceRowRange)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
-       !std::isfinite(x)||!std::isfinite(y)||!std::isfinite(sourceRadius)||sourceRadius<=0||row<0||row>=GetNativeFusionRowCount(b)||raw<0)return false;
+       !std::isfinite(x)||!std::isfinite(y)||!std::isfinite(sourceRadius)||sourceRadius<=0||sourceRowRange<0||sourceRowRange>1||row<0||row>=GetNativeFusionRowCount(b)||raw<0)return false;
     Zombie*z=nullptr;while(b->IterateZombies(z)){
-        const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
-        bool hit=false;if(!CircleHit(z,x,y,sourceRadius,hit))return false;if(hit&&!CanApplyNativeSourceTypedDamage41(z,10,raw,report,false))return false;
+        const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),std::abs(z->mRow-row)<=sourceRowRange,z->mMindControlled))continue;
+        bool hit=false;if(!PotatoCircleHit41(z,x,y,sourceRadius,hit))return false;if(hit&&!CanApplyNativeSourceTypedDamage41(z,10,raw,report,false))return false;
     }return true;
 }
-bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback,float sourceRadius,NativeSourcePotatoAllocatedCallback41 allocatedCallback)
+bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback,float sourceRadius,NativeSourcePotatoAllocatedCallback41 allocatedCallback,int sourceRowRange)
 {
- if(!CanApplyNativeSourcePotatoArea41(b,x,y,row,raw,report,sourceRadius))return false;
+ if(!CanApplyNativeSourcePotatoArea41(b,x,y,row,raw,report,sourceRadius,sourceRowRange))return false;
  World world(b);std::vector<NativePoisonRecipient41> refs;Zombie*z=nullptr;
- while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),z->mRow==row,z->mMindControlled))continue;
-  bool hit=false;if(CircleHit(z,x,y,sourceRadius,hit)&&hit){NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return false;refs.push_back(ref);}}
+ while(b->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceMine41BombTarget(GetNativeFusionZombieStatus(z),std::abs(z->mRow-row)<=sourceRowRange,z->mMindControlled))continue;
+  bool hit=false;if(PotatoCircleHit41(z,x,y,sourceRadius,hit)&&hit){NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return false;refs.push_back(ref);}}
  for(const auto&ref:refs){if(!world.Same())return true;if((z=ResolveNativePoisonRecipient41(ref))){
   (void)ApplyNativeSourceTypedDamage41(z,10,raw,report,false);if(!world.Same())return true;
   if(callback&&(z=ResolveNativePoisonRecipient41(ref)))callback(z);
@@ -462,11 +468,13 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 
 #include "FusionSourcePuffJala41.inc"
 #include "FusionSourcePlantwalker41.inc"
+#include "FusionSourceSeaMine41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
  if(d->kind==228)return InitializeNecroflame228_41(p);
  if(SourceLichen41Kind(d->kind))return InitializeLichen41(p);
@@ -522,6 +530,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);
  if(d->kind==1384)return UpdateSourcePuffJala41(p);
  if(d->kind==40){if(!NativePlantDisabled363(p)){d->idleSeconds+=.01f*d->animationSpeed;if(d->idleSeconds*3.f>=2.8333333f)ApplyNativeReactiveBlast41(p);}return true;}
@@ -549,6 +558,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(SourceSeaMine41Kind(d->kind)){state="idle";elapsed=d->animationSpeed>0?d->idleSeconds/d->animationSpeed:0;return true;}
  if(SourceTumble41Kind(d->kind)){state="idle";elapsed=0;return true;}
  if(SourceLichen41Kind(d->kind)){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==364||d->kind==1277){state="shake";elapsed=d->idleSeconds/d->animationSpeed;return true;}

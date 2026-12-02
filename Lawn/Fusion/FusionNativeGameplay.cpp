@@ -1022,6 +1022,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):
                 FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):
                 data->kind==957&&FusionUsesSource41Plant(957)?TryActivateNativeSourceWinterMelon95741(plant):
                 IsNativeSource41FreePeaTapPlant(plant)?TryActivateNativeSource41FreePea(plant,slot):TryActivateNativeDoomFume(plant);

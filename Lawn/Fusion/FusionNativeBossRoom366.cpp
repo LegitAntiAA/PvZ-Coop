@@ -235,6 +235,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
  }
  if(kind==938&&FusionUsesSource41Plant(938))return ApplyNativeSourceGoldHypno938(p);
  if(TryCrashedNativeSourceInstantBomb41(p))return true;
+ if(CrashedNativeSourceSeaMine41(p))return true;
  d->crushFlags366|=1;
  const auto* bossData=GetNativeSourceZombieData(boss);const bool isBoss=bossData&&FusionBoss361Kind(bossData->kind);
  const bool immune=kind==13||kind==15||kind==1049||kind==1050||kind==1051||kind==1054||kind==1057||kind==1066;

@@ -204,6 +204,9 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<(action.index==9?10u:5u))continue;
             action.remaining=0; // Actual Delay50/100ms projected onto existing100Hz tick.
+        }else if(action.kind==SourceDelayedAction41Kind::AllPeater1347Extra||action.kind==SourceDelayedAction41Kind::Shield43Intro){
+            if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<(action.kind==SourceDelayedAction41Kind::Shield43Intro?150u:20u))continue;
+            action.remaining=0; // Actual source Delay1500ms / Invoke(.2), native100Hz projection.
         }else if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<20)continue;
             action.remaining=0; // Native100Hz projection of actual Invoke(.2), no extra ticking clock.
@@ -212,7 +215,8 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst)ResumeNativeSourceSniperGatling309_41(board,action);
+        if(action.kind==SourceDelayedAction41Kind::AllPeater1347Extra||action.kind==SourceDelayedAction41Kind::Shield43Intro)ResumeNativeSourceDirectTail8_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst)ResumeNativeSourceSniperGatling309_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::TowerMineRiseOver41||action.kind==SourceDelayedAction41Kind::TowerMineDelayDie41)ResumeNativeSourceTowerMine41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::TowerProduceSun41)ResumeNativeSourceTowerSun41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::ThreeGatling1271Extra)ResumeNativeSourceThreeGatling1271_41(board,action);

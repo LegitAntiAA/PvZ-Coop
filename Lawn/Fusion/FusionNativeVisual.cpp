@@ -321,6 +321,8 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1340,"plant-source41-1340","portrait-source41-1340"},
+PlantPackage{1339,"plant-source41-1339","portrait-source41-1339"},
 PlantPackage{946,"plant-source41-946","portrait-source41-946",true},
 PlantPackage{949,"plant-source41-949","portrait-source41-949"},
 PlantPackage{982,"plant-source41-982","portrait-source41-982"},
@@ -669,7 +671,8 @@ PlantPackage{934,"batch-934","portrait-batch-934"},
 PlantPackage{1056,"plant-source41-1056","portrait-source41-1056",false},
 PlantPackage{242,"plant-source41-242","portrait-source41-242"},
 PlantPackage{1174,"plant-source41-1174","portrait-source41-1174"},
-PlantPackage{1175,"batch269-1175","portrait269-1175"},
+PlantPackage{1175,"plant-source41-1175","portrait-source41-1175"},
+PlantPackage{1347,"plant-source41-1347","portrait-source41-1347"},
 PlantPackage{1082,"plant-source41-1082","portrait-source41-1082",false},
 PlantPackage{1084,"batch-1084","portrait-batch-1084"},
 PlantPackage{1093,"plant-source41-1093","portrait-source41-1093"},
@@ -1192,6 +1195,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if(FusionUsesSource41Plant(kind)&&kind==1416){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&kind==939){pending.push_back(901);AddProjectileNeed(needs,3);}
         if(FusionUsesSource41Plant(kind)&&kind==1302)AddProjectileNeed(needs,9);
+        if(FusionUsesSource41Plant(kind)&&SourceDirectShooterTail8Kind41(kind))AddProjectileNeed(needs,kind==1175?9:0);
         if(FusionUsesSource41Plant(kind)&&kind==235){AddProjectileNeed(needs,130);AddProjectileNeed(needs,131);}
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
@@ -2478,6 +2482,10 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))if(!LawnNet::NetSourceSound284Ready(mImpl->app,87))throw std::runtime_error("Source41 Blover sound87 unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceDirectShooterTail8Kind41(kind)){
+            for(uint16_t sound:kind==1175?std::initializer_list<uint16_t>{24,57}:std::initializer_list<uint16_t>{0,1,2,3,4,12,13,14,15})
+                if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source1175/1347 sound unavailable");
+        }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&FindSourceSniperLeaves41Profile(kind)){
             stage="source4.1 Sniper leaves: ";
             if(kind==946){
@@ -2491,6 +2499,8 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
             if(!LawnNet::NetSourceSound284Ready(mImpl->app,140)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||
                (kind==1272&&!EnsureNativeSourceNuclearDoom41(mImpl->app->mBoard,1)))throw std::runtime_error("Source41 Sniper leaves resource unavailable");
         }
+        for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSeaMine41Kind(kind))
+            if(!LawnNet::NetSourceSound284Ready(mImpl->app,56))throw std::runtime_error("Source SeaMine growth sound unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceTumble41Kind(kind)){
             stage="source4.1 Tumble: ";
             for(uint16_t effect:{24,32,166})if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,effect,&error))throw std::runtime_error(error);
@@ -2981,7 +2991,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     {batchOptions=*options;for(auto node:kSourceUmbrella41NutNodes)batchOptions.nodeActivityOverrides.push_back({node.path,node.stage==data->damageStage});options=&batchOptions;}
     if(data->kind==243)
     {batchOptions=*options;for(const char* node:{"hamburger_0011_1/R1","hamburger_0011_1/R2","hamburger_0011_1/R3"}){bool active=false;if(GetNativeHamburger269NodeActive(plant,node,active))batchOptions.nodeActivityOverrides.push_back({node,active});}options=&batchOptions;}
-    if(data->kind==1175)
+    if(data->kind==1175&&!FusionUsesSource41Plant(1175))
     {batchOptions=*options;for(unsigned layer:{1u,2u}){const char* state=nullptr;float seconds=0;if(GetNativeRemaining269VisualLayer(plant,layer,state,seconds))batchOptions.extraStates.push_back({state,seconds,int(layer)});}options=&batchOptions;}
     if(IsNativeStar269Plant(plant)||IsNativeSolar269(plant)||IsNativeSummonPlants269(plant)||IsNativeWorld269Plant(plant))
     {
@@ -3007,7 +3017,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     {baseState=batchState;baseSeconds=batchSeconds;actionState=nullptr;actionSeconds=-1;}
     if(GetNativeWorldRemainder269SummonPose(plant,worldAdditive,worldAdditiveSeconds))
     {batchOptions=*options;batchOptions.extraStates.push_back({worldAdditive,worldAdditiveSeconds,1});options=&batchOptions;}
-    if(data->kind==1175)
+    if(data->kind==1175&&!FusionUsesSource41Plant(1175))
     {float x=0,y=0,rootX=0,rootY=0;if(GetNativeSeaShroom269GrabAnchor(plant,x,y)&&SourcePlantVisualGround377(plant,rootX,rootY))
      {batchOptions=*options;rootX+=plant->mShakeOffsetX-visual.shadowX*kNativePixelsPerWorldUnit;rootY+=plant->mShakeOffsetY+visual.shadowY*kNativePixelsPerWorldUnit;
       batchOptions.nodeWorldPositions.push_back({"Grab",(x-rootX)/kNativePixelsPerWorldUnit,-(y-rootY)/kNativePixelsPerWorldUnit});options=&batchOptions;}}
@@ -3117,7 +3127,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3125,6 +3135,19 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.shootSpeed=1; // Cursor already integrated actual last-written ShootSpeed.
         out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(data->sourceAttack41.timeline.ready&&SourceDirectShooterTail8Kind41(data->kind)&&FusionUsesSource41Plant(data->kind)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceDirectTail8Pose41(plant,phase,false))return false;
+        out.options.baseBlend.reset();out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        const float rate=data->animationSpeed,loop=rate>0?data->idleSeconds/rate:0;
+        out.options.extraStates.push_back({data->kind==1175?"water":"fly",loop,data->kind==1175?1:2,1.f});
+        if(!GetNativeSourceDirectTail8Pose41(plant,phase,true))return false;
+        if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState layer{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,data->kind==1175?2:1,1.f};
+            if(!phase.state)layer.weight*=1.f-phase.incomingWeight;
+            else if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+            else if(data->sourceDirectShooterTail8_41.secondary.blending)layer.weight*=phase.incomingWeight;
+            out.options.extraStates.push_back(std::move(layer));}
     }
     if(data->sourceAttack41.timeline.ready&&FindSourceSniperLeaves41Profile(data->kind)&&FusionUsesSource41Plant(data->kind)){
         SourceAttackTimelinePose41 phase;const char*base=nullptr;float baseSeconds=0;bool additive=false;
@@ -3147,6 +3170,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.rootFlipX=data->sourcePlantwalker41.towards==0;out.options.rollSpeed=data->sourcePlantwalker41.rollSpeed;
         if(previous)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{previous,outSeconds,weight};
         if(data->kind==1468&&data->sourcePlantwalker41.iceFrozen)out.options.spriteReplacements.push_back({"body","511bb45c54978054f8f166637ddb1772",1,1,1,false});
+    }
+    if(FusionUsesSource41Plant(data->kind)&&SourceSeaMine41Kind(data->kind)&&data->sourceSeaMine41.ready){
+        out.options.rootScaleMultiplier=data->sourceSeaMine41.rootScale/.15f;
+        const bool flash=data->shootSeconds>=0;
+        out.options.nodeActivityOverrides.push_back({"Body/PotatoMine_light",!flash});
+        out.options.nodeActivityOverrides.push_back({"Body/PotatoMine_light_1",flash});
     }
     if(FusionUsesSource41Plant(data->kind)&&(data->kind==309||data->kind==946)&&data->sourceAttack41.timeline.ready){
         if(data->kind==946){

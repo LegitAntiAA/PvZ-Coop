@@ -67,7 +67,7 @@ inline const SourcePlantGraph41Profile*FindSourceShooterGrowth3_41Profile(uint16
 {using namespace SourceShooterGrowth3_41;switch(kind){case 252:return &g252profile;case 996:return &g996profile;case 1076:return &g1076profile;default:return nullptr;}}
 inline bool SourceShooterGrowth3_41Kind(uint16_t kind){return kind==252||kind==996||kind==1076;}
 inline bool SourceShooterGrowth3ProjectileOrigin41(int from,uint16_t kind)
-{return from==252&&kind==20||from==996&&kind==180||from==1076&&(kind==9||kind==37);}
+{return from==1175&&kind==9||from==252&&kind==20||from==996&&kind==180||from==1076&&(kind==9||kind==37);}
 // Each source growth adds .002 to the prefab localScale .25, in float order.
 inline float SourceFireSea996RootScale41(int count){float value=.25f;for(int i=0;i<count&&i<100;++i)value+=.002f;return value;}
 inline bool SourceShooterGrowth3SearchStatus41(uint16_t kind,int status,bool controlled)

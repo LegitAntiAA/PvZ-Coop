@@ -39,6 +39,7 @@ struct NativePoisonRecipient41
 };
 bool CaptureNativePoisonRecipient41(Zombie*,NativePoisonRecipient41&);
 bool CanSetNativePoison41(Zombie*,float sourceSeconds=10);
+bool SetNativeSourceKelpedAllocated41(const NativePoisonRecipient41&,float seconds,bool land);
 bool AddNativeSourceSeaTimerAllocated41(const NativePoisonRecipient41&,float seconds);
 Zombie* ResolveNativePoisonRecipient41(const NativePoisonRecipient41&); // Same allocated generation, including a synchronous lethal tail.
 bool RemoveNativePoisonAllocated41(const NativePoisonRecipient41&); // Actual RemoveBuff4; no creation or untimed-stack removal.

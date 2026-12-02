@@ -32,6 +32,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
     if(SourceShooter33ProjectileOrigin41(from,k)||from==1407&&k==0)return true;
     if(SourceShooterGraphLeafProjectileOrigin41(from,k)||SourceShooterGrowth3ProjectileOrigin41(from,k))return true;
+    if(from==1347&&k==0)return true;
     if(from==309&&k==240)return true;
     if(from==235&&(k==130||k==131))return true;
     if(from==1208&&k==114)return true;

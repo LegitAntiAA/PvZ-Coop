@@ -20,6 +20,7 @@ const FusionRecipe kRecipes[] =
     {0, 10, 1034}, // Peashooter + IceShroom -> SnowPeaShooter
     {0, 11, 1194}, // Fusion4.1 source acquisition
     {0, 13, 1366}, // Fusion4.1 source acquisition
+    {0, 14, 1347}, // Fusion4.1 source acquisition
     {0, 16, 1319}, // Reviewed Fusion4.1 acquisition
     {0, 22, 1216}, // Fusion4.1 source acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
@@ -122,6 +123,7 @@ const FusionRecipe kRecipes[] =
     {4, 9, 1171}, // PotatoMine + ScaredyShroom -> ScaredyPotato
     {4, 16, 1163}, // PotatoMine + Jalapeno -> JalaMine
     {4, 18, 1421}, // Fusion4.1 source acquisition
+    {4, 19, 1339}, // Fusion4.1 source acquisition
     {4, 1168, 1432}, // Fusion4.1 source acquisition
     {5, 0, 1011}, // Chomper + Peashooter -> PeaChomper
     {5, 1, 1014}, // Chomper + SunFlower -> SunChomper
@@ -296,6 +298,7 @@ const FusionRecipe kRecipes[] =
     {13, 29, 1501}, // Fusion4.1 source acquisition
     {13, 32, 1343}, // Fusion4.1 source acquisition
     {13, 224, 1253}, // Fusion4.1 source acquisition
+    {14, 0, 1347}, // Fusion4.1 source acquisition
     {14, 2, 1330}, // Fusion4.1 source acquisition
     {14, 3, 1295}, // Fusion4.1 source acquisition
     {14, 7, 1472}, // Fusion4.1 source acquisition
@@ -373,6 +376,7 @@ const FusionRecipe kRecipes[] =
     {18, 23, 1197}, // Fusion4.1 source acquisition
     {18, 29, 1391}, // Fusion4.1 source acquisition
     {19, 1, 1077}, // SeaShroom + SunFlower -> SeaSunShroom
+    {19, 4, 1340}, // Fusion4.1 source acquisition
     {19, 5, 1456}, // Fusion4.1 source acquisition
     {19, 6, 1302}, // Fusion4.1 source acquisition
     {19, 7, 1291}, // Fusion4.1 source acquisition

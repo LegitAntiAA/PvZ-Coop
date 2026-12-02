@@ -23,11 +23,11 @@ void CaptureNativeSourceUltimateIceTarget41(const Plant*,NativePlantData&);
 void InitializeNativeSourceCrater41(GridItem*,float x,float y);
 bool SetNativeSourceCraterEmbered41(Board*,int column,int row,bool value=true);
 void UpdateNativeSourceCrater41(GridItem*);
-bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,float sourceRadius=1.f);
+bool CanApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,float sourceRadius=1.f,int sourceRowRange=0);
 using NativeSourcePotatoCallback41=void(*)(Zombie*);
 struct NativePoisonRecipient41;
 using NativeSourcePotatoAllocatedCallback41=void(*)(const NativePoisonRecipient41&);
-bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr,float sourceRadius=1.f,NativeSourcePotatoAllocatedCallback41 allocatedCallback=nullptr);
+bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr,float sourceRadius=1.f,NativeSourcePotatoAllocatedCallback41 allocatedCallback=nullptr,int sourceRowRange=0);
 void NativeSourceUltimateJalapenoZombieDeath41(Zombie*);
 // Only the common native HP-death paths, before Die; true consumes handling.
 // Rescue callbacks can retire actors/replace Board, so callers must rebind.
@@ -44,6 +44,7 @@ bool ApplyNativeReactiveBlast41(Plant*);
 bool TryActivateNativeSourceBombSkill41(Plant*);
 bool TryActivateNativeSourceGoldIce41(Plant*);
 void UpdateNativeSourceSuperHypnoTransform41(Zombie*);
+bool CrashedNativeSourceSeaMine41(Plant*);
 bool TryCrashedNativeSourceInstantBomb41(Plant*); // Root: after crush protection, before setting generic latch.
 bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);
 // Source CreateFreeze488C50 ordinary-world branch, with source duration and

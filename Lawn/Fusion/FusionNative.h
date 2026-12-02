@@ -5,6 +5,7 @@
 #include "FusionSourcePlantwalker41Rules.h"
 #include "FusionSourceSniperLeaves41State.h"
 #include "FusionSourceSniperLeaves41Rules.h"
+#include "FusionSourceDirectShooterTail8_41Rules.h"
 #include "FusionSourceSeaMelee5_41Rules.h"
 #include "FusionSourceNecroflame228_41Rules.h"
 #include "FusionSourceShooterGraphLeaf41Rules.h"
@@ -277,7 +278,9 @@ struct NativePlantData
     SourceFurnace41State sourceFurnace41;
     SourceSniper41State sourceSniper41;
     SourceSniperLeaves41State sourceSniperLeaves41;
+    SourceDirectShooterTail8_41State sourceDirectShooterTail8_41;
     SourcePlantwalker41State sourcePlantwalker41;
+    SourceSeaMine41State sourceSeaMine41;
     SourceWinterMelon957State sourceWinterMelon95741;
     SourcePortalPea41State sourcePortalPea41;
     SourceLichen41State sourceLichen41;
@@ -378,7 +381,11 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSea960_41Fresh(d.sourceSea960_41)&&
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=960)||!SourceSea960_41ExactValid(d.sourceSea960_41)))return false;
     if(!SourcePlantwalker41Fresh(d.sourcePlantwalker41)&&(!FusionUsesSource41Plant(d.kind)||!SourcePlantwalker41Valid(d.kind,d.sourcePlantwalker41)))return false;
+    if(!SourceDirectShooterTail8FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceDirectShooterTail8_41))return false;
+    if(FusionUsesSource41Plant(d.kind)&&SourceDirectShooterTail8Kind41(d.kind)&&
+       (d.sourceAttack41.timeline.ready?!SourceDirectShooterTail8SideValid41(d.kind,d.sourceDirectShooterTail8_41):!SourceDirectShooterTail8SecondaryFresh41(d.sourceDirectShooterTail8_41)))return false;
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
+    if(!SourceSeaMine41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaMine41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==309&&
        (d.sourceAttack41.timeline.ready?!SourceSniperLeaves309SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==946&&
@@ -441,6 +448,11 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
+        if(FindSourceDirectShooterTail8Profile41(d.kind))return !d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&
+            !d.productionTicks&&!d.pendingProductionTicks&&(s.timeline.ready?(d.kind==1175?((d.batchMode==0||d.batchMode==15)&&!d.batchBagCount):
+             (d.batchMode>=39&&d.batchMode<=41&&d.batchBagCount<=15)):(!d.batchMode&&!d.batchBagCount))&&
+            (d.kind==1175?bool(d.waterTargetId)==bool(d.waterTargetToken):!d.waterTargetId&&!d.waterTargetToken)&&
+            SourceDirectShooterTail8AttackValid41(d.kind,s,d.batchShotCount);
         if(FindSourceSniperLeaves41Profile(d.kind))return !d.batchBagCount&&!d.batchRageTicks&&d.damageStage==0&&d.shootSeconds==-1&&
             !d.productionTicks&&!d.pendingProductionTicks&&(d.kind==946?(s.timeline.ready?(d.batchMode==8||d.batchMode==28):d.batchMode==0):d.kind==1290?(d.batchMode==0||d.batchMode==25):d.batchMode==0)&&
             SourceSniperLeaves41AttackValid(d.kind,s,d.batchShotCount);
@@ -496,6 +508,12 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceReactive41ClockValid(d.kind,d.sourceAttribute41);
+    if(FusionUsesSource41Plant(d.kind)&&SourceDirectShooterTail8Kind41(d.kind)){
+        const auto&c=d.sourceAttribute41;
+        if(!neutral||d.sourceAttributeCount41||c.maximum!=-1||c.completionPending||c.revision)return false;
+        if(d.kind==1347||!d.sourceAttack41.timeline.ready)return !c.ready&&!c.remaining&&!c.last;
+        return c.ready&&c.remaining>=0&&c.remaining<=3&&c.last>=0&&c.last<=3;
+    }
     if(FusionUsesSource41Plant(d.kind)&&FindSourceSniperLeaves41Profile(d.kind)){
         const auto&c=d.sourceAttribute41;
         if(!neutral||c.maximum!=-1||c.completionPending||c.revision)return false;

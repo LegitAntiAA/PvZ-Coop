@@ -1220,7 +1220,7 @@ bool ApplyNativeBatchSpecial(Plant* plant)
 bool IsNativePlantActivationTarget(const Plant* plant)
 {
     const auto* data=GetNativePlantData(plant);
-    return data&&((FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind))||data->kind==1043||(data->kind==957&&FusionUsesSource41Plant(957))||(data->kind==1393&&FusionUsesSource41Plant(1393))||IsNativeSource41FreePeaTapPlant(plant));
+    return data&&((data->kind==1347&&FusionUsesSource41Plant(1347))||(FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind))||data->kind==1043||(data->kind==957&&FusionUsesSource41Plant(957))||(data->kind==1393&&FusionUsesSource41Plant(1393))||IsNativeSource41FreePeaTapPlant(plant));
 }
 
 bool TryActivateNativeDoomFume(Plant* plant)

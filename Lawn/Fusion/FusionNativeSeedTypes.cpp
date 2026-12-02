@@ -15,6 +15,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&SourceDirectShooterTail8Kind41(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&FindSourceShooter33Profile41(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceGatling41Kind(kind))return kind==1407?SEED_PUMPKINSHELL:SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&SourceLichen41Kind(kind))return SEED_SPIKEWEED;
@@ -292,6 +293,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     // existing native Plant/seed-bank carrier for each admitted family.
     if(FusionUsesSource41Plant(kind)){
         if(SourceTower41Kind(kind))return kind==353||kind==367?SEED_WALLNUT:SEED_PEASHOOTER;
+        if(SourceSeaMine41Kind(kind))return SEED_POTATOMINE;
         if(kind==228||SourceTumble41Kind(kind)||FindSourceSniperLeaves41Profile(kind)||
            FindSourceSeaMelee5_41Profile(kind)||FindSourceShooterGrowth3_41Profile(kind)||FindSourceShooterGraphLeaf41Profile(kind)||
            SourceGatlingLeaf41Kind(kind)||SourceSPThree41Kind(kind)||kind==1484||kind==1423||kind==1271||kind==1432||kind==1471)

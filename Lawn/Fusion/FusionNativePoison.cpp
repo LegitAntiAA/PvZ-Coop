@@ -105,32 +105,42 @@ void CommitPoison41(NativeZombieActionData& d,const FusionPoison41State& s)
     TryGetFusionPoison41Mirrors(s,d.poisonTicks,d.poisonDamageTicks); // Validated before every commit.
 }
 }
-bool SetNativeSourceKelped41(Zombie* z,float seconds,bool land)
+namespace {
+bool SetNativeSourceKelpedCore41(Zombie* z,float seconds,bool land,bool allocated)
 {
-    if(!HostPoison41(z)||!NativeSourceDamage41WorldSupported(z->mBoard)||!std::isfinite(seconds)||seconds<=0)return false;
+    if(!z||(!allocated&&!HostPoison41(z))||!NativeSourceDamage41WorldSupported(z->mBoard)||!std::isfinite(seconds)||seconds<=0)return false;
     auto*d=GetNativeSourceZombieData(z);if(!d||!FusionUsesSource41Zombie(d->kind))return false;
     // Actual TypeMgr.IsBossZombie category0; Gargantuar category15 alone is not immunity.
     if(SourceSniper41Boss(d->kind))return true;
     const float duration=d->sourceKelpRemaining41+seconds;if(!std::isfinite(duration))return false;
     const int maximum=int(uint32_t(z->mBodyMaxHealth)+uint32_t(z->mHelmMaxHealth))/(land?3:1);
     if(maximum<0)return false;const int percent=int(float(maximum)*.01f),before=d->sourceKelpTimes41;
-    if((before>5&&!CanApplyNativeSourceTypedDamage41(z,1,percent,-1,false))||
-       (before>29&&!CanApplyNativeSourceTypedDamage41(z,1,maximum,-1,false)))return false;
+    if(!z->mDead&&((before>5&&!CanApplyNativeSourceTypedDamage41(z,1,percent,-1,false))||
+       (before>29&&!CanApplyNativeSourceTypedDamage41(z,1,maximum,-1,false))))return false;
     auto*app=z->mApp;auto*b=z->mBoard;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
     const uint32_t uid=b->mZombies.DataArrayGetID(z),token=d->instanceToken;const uint16_t id=z->mNetId;
     const auto same=[&](){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return serial&&c&&c->epoch==epoch;};
-    const auto owner=[&]()->Zombie*{if(!same())return nullptr;auto*q=b->mZombies.DataArrayTryToGet(uid);const auto*s=GetNativeSourceZombieData(q);return q&&!q->mDead&&q->mNetId==id&&s&&s->instanceToken==token?q:nullptr;};
+    const auto owner=[&]()->Zombie*{if(!same())return nullptr;auto*q=b->mZombies.DataArrayTryToGet(uid);const auto*s=GetNativeSourceZombieData(q);return q&&(allocated||!q->mDead)&&q->mNetId==id&&s&&s->instanceToken==token?q:nullptr;};
     // KelpEffect's constructor carries old remaining time into the replacement.
     // Its OnStart writes kelpSpeed=.5; one source effect owns this finite lease.
     d->sourceKelpRemaining41=duration;
-    if(before>5){(void)ApplyNativeSourceTypedDamage41(z,1,percent,-1,false);if(!(z=owner()))return true;}
-    if(before>29){(void)ApplyNativeSourceTypedDamage41(z,1,maximum,-1,false);if(!(z=owner()))return true;}
+    if(before>5&&!z->mDead){(void)ApplyNativeSourceTypedDamage41(z,1,percent,-1,false);if(!(z=owner()))return true;}
+    if(before>29&&!z->mDead){(void)ApplyNativeSourceTypedDamage41(z,1,maximum,-1,false);if(!(z=owner()))return true;}
     d=GetNativeSourceZombieData(z);d->sourceKelpTimes41=std::bit_cast<int32_t>(std::bit_cast<uint32_t>(d->sourceKelpTimes41)+1u);
     if(d->kind==237)d->sourceKelpTimes41=(std::min)(15,d->sourceKelpTimes41); // Actual CherrySubmarine override after Base.
     if(!land&&d->health<1){float x=0,y=0;if(GetNativeSourceZombie269NodePoint(z,"",x,y)){
         NativePlantData fresh;fresh.kind=1357;fresh.owner=LawnNet::NET_SHARED_OWNER;
         (void)TrySpawnNativeFusionPlant(b,b->PixelToGridX(int(x),int(y)),z->mRow,fresh);}}
     return true;
+}
+}
+bool SetNativeSourceKelped41(Zombie*z,float seconds,bool land)
+{return SetNativeSourceKelpedCore41(z,seconds,land,false);}
+bool SetNativeSourceKelpedAllocated41(const NativePoisonRecipient41&key,float seconds,bool land)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);if(!z)return true;
+ if(!key.app||key.app->NetIsClient()||z->mNetGhost||!NativeSourceDamage41WorldSupported(key.board))return false;
+ return SetNativeSourceKelpedCore41(z,seconds,land,true);
 }
 float GetNativeSourceKelpedSpeed41(const Zombie* z)
 {const auto*d=GetNativeSourceZombieData(z);return d&&FusionUsesSource41Zombie(d->kind)&&d->sourceKelpRemaining41>0?.5f:1.f;}

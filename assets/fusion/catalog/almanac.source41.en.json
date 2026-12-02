@@ -2437,6 +2437,14 @@
       "sourceFieldsSha256": "029fde186a0a12afa7a4494307f46d26b8f7d254c9c196908c7ad6b2eb6eb300"
     },
     {
+      "id": 1175,
+      "name": "Kraken-shroom",
+      "introduce": "<align=left><color=black>Sailors whisper of the Giant Kraken of the Northern Sea, its name alone enough to turn the bravest hearts cold. But Kraken-shroom? He's got no time for legends. He didn't come to terrify—he came to play. And his favorite game? Pushing zombies around like driftwood.</color>",
+      "info": "Kraken-shroom can repel zombies in front.\n\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=#006400>Tangled Debuff: </color><color=#8B0000> Adds 1 Tangle Value per hit, dealing additional damage based on the Tangle Value.</color>\n<color=black>Special: </color><color=#8B0000>Repels approaching zombies (single target) and deals 100 damage.",
+      "cost": "Fusion Recipe: <color=#8B0000>Tangle Kelp ∞ [Sea-shroom] ∞ Tangle Kelp < Jicamagic (Place On Middle)</color>\n",
+      "sourceFieldsSha256": "b5b9ad24069b9a52dfe6f2d2c63a5a64ad8daa3b3e71660a7ed292cf2a0e03ed"
+    },
+    {
       "id": 1176,
       "name": "Mind-blover",
       "info": "Mind-blover can pull back hypnotized zombies!\n\n<color=black>Special: </color><color=#8B0000>Pulls all hypnotized zombies back, lasting for 5s, but reduces their HP by 10% max Toughness (except for zombies in the leftmost column).</color>",
@@ -3557,6 +3565,22 @@
       "sourceFieldsSha256": "b42d37fb3507af9a1f973b0d84ec9666f52aee46ac0fbdbc266549f0413b644b"
     },
     {
+      "id": 1339,
+      "name": "Land-mine",
+      "introduce": "<align=left><color=black>After lying in wait for a long time, Land-mine has drawn sufficient strength from sunlight and moisture, gaining power comparable to a Cherry Bomb. \"Spudow!\" he shouted, but the zombies were only surprised.</color>",
+      "info": "Land Mine can grow twice, increasing its damage and range with each growth.\n\n<color=black>Damage: </color><color=#8B0000>900 (Initial)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Starts in an armed state. Grows 30s after appearance, doubling its damage.\n<color=black>•</color> After another 30s, grows again and increases explosion radius to 1.5 tiles across lanes.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sea-shroom > Potato Mine</color>\n",
+      "sourceFieldsSha256": "f48c1323aef35009f6ebbc232c2f7a85a225e9d65a07ed0917b776818a177d14"
+    },
+    {
+      "id": 1340,
+      "name": "Sea-mine",
+      "introduce": "<align=left><color=black>The moment he enters the pool, Sea-mine absorbs water like a little water baby, convinced this will greatly amplify his explosive power. While this does turn out to be true, he still cannot understand how it all works, just as he cannot understand why the pool is never completely filled with dead zombies either.</color>",
+      "info": "Sea-mine can grow twice, increasing its damage and range with each growth.\n\n<color=black>Damage: </color><color=#8B0000>900 (Initial)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Starts in an armed state. Grows 30s after appearance, doubling its damage.\n<color=black>•</color> After another 30s, grows again and increases explosion radius to 1.5 tiles across lanes.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "9ec9faab973c80cb34c5d4c98a8bfbc7e12d35372762391766e0090ff3b7d5fb"
+    },
+    {
       "id": 1341,
       "name": "Blacklight Plantern",
       "info": "Blacklight Plantern can give Doomwood extra charges, and gives lasers explosive properites!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Plantern traits.\n<color=black>•</color> Every 3s, supplies Doomwoods in a 3×3 area with 3 Irradiation value.\n<color=black>•</color> Anti-ground Lasers from Lumos Cactus/Ray-shroom turn purple and gain the ability to trigger a 1-tile explosion dealing 10 damage on hit after passing through.</color>",
@@ -3587,6 +3611,14 @@
       "introduce": "<align=left><color=black>Doom Squash rarely speaks to anyone on the lawn. It silently moves from place to place, leaving craters behind. Rumor has it that it was originally supposed to be deployed under \"dire circumstances\" but somehow escaped containment.\n\n- Edited by cassidy</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Squash + Doom-shroom</color>\n",
       "sourceFieldsSha256": "4d3926921f1c61b09e29d4baf0dc5ccb84a4bc4caab5088caca2ce6176c44738"
+    },
+    {
+      "id": 1347,
+      "name": "Multipeater",
+      "introduce": "<align=left><color=black>\"You two have already taken turns for three whole minutes, now it's my turn!\" The three heads of the Multipeater have been competing for shared items since childhood, from marbles, to comic books, to a limited-edition commando badge carved from peas.</color>",
+      "info": "Multipeater can switch between three attack modes, allowing flexible allocation of firepower.\n\n<color=black>Damage: </color><color=#8B0000>20×6(or n)/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Has three attack modes that can be switched by tapping on it; targeting behavior changes accordingly:\n<color=black>•</color> 1. Standard Mode: Fires 2 peas each into his own lane and the 2 adjacent lanes;\n<color=black>•</color> 2. Spread Mode: Fires 1 peas each into every lane (if the map has fewer than 6 lanes, the damage from missing shots is evenly redistributed among the remaining shots);\n<color=black>•</color> 3. Focus Mode: Fires 6 peas each into his own lane.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Threepeater</color>\n",
+      "sourceFieldsSha256": "832e9f5d324f585a455f914907fc1b0fa9ea8d56a7e281b43b800cf60dc0d1c6"
     },
     {
       "id": 1348,
