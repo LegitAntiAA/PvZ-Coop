@@ -1,6 +1,5 @@
 // Genuine PotatoSeed MonoBehaviour, distinct from Bullet_puffPotato7.
 // Start owns a WaitForSeconds(1.5); Update translates before accelerating.
-bool ConfigureNativeSourceThrowToPoint22841(Projectile*,float,float,float);
 namespace {
 bool UpdateNativeSourcePotatoSeed41(Projectile*p)
 {

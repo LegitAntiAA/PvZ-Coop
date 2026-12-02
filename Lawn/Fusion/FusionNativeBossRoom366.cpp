@@ -235,6 +235,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
  }
  if(kind==938&&FusionUsesSource41Plant(938))return ApplyNativeSourceGoldHypno938(p);
  if(TryCrashedNativeSourceInstantBomb41(p))return true;
+ if(CrashedNativeSourcePotathisom41(p))return true;
  if(CrashedNativeSourcePeaMine1007_41(p))return true;
  if(CrashedNativeSourceSeaMine41(p))return true;
  d->crushFlags366|=1;

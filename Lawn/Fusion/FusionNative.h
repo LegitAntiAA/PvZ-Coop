@@ -1,5 +1,6 @@
 #include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionSourcePotMove41Rules.h"
+#include "FusionSourcePotathisom41State.h"
 #include "FusionSourceShooter33Rules.h"
 #include "FusionSourceLanternPea41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
@@ -296,6 +297,7 @@ struct NativePlantData
     SourcePlantwalker41State sourcePlantwalker41;
     SourceSeaMine41State sourceSeaMine41;
     SourcePeaMine1007State41 sourcePeaMine1007_41;
+    SourcePotathisom41State sourcePotathisom41;
     float sourceGraveOffsetY41=0; // Actual Gravebuster root Transform displacement, source units/down.
     SourceWinterMelon957State sourceWinterMelon95741;
     SourcePortalPea41State sourcePortalPea41;
@@ -406,6 +408,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(!SourceSeaMine41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaMine41))return false;
     if(!SourcePeaMine1007FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaMine1007_41))return false;
+    if(!SourcePotathisom41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotathisom41))return false;
     if(!SourceGrave41OffsetValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceGraveOffsetY41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==309&&
        (d.sourceAttack41.timeline.ready?!SourceSniperLeaves309SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
@@ -459,7 +462,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool necro=FusionUsesSource41Plant(d.kind)&&d.kind==228&&SourceNecroflame228AttackValid41(s,d.batchShotCount);
         const bool walker=FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind)&&SourcePlantwalker41AttackValid(s,d.batchShotCount);
         const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave)return false;
+        const bool potathisom=FusionUsesSource41Plant(d.kind)&&d.kind==1364&&SourcePotathisom41AttackValid(s,d.batchShotCount);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -527,6 +531,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(s.policy==SourcePlantAttack41Policy::Thrower)return SourceThrower41TimelineExactValid(d.kind,s)&&
         !s.shootSpeedWritten&&!s.selfSpeedPresent&&!s.timeline.nearZombie;
     if(SourceGrave41Kind(d.kind))return SourceGrave41AttackValid(s,d.batchShotCount);
+    if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
         SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&

@@ -1,4 +1,5 @@
 #include "FusionNativeGeneratedLobber41.h"
+#include "FusionNativeIceSword14341.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeShooterBatch.h"
@@ -18,6 +19,7 @@
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeWorldRemainder269.h"
+#include "FusionNativePlacement.h"
 #include "FusionNative.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeStar269.h"
@@ -414,9 +416,11 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceWinterCloud41.inc"
 #include "FusionSourceTentacle960_41.inc"
 #include "FusionSourceFlyingDragon979_41.inc"
+#include "FusionSourcePotatoSeed41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
+    if(s->family==NativeWorldRemainder269Family::PotatoSeed41)return UpdateNativeSourcePotatoSeed41(p);
     if(s->family==NativeWorldRemainder269Family::JumpSun41)return UpdateJumpSun41(p);
     if(s->family==NativeWorldRemainder269Family::Radiation41)return UpdateSourceRadiation41(p);
     if(s->family==NativeWorldRemainder269Family::ConnectPortal41)return UpdateSourceConnectPortal41(p);

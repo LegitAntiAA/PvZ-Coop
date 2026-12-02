@@ -25,7 +25,7 @@ inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
     if(action.kind==SourceDelayedAction41Kind::PotatoMineRiseOver41)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=1.f&&action.lifetimeSerial&&
-        action.capturedX==0&&action.capturedY==0&&action.capturedReport==1007&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&
+        action.capturedX==0&&action.capturedY==0&&(action.capturedReport==1007||action.capturedReport==1364)&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&
         !action.index&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.ordinal;
     if(action.kind==SourceDelayedAction41Kind::BambooDragon979Summon)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.2f&&action.lifetimeSerial&&

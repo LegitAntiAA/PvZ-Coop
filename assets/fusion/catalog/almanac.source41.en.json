@@ -3813,6 +3813,14 @@
       "sourceFieldsSha256": "90a4f385668a9a82d5b11e3b5f0e95b462c6044d2ef113088f521675428540f2"
     },
     {
+      "id": 1364,
+      "name": "Crater-tot",
+      "introduce": "<align=left><color=black>As the head chef of a French fry restaurant, Crater-tot runs a tight kitchen and is known for his strict, no-nonsense management. But behind his successful spud career lies a personal struggle: his explosive temper means he can no longer make delicious fries.</color>",
+      "info": "Crater-tot causes a Doom-shroom explosion on its tile once armed, then spawns more Potato Mines accross the lawn!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Short plant. When it explodes, it also triggers a Doom-shroom effect, then throws potato chunks onto 5 empty tiles. Each chunk creates a fully armed Potato Mine as soon as it lands.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "1cffe080f892a88a6d54594de1dfe56eee8a5e0c389a81e13a94d13ed9785502"
+    },
+    {
       "id": 1365,
       "name": "Zodiac-shroom",
       "introduce": "<align=left><color=black>Zodiac-shroom worries that the loose tuft of fuzz on top of his cap makes him look silly, though most zombies would never understand why that bothers him.</color>",

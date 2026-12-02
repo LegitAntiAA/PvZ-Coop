@@ -31,7 +31,7 @@ bool Traits(const Plant* p,bool& invincible,bool& pumpkin,bool& flying,bool& pot
 {
     if(!p||!GetNativePlantData(p))return false;bool lily=false;
     if(!GetNativeRemaining269PlantTags(p,flying,pumpkin,pot,lily))return false;
-    invincible=NativeSourcePeaMine1007Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||
+    invincible=NativeSourcePotathisomInvincible41(p)||NativeSourcePeaMine1007Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||
         NativeShooterBatchInvulnerable(p)||NativeStar269Invulnerable(p)||NativeRemaining269Invulnerable(p);
     return true;
 }

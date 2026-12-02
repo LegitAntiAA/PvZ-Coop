@@ -180,6 +180,12 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.secondaryEvents);
     }
     if(!SourcePeaMine1007FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePeaMine1007_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1364){
+        auto&s=v.sourcePotathisom41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.F32(s.flashInterval);io.F32(s.flashTime);
+        auto&t=s.flash;io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
+        io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.flashEvents);
+    }
+    if(!SourcePotathisom41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePotathisom41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&SourceGrave41Kind(v.kind))io.F32(v.sourceGraveOffsetY41);
     if(!SourceGrave41OffsetValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourceGraveOffsetY41))io.valid=false;
     if(v.kind==1416)io.F32(v.sourceThornsShulkAngle1416_41);
@@ -564,6 +570,9 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
     {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::PotatoSeed41){io.U8(v.potatoSeed41.column);io.U8(v.potatoSeed41.row);
+        if(!SourcePotatoSeed41Valid(v.potatoSeed41))io.valid=false;
+    }else if(!SourcePotatoSeed41Fresh(v.potatoSeed41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::FlyingDragon979_41){auto&d=v.flyingDragon979_41;
         io.Bool(d.ready);io.U8(d.status);io.F32(d.speed);io.F32(d.moreX);io.Bool(d.attack);io.I32(d.shootAnchorAge);
         if(!SourceFlyingDragon979Valid41(d,v.ageTicks))io.valid=false;
@@ -987,6 +996,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                !SourceGrave41OffsetValid(v.kind,true,v.sourceGraveOffsetY41)||v.batchMode||v.batchBagCount||v.batchRageTicks||
                v.damageStage||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
                (v.shootSeconds!=-1&&(v.shootSeconds<0||v.shootSeconds>4.511f)))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1364){
+            if(!v.sourcePotathisom41.ready||!SourcePotathisom41FieldsValid(v.kind,true,v.sourcePotathisom41)||
+               !v.sourceAttack41.timeline.ready||!SourcePotathisom41AttackValid(v.sourceAttack41,v.batchShotCount)||
+               v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||
+               v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1007){
@@ -1499,6 +1515,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.worldRemainder269Aux)
     {
         const auto& d=record.data;
+        if(d.family==NativeWorldRemainder269Family::PotatoSeed41&&d.potatoSeed41.row>=NativeFusionRowsForBackground(frame.background))return false;
         if(d.family==NativeWorldRemainder269Family::Radiation41&&++radiationCount41>1)return false;
         if(d.family==NativeWorldRemainder269Family::WinterCloud41&&++winterCloudCount41>1)return false;
         const bool tentacle=d.family==NativeWorldRemainder269Family::Tentacle960_41;

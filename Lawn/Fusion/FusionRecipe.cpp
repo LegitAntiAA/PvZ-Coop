@@ -126,6 +126,7 @@ const FusionRecipe kRecipes[] =
     {4, 7, 1362}, // Fusion4.1 source acquisition
     {4, 8, 1231}, // Fusion4.1 source acquisition
     {4, 9, 1171}, // PotatoMine + ScaredyShroom -> ScaredyPotato
+    {4, 11, 1364}, // Fusion4.1 source acquisition
     {4, 16, 1163}, // PotatoMine + Jalapeno -> JalaMine
     {4, 18, 1421}, // Fusion4.1 source acquisition
     {4, 19, 1339}, // Fusion4.1 source acquisition
@@ -264,6 +265,7 @@ const FusionRecipe kRecipes[] =
     {11, 1, 1248}, // Fusion4.1 source acquisition
     {11, 2, 1332}, // Fusion4.1 source acquisition
     {11, 3, 1236}, // Fusion4.1 source acquisition
+    {11, 4, 1364}, // Fusion4.1 source acquisition
     {11, 5, 1192}, // DoomShroom + Chomper -> DoomChomper
     {11, 7, 1043}, // DoomShroom + FumeShroom -> DoomFume
     {11, 8, 1045}, // DoomShroom + HypnoShroom -> HypnoDoom
