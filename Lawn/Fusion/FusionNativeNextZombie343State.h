@@ -10,8 +10,16 @@ struct NativeEternal41Contact
  uint32_t uid=0,token=0;uint16_t net=0,kind=0;int64_t collider=0;bool zombie=false;
  bool operator==(const NativeEternal41Contact&)const=default;
 };
+struct NativeLegionExplosionJob41 {uint32_t id=0;int column=0,index=-2,row=0;float seconds=0;};
 struct NativeNextZombie343State
 {
+    bool fleetStarted41=false,legionSuppressStart41=false,legionRetired41=false,legionBodyRemoved41=false;
+    NativeEternal41Contact legionPair41{},legionNext41{}; // Actual nullable Legion references, full generations.
+    int32_t legionRevives41=0,sniperShots24641=0;
+    int legionStartColumn41=0,legionEndColumn41=0,sniperRow24641=-1;
+    uint32_t legionExplosionNext41=0;std::vector<NativeLegionExplosionJob41>legionExplosions41;
+    float voodooSeconds24741=10;
+    bool sniperShooting24641=false,voodooExpired24741=false;
     float dolphinModeSeconds24941=10;int32_t dolphinShots24941=0;bool dolphinJumping24941=false; // Actual HOST clocks.
     bool boatSubStarted41=false,impStarted41=false; // HOST ONLY actual deferred Start, keyed by full local generation.
     bool gargStarted41=false,goldGrowing241_41=false; // HOST ONLY actual Start / stopped Bigger coroutine.

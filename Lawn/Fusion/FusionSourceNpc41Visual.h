@@ -195,6 +195,11 @@ inline constexpr NativeNpc41Model kNativeNpc41Models[]={
     {71,"zombie-source41-71","Resources/zombies/_prefab/BoatImp.prefab","56c9b6ac70532617a58ba20ffa9b511c53daed1ce6e001ce716d9c3da19a820b",0,true,false},
     {237,"zombie-source41-237","Resources/zombies/_prefab/CherrySubmarine.prefab","dd99a2e50364178f7620cbef690ac7372cbc1717f99d9442147c06480d09eb8d",0,false,false},
     {249,"zombie-source41-249","Resources/zombies/_prefab/UltimateDolphin.prefab","9a0222a5a3ee683c9ccc2c5d763ebd674772935f1c230423fc037d8afc4504fd",0,false,false},
+    {226,"zombie-source41-226","Resources/zombies/_prefab/LegionZombie.prefab","acc08883c184c256e33e4ccd347e849f812aef1bf22bdcd30b0f379d5526a6f2",0,true,false},
+    {243,"zombie-source41-243","Resources/zombies/_prefab/UltimateLegionZombie.prefab","f62c37bf8315de4aaeb67416999affd6d15999acdc94ef6350b5abb8d64ae74f",0,true,false},
+    {246,"zombie-source41-246","Resources/zombies/_prefab/LegionSniperZombie.prefab","b6e4ea41a1e24a3ffe321067a1ebdad2cb0c2fae63c41682a02eddb74a301304",0,true,false},
+    {247,"zombie-source41-247","Resources/zombies/_prefab/VoodooDollZombie.prefab","7b64c8b251f587cfd5ea6bafe87a12bbc06b29ed01703336867175d21877f609",0,false,false},
+    {255,"zombie-source41-255","Resources/zombies/_prefab/BlackTrainZombie.prefab","0b600e758ab926499d8d653b667dc854bd39baf0e1aa830af115a60a4d4d1dd6",0,false,false},
 };
 inline const NativeNpc41Model* FindNativeNpc41Model(uint16_t kind)
 {for(const auto& model:kNativeNpc41Models)if(model.kind==kind)return &model;return nullptr;}

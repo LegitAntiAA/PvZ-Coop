@@ -1247,6 +1247,13 @@
       "sourceFieldsSha256": "0a85605dc336d0ace7a340c3037ee0ce49206b900f51cf5873f99aa2814bcf8e"
     },
     {
+      "id": 226,
+      "name": "Alpha Assassin Squad",
+      "introduce": "<align=left><color=black>The Alpha Assassin Squad moves like shadows, striking faster than a breath and leaving no trace behind—except for the occasional zombie body, of course. They never miss a target, and they never leave anyone alive to tell the tale.</color>",
+      "info": "Typically operating in pairs, with elite members deploying as a full squad when necessary.\n\n<color=black>Damage: </color><color=#4B0082>500 × 2 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>6000 + 6000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to being hypnotized. Appear in pairs. When appearing as a mini-boss, 5 spawn in one lane at once, with their health increased by 5×.\n<color=black>•</color> If they take fatal damage while any member of the group is still alive, they become incapacitated (up to 2 times). Otherwise, the whole squad dies simultaneously.\n<color=black>•</color> While incapacitated, they're immune to damage and knockback (only for the first time), block projectiles, but won't be targeted by plants.\n<color=black>•</color> After 10s of incapacitation, they revive with full health, charge forward 2.5 tiles, which deals 500 damage to all plants they collide with, and trigger a Jack-in-the-Box Explosion.\n<color=black>•</color> If killed by Chompers or other insta-kill methods, both they and their squad immediately perish.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now always invincible when incapacitated\n2. Can now appear as a Mini-boss: Omega Assassin Squad</color>",
+      "sourceFieldsSha256": "eb55b6248e14df6bb2128414d002992d47ec9fb3b4eac7ff0e006a72f162aa03"
+    },
+    {
       "id": 227,
       "name": "Frost Tall-nut Iceclaw",
       "info": "Frost Tall-nut Zombies with icy claws. They pack a punch.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Frost Tall-nut Zombie. Transformed from regular zombies by Doominator and Thornminator.</color>",
@@ -1315,12 +1322,26 @@
       "sourceFieldsSha256": "00e01576ec5506c16b6a6b97d1847808e095f170e1572ce051a861ec94d87863"
     },
     {
+      "id": 243,
+      "name": "Omega Assassin Squad",
+      "introduce": "<align=left><color=black>Their blades can cut through anything. They can infiltrate any defense. Their coordination and teamwork have long since reached perfection. When they mobilize, they become a legion capable of sweeping aside all obstacles, rendering the garden's so-called impregnable defenses completely meaningless.</color>",
+      "info": "Elite Assassin Zombies that deploy as a coordinated unit.\n\n<color=black>Damage: </color><color=#4B0082>500 × 2 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>30000 +30000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Comes in a unit with 5 in each lane.\n<color=black>•</color> Has no resistance against insta-kills. When taking fatal damage, if another squadmate in the same unit is not incapacitated, they remain at 1 HP and enter an incapacitated state instead (up to 2 times).\n<color=black>•</color> While incapacitated, they're immune to damage and knockback (only for the first time), block projectiles, but won't be targeted by plants.\n<color=black>•</color> After 10s of incapacitation, they revive with full health, charge forward 2.5 tiles, which deals 500 damage to all plants they collide with, and trigger a Jack-in-the-Box Explosion.</color>",
+      "sourceFieldsSha256": "3abeaac6c1e96b44633b6c2f760e6040b7e402578a3f1971a780c2e8ed4725a4"
+    },
+    {
       "id": 245,
       "name": "D.A.M.P. Disc",
       "introduce": "<align=left><color=black>This modified Frost Legion Frayer Disc; titled the \"Damage Absorption Mitigation Platform\" Disc (or D.A.M.P. Disc for short), has been significantly improved in terms of its toughness, strength, durability, and eco-friendliness. Dr. Edgar Zomboss has called it his greatest technological advancement of the past week. 'I've eliminated all the flaws of the old model,' he said, 'including the pilot.'</color>",
       "info": "Emits a magnetic field to block plant damage absorption and bolden the resilience of zombies underneath it.\n\n<color=black>Toughness: </color><color=#4B0082>4500</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Plants beneath it cannot have their damage absorbed for 1 second.\n<color=black>•</color> Zombies that were previously under the D.A.M.P. Disc gain +100 DR value (unstackable).</color>",
       "cost": "",
       "sourceFieldsSha256": "60314a5e2859dfea37273cc0364faa87832a084745038c06388e11819d66130e"
+    },
+    {
+      "id": 246,
+      "name": "Alpha Assassin Hitman",
+      "introduce": "<align=left><color=black>He is the shadow hunter of the Zombie Special Forces. He lurks in the darkest corners, takes aim in the stillest moments, and is determined to become the ultimate member of the elusive Alpha Squad. He listens to the battle hymns, echoing their final notes from the edge of the mist — a familiar melody sung until his final breath.</color>",
+      "info": "Stakes out targets from a distance; operates solo; and takes down enemies with certainty after 6 shots.\n\n<color=black>Damage: </color><color=#4B0082>500 (Sniper)</color>\n<color=black>Toughness: </color><color=#4B0082>3000 +3000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to hypnotization and knockback.\n<color=black>•</color> Begins attacking once he reaches the farthest-right column of the lawn. Every 2 seconds, he will snipe the left-most plant in his lane that is not a pot (prioritizing pumpkins -> plants -> drones).\n<color=black>•</color> Every 6th shot will instantly kill the plant he is targetting, regardless of damage absorption or reduction. If he is forced to switch lanes (excluding the zombie gloves), the shot count is reset.</color>",
+      "sourceFieldsSha256": "3a00987b16c0765a50e8351960106822ea8f323041a611e02aa73af8b14c8915"
     },
     {
       "id": 248,
@@ -1376,6 +1397,13 @@
       "introduce": "<align=left><color=black>After comprehensively considering the graveyard's size and material supplies, Dr. Zomboss decided that War Elephant Zombies should be deployed in squads of at most three. However, the Striker and the Archduke raised objections, arguing that three elephants are simply not enough for them to play a game of Chinese chess.</color>",
       "cost": "",
       "sourceFieldsSha256": "0ee2705db8ebb0dee5973497cac96dc70ed14e76bb9cbb938c1e468e69600dfb"
+    },
+    {
+      "id": 255,
+      "name": "Buckshot Bobsled Brigade",
+      "introduce": "<align=left><color=black>Four Giga Football-nut Zombie pooled a year's worth of salary to buy and modify this extended motorized sled. Although its previous owner was quite skilled in ice dancing, rather than performing the 'Dance of the Little Swans', they now only intend to perform the 'Four Heavenly Kings' for the plants.</color>",
+      "info": "Delivers a squad of 4 Buckshot Commando Zombies to the battlefield.\n\n<color=black>Toughness: </color><color=#4B0082>3000\n<color=black>Movement Speed: </color>Medium\n<color=black>Traits: </color>Immune to knockback. Ignores plants.\n<color=black>•</color> Loses HP equal to 1% of its Toughness every 0.1 seconds.\n<color=black>•</color> Instantly dies upon reaching the fourth column and to its left, spawning 4 Buckshot Commando Zombies upon death.\n<color=black>Odyssey Modifiers:</color>\n1. Now has immunity to Freeze and Butter\n2. Now enters the battlefield rapidly, but its speed gradually decreases</color>",
+      "sourceFieldsSha256": "920ca0b3c6ee02b3e3888fbd5c9ac641eb7dd074d390a8bb21a4a6981a017461"
     },
     {
       "id": 256,

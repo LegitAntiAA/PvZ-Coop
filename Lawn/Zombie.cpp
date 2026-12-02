@@ -27,6 +27,7 @@
 #include "Fusion/FusionNativeHeavyZombie313BBridge.h"
 #include "Fusion/FusionNativeExtendedZombie313Bridge.h"
 #include "Fusion/FusionNativeSourceLifecycle313.h"
+#include "Fusion/FusionNativeFleet5_41.h"
 #include "Fusion/FusionNativeSourceClock313.h"
 #include "Fusion/FusionSourceZombieTypes313.h"
 #include "Fusion/FusionAnimation.h"
@@ -9890,6 +9891,8 @@ int Zombie::TakeShieldDamage(int theDamage, unsigned int theDamageFlags)
 {
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()||mDead))return 0;
     int typed313=0;
+    if(const auto*d=LawnFusion::GetNativeSourceZombieData(this);d&&LawnFusion::SourceLegionKind41(d->kind)&&LawnFusion::FusionUsesSource41Zombie(d->kind))
+    {if(!LawnFusion::ApplyNativeLegionArmor41(this,theDamage,typed313))if(auto*s=LawnFusion::EditNativeExtendedZombie313(this))s->failed=true;return typed313;}
     if(const auto*d=LawnFusion::GetNativeSourceZombieData(this);d&&(d->kind==70||d->kind==251||d->kind==252)&&LawnFusion::FusionUsesSource41Zombie(d->kind))
     {if(!LawnFusion::ApplyNativeSourceHorseRiderArmor41(this,theDamage,typed313))if(auto*s=LawnFusion::EditNativeExtendedZombie313(this))s->failed=true;return typed313;}
     if(LawnFusion::ApplyNativeSourceLostMachineArmor41(this,false,theDamage,typed313))return typed313;

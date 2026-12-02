@@ -1,3 +1,4 @@
+#include "FusionNativeFleet5_41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeLobber.h"
 #include "FusionNativeProducer.h"
@@ -70,7 +71,7 @@ thread_local std::vector<Ref> active;
 struct Scope{explicit Scope(const Ref& r){active.push_back(r);}~Scope(){active.pop_back();}};
 bool Active(const Ref& r)
 {for(const auto& a:active)if(a.board==r.board&&a.uid==r.uid&&a.epoch==r.epoch&&a.token==r.token)return true;return false;}
-int Reason(uint16_t kind,int reason){if(kind==54&&FusionUsesSource41Zombie(kind))return 2;if(kind==223&&FusionUsesSource41Zombie(kind))return reason==1?1:2;if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||FusionBungeeShared41Kind(kind)||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
+int Reason(uint16_t kind,int reason){if(FusionUsesSource41Zombie(kind)){if(kind==247)return 0;if(kind==255)return reason==1?1:2;}if(kind==54&&FusionUsesSource41Zombie(kind))return 2;if(kind==223&&FusionUsesSource41Zombie(kind))return reason==1?1:2;if(kind==259&&reason==2)return 0;if(kind==60&&FusionUsesSource41Zombie(60))return 2;return FusionDrownCatapultA41Kind(kind)||FusionBungeeShared41Kind(kind)||FusionSourceDriverA41Kind(kind)||FusionSubmarineA41Kind(kind)||((kind==31||kind==112)&&FusionUsesSource41Zombie(kind))?(reason==1?1:2):reason;}
 bool Definition(ReanimationType type,std::string* error)
 {
  ReanimatorEnsureDefinitionLoaded(type,false);
@@ -141,6 +142,7 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
  if(FusionSourceDriverA41Kind(r.kind)&&!z->mMindControlled)
  {const uint16_t children[]={r.kind==321?uint16_t(10):uint16_t(r.kind-1)};FusionSourceDeathBudget319 extra;
   if(!EnsureNativeSourceZombieClosure280(r.board,children,error)||!GetNativeSourceZombieBirthBudget319(r.board,children,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
+ if(r.kind==255&&FusionUsesSource41Zombie(255)){FusionSourceDeathBudget319 extra;if(!PlanNativeTrain25541Death(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==68){FusionSourceDeathBudget319 extra;if(!PlanNativeChickenImp68Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==335&&!z->mMindControlled){const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;FusionSourceDeathBudget319 extra;extra.projectiles=int(s->ammo)*14;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==63){FusionSourceDeathBudget319 extra;if(!PlanNativeGoldBungee63Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
@@ -307,10 +309,17 @@ bool CanRetireNativeSourceZombieBatch313(Board* b,std::span<const uint32_t> ids,
 bool CanRetireNativeSourceZombieBatch313(Board* b,std::span<const uint32_t> ids,int reason,std::string* error)
 {return CanRetireNativeSourceZombieBatch313(b,ids,reason,FusionSourceDeathBudget319{},error);}
 bool CanRetireNativeSourceZombie313(Zombie* z,int reason,std::string* error)
-{Ref r;if(!Capture(z,r))return false;const std::array<uint32_t,1> ids={r.uid};return CanRetireNativeSourceZombieBatch313(r.board,ids,reason,error);}
+{Ref r;if(!Capture(z,r))return false;
+ if(FusionUsesSource41Zombie(r.kind)&&SourceLegionKind41(r.kind)){
+  if(reason<0||reason>3)return false;if(!CanRetireNativeFleet41(z,reason))return false;if(reason==3)reason=0;
+ }
+ const std::array<uint32_t,1> ids={r.uid};return CanRetireNativeSourceZombieBatch313(r.board,ids,Reason(r.kind,reason),error);}
 bool RetireNativeSourceZombie313(Zombie* z,int reason)
 {
- Ref r;if(!Capture(z,r)||reason<0||reason>2)return false;
+ Ref r;if(!Capture(z,r)||reason<0||reason>(SourceLegionKind41(r.kind)&&FusionUsesSource41Zombie(r.kind)?3:2))return false;
+ if(SourceLegionKind41(r.kind)&&FusionUsesSource41Zombie(r.kind)&&!NativeSourceDeathIgnoresGarlic313(z)){
+  if(!CanRetireNativeSourceZombie313(z,reason))return false;bool proceed=false;if(!BeforeNativeLegionDeath41(z,reason,proceed))return false;if(!proceed)return true;
+ }
  // Real SuperHorse.Die0 does not enter BaseDie/ClearDeathStatus/Event2.
  bool horseConsumed=false;if(!ApplyNativeSourceHorseRiderDie41(z,reason,horseConsumed))return false;if(horseConsumed)return true;
  reason=Reason(r.kind,reason);

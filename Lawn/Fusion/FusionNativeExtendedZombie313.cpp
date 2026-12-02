@@ -1,3 +1,4 @@
+#include "FusionNativeFleet5_41.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeZombies.h"
@@ -287,6 +288,7 @@ bool ThrowNativeExtendedImp313(Zombie* z,NativeExtendedZombie313State& s,const N
 }
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,const NativeExtendedZombie313Hooks& h)
 {
+    if(const auto*d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==226||d->kind==243||d->kind==255)){if(!ApplyNativeFleetBody41(z,damage))s.failed=true;return true;}
     if(FusionBoatSub41Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)){if(!ApplyNativeBoatSub41Body(z,damage))s.failed=true;return true;}
     if(FusionSourceGargFamily41Kind(GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->kind:0xffff)){if(!ApplyNativeGarg41Body(z,damage))s.failed=true;return true;}
     if(NativeSourceLostMachineBodyImmune41(z))return true;

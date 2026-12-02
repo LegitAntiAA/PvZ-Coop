@@ -1,3 +1,4 @@
+#include "FusionNativeFleet5_41.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeReactive41.h"
 #include "FusionSourceZombieDamageEvent41Rules.h"
@@ -228,6 +229,9 @@ bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,boo
     if(!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard)||raw<0||!SourceTypedDamage315Supported(type)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     const auto* d=GetNativeSourceZombieData(z);
+    if(d->kind==247&&FusionUsesSource41Zombie(247))return CanApplyNativeVoodoo24741(z,type,raw,report,fix);
+    if(NativeLegionFake41(z))return CanRetireNativeSourceZombie313(z,0);
+    if(SourceLegionKind41(d->kind)&&FusionUsesSource41Zombie(d->kind))fix=false;
     if(d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
     if(d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(d->kind==54&&FusionUsesSource41Zombie(54))return CanApplyNativeTrainingDummy54Damage(z,type,raw,report,fix);
@@ -304,7 +308,7 @@ bool CanApplyNativeSourceCharred315(Zombie* z,int damage,std::string* error,int 
     if(NativeSnowBroad41CharredNoPicture(z)||NativeNutExtra41CharredNoPicture(z))return CanApplyNativeSourceTypedDamage41(z,12,damage,report,fix);
     const auto* d=GetNativeSourceZombieData(z);
     if(d&&FusionUsesSource41Zombie(d->kind)&&
-       (SourceMaxDamage14Npc41(d->kind)||d->kind==219||SourcePaperCharredRedirect41(z)))
+       (SourceLegionKind41(d->kind)||SourceMaxDamage14Npc41(d->kind)||d->kind==219||SourcePaperCharredRedirect41(z)))
         return CanApplyNativeSourceTypedDamage41(z,10,damage,report,fix);
     return CanApplyNativeSourceType12Picture315(z,damage,error,report,fix);
 }
@@ -316,7 +320,7 @@ bool ApplyNativeSourceCharred315(Zombie* z,int damage,int report,bool fix)
     const auto* maxSource=GetNativeSourceZombieData(z);
     // Source68C520 virtual Charred defaults to10; Type14 is retained by callers
     // using the typed API directly. It never substitutes a burned picture.
-    if(maxSource&&FusionUsesSource41Zombie(maxSource->kind)&&(SourceMaxDamage14Npc41(maxSource->kind)||maxSource->kind==219))
+    if(maxSource&&FusionUsesSource41Zombie(maxSource->kind)&&(SourceLegionKind41(maxSource->kind)||SourceMaxDamage14Npc41(maxSource->kind)||maxSource->kind==219))
         return ApplyNativeSourceTypedDamage41(z,10,damage,report,fix);
     if(SourcePaperCharredRedirect41(z))return ApplyNativeSourceTypedDamage41(z,10,damage,report,fix);
     if(GetNativeSourceZombieData(z)&&GetNativeSourceZombieData(z)->kind==222)return ApplyNativeSourceTypedDamage313(z,10,damage,fix,report);
@@ -331,6 +335,9 @@ bool ApplyNativeSourceCharred315(Zombie* z,int damage,int report,bool fix)
 bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,int sourceReportType)
 {
     if(!Authority(z)||raw<0||!SourceTypedDamage315Supported(sourceType))return false;
+    if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==247&&FusionUsesSource41Zombie(247))return ApplyNativeVoodoo24741(z,sourceType,raw,sourceReportType,fix);
+    if(NativeLegionFake41(z)){z->mJustGotShotCounter=20;return RetireNativeSourceZombie313(z,0);}
+    if(SourceLegionKind41(GetNativeSourceZombieData(z)->kind)&&FusionUsesSource41Zombie(GetNativeSourceZombieData(z)->kind))fix=false;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==250&&FusionUsesSource41Zombie(250)&&IsNativeSourcePortalBalloon250Fake41(z))return true;
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==54&&FusionUsesSource41Zombie(54))return ApplyNativeTrainingDummy54Damage(z,sourceType,raw,sourceReportType,fix);
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==241&&FusionUsesSource41Zombie(241)){int transformed=0;bool immune=false;if(!NativeGarg41RawDamage(z,raw,fix,transformed,immune))return false;if(immune)return true;}
