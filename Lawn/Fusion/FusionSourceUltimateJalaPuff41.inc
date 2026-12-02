@@ -108,8 +108,9 @@ bool TryNativeSourceJalaPuffRescue41(Plant*victim)
   // then falls through to the separate ordinary977 protector search.
   d->sourceTargetPlant41={};(void)JalaPuffUpdateShield41(p);GetNativePlantData(victim)->sourceJalapuff41={};return false;
  }
+ float freezeX=0,freezeY=0;if(!RootPoint(victim,freezeX,freezeY))return false;
  NativePlant41Key owner,target;if(!TryBindNativePlant41(p,owner)||!TryBindNativePlant41(victim,target)||victim->mPlantMaxHealth<=0||
-    !CanApplyNativeSourceJala41(world.b,victim->mRow,d->sourceAttack41.damage,990,nullptr,true)||!CanApplyNativeSourceGlobalFreeze41(world.b,400))return false;
+    !CanApplyNativeSourceJala41(world.b,victim->mRow,d->sourceAttack41.damage,990,nullptr,true)||!CanApplyNativeSourceGlobalFreeze41(world.b,freezeX,freezeY,400))return false;
  const bool curtain=HasNativeTravelAdvanced369(world.b,47);
  victim->mPlantHealth=1;NativePlantHealthChanged(victim);
  if(!world.Same())return true;victim=JalaPuffAllocated41(target);if(!victim)return true;

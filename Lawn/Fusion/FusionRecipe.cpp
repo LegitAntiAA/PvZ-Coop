@@ -424,7 +424,10 @@ const FusionRecipe kRecipes[] =
     {24, 4, 1190}, // Pumpkin + PotatoMine -> PotatoPumpkin
     {24, 6, 1349}, // Fusion4.1 source acquisition
     {24, 9, 1200}, // Reviewed source4.1 shared passive-family acquisition
+    {24, 10, 1436}, // Fusion4.1 source acquisition
     {24, 11, 1371}, // Fusion4.1 source acquisition
+    {24, 14, 1435}, // Fusion4.1 source acquisition
+    {24, 16, 1413}, // Fusion4.1 source acquisition
     {24, 17, 1464}, // Fusion4.1 source acquisition
     {24, 18, 1288}, // Fusion4.1 source acquisition
     {24, 19, 1334}, // Reviewed source4.1 shared passive-family acquisition
@@ -579,7 +582,9 @@ const FusionRecipe kRecipes[] =
     {40, 36, 1406}, // Fusion4.1 source acquisition
     {40, 37, 1403}, // Fusion4.1 source acquisition
     {40, 39, 1402}, // Fusion4.1 source acquisition
+    {42, 44, 1476}, // Fusion4.1 source acquisition
     {44, 38, 1479}, // Fusion4.1 source acquisition
+    {44, 42, 1476}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {903, 29, 921}, // UltimateChomper + Garlic -> GarlicUltimateChomper

@@ -30,6 +30,7 @@
 #include "FusionSourcePortalPea41Rules.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionSourceLichen41Rules.h"
+#include "FusionSourceThrower41Rules.h"
 #include "FusionNativeKinematics41.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCapturedAttack41Rules.h"
@@ -232,6 +233,7 @@ struct NativePlantData
     SourceWinterMelon957State sourceWinterMelon95741;
     SourcePortalPea41State sourcePortalPea41;
     SourceLichen41State sourceLichen41;
+    SourceIceCabbage41State sourceIceCabbage41;
     SourceScaredyPot41State sourceScaredyPot41;
     bool sourceScaredyNutNear41=false;
     float sourceScaredyNutTime41=0,sourceScaredyNutCooldown41=0,sourceScaredyNutAction41=-1;
@@ -262,7 +264,12 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
-    if(!SourceLichen41StateValid(d.sourceLichen41)||
+    if(!SourceIceCabbage41Valid(d.sourceIceCabbage41)||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=1375)&&d.sourceIceCabbage41.phase))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1375&&
+       (d.sourceIceCabbage41.phase==1?d.animationSpeed!=d.sourceIceCabbage41.restoreSpeed*3.f:
+        (d.animationSpeed<.9f||d.animationSpeed>1.1f)))return false;
+    if(!SourceLichen41KindStateValid(d.kind,d.sourceLichen41)||
        ((!FusionUsesSource41Plant(d.kind)||!SourceLichen41Kind(d.kind))&&d.sourceLichen41.ready))return false;
     if(!SourcePortalPea41Valid(d.sourcePortalPea41)||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=1208)&&d.sourcePortalPea41.ready))return false;
@@ -339,6 +346,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1349)return neutral&&SourcePumpkin41ClockValid(1349,d.sourceAttribute41)&&!d.sourceAttributeCount41;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1413){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==1435||d.kind==1436))return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&
+        (d.kind==1435?!d.sourceAttributeCount41:d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==957){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&SourceLichen41Kind(d.kind))return neutral&&SourceReactive41ClockValid(d.kind,d.sourceAttribute41)&&(d.kind==1479||!d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==981)return neutral&&SourceReactive41ClockValid(981,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2;
@@ -622,6 +632,7 @@ struct NativeContext
     bool sourcePlantDamageWorldRefused41=false; // Host diagnostic latch; never FNS/save.
     FusionAdventureSession273 adventure;
     float sourceIceDoomFreezeTime41=0; // Source Board.iceDoomFreezeTime; host ticks, clients adopt.
+    int sourceSignalRewardTicks41[2]={-1,-1}; // Source per-interface Time.time gate; native host update boundary.
     bool sourceCampaign41Enabled=false;
     FusionCampaign41Key sourceCampaign41Key{}; // Immutable for this Board; derived from canonical boot.
     FusionAdventureScheduler273State adventureScheduler; // Host-private; never serialized.

@@ -6,6 +6,7 @@
 #include "FusionNativeReactive41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
+#include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeStar269.h"
@@ -929,6 +930,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 !NativePlantInteractionSlotActive(board,slot) ||
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):
                 data->kind==957&&FusionUsesSource41Plant(957)?TryActivateNativeSourceWinterMelon95741(plant):
                 IsNativeSource41FreePeaTapPlant(plant)?TryActivateNativeSource41FreePea(plant,slot):TryActivateNativeDoomFume(plant);
         }

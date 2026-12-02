@@ -12,6 +12,7 @@ struct NativeEternal41Contact
 };
 struct NativeNextZombie343State
 {
+    uint32_t horseCaptain69=0,horseCaptainToken69=0;uint16_t horseCaptainNet69=0; // HOST ONLY actual nullable SuperHorse object generation.
     uint32_t portalBalloonChild250=0,portalBalloonChildToken250=0;uint16_t portalBalloonChildNet250=0;
     bool portalBalloonStarted250=false,portalBalloonFake250=false; // HOST ONLY actual Start/fake/fakeTarget; fake implies source isSplited+revived.
     int32_t portalDoorShots52=0; // HOST ONLY actual unchecked shootCount, may pass4 while frozen.

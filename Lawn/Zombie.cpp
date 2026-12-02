@@ -3,6 +3,7 @@
 #include "Fusion/FusionNativeCherryShooter.h"
 #include "Fusion/FusionNativeProducer.h"
 #include "Fusion/FusionSourceKnockBack41.h"
+#include "Fusion/FusionNativeHorse41.h"
 #include "Fusion/FusionNativeReactive41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeFlag41.h"
@@ -5401,6 +5402,7 @@ void Zombie::Update()
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::ZombieUpdate, LawnFusion::Perf377::Enabled() && LawnFusion::GetNativeSourceZombieData(this));
     if(LawnFusion::IsNativeZombie313(this)&&(mNetGhost||mApp->NetIsClient()))return; // Ghosts adopt actual host state/clocks only.
     TOD_ASSERT(!mDead);
+    if(LawnFusion::UpdateNativeSourceHorseFade41(this))return;
 
     mZombieAge++;
     {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
@@ -5724,6 +5726,7 @@ void Zombie::UpdateZombieDog() {
 //0x52B280
 void Zombie::CheckForBoardEdge()
 {
+    if(LawnFusion::HandleNativeSourceSummonedHorse232Edge41(this))return;
     if(LawnFusion::HandleNativeReturningPaper59BoardEdge(this))return;
     if(LawnFusion::NativeSourceBlown41BlocksHorizontal(this))return; // Source OverRangeDie owns the actual right boundary/reason2.
     if (IsWalkingBackwards() && mPosX > 850.0f)

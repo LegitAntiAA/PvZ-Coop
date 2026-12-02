@@ -127,37 +127,10 @@ bool Paper223Caltrop41(Zombie*z)
 }
 bool Paper223Contacts41(Zombie*z)
 {
- if(z->mBoard->mMainCounter&1)return true;Paper223World41 world(z->mBoard);Paper223Ref41 owner(z);std::array<MiasmaPoint41,8>self;uint8_t count=0;bool enabled=false;
- if(!QueryNativeMiasmaRootCollider41(z,self,count,enabled))return false;if(!enabled)return true;const std::span<const MiasmaPoint41>root{self.data(),count};
- struct Hit{uint32_t uid,token;uint16_t net,kind;bool npc;};std::vector<Hit>hits;Plant*p=nullptr;
- while(!z->mMindControlled&&world.b->IteratePlants(p)){
-  const auto*d=GetNativePlantData(p);if(!d||p->mDead||!p->mIsOnBoard||!NativeSourcePlantListed41(p))continue;
-  std::vector<FusionAnimationBoxCollider303>boxes;if(!GetNativeSourcePlantRootBoxes41(p,boxes))return false;
-  for(const auto&box:boxes){if(!box.enabled||!box.nodeActive)continue;std::array<MiasmaPoint41,4>poly;
-   for(unsigned i=0;i<4;++i)poly[i]={box.corners[i][0],box.corners[i][1]};
-   if(SourceMine41PolygonsTouch(root,poly))hits.push_back({world.b->mPlants.DataArrayGetID(p),d->instanceToken,p->mNetId,d->kind,false});}}
- Zombie*q=nullptr;while(world.b->IterateZombies(q)){
-  const auto*d=GetNativeSourceZombieData(q);if(q==z||q->mDead||!d)continue;std::array<MiasmaPoint41,8>poly;uint8_t n=0;bool active=false;
-  if(!QueryNativeMiasmaRootCollider41(q,poly,n,active))return false;if(active&&SourceMine41PolygonsTouch(root,{poly.data(),n}))hits.push_back({world.b->mZombies.DataArrayGetID(q),d->instanceToken,q->mNetId,d->kind,true});}
- for(const auto&ref:hits){z=owner.Get(world);if(!z)return true;const auto*d=GetNativeSourceZombieData(z);const int level=d->sourceLevel41;
-  if(ref.npc){q=world.b->mZombies.DataArrayTryToGet(ref.uid);const auto*qd=GetNativeSourceZombieData(q);
-   if(!q||q->mDead||!qd||qd->instanceToken!=ref.token||qd->kind!=ref.kind||q->mNetId!=ref.net||q->mRow!=z->mRow||q->mMindControlled==z->mMindControlled)continue;
-   const int status=GetNativeFusionZombieStatus(q);if(status==10||status==12)continue;
-   if(!ApplyNativeSourceTypedDamage41(q,4,level*20,268,false))return false;continue;}
-  p=world.b->mPlants.DataArrayTryToGet(ref.uid);auto*pd=GetNativePlantData(p);if(!p||p->mDead||!pd||pd->instanceToken!=ref.token||pd->kind!=ref.kind||p->mNetId!=ref.net||p->mRow!=z->mRow||z->mMindControlled)continue;
-  bool spike=false,nut=false;int defense=0;if(!GetNativeSpecialZombie269PlantTraits(p,spike,nut,defense))return false;if(spike)continue;
-  const uint16_t uncrashable[]={39,234,308,309,310,903,913,921,925,945,951,960,980,997,1151,1258,1259,1264,1266,1402,5002};
-  const bool hard=std::find(std::begin(uncrashable),std::end(uncrashable),pd->kind)!=std::end(uncrashable)||(pd->sourceDamage41.jigsawMask&(1u<<7))||NativeSource41PotBlocksCrush(p);
-  bool protectedByPumpkin=false;Plant*cover=nullptr;while(world.b->IteratePlants(cover))if(!cover->mDead&&cover->mPlantCol==p->mPlantCol&&cover->mRow==p->mRow&&GetNativePlantData(cover)&&GetNativePlantData(cover)->kind==1464){protectedByPumpkin=true;break;}
-  if(hard||pd->kind==931||pd->kind==1048||(nut&&defense>=3)){
-   if(pd->kind==931||pd->kind==1048){if(!Paper223Caltrop41(z))return false;LawnNet::NetPlaySourceSound284(world.app,77,.5f);}
-   z=owner.Get(world);if(!z)return true;p=world.b->mPlants.DataArrayTryToGet(ref.uid);pd=GetNativePlantData(p);if(!p||p->mDead||!pd||pd->instanceToken!=ref.token)continue;
-   p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,20);
-   if(hard||pd->kind==931||!protectedByPumpkin)ApplyNativeSourcePlantDamage(p,std::bit_cast<int32_t>(uint32_t(level)*500U),20);
-   z=owner.Get(world);if(!z)return true;z->mPosX+=float(kFusionBasePixelsX)*(NativeSourceFacingRight41(z)?-1.f:1.f);z->mX=int(z->mPosX);
-   LawnNet::NetPlaySourceSound284(world.app,uint16_t(RandRangeInt(72,73)),.5f);
-  }else if(!protectedByPumpkin){(void)RandRangeInt(8,9);if(!ApplyNativeSourcePlantCrashed366(p,z))return false;}
- }
+ if(z->mBoard->mMainCounter&1)return true;Paper223World41 world(z->mBoard);Paper223Ref41 owner(z);
+ std::vector<NativeEternal41Contact>contacts;if(!CaptureNativeSourceCrashContacts41(z,contacts))return false;
+ for(const auto&ref:contacts){z=owner.Get(world);if(!z)return true;bool plant=false;
+  if(!ApplyNativeSourceBaseCrashContact41(z,ref,1.f,plant))return false;}
  return true;
 }
 bool Paper223Update41(Zombie*z,NativeHeavyZombie313BState&s)

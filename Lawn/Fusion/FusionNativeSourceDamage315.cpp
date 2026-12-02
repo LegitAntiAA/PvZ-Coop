@@ -5,6 +5,7 @@
 #include "FusionDriver363Rules.h"
 #include "FusionNativeQuickJackson367.h"
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionNativeHorse41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSummon269.h"
 #include "FusionNativeCold.h"
@@ -40,13 +41,13 @@ namespace
 // Zombie.TakeDamage712250 emits DamageInfo after virtual ApplyDamage.
 // Keep the full allocation through native death callbacks; never rebind a slot.
 struct SourceZombieDamageEvent315Scope {
- LawnApp* app;Board* board;uint32_t uid,token,epoch;uint64_t lifetime;int report;
- SourceZombieDamageEvent315Scope(Zombie*z,int from):app(z->mApp),board(z->mBoard),uid(board->mZombies.DataArrayGetID(z)),
-  token(GetNativeSourceZombieData(z)->instanceToken),epoch(GetNativeContext(board)->epoch),lifetime(GetNativeContextLifetimeSerial41(board)),report(from){}
+ LawnApp* app;Board* board;uint32_t uid,token,epoch;uint64_t lifetime;int report;int64_t resolvedDamage;
+ SourceZombieDamageEvent315Scope(Zombie*z,int from,int64_t resolved):app(z->mApp),board(z->mBoard),uid(board->mZombies.DataArrayGetID(z)),
+  token(GetNativeSourceZombieData(z)->instanceToken),epoch(GetNativeContext(board)->epoch),lifetime(GetNativeContextLifetimeSerial41(board)),report(from),resolvedDamage(resolved){}
  ~SourceZombieDamageEvent315Scope(){
   if(!SourceZombieDamageEvent41Report(report)||app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=lifetime)return;
   const auto*c=GetNativeContext(board);if(!c||c->epoch!=epoch)return;auto*z=board->mZombies.DataArrayTryToGet(uid);
-  const auto*d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token&&!z->mMindControlled)NativeSourceUltimateIce2Damage41(z,report);
+  const auto*d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token&&!z->mMindControlled)NativeSourceUltimateIce2Damage41(z,report,resolvedDamage);
  }
 };
 bool Authority(Zombie* z)
@@ -99,7 +100,7 @@ bool NativeSourceDamage41WorldSupported(const Board* board)
 namespace {
 using namespace LawnFusionGenerated41;
 bool SourceMaxDamage14Npc41(uint16_t kind)
-{return kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
+{return kind==232||kind==259||kind==43||kind==44||kind==46||kind==212||kind==218||kind==220||kind==221||kind==222||kind==223||kind==224;}
 bool SourceBossDamageGate41(Zombie* z,bool& immune)
 {
     immune=false;const auto* d=GetNativeSourceZombieData(z);
@@ -129,7 +130,7 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     if(!Authority(z)||raw<0)return false;
     const auto* d=GetNativeSourceZombieData(z);const auto* c=GetNativeContext(z->mBoard);
     const auto* initial=FindSourceDamage41InitialFacts(d->kind);
-    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=250&&d->kind!=54&&d->kind!=132&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
+    if(!FusionUsesSource41Zombie(d->kind)||!initial||(!initial->baseDispatchContract&&d->kind!=69&&d->kind!=250&&d->kind!=54&&d->kind!=132&&!FusionSnowBroad41Kind(d->kind)&&d->kind!=207&&d->kind!=45&&d->kind!=63&&d->kind!=24&&d->kind!=30&&d->kind!=15&&d->kind!=242&&!SourceGatlingPaper41Kind(d->kind)&&d->kind!=203&&d->kind!=14&&d->kind!=200&&d->kind!=211&&d->kind!=219&&!SourceMaxDamage14Npc41(d->kind))||!c||
        !NativeSourceDamage41WorldSupported(z->mBoard)||
        (report!=-1&&!FusionFindPlant(report)))return false;
     // Source CheckExist234 reads Board.zombieTypeCount, not target.kind. The
@@ -137,6 +138,7 @@ bool QueryDamage41(Zombie* z,int& raw,bool fix,int report,SourceDamage41Inputs& 
     Zombie* other=nullptr;
     while(z->mBoard->mZombies.IterateNext(other))
         if(!other->mDead)if(const auto* source=GetNativeSourceZombieData(other);source&&source->kind==234)return false;
+    if(d->kind==69&&!ResolveNativeSourceHorse69Raw41(z,raw,raw))return false;
     // QuickJackson.GetDamage6B61B0 transforms raw BEFORE the base4.1 calculator.
     // Query's local input is then shared by preview/commit, so no double divide.
     if(d->kind==207&&!ResolveNativeQuickJackson367RawDamage(z,raw,fix,raw))return false;
@@ -369,7 +371,7 @@ bool ApplyNativeSourceTypedDamage313(Zombie* z,int sourceType,int raw,bool fix,i
      if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return true;
      const auto*c=GetNativeContext(board);if(!c||c->epoch!=epoch)return true;
      z=board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)return true;}
-    SourceZombieDamageEvent315Scope damageEvent(z,sourceReportType);
+    SourceZombieDamageEvent315Scope damageEvent(z,sourceReportType,int64_t(remaining));
     if(!sourcePaper203&&ApplyNativeHeavyTakeDamage313B(z,remaining,sourceType))return true;
     auto* app=z->mApp;auto* board=z->mBoard;const uint32_t uid=board->mZombies.DataArrayGetID(z);
     const uint64_t lifetime=GetNativeContextLifetimeSerial41(board);const uint32_t epoch=GetNativeContext(board)->epoch;

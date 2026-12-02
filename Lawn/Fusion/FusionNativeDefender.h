@@ -3,6 +3,7 @@
 
 #include "FusionDefenderRules.h"
 #include <string>
+#include <cstdint>
 class Board;
 class Plant;
 class Zombie;
@@ -10,6 +11,13 @@ class Zombie;
 namespace LawnFusion
 {
 bool NativeSourcePumpkinCrashed41(Plant*);
+// Actual callbacks share the existing DamageInfo/Event2 publishers.
+void NativeSourceThreePumpkinDamage41(Plant*,Zombie*,int report,int64_t resolvedDamage);
+void NativeSourceJalaPumpkinDeath41(Plant*,Zombie*);
+bool ReceiveNativeSourcePumpkinEnergy41(Plant*,int value);
+bool TryActivateNativeSourcePumpkin41(Plant*);
+// Preview/commit the actual first IcePumpkin StoragedCool before freeze receivers.
+bool TryNativeSourcePumpkinFreezeStorage41(Board*,float x,float y,bool commit,bool& consumed);
 bool IsNativeDefender(const Plant* plant);
 bool RecoverNativeDefender41(Plant*,int amount);
 bool RecoverNativeSourcePlant41(Plant*,int amount);

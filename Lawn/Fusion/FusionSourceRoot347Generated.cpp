@@ -80,8 +80,16 @@ static const Key portal52_root5[]={{0.0,3.1064515,0.0,-1.9102385},{0.38333333,2.
 static const Key portal250_root1[]={{0.0,7.2322583,0.0,-1.3741937},{2.0,4.483871,-1.3741937,0.0}};
 static const Key portal250_root3[]={{0.0,7.2322583,0.0,-1.431452},{0.8,6.0870967,-0.7399195,-0.73991954},{1.0,6.0774193,-0.6633069,-0.6633065},{1.8,5.0548387,-1.2782259,0.0}};
 static const Key portal250_root5[]={{0.0,7.2322583,0.0,0.0}};
+static const Key horse69_root2[]={{0.0,0.0,0.0,-8.3125},{1.0666667,-8.866667,-8.3125,0.0}};
+static const Key horse69_root4[]={{0.0,0.0,0.0,0.0},{0.55,1.0466666,-6.390009e-08,-Infinity},{0.8333333,1.0466666,0.0,0.0},{1.3333334,0.0,6.6756634e-08,0.0}};
+static const Key horse232_root2[]={{0.0,15.453802,0.0,-18.180702},{0.6666667,3.3333333,-18.180704,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 59394:c={horse232_root2,2,0.36,0.6666667,true};return true;
+
+case 17666:c={horse69_root2,2,0.3,1.0666667,true};return true;
+case 17668:c={horse69_root4,4,0.3,1.3333334,false};return true;
+
 case 64001:c={portal250_root1,2,0.31,2.0,true};return true;
 case 64003:c={portal250_root3,4,0.31,2.0166667,true};return true;
 case 64005:c={portal250_root5,1,0.31,1.0,false};return true;

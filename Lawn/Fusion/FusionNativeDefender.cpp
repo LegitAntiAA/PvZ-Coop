@@ -25,6 +25,11 @@
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeFire.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativeProjectileMetadata.h"
+#include "../Projectile.h"
 #include "FusionNativeButter.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSourceDamage315.h"
@@ -186,7 +191,8 @@ void NativeSource41DefenderTryDisabled(Plant* p)
 void MaintainNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p)||!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return;
- NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
+ // Own1413 ReplaceSprite is event-owned; do not re-run it from this maintenance projection.
+ if(GetNativePlantData(p)->kind!=1413)NativeDefenderHealthChanged(p);auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
  if(d->kind==1010){
     const int hp=p->mPlantHealth;
     if(hp>3000||(hp>2000&&hp<=2667)||(hp>500&&hp<1333))d->sourceNutFlashInterval41=5;
@@ -256,9 +262,11 @@ bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
  if(GetNativePlantData(p)->kind==1464&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->crushFlags366=0; // Own OnUpdate runs while inactive too.
+ // The independent fire layer has no Speed parameter and survives inactive Update.
+ if(GetNativePlantData(p)->kind==1413&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->shootSeconds+=.01f;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return true;
  auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
- if(d->kind==1349){
+ if(SourcePumpkin41ClockKind(d->kind)){
   NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
   AdvanceNativeAttributeClock41(p,.01f,SourcePumpkinAttribute41);
   p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
@@ -297,6 +305,10 @@ void InitializeNativeDefender(Plant* plant)
         if(profile->family==FusionDefenderFamily::Pot)
         {plant->mState=STATE_READY;plant->mStateCountdown=50;data->sourceAbilityCooldown41=50;}
         if(profile->kind==1349){data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};plant->mPlantHealth=plant->mPlantMaxHealth/4;} // Own Awake setter then Start quarter-HP prefix.
+        if(profile->kind==1413){data->sourceAttributeCount41=0;data->batchMode=0;data->shootSeconds=0;
+            if(!InitializeNativeSourceAttack41(plant,SourcePlantAttack41Policy::DamageOnly,0.f)){plant->Die(255);return;}}
+        if(profile->kind==1435){data->sourceAttributeCount41=0;data->sourceAttribute41={true,0,-1.f,0,false,0};}
+        if(profile->kind==1436){data->sourceAttributeCount41=0;data->sourceAttribute41={true,5.f,-1.f,0,false,0};}
         if(profile->kind==1464){data->crushFlags366=0;data->crushShadowX366=data->crushShadowY366=0;}
         if(profile->kind==1091)data->sourceAttribute41={true,30.f,-1.f,0,false,0};
         if(profile->kind==1371){data->sourceAttribute41={true,RandRangeFloat(.1f,.5f),-1.f,0,false,0};data->sourceAttributeCount41=RandRangeInt(80,95);}
@@ -315,6 +327,9 @@ void NativeDefenderHealthChanged(Plant* plant)
         !IsNativeFusionBoard(plant->mBoard) || !NativeFusionBackgroundValid(static_cast<uint8_t>(plant->mBoard->mBackground)) ||
         plant->mApp->NetIsClient() || plant->mNetGhost || !profile->damageNodes[0] || plant->mDead) return;
     auto* data = GetNativePlantData(plant);
+    // Own1413 ReplaceSprite stores GetCrackStatus separately from WallNut
+    // front-stage history; exact boundaries must not overwrite damageStage.
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==1413)data->batchMode=SourcePumpkinCrack41(plant->mPlantHealth,plant->mPlantMaxHealth);
     uint8_t stage = data->damageStage;
     if(FusionUsesSource41Plant(data->kind)&&data->kind==234){
         const int lower=plant->mPlantMaxHealth/3,upper=int(int64_t(plant->mPlantMaxHealth)*2/3);
@@ -357,6 +372,7 @@ bool GetNativeDefenderMelonEnhanced(Plant* plant)
 }
 void NativeDefenderBeforeBite(Zombie* biter, Plant* victim, int biteDamage)
 {
+    if(SourcePumpkinBeforeBite41(victim,biter))return;
     const auto* profile = Profile(victim);
     FusionDefenderBiteEffect effect;
     const auto* victimKindData=GetNativePlantData(victim);if(!victimKindData||!Biter(biter,victim))return;

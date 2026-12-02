@@ -1,4 +1,5 @@
-// Actual Bullet_portalPea114, included beside the shared source projectile
+// Actual Bullet_portalPea114 and Bullet_ironPea11 leaves share real straight physics/reflection.
+// Included beside the shared source projectile
 // generation keys, typed damage and source model collider backend.
 namespace {
 bool PortalPea114Host(Projectile*p)
@@ -10,10 +11,11 @@ bool PortalPea114Quad(Projectile*p,std::array<MiasmaPoint41,4>&quad)
  for(unsigned i=0;i<4;++i)quad[i]={p->mPosX+20+box.corners[i][0]*px,p->mPosY+p->mPosZ+20-box.corners[i][1]*py};
  return true;
 }
-void PortalPea114Effect109(const ShotKey&key)
+void NpcStraightPeaImpact41(const ShotKey&key)
 {
  // CreateParticle109 is retained as an explicit cosmetic dependency. Until
  // that actual resource is admitted, no different particle is substituted.
+ if(key.data.kind==11)return; // Actual ParticleManager18 explicitly cosmetic-deferred; no unrelated splat.
  if(key.P()&&NativeSourceEffectParticle269(109)>=0&&EnsureNativeSourceEffect269(key.w.b,109))Fx(key,109);
 }
 bool PortalPea114Plant(Projectile*p,Plant*target)
@@ -38,8 +40,16 @@ bool PortalPea114Plant(Projectile*p,Plant*target)
   TryGetNativeSourcePlantTags41(q,tags)&&(tags&Source41Generated::Tag41_pumpkinPlant))selected=q;}
  const PlantKey chosen(selected);ApplyNativeSourcePlantDamage(selected,key.data.damage,0);
  if((selected=chosen.Get()))selected->mEatenFlashCountdown=20;
- PortalPea114Effect109(key);if(key.w.Same())LawnNet::NetPlaySourceSound284(key.w.app,uint16_t(Sexy::Rand(3)),.5f,1);
+ NpcStraightPeaImpact41(key);if(key.w.Same())LawnNet::NetPlaySourceSound284(key.w.app,uint16_t(Sexy::Rand(3)),.5f,1);
  if((p=key.P()))p->Die();return true;
+}
+bool HorseIron11Zombie(Projectile*p,Zombie*z)
+{
+ const ShotKey key(p,z);const int64_t raw=int64_t(key.data.damage)+int64_t(z->mShieldHealth);
+ if(raw<0||raw>(std::numeric_limits<int>::max)())return false;
+ if(!ApplyNativeSourceProjectileDamage41(p,z,0,int(raw),-1,false))return false;
+ if((z=key.Z()))ApplyNativeSourceCaltropKnockBack41(z,z->mMindControlled?-.2f:.2f); // Actual reason1, including virtual KnockBack RETs.
+ NpcStraightPeaImpact41(key);ImpactSound(key);if((p=key.P()))p->Die();return true;
 }
 bool PortalPea114Zombie(Projectile*p,Zombie*z)
 {
@@ -49,7 +59,7 @@ bool PortalPea114Zombie(Projectile*p,Zombie*z)
  // Actual HitZombie4255F0 uses literal raw0 after virtual SLOT56. The
  // authored Damage20 is used by HitPlant, not substituted into this call.
  if((p=key.P())&&(z=key.Z()))ApplyNativeSourceProjectileDamage41(p,z,0,0,key.data.sourceFromType41,false);
- PortalPea114Effect109(key);ImpactSound(key);if((p=key.P()))p->Die();return true;
+ NpcStraightPeaImpact41(key);ImpactSound(key);if((p=key.P()))p->Die();return true;
 }
 }
 bool IsNativeSourcePortalPea114(const Projectile*p)
@@ -73,9 +83,31 @@ Projectile* CreateNativeSourcePortalPea114(Board*b,int row,float x,float y,int r
  p->mVelX=float((way==6?-.06:.06)*kFusionBasePixelsX);p->mRotation=p->mRotationSpeed=0;
  p->mShadowY=y+.515f*float(GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
 }
-bool UpdateNativeSourcePortalPea114(Projectile*p)
+bool IsNativeSourceHorseIron11(const Projectile*p)
+{const auto*d=GetNativeProjectileData(p);return p&&d&&d->kind==11&&d->sourceRevision41&&d->sourceFromType41==-1&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+bool CanCreateNativeSourceHorseIron11(Board*b,int row,int raw,uint8_t way,bool enemy)
 {
- if(!IsNativeSourcePortalPea114(p))return false;if(!PortalPea114Host(p)||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||p->mApp->mGameScene!=SCENE_PLAYING)return true;
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||row<0||row>=GetNativeFusionRowCount(b)||
+  raw<0||(way!=0&&way!=6)||!b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
+ NativeProjectileData d;d.kind=11;d.damage=raw;d.isZombieBullet=enemy;
+ return PrepareNativeProjectileSource41(d,-1,way)&&NativeProjectileMetadataValid(d,PROJECTILE_PEA,way==6?MOTION_BACKWARDS:MOTION_STRAIGHT)&&EnsureNativeProjectileVisuals(b,11);
+}
+Projectile* CreateNativeSourceHorseIron11(Board*b,int row,float x,float y,int raw,uint8_t way,bool enemy)
+{
+ if(!std::isfinite(x)||!std::isfinite(y)||!CanCreateNativeSourceHorseIron11(b,row,raw,way,enemy))return nullptr;
+ NativeProjectileData d;d.kind=11;d.damage=raw;d.isZombieBullet=enemy;if(!PrepareNativeProjectileSource41(d,-1,way))return nullptr;
+ auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
+ p->ProjectileInitialize(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_PEA);
+ p->mMotionType=way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;if(!AttachNativeProjectile(b,p,d)){p->Die();return nullptr;}
+ p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=p->mVelY=p->mVelZ=p->mAccZ=0;p->mProjectileAge=p->mNumPierced=0;
+ p->mVelX=float((way==6?-.06:.06)*kFusionBasePixelsX);p->mRotation=p->mRotationSpeed=0;
+ // Actual own11 prefab Shadow.localY=-1.7, root.scale=.4.
+ p->mShadowY=y+.68f*float(GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
+}
+
+bool UpdateNativeSourceNpcStraightPea41(Projectile*p)
+{
+ if(!IsNativeSourcePortalPea114(p)&&!IsNativeSourceHorseIron11(p))return false;if(!PortalPea114Host(p)||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  const ShotKey key(p);float age=0;bool expired=false;
  if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(key.data.sourceMovingWay41,age,expired))return true;
  if(expired){p->Die();return true;}
@@ -84,7 +116,7 @@ bool UpdateNativeSourcePortalPea114(Projectile*p)
  const float minY=2.3f-(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)-b->GridToPixelY(0,0))/py-.6f;
  if(sx< -12||sx>1.35f*(b->GetColumnCount()-1)-4.8f+2.85f||sy<minY||sy>6.5f){p->Die();return true;}
  if(b->mMainCounter&1)return true; // Actual Rigidbody/trigger physics50Hz.
- p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mShadowY=p->mPosY+20+.515f*py;
+ p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mShadowY=p->mPosY+20+(key.data.kind==11?.68f:.515f)*py;
  std::array<MiasmaPoint41,4>shot;if(!PortalPea114Quad(p,shot))return true;
  if(key.data.isZombieBullet){
   std::vector<PlantKey>plants;Plant*target=nullptr;while(b->IteratePlants(target))if(!target->mDead&&GetNativePlantData(target))plants.emplace_back(target);
@@ -98,6 +130,6 @@ bool UpdateNativeSourcePortalPea114(Projectile*p)
  std::vector<uint32_t>zombies;Zombie*z=nullptr;while(b->IterateZombies(z))if(Target(p,z)){
   std::array<MiasmaPoint41,8>body;uint8_t n=0;bool active=false;
   if(QueryNativeMiasmaRootCollider41(z,body,n,active)&&active&&SourceMine41PolygonsTouch(shot,std::span<const MiasmaPoint41>(body.data(),n)))zombies.push_back(b->mZombies.DataArrayGetID(z));}
- for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){PortalPea114Zombie(p,z);return true;}}
+ for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){if(key.data.kind==11)HorseIron11Zombie(p,z);else PortalPea114Zombie(p,z);return true;}}
  return true;
 }

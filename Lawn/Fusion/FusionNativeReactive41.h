@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionSourceReactive41Rules.h"
+#include <cstdint>
 class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
 struct NativePlantData;
@@ -13,7 +14,7 @@ bool CanSelectNativeSourceJalaPuff41(const Plant*);
 bool CommitNativeSourceJalaPuffTarget41(Plant*,int boardX,int boardY);
 bool TryNativeSourceJalaPuffRescue41(Plant*);
 void CaptureNativeSourceJalaPuffReferences41(const Plant*,NativePlantData&);
-void NativeSourceUltimateIce2Damage41(Zombie*,int sourceReport);
+void NativeSourceUltimateIce2Damage41(Zombie*,int sourceReport,int64_t resolvedDamage);
 void CaptureNativeSourceUltimateIceTarget41(const Plant*,NativePlantData&);
 void InitializeNativeSourceCrater41(GridItem*,float x,float y);
 bool SetNativeSourceCraterEmbered41(Board*,int column,int row,bool value=true);
@@ -42,6 +43,7 @@ bool GetNativeReactive41VisualPose(const Plant*,const char*&,float&);
 // Source CreateFreeze488C50 ordinary-world branch, with source duration and
 // source null damage maker/report(-1). No caller plant is required or retired.
 bool CanApplyNativeSourceGlobalFreeze41(Board*,int ticks);
+bool CanApplyNativeSourceGlobalFreeze41(Board*,float x,float y,int ticks);
 bool ApplyNativeSourceGlobalFreeze41(Board*,float x,float y,int ticks);
 bool ChargeNativeLichen41(Plant*); // Actual WaterLichen.Charge (+1).
 void InfluenceNativeLichen41ByIce(Plant*); // Actual Ice-shroom/Bigsnow override (+15).

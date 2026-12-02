@@ -1,6 +1,7 @@
 #include "Board.h"
 #include "Cutscene.h"
 #include "LawnMower.h"
+#include "Fusion/FusionNativeHorse41.h"
 #include "../LawnApp.h"
 #include "System/ReanimationLawn.h"
 #include "../Sexy.TodLib/TodFoley.h"
@@ -215,6 +216,7 @@ void LawnMower::Update()
     Zombie* aZombie = nullptr;
     while (mBoard->IterateZombies(aZombie))
     {
+        if(LawnFusion::NativeSourceSummonedHorse232WorldContact41(aZombie))continue; // Actual4.1 Mower ignores232, moving or idle.
         if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS)
             continue;
 

@@ -20,6 +20,7 @@
 #include "FusionNativeWaterZombie313.h"
 #include "FusionNativeWaterShoot343.h"
 #include "FusionNativeSourceGraph313.h"
+#include "FusionNativeHorse41.h"
 #include "FusionNativeHeavyZombie313B.h"
 #include "FusionNativeExtendedZombie313.h"
 #include "FusionExtendedZombie347Rules.h"
@@ -91,6 +92,8 @@ const char* CohortPrefab316(uint16_t kind)
     case 332:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/EternalZombie_c.prefab":nullptr;
     case 132:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BedRockSnowZombie.prefab":nullptr;
     case 250:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/PortalBalloonZombie.prefab":nullptr;
+    case 69:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/HorseZombie.prefab":nullptr;
+    case 232:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SummonedHorse.prefab":nullptr;
     case 52:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ProtalZombie.prefab":nullptr;
     case 54:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/TrainingDummy.prefab":nullptr;
     case 50:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowShieldZombie.prefab":nullptr;
@@ -580,6 +583,8 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {132,"7d43661d8dee83bd71f27584035670deb324c46b193025189cc94a5d83674fc6",{2.386f,-1.34f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {223,"0a9dfced4d3d43df3a72936c6256744a1b13df373f6e7e320db88536b541384a",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2827066f,0.2827066f,0.2827066f},1.0f},
     {250,"26b01229c7a324b2968d91f976f1dc1fe388048657c6d2703d7009fbd592185e",{2.242f,0.924f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {69,"9211f74e1d018136382901de2df2bed9296ed56a2b4c4e120ba8899182e1d2dc",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,1.0f},1.0f},
+    {232,"86dade5785e8d40c10652e7619d4c50f8eb1c02afad714171b2611e6c4535765",{4.636141f,-1.9005827f,0.0f,0.0f,0.0f,0.0f,1.0f,0.36f,0.36f,0.36f},1.0f},
     {52,"d4dbd526b00fa3183b1ea6d63448172ef3ca2e978a9273a73cbc9321486f1df0",{5.83f,-9.18f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {54,"27c939d7aa1e87b42238b00e12ba2447277067276820b2ab6a0a1e1fe22b4b1b",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {50,"d90a5d1a1ba04ead8a070948115fea1fa96ec5a350f2b22b82394e07039b5e9d",{6.41375f,0.012499999f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
@@ -2351,6 +2356,7 @@ bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZom
         if(!z->mHasArm)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.handPaths.begin(),m.handPaths.end());
         // Actual BedRockSnowZombie.ChangeArmSpirte RET: retain upper-arm renderer/child state.
     }
+    if(kind==69&&!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
     if(kind==250)
     {
         if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());
@@ -2832,8 +2838,10 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         if(model.nodePaths316.contains("LoseArm"))pose.options.nodeActivityOverrides.push_back({"LoseArm",!z->mHasArm});
     }
     if(kind==203&&model.nodePaths316.contains("LosePaper"))pose.options.nodeActivityOverrides.push_back({"LosePaper",z->mShieldHealth<=0});
-    const int alpha=z->mZombieFade<0?255:int((std::clamp)(255LL*z->mZombieFade/10,0LL,255LL));
-    if(z->mMindControlled)pose.options.colorMultiplierRGBA={128,64,192,alpha};
+    const int ordinaryAlpha=z->mZombieFade<0?255:int((std::clamp)(255LL*z->mZombieFade/10,0LL,255LL));
+    const int alpha=NativeSourceHorseFadeAlpha41(z,ordinaryAlpha);
+    if(kind==232)pose.options.colorMultiplierRGBA={255,255,255,alpha}; // Actual UpdateColor override RET; retain own source renderer colors.
+    else if(z->mMindControlled)pose.options.colorMultiplierRGBA={128,64,192,alpha};
     else if(z->mChilledCounter>0||z->mIceTrapCounter>0)pose.options.colorMultiplierRGBA={75,75,255,alpha};
     else pose.options.colorMultiplierRGBA={255,255,255,alpha};
     pose.rootX=sx-(pose.options.rootFlipX?-model.shadowX:model.shadowX)*pose.pixels;
@@ -3310,10 +3318,12 @@ bool NativeZombieVisuals::Box313(const Zombie* zombie,FusionAnimationBoxCollider
     result=pending;if(root){*rootX=x;*rootY=y;}return true;
 }
 bool NativeZombieVisuals::MiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint41,8>& points,uint8_t& count,bool& active,bool sourceColOnly) const
+{return MiasmaRootCore41(zombie,points,count,active,sourceColOnly,false);}
+bool NativeZombieVisuals::MiasmaRootCore41(const Zombie* zombie,std::array<MiasmaPoint41,8>& points,uint8_t& count,bool& active,bool sourceColOnly,bool allocated) const
 {
     points={};count=0;active=false;
     const auto* data=GetNativeSourceZombieData(zombie);
-    if(!data||!zombie->mBoard||zombie->mApp!=mImpl->app||zombie->mApp->mBoard!=zombie->mBoard||zombie->mDead||int(zombie->mZombieType)!=GetNativeSourceZombieCarrier(data->kind))return false;
+    if(!data||!zombie->mBoard||zombie->mApp!=mImpl->app||zombie->mApp->mBoard!=zombie->mBoard||(!allocated&&zombie->mDead)||int(zombie->mZombieType)!=GetNativeSourceZombieCarrier(data->kind))return false;
     const auto shape=FindMiasmaRootShape41(data->kind);const auto found=mImpl->models.find(data->kind);
     if(shape.size()<3||shape.size()>points.size()||found==mImpl->models.end()||!found->second->miasmaRootAdmitted41)return false;
     const auto& model=*found->second;Pose316 pose;
@@ -3487,6 +3497,32 @@ bool QueryNativeSourceZombieColCenter41(const Zombie* zombie,float& x,float& y,b
     const auto* context=GetNativeContext(zombie->mBoard);
     std::array<MiasmaPoint41,8> points{};uint8_t count=0;
     if(!context||!context->zombieVisuals||!context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active,true)||!count)return false;
+    float left=points[0].x,right=left,top=points[0].y,bottom=top;
+    for(uint8_t i=1;i<count;++i){left=(std::min)(left,points[i].x);right=(std::max)(right,points[i].x);top=(std::min)(top,points[i].y);bottom=(std::max)(bottom,points[i].y);}
+    x=(left+right)*.5f;y=(top+bottom)*.5f;return std::isfinite(x)&&std::isfinite(y);
+}
+bool QueryNativeSourceZombieColliderCenter41(const Zombie* zombie,float& x,float& y)
+{
+    x=y=0;
+    if(!zombie||!zombie->mApp||!zombie->mBoard||zombie->mApp->NetIsClient()||zombie->mNetGhost||zombie->mApp->mBoard!=zombie->mBoard)return false;
+    auto* board=zombie->mBoard;auto* app=zombie->mApp;const auto* context=GetNativeContext(board);const auto* source=GetNativeSourceZombieData(zombie);
+    const uint64_t lifetime=GetNativeContextLifetimeSerial41(board);
+    if(!context||!context->zombieVisuals||!source||!source->instanceToken||!lifetime||!FusionUsesSource41Zombie(source->kind))return false;
+    const auto epoch=context->epoch,token=source->instanceToken,uid=board->mZombies.DataArrayGetID(const_cast<Zombie*>(zombie));
+    if(!uid||board->mZombies.DataArrayTryToGet(uid)!=zombie)return false;
+    const auto same=[&](){
+        if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=lifetime)return false;
+        const auto*c=GetNativeContext(board);auto*z=board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+        return c&&c->epoch==epoch&&z==zombie&&d&&d->instanceToken==token;
+    };
+    if(NativeSourceDeathIgnoresGarlic313(zombie)){
+        // This is the existing real col-destruction state. Missing geometry,
+        // pose failure and disabled col never select the null fallback.
+        if(!GetNativeSourceZombie269NodePoint(zombie,"Shadow",x,y)||!same())return false;
+        y-=.5f*float(GetNativeFusionPixelsY(board));return std::isfinite(x)&&std::isfinite(y);
+    }
+    std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool enabled=false;
+    if(!context->zombieVisuals->MiasmaRootCore41(zombie,points,count,enabled,true,true)||!count||!same())return false;
     float left=points[0].x,right=left,top=points[0].y,bottom=top;
     for(uint8_t i=1;i<count;++i){left=(std::min)(left,points[i].x);right=(std::max)(right,points[i].x);top=(std::min)(top,points[i].y);bottom=(std::max)(bottom,points[i].y);}
     x=(left+right)*.5f;y=(top+bottom)*.5f;return std::isfinite(x)&&std::isfinite(y);

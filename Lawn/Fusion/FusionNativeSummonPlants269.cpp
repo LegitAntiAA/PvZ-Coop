@@ -358,7 +358,7 @@ bool HandleNativeSummonPlants269Eaten(Zombie* z,Plant* p)
         const bool retire=kind!=218&&kind!=220&&kind!=230;
         float x=0,y=0,zx=0,zy=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y)||!GetNativeSourceZombie269NodePoint(z,"",zx,zy))return true;
         const uint16_t child=b->IsPoolSquare(b->PixelToGridXKeepOnBoard(int(zx),int(zy)),row)?13:(ice?111:102);
-        if((ice&&!CanApplyNativeSourceGlobalFreeze41(b,400))||(retire&&!CanRetireNativeSourceZombie313(z,2))||
+        if((ice&&!CanApplyNativeSourceGlobalFreeze41(b,x,y,400))||(retire&&!CanRetireNativeSourceZombie313(z,2))||
            !EnsureNativeSourceZombieClosure280(b,{&child,1})||!CanAllocateNativeSourceZombieBatch280(b,{&child,1}))return true;
         if(ice)ApplyNativeSourceGlobalFreeze41(b,x,y,400);if(!world.Same())return true;
         if((p=ResolveNativeAttributePlant41(key)))p->Die(0);if(!world.Same())return true;

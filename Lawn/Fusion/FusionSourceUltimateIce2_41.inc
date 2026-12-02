@@ -61,16 +61,19 @@ void UltimateIce2React41(const NativePlant41Key& key,UltimateIce2Victim41 target
  GetNativePlantData(p)->sourceAttribute41.remaining=HasNativeTravelAdvanced369(key.board,39)?.05f:.1f;
 }
 }
-void NativeSourceUltimateIce2Damage41(Zombie*z,int report)
+void NativeSourceUltimateIce2Damage41(Zombie*z,int report,int64_t resolvedDamage)
 {
  const auto*source=GetNativeSourceZombieData(z);
- if(!z||!source||report==995||!SourceZombieDamageEvent41IceReport(report)||z->mMindControlled||z->mNetGhost||
+ if(!z||!source||z->mMindControlled||z->mNetGhost||
     !z->mApp||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(z->mBoard))return;
  World world(z->mBoard);UltimateIce2Victim41 target{world.b->mZombies.DataArrayGetID(z),source->instanceToken,z->mNetId};
  // EventManager subscription survives RemoveFromList/disable. Its actual
  // destruction callback removes the same allocation from this birth order.
  std::vector<NativePlant41Key> listeners;if(!CaptureNativeSourcePlantListOrder41(world.b,listeners,false))return;
- for(auto key:listeners)if(key.kind==995&&FusionUsesSource41Plant(995)){
-  if(!world.Same())return;UltimateIce2React41(key,target);
+ for(auto key:listeners){
+  if(!world.Same())return;
+  if(key.kind==995&&FusionUsesSource41Plant(995)&&report!=995&&SourceZombieDamageEvent41IceReport(report))UltimateIce2React41(key,target);
+  else if(key.kind==1435&&FusionUsesSource41Plant(1435))if(auto*p=ResolveNativeAttributePlant41(key))
+   if(auto*q=UltimateIce2VictimGet41(world,target,true))NativeSourceThreePumpkinDamage41(p,q,report,resolvedDamage);
  }
 }

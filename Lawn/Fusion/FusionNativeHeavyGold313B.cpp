@@ -21,6 +21,7 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeHorse41.h"
 #include "FusionNativeCharred311.h"
 #include "FusionNativeDroppedCards269.h"
 #include "FusionNativeMoney.h"

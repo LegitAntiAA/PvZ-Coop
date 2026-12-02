@@ -309,6 +309,10 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1436,"plant-source41-1436","portrait-source41-1436"},
+PlantPackage{1435,"plant-source41-1435","portrait-source41-1435"},
+PlantPackage{1413,"plant-source41-1413","portrait-source41-1413"},
+PlantPackage{1476,"plant-source41-1476","portrait-source41-1476"},
 PlantPackage{981,"plant-source41-981","portrait-source41-981"},
 PlantPackage{957,"plant-source41-957","portrait-source41-957"},
 PlantPackage{1479,"plant-source41-1479","portrait-source41-1479"},
@@ -1067,6 +1071,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if(FusionUsesSource41Plant(kind)&&kind==40){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
         if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))AddProjectileNeed(needs,41);
         if(FusionUsesSource41Plant(kind)&&kind==1331)AddProjectileNeed(needs,179);
+        if(FusionUsesSource41Plant(kind)&&kind==1435)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)&&kind==1366)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)){if(kind==1356){AddProjectileNeed(needs,193);AddProjectileNeed(needs,39);}if(kind==1488)AddProjectileNeed(needs,37);}
         if(FusionUsesSource41Plant(kind)){if(kind==929)AddProjectileNeed(needs,95);if(kind==1359)AddProjectileNeed(needs,52);if(kind==1360){AddProjectileNeed(needs,54);AddProjectileNeed(needs,55);}if(kind==1361)AddProjectileNeed(needs,59);}
@@ -2302,6 +2307,11 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         for(auto kind:needs.projectiles)
         {
             uint16_t source=0;bool emitted=false;
+            if(kind==0){
+                stage="source pea impact effect/audio: ";
+                if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,0,&error))throw std::runtime_error(error);
+                for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source pea impact sound unavailable");
+            }
             if(kind==9)
             {stage="source9 impact effect/audio: ";if(!PrepareNativeSourcePuff41Resources(mImpl->app->mBoard))throw std::runtime_error("source9 exact impact dependencies unavailable");}
             if(FindGeneratedLobber41(kind))
@@ -2909,6 +2919,16 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.spriteEnabledOverrides.push_back({"Body",stage==0});
         out.options.nodeActivityOverrides.push_back({"Body/Body_1",stage==1});
         out.options.nodeActivityOverrides.push_back({"Body/Body_2",stage==2});
+    }
+    if(FusionUsesSource41Plant(data->kind)&&(data->kind==1413||data->kind==1436)){
+        const auto stage=data->kind==1413?data->batchMode:SourcePumpkinCrack41(plant->mPlantHealth,plant->mPlantMaxHealth);
+        const char* back=data->kind==1413?"pumpkin_back":"pumpkin_back/Pumpkin_back";
+        out.options.spriteEnabledOverrides.push_back({back,stage==0});
+        out.options.nodeActivityOverrides.push_back({data->kind==1413?"pumpkin_back/pumpkin_back_1":"pumpkin_back/Pumpkin_back/Pumpkin_back2",stage==1});
+        out.options.nodeActivityOverrides.push_back({data->kind==1413?"pumpkin_back/pumpkin_back_2":"pumpkin_back/Pumpkin_back/Pumpkin_back3",stage==2});
+        if(data->kind==1413){out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
+            out.options.nodeActivityOverrides.push_back({"pumpkin_back/1_1",data->batchMode!=2});
+            out.options.extraStates.push_back({"fire",data->shootSeconds,1});}
     }
     if(NativePlantDisabled363(plant))for(int i=0;i<3;++i)out.options.colorMultiplierRGBA[i]=out.options.colorMultiplierRGBA[i]*128/255;
     return true;

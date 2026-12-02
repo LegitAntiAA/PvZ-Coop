@@ -89,6 +89,8 @@ bool IsNativeTimedPeaShooter(const Plant* plant)
 bool IsNativeTimedPeaProjectile(const Projectile* projectile)
 {
     const auto* data = GetNativeProjectileData(projectile);
+    if(data&&data->sourceRevision41&&data->kind==0&&data->sourceFromType41==1435&&data->sourceMovingWay41==2)
+        return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(data&&data->sourceRevision41&&(data->kind==206||data->kind==153||data->kind==154))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);
     if(data&&data->kind==15&&data->sourceShootByZombie41&&NativeDay273ProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType))return true;
     if(data&&data->sourceCapturedAttack41&&FindFusionStraightProjectileProfile(data->kind))return NativeProjectileMetadataValid(*data,projectile->mProjectileType,projectile->mMotionType);

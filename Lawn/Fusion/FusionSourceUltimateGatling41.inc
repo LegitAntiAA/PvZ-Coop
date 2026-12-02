@@ -75,7 +75,7 @@ void UltimateGatling41Interval(Plant*p)
  NativePlant41Key key;int raw=0;float x=0,y=0;
  if(!TryBindNativePlant41(p,key)||!GetNativeSourceAttackDamage41(p,raw)||raw>(std::numeric_limits<int>::max)()/18||!GetNativeSourcePlantNodePoint(p,"head/Shoot",x,y))return;
  auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const int row=p->mRow;
- if(!CanApplyNativeSourceFireLine363(b,row,false,nullptr,927,raw*18,true)||!CanApplyNativeSourceGlobalFreeze41(b,400))return;
+ if(!CanApplyNativeSourceFireLine363(b,row,false,nullptr,927,raw*18,true)||!CanApplyNativeSourceGlobalFreeze41(b,x,y,400))return;
  (void)ApplyNativeSourceFireLine363(b,row,false,927,raw*18,true);
  if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return;(void)ApplyNativeSourceGlobalFreeze41(b,x,y,400);
  if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return;

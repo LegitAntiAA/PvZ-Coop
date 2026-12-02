@@ -256,9 +256,14 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         uint16_t targets=uint16_t(lichen.targets.size());io.U16(targets);if(!io.valid)return;
         if constexpr(std::is_same_v<IO,Reader>){if(targets>1024||size_t(targets)>io.b.Remaining()/6){io.valid=false;return;}lichen.targets.resize(targets);}
         for(auto&target:lichen.targets){io.U16(target.id);io.U32(target.token);}
+        if(v.kind==1476){io.Bool(lichen.bladeDrawn);io.Bool(lichen.drawYieldPending);io.I32(lichen.drawYieldStarted);}
     }
-    if(!SourceLichen41StateValid(v.sourceLichen41)||
+    if(!SourceLichen41KindStateValid(v.kind,v.sourceLichen41)||
        ((!FusionUsesSource41Plant(v.kind)||!SourceLichen41Kind(v.kind))&&v.sourceLichen41.ready))io.valid=false;
+    if(v.kind==1375)
+    {auto& ice=v.sourceIceCabbage41;io.U8(ice.phase);io.F32(ice.elapsed);io.F32(ice.restoreSpeed);io.F32(ice.remaining);io.I32(ice.startedNativeTick);}
+    if(!SourceIceCabbage41Valid(v.sourceIceCabbage41)||
+       ((!FusionUsesSource41Plant(v.kind)||v.kind!=1375)&&v.sourceIceCabbage41.phase))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeProjectileData& v)
 {
@@ -458,6 +463,8 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     if(v.family==NativeWorldRemainder269Family::ConnectPortal41)Fields(io,v.connectPortal41);
     if(v.family==NativeWorldRemainder269Family::WinterCloud41)
     {auto& cloud=v.winterCloud41;io.Bool(cloud.ready);io.Bool(cloud.melonSputter);io.U8(cloud.status);io.F32(cloud.shootTimer);if(!SourceWinterCloud41Valid(cloud))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::SquashResidue41)
+    {auto& residue=v.squashResidue41;io.Bool(residue.ready);io.I32(residue.damage);io.I32(residue.report);io.Bool(residue.melonSputter);if(!SourceSquashResidue41Valid(residue))io.valid=false;}
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269ShotState& v)
 {Fields(io,v.parent);io.I32(v.ageTicks);}
@@ -814,6 +821,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceLotus41Kind(v.kind)){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks>1||v.batchBagCount>1||v.batchMode>1||(v.batchMode?(v.shootSeconds<0||v.shootSeconds>2):(v.shootSeconds!=-1)))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==957){if(!v.sourceWinterMelon95741.ready||v.animationSpeed<.9f||v.animationSpeed>1.1f)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceLichen41Kind(v.kind)){if(!v.sourceLichen41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&(v.kind==1413||v.kind==1435||v.kind==1436)){
+            if(v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
+               (v.kind==1413?(v.batchMode>2||v.shootSeconds<0||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly):
+                (v.batchMode||v.shootSeconds!=-1)))return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1208){if(!v.sourcePortalPea41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceShooterGroup41Kind(v.kind)){if(v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==927){if(v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}

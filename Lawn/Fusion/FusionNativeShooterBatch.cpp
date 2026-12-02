@@ -601,6 +601,7 @@ struct SourcePuffShooter41Call
  Projectile* P()const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(puid);const auto*d=GetNativeProjectileData(p);return p&&!p->mDead&&p->mNetId==pid&&d&&d->sourceRevision41&&d->kind==kind?p:nullptr;}
  Zombie* Z(bool retired=false)const{if(!Same()||!zuid)return nullptr;auto*z=b->mZombies.DataArrayTryToGet(zuid);const auto*d=GetNativeSourceZombieData(z);return z&&z->mNetId==zid&&d&&d->instanceToken==ztoken&&(retired||!z->mDead)?z:nullptr;}
 };
+#include "FusionSourcePeaHit41.inc"
 bool SourcePuffShooter41Impact(Projectile*p,Zombie*z)
 {
  if(!SourcePuffShooter41Projectile(p))return false;
@@ -1412,6 +1413,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 }
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(SourcePlainPeaHit41(p,z))return true;
     if(ApplyNativeSourceNuclear181Impact(p,z))return true;
     if(ShooterGroup41Impact(p,z))return true;
     if(SourceGatlingRage41Impact(p,z))return true;

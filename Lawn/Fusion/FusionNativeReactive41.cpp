@@ -27,6 +27,7 @@
 #include "FusionNativeCold.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSummon269.h"
@@ -46,6 +47,7 @@
 #include "../Board.h"
 #include "../Plant.h"
 #include "../Zombie.h"
+#include "../SeedPacket.h"
 #include "../Net/NetCommon.h"
 #include "../Net/NetPresentation.h"
 #include "../../LawnApp.h"
@@ -299,16 +301,14 @@ bool Attribute(const NativePlant41Key& key) {
  if(key.kind==1249){p->mState=STATE_POTATO_ARMED;return true;}
  if(SourceMine41Kind(key.kind)){p->mState=STATE_POTATO_RISING;p->mStateCountdown=0;GetNativePlantData(p)->shootSeconds=0;p->mApp->PlayFoley(FOLEY_DIRT_RISE);return true;}
  float x=0,y=0;if(!RootPoint(p,x,y))return false;
- if(!CanApplyNativeSourceGlobalFreeze41(key.board,key.kind==1367?500:400))return false;
+ if(!CanApplyNativeSourceGlobalFreeze41(key.board,x,y,key.kind==1367?500:400))return false;
  ApplyNativeSourceGlobalFreeze41(key.board,x,y,key.kind==1367?500:400);
  if(key.kind!=1368)if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
 }
 bool FreezeSlowStatus(int status){return status==10||status==20||status==22||status==23||status==24||status==44;}
 bool GatherFreeze(Board* b,int ticks,std::vector<Ref>& refs) {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||ticks<0||ticks>1500)return false;
- // Source1436 may intercept CreateFreeze before its normal receiver loop.
- // That custom interception is an explicit future capability, not a no-op.
- Plant* plant=nullptr;while(b->IteratePlants(plant))if(!plant->mDead)if(const auto* p=GetNativePlantData(plant);p&&p->kind==1436)return false;
+
  Zombie* z=nullptr;while(b->IterateZombies(z)) {
   const auto* d=GetNativeSourceZombieData(z);const int status=GetNativeFusionZombieStatus(z);
   if(z->mDead||!d||z->mMindControlled||status==1||status==12)continue;
@@ -322,8 +322,15 @@ bool GatherFreeze(Board* b,int ticks,std::vector<Ref>& refs) {
 }
 }
 bool CanApplyNativeSourceGlobalFreeze41(Board* b,int ticks) {std::vector<Ref> refs;return GatherFreeze(b,ticks,refs);}
+bool CanApplyNativeSourceGlobalFreeze41(Board*b,float x,float y,int ticks) {
+ if(ticks<0||ticks>1500||!std::isfinite(x)||!std::isfinite(y))return false;bool stored=false;
+ if(!TryNativeSourcePumpkinFreezeStorage41(b,x,y,false,stored))return false;
+ if(stored)return true;std::vector<Ref> refs;return GatherFreeze(b,ticks,refs);
+}
 bool ApplyNativeSourceGlobalFreeze41(Board* b,float x,float y,int ticks) {
- if(!std::isfinite(x)||!std::isfinite(y))return false;std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
+ if(ticks<0||ticks>1500||!std::isfinite(x)||!std::isfinite(y))return false;bool stored=false;
+ if(!TryNativeSourcePumpkinFreezeStorage41(b,x,y,true,stored))return false;if(stored)return true;
+ std::vector<Ref> refs;if(!GatherFreeze(b,ticks,refs))return false;World world(b);
  Plant* influenced=nullptr;while(b->IteratePlants(influenced))if(!influenced->mDead){InfluenceNativeBamboo41ByIce(influenced);InfluenceNativeSnowBasic41ByIce(influenced);InfluenceNativeSourceSpruce41ByIce(influenced);InfluenceNativeLichen41ByIce(influenced);}
  NativeDefenderElementPulse(b,FusionDefenderElement::Freeze);NativeMachine268Element(b,-1,1);if(!world.Same())return true;
  for(auto ref:refs)if(auto* z=world.Resolve(ref)) {

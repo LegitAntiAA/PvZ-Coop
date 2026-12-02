@@ -1606,7 +1606,7 @@ void Projectile::Update()
     if(LawnFusion::CheckNativeSourceEndoflame259Collision(this))return;
     if(LawnFusion::IsNativeSourcePortalPea114(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
-        LawnFusion::UpdateNativeSourcePortalPea114(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
+        LawnFusion::UpdateNativeSourceNpcStraightPea41(this);if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
     }
     if(LawnFusion::IsNativeSourceSpruce41Projectile(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;

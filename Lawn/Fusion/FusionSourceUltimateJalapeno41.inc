@@ -13,7 +13,7 @@ bool UltimateJalaPrepare41(Plant*p,UltimateJalaCall41&call,bool heal)
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=977||!d->sourceDamage41.ready||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||
     !TryBindNativePlant41(p,call.owner)||!call.world.Same()||!NativeSourceDamage41WorldSupported(call.world.b)||!RootPoint(p,call.x,call.y))return false;
  call.raw=d->sourceAttack41.damage;call.curtain=HasNativeTravelAdvanced369(call.world.b,47);
- if(!CanApplyNativeSourceGlobalFreeze41(call.world.b,400))return false;
+ if(!CanApplyNativeSourceGlobalFreeze41(call.world.b,call.x,call.y,400))return false;
  for(int row=0;row<GetNativeFusionRowCount(call.world.b);++row)if(!CanApplyNativeSourceJala41(call.world.b,row,call.raw,977,nullptr,true))return false;
  if(heal){
   if(!CaptureNativeSourcePlantListOrder41(call.world.b,call.plants))return false;
@@ -56,13 +56,20 @@ void UltimateJalapenoDeath41(Plant*p)
 void NativeSourceUltimateJalapenoZombieDeath41(Zombie*z)
 {
  const auto*source=GetNativeSourceZombieData(z);
- if(!z||!source||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||z->mNetGhost||z->mMindControlled)return;
- World world(z->mBoard);const int kind=source->kind;const bool advanced=HasNativeTravelAdvanced369(world.b,46);
+ if(!z||!source||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||z->mNetGhost)return;
+ World world(z->mBoard);const auto targetUid=world.b->mZombies.DataArrayGetID(z);const auto targetToken=source->instanceToken;const int kind=source->kind;const bool advanced=HasNativeTravelAdvanced369(world.b,46);
  const int cap=advanced?10:3;
  // Raw TEST bl,al/JE: the ISIL Compare rendering here is incorrect.
  const bool leaderBonus=advanced&&NativeSourceIsLeaderZombie41(kind)&&kind!=243;
  std::vector<NativePlant41Key> owners;if(!CaptureNativeSourcePlantListOrder41(world.b,owners,false))return;
- for(auto key:owners)if(key.kind==977||key.kind==990){
+ for(auto key:owners){
+  if(!world.Same())return;
+  if(key.kind==1413&&FusionUsesSource41Plant(1413)){
+   auto*p=ResolveNativeAttributePlant41(key);if(!p)continue;
+   auto*q=world.b->mZombies.DataArrayTryToGet(targetUid);const auto*now=GetNativeSourceZombieData(q);
+   if(q&&now&&now->instanceToken==targetToken)NativeSourceJalaPumpkinDeath41(p,q);continue;
+  }
+  if((key.kind!=977&&key.kind!=990)||z->mMindControlled)continue;
   if(!world.Same())return;auto*p=ResolveNativeAttributePlant41(key);auto*d=GetNativePlantData(p);
   if(!p||!d||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly)continue;
   if(leaderBonus)d->sourceAttributeCount41=(std::min)(cap,d->sourceAttributeCount41+1);

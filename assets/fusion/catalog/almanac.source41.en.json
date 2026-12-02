@@ -3461,6 +3461,14 @@
       "sourceFieldsSha256": "62f3313fc0af02e45fba5dda0faaee0c2967b7cb452ef67cd4b4f72f60c74766"
     },
     {
+      "id": 1413,
+      "name": "Pyro Pumpkin",
+      "introduce": "<align=left><color=black>Pyro Pumpkin is an excellent restaurant employee. He usually works as a waiter, performs magic tricks during festivals, and when something goes wrong in the kitchen, he can temporarily substitute as a gas stove.</color>",
+      "info": "Pyro Pumpkin stores thermal power; clicking releases it all for a powerful burst down the lane.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When bitten, deals 20 damage to the attacker and applies Enflamed.\n<color=black>•</color> Gains thermal energy equal to 10% of damage when affected by Jalapeno effects. Gains 60 thermal energy when an Enflamed zombie in its lane dies.\n<color=black>•</color> Max thermal energy: 1M. Every 30 points of energy increase bite reflection damage by +1. If thermal energy ≥ 1800, clicking or death consumes all energy to release a Jalapeno effect with damage equal to stored energy.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Pumpkin</color>\n",
+      "sourceFieldsSha256": "fa5acc6ec17e95359940737d43e0d9413c5f971a4c3d8e085561a6972f8e76c9"
+    },
+    {
       "id": 1414,
       "name": "Doom Kelp",
       "info": "Doom Kelp explodes like a Doom-shroom on activation.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown) + 1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>Triggers a craterless Doom-shroom effect upon death.</color>",
@@ -3579,6 +3587,22 @@
       "introduce": "<align=left><color=black>Kernel Tri-pult works at a butter factory, sorting butter and corn kernels. His work efficiency is impressive, but every time he reaches the final batch, he gets a headache — he can only sort in multiples of three. When only one kernel remains, he never knows how to package it.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Threepeater + Kernel-pult</color>\n",
       "sourceFieldsSha256": "3828a6aa3e4f548f2e714b61c391868d3893607e288909fc7db84facab1a1fce"
+    },
+    {
+      "id": 1435,
+      "name": "Three-pumpkin",
+      "introduce": "<align=left><color=black>One of Three-pumpkin's faces enjoys comedy, another prefers horror movies, while the last face dislikes both. However, they never fight over the remote: their three faces point in different directions, so they cannot even see the same television.</color>",
+      "info": "Three-pumpkin creates peas whenever nearby zombies are hit, further damaging them.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Attack Range: </color><color=#8B0000>Own lane and 2 adjacent lanes</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When a zombie in range takes damage, creates a pea at the damaged zombie's location (limited to once every 0.02s). This projectile cannot target flying units, and dealing damage with this projectile will not trigger this effect.\n<color=black>•</color> Projectile damage equals 20% of the damage taken. If the damage source is a Threepeater-type plant, damage is ×4.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Threepeater > Pumpkin</color>\n",
+      "sourceFieldsSha256": "46bf31dee4dc1f801e3416c502a2a8ac1c3d80f70bdf623c1d69af9e91e41e87"
+    },
+    {
+      "id": 1436,
+      "name": "Cryo Pumpkin",
+      "introduce": "<align=left><color=black>He has always been proud of his hairstyle, even though he merely snapped off an icicle from under a roof and placed it on his head.</color>",
+      "info": "Cryo Pumpkin stores the power of Ice-shrooms, allowing them to be released at the right moment.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Inflicts Chill to biters and adds 5 Cryo points.</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When charge meter is below 3, prevents Ice-shroom effects on its tile and 1 tile in front from activating, then gains 1 charge.\n<color=black>•</color> If charge meter is more than 1, automatically consumes 1 charge to release an Ice-shroom effect every 5s. Clicking can also trigger this effect.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Ice-shroom > Pumpkin</color>\n",
+      "sourceFieldsSha256": "60eb12e4015e5ee1822aba5bcc83caf62e199abc1c1ea4f2285ab77cfcf6c71e"
     },
     {
       "id": 1437,
@@ -3747,6 +3771,14 @@
       "info": "Hot Pot uses flames to ignite the fighting spirit of fire plants above it.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Once every 0.2s, when affected by a Jalapeno effect, restores 20 HP to fire-type catapults, shooters, etc. above it and grants them a 50% bonus Attack Speed for 5s. This bonus can stack.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Flower Pot</color>\n",
       "sourceFieldsSha256": "e7b449b45286d89c9f14b9f541abf34f82f54d92ad245ae5e7ff7fb83aaa624c"
+    },
+    {
+      "id": 1476,
+      "name": "Sword Lithops",
+      "introduce": "<align=left><color=black>Most plants struggle to grow in the tundra's frozen soil, but Sword Lithops doesn't mind. He only likes growing mushrooms near the surface anyway. Those green mushrooms can treat snow blindness, a common ailment on the tundra, and they can also leave zombies seeing stars.</color>",
+      "info": "Sword Lithops draws its blade on the first attack and strikes the target hard.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits Lithops' traits. Deals ×7.5 damage on its first attack and counters Green Signals.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sword-shroom + Lithops</color>\n",
+      "sourceFieldsSha256": "03eef4bce2277148237c9d91f0bb54bdf27bfcd8c2b6a0cf3bfd74667e723280"
     },
     {
       "id": 1478,
