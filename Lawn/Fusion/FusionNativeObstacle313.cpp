@@ -271,7 +271,7 @@ bool GetNativeSourceObstacle313Box(const Projectile* p,FusionAnimationBoxCollide
 NativeSourceObstacle313Data* EditNativeSourceObstacle313(Projectile* p,bool create)
 {auto* c=GetNativeContext(p?p->mBoard:nullptr);if(!c||!p)return nullptr;const uint32_t uid=p->mBoard->mProjectiles.DataArrayGetID(p);if(!uid)return nullptr;auto i=c->sourceObstacles313.find(uid);if(i==c->sourceObstacles313.end()){if(!create)return nullptr;i=c->sourceObstacles313.emplace(uid,NativeSourceObstacle313Data{}).first;}return &i->second;}
 const NativeSourceObstacle313Data* GetNativeSourceObstacle313(const Projectile* p){return EditNativeSourceObstacle313(const_cast<Projectile*>(p));}
-'namespace {bool Resources(Board* b,const FusionSourceObstacle313Spawn& s,std::string* error)
+namespace {bool Resources(Board* b,const FusionSourceObstacle313Spawn& s,std::string* error)
 {
  if(s.kind!=FusionSourceObstacle313Kind::SwordQi&&(s.swordQiDamage41||s.swordQiRemaining41||s.swordQiFree41||s.swordQiVelocityX41||s.swordQiVelocityY41||s.swordQiRotation41))return false;
  if(s.kind!=FusionSourceObstacle313Kind::BigSnowBall228&&(s.bigSnowBallDamage22841||s.bigSnowBallVelocityX22841||s.bigSnowBallVelocityY22841))return false;

@@ -146,6 +146,12 @@ bool ShootNativeSourcePotBonus41(Plant*,bool animShoot,Projectile*& returned);
 
 // Actual Source41 finite Sword/PassionFruit family; shared Shooter parent only
 // for genuine AnimShoot/fastShoot, direct Sword clip markers bypass Event5.
+bool EatNativeSourceSea960_41(Plant*,int count);
+bool CanFeedNativeSourceSea960_41(const Plant*,uint16_t incomingKind);
+bool FeedNativeSourceSea960_41(Plant*,uint16_t incomingKind);
+bool GetNativeSourceSea960DamageInput41(Plant*,int& raw,bool& skipBase);
+bool TryNativeSourceSea960Instead41(Plant*,int raw);
+bool GetNativeSourceSea960Stem41(const Plant*,float& x,float& y,int& row);
 bool IsNativeSourceSeaMelee5Plant41(const Plant*);
 bool RestoreNativeSourceSeaMelee5Clock41(Plant*);
 bool GetNativeSourceSeaMelee5Pose41(const Plant*,unsigned layer,SourceAttackTimelinePose41&,bool& additive,float& weight);

@@ -837,6 +837,14 @@
       "sourceFieldsSha256": "d1076d9cacc1ac213c3b3f9ab6956fa81ecc1cded8cb9e53a84859c0c71fb68e"
     },
     {
+      "id": 960,
+      "name": "Scylla Leviathan",
+      "introduce": "<align=left><color=black>It rises from the bottomless abyss, bringing tides to the surface. Its followers span sky, land, and sea. Plants praise it as the battlefield’s ruler; zombies forewarn it will drag the world into darkness. Its own thoughts, however, remain unknown.</color>",
+      "info": "Scylla Leviathan is a resilient ocean overlord whose summoned minions drag zombies into the deep.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable (River Route)</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Damage: </color><color=#8B0000>300/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Anti-crush, received damage is capped at 200.\n<color=black>•</color> Gains 1 energy stack per projectile hit. Gains 5 when fed a Sea-shroom.\n<color=black>•</color> Consumes 1 energy when damaged, reducing that damage to 1.\n<color=black>•</color> Every 15s, knocks back nearby zombies and inflicts 1 Tangle point.\n<color=black>•</color> Every 15s, summons 1 Tangler minion that grabs zombies and instantly drowns them; against mini-bosses, deals (5% of their max HP * remaining grabs) as damage.\n<color=black>•</color> Changes form when certain seed packets are used on it, restoring 1k HP and gaining 5 energy stacks; after 2s, summons the corresponding minions: \n<color=#0077b6>\t- Ice-shroom Form:</color> Base damage cap is now 20. Every base attack/every time it's affected by an Ice-shroom, grants a Shield worth of 300 HP to all other plants in its lane.\n<color=black>\t- Doom-shroom Form:</color> Single-use. Summons a Doom Tangler that strikes the highest-HP zombie for damage equal to 50% of its max HP, then triggers a craterless Doom-shroom explosion.\n<color=#ff10f0>\t- Hypno-shroom Form:</color> Hypnotized zombies on the field now absorb damage for it. Summons Hypno Tanglers that only target Hypnotized zombies, drowning them and transforming them into Hypnotized Bombelugas.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Tangler minions can grab and drown up to 3 zombies (or deal ×3 damage) and reward 10 energy stacks for each zombie drowned\n2. Fires 3 base attack projectiles at once</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Minnow-shroom + Kraken-shroom</color>\n",
+      "sourceFieldsSha256": "2540f6b081d90a7ab64f4f2c34ddea47d4b5090dc86290b04ad992118318d4a8"
+    },
+    {
       "id": 965,
       "name": "Big Crunch Squash",
       "introduce": "<align=left><color=black>Big Crunch Squash always glares straight ahead with a scowl, wearing the same bad temper even while eating or sleeping. Though this makes his allies uneasy, compared to those two noisy brothers, he is actually quite friendly.</color>",

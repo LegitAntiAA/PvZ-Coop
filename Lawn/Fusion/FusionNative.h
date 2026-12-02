@@ -345,6 +345,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((d.sourceWetRemaining41==0)!=(d.sourceWetContribution41==0))||!std::isfinite(d.sourceAttackTickFraction41)||d.sourceAttackTickFraction41<0||d.sourceAttackTickFraction41>=1)return false;
     if(!SourceProducer41StateValid(d.kind,d.sourceProducer41)||
        (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
+    if(!SourceSea960_41Fresh(d.sourceSea960_41)&&
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=960)||!SourceSea960_41ExactValid(d.sourceSea960_41)))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
     if(!std::isfinite(d.sourceHypnoPumpkinTimer41)||d.sourceHypnoPumpkinTimer41<0||d.sourceHypnoPumpkinTimer41>15||
@@ -462,6 +464,8 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
         return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
             (d.kind==996?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100):!d.sourceAttributeCount41);
     }
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==960){const auto&c=d.sourceAttribute41;
+        return neutral&&c.ready&&c.remaining>=0&&c.remaining<=25&&c.last>=0&&c.last<=25&&c.maximum==-1&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&FindSourceSeaMelee5_41Profile(d.kind)){
         const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
             ((d.kind==1467||d.kind==1469)?d.sourceAttributeCount41>=0:!d.sourceAttributeCount41);

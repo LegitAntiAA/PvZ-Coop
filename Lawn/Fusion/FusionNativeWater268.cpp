@@ -1,3 +1,4 @@
+#include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeWater268.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
@@ -720,6 +721,7 @@ void NativeWater268ZombieRemoving(Zombie* z)
 }
 bool NativeWater268ZombieCaptured(const Zombie* z)
 {
+    if(IsNativeSourceTentacle960Holding41(z))return true;
     const auto* context=z?GetNativeContext(z->mBoard):nullptr;
     if(!context||z->mDead)return false;
     for(const auto& [uid,data]:context->plants)

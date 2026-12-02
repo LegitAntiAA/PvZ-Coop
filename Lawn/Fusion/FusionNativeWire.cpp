@@ -160,6 +160,12 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.kind==1076){io.I32(v.sourceShooterGrowLevel1076_41);io.Bool(v.sourceShooterGrowQueued1076_41);}
     if(v.kind==996){io.I32(v.sourceThisCount996_41);io.I32(v.sourceCurrentCount996_41);io.I32(v.sourceRestCount996_41);}
     if(v.kind==42||v.kind==1467||v.kind==1469)io.F32(v.sourceSwordAttackRange41);
+    if(v.kind==960){auto&sea=v.sourceSea960_41;io.Bool(sea.ready);io.U8(sea.status);io.Bool(sea.knockbackQueued);io.Bool(sea.stemWritten);io.F32(sea.stemLocalX);io.F32(sea.stemLocalY);io.U8(sea.stemSortingRow);
+        const auto layer=[&](SourceAttackTimeline41&t,uint32_t&events){io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
+            io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(events);};
+        layer(sea.shoot2,sea.shoot2Events);layer(sea.knockback,sea.knockbackEvents);
+        if(!FusionUsesSource41Plant(v.kind)||!SourceSea960_41ExactValid(sea))io.valid=false;
+    }else if(!SourceSea960_41Fresh(v.sourceSea960_41))io.valid=false;
     if(v.kind==1416)io.F32(v.sourceThornsShulkAngle1416_41);
     if(v.kind==1471)io.F32(v.sourceHostSearch1471_41);
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
@@ -189,7 +195,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960);
     if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
     auto& producer=v.sourceProducer41;io.Bool(producer.ready);io.F32(producer.remaining);io.F32(producer.interval);io.F32(producer.pending);io.F32(producer.changeRemaining);io.U8(producer.stage);
     if(producer.repairJobs.size()>65535){io.valid=false;return;}
@@ -487,6 +493,9 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
     {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::Tentacle960_41){auto&t=v.tentacle960_41;io.Bool(t.ready);io.U16(t.targetZombie.id);io.U32(t.targetZombie.token);io.Bool(t.grab);io.Bool(t.eat);io.F32(t.timer);io.I32(t.grabAnchorAge);io.U8(t.eventMask);
+        if(!SourceTentacle960_41Valid(t))io.valid=false;
+    }else if(!SourceTentacle960_41Fresh(v.tentacle960_41))io.valid=false;
 }
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269ShotState& v)
 {Fields(io,v.parent);io.I32(v.ageTicks);}
@@ -863,7 +872,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&FindSourceSeaMelee5_41Profile(v.kind)){
-            if(!v.sourceAttack41.timeline.ready||!SourceSeaMelee5Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount)||
+            if((v.kind==960&&(!SourceSea960_41ExactValid(v.sourceSea960_41)||v.sourceSea960_41.stemSortingRow>=NativeFusionRowsForBackground(frame.background)))||!v.sourceAttack41.timeline.ready||!SourceSeaMelee5Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount)||
                v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
             continue;
         }
@@ -1323,8 +1332,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const auto& d=record.data;
         if(d.family==NativeWorldRemainder269Family::Radiation41&&++radiationCount41>1)return false;
         if(d.family==NativeWorldRemainder269Family::WinterCloud41&&++winterCloudCount41>1)return false;
+        const bool tentacle=d.family==NativeWorldRemainder269Family::Tentacle960_41;
+        const auto tentacleZombie=[&](auto ref){return !ref.id||std::any_of(frame.sourceZombies.begin(),frame.sourceZombies.end(),[&](const auto&z){return z.id==ref.id&&z.data.instanceToken==ref.token&&FusionUsesSource41Zombie(z.data.kind);});};
+        if(tentacle&&(!tentacleZombie(d.tentacle960_41.targetZombie)||std::any_of(d.jumpTargets41.begin(),d.jumpTargets41.end(),[&](auto ref){return !tentacleZombie(ref);})))return false;
+        const bool ownerValid=tentacle?(!d.parent.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==d.parent.id&&p.data.instanceToken==d.parent.token&&p.data.kind==960;})):validWorldRemainderOwner(d.parent);
         if(!NativeWorldRemainder269AuxStateValid(d)||starTokens.contains(d.instanceToken)||!companionTokens.insert(d.instanceToken).second||
-            !validWorldRemainderOwner(d.parent)||
+            !ownerValid||
             std::any_of(frame.projectiles.begin(),frame.projectiles.end(),[&](const auto& p){return p.id==record.id;})||
             std::any_of(frame.companions269.begin(),frame.companions269.end(),[&](const auto& p){return p.id==record.id;})||
             std::any_of(frame.worldBeams269.begin(),frame.worldBeams269.end(),[&](const auto& p){return p.id==record.id;}))return false;

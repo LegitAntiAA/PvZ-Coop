@@ -1,4 +1,10 @@
 #include "FusionNativeGeneratedLobber41.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeProjection313.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionSourceSniper41Rules.h"
+#include "FusionSourceZombieBaseStatus41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeZombieVisual.h"
@@ -405,6 +411,7 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceNuclear41.inc"
 #include "FusionSourceConnectPortal41.inc"
 #include "FusionSourceWinterCloud41.inc"
+#include "FusionSourceTentacle960_41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
@@ -415,6 +422,7 @@ bool UpdateNativeWorldRemainder269Aux(Projectile* p)
     if(s->family==NativeWorldRemainder269Family::SquashResidue41)return UpdateNativeSourceSquashResidue41(p);
     if(s->family==NativeWorldRemainder269Family::LittleCabbageSquash41)return UpdateNativeSourceLittleCabbage41(p);
     if(s->family==NativeWorldRemainder269Family::PortalCornBlackHole41)return UpdateNativeSourcePortalCornHole41(p);
+    if(s->family==NativeWorldRemainder269Family::Tentacle960_41)return UpdateNativeSourceTentacle960_41(p);
     if(s->family==NativeWorldRemainder269Family::Meteorite)
     {
         if(s->impacted)return true;p->mVelY+=float(.00098*GetNativeFusionPixelsY(p->mBoard));Position(p,p->mPosX+20+p->mVelX,p->mPosY+20+p->mVelY);p->mRotation=std::fmod(p->mRotation-pi*.01f,2*pi);

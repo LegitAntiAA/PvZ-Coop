@@ -42,6 +42,17 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
 {
     if(!s.instanceToken||s.ageTicks<0||s.nextShotAge<0||!std::isfinite(s.targetX)||!std::isfinite(s.targetY)||
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
+    if(s.family==NativeWorldRemainder269Family::Tentacle960_41){
+        if(!SourceTentacle960_41Valid(s.tentacle960_41)||s.tentacle960_41.eat||s.tentacle960_41.eventMask||s.tentacle960_41.grabAnchorAge>s.ageTicks||
+           s.parentDamage<0||s.nextShotAge||s.shots||s.type>3||s.ready||s.sun||s.impacted||s.jumpCursor41||s.jumpLive41||s.jumpSpeed41||s.jumpTargets41.size()>1024||
+           s.sourceSniperMeteorite41||s.sourceMeteoriteFromType41!=-1||!SourceRadiation41Fresh(s.radiation41)||!SourceWinterCloud41Fresh(s.winterCloud41)||
+           s.connectPortal41.ready||!SourceConnectPortal41StateValid(s.connectPortal41)||(s.squashResidue41.ready||!SourceSquashResidue41Valid(s.squashResidue41))||
+           !SourceLittleCabbage41Fresh(s.littleCabbage41)||!SourcePortalCornHole41Fresh(s.portalCornHole41))return false;
+        for(size_t i=0;i<s.jumpTargets41.size();++i){const auto r=s.jumpTargets41[i];if(!r.id||!r.token)return false;
+            for(size_t j=0;j<i;++j)if(s.jumpTargets41[j].id==r.id&&s.jumpTargets41[j].token==r.token)return false;}
+        return true;
+    }
+    if(!SourceTentacle960_41Fresh(s.tentacle960_41))return false;
     if(s.sourceSniperMeteorite41){if(s.family!=NativeWorldRemainder269Family::Meteorite||s.type!=0||s.sun||s.sourceMeteoriteFromType41!=1429||s.parentDamage<0||s.parentDamage>(std::numeric_limits<int>::max)()/18)return false;}
     else if(s.sourceMeteoriteFromType41!=-1)return false;
     if(!SourcePortalCornHole41Valid(s.portalCornHole41))return false;

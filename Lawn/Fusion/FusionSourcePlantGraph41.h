@@ -16,6 +16,9 @@ struct SourcePlantGraph41Profile {
  bool(*readParameters)(const Plant*,FusionSourceGraph313Parameters&)=nullptr;
  // Canonical parameter flags only, no factories or gameplay callbacks.
  bool(*consumeParameters)(Plant*,FusionSourceGraph313TriggerMask consumed)=nullptr;
+ // Optional genuine independent Animator layers, each with its own cursor.
+ bool(*readState)(const Plant*,SourceAttackTimeline41&,uint32_t&)=nullptr;
+ bool(*writeState)(Plant*,const SourceAttackTimeline41&,uint32_t)=nullptr;
 };
 inline int SourcePlantGraph41Index(const SourcePlantGraph41Profile&p,SourceAttackPhase41 phase)
 {for(unsigned i=0;i<p.graph->stateCount;++i)if(p.phases[i]==phase)return int(i);return -1;}
@@ -85,10 +88,15 @@ inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAtta
  if(consumed&FusionSourceGraph313Trigger(p.secondaryParameter))t.shoot2Queued=false;
  return true;
 }
+bool ReadNativeSourcePlantGraph41State(const Plant*,const SourcePlantGraph41Profile&,SourceAttackTimeline41&,uint32_t&);
+bool WriteNativeSourcePlantGraph41State(Plant*,const SourcePlantGraph41Profile&,const SourceAttackTimeline41&,uint32_t);
 using SourcePlantGraphEventCallback41=bool(*)(Plant*,FusionSourceGraph313Event,int32_t);
 // Commits clocks/fades/event cursors before callbacks, then rebinds the full
 // owner key. No Plant pointer, metadata/vector reference or trigger copy spans
 // gameplay. Source callbacks may append new triggers without losing them.
 bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&,const SourcePlantGraph41Profile&,
  float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41);
+// Capture shared triggers before all layers; consume their union after all.
+bool AdvanceNativeSourcePlantGraphs41(const NativePlant41Key&,const SourcePlantGraph41Profile*const*,
+ unsigned count,float elapsed,const bool*secondTriggers,SourcePlantGraphEventCallback41);
 }

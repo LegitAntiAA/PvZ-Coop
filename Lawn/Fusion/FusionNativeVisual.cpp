@@ -272,17 +272,23 @@ void LoadAnimation(FusionAnimation& animation, LawnApp* app, const std::filesyst
 uint16_t EmbeddedProjectileModelKey(uint16_t kind)
 {return kind==9||kind==13||kind==15||kind==21||kind==22||kind==24||kind==30||kind==97?uint16_t(3000+kind):0;}
 int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
-{if(family==NativeWorldRemainder269Family::LourFly)return type==0?0:-1;
+{if(family==NativeWorldRemainder269Family::Tentacle960_41)return type<=3?53+type:-1;
+ if(family==NativeWorldRemainder269Family::LourFly)return type==0?0:-1;
  if(family==NativeWorldRemainder269Family::ConnectPortal41)return type==0?48:type==1?49:-1;
  if(family==NativeWorldRemainder269Family::LittleCabbageSquash41)return type==0?51:-1;
  if(family==NativeWorldRemainder269Family::PortalCornBlackHole41)return type==0?52:-1;
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
  switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;case 6:return 50;default:return -1;}}
 const char* WorldAuxPackage(int key)
-{switch(key){case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
+{switch(key){case 53:return "aux-source41-tentacle-0";case 54:return "aux-source41-tentacle-1";case 55:return "aux-source41-tentacle-2";case 56:return "aux-source41-tentacle-3";case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
   case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";case 50:return "aux-source41-doomstar6";case 51:return "aux-source41-little-cabbage-squash";case 52:return "aux-source41-portal-corn-black-hole";default:return nullptr;}}
 const char* WorldAuxSource(int key)
-{switch(key){case 0:return "Resources/plants/cattailplant/cattaillour/CattailLour_fly.prefab";
+{switch(key){
+ case 53:return "Resources/plants/seashroom/ultimateseashroom/tentacle/Tentacle.prefab";
+ case 54:return "Resources/plants/seashroom/ultimateseashroom/tentacle/Tentacle_ice.prefab";
+ case 55:return "Resources/plants/seashroom/ultimateseashroom/tentacle/Tentacle_hypno.prefab";
+ case 56:return "Resources/plants/seashroom/ultimateseashroom/tentacle/Tentacle_doom.prefab";
+ case 0:return "Resources/plants/cattailplant/cattaillour/CattailLour_fly.prefab";
  case 10:return "Resources/items/BigStar.prefab";case 11:return "Resources/items/BigSuperStar.prefab";
  case 12:return "Resources/items/BigUltimateStar.prefab";case 47:return "Resources/items/SolarStar.prefab";
  case 48:return "Resources/plants/doomshroom/ultimateicedoom/portal/Portal.prefab";
@@ -313,6 +319,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{960,"plant-source41-960","portrait-source41-960"},
 PlantPackage{228,"plant-source41-228","portrait-source41-228"},
 PlantPackage{1469,"plant-source41-1469","portrait-source41-1469",true},
 PlantPackage{1467,"plant-source41-1467","portrait-source41-1467",true},
@@ -920,6 +927,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{182,"projectile-source41-182","idle",0.0f},
 ProjectilePackage{131,"projectile-source41-131","idle",0.0f},
 ProjectilePackage{130,"projectile-source41-130","idle",0.0f},
 ProjectilePackage{229,"source-bullet41-229","idle",0.0f},
@@ -2147,11 +2155,11 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
   if(source.at("sourcePrefab")!=WorldAuxSource(key))throw std::runtime_error("source world AUX prefab differs");
   std::vector<int64_t> proof;for(const auto& c:source.at("nonRenderingComponents"))
    if(c.at("typeId")==198||c.at("typeId")==199)proof.push_back(c.at("fileId").get<int64_t>());
-   if((key==0||key==48||key==51)&&!proof.empty())throw std::runtime_error("unexpected source AUX particle component");
+   if((key==0||key==48||key==51||(key>=53&&key<=56))&&!proof.empty())throw std::runtime_error("unexpected source AUX particle component");
   if(key==49&&proof.size()!=4)throw std::runtime_error("source PortalBall particle component count differs");
   if(key==50&&proof.size()!=2)throw std::runtime_error("source DoomStar particle component count differs");
    if(key==52&&proof.size()!=2)throw std::runtime_error("source BlackHole particle component count differs");
-    if(key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52)
+    if(key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52&&(key<53||key>56))
   {
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
@@ -2173,6 +2181,7 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
        std::abs(model->GetStateDurationSeconds("rotate",1)-1.f)>1e-5f||layers.size()!=2||layers.at(1).at("blendingMode")!=1||layers.at(1).at("defaultWeight")!=1.f)
        throw std::runtime_error("source BlackHole controller differs");
    }
+    else if(key>=53&&key<=56){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("grab")!=0||model->GetStateLayer("idle2")!=0)throw std::runtime_error("source Tentacle controller differs");}
     else if(!model->IsStatic())throw std::runtime_error("source world AUX unexpectedly has an Animator");
   float x=0,y=0;if(key==0&&!model->TryGetNodeOffset("Pos",x,y,nullptr,0))throw std::runtime_error("LourFly sourcePos node missing");
   if(key==48)for(const char* node:{"In","Out"})if(!model->TryGetNodeOffset(node,x,y,"enter",0))throw std::runtime_error("ConnectPortal endpoint missing");
@@ -2184,6 +2193,15 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
 bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
 {
  const auto* state=GetNativeWorldRemainder269AuxState(p);if(!state)return false;
+ if(state->family==NativeWorldRemainder269Family::Tentacle960_41){
+  if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(53+state->type);if(found==mImpl->worldAux.end())return true;
+  auto options=CompanionOptions(p);options.nodeRotations.push_back({"",p->mRotation,true});
+  const float age=p->mProjectileAge*.01f;float elapsed=age;const char*clip="idle";const int anchor=state->tentacle960_41.grabAnchorAge;
+  if(anchor>=0){const float t=(p->mProjectileAge-anchor)*.01f;constexpr float exit=.5833333f*.75f;
+   if(t<exit){clip="grab";elapsed=t;if(t<.25f)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{"idle",age,t/.25f};}
+   else{clip="idle2";elapsed=t-exit;if(elapsed<.25f)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{"grab",t,elapsed/.25f};}}
+  found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+p->mPosZ+20-p->mY,1,clip,elapsed,nullptr,-1,1,&options);return true;
+ }
  // Source Radiation is a pure ParticleSystem, with no SpriteRenderer model.
  // Its native AUX/damage/lifetime remain real while exact PS rendering is deferred.
  if(state->family==NativeWorldRemainder269Family::Radiation41)return true;
@@ -2252,7 +2270,7 @@ bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node
 bool GetNativeSourceLittleCabbage41NodePoint(const Projectile* p,const char* node,float clipSeconds,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetSourceLittleCabbage41NodePoint(p,node,clipSeconds,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {
@@ -2268,7 +2286,8 @@ bool NativeVisuals::SourceProjectileBox41(const Projectile* p,FusionAnimationBox
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto&v=*found->second;auto ids=v.animation.RootBoxColliderIds303();const auto id=v.sourceBox41?v.sourceBox41:ids.size()==1?ids[0]:0;if(!id)return false;auto options=v.options;
  options.nodeRotations.push_back({d->kind==256?"Sprite":"",p->mRotation,true});
- return v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
+ const bool okay=v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
+ if(okay&&d->kind==182&&d->sourceMovingWay41==15)out.enabled=false;return okay;
 }
 bool GetNativeSourceProjectileBox41(const Projectile* p,FusionAnimationBoxCollider303& out)
 {const auto*c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->SourceProjectileBox41(p,out);}
@@ -2417,6 +2436,10 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         {for(uint16_t sound:{0,1,2})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source Lichen sound unavailable");}
         if(needs.plants.contains(957)&&FusionUsesSource41Plant(957))
         {if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::WinterCloud41,0))throw std::runtime_error("source957 cloud/rain resource unavailable");for(uint16_t sound:{0,1,2,3,4,104,105})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source957 projectile sound unavailable");}
+        if(needs.plants.contains(960)&&FusionUsesSource41Plant(960)){
+            for(uint8_t type=0;type<4;++type)if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::Tentacle960_41,type))throw std::runtime_error("source960 Tentacle resources unavailable");
+            if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,182)||!EnsureNativeSourceZombieVisuals(mImpl->app->mBoard,237)||!EnsureNativeSourceNuclearDoom41(mImpl->app->mBoard,1))throw std::runtime_error("source960 child resources unavailable");
+            for(uint16_t sound:{24,57,62,75})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source960 sound unavailable");}
         if(needs.plants.contains(981)&&FusionUsesSource41Plant(981))
         {if(!EnsureNativeWorldRemainder269AuxVisual(mImpl->app->mBoard,NativeWorldRemainder269Family::ConnectPortal41,0)||!EnsureNativeWorldRemainder269AuxVisual(mImpl->app->mBoard,NativeWorldRemainder269Family::ConnectPortal41,1))throw std::runtime_error("source981 portal resource unavailable");for(uint16_t sound:{0,1,2,95})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source981 portal sound unavailable");}
         if(needs.plants.contains(1208)&&FusionUsesSource41Plant(1208))
@@ -3032,17 +3055,27 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
     if(data->kind==1002&&FusionUsesSource41Plant(1002))out.options.extraStates.push_back({"shake",data->idleSeconds/data->animationSpeed,1,1.f});
-    if(data->kind==228&&FusionUsesSource41Plant(228)){
+    if(data->kind==228&&data->sourceAttack41.timeline.ready&&FusionUsesSource41Plant(228)){
         const auto&t=data->sourceAttack41.timeline;const auto&g=SourceNecroflame228Profile41();
         if(!SourceNecroflame228AttackValid41(data->sourceAttack41,data->batchShotCount))return false;
         const auto i=SourcePlantGraph41Index(g,t.phase);out.baseState=g.graph->states[i].nativeTrack;out.baseSeconds=t.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(t.blending){const auto j=SourcePlantGraph41Index(g,t.outgoing);out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{g.graph->states[j].nativeTrack,t.outgoingSeconds,t.fadeElapsed/t.fadeDuration};}
     }
-    if(FindSourceSeaMelee5_41Profile(data->kind)&&FusionUsesSource41Plant(data->kind)){
+    if(data->sourceAttack41.timeline.ready&&FindSourceSeaMelee5_41Profile(data->kind)&&FusionUsesSource41Plant(data->kind)){
         SourceAttackTimelinePose41 phase;bool additive=false;float weight=1;
         if(!GetNativeSourceSeaMelee5Pose41(plant,0,phase,additive,weight))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(data->kind==960&&data->sourceSea960_41.ready&&FusionUsesSource41Plant(960)){
+        for(unsigned layer=1;layer<=2;++layer){SourceAttackTimelinePose41 phase;bool additive=false;float weight=1;
+            if(!GetNativeSourceSeaMelee5Pose41(plant,layer,phase,additive,weight))return false;
+            if(phase.state||phase.outgoing){FusionAnimationDrawOptions::ExtraState extra{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,int(layer),weight};
+                if(!phase.state)extra.weight*=1.f-phase.incomingWeight;else if(phase.outgoing)extra.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+                out.options.extraStates.push_back(std::move(extra));}}
+        const auto&s=data->sourceSea960_41;constexpr const char*heads[]={"head/head_normal","head/head_ice","head/head_hypno","head/head_doom"};
+        for(unsigned i=0;i<4;++i)out.options.nodeActivityOverrides.push_back({heads[i],s.status==i});
+        if(s.stemWritten)out.options.nodeWorldPositions.push_back({"ssss2_1",s.stemLocalX,s.stemLocalY});
     }
     if(IsNativeSourceThreeSpike41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceThreeSpikePose41(plant,phase))return false;

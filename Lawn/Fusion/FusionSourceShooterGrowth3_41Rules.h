@@ -2,7 +2,7 @@
 #include "FusionSourcePlantGraph41.h"
 namespace LawnFusion {
 bool ReadNativeSourceSeaCactus1076Graph41(const Plant*,FusionSourceGraph313Parameters&);
-bool ConsumeNativeSourceSeaCactus1076Graph41(Plant*,uint64_t);
+bool ConsumeNativeSourceSeaCactus1076Graph41(Plant*,FusionSourceGraph313TriggerMask);
 namespace SourceShooterGrowth3_41 {
 inline constexpr FusionSourceGraph313Edge g252e0[]={{1,0.f,0,0.8304291f,true,true,true,nullptr,0}};
 inline constexpr FusionSourceGraph313Condition g252e1c0[]={{FusionSourceGraph313Param::Shoot,1,0.f}};

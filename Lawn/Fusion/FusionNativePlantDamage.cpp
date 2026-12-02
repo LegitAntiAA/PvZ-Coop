@@ -106,7 +106,8 @@ bool FinishPlantDamage41(Plant* p,int& damage)
     }
     if(data->kind==1349&&FusionUsesSource41Plant(1349))damage=SourcePuffPumpkinDamage41(damage,p->mPlantHealth,p->mPlantMaxHealth);
     int resolved=0;size_t used=0;
-    if(!TrySourcePlantGetDamage41(damage,facts,{},resolved,used))return false;
+    bool skipBase=false;(void)GetNativeSourceSea960DamageInput41(p,damage,skipBase);
+    if(skipBase)resolved=damage;else if(!TrySourcePlantGetDamage41(damage,facts,{},resolved,used))return false;
     // Overflow-indefinite is represented by the pure arithmetic contract;
     // an invalid negative shield is never committed to native metadata.
     if(resolved<1)return true;
@@ -495,6 +496,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(const auto*d=GetNativePlantData(p);d&&d->kind==1129&&FusionUsesSource41Plant(1129))return FinishPlantDamage41(p,damage);
     if(CapNativeRemaining269Damage(p,damage)||CapNativeMachine268Damage(p,damage))return FinishPlantDamage41(p,damage);
     if(RedirectNativeTravelUltimate370Damage(p,damage,sourceType))return true;
+    if(TryNativeSourceSea960Instead41(p,damage))return true;
     if(TryHandleNativeDefender267Damage(p,damage,sourceType))return true;
     // UltimateTallNut.Instead405280 is false; shared type17 goes directly
     // through its actual GetDamage/shield/body continuation.

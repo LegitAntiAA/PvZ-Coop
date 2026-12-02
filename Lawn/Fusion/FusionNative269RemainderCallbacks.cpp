@@ -40,6 +40,7 @@ bool Point(float x,float y)
 }
 bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family family,uint8_t type)
 {
+    if(family==NativeWorldRemainder269Family::Tentacle960_41)return BoardValid(b)&&type<=3&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&LawnNet::NetSourceSound284Ready(b->mApp,62)&&LawnNet::NetSourceSound284Ready(b->mApp,75);
     if(family==NativeWorldRemainder269Family::SquashResidue41)return BoardValid(b)&&type==0&&EnsureNativeProjectileVisuals(b,59)&&EnsureNativeGeneratedLobber41Effects(b,59);
     // Source203's own visual admission calls this closure. Child203 factories
     // admit their own model separately; recursing into203 here repeats Ensure.

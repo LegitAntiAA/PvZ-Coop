@@ -294,6 +294,8 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         if(!TerrainAllows(board,column,row,incoming,cell,moving))return false;
         plan={nullptr,incoming,kFusionNoPlant};return true;
     }
+    if(!moving&&cell.mNormalPlant&&CanFeedNativeSourceSea960_41(cell.mNormalPlant,incoming))
+    {plan={cell.mNormalPlant,960,960};plan.sourceFeed41=true;return true;}
     if(!moving&&cell.mNormalPlant&&CanFeedNativeSourceUltimateIceDoom41(cell.mNormalPlant,incoming))
     {plan={cell.mNormalPlant,981,981};plan.sourceFeed41=true;return true;}
     if(!moving&&incoming==19&&cell.mNormalPlant)
@@ -650,7 +652,7 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
-        if(plan.sourceFeed41)return (parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
+        if(plan.sourceFeed41)return (parentData->kind==960?FeedNativeSourceSea960_41(parent,incoming.kind):parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
     }

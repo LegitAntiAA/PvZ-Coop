@@ -1,32 +1,42 @@
 // Finite genuine Plant profiles over the existing pure Graph313 mathematics.
-// Canonical time remains sourceAttack41.timeline; no Zombie/Reanimation cast,
-// second scheduler, native wall clock, or separately serialized graph state.
-bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePlantGraph41Profile&profile,
- float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41 callback)
+// Main cursor remains sourceAttack41.timeline. Optional source layers read
+// their own existing actor state; no Zombie/Reanimation cast or wall clock.
+bool ReadNativeSourcePlantGraph41State(const Plant*p,const SourcePlantGraph41Profile&profile,SourceAttackTimeline41&t,uint32_t&events)
+{if(profile.readState)return profile.readState(p,t,events);const auto*d=GetNativePlantData(p);if(!d)return false;t=d->sourceAttack41.timeline;events=d->batchShotCount;return true;}
+bool WriteNativeSourcePlantGraph41State(Plant*p,const SourcePlantGraph41Profile&profile,const SourceAttackTimeline41&t,uint32_t events)
+{if(profile.writeState)return profile.writeState(p,t,events);auto*d=GetNativePlantData(p);if(!d)return false;d->sourceAttack41.timeline=t;d->batchShotCount=events;return true;}
+bool AdvanceNativeSourcePlantGraphLayer41(const NativePlant41Key&owner,const SourcePlantGraph41Profile&profile,
+ float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41 callback,
+ const FusionSourceGraph313Parameters*triggerSnapshot,FusionSourceGraph313TriggerMask&layerConsumed)
 {
  if(!callback||!std::isfinite(elapsed)||elapsed<0||elapsed>1)return false;
  const auto enter=[&](Plant*p,SourceAttackTimeline41 t,uint32_t events,const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed){
+  const bool shoot=t.shootQueued,shoot2=t.shoot2Queued;
   if(!SourcePlantGraph41Enter(profile,t,events,edge,consumed))return false;
+  if(triggerSnapshot){t.shootQueued=shoot;t.shoot2Queued=shoot2;}
+  layerConsumed|=consumed;
   const auto&state=profile.graph->states[edge.target];const auto zero=SourcePlantGraph41Reached(state,0.f);
-  events=(events&0xff00)|zero;auto*d=GetNativePlantData(p);d->sourceAttack41.timeline=t;d->batchShotCount=events;
-  if(profile.consumeParameters&&!profile.consumeParameters(p,consumed))return false;
+  events=(events&0xff00)|zero;if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
+  if(!triggerSnapshot&&profile.consumeParameters&&!profile.consumeParameters(p,consumed))return false;
   // A real time0 marker belongs to this entry. Consume its complete group
   // before factories/damage can reenter a frame or actor validator.
   for(unsigned i=0;i<zero;++i){p=ResolveNativeAttributePlant41(owner);if(!p)return true;
    if(!callback(p,state.markers[i].event,state.markers[i].sourceInt))return false;
-   p=ResolveNativeAttributePlant41(owner);if(!p)return true;d=GetNativePlantData(p);const auto&now=d->sourceAttack41.timeline;
+   p=ResolveNativeAttributePlant41(owner);if(!p)return true;SourceAttackTimeline41 now;uint32_t nowEvents=0;
+   if(!ReadNativeSourcePlantGraph41State(p,profile,now,nowEvents))return false;
    if(now.phase!=t.phase||now.loops!=t.loops||now.seconds!=t.seconds||now.blending!=t.blending||
       now.outgoing!=t.outgoing||now.outgoingLoops!=t.outgoingLoops||now.outgoingSeconds!=t.outgoingSeconds||
-      now.fadeElapsed!=t.fadeElapsed||now.fadeDuration!=t.fadeDuration||d->batchShotCount!=events)return true;
+      now.fadeElapsed!=t.fadeElapsed||now.fadeDuration!=t.fadeDuration||nowEvents!=events)return true;
   }return true;
  };
  float remaining=elapsed;
  for(unsigned split=0;remaining>0&&split<128;++split){
   auto*p=ResolveNativeAttributePlant41(owner);if(!p)return true;auto*d=GetNativePlantData(p);
-  auto t=d->sourceAttack41.timeline;auto events=d->batchShotCount;
+  SourceAttackTimeline41 t;uint32_t events=0;if(!ReadNativeSourcePlantGraph41State(p,profile,t,events))return false;
   if(!SourcePlantGraph41TimelineValid(profile,t,events,secondTrigger))return false;
   auto view=SourcePlantGraph41View(profile,t);FusionSourceGraph313Parameters input;
   if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
+  if(triggerSnapshot){input.triggers=triggerSnapshot->triggers&~layerConsumed;input.shooting=triggerSnapshot->shooting;}
   const auto&g=*profile.graph;const auto state=view.state;const auto&s=g.states[state];
   const FusionSourceGraph313Cursor before{t.loops,t.seconds},outBefore{t.outgoingLoops,t.outgoingSeconds};
   const FusionSourceGraph313Edge*edge=nullptr;FusionSourceGraph313TriggerMask consumed=0;
@@ -61,11 +71,12 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
   // reentrant state validator must never observe elapsed==duration.
   if(t.blending&&t.fadeElapsed>=t.fadeDuration)SourcePlantGraph41ClearFade(t,events);
   // Time and both event cursors are consumed before reentrant factories/damage.
-  d->sourceAttack41.timeline=t;d->batchShotCount=events;
-  const auto sameProgress=[&](const NativePlantData&data){const auto&now=data.sourceAttack41.timeline;
+  if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
+  const auto sameProgress=[&](const Plant*q){SourceAttackTimeline41 now;uint32_t nowEvents=0;
+   if(!ReadNativeSourcePlantGraph41State(q,profile,now,nowEvents))return false;
    return now.phase==t.phase&&now.loops==t.loops&&now.seconds==t.seconds&&now.blending==t.blending&&
     now.outgoing==t.outgoing&&now.outgoingLoops==t.outgoingLoops&&now.outgoingSeconds==t.outgoingSeconds&&
-    now.fadeElapsed==t.fadeElapsed&&now.fadeDuration==t.fadeDuration&&data.batchShotCount==events;
+    now.fadeElapsed==t.fadeElapsed&&now.fadeDuration==t.fadeDuration&&nowEvents==events;
   };
   bool replaced=false;
   const auto emit=[&](uint8_t which,FusionSourceGraph313Cursor a,FusionSourceGraph313Cursor b){
@@ -77,7 +88,7 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
      auto*q=ResolveNativeAttributePlant41(owner);if(!q){replaced=true;return true;}
      if(!callback(q,m.event,m.sourceInt))return false;
      q=ResolveNativeAttributePlant41(owner);if(!q){replaced=true;return true;}
-     if(!sameProgress(*GetNativePlantData(q))){replaced=true;return true;}
+     if(!sameProgress(q)){replaced=true;return true;}
     }if(loop==UINT32_MAX)break;
    }return true;
   };
@@ -87,12 +98,37 @@ bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePl
   if(!(p=ResolveNativeAttributePlant41(owner)))return true;d=GetNativePlantData(p);
   // An actual callback may replace/reset this controller. Never restore the
   // pre-callback copy over it; continue the unspent delta on the fresh state.
-  if(replaced||!sameProgress(*d))continue;
-  view=SourcePlantGraph41View(profile,d->sourceAttack41.timeline);
-  if(!ReadNativeSourcePlantGraph41Input(p,profile,d->sourceAttack41.timeline,d->animationSpeed,input))return false;
+  if(replaced||!sameProgress(p))continue;
+  if(!ReadNativeSourcePlantGraph41State(p,profile,t,events))return false;
+  view=SourcePlantGraph41View(profile,t);
+  if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
+  if(triggerSnapshot){input.triggers=triggerSnapshot->triggers&~layerConsumed;input.shooting=triggerSnapshot->shooting;}
   if(!SelectFusionSourceGraph313Edge(g,0,view,before,after,input,false,false,edge,consumed))return false;
-  if(edge){t=d->sourceAttack41.timeline;events=d->batchShotCount;
+  if(edge){if(!ReadNativeSourcePlantGraph41State(p,profile,t,events))return false;
    if(!enter(p,t,events,*edge,consumed))return false;}
   if(dt==0&&!edge)return false;
  }return remaining<=0;
+}
+
+bool AdvanceNativeSourcePlantGraph41(const NativePlant41Key&owner,const SourcePlantGraph41Profile&profile,
+ float elapsed,bool secondTrigger,SourcePlantGraphEventCallback41 callback)
+{FusionSourceGraph313TriggerMask consumed=0;return AdvanceNativeSourcePlantGraphLayer41(owner,profile,elapsed,secondTrigger,callback,nullptr,consumed);}
+bool AdvanceNativeSourcePlantGraphs41(const NativePlant41Key&owner,const SourcePlantGraph41Profile*const*profiles,
+ unsigned count,float elapsed,const bool*secondTriggers,SourcePlantGraphEventCallback41 callback)
+{
+ if(!profiles||!secondTriggers||!count||count>3)return false;
+ FusionSourceGraph313Parameters snapshots[3];FusionSourceGraph313TriggerMask consumed[3]={};
+ for(unsigned i=0;i<count;++i){auto*p=ResolveNativeAttributePlant41(owner);if(!p)return true;SourceAttackTimeline41 t;uint32_t events=0;
+  if(!profiles[i]||!ReadNativeSourcePlantGraph41State(p,*profiles[i],t,events)||
+     !ReadNativeSourcePlantGraph41Input(p,*profiles[i],t,GetNativePlantData(p)->animationSpeed,snapshots[i]))return false;}
+ for(unsigned i=0;i<count;++i){if(!AdvanceNativeSourcePlantGraphLayer41(owner,*profiles[i],elapsed,secondTriggers[i],callback,&snapshots[i],consumed[i]))return false;}
+ // Shared source triggers are consumed once after the complete Animator step.
+ FusionSourceGraph313TriggerMask all=0;for(unsigned i=0;i<count;++i)all|=consumed[i];
+ auto*p=ResolveNativeAttributePlant41(owner);if(!p)return true;
+ auto&main=GetNativePlantData(p)->sourceAttack41.timeline;
+ if(all&FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot))main.shootQueued=false;
+ for(unsigned i=0;i<count;++i){if(all&FusionSourceGraph313Trigger(profiles[i]->secondaryParameter)){
+   if(profiles[i]->secondaryParameter==FusionSourceGraph313Param::Shoot2)main.shoot2Queued=false;}
+  if(profiles[i]->consumeParameters&&!profiles[i]->consumeParameters(p,all))return false;}
+ return true;
 }
