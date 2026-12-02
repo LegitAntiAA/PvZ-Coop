@@ -13,6 +13,7 @@
 #include "FusionSourceWindLobber41Rules.h"
 #include "FusionSourceThrowerEmission41Rules.h"
 #include "FusionSourceShooter33Rules.h"
+#include "FusionSourceLanternPea41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceShooterGraphLeaf41Rules.h"
 namespace LawnFusion {
@@ -30,6 +31,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if((from==365&&k==164)||(from==368&&k==7)||(from==353&&k==39)||(from==362&&k==9)||(from==350&&k==8)||(from==352&&k==3)||(from==358&&(k==10||k==50)))return true;
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;
+    if(SourceLanternPea41Kind(uint16_t(from))&&k==0)return true;
     if(SourceShooter33ProjectileOrigin41(from,k)||from==1407&&k==0)return true;
     if(SourceShooterGraphLeafProjectileOrigin41(from,k)||SourceShooterGrowth3ProjectileOrigin41(from,k))return true;
     if(from==1347&&k==0)return true;

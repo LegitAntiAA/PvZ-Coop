@@ -5,6 +5,7 @@
 #include "FusionNativeExtras268.h"
 #include "FusionNativeCannon268.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativeLantern41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeGlove.h"
 #include "FusionNativePlacement.h"
@@ -26,7 +27,7 @@ namespace LawnFusion
 namespace
 {
 bool CanSelectSourceOrCannon268(const Plant*p)
-{return CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeSourceBigSniper946_41(p)||CanAimNativeCannon268(p);}
+{return CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeSourceBigSniper946_41(p)||CanAimNativeSourceLanternSplit984_41(p)||CanAimNativeCannon268(p);}
 bool Current(Board* b){return b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b);}
 bool Host(Board* b){return Current(b)&&!b->mApp->NetIsClient();}
 int LocalSlot(Board* b){return b->mApp->NetActive()&&b->mApp->mNetManager?b->mApp->mNetManager->GetMySlot():0;}
@@ -187,6 +188,7 @@ bool HandleNativeTools268Command(Board* b,int slot,const FusionCommand& command)
             !AllowedPlant(b,p,slot)||!CanSelectSourceOrCannon268(p))return false;
         if(IsNativeSourceUltimateIceDoom41(p)){if(!CommitNativeSourceUltimateIceDoomTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
         else if(IsNativeSourceJalaPuff41(p)){if(!CommitNativeSourceJalaPuffTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
+        else if(CanAimNativeSourceLanternSplit984_41(p)){if(!AimNativeSourceLanternSplit984_41(p,b->PixelToGridX(command.boardTargetX,command.boardTargetY),b->PixelToGridY(command.boardTargetX,command.boardTargetY)))return false;}
         else if(CanAimNativeSourceBigSniper946_41(p)){if(!AimNativeSourceBigSniper946_41(p,b->PixelToGridX(command.boardTargetX,command.boardTargetY),b->PixelToGridY(command.boardTargetX,command.boardTargetY)))return false;}
         else if(!CommitAimNativeCannon268(p,command.boardTargetX,command.boardTargetY))return false;
         Reset(Cursor(b,slot));return true;

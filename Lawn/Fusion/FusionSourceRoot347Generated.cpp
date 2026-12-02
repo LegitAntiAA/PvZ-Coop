@@ -135,6 +135,7 @@ static const Key rider53root1[]={{0.0,0.074,0.0,-0.642},{1.0,-0.568,-0.64200026,
 static const Key rider53root2[]={{0.0,0.148,0.0,0.0},{1.0,-1.778,2.3841858e-07,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+
 case 13569:c={rider53root1,2,0.5,1.0,true};return true;
 case 13570:c={rider53root2,2,0.5,1.0,false};return true;
 

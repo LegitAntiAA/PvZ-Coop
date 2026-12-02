@@ -1,5 +1,6 @@
 #include "FusionNativeFleet5_41.h"
 #include "FusionNativeRemaining6_41.h"
+#include "FusionNativeStorm339_41.h"
 #include "FusionNativeUltimateHorse41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeLobber.h"
@@ -168,6 +169,7 @@ bool ClearDeathStatus(const Ref& r,int& reason)
 {
  auto* z=r.Get();if(!z)return true;
  if(!ConsumeNativeGarlicDoom41(z,reason))return false;if(!(z=r.Get()))return true;
+ if(!NativeStorm339Death41(z))return false;if(!(z=r.Get()))return true;
  NativeSourceFireFly41Dying(z);if(!(z=r.Get()))return true;
  // Base Zombie.Die stores its real status1 before buff/DieEvent callbacks.
  if(auto* d=GetNativeSourceZombieData(z);d&&FusionUsesSource41Zombie(d->kind)&&SourceBaseStatus41Owner(d->kind))d->sourceBaseStatus41=1;

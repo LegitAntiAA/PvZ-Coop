@@ -1854,6 +1854,13 @@
       "introduce": "<align=left><color=black>Crimson Elephant lets out an enraged roar and stomps the ground with all four feet, shaking the earth itself. After escaping the laboratory years ago, it not only rejoined the Giga Football forces, but grew into an elite war elephant and was equipped with specialized heavy armor. Yet the cactus spine it stepped on during that chaotic escape is still stuck in its foot to this day.</color>",
       "cost": "",
       "sourceFieldsSha256": "66025e137e9d0c7b23e068b6faef13ed980967d915edb55cc72ed29569c6e39d"
+    },
+    {
+      "id": 339,
+      "name": "Трезубец бездны",
+      "introduce": "После долгих испытаний зомби с великим трезубцем заслужил признание Бездны. Из порабощённого орудия он стал властелином бурь, оставив позади примитивную жажду грызть и разрушать. Теперь он и трезубец воплощают волю древней глубины. Перед абсолютной молнией любая борьба — лишь мимолётная рябь на вечных волнах.",
+      "info": "Приходит вместе с бурей; бушующие приливы трезубца поглощают всё.\n\nПрочность: 90 000.\n• Невосприимчив к заморозке, обездвиживанию и отбрасыванию. Чередует накопление и разряд молнии.\n• Накопление молнии: бросает огромные трезубцы в случайные растения и непрерывно призывает два столбца глубоководных воинов с трезубцами. Через 9 с забирает оружие и получает силу грома.\n• Разряд молнии: с вероятностью 50% направляет её в случайное растение, нанося по 120 урона 12 раз. Иначе превращается в шаровую молнию и проносится по газону, мгновенно уничтожая растения на пути.",
+      "sourceFieldsSha256": "e3864bbb6e171b9fa25e1ee1392b8b68330b8a6642e8b37bd1d278c52da95449"
     }
   ]
 }

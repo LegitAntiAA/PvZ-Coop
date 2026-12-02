@@ -1,5 +1,6 @@
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeTower41.h"
+#include "FusionNativeLantern41.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSpruce41.h"
@@ -321,6 +322,11 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{984,"plant-source41-984","portrait-source41-984"},
+PlantPackage{1383,"plant-source41-1383","portrait-source41-1383",true},
+PlantPackage{1382,"plant-source41-1382","portrait-source41-1382",true},
+PlantPackage{1381,"plant-source41-1381","portrait-source41-1381",true},
+PlantPackage{1373,"plant-source41-1373","portrait-source41-1373"},
 PlantPackage{1340,"plant-source41-1340","portrait-source41-1340"},
 PlantPackage{1339,"plant-source41-1339","portrait-source41-1339"},
 PlantPackage{946,"plant-source41-946","portrait-source41-946",true},
@@ -1428,6 +1434,31 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
             ++retained;
         }
         if(retained!=2)throw std::runtime_error("source orphan curve count differs");
+    }
+    if(FusionUsesSource41Plant(package.kind)&&(package.kind==1382||package.kind==1383))
+    {
+        // These two own prefabs reuse the LanternPea controller. Its original
+        // Head/* curves have no Transform receivers; retain that source result.
+        const bool split=package.kind==1382;
+        const Json absent=Json::array({"Head/H1","Head/HEL1","Head/Head","Head/Plantern_leaf1_3",
+            "Head/Plantern_leaf2_5","Head/Plantern_leaf5_4","Head/Shoot"});
+        const std::string prefab=split?
+            "Resources/Plants/PeaShooter/LanternPea/LanternSplit/LanternSplitprefab.prefab":
+            "Resources/Plants/PeaShooter/LanternPea/LanternGatling/LanternGatlingprefab.prefab";
+        if(plant.at("sourcePrefab")!=prefab||plant.at("ignoredBindings")!=absent||
+           plant.at("nodes").size()!=(split?19:20)||plant.at("sprites").size()!=(split?15:16))
+            throw std::runtime_error("source lantern retained orphan scope differs");
+        for(const auto&node:plant.at("nodes"))for(const auto&path:absent)if(node.at("path")==path)
+            throw std::runtime_error("source lantern orphan target is no longer absent");
+        unsigned retained=0;
+        for(const auto&clip:plant.at("clips").items())for(const auto&curve:clip.value().at("curves"))
+            for(const auto&path:absent)if(curve.at("path")==path){
+                const auto type=curve.at("kind").get<std::string>();
+                if((clip.key()!="shoot"&&clip.key()!="shooting")||(type!="position"&&type!="scale"&&type!="euler"))
+                    throw std::runtime_error("foreign source lantern orphan curve");
+                ++retained;
+            }
+        if(retained!=42)throw std::runtime_error("source lantern orphan curve count differs");
     }
     std::vector<int64_t> particleProof;
     for(const auto& component:plant.value("nonRenderingComponents",Json::array()))
@@ -3127,7 +3158,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3242,6 +3273,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     if(IsNativeSourceThreeSpike41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceThreeSpikePose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceLanternPea41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceLanternPea41Pose(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }

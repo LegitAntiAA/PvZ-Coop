@@ -1,4 +1,6 @@
 #include "FusionNativeTower41.h"
+#include "FusionNativeLantern41.h"
+#include "FusionSourceLanternPea41Rules.h"
 #include "FusionNativeKinematics41.h"
 #include "FusionSourceTower41GraphRules.h"
 #include "../GridItem.h"
@@ -1115,6 +1117,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourcePeaFume41.inc"
 #include "FusionSourceShooterGroup41.inc"
 #include "FusionSourceShooter33.inc"
+#include "FusionSourceLanternPea41.inc"
 #include "FusionSourceShooter33Projectiles41.inc"
 #include "FusionSourceSeaMelee5Projectiles41.inc"
 #include "FusionSourceSword42_41.inc"
@@ -1159,6 +1162,7 @@ bool NativeSourceSniper41WorldSupported(const Board*b){return SourceSniperWorld4
 bool CanShootNativeSourcePotBonus41(const Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!SourcePot41PublicShootKind(d->kind))return false;
+ if(SourceLanternPea41Kind(d->kind))return d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter&&d->sourceAttack41.timeline.ready;
  if(d->kind==1423||d->kind==1271||d->kind==1432||d->kind==1471||SourceGatling41Kind(d->kind)||SourceGatlingLeaf41Kind(d->kind))return d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter;
  if(d->kind==907||d->kind==971||d->kind==1194)return d->sourceDoomShooter41.ready;
  if(d->kind==1306)return d->sourceShooterGroup41.ready;
@@ -1171,6 +1175,7 @@ bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
  if(kind==907||kind==971||kind==1194){ShootSourceDoom41(p,animShoot,&returned);return true;}
  if(kind==1306){ShooterGroup41Shot(p,animShoot,&returned);return true;}
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+ if(LanternPea41Plant(p)){if(animShoot)return LanternPea41AnimShoot(p,returned);returned=LanternPea41Shoot1(p);return true;}
  if(NutGatling1423Plant41(p)){if(animShoot)return NutGatling1423Anim41(p,returned);returned=NutGatling1423Shoot1_41(p);return true;}
  if(ThreeGatling1271Plant41(p)){if(animShoot)return ThreeGatling1271AnimShoot41(p,returned);returned=ThreeGatling1271Shoot1_41(p);return true;}
  if(PeaMineGatling41Plant(p)){if(animShoot)return PeaMineGatling41AnimShoot(p,returned);returned=PeaMineGatling41Shoot1(p);return true;}
@@ -1199,6 +1204,7 @@ bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
 bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 {
  if(DirectTail8Plant41(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&DirectTail8Bindings41(const_cast<Plant*>(p));
+ if(LanternPea41Plant(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&LanternPea41Bindings(const_cast<Plant*>(p));
  if(SniperLeaves41Plant(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&SniperLeaves41Bindings(const_cast<Plant*>(p));
  if(SeaMelee5Plant41(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&SeaMelee5Bindings41(const_cast<Plant*>(p));
  if(NutGatling1423Plant41(p))return GetNativePlantData(p)->sourceAttack41.timeline.ready&&NutGatling1423Bindings41(const_cast<Plant*>(p));
@@ -1217,7 +1223,7 @@ bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 }
 bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
 {
- if(DirectTail8Plant41(p)||SniperLeaves41Plant(p)||SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||ShooterGraphLeaf41Plant(p)||GatlingLeaf41Plant(p)||Shooter33Plant41(p)){interval=GetNativePlantData(p)->sourceAttack41.interval;return std::isfinite(interval)&&interval>0;}
+ if(LanternPea41Plant(p)||DirectTail8Plant41(p)||SniperLeaves41Plant(p)||SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||ShooterGraphLeaf41Plant(p)||GatlingLeaf41Plant(p)||Shooter33Plant41(p)){interval=GetNativePlantData(p)->sourceAttack41.interval;return std::isfinite(interval)&&interval>0;}
  if(!CanInvokeNativeSourceShooterAnimShoot41(p))return false;
  const auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
  // These true Shoot1 owners retain their actual mutable base field apart
@@ -1228,6 +1234,7 @@ bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
 }
 bool InvokeNativeSourceShooterAnimShoot41(Plant*p,Projectile*&returned)
 {
+ if(LanternPea41Plant(p))return LanternPea41AnimShoot(p,returned);
  if(NutGatling1423Plant41(p))return NutGatling1423Anim41(p,returned);
  if(ThreeGatling1271Plant41(p))return ThreeGatling1271AnimShoot41(p,returned);
  if(PeaMineGatling41Plant(p))return PeaMineGatling41AnimShoot(p,returned);
@@ -1317,13 +1324,14 @@ bool TryNativeSourceSwordHit1469_41(Plant*p,Zombie*z,bool big)
 bool IsNativeSourceShooterController41(const Plant* p)
 {
  const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&
-  (DirectTail8Plant41(p)||SniperLeaves41Plant(p)||Tower41Plant(p)||SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)||Shooter33Plant41(p)||PeaMineGatling41Plant(p)||
+  (LanternPea41Plant(p)||DirectTail8Plant41(p)||SniperLeaves41Plant(p)||Tower41Plant(p)||SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)||Shooter33Plant41(p)||PeaMineGatling41Plant(p)||
    BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||GatlingLeaf41Plant(p)||Gatling41Plant(p)||
    SourcePortalPeaPlant41(p)||ShooterGroup41(p)||SourceDoomPlant41(p)||SourceSniperPlant41(p));
 }
 bool IsNativeShooterBatch(const Plant* p)
 {
     if(DirectTail8Plant41(p))return true;
+    if(LanternPea41Plant(p))return true;
     if(SniperLeaves41Plant(p))return true;
     if(Tower41Plant(p))return true;
     if(SeaMelee5Plant41(p))return true;
@@ -1337,10 +1345,11 @@ bool IsNativeShooterBatch(const Plant* p)
     {FusionFumeHitPolicy41 policy;if(TryGetFusionFumeHitPolicy41(d->kind,policy,true))return false;}
     return NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||GatlingLeaf41Plant(p)||Gatling41Plant(p)||SourcePortalPeaPlant41(p)||ShooterGroup41(p)||SourceDoomPlant41(p)||SourceSniperPlant41(p)||(d&&IsFusionShooterBatchKind(d->kind)&&d->kind!=1192);
 }
-const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* p){return DirectTail8Plant41(p)||SniperLeaves41Plant(p)||Tower41Plant(p)||SeaMelee5Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)?nullptr:Timing(p);}
+const FusionShooterTimingProfile* GetNativeShooterBatchTimingProfile(const Plant* p){return LanternPea41Plant(p)||DirectTail8Plant41(p)||SniperLeaves41Plant(p)||Tower41Plant(p)||SeaMelee5Plant41(p)||ShooterGrowth3Plant41(p)||ShooterGraphLeaf41Plant(p)?nullptr:Timing(p);}
 void InitializeNativeShooterBatch(Plant* p)
 {
     if(DirectTail8Plant41(p)){if(!InitializeDirectTail8_41(p))p->Die(255);return;}
+    if(LanternPea41Plant(p)){if(!InitializeLanternPea41(p))p->Die(255);return;}
     if(SniperLeaves41Plant(p)){if(!InitializeSniperLeaves41(p))p->Die(255);return;}
     if(Tower41Plant(p)){if(!InitializeTower41(p))p->Die(255);return;}
     if(SeaMelee5Plant41(p)){if(!InitializeSeaMelee5_41(p))p->Die(255);return;}
@@ -1371,6 +1380,7 @@ void InitializeNativeShooterBatch(Plant* p)
 }
 bool UpdateNativeShooterBatch(Plant* p)
 {
+    if(UpdateLanternPea41(p))return true;
     if(UpdateTower41(p))return true;
     if(UpdateDirectTail8_41(p))return true;
     if(UpdateSniperLeaves41(p))return true;
@@ -1440,6 +1450,7 @@ bool UpdateNativeShooterBatch(Plant* p)
 void UpdateNativeShooterBatchPhase(Plant* p)
 {
     if(DirectTail8Plant41(p))return;
+    if(LanternPea41Plant(p))return;
     if(SniperLeaves41Plant(p))return;
     if(Tower41Plant(p))return;
     if(SeaMelee5Plant41(p))return;
@@ -1462,6 +1473,7 @@ void UpdateNativeShooterBatchPhase(Plant* p)
 }
 bool DispatchNativeShooterBatchShot(Plant* p)
 {
+    if(LanternPea41Plant(p))return true;
     if(Tower41Plant(p))return false;
     if(DirectTail8Plant41(p))return true;
     if(SniperLeaves41Plant(p))return true;

@@ -10,6 +10,7 @@
 #include "FusionSourceZombieClosure280.h"
 #include "FusionPerf377.h"
 #include "FusionAnimation.h"
+#include "../../SexyAppFramework/MemoryImage.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "NativeSpecialZombie269.h"
@@ -113,6 +114,7 @@ const char* CohortPrefab316(uint16_t kind)
     case 105:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomZombie.prefab":nullptr;
     case 110:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomPlusZombie.prefab":nullptr;
     case 215:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/DiamondRandomZombie.prefab":nullptr;
+    case 339:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateFootballDrownBoss.prefab":nullptr;
     case 53:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LevatationZombie.prefab":nullptr;
     case 249:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/UltimateDolphin.prefab":nullptr;
     case 71:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BoatImp.prefab":nullptr;
@@ -389,6 +391,7 @@ std::filesystem::path PackagePath(const char* name)
 struct ZombieModel
 {
     FusionAnimation animation;
+    std::unique_ptr<Sexy::MemoryImage> stormBall33941;
     int64_t rootBox313=0;
     bool miasmaRootAdmitted41=false,miasmaAnimatedBox41=false;
     float miasmaRootScale41=1;
@@ -413,6 +416,7 @@ struct ZombieModel
     std::map<std::string,std::string,std::less<>> stateAliases;
 };
 
+static void PrepareStormBall33941(LawnApp*,ZombieModel&);
 // Private QA executes only for explicit capture/check flags.
 #include "FusionPerf377Geometry.inc"
 
@@ -656,6 +660,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {260,"13583a4d67389879527e5a1c0292a092685c7d0f2fc6bc5ae5ec5c4d1ca36116",{2.04f,0.61f,0.0f,0.0f,0.0f,0.0f,1.0f,1.5f,1.5f,1.5f},1.0f},
     {261,"1fdc056bc9fb4eaeb8edbee1b23e6aaab06be5e884de378bdddd1e919edaa39b",{2.439f,-0.691f,0.0f,0.0f,0.0f,0.0f,1.0f,0.8f,0.8f,0.8f},1.0f},
     {53,"a3f43eb45badf633b1ad89ee16fcfad092cb0e52ed1a323db85ed7e01e0f12e6",{0.074f,1.042f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
+    {339,"3e9286a9a1163f58a6a6549bf37f4c6b02900ff42e759941bc57b1bdffa1fb47",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.5f,0.5f,0.5f},1.0f},
 };
 constexpr bool SourceNpcRootHashEqual41(const char* a,const char* b)
 {while(*a&&*a==*b){++a;++b;}return *a==*b;}
@@ -1017,6 +1022,7 @@ void Fields351(uint16_t kind,ZombieModel& model)
     case 105:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
     case 110:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
     case 215:model.fields351["theFirstArmor"]={"Zombie_head/headcone"};break;
+    case 339:model.fields351["changeSprites"]={"Head","Zombie_polevaulter_body/Zombie_polevaulter_outerarm_upper/Zombie_polevaulter_outerarm_upper2"};break;
     case 53:model.fields351["changeSprites"]={"Sprites/top","Sprites/top","Sprites/back"};break;
     case 55:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};break;
     case 85:model.fields351["theFirstArmor"]={"Zombie_head/Ice"};model.fields351["innerIce"]={"Zombie_head/Ice"};model.fields351["outterIce"]={"Zombie_head/Ice_upper"};break;
@@ -1251,6 +1257,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     stages377.Mark("embedded-preflight");
     if(!model->animation.LoadParsed(board->mApp,path.string(),(kind==245||kind==236)?LevitationRenderPackage41(kind,package):package,error,particles))throw std::runtime_error(error);
     stages377.Mark("animation-load");
+    if(kind==339)PrepareStormBall33941(board->mApp,*model);
     const auto* graph=FindFusionSourceGraph313(kind);
     const auto& states=package.at("controller").at("states");
     const auto layerOf=[&](const Json& state)
@@ -2514,9 +2521,11 @@ bool SnowPose41(const Zombie* zombie,const ZombieModel& model,FusionAnimationDra
     return true;
 }
 
-bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o)
+#include "FusionNativeStorm339Visual41.inc"
+bool VariantPose351(const Zombie* z,const ZombieModel& m,const FusionExtendedZombie313View& v,FusionAnimationDrawOptions& o,const char*state,float seconds)
 {
     const auto* d=GetNativeSourceZombieData(z);if(!d)return false;const auto kind=d->kind;
+    if(kind==339){if(!StormArmPose33941(m,o,state,seconds)||!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;o.nodeActivityOverrides.push_back({"Weapon",d->sourceStorm33941.weaponVisible});}
     if(kind==53){if(!FieldChildren351(m,o,"changeSprites",v.bodyStage))return false;if(!z->mHasHead)o.hiddenNodePaths.insert(o.hiddenNodePaths.end(),m.headPaths.begin(),m.headPaths.end());}
     if(FusionRandomZombie360Kind(kind))
     {
@@ -2857,7 +2866,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         {
             pose.options.rootFlipX=state->rootFlip;pose.visible=state->visible;if(kind==57&&!state->visible)pose.collider=false;
             ExtendedMutations316(kind,*state,pose.options);
-            if(FusionExtendedZombie347Kind(kind)&&!VariantPose351(z,model,*state,pose.options))return false;
+            if(FusionExtendedZombie347Kind(kind)&&!VariantPose351(z,model,*state,pose.options,pose.state,pose.seconds))return false;
             if(kind==37)
             {
                 // The genuine one-source-frame yield then enables every
@@ -3247,6 +3256,7 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
         model->options.hiddenNodePaths.push_back(package.at("anchors").at("shadow").at("path").get<std::string>());
         for(const auto& state:package.at("controller").at("states"))
             if(state.at("name")=="idle"){model->state="idle";break;}
+        if(kind==339)PrepareStormBall33941(app,*model);
         if(model->state.empty())if(const auto* state=model->animation.GetDefaultStateName())model->state=state;
         float x=0,y=0;
         if(!model->animation.TryGetNodeOffset("",x,y,model->state.c_str(),0,nullptr,-1,1,&model->options))
@@ -3358,7 +3368,9 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
     if (found == mImpl->models.end()) return canonical;
     if(cohort)
     {
-        Pose316 pose;if(!SharedPose316(zombie,*found->second,pose)||!pose.visible)return true;
+        Pose316 pose;if(!SharedPose316(zombie,*found->second,pose))return true;
+        if(data->kind==339)return DrawStorm33941(graphics,zombie,*found->second,pose);
+        if(!pose.visible)return true;
         found->second->animation.DrawPose(graphics,pose.rootX-zombie->mX,pose.rootY-zombie->mY,pose.pixels/100,
             pose.state,pose.seconds,nullptr,-1,1,&pose.options);
         if(data->kind==63)

@@ -1852,6 +1852,13 @@
       "introduce": "<align=left><color=black>Crimson Elephant lets out an enraged roar and stomps the ground with all four feet, shaking the earth itself. After escaping the laboratory years ago, it not only rejoined the Giga Football forces, but grew into an elite war elephant and was equipped with specialized heavy armor. Yet the cactus spine it stepped on during that chaotic escape is still stuck in its foot to this day.</color>",
       "cost": "",
       "sourceFieldsSha256": "66025e137e9d0c7b23e068b6faef13ed980967d915edb55cc72ed29569c6e39d"
+    },
+    {
+      "id": 339,
+      "name": "Abyssal Trident",
+      "introduce": "<align=left><color=black>After prolonged trials, the Ultimate Trident Zombie finally earned the approval of the Abyssal Trident, transforming from an enslaved tool into a master of storms, casting aside primitive instincts of gnawing and destruction. At this moment, he and the trident embody the will of the ancient abyss. Before absolute lightning, no matter how fierce the struggle, all is but a fleeting ripple in the eternal waves.\n</color>",
+      "info": "Descends amidst storms; the trident's raging tides submerge all.\n\n<color=black>Toughness: </color><color=#8B0000>90000</color>\n<color=black>Special: </color><color=#8B0000>Immune to Freeze, Immobilize, and Knockback. Cycles between Channeling Lightning and Discharging Lightning.</color>\n<color=black>Channel Lightning: </color><color=#8B0000>Hurls giant tridents at random plants, then continuously summons two columns of Deep Sea Trident Warriors. After 9s, retrieves the giant trident and gains thunder power.</color>\n<color=black>Discharge Lightning: </color><color=#8B0000>50% chance to direct lightning at a random plant (dealing 120 damage 12 times); otherwise channels it into himself, dashing across the lawn as ball lightning and instantly killing plants in its path.</color>",
+      "sourceFieldsSha256": "e3864bbb6e171b9fa25e1ee1392b8b68330b8a6642e8b37bd1d278c52da95449"
     }
   ]
 }

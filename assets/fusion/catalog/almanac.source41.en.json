@@ -1077,6 +1077,14 @@
       "sourceFieldsSha256": "28b83db7f50ab879f5c870a0db5e91290262feedefea34b60e82bce8e6bdd55f"
     },
     {
+      "id": 984,
+      "name": "Photon Splitter",
+      "introduce": "<align=left><color=black>\"Time works in strange ways. One moment I'm the last defender on a devastated lawn, and suddenly it's like all that fighting never happened, and we're using a slightly different strategy against the same crowd of zombies.\" The front head has many stories like this, but the back head just sighs. \"Why do I always take the back seat in these jobs...\"\n\n-Written by Boxpone</color>",
+      "info": "Photon Splitter receives, channels, transfers, and uses Lumos energy to fire a laser onto a zombie, applying Chronoshift.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>40</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Every 0.5s, gains Lumos energy equal to its current Lumos level. Storage cap 1000. Energy consumed for attacks or transfers = 1 + current energy × 10%.\n<color=black>•</color> Can transfer Lumos energy to Photon Splitter in front in the same lane, or to selected Atomheart Plantern or Magnate Plantern (not adjacent). Clicking on self makes it target zombies and attack.\n<color=black>•</color> Consumes Lumos energy every 0.1s for transfer, supplying 10% of its own attack as Lumos energy to the target. Each energy spent doubles the supplied amount.\n<color=black>•</color> Consumes energy every 0.2s to attack, increasing damage by the amount of energy spent. Attacks apply Chronoshift. Lasers are enhanced if there is an Atomheart Plantern or Magnate Plantern transferring energy within a 3×3 area.</color>\n<color=black>Main Odyssey Modifiers:</color>\n<color=#8B0000>1. Lv1: Lumos energy cap increase from 1000 to 2000; Lv2: Lumos energy cap further increased to 10k\n2. Boosts Transfer efficiency by 50%, and by 250% if target's energy < 1000</color>\n<color=black>Atomheart Plantern Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Photon Splitter and Shroomageddon's modifiers before this synergy becomes available in the shop for 20k.\n<color=black>•</color> Photon Splitters can send energy to Atomheart Planterns in other lanes. Lumos energy cap increases to 100k. Above 10k energy, enters Overcharge mode (attacks and gains extra Lumos energy every 0.02s). At max energy, collapses into a supermassive blackhole, rapidly pulls in and consumes non-boss zombies, then erupts in a blinding burst that deals 1M damage to all zombies 100 times.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Split Beam + Chrono Pea</color>\n",
+      "sourceFieldsSha256": "b3fc36da9da1509f021aadfc1588cca6cf1d1755903a9f019a589fb8937c3e06"
+    },
+    {
       "id": 985,
       "name": "Buckshot Commando",
       "introduce": "<align=left><color=black>As Vice Chairman of the International Rugby Federation, Buckshot Commando is known for his strictness. Every night, he stays up forging enough ammo for the next day, ready to unleash it on the field as a show of fury toward those who clearly don't understand American Football.</color>",
@@ -3781,6 +3789,14 @@
       "sourceFieldsSha256": "e93cd88b8e2314c796669c3c20c6c0aea0ca28f721609e6ec78466400d8f4240"
     },
     {
+      "id": 1373,
+      "name": "Beamshooter",
+      "introduce": "<align=left><color=black>Lumos Pea started out as a kid who loved shining laser pointers at people. Later, Pharos Umbrella taught him how to use that trick on zombies instead.</color>",
+      "info": "Beamshooter shoots a beam of light at a single zombie, its damage increasing the more energy it has.\n\n<color=black>Damage: </color><color=#8B0000>10/0.2s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gains Lumos energy equal to Lumos level every 0.5s, up to 1000. Each laser beam consumes (1 + current energy × 10%) energy when attacking or transferring.\n<color=black>•</color> Can lock onto a Split Beam in front in the same lane (not directly adjacent). Transfers energy every 0.1s, restoring energy equal to 10% of its attack. Each point of energy spent doubles the amount transferred.\n<color=black>•</color> Consumes energy every 0.2s to attack, increasing damage by the amount of energy spent.\n<color=black>•</color> Click on it will reset its target.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Plantern</color>\n",
+      "sourceFieldsSha256": "989be8722bf1818931f5ac5977c1747fc9c371ac1fde13350e07cbc405859c8b"
+    },
+    {
       "id": 1374,
       "name": "Squash Drone",
       "introduce": "<align=left><color=black>By harnessing gravitational potential energy, floating Squashes can unleash devastating slams with ease: making the exaggerated wind-up before attacking seem unnecessary. \"Not unnecessary at all,\" explains Squash Drone. \"I'm shooing away the ladybugs resting on my leaves, so I don't hit them by accident.\"</color>",
@@ -3835,6 +3851,30 @@
       "introduce": "<align=left><color=black>Hypno Pot is well-liked by everyone. Plants, zombies, even mischievous little beetles are all her friends. She works at a mushroom nursery, and in her free time she's a proud member of the Zombuddies Club, often sharing her handmade rainbow clay during holidays.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom > Flower Pot</color>\n",
       "sourceFieldsSha256": "c0b3e6bbacdbd8346744a96778a39b4166a24af3b3cc2667621e236681bc7c3f"
+    },
+    {
+      "id": 1381,
+      "name": "Rebeamer",
+      "introduce": "<align=left><color=black>The weekly Pool Light Festival is an important social event for Rebeamer. Before heading out, it carefully adjusts its lamp hat, the leaves under the brim not only make it look stylish, but also give its firefly friends a place to rest after the party.</color>",
+      "info": "Fires double the amount of beams Beamshooter does!\n\n<color=black>Damage: </color><color=#8B0000>10×2/0.2s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gains Lumos energy equal to Lumos level every 0.5s, up to 1000. Each laser beam consumes (1 + current energy × 10%) energy when attacking or transferring.\n<color=black>•</color> Can lock onto a Split Beam in front in the same lane (not directly adjacent). Transfers energy every 0.1s, restoring energy equal to 20% of its attack. Each point of energy spent doubles the amount transferred.\n<color=black>•</color> Consumes energy every 0.2s to attack 2 zombies at once, increasing damage by the amount of energy spent.\n<color=black>•</color> Click on it will reset its target.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Beamshooter</color>\n",
+      "sourceFieldsSha256": "502a2369f5518ed16417df5d964aba032f4a2e1adc251ba08e5c91bcfdb280bb"
+    },
+    {
+      "id": 1382,
+      "name": "Split Beam",
+      "introduce": "<align=left><color=black>\"It's my turn to wear the hat.\" \"But the strap is under my chin.\"The two heads of the Lumen Relay Shooter argue constantly. Even the Pool Light Festival can't distract them - the only thing that stops the argument is when they start fighting over the eyebrows instead.</color>",
+      "info": "Split Beam receives beam energy from the left uses that energy to increase to power of its own beam.\n\n<color=black>Damage: </color><color=#8B0000>10/0.2s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> The right head functions like a Beamshooter.\n<color=black>•</color> The left head can receive Lumos energy from beamshooter-family plants in the same lane (not in directly adjacent tile).\n<color=black>•</color> Click on it will reset its target.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Rebeamer</color>\n",
+      "sourceFieldsSha256": "3575a63759114040a7f2305f8474e6d55bf7119ed414ce3d2a009795786e0ee1"
+    },
+    {
+      "id": 1383,
+      "name": "Gatling Beam",
+      "introduce": "<align=left><color=black>Gatling Beam shines brilliantly on the battlefield, often earning four times the credit. Though its glow makes it an easy target, it never backs down. Wounds within the light are a warrior's badge of honor.</color>",
+      "info": "Garling Beam fires four times the amount of beams Beamshooter does!\n\n<color=black>Damage: </color><color=#8B0000>10×4/0.2s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Gains Lumos energy equal to Lumos level every 0.5s, up to 1000. Each laser beam consumes (1 + current energy × 10%) energy when attacking or transferring.\n<color=black>•</color> Can lock onto a Split Beam in front in the same lane (not directly adjacent). Transfers energy every 0.1s, restoring energy equal to 40% of its attack. Each point of energy spent doubles the amount transferred.\n<color=black>•</color> Consumes energy every 0.2s to attack 4 zombies at once, increasing damage by the amount of energy spent.\n<color=black>•</color> Click on it will reset its target.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Peashooter + Split Beam</color>\n",
+      "sourceFieldsSha256": "213a05102fc9b0c2cc83e03f441c407fab40f885468f7c78f31bc9012e1a5448"
     },
     {
       "id": 1384,

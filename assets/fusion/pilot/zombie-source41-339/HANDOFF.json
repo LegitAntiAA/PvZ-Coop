@@ -1,0 +1,13 @@
+{
+  "models": [
+    {
+      "kind": 339,
+      "path": "C:\\PvZ\\stabledecompile-master\\work\\fusion\\v41\\automation\\root-dry41-current\\npc339-art",
+      "modelSha256": "3e9286a9a1163f58a6a6549bf37f4c6b02900ff42e759941bc57b1bdffa1fb47",
+      "deferred": [],
+      "ignored": [],
+      "nodes": 37,
+      "sprites": 33
+    }
+  ]
+}

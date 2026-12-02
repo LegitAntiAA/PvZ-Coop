@@ -32,6 +32,7 @@ inline bool BuildFusionSourceZombieClosure280(std::span<const uint16_t> roots,
         if((FusionGargantuarOrdinary313Kind(kind)||kind==40||kind==43||kind==212)&&!self(self,37,root))return false;
         if((kind==43||kind==212)&&!self(self,40,root))return false;
         if(kind==212&&!self(self,213,root))return false;
+        if(kind==339&&!self(self,317,root))return false;
         if(kind==53)for(uint16_t child:{51,49,50})if(!self(self,child,root))return false;
         if(kind==63&&!self(self,121,root))return false;
         if(kind==121)for(uint16_t child:{36,122,124,123})if(!self(self,child,root))return false;

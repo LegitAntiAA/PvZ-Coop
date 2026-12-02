@@ -25,6 +25,9 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 {return {uint32_t(p->mBodyReanimID),uint32_t(p->mHeadReanimID),uint32_t(p->mHeadReanimID2),uint32_t(p->mHeadReanimID3),uint32_t(p->mBlinkReanimID),uint32_t(p->mLightReanimID),uint32_t(p->mSleepingReanimID),uint32_t(p->mSpecialReanimID)};}
 void RestoreIntervals(Plant* p)
 {
+ if(!p->mIsOnBoard)if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound){
+  auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);return;
+ }
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
   if(IsNativeSourceShooterGrowth3_41Plant(p))(void)RestoreNativeSourceShooterGrowth3_41Clock(p);
   else if(IsNativeSourceDirectTail8Plant41(p))(void)RestoreNativeSourceDirectTail8Clock41(p);

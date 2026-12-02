@@ -1,3 +1,4 @@
+#include "FusionNativeLantern41.h"
 #include "FusionNativeTower41.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeAttributeClock41.h"
@@ -1023,6 +1024,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
             if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
                 data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):
+                CanActivateNativeSourceLanternPea41(plant)?ClickNativeSourceLanternPea41(plant):
                 FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):
                 data->kind==957&&FusionUsesSource41Plant(957)?TryActivateNativeSourceWinterMelon95741(plant):
                 IsNativeSource41FreePeaTapPlant(plant)?TryActivateNativeSource41FreePea(plant,slot):TryActivateNativeDoomFume(plant);
@@ -1164,6 +1166,7 @@ void PruneNativeMetadata(Board* board)
     if(context->capturedPlants314)context->capturedPlants314->Prune();
     if(auto* effects=GetNativeSourceEffects269(board,false))effects->UpdateEmbedded(board);
     Prune(board->mPlants, context->plants);
+    Prune(board->mPlants, context->sourceLanternPea41);
     Prune(board->mPlants, context->sourcePlantLight316_41); // Destroy/free only; held/dead allocated references keep their actual property.
     Prune(board->mPlants, context->lobberAims);
     Prune(board->mProjectiles, context->projectiles);

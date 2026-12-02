@@ -1,5 +1,6 @@
 #include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionSourceShooter33Rules.h"
+#include "FusionSourceLanternPea41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceSea960_41Rules.h"
 #include "FusionSourcePlantwalker41Rules.h"
@@ -194,6 +195,7 @@ class NativeZombieVisuals;
 class NativeSourceCharred311;
 class NativeCapturedPlants314;
 class NativeGloveUIState;
+struct SourceLanternPea41Host;
 struct NativeConveyor308State;
 struct FusionCommand;
 struct FusionSplitEmissionSpec;
@@ -308,7 +310,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=990)&&!SourceJalaPuff41ShieldNeutral(data.sourceJalaPuffShield41)))return false;
     if(!FusionWorld269ReferenceValid(data.sourceFollowPlant41)||(!FusionUsesSource41Plant(data.kind)&&data.sourceFollowPlant41.id))return false;
     if(!FusionWorld269ReferenceValid(data.sourceTargetPlant41)||!FusionWorld269ReferenceValid(data.sourceJalapuff41)||
-       ((!FusionUsesSource41Plant(data.kind)||(data.kind!=990&&data.kind!=1471&&data.kind!=357&&data.kind!=946))&&data.sourceTargetPlant41.id)||
+       ((!FusionUsesSource41Plant(data.kind)||(data.kind!=990&&data.kind!=1471&&data.kind!=357&&data.kind!=946&&!SourceLanternPea41Kind(data.kind)))&&data.sourceTargetPlant41.id)||
        (!FusionUsesSource41Plant(data.kind)&&data.sourceJalapuff41.id))return false;
     if(!std::isfinite(data.sourceIceShroomAttackSpeed41)||data.sourceIceShroomAttackSpeed41<1.f||data.sourceIceShroomAttackSpeed41>3.f||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=992)&&data.sourceIceShroomAttackSpeed41!=1.f))return false;
@@ -453,6 +455,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
              (d.batchMode>=39&&d.batchMode<=41&&d.batchBagCount<=15)):(!d.batchMode&&!d.batchBagCount))&&
             (d.kind==1175?bool(d.waterTargetId)==bool(d.waterTargetToken):!d.waterTargetId&&!d.waterTargetToken)&&
             SourceDirectShooterTail8AttackValid41(d.kind,s,d.batchShotCount);
+        if(SourceLanternPea41Kind(d.kind))return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&
+            !d.productionTicks&&!d.pendingProductionTicks&&SourceLanternPea41AttackValid(d.kind,s,d.batchShotCount);
         if(FindSourceSniperLeaves41Profile(d.kind))return !d.batchBagCount&&!d.batchRageTicks&&d.damageStage==0&&d.shootSeconds==-1&&
             !d.productionTicks&&!d.pendingProductionTicks&&(d.kind==946?(s.timeline.ready?(d.batchMode==8||d.batchMode==28):d.batchMode==0):d.kind==1290?(d.batchMode==0||d.batchMode==25):d.batchMode==0)&&
             SourceSniperLeaves41AttackValid(d.kind,s,d.batchShotCount);
@@ -604,9 +608,10 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     }
     if(FusionUsesSource41Plant(d.kind)&&SourceProducer41Kind(d.kind))return SourceProducerAttribute41FieldsValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41)&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1266){const auto&c=d.sourceAttribute41;return c.ready&&c.remaining>=0&&c.remaining<=1&&c.last>=0&&c.last<=1&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=2048&&neutral;}
+    if(FusionUsesSource41Plant(d.kind)&&SourceLanternPea41Kind(d.kind))return neutral&&SourceLanternPea41AttributeValid(d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceLantern41Kind(d.kind))
         return SourceLantern41ClockValid(d.kind,d.sourceAttribute41)&&
-            (d.kind==1341||d.sourceAttributeCount41==0)&&neutral;
+            (d.kind==1341||((d.kind==949||d.kind==982)?d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=1000:d.sourceAttributeCount41==0))&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceMagnetCapture41Kind(d.kind))
         return SourceMagnetCapture41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceMagnetPumpkin41Kind(d.kind)){
@@ -982,6 +987,7 @@ struct NativeContext
     FusionRollingHitHistory rollingHits; // Host-only full-generation impact history.
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> fireContacts; // Current native contact episodes only.
     struct SourcePlantLight31641 {uint32_t token=0,epoch=0;uint64_t lifetime=0;int32_t value=0;};
+    std::unordered_map<uint32_t,std::shared_ptr<SourceLanternPea41Host>> sourceLanternPea41; // Host coroutine locals; no second DTO/clock.
     std::unordered_map<uint32_t,SourcePlantLight31641> sourcePlantLight316_41; // Host-only actual Plant.Update cache, not a live query.
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> sourceIceLanternTargets41; // Host-only full generation histories.
     std::array<NativeGloveHold, kFusionBankPlayers> gloveHolds{};
