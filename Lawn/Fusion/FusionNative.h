@@ -933,6 +933,7 @@ struct NativeContext
 {
     std::unordered_map<uint32_t,int> sourceSwordShieldKnockbackTick1467_41; // Host-only actual Time.time gate by full generation.
     int sourceSwordShieldSoundTick1467_41=-1;
+    std::vector<SourcePlantShootSubscription41> sourcePlantDeathSubscribers41; // Actual Event19 registration order; host-only delegates.
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
     std::unordered_map<uint32_t,std::pair<uint32_t,int>> sourcePlantwalkerMoveYield41; // Host-only actual OnMove PlayerLoop yield: token and starting tick.
     std::vector<uint32_t> sourceGridPlantOrder41; // Host BoardGrid insertion order, updated at committed cell moves.

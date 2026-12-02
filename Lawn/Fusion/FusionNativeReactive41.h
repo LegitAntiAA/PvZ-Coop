@@ -29,6 +29,8 @@ struct NativePoisonRecipient41;
 using NativeSourcePotatoAllocatedCallback41=void(*)(const NativePoisonRecipient41&);
 bool ApplyNativeSourcePotatoArea41(Board*,float x,float y,int row,int raw,int report,NativeSourcePotatoCallback41 callback=nullptr,float sourceRadius=1.f,NativeSourcePotatoAllocatedCallback41 allocatedCallback=nullptr,int sourceRowRange=0);
 void NativeSourceUltimateJalapenoZombieDeath41(Zombie*);
+void RemoveNativeSourceBloverMine1426_41(Plant*);
+void DispatchNativeSourcePlantDeath19_41(Plant*);
 // Only the common native HP-death paths, before Die; true consumes handling.
 // Rescue callbacks can retire actors/replace Board, so callers must rebind.
 bool TryNativeSourceUltimateJalapenoRescue41(Plant*);

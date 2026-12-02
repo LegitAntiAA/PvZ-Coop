@@ -6883,6 +6883,8 @@ void Plant::Die(int theFusionRemovalReason)
             }
         }
     }
+    // Source Event19 follows the real derived DieEvent/Must and list cleanup.
+    if (firstRemoval && theFusionRemovalReason != 255) LawnFusion::DispatchNativeSourcePlantDeath19_41(this);
 }
 
 PlantDefinition& GetPlantDefinition(SeedType theSeedType)

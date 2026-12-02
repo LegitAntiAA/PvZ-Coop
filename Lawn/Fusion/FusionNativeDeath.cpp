@@ -183,6 +183,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
     ApplyNativeSourcePotEffectsRemoving41(plant); // Actual unconditional Pot.Must54, including existing relocation/Mix removal.
+    RemoveNativeSourceBloverMine1426_41(plant); // Actual unconditional Must removes Event19 listener.
     NativeSourcePotatoPuff1170Removing41(plant,sourceReason);
     NativeSourcePeaMine1007Removing41(plant,sourceReason);
     NativeSourceGraveRemoving41(plant,sourceReason);

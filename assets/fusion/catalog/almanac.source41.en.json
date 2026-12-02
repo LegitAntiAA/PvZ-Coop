@@ -4349,6 +4349,14 @@
       "sourceFieldsSha256": "5f78d0708b2b0f49aeaee107243a9bce33f2f89219607d583103a2b7a3b2bd4e"
     },
     {
+      "id": 1426,
+      "name": "Levitater",
+      "introduce": "<align=left><color=black>Levitater is deeply troubled. He has a toothache, but can't find a dentist willing to operate on his tiny little tooth.</color>",
+      "info": "Levitater allows Potato Mines on its tile to rearm themselves after exploding.\n\n<color=black>Special: </color><color=#8B0000>When a Potato Mine-type plant on the same tile self-destructs upon contact with an enemy, it does not disappear and instead buries itself again to rearm (this ability has a 15s CD).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Blover</color>\n",
+      "sourceFieldsSha256": "ab5bee97ea51ca594b83db6a090e8c570f05fcf14ab9d5c7e3d8036d071f29eb"
+    },
+    {
       "id": 1427,
       "name": "Ice Cactus",
       "info": "Ice Cactus fires icy spikes that are especially effective against airborne and frozen targets.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Attacks inflict Chill, add 10 Cryo points and deal ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>Against airborne targets, projectiles pierce twice and deal ×4 damage.</color>",
