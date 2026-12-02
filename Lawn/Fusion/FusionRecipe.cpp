@@ -583,8 +583,10 @@ const FusionRecipe kRecipes[] =
     {40, 37, 1403}, // Fusion4.1 source acquisition
     {40, 39, 1402}, // Fusion4.1 source acquisition
     {42, 44, 1476}, // Fusion4.1 source acquisition
+    {43, 44, 1477}, // Fusion4.1 source acquisition
     {44, 38, 1479}, // Fusion4.1 source acquisition
     {44, 42, 1476}, // Fusion4.1 source acquisition
+    {44, 43, 1477}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {903, 29, 921}, // UltimateChomper + Garlic -> GarlicUltimateChomper

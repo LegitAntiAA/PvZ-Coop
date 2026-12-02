@@ -256,7 +256,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         uint16_t targets=uint16_t(lichen.targets.size());io.U16(targets);if(!io.valid)return;
         if constexpr(std::is_same_v<IO,Reader>){if(targets>1024||size_t(targets)>io.b.Remaining()/6){io.valid=false;return;}lichen.targets.resize(targets);}
         for(auto&target:lichen.targets){io.U16(target.id);io.U32(target.token);}
-        if(v.kind==1476){io.Bool(lichen.bladeDrawn);io.Bool(lichen.drawYieldPending);io.I32(lichen.drawYieldStarted);}
+        if(SourceLichen41BladeKind(v.kind)){io.Bool(lichen.bladeDrawn);io.Bool(lichen.drawYieldPending);io.I32(lichen.drawYieldStarted);}
     }
     if(!SourceLichen41KindStateValid(v.kind,v.sourceLichen41)||
        ((!FusionUsesSource41Plant(v.kind)||!SourceLichen41Kind(v.kind))&&v.sourceLichen41.ready))io.valid=false;

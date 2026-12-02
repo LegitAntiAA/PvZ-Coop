@@ -16,17 +16,20 @@ bool LichenSignalBreakdown41(const NativePlant41Key&key,SourceLichen41Target tar
 {
  auto*p=ResolveNativeAttributePlant41(key);auto*z=LichenTarget41(key,target,true);
  if(!p||!z)return true;const auto*d=GetNativeSourceZombieData(z);
- if(d->kind!=96)return true; // Actual IGreenSign; LostMachineII93 is not admitted.
+ const unsigned signal=key.kind==1477?1:0;
+ // Actual current interface receivers: Green96, Red95. Other signal
+ // machine types remain unadmitted until their own native behavior exists.
+ if(d->kind!=(signal?95:96))return true;
  if(!SetNativeSourceBreakdown41(z))return false;
  p=ResolveNativeAttributePlant41(key);if(!p)return true;auto*c=GetNativeContext(key.board);if(!c)return false;
- if(c->sourceSignalRewardTicks41[0]==key.board->mMainCounter)return true;
- c->sourceSignalRewardTicks41[0]=key.board->mMainCounter;
+ if(c->sourceSignalRewardTicks41[signal]==key.board->mMainCounter)return true;
+ c->sourceSignalRewardTicks41[signal]=key.board->mMainCounter;
  if(auto*bank=key.board->mSeedBank){
   // Source FirstOrDefault(CardUI.kind42). Native co-op gives the same real
   // cooldown benefit to the first matching card of each independent owner.
   std::array<bool,256> owners{};
   for(int i=0;i<bank->mNumPackets;++i){auto&packet=bank->mSeedPackets[i];const auto*card=GetNativePacketData(&packet);
-   if(!card||card->kind!=42||owners[card->owner])continue;owners[card->owner]=true;
+   if(!card||card->kind!=(signal?43:42)||owners[card->owner])continue;owners[card->owner]=true;
    if(packet.mRefreshing)packet.mRefreshCounter=(std::max)(packet.mRefreshCounter,int(float(packet.mRefreshTime)*.95f));
   }
  }
@@ -76,13 +79,16 @@ void LichenShoot41(const NativePlant41Key& key)
 {
  auto*p=ResolveNativeAttributePlant41(key);if(!p)return;
  const auto targets=GetNativePlantData(p)->sourceLichen41.targets;
- const bool firstStrike=key.kind==1476&&!GetNativePlantData(p)->sourceLichen41.bladeDrawn;
- int raw=0;const float initialMultiplier=firstStrike?7.5f:key.kind==1479&&GetNativePlantData(p)->sourceAttributeCount41>0?2.f:1.f;
+ const bool firstStrike=SourceLichen41BladeKind(key.kind)&&!GetNativePlantData(p)->sourceLichen41.bladeDrawn;
+ const float firstMultiplier=key.kind==1476?7.5f:2.5f;
+ const unsigned signal=key.kind==1477?1:0;
+ int raw=0;const float initialMultiplier=firstStrike?firstMultiplier:key.kind==1479&&GetNativePlantData(p)->sourceAttributeCount41>0?2.f:1.f;
  if(!LichenDamage41(p,initialMultiplier,raw))return;
  for(const auto&target:targets)if(auto*z=LichenTarget41(key,target);z&&!z->mMindControlled&&Land(GetNativeFusionZombieStatus(z))){
   if(!CanApplyNativeSourceTypedDamage41(z,4,raw,key.kind,false))return;
   if(key.kind==1479&&GetNativePlantData(p)->sourceAttributeCount41>0&&(!GetNativeColdPolicy(z).coldImplemented||!GetNativeColdPolicy(z).freezeImplemented))return;
-  if(firstStrike&&GetNativeSourceZombieData(z)->kind==96&&GetNativeContext(key.board)->sourceSignalRewardTicks41[0]!=key.board->mMainCounter&&
+  if(firstStrike&&key.kind==1477&&!CanApplyNativeSourceLaunch41(z))return;
+  if(firstStrike&&GetNativeSourceZombieData(z)->kind==(signal?95:96)&&GetNativeContext(key.board)->sourceSignalRewardTicks41[signal]!=key.board->mMainCounter&&
      key.board->mCoins.mMaxSize-key.board->mCoins.mSize<LichenSignalSunCount41(p))return;
  }
  for(const auto&target:targets){
@@ -94,9 +100,11 @@ void LichenShoot41(const NativePlant41Key& key)
    z=LichenTarget41(key,target);if(!z)continue;(void)AddNativeColdLevel(z,10);if(!ResolveNativeAttributePlant41(key))return;
   }
   p=ResolveNativeAttributePlant41(key);if(!p)return;
-  if((z=LichenTarget41(key,target))&&LichenDamage41(p,firstStrike?7.5f:charged?2.f:1.f,raw)){
+  if((z=LichenTarget41(key,target))&&LichenDamage41(p,firstStrike?firstMultiplier:charged?2.f:1.f,raw)){
    if(!ApplyNativeSourceTypedDamage41(z,4,raw,key.kind,false))return;
    if(firstStrike&&!LichenSignalBreakdown41(key,target))return;
+   if(firstStrike&&key.kind==1477&&(z=LichenTarget41(key,target,true)))
+    if(!ApplyNativeSourceLaunch41(z))return;
   }
  }
  p=ResolveNativeAttributePlant41(key);if(!p)return;
@@ -112,7 +120,7 @@ bool InitializeLichen41(Plant*p)
  d->batchMode=d->batchShotCount=d->batchRageTicks=d->batchBagCount=d->productionTicks=d->pendingProductionTicks=0;
  d->idleSeconds=0;d->shootSeconds=-1;p->mState=STATE_READY;
  p->mLaunchCounter=p->mShootingCounter=p->mDoSpecialCountdown=0;
- if(d->kind==1476){NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!LichenAttribute41(key))return false;
+ if(SourceLichen41BladeKind(d->kind)){NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!LichenAttribute41(key))return false;
   if((p=ResolveNativeAttributePlant41(key)))GetNativePlantData(p)->sourceAttribute41.remaining=1.5f;}
  return true;
 }

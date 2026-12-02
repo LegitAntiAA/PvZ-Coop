@@ -22,7 +22,7 @@ inline bool SourceWinterMelon957Valid(const SourceWinterMelon957State&s)
   !std::isfinite(s.outgoingSeconds)||!std::isfinite(s.fadeElapsed)||!std::isfinite(s.fadeDuration)||!SourceShooterParent41StateValid(s.parent))return false;
  if(!s.ready)return !s.shooting&&!s.summoning&&!s.summonQueued&&s.phase==SourceWinterMelon957Phase::Idle&&!s.seconds&&!s.countdown&&!s.blending&&
   s.outgoing==SourceWinterMelon957Phase::Idle&&!s.outgoingSeconds&&!s.fadeElapsed&&!s.fadeDuration&&SourceShooterParent41Fresh(s.parent);
- if(s.seconds<0||s.seconds>SourceWinterMelon957Duration(s.phase)||s.countdown<0||s.countdown>.525001f||
+ if(s.seconds<0||s.seconds>SourceWinterMelon957Duration(s.phase)||s.countdown<0||
   (s.summonQueued&&!s.summoning))return false;
  if(!s.blending)return s.outgoing==SourceWinterMelon957Phase::Idle&&!s.outgoingSeconds&&!s.fadeElapsed&&!s.fadeDuration;
  return s.outgoingSeconds>=0&&s.outgoingSeconds<=SourceWinterMelon957Duration(s.outgoing)&&s.fadeElapsed>=0&&

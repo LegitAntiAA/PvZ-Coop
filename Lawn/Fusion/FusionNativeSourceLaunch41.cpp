@@ -2,6 +2,8 @@
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeFireActionBatch.h"
 #include "../Zombie.h"
 #include "../Board.h"
 #include "../../LawnApp.h"
@@ -18,6 +20,10 @@ bool CanApplyNativeSourceLaunch41(Zombie* z)
  const auto policy=SourceLaunch41Policy(GetNativeSourceZombieData(z)->kind);
  if(policy==SourceLaunch41Disposition::Ignore||!AliveLaunch41(z))return true;
  if(policy==SourceLaunch41Disposition::Unsupported)return false;
+ if(policy==SourceLaunch41Disposition::Imp){
+  const auto*imp=GetNativeExtendedZombie313(z);const auto&hooks=GetNativeExtendedZombie313Hooks();
+  return imp&&imp->initialized&&!imp->failed&&hooks.setVelocity&&CanAttachNativeSourceBlow41(z);
+ }
  const auto* state=GetNativeZombieActionData(z);
  return (!state||SourceLaunch41StateValid(state->launch41))&&std::isfinite(z->mAltitude);
 }
@@ -26,6 +32,15 @@ bool ApplyNativeSourceLaunch41(Zombie* z)
  if(!CanApplyNativeSourceLaunch41(z))return false;
  const auto policy=SourceLaunch41Policy(GetNativeSourceZombieData(z)->kind);
  if(policy==SourceLaunch41Disposition::Ignore||!AliveLaunch41(z))return true;
+ if(policy==SourceLaunch41Disposition::Imp){
+  auto*imp=EditNativeExtendedZombie313(z);if(!imp)return false;
+  // Actual AddComponent<Blow> metadata34CDDB8. The folded3ED770 body
+  // reads Vector2.zero; its MousePositionDebug alias is not an input read.
+  imp->sourceStatus=16;
+  if(!AttachNativeSourceBlow41(z))return false;
+  GetNativeSourceZombieData(z)->originSpeed=0;
+  return GetNativeExtendedZombie313Hooks().setVelocity(z,0,0);
+ }
  auto* data=GetOrCreateNativeZombieActionData(z);if(!data)return false;
  if(data->launch41.active)return true; // Source does not cover an existing effect12.
  SourceLaunch41State next;if(!TryBeginSourceLaunch41(policy,z->mAltitude,next))return false;

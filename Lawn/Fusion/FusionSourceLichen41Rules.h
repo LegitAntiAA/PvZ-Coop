@@ -3,7 +3,8 @@
 #include <cstdint>
 #include <vector>
 namespace LawnFusion {
-inline bool SourceLichen41Kind(uint16_t kind){return kind==44||kind==1476||kind==1479;}
+inline bool SourceLichen41BladeKind(uint16_t kind){return kind==1476||kind==1477;}
+inline bool SourceLichen41Kind(uint16_t kind){return kind==44||SourceLichen41BladeKind(kind)||kind==1479;}
 struct SourceLichen41Target {uint16_t id=0;uint32_t token=0;};
 struct SourceLichen41State {
  bool ready=false,shooting=false;
@@ -22,5 +23,5 @@ inline bool SourceLichen41StateValid(const SourceLichen41State&s)
  return true;
 }
 inline bool SourceLichen41KindStateValid(uint16_t kind,const SourceLichen41State&s)
-{return SourceLichen41StateValid(s)&&(kind==1476||(!s.bladeDrawn&&!s.drawYieldPending&&s.drawYieldStarted==-1));}
+{return SourceLichen41StateValid(s)&&(SourceLichen41BladeKind(kind)||(!s.bladeDrawn&&!s.drawYieldPending&&s.drawYieldStarted==-1));}
 }

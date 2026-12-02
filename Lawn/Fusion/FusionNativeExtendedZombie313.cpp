@@ -352,7 +352,10 @@ bool UpdateNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,con
     }
     if(r.kind==37)
     {
-        if(s.sourceStatus==16&&!i.beforeDying)
+        // Actual Imp.PositionUpdate triggers landing only while descending.
+        // A Launch-created Blow starts on the floor with zero Rigidbody
+        // velocity; its private Vy remains1 and must not trigger landing.
+        if(s.sourceStatus==16&&!i.beforeDying&&(!FusionUsesSource41Zombie(37)||i.sourceShadowY>i.landY||z->mVelZ<0))
         {FusionImp313FlightStep flight;if(!TryStepFusionImp313Flight(0,s.impVerticalSpeed,s.impMaximumVx,i.sourceShadowY,i.landY,false,.01f,flight))return false;
          if(flight.triggerLand)h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Landing);
          else{s.impVerticalSpeed=flight.vy;if(!h.setVelocity(z,flight.vx,flight.vy))return Fail(r,"Source313 Imp native flight velocity failed.");}}

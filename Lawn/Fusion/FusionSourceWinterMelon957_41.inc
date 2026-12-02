@@ -203,7 +203,7 @@ bool UpdateNativeSourceWinterMelon95741(Plant*p)
   p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
   if(!TryFinishSourceShooterFixed41(d->sourceWinterMelon95741.parent,.02f,true))return true;
  }
- auto&s=d->sourceWinterMelon95741;s.countdown-=.01f*GetNativeSourceAttackSpeedFactor41(p);
+ auto&s=d->sourceWinterMelon95741;s.countdown-=.01f*(1.f+d->sourceAttack41.speedAdder);
  if(s.countdown<0){s.countdown=.5f*RandRangeFloat(.95f,1.05f);bool shoot=false;
   if(!Winter957Shootable(p,shoot))return true;s.shooting=shoot;
  }

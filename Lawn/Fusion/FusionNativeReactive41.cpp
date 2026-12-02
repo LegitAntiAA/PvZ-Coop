@@ -28,6 +28,7 @@
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionNativeSourceLaunch41.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSummon269.h"

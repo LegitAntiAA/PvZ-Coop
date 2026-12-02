@@ -3781,6 +3781,14 @@
       "sourceFieldsSha256": "03eef4bce2277148237c9d91f0bb54bdf27bfcd8c2b6a0cf3bfd74667e723280"
     },
     {
+      "id": 1477,
+      "name": "Shield Lithops",
+      "introduce": "<align=left><color=black>As the volleyball team's undisputed star player, Shield Lithops has an indispensable role to play. He can block a spike from the opposing team from anywhere on the court. \"It's nothing difficult for me,\" he says. \"The only problem is that my teammates keep stepping on me.\"</color>",
+      "info": "Shield Lithops repels enemies with a bashing first attack, knocking targets away.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Inherits Lithops' traits. Deals ×2.5 damage on its first attack, launches the target and counters Red Signals.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Shield-shroom + Lithops</color>\n",
+      "sourceFieldsSha256": "6b3135e7feb3369fdfbc0501eacd4ef1e8982b66fde5f0273f7d98f3ee46a3fd"
+    },
+    {
       "id": 1478,
       "name": "Snipurr",
       "introduce": "<align=left><color=black>\"Awoo! Awoo!\" Snipurr is the most refined member of the sniper corps. Her hairstyle, goggles, and barrel were all meticulously designed, and the barrel even makes a special sound when fired. Unfortunately, the craftsman who made it failed to understand her specifications. Every shot goes \"meow,\" so she has to howl even louder to drown it out.</color>",
