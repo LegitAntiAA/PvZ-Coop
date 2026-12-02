@@ -1,3 +1,4 @@
+#include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeWater268.h"
@@ -62,7 +63,7 @@ bool Host(const Plant* p)
 bool Outside(const Projectile* p);
 bool SourceTrack41(const Projectile* p)
 {const auto* d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&
- (d->kind==34||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
+ (d->kind==34||d->kind==198||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
  ((d->sourceMovingWay41==3&&d->specialType==6)||(d->kind==37&&d->sourceMovingWay41==5&&d->specialType==7)||
  ((d->kind==37||d->kind==234)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0));}
 bool SourceCattail41(const Plant* p)
@@ -110,6 +111,7 @@ bool SourceTrackTouches41(Projectile* p,Zombie* z)
  const auto* d=GetNativeProjectileData(p);double ox=0,oy=0,w=0,h=0;
  switch(d->kind){
  case253:w=.3075195;h=.16459064;break;
+ case198:ox=-.19405252;oy=.005925268;w=.85175836;h=.1974452;break;
  case34:ox=-.19405252;oy=.005925268;w=.4993149;h=.15268683;break;
  case35:ox=-.19679368;w=.41355503;h=.16953081;break;
  case234:
@@ -151,7 +153,7 @@ bool SourceTrackImpact41(Projectile* p,Zombie* z)
  const auto zuid=p->mBoard->mZombies.DataArrayGetID(z);const auto zid=z->mNetId;
  const auto* zd=GetNativeSourceZombieData(z);if(!zd)return true;const auto token=zd->instanceToken;
  int64_t raw=data.damage;const int type=data.kind==35?4:0;
- if(data.kind==34)raw*=z->mIceTrapCounter>0?4:z->mChilledCounter>0?2:1;
+ if(data.kind==34||data.kind==198)raw*=z->mIceTrapCounter>0?4:z->mChilledCounter>0?2:1;
  if(data.kind==35){const auto* action=GetNativeZombieActionData(z);if(action&&action->jalaedOnDeath)raw*=3;} // HasBuff(EffectType.Jala=1).
  FusionSource41ArmorFacts facts;FusionSource41ImpactSoundPlan sound;
  if(raw<0||raw>(std::numeric_limits<int>::max)()||!CanApplyNativeSourceProjectileDamage41(p,z,type,int(raw),data.sourceFromType41,false)||
@@ -459,7 +461,7 @@ Projectile* SpawnSourceTrack41(Plant* source,uint16_t kind,int row,int raw,float
  if(!pd||!b||!source->mApp||source->mApp->mBoard!=b||source->mNetGhost||source->mApp->NetIsClient()||
   !CanApplyNativeFusionGameplay(b)||!NativeSourceDamage41WorldSupported(b)||!FusionUsesSource41Plant(pd->kind)||
   raw<0||!std::isfinite(x+y+angle)||row<0||row>=GetNativeFusionRowCount(b)||
-  !((way==3&&(kind==34||kind==35||kind==37||(kind==253&&pd->kind==1478)))||(way==5&&kind==37)||((way==0||way==4)&&(kind==37||kind==234)))||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
+  !((way==3&&(kind==34||(kind==198&&pd->kind==975)||kind==35||kind==37||(kind==253&&pd->kind==1478)))||(way==5&&kind==37)||((way==0||way==4)&&(kind==37||kind==234)))||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
  for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(source->mApp,sound))return nullptr;
  if(!EnsureNativeProjectileVisuals(b,kind)||(kind==234&&!EnsureNativeSourceEffect269(b,24)))return nullptr;
  NativeProjectileData data;data.kind=kind;data.damage=raw;data.specialType=way==3?6:way==5?7:0;
@@ -1020,7 +1022,7 @@ void Landing(Projectile* p)
 }
 bool UpdateNativeWater268Projectile(Projectile* p)
 {
-    if(UpdateSourceKelp32(p)||UpdateSourceKelp29(p)||UpdateSourceTrack41(p))return true;
+    if(UpdateNativeSourceUmbrellaDoom15241(p)||UpdateSourceKelp32(p)||UpdateSourceKelp29(p)||UpdateSourceTrack41(p))return true;
     if(!IsNativeWater268Projectile(p))return false;
     if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(p->mBoard))return true;
     auto* d=GetNativeProjectileData(p);const double py=GetNativeFusionPixelsY(p->mBoard);

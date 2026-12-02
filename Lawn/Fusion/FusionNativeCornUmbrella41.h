@@ -1,0 +1,20 @@
+#pragma once
+#include "FusionSourceCornUmbrella41Rules.h"
+class Plant;class Board;class Projectile;
+namespace LawnFusion {
+struct SourceAttackTimelinePose41;struct SourceDelayedAction41;
+struct SourceCornUmbrellaHost41;
+bool IsNativeSourceCornUmbrella41(const Plant*);
+bool InitializeNativeSourceCornUmbrella41(Plant*);
+bool UpdateNativeSourceCornUmbrella41(Plant*);
+bool GetNativeSourceCornUmbrellaPose41(const Plant*,SourceAttackTimelinePose41&,bool secondary=false);
+void NativeSourceCornUmbrellaRemoving41(Plant*);
+void PrefixNativeSourceUmbrellaFumeDamage41(Plant*,int&);
+void NativeSourceCornUmbrellaBlock41(Plant*,Projectile*,bool start);
+void TriggerNativeSourceCornUmbrellaBlock41(Plant*);
+int GetNativeSourceIceUmbrellaLight41(const Plant*);
+bool NativeSourceCornUmbrellaGridMoved41(Plant*,int originalColumn,int originalRow);
+void ResumeNativeSourceCornUmbrella41(Board*,const SourceDelayedAction41&);
+bool UpdateNativeSourceUmbrellaDoom15241(Projectile*);
+bool ApplyNativeSourceUmbrellaDoom152Impact41(Projectile*);
+}

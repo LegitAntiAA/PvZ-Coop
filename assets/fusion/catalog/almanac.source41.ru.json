@@ -1069,6 +1069,14 @@
       "sourceFieldsSha256": "5e80fae5f5a18a3b77a114f0f01c4694bd0b0a46b0fd6c268349c8a83e854756"
     },
     {
+      "id": 975,
+      "name": "Зонтик Борея",
+      "introduce": "Замкнутая защитница зовёт свои ледяные стрелы «Правосудием», а сама уже десять лет тайно помогает приюту для растений.",
+      "info": "Прочность:1000. Урон:80 каждые0,5с. Самонаводящиеся ледяные стрелы выбирают до6 ближайших зомби своей и соседних линий. Каждый из первых10 уровней освещения добавляет20урона. При40энергии переходит к одной цели с шестикратным уроном и расходом2энергии за залп. Луч охлаждает на5с. Наследует отталкивание зонтика и освещение фонаря.",
+      "cost": "Преобразование: фонарь и ледогриб.",
+      "sourceFieldsSha256": "acd003c2296534fc395d15bc359c33b5a603d6b9c2411281bf65332162da3785"
+    },
+    {
       "id": 976,
       "name": "Quasar",
       "info": "Quasar integrates the traits of multiple magnetic Starfruit variants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Omni Pumpkin</color><color=black>\nDamage: </color><color=#8B0000>160×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Omni Pumpkin.\n<color=black>•</color> Cannot be targeted by zombies and is ignored by zombies. Immune to crush.\n<color=black>•</color> Fires quasar projectiles that deal full splash damage in a 1-tile radius (single lane) with no falloff.\n<color=black>•</color> Magnetars within the same magnetic system as Quasars fire one additional quasar projectile when attacking, dealing damage equal to the Quasar's attack power.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. On entry, resets and grants connected Magnetic Plants an additional Attack buff of 0.5% × number of Magnetic Plants\n2. Now counts twice towards the number of Magnetic Plants</color>",
@@ -2709,6 +2717,14 @@
       "sourceFieldsSha256": "f27b61cd372bd1fb9e7efad7437577a157bd6a59169afb58b6f427202399de30"
     },
     {
+      "id": 1207,
+      "name": "Вишнёвый зонтик",
+      "introduce": "Новая причёска придаёт ему вид вспыльчивого хулигана. На деле он даже помогает парикмахеру убирать опавшие листья.",
+      "info": "Прочность:600. При отталкивании создаёт малый вишнёвый взрыв с уроном300. Защищает соседей от снарядов и воздушных похитителей. Отталкивание расходует собственную прочность:100 за одну цель,150 за2–4цели,250 за5 и более.",
+      "cost": "Слияние: вишнёвая бомба и зонтичный лист.",
+      "sourceFieldsSha256": "a8b4935f9dbfc0a45b96ad667ad4e9bbbb16c65e6280532fcb8fbf29609e0244"
+    },
+    {
       "id": 1208,
       "name": "Хроногорох",
       "introduce": "«Ничто не родилось раньше Вселенной и не исчезнет позже неё. Но тело человека не долговечнее погибающей звезды, а дух способен пережить саму Вселенную. Цени настоящее и смело встречай будущее: даже один или два дня составляют целую жизнь подёнки». — «Хроники».",
@@ -3339,6 +3355,14 @@
       "introduce": "<align=left><color=black>Can mushrooms grow on mushrooms? According to Professor Cherryz, Brood-shrooms are rare large composite colonies, but they refuse to admit they are a collection of many individuals. To prove this, they try with all their might to eject extra spores.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom ∞ [Gloom-shroom] ∞ Puff-shroom < Jicamagic (Place On Middle)</color>\n",
       "sourceFieldsSha256": "de46c72d42d6308f42461d1235a57d4500f47e2926c8bca5ec39ffb9ed765f33"
+    },
+    {
+      "id": 1301,
+      "name": "Зонтик-малыш",
+      "introduce": "Ростом он не вышел для прикрытия соседей, зато оберегает землю, на которой живёт.",
+      "info": "Прочность:300. Низкое растение. Отталкивает приблизившегося зомби и исчезает; против зомби с эффектом джала вместо исчезновения теряет50прочности. Каждые30с создаёт ещё одного малыша на своей клетке, если правила размещения это допускают.",
+      "cost": "Слияние: зонтичный лист поверх маленького гриба.",
+      "sourceFieldsSha256": "b17cb1c6c1ce7859e8894bd606c0f5be59567ec8734641414595ed30113d3158"
     },
     {
       "id": 1302,
@@ -4413,12 +4437,28 @@
       "sourceFieldsSha256": "4a14465de6bb3dff7aca2dc2c7099ea8ed4f247ffa4e3625c6930c9c6e461195"
     },
     {
+      "id": 1453,
+      "name": "Дымный зонтик",
+      "introduce": "Он уверяет, что модная причёска защищает от пыли, баскетбольных мячей и падающих зомби. Друзья знают: под ней не видно кривого сопла.",
+      "info": "Прочность:1000. Базовый урон дыма:40, промежуток1,5с. Накапливает половину входящего урона, до1000энергии за одно попадание, и уменьшает этот удар на90%. После отражения получает энергию, равную урону снаряда. Пробивающий дым добавляет накопленную энергию к урону, затем расходует её. Отталкивание также наносит текущий урон и накапливает столько же энергии за каждую цель.",
+      "cost": "Слияние: дымогриб и зонтичный лист.",
+      "sourceFieldsSha256": "82440e5e9c0d765d9b01c23c44960a69917b1261a465584a0d0adb49cbead2c3"
+    },
+    {
       "id": 1454,
       "name": "Doom Pot",
       "info": "Doom Pot sacrifices its own health to prevent craters from appearing.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can lose 75 max HP, then lose HP equal to 20% of its max HP, to prevent a crater from forming on its tile.\n<color=black>•</color> While present, reduces crater recovery time to 90s. Craters heal the Doom Pot with the lowest HP in their lane by 2% max HP every second.</color>",
       "introduce": "<align=left><color=black>One of Doom Pot's biggest secrets is what it's made of: what kind of flowerpot can survive an atomic explosion completely intact? \"Well, I wouldn't say completely intact.\" He chuckles. \"Special flexible material plus a heat-resistant coating. Works pretty well, don't you think?\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Flower Pot</color>\n",
       "sourceFieldsSha256": "812b3b4070740a7b42d00b3357e318c7d80b6ce2ca86dd152de5f5145927ea83"
+    },
+    {
+      "id": 1455,
+      "name": "Роковой зонтик",
+      "introduce": "Помимо основной работы она продаёт беруши. Рынок невелик, но благодаря её стараниям спрос постоянно растёт.",
+      "info": "Прочность:1000. Урон снаряда:80. Отталкивание облучает зомби. Раскрывая зонтик, выпускает навесной снаряд; на вершине полёта он делится для облучённых целей своей линии. Попадания создают взрыв независимо от линии. Защищает соседей от снарядов и воздушных похитителей.",
+      "cost": "Слияние: рокогриб и зонтичный лист.",
+      "sourceFieldsSha256": "1dd4d83826b21c67553e7c60a7cd2230ebc1fdaa0563e7a602639d8958d7d59a"
     },
     {
       "id": 1456,

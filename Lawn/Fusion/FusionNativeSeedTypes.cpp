@@ -69,6 +69,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(FusionUsesSource41Plant(kind)&&SourceMine41Kind(kind))return SEED_POTATOMINE;
     if(FusionUsesSource41Plant(kind)&&SourceIceInstant41Kind(kind))return SEED_ICESHROOM;
     if(FusionUsesSource41Plant(kind)&&FindSourceCaltrop41Profile(kind))return SourceCaltrop41Rock(kind)?SEED_SPIKEROCK:SEED_SPIKEWEED;
+    if(FusionUsesSource41Plant(kind)&&SourceCornUmbrella41Kind(kind))return kind==1301?SEED_PEASHOOTER:SEED_UMBRELLA;
     if(FusionUsesSource41Plant(kind)&&SourceUmbrella41MainKind(kind))return SEED_UMBRELLA;
     if(FusionUsesSource41Plant(kind)&&FindSourceSquash41Profile(kind))return kind==1392?SEED_SEASHROOM:SEED_SQUASH;
     if(FusionUsesSource41Plant(kind)&&FusionSource41SmallPuffPlant(kind))

@@ -11,4 +11,6 @@ SourcePortalEffect41State* EditNativeSourcePortalEffect41(Zombie*);
 const SourcePortalEffect41State* ReadNativeSourcePortalEffect41(const Zombie*);
 bool CanSetNativeSourceEmbered41(const Zombie*);
 bool SetNativeSourceEmbered41(Zombie*,bool ultimate=false);
+struct NativePoisonRecipient41;
+bool SetNativeSourceEmberedAllocated41(const NativePoisonRecipient41&,bool ultimate=false);
 }

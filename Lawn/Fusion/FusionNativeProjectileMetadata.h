@@ -47,6 +47,8 @@ inline bool NativeSourceTowerFlat41Tuple(const NativeProjectileData&d)
  SourceCapturedAttack41Report(-1,d.kind,d.lastTorchId,d.lastTorchToken);}
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&data.kind==152)return PROJECTILE_PEA;
+    if(data.sourceRevision41&&data.kind==198)return PROJECTILE_SPIKE;
     if(data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return PROJECTILE_PEA;
     if(data.sourceRevision41&&data.sourceFromType41==312&&(data.kind==261||data.kind==262))return PROJECTILE_PEA;
     if(data.sourceRevision41&&data.kind==240&&data.sourceFromType41==309)return PROJECTILE_PEA;
@@ -103,6 +105,8 @@ inline bool NativeSourcePotWay2Shape41(const NativeProjectileData& d)
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
     if(data.sourceRevision41&&data.sourceFromType41==312&&(data.kind==261||data.kind==262))return MOTION_STAR;
+    if(data.sourceRevision41&&data.kind==152)return MOTION_LOBBED;
+    if(data.sourceRevision41&&data.kind==198)return MOTION_HOMING;
     if(data.sourceRevision41&&data.kind==240&&data.sourceFromType41==309)return data.sourceMovingWay41==3?MOTION_HOMING:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==164)return MOTION_LOBBED;
@@ -577,7 +581,9 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     if((data.kind==75||data.kind==53)&&data.damage==300&&data.specialType==13)
         return data.sunOnHit==(data.kind==53?5:0)&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&
             !data.melonEnhanced&&!data.effectVariant&&type==PROJECTILE_CABBAGE&&motion==MOTION_LOBBED;
-    if(data.sourceRevision41&&(data.kind==34||data.kind==35||data.kind==37||data.kind==234))return
+    if(data.sourceRevision41&&data.kind==152)return data.sourceFromType41==1455&&FusionUsesSource41Plant(1455)&&data.sourceMovingWay41==8&&data.damage>=0&&data.specialType==0&&NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.umbrellaed&&!data.goldAttracted&&type==PROJECTILE_PEA&&motion==MOTION_LOBBED;
+    if(data.sourceRevision41&&data.kind==198&&data.sourceFromType41!=975)return false;
+    if(data.sourceRevision41&&(data.kind==34||data.kind==198||data.kind==35||data.kind==37||data.kind==234))return
         NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.goldAttracted&&data.damage>=0&&type==PROJECTILE_SPIKE&&
         ((data.specialType==6&&data.sourceMovingWay41==3&&motion==MOTION_HOMING)||
          (data.kind==37&&data.specialType==7&&data.sourceMovingWay41==5&&motion==MOTION_STAR)||

@@ -1,4 +1,5 @@
 #include "FusionNativePotMove41.h"
+#include "FusionNativeCornUmbrella41.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeSpruce41.h"
@@ -95,6 +96,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(IsNativeSourceCornUmbrella41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCornUmbrella41(plant))plant->Die(255);return;}
     if(IsNativeSourceThreeSpike41(plant)){InitializeNativeSourceThreeSpike41(plant);return;}
     if(IsNativeSourceShooterController41(plant)){
         if(!plant->mNetGhost&&!plant->mApp->NetIsClient())InitializeNativeShooterBatch(plant);
@@ -324,6 +326,7 @@ void UpdateNativePlant(Plant* plant)
     // Their derived animation/attack callbacks never spend the same delta again.
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(UpdateNativeSourceCornUmbrella41(plant))return;
     if(IsNativeSourceLanternController41(plant)){(void)UpdateNativeSourceLanternController41(plant);return;}
     if(IsNativeSourceShooterController41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;

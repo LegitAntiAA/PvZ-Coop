@@ -28,6 +28,7 @@
 #include "FusionSourceCherryRunner41Rules.h"
 #include "FusionSourcePotExtra41Rules.h"
 #include "FusionSourceDelayedAction41Rules.h"
+#include "FusionSourceCornUmbrella41Rules.h"
 #include "FusionProducerRules.h"
 #include "FusionSourceSpruce41Rules.h"
 #include "FusionAction267Rules.h"
@@ -127,6 +128,7 @@ namespace LawnNet { class NetJackbox309Audio; }
 
 namespace LawnFusion
 {
+struct SourceCornUmbrellaHost41;
 // Source4.1 runtime prefabs have one base Plant component and no derived or
 // child MonoBehaviour: these five do not inherit their older231 name behavior.
 inline bool SourcePlainPlant41Kind(uint16_t kind)
@@ -248,6 +250,7 @@ struct NativePlantData
     float sourceCurseValue41=0; // Actual PlantCurseEffect.Value; zero means no live effect.
     SourcePlantDamage41State sourceDamage41;
     SourcePlantAttack41State sourceAttack41;
+    SourceCornUmbrellaLayer41State sourceCornUmbrellaLayer41;
     SourceTower41State sourceTower41; // Actual TowerPlant own fields; conditional14B.
     float sourceTowerNutSpeed41=0; // Actual353 Plant.thePlantSpeed348, independent from origin animationSpeed372.
     bool sourceTowerMineReady41=false,sourceTowerMineExploded41=false,sourceTowerMineInvincible41=false;
@@ -409,6 +412,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==946&&
        (d.sourceAttack41.timeline.ready?!SourceSniperLeaves946SecondaryValid41(d.sourceSniperLeaves41.secondary,d.sourceSniperLeaves41.secondaryEvents):!SourceSniperLeaves41SecondaryFresh(d.sourceSniperLeaves41)))return false;
     if(!FusionUsesSource41Plant(d.kind)&&d.sourceShootingLevel41)return false;
+    if(!SourceCornUmbrellaLayer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCornUmbrellaLayer41)||
+       (FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41SecondLayerKind(d.kind)&&d.sourceAttack41.timeline.ready!=d.sourceCornUmbrellaLayer41.timeline.ready))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePumpkinSupplyTimer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePumpkinSupplyTimer41))return false;
     if(!std::isfinite(d.sourceHypnoPumpkinTimer41)||d.sourceHypnoPumpkinTimer41<0||d.sourceHypnoPumpkinTimer41>15||
@@ -440,7 +445,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -453,7 +458,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool tower=FusionUsesSource41Plant(d.kind)&&SourceTower41Kind(d.kind)&&SourceTower41GraphValid(d.kind,s,d.batchShotCount);
         const bool necro=FusionUsesSource41Plant(d.kind)&&d.kind==228&&SourceNecroflame228AttackValid41(s,d.batchShotCount);
         const bool walker=FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind)&&SourcePlantwalker41AttackValid(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker)return false;
+        const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -525,6 +531,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
         SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&
         !s.selfSpeed&&!s.countdown&&!s.timeline.ready&&SourceAttackTimeline41Valid(SourcePlantAttack41Policy::Unbound,s.timeline);
+    if(SourceCornUmbrella41Kind(d.kind))return SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant)return d.kind==1350&&SourceShooterParent41Fresh(s.parent)&&
         !s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&(s.timeline.ready?SourcePumpkinTimeline41Valid(d.kind,s.timeline,d.batchShotCount):true);
     if(SourceDoomShooter41MainKind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&(d.kind==1194?d.batchShotCount<=60:d.kind==1440?d.batchShotCount==0:d.batchShotCount<16);
@@ -537,6 +544,13 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 }
 inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
 {
+    if(FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41Kind(d.kind)){
+      const auto&c=d.sourceAttribute41;
+      if(!SourceAttributeClock41Valid(c)||c.maximum!=-1.f)return false;
+      if(!d.sourceAttack41.timeline.ready)return !c.ready&&!c.remaining&&!c.last&&!d.sourceAttributeCount41;
+      if(!c.ready||c.remaining<0||c.remaining>(d.kind==1301?30.f:1.f)||c.last<0||c.last>(d.kind==1301?30.f:1.f))return false;
+      return d.kind==975?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=40):d.kind==1453?d.sourceAttributeCount41>=0:d.sourceAttributeCount41==0;
+    }
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
@@ -762,7 +776,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(!std::isfinite(d.sourceProjectileScale41)||
        (d.sourceRevision41&&d.kind==176?(d.sourceProjectileScale41<.16f||d.sourceProjectileScale41>.4f):d.sourceProjectileScale41!=1.f))return false;
     if(!std::isfinite(d.sourceTrackSpeed41)||d.sourceTrackSpeed41<0||
-       ((!d.sourceRevision41||(d.kind!=8&&d.kind!=20&&d.kind!=34&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=210&&d.kind!=234&&d.kind!=253&&d.kind!=257))&&d.sourceTrackSpeed41!=5.f))return false;
+       ((!d.sourceRevision41||(d.kind!=8&&d.kind!=20&&d.kind!=34&&d.kind!=198&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=210&&d.kind!=234&&d.kind!=253&&d.kind!=257))&&d.sourceTrackSpeed41!=5.f))return false;
     if(d.sourceRevision41&&d.kind==210&&d.sourceTrackSpeed41>8)return false;
     if(d.sourceRevision41&&d.kind==257&&d.sourceTrackSpeed41!=10.f)return false;
     if(d.sourceAttributeCount41<0||((!d.sourceRevision41||d.kind!=97)&&d.sourceAttributeCount41))return false;
@@ -889,6 +903,7 @@ struct NativeContext
     std::unordered_map<uint32_t,SourceBigSniper946LineList41> sourceBigSniper946Lines41; // Host-only actual live LineRenderer list.
     std::unordered_map<uint32_t,NativeBigNutFixedCrash41Ref> sourceBigNutFixedCrash41; // Host delegate refs; no client simulation/wire.
     std::unordered_map<uint32_t,SourcePlantDamageAlias41> sourcePlantDamageAliases41; // Host-only actual Dictionary references.
+    std::unordered_map<uint32_t,std::shared_ptr<SourceCornUmbrellaHost41>> sourceCornUmbrella41;
     std::vector<SourceDelayedAction41> sourceDelayedActions41; // Host-only actual callbacks; Context lifetime, never snapshot/adoption.
     NativeContext();
     ~NativeContext();

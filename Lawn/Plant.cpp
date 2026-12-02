@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeCornUmbrella41.h"
 #include "Fusion/FusionNativeSpruce41.h"
 #include "Fusion/FusionNativePlantDamage.h"
 #include "Fusion/FusionNativeReactive41.h"
@@ -3225,6 +3226,7 @@ void Plant::UpdateAbilities()
         LawnFusion::UpdateNativePlant(this);
         return;
     }
+    if(LawnFusion::IsNativeSourceCornUmbrella41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceLanternController41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceThreeSpike41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceShooterController41(this)){LawnFusion::UpdateNativePlant(this);return;}

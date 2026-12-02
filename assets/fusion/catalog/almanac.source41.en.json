@@ -1069,6 +1069,14 @@
       "sourceFieldsSha256": "5e80fae5f5a18a3b77a114f0f01c4694bd0b0a46b0fd6c268349c8a83e854756"
     },
     {
+      "id": 975,
+      "name": "Boreas Umbrella",
+      "introduce": "<align=left><color=black>Coldness is the Boreas Umbrella's defining trait. She calls herself an avenger, precisely locking onto every zombie burdened with sin and firing arrows she names Judgment. Though her icy demeanor frightens and alienates young plant sprouts, she has quietly donated to the Plant Orphanage for ten years without fail. That familiar building always reminds her of the happy life she once had.</color>",
+      "info": "Boreas Umbrella scatters homing icicles accross multiple targets, and switches to a single target mode when it has enough energy.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Pharos Umbrella's Modifier</color><color=black>\nToughness: </color><color=#8B0000>1000</color><color=black>\nDamage: </color><color=#8B0000>80/0.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Pharos Umbrella. Inherits Plantern's traits.\n<color=black>•</color> Targets her own lane and the 2 adjacent lanes. Prioritizes the nearest zombie in range; can target air units.\n<color=black>•</color> Fires ice spikes at the target: deals ×2 damage to chilled targets and ×4 damage to frozen targets; also projects a cryo-beam that applies Chill for 5s.\n<color=black>•</color> For the first 10 Lumos levels, each level increases projectile damage by 20.\n<color=black>•</color> Scatter Mode: Can target up to 6 enemies. Gains 1 energy per attack cycle. Switches to Focus Mode at 40 energy.\n<color=black>•</color> Focus Mode: Targets only 1 enemy. Consumes 2 energy per attack cycle and multiplies projectile damage by 6. Reverts to Scatter Mode when energy is depleted.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Damage in Scatter Mode increases linearly up to ×4, Damage in Focus Mode ×4 | Boreas Umbrella Subspecies Unlocked\n2. Cryo-beam in Focus Mode now applies Freeze for 1s</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Plantern <-> Ice-shroom</color>\n",
+      "sourceFieldsSha256": "acd003c2296534fc395d15bc359c33b5a603d6b9c2411281bf65332162da3785"
+    },
+    {
       "id": 976,
       "name": "Quasar",
       "info": "Quasar integrates the traits of multiple magnetic Starfruit variants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Omni Pumpkin</color><color=black>\nDamage: </color><color=#8B0000>160×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Omni Pumpkin.\n<color=black>•</color> Cannot be targeted by zombies and is ignored by zombies. Immune to crush.\n<color=black>•</color> Fires quasar projectiles that deal full splash damage in a 1-tile radius (single lane) with no falloff.\n<color=black>•</color> Magnetars within the same magnetic system as Quasars fire one additional quasar projectile when attacking, dealing damage equal to the Quasar's attack power.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. On entry, resets and grants connected Magnetic Plants an additional Attack buff of 0.5% × number of Magnetic Plants\n2. Now counts twice towards the number of Magnetic Plants</color>",
@@ -2709,6 +2717,14 @@
       "sourceFieldsSha256": "f27b61cd372bd1fb9e7efad7437577a157bd6a59169afb58b6f427202399de30"
     },
     {
+      "id": 1207,
+      "name": "Bombrella",
+      "introduce": "<align=left><color=black>Bombrella has changed to a new hairstyle, making it look even more rebellious and irritable, like a delinquent wandering the streets. But don't be fooled by its appearance; it actually has a soft heart and even helps the barber clean up the fallen leaves.</color>",
+      "info": "Bombrella causes small-scale cherry explosions when repelling zombies, and can harness the power of nearby cherry explosions to protect surrounding plants.\n\n<color=black>Toughness: </color><color=#8B0000>600</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits the traits of Umbrella Leaf.\n<color=black>•</color> Repels approaching zombies and release a small-range cherry explosion with a damage of 300 at the cost of some of its own health, for specific self damage amounts, see Umbrella Husk. \n<color=black>•</color> Immune to explosive basketballs.\n<color=black>•</color> Each time a Cherry-fused defensive plant within a 3×3 area is healed by a cherry explosion or a Cherry Pot, it gains 1 energy level, up to 100.\n<color=black>•</color> Bombrella uses 2 levels to absorb any damage in the surrounding 3×3 area.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "a8b4935f9dbfc0a45b96ad667ad4e9bbbb16c65e6280532fcb8fbf29609e0244"
+    },
+    {
       "id": 1208,
       "name": "Chrono Pea",
       "introduce": "<align=left><color=black>\"Nothing has been born earlier than the universe, and nothing will perish slower than the universe. But for life, his/her body is not as enduring as the death of a star; his/her spirit is even more eternal than the universe. Cherish the present, seize the future, even if it's just for a day or two, that is still a mayfly's life.\" — \"Chronicles\"</color>",
@@ -3339,6 +3355,14 @@
       "introduce": "<align=left><color=black>Can mushrooms grow on mushrooms? According to Professor Cherryz, Brood-shrooms are rare large composite colonies, but they refuse to admit they are a collection of many individuals. To prove this, they try with all their might to eject extra spores.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Puff-shroom ∞ [Gloom-shroom] ∞ Puff-shroom < Jicamagic (Place On Middle)</color>\n",
       "sourceFieldsSha256": "de46c72d42d6308f42461d1235a57d4500f47e2926c8bca5ec39ffb9ed765f33"
+    },
+    {
+      "id": 1301,
+      "name": "Umbrella Cap",
+      "introduce": "<align=left><color=black>Like other Umbrellas, Umbrella Caps have great ambitions and are willing to sacrifice themselves to protect the world. Though not tall enough to protect other plants, they have found something else to protect, the land they live on and love so deeply.</color>",
+      "info": "Umbrella Caps can reproduce themselves onto their tile, but don't do well against regular sized zombies.\n\n<color=black>Toughness: </color><color=#8B0000>300</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Repels the first zombie on contact, then vanishes.\n<color=black>•</color> Against shrunken zombies, repels them and loses 50 HP instead.\n<color=black>•</color> Spawns a new Umbrella Cap in his tile every 30s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Umbrella Leaf > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "b17cb1c6c1ce7859e8894bd606c0f5be59567ec8734641414595ed30113d3158"
     },
     {
       "id": 1302,
@@ -4413,12 +4437,28 @@
       "sourceFieldsSha256": "4a14465de6bb3dff7aca2dc2c7099ea8ed4f247ffa4e3625c6930c9c6e461195"
     },
     {
+      "id": 1453,
+      "name": "Bush-shroom",
+      "introduce": "<align=left><color=black>\"This is the hottest hairstyle around. Not only does it bring out my handsome, dignified side, it's also incredibly safe—it keeps out dust, basketballs, and Zombies falling from the sky.\" Bush-shroom is more than happy to praise his new hairstyle. Of course, all his friends know the real reason he's so pleased: the hairstyle hides his crooked nozzle./color>",
+      "info": "Bush-shroom absorbs the force of zombie attacks and converts it into more powerful fume.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Fume deals additional damage equal to its currently stored Energy, then consumes all Energy.\n<color=black>•</color> When taking damage from anything other than knockback self-damage, gains Energy equal to 50% of the damage taken, up to 1× Toughness, then reduces that instance of damage by 90%.\n<color=black>•</color> After deflecting a projectile, gains Energy equal to the projectile's damage.\n<color=black>•</color> Umbrella knockback: Deals damage equal to its attack power once, then gains the same amount of Energy once for each zombie knocked back.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "82440e5e9c0d765d9b01c23c44960a69917b1261a465584a0d0adb49cbead2c3"
+    },
+    {
       "id": 1454,
       "name": "Doom Pot",
       "info": "Doom Pot sacrifices its own health to prevent craters from appearing.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can lose 75 max HP, then lose HP equal to 20% of its max HP, to prevent a crater from forming on its tile.\n<color=black>•</color> While present, reduces crater recovery time to 90s. Craters heal the Doom Pot with the lowest HP in their lane by 2% max HP every second.</color>",
       "introduce": "<align=left><color=black>One of Doom Pot's biggest secrets is what it's made of: what kind of flowerpot can survive an atomic explosion completely intact? \"Well, I wouldn't say completely intact.\" He chuckles. \"Special flexible material plus a heat-resistant coating. Works pretty well, don't you think?\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Flower Pot</color>\n",
       "sourceFieldsSha256": "812b3b4070740a7b42d00b3357e318c7d80b6ce2ca86dd152de5f5145927ea83"
+    },
+    {
+      "id": 1455,
+      "name": "Doombrella",
+      "introduce": "<align=left><color=black>Besides her regular job, Doombrella also sells noise-canceling earplugs. There's not exactly a huge market for them, but thanks to Doombrella's tireless efforts, sales of noise-canceling earplugs keep increasing every day.</color>",
+      "info": "Doombrella unfurls her radiation-covered umbrella leaves to protect plants and fires aerial-burst shells back at zombies.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>80</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When deflecting Bungee Zombies or projectiles, or triggering umbrella knockback, fires a projectile (this projectile has a 1s CD).\n<color=black>•</color> On hit, the projectile deals splash damage in a 1.5-tile radius (damages zombies in all positions). If thrown into the air, splits into one smaller projectile for each zombie in the lane that is Irradiated.\n<color=black>•</color> Umbrella knockback: Deals no damage but applies Irradiated.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Umbrella Leaf</color>\n",
+      "sourceFieldsSha256": "1dd4d83826b21c67553e7c60a7cd2230ebc1fdaa0563e7a602639d8958d7d59a"
     },
     {
       "id": 1456,

@@ -84,12 +84,13 @@ inline bool ReadNativeSourcePlantGraph41Input(const Plant*p,const SourcePlantGra
 inline bool SourcePlantGraph41Enter(const SourcePlantGraph41Profile&p,SourceAttackTimeline41&t,uint32_t&events,
  const FusionSourceGraph313Edge&edge,FusionSourceGraph313TriggerMask consumed)
 {
- if(edge.target>=p.graph->stateCount||!edge.fixedDuration||edge.offset!=0)return false;
+ if(edge.target>=p.graph->stateCount||!edge.fixedDuration||!std::isfinite(edge.offset)||edge.offset<0||edge.offset>=1)return false;
  const auto old=events&255;
  if(edge.duration>0){t.blending=true;t.outgoing=t.phase;t.outgoingLoops=t.loops;t.outgoingSeconds=t.seconds;
   t.fadeElapsed=0;t.fadeDuration=edge.duration;events=old<<8;}
  else {SourcePlantGraph41ClearFade(t,events);events=0;}
- t.phase=p.phases[edge.target];t.loops=0;t.seconds=0;
+ t.phase=p.phases[edge.target];t.loops=0;t.seconds=edge.offset*p.graph->states[edge.target].duration;
+ events=(events&0xff00)|SourcePlantGraph41Reached(p.graph->states[edge.target],t.seconds);
  if(!p.shootIsBool&&(consumed&FusionSourceGraph313Trigger(p.primaryParameter)))t.shootQueued=false;
  if(consumed&FusionSourceGraph313Trigger(p.secondaryParameter))t.shoot2Queued=false;
  return true;

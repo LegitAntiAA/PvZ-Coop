@@ -28,8 +28,8 @@ bool EnterNativeSourcePlantGraphState41(const NativePlant41Key&owner,const Sourc
  const bool shoot=t.shootQueued,shoot2=t.shoot2Queued;
  if(!SourcePlantGraph41Enter(profile,t,events,edge,consumed))return false;
  if(retainSharedTriggers){t.shootQueued=shoot;t.shoot2Queued=shoot2;}layerConsumed|=consumed;
- const auto&state=profile.graph->states[edge.target];const auto zero=SourcePlantGraph41Reached(state,0.f);
- events=(events&0xff00)|zero;if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
+ const auto&state=profile.graph->states[edge.target];const auto zero=t.seconds==0.f?SourcePlantGraph41Reached(state,0.f):0;
+ events=(events&0xff00)|SourcePlantGraph41Reached(state,t.seconds);if(!WriteNativeSourcePlantGraph41State(p,profile,t,events))return false;
  if(!retainSharedTriggers&&profile.consumeParameters&&!profile.consumeParameters(p,consumed))return false;
  const auto still=[&](){SourceAttackTimeline41 now;uint32_t ne=0;return current(now,ne)&&SourcePlantGraph41SameProgress(now,ne,t,events);};
  // Same established ordering as NativeSourceGraph313: immediate old exit,

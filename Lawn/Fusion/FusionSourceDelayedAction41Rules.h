@@ -4,7 +4,7 @@
 namespace LawnFusion {
 // Host Board owns actual async continuations. Full generations or captured
 // scalars replace managed references; no raw actor pointer survives a callback.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15};
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -31,6 +31,12 @@ inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.2f&&action.lifetimeSerial&&
         action.capturedX==0&&action.capturedY==0&&action.capturedReport==979&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&
         !action.index&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&action.ordinal>=1;
+    if(action.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41||action.kind==SourceDelayedAction41Kind::UmbrellaFumeHit41)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.lifetimeSerial&&action.capturedReport==1453&&action.ordinal>=1&&
+        action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&!action.index&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.capturedX&&!action.capturedY;
+    if(action.kind==SourceDelayedAction41Kind::UmbrellaDoomFlight41)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.01f&&action.lifetimeSerial&&action.capturedReport==1455&&
+        action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.targetFullUid&&action.targetNetId&&action.targetKind==152&&!action.targetToken&&!action.index&&!action.capturedDamage&&!action.capturedX&&!action.capturedY&&!action.ordinal;
     if(action.kind==SourceDelayedAction41Kind::Shield43Intro||action.kind==SourceDelayedAction41Kind::AllPeater1347Extra)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=(action.kind==SourceDelayedAction41Kind::Shield43Intro?1.5f:.2f)&&action.lifetimeSerial&&
         action.capturedX==0&&action.capturedY==0&&action.capturedReport==(action.kind==SourceDelayedAction41Kind::Shield43Intro?43:1347)&&

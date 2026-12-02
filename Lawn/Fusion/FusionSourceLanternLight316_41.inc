@@ -2,7 +2,7 @@
 // reconstructed during GetDamageAmplification or a held-reference callback.
 namespace {
 bool SourcePlantLight316Kind41(uint16_t k)
-{return k==949||k==982||k==1373||k==1381||k==1382||k==1383||k==984;}
+{return k==975||k==949||k==982||k==1373||k==1381||k==1382||k==1383||k==984;}
 bool SourcePlantLight316Identity41(const Plant*p,uint32_t&uid)
 {
  const auto*d=GetNativePlantData(p);if(!p||!d||!SourcePlantLight316Kind41(d->kind)||!FusionUsesSource41Plant(d->kind)||

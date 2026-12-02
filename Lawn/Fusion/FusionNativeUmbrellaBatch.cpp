@@ -1,6 +1,27 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeUmbrellaBatch.h"
+#include "FusionNativeCornUmbrella41.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeKinematics41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeCold.h"
+#include "FusionNativeFire.h"
+#include "FusionNativePortal41.h"
+#include "FusionNativeHeavyZombie313BBridge.h"
+#include "FusionNativeSummonPlants269.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativePlacement.h"
+#include "FusionNativeHypnoBite41.h"
+#include "FusionNativeLantern41.h"
+#include "FusionNativeRoof350.h"
+#include "FusionGeneratedKernel41Rules.h"
+#include "FusionSourceSquash41Rules.h"
+#include "FusionPlantAttack41Timeline.h"
 #include "FusionSourceUmbrella41.generated.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeAttributeClock41.h"
@@ -49,7 +70,7 @@ bool Host(const GameObject* p)
 {return Current(p)&&!p->mNetGhost&&!p->mApp->NetIsClient()&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING;}
 bool Live(const Plant* p){return Current(p)&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0;}
 bool Awake(const Plant* p,float& speed)
-{const auto* d=GetNativePlantData(p);speed=d?d->animationSpeed:0;return Live(p)&&!p->mIsAsleep&&!p->mSquished&&speed>0;}
+{const auto* d=GetNativePlantData(p);speed=d?d->animationSpeed:0;return Live(p)&&!p->mIsAsleep&&!p->mSquished&&speed>0&&(!IsNativeSourceCornUmbrella41(p)||!NativePlantDisabled363(p));}
 uint32_t Generation(Plant* p){return p->mBoard->mPlants.DataArrayGetID(p);}
 uint32_t Generation(Projectile* p){return p->mBoard->mProjectiles.DataArrayGetID(p);}
 bool Pot(Plant* p){return GetNativeDefenderPotKind(p)==1133;}
@@ -198,10 +219,13 @@ void ConversionSkill(Plant* p)
     LawnNet::NetTrace("Fusion Umbrella269 skill plant=%u kind=%u targets=%d tick=%d",p->mNetId,GetNativePlantData(p)->kind,affected,p->mBoard->mMainCounter);
 }
 }
+
+#include "FusionSourceCornUmbrella41.inc"
 bool IsNativeUmbrellaBatch(const Plant* p)
-{const auto* d=GetNativePlantData(p);return Current(p)&&d&&IsFusionUmbrellaBatchKind(d->kind);}
+{const auto* d=GetNativePlantData(p);return Current(p)&&d&&(IsFusionUmbrellaBatchKind(d->kind)||(IsNativeSourceCornUmbrella41(p)&&d->kind!=1301));}
 bool InitializeNativeUmbrellaBatch(Plant* p)
 {
+    if(IsNativeSourceCornUmbrella41(p))return InitializeNativeSourceCornUmbrella41(p);
     if(!Host(p)||!IsNativeUmbrellaBatch(p))return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(d->kind);
     if(!definition||!definition->hasStats)return false;
     if(SourceUmbrella41(p)&&!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
@@ -213,6 +237,7 @@ bool InitializeNativeUmbrellaBatch(Plant* p)
 }
 bool UpdateNativeUmbrellaBatch(Plant* p)
 {
+    if(IsNativeSourceCornUmbrella41(p))return UpdateNativeSourceCornUmbrella41(p);
     if(!IsNativeUmbrellaBatch(p))return false;if(!Host(p)||!Live(p))return true;auto* d=GetNativePlantData(p);float speed=0;
     if(SourceUmbrella41(p)&&d->kind==1206)d->damageStage=SourceUmbrella41NutStage(p->mPlantHealth,p->mPlantMaxHealth,d->damageStage);
     if(SourceUmbrella41(p)){const auto result=AdvanceNativeAttributeClock41(p,.01f,EmptySourceUmbrellaAttribute41);if(result!=NativeAttributeStep41Result::Advanced)return true;}
@@ -252,6 +277,7 @@ bool UpdateNativeUmbrellaBatch(Plant* p)
 }
 bool UpdateNativeUmbrellaBatchPhase(Plant* p)
 {
+    if(IsNativeSourceCornUmbrella41(p))return true;
     if(!IsNativeUmbrellaBatch(p))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
     if(d->shootSeconds<0)return true;d->shootSeconds+=.01f;
     const bool alternate=(d->batchMode&4)!=0;
@@ -294,7 +320,8 @@ bool TryInterceptNativeUmbrella(Projectile* projectile,Plant* attacked)
     auto* umbrella=FindNativeUmbrellaForTarget(projectile,attacked,&view,Awake);if(!umbrella)return false;
     auto& block=context->umbrellaBlocks[view.generation];auto& pose=context->umbrellaPoses[Generation(umbrella)];bool start=false;
     if(!TryNativeUmbrellaIntercept(projectile,attacked,umbrella,&view,Awake,block,pose,start))return false;
-    d->hitLatched=true;if(start){Pose(umbrella,3);ApplyNativeUmbrellaPoseEvent(umbrella,pose,FusionUmbrellaPoseEvent::BlockStart);}
+    d->hitLatched=true;if(IsNativeSourceCornUmbrella41(umbrella)){NativeSourceCornUmbrellaBlock41(umbrella,projectile,start);return true;}
+    if(start){Pose(umbrella,3);ApplyNativeUmbrellaPoseEvent(umbrella,pose,FusionUmbrellaPoseEvent::BlockStart);}
     const auto kind=GetNativePlantData(umbrella)->kind;
     if(kind==1131||kind==923)
     {
@@ -435,6 +462,6 @@ int GetNativeUmbrella267LightContribution(const Plant* p)
 {
     if(!Current(p))return 0;int level=0;Plant* other=nullptr;
     while(p->mBoard->IteratePlants(other)){const auto* d=GetNativePlantData(other);if(Live(other)&&d&&d->kind==1185&&std::abs(other->mPlantCol-p->mPlantCol)<=1&&std::abs(other->mRow-p->mRow)<=1)++level;}
-    return level;
+    return level+GetNativeSourceIceUmbrellaLight41(p);
 }
 }

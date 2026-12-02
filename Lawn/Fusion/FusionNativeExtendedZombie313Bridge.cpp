@@ -1,3 +1,4 @@
+#include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeFleet5_41.h"
 #include "FusionNativeLevitation53_41.h"
 #include "FusionNativeRemaining6_41.h"
@@ -209,7 +210,7 @@ bool BodyContacts(Zombie* z,std::vector<NativeExtendedZombie313Ref>& out)
 {if((Kind(z)==40||Kind(z)==210||Kind(z)==219)&&(z->mBoard->mMainCounter&1)){out.clear();return true;}FusionAnimationBoxCollider303 source;Sexy::Rect native;if(!GetNativeSourceZombieBox313(z,source)||!NativeBox(z,source,native))return false;return ContactsRect(z,native,out);}
 bool Traits(const Plant* p,bool& nut,bool& big,int& level,bool& cal,bool& umbrella,bool& spick)
 {const auto* d=GetNativePlantData(p);if(!d||!GetNativeSpecialZombie269PlantTraits(p,cal,nut,level))return false;big=FusionSourcePlantIsBigNut313(d->kind);
- umbrella=false;for(uint16_t k:{30,916,923,937,1115,1127,1128,1131,1143,1144,1148,1185,1186})if(d->kind==k)umbrella=true;
+ umbrella=IsNativeSourceCornUmbrella41(p)&&d->kind!=1301;for(uint16_t k:{30,916,923,937,1115,1127,1128,1131,1143,1144,1148,1185,1186})if(d->kind==k)umbrella=true;
  spick=d->kind==906||d->kind==1060||d->kind==1074||d->kind==1075;return true;}
 bool BaseContact(Zombie* z,bool& attacking){attacking=(Kind(z)==234||Kind(z)==235||Kind(z)==260||Kind(z)==261||Kind(z)==246||Kind(z)==247||Kind(z)==54||Kind(z)==69)&&FusionUsesSource41Zombie(Kind(z))?false:NativeClockOnlyZombieContact309(z,true);return true;}
 bool Bite(Zombie* z){NativeClockOnlyZombieBite313(z);return true;}

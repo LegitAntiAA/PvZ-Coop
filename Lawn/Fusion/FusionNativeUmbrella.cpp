@@ -1,4 +1,5 @@
 #include "FusionNativeUmbrella.h"
+#include "FusionNativeCornUmbrella41.h"
 #include "FusionNative.h"
 #include "FusionUmbrellaBatchRules.h"
 #include "../Board.h"
@@ -43,7 +44,7 @@ bool Live(const Plant* plant)
 bool Umbrella(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return Live(plant) && data && IsFusionUmbrellaBatchKind(data->kind);
+    return Live(plant) && data && (IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
 }
 bool KnownAxis(NativeUmbrellaVerticalAxis axis)
 { return axis == NativeUmbrellaVerticalAxis::PlanarY || axis == NativeUmbrellaVerticalAxis::LobZ; }

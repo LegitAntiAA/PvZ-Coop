@@ -1,4 +1,5 @@
 #include "FusionNativePortal41.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeGarg41.h"
 #include "FusionNative.h"
 #include "FusionNativeZombies.h"
@@ -68,10 +69,14 @@ bool CanSetNativeSourceEmbered41(const Zombie* z)
 {if(!Host(z))return false;return true;}
 bool SetNativeSourceEmbered41(Zombie* z,bool ultimate)
 {
- if(!CanSetNativeSourceEmbered41(z))return false;const auto k=GetNativeSourceZombieData(z)->kind;
+ if(!CanSetNativeSourceEmbered41(z))return false;NativePoisonRecipient41 key;return CaptureNativePoisonRecipient41(z,key)&&SetNativeSourceEmberedAllocated41(key,ultimate);
+}
+bool SetNativeSourceEmberedAllocated41(const NativePoisonRecipient41&key,bool ultimate)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);if(!z||!NativeSourceDamage41WorldSupported(key.board))return false;const auto k=key.kind;
  // Actual Iron38/39 and Projectile60 effective override is RET. Gold241 held.
  if(k==38||k==39||k==60||!NativeGarg41EmberAllowed(z))return true;
- auto* a=GetOrCreateNativeZombieActionData(z);if(!a)return false;
+ auto*c=GetNativeContext(key.board);auto[it,inserted]=c->zombieActions.try_emplace(key.localUID);if(inserted)it->second.scale=z->mScaleZombie;auto*a=&it->second;
  a->sourceEmberActive41=true;a->sourceEmberRemaining41=1;
  if(ultimate)a->sourceUltiEmbered41=true;return true;
 }
