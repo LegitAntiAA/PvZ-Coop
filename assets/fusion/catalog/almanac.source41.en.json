@@ -3157,6 +3157,14 @@
       "sourceFieldsSha256": "a9aa0b0422c8d4039679b48abf03209b4d757b9840b98489db3a24a8d6b4fb42"
     },
     {
+      "id": 1256,
+      "name": "Thorn-nut",
+      "introduce": "<align=left><color=black>Thorn-nut proudly insists he's the true Spike-nut. \"Look at these spines! This color!\" he declares constantly. One day, someone finally asked, \"Wait… who's Spike-nut again?\"</color>",
+      "info": "Thorn-nut can grow taller to block the flight of airborne zombies.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Reflects 50 damage back to zombies biting it.\n<color=black>•</color> Can pop Balloons.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Cactus</color>\n",
+      "sourceFieldsSha256": "43c5e490aa6e1f04da3b06156ddec8c20f087b583d07db5a6f1c48e05f895a71"
+    },
+    {
       "id": 1257,
       "name": "Star-nut",
       "info": "Star-nut releases 5 stars for each bit of damage it takes.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Fires five 20-damage stars in all directions when damaged.</color>",
@@ -3187,6 +3195,22 @@
       "introduce": "<align=left><color=black>The zombies thought they could avoid any road accidents by steering clear of Bamblocks. But ever since the Bamboo Shooter arrived, sharpened shoots started flying their way. Scattering in panic, they fled while shouting, \"Shoot! Shoots!\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Bamblock</color>\n",
       "sourceFieldsSha256": "3f028eaf97e6fda7289aead5eb3edaf839951cc31a49cd2adf7fe37028a89271"
+    },
+    {
+      "id": 1261,
+      "name": "Melon-nut",
+      "introduce": "<align=left><color=black>Whenever zombies come to buy watermelons, the melon stand owner Aloe Alba always sells them the biggest one—the Melon-nut. After the zombies crack their teeth on it, Aloe Alba refers them to a nearby dental clinic to get them fixed, and, naturally, that clinic also belongs to Aloe Alba.</color>",
+      "info": "Melon-nut grows a temporary shield and retaliates with a melon after taking a certain amount of damage.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When taking damage, stores 1.5× the damage taken as Retaliation Charge. If the damage exceeds 100/500/1000, stores 3/4.5/6× the damage instead.\n<color=black>•</color> Retaliation Meter is capped at 4×max HP.\n<color=black>•</color> When the Retaliation Meter exceeds 1000, consumes all charges to launch a watermelon dealing the same amount of damage and gains a shield of equal value that fully decays over 5s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Melon-pult</color>\n",
+      "sourceFieldsSha256": "42566e17998da93a7da7784abccd9be72d24e0f7dad3db491c271261dfe90c70"
+    },
+    {
+      "id": 1262,
+      "name": "Cabbage-nut",
+      "introduce": "<align=left><color=black>Every year, Cabbages can't wait to sprout, but Cabbage-nut is always the exception. He wraps himself up tightly before stepping out. \"Zombies don't have the patience to peel layer after layer. Trust me.\"</color>",
+      "info": "Cabbage-nut grows a temporary shield and retaliates with a cabbage after taking a certain amount of damage.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When taking damage, stores 1× the damage taken as Retaliation Charge. If the damage exceeds 100/500/1000, stores 2/3/4× the damage instead.\n<color=black>•</color> Retaliation Meter is capped at max HP.\n<color=black>•</color> When the Retaliation Meter exceeds 1000, consumes all charges to launch a cabbage dealing the same amount of damage and gains a shield of equal value that fully decays over 5s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "47b7a0a987064c288675f929b30c0cd4955df4abec3a7be947d9ae49916a4167"
     },
     {
       "id": 1263,
@@ -4115,6 +4139,14 @@
       "introduce": "<align=left><color=black>Blowtorch-shroom made a name for himself by quickly cooking peas into rich pea paste and turning them into \"pea tarts.\" His skills are famous, but so is his terrible business sense. His business goes bankrupt at the rate of one restaurant per year, mostly because he burns through far too many peas just to maintain his hairstyle.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Torchwood</color>\n",
       "sourceFieldsSha256": "c0de66773a86f41ca2b021c6bd8f2f752c5a4f0b68865df87b2b8d4a1795ee7b"
+    },
+    {
+      "id": 1390,
+      "name": "Jawbreaker",
+      "introduce": "<align=left><color=black>\"So hungry, so hungry, so hungry! I'm starving!\" Jawbreaker shouts as he lunges at zombies ahead. No matter how much he eats, it's never enough. Oh look - a Gargantuar! Finally, a proper meal… Wait, that might've been too much.</color>",
+      "info": "Jawbreaker will respawn and continue to crush zombie if it has a zombie to devour.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> On landing, attempts to devour one zombie caught underneath. Still deals damage to zombies that are not eaten.\n<color=black>•</color> On a successful devour, returns to the field on the same tile, otherwise he disappears.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper + Squash</color>\n",
+      "sourceFieldsSha256": "b865db85d670b7ba7da595c87b004e41d968e31adb434fd64c3ed58a00a6494f"
     },
     {
       "id": 1391,

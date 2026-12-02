@@ -2,6 +2,13 @@
 #include "FusionAnimation.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeWallNut41.h"
+#include "FusionNativeWallNutWeapons41.h"
+#include "FusionNativeGeneratedLobber41.h"
+#include "FusionNativeLobber.h"
+#include "FusionNativeKinematics41.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeLoonNut41.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativePotMove41.h"
@@ -551,4 +558,5 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
 }
 
 #include "FusionSourceWallNut41.inc"
+#include "FusionSourceWallNutWeapons41.inc"
 }

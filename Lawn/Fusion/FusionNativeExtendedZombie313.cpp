@@ -328,6 +328,20 @@ bool FallNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s,const
     if(r.kind==29)CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::IronBalloonReplaced);else CommitNativeSource41ArmorEvent(z,FusionSource41ArmorEvent::FirstRemoved);
     return true; // Source Fall clears/reassigns armor reference, no invented detached armor FX.
 }
+bool CanFallNativeSourceBalloon41(Zombie*z)
+{
+ const auto*d=GetNativeSourceZombieData(z);if(!d||(d->kind!=25&&d->kind!=29&&d->kind!=119&&d->kind!=250))return false;
+ if(d->kind==250)return CanFallNativePortalBalloon250_41(z);
+ auto*s=EditNativeExtendedZombie313(z);const auto&h=GetNativeExtendedZombie313Hooks();if(!s||!Host(z)||!Ready(h))return false;
+ auto r=Capture(z,*s,h);NativeExtendedZombie313Input input;FusionFlightArmor313Plan plan;
+ return Input(r,input)&&TryPlanFusionFlightFall313(r.kind,s->fallen,input.inWater,z->mHelmMaxHealth,plan)&&
+  (!plan.fallTriggered||Preflight(r,NativeExtendedZombie313Operation::Fall));
+}
+bool FallNativeSourceBalloon41(Zombie*z)
+{
+ if(!CanFallNativeSourceBalloon41(z))return false;auto*s=EditNativeExtendedZombie313(z);
+ return s&&FallNativeExtendedZombie313(z,*s,GetNativeExtendedZombie313Hooks());
+}
 bool ApplyNativeExtendedZombie313ArmorDamage(Zombie* z,NativeExtendedZombie313State& s,int damage,int& remaining,const NativeExtendedZombie313Hooks& h)
 {
     if(ApplyNativePortalBalloon250Armor41(z,damage,remaining))return true;

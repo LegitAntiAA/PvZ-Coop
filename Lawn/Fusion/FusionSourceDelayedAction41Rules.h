@@ -4,7 +4,7 @@
 namespace LawnFusion {
 // Host Board owns actual async continuations. Full generations or captured
 // scalars replace managed references; no raw actor pointer survives a callback.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18};
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -23,6 +23,10 @@ struct SourceDelayedAction41 {
 };
 inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
+    if(action.kind==SourceDelayedAction41Kind::MelonNutTempShield41)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=(action.index?.5f:.01f)&&action.index<=1&&action.lifetimeSerial&&
+        (action.capturedReport==1261||action.capturedReport==1262)&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.capturedDamage>1000&&
+        action.ordinal>0&&action.ordinal<=action.capturedDamage&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedX&&!action.capturedY;
     if(action.kind==SourceDelayedAction41Kind::PotatoMineRiseOver41)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=1.f&&action.lifetimeSerial&&
         action.capturedX==0&&action.capturedY==0&&(action.capturedReport==1007||action.capturedReport==1364||action.capturedReport==1353)&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&

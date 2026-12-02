@@ -3157,6 +3157,14 @@
       "sourceFieldsSha256": "a9aa0b0422c8d4039679b48abf03209b4d757b9840b98489db3a24a8d6b4fb42"
     },
     {
+      "id": 1256,
+      "name": "Колючий орех",
+      "introduce": "Колючий орех настаивает, что именно он — настоящий шипастый орех: «Посмотрите на эти иглы! На этот цвет!» Однажды его наконец спросили: «Постой, а кто такой шипастый орех?»",
+      "info": "Прочность:4000. Вырастает, преграждая путь воздушным зомби. Отражает 50 урона при укусе и лопает воздушные шары.",
+      "cost": "Слияние: орех и кактус.",
+      "sourceFieldsSha256": "43c5e490aa6e1f04da3b06156ddec8c20f087b583d07db5a6f1c48e05f895a71"
+    },
+    {
       "id": 1257,
       "name": "Star-nut",
       "info": "Star-nut releases 5 stars for each bit of damage it takes.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Fires five 20-damage stars in all directions when damaged.</color>",
@@ -3187,6 +3195,22 @@
       "introduce": "<align=left><color=black>The zombies thought they could avoid any road accidents by steering clear of Bamblocks. But ever since the Bamboo Shooter arrived, sharpened shoots started flying their way. Scattering in panic, they fled while shouting, \"Shoot! Shoots!\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spruce Sharpshooter + Bamblock</color>\n",
       "sourceFieldsSha256": "3f028eaf97e6fda7289aead5eb3edaf839951cc31a49cd2adf7fe37028a89271"
+    },
+    {
+      "id": 1261,
+      "name": "Дынный орех",
+      "introduce": "Алоэ Альба продаёт зомби самый большой арбуз — дынный орех. Когда покупатели ломают об него зубы, он направляет их в соседнюю стоматологию, которая, разумеется, тоже принадлежит ему.",
+      "info": "Прочность:8000. При получении урона сохраняет 1,5 кратный урон; удары свыше 100/500/1000 дают 3/4,5/6 кратный запас. Накопив больше 1000, выпускает дыню с накопленным уроном и получает такой же временный щит. Щит постепенно исчезает.",
+      "cost": "Слияние: орех и дынепульта.",
+      "sourceFieldsSha256": "42566e17998da93a7da7784abccd9be72d24e0f7dad3db491c271261dfe90c70"
+    },
+    {
+      "id": 1262,
+      "name": "Капустный орех",
+      "introduce": "Остальные капусты спешат прорасти, а он, напротив, перед выходом тщательно укутывается: «У зомби не хватит терпения снимать слой за слоем. Поверьте».",
+      "info": "Прочность:4000. Сохраняет полученный урон; удары свыше 100/500/1000 дают 2/3/4 кратный запас. Запас ограничен максимальной прочностью. Накопив больше 1000, выпускает капусту с накопленным уроном и получает такой же временный щит, который постепенно исчезает.",
+      "cost": "Слияние: орех и капустопульта.",
+      "sourceFieldsSha256": "47b7a0a987064c288675f929b30c0cd4955df4abec3a7be947d9ae49916a4167"
     },
     {
       "id": 1263,
@@ -4115,6 +4139,14 @@
       "introduce": "<align=left><color=black>Blowtorch-shroom made a name for himself by quickly cooking peas into rich pea paste and turning them into \"pea tarts.\" His skills are famous, but so is his terrible business sense. His business goes bankrupt at the rate of one restaurant per year, mostly because he burns through far too many peas just to maintain his hairstyle.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Torchwood</color>\n",
       "sourceFieldsSha256": "c0de66773a86f41ca2b021c6bd8f2f752c5a4f0b68865df87b2b8d4a1795ee7b"
+    },
+    {
+      "id": 1390,
+      "name": "Кабачок-зубодробитель",
+      "introduce": "«Голоден, голоден, голоден! Я умираю от голода!» — кричит Кабачок-зубодробитель, бросаясь на зомби впереди. Сколько бы он ни ел, ему всё мало. О, смотрите — Гаргантюа! Наконец-то настоящий обед… Постойте, пожалуй, это уже слишком.",
+      "info": "Если удаётся проглотить зомби, появляется заново и продолжает давить врагов.\n\nУрон от удара: 1800.\nОбнаруживает зомби впереди себя.\n• Приземлившись, пытается проглотить одного зомби под собой. Боссов и Гаргантюа проглотить не может; им и остальным зомби наносит обычный урон Кабачка.\n• После успешного проглатывания возвращается на клетку приземления. Иначе исчезает.",
+      "cost": "Скрещивание: Зубастик + Кабачок.",
+      "sourceFieldsSha256": "b865db85d670b7ba7da595c87b004e41d968e31adb434fd64c3ed58a00a6494f"
     },
     {
       "id": 1391,

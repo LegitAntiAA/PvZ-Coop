@@ -43,6 +43,7 @@
 #include "FusionSourceReactive41Rules.h"
 #include "FusionSourceJalaPuff41Rules.h"
 #include "FusionSourceWallNut41Rules.h"
+#include "FusionSourceWallNutWeapons41Rules.h"
 #include "FusionSourceLotus41Rules.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
@@ -363,7 +364,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=969)&&d.sourceNutCooldown969_41!=0))return false;
     if(!std::isfinite(d.sourceTowerNutSpeed41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==353){if(d.sourceTowerNutSpeed41!=0&&d.sourceTowerNutSpeed41!=d.animationSpeed)return false;}
-    else if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind)){
+    else if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41SpeedKind(d.kind)){
         if(d.sourceTowerNutSpeed41!=0&&(d.sourceTowerNutSpeed41<.9f||d.sourceTowerNutSpeed41>1.1f))return false;
     }else if(d.sourceTowerNutSpeed41!=0)return false;
     if(!SourceTower41StateValid(d.sourceTower41)||
@@ -466,7 +467,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))))){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -575,6 +576,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(SourceSniper41Kind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&d.batchShotCount==0;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&(SourceReactive41MainKind(d.kind)||SourceLotus41Kind(d.kind)||d.kind==1402))return true;
     if(s.policy==SourcePlantAttack41Policy::GatlingDoom930)return (d.kind==930||d.kind==972)&&d.batchShotCount<16;
+    if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind))return SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return SourceWallNut41AttackValid(d.kind,s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
     // Only the real1425 timeline route is admitted here. Source930 remains held.
@@ -582,6 +584,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 }
 inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
 {
+    if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind)){
+        const auto&c=d.sourceAttribute41;return SourceAttributeClock41Valid(c)&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.revision&&!c.completionPending&&
+            (d.kind==1256?d.sourceAttributeCount41==0:d.sourceAttributeCount41>=0);
+    }
     if(FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41Kind(d.kind)){
       const auto&c=d.sourceAttribute41;
       if(!SourceAttributeClock41Valid(c)||c.maximum!=-1.f)return false;

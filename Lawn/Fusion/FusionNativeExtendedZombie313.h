@@ -74,6 +74,9 @@ bool InitializeNativeExtendedZombie313(Zombie*,NativeExtendedZombie313State&,con
 bool UpdateNativeExtendedZombie313(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);
 bool ApplyNativeExtendedZombie313BodyDamage(Zombie*,NativeExtendedZombie313State&,int,const NativeExtendedZombie313Hooks&);
 bool FallNativeExtendedZombie313(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);
+// Actual BalloonZombie virtual Fall for its exact four-class lineage.
+bool CanFallNativeSourceBalloon41(Zombie*);
+bool FallNativeSourceBalloon41(Zombie*);
 bool ApplyNativeExtendedZombie313ArmorDamage(Zombie*,NativeExtendedZombie313State&,int,int& overflow,const NativeExtendedZombie313Hooks&);
 bool ThrowNativeExtendedImp313(Zombie*,NativeExtendedZombie313State&,const NativeExtendedZombie313Hooks&);
 bool MindControlNativeExtendedZombie313(Zombie*,int sourceControlLevel,const NativeExtendedZombie313Hooks&);

@@ -1,4 +1,5 @@
 #include "FusionNativeWallNut41.h"
+#include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionSourceSetPlant41Data.h"
 #include "FusionNativePlantwalker41.h"
@@ -116,12 +117,13 @@ bool FinishPlantDamage41(Plant* p,int& damage)
     if(skipBase)resolved=damage;else if(!TrySourcePlantGetDamage41(damage,facts,{},resolved,used))return false;
     // Overflow-indefinite is represented by the pure arithmetic contract;
     // an invalid negative shield is never committed to native metadata.
-    if(resolved<1)return true;
+    if(resolved<1){SaveNativeSourceMelonNutDamage41(p,0);return true;}
     const int absorbed=(std::min)(state.shield,resolved);
     state.shield-=absorbed;damage=resolved-absorbed;
     if(state.undead&&SourcePlantDamage41Subtract(p->mPlantHealth,damage)<=0)
     {state.undead=false;damage=p->mPlantHealth-1;}
     state.lastTakeDamageTime=0;data->sourceDamage41=state;
+    SaveNativeSourceMelonNutDamage41(p,damage);
     if(damage>0)return false;
     p->mRecentlyEatenCountdown=50;NativePlantHealthChanged(p);return true;
 }
@@ -581,6 +583,7 @@ void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ if(TryNativeSourceWallNutWeaponDamage41(p,damage,sourceType))return;
  if(TryNativeSourceWallNutDamage41(p,damage,sourceType))return;
  // Own1407 TakeDamage calls ReplaceSprite after its inherited call, even
  // when invulnerability/IronCurtain returns early. Retain the full allocation.

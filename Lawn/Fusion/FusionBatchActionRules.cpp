@@ -109,6 +109,7 @@ const FusionBatchActionProfile* FindFusionBatchActionProfile(uint16_t kind)
 }
 bool FusionBatchPlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode,bool source41)
 {
+    if(source41&&kind==1390)return !shots&&!rage&&!bag&&(mode==0||mode==25);
     if(source41&&SourceLotus41Kind(kind))return !shots&&rage<=1&&bag<=1&&mode<=1;
     if (source41 && (kind==1000 || kind==1055)) return shots<=2&&!rage&&!bag&&!mode;
     return (kind==1042 ? shots<=14 : shots==0) && rage==0 && bag==0 && (kind==1171 ? mode<=1 : mode==0); }

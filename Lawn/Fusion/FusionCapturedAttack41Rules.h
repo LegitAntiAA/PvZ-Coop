@@ -34,6 +34,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceCactus4ProjectileOrigin41(from,k))return true;
     if(from==1170&&k==92)return true;
+    if((from==1261&&k==59)||(from==1262&&k==52))return true;
     if(from==243)return SourceHamburger243Payload41(k);
     if((from==365&&k==164)||(from==368&&k==7)||(from==353&&k==39)||(from==362&&k==9)||(from==350&&k==8)||(from==352&&k==3)||(from==358&&(k==10||k==50)))return true;
     if(SourceSpruce41OwnsPayload(uint16_t(from),k))return true;

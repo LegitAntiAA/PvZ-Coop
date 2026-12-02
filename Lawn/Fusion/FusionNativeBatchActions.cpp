@@ -21,6 +21,7 @@
 #include "../Coin.h"
 #include "FusionNativeVisual.h"
 #include "FusionSourceSquash41Rules.h"
+#include "FusionSourceZombieBossCategories41.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeAttributeClock41.h"
@@ -545,7 +546,7 @@ bool SourceSquash41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&FindSourceSquash41Profile(d->kind);}
 bool SourceSquashTouches41(Plant* p,Zombie* z,bool attack)
 {
- float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,GetNativePlantData(p)->kind==1390&&!attack?"Shadow":"",x,y))return false;
  std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touches=false;
  if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active)return false;
  const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(p->mBoard),cx=x+(attack?0:.5*px),range=SourceSquash41SearchRange(GetNativePlantData(p)->kind),width=(attack?1:range)*px,height=(attack?3:range)*py;
@@ -585,6 +586,7 @@ bool SourceSquashIce41(const NativePlant41Key& key,float x,float y,int row,int r
 #include "FusionSourceSquashLeaf41.inc"
 #include "FusionSourcePeaSquash41.inc"
 #include "FusionSourceGarlicSquash41.inc"
+#include "FusionSourceChomperSquash1390_41.inc"
 bool SourceSquashHit41(Plant* p)
 {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return false;
@@ -597,10 +599,15 @@ bool SourceSquashHit41(Plant* p)
    SourceSquash41HitStatus(GetNativeFusionZombieStatus(z),z->mMindControlled)&&SourceSquashTouches41(p,z,true))victims.push_back(p->mBoard->mZombies.DataArrayGetID(z));
  }
  // Whole actual victim set before callbacks. No alias or late row/category fallback.
- for(auto uid:victims){z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead&&(!CanApplyNativeSourceTypedDamage41(z,11,currentDamage,key.kind,false)||(key.kind==1501&&!CanSetNativePoison41(z,10.f))))return false;}
+ bool canEat1390=key.kind==1390&&GetNativePlantData(p)->batchMode!=25;
+ for(auto uid:victims){z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;const auto*zd=GetNativeSourceZombieData(z);
+  if(canEat1390&&zd&&!SourceZombieBossOrGarg41(zd->kind)){if(!CanRetireNativeSourceZombie313(z,2))return false;canEat1390=false;}
+  else if(!CanApplyNativeSourceTypedDamage41(z,11,currentDamage,key.kind,false)||(key.kind==1501&&!CanSetNativePoison41(z,10.f)))return false;
+ }
  for(auto uid:victims)
  {
   p=ResolveNativeAttributePlant41(key);if(!p)return true;z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  if(key.kind==1390){if(!SourceChomperSquashAction1390_41(key,z,currentDamage))return false;continue;}
   if(key.kind==1229)
   {
    // Actual HypnoSquash.ActionOnZombie calls virtual SetMindControl(0)
@@ -638,6 +645,7 @@ void Squash(Plant* plant)
                 const auto* actual=GetNativeSourceZombieData(z);
                 if(!actual||z->mDead||z->mNetGhost||z->mMindControlled||actual->collisionLayer41!=MiasmaSourceLayer41::Zombie||
                     z->mRow!=plant->mRow||!SourceSquash41SearchStatus(GetNativeFusionZombieStatus(z))||!SourceSquashTouches41(plant,z,false)||!GetNativeSourceZombie269NodePoint(z,"",x,y))continue;
+                if(sourceKey.kind==1390){float zx=0,zy=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",zx,zy)||plant->mBoard->PixelToGridXKeepOnBoard(int(zx),int(zy))<=plant->mPlantCol)continue;}
             }
             else if (!Normal(z) || z->mRow!=plant->mRow || !Touches(plant,z,false) || !z->GetShadowCenter(x,y)) continue;
             if (!closest || std::abs(x-px)<distance) { closest=z; distance=std::abs(x-px); }
@@ -976,7 +984,7 @@ bool FeedNativeSourceScaredySea41(Plant*p)
 }
 #include "FusionSourceSeaFed41.inc"
 #include "FusionSourceThreeSpike41.inc"
-bool NativeSourceSquashLeafRemoving41(Plant*p,int reason){return SourceSunSquashDie41(p,reason);}
+bool NativeSourceSquashLeafRemoving41(Plant*p,int reason){return SourceChomperSquashDie1390_41(p,reason)||SourceSunSquashDie41(p,reason);}
 void UpdateNativeSourceCaltropWaterSpeed41(Plant* p)
 {
  auto*d=GetNativePlantData(p);if(!d||d->kind!=1238||!FusionUsesSource41Plant(1238)||!Host(p)||p->mDead||
@@ -1017,6 +1025,7 @@ void InitializeNativeBatchAction(Plant* plant)
         else InitializeNativeShooterTiming(plant,*timing,true);
     }
     else data->animationSpeed=RandRangeFloat(.9f,1.1f);
+    if(SourceSquash41(plant)&&data->kind==1390){(void)RandRangeFloat(.9f,1.1f);data->batchMode=0;} // Actual factory current348, interval0 skips attack RNG.
     if (profile->family==FusionBatchActionFamily::Hypno || profile->family==FusionBatchActionFamily::Doom ||
         profile->family==FusionBatchActionFamily::Contact || profile->family==FusionBatchActionFamily::Passive)
     { plant->SetSleeping(false); plant->mWakeUpCounter=0; }

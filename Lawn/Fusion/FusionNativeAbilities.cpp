@@ -1,4 +1,5 @@
 #include "FusionNativeWallNut41.h"
+#include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativePotMove41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativePlantwalker41.h"
@@ -99,6 +100,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceCornUmbrella41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCornUmbrella41(plant))plant->Die(255);return;}
     if(IsNativeSourceThreeSpike41(plant)){InitializeNativeSourceThreeSpike41(plant);return;}
@@ -337,6 +339,7 @@ void UpdateNativePlant(Plant* plant)
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
     if(UpdateNativeSourcePotatoPuff1170_41(plant))return;
+    if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceCornUmbrella41(plant))return;
     if(IsNativeSourceLanternController41(plant)){(void)UpdateNativeSourceLanternController41(plant);return;}

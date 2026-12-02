@@ -1,4 +1,5 @@
 #include "FusionNativeWallNut41.h"
+#include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeTower41.h"
@@ -330,6 +331,10 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1262,"plant-source41-1262","portrait-source41-1262",true},
+PlantPackage{1261,"plant-source41-1261","portrait-source41-1261",true},
+PlantPackage{1256,"plant-source41-1256","portrait-source41-1256",true},
+PlantPackage{1390,"plant-source41-1390","portrait-source41-1390"},
 PlantPackage{1426,"plant-source41-1426","portrait-source41-1426"},
 PlantPackage{1353,"plant-source41-1353","portrait-source41-1353"},
 PlantPackage{969,"plant-source41-969","portrait-source41-969",true},
@@ -3471,6 +3476,21 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         const auto&s=data->sourceSea960_41;constexpr const char*heads[]={"head/head_normal","head/head_ice","head/head_hypno","head/head_doom"};
         for(unsigned i=0;i<4;++i)out.options.nodeActivityOverrides.push_back({heads[i],s.status==i});
         if(s.stemWritten)out.options.nodeWorldPositions.push_back({"ssss2_1",s.stemLocalX,s.stemLocalY});
+    }
+    if(IsNativeSourceWallNutWeapon41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceWallNutWeaponPose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        if(data->kind==1256){
+            constexpr const char*parents[]={"Wallnut_body","A1","CactusNut_stem"};
+            constexpr const char*middle[]={"Wallnut_body/Wallnut_cracked1","A1/B1","CactusNut_stem/CactusNut_stem_1"};
+            constexpr const char*low[]={"Wallnut_body/Wallnut_cracked2","A1/C1","CactusNut_stem/CactusNut_stem_2"};
+            for(unsigned i=0;i<3;++i){out.options.spriteEnabledOverrides.push_back({parents[i],data->damageStage==0});
+                out.options.nodeActivityOverrides.push_back({middle[i],data->damageStage==1});out.options.nodeActivityOverrides.push_back({low[i],data->damageStage==2});}
+        }else{
+            constexpr const char*paths[]={"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"};
+            for(unsigned i=0;i<3;++i)out.options.nodeActivityOverrides.push_back({paths[i],data->damageStage==i});
+        }
     }
     if(IsNativeSourceWallNut41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceWallNut41Pose(plant,phase))return false;

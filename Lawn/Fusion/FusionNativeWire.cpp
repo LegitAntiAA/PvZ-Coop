@@ -262,7 +262,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);layer.events=events;}
     }
     if(SourceTower41Kind(v.kind)){auto&t=v.sourceTower41;io.U8(t.towards);io.U8(t.upgradeType);io.F32(t.basicDamage);io.F32(t.attackSpeed);io.F32(t.attackTimer);}
-    if(v.kind==353||(FusionUsesSource41Plant(v.kind)&&SourceWallNut41Kind(v.kind)))io.F32(v.sourceTowerNutSpeed41);
+    if(v.kind==353||(FusionUsesSource41Plant(v.kind)&&SourceWallNut41SpeedKind(v.kind)))io.F32(v.sourceTowerNutSpeed41);
     if(v.kind==969&&FusionUsesSource41Plant(969))io.F32(v.sourceNutCooldown969_41);
     if(v.kind==354){io.Bool(v.sourceTowerMineReady41);io.Bool(v.sourceTowerMineExploded41);}
     if(v.kind==354||v.kind==368)io.Bool(v.sourceTowerMineInvincible41);
@@ -1217,6 +1217,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(v.kind==909||v.kind==926||v.kind==918)
         {if(!FusionWorldRemainder269PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,v.damageStage)||
             !FusionWorldRemainder269ClockValid(v.kind,v.productionTicks,v.pendingProductionTicks,v.animationSpeed,v.shootSeconds))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceWallNutWeapon41Kind(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!SourceWallNutWeapon41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
+               v.productionTicks||v.pendingProductionTicks||v.batchBagCount||v.batchRageTicks||v.waterTargetId||v.waterTargetToken||
+               v.shootSeconds!=-1||v.animationSpeed<.9f||v.animationSpeed>1.1f||v.damageStage>2||
+               v.batchMode!=(SourceMelonNut41Kind(v.kind)&&v.sourceAttack41.timeline.phase==SourceAttackPhase41::ShooterShoot?33:0))return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&SourceWallNut41Kind(v.kind)){
             if(!v.sourceAttack41.timeline.ready||!SourceWallNut41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
                v.productionTicks||v.pendingProductionTicks||v.batchBagCount||v.batchRageTicks||v.waterTargetId||v.waterTargetToken||

@@ -59,14 +59,19 @@ bool WallNut41Touches(Plant*p,Zombie*z)
   for(unsigned i=0;i<4;++i)plant[i]={box.corners[i][0],box.corners[i][1]};
   if(SourceMine41PolygonsTouch(plant,{polygon.data(),count}))return true;}return false;
 }
-bool WallNut41Fixed(Plant*p)
+bool WallNut41EatingStop41(Plant*p)
 {
- if(p->mBoard->mMainCounter&1)return true;auto*d=GetNativePlantData(p);
- d->sourceTowerNutSpeed41=d->animationSpeed;std::vector<uint32_t> order;
+ auto*d=GetNativePlantData(p);std::vector<uint32_t> order;
  if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);
   if(z&&GetNativeSourceZombieData(z)&&z->mRow==p->mRow&&GetNativeFusionZombieStatus(z)!=1&&
    z->FindPlantTarget(ATTACKTYPE_CHEW)==p&&WallNut41Touches(p,z)){d->sourceTowerNutSpeed41=0;break;}}
+ return true;
+}
+bool WallNut41Fixed(Plant*p,bool stopEating=true)
+{
+ if(p->mBoard->mMainCounter&1)return true;auto*d=GetNativePlantData(p);
+ d->sourceTowerNutSpeed41=d->animationSpeed;if(stopEating&&!WallNut41EatingStop41(p))return false;
  if(d->kind==969&&!p->mIsAsleep&&!p->mSquished&&!NativePlantDisabled363(p)&&d->sourceNutCooldown969_41>0)
   d->sourceNutCooldown969_41=(std::max)(0.f,d->sourceNutCooldown969_41-.02f);
  return true;

@@ -205,6 +205,9 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         if(action.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41||action.kind==SourceDelayedAction41Kind::UmbrellaFumeHit41){
             if(uint64_t(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick))*10u<uint64_t(action.ordinal))continue;
             action.remaining=0;
+        }else if(action.kind==SourceDelayedAction41Kind::MelonNutTempShield41){
+            if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<(action.index?50u:1u))continue;
+            action.remaining=0; // Actual yield-null, then WaitForSeconds(.5), on the existing native clock.
         }else if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<(action.index==9?10u:5u))continue;
             action.remaining=0; // Actual Delay50/100ms projected onto existing100Hz tick.
@@ -219,7 +222,8 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        if(action.kind==SourceDelayedAction41Kind::PotatoMineRiseOver41)ResumeNativeSourcePotatoMineRise41(board,action);
+        if(action.kind==SourceDelayedAction41Kind::MelonNutTempShield41)ResumeNativeSourceMelonNutShield41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::PotatoMineRiseOver41)ResumeNativeSourcePotatoMineRise41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41||action.kind==SourceDelayedAction41Kind::UmbrellaFumeHit41||action.kind==SourceDelayedAction41Kind::UmbrellaDoomFlight41)ResumeNativeSourceCornUmbrella41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::AllPeater1347Extra||action.kind==SourceDelayedAction41Kind::Shield43Intro)ResumeNativeSourceDirectTail8_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::SniperGatling309Burst)ResumeNativeSourceSniperGatling309_41(board,action);
