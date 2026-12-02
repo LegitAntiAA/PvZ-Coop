@@ -1,6 +1,7 @@
 #include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeWaterPlants267.h"
 #include "FusionNativeGlove.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionGloveRules.h"
 #include "FusionNative.h"
@@ -60,7 +61,7 @@ bool Live(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
     return plant && data && !NativeNecroflame228_41(plant) && !NativeBrownLily41(plant) && plant->mIsOnBoard && !plant->mDead && !plant->mNetGhost &&
-        !NativeBatchPlantUntargetable(plant) &&
+        !NativeBatchPlantUntargetable(plant) && !NativeFireActionUntargetable(plant) &&
         !plant->mSquished && plant->mBurnedCounter == -1 && plant->mPlantHealth > 0 &&
         plant->mOnBungeeState == PlantOnBungeeState::NOT_ON_BUNGEE &&
         GetNativeSeedForPlant(data->kind) != SEED_NONE &&

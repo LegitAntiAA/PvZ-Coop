@@ -533,6 +533,14 @@
       "sourceFieldsSha256": "1eb6b85b15f2e15b0d77b40a78433a4aca7552345105d75daf851da668461cd5"
     },
     {
+      "id": 250,
+      "name": "Zombie Giftbox",
+      "introduce": "<align=left><color=black>Introducing the Zombie Giftbox—the zombies' entry point into the world of finance. As a high-risk financial product, it comes equipped with a reminder: \"Investing carries inherent risks; proceed with caution. Sponsored by Dr. Yan Wang.\" This vital information is cleverly tucked inside the box lid.</color>",
+      "info": "The Zombie Giftbox pays you to plant it, because it summons its own Golden Mystery-box Zombie!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Grants 100 sun, but spawns a Golden Mystery-box Zombie. (Regular/Conehead/Buckethead Ducky Tube Zombie in water lanes)\n<color=black>•</color> Cannot be shoveled/moved by the Glove; cannot be targeted by zombies.</color>",
+      "cost": "Cost: <color=#8B0000>-100</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "6b9a43a7a2510647c01aada9e8ac489e960459cb90228f3cbde424a8cc8bc3c6"
+    },
+    {
       "id": 251,
       "name": "Giant Solar-nut",
       "introduce": "<align=left><color=black>\"Twin Solar-nut asked me to do him a favor for 500 Sun, so I came. How difficult can it be? It can't be rushing into a pile of zombies... right...? It's not, right!?\"</color>",

@@ -106,7 +106,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -472,6 +472,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourcePeaMine1007_41.inc"
 #include "FusionSourcePotathisom41.inc"
 #include "FusionSourceObsidianJalapeno1173_41.inc"
+#include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceGrave41.inc"
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
@@ -481,6 +482,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
  if(d->kind==1364)return Potathisom41Initialize(p);
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
+ if(d->kind==250)return InitializePresentZombie250_41(p);
  if(d->kind==1007)return PeaMine1007Initialize41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
@@ -541,6 +543,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(SourceGrave41Kind(d->kind))return Grave41Update(p);
  if(d->kind==1364)return Potathisom41Update(p);
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
+ if(d->kind==250)return UpdatePresentZombie250_41(p);
  if(d->kind==1007)return PeaMine1007Update41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);
