@@ -126,6 +126,7 @@ const FusionZombieProfile* FindFusionZombieProfile(uint16_t kind)
 }
 int GetNativeSourceZombieCarrier(uint16_t kind)
 {
+    if(kind==132)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(FusionEternal41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(FusionLevitationActive41Kind(kind))return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
     if(kind==50)return FusionUsesSource41Zombie(kind)?ZOMBIE_NORMAL:-1;
@@ -273,7 +274,7 @@ bool TryApplyFusionZombieBodyDamage(uint16_t kind, float health, int damage, flo
 
 bool TryGetFusionZombieLimbThresholds(uint16_t kind, int maximumHealth, float& arm, float& head)
 {
-    if (!FindFusionZombieProfile(kind) || maximumHealth<=0) return false;
+    if (!FindFusionZombieProfile(kind) || maximumHealth<0 || (maximumHealth==0&&!(kind==132&&FusionUsesSource41Zombie(kind)))) return false;
     const uint32_t doubled=static_cast<uint32_t>(maximumHealth)*uint32_t{2};
     const int64_t wrapped=(doubled & 0x80000000U) ? static_cast<int64_t>(doubled)-0x100000000LL : doubled;
     // Avoid signed-overflow UB and implementation-defined U32->I32 conversion.

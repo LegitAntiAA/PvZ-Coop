@@ -99,6 +99,14 @@ bool TryWarmFusionPoison41(const FusionPoison41State& before,FusionPoison41State
     if(!FusionPoison41StateValid(before))return false;
     auto s=before;const bool active=s.remaining>0;if(active)s={0,0,0};out=s;removed=active;return true;
 }
+bool TryGetFusionPoison41Damage(int level,float multiplier,bool boost52,int& raw)
+{
+    if(level<0||level>30||!std::isfinite(multiplier)||multiplier<0)return false;
+    if(boost52)multiplier=multiplier*1.2f;
+    const float value=float(level*20)*multiplier;
+    if(!std::isfinite(value)||double(value)>(std::numeric_limits<int>::max)())return false;
+    raw=int(value);return true;
+}
 bool TryStepFusionPoison41(const FusionPoison41State& before,float delta,const FusionPoison41Inputs& v,FusionPoison41State& out,int& damage,bool& pulse)
 {
     if(!FusionPoison41StateValid(before)||!Poison41InputsValid(v)||!std::isfinite(delta)||delta<0)return false;
@@ -110,8 +118,7 @@ bool TryStepFusionPoison41(const FusionPoison41State& before,float delta,const F
         s.pulse-=delta;
         if(s.pulse<=0)
         {
-            s.pulse=1;due=true;const float raw=float(s.level*20)*(v.damageBoost52?1.2f:1.f);
-            if(!std::isfinite(raw)||double(raw)>(std::numeric_limits<int>::max)())return false;hit=int(raw);
+            s.pulse=1;due=true;if(!TryGetFusionPoison41Damage(s.level,1.f,v.damageBoost52,hit))return false;
         }
         if(removed)s.pulse=0; // The removed effect is absent after this callback.
     }

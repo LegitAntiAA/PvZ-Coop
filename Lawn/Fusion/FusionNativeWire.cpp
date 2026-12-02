@@ -148,6 +148,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     auto& spruce=v.sourceSpruce41;io.Bool(spruce.ready);io.U8(spruce.phase);io.F32(spruce.lotusRecoverRemaining);io.I32(spruce.magazine);io.F32(spruce.fillingRemaining);io.I32(spruce.thornsFromType);
     if(!SourceSpruce41StateValid(v.kind,spruce))io.valid=false;
     auto& sniper=v.sourceSniper41;
+    io.F32(sniper.attackInterval);
     io.Bool(sniper.ready);io.Bool(sniper.crosshair);io.F32(sniper.countdown);io.F32(sniper.angleDegrees);io.F32(sniper.crosshairX);io.F32(sniper.crosshairY);io.I32(sniper.shots);io.I32(sniper.crosshairOrder);
     io.F32(sniper.parent.dreamTime);io.I32(sniper.parent.onShootTimes);io.F32(sniper.parent.fastShootTimer);io.Bool(sniper.parent.fastShoot);
     if(!SourceSniper41StateValid(sniper))io.valid=false;
@@ -155,6 +156,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.U32(v.instanceToken);
     io.U32(v.batchShotCount); io.U16(v.batchRageTicks); io.U16(v.batchBagCount); io.U8(v.batchMode);
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
+    io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
+    io.F32(v.sourceJalaPuffShield41.x);io.F32(v.sourceJalaPuffShield41.y);io.U8(v.sourceJalaPuffShield41.row);io.Bool(v.sourceJalaPuffShield41.bound);
     if(v.disable363.size()>65535){io.valid=false;return;}
     uint16_t disableCount363=uint16_t(v.disable363.size());io.U16(disableCount363);
     if(!io.valid)return;
@@ -250,7 +253,7 @@ template <typename IO> void Fields(IO& io, NativeZombieActionData& v)
 {
     io.Bool(v.sourceGold41);io.Bool(v.sourceGoldDropCommitted41);io.F32(v.sourceGoldCurseRemaining41);io.I32(v.sourceGoldCurseReward41);io.I32(v.sourceSuperHypnoTransformAnchorAge41);
     io.F32(v.sourceSeaMarkRemaining41);
-    io.U8(v.colorMask); io.F32(v.scale); io.Bool(v.doomOnDeath); io.Bool(v.jalaedOnDeath);
+    io.U8(v.colorMask); io.F32(v.scale); io.Bool(v.doomOnDeath); io.Bool(v.garlicDoom41); io.Bool(v.jalaedOnDeath);
     io.I32(v.poisonLevel); io.I32(v.poisonTicks); io.I32(v.poisonDamageTicks);
     io.I32(v.waterGrapTicks); io.I32(v.waterGrapCount);
     io.Bool(v.poisonSource41);io.F32(v.poisonRemaining41);io.F32(v.poisonPulseRemaining41);
@@ -423,7 +426,7 @@ template <typename IO> void Fields(IO& io,NativeWorld269BeamState& v)
     io.F32(v.startX);io.F32(v.startY);io.F32(v.endX);io.F32(v.endY);io.F32(v.width);io.I32(v.sortingRow);io.I32(v.ageTicks);
 }
 template<class IO> void Fields(IO& io,NativeWorld269Miasma41State& v)
-{io.U32(v.instanceToken);io.I32(v.ageTicks);io.F32(v.pulseRemaining);io.F32(v.lifeSeconds);}
+{io.U32(v.instanceToken);io.I32(v.ageTicks);io.F32(v.pulseRemaining);io.F32(v.lifeSeconds);io.U8(v.mode);io.F32(v.range);io.F32(v.damageMultiplier);io.F32(v.directionX);io.F32(v.directionY);}
 void Fields(Writer& io,NativeCompanions269PlantState& v)
 {
     auto count=static_cast<uint16_t>(v.children.size());io.U16(count);
@@ -600,7 +603,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         !UniqueIds(frame.star269Projectiles,1024) || !UniqueIds(frame.doom269Plants,1024) || !UniqueIds(frame.equipmentCoins,1024) ||
         !UniqueIds(frame.equipmentPlants,1024) || !UniqueIds(frame.zombieIdentities,1024) ||
         !UniqueIds(frame.companions269,1024) || !UniqueIds(frame.companionPlants269,1024) ||
-        !UniqueIds(frame.worldMiasmas41,6)||!UniqueIds(frame.worldPlants269,1024)||!UniqueIds(frame.worldBeams269,1024)||!UniqueIds(frame.droppedCards269,128)||
+        !UniqueIds(frame.worldMiasmas41,36)||!UniqueIds(frame.worldPlants269,1024)||!UniqueIds(frame.worldBeams269,1024)||!UniqueIds(frame.droppedCards269,128)||
         !UniqueIds(frame.rollingPlants269,1024)||!UniqueIds(frame.fertilizeCoins269,1024)||
         !UniqueIds(frame.worldRemainder269Aux,1024)||!UniqueIds(frame.worldRemainder269Shots,1024)||!UniqueIds(frame.wheatPlants269,1024)||
         !UniqueIds(frame.dayZombies273,1024)||!UniqueIds(frame.nightZombies281,1024)||!UniqueIds(frame.jackboxZombies300,1024)||!NativeWorldRemainder269BoardStateValid(frame.worldRemainder269Board)||
@@ -741,6 +744,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if (v.kind == 1012 || v.kind==1129 || v.kind==1147 || v.kind==1164 || FindFusionStrongChomperProfile(v.kind) || FusionDefenderHasDamageStages(v.kind) || IsFusionAction266Rock(v.kind) || v.kind == 29 ? v.damageStage > 2 : v.damageStage != 0) return false;
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1188){if(v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.batchMode||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1368){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.waterTargetId||v.waterTargetToken||!SourceGoldIce41PhaseValid(v.batchMode,v.batchShotCount,v.shootSeconds))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==990){if(v.productionTicks||v.pendingProductionTicks||v.batchMode>1||v.batchShotCount>=500||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken||v.sourceJalaPuffShield41.row>=NativeFusionRowsForBackground(frame.background))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==995){if(v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==992){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||!SourceUltimateIce41PhaseValid(v.batchMode,v.batchShotCount,v.batchBagCount,v.shootSeconds,v.sourceIceShroomAttackSpeed41)||bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==977){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount>=500||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1212){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchShotCount||v.batchMode||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;continue;}
@@ -913,6 +918,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const auto target=std::find_if(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==v.waterTargetId;});
         if(target==frame.zombieIdentities.end()||target->data!=v.waterTargetToken)return false;
     }
+    for(const auto& record:frame.plants)
+    {
+        const auto& data=record.data;
+        if(data.sourceTargetPlant41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& target){return target.id==data.sourceTargetPlant41.id&&target.data.instanceToken==data.sourceTargetPlant41.token&&FusionUsesSource41Plant(target.data.kind);}))return false;
+        if(data.sourceJalapuff41.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& owner){return owner.id==data.sourceJalapuff41.id&&owner.data.instanceToken==data.sourceJalapuff41.token&&owner.data.kind==990&&FusionUsesSource41Plant(990);}))return false;
+    }
     std::set<uint32_t> equipmentTokens;std::set<uint8_t> equipmentClaims;std::set<std::pair<uint16_t,uint32_t>> equipmentSources;
     for(const auto& record:frame.equipmentCoins)
     {
@@ -985,7 +996,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(source==frame.sourceZombies.end()||GetNativeSourceZombieCarrier(source->data.kind)<0)return nullptr;
         return std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==id&&z.data==source->data.instanceToken;})?&source->data:nullptr;
     };
-    for(const auto& record:frame.zombieActions)if((record.data.sourceGold41||record.data.sourceGoldCurseRemaining41>0||record.data.sourceGoldCurseReward41||record.data.sourceSeaMarkRemaining41>0||record.data.poisonSource41||record.data.sourceUltiEmbered41||record.data.sourceEmberActive41||record.data.sourceIsSmall41)&&!sourceOwner41(record.id))return false;
+    for(const auto& record:frame.zombieActions)if((record.data.sourceGold41||record.data.sourceGoldCurseRemaining41>0||record.data.sourceGoldCurseReward41||record.data.sourceSeaMarkRemaining41>0||record.data.poisonSource41||record.data.sourceUltiEmbered41||record.data.sourceEmberActive41||record.data.sourceIsSmall41||record.data.garlicDoom41)&&!sourceOwner41(record.id))return false;
     for(const auto& record:frame.zombieActions)if(record.data.sourceSuperHypnoTransformAnchorAge41>=0){const auto* owner=sourceOwner41(record.id);if(!owner||owner->kind!=212)return false;}
     for (const auto& record : frame.garlicZombies)
     {
@@ -1129,6 +1140,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     }
     for(const auto& record:frame.projectiles)if(record.data.kind==91&&
         std::none_of(frame.worldRemainder269Shots.begin(),frame.worldRemainder269Shots.end(),[&](const auto& p){return p.id==record.id;}))return false;
+    if(frame.worldMiasmas41.size()>size_t(30+NativeFusionRowsForBackground(frame.background)))return false;
     for(const auto& record:frame.worldMiasmas41)
     {
         const auto& v=record.data;
@@ -1298,7 +1310,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     reader.F32(decoded.sourcePoints);reader.I32(decoded.extendedBoard313.ultimateCount);reader.I32(decoded.extendedBoard313.ultimateFootballDrownCount);reader.F32(decoded.extendedBoard313.punishTime);
     Vector(reader,decoded.bossZombies361,1024);FieldsBossRoom366(reader,decoded.bossRoom366);
     TravelFields369(reader,decoded.travelBuff369,decoded.travelBuffCooldown369);
-    Vector(reader,decoded.worldMiasmas41,6);
+    Vector(reader,decoded.worldMiasmas41,36);
     if (!reader.valid || metadata.Remaining() || decoded.epoch != expectedEpoch || !ValidateNativeSnapshotFrame(decoded, eligible)) return false;
     LawnNet::NetBuffer body;
     body.mData.assign(raw.begin()+metadataBytes,raw.end());

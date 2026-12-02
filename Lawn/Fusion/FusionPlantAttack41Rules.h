@@ -60,6 +60,7 @@ bool TryAddSourcePotSpeedLease41(SourcePlantAttack41State&,float value,int32_t n
 bool TryStepSourcePotSpeedLeases41(SourcePlantAttack41State&,float sourceDelta,int32_t nativeTick);
 bool TrySetSourceCherryFastShoot106_41(SourcePlantAttack41State&);
 bool TryStepSourceCherryFastShoot106_41(SourcePlantAttack41State&,float);
+bool TrySetSourceUltimateIce2Modifier52_41(SourcePlantAttack41State&,float value);
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
 bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State&);
 bool TrySetSourceImitateWheat18_41(SourcePlantAttack41State&,int32_t effectCount);

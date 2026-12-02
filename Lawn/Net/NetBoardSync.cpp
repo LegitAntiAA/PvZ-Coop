@@ -299,6 +299,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             if(!LawnFusion::TryCaptureNativePlantAbilityCooldown41(*data,
                 board->mPlants.DataArrayGetID(plant),plant->mStateCountdown,captured))return false;
             LawnFusion::CaptureNativeSourceUltimateIceTarget41(plant,captured);
+            LawnFusion::CaptureNativeSourceJalaPuffReferences41(plant,captured);
             if(LawnFusion::FusionUsesSource41Plant(captured.kind)){
                 captured.sourceSnapshotHealth41=(std::max)(0,plant->mPlantHealth);captured.sourceSnapshotMaximum41=plant->mPlantMaxHealth;
             }else captured.sourceSnapshotHealth41=captured.sourceSnapshotMaximum41=0;
@@ -667,7 +668,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
                 {NetBuffer r=scan;r.mReadPos=start+4;const float x=r.ReadF32Or(),y=r.ReadF32Or(),z=r.ReadF32Or(),shadow=r.ReadF32Or();const int order=r.ReadI32Or();const float rotation=r.ReadF32Or();const auto motion=r.ReadU8Or(),frameIndex=r.ReadU8Or(),flags=r.ReadU8Or();const float spin=r.ReadF32Or();
                  const int rows=LawnFusion::NativeFusionRowsForBackground(frame.background),row=scan.mData[start+3];
                  if(!LawnFusion::NativeMiasma41RawValid(rows,row,type,motion,x,y,z,shadow,rotation,spin,flags,order,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1))||
-                    !NetProjectileFrameIsSafe(type,frameIndex)||!LawnFusion::TryRegisterNativeMiasma41Row(row,rows,miasmaRows41))return false;}
+                    !NetProjectileFrameIsSafe(type,frameIndex)||(!cloud->data.mode&&!LawnFusion::TryRegisterNativeMiasma41Row(row,rows,miasmaRows41)))return false;}
                 const auto companion=std::find_if(frame.companions269.begin(),frame.companions269.end(),[=](const auto& c){return c.id==id;});
                 if(companion!=frame.companions269.end()&&(type!=PROJECTILE_PEA||scan.mData[start+28]!=MOTION_STAR))return false;
                 const auto beam=std::find_if(frame.worldBeams269.begin(),frame.worldBeams269.end(),[=](const auto& c){return c.id==id;});
@@ -787,7 +788,7 @@ bool NetPreflight313Resources(Board* board,const NetBuffer& body,const LawnFusio
     LawnFusion::FusionSourceDeathBudget319& out)
 {
     using namespace LawnFusion;
-    if(!frame.worldMiasmas41.empty()&&!EnsureNativeMiasma41Presentation(board))return false;
+    if(!frame.worldMiasmas41.empty()&&!EnsureNativeMiasma41Presentation(board,std::any_of(frame.worldMiasmas41.begin(),frame.worldMiasmas41.end(),[](const auto& cloud){return cloud.data.mode!=0;})))return false;
     if(!NetHas313(frame)){out={};return true;}
     if(!board||!board->mApp||board->mApp->mBoard!=board||!board->mTDPath.empty()||board->GetColumnCount()!=10||frame.background>BACKGROUND_6_BOSS)return false;
     std::vector<Native313Snapshot> mirrors;std::vector<Native313GhostRequest> requests;
@@ -3827,7 +3828,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
         for(const auto& record:aFusionFrame.worldRemainder269Aux)
             if(!LawnFusion::EnsureNativeWorldRemainder269Assets(this,record.data.family,record.data.type))
             {zombieVisualsReady=false;visualError="Source world auxiliary resource unavailable";break;}
-        if(!aFusionFrame.worldMiasmas41.empty()&&!LawnFusion::EnsureNativeMiasma41Presentation(this)){zombieVisualsReady=false;visualError="Source Miasma resource unavailable";}
+        if(!aFusionFrame.worldMiasmas41.empty()&&!LawnFusion::EnsureNativeMiasma41Presentation(this,std::any_of(aFusionFrame.worldMiasmas41.begin(),aFusionFrame.worldMiasmas41.end(),[](const auto& cloud){return cloud.data.mode!=0;}))){zombieVisualsReady=false;visualError="Source Miasma resource unavailable";}
 		if (!zombieVisualsReady || !LawnFusion::EnsureNativeVisuals(this,plantVisuals,projectileVisuals,&visualError))
 		{
 			NetTrace("native Fusion snapshot resources unavailable epoch=%u error=%s",context->epoch,visualError.c_str());

@@ -36,5 +36,6 @@ bool PlayNativeSourceAnimatedEffect313(Zombie*,uint16_t sourceEffect,float board
 // mind-control state/retire-count/target clearing and preserve the actual axis.
 // False must precede any state/item mutation; not stock StartMindControlled.
 bool ApplyNativeSourceMindControl313(Zombie*,int sourceControlLevel);
+bool ApplyNativeSourceBaseMindControl313(Zombie*,int sourceControlLevel);
 bool PrepareNativeSourceMindControl313(Board*,FusionSourceDeathBudget319& peak,std::string* error=nullptr);
 }

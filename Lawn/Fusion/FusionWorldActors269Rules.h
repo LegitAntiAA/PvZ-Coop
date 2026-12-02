@@ -21,10 +21,13 @@ bool TryAdjustFusionLaser269Energy(int before,int maximum,int cost,int& after,bo
 float FusionPrism269Alpha(int actualNativeAge);
 bool FusionPrism269Expired(int actualNativeAge);
 
-// Normal Miasma is a real AUX actor, not a Bullet enum or cosmetic lifetime.
+// Actual Miasma / Miasma2 share this real AUX owner and source clocks.
 struct NativeWorld269Miasma41State {
     uint32_t instanceToken=0;int ageTicks=0;
-    float pulseRemaining=1,lifeSeconds=0; // Start copies maxTimer1, NOT prefab0.
+    float pulseRemaining=1,lifeSeconds=0; // Start copies actual maxTimer1 / big .5, NOT prefab0.
+    uint8_t mode=0; // actual normal0, sniper1, sniper+big2.
+    float range=1,damageMultiplier=1; // Actual mutable fields; nearest gas grows both by .1f.
+    float directionX=0,directionY=0; // Actual normalized randomVector; raw AUX velocity is not serialized.
 };
 bool NativeWorld269Miasma41StateValid(const NativeWorld269Miasma41State&);
 int FusionMiasma41PlantWeight(uint16_t kind);

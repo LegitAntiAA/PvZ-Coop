@@ -98,10 +98,10 @@ struct NativeSourceEffects269::Impl
     std::string overlayNode75;
     std::set<std::tuple<uint16_t,float,float>> ordinary7Admissions41;
     std::set<std::tuple<uint16_t,float,float>> lobberAdmissions41;
-    struct MiasmaLease41 {uint32_t system=0;};
+    struct MiasmaLease41 {uint32_t system=0;uint16_t resource=0;};
     std::map<std::pair<uint32_t,uint32_t>,MiasmaLease41> miasmaLeases41;
     Board* miasmaBoard41=nullptr;uint32_t miasmaEpoch41=0;
-    std::set<std::pair<float,float>> miasmaAdmissions41;
+    std::set<std::tuple<uint16_t,float,float>> miasmaAdmissions41;
     TodParticleSystem* MiasmaSystem41(uint32_t uid) const
     {
         if(!uid||!app||!app->mEffectSystem||app->mEffectSystem->mParticleHolder!=holder||!holder)return nullptr;
@@ -300,9 +300,9 @@ TodParticleSystem* NativeSourceEffects269::Create(Board* board,uint16_t kind,flo
     const bool actor41=FindNativeActorParticle41(kind)&&mImpl->embedded&&mImpl->embedded->ActorResourceAdmitted41(kind);
     if(kind>=7600&&kind<=7999&&!actor41)return nullptr;
     const bool field=(kind==6000||kind==6001||FindNativeField41Particle(kind))&&mImpl->embedded&&mImpl->embedded->FieldResourceAdmitted277(kind);
-    if(kind==7200&&(!board||!mImpl->miasmaAdmissions41.contains({float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))})))return nullptr;
+    if((kind==7200||kind==7201)&&(!board||!mImpl->miasmaAdmissions41.contains({kind,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board))})))return nullptr;
     if((kind==6000||kind==6001||FindNativeField41Particle(kind))&&!field)return nullptr; // Only the exact field manifest can admit this family.
-    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||kind==7200||field||actor41||FindNativeNpc41Particle(kind))
+    if((kind>=2000&&kind<3000)||(kind>=5000&&kind<6000)||(kind>=7000&&kind<=7014)||(kind>=7100&&kind<=7105)||(kind==7200||kind==7201)||field||actor41||FindNativeNpc41Particle(kind))
     {
         // Binding preflight loaded this exact hashed resource already. AUX
         // resource paths belong to their manifest, not the plant-only folder.
@@ -511,32 +511,37 @@ TodParticleSystem* SpawnNativeOrdinary7Effect41(Board* board,uint16_t sourceKind
     return SpawnNativeSourceEffect269(board,binding->resourceKind,x,y,order,broadcast);
 }
 
-bool NativeSourceEffects269::EnsureMiasma41(Board* board,std::string& error)
+bool NativeSourceEffects269::EnsureMiasma41(Board* board,std::string& error,bool sniper)
 {
     try
     {
         if(!board||!board->mApp||board->mApp!=mImpl->app||board->mApp->mBoard!=board||!IsNativeFusionBoard(board)||
            !mImpl->holder||!mImpl->app->mEffectSystem||mImpl->app->mEffectSystem->mParticleHolder!=mImpl->holder)
             throw std::runtime_error("Miasma41 live Board/holder unavailable");
-        const auto key=std::make_tuple(uint16_t(7200),float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board)));
-        if(mImpl->miasmaAdmissions41.contains({std::get<1>(key),std::get<2>(key)})){error.clear();return true;}
+        const uint16_t resource=sniper?7201:7200;
+        const auto key=std::make_tuple(resource,float(kFusionBasePixelsX),float(GetNativeFusionPixelsY(board)));
+        if(mImpl->miasmaAdmissions41.contains(key)){error.clear();return true;}
         const auto folder=ResourceRoot()/"source41miasmas";
         std::ifstream input(folder/"manifest.json");if(!input)throw std::runtime_error("Miasma41 manifest missing");
         const Json manifest=Json::parse(input);const auto& rows=manifest.at("bindings");
-        if(manifest.at("schema")!=1||manifest.at("sourceVersion")!="4.1"||manifest.at("ownerDomain")!="worldMiasmas41"||rows.size()!=1)
+        if(manifest.at("schema")!=1||manifest.at("sourceVersion")!="4.1"||manifest.at("ownerDomain")!="worldMiasmas41"||rows.size()!=2)
             throw std::runtime_error("Miasma41 owner domain differs");
-        const auto& row=rows.front();
-        if(row.at("resourceKind")!=7200||row.at("sourcePrefab")!="Resources/Particle/Prefabs/Miasma.prefab"||
-           row.at("sourcePrefabSha256")!="3d0e3e2ebc87da9ffc14d3627f82b7d8a77074675951e7139e95ca5a568c072c"||
+        const auto at=std::find_if(rows.begin(),rows.end(),[&](const auto& row){return row.at("resourceKind")==resource;});
+        if(at==rows.end())throw std::runtime_error("Miasma41 resource binding missing");
+        const auto& row=*at;
+        const std::string effect=sniper?"7201/effect.json":"7200/effect.json",trs=sniper?"7201/source-trs.json":"7200/source-trs.json";
+        const char* prefab=sniper?"Resources/Particle/Prefabs/Miasma2.prefab":"Resources/Particle/Prefabs/Miasma.prefab";
+        const char* prefabSha=sniper?"bac66bd23779155957480a5669a0d37ce88d809b44433420f50933833d73cb0e":"3d0e3e2ebc87da9ffc14d3627f82b7d8a77074675951e7139e95ca5a568c072c";
+        const char* effectSha=sniper?"17eccfc37856913a63ad71f8611a751ae3d71b2e8c5e6f3c9d4713f4f71290a0":"0ee32fd27383eca976b50b8c45300961ac12619be5770b114abec2303e130c56";
+        const char* trsSha=sniper?"1c7859e8e5d6f9855cd9be37fbdcb3a94bb182c7da32e42f2251935b79a0000f":"bc07d2d0cb050c57817b594f97ce6b4449b9fe8249cc38fc41aae974128bbae8";
+        if(row.at("sourcePrefab")!=prefab||row.at("sourcePrefabSha256")!=prefabSha||
            row.at("sourceParticleFileId")!=198243736805655561LL||row.at("sourceRendererFileId")!=199061268324235159LL||
-           row.at("sourceNode")!="Fume_fire"||row.at("effect")!="7200/effect.json"||row.at("completeSourceTrs")!="7200/source-trs.json"||
-           row.at("effectSha256")!="0ee32fd27383eca976b50b8c45300961ac12619be5770b114abec2303e130c56"||
-           row.at("completeSourceTrsSha256")!="bc07d2d0cb050c57817b594f97ce6b4449b9fe8249cc38fc41aae974128bbae8"||
-           Sha256(folder/"7200"/"effect.json")!=row.at("effectSha256").get<std::string>()||
-           Sha256(folder/"7200"/"source-trs.json")!=row.at("completeSourceTrsSha256").get<std::string>())
+           row.at("sourceNode")!="Fume_fire"||row.at("effect")!=effect||row.at("completeSourceTrs")!=trs||
+           row.at("effectSha256")!=effectSha||row.at("completeSourceTrsSha256")!=trsSha||
+           Sha256(folder/effect)!=effectSha||Sha256(folder/trs)!=trsSha)
             throw std::runtime_error("Miasma41 exact source/PS/TRS identity differs");
-        if(!WorldDefinition(board,7200,(folder/"7200"/"effect.json").string(),error))return false;
-        mImpl->miasmaAdmissions41.insert({std::get<1>(key),std::get<2>(key)});return true;
+        if(!WorldDefinition(board,resource,(folder/effect).string(),error))return false;
+        mImpl->miasmaAdmissions41.insert(key);return true;
     }
     catch(const std::exception& exception){error=exception.what();return false;}
 }
@@ -557,15 +562,18 @@ void NativeSourceEffects269::ReconcileMiasma41(Board* board)
         const float x=owner->mPosX+20,y=owner->mPosY+owner->mPosZ+20;
         if(!std::isfinite(x)||!std::isfinite(y))continue;
         const auto key=std::make_pair(uid,state.instanceToken);observed.insert(key);auto& lease=mImpl->miasmaLeases41[key];
+        const uint16_t resource=state.mode?7201:7200;
+        if(lease.resource!=resource)mImpl->KillMiasma41(lease);
         if(auto* system=mImpl->MiasmaSystem41(lease.system)){system->SystemMove(x,y);continue;}
-        lease.system=0;
+        lease.system=0;lease.resource=resource;
+        if(state.mode&&!EnsureMiasma41(board,error,true))continue;
         if(board->mPaused||board->mApp->mGameScene!=SCENE_PLAYING)continue;
         const int order=Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,owner->mRow,0);
-        if(auto* system=Create(board,7200,x,y,order))
+        if(auto* system=Create(board,resource,x,y,order))
         {
             lease.system=uint32_t(mImpl->holder->mParticleSystems.DataArrayGetID(system));
-            LawnNet::NetTrace("Fusion Miasma41 presentation birth role=%s id=%u localUID=%u token=%u resource=7200 system=%u ownerAge=%d phaseSeek=unsupported",
-                board->mApp->NetIsClient()?"client":"host",owner->mNetId,uid,state.instanceToken,lease.system,owner->mProjectileAge);
+            LawnNet::NetTrace("Fusion Miasma41 presentation birth role=%s id=%u localUID=%u token=%u resource=%u system=%u ownerAge=%d phaseSeek=unsupported",
+                board->mApp->NetIsClient()?"client":"host",owner->mNetId,uid,state.instanceToken,resource,lease.system,owner->mProjectileAge);
         }
     }
     for(auto it=mImpl->miasmaLeases41.begin();it!=mImpl->miasmaLeases41.end();)
@@ -578,10 +586,10 @@ void NativeSourceEffects269::RetireMiasma41(Projectile* owner)
     for(auto it=mImpl->miasmaLeases41.begin();it!=mImpl->miasmaLeases41.end();)
         if(it->first.first==uid){mImpl->KillMiasma41(it->second);it=mImpl->miasmaLeases41.erase(it);}else ++it;
 }
-bool EnsureNativeMiasma41Presentation(Board* board)
+bool EnsureNativeMiasma41Presentation(Board* board,bool sniper)
 {
     auto* cache=GetNativeSourceEffects269(board,true);std::string error;
-    const bool okay=cache&&cache->EnsureMiasma41(board,error)&&EnsureNativeSourceEffect269(board,57,&error);
+    const bool okay=cache&&cache->EnsureMiasma41(board,error)&&(!sniper||cache->EnsureMiasma41(board,error,true))&&EnsureNativeSourceEffect269(board,57,&error);
     if(!okay)LawnNet::NetTrace("Fusion Miasma41 presentation rejected error=%s",error.c_str());return okay;
 }
 void ReconcileNativeMiasma41Presentation(Board* board)

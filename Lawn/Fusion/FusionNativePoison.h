@@ -25,6 +25,9 @@ bool QueryNativePoison41Inputs(const Zombie*,FusionPoison41Inputs&);
 bool NativePoison41WorldSupported(const Board*);
 bool AddNativePoisonLevel41(Zombie*);
 bool SetNativePoison41(Zombie*,float sourceSeconds=10);
+// Actual nonvirtual DamagedByPoison, independent of the PoisonEffect pulse clock.
+bool CanDamageNativeSourcePoison41(Zombie*,float multiplier=1);
+bool DamageNativeSourcePoison41(Zombie*,float multiplier=1);
 // Capture before a callback, then continue on that same allocated recipient.
 // Native mDead is allowed after base Type11; a recycled/disposed UID is not.
 struct NativePoisonRecipient41

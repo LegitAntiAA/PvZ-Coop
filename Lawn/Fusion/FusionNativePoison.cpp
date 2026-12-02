@@ -169,6 +169,20 @@ bool SetNativePoison41(Zombie* z,float seconds)
     FusionPoison41State before,after;bool effect=false;if(!ReadPoison41(*d,before)||!TrySetFusionPoison41(before,seconds,v,after,effect))return false;
     CommitPoison41(*d,after);if(FusionPoison41RunsOnStart(before,effect))d->jalaedOnDeath=false;return true;
 }
+bool CanDamageNativeSourcePoison41(Zombie* z,float multiplier)
+{
+    if(!HostPoison41(z))return false;
+    FusionPoison41Inputs input;int raw=0;
+    return QueryNativePoison41Inputs(z,input)&&TryGetFusionPoison41Damage(GetNativePoisonLevel(z),multiplier,input.damageBoost52,raw)&&
+        CanApplyNativeSourceTypedDamage41(z,4,raw,-1,false);
+}
+bool DamageNativeSourcePoison41(Zombie* z,float multiplier)
+{
+    if(!CanDamageNativeSourcePoison41(z,multiplier))return false;
+    FusionPoison41Inputs input;int raw=0;
+    return QueryNativePoison41Inputs(z,input)&&TryGetFusionPoison41Damage(GetNativePoisonLevel(z),multiplier,input.damageBoost52,raw)&&
+        ApplyNativeSourceTypedDamage41(z,4,raw,-1,false);
+}
 bool CanSetNativePoison41(Zombie* z,float seconds)
 {
     if(!HostPoison41(z))return false;

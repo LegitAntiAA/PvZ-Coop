@@ -69,7 +69,7 @@ bool TryReadNativePlant41(const NativePlant41Key& key,NativePlant41Facts& out)
     if(Resolve(key)!=plant)return false;
     out=value;return true;
 }
-bool CaptureNativeSourcePlantListOrder41(Board* board,std::vector<NativePlant41Key>& out)
+bool CaptureNativeSourcePlantListOrder41(Board* board,std::vector<NativePlant41Key>& out,bool listedOnly)
 {
  if(!board||!Scope(board->mApp,board)||board->mApp->NetIsClient())return false;
  auto*context=GetNativeContext(board);if(!context||context->adventureTeardown)return false;
@@ -80,17 +80,40 @@ bool CaptureNativeSourcePlantListOrder41(Board* board,std::vector<NativePlant41K
  std::vector<NativePlant41Key> captured;
  for(auto uid:context->sourcePlantListOrder41){
   auto*p=board->mPlants.DataArrayTryToGet(uid);
-  if(!p||p->mDead||!p->mIsOnBoard||!NativeSourcePlantListed41(p))continue;
+  if(!p||p->mDead||(listedOnly&&(!p->mIsOnBoard||!NativeSourcePlantListed41(p))))continue;
   NativePlant41Key key;if(!TryBindNativePlant41(p,key)||key.fullUid!=uid||key.epoch!=epoch||key.lifetimeSerial!=serial)return false;
   captured.push_back(key);
  }
  out=std::move(captured);return true;
 }
+bool CaptureNativeSourcePlantGridCellOrder41(Board* board,int column,int row,std::vector<NativePlant41Key>& out)
+{
+ if(!board||!Scope(board->mApp,board)||board->mApp->NetIsClient()||!board->IsValidGridCell(column,row))return false;
+ auto*c=GetNativeContext(board);if(!c||c->adventureTeardown)return false;
+ const auto serial=GetNativeContextLifetimeSerial41(board);const auto epoch=c->epoch;
+ std::erase_if(c->sourceGridPlantOrder41,[&](uint32_t uid){auto*p=board->mPlants.DataArrayTryToGet(uid);return !p||p->mDead||!GetNativePlantData(p);});
+ std::vector<NativePlant41Key> keys;
+ for(auto uid:c->sourceGridPlantOrder41){
+  auto*p=board->mPlants.DataArrayTryToGet(uid);
+  if(!p||p->mDead||!p->mIsOnBoard||!NativeSourcePlantListed41(p)||p->mPlantCol!=column||p->mRow!=row)continue;
+  NativePlant41Key key;if(!TryBindNativePlant41(p,key)||key.fullUid!=uid||key.epoch!=epoch||key.lifetimeSerial!=serial)return false;keys.push_back(key);
+ }
+ out=std::move(keys);return true;
+}
+void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
+{
+ if(!p||p->mDead||!p->mApp||!Scope(p->mApp,p->mBoard)||p->mApp->NetIsClient()||
+    (p->mPlantCol==originalColumn&&p->mRow==originalRow))return;
+ auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p->mBoard);if(!d||!c||!FusionUsesSource41Plant(d->kind))return;
+ const auto uid=p->mBoard->mPlants.DataArrayGetID(p);if(!uid)return;
+ std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
+ if(d->kind==990)d->batchMode=1; // Actual OnMove -> one PlayerLoop yield -> UpdateShield.
+}
 void RemoveNativeSourcePlantListOrder41(Plant* p)
 {
  if(!p||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient())return;
  auto*context=GetNativeContext(p->mBoard);if(!context)return;
- const uint32_t uid=p->mBoard->mPlants.DataArrayGetID(p);std::erase(context->sourcePlantListOrder41,uid);
+ const uint32_t uid=p->mBoard->mPlants.DataArrayGetID(p);std::erase(context->sourcePlantListOrder41,uid);std::erase(context->sourceGridPlantOrder41,uid);
 }
 bool TrySetNativePlantTeam41(const NativePlant41Key& key,int sourceTeam)
 {

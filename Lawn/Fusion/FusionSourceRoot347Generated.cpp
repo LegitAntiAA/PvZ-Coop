@@ -74,8 +74,11 @@ static const Key eternal331_root2[]={{0.5833333,-13.399707,0.0,0.0},{1.0,-21.664
 static const Key eternal332_root1[]={{0.0,3.988604,0.0,-1.4871169},{2.0,1.0143702,-1.4871174,0.0}};
 static const Key eternal332_root4[]={{0.0,4.6585894,0.0,0.0},{0.8333333,4.6585894,0.0,0.0}};
 static const Key eternal332_root5[]={{0.0,4.6585894,0.0,0.0},{0.5,4.6585894,0.0,0.0}};
+static const Key bedrock132_root1[]={{0.0,2.386,0.0,-0.5539999},{0.5,2.109,-0.646,-0.646},{0.6666667,1.986,-0.7824377,-0.7824375},{1.2,1.545,-0.55968714,-0.55968714},{1.3333334,1.506,-0.36724988,-0.3672498},{1.8333334,1.285,-0.22100008,-0.22100008},{2.0,1.285,-0.37333336,-0.3733333},{2.75,0.725,-0.7466666,0.0}};
 double Sample(const Curve& c,double t){const auto* k=c.keys;if(t<=k[0].t)return k[0].x;for(unsigned i=1;i<c.count;++i){const auto& a=k[i-1];const auto& b=k[i];if(t<=b.t){if(t==b.t)return b.x;if(!std::isfinite(a.outSlope)||!std::isfinite(b.inSlope))return a.x;const double d=b.t-a.t,u=(t-a.t)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a.x+(u3-2*u2+u)*d*a.outSlope+(-2*u3+3*u2)*b.x+(u3-u2)*d*b.inSlope;}}return k[c.count-1].x;}
 bool CurveFor(uint16_t kind,uint8_t state,Curve& c){switch((unsigned(kind)<<8)|state){
+case 33793:c={bedrock132_root1,8,1.2,2.75,true};return true;
+
 case 84993:c={eternal332_root1,2,0.31941,2.0,true};return true;
 case 84996:c={eternal332_root4,2,0.31941,0.8333333,false};return true;
 case 84997:c={eternal332_root5,2,0.31941,0.5,true};return true;

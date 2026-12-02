@@ -1,6 +1,7 @@
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
 namespace LawnFusion { namespace {
+#include "FusionSourceBedRock132.inc"
 #include "FusionSourceEternal332.inc"
 #include "FusionSourceEternal331.inc"
 #include "FusionSourceEternal330.inc"
@@ -159,6 +160,7 @@ case 236:return &levitation236;
 case 330:return &eternal330;
 case 331:return &eternal331;
 case 332:return &eternal332;
+case 132:return &bedrock132;
 case 202:return &g202;
 case 204:return &g204;
 case 205:return &g205;

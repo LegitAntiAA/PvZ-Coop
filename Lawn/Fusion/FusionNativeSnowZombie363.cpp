@@ -33,7 +33,12 @@ bool UpdateNativeSnowZombie363Attribute(Zombie* z)
  auto it=c->nextZombies343.find(UID(z));if(it==c->nextZombies343.end()||!it->second.initialized||it->second.failed)return false;auto& ai=it->second;
  if(ai.attributeTick==z->mBoard->mMainCounter)return true;ai.attributeTick=z->mBoard->mMainCounter;
  if(Kind(z)!=47||ai.attributeCountdown<=0)return true;ai.attributeCountdown-=.01f;if(ai.attributeCountdown>0)return true;
- ai.attributeCountdown=0;auto* state=EditNativeExtendedZombie313(z);float oldX=0,oldY=0,newX=0,newY=0;
+ ai.attributeCountdown=0;return TurnNativeSourceSnowZombie41(z);
+}
+bool TurnNativeSourceSnowZombie41(Zombie*z)
+{
+ if(!z||z->mDead||z->mNetGhost||z->mApp->NetIsClient()||!IsNativeSourceWorld313(z->mBoard)||(Kind(z)!=47&&Kind(z)!=132))return false;
+ auto* state=EditNativeExtendedZombie313(z);float oldX=0,oldY=0,newX=0,newY=0;
  if(!state||!GetNativeSourceZombie269NodePoint(z,"",oldX,oldY))return false;
  const bool previous=state->rootFlip;state->rootFlip=true;
  if(!GetNativeSourceZombie269NodePoint(z,"",newX,newY)||!std::isfinite(newX+newY)){state->rootFlip=previous;return false;}

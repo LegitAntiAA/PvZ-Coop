@@ -13,6 +13,7 @@ inline bool SourceDamage41MutableFactsValid(const SourceDamage41MutableFacts& s)
 struct SourceDamage41Inputs {
     SourceDamage41WorldProfile profile=SourceDamage41WorldProfile::Unbound;
     bool mindControlled=false,fix=false,calculatorIdentity=true,fragile=false,jala=false,ember=false,ultiEmbered=false;
+    bool allowControlledZeroMaximum=false; // Local source override admission; no canonical state or wire.
     bool advancedJala9=false,ultimateHalfProtection=false,advanced1007=false,controlledReduction1000=false;
     bool travel=false,travel10005Protected=false,travel10006=false,travel10039=false;
     int fromType=-1,travelChosenPlant=-1,travelRank=0,difficulty=2;
@@ -26,7 +27,8 @@ inline bool SourceDamage41InputsValid(const SourceDamage41Inputs& s)
     if(s.profile==SourceDamage41WorldProfile::Unbound||unsigned(s.profile)>2||s.difficulty<0||s.difficulty>5)return false;
     const float values[]={s.takeMultiplier,s.fragileValue,s.armor,s.criticalRoll,s.jalaPlayerBonus,s.criticalChance,s.criticalDamageBonus,s.playerDamageBonus,s.plantDamageBonus,s.armorPenetration,s.boardDamageMultiplier};
     for(float v:values)if(!std::isfinite(v))return false;
-    if(s.criticalRoll<0||s.criticalRoll>1||s.maximumHealth<1||s.maximumHealth>(std::numeric_limits<int>::max)()||
+    if(s.allowControlledZeroMaximum&&(!s.mindControlled||s.maximumHealth!=0))return false;
+    if(s.criticalRoll<0||s.criticalRoll>1||s.maximumHealth<0||(s.maximumHealth==0&&!s.allowControlledZeroMaximum)||s.maximumHealth>(std::numeric_limits<int>::max)()||
        s.firstMaximum<0||s.firstMaximum>(std::numeric_limits<int>::max)()||
        s.health<-(int64_t((std::numeric_limits<int>::max)()))||s.health>(std::numeric_limits<int>::max)()||
        s.firstHealth<-(int64_t((std::numeric_limits<int>::max)()))||s.firstHealth>(std::numeric_limits<int>::max)())return false;

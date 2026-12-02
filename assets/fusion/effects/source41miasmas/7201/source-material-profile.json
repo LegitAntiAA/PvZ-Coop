@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "sourceKind": 7201,
+      "sourcePrefab": "Resources/Particle/Prefabs/Miasma2.prefab",
+      "sourcePrefabSha256": "bac66bd23779155957480a5669a0d37ce88d809b44433420f50933833d73cb0e",
+      "sourceComponentIds": [
+        198243736805655561
+      ],
+      "sourceRendererFileId": 199061268324235159,
+      "serializedParticleSha256": "bc899f9603406310dac26f200d04a987f4ce582d634878eddf04ad9e59560c3e",
+      "serializedRendererSha256": "2bbd0b3f090274b669e238d26565f19bb34c4e8f5e96c81d3a7a9cda20e5b7be",
+      "ownerDomain": "worldMiasmas41",
+      "ownerName": "sniperMiasma",
+      "ownerNode": "Fume_fire",
+      "materialSource": "Resources/shaders/Gray.mat",
+      "materialSha256": "12ea9ed73c68bd8cde112274a7e536840d105720d9fb7b7856fe5aff8b66b455",
+      "shaderGuid": "d260ed6423210714cb8a5c5952faa42a",
+      "shaderSha256": "f5a9ba3ba9cb67b8bd627e6d81f3f00c082b56000292763333871abc7cd4640e",
+      "oldShaderGuid": "9b96bf551cb095c48a0cf08916b3d634",
+      "normalizedMaterialSha256": "39fd3765da8689ecf7340c78333c30ea01dabb66859d67cf3d9e2cc29e5ff063",
+      "mainTextureGuid": "6084b58bbf745604781708d658f8a51d",
+      "mainTexture": "Resources/plants/peashooter/PeaShooter.png",
+      "mainTextureSha256": "8ace702f8a4d0d59cccfdd961596c6a3290c64ef324fa1bfc2b97015f5d32ad2"
+    }
+  ]
+}

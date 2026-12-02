@@ -50,6 +50,9 @@
 #include "FusionNativeHostileProjectile.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeSnowGun363.h"
+#include "FusionNativeSnowZombie363.h"
+#include "FusionSourceHealthScale41Rules.h"
+#include <bit>
 #include "FusionSourceSquash41Rules.h"
 #include "FusionMiasmaCollision41.h"
 #include "FusionGeneratedKernel41Rules.h"
@@ -129,6 +132,7 @@ bool Births(Zombie* z,int level)
 #include "FusionNativeEternal41.inc"
 #include "FusionNativeEternal331.inc"
 #include "FusionNativeEternal332.inc"
+#include "FusionNativeBedRock132.inc"
 int NativeUltimateFootballDrownCount343(const Board* b)
 {const auto* c=GetNativeContext(b);return c&&IsNativeSourceWorld313(b)?c->extendedBoard313.ultimateFootballDrownCount:0;}
 bool CommitNativeExtended347Factory(Zombie* z)
@@ -143,6 +147,7 @@ bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
 {
  if(!IsNativeSourceWorld313(b)||!FusionExtendedZombie347Kind(kind))return false;
  if(kind==50&&(!EnsureNativeSnowBall363Resources(b,e)||!LawnNet::NetSourceSound284Ready(b->mApp,131)||!LawnNet::NetSourceSound284Ready(b->mApp,5)||!LawnNet::NetSourceSound284Ready(b->mApp,6)))return false;
+ if(kind==132)for(uint16_t card:{245,256})if(!EnsureNativePortraitVisuals(b,card)||GetNativeSeedForPlant(card)==SEED_NONE)return false;
  if(kind==332&&(!EnsureNativeNpc41Effect(b,11,e)||!LawnNet::NetSourceSound284Ready(b->mApp,42)||!LawnNet::NetSourceSound284Ready(b->mApp,129)||!LawnNet::NetSourceSound284Ready(b->mApp,130)))return false;
  if(kind==331&&!LawnNet::NetSourceSound284Ready(b->mApp,42))return false;
  if(FusionEternal41Kind(kind)&&(!EnsureNativeSourceEffect269(b,36,e)||!LawnNet::NetSourceSound284Ready(b->mApp,40)))return false;
@@ -155,6 +160,7 @@ bool EnsureNativeExtended347Resources(Board* b,uint16_t kind,std::string* e)
  if(!EnsureNativeSourceZombieVisuals(b,kind,e)||!CanQueryNativeSourceZombieRoot273(b,kind))return false;
  for(auto child:FusionExtended347Dependencies(kind))
  {if(FusionExtendedZombie347Kind(child)){if(!EnsureNativeExtended347Resources(b,child,e))return false;}else if(!EnsureNativeSourceZombieClosure280(b,std::span(&child,1),e))return false;}
+ if(kind==132)for(uint16_t sound:{5,6,8,9})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
  if(kind==262)for(uint16_t sound:{129,130})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return Reject("Snow262 bite sound unavailable",e);
  for(uint16_t sound:{3,4,43,53,74,76,90,91})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return Reject("347 genuine source sound unavailable",e);
  if((kind==205||kind==206||kind==221)&&!ReadyEffect(b,34,e))return false;
@@ -182,6 +188,7 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
  if(op==NativeExtended347Operation::Throw&&(kind==205||kind==220))
  {const uint16_t child=kind==205?206:204;if(!GetNativeSourceZombieBirthBudget319(z->mBoard,std::span(&child,1),peak,e))return false;}
  if(op==NativeExtended347Operation::Throw&&(FusionFootballDrown41Kind(kind)||kind==218||kind==206||kind==221))++peak.projectiles;
+ if(op==NativeExtended347Operation::Death&&kind==132){float x=0,y=0;if(!NativeSourcePoint313(z,"Shadow",x,y))return false;if(int((x+5.6f)/1.35f)<=z->mBoard->GetColumnCount()){if(!CanCreateNativeDroppedCard269(z->mBoard,245,0)||!CanCreateNativeDroppedCard269(z->mBoard,256,0))return false;++peak.coins;}}
  if(op==NativeExtended347Operation::Death&&kind==68){const uint16_t child[]={37};if(!GetNativeSourceZombieBirthBudget319(z->mBoard,child,peak,e))return false;}
  if(op==NativeExtended347Operation::Death&&(kind==210||kind==219))
  {if(!CanCreateNativeEquipment(z->mBoard,FusionEquipmentType::SuperMachine))return false;++peak.coins;}
@@ -197,6 +204,7 @@ bool PreflightNativeExtended347(Zombie* z,NativeExtended347Operation op,std::str
 bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  const auto kind=Kind(z);if(!Host(z))return false;
+ if(kind==132){s.attributeCountdown=h.randomFloat(z->mBoard,13.22f,22.68f);s.attackDamage=50;return true;}
  if(kind==332){s.attributeCountdown=h.randomFloat(z->mBoard,4.4f,7.54f);auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;return true;}
  if(kind==331){s.attributeCountdown=h.randomFloat(z->mBoard,4.4f,7.54f);auto&next=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];next={};next.initialized=true;return true;}
  if(kind==330)return true;
@@ -235,10 +243,11 @@ bool ApplyNativeExtended347Charred(Zombie* z,int raw,bool fix)
  return !Host(z)||ApplyNativeSourceTypedDamage313(z,10,raw,fix);
 }
 int NativeExtended347AttackDamage(const Zombie* z,int fallback)
-{const auto* s=GetNativeExtendedZombie313(z);return Kind(z)==220&&s&&s->attackDamage>=200?s->attackDamage:fallback;}
+{const auto* s=GetNativeExtendedZombie313(z);if(Kind(z)==132&&s)return s->attackDamage;return Kind(z)==220&&s&&s->attackDamage>=200?s->attackDamage:fallback;}
 bool UpdateNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s,const NativeExtendedZombie313Hooks& h)
 {
  if(!Host(z)||z->mDead)return false;const auto kind=Kind(z);Owner owner(z);
+ if(kind==132)return UpdateBedRock13241(z,s);
  if(kind==332)return UpdateEternal33241(z,s,h);
  if(kind==331)return UpdateEternal33141(z,s,h);
  if(kind==330)return true; // Base Zombie update, contact, graph and body are the source contract.
@@ -414,6 +423,7 @@ bool BeforeRetireNativeExtended347(Zombie* z,int,const NativeExtendedZombie313Ho
  if(!Host(z)||!PreflightNativeExtended347(z,NativeExtended347Operation::Death))return false;const auto kind=Kind(z);auto* s=EditNativeExtendedZombie313(z);if(!s)return false;
  float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return false;
  if(FusionLoonNut41Kind(kind)){h.sound(z,43,.5f);return true;} // Actual DieEvent has no Machine items/Imps; source54 is cosmetic.
+ if(kind==132)return BedRock132Death41(z,h);
  if(FusionEternal41Kind(kind)){h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shake);return true;}
  if(kind==68)return ChickenImp68Death41(z);
  if(kind==239)return WaterJackboxDeath41(z);
@@ -431,7 +441,7 @@ bool DispatchNativeExtended347Event(Zombie* z,FusionSourceGraph313Event event,in
 {
  if(!Host(z))return false;auto* s=EditNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed)return false;
  const auto kind=Kind(z);Owner owner(z);
- if((kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
+ if((kind==132||kind==50||FusionDirectBodySmall41Kind(kind)||FusionPatrolDolphin41Kind(kind))&&event==FusionSourceGraph313Event::FallSound){const int sound=h.randomInt(z->mBoard,5,7);if(sound<5||sound>=7)return false;h.sound(z,uint16_t(sound),.5f);return true;}
  if(kind==332&&event==FusionSourceGraph313Event::EternalEnterMoving41)return Eternal332Enter41(z);
  if(kind==331&&(event==FusionSourceGraph313Event::StartQuickMove||event==FusionSourceGraph313Event::QuickMoveOver))return Eternal331Event41(z,event);
  if(FusionEternal41Kind(kind)&&event==FusionSourceGraph313Event::Destroy)return DestroyEternal41(z);

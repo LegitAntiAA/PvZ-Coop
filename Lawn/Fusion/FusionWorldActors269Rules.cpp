@@ -62,7 +62,13 @@ bool NativeWorld269BeamStateValid(const NativeWorld269BeamState& s)
 
 
 bool NativeWorld269Miasma41StateValid(const NativeWorld269Miasma41State& s)
-{return s.instanceToken&&s.ageTicks>=0&&std::isfinite(s.pulseRemaining)&&s.pulseRemaining>=0&&s.pulseRemaining<=1&&std::isfinite(s.lifeSeconds)&&s.lifeSeconds>=0&&s.lifeSeconds<=6;}
+{
+    const float length=s.directionX*s.directionX+s.directionY*s.directionY;
+    return s.instanceToken&&s.ageTicks>=0&&s.mode<=2&&std::isfinite(s.pulseRemaining)&&s.pulseRemaining>=0&&s.pulseRemaining<=(s.mode==2?.5f:1.f)&&
+        std::isfinite(s.lifeSeconds)&&s.lifeSeconds>=0&&s.lifeSeconds<=(s.mode?15.f:6.f)&&
+        std::isfinite(s.range)&&s.range>=(s.mode==2?2.f:1.f)&&std::isfinite(s.damageMultiplier)&&s.damageMultiplier>=1&&
+        std::isfinite(s.directionX)&&std::isfinite(s.directionY)&&(s.mode?(length==0||std::abs(length-1.f)<=.00001f):(s.directionX==0&&s.directionY==0));
+}
 int FusionMiasma41PlantWeight(uint16_t k)
 {switch(k){case 1385:return 1;case 1386:return 2;case 1387:case 1328:return 3;case 1388:return 4;default:return 0;}}
 bool FusionMiasma41StatusAllowed(int status)
@@ -74,13 +80,13 @@ bool FusionMiasma41StatusAllowed(int status)
 bool TryBeginFusionMiasma41Step(const NativeWorld269Miasma41State& before,float delta,bool playing,NativeWorld269Miasma41State& out,bool& pulse)
 {
     if(!NativeWorld269Miasma41StateValid(before)||!std::isfinite(delta)||delta<0)return false;
-    auto s=before;bool due=false;if(playing){s.pulseRemaining-=delta;if(s.pulseRemaining<=0){s.pulseRemaining=1;due=true;}}
+    auto s=before;bool due=false;if(playing){s.pulseRemaining-=delta;if(s.pulseRemaining<=0){s.pulseRemaining=s.mode==2?.5f:1.f;due=true;}}
     out=s;pulse=due;return true;
 }
 bool TryFinishFusionMiasma41Step(const NativeWorld269Miasma41State& before,float delta,bool playing,bool blocked,NativeWorld269Miasma41State& out,bool& retire)
 {
     if(!NativeWorld269Miasma41StateValid(before)||!std::isfinite(delta)||delta<0)return false;
-    auto s=before;bool die=false;if(playing&&!blocked){s.lifeSeconds+=delta;if(!std::isfinite(s.lifeSeconds))return false;die=s.lifeSeconds>6;}
+    auto s=before;bool die=false;if(playing&&!blocked){s.lifeSeconds+=delta;if(!std::isfinite(s.lifeSeconds))return false;die=s.lifeSeconds>(s.mode?15.f:6.f);}
     out=s;retire=die;return true;
 }
 

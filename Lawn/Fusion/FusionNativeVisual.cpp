@@ -304,6 +304,10 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1329,"plant-source41-1329","portrait-source41-1329"},
+PlantPackage{990,"plant-source41-990","portrait-source41-990"},
+PlantPackage{1448,"plant-source41-1448","portrait-source41-1448"},
+PlantPackage{995,"plant-source41-995","portrait-source41-995"},
 PlantPackage{1450,"plant-source41-1450","portrait-source41-1450"},
 PlantPackage{1449,"plant-source41-1449","portrait-source41-1449"},
 PlantPackage{1365,"plant-source41-1365","portrait-source41-1365"},
@@ -2212,6 +2216,8 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
         if(needs.projectiles.contains(177))
         {stage="source177 impact/Miasma: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard))throw std::runtime_error(error.empty()?"source177 Miasma resource unavailable":error);}
+        if(needs.plants.contains(1329)&&FusionUsesSource41Plant(1329))
+        {stage="source1329 impact/Miasma2: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,57,&error)||!EnsureNativeMiasma41Presentation(mImpl->app->mBoard,true))throw std::runtime_error(error.empty()?"source1329 Miasma2 resource unavailable":error);}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind))
         {
             uint16_t source=0;

@@ -4,6 +4,7 @@
 #include "FusionNativeEquipment268.h"
 #include "FusionNativeExtras268.h"
 #include "FusionNativeCannon268.h"
+#include "FusionNativeReactive41.h"
 #include "FusionNativeGlove.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeRemainingLeaves269.h"
@@ -23,6 +24,8 @@ namespace LawnFusion
 {
 namespace
 {
+bool CanSelectSourceOrCannon268(const Plant*p)
+{return CanSelectNativeSourceJalaPuff41(p)||CanAimNativeCannon268(p);}
 bool Current(Board* b){return b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b);}
 bool Host(Board* b){return Current(b)&&!b->mApp->NetIsClient();}
 int LocalSlot(Board* b){return b->mApp->NetActive()&&b->mApp->mNetManager?b->mApp->mNetManager->GetMySlot():0;}
@@ -158,7 +161,7 @@ void SyncNativeTools268Cursors(Board* b)
     // target selection. The real local Plant generation is the only anchor.
     auto* cursor=b->mCursorObject;if(!cursor||cursor->mCobCannonPlantID==PLANTID_NULL)return;
     auto* p=b->mPlants.DataArrayTryToGet(cursor->mCobCannonPlantID);
-    if(!GetNativeEquipmentClaimedBy(b,LocalSlot(b))&&!GetNativeFertilize269ClaimedBy(b,LocalSlot(b))&&LocalPlant(b,p,LocalSlot(b))&&CanAimNativeCannon268(p))
+    if(!GetNativeEquipmentClaimedBy(b,LocalSlot(b))&&!GetNativeFertilize269ClaimedBy(b,LocalSlot(b))&&LocalPlant(b,p,LocalSlot(b))&&CanSelectSourceOrCannon268(p))
     {cursor->mCursorType=CURSOR_TYPE_COBCANNON_TARGET;cursor->mType=cursor->mImitaterType=SEED_NONE;cursor->mSeedBankIndex=-1;}
     else {cursor->mCobCannonPlantID=PLANTID_NULL;if(cursor->mCursorType==CURSOR_TYPE_COBCANNON_TARGET)Reset(cursor);}
 }
@@ -180,8 +183,9 @@ bool HandleNativeTools268Command(Board* b,int slot,const FusionCommand& command)
     {
         auto* p=ResolvePlant(b,command.sourceId,command.sourceToken);
         if(!Playing(b,slot)||GetNativeEquipmentClaimedBy(b,slot)||GetNativeFertilize269ClaimedBy(b,slot)||context->gloveHolds[slot].plantId||
-            !AllowedPlant(b,p,slot)||!CanAimNativeCannon268(p))return false;
-        if(!CommitAimNativeCannon268(p,command.boardTargetX,command.boardTargetY))return false;
+            !AllowedPlant(b,p,slot)||!CanSelectSourceOrCannon268(p))return false;
+        if(IsNativeSourceJalaPuff41(p)){if(!CommitNativeSourceJalaPuffTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
+        else if(!CommitAimNativeCannon268(p,command.boardTargetX,command.boardTargetY))return false;
         Reset(Cursor(b,slot));return true;
     }
     auto* heldFert=GetNativeFertilize269ClaimedBy(b,slot);auto* fert=ResolveFertilize(b,command.sourceId,command.sourceToken);
@@ -286,7 +290,7 @@ bool HandleNativeTools268Pointer(Board* b,int button,int x,int y)
     {
         if(button<0){b->ClearCursor();return true;}
         auto* p=b->mPlants.DataArrayTryToGet(cursor->mCobCannonPlantID);const auto* d=GetNativePlantData(p);
-        if(!LocalPlant(b,p,slot)||!CanAimNativeCannon268(p)||!d){b->ClearCursor();return true;}
+        if(!LocalPlant(b,p,slot)||!CanSelectSourceOrCannon268(p)||!d){b->ClearCursor();return true;}
         if(!b->IsValidGridCell(b->PixelToGridX(x,y),b->PixelToGridY(x,y)))return true;
         FusionCommand command;command.action=FusionCommandKind::CannonAim;command.sourceId=p->mNetId;command.sourceToken=d->instanceToken;
         command.boardTargetX=int16_t(x);command.boardTargetY=int16_t(y);
@@ -310,8 +314,8 @@ bool HandleNativeTools268Pointer(Board* b,int button,int x,int y)
         b->ClearCursor();b->mApp->SubmitNativeFusionCommand(command);return true;
     }
     if(cursor->mCursorType!=CURSOR_TYPE_NORMAL)return false;
-    Plant* p=b->ToolHitTest(x,y);const auto* d=GetNativePlantData(p);if(!p||!IsNativeCannon268(p))return false;
-    if(LocalPlant(b,p,slot)&&CanAimNativeCannon268(p)&&d&&!GetNativeContext(b)->gloveHolds[slot].plantId)
+    Plant* p=b->ToolHitTest(x,y);const auto* d=GetNativePlantData(p);if(!p||(!IsNativeCannon268(p)&&!IsNativeSourceJalaPuff41(p)))return false;
+    if(LocalPlant(b,p,slot)&&CanSelectSourceOrCannon268(p)&&d&&!GetNativeContext(b)->gloveHolds[slot].plantId)
     {b->ClearCursor();cursor->mCobCannonPlantID=static_cast<PlantID>(b->mPlants.DataArrayGetID(p));cursor->mCursorType=CURSOR_TYPE_COBCANNON_TARGET;}
     return true;
 }

@@ -3,6 +3,12 @@
 class Plant;class Board;class Zombie;class GridItem;
 namespace LawnFusion {
 struct NativePlantData;
+bool IsNativeSourceJalaPuff41(const Plant*);
+bool CanSelectNativeSourceJalaPuff41(const Plant*);
+bool CommitNativeSourceJalaPuffTarget41(Plant*,int boardX,int boardY);
+bool TryNativeSourceJalaPuffRescue41(Plant*);
+void CaptureNativeSourceJalaPuffReferences41(const Plant*,NativePlantData&);
+void NativeSourceUltimateIce2Damage41(Zombie*,int sourceReport);
 void CaptureNativeSourceUltimateIceTarget41(const Plant*,NativePlantData&);
 void InitializeNativeSourceCrater41(GridItem*,float x,float y);
 bool SetNativeSourceCraterEmbered41(Board*,int column,int row,bool value=true);

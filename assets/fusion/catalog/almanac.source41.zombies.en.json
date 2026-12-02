@@ -1571,6 +1571,14 @@
       "info": "A wraith that phases through plants and strikes with imperial wrath.\n\n<color=black>Damage: </color><color=#4B0082>300/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> On the right side of the lawn, every 4-8 seconds, phases through up to 4 tiles ignoring plants, reaching as far into the row as possible and dealing damage along the way. If no bypassable plants are present, dashes forward 1 tile instead.\n<color=black>•</color> On the left side, attempting to phase disables this skill.\n<color=black>•</color> When killed by damage, deals 500 damage to all plants in a 3×3 area.</color>",
       "cost": "",
       "sourceFieldsSha256": "ebf2adc0716d777e2ae1d1f52159bfcf2aed48e7cf8a803abed77e8d5b0f85c5"
+    },
+    {
+      "id": 132,
+      "name": "Bedrock Tall-nut Yeti",
+      "introduce": "<align=left><color=black>Bedrock Tall-nut Yeti deeply regrets his curiosity back then. He only put this Tall-Nut on his head for fun, but it became impossible to remove. Now he can only see the world through the Tall-Nut forever. As if that wasn't bad enough, this Tall-Nut's eyes are closed.</color>",
+      "info": "Wanders across the battlefield with absolute defense, leaving behind a gift when it departs.\n\n<color=black>Toughness: </color><color=#4B0082>160000</color>\n<color=black>Traits: </color><color=#4B0082>Immune to damage. Runs away after being on the field for a period of time, and immediately flees on reaching the left half of the lawn. When hypnotized, damage ×10, health is reduced to 1%, and loses invincibility. Upon death, has a 75% chance to drop a Plant Giftbox; otherwise drops an Imitater.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "c4e9f7c7d8167ffdcff246e630dd9d5103b040618cde84e832471b9a4e959adf"
     }
   ]
 }

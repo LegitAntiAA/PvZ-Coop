@@ -7,7 +7,7 @@ namespace LawnFusion
 namespace
 {
 using Phase=SourceAttackPhase41;
-bool Mutable(SourcePlantAttack41Policy p){return p==SourcePlantAttack41Policy::GatlingDoom930||p==SourcePlantAttack41Policy::PeaScaredy1425;}
+bool Mutable(SourcePlantAttack41Policy p){return p==SourcePlantAttack41Policy::DamageOnly||p==SourcePlantAttack41Policy::GatlingDoom930||p==SourcePlantAttack41Policy::PeaScaredy1425;}
 const FusionSourceGraph313State* State(Phase p)
 {
     // Exact exported controller durations; no global graph or source enum alias.
@@ -19,8 +19,12 @@ const FusionSourceGraph313State* State(Phase p)
         {"scaredgrow","scaredgrow",1.0166667f,1,false,1,false,nullptr,0,nullptr,0,-1}};
     return unsigned(p)<5?&states[unsigned(p)]:nullptr;
 }
-bool PhaseAllowed(SourcePlantAttack41Policy p,Phase q){return State(q)&&(p==SourcePlantAttack41Policy::PeaScaredy1425||q==Phase::Idle||q==Phase::Shoot);}
-float Rate(const SourcePlantAttack41State& s,Phase p,float speed){return p==Phase::Shoot?(s.shootSpeedWritten?s.shootSpeed:1.f):speed;}
+// A ready DamageOnly timeline is actual1448; the native per-kind validator owns
+// this binding. Other DamageOnly actors keep the existing fresh-neutral timeline.
+bool Scaredy(SourcePlantAttack41Policy p){return p==SourcePlantAttack41Policy::PeaScaredy1425||p==SourcePlantAttack41Policy::DamageOnly;}
+bool PhaseAllowed(SourcePlantAttack41Policy p,Phase q){return State(q)&&(Scaredy(p)||q==Phase::Idle||q==Phase::Shoot);}
+float ShootFade(SourcePlantAttack41Policy p){return p==SourcePlantAttack41Policy::DamageOnly?.25f:p==SourcePlantAttack41Policy::PeaScaredy1425?.05f:.1f;}
+float Rate(const SourcePlantAttack41State& s,Phase p,float speed){return p==Phase::Shoot&&s.policy!=SourcePlantAttack41Policy::DamageOnly?(s.shootSpeedWritten?s.shootSpeed:1.f):speed;}
 void ClearFade(SourceAttackTimeline41& t)
 {t.blending=false;t.outgoing=Phase::Idle;t.outgoingLoops=0;t.outgoingSeconds=t.fadeElapsed=t.fadeDuration=0;}
 void Enter(SourceAttackTimeline41& t,Phase p,float fade)
@@ -36,8 +40,8 @@ bool Immediate(SourcePlantAttack41State& s)
     switch(t.phase)
     {
     case Phase::Idle:
-        if(s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&t.nearZombie){Enter(t,Phase::Scared,.25f);return true;}
-        if(t.shootQueued){Enter(t,Phase::Shoot,s.policy==SourcePlantAttack41Policy::PeaScaredy1425?.05f:.1f);return true;}break;
+        if(Scaredy(s.policy)&&t.nearZombie){Enter(t,Phase::Scared,.25f);return true;}
+        if(t.shootQueued){Enter(t,Phase::Shoot,ShootFade(s.policy));return true;}break;
     case Phase::Shoot:if(t.seconds>=.5f){Enter(t,Phase::Idle,0);return true;}break;
     case Phase::Scared:if(t.seconds>=.75f){Enter(t,Phase::ScaredIdle,.25f);return true;}break;
     case Phase::ScaredIdle:if(!t.nearZombie){Enter(t,Phase::ScaredGrow,.25f);return true;}break;
@@ -56,8 +60,8 @@ bool SourceAttackTimeline41Valid(SourcePlantAttack41Policy p,const SourceAttackT
     if(!PhaseAllowed(p,t.outgoing)||!FusionSourceGraph313CursorValid(*State(t.outgoing),{t.outgoingLoops,t.outgoingSeconds})||
        !std::isfinite(t.fadeElapsed)||t.fadeElapsed<0||t.fadeElapsed>=t.fadeDuration)return false;
     float expected=0;
-    if(t.outgoing==Phase::Idle&&t.phase==Phase::Shoot)expected=p==SourcePlantAttack41Policy::PeaScaredy1425?.05f:.1f;
-    if(p==SourcePlantAttack41Policy::PeaScaredy1425&&
+    if(t.outgoing==Phase::Idle&&t.phase==Phase::Shoot)expected=ShootFade(p);
+    if(Scaredy(p)&&
        ((t.outgoing==Phase::Idle&&t.phase==Phase::Scared)||(t.outgoing==Phase::Scared&&t.phase==Phase::ScaredIdle)||
         (t.outgoing==Phase::ScaredIdle&&t.phase==Phase::ScaredGrow)||(t.outgoing==Phase::ScaredGrow&&t.phase==Phase::Idle)))expected=.25f;
     return expected>0&&t.fadeDuration==expected;
@@ -130,7 +134,7 @@ bool TryGetSourceAttackTimelinePose41(const SourcePlantAttack41State& s,float sp
 {
     if(!SourcePlantAttack41StateValid(s)||!s.timeline.ready||!std::isfinite(speed)||speed<=0)return false;
     const auto& t=s.timeline;SourceAttackTimelinePose41 pose;
-    const auto seconds=[&](Phase p,float phase){return p==Phase::Shoot?phase:phase/speed;};
+    const auto seconds=[&](Phase p,float phase){return p==Phase::Shoot&&s.policy!=SourcePlantAttack41Policy::DamageOnly?phase:phase/speed;};
     pose.state=State(t.phase)->name;pose.seconds=seconds(t.phase,t.seconds);
     if(t.blending){pose.outgoing=State(t.outgoing)->name;pose.outgoingSeconds=seconds(t.outgoing,t.outgoingSeconds);pose.incomingWeight=t.fadeElapsed/t.fadeDuration;}
     if(!std::isfinite(pose.seconds)||!std::isfinite(pose.outgoingSeconds))return false;out=pose;return true;

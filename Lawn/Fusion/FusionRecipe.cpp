@@ -145,6 +145,7 @@ const FusionRecipe kRecipes[] =
     {6, 28, 1203}, // Fusion4.1 source acquisition
     {6, 31, 1446}, // Fusion4.1 source acquisition
     {6, 32, 1280}, // Reviewed Fusion4.1 ordinary lobber acquisition
+    {6, 977, 990}, // Fusion4.1 source acquisition
     {6, 1020, 1152}, // SmallPuff + IronPea -> IronPuff
     {6, 1030, 1019}, // SmallPuff + DoubleShooer -> DoublePuff
     {6, 1032, 1065}, // SmallPuff + GatlingPea -> GatlingPuff
@@ -212,6 +213,7 @@ const FusionRecipe kRecipes[] =
     {9, 22, 1273}, // Fusion4.1 source acquisition
     {9, 23, 1201}, // Fusion4.1 source acquisition
     {9, 1023, 1026}, // ScaredyShroom + HypnoFume -> SuperHypno
+    {9, 1109, 1448}, // Fusion4.1 source acquisition
     {10, 0, 1034}, // IceShroom + Peashooter -> SnowPeaShooter
     {10, 1, 1325}, // Fusion4.1 source acquisition
     {10, 2, 1212}, // Fusion4.1 source acquisition
@@ -501,6 +503,7 @@ const FusionRecipe kRecipes[] =
     {29, 1030, 1386}, // Reviewed Fusion4.1 acquisition
     {29, 1032, 1388}, // Reviewed Fusion4.1 acquisition
     {29, 1090, 1387}, // Reviewed Fusion4.1 acquisition
+    {29, 1109, 1329}, // Fusion4.1 source acquisition
     {29, 1144, 1148}, // Garlic + GoldUmbrella -> SuperUmbrella
     {30, 3, 1206}, // Source4.1 Umbrella family
     {30, 20, 1185}, // Umbrellaleaf + Plantern -> LanternUmbrella
@@ -601,6 +604,7 @@ const FusionRecipe kRecipes[] =
     {971, 9, 972}, // Fusion4.1 source acquisition
     {972, 0, 971}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
+    {992, 11, 995}, // Fusion4.1 source acquisition
     {995, 10, 992}, // Fusion4.1 source acquisition
     {1001, 0, 1008}, // Cherryshooter + Peashooter -> DoubleCherry
     {1001, 2, 1005}, // Cherryshooter + CherryBomb -> SuperCherryShooter
@@ -725,8 +729,10 @@ const FusionRecipe kRecipes[] =
     {1108, 0, 1017}, // CherrySplit + Peashooter -> CherryGatling
     {1109, 0, 1168}, // SniperPea + Peashooter -> SuperGatling
     {1109, 5, 1424}, // Fusion4.1 source acquisition
+    {1109, 9, 1448}, // Fusion4.1 source acquisition
     {1109, 16, 1167}, // SniperPea + Jalapeno -> FireSniper
     {1109, 23, 1429}, // Fusion4.1 source acquisition
+    {1109, 29, 1329}, // Fusion4.1 source acquisition
     {1110, 1102, 911}, // SuperPumpkin + MagnetBlover -> UltimatePumpkin
     {1111, 1135, 934}, // SunCabbage + GoldCabbage -> SolarCabbage
     {1113, 32, 1126}, // CornCabbage + Melonpult -> SuperMelon

@@ -450,7 +450,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 bool TryNativeSourcePlantFatalHealthRescue41(Plant* p)
 {
  const auto* d=GetNativePlantData(p);
- return p&&!p->mDead&&p->mPlantHealth<=0&&d&&FusionUsesSource41Plant(d->kind)&&TryNativeSourceUltimateJalapenoRescue41(p);
+ return p&&!p->mDead&&p->mPlantHealth<=0&&d&&FusionUsesSource41Plant(d->kind)&&(TryNativeSourceJalaPuffRescue41(p)||TryNativeSourceUltimateJalapenoRescue41(p));
 }
 static void ApplyNativeSourcePlantDamageCore41(Plant* p,int damage,int sourceType)
 {

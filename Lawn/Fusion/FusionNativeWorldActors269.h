@@ -58,14 +58,16 @@ bool IsNativeWorld269Beam(const Projectile*);
 bool UpdateNativeWorld269Beam(Projectile*);
 bool DrawNativeWorld269Beam(Sexy::Graphics*,Projectile*);
 
-enum class NativeMiasma41BirthResult {Rejected,ExistingRow,Born};
+enum class NativeMiasma41BirthResult {Rejected,ExistingRow,Born,StrengthenedExisting};
 NativeMiasma41BirthResult SpawnNativeNormalMiasma41(Board*,int row,float sourceAxisX,float sourceAxisY);
+bool CanSpawnNativeSniperMiasma41(Board*,int row,float sourceAxisX,float sourceAxisY,bool big);
+NativeMiasma41BirthResult SpawnNativeSniperMiasma41(Board*,int row,float sourceAxisX,float sourceAxisY,bool big);
 const NativeWorld269Miasma41State* GetNativeWorld269Miasma41(const Projectile*);
 bool IsNativeWorld269Miasma41(const Projectile*);
 bool UpdateNativeWorld269Miasma41(Projectile*);
 bool ApplyNativeGarlic177Impact(Projectile*,Zombie*); // null target: actual HitLand
 // Root/E3 exact7200 owner-bound PS +57 standalone FX. No gameplay in these.
-bool EnsureNativeMiasma41Presentation(Board*);
+bool EnsureNativeMiasma41Presentation(Board*,bool sniper=false);
 void ReconcileNativeMiasma41Presentation(Board*); // hydrated real AUX owners too
 void RetireNativeMiasma41Presentation(Projectile*);
 void PlayNativeGarlic177HitSound(Projectile*,Zombie*); // Exact shared source PlaySound / land0..2; Root bridge.

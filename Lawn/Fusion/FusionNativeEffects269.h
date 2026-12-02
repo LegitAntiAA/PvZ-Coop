@@ -55,7 +55,7 @@ public:
     NativeWorldParticle269Definition* WorldActorDefinition41(Board*,uint16_t,const std::string&,std::string&);
     NativeWorldParticle269Definition* WorldFieldDefinition41(Board*,uint16_t,const std::string&,std::string&);
     void ReconcileField41(Board*,uint16_t,std::span<const NativeField41ParticleAnchor>,int order);
-    bool EnsureMiasma41(Board*,std::string& error);
+    bool EnsureMiasma41(Board*,std::string& error,bool sniper=false);
     void ReconcileMiasma41(Board*);
     void RetireMiasma41(Projectile*);
     bool EnsureEmbedded(Board*,uint16_t,const std::string& modelPath,std::string& error);

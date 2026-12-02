@@ -113,10 +113,19 @@ bool QueryNativeSourceAttack41(const Plant* p,SourceAttack41View& out)
     out={s.damage,s.interval,s.speedAdder,s.attributeSpeed,s.countdown,s.shootSpeedWritten,s.shootSpeed};
     if(d->kind==1497){out.speedAdder+=d->sourceShooterGroup41.selfSpeed;out.attributeSpeed+=d->sourceShooterGroup41.selfSpeed;}
     if(d->kind==1042&&d->sourceScaredy41.ready)out.interval=d->sourceScaredy41.interval;
+    if(d->kind==1448&&d->sourceSniper41.ready){out.interval=d->sourceSniper41.attackInterval;out.countdown=d->sourceSniper41.countdown;}
     return true;
 }
 bool GetNativeSourceAttackDamage41(const Plant* p,int& damage)
 {SourceAttack41View current;if(!QueryNativeSourceAttack41(p,current))return false;damage=current.damage;return true;}
+bool SetNativeSourceUltimateIce2Modifier52_41(Plant* p,float value)
+{
+ if(!Attack41Current(p,true)||GetNativePlantData(p)->kind!=995||!FusionUsesSource41Plant(995))return false;
+ auto*d=GetNativePlantData(p);if(!NativePlantSourceAttack41Valid(*d)||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly)return false;
+ Attack41Key owner(p);auto next=d->sourceAttack41;if(!TrySetSourceUltimateIce2Modifier52_41(next,value))return false;
+ d=owner.Resolve();if(!d)return false;auto candidate=*d;candidate.sourceAttack41=std::move(next);if(!NativePlantSourceAttack41Valid(candidate))return false;
+ d->sourceAttack41=std::move(candidate.sourceAttack41);return true;
+}
 bool SetNativeSourceAttackModifier27_41(Plant* p,float value)
 {
     if(!Attack41Current(p,true))return false;auto*d=GetNativePlantData(p);

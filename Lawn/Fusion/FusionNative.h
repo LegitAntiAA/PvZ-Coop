@@ -9,6 +9,7 @@
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceLaunch41Rules.h"
 #include "FusionSourceReactive41Rules.h"
+#include "FusionSourceJalaPuff41Rules.h"
 #include "FusionSourceLotus41Rules.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
@@ -191,6 +192,8 @@ struct NativePlantData
     uint8_t batchMode = 0;
     uint16_t waterTargetId = 0;
     uint32_t waterTargetToken = 0;
+    FusionWorld269Reference sourceTargetPlant41,sourceJalapuff41; // Actual independent990 owner/victim Unity references.
+    SourceJalaPuff41Shield sourceJalaPuffShield41; // Actual persistent50Hz shield transform, distinct from current target pose.
     std::vector<uint16_t> disable363; // Source timed TryBeDisable/Active refcount stack, tail preserves aggregate order.
     bool ultimateMelonPot370 = false; //914 source UniqueEffect latches WithMelonPot after ExtraShoot.
     int32_t sourceSnapshotHealth41=0,sourceSnapshotMaximum41=0; // Wire-only capture of actual Plant Int32 HP; zero before capture.
@@ -238,6 +241,11 @@ inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
     if(data.sourceCryo41<0||data.sourceCryo41>=100)return false;
+    if(!SourceJalaPuff41ShieldValid(data.sourceJalaPuffShield41)||
+       ((!FusionUsesSource41Plant(data.kind)||data.kind!=990)&&!SourceJalaPuff41ShieldNeutral(data.sourceJalaPuffShield41)))return false;
+    if(!FusionWorld269ReferenceValid(data.sourceTargetPlant41)||!FusionWorld269ReferenceValid(data.sourceJalapuff41)||
+       ((!FusionUsesSource41Plant(data.kind)||data.kind!=990)&&data.sourceTargetPlant41.id)||
+       (!FusionUsesSource41Plant(data.kind)&&data.sourceJalapuff41.id))return false;
     if(!std::isfinite(data.sourceIceShroomAttackSpeed41)||data.sourceIceShroomAttackSpeed41<1.f||data.sourceIceShroomAttackSpeed41>3.f||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=992)&&data.sourceIceShroomAttackSpeed41!=1.f))return false;
     if(!std::isfinite(data.sourceCurseValue41)||data.sourceCurseValue41<0)return false;
@@ -262,6 +270,9 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!std::isfinite(d.sourceDoomScaredyCooldown41)||d.sourceDoomScaredyCooldown41<0||d.sourceDoomScaredyCooldown41>3||((d.kind!=972||!FusionUsesSource41Plant(972))&&d.sourceDoomScaredyCooldown41!=0))return false;
     if(!SourceScaredyPot41StateValid(d.sourceScaredyPot41)||(d.sourceScaredyPot41.ready&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1357)))return false;
     if(!SourceSniper41StateValid(d.sourceSniper41)||(d.sourceSniper41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceSniper41Kind(d.kind))))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1448&&d.sourceSniper41.ready)
+    {if(d.sourceSniper41.attackInterval<.4f)return false;}
+    else if(d.sourceSniper41.attackInterval!=0)return false;
     if(!std::isfinite(d.sourceWetRemaining41)||d.sourceWetRemaining41<0||d.sourceWetRemaining41>5||
        !std::isfinite(d.sourceWetContribution41)||(d.sourceWetContribution41!=0&&d.sourceWetContribution41!=-.25f&&d.sourceWetContribution41!=-.5f&&d.sourceWetContribution41!=-.75f)||
        ((d.sourceWetRemaining41==0)!=(d.sourceWetContribution41==0))||!std::isfinite(d.sourceAttackTickFraction41)||d.sourceAttackTickFraction41<0||d.sourceAttackTickFraction41>=1)return false;
@@ -269,6 +280,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
     const auto& s=d.sourceAttack41;
     if(!SourcePlantAttack41StateValid(s))return false;
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1448))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1448&&d.sourceSniper41.ready&&
+       (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
+    for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==52&&(!FusionUsesSource41Plant(d.kind)||d.kind!=995))return false;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&d.kind!=1431)for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     const auto* def=FusionFindPlant(d.kind);
@@ -286,6 +301,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==990)return neutral&&SourceReactive41ClockValid(990,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==992)return neutral&&SourceReactive41ClockValid(992,d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=50;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==977)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=10;
     if(d.kind==1207)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=100;
@@ -474,6 +490,7 @@ struct NativeZombieActionData
     float sourceGoldCurseRemaining41=0;int sourceGoldCurseReward41=0;
     int32_t sourceSuperHypnoTransformAnchorAge41=-1;
     bool doomOnDeath = false; // Source isDoom tag, consumed once by the real death path.
+    bool garlicDoom41 = false; // Distinct Source garlicDoom tag; consumed in genuine BaseDie.
     bool jalaedOnDeath = false; // Source fire tag; poison may clear it before death.
     int poisonLevel = 0;
     int poisonTicks = 0;
@@ -535,6 +552,7 @@ struct NativeDoomNpc41Pulse {uint32_t plantUid=0,plantToken=0,parentUid=0,parent
 struct NativeContext
 {
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
+    std::vector<uint32_t> sourceGridPlantOrder41; // Host BoardGrid insertion order, updated at committed cell moves.
     std::vector<uint32_t> sourcePlantListOrder41; // Actual host source-list insertion order; opaque UIDs are never sorted.
     std::vector<SourceDelayedAction41> sourceDelayedActions41; // Host-only actual callbacks; Context lifetime, never snapshot/adoption.
     NativeContext();
@@ -603,6 +621,7 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeWorld269PlantState> worldPlants269;
     std::unordered_map<uint32_t, NativeWorld269BeamState> worldBeams269;
     std::unordered_map<uint32_t,NativeWorld269Miasma41State> worldMiasmas41;
+    std::vector<uint32_t> sourceMiasmaOrder41; // Host source static-list birth order, used by equal-distance cloud growth.
     NativeWorldRemainder269BoardState worldRemainder269Board;
     bool goldHypnoSummoned=false;
     std::unordered_map<uint32_t, NativeWorldRemainder269AuxState> worldRemainder269Aux;

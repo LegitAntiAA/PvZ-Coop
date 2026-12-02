@@ -17,7 +17,7 @@ inline bool SourceSeedEffect41Kind(uint16_t k){return k==238||k==241||k==1230;}
 inline bool SourceDoomLeaf41Kind(uint16_t k){return k==1239||k==1242;}
 inline bool SourceInstantBomb41Kind(uint16_t k){return k==959||k==1214||k==1317;}
 inline bool SourceBombExtra41Kind(uint16_t k){return k==1252||k==1308||k==1332||k==5007||k==5006||SourceInstantBomb41Kind(k);}
-inline bool SourceReactive41ClockKind(uint16_t k) {return k==992||k==1249||SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
+inline bool SourceReactive41ClockKind(uint16_t k) {return k==990||k==995||k==992||k==1249||SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
 inline bool SourceReactive41BlastKind(uint16_t k) {return SourceDoomLeaf41Kind(k)||k==2||k==11||k==16||k==1040||k==1336||SourceBombExtra41Kind(k)||SourceSeedEffect41Kind(k);}
 inline bool SourceContactMine41Kind(uint16_t k) {return k==1162||k==1163;}
 inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||SourceContactMine41Kind(k);}
@@ -28,7 +28,7 @@ inline bool SourceContactMine41FuturePotato(uint16_t k) {
 }
 inline bool SourceReactive41MainKind(uint16_t k) {return k==977||k==1212||SourceReactive41ClockKind(k)||SourceReactive41BlastKind(k)||SourceContactReactive41Kind(k);}
 inline bool SourceReactive41ClockValid(uint16_t k,const SourceAttributeClock41& c) {
- const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:k==992?1.f:k==1249?30.f:-1.f;
+ const float max=SourceMine41Kind(k)?16.f:SourceIceInstant41Kind(k)?1.5f:k==990?.5f:k==995?.1f:k==992?1.f:k==1249?30.f:-1.f;
  return max>0&&c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=max&&
   c.last>=0&&c.last<=max&&c.maximum==-1.f&&!c.completionPending&&!c.revision;
 }

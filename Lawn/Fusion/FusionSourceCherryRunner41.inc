@@ -2,7 +2,13 @@
 bool IsNativeSourceCherryRunner41(const Plant* p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceCherryRunner41Kind(d->kind)&&Profile(p);}
 bool NativeSourcePlantListed41(const Plant*p)
-{return !IsNativeSourceCherryRunner41(p)||p->mState!=STATE_DOINGSPECIAL;}
+{
+ const auto*d=GetNativePlantData(p);if(!p||!d||!FusionUsesSource41Plant(d->kind))return true;
+ if(IsNativeSourceCherryRunner41(p))return p->mState!=STATE_DOINGSPECIAL;
+ // Actual base Squash.AnimMove removes itself before adopting target.row.
+ if(FindSourceSquash41Profile(d->kind))return p->mState!=STATE_SQUASH_RISING&&p->mState!=STATE_SQUASH_FALLING&&p->mState!=STATE_SQUASH_DONE_FALLING;
+ return true;
+}
 namespace {
 bool InitializeSourceCherryRunner41(Plant*p)
 {

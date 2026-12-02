@@ -2,7 +2,7 @@
   "schema": 1,
   "sourceVersion": "4.1",
   "ownerDomain": "worldMiasmas41",
-  "ownerName": "normalMiasma",
+  "ownerName": "normalAndSniperMiasmas",
   "bindings": [
     {
       "resourceKind": 7200,
@@ -31,12 +31,41 @@
       "lifetimePolicy": "source AUX timer/life and GameState pause; PS duration1 is the loop period, not a one-second actor lifetime",
       "normalLifetimeSeconds": 6,
       "noIndependentCombatOrLifetimeClock": true
+    },
+    {
+      "resourceKind": 7201,
+      "sourcePrefab": "Resources/Particle/Prefabs/Miasma2.prefab",
+      "sourcePrefabSha256": "bac66bd23779155957480a5669a0d37ce88d809b44433420f50933833d73cb0e",
+      "sourceParticleFileId": 198243736805655561,
+      "sourceRendererFileId": 199061268324235159,
+      "sourceNode": "Fume_fire",
+      "effect": "7201/effect.json",
+      "effectSha256": "17eccfc37856913a63ad71f8611a751ae3d71b2e8c5e6f3c9d4713f4f71290a0",
+      "completeSourceTrs": "7201/source-trs.json",
+      "completeSourceTrsSha256": "1c7859e8e5d6f9855cd9be37fbdcb3a94bb182c7da32e42f2251935b79a0000f",
+      "sourceSortingGroup": {
+        "fileId": 210884547391421755,
+        "sortingLayerId": 456764893,
+        "sortingLayerIndex": 99,
+        "sortingOrder": 0,
+        "sortAtRoot": false
+      },
+      "sourceRendererSorting": {
+        "sortingLayerId": 0,
+        "sortingLayerIndex": 0,
+        "sortingOrder": 0
+      },
+      "birthPolicy": "separate real source sniper/big Miasma2 AUX-owned loop; actual range and direction remain actor data",
+      "lifetimePolicy": "source AUX timer/life and GameState pause; PS duration1 is the loop period, not a one-second actor lifetime",
+      "normalLifetimeSeconds": 15,
+      "noIndependentCombatOrLifetimeClock": true
     }
   ],
   "limits": [
     "Full compiled URP Sprite-Lit pipeline is not decoded/equivalent; existing source-pinned native-alpha compatibility projection only.",
     "Source World moveWithTransform0, X-90 child, complete rectangle basis/modules/raw source retained; native 10ms/random/stopAction behavior is not Unity runtime verified.",
     "No fake Plant/Zombie ID or FusionAnimation package for this particle-only AUX actor. Native HP/UI/classification not modified.",
-    "Native loader/runtime and actual lifecycle/appearance acceptance remain Not executed."
+    "Native loader/runtime and actual lifecycle/appearance acceptance remain Not executed.",
+    "Sniper Miasma2 retains its real Gray material/UV sprites through the existing explicit native-alpha compatibility; compiled Gray/depth/HDR pipeline is not decoded or equivalent."
   ]
 }

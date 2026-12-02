@@ -38,6 +38,8 @@ bool TryGetFusionMoneyUpgrade(uint16_t source,int goldCount,uint16_t& result,int
 }
 bool TryGetFusionMoneySkillFee(uint16_t kind,int& fee)
 {
+    if(kind==304&&FusionUsesSource41Plant(kind)){fee=16000;return true;} // Actual4C3C10 SolarSunflower branch.
+    if(kind==954&&FusionUsesSource41Plant(kind)){fee=3000;return true;}
     if((kind==1252||kind==1368)&&FusionUsesSource41Plant(kind)){fee=3000;return true;} // Actual Money.GetSuperSkillCost4C3D37.
     if((kind==1285||kind==1447||kind==1450)&&FusionUsesSource41Plant(kind)){fee=1000;return true;} // Actual4C3C10→4C3D45.
     switch(kind)

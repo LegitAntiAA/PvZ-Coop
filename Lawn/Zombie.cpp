@@ -8870,6 +8870,8 @@ void Zombie::StartMindControlled()
 {
     if(LawnFusion::HasNativeSource41Controls(this)&&
        !LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::SetMindControl))return;
+    if(const auto*d=LawnFusion::GetNativeSourceZombieData(this);d&&d->kind==132&&LawnFusion::FusionUsesSource41Zombie(132)&&LawnFusion::IsNativeSourceWorld313(mBoard))
+    {LawnFusion::ApplyNativeSourceMindControl313(this,0);return;} // Actual override postwork also follows Base AlreadyMC/status1 RET.
     if(LawnFusion::IsNativeZombie313(this))
     {
         bool eligible=false;if(!LawnFusion::NativeZombie313StatusTarget(this,LawnFusion::FusionExtendedEffect313::MindControl,eligible)||!eligible)return;

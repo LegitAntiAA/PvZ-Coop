@@ -1,6 +1,7 @@
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
 #include "Fusion/FusionNativeReactive41.h"
+#include "Fusion/FusionNativeBase41Bridge.h"
 #include "Fusion/FusionNativeHypnoBite41.h"
 #include "Fusion/FusionPerf377.h"
 #include "Fusion/FusionNativeDefender.h"
@@ -14041,6 +14042,7 @@ void Board::MovePlant(Plant* thePlant, int theGridX, int theGridY)
 	if (!thePlant || thePlant && thePlant->mBurnedCounter > 0)
 		return;
 
+    const int sourceOriginalColumn41=thePlant->mPlantCol,sourceOriginalRow41=thePlant->mRow;
 	Plant* aTopPlantAtGrid = GetTopPlantAt(thePlant->mPlantCol, thePlant->mRow, PlantPriority::TOPPLANT_ONLY_UNDER_PLANT);
 	if (aTopPlantAtGrid)
 	{
@@ -14064,6 +14066,7 @@ void Board::MovePlant(Plant* thePlant, int theGridX, int theGridY)
 	thePlant->mY = aPosY;
 	thePlant->mPlantCol = theGridX;
 	thePlant->mRow = theGridY;
+    LawnFusion::NativeSourcePlantGridMoved41(thePlant,sourceOriginalColumn41,sourceOriginalRow41);
 
 	PLANT_ORDER anOrder = PLANT_ORDER::PLANT_ORDER_NORMAL;
 	RenderLayer aLayer = RenderLayer::RENDER_LAYER_PLANT;

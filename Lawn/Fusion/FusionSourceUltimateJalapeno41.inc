@@ -61,8 +61,8 @@ void NativeSourceUltimateJalapenoZombieDeath41(Zombie*z)
  const int cap=advanced?10:3;
  // Raw TEST bl,al/JE: the ISIL Compare rendering here is incorrect.
  const bool leaderBonus=advanced&&NativeSourceIsLeaderZombie41(kind)&&kind!=243;
- std::vector<NativePlant41Key> owners;if(!CaptureNativeSourcePlantListOrder41(world.b,owners))return;
- for(auto key:owners)if(key.kind==977){
+ std::vector<NativePlant41Key> owners;if(!CaptureNativeSourcePlantListOrder41(world.b,owners,false))return;
+ for(auto key:owners)if(key.kind==977||key.kind==990){
   if(!world.Same())return;auto*p=ResolveNativeAttributePlant41(key);auto*d=GetNativePlantData(p);
   if(!p||!d||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly)continue;
   if(leaderBonus)d->sourceAttributeCount41=(std::min)(cap,d->sourceAttributeCount41+1);

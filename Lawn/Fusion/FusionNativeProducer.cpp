@@ -685,19 +685,24 @@ bool UpdateNativeSourceProducer41(Plant* p)
 bool TryActivateNativeSourceProducer41(Plant* p)
 {
     auto*d=GetNativePlantData(p);auto*s=EditNativeSourceProducer41(p);
-    if(!d||!s||!s->ready||!NativeSourceProducer41WorldSupported(p->mBoard)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused||p->mEatenFlashCountdown>0)return false;
+    if(!d||!s||!s->ready||!NativeSourceProducer41WorldSupported(p->mBoard)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused||!NativeSourcePlantFlashSkillReady41(p))return false;
     if(d->kind==304)
     {
-        const ProducerPlant41 key(p);
-        if(NativeSourcePlantRecoveryAllowed41(p))
-        {p->mPlantHealth=p->mPlantMaxHealth;NativePlantHealthChanged(p);}
+        const ProducerPlant41 key(p);float x=0,y=0;
+        if(GetNativeSourcePlantNodePoint(p,"",x,y))(void)SpawnNativeSourceEffect269(key.world.board,69,x,y-.75f*float(GetNativeFusionPixelsY(key.world.board)),p->mRenderOrder,true);
+        if(!(p=key.Resolve()))return true;
+        (void)RecoverNativeSourcePlantTyped41(p,p->mPlantMaxHealth,0);
         if((p=key.Resolve()))return SourceSolarCannon41(p,true);return true;
     }
     if(d->kind==954)
     {
-        const ProducerPlant41 key(p);
-        if(NativeSourcePlantRecoveryAllowed41(p)){p->mPlantHealth=p->mPlantMaxHealth;NativePlantHealthChanged(p);}
-        if(!(p=key.Resolve()))return true;s=EditNativeSourceProducer41(p);d=GetNativePlantData(p);
+        const ProducerPlant41 key(p);float x=0,y=0;
+        if(GetNativeSourcePlantNodePoint(p,"",x,y))(void)SpawnNativeSourceEffect269(key.world.board,69,x,y-.75f*float(GetNativeFusionPixelsY(key.world.board)),p->mRenderOrder,true);
+        if(!(p=key.Resolve()))return true;
+        (void)RecoverNativeSourcePlantTyped41(p,p->mPlantMaxHealth,0);
+        if(!(p=key.Resolve()))return true;
+        LawnNet::NetPlaySourceSound284(p->mApp,66,.5f,1.f);
+        s=EditNativeSourceProducer41(p);d=GetNativePlantData(p);
         s->stage=s->stage?0:1;
         if(!s->stage){int damage=0;if(GetNativeSourceAttackDamage41(p,damage)&&d->sourceAttributeCount41>=damage)
             {const int bank=d->sourceAttributeCount41;d->sourceAttributeCount41=0;(void)SpawnNativeSourceUltimateSun41(p,bank);}}

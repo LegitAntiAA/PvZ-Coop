@@ -26,6 +26,7 @@ struct SourceAttack41View {int damage=0;float interval=0,speedAdder=0,attributeS
 bool QueryNativeSourceAttack41(const Plant*,SourceAttack41View&);
 // Capture actual current source attack at emission, including key27/Jala/self modifiers.
 bool GetNativeSourceAttackDamage41(const Plant*,int& damage);
+bool SetNativeSourceUltimateIce2Modifier52_41(Plant*,float value);
 bool SetNativeSourceAttackModifier27_41(Plant*,float value);
 // Actual TorchSea Summon: permanent key54 +1 capped11, not a timed lease.
 bool GrowNativeSourceSeaShroom41(Plant*);

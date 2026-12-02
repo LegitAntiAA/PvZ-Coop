@@ -300,8 +300,8 @@ void UpdateNativePlant(Plant* plant)
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
     if(UpdateNativeSourceHypnoBite41(plant))return;
-    // Physics2D Enter continues when only the source Animator is disabled.
-    if(const auto*d=GetNativePlantData(plant);d&&d->kind==1212&&FusionUsesSource41Plant(1212)){(void)UpdateNativeReactive41(plant);return;}
+    // Source Physics2D/OnMove continuations survive a disabled main Animator.
+    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212)&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

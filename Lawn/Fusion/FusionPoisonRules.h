@@ -44,6 +44,9 @@ bool TryGetFusionPoison41Mirrors(const FusionPoison41State&,int& ticks,int& dama
 bool TrySetFusionPoison41(const FusionPoison41State&,float seconds,const FusionPoison41Inputs&,FusionPoison41State&,bool& effectSet);
 bool TryAddFusionPoison41(const FusionPoison41State&,const FusionPoison41Inputs&,FusionPoison41State&,bool& effectSet);
 bool TryWarmFusionPoison41(const FusionPoison41State&,FusionPoison41State&,bool& removed);
+// Actual Zombie.DamagedByPoison705B10. Applies52 to the multiplier before
+// converting float(poisonLevel*20)*multiplier to the source INT32 damage.
+bool TryGetFusionPoison41Damage(int level,float multiplier,bool damageBoost52,int& raw);
 // A removal callback can still produce a zero-damage pulse in the SAME update.
 bool TryStepFusionPoison41(const FusionPoison41State&,float delta,const FusionPoison41Inputs&,FusionPoison41State&,int& damage,bool& pulse);
 

@@ -1,4 +1,5 @@
 #include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionNativeSourceAnimated317.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -31,7 +32,7 @@ bool PrepareNativeSourceMindControl313(Board* b,FusionSourceDeathBudget319& peak
         ReanimatorEnsureDefinitionLoaded(type,false);
     peak={};peak.coins=1;peak.reanimations=2;peak.attachments=1;return true;
 }
-bool ApplyNativeSourceMindControl313(Zombie* z,int level)
+bool ApplyNativeSourceBaseMindControl313(Zombie* z,int level)
 {
     const auto* source=GetNativeSourceZombieData(z);NativeZombie313Semantics semantic;
     if(!z||!source||!GetNativeZombie313Semantics(z,semantic)||!IsNativeSourceWorld313(z->mBoard)||
@@ -72,5 +73,11 @@ bool ApplyNativeSourceMindControl313(Zombie* z,int level)
     z->mIsEating=false;
     if(auto* graph=EditNativeSourceGraph313(z))graph->parameters.attacking=false;
     return true;
+}
+bool ApplyNativeSourceMindControl313(Zombie*z,int level)
+{
+    const auto*d=GetNativeSourceZombieData(z);
+    if(d&&d->kind==132&&FusionUsesSource41Zombie(132))return ApplyNativeBedRock132MindControl41(z,level);
+    return ApplyNativeSourceBaseMindControl313(z,level);
 }
 }

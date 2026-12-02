@@ -4,6 +4,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeFireActionBatch.h"
+#include "FusionSourceSquash41Rules.h"
 #include "FusionSourceTorch41Rules.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeShooter267.h"
