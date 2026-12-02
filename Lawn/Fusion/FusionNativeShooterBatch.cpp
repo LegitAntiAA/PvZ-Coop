@@ -605,6 +605,7 @@ struct SourcePuffShooter41Call
  Zombie* Z(bool retired=false)const{if(!Same()||!zuid)return nullptr;auto*z=b->mZombies.DataArrayTryToGet(zuid);const auto*d=GetNativeSourceZombieData(z);return z&&z->mNetId==zid&&d&&d->instanceToken==ztoken&&(retired||!z->mDead)?z:nullptr;}
 };
 #include "FusionSourcePeaHit41.inc"
+#include "FusionSourceHelmetPea41.inc"
 bool SourcePuffShooter41Impact(Projectile*p,Zombie*z)
 {
  if(!SourcePuffShooter41Projectile(p))return false;
@@ -1370,6 +1371,7 @@ bool LaunchNativePotatoPuff(Plant* p,int damage)
 }
 bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
+    if(SourceHelmetPea204_41(p))return true;
     if(Shooter33Projectile41(p))return true;
     if(IsNativeSourceNuclear181(p))return true;
     if(SourcePuffShooter41Projectile(p))return true;
@@ -1386,6 +1388,7 @@ bool GetNativeShooterBatchProjectileCenter(const Projectile* p,float& x,float& y
 {if(!IsNativeShooterBatchProjectile(p))return false;x=p->mPosX+20;y=p->mPosY+p->mPosZ+20;return std::isfinite(x)&&std::isfinite(y);}
 bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
+    if(SourceHelmetPea204_41(p))return GetNativeSource41ProjectileRect(p,rect);
     if(Shooter33ProjectileRect41(p,rect))return true;
     if(SourceFloatingSpore41(p)){const float hx=.1f*float(kFusionBasePixelsX),hy=.1f*float(GetNativeFusionPixelsY(p->mBoard));rect=Sexy::Rect(int(p->mPosX+20-hx),int(p->mPosY+20-hy),int(2*hx)+1,int(2*hy)+1);return true;}
     if(SourceBloverSun41Projectile(p)){const double span=.4*(std::abs(std::cos(p->mRotation))+std::abs(std::sin(p->mRotation)));const double w=span*kFusionBasePixelsX,h=span*GetNativeFusionPixelsY(p->mBoard);rect=Sexy::Rect(int(std::floor(p->mPosX+20-w*.5)),int(std::floor(p->mPosY+p->mPosZ+20-h*.5)),int(std::ceil(w))+1,int(std::ceil(h))+1);return true;}
@@ -1451,6 +1454,7 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
 }
 bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 {
+    if(SourceHelmetPea204_41(p))return SourceHelmetPea204Target41(p,z);
     if(Shooter33Projectile41(p))return Shooter33Target41(p,z);
     if(ShooterGroup41Projectile(p))return ShooterGroup41ProjectileTarget(p,z);
     if(SourceGatlingRage41Projectile(p))return SourceGatlingRage41Target(p,z);
@@ -1470,6 +1474,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 }
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(SourceHelmetPea204Hit41(p,z))return true;
     if(Shooter33Impact41(p,z))return true;
     if(ApplyNativeSourceNuclear181Impact(p,z))return true;
     if(ShooterGroup41Impact(p,z))return true;

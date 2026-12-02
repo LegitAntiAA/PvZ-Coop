@@ -11,14 +11,15 @@ struct Gatling41Owner {
  Plant* P(bool alive=true)const{if(!World())return nullptr;auto*p=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto*d=GetNativePlantData(p);
   return p&&d&&d->kind==key.kind&&d->instanceToken==key.instanceToken&&p->mNetId==net&&(!alive||!p->mDead)?p:nullptr;}
 };
-const char* Gatling41Muzzle(uint16_t kind){return kind==1407?"pumpkin_back/paokou3_mid":nullptr;}
+const char* Gatling41Muzzle(uint16_t kind){return kind==1407?"pumpkin_back/paokou3_mid":kind==985?"GatlingPea_head/Shoot":nullptr;}
 bool Gatling41Bindings(Plant*p)
 {
  const auto*d=GetNativePlantData(p);float x=0,y=0;
  return d&&Gatling41Plant(p)&&Host(p)&&!p->mDead&&p->mIsOnBoard&&
   NativeSourcePlantDamage41WorldSupported(p->mBoard)&&NativeSourcePlantShootEvent5Bindings41(p->mBoard)&&
   GetNativeSourcePlantNodePoint(p,Gatling41Muzzle(d->kind),x,y)&&GetNativeSourcePlantNodePoint(p,"Shadow",x,y)&&
-  EnsureNativeProjectileVisuals(p->mBoard,FindSourceGatling41Profile(d->kind)->payload);
+  EnsureNativeProjectileVisuals(p->mBoard,FindSourceGatling41Profile(d->kind)->payload)&&
+  (d->kind!=985||(NativePoison41WorldSupported(p->mBoard)&&EnsureNativeSourceEffect269(p->mBoard,18)));
 }
 bool Gatling41Attribute(const NativePlant41Key&key)
 {
@@ -125,6 +126,9 @@ bool GetNativeSourceGatling41Pose(const Plant*p,SourceAttackTimelinePose41&out)
  if(!Gatling41Plant(p))return false;const auto*d=GetNativePlantData(p);const auto&t=d->sourceAttack41.timeline;
  if(!t.ready&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound){out={};return true;}
  if(!SourceGatling41TimelineValid(d->kind,t,d->batchShotCount))return false;out={};
- out.state=t.phase==SourceAttackPhase41::ShooterShoot?"shoot":t.phase==kSourceGatlingShooting41?"shooting":nullptr;
- out.seconds=t.seconds/d->animationSpeed;return true;
+ const auto name=[&](SourceAttackPhase41 phase){return phase==SourceAttackPhase41::ShooterShoot?"shoot":phase==kSourceGatlingShooting41?(d->kind==985?"supershoot":"shooting"):"New State";};
+ out.state=t.phase==SourceAttackPhase41::ShooterEmpty&&!t.blending?nullptr:name(t.phase);
+ out.seconds=t.seconds/d->animationSpeed;
+ if(t.blending){out.outgoing=name(t.outgoing);out.outgoingSeconds=t.outgoingSeconds/d->animationSpeed;out.incomingWeight=t.fadeElapsed/t.fadeDuration;}
+ return true;
 }

@@ -323,9 +323,10 @@ bool SourceSuperCaltropStrike41(Plant* p)
   p=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto*owner=GetNativePlantData(p);
   if(!p||!owner||owner->kind!=970||owner->instanceToken!=key.instanceToken)return true;
   auto*z=key.board->mZombies.DataArrayTryToGet(uid);if(!z||z->mDead)continue;
+  NativePoisonRecipient41 target;if(!CaptureNativePoisonRecipient41(z,target))return false;
   int raw=0;if(!GetNativeSourceAttackDamage41(p,raw)||!ApplyNativeSourceTypedDamage41(z,4,raw,970,false))return false;
   hit=true;if(!SourceCaltropCurrent41(key))return true;
-  z=key.board->mZombies.DataArrayTryToGet(uid);if(z&&!z->mDead)ApplyNativeSourceCaltropKnockBack41(z,.2f);
+  (void)ApplyNativeSourceKnockBackAllocated41(target,.2f);
   p=key.board->mPlants.DataArrayTryToGet(key.fullUid);auto*d=GetNativePlantData(p);
   if(!p||!d||d->kind!=970||d->instanceToken!=key.instanceToken)return true;
   // The actual field counts recipients, including lethal hits, not attack cycles.

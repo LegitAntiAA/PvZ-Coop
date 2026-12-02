@@ -17,6 +17,9 @@ namespace Sexy { class Graphics; }
 namespace LawnFusion
 {
 struct FusionAnimationBoxCollider303;
+struct NativePoisonRecipient41;
+// Actual current Shadow Transform of the same allocated source recipient.
+bool QueryNativeSourceZombieShadowAllocated41(const NativePoisonRecipient41&,float& x,float& y);
 // Native files opened by EnsurePreview/LoadParsed: package and every variant PNG.
 // Canonical absolute UTF-8 paths, sorted/deduplicated; failure preserves paths.
 // Reads metadata only; does not load models/textures or validate preview admission.

@@ -1,3 +1,4 @@
+#include "FusionNativePoison.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
 #include "FusionNativeZombieVisual.h"
@@ -3620,6 +3621,13 @@ bool QueryNativeMiasmaRootCollider41(const Zombie* zombie,std::array<MiasmaPoint
     const auto* context=zombie?GetNativeContext(zombie->mBoard):nullptr;
     const bool result=context&&context->zombieVisuals&&context->zombieVisuals->MiasmaRootCollider41(zombie,points,count,active,NativeSourceHorseRiderDefersBase41(zombie));
     if(result&&NativeWater268ZombieCaptured(zombie))active=false;return result;
+}
+bool QueryNativeSourceZombieShadowAllocated41(const NativePoisonRecipient41&key,float& x,float& y)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);float px=0,py=0;
+ if(!z||!FusionUsesSource41Zombie(key.kind)||!GetNativeSourceZombie269NodePoint(z,"Shadow",px,py)||
+    ResolveNativePoisonRecipient41(key)!=z||!std::isfinite(px)||!std::isfinite(py))return false;
+ x=px;y=py;return true;
 }
 bool QueryNativeSourceZombieColCenter41(const Zombie* zombie,float& x,float& y,bool& active)
 {

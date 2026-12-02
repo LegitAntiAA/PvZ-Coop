@@ -20,7 +20,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
     // and Spruce127=literal20 deliberately do not enter this damage domain.
     if(SourceSpruce41Projectile(k))return true;
     if(k==114||k==171)return true;
-    switch(k){case 253:case 181:case 193:case 37:case 51:case 4:case 5:case 6:case 168:case 178:case 179:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
+    switch(k){case 204:case 253:case 181:case 193:case 37:case 51:case 4:case 5:case 6:case 168:case 178:case 179:case 93:case 87:case 263:case 3:case 29:case 115:case 14:case 110:case 232:case 90:case 95:case 0:case 1:case 2:case 8:case 9:case 10:case 11:case 13:case 15:case 18:case 21:case 22:case 24:case 97:case 105:case 108:case 109:case 175:case 104:case 153:case 154:case 177:case 206:case 227:return true;default:break;}
     return SourceCannon41Projectile(k)||SourceStar41CoreProjectile(k)||SourceDoomProjectile41Kind(k)||FindGeneratedKernel41(k)||FindGeneratedLobber41(k)||FusionSource41LobberProjectile(k);
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
@@ -36,6 +36,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if((from==1356&&(k==193||k==39))||(from==1488&&k==37)||(from==1365&&k==39))return true;
     if(from==1478&&k==253)return true;
     if((from==1425||from==1407)&&k==0)return true;
+    if(from==985&&k==204)return true;
     if((from==1168&&k==0)||(from==1165&&(k==15||k==97)))return true;
     if(from==1161&&k==0)return true;
     if((from==1292&&k==153)||(from==1331&&(k==178||k==179)))return true;
@@ -82,6 +83,7 @@ inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint
 // captured emission arithmetic, heat additions, actor ledgers or collision.
 inline bool SourceCapturedAttack41FireShape(uint16_t k,uint8_t fire,bool smallShot,int& nominal)
 {
+    if(k==204&&!fire&&!smallShot){nominal=80;return true;}
     if(k==51&&!fire&&!smallShot){nominal=200;return true;}
     if(k>=4&&k<=6&&!fire&&!smallShot){nominal=80;return true;}
     if(k==3&&!fire){nominal=300;return true;}

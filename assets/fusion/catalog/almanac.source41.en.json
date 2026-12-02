@@ -805,6 +805,14 @@
       "sourceFieldsSha256": "31cc7488cdc486a6f33b4a8929f9bf23a935df7a7d92ce4deb0f9fdc8bf88ed3"
     },
     {
+      "id": 985,
+      "name": "Buckshot Commando",
+      "introduce": "<align=left><color=black>As Vice Chairman of the International Rugby Federation, Buckshot Commando is known for his strictness. Every night, he stays up forging enough ammo for the next day, ready to unleash it on the field as a show of fury toward those who clearly don't understand American Football.</color>",
+      "info": "Buckshot Commando fires six Iron Peas per attack, with a chance to unleash a steel storm of bullets.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>80×6/1.5s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Metal Plant. Each attack has a 2% chance to trigger its Ultimate: restores 100% Toughness, then for 5s becomes temporarily immune to damage and crushing and fires 3 scattered Football Peas every 0.02s.\n<color=black>•</color> Projectiles combine Iron Pea and Football Pea effects (knockback and deal bonus damage equal to the target's Type 2 armor HP; hitting red football-type zombies causes them to turn around and flee).</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. All Commandos Ultimate Trigger chances ×3, Peatato Commando now shoots explosive potatoes\n2. All Commandos Ultimate Damage ×2 and no longer spread, Gatling Gloom-shroom's projectiles now seek zombies</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Football Gatling + Buckshooter</color>\n",
+      "sourceFieldsSha256": "50c2993a8d1cafdc789831314a5c7e647f969925da37e179f5c2f228fbace97d"
+    },
+    {
       "id": 990,
       "name": "Habanero Weeper",
       "introduce": "<align=left><color=black>Habanero Weeper glares angrily with his single eye. It burns dry with fury, but his obsidian body won’t let him blink — only making him even more irritated.</color>",

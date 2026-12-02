@@ -821,7 +821,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&FindSourceThrowerEmission41(v.kind)&&bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;
         if(FusionUsesSource41Plant(v.kind)&&v.sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
             if(!v.sourceAttack41.timeline.ready||v.batchMode||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
-            if(SourceGatling41Kind(v.kind)){if(v.batchBagCount>1||v.damageStage>2||!SourceGatling41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount))return false;}
+            if(SourceGatling41Kind(v.kind)){if(v.batchBagCount>1||(v.kind==985?v.damageStage!=0:v.damageStage>2)||!SourceGatling41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount))return false;}
             else if(!FindSourceShooter33Profile41(v.kind)||v.batchBagCount||((v.kind==1004||v.kind==1295||v.kind==1312)?v.damageStage>2:v.damageStage!=0)||
                     !SourceShooter33TimelineValid41(v.kind,v.sourceAttack41.timeline,v.batchShotCount))return false;
             continue;

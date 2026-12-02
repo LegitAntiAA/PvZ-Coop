@@ -1,3 +1,4 @@
+#include "FusionSourceKnockBack41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeExtendedZombie347.h"
@@ -113,11 +114,8 @@ bool Area(Plant* p,Zombie* z,double width)
     return r.mX<=x+width*.5*PX&&r.mX+r.mWidth>=x-width*.5*PX&&
         r.mY<=y+width*.5*PY&&r.mY+r.mHeight>=y-width*.5*PY;
 }
-void KnockBack(Zombie* z,double distance,bool real=false)
+void MoveKnockBackCore41(Zombie*z,double distance,float x,bool real)
 {
-    if(!real){const auto*d=GetNativeSourceZombieData(z);if(d&&d->kind==233&&FusionUsesSource41Zombie(233)){if(NativeGarg41KnockBackNoop(z))return;real=true;}}
-    bool source313=false;if(!real&&NativeZombie313StatusTarget(z,FusionExtendedEffect313::Knockback,source313)&&!source313)return;
-    float x=0,y=0;if(!GetNativeBaseZombieGroundAnchor(z,x,y))return;
     auto* b=z->mBoard;
     const double origin=b->GetCellCenterX(0,z->mRow);
     const double sourceX=(x-origin)/PX-4.8;
@@ -131,6 +129,13 @@ void KnockBack(Zombie* z,double distance,bool real=false)
     if(real||(source&&FusionUsesSource41Zombie(source->kind))){if(!std::isfinite(distance))return;const double edge=right-2.2;moved=sourceX>edge?sourceX:(std::min)(sourceX+distance,edge);}
     else if(!TryGetFusionFireKnockBack(sourceX,right,distance,moved))return;
     z->mPosX+=static_cast<float>((moved-sourceX)*PX);z->mX=static_cast<int>(z->mPosX);
+}
+void KnockBack(Zombie* z,double distance,bool real=false)
+{
+    if(!real){const auto*d=GetNativeSourceZombieData(z);if(d&&d->kind==233&&FusionUsesSource41Zombie(233)){if(NativeGarg41KnockBackNoop(z))return;real=true;}}
+    bool source313=false;if(!real&&NativeZombie313StatusTarget(z,FusionExtendedEffect313::Knockback,source313)&&!source313)return;
+    float x=0,y=0;if(!GetNativeBaseZombieGroundAnchor(z,x,y))return;
+    MoveKnockBackCore41(z,distance,x,real);
 }
 bool SpawnRight(Plant* p,uint16_t kind,int first)
 {
@@ -779,6 +784,30 @@ bool EmitNativeSourceCaltropSquash41(Plant* p,float x,float y,int currentAttack)
  shot->mVelX=float(vx*PX*.01);shot->mVelZ=float(-vy*py*.01);shot->mAccZ=float(9.8*py*.0001);shot->mShadowY=float(y+SquashShadowY*py);return true;
 }
 void ApplyNativeSourceCaltropKnockBack41(Zombie* z,float distance){if(z&&!z->mDead)KnockBack(z,distance);}
+namespace {
+bool SourceKnockBackReason1Noop41(const NativePoisonRecipient41&key,Zombie*z)
+{
+ // Complete239 actualvirtual79 grouping: RET table; Legion status27 RET;
+ // Armed state1 RET. MachineNut/Loon reason1 forwards base without the
+ // separate reason0 originSpeed write. BlackFlag's /5 is in the shared core.
+ return FusionSourceKnockBackEmpty41(key.kind)||NativeGarg41KnockBackNoop(z)||
+  ((key.kind==226||key.kind==243)&&GetNativeFusionZombieStatus(z)==27);
+}
+}
+bool CanApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind))return false;
+ if(SourceKnockBackReason1Noop41(key,z))return true;
+ float x=0,y=0;return QueryNativeSourceZombieShadowAllocated41(key,x,y);
+}
+bool ApplyNativeSourceKnockBackAllocated41(const NativePoisonRecipient41&key,float distance)
+{
+ if(!std::isfinite(distance))return false;auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind))return false;
+ if(SourceKnockBackReason1Noop41(key,z))return true;
+ float x=0,y=0;if(!QueryNativeSourceZombieShadowAllocated41(key,x,y)||(z=ResolveNativePoisonRecipient41(key))==nullptr)return false;
+ MoveKnockBackCore41(z,distance,x,true);return true;
+}
+
 bool ApplyNativeSourceRealKnockBack41(Zombie* z,float distance)
 {
  const auto* d=GetNativeSourceZombieData(z);

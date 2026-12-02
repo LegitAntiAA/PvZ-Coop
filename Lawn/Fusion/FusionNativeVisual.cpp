@@ -313,6 +313,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{985,"plant-source41-985","portrait-source41-985"},
 PlantPackage{1407,"plant-source41-1407","portrait-source41-1407"},
 PlantPackage{5001,"plant-source41-5001","portrait-source41-5001"},
 PlantPackage{3000,"plant-source41-3000","portrait-source41-3000"},
@@ -895,6 +896,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{204,"projectile-source41-204","idle",0.0f},
 ProjectilePackage{171,"projectile-source41-171","idle",0.0f},
 ProjectilePackage{226,"projectile-source41-226","idle",0.0f},
 ProjectilePackage{225,"projectile-source41-225","idle",0.0f},
@@ -2996,7 +2998,10 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     if(IsNativeSourceGatling41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGatling41Pose(plant,phase))return false;
         out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=nullptr;out.actionSeconds=-1;
-        out.options.baseBlend.reset();if(phase.state)out.options.extraStates.push_back({phase.state,phase.seconds,1,1.f});
+        out.options.baseBlend.reset();if(phase.state){
+            FusionAnimationDrawOptions::ExtraState layer{phase.state,phase.seconds,1,1.f};
+            if(phase.outgoing)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+            out.options.extraStates.push_back(std::move(layer));}
         if(data->kind==1407){const char* bodies[]={"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"};
             for(unsigned stage=0;stage<3;++stage)out.options.nodeActivityOverrides.push_back({bodies[stage],stage==data->damageStage});}
     }
