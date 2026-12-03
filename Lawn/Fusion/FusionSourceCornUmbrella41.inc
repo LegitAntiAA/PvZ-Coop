@@ -369,10 +369,11 @@ void ResumeNativeSourceCornUmbrella41(Board*b,const SourceDelayedAction41&a)
 Projectile* EmitNativeSourceDoomThrow152_41(Board*b,int row,const FusionLobberLaunch&launch,int raw,int report,const Plant*emitter)
 {
  if(!std::isfinite(launch.spawn.x+launch.spawn.y+launch.velocityX+launch.velocityY+launch.accelerationY))return nullptr;
- if(report==-1&&(!emitter||!GetNativePlantData(emitter)||GetNativePlantData(emitter)->kind!=1303))return nullptr;
+ if(report==-1&&emitter&&(!GetNativePlantData(emitter)||GetNativePlantData(emitter)->kind!=1303))return nullptr;
  // Same genuine152 allocation as UmbrellaDoom; each source caller owns its SetSpeed.
  NativeProjectileData shot;shot.kind=152;shot.damage=raw;
- if(!PrepareNativeProjectileSource41(shot,report,8)||(emitter&&!MarkNativeSourceCapturedAttack41(shot,emitter))||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_LOBBED))return nullptr;
+ if(!PrepareNativeProjectileSource41(shot,report,8))return nullptr;if(report==-1&&!emitter)shot.sourceCapturedAttack41=true;
+ if((emitter&&!MarkNativeSourceCapturedAttack41(shot,emitter))||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_LOBBED))return nullptr;
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||raw<0||row<0||row>=GetNativeFusionRowCount(b)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,152))return nullptr;
  auto*q=b->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,3),row,PROJECTILE_PEA);if(!q)return nullptr;
  q->mMotionType=MOTION_LOBBED;q->mPosX=float(launch.spawn.x-20);q->mPosY=float(launch.spawn.y-20);q->mPosZ=q->mVelZ=0;q->mVelX=float(launch.velocityX);q->mVelY=float(launch.velocityY);q->mAccZ=float(launch.accelerationY);q->mRotation=q->mRotationSpeed=0;q->mShadowY=SourceCornUmbrellaNative41::LandY(b,float(launch.spawn.x),row);
@@ -410,5 +411,5 @@ bool UpdateNativeSourceUmbrellaDoom15241(Projectile*p)
  if(p->mBoard->mMainCounter&1)return true;const float floor=LandY(p->mBoard,p->mPosX+20,p->mRow),py=float(GetNativeFusionPixelsY(p->mBoard));
  if(p->mPosY+20>floor-.5f*py&&p->mVelY>0)return ApplyNativeSourceUmbrellaDoom152Impact41(p);
  p->mVelY+=p->mAccZ*2;p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mShadowY=floor;p->mX=int(p->mPosX);p->mY=int(p->mPosY);
- std::vector<uint32_t> order;if(GetNativeSourceZombieBirthOrder313(p->mBoard,order))for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(DoomTarget(p,z)&&DoomTouch(p,z))return ApplyNativeSourceUmbrellaDoom152Impact41(p);}return true;
+ std::vector<uint32_t> order;if(GetNativeSourceZombieBirthOrder313(p->mBoard,order))for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(DoomTarget(p,z)&&DoomTouch(p,z)){if(NativeSourceCabbageFume1369HitBlocked41(p,z))continue;NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);return ApplyNativeSourceUmbrellaDoom152Impact41(p);}}return true;
 }

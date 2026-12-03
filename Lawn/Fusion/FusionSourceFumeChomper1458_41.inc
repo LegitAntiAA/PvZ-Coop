@@ -7,6 +7,7 @@ struct Owner {
 };
 bool Host(Plant*p){return p&&p->mApp&&p->mBoard&&p->mApp->mBoard==p->mBoard&&!p->mApp->NetIsClient()&&!p->mDead&&p->mIsOnBoard&&!p->mNetGhost&&NativeSourceDamage41WorldSupported(p->mBoard);}
 bool Box(Plant*p,Zombie*z,const char*node,float length,float width){float x=0,y=0;std::array<MiasmaPoint41,8>a;uint8_t n=0;bool enabled=false,hit=false;
+ const auto*d=GetNativeSourceZombieData(z);if(!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie)return false;
  if(!GetNativeSourcePlantNodePoint(p,node,x,y)||!QueryNativeSourceRawRootCollider41(z,a,n,enabled)||!enabled)return false;const float py=float(GetNativeFusionPixelsY(p->mBoard));return FusionShulkBoxPolygon41(x,y-width*.5f*py,x+length*float(kFusionBasePixelsX),y+width*.5f*py,{a.data(),n},hit)&&hit;}
 bool Search(Plant*p){Zombie*z=nullptr;bool boss=false;while(p->mBoard->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d)continue;const int status=GetNativeFusionZombieStatus(z);if((d->kind==44||d->kind==46)&&status!=21)boss=true;if(z->mRow==p->mRow&&SourceBamboo41LandStatus(status)&&Box(p,z,"Shoot",7,5))return true;}return boss||NativeGoldMagnet269CanTrigger(p);}
 bool Attribute(const NativePlant41Key&key){if(auto*p=ResolveNativeAttributePlant41(key)){GetNativePlantData(p)->batchMode=0;AddNativeSourceStarMissionCount41(key.board,6);}return true;}

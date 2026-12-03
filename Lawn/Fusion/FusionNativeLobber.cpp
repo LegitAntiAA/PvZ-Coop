@@ -1,3 +1,8 @@
+#include "FusionSourceCabbageFume1369_41.h"
+#include "FusionSourceSetBulletChild41.h"
+#include "FusionNativeCornUmbrella41.h"
+#include "FusionNativeIceSword14341.h"
+#include "FusionNativeSpruce41.h"
 #include <bit>
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeWire.h"
@@ -214,6 +219,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
             d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}}
     p->mMotionType=MOTION_LOBBED;
     if(source41&&!PrepareNativeProjectileSource41(d,fromType,8)){p->Die();return nullptr;}
+    if(copiedCapture)d.sourceCapturedAttack41=true;
     if(capturedEmitter)(void)MarkNativeSourceCapturedAttack41(d,capturedEmitter);
     if(!AttachNativeProjectile(board,p,d)){p->Die();return nullptr;}
     p->mPosX=float(launch.spawn.x-20);p->mPosY=baseline-20;p->mPosZ=float(launch.spawn.y-baseline);
@@ -261,6 +267,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 }
 #include "FusionSourceWinterMelon957_41.inc"
 #include "FusionSourceThrower8_41.inc"
+#include "FusionSourceSetBulletChild41.inc"
 #include "FusionSourceMelonScaredy1500_41.inc"
 #include "FusionSourcePeaPult41.inc"
 #include "FusionSourceDoomCorn1411.inc"
@@ -929,6 +936,9 @@ bool Source41LobberImpact(Projectile* p,Zombie* primary)
 }
 bool ApplyNativeLobberImpact(Projectile* projectile, Zombie* primary)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(projectile,primary))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(projectile,primary);
+
     if(ApplyNativeGeneratedLobber41Impact(projectile,primary))return true;
     if(ApplyNativeGeneratedKernel41Impact(projectile,primary))return true;
     if (!IsNativeLobberProjectile(projectile)) return false;

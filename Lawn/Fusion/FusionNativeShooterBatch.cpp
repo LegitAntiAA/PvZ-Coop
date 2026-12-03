@@ -1,3 +1,4 @@
+#include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionNativeElementWallNut41.h"
@@ -1169,6 +1170,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourcePotatoPuff1170_41.inc"
 #include "FusionSourcePortalPeaPlant41.inc"
 #include "FusionSourceShooterDeps41.inc"
+#include "FusionSourceSetBulletSpecial1369_41.inc"
 #include "FusionSourceCactus4_41.inc"
 #include "FusionSourceGatling41.inc"
 #include "FusionSourceThreeGatling1271_41.inc"
@@ -1830,6 +1832,9 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 float GetNativeSourceBulletLandY41(Board*b,float x,int row){return Shooter33LandY41(b,x,row);}
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
     if(Hamburger243ProjectileHit41(p,z))return true;
     if(Jala312Projectile41(p))return Jala312Hit41(p,z);
     if(Watercan164Hit41(p,z))return true;

@@ -1,3 +1,4 @@
+#include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -890,6 +891,9 @@ bool NativeSourceFireSputter41Allowed(Zombie*z){return SourceKelp29SplashAllowed
 bool NativeSourceProjectileCircle41Touches(Projectile*p,Zombie*z,float radius){return SourceKelp29Touches(p,z,true,radius);}
 bool SourceKelp29Impact(Projectile*p,Zombie*z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
     if(!SourceKelp29(p))return false;
     if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
     const auto shot=*GetNativeProjectileData(p);SourceTrackKey41 key(p);
@@ -971,6 +975,9 @@ bool SourceKelp32Area(Projectile*p)
 }
 bool SourceKelp32Impact(Projectile*p,Zombie*z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
     if(!SourceKelp32(p))return false;
     if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
     const auto shot=*GetNativeProjectileData(p);if(shot.specialType==255)return true;
@@ -1145,6 +1152,9 @@ bool UpdateNativeWater268Projectile(Projectile* p)
 }
 bool ApplyNativeWater268ProjectileImpact(Projectile* p,Zombie* z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
     if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&d->kind==152)return ApplyNativeSourceUmbrellaDoom152Impact41(p);
     if(SourceKelp32Impact(p,z)||SourceKelp29Impact(p,z)||SourceIceCactusImpact41(p,z)||SourceTrackImpact41(p,z))return true;
     if(!IsNativeWater268Projectile(p)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!WaterCanHit(p,z))return false;

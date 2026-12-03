@@ -1,3 +1,4 @@
+#include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeGeneratedKernel41.h"
 #include "FusionGeneratedKernel41Rules.h"
@@ -78,6 +79,9 @@ struct KernelFacade41 {
 }
 bool ApplyNativeGeneratedKernel41Impact(Projectile* p,Zombie* z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedKernel41(data->kind))return false;
  if(p->mDead||data->hitLatched||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard))return true;

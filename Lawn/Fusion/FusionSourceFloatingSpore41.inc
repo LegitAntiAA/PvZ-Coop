@@ -1,14 +1,17 @@
 namespace {
 bool SourceFloatingSpore41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==263&&d->sourceFromType41==1492&&d->sourceMovingWay41==8;}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==263&&(d->sourceFromType41==1492||NativeCabbageFume1369Copy41(*d))&&d->sourceMovingWay41==8;}
 bool SourceFloatingSpore41Target(const Projectile*p,Zombie*z)
 {const auto*d=GetNativeSourceZombieData(z);return d&&z->mBoard==p->mBoard&&!z->mDead&&!z->mMindControlled&&z->mRow==p->mRow&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&FusionSource41ThrowerStatusAllowed(GetNativeFusionZombieStatus(z));}
 bool SourceFloatingSpore41Impact(Projectile*p,Zombie*z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
  if(!SourceFloatingSpore41(p))return false;if(!Host(p)||p->mDead)return true;
  if(z&&!SourceFloatingSpore41Target(p,z))return true;SourcePuffShooter41Call call(p,z);
- if(z&&!CanApplyNativeSourceProjectileDamage41(p,z,0,call.raw,1492,false))return true;
- if(z)(void)ApplyNativeSourceProjectileDamage41(p,z,0,call.raw,1492,false);if(!call.Same())return true;
+ if(z&&!CanApplyNativeSourceProjectileDamage41(p,z,0,call.raw,call.report,false))return true;
+ if(z)(void)ApplyNativeSourceProjectileDamage41(p,z,0,call.raw,call.report,false);if(!call.Same())return true;
  // Bullet263 uses actual Bullet_puff script (source prefab GUID347da017...); Type0, PS17, sound, Die.
  call.app->AddTodParticle(call.x,call.y,call.order,PARTICLE_PUFF_SPLAT);LawnNet::NetBroadcastParticle(call.app,call.x,call.y,call.order,PARTICLE_PUFF_SPLAT);
  if((z=call.Z(true))){FusionSource41ArmorFacts armor;FusionSource41ImpactSoundPlan sound;

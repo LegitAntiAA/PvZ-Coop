@@ -53,7 +53,8 @@ bool UpdateNativeIceSword14341(Projectile*p)
  }
  std::vector<uint32_t>zombies;Zombie*z=nullptr;while(b->IterateZombies(z))if(Target(p,z)){std::array<MiasmaPoint41,8>body;uint8_t n=0;bool active=false;if(QueryNativeMiasmaRootCollider41(z,body,n,active)&&active&&SourceMine41PolygonsTouch(shot,std::span<const MiasmaPoint41>(body.data(),n)))zombies.push_back(b->mZombies.DataArrayGetID(z));}
  for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&Target(p,z)){
-  const ShotKey hit(p,z);if(!CanApplyNativeSourceProjectileDamage41(p,z,0,hit.data.damage,-1,false)||!ApplyNativeSourceProjectileDamage41(p,z,0,hit.data.damage,-1,false))return true;
+  if(NativeSourceCabbageFume1369HitBlocked41(p,z))continue;NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+  const ShotKey hit(p,z);if(!CanApplyNativeSourceProjectileDamage41(p,z,0,hit.data.damage,hit.data.sourceFromType41,false)||!ApplyNativeSourceProjectileDamage41(p,z,0,hit.data.damage,hit.data.sourceFromType41,false))return true;
   ImpactSound(hit);if((p=hit.P()))p->Die();return true;}}
  return true;
 }

@@ -111,7 +111,7 @@ bool IsNativeSourceNpcCherryClass41(const Projectile*p)
  const bool chomper=d&&d->kind==3&&d->sourceFromType41==903&&!d->sourceShootByZombie41&&!d->sourceCapturedAttack41&&c&&
   c->sourceChomperCherry135From41.contains(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)));
  const bool water=d&&d->kind==3&&NativeSourceWaterPea343Tuple41(*d);
- if(!p||!d||!d->sourceRevision41||(!chomper&&!water&&(!d->sourceShootByZombie41||d->sourceFromType41!=-1))||
+ if(!p||!d||!d->sourceRevision41||(!chomper&&!water&&!(d->kind==1&&NativeCabbageFume1369Copy41(*d))&&(!d->sourceShootByZombie41||d->sourceFromType41!=-1))||
   (d->kind!=1&&d->kind!=3)||d->specialType||d->sourceBulletStatus41||d->sourceParentId41||d->sourceParentToken41)return false;
  const bool ownWay=p->mMotionType==MOTION_BACKWARDS||p->mMotionType==MOTION_LOBBED||p->mMotionType==MOTION_STRAIGHT;
  return ownWay&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
@@ -184,6 +184,9 @@ bool UpdateNativeSourceNpcCherryClass41(Projectile*p)
 
 bool ApplyNativeSourceNpcCherry1Hit41(Projectile*p,Zombie*z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
  const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=1||!d->sourceShootByZombie41||d->sourceFromType41!=-1||
   !NpcCherry41Host(p)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType))return false;
  return z?NpcCherry1Zombie41(p,z):NpcCherryLand41(p);

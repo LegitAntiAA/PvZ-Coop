@@ -10,6 +10,7 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeShooter267.h"
+#include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNative.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeShooterTiming.h"
@@ -432,6 +433,11 @@ bool IsNativeShooter267Projectile(const Projectile* p)
 bool MoveNativeShooter267Projectile(Projectile* p)
 {
     if(!IsNativeShooter267Projectile(p))return false;if(!Playing(p)||p->mDead)return true;
+    if(GetNativeProjectileData(p)->kind==7&&NativeCabbageFume1369Copy41(*GetNativeProjectileData(p))){
+        if(p->mBoard->mMainCounter&1)return true;const float py=float(GetNativeFusionPixelsY(p->mBoard)),floor=GetNativeSourceBulletLandY41(p->mBoard,p->mPosX+20,p->mRow);
+        if(p->mPosY+20>floor-.5f*py&&p->mVelY>0)return ApplyNativeSourceCabbagePuffPotato7Hit1369_41(p,nullptr);
+        p->mVelY+=p->mAccZ*2;p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);p->mShadowY=floor;return true;
+    }
     if(SourceSuperFirePea41(p)&&GetNativeProjectileData(p)->sourceMovingWay41==2){
         const float py=float(GetNativeFusionPixelsY(p->mBoard)),land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,p->mPosX+20,p->mRow):float(p->mBoard->GridToPixelY(0,p->mRow));float step=0;
         if(!TryGetFusionSource41ThreeStep(land+50-py,p->mPosY+p->mPosZ+20,GetNativeProjectileData(p)->sourceNormalSpeed41,step)){Retire(p);return true;}
@@ -461,6 +467,7 @@ bool NativeShooter267ProjectileCanHit(const Projectile* p,Zombie* z)
     (p->mRow==z->mRow||(GetNativeProjectileData(p)->kind==7&&GetNativeProjectileData(p)->specialType==2));}
 bool ApplyNativeShooter267ProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(ApplyNativeSourceCabbagePuffPotato7Hit1369_41(p,z))return true;
     if(UltimateSteel41Impact(p,z))return true;
     if(SourceSuperFirePea41Impact(p,z))return true;
     if(!IsNativeShooter267Projectile(p))return false;if(!Playing(p)||p->mDead)return true;

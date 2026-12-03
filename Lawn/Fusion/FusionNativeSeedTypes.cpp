@@ -1,4 +1,4 @@
-﻿#include "FusionSourcePeaPult41Rules.h"
+#include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceReactive41Rules.h"
@@ -68,6 +68,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
+    if(kind==1237&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
     if(kind==1377&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
     if(FusionUsesSource41Plant(kind)&&SourceDoomShooter41MainKind(kind))return kind==1440?SEED_THREEPEATER:SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&(kind==930||kind==972))return SEED_PEASHOOTER;

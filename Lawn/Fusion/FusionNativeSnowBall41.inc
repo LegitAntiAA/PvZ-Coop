@@ -79,7 +79,10 @@ Projectile* CreateNativeSourceSnowBall41(Board*b,int row,float x,float y,int raw
 }
 bool ApplyNativeSourceSnowBall41Impact(Projectile*p,Zombie*z)
 {
- if(!IsNativeSourceSnowBall41Projectile(p))return false;if(!SnowBall41Host(p)||!z||!SnowBall41Target(p,z))return true;
+ if(!IsNativeSourceSnowBall41Projectile(p))return false;
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 throwScope(p,z);
+ if(!SnowBall41Host(p)||!z||!SnowBall41Target(p,z))return true;
  const ShotKey key(p,z);if(!CanApplyNativeSourceProjectileDamage41(p,z,3,key.data.damage,key.data.sourceFromType41,false)||!EnsureNativeSnowBall363Resources(key.w.b))return true;
  Fx(key,24);if(!(p=key.P())||!(z=key.Z()))return true;
  ApplyNativeSourceProjectileDamage41(p,z,3,key.data.damage,key.data.sourceFromType41,false);
@@ -146,7 +149,9 @@ bool UpdateNativeSourceSnowBall41Projectile(Projectile*p)
  }
  std::vector<uint32_t>zombies;Zombie*z=nullptr;while(b->IterateZombies(z))if(SnowBall41Target(p,z)&&SnowBall41Touches(p,z))zombies.push_back(b->mZombies.DataArrayGetID(z));
  for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&SnowBall41Target(p,z)){ApplyNativeSourceSnowBall41Impact(p,z);return true;}}
- if((p=key.P())&&key.data.sourceMovingWay41==8&&p->mVelY>0&&p->mPosY+20>p->mShadowY-.5f*py){
+ // Source HitLandUpdate has an immediate way8 return. Preserve the existing
+ // unrelated101/other emitters; the exact1369 copy path never calls HitLand.
+ if((p=key.P())&&!NativeCabbageFume1369Copy41(key.data)&&key.data.sourceMovingWay41==8&&p->mVelY>0&&p->mPosY+20>p->mShadowY-.5f*py){
   Fx(key,24);SnowBall41Sound(key,false);
   if((p=key.P())&&!GetNativeProjectileData(p)->isZombieBullet)(void)ApplyNativeSourceSnowBall41LandingSplash(p);
   if((p=key.P()))p->Die();

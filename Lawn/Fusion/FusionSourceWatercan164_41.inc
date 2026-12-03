@@ -40,6 +40,9 @@ bool Watercan164SearchCan41(Projectile*p)
 }
 bool Watercan164Hit41(Projectile*p,Zombie*z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
  if(!Watercan16441(p))return false;if(!Host(p)||p->mDead)return true;SourcePuffShooter41Call call(p,z);
  FusionSource41ImpactSoundPlan sounds;
  if(z){if(!Watercan164Target41(p,z)||!CanApplyNativeSourceProjectileDamage41(p,z,4,call.raw,call.report,false)||!SourcePlainPeaSound41(z,8,sounds))return true;}

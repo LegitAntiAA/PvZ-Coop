@@ -201,6 +201,7 @@ const FusionRecipe kRecipes[] =
     {7, 21, 1393}, // Fusion4.1 source acquisition
     {7, 23, 1356}, // Fusion4.1 source acquisition
     {7, 25, 1158}, // FumeShroom + Magnetshroom -> MagnetFume
+    {7, 26, 1369}, // Fusion4.1 source acquisition
     {7, 29, 1172}, // FumeShroom + Garlic -> GarlicFume
     {7, 30, 1453}, // Fusion4.1 source acquisition
     {7, 31, 1447}, // Fusion4.1 source acquisition
@@ -353,6 +354,7 @@ const FusionRecipe kRecipes[] =
     {15, 13, 1050}, // Tanglekelp + Squash -> Squashkelp
     {15, 14, 1051}, // Tanglekelp + ThreePeater -> Threekelp
     {15, 16, 1049}, // Tanglekelp + Jalapeno -> Jalakelp
+    {15, 17, 1237}, // Fusion4.1 source acquisition
     {15, 18, 1056}, // Tanglekelp + TorchWood -> KelpTorch
     {15, 1047, 1066}, // Tanglekelp + ThreeSquash -> SuperKelp
     {16, 0, 1319}, // Reviewed Fusion4.1 acquisition
@@ -532,6 +534,7 @@ const FusionRecipe kRecipes[] =
     {26, 0, 1499}, // Fusion4.1 source acquisition
     {26, 1, 1111}, // Cabbagepult + SunFlower -> SunCabbage
     {26, 3, 1262}, // Fusion4.1 source acquisition
+    {26, 7, 1369}, // Fusion4.1 source acquisition
     {26, 10, 1375}, // Fusion4.1 source acquisition
     {26, 11, 1399}, // Fusion4.1 source acquisition
     {26, 13, 1378}, // Fusion4.1 source acquisition

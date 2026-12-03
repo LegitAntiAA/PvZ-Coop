@@ -400,7 +400,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.I32(v.sourcePeaFumeBaseDamage41);io.U32(v.sourcePeaFumeBoosts41);
     io.Bool(v.sourceRevision41);if(v.sourceRevision41&&v.kind==267){auto&s=v.sourcePeaPultReceiver267_41;io.U16(s.plant.id);io.U32(s.plant.token);io.F32(s.x);io.F32(s.y);io.F32(s.remaining);io.Bool(s.active);}
     if(!SourcePeaPultReceiverValid267_41(v.sourceRevision41,v.kind,v.sourcePeaPultReceiver267_41))io.valid=false;
-    if(v.sourceRevision41&&v.kind==266)io.Bool(v.sourcePeaCabbageBounced41);else if(v.sourcePeaCabbageBounced41)io.valid=false;if(v.sourceRevision41&&(v.kind==268||v.kind==265||v.kind==267)){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);
+    if(v.sourceRevision41&&v.kind==266)io.Bool(v.sourcePeaCabbageBounced41);else if(v.sourcePeaCabbageBounced41)io.valid=false;if(v.sourceRevision41&&(v.kind==268||v.kind==265||v.kind==267)){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);if(v.sourceRevision41&&v.sourceMovingWay41==8){io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);}else if(v.sourceTargetPlant41.id||v.sourceTargetPlant41.token)io.valid=false;
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
     io.F32(v.sourceNormalSpeed41);
     if(v.kind==3)io.U8(v.sourceRogueStatus41);
@@ -1178,6 +1178,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1237){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1458){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1303){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1198){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
@@ -1541,6 +1542,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     {
         const auto& v = record.data;
         const auto state=std::find_if(frame.star269Projectiles.begin(),frame.star269Projectiles.end(),[&](const auto& s){return s.id==record.id;});
+        if(v.sourceTargetPlant41.id){const auto target=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto&r){return r.id==v.sourceTargetPlant41.id&&r.data.instanceToken==v.sourceTargetPlant41.token&&r.data.kind==1369&&FusionUsesSource41Plant(1369);});if(target==frame.plants.end())return false;}
         if(v.sourceTargetId41){
             if(v.kind==164){const auto target=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto&r){return r.id==v.sourceTargetId41&&r.data.instanceToken==v.sourceTargetToken41&&r.data.kind==365&&FusionUsesSource41Plant(365);});if(target==frame.plants.end())return false;}
             else {const auto target=std::find_if(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&r){return r.id==v.sourceTargetId41;});if(target==frame.zombieIdentities.end()||target->data!=v.sourceTargetToken41)return false;}}

@@ -26,10 +26,13 @@ bool UltimateChomperProjectileTarget41(Projectile*q,Zombie*z)
 bool IsNativeSourceUltimateChomperProjectile41(const Projectile*q)
 {
  const auto*d=GetNativeProjectileData(q);return d&&d->sourceRevision41&&((d->kind==89&&d->sourceFromType41==-1&&!d->sourceCapturedAttack41)||
-  (d->kind==3&&d->sourceFromType41==903&&d->sourceCapturedAttack41))&&NativeProjectileMetadataValid(*d,q->mProjectileType,q->mMotionType);
+  (d->kind==3&&(d->sourceFromType41==903||NativeCabbageFume1369Copy41(*d))&&d->sourceCapturedAttack41))&&NativeProjectileMetadataValid(*d,q->mProjectileType,q->mMotionType);
 }
 bool HitNativeSourceUltimateChomperProjectile41(Projectile*q,Zombie*hit)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(q,hit))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(q,hit);
+
  if(!IsNativeSourceUltimateChomperProjectile41(q))return false;
  if(q->mDead||q->mNetGhost||q->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(q->mBoard))return true;
  if(GetNativeProjectileData(q)->kind==3)return ApplyNativeShooterBatchProjectileImpact(q,hit);

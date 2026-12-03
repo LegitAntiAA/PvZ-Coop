@@ -1,4 +1,5 @@
 #include "FusionNativeFumeChomper1458_41.h"
+#include "FusionNativeCaltropKelp1237_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateChomper41.h"
 #include "FusionNativeUltimateMelon964_41.h"
@@ -114,6 +115,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateCannon915_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCannon915_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceCaltropKelp1237_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropKelp1237_41(plant))plant->Die(255);return;}
     if(IsNativeSourceFumeChomper1458_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceFumeChomper1458_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateMelon964_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateMelon964_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotTail41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotTail41(plant))plant->Die(255);return;}
@@ -362,6 +364,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
+    if(UpdateNativeSourceCaltropKelp1237_41(plant))return;
     if(UpdateNativeSourceFumeChomper1458_41(plant))return;
     if(UpdateNativeSourceUltimateMelon964_41(plant))return;
     if(UpdateNativeSourcePotTail41(plant))return;

@@ -1,3 +1,4 @@
+#include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeLotusAloes1227_41.h"
@@ -396,6 +397,9 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourcePeaCabbage266Receiver41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
+ if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
+ NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
+
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
  if(data->kind==137&&!z)return ApplyNativeSourceLotusRecover137Land41(p);

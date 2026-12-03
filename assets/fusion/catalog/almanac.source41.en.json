@@ -3189,6 +3189,14 @@
       "sourceFieldsSha256": "bc49c4f96d1303c7e9f1baf5e83663ba785c923d3f499f6ef70f944f463591e7"
     },
     {
+      "id": 1237,
+      "name": "Spike-kelp",
+      "introduce": "<align=left><color=black>Spike-Kelp always felt like the runt of the spikeweed family—small, unnoticeable, and half-submerged. The others tried to cheer him up: \"Hey, at least you're still more popular than that prickly old Spike-nut.\"</color>",
+      "info": "Spike-kelp applies Tangle Value to zombies that swin over it.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>Attacks add 1 Tangle Value. Takes 10 damage every time he attacks a vehicle.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "85e2b03148bc8ff74a7ebae6fbc9dd63d46095f2b63cb2d685426489ebb4540f"
+    },
+    {
       "id": 1238,
       "name": "Tangle Weed",
       "introduce": "<align=left><color=black>Founder of the now-famous aquatic foot massage empire, Tangle Weed has redefined spa therapy. With branches in every biome and a new line of vehicular massage lanes, business is booming—especially with traffic this bad.</color>",
@@ -4171,6 +4179,14 @@
       "info": "Golden Ice-shroom freezes the screen on appearence, but remains afterwards, it can use its ultimate to chill and damage zombies in range multiple times!\n\n<color=black>Special: </color><color=#8B0000>Triggers an Ice-shroom effect once on appearance (does not disappear afterwards).</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 3000 Coins, Cooldown: 2s; repeats the following effects 4 times on targets within a 2.2-tile radius:\n-Deals 200 damage, applies Chill and 25 Cryo point, and reduces the target's Cryo cap by 100.\n-Fires an icicle at each target dealing 20 damage. Icicles deal 2× damage to Chilled zombies and 4× damage to frozen zombies.</color>",
       "cost": "Upgrade Cost: <color=#8B0000>3000 Coins</color>\n",
       "sourceFieldsSha256": "590cc069b2bb25ef0d87db3521ea90db4276339199695ce054b2dff4ca287999"
+    },
+    {
+      "id": 1369,
+      "name": "Rebound-shroom",
+      "introduce": "<align=left><color=black>Table tennis is a shared passion of both plants and zombies, and Rebound Shroom is a household name in the zombie world, having defeated countless graveyard champions. By reporting opponents for the foul of returning the ball with their heads, he has claimed gold medals in over a dozen Plant-Zombie Table Tennis Championships, while his not-too-bright opponents have never noticed that he commits the very same foul himself.</color>",
+      "info": "Rebound-shroom can bounce a launched projectile between itself and a zombie until the projectile runs out of velocity.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When a lobbed projectile in the same lane hits a zombie in front, it will rebound toward Rebound-shroom and then continue bouncing back and forth between the two.\n<color=black>•</color> Only one projectile can be bounced at a time; the bounce height gradually decreases until it hits the ground.\n<color=black>•</color> Does not bounce squash projectiles or projectiles that can already bounce on their own.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "f162ffaf3ae4e423e7d4ee91630d573551aca8a58506d17c4c8842b906fc2d32"
     },
     {
       "id": 1371,

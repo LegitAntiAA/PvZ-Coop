@@ -1,3 +1,5 @@
+#include "FusionNativeDefaultHeavyWay8_41.h"
+#include "FusionSourceProjectileCore41Rules.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionSourceUltimateCannon915_41Rules.h"
@@ -249,6 +251,7 @@ void Impact(Projectile* p)
     p->Die();
 }
 }
+#include "FusionNativeDefaultHeavyWay8_41.inc"
 #include "FusionSourceUltimateMelon964_41.inc"
 #include "FusionSourceUltimateCannon915_41.inc"
 Projectile* SpawnNativeSourceSunCannon41(Board* b,int row,int raw,float x,float y,float targetX,float targetY)
@@ -362,6 +365,7 @@ bool GetNativeCannon268VisualPose(const Plant* p,const char*& state,float& secon
 }
 bool IsNativeCannon268Projectile(const Projectile* p)
 {
+    if(IsNativeSourceDefault187Way8_41(p))return true;
     const auto* d=GetNativeProjectileData(p);
     return p&&p->mBoard&&IsNativeFusionBoard(p->mBoard)&&d&&IsFusionCannon268Way14(d->kind)&&
         d->specialType==14&&p->mProjectileType==PROJECTILE_COBBIG&&p->mMotionType==MOTION_LOBBED;
@@ -370,6 +374,7 @@ bool GetNativeCannon268ProjectileCenter(const Projectile* p,float& x,float& y)
 {if(!IsNativeCannon268Projectile(p))return false;x=p->mPosX+20;y=p->mPosY+p->mPosZ+20;return true;}
 bool MoveNativeCannon268Projectile(Projectile* p)
 {
+    if(IsNativeSourceDefault187Way8_41(p))return MoveSourceDefault187Way8_41(p);
     if(!IsNativeCannon268Projectile(p))return false;if(!Host(p)||p->mDead)return true;
     if(p->mProjectileAge>=100&&GetNativeProjectileData(p)->sourceRevision41&&GetNativeProjectileData(p)->kind==187){
         p->mPosX=p->mCobTargetX-20;p->mX=int(p->mPosX);p->mRotation=kFusionCannon268DownRotation;

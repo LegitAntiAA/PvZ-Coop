@@ -1,6 +1,7 @@
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeKinematics41.h"
 #include "FusionNativeStar269.h"
+#include "FusionSourceCabbageFume1369_41.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeSunEfficiency41.h"
@@ -89,6 +90,8 @@
 #include <array>
 #include <limits>
 #include <bit>
+
+#include "FusionSourceCabbageFume1369_41.inc"
 namespace LawnFusion {
 void StepNativeSourceLichenYield41(Plant*p)
 {
@@ -126,7 +129,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -514,6 +517,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
  if(!InitializeNativeSourceAttack41(p,GetNativePlantData(p)->kind==1007?SourcePlantAttack41Policy::PlainPlant:SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(d->kind==1369)return InitializeNativeSourceCabbageFume1369_41(p);
  if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
  if(d->kind==1364)return Potathisom41Initialize(p);
  if(d->kind==983)return DeathMine983Initialize41(p);
@@ -586,6 +590,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==1369)return UpdateNativeSourceCabbageFume1369_41(p);
  if(SourceGrave41Kind(d->kind))return Grave41Update(p);
  if(d->kind==1364)return Potathisom41Update(p);
  if(d->kind==983)return DeathMine983Update41(p);
@@ -631,6 +636,7 @@ bool UpdateNativeReactive41(Plant* p) {
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
  if(d->kind==1303){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomSea1303Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
+ if(d->kind==1369){SourceAttackTimelinePose41 pose;if(!GetNativeSourceCabbageFume1369Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1451){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==1198){SourceAttackTimelinePose41 pose;if(!GetNativeSourceJalaStar1198Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1043){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomFume1043Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}

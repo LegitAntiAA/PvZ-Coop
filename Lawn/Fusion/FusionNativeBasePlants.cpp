@@ -1,6 +1,9 @@
 #include "FusionPlantAttack41Timeline.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceFumeChomper1458_41Rules.h"
+#include "FusionSourceCaltropKelp1237_41Rules.h"
+#include "FusionNativeCaltropKelp1237_41.h"
+#include "FusionSourceCaltrop41Rules.h"
 #include "FusionNativeFumeChomper1458_41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeDefender.h"
@@ -156,6 +159,7 @@ Zombie* FindChomperTarget(Plant* plant)
 
 #include "FusionSourceChomperDerived41.inc"
 #include "FusionSourceFumeChomper1458_41.inc"
+#include "FusionSourceCaltropKelp1237_41.inc"
 #include "FusionSourceSetCherry41.inc"
 #include "FusionSourceFloatingFume41.inc"
 #include "FusionSourceFumeDerived41.inc"

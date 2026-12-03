@@ -56,6 +56,7 @@
 #include "../Fusion/FusionNativePlantwalker41.h"
 #include "../Fusion/FusionNativePlantDisable363.h"
 #include "../Fusion/FusionNativeWire.h"
+#include "../Fusion/FusionSourceCabbageFume1369_41.h"
 #include "../Fusion/FusionNativeEffects269.h"
 #include "../Fusion/FusionNativeAdventureProgress273.h"
 #include "../Fusion/FusionNativeAdventure273.h"
@@ -345,6 +346,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             {
                 LawnFusion::NativeProjectileData captured;
                 if(!LawnFusion::CaptureNativeProjectileSource41(projectile,captured))return false;
+                LawnFusion::CaptureNativeSourceCabbageFume1369Target41(board,captured);
                 if(captured.sourceRevision41&&LawnFusion::NativeProjectileHasSourceTarget41Fields(captured)){
                     if(captured.kind==164){auto*target=board->mPlants.DataArrayTryToGet(captured.sourceTargetToken41);const auto*identity=LawnFusion::GetNativePlantData(target);
                         if(!target||target->mDead||!identity||identity->kind!=365||target->mNetId!=captured.sourceTargetId41||identity->instanceToken!=captured.sourceTargetToken41){captured.sourceTargetId41=0;captured.sourceTargetToken41=0;}}

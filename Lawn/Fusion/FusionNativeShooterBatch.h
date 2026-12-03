@@ -175,6 +175,7 @@ bool MoveNativeShooterBatchProjectile(Projectile* projectile);
 bool NativeShooterBatchProjectileExpired(const Projectile* projectile);
 bool NativeShooterBatchProjectileCanHit(const Projectile* projectile,Zombie* zombie);
 bool HandleNativeShooterBatchProjectileCollision(Projectile* projectile);
+bool ApplyNativeSourceCabbagePuffPotato7Hit1369_41(Projectile*,Zombie*);
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* projectile,Zombie* zombie);
 // CheckPlant's immediate Rebound and HitPlant's target selection precede the
 // source BombCherry.Start continuation. Root queues that continuation on the
