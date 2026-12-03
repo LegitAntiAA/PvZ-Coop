@@ -1,4 +1,7 @@
 #include "FusionNativeTravelPlantActions369.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeHeavyZombie313BBridge.h"
+#include "FusionNativeShooterTiming.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeShooterBatch.h"
@@ -205,10 +208,13 @@ void SourceHypnoSummon41(Plant*p)
     (void)TrySpawnNativeSummon269(p,choice,p->mRow,x); // Real source factory, MC and post-armor callback.
 }
 }
+
+#include "FusionSourceHypnoMagnet1157_41.inc"
 bool IsNativeSummonPlants269(const Plant* p){const auto* d=GetNativePlantData(p);return d&&IsFusionSummonPlants269Kind(d->kind);}
 bool InitializeNativeSummonPlants269(Plant* p)
 {
     if(!IsNativeSummonPlants269(p)||!Host(p))return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(d->kind);if(!definition)return false;
+    if(SourceHypnoMagnet1157_41(p))return HypnoMagnet1157Initialize41(p);
     p->mPlantHealth=p->mPlantMaxHealth=definition->maxHealth;p->SetSleeping(false);p->mWakeUpCounter=0;p->mState=STATE_NOTREADY;
     p->mShootingCounter=p->mLaunchCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;
     d->animationSpeed=RandRangeFloat(.9f,1.1f);d->idleSeconds=0;d->shootSeconds=-1;d->productionTicks=d->pendingProductionTicks=0;
@@ -226,6 +232,7 @@ bool InitializeNativeSummonPlants269(Plant* p)
 void UpdateNativeSummonPlants269Phase(Plant* p)
 {
     if(!IsNativeSummonPlants269(p)||!Playing(p)||p->mDead)return;auto* d=GetNativePlantData(p);
+    if(SourceHypnoMagnet1157_41(p))return;
     if(const auto* t=FindFusionSummonPlants269Timing(d->kind))UpdateNativeShooterPhase(p,*t);
     else
     {d->idleSeconds+=.01f;if(d->kind==1166&&d->shootSeconds>=0)
@@ -235,6 +242,7 @@ void UpdateNativeSummonPlants269Phase(Plant* p)
 }
 bool UpdateNativeSummonPlants269(Plant* p)
 {
+    if(SourceHypnoMagnet1157_41(p)&&Playing(p)&&!p->mDead)return HypnoMagnet1157Update41(p);
     if(!IsNativeSummonPlants269(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
     if(SourceHypnoSummoner41(p)){
         if(!d->batchBagCount){p->Die(0);return true;}
@@ -276,6 +284,7 @@ bool UpdateNativeSummonPlants269(Plant* p)
 bool DispatchNativeSummonPlants269Events(Plant* p)
 {
     if(!IsNativeSummonPlants269(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
+    if(SourceHypnoMagnet1157_41(p))return true;
     const auto* timing=FindFusionSummonPlants269Timing(d->kind);if(!timing||d->shootSeconds<0)return true;
     for(size_t i=0;i<timing->eventClipSeconds.size();++i)
     {
@@ -305,12 +314,14 @@ bool CanUseNativeSummonPlants269Item(const Plant* p,FusionEquipmentType type,con
     {const auto* coin=GetNativeEquipmentData(item);return !Weapon(p)&&(FusionUsesSource41Plant(d->kind)?d->sourceAttribute41.ready&&d->sourceAttribute41.remaining==0:d->productionTicks==0)&&
         (!item||(!item->mDead&&item->mBoard==p->mBoard&&coin&&!coin->weapon));}
     if(d->kind!=1157)return false;
+    if(SourceHypnoMagnet1157_41(p)){for(unsigned draw=0;draw<3;++draw){const auto kind=HypnoMagnet1157Choice41(unsigned(type),draw,p->mBoard->GetGridSquareTypeAt(p->mPlantCol,p->mRow)==GRIDSQUARE_POOL);if(!FindFusionZombieProfile(kind)||!EnsureNativeSourceZombieVisuals(p->mBoard,kind))return false;}return true;}
     for(int draw=0;draw<3;++draw){FusionSummon269Choice c;if(!TryChooseFusionMagnet269(uint8_t(type),draw,Wet(p),c)||!FindFusionZombieProfile(c.kind)||!EnsureNativeSourceZombieVisuals(p->mBoard,c.kind))return false;}
     return true;
 }
 bool TryUseNativeSummonPlants269Item(Plant* p,FusionEquipmentType type,Coin* item)
 {
     if(!CanUseNativeSummonPlants269Item(p,type,item))return false;auto* d=GetNativePlantData(p);
+    if(SourceHypnoMagnet1157_41(p)){if(item&&(item->mBoard!=p->mBoard||!ConsumeNativeEquipment(item)))return false;d->batchBagCount=uint16_t(type);d->batchMode=2;d->sourceAttack41.timeline.shootQueued=true;return true;}
     if(d->kind==1157)
     {if(item&&(item->mBoard!=p->mBoard||!ConsumeNativeEquipment(item)))return false;d->batchBagCount=uint16_t(type);d->batchMode=2;return BeginNativeShooterShot(p,*FindFusionSummonPlants269Timing(1157));}
     if(!item)return true; // Source null Bucket succeeds without creating a weapon.

@@ -37,7 +37,7 @@ bool FusionSummonPlants269StateValid(uint16_t k,uint8_t mode,uint16_t bag,uint16
     case 928:return mode==1&&!bag&&!colors&&!ticks;
     case 1147:return !mode&&!bag&&colors<=16383&&ticks<=4500;
     case 1150:return mode<=1&&!bag&&!colors&&ticks<=500;
-    case 1157:return (mode==0||mode==2)&&bag<=10&&!colors&&!ticks;
+    case 1157:return (mode==0||mode==2)&&bag<=(FusionUsesSource41Plant(1157)?11:10)&&!colors&&!ticks;
     case 1166:return mode<=1&&bag<=5&&!colors&&ticks<=1500&&launch<=300&&impacts<5;
     default:return !mode&&!bag&&!colors&&!ticks&&!impacts;
     }

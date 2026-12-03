@@ -2549,6 +2549,14 @@
       "sourceFieldsSha256": "afd3de6627b187f1cf303396e9982b1c710c06506be9913ae63d9988c4e82f85"
     },
     {
+      "id": 1157,
+      "name": "Hypno Magnet",
+      "introduce": "<align=left><color=black>After countless days and nights of research, Hypno Magnet finally mastered the art of the magnetic charm field. 'Now I can better persuade zombie friends to fight alongside us,' he said. 'Some think I threaten them with metal tools, but one day, the truth will come to light.'</color>",
+      "info": "Hypno Magnet consumes metal objects and summons the corresponding zombies to fight for you.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Uses metal objects to spawn hypnotized zombies with 40% HP.\n<color=black>•</color> Auto-uses metals generated from Solar Magnet behind itself and those consumed by Magnet-shrooms in the same Magnetic System.\n<color=black>•</color> When bitten, hypnotizes the attacker, then reverts to a Magnet-shroom.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "aa5ce553a856a3da5f8f52db3e35686336c11780e83eaafec1ed53757cb9bffc"
+    },
+    {
       "id": 1158,
       "sourceFieldsSha256": "8795cbe9983bdf1692f821db4c2d4065ef23e93ed50eb9371d5534316d3733ba",
       "name": "Morph-shroom",

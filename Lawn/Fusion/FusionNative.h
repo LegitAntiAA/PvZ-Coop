@@ -1,6 +1,7 @@
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
 #include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceUltimateChomper41Rules.h"
+#include "FusionSourceHypnoMagnet1157_41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativeSnowMap41.h"
 #include "FusionSourceSeedLibraryCost41Data.h"
@@ -510,6 +511,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=1238)&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1157)return (d.batchMode==0||d.batchMode==2)&&d.batchBagCount<=11&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&SourceHypnoMagnet1157Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;

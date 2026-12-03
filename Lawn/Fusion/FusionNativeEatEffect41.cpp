@@ -2,6 +2,8 @@
 #include "FusionNativeZombies.h"
 #include "FusionNativeEatEffect41.h"
 #include "FusionNativeHypnoBite41.h"
+#include "FusionNativePlacement.h"
+#include "FusionNativeAttributeClock41.h"
 #include "FusionEatEffect41Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeAction266.h"
@@ -149,9 +151,22 @@ NativeSourceEatResult41 Garlic(const Pair& p,int& damage,bool poisonApplied)
 }
 }
 bool NativeSourceEatEffect41OwnsReaction(Zombie* z,Plant* p)
-{if(NativeSourceHypnoBite41OwnsReaction(p))return true;Pair pair;SourceEatReaction41 reaction;return Prepare(z,p,pair,reaction);}
+{if(const auto*d=GetNativePlantData(p);d&&d->kind==1157&&FusionUsesSource41Plant(1157))return true;if(NativeSourceHypnoBite41OwnsReaction(p))return true;Pair pair;SourceEatReaction41 reaction;return Prepare(z,p,pair,reaction);}
 NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& damage)
 {
+    if(const auto*d=GetNativePlantData(p);d&&d->kind==1157&&FusionUsesSource41Plant(1157)){
+        Pair pair;NativePlant41Key key;
+        if(!Capture(z,p,pair)||!TryBindNativePlant41(p,key)||!KnownControl(pair,FusionControlOperation41::SetMindControl)||
+           !CanCreateNativeSourceFreeSet41(pair.board,25))return NativeSourceEatResult41::SkipBite;
+        const int col=p->mPlantCol,row=p->mRow;
+        const auto same=[&](){const auto*c=key.app->mBoard==key.board&&GetNativeContextLifetimeSerial41(key.board)==key.lifetimeSerial?GetNativeContext(key.board):nullptr;return c&&c->epoch==key.epoch;};
+        // Zombie.EatEffect708350 actual1157 branch: virtual MC, Die0,
+        // then SetPlant25(isFreeSet=false,withEffect=true), even if MC rejects.
+        z->StartMindControlled();if(!same())return NativeSourceEatResult41::ActorsRetired;
+        if((p=ResolveNativeAttributePlant41(key)))p->Die(0);
+        if(same()){Plant*replacement=nullptr;(void)TryCreateNativeSourceSetPlant41(pair.board,col,row,25,replacement);}
+        return NativeSourceEatResult41::ActorsRetired;
+    }
     const auto custom=ApplyNativeSourceHypnoBite41(z,p);
     if(custom!=NativeSourceEatResult41::Unbound)return custom;
     Pair pair;SourceEatReaction41 reaction;

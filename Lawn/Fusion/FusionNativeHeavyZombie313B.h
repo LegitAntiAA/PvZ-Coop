@@ -73,6 +73,7 @@ bool BeginNativeHeavyZombie313BDeath(Zombie*,NativeHeavyZombie313BState&,const N
 bool NativeHeavyZombie313BContact(Zombie*,NativeHeavyZombie313BState&,Plant*,const NativeHeavyZombie313BHooks&);
 bool NativeHeavyZombie313BLoseLadder(Zombie*,NativeHeavyZombie313BState&,const NativeHeavyZombie313BHooks&);
 bool NativeHeavyZombie313BLoseJumper(Zombie*,NativeHeavyZombie313BState&,int sourceReason,const NativeHeavyZombie313BHooks&);
+bool NativeMiner313BRise41(Zombie*,NativeHeavyZombie313BState&,const NativeHeavyZombie313BHooks&);
 bool NativeMiner313BAxeLost(Zombie*,NativeHeavyZombie313BState&,bool naturalRise,const NativeHeavyZombie313BHooks&);
 bool KillNativeCatapult313BByCaltrop(Zombie*,NativeHeavyZombie313BState&,const NativeHeavyZombie313BHooks&);
 bool ApplyNativeCatapult313BBodyDamage(Zombie*,int damage,const NativeHeavyZombie313BHooks&);

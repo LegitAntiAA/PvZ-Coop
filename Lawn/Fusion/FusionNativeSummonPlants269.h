@@ -6,6 +6,8 @@ class Plant;class Zombie;class Coin;class Projectile;class Board;
 namespace LawnFusion
 {
 struct NativeSourceBlastAfter41;
+struct SourceAttackTimelinePose41;
+bool GetNativeSourceHypnoMagnet1157Pose41(const Plant*,SourceAttackTimelinePose41&);
 bool IsNativeSummonPlants269(const Plant*);
 bool InitializeNativeSummonPlants269(Plant*);
 bool UpdateNativeSummonPlants269(Plant*);
