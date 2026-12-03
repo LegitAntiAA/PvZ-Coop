@@ -2,13 +2,13 @@
 // current native age and velocity are authoritative; no substitute bullet classes.
 namespace {
 bool Hamburger243Projectile41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&((NativeSourceUltimateFume24Tuple41(*d)||NativeSourceHamburger243ProjectileTuple41(*d))&&(d->kind!=39||d->sourceMovingWay41==0)||NativeSourceProjectilePhysicalMode41(*d)&&SourceHamburger243Payload41(d->kind))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+{const auto*d=GetNativeProjectileData(p);return d&&((SourceSquashDoomClass41(d->kind)||NativeSourceUltimateFume24Tuple41(*d)||NativeSourceHamburger243ProjectileTuple41(*d))&&(d->kind!=39||d->sourceMovingWay41==0)||NativeSourceProjectilePhysicalMode41(*d)&&SourceHamburger243Payload41(d->kind))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 bool Hamburger243ProjectileTarget41(const Projectile*p,Zombie*z)
 {
- if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical)){if(physical->kind==28&&physical->sourceMovingWay41!=0&&physical->sourceMovingWay41!=2)return false;return NativeSourceCurrentMovementCanHit41(p,z);}
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical)){if(SourceSquashJumpClass41(physical->kind)&&physical->sourceMovingWay41!=0&&physical->sourceMovingWay41!=2)return false;return NativeSourceCurrentMovementCanHit41(p,z);}
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  return z&&!z->mDead&&zd&&d&&z->mBoard==p->mBoard&&!z->mMindControlled&&
-  zd->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&(d->sourceMovingWay41==0||d->kind==28&&d->sourceMovingWay41==2)&&
+  zd->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&(d->sourceMovingWay41==0||SourceSquashJumpClass41(d->kind)&&d->sourceMovingWay41==2)&&
   (z->mRow==p->mRow||zd->kind==44||zd->kind==46)&&SourceHamburger243Ground41(GetNativeFusionZombieStatus(z));
 }
 bool Hamburger243ProjectileRect41(const Projectile*p,Sexy::Rect&r)
@@ -31,6 +31,7 @@ bool Hamburger243Effects41(Board*b,uint16_t kind)
 }
 bool Hamburger243JumpLand28_41(Projectile*p)
 {
+ if(SourceSquashDoomClass41(GetNativeProjectileData(p)->kind))return SquashDoomJumpLand41(p);
  Shooter33ProjectileKey41 owner(p);const auto shot=*GetNativeProjectileData(p);
  std::vector<NativePoisonRecipient41> area;if(!SeaMelee5Circle41(owner.board,p->mPosX+20,p->mPosY+20,.5f,area))return true;
  bool hit=false;
@@ -78,11 +79,13 @@ bool Hamburger243ProjectileHit41(Projectile*p,Zombie*z)
   if(!owner.World())return true;LawnNet::NetPlaySourceSound284(owner.app,70,.5f,1.f);
   if((p=owner.P())&&(!victim||FusionProjectileHitCount(GetNativeContext(owner.board)->rollingHits,owner.uid)>=size_t(shot.sourcePierceMaxHits41)))p->Die();return true;
  }
- if(shot.kind==28){
+ if(SourceSquashJumpClass41(shot.kind)){
   if(!z){LawnNet::NetPlaySourceSound284(owner.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);if((p=owner.P()))p->Die();return true;}
   Shooter33ZombieKey41 victim(z);
-  if(!CanApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false))return true;
-  (void)ApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false);
+  if(SourceSquashDoomBig41(shot.kind)&&shot.sourceMovingWay41!=15){if(!SquashDoomBigPrefix41(p,z))return true;p=owner.P(false);z=victim.Z(false);if(!p||!z)return true;}
+  const auto current=*GetNativeProjectileData(p);
+  if(!CanApplyNativeSourceProjectileDamage41(p,z,0,current.damage,current.sourceFromType41,false))return true;
+  (void)ApplyNativeSourceProjectileDamage41(p,z,0,current.damage,current.sourceFromType41,false);
   p=owner.P();z=victim.Z(false);if(!p||!z)return true;
   GetNativeProjectileData(p)->sourceMovingWay41=15;p->mMotionType=NativeProjectileMetadataMotion(*GetNativeProjectileData(p));p->mRow=z->mRow;p->mVelX=float(2.5*kFusionBasePixelsX*.01);
   p->mAccZ=float(9.81*GetNativeFusionPixelsY(owner.board)*.0001);
@@ -117,7 +120,7 @@ bool MoveHamburger243Projectile41(Projectile*p)
  const double sx=(p->mPosX+20-p->mBoard->GetCellCenterX(0,0))/kFusionBasePixelsX-4.8;
  const double maxX=1.35*(p->mBoard->GetColumnCount()-1)-4.8+3.85;
  if(expired||sx< -12||sx>maxX){p->Die();return true;}
- if(shot.kind==28&&shot.sourceMovingWay41==2)return MoveNativeSourceWay2_41(p);
+ if(SourceSquashJumpClass41(shot.kind)&&shot.sourceMovingWay41==2)return MoveNativeSourceWay2_41(p);
  const float py=float(GetNativeFusionPixelsY(p->mBoard));
  if(shot.kind==39)p->mRotationSpeed=std::fmod(p->mRotationSpeed+float(5*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
  if(!(p->mBoard->mMainCounter&1)){

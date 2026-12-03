@@ -1229,6 +1229,10 @@ ProjectilePackage{189,"projectile-source41-189","idle",0.0f},
 ProjectilePackage{190,"projectile-source41-190","idle",0.0f},
 ProjectilePackage{205,"projectile-source41-205","idle",0.0f},
 ProjectilePackage{239,"projectile-source41-239","idle",0.0f},
+ProjectilePackage{235,"projectile-source41-235","idle",0.0f},
+ProjectilePackage{236,"projectile-source41-236","idle",0.0f},
+ProjectilePackage{237,"projectile-source41-237","idle",0.0f},
+ProjectilePackage{238,"projectile-source41-238","idle",0.0f},
 ProjectilePackage{250,"projectile-source41-250","idle",0.0f},
 ProjectilePackage{251,"projectile-source41-251","idle",0.0f},
 ProjectilePackage{254,"projectile-source41-254","idle",0.0f},
@@ -1453,6 +1457,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if(FusionUsesSource41Plant(kind)&&kind==311)AddProjectileNeed(needs,249);
         if(FusionUsesSource41Plant(kind)&&kind==909){AddProjectileNeed(needs,49);AddProjectileNeed(needs,199);}
         if(FusionUsesSource41Plant(kind)&&kind==948){for(uint16_t shot:{0,27,87,105,107,108,109,144,145,147,154,190,205,239,254,255})AddProjectileNeed(needs,shot);pending.push_back(1198);}
+        if(FusionUsesSource41Plant(kind)&&kind==902)for(uint16_t shot:{235,236,237,238})AddProjectileNeed(needs,shot);
         if(FusionUsesSource41Plant(kind)&&(kind==1052||kind==902))
             for(uint16_t shot:{105,108,109})AddProjectileNeed(needs,shot);
         if (kind == 929 || kind == 1192 || kind == 1171) AddProjectileNeed(needs,92);
@@ -2832,11 +2837,11 @@ bool NativeVisuals::SourceProjectileBoxById41(const Projectile* p,int64_t id,Fus
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto&v=*found->second;if(!id)return false;auto options=v.options;
- if(IsNativeSourceUltimateTorchConverted41(p))options.rootScaleMultiplier=d->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(d->kind);
+ if(SourceSquashDoomClass41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/.061242823f;else if(IsNativeSourceUltimateTorchConverted41(p))options.rootScaleMultiplier=d->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(d->kind);
  if(SourceUltimateMelon914Bullet41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/((d->kind==159||d->kind==216)?.3f:.4f);
  options.nodeRotations.push_back({FindGeneratedLobber41Shape(d->kind)?FindGeneratedLobber41Shape(d->kind)->rotatingNode:d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});
  const bool okay=v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
- if(okay&&(d->kind==182||(NativeSourceHamburger243ProjectileTuple41(*d)||NativeSourceProjectilePhysicalMode41(*d))&&d->kind==28)&&d->sourceMovingWay41==15)out.enabled=false;
+ if(okay&&(d->kind==182||SourceSquashDoomClass41(d->kind)||(NativeSourceHamburger243ProjectileTuple41(*d)||NativeSourceProjectilePhysicalMode41(*d))&&d->kind==28)&&d->sourceMovingWay41==15)out.enabled=false;
  if(okay&&((GetNativeStar269ProjectileState(p)&&!NativeStar269ProjectileColliderEnabled(p))||(d->kind==267&&d->sourcePeaPultReceiver267_41.active)))out.enabled=false;return okay;
 }bool NativeVisuals::SourceProjectileBox41(const Projectile*p,FusionAnimationBoxCollider303&out)const
 {
@@ -2847,7 +2852,7 @@ bool NativeVisuals::SourceProjectileUniformRootScale41(const Projectile*p,float&
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41||!p->mApp||p->mApp->mBoard!=p->mBoard||
   !NativeSourceDamage41WorldSupported(p->mBoard)||p->mBoard->mProjectiles.DataArrayTryToGet(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)))!=p)return false;
  const auto visualKind=d->kind==0&&d->fireState?uint16_t(24+d->fireState):d->kind;const auto found=mImpl->projectiles.find(visualKind);if(found==mImpl->projectiles.end())return false;
- const auto&v=*found->second;auto options=v.options;if(IsNativeSourceUltimateTorchConverted41(p))options.rootScaleMultiplier=d->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(d->kind);
+ const auto&v=*found->second;auto options=v.options;if(SourceSquashDoomClass41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/.061242823f;else if(IsNativeSourceUltimateTorchConverted41(p))options.rootScaleMultiplier=d->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(d->kind);
  else if(d->kind==3&&d->lastTorchId&&d->lastTorchToken)options.rootScaleMultiplier=.8f;
  std::array<float,6>matrix;if(!v.animation.TryGetNodeTransform("",matrix,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options))return false;
  const float x=std::hypot(matrix[0],matrix[1]),y=std::hypot(matrix[2],matrix[3]);if(!std::isfinite(x)||!std::isfinite(y)||x<=0||y<=0||std::abs(x-y)>1.e-5f*(std::max)(x,y)||matrix[0]*matrix[3]-matrix[1]*matrix[2]<=0)return false;
@@ -4941,6 +4946,7 @@ bool NativeVisuals::BuildProjectilePose41(Projectile* projectile,SourceFrozenBul
     const float elapsed = (converted||NativeSourceHamburger243ProjectileTuple41(*data))?projectile->mProjectileAge*.01f:source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
         data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
     auto options = visual.options;
+    if(SourceSquashDoomClass41(data->kind))options.rootScaleMultiplier=data->sourceProjectileScale41/.061242823f;
     if(converted){options.rootScaleMultiplier=data->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(data->kind);options.nodeRotations.push_back({"",projectile->mRotation,true});}
     if(data->sourceRevision41&&SourceUltimateMelon914Bullet41(data->kind))options.rootScaleMultiplier=data->sourceProjectileScale41/((data->kind==159||data->kind==216)?.3f:.4f);
     if(data->sourceRevision41&&data->kind==176){options.rootScaleMultiplier=data->sourceProjectileScale41/.4f;options.nodeActivityOverrides.push_back({"Sprite/Bullet_BlackHole_gold",false});}

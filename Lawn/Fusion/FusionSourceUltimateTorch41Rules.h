@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionAttributeClock41Rules.h"
+#include "FusionSourceSquashDoom41Rules.h"
 #include "FusionPlantAttack41Rules.h"
 #include <cmath>
 #include <cstdint>

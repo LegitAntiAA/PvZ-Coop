@@ -898,6 +898,10 @@ static constexpr FusionEntityName kFusionSource41FirstBullets[] = {
     {229, "Bullet_ironPea_curse", "Bullet_ironPea_curse"},
     {232, "Bullet_nut_fire", "Bullet_nut_fire"},
     {234, "Bullet_cactus_ice", "Bullet_cactus_ice"},
+    {235, "Bullet_squash_doom", "Bullet_squash_doom"},
+    {236, "Bullet_squash_bigDoom", "Bullet_squash_bigDoom"},
+    {237, "Bullet_squash_doom_ulti", "Bullet_squash_doom_ulti"},
+    {238, "Bullet_squash_bigDoom_ulti", "Bullet_squash_bigDoom_ulti"},
     {239, "Bullet_steelPea_fire", "Bullet_steelPea_fire"},
     {240, "Bullet_pea_chomper", "Bullet_pea_chomper"},
     {242, "Bullet_cabbage_three", "Bullet_cabbage_three"},
@@ -924,7 +928,7 @@ static constexpr FusionEntityName kFusionSource41FirstBullets[] = {
     {267, "Bullet_peaCabbageHead", "Bullet_peaCabbageHead"},
     {268, "Bullet_scaredyMelon", "Bullet_scaredyMelon"},
 };
-static constexpr uint16_t kFusionSource41AppendedBulletIds[] = {105,108,109,175,227,177,117,118,121,122,156,172,173,258,259,112,119,201,202,127,104,123,126,132,133,153,154,155,194,195,206,234,246,110,168,178,184,199,220,232,263,243,179,193,181,158,253,176,186,196,197,200,242,203,260,256,120,225,226,171,204,129,208,210,207,257,180,143,229,130,131,182,240,164,261,262,152,198,159,160,161,162,163,252,135,169,170,188,212,213,214,215,216,222,166,249};
+static constexpr uint16_t kFusionSource41AppendedBulletIds[] = {105,108,109,175,227,177,117,118,121,122,156,172,173,258,259,112,119,201,202,127,104,123,126,132,133,153,154,155,194,195,206,234,246,110,168,178,184,199,220,232,263,243,179,193,181,158,253,176,186,196,197,200,242,203,260,256,120,225,226,171,204,129,208,210,207,257,180,143,229,130,131,182,240,164,261,262,152,198,159,160,161,162,163,252,135,169,170,188,212,213,214,215,216,222,166,249,235,236,237,238};
 static constexpr FusionAlmanacEntry kFusionSource41FirstAlmanac[] = {
     {0, "Peashooter", "Peashooters are your first line of defense. They shoot peas at attacking zombies.\012\012<color=black>Damage: </color><color=#\070B\060\060\060\060>\062\060/\061.\065s</color>\012<color=black>Range: </color><color=#\070B\060\060\060\060>Single lane</color>", "<align=left><color=black>How can a single plant grow and shoot so many peas so quickly? Peashooter says, \"Hard work, commitment, and a healthy, well-balanced breakfast of sunlight and high-fiber carbon dioxide make it all possible.\"</color>", "Cost: <color=#\070B\060\060\060\060>\061\060\060</color>\012Recharge: <color=#\070B\060\060\060\060>\067.\065s</color>\012", "a\065ff\062\067\064\060\071d\071f\060fa\063\066\063\061\061\065f\070b\062\067b\065\061f\062\060\071fe\066\071\062\063\060\060\067\065\070cd\067\071e\062c\063\063e\065f\067de\067e\064b\061"},
     {1, "Sunflower", "Sunflowers are essential for you to produce extra sun. Try planting as many as you can!\012\012<color=black>Sun Output: </color><color=#\070B\060\060\060\060>\062\065/\062\065s</color>\012<color=black>Special: </color><color=#\070B\060\060\060\060>First production is \064~\067s after planting.</color>", "<align=left><color=black>Sunflower can't resist bouncing to the beat. Which beat is that? Why, the life-giving jazzy rhythm of the Earth itself, thumping at a frequency only Sunflower can hear.</color>", "Cost: <color=#\070B\060\060\060\060>\065\060</color>\012Recharge: <color=#\070B\060\060\060\060>\067.\065s</color>\012", "\066\066\070ded\062b\065\061f\063c\060cfc\060\061\070f\071\066f\062\062\064\070\064\064\067\066dc\067f\065\061ad\065dc\061\064cf\070\063\060\063\067eaf\062\065b\064a\066b\062\060"},

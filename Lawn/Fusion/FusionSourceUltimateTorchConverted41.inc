@@ -28,14 +28,16 @@ bool Touches(Projectile*p,Zombie*z){FusionAnimationBoxCollider303 collider;if(!G
 bool IsNativeSourceUltimateTorchConverted41(const Projectile*p){const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&SourceUltimateTorchFlat41(d->kind)&&!(d->kind==0&&d->fireState)&&(d->lastTorchId&&d->lastTorchToken||d->sourceProjectileScale41!=1.f||d->kind==154&&!d->fireState);}
 bool EmitNativeSourceUltimateTorchConversion41(Plant*torch,Projectile*old,uint16_t kind,int raw){
  using namespace UltimateTorchBullet41;NativePlant41Key owner;const auto*td=GetNativePlantData(torch);const auto*incoming=GetNativeProjectileData(old);
- if(!td||td->kind!=948||!incoming||!incoming->sourceRevision41||!SourceUltimateTorchFlat41(kind)||!TryBindNativePlant41(torch,owner)||!CanAttractNativeSourceBullet41(old)||raw<0)return false;
+ if(!td||!incoming||!incoming->sourceRevision41||!((td->kind==948&&SourceUltimateTorchFlat41(kind))||(td->kind==902&&SourceSquashDoomOutput41(incoming->kind)==kind&&SourceSquashDoomClass41(kind)))||!TryBindNativePlant41(torch,owner)||!CanAttractNativeSourceBullet41(old)||raw<0)return false;
  auto*b=owner.board;if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,kind))return false;
+ if(SourceSquashDoomClass41(kind)&&!LawnNet::NetSourceSound284Ready(owner.app,70))return false;
  const auto input=*incoming;float exist=0,rootScale=0;if(!SampleNativeProjectileSourceExist41(old,exist)||!GetNativeSourceProjectileUniformRootScale41(old,rootScale))return false;const uint8_t way=kind==145?3:input.sourceMovingWay41;
  NativeProjectileData shot;shot.kind=kind;shot.damage=raw;shot.specialType=way==3?6:way==5?2:way==6?9:way==7?1:way==16?15:0;shot.sourceCapturedAttack41=true;shot.lastTorchId=torch->mNetId;shot.lastTorchToken=td->instanceToken;shot.sourceNormalSpeed41=input.sourceNormalSpeed41==0?6.f:input.sourceNormalSpeed41;shot.sourceProjectileScale41=rootScale;shot.sourceShootByZombie41=input.sourceShootByZombie41;shot.sourceRogueStatus41=input.sourceRogueStatus41;
  if(!PrepareNativeProjectileSource41(shot,input.sourceFromType41,way,input.sourceBulletStatus41,exist))return false;
  const auto carrier=NativeProjectileMetadataType(shot);const auto motion=NativeProjectileMetadataMotion(shot);if(!NativeProjectileMetadataValid(shot,carrier,motion))return false;
  const float x=old->mPosX,y=old->mPosY+old->mPosZ,angle=old->mRotation,vx=old->mVelX,vy=old->mVelY+old->mVelZ,acc=old->mAccZ,shadow=y+20+.7f*float(GetNativeFusionPixelsY(b));
  auto*q=b->AddProjectile(int(x),int(y),old->mRenderOrder,old->mRow,PROJECTILE_PEA);if(!q)return false;
+ if(SourceSquashDoomClass41(kind))(void)RandRangeFloat(1.8f,2.f); // Actual Squash.InitData, before FirePeas copies velocity.
  q->mProjectileType=carrier;q->mMotionType=motion;q->mPosX=x;q->mPosY=y;q->mPosZ=0;q->mX=int(x);q->mY=int(y);q->mShadowY=shadow;q->mVelX=vx;q->mVelY=vy;q->mVelZ=0;q->mAccZ=acc;q->mRotation=angle;q->mRotationSpeed=0;
  if(!AttachNativeProjectile(b,q,shot)||!InitializeNativeSource41ProjectileAnimation(q,kind)){q->Die();return false;}
  // Awake/InitData is fresh. In particular no old Pierce counter, owner, FC,

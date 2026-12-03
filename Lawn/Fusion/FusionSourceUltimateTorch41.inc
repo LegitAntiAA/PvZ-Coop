@@ -68,7 +68,7 @@ void RemoveNativeSourceUltimateTorch41(Plant*p){if(!IsNativeSourceUltimateTorch4
 void NativeSourceUltimateTorchConversionCommitted41(Plant*p){NativePlant41Key key;if(IsNativeSourceUltimateTorch41(p)&&TryBindNativePlant41(p,key))UltimateTorch41Native::Count(key,1);}
 bool NativeSourceUltimateTorchContact41(Plant*p,Projectile*q){
  using namespace UltimateTorch41Native;NativePlant41Key key;const auto*plant=GetNativePlantData(p);const auto*data=GetNativeProjectileData(q);if(!plant||!data||!TryBindNativePlant41(p,key))return false;
- if(key.kind==902){bool counted=false;return TryConvertNativeTorchProjectile(p,q,902,counted);} // Existing dictionary debt is explicit; shared aura/count/Die is genuine.
+ if(key.kind==902){const uint16_t converted=SourceSquashDoomOutput41(data->kind);if(converted){if(!EmitNativeSourceUltimateTorchConversion41(p,q,converted,data->damage))return false;if(World(key))Count(key,3);return true;}bool counted=false;return TryConvertNativeTorchProjectile(p,q,902,counted);} // Existing dictionary debt is explicit; shared aura/count/Die is genuine.
  if(key.kind!=948)return false;const auto input=*data;
  if(SourceBulletHitPlantClass41(input.kind)==SourceBulletHitPlant41::Star){
   if(input.kind==144||input.kind==146||input.kind==147||input.kind==190||input.kind==254||input.kind==255)return false;

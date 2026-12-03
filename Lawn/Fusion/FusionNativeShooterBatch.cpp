@@ -1174,6 +1174,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceLanternPea41.inc"
 #include "FusionSourceShooter33Projectiles41.inc"
 #include "FusionSourceSeaMelee5Projectiles41.inc"
+#include "FusionSourceSquashDoom41.inc"
 #include "FusionSourceHamburger243Projectiles41.inc"
 #include "FusionSourceHamburger243_41.inc"
 #include "FusionSourceThreeSquash1047_41.inc"

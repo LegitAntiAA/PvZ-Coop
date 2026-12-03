@@ -193,13 +193,16 @@ bool CanDamageNativeSourcePoison41(Zombie* z,float multiplier)
     return QueryNativePoison41Inputs(z,input)&&TryGetFusionPoison41Damage(GetNativePoisonLevel(z),multiplier,input.damageBoost52,raw)&&
         CanApplyNativeSourceTypedDamage41(z,4,raw,-1,false);
 }
-bool DamageNativeSourcePoison41(Zombie* z,float multiplier)
+static bool DamageNativeSourcePoisonCore41(Zombie* z,float multiplier)
 {
-    if(!CanDamageNativeSourcePoison41(z,multiplier))return false;
     FusionPoison41Inputs input;int raw=0;
     return QueryNativePoison41Inputs(z,input)&&TryGetFusionPoison41Damage(GetNativePoisonLevel(z),multiplier,input.damageBoost52,raw)&&
         ApplyNativeSourceTypedDamage41(z,4,raw,-1,false);
 }
+bool DamageNativeSourcePoison41(Zombie* z,float multiplier)
+{return CanDamageNativeSourcePoison41(z,multiplier)&&DamageNativeSourcePoisonCore41(z,multiplier);}
+bool DamageNativeSourcePoisonAllocated41(const NativePoisonRecipient41&key,float multiplier)
+{auto*z=ResolveNativePoisonRecipient41(key);return z&&NativePoison41WorldSupported(key.board)&&DamageNativeSourcePoisonCore41(z,multiplier);}
 bool CanSetNativePoison41(Zombie* z,float seconds)
 {
     if(const auto*d=GetNativeSourceZombieData(z);d&&d->kind==261&&FusionUsesSource41Zombie(261))return CanNativeRemaining6Effect41(z,2);

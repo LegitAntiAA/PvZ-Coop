@@ -72,6 +72,7 @@ inline bool NativeSourceCabbageCannon41Tuple(const NativeProjectileData&d)
 inline bool NativeCabbageFume1369Copy41(const NativeProjectileData& d){const bool origin=(FusionUsesSource41Plant(1369)&&(d.sourceFromType41==-1||d.sourceFromType41==1369))||(FusionUsesSource41Plant(1417)&&SourceCabbageCaltrop1417Class41(d.kind)&&(d.sourceFromType41==-1||d.sourceFromType41==1417));return origin&&SourceSetBulletChild41Payload(d.kind)&&d.sourceRevision41&&d.sourceMovingWay41==8&&d.sourceCapturedAttack41&&!d.isZombieBullet&&!d.sourceShootByZombie41;}
 inline ProjectileType NativeProjectileMetadataTypeRaw(const NativeProjectileData& data)
 {
+ if(data.sourceRevision41&&SourceSquashDoomClass41(data.kind))return PROJECTILE_PEA;
     if(data.sourceRevision41&&SourceUltimateTorchFlat41(data.kind)&&!data.fireState&&data.lastTorchId&&data.lastTorchToken)return data.kind==27||data.kind==87||data.kind==105||data.kind==107?PROJECTILE_FIREBALL:PROJECTILE_PEA;
     if(NativeCabbageFume1369Copy41(data)&&(data.kind==166||data.kind==187))return PROJECTILE_COBBIG;
     if(NativeCabbageFume1369Copy41(data)&&
@@ -146,6 +147,7 @@ inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData&da
 }
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&SourceSquashDoomClass41(data.kind)){switch(data.sourceMovingWay41){case 2:return MOTION_THREEPEATER;case 3:case 12:return MOTION_HOMING;case 5:case 16:return MOTION_STAR;case 6:case 7:return MOTION_BACKWARDS;case 8:case 13:case 14:return MOTION_LOBBED;default:return MOTION_STRAIGHT;}}
     if(data.sourceRevision41&&data.kind==90&&data.sourceMovingWay41==8&&(data.sourceFromType41==-1||data.sourceFromType41==961))return MOTION_LOBBED;
     if(data.sourceRevision41&&SourceUltimateTorchFlat41(data.kind)&&!(data.kind==0&&data.fireState)&&data.lastTorchId&&data.lastTorchToken){switch(data.sourceMovingWay41){case 2:return MOTION_THREEPEATER;case 3:case 12:return MOTION_HOMING;case 5:case 16:return MOTION_STAR;case 6:case 7:return MOTION_BACKWARDS;case 8:case 13:case 14:return MOTION_LOBBED;default:return MOTION_STRAIGHT;}}
     if(NativeSourceProjectilePhysicalMode41(data)){switch(data.sourceMovingWay41){case 1:return MOTION_PUFF;case 2:return MOTION_THREEPEATER;case 3:case 12:return MOTION_HOMING;case 5:case 16:return MOTION_STAR;case 6:return MOTION_BACKWARDS;case 8:case 13:case 14:return MOTION_LOBBED;default:return MOTION_STRAIGHT;}}
@@ -347,6 +349,7 @@ inline bool NativeProjectileMetadataValidClassRaw41(const NativeProjectileData& 
     ProjectileType type, ProjectileMotion motion)
 {
     if(NativeSourceUltimateTorchFlatTuple41(data,type,motion))return true;
+    if(data.sourceRevision41&&SourceSquashDoomClass41(data.kind))return FusionUsesSource41Plant(902)&&NativeProjectileSource41FieldsValid(data)&&data.sourceCapturedAttack41&&data.damage>=0&&SourceCapturedAttack41Report(data.sourceFromType41,data.kind,data.lastTorchId,data.lastTorchToken)&&!data.sunOnHit&&!data.fireState&&!data.melonEnhanced&&!data.effectVariant&&!data.sourcePierceMaxHits41&&!data.isZombieBullet&&!data.sourceParentId41&&!data.sourceParentToken41&&!data.umbrellaed&&!data.hitLatched&&!data.sourceSteelAttack370&&!data.sourceSteelFactor370&&!data.sourceSteelHits370&&!data.sourceUnmodifiedDamage369&&type==PROJECTILE_PEA&&motion==NativeProjectileMetadataMotion(data)&&data.specialType==(data.sourceMovingWay41==3?6:data.sourceMovingWay41==5?2:data.sourceMovingWay41==6?9:data.sourceMovingWay41==7?1:data.sourceMovingWay41==16?15:0);
     if(NativeSourceUltimateFume24Tuple41(data))return FusionUsesSource41Plant(904)&&NativeProjectileSource41FieldsValid(data)&&NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.sourceShootByZombie41&&!data.goldAttracted&&data.damage>=0&&data.sourcePierceMaxHits41==3&&type==PROJECTILE_SNOWPEA&&motion==MOTION_STRAIGHT;
     if(data.sourceRevision41&&(data.kind==98||data.kind==99))return FusionUsesSource41Plant(932)&&NativeSourceGoldCoin932Tuple41(data)&&NativeProjectileSource41FieldsValid(data)&&type==PROJECTILE_PEA&&motion==NativeProjectileMetadataMotion(data);
     if(NativeSourceHamburger243ProjectileTuple41(data))return FusionUsesSource41Plant(uint16_t(data.sourceFromType41))&&
