@@ -4,7 +4,7 @@ Plant* WallNut41Allocated(const NativePlant41Key&key)
 bool WallNut41Bindings(Plant*p)
 {
  return IsNativeSourceWallNut41(p)&&Host(p)&&NativeSourcePlantDamage41WorldSupported(p->mBoard)&&
-  EnsureNativePlantVisuals(p->mBoard,251)&&EnsureNativeSourceEffect269(p->mBoard,11)&&
+  (GetNativePlantData(p)->kind==1151||(EnsureNativePlantVisuals(p->mBoard,251)&&EnsureNativeSourceEffect269(p->mBoard,11)))&&
   (GetNativePlantData(p)->kind!=963||EnsureNativeWorldRemainder269Assets(p->mBoard,NativeWorldRemainder269Family::LoonNut41,uint8_t(SourceLoonNut41Variant(1006))));
 }
 void WallNut41BirthFX(Plant*p)
@@ -98,6 +98,7 @@ bool InitializeNativeSourceWallNut41(Plant*p)
  d->productionTicks=d->pendingProductionTicks=0;d->sourceAttributeCount41=0;d->sourceTargetPlant41={};
  d->sourceAttribute41=SourceWallNut41JalaKind(d->kind)?SourceAttributeClock41{true,3,-1,3,false,0}:SourceAttributeClock41{};
  d->sourceNutCooldown969_41=d->kind==969?.1f:0;
+ if(d->kind==1151){d->sourceMachineNutLinked1151_41={};p->mPlantHealth=std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*8u);}
  p->mLaunchCounter=p->mShootingCounter=p->mDoSpecialCountdown=p->mStateCountdown=0;p->mState=STATE_READY;
  return NativePlantSourceAttack41Valid(*d)&&NativePlantSourceAttribute41Valid(*d);
 }
@@ -114,7 +115,7 @@ bool UpdateNativeSourceWallNut41(Plant*p)
  (void)AdvanceNativeSourcePlantGraph41(key,*FindSourceWallNut41Profile(key.kind),.01f,false,WallNut41Event);return true;
 }
 bool CanActivateNativeSourceWallNut41(const Plant*p)
-{return IsNativeSourceWallNut41(p)&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mDead&&p->mIsOnBoard&&GetNativePlantData(p)->sourceAttack41.timeline.ready;}
+{return IsNativeSourceWallNut41(p)&&GetNativePlantData(p)->kind!=1151&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mDead&&p->mIsOnBoard&&GetNativePlantData(p)->sourceAttack41.timeline.ready;}
 void NativeSourceWallNutOnGetSun41(Board*b)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(b))return;

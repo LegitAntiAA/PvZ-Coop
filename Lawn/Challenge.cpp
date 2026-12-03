@@ -4784,6 +4784,9 @@ int Challenge::ScaryPotterCountSunInPot(GridItem* theScaryPot)
 //0x429AC0
 void Challenge::ScaryPotterOpenPot(GridItem* theScaryPot)
 {
+    // Genuine source Gold220 pot owns OnHitted Invoke(.25). Classic opening
+    // must not replace its identity/timer with the vanilla immediate drop.
+    if(theScaryPot&&theScaryPot->mFusionScaryGold22041.ready)return;
 	int aXPos = mBoard->GridToPixelX(theScaryPot->mGridX, theScaryPot->mGridY);
 	int aYPos = mBoard->GridToPixelY(theScaryPot->mGridX, theScaryPot->mGridY);
 	switch (theScaryPot->mScaryPotType)

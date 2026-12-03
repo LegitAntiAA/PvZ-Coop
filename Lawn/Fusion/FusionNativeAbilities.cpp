@@ -3,6 +3,7 @@
 #include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeBigSpike1487_41.h"
 #include "FusionNativeGiftUtility41.h"
+#include "FusionNativeGoldScaryPot220_41.h"
 #include "FusionNativePresentGift41.h"
 #include "FusionNativePuffPlace41.h"
 #include "FusionNativeUltimateTorch41.h"
@@ -159,6 +160,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceSunStar1307_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSunStar1307_41(plant))plant->Die(255);return;}
     if(IsNativeSourceBigSpike1487_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBigSpike1487_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePresentGift41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePresentGift41(plant))plant->Die(255);return;}
+    if(IsNativeSourceGoldScaryPot220_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldScaryPot220_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGiftUtility41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGiftUtility41(plant))plant->Die(255);return;}
     if(IsNativeSourceFrozenPear236_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceFrozenPear236_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropPot1372_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropPot1372_41(plant))plant->Die(255);return;}
@@ -435,6 +437,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceSunStar1307_41(plant))return;
     if(UpdateNativeSourceBigSpike1487_41(plant))return;
     if(UpdateNativeSourcePresentGift41(plant))return;
+    if(UpdateNativeSourceGoldScaryPot220_41(plant))return;
     if(UpdateNativeSourceGiftUtility41(plant))return;
     if(UpdateNativeSourceFrozenPear236_41(plant))return;
     if(UpdateNativeSourceCaltropPot1372_41(plant))return;

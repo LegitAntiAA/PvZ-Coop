@@ -21,6 +21,7 @@
 #include <fstream>
 #include "FusionNativeBoss361Bridge.h"
 #include "FusionNative.h"
+#include "FusionNativeGoldScaryPot220_41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -237,6 +238,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
  if(CrashedNativeSourceThreeMine1240_41(p))return true;
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
  const auto kind=d->kind;
+ if(kind==220&&FusionUsesSource41Plant(220)){(void)HitNativeSourceGoldScaryPot220_41(p);return true;}
  if(kind==1372&&FusionUsesSource41Plant(kind)&&NativeSourceCaltropPot1372BlocksCrush41(p))return true;
  if(kind==1198&&FusionUsesSource41Plant(1198)){d->crushFlags366|=1;p->Die(0);return true;}
  if(kind==970&&FusionUsesSource41Plant(970)){

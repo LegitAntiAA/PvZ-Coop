@@ -16,6 +16,7 @@
 #include "Net/NetCommon.h"
 #include "Fusion/FusionNativeFrozenPlant41.h"
 #include "Fusion/FusionNativeGraveItem41.h"
+#include "Fusion/FusionNativeGoldScaryPot220_41.h"
 
 using namespace Sexy;
 
@@ -84,6 +85,7 @@ void GridItem::DrawGridItemOverlay(Graphics* g)
 //0x44D140
 void GridItem::DrawGridItem(Graphics* g)
 {
+    if(mFusionScaryGold22041.ready){(void)LawnFusion::DrawNativeSourceScaryPotGoldGrid220_41(this,g);return;}
     switch (mGridItemType)
     {
     case GridItemType::GRIDITEM_GRAVESTONE:         DrawGraveStone(g);                              return;
@@ -622,6 +624,7 @@ void GridItem::UpdateBrain()
 //0x44E5E0
 void GridItem::Update()
 {
+    if(mFusionScaryGold22041.ready){LawnFusion::UpdateNativeSourceScaryPotGoldGrid220_41(this);return;}
     if(mGridItemType==GRIDITEM_GRAVESTONE&&mFusionGraveItem41.ready){LawnFusion::UpdateNativeSourceGraveItem41(this);return;}
     if(mGridItemType==GRIDITEM_CRATER&&mFusionCrater41.ready){LawnFusion::UpdateNativeSourceCrater41(this);return;}
     if(mGridItemType==GRIDITEM_FUSION_FREEZED){LawnFusion::UpdateNativeFrozenPlant41(this);return;}

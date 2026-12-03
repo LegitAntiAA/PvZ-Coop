@@ -3,7 +3,7 @@
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShooterParent41Rules.h"
 namespace LawnFusion {
-inline bool SourceWallNut41Kind(uint16_t k){return k==307||k==905||k==963||k==968||k==969;}
+inline bool SourceWallNut41Kind(uint16_t k){return k==307||k==905||k==963||k==968||k==969||k==1151;}
 inline bool SourceWallNut41SpeedKind(uint16_t k){return k==5008||SourceWallNut41Kind(k)||k==1256||k==1261||k==1262||k==1215||k==1250||k==997||k==1293;}
 inline bool SourceWallNut41TargetKind(uint16_t k){return k==905||k==963||k==968||k==969;}
 inline bool SourceWallNut41JalaKind(uint16_t k){return k==968||k==969;}
@@ -29,7 +29,7 @@ inline const SourcePlantGraph41Profile* FindSourceWallNut41Profile(uint16_t kind
  static const SourcePlantGraph41Profile b=[](){SourcePlantGraph41Profile p{&graph905,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
  static const SourcePlantGraph41Profile c=[](){SourcePlantGraph41Profile p{&graph968,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
  static const SourcePlantGraph41Profile d=[](){SourcePlantGraph41Profile p{&graph969,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
- return kind==307?&a:(kind==905||kind==963)?&b:kind==968?&c:&d;
+ return kind==307?&a:(kind==905||kind==963||kind==1151)?&b:kind==968?&c:&d;
 }
 inline bool SourceWallNut41AttackValid(uint16_t kind,const SourcePlantAttack41State&s,uint32_t events)
 {

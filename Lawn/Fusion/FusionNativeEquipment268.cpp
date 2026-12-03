@@ -1,3 +1,4 @@
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIronStrike41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -590,7 +591,7 @@ void NativeEquipmentCoinRemoving268(Coin* coin)
 }
 bool CanUseNativeEquipmentOnPlant(const Plant* p,FusionEquipmentType type)
 {FusionBucketReceiverEffect effect;const auto* d=GetNativePlantData(p);return Live(p)&&d&&
-    (d->kind==1157||d->kind==1166?CanUseNativeSummonPlants269Item(p,type):d->kind==924?(FusionEquipmentTypeValid(int(type))&&CanUseNativeHypno269Item(p)):
+    (d->kind==1151&&FusionUsesSource41Plant(1151)?FusionEquipmentTypeValid(int(type)):d->kind==1157||d->kind==1166?CanUseNativeSummonPlants269Item(p,type):d->kind==924?(FusionEquipmentTypeValid(int(type))&&CanUseNativeHypno269Item(p)):
      TryGetFusionBucketReceiverEffect(d->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect,FusionUsesSource41Plant(d->kind)));}
 bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
 {
@@ -598,6 +599,7 @@ bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
     uint32_t itemToken=0;
     if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->phase==NativeEquipmentPhase::IronStrike41||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;
         itemToken=data->instanceToken;if(!itemToken||p->mBoard->mCoins.DataArrayTryToGet(itemToken)!=item)return false;}
+    if(IsNativeSourceSuperMachineNut1151_41(p))return UseNativeSourceSuperMachineNutItem1151_41(p,item);
     if(GetNativePlantData(p)->kind==924)return TryUseNativeHypno269Item(p,item);
     if(GetNativePlantData(p)->kind==1157||GetNativePlantData(p)->kind==1166)return TryUseNativeSummonPlants269Item(p,type,item);
     FusionBucketReceiverEffect effect;TryGetFusionBucketReceiverEffect(GetNativePlantData(p)->kind,int(type),p->mPlantHealth,p->mPlantMaxHealth,effect,FusionUsesSource41Plant(GetNativePlantData(p)->kind));

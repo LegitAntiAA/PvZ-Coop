@@ -1,3 +1,4 @@
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIronStrike41.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeEquipment.h"
@@ -89,6 +90,7 @@ bool CanMutate(Coin* c)
 {return c&&!c->mDead&&!c->mNetGhost&&Host(c->mBoard)&&GetNativeEquipmentData(c);}
 void RecoverOnSourceDie(Board* b,FusionEquipmentType type)
 {
+    if((int(type)==0||int(type)==1||int(type)==4||int(type)==5)&&RecoverNativeSourceSuperMachineBucketDeath1151_41(b))return;
     std::vector<uint32_t> supers,ordinary;Plant* p=nullptr;
     while(b->IteratePlants(p))if(!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0)
         if(const auto* d=GetNativePlantData(p))
@@ -99,6 +101,7 @@ void RecoverOnSourceDie(Board* b,FusionEquipmentType type)
     {
         if(!NativeSourcePlantRecoveryAllowed41(p))continue;
         if(kind==1129){RecoverNativeMachine268(p,amount);continue;}
+        if(IsNativeSourceSuperMachineNut1151_41(p)){(void)RecoverNativeSourcePlant41(p,amount);continue;}
         p->mPlantHealth=static_cast<int>((std::min)(int64_t(p->mPlantMaxHealth),int64_t(p->mPlantHealth)+amount));
         p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);
     }

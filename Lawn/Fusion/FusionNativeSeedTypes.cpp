@@ -22,6 +22,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==904&&FusionUsesSource41Plant(904))return SEED_FUMESHROOM;
     if(kind==910&&FusionUsesSource41Plant(910))return SEED_GLOOMSHROOM;
     if(SourcePresentGift41Kind(kind)&&FusionUsesSource41Plant(kind))return kind==229?SEED_BLOVER:SEED_PEASHOOTER;
+    if(kind==220&&FusionUsesSource41Plant(220))return SEED_PEASHOOTER;
     if(kind==973&&FusionUsesSource41Plant(973))return SEED_PEASHOOTER;
     if(kind==1487&&FusionUsesSource41Plant(1487))return SEED_SPIKEROCK;
     if(kind==233&&FusionUsesSource41Plant(233))return SEED_CHERRYBOMB;
@@ -353,6 +354,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
     if(SourcePresentGift41Kind(kind)&&FusionUsesSource41Plant(kind))return true;
+    if(kind==220&&FusionUsesSource41Plant(220))return true;
     if(SourceGiftUtility41Kind(kind)&&FusionUsesSource41Plant(kind))return true;
     if(FusionUsesSource41Plant(kind)&&SourceGrave41Kind(kind))return true; // Actual standalone source239/361 cards; genuine receiver already admitted.
     if(FusionUsesSource41Plant(kind)&&FusionSource41BucketPlant(kind))return true;

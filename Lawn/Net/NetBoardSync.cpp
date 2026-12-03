@@ -6,6 +6,7 @@
 #include "../Fusion/FusionNativeReactive41.h"
 #include "../Fusion/FusionNativePresentGift41.h"
 #include "../Fusion/FusionNativeGraveItem41.h"
+#include "../Fusion/FusionNativeGoldScaryPot220_41.h"
 #include "../Fusion/FusionNativeShooterTiming.h"
 #include "../Fusion/FusionQuickJackson367Rules.h"
 #include "../ModText.h"
@@ -792,6 +793,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 			scan.mReadPos = start + sizes[section];
             if(section==5&&type==GRIDITEM_FUSION_FREEZED){LawnFusion::NativeFrozenPlant41State frozen;if(!LawnFusion::ReadNativeFrozenPlant41(scan,frozen))return false;}
             if(section==5&&type==GRIDITEM_CRATER){LawnFusion::NativeCrater41State crater;if(!LawnFusion::ReadNativeCrater41(scan,crater))return false;}
+            if(section==5&&type==GRIDITEM_SCARY_POT){LawnFusion::SourceScaryPotGoldGrid220_41State pot;if(!LawnFusion::ReadSourceScaryPotGoldGrid220_41(scan,pot))return false;}
             if(section==5&&type==GRIDITEM_GRAVESTONE){LawnFusion::NativeSourceGraveItem41State grave;if(!LawnFusion::ReadNativeSourceGraveItem41(scan,grave)||(NetHas313(frame)&&!grave.ready))return false;}
 		}
 	}
@@ -1545,6 +1547,7 @@ bool NetDay273AllocationCapacity(Board* board,const NetBuffer& body,const LawnFu
             scan.mReadPos=start+sizes[section];
             if(section==5&&type==GRIDITEM_FUSION_FREEZED){LawnFusion::NativeFrozenPlant41State frozen;if(!LawnFusion::ReadNativeFrozenPlant41(scan,frozen))return reject("invalid-source-frozen-grid",section,type);}
             if(section==5&&type==GRIDITEM_CRATER){LawnFusion::NativeCrater41State crater;if(!LawnFusion::ReadNativeCrater41(scan,crater))return reject("invalid-source-crater-grid",section,type);}
+            if(section==5&&type==GRIDITEM_SCARY_POT){LawnFusion::SourceScaryPotGoldGrid220_41State pot;if(!LawnFusion::ReadSourceScaryPotGoldGrid220_41(scan,pot)||(pot.ready&&!LawnFusion::EnsureNativeSourceScaryPotGoldGrid220_41(board)))return reject("invalid-source-gold-pot-grid",section,type);}
             if(section==5&&type==GRIDITEM_GRAVESTONE){LawnFusion::NativeSourceGraveItem41State grave;if(!LawnFusion::ReadNativeSourceGraveItem41(scan,grave)||!grave.ready||!LawnFusion::EnsureNativeSourceGraveItemVisuals41(board))return reject("invalid-source-grave-grid",section,type);
                 auto*c=LawnFusion::GetNativeContext(board);for(const auto&r:grave.rises){std::string why;if(!c||!c->zombieVisuals||!c->zombieVisuals->EnsurePreview(board->mApp,r.kind,why))return reject("source-grave-preview-unavailable",section,type);}}
         }
@@ -2058,6 +2061,7 @@ bool NetProjectileFrameIsSafe(uint8_t theType, uint8_t theFrame)
 
 void NetEnsureGridItemVisual(GridItem* theGridItem, GridItemState thePreviousState)
 {
+    if(theGridItem&&theGridItem->mFusionScaryGold22041.ready)return;
 	Reanimation* aReanim = theGridItem->mApp->ReanimationTryToGet(theGridItem->mGridItemReanimID);
 	bool aCreatedVisual = false;
 	if (theGridItem->mGridItemType == GridItemType::GRIDITEM_ZEN_TOOL)
@@ -3110,6 +3114,7 @@ void Board::NetEncodeSnapshot(NetBuffer& b)
 		aBody.WriteU8(aGridItem->mHighlighted ? 1 : 0);
         if(aGridItem->mGridItemType==GRIDITEM_FUSION_FREEZED)LawnFusion::WriteNativeFrozenPlant41(aBody,aGridItem->mFusionFrozen41);
         if(aGridItem->mGridItemType==GRIDITEM_CRATER)LawnFusion::WriteNativeCrater41(aBody,aGridItem->mFusionCrater41);
+        if(aGridItem->mGridItemType==GRIDITEM_SCARY_POT)LawnFusion::WriteSourceScaryPotGoldGrid220_41(aBody,aGridItem->mFusionScaryGold22041);
         if(aGridItem->mGridItemType==GRIDITEM_GRAVESTONE)LawnFusion::WriteNativeSourceGraveItem41(aBody,aGridItem->mFusionGraveItem41);
 		aCount++;
 	}
@@ -5551,6 +5556,8 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
         LawnFusion::NativeCrater41State aCrater41;
         if(aType==GRIDITEM_CRATER&&!LawnFusion::ReadNativeCrater41(b,aCrater41))return;
         LawnFusion::NativeSourceGraveItem41State aGraveItem41;
+        LawnFusion::SourceScaryPotGoldGrid220_41State aScaryGold22041;
+        if(aType==GRIDITEM_SCARY_POT&&(!LawnFusion::ReadSourceScaryPotGoldGrid220_41(b,aScaryGold22041)||!LawnFusion::IsNativeFusionBoard(this)&&aScaryGold22041.ready))return;
         if(aType==GRIDITEM_GRAVESTONE&&(!LawnFusion::ReadNativeSourceGraveItem41(b,aGraveItem41)||!LawnFusion::IsNativeFusionBoard(this)&&aGraveItem41.ready))return;
 		bool aPortal = aType == (uint8_t)GridItemType::GRIDITEM_PORTAL_CIRCLE ||
 			aType == (uint8_t)GridItemType::GRIDITEM_PORTAL_SQUARE;
@@ -5630,7 +5637,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		aGridItem->mGridY = aY;
 		aGridItem->mGridItemCounter = aCounter;
 		aGridItem->mFusionCurseLadder41 = aCurseLadder41!=0;
-        aGridItem->mFusionFrozen41=aFrozen41;aGridItem->mFusionCrater41=aCrater41;aGridItem->mFusionGraveItem41=std::move(aGraveItem41);
+        aGridItem->mFusionFrozen41=aFrozen41;aGridItem->mFusionCrater41=aCrater41;aGridItem->mFusionGraveItem41=std::move(aGraveItem41);aGridItem->mFusionScaryGold22041=aScaryGold22041;
 		aGridItem->mRenderOrder = aRenderOrder;
 		aGridItem->mPosX = aPosX;
 		aGridItem->mPosY = aPosY;

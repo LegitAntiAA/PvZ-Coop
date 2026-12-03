@@ -122,6 +122,7 @@ const FusionRecipe kRecipes[] =
     {3, 32, 1261}, // Fusion4.1 source acquisition
     {3, 214, 1215}, // Fusion4.1 source acquisition
     {3, 215, 1129}, // Fusion4.1 source acquisition
+    {3, 216, 1151}, // Fusion4.1 source acquisition
     {3, 224, 1029}, // Fusion4.1 source acquisition
     {3, 1006, 905}, // WallNut + SunNut -> SuperSunNut
     {3, 1011, 1013}, // WallNut + PeaChomper -> SuperChomper

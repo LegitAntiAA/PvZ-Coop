@@ -5,6 +5,7 @@
 #include "Fusion/FusionFrozenPlant41Rules.h"
 #include "Fusion/FusionCrater41Rules.h"
 #include "Fusion/FusionSourceGraveItem41Rules.h"
+#include "Fusion/FusionSourceGoldScaryPot220_41Rules.h"
 
 #define NUM_MOTION_TRAIL_FRAMES 12
 
@@ -54,6 +55,7 @@ public:
 	LawnFusion::NativeFrozenPlant41State mFusionFrozen41;
     LawnFusion::NativeCrater41State mFusionCrater41;
     LawnFusion::NativeSourceGraveItem41State mFusionGraveItem41;
+    LawnFusion::SourceScaryPotGoldGrid220_41State mFusionScaryGold22041;
 	bool                    mFusionCurseLadder41=false; // Source GridLadder.isCurse; canonical native wire.
 	bool					mNetGhost;										// co-op: client-side mirror
 

@@ -1,3 +1,4 @@
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeProducer.h"
@@ -250,7 +251,7 @@ bool bean=false;if(Current(source)){Plant* p=nullptr;while(source->mBoard->Itera
 bool CapNativeRemaining269Damage(const Plant* p,int& damage)
 {return Current(p)&&GetNativePlantData(p)->kind==1151&&TryCapFusionSuperMachine269Damage(p->mPlantMaxHealth,damage,damage);}
 void NativeRemaining269HealthChanged(Plant* p)
-{if(Current(p)&&!p->mNetGhost&&!p->mApp->NetIsClient()&&GetNativePlantData(p)->kind==1151)p->mPlantHealth=(std::min)(p->mPlantHealth,1000000000);}
+{if(Current(p)&&!p->mNetGhost&&!p->mApp->NetIsClient()&&GetNativePlantData(p)->kind==1151)p->mPlantHealth=(std::min)(p->mPlantHealth,FusionUsesSource41Plant(1151)?NativeSourceSuperMachineNut1151HealthLimit41(p):1000000000);}
 bool TryUpgradeNativeHamburger269(Plant* p,uint16_t donor)
 {if(!Host(p)||GetNativePlantData(p)->kind!=243)return false;auto* d=GetNativePlantData(p);uint8_t next=0;int maximum=0;float interval=0;
  if(!TryAdvanceFusionHamburger269(uint8_t(d->batchBagCount),donor,next,maximum,interval))return false;d->batchBagCount=next;p->mLaunchRate=int(interval*100);p->mPlantMaxHealth=maximum;p->mPlantHealth=(std::min)(maximum,p->mPlantHealth+maximum);NativePlantHealthChanged(p);return true;}

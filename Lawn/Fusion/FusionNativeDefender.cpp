@@ -1,3 +1,7 @@
+#include "FusionSourceSetPlant41Data.h"
+#include "FusionNativeEquipment.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeSquashPumpkin1202_41.h"
 #include "FusionSourceSquashPumpkin1202_41Rules.h"
 #include "FusionNativeLittleSquash41.h"
@@ -135,7 +139,7 @@ bool RecoverSourcePlantCore41(Plant*p,float supplied)
  NativePlant41Facts facts;if(!TryReadNativePlant41(key,facts))return true;
  p=key.board->mPlants.DataArrayTryToGet(key.fullUid);d=GetNativePlantData(p);
  const bool threeNut=d->kind==1295;const uint8_t priorStage=d->damageStage;
- const int maximum=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:IsNativeSourceUltimateChomper41(p)?(std::min)(1000000000,std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*4u)):(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ const int maximum=IsNativeSourceSuperMachineNut1151_41(p)?NativeSourceSuperMachineNut1151HealthLimit41(p):(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:IsNativeSourceUltimateChomper41(p)?(std::min)(1000000000,std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*4u)):(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  if(p->mPlantHealth>maximum)p->mPlantHealth=maximum;
  if(threeNut){
   if(priorStage==1)p->mPlantHealth=(std::min)(p->mPlantHealth,int(int64_t(p->mPlantMaxHealth)*2/3));
@@ -171,7 +175,7 @@ bool AddNativeSourcePlantShield41(Plant*p,float value)
  if(shield<0||shield>(std::numeric_limits<int>::max)())return false;
  d->sourceDamage41.shield=int(shield);
  // Actual GetShield invokes virtual LimHealth after the shield addition.
- const int limit=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:IsNativeSourceUltimateChomper41(p)?(std::min)(1000000000,std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*4u)):(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ const int limit=IsNativeSourceSuperMachineNut1151_41(p)?NativeSourceSuperMachineNut1151HealthLimit41(p):(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:IsNativeSourceUltimateChomper41(p)?(std::min)(1000000000,std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*4u)):(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  p->mPlantHealth=(std::min)(p->mPlantHealth,limit);NativeDefenderHealthChanged(p);return true;
 }
 void ReceiveNativeSourceMachineRecovery41(Plant*p,int value,bool donorNut)
@@ -584,6 +588,7 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
  p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);return true;
 }
 
+#include "FusionSourceSuperMachineNut1151_41.inc"
 #include "FusionSourceWallNut41.inc"
 #include "FusionSourceWallNutWeapons41.inc"
 #include "FusionSourceTemporalWallNut41.inc"

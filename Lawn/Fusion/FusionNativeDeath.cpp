@@ -1,3 +1,4 @@
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
@@ -231,6 +232,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     NativeSourcePeaMineGatling41Removing(plant,sourceReason); // Own virtual53, including source shovel7.
     NativeSourceBloverGatling41Removing(plant); // Own unconditional Must54 clears only its reciprocal followed reference.
     NativeSourceDragonPotDeath41(plant,sourceReason);
+    NativeSourceSuperMachineNut1151DeathMust41(plant);
     NativeSourceIfvPumpkinDeathMust41(plant,sourceReason); // Actual unconditional slot54, before reason-dependent effects.
     NativeSourceHypnoPumpkinDeathMust41(plant,sourceReason);
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&SourcePlainPlant41Kind(d->kind))return;

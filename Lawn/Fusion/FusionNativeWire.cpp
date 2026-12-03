@@ -286,6 +286,7 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
     if(!SourceUltimateChomper41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourceUltimateChomper41))io.valid=false;
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
     io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);
+    if(v.kind==1151&&FusionUsesSource41Plant(1151)){io.U16(v.sourceMachineNutLinked1151_41.id);io.U32(v.sourceMachineNutLinked1151_41.token);}else if(v.sourceMachineNutLinked1151_41.id||v.sourceMachineNutLinked1151_41.token)io.valid=false;
     io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
     io.F32(v.sourceJalaPuffShield41.x);io.F32(v.sourceJalaPuffShield41.y);io.U8(v.sourceJalaPuffShield41.row);io.Bool(v.sourceJalaPuffShield41.bound);
     io.I32(v.sourceManualDisableCount41);if(v.sourceManualDisableCount41<0){io.valid=false;return;}
@@ -420,6 +421,8 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
     if(!SourceUltimateFurnace5004FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceUltimateFurnace5004_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&SourcePresentGift41Kind(v.kind)){io.Bool(v.sourcePresentStartPending41);if(v.kind==256){io.Bool(v.sourcePresent25641.buff);io.I32(v.sourcePresent25641.minCost);io.Bool(v.sourcePresent25641.ulti);}else io.F32(v.sourceLuckyDelay22941);}
     if(!SourcePresentGiftFields41Valid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePresent25641,v.sourcePresentStartPending41,v.sourceLuckyDelay22941))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==220){auto&s=v.sourceGoldScaryPot22041;io.Bool(s.ulti);uint16_t count=0;if constexpr(std::is_same_v<IO,Writer>){if(s.storedPlants.size()>65535){io.valid=false;return;}count=uint16_t(s.storedPlants.size());}io.U16(count);if(!io.valid)return;if constexpr(std::is_same_v<IO,Reader>){if(size_t(count)>io.b.Remaining()/2){io.valid=false;return;}s.storedPlants.resize(count);}for(auto&kind:s.storedPlants)io.U16(kind);}
+    if(!SourceGoldScaryPot220Fields41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceGoldScaryPot22041))io.valid=false;
     if(v.kind==961){io.U16(v.sourceIfvWingman961_41.id);io.U32(v.sourceIfvWingman961_41.token);io.Bool(v.sourceIfvStartPending961_41);}
     auto& furnace=v.sourceFurnace41;
     io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);

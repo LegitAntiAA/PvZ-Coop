@@ -105,6 +105,8 @@ public:
     bool SourceProjectileBoxById41(const Projectile*,int64_t,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileCircle41(const Projectile*,float x,float y,float sourceRadius,bool&hit) const;
     bool DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint = false) const;
+    bool EnsureScaryPotGoldGrid220_41(std::string&);
+    bool DrawScaryPotGoldGrid220_41(Sexy::Graphics*,GridItem*) const;
     bool EnsureGraveItem41(std::string&);
     bool DrawGraveItem41(Sexy::Graphics*,GridItem*) const;
     bool DrawField(Sexy::Graphics* graphics, Board* board, bool useClassicArt);

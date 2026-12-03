@@ -1,3 +1,4 @@
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeUltimateGloom910_41.h"
 #include "FusionNativePuffSquash1370_41.h"
 #include "FusionNativeSquashRemainder41.h"
@@ -567,6 +568,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(const auto* d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&(d->kind==913||d->kind==925||d->kind==1255||d->kind==310))
       return FinishPlantDamage41(p,damage);
     if(TryHandleNativeUmbrella267Damage(p,damage,sourceType))return true;
+    if(TryRedirectNativeSourceSuperMachine1151Damage41(p,damage))return true;
     if(TryRedirectNativeMachine268Damage(p,damage))return true;
     if(RedirectNativeSourceGlobalProtector41(p,damage))return true;
     if(InsteadNativeSourceHypnoPumpkinDamage41(p,damage))return true;

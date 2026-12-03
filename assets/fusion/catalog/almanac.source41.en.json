@@ -2829,6 +2829,14 @@
       "sourceFieldsSha256": "b3b2b1dd6cf603a352939aff532734e4713601b2d8acbb2b5b9d430ff9e0db93"
     },
     {
+      "id": 1151,
+      "name": "Giga Mecha-nut",
+      "introduce": "<align=left><color=black>Giga Mecha-nut has always been passionate about environmental protection. 'I have a love-hate relationship with zombies—they pollute the environment, but they also bring me wealth. Isn't owning property and a trailer the hallmark of success? The lawn is clean all thanks to me!'</color>",
+      "info": "Giga Mecha-nut can store up extra Toughness to protect your plants.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Metal plant. Anti-crush. Max damage received is capped at 8k.\n<color=black>•</color> Max HP can exceed Toughness, capped at (640k × round number). Spawns with 8× Toughness as initial HP (or 80× in Odyssey Survival Modes).\n<color=black>•</color> Redirects damage to itself in a 3×3 area.\n<color=black>•</color> Recovers 4.8k HP when fed metal objects. When metal objects on the lawn disappear, every Giga Mecha-nut restores (4.8k / total number of Giga Mecha-nuts) HP.\n<color=black>•</color> Using a Wall-nut on it restores 8k HP instantly and summons a Sharkmarine (stationary if on land with 1% the HP of the Giga Mecha-nut).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Giga Mecha Fragments > Wall-nut</color>\n",
+      "sourceFieldsSha256": "980245766ff19349f9b8c3f1f099fa1703065c4db55efea11ba795b92523ec43"
+    },
+    {
       "id": 1152,
       "name": "Buck-shroom",
       "info": "Buck-shrooms can knockback zombies too.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>80/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Metal plant. Short plant. Projectiles knock back zombies and instantly destroy Type 2 Armor (before damage reduction).</color>",

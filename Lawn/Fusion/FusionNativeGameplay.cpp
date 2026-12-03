@@ -1,3 +1,4 @@
+#include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativePinkOnion973_41.h"
 #include "FusionNativeSunStar1307_41.h"
@@ -15,6 +16,7 @@
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeGoldScaryPot220_41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
 #include "FusionNativeCardCost41.h"
@@ -267,6 +269,13 @@ bool CellHasPresent(Board* board,int column,int row)
 bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, PlacementPlan& plan,
     const Plant* moving = nullptr, bool worldSpawn = false,bool sourceExisting41=false,bool mouseFeed24341=true)
 {
+    // Mouse.LeftClickWithSomeThing consumes a real glove-held Plant before
+    // CreatePlant.CheckBox/CheckMix. Same-cell and244/245 placement shortcuts
+    // must not suppress the genuine GoldScaryPot.TryEatPlant receiver.
+    if(moving&&mouseFeed24341&&!sourceExisting41&&FusionUsesSource41Plant(220)&&board&&board->mApp&&board->mApp->mBoard==board&&IsNativeFusionBoard(board)&&board->IsValidGridCell(column,row)&&CurrentMovingActor(board,moving)&&GetNativePlantData(moving)->kind==incoming){
+        if(board->mApp->NetIsClient()){Plant*recipient=nullptr;while(board->IteratePlants(recipient))if(recipient!=moving&&recipient->mPlantCol==column&&recipient->mRow==row&&CanFeedNativeSourceGoldScaryPot220_41(recipient,incoming)){plan={recipient,220,220};plan.sourceFeed41=true;return true;}}
+        else{std::vector<NativePlant41Key>order;if(!CaptureNativeSourcePlantGridCellOrder41(board,column,row,order))return false;for(const auto&key:order){auto*recipient=ResolveNativeAttributePlant41(key);if(recipient!=moving&&CanFeedNativeSourceGoldScaryPot220_41(recipient,incoming)){plan={recipient,220,220};plan.sourceFeed41=true;return true;}}}
+    }
     PlacementLayer incomingLayer;
     if (!board || !board->mApp || board->mApp->mBoard != board || !IsNativeFusionBoard(board) ||
         !board->IsValidGridCell(column,row) ||
@@ -337,6 +346,8 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
         if(!TerrainAllows(board,column,row,incoming,cell,moving))return false;
         plan={nullptr,incoming,kFusionNoPlant};return true;
     }
+    if(!moving&&incoming==3&&IsNativeSourceSuperMachineNut1151_41(cell.mNormalPlant))
+    {plan={cell.mNormalPlant,1151,1151};plan.sourceFeed41=true;return true;}
     if(!moving&&cell.mNormalPlant&&CanFeedNativeSourceSea960_41(cell.mNormalPlant,incoming))
     {plan={cell.mNormalPlant,960,960};plan.sourceFeed41=true;return true;}
     if(!moving&&cell.mNormalPlant&&CanFeedNativeSourceUltimateIceDoom41(cell.mNormalPlant,incoming))
@@ -726,7 +737,7 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
 
     Plant* parent = plan.parent;
     const FusionPlantId result = plan.kind;
-    if(parent&&plan.sourceFeed41&&result==243&&FusionUsesSource41Plant(243)){
+    if(parent&&plan.sourceFeed41&&((result==243&&FusionUsesSource41Plant(243))||(result==220&&FusionUsesSource41Plant(220)))){
         // Actual Mouse.TryHamburgerPlant looks up the current cell at execution,
         // not an old client pointer. Keep the chosen host generation throughout.
         expectedTargetId=parent->mNetId;expectedTargetToken=GetNativePlantData(parent)->instanceToken;
@@ -745,6 +756,11 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
             parent->mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE ||
             board->GetGraveStoneAt(column, row) || board->GetCraterAt(column, row)) return nullptr;
         if (parentData->kind != plan.firstParent) return nullptr;
+        if(plan.sourceFeed41&&parentData->kind==220){
+            NativePlant41Key target,donor;if(!TryBindNativePlant41(parent,target)||!movingSource||!TryBindNativePlant41(movingSource,donor))return nullptr;
+            if(!FeedNativeSourceGoldScaryPot220_41(parent,incoming.kind))return nullptr;
+            if(auto*held=ResolveNativeAttributePlant41(donor))held->Die(0);return ResolveNativeAttributePlant41(target);
+        }
         if(plan.sourceFeed41&&parentData->kind==243){
             NativePlant41Key target;if(!TryBindNativePlant41(parent,target))return nullptr;
             NativePlant41Key donor;if(movingSource&&!TryBindNativePlant41(movingSource,donor))return nullptr;
@@ -754,6 +770,7 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
             if(movingSource)if(auto*held=ResolveNativeAttributePlant41(donor))held->Die(0);
             return ResolveNativeAttributePlant41(target);
         }
+        if(plan.sourceFeed41&&parentData->kind==1151)return FeedNativeSourceSuperMachineNut1151_41(parent)?parent:nullptr;
         if(plan.sourceFeed41)return (parentData->kind==960?FeedNativeSourceSea960_41(parent,incoming.kind):parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1303?FeedNativeSourceDoomSea1303_41(parent):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
@@ -1109,6 +1126,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                IsNativeSourceGoldScaryPot220_41(plant)?HitNativeSourceGoldScaryPot220_41(plant):
                 IsNativeSourcePinkOnion973_41(plant)?SetNativeSourcePinkOnion973Main41(plant):
                 IsNativeSourceSunStar1307_41(plant)?ActivateNativeSourceSunStar1307_41(plant):
                 SourceCornFume41Kind(data->kind)&&FusionUsesSource41Plant(data->kind)?ActivateNativeSourceCornFume41(plant):

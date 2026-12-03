@@ -50,7 +50,7 @@ NativeSourcePresent41Result Set(Board*b,int col,int row,uint16_t kind,bool free,
 NativeSourcePresent41Result Drop(Board*b,uint16_t kind,float x,float y,Plant*&result){result=nullptr;return CreateNativeDroppedCard269(b,kind,0,x,y)?NativeSourcePresent41Result::SourceNull:NativeSourcePresent41Result::Unavailable;}
 uint16_t Pick(const std::vector<uint16_t>&pool){return pool[size_t(RandRangeInt(0,int(pool.size())-1))];}
 NativeSourcePresent41Result Random(Board*b,int col,int row,float x,float y,Plant*&result){
- World world(b);std::vector<uint16_t>all,terrain;if(!RandomPools(b,col,row,all,terrain))return NativeSourcePresent41Result::Unavailable;
+ PresentGiftNative41::World world(b);std::vector<uint16_t>all,terrain;if(!RandomPools(b,col,row,all,terrain))return NativeSourcePresent41Result::Unavailable;
  uint16_t selected=Pick(all); // This first draw occurs even when it is replaced.
  bool found=false;std::vector<NativePlant41Key>cell;if(!CaptureNativeSourcePlantGridCellOrder41(b,col,row,cell))return NativeSourcePresent41Result::Unavailable;
  for(auto key:cell){auto*p=ResolveNativeAttributePlant41(key);if(!p||!Eligible(p))continue;found=true;
@@ -62,7 +62,7 @@ NativeSourcePresent41Result Random(Board*b,int col,int row,float x,float y,Plant
  return result?r:Drop(b,256,x,y,result);
 }
 NativeSourcePresent41Result Super(Board*b,int col,int row,float x,float y,const SourcePresent256Fields41&fields,bool free,Plant*&result){
- World world(b);std::vector<uint16_t>pool;
+ PresentGiftNative41::World world(b);std::vector<uint16_t>pool;
  for(auto kind:sourcePresentAllPlants41){const auto*def=FusionFindPlant(kind);if(SourcePresentLim41(kind)||Water(kind)||(fields.ulti&&!SourceIsUltiPlant41(kind))||(!fields.ulti&&fields.minCost>0&&(!def||def->sunCost<fields.minCost)))continue;pool.push_back(kind);}
  if(pool.empty())pool.push_back(0);const auto selected=Pick(pool);
  if(BareWater(b,col,row)){Plant*lily=nullptr;if(Set(b,col,row,12,false,lily)==NativeSourcePresent41Result::Unavailable)return NativeSourcePresent41Result::Unavailable;if(!world.Same())return NativeSourcePresent41Result::SourceNull;}
@@ -72,7 +72,7 @@ NativeSourcePresent41Result Super(Board*b,int col,int row,float x,float y,const 
 bool Event(Plant*p,FusionSourceGraph313Event e,int32_t){
  if(GetNativePlantData(p)->kind==256&&e==FusionSourceGraph313Event::PlantGiftOpen41){Plant*result=nullptr;return OpenNativeSourcePresent256_41(p,result)!=NativeSourcePresent41Result::Unavailable;}
  if(GetNativePlantData(p)->kind!=229||e!=FusionSourceGraph313Event::PlantAnimBlow41)return false;
- NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;World world(key.board);LawnNet::NetPlaySourceSound284(key.app,87,.5f,1.f);if(!world.Same())return true;p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;PresentGiftNative41::World world(key.board);LawnNet::NetPlaySourceSound284(key.app,87,.5f,1.f);if(!world.Same())return true;p=ResolveNativeAttributePlant41(key);if(!p)return true;
  Lucky(key.board,true);GetNativePlantData(p)->sourceLuckyDelay22941=2;
  // InGameText is a cosmetic UI adapter. The actual flag/Invoke/SFX are above.
  return true;
@@ -98,7 +98,7 @@ NativeSourcePresent41Result OpenNativeSourcePresent256_41(Plant*p,Plant*&result)
  using namespace PresentGiftNative41;result=nullptr;if(!IsNativeSourcePresentGift41(p)||GetNativePlantData(p)->kind!=256||!Host(p->mBoard))return NativeSourcePresent41Result::Unavailable;
  NativePlant41Key key;float x=0,y=0;if(!TryBindNativePlant41(p,key)||!GetNativeSourcePlantNodePoint(p,"",x,y))return NativeSourcePresent41Result::Unavailable;const int col=p->mPlantCol,row=p->mRow;
  if(!Ready(key.board,col,row,false,GetNativePlantData(p)->sourcePresent25641,p))return NativeSourcePresent41Result::Unavailable;
- World world(key.board);if(!SpawnNativeSourceEffect269(key.board,11,x,y-.5f*float(GetNativeFusionPixelsY(key.board)),p->mRenderOrder,true))return NativeSourcePresent41Result::Unavailable;
+ PresentGiftNative41::World world(key.board);if(!SpawnNativeSourceEffect269(key.board,11,x,y-.5f*float(GetNativeFusionPixelsY(key.board)),p->mRenderOrder,true))return NativeSourcePresent41Result::Unavailable;
  if(!world.Same())return NativeSourcePresent41Result::SourceNull;p=ResolveNativeAttributePlant41(key);if(!p)return NativeSourcePresent41Result::SourceNull;p->Die(0);
  if(!world.Same())return NativeSourcePresent41Result::SourceNull;
  // Synchronous source continuation survives its own Die. Cell/root operands
