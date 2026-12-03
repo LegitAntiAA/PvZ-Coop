@@ -182,9 +182,10 @@ bool NativeSourceCampaignLevelReady41(FusionCampaign41Key key,uint32_t cycle,std
 {
  if(key.mode==0)return NativeSourceAdventureLevelReady41(key.level,cycle,error);
  const auto*d=FindFusionCampaign41(key);
- // First complete strategy batch. Later source rows remain in the registry
- // without being presented as playable by an earlier shared engine patch.
- if(!d||key.mode!=10||key.level<1||key.level>18){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ // Source19 Hammer/graves and22 plantingZombie require their own controllers.
+ // The other Night/Pool strategies use the genuine shared conveyor, column,
+ // root-scale, source terrain and ordered ordinary placement receivers.
+ if(!d||key.mode!=10||key.level<1||key.level>36||key.level==19||key.level==22){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
  FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t>deps;
  if(!BuildFusionCampaign41SpawnPlan(key,cycle,plan,error,coop)||!Input41(plan,int(cycle),2,coop,input,error)||
     !Dependencies41(plan,input,deps,error,true))return false;

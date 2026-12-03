@@ -307,7 +307,7 @@ const FusionCampaign41Descriptor descriptors[] = {
 {{10,25},2,6,10,10,1,m10l25Roster,m10l25Conveyor,{},false},
 {{10,26},2,6,10,10,13,m10l26Roster,m10l26Conveyor,{},false},
 {{10,27},2,6,10,20,14,m10l27Roster,m10l27Conveyor,{},false},
-{{10,28},21,5,10,20,15,m10l28Roster,m10l28Conveyor,{},false},
+{{10,28},21,6,10,20,15,m10l28Roster,m10l28Conveyor,{},false},
 {{10,29},2,6,10,20,1,m10l29Roster,m10l29Conveyor,{},false},
 {{10,30},2,6,10,20,17,m10l30Roster,m10l30Conveyor,{},false},
 {{10,31},2,6,10,20,0,m10l31Roster,m10l31Conveyor,ops18083D9B0,false},

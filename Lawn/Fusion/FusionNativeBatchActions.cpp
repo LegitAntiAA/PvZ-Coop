@@ -45,6 +45,7 @@
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeShooterTiming.h"
@@ -623,6 +624,7 @@ bool SourceSquashHit41(Plant* p)
   // still targets that captured allocation, without resolving another zombie.
   if(key.kind==1501&&SourceSquashBoardCurrent41(key)&&!SetNativePoisonAllocated41(recipient,10.f))return false;
  }
+ if(victims.size()>=5&&SourceSquashBoardCurrent41(key))AddNativeSourceStarMissionCount41(key.board,26);
  return true;
 }
 // Actual inherited Plant.AttributeEvent is empty.

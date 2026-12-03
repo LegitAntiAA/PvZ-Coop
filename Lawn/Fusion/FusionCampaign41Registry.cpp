@@ -83,9 +83,9 @@ bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor& d,
 }
 bool FusionCampaign41InitialSettings(FusionCampaign41Key key,FusionCampaign41Settings&output)
 {
- const auto*d=FindFusionCampaign41(key);if(!d||d->scene>4)return false;
+ const auto*d=FindFusionCampaign41(key);if(!d||(d->scene>4&&d->scene!=21))return false;
  FusionCampaign41Settings before;
- constexpr int initialSun[]={500,150,300,150,300};before.sun=initialSun[d->scene];
+ constexpr int initialSun[]={500,150,300,150,300};before.sun=d->scene==21?300:initialSun[d->scene];
  return ApplyFusionCampaign41Setup(*d,before,output);
 }
 bool TryGetFusionCampaign41Waves(FusionCampaign41Key key,int cycle,int coop,int& output)

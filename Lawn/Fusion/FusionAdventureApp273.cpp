@@ -3,6 +3,7 @@
 #include "../../LawnApp.h"
 #include "FusionNative.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionCampaign41Geometry.h"
 #include "FusionCampaign272Rules.h"
 #include "../Board.h"
 #include "../Net/NetManager.h"
@@ -57,8 +58,9 @@ bool LawnApp::StartFusionSourceAdventure(int level,bool disableTutorial,uint8_t 
     if(!BeginFusionAdventureRun273(profile,level,disableTutorial,session.run,sourceMode41))return false;
     if(sourceMode41==0){if(!TryProjectFusionSourceAdventure272(level,projection))return false;}
     else {
-        const auto*d=FindFusionCampaign41({sourceMode41,uint16_t(level)});if(!d||d->scene>4)return false;
-        constexpr int layout[]={1,11,21,31,41};projection={layout[d->scene],d->scene}; // Native geometry only; source identity stays in boot.
+        const auto*d=FindFusionCampaign41({sourceMode41,uint16_t(level)});FusionCampaign41Geometry geometry;
+        if(!d||!TryFusionCampaign41Geometry(*d,geometry))return false;
+        constexpr int layout[]={1,11,21,31,41};projection={layout[geometry.background],geometry.background}; // Native geometry only; source identity stays in boot.
     }
     if(!TryGetFusionCampaign41Waves({sourceMode41,uint16_t(level)},int(session.run.cycle),session.coopDifficulty,waves))return false;
     if(IsFusionSourceAdventure()&&mSourceAdventure.sourceMode41==sourceMode41)session.sourceDifficulty=FusionAdventureRuntimeDifficulty346(mSourceAdventure);

@@ -77,7 +77,7 @@ bool SeaMine41Update(Plant*p)
  if(!(p=ResolveNativeAttributePlant41(key)))return true;d=GetNativePlantData(p);
  // TriggerStay is a Physics callback; stopping the main Animator does not
  // disarm this already armed mine or stop its independently yielded growth.
- if(!(p->mBoard->mMainCounter&1)){bool touch=false;if(SeaMine41Contact(p,touch)&&touch){(void)SeaMine41Explode(p);return true;}}
+ if(!d->sourceMineExploded41&&!(p->mBoard->mMainCounter&1)){bool touch=false;if(SeaMine41Contact(p,touch)&&touch){d->sourceMineExploded41=true;(void)SeaMine41Explode(p);return true;}}
  if(NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
  d->idleSeconds+=.01f*d->animationSpeed;
  if(d->shootSeconds>=0){d->shootSeconds+=.01f;if(d->shootSeconds>=.1f)d->shootSeconds=-1;}

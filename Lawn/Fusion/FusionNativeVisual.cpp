@@ -130,7 +130,7 @@ float FieldY277(const Board* board,float sourceY)
 struct FieldSpec277 {BackgroundType background;uint16_t scene;const char* package;const char* plane;const char* clip;const char* prefix="bg";};
 Sexy::Image* NativeFieldImage277(uint16_t scene)
 {
-    switch(scene){case 18:case 20:return Sexy::IMAGE_BACKGROUND1;case 40:case 1:return Sexy::IMAGE_BACKGROUND2;case 2:return Sexy::IMAGE_BACKGROUND3;
+    switch(scene){case 21:case 2:return Sexy::IMAGE_BACKGROUND3;case 18:case 20:return Sexy::IMAGE_BACKGROUND1;case 40:case 1:return Sexy::IMAGE_BACKGROUND2;
         case 3:return Sexy::IMAGE_BACKGROUND4;case 4:return Sexy::IMAGE_BACKGROUND5;default:return nullptr;}
 }
 const FieldSpec277* SourceFieldSpec277(const Board* board)
@@ -139,6 +139,7 @@ const FieldSpec277* SourceFieldSpec277(const Board* board)
         {BACKGROUND_3_POOL,2,"background3","bg/bg","motion1"},{BACKGROUND_4_FOG,3,"background4","bg/bg","motion1"},
         {BACKGROUND_5_ROOF,4,"background5","bg/back/background","motion"}};
     static constexpr FieldSpec277 source41[]={
+        {BACKGROUND_3_POOL,21,"background-source41-21","bg/bg","idle","bg"},
         {BACKGROUND_1_DAY,18,"background-source41-18","bg/bg","motion1","bg"},
         {BACKGROUND_1_DAY,20,"background-source41-20","bg/bg","motion1","bg"},
         {BACKGROUND_2_NIGHT,40,"background-source41-40","Background/ground","idle","Background"}};

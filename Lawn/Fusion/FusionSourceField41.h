@@ -21,6 +21,7 @@ inline constexpr NativeField41ParticleProfile kNativeField41Particles[]={
 };
 inline const char* NativeField41ModelHash(uint16_t scene)
 {
+    if(scene==21)return "9fad07884c97ff203a99d77fd67825775834bb8fb6878c71852602da2afc6f0b";
     if(scene==18)return "4e50b4b925746f2cd04a257ba29dc57a1022c37cf933e48b19fb1c6d60b6a46a";
     if(scene==20)return "9be237aa9150c8f0befdfbc6fe0b2ce37852cf404612bef5f06def8b6c04701b";
     if(scene==40)return "61f3b8372adbf12e94919787bfb8e05c1b8ebca94597b60a7b86eda995fbb686";

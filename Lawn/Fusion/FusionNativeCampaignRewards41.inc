@@ -114,8 +114,12 @@ bool ApplyNativeSourceCampaignZombieData41(Board*b,Zombie*z,bool friendly,Native
  const bool ownAttack=data.kind==94||data.kind==132||data.kind==220||data.kind==241||data.kind==249;
  const auto*profile=FindFusionZombieProfile(data.kind);if(!profile)return false;
  if(!ownAttack)data.sourceBaseAttackDamage41=profile->biteDamage;
- if(friendly)return true;FusionCampaign41Settings settings;
- if(!QueryNativeSourceCampaignSettings41(b,settings))return true;
+ FusionCampaign41Settings settings;if(!QueryNativeSourceCampaignSettings41(b,settings))return true;
+ // CreateZombie.SetZombie458F50 halves the freshly instantiated root, without
+ // calling BeSmall or applying a second health reduction. This also covers
+ // friendly births; GetZombieData(true) itself keeps their original health.
+ if(FusionCampaign41HasTag(settings,FusionCampaign41Field::smallZombie))z->mScaleZombie*=.5f;
+ if(friendly)return true;
  float health=settings.zombieHealth>0?settings.zombieHealth:1.f,damage=(std::max)(1.f,settings.zombieDamage);
  if(data.kind!=105&&data.kind!=110&&data.kind!=215){health*=float(data.sourceLevel41);damage*=float(data.sourceLevel41);}
  if(FusionCampaign41HasTag(settings,FusionCampaign41Field::smallZombie))health*=.33f;

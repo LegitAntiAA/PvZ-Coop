@@ -72,7 +72,7 @@ bool PeaMine1007Update41(Plant*p)
  (void)AdvanceNativeAttributeClock41(p,.01f,PeaMine1007Attribute41);
  if(!(p=ResolveNativeAttributePlant41(key))||!PeaMine1007Alive41(p))return true;d=GetNativePlantData(p);
  if(d->sourcePeaMine1007_41.isAready&&!(key.board->mMainCounter&1)){
-  bool hit=false;if(SeaMine41Contact(p,hit)&&hit){(void)PeaMine1007Explode41(p);return true;}
+  bool hit=false;if(!d->sourceMineExploded41&&SeaMine41Contact(p,hit)&&hit){d->sourceMineExploded41=true;(void)PeaMine1007Explode41(p);return true;}
  }
  const bool active=!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished;
  float flash=0;if(!SeaMine41NearestInterval(p,flash))return true;

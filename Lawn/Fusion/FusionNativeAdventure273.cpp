@@ -1,6 +1,7 @@
 #include "FusionAdventureLesson346Rules.h"
 #include "../ModText.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionCampaign41Geometry.h"
 #include "FusionNativeCampaignRewards41.h"
 #include "FusionStarMissionPlantFacts41.h"
 #include "../Plant.h"
@@ -117,8 +118,9 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
 {
     const auto* c=GetNativeContext(b);
     const auto* source=c?FindFusionCampaign41({c->adventure.sourceMode41,c->adventure.run.level}):nullptr;
-    return IsNativeSourceAdventure273(b)&&b->mApp->IsFusionSourceAdventure()&&source&&
-        IsNativeSourceWorld313(b)&&int(b->mBackground)==source->scene&&
+    FusionCampaign41Geometry geometry;
+    return IsNativeSourceAdventure273(b)&&b->mApp->IsFusionSourceAdventure()&&source&&TryFusionCampaign41Geometry(*source,geometry)&&
+        IsNativeSourceWorld313(b)&&int(b->mBackground)==geometry.background&&
         GetNativeFusionRowCount(b)==source->rows&&b->GetColumnCount()==source->columns;
 }
 #include "FusionNativeStarMission41.inc"
@@ -156,7 +158,8 @@ bool InitializeNativeSourceAdventure273(Board* b,const FusionAdventureSession273
             existing.mData!=incoming.mData)
         {if(error)*error="Source Adventure preinstalled boot/profile/epoch differs from the requested run.";return false;}
     }
-    if(!ConfigureNativeFusionBackground(b,descriptor->scene))
+    FusionCampaign41Geometry geometry;
+    if(!TryFusionCampaign41Geometry(*descriptor,geometry)||!ConfigureNativeFusionBackground(b,geometry.background))
     {if(error)*error="Source Adventure native background configuration failed.";return false;}
     // ConfigureNativeFusionBackground deliberately no-ops for an equal scene;
     // stock Adventure1 may still have a one-row lawn, so always set full rows.

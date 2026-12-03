@@ -565,6 +565,10 @@ bool PlantPacket(Board* board, NativeContext& context, int slot, const FusionCom
         (!conveyor&&!board->CanTakeSunMoney(board->GetSeedPacketCost(*packet)))) return false;
 
     bool loon=false;if(!SourceCampaignCardPlacement41(board,command.column,command.row,data->kind,loon))return false;
+    FusionCampaign41Settings strategy;
+    const bool column=!conveyor&&QueryNativeSourceCampaignSettings41(board,strategy)&&FusionCampaign41HasTag(strategy,FusionCampaign41Field::isColumn);
+    if(column)for(int r=0;r<GetNativeFusionRowCount(board);++r)if(r!=command.row)
+        if(ProbeNativeSourceSetPlant41(board,command.column,r,data->kind)==NativeSourceExistingPlacement41Result::Unavailable)return false;
     const uint16_t packetId=packet->mNetId,kind=data->kind,selectionId=data->selectionId;const auto plantedType=packet->mPacketType;
     const auto selectionRevision=context.selection.State().revision;
     auto* app=board->mApp;const auto epoch=context.epoch;const auto serial=GetNativeContextLifetimeSerial41(board);
@@ -587,6 +591,16 @@ bool PlantPacket(Board* board, NativeContext& context, int slot, const FusionCom
     }else if(!TryPlaceNativeFusionPlant(board,command.column,command.row,incoming,
         static_cast<uint16_t>(command.targetId),slot,command.targetToken))return false;
     if(!same())return true;
+    if(column)for(int r=0;r<GetNativeFusionRowCount(board);++r)if(r!=command.row){
+        Plant*result=nullptr;const auto placed=TryCreateNativeSourceSetPlant41(board,command.column,r,kind,result);
+        if(!same())return true;
+        if(placed==NativeSourceExistingPlacement41Result::Unavailable){
+            // A callback invalidated a previously available receiver. Preserve
+            // committed births and debit this card once; stop the campaign.
+            auto*c=GetNativeContext(board);c->adventure.schedulerFailed=true;c->adventureScheduler.failed=true;
+            LawnNet::NetTrace("Fusion source column placement receiver unavailable kind=%u col=%d row=%d",kind,int(command.column),r);break;
+        }
+    }
     if(!board->mSeedBank)return true;
     packet=nullptr;
     for(int i=0;i<board->mSeedBank->mNumPackets&&i<SEEDBANK_CAPACITY;++i)

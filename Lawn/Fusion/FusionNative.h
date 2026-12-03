@@ -227,6 +227,7 @@ struct NativePlantData
     int productionTicks = 0;
     int pendingProductionTicks = 0;
     uint8_t producerRewardFlags = 0; // Source SunNut one-shot threshold rewards, bits0/1.
+    bool sourceMineExploded41=false; // Actual PotatoMine.exploded(+0x288), distinct from isAready(+0x270).
     uint8_t deathEventFlags = 0; // Source PotatoNut consumed HP bands, bits0/1.
     uint8_t crushFlags366=0; // Source Crashed latch + consumed component-removal callback.
     float crushShadowX366=0,crushShadowY366=0; // Retained native image anchor only.
@@ -346,6 +347,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=992)&&data.sourceIceShroomAttackSpeed41!=1.f))return false;
     if(!std::isfinite(data.sourceCurseValue41)||data.sourceCurseValue41<0)return false;
     if(!FusionUsesSource41Plant(data.kind)&&data.sourceDamage41.flashCountDown!=0)return false;
+    if(data.sourceMineExploded41&&(!FusionUsesSource41Plant(data.kind)||!SourceContactMine41FuturePotato(data.kind)))return false;
     return SourcePlantDamage41StateValid(data.sourceDamage41)&&(!data.sourceDamage41.ready||FusionUsesSource41Plant(data.kind));
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
@@ -991,7 +993,7 @@ struct NativeContext
     int adventureEnemyCount = 0;
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
     bool sourceCampaignStartRewards41=false; // Host-only one OnGameStart callback; not a timer or snapshot mirror.
-    int64_t sourceStarDamage1004_41=0; // Host-only actual DamageReporter total for Star Day4; no parallel damage application.
+    std::unordered_map<uint16_t,int64_t> sourceStarDamageTotals41; // Host-only actual DamageReporter totals by source PlantType; no damage application/clock.
     uint32_t adventureMissionPlantUID = 0; // Host-private full Plant generation for source Tutor4/7; never FNS.
     uint32_t adventureMissionZombieUID = 0; // Host-private full Zombie generation for source Tutor7/8; never FNS.
     int adventureSkySunTicks = 750;

@@ -16,6 +16,9 @@
 #include "../Net/NetPresentation.h"
 #include "FusionWater268Rules.h"
 #include "FusionNative.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionNativePoison.h"
@@ -600,7 +603,11 @@ bool UpdateNativeWater268Plant(Plant* p)
         {
             if(!p->mDoSpecialCountdown)
             {
+                NativePlant41Key completed;if(!TryBindNativePlant41(p,completed))return true;const bool source=SourceTangle41Plant(p);
                 KillCapture(p);
+                if(source){const auto*c=completed.app->mBoard==completed.board&&GetNativeContextLifetimeSerial41(completed.board)==completed.lifetimeSerial?GetNativeContext(completed.board):nullptr;
+                    if(!c||c->epoch!=completed.epoch)return true;AddNativeSourceStarMissionCount41(completed.board,28);}
+                p=ResolveNativeAttributePlant41(completed);if(!p)return true;d=GetNativePlantData(p);
                 if((d->kind==1050||(d->kind==1066&&FusionUsesSource41Plant(1066)))&&++d->batchBagCount<3){d->batchMode=0;p->mStateCountdown=0;}
                 else {p->Die();return true;}
             }

@@ -579,7 +579,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(p->mState==STATE_POTATO_RISING) {
   d->shootSeconds+=.01f*d->animationSpeed;
   if(d->shootSeconds>=.8333333f){p->mState=STATE_POTATO_ARMED;d->shootSeconds=-1;d->idleSeconds=0;}
- } else if(p->mState==STATE_POTATO_ARMED&&Trigger(p))ExplodeMine(p);
+ } else if(p->mState==STATE_POTATO_ARMED&&!d->sourceMineExploded41&&Trigger(p)){d->sourceMineExploded41=true;ExplodeMine(p);}
  return true;
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {

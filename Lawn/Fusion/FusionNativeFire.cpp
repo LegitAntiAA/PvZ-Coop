@@ -30,6 +30,7 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionFireRules.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeMorePlants269Backend.h"
 #include "FusionNativeCherryShooter.h"
 #include "FusionNativeFireActionBatch.h"

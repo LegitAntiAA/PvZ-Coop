@@ -6,6 +6,7 @@
 #include "FusionDrown343Rules.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeWire.h"
+#include "FusionCampaign41Geometry.h"
 #include "FusionSourceSetPlantMix41Data.h"
 #include "FusionSourceTorch41Rules.h"
 #include "FusionPlantAttack41Wire.h"
@@ -139,7 +140,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
 {
     io.U16(v.kind);if(FusionUsesSource41Plant(v.kind))io.I32(v.sourceShootingLevel41);else if(v.sourceShootingLevel41)io.valid=false; io.U16(v.firstParent); io.U16(v.secondParent); io.U16(v.packetId);
     io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.productionTicks); io.I32(v.pendingProductionTicks);
-    io.U8(v.producerRewardFlags); io.U8(v.deathEventFlags);io.U8(v.crushFlags366);io.F32(v.crushShadowX366);io.F32(v.crushShadowY366);
+    io.U8(v.producerRewardFlags); io.U8(v.deathEventFlags);if(FusionUsesSource41Plant(v.kind)&&SourceContactMine41FuturePotato(v.kind))io.Bool(v.sourceMineExploded41);else if(v.sourceMineExploded41)io.valid=false;io.U8(v.crushFlags366);io.F32(v.crushShadowX366);io.F32(v.crushShadowY366);
     io.U8(v.damageStage);
     auto& doom=v.sourceDoomShooter41;io.Bool(doom.ready);io.F32(doom.countdown);io.F32(doom.interval);io.F32(doom.extraCountdown);io.F32(doom.parent.dreamTime);io.I32(doom.parent.onShootTimes);io.F32(doom.parent.fastShootTimer);io.Bool(doom.parent.fastShoot);if(!SourceDoomShooter41StateValid(doom))io.valid=false;
     io.Bool(v.sourceScaredyNutNear41);io.F32(v.sourceScaredyNutTime41);io.F32(v.sourceScaredyNutCooldown41);io.F32(v.sourceScaredyNutAction41);
@@ -887,7 +888,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     if(frame.adventure.enabled)
     {
         const auto*d=FindFusionCampaign41({frame.adventure.sourceMode41,frame.adventure.run.level});
-        if(!d||frame.background!=d->scene)return false;
+        FusionCampaign41Geometry geometry;if(!d||!TryFusionCampaign41Geometry(*d,geometry)||frame.background!=geometry.background)return false;
     }
     for(const auto& record:frame.jackboxZombies300)
     {

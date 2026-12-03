@@ -56,7 +56,7 @@ bool Potathisom41Update(Plant*p)
  if(!Potathisom41Alive(p))return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  (void)AdvanceNativeAttributeClock41(p,.01f,Potathisom41Attribute);
  if(!(p=ResolveNativeAttributePlant41(key))||!Potathisom41Alive(p))return true;auto*d=GetNativePlantData(p);
- if(d->sourcePotathisom41.isAready&&!(key.board->mMainCounter&1)){bool touch=false;if(SeaMine41Contact(p,touch)&&touch){(void)Potathisom41Explode(p);return true;}}
+ if(d->sourcePotathisom41.isAready&&!d->sourceMineExploded41&&!(key.board->mMainCounter&1)){bool touch=false;if(SeaMine41Contact(p,touch)&&touch){d->sourceMineExploded41=true;(void)Potathisom41Explode(p);return true;}}
  if(NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
  if(d->sourceAttribute41.remaining<=0)d->sourceAttack41.timeline.shootQueued=true;
  float interval=0;if(!SeaMine41NearestInterval(p,interval))return true;d->sourcePotathisom41.flashInterval=interval;

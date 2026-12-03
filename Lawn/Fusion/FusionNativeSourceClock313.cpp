@@ -1,6 +1,7 @@
 #include "FusionPerf377.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNative.h"
+#include "FusionCampaign41Geometry.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionNativeWaterZombie313Bridge.h"
 #include "../Board.h"
@@ -37,11 +38,15 @@ bool IsNativeSourceWorld313(const Board* b)
     if(!b||!b->mApp||b->mApp->mBoard!=b||!IsNativeFusionBoard(b)||!c||c->adventureTeardown||
        !c->epoch||c->epoch!=b->mApp->mNativeFusionEpoch||int(b->mBackground)<0||int(b->mBackground)>int(BACKGROUND_6_BOSS)||
        b->GetColumnCount()!=10||!b->mTDPath.empty())return false;
-    const int rows=GetNativeFusionRowCount(b),expected=NativeFusionRowsForBackground(uint8_t(b->mBackground));
+    const int rows=GetNativeFusionRowCount(b);int expected=NativeFusionRowsForBackground(uint8_t(b->mBackground));
+    uint8_t waterRows=expected==6?12:0;
+    if(c->sourceCampaign41Enabled){const auto*d=FindFusionCampaign41(c->sourceCampaign41Key);FusionCampaign41Geometry geometry;
+        if(!d||!TryFusionCampaign41Geometry(*d,geometry)||geometry.background!=uint8_t(b->mBackground))return false;
+        expected=geometry.rows;waterRows=geometry.waterRows;}
     if(rows!=expected)return false;
     for(int row=0;row<rows;++row)
     {
-        const bool water=expected==6&&(row==2||row==3);
+        const bool water=(waterRows&(1u<<row))!=0;
         if(b->mPlantRow[row]!=(water?PLANTROW_POOL:PLANTROW_NORMAL))return false;
         for(int col=0;col<10;++col)
             if(b->GetGridSquareTypeAt(col,row)!=(water?GRIDSQUARE_POOL:GRIDSQUARE_GRASS))return false;

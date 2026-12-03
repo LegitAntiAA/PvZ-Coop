@@ -319,6 +319,24 @@ bool NativeEmbeddedEffects269::EnsureField277(Board* board,uint16_t scene,const 
     try
     {
         if(!mImpl->Valid(board))throw std::runtime_error("native field particle Board unavailable");
+        if(scene==21){
+            uint16_t actual=0;
+            if(!QueryNativeSourceCampaignScene41(board,actual)||actual!=21||board->mBackground!=BACKGROUND_3_POOL||GetNativeFusionRowCount(board)!=6)
+                throw std::runtime_error("source21 actual scene differs");
+            std::ifstream input(model,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
+            const auto body=Json::parse(bytes);
+            if(!input||Digest(bytes)!=NativeField41ModelHash(21)||body.at("sourcePrefab")!="Resources/background/prefab/ReversalPool.prefab"||
+                body.at("nodes").size()!=22||body.at("sprites").size()!=11||!body.at("ignoredBindings").empty()||body.at("deferredComponents")!=Json::array({198,199}))
+                throw std::runtime_error("source21 pinned hierarchy/cosmetic PS differs");
+            std::set<std::pair<int,int64_t>> actualComponents;
+            for(const auto&component:body.at("nonRenderingComponents")){
+                const int type=component.at("typeId").get<int>();if(type==198||type==199)actualComponents.emplace(type,component.at("fileId").get<int64_t>());
+            }
+            const std::set<std::pair<int,int64_t>> expected={{198,198841364053301648LL},{199,199967328832014496LL},{198,198344419225485095LL},{199,199919942235722503LL}};
+            if(actualComponents!=expected)throw std::runtime_error("source21 cosmetic PS component identity differs");
+            for(const auto&component:actualComponents)proof.push_back(component.second);
+            error.clear();return true;
+        }
         uint16_t actualScene=0;const bool field41=NativeField41ModelHash(scene)!=nullptr;
         const bool actualField41=field41&&QueryNativeSourceCampaignScene41(board,actualScene)&&actualScene==scene&&
             board->mBackground==(scene==40?BACKGROUND_2_NIGHT:BACKGROUND_1_DAY)&&GetNativeFusionRowCount(board)==(scene==20?6:5);

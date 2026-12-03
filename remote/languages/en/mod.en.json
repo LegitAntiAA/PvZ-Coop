@@ -367,6 +367,12 @@
     "fusion.star_mission_15": "Mind-control10 zombies.",
     "fusion.star_mission_16": "Keep the first3 columns empty.",
     "fusion.star_mission_17": "Freeze50 zombies simultaneously.",
-    "fusion.star_mission_18": "Char50 zombies."
+    "fusion.star_mission_18": "Char 100 zombies.",
+    "fusion.star_mission_25": "A: plant 8 plants on water before wave1. B: cover every water cell with a Lily plant.",
+    "fusion.star_mission_26": "A: hit 5 zombies in one Squash attack. B: deal 10,001 damage with CactusSquash.",
+    "fusion.star_mission_27": "Keep at most 12 plants on the lawn.",
+    "fusion.star_mission_28": "A: plant only on water. B: drown 15 zombies with Kelp.",
+    "fusion.star_mission_29": "A: keep 15 plants below 100 health. B: trigger 100 charred-zombie explosions.",
+    "fusion.star_mission_30": "Deal 10,000 damage with Squashweed (1063)."
   }
 }

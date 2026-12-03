@@ -18,12 +18,10 @@ bool UpdateBloverMine1426_41(Plant*p)
  if(!(p=ResolveNativeAttributePlant41(owner))||NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
  auto*d=GetNativePlantData(p);d->idleSeconds=std::fmod(d->idleSeconds+.01f*d->animationSpeed,2.f);return true;
 }
-bool SourcePotatoMineArmedForDeath19_41(const Plant*p)
+bool SourcePotatoMineExplodedForDeath19_41(const Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!SourceContactMine41FuturePotato(d->kind))return false;
- if(d->kind==1007)return d->sourcePeaMine1007_41.isAready;
- if(d->kind==1364)return d->sourcePotathisom41.isAready;
- return p->mState==STATE_POTATO_ARMED;
+ return d->sourceMineExploded41; // Source OnPlantDeath reads exploded648, not readiness624.
 }
 }
 void RemoveNativeSourceBloverMine1426_41(Plant*p)
@@ -34,7 +32,7 @@ void RemoveNativeSourceBloverMine1426_41(Plant*p)
 }
 void DispatchNativeSourcePlantDeath19_41(Plant*sender)
 {
- if(!sender||!sender->mDead||sender->mNetGhost||!sender->mApp||sender->mApp->NetIsClient()||!SourcePotatoMineArmedForDeath19_41(sender)||!NativeSourceDamage41WorldSupported(sender->mBoard))return;
+ if(!sender||!sender->mDead||sender->mNetGhost||!sender->mApp||sender->mApp->NetIsClient()||!SourcePotatoMineExplodedForDeath19_41(sender)||!NativeSourceDamage41WorldSupported(sender->mBoard))return;
  NativePlant41Key original;if(!TryBindNativePlant41(sender,original))return;World world(original.board);
  const int col=sender->mPlantCol,row=sender->mRow;const auto listeners=GetNativeContext(original.board)->sourcePlantDeathSubscribers41;
  for(const auto&ref:listeners){

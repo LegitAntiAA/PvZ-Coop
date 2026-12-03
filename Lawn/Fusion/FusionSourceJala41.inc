@@ -12,17 +12,19 @@ bool GatherSourceJalaBlast41(const NativePoisonRecipient41& owner,int raw,bool j
     SourceJalaBlast41 a;a.owner=owner;a.row=z->mRow;a.damage=raw;a.jala=jala;
     if(!GetNativeSourceZombie269NodePoint(z,"Shadow",a.x,a.y))return false;
     a.y-=.7f*float(GetNativeFusionPixelsY(owner.board));
-    // OrdinaryAdventureDefault binds false Adventure29/result2: radius1,
-    // rangeRow1. Origin MC suppresses hits only; sound/particle still run.
+    // Source70CC00 queries the saved latest result29.Second for both physical
+    // radius and row range. Origin MC suppresses hits only.
+    const bool reward=GetNativeSourceStarMissionResult41(owner.board,29,2);
+    const float radius=reward?1.5f:1.f;const int rangeRow=reward?2:1;
     if(!z->mMindControlled){Zombie* target=nullptr;
         while(owner.board->IterateZombies(target)){
             const auto*d=GetNativeSourceZombieData(target);
             if(target==z||target->mDead||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||
-               std::abs(target->mRow-a.row)>1||!SourceJalaExplosionStatus41(GetNativeFusionZombieStatus(target)))continue;
+               std::abs(target->mRow-a.row)>rangeRow||!SourceJalaExplosionStatus41(GetNativeFusionZombieStatus(target)))continue;
             std::array<MiasmaPoint41,8> points;uint8_t count=0;bool enabled=false;
             if(!c->zombieVisuals->MiasmaRootCollider41(target,points,count,enabled,true))return false;if(!enabled)continue;
             for(unsigned n=0;n<count;++n){points[n].x=(points[n].x-a.x)/kFusionBasePixelsX;points[n].y=(points[n].y-a.y)/GetNativeFusionPixelsY(owner.board);}
-            bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,1,{points.data(),count},hit))return false;if(!hit)continue;
+            bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},hit))return false;if(!hit)continue;
             NativePoisonRecipient41 key;
             if(!CanApplyNativeSourceTypedDamage41(target,4,raw,-1,false)||!CaptureNativePoisonRecipient41(target,key)||
                (jala&&!CanSetNativeSourceJalaed41(target)))return false;
@@ -72,6 +74,7 @@ bool CanApplyNativeSourceJalaedExplosion41(Zombie* z,int raw,bool jala)
 bool ApplyNativeSourceJalaedExplosion41(const NativePoisonRecipient41& owner,int raw,bool jala)
 {
     SourceJalaBlast41 plan;if(!GatherSourceJalaBlast41(owner,raw,jala,plan))return false;
+    AddNativeSourceStarMissionCount41(owner.board,29);
     for(const auto& key:plan.victims){
         if(!ResolveNativePoisonRecipient41(owner))return true;
         if(auto*z=ResolveNativePoisonRecipient41(key)){

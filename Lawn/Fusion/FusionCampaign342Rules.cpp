@@ -1,4 +1,5 @@
 #include "FusionCampaign342Rules.h"
+#include "FusionCampaign41Geometry.h"
 #include "FusionSourceZombieClosure280.h"
 #include "FusionHeavyZombie313BRules.h"
 #include "FusionJackbox300Rules.h"
@@ -35,7 +36,7 @@ bool PlanValid(const FusionCampaign342Plan& p)
     if(p.campaign41){if(p.source||FindFusionCampaign41(p.campaign41->key)!=p.campaign41||p.campaign41->key.mode==0)return false;}
     else if(!p.source||FindFusionSourceAdventure272(p.source->level)!=p.source)return false;
     const uint8_t scene=FusionCampaign342Scene(p);
-    const uint8_t water=scene==2||scene==3?uint8_t((1<<2)|(1<<3)):0;
+    const uint8_t water=scene==21?51:scene==2||scene==3?uint8_t((1<<2)|(1<<3)):0;
     return p.waterRows==water&&p.night==(scene==1||scene==3)&&p.maximumWaves>0;
 }
 }
@@ -44,14 +45,13 @@ uint8_t FusionCampaign342Scene(const FusionCampaign342Plan&p){return p.campaign4
 bool BuildFusionCampaign41SpawnPlan(FusionCampaign41Key key,uint32_t cycle,FusionCampaign342Plan&out,std::string*error,int coop)
 {
  if(key.mode==0)return BuildFusionCampaign342Plan(key.level,cycle,out,error,coop);
- const auto*d=FindFusionCampaign41(key);int waves=0;
- if(!d||d->registeredLevelData||d->scene>4||d->columns!=10||
-    d->rows!=((d->scene==2||d->scene==3)?6:5)||!cycle||cycle>uint32_t((std::numeric_limits<int>::max)())||
+ const auto*d=FindFusionCampaign41(key);int waves=0;FusionCampaign41Geometry geometry;
+ if(!d||d->registeredLevelData||!TryFusionCampaign41Geometry(*d,geometry)||!cycle||cycle>uint32_t((std::numeric_limits<int>::max)())||
     !TryGetFusionCampaign41Waves(key,int(cycle),coop,waves)){
   if(error)*error="Source campaign actual scene/spawn descriptor unavailable.";return false;
  }
  FusionCampaign342Plan next;next.campaign41=d;next.maximumWaves=waves;
- next.waterRows=d->scene==2||d->scene==3?uint8_t((1<<2)|(1<<3)):0;next.night=d->scene==1||d->scene==3;
+ next.waterRows=geometry.waterRows;next.night=d->scene==1||d->scene==3;
  for(auto kind:d->roster){std::vector<uint16_t> variants;if(!FusionCampaign342SpawnKinds(next,kind,variants))return false;for(auto v:variants)Add(next.possibleKinds,v);}
  out=std::move(next);if(error)error->clear();return true;
 }
