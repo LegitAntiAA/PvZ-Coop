@@ -1,4 +1,5 @@
 #include "FusionNativeMagnetNut1279_41.h"
+#include "FusionNativeHypnoCattail993_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateMagnet944_41.h"
@@ -152,6 +153,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceUltimateFume904_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateFume904_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateGloom910_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateGloom910_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateMagnet944_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateMagnet944_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceHypnoCattail993_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceHypnoCattail993_41(plant))plant->Die(255);return;}
     if(IsNativeSourceIFVBlover961_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVBlover961_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSuperFurnace1234_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSuperFurnace1234_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
@@ -434,6 +436,7 @@ void UpdateNativePlant(Plant* plant)
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
     if(UpdateNativeSourceDeathChomper956_41(plant))return;
     if(UpdateNativeSourceUltimateMagnet944_41(plant))return;
+    if(UpdateNativeSourceHypnoCattail993_41(plant))return;
     if(UpdateNativeSourceUltimateGloom910_41(plant))return;
     if(UpdateNativeSourceBigChomper951_41(plant))return;
     if(UpdateNativeSourceCherryBlover1244_41(plant))return;

@@ -1,3 +1,5 @@
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeHypnoCattail993_41.h"
 #include "FusionNativeDroppedCards269.h"
 #include "FusionNativePumpinerChest41.h"
 #include "FusionBasePlantRules.h"
@@ -154,9 +156,18 @@ bool HandleNativeDroppedCard269Command(Board* b,int slot,NativeDroppedCard269Act
       }
     }
     if(action!=NativeDroppedCard269Action::Plant||command.targetId>65535||!b->IsValidGridCell(command.column,command.row)||!b->CanTakeSunMoney(d->cost))return false;
+    const bool hypnoCallback=d->sourceHypnoCattailCooldown5_41;
+    auto*placementApp=b->mApp;const auto placementLifetime=GetNativeContextLifetimeSerial41(b);const auto placementEpoch=ctx->epoch;const uint32_t placementCoinUid=b->mCoins.DataArrayGetID(c),placementCoinToken=d->instanceToken;
     const int price=d->cost;NativePlantData incoming;incoming.kind=d->kind;incoming.owner=uint8_t(slot);incoming.packetId=0;incoming.randomOrigin=0;
     auto* made=TryPlaceNativeFusionPlant(b,command.column,command.row,incoming,uint16_t(command.targetId),slot,command.targetToken);
-    if(!made)return false;b->TakeSunMoney(price);++c->mTimesDropped;d->heldSlot=255;ClearCursor(b,slot,c);
+    if(!made)return false;
+    if(hypnoCallback){
+        if(placementApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=placementLifetime)return true;ctx=GetNativeContext(b);if(!ctx||ctx->epoch!=placementEpoch)return true;
+        NativePlant41Key key;if(TryBindNativePlant41(made,key))(void)ApplyNativeSourceHypnoCattailCardCooldown5_41(made);
+        if(placementApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=placementLifetime)return true;ctx=GetNativeContext(b);if(!ctx||ctx->epoch!=placementEpoch)return true;
+        c=b->mCoins.DataArrayTryToGet(placementCoinUid);d=EditNativeDroppedCard269Data(c);if(!c||!d||d->instanceToken!=placementCoinToken)return true;
+    }
+    b->TakeSunMoney(price);++c->mTimesDropped;d->heldSlot=255;ClearCursor(b,slot,c);
     if(c->mTimesDropped>=(NativeDroppedCard269Puff41(d->kind)?3:1))c->Die();return true;
 }
 void CancelNativeDroppedCard269(Board* b,int slot)

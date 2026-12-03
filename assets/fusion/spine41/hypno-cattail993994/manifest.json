@@ -1,0 +1,44 @@
+{
+  "schema": "sourceSpine41Data1",
+  "version": "4.2.40",
+  "sourceScale": 0.01,
+  "atlasScale": 0.35,
+  "pma": true,
+  "mixSeconds": 0.05,
+  "implementation": "HELD: independent native evaluator not yet present; no official runtime copied or used",
+  "features": {
+    "bones": 327,
+    "slots": 183,
+    "skins": 1,
+    "ik": 9,
+    "transform": 2,
+    "physics": 185,
+    "attachments": {
+      "mesh": 172,
+      "region": 69
+    },
+    "weightedMeshCount": 80,
+    "slotBlend": {
+      "normal": 176,
+      "additive": 7
+    },
+    "boneInherit": {
+      "normal": 326,
+      "noRotationOrReflection": 1
+    }
+  },
+  "inputs": [
+    {
+      "path": "atlas.atlas",
+      "sha256": "8d7dd376b38d1d417ba6ea4d53980ff91c27f938604b33f1515930905ac075c4"
+    },
+    {
+      "path": "atlas.png",
+      "sha256": "2169cd56cd3fe1263bcf4cec3aaf566ef690ece0c4891c096755083adbd45b2b"
+    },
+    {
+      "path": "skeleton.json",
+      "sha256": "5bc981e6f5f23954026d6009d294b1c4d5c668071832f5b87167499898cfa705"
+    }
+  ]
+}

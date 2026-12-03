@@ -126,9 +126,10 @@ bool ConsumeNativeSourceSeaCactus1076Graph41(Plant*p,FusionSourceGraph313Trigger
 {auto*d=GetNativePlantData(p);if(!d||d->kind!=1076)return false;if(consumed&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantGrow41))d->sourceShooterGrowQueued1076_41=false;return true;}
 bool GrowNativeSourceSeaCactus1076_41(Plant*p){return ShooterGrowth3Grow1076_41(p);}
 bool ChargeNativeSourceFireSea996_41(Plant*p,int count){return ShooterGrowth3Charge996_41(p,count);}
-void NativeSourceCattailGirl252DieEvent41(Plant*p,int reason)
+void NativeSourceCattailGirl252DieEvent41(Plant*p,int reason){const auto*d=GetNativePlantData(p);if(d&&d->kind==252)NativeSourceCattailGirlParentDie41(p,reason);}
+void NativeSourceCattailGirlParentDie41(Plant*p,int reason)
 {
- if(!p||reason!=0&&reason!=7)return;const auto*d=GetNativePlantData(p);if(!d||d->kind!=252||!FusionUsesSource41Plant(252))return;
+ if(!p||reason!=0&&reason!=7)return;const auto*d=GetNativePlantData(p);if(!d||(d->kind!=252&&d->kind!=993)||!FusionUsesSource41Plant(d->kind))return;
  Shooter33Owner41 owner(p);if(!owner.World()||p->mApp->NetIsClient())return;const int col=p->mPlantCol,row=p->mRow;const auto player=d->owner;
  std::vector<NativePlant41Key> listed;if(!CaptureNativeSourcePlantListOrder41(p->mBoard,listed))return;
  for(auto key:listed){auto*other=ResolveNativeAttributePlant41(key);if(!other||other->mRow!=row||other->mPlantCol!=col||!SourceShooterPumpkinCategory41(key.kind))continue;

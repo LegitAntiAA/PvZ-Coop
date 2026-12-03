@@ -163,6 +163,8 @@ bool GetNativeSourceShooterGrowth3_41Pose(const Plant*,SourceAttackTimelinePose4
 bool GrowNativeSourceSeaCactus1076_41(Plant*);
 bool ChargeNativeSourceFireSea996_41(Plant*,int count);
 void NativeSourceCattailGirl252DieEvent41(Plant*,int reason);
+void NativeSourceCattailGirlParentDie41(Plant*,int reason);
+bool MoveNativeSourceTrack3Velocity41(Projectile*);
 bool IsNativeSourceShooterGraphLeaf41Plant(const Plant*);
 bool RestoreNativeSourceShooterGraphLeaf41Clock(Plant*);
 bool GetNativeSourceShooterGraphLeaf41Pose(const Plant*,SourceAttackTimelinePose41&,bool& additive,float& weight);

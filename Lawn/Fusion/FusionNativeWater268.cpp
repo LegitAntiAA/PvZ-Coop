@@ -1,3 +1,8 @@
+#include "FusionNativePoison.h"
+#include "FusionNativeLobber.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeTravelConsumers369.h"
+#include "FusionNativeHypnoCattail993_41.h"
 #include "FusionSourceRay41Rules.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeFireActionBatch.h"
@@ -836,6 +841,7 @@ void NativeSourceTangle41Removing(Plant*p)
 {if(SourceTangle41Plant(p)&&!p->mNetGhost&&!p->mApp->NetIsClient())KillSourceTangleCapture41(p);}
 void NativeWater268PlantRemoving(Plant* p,int reason)
 {
+    if(IsNativeSourceHypnoCattail993_41(p)){NativeSourceHypnoCattail993Death41(p,reason);return;}
     NativeSourcePresentKelp5003OwnerRemoving41(p);
     if(const auto*d=GetNativePlantData(p);d&&d->kind==252&&FusionUsesSource41Plant(252)){NativeSourceCattailGirl252DieEvent41(p,reason);return;}
     if(SourceTangle41Plant(p)){if(!p->mNetGhost&&!p->mApp->NetIsClient())SourceTangleDeath41(p);return;}
@@ -1077,6 +1083,7 @@ bool UpdateSourceKelp32(Projectile*p)
 bool IsNativeWater268Projectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
+    if(IsNativeSourceHypnoCattail228_41(p))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(d&&d->sourceRevision41&&(d->kind==41||d->kind==42))return false;
     if(d&&d->sourceRevision41&&d->kind==152)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(SourceTrack41(p)||SourceKelp29(p)||SourceKelp32(p))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
@@ -1092,6 +1099,7 @@ bool IsNativeWater268Projectile(const Projectile* p)
 bool GetNativeWater268ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {
     if(!IsNativeWater268Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
+    if(IsNativeSourceHypnoCattail228_41(p)){FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box))return false;float l=1e30f,t=1e30f,r=-1e30f,bottom=-1e30f;for(auto v:box.corners){const float x=p->mPosX+20+v[0]*float(kFusionBasePixelsX),y=p->mPosY+20-v[1]*float(GetNativeFusionPixelsY(p->mBoard));l=(std::min)(l,x);r=(std::max)(r,x);t=(std::min)(t,y);bottom=(std::max)(bottom,y);}out=Sexy::Rect(int(std::floor(l)),int(std::floor(t)),int(std::ceil(r-l)),int(std::ceil(bottom-t)));return true;}
     if(d->sourceRevision41&&d->kind==152){const float x=p->mPosX+20,y=p->mPosY+20,w=.4f*float(kFusionBasePixelsX),h=.4f*float(GetNativeFusionPixelsY(p->mBoard));out=Sexy::Rect(int(std::floor(x-w)),int(std::floor(y-h)),int(std::ceil(2*w)),int(std::ceil(2*h)));return true;}
     if(Cactus4Projectile41(p)){
         const bool ultimate=d->kind==100,lantern=d->kind==38||d->kind==106;const double ox=ultimate?0:lantern?-.114749774:-.015957542,oy=ultimate?0:-4.4703484e-8;
@@ -1141,6 +1149,7 @@ void Landing(Projectile* p)
 }
 bool UpdateNativeWater268Projectile(Projectile* p)
 {
+    if(MoveNativeSourceHypnoCattail228_41(p))return true;
     if(UpdateNativeSourceUmbrellaDoom15241(p)||UpdateSourceKelp32(p)||UpdateSourceKelp29(p)||UpdateSourceTrack41(p))return true;
     if(!IsNativeWater268Projectile(p))return false;
     if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(p->mBoard))return true;
@@ -1209,6 +1218,7 @@ bool ApplyNativeWater268ProjectileImpact(Projectile* p,Zombie* z)
  NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
 
     if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&d->kind==152)return ApplyNativeSourceUmbrellaDoom152Impact41(p);
+    if(ImpactNativeSourceHypnoCattail228_41(p,z))return true;
     if(SourceKelp32Impact(p,z)||SourceKelp29Impact(p,z)||SourceIceCactusImpact41(p,z)||SourceTrackImpact41(p,z))return true;
     if(!IsNativeWater268Projectile(p)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!WaterCanHit(p,z))return false;
     auto* d=GetNativeProjectileData(p);int damage=d->damage;const bool water=z->mInPool;
@@ -1224,4 +1234,6 @@ bool ApplyNativeWater268ProjectileImpact(Projectile* p,Zombie* z)
     return true;
 }
 #include "FusionSourceUltimateCattail958_41.inc"
+#include "FusionSourceHypnoCattail993_41.inc"
+#include "FusionSourceHypnoCattail228_41.inc"
 }

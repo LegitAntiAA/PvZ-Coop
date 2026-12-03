@@ -2269,3 +2269,5 @@ namespace LawnFusion {void ResumeNativeSourceSniperGatling309_41(Board*b,const S
 namespace LawnFusion {bool IsNativeSourceJalaGatling312Projectile41(const Projectile*p){return Jala312Projectile41(p);}}
 
 namespace LawnFusion { bool IsNativeSourceHamburger243Projectile41(const Projectile*p){return Hamburger243Projectile41(p);} }
+
+namespace LawnFusion {bool MoveNativeSourceTrack3Velocity41(Projectile*p){const auto*d=GetNativeProjectileData(p);return p&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mApp->NetIsClient()&&!p->mNetGhost&&!p->mDead&&d&&d->sourceRevision41&&d->sourceMovingWay41==3&&NativeSourceDamage41WorldSupported(p->mBoard)&&Shooter33Track3Velocity41(p);}}

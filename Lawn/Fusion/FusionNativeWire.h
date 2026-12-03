@@ -23,10 +23,10 @@ inline bool NativeSnapshotPlantSourceAttack41Valid(const NativePlantData& data)
 {
     // The real initializer may temporarily own an unready timeline. A wire
     // record must already support client adoption before the raw body changes.
-    return NativePlantSourceAttack41Valid(data)&&
+    return NativePlantSourceAttack41Valid(data)&&!(FusionUsesSource41Plant(data.kind)&&SourceHypnoCattail993Kind41(data.kind)&&(!data.sourceHypnoCattail993_41.ready||data.sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter))&&
         !(FusionUsesSource41Plant(data.kind)&&data.kind==952&&data.sourceAttack41.policy==SourcePlantAttack41Policy::Shooter&&data.sourceAttack41.interval==3.f)&&
         (data.sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||
-            ((data.sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly||
+            ((data.sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly||(FusionUsesSource41Plant(data.kind)&&SourceHypnoCattail993Kind41(data.kind)&&data.sourceHypnoCattail993_41.ready&&SourceHypnoCattail993AttackValid41(data.sourceAttack41))||
                 (FusionUsesSource41Plant(data.kind)&&SourcePotPlainLobber41Kind(data.kind)&&
                  data.sourceAttack41.policy==SourcePlantAttack41Policy::PlainPlant&&!data.sourceAttack41.timeline.ready)||
                 data.sourceAttack41.timeline.ready)&&data.sourceDamage41.ready&&data.sourceTagsReady41));
