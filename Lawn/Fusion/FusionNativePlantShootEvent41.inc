@@ -94,7 +94,10 @@ bool NativeSourcePlantShootEvent5Bindings41(Board*b)
  if(!PlantShootWorld41(b))return false;Plant*p=nullptr;
  while(b->IteratePlants(p)){
   const auto*d=GetNativePlantData(p);if(p->mDead||!d)continue;
-  switch(d->kind){case 908:case 986:case 987:case 1150:return false;default:break;}
+  // Ordinary SnowGatlingPuff908 and UltimateSnowGatlingPuff987 have no
+  // Event5 subscription. RogueShooting.SnowGatlingPuff is a separate,
+  // mode-scoped component outside this accepted source world profile.
+  switch(d->kind){case 986:case 1150:return false;default:break;}
   if((d->kind==1056||d->kind==1178||d->kind==1059)&&!FusionUsesSource41Plant(d->kind))return false;
   if(!SourcePot41EventListenerKind(d->kind))continue;if(!FusionUsesSource41Plant(d->kind))return false;
   const auto ref=PlantShootRef41(p);bool subscribed=false;
