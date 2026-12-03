@@ -84,7 +84,7 @@ bool PortalCornHoleDetonate41(const PortalCornHoleWorld41&w)
  if(auto*live=w.P())live->Die();return true; // Collider pair unwinds through actual Projectile::Die hook.
 }
 bool CanSourcePortalCornHole41(const LobberOps41&n)
-{return n.P()&&n.kind==120&&n.report==1210&&NativeSourceDamage41WorldSupported(n.board)&&
+{return n.P()&&n.kind==120&&SourcePortalCornHole41Report(n.report)&&NativeSourceDamage41WorldSupported(n.board)&&
  EnsureNativeWorldRemainder269Assets(n.board,NativeWorldRemainder269Family::PortalCornBlackHole41,0)&&n.board->mProjectiles.mSize<n.board->mProjectiles.mMaxSize;}
 Projectile* CreateSourcePortalCornHole41(const LobberOps41&n,float x,float y,int row)
 {
@@ -140,6 +140,7 @@ void PruneNativeSourcePortalCornHoleContacts41(Board*b)
 bool UpdateNativeSourcePortalCornHole41(Projectile*p)
 {
  const auto*s=GetNativeWorldRemainder269AuxState(p);if(!s||s->family!=NativeWorldRemainder269Family::PortalCornBlackHole41)return false;
+ if(s->type==1)return UpdateNativeSourceGoldBlackHole141_41(p);
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||p->mApp->mBoard!=p->mBoard||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  PortalCornHoleWorld41 w(p);if(!w.P()||!SourcePortalCornHole41Valid(s->portalCornHole41)||!s->portalCornHole41.ready)return true;
  EditNativeWorldRemainder269AuxState(p)->ageTicks=p->mProjectileAge;

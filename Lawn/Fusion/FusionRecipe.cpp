@@ -403,6 +403,7 @@ const FusionRecipe kRecipes[] =
     {17, 18, 1061}, // Caltrop + TorchWood -> TorchSpike
     {17, 21, 1415}, // Fusion4.1 source acquisition
     {17, 24, 1464}, // Fusion4.1 source acquisition
+    {17, 26, 1417}, // Fusion4.1 source acquisition
     {17, 28, 1337}, // Fusion4.1 source acquisition
     {17, 32, 1418}, // Fusion4.1 source acquisition
     {17, 1060, 1060}, // Caltrop + SpikeRock -> SpikeRock
@@ -556,6 +557,7 @@ const FusionRecipe kRecipes[] =
     {26, 13, 1378}, // Fusion4.1 source acquisition
     {26, 14, 1439}, // Fusion4.1 source acquisition
     {26, 16, 1398}, // Fusion4.1 source acquisition
+    {26, 17, 1417}, // Fusion4.1 source acquisition
     {26, 22, 1359}, // Fusion4.1 source acquisition
     {26, 25, 1489}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {26, 28, 1113}, // Cabbagepult + Cornpult -> CornCabbage
@@ -769,6 +771,7 @@ const FusionRecipe kRecipes[] =
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
     {940, 28, 991}, // Fusion4.1 source acquisition
     {944, 1, 974}, // Fusion4.1 source acquisition
+    {945, 28, 943}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
     {952, 32, 914}, // Fusion4.1 source acquisition
     {953, 26, 966}, // Fusion4.1 source acquisition
@@ -981,6 +984,7 @@ const FusionRecipe kRecipes[] =
     {1189, 1027, 1039}, // IceNut + TallNut -> TallIceNut
     {1193, 1070, 1071}, // Fusion4.1 source acquisition
     {1194, 1090, 907}, // Fusion4.1 source acquisition
+    {1203, 1210, 943}, // Fusion4.1 source acquisition
     {1208, 1382, 984}, // Fusion4.1 source acquisition
     {1209, 214, 1210}, // Fusion4.1 source acquisition
     {1209, 224, 1211}, // Fusion4.1 source acquisition

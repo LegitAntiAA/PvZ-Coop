@@ -3,7 +3,8 @@ namespace {
 bool ColdSplit3Projectile41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&!d->isZombieBullet&&!d->sourceShootByZombie41&&!d->fireState&&
-  ((d->kind==129&&d->sourceFromType41==237&&(d->sourceMovingWay41==0||d->sourceMovingWay41==5))||
+  (NativeSourceProjectilePhysicalMode41(*d)&&(d->kind==129||d->kind==18||d->kind==208)||
+   (d->kind==129&&d->sourceFromType41==237&&(d->sourceMovingWay41==0||d->sourceMovingWay41==5))||
    ((d->kind==18||d->kind==208)&&d->sourceFromType41==987&&d->sourceMovingWay41==0));
 }
 bool ColdSplit3Rect41(const Projectile*p,Sexy::Rect&r)
@@ -14,6 +15,7 @@ bool ColdSplit3Rect41(const Projectile*p,Sexy::Rect&r)
 }
 bool ColdSplit3Target41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  if(!d||!z||z->mDead||!zd||p->mBoard!=z->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0||
     !ShooterGroup41Land(GetNativeFusionZombieStatus(z)))return false;

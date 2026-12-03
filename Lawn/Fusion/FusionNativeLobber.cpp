@@ -219,7 +219,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?(FindGeneratedKernel41(kind)->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL):profile->nativeType);
     if(!p)return nullptr;
     NativeProjectileData d;d.kind=kind;d.damage=damage;d.sourceMelonButterP41=ultimateButterP;
-    if(source41&&SourceUltimateMelon914Bullet41(kind))d.sourceProjectileScale41=sourceStatus==9?.8f:.4f;if(kind==111)d.sourceShootingLevel111_41=shootingLevel111;if(sourceSprite)d.sourcePultSprite41=*sourceSprite;d.melonEnhanced=enhanced;d.effectVariant=variant;
+    if(source41&&SourceUltimateMelon914Bullet41(kind))d.sourceProjectileScale41=sourceStatus==9?.8f:.4f;if(kind==111||kind==141||kind==222)d.sourceShootingLevel111_41=shootingLevel111;if(sourceSprite)d.sourcePultSprite41=*sourceSprite;d.melonEnhanced=enhanced;d.effectVariant=variant;
     d.sourceCapturedAttack41=copiedCapture;d.sourceBulletStatus41=sourceStatus;d.sourcePierceMaxHits41=sourceCapacity;
     if(source41&&(kind==200||kind==137)&&capturedEmitter){const auto*owner=GetNativePlantData(capturedEmitter);if(!owner||owner->kind!=(kind==137?1227:1375)){p->Die();return nullptr;}
         d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}

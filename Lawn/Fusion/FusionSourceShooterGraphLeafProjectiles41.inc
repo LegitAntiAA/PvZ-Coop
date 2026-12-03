@@ -13,6 +13,7 @@ bool GraphLeafProjectileRect41(const Projectile*p,Sexy::Rect&r)
 }
 bool GraphLeafProjectileTarget41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  if(!d||!z||z->mDead||!zd||p->mBoard!=z->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0||
     !ShooterGroup41Land(GetNativeFusionZombieStatus(z)))return false;

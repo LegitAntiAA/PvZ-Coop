@@ -3,7 +3,8 @@ namespace {
 bool Shooter33Projectile41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&!d->fireState&&
-  ((d->kind==2&&((d->sourceMovingWay41==10&&(d->sourceFromType41==1004||d->sourceFromType41==1295||d->sourceFromType41==1423))||(d->sourceMovingWay41==16&&d->sourceFromType41==1423)))||
+  (NativeSourceProjectilePhysicalMode41(*d)&&(d->kind==2||d->kind==97||d->kind==171)||
+  (d->kind==2&&((d->sourceMovingWay41==10&&(d->sourceFromType41==1004||d->sourceFromType41==1295||d->sourceFromType41==1423))||(d->sourceMovingWay41==16&&d->sourceFromType41==1423)))||
    (d->kind==171&&d->sourceFromType41==1312&&d->sourceMovingWay41==0)||
    (d->kind==97&&(d->sourceMovingWay41==0||d->sourceMovingWay41==3)));
 }
@@ -50,6 +51,7 @@ Zombie*Shooter33TrackNearest41(Projectile*p)
 }
 bool Shooter33Target41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  if(!d||!z||z->mDead||!zd||z->mBoard!=p->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0)return false;
  const int status=GetNativeFusionZombieStatus(z);

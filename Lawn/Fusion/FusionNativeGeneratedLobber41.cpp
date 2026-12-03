@@ -1,3 +1,4 @@
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeUltimateMelon914_41.h"
@@ -54,7 +55,7 @@ namespace LawnFusion {
 bool IsNativeGeneratedLobber41(const Projectile* p)
 {
  const auto* d=GetNativeProjectileData(p);
- return p&&d&&d->sourceRevision41&&(d->kind!=58||(!d->specialType&&!d->sourceShootByZombie41&&!d->isZombieBullet))&&(d->sourceMovingWay41==8||(NativeSourceHamburger243ProjectileTuple41(*d)&&d->sourceMovingWay41==0&&SourceHamburger243MelonPayload41(d->kind)))&&FindGeneratedLobber41(d->kind)&&
+ return p&&d&&d->sourceRevision41&&(d->kind!=58||NativeSourceProjectilePhysicalMode41(*d)||(!d->specialType&&!d->sourceShootByZombie41&&!d->isZombieBullet))&&(d->sourceMovingWay41==8||NativeSourceProjectilePhysicalMode41(*d)||(NativeSourceHamburger243ProjectileTuple41(*d)&&d->sourceMovingWay41==0&&SourceHamburger243MelonPayload41(d->kind)))&&FindGeneratedLobber41(d->kind)&&
   NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 namespace {
@@ -71,6 +72,7 @@ bool EnsureWideLobberEffects41(Board* b,uint16_t k)
  if(SourceUltimateMelon914Payload41(k))return PrepareGeneratedLobber41Sounds(k,[&](uint16_t sound){return LawnNet::NetSourceSound284Ready(b->mApp,sound);})&&EnsureNativeLobberEffect41(b,(k==72||k==252)?58:57);
  if(k==111)return LawnNet::NetSourceSound284Ready(b->mApp,40)&&LawnNet::NetSourceSound284Ready(b->mApp,59)&&LawnNet::NetSourceSound284Ready(b->mApp,60);
  if(k==137)return EnsureNativeSourceEffect269(b,24)&&EnsureNativeLobberEffect41(b,0);
+ if(k==141)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::PortalCornBlackHole41,1);
  if(k==120)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::PortalCornBlackHole41,0);
  if(k==203)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::LittleCabbageSquash41,0);
  if(k==260)return EnsureNativeSourceEffect269(b,97);
@@ -409,6 +411,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourceSquashResidue41.inc"
 #include "FusionSourceLittleCabbage41.inc"
 #include "FusionSourcePortalCornHole41.inc"
+#include "FusionSourceGoldBlackHole141_41.inc"
 #include "FusionSourceLobber8Leaf41.inc"
 #include "FusionSourcePeaCabbage266Receiver41.inc"
 #include "FusionSourceSpringMelon111_41.inc"
@@ -423,7 +426,8 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
  if(SourceUltimateMelon914Payload41(data->kind))return Ultimate914Impact41(p,z);
  if(data->kind==222){if(z)return Spring111Impact41(p,z);return CabbageSdk222Land41(p);}
- if(SourceCabbageSdk1417Simple41(data->kind)&&!data->specialType&&!data->sourceShootByZombie41&&!data->isZombieBullet)return CabbageSdk1417Impact41(p,z);
+ if(SourceCabbageSdk1417Simple41(data->kind)&&(NativeSourceProjectilePhysicalMode41(*data)||!data->specialType&&!data->sourceShootByZombie41&&!data->isZombieBullet))return CabbageSdk1417Impact41(p,z);
+ if(data->kind==141){LobberOps41 n(p,z);return GoldBlackHole141Impact41(n);}
  if(data->kind==111)return Spring111Impact41(p,z);
  if(data->kind==137&&!z)return ApplyNativeSourceLotusRecover137Land41(p);
  if(data->kind==266)return PeaCabbage266Impact41(p,z);

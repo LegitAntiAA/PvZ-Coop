@@ -9,6 +9,9 @@
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
+// Actual star.Update tail; physical movement stays with the current-way driver.
+bool StepNativeSourceStarClass41(Projectile*);
+bool StepNativeSourceIceStarSpiral41(Projectile*);
 struct NativeStar269Reference {uint16_t id=0;uint32_t token=0;};
 struct NativeStar269PlantState
 {

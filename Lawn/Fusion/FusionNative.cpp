@@ -464,7 +464,7 @@ bool RefreshNativeSourcePlantTags41(Plant* plant)
 bool PrepareNativeProjectileSource41(NativeProjectileData& data,int from,uint8_t way,int age,float seconds)
 {
     if(age<0||!std::isfinite(seconds)||seconds<0)return false;
-    auto next=data;next.sourceRevision41=true;next.sourceFromType41=from;next.sourceMovingWay41=way;next.sourceBulletStatus41=0;next.sourceCapturedAttack41=false;next.sourcePeaFumeBoosts41=0;next.sourcePeaFumeBaseDamage41=0;next.sourcePierceMaxHits41=next.kind==2||next.kind==232?(std::numeric_limits<int>::max)():0;
+    auto next=data;next.sourceRevision41=true;next.sourceBlackHole41={};next.sourceFromType41=from;next.sourceMovingWay41=way;next.sourceBulletStatus41=0;next.sourceCapturedAttack41=false;next.sourcePeaFumeBoosts41=0;next.sourcePeaFumeBaseDamage41=0;next.sourcePierceMaxHits41=next.kind==2||next.kind==232?(std::numeric_limits<int>::max)():0;
     next.sourceNativeAge41=next.sourceExistAnchorAge41=uint32_t(age);next.sourceExistBaseSeconds41=seconds;
     if(!NativeProjectileSource41FieldsValid(next))return false;data=next;return true;
 }

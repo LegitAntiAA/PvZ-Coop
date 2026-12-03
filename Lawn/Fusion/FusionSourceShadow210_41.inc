@@ -1,8 +1,8 @@
 // Bullet_shadow_poison210, genuine SmoothTrack12 -> Free5 and fixed radius.5.
 namespace {
 bool Shadow210Projectile41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==210&&d->sourceFromType41==989&&
- !d->isZombieBullet&&!d->sourceShootByZombie41&&!d->fireState&&(d->sourceMovingWay41==12||d->sourceMovingWay41==5);}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==210&&(d->sourceFromType41==989||NativeSourceProjectilePhysicalMode41(*d))&&
+ !d->fireState&&(d->sourceMovingWay41==12||d->sourceMovingWay41==5);}
 bool ShooterSourceCircleTouches41(Projectile*p,Zombie*z,double radius)
 {
  const auto*c=GetNativeContext(p->mBoard);std::array<MiasmaPoint41,8> v{};uint8_t n=0;bool enabled=false;

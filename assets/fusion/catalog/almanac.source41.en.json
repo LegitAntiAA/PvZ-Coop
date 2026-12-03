@@ -1093,6 +1093,14 @@
       "sourceFieldsSha256": "9c10bebf64ebee8c73953b881ebc664016e38e81d9458edc41366817ecf69303"
     },
     {
+      "id": 943,
+      "name": "Cosmo-pult",
+      "introduce": "<align=left><color=black>He was born at the dawn of the universe, his age beyond reckoning. From the primordial void, he plucked three stars to orbit him as moons—treasures not even black holes could steal. Now, the old one finds joy in toying with this cosmic keepsake, as ancient as he is.</color>",
+      "info": "Cosmo-pult can hurl ultra-dense black holes that collapse into explosions, releasing all the absorbed energy.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>300/2 s (Mini Butter)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Metal plant.\n<color=black>•</color> 75% chance to launch Mini Butter, shrinking non-miniboss zombies' size and HP to 70%. If shrinking fails, the target is stunned for 1.5s. Instantly kills imp-class zombies.\n<color=black>•</color> 25% chance to launch an Ultimate Black Hole that lasts 3.5s, slows nearby zombies, and absorbs all plant and zombie projectiles in a 3×3 area.\n<color=black>•</color> Each bullet absorbed refreshes its duration, up to 7.5s. When it vanishes, it triggers a large explosion (Cherry Bomb-sized) that deals 320 + 60% of stored damage. If it lasted over 5s, the explosion radius significantly increases.</color>\n<color=black>Main Odyssey Modifiers:</color>\n<color=#8B0000>1. Ultimate Black Hole's damage conversion from projectiles 60% → 80%, Astro-nut gains 33% damage reduction when activating a black hole.\n2. Ultimate Black Hole's duration and maximum duration ×2 and its damage increases by 2% every second it remains active</color>\n<color=black>Maelonstrom Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Cosmo-pult and Maelonstrom's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Hail melons from Maelonstrom's Nebula Rifts now deal 6× damage and create Singularities, and Cosmo-pult always lob Ultimate Black Holes.\n<color=black>•</color> Singularity: Lasts for 3.5s and deals 1800 Cremator damage in a 1.5-tile radius when it collapses.\n<color=black>•</color> When an Ultimate Black Hole collapses, it also detonates all Singularities to further increase its own damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Portal-pult > Baby Corn×3</color>\n",
+      "sourceFieldsSha256": "f1f7980bff9d2c53dbd69ac513177bc6b2005e6f0fba313264e4cafa266a0369"
+    },
+    {
       "id": 946,
       "name": "Apeacalypse Railgun",
       "introduce": "<align=left><color=black>He left behind the ceaseless minigun for a railgun that fires with precise, silent power—channeling electromagnetic force sharp enough to remind some of Academy City's famed Railgun and a certain relentless shooter cloaked in black.</color>",
@@ -2603,6 +2611,14 @@
       "introduce": "<align=left><color=black>The plants always feel that red-rinded watermelons carry the festive vibe of New Year, crackling and popping with excitement. But Summer Melon explains, 'I didn't put firecrackers in the melon! It's just that sealed food explodes when heated—and you can't rush eating a hot watermelon!'</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Melon-pult + Jalapeno</color>\n",
       "sourceFieldsSha256": "123cb784d3ca97f916252bbcca2db12bcbd1967a3e573a8b3fa48fd45ffde6e3"
+    },
+    {
+      "id": 1150,
+      "name": "Gold Magnet",
+      "introduce": "<align=left><color=black>After working countless hours at an accountant firm, the Gold Magnet realized its terrifying attracting potential and switched careers to become a fighter. 'Honestly, this is way more fun than counting money,' it remarks. 'After all, money doesn't grow on trees, but they do somehow from crops.' That said, its plant companions often end up suffering from its antics.</color>",
+      "info": "Gold Magnet forces plants to fire, attracts projectiles and makes you money for it!\n\n<color=black>Special: </color><color=#8B0000>Forces straight-shooting plants in adjacent lanes to fire, attracts straight-shooting projectiles from adjacent lanes and produces 25 coins for every projectile attracted.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Magnet-shroom + Marigold</color>\n",
+      "sourceFieldsSha256": "b3b2b1dd6cf603a352939aff532734e4713601b2d8acbb2b5b9d430ff9e0db93"
     },
     {
       "id": 1152,
@@ -4651,6 +4667,14 @@
       "info": "Snow-me-not uses its rapidly spinning blades to fling snowballs; attack speed increases with more shields.\n\n<color=black>Damage: </color><color=#8B0000>5/0.02s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Saw-me-not traits.\n<color=black>•</color> Every 10 attacks, fires an additional snowball. Snowballs spiral outward: those heading towards the left are white snowballs; others are black snowballs that deal 4× damage.\n<color=black>•</color> Snowball attack speed increases by (Shield/Toughness)×, up to +100%</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Saw-me-not + Hoarfrost Lichen</color>\n",
       "sourceFieldsSha256": "2a505015302a67523459ddb525c71311d4bd32f95d0dbc33a40ec5697d768a01"
+    },
+    {
+      "id": 1417,
+      "name": "Bounceweed",
+      "introduce": "<align=left><color=black>Bounceweed hates being mistaken for elderly bargain hunters going after leftovers at the market. He's actually someone who wakes early every day to grab the freshest veggies.</color>",
+      "info": "Bounceweed collects fallen projectiles and reflects them back at zombies.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>When other catapulted projectiles land in the same lane, once at most every 0.7s, it attacks and bounces a copy of that projectile toward the nearest zombie in-lane; returns it along its path if no target exists.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "a54c006effd72d59f140a2216a7ef74ebdf38f9e7b7b2a42ed91d163c3256303"
     },
     {
       "id": 1418,

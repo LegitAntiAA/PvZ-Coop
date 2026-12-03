@@ -111,6 +111,8 @@ bool IsNativeDayZombie273HostileProjectile(const Projectile*);
 // Root dispatches this before stock projectile movement/collision. Friendly or
 // reflected shots use the existing source0/11 ordinary projectile mechanisms.
 bool UpdateNativeDayZombie273HostileProjectile(Projectile*,const NativeDayZombie273Hooks&);
+// The real virtual HitPlant bodies, independent of movement/emitter report.
+bool ApplyNativeSourceSimpleBulletPlantHit41(Projectile*,Plant*);
 // True requires exact tuple AND all unrelated metadata fields clear; Root must
 // explicitly add the tuple to its existing validator before creation/adoption.
 bool NativeDayZombie273ProjectileMetadataValid(const NativeProjectileData&,ProjectileType,ProjectileMotion);

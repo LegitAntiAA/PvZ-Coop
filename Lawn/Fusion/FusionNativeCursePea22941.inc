@@ -3,7 +3,7 @@
 bool IsNativeSourceCursePea22941(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);return p&&d&&d->kind==229&&d->sourceRevision41&&
-  d->sourceFromType41==-1&&!d->sourceParentId41&&!d->sourceParentToken41&&
+  (d->sourceFromType41==-1||NativeSourceProjectilePhysicalMode41(*d))&&!d->sourceParentId41&&!d->sourceParentToken41&&
   NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool CanCreateNativeSourceCursePea22941(Board*b,int row,int raw,uint8_t way,bool enemy,bool shootByZombie)
@@ -40,7 +40,7 @@ bool ApplyNativeSourceCursePea229Plant41(Projectile*p,Plant*target)
 bool ApplyNativeSourceCursePea229Zombie41(Projectile*p,Zombie*z)
 {
  if(!PortalPea114Host(p)||!IsNativeSourceCursePea22941(p)||!z)return false;const ShotKey key(p,z);
- if(!CanApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,-1,false)||!ApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,-1,false))return false;
+ if(!CanApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,key.data.sourceFromType41,false)||!ApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,key.data.sourceFromType41,false))return false;
  // This leaf inherits Bullet.HitZombie verbatim: PlaySound(target), then Die.
  // Its PM152 and Curse103 are HitPlant/HitLand only.
  ImpactSound(key);if((p=key.P()))p->Die();return true;

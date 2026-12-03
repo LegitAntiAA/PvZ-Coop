@@ -1,8 +1,9 @@
 namespace {
 bool SourceFloatingSpore41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==263&&(d->sourceFromType41==1492||NativeCabbageFume1369Copy41(*d))&&d->sourceMovingWay41==8;}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==263&&((d->sourceFromType41==1492||NativeCabbageFume1369Copy41(*d))&&d->sourceMovingWay41==8||NativeSourceProjectilePhysicalMode41(*d));}
 bool SourceFloatingSpore41Target(const Projectile*p,Zombie*z)
-{const auto*d=GetNativeSourceZombieData(z);return d&&z->mBoard==p->mBoard&&!z->mDead&&!z->mMindControlled&&z->mRow==p->mRow&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&FusionSource41ThrowerStatusAllowed(GetNativeFusionZombieStatus(z));}
+{
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);const auto*d=GetNativeSourceZombieData(z);return d&&z->mBoard==p->mBoard&&!z->mDead&&!z->mMindControlled&&z->mRow==p->mRow&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&FusionSource41ThrowerStatusAllowed(GetNativeFusionZombieStatus(z));}
 bool SourceFloatingSpore41Impact(Projectile*p,Zombie*z)
 {
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;

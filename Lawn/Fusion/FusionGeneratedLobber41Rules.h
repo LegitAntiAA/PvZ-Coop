@@ -32,6 +32,7 @@ inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
     {266,0,0,1,255,false,false},
     {268,55,55,1,0,false,false},
     {120,65535,65535,4,255,false,false},
+    {141,65535,65535,4,255,false,false},
     {203,65535,65535,11,255,true,false},
     {260,97,97,4,255,true,false},
     {186,65535,65535,11,255,false,false},
@@ -146,7 +147,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
  if(kind==161||kind==214)return ready(100);
  if(kind==72||kind==252)return ready(40)&&ready(104)&&ready(105);
  if(kind==135||kind==169||kind==170||kind==159||kind==162||kind==163||kind==212||kind==213||kind==216){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
- if(kind==120)return ready(95)&&ready(100)&&ready(40);
+ if(kind==120||kind==141)return ready(95)&&ready(100)&&ready(40);
  if(kind==186||kind==196||kind==197||kind==203)return ready(74)&&ready(75);
  if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==219)return ready(70);
@@ -185,6 +186,7 @@ inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
     {266,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbage.prefab",.18f},
     {268,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_scaredyMelon.prefab"},
     {120,.4f,1.0787985f,1.1213596f,-.012087107f,-.022978932f,"Resources/bullet/prefabs/Bullet_butter_portal.prefab"},
+    {141,1.f,.6453918f,.6715841f,0.f,0.f,"Resources/bullet/prefabs/Bullet_BlackHole_gold.prefab",0,1.208f,.311f,"Bullet_BlackHole_gold"},
     {203,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_squashCabbage.prefab"},
     {260,.4f,2.0175073f,1.3134866f,-.012087107f,-.07117817f,"Resources/bullet/prefabs/Bullet_cabbage_portal.prefab"},
     {186,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_squashMelon.prefab"},

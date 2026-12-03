@@ -1,3 +1,4 @@
+#include <bit>
 #include "FusionNativeAnimatorRoot41.h"
 #include "FusionAnimation.h"
 #include "FusionMiasmaCollision41.h"
@@ -566,6 +567,44 @@ bool IsNativeDayZombie273HostileProjectile(const Projectile* p)
     const auto* d=GetNativeProjectileData(p);
     return d&&(d->isZombieBullet||(((d->kind==0||d->kind==1||d->kind==11||d->kind==15)&&d->sourceRevision41&&(d->sourceShootByZombie41||NativeSourceWaterPea343Tuple41(*d))&&d->sourceFromType41==-1)||(d->kind==11&&d->sourceRevision41&&d->sourceFromType41==268&&!d->sourceShootByZombie41)))&&NativeDayZombie273ProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
+namespace {
+struct SourceSimplePlantHit41 {
+ LawnApp*app;Board*b;uint64_t lifetime;uint32_t epoch,uid,targetUid,token;uint16_t net,targetNet,kind;int raw,row,targetRow;float x,y;
+ SourceSimplePlantHit41(Projectile*p,Plant*t):app(p->mApp),b(p->mBoard),lifetime(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),targetUid(b->mPlants.DataArrayGetID(t)),token(GetNativePlantData(t)->instanceToken),net(p->mNetId),targetNet(t->mNetId),kind(GetNativeProjectileData(p)->kind),raw(GetNativeProjectileData(p)->damage),row(p->mRow),targetRow(t->mRow),x(p->mPosX+20),y(p->mPosY+p->mPosZ+20){}
+ bool World()const{const auto*c=app&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==lifetime?GetNativeContext(b):nullptr;return lifetime&&c&&c->epoch==epoch&&!c->adventureTeardown;}
+ Projectile*P()const{if(!World())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);return p&&!p->mDead&&p->mNetId==net&&d&&d->kind==kind?p:nullptr;}
+ Plant*T()const{if(!World())return nullptr;auto*t=b->mPlants.DataArrayTryToGet(targetUid);const auto*d=GetNativePlantData(t);return t&&t->mNetId==targetNet&&d&&d->instanceToken==token?t:nullptr;}
+ void Sound()const{if(World())LawnNet::NetPlaySourceSound284(app,uint16_t(RandRangeInt(0,2)),.5f,1.f);}
+ void Fx(uint16_t fx,int r)const{if(World())(void)SpawnNativeSourceEffect269(b,fx,x,y,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,r,1),true);}
+};
+}
+bool ApplyNativeSourceSimpleBulletPlantHit41(Projectile*p,Plant*target)
+{
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||!target||!GetNativePlantData(target))return false;
+ const auto method=SourceBulletHitPlantClass41(d->kind);
+ if(method!=SourceBulletHitPlant41::Pea&&method!=SourceBulletHitPlant41::Iron&&method!=SourceBulletHitPlant41::Snow&&method!=SourceBulletHitPlant41::Star&&method!=SourceBulletHitPlant41::Portal&&method!=SourceBulletHitPlant41::Cherry&&method!=SourceBulletHitPlant41::Hypno&&method!=SourceBulletHitPlant41::IceSword&&method!=SourceBulletHitPlant41::Red)return false;
+ if(!Host(p)||p->mDead||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return true;
+ SourceSimplePlantHit41 key(p,target);
+ const bool snow=method==SourceBulletHitPlant41::Snow;
+ const bool deferred=method==SourceBulletHitPlant41::Portal||method==SourceBulletHitPlant41::Hypno||method==SourceBulletHitPlant41::Iron||method==SourceBulletHitPlant41::Cherry;
+ const int fx=method==SourceBulletHitPlant41::Pea?0:method==SourceBulletHitPlant41::Red?116:snow?24:method==SourceBulletHitPlant41::Star?44:-1;
+ if(fx>=0&&!EnsureNativeSourceEffect269(key.b,uint16_t(fx)))return true;
+ for(uint16_t sound:{0,1,2})if(!LawnNet::NetSourceSound284Ready(key.app,sound))return true;
+ if(snow){
+  //42BB00: particle/sound/Die precede Plant.TakeDamage and its10% disable roll.
+  key.Fx(24,target->mRow);key.Sound();if(auto*q=key.P())q->Die();if(!key.World())return true;target=key.T();if(!target)return true;
+  const int raw=std::bit_cast<int32_t>(uint32_t(key.raw)*(NativePlantDisabled363(target)?4U:1U));if(raw<0)return true;
+  ApplyNativeSourcePlantDamage(target,raw,0);if(!key.World())return true;
+  const bool disable=RandRangeInt(0,9)==0;if((target=key.T())&&disable)(void)DisableNativePlant363(target,500);return true;
+ }
+ // B0E0F0's own PM114 is before damage; exact pure visual is deferred, not remapped.
+ ApplyNativeSourcePlantDamage(target,key.raw,method==SourceBulletHitPlant41::Cherry?15:0);
+ if(!key.World())return true;target=key.T();
+ if(method==SourceBulletHitPlant41::IceSword){if(target)(void)DisableNativePlant363(target,500);}
+ else if(!deferred&&fx>=0)key.Fx(uint16_t(fx),method==SourceBulletHitPlant41::Star?key.row:target?target->mRow:key.targetRow);
+ // Actual CreateParticle109/10 and PM114/18 are cosmetic tails, never old-number aliases.
+ key.Sound();if(auto*q=key.P())q->Die();return true;
+}
 bool UpdateNativeDayZombie273HostileProjectile(Projectile* p,const NativeDayZombie273Hooks& hooks)
 {
     if(!IsNativeDayZombie273HostileProjectile(p))return false;if(!Host(p)||p->mDead)return true;
@@ -603,6 +642,7 @@ bool UpdateNativeDayZombie273HostileProjectile(Projectile* p,const NativeDayZomb
             return true;
         }
         Plant* selected=SelectNativeSuperCherryPlantTarget(p,plant);if(!selected)return true;
+        if(d->sourceRevision41&&ApplyNativeSourceSimpleBulletPlantHit41(p,selected))return true;
         const uint16_t fx=d->kind==15?24:d->kind==0?0:d->kind==1?10:18;
         // Admission requires this actual effect resource, no missing-FX alias.
         if(!EnsureNativeSourceEffect269(b,fx))return true;

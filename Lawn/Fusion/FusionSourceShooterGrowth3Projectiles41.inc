@@ -3,7 +3,7 @@ namespace {
 bool ShooterGrowth3Projectile41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&!d->isZombieBullet&&!d->sourceShootByZombie41&&!d->fireState&&
-  SourceShooterGrowth3ProjectileOrigin41(d->sourceFromType41,d->kind)&&d->sourceMovingWay41==uint8_t(d->kind==20||d->kind==37?3:0);
+  (SourceShooterGrowth3ProjectileOrigin41(d->sourceFromType41,d->kind)&&d->sourceMovingWay41==uint8_t(d->kind==20||d->kind==37?3:0)||NativeSourceProjectilePhysicalMode41(*d)&&(d->kind==9||d->kind==20||d->kind==37||d->kind==180));
 }
 bool ShooterGrowth3ProjectileRect41(const Projectile*p,Sexy::Rect&r)
 {
@@ -25,6 +25,7 @@ Zombie*ShooterGrowth3Nearest41(Projectile*p)
 }
 bool ShooterGrowth3ProjectileTarget41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  if(!z||z->mDead||!d||!zd||p->mBoard!=z->mBoard||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0)return false;
  const int status=GetNativeFusionZombieStatus(z);const bool land=ShooterGroup41Land(status);

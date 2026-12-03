@@ -4,6 +4,7 @@
 #include "FusionNativeLastPlants269.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include "FusionNative.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeZombies.h"
@@ -268,6 +269,15 @@ bool AddNativePoisonLevelAllocated41(const NativePoisonRecipient41& key)
        !TryAddFusionPoison41(before,input,after,effect))return false;
     if(it==c->zombieActions.end())it=c->zombieActions.emplace(key.localUID,fresh).first;
     CommitPoison41(it->second,after);if(FusionPoison41RunsOnStart(before,effect))it->second.jalaedOnDeath=false;return true;
+}
+bool AddNativeSourcePoisonLevelsDirectAllocated41(const NativePoisonRecipient41&key,int delta)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);if(!z||!FusionUsesSource41Zombie(key.kind)||delta<0)return false;
+ auto*c=GetNativeContext(key.board);auto it=c->zombieActions.find(key.localUID);NativeZombieActionData fresh;fresh.scale=z->mScaleZombie;
+ FusionPoison41State state;if(!ReadPoison41(it==c->zombieActions.end()?fresh:it->second,state))return false;
+ const int64_t value=int64_t(state.level)+delta;if(value>(std::numeric_limits<int>::max)())return false;
+ state.level=int(value);if(!FusionPoison41StateValid(state))return false;
+ if(it==c->zombieActions.end())it=c->zombieActions.emplace(key.localUID,fresh).first;CommitPoison41(it->second,state);return true;
 }
 bool SetNativePoisonMinimum41(Zombie* z,int minimum)
 {

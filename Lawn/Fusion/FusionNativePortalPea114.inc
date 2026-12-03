@@ -50,8 +50,9 @@ bool HorseIron11Zombie(Projectile*p,Zombie*z)
 {
  const ShotKey key(p,z);const int64_t raw=int64_t(key.data.damage)+int64_t(z->mShieldHealth);
  if(raw<0||raw>(std::numeric_limits<int>::max)())return false;
- if(!ApplyNativeSourceProjectileDamage41(p,z,0,int(raw),-1,false))return false;
- if((z=key.Z()))ApplyNativeSourceCaltropKnockBack41(z,z->mMindControlled?-.2f:.2f); // Actual reason1, including virtual KnockBack RETs.
+ NativePoisonRecipient41 retained;if(!CaptureNativePoisonRecipient41(z,retained))return false;
+ if(!ApplyNativeSourceProjectileDamage41(p,z,0,int(raw),key.data.sourceFromType41,false))return false;
+ if(key.w.Same())(void)ApplyNativeSourceKnockBackAllocated41(retained,.2f,1); // Actual virtual reason1 tail also follows lethal damage.
  NpcStraightPeaImpact41(key);ImpactSound(key);if((p=key.P()))p->Die();return true;
 }
 bool PortalPea114Zombie(Projectile*p,Zombie*z)
@@ -87,7 +88,7 @@ Projectile* CreateNativeSourcePortalPea114(Board*b,int row,float x,float y,int r
  p->mShadowY=y+.515f*float(GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
 }
 bool IsNativeSourceHorseIron11(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return p&&d&&d->kind==11&&d->sourceRevision41&&d->sourceFromType41==-1&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+{const auto*d=GetNativeProjectileData(p);return p&&d&&d->kind==11&&d->sourceRevision41&&(d->sourceFromType41==-1||NativeSourceProjectilePhysicalMode41(*d))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 bool CanCreateNativeSourceHorseIron11(Board*b,int row,int raw,uint8_t way,bool enemy)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||row<0||row>=GetNativeFusionRowCount(b)||
@@ -146,3 +147,6 @@ bool ApplyNativeSourceIronPea11Hit41(Projectile*p,Zombie*z)
   !NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType))return false;
  return z&&HorseIron11Zombie(p,z);
 }
+
+bool ApplyNativeSourcePortalPea114Hit41(Projectile*p,Zombie*z)
+{if(!IsNativeSourcePortalPea114(p)||!PortalPea114Host(p))return false;if(z)return PortalPea114Zombie(p,z);const ShotKey key(p);NpcStraightPeaImpact41(key);if(key.w.Same())LawnNet::NetPlaySourceSound284(key.w.app,uint16_t(Sexy::Rand(3)),.5f,1.f);if((p=key.P()))p->Die();return true;}

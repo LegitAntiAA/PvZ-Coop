@@ -58,3 +58,12 @@ bool UpdateNativeIceSword14341(Projectile*p)
   ImpactSound(hit);if((p=hit.P()))p->Die();return true;}}
  return true;
 }
+
+bool ApplyNativeIceSword143Impact41(Projectile*p,Zombie*z)
+{
+ if(!IsNativeIceSword14341(p)||!PortalPea114Host(p))return false;const ShotKey hit(p,z);
+ if(z){if(!CanApplyNativeSourceProjectileDamage41(p,z,0,hit.data.damage,hit.data.sourceFromType41,false))return true;
+  (void)ApplyNativeSourceProjectileDamage41(p,z,0,hit.data.damage,hit.data.sourceFromType41,false);ImpactSound(hit);}
+ else if(hit.w.Same())LawnNet::NetPlaySourceSound284(hit.w.app,uint16_t(Sexy::Rand(3)),.5f,1.f);
+ if((p=hit.P()))p->Die();return true;
+}

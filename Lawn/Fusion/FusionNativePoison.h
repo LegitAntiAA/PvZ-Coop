@@ -48,6 +48,8 @@ bool SetNativePoisonAllocated41(const NativePoisonRecipient41&,float sourceSecon
 bool AddNativePoisonLevelAllocated41(const NativePoisonRecipient41&); // Actual virtual AddPoisonLevel61 on the same retained generation.
 // Actual direct poisonLevel=max(old,minimum), then the separate virtual SetPoison.
 bool SetNativePoisonMinimum41(Zombie*,int minimum);
+// Actual direct I32 poisonLevel += delta; no virtual AddPoisonLevel/reaction.
+bool AddNativeSourcePoisonLevelsDirectAllocated41(const NativePoisonRecipient41&,int delta);
 void WarmNativePoison41(Zombie*); // Exact RemoveBuff4: only an existing timed effect is removed.
 
 }

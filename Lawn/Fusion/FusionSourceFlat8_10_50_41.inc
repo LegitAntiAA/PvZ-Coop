@@ -1,12 +1,13 @@
 namespace {
 bool SourceFlat8_10_50_41(const Projectile*p)
 {
- const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->sourceFromType41==-1&&
-  (d->kind==8||d->kind==9||d->kind==10||d->kind==50)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==6)&&
+ const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->sourceFromType41==-1||NativeSourceProjectilePhysicalMode41(*d))&&
+  (d->kind==8||d->kind==9||d->kind==10||d->kind==50)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==6||NativeSourceProjectilePhysicalMode41(*d))&&
   !d->isZombieBullet&&!d->sourceShootByZombie41&&!d->fireState&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool SourceFlat8_10_50Target41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeSourceZombieData(z);return z&&!z->mDead&&d&&!z->mMindControlled&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&
   ShooterGroup41Land(GetNativeFusionZombieStatus(z))&&(z->mRow==p->mRow||d->kind==44||d->kind==46);
 }
@@ -25,8 +26,8 @@ bool SourceFlat8_10_50Hit41(Projectile*p,Zombie*z)
  // admitted flat ways Normal0. Never replace this dispatch by Bullet_pea0.
  const int type=shot.kind==10&&shot.sourceMovingWay41==6?4:0;const uint16_t fx=shot.kind==9?17:0;std::optional<Shooter33ZombieKey41> victim;if(z)victim.emplace(z);
  if(!EnsureNativeSourceEffect269(owner.board,fx))return true;
- if(z){if(!CanApplyNativeSourceProjectileDamage41(p,z,type,shot.damage,-1,false))return true;
-  (void)ApplyNativeSourceProjectileDamage41(p,z,type,shot.damage,-1,false);}
+ if(z){if(!CanApplyNativeSourceProjectileDamage41(p,z,type,shot.damage,shot.sourceFromType41,false))return true;
+  (void)ApplyNativeSourceProjectileDamage41(p,z,type,shot.damage,shot.sourceFromType41,false);}
  if(!(p=owner.P()))return true;
  (void)SpawnNativeSourceEffect269(owner.board,fx,p->mPosX+20,p->mPosY+p->mPosZ+20,p->mRenderOrder,true);
  if(!owner.World())return true;

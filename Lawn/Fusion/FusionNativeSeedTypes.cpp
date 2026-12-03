@@ -74,6 +74,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
     if(SourceThreePeaterLeaf41Kind(kind)&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
+    if(kind==1150&&FusionUsesSource41Plant(kind))return SEED_GOLD_MAGNET;
     if(kind==1307&&FusionUsesSource41Plant(kind))return SEED_STARFRUIT;
     if(kind==236&&FusionUsesSource41Plant(kind))return SEED_WALLNUT;
     if(kind==1372&&FusionUsesSource41Plant(kind))return SEED_FLOWERPOT;

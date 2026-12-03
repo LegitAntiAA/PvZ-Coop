@@ -31,6 +31,9 @@
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeGoldMagnet1150_41.h"
+#include "FusionNativeSourceProjectileMotion41.h"
+#include <bit>
 #include "FusionNativeStar269.h"
 #include "FusionNativeWater268.h"
 #include "FusionDefenderRules.h"
@@ -210,10 +213,12 @@ void SourceHypnoSummon41(Plant*p)
 }
 
 #include "FusionSourceHypnoMagnet1157_41.inc"
+#include "FusionSourceGoldMagnet1150_41.inc"
 bool IsNativeSummonPlants269(const Plant* p){const auto* d=GetNativePlantData(p);return d&&IsFusionSummonPlants269Kind(d->kind);}
 bool InitializeNativeSummonPlants269(Plant* p)
 {
     if(!IsNativeSummonPlants269(p)||!Host(p))return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(d->kind);if(!definition)return false;
+    if(IsNativeSourceGoldMagnet1150_41(p))return InitializeNativeSourceGoldMagnet1150_41(p);
     if(SourceHypnoMagnet1157_41(p))return HypnoMagnet1157Initialize41(p);
     p->mPlantHealth=p->mPlantMaxHealth=definition->maxHealth;p->SetSleeping(false);p->mWakeUpCounter=0;p->mState=STATE_NOTREADY;
     p->mShootingCounter=p->mLaunchCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;
@@ -232,7 +237,7 @@ bool InitializeNativeSummonPlants269(Plant* p)
 void UpdateNativeSummonPlants269Phase(Plant* p)
 {
     if(!IsNativeSummonPlants269(p)||!Playing(p)||p->mDead)return;auto* d=GetNativePlantData(p);
-    if(SourceHypnoMagnet1157_41(p))return;
+    if(SourceHypnoMagnet1157_41(p)||IsNativeSourceGoldMagnet1150_41(p))return;
     if(const auto* t=FindFusionSummonPlants269Timing(d->kind))UpdateNativeShooterPhase(p,*t);
     else
     {d->idleSeconds+=.01f;if(d->kind==1166&&d->shootSeconds>=0)
@@ -242,6 +247,7 @@ void UpdateNativeSummonPlants269Phase(Plant* p)
 }
 bool UpdateNativeSummonPlants269(Plant* p)
 {
+    if(IsNativeSourceGoldMagnet1150_41(p))return UpdateNativeSourceGoldMagnet1150_41(p);
     if(SourceHypnoMagnet1157_41(p)&&Playing(p)&&!p->mDead)return HypnoMagnet1157Update41(p);
     if(!IsNativeSummonPlants269(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
     if(SourceHypnoSummoner41(p)){
@@ -284,7 +290,7 @@ bool UpdateNativeSummonPlants269(Plant* p)
 bool DispatchNativeSummonPlants269Events(Plant* p)
 {
     if(!IsNativeSummonPlants269(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
-    if(SourceHypnoMagnet1157_41(p))return true;
+    if(SourceHypnoMagnet1157_41(p)||IsNativeSourceGoldMagnet1150_41(p))return true;
     const auto* timing=FindFusionSummonPlants269Timing(d->kind);if(!timing||d->shootSeconds<0)return true;
     for(size_t i=0;i<timing->eventClipSeconds.size();++i)
     {

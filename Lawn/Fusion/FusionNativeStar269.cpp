@@ -1,3 +1,4 @@
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeSunStar1307_41.h"
 #include "FusionPlantTags41.h"
 #include "FusionNativeSeaLantern267.h"
@@ -519,6 +520,23 @@ bool GetNativeStar269ProjectileRect(const Projectile* p,Sexy::Rect& result)
     const double cy=p->mPosY+p->mPosZ+20,ratio=GetNativeFusionPixelsY(p->mBoard)/kFusionBasePixelsY;
     r.y=cy+(r.y-cy)*ratio;r.height*=ratio;const int x=int(std::floor(r.x)),y=int(std::floor(r.y));result=Sexy::Rect(x,y,int(std::ceil(r.x+r.width))-x,int(std::ceil(r.y+r.height))-y);return true;
 }
+bool StepNativeSourceStarClass41(Projectile*p)
+{
+ auto*d=GetNativeProjectileData(p);auto*s=EditNativeStar269ProjectileState(p);
+ if(!d||!d->sourceRevision41||!s||!StarPayload(d->kind)||!Playing(p)||p->mDead)return false;
+ float age=0;if(!SampleNativeProjectileSourceExist41(p,age))return true;
+ // Every real star transition checks Unity blackHole-null. GoldMagneted does
+ // not replace that check; the current movement may be overwritten by Update.
+ if((d->kind==40||d->kind==42||d->kind==48||d->kind==49)&&d->sourceMovingWay41!=11&&d->sourceMovingWay41!=3&&age>.3f&&
+    (d->kind==42||!ResolveNativeSourceProjectileBlackHole41(p))){
+  if(d->kind==49)s->backwardShot41=d->sourceMovingWay41==6||s->backwardShot41;
+  if(ChangeNativeProjectileSourceMovingWay41(p,3)){GetNativeProjectileData(p)->specialType=6;p->mMotionType=MOTION_HOMING;return true;}
+ }
+ p->mRotationSpeed=std::fmod(p->mRotationSpeed+float((std::max)(s->trackSpeed,1.f)*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
+ return true;
+}
+bool StepNativeSourceIceStarSpiral41(Projectile*p)
+{auto*s=EditNativeStar269ProjectileState(p);return s&&SourceIceStarSpiral41(p,*s);}
 bool MoveNativeStar269Projectile(Projectile* p)
 {
     if(!IsNativeStar269Projectile(p))return false;if(!Playing(p)||p->mDead)return true;

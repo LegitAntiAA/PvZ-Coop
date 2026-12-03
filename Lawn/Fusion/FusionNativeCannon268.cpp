@@ -1,3 +1,4 @@
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionNativeDefaultHeavyWay8_41.h"
@@ -573,7 +574,7 @@ bool GetNativeCannon268SubVisualPose(const Plant* p,const char*& state,float& se
 bool IsNativeCannon268Kernel(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);return p&&p->mBoard&&IsNativeFusionBoard(p->mBoard)&&d&&d->kind==85&&
-        p->mProjectileType==PROJECTILE_KERNEL&&p->mMotionType==MOTION_STRAIGHT;
+        p->mProjectileType==PROJECTILE_KERNEL&&(p->mMotionType==MOTION_STRAIGHT||NativeSourceProjectilePhysicalMode41(*d));
 }
 bool GetNativeCannon268KernelRect(const Projectile* p,Sexy::Rect& rect)
 {
@@ -593,6 +594,7 @@ bool MoveNativeCannon268Kernel(Projectile* p)
 }
 bool NativeSourceCannonKernel85CanHit41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*sd=GetNativeSourceZombieData(z);
  if(!IsNativeCannon268Kernel(p)||!d||!d->sourceRevision41||!sd||!z||z->mDead||z->mBoard!=p->mBoard||z->mMindControlled||GetNativeFusionZombieHealth(z)<=0)return false;
  const int status=GetNativeFusionZombieStatus(z);bool active=false;float x=0,y=0;
@@ -604,10 +606,10 @@ bool ApplyNativeCannon268KernelImpact(Projectile* p,Zombie* z)
     if(GetNativeProjectileData(p)->sourceRevision41){
         if(!NativeSourceCannonKernel85CanHit41(p,z))return true;
         const auto data=*GetNativeProjectileData(p);NativePoisonRecipient41 recipient;
-        if(!CaptureNativePoisonRecipient41(z,recipient)||!CanApplyNativeSourceProjectileDamage41(p,z,2,data.damage,-1,false))return true;
+        if(!CaptureNativePoisonRecipient41(z,recipient)||!CanApplyNativeSourceProjectileDamage41(p,z,2,data.damage,data.sourceFromType41,false))return true;
         auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
         const auto uid=b->mProjectiles.DataArrayGetID(p);const auto id=p->mNetId;
-        (void)ApplyNativeSourceProjectileDamage41(p,z,2,data.damage,-1,false);
+        (void)ApplyNativeSourceProjectileDamage41(p,z,2,data.damage,data.sourceFromType41,false);
         if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
         if(auto*retained=ResolveNativePoisonRecipient41(recipient))(void)AddNativeColdLevel(retained,10,0,true);
         if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;

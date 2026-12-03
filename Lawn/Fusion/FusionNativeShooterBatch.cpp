@@ -1,3 +1,10 @@
+#include "FusionNativeIceSword14341.h"
+#include "FusionNativeNpcCherry41.h"
+#include "FusionNativePortalPea114.h"
+#include "FusionNativeDayZombie273.h"
+#include "FusionNativeHostileProjectile.h"
+#include "FusionNativeCursePea22941.h"
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeMelonScaredy1500_41.h"
@@ -635,6 +642,7 @@ bool SourcePuffShooter41Projectile(const Projectile* p)
 {const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==90||d->kind==95||d->kind==209||d->kind==193)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 bool SourcePuffShooter41Target(const Projectile* p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeSourceZombieData(z);
  return d&&z->mBoard==p->mBoard&&!z->mDead&&z->mRow==p->mRow&&!z->mMindControlled&&
   d->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&SourcePuffShooter41Status(GetNativeFusionZombieStatus(z));
@@ -1115,7 +1123,7 @@ void Source41StarBurst(Projectile* parent)
         auto data=inherited;data.kind=39;data.specialType=2;
         if(inherited.sourceRevision41)data.sourceShootByZombie41=false; // Fresh SetBullet: only damage/fromType are copied by source423E30.
         if(inherited.sourceRevision41&&!PrepareNativeProjectileSource41(data,inherited.sourceFromType41,5)){complete=false;break;}
-        data.sourceCapturedAttack41=inherited.sourceCapturedAttack41;
+        data.sourceCapturedAttack41=inherited.sourceCapturedAttack41;data.sourceBlackHole41={};data.goldAttracted=false;
         auto* child=b->AddProjectile(int(x-20),int(y-20),parent->mRenderOrder,parent->mRow,PROJECTILE_PEA);
         if(!child){complete=false;break;}
         staged.push_back(child);child->mProjectileType=PROJECTILE_STAR;child->mMotionType=MOTION_STAR;
@@ -1184,6 +1192,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceNutGatling1423_41.inc"
 #include "FusionSourceBloverGatling41.inc"
 #include "FusionSourcePeaMineGatling41.inc"
+#include "FusionSourceProjectileMotion41.inc"
 #include "FusionSourceGloomGatling41.inc"
 #include "FusionSourceSPThree41.inc"
 #include "FusionSourceGatlingLeaves41.inc"
@@ -2039,7 +2048,8 @@ bool TryReflectNativeSuperCherryProjectile(Projectile* p,Plant* attacked)
 }
 Plant* SelectNativeSuperCherryPlantTarget(Projectile* p,Plant* attacked)
 {
-    if(!p||!p->mBoard||!Live(attacked)||attacked->mBoard!=p->mBoard||attacked->mRow!=p->mRow)return nullptr;
+    if(!p||!p->mBoard||!Live(attacked)||attacked->mBoard!=p->mBoard)return nullptr;
+    const auto*shot=GetNativeProjectileData(p);if(attacked->mRow!=p->mRow&&(!shot||!shot->sourceRevision41||shot->sourceMovingWay41!=5))return nullptr;
     auto* b=p->mBoard;
     Plant* selected=attacked;Plant* cover=nullptr;
     while(b->mPlants.IterateNext(cover))

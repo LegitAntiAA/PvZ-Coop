@@ -22,11 +22,11 @@ bool NpcCherry1Plant41(Projectile*p,Plant*target)
 bool NpcCherry1Zombie41(Projectile*p,Zombie*z)
 {
  const ShotKey key(p,z);
- if(!CanApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,-1,false))return false;
+ if(!CanApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,key.data.sourceFromType41,false))return false;
  if(!key.data.isZombieBullet&&GetNativeSourceZombieData(z)->sourceTimeBomb41.present&&
   int64_t(GetNativeSourceZombieData(z)->sourceTimeBomb41.damage)+key.data.damage/4>(std::numeric_limits<int>::max)())return false;
  GetNativeProjectileData(p)->hitLatched=true;
- if(!ApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,-1,false))return false;
+ if(!ApplyNativeSourceProjectileDamage41(p,z,0,key.data.damage,key.data.sourceFromType41,false))return false;
  // HitZombie charges an attached TimeBomb after virtual damage. Retain the
  // same allocated generation even if the victim has entered its death path.
  if(!key.data.isZombieBullet&&(z=key.Z(true))&&GetNativeSourceZombieData(z)->sourceTimeBomb41.present)
@@ -187,7 +187,7 @@ bool ApplyNativeSourceNpcCherry1Hit41(Projectile*p,Zombie*z)
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
  NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
 
- const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=1||!d->sourceShootByZombie41||d->sourceFromType41!=-1||
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=1||!d->sourceShootByZombie41&&!NativeSourceProjectilePhysicalMode41(*d)||d->sourceFromType41!=-1&&!NativeSourceProjectilePhysicalMode41(*d)||
   !NpcCherry41Host(p)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType))return false;
  return z?NpcCherry1Zombie41(p,z):NpcCherryLand41(p);
 }

@@ -16,4 +16,5 @@ bool ApplyNativeSourceLostMachineRed256Land(Projectile*);
 bool StepNativeSourceLostMachineRed256Land41(Projectile*,bool& landed);
 bool UpdateNativeSourceNpcStraightPea41(Projectile*);
 bool ApplyNativeSourceIronPea11Hit41(Projectile*,Zombie*);
+bool ApplyNativeSourcePortalPea114Hit41(Projectile*,Zombie*);
 }

@@ -8,6 +8,7 @@
 #include "FusionNativeCaltropPot1372_41.h"
 #include "FusionNativeFrozenPear236_41.h"
 #include "FusionNativeSunStar1307_41.h"
+#include "FusionNativeGoldMagnet1150_41.h"
 #include "FusionNativeThreeSquash1047_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateExplodeCannon953_41.h"
@@ -131,6 +132,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceUltimateExplodeCannon953_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateExplodeCannon953_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateCannon915_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCannon915_41(plant))plant->Die(255);return;}
     if(IsNativeSourceThreePeaterLeaf41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceThreePeaterLeaf41(plant))plant->Die(255);return;}
+    if(IsNativeSourceGoldMagnet1150_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldMagnet1150_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSunStar1307_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSunStar1307_41(plant))plant->Die(255);return;}
     if(IsNativeSourceFrozenPear236_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceFrozenPear236_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropPot1372_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropPot1372_41(plant))plant->Die(255);return;}
@@ -390,6 +392,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceUltimateExplodeCannon953_41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
     if(UpdateNativeSourceThreePeaterLeaf41(plant))return;
+    if(UpdateNativeSourceGoldMagnet1150_41(plant))return;
     if(UpdateNativeSourceSunStar1307_41(plant))return;
     if(UpdateNativeSourceFrozenPear236_41(plant))return;
     if(UpdateNativeSourceCaltropPot1372_41(plant))return;

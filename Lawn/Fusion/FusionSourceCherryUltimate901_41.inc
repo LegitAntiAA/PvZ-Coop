@@ -32,6 +32,7 @@ bool FlatSourceCherry3_41(const Projectile*p)
 }
 bool FlatSourceCherry3Target41(const Projectile*p,Zombie*z)
 {
+ if(const auto*d=GetNativeProjectileData(p);d&&NativeSourceProjectilePhysicalMode41(*d))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);int team=0;
  return z&&zd&&!z->mDead&&z->mBoard==p->mBoard&&GetNativeFusionZombieHealth(z)>0&&
   zd->collisionLayer41==MiasmaSourceLayer41::Zombie&&TryReadNativeZombieTeam41(z,team)&&team==1&&

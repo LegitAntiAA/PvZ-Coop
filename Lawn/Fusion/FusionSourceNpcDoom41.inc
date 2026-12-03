@@ -2,7 +2,7 @@ namespace {
 bool NpcDoom41Authority(Board*b)
 {return b&&b->mApp&&b->mApp->mBoard==b&&!b->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(b)&&GetNativeContext(b);}
 bool SourceNpcDoom194(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==194&&d->sourceShootByZombie41&&d->sourceFromType41==-1&&d->sourceBulletStatus41==0&&(d->sourceMovingWay41==0||d->sourceMovingWay41==6);}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==194&&d->sourceShootByZombie41&&(d->sourceFromType41==-1||NativeSourceProjectilePhysicalMode41(*d))&&d->sourceBulletStatus41==0&&(d->sourceMovingWay41==0||d->sourceMovingWay41==6||NativeSourceProjectilePhysicalMode41(*d));}
 bool NpcDoom194HitPlant41(Projectile*p,Plant*target)
 {
  if(!SourceNpcDoom194(p)||!GetNativeProjectileData(p)->isZombieBullet)return false;

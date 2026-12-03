@@ -2,9 +2,10 @@
 // current native age and velocity are authoritative; no substitute bullet classes.
 namespace {
 bool Hamburger243Projectile41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind!=39||d->sourceMovingWay41==0)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+{const auto*d=GetNativeProjectileData(p);return d&&(NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind!=39||d->sourceMovingWay41==0)||NativeSourceProjectilePhysicalMode41(*d)&&SourceHamburger243Payload41(d->kind))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 bool Hamburger243ProjectileTarget41(const Projectile*p,Zombie*z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical)){if(physical->kind==28&&physical->sourceMovingWay41!=0&&physical->sourceMovingWay41!=2)return false;return NativeSourceCurrentMovementCanHit41(p,z);}
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  return z&&!z->mDead&&zd&&d&&z->mBoard==p->mBoard&&!z->mMindControlled&&
   zd->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&(d->sourceMovingWay41==0||d->kind==28&&d->sourceMovingWay41==2)&&

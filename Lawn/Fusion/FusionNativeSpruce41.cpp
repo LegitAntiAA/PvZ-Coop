@@ -1,3 +1,5 @@
+#include "FusionNativeSourceProjectileMotion41.h"
+#include "FusionNativeFireActionBatch.h"
 #include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeDefender.h"
@@ -91,6 +93,7 @@ bool ShotHost(Projectile*p)
 {return p&&p->mApp&&p->mBoard&&p->mApp->mBoard==p->mBoard&&!p->mDead&&!p->mNetGhost&&!p->mApp->NetIsClient()&&NativeSpruce41WorldSupported(p->mBoard);}
 bool Target(Projectile*p,Zombie*z)
 {
+ if(const auto*d=GetNativeProjectileData(p);d&&NativeSourceProjectilePhysicalMode41(*d))return NativeSourceCurrentMovementCanHit41(p,z);
     const auto*d=GetNativeSourceZombieData(z);const auto*s=GetNativeProjectileData(p);
     if(!z||!d||!s||z->mDead||z->mMindControlled!=s->isZombieBullet||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||GetNativeFusionZombieHealth(z)<=0)return false;
     if(s->sourceMovingWay41==12)return FusionShulkLeaf41CanHit(GetNativeFusionZombieStatus(z),false,d->beforeDying,true,true,p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z);
@@ -342,7 +345,7 @@ void NativeSourceSpruce41ColdStarting(Zombie*z,bool fromFreeze,int sourceControl
 bool IsNativeSourceSpruce41Projectile(const Projectile*p)
 {
     const auto*d=GetNativeProjectileData(p);return IsNativeSourceSnowBall41Projectile(p)||(p&&d&&d->sourceRevision41&&
-        (SourceSpruce41Projectile(d->kind)||(d->kind==94&&d->sourceMovingWay41==14&&d->sourceFromType41==1217)||
+        (SourceSpruce41Projectile(d->kind)||(d->kind==94&&((d->sourceMovingWay41==14&&d->sourceFromType41==1217)||NativeSourceProjectilePhysicalMode41(*d)))||
          (d->kind==101&&d->sourceParentId41&&d->sourceMovingWay41==5))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType));
 }
 bool ApplyNativeSourceSpruce41Impact(Projectile*p,Zombie*z)

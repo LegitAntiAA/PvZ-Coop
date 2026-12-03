@@ -55,6 +55,7 @@ struct NativeWorldRemainder269AuxState
     SourceSquashResidue41State squashResidue41;
     SourceLittleCabbage41State littleCabbage41;
     SourcePortalCornHole41State portalCornHole41;
+    SourceGoldBlackHole141_41State goldBlackHole141_41;
     SourceTentacle960_41State tentacle960_41;
     SourceFlyingDragon979_41State flyingDragon979_41;
     SourcePotatoSeed41State potatoSeed41;

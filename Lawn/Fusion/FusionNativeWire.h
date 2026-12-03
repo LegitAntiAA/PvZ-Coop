@@ -80,6 +80,7 @@ inline bool NativeProjectileRawRotationValid(const NativeProjectileData& d,Proje
     const NativeStar269ProjectileState* star=nullptr)
 {
     if(!std::isfinite(rotation)||!std::isfinite(rotationSpeed)||std::abs(rotation)>100000.f||std::abs(rotationSpeed)>100000.f)return false;
+    if(NativeSourceProjectilePhysicalMode41(d))return NativeProjectileMetadataValid(d,type,motion,star)&&std::abs(rotationSpeed)<=6.283186f;
     if(star)return NativeProjectileMetadataValid(d,type,motion,star)&&rotationSpeed>=0&&rotationSpeed<=6.283186f;
     if(IsFusionCannon268Way14(d.kind))return d.specialType==14&&type==PROJECTILE_COBBIG&&motion==MOTION_LOBBED&&
         FusionCannon268RotationValid(rotation)&&rotationSpeed==0;

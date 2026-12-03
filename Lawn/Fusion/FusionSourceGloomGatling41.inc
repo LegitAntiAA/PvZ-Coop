@@ -93,9 +93,10 @@ bool UpdateGloomGatling41(Plant*p)
  d->idleSeconds+=.01f*d->animationSpeed;(void)AdvanceNativeSourcePlantGraph41(key,SourceGloomGatling41Profile(),.01f,false,GloomGatling41Event);return true;
 }
 bool GreenPuff25741(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==257&&d->sourceFromType41==1484;}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&d->kind==257&&(d->sourceFromType41==1484||NativeSourceProjectilePhysicalMode41(*d));}
 bool GreenPuff257Target41(const Projectile*p,Zombie*z)
-{const auto*d=GetNativeSourceZombieData(z);int team=0;return d&&!z->mDead&&z->mBoard==p->mBoard&&GetNativeFusionZombieHealth(z)>0&&
+{
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);const auto*d=GetNativeSourceZombieData(z);int team=0;return d&&!z->mDead&&z->mBoard==p->mBoard&&GetNativeFusionZombieHealth(z)>0&&
  TryReadNativeZombieTeam41(z,team)&&team==1&&ShooterGroup41Land(GetNativeFusionZombieStatus(z));}
 bool GreenPuff257Hit41(Projectile*p,Zombie*z)
 {

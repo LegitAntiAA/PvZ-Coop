@@ -34,6 +34,9 @@ Projectile* CreateNativeSourceNpcCherry41(Zombie*,int row,float x,float y,int ra
 bool UpdateNativeSuperCherryStart(Projectile*);
 bool IsNativeSourcePlanarProjectile(const Projectile* projectile);
 bool UpdateNativeSourcePlanarProjectile(Projectile* projectile);
+bool ApplyNativeSourceBasketballPlantHit41(Projectile*,Plant*);
+bool ApplyNativeSourceBlackJackbox233PlantHit41(Projectile*,Plant*);
+bool ApplyNativeSourceBlackJackbox233Hit41(Projectile*,int actualRow);
 }
 
 #endif

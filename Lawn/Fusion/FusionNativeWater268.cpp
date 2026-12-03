@@ -1,3 +1,4 @@
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionSourceSquashTail4Rules.h"
 #include "FusionSourceCabbageFume1369_41.h"
@@ -76,7 +77,7 @@ bool SourceTrack41(const Projectile* p)
   ((d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0||
    SourceUltimateCactus4Kind41(uint16_t(d->sourceFromType41))&&d->sourceMovingWay41==5&&d->specialType==7))return true;return d&&d->sourceRevision41&&
  (d->kind==34||d->kind==198||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
- ((d->sourceMovingWay41==3&&d->specialType==6)||(d->kind==37&&d->sourceMovingWay41==5&&d->specialType==7)||
+ (NativeSourceProjectilePhysicalMode41(*d)||(d->sourceMovingWay41==3&&d->specialType==6)||(d->kind==37&&d->sourceMovingWay41==5&&d->specialType==7)||
  ((d->kind==37||d->kind==234)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0));}
 bool SourceCattail41(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1067||d->kind==1068||d->kind==1069);}
@@ -89,6 +90,7 @@ bool SourceTrackSearch41(Zombie* z)
 }
 bool SourceTrackCanHit41(const Projectile* p,Zombie* z)
 {
+ if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto* d=GetNativeProjectileData(p);const auto* zd=GetNativeSourceZombieData(z);
  if(!z||z->mDead||!d||!zd||z->mBoard!=p->mBoard||z->mMindControlled)return false;
  const int s=GetNativeFusionZombieStatus(z);

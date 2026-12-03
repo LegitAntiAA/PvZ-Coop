@@ -55,7 +55,7 @@ bool CabbageSdk222Land41(Projectile*p)
  std::vector<NativePoisonRecipient41>all;if(!CabbageSdk222Gather41(n,all))return true;
  for(const auto&target:all){if(!n.Same()||!n.P())return true;auto*z=ResolveNativePoisonRecipient41(target);
   if(z&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z)))
-   (void)ApplyNativeSourceProjectileDamage41(n.P(),z,6,damage,-1,false); // Literal source fromType=-1; no MC/row restriction.
+   (void)ApplyNativeSourceTypedDamage41(z,6,damage,-1,false); // Literal source fromType=-1; no MC/row restriction.
  }
  n.Sound(40,1);n.Retire();return true; // Actual PS150 at root+(0,-.3) is a proven pure cosmetic tail.
 }

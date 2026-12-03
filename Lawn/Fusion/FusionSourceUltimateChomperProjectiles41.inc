@@ -25,7 +25,7 @@ bool UltimateChomperProjectileTarget41(Projectile*q,Zombie*z)
 }
 bool IsNativeSourceUltimateChomperProjectile41(const Projectile*q)
 {
- const auto*d=GetNativeProjectileData(q);return d&&d->sourceRevision41&&((d->kind==89&&d->sourceFromType41==-1&&!d->sourceCapturedAttack41)||
+ const auto*d=GetNativeProjectileData(q);return d&&d->sourceRevision41&&((d->kind==89&&(d->sourceFromType41==-1||NativeSourceProjectilePhysicalMode41(*d))&&!d->sourceCapturedAttack41)||
   (d->kind==3&&(d->sourceFromType41==903||NativeCabbageFume1369Copy41(*d))&&d->sourceCapturedAttack41))&&NativeProjectileMetadataValid(*d,q->mProjectileType,q->mMotionType);
 }
 bool HitNativeSourceUltimateChomperProjectile41(Projectile*q,Zombie*hit)

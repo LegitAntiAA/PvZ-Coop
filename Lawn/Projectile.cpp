@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeSourceProjectileMotion41.h"
 #include "Fusion/FusionNativePeaPult41.h"
 #include "Fusion/FusionNativeSpruce41.h"
 #include "Fusion/FusionNativePortalPea114.h"
@@ -1192,6 +1193,7 @@ void Projectile::UpdateNormalMotion()
 //0x46DC70
 void Projectile::UpdateMotion()
 {
+    if(LawnFusion::MoveNativeSourceRuntimePhysical41(this))return;
     if(LawnFusion::IsNativeSourceHamburger243Projectile41(this)){
         LawnFusion::MoveNativeShooterBatchProjectile(this);
         if(!mDead)LawnFusion::HandleNativeShooterBatchProjectileCollision(this);return;
@@ -1317,6 +1319,7 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 //0x46E000
 void Projectile::DoImpact(Zombie* theZombie)
 {
+    if(LawnFusion::ApplyNativeSourceRuntimePhysicalImpact41(this,theZombie))return;
     if(LawnFusion::IsNativeSourceHamburger243Projectile41(this)){LawnFusion::ApplyNativeShooterBatchProjectileImpact(this,theZombie);return;}
     if(LawnFusion::IsNativeSourceShooterGrowth3Projectile41(this)){
         LawnFusion::ApplyNativeShooterBatchProjectileImpact(this,theZombie);return;
@@ -1343,6 +1346,7 @@ void Projectile::DoImpact(Zombie* theZombie)
 	if (LawnFusion::ApplyNativeRollingProjectileImpact(this, theZombie)) return;
 	if (LawnFusion::ApplyNativeColdPiercingImpact(this, theZombie)) return;
 	if (LawnFusion::ApplyNativeFireImpact(this, theZombie)) return;
+    if(const auto*d=LawnFusion::GetNativeProjectileData(this);d&&LawnFusion::NativeSourceProjectilePhysicalMode41(*d))return; // No stock damage fallback for an unresolved Source virtual receiver.
 	ProjectileDefinition aProjDef = GetProjectileDef();
 	aProjDef.mDamage = LawnFusion::GetNativeProjectileDamage(this, aProjDef.mDamage);
 #ifdef _PIERCING_CACTUS
@@ -1625,6 +1629,12 @@ void Projectile::DoImpact(Zombie* theZombie)
 //0x46E460
 void Projectile::Update()
 {
+    if(const auto*d=LawnFusion::GetNativeProjectileData(this);d&&LawnFusion::NativeSourceProjectilePhysicalMode41(*d)&&
+        (d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==6)){
+        if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
+        if(!LawnFusion::MoveNativeSourceRuntimePhysical41(this))UpdateMotion();
+        if(!mDead)LawnFusion::CheckNativeFrozenPlant41Collision(this);return;
+    }
     if(LawnFusion::CheckNativeSourceEndoflame259Collision(this))return;
     if(LawnFusion::IsNativeSourceNpcCherryClass41(this)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
