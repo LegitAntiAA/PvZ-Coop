@@ -1,4 +1,5 @@
 void ResumeNativeSourceKelpMine1232_41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourceFumeChomper1458_41(Board*,const SourceDelayedAction41&);
 // Actual StarHypno/MoneyHypnoShroom callbacks. Included by NativeHypno269.cpp.
 void ResumeNativeSourceTowerSun41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceSniperCattail41(Board*,const SourceDelayedAction41&);
@@ -206,7 +207,9 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         auto action=context->sourceDelayedActions41[index];
         if(action.initialNativeTick==board->mMainCounter)continue;
         if(action.epoch!=world.epoch||!SourceDelayedAction41Valid(action)){context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);continue;}
-        if(action.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41||action.kind==SourceDelayedAction41Kind::UmbrellaFumeHit41){
+        if(action.kind==SourceDelayedAction41Kind::FumeChomper1458Attack41){
+            if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<10u)continue;action.remaining=0;
+        }else if(action.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41||action.kind==SourceDelayedAction41Kind::UmbrellaFumeHit41){
             if(uint64_t(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick))*10u<uint64_t(action.ordinal))continue;
             action.remaining=0;
         }else if(action.kind==SourceDelayedAction41Kind::KelpMineInvoke1232_41){
@@ -235,7 +238,8 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        if(action.kind==SourceDelayedAction41Kind::KelpMineInvoke1232_41)ResumeNativeSourceKelpMine1232_41(board,action);
+        if(action.kind==SourceDelayedAction41Kind::FumeChomper1458Attack41)ResumeNativeSourceFumeChomper1458_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::KelpMineInvoke1232_41)ResumeNativeSourceKelpMine1232_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::UltimateChomper903Wave41)ResumeNativeSourceUltimateChomper41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::SunPuff209Efficiency41)ResumeNativeSourceSunPuff209_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::IceMineAsync41)ResumeNativeSourceIceMine1401_41(board,action);

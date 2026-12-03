@@ -4837,6 +4837,14 @@
       "sourceFieldsSha256": "47c8e17d134c5e1ec53a29caef9c6220a97ddac72eee50a4b950c35fff5bda90"
     },
     {
+      "id": 1458,
+      "name": "Belch-shroom",
+      "introduce": "<align=left><color=black>Belch-shroom has two mouths. The one that looks like a trash can is for eating, while the one that spits belch is for chasing away anyone who mistakes him for a trash can.</color>",
+      "info": "Belch-shroom swallows nearby Zombies and emits more powerful smoke while digesting them.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s (Piercing)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>During digestion, damage is doubled and attacks inflict knockback.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper + Fume-shroom</color>\n",
+      "sourceFieldsSha256": "80d79416c862285746b16b600c008d523370f2ac1cb4d17bf5248e17973175c8"
+    },
+    {
       "id": 1460,
       "name": "Sea Pot",
       "introduce": "<align=left><color=black>\"I'm surrounded by moisture every day. I'm going to grow mold and mushroom on myself sooner or later!\" Sea Pot often complains like this while feeling the damp air, despite being a mushroom herself.</color>",

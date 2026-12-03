@@ -1,3 +1,4 @@
+#include "FusionSourceFumeChomper1458_41Rules.h"
 #include "FusionSourceUltimateCannon915_41Rules.h"
 #include "FusionSourceUltimateMelon964_41Rules.h"
 #include "FusionNativeSetCoin41.h"
@@ -650,6 +651,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.kind==983)return SourceDeathMine983AttackValid41(s,d.batchShotCount);
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==915)return SourceUltimateCannon915Attack41Valid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1458)return SourceFumeChomper1458AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==22||d.batchMode==23)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
         SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&
@@ -694,6 +696,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1451){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.deathEventFlags<=1;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1458)return neutral&&!d.sourceAttributeCount41&&(d.sourceAttack41.timeline.ready?SourceChomper41ClockValid(d.sourceAttribute41):!d.sourceAttribute41.ready&&!d.sourceAttribute41.remaining);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==964||d.kind==915)){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=35&&c.last>=0&&c.last<=35&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
     if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return neutral&&SourceElementWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);

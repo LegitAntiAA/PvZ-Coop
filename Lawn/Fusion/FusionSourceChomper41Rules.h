@@ -8,7 +8,7 @@ namespace LawnFusion {
 // Actual4.1 Chomper.CheckZombie524600 / BiteEvent5244D0 / ctor523420.
 // Shared by later derived Chomper handlers; membership is capability, not admission.
 inline bool SourceChomper41Kind(uint16_t k)
-{switch(k){case 5:case 1011:case 1012:case 1014:case 1015:case 1016:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:return true;default:return false;}}
+{switch(k){case 5:case 1011:case 1012:case 1014:case 1015:case 1016:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:case 1458:return true;default:return false;}}
 inline bool SourceChomper41DerivedKind(uint16_t k){switch(k){case 1015:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:return true;default:return false;}}
 inline bool SourceChomper41SimpleKind(uint16_t k){return k==5||k==1011||k==1012||k==1014||k==1016||SourceChomper41DerivedKind(k);}
 struct SourceChomperDerived41State {float digestInterval=0,mineWait=-1,lanternWait=-1,growthWait=-1;};

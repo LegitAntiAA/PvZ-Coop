@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeFumeChomper1458_41.h"
 #include "Fusion/FusionNativeUltimateCannon915_41.h"
 #include "Fusion/FusionNativeUltimateMelon964_41.h"
 #include "Fusion/FusionNativePotTail41.h"
@@ -3245,6 +3246,7 @@ void Plant::UpdateAbilities()
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateCannon915_41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceFumeChomper1458_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateMelon964_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePotTail41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceBloverUmbrella1204_41(this)){LawnFusion::UpdateNativePlant(this);return;}

@@ -115,7 +115,7 @@ void ChomperDerivedSwallow41(Plant*p)
 bool NativeSourceSeaChomper41Short(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&d->kind==1456&&FusionUsesSource41Plant(1456)&&(d->sourceAttributeCount41<=1||(d->sourceAttributeCount41==2&&d->sourceChomperDerived41.growthWait>=0));}
 bool UpgradeNativeSourceChomper41(Plant*p,int level)
-{if(!p||!HostPlant(p)||!SourceChomper41(p))return false;GetNativePlantData(p)->sourceChomperDerived41.digestInterval=float((std::max)(5,(4-level)*10));return true;}
+{if(!p||!HostPlant(p)||(!SourceChomper41(p)&&!IsNativeSourceFumeChomper1458_41(p)))return false;GetNativePlantData(p)->sourceChomperDerived41.digestInterval=float((std::max)(5,(4-level)*10));return true;}
 void NativeSourceChomper41Removing(Plant*p,int reason)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1015||!FusionUsesSource41Plant(1015)||!p->mApp||p->mApp->NetIsClient()||p->mNetGhost||!FusionDeathReasonHasEffects(reason))return;

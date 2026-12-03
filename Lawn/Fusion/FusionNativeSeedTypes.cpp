@@ -139,6 +139,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 252:case 1067:case 1068:case 1069:return SEED_CATTAIL;
     case 1076:return SEED_CACTUS;
     case 1083:case 1085:return SEED_STARFRUIT;
+    case 1458:if(FusionUsesSource41Plant(1458))return SEED_CHOMPER;break;
     case 915:if(FusionUsesSource41Plant(915))return SEED_COBCANNON;break;
     case 964:if(FusionUsesSource41Plant(964))return SEED_COBCANNON;break;
     case 1120:case 1122:case 1123:case 1132:case 915:return SEED_COBCANNON;
