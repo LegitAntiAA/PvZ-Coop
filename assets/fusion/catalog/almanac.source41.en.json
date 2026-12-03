@@ -485,6 +485,14 @@
       "sourceFieldsSha256": "42a035d221515d41051af373f17264911eb4c85c7698bdc03266fcf3ae70986e"
     },
     {
+      "id": 236,
+      "name": "Pearmafrost",
+      "introduce": "<align=left><color=black>\"I fell from a pear tree, and I've been here a long time,\" says Pearmafrost. \"Too bad there were no genius brains under the tree. But at least I can ponder physics myself.\" When will he take a break? That depends on when brainless zombies interrupt him.",
+      "info": "Pearmafrost releases shockwaves when bitten, dealing damage and applying Chill.\n\n<color=blue>SHUTTLE Collab Plant</color>\n<color=black>Toughness: </color><color=#8B0000> 4000</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>When bitten, releases a small shockwave every 3s, dealing 20 damage and applying Chill, adding 35 Cryo points.</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "a2ec07d85a962f677cecc1d4f1754547ab1defca68f67c15d6a34121c0232821"
+    },
+    {
       "id": 237,
       "name": "Icetip Lily",
       "introduce": "<align=left><color=black>Though he often shouts \"Off with their heads!\", Icetip Lily isn't a warmonger. As the master of Snowy Mountain martial arts, his ice-morphs-to-blade technique can deter any impure intruder.</color>",

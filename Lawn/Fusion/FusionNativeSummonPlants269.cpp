@@ -504,7 +504,7 @@ bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nu
   for(unsigned i=0;i<count;++i){points[i].x=float((points[i].x-a.x)/px);points[i].y=float((points[i].y-a.y)/py);}
   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},hit))return false;if(!hit)continue;
   const int amount=half?a.damage/2:a.damage;
-  if(a.variant==3&&!GetNativeColdPolicy(z).freezeImplemented)return false;
+  if(a.variant==3&&!(after&&after->overrideDefaultCallback)&&!GetNativeColdPolicy(z).freezeImplemented)return false;
   if(d->sourceTimeBomb41.present&&int64_t(d->sourceTimeBomb41.damage)+amount/4>(std::numeric_limits<int>::max)())return false;
   if(a.variant==0||a.variant==1||a.variant==3){if(!CanApplyNativeSourceCharred315(z,amount,nullptr,a.report))return false;}
   else if(!CanApplyNativeSourceTypedDamage41(z,10,amount,a.report,false))return false;
@@ -560,7 +560,7 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
             const int damage=source->kind==107?area.damage/2:area.damage;
             // Exact BombCherry: onZombie callback, then TimeBomb.Charge,
             // then damage dispatch. IceCherry's callback is virtual SetFreeze10.
-            if(variant==3){(void)ApplyNativeColdFreeze(z,1000,0);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
+            if(variant==3&&!(after&&after->overrideDefaultCallback)){(void)ApplyNativeColdFreeze(z,1000,0);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
             if(after&&after->beforeDamage){after->beforeDamage(z,after->context);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
             if(GetNativeSourceZombieData(z)->sourceTimeBomb41.present){(void)ChargeNativeSourceTimeBomb41(z,damage);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
             if(variant==1){

@@ -397,7 +397,8 @@ def validate_animated_flips(nodes, skins, clips, states=(), layers=()):
 
 def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, allow_unused_sprite_bones=False, extra_sprites=(),
            guid_lookup=None, sprite_renderer_file_id=None, source_features=(), particle_binding_proof=None,
-           portrait_game_object_file_id=None, source_hierarchy_proof=None, guid_lookup_complete=False):
+           portrait_game_object_file_id=None, source_hierarchy_proof=None, guid_lookup_complete=False,
+           runtime_activation_paths=()):
     features=set(source_features)
     if features-{"spriteMaskV1","spriteSkinV1"}:raise ValueError("unsupported source renderer feature")
     masks_enabled="spriteMaskV1" in features
@@ -861,10 +862,16 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
         transform = world_matrix(shadow_index)
         anchors["shadow"] = {"path": "Shadow", "x": transform[4], "y": transform[5], "relativeToRuntimeRoot": True}
     bounds_points = []
+    # Script-owned variants retain their authored inactive flags. Only their
+    # potential bounds participate here; callers supply proved runtime paths.
+    runtime_activation_paths = tuple(runtime_activation_paths)
+    if any(not path or path not in {node["path"] for node in nodes} for path in runtime_activation_paths):
+        raise ValueError("unknown runtime activation path for package bounds")
     def active_node(index):
         return nodes[index]["active"] and (nodes[index]["parent"] < 0 or active_node(nodes[index]["parent"]))
     for sprite in sprites:
-        if not sprite["enabled"] or sprite["guid"] is None or not active_node(sprite["node"]):
+        runtime_visible = any(nodes[sprite["node"]]["path"] == path or nodes[sprite["node"]]["path"].startswith(path + "/") for path in runtime_activation_paths)
+        if not sprite["enabled"] or sprite["guid"] is None or not (active_node(sprite["node"]) or runtime_visible):
             continue
         a, b, c, d, x, y = world_matrix(sprite["node"])
         for vertex in sprite["mesh"]["vertices"]:
