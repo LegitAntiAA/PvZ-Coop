@@ -821,6 +821,14 @@
       "sourceFieldsSha256": "cb459a7e786a1141f582cf177d63cbf17d5c13dfa25739c43d03a619da2a7f17"
     },
     {
+      "id": 366,
+      "name": "Lily Pad (TD)",
+      "introduce": "<align=left><color=black>Lily Pad never complains. Lily Pad never wants to know what's going on. Put a plant on top of Lily Pad, he won't say a thing. Does he have startling opinions or shocking secrets? Nobody knows. Lily Pad keeps it all inside.</color>",
+      "info": "Lily Pads let you plant non-aquatic plants on top of them.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Non-aquatic plants can be planted on it.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "ccdca390f9adc67fc08c2867cfb1587f67c68a30321eac658902dc8446e76bcc"
+    },
+    {
       "id": 367,
       "name": "Squash-nut (TD)",
       "introduce": "<align=left><color=black>Dragged from a kids' playground by his stem and dumped on the lawn, Squash-nut was rejected for being a deformed rubber ball. Now, furious and bumpy, he bounces wildly, yelling: \"I'm gonna play all I want! ALL I WANT!\"</color>",

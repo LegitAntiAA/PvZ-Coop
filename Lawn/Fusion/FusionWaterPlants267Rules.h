@@ -3,6 +3,7 @@
 #include <cstdint>
 namespace LawnFusion
 {
+bool FusionLily267PlantKind(uint16_t kind);
 bool FusionLily267CanMimic(uint16_t kind);
 bool SourceLily41CanMimic(uint16_t kind);
 bool FusionLily267DoubleBoxKind(uint16_t kind);

@@ -18,22 +18,22 @@ namespace LawnFusion
 namespace
 {
 bool Current(const Plant* p)
-{const auto* d=GetNativePlantData(p);return p&&p->mBoard&&p->mApp&&p->mApp->mBoard==p->mBoard&&IsNativeFusionBoard(p->mBoard)&&d&&d->kind==12&&p->mIsOnBoard;}
+{const auto* d=GetNativePlantData(p);return p&&p->mBoard&&p->mApp&&p->mApp->mBoard==p->mBoard&&IsNativeFusionBoard(p->mBoard)&&d&&FusionLily267PlantKind(d->kind)&&p->mIsOnBoard;}
 bool Host(const Plant* p)
 {return Current(p)&&!p->mDead&&!p->mNetGhost&&!p->mApp->NetIsClient()&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING;}
 bool Alive(Plant* p){return p&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0;}
 bool Support(uint16_t kind)
-{const auto* profile=FindFusionDefenderProfile(kind);return kind==12||(profile&&profile->layer==FusionDefenderLayer::Under);}
+{const auto* profile=FindFusionDefenderProfile(kind);return FusionLily267PlantKind(kind)||(profile&&profile->layer==FusionDefenderLayer::Under);}
 }
 bool InitializeNativeWater267(Plant* p)
 {
-    if(!Host(p))return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(12);if(!definition||!definition->hasStats)return false;
+    if(!Current(p)||p->mDead||p->mNetGhost||p->mApp->NetIsClient())return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(d->kind);if(!definition||!definition->hasStats)return false;
     p->mPlantHealth=p->mPlantMaxHealth=definition->maxHealth;p->mLaunchCounter=kFusionLily267CycleTicks;p->mDoSpecialCountdown=0;p->mShootingCounter=0;
     d->shootSeconds=-1;d->animationSpeed=1;d->batchMode=0;d->batchShotCount=0;d->batchRageTicks=0;d->batchBagCount=65535;d->productionTicks=0;d->pendingProductionTicks=0;return true;
 }
 
 bool NativeBrownLily41(const Plant* p)
-{return Current(p)&&FusionUsesSource41Plant(12)&&GetNativePlantData(p)->batchBagCount==11;}
+{return Current(p)&&FusionUsesSource41Plant(GetNativePlantData(p)->kind)&&GetNativePlantData(p)->batchBagCount==11;}
 bool CanCreateNativeBrownLily41(Board* b,int col,int row)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||!IsNativeFusionBoard(b)||b->mApp->NetIsClient()||
@@ -89,14 +89,14 @@ bool UpdateSourceLily41(Plant* p)
 
 bool SetNativeLilyType267(Plant* p,uint16_t kind)
 {
-    if(!Host(p)||(kind!=65535&&!(FusionUsesSource41Plant(12)?SourceLily41CanMimic(kind):FusionLily267CanMimic(kind))))return false;
+    if(!Host(p)||(kind!=65535&&!(FusionUsesSource41Plant(GetNativePlantData(p)->kind)?SourceLily41CanMimic(kind):FusionLily267CanMimic(kind))))return false;
     if(NativeBrownLily41(p)&&kind!=11)return false;
-    if(FusionUsesSource41Plant(12)&&kind==11&&GetNativePlantData(p)->batchBagCount!=11){GetNativePlantData(p)->pendingProductionTicks=9000;GetNativePlantData(p)->batchMode=1;p->mLaunchCounter=100;}
+    if(FusionUsesSource41Plant(GetNativePlantData(p)->kind)&&kind==11&&GetNativePlantData(p)->batchBagCount!=11){GetNativePlantData(p)->pendingProductionTicks=9000;GetNativePlantData(p)->batchMode=1;p->mLaunchCounter=100;}
     GetNativePlantData(p)->batchBagCount=kind;return true;
 }
 bool UpdateNativeWater267(Plant* p)
 {
-    if(!Current(p))return false;if(!Host(p))return true;if(FusionUsesSource41Plant(12))return UpdateSourceLily41(p);auto* d=GetNativePlantData(p);bool cover=false;Plant* other=nullptr;
+    if(!Current(p))return false;if(!Host(p))return true;if(FusionUsesSource41Plant(GetNativePlantData(p)->kind))return UpdateSourceLily41(p);auto* d=GetNativePlantData(p);bool cover=false;Plant* other=nullptr;
     while(p->mBoard->IteratePlants(other))
     {
         const auto* od=GetNativePlantData(other);if(other==p||!Alive(other)||!od||other->mRow!=p->mRow)continue;

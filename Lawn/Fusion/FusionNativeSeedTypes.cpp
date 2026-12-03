@@ -1,4 +1,5 @@
 #include "FusionSourcePeaPult41Rules.h"
+#include "FusionWaterPlants267Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionSourceBamboo41Rules.h"
@@ -166,7 +167,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1129:case 1162:return SEED_WALLNUT;
     default:break;
     }
-    if(kind==12||(kind==1473&&FusionUsesSource41Plant(1473)))return SEED_LILYPAD;
+    if(FusionLily267PlantKind(kind)||(kind==1473&&FusionUsesSource41Plant(1473)))return SEED_LILYPAD;
     if (const auto* defender = FindFusionDefenderProfile(kind))
     {
         switch (defender->family)

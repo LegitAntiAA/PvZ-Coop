@@ -1,6 +1,10 @@
 ﻿#include "FusionWaterPlants267Rules.h"
+#include "FusionCatalog.h"
 namespace LawnFusion
 {
+// Tower366 uses the exact same source LilyPad class and prefab bytes as12.
+bool FusionLily267PlantKind(uint16_t kind)
+{return kind==12||(kind==366&&FusionUsesSource41Plant(366));}
 bool FusionLily267CanMimic(uint16_t kind)
 {return kind==1||kind==13||kind==14||kind==16||kind==18;}
 bool SourceLily41CanMimic(uint16_t kind)

@@ -1502,7 +1502,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FindFusionCannon268Profile(v.kind)){if(!Cannon268PlantValid(v))return false;continue;}
         if ((v.kind==1078||(FusionUsesSource41Plant(v.kind)&&SourceLantern41Kind(v.kind))) ?
             !FusionSeaLantern267StateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,v.productionTicks,v.pendingProductionTicks) :
-            v.kind==12 ? !(FusionUsesSource41Plant(12)?(!v.batchShotCount&&!v.batchRageTicks&&(v.batchBagCount==65535||SourceLily41CanMimic(v.batchBagCount))&&v.batchMode<=1):FusionWater267PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode)) :
+            FusionLily267PlantKind(v.kind) ? !(FusionUsesSource41Plant(v.kind)?(!v.batchShotCount&&!v.batchRageTicks&&(v.batchBagCount==65535||SourceLily41CanMimic(v.batchBagCount))&&v.batchMode<=1):FusionWater267PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode)) :
             IsFusionAction267Kind(v.kind) ? !FusionAction267PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
             IsFusionUmbrellaBatchKind(v.kind) ? !FusionUmbrellaBatchPlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode) :
             IsFusionEconomyBatchKind(v.kind) ?
@@ -1526,7 +1526,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const float umbrellaDuration=FusionUmbrellaBatchMaximumDuration(v.kind,v.animationSpeed);
         if((action267Duration>0&&v.shootSeconds>=action267Duration)||(umbrellaDuration>0&&v.shootSeconds>=umbrellaDuration))return false;
         if(IsFusionAction267Kind(v.kind)&&(v.productionTicks>FusionAction267MaximumProductionTicks(v.kind)||v.pendingProductionTicks>50))return false;
-        if(v.kind==12&&(v.productionTicks||v.shootSeconds!=-1.f||v.pendingProductionTicks>(FusionUsesSource41Plant(12)&&v.batchBagCount==11?9000:0)))return false;
+        if(FusionLily267PlantKind(v.kind)&&(v.productionTicks||v.shootSeconds!=-1.f||v.pendingProductionTicks>(FusionUsesSource41Plant(v.kind)&&v.batchBagCount==11?9000:0)))return false;
         if(v.kind==1078&&((!v.batchMode&&v.shootSeconds!=-1.f)||v.shootSeconds>=1.f/v.animationSpeed))return false;
         if (v.kind==1188&&(v.productionTicks>kFusionGoldSunflowerCycleTicks||v.pendingProductionTicks>10||
             ((v.batchMode!=0)!=(v.pendingProductionTicks!=0)))) return false;

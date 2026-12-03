@@ -1,3 +1,4 @@
+#include "FusionWaterPlants267Rules.h"
 #include "FusionNativePuffSquash1370_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionSourceSquashRemainder41Art.h"
@@ -377,6 +378,7 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{366,"plant-source41-366","portrait-source41-366"},
 PlantPackage{1370,"plant-source41-1370","portrait-source41-1370"},
 PlantPackage{1498,"plant-source41-1498","portrait-source41-1498"},
 PlantPackage{1495,"plant-source41-1495","portrait-source41-1495"},
@@ -1805,7 +1807,7 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
     if (!std::isfinite(visual->shadowX) || !std::isfinite(visual->shadowY)) throw std::runtime_error("nonfinite native Fusion ground anchor");
     // The real Plant supplies the normal native shadow, once.
     visual->options.hiddenNodePaths.push_back(shadow.at("path").get<std::string>());
-    if(package.kind==12&&FusionUsesSource41Plant(12))
+    if(FusionLily267PlantKind(package.kind)&&FusionUsesSource41Plant(package.kind))
         for(const auto& variant:{std::pair<uint16_t,const char*>{1,"Sun"},{3,"Wallnut"},{7,"Fume"},{11,"DoomShroom"},{13,"Squash"},{14,"Three"},{16,"Jalapeno"},{18,"TorchWood"}})
         {
             const auto path="Resources/Plants/LilyPad/Lily_"+std::string(variant.second)+".asset";
@@ -3377,11 +3379,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         batchOptions.extraStates.push_back({"fire",data->idleSeconds,2});
         options=&batchOptions;
     }
-    if(data->kind==12&&!visual.bodySpriteVariants.empty()&&plant->mBoard)
+    if(FusionLily267PlantKind(data->kind)&&!visual.bodySpriteVariants.empty()&&plant->mBoard)
     {
         PlantsOnLawn layers{};plant->mBoard->GetPlantsOnLawn(plant->mPlantCol,plant->mRow,&layers);
         const auto* body=layers.mNormalPlant;const auto* bodyData=GetNativePlantData(body);
-        const uint16_t lilyKind=FusionUsesSource41Plant(12)?data->batchBagCount:(body&&bodyData&&!body->mDead&&body->mIsOnBoard&&body->mPlantHealth>0?bodyData->kind:65535);
+        const uint16_t lilyKind=FusionUsesSource41Plant(data->kind)?data->batchBagCount:(body&&bodyData&&!body->mDead&&body->mIsOnBoard&&body->mPlantHealth>0?bodyData->kind:65535);
         if(const auto variant=visual.bodySpriteVariants.find(lilyKind);variant!=visual.bodySpriteVariants.end())
             {batchOptions=*options;batchOptions.spriteReplacements.push_back({"LilyBody",variant->second,1,1,1,false});options=&batchOptions;}
     }
