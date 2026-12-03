@@ -8,7 +8,7 @@ bool Circle(Board*b,Zombie*z,float x,float y,float radius){
  for(unsigned n=0;n<count;++n){points[n].x=(points[n].x-x)/float(kFusionBasePixelsX);points[n].y=-(points[n].y-y)/float(GetNativeFusionPixelsY(b));}
  bool hit=false;return TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},hit)&&hit;
 }
-bool Land(Zombie*z){return z&&!z->mDead&&!z->mMindControlled&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));}
+bool Land(Zombie*z){return z&&!z->mDead&&!z->mMindControlled&&SourceGloom910AttackLandStatus41(GetNativeFusionZombieStatus(z));}
 bool Shootable(Plant*p){
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;
  std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;

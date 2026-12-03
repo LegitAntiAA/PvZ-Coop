@@ -2,6 +2,9 @@
 #include "FusionSourcePlantGraph41.h"
 #include "FusionShooterParent41Rules.h"
 namespace LawnFusion {
+// Actual Plant.AttackLandZombie4CB3B0 differs from Lawnf.InLandStatus for13/22.
+inline bool SourceGloom910AttackLandStatus41(int status)
+{switch(status){case 3:case 7:case 9:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}}
 namespace SourceUltimateGloom910Graph41 {
 inline constexpr FusionSourceGraph313Condition shot[]={{FusionSourceGraph313Param::Shoot,1,0}};
 inline constexpr FusionSourceGraph313Edge idle[]={{1,.020992398f,0,.9408396f,false,true,true,shot,1}},attack[]={{0,.034944773f,0,.9787363f,true,true,true,nullptr,0}};
