@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateChomper41.h"
 #include "FusionNativeLittleSquash41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
@@ -778,8 +779,8 @@ PlantPackage{1142,"plant-source41-1142","portrait-source41-1142",false},
 PlantPackage{914,"batch-914","portrait-batch-914"},
 PlantPackage{915,"batch-915","portrait-batch-915"},
 PlantPackage{1013,"plant-source41-1013","portrait-source41-1013",true},
-PlantPackage{903,"batch-903","portrait-batch-903"},
-PlantPackage{921,"batch-921","portrait-batch-921"},
+PlantPackage{903,"plant-source41-903","portrait-source41-903",true},
+PlantPackage{921,"plant-source41-921","portrait-source41-921",true},
 PlantPackage{33,"plant-source41-33","portrait-source41-33"},
 PlantPackage{1177,"plant-source41-1177","portrait-source41-1177"},
 PlantPackage{1129,"plant-source41-1129","portrait-source41-1129"},
@@ -1126,7 +1127,7 @@ ProjectilePackage{82,"projectile-source41-82","idle",0.0f},
 ProjectilePackage{83,"projectile-batch-83","idle",0.0f},
 ProjectilePackage{84,"projectile-batch-84","idle",0.0f},
 ProjectilePackage{85,"projectile-batch-85","idle",0.0f},
-ProjectilePackage{89,"projectile-batch-89","idle",0.0f},
+ProjectilePackage{89,"projectile-source41-89","idle",0.0f},
 ProjectilePackage{94,"projectile-source41-94","idle",0.0f},
 ProjectilePackage{91,"projectile-source41-91","idle",0.0f},
 ProjectilePackage{49,"projectile-batch-49","idle",0.0f},
@@ -1494,6 +1495,19 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
     auto visual = std::make_unique<PlantVisual>();
     const auto plantPath = root/package.name/"animation.json";
     const Json plant = ReadPackage(plantPath);
+    if(FusionUsesSource41Plant(package.kind)&&(package.kind==903||package.kind==921))
+    {
+        // Own4.1 controllers retain curves for children absent from their
+        // source prefabs. Startup does not create those Transform paths.
+        const bool ultimate=package.kind==903;
+        const Json absent=ultimate?Json::array({"Chomper_inside/inside_2","Chomper_tongue/tongue_2"}):
+            Json::array({"path_0x27397F26_qNnIsRJ","path_0x48953804_lInjWuL","path_0xBE302E9C_UUmMPsJ","path_0xD19C69BE_UrMtrkJ"});
+        if(plant.at("ignoredBindings")!=absent||plant.at("nodes").size()!=(ultimate?42:40)||
+           plant.at("sprites").size()!=(ultimate?29:27)||plant.at("clips").size()!=(ultimate?3:2))
+            throw std::runtime_error("source ultimate chomper retained orphan scope differs");
+        for(const auto&node:plant.at("nodes"))for(const auto&path:absent)
+            if(node.at("path")==path)throw std::runtime_error("source ultimate chomper orphan target exists");
+    }
     if(FusionUsesSource41Plant(package.kind)&&(package.kind==357||package.kind==982))
     {
         // These own prefabs inherit two visual curves for one absent child.
@@ -3643,6 +3657,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             out.baseState=phase.state;out.baseSeconds=phase.seconds;
             if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         }
+    }
+    if(IsNativeSourceUltimateChomper41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceUltimateChomper41Pose(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
     if(IsNativeSourcePeaPult41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourcePeaPult41Pose(plant,phase))return false;

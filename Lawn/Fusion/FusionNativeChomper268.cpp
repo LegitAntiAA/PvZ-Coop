@@ -1,4 +1,10 @@
 #include "FusionNativeCold.h"
+#include "FusionNativeUltimateChomper41.h"
+#include "FusionSourceUltimateChomper41Rules.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeExtendedZombie313.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionSourceRandomRoster41.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeDefender.h"
 #include "FusionSourceChomper41Rules.h"
@@ -300,22 +306,23 @@ bool NativeShulk41WorldSupported(const Board* board)
 {const auto* c=GetNativeContext(board);return NativeSourcePlantDamage41WorldSupported(board)&&c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;}
 bool IsNativeChomper268Kind(uint16_t k){return FindFusionStrongChomperProfile(k)||IsFusionShulk268Kind(k);}
 bool TryCapNativeChomper268IncomingDamage(const Plant* p,int incoming,int& damage)
-{if(Current(p)&&StrongSource41(p)){damage=(std::min)(incoming,p->mPlantMaxHealth/3);return incoming>=0;}return Current(p)&&TryCapFusionStrongChomperDamage(GetNativePlantData(p)->kind,NativeTravelUltimate370ChomperCap(p,incoming),damage);}
+{if(Current(p)&&(StrongSource41(p)||IsNativeSourceUltimateChomper41(p))){damage=(std::min)(incoming,p->mPlantMaxHealth/3);return incoming>=0;}return Current(p)&&TryCapFusionStrongChomperDamage(GetNativePlantData(p)->kind,NativeTravelUltimate370ChomperCap(p,incoming),damage);}
 void NativeChomper268HealthChanged(Plant* p)
 {
-    if(!Host(p))return;auto* d=GetNativePlantData(p);if(!FindFusionStrongChomperProfile(d->kind)||p->mPlantHealth<=0)return;
+    if(!Host(p))return;if(IsNativeSourceUltimateChomper41(p)){NativeSourceUltimateChomper41HealthChanged(p);return;}auto* d=GetNativePlantData(p);if(!FindFusionStrongChomperProfile(d->kind)||p->mPlantHealth<=0)return;
     int hp=0;if(StrongSource41(p))p->mPlantHealth=(std::min)(p->mPlantHealth,int(int64_t(p->mPlantMaxHealth)*4));else if(TryCapFusionStrongChomperHealth(d->kind,p->mPlantHealth,hp))p->mPlantHealth=hp;
     uint8_t stage=d->damageStage;if(TryAdvanceFusionStrongChomperStage(d->kind,p->mPlantHealth,stage,stage))d->damageStage=stage;
 }
 bool RecoverNativeChomper268(Plant* p,int amount)
 {
     if(!Host(p)||amount<0||!FindFusionStrongChomperProfile(GetNativePlantData(p)->kind))return false;
-    if(StrongSource41(p))return RecoverNativeSourcePlant41(p,amount);
+    if(StrongSource41(p)||IsNativeSourceUltimateChomper41(p))return RecoverNativeSourcePlant41(p,amount);
     if(!NativeSourcePlantRecoveryAllowed41(p))return true;
     p->mPlantHealth=int((std::min)(int64_t((std::numeric_limits<int>::max)()),int64_t(p->mPlantHealth)+NativeTravelUltimate370Recovery(p,amount)));NativeSourcePlantHealthEvent41(p,amount,true,false);NativeChomper268HealthChanged(p);return true;
 }
 bool InitializeNativeChomper268Plant(Plant* p)
 {
+    if(IsNativeSourceUltimateChomper41(p))return InitializeNativeSourceUltimateChomper41(p);
     if(!Current(p)||!IsNativeChomper268Kind(GetNativePlantData(p)->kind))return false;if(!Host(p))return true;
     auto* d=GetNativePlantData(p);const auto* stats=FusionFindPlant(d->kind);if(!stats)return false;
     if(SourceShulk41(p)&&!SourceShulkWorld41(p))return false;
@@ -339,7 +346,7 @@ bool UpdateNativeChomper268Plant(Plant* p)
 {
     if(!Current(p)||!IsNativeChomper268Kind(GetNativePlantData(p)->kind))return false;if(!Host(p)||p->mSquished)return true;
     auto* d=GetNativePlantData(p);
-    if(UpdateStrongSource41(p))return true;
+    if(UpdateNativeSourceUltimateChomper41(p)||UpdateStrongSource41(p))return true;
     if(FindFusionStrongChomperProfile(d->kind))
     {
         if(p->mLaunchCounter>0)--p->mLaunchCounter;
@@ -383,6 +390,7 @@ bool ApplyNativeChomper268Special(Plant* p)
 {return Current(p)&&IsFusionShulk268Kind(GetNativePlantData(p)->kind);}
 bool UpdateNativeChomper268Phase(Plant* p)
 {
+    if(IsNativeSourceUltimateChomper41(p))return true;
     if(!Current(p)||!IsNativeChomper268Kind(GetNativePlantData(p)->kind))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);
     if(FindFusionStrongChomperProfile(d->kind))
     {d->idleSeconds+=.01f;int total=0;TryGetFusionStrongChomperBiteTicks(d->animationSpeed,total);d->shootSeconds=d->batchMode?float(total-p->mShootingCounter)*.01f:-1;d->productionTicks=p->mLaunchCounter;d->pendingProductionTicks=p->mStateCountdown;}
@@ -392,6 +400,7 @@ bool UpdateNativeChomper268Phase(Plant* p)
 }
 bool DispatchNativeChomper268Events(Plant* p)
 {
+    if(IsNativeSourceUltimateChomper41(p))return true;
     if(!Current(p)||!IsNativeChomper268Kind(GetNativePlantData(p)->kind))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);
     if(FindFusionStrongChomperProfile(d->kind))
     {
@@ -406,6 +415,7 @@ bool DispatchNativeChomper268Events(Plant* p)
 }
 bool GetNativeChomper268VisualPose(const Plant* p,const char*& state,float& seconds)
 {
+    if(IsNativeSourceUltimateChomper41(p)){SourceAttackTimelinePose41 pose;if(!GetNativeSourceUltimateChomper41Pose(p,pose))return false;state=pose.state;seconds=pose.seconds;return true;}
     if(!Current(p)||!IsNativeChomper268Kind(GetNativePlantData(p)->kind))return false;const auto* d=GetNativePlantData(p);state="idle";seconds=d->idleSeconds;
     if(FindFusionStrongChomperProfile(d->kind)){if(d->batchMode){state="bite";seconds=d->shootSeconds;}return true;}
     if(d->batchMode==1){int total=0;TryGetFusionShulk268PhaseTicks(d->kind,1,total);state=d->kind!=1177?"shoot":"shoot1";seconds=float(total-d->pendingProductionTicks)*.01f;}
@@ -415,12 +425,18 @@ bool GetNativeChomper268VisualPose(const Plant* p,const char*& state,float& seco
 bool GetNativeShulk268HeadVisualPose(const Plant* p,const char*& state,float& seconds)
 {if(!Current(p)||GetNativePlantData(p)->kind!=1177)return false;const auto* d=GetNativePlantData(p);state=d->shootSeconds>=0?"shoot2":"head1";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;return true;}
 bool IsNativeChomper268Projectile(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);if(SourceLeaf41(p))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+{const auto* d=GetNativeProjectileData(p);if(IsNativeSourceUltimateChomperProjectile41(p))return true;if(SourceLeaf41(p))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
  return d&&FusionChomper268ProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType)&&
     (d->kind==89?p->mMotionType==MOTION_STRAIGHT:d->specialType==16?p->mMotionType==MOTION_HOMING:p->mMotionType==MOTION_STAR);}
 bool GetNativeChomper268ProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
     if(!IsNativeChomper268Projectile(p))return false;FusionRecipientRect r;
+    if(IsNativeSourceUltimateChomperProjectile41(p)){
+        const bool garlic=GetNativeProjectileData(p)->kind==89;const float scale=garlic?.276256f:.25f,cx=garlic?-.003484249f:0,cy=garlic?-.07547948f:-.56675196f,w=garlic?2.2239718f:2.13f,h=garlic?1.7006075f:3.013503f;
+        const float cosine=std::cos(p->mRotation),sine=std::sin(p->mRotation),x=p->mPosX+20+(cx*cosine-cy*sine)*scale*float(kFusionBasePixelsX),y=p->mPosY+20-(cx*sine+cy*cosine)*scale*float(GetNativeFusionPixelsY(p->mBoard));
+        const float width=(std::abs(w*cosine)+std::abs(h*sine))*scale*float(kFusionBasePixelsX),height=(std::abs(w*sine)+std::abs(h*cosine))*scale*float(GetNativeFusionPixelsY(p->mBoard));
+        rect=Sexy::Rect(int(std::floor(x-width*.5f)),int(std::floor(y-height*.5f)),int(std::ceil(width)),int(std::ceil(height)));return true;
+    }
     if(SourceLeaf41(p)){if(!TryMakeFusionShulkLeaf41Rect(p->mPosX+20,p->mPosY+20,p->mRotation,GetNativeFusionPixelsY(p->mBoard),r))return false;}
     else if(!TryMakeFusionChomper268ProjectileRect(GetNativeProjectileData(p)->kind,p->mPosX+20,p->mPosY+20,p->mRotation,GetNativeFusionPixelsY(p->mBoard),r))return false;
     rect=Sexy::Rect(int(std::floor(r.x)),int(std::floor(r.y)),int(std::ceil(r.width)),int(std::ceil(r.height)));return true;
@@ -469,7 +485,7 @@ void GarlicBomb(Projectile* p)
 }
 bool UpdateNativeChomper268Projectile(Projectile* p)
 {
-    if(UpdateSourceLeaf41(p))return true;
+    if(UpdateNativeSourceUltimateChomperProjectile41(p)||UpdateSourceLeaf41(p))return true;
     if(!IsNativeChomper268Projectile(p))return false;if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(p->mBoard))return true;
     auto* d=GetNativeProjectileData(p);const double py=GetNativeFusionPixelsY(p->mBoard);
     if(d->kind==94&&d->specialType==16)
@@ -505,11 +521,13 @@ bool UpdateNativeChomper268Projectile(Projectile* p)
 }
 bool ApplyNativeChomper268ProjectileImpact(Projectile* p,Zombie* z)
 {
-    if(SourceLeafImpact41(p,z))return true;
+    if(HitNativeSourceUltimateChomperProjectile41(p,z)||SourceLeafImpact41(p,z))return true;
     if(!IsNativeChomper268Projectile(p)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!CanHit(p,z))return false;auto* d=GetNativeProjectileData(p);
     if(d->kind==89){GarlicBomb(p);p->Die();return true;}
     auto* c=GetNativeContext(p->mBoard);if(!c||!RememberFusionRollingHit(c->rollingHits,p->mBoard->mProjectiles.DataArrayGetID(p),p->mBoard->ZombieGetID(z)))return true;
     z->TakeDamage(10,0U);p->PlayImpactSound(z);d->specialType=2;p->mMotionType=MOTION_STAR;
     LawnNet::NetTrace("Fusion native Shulk268 leaf hit id=%u target=%u damage=10 way=2 tick=%d",p->mNetId,z->mNetId,p->mBoard->mMainCounter);return true;
 }
+#include "FusionSourceUltimateChomper41.inc"
+#include "FusionSourceUltimateChomperProjectiles41.inc"
 }

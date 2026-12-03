@@ -1,3 +1,4 @@
+#include <bit>
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionSourceMine41Geometry.generated.h"
@@ -44,6 +45,7 @@
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionNativeCold.h"
+#include "FusionNativeUltimateChomper41.h"
 #include "FusionNativeFire.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeBatchActions.h"
@@ -118,16 +120,17 @@ bool Biter(Zombie* zombie, Plant* victim)
 bool IsNativeDefender(const Plant* plant) { return Profile(plant) != nullptr; }
 bool RecoverNativeDefender41(Plant* plant,int amount){return IsNativeSource41Defender(plant)&&Recover(plant,amount);}
 namespace {
-bool RecoverSourcePlantCore41(Plant*p,int amount)
+bool RecoverSourcePlantCore41(Plant*p,float supplied)
 {
- auto*d=GetNativePlantData(p);if(d->sourceDamage41.timers[0]>0||amount<=0)return true;
+ const float value=NativeSourceUltimateChomper41Recovery(p,supplied);auto*d=GetNativePlantData(p);if(d->sourceDamage41.timers[0]>0||value<=0)return true;
+ const int amount=PlantDamageSourceInt32(value);
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
- const int sum=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
+ const int sum=std::bit_cast<int32_t>(uint32_t(p->mPlantHealth)+uint32_t(amount));
  if(sum>=0){p->mPlantHealth=sum;NativeSourcePlantHealthEvent41(p,amount,true,false);}
  NativePlant41Facts facts;if(!TryReadNativePlant41(key,facts))return true;
  p=key.board->mPlants.DataArrayTryToGet(key.fullUid);d=GetNativePlantData(p);
  const bool threeNut=d->kind==1295;const uint8_t priorStage=d->damageStage;
- const int maximum=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ const int maximum=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:IsNativeSourceUltimateChomper41(p)?(std::min)(1000000000,std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*4u)):(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  if(p->mPlantHealth>maximum)p->mPlantHealth=maximum;
  if(threeNut){
   if(priorStage==1)p->mPlantHealth=(std::min)(p->mPlantHealth,int(int64_t(p->mPlantMaxHealth)*2/3));
@@ -138,9 +141,11 @@ bool RecoverSourcePlantCore41(Plant*p,int amount)
  if(TryReadNativePlant41(key,facts)){p=key.board->mPlants.DataArrayTryToGet(key.fullUid);NativeSourceWallNutRecoverSprite41(p);}return true;
 }
 }
-bool RecoverNativeSourcePlant41(Plant*p,int amount)
+bool RecoverNativeSourcePlant41(Plant*p,int amount){return RecoverNativeSourcePlant41(p,float(amount));}
+bool RecoverNativeSourcePlant41(Plant*p,float amount)
 {
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!Host(p)||p->mDead||!d->sourceDamage41.ready||amount<0)return false;
+ if(!std::isfinite(amount))return false;
  if(!NativeSourcePlantRecoveryAllowed41(p))return true;
  return RecoverSourcePlantCore41(p,amount);
 }
@@ -161,7 +166,7 @@ bool AddNativeSourcePlantShield41(Plant*p,float value)
  if(shield<0||shield>(std::numeric_limits<int>::max)())return false;
  d->sourceDamage41.shield=int(shield);
  // Actual GetShield invokes virtual LimHealth after the shield addition.
- const int limit=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
+ const int limit=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:IsNativeSourceUltimateChomper41(p)?(std::min)(1000000000,std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)*4u)):(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
  p->mPlantHealth=(std::min)(p->mPlantHealth,limit);NativeDefenderHealthChanged(p);return true;
 }
 void ReceiveNativeSourceMachineRecovery41(Plant*p,int value,bool donorNut)
@@ -187,7 +192,7 @@ bool TryGetNativeSourceLimitDamage41(const Plant* p,int& limit)
  case 234:case 913:case 925:limit=200;return true;
  case 931:case 310:case 945:case 997:limit=1000;return true;
  case 1129:case 1151:limit=p->mPlantMaxHealth;return true;
- case 309:case 1266:case 1013:limit=p->mPlantMaxHealth/3;return true;
+ case 309:case 1266:case 1013:case 903:case 921:limit=p->mPlantMaxHealth/3;return true;
  case 1423:limit=p->mPlantMaxHealth/4;return true;
  default:return false; // Actual base Plant.get_LimDamage is INT_MAX.
  }

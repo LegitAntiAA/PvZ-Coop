@@ -1827,6 +1827,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
     if(d->kind==40 && p->mProjectileAge>30 && (!p->mTargetZombieID || p->mCobTargetRow==p->mBoard->mMainCounter))return false;
     return d->kind==46||d->kind==40||d->kind==39?d->specialType!=9||z->mRow==p->mRow:d->specialType==8?false:z->mRow==p->mRow;
 }
+float GetNativeSourceBulletLandY41(Board*b,float x,int row){return Shooter33LandY41(b,x,row);}
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
     if(Hamburger243ProjectileHit41(p,z))return true;

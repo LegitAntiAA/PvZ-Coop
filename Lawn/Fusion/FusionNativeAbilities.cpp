@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateChomper41.h"
 #include "FusionNativePotTail41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativePeaPult41.h"
@@ -348,6 +349,7 @@ void UpdateNativePlant(Plant* plant)
     // Their derived animation/attack callbacks never spend the same delta again.
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(UpdateNativeSourceUltimateChomper41(plant))return;
     if(UpdateNativeSourcePotatoPuff1170_41(plant))return;
     if(UpdateNativeSourceElementWallNut41(plant))return;
     if(UpdateNativeSourceTemporalWallNut41(plant))return;

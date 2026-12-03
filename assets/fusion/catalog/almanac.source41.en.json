@@ -845,6 +845,14 @@
       "sourceFieldsSha256": "9aa1e85d6fcb2b4ba870d1ab3c3d1293aaebfe806491e93ebcdb71909d81e90c"
     },
     {
+      "id": 903,
+      "name": "Cherrizilla",
+      "introduce": "<align=left><color=black>Cherrizilla proudly says, \"Many envy my dinosaur-like hairstyle.\" As a public figure, he's mindful of his image: \"Spitting cherries and eating zombies is gross, but it's my duty.\"</color>",
+      "info": "Cherrizilla is the toughest defensive plant on land!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color></color>\n<color=black>Damage: </color><color=#8B0000>1000/1.75s</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Tall plant. Repels vehicles and takes at most 1/3 maximum Toughness per hit.\n<color=black>•</color> Heals when hit by explosive cherries (same effect as Cherry-nut). Excess HP drains at 800 per second, capped at 4× Toughness.\n<color=black>•</color> Every 40s, can devour a zombie (deals 1m damage except against mini-bosses), restoring HP to 4x Toughness and gaining 1 Devour stack.\n<color=black>•</color> Bites deal AoE damage and bonus damage equal to zombie's max HP×(3% + 0.2%× Devour stacks), healing for the same amount. After biting, spits out an explosive cherry.\n<color=black>•</color> Invincibility: On taking lethal damage, HP remains at 1 for 5s (once every 10s).</color>\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. HP Recovery ×3\n2. Devour CD reduced to 15s</color>\n\n<color=black>Obsidian Tall-nut Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Cherrizilla and Obsidian Tall-nut's modifiers before this synergy becomes available in the shop for 20k.\n<color=black>•</color> When Cherrizilla and Obsidian Tall-nut (or their subspecies) are both present, Cherrizilla/Garlizilla no longer has a maximum Toughness cap, and Obsidian Tall-nut/Obsidian Mine gains a 90% damage reduction.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chompzilla + Cherry Chomper</color>\n",
+      "sourceFieldsSha256": "7096c8f23c115b9579a6aa153dc6ca39e426eb67d736a174f91529da2e8aac21"
+    },
+    {
       "id": 905,
       "name": "Twin Solar-nut",
       "introduce": "<align=left><color=black>Twin Solar-nut, a photosynthesis master, revolutionized light energy-mass conversion, minimizing energy loss through recycling. He humbly credits the pioneers: \"I'm just standing on the shoulders of giants.\"</color>",
@@ -931,6 +939,14 @@
       "introduce": "<align=left><color=black>No one knows if fire truly brings rebirth to plants—it's just a legend. Those who chased it turned to ash, until he became the new legend. \"I don't know how many times I must endure the flames to succeed, but for them, I have to.\"</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Charred Threepeater + Jalapeno</color>\n",
       "sourceFieldsSha256": "9e9d02d81a0ecfe3b8c6e81610023043a04f6106309a73e78461fcd087f33f8c"
+    },
+    {
+      "id": 921,
+      "name": "Garlizilla",
+      "introduce": "<align=left><color=black>Dressed in plain clothes with a gaudy gold tooth, one word from him sends others fleeing. \"Garlick me, I've had enough of the spotlight. Standing out doesn't suit me anymore—I just want a quiet, simple life.\"</color>",
+      "info": "Garlizilla is a cousin to the toughest defensive plant on land, warding zombies off with a pungent stench!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Cherrizilla</color>\n<color=black>Damage: </color><color=#8B0000>1000/1.75s</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=#5E1675>Poison System: </color><color=#8B0000>Inherits garlic properties, and shoots projectiles that poison zombies.</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Cherrizilla. Inherits all its traits but shoots Toxic Garlic Bombs with 300 AoE damage that stack 1 Poison point and apply Garlic Butter effect instead.\n<color=black>•</color> No longer heals from cherry explosions but still immune.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Heal amount ×3\n2. Devour CD reduced to 15s</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Cherry Bomb <-> Garlic</color>\n",
+      "sourceFieldsSha256": "8d5db5e2006d25fdeed3d1cfee45fdff139e058b9ec30eb787171d8710980f69"
     },
     {
       "id": 922,

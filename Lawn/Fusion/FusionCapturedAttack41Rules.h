@@ -33,6 +33,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceCactus4ProjectileOrigin41(from,k))return true;
+    if(from==903&&k==3)return true;
     if(from==1170&&k==92)return true;
     if((from==1261&&k==59)||(from==1262&&k==52))return true;
     if(from==243)return SourceHamburger243Payload41(k);

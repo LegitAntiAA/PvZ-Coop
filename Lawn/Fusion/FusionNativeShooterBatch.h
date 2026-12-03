@@ -46,6 +46,7 @@ bool UpdateNativeSourceGloomGatling41(Plant*);
 bool GetNativeSourceGloomGatling41Pose(const Plant*,SourceAttackTimelinePose41&);
 // Actual Bullet.shootingfloat316 on ordinary Roof; caller owns real fixed phase and virtual HitLand.
 bool StepNativeSourceFlatBulletRoof41(Projectile*,float fixedDelta,bool& landed);
+float GetNativeSourceBulletLandY41(Board*,float x,int row);
 bool IsNativeSourcePeaMineGatling41(const Plant*);
 bool UpdateNativeSourcePeaMineGatling41(Plant*);
 void NativeSourcePeaMineGatling41Removing(Plant*,int reason);

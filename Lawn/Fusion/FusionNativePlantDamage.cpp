@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateChomper41.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
@@ -570,6 +571,7 @@ static void ApplyNativeSourcePlantDamageCore41(Plant* p,int damage,int sourceTyp
     p->mRecentlyEatenCountdown=50;
     NativePlantHealthChanged(p,damage,false,false);
     if(bound&&!(p=ResolveNativeAttributePlant41(key)))return;
+    if(!sourceNutDamageBaseDepth41)NativeSourceUltimateChomper41AfterDamage(p);
     if(TryNativeSourcePlantFatalHealthRescue41(p))return;
     LawnNet::NetTrace("Fusion native source Plant damage id=%u type=%d input=%d hp=%d->%d tick=%d",
         p->mNetId,sourceType,damage,before,p->mPlantHealth,p->mBoard->mMainCounter);

@@ -1,5 +1,6 @@
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
 #include "FusionSourcePeaPult41Rules.h"
+#include "FusionSourceUltimateChomper41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativeSnowMap41.h"
 #include "FusionSourceSeedLibraryCost41Data.h"
@@ -300,6 +301,7 @@ struct NativePlantData
     float sourceGatlingTimer41=0; // Actual SuperSnowGatling.timer(+280), separate from rage count.
     float sourceStarGrowWait41=-1;
     SourceChomperDerived41State sourceChomperDerived41;
+    SourceUltimateChomper41State sourceUltimateChomper41;
     SourceUltimateGatling41State sourceUltimateGatling41;
     SourceShooterGroup41State sourceShooterGroup41;
     float sourceNutFlashInterval41=3,sourceNutFlashElapsed41=0;
@@ -452,6 +454,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSea960_41Fresh(d.sourceSea960_41)&&
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=960)||!SourceSea960_41ExactValid(d.sourceSea960_41)))return false;
     if((!FusionUsesSource41Plant(d.kind)||d.kind!=4001)&&d.sourceSnowBird4001Be41)return false;
+    if(!SourceUltimateChomper41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceUltimateChomper41))return false;
     if(!SourcePeaPult41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaPult41))return false;
     if((!FusionUsesSource41Plant(d.kind)||!SourcePeaPultCarry41Kind(d.kind))&&!SourcePeaPultCarryFresh41(d.sourcePeaPultCarry41))return false;
     if(!SourcePlantwalker41Fresh(d.sourcePlantwalker41)&&(!FusionUsesSource41Plant(d.kind)||!SourcePlantwalker41Valid(d.kind,d.sourcePlantwalker41)))return false;
@@ -519,6 +522,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
             SourceShooterParent41Fresh(s.parent)&&!s.baseDamage&&!s.damage;
         const bool peaPumpkin=FusionUsesSource41Plant(d.kind)&&d.kind==1318&&SourcePeaPumpkinTimeline41Valid(s.timeline,d.batchShotCount);
         const bool drone=FusionUsesSource41Plant(d.kind)&&d.kind==1374&&SourceSquashDrone41TimelineValid(s.policy,s.timeline);
+        const bool ultimateChomper=FusionUsesSource41Plant(d.kind)&&SourceUltimateChomper41Kind(d.kind)&&SourceUltimateChomper41AttackValid(d.kind,s,d.batchShotCount);
         const bool threeSpike=FusionUsesSource41Plant(d.kind)&&d.kind==1064&&SourceThreeSpikeAttack41Valid(s,d.batchShotCount);
         const bool tower=FusionUsesSource41Plant(d.kind)&&SourceTower41Kind(d.kind)&&SourceTower41GraphValid(d.kind,s,d.batchShotCount);
         const bool necro=FusionUsesSource41Plant(d.kind)&&d.kind==228&&SourceNecroflame228AttackValid41(s,d.batchShotCount);
@@ -533,7 +537,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool lotusAloes=FusionUsesSource41Plant(d.kind)&&d.kind==1227&&SourceLotusAloes1227AttackValid41(s,d.batchShotCount);
         const bool potatoSquashBody=FusionUsesSource41Plant(d.kind)&&d.kind==1353&&SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
         const bool doomFume=FusionUsesSource41Plant(d.kind)&&d.kind==1043&&SourceDoomFume1043AttackValid41(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine&&!nightWalker&&!lotusAloes)return false;
+        if(!ultimateChomper&&!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine&&!nightWalker&&!lotusAloes)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -545,6 +549,9 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     for(unsigned i=0;i<s.damageCount;++i)if((s.damageEntries[i].key==20||s.damageEntries[i].key==53)&&!FusionUsesSource41Plant(d.kind))return false;
     if((s.portalBalloonRemaining102!=0||s.lotusFastRemaining107!=0)&&!FusionUsesSource41Plant(d.kind))return false;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&d.kind!=1431)for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)return false;
+    if(FusionUsesSource41Plant(d.kind)&&SourceUltimateChomper41Kind(d.kind)&&s.policy!=SourcePlantAttack41Policy::Unbound){
+        if(!SourceUltimateChomper41AttackValid(d.kind,s,d.batchShotCount)||d.batchMode!=0&&d.batchMode!=22||d.batchBagCount||d.batchRageTicks||d.damageStage>2||d.productionTicks||d.pendingProductionTicks||d.shootSeconds!=-1||bool(d.waterTargetId)!=bool(d.waterTargetToken))return false;
+    }
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
@@ -810,6 +817,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1083){const auto&c=d.sourceAttribute41;return c.ready&&SourceAttributeClock41Valid(c)&&c.remaining>=0&&c.remaining<=60&&c.last>=0&&c.last<=60&&c.maximum==-1&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&neutral;}
     if(FusionUsesSource41Plant(d.kind)&&SourceChomper41SimpleKind(d.kind))
         return SourceChomper41ClockValid(d.sourceAttribute41)&&(d.kind==1456?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=3):!d.sourceAttributeCount41)&&neutral;
+    if(FusionUsesSource41Plant(d.kind)&&SourceUltimateChomper41Kind(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&SourceChomper41ClockValid(c)&&c.remaining<=40&&c.last<=40&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=485;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1013)return SourceChomper41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&FusionShulkCore41Kind(d.kind)){
         const auto& c=d.sourceAttribute41;

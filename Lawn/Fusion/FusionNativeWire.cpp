@@ -239,6 +239,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!SourcePeaPult41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePeaPult41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&SourcePeaPultCarry41Kind(v.kind)){auto&s=v.sourcePeaPultCarry41;io.I32(s.level);io.I32(s.lilyKind);io.Bool(s.imitatless);io.Bool(s.dieMeansLose);io.Bool(s.uncrashable);}
     else if(!SourcePeaPultCarryFresh41(v.sourcePeaPultCarry41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&SourceUltimateChomper41Kind(v.kind)){auto&s=v.sourceUltimateChomper41;io.Bool(s.eatRecover);io.Bool(s.undead);io.F32(s.undeadTimer);io.F32(s.undeadCD);io.F32(s.decayTimer);}
+    if(!SourceUltimateChomper41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourceUltimateChomper41))io.valid=false;
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
     io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);
     io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
@@ -268,7 +270,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
     if(FusionUsesSource41Plant(v.kind)&&v.kind==978)io.F32(v.sourcePotTailTimer978_41);else if(v.sourcePotTailTimer978_41!=0)io.valid=false;
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
       if(layer.events>65535)io.valid=false;
@@ -1153,6 +1155,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                 if(v.waterTargetId&&!std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&z){return z.id==v.waterTargetId&&z.data==v.waterTargetToken;}))return false;
             }
             continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&SourceUltimateChomper41Kind(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&SourcePeaPult41Kind(v.kind)){
             if(!SourcePeaPult41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||!SourcePeaPult41FieldsValid(v.kind,true,v.sourcePeaPult41)||v.sourcePlantStage41<0||v.sourcePlantStage41>15||

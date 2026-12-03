@@ -131,7 +131,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if(data.sourceRevision41&&data.kind==152)return MOTION_LOBBED;
     if(data.sourceRevision41&&data.kind==198)return MOTION_HOMING;
     if(data.sourceRevision41&&data.kind==240&&data.sourceFromType41==309)return data.sourceMovingWay41==3?MOTION_HOMING:MOTION_STRAIGHT;
-    if(data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
+    if(data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return data.sourceCapturedAttack41?(data.sourceMovingWay41==8?MOTION_LOBBED:data.sourceMovingWay41==5?MOTION_STAR:MOTION_STRAIGHT):data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==164)return MOTION_LOBBED;
     if(NativeSourceTowerFlat41Tuple(data))return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.sourceFromType41==235&&(data.kind==130||data.kind==131))return MOTION_STRAIGHT;
@@ -321,6 +321,11 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
         !data.sourceBulletStatus41&&!data.specialType&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&type==PROJECTILE_PEA&&
         data.sourceTrackSpeed41==5.f&&((data.sourceMovingWay41==3&&data.sourceNormalSpeed41==6.f&&motion==MOTION_HOMING)||
         (data.sourceMovingWay41==16&&(data.sourceNormalSpeed41==6.f||(data.sourceNormalSpeed41>=12.f&&data.sourceNormalSpeed41<=14.f))&&motion==MOTION_STRAIGHT));
+    if(data.sourceRevision41&&data.kind==89)return FusionUsesSource41Plant(921)&&NativeProjectileSource41FieldsValid(data)&&data.damage==300&&data.sourceFromType41==-1&&data.sourceMovingWay41==0&&data.sourceNormalSpeed41==6.f&&
+        !data.sourceCapturedAttack41&&!data.sourceShootByZombie41&&!data.isZombieBullet&&!data.sourceParentId41&&!data.sourceParentToken41&&!data.sourceAttributeCount41&&!data.sourcePierceMaxHits41&&!data.sourceBulletStatus41&&!data.specialType&&NativeNew268ProjectileExtrasClear(data)&&!data.umbrellaed&&!data.goldAttracted&&type==PROJECTILE_PEA&&motion==MOTION_STRAIGHT;
+    if(data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903&&data.sourceCapturedAttack41)return FusionUsesSource41Plant(903)&&NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&
+        !data.sourceShootByZombie41&&!data.isZombieBullet&&!data.sourceParentId41&&!data.sourceParentToken41&&!data.sourceAttributeCount41&&!data.sourcePierceMaxHits41&&!data.sourceBulletStatus41&&!data.specialType&&NativeNew268ProjectileExtrasClear(data)&&!data.umbrellaed&&!data.goldAttracted&&
+        (data.sourceMovingWay41==0&&data.sourceNormalSpeed41==6.f||data.sourceMovingWay41==5&&data.sourceNormalSpeed41>=6.f&&data.sourceNormalSpeed41<=14.f||data.sourceMovingWay41==8&&data.sourceNormalSpeed41==6.f)&&type==PROJECTILE_PEA&&motion==NativeProjectileMetadataMotion(data);
     // NPC135 reports the literal plant903 even though it has no plant owner.
     if(data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return FusionUsesSource41Zombie(135)&&
         NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&!data.sourceCapturedAttack41&&!data.sourceShootByZombie41&&
@@ -766,6 +771,7 @@ inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
 {
     if(NativeSourceHamburger243ProjectileTuple41(data))return NativeProjectileMetadataValidCore(data,type,motion)&&(!star||(data.kind==39&&NativeStar269ProjectileStateValid(data.kind,data.specialType,*star)));
     if(!star&&NativeSourceWaterPea343Tuple41(data))return NativeProjectileMetadataValidCore(data,type,motion);
+    if(!star&&data.sourceRevision41&&data.kind==89)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==92&&data.sourceFromType41==1170)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.sourceFromType41==312&&(data.kind==261||data.kind==262))return NativeProjectileMetadataValidCore(data,type,motion);
