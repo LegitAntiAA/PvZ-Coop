@@ -167,6 +167,7 @@ template <typename IO> void Fields(IO& io, NativePacketData& v)
 template <typename IO> void Fields(IO& io, NativePlantData& v)
 {
     io.U16(v.kind);
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1487)for(auto&s:v.sourceBigSpikes1487_41){io.U16(s.target.id);io.U32(s.target.token);io.F32(s.x);io.F32(s.y);io.F32(s.localX);io.F32(s.localY);io.F32(s.recover);io.F32(s.elapsed);io.U8(s.row);io.Bool(s.created);io.Bool(s.attacking);io.Bool(s.hit);}
     if(FusionUsesSource41Plant(v.kind)&&v.kind==926)io.I32(v.sourceCattailLourCount926_41);else if(v.sourceCattailLourCount926_41)io.valid=false;if(FusionUsesSource41Plant(v.kind))io.I32(v.sourceShootingLevel41);else if(v.sourceShootingLevel41)io.valid=false; io.U16(v.firstParent); io.U16(v.secondParent); io.U16(v.packetId);
     io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.productionTicks); io.I32(v.pendingProductionTicks);
     io.U8(v.producerRewardFlags); io.U8(v.deathEventFlags);if(FusionUsesSource41Plant(v.kind)&&SourceContactMine41FuturePotato(v.kind))io.Bool(v.sourceMineExploded41);else if(v.sourceMineExploded41)io.valid=false;io.U8(v.crushFlags366);io.F32(v.crushShadowX366);io.F32(v.crushShadowY366);
@@ -1258,6 +1259,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1487){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceGiftUtility41Kind(v.kind)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==34){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==218){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}

@@ -106,7 +106,7 @@ bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,fl
     if(d->sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound||
        (policy==SourcePlantAttack41Policy::GatlingDoom930?(d->kind!=930&&d->kind!=972):
         policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
-        policy==SourcePlantAttack41Policy::PlainPlant?(d->kind!=34&&d->kind!=941&&d->kind!=1066&&d->kind!=1372&&d->kind!=1417&&d->kind!=1237&&d->kind!=1458&&d->kind!=915&&d->kind!=1007&&d->kind!=975):
+        policy==SourcePlantAttack41Policy::PlainPlant?(d->kind!=1487&&d->kind!=34&&d->kind!=941&&d->kind!=1066&&d->kind!=1372&&d->kind!=1417&&d->kind!=1237&&d->kind!=1458&&d->kind!=915&&d->kind!=1007&&d->kind!=975):
         policy==SourcePlantAttack41Policy::Thrower?!FindSourceThrower41(d->kind):
         policy==SourcePlantAttack41Policy::Shooter?!SourceThreePeaterLeaf41Kind(d->kind)&&d->kind!=1409&&!SourceSolarLunar41Kind(d->kind)&&!SourceCabbageCannon41Kind(d->kind)&&d->kind!=1047&&d->kind!=943&&d->kind!=940&&!SourceUltimateMelon914Kind41(d->kind)&&!SourcePeaPult41Kind(d->kind)&&d->kind!=1500&&!SourceCactus4Kind41(d->kind)&&d->kind!=1170&&d->kind!=243&&!SourceShooterTail5Kind41(d->kind)&&d->kind!=312&&d->kind!=979&&!SourceLanternPea41Kind(d->kind)&&!FindSourceDirectShooterTail8Profile41(d->kind)&&!FindSourceSniperLeaves41Profile(d->kind)&&!FindSourceSeaMelee5_41Profile(d->kind)&&!FindSourceShooter33Profile41(d->kind)&&!FindSourceShooterGraphLeaf41Profile(d->kind)&&!FindSourceShooterGrowth3_41Profile(d->kind):
         policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;

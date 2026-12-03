@@ -13,6 +13,8 @@
 #include "FusionNativeGoldSquashShadow41.h"
 #include "FusionNativeSeaPot1460_41.h"
 #include "FusionNativeCabbageCaltrop1417_41.h"
+#include "FusionNativeBigSpike1487_41.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionSourceCabbageCaltrop1417_41Rules.h"
@@ -328,6 +330,11 @@ bool SourceCaltropCurrent41(const NativePlant41Key& key)
 {const auto* c=key.app&&key.app->mBoard==key.board&&GetNativeContextLifetimeSerial41(key.board)==key.lifetimeSerial?GetNativeContext(key.board):nullptr;return c&&c->epoch==key.epoch&&!c->adventureTeardown;}
 bool SourceCaltropTouches41(const NativePlant41Key& key,float x,float y,Zombie* z,bool attack,bool car=false)
 {
+ if(key.kind==1487){
+  const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(key.board);const double cx=x+.67*px,cy=y-.5*py;
+  std::array<MiasmaPoint41,8>points{};uint8_t n=0;bool enabled=false,hit=false;
+  return QueryNativeSourceRawRootCollider41(z,points,n,enabled)&&enabled&&FusionShulkBoxPolygon41(cx-px,cy-py,cx+px,cy+py,{points.data(),n},hit)&&hit;
+ }
  const bool direct=attack&&(key.kind==970||key.kind==1238||key.kind==1062||key.kind==1063||key.kind==1180);
  const bool fume=key.kind==1438&&!car;
  const double px=kFusionBasePixelsX,py=GetNativeFusionPixelsY(key.board),cx=x+(fume?3.5*px:direct?0:.5*px),halfX=fume?3.5*px:.5*px,halfY=direct?.5*py:py;
@@ -1803,4 +1810,6 @@ bool NativeBatchProjectileExpired(const Projectile* p)
             -10,1.35*(b->GetColumnCount()-1)-4.8+1.85,bottom,6.5,data->specialType);
     return FusionCherryProjectileExpired(x,y,p->mProjectileAge,-10,1.35*(b->GetColumnCount()-1)-4.8+1.85,bottom,6.5);
 }
+#include "FusionSourceBigSpike1487_41.inc"
+
 }

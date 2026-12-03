@@ -573,6 +573,14 @@
       "sourceFieldsSha256": "9d311a399e530c782ce04c89213a6f3ace8d4f513173db5755198804db58abfa"
     },
     {
+      "id": 244,
+      "name": "Катализатор",
+      "introduce": "<align=left><color=black>«Я великий маг, достойный соперник самого Имитатора!» — заявил Катализатор. Только его друг Имитатор знает правду: когда-то Катализатор и доктор Эдгар вместе изучали науки о жизни.</color>",
+      "info": "Катализатор помогает создавать титанические гибриды.\n\n<color=black>Особенности: </color><color=#8B0000>Посадите его на среднее растение комбинации. Титанические скрещивания обозначены знаком «∞». Титаны невосприимчивы к замораживанию в ледяную глыбу и превращению в огонёк.</color>",
+      "cost": "Стоимость: <color=#8B0000>50</color>\nПерезарядка: <color=#8B0000>30 с</color>\n",
+      "sourceFieldsSha256": "2c1d7fdf9cbb4c8928653ca30c25a468cd7e9c0fbb4e2d21f86efeab0afacbd4"
+    },
+    {
       "id": 245,
       "name": "Имитатор",
       "introduce": "<align=left><color=black>«Помню войны с зомби в семьдесят шестом, — хрипит Имитатор. — Тогда не было всех этих модных горохострелов и халапеньо. Только отвага. Отвага и ложка».</color>",
@@ -5378,6 +5386,14 @@
       "introduce": "<align=left><color=black>After shedding its cumbersome roots, Flytrapper took its first step toward conquering the skies as a predator. The advantage of attacking from above greatly expanded its menu, but it also brought an unexpected problem: it ate so many zombies that its face turned green..</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chomper + Blover</color>\n",
       "sourceFieldsSha256": "4768af52d34973bbaa0db5e1e51eef9288892af45511322098871b40f28e7f96"
+    },
+    {
+      "id": 1487,
+      "name": "Король шипов",
+      "introduce": "<align=left><color=black>«Мы тоже растения. Нам тоже нужны высокие дома и купоны на уход за шипами». Король шипов всегда защищал равные права низких растений. Правда, он не участвует в кампаниях обычных растений, требующих такие же просторные дома, как у титанов.</color>",
+      "info": "Король шипов запускает дальние шипы через свою корневую систему.\n\n<color=black>Прочность: </color><color=#8B0000>1000</color>\n<color=black>Урон: </color><color=#8B0000>120/1 с</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Низкое растение-титан с тремя дополнительными шипами. При атаке они дополнительно поражают ближайших зомби на всём поле.\n<color=black>•</color> Атаки прокалывают шины. Прокалывая шину основным телом, теряет 50 здоровья. Дополнительный шип вместо этого расходуется и восстанавливается 30 секунд.</color>",
+      "cost": "Рецепт: <color=#8B0000>Шиповик ∞ [Камнешип] ∞ Шиповик < Катализатор (посадите на среднее растение)</color>\n",
+      "sourceFieldsSha256": "603bb841a05a32977a1533c2327a0a088c36f9837b39f4497a5106217f66e1e4"
     },
     {
       "id": 1488,

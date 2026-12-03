@@ -40,6 +40,7 @@
 #include "Fusion/FusionCherryRules.h"
 #include "Fusion/FusionPotatoRules.h"
 #include "Fusion/FusionNativeVisual.h"
+#include "Fusion/FusionNativeBigSpike1487_41.h"
 #include "Fusion/FusionNativeGlove.h"
 #include "Fusion/FusionNativeGloveUI.h"
 #include "Fusion/FusionNativeTools268.h"
@@ -8970,6 +8971,11 @@ void Board::DrawGameObjects(Graphics* g)
     Plant* sourceOverlayPlant=nullptr;
     while(aRenderItemCount<MAX_RENDER_ITEMS&&IteratePlants(sourceOverlayPlant))
     {
+        if(LawnFusion::IsNativeSourceBigSpike1487_41(sourceOverlayPlant)){
+            bool rows[6]={};int needed=0;for(unsigned slot=0;slot<3;++slot){int row=-1;if(LawnFusion::GetNativeSourceBigSpike1487RenderRow41(sourceOverlayPlant,slot,row)&&row>=0&&row<6&&!rows[row]){rows[row]=true;++needed;}}
+            if(needed<=MAX_RENDER_ITEMS-aRenderItemCount)for(int row=0;row<6;++row)if(rows[row]){RenderItem&item=aRenderList[aRenderItemCount++];item.mRenderObjectType=RenderObjectType::RENDER_ITEM_PLANT_MAGNET_ITEMS;item.mZPos=MakeRenderOrder(RENDER_LAYER_PLANT,row,1);item.mPlant=sourceOverlayPlant;item.mSourceRow=row;}
+            continue;
+        }
         if(const auto* source=LawnFusion::GetNativePlantData(sourceOverlayPlant);source&&source->kind==937)
         {
             bool rows[6]={};int needed=0;
@@ -9030,7 +9036,7 @@ void Board::DrawGameObjects(Graphics* g)
 			Plant* aPlant = aRenderItem.mPlant;
 			if (aPlant->BeginDraw(g))
 			{
-				if(aRenderItem.mSourceRow>=0)LawnFusion::DrawNativeLaser269Visuals(g,aPlant,aRenderItem.mSourceRow);
+				if(aRenderItem.mSourceRow>=0){if(LawnFusion::IsNativeSourceBigSpike1487_41(aPlant))LawnFusion::DrawNativeSourceBigSpike1487Visual41(g,aPlant,aRenderItem.mSourceRow);else LawnFusion::DrawNativeLaser269Visuals(g,aPlant,aRenderItem.mSourceRow);}
 				else if(!LawnFusion::DrawNativeFusionPlantOverlay(g,aPlant))
 					aPlant->DrawMagnetItems(g);
 				aPlant->EndDraw(g);

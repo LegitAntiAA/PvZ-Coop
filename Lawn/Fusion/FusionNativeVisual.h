@@ -66,6 +66,8 @@ public:
     bool GetWorldRemainderNodeActivity(const Projectile*,const char*,bool&) const;
     bool LoonNutRootBoxes41(const Projectile*,std::vector<FusionAnimationBoxCollider303>&) const;
     bool GetSourceLittleCabbage41NodePoint(const Projectile*,const char*,float clipSeconds,float&,float&) const;
+    bool EnsureBigSpike1487(std::string& error);
+    bool DrawBigSpikes1487(Sexy::Graphics*,Plant*,int row) const;
     bool EnsureLaser269(std::string& error);
     bool DrawLaser269(Sexy::Graphics*,Plant*,int sortingRow=-1) const;
     bool GetLaser269NodePoint(const Plant*,const char*,float&,float&) const;
