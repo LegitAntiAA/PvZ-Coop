@@ -138,6 +138,19 @@ bool ApplyNativeSourceRuntimePhysicalImpact41(Projectile*p,Zombie*z)
  if(d->kind==233)return ApplyNativeSourceBlackJackbox233Hit41(p,z?z->mRow:p->mRow);
  return false;
 }
+bool CanSetNativeSourceBulletFree41(const Projectile*p)
+{
+ if(!CanAttractNativeSourceBullet41(p))return false;const auto*d=GetNativeProjectileData(p);if(d->sourceMovingWay41!=0&&d->sourceMovingWay41!=2)return false;
+ auto final=*d;final.sourceMovingWay41=5;final.sourceNormalSpeed41=0; // Preflight the caller's actual post-setter fields.
+ return NativeProjectileMetadataValid(final,NativeProjectileMetadataType(final),MOTION_STAR,GetNativeStar269ProjectileState(p));
+}
+bool SetNativeSourceBulletFree41(Projectile*p)
+{
+ if(!CanSetNativeSourceBulletFree41(p))return false;auto next=*GetNativeProjectileData(p);next.sourceMovingWay41=5;
+ if(!NativeProjectileMetadataValid(next,NativeProjectileMetadataType(next),MOTION_STAR,GetNativeStar269ProjectileState(p))||!ChangeNativeProjectileSourceMovingWay41(p,5))return false;
+ p->mMotionType=MOTION_STAR;p->mProjectileType=NativeProjectileMetadataType(*GetNativeProjectileData(p));
+ GetNativeContext(p->mBoard)->sourceFlatShootingFloat41.try_emplace(p->mBoard->mProjectiles.DataArrayGetID(p),.3f);return true;
+}
 bool AttractNativeSourceBullet41(Projectile*p,uint16_t auxId,uint32_t auxToken,int report)
 {
  if(!CanAttractNativeSourceBullet41(p)||!auxId||!auxToken||(report!=-1&&!FusionFindPlant(report)))return false;
@@ -180,7 +193,10 @@ bool RedirectNativeSourceBulletByPudding41(Projectile*p,int actualRow,uint16_t t
 bool NativeSourceProjectileUsesRuntimePhysical41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);if(!p||!d||!d->sourceRevision41||!SourceActualBulletClass41(d->kind))return false;
- if(d->goldAttracted||d->sourceBlackHole41.id)return true;
+ if(d->goldAttracted||d->sourceBlackHole41.id||d->sourceMovingWay41==5)return true;
+ // Free is an actual current manager, including unowned natural Star5.
+ // MoveNativeSourceRuntimePhysical41 runs the real class Update first; its
+ // Star5->3 writers remain authoritative and resume the existing Track path.
  if(IsNativeSourceUltimateTorchConverted41(p)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==6))return true;
  if(d->sourceMovingWay41!=0&&d->sourceMovingWay41!=6)return false;
  // A real inherited torch reference survives a manager change. Natural

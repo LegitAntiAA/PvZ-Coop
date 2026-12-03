@@ -1227,7 +1227,7 @@ inline float NativeSourceBulletRootCircleRadius41(const NativeProjectileData&d)
 }
 inline bool NativeSourceProjectilePhysicalMode41(const NativeProjectileData&d)
 {return d.sourceRevision41&&SourceActualBulletClass41(d.kind)&&
- (d.goldAttracted||d.sourceBlackHole41.id||d.sourceMovingWay41==0||d.sourceMovingWay41==6||
+ (d.goldAttracted||d.sourceBlackHole41.id||d.sourceMovingWay41==0||d.sourceMovingWay41==5||d.sourceMovingWay41==6||
   d.lastTorchId&&d.lastTorchToken&&(SourceUltimateTorchFlat41(d.kind)||SourceSquashDoomClass41(d.kind))&&(d.sourceMovingWay41==2||d.sourceMovingWay41==5));}
 inline bool NativeSourceProjectileNeedsClassSchema41(const NativeProjectileData&d)
 {return NativeSourceProjectilePhysicalMode41(d)||(d.sourceRevision41&&SourceActualBulletClass41(d.kind)&&d.lastTorchId&&d.lastTorchToken);}
@@ -1235,6 +1235,9 @@ inline NativeProjectileData NativeSourceProjectileClass41Shape(const NativeProje
 {
  auto shape=d;shape.sourceFromType41=report;shape.sourceMovingWay41=way;shape.sourceBlackHole41={};
  if(!inheritedTorch)shape.lastTorchId=shape.lastTorchToken=0;
+ // A real captured free manager can write normalSpeed0. Validate the class
+ // on its factory-speed SHAPE only; no live field/mover reads this witness.
+ if(d.sourceMovingWay41==5&&d.sourceNormalSpeed41==0.f)shape.sourceNormalSpeed41=d.kind==257?5.f:d.kind==209?12.f:d.kind==261?11.f:6.f;
  if(d.kind!=98&&d.kind!=99)shape.goldAttracted=false;
  return shape;
 }

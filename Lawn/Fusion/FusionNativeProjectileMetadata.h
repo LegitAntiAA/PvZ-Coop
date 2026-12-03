@@ -145,6 +145,7 @@ inline bool NativeSourcePotWay2Shape41(const NativeProjectileData& d)
 }
 inline ProjectileType NativeProjectileMetadataType(const NativeProjectileData&data)
 {
+ if(NativeSourceProjectilePhysicalMode41(data)&&data.kind==180&&FusionUsesSource41Plant(958))return PROJECTILE_SPIKE;
  if(NativeSourceProjectilePhysicalMode41(data)&&data.sourceShootByZombie41&&(data.kind==0||data.kind==1||data.kind==11||data.kind==15))return PROJECTILE_PEA;
  if(NativeSourceProjectilePhysicalMode41(data)&&SourceSetBulletChild41Payload(data.kind)){
   const auto shape=NativeSourceProjectileClass41Shape(data,-1,8);return NativeProjectileMetadataTypeRaw(shape);
@@ -897,6 +898,14 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData&data,Pr
  if(data.sourcePeaFumeBoosts41){auto base=data;base.damage=data.sourcePeaFumeBaseDamage41;base.sourcePeaFumeBoosts41=0;base.sourcePeaFumeBaseDamage41=0;return NativeProjectileMetadataValidCore(base,type,motion,star);}
  // This disjunction is a class-payload SHAPE schema. No projected report/way is
  // ever assigned to a live projectile, callback, source clock or wire record.
+ const auto accepts=[&](int report,uint8_t way,bool inheritedTorch){
+  const auto shape=NativeSourceProjectileClass41Shape(data,report,way,inheritedTorch);
+  const auto carrier=FusionStar269ProjectileClass(shape.kind)?(shape.specialType==6?MOTION_HOMING:MOTION_STAR):NativeProjectileMetadataMotion(shape);
+  return NativeProjectileMetadataValidClassSchema41(shape,type,carrier,star);
+ };
+ // Exact new NULL-owner/report927 and958 factory tuples need their ACTUAL
+ // report even when no captured-origin dictionary entry is involved.
+ for(uint8_t way:sourceBulletClass41WitnessWays)for(bool inheritedTorch:{true,false})if(accepts(data.sourceFromType41,way,inheritedTorch))return true;
  for(int report:SourceBulletClass41Reports(data.kind))for(uint8_t way:sourceBulletClass41WitnessWays)for(bool inheritedTorch:{true,false}){
   const auto shape=NativeSourceProjectileClass41Shape(data,report,way,inheritedTorch);
   // Factory Star carriers remain STAR/HOMING even when a witness way is a
