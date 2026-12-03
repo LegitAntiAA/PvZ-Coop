@@ -36,6 +36,10 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeKelpMine1232_41.h"
+#include "FusionSourceRandomRoster41.h"
+#include "FusionSourceRandomRoster41.h"
+#include "FusionNativeSeaPot1460_41.h"
 #include "FusionNativeHammer19_41.h"
 #include "FusionSourceZombieBossCategories41.h"
 #include "FusionSourceSquash41Rules.h"
@@ -490,6 +494,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceNightWalker41.inc"
 #include "FusionSourceSeaMine41.inc"
 #include "FusionSourcePeaMine1007_41.inc"
+#include "FusionSourceKelpMine1232_41.inc"
 #include "FusionSourcePotathisom41.inc"
 #include "FusionSourceDeathMine983_41.inc"
 #include "FusionSourceIceMine1401_41.inc"
@@ -523,6 +528,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(d->kind==1043)return InitializeDoomFume1043_41(p);
  if(d->kind==1353)return InitializePotatoSquashBody1353_41(p);
  if(d->kind==1426)return InitializeBloverMine1426_41(p);
+ if(d->kind==1232)return KelpMine1232Initialize41(p);
  if(d->kind==1007)return PeaMine1007Initialize41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Initialize(p);
  if(SourceTumble41Kind(d->kind))return InitializeNativeSourcePlantwalker41(p);
@@ -594,6 +600,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(d->kind==1043)return UpdateDoomFume1043_41(p);
  if(d->kind==1353)return UpdatePotatoSquashBody1353_41(p);
  if(d->kind==1426)return UpdateBloverMine1426_41(p);
+ if(d->kind==1232)return KelpMine1232Update41(p);
  if(d->kind==1007)return PeaMine1007Update41(p);
  if(SourceSeaMine41Kind(d->kind))return SeaMine41Update(p);
  if(d->kind==228)return UpdateNecroflame228_41(p);

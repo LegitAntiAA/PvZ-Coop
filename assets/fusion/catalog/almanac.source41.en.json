@@ -3157,6 +3157,14 @@
       "sourceFieldsSha256": "e5dced219b53ef14f3f4bee0901394f6c489c7cb5399960d3cb488c81ddead31"
     },
     {
+      "id": 1232,
+      "name": "Tangle Mine",
+      "introduce": "<align=left><color=black>Originally a naval mine tossed ashore by a powerful tsunami, this fella now lies half-buried in the soil. Though the kelp outside has withered, the explosives inside remain deadly.</color>",
+      "info": "Tangle Mine instantly kills any zombie that touches it, similar to Tangle Kelp.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> When armed, insta-kills the first approaching zombie and triggers a Potato Mine explosion dealing 600 damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Tangle Kelp > Potato Mine</color>\n",
+      "sourceFieldsSha256": "79837a5f00abd9e2b5bc7142a2c4498356634bf68db7cd5b9fbc106f3ce9e66b"
+    },
+    {
       "id": 1233,
       "name": "Kelp Mine",
       "info": "Tangle Mine explodes in an area after drowning a zombie.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Insta-kills the first approaching zombie and deals 600 damage to zombies in a 3×3 area.</color>",

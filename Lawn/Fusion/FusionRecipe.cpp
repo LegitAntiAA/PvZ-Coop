@@ -136,6 +136,7 @@ const FusionRecipe kRecipes[] =
     {4, 10, 1401}, // Fusion4.1 source acquisition
     {4, 11, 1364}, // Fusion4.1 source acquisition
     {4, 13, 1353}, // Fusion4.1 source acquisition
+    {4, 15, 1232}, // Fusion4.1 source acquisition
     {4, 16, 1163}, // PotatoMine + Jalapeno -> JalaMine
     {4, 18, 1421}, // Fusion4.1 source acquisition
     {4, 19, 1339}, // Fusion4.1 source acquisition

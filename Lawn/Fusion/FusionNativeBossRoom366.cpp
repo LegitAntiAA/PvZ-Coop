@@ -1,3 +1,4 @@
+#include "FusionNativeKelpMine1232_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
@@ -245,6 +246,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
  if(CrashedNativeSourceIceMine1401_41(p))return true;
  if(CrashedNativeSourceDeathMine983_41(p))return true;
  if(CrashedNativeSourcePotathisom41(p))return true;
+ if(CrashedNativeSourceKelpMine1232_41(p))return true;
  if(CrashedNativeSourcePeaMine1007_41(p))return true;
  if(CrashedNativeSourceSeaMine41(p))return true;
  d->crushFlags366|=1;

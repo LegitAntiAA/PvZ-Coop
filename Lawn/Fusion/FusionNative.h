@@ -19,6 +19,7 @@
 #include "FusionSourceCactus4_41Rules.h"
 #include "FusionSourceSea960_41Rules.h"
 #include "FusionSourcePeaMine1007State41.h"
+#include "FusionSourceKelpMine1232State41.h"
 #include "FusionSourceGrave41Rules.h"
 #include "FusionSourcePotatoPuff1170_41Rules.h"
 #include "FusionSourcePotatoSquashBody1353_41Rules.h"
@@ -332,6 +333,7 @@ struct NativePlantData
     bool sourceSnowBird4001Be41=false; // Actual Plant_snowBird.be +640.
     SourceSeaMine41State sourceSeaMine41;
     SourcePeaMine1007State41 sourcePeaMine1007_41;
+    SourceKelpMine1232State41 sourceKelpMine1232_41;
     SourcePotathisom41State sourcePotathisom41;
     float sourceGraveOffsetY41=0; // Actual Gravebuster root Transform displacement, source units/down.
     SourceWinterMelon957State sourceWinterMelon95741;
@@ -476,6 +478,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     }else if(!SourceJalaGatling312Fresh41(d.sourceJalaGatling312_41))return false;
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(!SourceSeaMine41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaMine41))return false;
+    if(!SourceKelpMine1232FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceKelpMine1232_41))return false;
     if(!SourcePeaMine1007FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaMine1007_41))return false;
     if(!SourcePotathisom41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotathisom41))return false;
     if(!SourceGrave41OffsetValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceGraveOffsetY41))return false;
@@ -515,7 +518,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!std::isfinite(d.sourceGatlingTimer41)||d.sourceGatlingTimer41<0||d.sourceGatlingTimer41>5||
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=985&&d.kind!=1407&&d.kind!=1271&&d.kind!=1423&&d.kind!=1432&&d.kind!=1471))&&d.sourceGatlingTimer41!=0))return false;
     if((d.sourceWaterSpeed4_41!=0&&d.sourceWaterSpeed4_41!=.5f)||
-       ((!FusionUsesSource41Plant(d.kind)||d.kind!=1238)&&d.sourceWaterSpeed4_41!=0))return false;
+       ((!FusionUsesSource41Plant(d.kind)||(d.kind!=1238&&d.kind!=1232))&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1157)return (d.batchMode==0||d.batchMode==2)&&d.batchBagCount<=11&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&SourceHypnoMagnet1157Attack41Valid(s,d.batchShotCount);
@@ -541,6 +544,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool walker=FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind)&&SourcePlantwalker41AttackValid(s,d.batchShotCount);
         const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
         const bool iceMine=FusionUsesSource41Plant(d.kind)&&d.kind==1401&&SourceIceMine1401AttackValid41(s,d.batchShotCount);
+        const bool kelpMine=FusionUsesSource41Plant(d.kind)&&d.kind==1232&&SourceKelpMine1232AttackValid41(s,d.batchShotCount);
         const bool deathMine=FusionUsesSource41Plant(d.kind)&&d.kind==983&&SourceDeathMine983AttackValid41(s,d.batchShotCount);
         const bool potathisom=FusionUsesSource41Plant(d.kind)&&d.kind==1364&&SourcePotathisom41AttackValid(s,d.batchShotCount);
         const bool coffee=FusionUsesSource41Plant(d.kind)&&d.kind==211&&SourceCoffee211AttackValid41(s,d.batchShotCount);
@@ -548,7 +552,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool lotusAloes=FusionUsesSource41Plant(d.kind)&&d.kind==1227&&SourceLotusAloes1227AttackValid41(s,d.batchShotCount);
         const bool potatoSquashBody=FusionUsesSource41Plant(d.kind)&&d.kind==1353&&SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
         const bool doomFume=FusionUsesSource41Plant(d.kind)&&d.kind==1043&&SourceDoomFume1043AttackValid41(s,d.batchShotCount);
-        if(!doomSea&&!jalaStar&&!ultimateChomper&&!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine&&!nightWalker&&!lotusAloes)return false;
+        if(!kelpMine&&!doomSea&&!jalaStar&&!ultimateChomper&&!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine&&!nightWalker&&!lotusAloes)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;

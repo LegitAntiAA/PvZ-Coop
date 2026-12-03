@@ -187,6 +187,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.secondaryEvents);
     }
     if(!SourcePeaMine1007FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePeaMine1007_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1232){auto&s=v.sourceKelpMine1232_41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.Bool(s.flashPlayed);io.Bool(s.grabbing);io.F32(s.grabSeconds);io.F32(s.grabX);io.F32(s.grabY);io.U8(s.grabRow);}
+    if(!SourceKelpMine1232FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceKelpMine1232_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1401){auto&s=v.sourcePotathisom41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.F32(s.flashInterval);io.F32(s.flashTime);}
     if(FusionUsesSource41Plant(v.kind)&&(v.kind==1364||v.kind==983)){
         auto&s=v.sourcePotathisom41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.F32(s.flashInterval);io.F32(s.flashTime);
@@ -375,7 +377,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.kind==1327)io.F32(v.sourcePumpkinSupplyTimer41);
     if(!SourcePumpkinSupplyTimer41Valid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePumpkinSupplyTimer41))io.valid=false;
     if(v.kind==967)io.F32(v.sourceHypnoPumpkinTimer41);
-    if(v.kind==1238)io.F32(v.sourceWaterSpeed4_41);
+    if(v.kind==1238||v.kind==1232)io.F32(v.sourceWaterSpeed4_41);
     if(v.kind==985||v.kind==1407||v.kind==1271||v.kind==1423||v.kind==1432||v.kind==1471)io.F32(v.sourceGatlingTimer41);
     if(v.kind==1271){io.F32(v.sourceSideOutgoing1271_41);io.F32(v.sourceSideFade1271_41);}
     if(!std::isfinite(v.sourceHypnoPumpkinTimer41)||v.sourceHypnoPumpkinTimer41<0||v.sourceHypnoPumpkinTimer41>15||
@@ -1074,6 +1076,14 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                !v.sourceAttack41.timeline.ready||!SourcePotathisom41AttackValid(v.sourceAttack41,v.batchShotCount)||
                v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||
                v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1)return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1232){
+            if(!v.sourceKelpMine1232_41.ready||!SourceKelpMine1232FieldsValid41(v.kind,true,v.sourceKelpMine1232_41)||
+               !v.sourceAttack41.timeline.ready||!SourceKelpMine1232AttackValid41(v.sourceAttack41,v.batchShotCount)||
+               (v.batchMode!=0&&v.batchMode!=20)||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||
+               bool(v.waterTargetId)!=bool(v.waterTargetToken)||v.shootSeconds!=-1||v.idleSeconds||
+               (bool(v.batchMode)!=v.sourceKelpMine1232_41.grabbing))return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1007){

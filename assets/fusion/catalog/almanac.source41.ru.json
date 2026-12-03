@@ -3157,6 +3157,15 @@
       "sourceFieldsSha256": "e5dced219b53ef14f3f4bee0901394f6c489c7cb5399960d3cb488c81ddead31"
     },
     {
+      "id": 1232,
+      "name": "Наземная мина-водоросль",
+      "introduce": "<align=left><color=black>Эта водоросль освоилась на суше и устроила засаду вместе с картофельной миной.</color>",
+      "info": "Захватывает первого подходящего зомби поблизости и уничтожает его через секунду.\n\n<color=black>Прочность: </color><color=#4B0082>300</color>\n<color=black>Особенности: </color><color=#4B0082>Наследует подготовку и контактный взрыв картофельной мины. После захвата урон окружающим зависит от уровня воды в клетке.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Tangle Kelp > Potato Mine</color>\n",
+      "sourceFieldsSha256": "79837a5f00abd9e2b5bc7142a2c4498356634bf68db7cd5b9fbc106f3ce9e66b",
+      "seedType": 1232
+    },
+    {
       "id": 1233,
       "name": "Водоросль-мина",
       "info": "Tangle Mine explodes in an area after drowning a zombie.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Insta-kills the first approaching zombie and deals 600 damage to zombies in a 3×3 area.</color>",

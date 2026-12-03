@@ -1,3 +1,4 @@
+#include "FusionNativeKelpMine1232_41.h"
 #include "FusionNativePotTail41.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
@@ -195,6 +196,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     RemoveNativeSourceBloverMine1426_41(plant); // Actual unconditional Must removes Event19 listener.
     NativeSourceDeathMine983Removing41(plant,sourceReason);
     NativeSourcePotatoPuff1170Removing41(plant,sourceReason);
+    RemoveNativeSourceKelpMine1232_41(plant);
     NativeSourcePeaMine1007Removing41(plant,sourceReason);
     NativeSourceGraveRemoving41(plant,sourceReason);
     NativeSourceCornUmbrellaRemoving41(plant);
