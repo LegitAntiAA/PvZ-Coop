@@ -2581,17 +2581,17 @@ bool NativeVisuals::GetWorldRemainderNodeActivity(const Projectile* p,const char
  return found->second->TryGetNodeActivity(node,active,nullptr,0);
 }
 bool EnsureNativeWorldRemainder269AuxVisual(Board* b,NativeWorldRemainder269Family family,uint8_t type,std::string* error)
-{auto* c=GetNativeContext(b);std::string failure;const bool okay=c&&c->visuals&&c->visuals->EnsureWorldRemainderAux(family,type,failure);
+{if(family==NativeWorldRemainder269Family::FireOcean41)return type==0;auto* c=GetNativeContext(b);std::string failure;const bool okay=c&&c->visuals&&c->visuals->EnsureWorldRemainderAux(family,type,failure);
  if(!okay)LawnNet::NetTrace("Fusion World269 AUX resource unavailable family=%d type=%u error=%s",int(family),type,failure.c_str());
  if(error)*error=failure;return okay;}
 bool DrawNativeWorldRemainder269Aux(Sexy::Graphics* g,Projectile* p)
-{const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->DrawWorldRemainderAux(g,p);}
+{if(const auto*s=GetNativeWorldRemainder269AuxState(p);s&&s->family==NativeWorldRemainder269Family::FireOcean41)return true;const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->DrawWorldRemainderAux(g,p);}
 bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetWorldRemainderNodePoint(p,node,x,y);}
 bool GetNativeSourceLittleCabbage41NodePoint(const Projectile* p,const char* node,float clipSeconds,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetSourceLittleCabbage41NodePoint(p,node,clipSeconds,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::SubMelon41||s->family==NativeWorldRemainder269Family::LittleSquash41||s->family==NativeWorldRemainder269Family::LoonNut41||s->family==NativeWorldRemainder269Family::FlyingDragon979_41||s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::FireOcean41)return 0;if(s->family==NativeWorldRemainder269Family::SubMelon41||s->family==NativeWorldRemainder269Family::LittleSquash41||s->family==NativeWorldRemainder269Family::LoonNut41||s->family==NativeWorldRemainder269Family::FlyingDragon979_41||s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {

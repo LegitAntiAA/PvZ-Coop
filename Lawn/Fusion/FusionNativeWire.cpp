@@ -612,6 +612,7 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
     {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::FireOcean41){auto&s=v.fireOcean41;io.Bool(s.ready);io.I32(s.damage);io.I32(s.report);io.F32(s.remaining);io.F32(s.soundRemaining);if(!SourceFireOcean41Valid(s))io.valid=false;}else if(!SourceFireOcean41Fresh(v.fireOcean41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::SubMelon41){io.I32(v.subMelon41.damage);io.Bool(v.subMelon41.doom);if(!SourceSubMelon41Valid(v.subMelon41))io.valid=false;}else if(!SourceSubMelon41Fresh(v.subMelon41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::LittleSquash41){
         auto&s=v.littleSquash41;io.I32(s.damage);io.U8(s.status);io.U8(s.crashes);io.F32(s.timer);auto&t=s.timeline;

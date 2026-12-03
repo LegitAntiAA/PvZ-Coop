@@ -1,4 +1,4 @@
-﻿#include "FusionWorldRemainder269Rules.h"
+#include "FusionWorldRemainder269Rules.h"
 #include "FusionNativeWorldRemainder269.h"
 #include <cmath>
 #include <limits>
@@ -42,6 +42,15 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
 {
     if(!s.instanceToken||s.ageTicks<0||s.nextShotAge<0||!std::isfinite(s.targetX)||!std::isfinite(s.targetY)||
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
+    if(s.family!=NativeWorldRemainder269Family::FireOcean41&&!SourceFireOcean41Fresh(s.fireOcean41))return false;
+    if(s.family==NativeWorldRemainder269Family::FireOcean41){
+        return SourceFireOcean41Valid(s.fireOcean41)&&!s.type&&!s.parent.id&&!s.parent.token&&!s.parentDamage&&!s.targetX&&!s.targetY&&
+          !s.nextShotAge&&!s.shots&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&
+          !s.sourceSniperMeteorite41&&s.sourceMeteoriteFromType41==-1&&SourceSubMelon41Fresh(s.subMelon41)&&SourceLittleSquash41Fresh(s.littleSquash41)&&SourceLoonNut41Fresh(s.loonNut41)&&
+          SourcePotatoSeed41Fresh(s.potatoSeed41)&&SourceFlyingDragon979Fresh41(s.flyingDragon979_41)&&SourceTentacle960_41Fresh(s.tentacle960_41)&&
+          SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41)&&
+          !s.squashResidue41.ready&&SourceSquashResidue41Valid(s.squashResidue41)&&SourceLittleCabbage41Fresh(s.littleCabbage41)&&SourcePortalCornHole41Fresh(s.portalCornHole41);
+    }
     if(s.family==NativeWorldRemainder269Family::SubMelon41){
         return FusionUsesSource41Plant(964)&&SourceSubMelon41Valid(s.subMelon41)&&SourceLittleSquash41Fresh(s.littleSquash41)&&!s.type&&!s.parent.id&&!s.parent.token&&!s.parentDamage&&
           !s.nextShotAge&&!s.shots&&!s.sun&&!s.impacted&&(s.ready||s.ageTicks<=1)&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&
