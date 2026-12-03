@@ -47,9 +47,9 @@ bool GraveGridAdvanceRise41(Board*b,uint32_t uid,size_t index)
  const auto kind=r.kind;const int row=g->mGridY;const float rootX=g->mPosX;
  g->mFusionGraveItem41.rises.erase(g->mFusionGraveItem41.rises.begin()+index);
  auto*c=GetNativeContext(b);if(c->adventureEnemyCount>0)--c->adventureEnemyCount;
- GraveGridWorldKey41 key(b);NativeSourceZombieSpawnRequest request;request.kind=kind;request.row=row;request.positioned=true;request.shadowX=rootX;
+ GraveGridWorldKey41 key(b);NativeSourceZombieSpawnRequest request;request.kind=kind;request.row=row;request.positioned=true;request.shadowX=rootX;if(NativeSourceHammer19_41World(b))request.fromWave=c->adventureScheduler.wave;
  auto*z=SpawnNativeSourceZombie(b,request);if(!key.Same())return true;if(!z)return false;
- float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;z->mPosX+=rootX-x;z->mX=int(z->mPosX);
+ float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;z->mPosX+=rootX-x;z->mX=int(z->mPosX);if(NativeSourceHammer19_41World(b))NativeSourceHammer19Born41(z);
  return true;
 }
 }
@@ -98,7 +98,7 @@ bool SummonNativeSourceGraveItem41(GridItem*g)
  if(g->mFusionGraveItem41.rises.size()>=256||!GraveGridPreviews41(b)||!GraveGridSpawnRoom41(b,1))return false;
  const auto*d=FindFusionCampaign41(GetNativeContext(b)->sourceCampaign41Key);if(!d)return false;
  // Ordinary initial0/2/4 draw occurs even when Star's roster overwrites it.
- const uint16_t normal[]={0,2,4};uint16_t kind=normal[BoardRandomInteger(b,0,3)];
+ const uint16_t normal[]={0,2,4},bungi[]={0,2,4,33,9,32};uint16_t kind=NativeSourceHammer19_41World(b)?bungi[BoardRandomInteger(b,0,6)]:normal[BoardRandomInteger(b,0,3)];
  if(d->key.mode==10){if(d->roster.empty())return false;kind=d->roster[BoardRandomInteger(b,0,int(d->roster.size()))];}
  NativeSourceZombieSpawnRequest request;request.kind=kind;request.row=g->mGridY;request.positioned=true;request.shadowX=g->mPosX;
  if(!CanSpawnNativeSourceZombie(b,request))return false;

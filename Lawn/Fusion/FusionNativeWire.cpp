@@ -957,7 +957,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for (const auto& record : frame.packets)
     {
         const auto& v = record.data;
-        const bool sourceCard=FusionUsesSource41Plant(v.kind)&&bankPolicy==FusionBankPolicy::Selected;
+        const bool sourceCard=FusionUsesSource41Plant(v.kind)&&bankPolicy!=FusionBankPolicy::SourceConveyor;
         if(!SourceCardCostFlags41Valid(v.sourceCardCostFlags41)||(!sourceCard&&v.sourceCardCostFlags41))return false;
         if ((bankPolicy==FusionBankPolicy::SourceConveyor?v.owner!=0xff:v.owner>=kFusionBankPlayers) || v.randomOrigin > 10 || !std::isfinite(v.rechargeSeconds)) return false;
         const auto selected = std::find_if(frame.selection.packets.begin(), frame.selection.packets.end(), [&](const auto& p) { return p.id == v.selectionId; });

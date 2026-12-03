@@ -13,7 +13,7 @@ constexpr size_t kFusionBankPlayers = 4;
 
 enum class FusionBankPhase : uint8_t { Closed, Choosing, Intro, Playing };
 // Derived by the authoritative descriptor, never inferred from wire fields.
-enum class FusionBankPolicy : uint8_t { Selected, SourceConveyor };
+enum class FusionBankPolicy : uint8_t { Selected, SourceConveyor, SourceHammer19 };
 
 // Supplied by the host's source unlock/scene/implemented-behavior policy.
 // No catalog-wide default pool and no client-supplied prices are accepted.
@@ -78,6 +78,7 @@ public:
     // Source-only normal, free, zero-CD eligibility; capacity is exactly13.
     // Skips Choosing and starts the existing native Intro barrier with no cards.
     bool OpenConveyor(uint32_t epoch, int difficulty, const std::vector<FusionBankEligibleCard>& eligible, uint8_t activeMask);
+    bool OpenHammer19(uint32_t epoch,int difficulty,const std::vector<FusionBankEligibleCard>&,uint8_t activeMask,size_t capacity=kFusionBankCapacity);
     bool AppendConveyor(uint32_t epoch, FusionPlantId kind, uint16_t* packetId = nullptr);
     // Call only after successful world placement, using the authenticated slot.
     bool ConsumeConveyor(uint32_t epoch, int slot, uint16_t packetId);

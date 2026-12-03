@@ -176,7 +176,7 @@ Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state
         float jitter=0;
         if(!Real(cb.random,.95f,1.05f,jitter))return Fail(state,Result::RandomFailed);
         const volatile float shortened=jitter*(state.preparedSource41?state.shortHold41:1.8f);
-        next.countdown=(std::min)(next.countdown,float(shortened));next.hold=0;
+        next.countdown=(std::min)(next.countdown,float(shortened));next.hold=0;events.shortenedWave=next.wave;
     }
     if(next.countdown>=0){Commit(state,next);return Result::Okay;}
     const int wave=next.wave+1;
@@ -194,6 +194,7 @@ Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state
     uint8_t used=0;
     for(size_t index=0;index<kinds.size();++index)
     {
+        if(state.preparedSource41&&state.sourceMode41==10&&state.level==19)break; // Board.HammerSummonZombie replaces BoardSpawner.SummonZombies; no unused row draw.
         if(index&&index%size_t(state.rows)==0)used=0;
         int row=0;
         do {if(!Integer(cb.random,0,state.rows,row))return Fail(state,Result::RandomFailed);}

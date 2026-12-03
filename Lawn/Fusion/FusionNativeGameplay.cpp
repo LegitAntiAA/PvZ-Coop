@@ -65,6 +65,7 @@
 #include "../CursorObject.h"
 #include "../Coin.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionNativeHammer19_41.h"
 #include "FusionCampaign272Rules.h"
 #include "../Plant.h"
 #include "../Projectile.h"
@@ -977,11 +978,13 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
     const auto*sourceDescriptor=context->adventure.enabled?FindFusionCampaign41(context->sourceCampaign41Key):nullptr;
     if(context->adventure.enabled&&!sourceDescriptor)return false;
     const bool npcCards22=context->adventure.enabled&&context->sourceCampaign41Key==FusionCampaign41Key{10,22};
+    const bool hammer19=context->adventure.enabled&&context->sourceCampaign41Key==FusionCampaign41Key{10,19};
     const bool conveyor=GetNativeBankPolicy308(board)==FusionBankPolicy::SourceConveyor;
     for (size_t index = 0; !conveyor&&index < FusionPlantCount(); ++index)
     {
         const auto* plant = FusionPlantAt(index);
         if (!plant || !IsNativeBasePlantKind(plant->id)) continue;
+        if(hammer19&&std::find(std::begin(sourceHammer19Cards41),std::end(sourceHammer19Cards41),plant->id)==std::end(sourceHammer19Cards41))continue;
         if(npcCards22&&std::find(std::begin(sourcePlantCards22_41),std::end(sourcePlantCards22_41),plant->id)==std::end(sourcePlantCards22_41))continue;
         const FusionPlantId kind = plant->id;
         if(context->adventure.enabled)
@@ -1006,7 +1009,7 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
         }
         for (bool extra : {false, true})
         {
-            if(npcCards22&&extra)continue;
+            if((npcCards22||hammer19)&&extra)continue;
             FusionBankEligibleCard card;
             // Use the source scene before the borrowed native layout is configured.
             // Ordinary Adventure has no shooting-board tag.
@@ -1024,6 +1027,7 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
         if(!context->selection.OpenConveyor(epoch,difficulty,context->eligible,activeMask))return false;
         context->selectionCommitted=true;
     }
+    else if(hammer19){if(!context->selection.OpenHammer19(epoch,difficulty,context->eligible,activeMask,kNativeFusionBankCapacity))return false;context->selectionCommitted=true;}
     else if (!context->selection.Open(epoch, difficulty, context->eligible, activeMask, kNativeFusionBankCapacity)) return false;
     if(npcCards22){
         // Exact four ordinary cards from NightSub4.InitCard, then the seven
@@ -1061,6 +1065,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
     if (!context || !Host(board) || command.epoch != context->epoch ||
         !Active(context->selection.State(), slot)) return false;
     if(command.action==FusionCommandKind::BossHammer366||command.action==FusionCommandKind::BossTrophy366)return HandleNativeBossRoom366Command(board,slot,command);
+    if(command.action==FusionCommandKind::SourceHammerHit19_41||command.action==FusionCommandKind::SourceHammerType19_41)return HandleNativeSourceHammer19Command41(board,slot,command);
     if(command.action==FusionCommandKind::SourceMissionSubmit41)return HandleNativeSourceStarMissionSubmit41(board);
     if(command.action==FusionCommandKind::SourceNpcCard22_41)return HandleNativeSourceNpcCardCommand22_41(board,slot,command);
     if(command.action==FusionCommandKind::AdventureRewardCollect)
@@ -1156,7 +1161,7 @@ bool ReconcileNativePlayers(Board* board, uint8_t activeMask)
         auto previous = context->selection;
         const bool reconciled = added ? context->selection.ReassignOwners(context->epoch,activeMask) :
             context->selection.ReconcilePlayers(context->epoch,activeMask);
-        if (!reconciled || !FusionSeedBank::ValidateSnapshot(context->selection.State(),context->eligible,kNativeFusionBankCapacity))
+        if (!reconciled || !FusionSeedBank::ValidateSnapshot(context->selection.State(),context->eligible,kNativeFusionBankCapacity,context->selection.Policy()))
         {
             context->selection = std::move(previous);
             return false;
@@ -1249,6 +1254,7 @@ void PruneNativeMetadata(Board* board)
     Prune(board->mZombies, context->butterZombies);
     Prune(board->mZombies, context->zombieActions);
     Prune(board->mZombies, context->sourceZombies);
+    for(auto it=context->sourceHammerDrop19_41.begin();it!=context->sourceHammerDrop19_41.end();)if(!board->mZombies.DataArrayTryToGet(*it))it=context->sourceHammerDrop19_41.erase(it);else ++it;
     for(auto it=context->sourceDeathPoints313.begin();it!=context->sourceDeathPoints313.end();)
         if(!board->mZombies.DataArrayTryToGet(*it))it=context->sourceDeathPoints313.erase(it);else ++it;
     Prune(board->mZombies, context->sourceZombieBirthOrdinals);

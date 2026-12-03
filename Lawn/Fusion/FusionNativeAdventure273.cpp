@@ -38,6 +38,15 @@
 #include "../Coin.h"
 #include "../GridItem.h"
 #include "FusionNativeGraveItem41.h"
+#include "FusionNativeHammer19_41.h"
+#include "FusionMiasmaCollision41.h"
+#include "FusionNativeSummonPlants269.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeCold.h"
+#include "FusionNativeFire.h"
+#include "FusionNativeUltimateSword24441.h"
+#include "../CursorObject.h"
+#include "../../Sexy.TodLib/Reanimator.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "../SeedPacket.h"
@@ -142,6 +151,7 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
 #include "FusionNativeSnowMap41.inc"
 #include "FusionNativeNpcCards22_41.inc"
 #include "FusionNativeGraveItem41.inc"
+#include "FusionNativeHammer19_41.inc"
 #include "FusionNativeCampaignRewards41.inc"
 bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&out)
 {
@@ -369,6 +379,7 @@ bool HandleNativeSourceAdventurePointer273(Board* b,int button,int x,int y)
 {
     if(!IsNativeSourceAdventure273(b)||!button||!Playing(b)||b->mTimeStopCounter>0)return false;
     if(HandleNativeSourceNpcCardPointer22_41(b,button,x,y))return true;
+    if(HandleNativeSourceHammer19Pointer41(b,button,x,y))return true;
     if(button<=0)return false;
     const auto&session=GetNativeContext(b)->adventure;const auto&run=session.run;
     if(session.sourceMode41==10&&FindSourceStarSubmit41(run.level)&&!session.sourceStarMission41.complete&&!session.sourceStarMission41.end&&

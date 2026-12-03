@@ -1,5 +1,6 @@
 #include "FusionNativeAdventureScheduler273.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionNativeHammer19_41.h"
 #include "FusionNativeGraveItem41.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionNativeLastPlants269.h"
@@ -112,6 +113,7 @@ bool Health(void* user,float& output)
 bool CanSpawn(void* user,std::span<const uint16_t> kinds)
 {
     auto& a=*static_cast<Adapter*>(user);auto* b=a.board;
+    if(NativeSourceHammer19_41World(b))return PreflightNativeSourceHammer19Wave41(b);
     if(!Current(b)||b->mApp->NetIsClient()||b->mPaused||b->mApp->mGameScene!=SCENE_PLAYING)
         return Reject(a,"Source scheduler cannot spawn outside its active host Board.");
     if(FusionCampaign342Rows(a.plan)==5)return CanAllocateNativeSourceZombieBatch280(b,kinds,a.error);
@@ -137,6 +139,7 @@ bool CanSpawn(void* user,std::span<const uint16_t> kinds)
 bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn> batch,float& output)
 {
     auto& a=*static_cast<Adapter*>(user);auto* b=a.board;
+    if(NativeSourceHammer19_41World(b)){output=0;return SpawnNativeSourceHammer19Wave41(b,wave);}
     // Source SetZombie sentinel9.9 => last cell's source X +2.6. Existing Board
     // cell spacing projects the recovered source1.35 world-unit column step.
     const float sourceRootX=float(b->GetCellCenterX(b->GetColumnCount()-1,0))+
@@ -197,12 +200,13 @@ bool NativeSourceCampaignLevelReady41(FusionCampaign41Key key,uint32_t cycle,std
  // Source19 Hammer/graves,22 plantingZombie,43 SeedRain and45 Indestructible/summon rules require their own controllers.
  // The other Night/Pool strategies use the genuine shared conveyor, column,
  // root-scale, source terrain and ordered ordinary placement receivers.
- if(!d||!((key.mode==8&&key.level>=10&&key.level<=18)||(key.mode==10&&key.level>=1&&key.level<=72&&key.level!=19&&key.level!=45))){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ if(!d||!((key.mode==8&&key.level>=10&&key.level<=18)||(key.mode==10&&key.level>=1&&key.level<=72&&key.level!=45))){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
  if(key==FusionCampaign41Key{10,43}&&!SourceSeedRain43PoolAdmitted41()){if(error)*error="Actual Source43 complete unfiltered seed pool has unavailable native bodies.";return false;}
  if(key.mode==8&&(GetNativeSeedForPlant(4000)==SEED_NONE||(key.level!=10&&GetNativeSeedForPlant(4001)==SEED_NONE))){if(error)*error="Actual NightSnow4000/4001 helper factory unavailable.";return false;}
  FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t>deps;
  if(!BuildFusionCampaign41SpawnPlan(key,cycle,plan,error,coop)||!Input41(plan,int(cycle),2,coop,input,error)||
     !Dependencies41(plan,input,deps,error,true))return false;
+ if(key==FusionCampaign41Key{10,19})for(auto kind:sourceHammer19Cards41)if(!FusionUsesSource41Plant(kind)||GetNativeSeedForPlant(kind)==SEED_NONE){if(error)*error="Actual Source19 fixed card body unavailable.";return false;}
  if(key==FusionCampaign41Key{10,22})for(auto kind:sourcePlantCards22_41)if(!FusionUsesSource41Plant(kind)||GetNativeSeedForPlant(kind)==SEED_NONE){if(error)*error="Source22 ordinary card body unavailable.";return false;}
  for(auto kind:d->conveyor)if(!FusionUsesSource41Plant(kind)||GetNativeSeedForPlant(kind)==SEED_NONE){if(error)*error="Source strategy conveyor factory is not admitted.";return false;}
  if(error)error->clear();return true;
@@ -248,6 +252,8 @@ Result UpdateNativeAdventureScheduler273(Board* board,FusionAdventureScheduler27
     FusionAdventureScheduler273Callbacks callbacks;
     callbacks.user=&adapter;callbacks.random=random;callbacks.health=Health;
     callbacks.canSpawn=CanSpawn;callbacks.spawn=Spawn;
-    return UpdateFusionAdventureScheduler273(state,effective,callbacks,events);
+    const auto result=UpdateFusionAdventureScheduler273(state,effective,callbacks,events);
+    if(result==Result::Okay&&NativeSourceHammer19_41World(board)&&events.shortenedWave>0&&events.shortenedWave%5==0&&!SupplyNativeSourceGraveItem41(board))return Result::SpawnFailed;
+    return result;
 }
 }

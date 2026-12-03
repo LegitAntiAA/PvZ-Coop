@@ -59,6 +59,7 @@ struct FusionAdventureScheduler273Events
     bool healthSampled=false,hugeWarning=false,firstWave=false,finalWave=false;
     int spawnedWave=0;
     uint32_t spawnedCount=0;
+    int shortenedWave=0; // Actual source early-health threshold seam, no clock/wire.
 };
 struct FusionAdventureScheduler273Health
 {

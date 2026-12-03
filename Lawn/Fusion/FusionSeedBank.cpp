@@ -1,4 +1,5 @@
 #include "FusionSeedBank.h"
+#include "FusionSourceHammer19Rules.h"
 #include "FusionConveyor305Rules.h"
 #include "FusionNativePlacement.h"
 #include "../Net/NetCommon.h"
@@ -197,6 +198,18 @@ bool FusionSeedBank::Open(uint32_t epoch, int difficulty, const std::vector<Fusi
     return true;
 }
 
+bool FusionSeedBank::OpenHammer19(uint32_t epoch,int difficulty,const std::vector<FusionBankEligibleCard>&eligible,uint8_t activeMask,size_t capacity)
+{
+ if(!epoch||epoch<=mState.epoch||difficulty<1||difficulty>10||!EligibleValid(eligible)||capacity<5||capacity>kFusionBankCapacity||eligible.size()!=4)return false;
+ FusionBankState next;next.epoch=epoch;next.revision=1;next.phase=FusionBankPhase::Intro;next.difficulty=uint8_t(difficulty);next.activeMask=activeMask;next.readyMask=activeMask;next.targetCount=5;
+ if(!Quotas(5,activeMask,next.quotas))return false;size_t index=0;
+ for(int slot=0;slot<int(kFusionBankPlayers);++slot)for(unsigned n=0;n<next.quotas[slot];++n){
+  const auto*card=Find(eligible,sourceHammer19Cards41[index++],false);if(!card)return false;FusionBankPacket packet;packet.id=uint16_t(next.nextPacketId++);packet.owner=uint8_t(slot);Resolve(packet,*card);next.packets.push_back(packet);
+ }
+ if(!ValidateSnapshot(next,eligible,capacity,FusionBankPolicy::SourceHammer19))return false;
+ mState=std::move(next);mEligible=eligible;mCapacity=capacity;mPolicy=FusionBankPolicy::SourceHammer19;return true;
+}
+
 bool FusionSeedBank::OpenConveyor(uint32_t epoch, int difficulty, const std::vector<FusionBankEligibleCard>& eligible, uint8_t activeMask)
 {
     if (!epoch || epoch <= mState.epoch || difficulty < 1 || difficulty > 10 || !ConveyorEligibleValid(eligible) ||
@@ -368,7 +381,7 @@ const FusionBankPacket* FusionSeedBank::PeekReadyPacket(uint32_t epoch, int slot
 
 bool FusionSeedBank::CommitPacketUse(uint32_t epoch, int slot, uint16_t packetId)
 {
-    if (mPolicy != FusionBankPolicy::Selected || !PeekReadyPacket(epoch, slot, packetId)) return false;
+    if (mPolicy == FusionBankPolicy::SourceConveyor || !PeekReadyPacket(epoch, slot, packetId)) return false;
     FusionBankState state = mState;
     for (auto& packet : state.packets) if (packet.id == packetId) packet.remainingRechargeSeconds = packet.rechargeSeconds;
     Commit(state);
@@ -439,7 +452,7 @@ bool FusionSeedBank::ReconcilePlayers(uint32_t epoch, uint8_t activeMask)
     {
         FusionSeedBank candidate = *this;
         if (!candidate.ReassignOwners(epoch, activeMask) ||
-            !ValidateSnapshot(candidate.mState, mEligible, mCapacity)) return false;
+            !ValidateSnapshot(candidate.mState, mEligible, mCapacity,mPolicy)) return false;
         std::swap(mState, candidate.mState);
         return true;
     }
@@ -473,7 +486,7 @@ bool FusionSeedBank::ReconcilePlayers(uint32_t epoch, uint8_t activeMask)
             state.packets.push_back(packet);
         }
     }
-    if (!ValidateSnapshot(state, mEligible, mCapacity)) return false;
+    if (!ValidateSnapshot(state, mEligible, mCapacity,mPolicy)) return false;
     Commit(state);
     return true;
 }
@@ -481,10 +494,12 @@ bool FusionSeedBank::ReconcilePlayers(uint32_t epoch, uint8_t activeMask)
 bool FusionSeedBank::ValidateSnapshot(const FusionBankState& state, const std::vector<FusionBankEligibleCard>& eligible, size_t capacity, FusionBankPolicy policy)
 {
     if (policy == FusionBankPolicy::SourceConveyor) return ConveyorSnapshotValid(state,eligible,capacity);
-    if (policy != FusionBankPolicy::Selected) return false;
+    const bool hammer=policy==FusionBankPolicy::SourceHammer19;
+    if (policy != FusionBankPolicy::Selected&&!hammer) return false;
+    if(hammer&&(eligible.size()!=4||state.targetCount!=5||state.packets.size()!=5||state.mysteryMask||state.nextPacketId!=6||state.phase==FusionBankPhase::Choosing))return false;
     if (!capacity || capacity > kFusionBankCapacity || !EligibleValid(eligible) || !state.epoch || !state.revision || state.difficulty < 1 || state.difficulty > 10 ||
         state.phase < FusionBankPhase::Choosing || state.phase > FusionBankPhase::Playing ||
-        state.targetCount != (std::min)(capacity, eligible.size()) || state.packets.size() > state.targetCount ||
+        state.targetCount != (hammer?size_t(5):(std::min)(capacity, eligible.size())) || state.packets.size() > state.targetCount ||
         (state.readyMask & ~state.activeMask) != 0 || (state.mysteryMask & ~state.activeMask) != 0 ||
         state.nextPacketId < 1 || state.nextPacketId > static_cast<uint32_t>((std::numeric_limits<uint16_t>::max)()) + 1) return false;
     std::array<uint8_t, kFusionBankPlayers> quotas{};
@@ -502,6 +517,7 @@ bool FusionSeedBank::ValidateSnapshot(const FusionBankState& state, const std::v
     for (size_t i = 0; i < state.packets.size(); ++i)
     {
         const auto& packet = state.packets[i];
+        if(hammer&&(packet.id!=i+1||packet.kind!=sourceHammer19Cards41[i]||packet.isExtra||packet.randomOrigin||packet.mysteryPending))return false;
         if (packet.conveyorUses || !packet.id || packet.id >= state.nextPacketId || !Active(state, packet.owner) ||
             (packet.randomOrigin != 0 && packet.randomOrigin != state.difficulty) ||
             !std::isfinite(packet.rechargeSeconds) || !std::isfinite(packet.remainingRechargeSeconds) ||
@@ -509,7 +525,7 @@ bool FusionSeedBank::ValidateSnapshot(const FusionBankState& state, const std::v
         for (size_t j = 0; j < i; ++j)
         {
             const auto& previous = state.packets[j];
-            if (packet.id == previous.id || (!packet.randomOrigin && !previous.randomOrigin && Identity(packet, previous))) return false;
+            if (packet.id == previous.id || (!hammer&&!packet.randomOrigin && !previous.randomOrigin && Identity(packet, previous))) return false;
         }
         const bool mystery = (state.mysteryMask & (1U << packet.owner)) != 0;
         if (state.phase != FusionBankPhase::Playing && (packet.mysteryPending != mystery || (packet.randomOrigin != 0) != mystery || packet.remainingRechargeSeconds != 0.0f)) return false;

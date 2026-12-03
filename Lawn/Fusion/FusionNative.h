@@ -1080,6 +1080,7 @@ struct NativeContext
     FusionAdventureScheduler273State adventureScheduler; // Host-private; never serialized.
     int adventureTick = -1;
     int adventureEnemyCount = 0;
+    std::unordered_set<uint32_t> sourceHammerDrop19_41; // Host-only actual baseDie DropItem once per full generation.
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
     SourceSnowMap41Host sourceSnowMap41; // Host-only actual SnowMap and NightSnow tasks; no client duplicate clocks.
     std::array<int8_t,4> sourceNpcCardCursor22_41{{-1,-1,-1,-1}}; // Viewer-local selected UI card; no actor reference or wire.

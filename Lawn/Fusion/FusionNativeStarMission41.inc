@@ -197,7 +197,7 @@ bool GetNativeSourceStarMissionResult41(const Board*b,int level,uint8_t result)
 }
 void DrawNativeSourceStarMission41(Board*b,Sexy::Graphics*g)
 {
- DrawNativeSourceNpcCards22_41(b,g);
+ DrawNativeSourceNpcCards22_41(b,g);DrawNativeSourceHammer19_41(b,g);
  if(!g||!StarMissionWorld41(b)||!Sexy::FONT_BRIANNETOD12||b->mApp->mGameScene!=SCENE_PLAYING)return;
  const auto&session=GetNativeContext(b)->adventure;const auto&m=session.sourceStarMission41;
  const auto key="fusion.star_mission_"+std::to_string(session.run.level);

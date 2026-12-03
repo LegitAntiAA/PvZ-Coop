@@ -14,6 +14,8 @@
 #include "FusionNativeQing208.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativeHammer19_41.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeProjection313.h"
 #include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeFlag41.h"
@@ -149,6 +151,7 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
  if(r.kind==255&&FusionUsesSource41Zombie(255)){FusionSourceDeathBudget319 extra;if(!PlanNativeTrain25541Death(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==68){FusionSourceDeathBudget319 extra;if(!PlanNativeChickenImp68Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==335&&!z->mMindControlled){const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;FusionSourceDeathBudget319 extra;extra.projectiles=int(s->ammo)*14;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
+ if(NativeSourceHammer19_41World(r.board)&&!z->mMindControlled){FusionSourceDeathBudget319 extra;extra.coins=3;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==63){FusionSourceDeathBudget319 extra;if(!PlanNativeGoldBungee63Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
   if(r.kind==98&&FusionUsesSource41Zombie(98)){FusionSourceDeathBudget319 extra;extra.coins=1;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==201||r.kind==209||r.kind==222){FusionSourceDeathBudget319 extra;if(!PlanNativeLate363Death(z,p.reason,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
@@ -234,7 +237,10 @@ bool AfterDeathEvent(const Ref& r)
  if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimateJalapenoZombieDeath41(z);
  if(first&&FusionUsesSource41Zombie(r.kind))if(auto* z=r.Get())NativeSourceUltimatePaper223Death41(z);
   if(first)if(auto* z=r.Get())NativeSourceDoomCorn1411ZombieEvent2(z);
+ auto*dropApp=r.board->mApp;const auto dropSerial=GetNativeContextLifetimeSerial41(r.board);
  if(auto* z=r.Get())NativeBatchZombieDying(z); // Source points BEFORE JalaedExplode/drop callbacks.
+ if(gLawnApp!=dropApp||dropApp->mBoard!=r.board||GetNativeContextLifetimeSerial41(r.board)!=dropSerial)return true;
+ if(auto* z=r.Get();z&&NativeSourceHammer19_41World(r.board)&&!ApplyNativeSourceHammer19Drop41(z))return false;
  return true;
 }
 bool Finish(const Ref& r,int reason)

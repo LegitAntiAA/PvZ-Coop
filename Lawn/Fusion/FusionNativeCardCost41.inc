@@ -8,7 +8,7 @@ bool NativeSourceCardUI41World(const Board*b)
 }
 bool InitializeNativeSourceBankCardCost41(Board*b,NativePacketData&data,const NativePacketData*previous)
 {
- if(!NativeSourceCardUI41World(b)||!FusionUsesSource41Plant(data.kind)||GetNativeBankPolicy308(b)!=FusionBankPolicy::Selected)return true;
+ if(!NativeSourceCardUI41World(b)||!FusionUsesSource41Plant(data.kind)||GetNativeBankPolicy308(b)==FusionBankPolicy::SourceConveyor)return true;
  if(previous&&previous->selectionId==data.selectionId&&previous->kind==data.kind&&previous->isExtra==data.isExtra&&previous->randomOrigin==data.randomOrigin){
   data.price=previous->price;data.rechargeSeconds=previous->rechargeSeconds;data.sourceCardCostFlags41=previous->sourceCardCostFlags41;return true;
  }

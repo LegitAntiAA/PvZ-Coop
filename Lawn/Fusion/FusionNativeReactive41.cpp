@@ -33,6 +33,7 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeHammer19_41.h"
 #include "FusionSourceZombieBossCategories41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNativeEquipment.h"

@@ -5,6 +5,7 @@ bool Grave41Alive(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&SourceGrave41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)&&!p->mDead&&!(d->crushFlags366&2);}
 bool Grave41Finish(Plant*p)
 {
+ bool handled=false;if(!FinishNativeSourceHammer19Gravebuster41(p,handled))return false;if(handled)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
  auto*grave=p->mBoard->GetGraveStoneAt(p->mPlantCol,p->mRow);
  if(!grave){float x=0,y=0;if(!CanCreateNativeDroppedCard269(key.board,key.kind,0)||!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;

@@ -19,6 +19,7 @@ inline FusionBankPolicy FusionAdventureBankPolicy308(const FusionAdventureSessio
 {
     if (adventure.enabled && FusionAdventureSessionValid273(adventure))
     {
+        if(adventure.sourceMode41==10&&adventure.run.level==19)return FusionBankPolicy::SourceHammer19;
         FusionCampaign41Settings settings;
         if(FusionCampaign41InitialSettings({adventure.sourceMode41,adventure.run.level},settings)&&
            FusionCampaign41HasTag(settings,FusionCampaign41Field::isConvey))return FusionBankPolicy::SourceConveyor;

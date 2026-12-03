@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionAdventureProgress273.h"
+#include "FusionSourceHammer19Rules.h"
 #include "FusionSourceNpcCards22Rules.h"
 #include <cstdint>
 
@@ -20,6 +21,7 @@ struct FusionAdventureSession273
     bool hugeWarning=false,schedulerFailed=false;
     uint8_t sourceMode41=0; // Actual source0/8/10 key; mode0 native/classic progress is not reused.
     SourceStarMission41View sourceStarMission41;
+    uint8_t sourceHammerEffect19_41=0;
     SourceNpcCards22View41 sourceNpcCards22_41;
 };
 bool FusionAdventureSessionValid273(const FusionAdventureSession273&);
