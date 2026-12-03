@@ -1325,6 +1325,14 @@
       "sourceFieldsSha256": "b89d4dc6b50cf9c16f34e739a4bab0a796ec23cdd01431138013efd0faa42267"
     },
     {
+      "id": 958,
+      "name": "Prometheus Liontail",
+      "introduce": "<align=left><color=black>The river is her carefully arranged stage, each ripple a string on her instrument. When zombies wade into the water, Prometheus Liontail begins her performance, fireballs as prelude, heatbeams as climax, and ashes as the finale, composing a requiem for her foes.</color>",
+      "info": "Prometheus Liontail shoots homing fireballs accross the lawn and can blast zombies to ash with heatbeams!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable (River Route)</color>\n<color=black>Damage: </color><color=#8B0000>300×2/0.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks home in on targets across the screen and prioritize flying zombies.\n<color=black>•</color> Attacks inflict Enflamed and then cause single-target knockback and explosive cherry explosions.\n<color=black>•</color> Gains 1 energy stack per round of attack. Gains 60 HP and 60 energy stacks when affected by Jalapeno or Cherry Bomb.\n<color=black>•</color> At 240 energy, consumes all energy to fire piercing heatbeams at ±15° that deal damage every 0.15s, each hit applying the same effects as her homing shots but with 6× damage and half knockback. Lasts 3s; cannot gain energy during this time.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Heatbeam damage frequency ×2\n2. Regular shots' damage ×3</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pepper Popper > Flame Cattail</color>\n",
+      "sourceFieldsSha256": "83b9e036c22547a979502bc0cb2eacd84553a1cba1963341bf59a15d5ad45d99"
+    },
+    {
       "id": 959,
       "name": "Big Bang Cherry",
       "introduce": "<align=left><color=black>The quarrel between two hot-tempered cherries finally ended with theoretical advancements. The brothers agreed that \"annihilation\" was the most fitting term. \"What an explosive annihilation…\" \"No, it's not supposed to be an explosion but an expansion!\" Oh well, the argument started again.</color>",

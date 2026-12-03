@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeApple223_41.h"
 #include "FusionSourceSetPlant41Data.h"
 #include "FusionNativeEquipment.h"

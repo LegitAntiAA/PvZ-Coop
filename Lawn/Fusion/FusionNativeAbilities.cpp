@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeDiamondImitater227_41.h"
 #include "FusionNativeApple223_41.h"
 #include "FusionNativeUltimateFume904_41.h"
@@ -142,6 +143,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
     if(IsNativeSourceUltimateTorch41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateTorch41(plant))plant->Die(255);return;}
     if(IsNativeSourcePudding218_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePudding218_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceUltimateCattail958_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCattail958_41(plant))plant->Die(255);return;}
     if(IsNativeSourceApple223_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceApple223_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateFume904_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateFume904_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateGloom910_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateGloom910_41(plant))plant->Die(255);return;}

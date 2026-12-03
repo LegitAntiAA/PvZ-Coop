@@ -821,6 +821,7 @@ const FusionRecipe kRecipes[] =
     {991, 32, 940}, // Fusion4.1 source acquisition
     {992, 11, 995}, // Fusion4.1 source acquisition
     {995, 10, 992}, // Fusion4.1 source acquisition
+    {996, 1067, 958}, // Fusion4.1 source acquisition
     {999, 22, 5000}, // Fusion4.1 source acquisition
     {1001, 0, 1008}, // Cherryshooter + Peashooter -> DoubleCherry
     {1001, 2, 1005}, // Cherryshooter + CherryBomb -> SuperCherryShooter
@@ -914,6 +915,7 @@ const FusionRecipe kRecipes[] =
     {1067, 16, 1069}, // CattailPlant + Jalapeno -> FireCattail
     {1067, 248, 926}, // CattailPlant + Squalour -> CattailLour
     {1067, 1109, 1478}, // Fusion4.1 source acquisition
+    {1069, 1179, 958}, // Fusion4.1 source acquisition
     {1070, 10, 1072}, // GloomShroom + IceShroom -> IceGloom
     {1070, 16, 1071}, // GloomShroom + Jalapeno -> FireGloom
     {1070, 1168, 1484}, // Fusion4.1 source acquisition

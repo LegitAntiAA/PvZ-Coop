@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeTravelPlantActions369.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
@@ -583,7 +584,8 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
         if(!area.Same())return true;
         for(auto key:area.plants){
             if(!area.Same())return true;auto*p=ResolveNativeAttributePlant41(key);if(!p)continue;
-            if(key.kind==996)(void)ChargeNativeSourceFireSea996_41(p,60);
+            if(key.kind==958)(void)ChargeNativeSourceUltimateCattail958_41(p,60);
+            else if(key.kind==996)(void)ChargeNativeSourceFireSea996_41(p,60);
             else if(key.kind==1243)(void)ApplyNativeSourceCherryPotRecovery41(p,false);
             else if(key.kind==5005)(void)ApplyNativeSourceDragonPotRecovery41(p,false);
             else {

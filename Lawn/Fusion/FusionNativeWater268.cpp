@@ -1,3 +1,8 @@
+#include "FusionSourceRay41Rules.h"
+#include "FusionNativeSummonPlants269.h"
+#include "FusionNativeFireActionBatch.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeKelpRemainder41.h"
 #include "FusionSourcePlantDamageAlias41.h"
@@ -82,7 +87,7 @@ bool Host(const Plant* p)
 // Kept in Water268 so legacy homing/star callers retain their existing path.
 bool Outside(const Projectile* p);
 bool SourceTrack41(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);if(d&&SourceCactusSquashSpike41(*d))return true;if(d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
+{const auto* d=GetNativeProjectileData(p);if(d&&NativeSourceUltimateCattail958ProjectileTuple41(*d))return true;if(d&&SourceCactusSquashSpike41(*d))return true;if(d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
   ((d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0||
    SourceUltimateCactus4Kind41(uint16_t(d->sourceFromType41))&&d->sourceMovingWay41==5&&d->specialType==7))return true;return d&&d->sourceRevision41&&
  (d->kind==34||d->kind==198||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
@@ -168,6 +173,7 @@ struct SourceTrackKey41 {
  bool Same()const{return app&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;}
  Projectile* P(bool dead=false)const{if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&(dead||!p->mDead)&&p->mNetId==id&&GetNativeProjectileData(p)?p:nullptr;}
 };
+#include "FusionSourceUltimateCattail180Projectiles41.inc"
 #include "FusionSourceCactusSuperProjectiles41.inc"
 #include "FusionSourceCactus4Projectiles41.inc"
 bool SourceTrackImpact41(Projectile* p,Zombie* z)
@@ -176,6 +182,7 @@ bool SourceTrackImpact41(Projectile* p,Zombie* z)
  if(Cactus4ProjectileHit41(p,z))return true;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  if(z&&!SourceTrackCanHit41(p,z))return true;
+ if(UltimateCattail180Hit41(p,z))return true;
  const auto data=*GetNativeProjectileData(p);if(data.hitLatched)return true;
  for(uint16_t s:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(p->mApp,s))return true;
  SourceTrackKey41 key(p);
@@ -836,8 +843,8 @@ void NativeWater268PlantRemoving(Plant* p,int reason)
     if(KelpImplemented(k)&&k!=1049)KillCapture(p);
     // Jalakelp overrides DieEvent without calling Tanglekelp.DieEvent.
     if(k==1049)ApplyNativeBatchFireRow(p->mBoard,p->mRow,1800,false);
-    if((IsFusionWater268HomingPlant(k)||(k==1478&&FusionUsesSource41Plant(k)))&&
-       (reason==0||((SourceCattail41(p)||k==1478)&&reason==7)))
+    if((IsFusionWater268HomingPlant(k)||((k==1478||k==958)&&FusionUsesSource41Plant(k)))&&
+       (reason==0||((SourceCattail41(p)||k==1478||k==958)&&reason==7)))
     {
         PlantsOnLawn layers{};p->mBoard->GetPlantsOnLawn(p->mPlantCol,p->mRow,&layers);
         if(layers.mPumpkinPlant&&!layers.mPumpkinPlant->mDead)
@@ -1216,4 +1223,5 @@ bool ApplyNativeWater268ProjectileImpact(Projectile* p,Zombie* z)
     else p->Die(); // Cactus.SetPenetrationTime=0: first sky/track hit retires it.
     return true;
 }
+#include "FusionSourceUltimateCattail958_41.inc"
 }
