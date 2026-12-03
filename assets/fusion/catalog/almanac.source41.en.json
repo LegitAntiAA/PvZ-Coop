@@ -1165,6 +1165,14 @@
       "sourceFieldsSha256": "705dd5e75589afb8029c6abf39d271e338eafaa4d16f283167cc827aae61a7c5"
     },
     {
+      "id": 950,
+      "name": "Radiant Pad",
+      "introduce": "<align=left><color=black>Her devotion to the Sun God flows louder than a raging river. Radiant Pad was eventually dismissed from the Sun Guard for being way too noisy—but that hasn’t stopped her from preaching His glory to every creature beneath the waves. So deep in her zeal, she hasn’t noticed one thing: she’s been blocking all the sunlight from reaching the lakebed.</color>",
+      "info": "Radiant Pad can quickly produce copious amounts of Sun and Coins, especially when you're running low!\n\n<color=#4A2900>Usage Condition: Odyssey Mode with Radiant Pot</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Produces 50 Sun and 300 Coins every n=(Current Sun/1000) Seconds, where 3 ≤ n ≤ 15.\n<color=black>•</color> Inherits Golden Pot's Ultimate-syncing ability.</color>\n<color=black>Odyssey Modifiers:</color>\n2. Coins exceeding the maximum amount will be converted into Sun at a rate of 2:1</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Shovel</color>\n",
+      "sourceFieldsSha256": "12a5531710687d8265b79549c5ecd4a8a245588aeac90a3d26372424a264440a"
+    },
+    {
       "id": 952,
       "name": "Litter-pult",
       "introduce": "<align=left><color=black>\"Big brother, big sister, am I not cute?\" Litter-pult winks at every passerby. \"Buy a garlic, please.\" He works hard at his sales pitch. Why would such a small child be out selling garlic? \"Grandpa's movies are too boring, and our house is so full of garlic we can't even store it anymore,\" he explains.</color>",

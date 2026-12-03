@@ -1376,6 +1376,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&v.kind==978){
             if(v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||!SourceShooterParent41Fresh(v.sourceAttack41.parent)||v.batchShotCount||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.damageStage||v.waterTargetId||v.waterTargetToken)return false;continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==950){if(!v.sourceProducer41.ready||v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchMode>1||v.batchBagCount!=65535||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceProducer41Kind(v.kind)){
             if(!v.sourceProducer41.ready||v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;
         }

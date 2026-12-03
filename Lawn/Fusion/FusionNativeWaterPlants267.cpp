@@ -1,3 +1,4 @@
+#include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionPlantTags41.h"
@@ -55,7 +56,20 @@ bool CreateNativeBrownLily41(Board* b,int col,int row)
 namespace {
 bool UpdateSourceLily41(Plant* p)
 {
- auto* d=GetNativePlantData(p);const bool brown=d->batchBagCount==11;bool cover=brown;
+ auto* d=GetNativePlantData(p);
+ if(d->kind==950){
+  // SolarPad overrides MixUpdate: only the serialized colliders change. The
+  // original flying-category predicate and each prefab isLily bool are distinct.
+  bool covered=false;Plant*other=nullptr;
+  while(p->mBoard->IteratePlants(other)){const auto*od=GetNativePlantData(other);
+   if(!od||other==p||other->mDead||!other->mIsOnBoard||other->mRow!=p->mRow)continue;
+   if(other->mPlantCol==p->mPlantCol&&!SourcePot41FlyingType(od->kind)&&!SourcePot41SerializedIsLily(od->kind)){covered=true;break;}
+   if(other->mPlantCol+1==p->mPlantCol){uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(other,tags))return false;
+    if(tags&Source41Generated::Tag41_doubleBoxPlant){covered=true;break;}}
+  }
+  d->batchMode=covered?1:0;return true;
+ }
+ const bool brown=d->batchBagCount==11;bool cover=brown;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  std::vector<NativePlant41Key> destroy;Plant* other=nullptr;
  while(p->mBoard->IteratePlants(other))
@@ -89,6 +103,7 @@ bool UpdateSourceLily41(Plant* p)
 
 bool SetNativeLilyType267(Plant* p,uint16_t kind)
 {
+    if(Current(p)&&GetNativePlantData(p)->kind==950)return kind==65535;
     if(!Host(p)||(kind!=65535&&!(FusionUsesSource41Plant(GetNativePlantData(p)->kind)?SourceLily41CanMimic(kind):FusionLily267CanMimic(kind))))return false;
     if(NativeBrownLily41(p)&&kind!=11)return false;
     if(FusionUsesSource41Plant(GetNativePlantData(p)->kind)&&kind==11&&GetNativePlantData(p)->batchBagCount!=11){GetNativePlantData(p)->pendingProductionTicks=9000;GetNativePlantData(p)->batchMode=1;p->mLaunchCounter=100;}

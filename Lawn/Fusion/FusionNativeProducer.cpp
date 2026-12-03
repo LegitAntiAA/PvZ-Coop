@@ -1,3 +1,4 @@
+#include "FusionNativeWaterPlants267.h"
 #include "FusionNativePotTail41.h"
 #include "FusionNativeLittleSquash41.h"
 #include "FusionNativeDroppedCards269.h"
@@ -542,6 +543,12 @@ bool ApplyNativeSourceProducerCallback41(Plant* p)
     if(kind==230||kind==231||kind==232||kind==210||kind==1245||kind==1246||kind==1248||kind==1304||kind==1325||kind==1326||kind==974)
         LawnNet::NetPlaySourceSound284(p->mApp,static_cast<uint16_t>(RandRangeInt(3,4)),.3f,1.f);
     else if(kind==1446||kind==1447)LawnNet::NetPlaySourceSound284(p->mApp,97,.5f,1.f);
+    if(kind==950){
+        // Actual SetCoin(col,row,35), SetCoin(...0), SetCoin(...0), in that order.
+        if(!EmitNativeMoneyItem(p->mBoard,float(p->mX+20),float(p->mY+20),35))return false;
+        if(!(p=key.Resolve()))return true;if(!SourceProducerSun41(p,0))return false;
+        if(!(p=key.Resolve()))return true;return SourceProducerSun41(p,0);
+    }
     if(kind==1324){
         LawnNet::NetPlaySourceSound284(p->mApp,static_cast<uint16_t>(RandRangeInt(3,4)),.3f,1.f);
         if(!SourceProducerSun41(p,0))return false;if(!(p=key.Resolve()))return true;
@@ -662,6 +669,7 @@ bool StartNativeSourceSunRepair41(Plant* p)
     s->repairJobs.push_back(std::move(job));
     StepSourceRepairJob41(key,s->repairJobs.size()-1,true);return true;
 }
+#include "FusionSourceSolarPad950_41.inc"
 bool UpdateNativeSourceProducer41(Plant* p)
 {
     auto*s=EditNativeSourceProducer41(p);if(!s)return false;
@@ -669,6 +677,7 @@ bool UpdateNativeSourceProducer41(Plant* p)
     if(!s->ready||p->mApp->mGameScene!=SCENE_PLAYING||!NativeSourceProducer41WorldSupported(p->mBoard)||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||
        !CanApplyNativeFusionGameplay(p->mBoard)||p->mDead||p->mSquished||!p->mIsOnBoard)return true;
     const ProducerPlant41 key(p);const uint16_t kind=key.kind;
+    if(kind==950)return SolarPad950Update41(p);
     if(kind==974)
     {
         const size_t jobs=s->repairJobs.size();
@@ -716,7 +725,7 @@ bool UpdateNativeSourceProducer41(Plant* p)
 bool TryActivateNativeSourceProducer41(Plant* p)
 {
     auto*d=GetNativePlantData(p);auto*s=EditNativeSourceProducer41(p);
-    if(!d||!s||!s->ready||!NativeSourceProducer41WorldSupported(p->mBoard)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused||!NativeSourcePlantFlashSkillReady41(p))return false;
+    if(!d||!s||d->kind==950||!s->ready||!NativeSourceProducer41WorldSupported(p->mBoard)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused||!NativeSourcePlantFlashSkillReady41(p))return false;
     if(d->kind==304)
     {
         const ProducerPlant41 key(p);float x=0,y=0;
@@ -872,6 +881,11 @@ void NativeSourceFireFly41Dying(Zombie*z)
 void NativeSourceProducer41PlantRemoving(Plant*p,int reason)
 {
     const auto*d=GetNativePlantData(p);
+    if(p&&d&&d->kind==950&&FusionUsesSource41Plant(950)&&reason==7&&!p->mDead&&!p->mNetGhost&&!p->mApp->NetIsClient()&&NativeSourceProducer41WorldSupported(p->mBoard)){
+        float x=0,y=0;if(GetNativeSourcePlantNodePoint(p,"",x,y)&&CanCreateNativeDroppedCard269(p->mBoard,936,0))
+            (void)CreateNativeDroppedCard269(p->mBoard,936,0,x,y,true);
+        return;
+    }
     if(p&&d&&d->kind==1326&&FusionUsesSource41Plant(1326)&&reason!=255&&!p->mDead&&!p->mNetGhost&&!p->mApp->NetIsClient()&&NativeSourceProducer41WorldSupported(p->mBoard))
     {
         int raw=0;float x=0,y=0;

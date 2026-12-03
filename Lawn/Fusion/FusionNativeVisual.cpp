@@ -382,6 +382,7 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{950,"plant-source41-950","portrait-source41-950"},
 PlantPackage{1409,"plant-source41-1409","portrait-source41-1409"},
 PlantPackage{302,"plant-source41-302","portrait-source41-302"},
 PlantPackage{955,"plant-source41-955","portrait-source41-955"},
@@ -1814,7 +1815,7 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
     if (!std::isfinite(visual->shadowX) || !std::isfinite(visual->shadowY)) throw std::runtime_error("nonfinite native Fusion ground anchor");
     // The real Plant supplies the normal native shadow, once.
     visual->options.hiddenNodePaths.push_back(shadow.at("path").get<std::string>());
-    if(FusionLily267PlantKind(package.kind)&&FusionUsesSource41Plant(package.kind))
+    if(package.kind!=950&&FusionLily267PlantKind(package.kind)&&FusionUsesSource41Plant(package.kind))
         for(const auto& variant:{std::pair<uint16_t,const char*>{1,"Sun"},{3,"Wallnut"},{7,"Fume"},{11,"DoomShroom"},{13,"Squash"},{14,"Three"},{16,"Jalapeno"},{18,"TorchWood"}})
         {
             const auto path="Resources/Plants/LilyPad/Lily_"+std::string(variant.second)+".asset";
@@ -2950,6 +2951,9 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
             if(!LawnNet::NetSourceSound284Ready(mImpl->app,145))throw std::runtime_error("Source CabbageCannon sound unavailable");
         if(needs.plants.contains(1409)&&FusionUsesSource41Plant(1409)){
             if(!EnsureProjectile(101,error)||!EnsureProjectile(224,error)||!LawnNet::NetSourceSound284Ready(mImpl->app,3)||!LawnNet::NetSourceSound284Ready(mImpl->app,4))throw std::runtime_error("Source ThornsAloes resources unavailable");
+        }
+        if(needs.plants.contains(950)&&FusionUsesSource41Plant(950)){
+            if(!EnsureNativePlantVisuals(mImpl->app->mBoard,936,&error))throw std::runtime_error("Source SolarPad card936 resource unavailable");
         }
         if(needs.plants.contains(934)||needs.plants.contains(955)||needs.plants.contains(302)){
             for(uint8_t type=0;type<3;++type)if(!EnsureNativeWorldRemainder269Assets(mImpl->app->mBoard,NativeWorldRemainder269Family::SolarLunar41,type))throw std::runtime_error("Source Solar/Lunar AUX unavailable");

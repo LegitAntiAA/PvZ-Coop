@@ -17,6 +17,7 @@ bool TryAdvanceFusionPeaSunSource41Shot(uint32_t previous, uint32_t& next, int& 
 namespace
 {
 constexpr FusionProducerProfile sourceProducer41Profiles[]={
+    {950,15,2,FusionProducerGate::AnimatorSpeed},
     {936,15,1,FusionProducerGate::GameRunning,FusionProducerMode::MoneyPot},
     {1324,15,1,FusionProducerGate::AnimatorSpeed},
     {210,20,2,FusionProducerGate::AnimatorSpeed},
@@ -195,6 +196,7 @@ bool SourceProducer41StateValid(uint16_t kind,const SourceProducer41State& s)
     if(!s.ready)return s.remaining==0&&s.interval==0&&s.pending== -1&&s.changeRemaining==0&&!s.stage&&s.repairJobs.empty();
     if(!SourceProducer41Kind(kind)||!std::isfinite(s.remaining)||!std::isfinite(s.interval)||!std::isfinite(s.pending)||
        !std::isfinite(s.changeRemaining)||s.remaining<0||s.remaining>53||s.interval<=0||s.interval>50||s.pending< -1||s.pending>.5f||s.changeRemaining<0||s.changeRemaining>150)return false;
+    if(kind==950&&s.remaining>16.5f)return false;
     if(kind!=974&&!s.repairJobs.empty())return false;
     if(s.repairJobs.size()>65535)return false;
     for(const auto& job:s.repairJobs)

@@ -184,7 +184,11 @@ void NativePlantInitializedController41(Plant* plant)
         return;
     }
     if(FusionUsesSource41Plant(data->kind)&&SourceProducer41Kind(data->kind)){
-        if(data->kind==1324)InitializeNativeDefender(plant);
+        if(data->kind==950){
+            if(!InitializeNativeWater267(plant)&&!plant->mNetGhost&&!plant->mApp->NetIsClient()){plant->Die(255);return;}
+            if(!plant->mNetGhost&&!plant->mApp->NetIsClient()){data->animationSpeed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);}
+        }
+        else if(data->kind==1324)InitializeNativeDefender(plant);
         else if(data->kind==974)InitializeNativeEquipmentPlant(plant);
         else if(!plant->mNetGhost&&!plant->mApp->NetIsClient())data->animationSpeed=RandRangeFloat(.9f,1.1f);
         if(!InitializeNativeSourceProducer41(plant)&&!plant->mNetGhost&&!plant->mApp->NetIsClient())plant->Die(255);
