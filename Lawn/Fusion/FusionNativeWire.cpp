@@ -336,6 +336,7 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
       io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U16(events);
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);layer.events=events;}
     }
+    if(v.kind==910&&FusionUsesSource41Plant(910)){io.F32(v.sourceGloomRange910_41);}else if(v.sourceGloomRange910_41)io.valid=false;
     if(v.kind==311&&FusionUsesSource41Plant(311)){
       auto&layer=v.sourceHolyStar311Skill41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
       io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(layer.events);
@@ -1571,6 +1572,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                 (v.shootSeconds>=0&&v.shootSeconds>=FusionShooterMaximumDuration(v.kind,v.animationSpeed)))return false;
             continue;
         }
+        if(v.kind==910&&FusionUsesSource41Plant(910)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(v.kind==910||v.kind==930||(v.kind==972&&FusionUsesSource41Plant(972)))
         {
             if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchMode||
@@ -1642,7 +1644,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             const auto state=std::find_if(frame.star269Plants.begin(),frame.star269Plants.end(),[&](const auto& p){return p.id==record.id;});
             if(state==frame.star269Plants.end()||state->data.attracting!=(record.data.batchMode==1))return false;
         }
-        if((record.data.kind==910||record.data.kind==930)&&
+        if(((record.data.kind==910&&!FusionUsesSource41Plant(910))||record.data.kind==930)&&
             std::none_of(frame.doom269Plants.begin(),frame.doom269Plants.end(),[&](const auto& p){return p.id==record.id;}))return false;
     }
     for(const auto& identity:frame.zombieIdentities)

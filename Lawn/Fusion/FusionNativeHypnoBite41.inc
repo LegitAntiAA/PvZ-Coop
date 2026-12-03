@@ -1,3 +1,4 @@
+void ResumeNativeSourceUltimateGloom910_41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceHolyStar311Award41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceGoldTorch932Row41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceThreePeaterLeafExtra41(Board*,const SourceDelayedAction41&);
@@ -211,7 +212,8 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         auto action=context->sourceDelayedActions41[index];
         if(action.initialNativeTick==board->mMainCounter)continue;
         if(action.epoch!=world.epoch||!SourceDelayedAction41Valid(action)){context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);continue;}
-        if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41){
+        if(action.kind==SourceDelayedAction41Kind::UltimateGloomSpores910_41){if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<50u)continue;action.remaining=0;}
+        else if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<20u)continue;action.remaining=0;
         }else if(action.kind==SourceDelayedAction41Kind::GoldThreeTorch932Row41){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<50u)continue;action.remaining=0;
@@ -248,7 +250,8 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        if(action.kind==SourceDelayedAction41Kind::HolyStar311Award41)ResumeNativeSourceHolyStar311Award41(board,action);
+        if(action.kind==SourceDelayedAction41Kind::UltimateGloomSpores910_41)ResumeNativeSourceUltimateGloom910_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::HolyStar311Award41)ResumeNativeSourceHolyStar311Award41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::GoldThreeTorch932Row41)ResumeNativeSourceGoldTorch932Row41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41)ResumeNativeSourceThreePeaterLeafExtra41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::CornFume991Spring41)ResumeNativeSourceMagma991_41(board,action);

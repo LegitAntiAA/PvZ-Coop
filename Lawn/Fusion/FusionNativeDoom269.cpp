@@ -1,3 +1,13 @@
+#include "FusionNativeSummonPlants269.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeEffects269.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeUltimateGloom910_41.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
@@ -120,7 +130,7 @@ bool Shoot(Plant* p)
 }
 }
 bool IsNativeDoom269Plant(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&(d->kind==910||d->kind==930);}
+{const auto* d=GetNativePlantData(p);return d&&((d->kind==910&&!FusionUsesSource41Plant(910))||d->kind==930);}
 bool InitializeNativeDoom269Plant(Plant* p)
 {
     if(!IsNativeDoom269Plant(p))return false;if(!Host(p))return true;
@@ -169,6 +179,7 @@ bool GetNativeDoom269VisualPose(const Plant* p,const char*& state,float& seconds
 }
 void NativeDoom269PlantRemoving(Plant* p,int reason)
 {
+    if(IsNativeSourceUltimateGloom910_41(p)){RemoveNativeSourceUltimateGloom910_41(p,reason);return;}
     if(!Host(p)||!IsNativeDoom269Plant(p))return;if(auto* q=EditNativeDoom269Clouds(p))q->clear();
     if(reason<0||reason>7)return;const auto kind=GetNativePlantData(p)->kind;
     if(kind==910)ApplyNativeDoom269World(p,FusionIceDoom269DeathDamage(HasNativeDoom269Trait(p,NativeDoom269Trait::Expert10)),true,false);
@@ -176,11 +187,12 @@ void NativeDoom269PlantRemoving(Plant* p,int reason)
 }
 bool TryHandleNativeDoom269Damage(Plant* p,int damage,int type)
 {
-    const auto* d=GetNativePlantData(p);if(!d||d->kind!=910||!Host(p)||p->mDead)return false;
+    const auto* d=GetNativePlantData(p);if(!d||d->kind!=910||FusionUsesSource41Plant(910)||!Host(p)||p->mDead)return false;
     auto* state=EditNativeDoom269PlantState(p);if(!state)return false;FusionIceDoom269Damage plan;
     const bool trait=HasNativeDoom269Trait(p,NativeDoom269Trait::Expert11);
     if(!TryPrepareFusionIceDoom269Damage(state->power,damage,type,trait,plan))return trait&&(type==1||type==2);
     if(!plan.absorbed)return false;
     state->power=plan.power;if(plan.doom)ApplyNativeDoom269World(p,1800,false,false);return true;
 }
+#include "FusionSourceUltimateGloom910_41.inc"
 }

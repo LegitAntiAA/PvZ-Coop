@@ -1,3 +1,4 @@
+#include "FusionSourceUltimateGloom910_41Rules.h"
 #include "FusionSourceUltimateFurnace5004_41Rules.h"
 #include "FusionSourceSuperFurnace1234_41Rules.h"
 #include "FusionSourcePinkOnion973_41Rules.h"
@@ -371,6 +372,7 @@ struct NativePlantData
     NativeWorldRemainder269Reference sourceIfvWingman961_41;bool sourceIfvStartPending961_41=false;
     SourceFurnace41State sourceFurnace41;
     SourceUltimateFurnace5004_41State sourceUltimateFurnace5004_41;
+    float sourceGloomRange910_41=0; // Actual inherited Range288, only Source910.
     float sourceFurnaceShootTimer1234_41=0; // Actual SuperFurnace.timer278; conditional4B.
     bool sourceFurnaceStartPending1234_41=false; // Real Unity Start, before the first own Update.
     SourceBigSpikes1487_41 sourceBigSpikes1487_41;
@@ -454,6 +456,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!std::isfinite(d.sourceGloomRange910_41)||((!FusionUsesSource41Plant(d.kind)||d.kind!=910||!d.sourceAttack41.timeline.ready)?d.sourceGloomRange910_41!=0:d.sourceGloomRange910_41<=0))return false;
     if((!d.sourceIfvWingman961_41.id)!=(!d.sourceIfvWingman961_41.token)||((d.kind!=961||!FusionUsesSource41Plant(961))&&(d.sourceIfvWingman961_41.id||d.sourceIfvWingman961_41.token||d.sourceIfvStartPending961_41)))return false;
     if(!SourceUltimateFurnace5004FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceUltimateFurnace5004_41))return false;
     if(!std::isfinite(d.sourceFurnaceShootTimer1234_41)||d.sourceFurnaceShootTimer1234_41<0||d.sourceFurnaceShootTimer1234_41>15||((!FusionUsesSource41Plant(d.kind)||(d.kind!=1234&&d.kind!=5004))&&(d.sourceFurnaceShootTimer1234_41!=0||d.sourceFurnaceStartPending1234_41)))return false;
@@ -610,6 +613,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=1238&&d.kind!=1232))&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==910&&s.policy!=SourcePlantAttack41Policy::Unbound)return
+        SourceUltimateGloom910AttackValid41(s,d.batchShotCount)&&!d.sourceStarUp41&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==311&&s.policy!=SourcePlantAttack41Policy::Unbound)return
         SourceHolyStar311AttackValid41(s,d.batchShotCount)&&!d.sourceStarUp41&&(d.batchMode==0||d.batchMode==25)&&d.batchBagCount<=uint32_t(INT32_MAX)&&
         !d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
@@ -814,6 +819,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 }
 inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
 {
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==910){const auto&c=d.sourceAttribute41;return SourceAttributeClock41Valid(c)&&c.maximum==-1&&!c.completionPending&&c.remaining>=0&&c.remaining<=1&&c.last>=0&&c.last<=1&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last)&&d.sourceFurnace41.consumedIngredient==-1&&!d.sourceFurnace41.awardActive&&!d.sourceFurnace41.awardElapsed&&!d.sourceFurnace41.awardInitialNativeTick;}
+
     if(FusionUsesSource41Plant(d.kind)&&d.kind==311){const auto&c=d.sourceAttribute41;
         return !d.sourceAttributeCount41&&SourceHolyStar311ClockValid41(c)&&
           (d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last&&!c.revision)&&
