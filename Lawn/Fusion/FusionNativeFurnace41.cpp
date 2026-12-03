@@ -1,4 +1,16 @@
 #include "FusionNativeFurnace41.h"
+#include "FusionNativeSuperFurnace1234_41.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeSnowBasic41.h"
+#include "FusionNativeSpruce41.h"
+#include "FusionNativeBamboo41.h"
+#include "FusionNativeLobber.h"
+#include "FusionNativeGeneratedLobber41.h"
+#include "FusionNativeWorldActors269.h"
+#include "FusionPlantTags41.h"
+#include "../Projectile.h"
+#include <bit>
 #include "FusionNativeFrozenPlant41.h"
 #include "../GridItem.h"
 #include "FusionNative.h"
@@ -280,4 +292,5 @@ NativeFurnace41Result UpdateNativeFurnace41(Plant* p,const NativeFurnace41Frame&
     if(result==NativeAttributeStep41Result::Advanced)return NativeFurnace41Result::Advanced;
     return NativeFurnace41Result::Refused;
 }
+#include "FusionSourceSuperFurnace1234_41.inc"
 }

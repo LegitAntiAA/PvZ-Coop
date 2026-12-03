@@ -44,6 +44,7 @@
 #include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeFurnace41.h"
+#include "FusionNativeSuperFurnace1234_41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionSourceThrower41Rules.h"
 #include "FusionNativeSourceDamage315.h"
@@ -132,6 +133,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
     if(IsNativeSourceUltimateTorch41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateTorch41(plant))plant->Die(255);return;}
     if(IsNativeSourcePudding218_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePudding218_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceSuperFurnace1234_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSuperFurnace1234_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
     if(IsNativeSourceElementWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceElementWallNut41(plant))plant->Die(255);return;}
@@ -477,6 +479,7 @@ void UpdateNativePlant(Plant* plant)
     if (!data) return;
     if(UpdateNativeReactive41(plant))return;
     if(!UpdateNativeSourceFreePeaTap41Clock(plant,.01f))return;
+    if(UpdateNativeSourceSuperFurnace1234_41(plant))return;
     if(IsNativeSourceFurnace41Plant(plant))
     {
         // This ordinary profile has no attributeSpeed writer; its source

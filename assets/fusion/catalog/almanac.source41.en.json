@@ -3429,6 +3429,14 @@
       "sourceFieldsSha256": "aa44bd001349ea8e3dc70f6449335d397f334f710ec5dbfb9bb70eebc0881fcb"
     },
     {
+      "id": 1234,
+      "name": "Firnurse",
+      "introduce": "<align=left><color=black>Firnurse brings warmth and life to the frozen wilderness. Despite his odd appearance, the local kids adore him. \"Sugar cube, anyone?\" he offers cheerfully. \"Helps keep the heat in!\"</color>",
+      "info": "Firnurse is a stable high-temp Firnace that periodically provides charges or healing to nearby plants.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits traits of Firnace, with a 3×3 protection range.\n<color=black>•</color> When Glaciation in protected area is removed, it is always considered to have been removed by plants.\n<color=black>•</color> Cannot be placed near other Firnurses.\n<color=black>•</color> If a Hi-temp Firnace in range burns out, consumes the equivalent plant cost to upgrade it to Hi-temp again.\n<color=black>•</color> Provides 1 ice charge to protected Snow plants every 3s.\n<color=black>•</color> Heals protected plants for 50 HP every 15s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnace + Aloe Alba</color>\n",
+      "sourceFieldsSha256": "d0eab8ee39a97a8c9710044a5274db41cf4d4ac4f168e174640221f4c22aa8ff"
+    },
+    {
       "id": 1235,
       "name": "Flame Wall-nut",
       "info": "Flame Wall-nut scorches zombies that try taking a bite.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Deals 20 damage to biters and inflicts Enflamed debuff. Flame Wall-nuts can be upgraded to Flame Tall-nuts using a Fertilizer.</color>",

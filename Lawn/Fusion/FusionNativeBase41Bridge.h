@@ -33,6 +33,8 @@ bool TryReadNativePlant41(const NativePlant41Key&,NativePlant41Facts&);
 bool CaptureNativeSourcePlantListOrder41(Board*,std::vector<NativePlant41Key>&,bool listedOnly=true);
 void RemoveNativeSourcePlantListOrder41(Plant*);
 bool CaptureNativeSourcePlantGridCellOrder41(Board*,int column,int row,std::vector<NativePlant41Key>&);
+// Actual Lawnf.Get3x3Plants882E50: column outer, row inner, cell Values order.
+bool CaptureNativeSource3x3PlantOrder41(Board*,int column,int row,std::vector<NativePlant41Key>&);
 void NativeSourcePlantGridMoved41(Plant*,int originalColumn,int originalRow);
 // Source Team is int32 Player0/AI1; owner/packet IDs have no role here.
 // Current normal Adventure supports friendly plants. AI-team mutation is held.

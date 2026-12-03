@@ -14,7 +14,7 @@ const SourceFurnace41Profile* FindSourceFurnace41Profile(uint16_t);
 bool SourceFurnace41StateValid(uint16_t,const SourceFurnace41State&);
 bool TryInitSourceFurnace41(uint16_t,SourceFurnace41State&,int32_t& attributeCount);
 // Complete PineFurnace.mixDic566F70; deliberately not an ordinary recipe.
-// Raw1227->1234 is returned, but1234 has no supported runtime profile here.
+// Source1234 inherits the real mixed-ingredient and MixAward state.
 bool TryGetSourceFurnace41Mix(uint16_t ingredient,uint16_t& result);
 bool TryGetSourceFurnace41MixedFuel(uint16_t ingredient,int32_t& fuel);
 bool TryPlanSourceFurnace41Fuel(uint16_t,const SourceFurnace41State&,int32_t attributeCount,bool superFurnaceNearby,int32_t sharedSun,SourceFurnaceFuelPlan41&);

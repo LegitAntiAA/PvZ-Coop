@@ -1,3 +1,4 @@
+#include "FusionNativeSuperFurnace1234_41.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeElementWallNut41.h"
@@ -109,6 +110,17 @@ bool CaptureNativeSourcePlantGridCellOrder41(Board* board,int column,int row,std
  }
  out=std::move(keys);return true;
 }
+bool CaptureNativeSource3x3PlantOrder41(Board*b,int column,int row,std::vector<NativePlant41Key>&out)
+{
+ if(!b||!b->mApp||!Scope(b->mApp,b))return false;
+ std::vector<NativePlant41Key>list;
+ for(int col=column-1;col<=column+1;++col)for(int r=row-1;r<=row+1;++r){
+  if(!b->IsValidGridCell(col,r))continue;std::vector<NativePlant41Key>cell;
+  if(!CaptureNativeSourcePlantGridCellOrder41(b,col,r,cell))return false;
+  list.insert(list.end(),cell.begin(),cell.end());
+ }
+ out=std::move(list);return true;
+}
 void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
 {
  if(!p||p->mDead||!p->mApp||!Scope(p->mApp,p->mBoard)||p->mApp->NetIsClient()||
@@ -125,6 +137,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  NativeSourcePlantwalker41Moved(p);
  NativeSourcePuffChomper1459Moved41(p);
  NativeSourceSeaNut1293Moved41(p);
+ NativeSourceSuperFurnace1234Moved41(p);
  NativeSourceHypnoPumpkinMoved41(p); // Own OnMove clears the real captured Zombie reference.
  if(d->kind==990)d->batchMode=1; // Actual OnMove -> one PlayerLoop yield -> UpdateShield.
 }

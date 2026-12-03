@@ -1,3 +1,4 @@
+#include "FusionSourceSuperFurnace1234_41Rules.h"
 #include "FusionSourcePinkOnion973_41Rules.h"
 #include "FusionSourceBigSpike1487_41Rules.h"
 #include "FusionSourceGiftUtility41Rules.h"
@@ -361,6 +362,8 @@ struct NativePlantData
     bool sourceStarUp41=false; // Actual Plant.starUp; set only after its virtual OnStarUp accepts.
     int32_t sourcePlantStage41=0; // Actual Plant.thePlantStage; distinct from crack appearance.
     SourceFurnace41State sourceFurnace41;
+    float sourceFurnaceShootTimer1234_41=0; // Actual SuperFurnace.timer278; conditional4B.
+    bool sourceFurnaceStartPending1234_41=false; // Real Unity Start, before the first own Update.
     SourceBigSpikes1487_41 sourceBigSpikes1487_41;
     SourceSniper41State sourceSniper41;
     SourceSniperLeaves41State sourceSniperLeaves41;
@@ -440,6 +443,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!std::isfinite(d.sourceFurnaceShootTimer1234_41)||d.sourceFurnaceShootTimer1234_41<0||d.sourceFurnaceShootTimer1234_41>15||((!FusionUsesSource41Plant(d.kind)||d.kind!=1234)&&(d.sourceFurnaceShootTimer1234_41!=0||d.sourceFurnaceStartPending1234_41)))return false;
     if(!SourceBigSpikes1487Valid41(d.sourceBigSpikes1487_41)||((!FusionUsesSource41Plant(d.kind)||d.kind!=1487||!d.sourceAttack41.timeline.ready)&&d.sourceBigSpikes1487_41!=SourceBigSpikes1487_41{}))return false;
     if(!SourceCabbageCaltrop1417PayloadValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCabbageCaltrop1417_41)||
        (!d.sourceAttack41.timeline.ready&&d.sourceCabbageCaltrop1417_41!=SourceCabbageCaltrop1417Payload41{}))return false;
@@ -661,6 +665,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     if(FusionUsesSource41Plant(d.kind)&&SourceCornFume41Kind(d.kind))return s.baseDamage==(d.kind==991?300:40)&&(d.kind==991?(d.batchMode==0||d.batchMode==25):!d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&d.shootSeconds==-1&&(d.kind==991?(std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=1):!d.idleSeconds)&&SourceCornFume41AttackValid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1369)return SourceCabbageFume1369Attack41Valid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1234&&s.policy!=SourcePlantAttack41Policy::Unbound)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceSuperFurnace1234AttackValid41(s,d.batchShotCount);
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(SourceBloverFamily3Kind41(d.kind))return (d.batchMode==0||d.batchMode==25)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceBloverFamily3Attack41Valid(d.kind,s,d.batchShotCount);

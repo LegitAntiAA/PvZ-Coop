@@ -387,6 +387,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if constexpr(std::is_same_v<IO,Reader>){if(size_t(threeCount)>io.b.Remaining()/12){io.valid=false;return;}v.sourcePotExtra41.threeRecipients.resize(threeCount);}
     for(auto& ref:v.sourcePotExtra41.threeRecipients){io.U32(ref.uid);io.U32(ref.token);io.U16(ref.kind);io.U16(ref.netId);}
     if(!SourcePotExtra41StateValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePotExtra41))io.valid=false;if(!std::isfinite(v.sourceNutGrowth41)||v.sourceNutGrowth41<0||v.sourceNutGrowth41>1.001f)io.valid=false;io.U8(v.sourceSeedEffectPhase41);if(v.sourceSeedEffectPhase41>1)io.valid=false;io.F32(v.sourceSkillRemaining41);if(!std::isfinite(v.sourceSkillRemaining41)||v.sourceSkillRemaining41<0)io.valid=false;io.I32(v.sourceCryo41);io.F32(v.sourceNutFlashInterval41);io.F32(v.sourceNutFlashElapsed41);
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1234){io.F32(v.sourceFurnaceShootTimer1234_41);io.Bool(v.sourceFurnaceStartPending1234_41);}else if(v.sourceFurnaceShootTimer1234_41!=0||v.sourceFurnaceStartPending1234_41)io.valid=false;
     auto& furnace=v.sourceFurnace41;
     io.I32(furnace.consumedIngredient);io.Bool(furnace.awardActive);io.F32(furnace.awardElapsed);io.U32(furnace.awardInitialNativeTick);
     if(!NativePlantSourceAttribute41Valid(v))io.valid=false;
@@ -1293,6 +1294,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1234){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1487){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceGiftUtility41Kind(v.kind)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==973){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}

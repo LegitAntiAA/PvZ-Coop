@@ -70,6 +70,7 @@ bool ApplyNativeSourceLotusRecover137Land41(Projectile*shot)
  Board*b=shot->mBoard;World world(b);const uint32_t uid=b->mProjectiles.DataArrayGetID(shot);const uint16_t netId=shot->mNetId;
  const auto live=[&]()->Projectile*{if(!world.Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);return p&&!p->mDead&&p->mNetId==netId?p:nullptr;};
  int col=b->PixelToGridX(int(shot->mPosX+20),int(shot->mPosY+20)),row=shot->mRow;
+ const int recoverMode=data->damage;
  const uint16_t parentId=data->sourceParentId41;const uint32_t parentToken=data->sourceParentToken41;
  Plant*p=nullptr;while(b->IteratePlants(p)){
   const auto*d=GetNativePlantData(p);if(!p->mDead&&d&&p->mNetId==parentId&&d->instanceToken==parentToken){col=p->mPlantCol;row=p->mRow;break;}
@@ -77,11 +78,12 @@ bool ApplyNativeSourceLotusRecover137Land41(Projectile*shot)
  (void)SpawnNativeSourceEffect269(b,24,shot->mPosX+20,shot->mPosY+shot->mPosZ+20,shot->mRenderOrder,true);
  LawnNet::NetPlaySourceSound284(shot->mApp,uint16_t(RandRangeInt(0,2)),.5f,1.f);
  if(!live())return true;
- std::vector<NativePlant41Key> refs;p=nullptr;
- while(b->IteratePlants(p))if(!p->mDead&&NativeSourcePlantListed41(p)&&std::abs(p->mPlantCol-col)<=1&&std::abs(p->mRow-row)<=1){NativePlant41Key key;if(TryBindNativePlant41(p,key))refs.push_back(key);}
+ std::vector<NativePlant41Key> refs;if(!CaptureNativeSource3x3PlantOrder41(b,col,row,refs))return false;
  for(const auto&key:refs){
   if(!live())return true;p=ResolveNativeAttributePlant41(key);if(!p)continue;
   (void)RecoverNativeSourcePlant41(p,50);
+  // Source137 Damage5 is Firnurse recovery only; ordinary0 also grants107.
+  if(recoverMode==5)continue;
   if(!live())return true;p=ResolveNativeAttributePlant41(key);if(!p)continue;
   auto*d=GetNativePlantData(p);if(d->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))continue;
   auto next=GetNativePlantData(p)->sourceAttack41;

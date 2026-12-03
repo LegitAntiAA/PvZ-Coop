@@ -1,0 +1,10 @@
+#pragma once
+class Plant;
+namespace LawnFusion {
+struct SourceAttackTimelinePose41;
+bool IsNativeSourceSuperFurnace1234_41(const Plant*);
+bool InitializeNativeSourceSuperFurnace1234_41(Plant*);
+bool UpdateNativeSourceSuperFurnace1234_41(Plant*);
+void NativeSourceSuperFurnace1234Moved41(Plant*);
+bool GetNativeSourceSuperFurnace1234Pose41(const Plant*,SourceAttackTimelinePose41&);
+}
