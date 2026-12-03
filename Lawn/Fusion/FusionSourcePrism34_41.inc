@@ -28,7 +28,9 @@ Zombie* Nearest(Plant*p,bool fallback){
 bool Line(const World&w,float x,float y,float tx,float ty,float added,int row,bool endpoint){
  if(!w.Same())return false;NativeWorld269BeamState beam;beam.ownerId=w.owner.id;beam.ownerToken=w.owner.token;beam.startX=x;beam.startY=y;beam.endX=tx;beam.endY=ty;beam.width=.2f+added;beam.sortingRow=row;beam.sourceLaserStyle41=4;
  if(!CreateNativeWorld269BeamCarrier(w.key.board,beam))return false;
- if(endpoint&&w.Same())(void)SpawnNativeSourceEffect269(w.key.board,99,tx,ty,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),true);
+ // Source4.1 Particle99 is HypnoEmperorSkinCloud. The old source-99 package
+ // contains legacy ElectricSplat, so the endpoint cosmetic stays deferred.
+ (void)endpoint;
  return true;
 }
 bool Attribute(const NativePlant41Key&key){
@@ -91,7 +93,7 @@ bool Event(Plant*p,FusionSourceGraph313Event event,int32_t){if(event==FusionSour
 }
 bool IsNativeSourcePrism34_41(const Plant*p){const auto*d=GetNativePlantData(p);return d&&d->kind==34&&FusionUsesSource41Plant(34);}
 bool InitializeNativeSourcePrism34_41(Plant*p){using namespace Prism34Native41;
- if(!IsNativeSourcePrism34_41(p)||!Host(p)||!EnsureNativeSourceEffect269(p->mBoard,99))return false;auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;
+ if(!IsNativeSourcePrism34_41(p)||!Host(p))return false;auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;
  const float speed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);const float initial=1.5f*RandRangeFloat(.2f,.8f);
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::PlainPlant,initial))return false;d=GetNativePlantData(p);d->animationSpeed=speed;d->sourceAttribute41={true,1.5f,-1,0,false,0};d->sourceAttributeCount41=0;
  d->sourceAttack41.timeline={};d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
