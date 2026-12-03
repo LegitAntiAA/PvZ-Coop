@@ -42,6 +42,7 @@ bool IsNativeCannon268Kernel(const Projectile* projectile);
 bool GetNativeCannon268KernelRect(const Projectile* projectile,Sexy::Rect& rect);
 bool MoveNativeCannon268Kernel(Projectile* projectile);
 bool ApplyNativeCannon268KernelImpact(Projectile* projectile,Zombie* target);
+bool NativeSourceCannonKernel85CanHit41(const Projectile*,Zombie*);
 // Exact source kinds65/68/69/73/83/84, way14 and native Cob carrier only.
 bool IsNativeCannon268Projectile(const Projectile* projectile);
 bool MoveNativeCannon268Projectile(Projectile* projectile);

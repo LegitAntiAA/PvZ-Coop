@@ -281,7 +281,7 @@ inline bool NormalizeNativeCapturedAttack41(const NativeProjectileData& in,Nativ
     else if(SourceStar41CoreProjectile(in.kind))copy.damage=20;
     else if(SourceCannon41Projectile(in.kind)||FindGeneratedKernel41(in.kind)||FindGeneratedLobber41(in.kind)||SourceDoomProjectile41Kind(in.kind))copy.damage=0;
     else if(in.kind==29||in.kind==115||in.kind==263||in.kind==87)copy.damage=0;
-    else if(in.kind==164)copy.damage=0;
+    else if(in.kind==164||in.kind==85)copy.damage=0;
     else if(in.kind==171||in.kind==129||in.kind==207||in.kind==208||in.kind==210)copy.damage=0;
     else if(in.kind==168)copy.damage=80;
     else if(in.kind==178)copy.damage=20;
@@ -653,6 +653,7 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
         FusionWater268ProjectileMetadataValid(data.kind,data.damage,data.specialType)&&
         type==NativeProjectileMetadataType(data)&&motion==NativeProjectileMetadataMotion(data);
     if(data.sourceRevision41&&SourceCannon41Projectile(data.kind))return NativeProjectileSource41FieldsValid(data)&&(data.kind!=187||data.sourceBulletStatus41==1)&&(data.kind==184?(FusionUsesSource41Plant(304)&&data.sourceFromType41==-1&&data.damage>=0):(data.damage==0&&SourceCapturedAttack41Origin(data.sourceFromType41,data.kind)))&&data.sourceMovingWay41==9&&data.specialType==14&&type==PROJECTILE_COBBIG&&motion==MOTION_LOBBED&&!data.fireState&&!data.sunOnHit&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&(data.kind==73?data.effectVariant<=1:!data.effectVariant);
+    if(data.sourceRevision41&&data.kind==85)return FusionUsesSource41Plant(915)&&NativeProjectileSource41FieldsValid(data)&&data.sourceFromType41==-1&&data.damage==0&&data.sourceNormalSpeed41>=6.f&&data.sourceMovingWay41==0&&!data.specialType&&type==PROJECTILE_KERNEL&&motion==MOTION_STRAIGHT&&NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(NativeCannon268Metadata(data))return !data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&
         FusionCannon268ProjectileMetadataValid(data.kind,data.damage,data.sunOnHit,data.specialType,data.effectVariant,data.melonEnhanced,type,motion);
     if(data.sourceRevision41&&data.kind==94)return NativeNew268ProjectileExtrasClear(data)&&

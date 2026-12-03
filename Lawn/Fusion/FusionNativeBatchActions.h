@@ -52,8 +52,8 @@ bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeS
 bool CanApplyNativeSourceSmallDoom41(Board*,float x,float y,int row,bool sourceFriendly,int raw=1800);
 bool ApplyNativeSourceSmallDoom41(Board*,float x,float y,int row,bool sourceFriendly,int raw=1800);
 bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
-// Actual SetDoom(setPit=false,iceDoom=true,effect0); no stock visual alias.
-bool ApplyNativeSourceIceDoomNoPit41(Board*,float x,float y,int row,int raw,int reportType);
+// Actual SetDoom(setPit=false,iceDoom=true,effect0/2); no stock visual alias.
+bool ApplyNativeSourceIceDoomNoPit41(Board*,float x,float y,int row,int raw,int reportType,uint8_t effect=0);
 bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool HandleNativeBatchPlantEaten(Zombie* zombie, Plant* plant);
 bool NativeBatchPlantUntargetable(const Plant* plant);

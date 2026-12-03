@@ -49,7 +49,7 @@ bool HypnoMagnet1157Update41(Plant*p)
  if(NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  auto*d=GetNativePlantData(p);d->idleSeconds+=.01f;
- (void)AdvanceNativeSourcePlantGraph41(key,SourceHypnoMagnet1157Graph41::profile,.01f*d->animationSpeed,false,HypnoMagnet1157Event41);return true;
+ (void)AdvanceNativeSourcePlantGraph41(key,SourceHypnoMagnet1157Graph41::profile,.01f,false,HypnoMagnet1157Event41);return true;
 }
 }
 bool GetNativeSourceHypnoMagnet1157Pose41(const Plant*p,SourceAttackTimelinePose41&out)

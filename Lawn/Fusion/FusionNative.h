@@ -1,3 +1,4 @@
+#include "FusionSourceUltimateCannon915_41Rules.h"
 #include "FusionSourceUltimateMelon964_41Rules.h"
 #include "FusionNativeSetCoin41.h"
 #include "FusionNativeSeaPot1460_41.h"
@@ -273,6 +274,7 @@ struct NativePlantData
     SourcePlantDamage41State sourceDamage41;
     SourcePlantAttack41State sourceAttack41;
     SourceCornUmbrellaLayer41State sourceCornUmbrellaLayer41;
+    SourceUltimateCannon915Layer41State sourceCannon915Layer41;
     SourceTower41State sourceTower41; // Actual TowerPlant own fields; conditional14B.
     SourceSeaNut1293_41State sourceSeaNut1293_41;
     float sourceHugeNutCooldown997_41=0,sourceHugeNutTemper997_41=1; // Actual997 +270/+274.
@@ -484,6 +486,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!FusionUsesSource41Plant(d.kind)&&d.sourceShootingLevel41)return false;
     if(!SourceCornUmbrellaLayer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCornUmbrellaLayer41)||
        (FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41SecondLayerKind(d.kind)&&d.sourceAttack41.timeline.ready!=d.sourceCornUmbrellaLayer41.timeline.ready))return false;
+    if(!SourceUltimateCannon915Layer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCannon915Layer41)||
+       (FusionUsesSource41Plant(d.kind)&&d.kind==915&&d.sourceAttack41.timeline.ready!=d.sourceCannon915Layer41.timeline.ready))return false;
     const auto& s=d.sourceAttack41;
     if(s.policy==SourcePlantAttack41Policy::Shooter&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1500)&&(s.selfSpeedPresent||s.selfSpeed))return false;
 
@@ -641,6 +645,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.kind==1401)return SourceIceMine1401AttackValid41(s,d.batchShotCount);
     if(d.kind==983)return SourceDeathMine983AttackValid41(s,d.batchShotCount);
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==915)return SourceUltimateCannon915Attack41Valid(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
         SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&
@@ -686,7 +691,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1451){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.deathEventFlags<=1;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==964){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=35&&c.last>=0&&c.last<=35&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==964||d.kind==915)){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=35&&c.last>=0&&c.last<=35&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
     if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return neutral&&SourceElementWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return neutral&&SourceTemporalWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return neutral&&SourceWallNut41ClockValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);

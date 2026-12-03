@@ -270,9 +270,15 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
     if(FusionUsesSource41Plant(v.kind)&&v.kind==978)io.F32(v.sourcePotTailTimer978_41);else if(v.sourcePotTailTimer978_41!=0)io.valid=false;
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==915||v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
+      if(layer.events>65535)io.valid=false;
+      io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U16(events);
+      if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);layer.events=events;}
+    }
+    if(v.kind==915&&FusionUsesSource41Plant(915)){
+      auto&layer=v.sourceCannon915Layer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
       if(layer.events>65535)io.valid=false;
       io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U16(events);
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);layer.events=events;}
@@ -788,6 +794,9 @@ bool Water268PlantValid(const NativePlantData& v)
 }
 bool Cannon268PlantValid(const NativePlantData& v)
 {
+    if(v.kind==915&&FusionUsesSource41Plant(915))return SourceUltimateCannon915Attack41Valid(v.sourceAttack41,v.batchShotCount)&&v.sourceAttack41.timeline.ready&&
+        SourceUltimateCannon915Layer41Valid(915,true,v.sourceCannon915Layer41)&&(v.batchMode==0||v.batchMode==2)&&v.batchBagCount<=1&&
+        v.productionTicks>=0&&v.productionTicks<=3500&&!v.pendingProductionTicks&&!v.batchRageTicks&&!v.damageStage&&v.shootSeconds==-1&&!v.waterTargetId&&!v.waterTargetToken;
     if(v.kind==964&&FusionUsesSource41Plant(964))return SourceUltimateMelon964Attack41Valid(v.sourceAttack41,v.batchShotCount)&&v.sourceAttack41.timeline.ready&&
         (v.batchMode==0||v.batchMode==2)&&v.productionTicks>=0&&v.productionTicks<=3500&&!v.pendingProductionTicks&&!v.batchRageTicks&&!v.batchBagCount&&!v.damageStage&&v.shootSeconds==-1&&!v.waterTargetId&&!v.waterTargetToken;
     const auto* p=FindFusionCannon268Profile(v.kind);

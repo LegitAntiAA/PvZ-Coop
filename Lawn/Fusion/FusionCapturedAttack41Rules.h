@@ -22,7 +22,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
-    if(k==152||k==146||k==38||k==47||k==106||k==100||k==102)return true;
+    if(k==85||k==152||k==146||k==38||k==47||k==106||k==100||k==102)return true;
     if(SourceHamburger243Payload41(k))return true;
     if(SourceSpruce41Projectile(k))return true;
     if(k==261||k==262||k==240||k==164||k==50||k==182||k==130||k==131||k==20||k==180||k==114||k==129||k==171||k==207||k==208||k==210)return true;
@@ -33,6 +33,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceCactus4ProjectileOrigin41(from,k))return true;
+    if(from==915&&k==85)return true;
     if(from==1303&&k==152)return true;
     if(from==1198&&k==146)return true;
     if(from==903&&k==3)return true;
@@ -90,6 +91,7 @@ inline bool SourceCapturedAttack41FireOrigin(int from)
 {for(uint16_t k:{0,1,8,10,11,15,97,105,108,109,153,177,39,43,44,45,46,243,246})if(SourceCapturedAttack41Origin(from,k))return true;return false;}
 inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_t k)
 {
+    if(actualEmitter==915&&k==85)return FusionUsesSource41Plant(915);
     if(actualEmitter==1303&&k==152)return FusionUsesSource41Plant(1303);
     if(!FusionUsesSource41Plant(actualEmitter))return false;
     if((actualEmitter==365&&k==164)||(actualEmitter==368&&k==7)||(actualEmitter==353&&k==39)||(actualEmitter==362&&k==9)||(actualEmitter==350&&k==8)||(actualEmitter==352&&k==3)||(actualEmitter==358&&(k==10||k==50)))return true;
@@ -104,7 +106,7 @@ inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint
     if(SourceCapturedAttack41Origin(from,k))return true;
     if(k==232&&torch&&token&&(from==-1||SourceCapturedAttack41Origin(from,2)))return true;
     if(from==1412&&k==39&&FusionUsesSource41Plant(1412))return true; // Actual227 burst copies captured damage/report.
-    if(from==-1)return SourceCapturedAttack41AnonymousOrigin(1303,k)||SourceCapturedAttack41AnonymousOrigin(365,k)||SourceCapturedAttack41AnonymousOrigin(368,k)||SourceCapturedAttack41AnonymousOrigin(353,k)||SourceCapturedAttack41AnonymousOrigin(362,k)||SourceCapturedAttack41AnonymousOrigin(350,k)||SourceCapturedAttack41AnonymousOrigin(352,k)||SourceCapturedAttack41AnonymousOrigin(358,k)||SourceCapturedAttack41AnonymousOrigin(1432,k)||(torch&&token&&(k==110||k==0||k==15||k==97||k==177||k==206||k==104))||SourceCapturedAttack41AnonymousOrigin(1090,k)||SourceCapturedAttack41AnonymousOrigin(1321,k)||SourceCapturedAttack41AnonymousOrigin(1153,k)||SourceCapturedAttack41AnonymousOrigin(1269,k);
+    if(from==-1)return SourceCapturedAttack41AnonymousOrigin(915,k)||SourceCapturedAttack41AnonymousOrigin(1303,k)||SourceCapturedAttack41AnonymousOrigin(365,k)||SourceCapturedAttack41AnonymousOrigin(368,k)||SourceCapturedAttack41AnonymousOrigin(353,k)||SourceCapturedAttack41AnonymousOrigin(362,k)||SourceCapturedAttack41AnonymousOrigin(350,k)||SourceCapturedAttack41AnonymousOrigin(352,k)||SourceCapturedAttack41AnonymousOrigin(358,k)||SourceCapturedAttack41AnonymousOrigin(1432,k)||(torch&&token&&(k==110||k==0||k==15||k==97||k==177||k==206||k==104))||SourceCapturedAttack41AnonymousOrigin(1090,k)||SourceCapturedAttack41AnonymousOrigin(1321,k)||SourceCapturedAttack41AnonymousOrigin(1153,k)||SourceCapturedAttack41AnonymousOrigin(1269,k);
     return SourceCapturedAttack41FireKind(k)&&torch&&token&&SourceCapturedAttack41FireOrigin(from);
 }
 // Nominal damage is a SHAPE-validation witness only. Never feed it to damage,

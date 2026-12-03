@@ -32,7 +32,7 @@ bool UpdateNativeSourceBloverUmbrella1204_41(Plant*p)
  if(!HostPlant(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;auto*d=GetNativePlantData(p);d->idleSeconds+=.01f;
  if(!NativePlantDisabled363(p)&&d->animationSpeed>0)
-  (void)AdvanceNativeSourcePlantGraph41(key,SourceBloverUmbrella1204Profile41(),.01f*d->animationSpeed,false,Event);
+  (void)AdvanceNativeSourcePlantGraph41(key,SourceBloverUmbrella1204Profile41(),.01f,false,Event);
  return true;
 }
 bool GetNativeSourceBloverUmbrella1204Pose41(const Plant*p,SourceAttackTimelinePose41&out)
@@ -40,7 +40,7 @@ bool GetNativeSourceBloverUmbrella1204Pose41(const Plant*p,SourceAttackTimelineP
  const auto*d=GetNativePlantData(p);if(!IsNativeSourceBloverUmbrella1204_41(p)||!d->sourceAttack41.timeline.ready||d->animationSpeed<=0||
   !SourceBloverUmbrella1204AttackValid41(d->sourceAttack41,d->batchShotCount))return false;
  const auto&t=d->sourceAttack41.timeline;const auto&profile=SourceBloverUmbrella1204Profile41();
- const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&time){const auto&s=profile.graph->states[SourcePlantGraph41Index(profile,phase)];name=s.nativeTrack;time=float((double(loops)*s.duration+seconds)/d->animationSpeed);};
+ const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&time){const auto&s=profile.graph->states[SourcePlantGraph41Index(profile,phase)];name=s.nativeTrack;time=float(double(loops)*s.duration+seconds);};
  out={};sample(t.phase,t.loops,t.seconds,out.state,out.seconds);
  if(t.blending){sample(t.outgoing,t.outgoingLoops,t.outgoingSeconds,out.outgoing,out.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}return true;
 }

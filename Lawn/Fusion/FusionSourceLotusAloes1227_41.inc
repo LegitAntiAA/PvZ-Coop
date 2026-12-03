@@ -46,7 +46,7 @@ bool UpdateLotusAloes1227_41(Plant*p)
  auto*d=GetNativePlantData(p);d->idleSeconds+=.01f;
  (void)AdvanceNativeAttributeClock41(p,.01f,LotusAloes1227Attribute41);
  if((p=ResolveNativeAttributePlant41(key)))
-  (void)AdvanceNativeSourcePlantGraph41(key,SourceLotusAloes1227Graph41::profile,.01f*GetNativePlantData(p)->animationSpeed,false,LotusAloes1227Event41);
+  (void)AdvanceNativeSourcePlantGraph41(key,SourceLotusAloes1227Graph41::profile,.01f,false,LotusAloes1227Event41);
  return true;
 }
 }

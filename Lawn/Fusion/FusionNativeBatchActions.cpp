@@ -1315,7 +1315,7 @@ namespace {
 struct BlastRef41 {uint32_t uid;uint16_t net;};
 struct Blast41 {
  Board* board;LawnApp* app;uint64_t serial;uint32_t epoch;int row,raw,report;
- float x,y;bool jala,ice,fix;std::vector<BlastRef41> refs;bool typedIce41=false;
+ float x,y;bool jala,ice,fix;std::vector<BlastRef41> refs;bool typedIce41=false;uint8_t iceEffect41=0;
  bool Same()const {if(!app||app->mBoard!=board||!serial||GetNativeContextLifetimeSerial41(board)!=serial)return false;const auto* c=GetNativeContext(board);return c&&c->epoch==epoch;}
  Zombie* Live(BlastRef41 r)const {if(!Same())return nullptr;auto* z=board->mZombies.DataArrayTryToGet(r.uid);return z&&!z->mDead&&z->mNetId==r.net?z:nullptr;}
 };
@@ -1324,6 +1324,8 @@ bool JalaTarget41(int kind,int status,int dz,bool controlled) {
  // not status aliases. Balloon-pumpkins44/46 are hit irrespective of row/MC.
  return ((!controlled&&dz==0)||kind==44||kind==46)&&status!=21;
 }
+int IceBlastRaw41(const Blast41&a,const Zombie*z)
+{if(a.iceEffect41!=2)return a.raw;const float maximum=float(int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth);return int32_t(uint32_t(a.raw)+uint32_t(int32_t(maximum*.3f)));}
 bool GatherBlast41(Blast41& a,const NativeSourceBlastAfter41* after=nullptr) {
  if(after&&(!after->ready||!after->apply))return false;
  if(!a.Same()||a.app->NetIsClient()||!CanonicalBoard(a.board)||
@@ -1347,7 +1349,7 @@ bool GatherBlast41(Blast41& a,const NativeSourceBlastAfter41* after=nullptr) {
   else if(a.jala&&d->kind==126) {} // exact source no-damage branch
   else if(a.jala&&(d->kind==111||d->kind==127)) {
    if(!CanApplyNativeSourceTypedDamage41(z,1,int((int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth)/3),a.report,true))return false;
-  } else if(a.typedIce41?!CanApplyNativeSourceTypedDamage41(z,12,a.raw,a.report,false):!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report,a.jala&&a.fix))return false;
+  } else if(a.typedIce41?!CanApplyNativeSourceTypedDamage41(z,12,IceBlastRaw41(a,z),a.report,false):!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report,a.jala&&a.fix))return false;
   a.refs.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
  }
  return true;
@@ -1371,7 +1373,7 @@ void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullpt
    continue;
   }
   if(a.ice){if(a.typedIce41){NativePoisonRecipient41 retained;if(CaptureNativePoisonRecipient41(z,retained))(void)ApplyNativeColdFreezeAllocated41(retained,500,0);}else ApplyNativeColdFreeze(z,500);z=a.Live(ref);if(!a.Same())return;if(!z)continue;}
-  if(a.typedIce41)ApplyNativeSourceTypedDamage41(z,12,a.raw,a.report,false);else ApplyNativeSourceCharred315(z,a.raw,a.report);
+  if(a.typedIce41)ApplyNativeSourceTypedDamage41(z,12,IceBlastRaw41(a,z),a.report,false);else ApplyNativeSourceCharred315(z,a.raw,a.report);
   if(!a.Same())return;
   if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId!=ref.net)z=nullptr;if(z||after->receiveDestroyed)after->apply(z,after->context);if(!a.Same())return;}
  }
@@ -1430,10 +1432,10 @@ bool ApplyNativeSourceDoom41(Board* b,float x,float y,int col,int row,bool pit,b
  return true;
 }
 
-bool ApplyNativeSourceIceDoomNoPit41(Board*b,float x,float y,int row,int raw,int report){
- if(!b)return false;
+bool ApplyNativeSourceIceDoomNoPit41(Board*b,float x,float y,int row,int raw,int report,uint8_t effect){
+ if(!b||(effect!=0&&effect!=2))return false;
  // Actual id25 argument is the optional presentation index, not effect25.
- auto a=BlastArgs41(b,x-.3f*float(kFusionBasePixelsX),y-.3f*float(GetNativeFusionPixelsY(b)),row,raw,report,false,true);a.typedIce41=true;
+ auto a=BlastArgs41(b,x-.3f*float(kFusionBasePixelsX),y-.3f*float(GetNativeFusionPixelsY(b)),row,raw,report,false,true);a.typedIce41=true;a.iceEffect41=effect;
  if(!GatherBlast41(a))return false;(void)SpawnNativeSourceEffect269(b,29,a.x,a.y,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true);if(!a.Same())return true;ApplyBlastVictims41(a);if(!a.Same())return true;
  std::vector<uint32_t>grids;GridItem*g=nullptr;while(b->IterateGridItems(g))if(!g->mDead&&(g->mGridItemType==GRIDITEM_LADDER||g->mGridItemType==GRIDITEM_FUSION_FREEZED))grids.push_back(b->mGridItems.DataArrayGetID(g));
  for(auto uid:grids){if(!a.Same())return true;g=b->mGridItems.DataArrayTryToGet(uid);if(!g||g->mDead)continue;if(g->mGridItemType==GRIDITEM_LADDER)g->GridItemDie();else if(g->mGridItemType==GRIDITEM_FUSION_FREEZED)DamageNativeFrozenPlant41(g,raw,false);}

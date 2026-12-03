@@ -409,7 +409,8 @@ Zombie* Projectile::FindCollisionTarget()
 		Rect aZombieRect = aZombie->GetZombieRect();
 		if (GetRectOverlap(aProjectileRect, aZombieRect) <= 0) continue;
 		if (LawnFusion::NativeWater268ZombieCaptured(aZombie)) continue;
-		bool isEffected = LawnFusion::IsNativeBatchProjectile(this) ? LawnFusion::NativeBatchProjectileCanHit(this,aZombie) :
+		const auto* sourceCannonKernel=LawnFusion::GetNativeProjectileData(this);
+		bool isEffected = sourceCannonKernel&&sourceCannonKernel->sourceRevision41&&sourceCannonKernel->kind==85 ? LawnFusion::NativeSourceCannonKernel85CanHit41(this,aZombie) : LawnFusion::IsNativeBatchProjectile(this) ? LawnFusion::NativeBatchProjectileCanHit(this,aZombie) :
 			LawnFusion::IsNativeTimedPeaProjectile(this) ? LawnFusion::NativeTimedPeaProjectileCanHit(this, aZombie) :
 			LawnFusion::IsNativePuffProjectile(this) ? LawnFusion::NativePuffProjectileCanHit(this, aZombie) :
 			aZombie->EffectedByDamage((unsigned int)mDamageRangeFlags);

@@ -909,6 +909,14 @@
       "sourceFieldsSha256": "6ef8a5c4ab02f2049c6d58a1ee30a88d6a52b625162c1bfa08d69a6fdaef1db5"
     },
     {
+      "id": 915,
+      "name": "Cob-literator",
+      "introduce": "<align=left><color=black>Clad in icy armor and dark as a warning, each shot from Cob-literator brings destruction. Zombies hit by it need not prepare—nothing will remain after the flash.</color>",
+      "info": "Cob-literator can send a powerful cob round to deal percentage-based damage to all zombies on the lawn.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>\n<color=black>•</color> Main Blast: 1800 in a 3×3 area. \n<color=black>•</color> Additional: 1800 + 30% of the Zombies' max HP, across the entire screen.\n<color=black>•</color> Side Gun: 360×2/1.5s</color>\n<color=black>Reloading Time: </color><color=#8B0000>36s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Infuses all plants across the field with Ice-shroom (prioritized)/Doom-shroom (except Pumpkins and Flower Pots). \n<color=black>•</color> Side cannon inflicts Chill and adds 10 Cryo points.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. Main Blast damage ×4\n2. Reload Time → 12s</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cryo Cannon + Demise-shroom</color>\n",
+      "sourceFieldsSha256": "0d1ad9aec8ff257eb347e0cba5a97300fddc6f4accea55276a79c4331f61bba2"
+    },
+    {
       "id": 916,
       "name": "Midas Umbrella",
       "info": "Midas Umbrella can turn zombies into statues and buff catapulted projectiles!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has the traits of both its ingredients.\n<color=black>•</color> Receives 75% less damage from Tridents.\n<color=black>•</color> Bouncing projectiles now increases their damage by 100%.\n<color=black>•</color> Also allows projectiles to hit zombies in the two adjacent lanes.\n<color=black>•</color> Inherits Alchemist Ultimate ability, but can instantly kill zombies below 50% max HP.</color>\n<color=black>Odyssey Modifiers:<color=#8B0000>\n1. Bounced projectiles additional Damage 100% → 300%\n2. Activates ultimate automatically free of charge if zombies are near, 7.5s cooldown | Aegis Umbrella Subspecies Unlocked</color>",

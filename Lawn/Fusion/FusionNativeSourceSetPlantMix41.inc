@@ -62,7 +62,7 @@ bool SourceSetMixPostSupported41(uint16_t result)
  // Remaining source cannon bodies own a post-mix+0x271 flag; LunarCabbage955
  // owns its rare dark-world replacement. These factories are not yet
  // admitted by Source41. Never fake an old Cannon268 or cabbage alias.
- return result!=915&&result!=953&&result!=955&&result!=966;
+ return result!=953&&result!=955&&result!=966;
 }
 SourceSetResult41 SourceSetPlanMix41(Board*b,int col,int row,uint16_t used,SourceSetMixPlan41&out)
 {
@@ -126,6 +126,7 @@ bool SourceSetMixAfter41(const SourceSetMixWorld41&world,const NativePlant41Key&
  auto*p=ResolveNativeAttributePlant41(born);if(!p)return true;
  auto*d=GetNativePlantData(p);const uint16_t kind=d->kind;
  NativeSourcePumpkinAfterMix41(p,old);
+ if(kind==915&&!NativeSourceUltimateCannon915AfterMix41(p,old))return false;
  if(kind==964&&!NativeSourceUltimateMelon964AfterMix41(p,old))return false;
  // Original CheckMix removes the remaining multi-Puff ingredients with Die0.
  const uint16_t removeKind=kind==942?1152:kind==943?1203:kind==914?952:kind==977?990:kind==1290?6:kFusionNoPlant;

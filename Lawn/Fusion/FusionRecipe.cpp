@@ -746,6 +746,7 @@ const FusionRecipe kRecipes[] =
     {958, 19, 996}, // Fusion4.1 source acquisition
     {959, 13, 965}, // Fusion4.1 source acquisition
     {963, 16, 969}, // Fusion4.1 source acquisition
+    {964, 28, 915}, // Fusion4.1 source acquisition
     {965, 2, 959}, // Fusion4.1 source acquisition
     {968, 1, 905}, // Fusion4.1 source acquisition
     {968, 3, 969}, // Fusion4.1 source acquisition
