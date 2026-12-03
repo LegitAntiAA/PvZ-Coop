@@ -1,3 +1,5 @@
+#include "FusionSourceSnowBird4001_41.h"
+#include "FusionSourceSnowBird4001_41Rules.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeShooterBatch.h"
@@ -473,6 +475,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 
 #include "FusionSourcePuffJala41.inc"
 #include "FusionSourcePlantwalker41.inc"
+#include "FusionSourceSnowBird4001_41.inc"
 #include "FusionSourceNightWalker41.inc"
 #include "FusionSourceSeaMine41.inc"
 #include "FusionSourcePeaMine1007_41.inc"
@@ -495,7 +498,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(d->kind==1364)return Potathisom41Initialize(p);
  if(d->kind==983)return DeathMine983Initialize41(p);
  if(d->kind==1401)return IceMine1401Initialize41(p);
- if(d->kind==4000)return InitializeNativeSourceNightWalker41(p);
+ if(d->kind==4000||d->kind==4001)return InitializeNativeSourceNightWalker41(p);
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==250)return InitializePresentZombie250_41(p);
  if(d->kind==211)return InitializeCoffee211_41(p);
@@ -563,7 +566,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(d->kind==1364)return Potathisom41Update(p);
  if(d->kind==983)return DeathMine983Update41(p);
  if(d->kind==1401)return IceMine1401Update41(p);
- if(d->kind==4000)return UpdateNativeSourceNightWalker41(p);
+ if(d->kind==4000||d->kind==4001)return UpdateNativeSourceNightWalker41(p);
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==250)return UpdatePresentZombie250_41(p);
  if(d->kind==211)return UpdateCoffee211_41(p);

@@ -1,3 +1,4 @@
+#include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativePlantwalker41.h"
 #include "FusionNativeTower41.h"
@@ -218,6 +219,7 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
 {
  if(NativeSourceSeaNut1293Rolling41(p))return true; // Actual SeaNut.Crashed does not delegate outside status0.
+ if(SourceSnowBird4001Crashed41(p))return true;
  if(NativeSourcePlantwalker41Crashed(p,boss))return true;
  if(NativeSourcePumpkinCrashed41(p))return true;
  if(CrashedNativeSourceTower368_41(p))return true;

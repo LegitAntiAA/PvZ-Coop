@@ -35,7 +35,7 @@ inline constexpr uint8_t indices[]={0,1,2};
 inline constexpr FusionSourceGraph313Layer layers[]={{0,indices,3,nullptr,0,false}};
 inline constexpr FusionSourceGraph313 graph={4001,states,3,layers,1};
 inline constexpr SourceAttackPhase41 phases[]={SourceAttackPhase41(17),SourceAttackPhase41(18),SourceAttackPhase41(19)};
-inline bool Fade(SourceAttackPhase41 from,SourceAttackPhase41 to,float seconds){return from==phases[0]&&to==phases[2]&&seconds==0.2f;}
+inline bool Fade(SourceAttackPhase41 from,SourceAttackPhase41 to,float seconds){return to==phases[2]&&(((from==phases[0]||from==phases[2])&&seconds==0.2f)||(from==phases[1]&&seconds==0.1f));}
 inline const SourcePlantGraph41Profile profile=[] {SourcePlantGraph41Profile p{&graph,phases,false,"idle",1,false,FusionSourceGraph313Param::Shoot2,ReadNativeSourceNightWalker41Graph,nullptr,nullptr,nullptr,MoveNativeSourceNightWalker41Root,Fade};p.primaryParameter=FusionSourceGraph313Param::Die;return p;}();
 inline constexpr SourceNightWalker41RootKey r2[]={{0.0f,0.0f,0.0f,-1.6666666f},{2.0f,-3.3333333f,-1.6666671f,0.0f}};
 }

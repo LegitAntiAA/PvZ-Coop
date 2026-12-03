@@ -227,12 +227,14 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     }else if(!SourceJalaGatling312Fresh41(v.sourceJalaGatling312_41))io.valid=false;
     if(!SourceDirectShooterTail8FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceDirectShooterTail8_41))io.valid=false;
     if(!SourceSniperLeaves41FieldsValid(v.kind,FusionUsesSource41Plant(v.kind),v.sourceSniperLeaves41))io.valid=false;
-    if(FusionUsesSource41Plant(v.kind)&&(SourceTumble41Kind(v.kind)||v.kind==4000)){
+    if(FusionUsesSource41Plant(v.kind)&&(SourceTumble41Kind(v.kind)||v.kind==4000||v.kind==4001)){
         auto&s=v.sourcePlantwalker41;io.Bool(s.ready);io.Bool(s.startMove);io.Bool(s.signalUsed);io.Bool(s.iceFrozen);
         io.U8(s.towards);io.F32(s.rollSpeed);io.F32(s.worldX);io.F32(s.worldY);
-        if(v.kind==4000){io.Bool(s.dying);io.I32(s.column);}
+        if(v.kind==4000||v.kind==4001){io.Bool(s.dying);io.I32(s.column);}
         if(!SourcePlantwalker41Valid(v.kind,s))io.valid=false;
     }else if(!SourcePlantwalker41Fresh(v.sourcePlantwalker41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==4001)io.Bool(v.sourceSnowBird4001Be41);
+    else if(v.sourceSnowBird4001Be41)io.valid=false;
     io.U16(v.waterTargetId); io.U32(v.waterTargetToken);
     io.U16(v.sourceFollowPlant41.id);io.U32(v.sourceFollowPlant41.token);
     io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);io.U16(v.sourceJalapuff41.id);io.U32(v.sourceJalapuff41.token);
@@ -1060,9 +1062,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                (v.shootSeconds!=-1&&(v.shootSeconds<0||v.shootSeconds>=.1f)))return false;
             continue;
         }
-        if(FusionUsesSource41Plant(v.kind)&&v.kind==4000){
+        if(FusionUsesSource41Plant(v.kind)&&(v.kind==4000||v.kind==4001)){
             if(!SourcePlantwalker41Valid(v.kind,v.sourcePlantwalker41)||!SourceNightWalker41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
-               !SourceReactive41ClockValid(v.kind,v.sourceAttribute41)||v.sourceAttributeCount41||v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||
+               !SourceReactive41ClockValid(v.kind,v.sourceAttribute41)||v.sourceAttributeCount41||v.batchMode||v.batchBagCount||v.batchRageTicks||(v.kind==4001?v.damageStage>2:v.damageStage!=0)||
                v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||((v.waterTargetId==0)!=(v.waterTargetToken==0)))return false;
             continue;
         }

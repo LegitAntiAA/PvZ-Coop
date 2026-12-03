@@ -4,6 +4,7 @@ bool IsNativeSourceCherryRunner41(const Plant* p)
 bool NativeSourcePlantListed41(const Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!p||!d||!FusionUsesSource41Plant(d->kind))return true;
+ if(NativeSourcePlantwalker41Moving(p))return false; // Actual shared AttributeEvent RemoveFromList.
  if(d->kind==1293)return !NativeSourceSeaNut1293Rolling41(p);
  if(d->kind==1471)return d->batchMode==0; // Actual BindHost removes this allocation from source lists/grid once.
  if(IsNativeSourceCherryRunner41(p))return p->mState!=STATE_DOINGSPECIAL;

@@ -1,3 +1,4 @@
+#include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
@@ -587,6 +588,11 @@ void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ if(SourceSnowBird4001Owned41(p)){
+  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
+  GetNativePlantData(p)->sourceSnowBird4001Be41=true; // Own prefix runs even when inherited damage returns early.
+  ApplyNativeSourcePlantDamageCore41(p,damage,sourceType);SourceSnowBird4001AfterDamage41(key);return;
+ }
  if(TryNativeSourceElementWallNutDamage41(p,damage,sourceType))return;
  if(TryNativeSourceTemporalWallNutDamage41(p,damage,sourceType))return;
  if(TryNativeSourceWallNutWeaponDamage41(p,damage,sourceType))return;

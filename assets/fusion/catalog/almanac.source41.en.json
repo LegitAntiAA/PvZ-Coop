@@ -4997,6 +4997,14 @@
       "sourceFieldsSha256": "41dc3f98c464883c36dc30168f946b3bea16c62a79ad83a674dbaab393df14f9"
     },
     {
+      "id": 4001,
+      "name": "Snowbeak (Friendly)",
+      "introduce": "<align=left><color=black>Snowbeaks were once thought to be extinct, until a population was discovered living in the tundra. The discovery baffled researchers, who had no idea how the dodo's descendants had survived in such an inhospitable environment. It was eventually found that this unusual branch of dodo bird had somehow evolved the ability to photosynthesise, using its tail to absorb and store sunlight. Professor Cherryz was particularly fascinated by the discovery, though he still hasn't quite gotten over being fooled by their supposed extinction.</color>",
+      "info": "An ancient tundra creature known only from old records, friendly only because it was attacked by the Automata.\n\n<color=black>Toughness: </color><color=#8B0000>3000</color>\n<color=black>Damage: </color><color=#8B0000>200 (Non-bite)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Drops 50 Sun upon death or leaving the field.\n<color=black>•</color> Initially wanders between Columns 6 and 10. After being hit by an enemy projectile, switches to the plant side and stops wandering.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ed13512913c931ebaf56a9e69010f2b8a27a4042417904580e4300d3eebf0122"
+    },
+    {
       "id": 5000,
       "name": "SP Phoenix Drone",
       "introduce": "<align=left><color=black>Perhaps... conquering the skies was never the limit. After becoming a legend, could there still be another transformation waiting? Once again, the phoenix passes through the flames. Its new feathers shimmer brilliantly, carrying a piercing gaze within. \"It is time... to find the paulownia that belongs to me.\"</color>",
