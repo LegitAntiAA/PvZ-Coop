@@ -1013,6 +1013,14 @@
       "sourceFieldsSha256": "6e2a61e744f329db5425925e6d3692e89009da3a55a38e1017f214d7e2711eec"
     },
     {
+      "id": 936,
+      "name": "Radiant Pot",
+      "introduce": "<align=left><color=black>Deep in the garden, where the sun always shines, Radiant Pot stands in quiet devotion. He doesn't chatter, nor does he boast—he simply gives, weaving sunlight into golden coins, waiting patiently for you to grow as <i>radiant</i> as he is.</color>",
+      "info": "Radiant Pot generates lots of Coins and Sun, especially if you're running low!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special:</color><color=#8B0000>\n<color=black>•</color> Produces 50 Sun and 300 Coins every n=(Current Sun/1000) Seconds, where 3 ≤ n ≤ 15.\n<color=black>•</color> Inherits Golden Pot's Ultimate-syncing ability.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Upgrade costs from Silver Pots to Golden Pots will not exceed 8000\n2. Coins exceeding the maximum amount will be converted into Sun at a rate of 2:1</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sunflower > Golden Pot</color>\n",
+      "sourceFieldsSha256": "1c163d58c2ab1497abd450332f7416066fe110726b24a161a64ac21e2f11e51c"
+    },
+    {
       "id": 938,
       "name": "Avarice-shroom",
       "info": "Avarice-shroom summons Mini-bosses, which give you extra points if defeated!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Calamity-shroom's Modifier</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Calamity-shroom.\n<color=black>•</color> Summons a Mini-boss Zombie depending on the scene:\nDay: Professor Cherryz | Night: Giga Football Striker | Pool: Jackson Worldwide | Fog: Skystrider Mecha | Roof Day: Pozeidon | Roof Dusk: Clown Jill-in-the-Box | Roof Night: Ultra Mecha-nut\n<color=black>•</color> At the same time, summons its ordinary Odyssey variant on all rows.\n<color=black>•</color> Defeating the Mini-boss Zombie gives you a ton of Sun, Coins, and points.\n<color=black>•</color> Defeating an ordinary Odyssey variant gives you 1 Plant Giftbox.\n<color=black>•</color> It can only be summoned once per round. This plant will not spawn from a Plant Giftbox.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. Avarice-shroom Subspecies Unlocked</color>",
@@ -1179,6 +1187,14 @@
       "info": "Cryolina Reaper gains charges through the death of zombie armies, using the charges to give saving grace to dying plants.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color><color=black>\nToughness: </color><color=#8B0000>64k</color><color=black>\nDamage: </color><color=#8B0000>3600 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enters the field with 1 soul charge. Can hold a max of 3 soul charges. Gains 1 charge for every 500 zombies that die on either side.\n<color=black>•</color> When a plant takes fatal damage, consumes 1 charge to leave it at 1 HP, then:\n- Restores 50% of max HP to all plants on the field\n- Triggers a Jalapeno effect once in every lane (not affected by damage reduction)\n- Triggers an Ice-shroom effect once\n<color=black>•</color> Upon death, triggers a Jalapeno effect once in every lane (not affected by damage reduction), then triggers an Ice-shroom effect once.</color>\n<color=black>•</color> The maximum number of Cryolina Reapers that can be on the lawn at once is [(number of map rows) + 2].\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Soul charge cap increased to 10, now gains 1 soul charge whenever a Mini-boss dies\n2. When using a soul charge, also grants 1s of invincibility to all plants</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spicicle + Spicicle</color>\n",
       "sourceFieldsSha256": "4d6dbbe1443e2fc84807e2f433fbb61b96f4711ea1779ce927743e6e239194d6"
+    },
+    {
+      "id": 978,
+      "name": "Cornposter Pot",
+      "introduce": "<align=left><color=black>Cornposter Pot works at the factory, coating little Squashes in layers of butter, and has saved up a full year of vacation. But when he finally set foot on the island he had long dreamed of, he found more tourists there than zombies- so many that he nearly melted like butter. Forced to abandon the trip, he chose instead to stay home and bake his favorite buttercup cake.</color>",
+      "info": "Cornposter Pot uses a few 'slippery' tricks to make zombies struggle to progress.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Cornveyor Weed's Modifier</color><color=black>\nDamage: </color><color=#8B0000>300 (Squash)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Cornveyor Weed. Short plant.\n<color=black>•</color> Increases the butter chance for Kernel-pult plants on it from 25% to 50%.\n<color=black>•</color> Can generate mini Butter Squashes (only one can exist at a time for each Cornposter). The mini Butter Squash leaps toward the nearest zombie up to 1.5 tiles, then lands, applying a 1-second butter stun to each zombie it crushes. It can bounce up to 6 times before disappearing.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Cornposter Pot's Butter stun duration ×3 | Cornposter Pot Subspecies Unlocked\n2. Butter Chance for the plant above 50% → 100%</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Flower Pot</color>\n",
+      "sourceFieldsSha256": "fc66c4fad3e73107c99a0b048272e925e02e64332a067b6fa641279e2f4299c8"
     },
     {
       "id": 979,

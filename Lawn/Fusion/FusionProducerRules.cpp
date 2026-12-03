@@ -17,6 +17,7 @@ bool TryAdvanceFusionPeaSunSource41Shot(uint32_t previous, uint32_t& next, int& 
 namespace
 {
 constexpr FusionProducerProfile sourceProducer41Profiles[]={
+    {936,15,1,FusionProducerGate::GameRunning,FusionProducerMode::MoneyPot},
     {1324,15,1,FusionProducerGate::AnimatorSpeed},
     {210,20,2,FusionProducerGate::AnimatorSpeed},
     {230,25,1,FusionProducerGate::AnimatorSpeed},{231,25,1,FusionProducerGate::AnimatorSpeed},{232,25,1,FusionProducerGate::AnimatorSpeed},

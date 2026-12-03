@@ -1,3 +1,7 @@
+#include "FusionNativePotTail41.h"
+#include "FusionNativeLittleSquash41.h"
+#include "FusionNativeDroppedCards269.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativeTower41.h"
 #include "../Net/NetPresentation.h"
 #include "FusionNativeWorldRemainder269.h"
@@ -889,5 +893,7 @@ void NativeSourceProducer41PlantRemoving(Plant*p,int reason)
     }
     if(world.Same())(void)SpawnNativeSourceEffect269(world.board,118,x,y,order,true);
 }
+
+#include "FusionSourcePotTail41.inc"
 
 }

@@ -557,6 +557,7 @@ const FusionRecipe kRecipes[] =
     {27, 30, 1133}, // Pot + Umbrellaleaf -> UmbrellaPot
     {27, 31, 1136}, // Pot + Marigold -> SilverPot
     {27, 32, 1125}, // Pot + Melonpult -> MelonPot
+    {27, 970, 978}, // Fusion4.1 source acquisition
     {27, 979, 5005}, // Fusion4.1 source acquisition
     {27, 1109, 1405}, // Fusion4.1 source acquisition
     {28, 3, 1263}, // Reviewed Fusion4.1 defender acquisition

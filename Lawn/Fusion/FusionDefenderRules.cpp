@@ -28,6 +28,7 @@ constexpr FusionDefenderProfile profiles[] = {
     {931,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,16000,450,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
     {913,FusionDefenderFamily::TallNut,FusionDefenderLayer::Body,32000,350,9000,FusionDefenderBite::None,{"tnf1","tnf2","tnf3"},kDefenderPendingNone},
     {925,FusionDefenderFamily::TallNut,FusionDefenderLayer::Body,32000,350,9000,FusionDefenderBite::None,{"ObsidianPotatoNut_body","ObsidianPotatoNut_body2","ObsidianPotatoNut_body3"},kDefenderPendingNone},
+    {978,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,350,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {936,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,9999,5000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1029,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,8000,100,5000,FusionDefenderBite::None,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingEquipment},
     {1048,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::ReflectHalf,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},

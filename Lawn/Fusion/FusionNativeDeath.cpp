@@ -1,3 +1,4 @@
+#include "FusionNativePotTail41.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
@@ -188,6 +189,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     SourceSnowBird4001Removing41(plant,sourceReason);
     RemoveNativeSourceElementWallNut41(plant);
     RemoveNativeSourceTemporalWallNut41(plant);
+    NativeSourcePotTailRemoving41(plant,sourceReason);
     ApplyNativeSourcePotEffectsRemoving41(plant); // Actual unconditional Pot.Must54, including existing relocation/Mix removal.
     RemoveNativeSourceBloverMine1426_41(plant); // Actual unconditional Must removes Event19 listener.
     NativeSourceDeathMine983Removing41(plant,sourceReason);

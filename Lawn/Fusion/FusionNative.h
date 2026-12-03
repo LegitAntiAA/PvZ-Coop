@@ -282,6 +282,7 @@ struct NativePlantData
     int32_t sourceShootingLevel41=0; // Actual Plant.shootingLevel(+128), independent from attributeCount and controller event cursors.
     SourceSea960_41State sourceSea960_41;
     SourceProducer41State sourceProducer41;
+    float sourcePotTailTimer978_41=0; // Actual SuperCaltropPot.timer640; default0, then8.
     SourceHamburger243_41State sourceHamburger243_41;
     SourceSpruce41State sourceSpruce41;
     SourceAttributeClock41 sourceAttribute41;
@@ -444,6 +445,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!std::isfinite(d.sourceWetRemaining41)||d.sourceWetRemaining41<0||d.sourceWetRemaining41>5||
        !std::isfinite(d.sourceWetContribution41)||(d.sourceWetContribution41!=0&&d.sourceWetContribution41!=-.25f&&d.sourceWetContribution41!=-.5f&&d.sourceWetContribution41!=-.75f)||
        ((d.sourceWetRemaining41==0)!=(d.sourceWetContribution41==0))||!std::isfinite(d.sourceAttackTickFraction41)||d.sourceAttackTickFraction41<0||d.sourceAttackTickFraction41>=1)return false;
+    if(!std::isfinite(d.sourcePotTailTimer978_41)||d.sourcePotTailTimer978_41<0||d.sourcePotTailTimer978_41>8||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=978)&&d.sourcePotTailTimer978_41!=0))return false;
     if(!SourceProducer41StateValid(d.kind,d.sourceProducer41)||
        (d.sourceProducer41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceProducer41Kind(d.kind))))return false;
     if(!SourceSea960_41Fresh(d.sourceSea960_41)&&

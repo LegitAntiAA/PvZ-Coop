@@ -1,3 +1,5 @@
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeButter.h"
 #include "FusionButterRules.h"
 #include "FusionNative.h"
@@ -11,6 +13,36 @@
 
 namespace LawnFusion
 {
+namespace {
+bool ApplyNativeButterCore41(Zombie*zombie,int ticks,bool showSprite,const NativePoisonRecipient41*allocated)
+{
+    const auto* before = GetNativeZombieButterData(zombie);
+    const int beforeTicks = zombie->mButteredCounter;
+    // An untracked native butter effect was visible; an expired record is not.
+    const bool beforeVisible = beforeTicks > 0 && (!before || before->visible);
+    bool visible = false;
+    if (!TryPrepareFusionButter(beforeTicks, beforeVisible, ticks, visible,showSprite)) return false;
+    auto* data = allocated?&GetNativeContext(zombie->mBoard)->butterZombies.try_emplace(allocated->localUID).first->second:GetOrCreateNativeZombieButterData(zombie);
+    if (!data) return false;
+
+    auto*b=zombie->mBoard;auto*app=zombie->mApp;const auto epoch=GetNativeContext(b)->epoch;
+    const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mZombies.DataArrayGetID(zombie);
+    const auto*source=GetNativeSourceZombieData(zombie);const auto token=source?source->instanceToken:0;
+    zombie->ApplyButter(ticks); // Existing native counter and genuine source virtual override.
+    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+    zombie=allocated?ResolveNativePoisonRecipient41(*allocated):b->mZombies.DataArrayTryToGet(uid);source=GetNativeSourceZombieData(zombie);
+    if(!zombie||(!allocated&&zombie->mDead)||(token&&(!source||source->instanceToken!=token)))return true;
+    data=allocated?&GetNativeContext(b)->butterZombies.try_emplace(allocated->localUID).first->second:GetOrCreateNativeZombieButterData(zombie);if(!data)return true;
+    if(source&&FusionUsesSource41Zombie(source->kind))AddNativeSourceStarMissionCount41(b,51);
+    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+    zombie=allocated?ResolveNativePoisonRecipient41(*allocated):b->mZombies.DataArrayTryToGet(uid);source=GetNativeSourceZombieData(zombie);
+    if(!zombie||(!allocated&&zombie->mDead)||(token&&(!source||source->instanceToken!=token)))return true;
+    data=allocated?&GetNativeContext(b)->butterZombies.try_emplace(allocated->localUID).first->second:GetOrCreateNativeZombieButterData(zombie);if(!data)return true;
+    data->ticks = zombie->mButteredCounter; // Snapshot mirror only; no second ticking.
+    data->visible = visible;
+    return true;
+}
+}
 bool ApplyNativeFusionButter(Zombie* zombie, int ticks, bool showSprite)
 {
     if (!zombie || !zombie->mApp || !zombie->mBoard || zombie->mApp->mBoard != zombie->mBoard ||
@@ -24,27 +56,17 @@ bool ApplyNativeFusionButter(Zombie* zombie, int ticks, bool showSprite)
     else if(NativeZombie313StatusTarget(zombie,FusionExtendedEffect313::Butter,source313)){if(!source313)return false;}
     else if(!zombie->mHasHead||!zombie->CanBeFrozen()||zombie->IsTangleKelpTarget()||zombie->IsBobsledTeamWithSled()||zombie->IsFlying())return false;
 
-    const auto* before = GetNativeZombieButterData(zombie);
-    const int beforeTicks = zombie->mButteredCounter;
-    // An untracked native butter effect was visible; an expired record is not.
-    const bool beforeVisible = beforeTicks > 0 && (!before || before->visible);
-    bool visible = false;
-    if (!TryPrepareFusionButter(beforeTicks, beforeVisible, ticks, visible,showSprite)) return false;
-    auto* data = GetOrCreateNativeZombieButterData(zombie); // Validates the allocated full generation.
-    if (!data) return false;
+    return ApplyNativeButterCore41(zombie,ticks,showSprite,nullptr);
+}
 
-    auto*b=zombie->mBoard;auto*app=zombie->mApp;const auto epoch=GetNativeContext(b)->epoch;
-    const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mZombies.DataArrayGetID(zombie);
-    const auto*source=GetNativeSourceZombieData(zombie);const auto token=source?source->instanceToken:0;
-    zombie->ApplyButter(ticks); // Existing native counter and genuine source virtual override.
-    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
-    zombie=b->mZombies.DataArrayTryToGet(uid);source=GetNativeSourceZombieData(zombie);
-    if(!zombie||zombie->mDead||(token&&(!source||source->instanceToken!=token)))return true;
-    data=GetOrCreateNativeZombieButterData(zombie);if(!data)return true;
-    if(source&&FusionUsesSource41Zombie(source->kind))AddNativeSourceStarMissionCount41(b,51);
-    data->ticks = zombie->mButteredCounter; // Snapshot mirror only; no second ticking.
-    data->visible = visible;
-    return true;
+bool ApplyNativeSourceButterAllocated41(const NativePoisonRecipient41&key,int ticks,bool showSprite)
+{
+ auto*z=ResolveNativePoisonRecipient41(key);const auto*d=GetNativeSourceZombieData(z);
+ if(!z||!d||!key.app||key.app->NetIsClient()||z->mNetGhost||!FusionUsesSource41Zombie(d->kind)||!NativeSourceDamage41WorldSupported(key.board)||ticks<=0)return false;
+ bool source313=false;
+ if(HasNativeSource41Controls(z)){if(!NativeSource41ControlAllowed(z,FusionControlOperation41::Buttered))return true;}
+ else if(NativeZombie313StatusTarget(z,FusionExtendedEffect313::Butter,source313)&&!source313)return true;
+ return ApplyNativeButterCore41(z,ticks,showSprite,&key);
 }
 
 bool ShouldDrawNativeButter(const Zombie* zombie)

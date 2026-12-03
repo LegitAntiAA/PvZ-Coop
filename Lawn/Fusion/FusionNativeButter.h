@@ -5,6 +5,9 @@ class Zombie;
 
 namespace LawnFusion
 {
+struct NativePoisonRecipient41;
+// Exact source virtual SetButter on an already captured full generation.
+bool ApplyNativeSourceButterAllocated41(const NativePoisonRecipient41&,int ticks,bool showSprite=true);
 bool ApplyNativeFusionButter(Zombie* zombie, int ticks, bool showSprite = true);
 bool ShouldDrawNativeButter(const Zombie* zombie);
 }

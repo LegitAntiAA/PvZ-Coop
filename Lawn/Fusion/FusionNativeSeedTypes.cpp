@@ -43,6 +43,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(FusionUsesSource41Plant(kind)&&(kind==234||kind==1003||kind==1010||kind==1236||kind==1257||kind==1355))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&(kind==1444||kind==1164||kind==1352||kind==1190||SourcePumpkin41Kind(kind)))return SEED_PUMPKINSHELL;
     if(FusionUsesSource41Plant(kind)&&SourceShooterGroup41Kind(kind))return kind==1306?SEED_GATLINGPEA:kind==1330||kind==1485||kind==1497?SEED_THREEPEATER:SEED_FUMESHROOM;
+    if(FusionUsesSource41Plant(kind)&&(kind==936||kind==978))return SEED_FLOWERPOT;
     if(FusionUsesSource41Plant(kind)&&SourceProducer41Kind(kind))return SEED_SUNFLOWER;
     if((kind==1297||kind==1305)&&FusionUsesSource41Plant(kind))return SEED_SEASHROOM;
     if(kind==1249&&FusionUsesSource41Plant(kind))return SEED_POTATOMINE;

@@ -267,6 +267,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     io.F32(damage.fragileRemaining101);
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==978)io.F32(v.sourcePotTailTimer978_41);else if(v.sourcePotTailTimer978_41!=0)io.valid=false;
     FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
@@ -595,6 +596,13 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
     {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::LittleSquash41){
+        auto&s=v.littleSquash41;io.I32(s.damage);io.U8(s.status);io.U8(s.crashes);io.F32(s.timer);auto&t=s.timeline;
+        io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
+        io.Bool(t.shootQueued);io.Bool(t.shoot2Queued);io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);
+        io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U16(s.events);
+        if(!SourceLittleSquash41Valid(s))io.valid=false;
+    }else if(!SourceLittleSquash41Fresh(v.littleSquash41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::LoonNut41){
         auto&s=v.loonNut41;io.I32(s.damage);io.I32(s.hitCount);io.U8(s.direction);io.Bool(s.hit);
         if(!SourceLoonNut41Valid(s))io.valid=false;
@@ -1253,6 +1261,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1199){if(v.batchMode!=0&&v.batchMode!=18)return false;if(v.batchShotCount||v.batchRageTicks||v.batchBagCount||v.pendingProductionTicks||v.productionTicks>100||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceTorch41MainKind(v.kind)){if(v.batchRageTicks||v.batchBagCount||v.batchMode||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==228){if((v.batchMode!=0&&v.batchMode!=25)||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||!v.sourceAttack41.timeline.ready||!SourceNecroflame228AttackValid41(v.sourceAttack41,v.batchShotCount))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==978){
+            if(v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||!SourceShooterParent41Fresh(v.sourceAttack41.parent)||v.batchShotCount||v.batchMode||v.batchRageTicks||v.batchBagCount||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.damageStage||v.waterTargetId||v.waterTargetToken)return false;continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&SourceProducer41Kind(v.kind)){
             if(!v.sourceProducer41.ready||v.productionTicks||v.pendingProductionTicks||v.batchShotCount||v.batchMode||v.batchBagCount||v.batchRageTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;continue;
         }

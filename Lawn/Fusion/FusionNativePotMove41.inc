@@ -86,7 +86,7 @@ bool PotMove41Unique(const NativePlant41Key&owner,const std::vector<NativePlant4
  return true;
 }
 bool PotMove41BornBase(uint16_t k){return k==1195||SourcePotMovedBase41Kind(k);}
-bool PotMove41DeathBase(uint16_t k){return k==226||k==1195||SourcePotMovedBase41Kind(k);}
+bool PotMove41DeathBase(uint16_t k){return k!=936&&k!=978&&(k==226||k==1195||SourcePotMovedBase41Kind(k));}
 }
 float GetNativeSourceLobberInterval41(Plant*p,float original)
 {

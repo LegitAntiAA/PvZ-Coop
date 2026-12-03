@@ -1,3 +1,4 @@
+#include "FusionNativeLittleSquash41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativePeaPult41.h"
@@ -286,7 +287,7 @@ void LoadAnimation(FusionAnimation& animation, LawnApp* app, const std::filesyst
 uint16_t EmbeddedProjectileModelKey(uint16_t kind)
 {return kind==9||kind==13||kind==15||kind==21||kind==22||kind==24||kind==30||kind==97?uint16_t(3000+kind):0;}
 int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
-{if(family==NativeWorldRemainder269Family::LoonNut41)return type<sourceLoonNut41Profiles.size()?59+type:-1;
+{if(family==NativeWorldRemainder269Family::LittleSquash41)return type==0?71:-1;if(family==NativeWorldRemainder269Family::LoonNut41)return type<sourceLoonNut41Profiles.size()?59+type:-1;
  if(family==NativeWorldRemainder269Family::PotatoSeed41)return type==0?58:-1;
  if(family==NativeWorldRemainder269Family::FlyingDragon979_41)return type==0?57:-1;
  if(family==NativeWorldRemainder269Family::Tentacle960_41)return type<=3?53+type:-1;
@@ -297,10 +298,10 @@ int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
  switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;case 6:return 50;default:return -1;}}
 const char* WorldAuxPackage(int key)
-{if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].package;switch(key){case 58:return "aux-source41-potato-seed";case 57:return "aux-source41-flying-dragon979";case 53:return "aux-source41-tentacle-0";case 54:return "aux-source41-tentacle-1";case 55:return "aux-source41-tentacle-2";case 56:return "aux-source41-tentacle-3";case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
+{if(key==71)return "aux-source41-little-squash-butter";if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].package;switch(key){case 58:return "aux-source41-potato-seed";case 57:return "aux-source41-flying-dragon979";case 53:return "aux-source41-tentacle-0";case 54:return "aux-source41-tentacle-1";case 55:return "aux-source41-tentacle-2";case 56:return "aux-source41-tentacle-3";case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
   case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";case 50:return "aux-source41-doomstar6";case 51:return "aux-source41-little-cabbage-squash";case 52:return "aux-source41-portal-corn-black-hole";default:return nullptr;}}
 const char* WorldAuxSource(int key)
-{if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].resource;switch(key){
+{if(key==71)return "Resources/items/littlesquash/LittleSquash_butter.prefab";if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].resource;switch(key){
  case 58:return "Resources/plants/doomshroom/potatodoom/Bullet_potato.prefab";
  case 57:return "Resources/plants/cherrybomb/cherryjalapeno/bamboodragon/flyingdragon/FlyingDragon.prefab";
  case 53:return "Resources/plants/seashroom/ultimateseashroom/tentacle/Tentacle.prefab";
@@ -338,6 +339,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{978,"plant-source41-978","portrait-source41-978"},
 PlantPackage{988,"plant-source41-988","portrait-source41-988"},
 PlantPackage{1227,"plant-source41-1227","portrait-source41-1227"},
 PlantPackage{1204,"plant-source41-1204","portrait-source41-1204"},
@@ -973,7 +975,7 @@ PlantPackage{913,"batch-913","portrait-source41-913"},
 PlantPackage{925,"batch-925","portrait-source41-925"},
 PlantPackage{1181,"plant-source41-1181","portrait-source41-1181"},
 PlantPackage{1176,"plant-source41-1176","portrait-source41-1176"},
-PlantPackage{936,"batch-936","portrait-batch-936"},
+PlantPackage{936,"plant-source41-936","portrait-source41-936"},
 PlantPackage{1077,"plant-source41-1077","portrait-source41-1077"},
 PlantPackage{30,"plant-source41-30","portrait-source41-30"},
 PlantPackage{1115,"plant-source41-1115","portrait-source41-1115"},
@@ -2336,12 +2338,13 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
    if(c.at("typeId")==198||c.at("typeId")==199)proof.push_back(c.at("fileId").get<int64_t>());
    if((key==0||key==48||key==51||(key>=53&&key<=56))&&!proof.empty())throw std::runtime_error("unexpected source AUX particle component");
    if(key>=59&&key<71&&(!proof.empty()||source.at("nodes").size()!=3||source.at("sprites").size()!=2||!source.at("ignoredBindings").empty()||!source.at("applyRootMotion").get<bool>()))throw std::runtime_error("source LoonNut hierarchy differs");
+   if(key==71&&(!proof.empty()||source.at("nodes").size()!=5||source.at("sprites").size()!=2||!source.at("ignoredBindings").empty()||source.at("applyRootMotion").get<bool>()))throw std::runtime_error("source LittleSquash butter hierarchy differs");
    if(key==58&&(!proof.empty()||source.at("nodes").size()!=1||source.at("sprites").size()!=1||!source.at("ignoredBindings").empty()))throw std::runtime_error("source PotatoSeed hierarchy differs");
    if(key==57&&(proof.size()!=2||source.at("nodes").size()!=6||source.at("sprites").size()!=4||!source.at("ignoredBindings").empty()))throw std::runtime_error("source FlyingDragon hierarchy differs");
    if(key==49&&proof.size()!=4)throw std::runtime_error("source PortalBall particle component count differs");
   if(key==50&&proof.size()!=2)throw std::runtime_error("source DoomStar particle component count differs");
    if(key==52&&proof.size()!=2)throw std::runtime_error("source BlackHole particle component count differs");
-    if((key<59||key>=71)&&key!=58&&key!=57&&key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52&&(key<53||key>56))
+    if((key<59||key>=71)&&key!=71&&key!=58&&key!=57&&key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52&&(key<53||key>56))
   {
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
@@ -2370,6 +2373,7 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
         std::abs(model->GetStateDurationSeconds("fire",1)-.21666667f)>1e-5f)throw std::runtime_error("source FlyingDragon controller differs");
     }
     else if(key>=53&&key<=56){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("grab")!=0||model->GetStateLayer("idle2")!=0)throw std::runtime_error("source Tentacle controller differs");}
+    else if(key==71){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("jump")!=0||model->GetStateLayer("jumppop")!=0||model->GetStateSpeed("jumppop",0)!=1.8f||model->GetStateDurationSeconds("idle",1)!=2.f)throw std::runtime_error("source LittleSquash butter controller differs");}
     else if(key>=59&&key<71){
      if(model->IsStatic()||model->GetStateLayer("walk")!=0||model->GetStateSpeed("walk",0)!=1.f||
         model->GetStateDurationSeconds("walk",1)!=1.f||source.at("controller").at("states").size()!=1||!model->GetEvents("walk").empty())throw std::runtime_error("source LoonNut walk controller differs");
@@ -2385,6 +2389,13 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
 bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
 {
  const auto* state=GetNativeWorldRemainder269AuxState(p);if(!state)return false;
+ if(state->family==NativeWorldRemainder269Family::LittleSquash41){
+  if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(71);if(found==mImpl->worldAux.end())return true;
+  SourceAttackTimelinePose41 phase;if(!GetNativeSourceLittleSquash41Pose(p,phase))return true;auto options=CompanionOptions(p);options.extraStates.clear();
+  options.nodeWorldPositions={{"Shadow",.006f,(p->mPosY+20-p->mShadowY)/float(GetNativeFusionPixelsY(p->mBoard))}};
+  if(phase.outgoing)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+  found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+20-p->mY,1,phase.state,phase.seconds,nullptr,-1,1,&options);return true;
+ }
  if(state->family==NativeWorldRemainder269Family::LoonNut41){
   if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(WorldAuxVisualKey(state->family,state->type));if(found==mImpl->worldAux.end())return true;
   auto options=CompanionOptions(p);options.extraStates.clear();
@@ -2451,6 +2462,13 @@ bool NativeVisuals::GetWorldRemainderNodePoint(const Projectile* p,const char* n
  const auto* state=GetNativeWorldRemainder269AuxState(p);if(!mImpl||!state||!node||p->mDead)return false;
  const auto found=mImpl->worldAux.find(WorldAuxVisualKey(state->family,state->type));if(found==mImpl->worldAux.end())return false;
  auto options=CompanionOptions(p);options.extraStates.clear();float sx=0,sy=0;
+ if(state->family==NativeWorldRemainder269Family::LittleSquash41){
+  SourceAttackTimelinePose41 phase;if(!GetNativeSourceLittleSquash41Pose(p,phase))return false;
+  options.nodeWorldPositions={{"Shadow",.006f,(p->mPosY+20-p->mShadowY)/float(GetNativeFusionPixelsY(p->mBoard))}};
+  if(phase.outgoing)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+  if(!found->second->TryGetNodeOffset(node,sx,sy,phase.state,phase.seconds,nullptr,-1,1,&options))return false;const auto&b=options.boardBasis;
+  x=p->mPosX+20+b[0]*sx+b[2]*sy;y=p->mPosY+20+b[1]*sx+b[3]*sy;return true;
+ }
  const bool loon=state->family==NativeWorldRemainder269Family::LoonNut41;
  if(!found->second->TryGetNodeOffset(node,sx,sy,loon?"walk":nullptr,loon?p->mProjectileAge*.01f:0.f,nullptr,-1,1,&options))return false;const auto& b=options.boardBasis;
  x=p->mPosX+20+b[0]*sx+b[2]*sy;y=p->mPosY+p->mPosZ+20+b[1]*sx+b[3]*sy;return std::isfinite(x)&&std::isfinite(y);
@@ -2494,7 +2512,7 @@ bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node
 bool GetNativeSourceLittleCabbage41NodePoint(const Projectile* p,const char* node,float clipSeconds,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetSourceLittleCabbage41NodePoint(p,node,clipSeconds,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::LoonNut41||s->family==NativeWorldRemainder269Family::FlyingDragon979_41||s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::LittleSquash41||s->family==NativeWorldRemainder269Family::LoonNut41||s->family==NativeWorldRemainder269Family::FlyingDragon979_41||s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {
