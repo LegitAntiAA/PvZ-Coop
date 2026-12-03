@@ -37,6 +37,8 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
+    if(from==311&&k==249)return FusionUsesSource41Plant(311);
+    if(from==909&&(k==49||k==199))return FusionUsesSource41Plant(909);
     if(from==5003&&k==115)return FusionUsesSource41Plant(5003);
     if(from==1047&&k==28)return FusionUsesSource41Plant(1047);
     if(SourceUltimateMelon914Origin41(from,k)&&FusionUsesSource41Plant(uint16_t(from)))return true;
@@ -104,7 +106,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 inline bool SourceCapturedAttack41FireKind(uint16_t k)
 {switch(k){case 110:case 104:case 153:case 154:case 177:case 206:case 0:case 1:case 8:case 10:case 11:case 15:case 97:case 105:case 108:case 109:return true;default:return false;}}
 inline bool SourceCapturedAttack41FireOrigin(int from)
-{for(uint16_t k:{0,1,8,10,11,15,97,105,108,109,153,177,39,43,44,45,46,243,246})if(SourceCapturedAttack41Origin(from,k))return true;return false;}
+{for(uint16_t k:{0,1,8,10,11,15,97,105,108,109,153,177,39,43,44,45,46,243,246,249})if(SourceCapturedAttack41Origin(from,k))return true;return false;}
 inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_t k)
 {
     if(actualEmitter==915&&k==85)return FusionUsesSource41Plant(915);
@@ -121,7 +123,7 @@ inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint
     if(!SourceCapturedAttack41Payload(k))return false;
     if(from==-1&&(k==49||k==189||k==250||k==251))return true; // Real null-owner SetBullet initialization.
     if(FusionUsesSource41Plant(948)){ // The genuine Split_left turn clears torchWood88; report/class remain unchanged.
-        if(SourceUltimateTorchStar41(k)){for(uint16_t input:{uint16_t(39),uint16_t(40),uint16_t(41),uint16_t(42),uint16_t(43),uint16_t(44),uint16_t(45),uint16_t(46),uint16_t(48),uint16_t(49),uint16_t(104),uint16_t(189),uint16_t(199),uint16_t(243),uint16_t(246),uint16_t(250),uint16_t(251)})if(SourceUltimateStarTorch948Star41(input)==k&&(from==-1||SourceCapturedAttack41Origin(from,input)))return true;}
+        if(SourceUltimateTorchStar41(k)){for(uint16_t input:{uint16_t(39),uint16_t(40),uint16_t(41),uint16_t(42),uint16_t(43),uint16_t(44),uint16_t(45),uint16_t(46),uint16_t(48),uint16_t(49),uint16_t(104),uint16_t(189),uint16_t(199),uint16_t(243),uint16_t(246),uint16_t(249),uint16_t(250),uint16_t(251)})if(SourceUltimateStarTorch948Star41(input)==k&&(from==-1||SourceCapturedAttack41Origin(from,input)))return true;}
         for(const auto&t:sourceUltimateStarTorch948Tuples41)if(t.output==k&&(from==-1||SourceCapturedAttack41Origin(from,t.input)||SourceCapturedAttack41FireOrigin(from)))return true;
     }
     if((from==1417||from==-1)&&FusionUsesSource41Plant(1417)&&!torch&&!token&&SourceCabbageCaltrop1417Class41(k)&&SourceSetBulletChild41Payload(k))return true;

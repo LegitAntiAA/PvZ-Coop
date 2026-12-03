@@ -24,7 +24,7 @@ struct Key {
  bool World()const{const auto*c=app&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==lifetime?GetNativeContext(board):nullptr;return c&&c->epoch==epoch&&!c->adventureTeardown;}
  Projectile*P()const{if(!World())return nullptr;auto*p=board->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);return p&&!p->mDead&&p->mNetId==net&&d&&d->sourceRevision41&&d->kind==kind?p:nullptr;}
 };
-bool Kind(const Projectile*p){const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(SourceUltimateTorchStar41(d->kind)||SourceUltimateStarClass41(d->kind));}
+bool Kind(const Projectile*p){const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(SourceUltimateTorchStar41(d->kind)||SourceUltimateStarClass41(d->kind)||d->kind==249);}
 bool Torch(const Projectile*p){const auto*d=GetNativeProjectileData(p);if(!d||!d->lastTorchId||!d->lastTorchToken)return false;Plant*q=nullptr;while(p->mBoard->IteratePlants(q)){const auto*s=GetNativePlantData(q);if(!q->mDead&&q->mNetId==d->lastTorchId&&s&&s->instanceToken==d->lastTorchToken)return true;}return false;}
 bool CanSearch(Projectile*p,Zombie*z){return CanNativeSourceStarHitZombie41(p,z,true);}
 
@@ -82,16 +82,16 @@ bool CollideNativeSourceUltimateStar41(Projectile*p){
  std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(owner.board,order))return true;
  for(auto uid:order){auto*z=owner.board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(!CanNativeSourceStarHitZombie41(p,z)||GetNativeFusionZombieHealth(z)<=0||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
   std::array<MiasmaPoint41,8>poly;uint8_t n=0;bool enabled=false;if(!QueryNativeSourceRawRootCollider41(z,poly,n,enabled)||!enabled||n<3)continue;
-  if(SourceMine41PolygonsTouch(box,{poly.data(),n})){HitNativeSourceUltimateTorchProjectile41(p,z);return true;}
- }return true;
+  if(SourceMine41PolygonsTouch(box,{poly.data(),n})){p->DoImpact(z);return true;}
+ }return CollideNativeSourceStarAirTargets41(p);
 }
 bool StepNativeSourceUltimateStar41(Projectile*p){
  using namespace UltimateStar41Native;if(!Kind(p)||!Playing(p)||p->mDead)return false;auto*s=EditNativeStar269ProjectileState(p);auto*d=GetNativeProjectileData(p);if(!s)return false;
  if(s->sourceClassTick41==p->mBoard->mMainCounter)return true;s->sourceClassTick41=p->mBoard->mMainCounter;
  p->mRotationSpeed=std::fmod(p->mRotationSpeed+s->trackSpeed*30.f*.01f*.017453292f,6.283185307f);
  float age=0;if(!SampleNativeProjectileSourceExist41(p,age))return false;
- if(SourceUltimateStarClass41(d->kind)&&!SourceUltimateLunarStar41(d->kind)&&d->sourceMovingWay41!=11&&d->sourceMovingWay41!=3&&age>.3f&&!ResolveNativeSourceProjectileBlackHole41(p)){
-  s->backwardShot41=d->sourceMovingWay41==6||s->backwardShot41;if(!ChangeNativeProjectileSourceMovingWay41(p,3))return false;GetNativeProjectileData(p)->specialType=6;p->mMotionType=MOTION_HOMING;
+ if((SourceUltimateStarClass41(d->kind)||d->kind==249)&&!SourceUltimateLunarStar41(d->kind)&&d->sourceMovingWay41!=11&&d->sourceMovingWay41!=3&&age>.3f&&!ResolveNativeSourceProjectileBlackHole41(p)){
+  if(d->kind!=249)s->backwardShot41=d->sourceMovingWay41==6||s->backwardShot41;if(!ChangeNativeProjectileSourceMovingWay41(p,3))return false;GetNativeProjectileData(p)->specialType=6;p->mMotionType=MOTION_HOMING;
  }
  d=GetNativeProjectileData(p);if(d->kind==250||d->kind==255)s->sourceHitFilters41.push_back(0);
  if(SourceUltimateLunarStar41(d->kind)){

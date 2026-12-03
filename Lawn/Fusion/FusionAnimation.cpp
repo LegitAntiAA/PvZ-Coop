@@ -868,9 +868,37 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
         }
         const bool nativeMasks=data.contains("sourceMasks")&&!data.at("sourceMasks").empty()&&
             std::any_of(declaredFeatures.begin(),declaredFeatures.end(),[](const Json& feature){return feature=="spriteMaskV1";});
+        bool holyStar311Trails=false;
+        if(data.contains("sourceHolyStar311Trails96"))
+        {
+            const auto&proof=data.at("sourceHolyStar311Trails96");
+            constexpr const char*prefab="Resources/Plants/Travel/UltimateStar/UltimateSmallStar/UltimateHolyStarprefab.prefab";
+            constexpr const char*prefabSha="ed4245472ed3f8af3a08e57e8ad0e7b585a2f0fa827be62d9991ec5e9f776ddf";
+            const std::map<int64_t,std::string>expected={
+                {96279359913592680LL,"3cb61019e840f448aee34db42cee20459600614e1e43c272c13494124ef20ca4"},
+                {96703931505913403LL,"2b2d5c8dcc0802709d5e12ced2583587d6da4eb2189202504db22bd49b41d13c"},
+                {96880619614767448LL,"019d682b60df0d59944e7864581160f90c8b8bcedaa635e24a232a6436cbc7f4"},
+            };
+            bool sourcePinned=false;for(const auto&source:data.at("sources"))if(source.at("path")==prefab&&source.at("sha256")==prefabSha)sourcePinned=true;
+            if(data.at("sourcePrefab")!=prefab||proof.at("sourcePrefab")!=prefab||proof.at("sourcePrefabSha256")!=prefabSha||proof.at("typeId")!=96||
+               !sourcePinned||data.at("nodes").size()!=66||data.at("sprites").size()!=52||data.at("clips").size()!=5||
+               !data.at("ignoredBindings").empty()||data.at("deferredComponents")!=Json::array({96})||proof.at("components").size()!=3)
+                throw std::runtime_error("source HolyStar311 trail scope differs");
+            std::set<int64_t>seen;for(const auto&component:data.at("nonRenderingComponents"))if(component.at("typeId")==96){
+                const auto id=component.at("fileId").get<int64_t>();const auto found=expected.find(id);const auto raw=component.at("serializedComponent").get<std::string>();
+                const std::vector<unsigned char>bytes(raw.begin(),raw.end());Sha256 hash;
+                if(found==expected.end()||hash.Digest(bytes)!=found->second||!seen.insert(id).second)
+                    throw std::runtime_error("source HolyStar311 raw trail differs");
+                bool matched=false;for(const auto&entry:proof.at("components"))if(entry.at("fileId")==id&&entry.at("serializedSha256")==found->second)matched=true;
+                if(!matched)throw std::runtime_error("source HolyStar311 trail proof missing");
+            }
+            if(seen.size()!=3)throw std::runtime_error("source HolyStar311 trail component missing");
+            holyStar311Trails=true;
+        }
         for(const auto& deferred:data.value("deferredComponents",Json::array()))
         {
             if(deferred==331&&(legacyUnmaskedBackground||nativeMasks||nativeTunnel313))continue;
+            if(deferred==96&&holyStar311Trails)continue;
             if((deferred!=198&&deferred!=199)||sourceParticles.empty())throw std::runtime_error("unsupported deferred source renderer component");
         }
         bool skinFeature=false,maskFeature=false;

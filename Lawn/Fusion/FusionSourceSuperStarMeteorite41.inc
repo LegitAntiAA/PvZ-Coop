@@ -34,7 +34,8 @@ bool ImpactSourceSuperStarMeteorite41(Projectile*p,NativeWorldRemainder269AuxSta
   q->mMotionType=MOTION_STAR;Position(q,sx,sy);q->mShadowY=sy;
   q->mVelX=std::cos(angle)*.06f*float(kFusionBasePixelsX);q->mVelY=-std::sin(angle)*.06f*float(GetNativeFusionPixelsY(w.b));
   q->mVelZ=q->mAccZ=0;q->mRotation=angle;q->mRotationSpeed=0;
-  NativeProjectileData data;data.kind=shot.type==1?48:39;data.damage=shot.type==1?60:20; // Source CreateStars49FE00 never reads Solar/sun; only coin births do.data.specialType=2;
+  NativeProjectileData data;data.kind=shot.type==1?48:39;data.damage=shot.type==1?60:20; // Source CreateStars49FE00 never reads Solar/sun; only coin births do.
+  data.specialType=2;
   if(!PrepareNativeProjectileSource41(data,0,5,q->mProjectileAge)){q->Die();continue;}
   data.sourceBulletStatus41=shot.type==1?4:0;
   if(!AttachNativeProjectile(w.b,q,data)||!NativeStar269ProjectileCreated(q))q->Die();

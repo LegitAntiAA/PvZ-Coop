@@ -146,7 +146,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if(data.sourceRevision41&&data.kind==90&&data.sourceMovingWay41==8&&(data.sourceFromType41==-1||data.sourceFromType41==961))return MOTION_LOBBED;
     if(data.sourceRevision41&&SourceUltimateTorchFlat41(data.kind)&&!(data.kind==0&&data.fireState)&&data.lastTorchId&&data.lastTorchToken){switch(data.sourceMovingWay41){case 2:return MOTION_THREEPEATER;case 3:case 12:return MOTION_HOMING;case 5:case 16:return MOTION_STAR;case 6:case 7:return MOTION_BACKWARDS;case 8:case 13:case 14:return MOTION_LOBBED;default:return MOTION_STRAIGHT;}}
     if(NativeSourceProjectilePhysicalMode41(data)){switch(data.sourceMovingWay41){case 1:return MOTION_PUFF;case 2:return MOTION_THREEPEATER;case 3:case 12:return MOTION_HOMING;case 5:case 16:return MOTION_STAR;case 6:return MOTION_BACKWARDS;case 8:case 13:case 14:return MOTION_LOBBED;default:return MOTION_STRAIGHT;}}
-    if(data.sourceRevision41&&(SourceUltimateTorchStar41(data.kind)||SourceUltimateStarClass41(data.kind)))return data.specialType==6?MOTION_HOMING:MOTION_STAR;
+    if(data.sourceRevision41&&(SourceUltimateTorchStar41(data.kind)||SourceUltimateStarClass41(data.kind)||data.kind==249))return data.specialType==6?MOTION_HOMING:MOTION_STAR;
     if(data.sourceRevision41&&(data.kind==98||data.kind==99))return data.sourceMovingWay41==2?MOTION_THREEPEATER:MOTION_STRAIGHT;
     if(NativeCabbageFume1369Copy41(data))return MOTION_LOBBED;
     if(data.sourceRevision41&&SourceCactus4ProjectileOrigin41(data.sourceFromType41,data.kind))return data.sourceMovingWay41==5?MOTION_STAR:MOTION_STRAIGHT;
@@ -808,14 +808,24 @@ inline bool NativeStar269MetadataValid(const NativeProjectileData& d,ProjectileT
     const NativeStar269ProjectileState* state=nullptr)
 {
     if(state&&!NativeSourceStarHitFilterLists41Valid(*state,d.sourceRevision41))return false;
-    if(!d.sourceRevision41&&(SourceUltimateTorchStar41(d.kind)||d.kind==189||d.kind==250||d.kind==251))return false;
+    if(!d.sourceRevision41&&(SourceUltimateTorchStar41(d.kind)||d.kind==249||d.kind==189||d.kind==250||d.kind==251))return false;
+    if(d.sourceRevision41&&d.kind==249){
+        const bool initial=d.sourceMovingWay41==5&&d.specialType==2||d.sourceMovingWay41==6&&d.specialType==9;
+        const bool orbit=state&&state->ownerId&&d.sourceMovingWay41==11&&d.specialType==10;
+        const bool tracking=d.sourceMovingWay41==3&&d.specialType==6;
+        return FusionUsesSource41Plant(311)&&NativeProjectileSource41FieldsValid(d)&&d.sourceFromType41==311&&d.sourceCapturedAttack41&&d.damage>=0&&
+          ((d.lastTorchId==0)==(d.lastTorchToken==0))&&!d.sunOnHit&&!d.fireState&&!d.melonEnhanced&&!d.effectVariant&&!d.sourceUnmodifiedDamage369&&
+          !d.isZombieBullet&&!d.sourceShootByZombie41&&!d.sourceParentId41&&!d.sourceParentToken41&&!d.hitLatched&&!d.umbrellaed&&
+          type==PROJECTILE_STAR&&(initial||orbit||tracking)&&motion==(tracking?MOTION_HOMING:MOTION_STAR)&&
+          (!state||NativeStar269ProjectileStateValid(d.kind,d.specialType,*state,true));
+    }
     if(d.sourceRevision41&&(SourceUltimateTorchStar41(d.kind)||SourceUltimateStarClass41(d.kind))){
         const bool initial=d.sourceMovingWay41==5&&d.specialType==2||d.sourceMovingWay41==6&&d.specialType==9;
         const bool orbit=state&&state->ownerId&&d.sourceMovingWay41==11&&d.specialType==10;
         const bool tracking=d.sourceMovingWay41==3&&d.specialType==6;
         return FusionUsesSource41Plant(948)&&NativeProjectileSource41FieldsValid(d)&&d.sourceCapturedAttack41&&d.damage>=0&&
          (!SourceUltimateTorchStar41(d.kind)||d.lastTorchId&&d.lastTorchToken)&&!d.sunOnHit&&!d.fireState&&!d.melonEnhanced&&(d.kind==189?d.effectVariant<=1:!d.effectVariant)&&
-         !d.sourceUnmodifiedDamage369&&!d.isZombieBullet&&!d.sourceShootByZombie41&&!d.sourceParentId41&&!d.sourceParentToken41&&!d.hitLatched&&!d.umbrellaed&&
+         !d.sourceUnmodifiedDamage369&&!d.isZombieBullet&&!d.sourceShootByZombie41&&((d.sourceFromType41==909&&d.kind==49&&FusionUsesSource41Plant(909))||(!d.sourceParentId41&&!d.sourceParentToken41))&&!d.hitLatched&&!d.umbrellaed&&
          type==PROJECTILE_STAR&&(initial||orbit||tracking)&&motion==(tracking?MOTION_HOMING:MOTION_STAR)&&(!state||NativeStar269ProjectileStateValid(d.kind,d.specialType,*state,d.sourceRevision41));
     }
     if(NativeSourceHamburger243ProjectileTuple41(d)&&d.kind==39)return NativeProjectileMetadataValidClassRaw41(d,type,motion)&&(!state||NativeStar269ProjectileStateValid(d.kind,d.specialType,*state,d.sourceRevision41));
@@ -869,14 +879,17 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData&data,Pr
  // ever assigned to a live projectile, callback, source clock or wire record.
  for(int report:SourceBulletClass41Reports(data.kind))for(uint8_t way:sourceBulletClass41WitnessWays)for(bool inheritedTorch:{true,false}){
   const auto shape=NativeSourceProjectileClass41Shape(data,report,way,inheritedTorch);
-  if(NativeProjectileMetadataValidClassSchema41(shape,type,NativeProjectileMetadataMotion(shape),star))return true;
+  // Factory Star carriers remain STAR/HOMING even when a witness way is a
+  // runtime physical mode. This copy validates class shape, never live motion.
+  const auto carrier=FusionStar269ProjectileClass(shape.kind)?(shape.specialType==6?MOTION_HOMING:MOTION_STAR):NativeProjectileMetadataMotion(shape);
+  if(NativeProjectileMetadataValidClassSchema41(shape,type,carrier,star))return true;
  }
  return false;
 }
 inline bool NativeProjectileMetadataValidClassSchema41(const NativeProjectileData& data,
     ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState* star)
 {
-    if(data.sourceRevision41&&(SourceUltimateTorchStar41(data.kind)||SourceUltimateStarClass41(data.kind)))return NativeStar269MetadataValid(data,type,motion,star);
+    if(data.sourceRevision41&&(SourceUltimateTorchStar41(data.kind)||SourceUltimateStarClass41(data.kind)||data.kind==249))return NativeStar269MetadataValid(data,type,motion,star);
     if(!star&&NativeSourceUltimateTorchFlatTuple41(data,type,motion))return true;
     if(!star&&data.sourceRevision41&&(data.kind==98||data.kind==99))return NativeProjectileMetadataValidClassRaw41(data,type,motion);
     if(!star&&(NativeSourceSolarLunar41Tuple(data)||NativeSourceCabbageCannon41Tuple(data)))return NativeProjectileMetadataValidClassRaw41(data,type,motion);

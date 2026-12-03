@@ -230,7 +230,7 @@ void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 #include "FusionSourceDoomMeteorite41.inc"
 #include "FusionSourceSuperStarMeteorite41.inc"
 bool IsNativeWorldRemainder269Plant(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&(d->kind==909||(d->kind==926&&!FusionUsesSource41Plant(926))||d->kind==918);}
+{const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&((d->kind==909&&!FusionUsesSource41Plant(909))||(d->kind==926&&!FusionUsesSource41Plant(926))||d->kind==918);}
 bool InitializeNativeWorldRemainder269Plant(Plant* p)
 {
     if(!IsNativeWorldRemainder269Plant(p))return false;if(!Host(p))return true;

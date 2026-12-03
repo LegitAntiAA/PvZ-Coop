@@ -128,6 +128,8 @@
 #include "FusionSourceScaredy41Rules.h"
 #include "FusionSourceTorch41Rules.h"
 #include "FusionSourceUltimateTorch41Rules.h"
+#include "FusionSourceUltimateStar909_41Rules.h"
+#include "FusionSourceHolyStar311_41Rules.h"
 #include "FusionSourcePudding218_41Rules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShulk268Rules.h"
@@ -314,6 +316,7 @@ struct NativePlantData
     SourcePlantAttack41State sourceAttack41;
     SourceCornUmbrellaLayer41State sourceCornUmbrellaLayer41;
     SourceUltimateCannon915Layer41State sourceCannon915Layer41;
+    SourceHolyStar311Layer41 sourceHolyStar311Skill41;
     SourceTower41State sourceTower41; // Actual TowerPlant own fields; conditional14B.
     SourceCabbageCaltrop1417Payload41 sourceCabbageCaltrop1417_41;
     SourcePuffChomper1459_41State sourcePuffChomper1459_41;
@@ -575,6 +578,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (FusionUsesSource41Plant(d.kind)&&SourceCornUmbrella41SecondLayerKind(d.kind)&&d.sourceAttack41.timeline.ready!=d.sourceCornUmbrellaLayer41.timeline.ready))return false;
     if(!SourceUltimateCannon915Layer41Valid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCannon915Layer41)||
        (FusionUsesSource41Plant(d.kind)&&d.kind==915&&d.sourceAttack41.timeline.ready!=d.sourceCannon915Layer41.timeline.ready))return false;
+    if(!SourceHolyStar311LayerValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceHolyStar311Skill41)||
+       (FusionUsesSource41Plant(d.kind)&&d.kind==311&&d.sourceAttack41.timeline.ready!=d.sourceHolyStar311Skill41.timeline.ready))return false;
     const auto& s=d.sourceAttack41;
     if(s.policy==SourcePlantAttack41Policy::Shooter&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1500)&&(s.selfSpeedPresent||s.selfSpeed))return false;
 
@@ -605,6 +610,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=1238&&d.kind!=1232))&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==311&&s.policy!=SourcePlantAttack41Policy::Unbound)return
+        SourceHolyStar311AttackValid41(s,d.batchShotCount)&&!d.sourceStarUp41&&(d.batchMode==0||d.batchMode==25)&&d.batchBagCount<=uint32_t(INT32_MAX)&&
+        !d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==909&&s.policy!=SourcePlantAttack41Policy::Unbound)return !d.sourceStarUp41&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateStar909Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceUltimateTorch41Kind(d.kind)&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceUltimateTorch41AttackValid(s)&&d.batchShotCount<=uint32_t(d.kind==948?120:60)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1157)return (d.batchMode==0||d.batchMode==2)&&d.batchBagCount<=11&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&SourceHypnoMagnet1157Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
@@ -805,6 +814,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 }
 inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
 {
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==311){const auto&c=d.sourceAttribute41;
+        return !d.sourceAttributeCount41&&SourceHolyStar311ClockValid41(c)&&
+          (d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last&&!c.revision)&&
+          d.sourceFurnace41.consumedIngredient==-1&&!d.sourceFurnace41.awardActive&&!d.sourceFurnace41.awardElapsed&&!d.sourceFurnace41.awardInitialNativeTick;}
     if(FusionUsesSource41Plant(d.kind)&&SourceUltimateTorch41Kind(d.kind))return SourceUltimateTorch41ClockValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     // SnowMap writes raw unchecked I32 attributeCount+=59 on these true
     // recipients. Validate every original clock/furnace/owner constraint with

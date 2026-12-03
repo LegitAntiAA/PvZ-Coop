@@ -16,6 +16,14 @@
 #include "FusionNativeEffects269.h"
 #include "FusionNativeStar269.h"
 #include "FusionNativeUltimateTorch41.h"
+#include "FusionNativeUltimateStar909_41.h"
+#include "FusionNativeHolyStar311_41.h"
+#include "FusionSourceHolyStar311_41Rules.h"
+#include "FusionSourceDelayedAction41Rules.h"
+#include "FusionSourceUltimateStar909_41Rules.h"
+#include "FusionNativeObstacle313.h"
+#include "FusionNativeLantern41.h"
+#include "FusionNativeSummonPlants269.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeZombies.h"
 #include "FusionSourceMine41Geometry.generated.h"
@@ -280,7 +288,7 @@ void Retarget(Projectile* p,NativeStar269ProjectileState& state)
 }
 void Track(Projectile* p,NativeStar269ProjectileState& s)
 {
-    if(TrackNativeSourceUltimateStar41(p))return;
+    if(TrackNativeSourceHolyStar249_41(p)||TrackNativeSourceUltimateStar41(p))return;
     const auto* d=GetNativeProjectileData(p);auto* z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);
     if(d->sourceRevision41&&d->kind==48){
         // Bullet_superStar432E00 calls base TrackUpdate; it never disables its
@@ -306,6 +314,8 @@ void Track(Projectile* p,NativeStar269ProjectileState& s)
 }
 
 #include "FusionSourceUltimateStar41.inc"
+#include "FusionSourceUltimateStar909_41.inc"
+#include "FusionSourceHolyStar311_41.inc"
 bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
 {
     const auto*td=GetNativePlantData(t);const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeStar269ProjectileState(p);
@@ -514,7 +524,7 @@ bool NativeStar269ProjectileCreated(Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);if(!Host(p)||!d||!StarPayload(d->kind))return false;
     if(GetNativeStar269ProjectileState(p))return true;auto* s=EditNativeStar269ProjectileState(p,true);if(!s)return false;
-    *s={};s->instanceToken=p->mBoard->mProjectiles.DataArrayGetID(p);if(SourceUltimateStarClass41(d->kind))s->trackSpeed=8;
+    *s={};s->instanceToken=p->mBoard->mProjectiles.DataArrayGetID(p);if(SourceUltimateStarClass41(d->kind)||(d->sourceRevision41&&d->kind==249))s->trackSpeed=8;
     if(d->sourceRevision41){s->backwardShot41=d->sourceMovingWay41==6;if(d->kind==189)GetNativeProjectileData(p)->effectVariant=uint8_t(Sexy::Rand(2));}
     // Raw source child phase is independent of the root collider orientation.
     p->mRotation=std::atan2(float(-p->mVelY/GetNativeFusionPixelsY(p->mBoard)),float(p->mVelX/kFusionBasePixelsX));p->mRotationSpeed=0;
@@ -613,7 +623,7 @@ bool MoveNativeStar269Projectile(Projectile* p)
 }
 bool ApplyNativeStar269ProjectileImpact(Projectile* p,Zombie* z)
 {
-    if(HitNativeSourceUltimateTorchProjectile41(p,z))return true;
+    if(HitNativeSourceHolyStar249_41(p,z)||HitNativeSourceUltimateTorchProjectile41(p,z))return true;
     if(SourceStarImpact41(p,z))return true;
     if(const auto* d=GetNativeProjectileData(p);d&&(d->kind==41||d->kind==42)&&d->specialType!=6&&d->specialType!=10&&!d->goldAttracted)return false;
     if(!IsNativeStar269Projectile(p))return false;if(!Playing(p)||p->mDead||!NativeStar269ProjectileColliderEnabled(p))return true;

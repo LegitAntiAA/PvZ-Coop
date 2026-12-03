@@ -733,6 +733,14 @@
       "sourceFieldsSha256": "e08bcd6545540b5ed49819c52899dbcb0ce31d6ae5cb8bcf888d2d67875ac2ed"
     },
     {
+      "id": 311,
+      "name": "Final Magnetar",
+      "introduce": "<align=left><color=black>He forges his armor with the density of a neutron star and commands his orbiting guards to the rhythm of a pulsar. Zombies are nothing more than tiny specks of dust, destined to fade away with time. He gives them little thought. In the near-eternal lifespan of this magnetar, he has seen far too many such specks.</color>",
+      "info": "The stardust converges, forming constellastions of a crown and robe.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×5/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks continuously regardless of whether a target is acquired.\n<color=black>•</color> Projectiles track targets across the entire field, prioritising flying targets. Damage against flying targets is ×10.\n<color=black>•</color> Summons a satellite every 6s:\n· Orbits around it at a radius of 3 tiles just above the ground;\n· Upon contacting a zombie, deals knockback and damage equal to 30% of Attack every 0.02s, then splits into 5 projectiles dealing 1× Attack each;\n· Explodes directly in front after 4s, dealing damage equal to the satellite's total damage dealt through direct contact.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "7b75c09321359217253c95d85fbb5ba9a3f390a3d641ba241f21f2c9d2f4544f"
+    },
+    {
       "id": 312,
       "name": "Hurricane Dragon",
       "introduce": "<align=left><color=black>Long ago, an aged craftsman entered the deep mountains to fell bamboo for New Year's firecrackers. Knowing his illness had lingered long and this might be his life's final masterpiece, he chose a thousand-year-old bamboo and filled it with cinnabar using master craftsmanship. On New Year's Eve, he lit the fuse; the powder burned away in silence. As the craftsman closed his eyes in melancholy, the bamboo suddenly soared into the sky, engulfed in blazing flames and roaring into the distance—its cry like a phoenix and roar like a dragon. The villagers were awestruck, and the craftsman rejoiced in delight; his illness was thus cured.</color>",
