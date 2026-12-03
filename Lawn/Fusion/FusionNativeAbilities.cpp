@@ -4,6 +4,7 @@
 #include "FusionNativeFumeChomper1458_41.h"
 #include "FusionNativeCaltropKelp1237_41.h"
 #include "FusionNativeCaltropPot1372_41.h"
+#include "FusionNativeThreeSquash1047_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateChomper41.h"
 #include "FusionNativeUltimateMelon964_41.h"
@@ -121,6 +122,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateCannon915_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCannon915_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceThreeSquash1047_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceThreeSquash1047_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropPot1372_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropPot1372_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropKelp1237_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropKelp1237_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCabbageCaltrop1417_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCabbageCaltrop1417_41(plant))plant->Die(255);return;}
@@ -374,6 +376,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
+    if(UpdateNativeSourceThreeSquash1047_41(plant))return;
     if(UpdateNativeSourceCaltropPot1372_41(plant))return;
     if(UpdateNativeSourceCaltropKelp1237_41(plant))return;
     if(UpdateNativeSourceCabbageCaltrop1417_41(plant))return;

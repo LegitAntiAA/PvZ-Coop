@@ -1,4 +1,4 @@
-﻿#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeShooterBatch.h"
@@ -385,14 +385,27 @@ bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce,bool allowCont
         target->mDead || target->IsDeadOrDying() || target->mBodyHealth <= 0 ? 1 : 0,target->mBodyHealth);
     return true;
 }
-bool UnfreezeNativeSource41(Zombie* target)
+bool AddNativeColdLevelAllocated41(const NativePoisonRecipient41&recipient,int amount,int sourceForce,bool allowControlled)
 {
-    if(!HostObject(target)||target->mDead||!HasNativeSource41Controls(target))return false;
+ auto*z=ResolveNativePoisonRecipient41(recipient);return z&&HasNativeSource41Controls(z)&&NativeSourceDamage41WorldSupported(recipient.board)&&
+  AddNativeColdLevel(z,amount,sourceForce,allowControlled); // Existing core already accepts the same allocated retiring object.
+}
+namespace {
+bool UnfreezeSourceCore41(Zombie*target)
+{
     // FreezeEffect.OnRemove restores freezeSpeed and its timer only. In
     // particular this is not the natural-thaw accumulation reset.
     if(target->mIceTrapCounter>0)target->SetColdCounters(target->mChilledCounter,0);
     if(auto* data=GetNativeZombieColdData(target))data->frozenTicks=0;
     return true; // RemoveIceTrap already resumes genuine Jackbox audio.
+}
+}
+bool UnfreezeNativeSource41(Zombie*target)
+{return HostObject(target)&&!target->mDead&&HasNativeSource41Controls(target)&&UnfreezeSourceCore41(target);}
+bool UnfreezeNativeSourceAllocated41(const NativePoisonRecipient41&recipient)
+{
+ auto*z=ResolveNativePoisonRecipient41(recipient);return z&&HostObject(z)&&HasNativeSource41Controls(z)&&
+  NativeSourceDamage41WorldSupported(recipient.board)&&UnfreezeSourceCore41(z);
 }
 void NativeColdFreezeExpired(Zombie* target)
 {

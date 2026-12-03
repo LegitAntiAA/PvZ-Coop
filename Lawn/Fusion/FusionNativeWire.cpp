@@ -277,7 +277,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
     if(FusionUsesSource41Plant(v.kind)&&v.kind==978)io.F32(v.sourcePotTailTimer978_41);else if(v.sourcePotTailTimer978_41!=0)io.valid=false;
-    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==940||v.kind==1417||v.kind==1458||v.kind==915||v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
+    FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==943||v.kind==940||v.kind==1417||v.kind==1458||v.kind==915||v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
       if(layer.events>65535)io.valid=false;
@@ -409,7 +409,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.I32(v.sourcePeaFumeBaseDamage41);io.U32(v.sourcePeaFumeBoosts41);
     io.Bool(v.sourceRevision41);if(v.sourceRevision41&&v.kind==267){auto&s=v.sourcePeaPultReceiver267_41;io.U16(s.plant.id);io.U32(s.plant.token);io.F32(s.x);io.F32(s.y);io.F32(s.remaining);io.Bool(s.active);}
     if(!SourcePeaPultReceiverValid267_41(v.sourceRevision41,v.kind,v.sourcePeaPultReceiver267_41))io.valid=false;
-    if(v.sourceRevision41&&v.kind==266)io.Bool(v.sourcePeaCabbageBounced41);else if(v.sourcePeaCabbageBounced41)io.valid=false;if(v.sourceRevision41&&(v.kind==268||v.kind==265||v.kind==267)){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);if(v.sourceRevision41&&v.kind==111)io.I32(v.sourceShootingLevel111_41);else if(v.sourceShootingLevel111_41)io.valid=false;if(v.sourceRevision41&&v.sourceMovingWay41==8){io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);}else if(v.sourceTargetPlant41.id||v.sourceTargetPlant41.token)io.valid=false;
+    if(v.sourceRevision41&&v.kind==266)io.Bool(v.sourcePeaCabbageBounced41);else if(v.sourcePeaCabbageBounced41)io.valid=false;if(v.sourceRevision41&&(v.kind==268||v.kind==265||v.kind==267)){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);if(v.sourceRevision41&&(v.kind==111||v.kind==141||v.kind==222))io.I32(v.sourceShootingLevel111_41);else if(v.sourceShootingLevel111_41)io.valid=false;if(v.sourceRevision41&&v.sourceMovingWay41==8){io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);}else if(v.sourceTargetPlant41.id||v.sourceTargetPlant41.token)io.valid=false;
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
     io.F32(v.sourceNormalSpeed41);
     if(v.kind==3)io.U8(v.sourceRogueStatus41);
@@ -1204,6 +1204,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1047){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1372){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!v.sourceAttribute41.ready||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1237){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1337){if(!v.sourceAttribute41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
@@ -1220,6 +1221,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||bool(v.waterTargetId)!=bool(v.waterTargetToken))return false;
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==943){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1500){
             if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;
         }

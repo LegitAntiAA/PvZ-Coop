@@ -71,9 +71,9 @@ struct KernelFacade41 {
    if((kind==201||kind==202)&&prefrozen&&int64_t(raw)==int64_t(damage)*4)LawnNet::NetTrace("SMOKE_KERNEL_G3_FROZEN kind=%u projectile=%u target=%u token=%u base=%d raw=%d prefrozen=1 multiplier=4 actualCall=1",kind,id,zid,token,damage,raw);
   }
  }
- void SmallButter(){if(!LiveFullUid())return;if(auto*z=Z()){
-  if(NativeSource41ZombieIsSmall(z))ApplyNativeFusionButter(z,150,true);
-  else ApplyNativeSource41ZombieBeSmall(z,.7f);}}
+ void SmallButter(){if(!SameBoard()||app->NetIsClient())return;if(auto*z=Z(true)){NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return;
+  if(NativeSource41ZombieIsSmall(z))(void)ApplyNativeSourceButterAllocated41(ref,150,true);
+  else (void)ApplyNativeSource41ZombieBeSmallAllocated41(ref,.7f);}}
  void EmberAfterRetirement(){if(SameBoard()&&!app->NetIsClient())if(auto*z=Z())SetNativeSourceEmbered41(z,false);}
  void RetireFullUid(){if(auto* p=P())p->Die();}
 };

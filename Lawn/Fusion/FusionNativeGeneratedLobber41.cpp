@@ -7,6 +7,7 @@
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeLotusAloes1227_41.h"
+#include "FusionNativeSummonPlants269.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionSourceWinterMelon41Rules.h"
 #include "FusionSourceSquashResidue41Rules.h"
@@ -53,13 +54,20 @@ namespace LawnFusion {
 bool IsNativeGeneratedLobber41(const Projectile* p)
 {
  const auto* d=GetNativeProjectileData(p);
- return p&&d&&d->sourceRevision41&&(d->sourceMovingWay41==8||(NativeSourceHamburger243ProjectileTuple41(*d)&&d->sourceMovingWay41==0&&SourceHamburger243MelonPayload41(d->kind)))&&FindGeneratedLobber41(d->kind)&&
+ return p&&d&&d->sourceRevision41&&(d->kind!=58||(!d->specialType&&!d->sourceShootByZombie41&&!d->isZombieBullet))&&(d->sourceMovingWay41==8||(NativeSourceHamburger243ProjectileTuple41(*d)&&d->sourceMovingWay41==0&&SourceHamburger243MelonPayload41(d->kind)))&&FindGeneratedLobber41(d->kind)&&
   NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==58)return true;
+ if(k==135)return EnsureNativeSourceEffect269(b,24)&&LawnNet::NetSourceSound284Ready(b->mApp,0)&&LawnNet::NetSourceSound284Ready(b->mApp,1)&&LawnNet::NetSourceSound284Ready(b->mApp,2);
+ if(k==169)return EnsureNativeLobberEffect41(b,0);
+ if(k==170)return PrepareGeneratedLobber41Sounds(k,[&](uint16_t sound){return LawnNet::NetSourceSound284Ready(b->mApp,sound);}); // Actual PS111 is proven pure PS, explicitly deferred.
+ if(k==188)return true; // Shared genuine Cherry2 owns its own effects/sound.
+ if(k==222)return EnsureWideLobberEffects41(b,111); // Actual PS150 is a proven pure cosmetic tail.
+ if(SourceUltimatePuffCold41(k))return PrepareGeneratedLobber41Sounds(k,[&](uint16_t sound){return LawnNet::NetSourceSound284Ready(b->mApp,sound);})&&EnsureNativeSourceEffect269(b,24);
  if(SourceUltimateMelon914Payload41(k))return PrepareGeneratedLobber41Sounds(k,[&](uint16_t sound){return LawnNet::NetSourceSound284Ready(b->mApp,sound);})&&EnsureNativeLobberEffect41(b,(k==72||k==252)?58:57);
  if(k==111)return LawnNet::NetSourceSound284Ready(b->mApp,40)&&LawnNet::NetSourceSound284Ready(b->mApp,59)&&LawnNet::NetSourceSound284Ready(b->mApp,60);
  if(k==137)return EnsureNativeSourceEffect269(b,24)&&EnsureNativeLobberEffect41(b,0);
@@ -212,7 +220,7 @@ struct LobberOps41 {
  void Effect(uint16_t source)
  {
   if(!Same()||!ready)return;
-  const auto* z=Z(true);const int effectRow=hasTarget&&kind!=52&&kind!=72&&kind!=252&&kind!=159?(z?z->mRow:targetRow):row;
+  const auto* z=Z(true);const int effectRow=hasTarget&&kind!=52&&kind!=72&&kind!=252&&kind!=159&&kind!=216&&kind!=135&&kind!=169&&kind!=170?(z?z->mRow:targetRow):row;
   SpawnWideLobberEffect41(board,source,x,y+(kind==86?.3f*float(GetNativeFusionPixelsY(board)):0),
    Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,effectRow,1),true);
  }
@@ -404,6 +412,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourceLobber8Leaf41.inc"
 #include "FusionSourcePeaCabbage266Receiver41.inc"
 #include "FusionSourceSpringMelon111_41.inc"
+#include "FusionSourceCabbageSdk1417_41.inc"
 #include "FusionSourceUltimateMelon914Projectiles41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
@@ -413,6 +422,8 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
  if(SourceUltimateMelon914Payload41(data->kind))return Ultimate914Impact41(p,z);
+ if(data->kind==222){if(z)return Spring111Impact41(p,z);return CabbageSdk222Land41(p);}
+ if(SourceCabbageSdk1417Simple41(data->kind)&&!data->specialType&&!data->sourceShootByZombie41&&!data->isZombieBullet)return CabbageSdk1417Impact41(p,z);
  if(data->kind==111)return Spring111Impact41(p,z);
  if(data->kind==137&&!z)return ApplyNativeSourceLotusRecover137Land41(p);
  if(data->kind==266)return PeaCabbage266Impact41(p,z);
@@ -447,7 +458,7 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
  if(GetNativeProjectileData(p)->kind==176)return Winter176Contact41(p);
  if(Lobber8Leaf41Kind(GetNativeProjectileData(p)->kind))return Lobber8Leaf41Contact(p);
  const auto* data=GetNativeProjectileData(p);GeneratedKernel41Rect rect{};
- const float headScale=SourceUltimateMelon914Bullet41(data->kind)?data->sourceProjectileScale41/(data->kind==159?.3f:.4f):(data->kind==265||data->kind==267)?(std::max)(data->sourcePultSprite41.x,data->sourcePultSprite41.y):1.f;
+ const float headScale=SourceUltimateMelon914Bullet41(data->kind)?data->sourceProjectileScale41/((data->kind==159||data->kind==216)?.3f:.4f):(data->kind==265||data->kind==267)?(std::max)(data->sourcePultSprite41.x,data->sourcePultSprite41.y):1.f;
  if(!TryGeneratedLobber41Rect(data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionLobberPixelsX,GetNativeFusionPixelsY(p->mBoard),rect,headScale))return true;
  const uint32_t uid=p->mBoard->mProjectiles.DataArrayGetID(p);auto* c=GetNativeContext(p->mBoard);
  std::vector<std::pair<float,Ref41>> targets;Zombie* z=nullptr;

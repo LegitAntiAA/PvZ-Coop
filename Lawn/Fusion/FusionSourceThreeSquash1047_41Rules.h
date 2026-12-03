@@ -1,0 +1,17 @@
+#pragma once
+#include "FusionSourcePlantGraph41.h"
+namespace LawnFusion {namespace SourceThreeSquash1047Graph41 {
+// All three additive heads have identical durations, parameters and edges.
+// Only the central layer carries AnimShoot; the side poses derive its cursor.
+inline constexpr FusionSourceGraph313Condition shoot[]={{FusionSourceGraph313Param::Shoot,1,0}};
+inline constexpr FusionSourceGraph313Edge enter[]={{1,.25f,0,.75f,false,true,true,shoot,1}},leave[]={{0,.25f,0,.75f,true,true,true,nullptr,0}};
+inline constexpr FusionSourceGraph313Marker marker[]={{.5f,FusionSourceGraph313Event::PlantAnimShoot41,0}};
+inline constexpr FusionSourceGraph313State states[]={{"head2","head2",2,1.1f,true,1,false,enter,1,nullptr,0,-1},{"shoot","shoot2",1,1.1f,false,1,false,leave,1,marker,1,-1}};
+inline constexpr uint8_t indices[]={0,1};inline constexpr FusionSourceGraph313Layer layer={0,indices,2,nullptr,0,true};
+inline constexpr FusionSourceGraph313 graph={1047,states,2,&layer,1};
+inline constexpr SourceAttackPhase41 phases[]={SourceAttackPhase41::ShooterEmpty,SourceAttackPhase41::ShooterShoot};
+inline constexpr SourcePlantGraph41Profile profile={&graph,phases,true,"idle",1.3f};
+}
+inline bool SourceThreeSquash1047AttackValid41(const SourcePlantAttack41State&s,uint32_t events)
+{return s.policy==SourcePlantAttack41Policy::Shooter&&s.interval==3.f&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&(s.timeline.ready?SourcePlantGraph41TimelineValid(SourceThreeSquash1047Graph41::profile,s.timeline,events,false):!events);}
+}

@@ -35,12 +35,14 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
+    if(from==1047&&k==28)return FusionUsesSource41Plant(1047);
     if(SourceUltimateMelon914Origin41(from,k)&&FusionUsesSource41Plant(uint16_t(from)))return true;
     if(from==1417&&FusionUsesSource41Plant(1417)&&((k>=61&&k<=64)||SourceUltimateMelon914Payload41(k)))return true;
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceCactus4ProjectileOrigin41(from,k))return true;
     if(from==915&&k==85)return true;
     if((from==1346&&k==55)||(from==991&&k==221))return true;
+    if(from==943&&(k==140||k==141))return true;
     if(from==940&&k==111)return true;
     if(from==1303&&k==152)return true;
     if(from==1198&&k==146)return true;
@@ -109,6 +111,7 @@ inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_
 }
 inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint32_t token)
 {
+    if(from==1047&&k==28&&!torch&&!token)return FusionUsesSource41Plant(1047);
     if(!SourceCapturedAttack41Payload(k))return false;
     if((from==1417||from==-1)&&FusionUsesSource41Plant(1417)&&!torch&&!token&&SourceCabbageCaltrop1417Class41(k)&&SourceSetBulletChild41Payload(k))return true;
     if((from==-1||from==1369)&&FusionUsesSource41Plant(1369)&&!torch&&!token&&SourceSetBulletChild41Payload(k))return true;

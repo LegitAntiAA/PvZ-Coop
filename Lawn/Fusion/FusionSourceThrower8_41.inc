@@ -116,6 +116,7 @@ Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,
  if(d->kind==940)q->mRotation=std::atan2(-q->mVelZ/float(GetNativeFusionPixelsY(p->mBoard)),q->mVelX/float(kFusionBasePixelsX));
  const SourceThrowerChild41Ref child(q);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
  if(relayUid)GetNativeContext(p->mBoard)->lobberPlantTargets[p->mBoard->mProjectiles.DataArrayGetID(q)]=relayUid;
+ if(alternate&&d->kind==943){q=child.Get();if(q)GetNativeProjectileData(q)->sourceShootingLevel111_41=d->sourceShootingLevel41;} // Actual UniqueEffect2: Plant128 -> BulletFC, after factory/SetSpeed.
  if(alternate&&d->kind==1363)GetNativePlantData(p)->batchBagCount=0; // Actual GetBulletType2 hides its butter object.
  if(SourceUltimateMelon914Kind41(d->kind)){
   (void)Thrower8PumpkinMelon41(p,row,mx,my,baseline,*profile,enhanced);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();

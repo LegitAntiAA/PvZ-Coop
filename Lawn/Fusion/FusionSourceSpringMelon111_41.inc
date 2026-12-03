@@ -29,7 +29,7 @@ bool Spring111Children41(LobberOps41&n)
 }
 bool Spring111Impact41(Projectile*p,Zombie*z)
 {
- const auto*d=GetNativeProjectileData(p);if(!d||d->kind!=111)return false;
+ const auto*d=GetNativeProjectileData(p);if(!d||(d->kind!=111&&d->kind!=222))return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  if(z&&d->sourceBulletStatus41!=0)return true; // Actual override RET; land keeps its own callback.
  LobberOps41 n(p,z);if(!n.Preflight())return true;const int level=d->sourceShootingLevel111_41;

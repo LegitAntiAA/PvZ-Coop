@@ -4,13 +4,15 @@ namespace LawnFusion {
 inline bool SourceUltimateMelon914Kind41(uint16_t kind){return kind==914||kind==952;}
 inline const char*SourceUltimateMelon914Muzzle41(uint16_t kind){return kind==952?"main/basket/zidan":"Shoot";}
 inline bool SourceSuperMelonButterPKind41(uint16_t kind){return kind==71||kind==72||kind==159||kind==216||kind==252;}
-inline bool SourceUltimateMelon914Bullet41(uint16_t kind){return kind==72||kind==159||kind==252;}
-inline bool SourceUltimatePuff952Child41(uint16_t kind){return kind>=160&&kind<=163;}
+inline bool SourceUltimateMelon914Bullet41(uint16_t kind){return kind==72||kind==159||kind==216||kind==252;}
+inline bool SourceUltimatePuff952Child41(uint16_t kind){return kind>=160&&kind<=163||kind>=212&&kind<=215;}
+inline bool SourceUltimatePuffCold41(uint16_t kind){return kind>=212&&kind<=216;}
+inline uint16_t SourceUltimatePuffChildBase41(uint16_t kind){return kind==212?162:kind==213?163:kind==214?161:kind==215?160:kind;}
 inline bool SourceUltimateMelon914Payload41(uint16_t kind)
 {return SourceUltimateMelon914Bullet41(kind)||SourceUltimatePuff952Child41(kind);}
 inline bool SourceUltimateMelon914Origin41(int report,uint16_t kind)
 {return (report==914&&(kind==72||kind==252||(kind>=61&&kind<=64)))||
- (report==952&&(kind==159||SourceUltimatePuff952Child41(kind)));}
+ (report==952&&(kind==159||kind==216||SourceUltimatePuff952Child41(kind)));}
 namespace SourceUltimateMelon914Graph41 {
 inline constexpr FusionSourceGraph313Condition shoot[]={{FusionSourceGraph313Param::Shoot,1,0}};
 inline constexpr FusionSourceGraph313Edge enter914[]={{1,0,0,.75f,false,true,true,shoot,1}};

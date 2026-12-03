@@ -18,6 +18,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(kind==943&&FusionUsesSource41Plant(943))return SEED_KERNELPULT;
     if(kind==932&&FusionUsesSource41Plant(932))return SEED_TORCHWOOD;
     if(FusionUsesSource41Plant(kind)&&SourceWallNut41SpeedKind(kind))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&SourceGrave41Kind(kind))return SEED_PEASHOOTER;
@@ -70,6 +71,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
+    if(kind==1047&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
     if(kind==1372&&FusionUsesSource41Plant(kind))return SEED_FLOWERPOT;
     if(kind==1237&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
     if(kind==1377&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;

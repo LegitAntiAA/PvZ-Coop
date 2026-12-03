@@ -22,7 +22,7 @@ inline bool SourceCabbagePot41Kind(uint16_t k)
 {float a=0,b=0;return SourceCabbagePot41Values(k,a,b);}
 inline bool SourceCornPot41Kind(uint16_t k)
 {
- switch(k){case 914:case 952:case 28:case 1113:case 1117:case 1121:case 1126:case 1138:case 1139:
+ switch(k){case 943:case 914:case 952:case 28:case 1113:case 1117:case 1121:case 1126:case 1138:case 1139:
  case 1203:case 1209:case 1210:case 1211:case 1363:case 1376:case 1400:case 1411:case 1434:return true;
  default:return false;}
 }

@@ -7,7 +7,7 @@ bool Hamburger243ProjectileTarget41(const Projectile*p,Zombie*z)
 {
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);
  return z&&!z->mDead&&zd&&d&&z->mBoard==p->mBoard&&!z->mMindControlled&&
-  zd->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&d->sourceMovingWay41==0&&
+  zd->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&(d->sourceMovingWay41==0||d->kind==28&&d->sourceMovingWay41==2)&&
   (z->mRow==p->mRow||zd->kind==44||zd->kind==46)&&SourceHamburger243Ground41(GetNativeFusionZombieStatus(z));
 }
 bool Hamburger243ProjectileRect41(const Projectile*p,Sexy::Rect&r)
@@ -83,7 +83,7 @@ bool Hamburger243ProjectileHit41(Projectile*p,Zombie*z)
   if(!CanApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false))return true;
   (void)ApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false);
   p=owner.P();z=victim.Z(false);if(!p||!z)return true;
-  GetNativeProjectileData(p)->sourceMovingWay41=15;p->mRow=z->mRow;p->mVelX=float(2.5*kFusionBasePixelsX*.01);
+  GetNativeProjectileData(p)->sourceMovingWay41=15;p->mMotionType=NativeProjectileMetadataMotion(*GetNativeProjectileData(p));p->mRow=z->mRow;p->mVelX=float(2.5*kFusionBasePixelsX*.01);
   p->mAccZ=float(9.81*GetNativeFusionPixelsY(owner.board)*.0001);
   Shooter33ImpactSound41(owner,victim);return true; // Source hitCount-- cancels BulletHelper's increment.
  }
@@ -116,6 +116,7 @@ bool MoveHamburger243Projectile41(Projectile*p)
  const double sx=(p->mPosX+20-p->mBoard->GetCellCenterX(0,0))/kFusionBasePixelsX-4.8;
  const double maxX=1.35*(p->mBoard->GetColumnCount()-1)-4.8+3.85;
  if(expired||sx< -12||sx>maxX){p->Die();return true;}
+ if(shot.kind==28&&shot.sourceMovingWay41==2)return MoveNativeSourceWay2_41(p);
  const float py=float(GetNativeFusionPixelsY(p->mBoard));
  if(shot.kind==39)p->mRotationSpeed=std::fmod(p->mRotationSpeed+float(5*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
  if(!(p->mBoard->mMainCounter&1)){
@@ -138,20 +139,21 @@ bool CollideHamburger243Projectile41(Projectile*p)
   if(Hamburger243ProjectileTarget41(p,z)&&Shooter33Touches41(p,z))(void)Hamburger243ProjectileHit41(p,z);}
  return true;
 }
-Projectile* CreateHamburger243Projectile41(Plant*p,uint16_t kind,int raw,float x,float y)
+Projectile* CreateHamburger243Projectile41(Plant*p,uint16_t kind,int raw,float x,float y,int row=-1,uint8_t way=0)
 {
- if(!Live(p)||GetNativePlantData(p)->kind!=243||!SourceHamburger243Payload41(kind)||SourceHamburger243FirePayload41(kind)||raw<0||!Hamburger243Effects41(p->mBoard,kind))return nullptr;
+ if(!Live(p)||!((GetNativePlantData(p)->kind==243&&way==0)||(GetNativePlantData(p)->kind==1047&&kind==28&&(way==0||way==2)))||!SourceHamburger243Payload41(kind)||SourceHamburger243FirePayload41(kind)||raw<0||!Hamburger243Effects41(p->mBoard,kind))return nullptr;
+ if(row<0)row=p->mRow;if(row>=GetNativeFusionRowCount(p->mBoard))return nullptr;
  NativeProjectileData shot;shot.kind=kind;shot.damage=raw;
- if(!PrepareNativeProjectileSource41(shot,243,0)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
+ if(!PrepareNativeProjectileSource41(shot,GetNativePlantData(p)->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
  shot.sourcePierceMaxHits41=kind==24?3:0;const auto carrier=NativeSourceHamburger243Carrier41(kind);
- if(!NativeProjectileMetadataValid(shot,carrier,MOTION_STRAIGHT))return nullptr;
- auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,carrier);if(!q)return nullptr;
- q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mRotation=q->mRotationSpeed=0;
+ const auto motion=NativeProjectileMetadataMotion(shot);if(!NativeProjectileMetadataValid(shot,carrier,motion))return nullptr;
+ auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,carrier);if(!q)return nullptr;
+ q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mRotation=q->mRotationSpeed=0;
  // Squash.InitData's actual fields are overwritten by the first MoveWay0
  // fixed step. Retain them until that step, including their source RNG draw.
  q->mVelX=(kind==28?RandRangeFloat(1.8f,2.f):6.f)*float(kFusionBasePixelsX)*.01f;
  q->mVelY=kind==28?9.81f*float(GetNativeFusionPixelsY(p->mBoard))*.01f:0.f;
- q->mShadowY=Shooter33LandY41(p->mBoard,x,p->mRow)-.2f*float(GetNativeFusionPixelsY(p->mBoard));q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+ q->mShadowY=Shooter33LandY41(p->mBoard,x,row)-.2f*float(GetNativeFusionPixelsY(p->mBoard));q->mX=int(q->mPosX);q->mY=int(q->mPosY);
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}
  GetNativeContext(p->mBoard)->sourceFlatShootingFloat41[p->mBoard->mProjectiles.DataArrayGetID(q)]=.3f;return q;
 }

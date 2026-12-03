@@ -8,7 +8,7 @@
 namespace LawnFusion {
 // Host Board owns actual async continuations. Full generations or captured
 // scalars replace managed references; no raw actor pointer survives a callback.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19,HugeNutMultiplier997_41=20,IceMineAsync41=21,SunPuff209Efficiency41=22,UltimateChomper903Wave41=23,FumeChomper1458Attack41=24,KelpMineInvoke1232_41=25,CornFume991Spring41=26,GoldThreeTorch932Row41=27};
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19,HugeNutMultiplier997_41=20,IceMineAsync41=21,SunPuff209Efficiency41=22,UltimateChomper903Wave41=23,FumeChomper1458Attack41=24,KelpMineInvoke1232_41=25,CornFume991Spring41=26,GoldThreeTorch932Row41=27,ThreeSquash1047Extra41=28};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -29,6 +29,7 @@ struct SourceDelayedAction41 {
 };
 inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
+    if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41)return std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.2f&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.lifetimeSerial&&action.capturedReport==1047&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.index&&!action.ordinal&&!action.capturedX&&!action.capturedY&&action.cornSprings991.empty()&&action.cornTargets991.empty();
     if(action.kind==SourceDelayedAction41Kind::GoldThreeTorch932Row41)return std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=.5f&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.lifetimeSerial&&action.capturedReport==932&&
         action.targetFullUid&&action.targetNetId&&(action.targetKind==98||action.targetKind==99)&&!action.targetToken&&!action.capturedDamage&&action.index<=1&&(!action.index?!action.ordinal:action.ordinal>=0&&action.ordinal<=5)&&!action.capturedX&&!action.capturedY&&action.cornSprings991.empty()&&action.cornTargets991.empty();
     if(action.kind==SourceDelayedAction41Kind::CornFume991Spring41)return

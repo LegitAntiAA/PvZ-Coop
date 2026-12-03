@@ -263,7 +263,12 @@ bool FusionSource41LobberProjectile(uint16_t kind)
 const FusionLobberProfile* FindFusionSource41LobberProfile(uint16_t kind,bool alternate)
 {for(const auto& p:source41Profiles)if(p.kind==kind&&p.alternate==alternate)return &p;return nullptr;}
 const FusionLobberProfile* FindFusionSource41LobberProjectileProfile(uint16_t kind)
-{static constexpr FusionLobberProfile heads[]={{1496,265,PROJECTILE_MELON,300,0,0},{1499,267,PROJECTILE_CABBAGE,200,0,0}};for(const auto&p:heads)if(p.projectileKind==kind)return &p;for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
+{static constexpr FusionLobberProfile heads[]={{1496,265,PROJECTILE_MELON,300,0,0},{1499,267,PROJECTILE_CABBAGE,200,0,0},
+ // Actual standalone classes; no emitter/Plant is bound by this table.
+ {0xffff,58,PROJECTILE_BASKETBALL,0,0,0},{0xffff,135,PROJECTILE_PEA,0,0,0},
+ {0xffff,169,PROJECTILE_CABBAGE,0,0,0},{0xffff,170,PROJECTILE_CABBAGE,0,0,0},{0xffff,188,PROJECTILE_CABBAGE,0,0,0},
+ {0xffff,212,PROJECTILE_CABBAGE,0,0,0},{0xffff,213,PROJECTILE_MELON,0,0,0},{0xffff,214,PROJECTILE_BUTTER,0,0,0},
+ {0xffff,215,PROJECTILE_KERNEL,0,0,0},{0xffff,216,PROJECTILE_MELON,0,0,0},{0xffff,222,PROJECTILE_MELON,0,0,0}};for(const auto&p:heads)if(p.projectileKind==kind)return &p;for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
 const FusionShooterTimingProfile* FindFusionSource41LobberTiming(uint16_t kind,const char* state)
 {if(state)for(const auto& p:source41Timing)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return nullptr;}
 bool FusionSource41LobberMetadataValid(uint16_t kind,int damage,int sunOnHit,ProjectileType type)

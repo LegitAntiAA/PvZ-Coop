@@ -1765,6 +1765,14 @@
       "sourceFieldsSha256": "a3f11287e9fdc68ec4e5a6e4f9b9fc205dd94639ee473b0a4043ae124b75181d"
     },
     {
+      "id": 1047,
+      "name": "Squash-spreader",
+      "introduce": "<align=left><color=black>\"He has three heads, and his base isn't even a leaf! He looks nothing like a regular pea!\" Many plants cower at the sight of Squash-spreader's peculiar appearance. Yet, Squash-spreader remains unfazed. He thrives in his vibrant life, battling zombies, reading voraciously, playing chess, and winning every pool skipping contest.</color>",
+      "info": "Squash-spreader can fire small bouncing squashes across multiple lanes.\n\n<color=black>Damage: </color><color=#8B0000>40×3/3s</color>\n<color=black>Special: </color><color=#8B0000>Every time a mini-squash hits the ground, it inflicts 40 points of damage to nearby zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Threepeater</color>\n",
+      "sourceFieldsSha256": "daccd7b419421797e2d6b8109e8b3f9bcbbab6101dedcd7df719fabd3a580cdd"
+    },
+    {
       "id": 1048,
       "name": "Spike-nut",
       "info": "Spike-nut punctures the tires of approaching Zombonis, and will still be standing afterwards!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Reflects 50 damage back to zombies biting it.\n<color=black>•</color> Punctures incoming tires in exchange for 500 Toughness. It cannot protect against submarines or being stomped by Gargantuars.</color>",

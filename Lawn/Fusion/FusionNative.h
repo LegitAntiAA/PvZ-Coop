@@ -6,6 +6,7 @@
 #include "FusionSourceFumeChomper1458_41Rules.h"
 #include "FusionSourceCaltropKelp1237_41Rules.h"
 #include "FusionSourceCaltropPot1372_41Rules.h"
+#include "FusionSourceThreeSquash1047_41Rules.h"
 #include "FusionSourceUltimateCannon915_41Rules.h"
 #include "FusionSourceUltimateMelon964_41Rules.h"
 #include "FusionNativeSetCoin41.h"
@@ -19,6 +20,7 @@
 #include "FusionSourceSpring940_41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionSourceUltimateMelon914_41Rules.h"
+#include "FusionSourceUltimateCorn943_41Rules.h"
 #include "FusionNativeSnowMap41.h"
 #include "FusionSourceSeedLibraryCost41Data.h"
 #include "FusionSourcePlantShootEvent41Rules.h"
@@ -607,6 +609,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
+        if(d.kind==943)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateCorn943AttackValid41(s,d.batchShotCount);
         if(SourcePeaPult41Kind(d.kind))return (s.timeline.ready||SourcePeaPult41Fresh(d.sourcePeaPult41))&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&d.sourcePlantStage41>=0&&d.sourcePlantStage41<=15&&SourcePeaPult41AttackValid(d.kind,s,d.batchShotCount);
         if(SourceUltimateMelon914Kind41(d.kind))return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&
             (!s.timeline.ready||d.sourceAttributeCount41==42)&&SourceUltimateMelon914AttackValid41(d.kind,s,d.batchShotCount);
@@ -682,6 +685,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.kind==983)return SourceDeathMine983AttackValid41(s,d.batchShotCount);
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==915)return SourceUltimateCannon915Attack41Valid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1047)return SourceThreeSquash1047AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1372)return SourceCaltropPot1372AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1237)return SourceCaltropKelp1237AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1337)return SourceCornCaltrop1337AttackValid41(s)&&!d.batchShotCount&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
@@ -813,6 +817,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318)return neutral&&SourcePeaPumpkinClock41Valid(d.sourceAttribute41)&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=6;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1350||d.kind==935)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==943){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&FindSourceThrower41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&(d.kind==1411||(d.kind==1491?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14):!d.sourceAttributeCount41));}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1349)return neutral&&SourcePumpkin41ClockValid(1349,d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1413){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
@@ -965,7 +970,7 @@ struct NativeProjectileData
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceRogueStatus41=0; // Actual Bullet.rogueStatus(+B4), distinct from BulletStatus/effectVariant.
     int32_t sourceMelonButterP41=0; // Actual Bullet_superMelon.p, default0; UniqueEffect copies Plant.butterP.
-    int32_t sourceShootingLevel111_41=0; // Actual Bullet.shootingLevel(+FC), genuine111 emitter/FireOcean writer.
+    int32_t sourceShootingLevel111_41=0; // Shared actual Bullet.shootingLevel(+FC): first111; also141/222. No duplicate semantic field.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
@@ -983,7 +988,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
     if(d.sourceRevision41&&SourceSuperMelonButterPKind41(d.kind)){if(d.sourceMelonButterP41!=0&&d.sourceMelonButterP41!=2&&d.sourceMelonButterP41!=4)return false;}
     else if(d.sourceMelonButterP41)return false;
-    if((!d.sourceRevision41||d.kind!=111)&&d.sourceShootingLevel111_41)return false;
+    if((!d.sourceRevision41||(d.kind!=111&&d.kind!=141&&d.kind!=222))&&d.sourceShootingLevel111_41)return false;
     if(d.sourceRevision41&&d.kind==111&&d.sourceBulletStatus41==7){auto normal=d;normal.sourceBulletStatus41=0;return NativeProjectileSource41FieldsValid(normal);}
     if(!FusionWorld269ReferenceValid(d.sourceTargetPlant41)||((!d.sourceRevision41||d.sourceMovingWay41!=8)&&d.sourceTargetPlant41.id))return false;
     if(d.sourceRevision41&&d.kind==221&&d.sourceBulletStatus41==9){auto normal=d;normal.sourceBulletStatus41=0;return NativeProjectileSource41FieldsValid(normal);}

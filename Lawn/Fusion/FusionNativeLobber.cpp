@@ -9,6 +9,8 @@
 #include "FusionNativePlacement.h"
 #include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionNativeUltimateMelon914_41.h"
+#include "FusionNativeUltimateCorn943_41.h"
+#include "FusionSourceUltimateCorn943_41Rules.h"
 #include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativePotMove41.h"
@@ -297,6 +299,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 #include "FusionSourceSetBulletChild41.inc"
 #include "FusionSourceMelonScaredy1500_41.inc"
 #include "FusionSourceUltimateMelon914_41.inc"
+#include "FusionSourceUltimateCorn943_41.inc"
 #include "FusionSourcePeaPult41.inc"
 #include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
@@ -555,6 +558,7 @@ bool FireNativeThreeMelon41(Plant* parent)
 }
 bool FireNativeLobberProjectile(Plant* plant)
 {
+    if(IsNativeSourceUltimateCorn943_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceUltimateCorn943_41(plant,false,false,q);return true;}
     if(IsNativeSourcePeaPult41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourcePeaPult41(plant,false,q);return true;}
     if(IsNativeSourceUltimateMelon914_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceUltimateMelon914_41(plant,false,q);return true;}
     if(IsNativeSourceMelonScaredy1500_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceMelonScaredy1500_41(plant,false,q);return true;}
@@ -786,7 +790,7 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
     const auto* traits = FindFusionLobberProjectileTraits(GetNativeProjectileData(projectile)->kind);
     UpdateNativeCannon268LittleGoldRotation(projectile);
     if(kernel41)projectile->mRotation+=GeneratedKernel41RotationStep(projectile->mBoard->mMainCounter,projectile->mVelX,GetNativeProjectileData(projectile)->sourceMovingWay41);
-    if(generated41&&GetNativeProjectileData(projectile)->kind==111){if(!(projectile->mBoard->mMainCounter&1))projectile->mRotation=std::atan2(-projectile->mVelZ/float(GetNativeFusionPixelsY(projectile->mBoard)),projectile->mVelX/float(kFusionBasePixelsX));}
+    if(generated41&&(GetNativeProjectileData(projectile)->kind==111||GetNativeProjectileData(projectile)->kind==222)){if(!(projectile->mBoard->mMainCounter&1))projectile->mRotation=std::atan2(-projectile->mVelZ/float(GetNativeFusionPixelsY(projectile->mBoard)),projectile->mVelX/float(kFusionBasePixelsX));}
     else if(generated41)projectile->mRotation+=GeneratedLobber41RotationStep(GetNativeProjectileData(projectile)->kind,projectile->mBoard->mMainCounter,projectile->mVelX,GetNativeProjectileData(projectile)->sourceMovingWay41);
     if (!kernel41&&!generated41&&GetNativeProjectileData(projectile)->kind!=80&&traits->sourceRotation) projectile->mRotation -= static_cast<float>(3.14159265358979323846/36.0); //−500°/s, once per native tick.
     const auto* board = projectile->mBoard;
