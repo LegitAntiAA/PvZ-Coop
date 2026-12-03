@@ -1,3 +1,5 @@
+#include "FusionNativeLantern41.h"
+#include "FusionNativeSolarLunar41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionSourceSetBulletChild41.h"
 #include "FusionNativeDefaultHeavyWay8_41.h"
@@ -303,6 +305,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 #include "FusionSourceUltimateMelon914_41.inc"
 #include "FusionSourceUltimateCorn943_41.inc"
 #include "FusionSourceCabbageCannon41.inc"
+#include "FusionSourceSolarLunar41.inc"
 #include "FusionSourcePeaPult41.inc"
 #include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,

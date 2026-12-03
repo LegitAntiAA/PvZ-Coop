@@ -42,12 +42,22 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
 {
     if(!s.instanceToken||s.ageTicks<0||s.nextShotAge<0||!std::isfinite(s.targetX)||!std::isfinite(s.targetY)||
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
+    if(s.family!=NativeWorldRemainder269Family::SolarLunar41&&!SourceSolarLunar41Fresh(s.solarLunar41))return false;
+
     if(s.family!=NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41&&!SourceUmbrellaSquash1495ProjectileFresh41(s.umbrellaSquash1495_41))return false;
     if(s.family!=NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41&&!SourceMagnetNutVisual5008Fresh41(s.magnetNutVisual5008_41))return false;
     if((s.family!=NativeWorldRemainder269Family::PortalCornBlackHole41||s.type!=1)&&!SourceGoldBlackHole141Fresh41(s.goldBlackHole141_41))return false;
     if(s.family!=NativeWorldRemainder269Family::GoldSquashShadow41&&!SourceGoldSquashShadow41Fresh(s.goldSquashShadow41))return false;
     if(s.family!=NativeWorldRemainder269Family::CannonExplodeSplat41&&!SourceCannonExplodeSplat41Fresh(s.cannonExplodeSplat41))return false;
     if(s.family!=NativeWorldRemainder269Family::FireOcean41&&!SourceFireOcean41Fresh(s.fireOcean41))return false;
+    if(s.family==NativeWorldRemainder269Family::SolarLunar41){
+        return SourceSolarLunar41Valid(s.solarLunar41,s.type)&&SourceCannonExplodeSplat41Fresh(s.cannonExplodeSplat41)&&SourceFireOcean41Fresh(s.fireOcean41)&&!s.parent.id&&!s.parent.token&&!s.parentDamage&&!s.targetX&&!s.targetY&&
+          !s.nextShotAge&&!s.shots&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&
+          !s.sourceSniperMeteorite41&&s.sourceMeteoriteFromType41==-1&&SourceSubMelon41Fresh(s.subMelon41)&&SourceLittleSquash41Fresh(s.littleSquash41)&&SourceLoonNut41Fresh(s.loonNut41)&&
+          SourcePotatoSeed41Fresh(s.potatoSeed41)&&SourceFlyingDragon979Fresh41(s.flyingDragon979_41)&&SourceTentacle960_41Fresh(s.tentacle960_41)&&
+          SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41)&&
+          !s.squashResidue41.ready&&SourceSquashResidue41Valid(s.squashResidue41)&&SourceLittleCabbage41Fresh(s.littleCabbage41)&&SourcePortalCornHole41Fresh(s.portalCornHole41);
+    }
     if(s.family==NativeWorldRemainder269Family::CannonExplodeSplat41){
         return SourceCannonExplodeSplat41Valid(s.cannonExplodeSplat41)&&SourceFireOcean41Fresh(s.fireOcean41)&&!s.type&&!s.parent.id&&!s.parent.token&&!s.parentDamage&&!s.targetX&&!s.targetY&&
           !s.nextShotAge&&!s.shots&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&
@@ -143,7 +153,7 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
         return true;
     }
     if(!SourceTentacle960_41Fresh(s.tentacle960_41))return false;
-    if(s.sourceSniperMeteorite41){if(s.family!=NativeWorldRemainder269Family::Meteorite||s.type!=0||s.sun||s.sourceMeteoriteFromType41!=1429||s.parentDamage<0||s.parentDamage>(std::numeric_limits<int>::max)()/18)return false;}
+    if(s.sourceSniperMeteorite41){if(s.family!=NativeWorldRemainder269Family::Meteorite||s.type!=0||s.sourceMeteoriteFromType41!=1429||s.parentDamage<0||s.parentDamage>(std::numeric_limits<int>::max)()/18)return false;}
     else if(s.sourceMeteoriteFromType41!=-1)return false;
     if(!SourcePortalCornHole41Valid(s.portalCornHole41))return false;
     if(s.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
@@ -184,7 +194,7 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
     }
     if(s.family==NativeWorldRemainder269Family::Meteorite)
         return !s.parent.id&&(!s.parentDamage||s.sourceSniperMeteorite41)&&!s.nextShotAge&&!s.shots&&!s.ready&&s.targetX==0&&
-            (s.type==0||s.type==1||s.type==2||s.type==5||(s.type==6&&!s.sun&&!s.sourceSniperMeteorite41));
+            (s.type==0||s.type==1||s.type==2||s.type==5||(s.type==6&&!s.sourceSniperMeteorite41));
     return false;
 }
 bool NativeWorldRemainder269ShotStateValid(const NativeWorldRemainder269ShotState& s)

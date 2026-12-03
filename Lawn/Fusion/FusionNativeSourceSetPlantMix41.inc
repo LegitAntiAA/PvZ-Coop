@@ -57,12 +57,9 @@ int SourceSetMixSunCount41(uint16_t old,uint16_t result)
 }
 bool SourceSetMixSkipsEvent41(uint16_t result)
 {constexpr uint16_t skip[]={928,1002,1040,1198,1308,1317,1325,1327,1332,1336,1364,1367};return std::find(std::begin(skip),std::end(skip),result)!=std::end(skip);}
-bool SourceSetMixPostSupported41(uint16_t result)
-{
- // LunarCabbage955 retains its actual dark-world replacement dependency.
- // The genuine953/966 factories and953 firstLoad continuation are available.
- return result!=955;
-}
+bool SourceSetMixNight41(const Board*b){const auto*c=GetNativeContext(b);const auto*source=c&&c->sourceCampaign41Enabled?FindFusionCampaign41(c->sourceCampaign41Key):nullptr;return b->StageIsNight()||(source&&source->scene==40);}
+bool SourceSetMixPostSupported41(uint16_t){return true;} // All formerly held953/955/966 ordinary closures are now genuine.
+
 SourceSetResult41 SourceSetPlanMix41(Board*b,int col,int row,uint16_t used,SourceSetMixPlan41&out)
 {
  SourceSetCell41 cell;if(!SourceSetCellRead41(b,col,row,cell))return SourceSetResult41::Unavailable;
@@ -85,6 +82,7 @@ SourceSetResult41 SourceSetPlanMix41(Board*b,int col,int row,uint16_t used,Sourc
   // A real selected result stays selected. Missing native body/resources are
   // Unavailable; they never become source null or a replacement recipe.
   if(!CanCreateNativeSourceFreeSet41(b,one.result)||!SourceSetMixPostSupported41(one.result))return SourceSetResult41::Unavailable;
+  if(one.result==955&&SourceSetMixNight41(b)&&!CanCreateNativeSourceFreeSet41(b,302))return SourceSetResult41::Unavailable;
   if(one.result==958&&!CanCreateNativeSourceFreeSet41(b,12))return SourceSetResult41::Unavailable;
   if(!SourceSetMixSkipsEvent41(one.result)&&used==40&&(!NativeSpruce41WorldSupported(b)||b->mProjectiles.mMaxSize-b->mProjectiles.mSize<12))return SourceSetResult41::Unavailable;
   count+=one.result==958?2:1;suns+=SourceSetMixSunCount41(key.kind,one.result);plan.births.push_back(std::move(one));
@@ -152,12 +150,13 @@ SourceSetResult41 SourceSetCommitMix41(Board*b,int col,int row,uint16_t used,Pla
 {
  result=nullptr;SourceSetMixPlan41 plan;const auto probe=SourceSetPlanMix41(b,col,row,used,plan);if(probe!=SourceSetResult41::Ready)return probe;
  SourceSetMixWorld41 world(b);NativePlant41Key last;
- for(const auto&one:plan.births){
+ for(const auto&planned:plan.births){auto one=planned;
   if(!world.Same())return SourceSetResult41::Placed;
   auto*parent=ResolveNativeAttributePlant41(one.parent);if(!parent||parent->mDead)continue;
   SourceSetCell41 current;if(!SourceSetCellRead41(b,col,row,current))return SourceSetResult41::Unavailable;
   const auto fail=SourceSetMixFail41(b,current,one.result);if(fail==SourceSetResult41::Unavailable)return fail;if(fail==SourceSetResult41::Rejected)continue;
   if(one.copiedDamage&&!SourceSetMixKindCount41(current,used==42?43:42))continue;
+  if(one.result==955){const int roll=BoardRandomInteger(b,0,100);if(roll<2&&SourceSetMixNight41(b))one.result=302;} // CheckMix44F2C0 ISIL760..777.
   std::vector<NativePlant41Key>materials=one.materials;
   if(used==1120||used==1247){const auto material=SourceSetMixMaterials41(b,current,one.parent.kind,one.result,materials);if(material!=SourceSetResult41::Ready)return material;}
   const auto*oldData=GetNativePlantData(parent);uint32_t tags=0;if(!oldData||!TryGetNativeSourcePlantTags41(parent,tags))return SourceSetResult41::Unavailable;

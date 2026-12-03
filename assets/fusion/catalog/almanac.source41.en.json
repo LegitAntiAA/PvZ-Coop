@@ -621,6 +621,14 @@
       "sourceFieldsSha256": "53102ec68084fdbc56fa376c19c8bfe3708ab3d0cafc6a3c7589b7813fb2ace0"
     },
     {
+      "id": 302,
+      "name": "Arteris Cabbage",
+      "introduce": "<align=left><color=black>When the sky is painted in crimson light, war follows in her wake. Where peace cannot be found, she descends. She is the herald of bloodspill, the bringer of death: the Goddess of the Blood Moon.</color>",
+      "info": "Born of the night, calling to fight. Under her blood moon, scarlet tides of zombies rise again and again.\n\n<color=blue>Unsealed form of Selene Cabbage</color>\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant; Easter Egg Plant</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has a 2% chance to replace Selene Cabbage when fusing in Night settings (Night, Fog, Night Roof). Arteris Cabbage retains all basic traits of Selene Cabbage.\n<color=black>•</color> While Arteris Cabbage is on the field, Mini Moons from Selene Cabbages become Mini Bloodmoons. These no longer provide Healing, but instead summon buffed Hypnotized Zombies every 10s. The first summon has a 3s cooldown.\n<color=black>•</color> Each Arteris Cabbage provides a +50% Toughness and Damage buff to the summoned Zombies.\n<color=black>•</color> The number and position of summons depend on \"barren tiles,\" defined as tiles without an Arteris or Selene Cabbage on them or in their 3×3 area.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "821c4dee20699d7841720b3ce2cd343e75d053c551e9e5be15bc509207cb5ec7"
+    },
+    {
       "id": 303,
       "name": "Mimic-rye",
       "info": "Mimic-rye regularly transforms into nearby offensive or defensive plants, growing stronger through mimic-ry'e'.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Every 30s, transforms into a random plant within a 3×3 area.\n<color=black>•</color> Gains +100% attack and +50% max HP on the first successful transformation; each subsequent transformation grants an additional +30% attack and +20% max HP.\n<color=black>•</color> Can transform into: non-flying plants whose damage is not 0 or toughness exceeds 300, excluding pumpkins, lily pads, pots, and other barley-type plants (and their transformations).</color>",
@@ -1069,6 +1077,14 @@
       "sourceFieldsSha256": "997ec13043e5e994e3263e93a2d413ec1a78dc0101fc2e13dc78b3892fcae482"
     },
     {
+      "id": 934,
+      "name": "Helios Cabbage",
+      "introduce": "<align=left><color=black>The Sun God—lord of light and warmth, the eternal ruler of the heavens. Wherever he treads, darkness fades, and life flourishes under his radiant embrace. Suspended high above the firmament, his indomitable glow pierces the void, casting away despair and igniting hope in all who bask in his presence.</color>",
+      "info": "Helios Cabbage summons a Mini Sun to damage zombies accross the entire lawn and increase the natural sun output!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>300×5/2s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits the traits of Solar-pult.\n<color=black>•</color> Summons a Mini Sun every 30s. The Mini Sun lasts for 15s and deals 60+(40×Amount of Helios Cabbages) damage to all zombies every 0.5s.\n<color=black>•</color> When Sun exceeds 15k, consumes 200 Sun to inflict triple the damage each time the Mini Sun damages zombies.\n<color=black>•</color> When the Mini Sun is present, the drop rate of Sun in the level is greatly increased (once every 0.75s), and Meteors now deal 2× damage and drop 250 Sun (except Helios Meteor).</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 1000 Coins; if there is no Mini Sun on the field, summon it immediately. Otherwise, extend the duration of the Mini Sun by 15s. Only one Mini Sun can exist at a time.</color>\n<color=black>Main Odyssey Modifiers:</color>\n<color=#8B0000>1. When Sun exceeds 15k, each attack consumes 0.5% of the excess to boost projectile damage by 20 per 1 Sun spent\n2. Mini Sun deals 3× damage</color>\n\n<color=black>Magnetar Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Magnetar and Helios Cabbage's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> With at least 6 Magnetars and 6 Helios Cabbages on the field, Magnetar's stars precisely home in on targets in their row. When fired, they consume Sun to increase their damage, with the same effect as [Perihelion Surge]. The Mini Sun from Helios Cabbage no longer disappears. A Helios Meteor is summoned every 9s, dealing 3000 × (1 + Magnetars) × (1 + Helios Cabbages) damage, then splitting into 180 projectiles that each deal 10% of the meteor's impact damage and dropping 3000 Sun.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Solar-pult + Golden Cabbage</color>\n",
+      "sourceFieldsSha256": "f29ed019fa415ba3f90f76bf956a1429a602f6446de8f2c7adff04d6290c22cf"
+    },
+    {
       "id": 935,
       "name": "Omni Pumpkin",
       "introduce": "<align=left><color=black>After a full-scale mechanical overhaul, Omni Pumpkin was a fortress on wheels. Composite armor? Check. Iron reinforcements? Double check. Tactical interface? You bet. Everything was perfect... until he caught a glimpse of his reflection. A crab. They turned him into a crab. \"Guys, seriously?! A little heads-up would've been nice!\"</color>",
@@ -1163,6 +1179,14 @@
       "introduce": "<align=left><color=black>Solarnova is princess of the Solaria Kingdom and a world-famous pop idol. Her hit single Dance of the Blazing Sun is so popular that even Dr. Edgar is rumored to own a copy. Despite her fame, she's approachable and loves meeting her subjects and fans, but just don't get too close, or her warmth might burn you.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Torchflower + Golden Sunflower</color>\n",
       "sourceFieldsSha256": "f9751d73cb11cd046c18088d73b18100ca86694bcf383a2727e6ab4cf9109e37"
+    },
+    {
+      "id": 955,
+      "name": "Selene Cabbage",
+      "introduce": "<align=left><color=black>She is the Moon Goddess, embodiment of calm and healing. Wherever her light falls, wounds quietly mend and all things are bathed in gentle restoration. Hanging high above the night sky, she balances yin and yang with tidal power, granting endless vitality.</color>",
+      "info": "Selene Cabbage periodically summons mini-Moons to heal the battlefield. By the light of the Moon.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Helios Cabbage</color>\n<color=black>Damage: </color><color=#8B0000>300×5/1.5s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000>Projectiles +100 Damage per Lumos Level (bonus damage up to +500).</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Helios Cabbage.\n<color=black>•</color> Summons a Mini Moon every 30s. The Mini Moon lasts for 15s and heals all plants for 50×(number of Selene Cabbages on the lawn) HP per second. This effect is tripled on the plant with the lowest HP percentage.\n<color=black>•</color> If a Mini Sun is also present, healing effects are doubled.\n<color=black>Main Odyssey Modifiers:</color>\n<color=#8B0000>1. Damage increased by 3× per Lumos Level\n2. Mini Moon heals 3×</color>\n<color=black>Magnetar Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Magnetar and Helios Cabbage's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> With at least 6 Magnetars and 6 Selene Cabbages on the field, Magnetars' stars orbit around themselves. While they remain, they deal the same amount of damage to the zombie with the highest HP once every 1s. Each Selene Cabbage provides 10 Lumos Levels to the entire field, and its summoned Mini Moon no longer disappears.</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Sunflower <-> Plantern</color>\n",
+      "sourceFieldsSha256": "7036d298d04004fcdf98efb3623689a6f63737c783035154d4bef8fd55775d67"
     },
     {
       "id": 957,

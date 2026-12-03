@@ -1,3 +1,4 @@
+#include "FusionNativeSolarLunar41.h"
 #include "FusionAdventureLesson346Rules.h"
 #include "../ModText.h"
 #include "FusionNativeAdventure273.h"
@@ -312,9 +313,12 @@ bool UpdateNativeSourceAdventureSun273(Board* b)
      c->adventureSkySunTicks=600;b->mSunCountDown=600;return true;
     }
     if(!source||!IsNativeSourceAdventureWorld342(b)||source->scene==1||source->scene==3||source->scene==40||GetNativeBankPolicy308(b)==FusionBankPolicy::SourceConveyor)return true;
-    if(c->adventureSkySunTicks>0)--c->adventureSkySunTicks;
-    b->mSunCountDown=c->adventureSkySunTicks;
-    if(c->adventureSkySunTicks>0)return true;
+    const int before=c->adventureSkySunTicks;
+    const int step=NativeSourceSolarLunarPresent41(b,false)?10:1; // Actual4.1 SunUpdate484DC0 subtracts dt, plus9*dt with Solar.
+    if(before>0)c->adventureSkySunTicks-=step;
+    b->mSunCountDown=(std::max)(0,c->adventureSkySunTicks);
+    if(before>0&&c->adventureSkySunTicks>=0)return true;
+    c->adventureSkySunTicks=0; // Existing native capacity refusal keeps a due clock, without a new timer.
     if(b->mCoins.mSize>=b->mCoins.mMaxSize)return true;
     // Board.SunUpdate0x180324340 selects RandomRangeInt(3,9). Item0's
     // CoinSun.Start0x180440E40 confirms value25; reset0x40f00000 is7.5s.

@@ -1,3 +1,5 @@
+#include "FusionNativeDefender.h"
+#include "FusionNativeSolarLunar41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeGoldSquashShadow41.h"
@@ -150,7 +152,7 @@ bool EmitParent(Plant* p)
 bool Rings(Projectile* p,const NativeWorldRemainder269AuxState& s)
 {
     const uint16_t kind=s.type==1?48:(s.type==2||s.type==5)?49:39;
-    const int damage=(s.type==5?200:s.type==2?100:s.type==1?60:20)*(s.sun?2:1);
+    const int damage=(s.type==5?200:s.type==2?100:s.type==1?60:20)*(s.sun&&!FusionUsesSource41Plant(934)?2:1);
     const float x=p->mPosX+20,y=p->mPosY+20;
     bool complete=true;
     for(int ring=1;ring<=5;++ring)for(int direction=0;direction<36;++direction)
@@ -168,7 +170,8 @@ bool ImpactSourceSniperMeteorite41(Projectile* p,NativeWorldRemainder269AuxState
  auto*b=p->mBoard;auto*app=p->mApp;const uint64_t serial=GetNativeContextLifetimeSerial41(b);const uint32_t uid=b->mProjectiles.DataArrayGetID(p),epoch=GetNativeContext(b)->epoch;
  const auto same=[&](){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch;};
  const auto carrier=[&]()->Projectile*{if(!same())return nullptr;auto*q=b->mProjectiles.DataArrayTryToGet(uid);return q&&!q->mDead?q:nullptr;};
- const float x=p->mPosX+20,y=p->mPosY+20;const int row=p->mRow,amount=shot.parentDamage*18;std::vector<uint32_t> targets;Zombie*z=nullptr;
+ const float x=p->mPosX+20,y=p->mPosY+20;const int row=p->mRow,amount=shot.parentDamage*18;
+ if(shot.sun)(void)EmitNativeWorldRemainder269MeteoriteSun(b,x,y,10);if(!carrier())return true;std::vector<uint32_t> targets;Zombie*z=nullptr;
  while(b->IterateZombies(z)){
   if(z->mDead||z->mMindControlled||GetNativeFusionZombieStatus(z)==1)continue;
   std::array<MiasmaPoint41,8> polygon{};uint8_t count=0;bool active=false,hit=false;
@@ -275,6 +278,7 @@ bool InitializeNativeWorldRemainder269Board(Board* b)
 }
 void UpdateNativeWorldRemainder269Board(Board* b)
 {
+    UpdateNativeSourceSolarLunarBoard41(b);
     PruneNativeSourcePortalCornHoleContacts41(b);
     if(!b||!b->mApp||b->mApp->NetIsClient()||b->mPaused||!IsNativeFusionBoard(b)||!CanApplyNativeFusionGameplay(b))return;
     if(!InitializeNativeWorldRemainder269Board(b))return;auto* s=EditNativeWorldRemainder269BoardState(b);const int now=b->mMainCounter;
@@ -311,7 +315,7 @@ bool CanCreateNativeSourceSniperMeteorite41(Board*b,int damage)
 {
  bool solar=false;return b&&Host(b)&&damage>=0&&damage<=(std::numeric_limits<int>::max)()/18&&NativeSourceDamage41WorldSupported(b)&&
   b->mProjectiles.mSize<b->mProjectiles.mMaxSize&&LawnNet::NetSourceSound284Ready(b->mApp,41)&&EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::Meteorite,0)&&
-  QueryNativeWorldRemainder269Solar(b,solar)&&!solar;
+  QueryNativeWorldRemainder269Solar(b,solar);
 }
 Projectile* CreateNativeSourceSniperMeteorite41(Board*b,int damage,int report)
 {
@@ -449,12 +453,14 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceSubMelon41.inc"
 #include "FusionSourceFireOcean41.inc"
 #include "FusionSourceCannonExplodeSplat41.inc"
+#include "FusionSourceSolarLunarWorld41.inc"
 #include "FusionSourceGoldSquashShadow41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41)return UpdateNativeSourceUmbrellaSquash1495Projectile41(p);
     if(s->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return UpdateNativeSourceMagnetNutVisual5008_41(p);
+    if(s->family==NativeWorldRemainder269Family::SolarLunar41)return UpdateNativeSourceSolarLunarAux41(p);
     if(s->family==NativeWorldRemainder269Family::CannonExplodeSplat41)return UpdateNativeSourceCannonExplodeSplat41(p);
     if(s->family==NativeWorldRemainder269Family::FireOcean41)return UpdateNativeSourceFireOcean41(p);
     if(s->family==NativeWorldRemainder269Family::GoldSquashShadow41)return UpdateNativeSourceGoldSquashShadow41(p);

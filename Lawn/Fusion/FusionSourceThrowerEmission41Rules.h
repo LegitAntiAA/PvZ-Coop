@@ -5,6 +5,9 @@ namespace LawnFusion {
 // table never supplies fake Animator timings to other actors' controllers.
 struct SourceThrowerEmission41Profile {uint16_t kind,primary,secondary;float flight;const char*muzzle;bool melonPot;};
 inline constexpr SourceThrowerEmission41Profile sourceThrowerEmission41Profiles[]={
+ {934,75,0,1.f,"Shoot",false},
+ {955,169,0,1.f,"Cabbagepult_cabbage",false},
+ {302,170,0,1.f,"Cabbagepult_cabbage",false},
  {1342,52,0,1.5f,"Cabbagepult_cabbage _2",false},
  {966,188,0,1.5f,"Cabbagepult_cabbage _2",false},
  {943,140,141,1.5f,"Tground",false},

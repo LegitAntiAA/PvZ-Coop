@@ -730,6 +730,7 @@ const FusionRecipe kRecipes[] =
     {44, 43, 1477}, // Fusion4.1 source acquisition
     {222, 1179, 979}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour
+    {302, 20, 955}, // Fusion4.1 source acquisition
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {901, 22, 939}, // Fusion4.1 source acquisition
     {903, 29, 921}, // UltimateChomper + Garlic -> GarlicUltimateChomper
@@ -766,6 +767,7 @@ const FusionRecipe kRecipes[] =
     {931, 1060, 906}, // ObsidianWallNut + SpikeRock -> ObsidianSpike
     {932, 20, 982}, // Fusion4.1 source acquisition
     {933, 7, 904}, // UltimateCactus + FumeShroom -> UltimateFume
+    {934, 20, 955}, // Fusion4.1 source acquisition
     {935, 23, 935}, // Fusion4.1 source acquisition
     {937, 10, 975}, // Fusion4.1 source acquisition
     {938, 8, 928}, // Fusion4.1 source acquisition
@@ -776,6 +778,7 @@ const FusionRecipe kRecipes[] =
     {948, 13, 902}, // Fusion4.1 source acquisition
     {952, 32, 914}, // Fusion4.1 source acquisition
     {953, 26, 966}, // Fusion4.1 source acquisition
+    {955, 1, 934}, // Fusion4.1 source acquisition
     {956, 4, 983}, // Fusion4.1 source acquisition
     {957, 11, 981}, // Fusion4.1 source acquisition
     {958, 19, 996}, // Fusion4.1 source acquisition

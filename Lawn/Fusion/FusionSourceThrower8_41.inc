@@ -108,6 +108,8 @@ Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,
  if(alternate){if(damage>(std::numeric_limits<int>::max)()-20)return nullptr;damage+=20;}
  if(d->kind==1196||d->kind==940){const float extra=float(damage/2)*d->sourceMelonFumeTimer41;
   if(!std::isfinite(extra)||extra<0||double(extra)>(std::numeric_limits<int>::max)()-damage)return nullptr;damage+=int(extra);}
+ if(SourceSolarLunar41Kind(d->kind)&&d->kind!=934){int light=0;if(!GetNativeSourcePlantLight31641(p,light))return nullptr;
+  const int bonus=(std::min)(GeneratedLobber41Signed(uint32_t(light)*100U),500);damage=GeneratedLobber41Signed(uint32_t(damage)+uint32_t(bonus));if(damage<0)return nullptr;} // Actual Lunar.UniqueEffect; ordinary light is nonnegative.
  const bool enhanced=!alternate&&profile->melonPot&&(d->kind==940?GetNativeSourceMelonSputter41(p):GetNativeDefenderPotKind(p)==1125);
  const int capacity=kind==200?(std::clamp)(p->mBoard->mSunMoney/200+1,2,6):kind==260?1:0;
  const uint8_t variant=0; // Source71 stores its actual p separately from appearance variants.

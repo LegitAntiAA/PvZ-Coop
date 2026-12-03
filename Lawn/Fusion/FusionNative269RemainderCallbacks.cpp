@@ -1,3 +1,4 @@
+#include "FusionNativeSolarLunar41.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "../ModText.h"
 #include "FusionNative269RemainderCallbacks.h"
@@ -40,6 +41,7 @@ bool Point(float x,float y)
 }
 bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family family,uint8_t type)
 {
+    if(family==NativeWorldRemainder269Family::SolarLunar41)return BoardValid(b)&&type<=2&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&LawnNet::NetSourceSound284Ready(b->mApp,95);
     if(family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41||family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return BoardValid(b)&&type==0; // Dynamic current Bullet model is preflighted from the actual frozen layers.
     if(family==NativeWorldRemainder269Family::LittleSquash41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
     if(family==NativeWorldRemainder269Family::SubMelon41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,41);
@@ -79,6 +81,7 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
 bool QueryNativeWorldRemainder269Solar(const Board* b,bool& present)
 {
     if(!BoardValid(b))return false;
+    if(FusionUsesSource41Plant(934)){present=NativeSourceSolarLunarPresent41(b,false);return true;}
     // Normal-D2 has no Solar creator: the only native super-creation branch
     // is explicitly unavailable. This is known absence on this mode's board.
     if(QueryNativeSolar269WorldBranch(b)!=FusionSolar269WorldBranch::Unavailable||CanCreateNativeSolar269SuperParticle(b))return false;

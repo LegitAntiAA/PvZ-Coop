@@ -106,6 +106,7 @@ struct NativeSnapshotFrame
     FusionAdventureSession273 adventure;
     uint8_t sourceSwordTools24441=7;
     float sourceIceDoomFreezeTime41=0;
+    float sourceSolarCountDown41=30.f;
     bool sourceMagicSnowUpgrade41=false;
     uint32_t epoch = 0;
     uint8_t background = BACKGROUND_1_DAY;

@@ -1,3 +1,4 @@
+#include "FusionNativeSolarLunar41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativePotMove41.h"
@@ -120,6 +121,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
   NativeSourceSeaPot1460Moved41(p);
  (void)NativeSourceLantern41GridMoved(p,originalColumn,originalRow);
  (void)NativeSourceCornUmbrellaGridMoved41(p,originalColumn,originalRow);
+ (void)RefreshNativeSourceSolarLunarPot41(p);
  NativeSourcePlantwalker41Moved(p);
  NativeSourcePuffChomper1459Moved41(p);
  NativeSourceSeaNut1293Moved41(p);

@@ -20,7 +20,7 @@ bool Playing(const Plant* p)
 {return Host(p)&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING;}
 }
 bool IsNativeSolar269(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&d->kind==934;}
+{const auto* d=GetNativePlantData(p);return d&&d->kind==934&&!FusionUsesSource41Plant(934);}
 float GetNativeSolar269LobberInterval(Plant* p)
 {
     if(!IsNativeSolar269(p))return 0;

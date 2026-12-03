@@ -1,3 +1,4 @@
+#include "FusionNativeSolarLunar41.h"
 #include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeDefender.h"
@@ -60,7 +61,7 @@ Availability Preview(const Plant* p,int slot,FusionMoneyActionQuote& quote)
     if(!quote.upgrade){
         const bool source=FusionUsesSource41Plant(d->kind);
         const bool cooldown=source&&(d->kind==1188||d->kind==1252)?d->sourceSkillRemaining41>0:
-            source&&(d->kind==1285||d->kind==1368||d->kind==1450||d->kind==304||d->kind==954||d->kind==1447||d->kind==1503)?!NativeSourcePlantFlashSkillReady41(p):p->mEatenFlashCountdown>0;
+            source&&(SourceSolarLunar41Kind(d->kind)||d->kind==1285||d->kind==1368||d->kind==1450||d->kind==304||d->kind==954||d->kind==1447||d->kind==1503)?!NativeSourcePlantFlashSkillReady41(p):p->mEatenFlashCountdown>0;
         if(cooldown)return Availability::Cooldown;
     }
     if(c->money<quote.fee)return Availability::Funds;
@@ -95,6 +96,7 @@ bool Skill(Plant* p)
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1285)return TryNativeSourceGoldNutSkill41(p);
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1450)return TryNativeSourceMoneyHypnoSkill41(p);
     if(FusionUsesSource41Plant(d->kind)&&(d->kind==1447||d->kind==304||d->kind==954))return TryActivateNativeSourceProducer41(p);
+    if(SourceSolarLunar41Kind(d->kind)&&FusionUsesSource41Plant(d->kind))return ActivateNativeSourceSolarLunarSkill41(p);
     if(p->mEatenFlashCountdown>0)return false;
     if(d->kind==1188||d->kind==1137)return TryActivateNativeEconomySkill(p);
     if(d->kind==1144||d->kind==916||d->kind==923||d->kind==1148)return TryActivateNativeUmbrellaBatchSkill(p);

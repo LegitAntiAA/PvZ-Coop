@@ -22,7 +22,8 @@ bool ImpactSourceDoomMeteorite41(Projectile*p,NativeWorldRemainder269AuxState& s
   if(hit){if(!CanApplyNativeSourceTypedDamage41(z,10,1800,0,false))return true;victims.push_back({w.b->mZombies.DataArrayGetID(z),d->instanceToken,z->mNetId});}
  }
  if(w.b->mProjectiles.mMaxSize-w.b->mProjectiles.mSize<180)return true;
- state.impacted=true;p->Die(); // Source Object.Destroy precedes the synchronous Crash body.
+ const bool sun=state.sun;state.impacted=true;p->Die(); // Source Object.Destroy precedes the synchronous Crash body.
+ if(sun&&w.Owner())(void)EmitNativeWorldRemainder269MeteoriteSun(w.b,x,y,10);
  for(const auto&v:victims){
   if(!w.Owner())return true;z=w.b->mZombies.DataArrayTryToGet(v.uid);const auto*d=GetNativeSourceZombieData(z);
   if(z&&!z->mDead&&d&&d->instanceToken==v.token&&z->mNetId==v.net)(void)ApplyNativeSourceTypedDamage41(z,10,1800,0,false);
@@ -46,7 +47,7 @@ bool ImpactSourceDoomMeteorite41(Projectile*p,NativeWorldRemainder269AuxState& s
 bool CanCreateNativeSourceDoomMeteorite41(Board*b)
 {
  bool solar=false;return b&&Host(b)&&CanApplyNativeFusionGameplay(b)&&NativeSourceDamage41WorldSupported(b)&&
-  !NativeWorldRemainder269ShootingBoard(b)&&QueryNativeWorldRemainder269Solar(b,solar)&&!solar&&
+  !NativeWorldRemainder269ShootingBoard(b)&&QueryNativeWorldRemainder269Solar(b,solar)&&
   b->mProjectiles.mSize<b->mProjectiles.mMaxSize&&EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::Meteorite,6)&&
   LawnNet::NetSourceSound284Ready(b->mApp,95)&&LawnNet::NetSourceSound284Ready(b->mApp,41);
 }
@@ -58,7 +59,7 @@ Projectile* CreateNativeSourceDoomMeteorite41(const NativePlant41Key& key)
  const float minY=BoardY(b,2.3f-float(rows/2)*pitch+.5f);
  auto*p=CreateNativeAuxiliary269Continuation41(key,rows/2,BoardX(b,-5.7f),BoardY(b,9.f));if(!p)return nullptr;
  auto*s=EditNativeWorldRemainder269AuxState(p,true);if(!s){p->Die();return nullptr;}
- *s={};s->family=NativeWorldRemainder269Family::Meteorite;s->instanceToken=b->mProjectiles.DataArrayGetID(p);s->type=6;s->targetY=minY;
+ *s={};s->family=NativeWorldRemainder269Family::Meteorite;s->instanceToken=b->mProjectiles.DataArrayGetID(p);s->type=6;s->targetY=minY;bool sun=false;if(!QueryNativeWorldRemainder269Solar(b,sun)){p->Die();return nullptr;}s->sun=sun;
  p->mVelX=.07f*float(kFusionBasePixelsX);p->mVelY=p->mVelZ=p->mAccZ=0;p->mRotation=0;p->mRotationSpeed=-3.14159265358979323846f*.01f;
  LawnNet::NetPlaySourceSound284(key.app,95,1.f,1.f);return p;
 }

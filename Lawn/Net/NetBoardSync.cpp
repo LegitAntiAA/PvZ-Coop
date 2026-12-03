@@ -375,7 +375,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             {auto captured=*beam;captured.ageTicks=projectile->mProjectileAge;frame.worldBeams269.push_back({projectile->mNetId,captured});}
             if(const auto* aux=LawnFusion::GetNativeWorldRemainder269AuxState(projectile))
             {auto captured=*aux;captured.ageTicks=projectile->mProjectileAge;
-             if((captured.family==LawnFusion::NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41||captured.family==LawnFusion::NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41||captured.family==LawnFusion::NativeWorldRemainder269Family::CannonExplodeSplat41||captured.family==LawnFusion::NativeWorldRemainder269Family::FireOcean41||captured.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||captured.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41||captured.family==LawnFusion::NativeWorldRemainder269Family::SquashResidue41||captured.family==LawnFusion::NativeWorldRemainder269Family::LittleCabbageSquash41||captured.family==LawnFusion::NativeWorldRemainder269Family::FlyingDragon979_41||captured.family==LawnFusion::NativeWorldRemainder269Family::PortalCornBlackHole41||captured.family==LawnFusion::NativeWorldRemainder269Family::Tentacle960_41)&&
+             if((captured.family==LawnFusion::NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41||captured.family==LawnFusion::NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41||captured.family==LawnFusion::NativeWorldRemainder269Family::SolarLunar41||captured.family==LawnFusion::NativeWorldRemainder269Family::CannonExplodeSplat41||captured.family==LawnFusion::NativeWorldRemainder269Family::FireOcean41||captured.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||captured.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41||captured.family==LawnFusion::NativeWorldRemainder269Family::SquashResidue41||captured.family==LawnFusion::NativeWorldRemainder269Family::LittleCabbageSquash41||captured.family==LawnFusion::NativeWorldRemainder269Family::FlyingDragon979_41||captured.family==LawnFusion::NativeWorldRemainder269Family::PortalCornBlackHole41||captured.family==LawnFusion::NativeWorldRemainder269Family::Tentacle960_41)&&
                 (captured.instanceToken!=board->mProjectiles.DataArrayGetID(projectile)||projectile->mVelX!=0||projectile->mVelY!=0||projectile->mVelZ!=0||projectile->mAccZ!=0||
                  (captured.family!=LawnFusion::NativeWorldRemainder269Family::FlyingDragon979_41&&captured.family!=LawnFusion::NativeWorldRemainder269Family::CannonExplodeSplat41&&projectile->mRotation!=0)||!std::isfinite(projectile->mRotation)||projectile->mRotationSpeed!=0))return false;
              frame.worldRemainder269Aux.push_back({projectile->mNetId,captured});}
@@ -486,7 +486,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
 	frame.money = context->money;
 	frame.adventure = context->adventure;
     frame.sourceIceDoomFreezeTime41=context->sourceIceDoomFreezeTime41;frame.sourceSwordTools24441=context->sourceSwordTools24441;
-    frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;
+    frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;frame.sourceSolarCountDown41=context->sourceSolarCountDown41;
 	frame.temporaryLightLevel = context->temporaryLightLevel;
     LawnFusion::ProjectNativeStar269LiveTargets(frame);
     LawnFusion::ProjectNativeSourceTentacle960Frame41(frame);
@@ -982,7 +982,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldBeams269[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;}
     for(const auto& record:frame.worldRemainder269Aux)
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldRemainder269Aux[board->mProjectiles.DataArrayGetID(p)]=record.data;p->mProjectileAge=record.data.ageTicks;
-     if(record.data.family==LawnFusion::NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41||record.data.family==LawnFusion::NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41||record.data.family==LawnFusion::NativeWorldRemainder269Family::CannonExplodeSplat41||record.data.family==LawnFusion::NativeWorldRemainder269Family::FireOcean41||record.data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||record.data.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41||record.data.family==LawnFusion::NativeWorldRemainder269Family::SquashResidue41||record.data.family==LawnFusion::NativeWorldRemainder269Family::LittleCabbageSquash41||(record.data.family==LawnFusion::NativeWorldRemainder269Family::FlyingDragon979_41||record.data.family==LawnFusion::NativeWorldRemainder269Family::PortalCornBlackHole41||record.data.family==LawnFusion::NativeWorldRemainder269Family::Tentacle960_41))p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}
+     if(record.data.family==LawnFusion::NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41||record.data.family==LawnFusion::NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41||record.data.family==LawnFusion::NativeWorldRemainder269Family::SolarLunar41||record.data.family==LawnFusion::NativeWorldRemainder269Family::CannonExplodeSplat41||record.data.family==LawnFusion::NativeWorldRemainder269Family::FireOcean41||record.data.family==LawnFusion::NativeWorldRemainder269Family::ConnectPortal41||record.data.family==LawnFusion::NativeWorldRemainder269Family::WinterCloud41||record.data.family==LawnFusion::NativeWorldRemainder269Family::SquashResidue41||record.data.family==LawnFusion::NativeWorldRemainder269Family::LittleCabbageSquash41||(record.data.family==LawnFusion::NativeWorldRemainder269Family::FlyingDragon979_41||record.data.family==LawnFusion::NativeWorldRemainder269Family::PortalCornBlackHole41||record.data.family==LawnFusion::NativeWorldRemainder269Family::Tentacle960_41))p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}
     for(const auto& record:frame.worldMiasmas41)
     {auto* p=board->NetGetGhostProjectile(record.id);context->worldMiasmas41[board->mProjectiles.DataArrayGetID(p)]=record.data;
      p->mProjectileAge=record.data.ageTicks;p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;}
@@ -1162,7 +1162,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	context->money = frame.money;
 	context->adventure = frame.adventure;
     context->sourceIceDoomFreezeTime41=frame.sourceIceDoomFreezeTime41;context->sourceSwordTools24441=frame.sourceSwordTools24441;
-    context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;
+    context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;context->sourceSolarCountDown41=frame.sourceSolarCountDown41;
 	context->temporaryLightLevel = frame.temporaryLightLevel;
 	context->selection = selection;
 	context->selectionCommitted = frame.selectionCommitted;
