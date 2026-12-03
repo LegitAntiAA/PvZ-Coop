@@ -15,6 +15,7 @@
 #include "../Widget/NetUi.h"
 #include "FusionNative.h"
 #include "FusionNativeSnowMap41.h"
+#include "FusionSourceSeedRain43Data.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativePlantDisable363.h"
@@ -268,6 +269,18 @@ bool UpdateNativeSourceAdventureSun273(Board* b)
     // Source LevelUpdate1803189F0 requires !isNight/!isConvey and fallSun.
     // This ordinary world excludes Tower/Indestructible/SeedRain controllers;
     // they must provide their own source policy before native admission.
+    if(source&&c->sourceCampaign41Key==FusionCampaign41Key{10,43}){
+     if(--c->adventureSkySunTicks>=0)return true;
+     // Board.ctor starts the SAME falling-sun clock at7.5s. SeedRainUpdate
+     // resets6s: X draw, actual DroppedCard.Awake minY/velocity draws,
+     // then uniform unfiltered full pool. Its15s lifetime is the existing Coin age.
+     for(auto kind:sourceSeedRain43Pool)if(!FusionUsesSource41Plant(kind)||!CanCreateNativeDroppedCard269(b,kind,0)){Failed(b,"Source43 full seed pool unavailable before RNG");return true;}
+     const float x=float(BoardRandomInteger(b,-3,5)),minY=BoardRandomReal(b,-4,4);
+     const float vx=BoardRandomReal(b,-2,2),vy=BoardRandomReal(b,2,3);
+     const auto kind=sourceSeedRain43Pool[BoardRandomInteger(b,0,int(std::size(sourceSeedRain43Pool)))];
+     if(!CreateNativeSourceSeedRainCard43_41(b,kind,x,minY,vx,vy)){Failed(b,"Actual Source43 dropped card birth failed");return true;}
+     c->adventureSkySunTicks=600;b->mSunCountDown=600;return true;
+    }
     if(!source||!IsNativeSourceAdventureWorld342(b)||source->scene==1||source->scene==3||source->scene==40||GetNativeBankPolicy308(b)==FusionBankPolicy::SourceConveyor)return true;
     if(c->adventureSkySunTicks>0)--c->adventureSkySunTicks;
     b->mSunCountDown=c->adventureSkySunTicks;

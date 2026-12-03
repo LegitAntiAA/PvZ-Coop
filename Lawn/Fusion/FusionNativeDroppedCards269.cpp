@@ -68,6 +68,21 @@ Coin* CreateNativeDroppedCard269(Board* b,uint16_t kind,int cost,float x,float y
     c->mGroundY=int(b->GridToPixelY(0,GetNativeFusionRowCount(b)-1)+50+.1*GetNativeFusionPixelsY(b)-35);
     LawnNet::NetTrace("Fusion DroppedCard269 birth id=%u token=%u kind=%u cost=%d x=%.9g y=%.9g",c->mNetId,d->instanceToken,kind,cost,x,y);return c;
 }
+Coin* CreateNativeSourceSeedRainCard43_41(Board*b,uint16_t kind,float sourceX,float minY,float vx,float vy)
+{
+ const auto*ctx=GetNativeContext(b);
+ if(!Host(b)||!ctx||!ctx->adventure.enabled||ctx->sourceCampaign41Key!=FusionCampaign41Key{10,43}||!FusionUsesSource41Plant(kind)||
+    !std::isfinite(sourceX)||sourceX<-3||sourceX>4||!std::isfinite(minY)||minY<-4||minY>4||
+    !std::isfinite(vx)||vx<-2||vx>2||!std::isfinite(vy)||vy<2||vy>3)return nullptr;
+ const float py=float(GetNativeFusionPixelsY(b));
+ const float x=float(b->GetCellCenterX(0,0))+(sourceX+4.8f)*kFusionBasePixelsX;
+ const float y=float(b->GridToPixelY(0,0)+50)-(6.f-2.3f)*py;
+ auto*c=CreateNativeDroppedCard269(b,kind,0,x,y,false);if(!c)return nullptr;
+ auto*d=EditNativeDroppedCard269Data(c);if(!d)return nullptr;d->sourceMovingWay41=1;d->sourceMinY41=minY;
+ // Awake's unused velocities are still the actual raw source values. Way1
+ // never integrates these; it descends at exactly one source unit per second.
+ c->mVelX=vx*kFusionBasePixelsX*.01f;c->mVelY=-vy*py*.01f;return c;
+}
 bool CanCreateNativeRemaining269DroppedCard(Board* b,uint16_t kind){return CanCreateNativeDroppedCard269(b,kind,0);}
 bool CreateNativeRemaining269DroppedCard(Plant* p,uint16_t kind,float x,float y)
 {return p&&Current(p->mBoard)&&GetNativePlantData(p)&&CreateNativeDroppedCard269(p->mBoard,kind,0,x,y);}
@@ -87,7 +102,12 @@ bool UpdateNativeDroppedCard269(Coin* c,bool tutorial)
     if(d->fallByBoss366)
     {++c->mCoinAge;c->mVelY+=float(9.8*GetNativeFusionPixelsY(c->mBoard)*.0001);c->mPosX+=c->mVelX;c->mPosY+=c->mVelY;
      if(c->mCoinAge>500)c->Die();return true;}
-    if(!d->landed)
+    if(d->sourceMovingWay41==1&&!d->landed){
+     const float py=float(GetNativeFusionPixelsY(c->mBoard));c->mPosY+=py*.01f;
+     const float sourceY=2.3f-(c->mPosY+35-float(c->mBoard->GridToPixelY(0,0)+50))/py;
+     if(sourceY<d->sourceMinY41)d->landed=true; // Source strict comparison; no position clamp.
+    }
+    else if(!d->landed)
     {c->mVelY+=float(9.8*GetNativeFusionPixelsY(c->mBoard)*.0001);c->mPosX+=c->mVelX;c->mPosY+=c->mVelY;
      if(c->mPosY>c->mGroundY){c->mPosY=float(c->mGroundY);d->landed=true;}
      const float right=float(c->mBoard->GetCellCenterX(c->mBoard->GetColumnCount()-1,0)-.15*kFusionBasePixelsX-25);

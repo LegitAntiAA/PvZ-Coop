@@ -537,7 +537,7 @@ template <typename IO> void Fields(IO& io,NativeCompanion269State& v)
 }
 template <typename IO> void Fields(IO& io,FusionWorld269Reference& v){io.U16(v.id);io.U32(v.token);}
 template <typename IO> void Fields(IO& io,NativeDroppedCard269Data& v)
-{io.U16(v.kind);io.I32(v.cost);io.U32(v.instanceToken);io.U8(v.heldSlot);io.Bool(v.landed);io.Bool(v.flashing);io.Bool(v.fallByBoss366);}
+{io.U16(v.kind);io.I32(v.cost);io.U32(v.instanceToken);io.U8(v.heldSlot);io.Bool(v.landed);io.Bool(v.flashing);io.Bool(v.fallByBoss366);io.U8(v.sourceMovingWay41);if(v.sourceMovingWay41==1)io.F32(v.sourceMinY41);else if(v.sourceMovingWay41||v.sourceMinY41)io.valid=false;}
 template <typename IO> void Fields(IO& io,NativeFertilize269Data& v)
 {
     io.U32(v.instanceToken);io.U16(v.targetId);io.U32(v.targetToken);
@@ -1599,6 +1599,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.droppedCards269)
     {
         const auto& d=record.data;
+        if(d.sourceMovingWay41&&(!frame.adventure.enabled||frame.adventure.sourceMode41!=10||frame.adventure.run.level!=43))return false;
         if(!NativeDroppedCard269DataValid(d)||!SupportedPlant(d.kind)||!cardTokens.insert(d.instanceToken).second||
             std::any_of(frame.coins.begin(),frame.coins.end(),[&](const auto& c){return c.id==record.id;})||
             std::any_of(frame.equipmentCoins.begin(),frame.equipmentCoins.end(),[&](const auto& c){return c.id==record.id;}))return false;
