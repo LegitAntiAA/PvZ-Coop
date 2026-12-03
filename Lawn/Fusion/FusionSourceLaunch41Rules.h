@@ -12,7 +12,7 @@ inline bool SourceLaunch41StateValid(const SourceLaunch41State& s)
 {
  if(!std::isfinite(s.height)||!std::isfinite(s.velocity)||!std::isfinite(s.baseAltitude))return false;
  if(!s.active)return s.height==0&&s.velocity==0&&s.baseAltitude==0;
- return s.height>=0&&s.height<=1&&s.velocity>=-4&&s.velocity<=3.5f;
+ return s.height>=0; // SuperHurricane998 adds fixedDeltaTime to the real velocity; no source upper clamp.
 }
 enum class SourceLaunch41Disposition:uint8_t {Unsupported,Ignore,Ordinary,Gargantuar,Imp};
 inline SourceLaunch41Disposition SourceLaunch41Policy(uint16_t kind)

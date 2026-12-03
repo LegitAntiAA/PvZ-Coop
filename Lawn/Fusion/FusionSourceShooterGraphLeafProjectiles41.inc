@@ -85,4 +85,4 @@ Projectile*CreateGraphLeafProjectile41(Plant*p,uint16_t kind,int raw,float x,flo
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
 }
 }
-bool IsNativeSourceSmoothTrack12Projectile41(const Projectile*p){return Shadow210Projectile41(p)||GraphLeafSmallSun8_41(p);}
+bool IsNativeSourceSmoothTrack12Projectile41(const Projectile*p){const auto*d=GetNativeProjectileData(p);return Shadow210Projectile41(p)||GraphLeafSmallSun8_41(p)||(d&&d->sourceRevision41&&d->kind==109&&d->sourceMovingWay41==12&&d->lastTorchId&&d->lastTorchToken);}

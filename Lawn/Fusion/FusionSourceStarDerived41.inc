@@ -38,6 +38,7 @@ bool StarDerivedUpdate41(Plant*&p)
 }
 bool StarCanHit41(Projectile*p,Zombie*z)
 {
+ if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&GetNativeStar269ProjectileState(p))return CanNativeSourceStarHitZombie41(p,z);
  if(const auto*d=GetNativeProjectileData(p);d&&NativeSourceProjectilePhysicalMode41(*d))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);if(!d||!zd||!z||z->mDead||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie)return false;
  if(d->kind==42)return GetNativeFusionZombieStatus(z)==10;

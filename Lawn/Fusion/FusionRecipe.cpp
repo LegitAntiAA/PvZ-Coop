@@ -489,6 +489,7 @@ const FusionRecipe kRecipes[] =
     {22, 32, 1361}, // Fusion4.1 source acquisition
     {22, 999, 5000}, // Fusion4.1 source acquisition
     {22, 1168, 1471}, // Fusion4.1 source acquisition
+    {22, 1420, 998}, // Fusion4.1 source acquisition
     {23, 0, 1412}, // Reviewed Fusion4.1 acquisition
     {23, 1, 1307}, // Fusion4.1 source acquisition
     {23, 3, 1257}, // Fusion4.1 source acquisition
@@ -736,6 +737,7 @@ const FusionRecipe kRecipes[] =
     {302, 20, 955}, // Fusion4.1 source acquisition
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {901, 22, 939}, // Fusion4.1 source acquisition
+    {902, 23, 948}, // Fusion4.1 source acquisition
     {903, 29, 921}, // UltimateChomper + Garlic -> GarlicUltimateChomper
     {904, 21, 933}, // UltimateFume + Cactus -> UltimateCactus
     {905, 3, 963}, // Fusion4.1 source acquisition
@@ -1044,6 +1046,7 @@ const FusionRecipe kRecipes[] =
     {1386, 0, 1387}, // Reviewed Fusion4.1 acquisition
     {1386, 1030, 1388}, // Reviewed Fusion4.1 acquisition
     {1387, 0, 1388}, // Reviewed Fusion4.1 acquisition
+    {1420, 22, 998}, // Fusion4.1 source acquisition
     {1489, 214, 1491}, // Fusion4.1 source acquisition
     {1489, 224, 1490}, // Fusion4.1 source acquisition    {5006, 31, 5007}, // Fusion4.1 source acquisition
     {5003, 256, 941}, // Fusion4.1 source acquisition

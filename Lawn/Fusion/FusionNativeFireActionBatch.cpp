@@ -33,6 +33,7 @@
 #include "FusionNativeUmbrellaBatch.h"
 #include "FusionNativeSeaLantern267.h"
 #include "FusionNativeFire.h"
+#include "FusionNativeUltimateTorch41.h"
 #include "FusionNativeCold.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeGarlic.h"
@@ -508,6 +509,7 @@ bool EmitNativeFireThree(Plant* p,const NativeProjectileData* inherited)
 }
 void NativeFireConversionCommitted(Plant* p)
 {
+    if(IsNativeSourceUltimateTorch41(p)){NativeSourceUltimateTorchConversionCommitted41(p);return;}
     NativeCherryTorch269ConversionCommitted(p);
     const auto* d=GetNativePlantData(p);if(!d||!Playing(p)||(d->kind!=1059&&d->kind!=1061&&d->kind!=902))return;
     if(d->kind==902)
@@ -695,6 +697,7 @@ void UpdateNativeFireActionPhase(Plant* p)
 void NativeFireActionPlantRemoving(Plant* p,int reason)
 {
     NativeShooter267PlantRemoving(p,reason);
+    if(IsNativeSourceUltimateTorch41(p)){if(Host(p)&&FusionDeathReasonHasEffects(reason))(void)NativeSourceUltimateTorchDie41(p);return;}
     const auto* profile=Profile(p);
     if(!profile||!Host(p)||!FusionDeathReasonHasEffects(reason))return;
     const auto kind=GetNativePlantData(p)->kind;

@@ -28,6 +28,7 @@
 #include "FusionNative.h"
 #include "FusionNativeGoldTorch932_41.h"
 #include "FusionNativePudding218_41.h"
+#include "FusionNativeUltimateTorch41.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeWorldActors269.h"
@@ -198,6 +199,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
 {
     RemoveNativeSourceCattailLour926_41(plant);
     NativeSourceFlyingThree962Removing41(plant,sourceReason);
+    RemoveNativeSourceUltimateTorch41(plant);
     RemoveNativeSourcePudding218_41(plant);
     RemoveNativeSourceGoldTorch932_41(plant);
     RemoveNativeSourceSquashRemainder41(plant);

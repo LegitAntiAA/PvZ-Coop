@@ -1029,6 +1029,14 @@
       "sourceFieldsSha256": "9e9d02d81a0ecfe3b8c6e81610023043a04f6106309a73e78461fcd087f33f8c"
     },
     {
+      "id": 920,
+      "name": "Pulsar",
+      "introduce": "<align=left><color=black>The Pulsar has mastered electromagnetism with Magnetar. \"It's not rocket science—left-hand force, right-hand electricity\", it boasted. \"And don't forget the moving magnet—trust the smartest plant around!\"</color>",
+      "info": "Pulsar pulls stars, accelerates them and launches at zombies at maximum force.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Magnetar</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Magnetar.\n<color=black>•</color> Storage Limit: 60 | Acceleration Time: 1.5s | Damage ×3 | Projectile Speed ×2</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. +10% Attraction Efficiency and Damage Bonus for each different type of projectiles pulled in; Quasar projectiles count as 4 types\n2. Storage Limit ×2, Attraction Range greatly increased</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Starfruit <-> Blover</color>\n",
+      "sourceFieldsSha256": "1c0510aaeba8037c7531ee24c3c0d01914b5dd8582e2608c3641e72d57b50403"
+    },
+    {
       "id": 921,
       "name": "Garlizilla",
       "introduce": "<align=left><color=black>Dressed in plain clothes with a gaudy gold tooth, one word from him sends others fleeing. \"Garlick me, I've had enough of the spotlight. Standing out doesn't suit me anymore—I just want a quiet, simple life.\"</color>",
@@ -1203,6 +1211,14 @@
       "introduce": "<align=left><color=black>At the heart of the tundra stands the Lifereaver Spruce, guardian of the frozen wilds. For years, it has endured unyielding winters, its branches heavy with frost, crowned with delicate lotus blooms. Even when playful newcomers etch runes across its bark, it remains steadfast and unshaken.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spruce Supershooter + Snowbloom Spruce</color>\n",
       "sourceFieldsSha256": "f1d2fe01967be93c408a7fea1b5ee85582bc03560d8cc7d4c52a0e361efabf9f"
+    },
+    {
+      "id": 948,
+      "name": "Infernal Sparkwood",
+      "introduce": "<align=left><color=black>Infernal Sparkwood may burn brighter than any flame, but it was futuristic cuisine that truly lit up the competition. At the Culinary Clash's grand finale, he shared his trophy with Astro-nut, whose time-travel snacks left the judges starstruck. Even the judge Cosmo-pult called it \"out of this world.\"</color>",
+      "info": "Infernal Sparkwood is a Torchwood blazing with Starfruit flames, boasting extreme ignition power and granting star projectiles homing capabilities.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Infernal Squashwood</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Infernal Squashwood.\n<color=black>•</color> No longer spawns Spicy Squashes. Every 121 projectiles affected spawns a Spicy Starfruit in front (Explosive Cherries and Doom Shells count as 3 projectiles).\n<color=black>•</color> Ignites star projectiles (except pickaxe and jack-in-the-box stars) for ×2 damage, but with original traits removed (except Magnetar stars' aircraft downing ability), granting global homing with anti-air priority.\n<color=black>•</color> Explosive cherries become Explode-o-Stars instead: ×2 damage, global homing with anti-air priority.\n<color=black>•</color> Affects other projectiles like Infernal Squashwood. Triggers Jalapeno effect on death.</color>\n<color=black>Main Odyssey Modifiers:\n</color><color=#8B0000>1. Projectiles required to spawn a Spicy plant are halved\n2. Ignites the lane immediately when spawning a Spicy plant is not possible</color>\n\n<color=black>SP Phoenix Threepeater/Drone Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Phoenix Threepeater and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Infernal Sparkwood now ignites the lawn instead of a single lane on spawning Spicy plant. SP Phoenix Threepeater and Drone projectiles splits into all lanes on passing through Infernal Sparkwood</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Squash <-> Starfruit</color>\n",
+      "sourceFieldsSha256": "1a3fc86cc06de7939e8ae0fa91b325338c85664a244ac3d59c4d2552f8661db6"
     },
     {
       "id": 949,
@@ -1531,6 +1547,14 @@
       "info": "Obsidian Jugger-nut channels the power of the Obsidian family, unleashing utter landfall in battle like a mountain crashing down.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable</color>\n<color=black>Toughness: </color><color=#8B0000>64000</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Tall plant and Titan plant. Anti-crush. Incoming damage is capped at 1000 per hit.\n<color=black>•</color> Heals 1500 HP every 15s.\n<color=black>•</color> When Obsidian plants on the lawn have their HP changed, Energy is generated equal to the amount changed (limited to once every 0.02s). When Obsidian plants deal damage, 300 Energy is generated. This Energy is evenly distributed among all Obsidian Jugger-nuts on the lawn.\n<color=black>•</color> When gaining Energy, can consume 300 Energy to perform a Tempering attack at the Energy source. Tempering deals damage in a 1-tile radius equal to 0.1% of the total HP of all Obsidian plants on the lawn.\n<color=black>•</color> Whenever affected by Ice-shroom or Jalapeno effects, gains 10% increased damage for 3s.</color>\n<color=black>•</color> Obsidian Plants: Obsidian Barley and any plant with Spicicle directly or indirectly (like Obsidian Spikerock) in its recipe.\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. While on the lawn, all Obsidian plants take reduced final damage by [10% + 50%×(types of Obsidian plants on the lawn)/(types of Obsidian plants in the game)] \n2. Tempering Damage ×2</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Spicicle > Jugger-nut</color>\n",
       "sourceFieldsSha256": "616f0e35b6a180ede53bd2414dd6c34eeddb290794e9e6bbb32e3f739f8e3e23"
+    },
+    {
+      "id": 998,
+      "name": "Quetzalcoatl Blover",
+      "introduce": "<align=left><color=black>Whether on a vast plain or in a cramped backyard, Quetzalcoatl Blover can effortlessly summon mighty winds. Plants, zombies, electric fans, and even ocean currents and monsoons all bow before its blades. Despite achieving unimaginable success, Quetzalcoatl Blover still has one embarrassing problem it cannot admit: it still cannot blow away the leaf stuck around its own neck.</color>",
+      "info": "Quetzalcoatl Blover summons hurricanes and creates Blover offspring to hinder and weaken airborne zombies.\n\n<color=#4A2900>Usage Conditions: </color><color=black>Odyssey Mode</color>\n<color=black>Attack Range: </color><color=#8B0000>One lane in front</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Every 3s, slowly knocks back the nearest 15 zombies. The Effect is identical to a Cyclover's.\n<color=black>•</color> Whenever an airborne zombie (including those launched up by Springweed) is knocked back by Quetzalcoatl Blover, it is inflicted with Dizzy and takes 20% increased damage. For certain zombies, Dizzy reduces the number of hits required for Magnetar or Magnet Cactus projectiles to make them crash by 1.\n<color=black>•</color> Every 10s, tries to spawn a Blover one tile ahead. If this fails, triggers Blover's effect instead.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Dizzy effect damage bonus 20% → 40%, and attacks reduces DR value by 10\n2. Blover spawning CD 10s → 3s</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover + Cyclover</color>\n",
+      "sourceFieldsSha256": "5392aa4e7c5aa1e15d5135ff1510610dda0a53fdc09c2e473933b54324c8c62a"
     },
     {
       "id": 999,
@@ -2211,6 +2235,14 @@
       "introduce": "<align=left><color=black>\"Though my name resembles that of an animal, it's just a stage name,\" Sea Star explained. \"I'm a magician who can expel spores of various shapes.\" He harbors a deep dislike for diving zombies, worried they'll uncover the truth: he's simply a sea-shroom with a star-shaped water gun perched on his head.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Starfruit > Sea-shroom</color>\n",
       "sourceFieldsSha256": "54e9aa2f2fd2cbc4be68b2604750835a7f22d0602624e1b0b2d10fb474caa1e8"
+    },
+    {
+      "id": 1084,
+      "name": "Starblover",
+      "introduce": "<align=left><color=black>\"Gather the stars around me and give them to those wishing upon a shooting star,\" Starblover proudly declares, believing it to be a noble mission. However, not everyone appreciates it—especially when the star shower comes flying directly at them.</color>",
+      "info": "Starblover attracts stars to rotate around itself and launch them out.\n\n<color=black>Special: </color><color=#8B0000>Attracts nearby star projectiles. After 1.5 seconds, shoots them out as tracking projectiles with twice the speed. If the projectiles already have tracking abilities before the acceleration, their damage is increased by 50% instead. Attracts up to 20 stars maximum.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Blover + Starfruit</color>\n",
+      "sourceFieldsSha256": "aa6c5564f18bc4d4571c2b38073537b3d80e86b58c3c76b176422b36457ea1b7"
     },
     {
       "id": 1085,

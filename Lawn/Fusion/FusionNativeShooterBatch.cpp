@@ -9,6 +9,7 @@
 #include "FusionNativeHostileProjectile.h"
 #include "FusionNativeCursePea22941.h"
 #include "FusionNativeSourceProjectileMotion41.h"
+#include "FusionNativeUltimateTorch41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeMelonScaredy1500_41.h"
@@ -969,7 +970,7 @@ void UpdateSourceScaredyPot41(Plant*p)
 
 bool SourceFriendlyCherry3Impact41(Projectile*p,Zombie*z)
 {
- const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=3||d->isZombieBullet)return false;
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||(d->kind!=3&&d->kind!=145)||d->isZombieBullet)return false;
  if(!Host(p)||p->mDead||d->hitLatched)return true;SourceDoomCall41 key(p,z);const int row=z?z->mRow:p->mRow;
  // Actual Bullet_superCherry applies rogueStatus only in HitZombie. HitLand
  // leaves the freshly-created BombCherry default radius/row range untouched.
@@ -1742,6 +1743,7 @@ bool IsNativeShooterBatchProjectile(const Projectile* p)
     if(FlatSourceCherry3_41(p))return true;
     if(PotatoPea7_41(p))return true;
     if(GreenPuff25741(p))return true;
+    if(IsNativeSourceUltimateTorchConverted41(p))return true;
     if(ThreeSpikeProjectile41(p))return true;
     if(ColdSplit3Projectile41(p))return true;
     if(SourceHelmetPea204_41(p))return true;
@@ -1763,6 +1765,7 @@ bool GetNativeShooterBatchProjectileCenter(const Projectile* p,float& x,float& y
 {if(!IsNativeShooterBatchProjectile(p))return false;x=p->mPosX+20;y=p->mPosY+p->mPosZ+20;return std::isfinite(x)&&std::isfinite(y);}
 bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
+    if(IsNativeSourceUltimateTorchConverted41(p)){FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box)||!box.enabled||!box.nodeActive)return false;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard)),cx=p->mPosX+20,cy=p->mPosY+p->mPosZ+20;float l=box.corners[0][0],r=l,t=box.corners[0][1],b=t;for(unsigned i=1;i<4;++i){l=(std::min)(l,box.corners[i][0]);r=(std::max)(r,box.corners[i][0]);t=(std::min)(t,box.corners[i][1]);b=(std::max)(b,box.corners[i][1]);}const int x=int(std::floor(cx+l*px)),y=int(std::floor(cy-b*py));rect={x,y,int(std::ceil(cx+r*px))-x,int(std::ceil(cy-t*py))-y};return true;}
     if(Hamburger243ProjectileRect41(p,rect))return true;
     if(Jala312Rect41(p,rect))return true;
     if(Watercan16441(p))return GetNativeSource41ProjectileRect(p,rect);
@@ -1921,6 +1924,7 @@ bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
     if(SourceBigGatling41Impact(p,z))return true;
     if(SourceFloatingSpore41Impact(p,z))return true;
     if(SourceBloverSun41Impact(p,z))return true;
+    if(HitNativeSourceUltimateTorchConverted41(p,z))return true;
     if(SourceFriendlyCherry3Impact41(p,z))return true;
     if(SourcePuffShooter41Impact(p,z))return true;
     if(SourceDoomImpact41(p,z))return true;

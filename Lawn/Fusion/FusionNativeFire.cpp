@@ -9,6 +9,10 @@
 #include "FusionNativeFire.h"
 #include "FusionNativeGoldTorch932_41.h"
 #include "FusionNativePudding218_41.h"
+#include "FusionNativeUltimateTorch41.h"
+#include "FusionNativeThrowLandEvent17_41.h"
+#include "FusionSourceSmoothTrack12_41Rules.h"
+#include "FusionNativeProducer.h"
 #include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeCardCost41.h"
 #include "FusionNativeShooterBatch.h"
@@ -110,11 +114,12 @@ bool SourceFirePeasCore41(Board* board,uint16_t torchId,uint32_t torchToken,Proj
     if(!incoming.sourceRevision41)return false;
     NativeProjectileData data;
     if(!CaptureNativeProjectileSource41(original,data))return false;
+    float copiedRootScale=0;if(SourceUltimateTorchFlat41(plan.kind)&&!GetNativeSourceProjectileUniformRootScale41(original,copiedRootScale))return false;
     // Actual FirePeas copies normalSpeed, replacing only an exact0 by6.
     data.sourceNormalSpeed41=incoming.sourceNormalSpeed41==0.f?6.f:incoming.sourceNormalSpeed41;
     const int64_t actual=int64_t(incoming.damage)*plan.sourceDamageMultiplier+plan.sourceDamageAddition;
     if (actual<0 || actual>(std::numeric_limits<int>::max)()) return false;
-    data.kind=plan.kind;if(data.kind==124||data.kind==125)data.sourceBulletStatus41=6; data.damage=int(actual);data.sourceCapturedAttack41=incoming.sourceCapturedAttack41&&plan.sourceDamageMultiplier!=0; data.sunOnHit=plan.sunOnHit; data.fireState=plan.fireState;
+    data.kind=plan.kind;if(SourceUltimateTorchFlat41(data.kind))data.sourceProjectileScale41=copiedRootScale;if(data.kind==124||data.kind==125)data.sourceBulletStatus41=6; data.damage=int(actual);data.sourceCapturedAttack41=incoming.sourceCapturedAttack41&&plan.sourceDamageMultiplier!=0; data.sunOnHit=plan.kind==109?0:plan.sunOnHit; data.fireState=plan.fireState;
     data.sourceUnmodifiedDamage369=data.damage==plan.damage?0:plan.damage;
     data.effectVariant=0;
     data.lastTorchId=torchId; data.lastTorchToken=torchToken;
@@ -408,6 +413,8 @@ void UpdateNativeSourceDoomTorchCharge41(Plant*p)
 }
 #include "FusionSourceGoldTorch932_41.inc"
 #include "FusionSourcePudding218_41.inc"
+#include "FusionSourceUltimateTorchConverted41.inc"
+#include "FusionSourceUltimateTorch41.inc"
 bool UpdateNativeSourceTorch41(Plant*p)
 {
     if(!SourceTorch41Plant(p))return false;
@@ -619,6 +626,7 @@ bool SourceFireGarlic206Impact41(Projectile*p,Zombie*z)
 
 bool ApplyNativeFireImpact(Projectile* projectile, Zombie* primary)
 {
+    if(HitNativeSourceUltimateTorchConverted41(projectile,primary))return true;
     if(SourceFireGarlic206Impact41(projectile,primary))return true;
     const auto* source369=GetNativeProjectileData(projectile);
     const bool money369=source369&&(source369->kind==98||source369->kind==99)&&HasNativeTravelAdvanced369(projectile->mBoard,42);

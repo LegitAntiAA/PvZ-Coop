@@ -1,6 +1,7 @@
 #include "FusionNativeCattailLour926_41.h"
 bool NativeSourceCurrentMovementCanHit41(const Projectile*p,Zombie*z)
 {
+ if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&GetNativeStar269ProjectileState(p))return CanNativeSourceStarHitZombie41(p,z);
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);if(!p||!d||!zd||!z||z->mBoard!=p->mBoard||GetNativeFusionZombieHealth(z)<=0||z->mMindControlled!=d->isZombieBullet)return false;
  const int status=GetNativeFusionZombieStatus(z);
  if(d->sourceMovingWay41==5)return ShooterGroup41Land(status);
@@ -93,7 +94,8 @@ bool SourcePhysicalBulletCollision41(Projectile*p)
   physical.insert(uid);if(GetNativeFusionZombieHealth(z)<=0||z->mMindControlled!=ownTeam)continue;
   const int status=GetNativeFusionZombieStatus(z);
   // MoveWay_free's sole filter3 is real Land, all rows. right2 uses{0,3,5}.
-  if(way==5?!ShooterGroup41Land(status):(!ShooterGroup41Land(status)&&status!=7)||(z->mRow!=p->mRow&&zd->kind!=44&&zd->kind!=46))continue;
+  if(GetNativeStar269ProjectileState(p)){if(!CanNativeSourceStarHitZombie41(p,z))continue;}
+  else if(way==5?!ShooterGroup41Land(status):(!ShooterGroup41Land(status)&&status!=7)||(z->mRow!=p->mRow&&zd->kind!=44&&zd->kind!=46))continue;
   NativePoisonRecipient41 ref;if(CaptureNativePoisonRecipient41(z,ref))hits.push_back(ref);
  }
  auto*c=GetNativeContext(key.b);std::unordered_set<uint32_t>previous;
@@ -163,11 +165,12 @@ bool RedirectNativeSourceBulletByPudding41(Projectile*p,int actualRow,uint16_t t
  if(!CanAttractNativeSourceBullet41(p)||!torchId||!torchToken||actualRow<0||actualRow>=GetNativeFusionRowCount(p->mBoard))return false;
  const auto*d=GetNativeProjectileData(p);auto next=*d;const uint8_t way=d->sourceMovingWay41==6||d->sourceMovingWay41==7?0:6;
  next.sourceMovingWay41=way;next.lastTorchId=torchId;next.lastTorchToken=torchToken;
+ if(SourceUltimateTorchFlat41(next.kind)&&!(next.kind==0&&next.fireState)){float scale=0;if(!GetNativeSourceProjectileUniformRootScale41(p,scale))return false;next.sourceProjectileScale41=scale;}
  const auto motion=way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
  if(!NativeProjectileMetadataValid(next,NativeProjectileMetadataType(next),motion,GetNativeStar269ProjectileState(p)))return false;
  const float actualVelocityY=p->mVelY+p->mVelZ;
  if(!ChangeNativeProjectileSourceMovingWay41(p,way))return false;
- auto*current=GetNativeProjectileData(p);current->lastTorchId=torchId;current->lastTorchToken=torchToken;p->mRow=actualRow;
+ auto*current=GetNativeProjectileData(p);current->lastTorchId=torchId;current->lastTorchToken=torchToken;current->sourceProjectileScale41=next.sourceProjectileScale41;p->mRow=actualRow;
  // Source writes acceleration=Vector2.zero, not Rigidbody velocity. Preserve
  // current world position/velocity when retiring the lobbed carrier manager.
  p->mPosY+=p->mPosZ;p->mPosZ=0;p->mVelY=actualVelocityY;p->mVelZ=p->mAccZ=0;
@@ -178,6 +181,7 @@ bool NativeSourceProjectileUsesRuntimePhysical41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);if(!p||!d||!d->sourceRevision41||!SourceActualBulletClass41(d->kind))return false;
  if(d->goldAttracted||d->sourceBlackHole41.id)return true;
+ if(IsNativeSourceUltimateTorchConverted41(p)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==6))return true;
  if(d->sourceMovingWay41!=0&&d->sourceMovingWay41!=6)return false;
  // A real inherited torch reference survives a manager change. Natural
  // factory carriers without a torch keep their existing own Update paths.
@@ -185,6 +189,7 @@ bool NativeSourceProjectileUsesRuntimePhysical41(const Projectile*p)
 }
 bool MoveNativeSourceRuntimePhysical41(Projectile*p)
 {
+ if(MoveNativeSourceUltimateTorchConverted41(p))return true;
  const auto*d=GetNativeProjectileData(p);if(!p||!d||!NativeSourceProjectileUsesRuntimePhysical41(p)||
   (d->sourceMovingWay41!=0&&d->sourceMovingWay41!=2&&d->sourceMovingWay41!=5&&d->sourceMovingWay41!=6))return false;
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||p->mApp->mBoard!=p->mBoard||p->mBoard->mPaused||!CanApplyNativeFusionGameplay(p->mBoard))return true;
@@ -195,6 +200,7 @@ bool MoveNativeSourceRuntimePhysical41(Projectile*p)
  (void)StepNativeSourceStarClass41(p);if(!(p=key.P()))return true;d=GetNativeProjectileData(p);
  if(d->sourceMovingWay41!=0&&d->sourceMovingWay41!=2&&d->sourceMovingWay41!=5&&d->sourceMovingWay41!=6)return false;
  if(d->kind==267){(void)StepNativeSourcePeaPultReceiver267_41(p);if(!(p=key.P()))return true;d=GetNativeProjectileData(p);}
+ if(MoveNativeSourceLunarStar41(p))return p->mDead?true:SourcePhysicalBulletCollision41(p);
  if(StepNativeSourceIceStarSpiral41(p))return p->mDead?true:SourcePhysicalBulletCollision41(p);
  float exist=0;bool expired=false;if(!SampleNativeProjectileSourceExist41(p,exist)||!LawnFusionGenerated41::TrySourceBaseLifetime41(d->sourceMovingWay41,exist,expired))return true;
  const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));const float oldY=p->mPosY+p->mPosZ+20;

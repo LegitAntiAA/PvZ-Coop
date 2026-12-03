@@ -105,6 +105,8 @@ struct NativeSnapshotFrame
     float travelBuffCooldown369=0;
     FusionAdventureSession273 adventure;
     uint8_t sourceSwordTools24441=7;
+    uint32_t sourceTimeStartNativeTick41=0;
+    float sourceTimeAnchor41=0;
     float sourceIceDoomFreezeTime41=0;
     float sourceSolarCountDown41=30.f;
     bool sourceMagicSnowUpgrade41=false;

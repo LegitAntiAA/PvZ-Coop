@@ -1,4 +1,7 @@
 #include "FusionNativeSourceProjectileMotion41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeBasePlants.h"
+#include "FusionNativePlacement.h"
 #include "FusionNativeSunStar1307_41.h"
 #include "FusionPlantTags41.h"
 #include "FusionNativeSeaLantern267.h"
@@ -12,6 +15,10 @@
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeStar269.h"
+#include "FusionNativeUltimateTorch41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeZombies.h"
+#include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeFire.h"
@@ -42,6 +49,8 @@
 #include <vector>
 namespace LawnFusion
 {
+namespace SourceBloverFamily3Native41 {void ReleaseStar(Projectile*,uint16_t,bool);}
+#include "FusionSourceStarHitFilters41.inc"
 namespace
 {
 constexpr float delta=.01f;
@@ -188,6 +197,7 @@ void Unlink(Projectile* p,NativeStar269ProjectileState& state)
 void Release(Projectile* p,uint16_t kind,bool death)
 {
     auto* s=EditNativeStar269ProjectileState(p);auto* d=GetNativeProjectileData(p);if(!s||!d)return;
+    if(d->sourceRevision41&&FusionUsesSource41Plant(kind)){SourceBloverFamily3Native41::ReleaseStar(p,kind,!death);return;}
     FusionStar269Dispatch plan;if(!TryMakeFusionStar269Dispatch(kind,death,d->damage,s->trackSpeed,plan))return;
     if(d->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(p,3))return;
     if(kind==1084&&d->sourceRevision41)AddNativeSourceStarMissionCount41(p->mBoard,41);
@@ -206,6 +216,9 @@ void Blow(Plant* p)
         if(!z->mDead&&FusionStar269StartupBlowTarget(GetNativeFusionZombieStatus(z)))z->mBlowingAway=true;
     p->mBoard->mFogBlownCountDown=4000;p->mApp->PlaySample(Sexy::SOUND_BLOVER);
 }
+}
+#include "FusionSourceBloverFamily3_41.inc"
+namespace {
 Zombie* Acquire(Plant* p)
 {
     if(SourceStarPlant41(p))return SourceStarAcquire41(p);
@@ -247,6 +260,7 @@ bool Emit(Plant* plant,std::size_t index)
 }
 bool HomingEligible(Projectile* p,Zombie* z)
 {
+    if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&GetNativeStar269ProjectileState(p))return CanNativeSourceStarHitZombie41(p,z,true);
     if(!Target(z))return false;const auto* d=GetNativeProjectileData(p);const auto* s=GetNativeStar269ProjectileState(p);
     const int status=GetNativeFusionZombieStatus(z);
     if(d->kind==42){if(status!=10)return false;}
@@ -265,6 +279,7 @@ void Retarget(Projectile* p,NativeStar269ProjectileState& state)
 }
 void Track(Projectile* p,NativeStar269ProjectileState& s)
 {
+    if(TrackNativeSourceUltimateStar41(p))return;
     const auto* d=GetNativeProjectileData(p);auto* z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);
     if(d->sourceRevision41&&d->kind==48){
         // Bullet_superStar432E00 calls base TrackUpdate; it never disables its
@@ -288,6 +303,8 @@ void Track(Projectile* p,NativeStar269ProjectileState& s)
     p->mRotation=float(std::atan2(dy,dx));s.targetZombieId=z->mNetId;s.targetZombieToken=p->mBoard->mZombies.DataArrayGetID(z);
 }
 }
+
+#include "FusionSourceUltimateStar41.inc"
 bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
 {
     const auto*td=GetNativePlantData(t);const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeStar269ProjectileState(p);
@@ -406,11 +423,12 @@ bool EmitNativeSourceJalaStar146_41(const NativePlant41Key&key,int raw,float x,f
  q->mVelX=float(9*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-9*std::sin(angle)*GetNativeFusionPixelsY(key.board)*.01);q->mX=int(q->mPosX);q->mY=int(q->mPosY);
  if(!AttachNativeTravelProjectile369(p,q,shot)||!NativeStar269ProjectileCreated(q)){q->Die();return false;}return true;
 }
-bool IsNativeStar269Plant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&d->kind!=1201&&(SourceStarPlant41(p)||FindFusionStar269Profile(d->kind));}
+bool IsNativeStar269Plant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&d->kind!=1201&&(IsNativeSourceBloverFamily3_41(p)||SourceStarPlant41(p)||FindFusionStar269Profile(d->kind));}
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d?(SourceStarPlant41(p)?(d->kind==1083&&d->sourceAttributeCount41>0?&sourceSeaStar41MatureTiming:FindFusionShooterTimingProfile(d->kind)):FindFusionStar269TimingProfile(d->kind)):nullptr;}
 bool InitializeNativeStar269Plant(Plant* p)
 {
+    if(IsNativeSourceBloverFamily3_41(p))return InitializeNativeSourceBloverFamily3_41(p);
     if(!IsNativeStar269Plant(p))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);
     if(SourceStarPlant41(p)&&!NativeSourceStar41WorldSupported(p->mBoard))return false;
     p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=p->mShootingCounter=0;d->shootSeconds=-1;d->batchMode=0;
@@ -423,6 +441,7 @@ bool InitializeNativeStar269Plant(Plant* p)
 }
 bool UpdateNativeStar269Plant(Plant* p)
 {
+    if(UpdateNativeSourceBloverFamily3_41(p))return true;
     if(!IsNativeStar269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
     if(SourceStarPlant41(p)&&(!NativeSourceStar41WorldSupported(p->mBoard)||NativePlantDisabled363(p)))return true;
     if(!StarDerivedUpdate41(p))return true;d=GetNativePlantData(p);
@@ -453,7 +472,7 @@ bool UpdateNativeStar269Plant(Plant* p)
     if(AdvanceNativeSourceAttackCounter41(p)<=0){ResetNativeShooterLaunchCounter(p,*clock);if(d->shootSeconds<0&&(StarAuto41(p)||Acquire(p)))BeginNativeShooterShot(p,*clock);}return true;
 }
 void UpdateNativeStar269PlantPhase(Plant* p)
-{if(IsNativeStar269Plant(p)&&Playing(p)&&!p->mDead&&(!SourceStarPlant41(p)||NativeSourceStar41WorldSupported(p->mBoard))){const auto* clock=GetNativeStar269Timing(p);if(clock)UpdateNativeShooterPhase(p,*clock);else GetNativePlantData(p)->idleSeconds+=.01f;}}
+{if(IsNativeSourceBloverFamily3_41(p))return;if(IsNativeStar269Plant(p)&&Playing(p)&&!p->mDead&&(!SourceStarPlant41(p)||NativeSourceStar41WorldSupported(p->mBoard))){const auto* clock=GetNativeStar269Timing(p);if(clock)UpdateNativeShooterPhase(p,*clock);else GetNativePlantData(p)->idleSeconds+=.01f;}}
 bool DispatchNativeStar269Shot(Plant* p)
 {
     if(!IsNativeStar269Plant(p))return false;if(!Playing(p)||p->mDead)return true;
@@ -482,6 +501,7 @@ bool GetNativeStar269VisualPose(const Plant* p,const char*& state,float& seconds
 }
 void NativeStar269PlantRemoving(Plant* p,int reason)
 {
+    if(IsNativeSourceBloverFamily3_41(p)){NativeSourceBloverFamily3Removing41(p);return;}
     if(!Host(p)||!IsNativeStar269Plant(p))return;const auto* d=GetNativePlantData(p);auto* s=EditNativeStar269PlantState(p);if(!s)return;
     for(auto& ref:s->slots){if(auto* q=Resolve(p->mBoard,ref)){if(reason!=255)Release(q,d->kind,true);else q->Die();}ref={};}s->attracting=false;
 }
@@ -491,7 +511,8 @@ bool NativeStar269ProjectileCreated(Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);if(!Host(p)||!d||!StarPayload(d->kind))return false;
     if(GetNativeStar269ProjectileState(p))return true;auto* s=EditNativeStar269ProjectileState(p,true);if(!s)return false;
-    *s={};s->instanceToken=p->mBoard->mProjectiles.DataArrayGetID(p);if(d->kind==49)s->trackSpeed=8;
+    *s={};s->instanceToken=p->mBoard->mProjectiles.DataArrayGetID(p);if(SourceUltimateStarClass41(d->kind))s->trackSpeed=8;
+    if(d->sourceRevision41){s->backwardShot41=d->sourceMovingWay41==6;if(d->kind==189)GetNativeProjectileData(p)->effectVariant=uint8_t(Sexy::Rand(2));}
     // Raw source child phase is independent of the root collider orientation.
     p->mRotation=std::atan2(float(-p->mVelY/GetNativeFusionPixelsY(p->mBoard)),float(p->mVelX/kFusionBasePixelsX));p->mRotationSpeed=0;
     if(d->sourceRevision41&&d->kind==243){
@@ -499,10 +520,10 @@ bool NativeStar269ProjectileCreated(Projectile* p)
         s->sourceIceSpiral41=d->sourceMovingWay41==5;s->targetX=center.x;s->targetY=center.y;
         s->angle=std::fmod(p->mRotation+float(2*3.14159265358979323846),float(2*3.14159265358979323846));
     }
-    return s->instanceToken!=0;
+    InitializeNativeSourceStarHitFilters41(p);return s->instanceToken!=0;
 }
 void NativeStar269ProjectileRemoving(Projectile* p)
-{if(Host(p))if(auto* s=EditNativeStar269ProjectileState(p))Unlink(p,*s);}
+{if(Host(p)){if(auto*c=GetNativeContext(p->mBoard))c->sourceStarTargetProjectiles41.erase(p->mBoard->mProjectiles.DataArrayGetID(p));if(auto* s=EditNativeStar269ProjectileState(p))Unlink(p,*s);}}
 bool IsNativeStar269Projectile(const Projectile* p)
 {const auto* d=GetNativeProjectileData(p);return d&&(Sky(p)||(StarPayload(d->kind)&&GetNativeStar269ProjectileState(p)));}
 bool NativeStar269ProjectileColliderEnabled(const Projectile* p)
@@ -513,6 +534,7 @@ bool GetNativeStar269ProjectileRect(const Projectile* p,Sexy::Rect& result)
 {
     if(const auto* d=GetNativeProjectileData(p);d&&(d->kind==41||d->kind==42)&&d->specialType!=6&&d->specialType!=10&&!d->goldAttracted)return false;
     if(!IsNativeStar269Projectile(p))return false;result={};if(!NativeStar269ProjectileColliderEnabled(p))return true;
+    if(UltimateStar41Native::Kind(p)){FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box)||!box.enabled||!box.nodeActive)return true;float l=box.corners[0][0],r=l,t=box.corners[0][1],b=t;for(unsigned i=1;i<4;++i){l=(std::min)(l,box.corners[i][0]);r=(std::max)(r,box.corners[i][0]);t=(std::min)(t,box.corners[i][1]);b=(std::max)(b,box.corners[i][1]);}const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard)),x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;const int nx=int(std::floor(x+l*px)),ny=int(std::floor(y-b*py));result={nx,ny,int(std::ceil(x+r*px))-nx,int(std::ceil(y-t*py))-ny};return true;}
     FusionRecipientRect r;float vx=p->mVelX,vy=float(p->mVelY/GetNativeFusionPixelsY(p->mBoard)*kFusionBasePixelsY);
     if(vx==0&&vy==0)vx=1;
     if(!TryMakeFusionRecipientProjectileRect(Sky(p)?37:39,p->mPosX+20,p->mPosY+p->mPosZ+20,vx,vy,r))return true;
@@ -522,6 +544,7 @@ bool GetNativeStar269ProjectileRect(const Projectile* p,Sexy::Rect& result)
 }
 bool StepNativeSourceStarClass41(Projectile*p)
 {
+ if(UltimateStar41Native::Kind(p))return StepNativeSourceUltimateStar41(p);
  auto*d=GetNativeProjectileData(p);auto*s=EditNativeStar269ProjectileState(p);
  if(!d||!d->sourceRevision41||!s||!StarPayload(d->kind)||!Playing(p)||p->mDead)return false;
  float age=0;if(!SampleNativeProjectileSourceExist41(p,age))return true;
@@ -530,7 +553,11 @@ bool StepNativeSourceStarClass41(Projectile*p)
  if((d->kind==40||d->kind==42||d->kind==48||d->kind==49)&&d->sourceMovingWay41!=11&&d->sourceMovingWay41!=3&&age>.3f&&
     (d->kind==42||!ResolveNativeSourceProjectileBlackHole41(p))){
   if(d->kind==49)s->backwardShot41=d->sourceMovingWay41==6||s->backwardShot41;
-  if(ChangeNativeProjectileSourceMovingWay41(p,3)){GetNativeProjectileData(p)->specialType=6;p->mMotionType=MOTION_HOMING;return true;}
+  if(ChangeNativeProjectileSourceMovingWay41(p,3)){
+   auto&filters=EditNativeStar269ProjectileState(p)->sourceHitFilters41;
+   const auto remove=[&](uint8_t f){if(auto i=std::find(filters.begin(),filters.end(),f);i!=filters.end())filters.erase(i);};
+   if(d->kind==42)remove(3);if(d->kind==48){remove(4);if(d->sourceBulletStatus41!=4)filters.push_back(0);}
+   GetNativeProjectileData(p)->specialType=6;p->mMotionType=MOTION_HOMING;return true;}
  }
  p->mRotationSpeed=std::fmod(p->mRotationSpeed+float((std::max)(s->trackSpeed,1.f)*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
  return true;
@@ -547,10 +574,12 @@ bool MoveNativeStar269Projectile(Projectile* p)
     // Keep the proven Water268 straight/penetrating leaf until real capture or
     // its natural source tracking transition. No duplicate movement/spin.
     if((d->kind==41||d->kind==42)&&!d->sourceRevision41&&d->specialType!=6&&d->specialType!=10)return false;
-    p->mRotationSpeed=std::fmod(p->mRotationSpeed+float(s->trackSpeed*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
+    if(UltimateStar41Native::Kind(p)){UltimateStar41Native::Key key(p);(void)StepNativeSourceUltimateStar41(p);if(!(p=key.P()))return true;d=GetNativeProjectileData(p);s=EditNativeStar269ProjectileState(p);if(MoveNativeSourceLunarStar41(p))return true;}
+    else p->mRotationSpeed=std::fmod(p->mRotationSpeed+float(s->trackSpeed*30*.01*3.14159265358979323846/180),float(2*3.14159265358979323846));
     if(SourceIceStarSpiral41(p,*s))return true;
     if(d->specialType==10)
     {
+        if(d->sourceRevision41&&s->ownerId)return true;
         auto* owner=Owner(p,*s);if(!owner){if(d->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(p,3))return true;Unlink(p,*s);d->specialType=6;p->mMotionType=MOTION_HOMING;s->colliderEnabled=true;}
         else
         {
@@ -581,6 +610,7 @@ bool MoveNativeStar269Projectile(Projectile* p)
 }
 bool ApplyNativeStar269ProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(HitNativeSourceUltimateTorchProjectile41(p,z))return true;
     if(SourceStarImpact41(p,z))return true;
     if(const auto* d=GetNativeProjectileData(p);d&&(d->kind==41||d->kind==42)&&d->specialType!=6&&d->specialType!=10&&!d->goldAttracted)return false;
     if(!IsNativeStar269Projectile(p))return false;if(!Playing(p)||p->mDead||!NativeStar269ProjectileColliderEnabled(p))return true;
@@ -612,6 +642,7 @@ bool ApplyNativeStar269ProjectileImpact(Projectile* p,Zombie* z)
 }
 bool HandleNativeStar269ProjectileCollision(Projectile* p)
 {
+    if(CollideNativeSourceUltimateStar41(p))return true;
     if(SourceStarCollision41(p))return true;
     if(const auto* d=GetNativeProjectileData(p);d&&(d->kind==41||d->kind==42)&&d->specialType!=6&&d->specialType!=10&&!d->goldAttracted)return false;
     if(!IsNativeStar269Projectile(p))return false;if(!Playing(p)||p->mDead||!NativeStar269ProjectileColliderEnabled(p))return true;

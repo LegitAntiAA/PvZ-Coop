@@ -101,6 +101,7 @@ public:
     bool DrawFrozenProjectileVisual41(Sexy::Graphics*,const SourceFrozenBulletVisual41&,float x,float y,float sx,float sy,float alpha,float radians=0) const;
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&) const;
+    bool SourceProjectileUniformRootScale41(const Projectile*,float&) const;
     bool SourceProjectileBoxById41(const Projectile*,int64_t,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileCircle41(const Projectile*,float x,float y,float sourceRadius,bool&hit) const;
     bool DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint = false) const;
@@ -131,6 +132,7 @@ bool InitializeNativeSource41ProjectileAnimation(Projectile*,uint16_t kind);
 bool GetNativeSource41ProjectileRect(const Projectile*,Sexy::Rect&);
 bool GetNativeSnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&);
 bool GetNativeSourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&);
+bool GetNativeSourceProjectileUniformRootScale41(const Projectile*,float&);
 bool EnsureNativePortraitVisuals(Board* board, uint16_t kind, std::string* error = nullptr);
 // Main resource thread, once per rendered frame, outside Draw/snapshot mutation.
 // Intro/paused only: one complete resource per call, selected directed recipes only.

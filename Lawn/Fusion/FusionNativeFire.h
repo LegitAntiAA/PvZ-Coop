@@ -23,6 +23,7 @@ bool IsNativeHotProjectile(const Projectile* projectile);
 bool ApplyNativeSourcePurple110Impact41(Projectile*,Zombie*);
 bool ApplyNativeSourceFireZombieDamage41(Projectile*,Zombie*,bool warm,int primarySourceType=0);
 bool ApplyNativeFireImpact(Projectile* projectile, Zombie* primary);
+bool ApplyNativeSourceFirePierceHit41(Projectile*,Zombie*);
 void NativeWarmAfterDamage(Zombie* target);
 // Actual ordinary Zombie.JalaedExplode: radius1 at Shadow+Y.7, rows+/-1,
 // typed4/report-1 and optional virtualSetJalaed after each secondary hit.

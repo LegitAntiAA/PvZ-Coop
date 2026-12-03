@@ -17,21 +17,7 @@ bool SourceSuperThree41Shot(Plant*p,bool extra)
  emit(p->mRow,0);if(!extra){LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);if(p->mRow+1<Rows(p->mBoard))emit(p->mRow+1,5);if(p->mRow>0)emit(p->mRow-1,4);if(p->mRow==0||p->mRow==Rows(p->mBoard)-1)p->mDoSpecialCountdown=21;}
  return true;
 }
-bool SourceSuperFirePea41Target(const Projectile*p,Zombie*z)
-{const auto*d=GetNativeSourceZombieData(z);return d&&z->mBoard==p->mBoard&&!z->mDead&&!z->mMindControlled&&z->mRow==p->mRow&&d->collisionLayer41==MiasmaSourceLayer41::Zombie&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));}
 bool SourceSuperFirePea41Impact(Projectile*p,Zombie*z)
-{
- if(!SourceSuperFirePea41(p))return false;if(!Playing(p)||p->mDead||!SourceSuperFirePea41Target(p,z))return true;
- const auto shot=*GetNativeProjectileData(p);auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);
- const uint32_t uid=b->mProjectiles.DataArrayGetID(p),zuid=b->mZombies.DataArrayGetID(z),token=GetNativeSourceZombieData(z)->instanceToken;const uint16_t id=p->mNetId;
- auto*c=GetNativeContext(b);const auto epoch=c->epoch;
- if(!CanApplyNativeSourceProjectileDamage41(p,z,4,shot.damage,shot.sourceFromType41,false)||!RememberFusionRollingHit(c->rollingHits,uid,zuid))return true;
- const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;const int order=p->mRenderOrder+1;
- (void)ApplyNativeSourceProjectileDamage41(p,z,4,shot.damage,shot.sourceFromType41,false);
- if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||GetNativeContext(b)->epoch!=epoch)return true;
- z=b->mZombies.DataArrayTryToGet(zuid);const auto*zd=GetNativeSourceZombieData(z);if(z&&zd&&zd->instanceToken==token&&!z->mDead)NativeWarmAfterDamage(z);
- LawnNet::NetPlaySourceSound284(app,uint16_t(RandRangeInt(59,60)),.5f,1.f);
- app->AddTodParticle(x,y,order,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(app,x,y,order,PARTICLE_FIREBALL_DEATH);
- p=b->mProjectiles.DataArrayTryToGet(uid);if(p&&!p->mDead&&p->mNetId==id&&++p->mNumPierced>=3)Retire(p);return true;
+{return SourceSuperFirePea41(p)&&ApplyNativeSourceFirePierceHit41(p,z);
 }
 }

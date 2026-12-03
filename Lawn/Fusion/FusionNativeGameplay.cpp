@@ -968,6 +968,11 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
             existing.selection.State().difficulty == difficulty && existing.selection.State().activeMask == activeMask;
     }
     auto context = std::make_unique<NativeContext>();
+    if(!board->mApp->NetIsClient()){
+        if(board->mApp->mAppCounter<0||board->mMainCounter<0)return false;
+        context->sourceTimeStartNativeTick41=uint32_t(board->mMainCounter);
+        context->sourceTimeAnchor41=float(board->mApp->mAppCounter)*.01f;
+    }
     context->epoch = epoch;
     context->seed = seed;
     context->level = level;

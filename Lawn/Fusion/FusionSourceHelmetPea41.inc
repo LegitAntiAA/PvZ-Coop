@@ -3,12 +3,12 @@
 bool SourceHelmetPea204_41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);
- return d&&d->sourceRevision41&&d->kind==204&&d->sourceFromType41==985&&
-  !d->fireState&&!d->isZombieBullet&&!d->sourceShootByZombie41&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
+ return d&&d->sourceRevision41&&((d->kind==204&&d->sourceFromType41==985)||((d->kind==108||d->kind==205)&&d->lastTorchId&&d->lastTorchToken))&&
+  !d->fireState&&!d->isZombieBullet&&(d->kind!=204||!d->sourceShootByZombie41)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool SourceHelmetPea204Target41(const Projectile*p,Zombie*z)
 {
- const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeSourceZombieData(z);
+ const auto*d=GetNativeProjectileData(p);if(d&&NativeSourceProjectilePhysicalMode41(*d))return NativeSourceCurrentMovementCanHit41(p,z);const auto*s=GetNativeSourceZombieData(z);
  return z&&s&&!z->mDead&&z->mBoard==p->mBoard&&!z->mMindControlled&&
   (d->sourceMovingWay41==16||z->mRow==p->mRow)&&s->collisionLayer41==MiasmaSourceLayer41::Zombie&&
   GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));
@@ -26,7 +26,7 @@ bool SourceHelmetPea204Hit41(Projectile*p,Zombie*z)
   const int raw=std::bit_cast<int32_t>(uint32_t(call.raw)+(z->mShieldHealth!=0?uint32_t(z->mShieldHealth):0u));
   if(!CanApplyNativeSourceProjectileDamage41(p,z,0,raw,call.report,false))return true;
   // This real nonvirtual Scared(2) prefix precedes the complete IronPea hit.
-  if(victim.kind==9||victim.kind==66||victim.kind==91||victim.kind==109){
+  if(call.kind!=108&&(victim.kind==9||victim.kind==66||victim.kind==91||victim.kind==109)){
    if(!SetNativeSourceScared41(z,2.f))return true;z=ResolveNativePoisonRecipient41(victim);if(!z)return true;
   }
   (void)ApplyNativeSourceProjectileDamage41(p,z,0,raw,call.report,false);

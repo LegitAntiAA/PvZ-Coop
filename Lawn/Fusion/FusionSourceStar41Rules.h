@@ -40,7 +40,7 @@ inline const FusionShooterTimingProfile* FindSourceStar41Timing(uint16_t kind)
 {for(const auto& p:sourceStar41Timings)if(p.kind==kind)return &p;return nullptr;}
 
 inline bool SourceStar41CoreProjectile(uint16_t kind)
-{return kind==243||kind==199||kind==40||kind==41||kind==42||kind==104||kind==146||kind==246||kind==39||kind==43||kind==44||kind==45||kind==46||kind==48;}
+{return kind==144||kind==147||kind==189||kind==190||kind==250||kind==251||kind==254||kind==255||kind==49||kind==243||kind==199||kind==40||kind==41||kind==42||kind==104||kind==146||kind==246||kind==39||kind==43||kind==44||kind==45||kind==46||kind==48;}
 inline bool SourceStar41CanHit(int status,bool controlled,int rowDelta,uint8_t sourceWay)
 {return !controlled&&GeneratedKernel41GroundStatus(status)&&(sourceWay!=6||!rowDelta);}
 inline int SourceStar41HitType(uint16_t kind,uint8_t sourceWay,bool backward)

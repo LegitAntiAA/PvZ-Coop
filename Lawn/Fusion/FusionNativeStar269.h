@@ -2,20 +2,36 @@
 #define LAWN_FUSION_NATIVE_STAR_269_H
 #include "FusionStar269Rules.h"
 #include "FusionSourceStar41Rules.h"
+#include "FusionNativeBloverFamily3_41.h"
+#include <vector>
 #include "FusionShooterTiming.h"
+#include "FusionSourceUltimateTorch41Rules.h"
+#include "FusionNativeAirProjectile41.h"
 #include "../../SexyAppFramework/Rect.h"
 #include <array>
 #include <cmath>
+#include <span>
 class Board;class Plant;class Projectile;class Zombie;
 namespace LawnFusion
 {
 // Actual star.Update tail; physical movement stays with the current-way driver.
 bool StepNativeSourceStarClass41(Projectile*);
 bool StepNativeSourceIceStarSpiral41(Projectile*);
+bool StepNativeSourceUltimateStar41(Projectile*);
+bool MoveNativeSourceLunarStar41(Projectile*);
+// Actual Bullet.targetProjectiles(+80), null at InitData. Only a genuine
+// caller that writes that list may bind it; it is not the Board candidate list.
+bool SetNativeSourceStarAirTargets41(Projectile*,const std::vector<NativeSourceAirProjectile41Key>&);
+bool QueryNativeSourceStarHitFilters41(const Projectile*,std::span<const uint8_t>&);
+bool CanNativeSourceStarHitZombie41(const Projectile*,Zombie*,bool targetSearch=false);
+void InitializeNativeSourceStarHitFilters41(Projectile*);
+void UpdateNativeSourceStarMovingWayFilters41(Projectile*,uint8_t actualWay);
 struct NativeStar269Reference {uint16_t id=0;uint32_t token=0;};
 struct NativeStar269PlantState
 {
     bool attracting=false;
+    uint16_t sourceMaxBullets41=0;
+    float sourceAccelerateTime92041=0,sourceCenterX41=0,sourceCenterY41=0;
     // Only the first profile.storageSlots entries exist in the source backing array.
     std::array<NativeStar269Reference,240> slots{};
 };
@@ -31,13 +47,26 @@ struct NativeStar269ProjectileState
     float targetX=0,targetY=0; // Source targetPosition, not another actor transform.
     uint16_t targetZombieId=0;
     uint32_t targetZombieToken=0;
+    int sourceClassTick41=-1,sourceLunarMoveTick41=-1; // Host execution guards, no IO/animation clock.
+    std::vector<uint8_t> sourceHitFilters41,sourceBeforeHitFilters41; // Actual D0 / copied158 List, with order and duplicates.
 };
-inline bool NativeStar269PlantStateValid(uint16_t kind,const NativeStar269PlantState& s)
+inline bool NativeSourceStarHitFilterLists41Valid(const NativeStar269ProjectileState&s,bool source)
+{
+ if(!source)return s.sourceHitFilters41.empty()&&s.sourceBeforeHitFilters41.empty();
+ // Encoding capacity only. The runtime list is never trimmed or clamped.
+ if(!s.ownerId&&!s.sourceBeforeHitFilters41.empty())return false;
+ for(const auto*v:{&s.sourceHitFilters41,&s.sourceBeforeHitFilters41})for(uint8_t filter:*v)if(filter>6)return false;return true;
+}
+inline bool NativeStar269PlantStateValid(uint16_t kind,const NativeStar269PlantState& s,bool source41=false)
 {
     const auto* profile=FindFusionStar269Profile(kind);if(!profile||!profile->storageSlots)return false;
+    if(!std::isfinite(s.sourceAccelerateTime92041)||!std::isfinite(s.sourceCenterX41)||!std::isfinite(s.sourceCenterY41)||std::abs(s.sourceCenterX41)>40||std::abs(s.sourceCenterY41)>40)return false;
+    if(source41){if(kind==1084?(s.sourceMaxBullets41!=20&&s.sourceMaxBullets41!=80):(s.sourceMaxBullets41!=20&&s.sourceMaxBullets41!=60&&s.sourceMaxBullets41!=240))return false;
+        if(kind==920?(s.sourceAccelerateTime92041!=0&&s.sourceAccelerateTime92041!=1.5f):s.sourceAccelerateTime92041!=0)return false;}
+    else if(s.sourceMaxBullets41||s.sourceAccelerateTime92041||s.sourceCenterX41||s.sourceCenterY41)return false;
     for(std::size_t i=0;i<s.slots.size();++i)
     {
-        const auto ref=s.slots[i];if((ref.id==0)!=(ref.token==0))return false;
+        const auto ref=s.slots[i];if(source41&&ref.id&&i>=s.sourceMaxBullets41)return false;if((ref.id==0)!=(ref.token==0))return false;
         if(i>=profile->storageSlots&&ref.id)return false;
         if(ref.id){if(!s.attracting)return false;for(std::size_t j=0;j<i;++j)if(s.slots[j].id==ref.id||s.slots[j].token==ref.token)return false;}
     }
@@ -58,17 +87,19 @@ bool ApplyNativeSourceExplosionDamage(Zombie*,int damage);
 // Only real typed NPC26/205/206 use this source49 object/status callback.
 // Unimplemented recipient scripts return false and remain an explicit gate.
 bool TryApplyNativeStar269UltimateRecipient(Zombie*,bool& objectBroken);
-inline bool NativeStar269ProjectileStateValid(uint16_t kind,uint8_t way,const NativeStar269ProjectileState& s)
+inline bool NativeStar269ProjectileStateValid(uint16_t kind,uint8_t way,const NativeStar269ProjectileState& s,bool source41=false)
 {
     if(!FusionStar269ProjectileClass(kind)||!s.instanceToken||((s.ownerId==0)!=(s.ownerToken==0))||
        ((s.targetZombieId==0)!=(s.targetZombieToken==0))||!std::isfinite(s.elapsed)||s.elapsed<0||s.elapsed>(kind==243?20.02f:6.02f)||
        (s.sourceIceSpiral41&&kind!=243)||
        !std::isfinite(s.angularSpeed)||s.angularSpeed< -6||s.angularSpeed> -3||!std::isfinite(s.angle)||s.angle< -50||s.angle>6.283186f||
-       !std::isfinite(s.trackSpeed)||(kind==49?(s.trackSpeed!=8&&s.trackSpeed!=16):(s.trackSpeed!=5&&s.trackSpeed!=10))||
+       !std::isfinite(s.trackSpeed)||(source41?(SourceUltimateStarClass41(kind)?(s.trackSpeed!=8&&s.trackSpeed!=12&&s.trackSpeed!=16):(s.trackSpeed!=5&&s.trackSpeed!=7.5f&&s.trackSpeed!=10)):(kind==49?(s.trackSpeed!=8&&s.trackSpeed!=16):(s.trackSpeed!=5&&s.trackSpeed!=10)))||
        !std::isfinite(s.targetX)||!std::isfinite(s.targetY)||std::abs(s.targetX)>40||std::abs(s.targetY)>40)return false;
     if(s.ownerId)return way==10&&s.accelerated&&!s.colliderEnabled&&s.ownerSlot<240;
     return !s.ownerSlot&&way!=10;
 }
+void InitializeNativeSourceStarHitFilters41(Projectile*);
+void UpdateNativeSourceStarMovingWayFilters41(Projectile*,uint8_t actualWay);
 bool ConvertNativeSourceTorchStar41(Plant*,Projectile*);
 bool NativeSourceStar41WorldSupported(const Board*);
 Zombie* FindNativeSourceStarTarget41(Plant*);

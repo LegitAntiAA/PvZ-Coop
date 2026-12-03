@@ -10,6 +10,7 @@
 #include "FusionGeneratedKernel41Rules.h"
 #include "FusionGeneratedLobber41Rules.h"
 #include "FusionSourceStar41Rules.h"
+#include "FusionSourceUltimateTorch41Rules.h"
 #include "FusionSourceDoomShooter41Rules.h"
 #include "FusionSourceCannon41Rules.h"
 #include "FusionSplitShooterRules.h"
@@ -25,6 +26,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
+    if(SourceUltimateTorchStar41(k)||SourceUltimateStarClass41(k)||SourceUltimateTorchFlat41(k))return true;
     if(SourceSetBulletChild41Payload(k))return true;
     if(k==91||k==85||k==152||k==146||k==38||k==47||k==106||k==100||k==102)return true;
     if(SourceHamburger243Payload41(k))return true;
@@ -117,6 +119,11 @@ inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint
 {
     if(from==1047&&k==28&&!torch&&!token)return FusionUsesSource41Plant(1047);
     if(!SourceCapturedAttack41Payload(k))return false;
+    if(from==-1&&(k==49||k==189||k==250||k==251))return true; // Real null-owner SetBullet initialization.
+    if(FusionUsesSource41Plant(948)){ // The genuine Split_left turn clears torchWood88; report/class remain unchanged.
+        if(SourceUltimateTorchStar41(k)){for(uint16_t input:{uint16_t(39),uint16_t(40),uint16_t(41),uint16_t(42),uint16_t(43),uint16_t(44),uint16_t(45),uint16_t(46),uint16_t(48),uint16_t(49),uint16_t(104),uint16_t(189),uint16_t(199),uint16_t(243),uint16_t(246),uint16_t(250),uint16_t(251)})if(SourceUltimateStarTorch948Star41(input)==k&&(from==-1||SourceCapturedAttack41Origin(from,input)))return true;}
+        for(const auto&t:sourceUltimateStarTorch948Tuples41)if(t.output==k&&(from==-1||SourceCapturedAttack41Origin(from,t.input)||SourceCapturedAttack41FireOrigin(from)))return true;
+    }
     if((from==1417||from==-1)&&FusionUsesSource41Plant(1417)&&!torch&&!token&&SourceCabbageCaltrop1417Class41(k)&&SourceSetBulletChild41Payload(k))return true;
     if((from==-1||from==1369)&&FusionUsesSource41Plant(1369)&&!torch&&!token&&SourceSetBulletChild41Payload(k))return true;
     if(k==3&&torch&&token&&FusionUsesSource41Plant(1428)&&(from==-1||SourceCapturedAttack41Origin(from,1)||SourceCapturedAttack41Origin(from,105)||SourceCapturedAttack41FireOrigin(from)))return true;

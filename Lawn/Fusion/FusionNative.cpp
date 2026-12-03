@@ -81,6 +81,12 @@ uint64_t GetNativeContextLifetimeSerial41(const Board* board)
     return context?context->lifetimeSerial:0;
 }
 
+bool GetNativeSourceAbsoluteTime41(const Board* board,float& sourceTime)
+{
+ const auto*c=GetNativeContext(board);if(!c||!board||!NativeSourceDamage41WorldSupported(board)||board->mMainCounter<0||uint32_t(board->mMainCounter)<c->sourceTimeStartNativeTick41||!std::isfinite(c->sourceTimeAnchor41)||c->sourceTimeAnchor41<0)return false;
+ sourceTime=c->sourceTimeAnchor41+float(uint32_t(board->mMainCounter)-c->sourceTimeStartNativeTick41)*.01f;
+ return std::isfinite(sourceTime)&&sourceTime>=0;
+}
 NativeCapturedPlants314* GetNativeCapturedPlants314(Board* board)
 {
     auto* context=GetNativeContext(board);if(!context)return nullptr;
@@ -518,6 +524,7 @@ bool ChangeNativeProjectileSourceMovingWay41(Projectile* p,uint8_t way)
     LawnFusionGenerated41::SourceExistAnchor41 anchor;
     if(!LawnFusionGenerated41::TryRebaseSourceExist41(d->sourceMovingWay41,way,p->mProjectileAge,
         {int(d->sourceExistAnchorAge41),d->sourceExistBaseSeconds41},anchor))return false;
+    if(d->sourceMovingWay41!=way)UpdateNativeSourceStarMovingWayFilters41(p,way);
     d->sourceMovingWay41=way;d->sourceNativeAge41=d->sourceExistAnchorAge41=uint32_t(anchor.nativeAge);
     d->sourceExistBaseSeconds41=anchor.seconds;return true;
 }

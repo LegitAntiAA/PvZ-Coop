@@ -146,6 +146,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 912:return SEED_BLOVER;
     case 1178:return SEED_TORCHWOOD;
     case 1082:case 1084:case 920:return SEED_BLOVER;
+    case 998:if(FusionUsesSource41Plant(998))return SEED_BLOVER;break;
     case 1093:case 1094:case 1095:case 1104:return SEED_STARFRUIT;
     case 910:return SEED_GLOOMSHROOM;
     case 930:return SEED_SCAREDYSHROOM;
@@ -207,7 +208,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1007:return SEED_POTATOMINE;
     case 1172:case 1158:case 904:return SEED_FUMESHROOM;
     case 919:case 1047:return SEED_THREEPEATER;
-    case 902:case 932:return SEED_TORCHWOOD;
+    case 902:case 932:case 948:return SEED_TORCHWOOD;
     case 1103:return SEED_CACTUS;
     case 19:return SEED_SEASHROOM;
     case 1078:return SEED_SEASHROOM;

@@ -65,6 +65,7 @@
 #include "Fusion/FusionNativeProducer.h"
 #include "Fusion/FusionNativeCold.h"
 #include "Fusion/FusionNativeFire.h"
+#include "Fusion/FusionNativeUltimateTorch41.h"
 #include "Fusion/FusionNativeDeath.h"
 #include "Fusion/FusionNativeShooterTiming.h"
 #include "Fusion/FusionNativeFurnace41.h"
@@ -3233,6 +3234,7 @@ void Plant::UpdateBowling()
 //0x463150
 void Plant::UpdateAbilities()
 {
+    if(LawnFusion::IsNativeSourceUltimateTorch41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePeaPult41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(const auto*d=LawnFusion::GetNativePlantData(this);d&&LawnFusion::FusionUsesSource41Plant(d->kind)&&LawnFusion::SourceUltimateChomper41Kind(d->kind)){LawnFusion::UpdateNativePlant(this);return;}
     if (!IsInPlay() || mBurnedCounter != -1)

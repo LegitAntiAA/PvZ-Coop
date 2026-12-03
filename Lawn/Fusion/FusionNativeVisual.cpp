@@ -9,6 +9,7 @@
 #include "FusionNativeGoldSquashShadow41.h"
 #include "FusionNativeCabbageCaltrop1417_41.h"
 #include "FusionNativePudding218_41.h"
+#include "FusionNativeUltimateTorch41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeKelpMine1232_41.h"
@@ -96,6 +97,7 @@
 #include "FusionNativeChomper268.h"
 #include "FusionNativeExtras268.h"
 #include "FusionNativeStar269.h"
+#include "FusionNativeBloverFamily3_41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeDoom269.h"
 #include "FusionNativeHypno269.h"
@@ -824,11 +826,12 @@ PlantPackage{1174,"plant-source41-1174","portrait-source41-1174"},
 PlantPackage{1175,"plant-source41-1175","portrait-source41-1175"},
 PlantPackage{1347,"plant-source41-1347","portrait-source41-1347"},
 PlantPackage{1082,"plant-source41-1082","portrait-source41-1082",false},
-PlantPackage{1084,"batch-1084","portrait-batch-1084"},
+PlantPackage{1084,"plant-source41-1084","portrait-source41-1084"},
 PlantPackage{1093,"plant-source41-1093","portrait-source41-1093"},
 PlantPackage{1094,"plant-source41-1094","portrait-source41-1094"},
 PlantPackage{1095,"plant-source41-1095","portrait-source41-1095"},
-PlantPackage{920,"batch-920","portrait-batch-920"},
+PlantPackage{920,"plant-source41-920","portrait-source41-920"},
+PlantPackage{998,"plant-source41-998","portrait-source41-998",true},
 PlantPackage{910,"batch-910","portrait-batch-910"},
 PlantPackage{930,"plant-source41-930","portrait-source41-930",true},
 
@@ -1051,6 +1054,7 @@ PlantPackage{1158,"plant-source41-1158","portrait-source41-1158"},
 PlantPackage{1007,"plant-source41-1007","portrait-source41-1007"},
 PlantPackage{919,"plant-source41-919","portrait-source41-919"},
 PlantPackage{902,"batch-902","portrait-batch-902"},
+PlantPackage{948,"plant-source41-948","portrait-source41-948"},
 PlantPackage{1103,"plant-source41-1103","portrait-source41-1103"},
 PlantPackage{927,"batch-927","portrait-batch-927"},
 PlantPackage{904,"batch-904","portrait-batch-904"},
@@ -1191,6 +1195,18 @@ ProjectilePackage{201,"projectile-source41-201","idle",0.0f},
 ProjectilePackage{0,"projectile-source41-0","idle",0.0f},
 ProjectilePackage{9,"projectile-source41-9","idle",0.0f},
 ProjectilePackage{105,"projectile-source41-105","FirePeaIdle",0.0f},
+ProjectilePackage{107,"projectile-source41-107","FirePeaIdle",0.0f},
+ProjectilePackage{144,"projectile-source41-144","idle",0.0f},
+ProjectilePackage{145,"projectile-source41-145","idle",0.0f},
+ProjectilePackage{147,"projectile-source41-147","idle",0.0f},
+ProjectilePackage{189,"projectile-source41-189","idle",0.0f},
+ProjectilePackage{190,"projectile-source41-190","idle",0.0f},
+ProjectilePackage{205,"projectile-source41-205","idle",0.0f},
+ProjectilePackage{239,"projectile-source41-239","idle",0.0f},
+ProjectilePackage{250,"projectile-source41-250","idle",0.0f},
+ProjectilePackage{251,"projectile-source41-251","idle",0.0f},
+ProjectilePackage{254,"projectile-source41-254","idle",0.0f},
+ProjectilePackage{255,"projectile-source41-255","idle",0.0f},
 ProjectilePackage{108,"projectile-source41-108","idle",0.0f},
 ProjectilePackage{109,"projectile-source41-109","Solar",0.0f},
 ProjectilePackage{90,"projectile-source41-90","idle",0.0f},
@@ -1408,6 +1424,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
         if(FusionUsesSource41Plant(kind)){if(kind==929)AddProjectileNeed(needs,95);if(kind==1359)AddProjectileNeed(needs,52);if(kind==1360){AddProjectileNeed(needs,54);AddProjectileNeed(needs,55);}if(kind==1361)AddProjectileNeed(needs,59);}
         if(FusionUsesSource41Plant(kind))if(const auto* star=FindSourceStar41(kind))AddProjectileNeed(needs,star->projectile);
         if (FusionUsesSource41Plant(kind)&&kind==1412) AddProjectileNeed(needs,39);
+        if(FusionUsesSource41Plant(kind)&&kind==948){for(uint16_t shot:{0,27,87,105,107,108,109,144,145,147,154,190,205,239,254,255})AddProjectileNeed(needs,shot);pending.push_back(1198);}
         if(FusionUsesSource41Plant(kind)&&(kind==1052||kind==902))
             for(uint16_t shot:{105,108,109})AddProjectileNeed(needs,shot);
         if (kind == 929 || kind == 1192 || kind == 1171) AddProjectileNeed(needs,92);
@@ -2751,6 +2768,7 @@ bool NativeVisuals::SourceProjectileBoxById41(const Projectile* p,int64_t id,Fus
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto&v=*found->second;if(!id)return false;auto options=v.options;
+ if(IsNativeSourceUltimateTorchConverted41(p))options.rootScaleMultiplier=d->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(d->kind);
  if(SourceUltimateMelon914Bullet41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/((d->kind==159||d->kind==216)?.3f:.4f);
  options.nodeRotations.push_back({FindGeneratedLobber41Shape(d->kind)?FindGeneratedLobber41Shape(d->kind)->rotatingNode:d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});
  const bool okay=v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
@@ -2760,6 +2778,21 @@ bool NativeVisuals::SourceProjectileBoxById41(const Projectile* p,int64_t id,Fus
 {
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!d)return false;const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;const auto&v=*found->second;const auto ids=v.animation.RootBoxColliderIds303();const auto id=v.sourceBox41?v.sourceBox41:ids.size()==1?ids[0]:0;return SourceProjectileBoxById41(p,id,out);
 }
+bool NativeVisuals::SourceProjectileUniformRootScale41(const Projectile*p,float&out)const
+{
+ const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41||!p->mApp||p->mApp->mBoard!=p->mBoard||
+  !NativeSourceDamage41WorldSupported(p->mBoard)||p->mBoard->mProjectiles.DataArrayTryToGet(p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p)))!=p)return false;
+ const auto visualKind=d->kind==0&&d->fireState?uint16_t(24+d->fireState):d->kind;const auto found=mImpl->projectiles.find(visualKind);if(found==mImpl->projectiles.end())return false;
+ const auto&v=*found->second;auto options=v.options;if(IsNativeSourceUltimateTorchConverted41(p))options.rootScaleMultiplier=d->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(d->kind);
+ else if(d->kind==3&&d->lastTorchId&&d->lastTorchToken)options.rootScaleMultiplier=.8f;
+ std::array<float,6>matrix;if(!v.animation.TryGetNodeTransform("",matrix,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options))return false;
+ const float x=std::hypot(matrix[0],matrix[1]),y=std::hypot(matrix[2],matrix[3]);if(!std::isfinite(x)||!std::isfinite(y)||x<=0||y<=0||std::abs(x-y)>1.e-5f*(std::max)(x,y)||matrix[0]*matrix[3]-matrix[1]*matrix[2]<=0)return false;
+ // All finite FirePeas input root clips have no root curves; their admitted
+ // runtime root writers are scalar multipliers. No nonuniform basis is averaged.
+ out=x;return true;
+}
+bool GetNativeSourceProjectileUniformRootScale41(const Projectile*p,float&out)
+{const auto*c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->SourceProjectileUniformRootScale41(p,out);}
 bool NativeVisuals::SourceProjectileCircle41(const Projectile*p,float x,float y,float radius,bool&hit)const
 {
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
@@ -3630,7 +3663,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceBigSpike1487_41(plant)&&!IsNativeSourceGiftUtility41(plant)&&data->kind!=34&&!IsNativeSourcePuffSquash1370_41(plant)&&!IsNativeSourceSquashRemainder41(plant)&&data->kind!=5008&&data->kind!=218&&data->kind!=1417&&data->kind!=1459&&data->kind!=1369&&data->kind!=1150&&data->kind!=1307&&data->kind!=236&&data->kind!=962&&data->kind!=1047&&data->kind!=943&&data->kind!=1372&&data->kind!=5003&&!IsNativeSourceKelpCore41(plant)&&data->kind!=1409&&!SourceSolarLunar41Kind(data->kind)&&!SourceCabbageCannon41Kind(data->kind)&&!SourceUltimateMelon914Kind41(data->kind)&&data->kind!=1237&&data->kind!=1458&&data->kind!=953&&data->kind!=915&&data->kind!=964&&data->kind!=1157&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceSquashTail4_41(plant)&&data->kind!=1232&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceBloverFamily3_41(plant)&&data->kind!=973&&!IsNativeSourceBigSpike1487_41(plant)&&!IsNativeSourceGiftUtility41(plant)&&data->kind!=34&&!IsNativeSourcePuffSquash1370_41(plant)&&!IsNativeSourceSquashRemainder41(plant)&&data->kind!=5008&&data->kind!=218&&data->kind!=1417&&data->kind!=1459&&data->kind!=1369&&data->kind!=1150&&data->kind!=1307&&data->kind!=236&&data->kind!=962&&data->kind!=1047&&data->kind!=943&&data->kind!=1372&&data->kind!=5003&&!IsNativeSourceKelpCore41(plant)&&data->kind!=1409&&!SourceSolarLunar41Kind(data->kind)&&!SourceCabbageCannon41Kind(data->kind)&&!SourceUltimateMelon914Kind41(data->kind)&&data->kind!=1237&&data->kind!=1458&&data->kind!=953&&data->kind!=915&&data->kind!=964&&data->kind!=1157&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceSquashTail4_41(plant)&&data->kind!=1232&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3729,6 +3762,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         // Own controller attack trigger/AnimAttack has no writer on CornCaltrop:Plant.
         out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;
     }
+    if(IsNativeSourceUltimateTorch41(plant)){out.baseState="idle";out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();if(data->kind==948)out.options.extraStates.push_back({"fire",data->idleSeconds,1,1.f});}
     if(IsNativeSourcePudding218_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourcePudding218Pose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
@@ -3766,6 +3800,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceUltimateMelon964Pose41(plant,phase))return false;
         out.options.baseBlend.reset();out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceBloverFamily3_41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceBloverFamily3Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        if(data->kind==920)out.options.extraStates.push_back({"electric",data->idleSeconds,1,1.f});
     }
     if(IsNativeSourceBloverUmbrella1204_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceBloverUmbrella1204Pose41(plant,phase))return false;
@@ -4761,10 +4801,12 @@ bool NativeVisuals::BuildProjectilePose41(Projectile* projectile,SourceFrozenBul
         out.layers.push_back(OwnProjectileLayer41(uint16_t(24+data->fireState),visual.state,projectile->mProjectileAge*.01f,options,centerX,centerY,kNativePixelsPerWorldUnit*(data->effectVariant==1?.75f:1.f)));
         return true;
     }
-    const bool source41Clock=data->kind==105||data->kind==109||data->kind==110;
-    const float elapsed = NativeSourceHamburger243ProjectileTuple41(*data)?projectile->mProjectileAge*.01f:source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
+    const bool converted=IsNativeSourceUltimateTorchConverted41(projectile);
+    const bool source41Clock=!converted&&(data->kind==105||data->kind==109||data->kind==110);
+    const float elapsed = (converted||NativeSourceHamburger243ProjectileTuple41(*data))?projectile->mProjectileAge*.01f:source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
         data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
     auto options = visual.options;
+    if(converted){options.rootScaleMultiplier=data->sourceProjectileScale41/SourceUltimateTorchPrefabScale41(data->kind);options.nodeRotations.push_back({"",projectile->mRotation,true});}
     if(data->sourceRevision41&&SourceUltimateMelon914Bullet41(data->kind))options.rootScaleMultiplier=data->sourceProjectileScale41/((data->kind==159||data->kind==216)?.3f:.4f);
     if(data->sourceRevision41&&data->kind==176){options.rootScaleMultiplier=data->sourceProjectileScale41/.4f;options.nodeActivityOverrides.push_back({"Sprite/Bullet_BlackHole_gold",false});}
     if(data->kind==127)
@@ -4828,7 +4870,8 @@ bool NativeVisuals::BuildProjectilePose41(Projectile* projectile,SourceFrozenBul
     if(typedStar)
     {
         options.nodeRotations.push_back({"",projectile->mRotation,true});
-        options.nodeRotations.push_back({"ProjectileStar",projectile->mRotationSpeed,true});
+        options.nodeRotations.push_back({data->kind==190?"card4":data->kind==189?"GameObject":"ProjectileStar",projectile->mRotationSpeed,true});
+        if(data->sourceRevision41&&data->kind==189){options.nodeActivityOverrides.push_back({"GameObject/card1",data->effectVariant==0});options.nodeActivityOverrides.push_back({"GameObject/card2",data->effectVariant==1});}
     }
     else if (data->kind == 39 || data->kind == 40 || data->kind == 46)
     {
@@ -5305,6 +5348,7 @@ bool EnsureNativeProjectileVisuals(Board* board, uint16_t kind, std::string* err
 { return EnsureNativeVisuals(board,{},std::span<const uint16_t>(&kind,1),error); }
 bool InitializeNativeSource41ProjectileAnimation(Projectile* projectile,uint16_t kind)
 {
+    if(IsNativeSourceUltimateTorchConverted41(projectile))return true;
     if(kind!=105&&kind!=109&&kind!=110)return true;
     const auto* context=GetNativeContext(projectile?projectile->mBoard:nullptr);
     const float duration=context&&context->visuals?context->visuals->SourceProjectileAnimationDuration41(kind):0;
