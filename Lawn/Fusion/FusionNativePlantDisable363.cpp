@@ -1,5 +1,6 @@
 #include "FusionNativePotMove41.h"
 #include "FusionNativePlantDisable363.h"
+#include "FusionNativeCabbageCannon41.h"
 #include "FusionNative.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeProducer.h"
@@ -34,7 +35,8 @@ void RestoreIntervals(Plant* p)
   auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);return;
  }
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
-  if(IsNativeSourceHamburger243Plant41(p))(void)RestoreNativeSourceHamburger243Clock41(p);
+  if(IsNativeSourceCabbageCannon41(p))(void)RestoreNativeSourceCabbageCannonClock41(p);
+  else if(IsNativeSourceHamburger243Plant41(p))(void)RestoreNativeSourceHamburger243Clock41(p);
   else if(IsNativeSourceCactus4_41Plant(p))(void)RestoreNativeSourceCactus4_41Clock(p);
   else if(IsNativeSourceShooterGrowth3_41Plant(p))(void)RestoreNativeSourceShooterGrowth3_41Clock(p);
   else if(IsNativeSourceShooterTail5_41(p))(void)RestoreNativeSourceShooterTail5Clock41(p);

@@ -27,6 +27,7 @@ bool Thrower8Target41(Plant*p,Zombie*z,int row,float px,float vision)
 }
 Zombie* Thrower8Enemy41(Plant*p,int row,bool store=true)
 {
+ if(IsNativeSourceCabbageCannon41(p))return SearchNativeSourceCabbageCannon41(p);
  float px=0,py=0;if(!GetNativeSourcePlantNodePoint(p,"",px,py))return nullptr;
  const float vision=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,row)+1.85*kFusionBasePixelsX);
  std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return nullptr;

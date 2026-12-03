@@ -572,6 +572,12 @@ bool TryNativeSourcePlantFatalHealthRescue41(Plant* p)
 }
 static void ApplyNativeSourcePlantDamageCore41(Plant* p,int damage,int sourceType)
 {
+    // ZombieEndoFlame.TakeDamage5D17F0 subtracts raw and calls virtual
+    // UpdateText26. It intentionally retains zero/negative HP and skips the
+    // base damage limit, shields, Instead and death continuation.
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==228&&FusionUsesSource41Plant(228)&&BoundPlantDamage41(p)){
+        p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,damage);return;
+    }
     if(ApplyNativeRollingActor269Damage(p,damage,sourceType)||NativeRemaining269Invulnerable(p))return;
     if(!p||p->mDead||!p->mIsOnBoard||p->mPlantHealth<=0||p->mNetGhost||
         !GetNativePlantData(p)||!CanApplyNativeFusionGameplay(p->mBoard)||(damage<=0&&!BoundPlantDamage41(p)))return;

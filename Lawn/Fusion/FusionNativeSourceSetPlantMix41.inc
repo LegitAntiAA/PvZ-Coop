@@ -1,4 +1,4 @@
-﻿// Source CreatePlant.CheckMix44F2C0, ordinary non-random native campaign.
+// Source CreatePlant.CheckMix44F2C0, ordinary non-random native campaign.
 namespace {
 struct SourceSetMixWorld41 {
  LawnApp*app=nullptr;Board*board=nullptr;uint32_t epoch=0;uint64_t serial=0;
@@ -59,10 +59,9 @@ bool SourceSetMixSkipsEvent41(uint16_t result)
 {constexpr uint16_t skip[]={928,1002,1040,1198,1308,1317,1325,1327,1332,1336,1364,1367};return std::find(std::begin(skip),std::end(skip),result)!=std::end(skip);}
 bool SourceSetMixPostSupported41(uint16_t result)
 {
- // Remaining source cannon bodies own a post-mix+0x271 flag; LunarCabbage955
- // owns its rare dark-world replacement. These factories are not yet
- // admitted by Source41. Never fake an old Cannon268 or cabbage alias.
- return result!=953&&result!=955&&result!=966;
+ // LunarCabbage955 retains its actual dark-world replacement dependency.
+ // The genuine953/966 factories and953 firstLoad continuation are available.
+ return result!=955;
 }
 SourceSetResult41 SourceSetPlanMix41(Board*b,int col,int row,uint16_t used,SourceSetMixPlan41&out)
 {
@@ -128,6 +127,7 @@ bool SourceSetMixAfter41(const SourceSetMixWorld41&world,const NativePlant41Key&
  NativeSourcePumpkinAfterMix41(p,old);
  if(kind==915&&!NativeSourceUltimateCannon915AfterMix41(p,old))return false;
  if(kind==964&&!NativeSourceUltimateMelon964AfterMix41(p,old))return false;
+ if(kind==953&&!NativeSourceUltimateExplodeCannon953AfterMix41(p,old))return false;
  // Original CheckMix removes the remaining multi-Puff ingredients with Die0.
  const uint16_t removeKind=kind==942?1152:kind==943?1203:kind==914?952:kind==977?990:kind==1290?6:kFusionNoPlant;
  if(removeKind!=kFusionNoPlant){SourceSetCell41 cell;if(!SourceSetCellRead41(world.board,p->mPlantCol,p->mRow,cell))return false;

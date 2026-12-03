@@ -11,6 +11,7 @@
 #include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionNativeUltimateMelon914_41.h"
 #include "FusionNativeUltimateCorn943_41.h"
+#include "FusionNativeCabbageCannon41.h"
 #include "FusionSourceUltimateCorn943_41Rules.h"
 #include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
@@ -301,6 +302,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 #include "FusionSourceMelonScaredy1500_41.inc"
 #include "FusionSourceUltimateMelon914_41.inc"
 #include "FusionSourceUltimateCorn943_41.inc"
+#include "FusionSourceCabbageCannon41.inc"
 #include "FusionSourcePeaPult41.inc"
 #include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
@@ -559,6 +561,7 @@ bool FireNativeThreeMelon41(Plant* parent)
 }
 bool FireNativeLobberProjectile(Plant* plant)
 {
+    if(IsNativeSourceCabbageCannon41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceCabbageCannon41(plant,false,q);return true;}
     if(IsNativeSourceUltimateCorn943_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceUltimateCorn943_41(plant,false,false,q);return true;}
     if(IsNativeSourcePeaPult41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourcePeaPult41(plant,false,q);return true;}
     if(IsNativeSourceUltimateMelon914_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceUltimateMelon914_41(plant,false,q);return true;}

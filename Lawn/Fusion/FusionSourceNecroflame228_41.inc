@@ -26,19 +26,22 @@ bool UpdateNecroflame228_41(Plant*p) {
  if(!(p=ResolveNativeAttributePlant41(key))||(key.board->mMainCounter&1))return true;
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return true;
  struct BulletRef {uint32_t uid;uint16_t id;};std::vector<BulletRef> hits;Projectile*q=nullptr;
- const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(key.board));
+ NativePlant41Facts facts;if(!TryReadNativePlant41(key,facts))return true;
+ const auto*context=GetNativeContext(key.board);if(!context||!context->visuals)return true;
  while(key.board->IterateProjectiles(q)){
-  const auto*pd=GetNativeProjectileData(q);if(q->mDead||!pd||pd->isZombieBullet)continue;
-  FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(q,box)||!box.enabled||!box.nodeActive)continue;
-  std::array<MiasmaPoint41,4> shape;for(unsigned i=0;i<4;++i)shape[i]={(q->mPosX+20+box.corners[i][0]*px-x)/px,(q->mPosY+q->mPosZ+20-box.corners[i][1]*py-y)/py};
-  bool hit=false;if(TryMiasmaCirclePolygon41(0,0,.7f,shape,hit)&&hit)hits.push_back({key.board->mProjectiles.DataArrayGetID(q),q->mNetId});
+  const auto*pd=GetNativeProjectileData(q);if(q->mDead||!pd||int(pd->isZombieBullet)!=facts.team)continue;
+  bool hit=false;if(context->visuals->SourceProjectileCircle41(q,x,y,.7f,hit)&&hit)hits.push_back({key.board->mProjectiles.DataArrayGetID(q),q->mNetId});
  }
  World world(key.board);
  for(auto ref:hits){if(!world.Same()||!(p=ResolveNativeAttributePlant41(key)))return true;q=key.board->mProjectiles.DataArrayTryToGet(ref.uid);if(!q||q->mDead||q->mNetId!=ref.id)continue;
-  const auto*pd=GetNativeProjectileData(q);if(!pd||pd->isZombieBullet)continue;
+  const auto*pd=GetNativeProjectileData(q);if(!pd||!TryReadNativePlant41(key,facts)||int(pd->isZombieBullet)!=facts.team)continue;
   LawnNet::NetPlaySourceSound284(key.app,uint16_t(59+Sexy::Rand(2)),.5f,1.f);
-  ApplyNativeSourcePlantDamage(p,p->mPlantMaxHealth/10,0);if(!world.Same())return true;
-  if((p=ResolveNativeAttributePlant41(key)))p->mEatenFlashCountdown=25;
+  const int raw=p->mPlantMaxHealth/10;
+  // Actual Event14 invocation precedes the own TakeDamage override, including
+  // after HP crosses zero. The override updates text; it does not call Die.
+  NativeSourcePlantHealthEvent41(p,raw,false,false);if(!world.Same()||!(p=ResolveNativeAttributePlant41(key)))return true;
+  ApplyNativeSourcePlantDamage(p,raw,0);if(!world.Same())return true;
+  if((p=ResolveNativeAttributePlant41(key)))p->mEatenFlashCountdown=20; // FlashOnce +204=.2, separate from FlashCountDown +208.
   q=key.board->mProjectiles.DataArrayTryToGet(ref.uid);if(!q||q->mDead||q->mNetId!=ref.id)continue;
   SpawnNativeNpc41Effect(key.board,33,q->mPosX+20,q->mPosY+q->mPosZ+20,q->mRenderOrder,true);
   if(!world.Same())return true;q=key.board->mProjectiles.DataArrayTryToGet(ref.uid);if(q&&!q->mDead&&q->mNetId==ref.id)q->Die();

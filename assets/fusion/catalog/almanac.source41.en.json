@@ -1197,6 +1197,14 @@
       "sourceFieldsSha256": "79158b943750bd704979feb44f0ab9d877aaa23393dc850ec45a54be2d3f35f0"
     },
     {
+      "id": 966,
+      "name": "Kaledera Eruptor",
+      "introduce": "<align=left><color=black>Kaledera Eruptor is a cosmologist. Unlike his colleagues, he believes the universe is not a fire that burns out and collapses, but a continuously active existence. To prove this theory, he created high-heat cabbages that can be preserved long-term on Umbrella Kales as a model. The model failed to convince his peers, but achieved unexpected success on the battlefield against zombies.</color>",
+      "info": "Kaledera Eruptor lobs incendiary cabbages accross its nearby lanes at many targets!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Vulcannon</color>\n<color=black>Damage: </color><color=#8B0000>300×n/0.75s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Vulcannon.\n<color=black>•</color> Conversion to Vulcannon resets remaining reloading time to 36s.\n<color=black>•</color> When attacking, lobs one Pyro Cabbage at each zombie (up to 10) in the forward area of his lane and the 2 adjacent lanes.\n<color=black>•</color> Pyro Cabbages apply Enflamed on hit, then trigger an explosion with a 1-tile radius, identical to that of Explosive Cherries.\n<color=black>•</color> Umbrella Kale or Midas Umbrella in front in of his lane can also intercept Pyro Cabbages that would have been thrown to adjacent lanes and boost them.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Pyro Cabbages Damage ×3\n2. Attacks have a 10% chance to trigger Cherry Bomb and Jalapeno effects at the barrel position and ignore the target limit of 10</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Kernel-pult <-> Cabbage-pult</color>\n",
+      "sourceFieldsSha256": "69975c21b8ad7a71edfe3e88e5d41afa4e1f6d7ba9224d5cbbbb0d9cf72ba76d"
+    },
+    {
       "id": 967,
       "name": "Pumpkaptivator",
       "introduce": "<align=left><color=black>As zombie numbers continued to rise, how to stay popular among zombies became a hot topic. \"Relying on traditional communication alone is no longer enough,\" says Pumpkaptivator. \"I will use a brand-new radio-wave microphone to deliver my music and feelings to a wider audience of zombies.\" With this move, she ushered in a new trend in zombie culture.</color>",
@@ -4067,6 +4075,14 @@
       "introduce": "<align=left><color=black>Blacklight Plantern doesn't consume darkness to create light. Their light is fueled by their contempt for the Zombies, and a couple grams of plutonium. \"My light burns with rage. Pray you don't find it pointed at you.\"\n\n-Written by Goober</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom + Plantern</color>\n",
       "sourceFieldsSha256": "4cbf4f663c07decc86c16234fc9eec711ad2e39dedbe82875cf753bd2ec665b2"
+    },
+    {
+      "id": 1342,
+      "name": "Cab-barrage",
+      "introduce": "<align=left><color=black>With a thunderous boom, bright-green shells soar into the sky. \"A farewell gift,\" says Cab-barrage with a nod. \"May their last meal be filling, even if it is not brains. Everyone gets a serving.\"</color>",
+      "info": "Cab-barrage can launch cabbages at many zombies accross multiple lanes!\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>40/0.75s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When attacking, lobs one cabbage at each zombie in the forward area of his lane and the 2 adjacent lanes.\n<color=black>•</color> Umbrella Kale or Midas Umbrella in front in of his lane can also intercept cabbages that would have been thrown to adjacent lanes and boost them.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cabbage-pult ∞ [Cabbage-pult] ∞ Cabbage-pult < Jicamagic (Place on Middle)</color>\n",
+      "sourceFieldsSha256": "653abe87c8631292a6ad717af75de0943dd0fee75cb0900372d8f69e943408ff"
     },
     {
       "id": 1343,

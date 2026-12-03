@@ -2,6 +2,7 @@
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
+#include "FusionNativeUltimateExplodeCannon953_41.h"
 #include "FusionNativeUltimateMelon964_41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeLantern41.h"

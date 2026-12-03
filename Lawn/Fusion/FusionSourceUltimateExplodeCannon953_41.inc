@@ -28,6 +28,14 @@ bool InitializeNativeSourceUltimateExplodeCannon953_41(Plant*p){
  p->mState=STATE_COBCANNON_ARMING;p->mStateCountdown=50;p->mShootingCounter=p->mLaunchCounter=p->mDoSpecialCountdown=0;p->mTargetX=p->mTargetY=-1;
  return NativePlantSourceAttack41Valid(*d)&&NativePlantSourceAttribute41Valid(*d);
 }
+bool NativeSourceUltimateExplodeCannon953AfterMix41(Plant*p,uint16_t old){
+ // CheckMix44F2C0 result953 writes firstLoad=(old!=966) BEFORE Start.
+ // Native fresh initialization already ran: reproduce only its resulting clock.
+ if(!IsNativeSourceUltimateExplodeCannon953_41(p)||!UltimateExplodeCannon953Native41::Host(p))return false;if(old!=966)return true;
+ auto*d=GetNativePlantData(p);SourceAttributeClock41 next;
+ if(!TryAssignSourceAttributeCountdown41(d->sourceAttribute41,35.f,next))return false;
+ d->sourceAttribute41=next;d->batchMode=0;d->sourceAttack41.timeline.shoot2Queued=false;d->productionTicks=p->mStateCountdown=3500;p->mState=STATE_COBCANNON_ARMING;return true;
+}
 bool CanAimNativeSourceUltimateExplodeCannon953_41(const Plant*p){const auto*d=GetNativePlantData(p);return IsNativeSourceUltimateExplodeCannon953_41(p)&&p->mIsOnBoard&&!p->mDead&&p->mPlantHealth>0&&d->batchMode==2&&CanApplyNativeFusionGameplay(p->mBoard);}
 bool AimNativeSourceUltimateExplodeCannon953_41(Plant*p,int x,int y){
  if(!CanAimNativeSourceUltimateExplodeCannon953_41(p)||!UltimateExplodeCannon953Native41::Host(p)||!p->mBoard->IsValidGridCell(p->mBoard->PixelToGridX(x,y),p->mBoard->PixelToGridY(x,y)))return false;
