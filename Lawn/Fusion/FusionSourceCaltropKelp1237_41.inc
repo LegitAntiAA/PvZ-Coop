@@ -44,6 +44,6 @@ bool UpdateNativeSourceCaltropKelp1237_41(Plant*p){using namespace CaltropKelp12
 }
 bool GetNativeSourceCaltropKelp1237Pose41(const Plant*p,SourceAttackTimelinePose41&out){const auto*d=GetNativePlantData(p);
  if(!IsNativeSourceCaltropKelp1237_41(p)||!d->sourceAttack41.timeline.ready||!SourceCaltropKelp1237AttackValid41(d->sourceAttack41,d->batchShotCount))return false;
- const auto&t=d->sourceAttack41.timeline;const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&time){const auto&st=SourceCaltropKelp1237Graph41::states[SourcePlantGraph41Index(SourceCaltropKelp1237Graph41::profile,phase)];name=st.nativeTrack;time=float((double(loops)*st.duration+seconds)/d->animationSpeed);};
+ const auto&t=d->sourceAttack41.timeline;const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&time){const auto&st=SourceCaltropKelp1237Graph41::states[SourcePlantGraph41Index(SourceCaltropKelp1237Graph41::profile,phase)];name=st.nativeTrack;time=float((double(loops)*st.duration+seconds)/(st.speedParameter?d->animationSpeed:1.f));};
  out={};sample(t.phase,t.loops,t.seconds,out.state,out.seconds);if(t.blending){sample(t.outgoing,t.outgoingLoops,t.outgoingSeconds,out.outgoing,out.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}return true;
 }

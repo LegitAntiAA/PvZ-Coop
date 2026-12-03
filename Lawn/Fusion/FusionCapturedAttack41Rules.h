@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionSourceCabbageCaltrop1417_41Rules.h"
 #include "FusionSourceSetBulletChild41Rules.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCatalog.h"
@@ -106,6 +107,7 @@ inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_
 inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint32_t token)
 {
     if(!SourceCapturedAttack41Payload(k))return false;
+    if((from==1417||from==-1)&&FusionUsesSource41Plant(1417)&&!torch&&!token&&SourceCabbageCaltrop1417Class41(k)&&SourceSetBulletChild41Payload(k))return true;
     if((from==-1||from==1369)&&FusionUsesSource41Plant(1369)&&!torch&&!token&&SourceSetBulletChild41Payload(k))return true;
     if(k==3&&torch&&token&&FusionUsesSource41Plant(1428)&&(from==-1||SourceCapturedAttack41Origin(from,1)||SourceCapturedAttack41Origin(from,105)||SourceCapturedAttack41FireOrigin(from)))return true;
     if(SourceCapturedAttack41Origin(from,k))return true;

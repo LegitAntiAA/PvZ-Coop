@@ -1,6 +1,12 @@
 #include "FusionNativeGoldSquashShadow41.h"
 #include "FusionNativeSeaPot1460_41.h"
+#include "FusionNativeCabbageCaltrop1417_41.h"
 #include "FusionNativeSquashTail4_41.h"
+#include "FusionNativeThrowLandEvent17_41.h"
+#include "FusionSourceCabbageCaltrop1417_41Rules.h"
+#include "FusionSourceSetBulletChild41.h"
+#include "FusionNativeProjectileMetadata.h"
+#include "FusionNativeLobber.h"
 #include "FusionNativeFireActionBatch.h"
 #include <bit>
 #include "FusionNativeFrozenPlant41.h"
@@ -1010,6 +1016,7 @@ void UpdateNativeSourceCaltropWaterSpeed41(Plant* p)
  auto next=d->sourceAttack41;next.speedAdder+=delta;next.attributeSpeed+=delta;
  if(SourcePlantAttack41StateValid(next)){d->sourceAttack41=std::move(next);d->sourceWaterSpeed4_41=value;}
 }
+#include "FusionSourceCabbageCaltrop1417_41.inc"
 bool IsNativeBatchAction(const Plant* plant) { return Profile(plant)!=nullptr; }
 const FusionShooterTimingProfile* GetNativeBatchTimingProfile(const Plant* plant) { return Timing(plant); }
 void InitializeNativeBatchAction(Plant* plant)

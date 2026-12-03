@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeCornCaltrop1337_41.h"
+#include "Fusion/FusionNativeCabbageCaltrop1417_41.h"
 #include "Fusion/FusionNativePuffChomper1459_41.h"
 #include "Fusion/FusionNativeFumeChomper1458_41.h"
 #include "Fusion/FusionNativeUltimateCannon915_41.h"
@@ -783,6 +784,7 @@ void Plant::PlantInitialize(int theGridX, int theGridY, SeedType theSeedType, Se
     LawnFusion::NativeSourceXXSPotCreated41(this);
     (void)LawnFusion::InitializeNativeSourcePotBuff41(this);
     (void)LawnFusion::RegisterNativeSourcePlantShootListener41(this);
+    (void)LawnFusion::StartNativeSourceCabbageCaltrop1417_41(this);
     LawnFusion::NativeLaserConnections269PlantPlaced(this);
 }
 
@@ -3249,6 +3251,7 @@ void Plant::UpdateAbilities()
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateCannon915_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceCornCaltrop1337_41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceCabbageCaltrop1417_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePuffChomper1459_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceFumeChomper1458_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateMelon964_41(this)){LawnFusion::UpdateNativePlant(this);return;}

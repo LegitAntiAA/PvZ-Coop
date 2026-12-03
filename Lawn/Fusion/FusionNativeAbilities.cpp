@@ -1,3 +1,4 @@
+#include "FusionNativeCabbageCaltrop1417_41.h"
 #include "FusionNativeCornCaltrop1337_41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeFumeChomper1458_41.h"
@@ -118,6 +119,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateCannon915_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCannon915_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropKelp1237_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropKelp1237_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceCabbageCaltrop1417_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCabbageCaltrop1417_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePuffChomper1459_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePuffChomper1459_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCornCaltrop1337_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCornCaltrop1337_41(plant))plant->Die(255);return;}
     if(IsNativeSourceFumeChomper1458_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceFumeChomper1458_41(plant))plant->Die(255);return;}
@@ -369,6 +371,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
     if(UpdateNativeSourceCaltropKelp1237_41(plant))return;
+    if(UpdateNativeSourceCabbageCaltrop1417_41(plant))return;
     if(UpdateNativeSourcePuffChomper1459_41(plant))return;
     if(UpdateNativeSourceCornCaltrop1337_41(plant))return;
     if(UpdateNativeSourceFumeChomper1458_41(plant))return;

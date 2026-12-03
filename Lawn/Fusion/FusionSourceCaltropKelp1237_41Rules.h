@@ -5,7 +5,7 @@ using P=FusionSourceGraph313Param;using E=FusionSourceGraph313Event;
 inline constexpr FusionSourceGraph313Condition attack[]={{P::PlantAttack41,1,0}};
 inline constexpr FusionSourceGraph313Edge idle[]={{1,.25f,0,.875f,false,true,true,attack,1}},hit[]={{0,.25f,0,.75f,true,true,true,nullptr,0}};
 inline constexpr FusionSourceGraph313Marker marker[]={{.33333334f,E::PlantAnimAttack41,0}};
-inline constexpr FusionSourceGraph313State states[]={{"idle","idle",2,1,true,1,false,idle,1,nullptr,0,-1},{"attack","attack",.6666667f,1,false,1,false,hit,1,marker,1,-1}};
+inline constexpr FusionSourceGraph313State states[]={{"idle","idle",2,1,true,1,false,idle,1,nullptr,0,-1},{"attack","attack",.6666667f,1,false,0,false,hit,1,marker,1,-1}};
 inline constexpr uint8_t indices[]={0,1};inline constexpr FusionSourceGraph313Layer layer={0,indices,2,nullptr,0,false};
 inline constexpr FusionSourceGraph313 graph={1237,states,2,&layer,1};
 inline constexpr SourceAttackPhase41 phases[]={SourceAttackPhase41::ShooterEmpty,SourceAttackPhase41::ShooterShoot};
