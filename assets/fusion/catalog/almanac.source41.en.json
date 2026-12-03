@@ -5173,6 +5173,14 @@
       "sourceFieldsSha256": "a18d5ffa8bf793d63fd0abd75c11677f0ef5bdaf2afd415b9e57636690b32bab"
     },
     {
+      "id": 1492,
+      "name": "Blover Fume-shroom",
+      "introduce": "<align=left><color=black>Thanks to his genuine friendship with Threepeater Mega-shroom, Blover Fume-shroom smoothly became the first playtester of 'Mischief Shroom'. \"I'm very satisfied with the gaming experience!\" said Blover Fume-shroom after playing. \"Though I still don't quite understand why I had to hang outside the cockpit.\"</color>",
+      "info": "Fires fumes to strike low-flying enemies, and rains down spore showers on the ground.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fumes only target airborne enemies and rain down 12 spores (10 damage each) within range on ground zombies.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Fume-shroom + Blover</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a9883b440ba7ed7620f1845a6de9efc0ba68526cc5e789a4f52fd6dee0723ec8"
+    },
+    {
       "id": 1493,
       "name": "Potted Fume-shroom",
       "introduce": "<align=left><color=black>Potted Fume-shroom is actually not a flower pot. \"Originally I was just an ordinary Fume-shroom...\" Potted Fume-shroom said earnestly. \"Never rashly poke your head out while they're playing Whack-a-Zombie. Don't ask me why...\"</color>",

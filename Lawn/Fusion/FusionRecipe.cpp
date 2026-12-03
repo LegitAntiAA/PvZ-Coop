@@ -201,6 +201,7 @@ const FusionRecipe kRecipes[] =
     {7, 18, 1389}, // Fusion4.1 source acquisition
     {7, 20, 1358}, // Fusion4.1 source acquisition
     {7, 21, 1393}, // Fusion4.1 source acquisition
+    {7, 22, 1492}, // Fusion4.1 source acquisition
     {7, 23, 1356}, // Fusion4.1 source acquisition
     {7, 25, 1158}, // FumeShroom + Magnetshroom -> MagnetFume
     {7, 26, 1369}, // Fusion4.1 source acquisition
@@ -463,6 +464,7 @@ const FusionRecipe kRecipes[] =
     {22, 3, 1255}, // Fusion4.1 source acquisition
     {22, 4, 1426}, // Fusion4.1 source acquisition
     {22, 5, 1486}, // Fusion4.1 source acquisition
+    {22, 7, 1492}, // Fusion4.1 source acquisition
     {22, 8, 1176}, // Blower + HypnoShroom -> HypnoBlover
     {22, 9, 1273}, // Fusion4.1 source acquisition
     {22, 10, 1276}, // Fusion4.1 source acquisition
