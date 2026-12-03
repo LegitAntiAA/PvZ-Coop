@@ -26,7 +26,9 @@ bool CornFume41Shoot(Plant*p)
   if(!GetNativeSourcePlantNodePoint(p,"FumeShroom_head/Shoot",x,y)||!QueryNativeSourceZombieColliderPosition41(z,tx,ty)||
      !QueryNativeSourceZombieKinematics41(z,vx,vy)||!GetNativeSourceAttackDamage41(p,raw))return false;
   FusionLobberLaunch launch;if(!TryMakeFusionLobberVelocityLaunch({x,y},{tx,ty},{vx,vy},1.5,nullptr,launch,GetNativeFusionPixelsY(key.board)))return false;
-  if(!EmitNativeSource41CapturedLobberChild(key.board,z->mRow,y,launch,55,raw,1346,p))return false;
+  float shadowX=0,shadowY=0;if(!p->GetShadowCenter(shadowX,shadowY))return false;
+  const float baseline=shadowY+float(key.board->GridToPixelY(p->mPlantCol,z->mRow)-key.board->GridToPixelY(p->mPlantCol,p->mRow));
+  if(!EmitNativeSource41CapturedLobberChild(key.board,z->mRow,baseline,launch,55,raw,1346,p))return false;
  }
  p=ResolveNativeAttributePlant41(key);if(!p)return true;
  LawnNet::NetPlaySourceSound284(key.app,106,.5f,1.f);
@@ -40,6 +42,7 @@ bool CornFume41Event(Plant*p,FusionSourceGraph313Event event,int32_t)
 {return event==FusionSourceGraph313Event::PlantAnimShoot41&&CornFume41Shoot(p);}
 bool CornFume41Initialize(Plant*p)
 {
+ if(GetNativePlantData(p)->kind==991)return InitializeNativeSourceMagma991_41(p);
  (void)RandRangeFloat(.9f,1.1f);auto*d=GetNativePlantData(p);float x=0,y=0;
  if(!GetNativeSourcePlantNodePoint(p,"FumeShroom_head/Shoot",x,y)||!EnsureNativeProjectileVisuals(p->mBoard,55)||!LawnNet::NetSourceSound284Ready(p->mApp,106))return false;
  d->sourceAttribute41={};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;
@@ -48,11 +51,12 @@ bool CornFume41Initialize(Plant*p)
  p->mState=STATE_READY;p->mStateCountdown=p->mDoSpecialCountdown=p->mLaunchCounter=p->mShootingCounter=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
 }
 bool CornFume41Update(Plant*p)
-{NativePlant41Key key;if(TryBindNativePlant41(p,key)&&!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished)
+{if(GetNativePlantData(p)->kind==991)return UpdateNativeSourceMagma991_41(p);NativePlant41Key key;if(TryBindNativePlant41(p,key)&&!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished)
  (void)AdvanceNativeSourcePlantGraph41(key,SourceCornFume41Graph::profile,.01f,false,CornFume41Event);return true;}
 }
 bool ActivateNativeSourceCornFume41(Plant*p)
 {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==991)return ActivateNativeSourceMagma991_41(p);
  const auto*d=GetNativePlantData(p);NativePlant41Key key;
  if(!d||!SourceCornFume41Kind(d->kind)||!FusionUsesSource41Plant(d->kind)||!TryBindNativePlant41(p,key)||p->mDead||p->mNetGhost||
     key.app->NetIsClient()||!NativeSourceDamage41WorldSupported(key.board)||!d->sourceAttack41.timeline.ready)return false;

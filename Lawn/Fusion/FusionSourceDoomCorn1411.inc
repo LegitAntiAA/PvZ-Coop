@@ -73,8 +73,13 @@ Projectile* DoomCorn1411Shoot2_41(Plant*p)
  return original.Get();
 }
 }
+Projectile* EmitNativeSourceThrowerBase940_41(Plant*p)
+{return p&&GetNativePlantData(p)&&GetNativePlantData(p)->kind==940?Thrower41One(p,p->mRow,0,false,0,true):nullptr;}
+Zombie* FindNativeSourceSpring940Target41(Plant*p)
+{return p&&GetNativePlantData(p)&&GetNativePlantData(p)->kind==940?Thrower8Enemy41(p,p->mRow):nullptr;}
 Projectile* PublicShootNativeSourceThrower41(Plant*p)
 {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==940&&FusionUsesSource41Plant(940))return PublicShootNativeSourceSpring940_41(p);
  if(!Thrower41PublicOwner(p))return nullptr;auto*d=GetNativePlantData(p);
  if(d->kind==1433||d->kind==1434||d->kind==1439)return PublicThreeThrower41(p);
  if(d->kind==1491){auto&count=d->sourceAttributeCount41;count=GeneratedLobber41Signed(uint32_t(count)+1U);

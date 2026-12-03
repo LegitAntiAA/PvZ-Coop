@@ -27,6 +27,8 @@
 #include "FusionLobberRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeLobber.h"
+#include "FusionNativeSpring940_41.h"
+#include "FusionNativePotMove41.h"
 #include "FusionSourceGarg41Rules.h"
 #include "FusionNativeGeneratedKernel41.h"
 #include "FusionNativeGeneratedLobber41.h"

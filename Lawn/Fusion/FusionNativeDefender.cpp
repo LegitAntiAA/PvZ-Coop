@@ -242,10 +242,10 @@ bool NativeSource41PotRaisesPlant(const Plant* p)
  return data&&FusionUsesSource41Plant(data->kind)&&profile&&profile->family==FusionDefenderFamily::Pot;
 }
 bool NativeSource41PotBlocksCrush(const Plant* p)
-{const auto* profile=Profile(p);return IsNativeSource41Defender(p)&&profile&&profile->family==FusionDefenderFamily::Pot&&p->mStateCountdown>0;}
+{const auto*d=GetNativePlantData(p);if(d&&d->kind==1372&&FusionUsesSource41Plant(1372))return d->sourceAttribute41.remaining>0;const auto* profile=Profile(p);return IsNativeSource41Defender(p)&&profile&&profile->family==FusionDefenderFamily::Pot&&p->mStateCountdown>0;}
 void NativeSource41DefenderTryDisabled(Plant* p)
 {const auto* profile=Profile(p);if(Host(p)&&IsNativeSource41Defender(p)&&profile&&profile->family==FusionDefenderFamily::Pot)
- {p->mStateCountdown=0;GetNativePlantData(p)->sourceAbilityCooldown41=0;}}
+ {p->mStateCountdown=0;auto*d=GetNativePlantData(p);d->sourceAbilityCooldown41=0;if(d->kind==1372)d->sourceAttribute41.remaining=0;}}
 void MaintainNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p)||!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p))return;

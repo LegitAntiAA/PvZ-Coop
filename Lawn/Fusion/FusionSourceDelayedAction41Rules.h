@@ -1,10 +1,14 @@
 #pragma once
 #include <cmath>
 #include <cstdint>
+#include <vector>
+#include <algorithm>
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativePoison.h"
 namespace LawnFusion {
 // Host Board owns actual async continuations. Full generations or captured
 // scalars replace managed references; no raw actor pointer survives a callback.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19,HugeNutMultiplier997_41=20,IceMineAsync41=21,SunPuff209Efficiency41=22,UltimateChomper903Wave41=23,FumeChomper1458Attack41=24,KelpMineInvoke1232_41=25};
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19,HugeNutMultiplier997_41=20,IceMineAsync41=21,SunPuff209Efficiency41=22,UltimateChomper903Wave41=23,FumeChomper1458Attack41=24,KelpMineInvoke1232_41=25,CornFume991Spring41=26};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -20,9 +24,19 @@ struct SourceDelayedAction41 {
     float capturedX=0;
     int32_t capturedReport=-1;
     float capturedY=0;
+    std::vector<NativePlant41Key> cornSprings991; // Actual captured Get3x3.Where940 list; HOST only.
+    std::vector<NativePoisonRecipient41> cornTargets991; // Same original GetZombies list across the await.
 };
 inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
+    if(action.kind==SourceDelayedAction41Kind::CornFume991Spring41)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=1.5f&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&action.lifetimeSerial&&action.capturedReport==991&&
+        !action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.index&&!action.ordinal&&!action.capturedX&&!action.capturedY&&
+        action.cornSprings991.size()<=65535&&action.cornTargets991.size()<=65535&&
+        std::all_of(action.cornSprings991.begin(),action.cornSprings991.end(),[&](const auto&r){return r.fullUid&&r.instanceToken&&r.kind==940&&r.epoch==action.epoch&&r.lifetimeSerial==action.lifetimeSerial;})&&
+        std::all_of(action.cornTargets991.begin(),action.cornTargets991.end(),[&](const auto&r){return r.localUID&&r.instanceToken&&r.netId&&r.epoch==action.epoch&&r.lifetimeSerial==action.lifetimeSerial;});
+    if(!action.cornSprings991.empty()||!action.cornTargets991.empty())return false;
+
     if(action.kind==SourceDelayedAction41Kind::KelpMineInvoke1232_41)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=1&&action.index<=1&&action.lifetimeSerial&&action.capturedReport==1232&&
         action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.ordinal&&!action.capturedX&&!action.capturedY;

@@ -491,6 +491,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&SourceCornFume41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)){
         (void)ActivateNativeSourceCornFume41(p); // Own TakeDamage calls virtual OnClicked(null) before explicit Plant.TakeDamage.
     }
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==1372&&FusionUsesSource41Plant(1372)&&d->sourceAttribute41.remaining>0)return true; // Actual inherited Pot.TakeDamage.
     if(!sourceNutDamageBaseDepth41&&NativeSourcePuffChomper1459Started41(p))return true; // Own TakeDamage615CD0 after permanent startJump.
     if(!sourceNutDamageBaseDepth41&&NativeSourceUltimateCactusStopped41(p))return true;
     if(!sourceNutDamageBaseDepth41&&NativeSourceShield43Guarding41(p))damage=SourceShield43IncomingDamage41(damage);

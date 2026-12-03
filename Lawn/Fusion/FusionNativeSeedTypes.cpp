@@ -69,6 +69,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
+    if(kind==1372&&FusionUsesSource41Plant(kind))return SEED_FLOWERPOT;
     if(kind==1237&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
     if(kind==1377&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
     if(FusionUsesSource41Plant(kind)&&SourceDoomShooter41MainKind(kind))return kind==1440?SEED_THREEPEATER:SEED_PEASHOOTER;

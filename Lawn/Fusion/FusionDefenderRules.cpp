@@ -60,6 +60,7 @@ constexpr FusionDefenderProfile profiles[] = {
 // Only this reviewed source4.1 cohort uses these profiles; legacy IDs retain
 // their existing table, public iteration indices and damage behavior.
 constexpr FusionDefenderProfile source41Profiles[] = {
+    {1372,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {226,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,1500,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1205,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,200,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {967,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,350,9000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},

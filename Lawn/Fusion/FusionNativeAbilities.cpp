@@ -3,6 +3,7 @@
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeFumeChomper1458_41.h"
 #include "FusionNativeCaltropKelp1237_41.h"
+#include "FusionNativeCaltropPot1372_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateChomper41.h"
 #include "FusionNativeUltimateMelon964_41.h"
@@ -118,6 +119,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateCannon915_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCannon915_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceCaltropPot1372_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropPot1372_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropKelp1237_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropKelp1237_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCabbageCaltrop1417_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCabbageCaltrop1417_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePuffChomper1459_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePuffChomper1459_41(plant))plant->Die(255);return;}
@@ -370,6 +372,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
+    if(UpdateNativeSourceCaltropPot1372_41(plant))return;
     if(UpdateNativeSourceCaltropKelp1237_41(plant))return;
     if(UpdateNativeSourceCabbageCaltrop1417_41(plant))return;
     if(UpdateNativeSourcePuffChomper1459_41(plant))return;
@@ -393,7 +396,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.
-    if(const auto*d=GetNativePlantData(plant);d&&(SourceCornFume41Kind(d->kind)||d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||d->kind==4000||d->kind==4001||d->kind==1401||d->kind==983||d->kind==1364||d->kind==1173||d->kind==1198||d->kind==1303||d->kind==250||d->kind==1043||d->kind==1353||d->kind==1426||SourceGrave41Kind(d->kind)||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
+    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==940||SourceCornFume41Kind(d->kind)||d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||d->kind==4000||d->kind==4001||d->kind==1401||d->kind==983||d->kind==1364||d->kind==1173||d->kind==1198||d->kind==1303||d->kind==250||d->kind==1043||d->kind==1353||d->kind==1426||SourceGrave41Kind(d->kind)||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

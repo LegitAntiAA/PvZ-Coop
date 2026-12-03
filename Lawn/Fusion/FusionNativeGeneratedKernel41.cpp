@@ -11,6 +11,7 @@
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeButter.h"
+#include "FusionNativePoison.h"
 #include "FusionNativeAction266.h"
 #include "FusionNativeEffects269.h"
 #include <limits>
@@ -55,7 +56,7 @@ struct KernelFacade41 {
  int FrozenDamage()const{auto* z=Z();const int64_t raw=int64_t(damage)*(z&&z->mIceTrapCounter>0?4:1);return raw>=0&&raw<=(std::numeric_limits<int>::max)()?int(raw):-1;}
  void SourceFixedSound(int sound){if(LiveFullUid())LawnNet::NetPlaySourceSound284(app,uint16_t(sound),.5f,1.f);}
  void SourceEffect(int source){if(SameBoard()&&!app->NetIsClient())(void)SpawnNativeSourceEffect269(board,uint16_t(source),effectX,effectY,effectOrder,true);}
- void Butter(int ticks,bool visible){if(LiveFullUid())if(auto* z=Z())(void)ApplyNativeFusionButter(z,ticks,visible);}
+ void Butter(int ticks,bool visible){if(SameBoard()&&!app->NetIsClient())if(auto*z=Z(true)){NativePoisonRecipient41 ref;if(CaptureNativePoisonRecipient41(z,ref))(void)ApplyNativeSourceButterAllocated41(ref,ticks,visible);}}
  void FreezeLevel(int level){if(LiveFullUid())if(auto* z=Z())(void)AddNativeColdLevel(z,level,0);}
  void SetFreeze(int ticks,int level){if(LiveFullUid())if(auto* z=Z())(void)ApplyNativeColdFreeze(z,ticks,level);}
  void Jalaed(){if(LiveFullUid())if(auto* z=Z())ApplyNativeAction266Jalaed(z,true);}

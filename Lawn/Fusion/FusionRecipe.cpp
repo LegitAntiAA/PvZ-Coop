@@ -566,6 +566,7 @@ const FusionRecipe kRecipes[] =
     {27, 11, 1454}, // Fusion4.1 source acquisition
     {27, 14, 1442}, // Fusion4.1 source acquisition
     {27, 16, 1474}, // Fusion4.1 source acquisition
+    {27, 17, 1372}, // Fusion4.1 source acquisition
     {27, 19, 1460}, // Fusion4.1 source acquisition
     {27, 20, 1195}, // Fusion4.1 source acquisition
     {27, 22, 1437}, // Fusion4.1 source acquisition
@@ -755,6 +756,7 @@ const FusionRecipe kRecipes[] =
     {937, 10, 975}, // Fusion4.1 source acquisition
     {938, 8, 928}, // Fusion4.1 source acquisition
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
+    {940, 28, 991}, // Fusion4.1 source acquisition
     {944, 1, 974}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
     {952, 32, 914}, // Fusion4.1 source acquisition
@@ -777,6 +779,7 @@ const FusionRecipe kRecipes[] =
     {987, 1, 988}, // Fusion4.1 source acquisition
     {988, 10, 987}, // Fusion4.1 source acquisition
     {989, 20, 984}, // Fusion4.1 source acquisition
+    {991, 32, 940}, // Fusion4.1 source acquisition
     {992, 11, 995}, // Fusion4.1 source acquisition
     {995, 10, 992}, // Fusion4.1 source acquisition
     {999, 22, 5000}, // Fusion4.1 source acquisition
@@ -935,12 +938,14 @@ const FusionRecipe kRecipes[] =
     {1144, 29, 1148}, // GoldUmbrella + Garlic -> SuperUmbrella
     {1146, 30, 1148}, // GoldGarlic + Umbrellaleaf -> SuperUmbrella
     {1148, 1128, 916}, // SuperUmbrella + CabbageUmbrella -> EmeraldUmbrella
+    {1149, 1160, 940}, // Fusion4.1 source acquisition
     {1150, 1055, 932}, // GoldMagnet + ThreeTorch -> GoldThreeTorch
     {1153, 0, 1065}, // SplitPuff + Peashooter -> GatlingPuff
     {1153, 1034, 908}, // SplitPuff + SnowPeaShooter -> SnowGatlingPuff
     {1157, 1026, 924}, // HypnoMagnet + SuperHypno -> UltimateHypno
     {1158, 224, 1159}, // Fusion4.1 source acquisition
     {1159, 225, 1160}, // Fusion4.1 source acquisition
+    {1160, 1149, 940}, // Fusion4.1 source acquisition
     {1161, 1173, 927}, // BigGatling + ObsidianJalapeno -> UltimateBigGatling
     {1168, 0, 1109}, // SuperGatling + Peashooter -> SniperPea
     {1168, 2, 1331}, // Fusion4.1 source acquisition

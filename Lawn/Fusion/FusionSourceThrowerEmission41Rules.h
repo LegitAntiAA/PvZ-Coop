@@ -7,6 +7,7 @@ struct SourceThrowerEmission41Profile {uint16_t kind,primary,secondary;float fli
 inline constexpr SourceThrowerEmission41Profile sourceThrowerEmission41Profiles[]={
  {914,72,0,1.5f,"Shoot",true},
  {952,159,0,1.5f,"main/basket/zidan",true},
+ {940,111,0,1.5f,"Shoot",true},
  {1496,264,0,1.5f,"Body/PeaHead/Mouth/Shoot",true},
  {1499,266,0,1.5f,"Body/PeaHead/Mouth/Shoot",false},
  {26,52,0,1.5f,"Shoot",false},

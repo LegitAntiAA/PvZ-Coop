@@ -29,14 +29,14 @@ inline bool SourceCornPot41Kind(uint16_t k)
 inline bool SourceMelonPot41Kind(uint16_t k)
 {
  switch(k){case 914:case 952:case 32:case 1496:case 1500:case 957:case 1116:case 1119:case 1121:case 1124:case 1126:case 1141:case 1142:
- case 1149:case 1196:case 1314:case 1315:case 1316:case 1343:case 1408:case 1433:return true;
+ case 1149:case 940:case 1196:case 1314:case 1315:case 1316:case 1343:case 1408:case 1433:return true;
  default:return false;}
 }
 inline bool SourcePotPlainLobber41Kind(uint16_t k)
 {return SourceCabbagePot41Kind(k)&&k!=914&&k!=952&&k!=1375&&k!=1378&&k!=1439&&k!=1491&&k!=1499;}
 inline bool SourcePotMovedBase41Kind(uint16_t k)
 {
- switch(k){case 1460:case 936:case 978:case 27:case 1112:case 1114:case 1125:case 1130:case 1133:case 1136:case 1137:
+ switch(k){case 1372:case 1460:case 936:case 978:case 27:case 1112:case 1114:case 1125:case 1130:case 1133:case 1136:case 1137:
  case 1184:case 1243:case 1287:case 1311:case 1357:case 1380:case 1404:case 1405:case 1437:
  case 1442:case 1454:case 1474:case 1493:case 5005:return true;default:return false;}
 }

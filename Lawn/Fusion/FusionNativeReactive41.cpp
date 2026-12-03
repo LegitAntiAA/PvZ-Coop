@@ -1,5 +1,7 @@
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeCornFume41.h"
+#include "FusionNativeSpring940_41.h"
+#include "FusionNativePotMove41.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionPlantDamage41Rules.h"
 #include "FusionNativeKinematics41.h"
@@ -132,7 +134,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceCornFume41Kind(d->kind)||d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==940||SourceCornFume41Kind(d->kind)||d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -507,6 +509,8 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceObsidianJalapeno1173_41.inc"
 #include "FusionSourceJalaStar1198_41.inc"
 #include "FusionSourceCornFume41.inc"
+#include "FusionSourceSpring940_41.inc"
+#include "FusionSourceMagma991_41.inc"
 #include "FusionSourceDoomSea1303_41.inc"
 #include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceCoffee211_41.inc"
@@ -519,6 +523,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 bool InitializeNativeReactive41(Plant* p) {
  if(!Owned(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)){p->Die(255);return true;}
+ if(GetNativePlantData(p)->kind==940)return InitializeNativeSourceSpring940_41(p);
  if(!InitializeNativeSourceAttack41(p,GetNativePlantData(p)->kind==1007?SourcePlantAttack41Policy::PlainPlant:SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
  if(SourceCornFume41Kind(d->kind))return CornFume41Initialize(p);
@@ -595,6 +600,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==940)return UpdateNativeSourceSpring940_41(p);
  if(SourceCornFume41Kind(d->kind))return CornFume41Update(p);
  if(d->kind==1369)return UpdateNativeSourceCabbageFume1369_41(p);
  if(SourceGrave41Kind(d->kind))return Grave41Update(p);
@@ -662,6 +668,7 @@ bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elap
  elapsed=p->mState==STATE_POTATO_RISING?d->shootSeconds:d->idleSeconds;return true;
 }
 void NativeReactive41Removing(Plant* p,int reason) {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==991)RemoveNativeSourceMagma991Tasks41(p);
  const auto* d=GetNativePlantData(p);
  if(!p||!d||!FusionUsesSource41Plant(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
  if(d->kind==1198){JalaStar1198Death41(p);return;}

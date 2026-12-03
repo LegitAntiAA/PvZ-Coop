@@ -237,7 +237,7 @@ struct LobberOps41 {
  void Cold(int amount){if(Playing())if(auto* z=Z(true))AddNativeColdLevel(z,amount);}
  void PoisonAdd(){if(Playing())if(auto* z=Z(true))(void)AddNativePoisonLevel41(z);}
  void PoisonSet(){if(Playing())if(auto* z=Z(true))(void)SetNativePoison41(z,10.f);}
- void Butter(float seconds,bool sprite){if(Playing())if(auto* z=Z(true))ApplyNativeFusionButter(z,int(seconds*100),sprite);}
+ void Butter(float seconds,bool sprite){if(Playing())if(auto*z=Z(true)){if(kind==221){NativePoisonRecipient41 ref;if(CaptureNativePoisonRecipient41(z,ref))(void)ApplyNativeSourceButterAllocated41(ref,int(seconds*100),sprite);}else ApplyNativeFusionButter(z,int(seconds*100),sprite);}}
  void Jala(){if(Playing())if(auto* z=Z(true))ApplyNativeAction266Jalaed(z,true);}
  void Money(uint16_t item){if(Playing())(void)EmitNativeMoneyItem(board,x,y,item);}
  void HalfBounce(){if(auto* p=P();p&&p->mVelZ>0&&(kind==70||prior<3)){p->mVelX*=.5f;p->mVelZ*= -.5f;}}
@@ -376,8 +376,9 @@ struct LobberOps41 {
  }
  void JalaRow()
  {
-  if(!Playing())return;const int plantsRow=hasTarget?targetRow:row;
+  if(!Playing())return;int plantsRow=hasTarget?targetRow:row;
   if(!ApplyNativeSourceJala41(board,row,base,report)||!Playing())return;
+  if(kind==221&&hasTarget){auto*retained=Z(true);if(!retained)return;plantsRow=retained->mRow;}
   struct PlantRef {uint32_t uid,token;uint16_t id;};std::vector<PlantRef> plants;Plant*q=nullptr;
   while(board->IteratePlants(q)){const auto*d=GetNativePlantData(q);if(!q->mDead&&q->mIsOnBoard&&q->mRow==plantsRow&&d)plants.push_back({board->mPlants.DataArrayGetID(q),d->instanceToken,q->mNetId});}
   for(const auto&r:plants){if(!Playing())return;q=board->mPlants.DataArrayTryToGet(r.uid);const auto*d=GetNativePlantData(q);

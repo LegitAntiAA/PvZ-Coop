@@ -20,8 +20,8 @@ bool Thrower8Target41(Plant*p,Zombie*z,int row,float px,float vision)
 {
  const auto*d=GetNativeSourceZombieData(z);if(!z||!d||z->mDead||z->mNetGhost||z->mMindControlled||d->beforeDying||
   !FusionSource41ThrowerStatusAllowed(GetNativeFusionZombieStatus(z))||(z->mRow!=row&&!FusionSource41ThrowerBossKind(d->kind)))return false;
- float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y)||x<=px||x>=vision)return false;
- if(GetNativePlantData(p)->kind==1196&&x>=px+7.f*kFusionBasePixelsX)return false; // Actual MelonFume.CheckRange, PECE5C=7.
+ float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y)||x<=px||((GetNativePlantData(p)->kind!=1196&&GetNativePlantData(p)->kind!=940)&&x>=vision))return false;
+ if((GetNativePlantData(p)->kind==1196||GetNativePlantData(p)->kind==940)&&x>=px+7.f*kFusionBasePixelsX)return false; // Actual MelonFume.CheckRange, PECE5C=7.
  const auto*c=GetNativeContext(p->mBoard);std::array<MiasmaPoint41,8> polygon{};uint8_t count=0;bool enabled=false;
  return c&&c->zombieVisuals&&c->zombieVisuals->MiasmaRootCollider41(z,polygon,count,enabled,true)&&enabled;
 }
@@ -105,14 +105,15 @@ Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,
  FusionLobberLaunch launch;if(!TryMakeFusionLobberVelocityLaunch({mx,my},target,velocity,profile->flight,box,launch,GetNativeFusionPixelsY(p->mBoard)))return nullptr;
  int damage=0;if(!GetNativeSourceAttackDamage41(p,damage))return nullptr;
  if(alternate){if(damage>(std::numeric_limits<int>::max)()-20)return nullptr;damage+=20;}
- if(d->kind==1196){const float extra=float(damage/2)*d->sourceMelonFumeTimer41;
+ if(d->kind==1196||d->kind==940){const float extra=float(damage/2)*d->sourceMelonFumeTimer41;
   if(!std::isfinite(extra)||extra<0||double(extra)>(std::numeric_limits<int>::max)()-damage)return nullptr;damage+=int(extra);}
- const bool enhanced=!alternate&&profile->melonPot&&GetNativeDefenderPotKind(p)==1125;
+ const bool enhanced=!alternate&&profile->melonPot&&(d->kind==940?GetNativeSourceMelonSputter41(p):GetNativeDefenderPotKind(p)==1125);
  const int capacity=kind==200?(std::clamp)(p->mBoard->mSunMoney/200+1,2,6):kind==260?1:0;
  const uint8_t variant=0; // Source71 stores its actual p separately from appearance variants.
  if(waterCharged){--GetNativePlantData(p)->sourceAttributeCount41;AddNativeSourceStarMissionCount41(p->mBoard,65);} // Actual WaterAloes.GetBulletType.
- auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,variant,true,d->kind,p,.4f,false,status,capacity);
+ auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,variant,true,d->kind,p,.4f,false,status,capacity,nullptr,d->kind==940?d->sourceShootingLevel41:0);
  if(!q)return nullptr;
+ if(d->kind==940)q->mRotation=std::atan2(-q->mVelZ/float(GetNativeFusionPixelsY(p->mBoard)),q->mVelX/float(kFusionBasePixelsX));
  const SourceThrowerChild41Ref child(q);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
  if(relayUid)GetNativeContext(p->mBoard)->lobberPlantTargets[p->mBoard->mProjectiles.DataArrayGetID(q)]=relayUid;
  if(alternate&&d->kind==1363)GetNativePlantData(p)->batchBagCount=0; // Actual GetBulletType2 hides its butter object.
@@ -124,7 +125,7 @@ Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,
  LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);
  (void)Thrower8PumpkinMelon41(p,row,mx,my,baseline,*profile,enhanced);
  p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
- if(d->kind==1196){auto*live=GetNativePlantData(p);SourceAttributeClock41 next;
+ if(d->kind==1196||d->kind==940){auto*live=GetNativePlantData(p);SourceAttributeClock41 next;
   if(TryAssignSourceAttributeCountdown41(live->sourceAttribute41,1,next))live->sourceAttribute41=next;live->sourceMelonFumeTimer41=0;}
  if(d->kind==1126){GetNativeProjectileData(q)->sourceMelonButterP41=d->sourceButterP41;if(RandRangeInt(0,99)<42)p->mLaunchCounter=10;} // Its current native countdown receiver, not DamageOnly's neutral F32.
  return child.Get();

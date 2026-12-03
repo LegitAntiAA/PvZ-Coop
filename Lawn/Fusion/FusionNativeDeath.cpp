@@ -1,5 +1,6 @@
 #include "FusionNativeCabbageCaltrop1417_41.h"
 #include "FusionNativeCornCaltrop1337_41.h"
+#include "FusionNativeCaltropPot1372_41.h"
 #include "FusionNativeKelpMine1232_41.h"
 #include "FusionNativePotTail41.h"
 #include "FusionSourceSnowBird4001_41.h"
@@ -189,6 +190,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourceCaltropPot1372_41(plant);
     RemoveNativeSourceCornCaltrop1337_41(plant);
     RemoveNativeSourceCabbageCaltrop1417_41(plant);
     SourceSnowBird4001Removing41(plant,sourceReason);
