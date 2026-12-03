@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeKelpRemainder41.h"
 #include "Fusion/FusionNextZombie343Rules.h"
 #include "Fusion/FusionNativePortal41.h"
 #include "Fusion/FusionNativeCherryShooter.h"
@@ -5094,7 +5095,7 @@ void Zombie::UpdateLadder()
 void Zombie::UpdateZombieWalking()
 {
     if(LawnFusion::IsNativeZombie313(this))return; // Source Update/graph already consumed movement once.
-    if (LawnFusion::NativeWater268ZombieCaptured(this)) return;
+    if (LawnFusion::NativeWater268ZombieMovementHeld(this)) return;
     if (LawnFusion::UpdateNativeSourceZombieWalking(this)) return;
     if (ZombieNotWalking())
         return;
@@ -5875,7 +5876,7 @@ void Zombie::UpdatePlaying()
             RemoveButter();
         }
     }
-    if (LawnFusion::NativeWater268ZombieCaptured(this)) { StopEating(); mVelX=0; ApplyAnimRate(0); return; }
+    if (LawnFusion::NativeWater268ZombieMovementHeld(this)) { StopEating(); mVelX=0; if(!LawnFusion::IsNativeSourceKelpHolding41(this))ApplyAnimRate(0); return; }
     if (mYampolineCounter > 0)
     {
         mPosX -= mYampolineVelX;
@@ -8979,7 +8980,7 @@ void Zombie::StartMindControlled()
 //0x52FB40
 void Zombie::EatPlant(Plant* thePlant)
 {
-    if (LawnFusion::NativeWater268ZombieCaptured(this)) return;
+    if (LawnFusion::NativeWater268ZombieMovementHeld(this)) return;
     if (const auto* garlic = LawnFusion::GetNativeZombieGarlicData(this))
         if (LawnFusion::FusionGarlicPreventsEating(*garlic)) return;
     if (mZombiePhase == ZombiePhase::PHASE_DANCER_DANCING_IN)
@@ -12462,6 +12463,7 @@ void Zombie::GetShadowDrawParams(const ZombieDrawPosition& aDrawPos, ShadowDrawP
 
 void Zombie::DrawShadow(Graphics* g)
 {
+    if(LawnFusion::IsNativeSourceKelpHolding41(this))return;
     if(LawnFusion::IsNativeDayZombie273(this))
         if(const auto* state=LawnFusion::GetNativeDayZombie273(this);state&&!state->shadowEnabled)return;
     ZombieDrawPosition aDrawPos;

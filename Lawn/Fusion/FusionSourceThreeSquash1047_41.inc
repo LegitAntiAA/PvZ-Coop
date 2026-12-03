@@ -13,9 +13,10 @@ bool Enemy(Plant*p){float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))re
   if(z&&!z->mDead&&d&&(d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return true;}
  return NativeGoldMagnet269CanTrigger(p);
 }
-const char* ShootNode(Plant*p){return GetNativePlantData(p)->kind==962?"Body/ThreePeater_mouth_1":"headPos2/Shoot";}
+const char* ShootNode(Plant*p){return GetNativePlantData(p)->kind==5003?"ThreePeater_head_1":GetNativePlantData(p)->kind==962?"Body/ThreePeater_mouth_1":"headPos2/Shoot";}
 bool Muzzle(Plant*p,float&x,float&y){if(!GetNativeSourcePlantNodePoint(p,ShootNode(p),x,y))return false;x+=.1f*float(kFusionBasePixelsX);return true;}
 Projectile* Emit(Plant*p,int row,uint8_t way,float x,float y){int raw=0;if(!World(p)||!GetNativeSourceAttackDamage41(p,raw))return nullptr;
+ if(GetNativePlantData(p)->kind==5003)return CreateNativeSourceKelpBullet41(p->mBoard,row,x,y,115,raw,5003,way,p);
  if(GetNativePlantData(p)->kind==1047)return CreateHamburger243Projectile41(p,28,raw,x,y,row,way);
  if(!EnsureNativeProjectileVisuals(p->mBoard,87))return nullptr;
  NativeProjectileData shot;shot.kind=87;shot.damage=raw;
@@ -25,8 +26,8 @@ Projectile* Emit(Plant*p,int row,uint8_t way,float x,float y){int raw=0;if(!Worl
  q->mVelX=float(6*kFusionBasePixelsX*.01);q->mVelY=q->mVelZ=q->mAccZ=0;q->mRotation=q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
 }
-bool Shoot(Plant*p,Projectile*&returned){float x=0,y=0;if(!World(p)||!Muzzle(p,x,y))return false;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
- const int row=p->mRow,rows=GetNativeFusionRowCount(p->mBoard);returned=Emit(p,row,GetNativePlantData(p)->kind==962?2:0,x,y);if(!returned)return false;
+bool Shoot(Plant*p,Projectile*&returned){NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;if(key.kind==5003&&!NativeSourcePresentKelp5003BeforeShoot41(p))return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;float x=0,y=0;if(!World(p)||!Muzzle(p,x,y))return false;
+ const int row=p->mRow,rows=GetNativeFusionRowCount(p->mBoard);returned=Emit(p,row,GetNativePlantData(p)->kind==962?2:0,x,y);if(!returned)return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;
  LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);
  if(row+1<rows){p=ResolveNativeAttributePlant41(key);if(!p)return true;(void)Emit(p,row+1,2,x,y);}
  if(row>0){p=ResolveNativeAttributePlant41(key);if(!p)return true;(void)Emit(p,row-1,2,x,y);}
@@ -45,18 +46,18 @@ bool InvokeNativeSourceThreePeaterLeaf41(Plant*p,bool anim,Projectile*&returned)
  if(anim&&!DispatchNativeSourcePlantOnShoot41(p,true))return false;p=ResolveNativeAttributePlant41(key);return !p||ThreePeaterLeafNative41::Shoot(p,returned);
 }
 bool InitializeNativeSourceThreePeaterLeaf41(Plant*p){
- if(!IsNativeSourceThreePeaterLeaf41(p)||!ThreePeaterLeafNative41::World(p)||!(GetNativePlantData(p)->kind==1047?Hamburger243Effects41(p->mBoard,28):EnsureNativeProjectileVisuals(p->mBoard,87)))return false;
+ if(!IsNativeSourceThreePeaterLeaf41(p)||!ThreePeaterLeafNative41::World(p)||!(GetNativePlantData(p)->kind==1047?Hamburger243Effects41(p->mBoard,28):EnsureNativeProjectileVisuals(p->mBoard,GetNativePlantData(p)->kind==5003?115:87)))return false;
  auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;const float speed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);
- if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,3.f*RandRangeFloat(.2f,.8f)))return false;
+ if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,(GetNativePlantData(p)->kind==5003?5.f:3.f)*RandRangeFloat(.2f,.8f)))return false;
  d=GetNativePlantData(p);d->animationSpeed=speed;d->idleSeconds=0;d->shootSeconds=-1;d->batchShotCount=d->batchMode=d->batchBagCount=d->batchRageTicks=d->damageStage=d->productionTicks=d->pendingProductionTicks=0;
  auto&t=d->sourceAttack41.timeline;t={};t.ready=true;t.phase=SourceAttackPhase41::ShooterEmpty;
- p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;p->SetSleeping(false);p->mWakeUpCounter=0;return NativePlantSourceAttack41Valid(*d);
+ p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;p->SetSleeping(false);p->mWakeUpCounter=0;return NativePlantSourceAttack41Valid(*d)&&(d->kind!=5003||NativeSourcePresentKelp5003Start41(p));
 }
 bool UpdateNativeSourceThreePeaterLeaf41(Plant*p){using namespace ThreePeaterLeafNative41;
  if(!IsNativeSourceThreePeaterLeaf41(p))return false;if(!World(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  if(!StepNativeSourceAttack41(p,.01f,1.f,false))return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;auto*d=GetNativePlantData(p);
  const bool active=!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;
- if(active){if(!(p->mBoard->mMainCounter&1)){auto parent=d->sourceAttack41.parent;bool direct=false;if(!TryBeginSourceShooterFixed41(parent,.02f,true,direct))return true;d->sourceAttack41.parent=parent;
+ if(active){if(!(p->mBoard->mMainCounter&1)){if(d->kind==5003){NativeSourcePresentKelp5003Fixed41(p);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}auto parent=d->sourceAttack41.parent;bool direct=false;if(!TryBeginSourceShooterFixed41(parent,.02f,true,direct))return true;d->sourceAttack41.parent=parent;
    if(direct){Projectile*q=nullptr;(void)InvokeNativeSourceThreePeaterLeaf41(p,true,q);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}
    if(!TryFinishSourceShooterFixed41(d->sourceAttack41.parent,.02f,true))return true;}
   d->sourceAttack41.countdown-=.01f*(1.f+d->sourceAttack41.speedAdder);if(d->sourceAttack41.countdown<0){d->sourceAttack41.countdown=d->sourceAttack41.interval*RandRangeFloat(.95f,1.05f);if(Enemy(p))d->sourceAttack41.timeline.shootQueued=true;}

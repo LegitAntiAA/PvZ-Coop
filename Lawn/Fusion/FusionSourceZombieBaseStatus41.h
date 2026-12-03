@@ -28,4 +28,6 @@ inline bool SourceBaseStatus41FieldsValid(uint16_t kind,uint8_t status)
 // Exact base Zombie.ChangeStatus: status1 is absorbing; no source override exists.
 // This receiver is bounded to actual Tentacle.GrabOver's literal2 writer.
 bool ApplyNativeSourceZombieChangeStatus2_41(Zombie*);
+// Actual Tanglekelp direct theStatus=0 writer; not virtual ChangeStatus.
+bool ApplyNativeSourceZombieStatus0_41(Zombie*);
 }

@@ -1,3 +1,4 @@
+#include "FusionNativeKelpRemainder41.h"
 #include "FusionNativeFleet5_41.h"
 #include "FusionNativeRemaining6_41.h"
 #include "FusionNativeStorm339_41.h"
@@ -195,6 +196,9 @@ bool ClearDeathStatus(const Ref& r,int& reason)
 }
 bool AfterDeathEvent(const Ref& r)
 {
+ // Source Zombie.Die ISIL416..429: virtual DieEvent THEN field onDeath(this),
+ // before TravelRogue/point/global Event2 tails. The owned field is consumed once.
+ if(auto*z=r.Get())NativeSourcePresentKelp5003ZombieDeath41(z);if(!r.Get())return true;
  if(auto*z=r.Get();z&&SourceRemaining6Kind41(r.kind)&&FusionUsesSource41Zombie(r.kind))if(!NativeRemaining6Death41(z,0))return false;
  const auto* context=GetNativeContext(r.board);
  const bool first=context&&!context->sourceDeathPoints313.contains(r.uid);

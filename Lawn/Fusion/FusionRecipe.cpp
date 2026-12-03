@@ -776,6 +776,7 @@ const FusionRecipe kRecipes[] =
     {938, 8, 928}, // Fusion4.1 source acquisition
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
     {940, 28, 991}, // Fusion4.1 source acquisition
+    {941, 250, 5003}, // Fusion4.1 source acquisition
     {944, 1, 974}, // Fusion4.1 source acquisition
     {945, 28, 943}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
@@ -894,6 +895,7 @@ const FusionRecipe kRecipes[] =
     {1062, 1060, 1075}, // JalaSpike + SpikeRock -> FireSpikeRock
     {1063, 1337, 970}, // Fusion4.1 source acquisition
     {1065, 10, 908}, // GatlingPuff + IceShroom -> SnowGatlingPuff
+    {1066, 1140, 941}, // Fusion4.1 source acquisition
     {1067, 10, 1068}, // CattailPlant + IceShroom -> IceCattail
     {1067, 16, 1069}, // CattailPlant + Jalapeno -> FireCattail
     {1067, 248, 926}, // CattailPlant + Squalour -> CattailLour
@@ -1042,6 +1044,7 @@ const FusionRecipe kRecipes[] =
     {1387, 0, 1388}, // Reviewed Fusion4.1 acquisition
     {1489, 214, 1491}, // Fusion4.1 source acquisition
     {1489, 224, 1490}, // Fusion4.1 source acquisition    {5006, 31, 5007}, // Fusion4.1 source acquisition
+    {5003, 256, 941}, // Fusion4.1 source acquisition
     {5007, 8, 5006}, // Fusion4.1 source acquisition
 
 };

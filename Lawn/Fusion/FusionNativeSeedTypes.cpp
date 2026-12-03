@@ -77,6 +77,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==1173&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
+    if(kind==941&&FusionUsesSource41Plant(941))return SEED_TANGLEKELP;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
     if(SourceThreePeaterLeaf41Kind(kind)&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
     if(kind==1150&&FusionUsesSource41Plant(kind))return SEED_GOLD_MAGNET;

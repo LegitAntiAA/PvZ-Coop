@@ -325,7 +325,7 @@ bool MoveNativeDayZombie273(Zombie* z)
         if(auto* mutableState=EditNativeDayZombie273(z);mutableState&&mutableState->coachLastNativeAge41!=z->mZombieAge)
         {z->mPosX+=NativeSourceCoachPush41(z)*.02f*float(kFusionBasePixelsX);mutableState->coachLastNativeAge41=z->mZombieAge;}
     }
-    const bool moving=!z->mIsEating&&z->mZombieHeight==HEIGHT_ZOMBIE_NORMAL&&!z->mOnHighGround&&!NativeWater268ZombieCaptured(z);
+    const bool moving=!z->mIsEating&&z->mZombieHeight==HEIGHT_ZOMBIE_NORMAL&&!z->mOnHighGround&&!NativeWater268ZombieMovementHeld(z);
     if(moving&&cursor->motionValid&&curveSampled&&std::isfinite(z->mPosX+animatorDelta))z->mPosX+=float(animatorDelta);
     cursor->motion=now;cursor->motionFrameStart=body->mFrameStart;cursor->motionValid=moving;
     RecoverNativeDayLadder355(z);return true;

@@ -311,6 +311,13 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1202){io.U16(v.sourceLittleSquash1202_41.id);io.U32(v.sourceLittleSquash1202_41.token);}
     else if(v.sourceLittleSquash1202_41.id||v.sourceLittleSquash1202_41.token)io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&IsFusionSourcePuffKind(v.kind))io.U8(v.sourcePuffPlace41);else if(v.sourcePuffPlace41)io.valid=false;
+    if(SourceKelpCore41Kind(v.kind)&&FusionUsesSource41Plant(v.kind)){
+      auto&s=v.sourceKelpGrab41;auto&t=s.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);
+      io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.shootQueued);io.Bool(t.nearZombie);io.Bool(t.shotConsumed);io.Bool(t.shoot2Queued);
+      io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.events);io.F32(s.movingElapsed);io.F32(s.grabX);io.F32(s.grabY);
+      if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}
+      if(!SourceKelpGrab41Shape(s))io.valid=false;
+    }else if(!SourceKelpGrab41Fresh(v.sourceKelpGrab41))io.valid=false;
     FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,SourceSolarLunar41Kind(v.kind)||v.kind==1370||SourceSquashTail4Kind41(v.kind)||v.kind==1495||v.kind==953||v.kind==943||v.kind==940||v.kind==1417||v.kind==1458||v.kind==915||v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
@@ -1396,6 +1403,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceSniper41Kind(v.kind))
         {if(!v.sourceSniper41.ready||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.productionTicks||v.pendingProductionTicks||(v.kind==1478?(v.batchMode!=0&&v.batchMode!=25):v.batchMode!=0)||v.batchBagCount||v.batchShotCount||v.batchRageTicks||(v.shootSeconds>=0&&v.shootSeconds>FusionShooterDuration(*FindSourceSniper41Timing(v.kind),v.animationSpeed)+.02f))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1357){if(!v.sourceScaredyPot41.ready||v.productionTicks||v.pendingProductionTicks||v.batchMode||v.batchBagCount||v.batchShotCount||v.batchRageTicks||v.shootSeconds!=-1)return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceKelpCore41Kind(v.kind)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         const bool waterCapture=(FusionUsesSource41Plant(v.kind)&&SourceTangle41MainKind(v.kind))||v.kind==1175||v.kind==15||v.kind==1049||v.kind==1156||v.kind==1050||v.kind==1051||v.kind==1056||v.kind==1066;
         if(!waterCapture&&!(FusionUsesSource41Plant(v.kind)&&FindSourceThrowerEmission41(v.kind))&&(v.waterTargetId||v.waterTargetToken))return false;
         if(FusionUsesSource41Plant(v.kind)&&SourceDerivedFume41Kind(v.kind)){if(v.productionTicks||v.pendingProductionTicks||(v.kind==1395?v.batchBagCount>2:v.batchBagCount!=0)||v.batchRageTicks||v.batchShotCount||(v.kind==1193?(v.batchMode!=0&&v.batchMode!=16):(v.batchMode!=0&&v.batchMode!=25))||(v.shootSeconds>=0&&v.shootSeconds>1.01f/v.animationSpeed))return false;continue;}

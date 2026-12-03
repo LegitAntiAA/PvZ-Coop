@@ -1,3 +1,4 @@
+#include "FusionNativeKelpRemainder41.h"
 #include "FusionNativeThornsAloes1409_41.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativePotMove41.h"
@@ -29,6 +30,7 @@ std::array<uint32_t,8> Clocks(const Plant* p)
 {return {uint32_t(p->mBodyReanimID),uint32_t(p->mHeadReanimID),uint32_t(p->mHeadReanimID2),uint32_t(p->mHeadReanimID3),uint32_t(p->mBlinkReanimID),uint32_t(p->mLightReanimID),uint32_t(p->mSleepingReanimID),uint32_t(p->mSpecialReanimID)};}
 void RestoreIntervals(Plant* p)
 {
+ if(IsNativeSourceKelpCore41(p)){(void)RestoreNativeSourceKelpCoreClock41(p);return;}
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourcePotPlainLobber41Kind(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::PlainPlant){
   const auto*t=FindFusionShooterTimingProfile(d->kind);if(t){auto live=*t;live.attackIntervalSeconds=d->sourceAttack41.interval;
    int ticks=0;if(TryGetFusionShooterCycleTicks(live,1.f,ticks))p->mLaunchCounter=ticks;}return;

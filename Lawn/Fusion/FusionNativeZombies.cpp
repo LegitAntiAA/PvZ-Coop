@@ -131,7 +131,7 @@ bool SpeedFactor(Zombie* zombie,const NativeSourceZombieData& data,float& factor
     const bool valid=TryGetNativeSourceZombieStatusSpeedFactor41(zombie,data.kind,zombie->mChilledCounter>0,
         zombie->mIceTrapCounter>0,zombie->mButteredCounter>0,
         garlic && !NativeSourceDeathIgnoresGarlic313(zombie) && FusionGarlicStopsWalking(*garlic),factor);
-    if(valid)factor*=NativeSourcePortaled41(zombie)||NativeWater268ZombieCaptured(zombie)?0:GetNativeSourceKelpedSpeed41(zombie);return valid;
+    if(valid)factor*=NativeSourcePortaled41(zombie)||NativeWater268ZombieMovementHeld(zombie)?0:GetNativeSourceKelpedSpeed41(zombie);return valid;
 }
 bool WalkCurve2(const NativeSourceZombieData& data)
 {return (data.kind==120&&FusionUsesSource41Zombie(120))||(data.kind==1&&FusionUsesSource41Zombie(1))||data.kind==111||(!FusionSourcePickaxe41Kind(data.kind)&&!FusionSourceElephant41Kind(data.kind)&&!FusionSourceFootballClock41(data.kind)&&!FusionSourceIceZombie41Kind(data.kind)&&data.kind!=97&&data.kind!=98&&data.kind!=258&&data.originSpeed>kFusionZombieWalk2Threshold);}

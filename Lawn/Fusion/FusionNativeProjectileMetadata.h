@@ -697,6 +697,10 @@ inline bool NativeProjectileMetadataValidClassRaw41(const NativeProjectileData& 
         ((data.specialType==6&&data.sourceMovingWay41==3&&motion==MOTION_HOMING)||
          (data.kind==37&&data.specialType==7&&data.sourceMovingWay41==5&&motion==MOTION_STAR)||
          ((data.kind==37||data.kind==234)&&data.specialType==0&&(data.sourceMovingWay41==0||data.sourceMovingWay41==4)&&motion==MOTION_STRAIGHT));
+    if(data.sourceRevision41&&(data.kind==32||data.kind==115)&&data.damage>=0&&NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&type==PROJECTILE_PEA&&
+       ((data.sourceFromType41==-1&&!data.sourceParentId41&&!data.sourceParentToken41&&(FusionUsesSource41Plant(941)||FusionUsesSource41Plant(1066)))||
+        (data.kind==115&&data.sourceFromType41==5003&&FusionUsesSource41Plant(5003)))&&
+       ((data.sourceMovingWay41==0&&!data.specialType&&motion==MOTION_STRAIGHT)||(data.sourceMovingWay41==2&&(data.specialType==4||data.specialType==5)&&motion==MOTION_THREEPEATER)||(data.sourceMovingWay41==15&&data.specialType==255&&motion==MOTION_LOBBED)))return true;
     if(data.sourceRevision41&&(data.kind==29||data.kind==115)&&data.sourceFromType41==1377)return FusionUsesSource41Plant(1377)&&data.damage==0&&NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&type==PROJECTILE_PEA&&((data.sourceMovingWay41==8&&data.specialType==0&&motion==MOTION_LOBBED)||(data.kind==115&&data.sourceMovingWay41==15&&data.specialType==255&&motion==MOTION_LOBBED));
     if(data.sourceRevision41&&data.kind==32)return NativeNew268ProjectileExtrasClear(data)&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&data.damage>=0&&data.sourceFromType41==-1&&type==PROJECTILE_PEA&&
         ((data.specialType==0&&data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||((data.specialType==4||data.specialType==5)&&data.sourceMovingWay41==2&&motion==MOTION_THREEPEATER)||(data.specialType==255&&data.sourceMovingWay41==15&&motion==MOTION_LOBBED));

@@ -17,7 +17,9 @@ bool ApplyNativeWater268Special(Plant* plant);
 bool ExplodeNativeKelpPuff41(Plant*);
 void NativeWater268PlantRemoving(Plant* plant,int sourceReason);
 void NativeSourceTangle41Removing(Plant*);
+// Target-hidden policy for existing native holds. New actual Tangle keeps its collider.
 bool NativeWater268ZombieCaptured(const Zombie* zombie);
+bool NativeWater268ZombieMovementHeld(const Zombie* zombie);
 void NativeWater268ZombieRemoving(Zombie* zombie);
 bool GetNativeWater268VisualPose(const Plant* plant,const char*& state,float& seconds);
 bool GetNativeWater268GrabAnchor(const Plant* plant,float& x,float& y);

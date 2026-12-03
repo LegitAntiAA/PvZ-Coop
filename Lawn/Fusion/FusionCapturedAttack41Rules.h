@@ -35,6 +35,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
+    if(from==5003&&k==115)return FusionUsesSource41Plant(5003);
     if(from==1047&&k==28)return FusionUsesSource41Plant(1047);
     if(SourceUltimateMelon914Origin41(from,k)&&FusionUsesSource41Plant(uint16_t(from)))return true;
     if(from==1417&&FusionUsesSource41Plant(1417)&&((k>=61&&k<=64)||SourceUltimateMelon914Payload41(k)))return true;

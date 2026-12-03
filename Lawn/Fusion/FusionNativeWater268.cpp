@@ -1,3 +1,11 @@
+#include "FusionNativeKelpRemainder41.h"
+#include "FusionSourcePlantDamageAlias41.h"
+#include "FusionNativeSeaPot1460_41.h"
+#include "FusionNativeExtendedZombie313Bridge.h"
+#include "FusionNativeProjection313.h"
+#include "FusionNativeDroppedCards269.h"
+#include "FusionSourceZombieBaseStatus41.h"
+#include <bit>
 #include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionSourceSquashTail4Rules.h"
@@ -381,21 +389,21 @@ void KillSourceTangleCapture41(Plant*p)
     auto*d=GetNativePlantData(p);if(!d)return;auto*z=CapturedTarget(p);p->mTargetZombieID=ZOMBIEID_NULL;d->waterTargetId=0;d->waterTargetToken=0;
     if(z&&!z->mDead)(void)RetireNativeSourceZombie313(z,2);
 }
-void SourceTangleArea41(Plant*p,float radius,int raw,int type,bool sameRow,bool mineBreak)
+void SourceTangleArea41(Plant*p,float radius,int raw,int type,bool sameRow,bool mineBreak,bool fix=false)
 {
     if(raw<0||!NativeSourceDamage41WorldSupported(p->mBoard))return;
     float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;auto*b=p->mBoard;auto*app=p->mApp;
     const auto serial=GetNativeContextLifetimeSerial41(b),epoch=uint64_t(GetNativeContext(b)->epoch);const int row=p->mRow,report=GetNativePlantData(p)->kind;
     std::vector<uint32_t> victims;Zombie*z=nullptr;while(b->IterateZombies(z)){
         const auto*d=GetNativeSourceZombieData(z);if(z->mDead||!d||z->mMindControlled||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||std::abs(z->mRow-row)>(sameRow?0:1))continue;
-        std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touch=false;if(!QueryNativeMiasmaRootCollider41(z,points,count,active)||!active)continue;
+        std::array<MiasmaPoint41,8> points;uint8_t count=0;bool active=false,touch=false;if(!(fix?QueryNativeSourceRawRootCollider41(z,points,count,active):QueryNativeMiasmaRootCollider41(z,points,count,active))||!active)continue;
         for(uint8_t i=0;i<count;++i)points[i]={(points[i].x-x)/float(kFusionBasePixelsX),(points[i].y-y)/float(GetNativeFusionPixelsY(b))};
         if(!TryMiasmaCirclePolygon41(0,0,radius,{points.data(),count},touch)||!touch)continue;
         const int status=GetNativeFusionZombieStatus(z);if(mineBreak&&(status==7||status==16||status==21))break;
-        if(!CanApplyNativeSourceTypedDamage41(z,type,raw,report,false))return;victims.push_back(b->mZombies.DataArrayGetID(z));
+        if(!CanApplyNativeSourceTypedDamage41(z,type,raw,report,fix))return;victims.push_back(b->mZombies.DataArrayGetID(z));
     }
     for(auto uid:victims){const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;if(!c||c->epoch!=epoch)return;
-        if(auto*q=b->mZombies.DataArrayTryToGet(uid);q&&!q->mDead)(void)ApplyNativeSourceTypedDamage41(q,type,raw,report,false);}
+        if(auto*q=b->mZombies.DataArrayTryToGet(uid);q&&!q->mDead)(void)ApplyNativeSourceTypedDamage41(q,type,raw,report,fix);}
 }
 void SourceTangleDeath41(Plant*p)
 {
@@ -406,6 +414,11 @@ void SourceTangleDeath41(Plant*p)
         const float land=b->StageHasRoof()?GetNativeFusionRoofRowY350(b,x,p->mRow):float(b->GridToPixelY(0,p->mRow));const float y=land+50-float(.5*GetNativeFusionPixelsY(b));
         (void)ApplyNativeSourceDoom41(b,x,y,p->mPlantCol,p->mRow,false,false,raw,1414);}
 }
+
+}
+#include "FusionSourceKelpRemainder41.inc"
+#include "FusionSourcePresentKelp5003_41.inc"
+namespace {
 
 bool Capture(Plant* p)
 {
@@ -486,7 +499,7 @@ Projectile* Emit(Plant* p,uint16_t kind,int row,uint8_t way,float x,float y,floa
 }
 void Crash(Plant* p)
 {
-    if(SourceTangle41Plant(p)){SourceTangleArea41(p,1,600,1,true,false);return;}
+    if(SourceTangle41Plant(p)){SourceTangleArea41(p,1,600,14,true,false,true);return;}
     float x=0,y=0;if(!p->GetShadowCenter(x,y))return;std::vector<ZombieID> targets;Zombie* z=nullptr;
     while(p->mBoard->IterateZombies(z))
         if(z!=CapturedTarget(p)&&!z->mDead&&z->mBodyHealth>0&&!z->mMindControlled&&z->mRow==p->mRow&&!z->IsFlying()&&
@@ -583,11 +596,12 @@ Projectile* SpawnNativeSourceCactus41(Plant* p,float x,float y,int raw,bool high
  return SpawnSourceTrack41(p,d->kind==1427?234:37,p->mRow,raw,x,y,0,high?4:0);
 }
 bool IsNativeWater268ImplementedKind(uint16_t k)
-{return !(FusionUsesSource41Plant(k)&&SourceShooterGrowth3_41Kind(k))&&!((k==1083||k==1085)&&FusionUsesSource41Plant(k))&&((k==1377&&FusionUsesSource41Plant(k))||KelpImplemented(k)||IsFusionWater268HomingPlant(k)||Sea(k)||k==1085);}
+{if(FusionUsesSource41Plant(k)&&SourceKelpCore41Kind(k))return true;return !(FusionUsesSource41Plant(k)&&SourceShooterGrowth3_41Kind(k))&&!((k==1083||k==1085)&&FusionUsesSource41Plant(k))&&((k==1377&&FusionUsesSource41Plant(k))||KelpImplemented(k)||IsFusionWater268HomingPlant(k)||Sea(k)||k==1085);}
 const FusionShooterTimingProfile* GetNativeWater268Timing(const Plant* p)
-{if(!Current(p))return nullptr;const auto* d=GetNativePlantData(p);if(FusionUsesSource41Plant(d->kind)&&SourceShooterGrowth3_41Kind(d->kind))return nullptr;return FindFusionWater268Timing(d->kind,Sea(d->kind)&&d->batchBagCount>0,d->batchMode==1);}
+{if(!Current(p)||IsNativeSourceKelpCore41(p))return nullptr;const auto* d=GetNativePlantData(p);if(FusionUsesSource41Plant(d->kind)&&SourceShooterGrowth3_41Kind(d->kind))return nullptr;return FindFusionWater268Timing(d->kind,Sea(d->kind)&&d->batchBagCount>0,d->batchMode==1);}
 bool InitializeNativeWater268Plant(Plant* p)
 {
+    if(IsNativeSourceKelpCore41(p))return InitializeNativeSourceKelpCore41(p);
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     if(!Host(p))return true;auto* d=GetNativePlantData(p);const auto* stats=FusionFindPlant(d->kind);
     if(!stats||!stats->hasStats)return false;
@@ -611,6 +625,7 @@ bool InitializeNativeWater268Plant(Plant* p)
 }
 bool UpdateNativeWater268Plant(Plant* p)
 {
+    if(IsNativeSourceKelpCore41(p))return UpdateNativeSourceKelpCore41(p);
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     if(!Host(p)||p->mSquished||(FusionUsesSource41Plant(GetNativePlantData(p)->kind)&&(GetNativePlantData(p)->kind==1051||GetNativePlantData(p)->kind==1066)&&NativePlantDisabled363(p)))return true;auto* d=GetNativePlantData(p);
     if(d->kind==1377&&FusionUsesSource41Plant(1377)){
@@ -677,6 +692,7 @@ bool UpdateNativeWater268Plant(Plant* p)
 }
 bool UpdateNativeWater268Phase(Plant* p)
 {
+    if(IsNativeSourceKelpCore41(p))return true;
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     if(!Host(p))return true;auto* d=GetNativePlantData(p);
     if(d->kind==1377&&FusionUsesSource41Plant(1377)){d->idleSeconds+=.01f;if(d->batchMode)d->shootSeconds=(68-p->mShootingCounter)*.01f;return true;}
@@ -715,6 +731,7 @@ bool ExplodeNativeKelpPuff41(Plant* p)
 }
 bool DispatchNativeWater268Events(Plant* p)
 {
+    if(IsNativeSourceKelpCore41(p))return true;
     if(!Current(p))return false;auto* pd=GetNativePlantData(p);
     if(pd->kind==1377&&FusionUsesSource41Plant(1377)){if(pd->batchMode&&p->mShootingCounter==0)ExplodeNativeKelpPuff41(p);return true;}
     if(pd->kind==1050)
@@ -773,12 +790,13 @@ bool DispatchNativeWater268Events(Plant* p)
 }
 void NativeWater268ZombieRemoving(Zombie* z)
 {
+    if(z&&z->mBoard)if(auto*c=GetNativeContext(z->mBoard)){const auto uid=z->mBoard->mZombies.DataArrayGetID(z);c->sourcePresentKelpDeaths41.erase(uid);c->sourceKelpTransformParents41.erase(uid);}
     if(!z||!z->mBoard||!IsNativeFusionBoard(z->mBoard)||z->mApp->NetIsClient())return;
     Plant* p=nullptr;
     while(z->mBoard->IteratePlants(p))
     {
         auto* d=GetNativePlantData(p);
-        if(!p->mDead&&d&&KelpImplemented(d->kind)&&d->batchMode>=1&&d->batchMode<=3&&
+        if(!p->mDead&&d&&KelpImplemented(d->kind)&&((IsNativeSourceKelpCore41(p)&&d->batchMode==20)||(d->batchMode>=1&&d->batchMode<=3))&&
             d->waterTargetId==z->mNetId&&d->waterTargetToken==unsigned(z->mBoard->ZombieGetID(z)))
         {
             // MoveObject's null-object branch keeps the independent hand coroutine alive.
@@ -789,6 +807,7 @@ void NativeWater268ZombieRemoving(Zombie* z)
         }
     }
 }
+bool NativeWater268ZombieMovementHeld(const Zombie*z){return IsNativeSourceKelpHolding41(z)||NativeWater268ZombieCaptured(z);}
 bool NativeWater268ZombieCaptured(const Zombie* z)
 {
     if(IsNativeSourceTentacle960Holding41(z))return true;
@@ -796,6 +815,7 @@ bool NativeWater268ZombieCaptured(const Zombie* z)
     if(!context||z->mDead)return false;
     for(const auto& [uid,data]:context->plants)
     {
+        if(FusionUsesSource41Plant(data.kind)&&SourceKelpCore41Kind(data.kind))continue; // Actual collider stays enabled; movement has its own query.
         if(!KelpImplemented(data.kind)||(data.batchMode!=1&&data.batchMode!=2&&!(FusionUsesSource41Plant(data.kind)&&data.kind==1050&&data.batchMode==3)))continue;
         // Registry keys are local full DataArray generations, including on clients.
         auto* p=z->mBoard->mPlants.DataArrayTryToGet(uid);
@@ -807,6 +827,7 @@ void NativeSourceTangle41Removing(Plant*p)
 {if(SourceTangle41Plant(p)&&!p->mNetGhost&&!p->mApp->NetIsClient())KillSourceTangleCapture41(p);}
 void NativeWater268PlantRemoving(Plant* p,int reason)
 {
+    NativeSourcePresentKelp5003OwnerRemoving41(p);
     if(const auto*d=GetNativePlantData(p);d&&d->kind==252&&FusionUsesSource41Plant(252)){NativeSourceCattailGirl252DieEvent41(p,reason);return;}
     if(SourceTangle41Plant(p)){if(!p->mNetGhost&&!p->mApp->NetIsClient())SourceTangleDeath41(p);return;}
     if(!Current(p)||p->mNetGhost||p->mApp->NetIsClient())return;const auto k=GetNativePlantData(p)->kind;
@@ -823,6 +844,7 @@ void NativeWater268PlantRemoving(Plant* p,int reason)
 }
 bool GetNativeWater268VisualPose(const Plant* p,const char*& state,float& seconds)
 {
+    if(IsNativeSourceKelpCore41(p))return false;
     if(!Current(p)||!IsNativeWater268ImplementedKind(GetNativePlantData(p)->kind))return false;
     const auto* d=GetNativePlantData(p);state="idle";seconds=d->idleSeconds;
     if(d->kind==1377&&FusionUsesSource41Plant(1377)){if(d->batchMode){state="explode";seconds=d->shootSeconds;}return true;}
@@ -837,6 +859,7 @@ bool GetNativeWater268VisualPose(const Plant* p,const char*& state,float& second
 }
 bool GetNativeWater268GrabVisualPose(const Plant* p,const char*& state,float& seconds)
 {
+    if(IsNativeSourceKelpCore41(p))return false;
     if(!Current(p))return false;const auto* d=GetNativePlantData(p);
     if(!KelpImplemented(d->kind)||(d->batchMode!=1&&d->batchMode!=2))return false;
     int total=0;if(!TryGetFusionWater268GrabTicks(d->animationSpeed,total))return false;
@@ -844,12 +867,14 @@ bool GetNativeWater268GrabVisualPose(const Plant* p,const char*& state,float& se
 }
 bool GetNativeWater268ShootingVisualPose(const Plant* p,const char*& state,float& seconds)
 {
+    if(IsNativeSourceKelpCore41(p))return false;
     if(!Current(p))return false;const auto* d=GetNativePlantData(p);
     if((d->kind!=1051&&d->kind!=1066)||d->shootSeconds<0)return false;
     state="shoot";seconds=d->shootSeconds;return true;
 }
 bool GetNativeWater268GrabAnchor(const Plant* p,float& x,float& y)
 {
+    if(IsNativeSourceKelpCore41(p))return GetNativeSourceKelpGrabAnchor41(p,x,y);
     if(!Current(p)||!KelpImplemented(GetNativePlantData(p)->kind)||(GetNativePlantData(p)->batchMode!=1&&GetNativePlantData(p)->batchMode!=2))return false;
     auto* z=CapturedTarget(p);if(!z)return false;if(SourceTangle41Plant(p)){if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;}else if(!z->GetShadowCenter(x,y))return false;
     x-=float(.75*kFusionBasePixelsX);y-=float(.25*GetNativeFusionPixelsY(p->mBoard));return true;

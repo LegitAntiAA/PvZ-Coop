@@ -424,7 +424,7 @@ bool MoveNativeSpecialZombie269Paper(Zombie* z)
     auto* c=Cursor(z);auto* body=Body(z);const auto* d=GetNativeSourceZombieData(z);SpecialZombie269PaperClip clip;
     if(!c||!body||!TryGetSpecialZombie269PaperClip(d->kind,PaperStatus(z),z->mIsEating,clip))return true;
     FusionZombieClipPosition now;if(!ReadPhase(body,clip.duration,now))return true;
-    const bool walking=!z->mIsEating&&PaperStatus(z)!=5&&z->mHasHead&&!NativeWater268ZombieCaptured(z);
+    const bool walking=!z->mIsEating&&PaperStatus(z)!=5&&z->mHasHead&&!NativeWater268ZombieMovementHeld(z);
     double delta=0;const bool sampled=c->motionFrameStart==body->mFrameStart&&
        TryGetSpecialZombie269PaperRootDelta(d->kind,PaperStatus(z),c->motion,now,z->IsWalkingBackwards(),
            .26*kFusionBasePixelsX*z->mScaleZombie,delta);
@@ -437,7 +437,7 @@ bool UpdateNativeSpecialZombie269PaperAttack(Zombie* z)
     if(!IsNativeSpecialZombie269(z)||!Paper(z))return false;if(!Host(z)||z->IsDeadOrDying())return true;
     auto* d=GetNativeSourceZombieData(z);auto* c=Cursor(z);auto* body=Body(z);
     if(!c||!body)return true;
-    if(PaperStatus(z)==5||!z->mHasHead||NativeWater268ZombieCaptured(z)){ClearTarget(z);return true;}
+    if(PaperStatus(z)==5||!z->mHasHead||NativeWater268ZombieMovementHeld(z)){ClearTarget(z);return true;}
     if(d->targetEntity==NativeZombieTargetEntity::None)
     {
         if(EatingBlocked(z))return true;
@@ -748,7 +748,7 @@ bool MoveNativeSpecialZombie269Vehicle(Zombie* z,NativeSpecialZombie269NodeQuery
     double delta=0;
     if(d->kind==311)GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken].submarineVelocityX41=0;
     const bool sampled=c->motionFrameStart==body->mFrameStart&&TryNativeSubmarine343Delta(d->kind,c->motion,now,z->mMindControlled,kFusionBasePixelsX*z->mScaleZombie,delta);
-    if(c->motionValid&&!NativeWater268ZombieCaptured(z)&&sampled&&std::isfinite(z->mPosX+delta))
+    if(c->motionValid&&!NativeWater268ZombieMovementHeld(z)&&sampled&&std::isfinite(z->mPosX+delta))
     {z->mPosX+=float(delta);if(d->kind==311)GetNativeContext(z->mBoard)->nextZombies343[d->instanceToken].submarineVelocityX41=float(delta/(.01*kFusionBasePixelsX));}
     PublishNativeAnimatorRootPixels41(z,delta,sampled&&NativeAnimatorRoot41TrackMatches(z,"anim_drive"));
     // Existing source-root native projection, not an unmeasured assertion of

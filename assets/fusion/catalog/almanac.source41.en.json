@@ -1141,6 +1141,14 @@
       "sourceFieldsSha256": "9c10bebf64ebee8c73953b881ebc664016e38e81d9458edc41366817ecf69303"
     },
     {
+      "id": 941,
+      "name": "Kelptain Goldbeard",
+      "introduce": "<align=left><color=black>Since sailin' back from the Abyss, Kelptain Goldbeard be a changed beast - fiercer, greedier, an' twice as hearted. Captain o' the cursed ship, the Raidin' Goldplant, he bears two hearts, one torn from his own breast, t'other plundered from a fallen rival, and clutches a gilded giftbox stuffed with plunder from the Seven Seas. Touch his hearts or his treasure, an' yer ship sinks straight to Davy Jones' Locker.</color>",
+      "info": "Kelptain Goldbeard is the greedy overlord of the seven seas, capable of squeezing every last drop of point value from zombies.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>40×3/5s + Insta-kill (Drown) × ∞</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Retains all traits of Hydra Kelp, but can drag zombies underwater an infinite amount of times (CD: 10s).\n<color=black>•</color> Greed Kelp projectile: Greed Kelps inflict Gilded to zombies on hit. When damaging aquatic zombies, applies 1 Kelp value. On bouncing, deals additional damage equal to the current points. Gilded zombies drop points equal to 0.03% of their Toughness on death, capped at 4.5 points per zombie, and 500 points per wave.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Gain 1% Attack Speed for every 1000 points owned\n2. Point reward cap from defeating Gilded zombies is doubled | Using a Plant Giftbox on an empty tile has a chance to spawn a seed packet for Kelptain Goldbeard</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Twin Marigold > Hydra Kelp</color>\n",
+      "sourceFieldsSha256": "567a4ba3b07dba99c05916a782b3d3e52e8dfa906b9e9bb8889d6eb9a7ff8a5b"
+    },
+    {
       "id": 943,
       "name": "Cosmo-pult",
       "introduce": "<align=left><color=black>He was born at the dawn of the universe, his age beyond reckoning. From the primordial void, he plucked three stars to orbit him as moons—treasures not even black holes could steal. Now, the old one finds joy in toying with this cosmic keepsake, as ancient as he is.</color>",
@@ -1891,6 +1899,14 @@
       "introduce": "<align=left><color=black>\"Passion is like fire,\" and Spicy Kelp knows this saying all too well. No amount of water can quench their fervent flames! Too bad, the nearby zombies can only feel the heat of the \"grilling\". Look at them, they have already turned to ashes in this relentless fire!</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno > Tangle Kelp</color>\n",
       "sourceFieldsSha256": "07b2ecda440a1ec075d4f42a85bd9d6dbcb2991003072ae7fb7c8bde7c637805"
+    },
+    {
+      "id": 1050,
+      "name": "Strangle Kelp",
+      "introduce": "<align=left><color=black>Strangle Kelp stands out as a true philosopher among plants. It often ponders profound questions like, \"Where does the grass come from, and where does it go?\" However, its disregard for personal hygiene and unkempt hair make other plants shy away, preferring to keep their distance.</color>",
+      "info": "Strangle Kelp can drag three zombies into the water before disappearing.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Drown) ×3</color>\n<color=black>Special: </color><color=#8B0000>Drags 3 zombies into the water (CD: 1s). Each drag also deals 600 damage to nearby zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash > Tangle Kelp</color>\n",
+      "sourceFieldsSha256": "4eb6dce2a6790e3c3c62fe41af13ebd9d1c0536f49a37bd568a75fd3a233f68d"
     },
     {
       "id": 1051,
@@ -5483,6 +5499,14 @@
       "info": "Fires even stronger polar ice peas that ricochet.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | <color=blue>Replaces Cryomancer Pea when the <color=#001355>\"Coldsnap Blessing I\"</color> Modifier is active</color></color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Uses a Magic Leveling system based on the <color=#2B2B2B>\"Coldsnap Blessing\"</color> modifiers you have.\n<color=black>  •</color> Level 1: Active when the <color=#2B2B2B>\"Coldsnap Blessing I\"</color> modifier is enabled. Damage ×6, 6 Ricochets\n<color=black>  •</color> Level 2: Active when the <color=#2B2B2B>\"Coldsnap Blessing II\"</color> modifier is enabled. Damage ×10, 8 Ricochets\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. SP Cryomancer Pea: Everytime Cryomancer Pea's projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3\n2. SP Cryomancer Pea: Cryomancer Pea's projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage</color>",
       "cost": "",
       "sourceFieldsSha256": "a307d20dff61f133552e8283373f8fb875af7d23669d43188859e1f16ebbe609"
+    },
+    {
+      "id": 5003,
+      "name": "Sea-greed Zombox",
+      "introduce": "<align=left><color=black>Sea-greed Zombox has always believed that the mysterious treasure chest from the deepest vaults of Atlantis completely changed his life. This box, which happens to fit his body perfectly, can summon zombies buried beneath Atlantis, store excess hearts and vines, and most importantly, keep the seawater inside it from ever going bad. With it, he can finally set foot on the land he has always dreamed of.</color>",
+      "info": "Sea-greed Zombox summons an undead crew on land, allowing plants to expand their full-field offensive coverage.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Kelptain Goldbeard</color>\n<color=black>Damage: </color><color=#8B0000>40×3/5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Kelptain Goldbeard. Does not block zombies.\n<color=black>•</color> Any Tingle Kelp generated while it is on the lawn bursts into Greed Kelp projectiles instead.\n<color=black>•</color> Before each attack, spawns a Gold-box Zombie. If it is defeated within 10s, it will burst into 3 Greed Kelp projectiles.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Gain 1% Attack Speed for every 1000 points owned\n2. Point reward cap from defeating Gilded zombies is doubled | Using a Zombie Giftbox on an empty tile has a chance to spawn a seed packet for Sea-greed Zombox</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Plant Giftbox <-> Zombie Giftbox</color>\n",
+      "sourceFieldsSha256": "c2c4a467150a10336a59d2e4cbf44f8b3770d36a6af056715c0d7d2db7e73f4d"
     },
     {
       "id": 5005,

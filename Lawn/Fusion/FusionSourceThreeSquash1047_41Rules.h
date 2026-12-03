@@ -1,3 +1,4 @@
+#include "FusionSourceKelpRemainder41Rules.h"
 #pragma once
 #include "FusionSourcePlantGraph41.h"
 namespace LawnFusion {namespace SourceThreeSquash1047Graph41 {
@@ -22,8 +23,8 @@ inline constexpr FusionSourceGraph313 graph={962,states,2,&layer,1};
 inline constexpr SourceAttackPhase41 phases[]={SourceAttackPhase41::ShooterEmpty,SourceAttackPhase41::ShooterShoot};
 inline constexpr SourcePlantGraph41Profile profile={&graph,phases,true,"idle",1};
 }
-inline bool SourceThreePeaterLeaf41Kind(uint16_t kind){return kind==1047||kind==962;}
-inline const SourcePlantGraph41Profile& SourceThreePeaterLeafGraph41(uint16_t kind){return kind==962?SourceFlyingThree962Graph41::profile:SourceThreeSquash1047Graph41::profile;}
+inline bool SourceThreePeaterLeaf41Kind(uint16_t kind){return kind==1047||kind==962||kind==5003;}
+inline const SourcePlantGraph41Profile& SourceThreePeaterLeafGraph41(uint16_t kind){return kind==5003?SourceKelpGraphs41::presentProfile:kind==962?SourceFlyingThree962Graph41::profile:SourceThreeSquash1047Graph41::profile;}
 inline bool SourceThreePeaterLeafAttackValid41(uint16_t kind,const SourcePlantAttack41State&s,uint32_t events)
-{return SourceThreePeaterLeaf41Kind(kind)&&s.policy==SourcePlantAttack41Policy::Shooter&&s.interval==3.f&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&(s.timeline.ready?SourcePlantGraph41TimelineValid(SourceThreePeaterLeafGraph41(kind),s.timeline,events,false):!events);}
+{return SourceThreePeaterLeaf41Kind(kind)&&s.policy==SourcePlantAttack41Policy::Shooter&&s.interval==(kind==5003?5.f:3.f)&&!s.selfSpeedPresent&&!s.selfSpeed&&!s.shootSpeedWritten&&!s.shootSpeed&&(s.timeline.ready?SourcePlantGraph41TimelineValid(SourceThreePeaterLeafGraph41(kind),s.timeline,events,false):!events);}
 }
