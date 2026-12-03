@@ -705,6 +705,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind))return SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return SourceWallNut41AttackValid(d.kind,s,d.batchShotCount);
+    if(d.kind==932&&FusionUsesSource41Plant(932))return s.policy==SourcePlantAttack41Policy::DamageOnly&&!s.timeline.ready&&SourceShooterParent41Fresh(s.parent);
     if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
     // Only the real1425 timeline route is admitted here. Source930 remains held.
     return s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&d.kind==1425&&d.batchShotCount==0;
@@ -1205,6 +1206,7 @@ struct NativeContext
     std::unordered_map<uint32_t,float> sourceFlatShootingFloat41; // Host-only actual Bullet.shootingfloat; full native projectile generation.
     std::unordered_map<uint32_t,std::vector<NativePortalCornHoleContact41>> sourcePortalCornHoleContacts41; // Actual trigger pairs, keyed by native AUX generation.
     std::unordered_map<uint32_t, NativeProjectileData> projectiles;
+    std::unordered_map<uint32_t,std::vector<uint32_t>> sourceGoldTorch932Contacts41; // Host-only actual OnTriggerEnter generations.
     // HOST captured native callback references/deadlines; clients only adopt HP snapshots.
     std::unordered_map<uint32_t,NativeDoomNpc41Parent> sourceDoomNpc41Parents;
     std::vector<NativeDoomNpc41Pulse> sourceDoomNpc41Pulses;int sourceDoomNpc41LastTick=-1;

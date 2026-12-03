@@ -27,6 +27,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
+#include "FusionNativeGoldTorch932_41.h"
 #include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeFurnace41.h"
@@ -113,6 +114,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
     if(IsNativeSourceElementWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceElementWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceTemporalWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceTemporalWallNut41(plant))plant->Die(255);return;}

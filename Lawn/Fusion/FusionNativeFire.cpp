@@ -6,6 +6,10 @@
 #include <limits>
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeFire.h"
+#include "FusionNativeGoldTorch932_41.h"
+#include "FusionNativeCardCost41.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionGeneratedKernel41Rules.h"
 #include "FusionNativeRemaining6_41.h"
 #include "FusionNativePortal41.h"
 #include "FusionNativeGarg41.h"
@@ -399,6 +403,7 @@ void UpdateNativeSourceDoomTorchCharge41(Plant*p)
     const auto*d=GetNativePlantData(p);if(d&&d->kind==1199&&FusionUsesSource41Plant(1199))
         (void)AdvanceNativeAttributeClock41(p,.01f,SourceDoomTorchExpired41);
 }
+#include "FusionSourceGoldTorch932_41.inc"
 bool UpdateNativeSourceTorch41(Plant*p)
 {
     if(!SourceTorch41Plant(p))return false;
@@ -410,6 +415,7 @@ bool UpdateNativeSourceTorch41(Plant*p)
     }
     if(GetNativePlantData(p)->kind==1199){UpdateNativeSourceDoomTorchCharge41(p);p=ResolveNativeAttributePlant41(key);if(!p)return true;if(GetNativePlantData(p)->productionTicks>0)--GetNativePlantData(p)->productionTicks;}
     GetNativePlantData(p)->idleSeconds+=.01f;
+    if(GetNativePlantData(p)->kind==932)return UpdateNativeSourceGoldTorch932_41(p);
     std::vector<uint32_t> ids;Projectile*q=nullptr;while(p->mBoard->IterateProjectiles(q))if(!q->mDead)ids.push_back(p->mBoard->mProjectiles.DataArrayGetID(q));
     for(auto uid:ids){p=ResolveNativeAttributePlant41(key);if(!p)return true;q=key.board->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(q);const auto*t=GetNativePlantData(p);
         if(!q||q->mDead||q->mNetGhost||!d||!d->sourceRevision41||d->isZombieBullet||(d->lastTorchId==p->mNetId&&d->lastTorchToken==t->instanceToken)||

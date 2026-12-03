@@ -18,6 +18,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(kind==932&&FusionUsesSource41Plant(932))return SEED_TORCHWOOD;
     if(FusionUsesSource41Plant(kind)&&SourceWallNut41SpeedKind(kind))return SEED_WALLNUT;
     if(FusionUsesSource41Plant(kind)&&SourceGrave41Kind(kind))return SEED_PEASHOOTER;
     if(FusionUsesSource41Plant(kind)&&(kind==1007||kind==1364))return SEED_POTATOMINE;

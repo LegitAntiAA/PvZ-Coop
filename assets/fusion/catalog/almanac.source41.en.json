@@ -1029,6 +1029,14 @@
       "sourceFieldsSha256": "7a2d9832fab81c4fc18436875bdc74c56839c5d1eac86e48b7c46bf22be993f3"
     },
     {
+      "id": 932,
+      "name": "Tycoonwood",
+      "introduce": "<align=left><color=black>Though still a small child, Tycoonwood returned from abroad with a showman's flair. His \"turn a stone into gold\" trick had audiences roaring with delight. Backstage, as he stirred a mysterious drink, he smirked and whispered, \"It's kind of magic, actually.\"</color>",
+      "info": "Tycoonwood turns all straight-shooting bullets into multiple coin bullets!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Converts all ordinary straight-shooting bullets encountered into 2 Silver Coins and 1 Gold Coin.\n<color=black>•</color> Gold Coins will move in a straight line. Silver Coins will split to the top and bottom rows initially then join the Gold Coins in the middle row after 0.5s.\n<color=black>•</color> Silver Coins will deal 50% of the original bullet's damage and return 10 coins when hitting zombies.\n<color=black>•</color> Gold Coins will deal 100% of the original bullet's damage and return 30 coins when hitting zombies.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. 1% Damage increase to Coin projectiles for every 1000 Coins you have\n2. Tycoonwood's projectiles now deal splash damage | Magnate Plantern Subspecies Unlocked</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Torchthree + Gold Magnet</color>\n",
+      "sourceFieldsSha256": "850d6a61bc935c96d47db2c7a0ad593c7b87cc6b5a65ffa5801d20e4dbea9493"
+    },
+    {
       "id": 933,
       "name": "Thornminator",
       "introduce": "<align=left><color=black>Thornminator is one of the top hairstylists in town, revolutionizing botanical fashion with every masterpiece she crafts. \"Real style takes real work,\" she says, twirling a carving knife between her fingers. Hammers and chisels may not be traditional hairstyling tools, but for her, they're essential for \"fixing\" even the most stubborn strands.</color>",

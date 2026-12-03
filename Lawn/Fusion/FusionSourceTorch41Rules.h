@@ -14,9 +14,11 @@ inline bool SourceTorchFume41StateValid(uint16_t kind,const SourceTorchFume41Sta
     return true;
 }
 
-inline bool SourceTorch41MainKind(uint16_t k){return k==1059||k==1282||k==1288||k==1391||k==1394||k==1389||k==1197||k==1178||k==1430||k==1061||k==1421||k==1199;}
+inline bool SourceTorch41MainKind(uint16_t k){return k==932||k==1059||k==1282||k==1288||k==1391||k==1394||k==1389||k==1197||k==1178||k==1430||k==1061||k==1421||k==1199;}
 struct SourceTorch41Box{uint16_t kind;float x,y,w,h;};
 inline constexpr SourceTorch41Box kSourceTorch41Boxes[]={
+    {932,0.f,2.2223997f,4.0887594f,4.2394295f},
+    {932,.6026846f,2.3908494f,2.0546982f,4.199652f},
     {1199,-.037944794f,2.1502182f,4.0103054f,4.3897567f},
     {1199,.5312302f,2.600934f,1.4553399f,4.734662f},
     {1061,-0.1688335f,1.8571627f,3.9775991f,3.67063f},

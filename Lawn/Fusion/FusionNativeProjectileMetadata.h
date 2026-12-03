@@ -130,6 +130,7 @@ inline bool NativeSourcePotWay2Shape41(const NativeProjectileData& d)
 }
 inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileData& data)
 {
+    if(data.sourceRevision41&&(data.kind==98||data.kind==99))return data.sourceMovingWay41==2?MOTION_THREEPEATER:MOTION_STRAIGHT;
     if(NativeCabbageFume1369Copy41(data))return MOTION_LOBBED;
     if(data.sourceRevision41&&SourceCactus4ProjectileOrigin41(data.sourceFromType41,data.kind))return data.sourceMovingWay41==5?MOTION_STAR:MOTION_STRAIGHT;
     if(NativeSourceHamburger243ProjectileTuple41(data))return data.kind==39&&data.sourceMovingWay41!=0?(data.sourceMovingWay41==3?MOTION_HOMING:MOTION_STAR):MOTION_STRAIGHT;
@@ -304,9 +305,15 @@ inline bool NormalizeNativeCapturedAttack41(const NativeProjectileData& in,Nativ
     else return false;
     out=copy;return true;
 }
+inline bool NativeSourceGoldCoin932Tuple41(const NativeProjectileData&d)
+{return d.sourceRevision41&&(d.kind==98||d.kind==99)&&d.sourceFromType41==-1&&!d.sourceCapturedAttack41&&d.damage>=0&&
+ (d.sourceMovingWay41==0||d.kind==98&&d.sourceMovingWay41==2)&&!d.specialType&&!d.sourceBulletStatus41&&!d.sourceRogueStatus41&&
+ d.lastTorchId&&d.lastTorchToken&&d.goldAttracted&&!d.sourceParentId41&&!d.sourceParentToken41&&!d.sunOnHit&&!d.fireState&&!d.melonEnhanced&&!d.effectVariant&&
+ !d.isZombieBullet&&!d.sourceShootByZombie41&&!d.hitLatched&&!d.umbrellaed&&!d.sourceUnmodifiedDamage369&&!d.sourceSteelAttack370&&!d.sourceSteelFactor370&&!d.sourceSteelHits370;}
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     ProjectileType type, ProjectileMotion motion)
 {
+    if(data.sourceRevision41&&(data.kind==98||data.kind==99))return FusionUsesSource41Plant(932)&&NativeSourceGoldCoin932Tuple41(data)&&NativeProjectileSource41FieldsValid(data)&&type==PROJECTILE_PEA&&motion==NativeProjectileMetadataMotion(data);
     if(NativeSourceHamburger243ProjectileTuple41(data))return FusionUsesSource41Plant(243)&&
         NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&data.sourceCapturedAttack41&&!data.isZombieBullet&&!data.sourceShootByZombie41&&
         !data.sourceParentId41&&!data.sourceParentToken41&&!data.sourceAttributeCount41&&!data.sourceBulletStatus41&&
@@ -804,6 +811,7 @@ inline bool NativeDay273ProjectileMetadataValid(const NativeProjectileData& data
 inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
     ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState* star=nullptr)
 {
+    if(!star&&data.sourceRevision41&&(data.kind==98||data.kind==99))return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&NativeCabbageFume1369Copy41(data))return NativeProjectileMetadataValidCore(data,type,motion);
 
     if(NativeSourceHamburger243ProjectileTuple41(data))return NativeProjectileMetadataValidCore(data,type,motion)&&(!star||(data.kind==39&&NativeStar269ProjectileStateValid(data.kind,data.specialType,*star)));

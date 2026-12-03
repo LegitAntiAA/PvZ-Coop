@@ -10,6 +10,7 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeShooter267.h"
+#include "FusionNativeGoldTorch932_41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNative.h"
 #include "FusionNativeTravelUltimate370.h"
@@ -292,6 +293,7 @@ bool IsNativeShooter267(const Plant* p)
 {const auto* d=GetNativePlantData(p);
     // Source Fume callbacks now use the shared typed area-hit path. Ref231
     // retains its own initializer, RNG, counters, target and death paths.
+    if(d&&d->kind==932&&FusionUsesSource41Plant(932))return false;
     if(d&&FusionUsesSource41Plant(d->kind)){FusionFumeHitPolicy41 policy;if(TryGetFusionFumeHitPolicy41(d->kind,policy,true))return false;}
     return d&&IsFusionShooter267Kind(d->kind);}
 const FusionShooterTimingProfile* GetNativeShooter267Timing(const Plant* p)
@@ -432,6 +434,7 @@ bool IsNativeShooter267Projectile(const Projectile* p)
 }
 bool MoveNativeShooter267Projectile(Projectile* p)
 {
+    if(MoveNativeSourceCoin932_41(p))return true;
     if(!IsNativeShooter267Projectile(p))return false;if(!Playing(p)||p->mDead)return true;
     if(GetNativeProjectileData(p)->kind==7&&NativeCabbageFume1369Copy41(*GetNativeProjectileData(p))){
         if(p->mBoard->mMainCounter&1)return true;const float py=float(GetNativeFusionPixelsY(p->mBoard)),floor=GetNativeSourceBulletLandY41(p->mBoard,p->mPosX+20,p->mRow);
@@ -456,6 +459,7 @@ bool MoveNativeShooter267Projectile(Projectile* p)
 }
 bool GetNativeShooter267ProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
+    if(IsNativeSourceCoin932_41(p)){int x=0,y=0,w=0,h=0;if(!GetNativeSourceCoin932Rect41(p,x,y,w,h))return false;rect=Sexy::Rect(x,y,w,h);return true;}
     if(!IsNativeShooter267Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
     const bool made=TryMakeFusionShooter267ProjectileRect(d->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,r,
         GetNativeFusionPixelsY(p->mBoard),d->kind==7&&d->specialType==2?-p->mRotation:0);
@@ -463,10 +467,11 @@ bool GetNativeShooter267ProjectileRect(const Projectile* p,Sexy::Rect& rect)
     const int x=int(std::floor(r.x)),y=int(std::floor(r.y));rect=Sexy::Rect(x,y,int(std::ceil(r.x+r.width))-x,int(std::ceil(r.y+r.height))-y);return true;
 }
 bool NativeShooter267ProjectileCanHit(const Projectile* p,Zombie* z)
-{if(UltimateSteel41(p))return UltimateSteel41Target(p,z);if(SourceSuperFirePea41(p))return SourceSuperFirePea41Target(p,z);return IsNativeShooter267Projectile(p)&&Target(z)&&p->mBoard==z->mBoard&&
+{if(IsNativeSourceCoin932_41(p))return NativeSourceCoin932Target41(p,z);if(UltimateSteel41(p))return UltimateSteel41Target(p,z);if(SourceSuperFirePea41(p))return SourceSuperFirePea41Target(p,z);return IsNativeShooter267Projectile(p)&&Target(z)&&p->mBoard==z->mBoard&&
     (p->mRow==z->mRow||(GetNativeProjectileData(p)->kind==7&&GetNativeProjectileData(p)->specialType==2));}
 bool ApplyNativeShooter267ProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(HitNativeSourceCoin932_41(p,z))return true;
     if(ApplyNativeSourceCabbagePuffPotato7Hit1369_41(p,z))return true;
     if(UltimateSteel41Impact(p,z))return true;
     if(SourceSuperFirePea41Impact(p,z))return true;
@@ -495,6 +500,7 @@ bool ApplyNativeShooter267ProjectileImpact(Projectile* p,Zombie* z)
 }
 bool HandleNativeShooter267ProjectileCollision(Projectile* p)
 {
+    if(CollideNativeSourceCoin932_41(p))return true;
     if(!IsNativeShooter267Projectile(p))return false;if(!Playing(p)||p->mDead)return true;
     Sexy::Rect r;if(!GetNativeShooter267ProjectileRect(p,r))return true;Zombie* z=nullptr;
     while(p->mBoard->IterateZombies(z))if(NativeShooter267ProjectileCanHit(p,z)&&r.Intersects(z->GetZombieRect()))

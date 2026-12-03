@@ -365,6 +365,7 @@ PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
 PlantPackage{1492,"plant-source41-1492","portrait-source41-1492"},
 PlantPackage{1372,"plant-source41-1372","portrait-source41-1372"},
+PlantPackage{932,"plant-source41-932","portrait-source41-932"},
 PlantPackage{991,"plant-source41-991","portrait-source41-991"},
 PlantPackage{940,"plant-source41-940","portrait-source41-940"},
 PlantPackage{1503,"plant-source41-1503","portrait-source41-1503"},
@@ -1007,7 +1008,6 @@ PlantPackage{1103,"plant-source41-1103","portrait-source41-1103"},
 PlantPackage{927,"batch-927","portrait-batch-927"},
 PlantPackage{904,"batch-904","portrait-batch-904"},
 PlantPackage{1047,"batch-1047","portrait-batch-1047"},
-PlantPackage{932,"batch-932","portrait-batch-932"},
 PlantPackage{931,"batch-931","portrait-source41-931"},
 PlantPackage{906,"plant-source41-906","portrait-source41-906"},
 PlantPackage{913,"batch-913","portrait-source41-913"},
@@ -1322,6 +1322,7 @@ VisualNeeds CollectVisualNeeds(std::span<const uint16_t> plantKinds, std::span<c
          if(FusionUsesSource41Plant(kind)&&kind==967)pending.push_back(924);
         if (kind == 1162) pending.push_back(4);
         if (kind == 1000) AddProjectileNeed(needs,8);
+        if(kind==932&&FusionUsesSource41Plant(932)){AddProjectileNeed(needs,98);AddProjectileNeed(needs,99);}
         if(FusionUsesSource41Plant(kind)&&kind==1423){pending.push_back(255);AddProjectileNeed(needs,2);}
         if(FusionUsesSource41Plant(kind)&&kind==1271)AddProjectileNeed(needs,0);
         if(FusionUsesSource41Plant(kind)&&kind==1416){AddProjectileNeed(needs,101);AddProjectileNeed(needs,224);}
@@ -2889,6 +2890,8 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
                 if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,0,&error))throw std::runtime_error(error);
                 for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source pea impact sound unavailable");
             }
+            if((kind==98||kind==99)&&FusionUsesSource41Plant(932))
+                for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source coin impact sound unavailable");
             if(kind==9)
             {stage="source9 impact effect/audio: ";if(!PrepareNativeSourcePuff41Resources(mImpl->app->mBoard))throw std::runtime_error("source9 exact impact dependencies unavailable");}
             if(FindGeneratedLobber41(kind))
