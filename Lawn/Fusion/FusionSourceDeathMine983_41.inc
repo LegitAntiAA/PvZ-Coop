@@ -37,14 +37,15 @@ bool DeathMine983SpawnDoll41(const NativePlant41Key&owner,float x,float y,int ro
  if(!DeathMine983Allocated41(owner))return true;std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(owner.board,order))return false;
  uint16_t chosenKind=0xffff;uint32_t chosenUid=0,chosenToken=0;int64_t largest=INT64_MIN,total=0;
  for(auto uid:order){auto*z=owner.board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);bool hit=false;
-  if(!z||z->mDead||z->mMindControlled||!d||d->kind==247||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||z->mRow!=row)continue;
+  if(!z||z->mDead||!d||d->kind==247||d->collisionLayer41!=MiasmaSourceLayer41::Zombie||z->mRow!=row)continue;
   if(!PotatoCircleHit41(z,x,y,1,hit))return false;if(!hit)continue;
   const int64_t current=int64_t(d->health)+z->mHelmHealth+z->mShieldHealth;
   if(chosenKind!=0xffff&&current<=largest)continue;
   largest=current;chosenKind=d->kind;chosenUid=uid;chosenToken=d->instanceToken;total=int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth;
  }
  if(chosenKind==0xffff)return true;if(total<=0||total>INT_MAX)return false;
- NativeSourceZombieSpawnRequest request;request.kind=247;request.row=row;request.positionedShadowX=true;request.shadowX=x;
+ float spawnX=0,spawnY=0;auto*source=DeathMine983Allocated41(owner);if(!source||!GetNativeSourcePlantNodePoint(source,"Shadow",spawnX,spawnY))return false;
+ NativeSourceZombieSpawnRequest request;request.kind=247;request.row=row;request.positionedShadowX=true;request.shadowX=spawnX;
  if(!CanSpawnNativeSourceZombie(owner.board,request))return false;auto*z=SpawnNativeSourceZombie(owner.board,request);
  if(!DeathMine983Allocated41(owner)||!z)return true;
  auto*target=owner.board->mZombies.DataArrayTryToGet(chosenUid);const auto*td=GetNativeSourceZombieData(target);

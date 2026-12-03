@@ -1,3 +1,4 @@
+#include "FusionSourceDeathChomper956_41Rules.h"
 #include "FusionSourceUltimateCattail958_41Rules.h"
 #include "FusionSourceApple223_41Rules.h"
 #include "FusionSourceUltimateFume904_41Rules.h"
@@ -364,6 +365,7 @@ struct NativePlantData
     float sourceStarGrowWait41=-1;
     SourceChomperDerived41State sourceChomperDerived41;
     SourceUltimateChomper41State sourceUltimateChomper41;
+    bool sourceDeathChomperStartPending956_41=false; // Actual Start occurs after factory field writers.
     SourceUltimateGatling41State sourceUltimateGatling41;
     SourceShooterGroup41State sourceShooterGroup41;
     float sourceNutFlashInterval41=3,sourceNutFlashElapsed41=0;
@@ -640,6 +642,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=1238&&d.kind!=1232))&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
+    if(d.sourceDeathChomperStartPending956_41&&(!FusionUsesSource41Plant(d.kind)||d.kind!=956))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==956)return SourceDeathChomper956AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==22)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==927)return SourceUltimateGatling927AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==8)&&d.batchBagCount<=1&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==958)return SourceUltimateCattail958AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==25||d.batchMode==38)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==223)return SourceApple223AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
@@ -1085,6 +1089,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1291||d.kind==1362)){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==924){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.last>=0&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1306)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<12;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==956){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=30&&c.maximum==-1&&c.last>=0&&c.last<=30&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==927)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41<=150000;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1285)return neutral&&!d.sourceAttribute41.ready&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=1000000999;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1147){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=45&&c.last>=0&&c.last<=45&&c.maximum==-1&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}

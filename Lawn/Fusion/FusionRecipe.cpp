@@ -813,6 +813,7 @@ const FusionRecipe kRecipes[] =
     {980, 36, 947}, // Fusion4.1 source acquisition
     {981, 32, 957}, // Fusion4.1 source acquisition
     {982, 18, 932}, // Fusion4.1 source acquisition
+    {983, 5, 956}, // Fusion4.1 source acquisition
     {984, 29, 989}, // Fusion4.1 source acquisition
     {985, 214, 986}, // Fusion4.1 source acquisition
     {986, 225, 985}, // Fusion4.1 source acquisition
@@ -1009,6 +1010,7 @@ const FusionRecipe kRecipes[] =
     {1185, 1079, 937}, // LanternUmbrella + LanternCactus -> LaserUmbrella
     {1188, 1304, 954}, // Fusion4.1 source acquisition
     {1189, 1027, 1039}, // IceNut + TallNut -> TallIceNut
+    {1192, 1317, 956}, // Fusion4.1 source acquisition
     {1193, 1070, 1071}, // Fusion4.1 source acquisition
     {1194, 1090, 907}, // Fusion4.1 source acquisition
     {1203, 1210, 943}, // Fusion4.1 source acquisition
@@ -1040,6 +1042,7 @@ const FusionRecipe kRecipes[] =
     {1314, 214, 1316}, // Fusion4.1 source acquisition
     {1314, 224, 1315}, // Fusion4.1 source acquisition
     {1316, 1116, 957}, // Fusion4.1 source acquisition
+    {1317, 1192, 956}, // Fusion4.1 source acquisition
     {1319, 0, 1320}, // Reviewed Fusion4.1 tap4 acquisition
     {1319, 1030, 1321}, // Reviewed Fusion4.1 tap4 acquisition
     {1319, 1090, 1322}, // Reviewed Fusion4.1 now-admitted tap4 parents

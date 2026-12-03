@@ -1,3 +1,4 @@
+#include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeSetCoin41.h"
 #include "FusionNativeProjection313.h"
 #include "FusionNativeRandom360.h"
@@ -539,6 +540,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceKelpMine1232_41.inc"
 #include "FusionSourcePotathisom41.inc"
 #include "FusionSourceDeathMine983_41.inc"
+#include "FusionSourceDeathChomper956_41.inc"
 #include "FusionSourceIceMine1401_41.inc"
 #include "FusionSourceObsidianJalapeno1173_41.inc"
 #include "FusionSourceJalaStar1198_41.inc"

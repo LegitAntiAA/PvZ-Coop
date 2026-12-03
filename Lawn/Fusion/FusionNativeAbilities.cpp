@@ -1,3 +1,4 @@
+#include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeDiamondImitater227_41.h"
@@ -166,6 +167,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceSunStar1307_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSunStar1307_41(plant))plant->Die(255);return;}
     if(IsNativeSourceBigSpike1487_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBigSpike1487_41(plant))plant->Die(255);return;}
     if(IsNativeSourceDiamondImitater227_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceDiamondImitater227_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceDeathChomper956_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceDeathChomper956_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePresentGift41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePresentGift41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldScaryPot220_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldScaryPot220_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGiftUtility41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGiftUtility41(plant))plant->Die(255);return;}
@@ -403,6 +405,7 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
 
 void UpdateNativePlant(Plant* plant)
 {
+    if(!StartNativeSourceDeathChomper956_41(plant))return;
     if(!StartNativeSourceUltimateGatling927_41(plant))return;
     // Real Unity Start precedes the shared Plant.Update prefix exactly once.
     if(IsNativeSourceSuperFurnace1234_41(plant)&&!StartNativeSourceSuperFurnace1234_41(plant))return;
@@ -425,6 +428,7 @@ void UpdateNativePlant(Plant* plant)
     // Their derived animation/attack callbacks never spend the same delta again.
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(UpdateNativeSourceDeathChomper956_41(plant))return;
     if(UpdateNativeSourceUltimateGloom910_41(plant))return;
     if(UpdateNativeSourceBigChomper951_41(plant))return;
     if(UpdateNativeSourceCherryBlover1244_41(plant))return;

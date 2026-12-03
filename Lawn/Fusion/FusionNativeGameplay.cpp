@@ -1,3 +1,4 @@
+#include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativePinkOnion973_41.h"
@@ -1131,6 +1132,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
                 IsNativeSourceGoldScaryPot220_41(plant)?HitNativeSourceGoldScaryPot220_41(plant):
                 IsNativeSourcePinkOnion973_41(plant)?SetNativeSourcePinkOnion973Main41(plant):
+                IsNativeSourceDeathChomper956_41(plant)?ActivateNativeSourceDeathChomper956_41(plant):
                 IsNativeSourceSunStar1307_41(plant)?ActivateNativeSourceSunStar1307_41(plant):
                 SourceCornFume41Kind(data->kind)&&FusionUsesSource41Plant(data->kind)?ActivateNativeSourceCornFume41(plant):
                 data->kind==312&&FusionUsesSource41Plant(312)?TryActivateNativeSourceJalaGatling312_41(plant):
