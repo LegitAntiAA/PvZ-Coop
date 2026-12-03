@@ -6,6 +6,9 @@
 #include "../../SexyAppFramework/Image.h"
 #include "FusionBossBall366Rules.h"
 #include "FusionNativeExtendedZombie347.h"
+#include "FusionNativeAirProjectile41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeObstacle313.h"
 #include "FusionNativeRemaining6_41.h"
 #include "FusionDrown343Rules.h"
@@ -273,6 +276,23 @@ bool NativeSourceObstacle313Visuals::Box313(const Projectile* p,const NativeSour
  if(!a->TryGetBoxCollider303(d.kind==FusionSourceObstacle313Kind::SwordQi?61099118695303065LL:d.kind==FusionSourceObstacle313Kind::DrownWeapon?mImpl->drownBoxes.at(ObstacleModelKey41(d.kind,d.variant,d.drownSource41)):61025901758691103LL,box,state,t,nullptr,-1,1,&o))return false;
  if(d.kind==FusionSourceObstacle313Kind::BossBall){const float scale=FusionBossBall366Scale(p->mProjectileAge);for(auto& c:box.corners){c[0]*=scale;c[1]*=scale;}for(auto& x:box.aabb)x*=scale;}
  out=box;return true;}
+bool NativeSourceObstacle313Visuals::AirCenter41(const Projectile*p,const NativeSourceObstacle313Data&d,float&x,float&y,bool&hasCol,bool&enabled)const
+{
+ hasCol=enabled=false;if(!p)return false;
+ if(d.kind==FusionSourceObstacle313Kind::DrownWeapon){FusionAnimationBoxCollider303 box;if(!Box313(p,d,box))return false;
+  hasCol=true;enabled=box.enabled&&box.nodeActive;
+  if(!enabled)return NativeSourcePointToBoard313(p->mBoard,0,float(p->mBoard->GridToPixelY(0,0)+50),0,0,x,y); // Unity empty-bounds adapter.
+  // Same real model/rotation/.6 projection as the existing source collider,
+  // before Rect's integer rounding. Do not filter disabled components here.
+  x=p->mPosX+20+30.f*(box.aabb[0]+box.aabb[2]);y=p->mPosY+20-30.f*(box.aabb[1]+box.aabb[3]);return std::isfinite(x)&&std::isfinite(y);}
+ if(d.kind!=FusionSourceObstacle313Kind::SpiderWeapon)return false;
+ const auto*a=mImpl->Find(d.kind,d.variant,false);if(!a)return false;
+ float sx=0,sy=0;if(!a->TryGetNodeOffset("",sx,sy,nullptr,0))return false;
+ // Actual root Circle58 58884547391421755: enabled1, offset(0,0), no
+ // source enabled/active writers in this concrete class. Radius is irrelevant
+ // to bounds.center; root TRS is still composed by the actual model reader.
+ hasCol=enabled=true;x=p->mPosX+20+60.f*sx;y=p->mPosY+20-60.f*sy;return std::isfinite(x)&&std::isfinite(y);
+}
 bool NativeSourceObstacle313Visuals::Rect(const Projectile* p,const NativeSourceObstacle313Data& d,Sexy::Rect& out)const
 {if(d.kind==FusionSourceObstacle313Kind::JackboxBomb){out=Sexy::Rect();return true;}FusionAnimationBoxCollider303 box;if(!Box313(p,d,box)||!box.enabled||!box.nodeActive)return false;const float x=p->mPosX+20,y=p->mPosY+20;const int left=int(std::floor(x+60*box.aabb[0])),top=int(std::floor(y-60*box.aabb[3]));out=Sexy::Rect(left,top,int(std::ceil(x+60*box.aabb[2]))-left,int(std::ceil(y-60*box.aabb[1]))-top);return true;}
 bool GetNativeSourceObstacle313Box(const Projectile* p,FusionAnimationBoxCollider303& out)
@@ -342,4 +362,6 @@ bool RetireNativeSourceZombieBalls366(Board* b)
  return true;
 }
 void RemoveNativeObstacle313Clock(Projectile* p,NativeSourceObstacle313Data& d){if(auto* r=Clock(p,d))RegisterNativeSourceGraphClock313(r,false);d.clockUID=0;}
+#include "FusionNativeAirProjectile41.inc"
+
 }

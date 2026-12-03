@@ -1,3 +1,4 @@
+#include "FusionNativeAirProjectile41.h"
 #include "FusionNativeDrownWeapon313.h"
 #include "FusionWaterZombie313Rules.h"
 #include "FusionNextZombie343Rules.h"
@@ -29,6 +30,8 @@ namespace LawnFusion
 {
 namespace
 {
+bool DieDrownAir41(Projectile*p)
+{NativeSourceAirProjectile41Key key;return TryBindNativeSourceAirProjectile41(p,key)&&DieNativeSourceAirProjectile41(key);}
 bool Ready(const NativeDrownWeapon313Hooks& h)
 {return h.plantTraits&&h.plantShadow&&h.prepare&&h.spawn&&h.touches&&h.groundY&&h.sound&&h.randomInt&&h.randomFloat&&h.strongerBoard&&h.touchesBullet&&h.bigExplosionReady&&h.bigExplosion;}
 bool Host(const Projectile* p)
@@ -237,10 +240,10 @@ bool UpdateNativeDrownWeapon313(Projectile* p,FusionSourceObstacle313View& d,con
  }
  if(p->mProjectileAge>(big?3000:300))
  {
-  if(!big){p->Die();return true;}
+  if(!big){if(!DieDrownAir41(p))return Refuse(p,"source Air.Die unavailable");return true;}
   const auto e=BigDrownExplosion(p,d);std::string error;
   if(!h.bigExplosionReady||!h.bigExplosion||!h.bigExplosionReady(b,e,&error))return Refuse(p,error.empty()?"big explosion preflight refused":error.c_str());
-  d.exploded=true;p->Die(); // Source virtual Die, then standalone ZombieExplode.
+  d.exploded=true;if(!DieDrownAir41(p))return Refuse(p,"source Air.Die unavailable"); // Existing legacy expiry/explosion tail, not claimed as C4 core.
   if(!h.bigExplosion(b,e))LawnNet::NetTrace("Fusion Drown343 consumed explosion refused owner=%u token=%u",e.ownerId,e.ownerToken);return true;
  }
  if(big&&p->mProjectileAge>2500&&FusionDrown343FlashRemaining(p->mProjectileAge,d.lastHitAge,d.drownLongFlash)==0)
@@ -277,7 +280,7 @@ bool UpdateNativeDrownWeapon313(Projectile* p,FusionSourceObstacle313View& d,con
   if(wet&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch)
     if(auto* actual=b->mPlants.DataArrayTryToGet(targetUid);actual&&!actual->mDead&&actual->mNetId==targetId)SetNativeSourcePlantWet41(actual,5.f);
   if(app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch)
-  {if(auto* actual=b->mProjectiles.DataArrayTryToGet(uid);actual&&!actual->mDead)actual->Die();
+  {if(auto* actual=b->mProjectiles.DataArrayTryToGet(uid);actual&&!actual->mDead)(void)DieDrownAir41(actual);
    if(cold)if(auto*actual=b->mPlants.DataArrayTryToGet(targetUid);actual&&!actual->mDead&&actual->mNetId==targetId)FreezeNativeSourcePlant41(actual,false);}return true;
  }
  auto* state=EditNativeSourceObstacle313(p);if(!state)return Refuse(p,"horizontal own state missing");
@@ -308,15 +311,19 @@ bool UpdateNativeDrownWeapon313(Projectile* p,FusionSourceObstacle313View& d,con
   if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
   if(wet)if(auto* actual=b->mPlants.DataArrayTryToGet(id);actual&&!actual->mDead&&actual->mNetId==plantId)SetNativeSourcePlantWet41(actual,5.f);
   if(app->mBoard!=b)return true;p=b->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;
-  if(!big){p->Die();if(cold&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch)if(auto*actual=b->mPlants.DataArrayTryToGet(id);actual&&!actual->mDead&&actual->mNetId==plantId)FreezeNativeSourcePlant41(actual,false);return true;}
+  if(!big){if(!DieDrownAir41(p))return Refuse(p,"source Air.Die unavailable");if(cold&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch)if(auto*actual=b->mPlants.DataArrayTryToGet(id);actual&&!actual->mDead&&actual->mNetId==plantId)FreezeNativeSourcePlant41(actual,false);return true;}
  }
  for(auto id:bullets)
  {
   auto* victim=b->mProjectiles.DataArrayTryToGet(id);if(!victim||victim->mDead)continue;victim->Die();
   if(app->mBoard!=b)return true;p=b->mProjectiles.DataArrayTryToGet(uid);if(!p||p->mDead)return true;
   auto* live=EditNativeSourceObstacle313(p);if(!live)return true;
-  ++live->hitCount;live->drownLongFlash=false;live->lastHitAge=uint32_t(p->mProjectileAge);
-  if(live->hitCount>300){p->Die();return true;}
+  // C4 uses actual HP and the current post-callback bullet damage, not a301
+  // contact cap. The pre-existing victim->Die above is still a separate held
+  // virtual-HitLand callback tail; do not pretend Event17 is that receiver.
+  victim=b->mProjectiles.DataArrayTryToGet(id);const auto*raw=victim?GetNativeProjectileData(victim):nullptr;
+  if(!victim||!raw)return Refuse(p,"retained Drown contact damage unavailable");
+  if(!SubtractNativeSourceDrownProjectileHealth41(p,raw->damage))return Refuse(p,"source Drown HP subtraction failed");
  }
  return true;
 }

@@ -15,6 +15,7 @@ struct NativeSourceObstacle313Data:FusionSourceObstacle313View
     int footballFlagNextAge26041=500,footballFlagPulses26041=4; // HOST ONLY actual four remaining Delay5s continuations; raw age owns deadlines.
     int swordQiBornFrame41=-1;std::vector<NativeSwordQiContact41>swordQiContacts41; // HOST ONLY actual Start/Enter/Exit, full plant/collider generations.
     uint32_t bigSnowBallBornFrame22841=0; // HOST ONLY deferred MonoBehaviour Start.
+    uint64_t sourceBirthOrdinal41=0; // Host-only collider registration order; UID values are never sorted.
     uint32_t clockUID=0; // LOCAL actual native R full generation, never hosttoken.
     std::vector<NativeSourceObstacle313Contact> entered; // HOST ONLY Unity enter-contact memory.
     int growthRenderOrder366=0; // HOST ONLY future row-layer assignment; raw current order is canonical.
@@ -28,6 +29,7 @@ public:
     bool Draw(Sexy::Graphics*,Projectile*,const NativeSourceObstacle313Data&) const;
     bool Rect(const Projectile*,const NativeSourceObstacle313Data&,Sexy::Rect&) const;
     bool Box313(const Projectile*,const NativeSourceObstacle313Data&,FusionAnimationBoxCollider303&) const;
+    bool AirCenter41(const Projectile*,const NativeSourceObstacle313Data&,float&,float&,bool&,bool&) const;
 private:struct Impl;std::unique_ptr<Impl> mImpl;
 };
 NativeSourceObstacle313Data* EditNativeSourceObstacle313(Projectile*,bool create=false);
@@ -50,5 +52,6 @@ bool AdoptNativeObstacle313Clock(Projectile*,NativeSourceObstacle313Data&,const 
 void RemoveNativeObstacle313Clock(Projectile*,NativeSourceObstacle313Data&);
 // Genuine source Obstacle.FlashUpdate .02 decrement steps; raw age clock is
 //100Hz, source FixedUpdate50Hz. No visual time accumulated by Draw.
+int CountNativeSourceDrownAir41(const Board*); // Source big Air count: excludes dying BEFORE queued Destroy.
 float NativeObstacle313Brightness(const Projectile*,const FusionSourceObstacle313View&);
 }

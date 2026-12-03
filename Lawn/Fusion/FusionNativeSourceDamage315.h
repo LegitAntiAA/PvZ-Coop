@@ -4,6 +4,8 @@
 class Zombie;class Projectile;class Board;
 namespace LawnFusion
 {
+// Actual Zombie.TotalAllHealth: maximum bodyB8 + firstC4 + secondCC, NOT current HP or a six-field sum.
+bool TryGetNativeSourceTotalAllHealth41(const Zombie*,int64_t&);
 // Base GetDamage only; family virtual overrides/caps are applied by their
 // typed bridge after this result. Source212 protection respects fix/MC.
 bool ResolveNativeSourceBaseDamageLong41(Zombie*,int raw,bool fix,int64_t&resolved,int report,bool commit);

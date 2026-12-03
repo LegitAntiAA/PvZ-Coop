@@ -1367,6 +1367,7 @@ struct NativeContext
     FusionExtendedBoard313State extendedBoard313;
     std::unordered_map<uint32_t,NativeNextZombie343State> nextZombies343;
     uint32_t sourceAnimatedSerial317=0; // HOST cosmetic birth identity; never a simulation clock.
+    uint64_t nextSourceObstacleOrdinal41=0; // Host native collider-registration ordinal; existing obstacle storage, no second registry.
     std::unordered_map<uint32_t, NativeSourceObstacle313Data> sourceObstacles313;
     std::unique_ptr<NativeSourceObstacle313Visuals> sourceObstacleVisuals313;
     std::unordered_map<uint32_t, NativeDayZombie273State> dayZombies273;

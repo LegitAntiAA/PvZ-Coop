@@ -127,6 +127,8 @@ template<class IO>void Fields(IO& io,FusionSourceObstacle313View& v)
     io.Bool(v.landed);io.Bool(v.hit);io.Bool(v.fromHypno);io.Bool(v.exploded);
     io.Bool(v.spiderSubmarine311);io.U8(v.variant);io.U16(v.hitCount);io.Bool(v.drownLongFlash);io.U32(v.lastHitAge);Fields(io,v.clock);
     io.I32(v.ageTicks);io.F32(v.velocityX);io.F32(v.velocityY);io.F32(v.velocityZ);io.F32(v.accelerationZ);io.U8(v.squashPhase);io.U8(v.squashColumn);io.U32(v.squashPhaseAge);io.Bool(v.squashFire);io.Bool(v.squashGourmet41);
+    if(v.kind==FusionSourceObstacle313Kind::DrownWeapon||v.kind==FusionSourceObstacle313Kind::SpiderWeapon){io.I32(v.air41.health);io.F32(v.air41.flashTimer);io.Bool(v.air41.dying);}
+    else if(!SourceAirProjectile41Fresh(v.air41))io.valid=false;
 }
 
 template <typename IO> void DayFields273(IO& io,NativeDayZombie273State& state)
@@ -973,7 +975,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const uint16_t expected=v.kind==FusionSourceObstacle313Kind::FootballFlag260?260:v.kind==FusionSourceObstacle313Kind::JackboxBomb?239:v.kind==FusionSourceObstacle313Kind::DrownWeapon?20:v.kind==FusionSourceObstacle313Kind::KirovBomb?26:
             v.kind==FusionSourceObstacle313Kind::SuperBall?(v.variant?212:43):40;
         if(owner!=frame.sourceZombies.end()&&v.kind==FusionSourceObstacle313Kind::DrownWeapon&&
-           (v.drownSource41!=((FusionUsesSource41Zombie(owner->data.kind)&&(owner->data.kind==51||owner->data.kind==202||owner->data.kind==262))||(owner->data.kind>=315&&owner->data.kind<=317)||(owner->data.kind>=333&&owner->data.kind<=335))||v.drownCold41!=(owner->data.kind==51||owner->data.kind==262)||v.drownFree41!=(owner->data.kind==335&&v.variant==0)||
+           (v.drownSource41!=((FusionUsesSource41Zombie(owner->data.kind)&&(owner->data.kind==51||owner->data.kind==76||owner->data.kind==202||owner->data.kind==240||owner->data.kind==262))||(owner->data.kind>=315&&owner->data.kind<=317)||(owner->data.kind>=333&&owner->data.kind<=335))||v.drownCold41!=(owner->data.kind==51||owner->data.kind==262)||v.drownFree41!=(owner->data.kind==335&&v.variant==0)||
             v.drownDamageAdder41!=(v.targetPlantId?(owner->data.kind==316?100:owner->data.kind==317?300:0):0)))return false;
         FusionExtended347Family ownerFamily;
         const bool machineOwner=owner!=frame.sourceZombies.end()&&(owner->data.kind==40||

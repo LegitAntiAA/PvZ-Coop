@@ -244,6 +244,13 @@ bool ApplyNativeSourceFlyArmor41(Zombie*z){
 }
 bool SetNativeSourceFragile41(Zombie* z,bool v)
 {const auto* d=GetNativeSourceZombieData(z);return d&&MutateDamage41(z,d->sourceTakeDamageMultiplier41,d->sourceFragileValue41,d->sourceArmor41,v);}
+bool TryGetNativeSourceTotalAllHealth41(const Zombie*z,int64_t&out)
+{
+ const auto*d=GetNativeSourceZombieData(z);if(!z||!d||!FusionUsesSource41Zombie(d->kind)||!NativeSourceDamage41WorldSupported(z->mBoard))return false;
+ // The existing source315 six-vital snapshot uses these same three native
+ // MAX mirrors. Each native I32 is sign-extended before the source I64 sum.
+ out=int64_t(z->mBodyMaxHealth)+int64_t(z->mHelmMaxHealth)+int64_t(z->mShieldMaxHealth);return true;
+}
 bool CanApplyNativeSourceTypedDamage41(Zombie* z,int type,int raw,int report,bool fix)
 {
     if(!Authority(z)||!NativeSourceDamage41WorldSupported(z->mBoard)||raw<0||!SourceTypedDamage315Supported(type)||

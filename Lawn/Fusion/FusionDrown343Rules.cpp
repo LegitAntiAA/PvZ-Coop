@@ -23,5 +23,5 @@ float FusionDrown343Brightness(int age,uint32_t origin,bool longFlash)
 bool FusionDrown343BigBulletContact(uint8_t way,bool hostile,bool sameRow)
 {return way==2||way==15||way==18||(!hostile&&sameRow&&way!=13);}
 bool FusionDrown343OwnerVariant(uint16_t owner,uint8_t v)
-{return (owner==20||owner==51||owner==202||owner==262||(owner>=315&&owner<=317))?v==0:(owner>=333&&owner<=335)?(v==Drown343Horizontal||(owner==335&&v==0)):owner==216?v==Drown343Horizontal:owner==218?v==(Drown343Horizontal|Drown343Big):false;}
+{return (owner==20||owner==51||owner==202||owner==262||(owner>=315&&owner<=317))?v==0:(owner>=333&&owner<=335)?(v==Drown343Horizontal||(owner==335&&v==0)):(owner==76||owner==240||owner==216)?v==Drown343Horizontal:owner==218?v==(Drown343Horizontal|Drown343Big):false;}
 }

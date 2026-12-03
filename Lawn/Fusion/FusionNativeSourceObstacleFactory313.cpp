@@ -1,6 +1,7 @@
 #include "FusionNativeFinish363.h"
 #include "FusionNativeExtendedZombie347.h"
 #include "FusionDrown343Rules.h"
+#include "FusionNativeAirProjectile41.h"
 #include "FusionNativeSourceObstacleFactory313.h"
 #include "FusionNativeObstacle313.h"
 #include "FusionNativeDrown313Bridge.h"
@@ -116,7 +117,7 @@ bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn
        (s.kind==FusionSourceObstacle313Kind::BossBall&&(data->kind!=44&&data->kind!=46)))return Reject("Source obstacle owner/variant differs.",error);
     if(s.kind==FusionSourceObstacle313Kind::ZombieSquash&&((data->kind!=115&&data->kind!=116&&data->kind!=133)||s.variant!=(data->kind==116?1:0)||s.squashGourmet41!=(data->kind==133&&FusionUsesSource41Zombie(133))||s.squashColumn>=10||s.fromHypno))return Reject("Source Squash owner/prefab/cell differs.",error);
     if(s.kind!=FusionSourceObstacle313Kind::DrownWeapon)return CanCreateNativeExtendedObstacle313(b,s,error);
-    if(s.drownSource41!=((FusionUsesSource41Zombie(data->kind)&&(data->kind==51||data->kind==202||data->kind==262))||(data->kind>=315&&data->kind<=317)||(data->kind>=333&&data->kind<=335))||s.drownCold41!=(data->kind==51||data->kind==262)||s.drownFree41!=(data->kind==335&&s.variant==0)||s.drownDamageAdder41!=(s.targetPlantId?(data->kind==316?100:data->kind==317?300:0):0))return Reject("Source Drown actor/weapon payload differs.",error);
+    if(s.drownSource41!=((FusionUsesSource41Zombie(data->kind)&&(data->kind==51||data->kind==76||data->kind==202||data->kind==240||data->kind==262))||(data->kind>=315&&data->kind<=317)||(data->kind>=333&&data->kind<=335))||s.drownCold41!=(data->kind==51||data->kind==262)||s.drownFree41!=(data->kind==335&&s.variant==0)||s.drownDamageAdder41!=(s.targetPlantId?(data->kind==316?100:data->kind==317?300:0):0))return Reject("Source Drown actor/weapon payload differs.",error);
     if(!FusionDrown343OwnerVariant(data->kind,s.variant)||s.fromHypno||((s.variant&1)&&s.targetPlantId)||bool(s.targetPlantId)!=bool(s.targetPlantToken))
         return Reject("Source DrownWeapon factory contract differs.",error);
     if(s.targetPlantId)
@@ -146,6 +147,7 @@ Projectile* SpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313S
         ready=FusionSourceObstacle313ViewValid(*d);
     }
     else if(ready)ready=InitializeNativeExtendedObstacle313(p,s,*d);
+    if(ready)ready=InitializeNativeSourceAirProjectile41(p);
     if(!ready){p->Die();return nullptr;}
     return p;
 }

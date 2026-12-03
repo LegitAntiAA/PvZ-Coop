@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionSourceAirProjectile41Rules.h"
 #include <cstdint>
 #include <cmath>
 #include "../Net/NetCommon.h"
@@ -27,9 +28,11 @@ struct FusionSourceObstacle313View
     uint8_t squashPhase=0,squashColumn=0;uint32_t squashPhaseAge=0;bool squashFire=false;
     bool squashGourmet41=false; // Captured parent kind133; survives real parent retirement.
     LawnNet::NetZombieAnimState clock; // Genuine MachineBall Animator only.
+    SourceAirProjectile41State air41; // Genuine AirProjectile base: HP28/flash48/dying50, types1/5 only.
 };
 inline bool FusionSourceObstacle313ControllerValid(const FusionSourceObstacle313View& d)
 {
+    if(d.kind==FusionSourceObstacle313Kind::DrownWeapon||d.kind==FusionSourceObstacle313Kind::SpiderWeapon){if(!SourceAirProjectile41Valid(d.air41))return false;}else if(!SourceAirProjectile41Fresh(d.air41))return false;
     if(d.bigSnowBallDamage22841<0||(d.kind!=FusionSourceObstacle313Kind::BigSnowBall228&&d.bigSnowBallDamage22841))return false;
     if(d.kind==FusionSourceObstacle313Kind::SwordQi){if(d.swordQiDamage41<0||!std::isfinite(d.swordQiRemaining41)||d.swordQiRemaining41<0||d.swordQiRemaining41>3)return false;}
     else if(d.swordQiDamage41||d.swordQiRemaining41||d.swordQiFree41)return false;
